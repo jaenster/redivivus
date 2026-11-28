@@ -54,6 +54,8 @@ D2_FORCEINLINE int Inlined(int a) {
 }
 int __stdcall CallsInlined(int a);
 int __stdcall Area(FixturePoint p);
+FixturePoint __fastcall Swap(FixturePoint p, int k);
+int __stdcall Total(FixtureThing t);
 int __fastcall Fail(int a);
 int __fastcall Slow(int a);
 int __fastcall Yields(int a);

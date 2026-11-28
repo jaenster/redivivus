@@ -4,6 +4,11 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
+template <> struct D2LuaOv::Record<::D2PaletteEntryStrc> {
+    static constexpr int kFields = 4;
+    template <class V> static void Each(::D2PaletteEntryStrc& r, V&& v) { v("r", r.r); v("g", r.g); v("b", r.b); v("a", r.a); }
+};
+
 namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_673 = &TILECMP_AllocTileNode; }
 namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_674 = &TILECMP_FreeTileNode; }
 namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_675 = &TILECMP_AllocTileSet; }
@@ -43,8 +48,8 @@ D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FreeTileSetChain", ::D2CMP::SRC::Tilec
 D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_AddTileToSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_679, "vpnnnnnnnp");
 D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_ValidateTilePixels", ::D2CMP::SRC::Tilecmp::d2lua_ov_680, "npnp");
 D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_CacheTileData", ::D2CMP::SRC::Tilecmp::d2lua_ov_681, "vppnnn");
-static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2CMP::SRC::Tilecmp::d2lua_ov_682)::Kinds()), "D2CMP.SRC.Tilecmp.TILECMP_CheckTilePatternRLE takes or returns a record by value");
-static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2CMP::SRC::Tilecmp::d2lua_ov_683)::Kinds()), "D2CMP.SRC.Tilecmp.TILECMP_ExtractIsometricSubTile takes or returns a record by value");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_CheckTilePatternRLE", ::D2CMP::SRC::Tilecmp::d2lua_ov_682, "ncp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_ExtractIsometricSubTile", ::D2CMP::SRC::Tilecmp::d2lua_ov_683, "vppcnn");
 D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_Generate25SubTiles", ::D2CMP::SRC::Tilecmp::d2lua_ov_684, "vpp");
 D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_InitTileSetFromDT1", ::D2CMP::SRC::Tilecmp::d2lua_ov_685, "vpp");
 D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_SerializeTileSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_686, "vppn");
@@ -74,8 +79,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(679, "D2CMP.SRC.Tilecmp.TILECMP_AddTileToSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_679, 6, "vpnnnnnnnp", "D2TileCmpTileSetListStrc|uint32_t"),
     D2LUA_OV(680, "D2CMP.SRC.Tilecmp.TILECMP_ValidateTilePixels", ::D2CMP::SRC::Tilecmp::d2lua_ov_680, 6, "npnp", "uint8_t|D2TileCmpTileSetStrc"),
     D2LUA_OV(681, "D2CMP.SRC.Tilecmp.TILECMP_CacheTileData", ::D2CMP::SRC::Tilecmp::d2lua_ov_681, 6, "vppnnn", "D2TileCmpTileSetStrc|uint32_t"),
-    D2LUA_OV_REFUSED(682, "D2CMP.SRC.Tilecmp.TILECMP_CheckTilePatternRLE", D2LuaOv::EntryOfBytes(&::D2CMP::SRC::Tilecmp::d2lua_ov_682, sizeof(::D2CMP::SRC::Tilecmp::d2lua_ov_682), std::is_member_function_pointer<decltype(::D2CMP::SRC::Tilecmp::d2lua_ov_682)>::value), 6, "nxp", 2),
-    D2LUA_OV_REFUSED(683, "D2CMP.SRC.Tilecmp.TILECMP_ExtractIsometricSubTile", D2LuaOv::EntryOfBytes(&::D2CMP::SRC::Tilecmp::d2lua_ov_683, sizeof(::D2CMP::SRC::Tilecmp::d2lua_ov_683), std::is_member_function_pointer<decltype(::D2CMP::SRC::Tilecmp::d2lua_ov_683)>::value), 6, "vppxnn", 2),
+    D2LUA_OV(682, "D2CMP.SRC.Tilecmp.TILECMP_CheckTilePatternRLE", ::D2CMP::SRC::Tilecmp::d2lua_ov_682, 6, "ncp", "char"),
+    D2LUA_OV(683, "D2CMP.SRC.Tilecmp.TILECMP_ExtractIsometricSubTile", ::D2CMP::SRC::Tilecmp::d2lua_ov_683, 6, "vppcnn", "D2TileCmpTileNodeStrc|void"),
     D2LUA_OV(684, "D2CMP.SRC.Tilecmp.TILECMP_Generate25SubTiles", ::D2CMP::SRC::Tilecmp::d2lua_ov_684, 6, "vpp", "D2TileCmpTileSetStrc|void"),
     D2LUA_OV(685, "D2CMP.SRC.Tilecmp.TILECMP_InitTileSetFromDT1", ::D2CMP::SRC::Tilecmp::d2lua_ov_685, 6, "vpp", "D2TileCmpTileSetStrc|void"),
     D2LUA_OV(686, "D2CMP.SRC.Tilecmp.TILECMP_SerializeTileSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_686, 6, "vppn", "D2TileCmpTileSetStrc|D2TileLibraryEntryStrc"),

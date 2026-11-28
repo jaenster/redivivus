@@ -100,6 +100,17 @@ bool D2LuaOv_ResultInteger(D2LuaOvFrame* pFrame, int64_t* pnOut, int nBits);
 bool D2LuaOv_ResultBool(D2LuaOvFrame* pFrame, bool* pbOut);
 bool D2LuaOv_ResultPointer(D2LuaOvFrame* pFrame, void** ppOut, const void* pType, bool bUnit);
 void D2LuaOv_End(D2LuaOvFrame* pFrame);
+// A record by value, copied as a table of its fields (kind c): a new table pushed as the next
+// argument (on the frame) or onto L (a result at the bottom), its fields set, and read back.
+void D2LuaOv_PushRecordArg(D2LuaOvFrame* pFrame);
+void D2LuaOv_NewRecord(lua_State* L);
+void D2LuaOv_RecordSetNumber(lua_State* L, const char* pszField, double nValue);
+void D2LuaOv_RecordSetInteger(lua_State* L, const char* pszField, int64_t nValue);
+// The field of the table at index i: false when the value is no table or the field no number (an
+// integer of nBits where nBits > 0). The result's failure faults the layer; an argument's raises.
+bool D2LuaOv_RecordGet(lua_State* L, int i, const char* pszField, int nBits, double* pnNumber, int64_t* pnInteger);
+bool D2LuaOv_ResultRecordFailed(D2LuaOvFrame* pFrame, const char* pszField);
+void D2LuaOv_ArgRecordFailed(lua_State* L, D2LuaOvFrame* pFrame, int i, const char* pszField);
 
 // --- the native side of next() at the bottom of a chain ----------------------------------------------
 // The innermost frame of function nId on this state; raises when next() is called outside it.
@@ -131,6 +142,13 @@ inline P Skip(P p) {
     return reinterpret_cast<P>(reinterpret_cast<uintptr_t>(p) + kSkip);
 }
 
+// A plain record passed by value: Record<T>::Each(r, v) calls v(name, member) for each of its data
+// members (the generated tables specialise it for the records their functions take or return).
+template <class T>
+struct Record {
+    static constexpr int kFields = 0;
+};
+
 // A unique address per C type: what a pointer is checked against when a mod hands it back.
 template <class T>
 struct TypeTag {
@@ -154,6 +172,8 @@ constexpr char KindOf() {
         } else if constexpr (std::is_pointer<U>::value) {
             using P = typename std::remove_cv<typename std::remove_pointer<U>::type>::type;
             return std::is_same<P, D2UnitStrc>::value ? 'w' : 'p';
+        } else if constexpr (std::is_class<U>::value || std::is_union<U>::value) {
+            return Record<U>::kFields > 0 ? 'c' : 'x';
         } else {
             return 'x';
         }
@@ -188,6 +208,40 @@ struct Integer {
     }
 };
 
+// Set a record's fields on the table at the top of L / read them from the table at index i.
+template <class T>
+inline void SetRecordFields(lua_State* L, T r) {
+    Record<T>::Each(r, [L](const char* pszName, auto& x) {
+        using X = typename std::remove_reference<decltype(x)>::type;
+        if constexpr (Integer<X>::kFloat) {
+            D2LuaOv_RecordSetNumber(L, pszName, (double)x);
+        } else {
+            D2LuaOv_RecordSetInteger(L, pszName, (int64_t)x);
+        }
+    });
+}
+
+template <class T>
+inline const char* GetRecordFields(lua_State* L, int i, T* pOut) {
+    const char* pszFailed = nullptr;
+    Record<T>::Each(*pOut, [L, i, &pszFailed](const char* pszName, auto& x) {
+        using X = typename std::remove_reference<decltype(x)>::type;
+        if (pszFailed) {
+            return;
+        }
+        double n = 0;
+        int64_t k = 0;
+        if (!D2LuaOv_RecordGet(L, i, pszName, Integer<X>::kFloat ? 0 : Integer<X>::kBits, &n, &k)) {
+            pszFailed = pszName;
+        } else if constexpr (Integer<X>::kFloat) {
+            x = (X)n;
+        } else {
+            x = Integer<X>::From(k);
+        }
+    });
+    return pszFailed;
+}
+
 template <class T>
 inline void Push(D2LuaOvFrame* f, int i, T v) {
     constexpr char k = KindOf<T>();
@@ -201,6 +255,9 @@ inline void Push(D2LuaOvFrame* f, int i, T v) {
         D2LuaOv_PushPointer(f, i, (const void*)v, &TypeTag<typename std::remove_cv<T>::type>::c, k == 'w');
     } else if constexpr (k == 'r') {
         D2LuaOv_PushPointer(f, i, (const void*)&v, &TypeTag<T>::c, false);
+    } else if constexpr (k == 'c') {
+        D2LuaOv_PushRecordArg(f);
+        SetRecordFields<typename std::remove_cv<T>::type>(f->L, v);
     }
 }
 
@@ -224,6 +281,9 @@ struct Result {
             return true;
         } else if constexpr (k == 'b') {
             return D2LuaOv_ResultBool(f, pOut);
+        } else if constexpr (k == 'c') {
+            const char* pszFailed = GetRecordFields<T>(f->L, -1, pOut);
+            return pszFailed ? D2LuaOv_ResultRecordFailed(f, pszFailed) : true;
         } else {
             static_assert(k == 'w' || k == 'p', "a result is a number, a boolean or a pointer");
             void* p;
@@ -267,6 +327,13 @@ struct Arg {
             return D2LuaOv_ArgBool(L, f, i);
         } else if constexpr (k == 'w' || k == 'p') {
             return (T)D2LuaOv_ArgPointer(L, f, i, &TypeTag<typename std::remove_cv<T>::type>::c, k == 'w');
+        } else if constexpr (k == 'c') {
+            typename std::remove_cv<T>::type r{};
+            const char* pszFailed = GetRecordFields(L, i + 1, &r);
+            if (pszFailed) {
+                D2LuaOv_ArgRecordFailed(L, f, i, pszFailed);
+            }
+            return r;
         } else {
             static_assert(k == 'r', "an argument is a number, a boolean, a pointer or a reference");
             using P = typename std::remove_reference<T>::type;
@@ -284,6 +351,10 @@ inline int Return(lua_State* L, D2LuaOvFrame* f, T v) {
         return D2LuaOv_ReturnInteger(L, (int64_t)v);
     } else if constexpr (k == 'b') {
         return D2LuaOv_ReturnBool(L, v);
+    } else if constexpr (k == 'c') {
+        D2LuaOv_NewRecord(L);
+        SetRecordFields<typename std::remove_cv<T>::type>(L, v);
+        return 1;
     } else {
         static_assert(k == 'w' || k == 'p', "a result is a number, a boolean or a pointer");
         return D2LuaOv_ReturnPointer(L, f, (const void*)v, &TypeTag<typename std::remove_cv<T>::type>::c, k == 'w');

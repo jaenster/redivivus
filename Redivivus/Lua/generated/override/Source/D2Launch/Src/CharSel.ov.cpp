@@ -4,6 +4,11 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
+template <> struct D2LuaOv::Record<::FILETIME> {
+    static constexpr int kFields = 2;
+    template <class V> static void Each(::FILETIME& r, V&& v) { v("dwLowDateTime", r.dwLowDateTime); v("dwHighDateTime", r.dwHighDateTime); }
+};
+
 namespace D2Launch::CharSel { constexpr auto d2lua_ov_11707 = &CHARSEL_FindRealmByName; }
 namespace D2Launch::CharSel { constexpr auto d2lua_ov_11708 = &CHARSEL_GetCachedRealmData; }
 namespace D2Launch::CharSel { constexpr auto d2lua_ov_11709 = &CHARSEL_CacheRealmData; }
@@ -78,7 +83,7 @@ D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_DestroySelectedChar", ::D2Launch::CharS
 D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_GetDaysUntilExpiry", ::D2Launch::CharSel::d2lua_ov_11719, "nn");
 D2LUA_OV_CHECK("D2Launch.CharSel.DRAW_LocalCharsInSelectionScreen", ::D2Launch::CharSel::d2lua_ov_11720, "v");
 D2LUA_OV_CHECK("D2Launch.CharSel.DRAW_LocalCharsInSelectionScreen0", ::D2Launch::CharSel::d2lua_ov_11721, "v");
-static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2Launch::CharSel::d2lua_ov_11722)::Kinds()), "D2Launch.CharSel.SAVEFILE_ParseSaveData takes or returns a record by value");
+D2LUA_OV_CHECK("D2Launch.CharSel.SAVEFILE_ParseSaveData", ::D2Launch::CharSel::d2lua_ov_11722, "npppnc");
 D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_DestroyAllCharEntries", ::D2Launch::CharSel::d2lua_ov_11723, "v");
 D2LUA_OV_CHECK("D2Launch.CharSel.Unreferenced_00438f40", ::D2Launch::CharSel::d2lua_ov_11724, "np");
 D2LUA_OV_CHECK("D2Launch.CharSel.CHARSEL_EnumerateLocalSaves", ::D2Launch::CharSel::d2lua_ov_11725, "n");
@@ -138,7 +143,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11719, "D2Launch.CharSel.CHARSEL_GetDaysUntilExpiry", ::D2Launch::CharSel::d2lua_ov_11719, 4, "nn", ""),
     D2LUA_OV(11720, "D2Launch.CharSel.DRAW_LocalCharsInSelectionScreen", ::D2Launch::CharSel::d2lua_ov_11720, 4, "v", ""),
     D2LUA_OV(11721, "D2Launch.CharSel.DRAW_LocalCharsInSelectionScreen0", ::D2Launch::CharSel::d2lua_ov_11721, 4, "v", ""),
-    D2LUA_OV_REFUSED(11722, "D2Launch.CharSel.SAVEFILE_ParseSaveData", D2LuaOv::EntryOfBytes(&::D2Launch::CharSel::d2lua_ov_11722, sizeof(::D2Launch::CharSel::d2lua_ov_11722), std::is_member_function_pointer<decltype(::D2Launch::CharSel::d2lua_ov_11722)>::value), 4, "npppnx", 2),
+    D2LUA_OV(11722, "D2Launch.CharSel.SAVEFILE_ParseSaveData", ::D2Launch::CharSel::d2lua_ov_11722, 4, "npppnc", "char|char|char"),
     D2LUA_OV(11723, "D2Launch.CharSel.CHARSEL_DestroyAllCharEntries", ::D2Launch::CharSel::d2lua_ov_11723, 4, "v", ""),
     D2LUA_OV(11724, "D2Launch.CharSel.Unreferenced_00438f40", ::D2Launch::CharSel::d2lua_ov_11724, 4, "np", "char"),
     D2LUA_OV(11725, "D2Launch.CharSel.CHARSEL_EnumerateLocalSaves", ::D2Launch::CharSel::d2lua_ov_11725, 4, "n", ""),

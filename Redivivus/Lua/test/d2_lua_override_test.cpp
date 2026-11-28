@@ -95,7 +95,7 @@ void RegistryTests() {
     Check(D2LuaOv_Find("TestShared.Sum") && D2LuaOv_Find("TestShared.Sum")->nRefused == D2LUA_OV_VARIADIC, "a variadic function is listed, refused");
     Check(D2LuaOv_Find("TestShared.Inlined") && D2LuaOv_Find("TestShared.Inlined")->nRefused == D2LUA_OV_INLINED,
           "an always_inline function is listed, refused as inlined");
-    Check(D2LuaOv_Find("TestShared.Area") && D2LuaOv_Find("TestShared.Area")->nRefused == D2LUA_OV_BY_VALUE,
+    Check(D2LuaOv_Find("TestShared.Total") && D2LuaOv_Find("TestShared.Total")->nRefused == D2LUA_OV_BY_VALUE,
           "a record by value is listed, refused");
     Check(!D2LuaOv_Find("TestShared.NoSuch"), "an unknown path finds nothing");
     if (D2LuaOv_CanPatch()) {
@@ -357,6 +357,34 @@ void RawTests() {
     D2LuaRt_Destroy(pRt);
 }
 
+// Plain records by value: copied to and from Lua as tables of their fields.
+void RecordTests() {
+    printf("--- overrides: records by value\n");
+    const D2LuaOvEntry* e = D2LuaOv_Find("TestShared.Area");
+    Check(e && strcmp(e->pszKinds, "nc") == 0 && e->nRefused == D2LUA_OV_OK, "a plain record by value is overridable (kind c)");
+    if (!D2LuaOv_CanPatch()) {
+        return;
+    }
+    ClearLog();
+    D2LuaRuntime* pRt = Make(D2LUA_SIDE_SERVER, { "ovrecord" });
+    {
+        Bound b(pRt, nullptr);
+        FixturePoint p = { 3, 4 };
+        ClearLog();
+        int n = TestShared::Area(p);
+        CheckLogged("[ovrecord] area table 3 4", "  the record arrives as a table of its fields");
+        Check(n == 40, "  next() takes a table back (a changed copy)");
+        Check(p.x == 3 && p.y == 4, "  the caller's record is untouched");
+        FixturePoint q = TestShared::Swap(p, 1);
+        Check(q.x == 105 && q.y == 4, "  a record result: next() returns a table, the override's table becomes the result");
+        ClearLog();
+        FixturePoint r = { 1, 2 };
+        Check(TestShared::Area(r) == 2, "  a table without a field: the mod faults, the original runs");
+        CheckLogged("must be a record (a table) with a number of its type in field 'y'", "  logged with the field");
+    }
+    D2LuaRt_Destroy(pRt);
+}
+
 // Member functions: self first, in both tiers; a static member has none.
 void MemberTests() {
     printf("--- overrides: member functions\n");
@@ -563,6 +591,7 @@ void RunOverrideTests(const char* pszRoot, bool bBench) {
     SideTests();
     ConcurrentTests();
     RawTests();
+    RecordTests();
     MemberTests();
     HotTests(bBench);
     if (D2LuaOv_CanPatch()) {

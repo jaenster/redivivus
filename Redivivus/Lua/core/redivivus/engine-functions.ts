@@ -787,15 +787,13 @@ export interface NS_D2CMP_SRC_Tilecmp<T extends Tier> {
     readonly "TILECMP_ApplyFunctionToPixels": EngineFunction<(this: void, pPixelData: P<T, "uint8_t"> | undefined, nPixelBytes: number, pPixelCallback: P<T, "pfnTilecmpPixelCallback"> | undefined) => void>;
     readonly "TILECMP_CacheTileData": EngineFunction<(this: void, pTileMeasures: P<T, "D2TileCmpTileSetStrc"> | undefined, pTilePixels: P<T, "uint32_t"> | undefined, nPitch: number, nOffsetX: number, nOffsetY: number) => void>;
     readonly "TILECMP_CalculateCacheSize": EngineFunction<(this: void, pTileCmpHdr: P<T, "D2TileLibraryHeaderStrc"> | undefined) => number>;
-    /** Cannot be overridden: a parameter or its result is a record passed by value. */
-    readonly "TILECMP_CheckTilePatternRLE": RefusedFunction;
+    readonly "TILECMP_CheckTilePatternRLE": EngineFunction<(this: void, sColorKey: { r: number; g: number; b: number; a: number }, pPixelBuf: P<T, "char"> | undefined) => number>;
     readonly "TILECMP_CompressSubTile": EngineFunction<(this: void, pSrcSubTile: P<T, "D2GroundSubTileStrc"> | undefined, pDstSubTile: P<T, "D2GroundSubTileStrc"> | undefined, pfnGetPaletteIndex: P<T, "pfnRGBToPaletteIndex"> | undefined, dwColorKey: number) => void>;
     readonly "TILECMP_CopyTileNodes": EngineFunction<(this: void, pDstBuf: P<T, "void"> | undefined, pTileSetEntry: P<T, "D2TileLibraryEntryStrc"> | undefined) => number>;
     readonly "TILECMP_DeepCopyWithRecompression": EngineFunction<(this: void, pSrcTileCmpHdr: P<T, "D2TileLibraryHeaderStrc"> | undefined, ppDstTileCmpHdr: P<T, "D2TileLibraryHeaderStrc"> | undefined, pPaletteContext: P<T, "void"> | undefined) => void>;
     readonly "TILECMP_DeserializeAndFixup": EngineFunction<(this: void, pThis: number, pTileSetData: P<T, "D2TileLibraryHeaderStrc"> | undefined, ppDstBuffer: P<T, "void"> | undefined, pSizeOut: P<T, "size_t"> | undefined) => void>;
     readonly "TILECMP_ExportCacheToBuffer": EngineFunction<(this: void, pTileSetList: P<T, "D2TileCmpTileSetListStrc"> | undefined, ppOutBuffer: P<T, "D2TileLibraryHeaderStrc"> | undefined, nErrLine: number) => number>;
-    /** Cannot be overridden: a parameter or its result is a record passed by value. */
-    readonly "TILECMP_ExtractIsometricSubTile": RefusedFunction;
+    readonly "TILECMP_ExtractIsometricSubTile": EngineFunction<(this: void, pSubTile: P<T, "D2TileCmpTileNodeStrc"> | undefined, pTileData: P<T, "void"> | undefined, sColorKey: { r: number; g: number; b: number; a: number }, nSubTileIndex: number, nSubTileOffset: number) => void>;
     readonly "TILECMP_FixupMinimalPointers": EngineFunction<(this: void, pTileCmpHdr: P<T, "D2TileLibraryHeaderStrc"> | undefined, ppTileCmpHdrOut: P<T, "D2TileLibraryHeaderStrc"> | undefined, szText: P<T, "char"> | undefined) => void>;
     readonly "TILECMP_FixupMinimalPointers_HaltTail": EngineFunction<(this: void, nLine: number) => void>;
     readonly "TILECMP_FixupPointersInPlace": EngineFunction<(this: void, pTileCmpHdr: P<T, "D2TileLibraryHeaderStrc"> | undefined, ppTileCmpHdrOut: P<T, "D2TileLibraryHeaderStrc"> | undefined, szText: P<T, "char"> | undefined) => void>;
@@ -6304,14 +6302,11 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
     readonly "DRLGPATH_ExpandAllNeighbors": EngineFunction<(this: void, pCurNodeCoords: P<T, "uint16_t"> | undefined, nOpenList: P<T, "D2DrlgPathSearchCtxStrc"> | undefined, nPackedTarget: number, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
     readonly "DRLGPATH_ExtractPathFromResult": EngineFunction<(this: void, nPathCtx: P<T, "D2PathTypeArg"> | undefined, nCurNode: P<T, "D2DrlgRoomAStarNodeStrc"> | undefined) => number>;
     readonly "DRLGPATH_ExtractPathFromResult2": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined, pCurNode: P<T, "D2DrlgPathNodeStrc"> | undefined) => number>;
-    /** Cannot be overridden: a parameter or its result is a record passed by value. */
-    readonly "DRLGPATH_FindNodeInClosedList": RefusedFunction;
-    /** Cannot be overridden: a parameter or its result is a record passed by value. */
-    readonly "DRLGPATH_FindNodeInOpenList": RefusedFunction;
+    readonly "DRLGPATH_FindNodeInClosedList": EngineFunction<(this: void, nOpenListBase: P<T, "D2DrlgPathSearchCtxStrc"> | undefined, nPackedPos: { nX: number; nY: number }) => P<T, "D2DrlgPathNodeStrc"> | undefined>;
+    readonly "DRLGPATH_FindNodeInOpenList": EngineFunction<(this: void, nOpenListBase: P<T, "D2DrlgPathSearchCtxStrc"> | undefined, nPackedPos: { nX: number; nY: number }) => P<T, "D2DrlgPathNodeStrc"> | undefined>;
     readonly "DRLGPATH_FindNonBlockedDirectionFromTriplet": EngineFunction<(this: void, nPackedPos: number, pnDirTriplet: P<T, "int"> | undefined, pnChosenDir: P<T, "int"> | undefined, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
     readonly "DRLGPATH_FindPathAStar": EngineFunction<(this: void, pRoomCoords: P<T, "D2DrlgRoomCoordsStrc"> | undefined, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
-    /** Cannot be overridden: a parameter or its result is a record passed by value. */
-    readonly "DRLGPATH_FindPathDualScan": RefusedFunction;
+    readonly "DRLGPATH_FindPathDualScan": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined, pPoints: P<T, "D2PathPointStrc"> | undefined, tStartPos: { nX: number; nY: number }, pnCurIndex: P<T, "int"> | undefined, pnPointCount: P<T, "int"> | undefined, nMaxSteps: number, nInitDir: number) => number>;
     readonly "DRLGPATH_GetApproxDistance": EngineFunction<(this: void, nY1: number, nY2: number, nX2: number, nX1: number) => number>;
     readonly "DRLGPATH_GetApproxDistancePacked": EngineFunction<(this: void, nPackedCoord1: number, nPackedCoord2: number) => number>;
     readonly "DRLGPATH_GetDirection": EngineFunction<(this: void, nX1: number, nY1: number, nX2: number, nY2: number) => number>;
@@ -6340,8 +6335,7 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
     readonly "DRLGPATH_RaycastBresenhamLine": EngineFunction<(this: void, nPackedSrc: number, pnPackedDst: P<T, "D2PathPointStrc"> | undefined, pPathArg: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "DRLGPATH_RaycastCollisionLine": EngineFunction<(this: void, pVelocity: P<T, "int"> | undefined, nPackedStart: number, pnPackedDst: P<T, "uint32_t"> | undefined, pPathArg: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "DRLGPATH_ScaleVelocityVector": EngineFunction<(this: void, nVelocityScale: number, pPoint: P<T, "POINT"> | undefined, nPackedSrc: number, nPackedDst: number) => void>;
-    /** Cannot be overridden: a parameter or its result is a record passed by value. */
-    readonly "DRLGPATH_SimplifyCollinearWaypoints": RefusedFunction;
+    readonly "DRLGPATH_SimplifyCollinearWaypoints": EngineFunction<(this: void, pDstPoints: P<T, "D2PathPointStrc"> | undefined, pSrcPoints: P<T, "D2PathPointStrc"> | undefined, tStart: { nX: number; nY: number }, nPointCount: number) => number>;
     readonly "DRLGPATH_SmoothPathPoints": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
     readonly "DRLGPATH_StepPathWithCollisionCheck": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined, pPathData: P<T, "uint32_t"> | undefined) => number>;
     readonly "DRLGPATH_TryExpandNeighborNode": EngineFunction<(this: void, nOpenList: P<T, "D2DrlgPathSearchCtxStrc"> | undefined, nPackedNeighbor: number, nPackedTarget: number, pParentNode: P<T, "D2DrlgPathNodeStrc"> | undefined) => number>;
@@ -6915,8 +6909,7 @@ export interface NS_D2Common_Logging<T extends Tier> {
 export interface NS_D2Common_Logging_ProfCore<T extends Tier> {
     readonly "CloseProfCore": EngineFunction<(this: void) => void>;
     readonly "D2ProfileDump": EngineFunction<(this: void) => void>;
-    /** Cannot be overridden: a parameter or its result is a record passed by value. */
-    readonly "PROFCORE_AccumulateTime": RefusedFunction;
+    readonly "PROFCORE_AccumulateTime": EngineFunction<(this: void, nIndex: number, liStart: { QuadPart: number }) => void>;
     readonly "PROFCORE_RegisterSlot": EngineFunction<(this: void, nSlotId: number, pSlotData: P<T, "uint8_t"> | undefined, dwFlags: number) => void>;
     readonly "TXT_FreeParsedTC_Thunk": EngineFunction<(this: void) => void>;
     readonly "Unreferenced_00611650": EngineFunction<(this: void) => number>;
@@ -7075,14 +7068,12 @@ export interface NS_D2Common_PATH_Path<T extends Tier> {
     readonly "DRLGPATH_CalcPathDirection": EngineFunction<(this: void, pPoint: P<T, "POINT"> | undefined, pnDirection: P<T, "uint32_t"> | undefined, nFromX: number, nFromY: number) => void>;
     readonly "DRLGPATH_ClearPathPosition": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
     readonly "DRLGPATH_GetDirectionFromCoords": EngineFunction<(this: void, nX: number, nY: number, nNewX: number, nNewY: number) => number>;
-    /** Cannot be overridden: a parameter or its result is a record passed by value. */
-    readonly "DRLGPATH_SetPathPosition": RefusedFunction;
+    readonly "DRLGPATH_SetPathPosition": EngineFunction<(this: void, tFixed: { x: number; y: number }, pRoom: P<T, "D2RoomStrc"> | undefined, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
     readonly "DRLGPATH_UpdateUnitRoom": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
     readonly "Get8FlagsFromDynamicPath": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "IsAllyOf": EngineFunction<(this: void, pUnit: U<T> | undefined, pRosterUnit: U<T> | undefined) => number>;
     readonly "PATH_AdvanceUnitAlongPath": EngineFunction<(this: void, pUnit: U<T> | undefined, pExternalPath: number) => number>;
-    /** Cannot be overridden: a parameter or its result is a record passed by value. */
-    readonly "PATH_CheckCollisionOnStep": RefusedFunction;
+    readonly "PATH_CheckCollisionOnStep": EngineFunction<(this: void, tNewPos: { nX: number; nY: number }, tOldPos: { nX: number; nY: number }, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "PATH_CheckIfTargetReached": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "PATH_CheckPathCollision": EngineFunction<(this: void, pUnit: U<T> | undefined, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "PATH_CheckPathPointsInRoom": EngineFunction<(this: void, pPath: P<T, "D2DynamicPathStrc"> | undefined) => void>;
@@ -7095,10 +7086,8 @@ export interface NS_D2Common_PATH_Path<T extends Tier> {
     readonly "PATH_GetScreenVelocity": EngineFunction<(this: void, pUnit: U<T> | undefined, pnVelocityX: P<T, "int"> | undefined, pnVelocityY: P<T, "int"> | undefined) => void>;
     readonly "PATH_GetTargetCoordinates": EngineFunction<(this: void, nDirIndex: number, pnOutX: P<T, "int32_t"> | undefined, pnOutY: P<T, "int32_t"> | undefined, nStepIndex: number) => void>;
     readonly "PATH_HasReachedTarget": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
-    /** Cannot be overridden: a parameter or its result is a record passed by value. */
-    readonly "PATH_MoveObjectToPosition": RefusedFunction;
-    /** Cannot be overridden: a parameter or its result is a record passed by value. */
-    readonly "PATH_MoveUnitToPosition": RefusedFunction;
+    readonly "PATH_MoveObjectToPosition": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, tTargetPos: { nX: number; nY: number }, pPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
+    readonly "PATH_MoveUnitToPosition": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, tTargetPos: { nX: number; nY: number }, pPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "PATH_MoveUnitToRoomPosition": EngineFunction<(this: void, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined, dwUnused: U<T> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, wPosX: number, wPosY: number) => number>;
     readonly "PATH_MoveUnitToUnitPosition": EngineFunction<(this: void, pUnit: U<T> | undefined, pTargetUnit: U<T> | undefined) => void>;
     readonly "PATH_RecalculatePath": EngineFunction<(this: void, pUnit: U<T> | undefined, bHasTargetUnit: number) => number>;
@@ -12972,8 +12961,7 @@ export interface NS_D2Launch_CharSel<T extends Tier> {
     readonly "MAINMENU_CharSelScrollbarCallback": EngineFunction<(this: void, pControl: P<T, "D2ControlStrc"> | undefined) => number>;
     readonly "MAINMENU_OnPressDestroyFormListIfExpansion": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
     readonly "MAINMENU_OnPressShowExpansionCreditsPage": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
-    /** Cannot be overridden: a parameter or its result is a record passed by value. */
-    readonly "SAVEFILE_ParseSaveData": RefusedFunction;
+    readonly "SAVEFILE_ParseSaveData": EngineFunction<(this: void, szRealmName: P<T, "char"> | undefined, szCharacterName: P<T, "char"> | undefined, aSaveData: P<T, "char"> | undefined, dwRealmParam: number, ftLastWriteTime: { dwLowDateTime: number; dwHighDateTime: number }) => number>;
     readonly "SelectCharHandler": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
     readonly "StaticInit_pBetaRealmNames": EngineFunction<(this: void) => void>;
     readonly "UIMENU_AreYouSureWouWantToDeleteThisCharacter": EngineFunction<(this: void) => void>;

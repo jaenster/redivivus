@@ -62,11 +62,11 @@ function rawLayer(kinds: string, pointees: string[], fn: Fn): Fn {
     const nParams = kinds.length - 1;
     const toCdata = (k: string, name: string, v: unknown) => {
         if (v === undefined) return undefined;
-        if (k === "n" || k === "b") return v;
+        if (k === "n" || k === "b" || k === "c") return v;
         return f.cast(pointerType(name), v);
     };
     const fromCdata = (k: string, v: unknown): unknown => {
-        if (k === "n" || k === "b" || v === undefined) return v;
+        if (k === "n" || k === "b" || k === "c" || v === undefined) return v;
         if ((type(v) as string) === "cdata") return tonumber(f.cast(uintptr, v));
         return v;
     };

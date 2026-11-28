@@ -1159,6 +1159,55 @@ void D2LuaOv_End(D2LuaOvFrame* f) {
     }
 }
 
+// --- records by value -------------------------------------------------------------------------------
+
+void D2LuaOv_PushRecordArg(D2LuaOvFrame* f) {
+    lua_createtable(f->L, 0, 4);
+    f->nArgs++;
+}
+
+void D2LuaOv_NewRecord(lua_State* L) {
+    lua_createtable(L, 0, 4);
+}
+
+void D2LuaOv_RecordSetNumber(lua_State* L, const char* pszField, double n) {
+    lua_pushnumber(L, n);
+    lua_setfield(L, -2, pszField);
+}
+
+void D2LuaOv_RecordSetInteger(lua_State* L, const char* pszField, int64_t n) {
+    lua_pushnumber(L, n >= INT32_MIN && n <= INT32_MAX ? (lua_Number)(int32_t)n : (lua_Number)n);
+    lua_setfield(L, -2, pszField);
+}
+
+bool D2LuaOv_RecordGet(lua_State* L, int i, const char* pszField, int nBits, double* pn, int64_t* pk) {
+    if (i < 0) {
+        i = lua_gettop(L) + i + 1;
+    }
+    if (lua_type(L, i) != LUA_TTABLE) {
+        return false;
+    }
+    lua_getfield(L, i, pszField);  // a plain table a mod made: rawget would not see a metatable, getfield is what Lua code sees
+    bool bOk = lua_type(L, -1) == LUA_TNUMBER;
+    if (bOk) {
+        *pn = lua_tonumber(L, -1);
+        bOk = nBits == 0 || ToInteger(*pn, nBits, pk);
+    }
+    lua_pop(L, 1);
+    return bOk;
+}
+
+bool D2LuaOv_ResultRecordFailed(D2LuaOvFrame* f, const char* pszField) {
+    char sz[160];
+    snprintf(sz, sizeof(sz), "a record without a number of its type in field '%s'", pszField);
+    return ResultFailed(f, sz);
+}
+
+void D2LuaOv_ArgRecordFailed(lua_State* L, D2LuaOvFrame* f, int i, const char* pszField) {
+    luaL_error(L, "next: argument %d of %s must be a record (a table) with a number of its type in field '%s'", i + 1,
+               Reg().aById[(size_t)f->nId]->pszPath, pszField);
+}
+
 // --- next() at the bottom --------------------------------------------------------------------------------
 
 D2LuaOvFrame* D2LuaOv_CallFrame(lua_State* L, int nId, int nArgs) {

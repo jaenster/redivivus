@@ -76,6 +76,15 @@ int __stdcall Area(FixturePoint p) {
     return p.x * p.y;
 }
 
+FixturePoint __fastcall Swap(FixturePoint p, int k) {
+    FixturePoint q = { p.y + k, p.x + k };
+    return q;
+}
+
+int __stdcall Total(FixtureThing t) {
+    return t.nValue + t.aData[0];
+}
+
 int __fastcall Fail(int a) {
     return a;
 }

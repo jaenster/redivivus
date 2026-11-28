@@ -17,7 +17,7 @@ return { default = mod.defineMod({
         shared.log("variadic", ok, err)
         ok, err = pcall(function() engine.TestShared.Inlined.override(function(next, a) return 0 end) end)
         shared.log("inlined", ok, err)
-        ok, err = pcall(function() engine.TestShared.Area.override(function(next, p) return 0 end) end)
+        ok, err = pcall(function() engine.TestShared.Total.override(function(next, p) return 0 end) end)
         shared.log("byvalue", ok, err)
         shared.log("server only", engine.TestServer ~= nil, "client only", engine.TestClient ~= nil)
         shared.log("unknown", engine.TestShared.NoSuch, engine.NoModule)

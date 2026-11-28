@@ -65,7 +65,88 @@ const SYSTEM_RECORDS = new Set(["RECT", "POINT", "SIZE", "MSG", "GUID", "IID", "
     "SYSTEMTIME", "CRITICAL_SECTION", "OVERLAPPED", "WIN32_FIND_DATAA", "PALETTEENTRY", "RGBQUAD", "BITMAPINFOHEADER", "sockaddr_in",
     "sockaddr", "in_addr", "fd_set", "timeval", "VARIANT", "DDSURFACEDESC", "DDSURFACEDESC2", "DDPIXELFORMAT", "WAVEFORMATEX", "tm", "FILE"]);
 
-export type TypeIndex = { typedefs: Map<string, string>; enums: Set<string>; records: Set<string> };
+export type TypeIndex = { typedefs: Map<string, string>; enums: Set<string>; records: Set<string>;
+    fields?: Map<string, Field[] | null> };
+// A record's data members in order (null: not a plain record of scalars, e.g. one with an array or a
+// union). A record passed by value whose members are all numbers or booleans is copied to and from
+// Lua as a table of them (kind c).
+export type Field = { name: string; type: string };
+
+// The Win32 records the platform headers define (Windows' and Win32Posix's alike), by their typedef names.
+const SYSTEM_FIELDS: Record<string, Field[]> = {
+    POINT: [{ name: "x", type: "LONG" }, { name: "y", type: "LONG" }],
+    SIZE: [{ name: "cx", type: "LONG" }, { name: "cy", type: "LONG" }],
+    RECT: [{ name: "left", type: "LONG" }, { name: "top", type: "LONG" }, { name: "right", type: "LONG" }, { name: "bottom", type: "LONG" }],
+    FILETIME: [{ name: "dwLowDateTime", type: "DWORD" }, { name: "dwHighDateTime", type: "DWORD" }],
+    LARGE_INTEGER: [{ name: "QuadPart", type: "LONGLONG" }],
+};
+
+// The data members of every "struct Name { ... }" in a file: statements at the body's own level
+// that are a type and a name. Constructors, methods and operators are skipped; an array, a bit
+// field, a nested record or a union makes the record not plain.
+export function readRecordFields(text: string, out: Map<string, Field[] | null>): void {
+    const t = blank(text);
+    const re = /\b(struct|union|class)\s+(\w+)\s*(?::[^{;]*)?\{/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(t))) {
+        let depth = 1;
+        let i = re.lastIndex;
+        const start = i;
+        while (i < t.length && depth > 0) {
+            if (t[i] === "{") depth++;
+            else if (t[i] === "}") depth--;
+            i++;
+        }
+        if (out.has(m[2])) continue;
+        if (m[1] === "union") {
+            out.set(m[2], null);
+            continue;
+        }
+        const body = t.slice(start, i - 1);
+        const fields: Field[] = [];
+        let plain = true;
+        let d = 0;
+        let stmt = "";
+        for (const ch of body) {
+            if (ch === "{") {
+                d++;
+                if (d === 1 && !/\)\s*(const)?\s*(:.*)?$/s.test(stmt.trim())) plain = false;  // a nested record
+                continue;
+            }
+            if (ch === "}") {
+                d--;
+                if (d === 0) stmt = "";
+                continue;
+            }
+            if (d > 0) continue;
+            if (ch === ";") {
+                const st = stmt.replace(/\s+/g, " ").trim().replace(/^(public|private|protected)\s*:\s*/, "");
+                stmt = "";
+                if (!st.length || /\(|\boperator\b|^(typedef|using|static|friend|enum|template)\b/.test(st)) continue;
+                // "int x, y": one type, several names
+                const parts = st.split(",").map((x) => x.trim());
+                const f = /^(.*?[\s*&])(\w+)$/.exec(parts[0]);
+                if (!f || /[\[:]/.test(st) || parts.slice(1).some((x) => !/^\w+$/.test(x))) {
+                    plain = false;
+                    continue;
+                }
+                for (const name of [f[2], ...parts.slice(1)]) fields.push({ name, type: f[1].trim() });
+            } else stmt += ch;
+        }
+        out.set(m[2], plain && fields.length ? fields : null);
+    }
+}
+
+// The plain record a by-value type names, with its scalar fields, or undefined.
+export function plainRecord(type: string, idx: TypeIndex): { name: string; cpp: string; fields: Field[] } | undefined {
+    const name = lastName(norm(type));
+    const sys = SYSTEM_FIELDS[name];
+    if (sys) return { name, cpp: `::${name}`, fields: sys };
+    const fields = idx.fields?.get(name);
+    if (!fields) return undefined;
+    if (!fields.every((f) => "nb".includes(kindOf(f.type, idx)))) return undefined;
+    return { name, cpp: `::${name}`, fields };
+}
 
 function norm(t: string): string {
     return t.replace(/\b(const|volatile|struct|class|union|enum|typename|__restrict|restrict)\b/g, " ")
@@ -124,6 +205,7 @@ export type Entry = {
     inHeader: string | undefined;  // the header defining it (inline functions)
     extraConditions?: string[];    // conditions its table entry adds (inheritedConditions)
     member?: { cls: string; isConst: boolean };  // a non-static member function: self comes first
+    records?: Map<number, { name: string; cpp: string; fields: Field[] }>;  // kinds position -> the plain record copied there
 };
 
 // The class bodies of the headers: for each class (template or not) the names of its static member
@@ -214,7 +296,12 @@ export function readTree(root: string): Registry {
     // Inline definitions in headers, by name.
     const headerDefs = new Map<string, { file: string; head: FunctionHead }[]>();
     const classes: ClassIndex = new Map();
-    for (const h of headers) readClasses(fs.readFileSync(path.join(root, h), "utf8"), classes);
+    index.fields = new Map();
+    for (const h of headers) {
+        const text = fs.readFileSync(path.join(root, h), "utf8");
+        readClasses(text, classes);
+        readRecordFields(text, index.fields);
+    }
     for (const h of headers) {
         const s = readScan(path.join(root, h), cache);
         for (const [k, v] of s.typedefs) if (!index.typedefs.has(k)) index.typedefs.set(k, v);
@@ -407,7 +494,15 @@ function makeEntry(unit: string, module: string, head: FunctionHead, mf: MapFunc
         const statics = classes?.get(classBase(qualifiedParts[qualifiedParts.length - 1]));
         if (statics && !statics.has(fname) && !head.isStatic) member = { cls, isConst: head.constQualified === true };
     }
-    const kinds = [kindOf(head.ret, index), ...(member ? ["p"] : []), ...head.params.map((p) => kindOf(p.type, index))].join("");
+    const types = [head.ret, ...(member ? [""] : []), ...head.params.map((p) => p.type)];
+    const records = new Map<number, { name: string; cpp: string; fields: Field[] }>();
+    const kinds = types.map((t, i) => {
+        if (member && i === 1) return "p";
+        const k = kindOf(t, index);
+        const rec = k === "x" ? plainRecord(t, index) : undefined;
+        if (rec) records.set(i, rec);
+        return rec ? "c" : k;
+    }).join("");
     let refused: number = REFUSAL.OK;
     if (head.variadic) refused = REFUSAL.VARIADIC;
     else if (head.forceInline) refused = REFUSAL.INLINED;
@@ -429,6 +524,7 @@ function makeEntry(unit: string, module: string, head: FunctionHead, mf: MapFunc
         address: mf.address,
         inHeader,
         member,
+        records: records.size ? records : undefined,
     };
 }
 
@@ -479,6 +575,17 @@ function wrapConds(conds: string[], body: string[]): string[] {
 export function unitCpp(unit: string, entries: Entry[], declared: Map<string, number>): string {
     const sym = symbolOf(unit);
     const out: string[] = [HEADER, `#include ${cString(unit)}`, "#if D2_FEATURE_MODS", '#include "Redivivus/Lua/d2_lua_override_gen.h"', ""];
+    // The plain records this unit's functions take or return by value: copied as tables of their fields.
+    const recs = new Map<string, { cpp: string; fields: Field[] }>();
+    for (const e of entries) {
+        if (e.refused !== REFUSAL.OK) continue;
+        for (const r of e.records?.values() ?? []) recs.set(r.cpp, r);
+    }
+    for (const [cpp, r] of [...recs].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+        out.push(`template <> struct D2LuaOv::Record<${cpp}> {`, `    static constexpr int kFields = ${r.fields.length};`,
+            `    template <class V> static void Each(${cpp}& r, V&& v) { ${r.fields.map((f) => `v(${cString(f.name)}, r.${f.name});`).join(" ")} }`, "};");
+    }
+    if (recs.size) out.push("");
     // Names that need a cast: the same name defined twice in one namespace under the same conditions.
     const count = new Map<string, number>();
     for (const e of entries) {
@@ -546,8 +653,10 @@ function pointee(type: string): string {
     return n || "void";
 }
 
-function tsType(kind: string, type: string, shared: boolean): string {
+function tsType(kind: string, type: string, shared: boolean, record?: { fields: Field[] }): string {
     switch (kind) {
+    case "c":
+        return `{ ${(record?.fields ?? []).map((f) => `${f.name}: number`).join("; ")} }`;
     case "n":
         return "number";
     case "b":
@@ -654,8 +763,8 @@ export function engineTs(entries: Entry[]): string {
             }
             const shared = (e.side & SIDE_SERVER) !== 0 && (e.side & SIDE_CLIENT) !== 0;
             const types = kindTypes(e);
-            const params = ["this: void", ...e.paramNames.map((n, i) => `${n}: ${tsType(e.kinds[i + 1], types[i + 1], shared)}`)].join(", ");
-            const ret = tsType(e.kinds[0], e.head.ret, shared);
+            const params = ["this: void", ...e.paramNames.map((n, i) => `${n}: ${tsType(e.kinds[i + 1], types[i + 1], shared, e.records?.get(i + 1))}`)].join(", ");
+            const ret = tsType(e.kinds[0], e.head.ret, shared, e.records?.get(0));
             out.push(`    readonly ${JSON.stringify(fname)}: EngineFunction<(${params}) => ${ret}>;`);
         }
         out.push("}");
@@ -710,6 +819,8 @@ export function fixtureOutputs(root: string, lua: string): Map<string, string> {
     const heads = [...sc.functions.filter((f) => f.definition), ...sh.functions.filter((f) => f.definition)];
     const classes: ClassIndex = new Map();
     readClasses(fs.readFileSync(path.join(root, header), "utf8"), classes);
+    index.fields = new Map();
+    readRecordFields(fs.readFileSync(path.join(root, header), "utf8"), index.fields);
     const entries: Entry[] = heads.map((h) => {
         const module = h.namespace[0];
         const e = makeEntry(unit, module, h, { name: h.name, address: "0" }, undefined, index, classes);
