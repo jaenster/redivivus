@@ -226,6 +226,16 @@ export function scan(src: string): ScanResult {
     const conds: string[] = [];
     let buf = "";
     let bufLine = 1;
+    let bufDepth = 0;  // how many #if levels were open when the statement in buf began
+    // A head split over #if/#else branches ("#if A / head1 / #else / head2 / #endif / { body }"): each
+    // branch's head with its own conditions, completed by the brace or semicolon that follows.
+    let alternatives: { text: string; conds: string[]; line: number }[] = [];
+    const stash = () => {
+        if (scopes.every((s) => s.kind !== "other") && buf.trim().length && bufDepth >= conds.length && conds.length) {
+            alternatives.push({ text: buf, conds: [...conds], line: bufLine });
+            buf = "";
+        }
+    };
     let line = 1;
     let i = 0;
     const n = text.length;
@@ -265,12 +275,17 @@ export function scan(src: string): ScanResult {
                     const [, kw, rest] = d;
                     if (kw === "if" || kw === "ifdef" || kw === "ifndef") conds.push(kw === "if" ? `#if ${rest}` : `#${kw} ${rest}`);
                     else if (kw === "elif") {
+                        stash();
                         const top = conds.pop() ?? "#if 1";
                         conds.push(`${negate(top)} && (${rest})`);
                     } else if (kw === "else") {
+                        stash();
                         const top = conds.pop() ?? "#if 1";
                         conds.push(negate(top));
-                    } else if (kw === "endif") conds.pop();
+                    } else if (kw === "endif") {
+                        stash();
+                        conds.pop();
+                    }
                 }
                 i = end;
                 continue;
@@ -291,7 +306,20 @@ export function scan(src: string): ScanResult {
             i++;
             continue;
         }
+        if (c === "{" && !buf.trim().length && alternatives.length) {
+            for (const a of alternatives) {
+                const h = a.text.trim();
+                const parsed = /\)\s*(const|noexcept|override|final|throw\s*\(\s*\))*\s*$/.test(h) ? parseHead(h) : null;
+                if (parsed) functions.push({ ...parsed, namespace: nsPath(), conditions: a.conds, line: a.line, definition: true });
+            }
+            alternatives = [];
+            scopes.push({ kind: "other" });
+            i++;
+            bufLine = line;
+            continue;
+        }
         if (c === "{") {
+            alternatives = [];
             const head = buf.trim().replace(/^(D2_PACKED_END\s*)+/, "").trim();
             const ns = /(?:^|\s)(?:inline\s+)?namespace\s*([\w:]*)\s*$/.exec(head);
             if (ns) {
@@ -324,6 +352,7 @@ export function scan(src: string): ScanResult {
             continue;
         }
         if (c === ";") {
+            alternatives = [];
             const stmt = buf.trim().replace(/^(D2_PACKED_END\s*)+/, "").trim();
             note(stmt);
             if (/\)\s*(const|noexcept|override|final|throw\s*\(\s*\)|__attribute__\s*\(\(.*\)\))*\s*$/.test(stmt) && !/^(typedef|using|struct|class|enum|union)\b/.test(stmt)) {
@@ -336,7 +365,10 @@ export function scan(src: string): ScanResult {
             bufLine = line;
             continue;
         }
-        if (!buf.trim().length) bufLine = line;
+        if (!buf.trim().length) {
+            bufLine = line;
+            if (c.trim().length) bufDepth = conds.length;
+        }
         buf += c;
         i++;
     }
