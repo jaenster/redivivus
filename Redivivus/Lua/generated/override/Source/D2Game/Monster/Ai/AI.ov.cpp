@@ -152,7 +152,7 @@ namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8376 = &AITHINK_Fn1_Froz
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8377 = &AITHINK_Fn1_BloodLord; }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8378 = &AITHINK_Fn1_Spirit; }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8379 = &AITHINK_Fn1_Smith; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8380 = &MONSTERAI_CheckAdjacentUnit; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8380 = static_cast<void MONSTERAI_CheckAdjacentUnit(D2UnitStrc * pUnit, D2UnitStrc * * ppUnit) void (__stdcall *)(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *, D2UnitStrc * *)>(&MONSTERAI_CheckAdjacentUnit); }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8381 = &HirelingFollowOwnerAction; }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8382 = &AI_Pet_ExecuteMovementBehavior; }
 namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8383 = &AI_Pet_EvaluateMovementPriority; }
@@ -527,7 +527,7 @@ D2LUA_OV_CHECK("D2Game.Monster.AI.AITHINK_Fn1_FrozenHorror", ::D2Game::Monster::
 D2LUA_OV_CHECK("D2Game.Monster.AI.AITHINK_Fn1_BloodLord", ::D2Game::Monster::AI::d2lua_ov_8377, "vpwp");
 D2LUA_OV_CHECK("D2Game.Monster.AI.AITHINK_Fn1_Spirit", ::D2Game::Monster::AI::d2lua_ov_8378, "vpwp");
 D2LUA_OV_CHECK("D2Game.Monster.AI.AITHINK_Fn1_Smith", ::D2Game::Monster::AI::d2lua_ov_8379, "vpwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_CheckAdjacentUnit", ::D2Game::Monster::AI::d2lua_ov_8380, "vwp");
+static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2Game::Monster::AI::d2lua_ov_8380)::Kinds()), "D2Game.Monster.AI.MONSTERAI_CheckAdjacentUnit takes or returns a record by value");
 D2LUA_OV_CHECK("D2Game.Monster.AI.HirelingFollowOwnerAction", ::D2Game::Monster::AI::d2lua_ov_8381, "npwwnnnn");
 D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Pet_ExecuteMovementBehavior", ::D2Game::Monster::AI::d2lua_ov_8382, "npwwnnnn");
 D2LUA_OV_CHECK("D2Game.Monster.AI.AI_Pet_EvaluateMovementPriority", ::D2Game::Monster::AI::d2lua_ov_8383, "npwwwnpnn");
@@ -903,7 +903,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(8377, "D2Game.Monster.AI.AITHINK_Fn1_BloodLord", ::D2Game::Monster::AI::d2lua_ov_8377, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
     D2LUA_OV(8378, "D2Game.Monster.AI.AITHINK_Fn1_Spirit", ::D2Game::Monster::AI::d2lua_ov_8378, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
     D2LUA_OV(8379, "D2Game.Monster.AI.AITHINK_Fn1_Smith", ::D2Game::Monster::AI::d2lua_ov_8379, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8380, "D2Game.Monster.AI.MONSTERAI_CheckAdjacentUnit", ::D2Game::Monster::AI::d2lua_ov_8380, 2, "vwp", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV_REFUSED(8380, "D2Game.Monster.AI.MONSTERAI_CheckAdjacentUnit", D2LuaOv::Address(::D2Game::Monster::AI::d2lua_ov_8380), 2, "xpwwp", 2),
     D2LUA_OV(8381, "D2Game.Monster.AI.HirelingFollowOwnerAction", ::D2Game::Monster::AI::d2lua_ov_8381, 2, "npwwnnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(8382, "D2Game.Monster.AI.AI_Pet_ExecuteMovementBehavior", ::D2Game::Monster::AI::d2lua_ov_8382, 2, "npwwnnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(8383, "D2Game.Monster.AI.AI_Pet_EvaluateMovementPriority", ::D2Game::Monster::AI::d2lua_ov_8383, 2, "npwwwnpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc|D2AiParamStrc"),

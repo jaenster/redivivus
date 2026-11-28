@@ -9697,7 +9697,8 @@ export interface NS_D2Game_Monster_AI<T extends Tier> {
     readonly "MONSTERAI_CanTargetUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pTarget: U<T> | undefined) => number>;
     readonly "MONSTERAI_CastItemEffectSkill": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number, nSubSkill: number, nCoordX: number, nCoordY: number, nParam2: number) => number>;
     readonly "MONSTERAI_CastSkillAtRandomOffset": EngineFunction<(this: void, pUnit: U<T> | undefined, nRange: number, eSkill: number, nSkillMode: number) => void>;
-    readonly "MONSTERAI_CheckAdjacentUnit": EngineFunction<(this: void, pUnit: U<T> | undefined, ppUnit: P<T, "D2UnitStrc"> | undefined) => void>;
+    /** Cannot be overridden: a parameter or its result is a record passed by value. */
+    readonly "MONSTERAI_CheckAdjacentUnit": RefusedFunction;
     readonly "MONSTERAI_CommandMoveToCoords": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nX: number, nY: number) => number>;
     readonly "MONSTERAI_CommandMoveToCoordsRetry": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nX: number, nY: number) => number>;
     readonly "MONSTERAI_CommandMoveToPosition": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nTargetX: number, nTargetY: number, nUnitMode: number) => void>;
