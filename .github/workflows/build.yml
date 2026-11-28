@@ -115,6 +115,102 @@ jobs:
           ninja -C build64 d2host
           x86_64-w64-mingw32-objdump -f build64/d2host.exe | grep -q 'pei-x86-64'
 
+  # The modern macOS build (cmake/mac-appleclang.cmake, cmake/mac-modern.cmake): Apple clang from
+  # the runner's Xcode, arm64, SDL3 from Homebrew, D2OpenGL linked in. It builds the game, the
+  # .app bundle and the Win32Posix tests, runs the tests headless, and checks the bundle's
+  # signature and that nothing in it still points into Homebrew. No MPQs, so the game itself
+  # is not started. The 1.14d Mac build (cmake/mac-i386-clang425.cmake) needs Apple clang 4.2.5
+  # for i386, which no hosted runner has, so it is not built here.
+  macos-arm64:
+    runs-on: macos-15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      HOMEBREW_NO_ANALYTICS: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      # Homebrew's download cache: the bottles are fetched once per runner image and
+      # formula version, then installed from the cache.
+      - name: Restore the Homebrew downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/Homebrew/downloads
+          key: brew-macos-arm64-${{ runner.os }}-${{ hashFiles('.github/workflows/build.yml') }}
+          restore-keys: brew-macos-arm64-${{ runner.os }}-
+
+      - name: Install SDL3, ninja and ccache
+        run: brew install sdl3 ninja ccache
+
+      - name: Restore the compile cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-macos-arm64-${{ github.sha }}
+          restore-keys: ccache-macos-arm64-
+
+      - name: Configure
+        run: |
+          xcode="$(xcode-select -p)"
+          echo "Xcode: $xcode"; xcrun clang --version | head -1
+          cmake -G Ninja -S . -B build-modern \
+            -DCMAKE_TOOLCHAIN_FILE=cmake/mac-appleclang.cmake -DD2_XCODE="$xcode" \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache
+
+      - name: Build the game, the bundle and the tests
+        run: |
+          export CCACHE_DIR=$HOME/.cache/ccache CCACHE_MAXSIZE=2G CCACHE_COMPRESS=true
+          ccache -z
+          ninja -C build-modern d2_modern_objs d2_modern d2_modern_app \
+            d2_win32posix_test d2_win32posix_crt_test d2_mpqdir_test d2_smem_test \
+            d2_sockets_test d2_directsound_test d2_uni_test
+          ccache -s
+
+      # Headless: SDL's dummy audio and video drivers, no window and no sound device.
+      - name: Run the tests
+        env:
+          SDL_AUDIO_DRIVER: dummy
+          SDL_VIDEO_DRIVER: dummy
+        run: |
+          set -e
+          for t in d2_win32posix_test d2_win32posix_crt_test d2_mpqdir_test d2_smem_test \
+                   d2_sockets_test d2_directsound_test d2_uni_test; do
+            echo "::group::$t"
+            ./build-modern/$t
+            echo "::endgroup::"
+          done
+
+      - name: Check the bundle
+        run: |
+          app="build-modern/Diablo II.app"
+          exe="$app/Contents/MacOS/Diablo II"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          lipo -archs "$exe" | grep -qw arm64
+          bad=0
+          for f in "$exe" "$app"/Contents/Frameworks/*.dylib; do
+            otool -L "$f"
+            if otool -L "$f" | tail -n +2 | grep -E '/opt/homebrew|/usr/local'; then
+              echo "::error::$f links a library outside the bundle and the system"; bad=1
+            fi
+            if otool -l "$f" | grep -A2 LC_RPATH | grep -E 'path (/opt/homebrew|/usr/local)'; then
+              echo "::error::$f keeps a Homebrew rpath"; bad=1
+            fi
+          done
+          exit $bad
+
+      # Zipped with ditto: an artifact upload keeps neither the executable bit nor the
+      # bundle's symlinks, and the signature covers both.
+      - name: Pack the bundle
+        run: ditto -c -k --keepParent "build-modern/Diablo II.app" "build-modern/Diablo II-macos-arm64.zip"
+
+      - name: Keep the bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: diablo-ii-macos-arm64
+          path: build-modern/Diablo II-macos-arm64.zip
+          retention-days: 7
+          compression-level: 0
+
   # Visual Studio 2026 (cl 19.5x): the CMakePresets.json debugging build, x86 and x64.
   # Build only, nothing runs and nothing is published. The 64-bit game executable reads
   # FFmpeg's struct layouts at compile time (Redivivus/x64/), so the headers of a Windows

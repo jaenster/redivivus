@@ -131,6 +131,7 @@ Source/D2Client/UI/EscMenu	D2Client::UI::EscMenu::ESCMENU_FreeLoadedImages_HaltT
 Source/D2Client/UI/Help	D2Client::UI::Help::HELP_SetUIVarW	16 insns
 Source/D2Client/UI/Help	__EnColor::operator?	3 insns
 Source/D2Client/UI/Inv	_alldiv	20 insns
+Source/D2Client/UI/Inv	D2Client::UI::Inv::GetClassIdInline	6 insns
 Source/D2Client/UI/QuestLog	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/UI/ShowItems	D2Client::UI::ShowItems::FlagBit_D2UnitStrc_eUnitFlagsEx_7	7 insns
 Source/D2Client/UI/SkillDesc	_alldiv	20 insns
@@ -171,6 +172,7 @@ Source/D2Client/Unit/CUnit	D2Client::UNIT::CUnit::FlagBit_D2UnitStrc_eUnitFlagsE
 Source/D2Client/Unit/CUnit	D2Client::UNIT::CUnit::FlagBit_D2UnitStrc_eUnitFlags_21	7 insns
 Source/D2Client/Unit/CUnit	D2Client::GetTypeInline	6 insns
 Source/D2Client/Unit/CUnit	D2Client::UNIT::CUnit::GetClassIdInline	6 insns
+Source/D2Client/Unit/CUnit	D2Client::UNIT::CUnit::GetGUIDInline	6 insns
 Source/D2Client/Unit/CUnit	D2Client::UNIT::CUnit::FlagBit_D2UnitStrc_eUnitFlags_1	7 insns
 Source/D2Client/Unit/CUnit	D2Client::UNIT::CUnit::FlagBit_D2UnitStrc_eUnitFlagsEx_7	7 insns
 Source/D2Client/Unit/CUnit	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
@@ -417,10 +419,12 @@ Source/D2Game/Monster/Ai/AI	D2Game::Monster::AI::GetGUIDInline	6 insns
 Source/D2Game/Monster/Ai/AI	D2Game::Monster::AI::GetClassIdInline	6 insns
 Source/D2Game/Monster/Ai/AI	D2Game::Monster::AI::FlagBit_D2UnitStrc_eUnitFlags_30	7 insns
 Source/D2Game/Monster/Ai/AI	D2Game::Monster::AI::MonStatsFlagBit	17 insns
+Source/D2Game/Monster/Ai/AI	D2Game::Monster::AI::GetAnimModeInline	6 insns
 Source/D2Game/Monster/Ai/AI	D2Game::Monster::AI::FlagBit_D2UnitStrc_eUnitFlags_9	7 insns
 Source/D2Game/Monster/Ai/AI	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Monster/Ai/AI	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Game/Monster/Ai/Baal	D2_StormNextLink	12 insns
+Source/D2Game/Monster/Ai/Baal	D2Game::Monster::AI::Baal::GetTypeInline	6 insns
 Source/D2Game/Monster/Ai/Baal	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Monster/Ai/Baal	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Game/Monster/Ai/BloodRaven	D2_StormNextLink	12 insns
@@ -653,6 +657,7 @@ Source/D2Game/Skills/SkillDruid	D2Game::SKILLS::SkillDruid::SKILLDRUID_Abs	4 ins
 Source/D2Game/Skills/SkillEMonst	D2_StormNextLink	12 insns
 Source/D2Game/Skills/SkillEMonst	_alldiv	20 insns
 Source/D2Game/Skills/SkillEMonst	D2Game::SKILLS::SkillEMonst::GetTypeInline	6 insns
+Source/D2Game/Skills/SkillEMonst	D2Game::SKILLS::SkillEMonst::GetClassIdInline	6 insns
 Source/D2Game/Skills/SkillItem	D2_StormNextLink	12 insns
 Source/D2Game/Skills/SkillItem	_alldiv	20 insns
 Source/D2Game/Skills/SkillItem	D2Game::SKILLS::SkillItem::GetClassIdInline	6 insns
@@ -790,6 +795,7 @@ Source/D2MCPClient/Src/McpConnect	d2_load24	8 insns
 Source/D2Multi/OOGUtilities	strchr	4 insns
 Source/D2Multi/Src/ChatDlg	_allmul	20 insns
 Source/D2Multi/Src/ChatDlg	U_FILETIME::$d2_bits_as::operator?	3 insns
+Source/D2Multi/Src/ComCallback	D2Multi::ComCallback::COMCALLBACK_GetAccountName	10 insns
 Source/D2Win/Src/D2WinButton	TD2UIMsgLParamUnion::$d2_bits_as::operator?	2 insns
 Source/D2Win/Src/D2WinEditBox	d2_load24	8 insns
 Source/D2Win/Src/D2WinPopup	d2_load24	8 insns

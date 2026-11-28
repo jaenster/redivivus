@@ -16,7 +16,48 @@
 #include "d2_pcmout.h"
 
 #include <stdint.h>
+#if !defined(_WIN32)
+// The modern macOS build (cmake/mac-modern.cmake): the file calls are Win32Posix's, which has
+// SetFilePointer and GetFileSize with their high words but not the ...Ex forms, and spells none
+// of the file constants; the clock is the monotonic one.
+#include "Source/D2Headers/d2_platform.h"
+#include <time.h>
+
+#ifndef INVALID_HANDLE_VALUE
+#define INVALID_HANDLE_VALUE ((HANDLE)(intptr_t)-1)
+#endif
+#define GENERIC_READ 0x80000000u
+#define FILE_SHARE_READ 1
+#define OPEN_EXISTING 3
+#define FILE_BEGIN 0
+#define FILE_CURRENT 1
+
+static inline BOOL SetFilePointerEx(HANDLE hFile, LARGE_INTEGER liMove, LARGE_INTEGER* pliNew, DWORD dwMethod) {
+    LONG nHigh = (LONG)(liMove.QuadPart >> 32);
+    SetLastError(0);
+    DWORD dwLow = SetFilePointer(hFile, (LONG)(uint32_t)liMove.QuadPart, &nHigh, dwMethod);
+    if (dwLow == 0xffffffffu && GetLastError() != 0) return FALSE;
+    if (pliNew) pliNew->QuadPart = (long long)((uint64_t)(uint32_t)nHigh << 32 | dwLow);
+    return TRUE;
+}
+
+static inline BOOL GetFileSizeEx(HANDLE hFile, LARGE_INTEGER* pliSize) {
+    DWORD dwHigh = 0;
+    SetLastError(0);
+    DWORD dwLow = GetFileSize(hFile, &dwHigh);
+    if (dwLow == 0xffffffffu && GetLastError() != 0) return FALSE;
+    pliSize->QuadPart = (long long)((uint64_t)dwHigh << 32 | dwLow);
+    return TRUE;
+}
+
+static inline ULONGLONG GetTickCount64() {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (ULONGLONG)ts.tv_sec * 1000u + (ULONGLONG)(ts.tv_nsec / 1000000);
+}
+#else
 #include <windows.h>
+#endif
 
 class D2Media {
 public:
@@ -60,6 +101,9 @@ private:
 
     AVIOContext* m_pIo = nullptr;
     HANDLE m_hFile = nullptr;
+#if !defined(_WIN32)
+    bool m_bOwnFile = false;  // OpenPath opened m_hFile, and Close closes it
+#endif
     int64_t m_nBase = 0;
     int64_t m_nSize = 0;
     int64_t m_nPos = 0;

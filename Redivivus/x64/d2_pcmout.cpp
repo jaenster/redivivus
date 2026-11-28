@@ -4,6 +4,63 @@
 #include <stdlib.h>
 #include <string.h>
 
+#if !defined(_WIN32)
+#include <SDL3/SDL.h>
+
+bool D2PcmOut::Open(int nSampleRate, int nChannels) {
+    Close();
+    if (nSampleRate <= 0 || nChannels <= 0) return false;
+    if (!SDL_InitSubSystem(SDL_INIT_AUDIO)) return false;
+    m_bAudioInit = true;
+    SDL_AudioSpec spec;
+    spec.format = SDL_AUDIO_S16;
+    spec.channels = nChannels;
+    spec.freq = nSampleRate;
+    m_pStream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, nullptr, nullptr);
+    if (!m_pStream) {
+        Close();
+        return false;
+    }
+    m_nRate = nSampleRate;
+    m_nChannels = nChannels;
+    m_nQueuedFrames = 0;
+    SDL_ResumeAudioStreamDevice(m_pStream);
+    return true;
+}
+
+void D2PcmOut::Close() {
+    if (m_pStream) SDL_DestroyAudioStream(m_pStream);
+    m_pStream = nullptr;
+    if (m_bAudioInit) SDL_QuitSubSystem(SDL_INIT_AUDIO);
+    m_bAudioInit = false;
+    m_nQueuedFrames = 0;
+}
+
+bool D2PcmOut::Write(const int16_t* pSamples, int nFrames) {
+    if (!m_pStream || nFrames <= 0) return false;
+    int nBytes = nFrames * m_nChannels * (int)sizeof(int16_t);
+    if (!SDL_PutAudioStreamData(m_pStream, pSamples, nBytes)) return false;
+    m_nQueuedFrames += (uint64_t)nFrames;
+    return true;
+}
+
+// What has left the stream for the device. The device's own buffer (a few ms) is not
+// subtracted: SDL does not report it.
+double D2PcmOut::PositionMs() const {
+    if (!m_pStream || !m_nQueuedFrames) return -1.0;
+    int nQueued = SDL_GetAudioStreamQueued(m_pStream);
+    if (nQueued < 0) return -1.0;
+    uint64_t nLeft = (uint64_t)nQueued / ((uint64_t)m_nChannels * sizeof(int16_t));
+    uint64_t nPlayed = m_nQueuedFrames > nLeft ? m_nQueuedFrames - nLeft : 0;
+    return (double)nPlayed * 1000.0 / m_nRate;
+}
+
+bool D2PcmOut::IsPlaying() const {
+    return m_pStream && SDL_GetAudioStreamQueued(m_pStream) > 0;
+}
+
+#else
+
 bool D2PcmOut::Open(int nSampleRate, int nChannels) {
     Close();
     if (nSampleRate <= 0 || nChannels <= 0) return false;
@@ -96,3 +153,5 @@ bool D2PcmOut::IsPlaying() const {
     }
     return false;
 }
+
+#endif  // !defined(_WIN32)

@@ -34,8 +34,12 @@
 void FUN_002b6035(void);
 #endif
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
-// The modern Mac renders through D2OpenGL, as the 1.14d Intel Mac does.
+// The modern Mac renders through D2Uni, the software renderer, on SDL3; D2OpenGL, as the 1.14d
+// Intel Mac renders, once it is linked in (D2_RENDERER_OPENGL).
+#include "Source/D2Uni/D2Uni.h"
+#if D2_RENDERER_OPENGL
 #include "Source/D2OpenGL/Src/D2gfxRenderer.h"
+#endif
 #else
 #error "D2GFX.cpp: unsupported Mac architecture"
 #endif
@@ -330,8 +334,13 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
     // Mac 1.14d (002b4975, selector 003c817c): OpenGL at 5 is the only row.
     static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, nullptr, nullptr, nullptr, nullptr, &D2OpenGL::Renderer::OpenGLFunctionTable, nullptr }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::D2GFX_Initialize::RENDERER_RenderedFunctionsSelector");
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
-    // The modern Mac: OpenGL at 5 is the only row, as on the 1.14d Intel Mac.
-    static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, nullptr, nullptr, nullptr, nullptr, &D2OpenGL::Renderer::OpenGLFunctionTable, nullptr }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::D2GFX_Initialize::RENDERER_RenderedFunctionsSelector");
+#if D2_RENDERER_OPENGL
+    // The modern Mac: software (D2Uni on SDL3) at 2, and OpenGL at 5 as on the 1.14d Intel Mac.
+    static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, nullptr, &UniFunctionTable, nullptr, nullptr, &D2OpenGL::Renderer::OpenGLFunctionTable, nullptr }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::D2GFX_Initialize::RENDERER_RenderedFunctionsSelector");
+#else
+    // The modern Mac: software (D2Uni on SDL3) at 2 is the only row.
+    static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, nullptr, &UniFunctionTable, nullptr, nullptr, nullptr, nullptr }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::D2GFX_Initialize::RENDERER_RenderedFunctionsSelector");
+#endif
 #else
 #error "D2GFX.cpp: no video driver rows for this Mac architecture"
 #endif
@@ -1238,24 +1247,25 @@ BOOL __stdcall D2GFX_EndScene() {
     static double gdFrameStartTime = 0; D2_STATIC_GUARD(gdFrameStartTime, "D2gfx::D2GFX::D2GFX_EndScene::gdFrameStartTime");
     static unsigned int gbGammaRampInitialized_b; D2_STATIC_GUARD_BSS(gbGammaRampInitialized_b, "D2gfx::D2GFX::D2GFX_EndScene::gbGammaRampInitialized_b");
 
-    double dVar2;
     if (!(gbGammaRampInitialized_b & 1)) {
       gbGammaRampInitialized_b |= 1;
       gdFrameStartTime = D2GFX_CalculateGammaRamp();
     }
 
-    double dVar1 = D2GFX_CalculateGammaRamp();
-    if (dVar1 - gdFrameStartTime <= 5.0) {
-      DWORD dwMilliseconds;
-      dVar2 = 5.0 - (dVar1 - gdFrameStartTime) + gdFrameSleepRemainder;
-      dwMilliseconds = (DWORD)dVar2;
-      gdFrameSleepRemainder = dVar2 - (double)(int)dwMilliseconds;
-      if ((int)dwMilliseconds < 1 || (int)dwMilliseconds > 5) {
-        gdFrameSleepRemainder = 0.0;
+    double dFrameEndTime = D2GFX_CalculateGammaRamp();
+    if (dFrameEndTime - gdFrameStartTime <= 5.0) {
+      double dSleepTime = 5.0 - (dFrameEndTime - gdFrameStartTime) + gdFrameSleepRemainder;
+      int nMilliseconds = (int)dSleepTime;
+      gdFrameSleepRemainder = dSleepTime - nMilliseconds;
+      if (nMilliseconds > 0) {
+        if (nMilliseconds <= 5) {
+          Sleep(nMilliseconds);
+          gdFrameSleepRemainder -= D2GFX_CalculateGammaRamp() - dFrameEndTime - nMilliseconds;
+        } else {
+          gdFrameSleepRemainder = 0.0;
+        }
       } else {
-        /* DWORD dwMilliseconds for Sleep */ Sleep(dwMilliseconds);
-        dVar2 = D2GFX_CalculateGammaRamp();
-        gdFrameSleepRemainder -= dVar2 - dVar1 - (double)(int)dwMilliseconds;
+        gdFrameSleepRemainder = 0.0;
       }
     }
 

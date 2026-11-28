@@ -1261,51 +1261,47 @@ uint32_t __stdcall SStrCopy(char * szBufferOutput, char * szBufferInput, int32_t
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed GetStringLength
 uint32_t __stdcall SStrLen(char * szText) {
-    char* pStrPos;
-    char* szToCheck;
-    uint32_t dwZeroMask;
-    uint32_t dwSub;
-    uint32_t dwWord;
-    DWORD dwAlignTemp;
-    uint32_t dwAlignSaved;
-    char* pNext;
     D2_CHECKS_BEGIN;
     D2_CHECK(szText);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
     uint32_t dwCarry = -1;
-    for (szToCheck = szText; pNext = szToCheck , dwAlignSaved = guStringAlignmentTemp , ((uintptr_t)szToCheck & 3) != 0; szToCheck++) {
-      if (*szToCheck == '\0') {
-        return (uint32_t)(szToCheck - szText);
+    char* pScan;
+    for (pScan = szText; (uintptr_t)pScan & 3; pScan++) {
+      if (*pScan == '\0') {
+        return (uint32_t)(pScan - szText);
       }
     }
 
-    do {
-      do {
-        guStringAlignmentTemp = dwAlignSaved;
-        pStrPos = pNext;
-        dwWord = *(uint32_t*)pStrPos;
-        dwSub = dwCarry - dwWord;
-        dwCarry = dwSub | dwWord;
-        dwZeroMask = (dwWord + 0x7efefeff ^ dwSub) & 0x81010101;
-        pNext = pStrPos + 4;
-        dwAlignSaved = guStringAlignmentTemp;
-      } while (!dwZeroMask);
+    while (true) {
+      uint32_t dwWord = *(uint32_t*)pScan;
+      dwCarry -= dwWord;
+      uint32_t dwZeroMask = dwWord + 0x7efefeff ^ dwCarry;
+      pScan += sizeof(dwWord);
+      dwCarry |= dwWord;
+      dwZeroMask &= 0x81010101;
+      if (dwZeroMask) {
+        if ((char)dwWord == '\0') {
+          pScan -= sizeof(dwWord);
+          break;
+        }
+        if ((char)(dwWord >> 8) == '\0') {
+          pScan -= sizeof(dwWord) - 1;
+          break;
+        }
+        if (!(dwWord & 0xff0000)) {
+          pScan -= sizeof(dwWord) - 2;
+          break;
+        }
+        if (!(dwWord & 0xff000000)) {
+          pScan -= 1;
+          break;
+        }
 
-      if ((char)dwWord == '\0') {
-        return (uint32_t)(pStrPos - szText);
+        guStringAlignmentTemp = dwZeroMask;
       }
-      if ((char)(dwWord >> 8) == '\0') {
-        return (uint32_t)(pStrPos - szText + 1);
-      }
-      if (!(dwWord & 0xff0000)) {
-        return (uint32_t)(pStrPos - szText + 2);
-      }
+    }
 
-      dwAlignSaved = dwZeroMask;
-    } while (dwWord & -16777216);
-
-    szToCheck = pStrPos + 3;
-    return (uint32_t)(szToCheck - szText);
+    return (uint32_t)(pScan - szText);
 }
 
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
@@ -1909,26 +1905,22 @@ uint32_t __fastcall SSTR_bjhash(uint8_t * pData, uint32_t nLength, uint32_t nIni
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_HashStringCaseInsensitive
 int __stdcall SStrHashHT(uint8_t * pszText) {
-    uint32_t nLen;
     uint8_t szUpper[1024];
-    uint32_t nChar;
-    uint32_t bChar = *pszText;
     uint8_t* pWrite = szUpper;
-    for (nLen = 0; nChar = (uint32_t)(uint8_t)bChar , nChar && (pszText++ , nLen < 0x3ff); nLen++) {
-      if (nChar >= 0x61 && nChar <= 0x7a) {
-        bChar = (uint8_t)bChar - 0x20;
-      } else if (nChar == 0x2f) {
-        bChar = 0x5c;
+    uint32_t nLen;
+    uint32_t nChar;
+    for (nLen = 0; (nChar = *pszText++) != 0 && nLen < 0x3ff; nLen++) {
+      if (nChar >= 'a' && nChar <= 'z') {
+        nChar -= 0x20;
+      } else if (nChar == '/') {
+        nChar = '\\';
       }
 
-      *pWrite = (uint8_t)bChar;
-      bChar = *pszText;
-      pWrite++;
+      *pWrite++ = (uint8_t)nChar;
     }
 
     *pWrite = 0;
-    uint32_t dwHash = SSTR_bjhash(szUpper, nLen, 0);
-    return dwHash;
+    return SSTR_bjhash(szUpper, nLen, 0);
 }
 
 // @renamed-from thunk___strupr (2026-08-28, Storm PowerPC oracle pass 4)
@@ -2734,10 +2726,6 @@ int __stdcall UTF16_ToUTF8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t * pszUTF
 }
 
 int __stdcall UTF8_CalculateUTF16Length(char * szText, int nMaxBytes, int * pnBytesRead) {
-    char* pCur;
-    uint32_t uByteCount;
-    uint32_t uCodepoint;
-    char cByte;
     if (!nMaxBytes || !szText) {
       if (pnBytesRead) {
         *pnBytesRead = 0;
@@ -2745,61 +2733,50 @@ int __stdcall UTF8_CalculateUTF16Length(char * szText, int nMaxBytes, int * pnBy
 
       return -1;
     }
-    if (nMaxBytes == 0x7fffffff) {
-      pCur = (char*)-1;
-    } else {
-      pCur = szText + nMaxBytes;
-    }
 
+    char* pStart = szText;
+    char* pEnd = nMaxBytes == 0x7fffffff ? (char*)-1 : szText + nMaxBytes;
     int nUTF16Len = 0;
-    char* pEndInner = szText;
     while (true) {
-      int iAccum;
-      if (pEndInner >= pCur) {
+      if (szText >= pEnd) {
         nUTF16Len = -1;
         break;
       }
 
-      cByte = *pEndInner;
-      uCodepoint = (uint32_t)gaUTF8ByteCountTable[cByte];
-      if (pEndInner + uCodepoint >= pCur) {
-        nUTF16Len = -1 - uCodepoint;
+      uint32_t nExtraBytes = gaUTF8ByteCountTable[*szText];
+      if (szText + nExtraBytes >= pEnd) {
+        nUTF16Len = -1 - nExtraBytes;
         break;
       }
 
-      iAccum = 0;
-      switch (uCodepoint) {
+      uint32_t uCodepoint = 0;
+      switch (nExtraBytes) {
         case 5:
-          pEndInner++;
-        iAccum = (int)cByte << 6;
+          uCodepoint += *szText++;
+          uCodepoint <<= 6;
         case 4:
-          cByte = *pEndInner;
-        pEndInner++;
-        iAccum = (iAccum + cByte) * 0x40;
+          uCodepoint += *szText++;
+          uCodepoint <<= 6;
         case 3:
-          cByte = *pEndInner;
-        pEndInner++;
-        iAccum = (iAccum + cByte) * 0x40;
+          uCodepoint += *szText++;
+          uCodepoint <<= 6;
         case 2:
-          cByte = *pEndInner;
-        pEndInner++;
-        iAccum = (iAccum + cByte) * 0x40;
+          uCodepoint += *szText++;
+          uCodepoint <<= 6;
         case 1:
-          cByte = *pEndInner;
-        pEndInner++;
-        iAccum = (iAccum + cByte) * 0x40;
+          uCodepoint += *szText++;
+          uCodepoint <<= 6;
         case 0:
-          iAccum += *pEndInner;
-        pEndInner++;
+          uCodepoint += *szText++;
       }
 
-      uByteCount = iAccum - gdwUTF8ConversionTab[uCodepoint];
-      if (uByteCount <= 0xffff) {
+      uCodepoint -= gdwUTF8ConversionTab[nExtraBytes];
+      if (uCodepoint <= 0xffff) {
         nUTF16Len++;
-        if (iAccum == gdwUTF8ConversionTab[uCodepoint]) {
+        if (!uCodepoint) {
           break;
         }
-      } else if (uByteCount > 0x10ffff) {
+      } else if (uCodepoint > 0x10ffff) {
         nUTF16Len++;
       } else {
         nUTF16Len += 2;
@@ -2807,7 +2784,7 @@ int __stdcall UTF8_CalculateUTF16Length(char * szText, int nMaxBytes, int * pnBy
     }
 
     if (pnBytesRead) {
-      *pnBytesRead = (int)(pEndInner - szText);
+      *pnBytesRead = szText - pStart;
     }
 
     return nUTF16Len;
@@ -2914,7 +2891,6 @@ int __stdcall UTF8_ToUTF16(short * pszUTF16Out, int nOutMaxChars, uint8_t * pbUT
 }
 
 uint32_t __stdcall UTF8_DecodeNextChar(uint8_t * pbText, int * pnBytesRead) {
-    int nContinuationBytesNeeded;
     if (pnBytesRead) {
       *pnBytesRead = 0;
     }
@@ -2922,47 +2898,40 @@ uint32_t __stdcall UTF8_DecodeNextChar(uint8_t * pbText, int * pnBytesRead) {
       return -1;
     }
 
-    uint8_t bByte = *pbText;
-    uint32_t dwCodepoint = (uint32_t)bByte;
+    uint32_t dwCodepoint = *pbText++;
     if (!dwCodepoint) {
       return -1;
     }
     if (pnBytesRead) {
       (*pnBytesRead)++;
     }
-    if ((bByte & 0xfe) == 0xfc) {
-      dwCodepoint &= 1;
-      nContinuationBytesNeeded = 5;
-    } else if ((bByte & 0xfc) == 0xf8) {
-      dwCodepoint &= 3;
-      nContinuationBytesNeeded = 4;
-    } else if ((bByte & 0xf8) == 0xf0) {
-      dwCodepoint &= 7;
-      nContinuationBytesNeeded = 3;
-    } else if ((bByte & 0xf0) == 0xe0) {
-      dwCodepoint &= 0xf;
-      nContinuationBytesNeeded = 2;
-    } else {
-      if ((bByte & 0xe0) != 0xc0) {
-        if (!(bByte & 0x80)) {
-          return dwCodepoint;
-        }
 
-        return 0x80000000;
+    int nContinuationBytes;
+    if ((dwCodepoint & 0xfe) == 0xfc) {
+      dwCodepoint &= 1;
+      nContinuationBytes = 5;
+    } else if ((dwCodepoint & 0xfc) == 0xf8) {
+      dwCodepoint &= 3;
+      nContinuationBytes = 4;
+    } else if ((dwCodepoint & 0xf8) == 0xf0) {
+      dwCodepoint &= 7;
+      nContinuationBytes = 3;
+    } else if ((dwCodepoint & 0xf0) == 0xe0) {
+      dwCodepoint &= 0xf;
+      nContinuationBytes = 2;
+    } else if ((dwCodepoint & 0xe0) == 0xc0) {
+      dwCodepoint &= 0x1f;
+      nContinuationBytes = 1;
+    } else {
+      if (!(dwCodepoint & 0x80)) {
+        return dwCodepoint;
       }
 
-      dwCodepoint &= 0x1f;
-      nContinuationBytesNeeded = 1;
+      return 0x80000000;
     }
 
-    int nContinuationCount = 0;
-    if (!nContinuationBytesNeeded) {
-      return dwCodepoint;
-    }
-
-    while (true) {
-      pbText++;
-      bByte = *pbText;
+    for (int i = 0; i < nContinuationBytes; i++) {
+      uint8_t bByte = *pbText++;
       if (!bByte) {
         return -1;
       }
@@ -2970,17 +2939,13 @@ uint32_t __stdcall UTF8_DecodeNextChar(uint8_t * pbText, int * pnBytesRead) {
         (*pnBytesRead)++;
       }
       if ((bByte & 0xc0) != 0x80) {
-        break;
+        return 0x80000000;
       }
 
-      dwCodepoint = bByte & 0x3f | dwCodepoint << 6;
-      nContinuationCount++;
-      if (nContinuationCount >= nContinuationBytesNeeded) {
-        return dwCodepoint;
-      }
+      dwCodepoint = dwCodepoint << 6 | bByte & 0x3f;
     }
 
-    return 0x80000000;
+    return dwCodepoint;
 }
 
 void __stdcall UTF8_EncodeChar(uint32_t uCodepoint, uint8_t * pbOut) {

@@ -1098,50 +1098,45 @@ void __fastcall MONSTER_RollAndAssignUMods(D2UnitStrc * pThis, int, ::SGAMEDATA 
 
 // Copies transferable MonUMod enchantments from pSrcUnit to pDstUnit's MonUModList. If bAppend is false, finds the first empty slot in the destination list; if true, starts at slot 0. Only copies entries where the MonUModTxt xfer flag is set. Silently exits if either unit is not a valid monster with unit data. Used when spawning minions to inherit boss enchantments.
 static void __stdcall MONSTER_TransferEnchantments(D2UnitStrc * pSrcUnit, BOOL bAppend, D2UnitStrc * pDstUnit) {
-    uint8_t* pSrcEnchants;
-    uint8_t* nDstOffset;
-    uint8_t* pDstSlot;
-    uint8_t byUmodId;
-    if (!pSrcUnit || pSrcUnit->eUnitType != UNIT_MONSTER || !pSrcUnit->pUnitData.pUnitDataMonster) {
-      pSrcEnchants = 0;
-    } else {
-      pSrcEnchants = pSrcUnit->pUnitData.pUnitDataMonster->MonUModList;
-    }
-    if (!pDstUnit || pDstUnit->eUnitType != UNIT_MONSTER || !pDstUnit->pUnitData.pUnitDataMonster) {
-      nDstOffset = 0;
-    } else {
-      nDstOffset = pDstUnit->pUnitData.pUnitDataMonster->MonUModList;
-    }
-    if (!(pSrcEnchants && nDstOffset)) {
+    D2UnitDataMonsterStrc* pSrcData = GetMonsterDataInline(pSrcUnit);
+    uint8_t* pSrcEnchants = !pSrcData ? nullptr : pSrcData->MonUModList;
+    D2UnitDataMonsterStrc* pDstData = GetMonsterDataInline(pDstUnit);
+    uint8_t* pDstEnchants = !pDstData ? nullptr : pDstData->MonUModList;
+    if (!pSrcEnchants || !pDstEnchants) {
       return;
     }
 
-    int nSlot;
-    nSlot = 0;
+    int nSlot = 0;
     if (!bAppend) {
-      nSlot = 0;
-      do {
-        if (!nDstOffset[nSlot]) {
+      for (int i = 0; i < 9; i++) {
+        if (!pDstEnchants[i]) {
+          nSlot = i;
           goto copy_xfer_umods;
         }
-
-        nSlot++;
-      } while (nSlot < 9);
+      }
 
       nSlot = 9;
     }
 
     copy_xfer_umods:
-    pDstSlot = nDstOffset + nSlot;
-    D2DataTableTxtStrc* pDataTable = D2Common::ITEMS::Items::sgptDataTable;
-    for (; nSlot < 9 && (byUmodId = *pSrcEnchants , byUmodId != 0) && (int)(uint32_t)byUmodId < pDataTable->nTxtMonUmodSize && pDataTable->pTxtMonUmod + byUmodId; pSrcEnchants++) {
-      if (pDataTable->pTxtMonUmod[byUmodId].xfer != '\0') {
-        *pDstSlot = byUmodId;
-        pDstSlot++;
-        pDataTable = D2Common::ITEMS::Items::sgptDataTable;
+    pDstEnchants += nSlot;
+    for (; nSlot < 9; nSlot++) {
+      uint8_t nUModId = *pSrcEnchants;
+      if (!nUModId || nUModId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize) {
+        break;
       }
 
-      nSlot++;
+      D2MonUModTxt* pUModTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod[nUModId];
+      if (!pUModTxt) {
+        break;
+      }
+
+      if (pUModTxt->xfer) {
+        *pDstEnchants = nUModId;
+        pDstEnchants++;
+      }
+
+      pSrcEnchants++;
     }
 }
 
@@ -2004,65 +1999,49 @@ void __fastcall UMOD_SetRandomElementalForMissile(::SGAMEDATA * pGame, D2UnitStr
 // Server-side tick handler: when bShouldTrigger is set, rolls the unit's seed for a chance (>29/100) to find a player target, picks the first occupied belt slot, clones the item via serialized data, finds a drop spot near the owner, drops the clone, then consumes and removes the original belt item and re-sorts the belt column.
 // 1.14d mac: 001e8179
 void __fastcall MONSTER_StealPotionFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
-    D2UnitStrc* pBeltItem;
-    POINT ptOwnerPos;
-    POINT ptDropPos;
-    int32_t nErrorLine;
     if (!bShouldTrigger) {
       return;
     }
 
-    uint32_t nBeltSlotIdx = 0;
-    uint32_t sSeedNext = D2_SeedRoll(&pUnit->sSeed);
-    if ((int)(sSeedNext % 100) < 0x1e) {
+    if ((int)(D2_SeedRoll(&pUnit->sSeed) % 100) < 0x1e) {
       return;
     }
 
-    ::SGAMEDATA* pGameTemp = pGame;
     D2UnitStrc* pTargetPlayer = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (!(pTargetPlayer && pTargetPlayer->eUnitType == UNIT_PLAYER)) {
+    if (!pTargetPlayer || pTargetPlayer->eUnitType != UNIT_PLAYER) {
       return;
     }
 
     D2InventoryStrc* pInventory = pTargetPlayer->pInventory;
-    while (true) {
-      pBeltItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemInBeltSlot(pInventory, nBeltSlotIdx);
+    for (int i = 0; i < 0x10; i++) {
+      D2UnitStrc* pBeltItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemInBeltSlot(pInventory, i);
       if (pBeltItem) {
-        break;
-      }
+        if (pBeltItem->eUnitType != UNIT_ITEM || pBeltItem->eAnimMode.ePlayerMode != Walk) {
+          return;
+        }
 
-      nBeltSlotIdx++;
-      if ((int)nBeltSlotIdx >= 0x10) {
+        if (D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory)) {
+          return;
+        }
+
+        D2UnitStrc* pClonedItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pBeltItem, pTargetPlayer, 1);
+        POINT ptOwnerPos;
+        D2Common::Units::GetCoords(pTargetPlayer, &ptOwnerPos);
+        POINT ptDropPos;
+        D2RoomStrc* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UNITS_GetRoom(pTargetPlayer), &ptOwnerPos, &ptDropPos, 1, 1);
+        if (!pDropRoom) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaca);
+          exit(-1);
+        }
+
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pClonedItem, ITEMFLAG_NEW, 1);
+        ITEMS::Items::Drop::DropItem(pGame, pTargetPlayer, pClonedItem, pDropRoom, ptDropPos.x, ptDropPos.y);
+        int nBeltColumn = D2Common::Units::GetXPosFromDynamicPathUnit(pBeltItem);
+        ITEMS::ItemMode::ITEMMODE_ConsumeItemAndRemove(pGame, pTargetPlayer, pBeltItem);
+        ITEMS::ItemMode::ITEMMODE_SortBeltColumn(pGame, pTargetPlayer, nBeltColumn);
         return;
       }
     }
-
-    if (!(pBeltItem->eUnitType == UNIT_ITEM && pBeltItem->eAnimMode.ePlayerMode == Walk)) {
-      return;
-    }
-
-    D2UnitStrc* pClonedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-    ::SGAMEDATA* pGameLocal = pGameTemp;
-    if (pClonedItem) {
-      return;
-    }
-
-    pClonedItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGameTemp, pBeltItem, pTargetPlayer, 1);
-    D2Common::Units::GetCoords(pTargetPlayer, &ptOwnerPos);
-    uint8_t bFoundSpot = 1;
-    nBeltSlotIdx = 1;
-    POINT* pDropPos = &ptDropPos;
-    pGameTemp = (::SGAMEDATA*)ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UNITS_GetRoom(pTargetPlayer), &ptOwnerPos, pDropPos, nBeltSlotIdx, bFoundSpot);
-    if (!pGameTemp) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaca);
-      exit(-1);
-    }
-
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pClonedItem, ITEMFLAG_NEW, 1);
-    ITEMS::Items::Drop::DropItem(pGameLocal, pTargetPlayer, pClonedItem, (D2RoomStrc*)pGameTemp, ptDropPos.x, ptDropPos.y);
-    nErrorLine = D2Common::Units::GetXPosFromDynamicPathUnit(pBeltItem);
-    ITEMS::ItemMode::ITEMMODE_ConsumeItemAndRemove(pGameLocal, pTargetPlayer, pBeltItem);
-    ITEMS::ItemMode::ITEMMODE_SortBeltColumn(pGameLocal, pTargetPlayer, nErrorLine);
 }
 
 // Routes a monster's death event to its boss-specific handler based on nClassId. Handles Bloodraven (ranged special), Radament (ring attack), Mephisto (death missile), Izual (melee skill), Andariel (ranged short), Overseer (ranged normal), Uber Mephisto/Baal/Diablo (loot drop check), and no-op uber variants. Only triggers the handler if the unit is actually in Death anim mode (except Overseer/Uber which check null too).

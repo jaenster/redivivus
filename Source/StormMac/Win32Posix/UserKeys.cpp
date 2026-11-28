@@ -8,8 +8,10 @@
 // does; every other key its US position. Shift, Ctrl and Alt report VK_SHIFT, VK_CONTROL and
 // VK_MENU, with their left and right keys kept apart for GetKeyState.
 //
-// The Command key is VK_LWIN/VK_RWIN, as in Win32Mac's key table, and it types no characters
-// (Win32Mac's TranslateMessage drops them while VK_LWIN is down). On the 1.14d Mac, Cmd-X,
+// The Command key is VK_LWIN/VK_RWIN, as in Win32Mac's key table, or the game's Ctrl while the
+// player has Command act as Ctrl (the default, UserMac.cpp, which also keeps the menu bar's
+// Command-key shortcuts from the game); either way it types no characters (Win32Mac's
+// TranslateMessage drops them while VK_LWIN is down). On the 1.14d Mac, Cmd-X,
 // Cmd-C, Cmd-V and Cmd-A reach the focused edit box through the Edit menu, which
 // D2WINEDITBOX_HandleMenuCommand turns into the control characters 0x18, 0x03, 0x16 and
 // 0x01; with no menu here TranslateMessage posts those characters itself. Ctrl+letter gives
@@ -169,8 +171,12 @@ static BYTE OtherSide(BYTE nSide) {
     return (BYTE)(((nSide - kVkLShift) ^ 1) + kVkLShift);
 }
 
-void OnSdlKey(const SDL_KeyboardEvent& tKey) {
+void OnSdlKey(const SDL_KeyboardEvent& tEvent) {
     State& g = G();
+    SDL_KeyboardEvent tKey = tEvent;
+    if (FilterMacKey(&tKey)) {
+        return;
+    }
     BYTE nVk = VirtualKeyFromSdl(tKey.scancode, tKey.key);
     if (!nVk) {
         return;
@@ -215,7 +221,7 @@ void OnSdlKey(const SDL_KeyboardEvent& tKey) {
 
 void OnSdlText(const SDL_TextInputEvent& tText) {
     State& g = G();
-    if (!tText.text || AsyncDown(kVkLWin) || AsyncDown(kVkRWin)) {
+    if (!tText.text || AsyncDown(kVkLWin) || AsyncDown(kVkRWin) || CommandHeld()) {
         return;
     }
     HWND hWnd = g.hFocus ? g.hFocus : WndFromSdlId(tText.windowID);
@@ -277,6 +283,7 @@ void ResetKeys() {
         g.abKeyState[i] &= (BYTE)~0x80;
         g.abAsyncState[i] &= (BYTE)~0x80;
     }
+    ResetMacKeys();
 }
 
 WPARAM MouseKeyFlags() {
@@ -327,7 +334,7 @@ BOOL TranslateMessage(const MSG* lpMsg) {
     State& g = G();
     BYTE nVk = (BYTE)lpMsg->wParam;
     bool bCtrl = (g.abKeyState[kVkControl] & 0x80) != 0;
-    bool bCmd = (g.abKeyState[kVkLWin] & 0x80) || (g.abKeyState[kVkRWin] & 0x80);
+    bool bCmd = (g.abKeyState[kVkLWin] & 0x80) || (g.abKeyState[kVkRWin] & 0x80) || CommandHeld();
     BYTE nChar = 0;
     if (bCmd) {
         switch (nVk) {

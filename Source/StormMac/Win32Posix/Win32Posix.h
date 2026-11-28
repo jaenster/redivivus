@@ -7,7 +7,7 @@
 //   Win32PosixUser.h          windows, messages, rectangles, keyboard, cursor (Win32MacUser.h)
 //   Win32PosixSockets.h       Winsock over BSD sockets (Win32MacSockets.h)
 //   Win32PosixDirectSound.h   DirectSound (Win32MacDirectSound.h)
-//   Win32PosixShell.h         the process entry, the crash path, the taskbar, URLs
+//   Win32PosixShell.h         the process entry, the crash path, the taskbar, URLs, settings
 //
 // Unlike Win32Mac, it is the Win32 API as Windows declares it - the A-suffixed names, the SDK's
 // signatures and layouts - so the shared code takes its Windows path. It owns every Win32 type,

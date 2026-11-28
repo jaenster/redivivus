@@ -19,6 +19,14 @@
 #include "Source/D2Multi/OOG.h"
 #include "Source/D2Win/D2WinEditBox.h"
 
+// The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 #ifndef D2_FREE_AT
@@ -745,76 +753,43 @@ static void COMCALLBACK_FormatChannelUserData(D2ChannelUserStrc * pChannelUser) 
 // Adds or updates a channel user in gpChannelUserLinkedListHead sorted list. Allocates 0x48-byte node, copies username and raw BNet data. Updates existing entry if username matches.
 // 1.14d mac: 002d62e5
 void __fastcall COMCALLBACK_AddOrUpdateChannelUser(char * szUsername, uint8_t * pbRawData) {
-    int nCmpResult;
-    intptr_t nCopyDelta;
-    uint8_t* pszCmpB;
-    uint8_t* pNextNode;
-    uint8_t byChar;
-    char cCopied;
-    D2ChannelUserNameNodeStrc* pbCharNameKey = gpChannelUserLinkedListHead;
-    D2ChannelUserNameNodeStrc* pPrevNode = 0;
+    D2ChannelUserNameNodeStrc* pNode = gpChannelUserLinkedListHead;
+    D2ChannelUserNameNodeStrc* pPrevNode = nullptr;
     char* pszStarPos = Storm::Source::SSTR::SStrChr(szUsername, '*');
-    if (!pszStarPos || (pNextNode = (uint8_t*)(pszStarPos + 1) , !pszStarPos[1])) {
-      pNextNode = (uint8_t*)szUsername;
+    char* szName = pszStarPos && pszStarPos[1] ? pszStarPos + 1 : szUsername;
+    while (pNode) {
+      pszStarPos = Storm::Source::SSTR::SStrChr(pNode->szUsername, '*');
+      if (!strcmp(pszStarPos && pszStarPos[1] ? pszStarPos + 1 : pNode->szUsername, szName)) {
+        break;
+      }
+
+      pPrevNode = pNode;
+      pNode = pNode->pNext;
     }
 
-    do {
-      D2ChannelUserNameNodeStrc* pszCmpA;
-      if (!pbCharNameKey) {
-        break;
-      }
+    if (pNode) {
+      strcpy(pNode->szFormattedName, (char*)pbRawData);
+      return;
+    }
 
-      pszStarPos = Storm::Source::SSTR::SStrChr(pbCharNameKey->szUsername, '*');
-      pszCmpB = pNextNode;
-      if (!pszStarPos || (pszCmpA = (D2ChannelUserNameNodeStrc*)(pszStarPos + 1) , ((D2ChannelUserNameNodeStrc*)(pszStarPos + 1))->szUsername[0] == '\0')) {
-        pszCmpA = pbCharNameKey;
-      }
-
-      nCmpResult = strcmp(pszCmpA->szUsername, (char*)pszCmpB);
-      if (!nCmpResult) {
-        if (pbCharNameKey) {
-          nCopyDelta = 0x32 - (intptr_t)pbRawData;
-          do {
-            byChar = *pbRawData;
-            pbRawData[(intptr_t)((intptr_t)pbCharNameKey + nCopyDelta)] = byChar;
-            pbRawData++;
-          } while (byChar);
-
-          return;
-        }
-
-        break;
-      }
-
-      pPrevNode = pbCharNameKey;
-      pbCharNameKey = pbCharNameKey->pNext;
-    } while (true);
-
-    pbCharNameKey = gpChannelUserLinkedListHead;
     if (gnChannelUserTotalCount >= 0x400) {
-      gpChannelUserLinkedListHead = gpChannelUserLinkedListHead->pNext;
-      D2_FREE_AT(pbCharNameKey, ".\\Src\\ComCallback.cpp", 0x936);
+      D2ChannelUserNameNodeStrc* pOldestNode = gpChannelUserLinkedListHead;
+      gpChannelUserLinkedListHead = pOldestNode->pNext;
+      D2_FREE_AT(pOldestNode, ".\\Src\\ComCallback.cpp", 0x936);
       gnChannelUserTotalCount--;
     }
 
     D2ChannelUserNameNodeStrc* pNewNode = D2_NEW_AT(D2ChannelUserNameNodeStrc, ".\\Src\\ComCallback.cpp", 0x93a);
-    strcpy((char*)pNewNode, szUsername);
-    nCopyDelta = 0x32 - (intptr_t)pbRawData;
-    do {
-      byChar = *pbRawData;
-      pbRawData[(intptr_t)pNewNode + nCopyDelta] = byChar;
-      pbRawData++;
-    } while (byChar);
-
-    pNewNode->pNext = 0;
+    strcpy(pNewNode->szUsername, szUsername);
+    strcpy(pNewNode->szFormattedName, (char*)pbRawData);
+    pNewNode->pNext = nullptr;
     if (pPrevNode) {
-      gnChannelUserTotalCount++;
       pPrevNode->pNext = pNewNode;
-      return;
+    } else {
+      gpChannelUserLinkedListHead = pNewNode;
     }
 
     gnChannelUserTotalCount++;
-    gpChannelUserLinkedListHead = pNewNode;
 }
 
 // 1.14d mac: 002d6066
@@ -1535,39 +1510,33 @@ void __fastcall COMCALLBACK_BroadcastChatMessage(char * szMessageBody) {
 // Handles incoming BNet whisper message. Checks ignore list, finds sender in channel user list for status flags, formats sender/message and appends to chat with appropriate color.
 // 1.14d mac: 002d6438
 BOOL __fastcall COMCALLBACK_HandleWhisperMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szUsername, char * szText) {
-    int nCmpResult;
+    char szOutput[256];
     char szClanTag[256];
     char szFormattedSender[256];
-    char cScan;
-    uint32_t dwStatusFlags;
-    D2ChannelUserStrc* pCurUser;
-    char* pszOutput = szUsername;
     COMCALLBACK_FormatChatMessage(szUsername, szClanTag, szFormattedSender);
     ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-    int32_t pszTmp = vc8_thiscall(pIgnoreList->_vfptr->CheckIgnored)(pIgnoreList, szUsername);
-    if (pszTmp) {
+    if (vc8_thiscall(pIgnoreList->_vfptr->CheckIgnored)(pIgnoreList, szUsername)) {
       return 1;
     }
 
     pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-    pszTmp = vc8_thiscall(pIgnoreList->_vfptr->CheckAccountNameIgnored)(pIgnoreList, szText);
-    if (pszTmp) {
+    if (vc8_thiscall(pIgnoreList->_vfptr->CheckAccountNameIgnored)(pIgnoreList, szText)) {
       return 1;
     }
 
-    int nColor_lcl = 4;
-    int nColorArg = 0;
-    for (pCurUser = gpChannelUserListHead; pCurUser; pCurUser = pCurUser->pNext) {
-      nCmpResult = strcmp(pCurUser->szUsername, (char*)(uint8_t*)szUsername);
-      if (!nCmpResult) {
-        dwStatusFlags = pCurUser->nStatusFlags;
+    int nStatusRank = 4;
+    int nChatColor = 0;
+    for (D2ChannelUserStrc* pUser = gpChannelUserListHead; pUser; pUser = pUser->pNext) {
+      if (!strcmp(pUser->szUsername, szUsername)) {
+        uint32_t dwStatusFlags = pUser->nStatusFlags;
         if (dwStatusFlags & 2) {
-          nColor_lcl = 0;
-        } else {
-          if (dwStatusFlags & 1 || dwStatusFlags & 8) {
-            nColor_lcl = 3;
-            nColorArg = 3;
-          }
+          nStatusRank = 0;
+        } else if (dwStatusFlags & 1) {
+          nStatusRank = 3;
+          nChatColor = 3;
+        } else if (dwStatusFlags & 8) {
+          nStatusRank = 3;
+          nChatColor = 3;
         }
 
         break;
@@ -1575,23 +1544,17 @@ BOOL __fastcall COMCALLBACK_HandleWhisperMessage(uint32_t dwCbArg1, uint32_t dwC
     }
 
     if (strlen(szFormattedSender) != 0) {
-      char szOutput[256];
       if (strlen(szClanTag) != 0) {
         sprintf(szOutput, "%s%s", szClanTag, szFormattedSender);
-        pszOutput = szOutput;
       } else {
-        nCmpResult = 0;
-        do {
-          pszOutput = szFormattedSender + nCmpResult;
-          szOutput[nCmpResult] = *pszOutput;
-          nCmpResult++;
-        } while (*pszOutput != '\0');
-
-        pszOutput = szOutput;
+        strcpy(szOutput, szFormattedSender);
       }
+
+      COMCALLBACK_AppendChatWithColor(szOutput, nChatColor, szText, nStatusRank);
+    } else {
+      COMCALLBACK_AppendChatWithColor(szUsername, nChatColor, szText, nStatusRank);
     }
 
-    COMCALLBACK_AppendChatWithColor(pszOutput, nColorArg, szText, nColor_lcl);
     return 1;
 }
 
@@ -1868,26 +1831,22 @@ BOOL __fastcall COMCALLBACK_ProcessEmoteCommand(uint32_t dwCbArg1, uint32_t dwCb
 // Provenance: asm 00448bd0..00448c6c; the four user-list scroll buttons call it with -10, 10, -1 and 1.
 // 1.14d mac: 002d4b01
 void __fastcall COMCALLBACK_ScrollChannelUserList(int32_t nScrollDelta) {
-    uint32_t nMaxOffset;
     int nOldOffset = gnChannelUserListScrollOffset;
-    BOOL bShowUpArrows = 0;
-    BOOL bShowDownArrows = 0;
+    BOOL bShowUpArrows = FALSE;
+    BOOL bShowDownArrows = FALSE;
     if (gnChannelUserCount <= 0xb) {
       gnChannelUserListScrollOffset = 0;
     } else {
-      uint32_t nNewOffset;
-      nNewOffset = gnChannelUserListScrollOffset + nScrollDelta;
-      nMaxOffset = gnChannelUserCount - 0xb;
-      gnChannelUserListScrollOffset = nMaxOffset;
-      if ((int)((int)nNewOffset <= 0 ? 0 : nNewOffset) < (int)nMaxOffset && (gnChannelUserListScrollOffset = nNewOffset , (int)nNewOffset <= 0)) {
-        gnChannelUserListScrollOffset = 0;
-      } else if (gnChannelUserListScrollOffset > 0) {
-        bShowUpArrows = 1;
+      gnChannelUserListScrollOffset = min(max(gnChannelUserListScrollOffset + nScrollDelta, 0), gnChannelUserCount - 0xb); // steer-ok: windef.h min/max macros
+      if (gnChannelUserListScrollOffset > 0) {
+        bShowUpArrows = TRUE;
       }
-      if (gnChannelUserListScrollOffset < (int)nMaxOffset) {
-        bShowDownArrows = 1;
+
+      if (gnChannelUserListScrollOffset < gnChannelUserCount - 0xb) {
+        bShowDownArrows = TRUE;
       }
     }
+
     if (gnChannelUserListScrollOffset != nOldOffset) {
       COMCALLBACK_UpdateChannelUserList();
     }
@@ -2224,83 +2183,64 @@ BOOL __fastcall COMCALLBACK_OnChannelUserJoinedCallback(uint32_t dwStatusFlags, 
     return 1;
 }
 
+// The account part of a Battle.net user name "Character*Account": the text after the '*', or the whole name when it has none.
+static inline char* COMCALLBACK_GetAccountName(char* szUserName) {
+    char* szAccountName = strchr(szUserName, '*');
+    if (!szAccountName) {
+      szAccountName = szUserName;
+    } else {
+      szAccountName++;
+    }
+
+    return szAccountName;
+}
+
 // Removes user from Battle.net channel list. Searches linked list for username match (strips clan tag *prefix for comparison), unlinks from list, displays "username has left the channel" message if gnNotifyEnabled flag set, clears channel view if was selected user, destroys character composite sprite, frees D2ChannelUserStrc memory, decrements global channel user count, formats updated channel title "Channel Name (N)" as Unicode, and refreshes UI. Returns after first match found.
 // 1.14d mac: 002d5a7a
 void __stdcall COMCALLBACK_RemoveChannelUser(char * szUsername) {
-    char* pStar;
-    char* pszNameScan;
-    int nResult;
-    uint8_t* pbScanName;
-    uint16_t* pwszClear;
     uint16_t wszChannelTitleBuffer[576];
     char szChannelUserCount[256];
-    char ch2;
-    D2ChannelUserStrc* pPreviousUser;
-    pPreviousUser = 0;
-    D2ChannelUserStrc* pMemoryToFree;
-    pMemoryToFree = gpChannelUserListHead;
-    do {
-      char szLeaveMessage[500];
-      if (!pMemoryToFree) {
+    D2ChannelUserStrc* pPreviousUser = nullptr;
+    D2ChannelUserStrc* pUser = gpChannelUserListHead;
+    while (pUser) {
+      char* szUserAccount = COMCALLBACK_GetAccountName(pUser->szUsername); // steer-ok: the original strips the list user's name before the name it is looking for
+      if (!strcmp(szUserAccount, COMCALLBACK_GetAccountName(szUsername))) {
         break;
       }
 
-      pszNameScan = pMemoryToFree->szUsername;
-      pStar = strchr(pszNameScan, 0x2a);
-      if (pStar) {
-        pszNameScan = pStar + 1;
-      }
+      pPreviousUser = pUser;
+      pUser = pUser->pNext;
+    }
 
-      pStar = strchr(szUsername, 0x2a);
-      pbScanName = (uint8_t*)szUsername;
-      if (pStar) {
-        pbScanName = (uint8_t*)(pStar + 1);
-      }
-
-      nResult = strcmp(pszNameScan, (char*)pbScanName);
-      if (!nResult) {
-        if (pMemoryToFree) {
-          if (gnNotifyEnabled) {
-            pszNameScan = pMemoryToFree->szFormattedName;
-            if (!pszNameScan) {
-              goto use_username;
-            }
-
-            pStar = pszNameScan;
-            pStar = pStar + strlen(pStar) + 1;
-            if (pStar == pMemoryToFree->szFormattedName + 1) {
-              use_username:
-              pszNameScan = pMemoryToFree->szUsername;
-            }
-
-            sprintf(szLeaveMessage, "%s has left the channel.", pszNameScan);
-            PrintChannelText(szLeaveMessage, 5);
-          }
-          if (pPreviousUser) {
-            pPreviousUser->pNext = pMemoryToFree->pNext;
-          } else {
-            gpChannelUserListHead = pMemoryToFree->pNext;
-          }
-          if (gpCurrentChatRoomContext == pMemoryToFree) {
-            COMCALLBACK_ClearChannelListView();
-          }
-
-          D2Win::Src::D2Comp::D2COMP_DestroyCompositeUnit(pMemoryToFree->pComposite, 1);
-          pMemoryToFree->pComposite = 0;
-          D2_FREE_AT(pMemoryToFree, ".\\Src\\ComCallback.cpp", 0x7fe);
+    if (pUser) {
+      if (gnNotifyEnabled) {
+        char szLeaveMessage[500];
+        if (pUser->szFormattedName && strlen(pUser->szFormattedName) != 0) {
+          sprintf(szLeaveMessage, "%s has left the channel.", pUser->szFormattedName);
+        } else {
+          sprintf(szLeaveMessage, "%s has left the channel.", pUser->szUsername);
         }
 
-        break;
+        PrintChannelText(szLeaveMessage, 5);
+      }
+      if (pPreviousUser) {
+        pPreviousUser->pNext = pUser->pNext;
+      } else {
+        gpChannelUserListHead = pUser->pNext;
+      }
+      if (gpCurrentChatRoomContext == pUser) {
+        COMCALLBACK_ClearChannelListView();
       }
 
-      pPreviousUser = pMemoryToFree;
-      pMemoryToFree = pMemoryToFree->pNext;
-    } while (true);
+      D2Win::Src::D2Comp::D2COMP_DestroyCompositeUnit(pUser->pComposite, 1);
+      pUser->pComposite = 0;
+      D2_FREE_AT(pUser, ".\\Src\\ComCallback.cpp", 0x7fe);
+    }
 
     gnChannelUserCount--;
     sprintf(szChannelUserCount, "%s (%d)", gszCurrentChannelName, gnChannelUserCount);
-    for (nResult = 0; nResult < (int)_countof(wszChannelTitleBuffer); nResult++) {
-      wszChannelTitleBuffer[nResult] = L'\0';
+    for (int i = 0; i < (int)_countof(wszChannelTitleBuffer); i++) {
+      wszChannelTitleBuffer[i] = L'\0';
     }
 
     D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszChannelTitleBuffer, szChannelUserCount, 0x240);

@@ -400,45 +400,32 @@ void __fastcall NET_SID_CLIENT_Send_0x0C_JoinChannel(char * szText, int32_t bFor
 }
 
 BOOL __fastcall BNSEND_EncodePacketEscape(char * szText, uint32_t nByteCount) {
-    char* pSrc;
-    if (nByteCount <= 0) {
-      return 1;
-    }
+    if (nByteCount > 0) {
+      uint32_t i = 0;
+      do {
+        if (i == 0xff) {
+          return 0;
+        }
+        if (*szText == '\0') {
+          Storm::Source::SMem::SMemCopy(szText + 2, szText + 1, 0x100);
+          nByteCount++;
+          szText[1] = 1;
+          *szText = -1;
+          szText++;
+          i++;
+        } else if (*szText == -1) {
+          Storm::Source::SMem::SMemCopy(szText + 2, szText + 1, 0x100);
+          nByteCount++;
+          szText[1] = -1;
+          *szText = -1;
+          szText++;
+          i++;
+        }
 
-    uint32_t nEscapeCount;
-    nEscapeCount = 0;
-    char* pDst;
-    pDst = szText + 2;
-    char* pSrcNext;
-    pSrcNext = szText;
-    uint32_t nRemaining;
-    nRemaining = nByteCount;
-    do {
-      pSrc = pSrcNext + 1;
-      if (nEscapeCount == 0xff) {
-        return 0;
-      }
-      if (*szText == '\0') {
-        Storm::Source::SMem::SMemCopy(pDst, pSrc, 0x100);
-        *pSrc = '\x01';
-        write_escape_marker:
-        nRemaining++;
-        *szText = -1;
+        i++;
         szText++;
-        pDst++;
-        pSrc = pSrcNext + 2;
-        nEscapeCount++;
-      } else if (*szText == -1) {
-        Storm::Source::SMem::SMemCopy(pDst, pSrc, 0x100);
-        *pSrc = -1;
-        goto write_escape_marker;
-      }
-
-      nEscapeCount++;
-      szText++;
-      pDst++;
-      pSrcNext = pSrc;
-    } while (nEscapeCount < nRemaining);
+      } while (i < nByteCount);
+    }
 
     return 1;
 }
@@ -488,7 +475,11 @@ void __fastcall NET_SID_CLIENT_Send_0x0E_ChatCommand(uint8_t * szChatText) {
 // 1.14d mac: 00056b83
 int __stdcall NET_SID_CLIENT_Send_0x15_CheckAd() {
     SID_C2S_CheckAd aGameTag;
-    aGameTag.dwPlatformId = 0x49583836;
+#if !defined(_WIN32) && D2_OS_MAC
+    aGameTag.dwPlatformId = 0x584d4143; // 'XMAC'
+#else
+    aGameTag.dwPlatformId = 0x49583836; // 'IX86'
+#endif
     BOOL bIsExpansion = BnSend::D2CheckExpansionGame();
     aGameTag.dwProductId = bIsExpansion ? 0x44325850 : 0x44324456;
     aGameTag.dwLastAdId = g_dwLastAdId;
@@ -512,7 +503,11 @@ int __fastcall NET_SID_CLIENT_Send_0x21_DisplayAd(char * szDestPath, void * pPoo
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 1292, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
+#if !defined(_WIN32) && D2_OS_MAC
+    memcpy(__frame0.acStack_514, "CAMX", sizeof(__frame0.acStack_514));
+#else
     memcpy(__frame0.acStack_514, "68XI", sizeof(__frame0.acStack_514));
+#endif
     BOOL bIsExpansion = BnSend::D2CheckExpansionGame();
     __frame0.iStack_510 = bIsExpansion ? 0x44325850 : 0x44324456;
     __frame0.uStack_50c = g_dwLastAdId;

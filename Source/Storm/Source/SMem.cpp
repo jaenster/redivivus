@@ -941,9 +941,9 @@ int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, SMe
     nPrevHeapId = 0;
     if (nBucketIndex < 0x100) {
       D2FogHeapDescStrc* pHeap;
-      pHeapDetails = (SMemHeapDetailsStrc*)(DebugMemoryCriticalSection + nBucketIndex);
+      LPCRITICAL_SECTION pBucketLock = DebugMemoryCriticalSection + nBucketIndex;
       do {
-        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection((LPCRITICAL_SECTION)pHeapDetails);
+        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pBucketLock);
         for (pHeap = g_SMemHeapBuckets[nBucketIndex]; pHeap; pHeap = pHeap->pNext) {
           if (pHeap->bActive) {
             if (nPrevHeapId == nCurHeapId && pHeap->nHash != nCurHeapId) {
@@ -954,8 +954,8 @@ int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, SMe
           }
         }
 
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection((LPCRITICAL_SECTION)pHeapDetails);
-        pHeapDetails = (SMemHeapDetailsStrc*)(pHeapDetails->szFilename + 0x10);
+        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pBucketLock);
+        pBucketLock++;
         nBucketIndex++;
       } while (nBucketIndex < 0x100);
 
@@ -1120,6 +1120,17 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
 
     do {
       uint32_t nBucketIndex;
+#if !defined(_WIN32) && D2_BACKEND_POSIX
+      // The id is taken from the shared counter in one atomic step, and the heap is made and
+      // returned under that id with the bucket's lock held throughout: the Windows body
+      // increments the counter unlocked and returns its value after the lock is released, so
+      // two threads creating heaps at once can be handed one id.
+      uint32_t nNextId = __atomic_load_n(&gnSMemHeapIdCounter, __ATOMIC_RELAXED);
+      do {
+        nHeapId = nNextId + 1 ? nNextId + 1 : 0x80000000;
+      } while (!__atomic_compare_exchange_n(&gnSMemHeapIdCounter, &nNextId, nHeapId, false, __ATOMIC_SEQ_CST, __ATOMIC_RELAXED));
+      nBucketIndex = (uint8_t)nHeapId;
+#else
       gnSMemHeapIdCounter++;
       if (!gnSMemHeapIdCounter) {
         gnSMemHeapIdCounter = 0x80000000;
@@ -1127,10 +1138,16 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
 
       nHeapId = gnSMemHeapIdCounter;
       nBucketIndex = (uint8_t)gnSMemHeapIdCounter;
+#endif
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
       pHeap = g_SMemHeapBuckets[nBucketIndex];
       while (true) {
         if (!pHeap) {
+#if !defined(_WIN32) && D2_BACKEND_POSIX
+          SMEM_AllocateHeap(0, nHeapId, nBucketIndex, 0x1000, nMaxSize, 0x10000, nullptr);
+          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
+          return nHeapId;
+#else
           /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
           nHeapId = gnSMemHeapIdCounter & 0xff;
           /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(DebugMemoryCriticalSection + nHeapId);
@@ -1141,6 +1158,7 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
           }
 
           return gnSMemHeapIdCounter;
+#endif
         }
         if (pHeap->nHash == nHeapId) {
           break;
@@ -1718,48 +1736,7 @@ void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, char * szSourceFile,
 // Compares two memory blocks (Storm's memcmp).
 // Name from the PowerPC 1.13c Storm traceback table (exported SMemCmp @10025840, one run with SMemZero/Move/Fill/Copy).
 int __stdcall SMemCmp(uint8_t * pLeft, uint8_t * pRight, uint32_t nLength) {
-    int nResult;
-    for (; nLength >= 4; nLength -= 4) {
-      if (*(int*)pLeft != *(int*)pRight) {
-        goto compare_bytes;
-      }
-
-      pRight += sizeof(int);
-      pLeft += sizeof(int);
-    }
-
-    if (!nLength) {
-      equal:
-      nResult = 0;
-    } else {
-      int nDiff;
-      compare_bytes:
-      nDiff = (uint32_t)*pLeft - (uint32_t)*pRight;
-      if (!nDiff) {
-        if (nLength == 1) {
-          goto equal;
-        }
-
-        nDiff = (uint32_t)pLeft[1] - (uint32_t)pRight[1];
-        if (!nDiff) {
-          if (nLength == 2) {
-            goto equal;
-          }
-
-          nDiff = (uint32_t)pLeft[2] - (uint32_t)pRight[2];
-          if (!nDiff && (nLength == 3 || (nDiff = (uint32_t)pLeft[3] - (uint32_t)pRight[3] , !nDiff))) {
-            goto equal;
-          }
-        }
-      }
-
-      nResult = 1;
-      if (nDiff <= 0) {
-        return -1;
-      }
-    }
-
-    return nResult;
+    return memcmp(pLeft, pRight, nLength);
 }
 
 // @blizzard SMemCopy (Storm ordinal 491)

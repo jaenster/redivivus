@@ -283,6 +283,16 @@ struct State {
 
     uint64_t nCreateFlags;
     bool bCreateFlagsSet;
+
+    // The macOS side (UserMac.cpp): the settings, the Command keys as they are (whatever they
+    // stand for), the keys of shortcuts kept from the game until released, and the SDL user
+    // event a menu item's command comes as.
+    bool bMacSettingsRead;
+    bool bCmdAsCtrl;
+    int nFullscreenChoice;  // the player's: -1 none yet, 0 a window, 1 full screen
+    bool abCmdDown[2];      // left, right
+    bool abShortcutKeys[SDL_SCANCODE_COUNT];
+    Uint32 nCommandEvent;
 };
 
 State& G();
@@ -318,6 +328,9 @@ void RemoveWindowMessages(HWND hWnd);
 void TranslateSdlEvent(const SDL_Event& tEvent);
 void PumpSdl();
 
+// ---- UserScript.cpp ----
+void RunScript();  // the due steps of D2_POSIX_SCRIPT, from each pump
+
 // ---- UserKeys.cpp ----
 BYTE VirtualKeyFromSdl(SDL_Scancode nScancode, SDL_Keycode nKey);
 BYTE ScanCodeFromSdl(SDL_Scancode nScancode, bool* pbExtended);
@@ -334,6 +347,19 @@ void OnSdlMouseButton(const SDL_MouseButtonEvent& tButton);
 void OnSdlMouseWheel(const SDL_MouseWheelEvent& tWheel);
 void OnSdlMouseLeave(HWND hWnd);
 void ApplyCursor();
+
+// ---- UserMac.cpp ----
+void ReadMacSettings();  // once SDL's video is up: the settings, and the menu bar
+void ShowSettings();     // the menu bar's check marks and titles, after a change
+// A key event before it becomes a message: true when it is a shortcut's key, kept from the
+// game; a Command key is rewritten to Ctrl while Command acts as Ctrl.
+bool FilterMacKey(SDL_KeyboardEvent* pKey);
+bool CommandHeld();  // a Command key is down, whatever it stands for
+void ResetMacKeys();
+bool OnMacCommandEvent(const SDL_Event& tEvent);  // a menu item's command: run, true
+int FullscreenChoice(const Wnd* pWnd);  // the player's for this window: -1 none, 0, 1
+void PlaceNewWindow(Wnd* pWnd);         // the game window at its kept place
+void KeepWindowPlace(const Wnd* pWnd);  // the game window moved: its place for the next run
 
 // ---- UserDisplay.cpp ----
 void ScreenSize(int* pnWidth, int* pnHeight);

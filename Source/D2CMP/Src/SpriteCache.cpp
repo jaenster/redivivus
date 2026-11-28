@@ -955,21 +955,19 @@ void __fastcall GFX_AllocSpriteCache(D2GfxMemoryStrc * pGfxMemory, D2PoolManager
     pGfxMemory->pSpriteCache = pSpriteCache;
     memset(pSpriteCache, 0, sizeof(D2SpriteCache));
     // One free list through all 0x1400 entries (1.14d runs this loop five entries per pass).
-    int nSlotIndex = 0;
-    do {
-      D2SpriteCacheEntryStrc* pCacheSlot = &pGfxMemory->pSpriteCache->aEntries[nSlotIndex];
-      if (nSlotIndex < 0x13ff) {
-        pCacheSlot->pNext = pCacheSlot + 1;
+    for (int i = 0; i < 0x1400; i++) {
+      D2SpriteCacheEntryStrc* pCacheSlot = &pGfxMemory->pSpriteCache->aEntries[i];
+      if (i < 0x13ff) {
+        pCacheSlot->pNext = &pGfxMemory->pSpriteCache->aEntries[i + 1];
       }
-      if (nSlotIndex > 0) {
-        pCacheSlot->pPrev = pCacheSlot - 1;
+      if (i > 0) {
+        pCacheSlot->pPrev = &pGfxMemory->pSpriteCache->aEntries[i - 1];
       }
 
       pCacheSlot->pData = 0;
       pCacheSlot->nSize = 0;
       pCacheSlot->pOwner = 0;
-      nSlotIndex++;
-    } while (nSlotIndex < 0x1400);
+    }
 
     pGfxMemory->pFreeHead = pGfxMemory->pSpriteCache->aEntries;
     pGfxMemory->nCounter = 0;
@@ -1841,7 +1839,53 @@ void __stdcall GFX_InitCelDataCache(D2PoolManagerStrc * nFlags, uint32_t dwCache
 #endif
 }
 
+#if !defined(_WIN32) && D2_BACKEND_POSIX
+// Hands every built DCC frame record to the renderer's pixel-data free callback, as
+// GFXHASH_UnlinkCacheEntry does for one entry. Leaving a game shuts the cache down without
+// releasing it (bReleaseMemory 0) and then frees the client pool the records live in. D2OpenGL
+// keeps a back-reference into each record its textures were made for and clears it when it
+// drops them, so its ClearCaches, which comes after the pool is freed, wrote into freed memory.
+// Win32Posix returns a freed pool block to the system, which made that write a fault.
+static void SPRITECACHE_ReleaseRendererRecords() {
+    pfnCelPixelDataFree pfnFreeCallback = CelCmp::CELCMP_GetPixelDataFreeCallback();
+    if (!pfnFreeCallback) {
+      return;
+    }
+
+    for (uint32_t nBucket = 0; nBucket < sizeof(gaGfxHashTable.apBuckets) / sizeof(gaGfxHashTable.apBuckets[0]); nBucket++) {
+      for (D2GfxHashEntryStrc* pEntry = gaGfxHashTable.apBuckets[nBucket]; pEntry; pEntry = pEntry->pNext) {
+        D2CelCacheBlockStrc* pCacheBlock = pEntry->pCacheBlock;
+        if (!pCacheBlock || !pCacheBlock->tDecode.pAsyncData || !pCacheBlock->tDecode.bFramesBuilt) {
+          continue;
+        }
+
+        uint8_t* pFrameDataBase = (uint8_t*)Fog::Src::AsyncData::ASYNCDATA_GetResult(pCacheBlock->tDecode.pAsyncData);
+        if (!pFrameDataBase) {
+          continue;
+        }
+
+        // SPRITECACHE_LoadAndCacheDC6 gave the frames one contiguous record array, first frame first.
+        DC6Block* pFirstFrame = (DC6Block*)(pFrameDataBase + pCacheBlock->tDecode.aDirOffsets[pCacheBlock->tDecode.nStartDir]);
+        D2GfxCellNodeStrc* pRecords = (D2GfxCellNodeStrc*)pFirstFrame->nNextBlock;
+        if (!pRecords) {
+          continue;
+        }
+
+        uint32_t nRecords = (uint32_t)pCacheBlock->tDecode.nFramesPerDir * (uint32_t)pCacheBlock->tDecode.nDirCount;
+        for (uint32_t nRecord = 0; nRecord < nRecords; nRecord++) {
+          (*pfnFreeCallback)((int*)&pRecords[nRecord]);
+        }
+      }
+    }
+}
+#endif
+
 void __stdcall SPRITECACHE_Shutdown(int32_t bReleaseMemory) {
+#if !defined(_WIN32) && D2_BACKEND_POSIX
+    if (!bReleaseMemory) {
+      SPRITECACHE_ReleaseRendererRecords();
+    }
+#endif
     if (bReleaseMemory && D2GfxMemoryStrc_0089db60.pfnReleaseEntry) {
       SPRITECACHE_ReleaseMemory(&D2GfxMemoryStrc_0089db60);
     }

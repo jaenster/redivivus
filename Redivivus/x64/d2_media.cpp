@@ -52,6 +52,23 @@ int64_t D2Media::IoSeek(void* pOpaque, int64_t nOffset, int nWhence) {
     return nTarget;
 }
 
+#if !defined(_WIN32)
+// The game's paths are Windows-spelled: Win32Posix's CreateFileA maps them, and the file is
+// read through the same handle reader as Storm's.
+bool D2Media::OpenPath(const char* pszPath, bool bAudio) {
+    Close();
+    if (!D2FFmpeg_Get() || !pszPath) return false;
+    HANDLE hFile = CreateFileA(pszPath, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
+    if (!hFile || hFile == INVALID_HANDLE_VALUE) return false;
+    bool bOpened = OpenHandle(hFile, 0, bAudio);
+    if (m_hFile == hFile) {
+        m_bOwnFile = true;
+    } else {
+        CloseHandle(hFile);
+    }
+    return bOpened;
+}
+#else
 bool D2Media::OpenPath(const char* pszPath, bool bAudio) {
     Close();
     ff = D2FFmpeg_Get();
@@ -62,6 +79,7 @@ bool D2Media::OpenPath(const char* pszPath, bool bAudio) {
     }
     return InitStreams(bAudio);
 }
+#endif
 
 bool D2Media::OpenHandle(HANDLE hFile, int64_t nSize, bool bAudio) {
     Close();
@@ -170,6 +188,10 @@ void D2Media::Close() {
         }
     }
     m_pcm.Close();
+#if !defined(_WIN32)
+    if (m_bOwnFile && m_hFile) CloseHandle(m_hFile);
+    m_bOwnFile = false;
+#endif
     m_pPcmBuf = nullptr;
     m_nPcmBufFrames = 0;
     m_pSwr = nullptr;
