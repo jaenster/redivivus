@@ -492,6 +492,9 @@ void UniPlayBinkFile(char * szFile, int nResolution, BYTE * pDest, int nDestPitc
                     pfnFrame();
                 }
 #if D2_BACKEND_POSIX
+                if (Win32Posix_QuitPending()) {
+                    break;
+                }
                 if (SdlInputPending()) {
                     gbUniCutsceneQuit = 1;
                 } else if (!BinkWait(ghUniBink)) {

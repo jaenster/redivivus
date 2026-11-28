@@ -671,9 +671,21 @@ static int RunTests() {
     SetRect(&c, 1, 2, 3, 4);
     Check(c.left == 1 && c.bottom == 4, "SetRect");
 
+    Begin("quit: Win32Posix_QuitPending");
+    while (PeekMessageA(&tMsg, nullptr, 0, 0, 1)) {
+    }
+    Check(!Win32Posix_QuitPending(), "nothing waiting: no quit");
+    PostQuitMessage(3);
+    Check(PeekMessageA(&tMsg, nullptr, 0x0201, 0x0201, 0) && tMsg.message == 0x0012,
+          "a filtered peek hands out WM_QUIT");
+    Check(Win32Posix_QuitPending(), "a posted WM_QUIT is a quit");
+    Check(PeekMessageA(&tMsg, nullptr, 0, 0, 1) && tMsg.message == 0x0012 && tMsg.wParam == 3, "WM_QUIT taken");
+    Check(!Win32Posix_QuitPending(), "taken: no quit");
+
     Begin("quit: DestroyWindow and GetMessageA");
     s_bCloseDestroys = true;
     PostMessageA(hWnd, 0x0010, 0, 0);
+    Check(Win32Posix_QuitPending(), "a waiting WM_CLOSE is a quit, and stays queued");
     int nGot = 0;
     while (GetMessageA(&tMsg, nullptr, 0, 0)) {
         TranslateMessage(&tMsg);

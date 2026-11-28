@@ -36,6 +36,7 @@ static_assert(SDL_BYTEORDER == SDL_LIL_ENDIAN,
 
 // The Win32 messages the cutscene's quit test takes off the queue (winuser.h).
 enum : UINT {
+    kSdlWmQuit = 0x0012,
     kSdlWmKeyFirst = 0x0100,  // WM_KEYDOWN
     kSdlWmKeyLast = 0x0109,   // WM_UNICHAR
     kSdlWmKeyDown = 0x0100,
@@ -469,16 +470,26 @@ int * SdlGetRenderStatistics() {
 }
 
 // The Bink loop's quit test: a key or mouse button press waiting (QuickDraw asks OSEventAvail),
-// taken off the queue with every other key and mouse message behind it (FlushEvents).
+// taken off the queue with every other key and mouse message behind it (FlushEvents). A
+// filtered peek also hands out a posted WM_QUIT (as on Windows): it is posted again and ends
+// the video.
 BOOL SdlInputPending() {
     MSG tMsg;
     BOOL bPressed = 0;
     while (PeekMessageA(&tMsg, nullptr, kSdlWmKeyFirst, kSdlWmKeyLast, PM_REMOVE)) {
+        if (tMsg.message == kSdlWmQuit) {
+            PostQuitMessage((int)tMsg.wParam);
+            return 1;
+        }
         if (tMsg.message == kSdlWmKeyDown || tMsg.message == kSdlWmSysKeyDown) {
             bPressed = 1;
         }
     }
     while (PeekMessageA(&tMsg, nullptr, kSdlWmMouseFirst, kSdlWmMouseLast, PM_REMOVE)) {
+        if (tMsg.message == kSdlWmQuit) {
+            PostQuitMessage((int)tMsg.wParam);
+            return 1;
+        }
         if (tMsg.message == kSdlWmLButtonDown || tMsg.message == kSdlWmRButtonDown ||
             tMsg.message == kSdlWmMButtonDown) {
             bPressed = 1;

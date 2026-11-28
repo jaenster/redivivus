@@ -237,6 +237,10 @@ void Win32Posix_SetWindowCreateFlags(uint64_t nFlags);
 // Relative mouse mode: the OS cursor is hidden and held, and WM_MOUSEMOVE carries a cursor
 // the layer moves by the relative motion, kept inside the client area.
 BOOL Win32Posix_SetRelativeMouse(HWND hWnd, BOOL bRelative);
+// A close of the main window (Cmd-Q, its close button) or a WM_QUIT is waiting. A modal loop
+// that takes no messages, as the video players' do, ends on it and leaves the message for
+// the game's own loop, as Windows' does on WM_QUIT.
+BOOL Win32Posix_QuitPending(void);
 // A screenshot the run's script (D2_POSIX_SCRIPT, UserScript.cpp) asks of the renderer: true,
 // with the path, once for each "shot" step; the renderer saves the next frame it presents.
 bool Win32Posix_TakeShotRequest(char* szPath, size_t nSize);

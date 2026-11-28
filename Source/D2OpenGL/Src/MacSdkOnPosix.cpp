@@ -63,6 +63,8 @@ GDHandle ScreenDevice()
 
 // ---- the Carbon event masks as input messages (mDown 0x2, mUp 0x4, keyDown 0x8, keyUp 0x10, autoKey 0x20)
 
+constexpr UINT kWmQuit = 0x0012;
+
 struct EventClass {
     uint16_t wMask;
     UINT nFirst, nLast;
@@ -197,13 +199,18 @@ void LocalToGlobal(Point *pPoint)
     pPoint->v = (int16_t)pt.y;
 }
 
-// Discard the pending input messages of the mask's classes; never other messages.
+// Discard the pending input messages of the mask's classes; never other messages. A filtered
+// peek also hands out a posted WM_QUIT (as on Windows): it is posted again, not discarded.
 void FlushEvents(EventMask wMask, EventMask)
 {
     MSG msg;
     for (const EventClass &eventClass : s_aEventClasses) {
         if (eventClass.wMask & wMask) {
             while (PeekMessageA(&msg, NULL, eventClass.nFirst, eventClass.nLast, PM_REMOVE)) {
+                if (msg.message == kWmQuit) {
+                    PostQuitMessage((int)msg.wParam);
+                    return;
+                }
             }
         }
     }
