@@ -41,6 +41,15 @@ HGLOBAL GlobalFree(HGLOBAL hMem) {
     SDL_free(hMem);
     return nullptr;
 }
+// The scripted run's file (UserScript.cpp) opens a POSIX path as it is.
+#undef fopen
+FILE* Win32Posix_fopen(const char* szPath, const char* szMode) {
+    return fopen(szPath, szMode);
+}
+static int s_nScaleMode = kWin32PosixScaleSharp;
+int Win32Posix_GetScaleMode(void) {
+    return s_nScaleMode;
+}
 #endif
 
 // ---- the log ----
@@ -503,6 +512,46 @@ static int RunTests() {
     } else {
         printf("   (the driver kept the window at %dx%d; the scale check is skipped)\n", nWinW, nWinH);
     }
+#if WIN32POSIX_TEST_KERNEL_STUBS
+    Begin("scaling: sharp and integer viewports, and the mouse through them");
+    SDL_SetWindowSize(pWindow, 1000, 700);
+    SDL_SyncWindow(pWindow);
+    Drain();
+    SDL_GetWindowSize(pWindow, &nWinW, &nWinH);
+    int nPixW = 0, nPixH = 0;
+    SDL_GetWindowSizeInPixels(pWindow, &nPixW, &nPixH);
+    if (nWinW == 1000 && nWinH == 700 && nPixW > 0 && nPixH > 0) {
+        float fDensity = (float)nPixW / (float)nWinW;
+        int nX, nY, nW, nH;
+        s_nScaleMode = kWin32PosixScaleSharp;
+        Win32Posix_GetViewport(hWnd, &nX, &nY, &nW, &nH);
+        Check(nH == nPixH && nW == (int)(640.0f * (float)nPixH / 480.0f + 0.5f) && nX == (nPixW - nW) / 2 && nY == 0,
+              "sharp: the aspect fit, the full height");
+        int nMultiple = Win32Posix_ScaleMultiple(640, 480, nPixW, nPixH);
+        Check(nMultiple == nPixH / 480, "the whole multiple that fits");
+        s_nScaleMode = kWin32PosixScaleInteger;
+        Win32Posix_GetViewport(hWnd, &nX, &nY, &nW, &nH);
+        Check(nW == 640 * nMultiple && nH == 480 * nMultiple && nX == (nPixW - nW) / 2 && nY == (nPixH - nH) / 2,
+              "integer: that multiple, centred");
+        // The viewport's top-left pixel is the client's 0,0, its centre the client's centre.
+        PushMotion(((float)nX + 0.5f) / fDensity, ((float)nY + 0.5f) / fDensity);
+        Drain();
+        ExpectMsg(0x0200, 0, 0x00000000, "integer: the viewport's corner is the client's 0,0");
+        s_nLog = 0;
+        PushMotion(((float)(nX + nW) - 0.5f) / fDensity, ((float)(nY + nH) - 0.5f) / fDensity);
+        Drain();
+        ExpectMsg(0x0200, 0, 0x01DF027F, "integer: the viewport's last pixel is the client's 639,479");
+        s_nScaleMode = kWin32PosixScaleSmooth;
+        Win32Posix_GetViewport(hWnd, &nX, &nY, &nW, &nH);
+        Check(nH == nPixH && nX == (nPixW - nW) / 2, "smooth: the aspect fit");
+        s_nScaleMode = kWin32PosixScaleSharp;
+    } else {
+        printf("   (the driver kept the window at %dx%d; the scale-mode check is skipped)\n", nWinW, nWinH);
+    }
+#endif
+    Check(Win32Posix_ScaleMultiple(800, 600, 3840, 2160) == 3 && Win32Posix_ScaleMultiple(800, 600, 1600, 1200) == 2 &&
+              Win32Posix_ScaleMultiple(800, 600, 640, 480) == 1 && Win32Posix_ScaleMultiple(0, 0, 10, 10) == 1,
+          "the whole multiples of 800x600");
     SetWindowPos(hWnd, nullptr, 0, 0, 640, 480, 0x16);
     SDL_SetWindowSize(pWindow, 640, 480);
     SDL_SyncWindow(pWindow);

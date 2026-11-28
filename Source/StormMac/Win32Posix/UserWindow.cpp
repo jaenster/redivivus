@@ -144,19 +144,64 @@ static void SdlPointSize(const Wnd* pWnd, int* pnWidth, int* pnHeight) {
     }
 }
 
-// The client's scale and offset inside the SDL window (points).
-static void ClientFit(const Wnd* pWnd, float* pfScale, float* pfX, float* pfY) {
+// The pixels one point of the window holds: the drawable's size over the window's, else the
+// display's content scale while the window has no drawable yet.
+static float PixelDensity(const Wnd* pWnd) {
+    if (!pWnd->pSdlWindow) {
+        return 1.0f;
+    }
+    int nWidth = 0, nHeight = 0, nPixelWidth = 0, nPixelHeight = 0;
+    SDL_GetWindowSize(pWnd->pSdlWindow, &nWidth, &nHeight);
+    SDL_GetWindowSizeInPixels(pWnd->pSdlWindow, &nPixelWidth, &nPixelHeight);
+    if (nWidth > 0 && nPixelWidth > 0) {
+        return (float)nPixelWidth / (float)nWidth;
+    }
+    float fScale = SDL_GetDisplayContentScale(SDL_GetDisplayForWindow(pWnd->pSdlWindow));
+    return fScale > 0.0f ? fScale : 1.0f;
+}
+
+// The client's place in the drawable, in whole pixels, and the pixels a client pixel takes
+// (a whole number under kWin32PosixScaleInteger once the client fits at least once).
+static void ClientFitPixels(const Wnd* pWnd, float fDensity, int* pnX, int* pnY, int* pnWidth, int* pnHeight,
+                            float* pfScale) {
     int nWidth, nHeight;
     SdlPointSize(pWnd, &nWidth, &nHeight);
-    float fScale = 1.0f;
-    if (pWnd->nClientWidth > 0 && pWnd->nClientHeight > 0 && nWidth > 0 && nHeight > 0) {
-        float fScaleX = (float)nWidth / (float)pWnd->nClientWidth;
-        float fScaleY = (float)nHeight / (float)pWnd->nClientHeight;
+    int nPixelWidth = (int)((float)nWidth * fDensity + 0.5f);
+    int nPixelHeight = (int)((float)nHeight * fDensity + 0.5f);
+    if (pWnd->pSdlWindow) {
+        int nW = 0, nH = 0;
+        if (SDL_GetWindowSizeInPixels(pWnd->pSdlWindow, &nW, &nH) && nW > 0 && nH > 0) {
+            nPixelWidth = nW;
+            nPixelHeight = nH;
+        }
+    }
+    float fScale = fDensity;
+    if (pWnd->nClientWidth > 0 && pWnd->nClientHeight > 0 && nPixelWidth > 0 && nPixelHeight > 0) {
+        float fScaleX = (float)nPixelWidth / (float)pWnd->nClientWidth;
+        float fScaleY = (float)nPixelHeight / (float)pWnd->nClientHeight;
         fScale = fScaleX < fScaleY ? fScaleX : fScaleY;
+        if (Win32Posix_GetScaleMode() == kWin32PosixScaleInteger && fScale >= 1.0f) {
+            fScale = (float)Win32Posix_ScaleMultiple(pWnd->nClientWidth, pWnd->nClientHeight, nPixelWidth,
+                                                     nPixelHeight);
+        }
     }
     *pfScale = fScale;
-    *pfX = ((float)nWidth - (float)pWnd->nClientWidth * fScale) * 0.5f;
-    *pfY = ((float)nHeight - (float)pWnd->nClientHeight * fScale) * 0.5f;
+    *pnWidth = (int)((float)pWnd->nClientWidth * fScale + 0.5f);
+    *pnHeight = (int)((float)pWnd->nClientHeight * fScale + 0.5f);
+    *pnX = (nPixelWidth - *pnWidth) / 2;
+    *pnY = (nPixelHeight - *pnHeight) / 2;
+}
+
+// The client's scale and offset inside the SDL window (points): the pixel rectangle the
+// renderers draw into (Win32Posix_GetViewport), in points, so a click lands where it is seen.
+static void ClientFit(const Wnd* pWnd, float* pfScale, float* pfX, float* pfY) {
+    float fDensity = PixelDensity(pWnd);
+    int nX, nY, nWidth, nHeight;
+    float fScale;
+    ClientFitPixels(pWnd, fDensity, &nX, &nY, &nWidth, &nHeight, &fScale);
+    *pfScale = fScale / fDensity;
+    *pfX = (float)nX / fDensity;
+    *pfY = (float)nY / fDensity;
 }
 
 void SdlToClient(const Wnd* pWnd, float fX, float fY, int* pnX, int* pnY) {
@@ -349,21 +394,23 @@ SDL_Window* Win32Posix_GetSdlWindow(HWND hWnd) {
     return pWnd ? pWnd->pSdlWindow : nullptr;
 }
 
+int Win32Posix_ScaleMultiple(int nWidth, int nHeight, int nViewWidth, int nViewHeight) {
+    if (nWidth <= 0 || nHeight <= 0) {
+        return 1;
+    }
+    int nX = nViewWidth / nWidth;
+    int nY = nViewHeight / nHeight;
+    int nMultiple = nX < nY ? nX : nY;
+    return nMultiple > 1 ? nMultiple : 1;
+}
+
 BOOL Win32Posix_GetViewport(HWND hWnd, int* pnX, int* pnY, int* pnWidth, int* pnHeight) {
     Wnd* pWnd = WndFromHandle(hWnd);
     if (!pWnd) {
         return FALSE;
     }
-    float fScale, fOffX, fOffY;
-    ClientFit(pWnd, &fScale, &fOffX, &fOffY);
-    float fDensity = pWnd->pSdlWindow ? SDL_GetWindowPixelDensity(pWnd->pSdlWindow) : 1.0f;
-    if (fDensity <= 0.0f) {
-        fDensity = 1.0f;
-    }
-    *pnX = (int)(fOffX * fDensity + 0.5f);
-    *pnY = (int)(fOffY * fDensity + 0.5f);
-    *pnWidth = (int)((float)pWnd->nClientWidth * fScale * fDensity + 0.5f);
-    *pnHeight = (int)((float)pWnd->nClientHeight * fScale * fDensity + 0.5f);
+    float fScale;
+    ClientFitPixels(pWnd, PixelDensity(pWnd), pnX, pnY, pnWidth, pnHeight, &fScale);
     return TRUE;
 }
 
