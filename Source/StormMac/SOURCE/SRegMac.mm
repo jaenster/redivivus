@@ -115,7 +115,7 @@ WriteRegistryEntry::~WriteRegistryEntry() {
 }
 
 void SREG_FreeValueData(RegistryEntry* pEntry);
-static void SREG_LoadPrefsFile(const char* szPrefsPath);
+static void SREG_LoadRegistryFile(const char* szPrefsPath);
 
 // 1.14d mac: 0003b53a
 void SREG_GetUserPrefsFolder() {
@@ -150,7 +150,7 @@ char* SREG_GetSharedPrefsFolder() {
 
 // "<root>\<subkey>\<value>" and the prefs file it lives in, from the SReg flags.
 // 1.14d mac: 0003a76f
-static void SREG_BuildPrefsPaths(const char* szSubKey, const char* szValueName, uint32_t dwFlags, char* szKeyPath,
+static void SREG_CreateKey(const char* szSubKey, const char* szValueName, uint32_t dwFlags, char* szKeyPath,
                                  char* szPrefsPath) {
     char szKeyRoot[SREG_PATH_MAX];
     const char* szRoot;
@@ -184,7 +184,7 @@ static void SREG_BuildPrefsPaths(const char* szSubKey, const char* szValueName, 
 static RegistryEntry* SREG_LookupValue(const char* szKeyPath, const char* szPrefsPath) {
     RegistryEntry* pEntry = s_tRegistry.Ptr(szKeyPath);
     if (pEntry == NULL) {
-        SREG_LoadPrefsFile(szPrefsPath);
+        SREG_LoadRegistryFile(szPrefsPath);
         pEntry = s_tRegistry.Ptr(szKeyPath);
     }
     return pEntry;
@@ -200,7 +200,7 @@ int Storm::Source::SReg::SRegLoadData(char* szSubKey, char* szValueName, int nFl
         SErrSetLastError(0x57);
         return 0;
     }
-    SREG_BuildPrefsPaths(szSubKey, szValueName, nFlags, szKeyPath, szPrefsPath);
+    SREG_CreateKey(szSubKey, szValueName, nFlags, szKeyPath, szPrefsPath);
     RegistryEntry* pEntry = SREG_LookupValue(szKeyPath, szPrefsPath);
     if (pEntry == NULL || pEntry->m_type != SREG_TYPE_DATA) {
         return 0;
@@ -231,7 +231,7 @@ int Storm::Source::SReg::SRegLoadString(const char* szSubKey, const char* szValu
         SErrSetLastError(0x57);
         return 0;
     }
-    SREG_BuildPrefsPaths(szSubKey, szValueName, nFlags, szKeyPath, szPrefsPath);
+    SREG_CreateKey(szSubKey, szValueName, nFlags, szKeyPath, szPrefsPath);
     RegistryEntry* pEntry = SREG_LookupValue(szKeyPath, szPrefsPath);
     if (pEntry == NULL || pEntry->m_type != SREG_TYPE_STRING) {
         return 0;
@@ -248,7 +248,7 @@ int Storm::Source::SReg::SRegLoadValue(const char* szSubKey, const char* szValue
         SErrSetLastError(0x57);
         return 0;
     }
-    SREG_BuildPrefsPaths(szSubKey, szValueName, nFlags, szKeyPath, szPrefsPath);
+    SREG_CreateKey(szSubKey, szValueName, nFlags, szKeyPath, szPrefsPath);
     RegistryEntry* pEntry = SREG_LookupValue(szKeyPath, szPrefsPath);
     if (pEntry == NULL || pEntry->m_type != SREG_TYPE_NUMBER) {
         return 0;
@@ -259,7 +259,7 @@ int Storm::Source::SReg::SRegLoadValue(const char* szSubKey, const char* szValue
 
 // The value to write to: found, its old data dropped, or made.
 // 1.14d mac: 0003ab38
-static RegistryEntry* SREG_FindOrCreateValue(const char* szKeyPath, const char* szPrefsPath) {
+static RegistryEntry* SREG_CreateRegistryEntry(const char* szKeyPath, const char* szPrefsPath) {
     RegistryEntry* pEntry = SREG_LookupValue(szKeyPath, szPrefsPath);
     if (pEntry == NULL) {
         pEntry = s_tRegistry.New(szKeyPath, 0, 0);
@@ -278,8 +278,8 @@ int Storm::Source::SReg::SRegSaveData(char* szSubKey, const char* szValueName, u
         SErrSetLastError(0x57);
         return 0;
     }
-    SREG_BuildPrefsPaths(szSubKey, szValueName, dwFlags, szKeyPath, szPrefsPath);
-    RegistryEntry* pEntry = SREG_FindOrCreateValue(szKeyPath, szPrefsPath);
+    SREG_CreateKey(szSubKey, szValueName, dwFlags, szKeyPath, szPrefsPath);
+    RegistryEntry* pEntry = SREG_CreateRegistryEntry(szKeyPath, szPrefsPath);
     pEntry->m_type = SREG_TYPE_DATA;
     pEntry->m_data = SMemAlloc(dwDataLen, __FILE__, 578, 0);
     pEntry->m_size = dwDataLen;
@@ -298,8 +298,8 @@ int Storm::Source::SReg::SRegSaveString(char* szSubKey, const char* szValueName,
         return 0;
     }
     uint32_t dwLength = SStrLen(szValue);
-    SREG_BuildPrefsPaths(szSubKey, szValueName, nFlags, szKeyPath, szPrefsPath);
-    RegistryEntry* pEntry = SREG_FindOrCreateValue(szKeyPath, szPrefsPath);
+    SREG_CreateKey(szSubKey, szValueName, nFlags, szKeyPath, szPrefsPath);
+    RegistryEntry* pEntry = SREG_CreateRegistryEntry(szKeyPath, szPrefsPath);
     pEntry->m_type = SREG_TYPE_STRING;
     size_t nBytes = dwLength + 1;
     pEntry->m_data = SMemAlloc(nBytes, __FILE__, 608, 0);
@@ -318,8 +318,8 @@ int Storm::Source::SReg::SRegSaveValue(char* szSubKey, const char* szValueName, 
         SErrSetLastError(0x57);
         return 0;
     }
-    SREG_BuildPrefsPaths(szSubKey, szValueName, nFlags, szKeyPath, szPrefsPath);
-    RegistryEntry* pEntry = SREG_FindOrCreateValue(szKeyPath, szPrefsPath);
+    SREG_CreateKey(szSubKey, szValueName, nFlags, szKeyPath, szPrefsPath);
+    RegistryEntry* pEntry = SREG_CreateRegistryEntry(szKeyPath, szPrefsPath);
     pEntry->m_type = SREG_TYPE_NUMBER;
     pEntry->m_data = (void*)(intptr_t)nValue;
     return 1;
@@ -329,8 +329,8 @@ int Storm::Source::SReg::SRegSaveValue(char* szSubKey, const char* szValueName, 
 int Storm::Source::SReg::SRegDeleteValue(const char* szSubKey, const char* szValueName, uint32_t dwFlags) {
     char szKeyPath[SREG_PATH_MAX];
     char szPrefsPath[SREG_PATH_MAX];
-    SREG_BuildPrefsPaths(szSubKey, szValueName, dwFlags, szKeyPath, szPrefsPath);
-    SREG_LoadPrefsFile(szPrefsPath);
+    SREG_CreateKey(szSubKey, szValueName, dwFlags, szKeyPath, szPrefsPath);
+    SREG_LoadRegistryFile(szPrefsPath);
     RegistryEntry* pEntry = s_tRegistry.Ptr(szKeyPath);
     if (pEntry != NULL) {
         SREG_FreeValueData(pEntry);
@@ -344,7 +344,7 @@ static __attribute__((noinline)) void SREG_ReadEscapedData(FILE* pFile, Registry
 
 // The values of a prefs file, once.
 // 1.14d mac: 0003ade0
-static void SREG_LoadPrefsFile(const char* szPrefsPath) {
+static void SREG_LoadRegistryFile(const char* szPrefsPath) {
     char szLine[SREG_PATH_MAX];
     if (s_tLoadedFiles.Ptr(szPrefsPath) == NULL) {
         FILE* pFile = fopen(szPrefsPath, "r");

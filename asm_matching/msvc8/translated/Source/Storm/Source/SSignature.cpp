@@ -38,7 +38,7 @@ void __fastcall SSIG_FreeBigNum(void * * pBigNum) {
     SBig::SBigDel((BigData*)*pBigNum);
 }
 
-static BOOL __stdcall SSIG_FindSignatureMarker(uint32_t nTotalSize, int32_t nOffset, uint8_t * pBuffer, int * pnFoundOffset) {
+static BOOL __stdcall Signature_HasMagic(uint32_t nTotalSize, int32_t nOffset, uint8_t * pBuffer, int * pnFoundOffset) {
     *pnFoundOffset = nTotalSize - nOffset - 4;
     if (nTotalSize >= nOffset + 4U && *(int*)(pBuffer + *pnFoundOffset) == 0x5349474e) {
       return 1;
@@ -164,10 +164,10 @@ int __fastcall SSignatureGenerate(uint8_t * pData, uint32_t * pnDataLen, void * 
     uint8_t*  pDataBytes = (uint8_t*)pData;                      // 0041d5a6  MOV [EBP-0xc],ECX
     uint32_t  nDataLen   = *pnDataLen;                           // 0041d5ad  MOV EDX,[EDX]
 
-    // SSIG_FindSignatureMarker (0041d340) never writes EDX - it is a leaf that
+    // Signature_HasMagic (0041d340) never writes EDX - it is a leaf that
     // touches only EAX, ECX and [ESI] - so EDX still holds *pnDataLen at 0041d5bd.
     // Ghidra's `extraout_EDX` there is an artifact of not modelling that.
-    if (!SSIG_FindSignatureMarker(nDataLen, nKeySize, pData, &nMarkerOffset)) // 0041d5b2-0041d5bb
+    if (!Signature_HasMagic(nDataLen, nKeySize, pData, &nMarkerOffset)) // 0041d5b2-0041d5bb
       nMarkerOffset = (int)nDataLen;                             // 0041d5bd  MOV [EBP-0x8],EDX
 
     uint8_t* pHash = (uint8_t*)__builtin_alloca(nKeySize);       // 0041d5c0-0041d5c7

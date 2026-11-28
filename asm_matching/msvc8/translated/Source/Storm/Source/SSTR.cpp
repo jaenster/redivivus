@@ -1452,7 +1452,7 @@ uint32_t __stdcall SStrPack(LPSTR szText, char * szSource, uint32_t nBufferLengt
     return 0;
 }
 
-static uint32_t D2vsprintf(char * szFormat, size_t nSize, char * pBuffer, va_list pArgs) {
+static uint32_t SSTR_ISStrVPrintf(char * szFormat, size_t nSize, char * pBuffer, va_list pArgs) {
     if (nSize) {
       if (nSize != 0x7fffffff) {
         uint32_t nWritten = vsnprintf(pBuffer, nSize, szFormat, pArgs);
@@ -1482,7 +1482,7 @@ uint32_t SStrPrintf(char * szOutput, uint32_t nSize, char * Format, ...) {
     D2_CHECK(szOutput);
     D2_CHECK(Format);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    uint32_t nWritten = D2vsprintf(Format, nSize, szOutput, __va);
+    uint32_t nWritten = SSTR_ISStrVPrintf(Format, nSize, szOutput, __va);
     return nWritten;
 }
 
@@ -1497,7 +1497,7 @@ uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, char * szFormatString, va_
     D2_CHECK(szOutput);
     D2_CHECK(szFormatString);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    uint32_t nWritten = D2vsprintf(szFormatString, nSize, szOutput, vaArgs);
+    uint32_t nWritten = SSTR_ISStrVPrintf(szFormatString, nSize, szOutput, vaArgs);
     return nWritten;
 }
 
@@ -1728,7 +1728,7 @@ uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSe
 
 // Storm 64-bit string hash: hash = (table[c>>4]-table[c&15]) ^ (seed2+hash); seed2 = seed2*33 + c + hash + 3, per char (upper-cased and '/'->'\\' unless bCaseSensitive); qwSeed 0 means 0x7fed7fed7fed7fed; a 0 result becomes 1.
 // Provenance: 1.14d asm 00413dc0-00413f2c (SUB/SBB [c*8+0x6cee70]/[+0x6cee74], __allmul by 0x21, RET 0x10).
-ULONGLONG __stdcall SSTR_HashString64(uint8_t * pszText, uint8_t bCaseSensitive, ULONGLONG qwSeed) {
+ULONGLONG __stdcall SStrHash64(uint8_t * pszText, uint8_t bCaseSensitive, ULONGLONG qwSeed) {
     // Static local variables (originally global data)
     static D2HashSeedPairStrc gaHashSeedTable[16] = {
     {
@@ -1795,7 +1795,7 @@ ULONGLONG __stdcall SSTR_HashString64(uint8_t * pszText, uint8_t bCaseSensitive,
         /* .dwHashLow = */ 0x61636542,
         /* .nHashHigh = */ 0x6f4893ca
     }
-}; D2_STATIC_GUARD(gaHashSeedTable, "Storm::Source::SSTR::SSTR_HashString64::gaHashSeedTable");
+}; D2_STATIC_GUARD(gaHashSeedTable, "Storm::Source::SSTR::SStrHash64::gaHashSeedTable");
 
     uint32_t nChar;
     int64_t nAccum64;
@@ -1986,7 +1986,7 @@ double SSTR_PowDoubleInt(double dBase, int nExp) {
     }
 }
 
-void __stdcall SSTR_InitPow10Table() {
+void __stdcall SSTR_InitializeFloatDigits() {
     uint32_t nAbsExp;
     int nMantissa;
     double dBase;
@@ -2048,8 +2048,8 @@ char * __stdcall SStrDup(char * szText) {
     return pCopy;
 }
 
-void __stdcall SSTR_InitConversionTables() {
-    SSTR_InitPow10Table();
+void __stdcall SStrInitialize() {
+    SSTR_InitializeFloatDigits();
     gbSStrConversionTablesInitialized = 1;
 }
 
@@ -2189,7 +2189,7 @@ double __stdcall SStrToDouble(char * pStr) {
     D2_CHECK(pStr);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0.0);
     if (!gbSStrConversionTablesInitialized) {
-      SSTR_InitConversionTables();
+      SStrInitialize();
     }
 
     char cChar;
@@ -2382,7 +2382,7 @@ float __stdcall SStrToFloat(char * pStr) {
     D2_CHECK(pStr);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0.0);
     if (!gbSStrConversionTablesInitialized) {
-      SSTR_InitConversionTables();
+      SStrInitialize();
     }
 
     char cFirstChar;
@@ -2617,7 +2617,7 @@ int __stdcall UTF16_CalculateUTF8Length(uint16_t * pszUTF16, int nMaxChars, int 
 }
 
 // 1.14d mac: 0001d9b5
-int __stdcall UTF16_ToUTF8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t * pszUTF16Out, int nInBytes, int * pnCharsWritten, int * pnBytesRead) {
+int __stdcall SUniConvertUTF16to8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t * pszUTF16Out, int nInBytes, int * pnCharsWritten, int * pnBytesRead) {
     uint32_t uCodepoint;
     uint8_t* pOutCur;
     uint32_t uSurrPair;
@@ -2948,7 +2948,7 @@ uint32_t __stdcall UTF8_DecodeNextChar(uint8_t * pbText, int * pnBytesRead) {
     return dwCodepoint;
 }
 
-void __stdcall UTF8_EncodeChar(uint32_t uCodepoint, uint8_t * pbOut) {
+void __stdcall SUniSPutUTF8(uint32_t uCodepoint, uint8_t * pbOut) {
     if (!pbOut) {
       return;
     }

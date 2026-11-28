@@ -43,7 +43,7 @@
         "SSYSTEM_Initialize",
         "SMemInitialize",
         "SLogInitialize",
-        "SSTR_InitConversionTables"
+        "SStrInitialize"
       ],
       "dh": "c49df5c0"
     },

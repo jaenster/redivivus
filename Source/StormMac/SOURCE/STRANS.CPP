@@ -218,7 +218,7 @@ int UTF8_IsValidString(char* szString) {
 // The Windows SSTR.cpp algorithm over a signed 16-bit input: the code unit is sign-extended
 // (movsx), so the surrogate pair test and the 4..6 byte forms fold away and a negative unit
 // becomes U+FFFD in two bytes.
-int Storm::Source::SSTR::UTF16_ToUTF8(uint8_t* pbUTF8, int nOutMaxChars, uint16_t* pszUTF16Out, int nInBytes, int* pnCharsWritten, int* pnBytesRead) {
+int Storm::Source::SSTR::SUniConvertUTF16to8(uint8_t* pbUTF8, int nOutMaxChars, uint16_t* pszUTF16Out, int nInBytes, int* pnCharsWritten, int* pnBytesRead) {
     int16_t* pInEnd;
     if (nInBytes == 0x7fffffff) {
         pInEnd = (int16_t*)-1;

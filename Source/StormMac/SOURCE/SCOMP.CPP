@@ -624,12 +624,12 @@ static uint32_t s_nTempSize;
 // Internal linkage is in the binary (both take their arguments in ecx/edx, LLVM's fastcc), yet
 // SCompDecompress calls them out of line, which plain `static` at -Os does not give; as in
 // SBig.cpp the source-level cause is not recoverable, so noinline stands for it.
-static void* SCOMP_AcquireTempBuffer(uint32_t nSize, int32_t* pShared) __attribute__((noinline));
+static void* SCOMP_s_AllocDecompressBuffer(uint32_t nSize, int32_t* pShared) __attribute__((noinline));
 static void SCOMP_ReleaseTempBuffer(void* pBuf, int32_t bShared) __attribute__((noinline));
 
 // 1.14d mac: 0000f191
 // The shared buffer when free (*pShared = 1), else a block of its own (*pShared = 0).
-static void* SCOMP_AcquireTempBuffer(uint32_t nSize, int32_t* pShared) {
+static void* SCOMP_s_AllocDecompressBuffer(uint32_t nSize, int32_t* pShared) {
     pthread_mutex_lock(&s_tTempMutex);
     DWORD dwThread = GetCurrentThreadId();
     void* pBuffer = s_pTempBuffer;
@@ -714,7 +714,7 @@ BOOL SCompDecompress(uint8_t* pDst, uint32_t* pnDstSize, uint8_t* pSrc, uint32_t
     uint8_t* pTemp = NULL;
     if (nMethods > 1 ||
         (pSrcCur < pDst + nSrcSize && nMethods != 0 && pDst < pSrc + nSrcSizeIn)) {
-        pTemp = (uint8_t*)SCOMP_AcquireTempBuffer(nSize, &bShared);
+        pTemp = (uint8_t*)SCOMP_s_AllocDecompressBuffer(nSize, &bShared);
     }
     for (int i = 4; i >= 0; i--) {
         if ((g_atSCompMethods[i].dwFlag & dwMethodFlags) != 0) {

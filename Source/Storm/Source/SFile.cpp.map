@@ -624,7 +624,7 @@
       ]
     },
     {
-      "name": "SFILE_FileExistsOnDisk",
+      "name": "SFILE_CheckFileExists",
       "address": "00415940",
       "lines": [
         {
@@ -634,7 +634,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_FileExistsOnDisk"
+        "SFILE_CheckFileExists"
       ],
       "usedTypes": [
         "uint32_t"
@@ -743,7 +743,7 @@
       ]
     },
     {
-      "name": "SFILE_FindFileOnDisk",
+      "name": "SFILE_CheckFileExistsOnDisk",
       "address": "00415b00",
       "lines": [
         {
@@ -753,9 +753,9 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_FindFileOnDisk",
+        "SFILE_CheckFileExistsOnDisk",
         "SFILE_ConvertRelativePathName",
-        "SFILE_FileExistsOnDisk",
+        "SFILE_CheckFileExists",
         "strstr",
         "SStrCopy"
       ],
@@ -780,7 +780,7 @@
       ]
     },
     {
-      "name": "SFILE_EnsureHashSource",
+      "name": "SFILE_Initialize",
       "address": "00415b90",
       "lines": [
         {
@@ -790,7 +790,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_EnsureHashSource",
+        "SFILE_Initialize",
         "SFILE_InitializeHashSource"
       ],
       "dh": "1662a9a0"
@@ -849,7 +849,7 @@
       ]
     },
     {
-      "name": "SFILE_ComputeFileHash",
+      "name": "SFileCalcFileCrc",
       "address": "00415d50",
       "lines": [
         {
@@ -859,7 +859,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_ComputeFileHash",
+        "SFileCalcFileCrc",
         "SErrSetLastError",
         "SMemAlloc",
         "CrcBuffer",
@@ -3160,7 +3160,7 @@
       ]
     },
     {
-      "name": "SFILE_SearchFileInArchives",
+      "name": "SFILE_GetFileBlockEntry",
       "address": "00417f10",
       "lines": [
         {
@@ -3170,11 +3170,11 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_SearchFileInArchives",
+        "SFILE_GetFileBlockEntry",
         "SFILE_CheckArchiveHandle",
         "__security_check_cookie",
         "SStrCopy",
-        "SFILE_FindFileOnDisk",
+        "SFILE_CheckFileExistsOnDisk",
         "SErrSetLastError",
         "SFILE_SearchHashTable",
         "SFILE_GetBlockTableEntry"
@@ -3324,7 +3324,7 @@
       ]
     },
     {
-      "name": "SFILE_OpenFileInternal",
+      "name": "SFileFileExistsEx",
       "address": "00418390",
       "lines": [
         {
@@ -3334,10 +3334,10 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_OpenFileInternal",
+        "SFileFileExistsEx",
         "SErrSetLastError",
-        "SFILE_EnsureHashSource",
-        "SFILE_SearchFileInArchives"
+        "SFILE_Initialize",
+        "SFILE_GetFileBlockEntry"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -4107,7 +4107,7 @@
       ]
     },
     {
-      "name": "SFILE_GetOpenFlags",
+      "name": "SFILE_BuildDefaultOpenFlags",
       "address": "00418b50",
       "lines": [
         {
@@ -4117,7 +4117,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_GetOpenFlags"
+        "SFILE_BuildDefaultOpenFlags"
       ],
       "usedTypes": [
         "uint32_t"
@@ -4136,8 +4136,8 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFILE_CloseArchiveByName",
-        "SFILE_GetOpenFlags",
-        "SFILE_OpenFileInternal"
+        "SFILE_BuildDefaultOpenFlags",
+        "SFileFileExistsEx"
       ],
       "usedTypes": [
         "uint32_t"
@@ -4833,7 +4833,7 @@
       "calledFunctions": [
         "SFILE_EnumFilesInternal",
         "SErrSetLastError",
-        "SFILE_EnsureHashSource",
+        "SFILE_Initialize",
         "SMemAlloc",
         "SStrCopy"
       ],
@@ -4879,8 +4879,8 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileOpenFileEx",
-        "SFILE_EnsureHashSource",
-        "SFILE_SearchFileInArchives",
+        "SFILE_Initialize",
+        "SFILE_GetFileBlockEntry",
         "SFILE_AllocFileRecord",
         "SStrCopy",
         "SStrDup",
@@ -5158,7 +5158,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileOpenFile",
-        "SFILE_GetOpenFlags",
+        "SFILE_BuildDefaultOpenFlags",
         "SFileOpenFileEx"
       ],
       "usedTypes": [
@@ -5531,7 +5531,7 @@
       ]
     },
     {
-      "name": "SFILE_SelectAsyncRequest",
+      "name": "SFILE_CheckRequests",
       "address": "0041a450",
       "lines": [
         {
@@ -5541,7 +5541,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_SelectAsyncRequest",
+        "SFILE_CheckRequests",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -5591,7 +5591,7 @@
         "SFILE_RemoveAsyncRequestFromQueue",
         "SetEvent",
         "SFILE_CheckAudioStreams",
-        "SFILE_SelectAsyncRequest",
+        "SFILE_CheckRequests",
         "SFILE_InternalReadUnaligned",
         "CrcBuffer",
         "SFILE_SyncReadFile",
@@ -6169,7 +6169,7 @@
         "SFileLoadFile",
         "SFileLoadFileEx",
         "SFileLoadFileEx2",
-        "SFILE_GetOpenFlags"
+        "SFILE_BuildDefaultOpenFlags"
       ],
       "usedTypes": [
         "LPOVERLAPPED",
@@ -6355,9 +6355,9 @@
         "SFileOpenArchive",
         "SErrSetLastError",
         "__security_check_cookie",
-        "SFILE_EnsureHashSource",
+        "SFILE_Initialize",
         "SStrCopy",
-        "SFILE_FileExistsOnDisk",
+        "SFILE_CheckFileExists",
         "strstr",
         "SFILE_ConvertRelativePathName",
         "SFILE_CheckForCdRom",
@@ -6402,12 +6402,12 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileOpenFileAsArchive",
-        "SFILE_GetOpenFlags",
+        "SFILE_BuildDefaultOpenFlags",
         "SFileOpenFileEx",
         "__security_check_cookie",
         "SFILE_CheckFileHandle",
         "SFileCloseFile",
-        "SFILE_FindFileOnDisk",
+        "SFILE_CheckFileExistsOnDisk",
         "SFileOpenArchive",
         "SMemAlloc",
         "SStrCopy",

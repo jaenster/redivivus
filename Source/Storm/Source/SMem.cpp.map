@@ -409,7 +409,7 @@
       "dh": "e93e4a9f"
     },
     {
-      "name": "SMemWriteBlockHeader",
+      "name": "SMEM_FillBlockHeaderAndSignatures",
       "address": "00411a50",
       "lines": [
         {
@@ -419,7 +419,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMemWriteBlockHeader"
+        "SMEM_FillBlockHeaderAndSignatures"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc",
@@ -541,7 +541,7 @@
       ]
     },
     {
-      "name": "SMemCommitMorePages",
+      "name": "SMEM_GrowCommitSize",
       "address": "00411bd0",
       "lines": [
         {
@@ -551,7 +551,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMemCommitMorePages"
+        "SMEM_GrowCommitSize"
       ],
       "usedTypes": [
         "D2FogHeapDescStrc",
@@ -797,10 +797,10 @@
       "calledFunctions": [
         "SMemReallocInPlace",
         "SMemCalculateAllocationLayout",
-        "SMemCommitMorePages",
+        "SMEM_GrowCommitSize",
         "SMemCoalesceFreeBlocks",
         "SMEM_CombineFreeBlocks",
-        "SMemWriteBlockHeader"
+        "SMEM_FillBlockHeaderAndSignatures"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc",
@@ -843,7 +843,7 @@
         "SMemShrinkBlock",
         "SMemCalculateAllocationLayout",
         "SMemCoalesceFreeBlocks",
-        "SMemWriteBlockHeader"
+        "SMEM_FillBlockHeaderAndSignatures"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc",
@@ -1277,9 +1277,9 @@
         "SMemCalculateAllocationLayout",
         "SMEM_CombineFreeBlocks",
         "SMEM_AllocateHeap",
-        "SMemCommitMorePages",
+        "SMEM_GrowCommitSize",
         "SMemCoalesceFreeBlocks",
-        "SMemWriteBlockHeader",
+        "SMEM_FillBlockHeaderAndSignatures",
         "SMEM_ComputePageSize",
         "SMEM_FreeHeapBlock"
       ],
@@ -1353,7 +1353,7 @@
       ]
     },
     {
-      "name": "SMemReallocCore",
+      "name": "SMEM_SatisfyReAllocRequest",
       "address": "00412f30",
       "lines": [
         {
@@ -1363,7 +1363,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMemReallocCore",
+        "SMEM_SatisfyReAllocRequest",
         "SMemGetBlockDataAndSize",
         "SMemShrinkBlock",
         "SMemReallocInPlace",
@@ -1538,7 +1538,7 @@
         "SMEM_FatalError",
         "SMEM_CheckValidBlock",
         "SMEM_LockHeapByBlockPtr",
-        "SMemReallocCore",
+        "SMEM_SatisfyReAllocRequest",
         "SMEM_UnlockHeap",
         "SMemHeapAlloc"
       ],
@@ -1583,7 +1583,7 @@
         "SMEM_FatalError",
         "SMEM_CheckValidBlock",
         "SMEM_LockHeapByBlockPtr",
-        "SMemReallocCore",
+        "SMEM_SatisfyReAllocRequest",
         "SMemAlloc"
       ],
       "usedTypes": [

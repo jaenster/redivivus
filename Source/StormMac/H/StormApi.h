@@ -113,7 +113,7 @@ uint32_t SStrHashHT(uint8_t*);
 uint32_t SStrPrintf(char*, uint32_t, const char*, ...);
 uint32_t SStrVPrintf(char*, uint32_t, const char*, char*);
 void SStrTokenize(char**, char*, uint32_t, const char*, uint32_t*);
-int UTF16_ToUTF8(uint8_t*, int, uint16_t*, int, int*, int*);
+int SUniConvertUTF16to8(uint8_t*, int, uint16_t*, int, int*, int*);
 int UTF8_ToUTF16(short*, int, uint8_t*, int, int*, int*);
 int TRANSTBL_Latin1ToUnicode(uint16_t*, uint8_t*, int);
 char* SStrChr(const char*, char);

@@ -303,7 +303,7 @@ namespace Storm { namespace Source { namespace SFile {
 BOOL __stdcall SFileDdaInitialize(struct IDirectSound * lpDS);
 // @oracle PPC Mac Storm 1.10b export table: SFileEnableDirectAccess
 // @oracle-basis Two independent facts. (1) The global it writes is read only inside Storm SFile: by
-// SFILE_GetOpenFlags, which turns its low bits into the open-flag word every SFileLoadFile call uses,
+// SFILE_BuildDefaultOpenFlags, which turns its low bits into the open-flag word every SFileLoadFile call uses,
 // and by SFileDdaBeginEx. Nothing in D2GFX or any other graphics code touches it, so the old
 // D2GFX_ name was a straight misattribution. (2) Its single caller SFILE_InitializeFileSystem is the
 // Storm bootstrap and issues four consecutive SFile API calls: SFileSetBasePath(".\\"), this function
@@ -312,10 +312,10 @@ BOOL __stdcall SFileDdaInitialize(struct IDirectSound * lpDS);
 // remaining slots, and this one takes the BOOL while the other takes the tuning value.
 // @wasnamed D2GFX_SetUseDirect2
 // Enables direct (non-archive) file access. The stored value is consumed by
-// SFILE_GetOpenFlags as a bit field, so callers may pass more than 0/1.
+// SFILE_BuildDefaultOpenFlags as a bit field, so callers may pass more than 0/1.
 int32_t __stdcall SFileEnableDirectAccess(BOOL D2Ini_bUseDirect);
 // @oracle PPC Mac Storm 1.10b export table: SFileEnableSeekOptimization
-// @oracle-basis The global is read at exactly one site, in SFILE_SelectAsyncRequest, as a pure boolean
+// @oracle-basis The global is read at exactly one site, in SFILE_CheckRequests, as a pure boolean
 // gate: when it is zero the scheduler takes the first eligible request in queue order; when it is
 // non-zero it instead computes each request's seek distance from the current file position and picks
 // the nearest, wrapping distant requests by +0x8000000 so they sort last. Selecting the request with
@@ -413,7 +413,7 @@ int __stdcall SFileReadFile(struct D2MPQFileStrc * pMPQFile, void * pOutputBuffe
 BOOL __stdcall SFileDdaBeginEx(struct D2MPQFileStrc * hFile, uint32_t dwBufferBytes, uint32_t dwFlags, uint32_t dwInitialPos, int32_t lVolume, int32_t lPan, struct IDirectSoundBuffer * lpDSB);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileLoadFile"
 // @wasnamed SFILE_LoadFileToMemory
-// @basis behaviour-confirmed as part of a three-way arity lock. The real API has exactly one 5/7/8-parameter family: SFileLoadFile(filename, buffer, bytes, extrabytes, callback) = 5, SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback) = 7, SFileLoadFileEx2(... , readflags) = 8. This is the 5-parameter member; it forwards to the 8-parameter worker with archive = NULL, flags = SFILE_GetOpenFlags() and readflags = 0, which is exactly the set of defaults the 5-parameter signature implies. Note its first parameter is the FILENAME - it is currently mistyped D2ArchiveStrc *, and lands in the worker's filename slot.
+// @basis behaviour-confirmed as part of a three-way arity lock. The real API has exactly one 5/7/8-parameter family: SFileLoadFile(filename, buffer, bytes, extrabytes, callback) = 5, SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback) = 7, SFileLoadFileEx2(... , readflags) = 8. This is the 5-parameter member; it forwards to the 8-parameter worker with archive = NULL, flags = SFILE_BuildDefaultOpenFlags() and readflags = 0, which is exactly the set of defaults the 5-parameter signature implies. Note its first parameter is the FILENAME - it is currently mistyped D2ArchiveStrc *, and lands in the worker's filename slot.
 // @seealso SFileLoadFileEx 0041b680, SFileLoadFileEx2 0041af60
 #if !defined(_WIN32) && D2_MAC_CARBON
 uint32_t __stdcall SFileLoadFile(const char * pArchive, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nSize, LPOVERLAPPED nReadCtx);
@@ -466,7 +466,7 @@ void __fastcall Unreferenced_00415730(struct D2ArchiveStrc * pArchive);
 void __stdcall SFILE_BuildDefaultBasePath();
 // @blizzard CheckForCdRom (SFILE.CPP)
 BOOL __stdcall SFILE_CheckForCdRom(char * szText);
-void __stdcall SFILE_EnsureHashSource();
+void __stdcall SFILE_Initialize();
 // @sourcefile .\SOURCE\SFILE.CPP
 // Verifies an archive's RSA signature (default key gaSFileSignatureRsaModulus/0x100, gaSFileSignatureRsaExponent/4 when both key pointers are null). Writes 1 or 5 to *pdwAuthResult (5 = verified) and returns result==5. The pArchive, nModulusLen and nExponentLen slots are reused for the verify context, the saved file position and the read count.
 // Provenance: 1.14d asm 00415bb0..00415d40.
@@ -474,7 +474,7 @@ void __stdcall SFILE_EnsureHashSource();
 // Name from the PowerPC 1.13c Storm traceback table (exported SFileAuthenticateArchiveEx @1001e440).
 uint32_t __stdcall SFileAuthenticateArchiveEx(struct D2ArchiveStrc * pArchive, uint32_t * pdwAuthResult, void * pModulusBytes, uint32_t nModulusLen, void * pExponentBytes, uint32_t nExponentLen);
 // @sourcefile .\SOURCE\SFILE.CPP
-uint32_t __stdcall SFILE_ComputeFileHash(LPCSTR szFileName);
+uint32_t __stdcall SFileCalcFileCrc(LPCSTR szFileName);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileRegisterLoadNotifyProc"
 // @wasnamed SFILE_SetFileOpenCallback
 // @basis behaviour-confirmed. Stores a (procedure, user-parameter) pair into fpSFileOpenCallback / gpSFileOpenCallbackParam. That pair is invoked from exactly one site, at the tail of SFILE_OpenFileEx and only when the open succeeded - i.e. it is a notification fired after a file is loaded. SFileRegisterLoadNotifyProc is the only registration entry point in the SFile API and the only one taking a proc plus an opaque parameter.
@@ -526,7 +526,7 @@ int __stdcall SFILE_GetFileTimestamp(struct D2MPQFileStrc * pArchive, LPFILETIME
 void __stdcall SFileSetLocale(uint16_t nLocale);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileSetPlatform"
 // @wasnamed SFILE_SetErrorCallback
-// @basis behaviour-confirmed and sibling-corroborated, contradicting the old name. The body sets one global scalar and registers nothing - there is no function pointer and no error path in it, so it cannot be a callback setter. The global it writes (gnSFileSearchHashOffset) is consumed in exactly one place, SFILE_SearchFileInArchives, as the argument immediately after gnSFileSearchLocale. gnSFileSearchLocale is written by SFileSetLocale at 004166d0, i.e. the adjacent function. The real API contains exactly one such pair, SFileSetLocale / SFileSetPlatform, and locale + platform are the two MPQ hash-table search selectors.
+// @basis behaviour-confirmed and sibling-corroborated, contradicting the old name. The body sets one global scalar and registers nothing - there is no function pointer and no error path in it, so it cannot be a callback setter. The global it writes (gnSFileSearchHashOffset) is consumed in exactly one place, SFILE_GetFileBlockEntry, as the argument immediately after gnSFileSearchLocale. gnSFileSearchLocale is written by SFileSetLocale at 004166d0, i.e. the adjacent function. The real API contains exactly one such pair, SFileSetLocale / SFileSetPlatform, and locale + platform are the two MPQ hash-table search selectors.
 void __stdcall SFileSetPlatform(uint8_t byPlatform);
 uintptr_t __fastcall SFILE_CompareFileTime1(struct StormLinkStrc * pLink, int, intptr_t pLeft);
 intptr_t __fastcall Unreferenced_004167a0(struct StormLinkStrc * pLink);
@@ -585,10 +585,10 @@ void __fastcall SFILE_InsertFileRecordIntoList4(int * * ppListContainer, int, in
 uintptr_t __fastcall SFILE_CompareFileRecord3(struct StormLinkedListStrc * pThis, int, struct StormLinkStrc * pLink);
 void __fastcall LINKEDLIST_UnlinkSelf_Unref_00417e50(struct StormLinkStrc * pNode);
 void __fastcall TSList_UnlinkNode_00417e90(struct StormLinkedListStrc * pThis, int, struct StormLinkStrc * pLink);
-int __fastcall SFILE_SearchFileInArchives(struct D2ArchiveStrc * pArchive, struct D2MPQBlockEntryStrc * * ppBlockEntryOut, char * szFileName, uint8_t bSearchFlags, struct D2ArchiveStrc * * ppArchiveOut, char * szDiskPathOut);
+int __fastcall SFILE_GetFileBlockEntry(struct D2ArchiveStrc * pArchive, struct D2MPQBlockEntryStrc * * ppBlockEntryOut, char * szFileName, uint8_t bSearchFlags, struct D2ArchiveStrc * * ppArchiveOut, char * szDiskPathOut);
 BOOL __stdcall SFileDdaGetVolume(struct D2MPQFileStrc * hFile, int32_t * plVolume, int32_t * plPan);
 BOOL __stdcall SFileDdaSetVolume(struct D2MPQFileStrc * hFile, int32_t lVolume, int32_t lPan);
-int __stdcall SFILE_OpenFileInternal(struct D2ArchiveStrc * pArchive, char * szFileName, uint8_t bSearchFlags);
+int __stdcall SFileFileExistsEx(struct D2ArchiveStrc * pArchive, char * szFileName, uint8_t bSearchFlags);
 void __fastcall SFILE_CloseAllOpenFiles1_Unref_004183f0(struct D2ArchiveStrc * pArchive);
 void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418430(struct D2ArchiveStrc * pArchive);
 struct StormLinkedListStrc * __fastcall Unreferenced_00418470(struct StormLinkedListStrc * pList);
@@ -615,7 +615,7 @@ struct StormLinkStrc * __fastcall Unreferenced_00418a40(struct StormLinkStrc * p
 // @sourcefile .\SOURCE\SFILE.CPP
 void __fastcall SFILE_FreeArchiveRecord(struct D2ArchiveStrc * pArchive);
 struct D2ArchiveStrc * __fastcall SFILE_FreeArchiveRecord1(struct D2ArchiveStrc * pArchive, int, uint8_t byFlags);
-uint32_t __stdcall SFILE_GetOpenFlags();
+uint32_t __stdcall SFILE_BuildDefaultOpenFlags();
 void __stdcall SFILE_CloseArchiveByName(char * szText);
 void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418ba0(struct D2ArchiveStrc * pArchive);
 void __fastcall SFILE_CloseAllOpenFiles1(struct D2ArchiveStrc * pArchive);
@@ -673,7 +673,7 @@ struct D2StormAsyncOpStrc * __fastcall SFILE_DeleteAsyncRequestGetNext(struct St
 // Cancels a pending async file request. The PPC second parameter is IDirectSoundBuffer*; the Windows typing is unchanged.
 // Name from the PowerPC 1.13c Storm traceback table (static CancelRequest @10020440).
 int __stdcall SFILE_CancelRequest(void * hFileHandle, struct D2MPQFileStrc * pMPQFile);
-void __stdcall SFILE_SelectAsyncRequest(struct D2ArchiveStrc * nFileHandle, uint32_t nCurrentFilePos, struct D2StormAsyncOpStrc * * ppReadyRequest, struct D2StormAsyncOpStrc * * ppTimeoutRequest, int32_t * ppMinTimeout);
+void __stdcall SFILE_CheckRequests(struct D2ArchiveStrc * nFileHandle, uint32_t nCurrentFilePos, struct D2StormAsyncOpStrc * * ppReadyRequest, struct D2StormAsyncOpStrc * * ppTimeoutRequest, int32_t * ppMinTimeout);
 // Async I/O worker thread (lpStartAddress for CreateThread). Main loop: process cancelled requests, select next request (priority vs normal queue), read file via SFILE_ReadFileBytes/SFILE_SyncReadFile, invoke completion callbacks, signal hCompletionEvent, and free request when done. Throttles based on gnSFileDataChunkSize/gnSFileAsyncBudgetBytesPerSec. Exits when gbAsyncIOWorkerShutdown shutdown flag is set. Updates gpCurrentAsyncIORequest during execution.
 // @blizzard CdThreadProc (SFILE.CPP)
 DWORD __stdcall SFILE_CdThreadProc(void * lpThreadParam);
