@@ -138,10 +138,18 @@ list(FILTER _uni_sources EXCLUDE REGEX "/Source/D2Uni/Src/(dspCore|qdCore)\\.cpp
 # d2_win32posix         the rest of Win32Posix (User, Sockets, DirectSound, Shell ...): every
 #                       other .cpp in the directory, picked up as it is added.
 # d2_modern_link_deps   what the objects reference and neither the tree nor the layer defines:
-#                       the third-party libraries (3rdparty/modernstubs: Bink and Smacker, which
-#                       play no video, and crashy's report file) and the Intel JPEG Library on
+#                       the third-party libraries (crashy's report file in 3rdparty/modernstubs,
+#                       and Bink and Smacker as below) and the Intel JPEG Library on
 #                       stb_image_write (Redivivus/x64/d2_ijl.cpp, as the 64-bit Windows build).
 #                       Each unit reads its own headers: no forced include.
+# d2_modern_media       Bink and Smacker as the 64-bit Windows build has them (Redivivus/x64:
+#                       d2_bink, d2_smack, d2_media, d2_ffmpeg, d2_pcmout), decoding through
+#                       FFmpeg's dylibs, opened with dlopen at run time (never linked), and
+#                       playing the audio through SDL3. Built when FFmpeg's headers are found
+#                       (REDIVIVUS_FFMPEG_INCLUDE, else Homebrew's include/); the dylibs met at
+#                       run time must have the same major versions. Without the headers the
+#                       stubs in 3rdparty/modernstubs stand in and every video is skipped, as
+#                       when the dylibs are missing at run time.
 # d2_modern             the executable: d2_modern_objs, d2_uni_objs, both halves of the layer
 #                       and the link dependencies, on SDL3. Outside `all` until it links;
 #                       asm_matching/mac/modern-link-probe.ts lists what it still lacks.
@@ -184,9 +192,22 @@ endfunction()
 add_library(d2_win32posix_kernel OBJECT EXCLUDE_FROM_ALL ${_posix_kernel})
 d2_win32posix_setup(d2_win32posix_kernel)
 
+find_path(REDIVIVUS_FFMPEG_INCLUDE libavformat/avformat.h
+    PATHS ENV REDIVIVUS_FFMPEG_INCLUDE /opt/homebrew/include /usr/local/include NO_DEFAULT_PATH
+    DOC "include/ of FFmpeg (libavformat/avformat.h ...): the Bink and Smacker videos")
+if(EXISTS "${REDIVIVUS_FFMPEG_INCLUDE}/libavformat/avformat.h")
+    set(_d2_ffmpeg ON)
+    message(STATUS "Bink and Smacker on FFmpeg, headers from ${REDIVIVUS_FFMPEG_INCLUDE} (dylibs loaded at run time)")
+    set(_media_stubs)
+else()
+    message(STATUS "No FFmpeg headers: Bink and Smacker are stubs, every video is skipped")
+    set(_media_stubs
+        "${CMAKE_SOURCE_DIR}/3rdparty/modernstubs/bink_stub.cpp"
+        "${CMAKE_SOURCE_DIR}/3rdparty/modernstubs/smack_stub.cpp")
+endif()
+
 add_library(d2_modern_link_deps OBJECT EXCLUDE_FROM_ALL
-    "${CMAKE_SOURCE_DIR}/3rdparty/modernstubs/bink_stub.cpp"
-    "${CMAKE_SOURCE_DIR}/3rdparty/modernstubs/smack_stub.cpp"
+    ${_media_stubs}
     "${CMAKE_SOURCE_DIR}/3rdparty/modernstubs/crashy_posix.cpp"
     "${CMAKE_SOURCE_DIR}/Redivivus/x64/d2_ijl.cpp")
 d2_win32posix_setup(d2_modern_link_deps)
@@ -210,9 +231,21 @@ if(SDL3_FOUND)
         target_link_libraries(d2_win32posix PRIVATE SDL3::SDL3)
         set(_posix_rest_objs $<TARGET_OBJECTS:d2_win32posix>)
     endif()
+    if(_d2_ffmpeg)
+        add_library(d2_modern_media OBJECT EXCLUDE_FROM_ALL
+            "${CMAKE_SOURCE_DIR}/Redivivus/x64/d2_bink.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/x64/d2_smack.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/x64/d2_media.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/x64/d2_ffmpeg.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/x64/d2_pcmout.cpp")
+        d2_win32posix_setup(d2_modern_media)
+        target_include_directories(d2_modern_media SYSTEM PRIVATE "${REDIVIVUS_FFMPEG_INCLUDE}")
+        target_link_libraries(d2_modern_media PRIVATE SDL3::SDL3)
+        set(_media_objs $<TARGET_OBJECTS:d2_modern_media>)
+    endif()
     add_executable(d2_modern EXCLUDE_FROM_ALL
         $<TARGET_OBJECTS:d2_modern_objs> $<TARGET_OBJECTS:d2_uni_objs> $<TARGET_OBJECTS:d2_win32posix_kernel>
-        ${_posix_rest_objs} $<TARGET_OBJECTS:d2_modern_link_deps> ${_ogl_objs})
+        ${_posix_rest_objs} $<TARGET_OBJECTS:d2_modern_link_deps> ${_media_objs} ${_ogl_objs})
     set_target_properties(d2_modern PROPERTIES OUTPUT_NAME "Diablo II")
     target_link_libraries(d2_modern PRIVATE SDL3::SDL3 "-framework OpenGL")
     # The tree's packed records keep 1.14d's offsets, and on a 64-bit target the pointers in

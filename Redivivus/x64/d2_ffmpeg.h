@@ -7,6 +7,8 @@
 // (REDIVIVUS_FFMPEG_INCLUDE); they must come from the same major versions as the
 // DLLs that will be present, because struct layouts are read through them.
 //
+// The modern macOS build opens the dylibs with dlopen instead (d2_ffmpeg.cpp names where).
+//
 // D2FFmpeg_Get() returns the function table, or nullptr when any DLL or symbol is
 // missing. The result is cached; a missing FFmpeg is reported once in the trace.
 #pragma once

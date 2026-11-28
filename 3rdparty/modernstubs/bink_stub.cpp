@@ -6,7 +6,8 @@
 // skips the cutscene; the other entry points are never reached with a video, and do nothing.
 // The signatures are d2_platform.h's.
 //
-// Modern build only: compiled by cmake/mac-modern.cmake (d2_modern_link_deps).
+// Modern build only, and only when FFmpeg's headers are absent at configure time: otherwise
+// cmake/mac-modern.cmake builds the FFmpeg-backed Bink of Redivivus/x64 (d2_modern_media).
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 
 #include "Source/D2Headers/d2_platform.h"

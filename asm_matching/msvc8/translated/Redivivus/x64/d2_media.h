@@ -16,7 +16,45 @@
 #include "d2_pcmout.h"
 
 #include <stdint.h>
+#if !defined(_WIN32)
+// The modern macOS build (cmake/mac-modern.cmake): the file calls are Win32Posix's, which has
+// the 32-bit SetFilePointer and GetFileSize only (Storm's archives stay under 4 GB) and spells
+// none of the file constants; the clock is the monotonic one.
+#include "Source/D2Headers/d2_platform.h"
+#include <time.h>
+
+#ifndef INVALID_HANDLE_VALUE
+#define INVALID_HANDLE_VALUE ((HANDLE)(intptr_t)-1)
+#endif
+#define GENERIC_READ 0x80000000u
+#define FILE_SHARE_READ 1
+#define OPEN_EXISTING 3
+#define FILE_BEGIN 0
+#define FILE_CURRENT 1
+
+static inline BOOL SetFilePointerEx(HANDLE hFile, LARGE_INTEGER liMove, LARGE_INTEGER* pliNew, DWORD dwMethod) {
+    if (liMove.QuadPart < -0x7fffffffLL || liMove.QuadPart > 0xffffffffLL) return FALSE;
+    DWORD dwPos = SetFilePointer(hFile, (LONG)liMove.QuadPart, nullptr, dwMethod);
+    if (dwPos == 0xffffffffu) return FALSE;
+    if (pliNew) pliNew->QuadPart = dwPos;
+    return TRUE;
+}
+
+static inline BOOL GetFileSizeEx(HANDLE hFile, LARGE_INTEGER* pliSize) {
+    DWORD dwSize = GetFileSize(hFile, nullptr);
+    if (dwSize == 0xffffffffu) return FALSE;
+    pliSize->QuadPart = dwSize;
+    return TRUE;
+}
+
+static inline ULONGLONG GetTickCount64() {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (ULONGLONG)ts.tv_sec * 1000u + (ULONGLONG)(ts.tv_nsec / 1000000);
+}
+#else
 #include <windows.h>
+#endif
 
 class D2Media {
 public:
@@ -60,6 +98,9 @@ private:
 
     AVIOContext* m_pIo = nullptr;
     HANDLE m_hFile = nullptr;
+#if !defined(_WIN32)
+    bool m_bOwnFile = false;  // OpenPath opened m_hFile, and Close closes it
+#endif
     int64_t m_nBase = 0;
     int64_t m_nSize = 0;
     int64_t m_nPos = 0;

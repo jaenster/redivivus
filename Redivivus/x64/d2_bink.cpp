@@ -13,7 +13,12 @@
 #include "d2_x64deps.h"
 #include "d2_media.h"
 
+#if !defined(_WIN32)
+// No DirectDraw on Win32Posix, so no BinkDDSurfaceType: the callers name BINKSURFACE32.
+#include <stdio.h>
+#else
 #include <ddraw.h>
+#endif
 #include <new>
 #include <stdlib.h>
 #include <string.h>
@@ -28,6 +33,9 @@ struct BinkFile {
     uint32_t nScaleY = 1;
     SwsContext* pSws = nullptr;
     AVPixelFormat swsFormat = AV_PIX_FMT_NONE;
+#if !defined(_WIN32)
+    uint32_t nDecoded = 0;  // frames decoded, for the close line on stderr
+#endif
 };
 
 bool g_bSoundSystem = false;
@@ -119,6 +127,10 @@ void* __stdcall BinkOpen(void* hFile, uint32_t dwFlags) {
 void __stdcall BinkClose(void* pHandle) {
     BinkFile* pBink = (BinkFile*)pHandle;
     if (!pBink) return;
+#if !defined(_WIN32)
+    fprintf(stderr, "Bink: %ux%u, %u of %u frames decoded, closed at frame %u\n", pBink->pub.Width,
+            pBink->pub.Height, pBink->nDecoded, pBink->pub.Frames, pBink->pub.FrameNum);
+#endif
     if (pBink->pSws) pBink->media.ff->sws_freeContext(pBink->pSws);
     delete pBink;
 }
@@ -140,6 +152,9 @@ int32_t __stdcall BinkDoFrame(void* pHandle) {
     if (!pBink->bFrameReady) {
         int rc = pBink->media.NextVideoFrame();
         if (rc > 0) pBink->bFrameReady = true;
+#if !defined(_WIN32)
+        if (rc > 0) pBink->nDecoded++;
+#endif
         // At end of stream the last decoded frame stays; FrameNum reaching Frames ends the loop.
         if (!pBink->media.Started()) pBink->media.Start();
     }
@@ -209,6 +224,9 @@ void* __stdcall BinkOpenDirectSound(uint32_t dwParam) {
     return &s_nToken;
 }
 
+#if !defined(_WIN32)
+// BinkDDSurfaceType reads a DirectDraw surface; the modern macOS build has none.
+#else
 // The BINKSURFACE constant for a DirectDraw surface's pixel format, read the way
 // Bink did: IDirectDrawSurface::GetPixelFormat (the same vtable slot in every
 // surface interface version).
@@ -246,5 +264,6 @@ uint32_t __stdcall BinkDDSurfaceType(void* pDDSurface) {
             return (uint32_t)-1;
     }
 }
+#endif  // !defined(_WIN32)
 
 }  // extern "C"
