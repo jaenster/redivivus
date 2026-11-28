@@ -78,7 +78,15 @@ void __stdcall LoadClassIcons() {
       }
     }
 
+    // One D2HireablesListStrc per PetType.txt row: five icon pointers, the base icon and the four
+    // micon variants. GetRosterIcon and FreeHireablesList address them as a flat DC6* array of
+    // five per row. 0x14 is five 32-bit pointers; on 64-bit the rows are five 8-byte pointers,
+    // or the list is half the size its users walk.
+#if D2_ARCH_X86
     size_t nAllocSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize * 0x14;
+#else
+    size_t nAllocSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize * 5 * sizeof(DC6*);
+#endif
     gpHireablesList = (D2HireablesListStrc*)D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\UI\\Hireables.cpp", 0x96);
     memset(gpHireablesList, 0, nAllocSize);
 }
@@ -246,6 +254,7 @@ DC6 * __fastcall GetRosterIcon(D2UnitStrc * pUnit, int32_t nSkillId, int32_t * p
       nIconIndex = 0;
     } while (i < 5);
 
+#if D2_ARCH_X86
     DC6** ppIcon = &gpHireablesList[nSkillIdSaved].pIcon + nIconIndex;
     if (!(&gpHireablesList[nSkillIdSaved].pIcon)[nIconIndex]) {
       char szIconPath[256];
@@ -256,6 +265,20 @@ DC6 * __fastcall GetRosterIcon(D2UnitStrc * pUnit, int32_t nSkillId, int32_t * p
     }
 
     return *ppIcon;
+#else
+    // The row stride is five icon pointers (see LoadClassIcons), not sizeof(D2HireablesListStrc),
+    // whose 1.14d layout is one pointer and 16 bytes.
+    DC6** ppIcon = &gpHireablesList->pIcon + nSkillIdSaved * 5 + nIconIndex;
+    if (!*ppIcon) {
+      char szIconPath[256];
+      sprintf(szIconPath, "hireables\\%s", pPetType->baseicon + nIconIndex * 0x20);
+      ppIcon = &gpHireablesList->pIcon + nRosterGUID * 5 + nIconIndex;
+      pIcon = ui::ARCHIVE_LoadOverlayImageUsedInGame(szIconPath);
+      *ppIcon = pIcon;
+    }
+
+    return *ppIcon;
+#endif
 }
 
 void __stdcall DRAW_Overlay_PetsAndPartyMembers() {

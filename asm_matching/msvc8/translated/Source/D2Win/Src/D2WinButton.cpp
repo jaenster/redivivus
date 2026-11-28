@@ -129,7 +129,13 @@ void __fastcall D2WINBUTTON_InvokeClickCallback(D2ControlMsg * ppButton) {
       return;
     }
 
+    // pDVar1[1].dwPosX is nClickAnimState at +0x4C in 32 bits; with the wider 64-bit control
+    // header it landed on nHotkeyVK, so the field is named instead.
+#if D2_ARCH_X86
     pDVar1[1].dwPosX = 1;
+#else
+    ((::D2WinButton*)pDVar1)->nClickAnimState = 1;
+#endif
     (*pPVar2)(ppButton);
     if (pDVar1->fpMouse) {
       D2ControlMsg sMsgBuf;
