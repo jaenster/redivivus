@@ -16,4 +16,10 @@ return { patch = function(engine)
         held.r4 = { pcall(next, "x", q) }
         return next(p, q)
     end)
+    -- the engine's records, while another mod's raw tier has their layouts declared
+    engine.TestShared.Records.override(function(next, s, p, r, l)
+        held.records = { s, p, r, l }
+        held.recordsNext = { pcall(next, s, p, r, l) }
+        return next(s, p, r, l)
+    end)
 end }

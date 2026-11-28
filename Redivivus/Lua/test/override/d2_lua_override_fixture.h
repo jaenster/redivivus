@@ -25,6 +25,10 @@
 #endif
 
 struct D2UnitStrc;
+struct D2SkillStrc;
+struct D2DynamicPathStrc;
+struct D2RoomStrc;
+struct D2StatListStrc;
 struct FixtureThing {
     int nValue;
     int aData[4];
@@ -72,6 +76,8 @@ public:
     int Peek(int k) const;
     static int __stdcall Twice(int a);
 };
+// The engine's records through the raw tier's declared layouts (d2_lua_ffi_test.cpp).
+int __fastcall Records(D2SkillStrc* pSkill, D2DynamicPathStrc* pPath, D2RoomStrc* pRoom, D2StatListStrc* pList);
 }  // namespace TestShared
 
 namespace TestServer {

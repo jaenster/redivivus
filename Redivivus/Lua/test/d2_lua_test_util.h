@@ -50,4 +50,8 @@ void RunOverrideTests(const char* pszRoot, bool bBench);
 struct D2UnitStrc;
 // Units through an override, in a server state with a world running mod ovunit (the stand-in engine).
 void RunOverrideUnitTests(D2LuaRuntime* pRt, D2UnitStrc* pA, D2UnitStrc* pB);
+// The raw tier's record layouts (d2_lua_ffi_test.cpp).
+void RunFfiTests(const char* pszRoot);
+// --ffi-layout: the LuaJIT side of tools/src/ffi-verify.ts, the declarations and the dump from files.
+int RunFfiLayout(const char* pszCdef, const char* pszDump);
 #endif

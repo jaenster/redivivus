@@ -28,7 +28,8 @@ clone ([.github/workflows/](../.github/workflows/)).
   cmake --build build
   ```
 
-- **Targets:** `d2.exe` (default), `d2host` (`cmake --build build-server --target d2host`).
+- **Targets:** `d2.exe` (default), `d2host` (`cmake --build build-server --target d2host`),
+  `d2_lua_ffi_dump` (the mods' raw-tier layout check, [Redivivus/Lua/README.md](../Redivivus/Lua/README.md)).
   `tools/check-build.sh` builds from a clean clone and checks the result.
 - **For:** shipping. Copy `d2.exe` next to `Game.exe` and run `d2.exe -w`.
 - **Status:** builds strict (`-std=c++17`, no `-fpermissive`) and links with no undefined symbol; a
@@ -134,6 +135,7 @@ CI builds the `msvc-x86-debug` and `msvc-x64-debug` presets.
   |`d2_modern_app`|`Diablo II.app`: Info.plist, SDL3 bundled, ad-hoc signature, verified|
   |`d2_modern_objs`|compile only: `ninja -k 0 d2_modern_objs` measures how much compiles|
   |`d2_win32posix_test`, `d2_win32posix_crt_test`, `d2_mpqdir_test`, `d2_smem_test`, `d2_sockets_test`, `d2_directsound_test`, `d2_uni_test`|headless tests (`SDL_AUDIO_DRIVER=dummy SDL_VIDEO_DRIVER=dummy`)|
+  |`d2_lua_ffi_dump`|the record layouts as Apple clang sees them, for the mods' raw tier ([Redivivus/Lua/README.md](../Redivivus/Lua/README.md))|
 
   `-DREDIVIVUS_OPENGL=OFF` leaves D2OpenGL out. `-DCMAKE_OSX_ARCHITECTURES=x86_64` builds the
   objects for Intel, but the bundle takes the architectures of the SDL3 it copies.

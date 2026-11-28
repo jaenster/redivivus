@@ -124,6 +124,8 @@ foreach(list D2_SOURCES D2_HEADERS)
     # The override tables: each one #includes its Source unit and takes that unit's place in a
     # mods build (d2_ov_units below), never a unit of its own.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/Lua/generated/override/")
+    # The raw tier's layout dump has a main(); it is a target of its own (cmake/lua-layout-dump.cmake).
+    list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/Lua/generated/ffi/d2_lua_ffi_dump\\.gen\\.cpp$")
     # The Lua tools' node_modules (packages for the generator and the mod CLI) hold no game code.
     list(FILTER ${list} EXCLUDE REGEX "/node_modules/")
     list(FILTER ${list} EXCLUDE REGEX "^${CMAKE_BINARY_DIR}/")
@@ -256,6 +258,13 @@ if(REDIVIVUS_MODS)
     if(REDIVIVUS_MODS_PATCHABLE AND NOT MSVC)
         target_compile_options(d2_flags INTERFACE "$<${CXX_ONLY}:-fpatchable-function-entry=5,0;-falign-functions=16>")
     endif()
+endif()
+
+# The raw tier's layout dump, outside `all`, with the game's flags (cmake/lua-layout-dump.cmake).
+include("${D2_ROOT}/cmake/lua-layout-dump.cmake")
+d2_lua_layout_dump_target()
+if(TARGET d2_lua_ffi_dump)
+    target_link_libraries(d2_lua_ffi_dump PRIVATE d2_flags)
 endif()
 
 # The loud build: every game TU gets the checks, the code that reports them does

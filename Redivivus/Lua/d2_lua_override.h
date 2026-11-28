@@ -86,4 +86,13 @@ void D2LuaOv_SetPatching(lua_State* L, bool bPatching);
 std::string D2LuaOv_Summary(void);
 // The functions found without a patch area at run time (the first nMax), with their first bytes.
 std::string D2LuaOv_NoEntryList(int nMax);
+
+// The raw tier's record layouts (generated/ffi/d2_lua_ffi.gen.cpp, from tools/src/ffi.ts): the
+// LuaJIT declarations of every record whose layout was verified against the compiler on this target,
+// as parts that each go to one ffi.cdef (null-terminated); *pnRecords how many records they declare.
+// None on a target nothing was verified for.
+const char* const* D2LuaFfi_Cdefs(int* pnRecords);
+// Declare them through the ffi module at stack index nFfi. Returns how many records were declared,
+// or -1 with the error message pushed.
+int D2LuaFfi_Declare(lua_State* L, int nFfi);
 #endif

@@ -501,16 +501,25 @@ static void OverrideEscapeTests() {
     }
     TestStart(pRt, 1);
     FixtureThing a = { 3, { 1, 2, 3, 4 } }, c = { 4, { 5, 6, 7, 8 } };
+    // memory standing in for the engine's records (the typed tier never reads it)
+    alignas(16) static uint8_t s_aRecords[4][1024];
     {
         D2LuaRuntime* pWas = D2LuaOv_BindThread(D2LUA_SIDE_SERVER, pRt);
         const D2LuaOvEntry* pEcho = D2LuaOv_Find("TestShared.Echo");
         const D2LuaOvEntry* pOther = D2LuaOv_Find("TestShared.Other");
+        const D2LuaOvEntry* pRecords = D2LuaOv_Find("TestShared.Records");
+        D2SkillStrc* pSkill = (D2SkillStrc*)s_aRecords[0];
+        D2DynamicPathStrc* pPath = (D2DynamicPathStrc*)s_aRecords[1];
+        D2RoomStrc* pRoom = (D2RoomStrc*)s_aRecords[2];
+        D2StatListStrc* pList = (D2StatListStrc*)s_aRecords[3];
         if (D2LuaOv_CanPatch()) {
             TestShared::Echo(&a);
             TestShared::Other(&c, &c);
+            TestShared::Records(pSkill, pPath, pRoom, pList);
         } else {
             ((FixtureThing * (__stdcall*)(FixtureThing*)) pEcho->pThunk)(&a);
             ((FixtureThing * (__fastcall*)(FixtureThing*, FixtureThing*)) pOther->pThunk)(&c, &c);
+            ((int(__fastcall*)(D2SkillStrc*, D2DynamicPathStrc*, D2RoomStrc*, D2StatListStrc*))pRecords->pThunk)(pSkill, pPath, pRoom, pList);
         }
         D2LuaOv_BindThread(D2LUA_SIDE_SERVER, pWas);
     }
@@ -523,6 +532,20 @@ static void OverrideEscapeTests() {
             "local function walk(v, seen) if type(v) == 'table' and not seen[v] then seen[v] = true for k, x in next, v do walk(k, seen) walk(x, seen) end end "
             "  assert(type(v) ~= 'cdata', 'a cdata reached the mod') end walk(held, {}) "
             "got.fn = held.fn.override got.ns = held.ns.Add",
+            true, "evilov");
+    Attempt(pRt, "the raw tier's record layouts: no route from a typed override to ffi, cdata or a record's fields",
+            "local r = held.records assert(r and r[4], 'the override of the records ran') "
+            "for i = 1, 4 do assert(type(r[i]) == 'userdata', 'record pointer ' .. i .. ' is a ' .. type(r[i])) "
+            "  assert(not pcall(function() return r[i].nMode end) and not pcall(function() return r[i][0] end), 'a record pointer reads') "
+            "  local mt = getmetatable(r[i]) assert(type(mt) ~= 'table', 'a record pointer has a readable metatable') end "
+            "assert(held.recordsNext[1] == true and type(held.recordsNext[2]) == 'number', 'next gave a ' .. type(held.recordsNext[2])) "
+            "assert(ffi == nil and jit == nil and package == nil and debug == nil and string.dump == nil, 'a route to ffi is a global') "
+            "assert(not pcall(require, 'ffi'), 'require(\\'ffi\\') resolves') "
+            "assert(load('\\27LJ\\2') == nil, 'bytecode loads') "
+            "assert(not pcall(function() return held.engine.unsafe.ffi end), 'engine.unsafe.ffi is reachable') "
+            "local function walk(v, seen) if type(v) == 'table' and not seen[v] then seen[v] = true for k, x in next, v do walk(k, seen) walk(x, seen) end end "
+            "  assert(type(v) ~= 'cdata', 'a cdata reached the mod') end walk(held, {}) "
+            "got.records = r got.recordsNext = held.recordsNext",
             true, "evilov");
     Check(!D2LuaRt_IsFaulted(pRt, "evilov"), "  the probing mod was never faulted (every refusal was an error it caught)");
     D2LuaRt_EndGame(pRt, 1);

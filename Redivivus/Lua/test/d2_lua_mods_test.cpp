@@ -860,6 +860,7 @@ void RunModTests(const char* pszRoot, const char* pszTsMods) {
     RunMenuTests(pszRoot);
     RunEscapeTests(pszRoot);
     RunOverrideTests(pszRoot, false);
+    RunFfiTests(pszRoot);
     if (pszTsMods) {
         TypeScriptTests(pszTsMods);
     } else {

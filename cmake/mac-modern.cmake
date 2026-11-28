@@ -163,6 +163,8 @@ if(REDIVIVUS_MODS)
     file(GLOB _lua_host_sources CONFIGURE_DEPENDS LIST_DIRECTORIES false
         "${CMAKE_SOURCE_DIR}/Redivivus/Lua/*.cpp" "${CMAKE_SOURCE_DIR}/Redivivus/Lua/generated/*.cpp"
         "${CMAKE_SOURCE_DIR}/Redivivus/Lua/engine/*.cpp")
+    # The raw tier's verified record layouts (the cdefs; plain data, no Lua header).
+    list(APPEND _lua_host_sources "${CMAKE_SOURCE_DIR}/Redivivus/Lua/generated/ffi/d2_lua_ffi.gen.cpp")
     set(_lua_engine_sources ${_lua_host_sources})
     list(FILTER _lua_engine_sources INCLUDE REGEX "/Redivivus/Lua/(d2_lua\\.cpp|engine/.*|generated/.*_asserts\\.gen\\.cpp)$")
     add_library(d2_modern_lua_objs OBJECT EXCLUDE_FROM_ALL ${_lua_host_sources})
@@ -426,3 +428,11 @@ add_executable(d2_win32posix_crt_test EXCLUDE_FROM_ALL
     "${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/Tests/CrtTest.cpp"
     $<TARGET_OBJECTS:d2_win32posix_kernel>)
 d2_win32posix_setup(d2_win32posix_crt_test)
+
+# ---- The raw tier's layout dump ----
+#
+# d2_lua_ffi_dump  outside `all`: what Apple clang makes of every record of the tree, with the
+#                  game's flags (cmake/lua-layout-dump.cmake, Redivivus/Lua/tools/src/ffi-verify.ts).
+include("${CMAKE_SOURCE_DIR}/cmake/lua-layout-dump.cmake")
+d2_lua_layout_dump_target()
+d2_modern_game_setup(d2_lua_ffi_dump)

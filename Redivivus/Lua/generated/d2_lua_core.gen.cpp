@@ -1376,18 +1376,23 @@ static const char kChunk5[] =
     "    if PRIMITIVE[name] then\n"
     "        ct = f.typeof(name .. \" *\")\n"
     "    else\n"
-    "        local declared = pcall(function() return f.typeof((\"struct \" .. name) .. \" *\") end)\n"
-    "        if not declared then\n"
-    "            pcall(function() return f.cdef((\"struct \" .. name) .. \";\") end)\n"
-    "        end\n"
-    "        local ok, t = pcall(function() return f.typeof((\"struct \" .. name) .. \" *\") end)\n"
-    "        local ____ok_0\n"
-    "        if ok then\n"
-    "            ____ok_0 = t\n"
+    "        local named, nt = pcall(function() return f.typeof(name .. \" *\") end)\n"
+    "        if named then\n"
+    "            ct = nt\n"
     "        else\n"
-    "            ____ok_0 = f.typeof(\"uint8_t *\")\n"
+    "            local declared = pcall(function() return f.typeof((\"struct \" .. name) .. \" *\") end)\n"
+    "            if not declared then\n"
+    "                pcall(function() return f.cdef((\"struct \" .. name) .. \";\") end)\n"
+    "            end\n"
+    "            local ok, t = pcall(function() return f.typeof((\"struct \" .. name) .. \" *\") end)\n"
+    "            local ____ok_0\n"
+    "            if ok then\n"
+    "                ____ok_0 = t\n"
+    "            else\n"
+    "                ____ok_0 = f.typeof(\"uint8_t *\")\n"
+    "            end\n"
+    "            ct = ____ok_0\n"
     "        end\n"
-    "        ct = ____ok_0\n"
     "    end\n"
     "    ctypes[name] = ct\n"
     "    return ct\n"
@@ -7219,8 +7224,15 @@ static const char kChunk28[] =
     ""
     ;
 
-// redivivus.enums
+// redivivus.engine-records
 static const char kChunk29[] =
+    "local ____exports = {}\n"
+    "return ____exports\n"
+    ""
+    ;
+
+// redivivus.enums
+static const char kChunk30[] =
     "local ____exports = {}\n"
     "do\n"
     "    local ____export = require(\"redivivus.engine-enums\")\n"
@@ -7235,14 +7247,14 @@ static const char kChunk29[] =
     ;
 
 // redivivus.lualib
-static const char kChunk30[] =
+static const char kChunk31[] =
     "local ____exports = {}\n"
     "return ____exports\n"
     ""
     ;
 
 // redivivus.manager
-static const char kChunk31[] =
+static const char kChunk32[] =
     "local ____exports = {}\n"
     "local ____check = require(\"internal.check\")\n"
     "local argBoolean = ____check.argBoolean\n"
@@ -7277,7 +7289,7 @@ static const char kChunk31[] =
     ;
 
 // redivivus.mod
-static const char kChunk32[] =
+static const char kChunk33[] =
     "local ____exports = {}\n"
     "--- The mod: returns its argument unchanged; it is there for the types.\n"
     "function ____exports.defineMod(definition)\n"
@@ -7288,7 +7300,7 @@ static const char kChunk32[] =
     ;
 
 // redivivus.mods
-static const char kChunk33[] =
+static const char kChunk34[] =
     "local ____exports = {}\n"
     "local ____check = require(\"internal.check\")\n"
     "local argString = ____check.argString\n"
@@ -7315,7 +7327,7 @@ static const char kChunk33[] =
     ;
 
 // redivivus.server
-static const char kChunk34[] =
+static const char kChunk35[] =
     "local ____exports = {}\n"
     "local points = require(\"internal.points\")\n"
     "--- A subtile point.\n"
@@ -7339,7 +7351,7 @@ static const char kChunk34[] =
     ;
 
 // redivivus.shared
-static const char kChunk35[] =
+static const char kChunk36[] =
     "local ____exports = {}\n"
     "local guardStep, guardAfter, firstOf, raiseFirst\n"
     "local ai = require(\"internal.ai\")\n"
@@ -7524,7 +7536,7 @@ static const char kChunk35[] =
     ;
 
 // redivivus.test
-static const char kChunk36[] =
+static const char kChunk37[] =
     "local ____exports = {}\n"
     "local ____check = require(\"internal.check\")\n"
     "local argInteger = ____check.argInteger\n"
@@ -7588,7 +7600,7 @@ static const char kChunk36[] =
     ;
 
 // redivivus.ui
-static const char kChunk37[] =
+static const char kChunk38[] =
     "local ____exports = {}\n"
     "do\n"
     "    local ____export = require(\"ui.index\")\n"
@@ -7603,14 +7615,14 @@ static const char kChunk37[] =
     ;
 
 // ui.backend
-static const char kChunk38[] =
+static const char kChunk39[] =
     "local ____exports = {}\n"
     "return ____exports\n"
     ""
     ;
 
 // ui.control
-static const char kChunk39[] =
+static const char kChunk40[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local Map = ____lualib.Map\n"
     "local __TS__New = ____lualib.__TS__New\n"
@@ -7803,7 +7815,7 @@ static const char kChunk39[] =
     ;
 
 // ui.draw
-static const char kChunk40[] =
+static const char kChunk41[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__ArraySplice = ____lualib.__TS__ArraySplice\n"
     "local ____exports = {}\n"
@@ -7972,7 +7984,7 @@ static const char kChunk40[] =
     ;
 
 // ui.headless
-static const char kChunk41[] =
+static const char kChunk42[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__Class = ____lualib.__TS__Class\n"
     "local __TS__StringCharCodeAt = ____lualib.__TS__StringCharCodeAt\n"
@@ -8134,7 +8146,7 @@ static const char kChunk41[] =
     ;
 
 // ui.index
-static const char kChunk42[] =
+static const char kChunk43[] =
     "local ____exports = {}\n"
     "do\n"
     "    local ____signal = require(\"ui.signal\")\n"
@@ -8216,7 +8228,7 @@ static const char kChunk42[] =
     ;
 
 // ui.input
-static const char kChunk43[] =
+static const char kChunk44[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__ArrayIndexOf = ____lualib.__TS__ArrayIndexOf\n"
     "local ____exports = {}\n"
@@ -8419,7 +8431,7 @@ static const char kChunk43[] =
     ;
 
 // ui.jsx
-static const char kChunk44[] =
+static const char kChunk45[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__New = ____lualib.__TS__New\n"
     "local __TS__InstanceOf = ____lualib.__TS__InstanceOf\n"
@@ -8585,7 +8597,7 @@ static const char kChunk44[] =
     ;
 
 // ui.kinds
-static const char kChunk45[] =
+static const char kChunk46[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__StringSubstring = ____lualib.__TS__StringSubstring\n"
     "local __TS__StringCharCodeAt = ____lualib.__TS__StringCharCodeAt\n"
@@ -9426,7 +9438,7 @@ static const char kChunk45[] =
     ;
 
 // ui.layout
-static const char kChunk46[] =
+static const char kChunk47[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__InstanceOf = ____lualib.__TS__InstanceOf\n"
     "local Error = ____lualib.Error\n"
@@ -10420,7 +10432,7 @@ static const char kChunk46[] =
     ;
 
 // ui.markdown
-static const char kChunk47[] =
+static const char kChunk48[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__New = ____lualib.__TS__New\n"
     "local ____exports = {}\n"
@@ -10649,14 +10661,14 @@ static const char kChunk47[] =
     ;
 
 // ui.md.ast
-static const char kChunk48[] =
+static const char kChunk49[] =
     "local ____exports = {}\n"
     "return ____exports\n"
     ""
     ;
 
 // ui.md.block
-static const char kChunk49[] =
+static const char kChunk50[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__StringCharCodeAt = ____lualib.__TS__StringCharCodeAt\n"
     "local __TS__StringSubstring = ____lualib.__TS__StringSubstring\n"
@@ -11184,7 +11196,7 @@ static const char kChunk49[] =
     ;
 
 // ui.md.bytes
-static const char kChunk50[] =
+static const char kChunk51[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__StringCharCodeAt = ____lualib.__TS__StringCharCodeAt\n"
     "local __TS__StringSubstring = ____lualib.__TS__StringSubstring\n"
@@ -11390,7 +11402,7 @@ static const char kChunk50[] =
     ;
 
 // ui.md.index
-static const char kChunk51[] =
+static const char kChunk52[] =
     "local ____exports = {}\n"
     "do\n"
     "    local ____limits = require(\"ui.md.limits\")\n"
@@ -11424,7 +11436,7 @@ static const char kChunk51[] =
     ;
 
 // ui.md.inline
-static const char kChunk52[] =
+static const char kChunk53[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__StringSubstring = ____lualib.__TS__StringSubstring\n"
     "local __TS__StringCharCodeAt = ____lualib.__TS__StringCharCodeAt\n"
@@ -11947,7 +11959,7 @@ static const char kChunk52[] =
     ;
 
 // ui.md.limits
-static const char kChunk53[] =
+static const char kChunk54[] =
     "local ____exports = {}\n"
     "--- Raised when the syntax changes in a way a renderer has to know about.\n"
     "____exports.SYNTAX_VERSION = 1\n"
@@ -11984,7 +11996,7 @@ static const char kChunk53[] =
     ;
 
 // ui.md.parse
-static const char kChunk54[] =
+static const char kChunk55[] =
     "local ____exports = {}\n"
     "local ____block = require(\"ui.md.block\")\n"
     "local parseBlocks = ____block.parseBlocks\n"
@@ -12016,7 +12028,7 @@ static const char kChunk54[] =
     ;
 
 // ui.md.serialize
-static const char kChunk55[] =
+static const char kChunk56[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__StringCharCodeAt = ____lualib.__TS__StringCharCodeAt\n"
     "local __TS__StringSubstring = ____lualib.__TS__StringSubstring\n"
@@ -12139,7 +12151,7 @@ static const char kChunk55[] =
     ;
 
 // ui.md.text
-static const char kChunk56[] =
+static const char kChunk57[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__StringCharCodeAt = ____lualib.__TS__StringCharCodeAt\n"
     "local ____exports = {}\n"
@@ -12240,7 +12252,7 @@ static const char kChunk56[] =
     ;
 
 // ui.md.url
-static const char kChunk57[] =
+static const char kChunk58[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__StringCharCodeAt = ____lualib.__TS__StringCharCodeAt\n"
     "local __TS__StringSubstring = ____lualib.__TS__StringSubstring\n"
@@ -12412,7 +12424,7 @@ static const char kChunk57[] =
     ;
 
 // ui.recorder
-static const char kChunk58[] =
+static const char kChunk59[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__StringSubstring = ____lualib.__TS__StringSubstring\n"
     "local __TS__Class = ____lualib.__TS__Class\n"
@@ -12567,7 +12579,7 @@ static const char kChunk58[] =
     ;
 
 // ui.root
-static const char kChunk59[] =
+static const char kChunk60[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__New = ____lualib.__TS__New\n"
     "local ____exports = {}\n"
@@ -12658,7 +12670,7 @@ static const char kChunk59[] =
     ;
 
 // ui.signal
-static const char kChunk60[] =
+static const char kChunk61[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__Class = ____lualib.__TS__Class\n"
     "local __TS__ArrayIndexOf = ____lualib.__TS__ArrayIndexOf\n"
@@ -13132,7 +13144,7 @@ static const char kChunk60[] =
     ;
 
 // ui.text
-static const char kChunk61[] =
+static const char kChunk62[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__StringSubstring = ____lualib.__TS__StringSubstring\n"
     "local __TS__StringCharCodeAt = ____lualib.__TS__StringCharCodeAt\n"
@@ -13605,14 +13617,14 @@ static const char kChunk61[] =
     ;
 
 // ui.theme
-static const char kChunk62[] =
+static const char kChunk63[] =
     "local ____exports = {}\n"
     "return ____exports\n"
     ""
     ;
 
 // ui.themes.stock
-static const char kChunk63[] =
+static const char kChunk64[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__Class = ____lualib.__TS__Class\n"
     "local __TS__New = ____lualib.__TS__New\n"
@@ -14554,7 +14566,7 @@ static const char kChunk63[] =
     ;
 
 // ui.themes.test
-static const char kChunk64[] =
+static const char kChunk65[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__Class = ____lualib.__TS__Class\n"
     "local __TS__New = ____lualib.__TS__New\n"
@@ -15116,7 +15128,7 @@ static const char kChunk64[] =
     ;
 
 // ui.widget
-static const char kChunk65[] =
+static const char kChunk66[] =
     "local ____lualib = require(\"lualib_bundle\")\n"
     "local __TS__Class = ____lualib.__TS__Class\n"
     "local ____exports = {}\n"
@@ -15286,43 +15298,44 @@ const D2LuaCoreChunk g_aD2LuaCoreChunks[] = {
     { "redivivus.data", kChunk26, sizeof(kChunk26) - 1 },
     { "redivivus.engine-enums", kChunk27, sizeof(kChunk27) - 1 },
     { "redivivus.engine-functions", kChunk28, sizeof(kChunk28) - 1 },
-    { "redivivus.enums", kChunk29, sizeof(kChunk29) - 1 },
-    { "redivivus.lualib", kChunk30, sizeof(kChunk30) - 1 },
-    { "redivivus.manager", kChunk31, sizeof(kChunk31) - 1 },
-    { "redivivus.mod", kChunk32, sizeof(kChunk32) - 1 },
-    { "redivivus.mods", kChunk33, sizeof(kChunk33) - 1 },
-    { "redivivus.server", kChunk34, sizeof(kChunk34) - 1 },
-    { "redivivus.shared", kChunk35, sizeof(kChunk35) - 1 },
-    { "redivivus.test", kChunk36, sizeof(kChunk36) - 1 },
-    { "redivivus.ui", kChunk37, sizeof(kChunk37) - 1 },
-    { "ui.backend", kChunk38, sizeof(kChunk38) - 1 },
-    { "ui.control", kChunk39, sizeof(kChunk39) - 1 },
-    { "ui.draw", kChunk40, sizeof(kChunk40) - 1 },
-    { "ui.headless", kChunk41, sizeof(kChunk41) - 1 },
-    { "ui.index", kChunk42, sizeof(kChunk42) - 1 },
-    { "ui.input", kChunk43, sizeof(kChunk43) - 1 },
-    { "ui.jsx", kChunk44, sizeof(kChunk44) - 1 },
-    { "ui.kinds", kChunk45, sizeof(kChunk45) - 1 },
-    { "ui.layout", kChunk46, sizeof(kChunk46) - 1 },
-    { "ui.markdown", kChunk47, sizeof(kChunk47) - 1 },
-    { "ui.md.ast", kChunk48, sizeof(kChunk48) - 1 },
-    { "ui.md.block", kChunk49, sizeof(kChunk49) - 1 },
-    { "ui.md.bytes", kChunk50, sizeof(kChunk50) - 1 },
-    { "ui.md.index", kChunk51, sizeof(kChunk51) - 1 },
-    { "ui.md.inline", kChunk52, sizeof(kChunk52) - 1 },
-    { "ui.md.limits", kChunk53, sizeof(kChunk53) - 1 },
-    { "ui.md.parse", kChunk54, sizeof(kChunk54) - 1 },
-    { "ui.md.serialize", kChunk55, sizeof(kChunk55) - 1 },
-    { "ui.md.text", kChunk56, sizeof(kChunk56) - 1 },
-    { "ui.md.url", kChunk57, sizeof(kChunk57) - 1 },
-    { "ui.recorder", kChunk58, sizeof(kChunk58) - 1 },
-    { "ui.root", kChunk59, sizeof(kChunk59) - 1 },
-    { "ui.signal", kChunk60, sizeof(kChunk60) - 1 },
-    { "ui.text", kChunk61, sizeof(kChunk61) - 1 },
-    { "ui.theme", kChunk62, sizeof(kChunk62) - 1 },
-    { "ui.themes.stock", kChunk63, sizeof(kChunk63) - 1 },
-    { "ui.themes.test", kChunk64, sizeof(kChunk64) - 1 },
-    { "ui.widget", kChunk65, sizeof(kChunk65) - 1 },
+    { "redivivus.engine-records", kChunk29, sizeof(kChunk29) - 1 },
+    { "redivivus.enums", kChunk30, sizeof(kChunk30) - 1 },
+    { "redivivus.lualib", kChunk31, sizeof(kChunk31) - 1 },
+    { "redivivus.manager", kChunk32, sizeof(kChunk32) - 1 },
+    { "redivivus.mod", kChunk33, sizeof(kChunk33) - 1 },
+    { "redivivus.mods", kChunk34, sizeof(kChunk34) - 1 },
+    { "redivivus.server", kChunk35, sizeof(kChunk35) - 1 },
+    { "redivivus.shared", kChunk36, sizeof(kChunk36) - 1 },
+    { "redivivus.test", kChunk37, sizeof(kChunk37) - 1 },
+    { "redivivus.ui", kChunk38, sizeof(kChunk38) - 1 },
+    { "ui.backend", kChunk39, sizeof(kChunk39) - 1 },
+    { "ui.control", kChunk40, sizeof(kChunk40) - 1 },
+    { "ui.draw", kChunk41, sizeof(kChunk41) - 1 },
+    { "ui.headless", kChunk42, sizeof(kChunk42) - 1 },
+    { "ui.index", kChunk43, sizeof(kChunk43) - 1 },
+    { "ui.input", kChunk44, sizeof(kChunk44) - 1 },
+    { "ui.jsx", kChunk45, sizeof(kChunk45) - 1 },
+    { "ui.kinds", kChunk46, sizeof(kChunk46) - 1 },
+    { "ui.layout", kChunk47, sizeof(kChunk47) - 1 },
+    { "ui.markdown", kChunk48, sizeof(kChunk48) - 1 },
+    { "ui.md.ast", kChunk49, sizeof(kChunk49) - 1 },
+    { "ui.md.block", kChunk50, sizeof(kChunk50) - 1 },
+    { "ui.md.bytes", kChunk51, sizeof(kChunk51) - 1 },
+    { "ui.md.index", kChunk52, sizeof(kChunk52) - 1 },
+    { "ui.md.inline", kChunk53, sizeof(kChunk53) - 1 },
+    { "ui.md.limits", kChunk54, sizeof(kChunk54) - 1 },
+    { "ui.md.parse", kChunk55, sizeof(kChunk55) - 1 },
+    { "ui.md.serialize", kChunk56, sizeof(kChunk56) - 1 },
+    { "ui.md.text", kChunk57, sizeof(kChunk57) - 1 },
+    { "ui.md.url", kChunk58, sizeof(kChunk58) - 1 },
+    { "ui.recorder", kChunk59, sizeof(kChunk59) - 1 },
+    { "ui.root", kChunk60, sizeof(kChunk60) - 1 },
+    { "ui.signal", kChunk61, sizeof(kChunk61) - 1 },
+    { "ui.text", kChunk62, sizeof(kChunk62) - 1 },
+    { "ui.theme", kChunk63, sizeof(kChunk63) - 1 },
+    { "ui.themes.stock", kChunk64, sizeof(kChunk64) - 1 },
+    { "ui.themes.test", kChunk65, sizeof(kChunk65) - 1 },
+    { "ui.widget", kChunk66, sizeof(kChunk66) - 1 },
     { nullptr, nullptr, 0 },
 };
 

@@ -19,6 +19,7 @@ endif()
 file(GLOB _lua_host_test_sources CONFIGURE_DEPENDS
     "${D2_ROOT}/Redivivus/Lua/*.cpp"
     "${D2_ROOT}/Redivivus/Lua/generated/*.cpp"
+    "${D2_ROOT}/Redivivus/Lua/generated/ffi/d2_lua_ffi.gen.cpp"
     "${D2_ROOT}/Redivivus/Lua/test/*.cpp"
     "${D2_ROOT}/Redivivus/Lua/test/generated/*.cpp")
 list(REMOVE_ITEM _lua_host_test_sources "${D2_ROOT}/Redivivus/Lua/d2_lua.cpp")
@@ -63,6 +64,18 @@ else()
     target_link_libraries(d2_lua_host_test PRIVATE Threads::Threads)
 endif()
 target_link_libraries(d2_lua_host_test PRIVATE luajit)
+# The raw tier's layout dump, compiled with the game's flags where the game is built (i686 Windows,
+# arm64 macOS), so the test checks the declared layouts against the compiler in-process.
+if(NOT COMMAND d2_lua_layout_dump_flags)
+    include("${D2_ROOT}/cmake/lua-layout-dump.cmake")
+endif()
+add_library(d2_lua_host_test_dump OBJECT EXCLUDE_FROM_ALL "${D2_ROOT}/Redivivus/Lua/generated/ffi/d2_lua_ffi_dump.gen.cpp")
+d2_lua_layout_dump_flags(d2_lua_host_test_dump _dump_supported)
+if(_dump_supported)
+    target_sources(d2_lua_host_test PRIVATE $<TARGET_OBJECTS:d2_lua_host_test_dump>)
+    target_compile_definitions(d2_lua_host_test PRIVATE D2_LUA_FFI_DUMP_LINKED=1)
+    d2_lua_layout_dump_link(d2_lua_host_test)
+endif()
 add_dependencies(d2_lua_host_test luajit_make)
 if(NOT DEFINED D2_LUA_API_CHECK)
     include("${D2_ROOT}/cmake/lua-api.cmake")

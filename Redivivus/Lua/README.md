@@ -142,10 +142,55 @@ null one. So a typed mod never reads, writes or makes a pointer. Numbers it chan
 engine's to check, as a data mod's are.
 
 The raw tier, `engine.unsafe`: the same functions, but pointers arrive as LuaJIT FFI cdata of their
-C type and `engine.unsafe.ffi` is LuaJIT's ffi (declare a record with `ffi.cdef` to read its
-fields; an undeclared one is an incomplete type). `next` takes cdata back, unchecked. It exists only
-for mods the player listed in `mods/unsafe-mods.json` (`{ "mods": ["name"] }`, a file nothing but
-the player writes); for every other mod `engine.unsafe` is nil.
+C type and `engine.unsafe.ffi` is LuaJIT's ffi. The tree's records come declared (below): a
+`struct D2UnitStrc *` reads and writes `p.nUnitGUID`; a record that is not declared is an
+incomplete type. `next` takes cdata back, unchecked. It exists only for mods the player listed in
+`mods/unsafe-mods.json` (`{ "mods": ["name"] }`, a file nothing but the player writes); for every
+other mod `engine.unsafe` is nil.
+
+### The raw tier's record layouts
+
+The raw tier's ffi has the tree's records declared before a mod sees it, once per state: every
+struct and union of `Source/` whose layout LuaJIT computes exactly as the compiler does on the
+target the game is built for, with the typedef names their members use (`DWORD`, `eD2UnitType`, as
+the compiler's integer of that size). i686 (mingw-w64): 1423 of the 1429 records the headers
+compile; arm64 (Apple clang): 1375 of 1376. Left out, with the reason in
+`generated/ffi/verified-<arch>.tsv`: on i686 five packed records that hold a Windows `in_addr`
+(mingw aligns them to 4, LuaJIT to 1); on both `D2SkillsTxt`, a packed record of bitfield groups
+whose later members LuaJIT places one byte early; and what embeds them. Another target (x86-64,
+MSVC) declares none. The
+TypeScript types (`redivivus:mod`'s `Pointer<"D2UnitStrc">`, `core/redivivus/engine-records.ts`)
+type the fields of the 1344 records verified on both.
+
+- A mod must not `ffi.cdef` these names again: LuaJIT refuses to define a name twice, and the
+  mod's patch fails. A record or typedef of its own under another name is fine.
+- Every record and member is checked, not assumed: `generated/ffi/d2_lua_ffi_dump.gen.cpp`,
+  built with the game's flags of a target (target `d2_lua_ffi_dump`), prints the compiler's
+  `sizeof`, `alignof`, `offsetof` and member sizes and every bitfield's bits; LuaJIT's view of the
+  declarations is compared field by field (`d2_lua_host_test --ffi-layout`). The host test compiles
+  the dump in as well and checks every declared record again, in-process, on both targets.
+- After a regen of `Source/`, `node tools/src/gen.ts` keeps declaring only records whose
+  declaration is unchanged since it was verified, and says how many changed. Re-verify a target
+  with its two programs (from a configured build directory of each), then run the generator:
+
+  ```sh
+  # arm64: the macOS build and the native host test
+  cmake -S . -B build-mac -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mac-appleclang.cmake -DD2_XCODE="$(xcode-select -p)"
+  cmake --build build-mac --target d2_lua_ffi_dump
+  cmake -S Redivivus/Lua/test -B build-luatest && cmake --build build-luatest
+  node Redivivus/Lua/tools/src/ffi-verify.ts --arch arm64 --dump build-mac/d2_lua_ffi_dump --host-test build-luatest/d2_lua_host_test
+  # i686: the mingw build and host test, run under wine on a Mac or Linux
+  cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake
+  cmake --build build --target d2_lua_ffi_dump
+  cmake -S Redivivus/Lua/test -B build-luatest32 -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake && cmake --build build-luatest32
+  node Redivivus/Lua/tools/src/ffi-verify.ts --arch i686 --dump build/d2_lua_ffi_dump.exe --host-test build-luatest32/d2_lua_host_test.exe
+  node Redivivus/Lua/tools/src/gen.ts
+  ```
+
+- `tools/src/records.ts` reads the records (struct, union and class data members, arrays,
+  bitfields, nested and anonymous members, `#pragma pack` and `packed`, the `#if` lines around a
+  definition or a member, typedefs); `tools/src/ffi.ts` makes the declarations, the dump and the
+  types. A template, a class with bases and a record that embeds one are not declared.
 
 ### How it works, and its limits
 

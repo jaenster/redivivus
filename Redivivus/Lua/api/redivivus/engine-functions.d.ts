@@ -18,17 +18,14 @@ export interface TierRaw {
     readonly tier: "raw";
 }
 export type Tier = TierServer | TierClient | TierRaw;
+import type { Pointer } from "./engine-records";
 import type { Unit } from "./server";
+/** A pointer in the raw tier: LuaJIT FFI cdata of its C type; a pointer to a declared record reads and writes its fields (engine-records). */
+export type { Pointer };
 declare const opaqueBrand: unique symbol;
 /** A pointer of the engine's, passed through untouched: a mod can hand it on to `next` or return it, never make or read one. */
 export interface Opaque<N extends string> {
     readonly [opaqueBrand]: N;
-}
-declare const pointerBrand: unique symbol;
-/** A pointer in the raw tier: LuaJIT FFI cdata, read and written through ffi. */
-export interface Pointer<N extends string> {
-    readonly [pointerBrand]: N;
-    [field: string]: any;
 }
 /** A unit as each tier hands it over: a server state's checked handle (redivivus:server), the client's opaque value, the raw tier's cdata. */
 export type U<T extends Tier> = T extends TierServer ? Unit : T extends TierRaw ? Pointer<"D2UnitStrc"> : Opaque<"D2UnitStrc">;
@@ -16250,4 +16247,3 @@ export interface RawClientModules {
     readonly Game: NS_Game<TierRaw>;
     readonly Storm: NS_Storm<TierRaw>;
 }
-export {};

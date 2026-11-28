@@ -37,8 +37,9 @@ const PRIMITIVE = new LuaTable<string, boolean>();
 for (const t of ["void", "char", "short", "int", "long", "float", "double", "int8_t", "int16_t", "int32_t", "int64_t", "uint8_t",
     "uint16_t", "uint32_t", "uint64_t", "size_t", "intptr_t", "uintptr_t", "bool"]) PRIMITIVE.set(t, true);
 
-// The cdata type of a pointer to the named type: a declared record (incomplete unless a layout was
-// given to ffi), a primitive, or bytes.
+// The cdata type of a pointer to the named type: a primitive, a typedef name the raw tier's
+// declarations hold (DWORD, a typedef of a record), a record (its verified layout when this target
+// declares one, else incomplete), or bytes.
 function pointerType(name: string): unknown {
     let ct = ctypes.get(name);
     if (ct !== undefined) return ct;
@@ -46,10 +47,15 @@ function pointerType(name: string): unknown {
     if (PRIMITIVE.get(name)) {
         ct = f.typeof(`${name} *`);
     } else {
-        const [declared] = pcall(() => f.typeof(`struct ${name} *`));
-        if (!declared) pcall(() => f.cdef(`struct ${name};`));
-        const [ok, t] = pcall(() => f.typeof(`struct ${name} *`));
-        ct = ok ? t : f.typeof("uint8_t *");
+        const [named, nt] = pcall(() => f.typeof(`${name} *`));
+        if (named) {
+            ct = nt;
+        } else {
+            const [declared] = pcall(() => f.typeof(`struct ${name} *`));
+            if (!declared) pcall(() => f.cdef(`struct ${name};`));
+            const [ok, t] = pcall(() => f.typeof(`struct ${name} *`));
+            ct = ok ? t : f.typeof("uint8_t *");
+        }
     }
     ctypes.set(name, ct);
     return ct;

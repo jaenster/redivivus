@@ -1628,6 +1628,25 @@ int D2LuaCore_OvPatching(D2LuaCtx& ctx) {
     return 0;
 }
 
+int D2LuaFfi_Declare(lua_State* L, int nFfi) {
+    if (nFfi < 0) {
+        nFfi = lua_gettop(L) + nFfi + 1;
+    }
+    int nRecords = 0;
+    const char* const* apParts = D2LuaFfi_Cdefs(&nRecords);
+    lua_getfield(L, nFfi, "cdef");
+    for (; *apParts; apParts++) {
+        lua_pushvalue(L, -1);
+        lua_pushstring(L, *apParts);
+        if (lua_pcall(L, 1, 0, 0) != 0) {
+            lua_remove(L, -2);
+            return -1;
+        }
+    }
+    lua_pop(L, 1);
+    return nRecords;
+}
+
 int D2LuaCore_OvFfi(D2LuaCtx& ctx) {
     lua_State* L = ctx.L;
     lua_pushlightuserdata(L, &s_FfiKey);
@@ -1636,9 +1655,13 @@ int D2LuaCore_OvFfi(D2LuaCtx& ctx) {
         return 1;
     }
     lua_pop(L, 1);
-    // ffi is opened for the raw tier on first use and kept in the registry, out of every mod's reach.
+    // ffi is opened for the raw tier on first use and kept in the registry, out of every mod's reach,
+    // with the records verified for this target declared (engine.unsafe pointers are their cdata).
     lua_pushcfunction(L, luaopen_ffi);
     lua_call(L, 0, 1);
+    if (D2LuaFfi_Declare(L, -1) < 0) {
+        return luaL_error(L, "the raw tier's record layouts do not declare: %s", lua_tostring(L, -1));
+    }
     lua_pushlightuserdata(L, &s_FfiKey);
     lua_pushvalue(L, -2);
     lua_rawset(L, LUA_REGISTRYINDEX);

@@ -22,6 +22,25 @@ export const ok = defineMod({
         }
         // @ts-expect-error the raw tier may be absent
         engine.unsafe.ffi;
+        const raw = engine.unsafe;
+        if (raw) {
+            // the raw tier's pointers are the declared records: their fields are typed
+            raw.D2Common.Skills.AllocSkill.override((next, pUnit, eSkill) => {
+                const p = next(pUnit, eSkill);
+                if (p !== undefined) {
+                    const n: number = p.nMode + p.nPar1;
+                    p.nPar2 = n;
+                    const level: number = p.pNext.nLevel;
+                    void level;
+                    // @ts-expect-error a member the record does not have
+                    void p.nNoSuchMember;
+                    // @ts-expect-error a number member holds a number
+                    p.nMode = "x";
+                }
+                if (pUnit !== undefined) void pUnit.nUnitGUID;
+                return p;
+            });
+        }
     },
     server(game) {
         void game.id;

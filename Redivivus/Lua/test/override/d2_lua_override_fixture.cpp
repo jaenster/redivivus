@@ -124,6 +124,10 @@ int __stdcall Counter::Twice(int a) {
     return a * 2;
 }
 
+int __fastcall Records(D2SkillStrc* pSkill, D2DynamicPathStrc* pPath, D2RoomStrc* pRoom, D2StatListStrc* pList) {
+    return (pSkill ? 1 : 0) + (pPath ? 2 : 0) + (pRoom ? 4 : 0) + (pList ? 8 : 0);
+}
+
 }  // namespace TestShared
 
 namespace TestServer {
