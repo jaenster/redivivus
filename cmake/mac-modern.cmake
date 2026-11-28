@@ -171,6 +171,19 @@ set(_posix_rest ${_posix_all})
 list(FILTER _posix_rest EXCLUDE REGEX "/Win32Posix/Kernel[^/]*\\.cpp$")
 set(_posix_system_only "${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/SocketsBsd.cpp")
 
+# The Objective-C units (MacMenu.mm) read AppKit and no Win32 surface: Objective-C's BOOL is
+# not Windows'. They are compiled with ARC, and whatever links the layer's objects links AppKit
+# for them (_posix_frameworks).
+set(_posix_objc ${_posix_all})
+list(FILTER _posix_objc INCLUDE REGEX "\\.mm$")
+set(_posix_frameworks)
+if(_posix_objc)
+    enable_language(OBJCXX)
+    list(APPEND _posix_system_only ${_posix_objc})
+    set_source_files_properties(${_posix_objc} PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+    set(_posix_frameworks "-framework AppKit")
+endif()
+
 foreach(_src IN LISTS _posix_all)
     file(STRINGS "${_src}" _reads_host REGEX "#include \"Source/StormMac/Win32Posix/Win32Posix(Host|KernelPriv)\\.h\"" LIMIT_COUNT 1)
     if(NOT _reads_host AND NOT _src IN_LIST _posix_system_only)
@@ -247,7 +260,7 @@ if(SDL3_FOUND)
         $<TARGET_OBJECTS:d2_modern_objs> $<TARGET_OBJECTS:d2_uni_objs> $<TARGET_OBJECTS:d2_win32posix_kernel>
         ${_posix_rest_objs} $<TARGET_OBJECTS:d2_modern_link_deps> ${_media_objs} ${_ogl_objs})
     set_target_properties(d2_modern PROPERTIES OUTPUT_NAME "Diablo II")
-    target_link_libraries(d2_modern PRIVATE SDL3::SDL3 "-framework OpenGL")
+    target_link_libraries(d2_modern PRIVATE SDL3::SDL3 "-framework OpenGL" ${_posix_frameworks})
     # The tree's packed records keep 1.14d's offsets, and on a 64-bit target the pointers in
     # their static tables (the Txt field definitions, the DRLG level data, the chat forms)
     # fall on 4-byte boundaries. Chained fixups cannot rebase a pointer that is not 8-byte
@@ -295,7 +308,7 @@ if(SDL3_FOUND)
         "${CMAKE_SOURCE_DIR}/Source/D2CMP/Src/FastCmp.cpp"
         $<TARGET_OBJECTS:d2_uni_objs> $<TARGET_OBJECTS:d2_win32posix_kernel> ${_posix_rest_objs})
     d2_modern_game_setup(d2_uni_test)
-    target_link_libraries(d2_uni_test PRIVATE SDL3::SDL3)
+    target_link_libraries(d2_uni_test PRIVATE SDL3::SDL3 ${_posix_frameworks})
 else()
     message(STATUS "mac-modern: no SDL3 (brew install sdl3); d2_modern and d2_directsound_test are not defined")
 endif()

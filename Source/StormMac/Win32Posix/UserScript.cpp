@@ -16,6 +16,12 @@
 //   <ms> focus lost|gained      the window loses or regains the keyboard focus, as switching
 //                               to another application and back does
 //   <ms> quit                   ask the main window to close, as Cmd-Q does
+//   <ms> cocoa <keys>           post a key with its modifiers ("cmd+f", "ctrl+cmd+f", "cmd+q")
+//                               to the application's event queue (macOS): it takes the path of a
+//                               key from the keyboard, the menu bar's key equivalents included
+//   <ms> menu <title>           choose the menu bar's item with this title, as a click does
+//   <ms> place <x> <y>          move the window to x,y of the screen in points, as dragging its
+//                               title bar does
 // The file is read again while the game runs: a line appended later as `+<ms> <verb> ...` runs
 // that long after it is read, so a run can be driven step by step (append, wait for the shot,
 // look, append). At most kMaxSteps steps are kept. The input goes through the same translation
@@ -27,6 +33,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#if D2_OS_MAC
+#include "Source/StormMac/Win32Posix/Win32PosixMac.h"
+#endif
 
 namespace Win32Posix {
 
@@ -102,7 +112,7 @@ void ReadSteps(Script& s, uint64_t nNowMs) {
         t.nAtMs = bRelative ? nNowMs + nAt : nAt;
         snprintf(t.szVerb, sizeof(t.szVerb), "%s", szVerb);
         if (!strcmp(t.szVerb, "move") || !strcmp(t.szVerb, "click") || !strcmp(t.szVerb, "down") ||
-            !strcmp(t.szVerb, "up")) {
+            !strcmp(t.szVerb, "up") || !strcmp(t.szVerb, "place")) {
             char szButton[16] = "";
             sscanf(szRest, "%d %d %15s", &t.nX, &t.nY, szButton);
             t.bRight = strcmp(szButton, "right") == 0;
@@ -213,6 +223,16 @@ void RunScript() {
             SDL_zero(tEvent);
             tEvent.type = SDL_EVENT_QUIT;
             TranslateSdlEvent(tEvent);
+#if D2_OS_MAC
+        } else if (!strcmp(t.szVerb, "cocoa")) {
+            if (!Win32Posix_MacPostKey(t.szArg)) {
+                fprintf(stderr, "Win32Posix: script: no key \"%s\"\n", t.szArg);
+            }
+        } else if (!strcmp(t.szVerb, "menu")) {
+            if (!Win32Posix_MacChooseMenuItem(t.szArg)) {
+                fprintf(stderr, "Win32Posix: script: no menu item \"%s\"\n", t.szArg);
+            }
+#endif
         } else if (!pWnd) {
             fprintf(stderr, "Win32Posix: script: no main window yet\n");
         } else if (!strcmp(t.szVerb, "move")) {
@@ -232,6 +252,11 @@ void RunScript() {
             Key(pWnd, t, true, false);
         } else if (!strcmp(t.szVerb, "keyup")) {
             Key(pWnd, t, false, true);
+        } else if (!strcmp(t.szVerb, "place")) {
+            if (pWnd->pSdlWindow) {
+                SDL_SetWindowPosition(pWnd->pSdlWindow, t.nX, t.nY);
+                SDL_SyncWindow(pWnd->pSdlWindow);
+            }
         } else if (!strcmp(t.szVerb, "focus")) {
             SDL_Event tEvent;
             SDL_zero(tEvent);

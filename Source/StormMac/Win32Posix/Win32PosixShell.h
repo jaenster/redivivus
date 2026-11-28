@@ -48,6 +48,14 @@ void POSIX_WriteBacktrace(POSIX_LINEPROC pfnLine, void* pContext, int nSkipFrame
 // box saying the files of their own Diablo II install are needed.
 int POSIX_LocateGameData(void);
 
+// ---- the layer's settings ----
+// The Windows path of Win32Posix.ini in the install directory, the layer's own settings for
+// GetPrivateProfileStringA and WritePrivateProfileStringA: [Paths] MpqDir (the game folder the
+// player picked), [Mac] CmdAsCtrl (Command acts as the game's Ctrl, 1 by default), and [Window]
+// Display, X, Y (where the game's window was last, on which display) and Fullscreen (the
+// player's last Cmd-F choice; absent until there is one).
+const char* POSIX_SettingsFile(void);
+
 // The process entry is Game/Main.cpp's main(), which hands the command line to
 // PreInitApplication as WinMain does. The taskbar has no POSIX counterpart: D2gfx keeps
 // empty bodies for it (D2GFX.cpp).

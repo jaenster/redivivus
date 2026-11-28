@@ -49,6 +49,7 @@ bool EnsureSdl() {
     g.bSdlReady = true;
     g.nPumpThread = SDL_GetCurrentThreadID();
     g.nWakeEvent = SDL_RegisterEvents(1);
+    ReadMacSettings();
     if (!g.bCreateFlagsSet) {
         g.nCreateFlags = SDL_WINDOW_OPENGL;
     }
@@ -197,8 +198,13 @@ static bool CoversScreen(const Wnd* pWnd) {
 
 // A top-level popup over the whole reported screen is the fullscreen window: SDL shows it as
 // a borderless desktop-fullscreen window, never as a mode switch.
+// The player's own choice (Cmd-F, UserMac.cpp) outranks the game's window.
 void UpdateFullscreen(Wnd* pWnd) {
     bool bWant = !(pWnd->dwStyle & kWsChild) && (pWnd->dwStyle & kWsPopup) && CoversScreen(pWnd);
+    int nChoice = FullscreenChoice(pWnd);
+    if (nChoice >= 0) {
+        bWant = nChoice != 0;
+    }
     if (bWant == pWnd->bFullscreen) {
         return;
     }
@@ -213,6 +219,7 @@ void UpdateFullscreen(Wnd* pWnd) {
         SDL_SetWindowFullscreen(pWnd->pSdlWindow, false);
         SDL_SetWindowSize(pWnd->pSdlWindow, pWnd->nClientWidth, pWnd->nClientHeight);
     }
+    ShowSettings();
 }
 
 void UpdateAllFullscreen() {
@@ -262,6 +269,7 @@ void OnSdlMoved(HWND hWnd) {
     if (!pWnd || pWnd->bFullscreen || !pWnd->pSdlWindow) {
         return;
     }
+    KeepWindowPlace(pWnd);
     POINT pt;
     ClientOrigin(pWnd, &pt);
     if (pt.x == pWnd->rcWindow.left && pt.y == pWnd->rcWindow.top) {
@@ -445,6 +453,7 @@ HWND CreateWindowExA(DWORD dwExStyle, LPCSTR lpClassName, LPCSTR lpWindowName, D
     if (!(dwStyle & kWsChild)) {
         w.pSdlWindow = CreateSdlWindow(&w);
         w.nSdlId = w.pSdlWindow ? SDL_GetWindowID(w.pSdlWindow) : 0;
+        PlaceNewWindow(&w);
         UpdateFullscreen(&w);
     }
 

@@ -107,6 +107,9 @@ void RemoveWindowMessages(HWND hWnd) {
 
 void TranslateSdlEvent(const SDL_Event& tEvent) {
     State& g = G();
+    if (OnMacCommandEvent(tEvent)) {
+        return;
+    }
     switch (tEvent.type) {
     case SDL_EVENT_KEY_DOWN:
     case SDL_EVENT_KEY_UP:

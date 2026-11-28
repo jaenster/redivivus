@@ -236,8 +236,7 @@ std::string& MpqDirSlot() {
             return InstallDir();
         }
         char szValue[MAX_PATH];
-        std::string sIni = Path_ToWindows(InstallDir() + "/Win32Posix.ini");
-        if (GetPrivateProfileStringA("Paths", "MpqDir", "", szValue, sizeof(szValue), sIni.c_str()) && *szValue) {
+        if (GetPrivateProfileStringA("Paths", "MpqDir", "", szValue, sizeof(szValue), POSIX_SettingsFile()) && *szValue) {
             return RealDir(szValue[0] == '/' ? std::string(szValue) : Path_ToPosix(szValue));
         }
         return InstallDir();
@@ -256,9 +255,8 @@ const std::string& MpqDir() {
 }
 
 bool MpqDir_Store(const std::string& sDir) {
-    std::string sIni = Path_ToWindows(InstallDir() + "/Win32Posix.ini");
     MpqDirSlot() = RealDir(sDir);
-    return WritePrivateProfileStringA("Paths", "MpqDir", MpqDirSlot().c_str(), sIni.c_str()) != 0;
+    return WritePrivateProfileStringA("Paths", "MpqDir", MpqDirSlot().c_str(), POSIX_SettingsFile()) != 0;
 }
 
 }  // namespace Win32Posix
@@ -278,6 +276,11 @@ DWORD CopyPathOut(const std::string& s, LPSTR lpBuffer, DWORD nBufferLength) {
 }
 
 }  // namespace
+
+const char* POSIX_SettingsFile(void) {
+    static const std::string s_sIni = Path_ToWindows(InstallDir() + "/Win32Posix.ini");
+    return s_sIni.c_str();
+}
 
 DWORD GetTempPathA(DWORD nBufferLength, LPSTR lpBuffer) {
     const char* szTmp = getenv("TMPDIR");
