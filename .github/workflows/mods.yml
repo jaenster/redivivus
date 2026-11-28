@@ -1,0 +1,85 @@
+name: mods
+
+# The mod runtime's generated sources (Redivivus/Lua/tools/src/gen.ts) are committed: the override
+# registry and its thunks (generated/override), the raw tier's record layouts (generated/ffi), the
+# Lua glue and the embedded core, and the TypeScript declarations. A change to the tree's units or
+# headers, or to the runtime's own sources, that leaves them stale fails here.
+on:
+  push:
+    paths:
+      - 'Source/**'
+      - 'Redivivus/Lua/**'
+      - 'cmake/luajit*'
+      - 'cmake/lua-*'
+      - 'cmake/mac-modern.cmake'
+      - '.github/workflows/mods.yml'
+  pull_request:
+    paths:
+      - 'Source/**'
+      - 'Redivivus/Lua/**'
+      - 'cmake/luajit*'
+      - 'cmake/lua-*'
+      - 'cmake/mac-modern.cmake'
+      - '.github/workflows/mods.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: mods-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The generator in --check mode: every output equal to what the sources give, and nothing left
+  # in the generated directories that is no output. Node only, about a minute.
+  generated:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install the generator's packages
+        working-directory: Redivivus/Lua/tools
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+      - name: The generated sources match the tree
+        run: node Redivivus/Lua/tools/src/gen.ts --check
+
+  # The native macOS arm64 build with REDIVIVUS_MODS=ON: LuaJIT for arm64, every game unit compiled
+  # through its override table with a patchable entry, and the Lua host's test, which patches real
+  # entries on this target.
+  macos-arm64-mods:
+    runs-on: macos-15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      HOMEBREW_NO_ANALYTICS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore the Homebrew downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/Homebrew/downloads
+          key: brew-macos-arm64-mods-${{ runner.os }}-${{ hashFiles('.github/workflows/mods.yml') }}
+          restore-keys: brew-macos-arm64-mods-${{ runner.os }}-
+      - name: Install SDL3, ninja and ccache
+        run: brew install sdl3 ninja ccache
+      - name: Restore the compile cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-macos-arm64-mods-${{ github.sha }}
+          restore-keys: ccache-macos-arm64-mods-
+      - name: Configure
+        run: |
+          xcode="$(xcode-select -p)"
+          cmake -G Ninja -S . -B build-mods \
+            -DCMAKE_TOOLCHAIN_FILE=cmake/mac-appleclang.cmake -DD2_XCODE="$xcode" -DREDIVIVUS_MODS=ON \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache
+      - name: Build the game with mods and the Lua host's test
+        run: |
+          export CCACHE_DIR=$HOME/.cache/ccache CCACHE_MAXSIZE=2G CCACHE_COMPRESS=true
+          ninja -C build-mods d2_modern d2_lua_host_test
+          ccache -s
+      - name: Run the Lua host's test
+        run: ./build-mods/lua-host-test/d2_lua_host_test --root "$GITHUB_WORKSPACE"
