@@ -2995,7 +2995,14 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
     D2Client::Sound::SoundHdr::SOUNDHDR_ShutdownCleanup();
     View::VIEW_FreeLookupTables();
     Cursor::UI_FreeCursor();
+#if !defined(_WIN32)
+    // The Mac build goes from UI_FreeCursor straight to ClientAppModeQueue (000712db-000712e7):
+    // it never clears the renderer caches here. D2OpenGL's ClearCaches deletes its texture
+    // manager, which only OGL_OpenOpenGLWindow makes again, and the menus' 1<->2 resolution
+    // change does not reopen the window, so the next menu image drew through a NULL manager.
+#else
     D2Win::D2GFX::thunk_D2GFX_ClearCaches();
+#endif
     ClientModeInGame::ClientAppModeQueue(APPMODE_EXITGAME);
     if (gEndGameUiState.showCongrats) {
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsGameDataUIFlagInit, 7);

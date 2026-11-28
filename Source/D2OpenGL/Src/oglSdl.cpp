@@ -94,24 +94,33 @@ void sSdlGlFollowWindow(BOOL bAlways) {
 }
 
 // A "shot" step of the run's script (D2_POSIX_SCRIPT): the back buffer's client area, before
-// the swap, as a BMP at the renderer's resolution.
+// the swap, as a BMP at the renderer's resolution; a "wshot" step the whole drawable, bars included.
 void sSdlGlTakeShot() {
     char szShot[1024];
-    if (!Win32Posix_TakeShotRequest(szShot, sizeof(szShot))) {
+    int anRect[4];
+    bool bWindow = false;
+    if (Win32Posix_TakeShotRequest(szShot, sizeof(szShot))) {
+        memcpy(anRect, gaSdlGlViewport, sizeof(anRect));
+    } else if (Win32Posix_TakeWindowShotRequest(szShot, sizeof(szShot)) &&
+               SDL_GetWindowSizeInPixels(gpSdlGlWindow, &anRect[2], &anRect[3])) {
+        anRect[0] = 0;
+        anRect[1] = 0;
+        bWindow = true;
+    } else {
         return;
     }
-    const int nWidth = gaSdlGlViewport[2];
-    const int nHeight = gaSdlGlViewport[3];
+    const int nWidth = anRect[2];
+    const int nHeight = anRect[3];
     SDL_Surface * pFrame = SDL_CreateSurface(nWidth, nHeight, SDL_PIXELFORMAT_ARGB8888);
     SDL_Surface * pShot = nullptr;
     if (pFrame) {
         // GL rows run bottom-up: read each into its top-down place. A row is whole words, so
         // the pack alignment the renderer set does not matter.
         for (int nRow = 0; nRow < nHeight; nRow++) {
-            glReadPixels(gaSdlGlViewport[0], gaSdlGlViewport[1] + nHeight - 1 - nRow, nWidth, 1, GL_BGRA,
+            glReadPixels(anRect[0], anRect[1] + nHeight - 1 - nRow, nWidth, 1, GL_BGRA,
                          GL_UNSIGNED_INT_8_8_8_8_REV, (uint8_t *)pFrame->pixels + (size_t)nRow * pFrame->pitch);
         }
-        pShot = (nWidth == INT_005e9e24 && nHeight == INT_005e9e28)
+        pShot = (bWindow || (nWidth == INT_005e9e24 && nHeight == INT_005e9e28))
                     ? pFrame
                     : SDL_ScaleSurface(pFrame, INT_005e9e24, INT_005e9e28, SDL_SCALEMODE_NEAREST);
     }

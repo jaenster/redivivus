@@ -13,8 +13,13 @@
 //   <ms> keyup <name>           release it
 //   <ms> shot <path>            save the next presented frame as a BMP (the renderer's side:
 //                               Win32Posix_TakeShotRequest)
+//   <ms> wshot <path>           the same for the whole window's drawable, with any bars
+//                               (Win32Posix_TakeWindowShotRequest)
 //   <ms> focus lost|gained      the window loses or regains the keyboard focus, as switching
 //                               to another application and back does
+//   <ms> size <w> <h>           resize the window to w x h points, as dragging its edge does
+//   <ms> wclick <x> <y> [right] click at a point of the window in points, as the OS reports a
+//                               real click: it goes through the window-to-client mapping
 //   <ms> quit                   ask the main window to close, as Cmd-Q does
 //   <ms> cocoa <keys>           post a key with its modifiers ("cmd+f", "ctrl+cmd+f", "cmd+q")
 //                               to the application's event queue (macOS): it takes the path of a
@@ -62,6 +67,7 @@ struct Script {
     size_t nNext;
     uint64_t nStartMs;
     char szShotPath[512];  // asked for, not yet taken
+    char szWindowShotPath[512];
     char szPath[1024];     // the script, read again for appended steps
     long nReadOffset;      // the file offset read up to (whole lines only)
     uint64_t nLastReadMs;
@@ -112,7 +118,8 @@ void ReadSteps(Script& s, uint64_t nNowMs) {
         t.nAtMs = bRelative ? nNowMs + nAt : nAt;
         snprintf(t.szVerb, sizeof(t.szVerb), "%s", szVerb);
         if (!strcmp(t.szVerb, "move") || !strcmp(t.szVerb, "click") || !strcmp(t.szVerb, "down") ||
-            !strcmp(t.szVerb, "up") || !strcmp(t.szVerb, "place")) {
+            !strcmp(t.szVerb, "up") || !strcmp(t.szVerb, "place") || !strcmp(t.szVerb, "size") ||
+            !strcmp(t.szVerb, "wclick")) {
             char szButton[16] = "";
             sscanf(szRest, "%d %d %15s", &t.nX, &t.nY, szButton);
             t.bRight = strcmp(szButton, "right") == 0;
@@ -146,9 +153,11 @@ void Load(Script& s) {
     fprintf(stderr, "Win32Posix: script %s: %zu steps\n", szPath, s.nSteps);
 }
 
-void Mouse(Wnd* pWnd, const Step& t, bool bButton, bool bDown) {
-    float fX, fY;
-    ClientToSdl(pWnd, t.nX, t.nY, &fX, &fY);
+void Mouse(Wnd* pWnd, const Step& t, bool bButton, bool bDown, bool bWindowPoints = false) {
+    float fX = (float)t.nX, fY = (float)t.nY;
+    if (!bWindowPoints) {
+        ClientToSdl(pWnd, t.nX, t.nY, &fX, &fY);
+    }
     SDL_Event tEvent;
     SDL_zero(tEvent);
     if (!bButton) {
@@ -218,6 +227,8 @@ void RunScript() {
         fprintf(stderr, "Win32Posix: script %llu ms: %s %s\n", (unsigned long long)nNow, t.szVerb, t.szArg);
         if (!strcmp(t.szVerb, "shot")) {
             snprintf(s.szShotPath, sizeof(s.szShotPath), "%s", t.szArg);
+        } else if (!strcmp(t.szVerb, "wshot")) {
+            snprintf(s.szWindowShotPath, sizeof(s.szWindowShotPath), "%s", t.szArg);
         } else if (!strcmp(t.szVerb, "quit")) {
             SDL_Event tEvent;
             SDL_zero(tEvent);
@@ -241,6 +252,23 @@ void RunScript() {
             Mouse(pWnd, t, false, false);
             Mouse(pWnd, t, true, true);
             Mouse(pWnd, t, true, false);
+        } else if (!strcmp(t.szVerb, "wclick")) {
+            int nCx, nCy, nW = 0, nH = 0;
+            SdlToClient(pWnd, (float)t.nX, (float)t.nY, &nCx, &nCy);
+            if (pWnd->pSdlWindow) {
+                SDL_GetWindowSize(pWnd->pSdlWindow, &nW, &nH);
+            }
+            fprintf(stderr, "Win32Posix: script: wclick %d,%d of %dx%d lands at client %d,%d\n", t.nX, t.nY, nW, nH,
+                    nCx, nCy);
+            Mouse(pWnd, t, false, false, true);
+            Mouse(pWnd, t, true, true, true);
+            Mouse(pWnd, t, true, false, true);
+        } else if (!strcmp(t.szVerb, "size")) {
+            // SDL reports the new size as SDL_EVENT_WINDOW_RESIZED, as after a drag.
+            if (pWnd->pSdlWindow) {
+                SDL_SetWindowSize(pWnd->pSdlWindow, t.nX, t.nY);
+                SDL_SyncWindow(pWnd->pSdlWindow);
+            }
         } else if (!strcmp(t.szVerb, "down") || !strcmp(t.szVerb, "up")) {
             Mouse(pWnd, t, false, false);
             Mouse(pWnd, t, true, t.szVerb[0] == 'd');
@@ -278,6 +306,16 @@ bool Win32Posix_TakeShotRequest(char* szPath, size_t nSize) {
     }
     snprintf(szPath, nSize, "%s", s.szShotPath);
     s.szShotPath[0] = '\0';
+    return true;
+}
+
+bool Win32Posix_TakeWindowShotRequest(char* szPath, size_t nSize) {
+    Script& s = S();
+    if (!s.szWindowShotPath[0] || nSize == 0) {
+        return false;
+    }
+    snprintf(szPath, nSize, "%s", s.szWindowShotPath);
+    s.szWindowShotPath[0] = '\0';
     return true;
 }
 

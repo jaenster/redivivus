@@ -217,5 +217,7 @@ BOOL Win32Posix_SetRelativeMouse(HWND hWnd, BOOL bRelative);
 // A screenshot the run's script (D2_POSIX_SCRIPT, UserScript.cpp) asks of the renderer: true,
 // with the path, once for each "shot" step; the renderer saves the next frame it presents.
 bool Win32Posix_TakeShotRequest(char* szPath, size_t nSize);
+// The same for a "wshot" step: the whole window's drawable as presented, bars included.
+bool Win32Posix_TakeWindowShotRequest(char* szPath, size_t nSize);
 
 #endif  // !defined(_WIN32) && D2_BACKEND_POSIX

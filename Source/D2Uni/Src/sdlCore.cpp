@@ -221,6 +221,14 @@ static BOOL sSdlPresent() {
     } else {
         SDL_RenderTexture(gpSdlRenderer, gpSdlTexture, nullptr, nullptr);
     }
+    if (Win32Posix_TakeWindowShotRequest(szShot, sizeof(szShot))) {
+        // The whole window as presented, bars included.
+        SDL_Surface * pShot = SDL_RenderReadPixels(gpSdlRenderer, nullptr);
+        if (!pShot || !SDL_SaveBMP(pShot, szShot)) {
+            LogPrintf("SDLPresent: screenshot %s failed: %s", szShot, SDL_GetError());
+        }
+        SDL_DestroySurface(pShot);
+    }
     SDL_RenderPresent(gpSdlRenderer);
     return 1;
 }
