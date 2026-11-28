@@ -1328,8 +1328,8 @@ void __fastcall UpdateActEnvironments(::SGAMEDATA * pGame) {
 // Core 25 FPS server game loop. Updates environment→metrics→rooms→timers(missiles/players/monsters/objects/items)→clients→unit flags. Periodic cleanup: quests every 20 frames, idle rooms every 12 frames, dungeon levels every 11 frames, dropped items every 1500 frames (60 seconds). Debug modes 1-4 trigger crashes/allocs for testing. Called from QSERVER_TickAllGames (cooperative loop) or TASK_GameTickCallback (BNet task scheduler).
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 001ae017
-void __fastcall ServerGameLoop(::SGAMEDATA * pGame) {
-    D2LUA_GAME_SCOPE_BEGIN(pGame); int nUpdateTickMode = pGame->dwUpdateTick;
+void __fastcall ServerGameLoop(::SGAMEDATA * pGame) { D2LUA_GAME_SCOPE_BEGIN(pGame);
+    int nUpdateTickMode = pGame->dwUpdateTick;
     pGame->dwGameFrame++;
     /* This is most likely something from the server, as sets 0 to a nullptr which
                          will cause a crash */ if (nUpdateTickMode == 1) {
