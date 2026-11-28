@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Units::MissileStream { constexpr auto d2lua_ov_6775 = &AllocMissileStream; }
-namespace D2Common::Units::MissileStream { constexpr auto d2lua_ov_6776 = &FreeMissileStream; }
-namespace D2Common::Units::MissileStream { constexpr auto d2lua_ov_6777 = &Return1; }
-namespace D2Common::Units::MissileStream { constexpr auto d2lua_ov_6778 = &ExecuteHit; }
-namespace D2Common::Units::MissileStream { constexpr auto d2lua_ov_6779 = &Update; }
+namespace D2Common::Units::MissileStream { constexpr auto d2lua_ov_6777 = &AllocMissileStream; }
+namespace D2Common::Units::MissileStream { constexpr auto d2lua_ov_6778 = &FreeMissileStream; }
+namespace D2Common::Units::MissileStream { constexpr auto d2lua_ov_6779 = &Return1; }
+namespace D2Common::Units::MissileStream { constexpr auto d2lua_ov_6780 = &ExecuteHit; }
+namespace D2Common::Units::MissileStream { constexpr auto d2lua_ov_6781 = &Update; }
 
-D2LUA_OV_CHECK("D2Common.Units.MissileStream.AllocMissileStream", ::D2Common::Units::MissileStream::d2lua_ov_6775, "vw");
-D2LUA_OV_CHECK("D2Common.Units.MissileStream.FreeMissileStream", ::D2Common::Units::MissileStream::d2lua_ov_6776, "vw");
-D2LUA_OV_CHECK("D2Common.Units.MissileStream.Return1", ::D2Common::Units::MissileStream::d2lua_ov_6777, "nww");
-D2LUA_OV_CHECK("D2Common.Units.MissileStream.ExecuteHit", ::D2Common::Units::MissileStream::d2lua_ov_6778, "vwnnp");
-D2LUA_OV_CHECK("D2Common.Units.MissileStream.Update", ::D2Common::Units::MissileStream::d2lua_ov_6779, "vwwnnpp");
+D2LUA_OV_CHECK("D2Common.Units.MissileStream.AllocMissileStream", ::D2Common::Units::MissileStream::d2lua_ov_6777, "vw");
+D2LUA_OV_CHECK("D2Common.Units.MissileStream.FreeMissileStream", ::D2Common::Units::MissileStream::d2lua_ov_6778, "vw");
+D2LUA_OV_CHECK("D2Common.Units.MissileStream.Return1", ::D2Common::Units::MissileStream::d2lua_ov_6779, "nww");
+D2LUA_OV_CHECK("D2Common.Units.MissileStream.ExecuteHit", ::D2Common::Units::MissileStream::d2lua_ov_6780, "vwnnp");
+D2LUA_OV_CHECK("D2Common.Units.MissileStream.Update", ::D2Common::Units::MissileStream::d2lua_ov_6781, "vwwnnpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6775, "D2Common.Units.MissileStream.AllocMissileStream", ::D2Common::Units::MissileStream::d2lua_ov_6775, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6776, "D2Common.Units.MissileStream.FreeMissileStream", ::D2Common::Units::MissileStream::d2lua_ov_6776, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6777, "D2Common.Units.MissileStream.Return1", ::D2Common::Units::MissileStream::d2lua_ov_6777, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6778, "D2Common.Units.MissileStream.ExecuteHit", ::D2Common::Units::MissileStream::d2lua_ov_6778, 6, "vwnnp", "D2UnitStrc|fpHit"),
-    D2LUA_OV(6779, "D2Common.Units.MissileStream.Update", ::D2Common::Units::MissileStream::d2lua_ov_6779, 6, "vwwnnpp", "D2UnitStrc|D2UnitStrc|fpCreate|fpUnknownMissileStream"),
+    D2LUA_OV(6777, "D2Common.Units.MissileStream.AllocMissileStream", ::D2Common::Units::MissileStream::d2lua_ov_6777, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6778, "D2Common.Units.MissileStream.FreeMissileStream", ::D2Common::Units::MissileStream::d2lua_ov_6778, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6779, "D2Common.Units.MissileStream.Return1", ::D2Common::Units::MissileStream::d2lua_ov_6779, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6780, "D2Common.Units.MissileStream.ExecuteHit", ::D2Common::Units::MissileStream::d2lua_ov_6780, 6, "vwnnp", "D2UnitStrc|fpHit"),
+    D2LUA_OV(6781, "D2Common.Units.MissileStream.Update", ::D2Common::Units::MissileStream::d2lua_ov_6781, 6, "vwwnnpp", "D2UnitStrc|D2UnitStrc|fpCreate|fpUnknownMissileStream"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Units_MisStream = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

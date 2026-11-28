@@ -4,11 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
+constexpr auto d2lua_ov_537 = static_cast<void (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)()>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Clear);
+constexpr auto d2lua_ov_538 = static_cast<::TCELENTRY * (TSList<TCELENTRY, TSGetLink<TCELENTRY>>::*)(::TCELENTRY *)>(&TSList<TCELENTRY, TSGetLink<TCELENTRY>>::DeleteNode);
 
+D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Clear", ::d2lua_ov_537, "vp");
+D2LUA_OV_CHECK("D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.DeleteNode", ::d2lua_ov_538, "ppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV_REFUSED(537, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Clear", nullptr, 6, "v", 5),
-    D2LUA_OV_REFUSED(538, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.DeleteNode", nullptr, 6, "pp", 5),
+    D2LUA_OV(537, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.Clear", ::d2lua_ov_537, 6, "vp", "TSList_TCELENTRY_TSGetLink_TCELENTRY"),
+    D2LUA_OV(538, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.DeleteNode", ::d2lua_ov_538, 6, "ppp", "TCELENTRY|TSList_TCELENTRY_TSGetLink_TCELENTRY|TCELENTRY"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_CelCmp_stpl_TCELENTRY = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

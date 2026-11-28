@@ -17,7 +17,7 @@
 
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { type FunctionHead, type Param, scan, type ScanResult } from "./cppscan.ts";
+import { blank, type FunctionHead, type Param, scan, type ScanResult, splitScope } from "./cppscan.ts";
 
 export class OverrideError extends Error {}
 
@@ -45,7 +45,7 @@ export const REFUSAL_TEXT: Record<number, string> = {
     2: "a parameter or its result is a record passed by value",
     3: "it is inlined (always_inline) at its call sites, so an override would miss them",
     4: "it is static in a header: every unit that includes it has its own copy",
-    5: "it is a member function",
+    5: "it is a member function the build has no plain address of (virtual)",
     7: "it has more parameters than an override frame holds",
 };
 const MAX_ARGS = 24;
@@ -123,7 +123,52 @@ export type Entry = {
     address: string;
     inHeader: string | undefined;  // the header defining it (inline functions)
     extraConditions?: string[];    // conditions its table entry adds (inheritedConditions)
+    member?: { cls: string; isConst: boolean };  // a non-static member function: self comes first
 };
+
+// The class bodies of the headers: for each class (template or not) the names of its static member
+// functions, and which names are classes at all.
+type ClassIndex = Map<string, Set<string>>;
+
+function readClasses(text: string, out: ClassIndex): void {
+    const t = blank(text);
+    const re = /\b(?:class|struct)\s+(\w+)\s*(?::[^{;]*)?\{/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(t))) {
+        let depth = 1;
+        let i = re.lastIndex;
+        const start = i;
+        while (i < t.length && depth > 0) {
+            if (t[i] === "{") depth++;
+            else if (t[i] === "}") depth--;
+            i++;
+        }
+        const body = t.slice(start, i - 1);
+        const statics = out.get(m[1]) ?? new Set<string>();
+        // member declarations at the class's own level only
+        let d = 0;
+        let stmt = "";
+        for (const ch of body) {
+            if (ch === "{") d++;
+            else if (ch === "}") { d--; stmt = ""; continue; }
+            if (d > 0) continue;
+            if (ch === ";") {
+                const sm = /\bstatic\b[^;]*?\b(\w+)\s*\(/.exec(stmt);
+                if (sm) statics.add(sm[1]);
+                stmt = "";
+            } else stmt += ch;
+        }
+        out.set(m[1], statics);
+    }
+}
+
+function classBase(cls: string): string {
+    return cls.replace(/<.*$/s, "").replace(/^::/, "").trim();
+}
+
+function normClass(cls: string): string {
+    return cls.replace(/\s+/g, "").replace(/(^|[<,(])::/g, "$1");
+}
 
 function walk(dir: string, root: string, out: string[]): void {
     for (const e of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
@@ -155,7 +200,8 @@ function sanitize(name: string): string {
     return name.replace(/<.*$/, (m) => "_" + m.replace(/[^A-Za-z0-9_]+/g, "_").replace(/^_+|_+$/g, "")).replace(/[^A-Za-z0-9_]/g, "_");
 }
 
-export type Registry = { entries: Entry[]; units: string[]; index: TypeIndex; unmatched: string[]; declared: Map<string, number> };
+export type Registry = { entries: Entry[]; units: string[]; index: TypeIndex; unmatched: string[]; declared: Map<string, number>;
+    sharedCopies: string[] };
 
 /** Read the tree under root (the repository): every function of every Windows-built unit. */
 export function readTree(root: string): Registry {
@@ -167,6 +213,8 @@ export function readTree(root: string): Registry {
     const index: TypeIndex = { typedefs: new Map(), enums: new Set(), records: new Set() };
     // Inline definitions in headers, by name.
     const headerDefs = new Map<string, { file: string; head: FunctionHead }[]>();
+    const classes: ClassIndex = new Map();
+    for (const h of headers) readClasses(fs.readFileSync(path.join(root, h), "utf8"), classes);
     for (const h of headers) {
         const s = readScan(path.join(root, h), cache);
         for (const [k, v] of s.typedefs) if (!index.typedefs.has(k)) index.typedefs.set(k, v);
@@ -200,6 +248,14 @@ export function readTree(root: string): Registry {
         for (const e of s.enums) index.enums.add(e);
         for (const r of s.records) index.records.add(r);
     }
+    // Per unit, what the second pass needs: definitions its map does not list, to place functions a
+    // unit's map lists but another unit defines (moved by a regen, the map not yet).
+    type UnitCtx = { unit: string; module: string; defs: Map<string, FunctionHead[]>; unitDefs: Map<string, FunctionHead[]>;
+        effective: Map<FunctionHead, string[]>; used: Set<FunctionHead> };
+    const contexts: UnitCtx[] = [];
+    const pending: { unit: string; mf: MapFunction }[] = [];
+    const sharedCopies: string[] = [];
+    const classOf = (h: FunctionHead) => normClass(splitScope(h.name).slice(0, -1).join("::"));
     for (const unit of units) {
         const module = unit.split("/")[1];
         const map = JSON.parse(fs.readFileSync(path.join(root, `${unit}.map`), "utf8")) as { functions: MapFunction[] };
@@ -207,7 +263,7 @@ export function readTree(root: string): Registry {
         const defs = new Map<string, FunctionHead[]>();
         for (const f of s.functions) {
             if (!f.definition) continue;
-            const key = f.qualified ? f.name.split("::").pop()! : f.name;
+            const key = f.qualified ? splitScope(f.name).pop()! : f.name;
             const a = defs.get(key) ?? [];
             a.push(f);
             defs.set(key, a);
@@ -216,15 +272,22 @@ export function readTree(root: string): Registry {
         const unitDefs = new Map<string, FunctionHead[]>();
         for (const f of s.functions) {
             if (!f.definition) continue;
-            const k = f.qualified ? f.name.split("::").pop()! : f.name;
+            const k = f.qualified ? splitScope(f.name).pop()! : f.name;
             const a = unitDefs.get(k) ?? [];
             a.push(f);
             unitDefs.set(k, a);
         }
         const effective = new Map<FunctionHead, string[]>();
         const used = new Set<FunctionHead>();
+        contexts.push({ unit, module, defs, unitDefs, effective, used });
         for (const mf of map.functions) {
             let candidates = (defs.get(mf.name) ?? []).filter((h) => !used.has(h));
+            // A member: the definitions of its own class (the map names the class as the namespace).
+            if (mf.namespace && candidates.some((h) => h.qualified)) {
+                const want = normClass(mf.namespace);
+                const own = candidates.filter((h) => h.qualified && normClass(splitScope(h.name).slice(0, -1).join("::")) === want);
+                candidates = own;
+            }
             let inHeader: string | undefined;
             if (!candidates.length) {
                 const hs = (headerDefs.get(mf.name) ?? []).filter((x) => !taken.has(`${x.file}:${x.head.line}`));
@@ -238,7 +301,7 @@ export function readTree(root: string): Registry {
                 }
             }
             if (!candidates.length) {
-                unmatched.push(`${unit}: ${mf.name}`);
+                pending.push({ unit, mf });
                 continue;
             }
             // Several definitions of one name: pick by the parameter names the map recorded.
@@ -250,10 +313,34 @@ export function readTree(root: string): Registry {
                 head = exact ?? sameCount ?? head;
             }
             used.add(head);
-            const entry = makeEntry(unit, module, head, mf, inHeader, index);
+            const entry = makeEntry(unit, module, head, mf, inHeader, index, classes);
             entry.extraConditions = inheritedConditions(head, inHeader !== undefined, unitDefs, effective);
             entries.push(entry);
         }
+    }
+    // A function its unit's map lists but another unit defines, outside that unit's map: placed there.
+    for (const { unit, mf } of pending) {
+        const found: { ctx: UnitCtx; head: FunctionHead }[] = [];
+        for (const ctx of contexts) {
+            for (const h of ctx.defs.get(mf.name) ?? []) {
+                if (ctx.used.has(h) || (h.qualified && mf.namespace && classOf(h) !== normClass(mf.namespace))) continue;
+                found.push({ ctx, head: h });
+            }
+        }
+        if (found.length !== 1) {
+            const name = `${unit}: ${mf.namespace ? `${mf.namespace}::` : ""}${mf.name}`;
+            // The binary's second copy of a function the tree defines once (a template member both
+            // the client and the game instantiated): the one definition's entry is its override.
+            const one = found.length === 0 && contexts.some((ctx) => (ctx.defs.get(mf.name) ?? []).some((h) => ctx.used.has(h)
+                && (!h.qualified || !mf.namespace || classOf(h) === normClass(mf.namespace))));
+            (one ? sharedCopies : unmatched).push(name);
+            continue;
+        }
+        const { ctx, head } = found[0];
+        ctx.used.add(head);
+        const entry = makeEntry(ctx.unit, ctx.module, head, mf, undefined, index, classes);
+        entry.extraConditions = inheritedConditions(head, false, ctx.unitDefs, ctx.effective);
+        entries.push(entry);
     }
     // Engine paths: a name that two functions share in one namespace (static helpers of two units,
     // overloads) gets its address appended.
@@ -270,7 +357,7 @@ export function readTree(root: string): Registry {
     // its name: lookup tries the function first.
     entries.sort((a, b) => (a.unit < b.unit ? -1 : a.unit > b.unit ? 1 : a.head.line - b.head.line));
     entries.forEach((e, i) => (e.id = i));
-    return { entries, units, index, unmatched, declared };
+    return { entries, units, index, unmatched, declared, sharedCopies };
 }
 
 // A function the compiler emits only because its table entry takes its address (static, or inline
@@ -305,19 +392,27 @@ function reach(head: FunctionHead, unitDefs: Map<string, FunctionHead[]>, effect
     return out;
 }
 
-function makeEntry(unit: string, module: string, head: FunctionHead, mf: MapFunction, inHeader: string | undefined, index: TypeIndex): Entry {
+function makeEntry(unit: string, module: string, head: FunctionHead, mf: MapFunction, inHeader: string | undefined, index: TypeIndex,
+                   classes?: ClassIndex): Entry {
     const ns = head.namespace;
-    const qualifiedParts = head.qualified ? head.name.split("::") : [head.name];
+    const qualifiedParts = head.qualified ? splitScope(head.name) : [head.name];
     const fname = qualifiedParts.pop()!;
     const nsParts = [...ns, ...qualifiedParts.map(sanitize)];
     const pathParts = nsParts[0] === module ? nsParts.slice(1) : nsParts;
-    const kinds = [kindOf(head.ret, index), ...head.params.map((p) => kindOf(p.type, index))].join("");
+    // A qualified head of a class's member (not a namespace's function): self comes first unless
+    // the class declares it static.
+    let member: Entry["member"];
+    if (head.qualified && qualifiedParts.length) {
+        const cls = qualifiedParts.join("::");
+        const statics = classes?.get(classBase(qualifiedParts[qualifiedParts.length - 1]));
+        if (statics && !statics.has(fname) && !head.isStatic) member = { cls, isConst: head.constQualified === true };
+    }
+    const kinds = [kindOf(head.ret, index), ...(member ? ["p"] : []), ...head.params.map((p) => kindOf(p.type, index))].join("");
     let refused: number = REFUSAL.OK;
-    if (head.qualified) refused = REFUSAL.MEMBER;
-    else if (head.variadic) refused = REFUSAL.VARIADIC;
+    if (head.variadic) refused = REFUSAL.VARIADIC;
     else if (head.forceInline) refused = REFUSAL.INLINED;
     else if (inHeader && head.isStatic) refused = REFUSAL.HEADER_STATIC;
-    else if (head.params.length > MAX_ARGS) refused = REFUSAL.TOO_MANY;
+    else if (head.params.length + (member ? 1 : 0) > MAX_ARGS) refused = REFUSAL.TOO_MANY;
     else if (kinds.slice(1).includes("v") || kinds.includes("x")) refused = REFUSAL.BY_VALUE;
     return {
         id: -1,
@@ -329,11 +424,17 @@ function makeEntry(unit: string, module: string, head: FunctionHead, mf: MapFunc
         cppNamespace: ns,
         kinds,
         refused,
-        paramNames: head.params.map((p, i) => tsName(p.name, i)),
+        paramNames: [...(member ? ["self"] : []), ...head.params.map((p, i) => tsName(p.name, i))],
         paramTypes: head.params.map((p) => p.type),
         address: mf.address,
         inHeader,
+        member,
     };
+}
+
+// The C types of the result and every parameter, in kinds order (self first for a member).
+function kindTypes(e: Entry): string[] {
+    return [e.head.ret, ...(e.member ? [`${e.member.isConst ? "const " : ""}${e.member.cls} *`] : []), ...e.paramTypes];
 }
 
 const TS_RESERVED = new Set(("break case catch class const continue debugger default delete do else enum export extends false finally for "
@@ -359,9 +460,14 @@ function symbolOf(unit: string): string {
 
 // The function as an expression in its own namespace: &Name, or a cast that picks the overload.
 function addressExpr(e: Entry, overloaded: boolean): string {
-    if (!overloaded) return `&${e.head.name}`;
+    // a member always names its overload: the class may declare several of the name
+    if (!overloaded && !e.member) return `&${e.head.name}`;
     const conv = e.head.conv ? `${e.head.conv} ` : "";
-    return `static_cast<${e.head.ret} (${conv}*)(${e.paramTypes.join(", ")})>(&${e.head.name})`;
+    if (e.member) {
+        return `static_cast<${e.head.ret} (${conv}${e.member.cls}::*)(${e.paramTypes.join(", ")})${e.member.isConst ? " const" : ""}>(&${e.head.name})`;
+    }
+    const scope = e.head.qualified ? `${splitScope(e.head.name).slice(0, -1).join("::")}::` : "";
+    return `static_cast<${e.head.ret} (${conv}*)(${e.paramTypes.join(", ")})>(&${scope}${splitScope(e.head.name).pop()})`;
 }
 
 function wrapConds(conds: string[], body: string[]): string[] {
@@ -383,7 +489,7 @@ export function unitCpp(unit: string, entries: Entry[], declared: Map<string, nu
     // resolve as they do in the unit.
     const ref = (e: Entry) => `${e.cppNamespace.length ? `::${e.cppNamespace.join("::")}::` : "::"}d2lua_ov_${e.id}`;
     for (const e of entries) {
-        if (e.refused === REFUSAL.MEMBER || e.refused === REFUSAL.VARIADIC || e.refused === REFUSAL.HEADER_STATIC) continue;
+        if (e.refused === REFUSAL.VARIADIC || e.refused === REFUSAL.HEADER_STATIC) continue;
         const conds = entryConditions(e);
         const k = `${e.cppNamespace.join("::")}::${e.head.name}|${conds.join("&")}`;
         const decl = `constexpr auto d2lua_ov_${e.id} = ${addressExpr(e, (count.get(k) ?? 0) > 1 || (declared.get(e.head.name) ?? 0) > 1)};`;
@@ -408,8 +514,8 @@ export function unitCpp(unit: string, entries: Entry[], declared: Map<string, nu
         if (e.refused === REFUSAL.OK) {
             line = `    D2LUA_OV(${e.id}, ${cString(e.path)}, ${ref(e)}, ${side}, ${cString(e.kinds)}, ${cString(pointees(e))}),`;
         } else {
-            const addr = e.refused === REFUSAL.MEMBER || e.refused === REFUSAL.VARIADIC || e.refused === REFUSAL.HEADER_STATIC
-                ? "nullptr" : `D2LuaOv::Address(${ref(e)})`;
+            const addr = e.refused === REFUSAL.VARIADIC || e.refused === REFUSAL.HEADER_STATIC
+                ? "nullptr" : `D2LuaOv::EntryOfBytes(&${ref(e)}, sizeof(${ref(e)}), std::is_member_function_pointer<decltype(${ref(e)})>::value)`;
             line = `    D2LUA_OV_REFUSED(${e.id}, ${cString(e.path)}, ${addr}, ${side}, ${cString(e.kinds)}, ${e.refused}),`;
         }
         out.push(...wrapConds(conds, [line]));
@@ -425,7 +531,7 @@ export function unitCpp(unit: string, entries: Entry[], declared: Map<string, nu
 // The types the pointers of the result and the parameters point to, in kinds order (the raw tier
 // makes its cdata types from them).
 function pointees(e: Entry): string {
-    const types = [e.head.ret, ...e.paramTypes];
+    const types = kindTypes(e);
     const out: string[] = [];
     for (let i = 0; i < e.kinds.length; i++) if ("wpr".includes(e.kinds[i])) out.push(pointee(types[i]));
     return out.join("|");
@@ -436,7 +542,7 @@ function pointees(e: Entry): string {
 function pointee(type: string): string {
     if (/\(/.test(type)) return "void";  // a function pointer
     const t = norm(type).replace(/[*&]+$/, "");
-    const n = lastName(t).replace(/[^A-Za-z0-9_]/g, "_");
+    const n = sanitize(splitScope(t).pop() ?? "");
     return n || "void";
 }
 
@@ -547,7 +653,8 @@ export function engineTs(entries: Entry[]): string {
                 continue;
             }
             const shared = (e.side & SIDE_SERVER) !== 0 && (e.side & SIDE_CLIENT) !== 0;
-            const params = ["this: void", ...e.paramNames.map((n, i) => `${n}: ${tsType(e.kinds[i + 1], e.paramTypes[i], shared)}`)].join(", ");
+            const types = kindTypes(e);
+            const params = ["this: void", ...e.paramNames.map((n, i) => `${n}: ${tsType(e.kinds[i + 1], types[i + 1], shared)}`)].join(", ");
             const ret = tsType(e.kinds[0], e.head.ret, shared);
             out.push(`    readonly ${JSON.stringify(fname)}: EngineFunction<(${params}) => ${ret}>;`);
         }
@@ -601,9 +708,11 @@ export function fixtureOutputs(root: string, lua: string): Map<string, string> {
     const index: TypeIndex = { typedefs: new Map([...sh.typedefs, ...sc.typedefs]), enums: new Set([...sh.enums, ...sc.enums]),
         records: new Set([...sh.records, ...sc.records]) };
     const heads = [...sc.functions.filter((f) => f.definition), ...sh.functions.filter((f) => f.definition)];
+    const classes: ClassIndex = new Map();
+    readClasses(fs.readFileSync(path.join(root, header), "utf8"), classes);
     const entries: Entry[] = heads.map((h) => {
         const module = h.namespace[0];
-        const e = makeEntry(unit, module, h, { name: h.name, address: "0" }, undefined, index);
+        const e = makeEntry(unit, module, h, { name: h.name, address: "0" }, undefined, index, classes);
         e.side = FIXTURE_SIDES[module] ?? (SIDE_SERVER | SIDE_CLIENT);
         return e;
     });
@@ -617,7 +726,8 @@ export function summary(r: Registry): string {
     const by = new Map<number, number>();
     for (const e of r.entries) by.set(e.refused, (by.get(e.refused) ?? 0) + 1);
     const parts = [...by].sort((a, b) => a[0] - b[0]).map(([k, v]) => `${k === 0 ? "overridable" : REFUSAL_TEXT[k] ? Object.keys(REFUSAL).find((n) => (REFUSAL as any)[n] === k)!.toLowerCase() : k} ${v}`);
-    return `overrides: ${r.entries.length} functions in ${r.units.length} units (${parts.join(", ")}); ${r.unmatched.length} listed functions not found`;
+    return `overrides: ${r.entries.length} functions in ${r.units.length} units (${parts.join(", ")}); ${r.sharedCopies.length} listed copies `
+        + `share another unit's one definition; ${r.unmatched.length} listed functions not found`;
 }
 
 // node src/overrides.ts [--list-unmatched]: the registry's numbers, nothing written.
@@ -625,6 +735,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
     const ROOT = path.resolve(import.meta.dirname, "../../../..");
     const r = readTree(ROOT);
     console.log(summary(r));
-    if (process.argv.includes("--list-unmatched")) for (const u of r.unmatched) console.log(`  ${u}`);
+    if (process.argv.includes("--list-unmatched")) {
+        for (const u of r.unmatched) console.log(`  ${u}`);
+        for (const u of r.sharedCopies) console.log(`  (one definition) ${u}`);
+    }
     if (process.argv.includes("--list-refused")) for (const e of r.entries) if (e.refused) console.log(`  ${e.refused} ${e.path} ${e.kinds} (${e.paramTypes.join(", ")}) -> ${e.head.ret}`);
 }

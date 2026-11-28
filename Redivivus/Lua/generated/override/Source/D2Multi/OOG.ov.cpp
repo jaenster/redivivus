@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Multi::OOG { constexpr auto d2lua_ov_12094 = &OOGUTIL_PrintCallback_SetFlag; }
-namespace D2Multi::OOG { constexpr auto d2lua_ov_12095 = &OOGUTIL_DrawCallback_SetModeAndClearMsgLoop; }
+namespace D2Multi::OOG { constexpr auto d2lua_ov_12097 = &OOGUTIL_PrintCallback_SetFlag; }
+namespace D2Multi::OOG { constexpr auto d2lua_ov_12098 = &OOGUTIL_DrawCallback_SetModeAndClearMsgLoop; }
 
-D2LUA_OV_CHECK("D2Multi.OOG.OOGUTIL_PrintCallback_SetFlag", ::D2Multi::OOG::d2lua_ov_12094, "np");
-D2LUA_OV_CHECK("D2Multi.OOG.OOGUTIL_DrawCallback_SetModeAndClearMsgLoop", ::D2Multi::OOG::d2lua_ov_12095, "np");
+D2LUA_OV_CHECK("D2Multi.OOG.OOGUTIL_PrintCallback_SetFlag", ::D2Multi::OOG::d2lua_ov_12097, "np");
+D2LUA_OV_CHECK("D2Multi.OOG.OOGUTIL_DrawCallback_SetModeAndClearMsgLoop", ::D2Multi::OOG::d2lua_ov_12098, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12094, "D2Multi.OOG.OOGUTIL_PrintCallback_SetFlag", ::D2Multi::OOG::d2lua_ov_12094, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12095, "D2Multi.OOG.OOGUTIL_DrawCallback_SetModeAndClearMsgLoop", ::D2Multi::OOG::d2lua_ov_12095, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12097, "D2Multi.OOG.OOGUTIL_PrintCallback_SetFlag", ::D2Multi::OOG::d2lua_ov_12097, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12098, "D2Multi.OOG.OOGUTIL_DrawCallback_SetModeAndClearMsgLoop", ::D2Multi::OOG::d2lua_ov_12098, 4, "np", "D2ControlMsg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Multi_OOG = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,91 +4,91 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Archive { constexpr auto d2lua_ov_908 = &ARCHIVE_ClearList; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_910 = &ARCHIVE_ComputeAddress; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_911 = &Unreferenced_0045b9d0; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_912 = &Unreferenced_0045b9e0; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_913 = &Unreferenced_0045ba80; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_914 = &Unreferenced_0045baa0; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_915 = &Unreferenced_0045bab0; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_916 = &Unreferenced_0045bac0; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_917 = &LINKEDLIST_UnlinkSelf_Unref_0045bad0; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_918 = &ARCHIVE_GetNodeOrDefault; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_919 = &ARCHIVE_GetNodeValue; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_920 = &ARCHIVE_UnlinkNode; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_921 = &ARCHIVE_LinkNode; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_922 = &ARCHIVE_GetNodeSize; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_923 = &Unreferenced_0045bcb0; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_924 = &LINKEDLIST_UnlinkSelf_Unref_0045bcc0; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_925 = &ARCHIVE_ClearAndFreeHead; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_926 = &Unreferenced_0045bd80; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_927 = &LINKEDLIST_UnlinkSelf_Unref_0045bd90; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_928 = &ARCHIVE_AllocNode; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_929 = &ARCHIVE_FreeNode; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_930 = &ARCHIVE_RemoveNode; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_909 = &ARCHIVE_ClearList; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_911 = &ARCHIVE_ComputeAddress; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_912 = &Unreferenced_0045b9d0; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_913 = &Unreferenced_0045b9e0; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_914 = &Unreferenced_0045ba80; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_915 = &Unreferenced_0045baa0; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_916 = &Unreferenced_0045bab0; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_917 = &Unreferenced_0045bac0; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_918 = &LINKEDLIST_UnlinkSelf_Unref_0045bad0; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_919 = &ARCHIVE_GetNodeOrDefault; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_920 = &ARCHIVE_GetNodeValue; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_921 = &ARCHIVE_UnlinkNode; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_922 = &ARCHIVE_LinkNode; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_923 = &ARCHIVE_GetNodeSize; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_924 = &Unreferenced_0045bcb0; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_925 = &LINKEDLIST_UnlinkSelf_Unref_0045bcc0; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_926 = &ARCHIVE_ClearAndFreeHead; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_927 = &Unreferenced_0045bd80; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_928 = &LINKEDLIST_UnlinkSelf_Unref_0045bd90; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_929 = &ARCHIVE_AllocNode; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_930 = &ARCHIVE_FreeNode; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_931 = &ARCHIVE_RemoveNode; }
 #if !D2_MAC_CARBON
-namespace D2Client::Archive { constexpr auto d2lua_ov_931 = &ARCHIVE_WriteMemoryCheckReport; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_932 = &ARCHIVE_WriteMemoryCheckReport; }
 #endif
-namespace D2Client::Archive { constexpr auto d2lua_ov_932 = &ReadByteShortOrDword; }
-namespace D2Client::Archive { constexpr auto d2lua_ov_933 = &ReadByteOrShort; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_933 = &ReadByteShortOrDword; }
+namespace D2Client::Archive { constexpr auto d2lua_ov_934 = &ReadByteOrShort; }
 
-D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_ClearList", ::D2Client::Archive::d2lua_ov_908, "vp");
-D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_ComputeAddress", ::D2Client::Archive::d2lua_ov_910, "ppn");
-D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045b9d0", ::D2Client::Archive::d2lua_ov_911, "np");
-D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045b9e0", ::D2Client::Archive::d2lua_ov_912, "np");
-D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045ba80", ::D2Client::Archive::d2lua_ov_913, "np");
-D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045baa0", ::D2Client::Archive::d2lua_ov_914, "np");
-D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045bab0", ::D2Client::Archive::d2lua_ov_915, "np");
-D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045bac0", ::D2Client::Archive::d2lua_ov_916, "pp");
-D2LUA_OV_CHECK("D2Client.Archive.LINKEDLIST_UnlinkSelf_Unref_0045bad0", ::D2Client::Archive::d2lua_ov_917, "vp");
-D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_GetNodeOrDefault", ::D2Client::Archive::d2lua_ov_918, "nnn");
-D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_GetNodeValue", ::D2Client::Archive::d2lua_ov_919, "npp");
-D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_UnlinkNode", ::D2Client::Archive::d2lua_ov_920, "vpp");
-D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_LinkNode", ::D2Client::Archive::d2lua_ov_921, "vppnp");
-D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_GetNodeSize", ::D2Client::Archive::d2lua_ov_922, "npp");
-D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045bcb0", ::D2Client::Archive::d2lua_ov_923, "pp");
-D2LUA_OV_CHECK("D2Client.Archive.LINKEDLIST_UnlinkSelf_Unref_0045bcc0", ::D2Client::Archive::d2lua_ov_924, "vp");
-D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_ClearAndFreeHead", ::D2Client::Archive::d2lua_ov_925, "vp");
-D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045bd80", ::D2Client::Archive::d2lua_ov_926, "pp");
-D2LUA_OV_CHECK("D2Client.Archive.LINKEDLIST_UnlinkSelf_Unref_0045bd90", ::D2Client::Archive::d2lua_ov_927, "vp");
-D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_AllocNode", ::D2Client::Archive::d2lua_ov_928, "ppnnn");
-D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_FreeNode", ::D2Client::Archive::d2lua_ov_929, "ppn");
-D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_RemoveNode", ::D2Client::Archive::d2lua_ov_930, "npp");
+D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_ClearList", ::D2Client::Archive::d2lua_ov_909, "vp");
+D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_ComputeAddress", ::D2Client::Archive::d2lua_ov_911, "ppn");
+D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045b9d0", ::D2Client::Archive::d2lua_ov_912, "np");
+D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045b9e0", ::D2Client::Archive::d2lua_ov_913, "np");
+D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045ba80", ::D2Client::Archive::d2lua_ov_914, "np");
+D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045baa0", ::D2Client::Archive::d2lua_ov_915, "np");
+D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045bab0", ::D2Client::Archive::d2lua_ov_916, "np");
+D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045bac0", ::D2Client::Archive::d2lua_ov_917, "pp");
+D2LUA_OV_CHECK("D2Client.Archive.LINKEDLIST_UnlinkSelf_Unref_0045bad0", ::D2Client::Archive::d2lua_ov_918, "vp");
+D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_GetNodeOrDefault", ::D2Client::Archive::d2lua_ov_919, "nnn");
+D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_GetNodeValue", ::D2Client::Archive::d2lua_ov_920, "npp");
+D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_UnlinkNode", ::D2Client::Archive::d2lua_ov_921, "vpp");
+D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_LinkNode", ::D2Client::Archive::d2lua_ov_922, "vppnp");
+D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_GetNodeSize", ::D2Client::Archive::d2lua_ov_923, "npp");
+D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045bcb0", ::D2Client::Archive::d2lua_ov_924, "pp");
+D2LUA_OV_CHECK("D2Client.Archive.LINKEDLIST_UnlinkSelf_Unref_0045bcc0", ::D2Client::Archive::d2lua_ov_925, "vp");
+D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_ClearAndFreeHead", ::D2Client::Archive::d2lua_ov_926, "vp");
+D2LUA_OV_CHECK("D2Client.Archive.Unreferenced_0045bd80", ::D2Client::Archive::d2lua_ov_927, "pp");
+D2LUA_OV_CHECK("D2Client.Archive.LINKEDLIST_UnlinkSelf_Unref_0045bd90", ::D2Client::Archive::d2lua_ov_928, "vp");
+D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_AllocNode", ::D2Client::Archive::d2lua_ov_929, "ppnnn");
+D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_FreeNode", ::D2Client::Archive::d2lua_ov_930, "ppn");
+D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_RemoveNode", ::D2Client::Archive::d2lua_ov_931, "npp");
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_WriteMemoryCheckReport", ::D2Client::Archive::d2lua_ov_931, "v");
+D2LUA_OV_CHECK("D2Client.Archive.ARCHIVE_WriteMemoryCheckReport", ::D2Client::Archive::d2lua_ov_932, "v");
 #endif
-D2LUA_OV_CHECK("D2Client.Archive.ReadByteShortOrDword", ::D2Client::Archive::d2lua_ov_932, "vp");
-D2LUA_OV_CHECK("D2Client.Archive.ReadByteOrShort", ::D2Client::Archive::d2lua_ov_933, "vp");
+D2LUA_OV_CHECK("D2Client.Archive.ReadByteShortOrDword", ::D2Client::Archive::d2lua_ov_933, "vp");
+D2LUA_OV_CHECK("D2Client.Archive.ReadByteOrShort", ::D2Client::Archive::d2lua_ov_934, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(908, "D2Client.Archive.ARCHIVE_ClearList", ::D2Client::Archive::d2lua_ov_908, 4, "vp", "StormLinkedListStrc"),
-    D2LUA_OV_REFUSED(909, "D2Client.Archive.ARCHIVE_WriteFormattedText", nullptr, 4, "npp", 1),
-    D2LUA_OV(910, "D2Client.Archive.ARCHIVE_ComputeAddress", ::D2Client::Archive::d2lua_ov_910, 4, "ppn", "StormLinkStrc|StormLinkStrc"),
-    D2LUA_OV(911, "D2Client.Archive.Unreferenced_0045b9d0", ::D2Client::Archive::d2lua_ov_911, 4, "np", "StormLinkStrc"),
-    D2LUA_OV(912, "D2Client.Archive.Unreferenced_0045b9e0", ::D2Client::Archive::d2lua_ov_912, 4, "np", "StormLinkStrc"),
-    D2LUA_OV(913, "D2Client.Archive.Unreferenced_0045ba80", ::D2Client::Archive::d2lua_ov_913, 4, "np", "StormLinkedListStrc"),
-    D2LUA_OV(914, "D2Client.Archive.Unreferenced_0045baa0", ::D2Client::Archive::d2lua_ov_914, 4, "np", "StormLinkStrc"),
-    D2LUA_OV(915, "D2Client.Archive.Unreferenced_0045bab0", ::D2Client::Archive::d2lua_ov_915, 4, "np", "int"),
-    D2LUA_OV(916, "D2Client.Archive.Unreferenced_0045bac0", ::D2Client::Archive::d2lua_ov_916, 4, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(917, "D2Client.Archive.LINKEDLIST_UnlinkSelf_Unref_0045bad0", ::D2Client::Archive::d2lua_ov_917, 4, "vp", "StormLinkStrc"),
-    D2LUA_OV(918, "D2Client.Archive.ARCHIVE_GetNodeOrDefault", ::D2Client::Archive::d2lua_ov_918, 4, "nnn", ""),
-    D2LUA_OV(919, "D2Client.Archive.ARCHIVE_GetNodeValue", ::D2Client::Archive::d2lua_ov_919, 4, "npp", "StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(920, "D2Client.Archive.ARCHIVE_UnlinkNode", ::D2Client::Archive::d2lua_ov_920, 4, "vpp", "StormLinkedListStrc|int"),
-    D2LUA_OV(921, "D2Client.Archive.ARCHIVE_LinkNode", ::D2Client::Archive::d2lua_ov_921, 4, "vppnp", "StormLinkedListStrc|StormLinkStrc|StormLinkStrc"),
-    D2LUA_OV(922, "D2Client.Archive.ARCHIVE_GetNodeSize", ::D2Client::Archive::d2lua_ov_922, 4, "npp", "StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(923, "D2Client.Archive.Unreferenced_0045bcb0", ::D2Client::Archive::d2lua_ov_923, 4, "pp", "StormLinkStrc|StormLinkStrc"),
-    D2LUA_OV(924, "D2Client.Archive.LINKEDLIST_UnlinkSelf_Unref_0045bcc0", ::D2Client::Archive::d2lua_ov_924, 4, "vp", "StormLinkStrc"),
-    D2LUA_OV(925, "D2Client.Archive.ARCHIVE_ClearAndFreeHead", ::D2Client::Archive::d2lua_ov_925, 4, "vp", "StormLinkedListStrc"),
-    D2LUA_OV(926, "D2Client.Archive.Unreferenced_0045bd80", ::D2Client::Archive::d2lua_ov_926, 4, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(927, "D2Client.Archive.LINKEDLIST_UnlinkSelf_Unref_0045bd90", ::D2Client::Archive::d2lua_ov_927, 4, "vp", "StormLinkStrc"),
-    D2LUA_OV(928, "D2Client.Archive.ARCHIVE_AllocNode", ::D2Client::Archive::d2lua_ov_928, 4, "ppnnn", "StormLinkStrc|StormLinkedListStrc"),
-    D2LUA_OV(929, "D2Client.Archive.ARCHIVE_FreeNode", ::D2Client::Archive::d2lua_ov_929, 4, "ppn", "int|StormLinkStrc"),
-    D2LUA_OV(930, "D2Client.Archive.ARCHIVE_RemoveNode", ::D2Client::Archive::d2lua_ov_930, 4, "npp", "StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(909, "D2Client.Archive.ARCHIVE_ClearList", ::D2Client::Archive::d2lua_ov_909, 4, "vp", "StormLinkedListStrc"),
+    D2LUA_OV_REFUSED(910, "D2Client.Archive.ARCHIVE_WriteFormattedText", nullptr, 4, "npp", 1),
+    D2LUA_OV(911, "D2Client.Archive.ARCHIVE_ComputeAddress", ::D2Client::Archive::d2lua_ov_911, 4, "ppn", "StormLinkStrc|StormLinkStrc"),
+    D2LUA_OV(912, "D2Client.Archive.Unreferenced_0045b9d0", ::D2Client::Archive::d2lua_ov_912, 4, "np", "StormLinkStrc"),
+    D2LUA_OV(913, "D2Client.Archive.Unreferenced_0045b9e0", ::D2Client::Archive::d2lua_ov_913, 4, "np", "StormLinkStrc"),
+    D2LUA_OV(914, "D2Client.Archive.Unreferenced_0045ba80", ::D2Client::Archive::d2lua_ov_914, 4, "np", "StormLinkedListStrc"),
+    D2LUA_OV(915, "D2Client.Archive.Unreferenced_0045baa0", ::D2Client::Archive::d2lua_ov_915, 4, "np", "StormLinkStrc"),
+    D2LUA_OV(916, "D2Client.Archive.Unreferenced_0045bab0", ::D2Client::Archive::d2lua_ov_916, 4, "np", "int"),
+    D2LUA_OV(917, "D2Client.Archive.Unreferenced_0045bac0", ::D2Client::Archive::d2lua_ov_917, 4, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(918, "D2Client.Archive.LINKEDLIST_UnlinkSelf_Unref_0045bad0", ::D2Client::Archive::d2lua_ov_918, 4, "vp", "StormLinkStrc"),
+    D2LUA_OV(919, "D2Client.Archive.ARCHIVE_GetNodeOrDefault", ::D2Client::Archive::d2lua_ov_919, 4, "nnn", ""),
+    D2LUA_OV(920, "D2Client.Archive.ARCHIVE_GetNodeValue", ::D2Client::Archive::d2lua_ov_920, 4, "npp", "StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(921, "D2Client.Archive.ARCHIVE_UnlinkNode", ::D2Client::Archive::d2lua_ov_921, 4, "vpp", "StormLinkedListStrc|int"),
+    D2LUA_OV(922, "D2Client.Archive.ARCHIVE_LinkNode", ::D2Client::Archive::d2lua_ov_922, 4, "vppnp", "StormLinkedListStrc|StormLinkStrc|StormLinkStrc"),
+    D2LUA_OV(923, "D2Client.Archive.ARCHIVE_GetNodeSize", ::D2Client::Archive::d2lua_ov_923, 4, "npp", "StormLinkedListStrc|StormLinkStrc"),
+    D2LUA_OV(924, "D2Client.Archive.Unreferenced_0045bcb0", ::D2Client::Archive::d2lua_ov_924, 4, "pp", "StormLinkStrc|StormLinkStrc"),
+    D2LUA_OV(925, "D2Client.Archive.LINKEDLIST_UnlinkSelf_Unref_0045bcc0", ::D2Client::Archive::d2lua_ov_925, 4, "vp", "StormLinkStrc"),
+    D2LUA_OV(926, "D2Client.Archive.ARCHIVE_ClearAndFreeHead", ::D2Client::Archive::d2lua_ov_926, 4, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(927, "D2Client.Archive.Unreferenced_0045bd80", ::D2Client::Archive::d2lua_ov_927, 4, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(928, "D2Client.Archive.LINKEDLIST_UnlinkSelf_Unref_0045bd90", ::D2Client::Archive::d2lua_ov_928, 4, "vp", "StormLinkStrc"),
+    D2LUA_OV(929, "D2Client.Archive.ARCHIVE_AllocNode", ::D2Client::Archive::d2lua_ov_929, 4, "ppnnn", "StormLinkStrc|StormLinkedListStrc"),
+    D2LUA_OV(930, "D2Client.Archive.ARCHIVE_FreeNode", ::D2Client::Archive::d2lua_ov_930, 4, "ppn", "int|StormLinkStrc"),
+    D2LUA_OV(931, "D2Client.Archive.ARCHIVE_RemoveNode", ::D2Client::Archive::d2lua_ov_931, 4, "npp", "StormLinkedListStrc|StormLinkStrc"),
 #if !D2_MAC_CARBON
-    D2LUA_OV(931, "D2Client.Archive.ARCHIVE_WriteMemoryCheckReport", ::D2Client::Archive::d2lua_ov_931, 4, "v", ""),
+    D2LUA_OV(932, "D2Client.Archive.ARCHIVE_WriteMemoryCheckReport", ::D2Client::Archive::d2lua_ov_932, 4, "v", ""),
 #endif
-    D2LUA_OV(932, "D2Client.Archive.ReadByteShortOrDword", ::D2Client::Archive::d2lua_ov_932, 4, "vp", "D2BitBufferStrc"),
-    D2LUA_OV(933, "D2Client.Archive.ReadByteOrShort", ::D2Client::Archive::d2lua_ov_933, 4, "vp", "D2BitBufferStrc"),
+    D2LUA_OV(933, "D2Client.Archive.ReadByteShortOrDword", ::D2Client::Archive::d2lua_ov_933, 4, "vp", "D2BitBufferStrc"),
+    D2LUA_OV(934, "D2Client.Archive.ReadByteOrShort", ::D2Client::Archive::d2lua_ov_934, 4, "vp", "D2BitBufferStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_D2Hell_Src_Archive = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

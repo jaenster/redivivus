@@ -4,10 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
+constexpr auto d2lua_ov_4665 = static_cast<void (HASHKEY_STRI::*)()>(&HASHKEY_STRI::Destructor);
 
+D2LUA_OV_CHECK("D2Common.HASHKEY_STRI.Destructor", ::d2lua_ov_4665, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV_REFUSED(4664, "D2Common.HASHKEY_STRI.Destructor", nullptr, 6, "v", 5),
+    D2LUA_OV(4665, "D2Common.HASHKEY_STRI.Destructor", ::d2lua_ov_4665, 6, "vp", "HASHKEY_STRI"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Chat_Ignorelist_stpl_HASHKEY_STRI = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

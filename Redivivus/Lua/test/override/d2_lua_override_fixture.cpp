@@ -92,6 +92,29 @@ int __fastcall Chained(int a) {
     return a;
 }
 
+int Counter::Bump(int n) {
+    nTotal += n;
+    return nTotal;
+}
+
+int __fastcall Counter::BumpFast(int n) {
+    nTotal += n;
+    return nTotal;
+}
+
+int __stdcall Counter::BumpStd(int a, int b) {
+    nTotal += a * b;
+    return nTotal;
+}
+
+int Counter::Peek(int k) const {
+    return nTotal + k;
+}
+
+int __stdcall Counter::Twice(int a) {
+    return a * 2;
+}
+
 }  // namespace TestShared
 
 namespace TestServer {

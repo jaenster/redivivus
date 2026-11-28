@@ -19,6 +19,7 @@ export type FunctionHead = {
     forceInline: boolean;    // always_inline: every call is inlined, even at -O0
     isTemplate: boolean;
     qualified: boolean;      // the name carries a scope (a member defined out of its class)
+    constQualified?: boolean;  // "const" after the parameter list (a const member function)
     definition: boolean;     // a body follows (else a declaration)
     conditions: string[];    // the #if lines it sits under, outermost first
     line: number;
@@ -114,6 +115,28 @@ function splitTopLevel(text: string, sep: string): string[] {
 
 // "struct D2UnitStrc * pUnit" -> type "struct D2UnitStrc *", name "pUnit"; "int a[4]" -> "int *";
 // "void (*pfn)(int)" -> "void (*)(int)". An unnamed parameter keeps its whole text as the type.
+// "A<B::C, D>::E::f" -> ["A<B::C, D>", "E", "f"]: the scopes of a qualified name, split on the
+// "::" outside template arguments.
+export function splitScope(name: string): string[] {
+    const out: string[] = [];
+    let depth = 0;
+    let cur = "";
+    for (let i = 0; i < name.length; i++) {
+        const ch = name[i];
+        if (ch === "<") depth++;
+        else if (ch === ">") depth--;
+        if (depth === 0 && ch === ":" && name[i + 1] === ":") {
+            if (cur.length) out.push(cur);
+            cur = "";
+            i++;
+            continue;
+        }
+        cur += ch;
+    }
+    out.push(cur);
+    return out;
+}
+
 export function splitParam(text: string): Param {
     let t = text.replace(/\s+/g, " ").trim();
     const def = splitTopLevel(t, "=");
@@ -135,6 +158,7 @@ export function splitParam(text: string): Param {
 // not a function head.
 export function parseHead(head: string): Omit<FunctionHead, "namespace" | "conditions" | "line" | "definition"> | null {
     let h = head.replace(/\s+/g, " ").trim();
+    const constQualified = /\)\s*const\b[^)]*$/.test(h);
     if (!h.endsWith(")")) {
         // trailing qualifiers after the parameter list
         h = h.replace(/\)\s*(const|noexcept|throw\s*\(\s*\)|override|final|__attribute__\s*\(\(.*?\)\))*\s*$/, ")");
@@ -156,6 +180,9 @@ export function parseHead(head: string): Omit<FunctionHead, "namespace" | "condi
     if (open < 0) return null;
     const paramText = h.slice(open + 1, -1).trim();
     let before = h.slice(0, open).trimEnd();
+    // "R * (__fastcall Name)(params)": the name in parentheses with its convention
+    const paren = /^(.*?)\(\s*((?:__\w+\s+)?)([\w:~]+)\s*\)$/.exec(before);
+    if (paren && paren[1].trim().length) before = `${paren[1].trim()} ${paren[2]}${paren[3]}`;
     // the name, possibly qualified with template arguments: walk back over identifier chars, ::, <...>
     let j = before.length;
     let angle = 0;
@@ -220,7 +247,7 @@ export function parseHead(head: string): Omit<FunctionHead, "namespace" | "condi
             params.push(splitParam(t));
         }
     }
-    return { name, ret: specs, conv, params, variadic, isStatic, isInline, forceInline, isTemplate, qualified: name.includes("::") };
+    return { name, ret: specs, conv, params, variadic, isStatic, isInline, forceInline, isTemplate, qualified: name.includes("::"), constQualified };
 }
 
 export function scan(src: string): ScanResult {
@@ -337,7 +364,8 @@ export function scan(src: string): ScanResult {
             } else if (/^extern\s*"\s*C\s*"\s*$/.test(head)) {
                 scopes.push({ kind: "linkage" });
             } else {
-                const parsed = /\)\s*(const|noexcept|override|final|throw\s*\(\s*\))*\s*$/.test(head) && !/^(struct|class|union|enum)\b/.test(head)
+                // "struct X *f()" is a function returning a record pointer; "struct X : Y" a record
+                const parsed = /\)\s*(const|noexcept|override|final|throw\s*\(\s*\))*\s*$/.test(head) && !/^(struct|class|union|enum)\s+\w+\s*(:[^()]*)?$/.test(head)
                     ? parseHead(head) : null;
                 let fn: FunctionHead | undefined;
                 if (parsed) {

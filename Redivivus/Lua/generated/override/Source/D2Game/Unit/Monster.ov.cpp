@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::UNIT::Monster { constexpr auto d2lua_ov_11009 = &SetComponent; }
-namespace D2Game::UNIT::Monster { constexpr auto d2lua_ov_11010 = &GetAiGeneral; }
+namespace D2Game::UNIT::Monster { constexpr auto d2lua_ov_11011 = &SetComponent; }
+namespace D2Game::UNIT::Monster { constexpr auto d2lua_ov_11012 = &GetAiGeneral; }
 
-D2LUA_OV_CHECK("D2Game.UNIT.Monster.SetComponent", ::D2Game::UNIT::Monster::d2lua_ov_11009, "vwnn");
-D2LUA_OV_CHECK("D2Game.UNIT.Monster.GetAiGeneral", ::D2Game::UNIT::Monster::d2lua_ov_11010, "pw");
+D2LUA_OV_CHECK("D2Game.UNIT.Monster.SetComponent", ::D2Game::UNIT::Monster::d2lua_ov_11011, "vwnn");
+D2LUA_OV_CHECK("D2Game.UNIT.Monster.GetAiGeneral", ::D2Game::UNIT::Monster::d2lua_ov_11012, "pw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11009, "D2Game.UNIT.Monster.SetComponent", ::D2Game::UNIT::Monster::d2lua_ov_11009, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(11010, "D2Game.UNIT.Monster.GetAiGeneral", ::D2Game::UNIT::Monster::d2lua_ov_11010, 2, "pw", "D2AiGeneralStrc|D2UnitStrc"),
+    D2LUA_OV(11011, "D2Game.UNIT.Monster.SetComponent", ::D2Game::UNIT::Monster::d2lua_ov_11011, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(11012, "D2Game.UNIT.Monster.GetAiGeneral", ::D2Game::UNIT::Monster::d2lua_ov_11012, 2, "pw", "D2AiGeneralStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Unit_Monster = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

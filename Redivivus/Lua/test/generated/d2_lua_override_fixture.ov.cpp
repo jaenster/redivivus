@@ -59,16 +59,31 @@ namespace TestShared { constexpr auto d2lua_ov_17 = &Yields; }
 namespace TestShared { constexpr auto d2lua_ov_18 = &Chained; }
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
-namespace TestServer { constexpr auto d2lua_ov_19 = &ServerOnly; }
+namespace TestShared { constexpr auto d2lua_ov_19 = static_cast<int (Counter::*)(int)>(&Counter::Bump); }
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
-namespace TestServer { constexpr auto d2lua_ov_20 = &Pick; }
+namespace TestShared { constexpr auto d2lua_ov_20 = static_cast<int (__fastcall Counter::*)(int)>(&Counter::BumpFast); }
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
-namespace TestClient { constexpr auto d2lua_ov_21 = &ClientOnly; }
+namespace TestShared { constexpr auto d2lua_ov_21 = static_cast<int (__stdcall Counter::*)(int, int)>(&Counter::BumpStd); }
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
-namespace TestShared { constexpr auto d2lua_ov_22 = &Inlined; }
+namespace TestShared { constexpr auto d2lua_ov_22 = static_cast<int (Counter::*)(int) const>(&Counter::Peek); }
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+namespace TestShared { constexpr auto d2lua_ov_23 = &Counter::Twice; }
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+namespace TestServer { constexpr auto d2lua_ov_24 = &ServerOnly; }
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+namespace TestServer { constexpr auto d2lua_ov_25 = &Pick; }
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+namespace TestClient { constexpr auto d2lua_ov_26 = &ClientOnly; }
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+namespace TestShared { constexpr auto d2lua_ov_27 = &Inlined; }
 #endif
 
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
@@ -126,13 +141,28 @@ D2LUA_OV_CHECK("TestShared.Yields", ::TestShared::d2lua_ov_17, "nn");
 D2LUA_OV_CHECK("TestShared.Chained", ::TestShared::d2lua_ov_18, "nn");
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
-D2LUA_OV_CHECK("TestServer.ServerOnly", ::TestServer::d2lua_ov_19, "nn");
+D2LUA_OV_CHECK("TestShared.Counter.Bump", ::TestShared::d2lua_ov_19, "npn");
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
-D2LUA_OV_CHECK("TestServer.Pick", ::TestServer::d2lua_ov_20, "wwwn");
+D2LUA_OV_CHECK("TestShared.Counter.BumpFast", ::TestShared::d2lua_ov_20, "npn");
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
-D2LUA_OV_CHECK("TestClient.ClientOnly", ::TestClient::d2lua_ov_21, "nn");
+D2LUA_OV_CHECK("TestShared.Counter.BumpStd", ::TestShared::d2lua_ov_21, "npnn");
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+D2LUA_OV_CHECK("TestShared.Counter.Peek", ::TestShared::d2lua_ov_22, "npn");
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+D2LUA_OV_CHECK("TestShared.Counter.Twice", ::TestShared::d2lua_ov_23, "nn");
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+D2LUA_OV_CHECK("TestServer.ServerOnly", ::TestServer::d2lua_ov_24, "nn");
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+D2LUA_OV_CHECK("TestServer.Pick", ::TestServer::d2lua_ov_25, "wwwn");
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+D2LUA_OV_CHECK("TestClient.ClientOnly", ::TestClient::d2lua_ov_26, "nn");
 #endif
 
 static const D2LuaOvEntry s_aEntries[] = {
@@ -179,7 +209,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13, "TestShared.CallsInlined", ::TestShared::d2lua_ov_13, 6, "nn", ""),
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
-    D2LUA_OV_REFUSED(14, "TestShared.Area", D2LuaOv::Address(::TestShared::d2lua_ov_14), 6, "nx", 2),
+    D2LUA_OV_REFUSED(14, "TestShared.Area", D2LuaOv::EntryOfBytes(&::TestShared::d2lua_ov_14, sizeof(::TestShared::d2lua_ov_14), std::is_member_function_pointer<decltype(::TestShared::d2lua_ov_14)>::value), 6, "nx", 2),
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
     D2LUA_OV(15, "TestShared.Fail", ::TestShared::d2lua_ov_15, 6, "nn", ""),
@@ -194,16 +224,31 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(18, "TestShared.Chained", ::TestShared::d2lua_ov_18, 6, "nn", ""),
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
-    D2LUA_OV(19, "TestServer.ServerOnly", ::TestServer::d2lua_ov_19, 2, "nn", ""),
+    D2LUA_OV(19, "TestShared.Counter.Bump", ::TestShared::d2lua_ov_19, 6, "npn", "Counter"),
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
-    D2LUA_OV(20, "TestServer.Pick", ::TestServer::d2lua_ov_20, 2, "wwwn", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(20, "TestShared.Counter.BumpFast", ::TestShared::d2lua_ov_20, 6, "npn", "Counter"),
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
-    D2LUA_OV(21, "TestClient.ClientOnly", ::TestClient::d2lua_ov_21, 4, "nn", ""),
+    D2LUA_OV(21, "TestShared.Counter.BumpStd", ::TestShared::d2lua_ov_21, 6, "npnn", "Counter"),
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
-    D2LUA_OV_REFUSED(22, "TestShared.Inlined", D2LuaOv::Address(::TestShared::d2lua_ov_22), 6, "nn", 3),
+    D2LUA_OV(22, "TestShared.Counter.Peek", ::TestShared::d2lua_ov_22, 6, "npn", "Counter"),
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+    D2LUA_OV(23, "TestShared.Counter.Twice", ::TestShared::d2lua_ov_23, 6, "nn", ""),
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+    D2LUA_OV(24, "TestServer.ServerOnly", ::TestServer::d2lua_ov_24, 2, "nn", ""),
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+    D2LUA_OV(25, "TestServer.Pick", ::TestServer::d2lua_ov_25, 2, "wwwn", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+    D2LUA_OV(26, "TestClient.ClientOnly", ::TestClient::d2lua_ov_26, 4, "nn", ""),
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+    D2LUA_OV_REFUSED(27, "TestShared.Inlined", D2LuaOv::EntryOfBytes(&::TestShared::d2lua_ov_27, sizeof(::TestShared::d2lua_ov_27), std::is_member_function_pointer<decltype(::TestShared::d2lua_ov_27)>::value), 6, "nn", 3),
 #endif
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

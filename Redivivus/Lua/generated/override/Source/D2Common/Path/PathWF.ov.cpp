@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6407 = &DRLGPATH_TryStepWithFallbackDirections; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6408 = &DRLGPATH_InsertWaypointsIntoBuffer; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6409 = &DRLGPATH_FindPathDualScan; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6410 = &DRLGPATH_SimplifyCollinearWaypoints; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6411 = &PATH_FindPathTowardFallback; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6409 = &DRLGPATH_TryStepWithFallbackDirections; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6410 = &DRLGPATH_InsertWaypointsIntoBuffer; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6411 = &DRLGPATH_FindPathDualScan; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6412 = &DRLGPATH_SimplifyCollinearWaypoints; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_6413 = &PATH_FindPathTowardFallback; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_TryStepWithFallbackDirections", ::D2Common::Drlg::Path::d2lua_ov_6407, "npp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_InsertWaypointsIntoBuffer", ::D2Common::Drlg::Path::d2lua_ov_6408, "vnpppp");
-static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2Common::Drlg::Path::d2lua_ov_6409)::Kinds()), "D2Common.Drlg.Path.DRLGPATH_FindPathDualScan takes or returns a record by value");
-static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2Common::Drlg::Path::d2lua_ov_6410)::Kinds()), "D2Common.Drlg.Path.DRLGPATH_SimplifyCollinearWaypoints takes or returns a record by value");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathTowardFallback", ::D2Common::Drlg::Path::d2lua_ov_6411, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_TryStepWithFallbackDirections", ::D2Common::Drlg::Path::d2lua_ov_6409, "npp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_InsertWaypointsIntoBuffer", ::D2Common::Drlg::Path::d2lua_ov_6410, "vnpppp");
+static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2Common::Drlg::Path::d2lua_ov_6411)::Kinds()), "D2Common.Drlg.Path.DRLGPATH_FindPathDualScan takes or returns a record by value");
+static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2Common::Drlg::Path::d2lua_ov_6412)::Kinds()), "D2Common.Drlg.Path.DRLGPATH_SimplifyCollinearWaypoints takes or returns a record by value");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathTowardFallback", ::D2Common::Drlg::Path::d2lua_ov_6413, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6407, "D2Common.Drlg.Path.DRLGPATH_TryStepWithFallbackDirections", ::D2Common::Drlg::Path::d2lua_ov_6407, 6, "npp", "D2PathTypeArg|D2DrlgPathScannerStrc"),
-    D2LUA_OV(6408, "D2Common.Drlg.Path.DRLGPATH_InsertWaypointsIntoBuffer", ::D2Common::Drlg::Path::d2lua_ov_6408, 6, "vnpppp", "D2PathPointStrc|int|int|D2DrlgPathScannerStrc"),
-    D2LUA_OV_REFUSED(6409, "D2Common.Drlg.Path.DRLGPATH_FindPathDualScan", D2LuaOv::Address(::D2Common::Drlg::Path::d2lua_ov_6409), 6, "nppxppnn", 2),
-    D2LUA_OV_REFUSED(6410, "D2Common.Drlg.Path.DRLGPATH_SimplifyCollinearWaypoints", D2LuaOv::Address(::D2Common::Drlg::Path::d2lua_ov_6410), 6, "nppxn", 2),
-    D2LUA_OV(6411, "D2Common.Drlg.Path.PATH_FindPathTowardFallback", ::D2Common::Drlg::Path::d2lua_ov_6411, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(6409, "D2Common.Drlg.Path.DRLGPATH_TryStepWithFallbackDirections", ::D2Common::Drlg::Path::d2lua_ov_6409, 6, "npp", "D2PathTypeArg|D2DrlgPathScannerStrc"),
+    D2LUA_OV(6410, "D2Common.Drlg.Path.DRLGPATH_InsertWaypointsIntoBuffer", ::D2Common::Drlg::Path::d2lua_ov_6410, 6, "vnpppp", "D2PathPointStrc|int|int|D2DrlgPathScannerStrc"),
+    D2LUA_OV_REFUSED(6411, "D2Common.Drlg.Path.DRLGPATH_FindPathDualScan", D2LuaOv::EntryOfBytes(&::D2Common::Drlg::Path::d2lua_ov_6411, sizeof(::D2Common::Drlg::Path::d2lua_ov_6411), std::is_member_function_pointer<decltype(::D2Common::Drlg::Path::d2lua_ov_6411)>::value), 6, "nppxppnn", 2),
+    D2LUA_OV_REFUSED(6412, "D2Common.Drlg.Path.DRLGPATH_SimplifyCollinearWaypoints", D2LuaOv::EntryOfBytes(&::D2Common::Drlg::Path::d2lua_ov_6412, sizeof(::D2Common::Drlg::Path::d2lua_ov_6412), std::is_member_function_pointer<decltype(::D2Common::Drlg::Path::d2lua_ov_6412)>::value), 6, "nppxn", 2),
+    D2LUA_OV(6413, "D2Common.Drlg.Path.PATH_FindPathTowardFallback", ::D2Common::Drlg::Path::d2lua_ov_6413, 6, "np", "D2PathTypeArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Path_PathWF = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

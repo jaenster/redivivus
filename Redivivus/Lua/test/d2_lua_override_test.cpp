@@ -357,6 +357,57 @@ void RawTests() {
     D2LuaRt_Destroy(pRt);
 }
 
+// Member functions: self first, in both tiers; a static member has none.
+void MemberTests() {
+    printf("--- overrides: member functions\n");
+    const D2LuaOvEntry* e = D2LuaOv_Find("TestShared.Counter.Bump");
+    Check(e && strcmp(e->pszKinds, "npn") == 0 && e->pEntry == [] {
+              auto pmf = &TestShared::Counter::Bump;
+              return D2LuaOv::EntryOfBytes(&pmf, sizeof(pmf), true);
+          }(),
+          "a member is listed with self as its first parameter (kinds npn), at its own entry");
+    e = D2LuaOv_Find("TestShared.Counter.Twice");
+    Check(e && strcmp(e->pszKinds, "nn") == 0, "a static member has no self");
+    Check(D2LuaOv_CanPatch(), "  (the member checks run through patched entries)");
+    if (!D2LuaOv_CanPatch()) {
+        return;
+    }
+    ClearLog();
+    D2LuaRuntime* pRt = Make(D2LUA_SIDE_SERVER, { "ovmember" });
+    {
+        Bound b(pRt, nullptr);
+        TestShared::Counter c = { 1 };
+        ClearLog();
+        int n = c.Bump(5);
+        CheckLogged("[ovmember] bump userdata 5", "  the object arrives as an opaque value (typed tier)");
+        Check(n == 1011 && c.nTotal == 11, "  next(self, ...) runs the member on that object");
+        Check(c.BumpFast(2) == 14 && c.nTotal == 14, "a __fastcall member: next with self and changed arguments");
+        Check(c.BumpStd(2, 3) == 200 && c.nTotal == 20, "a __stdcall member: arguments reordered, the result changed");
+        const TestShared::Counter& cc = c;
+        Check(cc.Peek(1) == 28, "a const member");
+        Check(TestShared::Counter::Twice(4) == 10, "a static member: no self");
+        TestShared::Counter d = { 50 };
+        ClearLog();
+        d.BumpFast(99);
+        Check(d.nTotal == 149 && c.nTotal == 20, "  next() given an object the call was not given: refused, the original runs on the call's own");
+        CheckLogged("argument 1 of TestShared.Counter.BumpFast is a pointer this call was not given", "  logged as the override's fault");
+        Check(d.BumpFast(1) == 150 && c.Bump(1) == 21, "  the faulted mod's overrides are gone: the originals");
+    }
+    D2LuaRt_Destroy(pRt);
+    Check(D2LuaOv_PatchedCount() == 0, "the state destroyed: the members' entries are restored");
+    ClearLog();
+    pRt = Make(D2LUA_SIDE_SERVER, { "ovmemraw" }, { "ovmemraw" });
+    {
+        Bound b(pRt, nullptr);
+        TestShared::Counter c = { 3 };
+        ClearLog();
+        int n = c.Bump(1);
+        CheckLogged("[ovmemraw] raw self cdata 3", "the raw tier: self as a typed cdata pointer, fields read");
+        Check(n == 104 && c.nTotal == 104, "  and written through it");
+    }
+    D2LuaRt_Destroy(pRt);
+}
+
 // A hot override, through its patched entry, against the same body not overridden.
 void HotTests(bool bBench) {
     printf("--- overrides: a hot override runs compiled\n");
@@ -512,6 +563,7 @@ void RunOverrideTests(const char* pszRoot, bool bBench) {
     SideTests();
     ConcurrentTests();
     RawTests();
+    MemberTests();
     HotTests(bBench);
     if (D2LuaOv_CanPatch()) {
         Check(D2LuaOv_PatchedCount() == 0, "overrides: every state gone, no entry is patched");

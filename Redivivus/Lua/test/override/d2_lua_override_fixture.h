@@ -58,6 +58,18 @@ int __fastcall Fail(int a);
 int __fastcall Slow(int a);
 int __fastcall Yields(int a);
 int __fastcall Chained(int a);
+
+// Member functions: a default (thiscall on i686) one, others with their own convention, a const
+// one, and a static one (no self).
+class Counter {
+public:
+    int nTotal;
+    int Bump(int n);
+    int __fastcall BumpFast(int n);
+    int __stdcall BumpStd(int a, int b);
+    int Peek(int k) const;
+    static int __stdcall Twice(int a);
+};
 }  // namespace TestShared
 
 namespace TestServer {

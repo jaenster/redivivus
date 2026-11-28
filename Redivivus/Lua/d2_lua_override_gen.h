@@ -14,6 +14,7 @@
 #if D2_FEATURE_MODS
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 
 #include <tuple>
 #include <type_traits>
@@ -347,7 +348,79 @@ D2LUA_OV_SIG(, D2LUA_OV_CDECL)
 #endif
 #undef D2LUA_OV_SIG
 
-// A function's entry, of any type.
+// A non-static member function: its thunk is a free function of the same convention with self
+// first (thiscall's self in ecx, as a member's; every other convention passes this as a first
+// argument), and the original is called the same way at its entry's address.
+// The entry of a function from the bytes of its pointer: a plain function pointer, or a member
+// function pointer of the Itanium C++ ABI (the function's address and the this adjustment; a
+// virtual function has a vtable offset there instead, flagged in the address's low bit on x86 or
+// the adjustment's on arm64, and no one entry to patch: null). Not a template on the pointer's
+// type: GCC gives member pointer types that differ only in their calling convention one mangled
+// name, so a template instantiated for both would be defined twice.
+inline void* EntryOfBytes(const void* p, size_t n, bool bMember) {
+    struct Rep {
+        uintptr_t nPtr;
+        intptr_t nAdj;
+    } r = { 0, 0 };
+    memcpy(&r, p, n < sizeof(r) ? n : sizeof(r));
+    if (!bMember) {
+        return reinterpret_cast<void*>(r.nPtr);
+    }
+#if defined(__aarch64__) || defined(__arm__)
+    bool bVirtual = (r.nAdj & 1) != 0;
+#else
+    bool bVirtual = (r.nPtr & 1) != 0;
+#endif
+    return bVirtual ? nullptr : reinterpret_cast<void*>(r.nPtr);
+}
+
+#define D2LUA_OV_MSIG(PCC, CC, CONV, CONST)                                                                    \
+    template <class C, class R, class... A>                                                                    \
+    struct Sig<R (PCC C::*)(A...) CONST> {                                                                     \
+        typedef R(CC* Fn)(CONST C*, A...);                                                                     \
+        typedef R (PCC C::*Pmf)(A...) CONST;                                                                   \
+        static constexpr int kConv = CONV;                                                                     \
+        static constexpr const char* Kinds() { return D2LuaOv::Kinds<R, CONST C*, A...>::s; }                 \
+        template <Pmf F, int ID>                                                                               \
+        static R CC Thunk(CONST C* self, A... a) {                                                             \
+            D2LuaOvFrame f;                                                                                    \
+            if (D2LuaOv_Begin(&f, ID)) {                                                                       \
+                if constexpr (std::is_void<R>::value) {                                                        \
+                    if (Run<R, CONST C*, A...>(&f, (R*)nullptr, self, a...)) {                                 \
+                        return;                                                                                \
+                    }                                                                                          \
+                } else {                                                                                       \
+                    typename std::remove_cv<R>::type r{};                                                      \
+                    if (Run<typename std::remove_cv<R>::type, CONST C*, A...>(&f, &r, self, a...)) {           \
+                        return r;                                                                              \
+                    }                                                                                          \
+                }                                                                                              \
+            }                                                                                                  \
+            Pmf pmf = F;                                                                                       \
+            return reinterpret_cast<Fn>(Skip(EntryOfBytes(&pmf, sizeof(pmf), true)))(self, a...);              \
+        }                                                                                                      \
+        template <Pmf F, int ID>                                                                               \
+        static int Call(lua_State* L) {                                                                        \
+            Pmf pmf = F;                                                                                       \
+            return CallOriginal<Fn, R, CONST C*, A...>(L, ID, reinterpret_cast<Fn>(Skip(EntryOfBytes(&pmf, sizeof(pmf), true))), \
+                                                       std::index_sequence_for<CONST C*, A...>{});             \
+        }                                                                                                      \
+    };
+
+#if defined(__i386__)
+D2LUA_OV_MSIG(, __attribute__((thiscall)), D2LUA_OV_THISCALL, )
+D2LUA_OV_MSIG(, __attribute__((thiscall)), D2LUA_OV_THISCALL, const)
+D2LUA_OV_MSIG(__attribute__((fastcall)), __attribute__((fastcall)), D2LUA_OV_FASTCALL, )
+D2LUA_OV_MSIG(__attribute__((fastcall)), __attribute__((fastcall)), D2LUA_OV_FASTCALL, const)
+D2LUA_OV_MSIG(__attribute__((stdcall)), __attribute__((stdcall)), D2LUA_OV_STDCALL, )
+D2LUA_OV_MSIG(__attribute__((stdcall)), __attribute__((stdcall)), D2LUA_OV_STDCALL, const)
+#else
+D2LUA_OV_MSIG(, , D2LUA_OV_CDECL, )
+D2LUA_OV_MSIG(, , D2LUA_OV_CDECL, const)
+#endif
+#undef D2LUA_OV_MSIG
+
+// A function's entry, of any type but a member's (EntryOfBytes).
 template <class F>
 inline void* Address(F f) {
     return reinterpret_cast<void*>(f);
@@ -359,7 +432,7 @@ inline void* Address(F f) {
 // kinds the generator read from the declaration: the build fails when the compiler sees others.
 #define D2LUA_OV_SIGOF(FN) D2LuaOv::Sig<typename std::remove_const<decltype(FN)>::type>
 #define D2LUA_OV(ID, PATH, FN, SIDE, KINDS, POINTEES)                                                                  \
-    { PATH, D2LuaOv::Address(FN),                                                                                    \
+    { PATH, D2LuaOv::EntryOfBytes(&FN, sizeof(FN), std::is_member_function_pointer<decltype(FN)>::value),             \
       D2LuaOv::Address(static_cast<typename D2LUA_OV_SIGOF(FN)::Fn>(&D2LUA_OV_SIGOF(FN)::template Thunk<FN, ID>)),   \
       &D2LUA_OV_SIGOF(FN)::template Call<FN, ID>, KINDS, POINTEES, (uint8_t)D2LUA_OV_SIGOF(FN)::kConv, (uint8_t)(SIDE), 0, \
       ID }

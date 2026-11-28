@@ -481,24 +481,24 @@ export interface NS_D2CMP<T extends Tier> {
     readonly "CELCMP_AllocateCelListKey": EngineFunction<(this: void, nFormat: number, dwNumDirections: number, ppRawData: P<T, "void"> | undefined, bRawData: number) => number>;
     readonly "D2CMP_MaxDouble": EngineFunction<(this: void, fParam1: number, fParam2: number) => number>;
     readonly "D2CMP_MinDouble": EngineFunction<(this: void, fParam1: number, fParam2: number) => number>;
-    readonly "Destructor_Unreferenced2": EngineFunction<(this: void, pThis: P<T, "CELLIST___572662307_"> | undefined) => void>;
-    readonly "Destructor_Unreferenced_00602890": EngineFunction<(this: void, pThis: P<T, "CELLIST___572662307_"> | undefined) => void>;
-    readonly "Destructor_Unreferenced_00602ae0": EngineFunction<(this: void, pThis: P<T, "CELLIST__HASHKEY_NONE___16_"> | undefined) => void>;
+    readonly "Destructor_Unreferenced2": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "Destructor_Unreferenced_00602890": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "Destructor_Unreferenced_00602ae0": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => void>;
     readonly "Destructor_Unreferenced_00602ec0": EngineFunction<(this: void, pThis: P<T, "CELLIST"> | undefined) => void>;
-    readonly "Destructor_UnwindThunk": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_CELLIST___572662307__"> | undefined) => void>;
-    readonly "Link_Unreferenced": EngineFunction<(this: void, pThis: P<T, "CELLIST___572662307_"> | undefined, ptr: P<T, "CELLIST"> | undefined) => P<T, "CELLIST_"> | undefined>;
-    readonly "NextLink_Unreferenced": EngineFunction<(this: void, pThis: P<T, "CELLIST_"> | undefined, nLinkOffset: number) => P<T, "CELLIST_"> | undefined>;
-    readonly "NextLink_Unreferenced2": EngineFunction<(this: void, pThis: P<T, "CELLIST_"> | undefined, nLinkOffset: number) => P<T, "CELLIST_"> | undefined>;
+    readonly "Destructor_UnwindThunk": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "Link_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, ptr: P<T, "CELLIST"> | undefined) => P<T, "TSLink_CELLIST"> | undefined>;
+    readonly "NextLink_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSLink_CELLIST"> | undefined, nLinkOffset: number) => P<T, "TSLink_CELLIST"> | undefined>;
+    readonly "NextLink_Unreferenced2": EngineFunction<(this: void, pThis: P<T, "TSLink_CELLIST"> | undefined, nLinkOffset: number) => P<T, "TSLink_CELLIST"> | undefined>;
     readonly "SPRITECACHE_LRU_FreeEntryCallback": EngineFunction<(this: void, pEntry: P<T, "D2LRUCacheNodeStrc"> | undefined) => void>;
     readonly "SPRITECACHE_LRU_RemoveCacheEntryCallback": EngineFunction<(this: void, pEntry: P<T, "D2LRUCacheNodeStrc"> | undefined) => void>;
     readonly "SUBTILE_CountRunLength": EngineFunction<(this: void, pDataStart: P<T, "char"> | undefined, pDataEnd: P<T, "char"> | undefined, nMaxRunLength: number, pIsAtEndFlag: P<T, "BOOL"> | undefined, pIsExactMatchFlag: P<T, "uint32_t"> | undefined) => number>;
     readonly "SUBTILE_CountRunLengthForByte": EngineFunction<(this: void, pCur: P<T, "char"> | undefined, pEnd: P<T, "char"> | undefined, cSkipByte: number, nMaxRunLen: number, pbAtEnd: P<T, "BOOL"> | undefined, pbExactMatch: P<T, "uint32_t"> | undefined) => number>;
-    readonly "SetCount_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_CELLIST___572662307__"> | undefined, nCount: number) => void>;
-    readonly "SetLinkOffset_Unreferenced": EngineFunction<(this: void, pThis: P<T, "CELLIST___572662307_"> | undefined, nLinkOffset: number) => void>;
+    readonly "SetCount_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined, nCount: number) => void>;
+    readonly "SetLinkOffset_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, nLinkOffset: number) => void>;
     readonly "TILEPROJECT_GetAnimatedSubstDataPtr": EngineFunction<(this: void, pComp24: P<T, "D2TileLibraryEntryStrc"> | undefined) => P<T, "char"> | undefined>;
     readonly "TILEPROJECT_GetMainIndex": EngineFunction<(this: void, pComp24: P<T, "D2TileLibraryEntryStrc"> | undefined) => number>;
     readonly "TILEPROJECT_GetSoundIndexIndex": EngineFunction<(this: void, pComp8: P<T, "D2TileLibraryEntryStrc"> | undefined) => number>;
-    readonly "UnlinkNode_Unreferenced": EngineFunction<(this: void, pThis: P<T, "CELLIST___572662307_"> | undefined, ptr: P<T, "CELLIST"> | undefined) => void>;
+    readonly "UnlinkNode_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, ptr: P<T, "CELLIST"> | undefined) => void>;
 }
 export interface NS_D2CMP_DUNGEON<T extends Tier> {
     readonly "Dungeon": NS_D2CMP_DUNGEON_Dungeon<T>;
@@ -819,232 +819,131 @@ export interface NS_D2CMP_SRC_Tilecmp<T extends Tier> {
     readonly "TILECMP_ValidateTilePixels": EngineFunction<(this: void, pTilePixels: P<T, "uint8_t"> | undefined, nPitch: number, pTile: P<T, "D2TileCmpTileSetStrc"> | undefined) => number>;
 }
 export interface NS_D2CMP_TSExplicitList_CELLIST_572662307<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Assign": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ChangeLinkOffset": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Clear": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "CopyConstructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "DeleteNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "LINKEDLIST_UnlinkSelf_Unref_00602140": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "LINKEDLIST_UnlinkSelf_Unref_00602760": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Link": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "LinkNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "NewNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Next": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "RawNext": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "SetLinkOffset": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkAll": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_00602730": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_00602750": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_00602950": RefusedFunction;
+    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pSource: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "ChangeLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, nLinkOffset: number) => void>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pSource: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => P<T, "TSExplicitList_CELLIST_572662307"> | undefined>;
+    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pNode: P<T, "CELLIST"> | undefined) => P<T, "CELLIST"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "LINKEDLIST_UnlinkSelf_Unref_00602140": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
+    readonly "LINKEDLIST_UnlinkSelf_Unref_00602760": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
+    readonly "Link": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pNode: P<T, "CELLIST"> | undefined) => P<T, "TSLink_CELLIST"> | undefined>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pNode: P<T, "CELLIST"> | undefined, nLinkType: number, pExisting: P<T, "CELLIST"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "CELLIST"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pNode: P<T, "CELLIST"> | undefined) => P<T, "CELLIST"> | undefined>;
+    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pNode: P<T, "CELLIST"> | undefined) => P<T, "CELLIST"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, dwFlags: number) => P<T, "TSExplicitList_CELLIST_572662307"> | undefined>;
+    readonly "SetLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, nLinkOffset: number) => void>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pNode: P<T, "CELLIST"> | undefined) => void>;
+    readonly "Unreferenced_00602730": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => P<T, "StormLinkedListStrc"> | undefined>;
+    readonly "Unreferenced_00602750": EngineFunction<(this: void, pData: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
+    readonly "Unreferenced_00602950": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => void>;
 }
 export interface NS_D2CMP_TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Assign": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Clear": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Constructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "CopyConstructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "LinkNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "NewNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkAll": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_00603f70": RefusedFunction;
+    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined, pSource: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => void>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => void>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined>;
+    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined, pSource: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => void>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined, pNode: P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE"> | undefined, nLinkType: number, pExisting: P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE"> | undefined>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => void>;
+    readonly "Unreferenced_00603f70": EngineFunction<(this: void, param_1: P<T, "void"> | undefined, param_2: number, param_3: number) => P<T, "void"> | undefined>;
 }
 export interface NS_D2CMP_TSExportTableSimple_CELLIST_HCELLIST___0<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Constructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Delete": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "GenerateUniqueHandle": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "New": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Ptr": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined) => P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined>;
+    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined, pNode: P<T, "CELLIST"> | undefined) => void>;
+    readonly "GenerateUniqueHandle": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined) => number>;
+    readonly "New": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined, pHandle: P<T, "uint32_t"> | undefined) => P<T, "CELLIST"> | undefined>;
+    readonly "Ptr": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined, nHandle: number) => P<T, "CELLIST"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined, dwFlags: number) => P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined>;
 }
 export interface NS_D2CMP_TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Constructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "DeleteUnlock": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "IsForWriting": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Lock": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "NewLock": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "SyncEnterLock": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "SyncLeaveLock": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unlock": RefusedFunction;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined) => P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined>;
+    readonly "DeleteUnlock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, pNode: P<T, "CELLIST"> | undefined, nLockedHandle: number) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined) => void>;
+    readonly "IsForWriting": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, nLockedHandle: number) => number>;
+    readonly "Lock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, nHandle: number, pLockedHandle: P<T, "int32_t"> | undefined, bForWriting: number) => P<T, "CELLIST"> | undefined>;
+    readonly "NewLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, pHandle: P<T, "uint32_t"> | undefined, pLockedHandle: P<T, "int32_t"> | undefined) => P<T, "CELLIST"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, dwFlags: number) => P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined>;
+    readonly "SyncEnterLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, pLockedHandle: P<T, "int32_t"> | undefined, bForWriting: number) => void>;
+    readonly "SyncLeaveLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, nLockedHandle: number) => void>;
+    readonly "Unlock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, nLockedHandle: number) => void>;
 }
 export interface NS_D2CMP_TSGrowableArray_CELLIST<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "CalcChunkSize": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "New": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ReallocData": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Reserve": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ReserveNoRound": RefusedFunction;
+    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST"> | undefined, nCount: number) => number>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST"> | undefined) => void>;
+    readonly "New": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST"> | undefined) => P<T, "CELLIST"> | undefined>;
+    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST"> | undefined, nAlloc: number) => void>;
+    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST"> | undefined, nCount: number, bRound: number) => void>;
+    readonly "ReserveNoRound": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST"> | undefined, nCount: number) => void>;
 }
 export interface NS_D2CMP_TSGrowableArray_TSExplicitList_CELLIST_572662307<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "CalcChunkSize": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Clear": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor_UnwindThunk_Unref_00603270": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor_UnwindThunk_Unref_00604460": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor_UnwindThunk_Unref_00604800": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "OperatorIndex": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ReallocData": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Reserve": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "SetCount": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_00601cf0": RefusedFunction;
+    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined, nCount: number) => number>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "Destructor_UnwindThunk_Unref_00603270": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "Destructor_UnwindThunk_Unref_00604460": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "Destructor_UnwindThunk_Unref_00604800": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined, nIndex: number) => P<T, "TSExplicitList_CELLIST_572662307"> | undefined>;
+    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined, nAlloc: number) => void>;
+    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined, nCount: number, bRound: number) => void>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined, dwFlags: number) => P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined>;
+    readonly "SetCount": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined, nCount: number) => void>;
+    readonly "Unreferenced_00601cf0": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined) => P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined>;
 }
 export interface NS_D2CMP_TSHashObjectChunk_CELLIST_HASHKEY_NONE<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE"> | undefined, dwFlags: number) => P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE"> | undefined>;
 }
 export interface NS_D2CMP_TSHashObject_CELLIST_HASHKEY_NONE<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashObject_CELLIST_HASHKEY_NONE"> | undefined) => void>;
 }
 export interface NS_D2CMP_TSHashTableReuse_CELLIST_HASHKEY_NONE_0<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Constructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destroy": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "InternalDelete": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "InternalDestroy": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "InternalNew": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_00603ed0": RefusedFunction;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined) => P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined>;
+    readonly "Destroy": EngineFunction<(this: void, pThis: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined) => void>;
+    readonly "InternalDelete": EngineFunction<(this: void, pThis: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined, pNode: P<T, "CELLIST"> | undefined) => void>;
+    readonly "InternalDestroy": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined) => void>;
+    readonly "InternalNew": EngineFunction<(this: void, pThis: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined, pList: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "CELLIST"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined, dwFlags: number) => P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined>;
+    readonly "Unreferenced_00603ed0": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined) => number>;
 }
 export interface NS_D2CMP_TSHashTable_CELLIST_HASHKEY_NONE<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "ComputeSlot": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Constructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Delete": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destroy": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "GrowListArray": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "InternalClear": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "InternalDelete": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "InternalNew": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "MonitorFullness": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "New": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Ptr": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unlink": RefusedFunction;
+    readonly "ComputeSlot": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, dwHashVal: number) => number>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined) => P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined>;
+    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, pNode: P<T, "CELLIST"> | undefined) => void>;
+    readonly "Destroy": EngineFunction<(this: void, pThis: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined) => void>;
+    readonly "GrowListArray": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined) => void>;
+    readonly "InternalClear": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, bUnlinkOnly: number) => void>;
+    readonly "InternalDelete": EngineFunction<(this: void, pThis: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, pNode: P<T, "CELLIST"> | undefined) => void>;
+    readonly "InternalNew": EngineFunction<(this: void, pThis: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, pList: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "CELLIST"> | undefined>;
+    readonly "MonitorFullness": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, nSlot: number) => number>;
+    readonly "New": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_NONE"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "CELLIST"> | undefined>;
+    readonly "Ptr": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_NONE"> | undefined) => P<T, "CELLIST"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, dwFlags: number) => P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined>;
+    readonly "Unlink": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, pNode: P<T, "CELLIST"> | undefined) => void>;
 }
 export interface NS_D2CMP_TSHashTable_MappingEntryNode_HASHKEY_STRI<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Clear_Unref_00604070": RefusedFunction;
+    readonly "Clear_Unref_00604070": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined) => void>;
 }
 export interface NS_D2CMP_TSLink_CELLIST<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "LINKEDLIST_UnlinkSelf_Unref_00601c70": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "NextLink": RefusedFunction;
+    readonly "LINKEDLIST_UnlinkSelf_Unref_00601c70": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
+    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_CELLIST"> | undefined, nLinkOffset: number) => P<T, "TSLink_CELLIST"> | undefined>;
 }
 export interface NS_D2CMP_TSList_TCELENTRY_TSGetLink_TCELENTRY<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Clear": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "CopyConstructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "DeleteNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Link": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "LinkNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "NewNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Next": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "RawNext": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkAll": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkNode": RefusedFunction;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined) => void>;
+    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, pSource: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined) => P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined>;
+    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, ptr: P<T, "TCELENTRY"> | undefined) => P<T, "TCELENTRY"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined) => void>;
+    readonly "Link": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, ptr: P<T, "TCELENTRY"> | undefined) => P<T, "TSLink_TCELENTRY"> | undefined>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, ptr: P<T, "TCELENTRY"> | undefined, nLinkType: number, pExisting: P<T, "TCELENTRY"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, nLinkType: number, nExtraBytes: number, dwFlags: number) => P<T, "TCELENTRY"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, ptr: P<T, "TCELENTRY"> | undefined) => P<T, "TCELENTRY"> | undefined>;
+    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, ptr: P<T, "TCELENTRY"> | undefined) => P<T, "TCELENTRY"> | undefined>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined) => void>;
+    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, ptr: P<T, "TCELENTRY"> | undefined) => void>;
 }
 export interface NS_D2Client<T extends Tier> {
     readonly "Archive": NS_D2Client_Archive<T>;
@@ -1128,17 +1027,17 @@ export interface NS_D2Client<T extends Tier> {
     readonly "CMD_ToggleSkillTree": EngineFunction<(this: void) => void>;
     readonly "CUNITEVENT_DispatchCallbacks": EngineFunction<(this: void, nClientEvent: number, pOwnerUnit: U<T> | undefined, pMissile: U<T> | undefined, dwParam4: number) => number>;
     readonly "ClientLight_UpdateRoomLightPulse": EngineFunction<(this: void) => void>;
-    readonly "CopyConstructor_Unreferenced": EngineFunction<(this: void, pThis: P<T, "SGAMEDATA___572662307_"> | undefined, pSource: P<T, "SGAMEDATA___572662307_"> | undefined) => P<T, "SGAMEDATA___572662307_"> | undefined>;
+    readonly "CopyConstructor_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pSource: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined>;
     readonly "D2CLIENT_GetTradeAcceptedFlags": EngineFunction<(this: void) => number>;
     readonly "D2CLIENT_GetTradePlayerGoldAmount": EngineFunction<(this: void) => number>;
     readonly "DFLOOR_IsPointInRect": EngineFunction<(this: void, pRect: P<T, "RECT"> | undefined, nX: number, nY: number) => number>;
     readonly "DRAW_ShouldDrawEdges": EngineFunction<(this: void, nParam: number) => number>;
     readonly "DRAW_WORLD_ClearWarpFadeTimer": EngineFunction<(this: void) => void>;
     readonly "DRAW_WORLD_SetWarpFadeTimer": EngineFunction<(this: void) => void>;
-    readonly "Destructor_Unreferenced2": EngineFunction<(this: void, pThis: P<T, "SGAMEDATA___572662307_"> | undefined) => void>;
-    readonly "Destructor_Unreferenced_0044fa90": EngineFunction<(this: void, pThis: P<T, "SGAMEDATA___572662307_"> | undefined) => void>;
-    readonly "Destructor_Unreferenced_0044fc20": EngineFunction<(this: void, pThis: P<T, "SGAMEDATA__HASHKEY_NONE___16_"> | undefined) => void>;
-    readonly "Destructor_UnwindThunk": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA___572662307__"> | undefined) => void>;
+    readonly "Destructor_Unreferenced2": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "Destructor_Unreferenced_0044fa90": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "Destructor_Unreferenced_0044fc20": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"> | undefined) => void>;
+    readonly "Destructor_UnwindThunk": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
     readonly "ExitGamePlayCutScene": EngineFunction<(this: void, nCutsceneId: number) => void>;
     readonly "GetQuestAvailabilityByIndex": EngineFunction<(this: void, nUnused: number, nQuestIndex: number) => number>;
     readonly "INPUT_HandleIMEComposition": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
@@ -1151,7 +1050,7 @@ export interface NS_D2Client<T extends Tier> {
     readonly "ITEM_IsQuestItem": EngineFunction<(this: void, pItem: U<T> | undefined, pUnitFindArg: P<T, "D2UnitFindArgStrc"> | undefined) => number>;
     readonly "LOADER_PopupGameLoopCallback": EngineFunction<(this: void, dwArg1: number) => number>;
     readonly "LOADER_RunInsertDiscPopup": EngineFunction<(this: void) => number>;
-    readonly "Link_Unreferenced": EngineFunction<(this: void, pThis: P<T, "SGAMEDATA___572662307_"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "SGAMEDATA_"> | undefined>;
+    readonly "Link_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "TSLink_SGAMEDATA"> | undefined>;
     readonly "MISSILES_StatExpireCallback_ClearState": EngineFunction<(this: void, pUnit: U<T> | undefined, eState: number, nParam: P<T, "D2StatListExStrc"> | undefined) => void>;
     readonly "MONSTER_FreeMonsterPath": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "MONUNIQUE_Clt_ClearMonsterOverride": EngineFunction<(this: void, pUnit: U<T> | undefined, eModifier: number, bApply: number) => void>;
@@ -1161,7 +1060,7 @@ export interface NS_D2Client<T extends Tier> {
     readonly "NET_D2GS_CLIENT_Incoming0x5E_QUESTPICKS": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined) => void>;
     readonly "NET_D2GS_CLIENT_Incoming0x89_QUESTEVENTTRIGGER": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined) => void>;
     readonly "NPCMENU_GetCurrentMenuId": EngineFunction<(this: void) => number>;
-    readonly "NextLink_Unreferenced": EngineFunction<(this: void, pThis: P<T, "SGAMEDATA_"> | undefined, nLinkOffset: number) => P<T, "SGAMEDATA_"> | undefined>;
+    readonly "NextLink_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSLink_SGAMEDATA"> | undefined, nLinkOffset: number) => P<T, "TSLink_SGAMEDATA"> | undefined>;
     readonly "RNG_GetRandomInRangeWithMin": EngineFunction<(this: void, pSeed: P<T, "uint32_t"> | undefined, nMin: number, nRange: number) => number>;
     readonly "ROSTER_GetArenaKillCountGlobal": EngineFunction<(this: void) => number>;
     readonly "SHOP_CleanupAssets": EngineFunction<(this: void) => void>;
@@ -1178,8 +1077,8 @@ export interface NS_D2Client<T extends Tier> {
     readonly "SOUND_LocalizeSoundPath": EngineFunction<(this: void, pszOutPath: P<T, "char"> | undefined, szFormat: P<T, "char"> | undefined, pTmp: P<T, "char"> | undefined) => void>;
     readonly "SehHandler_6ca218": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "SehHandler_6ca238": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "SetCount_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA___572662307__"> | undefined, nCount: number) => void>;
-    readonly "SetLinkOffset_Unreferenced": EngineFunction<(this: void, pThis: P<T, "SGAMEDATA___572662307_"> | undefined, nLinkOffset: number) => void>;
+    readonly "SetCount_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined, nCount: number) => void>;
+    readonly "SetLinkOffset_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, nLinkOffset: number) => void>;
     readonly "TEXT_EmptyCallback": EngineFunction<(this: void) => number>;
     readonly "TEXT_EmptyCallback_Unref_004c2530": EngineFunction<(this: void) => number>;
     readonly "TEXT_InitializeTextSystem": EngineFunction<(this: void) => void>;
@@ -1189,7 +1088,7 @@ export interface NS_D2Client<T extends Tier> {
     readonly "TRADE_SendGoldToPartner": EngineFunction<(this: void, nGoldAmount: number) => void>;
     readonly "TriggerEndGameCongratsExit": EngineFunction<(this: void) => void>;
     readonly "UI_GetDialogLineCount": EngineFunction<(this: void, nDialogId: number) => number>;
-    readonly "UnlinkNode_Unreferenced": EngineFunction<(this: void, pThis: P<T, "SGAMEDATA___572662307_"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "UnlinkNode_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "Unreferenced_0047a9e0": EngineFunction<(this: void) => number>;
     readonly "Unreferenced_0047a9f0": EngineFunction<(this: void) => number>;
     readonly "Unreferenced_0047aa00": EngineFunction<(this: void) => number>;
@@ -1243,6 +1142,7 @@ export interface NS_D2Client_BNGatewayAccess<T extends Tier> {
     readonly "NumGateways": EngineFunction<(this: void, pGatewayAccess: P<T, "D2BNetGatewayAccessStr"> | undefined) => number>;
 }
 export interface NS_D2Client_ClientModeInGame<T extends Tier> {
+    readonly "AppModeClientInit": EngineFunction<(this: void, hModule: P<T, "HMODULE"> | undefined) => P<T, "fnAppModeRun"> | undefined>;
     readonly "AppModeClientShutdown": EngineFunction<(this: void) => void>;
     readonly "CLIENTMODEIN_CmdLineCallback_ShowHelp": EngineFunction<(this: void, pnErrorCode: P<T, "uint32_t"> | undefined) => void>;
     readonly "CLIENTMODE_GetCurrentAppMode": EngineFunction<(this: void) => number>;
@@ -2747,126 +2647,75 @@ export interface NS_D2Client_Source_ClientEngine<T extends Tier> {
     readonly "thunk_DRAW_Overlay_SecondsLeftToGame": EngineFunction<(this: void) => void>;
 }
 export interface NS_D2Client_TSExplicitList_SGAMEDATA_572662307<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Assign": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ChangeLinkOffset": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "CopyConstructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "LINKEDLIST_UnlinkSelf_Unref_0044ed50": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Link": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "LinkNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "NewNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "SetLinkOffset": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_0044ed40": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_0044ed90": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_0044f9d0": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_0044f9f0": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_0044fb50": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_0044fd50": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_00450350": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_00450370": RefusedFunction;
+    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pSource: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "ChangeLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, nLinkOffset: number) => void>;
+    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pSource: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "LINKEDLIST_UnlinkSelf_Unref_0044ed50": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
+    readonly "Link": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "TSLink_SGAMEDATA"> | undefined>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined, nLinkType: number, pExisting: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, dwFlags: number) => P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined>;
+    readonly "SetLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, nLinkOffset: number) => void>;
+    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "Unreferenced_0044ed40": EngineFunction<(this: void, param_1: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
+    readonly "Unreferenced_0044ed90": EngineFunction<(this: void, param_1: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
+    readonly "Unreferenced_0044f9d0": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => P<T, "StormLinkedListStrc"> | undefined>;
+    readonly "Unreferenced_0044f9f0": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "Unreferenced_0044fb50": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "Unreferenced_0044fd50": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "Unreferenced_00450350": EngineFunction<(this: void, param_1: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
+    readonly "Unreferenced_00450370": EngineFunction<(this: void, param_1: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
 }
 export interface NS_D2Client_TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Constructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "LinkNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "NewNode": RefusedFunction;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"> | undefined) => P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"> | undefined) => void>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"> | undefined, pNode: P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE"> | undefined, nLinkType: number, pExisting: P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"> | undefined, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE"> | undefined>;
 }
 export interface NS_D2Client_TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Constructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined) => P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined, dwFlags: number) => P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined>;
 }
 export interface NS_D2Client_TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Constructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined) => P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined) => void>;
 }
 export interface NS_D2Client_TSGrowableArray_SGAMEDATA<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "CalcChunkSize": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "New": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ReallocData": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Reserve": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ReserveNoRound": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "RoundToMultiple": RefusedFunction;
+    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA"> | undefined, nCount: number) => number>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA"> | undefined) => void>;
+    readonly "New": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA"> | undefined, nAlloc: number) => void>;
+    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA"> | undefined, nCount: number, bRound: number) => void>;
+    readonly "ReserveNoRound": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA"> | undefined, nCount: number) => void>;
+    readonly "RoundToMultiple": EngineFunction<(this: void, nValue: number, nMultiple: number) => number>;
 }
 export interface NS_D2Client_TSGrowableArray_TSExplicitList_SGAMEDATA_572662307<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Clear": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor_UnwindThunk_Unref_00450f70": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor_UnwindThunk_Unref_004545a0": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "OperatorIndex": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Reserve": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "RoundToMultiple": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_0044de40": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_0044ffe0": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_0044fff0": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_00450030": RefusedFunction;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "Destructor_UnwindThunk_Unref_00450f70": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "Destructor_UnwindThunk_Unref_004545a0": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined, nIndex: number) => P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined>;
+    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined, nCount: number, bRound: number) => void>;
+    readonly "RoundToMultiple": EngineFunction<(this: void, nValue: number, nMultiple: number) => number>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined, dwFlags: number) => P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined>;
+    readonly "Unreferenced_0044de40": EngineFunction<(this: void) => number>;
+    readonly "Unreferenced_0044ffe0": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "Unreferenced_0044fff0": EngineFunction<(this: void, pArray: P<T, "TSGrowableArray_SGAMEDATA"> | undefined) => void>;
+    readonly "Unreferenced_00450030": EngineFunction<(this: void, param_1: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined) => P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined>;
 }
 export interface NS_D2Client_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE"> | undefined, dwFlags: number) => P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE"> | undefined>;
 }
 export interface NS_D2Client_TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "InternalDestroy": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_00451160": RefusedFunction;
+    readonly "InternalDestroy": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0"> | undefined) => void>;
+    readonly "Unreferenced_00451160": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0"> | undefined) => void>;
 }
 export interface NS_D2Client_TSHashTable_SGAMEDATA_HASHKEY_NONE<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Clear": RefusedFunction;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE"> | undefined) => void>;
 }
 export interface NS_D2Client_TSLink_SGAMEDATA<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "LINKEDLIST_UnlinkSelf_Unref_0044ddd0": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "NextLink": RefusedFunction;
+    readonly "LINKEDLIST_UnlinkSelf_Unref_0044ddd0": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
+    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_SGAMEDATA"> | undefined, nLinkOffset: number) => P<T, "TSLink_SGAMEDATA"> | undefined>;
 }
 export interface NS_D2Client_UI<T extends Tier> {
     readonly "Automap": NS_D2Client_UI_Automap<T>;
@@ -5273,15 +5122,15 @@ export interface NS_D2Common<T extends Tier> {
     readonly "Waypoints": NS_D2Common_Waypoints<T>;
     readonly "Assign_Unreferenced": EngineFunction<(this: void, pThis: P<T, "HASHKEY_STRI"> | undefined, pSource: P<T, "HASHKEY_STRI"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
     readonly "Constructor_Unreferenced": EngineFunction<(this: void, pThis: P<T, "HASHKEY_STRI"> | undefined, szKey: P<T, "char"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
-    readonly "CopyConstructor_Unreferenced_0060e9e0": EngineFunction<(this: void, pThis: P<T, "StringEntryNode___572662307_"> | undefined, pSource: P<T, "StringEntryNode___572662307_"> | undefined) => P<T, "StringEntryNode___572662307_"> | undefined>;
-    readonly "CopyConstructor_Unreferenced_0060f070": EngineFunction<(this: void, pThis: P<T, "MappingEntryNode___572662307_"> | undefined, pSource: P<T, "MappingEntryNode___572662307_"> | undefined) => P<T, "MappingEntryNode___572662307_"> | undefined>;
+    readonly "CopyConstructor_Unreferenced_0060e9e0": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;
+    readonly "CopyConstructor_Unreferenced_0060f070": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
     readonly "DRLGPRESET_GetObjectIdFromActTable": EngineFunction<(this: void, nActNo: number, nIndex: number) => number>;
     readonly "DRLGPRESET_GetObjectTableActCount": EngineFunction<(this: void, nActNo: number) => number>;
     readonly "DRLGROOMEX_SetFlagsFromNearCount": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
-    readonly "Destructor_UnreferencedCopy_0060f2c0": EngineFunction<(this: void, pThis: P<T, "StringEntryNode___572662307_"> | undefined) => void>;
-    readonly "Destructor_UnreferencedCopy_0060f690": EngineFunction<(this: void, pThis: P<T, "MappingEntryNode___572662307_"> | undefined) => void>;
-    readonly "Destructor_Unreferenced_0060ec40": EngineFunction<(this: void, pThis: P<T, "StringEntryNode___572662307_"> | undefined) => void>;
-    readonly "Destructor_Unreferenced_0060eef0": EngineFunction<(this: void, pThis: P<T, "MappingEntryNode___572662307_"> | undefined) => void>;
+    readonly "Destructor_UnreferencedCopy_0060f2c0": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
+    readonly "Destructor_UnreferencedCopy_0060f690": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
+    readonly "Destructor_Unreferenced_0060ec40": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
+    readonly "Destructor_Unreferenced_0060eef0": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
     readonly "ITEMMOD_RollRandomInRange": EngineFunction<(this: void, nRangeStart: number, nRangeEnd: number, pUnit: U<T> | undefined) => number>;
     readonly "ITEMTBLS_CalcExpr_GetConstTwo": EngineFunction<(this: void, nFunctionIndex: number) => number>;
     readonly "ITEMTBLS_CalcExpr_ParseTokenType": EngineFunction<(this: void, szKey: P<T, "char"> | undefined) => number>;
@@ -5289,10 +5138,10 @@ export interface NS_D2Common<T extends Tier> {
     readonly "ITEM_ProcessSetItemEquip": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nEquipMode: number, bUpdateStates: number) => number>;
     readonly "ITEM_UpdateSetItemStates": EngineFunction<(this: void, pUnit: U<T> | undefined, nEquippedMask: number) => number>;
     readonly "MISSILE_CalcVMCallback_GetSpecialParam": EngineFunction<(this: void, nCalcOp: number, pCalcCtx: P<T, "D2MissileCalcContextStrc"> | undefined) => number>;
-    readonly "SetCount_Unreferenced_00610090": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode___572662307__"> | undefined, nCount: number) => void>;
-    readonly "SetCount_Unreferenced_00610830": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode___572662307__"> | undefined, nCount: number) => void>;
-    readonly "thunk_Destructor_0060f930": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode___572662307__"> | undefined) => void>;
-    readonly "thunk_Destructor_00610080": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode___572662307__"> | undefined) => void>;
+    readonly "SetCount_Unreferenced_00610090": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined, nCount: number) => void>;
+    readonly "SetCount_Unreferenced_00610830": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined, nCount: number) => void>;
+    readonly "thunk_Destructor_0060f930": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
+    readonly "thunk_Destructor_00610080": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
 }
 export interface NS_D2Common_COMPOSIT<T extends Tier> {
     readonly "Composit": NS_D2Common_COMPOSIT_Composit<T>;
@@ -6367,6 +6216,7 @@ export interface NS_D2Common_Drlg_OutPlace<T extends Tier> {
     readonly "DRLGLEVEL_AllocOrthForAdjacentLevel": EngineFunction<(this: void, pLevelData: P<T, "D2DrlgLevelStrc"> | undefined, eLevel: number) => void>;
     readonly "DRLGLEVEL_FixDrlgLevelForLowerKurast": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => P<T, "D2DrlgLevelStrc"> | undefined>;
     readonly "DRLGLEVEL_FixDrlgLevelForSpiderForest": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => P<T, "D2DrlgLevelStrc"> | undefined>;
+    readonly "DRLGLEVEL_ParseLevelData": EngineFunction<(this: void, pLevelData: P<T, "D2DrlgLevelDataList"> | undefined, fnPlacementValidator: P<T, "fpLevelDataFn1"> | undefined, fnLevelDataCallback: P<T, "fpLevelDataFn2"> | undefined, pDrlg: P<T, "D2DrlgStrc"> | undefined) => void>;
     readonly "DRLGOUTPLACE_CalcSubLevelPlacement": EngineFunction<(this: void, nHeight: number, nWidth: number, pOutCoords: P<T, "D2DrlgSubLevelPlaceStrc"> | undefined, pBasePlace: P<T, "D2DrlgSubLevelPlaceStrc"> | undefined, nDirection: number) => void>;
     readonly "DRLGOUTPLACE_GetAdjacentRoadPresetId": EngineFunction<(this: void, nDirX: number, nDirY: number, nPrevDirX: number, nPrevDirY: number, nRoadType: number) => number>;
     readonly "DRLGOUTPLACE_GetRoadPresetId": EngineFunction<(this: void, nDirX: number, nDirY: number, nRoadType: number) => number>;
@@ -6644,16 +6494,11 @@ export interface NS_D2Common_Environment<T extends Tier> {
     readonly "DRLGENV_UpdatePeriodOfDay": EngineFunction<(this: void, pDrlgAct: P<T, "D2DrlgActStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined) => number>;
 }
 export interface NS_D2Common_HASHKEY_STRI<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Assign": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Constructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor_Unref_0060dc90": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Equals": RefusedFunction;
+    readonly "Assign": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI"> | undefined, pSource: P<T, "HASHKEY_STRI"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI"> | undefined, szKey: P<T, "char"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI"> | undefined) => void>;
+    readonly "Destructor_Unref_0060dc90": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI"> | undefined) => void>;
+    readonly "Equals": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI"> | undefined, pOther: P<T, "HASHKEY_STRI"> | undefined) => number>;
 }
 export interface NS_D2Common_INVENTORY<T extends Tier> {
     readonly "Inventory": NS_D2Common_INVENTORY_Inventory<T>;
@@ -7575,200 +7420,112 @@ export interface NS_D2Common_Stats_StatsEx<T extends Tier> {
     readonly "thunk_STATLIST_SetStatValue": EngineFunction<(this: void, pStatList: P<T, "D2StatListExStrc"> | undefined, eUnitStat: number, nValue: number, nLayer: number) => void>;
 }
 export interface NS_D2Common_TSExplicitList_MappingEntryNode_572662307<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Assign": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ChangeLinkOffset": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "CopyConstructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "DeleteNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Link": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "LinkNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "NewNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Next": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "RawNext": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "SetLinkOffset": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkAll": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_0060f360": RefusedFunction;
+    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
+    readonly "ChangeLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, nLinkOffset: number) => void>;
+    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
+    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
+    readonly "Link": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "TSLink_MappingEntryNode"> | undefined>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined, nLinkType: number, pExisting: P<T, "MappingEntryNode"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, dwFlags: number) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
+    readonly "SetLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, nLinkOffset: number) => void>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
+    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined) => void>;
+    readonly "Unreferenced_0060f360": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
 }
 export interface NS_D2Common_TSExplicitList_StringEntryNode_572662307<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Assign": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ChangeLinkOffset": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "CopyConstructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "DeleteNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Link": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "LinkNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "NewNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Next": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "RawNext": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "SetLinkOffset": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkAll": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_0060f020": RefusedFunction;
+    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
+    readonly "ChangeLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, nLinkOffset: number) => void>;
+    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;
+    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
+    readonly "Link": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "TSLink_StringEntryNode"> | undefined>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pNode: P<T, "StringEntryNode"> | undefined, nLinkType: number, pExisting: P<T, "StringEntryNode"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "StringEntryNode"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, dwFlags: number) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;
+    readonly "SetLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, nLinkOffset: number) => void>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
+    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => void>;
+    readonly "Unreferenced_0060f020": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
 }
 export interface NS_D2Common_TSGrowableArray_TSExplicitList_MappingEntryNode_572662307<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "CalcChunkSize": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Clear": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "OperatorIndex": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ReallocData": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Reserve": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "RoundToMultiple": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "SetCount": RefusedFunction;
+    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined, nCount: number) => number>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
+    readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined, nIndex: number) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
+    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined, nAlloc: number) => void>;
+    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined, nCount: number, bRound: number) => void>;
+    readonly "RoundToMultiple": EngineFunction<(this: void, nValue: number, nMultiple: number) => number>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined, dwFlags: number) => P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined>;
+    readonly "SetCount": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined, nCount: number) => void>;
 }
 export interface NS_D2Common_TSGrowableArray_TSExplicitList_StringEntryNode_572662307<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "CalcChunkSize": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Clear": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "OperatorIndex": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ReallocData": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Reserve": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "RoundToMultiple": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "SetCount": RefusedFunction;
+    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined, nCount: number) => number>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
+    readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined, nIndex: number) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;
+    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined, nAlloc: number) => void>;
+    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined, nCount: number, bRound: number) => void>;
+    readonly "RoundToMultiple": EngineFunction<(this: void, nValue: number, nMultiple: number) => number>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined, dwFlags: number) => P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined>;
+    readonly "SetCount": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined, nCount: number) => void>;
 }
 export interface NS_D2Common_TSHashObject_MappingEntryNode_HASHKEY_STRI<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashObject_MappingEntryNode_HASHKEY_STRI"> | undefined) => void>;
 }
 export interface NS_D2Common_TSHashObject_StringEntryNode_HASHKEY_STRI<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashObject_StringEntryNode_HASHKEY_STRI"> | undefined) => void>;
 }
 export interface NS_D2Common_TSHashTable_MappingEntryNode_HASHKEY_STRI<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Clear": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ComputeSlot": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Constructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destroy": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "GrowListArray": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "InternalClear": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "InternalDelete": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "InternalNew": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "MonitorFullness": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "New_00610df0": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "New_00611170": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Next": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Ptr_0060f1d0": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Ptr_0060f510": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined) => void>;
+    readonly "ComputeSlot": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, dwHashVal: number) => number>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined) => P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined>;
+    readonly "Destroy": EngineFunction<(this: void, pThis: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined) => void>;
+    readonly "GrowListArray": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined) => void>;
+    readonly "InternalClear": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, bUnlinkOnly: number) => void>;
+    readonly "InternalDelete": EngineFunction<(this: void, pThis: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined) => void>;
+    readonly "InternalNew": EngineFunction<(this: void, pThis: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, pList: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "MonitorFullness": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, nSlot: number) => number>;
+    readonly "New_00610df0": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_STRI"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "New_00611170": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, szKey: P<T, "char"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "Ptr_0060f1d0": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_STRI"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "Ptr_0060f510": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, szKey: P<T, "char"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, dwFlags: number) => P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined>;
 }
 export interface NS_D2Common_TSHashTable_StringEntryNode_HASHKEY_STRI<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Clear": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ComputeSlot": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Constructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Delete": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "DeleteNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destroy": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "GrowListArray": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "InternalClear": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "InternalDelete": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "InternalNew": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "MonitorFullness": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "New_00610be0": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "New_00610d60": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Next": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Ptr_0060f590": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Ptr_0060f8b0": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "ScalarDeletingDestructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unlink": RefusedFunction;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined) => void>;
+    readonly "ComputeSlot": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, dwHashVal: number) => number>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined) => P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined>;
+    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => void>;
+    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "Destroy": EngineFunction<(this: void, pThis: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined) => void>;
+    readonly "GrowListArray": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined) => void>;
+    readonly "InternalClear": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, bUnlinkOnly: number) => void>;
+    readonly "InternalDelete": EngineFunction<(this: void, pThis: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => void>;
+    readonly "InternalNew": EngineFunction<(this: void, pThis: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, pList: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "StringEntryNode"> | undefined>;
+    readonly "MonitorFullness": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, nSlot: number) => number>;
+    readonly "New_00610be0": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_STRI"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "StringEntryNode"> | undefined>;
+    readonly "New_00610d60": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, szKey: P<T, "char"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "StringEntryNode"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "Ptr_0060f590": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_STRI"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "Ptr_0060f8b0": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, szKey: P<T, "char"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, dwFlags: number) => P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined>;
+    readonly "Unlink": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => void>;
 }
 export interface NS_D2Common_TSLink_MappingEntryNode<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "NextLink": RefusedFunction;
+    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_MappingEntryNode"> | undefined, nLinkOffset: number) => P<T, "TSLink_MappingEntryNode"> | undefined>;
 }
 export interface NS_D2Common_TSLink_StringEntryNode<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "NextLink": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unreferenced_0060e1b0": RefusedFunction;
+    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_StringEntryNode"> | undefined, nLinkOffset: number) => P<T, "TSLink_StringEntryNode"> | undefined>;
+    readonly "Unreferenced_0060e1b0": EngineFunction<(this: void, self: P<T, "TSLink_StringEntryNode"> | undefined) => void>;
 }
 export interface NS_D2Common_Text<T extends Tier> {
     readonly "AddNewGossipText": EngineFunction<(this: void, pGossipText: P<T, "D2GSPacketSrv0x27_TextStrc"> | undefined, nStringIndex: number, bMenu: number) => void>;
@@ -8889,7 +8646,7 @@ export interface NS_D2Game_GAME_Server<T extends Tier> {
     readonly "QSERVER_InitializeServerState": EngineFunction<(this: void) => number>;
     readonly "QSERVER_PlayerMessageThread": EngineFunction<(this: void, lpThreadParam: P<T, "D2PlayerMessageThreadArgsStrc"> | undefined) => number>;
     readonly "QSERVER_PutNewGameOnTokenList": EngineFunction<(this: void, dwGameToken: number, nToken: number) => void>;
-    readonly "QSERVER_SetGlobalInstance": EngineFunction<(this: void, pQServerState: P<T, "SGAMEDATA__HSGAMEDATA_____HSGAMEDATALOCK_____CCritSect__0_"> | undefined, pInitState: P<T, "void"> | undefined) => void>;
+    readonly "QSERVER_SetGlobalInstance": EngineFunction<(this: void, pQServerState: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined, pInitState: P<T, "void"> | undefined) => void>;
     readonly "QSERVER_ShutdownAllGames": EngineFunction<(this: void) => void>;
     readonly "QSERVER_TestGameFlags": EngineFunction<(this: void, pObject: P<T, "uint8_t"> | undefined, nFlags: number) => number>;
     readonly "QSERVER_Unused_HaltLine4453": EngineFunction<(this: void) => void>;
@@ -8901,7 +8658,7 @@ export interface NS_D2Game_GAME_Server<T extends Tier> {
     readonly "ReturnArgument": EngineFunction<(this: void, dwParam: number) => number>;
     readonly "RollSeed": EngineFunction<(this: void, pGamee: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "SERVER_DisconnectClient": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined, nDisconnectReason: number) => void>;
-    readonly "SERVER_EnterCriticalSection": EngineFunction<(this: void, pThis: P<T, "SGAMEDATA__HSGAMEDATA_____HSGAMEDATALOCK_____CCritSect__0_"> | undefined, pCriticalSection: P<T, "int"> | undefined, nParam: number) => void>;
+    readonly "SERVER_EnterCriticalSection": EngineFunction<(this: void, pThis: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined, pCriticalSection: P<T, "int"> | undefined, nParam: number) => void>;
     readonly "SERVER_GetPlayerClassName": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nId: number) => void>;
     readonly "SERVER_IsHostedGamesRequestAllowed": EngineFunction<(this: void) => number>;
     readonly "SERVER_IsTokenValid": EngineFunction<(this: void, nToken: number) => number>;
@@ -12388,48 +12145,30 @@ export interface NS_D2Game_Seed<T extends Tier> {
     readonly "SEED_RollRangeInclusive": EngineFunction<(this: void, pSeed: P<T, "D2SeedStrc"> | undefined, nMinValue: number, nMaxValue: number) => number>;
 }
 export interface NS_D2Game_TSExplicitList_SGAMEDATA_572662307<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "DeleteNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Next": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "RawNext": RefusedFunction;
+    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
 }
 export interface NS_D2Game_TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Delete": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "GenerateUniqueHandle": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "New": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Ptr": RefusedFunction;
+    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "GenerateUniqueHandle": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined) => number>;
+    readonly "New": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined, pHandle: P<T, "uint32_t"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "Ptr": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined, nHandle: number) => P<T, "SGAMEDATA"> | undefined>;
 }
 export interface NS_D2Game_TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "DeleteUnlock": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Lock": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "NewLock": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "SyncLeaveLock": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unlock": RefusedFunction;
+    readonly "DeleteUnlock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined, nLockedHandle: number) => void>;
+    readonly "Lock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined, nHandle: number, pLockedHandle: P<T, "int32_t"> | undefined, bForWriting: number) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "NewLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined, pHandle: P<T, "uint32_t"> | undefined, pLockedHandle: P<T, "int32_t"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "SyncLeaveLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined, nLockedHandle: number) => void>;
+    readonly "Unlock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined, nLockedHandle: number) => void>;
 }
 export interface NS_D2Game_TSHashTable_SGAMEDATA_HASHKEY_NONE<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Delete": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "GrowListArray": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "MonitorFullness": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "New": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Ptr": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Unlink": RefusedFunction;
+    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "GrowListArray": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE"> | undefined) => void>;
+    readonly "MonitorFullness": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE"> | undefined, nSlot: number) => number>;
+    readonly "New": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_NONE"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "Ptr": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_NONE"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "Unlink": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
 }
 export interface NS_D2Game_UNIT<T extends Tier> {
     readonly "Monster": NS_D2Game_UNIT_Monster<T>;
@@ -13185,6 +12924,7 @@ export interface NS_D2Launch<T extends Tier> {
     readonly "CharSel": NS_D2Launch_CharSel<T>;
     readonly "Launcher": NS_D2Launch_Launcher<T>;
     readonly "MainMenus": NS_D2Launch_MainMenus<T>;
+    readonly "AppModeLauncherInit": EngineFunction<(this: void, hModule: P<T, "HMODULE"> | undefined) => P<T, "fnAppModeRun"> | undefined>;
     readonly "AppModeLauncherShutdown": EngineFunction<(this: void) => void>;
     readonly "MAINMENU_ConnectViaTCPIPAndSelectChar": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
     readonly "MAINMENU_OnPressSkipEmailAddress": EngineFunction<(this: void, pControl: P<T, "D2ControlStrc"> | undefined) => number>;
@@ -13629,6 +13369,7 @@ export interface NS_D2Multi<T extends Tier> {
     readonly "CHATDLG_ShowGatewaySelectTitle": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
 }
 export interface NS_D2Multi_ChatDlg<T extends Tier> {
+    readonly "AppModeMultiplayerInit": EngineFunction<(this: void, hModule: P<T, "HMODULE"> | undefined) => P<T, "fnAppModeRun"> | undefined>;
     readonly "AppModeMultiplayerShutdown": EngineFunction<(this: void) => void>;
     readonly "CHATDLG_AddMultiLineText": EngineFunction<(this: void, pTextBox: P<T, "D2WinTextBox"> | undefined, bAddBlankLine: number, szText: P<T, "char"> | undefined, nColor: number) => void>;
     readonly "CHATDLG_AppendChatToHistory": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => void>;
@@ -14772,6 +14513,7 @@ export interface NS_Fog_Engine_Application<T extends Tier> {
     readonly "DEBUG_ParseRSDSDebugInfo": EngineFunction<(this: void, pDebugRecord: P<T, "CV_INFO_PDB70"> | undefined, pModuleInfo: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => number>;
     readonly "DEBUG_UnwindStackFrames": EngineFunction<(this: void, pContext: P<T, "CONTEXT"> | undefined, dwThreadId: number, pFrameArray: P<T, "D2CrashFrameStrc"> | undefined, nSkipFrames: number) => number>;
     readonly "PATH_GetKnownFolderPath": EngineFunction<(this: void, szOutPath: P<T, "LPSTR"> | undefined, nBufferSize: number) => boolean>;
+    readonly "Unreferenced_004046d0": EngineFunction<(this: void) => P<T, "_TEB"> | undefined>;
     readonly "Unreferenced_004067c0": EngineFunction<(this: void) => number>;
 }
 export interface NS_Fog_File<T extends Tier> {
@@ -16174,54 +15916,37 @@ export interface NS_Storm_Source_SSystem<T extends Tier> {
     readonly "__break": EngineFunction<(this: void) => void>;
 }
 export interface NS_Storm_TSLink_CMDDEF<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "NextLink": RefusedFunction;
+    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_CMDDEF"> | undefined, nLinkOffset: number) => P<T, "TSLink_CMDDEF"> | undefined>;
 }
 export interface NS_Storm_TSList_ARCHIVEREC_TSGetLink_ARCHIVEREC<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkAll": RefusedFunction;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_ARCHIVEREC_TSGetLink_ARCHIVEREC"> | undefined) => void>;
 }
 export interface NS_Storm_TSList_BREAKCMD_TSGetLink_BREAKCMD<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkAll": RefusedFunction;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_BREAKCMD_TSGetLink_BREAKCMD"> | undefined) => void>;
 }
 export interface NS_Storm_TSList_CMDDEF_TSGetLink_CMDDEF<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "Clear": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "DeleteNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Destructor": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Link": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "LinkNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "NewNode": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "Next": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "RawNext": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkAll": RefusedFunction;
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkNode": RefusedFunction;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined) => void>;
+    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined, ptr: P<T, "CMDDEF"> | undefined) => P<T, "CMDDEF"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined) => void>;
+    readonly "Link": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined, ptr: P<T, "CMDDEF"> | undefined) => P<T, "TSLink_CMDDEF"> | undefined>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined, ptr: P<T, "CMDDEF"> | undefined, nLinkType: number, pExisting: P<T, "CMDDEF"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined, nLinkType: number, nExtraBytes: number, dwFlags: number) => P<T, "CMDDEF"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined, ptr: P<T, "CMDDEF"> | undefined) => P<T, "CMDDEF"> | undefined>;
+    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined, ptr: P<T, "CMDDEF"> | undefined) => P<T, "CMDDEF"> | undefined>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined) => void>;
+    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined, ptr: P<T, "CMDDEF"> | undefined) => void>;
 }
 export interface NS_Storm_TSList_EVENTREC_TSGetLink_EVENTREC<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkAll": RefusedFunction;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_EVENTREC_TSGetLink_EVENTREC"> | undefined) => void>;
 }
 export interface NS_Storm_TSList_FILEREC_TSGetLink_FILEREC<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkAll": RefusedFunction;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_FILEREC_TSGetLink_FILEREC"> | undefined) => void>;
 }
 export interface NS_Storm_TSList_HANDLER_TSGetLink_HANDLER<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkAll": RefusedFunction;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_HANDLER_TSGetLink_HANDLER"> | undefined) => void>;
 }
 export interface NS_Storm_TSList_WNDREC_TSGetLink_WNDREC<T extends Tier> {
-    /** Cannot be overridden: it is a member function. */
-    readonly "UnlinkAll": RefusedFunction;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_WNDREC_TSGetLink_WNDREC"> | undefined) => void>;
 }
 export interface NS_Storm_WindowHandle<T extends Tier> {
     readonly "GenericWndProc": EngineFunction<(this: void, hWnd: P<T, "HWND"> | undefined, nMsg: number, nWParam: number, lParam: number) => number>;
