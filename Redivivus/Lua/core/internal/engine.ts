@@ -8,6 +8,7 @@
 // next() takes cdata back. Without the grant it is nil.
 import { Side } from "../redivivus/enums";
 import { native } from "./native";
+import { install as installWorld } from "./world";
 
 const SIDE = native.side() as Side;
 
@@ -142,6 +143,9 @@ function makeNamespace(mod: number, prefix: string, raw: boolean, extra?: LuaTab
 
 /** The engine object for mod `mod` in this state. */
 export function makeEngine(mod: number): object {
+    // A typed override gets units as the world's handles: their classes get their members now,
+    // whether or not a mod of this state has a server entry (which fills them too).
+    installWorld();
     const extra = new LuaTable<string, unknown>();
     extra.set("side", SIDE);
     if (native.ovRawGranted(mod)) {

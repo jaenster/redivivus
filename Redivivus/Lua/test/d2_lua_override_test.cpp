@@ -497,7 +497,7 @@ void RunOverrideUnitTests(D2LuaRuntime* pRt, D2UnitStrc* pA, D2UnitStrc* pB) {
     Bound b(pRt, nullptr);
     ClearLog();
     D2UnitStrc* p = FX(TestServer, Pick)(pA, pB, 0);
-    CheckLogged("[ovunit] pick userdata true true 0", "units arrive as the world's handles, valid");
+    CheckLogged("[ovunit] pick userdata true true 0 function", "units arrive as the world's handles, valid, with their members (no server entry)");
     Check(p == pB, "  handles handed to next() in another order become those units");
     p = FX(TestServer, Pick)(pA, nullptr, 1);
     Check(p == pA, "  nil where the call was given null");
