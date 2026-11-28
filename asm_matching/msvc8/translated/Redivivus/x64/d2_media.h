@@ -18,8 +18,8 @@
 #include <stdint.h>
 #if !defined(_WIN32)
 // The modern macOS build (cmake/mac-modern.cmake): the file calls are Win32Posix's, which has
-// the 32-bit SetFilePointer and GetFileSize only (Storm's archives stay under 4 GB) and spells
-// none of the file constants; the clock is the monotonic one.
+// SetFilePointer and GetFileSize with their high words but not the ...Ex forms, and spells none
+// of the file constants; the clock is the monotonic one.
 #include "Source/D2Headers/d2_platform.h"
 #include <time.h>
 
@@ -33,17 +33,20 @@
 #define FILE_CURRENT 1
 
 static inline BOOL SetFilePointerEx(HANDLE hFile, LARGE_INTEGER liMove, LARGE_INTEGER* pliNew, DWORD dwMethod) {
-    if (liMove.QuadPart < -0x7fffffffLL || liMove.QuadPart > 0xffffffffLL) return FALSE;
-    DWORD dwPos = SetFilePointer(hFile, (LONG)liMove.QuadPart, nullptr, dwMethod);
-    if (dwPos == 0xffffffffu) return FALSE;
-    if (pliNew) pliNew->QuadPart = dwPos;
+    LONG nHigh = (LONG)(liMove.QuadPart >> 32);
+    SetLastError(0);
+    DWORD dwLow = SetFilePointer(hFile, (LONG)(uint32_t)liMove.QuadPart, &nHigh, dwMethod);
+    if (dwLow == 0xffffffffu && GetLastError() != 0) return FALSE;
+    if (pliNew) pliNew->QuadPart = (long long)((uint64_t)(uint32_t)nHigh << 32 | dwLow);
     return TRUE;
 }
 
 static inline BOOL GetFileSizeEx(HANDLE hFile, LARGE_INTEGER* pliSize) {
-    DWORD dwSize = GetFileSize(hFile, nullptr);
-    if (dwSize == 0xffffffffu) return FALSE;
-    pliSize->QuadPart = dwSize;
+    DWORD dwHigh = 0;
+    SetLastError(0);
+    DWORD dwLow = GetFileSize(hFile, &dwHigh);
+    if (dwLow == 0xffffffffu && GetLastError() != 0) return FALSE;
+    pliSize->QuadPart = (long long)((uint64_t)dwHigh << 32 | dwLow);
     return TRUE;
 }
 
