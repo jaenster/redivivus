@@ -35,6 +35,19 @@ Copy `d2.exe` next to `Game.exe` in your Diablo II folder and run `d2.exe -w`.
 It can still crash, rarely. A crash writes a report with a stack trace next to the executable
 ([docs/crash-reports.md](docs/crash-reports.md)); please attach it to an [issue](https://github.com/jaenster/redivivus/issues).
 
+## Build targets
+
+|Build|For|Status|
+|-|-|-|
+|Windows i686, mingw|`d2.exe`, the game|builds strict and runs|
+|Windows x86-64, mingw|pointer-width work|links, dedicated server runs under Wine|
+|Visual Studio 2022 / 2026|debugging in the IDE|builds, x86 and x64|
+|VC8 oracle (Visual C++ 2005 SP1)|byte-matching against `Game.exe`|82.0% of functions identical|
+|Original Mac i386 (clang 4.2.5)|instruction-matching the Mac-only code|compiles, does not link or run|
+|macOS arm64, `Diablo II.app`|running the game on a current Mac|reaches Act 1, SDL3, `-opengl` optional|
+
+Toolchains, commands and targets per build: [docs/build-targets.md](docs/build-targets.md).
+
 ## Contributing
 
 A function body that compiles to the original is welcome as a pull request, one function per commit.
