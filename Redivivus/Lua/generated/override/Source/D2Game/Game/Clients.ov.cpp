@@ -336,5 +336,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7453, "D2Game.GAME.Clients.ReturnVoid_Unref_0053c740", ::D2Game::GAME::Clients::d2lua_ov_7453, 2, "vn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Game_Game_Clients = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Game_Game_Clients = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Game_Game_Clients(&s_tD2LuaOv_D2Game_Game_Clients);
 #endif

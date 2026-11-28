@@ -15,5 +15,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11010, "D2Game.UNIT.Monster.GetAiGeneral", ::D2Game::UNIT::Monster::d2lua_ov_11010, 2, "pw", "D2AiGeneralStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Game_Unit_Monster = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Game_Unit_Monster = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Game_Unit_Monster(&s_tD2LuaOv_D2Game_Unit_Monster);
 #endif

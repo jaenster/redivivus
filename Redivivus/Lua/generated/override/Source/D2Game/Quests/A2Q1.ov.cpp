@@ -63,5 +63,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9708, "D2Game.Quests.QUESTS.A2Q1.Q09_InitData", ::D2Game::Quests::QUESTS::A2Q1::d2lua_ov_9708, 2, "vp", "D2QuestDataStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Game_Quests_A2Q1 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A2Q1 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Game_Quests_A2Q1(&s_tD2LuaOv_D2Game_Quests_A2Q1);
 #endif

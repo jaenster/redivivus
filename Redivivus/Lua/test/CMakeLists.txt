@@ -35,9 +35,13 @@ if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86|i[3-6]86)$")
 endif()
 # The override fixture's table (#includes test/override/d2_lua_override_fixture.cpp) gets the game's
 # patchable entries on an x86 target, so the host test patches and restores real entries there.
-if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86|i[3-6]86|AMD64|x86_64|amd64)$")
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86|i[3-6]86|AMD64|x86_64|amd64)$" AND NOT (APPLE AND CMAKE_OSX_ARCHITECTURES STREQUAL "arm64"))
     set_source_files_properties("${D2_ROOT}/Redivivus/Lua/test/generated/d2_lua_override_fixture.ov.cpp" PROPERTIES
         COMPILE_OPTIONS "-fpatchable-function-entry=5,0;-falign-functions=16")
+elseif(APPLE AND (CMAKE_OSX_ARCHITECTURES STREQUAL "arm64" OR (NOT CMAKE_OSX_ARCHITECTURES AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")))
+    # arm64 macOS: the one nop the native game's units have (cmake/mac-modern.cmake).
+    set_source_files_properties("${D2_ROOT}/Redivivus/Lua/test/generated/d2_lua_override_fixture.ov.cpp" PROPERTIES
+        COMPILE_OPTIONS "-fpatchable-function-entry=1,0")
 endif()
 if(PROJECT_NAME STREQUAL d2_lua_host_test)
     set_target_properties(d2_lua_host_test PROPERTIES EXCLUDE_FROM_ALL OFF)

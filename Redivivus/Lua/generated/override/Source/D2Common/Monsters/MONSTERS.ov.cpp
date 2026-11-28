@@ -81,5 +81,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(6304, "D2Common.Monsters.MONSTERS.MONSTER_GetSpawnParameters", ::D2Common::Monsters::MONSTERS::d2lua_ov_6304, 6, "vwppppnp", "D2UnitStrc|int|uint32_t|uint32_t|eD2MonsterAnimMode|pfnMonsterSpawnClassIdCb"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Common_Monsters_MONSTERS = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Common_Monsters_MONSTERS = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Common_Monsters_MONSTERS(&s_tD2LuaOv_D2Common_Monsters_MONSTERS);
 #endif

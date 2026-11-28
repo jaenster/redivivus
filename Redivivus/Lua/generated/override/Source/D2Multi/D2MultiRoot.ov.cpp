@@ -30,5 +30,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(12093, "D2Multi.CHATDLG_OpenChatCommandsDialogRestoreFocus", ::D2Multi::d2lua_ov_12093, 4, "np", "D2ControlMsg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Multi_D2MultiRoot = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Multi_D2MultiRoot = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Multi_D2MultiRoot(&s_tD2LuaOv_D2Multi_D2MultiRoot);
 #endif

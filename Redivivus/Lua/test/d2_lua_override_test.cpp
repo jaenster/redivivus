@@ -44,7 +44,23 @@ bool EntryIs(const char* pszPath, const uint8_t* pExpect, size_t n, int nOffset)
     return e && memcmp((const uint8_t*)e->pEntry + nOffset, pExpect, n) == 0;
 }
 
+// The patch area of this target: five nops (x86) or one (arm64, d503201f little-endian), and the
+// first byte of what a patch puts there.
+#if defined(__aarch64__)
+const uint8_t kNops[4] = { 0x1f, 0x20, 0x03, 0xd5 };
+const size_t kNopBytes = 4;
+bool IsPatchJump(const void* p) {
+    uint32_t n;
+    memcpy(&n, p, 4);
+    return (n & 0xfc000000u) == 0x14000000u;  // B
+}
+#else
 const uint8_t kNops[5] = { 0x90, 0x90, 0x90, 0x90, 0x90 };
+const size_t kNopBytes = 5;
+bool IsPatchJump(const void* p) {
+    return *(const uint8_t*)p == 0xE9;  // jmp rel32
+}
+#endif
 
 struct Bound {
     D2LuaRuntime* pWasServer;
@@ -83,7 +99,7 @@ void RegistryTests() {
           "a record by value is listed, refused");
     Check(!D2LuaOv_Find("TestShared.NoSuch"), "an unknown path finds nothing");
     if (D2LuaOv_CanPatch()) {
-        Check(EntryIs("TestShared.Add", kNops, 5, 0), "an entry nobody overrides: five nops at it");
+        Check(EntryIs("TestShared.Add", kNops, kNopBytes, 0), "an entry nobody overrides: its nops at it");
     }
 }
 
@@ -104,8 +120,8 @@ void TypedTests() {
     CheckLogged("[ovdouble] server only true client only false", "a server state's engine has the server's functions, not the client's");
     CheckLogged("[ovdouble] unknown nil nil", "an unknown function or module is nil");
     if (D2LuaOv_CanPatch()) {
-        Check(((const uint8_t*)D2LuaOv_Find("TestShared.Add")->pEntry)[0] == 0xE9, "  the entry is patched: a jump to the thunk");
-        Check(EntryIs("TestShared.Plain", kNops, 5, 0), "  an entry nobody overrides is not");
+        Check(IsPatchJump(D2LuaOv_Find("TestShared.Add")->pEntry), "  the entry is patched: a jump to the thunk");
+        Check(EntryIs("TestShared.Plain", kNops, kNopBytes, 0), "  an entry nobody overrides is not");
     }
     auto pAdd = FX(TestShared, Add);
     Check(pAdd(2, 3) == 5, "a thread bound to no state runs the original");
@@ -143,7 +159,7 @@ void TypedTests() {
     D2LuaRt_EndGame(pRt, 1);
     D2LuaRt_Destroy(pRt);
     if (D2LuaOv_CanPatch()) {
-        Check(EntryIs("TestShared.Add", kNops, 5, 0) && D2LuaOv_PatchedCount() == 0,
+        Check(EntryIs("TestShared.Add", kNops, kNopBytes, 0) && D2LuaOv_PatchedCount() == 0,
               "the state destroyed: every entry it patched is restored (the nops back)");
         D2LuaOvJournal j2 = D2LuaOv_JournalTotals();
         Check(j2.nPatches == j2.nRestores && j.nPatches > 0, "  the journal: as many restores as patches");
@@ -239,7 +255,7 @@ void FaultTests() {
         CheckLogged("patch fails after one override", "a patch that raises is logged");
         Check(FX(TestShared, Plain)(1) == 2, "  and keeps none of its overrides");
         if (D2LuaOv_CanPatch()) {
-            Check(EntryIs("TestShared.Plain", kNops, 5, 0), "  its entry is restored");
+            Check(EntryIs("TestShared.Plain", kNops, kNopBytes, 0), "  its entry is restored");
         }
         D2LuaRt_Destroy(pRt);
     }

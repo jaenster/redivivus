@@ -156,5 +156,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(10285, "D2Game.Quests.QUESTS.A5Q5.OBJOP_A5Q5_WorldstoneStairPortal", ::D2Game::Quests::QUESTS::A5Q5::d2lua_ov_10285, 2, "np", "D2ObjectOperateFnArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Game_Quests_A5Q5 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A5Q5 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Game_Quests_A5Q5(&s_tD2LuaOv_D2Game_Quests_A5Q5);
 #endif

@@ -15,5 +15,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2418, "D2Client.UI.Button.__GSHandlerCheck_EH_6ca103", ::D2Client::UI::Button::d2lua_ov_2418, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Client_UI_Button = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Button = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Client_UI_Button(&s_tD2LuaOv_D2Client_UI_Button);
 #endif

@@ -7,10 +7,18 @@
 namespace Fog::Memory { constexpr auto d2lua_ov_13128 = &ComputeSizeClassIndex; }
 namespace Fog::Memory { constexpr auto d2lua_ov_13129 = &FindFirstFreeBit; }
 namespace Fog::Memory { constexpr auto d2lua_ov_13130 = &FindFreeSlotInBitmap; }
+#if defined(_WIN32)
 namespace Fog::Memory { constexpr auto d2lua_ov_13131 = &InsertBlockIntoSortedArray; }
+#endif
+#if defined(_WIN32)
 namespace Fog::Memory { constexpr auto d2lua_ov_13132 = &RemoveBlockFromSortedArray; }
+#endif
+#if defined(_WIN32)
 namespace Fog::Memory { constexpr auto d2lua_ov_13133 = &AllocatePoolBlock; }
+#endif
+#if defined(_WIN32)
 namespace Fog::Memory { constexpr auto d2lua_ov_13134 = &FindOrCreateBlockWithFreeSlots; }
+#endif
 namespace Fog::Memory { constexpr auto d2lua_ov_13135 = &POOL_AllocOverflowBlock; }
 namespace Fog::Memory { constexpr auto d2lua_ov_13136 = &FreeTrackedAllocation; }
 namespace Fog::Memory { constexpr auto d2lua_ov_13137 = &ReallocTrackedAllocation; }
@@ -35,10 +43,18 @@ namespace Fog::Memory { constexpr auto d2lua_ov_13154 = &ReAllocServerMemory; }
 D2LUA_OV_CHECK("Fog.Memory.ComputeSizeClassIndex", ::Fog::Memory::d2lua_ov_13128, "nn");
 D2LUA_OV_CHECK("Fog.Memory.FindFirstFreeBit", ::Fog::Memory::d2lua_ov_13129, "nn");
 D2LUA_OV_CHECK("Fog.Memory.FindFreeSlotInBitmap", ::Fog::Memory::d2lua_ov_13130, "npn");
+#if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Memory.InsertBlockIntoSortedArray", ::Fog::Memory::d2lua_ov_13131, "vpp");
+#endif
+#if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Memory.RemoveBlockFromSortedArray", ::Fog::Memory::d2lua_ov_13132, "vpp");
+#endif
+#if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Memory.AllocatePoolBlock", ::Fog::Memory::d2lua_ov_13133, "ppp");
+#endif
+#if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Memory.FindOrCreateBlockWithFreeSlots", ::Fog::Memory::d2lua_ov_13134, "nppp");
+#endif
 D2LUA_OV_CHECK("Fog.Memory.POOL_AllocOverflowBlock", ::Fog::Memory::d2lua_ov_13135, "ppnpn");
 D2LUA_OV_CHECK("Fog.Memory.FreeTrackedAllocation", ::Fog::Memory::d2lua_ov_13136, "vpppn");
 D2LUA_OV_CHECK("Fog.Memory.ReallocTrackedAllocation", ::Fog::Memory::d2lua_ov_13137, "pppnpn");
@@ -67,10 +83,18 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13128, "Fog.Memory.ComputeSizeClassIndex", ::Fog::Memory::d2lua_ov_13128, 6, "nn", ""),
     D2LUA_OV(13129, "Fog.Memory.FindFirstFreeBit", ::Fog::Memory::d2lua_ov_13129, 6, "nn", ""),
     D2LUA_OV(13130, "Fog.Memory.FindFreeSlotInBitmap", ::Fog::Memory::d2lua_ov_13130, 6, "npn", "uint32_t"),
+#if defined(_WIN32)
     D2LUA_OV(13131, "Fog.Memory.InsertBlockIntoSortedArray", ::Fog::Memory::d2lua_ov_13131, 6, "vpp", "D2PoolBlockStrc|D2PoolManagerStrc"),
+#endif
+#if defined(_WIN32)
     D2LUA_OV(13132, "Fog.Memory.RemoveBlockFromSortedArray", ::Fog::Memory::d2lua_ov_13132, 6, "vpp", "D2PoolBlockStrc|D2PoolManagerStrc"),
+#endif
+#if defined(_WIN32)
     D2LUA_OV(13133, "Fog.Memory.AllocatePoolBlock", ::Fog::Memory::d2lua_ov_13133, 6, "ppp", "LPVOID|D2PoolStrc|D2PoolManagerStrc"),
+#endif
+#if defined(_WIN32)
     D2LUA_OV(13134, "Fog.Memory.FindOrCreateBlockWithFreeSlots", ::Fog::Memory::d2lua_ov_13134, 6, "nppp", "D2PoolBlockStrc|D2PoolManagerStrc|D2PoolStrc"),
+#endif
     D2LUA_OV(13135, "Fog.Memory.POOL_AllocOverflowBlock", ::Fog::Memory::d2lua_ov_13135, 6, "ppnpn", "void|D2PoolManagerStrc|char"),
     D2LUA_OV(13136, "Fog.Memory.FreeTrackedAllocation", ::Fog::Memory::d2lua_ov_13136, 6, "vpppn", "D2PoolManagerStrc|void|char"),
     D2LUA_OV(13137, "Fog.Memory.ReallocTrackedAllocation", ::Fog::Memory::d2lua_ov_13137, 6, "pppnpn", "void|D2PoolManagerStrc|void|char"),
@@ -93,5 +117,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13154, "Fog.Memory.ReAllocServerMemory", ::Fog::Memory::d2lua_ov_13154, 6, "pppnpnn", "void|D2PoolManagerStrc|void|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_Fog_Memory = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_Fog_Memory = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_Fog_Memory(&s_tD2LuaOv_Fog_Memory);
 #endif

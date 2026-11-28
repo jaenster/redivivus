@@ -11,5 +11,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV_REFUSED(538, "D2CMP.TSList_TCELENTRY_TSGetLink_TCELENTRY.DeleteNode", nullptr, 6, "pp", 5),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2CMP_Src_CelCmp_stpl_TCELENTRY = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_CelCmp_stpl_TCELENTRY = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2CMP_Src_CelCmp_stpl_TCELENTRY(&s_tD2LuaOv_D2CMP_Src_CelCmp_stpl_TCELENTRY);
 #endif

@@ -495,5 +495,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5838, "D2Common.Drlg.Path.DRLGPATH_FindPathAStar", ::D2Common::Drlg::Path::d2lua_ov_5838, 6, "npp", "D2DrlgRoomCoordsStrc|D2PathTypeArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Common_Dungeon_Dungeon = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Common_Dungeon_Dungeon = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Common_Dungeon_Dungeon(&s_tD2LuaOv_D2Common_Dungeon_Dungeon);
 #endif

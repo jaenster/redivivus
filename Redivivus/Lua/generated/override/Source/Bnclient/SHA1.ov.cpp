@@ -21,5 +21,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(220, "Bnclient.SHA1.SHA1Final", ::Bnclient::SHA1::d2lua_ov_220, 4, "vpp", "uint8_t|D2BnSha1ContextStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_Bnclient_SHA1 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_Bnclient_SHA1 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_Bnclient_SHA1(&s_tD2LuaOv_Bnclient_SHA1);
 #endif

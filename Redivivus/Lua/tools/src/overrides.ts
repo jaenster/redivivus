@@ -3,7 +3,6 @@
 //   generated/override/<Source unit>.ov.cpp   the unit itself (#included) and its table: an entry
 //                                             per function it defines, built by the templates of
 //                                             d2_lua_override_gen.h from the function's own type
-//   generated/override/index.gen.cpp          the list of the tables
 //   core/redivivus/engine-functions.ts        the engine object's types: engine.<module>.<namespace>.
 //                                             <function> with override((next, ...args) => ...)
 // A mods build compiles each Source unit through its .ov.cpp (CMakeLists.txt), so static functions
@@ -123,6 +122,7 @@ export type Entry = {
     paramTypes: string[];
     address: string;
     inHeader: string | undefined;  // the header defining it (inline functions)
+    extraConditions?: string[];    // conditions its table entry adds (inheritedConditions)
 };
 
 function walk(dir: string, root: string, out: string[]): void {
@@ -145,6 +145,10 @@ function readScan(file: string, cache: Map<string, ScanResult>): ScanResult {
 // The conditions a function's table entry repeats: everything but the generator's include guards.
 function keptConditions(conds: string[]): string[] {
     return conds.filter((c) => !/D2_DEFINED_|_H_?\b|_INCLUDED|#ifndef D2_/.test(c) && c !== "#if 1");
+}
+
+function entryConditions(e: { head: FunctionHead; extraConditions?: string[] }): string[] {
+    return [...keptConditions(e.head.conditions), ...(e.extraConditions ?? [])];
 }
 
 function sanitize(name: string): string {
@@ -208,6 +212,16 @@ export function readTree(root: string): Registry {
             a.push(f);
             defs.set(key, a);
         }
+        // Same-unit definitions by name, for the conditions a function's body inherits from what it calls.
+        const unitDefs = new Map<string, FunctionHead[]>();
+        for (const f of s.functions) {
+            if (!f.definition) continue;
+            const k = f.qualified ? f.name.split("::").pop()! : f.name;
+            const a = unitDefs.get(k) ?? [];
+            a.push(f);
+            unitDefs.set(k, a);
+        }
+        const effective = new Map<FunctionHead, string[]>();
         const used = new Set<FunctionHead>();
         for (const mf of map.functions) {
             let candidates = (defs.get(mf.name) ?? []).filter((h) => !used.has(h));
@@ -236,7 +250,9 @@ export function readTree(root: string): Registry {
                 head = exact ?? sameCount ?? head;
             }
             used.add(head);
-            entries.push(makeEntry(unit, module, head, mf, inHeader, index));
+            const entry = makeEntry(unit, module, head, mf, inHeader, index);
+            entry.extraConditions = inheritedConditions(head, inHeader !== undefined, unitDefs, effective);
+            entries.push(entry);
         }
     }
     // Engine paths: a name that two functions share in one namespace (static helpers of two units,
@@ -255,6 +271,38 @@ export function readTree(root: string): Registry {
     entries.sort((a, b) => (a.unit < b.unit ? -1 : a.unit > b.unit ? 1 : a.head.line - b.head.line));
     entries.forEach((e, i) => (e.id = i));
     return { entries, units, index, unmatched, declared };
+}
+
+// A function the compiler emits only because its table entry takes its address (static, or inline
+// from a header) and that calls, directly or through other such functions, a function of its unit
+// compiled only under conditions it does not sit under itself (a Win32-only helper): on a target
+// without those the table would reference what is not there. Its entry gets those conditions too.
+// effective: per definition, the conditions under which everything it reaches is there (memoised).
+function inheritedConditions(head: FunctionHead, inHeader: boolean, unitDefs: Map<string, FunctionHead[]>,
+                             effective = new Map<FunctionHead, string[]>()): string[] {
+    if (!head.isStatic && !head.isInline && !inHeader) return [];
+    return reach(head, unitDefs, effective, new Set()).filter((c) => !keptConditions(head.conditions).includes(c));
+}
+
+function reach(head: FunctionHead, unitDefs: Map<string, FunctionHead[]>, effective: Map<FunctionHead, string[]>,
+               visiting: Set<FunctionHead>): string[] {
+    const known = effective.get(head);
+    if (known) return known;
+    const out = [...keptConditions(head.conditions)];
+    if (visiting.has(head)) return out;
+    visiting.add(head);
+    for (const name of head.calls ?? []) {
+        const defs = (unitDefs.get(name) ?? []).filter((d) => d !== head);
+        if (defs.length !== 1) continue;  // none (another unit's, always there), or one per branch
+        const g = defs[0];
+        // a callee that is emitted whatever calls it brings only its own conditions; one emitted
+        // because this calls it brings everything it reaches
+        const conds = g.isStatic || g.isInline ? reach(g, unitDefs, effective, visiting) : keptConditions(g.conditions);
+        for (const c of conds) if (!out.includes(c)) out.push(c);
+    }
+    visiting.delete(head);
+    effective.set(head, out);
+    return out;
 }
 
 function makeEntry(unit: string, module: string, head: FunctionHead, mf: MapFunction, inHeader: string | undefined, index: TypeIndex): Entry {
@@ -328,7 +376,7 @@ export function unitCpp(unit: string, entries: Entry[], declared: Map<string, nu
     // Names that need a cast: the same name defined twice in one namespace under the same conditions.
     const count = new Map<string, number>();
     for (const e of entries) {
-        const k = `${e.cppNamespace.join("::")}::${e.head.name}|${keptConditions(e.head.conditions).join("&")}`;
+        const k = `${e.cppNamespace.join("::")}::${e.head.name}|${entryConditions(e).join("&")}`;
         count.set(k, (count.get(k) ?? 0) + 1);
     }
     // One constant per function, in the function's own namespace, so its name and its parameter types
@@ -336,7 +384,7 @@ export function unitCpp(unit: string, entries: Entry[], declared: Map<string, nu
     const ref = (e: Entry) => `${e.cppNamespace.length ? `::${e.cppNamespace.join("::")}::` : "::"}d2lua_ov_${e.id}`;
     for (const e of entries) {
         if (e.refused === REFUSAL.MEMBER || e.refused === REFUSAL.VARIADIC || e.refused === REFUSAL.HEADER_STATIC) continue;
-        const conds = keptConditions(e.head.conditions);
+        const conds = entryConditions(e);
         const k = `${e.cppNamespace.join("::")}::${e.head.name}|${conds.join("&")}`;
         const decl = `constexpr auto d2lua_ov_${e.id} = ${addressExpr(e, (count.get(k) ?? 0) > 1 || (declared.get(e.head.name) ?? 0) > 1)};`;
         const body = e.cppNamespace.length ? [`namespace ${e.cppNamespace.join("::")} { ${decl} }`] : [decl];
@@ -345,7 +393,7 @@ export function unitCpp(unit: string, entries: Entry[], declared: Map<string, nu
     out.push("");
     // The kinds, checked.
     for (const e of entries) {
-        const conds = keptConditions(e.head.conditions);
+        const conds = entryConditions(e);
         if (e.refused === REFUSAL.OK) {
             out.push(...wrapConds(conds, [`D2LUA_OV_CHECK(${cString(e.path)}, ${ref(e)}, ${cString(e.kinds)});`]));
         } else if (e.refused === REFUSAL.BY_VALUE) {
@@ -354,7 +402,7 @@ export function unitCpp(unit: string, entries: Entry[], declared: Map<string, nu
     }
     out.push("", `static const D2LuaOvEntry s_aEntries[] = {`);
     for (const e of entries) {
-        const conds = keptConditions(e.head.conditions);
+        const conds = entryConditions(e);
         const side = e.side;
         let line: string;
         if (e.refused === REFUSAL.OK) {
@@ -367,7 +415,10 @@ export function unitCpp(unit: string, entries: Entry[], declared: Map<string, nu
         out.push(...wrapConds(conds, [line]));
     }
     out.push("    D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),", "};");
-    out.push(`extern const D2LuaOvTable g_tD2LuaOv_${sym} = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };`, "#endif", "");
+    // The table adds itself to the registry before main: a target lists the tables of the units it
+    // compiles, whichever they are.
+    out.push(`static D2LuaOvTable s_tD2LuaOv_${sym} = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };`,
+        `static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_${sym}(&s_tD2LuaOv_${sym});`, "#endif", "");
     return out.join("\n");
 }
 
@@ -378,15 +429,6 @@ function pointees(e: Entry): string {
     const out: string[] = [];
     for (let i = 0; i < e.kinds.length; i++) if ("wpr".includes(e.kinds[i])) out.push(pointee(types[i]));
     return out.join("|");
-}
-
-export function indexCpp(units: string[]): string {
-    const out = [HEADER, "#if D2_FEATURE_MODS", '#include "Redivivus/Lua/d2_lua_override.h"', ""];
-    for (const u of units) out.push(`extern const D2LuaOvTable g_tD2LuaOv_${symbolOf(u)};`);
-    out.push("", "const D2LuaOvTable* const g_apD2LuaOvTables[] = {");
-    for (const u of units) out.push(`    &g_tD2LuaOv_${symbolOf(u)},`);
-    out.push("    nullptr,", "};", "#endif", "");
-    return out.join("\n");
 }
 
 // --- TypeScript -------------------------------------------------------------------------------------------
@@ -543,7 +585,6 @@ export function overrideOutputs(root: string, lua: string): { outputs: Map<strin
     for (const u of units) {
         outputs.set(path.join(lua, "generated/override", u.replace(/\.cpp$/, ".ov.cpp")), unitCpp(u, byUnit.get(u)!, registry.declared));
     }
-    outputs.set(path.join(lua, "generated/override/index.gen.cpp"), indexCpp(units));
     outputs.set(path.join(lua, "core/redivivus/engine-functions.ts"), engineTs(registry.entries));
     return { outputs, registry };
 }
@@ -569,7 +610,6 @@ export function fixtureOutputs(root: string, lua: string): Map<string, string> {
     entries.forEach((e, i) => (e.id = i));
     const out = new Map<string, string>();
     out.set(path.join(lua, "test/generated/d2_lua_override_fixture.ov.cpp"), unitCpp(unit, entries, new Map()));
-    out.set(path.join(lua, "test/generated/d2_lua_override_index.gen.cpp"), indexCpp([unit]));
     return out;
 }
 

@@ -207,5 +207,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7085, "D2DDraw.Renderer.DirectDraw.SetDefaultPerspectiveFactor_Unref_00514050", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7085, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2DDraw_Renderer_DirectDraw = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2DDraw_Renderer_DirectDraw = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2DDraw_Renderer_DirectDraw(&s_tD2LuaOv_D2DDraw_Renderer_DirectDraw);
 #endif

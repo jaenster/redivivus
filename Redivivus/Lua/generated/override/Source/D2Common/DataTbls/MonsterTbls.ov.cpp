@@ -273,5 +273,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5094, "D2Common.DATATBLS.MonsterTbls.TXT_AllocMonsterTables", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_5094, 6, "vp", "D2PoolManagerStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Common_DataTbls_MonsterTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_MonsterTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Common_DataTbls_MonsterTbls(&s_tD2LuaOv_D2Common_DataTbls_MonsterTbls);
 #endif

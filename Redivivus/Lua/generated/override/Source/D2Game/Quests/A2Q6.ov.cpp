@@ -126,5 +126,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9848, "D2Game.Quests.QUESTS.A2Q6.Q14_OnStaffUsedInOrifice", ::D2Game::Quests::QUESTS::A2Q6::d2lua_ov_9848, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Game_Quests_A2Q6 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A2Q6 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Game_Quests_A2Q6(&s_tD2LuaOv_D2Game_Quests_A2Q6);
 #endif

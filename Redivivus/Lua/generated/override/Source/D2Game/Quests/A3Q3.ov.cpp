@@ -90,5 +90,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9957, "D2Game.Quests.QUESTS.A3Q3.Objects_InitFn39_GidbinnAltar", ::D2Game::Quests::QUESTS::A3Q3::d2lua_ov_9957, 2, "vp", "D2ObjectInitFnArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Game_Quests_A3Q3 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A3Q3 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Game_Quests_A3Q3(&s_tD2LuaOv_D2Game_Quests_A3Q3);
 #endif

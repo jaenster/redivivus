@@ -14,7 +14,9 @@
 // AI that is only wrapped); fpMain is a think through the core. The stock entry is still reachable:
 // the lookup with the overlay switched off.
 #if D2_FEATURE_MODS
+#if defined(_WIN32)
 #include <windows.h>
+#endif
 
 #include <stdio.h>
 #include <string.h>

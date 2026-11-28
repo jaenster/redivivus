@@ -27,5 +27,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV_REFUSED(7886, "D2Game.TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0.NewLock", nullptr, 2, "ppp", 5),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Game_Game_stpl_SGAMEDATA = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Game_Game_stpl_SGAMEDATA = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Game_Game_stpl_SGAMEDATA(&s_tD2LuaOv_D2Game_Game_stpl_SGAMEDATA);
 #endif

@@ -87,5 +87,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(1039, "D2Client.Cursor.UI_HandleMousePositionUpdate", ::D2Client::Cursor::d2lua_ov_1039, 4, "vp", "D2UIMouseMsgStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Client_Engine_Cursor = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Client_Engine_Cursor = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Client_Engine_Cursor(&s_tD2LuaOv_D2Client_Engine_Cursor);
 #endif

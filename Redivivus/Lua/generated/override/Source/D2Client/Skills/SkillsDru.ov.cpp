@@ -24,5 +24,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2060, "D2Client.SKILLS.SkillsDru.Skills_CltDoFunc_Dru_Tornado", ::D2Client::SKILLS::SkillsDru::d2lua_ov_2060, 4, "nwnn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Client_Skills_SkillsDru = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Client_Skills_SkillsDru = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Client_Skills_SkillsDru(&s_tD2LuaOv_D2Client_Skills_SkillsDru);
 #endif

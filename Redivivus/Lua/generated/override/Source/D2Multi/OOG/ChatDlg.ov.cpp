@@ -15,5 +15,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(12097, "D2Multi.OOG.ChatDlg.CHATDLG_PrintCallback_SetFlag", ::D2Multi::OOG::ChatDlg::d2lua_ov_12097, 4, "nn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Multi_OOG_ChatDlg = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Multi_OOG_ChatDlg = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Multi_OOG_ChatDlg(&s_tD2LuaOv_D2Multi_OOG_ChatDlg);
 #endif

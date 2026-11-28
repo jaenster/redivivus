@@ -18,5 +18,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(12363, "D2Net.SRC.D2Net.NET_D2GS_CLIENT_FreeAllClientD2Packets", ::D2Net::SRC::D2Net::d2lua_ov_12363, 6, "npp", "LPCRITICAL_SECTION|D2OnePacketClientStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Net_Src_D2Net = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Net_Src_D2Net = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Net_Src_D2Net(&s_tD2LuaOv_D2Net_Src_D2Net);
 #endif

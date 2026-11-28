@@ -9,8 +9,12 @@ namespace Fog::Engine::Application { constexpr auto d2lua_ov_13071 = &DEBUG_GetP
 namespace Fog::Engine::Application { constexpr auto d2lua_ov_13072 = &DEBUG_ParsePEDebugDirectory; }
 #endif
 namespace Fog::Engine::Application { constexpr auto d2lua_ov_13073 = &DEBUG_IsValidDebugDirectorySize; }
+#if defined(_WIN32)
 namespace Fog::Engine::Application { constexpr auto d2lua_ov_13074 = &DEBUG_ParseDebugInfoFromMemory; }
+#endif
+#if defined(_WIN32)
 namespace Fog::Engine::Application { constexpr auto d2lua_ov_13075 = &DEBUG_ParseDebugDataDirectory; }
+#endif
 #if defined(_WIN32)
 namespace Fog::Engine::Application { constexpr auto d2lua_ov_13076 = &DEBUG_ParseModuleHeaders; }
 #endif
@@ -26,7 +30,9 @@ namespace Fog::Engine::Application { constexpr auto d2lua_ov_13079 = &DEBUG_Enum
 #if defined(_WIN32)
 namespace Fog::Engine::Application { constexpr auto d2lua_ov_13080 = &DEBUG_EnumerateModulesViaPEB; }
 #endif
+#if defined(_WIN32)
 namespace Fog::Engine::Application { constexpr auto d2lua_ov_13081 = &DEBUG_EnumerateModules; }
+#endif
 #if defined(_WIN32)
 namespace Fog::Engine::Application { constexpr auto d2lua_ov_13082 = &DEBUG_ExtractDebugDirectory64; }
 #endif
@@ -53,8 +59,12 @@ D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_GetPEImageType", ::Fog::Engine::App
 D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParsePEDebugDirectory", ::Fog::Engine::Application::d2lua_ov_13072, "bppp");
 #endif
 D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_IsValidDebugDirectorySize", ::Fog::Engine::Application::d2lua_ov_13073, "bn");
+#if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseDebugInfoFromMemory", ::Fog::Engine::Application::d2lua_ov_13074, "nnpp");
+#endif
+#if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseDebugDataDirectory", ::Fog::Engine::Application::d2lua_ov_13075, "nnppp");
+#endif
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseModuleHeaders", ::Fog::Engine::Application::d2lua_ov_13076, "npp");
 #endif
@@ -70,7 +80,9 @@ D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModulesViaToolhelp32", ::F
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModulesViaPEB", ::Fog::Engine::Application::d2lua_ov_13080, "bp");
 #endif
+#if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModules", ::Fog::Engine::Application::d2lua_ov_13081, "bp");
+#endif
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ExtractDebugDirectory64", ::Fog::Engine::Application::d2lua_ov_13082, "vnppp");
 #endif
@@ -98,8 +110,12 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13072, "Fog.Engine.Application.DEBUG_ParsePEDebugDirectory", ::Fog::Engine::Application::d2lua_ov_13072, 6, "bppp", "uint32_t|int|short"),
 #endif
     D2LUA_OV(13073, "Fog.Engine.Application.DEBUG_IsValidDebugDirectorySize", ::Fog::Engine::Application::d2lua_ov_13073, 6, "bn", ""),
+#if defined(_WIN32)
     D2LUA_OV(13074, "Fog.Engine.Application.DEBUG_ParseDebugInfoFromMemory", ::Fog::Engine::Application::d2lua_ov_13074, 6, "nnpp", "uint32_t|D2FogDebugModuleEntryStrc"),
+#endif
+#if defined(_WIN32)
     D2LUA_OV(13075, "Fog.Engine.Application.DEBUG_ParseDebugDataDirectory", ::Fog::Engine::Application::d2lua_ov_13075, 6, "nnppp", "uint8_t|uint8_t|D2FogDebugModuleEntryStrc"),
+#endif
 #if defined(_WIN32)
     D2LUA_OV(13076, "Fog.Engine.Application.DEBUG_ParseModuleHeaders", ::Fog::Engine::Application::d2lua_ov_13076, 6, "npp", "D2FogDebugModuleEntryStrc|short"),
 #endif
@@ -115,7 +131,9 @@ static const D2LuaOvEntry s_aEntries[] = {
 #if defined(_WIN32)
     D2LUA_OV(13080, "Fog.Engine.Application.DEBUG_EnumerateModulesViaPEB", ::Fog::Engine::Application::d2lua_ov_13080, 6, "bp", "int"),
 #endif
+#if defined(_WIN32)
     D2LUA_OV(13081, "Fog.Engine.Application.DEBUG_EnumerateModules", ::Fog::Engine::Application::d2lua_ov_13081, 6, "bp", "int"),
+#endif
 #if defined(_WIN32)
     D2LUA_OV(13082, "Fog.Engine.Application.DEBUG_ExtractDebugDirectory64", ::Fog::Engine::Application::d2lua_ov_13082, 6, "vnppp", "uint32_t|uint32_t|uint8_t"),
 #endif
@@ -138,5 +156,6 @@ static const D2LuaOvEntry s_aEntries[] = {
 #endif
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_Fog_Engine_Application = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_Fog_Engine_Application = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_Fog_Engine_Application(&s_tD2LuaOv_Fog_Engine_Application);
 #endif

@@ -12,5 +12,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(8006, "D2Game.ITEMS.Items.MISSILES_RemoveAll", ::D2Game::ITEMS::Items::d2lua_ov_8006, 2, "vp", "SGAMEDATA"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Game_Items_Items = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Game_Items_Items = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Game_Items_Items(&s_tD2LuaOv_D2Game_Items_Items);
 #endif

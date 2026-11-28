@@ -246,5 +246,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(1118, "D2Client.Engine.Gfx.GFX_GetWeatherCurrentTransitionState", ::D2Client::Engine::Gfx::d2lua_ov_1118, 4, "n", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Client_Engine_Gfx = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Client_Engine_Gfx = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Client_Engine_Gfx(&s_tD2LuaOv_D2Client_Engine_Gfx);
 #endif

@@ -33,5 +33,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(596, "D2CMP.SRC.GfxHash.GFX_AllocCacheEntry", ::D2CMP::SRC::GfxHash::d2lua_ov_596, 6, "pppppp", "D2GfxHashEntryStrc|D2PoolManagerStrc|D2GfxHashTableStrc|D2CelCacheBlockStrc|D2GfxDataStrc|D2CelFileCacheEntryStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2CMP_Src_GfxHash = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_GfxHash = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2CMP_Src_GfxHash(&s_tD2LuaOv_D2CMP_Src_GfxHash);
 #endif

@@ -30,7 +30,9 @@
 //  - Fonts are D2Win's: a handle is an index of aFontNames plus one. Every metric and draw selects
 //    the font and restores the one that was selected.
 #if D2_FEATURE_MODS
+#if defined(_WIN32)
 #include <windows.h>
+#endif
 
 #include <stdio.h>
 #include <string.h>
@@ -60,6 +62,7 @@
 #include "Redivivus/Lua/d2_lua.h"
 #include "Redivivus/Lua/d2_lua_hooks.h"
 #include "Redivivus/Lua/d2_lua_override.h"
+#include "Redivivus/Lua/d2_lua_posix.h"
 #include "Redivivus/Lua/d2_lua_runtime.h"
 #include "Redivivus/Lua/d2_lua_ui.h"
 #include "Redivivus/Lua/engine/d2_lua_engine.h"
@@ -536,6 +539,7 @@ bool Restart(void*, std::string& sError) {
 void Relaunch() {
     // Every patched entry is put back first: the process ends, and nothing it overrode stays so.
     D2LuaOv_UndoAll();
+#if defined(_WIN32)
     char szExe[MAX_PATH + 1];
     DWORD n = GetModuleFileNameA(nullptr, szExe, MAX_PATH);
     if (n == 0 || n >= MAX_PATH) {
@@ -561,8 +565,24 @@ void Relaunch() {
     }
     CloseHandle(tProcess.hThread);
     CloseHandle(tProcess.hProcess);
+#else
+    if (!D2LuaPosix_Relaunch()) {
+        D2LUA_LogToGame("[mods] restart: the game could not start itself again; quit and start it by hand");
+        return;
+    }
+#endif
     D2LUA_LogToGame("[mods] restart: started again with the new mod list; this process quits");
 }
+
+#ifndef VK_SHIFT
+#define VK_SHIFT 0x10
+#endif
+#ifndef VK_CONTROL
+#define VK_CONTROL 0x11
+#endif
+#ifndef WHEEL_DELTA
+#define WHEEL_DELTA 120
+#endif
 
 // --- the screen -------------------------------------------------------------------------------------
 
@@ -847,6 +867,7 @@ void D2LuaMenu_PaletteLoaded(void) {
 
 // A restart started this process: wait (at most 20 s) until the one that started it has quit.
 void D2LuaMenu_WaitForPrevious(void) {
+#if defined(_WIN32)
     char sz[32];
     DWORD n = GetEnvironmentVariableA("REDIVIVUS_RESTART_AFTER", sz, sizeof(sz));
     if (n == 0 || n >= sizeof(sz)) {
@@ -859,6 +880,9 @@ void D2LuaMenu_WaitForPrevious(void) {
         WaitForSingleObject(h, 20000);
         CloseHandle(h);
     }
+#else
+    D2LuaPosix_WaitForPrevious();
+#endif
 }
 
 void D2LuaMenu_Shutdown(void) {

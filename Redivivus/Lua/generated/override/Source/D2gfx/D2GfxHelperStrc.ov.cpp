@@ -51,5 +51,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(12878, "D2gfx.fpFillYBufferTable", ::D2gfx::d2lua_ov_12878, 4, "vpnnn", "void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2gfx_D2GfxHelperStrc = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2gfx_D2GfxHelperStrc = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2gfx_D2GfxHelperStrc(&s_tD2LuaOv_D2gfx_D2GfxHelperStrc);
 #endif

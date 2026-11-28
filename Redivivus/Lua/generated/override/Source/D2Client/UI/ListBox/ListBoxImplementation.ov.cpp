@@ -111,5 +111,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2910, "D2Client.UI.ListBox.ListBoxImplementation.OnRightArrow_Unref_00646000", ::D2Client::UI::ListBox::ListBoxImplementation::d2lua_ov_2910, 4, "npp", "ListBoxImplementation|D2UIMouseMsgStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Client_UI_ListBox_ListBoxImplementation = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Client_UI_ListBox_ListBoxImplementation = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Client_UI_ListBox_ListBoxImplementation(&s_tD2LuaOv_D2Client_UI_ListBox_ListBoxImplementation);
 #endif

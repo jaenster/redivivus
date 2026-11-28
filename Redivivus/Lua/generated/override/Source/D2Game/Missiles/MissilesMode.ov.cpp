@@ -435,5 +435,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(8226, "D2Game.MISSILES.MissilesMode.Missiles_SrvHitFunc_NoOp_Unref_00646270", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8226, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Game_Missiles_MissilesMode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Game_Missiles_MissilesMode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Game_Missiles_MissilesMode(&s_tD2LuaOv_D2Game_Missiles_MissilesMode);
 #endif

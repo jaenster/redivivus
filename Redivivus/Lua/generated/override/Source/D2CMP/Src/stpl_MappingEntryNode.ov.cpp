@@ -10,5 +10,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV_REFUSED(753, "D2CMP.TSHashTable_MappingEntryNode_HASHKEY_STRI.Clear_Unref_00604070", nullptr, 6, "v", 5),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2CMP_Src_stpl_MappingEntryNode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_stpl_MappingEntryNode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2CMP_Src_stpl_MappingEntryNode(&s_tD2LuaOv_D2CMP_Src_stpl_MappingEntryNode);
 #endif

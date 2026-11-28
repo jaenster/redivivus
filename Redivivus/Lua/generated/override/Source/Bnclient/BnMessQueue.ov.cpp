@@ -45,5 +45,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(82, "Bnclient._net_sid.NET_SID_CLIENT_GetStateAndClear", ::Bnclient::_net_sid::d2lua_ov_82, 4, "np", "intptr_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_Bnclient_BnMessQueue = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_Bnclient_BnMessQueue = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_Bnclient_BnMessQueue(&s_tD2LuaOv_Bnclient_BnMessQueue);
 #endif

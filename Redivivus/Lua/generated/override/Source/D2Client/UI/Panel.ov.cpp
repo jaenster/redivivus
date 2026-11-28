@@ -195,5 +195,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3010, "D2Client.UI.Panel.Unreferenced_00499de0", ::D2Client::UI::Panel::d2lua_ov_3010, 4, "pn", "D2UiPartyStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Client_UI_Panel = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Panel = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Client_UI_Panel(&s_tD2LuaOv_D2Client_UI_Panel);
 #endif

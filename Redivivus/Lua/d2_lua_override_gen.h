@@ -52,10 +52,16 @@ struct D2LuaOvEntry {
     int nId;
 };
 
-// One generated table (a Source unit's functions), listed in the generated index.
+// One generated table (a Source unit's functions). Each adds itself to the registry from a static
+// constructor (D2LuaOvRegistrar), so the registry holds the tables of whatever units the target
+// compiles.
 struct D2LuaOvTable {
     const D2LuaOvEntry* pEntries;
     int nCount;
+    D2LuaOvTable* pNext;
+};
+struct D2LuaOvRegistrar {
+    explicit D2LuaOvRegistrar(D2LuaOvTable* pTable);
 };
 
 // The frame of one overridden call, on the thunk's stack.
@@ -113,6 +119,8 @@ namespace D2LuaOv {
 // thunk while the function is overridden.
 #if defined(__i386__) || defined(__x86_64__)
 constexpr int kSkip = 5;
+#elif defined(__aarch64__) && defined(__APPLE__)
+constexpr int kSkip = 4;  // the one nop (-fpatchable-function-entry=1,0)
 #else
 constexpr int kSkip = 0;
 #endif

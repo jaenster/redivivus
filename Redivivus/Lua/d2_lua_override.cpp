@@ -33,8 +33,16 @@
 #include <windows.h>
 #include <tlhelp32.h>
 #else
+#include <signal.h>
 #include <sys/mman.h>
 #include <unistd.h>
+#endif
+#if defined(__APPLE__) && defined(__aarch64__)
+#include <dlfcn.h>
+#include <libkern/OSCacheControl.h>
+#include <mach/mach.h>
+#include <pthread.h>
+#define D2LUA_OV_ARM64_MACH 1
 #endif
 
 #include "Redivivus/Lua/d2_lua_api.h"
@@ -54,34 +62,53 @@ struct Registry {
     int nOverridable = 0;
 };
 
-#if defined(__i386__) || defined(__x86_64__)
+#if defined(__i386__) || defined(__x86_64__) || D2LUA_OV_ARM64_MACH
 const bool kCanPatch = true;
 #else
 const bool kCanPatch = false;
 #endif
 
-// The five bytes at an entry the build leaves (five nops), or a long jump an earlier patch left.
+#if D2LUA_OV_ARM64_MACH
+// arm64: the one nop of -fpatchable-function-entry=1,0, or the B an earlier patch left.
+const uint32_t kArmNop = 0xd503201fu;
+inline bool IsArmBranch(uint32_t n) {
+    return (n & 0xfc000000u) == 0x14000000u;
+}
+#endif
+
+// The patch area at an entry the build leaves: five nops (x86) or one (arm64), or the jump an
+// earlier patch left.
 bool HasPatchArea(const void* pEntry) {
     if (!kCanPatch || !pEntry) {
         return false;
     }
+#if D2LUA_OV_ARM64_MACH
+    uint32_t n;
+    memcpy(&n, pEntry, 4);
+    return n == kArmNop || IsArmBranch(n);
+#else
     const uint8_t* p = (const uint8_t*)pEntry;
     return (p[0] == 0x90 && p[1] == 0x90 && p[2] == 0x90 && p[3] == 0x90 && p[4] == 0x90) || p[0] == 0xE9;
+#endif
 }
+
+// The tables, linked by their registrars (constant-initialised head: safe whatever the order of the
+// static constructors).
+D2LuaOvTable* g_pFirstTable = nullptr;
 
 Registry* BuildRegistry() {
     Registry* r = new Registry;
     int nMax = -1;
-    for (const D2LuaOvTable* const* pp = g_apD2LuaOvTables; *pp; pp++) {
-        for (int i = 0; i < (*pp)->nCount; i++) {
-            nMax = std::max(nMax, (*pp)->pEntries[i].nId);
+    for (const D2LuaOvTable* t = g_pFirstTable; t; t = t->pNext) {
+        for (int i = 0; i < t->nCount; i++) {
+            nMax = std::max(nMax, t->pEntries[i].nId);
         }
     }
     r->aById.assign((size_t)(nMax + 1), nullptr);
     r->aRefused.assign((size_t)(nMax + 1), (uint8_t)D2LUA_OV_ABSENT);
-    for (const D2LuaOvTable* const* pp = g_apD2LuaOvTables; *pp; pp++) {
-        for (int i = 0; i < (*pp)->nCount; i++) {
-            const D2LuaOvEntry* e = &(*pp)->pEntries[i];
+    for (const D2LuaOvTable* t = g_pFirstTable; t; t = t->pNext) {
+        for (int i = 0; i < t->nCount; i++) {
+            const D2LuaOvEntry* e = &t->pEntries[i];
             r->aById[(size_t)e->nId] = e;
             uint8_t nWhy = e->nRefused;
             if (nWhy == D2LUA_OV_OK && !HasPatchArea(e->pEntry)) {
@@ -234,10 +261,126 @@ bool StoreQuiesced(uint8_t* pEntry, uint64_t nOld, uint64_t nNew, int* pnRetries
 #endif
 }
 
+#if D2LUA_OV_ARM64_MACH
+// --- arm64 macOS ------------------------------------------------------------------------------------
+//
+// The entry's nop becomes "B thunk" (and back), one aligned 4-byte store: arm64 lets a thread that
+// runs the instruction meanwhile see the old one or the new one, never a mix (B and NOP are among
+// the instructions the architecture allows to be changed under a running thread). What takes care
+// is the page: the executable's text is mapped read-and-execute, signed, and macOS does not map a
+// page writable and executable at once. So the page is made a private read-write copy
+// (VM_PROT_COPY: the copy-on-write the dynamic loader uses for its own fixups), written, made
+// read-and-execute again and its instruction cache invalidated, while every other thread of the
+// task is suspended (one running code on that page would fault while it is not executable). The
+// patching thread itself runs only WriteInstruction then, which lives in a page of its own
+// (__TEXT,__d2ovpatch, page-aligned) and calls the kernel through pointers resolved beforehand
+// (a call through a stub could land on the page being written), with its signals blocked. An
+// ad-hoc signed build without the hardened runtime may run such a page; one with it would need
+// the com.apple.security.cs.allow-unsigned-executable-memory entitlement.
+typedef kern_return_t (*PfnVmProtect)(vm_map_t, vm_address_t, vm_size_t, boolean_t, vm_prot_t);
+typedef void (*PfnIcache)(void*, size_t);
+PfnVmProtect g_pfnVmProtect = nullptr;
+PfnIcache g_pfnIcache = nullptr;
+
+#define D2LUA_OV_PATCH_PAGE __attribute__((section("__TEXT,__d2ovpatch,regular,pure_instructions"), aligned(16384), noinline))
+
+D2LUA_OV_PATCH_PAGE int WriteInstruction(uint32_t* pAt, uint32_t nOld, uint32_t nNew, vm_map_t tTask, vm_address_t nPage,
+                                         vm_size_t nPageSize) {
+    if (g_pfnVmProtect(tTask, nPage, nPageSize, 0, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY) != KERN_SUCCESS) {
+        return 1;
+    }
+    int nResult = 0;
+    uint32_t nExpect = nOld;
+    if (!__atomic_compare_exchange_n(pAt, &nExpect, nNew, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST)) {
+        nResult = 2;
+    }
+    if (g_pfnVmProtect(tTask, nPage, nPageSize, 0, VM_PROT_READ | VM_PROT_EXECUTE) != KERN_SUCCESS) {
+        nResult = 3;
+    }
+    g_pfnIcache(pAt, 4);
+    return nResult;
+}
+
+uintptr_t PageOf(const void* p) {
+    return (uintptr_t)p & ~(uintptr_t)(vm_page_size - 1);
+}
+
+// Store nNew over nOld at pAt with the rest of the task suspended. False when it was not stored.
+bool ArmStoreQuiesced(uint32_t* pAt, uint32_t nOld, uint32_t nNew) {
+    if (!g_pfnVmProtect) {
+        g_pfnVmProtect = (PfnVmProtect)dlsym(RTLD_DEFAULT, "vm_protect");
+        g_pfnIcache = (PfnIcache)dlsym(RTLD_DEFAULT, "sys_icache_invalidate");
+        if (!g_pfnVmProtect || !g_pfnIcache) {
+            g_pfnVmProtect = nullptr;
+            return false;
+        }
+    }
+    // the patcher's own page is never written
+    if (PageOf(pAt) == PageOf((const void*)&WriteInstruction)) {
+        return false;
+    }
+    sigset_t tAll, tWas;
+    sigfillset(&tAll);
+    pthread_sigmask(SIG_SETMASK, &tAll, &tWas);
+    mach_port_t tTask = mach_task_self();
+    thread_act_array_t aThreads = nullptr;
+    mach_msg_type_number_t nThreads = 0;
+    if (task_threads(tTask, &aThreads, &nThreads) != KERN_SUCCESS) {
+        pthread_sigmask(SIG_SETMASK, &tWas, nullptr);
+        return false;
+    }
+    thread_t tSelf = mach_thread_self();
+    // nothing allocates from here until every thread runs again (one of them may hold the heap's lock)
+    uint8_t aSuspended[1024];
+    mach_msg_type_number_t nTracked = nThreads < 1024 ? nThreads : 1024;
+    bool bAll = nThreads <= 1024;
+    for (mach_msg_type_number_t i = 0; i < nTracked; i++) {
+        aSuspended[i] = aThreads[i] != tSelf && thread_suspend(aThreads[i]) == KERN_SUCCESS;
+    }
+    int nResult = bAll ? WriteInstruction(pAt, nOld, nNew, tTask, (vm_address_t)PageOf(pAt), vm_page_size) : 4;
+    for (mach_msg_type_number_t i = 0; i < nTracked; i++) {
+        if (aSuspended[i]) {
+            thread_resume(aThreads[i]);
+        }
+    }
+    for (mach_msg_type_number_t i = 0; i < nThreads; i++) {
+        mach_port_deallocate(tTask, aThreads[i]);
+    }
+    mach_port_deallocate(tTask, tSelf);
+    vm_deallocate(tTask, (vm_address_t)aThreads, nThreads * sizeof(*aThreads));
+    pthread_sigmask(SIG_SETMASK, &tWas, nullptr);
+    return nResult == 0;
+}
+
+// B to the thunk: a signed 26-bit word offset (128 MB either way, which one executable spans).
+bool ArmBranch(const void* pFrom, const void* pTo, uint32_t* pnOut) {
+    intptr_t nDelta = (intptr_t)pTo - (intptr_t)pFrom;
+    if (nDelta & 3) {
+        return false;
+    }
+    intptr_t nWords = nDelta / 4;
+    if (nWords < -(intptr_t)(1 << 25) || nWords >= (intptr_t)(1 << 25)) {
+        return false;
+    }
+    *pnOut = 0x14000000u | ((uint32_t)nWords & 0x03ffffffu);
+    return true;
+}
+#endif
+
 int g_nQuiesceRetries = 0;
 
 bool PatchEntry(int nId, const D2LuaOvEntry* e) {
     (void)nId;
+#if D2LUA_OV_ARM64_MACH
+    uint32_t* pAt = (uint32_t*)e->pEntry;
+    uint32_t nBranch;
+    if (*pAt != kArmNop || !ArmBranch(pAt, e->pThunk, &nBranch) || !ArmStoreQuiesced(pAt, kArmNop, nBranch)) {
+        return false;
+    }
+    g_nPatched++;
+    g_tJournal.nPatches++;
+    return true;
+#endif
     uint8_t* pEntry = (uint8_t*)e->pEntry;
     intptr_t nRel = (intptr_t)e->pThunk - ((intptr_t)pEntry + 5);
     if (nRel != (intptr_t)(int32_t)nRel) {
@@ -268,6 +411,16 @@ bool PatchEntry(int nId, const D2LuaOvEntry* e) {
 // one inside the jump does not exist (a jump is one instruction), one past it is in the thunk, which
 // stays.
 void RestoreEntry(const D2LuaOvEntry* e) {
+#if D2LUA_OV_ARM64_MACH
+    uint32_t* pAt = (uint32_t*)e->pEntry;
+    uint32_t nWas = *pAt;
+    if (IsArmBranch(nWas)) {
+        ArmStoreQuiesced(pAt, nWas, kArmNop);
+    }
+    g_nPatched--;
+    g_tJournal.nRestores++;
+    return;
+#endif
     uint8_t* pEntry = (uint8_t*)e->pEntry;
     unsigned long nProtect = 0;
     if (!MakeWritable(pEntry, 8, &nProtect)) {
@@ -707,6 +860,15 @@ int Lua_Next(lua_State* L) {
 }
 
 }  // namespace
+
+D2LuaOvRegistrar::D2LuaOvRegistrar(D2LuaOvTable* pTable) {
+    pTable->pNext = g_pFirstTable;
+    g_pFirstTable = pTable;
+}
+
+const D2LuaOvTable* D2LuaOv_FirstTable(void) {
+    return g_pFirstTable;
+}
 
 // --- the thunk's side -----------------------------------------------------------------------------------
 

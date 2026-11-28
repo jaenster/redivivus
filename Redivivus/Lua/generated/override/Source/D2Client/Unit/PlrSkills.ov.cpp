@@ -156,5 +156,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(4433, "D2Client.UNIT.PlrSkills.PLRSKILLS_DrawUnitShadow_Thunk", ::D2Client::UNIT::PlrSkills::d2lua_ov_4433, 4, "vw", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Client_Unit_PlrSkills = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Client_Unit_PlrSkills = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Client_Unit_PlrSkills(&s_tD2LuaOv_D2Client_Unit_PlrSkills);
 #endif

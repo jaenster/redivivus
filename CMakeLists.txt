@@ -160,9 +160,6 @@ if(NOT REDIVIVUS_LOUD)
 endif()
 if(NOT REDIVIVUS_MODS)
     list(FILTER D2_SOURCES EXCLUDE REGEX "^${D2_SUPPORT}/Lua/")
-else()
-    # The list of the override tables, part of the Redivivus module.
-    list(APPEND D2_SOURCES "${D2_SUPPORT}/Lua/generated/override/index.gen.cpp")
 endif()
 
 # A mods build compiles each Source unit that has an override table through that table

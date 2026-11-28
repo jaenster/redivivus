@@ -16,13 +16,21 @@ namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5279 = &DRLGLOGIC_
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5280 = &DRLGLOGIC_FillTileGridFlags; }
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5281 = &DRLGLOGIC_BuildCoordRegions; }
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5282 = &AllocDrlgCoordList; }
+#if D2_ARCH_X64 || D2_ARCH_ARM64
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5283 = &DRLGLOGIC_GetRoomCoordListAt; }
+#endif
+#if D2_ARCH_X64 || D2_ARCH_ARM64
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5284 = &DRLGLOGIC_GetRoomCoordIndexAt; }
+#endif
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5285 = &DRLG_ROOMEX_GetGridIndex; }
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5286 = &DRLGLOGIC_GetCoordListFromSubtilePos; }
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5287 = static_cast<D2RoomCoordListStrc * (__fastcall *)(D2RoomExStrc *)>(&GetCoordList); }
+#if D2_ARCH_X64 || D2_ARCH_ARM64
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5288 = &DRLGLOGIC_LinkCoordListEntry; }
+#endif
+#if D2_ARCH_X64 || D2_ARCH_ARM64
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5289 = &DRLGLOGIC_LinkBorderCoordLists; }
+#endif
 namespace D2Common::Drlg::DrlgLogic { constexpr auto d2lua_ov_5290 = &DRLGLOGIC_BuildRoomCoordList; }
 
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_PopulateGridCoordIndices", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5271, "vp");
@@ -37,13 +45,21 @@ D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_SetGridWallFlags", ::D2Common:
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_FillTileGridFlags", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5280, "vp");
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_BuildCoordRegions", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5281, "vpp");
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.AllocDrlgCoordList", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5282, "vp");
+#if D2_ARCH_X64 || D2_ARCH_ARM64
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_GetRoomCoordListAt", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5283, "ppnn");
+#endif
+#if D2_ARCH_X64 || D2_ARCH_ARM64
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_GetRoomCoordIndexAt", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5284, "npnn");
+#endif
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLG_ROOMEX_GetGridIndex", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5285, "npnn");
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_GetCoordListFromSubtilePos", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5286, "ppnn");
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.GetCoordList", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5287, "pp");
+#if D2_ARCH_X64 || D2_ARCH_ARM64
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_LinkCoordListEntry", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5288, "vppnn");
+#endif
+#if D2_ARCH_X64 || D2_ARCH_ARM64
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_LinkBorderCoordLists", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5289, "vp");
+#endif
 D2LUA_OV_CHECK("D2Common.Drlg.DrlgLogic.DRLGLOGIC_BuildRoomCoordList", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5290, "vpppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
@@ -59,15 +75,24 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5280, "D2Common.Drlg.DrlgLogic.DRLGLOGIC_FillTileGridFlags", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5280, 6, "vp", "D2RoomExStrc"),
     D2LUA_OV(5281, "D2Common.Drlg.DrlgLogic.DRLGLOGIC_BuildCoordRegions", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5281, 6, "vpp", "D2RoomExStrc|D2DrlgCoordListStrc"),
     D2LUA_OV(5282, "D2Common.Drlg.DrlgLogic.AllocDrlgCoordList", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5282, 6, "vp", "D2RoomExStrc"),
+#if D2_ARCH_X64 || D2_ARCH_ARM64
     D2LUA_OV(5283, "D2Common.Drlg.DrlgLogic.DRLGLOGIC_GetRoomCoordListAt", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5283, 6, "ppnn", "D2RoomCoordListStrc|D2RoomExStrc"),
+#endif
+#if D2_ARCH_X64 || D2_ARCH_ARM64
     D2LUA_OV(5284, "D2Common.Drlg.DrlgLogic.DRLGLOGIC_GetRoomCoordIndexAt", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5284, 6, "npnn", "D2RoomExStrc"),
+#endif
     D2LUA_OV(5285, "D2Common.Drlg.DrlgLogic.DRLG_ROOMEX_GetGridIndex", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5285, 6, "npnn", "D2RoomExStrc"),
     D2LUA_OV(5286, "D2Common.Drlg.DrlgLogic.DRLGLOGIC_GetCoordListFromSubtilePos", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5286, 6, "ppnn", "D2RoomCoordListStrc|D2RoomExStrc"),
     D2LUA_OV(5287, "D2Common.Drlg.DrlgLogic.GetCoordList", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5287, 6, "pp", "D2RoomCoordListStrc|D2RoomExStrc"),
+#if D2_ARCH_X64 || D2_ARCH_ARM64
     D2LUA_OV(5288, "D2Common.Drlg.DrlgLogic.DRLGLOGIC_LinkCoordListEntry", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5288, 6, "vppnn", "D2RoomExStrc|D2RoomExStrc"),
+#endif
+#if D2_ARCH_X64 || D2_ARCH_ARM64
     D2LUA_OV(5289, "D2Common.Drlg.DrlgLogic.DRLGLOGIC_LinkBorderCoordLists", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5289, 6, "vp", "D2RoomExStrc"),
+#endif
     D2LUA_OV(5290, "D2Common.Drlg.DrlgLogic.DRLGLOGIC_BuildRoomCoordList", ::D2Common::Drlg::DrlgLogic::d2lua_ov_5290, 6, "vpppp", "D2RoomExStrc|D2DrlgGridStrc|D2DrlgGridStrc|D2DrlgGridStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Common_Drlg_DrlgLogic = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_DrlgLogic = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Common_Drlg_DrlgLogic(&s_tD2LuaOv_D2Common_Drlg_DrlgLogic);
 #endif

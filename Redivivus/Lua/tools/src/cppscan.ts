@@ -22,6 +22,7 @@ export type FunctionHead = {
     definition: boolean;     // a body follows (else a declaration)
     conditions: string[];    // the #if lines it sits under, outermost first
     line: number;
+    calls?: string[];        // a definition: the names its body calls (identifiers before "(")
 };
 
 export type ScanResult = {
@@ -85,7 +86,13 @@ export function blank(src: string): string {
     return out.join("");
 }
 
-type Scope = { kind: "namespace" | "linkage" | "other"; name?: string };
+type Scope = { kind: "namespace" | "linkage" | "other"; name?: string; fn?: FunctionHead; start?: number };
+
+function callsIn(body: string): string[] {
+    const out = new Set<string>();
+    for (const m of body.matchAll(/\b([A-Za-z_]\w*)\s*\(/g)) out.add(m[1]);
+    return [...out];
+}
 
 const CONVS = ["__fastcall", "__stdcall", "__thiscall", "__cdecl"] as const;
 
@@ -302,7 +309,10 @@ export function scan(src: string): ScanResult {
         if (!atNamespaceScope()) {
             // inside a body or a record: only braces matter
             if (c === "{") scopes.push({ kind: "other" });
-            else if (c === "}") scopes.pop();
+            else if (c === "}") {
+                const sc = scopes.pop();
+                if (sc?.fn) sc.fn.calls = callsIn(text.slice(sc.start!, i));
+            }
             i++;
             continue;
         }
@@ -313,7 +323,7 @@ export function scan(src: string): ScanResult {
                 if (parsed) functions.push({ ...parsed, namespace: nsPath(), conditions: a.conds, line: a.line, definition: true });
             }
             alternatives = [];
-            scopes.push({ kind: "other" });
+            scopes.push({ kind: "other", fn: functions[functions.length - 1], start: i });
             i++;
             bufLine = line;
             continue;
@@ -329,15 +339,17 @@ export function scan(src: string): ScanResult {
             } else {
                 const parsed = /\)\s*(const|noexcept|override|final|throw\s*\(\s*\))*\s*$/.test(head) && !/^(struct|class|union|enum)\b/.test(head)
                     ? parseHead(head) : null;
+                let fn: FunctionHead | undefined;
                 if (parsed) {
-                    functions.push({ ...parsed, namespace: nsPath(), conditions: [...conds], line: bufLine, definition: true });
+                    fn = { ...parsed, namespace: nsPath(), conditions: [...conds], line: bufLine, definition: true };
+                    functions.push(fn);
                 } else {
                     const rec = /^(?:typedef\s+)?(?:D2_PACKED_BEGIN\s+)?(struct|class|union)\s+(?:__attribute__\s*\(\([^)]*\)\)\s*)?(\w+)/.exec(head);
                     if (rec) records.add(rec[2]);
                     const en = /^(?:typedef\s+)?enum\s+(?:class\s+|struct\s+)?(\w+)/.exec(head);
                     if (en) enums.add(en[1]);
                 }
-                scopes.push({ kind: "other" });
+                scopes.push({ kind: "other", fn, start: i });
             }
             buf = "";
             i++;

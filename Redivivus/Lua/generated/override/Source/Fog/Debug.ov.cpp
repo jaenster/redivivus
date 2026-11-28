@@ -92,12 +92,16 @@ namespace Fog::Debug { constexpr auto d2lua_ov_13042 = &EnumerateModulesToolhelp
 #if defined(_WIN32)
 namespace Fog::Debug { constexpr auto d2lua_ov_13043 = &EnumerateModulesPsapi; }
 #endif
+#if defined(_WIN32)
 namespace Fog::Debug { constexpr auto d2lua_ov_13044 = &EnumerateAndLogModules; }
+#endif
 namespace Fog::Debug { constexpr auto d2lua_ov_13045 = &FindModuleContainingAddress; }
 #if defined(_WIN32)
 namespace Fog::Debug { constexpr auto d2lua_ov_13046 = &DumpAnnotatedStackMemory; }
 #endif
+#if defined(_WIN32)
 namespace Fog::Debug { constexpr auto d2lua_ov_13047 = &LoadSymbolsForAllModules; }
+#endif
 namespace Fog::Debug { constexpr auto d2lua_ov_13048 = &FILETOOLS_GetExecutableFolderPath; }
 #if defined(_WIN32)
 namespace Fog::Debug { constexpr auto d2lua_ov_13049 = &BuildSymbolSearchPath; }
@@ -230,12 +234,16 @@ D2LUA_OV_CHECK("Fog.Debug.EnumerateModulesToolhelp32", ::Fog::Debug::d2lua_ov_13
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.EnumerateModulesPsapi", ::Fog::Debug::d2lua_ov_13043, "pp");
 #endif
+#if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.EnumerateAndLogModules", ::Fog::Debug::d2lua_ov_13044, "ppn");
+#endif
 D2LUA_OV_CHECK("Fog.Debug.FindModuleContainingAddress", ::Fog::Debug::d2lua_ov_13045, "pnp");
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.DumpAnnotatedStackMemory", ::Fog::Debug::d2lua_ov_13046, "vppp");
 #endif
+#if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.LoadSymbolsForAllModules", ::Fog::Debug::d2lua_ov_13047, "ppn");
+#endif
 D2LUA_OV_CHECK("Fog.Debug.FILETOOLS_GetExecutableFolderPath", ::Fog::Debug::d2lua_ov_13048, "npn");
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.BuildSymbolSearchPath", ::Fog::Debug::d2lua_ov_13049, "pp");
@@ -369,12 +377,16 @@ static const D2LuaOvEntry s_aEntries[] = {
 #if defined(_WIN32)
     D2LUA_OV(13043, "Fog.Debug.EnumerateModulesPsapi", ::Fog::Debug::d2lua_ov_13043, 6, "pp", "D2FogModuleNodeStrc|HANDLE"),
 #endif
+#if defined(_WIN32)
     D2LUA_OV(13044, "Fog.Debug.EnumerateAndLogModules", ::Fog::Debug::d2lua_ov_13044, 6, "ppn", "D2FogModuleNodeStrc|HANDLE"),
+#endif
     D2LUA_OV(13045, "Fog.Debug.FindModuleContainingAddress", ::Fog::Debug::d2lua_ov_13045, 6, "pnp", "D2FogModuleNodeStrc|D2FogModuleNodeStrc"),
 #if defined(_WIN32)
     D2LUA_OV(13046, "Fog.Debug.DumpAnnotatedStackMemory", ::Fog::Debug::d2lua_ov_13046, 6, "vppp", "HANDLE|CONTEXT|D2FogModuleNodeStrc"),
 #endif
+#if defined(_WIN32)
     D2LUA_OV(13047, "Fog.Debug.LoadSymbolsForAllModules", ::Fog::Debug::d2lua_ov_13047, 6, "ppn", "D2FogModuleNodeStrc|HANDLE"),
+#endif
     D2LUA_OV(13048, "Fog.Debug.FILETOOLS_GetExecutableFolderPath", ::Fog::Debug::d2lua_ov_13048, 6, "npn", "LPSTR"),
 #if defined(_WIN32)
     D2LUA_OV(13049, "Fog.Debug.BuildSymbolSearchPath", ::Fog::Debug::d2lua_ov_13049, 6, "pp", "char|char"),
@@ -420,5 +432,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13070, "Fog.Debug.__GSHandlerCheck_EH_6ca6c5", ::Fog::Debug::d2lua_ov_13070, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_Fog_Debug = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_Fog_Debug = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_Fog_Debug(&s_tD2LuaOv_Fog_Debug);
 #endif

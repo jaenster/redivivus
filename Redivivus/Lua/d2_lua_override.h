@@ -33,9 +33,8 @@
 struct D2LuaRuntime;
 struct lua_State;
 
-// The registry of this executable: the generated tables (null-terminated list), set by the generated
-// index (the game's) or the host test's own.
-extern const D2LuaOvTable* const g_apD2LuaOvTables[];
+// The registry of this executable: the generated tables, each added by its own registrar before main.
+const D2LuaOvTable* D2LuaOv_FirstTable(void);
 
 // How many functions the registry holds, and how many of them can be overridden. Built on first use.
 int D2LuaOv_Count(void);

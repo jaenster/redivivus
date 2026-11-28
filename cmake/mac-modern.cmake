@@ -40,6 +40,15 @@
 
 option(REDIVIVUS_OPENGL
     "Link the D2OpenGL renderer into d2_modern as video mode 5 (-opengl), defining D2_RENDERER_OPENGL=1." ON)
+# REDIVIVUS_MODS: the mod runtime (Redivivus/Lua on LuaJIT, 3rdparty/luajit) linked into d2_modern,
+# every game unit compiled with D2_FEATURE_MODS=1, each Source unit that has an override table
+# compiled through it (Redivivus/Lua/generated/override/<unit>.ov.cpp, which #includes the unit),
+# and one nop at every function entry of the game's units (-fpatchable-function-entry=1,0): the
+# instruction an override replaces with a branch to its thunk (Redivivus/Lua/d2_lua_override.h).
+# Off, nothing of it is built and every object is what it is without the option.
+option(REDIVIVUS_MODS
+    "Mods: the mod runtime (Redivivus/Lua, on LuaJIT from 3rdparty/luajit) in d2_modern, every game unit compiled with D2_FEATURE_MODS=1." OFF)
+option(REDIVIVUS_MODS_PATCHABLE "Mods: patchable function entries, which function overrides need." ON)
 
 set(D2_MODERN_MODULES
     D2Common D2CMP D2Lang D2Game D2Client Fog Storm D2Win D2gfx D2Sound D2Net D2Launch D2Hell
@@ -69,6 +78,22 @@ file(GLOB _ogl_sources CONFIGURE_DEPENDS LIST_DIRECTORIES false
 list(FILTER _ogl_sources EXCLUDE REGEX "/Source/D2OpenGL/Src/MacSdkOnWin32\\.cpp$")
 list(REMOVE_DUPLICATES D2_MODERN_SOURCES)
 list(SORT D2_MODERN_SOURCES)
+if(REDIVIVUS_MODS)
+    # Each Source unit with an override table is compiled through it, in its place.
+    set(_mapped)
+    foreach(_src IN LISTS D2_MODERN_SOURCES)
+        set(_ov "")
+        if(_src MATCHES "^${CMAKE_SOURCE_DIR}/(Source/.*)\\.cpp$")
+            set(_ov "${CMAKE_SOURCE_DIR}/Redivivus/Lua/generated/override/${CMAKE_MATCH_1}.ov.cpp")
+        endif()
+        if(_ov AND EXISTS "${_ov}")
+            list(APPEND _mapped "${_ov}")
+        else()
+            list(APPEND _mapped "${_src}")
+        endif()
+    endforeach()
+    set(D2_MODERN_SOURCES ${_mapped})
+endif()
 
 # Every directory of the shared tree that holds headers, as in the Windows build, less the
 # Mac-only and renderer trees whose globals.h would shadow (the renderer's units find their
@@ -108,6 +133,9 @@ function(d2_modern_game_setup _target)
     if(REDIVIVUS_OPENGL)
         target_compile_definitions(${_target} PRIVATE D2_RENDERER_OPENGL=1)
     endif()
+    if(REDIVIVUS_MODS)
+        target_compile_definitions(${_target} PRIVATE D2_FEATURE_MODS=1)
+    endif()
     target_compile_options(${_target} PRIVATE
         ${_d2_arch_flags}
         -g -fwrapv -fpascal-strings
@@ -118,6 +146,50 @@ endfunction()
 
 add_library(d2_modern_objs OBJECT EXCLUDE_FROM_ALL ${D2_MODERN_SOURCES})
 d2_modern_game_setup(d2_modern_objs)
+if(REDIVIVUS_MODS)
+    if(REDIVIVUS_MODS_PATCHABLE)
+        # One nop at each entry of the game's functions: an override stores a B to its thunk over it
+        # (a single aligned instruction, which arm64 lets a running thread meet half-written never).
+        target_compile_options(d2_modern_objs PRIVATE -fpatchable-function-entry=1,0)
+    endif()
+    # LuaJIT, built by its own Makefile for arm64 macOS (cmake/luajit.cmake).
+    set(D2_ROOT "${CMAKE_SOURCE_DIR}")
+    include("${CMAKE_SOURCE_DIR}/cmake/luajit.cmake")
+    # The host (Redivivus/Lua and its generated glue), nothing of it overridable (no patch area).
+    # Most of it is plain C++ that reads no game header, compiled as the host test compiles it; the
+    # units that reach the engine (d2_lua.cpp, engine/, the enum checks) get the game's flags with
+    # the C++ library read ahead of the Win32 surface (Redivivus/Lua/d2_lua_posix_prelude.h). The
+    # two an overridden call runs through are optimised, as in the Windows build.
+    file(GLOB _lua_host_sources CONFIGURE_DEPENDS LIST_DIRECTORIES false
+        "${CMAKE_SOURCE_DIR}/Redivivus/Lua/*.cpp" "${CMAKE_SOURCE_DIR}/Redivivus/Lua/generated/*.cpp"
+        "${CMAKE_SOURCE_DIR}/Redivivus/Lua/engine/*.cpp")
+    set(_lua_engine_sources ${_lua_host_sources})
+    list(FILTER _lua_engine_sources INCLUDE REGEX "/Redivivus/Lua/(d2_lua\\.cpp|engine/.*|generated/.*_asserts\\.gen\\.cpp)$")
+    add_library(d2_modern_lua_objs OBJECT EXCLUDE_FROM_ALL ${_lua_host_sources})
+    set_target_properties(d2_modern_lua_objs PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS ON)
+    target_include_directories(d2_modern_lua_objs PRIVATE "${CMAKE_SOURCE_DIR}" "${D2_LUAJIT_OUT}/src")
+    # The tree's header directories only for the units that read game headers: some hold headers
+    # named as system ones.
+    set_property(SOURCE ${_lua_engine_sources} APPEND PROPERTY INCLUDE_DIRECTORIES ${D2_MODERN_INCLUDE_DIRS})
+    target_compile_definitions(d2_modern_lua_objs PRIVATE
+        D2_OS_MAC=1 D2_BACKEND_POSIX=1 D2_MAC_CARBON=0 D2_TARGET_CLIENT=1 D2_FEATURE_MODS=1)
+    if(REDIVIVUS_OPENGL)
+        target_compile_definitions(d2_modern_lua_objs PRIVATE D2_RENDERER_OPENGL=1)
+    endif()
+    target_compile_options(d2_modern_lua_objs PRIVATE ${_d2_arch_flags} -g -fwrapv)
+    set_source_files_properties(${_lua_engine_sources} PROPERTIES COMPILE_OPTIONS
+        "-include;${CMAKE_SOURCE_DIR}/Redivivus/Lua/d2_lua_posix_prelude.h;-include;${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h;-fpascal-strings;-Wno-ignored-attributes;-Wno-writable-strings;-Wno-deprecated-declarations")
+    add_dependencies(d2_modern_lua_objs luajit_make)
+    set_source_files_properties("${CMAKE_SOURCE_DIR}/Redivivus/Lua/d2_lua_override.cpp" "${CMAKE_SOURCE_DIR}/Redivivus/Lua/d2_lua_host.cpp"
+        PROPERTIES COMPILE_OPTIONS -O2)
+    set(_lua_objs $<TARGET_OBJECTS:d2_modern_lua_objs>)
+    include("${CMAKE_SOURCE_DIR}/cmake/lua-api.cmake")
+    if(D2_LUA_API_CHECK)
+        add_dependencies(d2_modern_objs ${D2_LUA_API_CHECK})
+    endif()
+    # The host's own test program, natively (d2_lua_host_test).
+    add_subdirectory("${CMAKE_SOURCE_DIR}/Redivivus/Lua/test" "${CMAKE_BINARY_DIR}/lua-host-test")
+endif()
 add_library(d2_modern_opengl_objs OBJECT EXCLUDE_FROM_ALL ${_ogl_sources})
 d2_modern_game_setup(d2_modern_opengl_objs)
 # OpenGL.framework is deprecated on macOS but present; its headers' notes are silenced here only.
@@ -258,9 +330,12 @@ if(SDL3_FOUND)
     endif()
     add_executable(d2_modern EXCLUDE_FROM_ALL
         $<TARGET_OBJECTS:d2_modern_objs> $<TARGET_OBJECTS:d2_uni_objs> $<TARGET_OBJECTS:d2_win32posix_kernel>
-        ${_posix_rest_objs} $<TARGET_OBJECTS:d2_modern_link_deps> ${_media_objs} ${_ogl_objs})
+        ${_posix_rest_objs} $<TARGET_OBJECTS:d2_modern_link_deps> ${_media_objs} ${_ogl_objs} ${_lua_objs})
     set_target_properties(d2_modern PROPERTIES OUTPUT_NAME "Diablo II")
     target_link_libraries(d2_modern PRIVATE SDL3::SDL3 "-framework OpenGL" ${_posix_frameworks})
+    if(REDIVIVUS_MODS)
+        target_link_libraries(d2_modern PRIVATE luajit)
+    endif()
     # The tree's packed records keep 1.14d's offsets, and on a 64-bit target the pointers in
     # their static tables (the Txt field definitions, the DRLG level data, the chat forms)
     # fall on 4-byte boundaries. Chained fixups cannot rebase a pointer that is not 8-byte

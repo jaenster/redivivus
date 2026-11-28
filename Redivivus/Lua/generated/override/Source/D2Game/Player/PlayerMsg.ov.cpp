@@ -456,5 +456,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9322, "D2Game.PLAYER.PlayerMsg.SendPlayerStopAndAtributeUpdate", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9322, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Game_Player_PlayerMsg = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Game_Player_PlayerMsg = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Game_Player_PlayerMsg(&s_tD2LuaOv_D2Game_Player_PlayerMsg);
 #endif

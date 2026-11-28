@@ -3,7 +3,9 @@
 // d2_lua.h and d2_lua_boot.h. Called from PreInitApplication (Source/Game/Main.cpp) right after
 // ERRORMANAGER_InitErrorManager has started the log writer, and once ApplicationMain returns.
 #if D2_FEATURE_MODS
+#if defined(_WIN32)
 #include <windows.h>
+#endif
 #include <stdio.h>
 #include <string.h>
 
@@ -12,6 +14,7 @@
 #include "Redivivus/Lua/d2_lua_json.h"
 #include "Redivivus/Lua/d2_lua_mods.h"
 #include "Redivivus/Lua/d2_lua_override.h"
+#include "Redivivus/Lua/d2_lua_posix.h"
 #include "Redivivus/Lua/generated/d2_lua_api_main.gen.h"
 #include "Source/Fog/Src/LogManager.h"
 
@@ -54,6 +57,8 @@ extern "C" void D2LUA_Boot(void) {
         return;
     }
     D2LuaMenu_WaitForPrevious();
+#if defined(_WIN32)
+    const char* const kSep = "\\";
     char szPath[MAX_PATH + 32];
     DWORD nLen = GetModuleFileNameA(nullptr, szPath, MAX_PATH);
     if (nLen == 0 || nLen >= MAX_PATH) {
@@ -68,17 +73,26 @@ extern "C" void D2LUA_Boot(void) {
         D2LUA_LogToGame("[mods] no mods directory beside the executable; no mods");
         return;
     }
+#else
+    const char* const kSep = "/";
+    std::string sModsDir, sTried;
+    if (!D2LuaPosix_ModsDir(&sModsDir, &sTried)) {
+        D2LUA_LogToGame(("[mods] no mods directory (looked at " + sTried + "); no mods").c_str());
+        return;
+    }
+    const char* szPath = sModsDir.c_str();
+#endif
     try {
         D2LuaBootDesc tDesc;
         tDesc.aRoots.push_back(szPath);
-        tDesc.sSettingsFile = std::string(szPath) + "\\settings.json";
-        tDesc.sModListFile = std::string(szPath) + "\\mod-list.json";
+        tDesc.sSettingsFile = std::string(szPath) + kSep + "settings.json";
+        tDesc.sModListFile = std::string(szPath) + kSep + "mod-list.json";
         s_sSettingsFile = tDesc.sSettingsFile;
         tDesc.aApis.push_back(&g_D2LuaApi_main);
         tDesc.pfnLog = D2LUA_LogToGame;
         s_pBoot = new D2LuaBootResult;
         D2LuaBoot_Run(tDesc, *s_pBoot);
-        ReadRawGrants(std::string(szPath) + "\\unsafe-mods.json", s_pBoot->aRawGrant);
+        ReadRawGrants(std::string(szPath) + kSep + "unsafe-mods.json", s_pBoot->aRawGrant);
         D2LUA_LogToGame(D2LuaOv_Summary().c_str());
         std::string sNoEntry = D2LuaOv_NoEntryList(40);
         if (!sNoEntry.empty()) {

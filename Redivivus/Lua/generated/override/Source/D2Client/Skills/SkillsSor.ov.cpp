@@ -60,5 +60,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2173, "D2Client.SKILLS.SkillsSor.Skills_CltDoFunc_Sor_RandomRadiusMissile", ::D2Client::SKILLS::SkillsSor::d2lua_ov_2173, 4, "nwnn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Client_Skills_SkillsSor = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Client_Skills_SkillsSor = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Client_Skills_SkillsSor(&s_tD2LuaOv_D2Client_Skills_SkillsSor);
 #endif

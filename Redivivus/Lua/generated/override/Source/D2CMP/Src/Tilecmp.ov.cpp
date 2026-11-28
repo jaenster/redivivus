@@ -96,5 +96,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(701, "D2CMP.SRC.Tilecmp.TILECMP_ShallowCopyZeroPointers", ::D2CMP::SRC::Tilecmp::d2lua_ov_701, 6, "vppp", "D2TileLibraryHeaderStrc|void|size_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2CMP_Src_Tilecmp = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_Tilecmp = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2CMP_Src_Tilecmp(&s_tD2LuaOv_D2CMP_Src_Tilecmp);
 #endif

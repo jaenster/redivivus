@@ -75,5 +75,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(290, "Bnclient.NET_SID_CLIENT_SetupIDEAKey", ::Bnclient::d2lua_ov_290, 4, "vnnp", "uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_Bnclient_grid = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_Bnclient_grid = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_Bnclient_grid(&s_tD2LuaOv_Bnclient_grid);
 #endif

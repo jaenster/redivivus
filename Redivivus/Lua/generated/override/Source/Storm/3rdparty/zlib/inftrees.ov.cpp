@@ -12,5 +12,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13632, "Storm._3rdparty.zlib.inftrees.inflate_table", ::Storm::_3rdparty::zlib::inftrees::d2lua_ov_13632, 6, "nnpnppp", "uint16_t|inflate_code|uint32_t|uint16_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_Storm_3rdparty_zlib_inftrees = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_Storm_3rdparty_zlib_inftrees = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_Storm_3rdparty_zlib_inftrees(&s_tD2LuaOv_Storm_3rdparty_zlib_inftrees);
 #endif

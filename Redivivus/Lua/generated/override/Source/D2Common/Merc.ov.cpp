@@ -48,5 +48,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(6280, "D2Common.Merc.RollMercStats", ::D2Common::Merc::d2lua_ov_6280, 6, "nnwnnnp", "D2UnitStrc|D2HirelingHireData"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
-extern const D2LuaOvTable g_tD2LuaOv_D2Common_Merc = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1 };
+static D2LuaOvTable s_tD2LuaOv_D2Common_Merc = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
+static const D2LuaOvRegistrar s_tD2LuaOvRegistrar_D2Common_Merc(&s_tD2LuaOv_D2Common_Merc);
 #endif
