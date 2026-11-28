@@ -16,6 +16,10 @@ void PauseDevice(IDirectSound* pDirectSound, bool bPause);
 void Mix(IDirectSound* pDirectSound, float* pOut, int nFrames);
 // The mix rate: the primary buffer's format, 22050 until SetFormat sets it.
 int MixRate(IDirectSound* pDirectSound);
+// A 3D buffer's two levels from its position in the listener's frame (x right, y up, z ahead):
+// the distance model and the pan, before its volume and cone (DirectSound.cpp's header).
+void Spatialise(const float aRelative[3], float fMinDistance, float fMaxDistance, float fRolloff, bool bMuteAtMax,
+                float* pfLeft, float* pfRight);
 
 }  // namespace Win32PosixDirectSound
 

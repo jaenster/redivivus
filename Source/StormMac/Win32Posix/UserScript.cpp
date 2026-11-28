@@ -27,6 +27,7 @@
 //   <ms> menu <title>           choose the menu bar's item with this title, as a click does
 //   <ms> place <x> <y>          move the window to x,y of the screen in points, as dragging its
 //                               title bar does
+//   <ms> exit <code>            call exit(code) on the main thread, as the game's fatal paths do
 // The file is read again while the game runs: a line appended later as `+<ms> <verb> ...` runs
 // that long after it is read, so a run can be driven step by step (append, wait for the shot,
 // look, append). At most kMaxSteps steps are kept. The input goes through the same translation
@@ -244,6 +245,9 @@ void RunScript() {
                 fprintf(stderr, "Win32Posix: script: no menu item \"%s\"\n", t.szArg);
             }
 #endif
+        } else if (!strcmp(t.szVerb, "exit")) {
+            // The game's fatal path: exit() from the main thread while its other threads run.
+            exit(atoi(t.szArg));
         } else if (!pWnd) {
             fprintf(stderr, "Win32Posix: script: no main window yet\n");
         } else if (!strcmp(t.szVerb, "move")) {

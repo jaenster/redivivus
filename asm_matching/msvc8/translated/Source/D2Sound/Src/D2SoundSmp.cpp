@@ -1026,6 +1026,29 @@ DWORD __stdcall D2SOUNDSMP_SoundUpdateThreadProc(void * lpThreadParam) {
     } while (true);
 }
 
+#if !defined(_WIN32) && D2_BACKEND_POSIX
+// Ours, in neither 1.14d build. exit() runs the C runtime's exit handlers while this thread
+// still runs, and Fog's EXIT_AtExit (registered at Fog's start, so run after this one) frees the
+// memory pools gpSoundSampleList and the music sample live in (Memory::FreeMemoryPool): the
+// thread then reads freed memory (SIGSEGV in SOUND_IsAmbientStreaming on a fatal exit(-1)).
+// 1.14d has the same order (its CRT is in the exe; ExitProcess ends the other threads only after
+// the handlers), the window is just short there. Suspending every thread before the handlers
+// instead would stall them: EXIT_AtExit waits up to 30 s for Fog's log writer thread
+// (StopLogWriterThread). So this thread alone is stopped first, as SOUND_StopSoundThread does,
+// unless exit() came from this thread itself; the wait is bounded, since an exit() made while
+// the main thread holds gSoundSmpCs would keep this thread from finishing its pass.
+static DWORD gdwSoundThreadId = 0;
+
+static void SOUNDSMP_StopSoundThreadAtExit() {
+    if (!(ghSoundThread && ghSoundThreadStopEvent) || GetCurrentThreadId() == gdwSoundThreadId) {
+        return;
+    }
+
+    SetEvent(ghSoundThreadStopEvent);
+    WaitForSingleObject(ghSoundThread, 2000);
+}
+#endif
+
 // 1.14d mac: 002e849a
 void __stdcall SOUNDSMP_CreateSoundThread() {
     DWORD dwThreadId;
@@ -1039,6 +1062,14 @@ void __stdcall SOUNDSMP_CreateSoundThread() {
     ghSoundThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)D2SOUNDSMP_SoundUpdateThreadProc, (LPVOID)0x0, 0, &dwThreadId, "sSampleThreadProc");
 #else
     /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ ghSoundThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)D2SOUNDSMP_SoundUpdateThreadProc, (LPVOID)0x0, 0, &dwThreadId);
+#endif
+#if !defined(_WIN32) && D2_BACKEND_POSIX
+    static bool bStopAtExitRegistered = false;
+    gdwSoundThreadId = dwThreadId;
+    if (!bStopAtExitRegistered) {
+      bStopAtExitRegistered = true;
+      atexit(SOUNDSMP_StopSoundThreadAtExit);
+    }
 #endif
 }
 

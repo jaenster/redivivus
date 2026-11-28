@@ -67,13 +67,34 @@ struct DS3DVtbl {
     HRESULT (*QueryInterface)(void*, GUID*, void**);
     ULONG (*AddRef)(void*);
     ULONG (*Release)(void*);
-    void* aGet[9];
-    void* aSet[4];
+    void* aGet[7];
+    HRESULT (*GetPosition)(void*, float*);
+    void* GetVelocity;
+    void* aSet[1];
+    HRESULT (*SetConeAngles)(void*, DWORD, DWORD, DWORD);
+    HRESULT (*SetConeOrientation)(void*, float, float, float, DWORD);
+    HRESULT (*SetConeOutsideVolume)(void*, LONG, DWORD);
     HRESULT (*SetMaxDistance)(void*, float, DWORD);
     HRESULT (*SetMinDistance)(void*, float, DWORD);
-    void* SetMode;
+    HRESULT (*SetMode)(void*, DWORD, DWORD);
     HRESULT (*SetPosition)(void*, float, float, float, DWORD);
     void* SetVelocity;
+};
+// IDirectSound3DListener, 18 slots.
+struct DS3DLVtbl {
+    HRESULT (*QueryInterface)(void*, GUID*, void**);
+    ULONG (*AddRef)(void*);
+    ULONG (*Release)(void*);
+    void* aGet[7];
+    void* aSet[3];
+    HRESULT (*SetOrientation)(void*, float, float, float, float, float, float, DWORD);
+    HRESULT (*SetPosition)(void*, float, float, float, DWORD);
+    HRESULT (*SetRolloffFactor)(void*, float, DWORD);
+    void* SetVelocity;
+    HRESULT (*CommitDeferredSettings)(void*);
+};
+struct DS3DL {
+    DS3DLVtbl* lpVtbl;
 };
 struct DS3D {
     DS3DVtbl* lpVtbl;
@@ -104,6 +125,7 @@ struct DeviceCaps {
 constexpr HRESULT kInvalidParam = (HRESULT)0x80070057;
 constexpr HRESULT kControlUnavail = (HRESULT)0x8878001E;
 constexpr HRESULT kNoInterface = (HRESULT)0x80004002;
+GUID gIID_Listener = {0x279AFA84, 0x4981, 0x11CE, {0xA5, 0x21, 0x00, 0x20, 0xAF, 0x0B, 0xE5, 0x60}};
 GUID gIID_3D = {0x279AFA86, 0x4981, 0x11CE, {0xA5, 0x21, 0x00, 0x20, 0xAF, 0x0B, 0xE5, 0x60}};
 GUID gIID_KsPropertySet = {0x31EFAC30, 0x515C, 0x11D0, {0xA9, 0xAA, 0x00, 0xAA, 0x00, 0x61, 0xBE, 0x93}};
 
@@ -122,6 +144,12 @@ void CheckEq(long nGot, long nWant, const char* szWhat) {
 }
 void CheckNear(double fGot, double fWant, double fTolerance, const char* szWhat) {
     Check(fabs(fGot - fWant) <= fTolerance, szWhat, fGot, fWant);
+}
+
+double NowSeconds() {
+    struct timespec tNow;
+    clock_gettime(CLOCK_MONOTONIC, &tNow);
+    return (double)tNow.tv_sec + (double)tNow.tv_nsec * 1e-9;
 }
 
 void SleepMs(int nMs) {
@@ -329,6 +357,185 @@ void TestMixer(DS* pDS, IDirectSound* pDevice) {
     Win32PosixDirectSound::PauseDevice(pDevice, false);
 }
 
+// The 3D math alone: the distance model and the pan (DirectSound.cpp's header).
+void TestSpatialise() {
+    float fLeft, fRight;
+    auto Run = [&](float x, float y, float z, float fMin, float fMax, float fRolloff, bool bMute) {
+        float a[3] = {x, y, z};
+        Win32PosixDirectSound::Spatialise(a, fMin, fMax, fRolloff, bMute, &fLeft, &fRight);
+    };
+    Run(0, 0, 1, 2, 100, 1, false);
+    CheckNear(fLeft, 1.0, 1e-6, "inside the minimum distance: left");
+    CheckNear(fRight, 1.0, 1e-6, "inside the minimum distance: right");
+    Run(0, 0, 4, 2, 100, 1, false);
+    CheckNear(fLeft, 0.5, 1e-6, "twice the minimum distance: -6 dB");
+    Run(0, 0, 4, 2, 100, 2, false);
+    CheckNear(fRight, 0.25, 1e-6, "rolloff 2: -12 dB");
+    Run(0, 0, 400, 2, 100, 1, false);
+    CheckNear(fLeft, 0.02, 1e-6, "held at the maximum distance");
+    Run(0, 0, 400, 2, 100, 1, true);
+    CheckNear(fLeft + fRight, 0.0, 1e-9, "muted past the maximum distance");
+    Run(-3, 0, 0, 2, 100, 1, false);
+    CheckNear(fLeft, 2.0 / 3.0, 1e-6, "90 degrees left: the left side");
+    CheckNear(fRight, 0.0, 1e-9, "90 degrees left: right silent");
+    Run(1, 0, 1, 2, 100, 1, false);
+    CheckNear(fLeft, 1.0 - sqrt(0.5), 1e-6, "45 degrees right: left at 1 - sin 45");
+    CheckNear(fRight, 1.0, 1e-6, "45 degrees right: right full");
+    Run(1, 0, -1, 2, 100, 1, false);
+    CheckNear(fLeft, 1.0 - sqrt(0.5), 1e-6, "135 degrees right pans as 45");
+    Run(0, 5, 1, 2, 100, 1, false);
+    CheckNear(fLeft, 2.0 / sqrt(26.0), 1e-6, "above: the height counts for the distance");
+    CheckNear(fLeft, fRight, 1e-9, "above: centred, the vertical axis ignored");
+    Run(0, 0, 0, 2, 100, 1, false);
+    CheckNear(fLeft, 1.0, 1e-6, "at the listener: centred, full");
+    CheckNear(fRight, 1.0, 1e-6, "at the listener: right");
+    // The game's own numbers (SOUND_CalculateUnitDirection, D2Client Sound.cpp): a unit at the
+    // right edge of an 800-wide screen is x = 400/320, z = 640/320, min 2, max 100.
+    Run(1.25f, 0, 2, 2, 100, 1, false);
+    double fDistance = sqrt(1.25 * 1.25 + 4.0);
+    CheckNear(fRight, 2.0 / fDistance, 1e-6, "screen edge: right side");
+    CheckNear(fLeft, 2.0 / fDistance * (1.0 - 1.25 / fDistance), 1e-6, "screen edge: left side");
+}
+
+// A 3D buffer through the COM interfaces, as D2Sound drives it: the hardware voices, the levels
+// mixed, the listener, deferred settings, the modes and the cone.
+void TestSpatial(DS* pDS, IDirectSound* pDevice, DSB* pPrimary) {
+    Win32PosixDirectSound::PauseDevice(pDevice, true);
+    SleepMs(50);
+    DeviceCaps tCaps;
+    memset(&tCaps, 0, sizeof(tCaps));
+    tCaps.dwSize = 0x60;
+    pDS->lpVtbl->GetCaps(pDS, &tCaps);
+    DWORD nVoices = tCaps.aRest[(0x2c - 0x14) / 4];
+    Check(nVoices >= 16, "at least the 16 hardware 3D buffers D2Sound needs", nVoices, 16);
+    CheckEq(tCaps.aRest[(0x38 - 0x14) / 4], nVoices, "all of them free");
+
+    // D2Sound's 3D sample: 0xa0 | 0x14 (volume, frequency, 3D, hardware), mono.
+    WAVEFORMATEX tMono16 = Format(1, 16, 22050);
+    DSB* pBuffer = CreateBuffer(pDS, 0xb4, &tMono16, 200);
+    Check(pBuffer != nullptr, "create D2Sound's 3D sample buffer");
+    if (!pBuffer) {
+        return;
+    }
+    pDS->lpVtbl->GetCaps(pDS, &tCaps);
+    CheckEq(tCaps.aRest[(0x38 - 0x14) / 4], nVoices - 1, "a hardware buffer takes a voice");
+    BufferCaps tBufferCaps;
+    memset(&tBufferCaps, 0, sizeof(tBufferCaps));
+    tBufferCaps.dwSize = sizeof(tBufferCaps);
+    pBuffer->lpVtbl->GetCaps(pBuffer, &tBufferCaps);
+    CheckEq(tBufferCaps.dwFlags & 0xc, 0x4, "reported in hardware");
+    Fill16(pBuffer, 200, 16384);
+    DS3D* p3D = nullptr;
+    CheckEq(pBuffer->lpVtbl->QueryInterface(pBuffer, &gIID_3D, (void**)&p3D), 0, "the 3D interface");
+    DS3DL* pListener = nullptr;
+    CheckEq(pPrimary->lpVtbl->QueryInterface(pPrimary, &gIID_Listener, (void**)&pListener), 0,
+            "the listener from a 3D primary buffer");
+    if (!p3D || !pListener) {
+        return;
+    }
+    // SOUNDSMP_Reset's distances.
+    p3D->lpVtbl->SetMaxDistance(p3D, 100.0f, 0);
+    p3D->lpVtbl->SetMinDistance(p3D, 2.0f, 0);
+    pBuffer->lpVtbl->Play(pBuffer, 0, 0, 1);
+
+    // (2, 0, 2): distance 2.83, -3 dB; 45 degrees right.
+    p3D->lpVtbl->SetPosition(p3D, 2.0f, 0.0f, 2.0f, 0);
+    Win32PosixDirectSound::Mix(pDevice, gaMix, 4);
+    double fGain = 2.0 / sqrt(8.0);
+    CheckNear(gaMix[0], 0.5 * fGain * (1.0 - sqrt(0.5)), 1e-5, "3D mix: left");
+    CheckNear(gaMix[1], 0.5 * fGain, 1e-5, "3D mix: right");
+    // The volume still applies on top.
+    pBuffer->lpVtbl->SetVolume(pBuffer, -600);
+    Win32PosixDirectSound::Mix(pDevice, gaMix, 4);
+    CheckNear(gaMix[1], 0.5 * fGain * pow(10.0, -0.3), 1e-5, "3D mix with volume -600");
+    pBuffer->lpVtbl->SetVolume(pBuffer, 0);
+
+    // Deferred: nothing moves until CommitDeferredSettings.
+    p3D->lpVtbl->SetPosition(p3D, -4.0f, 0.0f, 0.0f, 1);
+    Win32PosixDirectSound::Mix(pDevice, gaMix, 4);
+    CheckNear(gaMix[1], 0.5 * fGain, 1e-5, "a deferred position waits");
+    float aPosition[3] = {0, 0, 0};
+    p3D->lpVtbl->GetPosition(p3D, aPosition);
+    CheckNear(aPosition[0], 2.0, 1e-6, "GetPosition reads the current setting");
+    CheckEq(pListener->lpVtbl->CommitDeferredSettings(pListener), 0, "CommitDeferredSettings");
+    Win32PosixDirectSound::Mix(pDevice, gaMix, 4);
+    CheckNear(gaMix[0], 0.25, 1e-5, "committed: 90 degrees left, -6 dB");
+    CheckNear(gaMix[1], 0.0, 1e-9, "committed: right silent");
+
+    // The listener turned to face +x: a source at (0, 0, 4) is now on its left.
+    p3D->lpVtbl->SetPosition(p3D, 0.0f, 0.0f, 4.0f, 0);
+    pListener->lpVtbl->SetOrientation(pListener, 1, 0, 0, 0, 1, 0, 0);
+    Win32PosixDirectSound::Mix(pDevice, gaMix, 4);
+    CheckNear(gaMix[0], 0.25, 1e-5, "turned listener: on the left");
+    CheckNear(gaMix[1], 0.0, 1e-9, "turned listener: right silent");
+    pListener->lpVtbl->SetOrientation(pListener, 0, 0, 1, 0, 1, 0, 0);
+    // The listener moved next to the source.
+    pListener->lpVtbl->SetPosition(pListener, 0.0f, 0.0f, 3.0f, 0);
+    Win32PosixDirectSound::Mix(pDevice, gaMix, 4);
+    CheckNear(gaMix[0], 0.5, 1e-5, "moved listener: inside the minimum distance");
+    pListener->lpVtbl->SetPosition(pListener, 0.0f, 0.0f, 0.0f, 0);
+    pListener->lpVtbl->SetRolloffFactor(pListener, 2.0f, 0);
+    Win32PosixDirectSound::Mix(pDevice, gaMix, 4);
+    CheckNear(gaMix[0], 0.125, 1e-5, "rolloff 2 at twice the minimum distance");
+    pListener->lpVtbl->SetRolloffFactor(pListener, 1.0f, 0);
+
+    // Head-relative: the position is the listener's own, wherever it stands.
+    pListener->lpVtbl->SetPosition(pListener, 50.0f, 0.0f, 0.0f, 0);
+    p3D->lpVtbl->SetMode(p3D, 1, 0);
+    p3D->lpVtbl->SetPosition(p3D, 4.0f, 0.0f, 0.0f, 0);
+    Win32PosixDirectSound::Mix(pDevice, gaMix, 4);
+    CheckNear(gaMix[1], 0.25, 1e-5, "head-relative: right, -6 dB");
+    CheckNear(gaMix[0], 0.0, 1e-9, "head-relative: left silent");
+    // Disabled: no 3D processing.
+    p3D->lpVtbl->SetMode(p3D, 2, 0);
+    Win32PosixDirectSound::Mix(pDevice, gaMix, 4);
+    CheckNear(gaMix[0], 0.5, 1e-5, "3D disabled: left");
+    CheckNear(gaMix[1], 0.5, 1e-5, "3D disabled: right");
+    p3D->lpVtbl->SetMode(p3D, 0, 0);
+    pListener->lpVtbl->SetPosition(pListener, 0.0f, 0.0f, 0.0f, 0);
+
+    // The cone: pointing away from the listener, outside the outside angle, -20 dB.
+    p3D->lpVtbl->SetPosition(p3D, 0.0f, 0.0f, 1.0f, 0);
+    p3D->lpVtbl->SetConeOrientation(p3D, 0.0f, 0.0f, 1.0f, 0);
+    CheckEq(p3D->lpVtbl->SetConeAngles(p3D, 90, 180, 0), 0, "SetConeAngles");
+    p3D->lpVtbl->SetConeOutsideVolume(p3D, -2000, 0);
+    Win32PosixDirectSound::Mix(pDevice, gaMix, 4);
+    CheckNear(gaMix[0], 0.05, 1e-5, "outside the cone: -20 dB");
+    p3D->lpVtbl->SetConeOrientation(p3D, 0.0f, 0.0f, -1.0f, 0);
+    Win32PosixDirectSound::Mix(pDevice, gaMix, 4);
+    CheckNear(gaMix[0], 0.5, 1e-5, "inside the cone: full");
+    CheckEq(p3D->lpVtbl->SetConeAngles(p3D, 200, 100, 0), kInvalidParam, "inside angle above outside");
+
+    pListener->lpVtbl->Release(pListener);
+    p3D->lpVtbl->Release(p3D);
+    pBuffer->lpVtbl->Release(pBuffer);
+    pDS->lpVtbl->GetCaps(pDS, &tCaps);
+    CheckEq(tCaps.aRest[(0x38 - 0x14) / 4], nVoices, "the voice comes back with the buffer");
+
+    // The voices run out as on a card: one more hardware buffer than there are is refused.
+    DSB* apVoices[256] = {};
+    DWORD nMade = 0;
+    while (nMade < 256) {
+        HRESULT hResult;
+        apVoices[nMade] = CreateBuffer(pDS, 0xb4, &tMono16, 64, &hResult);
+        if (!apVoices[nMade]) {
+            CheckEq(hResult, (long)(HRESULT)0x8878000A, "DSERR_ALLOCATED when the voices are taken");
+            break;
+        }
+        nMade++;
+    }
+    CheckEq(nMade, nVoices, "as many hardware buffers as voices");
+    DSB* pSoftware = CreateBuffer(pDS, 0xe0, &tMono16, 64);
+    Check(pSoftware != nullptr, "a software buffer still fits");
+    if (pSoftware) {
+        pSoftware->lpVtbl->Release(pSoftware);
+    }
+    for (DWORD i = 0; i < nMade; i++) {
+        apVoices[i]->lpVtbl->Release(apVoices[i]);
+    }
+    Win32PosixDirectSound::PauseDevice(pDevice, false);
+}
+
 // A 441 Hz tone, looping, through the device stream in real time.
 void TestTone(DS* pDS) {
     const DWORD nRate = 22050;
@@ -348,26 +555,39 @@ void TestTone(DS* pDS) {
     pTone->lpVtbl->Unlock(pTone, p1, n1, nullptr, 0);
     pTone->lpVtbl->SetVolume(pTone, -1200);
     CheckEq(pTone->lpVtbl->Play(pTone, 0, 0, 1), 0, "play the tone");
+    // The cursor against a monotonic clock: a sleep on a loaded machine (a shared CI runner)
+    // overruns, so the audio played is compared with the time that actually went by. An
+    // interval longer than half the buffer can hide a whole wrap, so it is left out of both
+    // sums rather than counted short.
     DWORD dwLast = PlayCursor(pTone);
+    double fLast = NowSeconds();
+    double fStart = fLast;
     int nWraps = 0;
     DWORD dwAdvanced = 0;
-    for (int i = 0; i < 40; i++) {
+    double fMeasured = 0.0;
+    while (fMeasured < 1.0 && NowSeconds() - fStart < 10.0) {
         SleepMs(25);
         DWORD dwNow = PlayCursor(pTone);
+        double fNow = NowSeconds();
         Check(dwNow < nFrames * 2, "cursor inside the buffer", dwNow, nFrames * 2);
         Check(dwNow % 2 == 0, "cursor on a frame", dwNow, 0);
-        if (dwNow < dwLast) {
-            nWraps++;
-            dwAdvanced += nFrames * 2 - dwLast + dwNow;
-        } else {
-            dwAdvanced += dwNow - dwLast;
+        DWORD dwStep = dwNow < dwLast ? nFrames * 2 - dwLast + dwNow : dwNow - dwLast;
+        if (fNow - fLast < 0.125) {
+            nWraps += dwNow < dwLast;
+            dwAdvanced += dwStep;
+            fMeasured += fNow - fLast;
         }
         dwLast = dwNow;
+        fLast = fNow;
     }
-    // A second of play: four times round a quarter-second buffer, give or take the device's
-    // buffering.
+    // A second of measured play (ten at most of wall time): the quarter-second buffer wrapped
+    // about four times, and the audio
+    // played matches the time measured, give or take the device's buffering (it pulls in
+    // blocks, so a short window runs ahead or behind by a block or two).
     Check(nWraps >= 2, "the looping tone wrapped", nWraps, 4);
-    CheckNear((double)dwAdvanced / (nRate * 2), 1.0, 0.5, "seconds played in a second");
+    Check(fMeasured >= 0.5, "enough short intervals to measure", fMeasured, 1.0);
+    double fPlayed = (double)dwAdvanced / (nRate * 2);
+    CheckNear(fPlayed, fMeasured, 0.25 + 0.25 * fMeasured, "seconds played against seconds elapsed");
     CheckEq(Status(pTone), 5, "tone still looping");
     pTone->lpVtbl->Stop(pTone);
     DWORD dwStopped = PlayCursor(pTone);
@@ -395,14 +615,14 @@ int main() {
     BufferDesc tPrimaryDesc;
     memset(&tPrimaryDesc, 0, sizeof(tPrimaryDesc));
     tPrimaryDesc.dwSize = sizeof(tPrimaryDesc);
-    tPrimaryDesc.dwFlags = 1;
+    tPrimaryDesc.dwFlags = 0x11;  // D2Sound's 3D primary buffer: DSBCAPS_PRIMARYBUFFER | DSBCAPS_CTRL3D
     DSB* pPrimary = nullptr;
     CheckEq(pDS->lpVtbl->CreateSoundBuffer(pDS, &tPrimaryDesc, (void**)&pPrimary, nullptr), 0, "create the primary");
     DeviceCaps tCaps;
     memset(&tCaps, 0, sizeof(tCaps));
     tCaps.dwSize = 0x60;
     CheckEq(pDS->lpVtbl->GetCaps(pDS, &tCaps), 0, "device GetCaps");
-    CheckEq(tCaps.aRest[(0x2c - 0x14) / 4], 0, "no hardware 3D buffers");
+    Check(tCaps.aRest[(0x2c - 0x14) / 4] >= 16, "the 16 hardware 3D buffers D2Sound's 3D mixer needs");
     CheckEq(tCaps.dwPrimaryBuffers, 1, "one primary buffer");
     WAVEFORMATEX tPrimaryFormat = Format(2, 16, 0x5622);
     CheckEq(pPrimary->lpVtbl->SetFormat(pPrimary, &tPrimaryFormat), 0, "primary SetFormat");
@@ -413,6 +633,8 @@ int main() {
     CheckEq(pPrimary->lpVtbl->Play(pPrimary, 0, 0, 1), 0, "primary Play");
 
     TestMixer(pDS, (IDirectSound*)pDS);
+    TestSpatialise();
+    TestSpatial(pDS, (IDirectSound*)pDS, pPrimary);
     TestTone(pDS);
 
     CheckEq(pPrimary->lpVtbl->Release(pPrimary), 0, "release the primary");
