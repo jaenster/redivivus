@@ -88,7 +88,14 @@ static intptr_t ITEMMOD_GetPropertyFromAffix(D2MagicAffixTxt * pMagicAffixLine, 
       return (intptr_t)pModEntry;
       case 1:
         if (nNumber < 0xc) {
+          // pMagicAffixLine is a QualityItems.txt row here: &mod[-2].min and &mod[-1].min of an
+          // affix line are its two mods at +0x0C and +0x1C. nNumber is unsigned, so nNumber - 2
+          // wraps; in 32 bits the address wraps with it, in 64 bits it lands 64 GiB past the row.
+#if D2_ARCH_X86
           return (intptr_t)&pMagicAffixLine->mod[nNumber - 2].min;
+#else
+          return (intptr_t)&pMagicAffixLine->mod[(int32_t)nNumber - 2].min;
+#endif
         }
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81);
       exit(-1);
