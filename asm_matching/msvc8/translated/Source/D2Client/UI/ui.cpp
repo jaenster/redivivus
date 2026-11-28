@@ -7559,6 +7559,9 @@ void __stdcall DRAW_ConfigControlsMenu() {
 
     D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ScreenSizeX - (ScreenSizeX - 0x26c) / 2 - 0x1f, (WindowSizeY - 0x1a4) / 2 + 0x131, -1, DRAW_SOLID, nullptr);
     nTmpX = 0;
+#if D2_ARCH_X86
+    // aBounds - 4 is the entry's nTabId (the active button's text colour), aBounds - 10 its
+    // nLabelStringId; 0x1a is sizeof(D2UIConfigTabEntryStrc) with a 4-byte pfnAction.
     nColByteOff = 0;
     do {
       if (nTmpX == gnUICtrlConfigActiveButton) {
@@ -7574,6 +7577,25 @@ void __stdcall DRAW_ConfigControlsMenu() {
       nColByteOff += 0x1a;
       nTmpX++;
     } while (nColByteOff < 0x4e);
+#else
+    // The byte walk above breaks twice with 64-bit pointers: nColByteOff is unsigned, so
+    // nColByteOff - 4 and - 10 are 4 GiB past the table instead of wrapping back, and the
+    // stride 0x1a is the 32-bit record size; pfnAction grows by 4 bytes, so nTabId and
+    // nLabelStringId of entries 1 and 2 are read out of the function pointers.
+    do {
+      if (nTmpX == gnUICtrlConfigActiveButton) {
+        nColor_lcl = g_UIConfigTabTable[nTmpX].nTabId;
+      } else {
+        nColor_lcl = 4;
+      }
+
+      nTmpY = *(int*)&g_UIConfigTabTable[nTmpX].aBounds[0];
+      bBold = 0;
+      nTmpWidth = (WindowSizeY - 0x1a4) / 2 + 0x15f;
+      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(g_UIConfigTabTable[nTmpX].nLabelStringId), nTmpY + 10, nTmpWidth, nColor_lcl, bBold);
+      nTmpX++;
+    } while (nTmpX < (int)(sizeof(g_UIConfigTabTable) / sizeof(g_UIConfigTabTable[0])));
+#endif
 
     dwTickCount = GetTickCount();
     if (dwTickCount < gdwUICtrlConfigKeyBindTimestamp + 2000) {
