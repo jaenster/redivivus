@@ -8710,7 +8710,7 @@ void __fastcall MISSILE_CltDoFn54_AnyaCenter(D2UnitStrc * pUnit) {
       int nCount;
       if (!nFrame) {
         CastAttack(pOwner, MISSILE_AnyaIcemagic, nPosX, nPosY, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
-        nCount = nFrame + 8;
+        nCount = 8;
       } else if (nFrame < 0x32) {
         nCount = 8;
       } else {
@@ -8743,7 +8743,7 @@ void __fastcall MISSILE_CltDoFn54_AnyaCenter(D2UnitStrc * pUnit) {
     }
 
     if (nFrame == 5) {
-      GAME::View::SetShake(nFrame - 2, 600, 4000, 3000);
+      GAME::View::SetShake(3, 600, 4000, 3000);
     }
 
     if (nFrame < 200 && !(nFrame % 7)) {
