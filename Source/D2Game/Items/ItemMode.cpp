@@ -2035,26 +2035,17 @@ static void ITEMMODE_RestoreSelectedSkills(D2UnitStrc * pUnit, int * pnSnapshot)
 
 // 1.14d mac: 001b9a12
 int32_t __fastcall ITEMMODE_CheckItemRequirements(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    D2UnitStrc* pEquippedItem;
-    eD2ItemTypes eItemType;
-    uint32_t bIsOfType;
-    D2InventoryStrc* pInventory;
     BOOL bMeetsEquipReqs = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pUnit2, pUnit, 0, nullptr, nullptr, nullptr);
-    int32_t nQuiverCheck;
-    nQuiverCheck = bMeetsEquipReqs ? D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit2) : 0;
-    if (!nQuiverCheck) {
-      return bMeetsEquipReqs;
-    }
+    if (bMeetsEquipReqs && D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit2)) {
+      D2InventoryStrc* pInventory = pUnit->pInventory;
+      D2UnitStrc* pEquippedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
+      if (pEquippedItem == pUnit2) {
+        pEquippedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
+      }
 
-    pInventory = pUnit->pInventory;
-    pEquippedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-    if (pEquippedItem == pUnit2) {
-      pEquippedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-    }
-
-    bIsOfType = pEquippedItem ? (eItemType = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit2), D2Common::ITEMS::Items::ITEMS_IsA(pEquippedItem, eItemType)) : 0;
-    if (!bIsOfType) {
-      return 0;
+      if (!pEquippedItem || !D2Common::ITEMS::Items::ITEMS_IsA(pEquippedItem, D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit2))) {
+        bMeetsEquipReqs = 0;
+      }
     }
 
     return bMeetsEquipReqs;
