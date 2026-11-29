@@ -11921,7 +11921,7 @@ export interface NS_D2Game_SKILLS_SkillNec<T extends Tier> {
     readonly "SKILLNEC_IsReviveOrRaiseSkeleton": EngineFunction<(this: void, eSkill: number) => number>;
     readonly "SKILLNEC_OnConvertExpire": EngineFunction<(this: void, pUnit: U<T> | undefined, eState: number, dwArg1: P<T, "D2StatListExStrc"> | undefined) => void>;
     readonly "SKILLNEC_OnCurseExpire": EngineFunction<(this: void, pUnit: U<T> | undefined, eState: number, dwParam: P<T, "D2StatListExStrc"> | undefined) => void>;
-    readonly "SKILLNEC_ReviveCorpse": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
+    readonly "SKILLNEC_ReviveCorpse": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "SKILLNEC_RollSkeletonMastery": EngineFunction<(this: void, pUnit: U<T> | undefined, pSummon: P<T, "int"> | undefined, nSkillLvl: number, eSkillMastery: number) => void>;
     readonly "SKILLNEC_SetSkeletonComponentsByMasteryLvl": EngineFunction<(this: void, bHasShield: number, bRollComponents: number, pSeedUnit: U<T> | undefined, pSkeletonUnit: U<T> | undefined, nMasteryLvl: number) => void>;
     readonly "SKILLNEC_SpawnSkeletonsForRevive": EngineFunction<(this: void, pSummon: P<T, "int"> | undefined, pUnit: U<T> | undefined) => void>;
@@ -12012,7 +12012,7 @@ export interface NS_D2Game_SKILLS_SkillSor<T extends Tier> {
 }
 export interface NS_D2Game_SKILLS_SkillsServer<T extends Tier> {
     readonly "BowDecreaseQuantity": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pItem: U<T> | undefined) => number>;
-    readonly "CalculateManaUse": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number, nSkillLevel: number) => void>;
+    readonly "CalculateManaUse": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number, nSkillLevel: number) => number>;
     readonly "ClearNecroPet": EngineFunction<(this: void, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "ClearSkills": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "CreatingAMissile": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nSrvMissle: number, pUnit: U<T> | undefined, eSkill: number, nSkillLvl: number, nOffsetX: number, nOffsetY: number, nTargetX: number, nTargetY: number, bConsumeAmmo: number) => U<T> | undefined>;
@@ -12101,7 +12101,7 @@ export interface NS_D2Game_SKILLS_SkillsServer<T extends Tier> {
     readonly "SKILLS_UnitFindTestCallback": EngineFunction<(this: void, pUnit: U<T> | undefined, pSkillParam: P<T, "D2UnitFindArgStrc"> | undefined) => number>;
     readonly "SKILLS_UpdatePassivesAndPets": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "SKILLS_UpdatePetMax": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nSkillId: number) => void>;
-    readonly "SKILLS_UseChargedSkillCharge": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined, pUnit: U<T> | undefined, nWeaponUnitId: number) => void>;
+    readonly "SKILLS_UseChargedSkillCharge": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined, nWeaponUnitId: number, pUnit: U<T> | undefined) => number>;
     readonly "SKILLS_ValidateSkillTarget": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number) => number>;
     readonly "SKILL_AllocSkillPoint": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number) => number>;
     readonly "SKILL_ApplyStunState": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pAttacker: U<T> | undefined, pUnit: U<T> | undefined, eState: number) => void>;

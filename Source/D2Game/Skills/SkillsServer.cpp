@@ -166,6 +166,14 @@
 
 static_assert(sizeof(void*) != 4 || sizeof(D2DamageStrc) == 0x70, "D2DamageStrc is copied as 0x70 bytes");
 
+// The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 #ifndef D2_ALLOC_POOL_AT
@@ -1098,97 +1106,87 @@ void __fastcall SKILLS_UpdatePetMax(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int
 
 // Consumes one charge from a charged-skill item when cast. Looks up the weapon item by nWeaponUnitId, finds the matching charged-skill stat via ITEMMOD_FindChargedSkill, decrements the remaining charge count (floor 0), writes the updated stat back via STATLIST_SetStatValueInBaseArraySafe, and sends a 0x3E UpdateItemStats packet to the client to sync the new charge count.
 // @sourcefile .\SKILLS\Skills.cpp
-static void __stdcall SKILLS_UseChargedSkillCharge(::SGAMEDATA * pGame, D2SkillStrc * pSkill, D2UnitStrc * pUnit, uint32_t nWeaponUnitId) {
-    // Frame slots -12..-4 are ONE object: &pChargedStatList is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      D2StatListExStrc* pChargedStatList;
-      uint32_t nRemainingCharges;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
+static BOOL __stdcall SKILLS_UseChargedSkillCharge(::SGAMEDATA * pGame, D2SkillStrc * pSkill, uint32_t nWeaponUnitId, D2UnitStrc * pUnit) {
     D2UnitStrc* pWeaponUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nWeaponUnitId);
     if (!pWeaponUnit) {
-      return;
+      return 0;
     }
 
-    eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x382);
-    uint32_t nMaxChargeCount = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
-    __frame0.nRemainingCharges = 0;
-    __frame0.pChargedStatList = 0;
-    int nChargedStatRaw = D2Common::ITEMS::ItemMods::ITEMMOD_FindChargedSkill(pWeaponUnit, eSkillId, nMaxChargeCount, &__frame0.nRemainingCharges, &__frame0.pChargedStatList);
-    if (!(nChargedStatRaw && (int)__frame0.nRemainingCharges > 0)) {
-      return;
+    int nChargeSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x382);
+    int nChargeSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
+    uint32_t nCharges = 0;
+    D2StatListExStrc* pChargedStatList = nullptr;
+    if (!D2Common::ITEMS::ItemMods::ITEMMOD_FindChargedSkill(pWeaponUnit, nChargeSkillId, nChargeSkillLevel, &nCharges, &pChargedStatList) || (int)nCharges <= 0) {
+      return 0;
     }
 
-    uint32_t nLayer = (eSkillId << D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits)) + (D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask & nMaxChargeCount);
-    nChargedStatRaw = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(__frame0.pChargedStatList, UNITSTAT_item_charged_skill, nLayer);
-    if (!nChargedStatRaw) {
-      return;
+    nChargeSkillId = (nChargeSkillId << D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits)) + (nChargeSkillLevel & D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask);
+    int nStatValue = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pChargedStatList, UNITSTAT_item_charged_skill, nChargeSkillId);
+    if (!nStatValue) {
+      return 0;
     }
 
-    nMaxChargeCount = nChargedStatRaw >> 8;
-    if (!(nMaxChargeCount - 1 <= 0xfe)) {
-      return;
+    int nMaxCharges = nStatValue >> 8;
+    --nCharges;
+    if (nMaxCharges <= 0 || nMaxCharges > 255) {
+      return 0;
     }
 
-    __frame0.nRemainingCharges = (int)(__frame0.nRemainingCharges - 1) <= 0 ? 0 : __frame0.nRemainingCharges - 1;
-    if ((int)__frame0.nRemainingCharges >= (int)nMaxChargeCount) {
-      __frame0.nRemainingCharges = nMaxChargeCount;
-    }
+    nCharges = min(max((int)nCharges, 0), nMaxCharges); // steer-ok: windef.h min/max macros
+    nChargeSkillLevel = (nCharges & 0xff) + (nMaxCharges << 8);
+    D2Common::Stats::StatsEx::STATLIST_SetStatValueInBaseArraySafe(pChargedStatList, UNITSTAT_item_charged_skill, nChargeSkillLevel, nChargeSkillId, pWeaponUnit);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\SKILLS\\Skills.cpp", 0x3a5), pWeaponUnit, 1, 0xcc, nChargeSkillLevel, (uint16_t)nChargeSkillId);
+    return 1;
+}
 
-    uint32_t nStatValue = (nMaxChargeCount << 8) + (__frame0.nRemainingCharges & 0xff);
-    D2Common::Stats::StatsEx::STATLIST_SetStatValueInBaseArraySafe(__frame0.pChargedStatList, UNITSTAT_item_charged_skill, nStatValue, nLayer, pWeaponUnit);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\SKILLS\\Skills.cpp", 0x3a5), pWeaponUnit, '\x01', 0xcc, nStatValue, (uint16_t)nLayer);
+static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill);
+
+static inline BOOL IsPlayerInline(D2UnitStrc * pUnit) {
+    return pUnit && pUnit->eUnitType == UNIT_PLAYER;
 }
 
 // Deducts mana cost for casting a skill, or converts it to life if the caster has STATE_blood_mana. For charged skills (owner GUID != -1) delegates to SKILLS_UseChargedSkillCharge. Computes mana cost from SkillsTxt (mana + lvlmana*(level-1)) shifted by manashift, enforces minmana floor. Returns 1 on successful deduction or charge use, 0 if insufficient mana or no mana entry, 1 if unit is not a player.
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 002690e4
-void __fastcall CalculateManaUse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel) {
-    uint32_t dwSkillLevelMask;
-    int32_t nChargeConsumeResult;
-    int32_t nBloodManaReturn;
-    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
-      return;
+BOOL __fastcall CalculateManaUse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel) {
+    if (!IsPlayerInline(pUnit)) {
+      return 1;
     }
 
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
-    if (pSkill) {
-      eD2Skills eCurrentSkillId;
-      eCurrentSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x3bb);
-      if (eCurrentSkillId == eSkill) {
-        dwSkillLevelMask = D2Common::Skills::GetOwnerGUID(pSkill);
-        if (dwSkillLevelMask != -1) {
-          SKILLS_UseChargedSkillCharge(pGame, pSkill, pUnit, dwSkillLevelMask);
-          return;
-        }
+    if (pSkill && D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x3bb) == eSkill) {
+      int nOwnerGUID = D2Common::Skills::GetOwnerGUID(pSkill);
+      if (nOwnerGUID != -1) {
+        return SKILLS_UseChargedSkillCharge(pGame, pSkill, nOwnerGUID, pUnit);
       }
     }
 
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!(pSkillTxt && (pSkillTxt->mana || pSkillTxt->lvlmana))) {
-      return;
+    D2SkillsTxt* pSkillTxt = GetSkillsTxtInline(eSkill);
+    if (!pSkillTxt) {
+      return 0;
     }
 
-    int nManaCost = (int)pSkillTxt->lvlmana * ((int)(nSkillLevel - 1U) < 0 ? 0 : nSkillLevel - 1U) + (int)pSkillTxt->mana << D2_SHIFT_COUNT(pSkillTxt->manashift);
-    int nMinManaCost = pSkillTxt->minmana * 0x100;
+    if (!pSkillTxt->mana && !pSkillTxt->lvlmana) {
+      return 0;
+    }
+
+    int nLevelBonus = nSkillLevel - 1 < 0 ? 0 : nSkillLevel - 1;
+    int nManaCost = (pSkillTxt->mana + nLevelBonus * pSkillTxt->lvlmana) << pSkillTxt->manashift;
+    int nMinManaCost = pSkillTxt->minmana << 8;
     if (nMinManaCost > nManaCost) {
       nManaCost = nMinManaCost;
     }
 
-    BOOL eBloodManaState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_blood_mana);
-    if (eBloodManaState) {
-      SkillEMonst::SKILLEMONST_ProcessBloodMana(pUnit, nManaCost);
-      return;
+    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_blood_mana)) {
+      return SkillEMonst::SKILLEMONST_ProcessBloodMana(pUnit, nManaCost);
     }
 
-    nMinManaCost = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-    if (nMinManaCost < nManaCost) {
-      return;
+    if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0) < nManaCost) {
+      return 0;
     }
 
     D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_mana, -nManaCost, 0);
+    return 1;
 }
 
 // 1.14d mac: 002693c2
