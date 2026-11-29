@@ -2855,29 +2855,32 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1A_EquipItem(::SGAMEDATA * pGame, D2Un
 // [op:1][itemGUID:u32][bodyLoc:u8][pad:3]
 // Body location to cursor. Weapon swap logic, socket handling, sound events.
 // 1.14d mac: 002014e7
+static inline BOOL IsBodyLocValidInline(int nBodyLoc) {
+    return nBodyLoc >= BODYLOC_HEAD && nBodyLoc <= BODYLOC_GLOVES;
+}
+
 eD2ServerIncomingStatus __fastcall SCMD_0x1B_EquipToSwapSlot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2GSPacketClt0x1B_UnequipItem * pPacket, uint32_t nSize) {
     if (nSize != 9) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
     DWORD dwItemGUID = pPacket->dwItemGUID;
-    nSize = (uint32_t)(uint8_t)pPacket->dwBodyLoc;
-    eD2ServerIncomingStatus eVar1 = SERVER_IsItemOnCursor(pGame, pUnit, dwItemGUID);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    uint8_t nBodyLoc = (uint8_t)pPacket->dwBodyLoc;
+    eD2ServerIncomingStatus eStatus = SERVER_IsItemOnCursor(pGame, pUnit, dwItemGUID);
+    if (eStatus) {
+      return eStatus;
     }
-    if ((nSize & 0xff) - 1 > 9) {
+
+    if (!IsBodyLocValidInline(nBodyLoc)) {
       return SERVERSTATUS_BAD_DATA;
     }
 
-    BOOL bBadParams;
-    BOOL nSwapOk = ITEMS::ItemMode::ITEMMODE_EquipItemToSwapBodyLoc(pGame, pUnit, dwItemGUID, (eD2BodyLoc)nSize, 0, &bBadParams);
-    if (!nSwapOk && bBadParams) {
-      return SERVERSTATUS_BAD_PARAMS;
+    BOOL bBadParams = FALSE;
+    if (ITEMS::ItemMode::ITEMMODE_EquipItemToSwapBodyLoc(pGame, pUnit, dwItemGUID, (eD2BodyLoc)nBodyLoc, 0, &bBadParams) || !bBadParams) {
+      return SERVERSTATUS_OK;
     }
 
-    eVar1 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eVar1;
+    return SERVERSTATUS_BAD_PARAMS;
 }
 
 // C->S 0x1C Unequip to Inventory (3 bytes)
