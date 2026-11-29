@@ -241,7 +241,6 @@ int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFl
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlags, LPSTR szOutBuf, DWORD dwOutBufSize) {
-    DWORD dwTermOffset;
     DWORD dwType;
     DWORD dwDataLen;
     D2_CHECKS_BEGIN;
@@ -258,27 +257,24 @@ BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlag
     D2_CHECK(dwOutBufSize);
     D2_CHECKS_ASSUME_(dwOutBufSize);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    BOOL bReadOk;
-    bReadOk = SREG_InternalLoadEntry(szSubKey, szValueName, (uint8_t)nFlags, &dwType, (LPBYTE)szOutBuf, dwOutBufSize, &dwDataLen);
-    if (bReadOk) {
-      if (dwType != 1) {
-        if (dwType == 4) {
-          /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szOutBuf, "%u", *(uint32_t*)szOutBuf);
-          return 1;
-        }
-      } else {
-        dwTermOffset = dwOutBufSize - 1;
-        if (dwTermOffset >= dwDataLen) {
-          dwTermOffset = dwDataLen;
-        }
-
-        szOutBuf[dwTermOffset] = '\0';
-      }
-
-      return 1;
+    if (!SREG_InternalLoadEntry(szSubKey, szValueName, (uint8_t)nFlags, &dwType, (LPBYTE)szOutBuf, dwOutBufSize, &dwDataLen)) {
+      return 0;
     }
 
-    return 0;
+    switch (dwType) {
+      case 4: // REG_DWORD
+        {
+          DWORD dwValue = *(LPDWORD)szOutBuf;
+          wsprintfA(szOutBuf, "%u", dwValue);
+        }
+        break;
+
+      case 1: // REG_SZ
+        szOutBuf[dwOutBufSize - 1 < dwDataLen ? dwOutBufSize - 1 : dwDataLen] = '\0';
+        break;
+    }
+
+    return 1;
 }
 
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegLoadValue". Also one of the SReg names the PPC Diablo_II binary imports by name.
