@@ -194,7 +194,7 @@ void __fastcall MONSTER_FreeAllResources(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       D2UnitDataMonsterStrc* pMonsterData;
       pMonsterData = pUnit->pUnitData.pUnitDataMonster;
       if (pMonsterData) {
-        Ai::AiGeneral::FreeMonsterAi(pGame, pMonsterData->pAiGeneral);
+        Ai::AiGeneral::FreeMonsterAi(pGame, pMonsterData->pAiGeneralOrClientFlags.pAiGeneral);
         MonsterMode::MONSTERDATA_FreeMonsterMode(pGame, pMonsterData->pPathParamOrName.pPathParam);
         MonsterAI::FreeMonsterAi(pGame, pMonsterData->pMonsterAi);
       }
@@ -696,7 +696,7 @@ void __fastcall STRUCT_FillDataMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, 
     }
 
     D2AiGeneralStrc* pAiGeneral = Ai::AiGeneral::AllocAiGeneral(pGame);
-    pUnitDataMonster->pAiGeneral = pAiGeneral;
+    pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral = pAiGeneral;
     D2MonsterPathParamStrc* pMonsterAiParam = MonsterMode::AllocAiParam(pGame);
     pUnitDataMonster->pPathParamOrName.pPathParam = pMonsterAiParam;
     D2MonsterAiStrc* pMonsterAi = MonsterAI::AllocMonsterAI(pGame);
@@ -713,7 +713,7 @@ void __fastcall STRUCT_FillDataMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, 
     if (!pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster) {
       pAiGeneralInit = 0;
     } else {
-      pAiGeneralInit = pUnit->pUnitData.pUnitDataMonster->pAiGeneral;
+      pAiGeneralInit = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
     AI::AttachCorrectAiFunctionToMonster(pGame, pUnit, pAiGeneralInit, 0);

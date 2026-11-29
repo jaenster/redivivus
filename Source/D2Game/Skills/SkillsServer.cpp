@@ -2461,7 +2461,7 @@ D2UnitStrc * __fastcall SKILL_CreateSummon(::SGAMEDATA * pGame, D2MonsterCastPet
       if (!pMonster || pMonster->eUnitType != UNIT_MONSTER || !pMonster->pUnitData.pUnitDataMonster) {
         pMonsterAiGeneral = 0;
       } else {
-        pMonsterAiGeneral = pMonster->pUnitData.pUnitDataMonster->pAiGeneral;
+        pMonsterAiGeneral = pMonster->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
       }
 
       Monster::AI::AttachCorrectAiFunctionToMonster(pGame, pMonster, pMonsterAiGeneral, pPetCreation->nFunctionId);
@@ -4518,7 +4518,7 @@ void __fastcall SKILL_StunExpireAndRestoreAi(D2UnitStrc * pUnit, eD2States eStat
       return;
     }
     if (GetTypeInline(pUnit) == UNIT_MONSTER) {
-      D2AiGeneralStrc* pAiGeneral = GetMonsterDataInline(pUnit) ? GetMonsterDataInline(pUnit)->pAiGeneral : nullptr;
+      D2AiGeneralStrc* pAiGeneral = GetMonsterDataInline(pUnit) ? GetMonsterDataInline(pUnit)->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
       Monster::AI::AttachCorrectAiFunctionToMonster(pGame, pUnit, pAiGeneral, 0);
     }
 

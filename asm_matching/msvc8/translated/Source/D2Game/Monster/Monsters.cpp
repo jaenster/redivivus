@@ -3006,7 +3006,7 @@ D2UnitStrc * __fastcall SPAWN_UniqueMonster(::SGAMEDATA * pGame, D2RoomStrc * pR
       Umod::AuraEnchanted(pUnit, 0x1e, 1);
     }
     if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pMonsterAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneral;
+      pMonsterAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     } else {
       pMonsterAiGeneral = 0;
     }

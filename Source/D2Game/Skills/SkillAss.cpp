@@ -2027,7 +2027,7 @@ uint32_t __fastcall SKILL_ApplyTimedStateWithCurseExpiry(D2SkillCallbackContextS
       bCheckResult = SkillsServer::SKILLS_CanSwitchAi(pUnit, 10);
       if (bCheckResult) {
         if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-          pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneral;
+          pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
         } else {
           pAiGeneral = 0;
         }

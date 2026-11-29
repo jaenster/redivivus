@@ -395,7 +395,7 @@ BOOL __fastcall Skills_SrvDoFunc_071_Taunt(::SGAMEDATA * pGame, D2UnitStrc * pUn
     SkillNec::SKILLNEC_ApplyCurseToUnit(pTarget, &sCurseArgs);
     D2AiGeneralStrc* pMonsterAi;
     if (pTarget->eUnitType == UNIT_MONSTER && pTarget->pUnitData.pUnitDataMonster) {
-      pMonsterAi = pTarget->pUnitData.pUnitDataMonster->pAiGeneral;
+      pMonsterAi = pTarget->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     } else {
       pMonsterAi = 0;
     }

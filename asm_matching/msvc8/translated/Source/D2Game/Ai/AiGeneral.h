@@ -61,7 +61,7 @@ struct D2MonsterAiCmdStrc * __fastcall AI_CreateCmdIfNotExists(::SGAMEDATA * pGa
 struct D2MapAIStrc * * __stdcall GetMonsterMapAi(struct D2UnitStrc * pMonster);
 void __fastcall AssignMinionOwner(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nOwnerGUID, eD2UnitType eOwnerType, int32_t nParam, BOOL bTransferBoss);
 void __fastcall AIGENERAL_GetOwnerData(struct D2UnitStrc * pUnit, uint32_t * pnOwnerGUID, int * peOwnerType);
-// Returns the owner unit for a monster. Walks pMonsterData->pAiGeneral->pGame to call FindUnitFromTable with the owner's type and GUID.
+// Returns the owner unit for a monster. Walks pMonsterData->pAiGeneralOrClientFlags.pAiGeneral->pGame to call FindUnitFromTable with the owner's type and GUID.
 struct D2UnitStrc * __fastcall GetOwnerUnit(struct D2UnitStrc * pUnit);
 // @sourcefile .\Ai\AiGeneral.cpp
 void __fastcall AddMinionToList(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMinion);

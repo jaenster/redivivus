@@ -676,7 +676,7 @@ static void __stdcall SUNITINACTIVE_DeactivateMonster(::SGAMEDATA * pGame, D2Uni
     pInactiveRec->nClassId = pUnit->nClassId;
     pInactiveRec->nGameFrame = pGame->dwGameFrame;
     if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneral;
+      pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     } else {
       pAiGeneral = 0;
     }
@@ -939,7 +939,7 @@ static void __stdcall SUNITINACTIVE_RoomInitMonsters(::SGAMEDATA * pGame, D2Room
 
               D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pSpawnedMonster, UNITSTAT_hitpoints, nHpToSet, 0);
               if (pSpawnedMonster->eUnitType == UNIT_MONSTER && pSpawnedMonster->pUnitData.pUnitDataMonster) {
-                pAiGeneral = pSpawnedMonster->pUnitData.pUnitDataMonster->pAiGeneral;
+                pAiGeneral = pSpawnedMonster->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
               } else {
                 pAiGeneral = 0;
               }

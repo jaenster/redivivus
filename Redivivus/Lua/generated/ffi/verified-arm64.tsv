@@ -93,6 +93,7 @@ S	D2MagixAffixModStrc	r	16	4	-	0
 S	D2MercSaveDataStrc	r	32	4	-	0
 S	D2MonPropTxtEntry	r	16	4	-	0
 S	D2MonStatsTxtTC	r	8	2	-	0
+S	D2MonsterAiGeneralOrClientFlagsUnion	r	8	8	-	0
 S	D2MonsterPathParamOrNameUnion	r	8	8	-	0
 S	D2MonsterRegionFieldStrc	r	52	1	-	0
 S	D2MonsterRegionFieldSubStrc	r	16	1	-	0
@@ -1019,6 +1020,7 @@ C	D2MonStatsTxtTC	0	struct
 C	D2MonTypeTxt	0	struct
 C	D2MonUModTxt	0	struct
 C	D2MonsterAiCmdStrc	0	struct
+C	D2MonsterAiGeneralOrClientFlagsUnion	0	union
 C	D2MonsterAiParameterStruct	0	struct
 C	D2MonsterAiSelectTarget	0	struct
 C	D2MonsterAiStrc	0	struct
@@ -2403,6 +2405,7 @@ V	D2MonStatsTxtTC	0773907f1d50901c	ok
 V	D2MonTypeTxt	e0377f82bcf39f77	ok
 V	D2MonUModTxt	aa2a1e4be598a398	ok
 V	D2MonsterAiCmdStrc	f4486ed367d39a6f	ok
+V	D2MonsterAiGeneralOrClientFlagsUnion	4faf46c92b6ebebc	ok
 V	D2MonsterAiParameterStruct	42b56ef185f87519	ok
 V	D2MonsterAiSelectTarget	845dd60d5c52f7d1	ok
 V	D2MonsterAiStrc	6e5a7b7f52aa7c5c	ok
@@ -2684,7 +2687,7 @@ V	D2SkillCalcTxt	4188f101792377d4	ok
 V	D2SkillCallbackContextStrc	0099ed687ae6883d	ok
 V	D2SkillChargeDescStrc	7bfe3c30cbcb2607	ok
 V	D2SkillCurseArgStrc	68019477e51bc3b2	ok
-V	D2SkillDescTxt	f8cd3ba172713934	ok
+V	D2SkillDescTxt	46c216042ecdc91a	ok
 V	D2SkillHitCountArgStrc	a899532e38546b21	ok
 V	D2SkillListStrc	2586242c3d8e754d	ok
 V	D2SkillNextTargetSearchStrc	5ad97c7226204ab0	ok
@@ -2802,7 +2805,7 @@ V	D2UnitDataClientSide	9ab3de5c3d50e049	ok
 V	D2UnitDataItemDetailsStrc	b680671858708edb	ok
 V	D2UnitDataItemStrc	73687e7e2f1240d3	ok
 V	D2UnitDataMissileStrc	1fc78b0075fb46b8	ok
-V	D2UnitDataMonsterStrc	a9f92bc453be1bcb	ok
+V	D2UnitDataMonsterStrc	1c9cbdcf59b60882	ok
 V	D2UnitDataObjectStrc	074991867b6a3f02	ok
 V	D2UnitDataPlayerArenaStrc	5285e6382ac3335f	ok
 V	D2UnitDataPlayerInteractedNPCStrc	5e6fa33f208753bb	ok
@@ -2851,7 +2854,7 @@ V	D2WinAccountListEntry	dd7a4e549d4ede65	ok
 V	D2WinAnimImage	cabb56c53f32d536	ok
 V	D2WinAnimImageNotifyStrc	ff7d31b6b8b305ab	ok
 V	D2WinButton	efd51b0d7a68230b	ok
-V	D2WinEditBox	747b41d83a2f1bf5	ok
+V	D2WinEditBox	edaebacbcc103f2a	ok
 V	D2WinImage	18a0f086af121bbd	ok
 V	D2WinImageEx	33cda77c892bceaa	ok
 V	D2WinImageHitArea	441e528053ff710c	ok

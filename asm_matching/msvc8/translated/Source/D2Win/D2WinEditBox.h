@@ -35,7 +35,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2WinEditBox {
     /* 0x000 */ D2ControlStrc sControl;
     /* 0x040 */ int32_t nInsetX; // horizontal text inset in pixels: Draw adds it to dwPosX (004ff6cc) and subtracts it twice from dwSizeX (004fe7d6 ADD EAX,EAX)
     /* 0x044 */ int32_t nInsetY; // vertical text inset in pixels: Draw 004ff6e1 / DrawFlag0x8 004fff2f use it against the Y extent
-    /* 0x048 */ uint32_t nMaxLength; // Max input character count; default 0x100 (256)
+    /* 0x048 */ int32_t nMaxLength; // Max input character count; default 0x100 (256)
     /* 0x04C */ int32_t nScrollStart; // index in wszText of the first visible character; UpdateCursorPosition slides it with the cursor and DrawFlag0x8 copies wszText+nScrollStart
     /* 0x050 */ int32_t nScrollEnd; // index in wszText of the last visible character; DrawFlag0x8 draws nScrollEnd-nScrollStart+1 characters
     /* 0x054 */ int32_t nSelAnchor; // Selection anchor position; 0xFFFFFFFF = no selection active

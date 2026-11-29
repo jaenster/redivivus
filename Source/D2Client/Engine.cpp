@@ -548,11 +548,11 @@ void __fastcall CLIENT_SetUnitFlag(D2UnitStrc * pUnit, uint16_t wFlag, BOOL bSet
       return;
     }
     if (bSet) {
-      *(uint16_t*)&pUnit->pUnitData.pUnitDataMonster->pAiGeneral |= wFlag;
+      pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags |= wFlag;
       return;
     }
 
-    *(uint16_t*)&pUnit->pUnitData.pUnitDataMonster->pAiGeneral &= ~wFlag;
+    pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags &= ~wFlag;
 }
 
 void __fastcall Unreferenced_00460760(D2UnitStrc * pUnit, int bPendingInteract) {

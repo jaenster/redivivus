@@ -3303,7 +3303,7 @@ static D2UnitStrc * __stdcall SERVER_GetOwnerFromMonsterUnit(::SGAMEDATA * pGame
 
 // Sends the mercenary its share of an experience award. Non-standard convention: the experience amount arrives in EAX and the second unit in EDI, with three stack arguments (RET 0xc). Declaring only the stack arguments left the award looking like an unassigned local in the 'if (0 >= x) return' guard, so the merc experience gate ran on whatever EAX happened to hold.
 // 1.14d mac: 00281066
-static void __stdcall SERVER_SEND_MercExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nExperience, int32_t nMercLevel) {
+static void __stdcall SERVER_SEND_MercExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nMercLevel, int32_t nExperience) {
     if (nExperience <= 0) {
       return;
     }
@@ -3381,7 +3381,7 @@ void __fastcall SERVER_KillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         nExperience_00 = (int)(nExperience_00 * 0x56) / 256;
       }
 
-      SERVER_SEND_MercExperience(pGame, pPlayerOwner, pMerc, nExperience_00, nPlayerLevel);
+      SERVER_SEND_MercExperience(pGame, pPlayerOwner, pMerc, nPlayerLevel, nExperience_00);
     }
 
     int32_t attackerLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayerOwner, UNITSTAT_level, 0);
@@ -3404,7 +3404,7 @@ void __fastcall DAMAGE_AwardKillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUn
     } else {
       D2UnitStrc* pMercOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
       if (pMercOwner && pMercOwner->eUnitType == UNIT_PLAYER) {
-        SERVER_SEND_MercExperience(pGame, pMercOwner, pUnit, nXpGain, nKillerLevel);
+        SERVER_SEND_MercExperience(pGame, pMercOwner, pUnit, nKillerLevel, nXpGain);
       }
     }
 }
@@ -3446,7 +3446,7 @@ void __fastcall DAMAGE_SetUnitToLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
             if (pHirelingTxt) {
               pExpTxtLine = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
               nTargetExp = D2Common::Merc::GetBaseExperience(nTargetLevel, pHirelingTxt->expPerLvl);
-              SERVER_SEND_MercExperience(pGame, pOwnerUnit, pUnit, nTargetExp - pExpTxtLine, nCurrentLevel);
+              SERVER_SEND_MercExperience(pGame, pOwnerUnit, pUnit, nCurrentLevel, nTargetExp - pExpTxtLine);
             }
           }
         }

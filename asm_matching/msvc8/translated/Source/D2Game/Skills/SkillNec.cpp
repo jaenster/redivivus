@@ -262,7 +262,7 @@ void __fastcall SKILLNEC_OnCurseExpire(D2UnitStrc * pUnit, eD2States eState, D2S
     UNIT::SUnitEvent::SUNITEVENT_RemoveEventsByQueueAndOwner(UNIT::SUnit::GetGamePointer(pUnit), pUnit, 1, eState);
     if (GetTypeInline(pUnit) == UNIT_MONSTER) {
       D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
-      D2AiGeneralStrc* pAiGeneral = pMonsterData ? pMonsterData->pAiGeneral : nullptr;
+      D2AiGeneralStrc* pAiGeneral = pMonsterData ? pMonsterData->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
       Monster::AI::AttachCorrectAiFunctionToMonster(UNIT::SUnit::GetGamePointer(pUnit), pUnit, pAiGeneral, 0);
     }
 
@@ -376,7 +376,7 @@ void __fastcall SKILLNEC_AssignCurseAiBehavior(::SGAMEDATA * pGame, D2UnitStrc *
         }
     }
 
-    Monster::AI::AttachCorrectAiFunctionToMonster(pGame, pUnit, pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pAiGeneral : nullptr, nFunctionId);
+    Monster::AI::AttachCorrectAiFunctionToMonster(pGame, pUnit, pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : nullptr, nFunctionId);
 }
 
 // 1.14d mac: 00262cfd
@@ -903,7 +903,7 @@ static void __stdcall SKILLNEC_SetSkeletonComponentsByMasteryLvl(int32_t bHasShi
       const int nComponent = D2_SeedRoll(&pSeedUnit->sSeed) & 3;
       SKILLNEC_SetMonsterComponent(pSkeletonUnit, 0xb, nComponent);
       SKILLNEC_SetMonsterComponent(pSkeletonUnit, 0xc, nComponent);
-      Monster::AI::SetDwArgsIfNotNeg0x29a(pSkeletonUnit && pSkeletonUnit->eUnitType == UNIT_MONSTER && pSkeletonUnit->pUnitData.pUnitDataMonster ? pSkeletonUnit->pUnitData.pUnitDataMonster->pAiGeneral : 0, 1, 0, -0x29a);
+      Monster::AI::SetDwArgsIfNotNeg0x29a(pSkeletonUnit && pSkeletonUnit->eUnitType == UNIT_MONSTER && pSkeletonUnit->pUnitData.pUnitDataMonster ? pSkeletonUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : 0, 1, 0, -0x29a);
     } else {
       const char nRightHand = gaSkeletonComponentsByMasteryLvl[nMasteryLvl][8];
       SKILLNEC_SetMonsterComponent(pSkeletonUnit, 5, nRightHand);

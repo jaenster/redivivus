@@ -22737,6 +22737,11 @@ export interface D2MonsterAiCmdStrc {
     pPrev: Pointer<"D2MonsterAiCmdStrc">;
     nCmdArg: CArray<number>;
 }
+/** union D2MonsterAiGeneralOrClientFlagsUnion (Source/D2Common/Unit.h). */
+export interface D2MonsterAiGeneralOrClientFlagsUnion {
+    pAiGeneral: Pointer<"D2AiGeneralStrc">;
+    wClientFlags: number;
+}
 /** struct D2MonsterAiParameterStruct (Source/D2Game/D2Game.h). */
 export interface D2MonsterAiParameterStruct {
     pBestUnit: Pointer<"D2UnitStrc">;
@@ -27627,7 +27632,7 @@ export interface D2UnitDataMonsterStrc {
     MonUModList: CArray<number>;
     pad0x25: number;
     nBossNo: number;
-    pAiGeneral: Pointer<"D2AiGeneralStrc">;
+    pAiGeneralOrClientFlags: D2MonsterAiGeneralOrClientFlagsUnion;
     pPathParamOrName: D2MonsterPathParamOrNameUnion;
     pMonsterAi: Pointer<"D2MonsterAiStrc">;
     nAiRelated1: number;
@@ -30597,6 +30602,7 @@ export interface EngineRecords {
     D2MonTypeTxt: D2MonTypeTxt;
     D2MonUModTxt: D2MonUModTxt;
     D2MonsterAiCmdStrc: D2MonsterAiCmdStrc;
+    D2MonsterAiGeneralOrClientFlagsUnion: D2MonsterAiGeneralOrClientFlagsUnion;
     D2MonsterAiParameterStruct: D2MonsterAiParameterStruct;
     D2MonsterAiSelectTarget: D2MonsterAiSelectTarget;
     D2MonsterAiStrc: D2MonsterAiStrc;

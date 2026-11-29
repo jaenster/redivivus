@@ -419,7 +419,7 @@ void __fastcall D2WINEDITBOX_SetChangeCallback(::D2WinEditBox * pEditBox, fpD2Wi
 // Halts (lines 0x1B3/0x1B5) unless pEditBox is a non-null FORM_EditBox. It clears no text.
 void __fastcall D2WINEDITBOX_SelectAll(::D2WinEditBox * pEditBox);
 // MISNAMED: writes D2WinEditBox+0x48 (nMaxLength), not a password flag. Callers pass character counts (0xd, 0x10, 0x20).
-void __fastcall D2WINEDITBOX_SetMaxLength(::D2WinEditBox * pEditBox, uint32_t nMaxLength);
+void __fastcall D2WINEDITBOX_SetMaxLength(::D2WinEditBox * pEditBox, int32_t nMaxLength);
 uint16_t * __fastcall FORMS_TextInput_GetValue(struct D2ControlStrc * pControl);
 // Links two edit boxes in tab order: pEditBox->pNextTabEditBox = pNextEditBox, pNextEditBox->pPrevTabEditBox = pEditBox. Halts unless both are non-null edit-box controls (eType 1).
 // @provenance 1.14d asm 004fddd0..004fde22; was named D2WINEDITBOX_SetText, which it does not do.

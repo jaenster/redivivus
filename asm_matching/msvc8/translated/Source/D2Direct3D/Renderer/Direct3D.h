@@ -1099,7 +1099,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2D3DDeviceSlotStrc {
     /* 0x014 */ uint32_t dwVendorId;
     /* 0x018 */ uint32_t dwDeviceId;
     /* 0x01C */ char szName[256];
-    /* 0x11C */ int nVideoMemTotal;
+    /* 0x11C */ uint32_t nVideoMemTotal;
     /* 0x120 */ uint32_t dwVideoMemFree;
     /* 0x124 */ uint32_t dwTextureMemTotal;
     /* 0x128 */ uint32_t dwTextureMemFree;

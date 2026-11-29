@@ -327,7 +327,7 @@ void __fastcall D2WINEDITBOX_SelectAll(::D2WinEditBox * pEditBox) {
 
 // MISNAMED: writes D2WinEditBox+0x48 (nMaxLength), not a password flag. Callers pass character counts (0xd, 0x10, 0x20).
 // 1.14d mac: 00046d5c
-void __fastcall D2WINEDITBOX_SetMaxLength(::D2WinEditBox * pEditBox, uint32_t nMaxLength) {
+void __fastcall D2WINEDITBOX_SetMaxLength(::D2WinEditBox * pEditBox, int32_t nMaxLength) {
     if (!pEditBox) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x445);
       exit(-1);
@@ -1103,7 +1103,7 @@ static void D2WINEDITBOX_HandleDelete(::D2WinEditBox * pEditBox) {
 }
 
 // 1.14d mac: 000450db
-BOOL __fastcall D2WINEDITBOX_HandleKeyPress(::D2WinEditBox * pEditBox, uint8_t byKeyChar) {
+BOOL __fastcall D2WINEDITBOX_HandleKeyPress(::D2WinEditBox * pEditBox, signed char byKeyChar) {
     // Frame -2980..-4 is ONE object: an address is computed ACROSS these slots, folded against the frame pointer.
     // Separate locals let the compiler reorder them, so the arithmetic needs one struct.
     struct __frame0_t {
@@ -1193,7 +1193,7 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyPress(::D2WinEditBox * pEditBox, uint8_t b
         pbClipSrc = (uint8_t*)D2WINEDITBOX_GetClipboardText();
       pbClipEnd = pbClipSrc;
       pbClipEnd = pbClipEnd + strlen((char*)pbClipEnd) + 1;
-      if ((int)(pbClipEnd - (pbClipSrc + 1) + nCallbackResult) > (int)(pEditBox->nMaxLength - 1)) {
+      if ((int)(pbClipEnd - (pbClipSrc + 1) + nCallbackResult) > (pEditBox->nMaxLength - 1)) {
         return 0;
       }
 
@@ -1317,7 +1317,7 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyPress(::D2WinEditBox * pEditBox, uint8_t b
         D2WINEDITBOX_SelectAll(pEditBox);
       break;
       default:
-        if (nCallbackResult >= (int)(pEditBox->nMaxLength - 1)) {
+        if (nCallbackResult >= (pEditBox->nMaxLength - 1)) {
           return 0;
         }
       if (nCallbackResult < 0xff) {

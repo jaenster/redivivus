@@ -449,7 +449,7 @@ public:
     }
     D2UnitStrc* Leader(D2UnitStrc* p) override { return D2Game::Ai::AiGeneral::GetOwnerUnit(p); }
     void Minions(D2UnitStrc* p, std::vector<D2UnitStrc*>& aOut) override {
-        D2AiGeneralStrc* pAi = p->eUnitType == UNIT_MONSTER && p->pUnitData.pUnitDataMonster ? p->pUnitData.pUnitDataMonster->pAiGeneral : nullptr;
+        D2AiGeneralStrc* pAi = p->eUnitType == UNIT_MONSTER && p->pUnitData.pUnitDataMonster ? p->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
         for (D2MonsterDataMinionList* n = pAi ? pAi->pMinionList : nullptr; n; n = n->pNext) {
             D2UnitStrc* m = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, n->nMinionGUID);
             if (m) {
