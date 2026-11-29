@@ -233,7 +233,7 @@ D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgSummon", ::D2Client:
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgProgressive", ::D2Client::UI::SkillDesc::d2lua_ov_3215, "vwppnnnn");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgProgElem", ::D2Client::UI::SkillDesc::d2lua_ov_3216, "vwppnnnn");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLineD_AppendDuration", ::D2Client::UI::SkillDesc::d2lua_ov_3217, "vpnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.DamgeTypeToText", ::D2Client::UI::SkillDesc::d2lua_ov_3218, "nnnnpn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.DamgeTypeToText", ::D2Client::UI::SkillDesc::d2lua_ov_3218, "npnnnn");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLineA_AppendDamageType", ::D2Client::UI::SkillDesc::d2lua_ov_3219, "nwppnnn");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine32_MissileDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3220, "nwnnpn");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine9_ElemDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3221, "nwpnnnn");
@@ -365,7 +365,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3215, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgProgressive", ::D2Client::UI::SkillDesc::d2lua_ov_3215, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
     D2LUA_OV(3216, "D2Client.UI.SkillDesc.SKILLDESC_DrawSkillDmgProgElem", ::D2Client::UI::SkillDesc::d2lua_ov_3216, 4, "vwppnnnn", "D2UnitStrc|D2SkillStrc|D2SkillsTxt"),
     D2LUA_OV(3217, "D2Client.UI.SkillDesc.SKILLDESC_DescLineD_AppendDuration", ::D2Client::UI::SkillDesc::d2lua_ov_3217, 4, "vpnnn", "uint16_t"),
-    D2LUA_OV(3218, "D2Client.UI.SkillDesc.DamgeTypeToText", ::D2Client::UI::SkillDesc::d2lua_ov_3218, 4, "nnnnpn", "uint16_t"),
+    D2LUA_OV(3218, "D2Client.UI.SkillDesc.DamgeTypeToText", ::D2Client::UI::SkillDesc::d2lua_ov_3218, 4, "npnnnn", "uint16_t"),
     D2LUA_OV(3219, "D2Client.UI.SkillDesc.SKILLDESC_DescLineA_AppendDamageType", ::D2Client::UI::SkillDesc::d2lua_ov_3219, 4, "nwppnnn", "D2UnitStrc|uint16_t|D2SkillsTxt"),
     D2LUA_OV(3220, "D2Client.UI.SkillDesc.SKILLDESC_DescLine32_MissileDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3220, 4, "nwnnpn", "D2UnitStrc|uint16_t"),
     D2LUA_OV(3221, "D2Client.UI.SkillDesc.SKILLDESC_DescLine9_ElemDamage", ::D2Client::UI::SkillDesc::d2lua_ov_3221, 4, "nwpnnnn", "D2UnitStrc|uint16_t"),
