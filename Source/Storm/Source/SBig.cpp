@@ -575,8 +575,11 @@ static inline uint32_t D2_RoundUp(uint32_t n, uint32_t g) {
 static inline uint32_t BigBuffer_Count(BigBuffer * pBig) {
     return pBig->nCount - pBig->nStartWord;
 }
+static inline BOOL BigBuffer_IsUsed(BigBuffer * pBig, uint32_t nIndex) {
+    return nIndex + pBig->nStartWord < pBig->nCount;
+}
 static inline uint32_t BigBuffer_Get(BigBuffer * pBig, uint32_t nIndex) {
-    return nIndex + pBig->nStartWord < pBig->nCount ? pBig->pData[pBig->nStartWord + nIndex] : 0;
+    return BigBuffer_IsUsed(pBig, nIndex) ? pBig->pData[pBig->nStartWord + nIndex] : 0;
 }
 static inline void BigBuffer_Reserve(BigBuffer * pBig, uint32_t nAdditional) {
     nAdditional += pBig->nCount;
@@ -1926,80 +1929,17 @@ static void __stdcall BigBuffer_Shl(BigBuffer * pResult, BigBuffer * pSrc, uint3
 // @oracle Mac PPC 1.10b Storm mangled symbol .Shr__FR9BigBufferRC9BigBufferUi @1009c2c0 -- sole target of SBigShr's forwarder; also called by .Rand, .Div and .IsPrime.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBuffer_Shr(BigBuffer * pResult, BigBuffer * pSrc, uint32_t nShiftBits) {
-    int8_t byShift;
-    uint32_t nIndex;
-    uint32_t dwWord;
-    uint32_t nWordShift = nShiftBits >> 5;
-    uint32_t nAlignedCount = pSrc->nStartWord;
-    uint32_t nSrcCount = pSrc->nCount;
-    int i = 0;
-    if (nAlignedCount + nWordShift < nSrcCount) {
-      uint32_t nChunkSize;
-      do {
-        nIndex = nWordShift + (nAlignedCount + i);
-        if (nIndex < nSrcCount) {
-          nIndex = pSrc->pData[nIndex];
-        } else {
-          nIndex = 0;
-        }
-
-        byShift = (int8_t)(nShiftBits & 0x1f);
-        dwWord = nIndex >> byShift;
-        if (nShiftBits & 0x1f) {
-          nIndex = nAlignedCount + i + 1 + nWordShift;
-          if (nIndex < nSrcCount) {
-            nAlignedCount = pSrc->pData[nIndex];
-          } else {
-            nAlignedCount = 0;
-          }
-
-          dwWord += nAlignedCount << D2_SHIFT_COUNT(0x20U - byShift);
-        }
-
-        nSrcCount = pResult->nStartWord + i;
-        if (nSrcCount >= pResult->nCount) {
-          nIndex = nSrcCount + 1;
-          if (nIndex > pResult->nCapacity) {
-            nChunkSize = pResult->nGrowStep;
-            if (!nChunkSize) {
-              nChunkSize = TSGrowableArray_Ui_CalcChunkSize(pResult, nIndex);
-            }
-
-            nAlignedCount = nIndex;
-            if (nIndex % nChunkSize) {
-              nAlignedCount = nChunkSize - nIndex % nChunkSize + nIndex;
-            }
-
-            TSFixedArray_Ui_ReallocData(pResult, nAlignedCount);
-          }
-
-          SMem::SMemZero(pResult->pData + pResult->nCount, (nSrcCount + 1 - pResult->nCount) * sizeof(*pResult->pData));
-          pResult->nCount = nIndex;
-        }
-
-        pResult->pData[pResult->nStartWord + i] = dwWord;
-        nAlignedCount = pSrc->nStartWord;
-        nSrcCount = pSrc->nCount;
-        i++;
-      } while (nAlignedCount + i + nWordShift < nSrcCount);
-    }
-
-    nSrcCount = pResult->nStartWord + i;
-    if (nSrcCount > pResult->nCount && nSrcCount > pResult->nCapacity) {
-      nWordShift = pResult->nGrowStep;
-      if (!nWordShift) {
-        nWordShift = TSGrowableArray_Ui_CalcChunkSize(pResult, nSrcCount);
+    uint32_t nWordShift = nShiftBits / 32;
+    uint32_t nBitShift = nShiftBits % 32;
+    uint32_t i = 0;
+    for (; BigBuffer_IsUsed(pSrc, i + nWordShift); i++) {
+      uint32_t dwWord = BigBuffer_Get(pSrc, i + nWordShift) >> nBitShift;
+      if (nBitShift) {
+        dwWord += BigBuffer_Get(pSrc, i + nWordShift + 1) << (32 - nBitShift);
       }
-
-      nIndex = nSrcCount;
-      if (nSrcCount % nWordShift) {
-        nIndex = nWordShift - nSrcCount % nWordShift + nSrcCount;
-      }
-
-      TSFixedArray_Ui_ReallocData(pResult, nIndex);
+      *BigBuffer_At(pResult, i) = dwWord;
     }
-
-    pResult->nCount = nSrcCount;
+    BigBuffer_SetCount(pResult, i);
 }
 
 // @renamed-from SBIG_Negate (2026-08-28, Storm PowerPC oracle pass 4)
