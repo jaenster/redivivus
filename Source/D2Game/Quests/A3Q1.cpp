@@ -732,27 +732,19 @@ void __fastcall Q18_CheckPlayerHasTome(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // Q18_StatusFilter — Lam Esen's Tome, journal/log status resolver. Computes the quest log icon/state byte (*nUnknown) for a player: 0 if Act III not yet reachable (QUEST_AbleGoToAct3 not Completed) or not started; if Completed -> 0xb, +2 if JustCompleted; 2 if the player or any party member holds the Tome; during an active quest -> 1 (in progress), or 8/9 when the special condition is met, or 0xc/1 in the late stage based on act. Reads the record extensively (AbleGoToAct3, LamEsensTome Completed/JustCompleted); no writes.
 // 1.14d mac: 0022cb64
 bool __fastcall Q18_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
-    D2RoomStrc* pRoom;
-    eD2LevelId eLevel;
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
-    if (!bQuestState) {
-      *pbyStatusCode = '\0';
+    if (!D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct3, QUESTSTATE_Completed)) {
+      *pbyStatusCode = 0;
       return true;
     }
 
-    /* GetQuestState(LamEsensTome[q0x11], state 0=Completed) — if done, log byte =
-                         0xb (+2 if JustCompleted) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_LamEsensTome, QUESTSTATE_Completed);
-    if (bQuestState) {
-      /* GetQuestState(LamEsensTome, state 0xd=JustCompleted) — adds 2 to log byte
-                         (0xb -> 0xd) when freshly done */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
-      *pbyStatusCode = !bQuestState ? 0xb : 0xd;
+    if (D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_LamEsensTome, QUESTSTATE_Completed)) {
+      *pbyStatusCode = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_LamEsensTome, QUESTSTATE_JustCompleted) ? 0xd : 0xb;
       return true;
     }
 
-    *pbyStatusCode = '\0';
-    D2UnitStrc* pLamEsenTome = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20626262);
-    if (pLamEsenTome) {
-      *pbyStatusCode = '\x02';
+    *pbyStatusCode = 0;
+    if (ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20626262)) {
+      *pbyStatusCode = 2;
       return true;
     }
 
@@ -762,28 +754,23 @@ bool __fastcall Q18_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUni
       pLamEsenData->nPlayersWithTome = false;
       UNIT::Party::ExecuteFunctionForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpExecuteOnUnitFunction)Q18_CheckPlayerHasTome, nullptr);
       if (pLamEsenData->nPlayersWithTome) {
-        *pbyStatusCode = '\x02';
+        *pbyStatusCode = 2;
         return true;
       }
     }
-    if (pQuestData->bIsNotIntroduction == '\0') {
-      return true;
-    }
-    if (pQuestData->nStateFlag < 4) {
-      *pbyStatusCode = '\x01';
-      if (pLamEsenData->bNotifiedPlayers == '\x01' && !pLamEsenData->nPlayersInArea) {
-        *pbyStatusCode = pQuestData->pGame->nGameType != SGAMETYPE_SINGLEPLAYER ? 9 : 8;
-        return true;
-      }
-    } else {
-      eAct neAct;
-      *pbyStatusCode = '\f';
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      if (pRoom) {
-        eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-        neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-        if (neAct == ACT_III && pLamEsenData->nPlayersInArea) {
-          *pbyStatusCode = '\x01';
+
+    if (pQuestData->bIsNotIntroduction) {
+      if (pQuestData->nStateFlag <= 3) {
+        *pbyStatusCode = 1;
+        if (pLamEsenData->bNotifiedPlayers == 1 && !pLamEsenData->nPlayersInArea) {
+          *pbyStatusCode = (pQuestData->pGame->nGameType != SGAMETYPE_SINGLEPLAYER) + 8;
+          return true;
+        }
+      } else {
+        *pbyStatusCode = 12;
+        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        if (pRoom && D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom)) == ACT_III && pLamEsenData->nPlayersInArea) {
+          *pbyStatusCode = 1;
         }
       }
     }
