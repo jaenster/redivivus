@@ -58695,7 +58695,7 @@ void __fastcall UI_SLIDER_ApplyLightQuality(D2EscMenuItemStrc * pItem, D2UIMouse
 
 // 1.14d mac: 000dc1fa
 void __fastcall UI_SLIDER_InitLightQuality(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    Storm::Source::SReg::SRegLoadValue("Diablo II", "Light Quality", 0, &pItem->nImageIndex);
+    Storm::Source::SReg::SRegLoadValue("Diablo II", "Light Quality", 0, (int32_t*)&pItem->nImageIndex);
     int nLightQuality = pItem->nImageIndex;
     switch (nLightQuality) {
       default:
@@ -58731,7 +58731,7 @@ void __fastcall UI_SLIDER_ApplyBlendedShadows(D2EscMenuItemStrc * pItem, D2UIMou
 
 // 1.14d mac: 000dc2d2
 void __fastcall UI_SLIDER_InitBlendedShadows(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    Storm::Source::SReg::SRegLoadValue("Diablo II", "Blended Shadows", 0, &pItem->nImageIndex);
+    Storm::Source::SReg::SRegLoadValue("Diablo II", "Blended Shadows", 0, (int32_t*)&pItem->nImageIndex);
     D2gfx::D2GFX::D2GFX_SetBlendedShadows(pItem->nImageIndex);
 }
 
@@ -58748,7 +58748,7 @@ void __fastcall UI_SLIDER_ApplyResolution(D2EscMenuItemStrc * pItem, D2UIMouseMs
 
 // 1.14d mac: 000dc7e9
 void __fastcall UI_SLIDER_LoadAndApplyResolution(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    int* pnOut = &pItem->nImageIndex;
+    int32_t* pnOut = (int32_t*)&pItem->nImageIndex;
     int bLoaded = Storm::Source::SReg::SRegLoadValue("Diablo II", "Resolution", 0, pnOut);
     if (!bLoaded) {
       *pnOut = 1;
@@ -58771,7 +58771,7 @@ void __fastcall UI_SLIDER_ApplyPerspective(D2EscMenuItemStrc * pItem, D2UIMouseM
 
 // Reads the perspective setting from the registry, applies it via D2GFX_SetPerspective if the hardware supports it, and updates the view rectangle. (StorePerspective at 0047d187 was a stray entry inside this body.)
 void __fastcall UI_SLIDER_LoadAndApplyPerspective(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    int* pnOut = &pItem->nImageIndex;
+    int32_t* pnOut = (int32_t*)&pItem->nImageIndex;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Perspective", 0, pnOut);
     BOOL BVar1 = D2gfx::D2GFX::D2GFX_GetPerspectiveCapable();
     if (BVar1) {
@@ -58975,72 +58975,58 @@ static void __stdcall ESCMENU_ClickMenuItem(D2UIMouseMsgStrc * pMsg) {
     }
 }
 
+// Whether an option row is available: rows without a visibility check always are. Expanded into the
+// slider drag and the option increase/decrease handlers; the original also keeps an unreferenced copy at 0x0047d500.
+static inline BOOL ESCMENU_IsItemEnabled(D2EscMenuItemStrc* pItem) {
+    if (pItem->fpVisibilityCheck && !pItem->fpVisibilityCheck()) {
+      return FALSE;
+    }
+    return TRUE;
+}
+
 // 1.14d mac: 000d9335
 static void ESCMENU_HandleSliderDrag(int32_t nMouseX, int32_t nMouseY) {
-    int32_t nHoveredIndex;
-    BOOL nSliderLeftX;
-    int nScreenCenterX;
-    int nSliderTrackX;
-    int nSelectedIndex;
-    int nTrackHitX;
-    int nLastIndex;
-    int nImageIndex;
-    float fLastIndex;
-    if (!(gnEscMenuSliderValue || (nHoveredIndex = ESCMENU_GetItemIndexFromMouseY(nMouseY) , nHoveredIndex == gnEscMenuSelectedIndex))) {
+    if (!gnEscMenuSliderValue && ESCMENU_GetItemIndexFromMouseY(nMouseY) != gnEscMenuSelectedIndex) {
       return;
     }
 
-    int nPrevItemValue = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
-    if (!gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpVisibilityCheck || (nSliderLeftX = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpVisibilityCheck() , nSelectedIndex = gnEscMenuSelectedIndex , nSliderLeftX != 0)) {
-      D2EscMenuItemStrc* pDVar1;
-      nSelectedIndex = gnEscMenuSelectedIndex;
-      pDVar1 = gpEscMenuCurrentTable + gnEscMenuSelectedIndex;
-      switch (pDVar1->nMenuItemType) {
+    const uint32_t nPrevItemValue = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
+    if (ESCMENU_IsItemEnabled(&gpEscMenuCurrentTable[gnEscMenuSelectedIndex])) {
+      switch (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nMenuItemType) {
         case 2:
           {
-            nScreenCenterX = ui::ScreenSizeX / 2;
-            nTrackHitX = nScreenCenterX - 0x3b;
-            nSliderTrackX = nScreenCenterX - 0x3c;
-            if (!pDVar1->pDC6Main) {
+            const int nScreenCenterX = ui::ScreenSizeX / 2;
+            int nTrackHitX = nScreenCenterX - 0x3b;
+            int nSliderTrackX = nScreenCenterX - 0x3c;
+            if (!gpEscMenuCurrentTable[gnEscMenuSelectedIndex].pDC6Main) {
               nTrackHitX = nScreenCenterX - 0x90;
               nSliderTrackX = nScreenCenterX - 0x91;
             }
+
             if (gnEscMenuSliderValue || nMouseX > nTrackHitX && nMouseX < nTrackHitX + 0x121) {
-              if (nMouseX < nSliderTrackX + 0xc) {
-                pDVar1->nImageIndex = 0;
+              const int nTrackStartX = nSliderTrackX + 0xc;
+              if (nMouseX < nTrackStartX) {
+                gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex = 0;
+              } else if (nMouseX > nTrackStartX + 0x109) {
+                gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1;
               } else {
-                if (nMouseX > nSliderTrackX + 0x115) {
-                  nImageIndex = pDVar1->nSubImageCount - 1;
-                } else {
-                  nLastIndex = pDVar1->nSubImageCount - 1;
-                  fLastIndex = (float)nLastIndex;
-                  if (nLastIndex < 0) {
-                    fLastIndex += 4294967296.0;
-                  }
-
-                  nImageIndex = (int)((float)(nMouseX - (nSliderTrackX + 0xc)) / (265.0 / fLastIndex * 0.5) + 1.0) / 2;
-                }
-
-                pDVar1->nImageIndex = nImageIndex;
+                gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex = (int)((nMouseX - nTrackStartX) / (float)(265.0 / (float)(gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1) * 0.5) + 1.0) / 2;
               }
 
               gnEscMenuSliderValue = 1;
             }
-
             break;
           }
       }
     }
-    if (nPrevItemValue == gpEscMenuCurrentTable[nSelectedIndex].nImageIndex) {
-      return;
-    }
 
-    pfnEscMenuItemAction pfnClickCallback = gpEscMenuCurrentTable[nSelectedIndex].fpClickCallback;
-    if (pfnClickCallback) {
-      (*pfnClickCallback)(gpEscMenuCurrentTable + nSelectedIndex, nullptr);
-    }
+    if (nPrevItemValue != gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex) {
+      if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpClickCallback) {
+        gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpClickCallback(&gpEscMenuCurrentTable[gnEscMenuSelectedIndex], nullptr);
+      }
 
-    Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+    }
 }
 
 // 1.14d mac: 000d92db
@@ -59115,49 +59101,27 @@ void __stdcall INPUT_EscMenuNavigatePrev(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000d9852
 void __stdcall INPUT_EscMenuOptionDecrease(D2UIMouseMsgStrc * pMsg) {
-    int nItemIndex;
-    uint32_t nLastImageIndex;
-    int nPrevItemValue;
-    nPrevItemValue = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
-    if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpVisibilityCheck) {
-      BOOL bIsEnabled;
-      bIsEnabled = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpVisibilityCheck();
-      nItemIndex = gnEscMenuSelectedIndex;
-      if (!bIsEnabled) {
-        goto notify_if_changed;
+    const uint32_t nPrevItemValue = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
+    if (ESCMENU_IsItemEnabled(&gpEscMenuCurrentTable[gnEscMenuSelectedIndex])) {
+      switch (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nMenuItemType) {
+        case 1:
+          --gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
+          if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex > gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1) {
+            gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1;
+          }
+          break;
+        case 2:
+          --gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
+          if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex > gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1) {
+            gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex = 0;
+          }
+          break;
       }
     }
 
-    nItemIndex = gnEscMenuSelectedIndex;
-    D2EscMenuItemStrc* pItemData;
-    pItemData = gpEscMenuCurrentTable + gnEscMenuSelectedIndex;
-    switch (pItemData->nMenuItemType) {
-      case 1:
-        {
-          pItemData->nImageIndex--;
-          nLastImageIndex = pItemData->nSubImageCount - 1;
-          if ((uint32_t)pItemData->nImageIndex > nLastImageIndex) {
-            pItemData->nImageIndex = nLastImageIndex;
-          }
-
-          break;
-        }
-      case 2:
-        {
-          pItemData->nImageIndex--;
-          if ((uint32_t)pItemData->nImageIndex > pItemData->nSubImageCount - 1U) {
-            pItemData->nImageIndex = 0;
-          }
-
-          break;
-        }
-    }
-
-    notify_if_changed:
-    pItemData = gpEscMenuCurrentTable + nItemIndex;
-    if (nPrevItemValue != pItemData->nImageIndex) {
-      if (pItemData->fpClickCallback) {
-        pItemData->fpClickCallback(pItemData, nullptr);
+    if (nPrevItemValue != gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex) {
+      if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpClickCallback) {
+        gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpClickCallback(&gpEscMenuCurrentTable[gnEscMenuSelectedIndex], nullptr);
       }
 
       Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
@@ -59170,49 +59134,27 @@ void __stdcall INPUT_EscMenuOptionDecrease(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000d996a
 void __stdcall INPUT_EscMenuOptionIncrease(D2UIMouseMsgStrc * pMsg) {
-    int nItemIndex;
-    uint32_t nLastImageIndex;
-    int nPrevItemValue;
-    nPrevItemValue = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
-    if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpVisibilityCheck) {
-      BOOL bIsEnabled;
-      bIsEnabled = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpVisibilityCheck();
-      nItemIndex = gnEscMenuSelectedIndex;
-      if (!bIsEnabled) {
-        goto notify_if_changed;
+    const uint32_t nPrevItemValue = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
+    if (ESCMENU_IsItemEnabled(&gpEscMenuCurrentTable[gnEscMenuSelectedIndex])) {
+      switch (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nMenuItemType) {
+        case 1:
+          ++gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
+          if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex > gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1) {
+            gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex = 0;
+          }
+          break;
+        case 2:
+          ++gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex;
+          if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex > gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1) {
+            gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nSubImageCount - 1;
+          }
+          break;
       }
     }
 
-    nItemIndex = gnEscMenuSelectedIndex;
-    D2EscMenuItemStrc* pItemData;
-    pItemData = gpEscMenuCurrentTable + gnEscMenuSelectedIndex;
-    switch (pItemData->nMenuItemType) {
-      case 1:
-        {
-          pItemData->nImageIndex++;
-          if ((uint32_t)pItemData->nImageIndex > pItemData->nSubImageCount - 1U) {
-            pItemData->nImageIndex = 0;
-          }
-
-          break;
-        }
-      case 2:
-        {
-          pItemData->nImageIndex++;
-          nLastImageIndex = pItemData->nSubImageCount - 1;
-          if ((uint32_t)pItemData->nImageIndex > nLastImageIndex) {
-            pItemData->nImageIndex = nLastImageIndex;
-          }
-
-          break;
-        }
-    }
-
-    notify_if_changed:
-    pItemData = gpEscMenuCurrentTable + nItemIndex;
-    if (nPrevItemValue != pItemData->nImageIndex) {
-      if (pItemData->fpClickCallback) {
-        pItemData->fpClickCallback(pItemData, nullptr);
+    if (nPrevItemValue != gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nImageIndex) {
+      if (gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpClickCallback) {
+        gpEscMenuCurrentTable[gnEscMenuSelectedIndex].fpClickCallback(&gpEscMenuCurrentTable[gnEscMenuSelectedIndex], nullptr);
       }
 
       Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
