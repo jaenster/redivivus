@@ -771,50 +771,37 @@ static void OBJMODE_WarpPlayerToObject(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, 
 // @evidence UNIT_OBJECT test 00581c2a, same-classId test 00581c33. Contributor proposal #102; old name kept as a label.
 // 1.14d mac: 001f278e
 BOOL __fastcall OBJOP_UseTeleportPad(D2ObjectOperateFnArg * pOperation) {
-    int nTargetClassId;
-    D2RoomStrc** pAdjRooms;
-    uint32_t nAdjRoomCount;
-    D2UnitStrc* pUnit;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim);
-    if (!pRoom) {
-      return 0;
-    }
+    if (pRoom) {
+      const int nTargetClassId = !pOperation->sArg.pVictim ? -1 : pOperation->sArg.pVictim->nClassId;
 
-    D2UnitStrc* pVictimUnit = pOperation->sArg.pVictim;
-    if (!pVictimUnit) {
-      nTargetClassId = -1;
-    } else {
-      nTargetClassId = pVictimUnit->nClassId;
-    }
+      D2UnitStrc* pUnit = pRoom->pUnitList;
+      while (pUnit && ((!pUnit ? UNIT_COUNT : pUnit->eUnitType) != UNIT_OBJECT || pUnit == pOperation->sArg.pVictim || (!pUnit ? -1 : pUnit->nClassId) != nTargetClassId)) {
+        pUnit = pUnit->pRoomNext;
+      }
 
-    for (pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-      if (pUnit->eUnitType == UNIT_OBJECT && pUnit != pVictimUnit && pUnit->nClassId == nTargetClassId) {
+      if (pUnit) {
         OBJMODE_WarpPlayerToObject(pUnit, pOperation->pAttacker, pRoom);
         return 0;
       }
-    }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &pAdjRooms, (int*)&nAdjRoomCount);
-    uint32_t uAdjRoomIdx = 0;
-    if (nAdjRoomCount <= 0) {
-      return 0;
-    }
+      D2RoomStrc** pAdjRooms;
+      uint32_t nAdjRoomCount;
+      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &pAdjRooms, (int*)&nAdjRoomCount);
+      for (uint32_t i = 0; i < nAdjRoomCount; ++i) {
+        if (pAdjRooms[i] != pRoom) {
+          pUnit = pAdjRooms[i]->pUnitList;
+          while (pUnit && ((!pUnit ? UNIT_COUNT : pUnit->eUnitType) != UNIT_OBJECT || pUnit == pOperation->sArg.pVictim || (!pUnit ? -1 : pUnit->nClassId) != nTargetClassId)) {
+            pUnit = pUnit->pRoomNext;
+          }
 
-    do {
-      if (pAdjRooms[uAdjRoomIdx] != pRoom) {
-        for (pVictimUnit = pAdjRooms[uAdjRoomIdx]->pUnitList; pVictimUnit; pVictimUnit = pVictimUnit->pRoomNext) {
-          if (pVictimUnit->eUnitType == UNIT_OBJECT && pVictimUnit != pOperation->sArg.pVictim && pVictimUnit->nClassId == nTargetClassId) {
-            OBJMODE_WarpPlayerToObject(pVictimUnit, pOperation->pAttacker, pAdjRooms[uAdjRoomIdx]);
+          if (pUnit) {
+            OBJMODE_WarpPlayerToObject(pUnit, pOperation->pAttacker, pAdjRooms[i]);
             return 0;
           }
         }
       }
-
-      uAdjRoomIdx++;
-      if (uAdjRoomIdx >= nAdjRoomCount) {
-        return 0;
-      }
-    } while (true);
+    }
 
     return 0;
 }
