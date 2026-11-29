@@ -2022,10 +2022,7 @@ BOOL __fastcall Missiles_SrvHitFunc_ApplyAuraStateToTarget(::SGAMEDATA * pGame, 
     if (!pTarget) {
       return 0;
     }
-    if (pSkillTxt->auratargetstate < 0) {
-      return 1;
-    }
-    if ((int)pSkillTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if (pSkillTxt->auratargetstate < 0 || (int)pSkillTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return 1;
     }
 
@@ -2036,8 +2033,9 @@ BOOL __fastcall Missiles_SrvHitFunc_ApplyAuraStateToTarget(::SGAMEDATA * pGame, 
 
     D2StatListExStrc* pExistingStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, (int)pSkillTxt->auratargetstate);
     if (!pExistingStatList) {
-      D2StatListExStrc* pStatsEx;
-      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, pGame->dwGameFrame + nDuration, pOwnerUnit->eUnitType, pOwnerUnit->nUnitGUID);
+      const int nOwnerGUID = pOwnerUnit->nUnitGUID;
+      const eD2UnitType eOwnerType = pOwnerUnit->eUnitType;
+      D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nDuration + pGame->dwGameFrame, eOwnerType, nOwnerGUID);
       if (!pStatsEx) {
         return 1;
       }
@@ -2050,8 +2048,8 @@ BOOL __fastcall Missiles_SrvHitFunc_ApplyAuraStateToTarget(::SGAMEDATA * pGame, 
 
     SKILLS::SkillDruid::D2SetAurastatsFromSkills(pTarget, pExistingStatList, pSkillTxt, eSkill, nSkillLvl);
     D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pTarget, (int)pSkillTxt->auratargetstate, 1);
-    D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pExistingStatList, pGame->dwGameFrame + nDuration);
-    GAME::Event::SetEvent(pGame, pTarget, 0xc, pGame->dwGameFrame + nDuration, 0, 0);
+    D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pExistingStatList, nDuration + pGame->dwGameFrame);
+    GAME::Event::SetEvent(pGame, pTarget, 0xc, nDuration + pGame->dwGameFrame, 0, 0);
     return 0;
 }
 
