@@ -421,7 +421,7 @@ static BOOL __stdcall ITEM_MarkUniqueAsDropped(::SGAMEDATA * pGame, D2UnitStrc *
 
 // 1.14d mac: 001c33fa
 static BOOL __stdcall ITEM_RollMagicPrefixSuffix(D2ItemGenContextStrc * pItemGenCtx, D2UnitStrc * * ppUnit) {
-    int nForcePrefix = pItemGenCtx->nForcePrefix;
+    int nForcePrefix = pItemGenCtx->nForcePrefix[0];
     BOOL bPrefixForced = FALSE;
     int16_t wMagicPrefix = 0;
     int16_t wMagicSuffix = 0;
@@ -440,12 +440,12 @@ static BOOL __stdcall ITEM_RollMagicPrefixSuffix(D2ItemGenContextStrc * pItemGen
       }
     }
 
-    if (bExclude || pItemGenCtx->nForceSuffix >= 0) {
-      if (pItemGenCtx->nForceSuffix > 0) {
+    if (bExclude || pItemGenCtx->nForceSuffix[0] >= 0) {
+      if (pItemGenCtx->nForceSuffix[0] > 0) {
         bExclude = TRUE;
       }
 
-      wMagicSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(*ppUnit, 1, bExclude, 1, 0, pItemGenCtx->nForceSuffix);
+      wMagicSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(*ppUnit, 1, bExclude, 1, 0, pItemGenCtx->nForceSuffix[0]);
       D2Common::ITEMS::Items::SetMagicSuffix(*ppUnit, wMagicSuffix, 0);
     }
 
@@ -625,23 +625,23 @@ static int __stdcall ITEM_RollForcedMagicAffix(D2ItemGenContextStrc * pItemGenCt
     int16_t wForcedPrefixOrRandomSuffix = 0;
     int16_t wRandomPrefixOrForcedSuffix = 0;
     int pExcludeFlag = 0;
-    if (pItemGenCtx->nForcePrefix > 0) {
-      wForcedPrefixOrRandomSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(pUnit, 1, 1, 1, 1, pItemGenCtx->nForcePrefix);
+    if (pItemGenCtx->nForcePrefix[0] > 0) {
+      wForcedPrefixOrRandomSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(pUnit, 1, 1, 1, 1, pItemGenCtx->nForcePrefix[0]);
       D2Common::ITEMS::Items::SetMagixPrefix(pUnit, wForcedPrefixOrRandomSuffix, 0);
     } else {
-      if (pItemGenCtx->nForceSuffix <= 0) {
-        wRandomPrefixOrForcedSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(pUnit, 1, 0, 1, 1, pItemGenCtx->nForceSuffix);
+      if (pItemGenCtx->nForceSuffix[0] <= 0) {
+        wRandomPrefixOrForcedSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(pUnit, 1, 0, 1, 1, pItemGenCtx->nForceSuffix[0]);
         D2Common::ITEMS::Items::SetMagixPrefix(pUnit, wRandomPrefixOrForcedSuffix, 0);
         if (!wRandomPrefixOrForcedSuffix) {
           pExcludeFlag = 1;
         }
       }
     }
-    if (pItemGenCtx->nForceSuffix > 0) {
-      wRandomPrefixOrForcedSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(pUnit, 1, 1, 1, 0, pItemGenCtx->nForceSuffix);
+    if (pItemGenCtx->nForceSuffix[0] > 0) {
+      wRandomPrefixOrForcedSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(pUnit, 1, 1, 1, 0, pItemGenCtx->nForceSuffix[0]);
       D2Common::ITEMS::Items::SetMagicSuffix(pUnit, wRandomPrefixOrForcedSuffix, 0);
-    } else if (pItemGenCtx->nForcePrefix <= 0) {
-      wForcedPrefixOrRandomSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(pUnit, 1, pExcludeFlag, 1, 0, pItemGenCtx->nForcePrefix);
+    } else if (pItemGenCtx->nForcePrefix[0] <= 0) {
+      wForcedPrefixOrRandomSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(pUnit, 1, pExcludeFlag, 1, 0, pItemGenCtx->nForcePrefix[0]);
       D2Common::ITEMS::Items::SetMagicSuffix(pUnit, wForcedPrefixOrRandomSuffix, 0);
     }
     if (!wForcedPrefixOrRandomSuffix && !wRandomPrefixOrForcedSuffix) {
