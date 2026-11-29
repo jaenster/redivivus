@@ -2968,478 +2968,390 @@ void __fastcall SUNITNPC_ResurrectMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // Server-side NPC "use/talk" dispatcher: given the interacted NPC monster GUID and quest-state selector, performs the right NPC menu action and replies with a 0x58 OpenUI packet. Validates the monster (monstats interact flag, UNIT_MONSTER, has AI) then branches: trade-reward states route to NpcState_MoveState1To2 + SUNITNPC_HandleTradeAction for the appropriate vendor set; mercenary state sends the for-hire list. Handles act-specific quest actions by NPC class: Charsi imbue (A1Q3 ToolsOfTheTrade), Akara respec/skill-clear (A1Q1 Respec), Larzuk socketing (A5Q1), Anya personalize (A5Q4), and travel NPCs (Warriv/Meshif/Tyrael/Cain) loading the destination act level and enabling its waypoint. The imbue/socket/personalize branches create the reward item, place it in inventory or drop it at FindBestSpotToSpawnItem, and send OpenUI menu code 6 (success) or 7 (fail/drop). __fastcall: pGame(ECX), pUnit(EDX); pQState, item GUID, target-item GUID on stack.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00289b3d
+// The monstats interact flag (bit 9) of a monster class, as its callers expanded it in place.
+static inline uint32_t NpcHasInteractFlag(int nClassId) {
+    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return 0;
+    }
+
+    D2MonStatsTxt* pMonStats = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
+    if (!pMonStats) {
+      return 0;
+    }
+
+    return pMonStats->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1];
+}
+
 int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQState, DWORD guid, DWORD nGuid) {
-    // Frame slots -248..-8 are ONE object: &pClient is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-#if D2_ARCH_X86
-      // The 0x58 ITEMACCEPT packet is built in place over pClient: id and guid low 24 bits, then byGuidHigh, byMenuType.
-      union {
-        D2ClientStrc* pClient;
-        uint32_t dwPacketHead;
-      };
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-      D2ClientStrc* pClient;
-      uint32_t dwPacketHead; // the packet head gets its own slot: pClient no longer fits the 4 bytes before byGuidHigh
-#endif
-      uint8_t byGuidHigh;
-      uint8_t byMenuType;
-      uint8_t __pad6[2];
-      D2ItemGenContextStrc sItemGenCtx;
-      char szPlayerName[100];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 240, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    D2MonsterAiStrc* pMonsterAI;
-    int32_t nMercCount;
-    D2UnitStrc* pItem;
-    BOOL bQuestState;
-    uint32_t nSockOrEtherFlag;
-    char* pSrcName;
-    D2RoomStrc* pRoom;
-    int nTmp;
-    D2SeedStrc* pSeed;
-    int bHasItemInInventory;
-    D2UnitStrc* pItemToPersonalize;
-    D2ClientStrc* pUseClient;
-    D2UnitDataPlayerStrc* pCustomName;
-    uint32_t nNpcClassId;
-    POINT ptUnitPos;
-    int16_t awWaypointId[3];
-    POINT PStack_108;
-    POINT sUseMenuPkt;
-    bool bSrcHasPlayerName;
-    eD2ItemFlag eD2ItemFlag2;
-    eD2LevelId eLevel;
-    eD2Quests eQuestId;
-    eD2QuestState eQuestState;
-    D2UnitStrc* pClonedItem;
-    pClonedItem = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, guid);
-    if (!pClonedItem || !pUnit || (sUseMenuPkt.y = pClonedItem->nClassId , sUseMenuPkt.y < 0) || sUseMenuPkt.y >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || !(D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + sUseMenuPkt.y) || !((uint8_t)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[sUseMenuPkt.y].aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1]) || pClonedItem->eUnitType != UNIT_MONSTER || !pClonedItem->pUnitData.pUnitDataMonster || (pMonsterAI = pClonedItem->pUnitData.pUnitDataMonster->pMonsterAi , !pMonsterAI)) {
+    D2UnitStrc* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, guid);
+    if (!pNpc || !pUnit) {
       return 0;
     }
 
-    __frame0.pClient = 0;
-    uint32_t nMonsterCount;
-    nMonsterCount = D2Game::Monster::MonsterAI::CountMonstersByAi(pMonsterAI);
-    uint8_t bySavedGuidHigh;
-    bySavedGuidHigh = __frame0.byGuidHigh;
-    if (nMonsterCount == 1) {
-      __frame0.pClient = (D2ClientStrc*)0x1;
+    int nNpcClassId = pNpc->nClassId;
+    if (!NpcHasInteractFlag(nNpcClassId)) {
+      return 0;
     }
 
-    D2ClientStrc* bSingleAiMonster;
-    bSingleAiMonster = __frame0.pClient;
+    if (pNpc->eUnitType != UNIT_MONSTER || !pNpc->pUnitData.pUnitDataMonster || !pNpc->pUnitData.pUnitDataMonster->pMonsterAi) {
+      return 0;
+    }
+
+    BOOL bSingleInteract = FALSE;
+    if (D2Game::Monster::MonsterAI::CountMonstersByAi(pNpc->pUnitData.pUnitDataMonster->pMonsterAi) == 1) {
+      bSingleInteract = TRUE;
+    }
+
     if (pQState == QUESTSTATE_RewardAwaits) {
-      nNpcClassId = pClonedItem->nClassId;
-      if (nNpcClassId <= 0xca) {
-        if (nNpcClassId != 0xca) {
-          __frame0.pClient = bSingleAiMonster;
-          __frame0.byGuidHigh = bySavedGuidHigh;
-          switch (nNpcClassId) {
-            case 0x93:
-
-            case 0x94:
-
-            case 0x9a:
-
-            case 0xb1:
-
-            case 0xb2:
-
-            case 199:
-              goto start_trade;
-            default:
-              break;
-          }
-
-          return 0;
-        }
-      } else if (nNpcClassId <= 0x195) {
-        if (nNpcClassId != 0x195) {
-          __frame0.pClient = bSingleAiMonster;
-          __frame0.byGuidHigh = bySavedGuidHigh;
-          if (nNpcClassId < 0xfc || nNpcClassId > 0xff && nNpcClassId != 0x101) {
-            return 0;
-          }
-        }
-      } else {
-        __frame0.pClient = bSingleAiMonster;
-        __frame0.byGuidHigh = bySavedGuidHigh;
-        if (nNpcClassId - 0x1ff > 2) {
-          return 0;
-        }
+      switch ((uint32_t)pNpc->nClassId) {
+        case 0x93:
+        case 0x94:
+        case 0x9a:
+        case 0xb1:
+        case 0xb2:
+        case 0xc7:
+        case 0xca:
+        case 0xfc:
+        case 0xfd:
+        case 0xfe:
+        case 0xff:
+        case 0x101:
+        case 0x195:
+        case 0x1ff:
+        case 0x200:
+        case 0x201:
+          D2Game::Monster::MonsterAI::NpcState_MoveState1To2(pNpc, pUnit);
+          SUNITNPC_HandleTradeAction(pGame, pUnit, pNpc, (D2ClientStrc*)(intptr_t)bSingleInteract, 0);
+          break;
       }
-
-      start_trade:
-      D2Game::Monster::MonsterAI::NpcState_MoveState1To2(pClonedItem, pUnit);
-      SUNITNPC_HandleTradeAction(pGame, pUnit, pClonedItem, __frame0.pClient, 0);
       return 0;
     }
+
     if (pQState == QUESTSTATE_Step0x02) {
-      nNpcClassId = pClonedItem->nClassId;
-      if (nNpcClassId <= 0x195) {
-        if (nNpcClassId != 0x195 && nNpcClassId != 0x93 && nNpcClassId != 199) {
-          __frame0.pClient = bSingleAiMonster;
-          __frame0.byGuidHigh = bySavedGuidHigh;
-          if (nNpcClassId != 0xfe) {
-            return 0;
-          }
-        }
-      } else if (nNpcClassId != 0x200 && (__frame0.pClient = bSingleAiMonster , __frame0.byGuidHigh = bySavedGuidHigh , nNpcClassId != 0x202)) {
-        return 0;
+      switch ((uint32_t)pNpc->nClassId) {
+        case 0x93:
+        case 0xc7:
+        case 0xfe:
+        case 0x195:
+        case 0x200:
+        case 0x202:
+          D2Game::Monster::MonsterAI::NpcState_MoveState1To2(pNpc, pUnit);
+          SUNITNPC_HandleTradeAction(pGame, pUnit, pNpc, (D2ClientStrc*)(intptr_t)bSingleInteract, 1);
+          break;
       }
-
-      D2Game::Monster::MonsterAI::NpcState_MoveState1To2(pClonedItem, pUnit);
-      SUNITNPC_HandleTradeAction(pGame, pUnit, pClonedItem, __frame0.pClient, 1);
       return 0;
     }
+
     if (pQState == QUESTSTATE_Step0x03) {
-      pMonsterAI = sunitproxy::GetMonsterAI(pClonedItem);
-      nMercCount = D2Game::Monster::MonsterAI::CountMonstersByAi(pMonsterAI);
-      nNpcClassId = (uint32_t)(nMercCount <= 1);
-      SendMercForHireList(pGame, SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xb50), pClonedItem, nNpcClassId);
+      SendMercForHireList(pGame, SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xb50), pNpc, D2Game::Monster::MonsterAI::CountMonstersByAi(sunitproxy::GetMonsterAI(pNpc)) <= 1);
       return 0;
     }
 
-    __frame0.byGuidHigh = (uint8_t)(guid >> 0x18);
-    d2_store24((char*)&__frame0.dwPacketHead + 1, (uint32_t)guid & 0xffffffu);
-    /* Charsi */ if (sUseMenuPkt.y == 0x9a) {
-      __frame0.dwPacketHead = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&__frame0.dwPacketHead + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)0x58);
-      pUseClient = SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xb59);
-      bQuestState = UnitHasItemInInventory(nGuid, pUnit);
-      if (!bQuestState) {
+    int nWaypointId;
+    if (nNpcClassId == 0x9a) {
+      /* Charsi imbues an item */
+      D2GSPacketSrv0x58 sPacket;
+      sPacket.nPacketId = 0x58;
+      sPacket.nUnitGUID = guid;
+
+      D2ClientStrc* pClient = SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xb59);
+      if (!UnitHasItemInInventory(nGuid, pUnit)) {
         return 3;
       }
 
-      pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
-      eQuestState = QUESTSTATE_RewardAwaits;
-      eQuestId = QUEST_ToolsOfTheTrade;
-      bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuestId, eQuestState);
-      if (bQuestState) {
-        if (!pItem) {
-          return 0;
-        }
-
-        bQuestState = D2Common::ITEMS::Items::IsValidImbumeItem(pItem);
-        if (!bQuestState) {
-          __frame0.byMenuType = '\a';
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pUseClient, (D2GSPacketSrv0x58*)&__frame0.dwPacketHead);
-          ITEMS::ItemMode::SERVER_DropItemFromPlayer(pGame, pUnit, nGuid);
-          return 0;
-        }
-
-        /* Imbuming item */ ITEMS::Items::Drop::ITEMS_FillItemGenerationData(pGame, &__frame0.sItemGenCtx, pItem);
-        nSockOrEtherFlag = D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal(pItem);
-        __frame0.sItemGenCtx.wItemFormat = pGame->wItemFormat;
-        eD2ItemFlag2 = ITEMFLAG_PLAYERNAME;
-        __frame0.sItemGenCtx.nFlags = __frame0.sItemGenCtx.nFlags | (nSockOrEtherFlag ? 2 : 0) + ITEMFLAG_BOUGHT | ITEMFLAG_REMOVED;
-        bSrcHasPlayerName = false;
-        nSockOrEtherFlag = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pItem), eD2ItemFlag2);
-        if (nSockOrEtherFlag) {
-          bSrcHasPlayerName = true;
-          pSrcName = D2Common::ITEMS::Items::ITEM_GetItemData_szPlayerName(pItem);
-          strcpy(__frame0.szPlayerName, pSrcName);
-        }
-
-        bQuestState = ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pItem);
-        if (bQuestState) {
-          __frame0.sItemGenCtx.eQuality = QUALITY_RARE;
-          __frame0.sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_None);
-          if (__frame0.sItemGenCtx.nItemLevel > 5) {
-            __frame0.sItemGenCtx.nItemLevel += 4;
-          }
-
-          pClonedItem = ITEMS::Items::Drop::ITEM_CreateItemInstance(pGame, &__frame0.sItemGenCtx, 0);
-          if (!pClonedItem) {
-            __frame0.byMenuType = '\a';
-            GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pUseClient, (D2GSPacketSrv0x58*)&__frame0.dwPacketHead);
-          } else {
-            SUNITNPC_RepairItem(pGame, pClonedItem, nullptr);
-            ITEMS::ItemMode::ITEMMODE_SetItemIdentified(pGame, pClonedItem, pUnit);
-            D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pClonedItem, INVPAGE_INVENTORY);
-            if (bSrcHasPlayerName) {
-              D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pClonedItem, ITEMFLAG_PLAYERNAME, 1);
-              D2Common::ITEMS::Items::ITEMS_SetPlayerName(pClonedItem, __frame0.szPlayerName);
-            }
-
-            nTmp = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xba9, pGame, pUnit, pClonedItem->nUnitGUID, 0, 0, 1, 1, nullptr);
-            if (!nTmp) {
-              D2Common::Units::ChangeAnimMode(pClonedItem, 3);
-              D2Common::Units::GetCoords(pUnit, &ptUnitPos);
-              pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-              pRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(pRoom, &ptUnitPos, &PStack_108, 1, 1);
-              ITEMS::Items::Drop::DropItem(pGame, nullptr, pClonedItem, pRoom, PStack_108.x, (uint32_t)((uint32_t)(uint16_t)*(uint16_t*)((char*)&PStack_108.y + 2) << 16 | (uint32_t)(uint16_t)((uint16_t)(uint8_t)*(uint8_t*)((char*)&PStack_108.y + 1) << 8 | (uint16_t)(uint8_t)PStack_108.y)));
-            }
-
-            Quests::QUESTS::A1Q3::DeactivateToolsOfTrade(pGame, pUnit);
-            __frame0.byMenuType = '\x06';
-            GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pUseClient, (D2GSPacketSrv0x58*)&__frame0.dwPacketHead);
-          }
-
-          return 0;
-        }
+      D2UnitStrc* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+      if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits)) {
+        sPacket.nUIType = 7;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+        ITEMS::ItemMode::SERVER_DropItemFromPlayer(pGame, pUnit, nGuid);
+        return 0;
       }
 
-      __frame0.byMenuType = '\a';
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pUseClient, (D2GSPacketSrv0x58*)&__frame0.dwPacketHead);
+      if (!pItem) {
+        return 0;
+      }
+
+      if (!D2Common::ITEMS::Items::IsValidImbumeItem(pItem)) {
+        sPacket.nUIType = 7;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+        ITEMS::ItemMode::SERVER_DropItemFromPlayer(pGame, pUnit, nGuid);
+        return 0;
+      }
+
+      D2ItemGenContextStrc sItemGen;
+      ITEMS::Items::Drop::ITEMS_FillItemGenerationData(pGame, &sItemGen, pItem);
+      sItemGen.nFlags |= 0x20 | (D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal(pItem) ? 4 : 2);
+      sItemGen.wItemFormat = pGame->wItemFormat;
+
+      bool bPersonalized = false;
+      char szPlayerName[100];
+      if (D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pItem), ITEMFLAG_PLAYERNAME)) {
+        bPersonalized = true;
+        strcpy(szPlayerName, D2Common::ITEMS::Items::ITEM_GetItemData_szPlayerName(pItem));
+      }
+
+      if (ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pItem)) {
+        sItemGen.eQuality = QUALITY_RARE;
+        int nItemLevel = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_None);
+        if (nItemLevel > 5) {
+          nItemLevel += 4;
+        }
+        sItemGen.nItemLevel = nItemLevel;
+
+        D2UnitStrc* pImbued = ITEMS::Items::Drop::ITEM_CreateItemInstance(pGame, &sItemGen, 0);
+        if (!pImbued) {
+          sPacket.nUIType = 7;
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+          return 0;
+        }
+
+        SUNITNPC_RepairItem(pGame, pImbued, nullptr);
+        ITEMS::ItemMode::ITEMMODE_SetItemIdentified(pGame, pImbued, pUnit);
+        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pImbued, INVPAGE_INVENTORY);
+        if (bPersonalized) {
+          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pImbued, ITEMFLAG_PLAYERNAME, 1);
+          D2Common::ITEMS::Items::ITEMS_SetPlayerName(pImbued, szPlayerName);
+        }
+
+        if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xba9, pGame, pUnit, pImbued->nUnitGUID, 0, 0, 1, 1, nullptr)) {
+          D2Common::Units::ChangeAnimMode(pImbued, 3);
+          POINT ptPlayer;
+          D2Common::Units::GetCoords(pUnit, &ptPlayer);
+          D2RoomStrc* pPlayerRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+          POINT ptDrop;
+          D2RoomStrc* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(pPlayerRoom, &ptPlayer, &ptDrop, 1, 1);
+          ITEMS::Items::Drop::DropItem(pGame, nullptr, pImbued, pDropRoom, ptDrop.x, ptDrop.y);
+        }
+
+        Quests::QUESTS::A1Q3::DeactivateToolsOfTrade(pGame, pUnit);
+        sPacket.nUIType = 6;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+        return 0;
+      }
+
+      sPacket.nUIType = 7;
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
       ITEMS::ItemMode::SERVER_DropItemFromPlayer(pGame, pUnit, nGuid);
       return 0;
-    }
-    /* Akara */ if (sUseMenuPkt.y == 0x94) {
-      __frame0.pClient = bSingleAiMonster;
-      __frame0.byGuidHigh = bySavedGuidHigh;
-      if (pGame->nDifficulty == 2) {
-        eQuestState = QUESTSTATE_Completed;
-        eQuestId = QUEST_DenOfEvil;
-        eQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuestId, eQuestState);
-        if (eQuestState == QUESTSTATE_RewardAwaits) {
-          eQuestId = QUEST_Respec;
-          eQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuestId, eQuestState);
-          if (eQuestState == QUESTSTATE_Completed) {
-            eQuestId = QUEST_Respec;
-            bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuestId, eQuestState);
-            if (!bQuestState) {
-              Quests::QUESTS::A1Q1::RESPEC_GrantRespecReward(pGame, pUnit);
-            }
-          }
-        }
+    } else if (nNpcClassId == 0x94) {
+      /* Akara resets skills and stats */
+      if (pGame->nDifficulty == 2
+          && D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_DenOfEvil, QUESTSTATE_Completed) == 1
+          && !D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_Respec, QUESTSTATE_RewardAwaits)
+          && !D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_Respec, QUESTSTATE_Completed)) {
+        Quests::QUESTS::A1Q1::RESPEC_GrantRespecReward(pGame, pUnit);
       }
 
-      eQuestState = QUESTSTATE_RewardAwaits;
-      eQuestId = QUEST_Respec;
-      bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuestId, eQuestState);
-      if (bQuestState) {
+      if (D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_Respec, QUESTSTATE_RewardAwaits)) {
         SKILLS::SkillsServer::ClearSkills(pGame, pUnit);
         SUnitMsg::ClearStats(pGame, pUnit);
         SUnit::SetupUpdateEvent_AttachEventSound(pUnit, UNITEVENTCALLBACK_AITHINK, pUnit);
         Quests::QUESTS::A1Q1::DeactivateRespecQuest(pGame, pUnit);
       }
-
       return 0;
-    }
-    /* Larzuk */ if (sUseMenuPkt.y != 0x1ff) {
-      /* Drehya in act 5 better known as anya */ if (sUseMenuPkt.y != 0x200) {
-        /* Warriv act 1 */ if (sUseMenuPkt.y == 0x9b) {
-          eQuestState = QUESTSTATE_Completed;
-          eQuestId = QUEST_SistersToTheSlaughter;
-          __frame0.pClient = bSingleAiMonster;
-          __frame0.byGuidHigh = bySavedGuidHigh;
-          bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuestId, eQuestState);
-          if (bQuestState) {
-            PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pGame, pUnit, LEVEL_LutGholein, 0);
-            Quests::QUESTS::QUEST_ProcessActTransition(pGame, pUnit, pClonedItem, 0x28, 1);
-            bQuestState = D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_LutGholein, awWaypointId);
-            if (bQuestState) {
-              D2Common::Waypoints::EnableWaypoint(PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pGame, pUnit), awWaypointId[0]);
-            }
-          }
+    } else if (nNpcClassId == 0x1ff) {
+      /* Larzuk sockets an item */
+      D2GSPacketSrv0x58 sPacket;
+      sPacket.nPacketId = 0x58;
+      sPacket.nUnitGUID = guid;
 
-          return 0;
-        }
-        /* Warriv act 2 */ if (sUseMenuPkt.y == 0xaf) {
-          eLevel = LEVEL_RogueEncampment;
-        } else {
-          /* Meshif in act 2 */ if (sUseMenuPkt.y == 0xd2) {
-            __frame0.pClient = bSingleAiMonster;
-            __frame0.byGuidHigh = bySavedGuidHigh;
-            if (pQState == QUESTSTATE_Completed) {
-              eQuestId = QUEST_TheSevenTombs;
-              bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuestId, pQState);
-              if (bQuestState) {
-                PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pGame, pUnit, LEVEL_KurastDocktown, 0);
-                Quests::QUESTS::QUEST_ProcessActTransition(pGame, pUnit, pClonedItem, 0x4b, 0x28);
-                bQuestState = D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_KurastDocktown, awWaypointId);
-                if (bQuestState) {
-                  D2Common::Waypoints::EnableWaypoint(PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pGame, pUnit), awWaypointId[0]);
-                }
-              }
-            }
-
-            return 0;
-          }
-          /* Meshif in act 3 */ if (sUseMenuPkt.y == 0x108) {
-            __frame0.pClient = bSingleAiMonster;
-            __frame0.byGuidHigh = bySavedGuidHigh;
-            if (pQState != QUESTSTATE_Completed) {
-              return 0;
-            }
-
-            eLevel = LEVEL_LutGholein;
-          } else {
-            /* Tyrael */ if (sUseMenuPkt.y == 0x16f) {
-              __frame0.pClient = bSingleAiMonster;
-              __frame0.byGuidHigh = bySavedGuidHigh;
-              if (pQState == QUESTSTATE_Completed && pGame->bExpansion) {
-                eQuestId = QUEST_TerrorsEnd;
-                bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuestId, pQState);
-                if (bQuestState) {
-                  PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pGame, pUnit, LEVEL_Harrogath, 0);
-                  Quests::QUESTS::QUEST_ProcessActTransition(pGame, pUnit, pClonedItem, 0x6d, 0x67);
-                  bQuestState = D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_Harrogath, awWaypointId);
-                  if (bQuestState) {
-                    D2Common::Waypoints::EnableWaypoint(PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pGame, pUnit), awWaypointId[0]);
-                  }
-                }
-              }
-
-              return 0;
-            }
-
-            /* Decard cain act 5 */ __frame0.pClient = bSingleAiMonster;
-            __frame0.byGuidHigh = bySavedGuidHigh;
-            if (sUseMenuPkt.y != 0x208 || pQState != QUESTSTATE_Completed) {
-              return 0;
-            }
-
-            eLevel = LEVEL_ThePandemoniumFortress;
-          }
-        }
-
-        __frame0.pClient = bSingleAiMonster;
-        __frame0.byGuidHigh = bySavedGuidHigh;
-        PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pGame, pUnit, eLevel, 5);
-        return 0;
-      }
-
-      /* Personalizing item */ PStack_108.x = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&__frame0.dwPacketHead + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)0x58);
-      *(uint8_t*)(char*)&PStack_108.y = __frame0.byGuidHigh;
-      __frame0.pClient = bSingleAiMonster;
-      __frame0.byGuidHigh = bySavedGuidHigh;
-      __frame0.pClient = SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xc57);
-      bHasItemInInventory = UnitHasItemInInventory(nGuid, pUnit);
-      if (!bHasItemInInventory) {
+      D2ClientStrc* pClient = SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xbe2);
+      if (!UnitHasItemInInventory(nGuid, pUnit)) {
         return 3;
       }
 
-      pItemToPersonalize = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
-      eQuestState = QUESTSTATE_RewardAwaits;
-      eQuestId = QUEST_BetrayalOfHaggorath;
-      bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuestId, eQuestState);
-      if (bQuestState) {
-        if (!pItemToPersonalize) {
-          return 0;
+      D2UnitStrc* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+      if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_SiegeOnHaggorath, QUESTSTATE_RewardAwaits)) {
+        sPacket.nUIType = 7;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+        ITEMS::ItemMode::SERVER_DropItemFromPlayer(pGame, pUnit, nGuid);
+        return 0;
+      }
+
+      if (!pItem) {
+        return 0;
+      }
+
+      if (!D2Common::ITEMS::Items::ITEM_CheckIfItemCanHaveSockets(pItem)) {
+        sPacket.nUIType = 7;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+        ITEMS::ItemMode::SERVER_DropItemFromPlayer(pGame, pUnit, nGuid);
+        return 0;
+      }
+
+      D2UnitStrc* pSocketed = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pItem, pUnit, 1);
+      if (!pSocketed) {
+        sPacket.nUIType = 7;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+        ITEMS::ItemMode::SERVER_DropItemFromPlayer(pGame, pUnit, nGuid);
+        return 0;
+      }
+
+      if (ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pItem)) {
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pSocketed, ITEMFLAG_SOCKETED, 1);
+
+        int nSockets = D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pSocketed);
+        switch (D2Common::ITEMS::Items::GetItemQuality(pSocketed)) {
+          case QUALITY_MAGIC:
+            if (nSockets >= 2) {
+              nSockets = 2;
+            }
+            nSockets = D2Common::Seed::RANDOM_RandomNumberSelector(D2Common::ITEMS::Items::GetItemSeed(pSocketed), nSockets) + 1;
+            break;
+          case QUALITY_SET:
+          case QUALITY_RARE:
+          case QUALITY_UNIQUE:
+          case QUALITY_CRAFTED:
+          case QUALITY_TAMPERED:
+            if (nSockets >= 1) {
+              nSockets = 1;
+            }
+            break;
         }
 
-        bQuestState = D2Common::ITEMS::Items::ITEM_CheckIfItemCanBeNamed(pItemToPersonalize);
-        if (bQuestState) {
-          pClonedItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pItemToPersonalize, pUnit, 1);
-          if (!pClonedItem) {
-            *(uint8_t*)((char*)&PStack_108.y + 1) = 7;
-            GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(__frame0.pClient, (D2GSPacketSrv0x58*)&PStack_108);
-            ITEMS::ItemMode::SERVER_DropItemFromPlayer(pGame, pUnit, nGuid);
-          }
+        D2Common::ITEMS::Items::ITEM_RollSocketCount(pSocketed, nSockets);
+        SUNITNPC_RepairItem(pGame, pSocketed, nullptr);
+        ITEMS::ItemMode::ITEMMODE_SetItemIdentified(pGame, pSocketed, pUnit);
+        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pSocketed, INVPAGE_INVENTORY);
 
-          bQuestState = ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pItemToPersonalize);
-          if (bQuestState) {
-            SUNITNPC_RepairItem(pGame, pClonedItem, nullptr);
-            ITEMS::ItemMode::ITEMMODE_SetItemIdentified(pGame, pClonedItem, pUnit);
-            D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pClonedItem, INVPAGE_INVENTORY);
-            if (!pClonedItem) {
-              nTmp = -1;
-            } else {
-              nTmp = pClonedItem->nUnitGUID;
-            }
-
-            nTmp = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xc91, pGame, pUnit, nTmp, 0, 0, 1, 1, nullptr);
-            if (!nTmp) {
-              D2Common::Units::ChangeAnimMode(pClonedItem, 3);
-              D2Common::Units::GetCoords(pUnit, &ptUnitPos);
-              pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-              pRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(pRoom, &ptUnitPos, &sUseMenuPkt, 1, 1);
-              ITEMS::Items::Drop::DropItem(pGame, nullptr, pClonedItem, pRoom, sUseMenuPkt.x, sUseMenuPkt.y);
-            }
-
-            D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pClonedItem, ITEMFLAG_PLAYERNAME, 1);
-            pCustomName = D2Common::Units::GetPlayerData(pUnit);
-            D2Common::ITEMS::Items::ITEMS_SetPlayerName(pClonedItem, pCustomName->szCharName);
-            Quests::QUESTS::A5Q4::Q34_ClaimReward(pGame, pUnit);
-            *(uint8_t*)((char*)&PStack_108.y + 1) = 6;
-            GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(__frame0.pClient, (D2GSPacketSrv0x58*)&PStack_108);
-            return 0;
-          }
-
-          goto reject_transfer_failed;
+        if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xc36, pGame, pUnit, pSocketed->nUnitGUID, 0, 0, 1, 1, nullptr)) {
+          D2Common::Units::ChangeAnimMode(pSocketed, 3);
+          POINT ptPlayer;
+          D2Common::Units::GetCoords(pUnit, &ptPlayer);
+          D2RoomStrc* pPlayerRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+          POINT ptDrop;
+          D2RoomStrc* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(pPlayerRoom, &ptPlayer, &ptDrop, 1, 1);
+          ITEMS::Items::Drop::DropItem(pGame, nullptr, pSocketed, pDropRoom, ptDrop.x, ptDrop.y);
         }
+
+        Quests::QUESTS::A5Q1::Q31_ClaimReward(pGame, pUnit);
+        sPacket.nUIType = 6;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+        return 0;
       }
 
-      reject_ineligible_item:
-      *(uint8_t*)((char*)&PStack_108.y + 1) = 7;
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(__frame0.pClient, (D2GSPacketSrv0x58*)&PStack_108);
+      sPacket.nUIType = 7;
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
       ITEMS::ItemMode::SERVER_DropItemFromPlayer(pGame, pUnit, nGuid);
       return 0;
-    }
+    } else if (nNpcClassId == 0x200) {
+      /* Anya personalizes an item */
+      D2GSPacketSrv0x58 sPacket;
+      sPacket.nPacketId = 0x58;
+      sPacket.nUnitGUID = guid;
 
-    /* Socketing item */ PStack_108.x = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&__frame0.dwPacketHead + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)0x58);
-    *(uint8_t*)(char*)&PStack_108.y = __frame0.byGuidHigh;
-    __frame0.pClient = bSingleAiMonster;
-    __frame0.byGuidHigh = bySavedGuidHigh;
-    __frame0.pClient = SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xbe2);
-    bQuestState = UnitHasItemInInventory(nGuid, pUnit);
-    if (!bQuestState) {
-      return 3;
-    }
+      D2ClientStrc* pClient = SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xc57);
+      if (!UnitHasItemInInventory(nGuid, pUnit)) {
+        return 3;
+      }
 
-    pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
-    eQuestState = QUESTSTATE_RewardAwaits;
-    eQuestId = QUEST_SiegeOnHaggorath;
-    bQuestState = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), eQuestId, eQuestState);
-    if (!bQuestState) {
-      goto reject_ineligible_item;
-    }
-    if (!pItem) {
-      return 0;
-    }
+      D2UnitStrc* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+      if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_BetrayalOfHaggorath, QUESTSTATE_RewardAwaits)) {
+        sPacket.nUIType = 7;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+        ITEMS::ItemMode::SERVER_DropItemFromPlayer(pGame, pUnit, nGuid);
+        return 0;
+      }
 
-    bQuestState = D2Common::ITEMS::Items::ITEM_CheckIfItemCanHaveSockets(pItem);
-    if (!bQuestState) {
-      goto reject_ineligible_item;
-    }
+      if (!pItem) {
+        return 0;
+      }
 
-    pClonedItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pItem, pUnit, 1);
-    if (!pClonedItem || (bQuestState = ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pItem) , !bQuestState)) {
-      reject_transfer_failed:
-      *(uint8_t*)((char*)&PStack_108.y + 1) = 7;
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(__frame0.pClient, (D2GSPacketSrv0x58*)&PStack_108);
+      if (!D2Common::ITEMS::Items::ITEM_CheckIfItemCanBeNamed(pItem)) {
+        sPacket.nUIType = 7;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+        ITEMS::ItemMode::SERVER_DropItemFromPlayer(pGame, pUnit, nGuid);
+        return 0;
+      }
+
+      D2UnitStrc* pNamed = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pItem, pUnit, 1);
+      if (!pNamed) {
+        sPacket.nUIType = 7;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+        ITEMS::ItemMode::SERVER_DropItemFromPlayer(pGame, pUnit, nGuid);
+      }
+
+      if (ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pItem)) {
+        SUNITNPC_RepairItem(pGame, pNamed, nullptr);
+        ITEMS::ItemMode::ITEMMODE_SetItemIdentified(pGame, pNamed, pUnit);
+        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pNamed, INVPAGE_INVENTORY);
+
+        if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xc91, pGame, pUnit, !pNamed ? -1 : pNamed->nUnitGUID, 0, 0, 1, 1, nullptr)) {
+          D2Common::Units::ChangeAnimMode(pNamed, 3);
+          POINT ptPlayer;
+          D2Common::Units::GetCoords(pUnit, &ptPlayer);
+          D2RoomStrc* pPlayerRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+          POINT ptDrop;
+          D2RoomStrc* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(pPlayerRoom, &ptPlayer, &ptDrop, 1, 1);
+          ITEMS::Items::Drop::DropItem(pGame, nullptr, pNamed, pDropRoom, ptDrop.x, ptDrop.y);
+        }
+
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pNamed, ITEMFLAG_PLAYERNAME, 1);
+        D2Common::ITEMS::Items::ITEMS_SetPlayerName(pNamed, D2Common::Units::GetPlayerData(pUnit)->szCharName);
+        Quests::QUESTS::A5Q4::Q34_ClaimReward(pGame, pUnit);
+        sPacket.nUIType = 6;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+        return 0;
+      }
+
+      sPacket.nUIType = 7;
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
       ITEMS::ItemMode::SERVER_DropItemFromPlayer(pGame, pUnit, nGuid);
       return 0;
-    }
-
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pClonedItem, ITEMFLAG_SOCKETED, 1);
-    uint8_t byMaxSockets = D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pClonedItem);
-    sUseMenuPkt.y = (LONG)byMaxSockets;
-    nTmp = D2Common::ITEMS::Items::GetItemQuality(pClonedItem);
-    if (nTmp != 4) {
-      if (nTmp >= 0x5 && nTmp <= 0x9 && (nTmp = 1 , 0 < sUseMenuPkt.y)) {
-        sUseMenuPkt.y = nTmp;
-      }
-    } else {
-      if (1 < sUseMenuPkt.y) {
-        sUseMenuPkt.y = 2;
+    } else if (nNpcClassId == 0x9b) {
+      /* Warriv, act 1 to act 2 */
+      if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_SistersToTheSlaughter, QUESTSTATE_Completed)) {
+        return 0;
       }
 
-      pSeed = D2Common::ITEMS::Items::GetItemSeed(pClonedItem);
-      nSockOrEtherFlag = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, sUseMenuPkt.y);
-      nTmp = nSockOrEtherFlag + 1;
-      sUseMenuPkt.y = nTmp;
+      PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pGame, pUnit, LEVEL_LutGholein, 0);
+      Quests::QUESTS::QUEST_ProcessActTransition(pGame, pUnit, pNpc, LEVEL_LutGholein, LEVEL_RogueEncampment);
+      if (D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_LutGholein, (int16_t*)&nWaypointId)) {
+        D2Common::Waypoints::EnableWaypoint(PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pGame, pUnit), nWaypointId);
+      }
+      return 0;
+    } else if (nNpcClassId == 0xaf) {
+      /* Warriv, act 2 back to act 1 */
+      PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pGame, pUnit, LEVEL_RogueEncampment, 5);
+      return 0;
+    } else if (nNpcClassId == 0xd2) {
+      /* Meshif, act 2 to act 3 */
+      if (pQState || !D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_TheSevenTombs, QUESTSTATE_Completed)) {
+        return 0;
+      }
+
+      PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pGame, pUnit, LEVEL_KurastDocktown, 0);
+      Quests::QUESTS::QUEST_ProcessActTransition(pGame, pUnit, pNpc, LEVEL_KurastDocktown, LEVEL_LutGholein);
+      if (D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_KurastDocktown, (int16_t*)&nWaypointId)) {
+        D2Common::Waypoints::EnableWaypoint(PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pGame, pUnit), nWaypointId);
+      }
+      return 0;
+    } else if (nNpcClassId == 0x108) {
+      /* Meshif, act 3 back to act 2 */
+      if (!pQState) {
+        PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pGame, pUnit, LEVEL_LutGholein, 5);
+      }
+      return 0;
+    } else if (nNpcClassId == 0x16f) {
+      /* Tyrael, act 4 to act 5 */
+      if (pQState || !pGame->bExpansion || !D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_TerrorsEnd, QUESTSTATE_Completed)) {
+        return 0;
+      }
+
+      PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pGame, pUnit, LEVEL_Harrogath, 0);
+      Quests::QUESTS::QUEST_ProcessActTransition(pGame, pUnit, pNpc, LEVEL_Harrogath, LEVEL_ThePandemoniumFortress);
+      if (D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_Harrogath, (int16_t*)&nWaypointId)) {
+        D2Common::Waypoints::EnableWaypoint(PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pGame, pUnit), nWaypointId);
+      }
+      return 0;
+    } else if (nNpcClassId == 0x208) {
+      /* Cain, act 5 back to act 4 */
+      if (!pQState) {
+        PLAYER::PlayerMsg::LoadAreaOrSpawnPortal(pGame, pUnit, LEVEL_ThePandemoniumFortress, 5);
+      }
+      return 0;
     }
 
-    D2Common::ITEMS::Items::ITEM_RollSocketCount(pClonedItem, sUseMenuPkt.y);
-    SUNITNPC_RepairItem(pGame, pClonedItem, nullptr);
-    ITEMS::ItemMode::ITEMMODE_SetItemIdentified(pGame, pClonedItem, pUnit);
-    D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pClonedItem, INVPAGE_INVENTORY);
-    nTmp = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xc36, pGame, pUnit, pClonedItem->nUnitGUID, 0, 0, 1, 1, nullptr);
-    if (!nTmp) {
-      D2Common::Units::ChangeAnimMode(pClonedItem, 3);
-      D2Common::Units::GetCoords(pUnit, &ptUnitPos);
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      pRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(pRoom, &ptUnitPos, &sUseMenuPkt, 1, 1);
-      ITEMS::Items::Drop::DropItem(pGame, nullptr, pClonedItem, pRoom, sUseMenuPkt.x, sUseMenuPkt.y);
-    }
-
-    Quests::QUESTS::A5Q1::Q31_ClaimReward(pGame, pUnit);
-    *(uint8_t*)((char*)&PStack_108.y + 1) = 6;
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(__frame0.pClient, (D2GSPacketSrv0x58*)&PStack_108);
     return 0;
 }
 
