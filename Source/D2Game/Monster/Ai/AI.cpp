@@ -17168,367 +17168,238 @@ uint32_t __fastcall MONSTERAI_IsSpecificMonsterAlive(D2UnitStrc * pUnit, D2UnitF
 // Per-frame primary AI for the Will-o-Wisp / Burning Soul monster, driven by a state machine in pMonsterAiGeneral->dwArg0 plus a large hardcoded table of per-state X/Y move offsets (local_218). State 4: locates the group of 4-5 sibling wisps via FindAllMatchingUnitsInNeighboredRooms and synchronizes their AI args/timers so they teleport-strike in formation. Other states drive approach (CommandWalkToUnit), random offset moves, blink/skill casts at offset positions (CommandSkillAtPosition skill 7), and end-of-behavior transitions (CalledOnEndAiFunction1). On a successful melee window against a live player it attaches a timed mana-burn/magic stat (UNITSTAT_item_magicbonus) curse with a SetEvent timeout. Reschedules itself with PlanNextAiMove on a 0x151/0x43-frame cadence. Server-side AI think; no return.
 // 1.14d mac: 00291e67
 void __fastcall AITHINK_Fn1_WillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    // The values VC8 kept in pMonStats's one frame slot, one member each: a frame object reaches the slot.
-    union pMonStats_u {
-      D2MonStatsTxt* pMonStatsTxt;
-      int32_t nMonStats;
-      int32_t nMonStats2;
+    int32_t bEngagedInCombat = pAiParam->bEngagedInCombat;
+    D2UnitStrc* pTarget = pAiParam->pTarget;
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+
+    // Formation slots around the target, per formation (dwArg0 - 6) and wisp (dwArg2 - 1): where to stand, then where to strike.
+    int anFormationPos[7][4][2] = {
+      { { -10, -3 }, { 1, -5 }, { 6, 0 }, { 4, 10 } },
+      { { -9, -2 }, { -6, -11 }, { -2, -5 }, { 6, 1 } },
+      { { 0, 13 }, { -12, 0 }, { 7, 5 }, { -3, -11 } },
+      { { -15, -3 }, { -6, -3 }, { -4, -5 }, { -6, -13 } },
+      { { -12, -2 }, { -6, 2 }, { -5, 5 }, { 1, 11 } },
+      { { -13, -6 }, { -8, -11 }, { -7, 0 }, { 1, 8 } },
+      { { -5, -8 }, { -8, 1 }, { 1, -6 }, { 6, 9 } },
     };
-    static_assert(sizeof(void*) != 4 || sizeof(pMonStats_u) == 4, "pMonStats_u must stay one 4-byte frame slot");
-    // The values VC8 kept in pRoomScratch's one frame slot, one member each: a frame object reaches the slot.
-    union pRoomScratch_u {
-      D2RoomStrc* pRoom;
-      int32_t nRoomScratch;
-      int32_t nRoomScratch2;
-      int32_t nRoomScratch3;
-      int nRoomScratch4;
+    int anFormationStrike[7][4][2] = {
+      { { 1, -5 }, { 6, 0 }, { 4, 10 }, { -10, -3 } },
+      { { 1, 8 }, { -9, -2 }, { -5, 4 }, { 1, 8 } },
+      { { -12, 0 }, { 7, 5 }, { -3, -11 }, { 11, -2 } },
+      { { 7, 9 }, { -15, -3 }, { -6, -13 }, { 9, 7 } },
+      { { -5, -7 }, { -5, -7 }, { 9, 0 }, { -12, -2 } },
+      { { -8, -11 }, { -2, -6 }, { -2, -6 }, { -13, -6 } },
+      { { -8, 1 }, { 1, -6 }, { 6, 9 }, { 0, 0 } },
     };
-    static_assert(sizeof(void*) != 4 || sizeof(pRoomScratch_u) == 4, "pRoomScratch_u must stay one 4-byte frame slot");
-    int32_t nDistToTarget;
-    uint32_t nRoll;
-    uint32_t nDistToCoords;
-    D2StatListExStrc* pStatsEx;
-    int nFrameOffset;
-    uint32_t nFindFuncAddr;
-    D2WispFindScratchUnion uFindScratch;
-    pRoomScratch_u pRoomScratch;
-    pMonStats_u pMonStats;
-    eD2UnitType eUnitType;
-    short int wWalkChancePct;
-    int nAiParam;
-    pRoomScratch.nRoomScratch4 = pAiParam->bEngagedInCombat;
-    D2UnitStrc* pTarget;
-    pTarget = pAiParam->pTarget;
-    pMonStats.pMonStatsTxt = pAiParam->pMonStats;
-    D2AiGeneralStrc* pMonsterAiGeneral;
-    pMonsterAiGeneral = pAiParam->pMonsterAiGeneral;
-    POINT aWispPattern[56] = {
-      {-10, -3},
-      {1, -5},
-      {6, 0},
-      {4, 10},
-      {-9, -2},
-      {-6, -0xb},
-      {-2, -5},
-      {6, 1},
-      {0, 0xd},
-      {-0xc, 0},
-      {7, 5},
-      {-3, -0xb},
-      {-0xf, -3},
-      {-6, -3},
-      {-4, -5},
-      {-6, -0xd},
-      {-0xc, -2},
-      {-6, 2},
-      {-5, 5},
-      {1, 0xb},
-      {-0xd, -6},
-      {-8, -0xb},
-      {-7, 0},
-      {1, 8},
-      {-5, -8},
-      {-8, 1},
-      {1, -6},
-      {6, 9},
-      {1, -5},
-      {6, 0},
-      {4, 10},
-      {-10, -3},
-      {1, 8},
-      {-9, -2},
-      {-5, 4},
-      {1, 8},
-      {-0xc, 0},
-      {7, 5},
-      {-3, -0xb},
-      {0xb, -2},
-      {7, 9},
-      {-0xf, -3},
-      {-6, -0xd},
-      {9, 7},
-      {-5, -7},
-      {-5, -7},
-      {9, 0},
-      {-0xc, -2},
-      {-8, -0xb},
-      {-2, -6},
-      {-2, -6},
-      {-0xd, -6},
-      {-8, 1},
-      {1, -6},
-      {6, 9},
-      {0, 0}
-    };
-    uFindScratch.anStrikeOffsets[0xf] = -5;
-    uFindScratch.anStrikeOffsets[0x10] = -5;
-    uFindScratch.anStrikeOffsets[0x11] = 3;
-    uFindScratch.anStrikeOffsets[0x12] = -5;
-    uFindScratch.s.sUnitFindData.nFlags = 6;
-    uFindScratch.s.sUnitFindData.nCountedUnits = 3;
-    uFindScratch.s.sUnitFindData.nUnitFindsSize = 3;
-    uFindScratch.s.sUnitFindData.nX = 6;
-    uFindScratch.s.sUnitFindData.nY = -5;
-    uFindScratch.s.sUnitFindData.nDistance = 3;
-    uFindScratch.s.sUnitFindArg.nY = 6;
-    uFindScratch.s.sUnitFindArg.nDistance = 3;
-    uFindScratch.s.sUnitFindArg.nMaxArrayEntries = 3;
-    uFindScratch.s.sUnitFindArg.nIndex = 6;
-    uFindScratch.anStrikeOffsets[8] = -5;
-    uFindScratch.anStrikeOffsets[9] = 3;
-    uFindScratch.s.sUnitFindArg.nReserved28 = -5;
-    uFindScratch.s.sUnitFindArg.nReserved2c = -5;
-    uFindScratch.s.sUnitFindArg.nReserved30 = 3;
-    uFindScratch.s.sUnitFindArg.nReserved34 = -5;
-    if (pTarget && pGame->dwGameFrame > pMonsterAiGeneral->dwArg2) {
-      nDistToTarget = GetDistanceBetween(pUnit, pTarget);
-      if (nDistToTarget < 0x400 && pMonsterAiGeneral->dwArg0 < 4) {
-        nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 1000);
-        if ((int)nRoll <= (int)(pGame->nDifficulty + 2)) {
-          pMonsterAiGeneral->dwArg0 = 4;
-        }
-      }
+    // The five-wisp circle (dwArg0 == 5).
+    int anCirclePos[5][2] = { { -5, -5 }, { 3, -5 }, { 6, 3 }, { 3, 6 }, { -5, 3 } };
+    int anCircleStrike[5][2] = { { 6, 3 }, { 3, 6 }, { -5, 3 }, { -5, -5 }, { 3, -5 } };
+
+    if (pTarget && pGame->dwGameFrame > pAiGeneral->dwArg2 && GetDistanceBetween(pUnit, pTarget) < 1024 && pAiGeneral->dwArg0 < 4 && (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 1000) <= pGame->nDifficulty + 2) {
+      pAiGeneral->dwArg0 = 4;
     }
 
-    int nWispState;
-    nWispState = pMonsterAiGeneral->dwArg0;
-    if (nWispState == 4) {
-      pRoomScratch.pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nAiParam = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nAiParam = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nAiParam = 0x0;
-      }
+    if (pAiGeneral->dwArg0 == 4) {
+      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+      int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
 
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        pMonStats.nMonStats2 = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        pMonStats.nMonStats2 = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        pMonStats.nMonStats2 = 0x0;
-      }
+      D2UnitFindArgStrc sUnitFindArg;
+      memset(&sUnitFindArg, 0, sizeof(sUnitFindArg));
+      sUnitFindArg.nX = nX;
+      sUnitFindArg.nY = nY;
+      sUnitFindArg.nFlags = 0x583;
+      sUnitFindArg.nDistance = 32;
 
-      memset(&uFindScratch.s.sUnitFindArg, 0, sizeof(uFindScratch.s.sUnitFindArg));
-      uFindScratch.s.sUnitFindArg.nY = pMonStats.nMonStats2;
-      uFindScratch.s.sUnitFindArg.nX = nAiParam;
-      uFindScratch.s.sUnitFindArg.nFlags = 0x583;
-      uFindScratch.s.sUnitFindArg.nDistance = 0x20;
-      nFindFuncAddr = 0x5f3f19;
-      D2Common::Units::UnitFinds::InitializeUnitFindData(pGame->pMemoryPool, &uFindScratch.s.sUnitFindData, pRoomScratch.pRoom, nAiParam, pMonStats.nMonStats2, 0x20, (UNITFINDTEST)MONSTERAI_IsSpecificMonsterAlive, &uFindScratch.s.sUnitFindArg);
-      D2Common::Units::UnitFinds::UNITFINDS_FindCullRange(&uFindScratch.s.sUnitFindData);
-      if (uFindScratch.s.sUnitFindData.nCountedUnits == 4) {
-        nWispState = 0;
-        do {
-          Ai::AiGeneral::SetAiArgument(uFindScratch.s.sUnitFindData.pUnitsArray->aFoundUnitsList[nWispState], 1, 6);
-          Ai::AiGeneral::SetAiArgument(uFindScratch.s.sUnitFindData.pUnitsArray->aFoundUnitsList[nWispState], 2, 0);
-          nFrameOffset = nWispState + 1;
-          Ai::AiGeneral::SetAiArgument(uFindScratch.s.sUnitFindData.pUnitsArray->aFoundUnitsList[nWispState], 3, nFrameOffset);
-          PlanNextAiMove(pGame, uFindScratch.s.sUnitFindData.pUnitsArray->aFoundUnitsList[nWispState], 0x151 - pGame->dwGameFrame % 0x151);
-          nWispState = nFrameOffset;
-        } while (nFrameOffset < 4);
-      } else {
-        if (uFindScratch.s.sUnitFindData.nCountedUnits != 5) {
-          pMonsterAiGeneral->dwArg0 = 2;
-          PlanNextAiMove(pGame, pUnit, 8);
-          D2Common::Units::UnitFinds::FreeUnitFindData(&uFindScratch.s.sUnitFindData);
-          return;
+      D2UnitFindDataStrc sUnitFindData;
+      D2Common::Units::UnitFinds::InitializeUnitFindData(pGame->pMemoryPool, &sUnitFindData, pRoom, nX, nY, 32, (UNITFINDTEST)MONSTERAI_IsSpecificMonsterAlive, &sUnitFindArg);
+      D2Common::Units::UnitFinds::UNITFINDS_FindCullRange(&sUnitFindData);
+      if (sUnitFindData.nCountedUnits == 4) {
+        for (int32_t i = 0; i < 4; ++i) {
+          Ai::AiGeneral::SetAiArgument(sUnitFindData.pUnitsArray->aFoundUnitsList[i], 1, 6);
+          Ai::AiGeneral::SetAiArgument(sUnitFindData.pUnitsArray->aFoundUnitsList[i], 2, 0);
+          Ai::AiGeneral::SetAiArgument(sUnitFindData.pUnitsArray->aFoundUnitsList[i], 3, i + 1);
+          PlanNextAiMove(pGame, sUnitFindData.pUnitsArray->aFoundUnitsList[i], 337 - pGame->dwGameFrame % 337);
         }
 
-        nWispState = 0;
-        do {
-          Ai::AiGeneral::SetAiArgument(uFindScratch.s.sUnitFindData.pUnitsArray->aFoundUnitsList[nWispState], 1, 5);
-          Ai::AiGeneral::SetAiArgument(uFindScratch.s.sUnitFindData.pUnitsArray->aFoundUnitsList[nWispState], 2, 0);
-          nFrameOffset = nWispState + 1;
-          Ai::AiGeneral::SetAiArgument(uFindScratch.s.sUnitFindData.pUnitsArray->aFoundUnitsList[nWispState], 3, nFrameOffset);
-          PlanNextAiMove(pGame, uFindScratch.s.sUnitFindData.pUnitsArray->aFoundUnitsList[nWispState], 0x151 - pGame->dwGameFrame % 0x151);
-          nWispState = nFrameOffset;
-        } while (nFrameOffset < 5);
+        PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
+        D2Common::Units::UnitFinds::FreeUnitFindData(&sUnitFindData);
+        return;
       }
 
-      PlanNextAiMove(pGame, pUnit, 0x151 - pGame->dwGameFrame % 0x151);
-      D2Common::Units::UnitFinds::FreeUnitFindData(&uFindScratch.s.sUnitFindData);
+      if (sUnitFindData.nCountedUnits == 5) {
+        for (int32_t i = 0; i < 5; ++i) {
+          Ai::AiGeneral::SetAiArgument(sUnitFindData.pUnitsArray->aFoundUnitsList[i], 1, 5);
+          Ai::AiGeneral::SetAiArgument(sUnitFindData.pUnitsArray->aFoundUnitsList[i], 2, 0);
+          Ai::AiGeneral::SetAiArgument(sUnitFindData.pUnitsArray->aFoundUnitsList[i], 3, i + 1);
+          PlanNextAiMove(pGame, sUnitFindData.pUnitsArray->aFoundUnitsList[i], 337 - pGame->dwGameFrame % 337);
+        }
+
+        PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
+        D2Common::Units::UnitFinds::FreeUnitFindData(&sUnitFindData);
+        return;
+      }
+
+      pAiGeneral->dwArg0 = 2;
+      PlanNextAiMove(pGame, pUnit, 8);
+      D2Common::Units::UnitFinds::FreeUnitFindData(&sUnitFindData);
       return;
     }
-    if (nWispState >= 6) {
-      BOOL bTargetDead;
-      if (pMonsterAiGeneral->dwArg2 > 4) {
-        pMonsterAiGeneral->dwArg0 = 2;
+
+    if (pAiGeneral->dwArg0 >= 6) {
+      if (pAiGeneral->dwArg2 > 4) {
+        pAiGeneral->dwArg0 = 2;
         PlanNextAiMove(pGame, pUnit, 8);
         return;
       }
 
-      nDistToTarget = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-      pMonStats.nMonStats = nDistToTarget + ((int*)aWispPattern)[(pMonsterAiGeneral->dwArg2 + pMonsterAiGeneral->dwArg0 * 4) * 2 - 50];
-      nDistToTarget = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-      pRoomScratch.nRoomScratch2 = nDistToTarget + ((int*)aWispPattern)[(pMonsterAiGeneral->dwArg2 + pMonsterAiGeneral->dwArg0 * 4) * 2 - 49];
-      nDistToCoords = MONSTERAI_GetDistanceToCoords(pUnit, pMonStats.nMonStats, pRoomScratch.nRoomScratch2);
-      if (nDistToCoords > 3) {
-        move_to_pattern_point:
-        nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        if ((int)nRoll < 0x22) {
+      int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) + anFormationPos[pAiGeneral->dwArg0 - 6][pAiGeneral->dwArg2 - 1][0];
+      int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) + anFormationPos[pAiGeneral->dwArg0 - 6][pAiGeneral->dwArg2 - 1][1];
+      if ((uint32_t)MONSTERAI_GetDistanceToCoords(pUnit, nX, nY) > 3) {
+        if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 34) {
           WalkRandomOffset(pGame, pUnit, 4);
           return;
         }
 
-        MONSTERAI_CommandSkillInPlace(pGame, pUnit, pMonStats.nMonStats, pRoomScratch.nRoomScratch2, 2);
+        MONSTERAI_CommandSkillInPlace(pGame, pUnit, nX, nY, 2);
         return;
       }
 
-      nWispState = 0x43;
-      nFrameOffset = pGame->dwGameFrame % 0x43;
-      if (nFrameOffset) {
-        goto wait_for_sync_tick;
-      }
-      if (pMonsterAiGeneral->dwArg1 >= 3) {
-        pMonsterAiGeneral->dwArg0++;
-        pMonsterAiGeneral->dwArg1 = 0;
-        if (pMonsterAiGeneral->dwArg0 - 6 > 6) {
-          pMonsterAiGeneral->dwArg0 = 2;
-          pMonsterAiGeneral->dwArg2 = pGame->dwGameFrame + 0x708;
-        }
-
-        PlanNextAiMove(pGame, pUnit, 0x151 - pGame->dwGameFrame % 0x151);
-        if (!pTarget) {
-          return;
-        }
-        if (pTarget->eUnitType != UNIT_PLAYER) {
-          return;
-        }
-
-        bTargetDead = UNIT::SUnit::CheckForModeZeroDeath(pTarget);
-        if (bTargetDead) {
-          return;
-        }
-
-        nWispState = pGame->dwGameFrame + 0x1a5e00;
-        pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nWispState, pTarget->eUnitType, pTarget->nUnitGUID);
-        if (!pStatsEx) {
-          return;
-        }
-
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_magicbonus, (pGame->nDifficulty + 1) * 0x32, 0);
-        D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pStatsEx, nWispState);
-        GAME::Event::SetEvent(pGame, pTarget, 0xc, nWispState, 0, 0);
-        D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pTarget, pStatsEx, 1);
+      if (pGame->dwGameFrame % 67) {
+        PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
         return;
       }
 
-      nWispState = pMonsterAiGeneral->dwArg2 + pMonsterAiGeneral->dwArg0 * 4;
-      if (aWispPattern[nWispState + 3].x || aWispPattern[nWispState + 3].y) {
-        nDistToTarget = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-        pRoomScratch.nRoomScratch3 = nDistToTarget + aWispPattern[pMonsterAiGeneral->dwArg2 + pMonsterAiGeneral->dwArg0 * 4 + 3].x;
-        nDistToTarget = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-        MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 7, pRoomScratch.nRoomScratch3, nDistToTarget + aWispPattern[pMonsterAiGeneral->dwArg2 + pMonsterAiGeneral->dwArg0 * 4 + 3].y);
-        pMonsterAiGeneral->dwArg1++;
+      if (pAiGeneral->dwArg1 < 3) {
+        if (!anFormationStrike[pAiGeneral->dwArg0 - 6][pAiGeneral->dwArg2 - 1][0] && !anFormationStrike[pAiGeneral->dwArg0 - 6][pAiGeneral->dwArg2 - 1][1]) {
+          ++pAiGeneral->dwArg1;
+          PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
+          return;
+        }
+
+        int32_t nStrikeX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) + anFormationStrike[pAiGeneral->dwArg0 - 6][pAiGeneral->dwArg2 - 1][0];
+        int32_t nStrikeY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) + anFormationStrike[pAiGeneral->dwArg0 - 6][pAiGeneral->dwArg2 - 1][1];
+        MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 7, nStrikeX, nStrikeY);
+        ++pAiGeneral->dwArg1;
         return;
       }
 
-      pMonsterAiGeneral->dwArg1++;
-      nWispState = 0x43;
-    } else {
-      if (nWispState != 5) {
-        if (nWispState == 1) {
-          if (pMonsterAiGeneral->dwArg1 <= 0) {
-            if (pRoomScratch.nRoomScratch4) {
-              AI_ChangeModeAndTargetUnit(pGame, pUnit, 8, nullptr);
-              pMonsterAiGeneral->dwArg0 = 3;
-              return;
-            }
-
-            nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-            if ((int)nRoll < (int)pMonStats.pMonStatsTxt->aip[0][pGame->nDifficulty]) {
-              AI_ChangeModeAndTargetUnit(pGame, pUnit, 8, nullptr);
-              pMonsterAiGeneral->dwArg0 = 2;
-              return;
-            }
-          }
-
-          pMonsterAiGeneral->dwArg1--;
-          nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-          wWalkChancePct = pMonStats.pMonStatsTxt->aip[2][pGame->nDifficulty];
-          pMonsterAiGeneral->dwArg0 = 1;
-          if ((int)nRoll < (int)wWalkChancePct) {
-            MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 0);
-            return;
-          }
-
-          WalkRandomOffset(pGame, pUnit, 6);
-          return;
-        }
-        if (!pRoomScratch.nRoomScratch4) {
-          if (nWispState == 2 || (nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) , (int)nRoll < (int)pMonStats.pMonStatsTxt->aip[0][pGame->nDifficulty])) {
-            nDistToTarget = 7;
-            AI_ChangeModeAndTargetUnit(pGame, pUnit, nDistToTarget, pTarget);
-            pMonsterAiGeneral->dwArg0 = 0;
-            return;
-          }
-        } else if (nWispState == 3 || (nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) , (int)nRoll < (int)pMonStats.pMonStatsTxt->aip[1][pGame->nDifficulty])) {
-          nDistToTarget = 4;
-          AI_ChangeModeAndTargetUnit(pGame, pUnit, nDistToTarget, pTarget);
-          pMonsterAiGeneral->dwArg0 = 0;
-          return;
-        }
-
-        nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        wWalkChancePct = pMonStats.pMonStatsTxt->aip[2][pGame->nDifficulty];
-        pMonsterAiGeneral->dwArg0 = 1;
-        if (!((int)nRoll >= (int)wWalkChancePct)) {
-          MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 0);
-          pMonsterAiGeneral->dwArg1 = 3;
-          return;
-        }
-
-        WalkRandomOffset(pGame, pUnit, 4);
-        pMonsterAiGeneral->dwArg1 = 3;
-        return;
+      ++pAiGeneral->dwArg0;
+      pAiGeneral->dwArg1 = 0;
+      if (pAiGeneral->dwArg0 - 6 > 6) {
+        pAiGeneral->dwArg0 = 2;
+        pAiGeneral->dwArg2 = pGame->dwGameFrame + 1800;
       }
-      if (5 < pMonsterAiGeneral->dwArg2) {
-        pMonsterAiGeneral->dwArg0 = 2;
+
+      PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
+      if (pTarget && pTarget->eUnitType == UNIT_PLAYER && !UNIT::SUnit::CheckForModeZeroDeath(pTarget)) {
+        int32_t nExpireFrame = pGame->dwGameFrame + 1728000;
+        D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetTypeInline(pTarget), GetGUIDInline(pTarget));
+        if (pStatList) {
+          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_item_magicbonus, 50 * (pGame->nDifficulty + 1), 0);
+          D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pStatList, nExpireFrame);
+          GAME::Event::SetEvent(pGame, pTarget, 12, nExpireFrame, 0, 0);
+          D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pTarget, pStatList, 1);
+        }
+      }
+      return;
+    }
+
+    if (pAiGeneral->dwArg0 == 5) {
+      if (pAiGeneral->dwArg2 > 5) {
+        pAiGeneral->dwArg0 = 2;
         PlanNextAiMove(pGame, pUnit, 8);
         return;
       }
 
-      nDistToTarget = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-      pMonStats.nMonStats = nDistToTarget + uFindScratch.anStrikeOffsets[pMonsterAiGeneral->dwArg2 * 2 + 13];
-      nDistToTarget = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-      pRoomScratch.nRoomScratch2 = nDistToTarget + uFindScratch.anStrikeOffsets[pMonsterAiGeneral->dwArg2 * 2 + 14];
-      nDistToCoords = MONSTERAI_GetDistanceToCoords(pUnit, pMonStats.nMonStats, pRoomScratch.nRoomScratch2);
-      if (nDistToCoords > 3) {
-        goto move_to_pattern_point;
-      }
-
-      nWispState = 0x43;
-      nFrameOffset = pGame->dwGameFrame % 0x43;
-      if (nFrameOffset) {
-        goto wait_for_sync_tick;
-      }
-      if (pMonsterAiGeneral->dwArg1 < 3) {
-        nWispState = pMonsterAiGeneral->dwArg2 * 8;
-        if (uFindScratch.anStrikeOffsets[pMonsterAiGeneral->dwArg2 * 2 + 2] || uFindScratch.anStrikeOffsets[pMonsterAiGeneral->dwArg2 * 2 + 3]) {
-          nDistToTarget = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-          pRoomScratch.nRoomScratch = nDistToTarget + uFindScratch.anStrikeOffsets[pMonsterAiGeneral->dwArg2 * 2 + 2];
-          nDistToTarget = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-          MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 7, pRoomScratch.nRoomScratch, nDistToTarget + uFindScratch.anStrikeOffsets[pMonsterAiGeneral->dwArg2 * 2 + 3]);
-          pMonsterAiGeneral->dwArg1++;
+      int32_t nX = anCirclePos[pAiGeneral->dwArg2 - 1][0] + D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+      int32_t nY = anCirclePos[pAiGeneral->dwArg2 - 1][1] + D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+      if ((uint32_t)MONSTERAI_GetDistanceToCoords(pUnit, nX, nY) > 3) {
+        if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 34) {
+          WalkRandomOffset(pGame, pUnit, 4);
           return;
         }
 
-        pMonsterAiGeneral->dwArg1++;
-      } else {
-        pMonsterAiGeneral->dwArg0 = 2;
-        pMonsterAiGeneral->dwArg2 = pGame->dwGameFrame + 0x708;
+        MONSTERAI_CommandSkillInPlace(pGame, pUnit, nX, nY, 2);
+        return;
       }
 
-      nWispState = 0x151;
+      if (pGame->dwGameFrame % 67) {
+        PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
+        return;
+      }
+
+      if (pAiGeneral->dwArg1 < 3) {
+        if (!anCircleStrike[pAiGeneral->dwArg2 - 1][0] && !anCircleStrike[pAiGeneral->dwArg2 - 1][1]) {
+          ++pAiGeneral->dwArg1;
+          PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
+          return;
+        }
+
+        int32_t nStrikeX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) + anCircleStrike[pAiGeneral->dwArg2 - 1][0];
+        int32_t nStrikeY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) + anCircleStrike[pAiGeneral->dwArg2 - 1][1];
+        MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 7, nStrikeX, nStrikeY);
+        ++pAiGeneral->dwArg1;
+        return;
+      }
+
+      pAiGeneral->dwArg0 = 2;
+      pAiGeneral->dwArg2 = pGame->dwGameFrame + 1800;
+      PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
+      return;
     }
 
-    nFrameOffset = pGame->dwGameFrame % nWispState;
-    wait_for_sync_tick:
-    PlanNextAiMove(pGame, pUnit, nWispState - nFrameOffset);
+    if (pAiGeneral->dwArg0 == 1) {
+      if (pAiGeneral->dwArg1 <= 0) {
+        if (bEngagedInCombat) {
+          AI_ChangeModeAndTargetUnit(pGame, pUnit, 8, nullptr);
+          pAiGeneral->dwArg0 = 3;
+          return;
+        }
+
+        if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[0][pGame->nDifficulty]) {
+          AI_ChangeModeAndTargetUnit(pGame, pUnit, 8, nullptr);
+          pAiGeneral->dwArg0 = 2;
+          return;
+        }
+      }
+
+      --pAiGeneral->dwArg1;
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[2][pGame->nDifficulty]) {
+        pAiGeneral->dwArg0 = 1;
+        MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 0);
+        return;
+      }
+
+      pAiGeneral->dwArg0 = 1;
+      WalkRandomOffset(pGame, pUnit, 6);
+      return;
+    }
+
+    if (!bEngagedInCombat && (pAiGeneral->dwArg0 == 2 || (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[0][pGame->nDifficulty])) {
+      AI_ChangeModeAndTargetUnit(pGame, pUnit, 7, pTarget);
+      pAiGeneral->dwArg0 = 0;
+      return;
+    }
+
+    if (bEngagedInCombat && (pAiGeneral->dwArg0 == 3 || (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[1][pGame->nDifficulty])) {
+      AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+      pAiGeneral->dwArg0 = 0;
+      return;
+    }
+
+    if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[2][pGame->nDifficulty]) {
+      pAiGeneral->dwArg0 = 1;
+      MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 0);
+      pAiGeneral->dwArg1 = 3;
+      return;
+    }
+
+    pAiGeneral->dwArg0 = 1;
+    WalkRandomOffset(pGame, pUnit, 4);
+    pAiGeneral->dwArg1 = 3;
 }
 
 // Server-side per-tick AI mode-1 (attack) routine for the Arach/spider monster. Reads distance, combat-engagement, target and MonStats from pAiParam; advances the monster's RNG seed and uses per-difficulty AI parameter columns (offsets into MonStats TreasureClass[diff]) as percentage chances. Drives a small state machine via pMonsterAiGeneral->dwArg0/1/2: at high HP retreats/charges, when engaged rolls to flee (MONSTERAI_CommandFleeFromUnit), cast its skill (e.g. spiderlay, gated by UNIT_GetUnitState), approach/walk toward target, or end via CalledOnEndAiFunction1. No return value; issues movement/skill commands as side effects.
