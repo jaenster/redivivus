@@ -2977,7 +2977,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1E_EquipToWeaponSwap(::SGAMEDATA * pGa
     }
 
     D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pUnit->pInventory, nGridOffset);
-    eStatus = (eD2ServerIncomingStatus)!pItem;
+    eStatus = (eD2ServerIncomingStatus)(1 + (pItem ? -1 : 0));
     if (eStatus != SERVERSTATUS_OK) {
       return (eD2ServerIncomingStatus)eStatus;
     }
