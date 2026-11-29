@@ -2438,42 +2438,26 @@ BOOL __fastcall OBJOP_SpawnWeaponDrop(D2ObjectOperateFnArg * pOperation) {
 
 // Iterator callback (EDI = SGAMEDATA**) that applies counter-attack damage from a source object to all nearby units in its room. For each unit in the room: players not in Dead mode within range 3 take MONSTERAI_CalculateCounterAttackDamage; monsters not in Kick mode within range 3 take the same; explosive-barrel objects (pHashLink1==0xb, Death mode) within collision distance 3 are detonated via OBJOP_DetonateExplosiveBarrel. Passes the constructed sOperation for barrel detonation.
 static int OBJMODE_ApplyCounterAttackToNearbyUnits(D2ObjectOperateFnArg * ppGame) {
-    uint32_t _bInRange;
-    BOOL bInRange;
-    int32_t nCollisionDist;
-    D2ObjectOperateFnArg sOperation;
+    D2ObjectOperateFnArg sOperation = *ppGame;
     POINT ptPos;
-    eD2UnitType eUnitType;
-    D2UnitStrc* pTarget;
-    sOperation.sArg.pGame = ppGame->sArg.pGame;
-    sOperation.pAttacker = ppGame->pAttacker;
-    sOperation.sArg.pVictim = ppGame->sArg.pVictim;
-    sOperation.pSeed = ppGame->pSeed;
-    sOperation.nObjectClassId = ppGame->nObjectClassId;
     D2Common::Units::GetCoords(ppGame->sArg.pVictim, &ptPos);
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(ppGame->sArg.pVictim);
-    for (pTarget = pRoom->pUnitList; pTarget; pTarget = pTarget->pRoomNext) {
-      D2UnitStrc* pUnit;
-      pUnit = ppGame->sArg.pVictim;
-      eUnitType = pTarget->eUnitType;
-      if (pTarget != pUnit && eUnitType != UNIT_WARP) {
+    for (D2UnitStrc* pTarget = D2Common::Units::UNITS_GetRoom(ppGame->sArg.pVictim)->pUnitList; pTarget; pTarget = pTarget->pRoomNext) {
+      const int eUnitType = pTarget ? pTarget->eUnitType : UNIT_COUNT;
+      const int nAnimMode = pTarget ? pTarget->eAnimMode.ePlayerMode : 0;
+      if (pTarget != ppGame->sArg.pVictim && eUnitType != UNIT_WARP) {
         if (eUnitType == UNIT_PLAYER) {
-          if (pTarget->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
-            _bInRange = D2Common::Collision::COLLISION_IsUnitInRange(pTarget, (int*)&ptPos.x, 3);
-            if (_bInRange) {
-              Monster::AI::MONSTERAI_CalculateCounterAttackDamage(ppGame->sArg.pGame, ppGame->sArg.pVictim, pTarget, 0);
-            }
+          if (nAnimMode != eD2PlayerAnimMode_ns::Dead && D2Common::Collision::COLLISION_IsUnitInRange(pTarget, (int*)&ptPos.x, 3)) {
+            Monster::AI::MONSTERAI_CalculateCounterAttackDamage(ppGame->sArg.pGame, ppGame->sArg.pVictim, pTarget, 0);
           }
         } else if (eUnitType == UNIT_MONSTER) {
-          if (pTarget->eAnimMode.ePlayerMode != Kick) {
-            _bInRange = D2Common::Collision::COLLISION_IsUnitInRange(pTarget, (int*)&ptPos.x, 3);
-            if (_bInRange) {
-              Monster::AI::MONSTERAI_CalculateCounterAttackDamage(ppGame->sArg.pGame, ppGame->sArg.pVictim, pTarget, 0);
-            }
+          if (nAnimMode != Kick && D2Common::Collision::COLLISION_IsUnitInRange(pTarget, (int*)&ptPos.x, 3)) {
+            Monster::AI::MONSTERAI_CalculateCounterAttackDamage(ppGame->sArg.pGame, ppGame->sArg.pVictim, pTarget, 0);
           }
-        } else if (eUnitType == UNIT_OBJECT && pTarget && pTarget->nClassId == 0xb && pTarget->eAnimMode.ePlayerMode == Death && (nCollisionDist = D2Common::Collision::GetCollisionDistance(pUnit, pTarget) , nCollisionDist <= 2)) {
-          sOperation.sArg.pVictim = pTarget;
-          OBJOP_DetonateExplosiveBarrel(&sOperation);
+        } else if (eUnitType == UNIT_OBJECT) {
+          if (pTarget && pTarget->nClassId == 0xb && pTarget->eAnimMode.ePlayerMode == Death && D2Common::Collision::GetCollisionDistance(ppGame->sArg.pVictim, pTarget) <= 2) {
+            sOperation.sArg.pVictim = pTarget;
+            OBJOP_DetonateExplosiveBarrel(&sOperation);
+          }
         }
       }
     }
