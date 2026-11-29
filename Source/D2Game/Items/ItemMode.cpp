@@ -3617,50 +3617,35 @@ BOOL __fastcall ITEMMODE_PutItemOnCursor(::SGAMEDATA * pGameStrc, D2UnitStrc * p
 
 // Randomly selects an item code from a weighted pickup table (pbParam encodes two pools: normal and good), using the unit's seed RNG. For the selected item, checks difficulty-based upgrade odds (UberCode / UltraCode from DifficultyLevels.txt) and potentially promotes the code to its uber or ultra variant. Returns the final item code string pointer.
 uint32_t __fastcall ITEMMODE_HandleItemPickup(::SGAMEDATA * nParam, uint8_t * pItemCodeTable, D2UnitStrc * pUnit, int32_t bPreferGood) {
-    D2DifficultyLevelsTxt* pDiffLevels;
-    uint32_t nRand;
-    int nUltraOdds;
-    uint32_t dwItemCode;
-    int nClassId;
-    int nUnit;
-    uint32_t nRandIndex = (uint32_t)pItemCodeTable[0x7c] + (uint32_t)*pItemCodeTable;
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    nRandIndex = D2_SeedRollLimited(pSeed, (int)nRandIndex);
-    if ((int)nRandIndex < (int)(uint32_t)*pItemCodeTable) {
-      dwItemCode = *(uint32_t*)(pItemCodeTable + (nRandIndex * 4 + 4));
+    int nIndex = D2_SeedRollLimited(pSeed, pItemCodeTable[0] + pItemCodeTable[0x7c]);
+    uint32_t dwItemCode;
+    if (nIndex < pItemCodeTable[0]) {
+      dwItemCode = ((uint32_t*)(pItemCodeTable + 4))[nIndex];
     } else {
-      dwItemCode = *(uint32_t*)(pItemCodeTable + ((nRandIndex - *pItemCodeTable) * 4 + 0x80));
+      dwItemCode = ((uint32_t*)(pItemCodeTable + 0x80))[nIndex - pItemCodeTable[0]];
     }
 
-    ::SGAMEDATA* pGame = nParam;
+    int nClassId;
     D2ItemsTxt* pItemTxtLine = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwItemCode, &nClassId);
-    if (pItemTxtLine) {
-      if ((uint16_t)pItemTxtLine->wVersion > pGame->wItemFormat) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19c9);
-        exit(-1);
-      }
-      if (pItemTxtLine->dwUberCode != 0x20202030 && pItemTxtLine->dwUberCode) {
-        pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->nDifficulty);
-        if (bPreferGood) {
-          nUnit = pDiffLevels->UberCodeOddsGood;
-        } else {
-          nUnit = pDiffLevels->UberCodeOddsNormal;
-        }
+    if (!pItemTxtLine) {
+      return dwItemCode;
+    }
 
-        nRand = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-        if ((int)nRand < nUnit) {
-          dwItemCode = pItemTxtLine->dwUberCode;
-          if (bPreferGood) {
-            nUltraOdds = pDiffLevels->UltraCodeOddsGood;
-          } else {
-            nUltraOdds = pDiffLevels->UltraCodeOddsNormal;
-          }
+    if ((uint16_t)pItemTxtLine->wVersion > nParam->wItemFormat) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19c9);
+      exit(-1);
+    }
 
-          nRand = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-          if ((int)nRand < nUltraOdds) {
-            dwItemCode = pItemTxtLine->dwUltraCode;
-          }
-        }
+    if (pItemTxtLine->dwUberCode == 0x20202030 || !pItemTxtLine->dwUberCode) {
+      return dwItemCode;
+    }
+
+    D2DifficultyLevelsTxt* pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)nParam->nDifficulty);
+    if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < (bPreferGood ? pDiffLevels->UberCodeOddsGood : pDiffLevels->UberCodeOddsNormal)) {
+      dwItemCode = pItemTxtLine->dwUberCode;
+      if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < (bPreferGood ? pDiffLevels->UltraCodeOddsGood : pDiffLevels->UltraCodeOddsNormal)) {
+        dwItemCode = pItemTxtLine->dwUltraCode;
       }
     }
 
