@@ -3629,7 +3629,7 @@ export interface NS_D2Client_UI_SkillDesc<T extends Tier> {
     readonly "ApplyPassiveLightningMasteryDamage": EngineFunction<(this: void, pSkillsTxt: P<T, "D2SkillsTxt"> | undefined, nMinElemDamage: P<T, "int32_t"> | undefined, nMaxElemDamage: P<T, "int32_t"> | undefined) => void>;
     readonly "DRAW_UI_STAT_Damage": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "DamageToUndeadText": EngineFunction<(this: void, pUnit: U<T> | undefined, pwszOutputBuffer: P<T, "short"> | undefined, nMaxBufferSize: number) => void>;
-    readonly "DamgeTypeToText": EngineFunction<(this: void, eDamageType: number, wDmgTypeStringId: number, nMinDamage: number, nMaxDamage: number, wszText: P<T, "uint16_t"> | undefined) => number>;
+    readonly "DamgeTypeToText": EngineFunction<(this: void, nMinDamage: number, wDmgTypeStringId: number, nMaxDamage: number, wszText: P<T, "uint16_t"> | undefined, eDamageType: number) => number>;
     readonly "DistanceToYardsText": EngineFunction<(this: void, nLabelId: number, wszText: P<T, "uint16_t"> | undefined, nDistance: number) => number>;
     readonly "GetAltSkillDescription": EngineFunction<(this: void, eSkillId: number) => number>;
     readonly "GetDamageTypeLocale": EngineFunction<(this: void, nElemType: number) => number>;
