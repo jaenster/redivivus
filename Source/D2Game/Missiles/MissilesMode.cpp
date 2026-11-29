@@ -5611,61 +5611,41 @@ int __fastcall MISSILESMODE_SrvDoFn21_Distraction(::SGAMEDATA * pGame, D2UnitStr
 // Server missile tick function 022. On the final frames of a missile's life, redirects the SubMissile1 spawn direction using the missile's stored waypoint (SP1 X/Y). Each tick where the path's 8-flags field is set, spawns a mirrored pair of SubMissile1 missiles (normal + negated X/Y direction) at the missile's current position using CreatingMissile. Falls through to SrvDoFunc_001 for standard processing. Used by forking/splitting missile types.
 // 1.14d mac: 001ceb12
 int __fastcall MISSILESMODE_SrvDoFn22_LightningTrailingJavelin(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int32_t nRemainingFrames;
-    uint32_t nDirOrCoord;
-    int nClassId;
-    D2SkillArgStrc sSkillArg;
+    D2MissilesTxt* pMissilesTxt = GetMissilesTxtInline(GetClassIdInline(pUnit));
     D2DynamicPathStrc* pDynamicPath;
-    ::SGAMEDATA* pGameLocal;
-    int32_t nPosY;
-    int32_t nPosX;
-    if (pUnit) {
-      D2MissilesTxt* pMissilesTxt;
-      nClassId = pUnit->nClassId;
-      pMissilesTxt = GetMissilesTxtInline(nClassId);
-      if (pMissilesTxt && pMissilesTxt->SubMissile1) {
-        pDynamicPath = pUnit->pPath.pDynamicPath;
-        if (pDynamicPath) {
-          pGameLocal = pGame;
-          nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-          nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-          nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-          if (nRemainingFrames < 2) {
-            const int nParam1 = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath) - nPosX;
-            const int nParam2 = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath) - nPosY;
-            D2Common::Units::Missile::SetTargetX(pUnit, -nParam2);
-            D2Common::Units::Missile::SetTargetY(pUnit, nParam1);
-            pGame = pGameLocal;
-          }
-
-          nDirOrCoord = D2Common::PATH::Path::Get8FlagsFromDynamicPath(pDynamicPath);
-          if (nDirOrCoord) {
-            memset(&sSkillArg, 0, sizeof(sSkillArg));
-            sSkillArg.nFlags = 0xb;
-            sSkillArg.pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-            sSkillArg.nX = nPosX;
-            sSkillArg.nY = nPosY;
-            sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
-            sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-            sSkillArg.nMissileTxtNo = (eMissilesId)pMissilesTxt->SubMissile1;
-            sSkillArg.nSubLoopMult = pMissilesTxt->Param1;
-            sSkillArg.nUnitX = D2Common::Units::Missile::GetTargetX(pUnit);
-            sSkillArg.nUnitY = D2Common::Units::Missile::GetTargetY(pUnit);
-            Missiles::CreatingMissile(pGame, &sSkillArg);
-            nRemainingFrames = D2Common::Units::Missile::GetTargetX(pUnit);
-            sSkillArg.nUnitX = -nRemainingFrames;
-            nRemainingFrames = D2Common::Units::Missile::GetTargetY(pUnit);
-            sSkillArg.nUnitY = -nRemainingFrames;
-            Missiles::CreatingMissile(pGame, &sSkillArg);
-          }
-
-          nClassId = MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
-          return nClassId;
-        }
-      }
+    if (!pMissilesTxt || !pMissilesTxt->SubMissile1 || (pDynamicPath = pUnit->pPath.pDynamicPath) == nullptr) {
+      return 2;
     }
 
-    return 2;
+    int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    if (D2Common::Units::Missile::GetRemainingFrames(pUnit) < 2) {
+      const int nParam1 = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath) - nPosX;
+      const int nParam2 = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath) - nPosY;
+      D2Common::Units::Missile::SetTargetX(pUnit, -nParam2);
+      D2Common::Units::Missile::SetTargetY(pUnit, nParam1);
+    }
+
+    if (D2Common::PATH::Path::Get8FlagsFromDynamicPath(pDynamicPath)) {
+      D2SkillArgStrc sSkillArg;
+      memset(&sSkillArg, 0, sizeof(sSkillArg));
+      sSkillArg.nFlags = 0xb;
+      sSkillArg.pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+      sSkillArg.nX = nPosX;
+      sSkillArg.nY = nPosY;
+      sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
+      sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
+      sSkillArg.nSubLoopMult = pMissilesTxt->Param1;
+      sSkillArg.nMissileTxtNo = (eMissilesId)pMissilesTxt->SubMissile1;
+      sSkillArg.nUnitX = D2Common::Units::Missile::GetTargetX(pUnit);
+      sSkillArg.nUnitY = D2Common::Units::Missile::GetTargetY(pUnit);
+      Missiles::CreatingMissile(pGame, &sSkillArg);
+      sSkillArg.nUnitX = -D2Common::Units::Missile::GetTargetX(pUnit);
+      sSkillArg.nUnitY = -D2Common::Units::Missile::GetTargetY(pUnit);
+      Missiles::CreatingMissile(pGame, &sSkillArg);
+    }
+
+    return MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
 }
 
 // 1.14d mac: 001cecfd
