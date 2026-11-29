@@ -5590,16 +5590,6 @@ void __fastcall ITEMMODE_IdentifyItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 // Server-side: sockets an item (nItemGUID) into a socketed container item (nContainerGUID) found via FindUnitFromTable on pUnit's game. Validates both are UNIT_ITEM, identified, socketable, that the container has free sockets, then inserts via PutItemInInventory and applies the socketed bonuses (ApplySocketedItem + stat refresh). If the result completes a runeword (and not a single-player/ladder restriction), rolls the runeword and refreshes durability/quantity, optionally clearing the cursor item. Refreshes the owner's inventory. Returns 1 on success, 0 on any validation failure; sets pOutResult->nSignatureMagic (0=processed, 1=item-not-found).
 // @sourcefile .\ITEMS\ItemMode.cpp
 BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGUID, DWORD nContainerGUID, int32_t * pnOutResult, int32_t bApplyRuneword, int32_t bCopyInv, int32_t bCheckAnimMode, int32_t bHandleCursor) {
-    BOOL _bFlagResult;
-    uint32_t _bIsSocketable;
-    BOOL bFlagResult;
-    BOOL bIsSocketable;
-    BOOL bContainerHasInv;
-    D2InventoryStrc* pInventory;
-    uint32_t nMaxSockets;
-    uint32_t nCurrentSockets;
-    D2RuneTableStrc* pRuneTable;
-    int32_t nLine;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13a9);
       exit(-1);
@@ -5616,109 +5606,90 @@ BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
       return 0;
     }
 
-    D2UnitStrc* pContainer;
     if (pSocketable->eUnitType != UNIT_ITEM) {
       return 0;
     }
-    if (pSocketable->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::GetHit) {
-      pContainer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nContainerGUID);
-      if (pContainer) {
-        if (pContainer->eUnitType != UNIT_ITEM) {
-          return 0;
-        }
 
-        _bFlagResult = D2Common::ITEMS::Items::CheckItemFlag(pContainer, ITEMFLAG_IDENTIFIED, 0x13db, ".\\ITEMS\\ItemMode.cpp");
-        if (!_bFlagResult) {
-          return 0;
-        }
-        if (bCheckAnimMode && pContainer->eAnimMode.ePlayerMode != Death && pContainer->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Neutral) {
-          return 0;
-        }
-        if (pSocketable->eUnitType != UNIT_ITEM) {
-          return 0;
-        }
-        if (pContainer->eUnitType != UNIT_ITEM) {
-          return 0;
-        }
+    if (pSocketable->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) {
+      *pnOutResult = 1;
+      return 0;
+    }
 
-        _bIsSocketable = D2Common::ITEMS::Items::ITEM_IsSocketable(pSocketable);
-        if (!_bIsSocketable) {
-          return 0;
-        }
+    D2UnitStrc* pContainer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nContainerGUID);
+    if (!pContainer) {
+      *pnOutResult = 1;
+      return 0;
+    }
 
-        _bFlagResult = D2Common::ITEMS::Items::CheckItemFlag(pSocketable, ITEMFLAG_IDENTIFIED, 0x13ea, ".\\ITEMS\\ItemMode.cpp");
-        if (!_bFlagResult) {
-          return 0;
-        }
+    if (pContainer->eUnitType != UNIT_ITEM) {
+      return 0;
+    }
 
-        _bFlagResult = D2Common::ITEMS::Items::CheckItemFlag(pContainer, ITEMFLAG_SOCKETED, 0x13eb, ".\\ITEMS\\ItemMode.cpp");
-        if (!_bFlagResult) {
-          return 0;
-        }
+    if (!D2Common::ITEMS::Items::CheckItemFlag(pContainer, ITEMFLAG_IDENTIFIED, 0x13db, ".\\ITEMS\\ItemMode.cpp")) {
+      return 0;
+    }
 
-        nLine = D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pContainer);
-        if (!nLine) {
-          return 0;
-        }
+    if (bCheckAnimMode && pContainer->eAnimMode.ePlayerMode != Death && pContainer->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Neutral) {
+      return 0;
+    }
 
-        pInventory = pContainer->pInventory;
-        if (!pInventory) {
-          pInventory = D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(nullptr, pContainer);
-          if (!pInventory) {
-            return 0;
-          }
-        }
+    if (pSocketable->eUnitType != UNIT_ITEM || pContainer->eUnitType != UNIT_ITEM || !D2Common::ITEMS::Items::ITEM_IsSocketable(pSocketable)
+      || !D2Common::ITEMS::Items::CheckItemFlag(pSocketable, ITEMFLAG_IDENTIFIED, 0x13ea, ".\\ITEMS\\ItemMode.cpp")
+      || !D2Common::ITEMS::Items::CheckItemFlag(pContainer, ITEMFLAG_SOCKETED, 0x13eb, ".\\ITEMS\\ItemMode.cpp") || !D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pContainer)) {
+      return 0;
+    }
 
-        nMaxSockets = D2Common::ITEMS::Items::ITEM_GetSocketsCount(pContainer);
-        nCurrentSockets = D2Common::INVENTORY::Inventory::ITEM_ItemsInItem(pInventory);
-        if (nCurrentSockets >= (uint8_t)nMaxSockets) {
-          return 0;
-        }
-
-        _bFlagResult = D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pSocketable, 1);
-        if (_bFlagResult) {
-          pSocketable->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-          if (bCopyInv && pUnit) {
-            D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pUnit->pInventory, nullptr);
-          }
-
-          ITEMMODE_AddStatsList(pGame, pSocketable, pContainer, 0);
-          D2Common::Stats::StatsEx::ItemUpdateStatsAfterSocketing(pSocketable, pContainer);
-          D2Common::Units::ChangeAnimMode(pSocketable, 6);
-          pRuneTable = D2Common::ITEMS::Items::CalculateRunewordByItem(pContainer);
-          /* Is ladder only check */ /* is ladder only */ if (!pRuneTable || pRuneTable->server != '\0' && pGame->eGameType == GAMETYPE_SINGLEPLAYER && pRuneTable->server != '\0') {
-            if (!bApplyRuneword) {
-              return 1;
-            }
-          } else {
-            D2Common::ITEMS::ItemMods::RollRunewordMostlikely(pContainer, pSocketable, 0);
-            Items::Drop::RefreshDurability(pGame, pContainer);
-            Items::Drop::RefreshQuantity(pGame, pContainer);
-            if (bHandleCursor) {
-              ITEMMODE_RechargeItem(pGame, pUnit, pContainer);
-            }
-          }
-
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pContainer, ITEMFLAG_RELOAD, 1);
-          _bFlagResult = D2Common::ITEMS::Items::CheckItemFlag(pContainer, ITEMFLAG_DISABLED, 0x143a, ".\\ITEMS\\ItemMode.cpp");
-          if (_bFlagResult) {
-            D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pContainer, ITEMFLAG_DISABLED, 0);
-          }
-          if (pUnit) {
-            D2Common::Units::RefreshInventory(pUnit, 1);
-            D2Common::INVENTORY::Inventory::UpsertToUpdateList(pUnit->pInventory, pContainer);
-          }
-
-          return 1;
-        }
-
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1444);
-        exit(-1);
+    D2InventoryStrc* pInventory = pContainer->pInventory;
+    if (!pInventory) {
+      pInventory = D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(nullptr, pContainer);
+      if (!pInventory) {
+        return 0;
       }
     }
 
-    *pnOutResult = 1;
-    return 0;
+    uint32_t nMaxSockets = (uint8_t)D2Common::ITEMS::Items::ITEM_GetSocketsCount(pContainer);
+    if (D2Common::INVENTORY::Inventory::ITEM_ItemsInItem(pInventory) >= nMaxSockets) {
+      return 0;
+    }
+
+    if (D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pSocketable, 1)) {
+      pSocketable->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+      if (bCopyInv && pUnit) {
+        D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pUnit->pInventory, nullptr);
+      }
+
+      ITEMMODE_AddStatsList(pGame, pSocketable, pContainer, 0);
+      D2Common::Stats::StatsEx::ItemUpdateStatsAfterSocketing(pSocketable, pContainer);
+      D2Common::Units::ChangeAnimMode(pSocketable, 6);
+      D2RuneTableStrc* pRuneTable = D2Common::ITEMS::Items::CalculateRunewordByItem(pContainer);
+      if (pRuneTable && (pRuneTable->server && pGame->eGameType != GAMETYPE_SINGLEPLAYER || !pRuneTable->server)) {
+        D2Common::ITEMS::ItemMods::RollRunewordMostlikely(pContainer, pSocketable, 0);
+        Items::Drop::RefreshDurability(pGame, pContainer);
+        Items::Drop::RefreshQuantity(pGame, pContainer);
+        if (bHandleCursor) {
+          ITEMMODE_RechargeItem(pGame, pUnit, pContainer);
+        }
+
+        bApplyRuneword = 1;
+      }
+
+      if (bApplyRuneword) {
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pContainer, ITEMFLAG_RELOAD, 1);
+        if (D2Common::ITEMS::Items::CheckItemFlag(pContainer, ITEMFLAG_DISABLED, 0x143a, ".\\ITEMS\\ItemMode.cpp")) {
+          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pContainer, ITEMFLAG_DISABLED, 0);
+        }
+
+        if (pUnit) {
+          D2Common::Units::RefreshInventory(pUnit, 1);
+          D2Common::INVENTORY::Inventory::UpsertToUpdateList(pUnit->pInventory, pContainer);
+        }
+      }
+
+      return 1;
+    }
+
+    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1444);
+    exit(-1);
 }
 
 // Server-side item-repair interaction handler. Given a cursor item and a Horadric Cube (nCubeGUID), validates that the cube is open and in the player's inventory (not while trading), then moves the cursor item into the cube page via SERVER_ItemToInventory. Sets *eResult=1 on soft failure (item not found, wrong mode). Returns 1 on successful placement, 0 otherwise. Halts fatally on null pGame/pUnit.
