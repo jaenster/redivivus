@@ -550,49 +550,35 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
     static unsigned int gdwOOGLobbyGameListRefreshTick; D2_STATIC_GUARD_BSS(gdwOOGLobbyGameListRefreshTick, "D2Multi::OOGUtilities::JoinOrCreateGame::gdwOOGLobbyGameListRefreshTick");
     static uint32_t gdwLastNetworkHeartbeatTick; D2_STATIC_GUARD_BSS(gdwLastNetworkHeartbeatTick, "D2Multi::OOGUtilities::JoinOrCreateGame::gdwLastNetworkHeartbeatTick");
 
-    uint16_t nGSRequestId;
-    DWORD dwTickNow;
-    uint16_t* pwszMessage;
-    uint32_t nValidateResult;
-    int32_t nResult;
-    D2McpGameInfoStrc* pMcpCharBuf;
-    int32_t bHasServerPeer;
-    uint32_t dwCurTick;
-    char* pszGsIp;
-    uint16_t nErrorStrId;
-    char* pszServerIpDst;
     tagRECT rcCursor;
-    uint32_t nLoopActivity;
-    bool bPolled;
-    char cIpChar;
-    /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&rcCursor, 0x91, 0xb, 0x28f, 0x47);
-    BOOL bMouseInRect;
-    bMouseInRect = D2Win::Src::D2WinMain::D2WINMAIN_TestMouseInRect(&rcCursor);
-    D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(bMouseInRect ? gpDC6CursorLRotate : gpDC6CursorOpenHand);
-    fnGetTickCount pfnGetTickCount;
-    pfnGetTickCount = GetTickCount;
-    if (gpChatFormList == (void*)0x2 && gdwGameJoinRequestTick > 0) {
-      dwTickNow = GetTickCount();
-      if (dwTickNow - gdwGameJoinRequestTick > 30000) {
+    SetRect(&rcCursor, 0x91, 0xb, 0x28f, 0x47);
+    if (D2Win::Src::D2WinMain::D2WINMAIN_TestMouseInRect(&rcCursor)) {
+      D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(gpDC6CursorLRotate);
+    } else {
+      D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(gpDC6CursorOpenHand);
+    }
+
+    if ((int)gpChatFormList == 2 && gdwGameJoinRequestTick > 0) {
+      if (GetTickCount() - gdwGameJoinRequestTick > 30000) {
         gpChatFormList = 0;
-        /* Join Failed */ pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x1415);
-        ChatDlg::UIMENU_DrawSpecificJoinGameError(pwszMessage, nullptr);
+        /* Join Failed */
+        ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1415), nullptr);
         gdwGameJoinRequestTick = 0;
       }
     }
 
+    uint32_t nLoopActivity;
     do {
-      nValidateResult = ComCallback::COMCALLBACK_ValidateGameJoinability();
-      nLoopActivity = D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket();
-      nLoopActivity = nValidateResult | nLoopActivity;
-      if (gpChatFormList != (void*)0x1) {
-        if (gpChatFormList != (void*)0x2) {
-          if (gpChatFormList == (void*)0x3 && (nResult = D2MCPClient::McpConnect::HasPeerName() , nResult != 0)) {
-            pMcpCharBuf = D2MCPClient::McpConnect::MCPCONNECT_GetCharSelectBuffer();
-            nGSRequestId = pMcpCharBuf->wRequestId;
+      nLoopActivity = ComCallback::COMCALLBACK_ValidateGameJoinability() | D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket();
+
+      switch ((int)gpChatFormList) {
+        case 3:
+          if (D2MCPClient::McpConnect::HasPeerName()) {
+            D2McpGameInfoStrc* pMcpCharBuf = D2MCPClient::McpConnect::MCPCONNECT_GetCharSelectBuffer();
+            const uint16_t nGSRequestId = pMcpCharBuf->wRequestId;
             if (nGSRequestId) {
               if (nGSRequestId == LastGameRequestId) {
-                nResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
+                const int32_t nResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
                 if (nResult == 0x33) {
                   OOGMENU_RefreshGameListDisplay();
                   D2MCPClient::McpConnect::MCPCONNECT_ClearCharSelectBuffer();
@@ -611,172 +597,180 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
                 if (nGSRequestId == gwLastGameInfoRequestId) {
                   OOGMENU_DisplayGameDetails(pMcpCharBuf);
                 }
-
                 D2MCPClient::McpConnect::MCPCONNECT_ClearCharSelectBuffer();
               }
             }
           }
-        } else {
-          nResult = D2MCPClient::McpConnect::HasPeerName();
-          if (nResult) {
-            nGSRequestId = D2MCPClient::McpConnect::GetD2GSRequestId();
+          break;
+
+        case 2:
+          if (D2MCPClient::McpConnect::HasPeerName()) {
+            const int nGSRequestId = (uint16_t)D2MCPClient::McpConnect::GetD2GSRequestId();
             if (nGSRequestId && nGSRequestId == LastGameRequestId) {
-              nResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
-              switch (nResult) {
-                case 0x2a:
-                  /* Game does not exist. */ nErrorStrId = 0x1427;
-                break;
-                case 0x29:
-                  /* Game name and password don't match. */ nErrorStrId = 0x1428;
-                break;
-                case 0x2b:
-                  /* Game is Full. */ nErrorStrId = 0x1429;
-                break;
-                case 0x2c:
-                  /* You do not meet the level restrictions for self game. */ nErrorStrId = 0x142a;
-                break;
-                case 0x73:
-                  if (!(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion)) {
-                    /* Unable to enter game. Your character must kill Diablo to play in a Nightmare
-                         game. */ nErrorStrId = 0x14f4;
-                  } else {
-                    /* Unable to enter game. Your character must kill Baal to play in a Nightmare
-                         game. */ nErrorStrId = 0x5522;
-                  }
-                break;
-                case 0x74:
-                  if (!(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion)) {
-                    /* Unable to enter game. Your character must kill Diablo in Nightmare difficulty
-                         to play in a Hell game. */ nErrorStrId = 0x14f3;
-                  } else {
-                    /* Unable to enter game. Your character must kill Baal in Nightmare difficulty
-                         to play in a Hell game. */ nErrorStrId = 0x5521;
-                  }
-                break;
-                case 0x7d:
-                  if (!D2IniData_multiplayer->isLadder) {
-                    /* Unable to enter game. A Ladder character cannot join a game created by a
-                         Non-Ladder character. */ nErrorStrId = 0x2ab2;
-                  } else {
-                    /* Unable to enter game. A Non-Ladder character cannot join a game created by a
-                         Ladder character. */ nErrorStrId = 0x2ab1;
-                  }
-                break;
-                case 0x71:
-                  /* Hardcore and Normal Characters may not be in the same game. */ nErrorStrId = 0x1426;
-                break;
-                case 0x78:
-                  /* Unable to enter game. A Diablo II character cannot join a game created by a
-                         Diablo II Expansion character. */ nErrorStrId = 0x2775;
-                break;
-                case 0x79:
-                  /* Unable to enter game. A Diablo II Expansion character cannot join a game
-                         created by a Diablo II character. */ nErrorStrId = 0x2776;
-                break;
-                default:
-                  /* Join Failed */ nErrorStrId = 0x1415;
-                break;
-                case 0:
+              switch (D2MCPClient::McpConnect::GetD2GSJoinResult()) {
+                case 0: {
                   D2IniData_multiplayer->nGAMETYPE = GAMETYPE_BNET;
-                nResult = D2MCPClient::McpConnect::GetD2GSGameToken();
-                D2IniData_multiplayer->nJOINID = (short int)nResult;
-                dwCurTick = D2MCPClient::McpConnect::MCPCONNECT_GetD2GSGameHash();
-                D2IniData_multiplayer->nCOMINT = dwCurTick;
-                pszGsIp = D2MCPClient::McpConnect::GetD2GSConnectIp();
-                pszServerIpDst = D2IniData_multiplayer->szSERVERIP;
-                do {
-                  cIpChar = *pszGsIp;
-                  *pszServerIpDst = cIpChar;
-                  pszGsIp++;
-                  pszServerIpDst++;
-                } while (cIpChar != '\0');
+                  D2IniData_multiplayer->nJOINID = (short int)D2MCPClient::McpConnect::GetD2GSGameToken();
+                  D2IniData_multiplayer->nCOMINT = D2MCPClient::McpConnect::MCPCONNECT_GetD2GSGameHash();
+                  const char* pszGsIp = D2MCPClient::McpConnect::GetD2GSConnectIp();
+                  char* pszServerIpDst = D2IniData_multiplayer->szSERVERIP;
+                  char cIpChar;
+                  do {
+                    cIpChar = *pszGsIp;
+                    *pszServerIpDst = cIpChar;
+                    pszGsIp++;
+                    pszServerIpDst++;
+                  } while (cIpChar != '\0');
 
-                gnOpenBNetMode = 1;
-                pNetworkUnknown->pfnSendNotifyJoin(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword);
-                D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(nullptr);
-                D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
-                return 1;
+                  gnOpenBNetMode = 1;
+                  pNetworkUnknown->pfnSendNotifyJoin(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword);
+                  D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(nullptr);
+                  D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+                  return 1;
+                }
+                case 0x2a:
+                  gpChatFormList = 0;
+                  /* Game does not exist. */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1427), OOG_DisableControlCallback);
+                  break;
+                case 0x29:
+                  gpChatFormList = 0;
+                  /* Game name and password don't match. */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1428), OOG_DisableControlCallback);
+                  break;
+                case 0x2b:
+                  gpChatFormList = 0;
+                  /* Game is Full. */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1429), OOG_DisableControlCallback);
+                  break;
+                case 0x2c:
+                  gpChatFormList = 0;
+                  /* You do not meet the level restrictions for this game. */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x142a), OOG_DisableControlCallback);
+                  break;
+                case 0x73:
+                  gpChatFormList = 0;
+                  if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+                    /* Your character must kill Baal to play in a Nightmare game. */
+                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x5522), OOG_DisableControlCallback);
+                  } else {
+                    /* Your character must kill Diablo to play in a Nightmare game. */
+                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x14f4), OOG_DisableControlCallback);
+                  }
+                  break;
+                case 0x74:
+                  gpChatFormList = 0;
+                  if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+                    /* Your character must kill Baal in Nightmare difficulty to play in a Hell game. */
+                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x5521), OOG_DisableControlCallback);
+                  } else {
+                    /* Your character must kill Diablo in Nightmare difficulty to play in a Hell game. */
+                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x14f3), OOG_DisableControlCallback);
+                  }
+                  break;
+                case 0x7d:
+                  gpChatFormList = 0;
+                  if (D2IniData_multiplayer->isLadder) {
+                    /* A Non-Ladder character cannot join a game created by a Ladder character. */
+                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2ab1), OOG_DisableControlCallback);
+                  } else {
+                    /* A Ladder character cannot join a game created by a Non-Ladder character. */
+                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2ab2), OOG_DisableControlCallback);
+                  }
+                  break;
+                case 0x71:
+                  gpChatFormList = 0;
+                  /* Hardcore and Normal Characters may not be in the same game. */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1426), OOG_DisableControlCallback);
+                  break;
+                case 0x78:
+                  gpChatFormList = 0;
+                  /* A Diablo II character cannot join a game created by a Diablo II Expansion character. */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2775), OOG_DisableControlCallback);
+                  break;
+                case 0x79:
+                  gpChatFormList = 0;
+                  /* A Diablo II Expansion character cannot join a game created by a Diablo II character. */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2776), OOG_DisableControlCallback);
+                  break;
+                default:
+                  gpChatFormList = 0;
+                  /* Join Failed */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1415), OOG_DisableControlCallback);
+                  break;
               }
-
-              gpChatFormList = 0;
-              pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(nErrorStrId);
-              ChatDlg::UIMENU_DrawSpecificJoinGameError(pwszMessage, OOG_DisableControlCallback);
             }
           }
-        }
-      } else {
-        nResult = D2MCPClient::McpConnect::HasPeerName();
-        if (nResult) {
-          nGSRequestId = D2MCPClient::McpConnect::GetD2GSRequestId();
-          if (nGSRequestId) {
-            if (nGSRequestId == LastGameRequestId) {
-              nResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
-              switch (nResult) {
+          break;
+
+        case 1:
+          if (D2MCPClient::McpConnect::HasPeerName()) {
+            const int nGSRequestId = (uint16_t)D2MCPClient::McpConnect::GetD2GSRequestId();
+            if (nGSRequestId && nGSRequestId == LastGameRequestId) {
+              switch (D2MCPClient::McpConnect::GetD2GSJoinResult()) {
                 case 0:
                   gpChatFormList = (void*)0x2;
-                do {
-                  CreateJoinGameRequestId++;
-                } while (!CreateJoinGameRequestId);
+                  do {
+                    CreateJoinGameRequestId++;
+                  } while (!CreateJoinGameRequestId);
 
-                D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x04_JoinGame(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, CreateJoinGameRequestId);
-                LastGameRequestId = CreateJoinGameRequestId;
-                pNetworkUnknown->pfnSendStartAdvEx3(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, "", 0);
-                goto run_periodic_polls;
+                  D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x04_JoinGame(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, CreateJoinGameRequestId);
+                  LastGameRequestId = CreateJoinGameRequestId;
+                  pNetworkUnknown->pfnSendStartAdvEx3(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, "", 0);
+                  break;
                 case 0x1e:
-                  /* Invalid Game Name */ nErrorStrId = 0x1411;
-                break;
+                  gpChatFormList = 0;
+                  /* Invalid Game Name */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1411), OOG_DisableControlCallback);
+                  break;
                 case 0x1f:
-                  /* A Game Already Exists With That Name */ nErrorStrId = 0x1412;
-                break;
+                  gpChatFormList = 0;
+                  /* A Game Already Exists With That Name */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1412), OOG_DisableControlCallback);
+                  break;
                 case 0x20:
-                  /* Server Down */ nErrorStrId = 0x1413;
-                break;
+                  gpChatFormList = 0;
+                  /* Server Down */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1413), OOG_DisableControlCallback);
+                  break;
                 default:
-                  /* Error Creating Game */ nErrorStrId = 0x1414;
-                break;
+                  gpChatFormList = 0;
+                  /* Error Creating Game */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1414), OOG_DisableControlCallback);
+                  break;
               }
-
-              gpChatFormList = 0;
-              pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(nErrorStrId);
-              ChatDlg::UIMENU_DrawSpecificJoinGameError(pwszMessage, OOG_DisableControlCallback);
             }
           }
-        }
+          break;
       }
 
-      run_periodic_polls:
-      bPolled = false;
-      dwTickNow = (*pfnGetTickCount)();
-      if (dwTickNow - gdwLastNetworkHeartbeatTick >= 15000) {
-        gdwLastNetworkHeartbeatTick += dwTickNow - gdwLastNetworkHeartbeatTick;
-        bPolled = true;
+      int bPolled = 0;
+      DWORD dwElapsed = GetTickCount() - gdwLastNetworkHeartbeatTick;
+      if (dwElapsed >= 15000) {
+        gdwLastNetworkHeartbeatTick += dwElapsed;
+        bPolled = 1;
         pNetworkUnknown->pfnSendCheckAd();
-        if (!(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Died) || !(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore)) {
-          nResult = 0;
-          if (D2IniData_multiplayer->szCharacterRealm[0] != '\0') {
-            bHasServerPeer = D2MCPClient::McpConnect::HasPeerName();
-            if (!bHasServerPeer) {
-              nResult = 1;
-            }
+        const uint16_t nPlayerStatus = D2IniData_multiplayer->eCTEMP_eD2PlayerStatus;
+        if (!(nPlayerStatus & PLAYERSTATUS_Died) || !(nPlayerStatus & PLAYERSTATUS_Hardcore)) {
+          int bCanJoin = 0;
+          if (D2IniData_multiplayer->szCharacterRealm[0] != '\0' && !D2MCPClient::McpConnect::HasPeerName()) {
+            bCanJoin = 1;
           }
-
-          AbleToJoinGameOrBanned(nResult);
-          pfnGetTickCount = GetTickCount;
+          AbleToJoinGameOrBanned(bCanJoin);
         }
       }
-      if (gpChatFormList == (void*)0x3) {
-        dwTickNow = (*pfnGetTickCount)();
-        if (dwTickNow - gdwOOGLobbyGameListRefreshTick >= 15000) {
-          gdwOOGLobbyGameListRefreshTick += dwTickNow - gdwOOGLobbyGameListRefreshTick;
-          bPolled = true;
+      if ((int)gpChatFormList == 3) {
+        dwElapsed = GetTickCount() - gdwOOGLobbyGameListRefreshTick;
+        if (dwElapsed >= 15000) {
+          gdwOOGLobbyGameListRefreshTick += dwElapsed;
+          bPolled = 1;
           OOGMENU_RequestGameList();
         }
       }
-
-      dwTickNow = (*pfnGetTickCount)();
-      if (dwTickNow - gdwLastGameInfoPollTick >= 1000) {
-        gdwLastGameInfoPollTick += dwTickNow - gdwLastGameInfoPollTick;
-        bPolled = true;
+      dwElapsed = GetTickCount() - gdwLastGameInfoPollTick;
+      if (dwElapsed >= 1000) {
+        gdwLastGameInfoPollTick += dwElapsed;
+        bPolled = 1;
         OOGMENU_RequestGameInfo();
       }
 
@@ -784,10 +778,8 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
       if (!bPolled) {
         return 0;
       }
-      if (!nLoopActivity) {
-        return 1;
-      }
-    } while (true);
+    } while (nLoopActivity);
+    return 1;
 }
 
 // Attempts to restore MCP connection: displays connection message, creates thread if peer data exists, sends CharLogon packet. Returns 1 on success, 0 on failure.

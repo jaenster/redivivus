@@ -3952,227 +3952,171 @@ int __fastcall D2COMP_DrawUnitNameAndTitle(D2CharSelCompStrc * pCompUnit) {
 
 // 1.14d mac: 0003fe9e
 void __fastcall DRAW_OOG_ChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
-    // Frame slots -16..-4 are ONE object: &nLineCount is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int nLineCount;
-      int nTotalWidth;
-      int nMaxLineWidth;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 12, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int iVar1;
-    int32_t nLineColor;
-    int nIconAnchorY;
-    char* szGameTypeName;
-    int nYPos;
-    int nLineIndex;
-    uint8_t aLineLayouts[7][520];
-    uint16_t wszLineText[256];
-    tagRECT rcHitTest;
-    int32_t nTitleColor;
-    int nXCenter;
-    uint32_t dwPlayerInfo;
-    int* pnLineCountArg;
-    int* pnMaxWidthArg;
-    int* pnTotalWidthArg;
-    __frame0.nMaxLineWidth = 0x505a8d;
     if (!pA3Q6Data) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x748);
       exit(-1);
     }
 
-    {
-      BOOL bMouseInRect;
-      for (nIconAnchorY = 0; nIconAnchorY < (int)_countof(wszLineText); nIconAnchorY++) {
-        wszLineText[nIconAnchorY] = L'\0';
-      }
+    uint16_t wszLineText[256];
+    for (int i = 0; i < (int)_countof(wszLineText); i++) {
+      wszLineText[i] = L'\0';
+    }
 
-      if (!(pA3Q6Data->nFlags & Fog::BitBuffer::gadwBitMasks[3])) {
-        return;
-      }
+    if (!(pA3Q6Data->nFlags & Fog::BitBuffer::gadwBitMasks[3])) {
+      return;
+    }
 
-      /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&rcHitTest, pA3Q6Data->nScreenX - 0x1e, pA3Q6Data->nScreenY - 0x50, pA3Q6Data->nScreenX + 0x1e, pA3Q6Data->nScreenY + 0x14);
-      bMouseInRect = D2WinMain::D2WINMAIN_TestMouseInRect(&rcHitTest);
-      if (!bMouseInRect) {
-        return;
-      }
+    tagRECT rcHitTest;
+    SetRect(&rcHitTest, pA3Q6Data->nScreenX - 0x1e, pA3Q6Data->nScreenY - 0x50, pA3Q6Data->nScreenX + 0x1e, pA3Q6Data->nScreenY + 0x14);
+    if (!D2WinMain::D2WINMAIN_TestMouseInRect(&rcHitTest)) {
+      return;
+    }
 
-      nXCenter = pA3Q6Data->nScreenX;
-      nIconAnchorY = pA3Q6Data->nScreenY - 0x50;
-      __frame0.nMaxLineWidth = 0;
-      __frame0.nTotalWidth = 0;
-      Fog::File::CONTAINER_InitializeBuffer(aLineLayouts, 0x208, 7, (CONTAINER_TypeInitialValue)D2COMP_ZeroBuffer512);
-      __frame0.nLineCount = 0;
-      nTitleColor = 0;
-      D2WinFont::SetAndReturnLastFont(1);
-      if (pA3Q6Data->dwProductCode == 0x44325850) {
-        D2Lang::UTF8_ConvertToWideChar(wszLineText, "Expansion", 0x100);
-        D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &__frame0.nLineCount, &__frame0.nMaxLineWidth, &__frame0.nTotalWidth);
-      }
+    int nXCenter = pA3Q6Data->nScreenX;
+    int nYBottom = pA3Q6Data->nScreenY - 0x50;
+    int nMaxLineWidth = 0;
+    int nTotalHeight = 0;
+    uint8_t aLineLayouts[7][520];
+    Fog::File::CONTAINER_InitializeBuffer(aLineLayouts, 0x208, 7, (CONTAINER_TypeInitialValue)D2COMP_ZeroBuffer512);
+    int nLineCount = 0;
+    int32_t nTitleColor = 0;
+    D2WinFont::SetAndReturnLastFont(1);
 
-      dwPlayerInfo = pA3Q6Data->nPlayerClassId;
-      if (dwPlayerInfo == 0x13) {
-        D2Lang::UTF8_ConvertToWideChar(wszLineText, "Moderator", 0x100);
-        D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &__frame0.nLineCount, &__frame0.nMaxLineWidth, &__frame0.nTotalWidth);
-        add_d2_character_lines:
-        dwPlayerInfo = pA3Q6Data->nD2CharLevel;
-        if ((int)dwPlayerInfo > 0) {
+    if (pA3Q6Data->dwProductCode == 0x44325850) {
+      D2Lang::UTF8_ConvertToWideChar(wszLineText, "Expansion", 0x100);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+    }
+
+    const uint32_t nPlayerClassId = pA3Q6Data->nPlayerClassId;
+    if (nPlayerClassId == 0x13) {
+      D2Lang::UTF8_ConvertToWideChar(wszLineText, "Moderator", 0x100);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+    add_d2_character_lines:
+      {
+        const int nCharLevel = pA3Q6Data->nD2CharLevel;
+        if (nCharLevel > 0) {
           memset(wszLineText, 0, sizeof(wszLineText));
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLineText, D2Lang::StrTable::strtable::GetLocaleString(0x1399), dwPlayerInfo);
-          D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &__frame0.nLineCount, &__frame0.nMaxLineWidth, &__frame0.nTotalWidth);
+          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLineText, D2Lang::StrTable::strtable::GetLocaleString(0x1399), nCharLevel);
+          D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
           if (pA3Q6Data->nFlags & Fog::BitBuffer::gadwBitMasks[5]) {
-            pnTotalWidthArg = &__frame0.nTotalWidth;
-            pnMaxWidthArg = &__frame0.nMaxLineWidth;
-            pnLineCountArg = &__frame0.nLineCount;
-            D2COMP_AddTextLineToLayout(D2Lang::StrTable::strtable::GetLocaleString(0x1398), *aLineLayouts, pnLineCountArg, pnMaxWidthArg, pnTotalWidthArg);
+            D2COMP_AddTextLineToLayout(D2Lang::StrTable::strtable::GetLocaleString(0x1398), aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
           }
 
           D2Lang::UTF8_ConvertToWideChar(wszLineText, "Realm: ", 0x100);
           D2Lang::Unicode::UNISYS::AppendToBuffer(wszLineText, pA3Q6Data->wszDisplayString4);
-          D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &__frame0.nLineCount, &__frame0.nMaxLineWidth, &__frame0.nTotalWidth);
-        }
-      } else {
-        switch (dwPlayerInfo) {
-          case 0x14:
-            {
-              D2Lang::UTF8_ConvertToWideChar(wszLineText, "Sysop", 0x100);
-              D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &__frame0.nLineCount, &__frame0.nMaxLineWidth, &__frame0.nTotalWidth);
-              nTitleColor = 3;
-              break;
-            }
-          case 0x12:
-            {
-              D2Lang::UTF8_ConvertToWideChar(wszLineText, "Blizzard Rep", 0x100);
-              D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &__frame0.nLineCount, &__frame0.nMaxLineWidth, &__frame0.nTotalWidth);
-              nTitleColor = 3;
-              break;
-            }
-          case 0x17:
-            {
-              D2Lang::UTF8_ConvertToWideChar(wszLineText, "Speaker", 0x100);
-              D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &__frame0.nLineCount, &__frame0.nMaxLineWidth, &__frame0.nTotalWidth);
-              break;
-            }
-          default:
-            switch (dwPlayerInfo) {
-              case 0x15:
-                {
-                  D2Lang::UTF8_ConvertToWideChar(wszLineText, "Referee", 0x100);
-                  D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &__frame0.nLineCount, &__frame0.nMaxLineWidth, &__frame0.nTotalWidth);
-                  break;
-                }
-              case 0x16:
-                {
-                  D2Lang::UTF8_ConvertToWideChar(wszLineText, "Chat", 0x100);
-                  D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &__frame0.nLineCount, &__frame0.nMaxLineWidth, &__frame0.nTotalWidth);
-                  break;
-                }
-              case 0x18:
-                {
-                  D2Lang::UTF8_ConvertToWideChar(wszLineText, "Open Character", 0x100);
-                  D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &__frame0.nLineCount, &__frame0.nMaxLineWidth, &__frame0.nTotalWidth);
-                  break;
-                }
-              default:
-                {
-                  dwPlayerInfo = pA3Q6Data->dwProductCode;
-                  if (dwPlayerInfo == 0x44324456 || dwPlayerInfo == 0x44325850 || dwPlayerInfo == 0x44325354) {
-                    goto add_d2_character_lines;
-                  }
-                  if (dwPlayerInfo <= 0x53534852) {
-                    if (dwPlayerInfo != 0x53534852) {
-                      if (dwPlayerInfo <= 0x44545354) {
-                        if (dwPlayerInfo == 0x44545354 || dwPlayerInfo == 0x4452544c) {
-                          szGameTypeName = "Diablo";
-                        } else if (dwPlayerInfo == 0x44534852) {
-                          szGameTypeName = "Diablo Shareware";
-                        } else {
-                          unknown_product:
-                          szGameTypeName = "Unknown";
-                        }
-                      } else if (dwPlayerInfo == 0x4a535452) {
-                        szGameTypeName = "Starcraft";
-                      } else {
-                        if (dwPlayerInfo != 0x53455850) {
-                          goto unknown_product;
-                        }
-
-                        szGameTypeName = "Brood War";
-                      }
-                    } else {
-                      szGameTypeName = "Starcraft Shareware";
-                    }
-                  } else if (dwPlayerInfo <= 0x57335850) {
-                    if (dwPlayerInfo != 0x57335850) {
-                      if (dwPlayerInfo == 0x53544152) {
-                        szGameTypeName = "Starcraft";
-                      } else {
-                        if (dwPlayerInfo != 0x5732424e) {
-                          goto unknown_product;
-                        }
-
-                        szGameTypeName = "Warcraft II";
-                      }
-                    } else {
-                      szGameTypeName = "Frozen Throne";
-                    }
-                  } else {
-                    if (dwPlayerInfo != 0x57415233) {
-                      goto unknown_product;
-                    }
-
-                    szGameTypeName = "Warcraft III";
-                  }
-
-                  D2Lang::UTF8_ConvertToWideChar(wszLineText, szGameTypeName, 0x100);
-                  D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &__frame0.nLineCount, &__frame0.nMaxLineWidth, &__frame0.nTotalWidth);
-                }
-            }
+          D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
         }
       }
-
-      nLineIndex = 0;
-      D2Lang::UTF8_ConvertToWideChar(wszLineText, "Account Name: ", 0x100);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLineText, pA3Q6Data->wszDisplayString1);
-      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &__frame0.nLineCount, &__frame0.nMaxLineWidth, &__frame0.nTotalWidth);
-      iVar1 = nXCenter - (__frame0.nMaxLineWidth >> 1);
-      if (iVar1 < 0) {
-        nLineIndex = -iVar1;
-        iVar1 = 0;
-      } else if (iVar1 + __frame0.nMaxLineWidth > 800) {
-        nLineIndex = 800 - iVar1 - __frame0.nMaxLineWidth;
-        iVar1 = 800 - __frame0.nMaxLineWidth;
+    } else if (nPlayerClassId == 0x14) {
+      D2Lang::UTF8_ConvertToWideChar(wszLineText, "Sysop", 0x100);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      nTitleColor = 3;
+    } else if (nPlayerClassId == 0x12) {
+      D2Lang::UTF8_ConvertToWideChar(wszLineText, "Blizzard Rep", 0x100);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      nTitleColor = 3;
+    } else if (nPlayerClassId == 0x17) {
+      D2Lang::UTF8_ConvertToWideChar(wszLineText, "Speaker", 0x100);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+    } else if (nPlayerClassId == 0x15) {
+      D2Lang::UTF8_ConvertToWideChar(wszLineText, "Referee", 0x100);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+    } else if (nPlayerClassId == 0x16) {
+      D2Lang::UTF8_ConvertToWideChar(wszLineText, "Chat", 0x100);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+    } else if (nPlayerClassId == 0x18) {
+      D2Lang::UTF8_ConvertToWideChar(wszLineText, "Open Character", 0x100);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+    } else {
+      const uint32_t dwProductCode = pA3Q6Data->dwProductCode;
+      if (dwProductCode == 0x44324456 || dwProductCode == 0x44325850 || dwProductCode == 0x44325354) {
+        goto add_d2_character_lines;
       }
 
-      nYPos = nIconAnchorY - (__frame0.nTotalWidth + 6);
-      D2gfx::D2GFX::D2GFX_DrawSolidRectEx(iVar1, nYPos, iVar1 + __frame0.nMaxLineWidth, nIconAnchorY, 0, DRAW_LESSTRANSPARENT);
-      nIconAnchorY = __frame0.nLineCount;
-      nXCenter += nLineIndex;
-      nYPos += 3;
-      if (!(__frame0.nLineCount <= 7)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x804);
-        exit(-1);
+      const char* szGameTypeName;
+      switch (dwProductCode) {
+        case 0x4452544c:
+        case 0x44545354:
+          szGameTypeName = "Diablo";
+          break;
+        case 0x44534852:
+          szGameTypeName = "Diablo Shareware";
+          break;
+        case 0x53534852:
+          szGameTypeName = "Starcraft Shareware";
+          break;
+        case 0x53544152:
+        case 0x4a535452:
+          szGameTypeName = "Starcraft";
+          break;
+        case 0x53455850:
+          szGameTypeName = "Brood War";
+          break;
+        case 0x5732424e:
+          szGameTypeName = "Warcraft II";
+          break;
+        case 0x57415233:
+          szGameTypeName = "Warcraft III";
+          break;
+        case 0x57335850:
+          szGameTypeName = "Frozen Throne";
+          break;
+        default:
+          szGameTypeName = "Unknown";
+          break;
       }
 
-      iVar1 = 0;
-      if (__frame0.nLineCount <= 0) {
-        return;
-      }
-
-      do {
-        nYPos += *(int*)(aLineLayouts[iVar1] + 0x204);
-        nLineColor = 0;
-        if (!iVar1) {
-          nLineColor = nTitleColor;
-        }
-
-        D2WinFont::DRAW_text((uint16_t*)(aLineLayouts + iVar1), nXCenter - (*(int*)(aLineLayouts[iVar1] + 0x200) >> 1), nYPos, nLineColor, 0);
-        iVar1++;
-      } while (iVar1 < nIconAnchorY);
-
-      return;
+      D2Lang::UTF8_ConvertToWideChar(wszLineText, (char*)szGameTypeName, 0x100);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
     }
+
+    D2Lang::UTF8_ConvertToWideChar(wszLineText, "Account Name: ", 0x100);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszLineText, pA3Q6Data->wszDisplayString1);
+    D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+
+    const int nBoxHeight = nTotalHeight + 6;
+    int nLeft = nXCenter - (nMaxLineWidth >> 1);
+    int nShift = 0;
+    if (nLeft < 0) {
+      nShift = -nLeft;
+      nLeft = 0;
+    } else if (nLeft + nMaxLineWidth > 800) {
+      nShift = 800 - nLeft - nMaxLineWidth;
+      nLeft = 800 - nMaxLineWidth;
+    }
+
+    const int nTop = nYBottom - nBoxHeight;
+    D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nLeft, nTop, nLeft + nMaxLineWidth, nYBottom, 0, DRAW_LESSTRANSPARENT);
+    nXCenter += nShift;
+
+    int nYPos = nTop + 3;
+    if (!(nLineCount <= 7)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x804);
+      exit(-1);
+    }
+
+    const int nLines = nLineCount;
+    for (int nLineIndex = 0; nLineIndex < nLines; nLineIndex++) {
+      nYPos += *(int*)(aLineLayouts[nLineIndex] + 0x204);
+      uint8_t* pLine = aLineLayouts[nLineIndex];
+      int32_t nLineColor = 0;
+      if (!nLineIndex) {
+        nLineColor = nTitleColor;
+      }
+
+      D2WinFont::DRAW_text((uint16_t*)pLine, nXCenter - (*(int*)(pLine + 0x200) >> 1), nYPos, nLineColor, 0);
+    }
+}
+
+// The weapon-class code scan of D2COMP_GetWeaponClassCodeIndex, inlined at its call sites.
+static inline int D2COMP_LookupWeaponClassCodeIndex(int32_t nWeaponClassCode) {
+    for (uint32_t nIndex = 0; nIndex < gnCompWeaponClassCodeMapCount; nIndex++) {
+      if (nWeaponClassCode == gaCompWeaponClassCodeMap[nIndex * 2]) {
+        return gaCompWeaponClassCodeMap[nIndex * 2 + 1];
+      }
+    }
+
+    return 0;
 }
 
 void __stdcall D2COMP_AllocTxt_EverythingItems() {
@@ -4180,14 +4124,6 @@ void __stdcall D2COMP_AllocTxt_EverythingItems() {
     static void * gpHitClassTxt; D2_STATIC_GUARD_BSS(gpHitClassTxt, "D2Win::Src::D2Comp::D2COMP_AllocTxt_EverythingItems::gpHitClassTxt");
     static uint32_t gbD2CompItemsAllocated; D2_STATIC_GUARD_BSS(gbD2CompItemsAllocated, "D2Win::Src::D2Comp::D2COMP_AllocTxt_EverythingItems::gbD2CompItemsAllocated");
 
-    uint32_t nTwoHandedMapIdx;
-    uint32_t nCodeMapIdx;
-    int nCodeIndex;
-    int nItemCode;
-    int nEquipTableOffset;
-    uint32_t nCodeMapCount;
-    bool bIsEquippable;
-    D2ItemsTxt* pItemsBase;
     if (gbD2CompItemsAllocated) {
       return;
     }
@@ -4221,30 +4157,17 @@ void __stdcall D2COMP_AllocTxt_EverythingItems() {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     gnItemTypesCacheHandle = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\Src\\D2Comp.cpp", 0xacb);
-    int32_t nLineCount;
-    nLineCount = 0xe4;
-    uint32_t* pSize;
-    pSize = &gnD2CompCompressionBufferSize;
-    D2BinFieldInputStrc* pBitFieldExcel;
-    pBitFieldExcel = aItemTypesFieldDefs;
-    char* szTxtName;
-    szTxtName = "itemtypes";
-    gpItemTypesTxt = (D2ItemTypesTxt*)LoadTxt(D2WinArchive::ReturnZero(), szTxtName, pBitFieldExcel, pSize, nLineCount);
+    gpItemTypesTxt = (D2ItemTypesTxt*)LoadTxt(D2WinArchive::ReturnZero(), "itemtypes", aItemTypesFieldDefs, &gnD2CompCompressionBufferSize, 0xe4);
+
     D2BinFieldInputStrc aHitClassFieldDefs[2] = {
       {"code", FIELDTYPE_CODE4, 0, 0, &gnHitClassTxtLinkHandle},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     gnHitClassTxtLinkHandle = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\Src\\D2Comp.cpp", 0xad7);
-    nLineCount = 4;
-    pSize = 0;
-    pBitFieldExcel = aHitClassFieldDefs;
-    szTxtName = "hitclass";
-    gpHitClassTxt = LoadTxt(D2WinArchive::ReturnZero(), szTxtName, pBitFieldExcel, pSize, nLineCount);
-    D2PoolManagerStrc* pArchive;
-    pArchive = D2WinArchive::ReturnZero();
-    D2COMP_AllocTxt_Items(pArchive);
-    int nSlotIdx;
-    nSlotIdx = 4;
+    gpHitClassTxt = LoadTxt(D2WinArchive::ReturnZero(), "hitclass", aHitClassFieldDefs, 0, 4);
+
+    D2COMP_AllocTxt_Items(D2WinArchive::ReturnZero());
+
     gaCompCharacterCompositeItems[1].nItemCode = 0x2074696c;
     gaCompCharacterCompositeItems[1].nItemTypeIndex = 3;
     gaCompCharacterCompositeItems[1].nWeaponClass = gaCompWeaponClassByCodeIndex[0];
@@ -4254,84 +4177,55 @@ void __stdcall D2COMP_AllocTxt_EverythingItems() {
     gaCompCharacterCompositeItems[3].nItemCode = 0x20797668;
     gaCompCharacterCompositeItems[3].nItemTypeIndex = 3;
     gaCompCharacterCompositeItems[3].nWeaponClass = gaCompWeaponClassByCodeIndex[0];
-    int nNextFreeSlot;
-    nNextFreeSlot = 4;
-    int nItemIndex;
-    nItemIndex = 0;
-    if (0 < nD2CompItemsSize) {
+
+    int nNextFreeSlot = 4;
+    for (int nItemIndex = 0; nItemIndex < nD2CompItemsSize; nItemIndex++) {
+      D2ItemsTxt* pItemTxt = &pD2CompItems[nItemIndex];
+      int nItemCode;
+      if (pItemTxt->dwAlternateGfx) {
+        nItemCode = pItemTxt->dwAlternateGfx;
+      } else {
+        nItemCode = pItemTxt->dwCode;
+      }
+
+      BOOL bIsEquippable = TRUE;
+      if (!(D2COMP_IsItemTypeDescendant(pItemTxt->wType, 0x2d) || D2COMP_IsItemTypeDescendant(pItemTxt->wType, 3)
+            || D2COMP_IsItemTypeDescendant(pItemTxt->wType, 0x33) || D2COMP_IsItemTypeDescendant(pItemTxt->wType, 0x25))
+          || D2COMP_IsItemTypeDescendant(pItemTxt->wType, 0x4b)) {
+        bIsEquippable = FALSE;
+      }
+
       int nDupCheckIdx;
-      nEquipTableOffset = 0x30;
-      do {
-        pItemsBase = pD2CompItems;
-        nItemCode = pD2CompItems[nItemIndex].dwAlternateGfx;
-        if (!nItemCode) {
-          nItemCode = pD2CompItems[nItemIndex].dwCode;
+      for (nDupCheckIdx = 0; nDupCheckIdx < nNextFreeSlot; nDupCheckIdx++) {
+        if (gaCompCharacterCompositeItems[nDupCheckIdx].nItemCode == nItemCode) {
+          goto next_item;
+        }
+      }
+
+      if (bIsEquippable == TRUE) {
+        int nSlot = nNextFreeSlot;
+        while ((D2COMP_IsItemTypeDescendant(gaCompDefaultCompositeItems[nSlot].nItemTypeIndex, 0x2d) && D2COMP_IsItemTypeDescendant(pItemTxt->wType, 0x2d))
+               || (D2COMP_IsItemTypeDescendant(gaCompDefaultCompositeItems[nSlot].nItemTypeIndex, 0x32) && D2COMP_IsItemTypeDescendant(pItemTxt->wType, 0x32))
+               || gaCompCharacterCompositeItems[nSlot].nItemCode) {
+          nSlot++;
         }
 
-        nLineCount = D2COMP_IsItemTypeDescendant((int)pD2CompItems[nItemIndex].wType, 0x2d);
-        if (!nLineCount && (nLineCount = D2COMP_IsItemTypeDescendant((int)pItemsBase[nItemIndex].wType, 3) , !nLineCount) && (nLineCount = D2COMP_IsItemTypeDescendant((int)pItemsBase[nItemIndex].wType, 0x33) , !nLineCount) && (nLineCount = D2COMP_IsItemTypeDescendant((int)pItemsBase[nItemIndex].wType, 0x25) , !nLineCount) || (nLineCount = D2COMP_IsItemTypeDescendant((int)pItemsBase[nItemIndex].wType, 0x4b) , nLineCount != 0)) {
-          bIsEquippable = false;
-        } else {
-          bIsEquippable = true;
+        if (nSlot >= 0xff) {
+          nSlot = nNextFreeSlot;
         }
 
-        nDupCheckIdx = 0;
-        if (nSlotIdx > 0) {
-          do {
-            if (gaCompCharacterCompositeItems[nDupCheckIdx].nItemCode == nItemCode) {
-              goto next_item;
-            }
+        gaCompCharacterCompositeItems[nSlot].nItemCode = nItemCode;
+        gaCompCharacterCompositeItems[nSlot].nItemTypeIndex = pItemTxt->wType;
+        gaCompCharacterCompositeItems[nSlot].nWeaponClass = gaCompWeaponClassByCodeIndex[D2COMP_LookupWeaponClassCodeIndex(pItemTxt->dwWClass)];
+        gaCompTwoHandedWeaponClass[nSlot] = gaCompWeaponClassByCodeIndex[D2COMP_LookupWeaponClassCodeIndex(pItemTxt->dw2HandedWClass)];
 
-            nDupCheckIdx++;
-          } while (nDupCheckIdx < nSlotIdx);
+        if (nNextFreeSlot == nSlot) {
+          nNextFreeSlot++;
         }
+      }
 
-        nDupCheckIdx = nEquipTableOffset;
-        if (bIsEquippable) {
-          for (; (nLineCount = D2COMP_IsItemTypeDescendant(*(int32_t*)((intptr_t)&gaCompDefaultCompositeItems[0].nItemTypeIndex + nDupCheckIdx), 0x2d) , nLineCount && (nLineCount = D2COMP_IsItemTypeDescendant((int)pItemsBase[nItemIndex].wType, 0x2d) , nLineCount != 0)) || (nLineCount = D2COMP_IsItemTypeDescendant(*(int32_t*)((intptr_t)&gaCompDefaultCompositeItems[0].nItemTypeIndex + nDupCheckIdx), 0x32) , nLineCount && (nLineCount = D2COMP_IsItemTypeDescendant((int)pItemsBase[nItemIndex].wType, 0x32) , nLineCount != 0)) || *(int*)((intptr_t)&gaCompCharacterCompositeItems[0].nItemCode + nDupCheckIdx); nDupCheckIdx += 0xc) {
-            nSlotIdx++;
-          }
-
-          nDupCheckIdx = nSlotIdx;
-          if (nSlotIdx >= 0xff) {
-            nDupCheckIdx = nNextFreeSlot;
-          }
-
-          gaCompCharacterCompositeItems[nDupCheckIdx].nItemCode = nItemCode;
-          gaCompCharacterCompositeItems[nDupCheckIdx].nItemTypeIndex = (int)pItemsBase[nItemIndex].wType;
-          nCodeMapCount = gnCompWeaponClassCodeMapCount;
-          for (nCodeMapIdx = 0; nCodeMapIdx < gnCompWeaponClassCodeMapCount; nCodeMapIdx++) {
-            if (pItemsBase[nItemIndex].dwWClass == gaCompWeaponClassCodeMap[nCodeMapIdx * 2]) {
-              nCodeIndex = gaCompWeaponClassCodeMap[nCodeMapIdx * 2 + 1];
-              goto store_weapon_class;
-            }
-          }
-
-          nCodeIndex = 0;
-          store_weapon_class:
-          gaCompCharacterCompositeItems[nDupCheckIdx].nWeaponClass = gaCompWeaponClassByCodeIndex[nCodeIndex];
-          for (nTwoHandedMapIdx = 0; nTwoHandedMapIdx < nCodeMapCount; nTwoHandedMapIdx++) {
-            if (pItemsBase[nItemIndex].dw2HandedWClass == gaCompWeaponClassCodeMap[nTwoHandedMapIdx * 2]) {
-              nCodeIndex = gaCompWeaponClassCodeMap[nTwoHandedMapIdx * 2 + 1];
-              goto store_two_handed_class;
-            }
-          }
-
-          nCodeIndex = 0;
-          store_two_handed_class:
-          gaCompTwoHandedWeaponClass[nDupCheckIdx] = gaCompWeaponClassByCodeIndex[nCodeIndex];
-          nSlotIdx = nNextFreeSlot;
-          if (nNextFreeSlot == nDupCheckIdx) {
-            nSlotIdx = nNextFreeSlot + 1;
-            nEquipTableOffset += 0xc;
-            nNextFreeSlot = nSlotIdx;
-          }
-        }
-
-        next_item:
-        ;
-        nItemIndex++;
-      } while (nItemIndex < nD2CompItemsSize);
+    next_item:
+      ;
     }
 
     gnMaxCharacters = 0xff;

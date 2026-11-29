@@ -917,216 +917,164 @@ static void __stdcall MISSILE_CalculatePierceCount(D2UnitStrc * pUnit, D2UnitStr
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_pierce_idx, nPierceCount, 0);
 }
 
+// Scales nValue by nMultiplier / nDivisor without overflowing 32 bits: large operands go through a
+// 64-bit product, or divide first when the divisor is small against them.
+static inline int32_t MISSILE_ApplyRatio(int32_t nValue, int32_t nMultiplier, int32_t nDivisor) {
+    if (!nDivisor) {
+      return 0;
+    }
+    if (nValue > 0x100000) {
+      if (nDivisor > (nValue >> 4)) {
+        return (int32_t)((int64_t)nValue * nMultiplier / nDivisor);
+      }
+      return nMultiplier * (nValue / nDivisor);
+    }
+    if (nMultiplier > 0x10000) {
+      if (nDivisor > (nMultiplier >> 4)) {
+        return (int32_t)((int64_t)nValue * nMultiplier / nDivisor);
+      }
+      return nValue * (nMultiplier / nDivisor);
+    }
+    return nMultiplier * nValue / nDivisor;
+}
+
 // Constructs and spawns a missile unit from a D2SkillArgStrc request. Resolves spawn position (explicit X/Y or owner/source unit position), finds the containing room, computes velocity from missiles.txt Vel/VelLev scaled by skill level (with slowmissiles state applied), determines the target (unit, fixed point, or direction next to caster), then creates a UNIT_MISSILE via CreateMissileOrMonster. Sets anim frames/speed, path velocities/acceleration/max-velocity, owner, skill, level, pierce count, lightmap, optional particle/projectile init, plays the travel sound, and dispatches unique-monster mod attacks. Returns the new missile unit, or NULL on any failure (bad txt index, no room, no path). Used by the skill/missile firing pipeline.
 // 1.14d mac: 00106914 D2Client::UNIT::Missile::MakeMissile
 D2UnitStrc * __fastcall MakeMissile(D2SkillArgStrc * pSkillArg) {
-    int nY;
-    D2RoomStrc* pRoom;
-    D2StatListExStrc* pStatList;
-    int32_t nTargetX;
-    D2UnitStrc* pDVar6;
-    int32_t nDistX;
-    uint32_t nVelFinal;
-    uint32_t nFramesByDist;
-    D2LightMapStrc* pLightMap;
-    int nMissileX;
-    D2MissilesTxt* pTxtFinal;
-    uint32_t nVelocityRaw;
-    int nPosY;
-    int64_t ullVelDiv;
-    uint32_t nVelocity;
-    int32_t nDestX;
-    int32_t nDestY;
-    int32_t nDestXLocal;
-    int32_t sTravelSoundId;
-    eMissilesId eMissileId;
-    eMissileId = pSkillArg->nMissileTxtNo;
-    D2MissilesTxt* pMissileTxt;
-    pMissileTxt = (int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + eMissileId : nullptr;
+    int32_t nMissileId = pSkillArg->nMissileTxtNo;
+    D2MissilesTxt* pMissileTxt = nMissileId >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles[nMissileId] : nullptr;
     if (!pMissileTxt) {
       return nullptr;
     }
+
+    int nX;
+    int nY;
     if (pSkillArg->nFlags & 1) {
-      nMissileX = pSkillArg->nX;
+      nX = pSkillArg->nX;
       nY = pSkillArg->nY;
     } else {
       if (!pSkillArg->pMissile) {
         return nullptr;
       }
-
-      nMissileX = D2Common::Units::GetXPosFromDynamicPathUnit(pSkillArg->pMissile);
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pSkillArg->pMissile);
       nY = D2Common::Units::GetYPosFromDynamicPathUnit(pSkillArg->pMissile);
     }
+
     if (pSkillArg->pOwner) {
-      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pSkillArg->pOwner), nMissileX, nY);
-      if (!pRoom) {
-        pRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nMissileX, nY);
-        if (!pRoom) {
-          return nullptr;
-        }
+      if (!D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pSkillArg->pOwner), nX, nY)
+          && !D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nX, nY)) {
+        return nullptr;
       }
     } else {
-      pDVar6 = Player::GetPlayerUnit_UI();
-      if (pDVar6) {
-        pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pDVar6), nMissileX, nY);
-        if (!pRoom) {
-          pRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nMissileX, nY);
-          if (!pRoom) {
-            return nullptr;
-          }
-        }
+      D2UnitStrc* pPlayer = Player::GetPlayerUnit_UI();
+      if (pPlayer && !D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pPlayer), nX, nY)
+          && !D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nX, nY)) {
+        return nullptr;
       }
     }
 
-    uint32_t nFlags;
-    nFlags = pSkillArg->nFlags;
-    if (nFlags & 2) {
-      nDestY = pSkillArg->nUnitY + nY;
-      nDestXLocal = pSkillArg->nUnitX + nMissileX;
+    int32_t nTargetX;
+    int32_t nTargetY;
+    if (pSkillArg->nFlags & 2) {
+      nTargetX = pSkillArg->nUnitX + nX;
+      nTargetY = pSkillArg->nUnitY + nY;
+    } else if (pSkillArg->nFlags & 0x20) {
+      nTargetX = pSkillArg->nUnitX;
+      nTargetY = pSkillArg->nUnitY;
     } else {
-      nDestY = nY;
-      nDestXLocal = nMissileX;
-      if (nFlags & 0x20) {
-        nDestY = pSkillArg->nUnitY;
-        nDestXLocal = pSkillArg->nUnitX;
-      }
+      nTargetX = nX;
+      nTargetY = nY;
     }
-    if (nFlags & 4) {
-      nVelocityRaw = pSkillArg->nVelocityOverride;
-      if (!(nFlags & 0x10)) {
-        nVelocityRaw <<= 8;
-      }
+
+    int32_t nVelocity;
+    if (pSkillArg->nFlags & 4) {
+      nVelocity = pSkillArg->nFlags & 0x10 ? pSkillArg->nVelocityOverride : pSkillArg->nVelocityOverride << 8;
     } else {
-      nPosY = (uint32_t)pMissileTxt->VelLev * pSkillArg->nSkillLevel;
-      nVelocityRaw = nPosY / 8 + (uint32_t)pMissileTxt->Vel;
-      nVelocityRaw <<= 8;
+      nVelocity = (pMissileTxt->Vel + pMissileTxt->VelLev * pSkillArg->nSkillLevel / 8) << 8;
     }
 
-    uint32_t nSlowPct;
-    nSlowPct = 100;
-    int nVelForPath;
-    nVelForPath = nVelocityRaw;
-    if (pSkillArg->pOwner && pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
-      BOOL eSlowState;
-      eSlowState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pSkillArg->pOwner, STATE_slowmissiles);
-      if (eSlowState) {
-        pStatList = D2Common::Stats::StatsEx::GetStatsByState(pSkillArg->pOwner, STATE_slowmissiles);
-        if (pStatList) {
-          nSlowPct = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_skill_handofathena, 0);
-          nVelocityRaw = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocityRaw, nSlowPct, 100);
-          nVelForPath = nVelocityRaw;
-        }
+    int32_t nSlowPct = 100;
+    if (pSkillArg->pOwner && pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]
+        && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pSkillArg->pOwner, STATE_slowmissiles)) {
+      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pSkillArg->pOwner, STATE_slowmissiles);
+      if (pStatList) {
+        nSlowPct = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_skill_handofathena, 0);
+        nVelocity = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, nSlowPct, 100);
       }
     }
 
-    nPosY = 0;
-    if (nVelocityRaw) {
-      if ((int)nVelocityRaw > 0x100000) {
-        if ((int)(nVelocityRaw & -16) < 0x640) {
-          ullVelDiv = (int64_t)(int)nVelocityRaw * 0x4b;
-          ullVelDiv = ullVelDiv / 100;
-          nPosY = (int)ullVelDiv;
-          nVelForPath = nPosY;
-        } else {
-          nPosY = (int)nVelocityRaw / 100 * 0x4b;
-          nVelForPath = nPosY;
-        }
-      } else {
-        nPosY = (int)(nVelocityRaw * 0x4b) / 100;
-        nVelForPath = nPosY;
-      }
+    if (nVelocity) {
+      nVelocity = MISSILE_ApplyRatio(nVelocity, 75, 100);
     }
 
-    D2UnitStrc* pTargetUnit;
-    pTargetUnit = pSkillArg->pTarget;
-    if (nPosY) {
-      pDVar6 = pSkillArg->pOwner;
-      if (!pDVar6) {
-        if (pTargetUnit) {
-          goto retarget_if_overlapping;
+    D2UnitStrc* pTargetUnit = pSkillArg->pTarget;
+    if (nVelocity) {
+      if (pSkillArg->pOwner && !pTargetUnit) {
+        if (nTargetX == nX && nTargetY == nY) {
+          SKILLS::Skills::GetPositionNextToPlayerDirection(pSkillArg->pOwner, &nTargetX, &nTargetY);
         }
-      } else if (!pTargetUnit) {
-        if (nDestXLocal == nMissileX && nDestY == nY) {
-          SKILLS::Skills::GetPositionNextToPlayerDirection(pDVar6, &nDestXLocal, &nDestY);
-        }
-      } else {
-        retarget_if_overlapping:
-        if (pDVar6 && pTargetUnit != pDVar6) {
-          nDistX = D2Common::Units::GetXPosFromDynamicPathUnit(pDVar6);
-          nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
-          if (nTargetX == nDistX) {
-            nDistX = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
-            nTargetX = D2Common::Units::GetYPosFromDynamicPathUnit(pSkillArg->pOwner);
-            if (nDistX == nTargetX) {
-              SKILLS::Skills::GetPositionNextToPlayerDirection(pSkillArg->pOwner, &nDestXLocal, &nDestY);
-              pTargetUnit = 0;
-            }
-          }
-        }
+      } else if (pTargetUnit && pSkillArg->pOwner && pTargetUnit != pSkillArg->pOwner
+          && D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit) == D2Common::Units::GetXPosFromDynamicPathUnit(pSkillArg->pOwner)
+          && D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit) == D2Common::Units::GetYPosFromDynamicPathUnit(pSkillArg->pOwner)) {
+        SKILLS::Skills::GetPositionNextToPlayerDirection(pSkillArg->pOwner, &nTargetX, &nTargetY);
+        pTargetUnit = nullptr;
       }
 
-      nDistX = nDestY;
-      nTargetX = nDestXLocal;
+      int32_t nDestX = nTargetX;
+      int32_t nDestY = nTargetY;
       if (pTargetUnit) {
-        nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
-        nDistX = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+        nDestX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
+        nDestY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
       }
-
-      nPosY = nTargetX - nMissileX;
-      if (nPosY < 0) {
-        nPosY = -nPosY;
-      }
-      if (nPosY >= 100) {
+      int32_t nDiffX = nDestX - nX;
+      if ((nDiffX < 0 ? -nDiffX : nDiffX) >= 100) {
         return nullptr;
       }
-
-      nPosY = nDistX - nY;
-      if (nPosY < 0) {
-        nPosY = -nPosY;
-      }
-      if (nPosY >= 100) {
+      int32_t nDiffY = nDestY - nY;
+      if ((nDiffY < 0 ? -nDiffY : nDiffY) >= 100) {
         return nullptr;
       }
     }
 
-    pDVar6 = CUnit::CreateMissileOrMonster(pSkillArg->nMissileTxtNo, nMissileX, nY, UNIT_MISSILE, 0);
-    if (!pDVar6) {
+    D2UnitStrc* pMissile = CUnit::CreateMissileOrMonster(pSkillArg->nMissileTxtNo, nX, nY, UNIT_MISSILE, 0);
+    if (!pMissile) {
       return nullptr;
     }
 
-    D2Common::Units::InitAnimMode(pDVar6);
-    D2Common::Stats::StatsEx::AllocStatListEx(pDVar6, 0, nullptr, nullptr);
-    pDVar6->nFrameCount = (uint32_t)pMissileTxt->AnimLen << 8;
-    D2Common::Units::Missile::SetAnimSpeed(pDVar6, (uint32_t)pMissileTxt->AnimSpeed << 4);
-    if (pSkillArg->nFlags & 0x8000U) {
-      nMissileX = pSkillArg->nTotalFrames;
+    D2Common::Units::InitAnimMode(pMissile);
+    D2Common::Stats::StatsEx::AllocStatListEx(pMissile, 0, nullptr, nullptr);
+    pMissile->nFrameCount = pMissileTxt->AnimLen << 8;
+    D2Common::Units::Missile::SetAnimSpeed(pMissile, pMissileTxt->AnimSpeed << 4);
+
+    int32_t nRange;
+    if (pSkillArg->nFlags & 0x8000) {
+      nRange = pSkillArg->nTotalFrames;
     } else {
-      nMissileX = (int)pMissileTxt->LevRange * pSkillArg->nSkillLevel + (int)pMissileTxt->Range;
-      if (pSkillArg->nFlags & 8U && pMissileTxt->SubLoop != '\0') {
-        nMissileX += ((uint32_t)pMissileTxt->SubStop - (uint32_t)pMissileTxt->SubStart) * pSkillArg->nSubLoopMult;
+      nRange = pMissileTxt->Range + pSkillArg->nSkillLevel * pMissileTxt->LevRange;
+      if (pSkillArg->nFlags & 8 && pMissileTxt->SubLoop) {
+        nRange += pSkillArg->nSubLoopMult * (pMissileTxt->SubStop - pMissileTxt->SubStart);
       }
       if (nSlowPct && nSlowPct != 100) {
-        nDistX = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMissileX, 100, nSlowPct);
-        nMissileX += nDistX;
+        nRange += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nRange, 100, nSlowPct);
       }
     }
-    if (pSkillArg->nFlags & 0x200U) {
-      nMissileX -= pSkillArg->nStartFrame;
-      pDVar6->nGfxCurrentFrame = pSkillArg->nStartFrame << 8;
+    if (pSkillArg->nFlags & 0x200) {
+      nRange -= pSkillArg->nStartFrame;
+      pMissile->nGfxCurrentFrame = pSkillArg->nStartFrame << 8;
     }
 
-    D2Common::Units::Missile::SetTotalFrames(pDVar6, nMissileX);
-    D2Common::Units::Missile::SetCurrentFrame(pDVar6, nMissileX);
-    if (pSkillArg->nFlags & 0x800U) {
-      nFlags = pSkillArg->nActivateFrame;
+    D2Common::Units::Missile::SetTotalFrames(pMissile, nRange);
+    D2Common::Units::Missile::SetCurrentFrame(pMissile, nRange);
+    if (pSkillArg->nFlags & 0x800) {
+      nRange -= pSkillArg->nActivateFrame;
     } else {
-      nFlags = (uint32_t)pMissileTxt->Activate;
+      nRange -= pMissileTxt->Activate;
     }
+    D2Common::Units::Missile::SetActivateFrame(pMissile, nRange);
 
-    D2Common::Units::Missile::SetActivateFrame(pDVar6, nMissileX - nFlags);
-    D2DynamicPathStrc* pDynamicPath = pDVar6->pPath.pDynamicPath;
+    D2DynamicPathStrc* pDynamicPath = pMissile->pPath.pDynamicPath;
     if (!pDynamicPath) {
-      CUnit::UNITS_RemoveFromClientHashTable(pDVar6->nUnitGUID, pDVar6->eUnitType);
+      CUnit::UNITS_RemoveFromClientHashTable(pMissile->nUnitGUID, pMissile->eUnitType);
       return nullptr;
     }
 
@@ -1134,81 +1082,82 @@ D2UnitStrc * __fastcall MakeMissile(D2SkillArgStrc * pSkillArg) {
     if (pTargetUnit) {
       D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pTargetUnit);
     } else {
-      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nDestXLocal, (int16_t)nDestY);
+      D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, (int16_t)nTargetX, (int16_t)nTargetY);
     }
-    if (nVelForPath) {
-      D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, nVelForPath, ".\\UNIT\\Missile.cpp", 0x1eff);
-      D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pDVar6, 0);
+    if (nVelocity) {
+      D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, nVelocity, ".\\UNIT\\Missile.cpp", 0x1eff);
+      D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pMissile, 0);
     }
-    if (pMissileTxt->InitSteps != '\0') {
-      pDVar6->eUnitFlagsEx |= UNITFLAGEX_NODRAW;
-    }
-
-    D2Common::Units::Missile::SetOwner(pDVar6, pSkillArg->pOwner);
-    D2Common::PATH::DynamicPath::SetAcceleration(pDynamicPath, (int)pMissileTxt->Accel);
-    D2Common::PATH::DynamicPath::SetMaxVelocity(pDynamicPath, (uint32_t)(uint8_t)pMissileTxt->MaxVel << 8);
-    if (pSkillArg->nFlags & 0x2000U) {
-      nVelFinal = D2Common::Seed::UNIT_GetModuloFromSeed(&pDVar6->sSeed, 0x40);
-      D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pDVar6->pPath.pDynamicPath, (uint8_t)nVelFinal);
+    if (pMissileTxt->InitSteps) {
+      pMissile->eUnitFlagsEx |= UNITFLAGEX_NODRAW;
     }
 
-    Engine::Particle::AllocParticle(pDVar6);
-    Engine::Particle::PARTICLE_SetStoppedWithFade(pDVar6);
-    if (pSkillArg->nFlags & 0x400U) {
-      nMissileX = D2Common::Collision::GetDistanceToXY(pDVar6, nDestXLocal, nDestY);
-      if (!nMissileX) {
-        nMissileX = 1;
+    D2Common::Units::Missile::SetOwner(pMissile, pSkillArg->pOwner);
+    D2Common::PATH::DynamicPath::SetAcceleration(pDynamicPath, pMissileTxt->Accel);
+    D2Common::PATH::DynamicPath::SetMaxVelocity(pDynamicPath, (uint8_t)pMissileTxt->MaxVel << 8);
+    if (pSkillArg->nFlags & 0x2000) {
+      D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pMissile->pPath.pDynamicPath, (uint8_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pMissile->sSeed, 0x40));
+    }
+
+    Engine::Particle::AllocParticle(pMissile);
+    Engine::Particle::PARTICLE_SetStoppedWithFade(pMissile);
+    if (pSkillArg->nFlags & 0x400) {
+      uint32_t nDistance = D2Common::Collision::GetDistanceToXY(pMissile, nTargetX, nTargetY);
+      if (!nDistance) {
+        nDistance = 1;
       }
-      if (nVelForPath << 4) {
-        nFramesByDist = (uint32_t)(nMissileX << 0x10) / (uint32_t)(nVelForPath << 4);
-        D2Common::Units::Missile::SetCurrentFrame(pDVar6, nFramesByDist);
-        D2Common::Units::Missile::SetTotalFrames(pDVar6, nFramesByDist);
+      uint32_t nStep = nVelocity << 4;
+      if (nStep) {
+        int32_t nFrames = (nDistance << 16) / nStep;
+        D2Common::Units::Missile::SetCurrentFrame(pMissile, nFrames);
+        D2Common::Units::Missile::SetTotalFrames(pMissile, nFrames);
       }
     }
-    if (pSkillArg->nFlags & 0x100U) {
-      nDistX = D2Common::Units::Missile::GetTotalFrames(pDVar6);
-      Engine::Particle::PARTICLE_InitProjectile(pDVar6, pSkillArg->nParticleParam, nDistX);
-      Engine::Particle::PARTICLE_UpdatePosition(pDVar6);
-      D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pDynamicPath, (char)nDestXLocal + (char)nDestY & 0x3f);
+    if (pSkillArg->nFlags & 0x100) {
+      Engine::Particle::PARTICLE_InitProjectile(pMissile, pSkillArg->nParticleParam, D2Common::Units::Missile::GetTotalFrames(pMissile));
+      Engine::Particle::PARTICLE_UpdatePosition(pMissile);
+      D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pDynamicPath, (uint8_t)(nTargetX + nTargetY) & 0x3f);
       D2Common::PATH::DynamicPath::SetUnsetFlags0x40(pDynamicPath, 0);
     }
 
-    D2Common::Units::Missile::SetSkill(pDVar6, pSkillArg->eSkillNo);
-    D2Common::Units::Missile::SetLevel(pDVar6, pSkillArg->nSkillLevel);
+    D2Common::Units::Missile::SetSkill(pMissile, pSkillArg->eSkillNo);
+    D2Common::Units::Missile::SetLevel(pMissile, pSkillArg->nSkillLevel);
     if (pSkillArg->pOwner) {
-      D2Common::Units::StoreOwner(pDVar6, pSkillArg->pOwner);
-      MISSILE_CalculatePierceCount(pDVar6, pSkillArg->pOwner);
+      D2Common::Units::StoreOwner(pMissile, pSkillArg->pOwner);
+      MISSILE_CalculatePierceCount(pMissile, pSkillArg->pOwner);
     }
 
-    pTxtFinal = pMissileTxt;
-    pDVar6->eUnitFlags &= ~UNITFLAG_ISVALIDTARGET;
-    if (!gnLightmapQualityLastCheck || pSkillArg->nFlags & 0x4000U) {
-      CUnit::FreeLightMap(pDVar6);
-      pTxtFinal = pMissileTxt;
-    } else if (pMissileTxt->Light != '\0' || *(char*)&pSkillArg->nLightRadius != '\0') {
-      CUnit::FreeLightMap(pDVar6);
-      pLightMap = Draw::LightMap::AllocLightMap(pDVar6, 1, (uint32_t)pTxtFinal->Light, 0xff, pTxtFinal->Red, pTxtFinal->Green, pTxtFinal->Blue);
-      pDVar6->uSideData.pClientSide.pLight = pLightMap;
+    pMissile->eUnitFlags &= ~UNITFLAG_ISVALIDTARGET;
+    if (gnLightmapQualityLastCheck && !(pSkillArg->nFlags & 0x4000)) {
+      if (pMissileTxt->Light || (uint8_t)pSkillArg->nLightRadius) {
+        CUnit::FreeLightMap(pMissile);
+        pMissile->uSideData.pClientSide.pLight = Draw::LightMap::AllocLightMap(pMissile, 1, pMissileTxt->Light, 0xff, pMissileTxt->Red, pMissileTxt->Green, pMissileTxt->Blue);
+      }
+    } else {
+      CUnit::FreeLightMap(pMissile);
     }
+
     if (pSkillArg->fpFunction) {
-      pSkillArg->fpFunction(pDVar6, pSkillArg->nFunctionParam);
+      pSkillArg->fpFunction(pMissile, pSkillArg->nFunctionParam);
     }
 
-    sTravelSoundId = pTxtFinal->TravelSound;
-    if (sTravelSoundId && (int)sTravelSoundId != SOUND_NONE) {
-      Sound::SOUND_PlaySound((int)sTravelSoundId, pDVar6, 0, 0, 0);
-      if (pSkillArg->pOwner) {
-        nDistX = UnitSnd::UNITSND_GetMissileSound(pSkillArg->pOwner, 0x13a);
-        if (nDistX) {
-          Sound::SOUND_StopById(nDistX);
+    if (pMissileTxt->TravelSound) {
+      eD2Sounds nTravelSound = pMissileTxt->TravelSound;
+      if (nTravelSound != SOUND_NONE) {
+        Sound::SOUND_PlaySound(nTravelSound, pMissile, 0, 0, 0);
+        if (pSkillArg->pOwner) {
+          int32_t nOwnerSound = UnitSnd::UNITSND_GetMissileSound(pSkillArg->pOwner, 0x13a);
+          if (nOwnerSound) {
+            Sound::SOUND_StopById(nOwnerSound);
+          }
         }
       }
     }
     if (pSkillArg->pOwner) {
-      Monster::MONUNIQUE_DispatchModAttack(pSkillArg->pOwner, pDVar6);
+      Monster::MONUNIQUE_DispatchModAttack(pSkillArg->pOwner, pMissile);
     }
 
-    return pDVar6;
+    return pMissile;
 }
 
 // 1.14d mac: 0010966e
