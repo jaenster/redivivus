@@ -2245,7 +2245,7 @@ int __fastcall DRLGPLACE_ACT1_ValidatePlacementList2WithGap(D2DrlgLevelPlacement
     return nPrevId;
 }
 
-// 1.14d mac: 0015aff1
+// 1.14d mac: 0015b3c0
 int32_t __fastcall DRLGPLACE_ACT2_ValidatePlacementList1(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
     int _bNoOverlap;
     bool bNoOverlap;
@@ -2269,7 +2269,7 @@ int32_t __fastcall DRLGPLACE_ACT2_ValidatePlacementList1(D2DrlgLevelPlacementStr
     return 1;
 }
 
-// 1.14d mac: 0015b05f
+// 1.14d mac: 0015b42e
 int __fastcall DRLGPLACE_ACT2_ValidatePlacementList2(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
     int _bNoOverlap;
     bool bNoOverlap;
@@ -2317,7 +2317,7 @@ int32_t __fastcall DRLGPLACE_ACT5_ValidatePlacementList3(D2DrlgLevelPlacementStr
     return 1;
 }
 
-// 1.14d mac: 0015b3c0
+// 1.14d mac: 0015aff1
 int32_t __fastcall DRLGPLACE_ACT4_ValidatePlacementList1(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
     int _bNoOverlap;
     bool bNoOverlap;
@@ -2341,7 +2341,7 @@ int32_t __fastcall DRLGPLACE_ACT4_ValidatePlacementList1(D2DrlgLevelPlacementStr
     return 1;
 }
 
-// 1.14d mac: 0015b42e
+// 1.14d mac: 0015b05f
 int __fastcall DRLGPLACE_ACT4_ValidatePlacementList2(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
     int _bNoOverlap;
     bool bNoOverlap;
