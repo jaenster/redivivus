@@ -443,7 +443,8 @@ int32_t __fastcall SKILLNEC_ApplyCurseToUnit(D2UnitStrc * pUnit, D2NecroSkillArg
       return 0;
     }
 
-    D2StateExArgStrc sStateExArg = {};
+    D2StateExArgStrc sStateExArg;
+    memset(&sStateExArg, 0, sizeof(sStateExArg));
     sStateExArg.pUnit = pNecroSkillArg->pUnit;
     sStateExArg.pTarget = pUnit;
     sStateExArg.eSkill = pNecroSkillArg->eSkill;
