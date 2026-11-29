@@ -1811,7 +1811,7 @@ void __fastcall MONSTERAI_ExecuteAiFunction(::SGAMEDATA * pGame, D2UnitStrc * pU
     if (!pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster) {
       pMonsterAiGeneralValue = 0;
     } else {
-      pMonsterAiGeneralValue = pUnit->pUnitData.pUnitDataMonster->pAiGeneral;
+      pMonsterAiGeneralValue = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
     pAiParam.pMonsterAiGeneral = pMonsterAiGeneralValue;
@@ -2858,7 +2858,7 @@ void __fastcall SetUnsetAiFlags0x20(D2UnitStrc * pUnit, BOOL bSet) {
       pAiGeneral = nullptr;
     } else {
       D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
-      pAiGeneral = pMonsterData ? pMonsterData->pAiGeneral : nullptr;
+      pAiGeneral = pMonsterData ? pMonsterData->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
     }
     if (bSet) {
       *(uint16_t*)&pAiGeneral->nAiFlags |= 0x20;
@@ -2933,7 +2933,7 @@ void __fastcall MONSTERAI_SetOwnerGUIDAndType(D2UnitStrc * pUnit, D2UnitStrc * p
       return;
     }
     if (pUnit->pUnitData.pUnitDataMonster) {
-      pAiData = pUnit->pUnitData.pUnitDataMonster->pAiGeneral;
+      pAiData = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     } else {
       pAiData = 0;
     }
@@ -3524,7 +3524,7 @@ void __fastcall MONSTERAI_ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc *
     SKILLS::SkillsServer::SetStateWithExpiryTime(&sStateArg);
     D2Common::Units::SetTargetUnitForDynamicUnit(pTargetMonster, pUnit);
     if (pTargetMonster->eUnitType == UNIT_MONSTER && pTargetMonster->pUnitData.pUnitDataMonster) {
-      pMonsterAiGeneral = pTargetMonster->pUnitData.pUnitDataMonster->pAiGeneral;
+      pMonsterAiGeneral = pTargetMonster->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     } else {
       pMonsterAiGeneral = 0;
     }
@@ -4169,7 +4169,7 @@ int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
       GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     }
     if (nFlags & 1 && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneral;
+      pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
       if (pAiGeneral) {
         SetUnsetAiFlag(pAiGeneral, 0x40, 1);
       }
@@ -5870,7 +5870,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindUnassignedImpInRange(::SGAMEDATA * pGame, 
 
 // 1.14d mac: 0029de61
 void __fastcall MONSTERAI_UpdateClosestTarget(D2UnitStrc * pUnit, D2UnitStrc * pCandidate) {
-    D2AiGeneralStrc* pAiGeneral = !pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster ? 0 : pUnit->pUnitData.pUnitDataMonster->pAiGeneral;
+    D2AiGeneralStrc* pAiGeneral = !pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster ? 0 : pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     if (pCandidate) {
       D2UnitStrc* pCurrentTarget = UNIT::SUnit::FindUnitFromTable(UNIT::SUnit::GetGamePointer(pUnit), UNIT_MONSTER, pAiGeneral->dwArg0);
       if (pCurrentTarget) {
@@ -6524,7 +6524,7 @@ void __fastcall AITHINK_Fn1_SpecialMounting(::SGAMEDATA * pGame, D2UnitStrc * pU
       if (!pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster) {
         pAiGeneral = 0;
       } else {
-        pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneral;
+        pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
       }
 
       AttachCorrectAiFunctionToMonster(pGame, pUnit, pAiGeneral, 0);
@@ -6545,7 +6545,7 @@ void __fastcall AITHINK_Fn1_SpecialMounting(::SGAMEDATA * pGame, D2UnitStrc * pU
       fallback_random_cast:
       MONSTERAI_CastSkillAtRandomOffset(pUnit, (int)pAttacherMonStats->aip[1][pGame->nDifficulty], (int)pAttacherMonStats->aSkill[0], pAttacherMonStats->aSkMode[0]);
       if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-        pUnit->pUnitData.pUnitDataMonster->pAiGeneral->dwArg0 = -1;
+        pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral->dwArg0 = -1;
         return;
       }
 
@@ -6649,7 +6649,7 @@ void __fastcall AITHINK_Fn1_Imp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
           if (!pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster) {
             pAiGeneral = 0;
           } else {
-            pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneral;
+            pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
           }
 
           pAiGeneral->dwArg0 = -1;
@@ -10076,7 +10076,7 @@ void __fastcall AITHINK_Fn1_SpecialTaunt(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     if (!pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster) {
       pMonsterAiGeneral = 0;
     } else {
-      pMonsterAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneral;
+      pMonsterAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
     AttachCorrectAiFunctionToMonster(pGame, pUnit, pMonsterAiGeneral, 0);

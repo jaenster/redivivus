@@ -5484,9 +5484,7 @@ void __fastcall NPCMENU_CloseNpcInteraction(int32_t nNpcGUID) {
       return;
     }
     if (pPlayer->eUnitType == UNIT_MONSTER && pPlayer->pUnitData.pUnitDataMonster) {
-      D2AiGeneralStrc** pMonsterAnimFlags;
-      pMonsterAnimFlags = &pPlayer->pUnitData.pUnitDataMonster->pAiGeneral;
-      *(uint16_t*)pMonsterAnimFlags &= 0xfffe;
+      pPlayer->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags &= 0xfffe;
     }
 
     UNIT::UnitMode::UNITMODE_SetAnimMode(pPlayer, eD2PlayerAnimMode_ns::Neutral);
