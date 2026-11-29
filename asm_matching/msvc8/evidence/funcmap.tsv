@@ -6571,9 +6571,9 @@ start	end	name	tu	symbol	method	detail
 00518c30	00518c67	Bnclient::BNCLIENT_GetBnetLogFilestream	Source/Bnclient/BNetGW	?BNCLIENT_GetBnetLogFilestream@Bnclient@@YGPAXXZ	sourcemap	sourcemap BNetGW.cpp.map
 00518c70	00518d3f	Bnclient::Bnet::BNET_LogIndent	Source/Bnclient/Bnet	?BNET_LogIndent@Bnet@Bnclient@@YAHHH@Z	sourcemap	sourcemap Bnet.cpp.map
 00518d40	00518dde	Bnclient::Bnet::BnetLog_WriteLine	Source/Bnclient/Bnet	?BnetLog_WriteLine@Bnet@Bnclient@@YAXPADZZ	sourcemap	sourcemap Bnet.cpp.map
-00518de0	00518e53	Bnclient::Cache::CACHE_ComputeCRC32	Source/Bnclient/Cache	?CACHE_ComputeCRC32@Cache@Bnclient@@YAIHPAE@Z	sourcemap	sourcemap Cache.cpp.map
+00518de0	00518e53	Bnclient::Cache::CACHE_ComputeCRC32	Source/Bnclient/Cache	?CACHE_ComputeCRC32@Cache@Bnclient@@YAIPAEI@Z	sourcemap	sourcemap Cache.cpp.map
 00518e60	00518eb7	Bnclient::Cache::CACHE_DecryptBlock	Source/Bnclient/Cache	?CACHE_DecryptBlock@Cache@Bnclient@@YAXPAIII@Z	sourcemap	sourcemap Cache.cpp.map
-00518ec0	00518f2c	Bnclient::Cache::CACHE_EncryptBlock	Source/Bnclient/Cache	?CACHE_EncryptBlock@Cache@Bnclient@@YAXIIPAI@Z	sourcemap	sourcemap Cache.cpp.map
+00518ec0	00518f2c	Bnclient::Cache::CACHE_EncryptBlock	Source/Bnclient/Cache	?CACHE_EncryptBlock@Cache@Bnclient@@YAXPAIII@Z	sourcemap	sourcemap Cache.cpp.map
 00518f30	00518f94	Bnclient::Cache::CACHE_GetFileTime	Source/Bnclient/Cache	?CACHE_GetFileTime@Cache@Bnclient@@YAPAU_FILETIME@@I@Z	sourcemap	sourcemap Cache.cpp.map
 00518fa0	00518ffb	Bnclient::Cache::CACHE_HashString	Source/Bnclient/Cache	?CACHE_HashString@Cache@Bnclient@@YGIHPAD@Z	sourcemap	sourcemap Cache.cpp.map
 00519000	0051910c	Bnclient::Cache::CACHE_InitCryptTable	Source/Bnclient/Cache	?CACHE_InitCryptTable@Cache@Bnclient@@YGXXZ	sourcemap	sourcemap Cache.cpp.map
@@ -6727,8 +6727,8 @@ start	end	name	tu	symbol	method	detail
 0051ea70	0051ea76	Bnclient::BnDownload::BNDOWNLOAD_GetProgress	Source/Bnclient/BnDownload	?BNDOWNLOAD_GetProgress@BnDownload@Bnclient@@YGHXZ	sourcemap	sourcemap BnDownload.cpp.map
 0051ea80	0051ea96	Bnclient::BnDownload::BNDOWNLOAD_SetPatchFilename	Source/Bnclient/BnDownload	?BNDOWNLOAD_SetPatchFilename@BnDownload@Bnclient@@YIHPAD@Z	sourcemap	sourcemap BnDownload.cpp.map
 0051eaa0	0051eaac	Bnclient::BnDownload::BNDOWNLOAD_HasPatchFilename	Source/Bnclient/BnDownload	?BNDOWNLOAD_HasPatchFilename@BnDownload@Bnclient@@YGIXZ	sourcemap	sourcemap BnDownload.cpp.map
-0051eab0	0051eba2	Bnclient::BnDownload::BnetDownloadFile	Source/Bnclient/BnDownload	?BnetDownloadFile@BnDownload@Bnclient@@YGHIPADPAU_FILETIME@@HEPAPAEI@Z	sourcemap	sourcemap BnDownload.cpp.map
-0051ebb0	0051ecf5	Bnclient::BnDownload::BNDOWNLOAD_RecvFileFromSocket	Source/Bnclient/BnDownload	?BNDOWNLOAD_RecvFileFromSocket@BnDownload@Bnclient@@YGHPBDIIIHPAU_FILETIME@@@Z	sourcemap	sourcemap BnDownload.cpp.map
+0051eab0	0051eba2	Bnclient::BnDownload::BnetDownloadFile	Source/Bnclient/BnDownload	?BnetDownloadFile@BnDownload@Bnclient@@YGHIPADPAU_FILETIME@@HIPAPAEI@Z	sourcemap	sourcemap BnDownload.cpp.map
+0051ebb0	0051ecf5	Bnclient::BnDownload::BNDOWNLOAD_RecvFileFromSocket	Source/Bnclient/BnDownload	?BNDOWNLOAD_RecvFileFromSocket@BnDownload@Bnclient@@YGHIPBDPAU_FILETIME@@IIH@Z	sourcemap	sourcemap BnDownload.cpp.map
 0051ed00	0051f2c4	Bnclient::BnDownload::BNDOWNLOAD_ProcessPrepatchList	Source/Bnclient/BnDownload	?BNDOWNLOAD_ProcessPrepatchList@BnDownload@Bnclient@@YIHPAH@Z	sourcemap	sourcemap BnDownload.cpp.map
 0051f2d0	0051f308	Bnclient::BnDownload::BNDOWNLOAD_ApplyPrepatch	Source/Bnclient/BnDownload	?BNDOWNLOAD_ApplyPrepatch@BnDownload@Bnclient@@YIHPAH@Z	sourcemap	sourcemap BnDownload.cpp.map
 0051f310	0051f904	Bnclient::BnDownload::BnetDownloadFile_II	Source/Bnclient/BnDownload	?BnetDownloadFile_II@BnDownload@Bnclient@@YGIPAX@Z	sourcemap	sourcemap BnDownload.cpp.map

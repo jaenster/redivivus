@@ -108,10 +108,10 @@ export interface NS_Bnclient_BnDownload<T extends Tier> {
     readonly "BNDOWNLOAD_HasPatchFilename": EngineFunction<(this: void) => number>;
     readonly "BNDOWNLOAD_InitiateFileDownload": EngineFunction<(this: void, pDownloadCtx: number, dwDownloadFlags: number, eFileType: number, nOpcode: number, pFileTime: P<T, "FILETIME"> | undefined, szText1: P<T, "char"> | undefined, szText2: P<T, "char"> | undefined) => void>;
     readonly "BNDOWNLOAD_InitiatePatchDownload": EngineFunction<(this: void, pPatchList: P<T, "BYTE"> | undefined, nSize: number) => number>;
-    readonly "BNDOWNLOAD_LaunchVerifiedExecutables": EngineFunction<(this: void, szText1: P<T, "LPCSTR"> | undefined, szText2: P<T, "LPCSTR"> | undefined) => number>;
+    readonly "BNDOWNLOAD_LaunchVerifiedExecutables": EngineFunction<(this: void, szFileList: P<T, "LPCSTR"> | undefined, szDirectory: P<T, "LPCSTR"> | undefined) => number>;
     readonly "BNDOWNLOAD_PerformCheckRevision": EngineFunction<(this: void, pdwVersionOut: P<T, "uint32_t"> | undefined, pdwChecksumOut: P<T, "uint32_t"> | undefined, pbResultOut: P<T, "uint8_t"> | undefined) => number>;
     readonly "BNDOWNLOAD_ProcessPrepatchList": EngineFunction<(this: void, pResultOut: P<T, "int"> | undefined) => number>;
-    readonly "BNDOWNLOAD_RecvFileFromSocket": EngineFunction<(this: void, pThis: P<T, "LPCSTR"> | undefined, hSocket: number, nOffset: number, nTotalSize: number, nProgressMode: number, pFileTime: P<T, "FILETIME"> | undefined) => number>;
+    readonly "BNDOWNLOAD_RecvFileFromSocket": EngineFunction<(this: void, hSocket: number, pThis: P<T, "LPCSTR"> | undefined, pFileTime: P<T, "FILETIME"> | undefined, nOffset: number, nTotalSize: number, nProgressMode: number) => number>;
     readonly "BNDOWNLOAD_ResetState": EngineFunction<(this: void, nResetValue: number) => void>;
     readonly "BNDOWNLOAD_SetCancelFlag": EngineFunction<(this: void) => void>;
     readonly "BNDOWNLOAD_SetPatchFilename": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => number>;
@@ -260,10 +260,10 @@ export interface NS_Bnclient_Bnet<T extends Tier> {
 }
 export interface NS_Bnclient_Cache<T extends Tier> {
     readonly "CACHE_BuildFilePath": EngineFunction<(this: void, szText: P<T, "LPSTR"> | undefined) => void>;
-    readonly "CACHE_ComputeCRC32": EngineFunction<(this: void, nByteLen: number, pbData: P<T, "uint8_t"> | undefined) => number>;
+    readonly "CACHE_ComputeCRC32": EngineFunction<(this: void, pbData: P<T, "uint8_t"> | undefined, nByteLen: number) => number>;
     readonly "CACHE_DecryptBlock": EngineFunction<(this: void, pdwData: P<T, "uint32_t"> | undefined, nByteLen: number, dwKey: number) => void>;
     readonly "CACHE_DeleteFile": EngineFunction<(this: void) => void>;
-    readonly "CACHE_EncryptBlock": EngineFunction<(this: void, dwKey: number, nByteLen: number, pdwData: P<T, "uint32_t"> | undefined) => void>;
+    readonly "CACHE_EncryptBlock": EngineFunction<(this: void, pdwData: P<T, "uint32_t"> | undefined, nByteLen: number, dwKey: number) => void>;
     readonly "CACHE_FindHashEntry": EngineFunction<(this: void, nLocale: number, szText: P<T, "char"> | undefined) => number>;
     readonly "CACHE_FreeAll": EngineFunction<(this: void) => void>;
     readonly "CACHE_FreeMem": EngineFunction<(this: void, pMem: P<T, "void"> | undefined, dwSize: number) => number>;

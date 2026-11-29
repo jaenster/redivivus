@@ -57,6 +57,16 @@ struct SID_C2S_ExtraWork {
     /* 0x04 */ uint8_t abWorkData[4096];
 };
 
+// The ad record queued to the message queue as event 3.
+struct D2BnAdInfoStrc {
+    /* 0x00 */ uint32_t nAdId;
+    /* 0x04 */ uint32_t nExtension;
+    /* 0x08 */ char * szFileName;
+    /* 0x0C */ char * szUrl;
+    /* 0x10 */ void * pData;
+    /* 0x14 */ int32_t nDataSize;
+};
+
 #endif // D2_MODULE_Bnclient
 namespace Bnclient { namespace BnDownload {
 

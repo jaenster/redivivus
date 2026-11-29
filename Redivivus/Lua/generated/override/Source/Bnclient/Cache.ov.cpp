@@ -25,9 +25,9 @@ namespace Bnclient::Cache { constexpr auto d2lua_ov_206 = &CACHE_WriteData; }
 namespace Bnclient::Cache { constexpr auto d2lua_ov_207 = &StaticInit_CriticalSection_00881894; }
 namespace Bnclient::Cache { constexpr auto d2lua_ov_208 = &StaticFini_CriticalSection_00881894; }
 
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_ComputeCRC32", ::Bnclient::Cache::d2lua_ov_191, "nnp");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_ComputeCRC32", ::Bnclient::Cache::d2lua_ov_191, "npn");
 D2LUA_OV_CHECK("Bnclient.Cache.CACHE_DecryptBlock", ::Bnclient::Cache::d2lua_ov_192, "vpnn");
-D2LUA_OV_CHECK("Bnclient.Cache.CACHE_EncryptBlock", ::Bnclient::Cache::d2lua_ov_193, "vnnp");
+D2LUA_OV_CHECK("Bnclient.Cache.CACHE_EncryptBlock", ::Bnclient::Cache::d2lua_ov_193, "vpnn");
 D2LUA_OV_CHECK("Bnclient.Cache.CACHE_GetFileTime", ::Bnclient::Cache::d2lua_ov_194, "pn");
 D2LUA_OV_CHECK("Bnclient.Cache.CACHE_HashString", ::Bnclient::Cache::d2lua_ov_195, "nnp");
 D2LUA_OV_CHECK("Bnclient.Cache.CACHE_InitCryptTable", ::Bnclient::Cache::d2lua_ov_196, "v");
@@ -47,9 +47,9 @@ D2LUA_OV_CHECK("Bnclient.Cache.StaticInit_CriticalSection_00881894", ::Bnclient:
 D2LUA_OV_CHECK("Bnclient.Cache.StaticFini_CriticalSection_00881894", ::Bnclient::Cache::d2lua_ov_208, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(191, "Bnclient.Cache.CACHE_ComputeCRC32", ::Bnclient::Cache::d2lua_ov_191, 4, "nnp", "uint8_t"),
+    D2LUA_OV(191, "Bnclient.Cache.CACHE_ComputeCRC32", ::Bnclient::Cache::d2lua_ov_191, 4, "npn", "uint8_t"),
     D2LUA_OV(192, "Bnclient.Cache.CACHE_DecryptBlock", ::Bnclient::Cache::d2lua_ov_192, 4, "vpnn", "uint32_t"),
-    D2LUA_OV(193, "Bnclient.Cache.CACHE_EncryptBlock", ::Bnclient::Cache::d2lua_ov_193, 4, "vnnp", "uint32_t"),
+    D2LUA_OV(193, "Bnclient.Cache.CACHE_EncryptBlock", ::Bnclient::Cache::d2lua_ov_193, 4, "vpnn", "uint32_t"),
     D2LUA_OV(194, "Bnclient.Cache.CACHE_GetFileTime", ::Bnclient::Cache::d2lua_ov_194, 4, "pn", "LPFILETIME"),
     D2LUA_OV(195, "Bnclient.Cache.CACHE_HashString", ::Bnclient::Cache::d2lua_ov_195, 4, "nnp", "char"),
     D2LUA_OV(196, "Bnclient.Cache.CACHE_InitCryptTable", ::Bnclient::Cache::d2lua_ov_196, 4, "v", ""),

@@ -671,667 +671,444 @@ D2BinFieldExcelStrc * __stdcall STRUCT_CreateBinFieldExcelAndFillData(char * pD2
     exit(-1);
 }
 
+// Skips the rest of the current cell and its terminating NUL.
+#define TXT_SKIP_CELL(pCursor) { while (*pCursor) { ++pCursor; } ++pCursor; }
+// Reads up to four characters of a code cell into a zeroed buffer, then skips the cell.
+#define TXT_READ_CODE(pCursor, uCode) { \
+    *(uint32_t*)(uCode) = 0; \
+    int nCodeLen = 0; \
+    while (*pCursor) { \
+      if (nCodeLen >= 4) { \
+        while (*pCursor) { ++pCursor; } \
+        break; \
+      } \
+      (uCode)[nCodeLen++] = *pCursor++; \
+    } \
+    ++pCursor; \
+  }
+// Copies a code into pDst, padding the characters after its end with spaces.
+#define TXT_PAD_CODE(pDst, uCode) { \
+    (pDst)[3] = ' '; \
+    if (!(uCode)[0]) { \
+      (pDst)[0] = ' '; (pDst)[1] = ' '; (pDst)[2] = ' '; \
+    } else { \
+      (pDst)[0] = (uCode)[0]; \
+      if (!(uCode)[1]) { \
+        (pDst)[1] = ' '; (pDst)[2] = ' '; \
+      } else { \
+        (pDst)[1] = (uCode)[1]; \
+        if (!(uCode)[2]) { \
+          (pDst)[2] = ' '; \
+        } else { \
+          (pDst)[2] = (uCode)[2]; \
+          if ((uCode)[3]) { (pDst)[3] = (uCode)[3]; } \
+        } \
+      } \
+    } \
+  }
+
 // Two passes over the txt rows: pass 1 resolves link-type columns (CODE*/NAME_I*), pass 2 parses every
 // mapped column into the record and pass 2b default-fills the mapped fields that had no column.
 void __stdcall TXT_ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nLinesCount, int nEndOffset) {
-    uint16_t uVar1;
-    int nMappedFieldCount;
-    int nLinkIndex;
-    int32_t nResolvedLinkId;
-    char cCurChar;
-    uint32_t nFieldValue;
-    int nLinkCodeLen;
-    int nRawCodeLen;
-    int nClassCodeLen;
-    D2TxtCodeBufUnion* pDVar2;
-    char* pParseBufCursor;
-    int nScanColIndex;
-    char* pFieldCursor;
-    char* pCurDataPos;
-    char* pDstChar;
-    char* pFieldDst;
-    char* pCopyCursor;
-    int nLineIndex;
-    int nColIndex;
-    uint32_t dwCodePadded;
     uint16_t aColumnFieldMap[280];
-    char aFieldParseBuf[288];
-    D2TxtCodeBufUnion uCodeBuf;
-    PFN_TxtFieldLinker pfnLinker;
-    PFN_TxtFieldLinker pfnDefaultLinker;
-    eD2BinFieldInputType eFieldType3;
-    int nOffset;
-    uint32_t nFieldSize;
-    int nColumnCount;
-    int nFillOffset;
-    size_t nNameSize;
-    eD2BinFieldInputType eFieldType;
-    eD2BinFieldInputType eFieldType2;
-    char* pFieldEnd;
-    PFN_TxtKeyToWord pfnKeyToWord;
-    bool bHasLinkFields;
-    uint32_t dwCode;
-    uint16_t nFieldMapIdx;
-    char* pCurrentRecord;
-    pCurrentRecord = pRecord;
-    if (!nLinesCount) {
+    char szCell[32];
+    char szCode[4];
+
+    if (!(nLinesCount > 0)) {
       ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x112);
       exit(-1);
-    } else {
-      if ((uint32_t)nEndOffset > 0) {
-        nMappedFieldCount = FOG_ParseBinField((short int*)aColumnFieldMap, pBinFieldExcel, pBinFieldInput);
-        nColumnCount = pBinFieldExcel->nColumnCount;
-        bHasLinkFields = false;
-        for (nScanColIndex = 0; nScanColIndex < nColumnCount; nScanColIndex++) {
-          if (aColumnFieldMap[nScanColIndex] != 0x7fff && true) {
-            switch (pBinFieldInput[aColumnFieldMap[nScanColIndex]].eType) {
-              case FIELDTYPE_CODE4:
-
-              case FIELDTYPE_CODE1:
-
-              case FIELDTYPE_CODE2:
-
-              case FIELDTYPE_NAME_I:
-
-              case FIELDTYPE_NAME_I_WORD:
-
-              case FIELDTYPE_NAME_I_INT:
-                bHasLinkFields = true;
-            }
-          }
-        }
-
-        if (bHasLinkFields) {
-          pCurDataPos = pBinFieldExcel->pDataStart;
-          for (nLineIndex = 0; nLineIndex < (int)pBinFieldExcel->nLinesCount; nLineIndex++) {
-            for (nColIndex = 0; nColIndex < nColumnCount; nColIndex++) {
-              nFieldMapIdx = aColumnFieldMap[nColIndex];
-              if (nFieldMapIdx == 0x7fff) {
-                cCurChar = *pCurDataPos;
-                while (cCurChar != '\0') {
-                  pCurDataPos++;
-                  cCurChar = *pCurDataPos;
-                }
-
-                next_column:
-                pCurDataPos++;
-              } else {
-                pFieldDst = pCurrentRecord + pBinFieldInput[nFieldMapIdx].nOffset;
-                if (false) {
-                  default_case:
-                  cCurChar = *pCurDataPos;
-                  while (cCurChar != '\0') {
-                    pCurDataPos++;
-                    cCurChar = *pCurDataPos;
-                  }
-
-                  goto next_column;
-                }
-
-                switch (pBinFieldInput[nFieldMapIdx].eType) {
-                  case FIELDTYPE_CODE4:
-
-                  case FIELDTYPE_CODE1:
-
-                  case FIELDTYPE_CODE2:
-                    uCodeBuf.dwCode = 0;
-                  cCurChar = *pCurDataPos;
-                  nLinkCodeLen = 0;
-                  dwCode = uCodeBuf.dwCode;
-                  read_link_code_char:
-                  uCodeBuf.dwCode = dwCode;
-                  if (cCurChar != '\0') {
-                    if (nLinkCodeLen < 4) {
-                      pCurDataPos++;
-                      uCodeBuf.szCode[nLinkCodeLen] = cCurChar;
-                      cCurChar = *pCurDataPos;
-                      nLinkCodeLen++;
-                      dwCode = uCodeBuf.dwCode;
-                      goto read_link_code_char;
-                    }
-
-                    cCurChar = *pCurDataPos;
-                    while (cCurChar != '\0') {
-                      pCurDataPos++;
-                      cCurChar = *pCurDataPos;
-                    }
-                  }
-
-                  pCurDataPos++;
-                  if ((char)dwCode == '\0') {
-                    dwCodePadded = 0x20202020;
-                  } else if ((char)((uint32_t)dwCode >> 8) == '\0') {
-                    *(uint16_t*)(char*)&dwCodePadded = (uint16_t)((uint16_t)(uint8_t)0x20 << 8 | (uint16_t)(uint8_t)(char)dwCode);
-                    d2_store24((char*)&dwCodePadded, (uint32_t)((uint32_t)((uint32_t)(uint8_t)0x20 << 16 | (uint32_t)(uint16_t)dwCodePadded) & 0xffffffu));
-                    dwCodePadded = (uint32_t)((uint32_t)(uint8_t)0x20 << 24 | (uint32_t)((uint32_t)dwCodePadded & 0xffffffu));
-                  } else {
-                    uCodeBuf.szCode[2] = (char)((uint32_t)dwCode >> 0x10);
-                    *(uint16_t*)(char*)&dwCodePadded = (uint16_t)dwCode;
-                    if (uCodeBuf.szCode[2] == '\0') {
-                      d2_store24((char*)&dwCodePadded, (uint32_t)((uint32_t)((uint32_t)(uint8_t)0x20 << 16 | (uint32_t)(uint16_t)dwCodePadded) & 0xffffffu));
-                      dwCodePadded = (uint32_t)((uint32_t)(uint8_t)0x20 << 24 | (uint32_t)((uint32_t)dwCodePadded & 0xffffffu));
-                    } else {
-                      d2_store24((char*)&dwCodePadded, (uint32_t)dwCode & 0xffffffu);
-                      dwCodePadded = (uint32_t)((uint32_t)(uint8_t)0x20 << 24 | (uint32_t)((uint32_t)dwCodePadded & 0xffffffu));
-                      uCodeBuf.szCode[3] = (char)((uint32_t)dwCode >> 0x18);
-                      if (uCodeBuf.szCode[3] != '\0') {
-                        dwCodePadded = dwCode;
-                      }
-                    }
-                  }
-
-                  nLinkIndex = FOG_AddTxtLinkRecord(*(D2TxtLinkStrc**)pBinFieldInput[nFieldMapIdx].fpLinker, dwCodePadded);
-                  eFieldType3 = pBinFieldInput[nFieldMapIdx].eType;
-                  switch (eFieldType3) {
-                    case FIELDTYPE_CODE4:
-                      {
-                        *(uint32_t*)pFieldDst = dwCodePadded;
-                        break;
-                      }
-                    case FIELDTYPE_CODE1:
-                      {
-                        if (nLinkIndex > 0xff) {
-                          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x156);
-                          exit(-1);
-                        }
-
-                        *pFieldDst = (char)dwCodePadded;
-                        break;
-                      }
-                    case FIELDTYPE_CODE2:
-                      {
-                        if (nLinkIndex > 0xffff) {
-                          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x15a);
-                          exit(-1);
-                        }
-
-                        *(uint16_t*)pFieldDst = (uint16_t)dwCodePadded;
-                        break;
-                      }
-                  }
-
-                  break;
-                  default:
-                    goto default_case;
-                  case FIELDTYPE_NAME_I:
-                    cCurChar = *pCurDataPos;
-                  nNameSize = pBinFieldInput[nFieldMapIdx].nSize;
-                  for (pCopyCursor = pFieldDst; cCurChar != '\0' && pCopyCursor < pFieldDst + (nNameSize - 1); pCopyCursor++) {
-                    pCurDataPos++;
-                    *pCopyCursor = cCurChar;
-                    cCurChar = *pCurDataPos;
-                  }
-
-                  *pCopyCursor = '\0';
-                  cCurChar = *pCurDataPos;
-                  while (cCurChar != '\0') {
-                    pCurDataPos++;
-                    cCurChar = *pCurDataPos;
-                  }
-
-                  pCurDataPos++;
-                  FOG_ParseStringField(*(D2TxtLinkStrc**)pBinFieldInput[nFieldMapIdx].fpLinker, pFieldDst);
-                  break;
-                  case FIELDTYPE_NAME_I_WORD:
-
-                  case FIELDTYPE_NAME_I_INT:
-                    cCurChar = *pCurDataPos;
-                  for (pDstChar = aFieldParseBuf + 0x100; cCurChar != '\0' && pDstChar < aFieldParseBuf + 0x11f; pDstChar++) {
-                    pCurDataPos++;
-                    *pDstChar = cCurChar;
-                    cCurChar = *pCurDataPos;
-                  }
-
-                  cCurChar = *pCurDataPos;
-                  *pDstChar = '\0';
-                  while (cCurChar != '\0') {
-                    pCurDataPos++;
-                    cCurChar = *pCurDataPos;
-                  }
-
-                  pCurDataPos++;
-                  nResolvedLinkId = FOG_ParseTxtLink(*(D2TxtLinkStrc**)pBinFieldInput[nFieldMapIdx].fpLinker, aFieldParseBuf + 0x100);
-                  if (pBinFieldInput[nFieldMapIdx].eType == FIELDTYPE_NAME_I_WORD) {
-                    *(short int*)(pCurrentRecord + pBinFieldInput[nFieldMapIdx].nOffset) = (short int)nResolvedLinkId;
-                  } else {
-                    *(int32_t*)(pCurrentRecord + pBinFieldInput[nFieldMapIdx].nOffset) = nResolvedLinkId;
-                  }
-                }
-              }
-
-              nColumnCount = pBinFieldExcel->nColumnCount;
-            }
-
-            if (*pCurDataPos != '\n') {
-              ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x185);
-              exit(-1);
-            }
-
-            pCurrentRecord += nEndOffset;
-            pCurDataPos++;
-          }
-        }
-
-        pCurDataPos = pBinFieldExcel->pDataStart;
-        nLineIndex = 0;
-        if ((int)pBinFieldExcel->nLinesCount <= 0) {
-          return;
-        }
-
-        do {
-          nColIndex = 0;
-          pDstChar = pCurDataPos;
-          if (pBinFieldExcel->nColumnCount > 0) {
-            do {
-              nFieldMapIdx = aColumnFieldMap[nColIndex];
-              if (nFieldMapIdx == 0x7fff) {
-                cCurChar = *pCurDataPos;
-                while (cCurChar != '\0') {
-                  pCurDataPos++;
-                  cCurChar = *pCurDataPos;
-                }
-
-                pDstChar = pCurDataPos + 1;
-              } else {
-                nOffset = pBinFieldInput[nFieldMapIdx].nOffset;
-                pFieldCursor = pRecord + nOffset;
-                nFieldSize = pBinFieldInput[nFieldMapIdx].nSize;
-                pFieldEnd = pFieldCursor + nFieldSize;
-                switch (TXT_ParseFieldTypeCaseIndex[pBinFieldInput[nFieldMapIdx].eType - 1]) {
-                  case 0:
-                    cCurChar = *pCurDataPos;
-                  pDstChar = pCurDataPos;
-                  if (cCurChar != '\0') {
-                    do {
-                      pCurDataPos = pDstChar;
-                      if (pFieldCursor >= pFieldEnd) {
-                        cCurChar = *pCurDataPos;
-                        while (cCurChar != '\0') {
-                          pCurDataPos++;
-                          cCurChar = *pCurDataPos;
-                        }
-
-                        goto terminate_string;
-                      }
-
-                      *pFieldCursor = cCurChar;
-                      cCurChar = pCurDataPos[1];
-                      pFieldCursor++;
-                      pDstChar = pCurDataPos + 1;
-                    } while (cCurChar != '\0');
-
-                    pDstChar = pCurDataPos + 2;
-                    *pFieldCursor = '\0';
-                  } else {
-                    terminate_string:
-                    pDstChar = pCurDataPos + 1;
-                    *pFieldCursor = '\0';
-                  }
-
-                  break;
-                  case 2:
-                    nRawCodeLen = 0;
-                  uCodeBuf.dwCode = 0;
-                  cCurChar = *pCurDataPos;
-                  dwCode = uCodeBuf.dwCode;
-                  read_raw_code_char:
-                  uCodeBuf.dwCode = dwCode;
-                  if (cCurChar != '\0') {
-                    if (nRawCodeLen < 4) {
-                      pCurDataPos++;
-                      uCodeBuf.szCode[nRawCodeLen] = cCurChar;
-                      cCurChar = *pCurDataPos;
-                      nRawCodeLen++;
-                      dwCode = uCodeBuf.dwCode;
-                      goto read_raw_code_char;
-                    }
-
-                    cCurChar = *pCurDataPos;
-                    while (cCurChar != '\0') {
-                      pCurDataPos++;
-                      cCurChar = *pCurDataPos;
-                    }
-                  }
-
-                  uCodeBuf.szCode[0] = (char)dwCode;
-                  pDstChar = pCurDataPos + 1;
-                  if (uCodeBuf.szCode[0] == '\0') {
-                    memcpy(pRecord + nOffset, "    ", 4);
-                  } else {
-                    *pFieldCursor = uCodeBuf.szCode[0];
-                    cCurChar = (char)((uint32_t)dwCode >> 8);
-                    if (cCurChar == '\0') {
-                      pFieldCursor[1] = ' ';
-                      pFieldCursor[2] = ' ';
-                      pFieldCursor[3] = ' ';
-                    } else {
-                      pFieldCursor[1] = cCurChar;
-                      uCodeBuf.szCode[2] = (char)((uint32_t)dwCode >> 0x10);
-                      if (uCodeBuf.szCode[2] == '\0') {
-                        pFieldCursor[2] = ' ';
-                        pFieldCursor[3] = ' ';
-                      } else {
-                        pFieldCursor[2] = uCodeBuf.szCode[2];
-                        uCodeBuf.szCode[3] = (char)((uint32_t)dwCode >> 0x18);
-                        if (uCodeBuf.szCode[3] == '\0') {
-                          pFieldCursor[3] = ' ';
-                        } else {
-                          pFieldCursor[3] = uCodeBuf.szCode[3];
-                        }
-                      }
-                    }
-                  }
-
-                  break;
-                  case 3:
-                    cCurChar = *pCurDataPos;
-                  while (cCurChar != '\0') {
-                    pCurDataPos++;
-                    cCurChar = *pCurDataPos;
-                  }
-
-                  pDstChar = pCurDataPos + 1;
-                  break;
-                  case 4:
-                    uCodeBuf.dwCode = 0;
-                  cCurChar = *pCurDataPos;
-                  nClassCodeLen = 0;
-                  if (cCurChar != '\0') {
-                    read_lookup_code_char:
-                    if (nClassCodeLen < 4) {
-                      pCurDataPos++;
-                      uCodeBuf.szCode[nClassCodeLen] = cCurChar;
-                      cCurChar = *pCurDataPos;
-                      nClassCodeLen++;
-                      if (cCurChar == '\0') {
-                        goto pad_and_lookup_code;
-                      }
-
-                      goto read_lookup_code_char;
-                    }
-                    cCurChar = *pCurDataPos;
-                    while (cCurChar != '\0') {
-                      pCurDataPos++;
-                      cCurChar = *pCurDataPos;
-                    }
-                  }
-
-                  pad_and_lookup_code:
-                  pDstChar = pCurDataPos + 1;
-                  if ((char)uCodeBuf.dwCode == '\0') {
-                    dwCodePadded = 0x20202020;
-                  } else if ((char)((uint32_t)*(uint32_t*)(char*)&uCodeBuf >> 8) == '\0') {
-                    *(uint16_t*)(char*)&dwCodePadded = (uint16_t)((uint16_t)(uint8_t)0x20 << 8 | (uint16_t)(uint8_t)(char)uCodeBuf.dwCode);
-                    d2_store24((char*)&dwCodePadded, (uint32_t)((uint32_t)((uint32_t)(uint8_t)0x20 << 16 | (uint32_t)(uint16_t)dwCodePadded) & 0xffffffu));
-                    dwCodePadded = (uint32_t)((uint32_t)(uint8_t)0x20 << 24 | (uint32_t)((uint32_t)dwCodePadded & 0xffffffu));
-                  } else {
-                    *(uint16_t*)(char*)&dwCodePadded = (uint16_t)uCodeBuf.dwCode;
-                    if (uCodeBuf.szCode[2] == '\0') {
-                      d2_store24((char*)&dwCodePadded, (uint32_t)((uint32_t)((uint32_t)(uint8_t)0x20 << 16 | (uint32_t)(uint16_t)dwCodePadded) & 0xffffffu));
-                      dwCodePadded = (uint32_t)((uint32_t)(uint8_t)0x20 << 24 | (uint32_t)((uint32_t)dwCodePadded & 0xffffffu));
-                    } else {
-                      d2_store24((char*)&dwCodePadded, (uint32_t)uCodeBuf.dwCode & 0xffffffu);
-                      dwCodePadded = (uint32_t)((uint32_t)(uint8_t)0x20 << 24 | (uint32_t)((uint32_t)dwCodePadded & 0xffffffu));
-                      if (uCodeBuf.szCode[3] != '\0') {
-                        dwCodePadded = uCodeBuf.dwCode;
-                      }
-                    }
-                  }
-
-                  nFieldValue = GetClassIdFromName(*(D2TxtLinkStrc**)pBinFieldInput[nFieldMapIdx].fpLinker, dwCodePadded, 1);
-                  eFieldType2 = pBinFieldInput[nFieldMapIdx].eType;
-                  switch (eFieldType2) {
-                    case FIELDTYPE_CODE_INT:
-                      {
-                        store_int:
-                        *(uint32_t*)pFieldCursor = nFieldValue;
-                        break;
-                      }
-                    case FIELDTYPE_CODE_CHAR:
-                      {
-                        goto case_FIELDTYPE_CHAR;
-                      }
-                    case FIELDTYPE_CODE_SHORT:
-                      {
-                        *(short int*)pFieldCursor = (short int)nFieldValue;
-                        break;
-                      }
-                  }
-
-                  break;
-                  case 5:
-                    cCurChar = *pCurDataPos;
-                  for (pDVar2 = &uCodeBuf; cCurChar != '\0' && pDVar2 < (D2TxtCodeBufUnion*)(uCodeBuf.szCode + 0x1f); pDVar2 = (D2TxtCodeBufUnion*)(pDVar2->szCode + 1)) {
-                    pCurDataPos++;
-                    pDVar2->szCode[0] = cCurChar;
-                    cCurChar = *pCurDataPos;
-                  }
-
-                  pDVar2->szCode[0] = '\0';
-                  cCurChar = *pCurDataPos;
-                  while (cCurChar != '\0') {
-                    pCurDataPos++;
-                    cCurChar = *pCurDataPos;
-                  }
-
-                  pDstChar = pCurDataPos + 1;
-                  nFieldValue = GetLinkNodeIndex(*(D2TxtLinkStrc**)pBinFieldInput[nFieldMapIdx].fpLinker, uCodeBuf.szCode, 1);
-                  eFieldType = pBinFieldInput[nFieldMapIdx].eType;
-                  switch (eFieldType) {
-                    case FIELDTYPE_NAME_INT:
-                      {
-                        goto store_int;
-                      }
-                    case FIELDTYPE_NAME_SHORT:
-                      {
-                        goto case_FIELDTYPE_SHORT;
-                      }
-                    case FIELDTYPE_NAME_CHAR:
-                      {
-                        goto case_FIELDTYPE_CHAR;
-                      }
-                  }
-
-                  break;
-                  case 1:
-                    pDstChar = pCurDataPos;
-                  if (*pCurDataPos == '-') {
-                    pDstChar = pCurDataPos + 1;
-                  }
-
-                  nFieldValue = 0;
-                  cCurChar = *pDstChar;
-                  while (cCurChar != '\0') {
-                    pDstChar++;
-                    nFieldValue = cCurChar - 0x30 + nFieldValue * 10;
-                    cCurChar = *pDstChar;
-                  }
-
-                  if (*pCurDataPos == '-') {
-                    nFieldValue = -nFieldValue;
-                  }
-
-                  pDstChar++;
-                  switch (pBinFieldInput[nFieldMapIdx].eType) {
-                    case FIELDTYPE_INT:
-
-                    case FIELDTYPE_UINT:
-                      goto store_int;
-                    case FIELDTYPE_CHAR:
-
-                    case FIELDTYPE_BYTE:
-                      case_FIELDTYPE_CHAR:
-                      *pFieldCursor = (char)nFieldValue;
-                    break;
-                    case FIELDTYPE_BOOL:
-                      if (pCurDataPos + 1 != pDstChar) {
-                        *pFieldCursor = (char)nFieldValue;
-                      }
-                    break;
-                    case FIELDTYPE_BIT:
-                      if (!nFieldValue) {
-                        BitBuffer::UnsetBitAtOffset(pFieldCursor, nFieldSize);
-                      } else {
-                        BitBuffer::SetBitAtOffset(pFieldCursor, nFieldSize);
-                      }
-                    break;
-                    case FIELDTYPE_SHORT:
-                      case_FIELDTYPE_SHORT:
-                      *(short int*)pFieldCursor = (short int)nFieldValue;
-                    break;
-                  }
-
-                  break;
-                  case 6:
-                    cCurChar = *pCurDataPos;
-                  pParseBufCursor = aFieldParseBuf;
-                  read_key_char:
-                  if (cCurChar != '\0') {
-                    if (pParseBufCursor < aFieldParseBuf + 0x100) {
-                      pCurDataPos++;
-                      *pParseBufCursor = cCurChar;
-                      cCurChar = *pCurDataPos;
-                      pParseBufCursor++;
-                      goto read_key_char;
-                    }
-
-                    cCurChar = *pCurDataPos;
-                    while (cCurChar != '\0') {
-                      pCurDataPos++;
-                      cCurChar = *pCurDataPos;
-                    }
-                  }
-                  pfnKeyToWord = (PFN_TxtKeyToWord)pBinFieldInput[nFieldMapIdx].fpLinker;
-                  pDstChar = pCurDataPos + 1;
-                  *pParseBufCursor = '\0';
-                  if (pfnKeyToWord) {
-                    uVar1 = (*pfnKeyToWord)(aFieldParseBuf);
-                    nFieldValue = (uint32_t)uVar1;
-                    goto case_FIELDTYPE_SHORT;
-                  }
-
-                  break;
-                  case 7:
-                    cCurChar = *pCurDataPos;
-                  pParseBufCursor = aFieldParseBuf;
-                  read_linker_arg_char:
-                  if (cCurChar != '\0') {
-                    if (pParseBufCursor < aFieldParseBuf + 0x100) {
-                      pCurDataPos++;
-                      *pParseBufCursor = cCurChar;
-                      cCurChar = *pCurDataPos;
-                      pParseBufCursor++;
-                      goto read_linker_arg_char;
-                    }
-
-                    cCurChar = *pCurDataPos;
-                    while (cCurChar != '\0') {
-                      pCurDataPos++;
-                      cCurChar = *pCurDataPos;
-                    }
-                  }
-                  pfnLinker = (PFN_TxtFieldLinker)pBinFieldInput[nFieldMapIdx].fpLinker;
-                  pDstChar = pCurDataPos + 1;
-                  *pParseBufCursor = '\0';
-                  if (pfnLinker) {
-                    (*pfnLinker)(aFieldParseBuf, pRecord, nOffset, nFieldSize, nLineIndex, nColIndex);
-                  }
-
-                  break;
-                }
-              }
-
-              nColIndex++;
-              pCurDataPos = pDstChar;
-            } while (nColIndex < pBinFieldExcel->nColumnCount);
-          }
-
-          for (; nColIndex < nMappedFieldCount; nColIndex++) {
-            nFieldMapIdx = aColumnFieldMap[nColIndex];
-            nFillOffset = pBinFieldInput[nFieldMapIdx].nOffset;
-            switch (pBinFieldInput[nFieldMapIdx].eType) {
-              default:
-                pRecord[nFillOffset] = '\0';
-              break;
-              case FIELDTYPE_INT:
-
-              case FIELDTYPE_UINT:
-
-              case FIELDTYPE_RAW4:
-
-              case FIELDTYPE_CODE4:
-
-              case FIELDTYPE_NAME_I_INT:
-                pCurDataPos = pRecord + nFillOffset;
-              *(uint32_t*)pCurDataPos = 0;
-              break;
-              case FIELDTYPE_SHORT:
-
-              case FIELDTYPE_CODE2:
-
-              case FIELDTYPE_NAME_I_WORD:
-
-              case FIELDTYPE_KEY_WORD:
-                (pRecord + nFillOffset)[0] = '\0';
-              (pRecord + nFillOffset)[1] = '\0';
-              break;
-              case FIELDTYPE_CODE_INT:
-                pCurDataPos = pRecord + nFillOffset;
-              pCurDataPos[0] = -1;
-              pCurDataPos[1] = -1;
-              pCurDataPos[2] = -1;
-              pCurDataPos[3] = -1;
-              break;
-              case FIELDTYPE_CODE_CHAR:
-
-              case FIELDTYPE_NAME_CHAR:
-                pRecord[nFillOffset] = -1;
-              break;
-              case FIELDTYPE_CODE_SHORT:
-
-              case FIELDTYPE_NAME_SHORT:
-                (pRecord + nFillOffset)[0] = -1;
-              (pRecord + nFillOffset)[1] = -1;
-              break;
-              case FIELDTYPE_NAME_INT:
-                pCurDataPos = pRecord + nFillOffset;
-              pCurDataPos[0] = -1;
-              pCurDataPos[1] = -1;
-              pCurDataPos[2] = -1;
-              pCurDataPos[3] = -1;
-              break;
-              case FIELDTYPE_LINKER_BIT:
-
-              case FIELDTYPE_LINKER_UNK:
-
-              case FIELDTYPE_LINKER_INT:
-                pfnDefaultLinker = (PFN_TxtFieldLinker)pBinFieldInput[nFieldMapIdx].fpLinker;
-              if (pfnDefaultLinker) {
-                (*pfnDefaultLinker)(nullptr, pRecord, nFillOffset, pBinFieldInput[nFieldMapIdx].nSize, nLineIndex, nColIndex);
-              }
-
-              break;
-              case FIELDTYPE_BIT:
-                break;
-            }
-          }
-
-          if (*pDstChar != '\n') {
-            ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x286);
-            exit(-1);
-          }
-
-          pRecord += nEndOffset;
-          nLineIndex++;
-          pCurDataPos = pDstChar + 1;
-          if (nLineIndex >= (int)pBinFieldExcel->nLinesCount) {
-            return;
-          }
-        } while (true);
-      }
-
+    }
+    if (!((uint32_t)nEndOffset > 0)) {
       ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x113);
       exit(-1);
+    }
+
+    int nMappedFieldCount = FOG_ParseBinField((short*)aColumnFieldMap, pBinFieldExcel, pBinFieldInput);
+    BOOL bHasLinkFields = FALSE;
+    for (int nColumn = 0; nColumn < pBinFieldExcel->nColumnCount; ++nColumn) {
+      if (aColumnFieldMap[nColumn] != 0x7fff) {
+        switch (pBinFieldInput[aColumnFieldMap[nColumn]].eType) {
+          case FIELDTYPE_CODE4:
+          case FIELDTYPE_CODE1:
+          case FIELDTYPE_CODE2:
+          case FIELDTYPE_NAME_I:
+          case FIELDTYPE_NAME_I_WORD:
+          case FIELDTYPE_NAME_I_INT:
+            bHasLinkFields = TRUE;
+            break;
+        }
+      }
+    }
+
+    char* pFirstRecord = pRecord;
+    char* pCursor;
+    int nRow;
+    int nColumn;
+    if (bHasLinkFields) {
+      pCursor = pBinFieldExcel->pDataStart;
+      for (nRow = 0; nRow < (int)pBinFieldExcel->nLinesCount; pRecord += nEndOffset, ++nRow) {
+        for (nColumn = 0; nColumn < pBinFieldExcel->nColumnCount; ++nColumn) {
+          if (aColumnFieldMap[nColumn] == 0x7fff) {
+            TXT_SKIP_CELL(pCursor);
+            continue;
+          }
+
+          D2BinFieldInputStrc* pField = &pBinFieldInput[aColumnFieldMap[nColumn]];
+          char* pDst = pRecord + pField->nOffset;
+          switch (pField->eType) {
+            case FIELDTYPE_CODE4:
+            case FIELDTYPE_CODE1:
+            case FIELDTYPE_CODE2: {
+              TXT_READ_CODE(pCursor, szCell);
+              TXT_PAD_CODE(szCode, szCell);
+              uint32_t nIndex = FOG_AddTxtLinkRecord(*(D2TxtLinkStrc**)pField->fpLinker, *(uint32_t*)szCode);
+              switch (pField->eType) {
+                case FIELDTYPE_CODE4:
+                  *(uint32_t*)pDst = *(uint32_t*)szCode;
+                  break;
+                case FIELDTYPE_CODE1:
+                  if ((int)nIndex > 0xff) {
+                    ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x156);
+                    exit(-1);
+                  }
+                  *pDst = szCode[0];
+                  break;
+                case FIELDTYPE_CODE2:
+                  if ((int)nIndex > 0xffff) {
+                    ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x15a);
+                    exit(-1);
+                  }
+                  *(uint16_t*)pDst = *(uint16_t*)szCode;
+                  break;
+              }
+              break;
+            }
+            case FIELDTYPE_NAME_I: {
+              char* pName = pDst;
+              char* pNameEnd = pDst + pField->nSize - 1;
+              while (*pCursor && pDst < pNameEnd) {
+                *pDst++ = *pCursor++;
+              }
+              *pDst = '\0';
+              TXT_SKIP_CELL(pCursor);
+              FOG_ParseStringField(*(D2TxtLinkStrc**)pField->fpLinker, pName);
+              break;
+            }
+            case FIELDTYPE_NAME_I_WORD:
+            case FIELDTYPE_NAME_I_INT: {
+              char szName[32];
+              char* pName = szName;
+              while (*pCursor && pName < szName + 31) {
+                *pName++ = *pCursor++;
+              }
+              *pName = '\0';
+              TXT_SKIP_CELL(pCursor);
+              int nIndex = FOG_ParseTxtLink(*(D2TxtLinkStrc**)pField->fpLinker, szName);
+              char* pLinkDst = pRecord + pField->nOffset;
+              if (pField->eType == FIELDTYPE_NAME_I_WORD) {
+                *(uint16_t*)pLinkDst = (uint16_t)nIndex;
+              } else {
+                *(int32_t*)pLinkDst = nIndex;
+              }
+              break;
+            }
+            default:
+              TXT_SKIP_CELL(pCursor);
+              break;
+          }
+        }
+
+        if (*pCursor != '\n') {
+          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x185);
+          exit(-1);
+        }
+        ++pCursor;
+      }
+    }
+
+    pRecord = pFirstRecord;
+    pCursor = pBinFieldExcel->pDataStart;
+    for (nRow = 0; nRow < (int)pBinFieldExcel->nLinesCount; pRecord += nEndOffset, ++nRow) {
+      for (nColumn = 0; nColumn < pBinFieldExcel->nColumnCount; ++nColumn) {
+        if (aColumnFieldMap[nColumn] == 0x7fff) {
+          TXT_SKIP_CELL(pCursor);
+          continue;
+        }
+
+        char* pCellStart = pCursor;
+        D2BinFieldInputStrc* pField = &pBinFieldInput[aColumnFieldMap[nColumn]];
+        int nOffset = pField->nOffset;
+        char* pDst = pRecord + pField->nOffset;
+        uint32_t nSize = pField->nSize;
+        eD2BinFieldInputType eType = pField->eType;
+        char* pDstEnd = pDst + nSize;
+        switch (eType) {
+          case FIELDTYPE_ASCII:
+          case FIELDTYPE_ASCII2:
+            while (*pCursor) {
+              if (pDst >= pDstEnd) {
+                while (*pCursor) {
+                  ++pCursor;
+                }
+                break;
+              }
+              *pDst++ = *pCursor++;
+            }
+            ++pCursor;
+            *pDst = '\0';
+            break;
+          case FIELDTYPE_RAW4:
+            TXT_READ_CODE(pCursor, szCell);
+            if (!szCell[0]) {
+              pDst[0] = ' '; pDst[1] = ' '; pDst[2] = ' '; pDst[3] = ' ';
+            } else {
+              pDst[0] = szCell[0];
+              if (!szCell[1]) {
+                pDst[1] = ' '; pDst[2] = ' '; pDst[3] = ' ';
+              } else {
+                pDst[1] = szCell[1];
+                if (!szCell[2]) {
+                  pDst[2] = ' '; pDst[3] = ' ';
+                } else {
+                  pDst[2] = szCell[2];
+                  if (!szCell[3]) {
+                    pDst[3] = ' ';
+                  } else {
+                    pDst[3] = szCell[3];
+                  }
+                }
+              }
+            }
+            break;
+          case FIELDTYPE_CODE4:
+          case FIELDTYPE_CODE1:
+          case FIELDTYPE_CODE2:
+          case FIELDTYPE_NAME_I:
+          case FIELDTYPE_NAME_I_WORD:
+          case FIELDTYPE_NAME_I_INT:
+            TXT_SKIP_CELL(pCursor);
+            break;
+          case FIELDTYPE_CODE_INT:
+          case FIELDTYPE_CODE_CHAR:
+          case FIELDTYPE_CODE_SHORT: {
+            TXT_READ_CODE(pCursor, szCell);
+            TXT_PAD_CODE(szCode, szCell);
+            int32_t nIndex = GetClassIdFromName(*(D2TxtLinkStrc**)pField->fpLinker, *(uint32_t*)szCode, 1);
+            switch (pField->eType) {
+              case FIELDTYPE_CODE_INT:
+                *(int32_t*)pDst = nIndex;
+                break;
+              case FIELDTYPE_CODE_CHAR:
+                *pDst = (char)nIndex;
+                break;
+              case FIELDTYPE_CODE_SHORT:
+                *(uint16_t*)pDst = (uint16_t)nIndex;
+                break;
+            }
+            break;
+          }
+          case FIELDTYPE_NAME_INT:
+          case FIELDTYPE_NAME_SHORT:
+          case FIELDTYPE_NAME_CHAR: {
+            char* pName = szCell;
+            while (*pCursor && pName < szCell + 31) {
+              *pName++ = *pCursor++;
+            }
+            *pName = '\0';
+            TXT_SKIP_CELL(pCursor);
+            int32_t nIndex = GetLinkNodeIndex(*(D2TxtLinkStrc**)pField->fpLinker, szCell, 1);
+            switch (pField->eType) {
+              case FIELDTYPE_NAME_INT:
+                *(int32_t*)pDst = nIndex;
+                break;
+              case FIELDTYPE_NAME_SHORT:
+                *(uint16_t*)pDst = (uint16_t)nIndex;
+                break;
+              case FIELDTYPE_NAME_CHAR:
+                *pDst = (char)nIndex;
+                break;
+            }
+            break;
+          }
+          case FIELDTYPE_INT:
+          case FIELDTYPE_SHORT:
+          case FIELDTYPE_CHAR:
+          case FIELDTYPE_BOOL:
+          case FIELDTYPE_BYTE:
+          case FIELDTYPE_UINT:
+          case FIELDTYPE_BIT: {
+            if (*pCursor == '-') {
+              ++pCursor;
+            }
+            int nValue = 0;
+            while (*pCursor) {
+              nValue = nValue * 10 + *pCursor++ - '0';
+            }
+            if (*pCellStart == '-') {
+              nValue = -nValue;
+            }
+            ++pCursor;
+            switch (eType) {
+              case FIELDTYPE_INT:
+              case FIELDTYPE_UINT:
+                *(int32_t*)pDst = nValue;
+                break;
+              case FIELDTYPE_SHORT:
+                *(uint16_t*)pDst = (uint16_t)nValue;
+                break;
+              case FIELDTYPE_CHAR:
+              case FIELDTYPE_BYTE:
+                *pDst = (char)nValue;
+                break;
+              case FIELDTYPE_BOOL:
+                if (pCellStart + 1 != pCursor) {
+                  *pDst = (char)nValue;
+                }
+                break;
+              case FIELDTYPE_BIT:
+                if (nValue) {
+                  BitBuffer::SetBitAtOffset(pDst, nSize);
+                } else {
+                  BitBuffer::UnsetBitAtOffset(pDst, nSize);
+                }
+                break;
+            }
+            break;
+          }
+          case FIELDTYPE_KEY_WORD: {
+            char szText[256];
+            char* pText = szText;
+            while (*pCursor) {
+              if (pText >= szText + 256) {
+                while (*pCursor) {
+                  ++pCursor;
+                }
+                break;
+              }
+              *pText++ = *pCursor++;
+            }
+            ++pCursor;
+            *pText = '\0';
+            if (pField->fpLinker) {
+              *(uint16_t*)pDst = ((PFN_TxtKeyToWord)pField->fpLinker)(szText);
+            }
+            break;
+          }
+          case FIELDTYPE_LINKER_BIT:
+          case FIELDTYPE_LINKER_UNK:
+          case FIELDTYPE_LINKER_INT: {
+            char szText[256];
+            char* pText = szText;
+            while (*pCursor) {
+              if (pText >= szText + 256) {
+                while (*pCursor) {
+                  ++pCursor;
+                }
+                break;
+              }
+              *pText++ = *pCursor++;
+            }
+            ++pCursor;
+            *pText = '\0';
+            if (pField->fpLinker) {
+              ((PFN_TxtFieldLinker)pField->fpLinker)(szText, pRecord, nOffset, nSize, nRow, nColumn);
+            }
+            break;
+          }
+          default:
+            D2_CHECKS_ASSUME_(0);
+        }
+      }
+
+      for (; nColumn < nMappedFieldCount; ++nColumn) {
+        D2BinFieldInputStrc* pField = &pBinFieldInput[aColumnFieldMap[nColumn]];
+        char* pDst = pRecord + pField->nOffset;
+        switch (pField->eType) {
+          case FIELDTYPE_ASCII:
+            *pDst = 0;
+            break;
+          case FIELDTYPE_INT:
+            *(int32_t*)pDst = 0;
+            break;
+          case FIELDTYPE_SHORT:
+            *(uint16_t*)pDst = 0;
+            break;
+          case FIELDTYPE_CHAR:
+            *pDst = 0;
+            break;
+          case FIELDTYPE_BOOL:
+            *pDst = 0;
+            break;
+          case FIELDTYPE_BYTE:
+            *pDst = 0;
+            break;
+          case FIELDTYPE_ASCII2:
+            *pDst = 0;
+            break;
+          case FIELDTYPE_UINT:
+            *(uint32_t*)pDst = 0;
+            break;
+          case FIELDTYPE_RAW4:
+            *(uint32_t*)pDst = 0;
+            break;
+          case FIELDTYPE_CODE4:
+            *(uint32_t*)pDst = 0;
+            break;
+          case FIELDTYPE_CODE_INT:
+            *(int32_t*)pDst = -1;
+            break;
+          case FIELDTYPE_CODE1:
+            *pDst = 0;
+            break;
+          case FIELDTYPE_CODE_CHAR:
+            *pDst = -1;
+            break;
+          case FIELDTYPE_CODE2:
+            *(uint16_t*)pDst = 0;
+            break;
+          case FIELDTYPE_CODE_SHORT:
+            *(uint16_t*)pDst = 0xffff;
+            break;
+          case FIELDTYPE_NAME_I:
+            *pDst = 0;
+            break;
+          case FIELDTYPE_NAME_I_WORD:
+            *(uint16_t*)pDst = 0;
+            break;
+          case FIELDTYPE_NAME_I_INT:
+            *(int32_t*)pDst = 0;
+            break;
+          case FIELDTYPE_NAME_INT:
+            *(uint32_t*)pDst = 0xffffffff;
+            break;
+          case FIELDTYPE_NAME_SHORT:
+            *(uint16_t*)pDst = 0xffff;
+            break;
+          case FIELDTYPE_NAME_CHAR:
+            *pDst = -1;
+            break;
+          case FIELDTYPE_KEY_WORD:
+            *(uint16_t*)pDst = 0;
+            break;
+          case FIELDTYPE_LINKER_BIT:
+          case FIELDTYPE_LINKER_UNK:
+          case FIELDTYPE_LINKER_INT:
+            if (pField->fpLinker) {
+              ((PFN_TxtFieldLinker)pField->fpLinker)(nullptr, pRecord, pField->nOffset, pField->nSize, nRow, nColumn);
+            }
+            break;
+          case FIELDTYPE_BIT:
+            break;
+          default:
+            D2_CHECKS_ASSUME_(0);
+        }
+      }
+
+      if (*pCursor != '\n') {
+        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x286);
+        exit(-1);
+      }
+      ++pCursor;
     }
 }
 

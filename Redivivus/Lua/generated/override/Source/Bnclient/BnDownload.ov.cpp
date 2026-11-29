@@ -52,7 +52,7 @@ D2LUA_OV_CHECK("Bnclient.BnDownload.BNDOWNLOAD_GetProgress", ::Bnclient::BnDownl
 D2LUA_OV_CHECK("Bnclient.BnDownload.BNDOWNLOAD_SetPatchFilename", ::Bnclient::BnDownload::d2lua_ov_59, "np");
 D2LUA_OV_CHECK("Bnclient.BnDownload.BNDOWNLOAD_HasPatchFilename", ::Bnclient::BnDownload::d2lua_ov_60, "n");
 D2LUA_OV_CHECK("Bnclient.BnDownload.BnetDownloadFile", ::Bnclient::BnDownload::d2lua_ov_61, "nnppnnpn");
-D2LUA_OV_CHECK("Bnclient.BnDownload.BNDOWNLOAD_RecvFileFromSocket", ::Bnclient::BnDownload::d2lua_ov_62, "npnnnnp");
+D2LUA_OV_CHECK("Bnclient.BnDownload.BNDOWNLOAD_RecvFileFromSocket", ::Bnclient::BnDownload::d2lua_ov_62, "nnppnnn");
 #if defined(_WIN32) || !D2_MAC_CARBON
 D2LUA_OV_CHECK("Bnclient.BnDownload.BNDOWNLOAD_ProcessPrepatchList", ::Bnclient::BnDownload::d2lua_ov_63, "np");
 #endif
@@ -84,7 +84,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(59, "Bnclient.BnDownload.BNDOWNLOAD_SetPatchFilename", ::Bnclient::BnDownload::d2lua_ov_59, 4, "np", "char"),
     D2LUA_OV(60, "Bnclient.BnDownload.BNDOWNLOAD_HasPatchFilename", ::Bnclient::BnDownload::d2lua_ov_60, 4, "n", ""),
     D2LUA_OV(61, "Bnclient.BnDownload.BnetDownloadFile", ::Bnclient::BnDownload::d2lua_ov_61, 4, "nnppnnpn", "char|FILETIME|uint8_t"),
-    D2LUA_OV(62, "Bnclient.BnDownload.BNDOWNLOAD_RecvFileFromSocket", ::Bnclient::BnDownload::d2lua_ov_62, 4, "npnnnnp", "LPCSTR|FILETIME"),
+    D2LUA_OV(62, "Bnclient.BnDownload.BNDOWNLOAD_RecvFileFromSocket", ::Bnclient::BnDownload::d2lua_ov_62, 4, "nnppnnn", "LPCSTR|FILETIME"),
 #if defined(_WIN32) || !D2_MAC_CARBON
     D2LUA_OV(63, "Bnclient.BnDownload.BNDOWNLOAD_ProcessPrepatchList", ::Bnclient::BnDownload::d2lua_ov_63, 4, "np", "int"),
 #endif

@@ -868,7 +868,12 @@ static inline uint32_t FloatToLong(int32_t lo, int32_t hi) {
 }
 
 // MSVC secure CRT variants
+#if defined(_MSC_VER)
+// The MSVC 2005 CRT has the secure _snprintf_s (with the count argument) the 1.14d code calls.
+#define __snprintf_s _snprintf_s
+#else
 #define __snprintf_s(buf, size, count, ...) snprintf(buf, size, __VA_ARGS__)
+#endif
 #define __snprintf _snprintf
 /* VC8 has _snprintf */
 /* VC8 has _vsnprintf */

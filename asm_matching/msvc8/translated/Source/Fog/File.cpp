@@ -58,105 +58,86 @@ void __stdcall CONTAINER_InitializeBuffer(void * pBuffer, int32_t nTypeSize, int
 // The crash-handler entry points, thread enumeration and wide-character path functions are Windows-only: the 1.14d Mac binary hands UTF-8 paths straight to the C library and has a Mach exception server for crashes. That code is under `#if defined(_WIN32)`.
 #if defined(_WIN32)
 void __fastcall CRASH_DumpRegisters(DWORD dwThreadId, fnCrashOutputLine pOutputCallback, ::Report * pReport) {
-    int nWritten;
-    int nChunkLen;
-    uint8_t* pStRegLoWord;
-    uint32_t iReg;
-    CRASH_DumpRegisters_Slotm6e0 uSlot6E0;
-    uint8_t* nFpuErrSelector;
-    uint8_t* nFpuDataOffset;
     CONTEXT sContext;
-    char szLineBuffer[1024];
-    bool bVar1 = DEBUG_CaptureThreadContext(dwThreadId, &sContext);
-    if (bVar1) {
-      if (sContext.ContextFlags & 0x10002) {
-        nWritten = __snprintf_s(szLineBuffer, 0x400, -1, CRASH_REGISTER_FORMAT, "EAX", D2_CONTEXT_FIELD(sContext, Eax)); // steer-ok: register-width format chosen per architecture above; the D2_ARCH_X86 string is the 1.14d one
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, CRASH_REGISTER_FORMAT, "EBX", D2_CONTEXT_FIELD(sContext, Ebx)); // steer-ok: register-width format chosen per architecture above; the D2_ARCH_X86 string is the 1.14d one
-        nWritten += nChunkLen;
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, CRASH_REGISTER_FORMAT, "ECX", D2_CONTEXT_FIELD(sContext, Ecx)); // steer-ok: register-width format chosen per architecture above; the D2_ARCH_X86 string is the 1.14d one
-        nWritten += nChunkLen;
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, CRASH_REGISTER_FORMAT, "EDX", D2_CONTEXT_FIELD(sContext, Edx)); // steer-ok: register-width format chosen per architecture above; the D2_ARCH_X86 string is the 1.14d one
-        nWritten += nChunkLen;
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, "\n");
-        nWritten += nChunkLen;
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, CRASH_REGISTER_FORMAT, "ESI", D2_CONTEXT_FIELD(sContext, Esi)); // steer-ok: register-width format chosen per architecture above; the D2_ARCH_X86 string is the 1.14d one
-        nWritten += nChunkLen;
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, CRASH_REGISTER_FORMAT, "EDI", D2_CONTEXT_FIELD(sContext, Edi)); // steer-ok: register-width format chosen per architecture above; the D2_ARCH_X86 string is the 1.14d one
-        __snprintf_s(szLineBuffer + (nWritten + nChunkLen), 0x400 - (nWritten + nChunkLen), -1, "\n\n");
-        (*pOutputCallback)(pReport, szLineBuffer);
+    char szLine[0x400];
+    if (!DEBUG_CaptureThreadContext(dwThreadId, &sContext)) {
+      return;
+    }
+    if (sContext.ContextFlags & 0x10002) {
+      int n = __snprintf_s(szLine, 0x400, -1, CRASH_REGISTER_FORMAT, "EAX", D2_CONTEXT_FIELD(sContext, Eax));
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, CRASH_REGISTER_FORMAT, "EBX", D2_CONTEXT_FIELD(sContext, Ebx));
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, CRASH_REGISTER_FORMAT, "ECX", D2_CONTEXT_FIELD(sContext, Ecx));
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, CRASH_REGISTER_FORMAT, "EDX", D2_CONTEXT_FIELD(sContext, Edx));
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, "\n");
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, CRASH_REGISTER_FORMAT, "ESI", D2_CONTEXT_FIELD(sContext, Esi));
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, CRASH_REGISTER_FORMAT, "EDI", D2_CONTEXT_FIELD(sContext, Edi));
+      __snprintf_s(szLine + n, 0x400 - n, -1, "\n\n");
+      (*pOutputCallback)(pReport, szLine);
+    }
+    if (sContext.ContextFlags & 0x10001) {
+      int n = __snprintf_s(szLine, 0x400, -1, CRASH_REGISTER_FORMAT, "EBP", D2_CONTEXT_FIELD(sContext, Ebp));
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, CRASH_REGISTER_FORMAT, "ESP", D2_CONTEXT_FIELD(sContext, Esp));
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, CRASH_REGISTER_FORMAT, "EIP", D2_CONTEXT_FIELD(sContext, Eip));
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, "%6s:0x%08x", "FLG", sContext.EFlags);
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, "\n");
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, "%6s:0x%08x", "CS", sContext.SegCs);
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, "%6s:0x%08x", "SS", sContext.SegSs);
+      __snprintf_s(szLine + n, 0x400 - n, -1, "\n\n");
+      (*pOutputCallback)(pReport, szLine);
+    }
+    if (sContext.ContextFlags & 0x10004) {
+      int n = __snprintf_s(szLine, 0x400, -1, "%6s:0x%08x", "DS", sContext.SegDs);
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, "%6s:0x%08x", "ES", sContext.SegEs);
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, "%6s:0x%08x", "FS", sContext.SegFs);
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, "%6s:0x%08x", "GS", sContext.SegGs);
+      __snprintf_s(szLine + n, 0x400 - n, -1, "\n\n");
+      (*pOutputCallback)(pReport, szLine);
+    }
+    if (sContext.ContextFlags & 0x10008) {
+      int n = __snprintf_s(szLine, 0x400, -1, "%6s:0x%08x", "CTRL", D2_CONTEXT_FIELD(sContext, FloatSave).ControlWord);
+      n += __snprintf_s(szLine + n, 0x400 - n, -1, "%6s:0x%08x", "STAT", D2_CONTEXT_FIELD(sContext, FloatSave).StatusWord);
+      __snprintf_s(szLine + n, 0x400 - n, -1, "\n");
+      (*pOutputCallback)(pReport, szLine);
+      for (uint32_t i = 0; i < 8; i++) {
+        // ST(i) is 10 bytes: the 64-bit mantissa, then the 16-bit sign and exponent.
+        uint32_t dwLow = *(uint32_t*)&D2_CONTEXT_X87_AREA(sContext)[i * 10];
+        uint32_t dwHigh = *(uint32_t*)&D2_CONTEXT_X87_AREA(sContext)[i * 10 + 4];
+        union {
+          uint32_t dwValue;
+          uint16_t wValue;
+        } uExponent;
+        uExponent.dwValue = 0;
+        uExponent.wValue = *(uint16_t*)&D2_CONTEXT_X87_AREA(sContext)[i * 10 + 8];
+        int n = __snprintf_s(szLine, 0x400, -1, "%5s%d:0x%08x 0x%08x 0x%08x", "ST", i, dwLow, dwHigh, uExponent.dwValue);
+        i++;
+        uint32_t dwLow2 = *(uint32_t*)&D2_CONTEXT_X87_AREA(sContext)[i * 10];
+        uint32_t dwHigh2 = *(uint32_t*)&D2_CONTEXT_X87_AREA(sContext)[i * 10 + 4];
+        uExponent.wValue = *(uint16_t*)&D2_CONTEXT_X87_AREA(sContext)[i * 10 + 8];
+        n += __snprintf_s(szLine + n, 0x400 - n, -1, "%5s%d:0x%08x 0x%08x 0x%08x", "ST", i, dwLow2, dwHigh2, uExponent.dwValue);
+        __snprintf_s(szLine + n, 0x400 - n, -1, "\n");
+        (*pOutputCallback)(pReport, szLine);
       }
-      if (sContext.ContextFlags & 0x10001) {
-        nWritten = __snprintf_s(szLineBuffer, 0x400, -1, CRASH_REGISTER_FORMAT, "EBP", D2_CONTEXT_FIELD(sContext, Ebp)); // steer-ok: register-width format chosen per architecture above; the D2_ARCH_X86 string is the 1.14d one
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, CRASH_REGISTER_FORMAT, "ESP", D2_CONTEXT_FIELD(sContext, Esp)); // steer-ok: register-width format chosen per architecture above; the D2_ARCH_X86 string is the 1.14d one
-        nWritten += nChunkLen;
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, CRASH_REGISTER_FORMAT, "EIP", D2_CONTEXT_FIELD(sContext, Eip)); // steer-ok: register-width format chosen per architecture above; the D2_ARCH_X86 string is the 1.14d one
-        nWritten += nChunkLen;
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, "%6s:0x%08x", "FLG", sContext.EFlags);
-        nWritten += nChunkLen;
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, "\n");
-        nWritten += nChunkLen;
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, "%6s:0x%08x", "CS", sContext.SegCs);
-        nWritten += nChunkLen;
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, "%6s:0x%08x", "SS", sContext.SegSs);
-        __snprintf_s(szLineBuffer + (nWritten + nChunkLen), 0x400 - (nWritten + nChunkLen), -1, "\n\n");
-        (*pOutputCallback)(pReport, szLineBuffer);
+      __snprintf_s(szLine, 0x400, -1, "\n");
+      (*pOutputCallback)(pReport, szLine);
+    }
+    if (sContext.ContextFlags & 0x10020) {
+      for (uint32_t i = 0; i < 8; i++) {
+        uint32_t dwWord0 = *(uint32_t*)&D2_CONTEXT_X87_AREA(sContext)[i * 16];
+        uint32_t dwWord1 = *(uint32_t*)&D2_CONTEXT_X87_AREA(sContext)[i * 16 + 4];
+        uint32_t dwWord2 = *(uint32_t*)&D2_CONTEXT_X87_AREA(sContext)[i * 16 + 8];
+        uint32_t dwWord3 = *(uint32_t*)&D2_CONTEXT_X87_AREA(sContext)[i * 16 + 12];
+        int n = __snprintf_s(szLine, 0x400, -1, "%5s%d:0x%08x 0x%08x 0x%08x 0x%08x", "XMM", i, dwWord0, dwWord1, dwWord2, dwWord3);
+        i++;
+        uint32_t dwWord0b = *(uint32_t*)&D2_CONTEXT_X87_AREA(sContext)[i * 16];
+        uint32_t dwWord1b = *(uint32_t*)&D2_CONTEXT_X87_AREA(sContext)[i * 16 + 4];
+        uint32_t dwWord2b = *(uint32_t*)&D2_CONTEXT_X87_AREA(sContext)[i * 16 + 8];
+        uint32_t dwWord3b = *(uint32_t*)&D2_CONTEXT_X87_AREA(sContext)[i * 16 + 12];
+        n += __snprintf_s(szLine + n, 0x400 - n, -1, "%5s%d:0x%08x 0x%08x 0x%08x 0x%08x", "XMM", i, dwWord0b, dwWord1b, dwWord2b, dwWord3b);
+        __snprintf_s(szLine + n, 0x400 - n, -1, "\n");
+        (*pOutputCallback)(pReport, szLine);
       }
-      if (sContext.ContextFlags & 0x10004) {
-        nWritten = __snprintf_s(szLineBuffer, 0x400, -1, "%6s:0x%08x", "DS", sContext.SegDs);
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, "%6s:0x%08x", "ES", sContext.SegEs);
-        nWritten += nChunkLen;
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, "%6s:0x%08x", "FS", sContext.SegFs);
-        nWritten += nChunkLen;
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, "%6s:0x%08x", "GS", sContext.SegGs);
-        __snprintf_s(szLineBuffer + (nWritten + nChunkLen), 0x400 - (nWritten + nChunkLen), -1, "\n\n");
-        (*pOutputCallback)(pReport, szLineBuffer);
-      }
-      if (sContext.ContextFlags & 0x10008) {
-        nWritten = __snprintf_s(szLineBuffer, 0x400, -1, "%6s:0x%08x", "CTRL", D2_CONTEXT_FIELD(sContext, FloatSave).ControlWord);
-        nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, "%6s:0x%08x", "STAT", D2_CONTEXT_FIELD(sContext, FloatSave).StatusWord);
-        __snprintf_s(szLineBuffer + (nWritten + nChunkLen), 0x400 - (nWritten + nChunkLen), -1, "\n");
-        (*pOutputCallback)(pReport, szLineBuffer);
-        nFpuErrSelector = D2_CONTEXT_X87_AREA(sContext) + 8;
-        nFpuDataOffset = D2_CONTEXT_X87_AREA(sContext) + 4;
-        iReg = 0;
-        pStRegLoWord = D2_CONTEXT_X87_AREA(sContext);
-        do {
-          *(uint32_t*)(char*)&uSlot6E0.nFpuErrOffset = (uint16_t)*(uint16_t*)nFpuErrSelector;
-          nWritten = __snprintf_s(szLineBuffer, 0x400, -1, "%5s%d:0x%08x 0x%08x 0x%08x", "ST", iReg, *(uint32_t*)pStRegLoWord, *(uint32_t*)nFpuDataOffset, uSlot6E0.nFpuErrOffset);
-          *(uint32_t*)(char*)&uSlot6E0.nFpuErrOffset = (uint16_t)*(uint16_t*)(nFpuErrSelector + 10);
-          nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, "%5s%d:0x%08x 0x%08x 0x%08x", "ST", iReg + 1, *(uint32_t*)(pStRegLoWord + 10), *(uint32_t*)(nFpuDataOffset + 10), uSlot6E0.nFpuErrOffset);
-          __snprintf_s(szLineBuffer + (nWritten + nChunkLen), 0x400 - (nWritten + nChunkLen), -1, "\n");
-          (*pOutputCallback)(pReport, szLineBuffer);
-          nFpuDataOffset += 0x14;
-          nFpuErrSelector += 0x14;
-          iReg += 2;
-          pStRegLoWord += 0x14;
-        } while (iReg < 8);
-
-        __snprintf_s(szLineBuffer, 0x400, -1, "\n");
-        (*pOutputCallback)(pReport, szLineBuffer);
-      }
-      if (sContext.ContextFlags & 0x10020) {
-        nFpuDataOffset = D2_CONTEXT_X87_AREA(sContext) + 0xc;
-        uSlot6E0.pXmmLane2 = D2_CONTEXT_X87_AREA(sContext) + 8;
-        nFpuErrSelector = D2_CONTEXT_X87_AREA(sContext) + 4;
-        iReg = 0;
-        pStRegLoWord = D2_CONTEXT_X87_AREA(sContext);
-        do {
-          nWritten = __snprintf_s(szLineBuffer, 0x400, -1, "%5s%d:0x%08x 0x%08x 0x%08x 0x%08x", "XMM", iReg, *(uint32_t*)pStRegLoWord, *(uint32_t*)nFpuErrSelector, *(uint32_t*)uSlot6E0.pXmmLane2, *(uint32_t*)nFpuDataOffset);
-          nChunkLen = __snprintf_s(szLineBuffer + nWritten, 0x400 - nWritten, -1, "%5s%d:0x%08x 0x%08x 0x%08x 0x%08x", "XMM", iReg + 1, *(uint32_t*)(pStRegLoWord + 0x10), *(uint32_t*)(nFpuErrSelector + 0x10), *(uint32_t*)(uSlot6E0.pXmmLane2 + 0x10), *(uint32_t*)(nFpuDataOffset + 0x10));
-          __snprintf_s(szLineBuffer + (nWritten + nChunkLen), 0x400 - (nWritten + nChunkLen), -1, "\n");
-          (*pOutputCallback)(pReport, szLineBuffer);
-          nFpuErrSelector += 0x20;
-          uSlot6E0.pXmmLane2 += 0x20;
-          nFpuDataOffset += 0x20;
-          iReg += 2;
-          pStRegLoWord += 0x20;
-        } while (iReg < 8);
-
-        __snprintf_s(szLineBuffer, 0x400, -1, "\n");
-        (*pOutputCallback)(pReport, szLineBuffer);
-      }
+      __snprintf_s(szLine, 0x400, -1, "\n");
+      (*pOutputCallback)(pReport, szLine);
     }
 }
 #endif

@@ -6,12 +6,11 @@
 1	Redivivus/x64/test/x64deps_test.cpp
 10	Source/Bnclient/BNNews.cpp
 1	Source/Bnclient/BNetGW.cpp
-3	Source/Bnclient/BnDownload.cpp
-17	Source/Bnclient/BnSend.cpp
-6	Source/Bnclient/Cache.cpp
+16	Source/Bnclient/BnSend.cpp
+3	Source/Bnclient/Cache.cpp
 1	Source/Bnclient/SHA1.cpp
 2	Source/Bnclient/SRP/SHA.cpp
-6	Source/Bnclient/SRP/SRP.cpp
+4	Source/Bnclient/SRP/SRP.cpp
 9	Source/Bnclient/grid.cpp
 1	Source/Bnclient/net_sid.cpp
 14	Source/D2CMP/Draw.cpp
@@ -67,8 +66,6 @@
 17	Source/D2Common/DataTbls/DataTbls.cpp
 15	Source/D2Common/DataTbls/ItemTbls.cpp
 3	Source/D2Common/DataTbls/MonsterTbls.cpp
-1	Source/D2Common/Drlg/Drlg.cpp
-1	Source/D2Common/Drlg/Maze.cpp
 2	Source/D2Common/Drlg/OutJung.cpp
 3	Source/D2Common/Drlg/OutPlace.cpp
 9	Source/D2Common/Drlg/Path.cpp
@@ -76,13 +73,12 @@
 7	Source/D2Common/Dungeon/Dungeon.cpp
 2	Source/D2Common/Inventory/Inventory.cpp
 1	Source/D2Common/Merc.cpp
-5	Source/D2Common/Path/PathWF.cpp
 4	Source/D2Common/QuestRecord/QuestRecord.cpp
 5	Source/D2Common/Stats/StatsEx.cpp
 2	Source/D2Common/Text/Text.cpp
 2	Source/D2Common/Txt/Cube.cpp
 1	Source/D2Common/Units/Missile.cpp
-8	Source/D2DDraw/Renderer/DirectDraw.cpp
+7	Source/D2DDraw/Renderer/DirectDraw.cpp
 17	Source/D2Direct3D/Renderer/Direct3D.cpp
 5	Source/D2Direct3D/Src/d3dBlocks.cpp
 4	Source/D2Direct3D/Src/d3dSmack.cpp
@@ -93,7 +89,7 @@
 10	Source/D2Game/Items/ItemMode.cpp
 1	Source/D2Game/Missiles/MissilesMode.cpp
 21	Source/D2Game/Monster/Ai/AI.cpp
-6	Source/D2Game/Monster/Ai/Baal.cpp
+4	Source/D2Game/Monster/Ai/Baal.cpp
 1	Source/D2Game/Monster/Create.cpp
 1	Source/D2Game/Monster/MonsterRegion.cpp
 1	Source/D2Game/Objects/Objects.cpp
@@ -113,7 +109,7 @@
 3	Source/D2Game/Skills/SkillNec.cpp
 15	Source/D2Game/Unit/SUNITNPC.cpp
 1	Source/D2Game/Unit/SUnitDmg.cpp
-5	Source/D2Gdi/Renderer/Windowed.cpp
+4	Source/D2Gdi/Renderer/Windowed.cpp
 1	Source/D2Glide/Renderer/Glide.cpp
 10	Source/D2Glide/Src/glBlocks.cpp
 1	Source/D2Glide/Src/glCore.cpp
@@ -128,7 +124,7 @@
 1	Source/D2Lang/Unicode/UNISYS.cpp
 9	Source/D2Launch/Launcher.cpp
 6	Source/D2Launch/Src/CharSel.cpp
-8	Source/D2Launch/Src/MainMenus.cpp
+6	Source/D2Launch/Src/MainMenus.cpp
 3	Source/D2MCPClient/Src/McpConnect.cpp
 5	Source/D2Multi/OOGUtilities.cpp
 9	Source/D2Multi/Src/ChatDlg.cpp
@@ -137,7 +133,7 @@
 2	Source/D2OpenGL/Src/COGLAGPTextures.cpp
 6	Source/D2OpenGL/Src/oglBlocks.cpp
 2	Source/D2OpenGL/Src/oglCore.cpp
-4	Source/D2OpenGL/Src/oglMac.cpp
+2	Source/D2OpenGL/Src/oglMac.cpp
 1	Source/D2OpenGL/Src/oglPerspective.cpp
 7	Source/D2OpenGL/Src/oglSmack.cpp
 3	Source/D2OpenGL/Src/oglSprite.cpp
@@ -152,7 +148,6 @@
 1	Source/D2Rave/Src/raveVertex.cpp
 1	Source/D2Server/Core/Console.cpp
 1	Source/D2Server/Core/Inifile.cpp
-3	Source/D2Server/GameTable.cpp
 2	Source/D2Uni/Src/uniCore.cpp
 1	Source/D2Uni/Src/uniEngine.cpp
 8	Source/D2Win/Src/D2Comp.cpp
@@ -164,16 +159,14 @@
 4	Source/D2Win/Src/D2WinTextBox.cpp
 5	Source/D2gfx/D2GfxHelperStrc.cpp
 12	Source/Fog/Debug.cpp
-6	Source/Fog/File.cpp
 1	Source/Fog/Skills.cpp
 1	Source/Fog/Source/SSComp.cpp
 1	Source/Fog/Src/AsyncData.cpp
 1	Source/Fog/Src/D2QSSocket.cpp
 1	Source/Fog/Src/DataArrays.cpp
-4	Source/Fog/Src/Excel/Excel.cpp
+3	Source/Fog/Src/Excel/Excel.cpp
 1	Source/Fog/Src/QServer/QServer.cpp
-1	Source/Fog/Src/QServer/QServer98.cpp
-3	Source/Fog/Src/QServer/QServerNT.cpp
+1	Source/Fog/Src/QServer/QServerNT.cpp
 4	Source/Fog/Src/String/FogString.cpp
 7	Source/MacSpecific/Source/CD2Textures/CD2Textures.cpp
 4	Source/Storm/Source/SBMP.cpp
@@ -185,4 +178,3 @@
 1	Source/Storm/Source/SSTR.cpp
 1	Source/StormMac/Win32Mac/Source/Win32/Win32_Process.cpp
 1	Source/StormMac/Win32Mac/Source/Win32/Win32_utils.cpp
-1	Source/StormMac/Win32Mac/Source/Win32/unknown_messages.cpp

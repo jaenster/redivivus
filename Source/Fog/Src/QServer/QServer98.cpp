@@ -46,294 +46,190 @@ static void __fastcall QSERVER_AllocateConnectionStruct(int nSocket, uint32_t nI
 
 // 1.14d mac: 002f57d3
 DWORD __stdcall SocketThreadMain(void * lpThreadParam) {
-    // Frame slots -1616..-1568 are ONE object: &nAddrLen is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int nAddrLen;
-      int nBucketIdx;
-      int nSocketIdx;
-      D2QServerStrc* pQServerRef;
-      int nClientStep;
-      int nClientCount;
-      SocketThreadMain_Slotm638 uSlot638;
-      SocketThreadMain_Slotm634 uSlot634;
-      sockaddr_in sClientAddr;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 48, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    CRITICAL_SECTION* lpCriticalSection;
-    uint32_t nFdIdx;
-    SOCKET socketUnused;
-    SOCKET socket;
-    BOOL BVar1;
-    D2QServerClientContainerStrc* pNewClientContainer;
-    D2QServerClientConnectionStrc* pClientIter;
-    int nClientIdx;
-    int nFdIsSetResult;
-    SOCKET socketCur;
-    D2QServerClientConnectionStrc* aScannedClientPtrs[64];
-    fd_set fsset0;
-    fd_set fsset1;
-    timeval tvSelectTimeout;
-    char aRecvBuf[1460];
+    D2QServerStrc* pQServer = (D2QServerStrc*)lpThreadParam;
+    D2QServerClientConnectionStrc* aScannedClients[64];
+    fd_set sReadSet;
+    fd_set sExceptSet;
+    timeval tvTimeout;
+    int nAddrLen;
+    sockaddr_in sClientAddr;
+    char aDiscardBuf[1460];
     char szErrBuf[100];
-    D2QServerStrc* pQServerCopy;
-    __frame0.pQServerRef = (D2QServerStrc*)lpThreadParam;
-    __frame0.nBucketIdx = 0;
-    __frame0.nClientStep = 0;
-    do {
-      __frame0.nClientCount = 0;
-      SweepExpiredHackEntries((D2QServerStrc*)lpThreadParam);
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&((D2QServerStrc*)lpThreadParam)->csClientLifecycle);
-      fsset0.fd_count = 0;
-      fsset1.fd_count = 0;
-      pClientIter = ((D2QServerStrc*)lpThreadParam)->pQServerClientList[__frame0.nBucketIdx];
-      nClientIdx = __frame0.nClientStep;
-      while (true) {
-        __frame0.nClientStep = nClientIdx;
-        if (!(pClientIter && (__frame0.nClientStep = nClientIdx - 1 , nClientIdx != 0))) {
-          break;
-        }
-
-        pClientIter = pClientIter->pNextByToken;
-        nClientIdx = __frame0.nClientStep;
+    int nBucket = 0;
+    int nSkip = 0;
+    for (;;) {
+      int nCount = 0;
+      SweepExpiredHackEntries(pQServer);
+      EnterCriticalSection(&pQServer->csClientLifecycle);
+      sReadSet.fd_count = 0;
+      sExceptSet.fd_count = 0;
+      D2QServerClientConnectionStrc* pClient = pQServer->pQServerClientList[nBucket];
+      while (pClient && nSkip--) {
+        pClient = pClient->pNextByToken;
       }
-
-      __frame0.uSlot638.nScanIdx = 0;
-      nClientIdx = __frame0.nBucketIdx;
-      do {
-        if (__frame0.uSlot638.nScanIdx >= ((D2QServerStrc*)lpThreadParam)->nConnectedClients) {
+      for (int i = 0; i < 64; ++i) {
+        if (i >= pQServer->nConnectedClients) {
           break;
         }
-
-        while (!pClientIter) {
-          pClientIter = ((D2QServerStrc*)lpThreadParam)->pQServerClientList[nClientIdx];
-          nClientIdx++;
-          if (nClientIdx == ((D2QServerStrc*)lpThreadParam)->nClientBucketCountForScan) {
-            nClientIdx = 0;
-          }
-
-          __frame0.nClientStep = 0;
-        }
-
-        __frame0.uSlot634.pScanClientLock = &pClientIter->clientLock;
-        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(__frame0.uSlot634.pScanClientLock);
-        if (pClientIter->socket != -1) {
-          IncrementClientRefCount((D2QServerStrc*)lpThreadParam, pClientIter);
-          aScannedClientPtrs[__frame0.nClientCount] = pClientIter;
-          __frame0.nClientCount++;
-          if (fsset0.fd_count < 0x40) {
-            fsset0.fd_array[fsset0.fd_count] = pClientIter->socket;
-            fsset0.fd_count++;
-          }
-          if (fsset1.fd_count < 0x40) {
-            fsset1.fd_array[fsset1.fd_count] = pClientIter->socket;
-            fsset1.fd_count++;
-          }
-
-          __frame0.nClientStep++;
-        }
-
-        pClientIter = pClientIter->pNextByToken;
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(__frame0.uSlot634.pScanClientLock);
-        __frame0.uSlot638.nScanIdx++;
-      } while (__frame0.uSlot638.nScanIdx < 0x40);
-
-      tvSelectTimeout.tv_usec = (long int)(100000 / (((D2QServerStrc*)lpThreadParam)->nConnectedClients / 64 + 1));
-      nFdIsSetResult = 0;
-      tvSelectTimeout.tv_sec = 0;
-      __frame0.nBucketIdx = nClientIdx;
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&((D2QServerStrc*)lpThreadParam)->csClientLifecycle);
-      if (__frame0.nClientCount > 0) {
-        for (; nFdIsSetResult < __frame0.nClientCount; nFdIsSetResult++) {
-          pClientIter = aScannedClientPtrs[nFdIsSetResult];
-          /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pClientIter->clientLock);
-          if (pClientIter->socket == -1) {
-            nFdIdx = 0;
-            if (fsset0.fd_count > 0) {
-              check_read_fd:
-              if (fsset0.fd_array[nFdIdx] != -1) {
-                goto next_read_fd;
-              }
-              while (nFdIdx < fsset0.fd_count - 1) {
-                fsset0.fd_array[nFdIdx] = fsset0.fd_array[nFdIdx + 1];
-                nFdIdx++;
-              }
-
-              fsset0.fd_count--;
+        if (!pClient) {
+          nSkip = 0;
+          do {
+            pClient = pQServer->pQServerClientList[nBucket];
+            if (++nBucket == pQServer->nClientBucketCountForScan) {
+              nBucket = 0;
             }
-
-            scan_except_set:
-            nFdIdx = 0;
-            if (fsset1.fd_count > 0) {
-              check_except_fd:
-              if (fsset1.fd_array[nFdIdx] != pClientIter->socket) {
-                nFdIdx++;
-                if (nFdIdx >= fsset1.fd_count) {
-                  continue;
-                }
-
-                goto check_except_fd;
+          } while (!pClient);
+        }
+        CRITICAL_SECTION* pClientLock = &pClient->clientLock;
+        EnterCriticalSection(pClientLock);
+        if (pClient->socket != INVALID_SOCKET) {
+          IncrementClientRefCount(pQServer, pClient);
+          aScannedClients[nCount++] = pClient;
+          if (sReadSet.fd_count < 64) {
+            sReadSet.fd_array[sReadSet.fd_count++] = pClient->socket;
+          }
+          if (sExceptSet.fd_count < 64) {
+            sExceptSet.fd_array[sExceptSet.fd_count++] = pClient->socket;
+          }
+          ++nSkip;
+        }
+        pClient = pClient->pNextByToken;
+        LeaveCriticalSection(pClientLock);
+      }
+      tvTimeout.tv_sec = 0;
+      tvTimeout.tv_usec = 100000 / (pQServer->nConnectedClients / 64 + 1);
+      LeaveCriticalSection(&pQServer->csClientLifecycle);
+      for (int j = 0; j < nCount; ++j) {
+        pClient = aScannedClients[j];
+        EnterCriticalSection(&pClient->clientLock);
+        if (pClient->socket == INVALID_SOCKET) {
+          uint32_t k;
+          for (k = 0; k < sReadSet.fd_count; ++k) {
+            if (sReadSet.fd_array[k] == pClient->socket) {
+              for (; k < sReadSet.fd_count - 1; ++k) {
+                sReadSet.fd_array[k] = sReadSet.fd_array[k + 1];
               }
-              while (nFdIdx < fsset1.fd_count - 1) {
-                fsset1.fd_array[nFdIdx] = fsset1.fd_array[nFdIdx + 1];
-                nFdIdx++;
+              --sReadSet.fd_count;
+              break;
+            }
+          }
+          for (k = 0; k < sExceptSet.fd_count; ++k) {
+            if (sExceptSet.fd_array[k] == pClient->socket) {
+              for (; k < sExceptSet.fd_count - 1; ++k) {
+                sExceptSet.fd_array[k] = sExceptSet.fd_array[k + 1];
               }
-
-              fsset1.fd_count--;
+              --sExceptSet.fd_count;
+              break;
             }
           }
         }
       }
-
-      socket = ((D2QServerStrc*)lpThreadParam)->aListenSockets[0];
-      if (socket != -1) {
-        if (fsset0.fd_count < 0x40) {
-          fsset0.fd_array[fsset0.fd_count] = socket;
-          fsset0.fd_count++;
+      if (pQServer->aListenSockets[0] != INVALID_SOCKET) {
+        if (sReadSet.fd_count < 64) {
+          sReadSet.fd_array[sReadSet.fd_count++] = pQServer->aListenSockets[0];
         }
-        if (fsset1.fd_count < 0x40) {
-          fsset1.fd_array[fsset1.fd_count] = socket;
-          fsset1.fd_count++;
+        if (sExceptSet.fd_count < 64) {
+          sExceptSet.fd_array[sExceptSet.fd_count++] = pQServer->aListenSockets[0];
         }
       }
-
-      /* timeval * timeout for select */ /* fd_set * exceptfds for select */ /* fd_set * writefds for select */ /* fd_set * readfds for select */ /* int nfds for select */ __frame0.uSlot634.nSelectResult = select(0x40, &fsset0, nullptr, &fsset1, &tvSelectTimeout);
-      for (nClientIdx = 0; nClientIdx < __frame0.nClientCount; nClientIdx++) {
-        pClientIter = aScannedClientPtrs[nClientIdx];
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pClientIter->clientLock);
-        RemoveClientAndClearLog((D2QServerStrc*)lpThreadParam, pClientIter);
+      int nSelected = select(64, &sReadSet, nullptr, &sExceptSet, &tvTimeout);
+      for (int j = 0; j < nCount; ++j) {
+        pClient = aScannedClients[j];
+        LeaveCriticalSection(&pClient->clientLock);
+        RemoveClientAndClearLog(pQServer, pClient);
       }
-
-      if (!__frame0.uSlot634.nSelectResult) {
-        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&((D2QServerStrc*)lpThreadParam)->csClientLifecycle);
-        nClientIdx = ((D2QServerStrc*)lpThreadParam)->aAcceptThreadStopFlags[0];
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ ((D2QServerStrc*)lpThreadParam)->aAcceptThreadStopFlags[0] = 0;
-        LeaveCriticalSection(&((D2QServerStrc*)lpThreadParam)->csClientLifecycle);
-        if (nClientIdx) {
-          /* LPCSTR lpOutputString for OutputDebugStringA */ OutputDebugStringA("Server thread close #1\n");
+      if (!nSelected) {
+        EnterCriticalSection(&pQServer->csClientLifecycle);
+        int bStop = pQServer->aAcceptThreadStopFlags[0];
+        pQServer->aAcceptThreadStopFlags[0] = 0;
+        LeaveCriticalSection(&pQServer->csClientLifecycle);
+        if (bStop) {
+          OutputDebugStringA("Server thread close #1\n");
           ErrorManager::StubHook2(0);
-          /* DWORD dwExitCode for ExitThread */ ExitThread(0);
+          ExitThread(0);
         }
-      } else if (__frame0.uSlot634.nSelectResult != -1 && (__frame0.nSocketIdx = -1 , __frame0.nClientCount >= 0)) {
-        do {
-          if (__frame0.nSocketIdx == -1) {
-            socketCur = ((D2QServerStrc*)lpThreadParam)->aListenSockets[0];
-          } else {
-            socketCur = aScannedClientPtrs[__frame0.nSocketIdx]->socket;
-          }
-
-          __frame0.uSlot634.hSocketCur = socketCur;
-          /* fd_set * param_2 for __WSAFDIsSet */ /* SOCKET param_1 for __WSAFDIsSet */ nClientIdx = __WSAFDIsSet(socketCur, &fsset1);
-          /* fd_set * param_2 for __WSAFDIsSet */ /* SOCKET param_1 for __WSAFDIsSet */ if (!nClientIdx) {
-            nClientIdx = __WSAFDIsSet(socketCur, &fsset0);
-            if (nClientIdx) {
-              if (socketCur == ((D2QServerStrc*)lpThreadParam)->aListenSockets[0]) {
-                __frame0.nAddrLen = 0x10;
-                __frame0.sClientAddr.sin_family = 0;
-                __frame0.sClientAddr.sin_port = 0;
-                __frame0.sClientAddr.sin_addr = 0;
-                memset(__frame0.sClientAddr.sin_zero, 0, sizeof(__frame0.sClientAddr.sin_zero));
-                __frame0.uSlot634.nSelectResult = 0;
-                while (true) {
-                  /* int iError for WSASetLastError */ _Wrappers::WSASetLastError(0);
-                  __frame0.uSlot638.pClientLock = &((D2QServerStrc*)lpThreadParam)->csClientLifecycle;
-                  /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(__frame0.uSlot638.pClientLock);
-                  /* int * addrlen for accept */ /* sockaddr * addr for accept */ /* SOCKET s for accept */ socket = _Wrappers::accept(socketCur, (sockaddr*)&__frame0.sClientAddr, &__frame0.nAddrLen);
-                  if (socket != -1) {
-                    break;
-                  }
-
-                  nClientIdx = WSAGetLastError();
-                  if (nClientIdx != 0x2733) {
-                    sprintf(szErrBuf, "Accept failed.  Error %d", nClientIdx);
-                    /* LPCSTR lpOutputString for OutputDebugStringA */ OutputDebugStringA("Server thread close #2\n");
-                    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(__frame0.uSlot638.pClientLock);
-                    /* DWORD dwExitCode for ExitThread */ ExitThread(0);
-                  }
-
-                  __frame0.uSlot634.nSelectResult++;
-                  if (__frame0.uSlot634.nSelectResult > 100) {
-                    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(__frame0.uSlot638.pClientLock);
-                    goto next_socket;
-                  }
-
-                  /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(__frame0.uSlot638.pClientLock);
-                }
-
-                nClientIdx = HACKL_CheckAndResetHacklistEntry((D2QServerStrc*)lpThreadParam, __frame0.sClientAddr.sin_addr);
-                if (nClientIdx) {
-                  Safesock::closeSocket(socket);
-                  /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(__frame0.uSlot638.pClientLock);
-                } else {
-                  BVar1 = IsPerIpLimitReached((D2QServerStrc*)lpThreadParam, (in_addr*)&__frame0.sClientAddr.sin_addr);
-                  if (BVar1) {
-                    CheckIfPlayerIsBannedByAddress((D2QServerStrc*)lpThreadParam, (in_addr*)&__frame0.sClientAddr.sin_addr, ".\\Src\\QServer\\QServer98.cpp", 0x138);
-                    Safesock::closeSocket(socket);
-                    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(__frame0.uSlot638.pClientLock);
-                  } else {
-                    nClientIdx = CheckIpConnectionRate((D2QServerStrc*)lpThreadParam, (in_addr*)&__frame0.sClientAddr.sin_addr);
-                    if (!nClientIdx) {
-                      LogManager::LOGMANAGER_TraceToModuleLog("HACK", "[HACKLIST] sServerThread(spamming server with reconnects)");
-                      BanIpAddress((D2QServerStrc*)lpThreadParam, ".\\Src\\QServer\\QServer98.cpp", __frame0.sClientAddr.sin_addr, 0x142);
-                      Safesock::closeSocket(socket);
-                      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(__frame0.uSlot638.pClientLock);
-                    } else {
-                      pNewClientContainer = AddClient((D2QServerStrc*)lpThreadParam, socket, __frame0.sClientAddr.sin_addr);
-                      if (((D2QServerStrc*)lpThreadParam)->pfnOnClientAcceptedHook) {
-                        ((D2QServerStrc*)lpThreadParam)->pfnOnClientAcceptedHook((D2QServerStrc*)lpThreadParam, pNewClientContainer->client.nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x91);
-                      }
-
-                      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(__frame0.uSlot638.pClientLock);
-                    }
-                  }
-                }
-              } else {
-                /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&((D2QServerStrc*)lpThreadParam)->csClientLifecycle);
-                pClientIter = FindClientBySocket((D2QServerStrc*)lpThreadParam, socketCur);
-                if (pClientIter) {
-                  lpCriticalSection = &pClientIter->clientLock;
-                  /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-                  nFdIdx = pClientIter->nBytesRead;
-                  nClientIdx = 0;
-                  if (nFdIdx <= 0x5b4) {
-                    /* int flags for recv */ /* int len for recv */ /* char * buf for recv */ /* SOCKET s for recv */ nClientIdx = recv(__frame0.uSlot634.hSocketCur, pClientIter->aRecvBuffer + nFdIdx, 0x5b4 - nFdIdx, 0);
-                  }
-
-                  /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
-                  if (nClientIdx == -1 || !nClientIdx) {
-                    CloseRemoteConnection(__frame0.pQServerRef, pClientIter->nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x192);
-                  } else {
-                    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-                    pClientIter->nBytesRead += nClientIdx;
-                    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
-                    pQServerCopy = __frame0.pQServerRef;
-                    RecvForClient(__frame0.pQServerRef, pClientIter);
-                    /* HANDLE hEvent for SetEvent */ SetEvent(pQServerCopy->hEmptyEvent);
-                  }
-                } else {
-                  /* int flags for recv */ /* int len for recv */ /* char * buf for recv */ /* SOCKET s for recv */ recv(socketCur, aRecvBuf, 0x5b4, 0);
-                }
-
-                /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&__frame0.pQServerRef->csClientLifecycle);
-                lpThreadParam = (void*)__frame0.pQServerRef;
+        continue;
+      }
+      if (nSelected == -1) {
+        continue;
+      }
+      for (int j = -1; j < nCount; ++j) {
+        SOCKET hSocket = j == -1 ? pQServer->aListenSockets[0] : aScannedClients[j]->socket;
+        if (__WSAFDIsSet(hSocket, &sExceptSet) || !__WSAFDIsSet(hSocket, &sReadSet)) {
+          continue;
+        }
+        if (hSocket == pQServer->aListenSockets[0]) {
+          nAddrLen = sizeof(sClientAddr);
+          memset(&sClientAddr, 0, sizeof(sClientAddr));
+          uint32_t nRetries = 0;
+          BOOL bDone = 0;
+          while (!bDone) {
+            _Wrappers::WSASetLastError(0);
+            EnterCriticalSection(&pQServer->csClientLifecycle);
+            SOCKET hAccepted = _Wrappers::accept(hSocket, (sockaddr*)&sClientAddr, &nAddrLen);
+            if (hAccepted == INVALID_SOCKET) {
+              int nError = WSAGetLastError();
+              if (nError != 10035) { // WSAEWOULDBLOCK
+                sprintf(szErrBuf, "Accept failed.  Error %d", nError);
+                OutputDebugStringA("Server thread close #2\n");
+                LeaveCriticalSection(&pQServer->csClientLifecycle);
+                ExitThread(0);
+              }
+              if (++nRetries > 100) {
+                LeaveCriticalSection(&pQServer->csClientLifecycle);
+                break;
+              }
+              LeaveCriticalSection(&pQServer->csClientLifecycle);
+              continue;
+            }
+            if (HACKL_CheckAndResetHacklistEntry(pQServer, sClientAddr.sin_addr)) {
+              Safesock::closeSocket(hAccepted);
+            } else if (IsPerIpLimitReached(pQServer, (in_addr*)&sClientAddr.sin_addr)) {
+              CheckIfPlayerIsBannedByAddress(pQServer, (in_addr*)&sClientAddr.sin_addr, ".\\Src\\QServer\\QServer98.cpp", 0x138);
+              Safesock::closeSocket(hAccepted);
+            } else if (!CheckIpConnectionRate(pQServer, (in_addr*)&sClientAddr.sin_addr)) {
+              LogManager::LOGMANAGER_TraceToModuleLog("HACK", "[HACKLIST] sServerThread(spamming server with reconnects)");
+              BanIpAddress(pQServer, ".\\Src\\QServer\\QServer98.cpp", sClientAddr.sin_addr, 0x142);
+              Safesock::closeSocket(hAccepted);
+            } else {
+              D2QServerClientContainerStrc* pContainer = AddClient(pQServer, hAccepted, sClientAddr.sin_addr);
+              if (pQServer->pfnOnClientAcceptedHook) {
+                pQServer->pfnOnClientAcceptedHook(pQServer, pContainer->client.nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x91);
               }
             }
+            LeaveCriticalSection(&pQServer->csClientLifecycle);
+            bDone = 1;
           }
-
-          next_socket:
-          __frame0.nSocketIdx++;
-        } while (__frame0.nSocketIdx < __frame0.nClientCount);
+        } else {
+          EnterCriticalSection(&pQServer->csClientLifecycle);
+          pClient = FindClientBySocket(pQServer, hSocket);
+          if (pClient) {
+            EnterCriticalSection(&pClient->clientLock);
+            int nReceived = 0;
+            if (pClient->nBytesRead <= sizeof(pClient->aRecvBuffer)) {
+              nReceived = recv(hSocket, pClient->aRecvBuffer + pClient->nBytesRead, sizeof(pClient->aRecvBuffer) - pClient->nBytesRead, 0);
+            }
+            LeaveCriticalSection(&pClient->clientLock);
+            if (nReceived != -1) {
+              if (nReceived) {
+                EnterCriticalSection(&pClient->clientLock);
+                pClient->nBytesRead += nReceived;
+                LeaveCriticalSection(&pClient->clientLock);
+                RecvForClient(pQServer, pClient);
+                SetEvent(pQServer->hEmptyEvent);
+              } else {
+                CloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x192);
+              }
+            } else {
+              CloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x192);
+            }
+          } else {
+            recv(hSocket, aDiscardBuf, sizeof(aDiscardBuf), 0);
+          }
+          LeaveCriticalSection(&pQServer->csClientLifecycle);
+        }
       }
-    } while (true);
-
-    next_read_fd:
-    nFdIdx++;
-    if (nFdIdx >= fsset0.fd_count) {
-      goto scan_except_set;
     }
-
-    goto check_read_fd;
 }
 
 // 1.14d mac: 002f5583
