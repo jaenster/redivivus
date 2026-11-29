@@ -860,18 +860,30 @@ BOOL __fastcall Skills_SrvDoFunc_067_Charge(::SGAMEDATA * pGame, D2UnitStrc * pU
     return 1;
 }
 
+static inline uint32_t RollSeedInline(D2SeedStrc * pSeed, int nRange) {
+    if (nRange <= 0) {
+      return 0;
+    }
+
+    if (nRange & (nRange - 1)) {
+      uint64_t nSeed = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + pSeed->nSeedHigh;
+      pSeed->nSeedHigh = (uint32_t)(nSeed >> 32);
+      pSeed->nSeedLow = (uint32_t)nSeed;
+      return (uint32_t)nSeed % nRange;
+    }
+
+    uint64_t nSeed = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + pSeed->nSeedHigh;
+    pSeed->nSeedLow = (uint32_t)nSeed;
+    pSeed->nSeedHigh = (uint32_t)(nSeed >> 32);
+    return (uint32_t)nSeed & (nRange - 1);
+}
+
 // Rolls a random physical damage value for pUnit scaled by 256. Reads min/max damage stats from the active weapon (main-hand or off-hand via INVENTORY_GetWeaponHandedness, or bare-hand stats if no weapon). Uses the unit's seed for the RNG roll. Returns the resulting damage value (fixed-point *256).
 static int32_t SKILLPAL_RollRandomDamage(D2UnitStrc * pUnit) {
     int nMinDmg;
     int nMaxDmg;
-    uint32_t nRange;
-    uint64_t nSeedHigh;
-    uint32_t nSeedLowOld;
-    D2SeedStrc newSeed;
-    D2UnitStrc* pActiveWeapon = PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit);
-    if (pActiveWeapon) {
-      nMinDmg = D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pUnit->pInventory);
-      if (nMinDmg == 2) {
+    if (PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit)) {
+      if (D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pUnit->pInventory) == 2) {
         nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
         nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
       } else {
@@ -890,32 +902,17 @@ static int32_t SKILLPAL_RollRandomDamage(D2UnitStrc * pUnit) {
       }
     }
 
-    nMinDmg *= 0x100;
-    nMaxDmg *= 0x100;
+    nMinDmg <<= 8;
+    nMaxDmg <<= 8;
     if (nMinDmg < 1) {
       nMinDmg = 0x100;
     }
+
     if (nMaxDmg <= nMinDmg) {
       nMaxDmg = nMinDmg + 0x100;
     }
 
-    nRange = nMaxDmg - nMinDmg;
-    if ((int)nRange <= 0) {
-      return nMinDmg;
-    }
-
-    nSeedLowOld = pUnit->sSeed.nSeedLow;
-    nSeedHigh = (uint64_t)pUnit->sSeed.nSeedHigh;
-    if (nRange & nRange - 1) {
-      newSeed = (D2SeedStrc)((uint64_t)nSeedLowOld * 0x6ac690c5 + nSeedHigh);
-      pUnit->sSeed.nSeedHigh = newSeed.nSeedHigh;
-      pUnit->sSeed.nSeedLow = newSeed.nSeedLow;
-      return (int)(newSeed.nSeedLow % nRange) + nMinDmg;
-    }
-
-    newSeed = (D2SeedStrc)((uint64_t)nSeedLowOld * 0x6ac690c5 + nSeedHigh);
-    pUnit->sSeed = newSeed;
-    return (nRange - 1 & newSeed.nSeedLow) + nMinDmg;
+    return RollSeedInline(&pUnit->sSeed, nMaxDmg - nMinDmg) + nMinDmg;
 }
 
 // Server strike function for Paladin skill index 35 (Zeal-tier elemental strike). Performs a to-hit check against the current skill target, then calculates fire, cold, and lightning damage from skill calc[0..2], applies passive elemental mastery bonuses to each element, cycles the hit-class through three states (0x20/0x30/0x40) via SKILL_GetParam1/SetParam1, and calls DAMAGE_CalculateAndApplyDamage.
