@@ -230,7 +230,7 @@ static void __stdcall DAMAGE_ApplyPoison(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
 
     D2StatListExStrc* pPoisonStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, STATE_poison);
     ::SGAMEDATA* pGame = SUnit::GetGamePointer(pUnit);
-    if ((!pUnit2 ? UNIT_COUNT : pUnit2->eUnitType) == UNIT_MONSTER) {
+    if (GetTypeInline(pUnit2) == UNIT_MONSTER) {
       GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_STATREGEN, 0);
       GAME::Event::SetEvent(pGame, pUnit2, 3, pGame->dwGameFrame + 1, 0, 0);
     }
@@ -280,7 +280,7 @@ static void __stdcall DAMAGE_ApplyBurning(D2UnitStrc * pUnit, D2UnitStrc * pUnit
 
     D2StatListExStrc* pBurnStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, STATE_burning);
     ::SGAMEDATA* pGame = SUnit::GetGamePointer(pUnit);
-    if ((!pUnit2 ? UNIT_COUNT : pUnit2->eUnitType) == UNIT_MONSTER) {
+    if (GetTypeInline(pUnit2) == UNIT_MONSTER) {
       GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_STATREGEN, 0);
       GAME::Event::SetEvent(pGame, pUnit2, 3, pGame->dwGameFrame + 1, 0, 0);
     }
@@ -448,7 +448,7 @@ static void __stdcall DAMAGE_ApplyFreeze(D2UnitStrc * pUnit, int32_t nFreezeFram
     if (DAMAGE_GetMonsterColdEffect(pGame, pUnit2) >= 0) {
       return;
     }
-    if ((!pUnit2 ? UNIT_COUNT : pUnit2->eUnitType) == UNIT_MONSTER) {
+    if (GetTypeInline(pUnit2) == UNIT_MONSTER) {
       const uint8_t nDifficulty = pGame->nDifficulty;
       const int nFreezeDivisor = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficulty)->MonsterFreezeDivisor;
       if (!nFreezeDivisor) {

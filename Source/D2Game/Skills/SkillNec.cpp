@@ -1742,7 +1742,7 @@ BOOL __fastcall Skills_SrvDoFunc_062_BonePrison(::SGAMEDATA * pGame, D2UnitStrc 
           pFirstMinion = pMinion;
           Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, D2Common::Units::GetGUID(pUnit), D2Common::Units::GetType(pUnit), 0, 1);
         } else {
-          Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, !pFirstMinion ? -1 : pFirstMinion->nUnitGUID, !pFirstMinion ? UNIT_COUNT : pFirstMinion->eUnitType, 0, 0);
+          Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, GetGUIDInline(pFirstMinion), GetTypeInline(pFirstMinion), 0, 0);
           Ai::AiGeneral::AddMinionToList(pGame, pFirstMinion, pMinion);
         }
 

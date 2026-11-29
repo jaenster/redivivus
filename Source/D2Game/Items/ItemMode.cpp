@@ -4541,9 +4541,7 @@ BOOL __fastcall SERVER_Swap2HandItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
     return 0;
 }
 
-static inline eD2PlayerAnimMode GetAnimModeInline(D2UnitStrc * pUnit) {
-    return !pUnit ? Death : pUnit->eAnimMode.ePlayerMode;
-}
+using ::D2Common::Units::GetAnimModeInline;
 
 // Server-side: equips the item nItemGUID onto body slot eTargetBodyLoc for pUnit, specifically handling the weapon/shield arm-swap case (L_ARM<->R_ARM). Validates the item exists and is in the cursor/GetHit state, that the equip action resolves to slot type 7, and equip requirements pass. Frees the conflicting arm slot: unequips the existing arm item, places it back into the inventory grid (or fails), then equips the new item to the target slot, updating socketed stats, weapon skills, body-loc, page, and item command flags, and recalculates equipped item states. Writes a result token into pOutToken->nToken (1 = blocked). Returns 1 on full success, 0 otherwise; halts (Fog error) on null game/unit or inventory inconsistency.
 // @sourcefile .\ITEMS\ItemMode.cpp
@@ -5541,9 +5539,7 @@ BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
     exit(-1);
 }
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    return !pUnit ? -1 : pUnit->nUnitGUID;
-}
+using ::D2Common::Units::GetGUIDInline;
 
 // Server-side item-repair interaction handler. Given a cursor item and a Horadric Cube (nCubeGUID), validates that the cube is open and in the player's inventory (not while trading), then moves the cursor item into the cube page via SERVER_ItemToInventory. Sets *eResult=1 on soft failure (item not found, wrong mode). Returns 1 on successful placement, 0 otherwise. Halts fatally on null pGame/pUnit.
 // @sourcefile .\ITEMS\ItemMode.cpp

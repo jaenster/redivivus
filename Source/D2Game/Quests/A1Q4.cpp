@@ -1140,7 +1140,7 @@ void __fastcall Objects_InitFn06_CairnStone(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheSearchForCain);
     if (pQuestData) {
       D2UnitStrc* pObjectUnit = pInitArg->pObject;
-      int32_t nClassId = !pObjectUnit ? -1 : pObjectUnit->nClassId;
+      int32_t nClassId = GetClassIdInline(pObjectUnit);
       D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
       if (pQuestData->bIsNotIntroduction && !pA1Q4Data->sSub.bStonesRestorePending) {
         if (pA1Q4Data->sSub.bStonesSolved) {

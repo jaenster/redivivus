@@ -489,7 +489,7 @@ void __fastcall QUEST_OnPlayerDisconnect(::SGAMEDATA * pGame, D2UnitStrc * pPlay
     for (D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pItem; pItem = pNextItem) {
       pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem);
       D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
-      D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pCarriedItem ? -1 : pCarriedItem->nClassId);
+      D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pCarriedItem));
       if (pItemTxt && pItemTxt->bQuest) {
         D2QuestDataStrc* pMatchedQuestData = GetQuestDataInline(pGame, (eD2QuestsInternal)(pItemTxt->bQuest - 1));
         questArg2.pTarget = pCarriedItem;
@@ -2879,7 +2879,7 @@ BOOL __fastcall Q32_CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
       for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; ++nRoomIndex) {
         for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
-          if ((!pIterUnit ? UNIT_COUNT : pIterUnit->eUnitType) == UNIT_MONSTER && (!pIterUnit ? -1 : pIterUnit->nClassId) == 0x1b2 && (!pIterUnit ? Death : pIterUnit->eAnimMode.ePlayerMode) == Kick) {
+          if (GetTypeInline(pIterUnit) == UNIT_MONSTER && GetClassIdInline(pIterUnit) == 0x1b2 && GetAnimModeInline(pIterUnit) == Kick) {
             return 1;
           }
         }

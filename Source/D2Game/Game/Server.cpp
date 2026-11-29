@@ -1708,7 +1708,7 @@ void __fastcall RemoveObject(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
       }
 
       if (pUnitRoom == pRoom) {
-        SCmd::NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT(pClient, 10, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
+        SCmd::NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT(pClient, 10, GetTypeInline(pUnit), GetGUIDInline(pUnit));
         return;
       }
     }

@@ -1306,7 +1306,7 @@ uint32_t __fastcall UNITS_CheckIfCanAttackTarget(::SGAMEDATA * pGame, D2UnitStrc
       }
     }
 
-    while ((pTarget ? pTarget->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
+    while (GetTypeInline(pTarget) == UNIT_MONSTER) {
       D2UnitStrc* pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pTarget);
       if (!pOwnerUnit || pOwnerUnit == pTarget) {
         break;

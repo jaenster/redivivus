@@ -1356,7 +1356,7 @@ static BOOL __stdcall SCMD_ShouldSendPartyLifeUpdate(D2UnitStrc * pTarget, int32
     }
 
     D2PartyDataStrc* pPartyData = pPlayerData->pPartyData;
-    int nUnitGUID = !pTarget ? -1 : pTarget->nUnitGUID;
+    int nUnitGUID = GetGUIDInline(pTarget);
     BOOL bFound = FALSE;
     while (!bFound) {
       if (!pPartyData) {

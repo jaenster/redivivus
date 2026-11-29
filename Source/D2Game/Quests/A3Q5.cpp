@@ -556,7 +556,7 @@ void __fastcall Q22_TrackCouncilKill(::SGAMEDATA * pGame, D2UnitStrc * pKillerUn
       return;
     }
 
-    int nKillerGUID = !pKillerUnit ? -1 : pKillerUnit->nUnitGUID;
+    int nKillerGUID = GetGUIDInline(pKillerUnit);
     for (int i = 0; i < pQuestSpecificData->nCouncilKillCount; ++i) {
       if (pQuestSpecificData->anCouncilKillerGUIDs[i] == nKillerGUID) {
         return;

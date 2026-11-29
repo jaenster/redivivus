@@ -1708,7 +1708,7 @@ BOOL __fastcall Missiles_SrvHitFunc_ChainPierceWithBounce(::SGAMEDATA * pGame, D
     }
 
     D2UnitStrc* pPrevious = pTarget;
-    pTarget = SKILLS::SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pOwnerUnit, nX, nY, nRange, 0x88583, !pTarget ? -1 : pTarget->nUnitGUID, nullptr);
+    pTarget = SKILLS::SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pOwnerUnit, nX, nY, nRange, 0x88583, GetGUIDInline(pTarget), nullptr);
     if (!pTarget) {
       return 3;
     }

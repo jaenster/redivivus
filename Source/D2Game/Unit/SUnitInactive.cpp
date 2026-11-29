@@ -951,7 +951,7 @@ BOOL __fastcall SUNITINACTIVE_CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, D2Ro
 
     if (pTargetRoom) {
       for (D2UnitStrc* pUnit = pTargetRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-        if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->nClassId == nClassId && SUnit::CheckForModeZeroDeath(pUnit)) {
+        if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->nClassId == nClassId && SUnit::CheckForModeZeroDeath(pUnit)) {
           return TRUE;
         }
       }
