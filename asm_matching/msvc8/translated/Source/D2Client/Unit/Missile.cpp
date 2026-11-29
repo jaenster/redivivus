@@ -7953,22 +7953,7 @@ void __fastcall MISSILE_CltDoFn33_TaintedSunControl(D2UnitStrc * pUnit) {
     0x0
 }; D2_STATIC_GUARD(gaMissile033AngleLookupTableY, "D2Client::UNIT::Missile::MISSILE_CltDoFn33_TaintedSunControl::gaMissile033AngleLookupTableY");
 
-    int nAbsOffset;
-    int nAbsOffsetY;
-    D2UnitStrc* pNewMissile;
-    int32_t nParentGUID;
-    D2UnitStrc* pHoradricObj;
-    D2LightMapStrc* pLightMap;
-    int nRandOffsetY;
-    int nRandOffsetX;
-    D2SkillArgStrc sSkillArg;
-    int nMissileCount;
-    int nPosY;
-    int nPosX;
-    eD2UnitType eUnitType;
-    int32_t nLightRadius;
-    int32_t nCurrentFrame;
-    nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
+    int32_t nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
     int nSpreadIdx = 0;
     for (nSpreadIdx = 0; nSpreadIdx < 4; ++nSpreadIdx) {
       if (nCurrentFrame > gaMissile033AngleLookupTableY[nSpreadIdx * 3]) {
@@ -7976,26 +7961,11 @@ void __fastcall MISSILE_CltDoFn33_TaintedSunControl(D2UnitStrc * pUnit) {
       }
     }
 
-    if (!(nCurrentFrame % gaMissile033AngleLookupTableY[nSpreadIdx * 3 + 1])) {
-      D2SeedStrc DVar1;
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nPosX = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nPosX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nPosX = 0;
-      }
+    if (nCurrentFrame % gaMissile033AngleLookupTableY[nSpreadIdx * 3 + 1] == 0) {
+      int nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+      int nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
 
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nPosY = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nPosY = 0;
-      }
-
+      D2SkillArgStrc sSkillArg;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 1;
       sSkillArg.pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
@@ -8003,63 +7973,47 @@ void __fastcall MISSILE_CltDoFn33_TaintedSunControl(D2UnitStrc * pUnit) {
       D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      for (nMissileCount = 0; nMissileCount < gaMissile033AngleLookupTableY[nSpreadIdx * 3 + 2]; nMissileCount++) {
-        DVar1 = D2_SEED_NEXT(pUnit->sSeed);
-        nRandOffsetX = DVar1.nSeedLow % 10 - 5;
-        pUnit->sSeed.nSeedHigh = DVar1.nSeedHigh;
-        pUnit->sSeed.nSeedLow = DVar1.nSeedLow;
-        nAbsOffset = nRandOffsetX;
-        if (nRandOffsetX < 0) {
-          nAbsOffset = -nRandOffsetX;
-        }
-        if (nAbsOffset < 2) {
+      for (int nMissileCount = 0; nMissileCount < gaMissile033AngleLookupTableY[nSpreadIdx * 3 + 2]; ++nMissileCount) {
+        D2SeedStrc sSeed = D2_SEED_NEXT(pUnit->sSeed);
+        int nRandOffsetX = sSeed.nSeedLow % 10 - 5;
+        pUnit->sSeed.nSeedHigh = sSeed.nSeedHigh;
+        pUnit->sSeed.nSeedLow = sSeed.nSeedLow;
+        if ((nRandOffsetX < 0 ? -nRandOffsetX : nRandOffsetX) < 2) {
           nRandOffsetX = 5;
         }
 
-        DVar1 = D2_SEED_NEXT_VAL(DVar1);
-        pUnit->sSeed = DVar1;
-        nRandOffsetY = DVar1.nSeedLow % 10 - 5;
-        nAbsOffsetY = nRandOffsetY;
-        if (nRandOffsetY < 0) {
-          nAbsOffsetY = -nRandOffsetY;
-        }
-        if (nAbsOffsetY < 2) {
+        sSeed = D2_SEED_NEXT_VAL(sSeed);
+        pUnit->sSeed = sSeed;
+        int nRandOffsetY = sSeed.nSeedLow % 10 - 5;
+        if ((nRandOffsetY < 0 ? -nRandOffsetY : nRandOffsetY) < 2) {
           nRandOffsetY = 5;
         }
 
-        sSkillArg.nY = nPosY + nRandOffsetY * 2;
-        sSkillArg.nX = nPosX + nRandOffsetX * 2;
-        pNewMissile = Missile::MakeMissile(&sSkillArg);
+        sSkillArg.nX = nPosX + 2 * nRandOffsetX;
+        sSkillArg.nY = nPosY + 2 * nRandOffsetY;
+        D2UnitStrc* pNewMissile = Missile::MakeMissile(&sSkillArg);
         if (pNewMissile) {
-          nParentGUID = D2Common::Units::GetGUID(pUnit);
-          D2Common::Units::Missile::SetTargetX(pNewMissile, nParentGUID);
+          D2Common::Units::Missile::SetTargetX(pNewMissile, D2Common::Units::GetGUID(pUnit));
         }
       }
     }
-    if (nCurrentFrame < 0x19) {
-      nLightRadius = 3;
-      D2Common::Units::Missile::SetTargetX(pUnit, 3);
-    } else {
-      if (nCurrentFrame >= 0x4b) {
-        goto attach_horadric_light;
-      }
 
-      nLightRadius = 2;
+    if (nCurrentFrame < 0x19) {
+      D2Common::Units::Missile::SetTargetX(pUnit, 3);
+    } else if (nCurrentFrame < 0x4b) {
       D2Common::Units::Missile::SetTargetX(pUnit, 2);
     }
 
-    attach_horadric_light:
     if (nCurrentFrame <= 1) {
-      nLightRadius = D2Common::Units::Missile::GetTargetY(pUnit);
-      pHoradricObj = CUnit::UNITS_FindClientSideUnit(nLightRadius, UNIT_OBJECT);
+      D2UnitStrc* pHoradricObj = CUnit::UNITS_FindClientSideUnit(D2Common::Units::Missile::GetTargetY(pUnit), UNIT_OBJECT);
       if (pHoradricObj) {
         Engine::Gfx::GFX_AddOverlayToUnit(pHoradricObj, OVERLAY_horadric_light, 3, 0, 0, 0, 0, 0);
         if (!pHoradricObj->uSideData.pClientSide.pLight) {
-          pLightMap = Draw::LightMap::AllocLightMap(pHoradricObj, 2, 0x3c, 0xff, 0xff, 0xff, 0xff);
-          pHoradricObj->uSideData.pClientSide.pLight = pLightMap;
+          pHoradricObj->uSideData.pClientSide.pLight = Draw::LightMap::AllocLightMap(pHoradricObj, 2, 0x3c, 0xff, 0xff, 0xff, 0xff);
         }
       }
     }
+
     MISSILE_CltDoFn01_BasicMissile(pUnit);
 }
 
