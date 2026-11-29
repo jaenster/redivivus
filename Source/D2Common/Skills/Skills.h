@@ -697,10 +697,10 @@ struct D2SkillDescTxt {
     /* 0x048 */ uint8_t dsc2line[4];
     /* 0x04C */ uint8_t dsc3line[7];
     /* 0x053 */ uint8_t field_0x53;
-    /* 0x054 */ short desctexta[6];
+    /* 0x054 */ uint16_t desctexta[6];
     /* 0x060 */ short dsc2texta[4];
     /* 0x068 */ short dsc3texta[7];
-    /* 0x076 */ short desctextb[6];
+    /* 0x076 */ uint16_t desctextb[6];
     /* 0x082 */ short dsc2textb[4];
     /* 0x08A */ short dsc3textb[7];
     /* 0x098 */ uint32_t desccalca[6];
