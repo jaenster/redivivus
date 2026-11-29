@@ -21355,8 +21355,6 @@ BOOL __fastcall SKILL_CastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int
 
 // 1.14d mac: 0025cc00
 BOOL __fastcall MONSTERAI_CastItemEffectSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSubSkill, uint32_t nCoordX, uint32_t nCoordY, int32_t nParam2) {
-    eD2UnitType eOutUnitType;
-    int32_t nOutGUID;
     if (!pUnit) {
       return 0;
     }
@@ -21366,22 +21364,25 @@ BOOL __fastcall MONSTERAI_CastItemEffectSkill(D2UnitStrc * pUnit, eD2Skills eSki
       return 0;
     }
 
-    uint32_t nOutSP1X = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable);
-    if (nOutSP1X) {
+    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)) {
       return 0;
     }
 
-    uint32_t nOutSP1Y = nOutSP1X;
-    int32_t bCast = AI_Monster_CastItemEffectSkill(pGame, pUnit, eSkill, nSubSkill, nullptr, (int16_t)nCoordX, (int16_t)nCoordY, &eOutUnitType, &nOutGUID, &nOutSP1Y, &nOutSP1X, nParam2);
-    if (!bCast) {
+    eD2UnitType eOutUnitType;
+    int32_t nOutGUID;
+    uint32_t nOutX = 0;
+    uint32_t nOutY = 0;
+    if (!AI_Monster_CastItemEffectSkill(pGame, pUnit, eSkill, nSubSkill, nullptr, (int16_t)nCoordX, (int16_t)nCoordY, &eOutUnitType, &nOutGUID, &nOutX, &nOutY, nParam2)) {
       return 0;
     }
 
-    uint32_t nEffectiveX = nOutSP1Y;
-    uint32_t nEffectiveY = nOutSP1X;
-    if (!nOutSP1Y) {
+    uint32_t nEffectiveX = nOutX;
+    uint32_t nEffectiveY;
+    if (!nEffectiveX) {
       nEffectiveX = nCoordX;
       nEffectiveY = nCoordY;
+    } else {
+      nEffectiveY = nOutY;
     }
 
     UNIT::SUnitMsg::UnitQueuePacket0x9A(pUnit, eSkill, (uint8_t)nSubSkill, (uint16_t)nEffectiveX, (uint16_t)nEffectiveY, (uint8_t)nParam2);
