@@ -6656,8 +6656,6 @@ void __stdcall UI_InitializeStatDescriptionPointers() {
 
 // Control-configuration panel geometry: the list box, its scroll track and the visible line count.
 #define UI_CTRLCFG_LIST_TOP() ((WindowSizeY - 0x1a4) / 2)
-#define UI_CTRLCFG_PANEL_LEFT() ((ScreenSizeX - 0x26c) / 2)
-#define UI_CTRLCFG_PANEL_RIGHT() (UI_CTRLCFG_PANEL_LEFT() + (ScreenSizeX - UI_CTRLCFG_PANEL_LEFT() * 2))
 #define UI_CTRLCFG_TRACK_TOP() (UI_CTRLCFG_LIST_TOP() + 0x2f)
 #define UI_CTRLCFG_TRACK_BOTTOM() (UI_CTRLCFG_LIST_TOP() + 0x125)
 #define UI_CTRLCFG_THUMB_HEIGHT() (gnUICtrlConfigScrollMaxLines * 12)
@@ -6744,15 +6742,14 @@ void __fastcall UI_ScrollConfigListHorizontal(int32_t nSteps) {
     const int nSelectedRow = g_ControlConfigUIState;
     int nScrollOffset = gnUICtrlConfigScrollOffset;
     if (nSelectedRow < nScrollOffset) {
-      const int nTrackTop = UI_CTRLCFG_TRACK_TOP();
       gnUICtrlConfigScrollOffset = nSelectedRow;
-      gnUICtrlConfigScrollPosition = nSelectedRow * UI_CTRLCFG_TRACK_SPAN() / UI_GetControlConfigRowCount() + nTrackTop;
+      gnUICtrlConfigScrollPosition = UI_CTRLCFG_TRACK_SPAN() * nSelectedRow / UI_GetControlConfigRowCount() + UI_CTRLCFG_TRACK_TOP();
       return;
     }
 
     while (true) {
       int nLastVisibleRow = nScrollOffset;
-      for (int nLine = 0; nLastVisibleRow < nRowCount && nLine < 0xf; nLine++) {
+      for (int nLine = 0; nLastVisibleRow < nRowCount && nLine < UI_CTRLCFG_VISIBLE_LINES(); nLine++) {
         nLastVisibleRow++;
       }
 
@@ -6780,7 +6777,7 @@ static int32_t UI_GetControlConfigRowAtY(int32_t nMouseY) {
     if (nCurRow < nRowCount) {
       int nRowY = UI_CTRLCFG_LIST_TOP() + 0x3a;
       do {
-        if (nLine >= 0xf) {
+        if (nLine >= UI_CTRLCFG_VISIBLE_LINES()) {
           break;
         }
         if (nMouseY <= nRowY) {
