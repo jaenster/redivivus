@@ -5729,35 +5729,15 @@ int __fastcall MISSILESMODE_SrvDoFn25_EruptionCenter(::SGAMEDATA * pGame, D2Unit
 // Per-tick server update: every Param1 frames (minimum 1) spawns SubMissile1 at the missile's current position via SKILLS_CreateMissileAtTarget using the owning unit and missile's skill+level. Delegates to SrvDoFunc_001.
 // 1.14d mac: 001cefbb
 int __fastcall MISSILESMODE_SrvDoFn26_Vines(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int32_t nRemainingFrames;
-    uint32_t nY;
-    uint32_t nX;
-    eD2Skills eSkill;
-    D2UnitStrc* pOwner;
-    int nMissileId;
-    eMissilesId pSubMissileId;
-    D2MissilesTxt* pMissileTxt;
-    pMissileTxt = 0;
-    if (pUnit) {
-      nMissileId = pUnit->nClassId;
-      pMissileTxt = GetMissilesTxtInline(nMissileId);
-    }
-    if (!pMissileTxt) {
-      return 2;
-    }
-    if (!pMissileTxt->SubMissile1) {
+    D2MissilesTxt* pMissileTxt = GetMissilesTxtInline(GetClassIdInline(pUnit));
+    if (!pMissileTxt || pMissileTxt->SubMissile1 == 0) {
       return 2;
     }
 
-    nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-    nMissileId = pMissileTxt->Param1;
-    if (nMissileId < 1) {
-      nMissileId = 1;
-    }
-    if (!(nRemainingFrames % nMissileId)) {
-      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pGame, UNIT::SUnit::GetOwnerUnit(pGame, pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit), (eMissilesId)pMissileTxt->SubMissile1, nX, nY);
+    const int nFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
+    const int nInterval = pMissileTxt->Param1 >= 1 ? pMissileTxt->Param1 : 1;
+    if (!(nFrames % nInterval)) {
+      SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pGame, UNIT::SUnit::GetOwnerUnit(pGame, pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit), (eMissilesId)pMissileTxt->SubMissile1, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
     }
 
     return MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
