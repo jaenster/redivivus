@@ -3694,7 +3694,7 @@ void __fastcall AITACTICS_SetPathOverrides(D2UnitStrc * pUnit, int32_t nPathType
 
 // Tail-calls StartMonsterMove (already fixed to return int32_t) as its final statement and drops the result.
 // 1.14d mac: 001a249c
-int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nRadius) {
+int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t nRadius) {
     int nX;
     int nY;
     eD2UnitType eUnitType = pUnit->eUnitType;
@@ -3719,11 +3719,11 @@ int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
     int nOffsetY;
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (D2_SeedRoll(pSeed) & 1) {
-      nOffsetX = (uint8_t)nRadius;
-      nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, (uint8_t)nRadius);
+      nOffsetX = nRadius;
+      nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRadius);
     } else {
-      nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, (uint8_t)nRadius);
-      nOffsetY = (uint8_t)nRadius;
+      nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRadius);
+      nOffsetY = nRadius;
     }
 
     if (D2_SeedRoll(pSeed) & 1) {
@@ -15375,21 +15375,13 @@ void __fastcall AITHINK_Fn1_Baboon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
 // QuillRat melee-range AI tick (Function1 slot). Checks for a pending AI command unit; if found, transitions via CalledOnEndAiFunction1(5) and frees. If already engaged in combat or currently attacking, ends with mode 4 or 5. When outside attack range (MonStats aMinHP/aMaxHP-derived field per difficulty), rolls a RNG walk toward target with a min-walk-speed clamp; when inside range, calls CalledOnEndAiFunction1(5) to trigger attack. Uses pAiParam->pMonStats TreasureClass offsets as difficulty-scaled range/speed/chance params.
 // 1.14d mac: 0028ed0f
 void __fastcall AITHINK_Fn1_QuillRat(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    int32_t nWalkResult;
-    D2MonStatsTxt* pMonStats;
-    pMonStats = pAiParam->pMonStats;
-    int nDistanceToTarget;
-    nDistanceToTarget = pAiParam->nDistanceToTarget;
-    D2UnitStrc* pTarget;
-    pTarget = pAiParam->pTarget;
-    int bEngaged;
-    bEngaged = pAiParam->bEngagedInCombat;
-    D2MonsterAiCmdStrc* nAiCmd;
-    nAiCmd = Ai::AiGeneral::GetAiCmd(pUnit);
-    if (nAiCmd) {
-      D2UnitStrc* pPendingTarget;
-      pPendingTarget = UNIT::SUnit::FindUnitFromTable(pGame, nAiCmd->nCmdArg[1], nAiCmd->nCmdArg[2]);
-      if (pPendingTarget) {
+    int nDistanceToTarget = pAiParam->nDistanceToTarget;
+    int bEngaged = pAiParam->bEngagedInCombat;
+    D2UnitStrc* pTarget = pAiParam->pTarget;
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::GetAiCmd(pUnit);
+    if (pAiCmd) {
+      if (UNIT::SUnit::FindUnitFromTable(pGame, pAiCmd->nCmdArg[1], pAiCmd->nCmdArg[2])) {
         AI_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
         Ai::AiGeneral::FreeAi(pGame, pUnit);
         return;
@@ -15397,42 +15389,41 @@ void __fastcall AITHINK_Fn1_QuillRat(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
       Ai::AiGeneral::FreeAi(pGame, pUnit);
     }
+
     if (bEngaged) {
       AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
       return;
     }
 
-    BOOL bEngagedInCombat;
-    bEngagedInCombat = MONSTERAI_IsMonsterAttacking(pUnit);
-    if (bEngagedInCombat) {
+    if (MONSTERAI_IsMonsterAttacking(pUnit)) {
       AI_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
       return;
     }
-    if (nDistanceToTarget >= pMonStats->aip[0][pGame->nDifficulty]) {
-      wander:
-      uint32_t nPackedTarget = (uint32_t)((uintptr_t)pTarget >> 8) & 0xffffffu;
-      if (pMonStats->aip[3][pGame->nDifficulty] < 3) {
-        nPackedTarget = (nPackedTarget << 8) | (uint32_t)(uint8_t)3;
-      } else {
-        nPackedTarget = (nPackedTarget << 8) | (uint32_t)(uint8_t)(char)pMonStats->aip[3][pGame->nDifficulty];
-      }
 
-      WalkRandomOffset(pGame, pUnit, nPackedTarget);
-      return;
-    }
-
-    uint32_t DVar1 = D2_SeedRoll(&pUnit->sSeed);
-    if ((int)(DVar1 % 100) >= (int)pMonStats->aip[1][pGame->nDifficulty]) {
-      nWalkResult = WalkTowardsUnitOffset(pGame, pUnit, pTarget, (uint8_t)pMonStats->aip[3][pGame->nDifficulty], 1);
-      if (nWalkResult) {
+    if (nDistanceToTarget < pMonStats->aip[0][pGame->nDifficulty]) {
+      if ((int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
+        AI_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
         return;
       }
-      if (nDistanceToTarget >= 4) {
-        goto wander;
+
+      if (WalkTowardsUnitOffset(pGame, pUnit, pTarget, (uint8_t)pMonStats->aip[3][pGame->nDifficulty], 1)) {
+        return;
+      }
+
+      if (nDistanceToTarget < 4) {
+        AI_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+        return;
       }
     }
 
-    AI_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
+    uint8_t nWalkDistance;
+    if (pMonStats->aip[3][pGame->nDifficulty] < 3) {
+      nWalkDistance = 3;
+    } else {
+      nWalkDistance = (uint8_t)pMonStats->aip[3][pGame->nDifficulty];
+    }
+
+    WalkRandomOffset(pGame, pUnit, nWalkDistance);
 }
 
 // 1.14d mac: 0028ee88
