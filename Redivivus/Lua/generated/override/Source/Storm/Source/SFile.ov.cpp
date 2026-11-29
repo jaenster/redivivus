@@ -24,14 +24,14 @@ namespace Storm::Source::SFile { constexpr auto d2lua_ov_14100 = &SFILE_GetStrea
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14101 = &SFILE_HandleAsyncReadError; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14102 = &SFILE_BuildDefaultBasePath; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14103 = &SFILE_CheckArchiveHandle; }
-namespace Storm::Source::SFile { constexpr auto d2lua_ov_14104 = &SFILE_FileExistsOnDisk; }
+namespace Storm::Source::SFile { constexpr auto d2lua_ov_14104 = &SFILE_CheckFileExists; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14105 = &SFILE_CheckFileHandle; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14106 = &SFILE_CheckForCdRom; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14107 = &SFILE_ConvertRelativePathName; }
-namespace Storm::Source::SFile { constexpr auto d2lua_ov_14108 = &SFILE_FindFileOnDisk; }
-namespace Storm::Source::SFile { constexpr auto d2lua_ov_14109 = &SFILE_EnsureHashSource; }
+namespace Storm::Source::SFile { constexpr auto d2lua_ov_14108 = &SFILE_CheckFileExistsOnDisk; }
+namespace Storm::Source::SFile { constexpr auto d2lua_ov_14109 = &SFILE_Initialize; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14110 = &SFileAuthenticateArchiveEx; }
-namespace Storm::Source::SFile { constexpr auto d2lua_ov_14111 = &SFILE_ComputeFileHash; }
+namespace Storm::Source::SFile { constexpr auto d2lua_ov_14111 = &SFileCalcFileCrc; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14112 = &SFileRegisterLoadNotifyProc; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14113 = &SFileDdaInitialize; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14114 = &SFILE_SetArchivePriority; }
@@ -113,11 +113,11 @@ namespace Storm::Source::SFile { constexpr auto d2lua_ov_14189 = &SFILE_InsertFi
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14190 = &SFILE_CompareFileRecord3; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14191 = &LINKEDLIST_UnlinkSelf_Unref_00417e50; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14192 = &TSList_UnlinkNode_00417e90; }
-namespace Storm::Source::SFile { constexpr auto d2lua_ov_14193 = &SFILE_SearchFileInArchives; }
+namespace Storm::Source::SFile { constexpr auto d2lua_ov_14193 = &SFILE_GetFileBlockEntry; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14194 = &SFileDdaGetPos; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14195 = &SFileDdaGetVolume; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14196 = &SFileDdaSetVolume; }
-namespace Storm::Source::SFile { constexpr auto d2lua_ov_14197 = &SFILE_OpenFileInternal; }
+namespace Storm::Source::SFile { constexpr auto d2lua_ov_14197 = &SFileFileExistsEx; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14198 = &SFILE_CloseAllOpenFiles1_Unref_004183f0; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14199 = &SFILE_CloseAllOpenFiles1_Unref_00418430; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14200 = &Unreferenced_00418470; }
@@ -146,7 +146,7 @@ namespace Storm::Source::SFile { constexpr auto d2lua_ov_14222 = &SFILE_CloseStr
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14223 = &Unreferenced_00418a40; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14224 = &SFILE_FreeArchiveRecord; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14225 = &SFILE_FreeArchiveRecord1; }
-namespace Storm::Source::SFile { constexpr auto d2lua_ov_14226 = &SFILE_GetOpenFlags; }
+namespace Storm::Source::SFile { constexpr auto d2lua_ov_14226 = &SFILE_BuildDefaultOpenFlags; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14227 = &SFILE_CloseArchiveByName; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14228 = &SFILE_CloseAllOpenFiles1_Unref_00418ba0; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14229 = &SFILE_CloseAllOpenFiles1; }
@@ -192,7 +192,7 @@ namespace Storm::Source::SFile { constexpr auto d2lua_ov_14268 = &SFILE_DeleteAs
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14269 = &SFileDestroy; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14270 = &SFILE_DeleteAsyncRequestGetNext; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14271 = &SFILE_CancelRequest; }
-namespace Storm::Source::SFile { constexpr auto d2lua_ov_14272 = &SFILE_SelectAsyncRequest; }
+namespace Storm::Source::SFile { constexpr auto d2lua_ov_14272 = &SFILE_CheckRequests; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14273 = &SFILE_CdThreadProc; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14274 = &SFILE_CreateCdThread; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14275 = &Unreferenced_0041a8d0; }
@@ -252,14 +252,14 @@ D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_GetStreamPosition", ::Storm::Source::SF
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_HandleAsyncReadError", ::Storm::Source::SFile::d2lua_ov_14101, "vp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_BuildDefaultBasePath", ::Storm::Source::SFile::d2lua_ov_14102, "v");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CheckArchiveHandle", ::Storm::Source::SFile::d2lua_ov_14103, "npp");
-D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_FileExistsOnDisk", ::Storm::Source::SFile::d2lua_ov_14104, "np");
+D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CheckFileExists", ::Storm::Source::SFile::d2lua_ov_14104, "np");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CheckFileHandle", ::Storm::Source::SFile::d2lua_ov_14105, "npp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CheckForCdRom", ::Storm::Source::SFile::d2lua_ov_14106, "np");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_ConvertRelativePathName", ::Storm::Source::SFile::d2lua_ov_14107, "vnpp");
-D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_FindFileOnDisk", ::Storm::Source::SFile::d2lua_ov_14108, "nnpp");
-D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_EnsureHashSource", ::Storm::Source::SFile::d2lua_ov_14109, "v");
+D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CheckFileExistsOnDisk", ::Storm::Source::SFile::d2lua_ov_14108, "nnpp");
+D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_Initialize", ::Storm::Source::SFile::d2lua_ov_14109, "v");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFileAuthenticateArchiveEx", ::Storm::Source::SFile::d2lua_ov_14110, "npppnpn");
-D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_ComputeFileHash", ::Storm::Source::SFile::d2lua_ov_14111, "np");
+D2LUA_OV_CHECK("Storm.Source.SFile.SFileCalcFileCrc", ::Storm::Source::SFile::d2lua_ov_14111, "np");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFileRegisterLoadNotifyProc", ::Storm::Source::SFile::d2lua_ov_14112, "vpp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFileDdaInitialize", ::Storm::Source::SFile::d2lua_ov_14113, "np");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_SetArchivePriority", ::Storm::Source::SFile::d2lua_ov_14114, "npn");
@@ -341,11 +341,11 @@ D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_InsertFileRecordIntoList4", ::Storm::So
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CompareFileRecord3", ::Storm::Source::SFile::d2lua_ov_14190, "npp");
 D2LUA_OV_CHECK("Storm.Source.SFile.LINKEDLIST_UnlinkSelf_Unref_00417e50", ::Storm::Source::SFile::d2lua_ov_14191, "vp");
 D2LUA_OV_CHECK("Storm.Source.SFile.TSList_UnlinkNode_00417e90", ::Storm::Source::SFile::d2lua_ov_14192, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_SearchFileInArchives", ::Storm::Source::SFile::d2lua_ov_14193, "npppnpp");
+D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_GetFileBlockEntry", ::Storm::Source::SFile::d2lua_ov_14193, "npppnpp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFileDdaGetPos", ::Storm::Source::SFile::d2lua_ov_14194, "nppp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFileDdaGetVolume", ::Storm::Source::SFile::d2lua_ov_14195, "nppp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFileDdaSetVolume", ::Storm::Source::SFile::d2lua_ov_14196, "npnn");
-D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_OpenFileInternal", ::Storm::Source::SFile::d2lua_ov_14197, "nppn");
+D2LUA_OV_CHECK("Storm.Source.SFile.SFileFileExistsEx", ::Storm::Source::SFile::d2lua_ov_14197, "nppn");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CloseAllOpenFiles1_Unref_004183f0", ::Storm::Source::SFile::d2lua_ov_14198, "vp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CloseAllOpenFiles1_Unref_00418430", ::Storm::Source::SFile::d2lua_ov_14199, "vp");
 D2LUA_OV_CHECK("Storm.Source.SFile.Unreferenced_00418470", ::Storm::Source::SFile::d2lua_ov_14200, "pp");
@@ -374,7 +374,7 @@ D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CloseStreamHandle5", ::Storm::Source::S
 D2LUA_OV_CHECK("Storm.Source.SFile.Unreferenced_00418a40", ::Storm::Source::SFile::d2lua_ov_14223, "pp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_FreeArchiveRecord", ::Storm::Source::SFile::d2lua_ov_14224, "vp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_FreeArchiveRecord1", ::Storm::Source::SFile::d2lua_ov_14225, "ppn");
-D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_GetOpenFlags", ::Storm::Source::SFile::d2lua_ov_14226, "n");
+D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_BuildDefaultOpenFlags", ::Storm::Source::SFile::d2lua_ov_14226, "n");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CloseArchiveByName", ::Storm::Source::SFile::d2lua_ov_14227, "vp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CloseAllOpenFiles1_Unref_00418ba0", ::Storm::Source::SFile::d2lua_ov_14228, "vp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CloseAllOpenFiles1", ::Storm::Source::SFile::d2lua_ov_14229, "vp");
@@ -420,7 +420,7 @@ D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_DeleteAsyncRequest", ::Storm::Source::S
 D2LUA_OV_CHECK("Storm.Source.SFile.SFileDestroy", ::Storm::Source::SFile::d2lua_ov_14269, "n");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_DeleteAsyncRequestGetNext", ::Storm::Source::SFile::d2lua_ov_14270, "ppp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CancelRequest", ::Storm::Source::SFile::d2lua_ov_14271, "npp");
-D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_SelectAsyncRequest", ::Storm::Source::SFile::d2lua_ov_14272, "vpnppp");
+D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CheckRequests", ::Storm::Source::SFile::d2lua_ov_14272, "vpnppp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CdThreadProc", ::Storm::Source::SFile::d2lua_ov_14273, "np");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CreateCdThread", ::Storm::Source::SFile::d2lua_ov_14274, "v");
 D2LUA_OV_CHECK("Storm.Source.SFile.Unreferenced_0041a8d0", ::Storm::Source::SFile::d2lua_ov_14275, "npp");
@@ -481,14 +481,14 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14101, "Storm.Source.SFile.SFILE_HandleAsyncReadError", ::Storm::Source::SFile::d2lua_ov_14101, 6, "vp", "D2StormAsyncOpStrc"),
     D2LUA_OV(14102, "Storm.Source.SFile.SFILE_BuildDefaultBasePath", ::Storm::Source::SFile::d2lua_ov_14102, 6, "v", ""),
     D2LUA_OV(14103, "Storm.Source.SFile.SFILE_CheckArchiveHandle", ::Storm::Source::SFile::d2lua_ov_14103, 6, "npp", "D2ArchiveStrc|D2ArchiveStrc"),
-    D2LUA_OV(14104, "Storm.Source.SFile.SFILE_FileExistsOnDisk", ::Storm::Source::SFile::d2lua_ov_14104, 6, "np", "LPCSTR"),
+    D2LUA_OV(14104, "Storm.Source.SFile.SFILE_CheckFileExists", ::Storm::Source::SFile::d2lua_ov_14104, 6, "np", "LPCSTR"),
     D2LUA_OV(14105, "Storm.Source.SFile.SFILE_CheckFileHandle", ::Storm::Source::SFile::d2lua_ov_14105, 6, "npp", "D2MPQFileStrc|D2MPQFileStrc"),
     D2LUA_OV(14106, "Storm.Source.SFile.SFILE_CheckForCdRom", ::Storm::Source::SFile::d2lua_ov_14106, 6, "np", "char"),
     D2LUA_OV(14107, "Storm.Source.SFile.SFILE_ConvertRelativePathName", ::Storm::Source::SFile::d2lua_ov_14107, 6, "vnpp", "char|char"),
-    D2LUA_OV(14108, "Storm.Source.SFile.SFILE_FindFileOnDisk", ::Storm::Source::SFile::d2lua_ov_14108, 6, "nnpp", "LPCSTR|char"),
-    D2LUA_OV(14109, "Storm.Source.SFile.SFILE_EnsureHashSource", ::Storm::Source::SFile::d2lua_ov_14109, 6, "v", ""),
+    D2LUA_OV(14108, "Storm.Source.SFile.SFILE_CheckFileExistsOnDisk", ::Storm::Source::SFile::d2lua_ov_14108, 6, "nnpp", "LPCSTR|char"),
+    D2LUA_OV(14109, "Storm.Source.SFile.SFILE_Initialize", ::Storm::Source::SFile::d2lua_ov_14109, 6, "v", ""),
     D2LUA_OV(14110, "Storm.Source.SFile.SFileAuthenticateArchiveEx", ::Storm::Source::SFile::d2lua_ov_14110, 6, "npppnpn", "D2ArchiveStrc|uint32_t|void|void"),
-    D2LUA_OV(14111, "Storm.Source.SFile.SFILE_ComputeFileHash", ::Storm::Source::SFile::d2lua_ov_14111, 6, "np", "LPCSTR"),
+    D2LUA_OV(14111, "Storm.Source.SFile.SFileCalcFileCrc", ::Storm::Source::SFile::d2lua_ov_14111, 6, "np", "LPCSTR"),
     D2LUA_OV(14112, "Storm.Source.SFile.SFileRegisterLoadNotifyProc", ::Storm::Source::SFile::d2lua_ov_14112, 6, "vpp", "pfnSFileOpenCallback|void"),
     D2LUA_OV(14113, "Storm.Source.SFile.SFileDdaInitialize", ::Storm::Source::SFile::d2lua_ov_14113, 6, "np", "IDirectSound"),
     D2LUA_OV(14114, "Storm.Source.SFile.SFILE_SetArchivePriority", ::Storm::Source::SFile::d2lua_ov_14114, 6, "npn", "D2ArchiveStrc"),
@@ -570,11 +570,11 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14190, "Storm.Source.SFile.SFILE_CompareFileRecord3", ::Storm::Source::SFile::d2lua_ov_14190, 6, "npp", "StormLinkedListStrc|StormLinkStrc"),
     D2LUA_OV(14191, "Storm.Source.SFile.LINKEDLIST_UnlinkSelf_Unref_00417e50", ::Storm::Source::SFile::d2lua_ov_14191, 6, "vp", "StormLinkStrc"),
     D2LUA_OV(14192, "Storm.Source.SFile.TSList_UnlinkNode_00417e90", ::Storm::Source::SFile::d2lua_ov_14192, 6, "vpp", "StormLinkedListStrc|StormLinkStrc"),
-    D2LUA_OV(14193, "Storm.Source.SFile.SFILE_SearchFileInArchives", ::Storm::Source::SFile::d2lua_ov_14193, 6, "npppnpp", "D2ArchiveStrc|D2MPQBlockEntryStrc|char|D2ArchiveStrc|char"),
+    D2LUA_OV(14193, "Storm.Source.SFile.SFILE_GetFileBlockEntry", ::Storm::Source::SFile::d2lua_ov_14193, 6, "npppnpp", "D2ArchiveStrc|D2MPQBlockEntryStrc|char|D2ArchiveStrc|char"),
     D2LUA_OV(14194, "Storm.Source.SFile.SFileDdaGetPos", ::Storm::Source::SFile::d2lua_ov_14194, 6, "nppp", "D2MPQFileStrc|uint32_t|uint32_t"),
     D2LUA_OV(14195, "Storm.Source.SFile.SFileDdaGetVolume", ::Storm::Source::SFile::d2lua_ov_14195, 6, "nppp", "D2MPQFileStrc|int32_t|int32_t"),
     D2LUA_OV(14196, "Storm.Source.SFile.SFileDdaSetVolume", ::Storm::Source::SFile::d2lua_ov_14196, 6, "npnn", "D2MPQFileStrc"),
-    D2LUA_OV(14197, "Storm.Source.SFile.SFILE_OpenFileInternal", ::Storm::Source::SFile::d2lua_ov_14197, 6, "nppn", "D2ArchiveStrc|char"),
+    D2LUA_OV(14197, "Storm.Source.SFile.SFileFileExistsEx", ::Storm::Source::SFile::d2lua_ov_14197, 6, "nppn", "D2ArchiveStrc|char"),
     D2LUA_OV(14198, "Storm.Source.SFile.SFILE_CloseAllOpenFiles1_Unref_004183f0", ::Storm::Source::SFile::d2lua_ov_14198, 6, "vp", "D2ArchiveStrc"),
     D2LUA_OV(14199, "Storm.Source.SFile.SFILE_CloseAllOpenFiles1_Unref_00418430", ::Storm::Source::SFile::d2lua_ov_14199, 6, "vp", "D2ArchiveStrc"),
     D2LUA_OV(14200, "Storm.Source.SFile.Unreferenced_00418470", ::Storm::Source::SFile::d2lua_ov_14200, 6, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
@@ -603,7 +603,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14223, "Storm.Source.SFile.Unreferenced_00418a40", ::Storm::Source::SFile::d2lua_ov_14223, 6, "pp", "StormLinkStrc|StormLinkStrc"),
     D2LUA_OV(14224, "Storm.Source.SFile.SFILE_FreeArchiveRecord", ::Storm::Source::SFile::d2lua_ov_14224, 6, "vp", "D2ArchiveStrc"),
     D2LUA_OV(14225, "Storm.Source.SFile.SFILE_FreeArchiveRecord1", ::Storm::Source::SFile::d2lua_ov_14225, 6, "ppn", "D2ArchiveStrc|D2ArchiveStrc"),
-    D2LUA_OV(14226, "Storm.Source.SFile.SFILE_GetOpenFlags", ::Storm::Source::SFile::d2lua_ov_14226, 6, "n", ""),
+    D2LUA_OV(14226, "Storm.Source.SFile.SFILE_BuildDefaultOpenFlags", ::Storm::Source::SFile::d2lua_ov_14226, 6, "n", ""),
     D2LUA_OV(14227, "Storm.Source.SFile.SFILE_CloseArchiveByName", ::Storm::Source::SFile::d2lua_ov_14227, 6, "vp", "char"),
     D2LUA_OV(14228, "Storm.Source.SFile.SFILE_CloseAllOpenFiles1_Unref_00418ba0", ::Storm::Source::SFile::d2lua_ov_14228, 6, "vp", "D2ArchiveStrc"),
     D2LUA_OV(14229, "Storm.Source.SFile.SFILE_CloseAllOpenFiles1", ::Storm::Source::SFile::d2lua_ov_14229, 6, "vp", "D2ArchiveStrc"),
@@ -649,7 +649,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14269, "Storm.Source.SFile.SFileDestroy", ::Storm::Source::SFile::d2lua_ov_14269, 6, "n", ""),
     D2LUA_OV(14270, "Storm.Source.SFile.SFILE_DeleteAsyncRequestGetNext", ::Storm::Source::SFile::d2lua_ov_14270, 6, "ppp", "D2StormAsyncOpStrc|StormLinkedListStrc|D2StormAsyncOpStrc"),
     D2LUA_OV(14271, "Storm.Source.SFile.SFILE_CancelRequest", ::Storm::Source::SFile::d2lua_ov_14271, 6, "npp", "void|D2MPQFileStrc"),
-    D2LUA_OV(14272, "Storm.Source.SFile.SFILE_SelectAsyncRequest", ::Storm::Source::SFile::d2lua_ov_14272, 6, "vpnppp", "D2ArchiveStrc|D2StormAsyncOpStrc|D2StormAsyncOpStrc|int32_t"),
+    D2LUA_OV(14272, "Storm.Source.SFile.SFILE_CheckRequests", ::Storm::Source::SFile::d2lua_ov_14272, 6, "vpnppp", "D2ArchiveStrc|D2StormAsyncOpStrc|D2StormAsyncOpStrc|int32_t"),
     D2LUA_OV(14273, "Storm.Source.SFile.SFILE_CdThreadProc", ::Storm::Source::SFile::d2lua_ov_14273, 6, "np", "void"),
     D2LUA_OV(14274, "Storm.Source.SFile.SFILE_CreateCdThread", ::Storm::Source::SFile::d2lua_ov_14274, 6, "v", ""),
     D2LUA_OV(14275, "Storm.Source.SFile.Unreferenced_0041a8d0", ::Storm::Source::SFile::d2lua_ov_14275, 6, "npp", "DWORD|HANDLE"),

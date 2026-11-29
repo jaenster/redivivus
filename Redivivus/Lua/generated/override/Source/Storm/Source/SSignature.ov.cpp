@@ -7,7 +7,7 @@
 namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14438 = &Sha1_Initialize; }
 namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14439 = &SSIG_InitBigNum; }
 namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14440 = &SSIG_FreeBigNum; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14441 = &SSIG_FindSignatureMarker; }
+namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14441 = &Signature_HasMagic; }
 namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14442 = &SSIG_HashData; }
 namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14443 = &SSignatureVerifyStream_Begin; }
 namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14444 = &SSignatureVerifyStream_GetSignatureLength; }
@@ -39,7 +39,7 @@ namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14468 = &__GSHandl
 D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Initialize", ::Storm::Source::SSignature::d2lua_ov_14438, "vp");
 D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_InitBigNum", ::Storm::Source::SSignature::d2lua_ov_14439, "pp");
 D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_FreeBigNum", ::Storm::Source::SSignature::d2lua_ov_14440, "vp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_FindSignatureMarker", ::Storm::Source::SSignature::d2lua_ov_14441, "nnnpp");
+D2LUA_OV_CHECK("Storm.Source.SSignature.Signature_HasMagic", ::Storm::Source::SSignature::d2lua_ov_14441, "nnnpp");
 D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_HashData", ::Storm::Source::SSignature::d2lua_ov_14442, "vnpp");
 D2LUA_OV_CHECK("Storm.Source.SSignature.SSignatureVerifyStream_Begin", ::Storm::Source::SSignature::d2lua_ov_14443, "vpnn");
 D2LUA_OV_CHECK("Storm.Source.SSignature.SSignatureVerifyStream_GetSignatureLength", ::Storm::Source::SSignature::d2lua_ov_14444, "np");
@@ -72,7 +72,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14438, "Storm.Source.SSignature.Sha1_Initialize", ::Storm::Source::SSignature::d2lua_ov_14438, 6, "vp", "D2Sha1ContextStrc"),
     D2LUA_OV(14439, "Storm.Source.SSignature.SSIG_InitBigNum", ::Storm::Source::SSignature::d2lua_ov_14439, 6, "pp", "BigData|BigData"),
     D2LUA_OV(14440, "Storm.Source.SSignature.SSIG_FreeBigNum", ::Storm::Source::SSignature::d2lua_ov_14440, 6, "vp", "void"),
-    D2LUA_OV(14441, "Storm.Source.SSignature.SSIG_FindSignatureMarker", ::Storm::Source::SSignature::d2lua_ov_14441, 6, "nnnpp", "uint8_t|int"),
+    D2LUA_OV(14441, "Storm.Source.SSignature.Signature_HasMagic", ::Storm::Source::SSignature::d2lua_ov_14441, 6, "nnnpp", "uint8_t|int"),
     D2LUA_OV(14442, "Storm.Source.SSignature.SSIG_HashData", ::Storm::Source::SSignature::d2lua_ov_14442, 6, "vnpp", "uint8_t|uint8_t"),
     D2LUA_OV(14443, "Storm.Source.SSignature.SSignatureVerifyStream_Begin", ::Storm::Source::SSignature::d2lua_ov_14443, 6, "vpnn", "D2SsigContextStrc"),
     D2LUA_OV(14444, "Storm.Source.SSignature.SSignatureVerifyStream_GetSignatureLength", ::Storm::Source::SSignature::d2lua_ov_14444, 6, "np", "D2SsigContextStrc"),

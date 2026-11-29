@@ -21,13 +21,13 @@ namespace Storm::Source::SMem { constexpr auto d2lua_ov_14339 = &SMEM_AllocateHe
 namespace Storm::Source::SMem { constexpr auto d2lua_ov_14340 = &SMEM_CheckValidBlock; }
 namespace Storm::Source::SMem { constexpr auto d2lua_ov_14341 = &SMemCalculateAllocationLayout; }
 namespace Storm::Source::SMem { constexpr auto d2lua_ov_14342 = &SMEM_ComputePageSize; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14343 = &SMemWriteBlockHeader; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14343 = &SMEM_FillBlockHeaderAndSignatures; }
 namespace Storm::Source::SMem { constexpr auto d2lua_ov_14344 = &SMEM_FreeHeap; }
 #if D2_ARCH_X64 || D2_ARCH_ARM64
 namespace Storm::Source::SMem { constexpr auto d2lua_ov_14345 = &SMEM_FreeHeapBlock; }
 #endif
 namespace Storm::Source::SMem { constexpr auto d2lua_ov_14346 = &SMemGetBlockDataAndSize; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14347 = &SMemCommitMorePages; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14347 = &SMEM_GrowCommitSize; }
 #if D2_ARCH_X64 || D2_ARCH_ARM64
 namespace Storm::Source::SMem { constexpr auto d2lua_ov_14348 = &SMEM_SatisfyFreeRequest; }
 #endif
@@ -66,7 +66,7 @@ namespace Storm::Source::SMem { constexpr auto d2lua_ov_14369 = &SMEM_AllocateHe
 namespace Storm::Source::SMem { constexpr auto d2lua_ov_14370 = &SMEM_SatisfyAllocRequest; }
 #endif
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14371 = &SMemReallocCore; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14371 = &SMEM_SatisfyReAllocRequest; }
 #endif
 namespace Storm::Source::SMem { constexpr auto d2lua_ov_14372 = &SMemAlloc; }
 namespace Storm::Source::SMem { constexpr auto d2lua_ov_14373 = &SMemDumpState; }
@@ -96,13 +96,13 @@ D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_AllocateHeap", ::Storm::Source::SMem::d2l
 D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_CheckValidBlock", ::Storm::Source::SMem::d2lua_ov_14340, "npnpn");
 D2LUA_OV_CHECK("Storm.Source.SMem.SMemCalculateAllocationLayout", ::Storm::Source::SMem::d2lua_ov_14341, "vnpppp");
 D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_ComputePageSize", ::Storm::Source::SMem::d2lua_ov_14342, "v");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemWriteBlockHeader", ::Storm::Source::SMem::d2lua_ov_14343, "vnnppn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FillBlockHeaderAndSignatures", ::Storm::Source::SMem::d2lua_ov_14343, "vnnppn");
 D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FreeHeap", ::Storm::Source::SMem::d2lua_ov_14344, "vp");
 #if D2_ARCH_X64 || D2_ARCH_ARM64
 D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FreeHeapBlock", ::Storm::Source::SMem::d2lua_ov_14345, "vpp");
 #endif
 D2LUA_OV_CHECK("Storm.Source.SMem.SMemGetBlockDataAndSize", ::Storm::Source::SMem::d2lua_ov_14346, "vpppp");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemCommitMorePages", ::Storm::Source::SMem::d2lua_ov_14347, "nnp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_GrowCommitSize", ::Storm::Source::SMem::d2lua_ov_14347, "nnp");
 #if D2_ARCH_X64 || D2_ARCH_ARM64
 D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_SatisfyFreeRequest", ::Storm::Source::SMem::d2lua_ov_14348, "vppp");
 #endif
@@ -141,7 +141,7 @@ D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_AllocateHeapBlock", ::Storm::Source::SMem
 D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_SatisfyAllocRequest", ::Storm::Source::SMem::d2lua_ov_14370, "ppnnp");
 #endif
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemReallocCore", ::Storm::Source::SMem::d2lua_ov_14371, "pppppnn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_SatisfyReAllocRequest", ::Storm::Source::SMem::d2lua_ov_14371, "pppppnn");
 #endif
 D2LUA_OV_CHECK("Storm.Source.SMem.SMemAlloc", ::Storm::Source::SMem::d2lua_ov_14372, "pnpnn");
 D2LUA_OV_CHECK("Storm.Source.SMem.SMemDumpState", ::Storm::Source::SMem::d2lua_ov_14373, "npn");
@@ -172,13 +172,13 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14340, "Storm.Source.SMem.SMEM_CheckValidBlock", ::Storm::Source::SMem::d2lua_ov_14340, 6, "npnpn", "void|char"),
     D2LUA_OV(14341, "Storm.Source.SMem.SMemCalculateAllocationLayout", ::Storm::Source::SMem::d2lua_ov_14341, 6, "vnpppp", "int|int|int|int"),
     D2LUA_OV(14342, "Storm.Source.SMem.SMEM_ComputePageSize", ::Storm::Source::SMem::d2lua_ov_14342, 6, "v", ""),
-    D2LUA_OV(14343, "Storm.Source.SMem.SMemWriteBlockHeader", ::Storm::Source::SMem::d2lua_ov_14343, 6, "vnnppn", "D2FogHeapDescStrc|D2FogHeapBlockHdrStrc"),
+    D2LUA_OV(14343, "Storm.Source.SMem.SMEM_FillBlockHeaderAndSignatures", ::Storm::Source::SMem::d2lua_ov_14343, 6, "vnnppn", "D2FogHeapDescStrc|D2FogHeapBlockHdrStrc"),
     D2LUA_OV(14344, "Storm.Source.SMem.SMEM_FreeHeap", ::Storm::Source::SMem::d2lua_ov_14344, 6, "vp", "D2FogHeapDescStrc"),
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     D2LUA_OV(14345, "Storm.Source.SMem.SMEM_FreeHeapBlock", ::Storm::Source::SMem::d2lua_ov_14345, 6, "vpp", "D2FogHeapBlockHdrStrc|D2FogHeapDescStrc"),
 #endif
     D2LUA_OV(14346, "Storm.Source.SMem.SMemGetBlockDataAndSize", ::Storm::Source::SMem::d2lua_ov_14346, 6, "vpppp", "uint8_t|int|int|D2FogHeapBlockHdrStrc"),
-    D2LUA_OV(14347, "Storm.Source.SMem.SMemCommitMorePages", ::Storm::Source::SMem::d2lua_ov_14347, 6, "nnp", "D2FogHeapDescStrc"),
+    D2LUA_OV(14347, "Storm.Source.SMem.SMEM_GrowCommitSize", ::Storm::Source::SMem::d2lua_ov_14347, 6, "nnp", "D2FogHeapDescStrc"),
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     D2LUA_OV(14348, "Storm.Source.SMem.SMEM_SatisfyFreeRequest", ::Storm::Source::SMem::d2lua_ov_14348, 6, "vppp", "void|D2FogHeapDescStrc|D2FogHeapBlockHdrStrc"),
 #endif
@@ -217,7 +217,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14370, "Storm.Source.SMem.SMEM_SatisfyAllocRequest", ::Storm::Source::SMem::d2lua_ov_14370, 6, "ppnnp", "uint32_t|D2FogHeapDescStrc|int"),
 #endif
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-    D2LUA_OV(14371, "Storm.Source.SMem.SMemReallocCore", ::Storm::Source::SMem::d2lua_ov_14371, 6, "pppppnn", "uint32_t|int|D2FogHeapDescStrc|void|D2FogHeapBlockHdrStrc"),
+    D2LUA_OV(14371, "Storm.Source.SMem.SMEM_SatisfyReAllocRequest", ::Storm::Source::SMem::d2lua_ov_14371, 6, "pppppnn", "uint32_t|int|D2FogHeapDescStrc|void|D2FogHeapBlockHdrStrc"),
 #endif
     D2LUA_OV(14372, "Storm.Source.SMem.SMemAlloc", ::Storm::Source::SMem::d2lua_ov_14372, 6, "pnpnn", "void|char"),
     D2LUA_OV(14373, "Storm.Source.SMem.SMemDumpState", ::Storm::Source::SMem::d2lua_ov_14373, 6, "npn", "pfnSMemDumpCallback"),
