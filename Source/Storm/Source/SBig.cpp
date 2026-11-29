@@ -572,6 +572,39 @@ static inline uint32_t D2_RoundUp(uint32_t n, uint32_t g) {
     return n;
 }
 
+static inline uint32_t BigBuffer_Count(BigBuffer * pBig) {
+    return pBig->nCount - pBig->nStartWord;
+}
+static inline uint32_t BigBuffer_Get(BigBuffer * pBig, uint32_t nIndex) {
+    return nIndex + pBig->nStartWord < pBig->nCount ? pBig->pData[pBig->nStartWord + nIndex] : 0;
+}
+static inline void BigBuffer_Reserve(BigBuffer * pBig, uint32_t nAdditional) {
+    nAdditional += pBig->nCount;
+    if (nAdditional > pBig->nCapacity) {
+      uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : TSGrowableArray_Ui_CalcChunkSize(pBig, nAdditional);
+      TSFixedArray_Ui_ReallocData(pBig, D2_RoundUp(nAdditional, nChunk));
+    }
+}
+static inline void BigBuffer_GrowToFit(BigBuffer * pBig, uint32_t nIndex) {
+    if (nIndex < pBig->nCount) {
+      return;
+    }
+    BigBuffer_Reserve(pBig, nIndex - pBig->nCount + 1);
+    SMem::SMemZero(&pBig->pData[pBig->nCount], (nIndex - pBig->nCount + 1) * sizeof(uint32_t));
+    pBig->nCount = nIndex + 1;
+}
+static inline uint32_t * BigBuffer_At(BigBuffer * pBig, uint32_t nIndex) {
+    BigBuffer_GrowToFit(pBig, pBig->nStartWord + nIndex);
+    return &pBig->pData[pBig->nStartWord + nIndex];
+}
+static inline void BigBuffer_SetCount(BigBuffer * pBig, uint32_t nCount) {
+    nCount += pBig->nStartWord;
+    if (nCount > pBig->nCount) {
+      BigBuffer_Reserve(pBig, nCount - pBig->nCount);
+    }
+    pBig->nCount = nCount;
+}
+
 // @was SBIG_ArrayByteEnsureAdditional (pass 6, 2026.08.28)
 // @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
 // @oracle-method CONFIRMED. Compute n = arg + m_count; when m_alloc is below n, and only when the flag is set, call CalcChunkSize then round n up to that chunk, then call ReallocData with n - the oracle's .Reserve__34TSGrowableArray<3RGN,10TSCD<3RGN>>FUi,i at 10040af0, including the bool second parameter that selects chunk rounding. Byte instantiation, SMem tag 0x708880.
@@ -1870,87 +1903,22 @@ static void BigBuffer_SetZero(BigBuffer * pResult) {
 // @oracle Mac PPC 1.10b Storm mangled symbol .Shl__FR9BigBufferRC9BigBufferUi @1009c3f0 -- sole target of SBigShl's forwarder; also called by .Rand and .Div.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBuffer_Shl(BigBuffer * pResult, BigBuffer * pSrc, uint32_t nShiftBits) {
-    int nSrcIndex;
-    uint32_t nIndex;
-    uint32_t nChunkSize;
-    int8_t byShift;
-    uint32_t nAlignedCount;
-    uint32_t i;
-    uint32_t dwWord;
-    uint32_t nNeededLen;
-    uint32_t nWordShift = nShiftBits >> 5;
-    uint32_t nResultCount = pSrc->nCount - pSrc->nStartWord + 1 + nWordShift;
-    if (nResultCount) {
-      int nSrcWordCount;
-      nSrcWordCount = nResultCount - nWordShift;
-      i = nResultCount;
-      do {
-        i--;
-        nSrcIndex = nSrcWordCount - 1;
-        dwWord = 0;
-        if (i >= nWordShift) {
-          nIndex = nSrcIndex + pSrc->nStartWord;
-          if (nIndex < pSrc->nCount) {
-            dwWord = pSrc->pData[nIndex];
-          } else {
-            dwWord = 0;
-          }
-
-          byShift = (int8_t)(nShiftBits & 0x1f);
-          dwWord <<= byShift;
-          if (i > nWordShift && nShiftBits & 0x1f) {
-            if (nSrcWordCount - 2 + pSrc->nStartWord < pSrc->nCount) {
-              nIndex = pSrc->pData[nSrcIndex + pSrc->nStartWord - 1];
-            } else {
-              nIndex = 0;
-            }
-
-            dwWord += nIndex >> D2_SHIFT_COUNT(0x20U - byShift);
-          }
-        }
-
-        nIndex = pResult->nStartWord + i;
-        if (nIndex >= pResult->nCount) {
-          nNeededLen = nIndex + 1;
-          if (nNeededLen > pResult->nCapacity) {
-            nChunkSize = pResult->nGrowStep;
-            if (!nChunkSize) {
-              nChunkSize = TSGrowableArray_Ui_CalcChunkSize(pResult, nNeededLen);
-            }
-
-            nAlignedCount = nNeededLen;
-            if (nNeededLen % nChunkSize) {
-              nAlignedCount = nChunkSize - nNeededLen % nChunkSize + nNeededLen;
-            }
-
-            TSFixedArray_Ui_ReallocData(pResult, nAlignedCount);
-          }
-
-          SMem::SMemZero(pResult->pData + pResult->nCount, (nIndex + 1 - pResult->nCount) * sizeof(*pResult->pData));
-          pResult->nCount = nNeededLen;
-        }
-
-        pResult->pData[pResult->nStartWord + i] = dwWord;
-        nSrcWordCount = nSrcIndex;
-      } while (i);
-    }
-
-    nResultCount = pResult->nStartWord + nResultCount;
-    if (nResultCount > pResult->nCount && nResultCount > pResult->nCapacity) {
-      nWordShift = pResult->nGrowStep;
-      if (!nWordShift) {
-        nWordShift = TSGrowableArray_Ui_CalcChunkSize(pResult, nResultCount);
+    uint32_t nWordShift = nShiftBits / 32;
+    uint32_t nBitShift = nShiftBits % 32;
+    uint32_t nResultCount = BigBuffer_Count(pSrc) + nWordShift + 1;
+    uint32_t i = nResultCount;
+    while (i) {
+      i--;
+      uint32_t dwWord = 0;
+      if (i >= nWordShift) {
+        dwWord = BigBuffer_Get(pSrc, i - nWordShift) << nBitShift;
       }
-
-      i = nResultCount;
-      if (nResultCount % nWordShift) {
-        i = nWordShift - nResultCount % nWordShift + nResultCount;
+      if (i > nWordShift && nBitShift) {
+        dwWord += BigBuffer_Get(pSrc, i - nWordShift - 1) >> (32 - nBitShift);
       }
-
-      TSFixedArray_Ui_ReallocData(pResult, i);
+      *BigBuffer_At(pResult, i) = dwWord;
     }
-
-    pResult->nCount = nResultCount;
+    BigBuffer_SetCount(pResult, nResultCount);
     SBIG_TrimLeadingZeros(pResult);
 }
 
