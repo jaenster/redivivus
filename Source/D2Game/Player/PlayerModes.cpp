@@ -2046,18 +2046,12 @@ void __fastcall PLRMODES_ProcessPlayerMode(::SGAMEDATA * pGame, D2UnitStrc * pUn
     &D2Game::PLAYER::PlayerModes::PLRMODES_ModeCallback_WalkRunBlock
 }; D2_STATIC_GUARD(gaPlayerModeCallbacks, "D2Game::PLAYER::PlayerModes::PLRMODES_ProcessPlayerMode::gaPlayerModeCallbacks");
 
-    int nCallbackResult;
     int nAnimMode = !pUnit ? 0 : pUnit->eAnimMode.ePlayerMode;
-    if (!gaPlayerModeCallbacks[nAnimMode]) {
-      return;
+    if (gaPlayerModeCallbacks[!pUnit ? 0 : pUnit->eAnimMode.ePlayerMode]) {
+      if (gaPlayerModeCallbacks[nAnimMode](pGame, pUnit, nArg1, nArg2) == 2) {
+        PLRMODES_OnModeComplete(pGame, pUnit, nArg1, nArg2);
+      }
     }
-
-    int32_t nModeResult = (*gaPlayerModeCallbacks[nAnimMode])(pGame, pUnit, nArg1, nArg2);
-    if (nModeResult != 2) {
-      return;
-    }
-
-    PLRMODES_OnModeComplete(pGame, pUnit, nArg1, nArg2);
 }
 
 // 1.14d mac: 001fe6d0
