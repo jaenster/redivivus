@@ -2396,26 +2396,29 @@ BOOL __fastcall ITEMEVENT_SkillOnGetHit(::SGAMEDATA * pGame, uint32_t nUnitEvent
       return 0;
     }
 
-    uint32_t eSkillLevel = (uint16_t)(D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask & eSkill);
-    eD2Skills eProcSkill = (int)(uint16_t)eSkill >> D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits);
-    if (!(pDamage && pDamage->wResultFlags & 4)) {
+    int nLayer = (uint16_t)eSkill;
+    eD2Skills eProcSkill = nLayer >> D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits);
+    int nProcSkillLevel = nLayer & D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask;
+    if (!pDamage) {
       return 0;
     }
 
-    uint32_t nRandRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, 100);
-    D2SkillsTxt* pSkillsTxt = !((int)nRandRoll >= nProcChance) ? D2Common::Skills::TXT_Skills_GetLine(eProcSkill) : 0;
-    if (!pSkillsTxt) {
+    if (!(pDamage->wResultFlags & 4)) {
       return 0;
     }
 
-    nProcChance = 0;
+    if ((int)D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, 100) >= nProcChance) {
+      return 0;
+    }
+
+    if (!D2Common::Skills::TXT_Skills_GetLine(eProcSkill)) {
+      return 0;
+    }
+
     if (!pTarget) {
-      uint32_t nCastX;
-      nRandRoll = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
-      nCastX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
-      Monster::AI::MONSTERAI_CastItemEffectSkill(pUnit, eProcSkill, eSkillLevel, nCastX, nRandRoll, nProcChance);
+      Monster::AI::MONSTERAI_CastItemEffectSkill(pUnit, eProcSkill, nProcSkillLevel, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath), 0);
     } else {
-      Monster::AI::SKILL_CastOnTargetUnit(pUnit, eProcSkill, eSkillLevel, pTarget, 0);
+      Monster::AI::SKILL_CastOnTargetUnit(pUnit, eProcSkill, nProcSkillLevel, pTarget, 0);
     }
 
     return 1;
