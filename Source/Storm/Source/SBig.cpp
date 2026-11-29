@@ -2739,27 +2739,20 @@ static void __stdcall BigBuffer_Div(BigBuffer * pQuotient, BigBuffer * pRemainde
 // @oracle Mac PPC 1.10b Storm mangled symbol .Gcd__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack @1009ec60 -- 4 args; callee set {Div, IsZero} matches .Gcd exactly. Was SBIG_GCD.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBuffer_Gcd(BigBuffer * pnA, BigStack * pStack, BigBuffer * pnB, BigBuffer * pnResult) {
-    uint32_t nStackBase = pStack->nUsed;
-    BigBuffer* pnQuotient = pStack->aBuffers + nStackBase;
-    pStack->nUsed = nStackBase + 2;
-    BigBuffer* pBignum = pStack->aBuffers + (nStackBase + 1);
-    int32_t nCmp = BigBuffer_Compare(pnA, pnB);
-    if (nCmp > 0) {
+    BigBuffer* pnRemainder = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer* pnNext = &pStack->aBuffers[pStack->nUsed++];
+    if (BigBuffer_Compare(pnA, pnB) > 0) {
       BigBuffer_Assign(pnResult, pnA);
-      BigBuffer_Assign(pBignum, pnB);
+      BigBuffer_Assign(pnNext, pnB);
     } else {
       BigBuffer_Assign(pnResult, pnB);
-      BigBuffer_Assign(pBignum, pnA);
+      BigBuffer_Assign(pnNext, pnA);
     }
-
-    uint32_t bIsZero = BigBuffer_IsZero(pBignum);
-    while (!bIsZero) {
-      BigBuffer_Div(pnResult, pnQuotient, pBignum, pStack, pnResult);
-      BigBuffer_Assign(pnResult, pBignum);
-      BigBuffer_Assign(pBignum, pnQuotient);
-      bIsZero = BigBuffer_IsZero(pBignum);
+    while (!BigBuffer_IsZero(pnNext)) {
+      BigBuffer_Div(pnResult, pnRemainder, pnNext, pStack, pnResult);
+      BigBuffer_Assign(pnResult, pnNext);
+      BigBuffer_Assign(pnNext, pnRemainder);
     }
-
     pStack->nUsed -= 2;
 }
 
