@@ -79,7 +79,7 @@ uint32_t __stdcall FOG_EvaluateCalcExpression(uint32_t * pFormula, int nFormulaS
                 goto done;
             }
             SKILLS_PushValue(aValueStack, pFunction(*(int16_t*)pbRead, pContext));
-            pbRead += 2;
+            pbRead += sizeof(int16_t);
             break;
         case 6:
             if (!pFunction) {
@@ -89,7 +89,7 @@ uint32_t __stdcall FOG_EvaluateCalcExpression(uint32_t * pFormula, int nFormulaS
                 goto done;
             }
             SKILLS_PushValue(aValueStack, pFunction(*(int32_t*)pbRead, pContext));
-            pbRead += 4;
+            pbRead += sizeof(int32_t);
             break;
         case 7:
             if (pbRead - (uint8_t*)pFormula >= nFormulaSize) {
@@ -103,14 +103,14 @@ uint32_t __stdcall FOG_EvaluateCalcExpression(uint32_t * pFormula, int nFormulaS
                 goto done;
             }
             SKILLS_PushValue(aValueStack, *(int16_t*)pbRead);
-            pbRead += 2;
+            pbRead += sizeof(int16_t);
             break;
         case 9:
             if (pbRead - (uint8_t*)pFormula >= nFormulaSize) {
                 goto done;
             }
             SKILLS_PushValue(aValueStack, *(int32_t*)pbRead);
-            pbRead += 4;
+            pbRead += sizeof(int32_t);
             break;
         case 1: {
             int nIndex = *pbRead++;
