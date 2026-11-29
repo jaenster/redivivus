@@ -2967,25 +2967,29 @@ void __fastcall QUEST_HellPortalActChange(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // 1.14d mac: 0023cbdc
 BOOL __fastcall Q32_CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnitFallback) {
-    D2ClientStrc* pClient;
-    uint32_t nRoomIndex;
-    D2RoomStrc** ppAdjacentRooms;
-    uint32_t nRoomCount;
-    D2UnitStrc* pIterUnit;
-    if (!pUnit && (pGame->nGameType != SGAMETYPE_SINGLEPLAYER || (pClient = GAME::Clients::GetFirstClientOfGame(pGame) , !pClient) || (pUnit = GAME::Clients::CLIENTS_GetControlUnit(pClient, 0) , !pUnit))) {
-      pUnit = pUnitFallback;
+    if (!pUnit) {
+      if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER) {
+        D2ClientStrc* pClient = GAME::Clients::GetFirstClientOfGame(pGame);
+        if (pClient) {
+          pUnit = GAME::Clients::CLIENTS_GetControlUnit(pClient, 0);
+        }
+      }
+
+      if (!pUnit) {
+        pUnit = pUnitFallback;
+      }
     }
 
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!pRoom) {
-      return 0;
-    }
-
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
-    for (nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
-      for (pIterUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
-        if (pIterUnit->eUnitType == UNIT_MONSTER && pIterUnit->nClassId == 0x1b2 && pIterUnit->eAnimMode.ePlayerMode == Kick) {
-          return 1;
+    D2RoomStrc** ppAdjacentRooms;
+    uint32_t nRoomCount;
+    if (pRoom) {
+      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
+      for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; ++nRoomIndex) {
+        for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
+          if ((!pIterUnit ? UNIT_COUNT : pIterUnit->eUnitType) == UNIT_MONSTER && (!pIterUnit ? -1 : pIterUnit->nClassId) == 0x1b2 && (!pIterUnit ? Death : pIterUnit->eAnimMode.ePlayerMode) == Kick) {
+            return 1;
+          }
         }
       }
     }
