@@ -1056,7 +1056,7 @@ static void ITEM_ClearAllMagicAffixes(D2UnitStrc * * ppUnit) {
 }
 
 // 1.14d mac: 001c3050
-static void __stdcall ITEM_FallbackToNormalQuality(D2UnitStrc * * ppUnit, ::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenContext, int32_t nModSeedVal) {
+static void __stdcall ITEM_FallbackToNormalQuality(::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * * ppUnit, int32_t nModSeedVal) {
     ITEM_ClearAllMagicAffixes(ppUnit);
     D2Common::ITEMS::Items::SetModSeed(*ppUnit, nModSeedVal);
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
@@ -1093,7 +1093,7 @@ static BOOL ITEM_FallbackToSuperiorQuality(D2ItemGenContextStrc * pItemGenContex
 
 // Downgrades the item being generated to QUALITY_MAGIC: clears its magic affixes, re-seeds mod and item seed from *pnParam (seed high 0x29A), rerolls the quality fields, sets the quality on the item and gen context, writes the new seed low back to *pnParam, and returns the result of ITEM_RollMagicPrefixSuffix (tested by ITEM_ApplyQualityAndAffixes at 557647/557783/557915).
 // 1.14d mac: 001c32ea
-static BOOL __stdcall ITEM_FallbackToMagicQuality(D2ItemGenContextStrc * pItemGenContext, int * pnSeed, D2UnitStrc * * ppUnit) {
+static BOOL __stdcall ITEM_FallbackToMagicQuality(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * * ppUnit, int * pnSeed) {
     ITEM_ClearAllMagicAffixes(ppUnit);
     D2Common::ITEMS::Items::SetModSeed(*ppUnit, *pnSeed);
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
@@ -1109,7 +1109,7 @@ static BOOL __stdcall ITEM_FallbackToMagicQuality(D2ItemGenContextStrc * pItemGe
 }
 
 // Re-generates the item as QUALITY_RARE: clears its magic affixes, re-seeds mod and item seed from *pnParam (seed high 0x29A), rerolls the quality fields, sets the quality on the item and gen context, writes the new seed low back to *pnParam, and returns the result of RollingItem.
-static BOOL ITEM_FallbackToRareQuality(D2ItemGenContextStrc * pItemGenContext, int * pnSeed, D2UnitStrc * * ppUnit) {
+static BOOL ITEM_FallbackToRareQuality(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * * ppUnit, int * pnSeed) {
     ITEM_ClearAllMagicAffixes(ppUnit);
     D2Common::ITEMS::Items::SetModSeed(*ppUnit, *pnSeed);
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
@@ -1175,7 +1175,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
       case QUALITY_LOW: {
         int nLowSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
         if (!SKILLS::Items::ITEMMOD_ApplyCrudeQualityVersioned(*ppItem, pItemGenContext)) {
-          ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nLowSeed);
+          ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nLowSeed);
         }
         break;
       }
@@ -1186,7 +1186,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
         D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(*ppItem, -1);
         int nLowSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
         if (!SKILLS::Items::ITEMMOD_RollSuperiorQualityMods(*ppItem, pItemGenContext)) {
-          ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nLowSeed);
+          ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nLowSeed);
         }
         break;
       }
@@ -1195,8 +1195,8 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
         D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
         nSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
         if (!SKILLS::Items::RollingItem(*ppItem, pItemGenContext)) {
-          if (!ITEM_FallbackToMagicQuality(pItemGenContext, &nSeed, ppItem) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
-            ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeed);
+          if (!ITEM_FallbackToMagicQuality(pItemGenContext, ppItem, &nSeed) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
+            ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
           }
         }
         break;
@@ -1204,7 +1204,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
         nSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
         if (!ITEM_RollMagicPrefixSuffix(pItemGenContext, ppItem)) {
           if (!ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
-            ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeed);
+            ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
           }
         }
         break;
@@ -1218,8 +1218,8 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
             D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, 3 * nDurability < 0xff ? 3 * nDurability : 0xff, 0);
             D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, 3 * nMaxDurability < 0xff ? 3 * nMaxDurability : 0xff, 0);
           }
-          if (!ITEM_FallbackToRareQuality(pItemGenContext, &nSeed, ppItem) && !ITEM_FallbackToMagicQuality(pItemGenContext, &nSeed, ppItem) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
-            ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeed);
+          if (!ITEM_FallbackToRareQuality(pItemGenContext, ppItem, &nSeed) && !ITEM_FallbackToMagicQuality(pItemGenContext, ppItem, &nSeed) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
+            ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
           }
         }
         break;
@@ -1228,7 +1228,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
         D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
         int nLowSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
         if (!SKILLS::Items::ITEMMOD_RollRareAffixes(*ppItem, pItemGenContext)) {
-          ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nLowSeed);
+          ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nLowSeed);
         }
         break;
       }
@@ -1242,7 +1242,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
           D2Common::ITEMS::Items::SetRarePrefix(*ppItem, wPrefix);
           D2Common::ITEMS::Items::SetRareSuffix(*ppItem, wSuffix);
         } else {
-          ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeed);
+          ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
         }
         break;
       }
@@ -1256,8 +1256,8 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
             D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, 2 * nDurability < 0xff ? 2 * nDurability : 0xff, 0);
             D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, 2 * nMaxDurability < 0xff ? 2 * nMaxDurability : 0xff, 0);
           }
-          if (!ITEM_FallbackToMagicQuality(pItemGenContext, &nSeed, ppItem) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
-            ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeed);
+          if (!ITEM_FallbackToMagicQuality(pItemGenContext, ppItem, &nSeed) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
+            ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
           }
         }
         break;
