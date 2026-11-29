@@ -987,8 +987,7 @@ static void __stdcall D2WIN_SaveScreenshotToFile(uint8_t * pDibBytes, LPCSTR szF
 
     LPCSTR lpFileName;
     JPEG_CORE_PROPERTIES jpegProps;
-    char szAutoFilename[252];
-    uint32_t dwReturnAddr;
+    char szAutoFilename[256];
     while (true) {
       HANDLE hObject;
       sprintf(szAutoFilename, "Screenshot%03d.jpg", gnScreenshotSequenceIndex);
@@ -1011,19 +1010,20 @@ static void __stdcall D2WIN_SaveScreenshotToFile(uint8_t * pDibBytes, LPCSTR szF
 
     memset(&jpegProps, 0, sizeof(JPEG_CORE_PROPERTIES));
     ijlInit(&jpegProps);
+    jpegProps.DIBWidth = nWidth;
+    jpegProps.DIBHeight = nHeight;
     jpegProps.DIBBytes = pDibBytes;
     jpegProps.DIBColor = 1;
     jpegProps.DIBPadBytes = (nWidth * 3 + 3U & -4) + nWidth * -3;
-    jpegProps.JPGFile = (char*)szFileName;
-    if (!szFileName) {
+    if (szFileName) {
+      jpegProps.JPGFile = (char*)szFileName;
+    } else {
       jpegProps.JPGFile = szAutoFilename;
     }
 
-    jpegProps.jquality = 100;
-    jpegProps.DIBWidth = nWidth;
-    jpegProps.DIBHeight = nHeight;
     jpegProps.JPGWidth = nWidth;
     jpegProps.JPGHeight = nHeight;
+    jpegProps.jquality = 100;
     ijlWrite(&jpegProps, 8);
     ijlFree(&jpegProps);
 }

@@ -1228,14 +1228,14 @@ void __stdcall D2WINFONT_InitFontSystem() {
     gnFontIdBody = 3;
     if ((int)nLangCode < 6) {
       strcpy(_FONT::sLanguageCode, "Latin\\");
-      gpfnFontGetCharWidth = FONT_GetCharWidthCallback;
+      gpfnFontGetCharWidth = (pfnFontGetGlyphEntry)FONT_GetCharWidthCallback;
       gnFontIdLarge = 0x10;
     } else {
       switch (nLangCode) {
         case 0xc:
           gbFontIsKoreanChatMode = 1;
           strcpy(_FONT::sLanguageCode, "LATIN\\");
-          gpfnFontGetCharWidth = FONT_GetCharWidthCallback;
+          gpfnFontGetCharWidth = (pfnFontGetGlyphEntry)FONT_GetCharWidthCallback;
           goto load_font_images;
         case 6:
           gnFontIdSmall = 0xe;
@@ -1267,7 +1267,7 @@ void __stdcall D2WINFONT_InitFontSystem() {
           break;
       }
 
-      gpfnFontGetCharWidth = D2WINFONT_LookupGlyphEntry;
+      gpfnFontGetCharWidth = (pfnFontGetGlyphEntry)D2WINFONT_LookupGlyphEntry;
     }
 
     load_font_images:
@@ -1337,9 +1337,9 @@ int32_t __fastcall SetAndReturnLastFont(int32_t nFontId) {
 
     gppDC6FontCache = &pNewCacheEntry->pFontDC6;
     if (gbFontIsKoreanChatMode != '\0') {
-      gpfnFontGetCharWidth = D2WINFONT_LookupGlyphEntry;
+      gpfnFontGetCharWidth = (pfnFontGetGlyphEntry)D2WINFONT_LookupGlyphEntry;
       if (nFontId != 0xd) {
-        gpfnFontGetCharWidth = FONT_GetCharWidthCallback;
+        gpfnFontGetCharWidth = (pfnFontGetGlyphEntry)FONT_GetCharWidthCallback;
       }
     }
 

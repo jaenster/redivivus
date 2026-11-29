@@ -1568,56 +1568,60 @@ D2MonModeTableRowStrc * __fastcall MONMODE_GetModeTableRow(D2UnitStrc * pUnit, u
       return nullptr;
     }
 
-    int32_t nMonClassId;
-    D2MonStatsTxt* pMonStatsTxt;
-    nMonClassId = pUnit->nClassId;
-    if ((int)nMonClassId < 0 || (int)nMonClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || !(pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId) || nAnimMode > 0xf) {
+    int nMonClassId = pUnit->nClassId;
+    D2MonStatsTxt* pMonStatsTxt = nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
+    if (!pMonStatsTxt || nAnimMode > 15) {
       return nullptr;
     }
-    if (pMonStatsTxt->SplGetModeChart == '\0') {
-      return gaMonModeTable + nAnimMode;
+
+    if (pMonStatsTxt->SplGetModeChart) {
+      switch (nMonClassId) {
+        case MonsterUnitTrappedSoul1:
+          if (nAnimMode == 4) {
+            return &gaMonModeTable[18];
+          }
+          if (nAnimMode == 5) {
+            return &gaMonModeTable[18];
+          }
+          if (nAnimMode == 9) {
+            return &gaMonModeTable[19];
+          }
+          if (nAnimMode == 8) {
+            return &gaMonModeTable[19];
+          }
+          break;
+        case MonsterUnitWarrior:
+        case MonsterUnitMaster:
+          if (nAnimMode == 11) {
+            return &gaMonModeTable[20];
+          }
+          break;
+        case MonsterUnitDiablo:
+        case MonsterUnitDiabloClone:
+        case MonsterUnitUberDiablo:
+          if (nAnimMode == 11) {
+            return &gaMonModeTable[16];
+          }
+          if (nAnimMode == 10) {
+            return &gaMonModeTable[17];
+          }
+          break;
+        case MonsterUnitThroneBaal:
+          if (nAnimMode == 10) {
+            return &gaMonModeTable[7];
+          }
+          break;
+        case MonsterUnitCrab:
+        case MonsterUnitClone:
+        case MonsterUnitUberBaal:
+          if (nAnimMode == 10) {
+            return &gaMonModeTable[7];
+          }
+          break;
+      }
     }
 
-    switch (nMonClassId) {
-      case MonsterUnitTrappedSoul1:
-        if (nAnimMode == 4 || nAnimMode == 5) {
-          return gaMonModeTable + 0x12;
-        }
-        if (nAnimMode == 9 || nAnimMode == 8) {
-          return gaMonModeTable + 0x13;
-        }
-        break;
-      case MonsterUnitWarrior:
-      case MonsterUnitMaster:
-        if (nAnimMode == 0xb) {
-          return gaMonModeTable + 0x14;
-        }
-        break;
-      case MonsterUnitDiablo:
-      case MonsterUnitDiabloClone:
-      case MonsterUnitUberDiablo:
-        if (nAnimMode == 0xb) {
-          return gaMonModeTable + 0x10;
-        }
-        if (nAnimMode == 10) {
-          return gaMonModeTable + 0x11;
-        }
-        break;
-      case MonsterUnitThroneBaal:
-        if (nAnimMode == 10) {
-          return gaMonModeTable + 7;
-        }
-        break;
-      case MonsterUnitCrab:
-      case MonsterUnitClone:
-      case MonsterUnitUberBaal:
-        if (nAnimMode == 10) {
-          return gaMonModeTable + 7;
-        }
-        break;
-    }
-
-    return gaMonModeTable + nAnimMode;
+    return &gaMonModeTable[nAnimMode];
 }
 
 // 1.14d mac: 001db174

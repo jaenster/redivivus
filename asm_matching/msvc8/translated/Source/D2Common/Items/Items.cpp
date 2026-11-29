@@ -3492,40 +3492,41 @@ int32_t __stdcall ITEM_GetTxtItemTypes_staffmods(D2UnitStrc * pUnit) {
     return 7;
 }
 
+// TXT_Items_GetGemSockets as its callers inlined it: the byte, or 0 without a record.
+static inline uint8_t GetGemSocketsInline(int nClassId) {
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+    if (!pItemsTxt) {
+        return 0;
+    }
+    return pItemsTxt->bGemSockets;
+}
+
 // 1.14d mac: 00174179
 uint8_t __stdcall ITEM_GetMaxSockCount(D2UnitStrc * pUnit) {
-    uint8_t byMaxSockets;
-    int nLvlMaxSock;
-    uint32_t nAbsMaxSockets;
-    D2ItemTypesTxt* pItemTypesTxt = nullptr;
-    if (!(!pUnit || pUnit->eUnitType != UNIT_ITEM)) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM) {
       eD2ItemTypes eItemType = ITEM_GetItemData_wType(pUnit);
-      pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
-    }
-    if (!pItemTypesTxt) {
-      return 0;
+      D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
+      if (!pItemTypesTxt) {
+        return 0;
+      }
+
+      int nMaxSockets = GetGemSocketsInline(pUnit->nClassId);
+      int nLevel = ITEM_GetItemData_nItemLevel(pUnit);
+      int nLvlMaxSock;
+      if (nLevel <= 25) {
+        nLvlMaxSock = pItemTypesTxt->maxsock1;
+      } else if (nLevel <= 40) {
+        nLvlMaxSock = pItemTypesTxt->maxsock25;
+      } else {
+        nLvlMaxSock = (uint8_t)pItemTypesTxt->maxsock40;
+      }
+      if (nMaxSockets >= nLvlMaxSock) {
+        nMaxSockets = nLvlMaxSock;
+      }
+      return (uint8_t)nMaxSockets;
     }
 
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
-    if (!pItemsTxt) {
-      byMaxSockets = 0;
-    } else {
-      byMaxSockets = pItemsTxt->bGemSockets;
-    }
-
-    int32_t nLevel = ITEM_GetItemData_nItemLevel(pUnit);
-    if (nLevel <= 25) {
-      nLvlMaxSock = (int)pItemTypesTxt->maxsock1;
-    } else if (nLevel <= 40) {
-      nLvlMaxSock = (int)pItemTypesTxt->maxsock25;
-    } else {
-      nLvlMaxSock = (int)(uint8_t)pItemTypesTxt->maxsock40;
-    }
-    if (byMaxSockets >= nLvlMaxSock) {
-      byMaxSockets = (uint8_t)nLvlMaxSock;
-    }
-
-    return byMaxSockets;
+    return 0;
 }
 
 // Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls ITEM_GetMaxSockCount for a hard cap, rolls the final count, sets ITEMFLAG_SOCKETED, and writes UNITSTAT_item_numsockets via STATLIST_SetUnitStat.

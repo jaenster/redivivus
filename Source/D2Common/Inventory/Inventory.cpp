@@ -4615,26 +4615,42 @@ int32_t __stdcall INVENTORY_GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2Bod
     return pCurrentSlotItem ? 3 : 0;
 }
 
-// 1.14d mac: 00169f41
-D2UnitStrc * __stdcall INVENTORY_GetNextItem(D2UnitStrc * pUnit) {
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
-      return nullptr;
-    }
-
-    D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
-    if (!(pItemData && pItemData != (D2UnitDataItemStrc*)-92)) {
-      return nullptr;
-    }
-
-    return pItemData->sInvNode.pNextItem;
-}
-
 // GetType as its callers inlined it: two returns, the value in a register of its own.
 static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
     if (pUnit) {
         return pUnit->eUnitType;
     }
-    return (eD2UnitType)6;
+    return UNIT_COUNT;
+}
+
+// The item data of an item unit, NULL for anything else.
+static inline D2UnitDataItemStrc * GetItemDataOrNullInline(D2UnitStrc * pUnit) {
+    return (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) ? pUnit->pUnitData.pUnitDataItem : nullptr;
+}
+
+// The inventory node inside an item's data, NULL when pUnit is not an item.
+static inline D2ItemInventoryNodeStrc * GetItemInvNodeInline(D2UnitStrc * pUnit) {
+    if (D2UnitDataItemStrc* pItemData = GetItemDataOrNullInline(pUnit)) {
+        return &pItemData->sInvNode;
+    }
+    return nullptr;
+}
+
+// 1.14d mac: 00169f41
+D2UnitStrc * __stdcall INVENTORY_GetNextItem(D2UnitStrc * pUnit) {
+    if (!pUnit) {
+      return nullptr;
+    }
+    if (GetTypeInline(pUnit) != UNIT_ITEM) {
+      return nullptr;
+    }
+
+    D2ItemInventoryNodeStrc* pNode = GetItemInvNodeInline(pUnit);
+    if (!pNode) {
+      return nullptr;
+    }
+
+    return pNode->pNextItem;
 }
 
 // Returns the item unit if pUnit is of type ITEM (unitType == 4), otherwise returns null.
@@ -4662,16 +4678,19 @@ int32_t __stdcall ITEM_GetGUID(D2UnitStrc * pUnit) {
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 0016a19a
 int32_t __stdcall ITEM_GetItemData_eD2InventoryGridType(D2UnitStrc * pUnit) {
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
+    if (!pUnit) {
+      return 0;
+    }
+    if (GetTypeInline(pUnit) != UNIT_ITEM) {
       return 0;
     }
 
-    D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
-    if (!(pItemData && pItemData != (D2UnitDataItemStrc*)-92)) {
+    D2ItemInventoryNodeStrc* pNode = GetItemInvNodeInline(pUnit);
+    if (!pNode) {
       return 0;
     }
 
-    return (int)(char)pItemData->sInvNode.eInventoryGridType;
+    return (int)(char)pNode->eInventoryGridType;
 }
 
 static inline D2UnitDataItemStrc * GetItemDataInline(D2UnitStrc * pUnit) {

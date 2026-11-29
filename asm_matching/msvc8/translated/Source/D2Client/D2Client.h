@@ -896,8 +896,8 @@ struct D2EscMenuItemStrc {
     /* 0x114 */ void (__fastcall *fpClickCallback)(struct D2EscMenuItemStrc *, struct D2UIMouseMsgStrc *); // Invoked when the item is activated; ESCMENU_ClickMenuItem loads ECX with the item
     /* 0x118 */ void (__fastcall *fpInitCallback)(struct D2EscMenuItemStrc *, struct D2UIMouseMsgStrc *); // Invoked once from ESCMENU_LoadLocalizedImages to seed nImageIndex from the live setting
     /* 0x11C */ void (__fastcall *fpDrawCallback)(struct D2EscMenuItemStrc *, struct D2UIMouseMsgStrc *); // Invoked every frame from DRAW_EscMenu to refresh nImageIndex before the row is drawn
-    /* 0x120 */ int nSubImageCount; // Number of sub-images (max 4)
-    /* 0x124 */ int nImageIndex; // Current image index or state
+    /* 0x120 */ uint32_t nSubImageCount; // Number of sub-images (max 4)
+    /* 0x124 */ uint32_t nImageIndex; // Current image index or state
     /* 0x128 */ int bSelected; // Boolean: is this item selected
     /* 0x12C */ char szSubImage1Path[260]; // Path to first sub-image
     /* 0x230 */ char szSubImage2Path[260]; // Path to second sub-image

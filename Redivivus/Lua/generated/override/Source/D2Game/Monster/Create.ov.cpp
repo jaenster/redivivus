@@ -36,7 +36,7 @@ D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_OnCreateAttachQuests", ::D2Game::M
 D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_ApplySpecialUmods", ::D2Game::Monster::Create::d2lua_ov_8633, "vwp");
 D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterAtUnit", ::D2Game::Monster::Create::d2lua_ov_8634, "wpwnnnn");
 D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMonsterBase", ::D2Game::Monster::Create::d2lua_ov_8635, "wpwnnnn");
-D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMinions_BySlot", ::D2Game::Monster::Create::d2lua_ov_8636, "vpwnnnnn");
+D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMinions_BySlot", ::D2Game::Monster::Create::d2lua_ov_8636, "npwnnnnn");
 D2LUA_OV_CHECK("D2Game.Monster.Create.SpawnMinions_ByPattern", ::D2Game::Monster::Create::d2lua_ov_8637, "npwnnnnn");
 D2LUA_OV_CHECK("D2Game.Monster.Create.FindDiagonalNonCollisionCoords", ::D2Game::Monster::Create::d2lua_ov_8638, "nppp");
 D2LUA_OV_CHECK("D2Game.Monster.Create.MONSTER_SpawnMinionGroup", ::D2Game::Monster::Create::d2lua_ov_8639, "vpw");
@@ -61,7 +61,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(8633, "D2Game.Monster.Create.MONSTER_ApplySpecialUmods", ::D2Game::Monster::Create::d2lua_ov_8633, 2, "vwp", "D2UnitStrc|D2UnknownCreateMonsterStrc"),
     D2LUA_OV(8634, "D2Game.Monster.Create.SpawnMonsterAtUnit", ::D2Game::Monster::Create::d2lua_ov_8634, 2, "wpwnnnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(8635, "D2Game.Monster.Create.SpawnMonsterBase", ::D2Game::Monster::Create::d2lua_ov_8635, 2, "wpwnnnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8636, "D2Game.Monster.Create.SpawnMinions_BySlot", ::D2Game::Monster::Create::d2lua_ov_8636, 2, "vpwnnnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8636, "D2Game.Monster.Create.SpawnMinions_BySlot", ::D2Game::Monster::Create::d2lua_ov_8636, 2, "npwnnnnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(8637, "D2Game.Monster.Create.SpawnMinions_ByPattern", ::D2Game::Monster::Create::d2lua_ov_8637, 2, "npwnnnnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(8638, "D2Game.Monster.Create.FindDiagonalNonCollisionCoords", ::D2Game::Monster::Create::d2lua_ov_8638, 2, "nppp", "D2RoomStrc|int|int"),
     D2LUA_OV(8639, "D2Game.Monster.Create.MONSTER_SpawnMinionGroup", ::D2Game::Monster::Create::d2lua_ov_8639, 2, "vpw", "D2UnknownCreateMonsterStrc|D2UnitStrc"),

@@ -44,49 +44,38 @@ static void __stdcall GetRoomCorners(D2RoomStrc * pRoom, int * pnRight, int * pn
 
 // Returns TRUE if world coordinates (nX, nY) are within the WarpDist radius of any warp entry point or the act spawn location for the room's level. Used to prevent monster spawns too close to level transitions. Reads warp coordinates and WarpDist from Levels.txt.
 static BOOL __stdcall CheckWarpSpawnCoords(D2RoomStrc * pRoom, ::SGAMEDATA * pGame, int32_t nX, int32_t nY) {
-    // Frame slots -12..-4 are ONE object: &nActSpawnY is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int nActSpawnY;
-      int nActSpawnX;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    D2LevelsTxt* pLevelsTxt;
-    int nDX;
-    int nDY;
-    int i;
-    int nWarpDistSq;
-    int* pActSpawnX;
-    int* pActSpawnY;
     if (!pRoom) {
       return 0;
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    if (eLevel != LEVEL_None) {
-      D2DrlgLevelWarpCoordinatesStrc* pWarpCoords;
-      pWarpCoords = D2Common::DUNGEON::Dungeon::GetWarpCoordinatesFromRoom(pRoom);
-      if (pWarpCoords) {
-        pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
-        nWarpDistSq = pLevelsTxt->WarpDist;
-        for (i = 0; i < pWarpCoords->nEntriesCount; i++) {
-          nDX = nX - pWarpCoords->anX[i];
-          nDY = nY - pWarpCoords->anY[i];
-          if (nDY * nDY + nDX * nDX < nWarpDistSq) {
-            return 1;
-          }
-        }
+    if (eLevel == LEVEL_None) {
+      return 0;
+    }
 
-        pActSpawnY = &__frame0.nActSpawnY;
-        pActSpawnX = &__frame0.nActSpawnX;
-        D2Common::DUNGEON::Dungeon::FindActSpawnLocation(pGame->pAct[D2Common::Drlg::GetActNoFromLevelNumber(eLevel)], eLevel, 0xb, pActSpawnX, pActSpawnY);
-        if (__frame0.nActSpawnX > 0 && __frame0.nActSpawnY > 0) {
-          D2Common::Drlg::Transform::CoordsRoomToWorld(&__frame0.nActSpawnX, &__frame0.nActSpawnY);
-          if ((nY - __frame0.nActSpawnY) * (nY - __frame0.nActSpawnY) + (nX - __frame0.nActSpawnX) * (nX - __frame0.nActSpawnX) < nWarpDistSq) {
-            return 1;
-          }
-        }
+    D2DrlgLevelWarpCoordinatesStrc* pWarpCoords = D2Common::DUNGEON::Dungeon::GetWarpCoordinatesFromRoom(pRoom);
+    if (!pWarpCoords) {
+      return 0;
+    }
+
+    int nWarpDistSq = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel)->WarpDist;
+    for (int i = 0; i < pWarpCoords->nEntriesCount; i++) {
+      int nDX = nX - pWarpCoords->anX[i];
+      int nDY = nY - pWarpCoords->anY[i];
+      if (nDY * nDY + nDX * nDX < nWarpDistSq) {
+        return 1;
+      }
+    }
+
+    int nActSpawnX;
+    int nActSpawnY;
+    D2Common::DUNGEON::Dungeon::FindActSpawnLocation(pGame->pAct[D2Common::Drlg::GetActNoFromLevelNumber(eLevel)], eLevel, 0xb, &nActSpawnX, &nActSpawnY);
+    if (nActSpawnX > 0 && nActSpawnY > 0) {
+      D2Common::Drlg::Transform::CoordsRoomToWorld(&nActSpawnX, &nActSpawnY);
+      int nDX = nX - nActSpawnX;
+      int nDY = nY - nActSpawnY;
+      if (nDY * nDY + nDX * nDX < nWarpDistSq) {
+        return 1;
       }
     }
 

@@ -356,12 +356,18 @@ const WS2_32 = [_]struct { u32, []const u8 }{
     .{ 111, "WSAGetLastError" }, .{ 112, "WSASetLastError" }, .{ 115, "WSAStartup" },   .{ 116, "WSACleanup" },   .{ 151, "__WSAFDIsSet" },
 };
 
+// ijl11 (the Intel JPEG Library) is imported by ordinal too: its export table.
+const IJL11 = [_]struct { u32, []const u8 }{
+    .{ 1, "ijlGetLibVersion" }, .{ 2, "ijlInit" },  .{ 3, "ijlFree" },
+    .{ 4, "ijlRead" },          .{ 5, "ijlWrite" }, .{ 6, "ijlErrorStr" },
+};
+
 fn isWord(ch: u8) bool {
     return std.ascii.isAlphanumeric(ch) or ch == '_';
 }
 
 /// 'dll!name' as our objects name the same import: a C name without its leading underscore
-/// and stdcall decoration, and a ws2_32 ordinal as the function it is.
+/// and stdcall decoration, and a ws2_32 or ijl11 ordinal as the function it is.
 pub fn importName(tgt: []const u8) ![]const u8 {
     const bang = std.mem.indexOfScalar(u8, tgt, '!') orelse return error.BadImport;
     const dll = tgt[0..bang];
@@ -369,6 +375,11 @@ pub fn importName(tgt: []const u8) ![]const u8 {
     if (name.len > 0 and name[0] == '#' and std.ascii.eqlIgnoreCase(dll, "ws2_32.dll")) {
         const n = std.fmt.parseInt(u32, name[1..], 10) catch return error.BadOrdinal;
         for (WS2_32) |e| if (e[0] == n) return e[1];
+        return name;
+    }
+    if (name.len > 0 and name[0] == '#' and std.ascii.eqlIgnoreCase(dll, "ijl11.dll")) {
+        const n = std.fmt.parseInt(u32, name[1..], 10) catch return error.BadOrdinal;
+        for (IJL11) |e| if (e[0] == n) return e[1];
         return name;
     }
     // ^_([A-Za-z_]\w*)@\d+$

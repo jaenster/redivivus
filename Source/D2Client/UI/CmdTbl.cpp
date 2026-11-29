@@ -921,7 +921,7 @@ void __fastcall CMD_InvokeCallbackByParam(int32_t nScrollDirection) {
 }
 
 // Validates whether a command can be bound to mouse buttons (0x103-0x104). Returns false if command handler exists and button is left/right click, true otherwise. Used during key binding setup to prevent invalid mouse button assignments.
-static BOOL CMD_ValidateMouseButtonBinding(uint16_t nMouseButton, int32_t nCmdIndex, uint16_t * pErrorCode) {
+static inline BOOL CMD_ValidateMouseButtonBinding(uint16_t nMouseButton, int32_t nCmdIndex, uint16_t * pErrorCode) {
     switch (nMouseButton) {
       case 0x103:
       case 0x104:
@@ -955,8 +955,6 @@ int32_t SORT_CompareInts(D2KeyBindStrc * pA, D2KeyBindStrc * pB) {
 // Rebuilds derived mouse button bindings (0x100-0x104) from command table. Scans all key bindings and populates gKeyBindingTable slots for left/right/middle/scroll/forward mouse buttons. Invalidates bindings (sets 0xFFFF) if command has no handler or conflicts with mouse-specific restrictions.
 // 1.14d mac: 000a1800
 void __stdcall CMD_RebuildDerivedBindings() {
-    int iVar1;
-    uint32_t nKeyCode;
     gpfnScrollUpButtonHandler = 0;
     gpfnScrollDownButtonHandler = 0;
     gpfnMouseLeftButtonHandler = 0;
@@ -965,57 +963,50 @@ void __stdcall CMD_RebuildDerivedBindings() {
     gpfnMouseRightButtonHandler = 0;
     gpfnMouseRightButtonAltHandler = 0;
     gpfnMouseMiddleButtonHandler = 0;
-    D2KeyBindStrc* pBinding;
-    pBinding = g_KeyBindingsTable;
-    do {
-      if (pBinding->wKeyCode > 0xdf) {
-        iVar1 = pBinding->nCmdIndex;
-        if (iVar1 < 0x39) {
-          nKeyCode = (uint32_t)pBinding->wKeyCode;
-          switch (nKeyCode) {
-            case 0x100:
-              if (nKeyCode - 0x103 <= 1 && gaCmdBindings[iVar1].pfnAltHandler) {
-                unbind_key:
-                pBinding->wKeyCode = 0xffff;
-              } else {
-                gpfnMouseLeftButtonHandler = gaCmdBindings[iVar1].pfnHandler;
-                gpfnMouseLeftButtonAltHandler = gaCmdBindings[iVar1].pfnAltHandler;
-              }
+    for (int i = 0; i < (int)(sizeof(g_KeyBindingsTable) / sizeof(g_KeyBindingsTable[0])); i++) {
+      if (g_KeyBindingsTable[i].wKeyCode > 0xdf && g_KeyBindingsTable[i].nCmdIndex < 0x39) {
+        switch (g_KeyBindingsTable[i].wKeyCode) {
+          case 0x100:
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
+              gpfnMouseLeftButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
+              gpfnMouseLeftButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
+              break;
+            }
+            g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
-            case 0x101:
-              if (nKeyCode - 0x103 <= 1 && gaCmdBindings[iVar1].pfnAltHandler) {
-                goto unbind_key;
-              }
-            gpfnMouseMiddleButtonAltHandler = gaCmdBindings[iVar1].pfnHandler;
-            gpfnMouseRightButtonHandler = gaCmdBindings[iVar1].pfnAltHandler;
+          case 0x101:
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
+              gpfnMouseMiddleButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
+              gpfnMouseRightButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
+              break;
+            }
+            g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
-            case 0x102:
-              if (nKeyCode - 0x103 <= 1 && gaCmdBindings[iVar1].pfnAltHandler) {
-                goto unbind_key;
-              }
-            gpfnMouseRightButtonAltHandler = gaCmdBindings[iVar1].pfnHandler;
-            gpfnMouseMiddleButtonHandler = gaCmdBindings[iVar1].pfnAltHandler;
+          case 0x102:
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
+              gpfnMouseRightButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
+              gpfnMouseMiddleButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
+              break;
+            }
+            g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
-            case 0x103:
-              if (nKeyCode - 0x103 <= 1 && gaCmdBindings[iVar1].pfnAltHandler) {
-                goto unbind_key;
-              }
-            gpfnScrollUpButtonHandler = gaCmdBindings[iVar1].pfnHandler;
+          case 0x103:
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
+              gpfnScrollUpButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
+              break;
+            }
+            g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
-            case 0x104:
-              if (nKeyCode - 0x103 <= 1 && gaCmdBindings[iVar1].pfnAltHandler) {
-                goto unbind_key;
-              }
-            gpfnScrollDownButtonHandler = gaCmdBindings[iVar1].pfnHandler;
-          }
+          case 0x104:
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
+              gpfnScrollDownButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
+              break;
+            }
+            g_KeyBindingsTable[i].wKeyCode = 0xffff;
+            break;
         }
       }
-
-      pBinding++;
-      if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable))) {
-        return;
-      }
-    } while (true);
+    }
 }
 
 // Opens (or creates) the per-character .key save file used for realm character locking. If a realm name is set, first tries the realm subdirectory path (&lt;savepath&gt;\&lt;realm&gt;\&lt;char&gt;.key); on failure falls back to the base save path (&lt;savepath&gt;\&lt;char&gt;.key). Calls Storm CreateFileA with caller-supplied dwDesiredAccess and dwCreationDisposition. Returns the file HANDLE, or INVALID_HANDLE_VALUE if both paths fail.

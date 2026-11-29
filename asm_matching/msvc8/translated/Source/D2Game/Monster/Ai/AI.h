@@ -524,7 +524,7 @@ void __fastcall RestartAiThink(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, i
 void __fastcall ScheduleAiThink(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nDelayFrames);
 void __fastcall AITACTICS_SetPathOverrides(struct D2UnitStrc * pUnit, int32_t nPathType, int32_t nVelocity, uint8_t nSteps);
 // Tail-calls StartMonsterMove (already fixed to return int32_t) as its final statement and drops the result.
-int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nRadius);
+int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t nRadius);
 // Sends an NPC dialogue message to a player, either as a 0x27 NPC-info network packet (bSendPacket != 0) or as a hover-text overlay on the NPC unit (bSendPacket == 0). In packet mode, builds a minimal D2GSPacketSrv0x27 with one message entry and sends it to the player's client. In hover mode, formats the message index into a string, allocates a D2HoverTextStrc on the NPC, links it to the room update list, sets UNITFLAG_HASTXTMSG, and schedules an expiry event (event type 6). No-ops if nMessageId is 0.
 // @sourcefile .\Ai\AiTatics.cpp
 void __fastcall SendNpcMessageOrHoverText(::SGAMEDATA * pGame, struct D2UnitStrc * pNpc, struct D2UnitStrc * pPlayer, uint32_t nMessageId, BOOL bSendPacket);
