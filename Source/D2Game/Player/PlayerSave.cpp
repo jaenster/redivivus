@@ -2538,28 +2538,30 @@ static int32_t __stdcall CLIENT_LoadPlayerFromNetworkSave(::SGAMEDATA * pGame, D
 // 1.14d mac: 0020a9b6
 BOOL __fastcall CLIENT_LoadOrCreatePlayerUnit(::SGAMEDATA * pGame, D2ClientStrc * pClient, char * pClientCharName, BOOL bLoadFromSave, D2UnitStrc * * ppUnitOut, D2RoomStrc * pRoomOrNull, uint32_t nX, uint32_t nY) {
     BOOL bResult;
-    /* This is the loader for battle net. unkBool is always 1 from the path of
-                         ClientJoinGame */ if (pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST || BattleNetServerService) {
+    if (pGame->nGameType != SGAMETYPE_OBNET_HOST && pGame->nGameType != SGAMETYPE_LAN_HOST && !BattleNetServerService) {
+      if (bLoadFromSave) {
+        bResult = CLIENT_LoadPlayerFromDisk(pGame, pClientCharName, pClient, ppUnitOut, pRoomOrNull, nX, nY);
+      } else {
+        bResult = SERVER_CreatePlayerUnit(pGame, pClient, ppUnitOut);
+      }
+    } else {
       if (bLoadFromSave) {
         bResult = CLIENT_LoadPlayerFromNetworkSave(pGame, pClient, ppUnitOut, pRoomOrNull, nX, nY);
-        goto finish_player_unit;
+      } else {
+        bResult = SERVER_CreatePlayerUnit(pGame, pClient, ppUnitOut);
       }
-    } else if (bLoadFromSave) {
-      bResult = CLIENT_LoadPlayerFromDisk(pGame, pClientCharName, pClient, ppUnitOut, pRoomOrNull, nX, nY);
-      goto finish_player_unit;
     }
 
-    bResult = SERVER_CreatePlayerUnit(pGame, pClient, ppUnitOut);
-    finish_player_unit:
-    if (!bResult) {
-      if (!*ppUnitOut) {
-        return 0xe;
-      }
-
-      SKILLS::SkillsServer::SKILLS_UpdatePassivesAndPets(*ppUnitOut);
-      bResult = 0;
+    if (bResult) {
+      return bResult;
     }
-    return bResult;
+
+    if (!*ppUnitOut) {
+      return 0xe;
+    }
+
+    SKILLS::SkillsServer::SKILLS_UpdatePassivesAndPets(*ppUnitOut);
+    return 0;
 }
 
 void __stdcall WapperSaveGameAllGameTypes(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char * szText) {
