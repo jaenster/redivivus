@@ -2432,322 +2432,272 @@ void __stdcall DRAW_UI_Quest() {
     static uint32_t gnQuestLogUnknownField; D2_STATIC_GUARD_BSS(gnQuestLogUnknownField, "D2Client::UI::QuestLog::DRAW_UI_Quest::gnQuestLogUnknownField");
     static int gbQuestLogDrawFlag; D2_STATIC_GUARD_BSS(gbQuestLogDrawFlag, "D2Client::UI::QuestLog::DRAW_UI_Quest::gbQuestLogDrawFlag");
 
-    uint8_t bInvDescDirty;
-    D2BitBufferStrc* pQuestInfo;
-    DWORD dwTickCount;
-    D2TextLineStrc* pWordWrapList;
-    uint16_t* pwszText;
-    int nDrawX;
-    int32_t nConnHandle;
-    int nDrawY;
-    uint32_t nQuestIconIndex;
-    int nQuestSlot;
-    uint8_t* pQuestEntry;
+    int nAct = 0;
     D2GfxDataStrc sGfxData;
-    int aTabXOffsets[6];
-    char bDoneIterating;
-    uint8_t byIconId;
-    eD2Quests eQuest;
-    eD2QuestState eQuestState;
-    D2TextLineStrc* pNextWrappedLine;
-    int nActIndex;
-    nActIndex = 0;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nDirection = 0;
-    uint32_t bIsPlayerDead;
-    bIsPlayerDead = UNIT::Player::IsPlayerDead();
-    if (bIsPlayerDead) {
+    if (UNIT::Player::IsPlayerDead()) {
       if (gQuestLog.bQuestLogOpen == 2) {
         gQuestLog.bQuestLogOpen = 0;
-        gQuestLog.bQuestLogWindowOpen = '\0';
-        gQuestLog.bQuestLogButtonDown = '\0';
+        gQuestLog.bQuestLogWindowOpen = 0;
+        gQuestLog.bQuestLogButtonDown = 0;
       }
 
       FreeQuestImages();
       ui::SetUIFlag(UI_QUESTSCREEN, UI_RESET, 0);
       return;
     }
-
-    BOOL bFlag;
-    bFlag = ui::GetUIFlag(UI_NODRAW);
-    if (bFlag || (bInvDescDirty = INV_GetItemDescDirtyFlag() , bInvDescDirty != '\0')) {
+    if (ui::GetUIFlag(UI_NODRAW)) {
+      CloseQuestLogWeird(0);
+      return;
+    }
+    if (INV_GetItemDescDirtyFlag()) {
       CloseQuestLogWeird(0);
       return;
     }
     if (!gQuestLog.questbackground) {
       LoadQuestimages();
       QUESTLOG_LoadQuestIconsForAct(0, 1);
-      if (!gQuestLog.questbackground) {
-        goto draw_act_tabs;
+    }
+    if (gQuestLog.questbackground) {
+      sGfxData.pDC6 = gQuestLog.questbackground;
+      sGfxData.nFrameNumber = 0;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
+      sGfxData.nFrameNumber = 1;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
+      sGfxData.nFrameNumber = 2;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+      sGfxData.nFrameNumber = 3;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+    }
+    if (gQuestLog.questtabs) {
+      sGfxData.pDC6 = gQuestLog.questtabs;
+      for (; nAct < 5; nAct++) {
+        int bExpansion = 0;
+        int aTabX[5];
+        if (Fog::D2CheckExpansionGame() && GAME::Game::CLIENT_CheckExpansion()) {
+          bExpansion = 1;
+          aTabX[0] = 5;
+          aTabX[1] = 0x43;
+          aTabX[2] = 0x81;
+          aTabX[3] = 0xbf;
+          aTabX[4] = 0xfd;
+        } else {
+          aTabX[0] = 5;
+          aTabX[1] = 0x52;
+          aTabX[2] = 0x9f;
+          aTabX[3] = 0xec;
+          if (nAct > 3) {
+            break;
+          }
+        }
+
+        if (nAct == gQuestLog.nQuestLogActiveAct_b) {
+          sGfxData.nFrameNumber = nAct * 2;
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, aTabX[nAct] + Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY + bExpansion - 0x1c0, -1, DRAW_SOLID, nullptr);
+          continue;
+        }
+
+        uint8_t bUnlocked = 1;
+        switch (nAct) {
+          case 1:
+            if (D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), QUEST_AbleGoToAct2, QUESTSTATE_Completed)) {
+              break;
+            }
+            continue;
+          case 2:
+            if (D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), QUEST_AbleGoToAct3, QUESTSTATE_Completed)) {
+              break;
+            }
+            continue;
+          case 3:
+            if (D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), QUEST_AbleGoToAct4, QUESTSTATE_Completed)) {
+              break;
+            }
+            continue;
+          case 4:
+            if (!D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), QUEST_TerrorsEnd, QUESTSTATE_Completed)) {
+              bUnlocked = 0;
+            }
+            if (!Fog::D2CheckExpansionGame() || !GAME::Game::CLIENT_CheckExpansion() || !bUnlocked) {
+              continue;
+            }
+            break;
+        }
+
+        sGfxData.nFrameNumber = nAct * 2 + 1;
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, aTabX[nAct] + Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY + bExpansion - 0x1c0, -1, DRAW_SOLID, nullptr);
       }
     }
 
-    sGfxData.pDC6 = gQuestLog.questbackground;
-    sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    draw_act_tabs:
-    if (gQuestLog.questtabs) {
-      sGfxData.pDC6 = gQuestLog.questtabs;
-      do {
-        nQuestSlot = 0;
-        bFlag = Fog::D2CheckExpansionGame();
-        if (!bFlag || (bFlag = GAME::Game::CLIENT_CheckExpansion() , !bFlag)) {
-          aTabXOffsets[0] = 5;
-          aTabXOffsets[1] = 0x52;
-          aTabXOffsets[2] = 0x9f;
-          aTabXOffsets[3] = 0xec;
-          if (nActIndex > 3) {
-            break;
-          }
-        } else {
-          nQuestSlot = 1;
-          aTabXOffsets[0] = 5;
-          aTabXOffsets[1] = 0x43;
-          aTabXOffsets[2] = 0x81;
-          aTabXOffsets[3] = 0xbf;
-          aTabXOffsets[4] = 0xfd;
-        }
-
-        aTabXOffsets[0] = 5;
-        if (nActIndex == gQuestLog.nQuestLogActiveAct_b) {
-          nDrawY = Inv::gnPanelOffsetY + Inv::ScreenSizeY;
-          nDrawX = aTabXOffsets[nActIndex] + Inv::gnPanelOffsetX;
-          sGfxData.nFrameNumber = nActIndex * 2;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nDrawX, nDrawY - 0x1c0 + nQuestSlot, -1, DRAW_SOLID, nullptr);
-        } else {
-          switch (nActIndex) {
-            case 1:
-              eQuest = QUEST_AbleGoToAct2;
-            break;
-            case 2:
-              eQuest = QUEST_AbleGoToAct3;
-            break;
-            case 3:
-              eQuest = QUEST_AbleGoToAct4;
-            break;
-            case 4:
-              eQuestState = QUESTSTATE_Completed;
-            eQuest = QUEST_TerrorsEnd;
-            nDrawY = D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), eQuest, eQuestState);
-            bFlag = Fog::D2CheckExpansionGame();
-            if (bFlag) {
-              bFlag = GAME::Game::CLIENT_CheckExpansion();
-              if (bFlag) {
-                goto draw_tab_if_unlocked;
-              }
-            }
-
-            goto next_act_tab;
-            default:
-              goto draw_unlocked_tab;
-          }
-
-          eQuestState = QUESTSTATE_Completed;
-          pQuestInfo = npcmenu::GetQuestInfo();
-          nDrawY = D2Common::QuestRecord::GetQuestState(pQuestInfo, eQuest, eQuestState);
-          draw_tab_if_unlocked:
-          if (nDrawY) {
-            draw_unlocked_tab:
-            nDrawY = Inv::gnPanelOffsetY + Inv::ScreenSizeY;
-            nDrawX = aTabXOffsets[nActIndex] + Inv::gnPanelOffsetX;
-            sGfxData.nFrameNumber = nActIndex * 2 + 1;
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nDrawX, nDrawY - 0x1c0 + nQuestSlot, -1, DRAW_SOLID, nullptr);
-          }
-        }
-
-        next_act_tab:
-        nActIndex++;
-      } while (nActIndex < 5);
-    }
-    for (nActIndex = 0; nActIndex < 6; nActIndex++) {
-      memset(gQuestLog.aQuestLogEntries, 0, 0xe7c);
+    for (int i = 0; i < 6; i++) {
+      memset(gQuestLog.aQuestLogEntries, 0, sizeof(gQuestLog.aQuestLogEntries));
     }
 
-    char bShowSocketBg;
-    bShowSocketBg = '\0';
+    uint8_t bShowSocketBg = 0;
     if (gQuestLog.nQuestLogActiveAct_b < 5) {
-      nActIndex = 0;
       gQuestLog.nQuestLogQuestCount = 0;
-      aTabXOffsets[5] = 0;
-      bDoneIterating = '\0';
-      pQuestEntry = &gaQuestInfoTable[0].nQuestIndexInAct;
+      int nRow = 0;
+      uint8_t bDone = 0;
+      D2QuestLogInfoStrc* pInfo = gaQuestInfoTable;
       do {
-        nQuestIconIndex = -1;
-        if (!((uint32_t)pQuestEntry[1] != gQuestLog.nQuestLogActiveAct_b || !((D2QuestLogInfoStrc*)(pQuestEntry - 2))->bValid || pQuestEntry[-1] >= 0x1b || !gQuestLog.pQuestLogActImages[pQuestEntry[-1]] || nActIndex >= 6)) {
-          gQuestLog.aQuestLogEntries[nActIndex].eQuestId = ((D2QuestLogInfoStrc*)(pQuestEntry - 2))->nQuestId;
-          QUESTLOG_PopulateQuestEntry(gQuestLog.aQuestLogEntries + gQuestLog.nQuestLogQuestCount);
+        uint32_t nIconSlot = -1;
+        if (pInfo->nAct == gQuestLog.nQuestLogActiveAct_b && pInfo->bValid && pInfo->nIconIndex < 0x1b && gQuestLog.pQuestLogActImages[pInfo->nIconIndex] && gQuestLog.nQuestLogQuestCount < 6) {
+          gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount].eQuestId = pInfo->nQuestId;
+          QUESTLOG_PopulateQuestEntry(&gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount]);
+          int nFrame;
           switch (gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount].nDisplayState) {
             case 0:
-              gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount].bVisible = '\x01';
-            nActIndex = gQuestLog.aQuestLogIconFrame[gQuestLog.nQuestLogQuestCount];
-            if (nActIndex >= 0x19) {
-              nActIndex = 0x18;
-              pQuestInfo = npcmenu::GetQuestInfo();
-              D2Common::QuestRecord::SetQuestState(pQuestInfo, (eD2Quests)((D2QuestLogInfoStrc*)(pQuestEntry - 2))->nQuestId, QUESTSTATE_BoxGrayed);
-              GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('X', (uint16_t)((D2QuestLogInfoStrc*)(pQuestEntry - 2))->nQuestId);
-            }
+              gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount].bVisible = 1;
+              nFrame = gQuestLog.aQuestLogIconFrame[gQuestLog.nQuestLogQuestCount];
+              if (nFrame >= 0x19) {
+                nFrame = 0x18;
+                D2BitBufferStrc* pQuestInfo = npcmenu::GetQuestInfo();
+                D2Common::QuestRecord::SetQuestState(pQuestInfo, (eD2Quests)pInfo->nQuestId, QUESTSTATE_BoxGrayed);
+                GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('X', (uint16_t)pInfo->nQuestId);
+              }
 
-            sGfxData.pDC6 = gQuestLog.pQuestLogActImages[pQuestEntry[-1]];
-            sGfxData.nFrameNumber = nActIndex;
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaQuestIconPositions[*pQuestEntry].nImagePosX + Inv::gnPanelOffsetX, gaQuestIconPositions[*pQuestEntry].nImagePosY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
-            dwTickCount = GetTickCount();
-            if (!gQuestLog.aQuestLogIconLastTick[gQuestLog.nQuestLogQuestCount]) {
-              gQuestLog.aQuestLogIconLastTick[gQuestLog.nQuestLogQuestCount] = dwTickCount;
-            }
-            if (dwTickCount - gQuestLog.aQuestLogIconLastTick[gQuestLog.nQuestLogQuestCount] > 100) {
-              gQuestLog.aQuestLogIconLastTick[gQuestLog.nQuestLogQuestCount] = dwTickCount;
-              gQuestLog.aQuestLogIconFrame[gQuestLog.nQuestLogQuestCount]++;
-              if (gQuestLog.aQuestLogIconFrame[gQuestLog.nQuestLogQuestCount] == 1) {
-                bFlag = Fog::D2CheckExpansionGame();
-                if (bFlag) {
-                  Sound::SOUND_PlaySound(SOUND_CURSOR_HOSTILE, nullptr, 0, 0, 0);
+              sGfxData.pDC6 = gQuestLog.pQuestLogActImages[pInfo->nIconIndex];
+              sGfxData.nFrameNumber = nFrame;
+              D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaQuestIconPositions[pInfo->nQuestIndexInAct].nImagePosX + Inv::gnPanelOffsetX, gaQuestIconPositions[pInfo->nQuestIndexInAct].nImagePosY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+              {
+                DWORD dwTick = GetTickCount();
+                if (!gQuestLog.aQuestLogIconLastTick[gQuestLog.nQuestLogQuestCount]) {
+                  gQuestLog.aQuestLogIconLastTick[gQuestLog.nQuestLogQuestCount] = dwTick;
+                }
+                if (dwTick - gQuestLog.aQuestLogIconLastTick[gQuestLog.nQuestLogQuestCount] > 100) {
+                  gQuestLog.aQuestLogIconLastTick[gQuestLog.nQuestLogQuestCount] = dwTick;
+                  gQuestLog.aQuestLogIconFrame[gQuestLog.nQuestLogQuestCount]++;
+                  if (gQuestLog.aQuestLogIconFrame[gQuestLog.nQuestLogQuestCount] == 1 && Fog::D2CheckExpansionGame()) {
+                    Sound::SOUND_PlaySound(SOUND_CURSOR_HOSTILE, nullptr, 0, 0, 0);
+                  }
                 }
               }
-            }
 
-            nQuestIconIndex = (uint32_t)*pQuestEntry;
-            gQuestLog.nQuestLogQuestCount++;
-            break;
+              nIconSlot = pInfo->nQuestIndexInAct;
+              gQuestLog.nQuestLogQuestCount++;
+              break;
             case 1:
-              gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount].bVisible = '\x01';
-            nQuestIconIndex = (uint32_t)*pQuestEntry;
-            if (gQuestLog.nQuestLogSelectedIcon != nQuestIconIndex) {
-              sGfxData.nFrameNumber = 0x18;
-              goto use_act_icon_image;
-            }
-
-            sGfxData.nFrameNumber = (int)pQuestEntry[-1];
-            sGfxData.pDC6 = gQuestLog.questdone;
-            nQuestSlot = gaQuestIconPositions[nQuestIconIndex].nImagePosY - Inv::gnPanelOffsetY + gQuestUIDescInitA;
-            nActIndex = gaQuestIconPositions[nQuestIconIndex].nImagePosX + gbQuestLogDrawFlag;
-            goto offset_and_draw_icon;
-            case 2:
-              gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount].bVisible = '\x01';
-            nQuestIconIndex = (uint32_t)*pQuestEntry;
-            sGfxData.nFrameNumber = 0x1a;
-            use_act_icon_image:
-            sGfxData.pDC6 = gQuestLog.pQuestLogActImages[pQuestEntry[-1]];
-            nQuestSlot = gaQuestIconPositions[nQuestIconIndex].nImagePosY - Inv::gnPanelOffsetY;
-            nActIndex = gaQuestIconPositions[nQuestIconIndex].nImagePosX;
-            offset_and_draw_icon:
-            nActIndex += Inv::gnPanelOffsetX;
-            draw_icon:
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nActIndex, nQuestSlot, -1, DRAW_SOLID, nullptr);
-            nQuestIconIndex = (uint32_t)*pQuestEntry;
-            gQuestLog.nQuestLogQuestCount++;
-            break;
-            case 3:
-              if (gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount].wTitleStringId == 0x3a0 && gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount].bQuestActive == '\a') {
-                bShowSocketBg = '\x01';
+              gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount].bVisible = 1;
+              if (gQuestLog.nQuestLogSelectedIcon == pInfo->nQuestIndexInAct) {
+                sGfxData.pDC6 = gQuestLog.questdone;
+                sGfxData.nFrameNumber = pInfo->nIconIndex;
+                D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaQuestIconPositions[pInfo->nQuestIndexInAct].nImagePosX + gbQuestLogDrawFlag + Inv::gnPanelOffsetX, gaQuestIconPositions[pInfo->nQuestIndexInAct].nImagePosY - Inv::gnPanelOffsetY + gQuestUIDescInitA, -1, DRAW_SOLID, nullptr);
+              } else {
+                sGfxData.nFrameNumber = 0x18;
+                sGfxData.pDC6 = gQuestLog.pQuestLogActImages[pInfo->nIconIndex];
+                D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaQuestIconPositions[pInfo->nQuestIndexInAct].nImagePosX + Inv::gnPanelOffsetX, gaQuestIconPositions[pInfo->nQuestIndexInAct].nImagePosY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
               }
-            byIconId = pQuestEntry[-1];
-            gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount].bVisible = '\x01';
-            sGfxData.pDC6 = gQuestLog.pQuestLogActImages[byIconId];
-            nQuestIconIndex = (uint32_t)*pQuestEntry;
-            nQuestSlot = gaQuestIconPositions[nQuestIconIndex].nImagePosY - Inv::gnPanelOffsetY;
-            sGfxData.nFrameNumber = gQuestLog.nQuestLogSelectedIcon == nQuestIconIndex ? 0x19 : 0;
-            nActIndex = gaQuestIconPositions[nQuestIconIndex].nImagePosX + Inv::gnPanelOffsetX;
-            goto draw_icon;
+
+              nIconSlot = pInfo->nQuestIndexInAct;
+              gQuestLog.nQuestLogQuestCount++;
+              break;
+            case 2:
+              gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount].bVisible = 1;
+              sGfxData.nFrameNumber = 0x1a;
+              sGfxData.pDC6 = gQuestLog.pQuestLogActImages[pInfo->nIconIndex];
+              D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaQuestIconPositions[pInfo->nQuestIndexInAct].nImagePosX + Inv::gnPanelOffsetX, gaQuestIconPositions[pInfo->nQuestIndexInAct].nImagePosY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+              nIconSlot = pInfo->nQuestIndexInAct;
+              gQuestLog.nQuestLogQuestCount++;
+              break;
+            case 3:
+              if (gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount].wTitleStringId == 0x3a0 && gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount].bQuestActive == 7) {
+                bShowSocketBg = 1;
+              }
+
+              gQuestLog.aQuestLogEntries[gQuestLog.nQuestLogQuestCount].bVisible = 1;
+              sGfxData.pDC6 = gQuestLog.pQuestLogActImages[pInfo->nIconIndex];
+              sGfxData.nFrameNumber = gQuestLog.nQuestLogSelectedIcon == pInfo->nQuestIndexInAct ? 0x19 : 0;
+              D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaQuestIconPositions[pInfo->nQuestIndexInAct].nImagePosX + Inv::gnPanelOffsetX, gaQuestIconPositions[pInfo->nQuestIndexInAct].nImagePosY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+              nIconSlot = pInfo->nQuestIndexInAct;
+              gQuestLog.nQuestLogQuestCount++;
+              break;
           }
 
           sGfxData.pDC6 = gQuestLog.questsockets;
-          nActIndex = gnQuestLogUnknownField;
-          if (nQuestIconIndex == gQuestLog.nQuestLogActiveAct) {
-            nActIndex = gQuestUIDescInitB;
+          if (nIconSlot == gQuestLog.nQuestLogActiveAct) {
+            sGfxData.nFrameNumber = 1;
+            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaQuestIconPositions[pInfo->nQuestIndexInAct].nImagePosX + Inv::gnPanelOffsetX - 4, gaQuestIconPositions[pInfo->nQuestIndexInAct].nImagePosY - Inv::gnPanelOffsetY + gQuestUIDescInitB + 5, -1, DRAW_SOLID, nullptr);
+          } else {
+            sGfxData.nFrameNumber = 0;
+            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaQuestIconPositions[pInfo->nQuestIndexInAct].nImagePosX + Inv::gnPanelOffsetX - 4, gaQuestIconPositions[pInfo->nQuestIndexInAct].nImagePosY - Inv::gnPanelOffsetY + gnQuestLogUnknownField + 5, -1, DRAW_SOLID, nullptr);
           }
-
-          sGfxData.nFrameNumber = (int)(nQuestIconIndex == gQuestLog.nQuestLogActiveAct);
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaQuestIconPositions[*pQuestEntry].nImagePosX - 4 + Inv::gnPanelOffsetX, gaQuestIconPositions[*pQuestEntry].nImagePosY - Inv::gnPanelOffsetY + 5 + nActIndex, -1, DRAW_SOLID, nullptr);
-          nActIndex = gQuestLog.nQuestLogQuestCount;
         }
 
-        aTabXOffsets[5]++;
-        if (aTabXOffsets[5] > 0x29 || nActIndex >= 6) {
-          bDoneIterating = '\x01';
+        nRow++;
+        if (nRow > 0x29 || gQuestLog.nQuestLogQuestCount >= 6) {
+          bDone = 1;
         }
 
-        pQuestEntry += sizeof(D2QuestLogInfoStrc);
-      } while (bDoneIterating == '\0');
+        pInfo++;
+      } while (!bDone);
 
-      if (bShowSocketBg != '\0' && gQuestLog.nQuestLogActiveAct == 5) {
+      if (bShowSocketBg && gQuestLog.nQuestLogActiveAct == 5) {
         sGfxData.pDC6 = gQuestLog.invps;
         sGfxData.nFrameNumber = gQuestLog.nQuestLogSpecialState;
-        if (gQuestLog.nQuestLogSpecialState < 0 || gQuestLog.nQuestLogSpecialState > 6) {
+        if (sGfxData.nFrameNumber < 0 || sGfxData.nFrameNumber > 6) {
           sGfxData.nFrameNumber = 0;
         }
 
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x6e, Inv::gnPanelOffsetY - 0x6e + Inv::ScreenSizeY, -1, DRAW_LIGHTTRANSPARENT, nullptr);
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x6e, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x6e, -1, DRAW_LIGHTTRANSPARENT, nullptr);
       }
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(8);
-    if (gQuestLog.nQuestLogActiveAct != -1 && (int)gQuestLog.nQuestLogActiveAct < 6 && (int)gQuestLog.nQuestLogActiveAct < gQuestLog.nQuestLogQuestCount) {
-      uint16_t nStringIndex;
-      nActIndex = 0;
-      if (gQuestLog.nQuestLogQuestCount > 0) {
-        pQuestEntry = &gQuestLog.aQuestLogEntries[0].nQuestTableIndex;
-        do {
-          if (*pQuestEntry == gQuestLog.nQuestLogActiveAct) {
-            if (nActIndex != -1 && gQuestLog.aQuestLogEntries[nActIndex].bVisible != '\0') {
-              nStringIndex = gQuestLog.aQuestLogEntries[nActIndex].wTitleStringId;
-              if (nStringIndex != 0xe8c) {
-                pwszText = D2Lang::StrTable::strtable::GetLocaleString(nStringIndex);
-                D2Win::Src::D2WinFont::DRAW_text(pwszText, Inv::gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(pwszText) / 2 + 0xa0, gQuestUIDescInitC - Inv::gnPanelOffsetY, 0, 0);
-              }
-              if (gQuestLog.bQuestLogButtonDown == '\0' && gQuestLog.aQuestLogEntries[nActIndex].wszDescription[0] != L'\0') {
-                pWordWrapList = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(gQuestLog.aQuestLogEntries[nActIndex].wszDescription, aTabXOffsets + 5, 0x10e);
-                if (pWordWrapList) {
-                  nActIndex = 0;
-                  do {
-                    D2Win::Src::D2WinFont::DRAW_text(pWordWrapList->wszLine, Inv::gnPanelOffsetX + gQuestUIDescInitD, nActIndex - Inv::gnPanelOffsetY + gQuestUIDescInitE, 0, 0);
-                    pNextWrappedLine = pWordWrapList->pNext;
-                    D2_FREE_AT(pWordWrapList->wszLine, ".\\UI\\QuestLog.cpp", 0x8d1);
-                    D2_FREE_AT(pWordWrapList, ".\\UI\\QuestLog.cpp", 0x8d2);
-                    nActIndex += 0x14;
-                    pWordWrapList = pNextWrappedLine;
-                  } while (pNextWrappedLine);
-                }
-              }
-            }
+    int nSelected = gQuestLog.nQuestLogActiveAct;
+    if (nSelected != -1 && nSelected < 6 && nSelected < gQuestLog.nQuestLogQuestCount) {
+      int nFound = -1;
+      for (int i = 0; i < gQuestLog.nQuestLogQuestCount; i++) {
+        if (gQuestLog.aQuestLogEntries[i].nQuestTableIndex == nSelected) {
+          nFound = i;
+          break;
+        }
+      }
 
-            break;
+      if (nFound != -1 && gQuestLog.aQuestLogEntries[nFound].bVisible) {
+        if (gQuestLog.aQuestLogEntries[nFound].wTitleStringId != 0xe8c) {
+          uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(gQuestLog.aQuestLogEntries[nFound].wTitleStringId);
+          D2Win::Src::D2WinFont::DRAW_text(pwszTitle, Inv::gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(pwszTitle) / 2 + 0xa0, gQuestUIDescInitC - Inv::gnPanelOffsetY, 0, 0);
+        }
+        if (!gQuestLog.bQuestLogButtonDown && gQuestLog.aQuestLogEntries[nFound].wszDescription[0]) {
+          int nLineCount;
+          D2TextLineStrc* pLine = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(gQuestLog.aQuestLogEntries[nFound].wszDescription, &nLineCount, 0x10e);
+          if (pLine) {
+            int nLine = 0;
+            do {
+              D2Win::Src::D2WinFont::DRAW_text(pLine->wszLine, Inv::gnPanelOffsetX + gQuestUIDescInitD, nLine * 0x14 - Inv::gnPanelOffsetY + gQuestUIDescInitE, 0, 0);
+              D2TextLineStrc* pNext = pLine->pNext;
+              D2_FREE_AT(pLine->wszLine, ".\\UI\\QuestLog.cpp", 0x8d1);
+              D2_FREE_AT(pLine, ".\\UI\\QuestLog.cpp", 0x8d2);
+              nLine++;
+              pLine = pNext;
+            } while (pLine);
           }
-
-          nActIndex++;
-          pQuestEntry += 0x26a;
-        } while (nActIndex < gQuestLog.nQuestLogQuestCount);
+        }
       }
     }
 
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
-    sGfxData.nFrameNumber = gQuestLog.bQuestLogOpenBtnPressed != '\0' ? 11 : 10;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x116, Inv::gnPanelOffsetY - 0x3a + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    nActIndex = Cursor::GetMouseX();
-    nQuestSlot = Cursor::GetMouseY();
-    nActIndex -= Inv::gnPanelOffsetX;
-    nQuestSlot += Inv::gnPanelOffsetY;
-    if (nActIndex >= 0x116 && nActIndex <= 0x139 && nQuestSlot >= 0x188 && nQuestSlot <= 0x1a9) {
+    sGfxData.nFrameNumber = (gQuestLog.bQuestLogOpenBtnPressed != 0) + 10;
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x116, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3a, -1, DRAW_SOLID, nullptr);
+    int nMouseX = Cursor::GetMouseX();
+    int nMouseY = Cursor::GetMouseY();
+    nMouseX -= Inv::gnPanelOffsetX;
+    nMouseY += Inv::gnPanelOffsetY;
+    if (nMouseX >= 0x116 && nMouseX <= 0x139 && nMouseY >= 0x188 && nMouseY <= 0x1a9) {
       D2Win::Src::D2WinFont::SetAndReturnLastFont(9);
-      pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1030);
-      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszText, Inv::gnPanelOffsetX + 0x128, Inv::gnPanelOffsetY - 0x5f + Inv::ScreenSizeY, 0, 1);
+      uint16_t* pwszHelp = D2Lang::StrTable::strtable::GetLocaleString(0x1030);
+      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszHelp, Inv::gnPanelOffsetX + 0x128, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x5f, 0, 1);
     }
 
-    sGfxData.nFrameNumber = (int)(gQuestLog.bQuestLogCloseBtnPressed != '\0');
     sGfxData.pDC6 = gQuestLog.questlast;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0xe2, Inv::gnPanelOffsetY - 0x3a + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    if (!(nActIndex - 0xe6U <= 0x1d && nQuestSlot - 0x187U <= 0x20)) {
-      return;
+    sGfxData.nFrameNumber = gQuestLog.bQuestLogCloseBtnPressed != 0;
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0xe2, Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x3a, -1, DRAW_SOLID, nullptr);
+    if (nMouseX >= 0xe6 && nMouseX <= 0x103 && nMouseY >= 0x187 && nMouseY <= 0x1a7) {
+      uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0xe88);
+      D2Win::Src::D2WinFont::SetAndReturnLastFont(9);
+      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszText, Inv::gnPanelOffsetX + 0xf1, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x5f, 0, 1);
     }
-
-    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0xe88);
-    D2Win::Src::D2WinFont::SetAndReturnLastFont(9);
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszText, Inv::gnPanelOffsetX + 0xf1, Inv::gnPanelOffsetY - 0x5f + Inv::ScreenSizeY, 0, 1);
 }
 
 // QuestLog.cpp - Main mouse down handler for quest screen: act tabs, quest icons, buttons
