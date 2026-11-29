@@ -16580,7 +16580,7 @@ void __fastcall AITHINK_Fn1_Vulture(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
         } else if (nMinDistance > 36) {
           nMinDistance = 36;
         }
-        while ((int)MONSTERAI_GetDistanceToCoords(pUnit, nMoveX, nMoveY) < nMinDistance) {
+        while (MONSTERAI_GetDistanceToCoords(pUnit, nMoveX, nMoveY) < nMinDistance) {
           if (nMoveX < nPosX) {
             --nMoveX;
           } else if (nMoveX > nPosX) {
