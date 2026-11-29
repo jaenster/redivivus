@@ -10,6 +10,7 @@
 // player's connection, with SetupAsBnetServer (0052c0e0) ahead of it - the same order the
 // d2gs host uses. The tick loop is QSERVER_CooperativeThreadMain's (0044cf20).
 #include <windows.h>
+#include <mmsystem.h>  // timeBeginPeriod, timeEndPeriod (winmm)
 
 #include <cstdarg>
 #include <cstdlib>
@@ -167,6 +168,13 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
     unsigned long nTicks = 0;
     unsigned long nBusyTicks = 0;
     DWORD dwLastReport = dwStart;
+    // Sleep() waits in whole ticks of the system timer, 15.6 ms by default on Windows, so the
+    // Sleep(30) after a game frame lasts 31 or 47 ms and the Sleep(10) of an idle pass about 16.
+    // SrvProcessAllGames runs at most one 40 ms frame per call and keeps at most one frame of
+    // backlog, so while the passes take longer than 40 ms a game advances one frame per pass and
+    // falls below 25 frames a second. A 1 ms timer period while the loop runs keeps each sleep
+    // close to what it asks for.
+    const bool bTimerPeriod = timeBeginPeriod(1) == TIMERR_NOERROR;
     while (!gbQuitRequested) {
         D2Game::GAME::Server::NET_D2GS_SERVER_HandleAnyIncomingPacket();
         const int32_t bHasActiveGames = D2Game::GAME::Server::SrvProcessAllGames(1);
@@ -186,6 +194,9 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
             ServerLog("-exitafter reached");
             break;
         }
+    }
+    if (bTimerPeriod) {
+        timeEndPeriod(1);
     }
     ServerLog("stopping after %lu passes (%lu with games)", nTicks, nBusyTicks);
 
