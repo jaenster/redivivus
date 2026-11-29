@@ -2963,74 +2963,54 @@ BOOL __fastcall Objects_OperateFn15_Portal(D2ObjectOperateFnArg * pOperation) {
 // Object-operate callback that activates a portal object (e.g. Duriel's lair portal or a Rift). Only processes UNIT_PLAYER attackers; halts otherwise. Sets portal flags |= 5 on the victim object. Determines destination level (LEVEL_DurielsLair for classId 100, or Components[0] for classId 0x179). Calls SpawnUnit on the destination act, finds free collision-safe coordinates, then relocates the attacking player to that position via SUNIT_RelocateUnit. Halts with an internal error if the act index is out of range, no room is found, or relocation fails.
 // 1.14d mac: 001f2c16
 BOOL __fastcall OBJOP_ActivatePortalObject(D2ObjectOperateFnArg * pOperation) {
-    BOOL bRelocated;
-    eAct eDestAct;
-    uint32_t nUnitSizeX;
-    D2RoomStrc* pRoom;
-    eD2LevelId eLevel;
-    int32_t eCollisionFlag_00;
-    POINT ptDest;
-    uint32_t dwPortalFlagsMerged;
-    uint32_t nSpawnY;
-    uint32_t nSpawnX;
-    eCollisionFlags eCollisionFlag;
-    BOOL bAllowNeighboorRooms;
-    D2UnitStrc* pVictim;
-    if (!pOperation->pAttacker || pOperation->pAttacker->eUnitType != UNIT_PLAYER) {
+    if ((pOperation->pAttacker ? pOperation->pAttacker->eUnitType : UNIT_COUNT) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb3);
       exit(-1);
-    } else {
-      uint8_t byPortalFlags;
-      byPortalFlags = D2Common::Units::GetObjectPortalFlags(pOperation->sArg.pVictim);
-      dwPortalFlagsMerged = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&dwPortalFlagsMerged + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)byPortalFlags) | 5;
-      D2Common::Units::SetObjectPortalFlags(pOperation->sArg.pVictim, (uint8_t)dwPortalFlagsMerged);
-      pVictim = pOperation->sArg.pVictim;
-      eLevel = LEVEL_None;
-      if (pVictim) {
-        switch (pVictim->nClassId) {
-          case 100:
-            {
-              eLevel = LEVEL_DurielsLair;
-              break;
-            }
-          case 0x179:
-            {
-              eLevel = (eD2LevelId)pVictim->pUnitData.pUnitDataObject->nShrineId;
-              break;
-            }
-        }
-      }
-
-      nSpawnX = 0;
-      nSpawnY = 0;
-      eDestAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-      if (!(eDestAct < (ACT_V | ACT_II))) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfcb);
-        exit(-1);
-      }
-
-      nUnitSizeX = D2Common::Units::GetUnitSizeX(pOperation->pAttacker);
-      pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pOperation->sArg.pGame->pAct[eDestAct], eLevel, 0, (int*)&nSpawnX, (int*)&nSpawnY, nUnitSizeX);
-      if (!pRoom) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfcd);
-        exit(-1);
-      }
-
-      bAllowNeighboorRooms = 0;
-      eCollisionFlag_00 = 0x1c09;
-      ptDest.x = nSpawnX;
-      ptDest.y = nSpawnY;
-      pRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &ptDest, D2Common::Units::GetUnitSizeX(pOperation->pAttacker), eCollisionFlag_00, bAllowNeighboorRooms);
-      if (pRoom) {
-        bAllowNeighboorRooms = UNIT::SUnit::SUNIT_RelocateUnit(pOperation->sArg.pGame, pOperation->pAttacker, pRoom, ptDest.x, ptDest.y, 0, 0);
-        if (!bAllowNeighboorRooms) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfd9);
-          exit(-1);
-        }
-      }
-
-      return 0;
     }
+
+    const uint8_t nPortalFlags = D2Common::Units::GetObjectPortalFlags(pOperation->sArg.pVictim) | 5;
+    D2Common::Units::SetObjectPortalFlags(pOperation->sArg.pVictim, nPortalFlags);
+
+    eD2LevelId eLevel = LEVEL_None;
+    D2UnitStrc* pVictim = pOperation->sArg.pVictim;
+    if (pVictim) {
+      switch (pVictim->nClassId) {
+        case 100:
+          eLevel = LEVEL_DurielsLair;
+          break;
+
+        case 0x179:
+          eLevel = (eD2LevelId)pVictim->pUnitData.pUnitDataObject->nShrineId;
+          break;
+      }
+    }
+
+    int nSpawnX = 0;
+    int nSpawnY = 0;
+    const eAct eDestAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    if (!(eDestAct < 5)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfcb);
+      exit(-1);
+    }
+
+    D2RoomStrc* pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pOperation->sArg.pGame->pAct[eDestAct], eLevel, 0, &nSpawnX, &nSpawnY, D2Common::Units::GetUnitSizeX(pOperation->pAttacker));
+    if (!pRoom) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfcd);
+      exit(-1);
+    }
+
+    POINT ptDest;
+    ptDest.x = nSpawnX;
+    ptDest.y = nSpawnY;
+    pRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &ptDest, D2Common::Units::GetUnitSizeX(pOperation->pAttacker), 0x1c09, 0);
+    if (pRoom) {
+      if (!UNIT::SUnit::SUNIT_RelocateUnit(pOperation->sArg.pGame, pOperation->pAttacker, pRoom, ptDest.x, ptDest.y, 0, 0)) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfd9);
+        exit(-1);
+      }
+    }
+
+    return 0;
 }
 
 // Object operate callback invoked when a player interacts with a waypoint object. Unlocks the corresponding waypoint in the player's per-difficulty save data via FindWaypointIdByLevelId/EnableWaypoint, then either plays the activation animation (if the object is in Death/Neutral mode) or opens the waypoint menu packet (NET_D2GS_SERVER_Send_0x63_WaypointMenu) and sets the player's interact-info if the player is idle/walking and not trade-busy.
