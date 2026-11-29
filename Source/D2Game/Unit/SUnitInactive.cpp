@@ -166,39 +166,32 @@ static void SUNITINACTIVE_FreeInactiveMonster(::SGAMEDATA * pGame, D2InactiveMon
 
 // @sourcefile .\UNIT\SUnitInactive.cpp
 static void __stdcall SUNITINACTIVE_FindAndRemoveInactiveUnitsByRoom(D2InactiveUnitRecordStrc * * ppInactiveUnits, D2InactiveItemRecordStrc * * ppInactiveItems, D2RoomStrc * pRoom, ::SGAMEDATA * pGame) {
+    *ppInactiveUnits = nullptr;
+    *ppInactiveItems = nullptr;
+    int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
     D2DrlgRoomCoordsStrc sRoomCoords;
-    *ppInactiveUnits = 0;
-    *ppInactiveItems = 0;
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-    D2InactiveUnitListStrc* pMemoryToFree = pGame->pInactiveUnitList[neAct];
-    D2InactiveUnitListStrc* pPrevNode = 0;
-    if (!pMemoryToFree) {
-      return;
-    }
 
-    while (sRoomCoords.dwXStart <= pMemoryToFree->nX) {
-      D2InactiveUnitListStrc** pNextLink;
-      if (sRoomCoords.dwXStart == pMemoryToFree->nX && sRoomCoords.dwYStart == pMemoryToFree->nY) {
-        if (pPrevNode) {
-          pPrevNode->pNext = pMemoryToFree->pNext;
+    D2InactiveUnitListStrc* pPrevious = nullptr;
+    for (D2InactiveUnitListStrc* pList = pGame->pInactiveUnitList[nAct]; pList; pList = pList->pNext) {
+      if (sRoomCoords.dwXStart > pList->nX) {
+        return;
+      }
+
+      if (sRoomCoords.dwXStart == pList->nX && sRoomCoords.dwYStart == pList->nY) {
+        if (pPrevious) {
+          pPrevious->pNext = pList->pNext;
         } else {
-          pGame->pInactiveUnitList[neAct] = pMemoryToFree->pNext;
+          pGame->pInactiveUnitList[nAct] = pList->pNext;
         }
 
-        *ppInactiveUnits = pMemoryToFree->pInactiveUnits;
-        *ppInactiveItems = pMemoryToFree->pInactiveItems;
-        D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree, ".\\UNIT\\SUnitInactive.cpp", 0xb6);
+        *ppInactiveUnits = pList->pInactiveUnits;
+        *ppInactiveItems = pList->pInactiveItems;
+        D2_FREE_POOL_AT(pGame->pMemoryPool, pList, ".\\UNIT\\SUnitInactive.cpp", 0xb6);
         return;
       }
 
-      pNextLink = &pMemoryToFree->pNext;
-      pPrevNode = pMemoryToFree;
-      pMemoryToFree = *pNextLink;
-      if (!*pNextLink) {
-        return;
-      }
+      pPrevious = pList;
     }
 }
 
