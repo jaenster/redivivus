@@ -661,49 +661,37 @@ int __fastcall SaveMercItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * 
 // Serializes the Iron Golem's consumed item into the player save stream (LoD expansion only). Writes a 'kf' header and a 1-byte has-item flag. If the player has an Iron Golem pet (classId 0x123) with a valid IronGolem skill and a carried inventory item, serializes that item via SAVE_SerializeItemIfValid; clears the flag if serialization fails. Advances *ppWritePos past all written bytes.
 // 1.14d mac: 0020bb03
 BOOL __fastcall SaveGolemItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char * * ppWritePos, uint8_t * nEndOffset, uint32_t bPage1, uint32_t bPage2) {
-    int32_t nSerializedSize;
-    bool bHasGolemItem;
-    char* pWritePtr;
-    pWritePtr = *ppWritePos;
+    char* pWritePtr = *ppWritePos;
+    BOOL bHasGolemItem = FALSE;
     if (!pGame->bExpansion) {
       return 0;
     }
 
-    pWritePtr[0] = 'k';
-    pWritePtr[1] = 'f';
-    D2UnitStrc* pGolem;
-    pGolem = PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pUnit, PETTYPE_golem, 1);
-    D2UnitStrc* pGolemItem;
-    pGolemItem = 0;
-    if (pGolem && pGolem->nClassId == 0x123) {
-      D2SkillStrc* pIronGolemSkill;
-      pIronGolemSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_IronGolem, -1);
-      if (pIronGolemSkill && pGolem->pInventory) {
-        pGolem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pGolem->pInventory);
-        if (pGolem) {
-          pGolemItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pGolem);
-          bHasGolemItem = true;
-          if (pGolemItem) {
-            goto write_golem_item;
-          }
-        }
-      }
+    *(uint16_t*)pWritePtr = 0x666b; // "kf"
+    pWritePtr += sizeof(uint16_t);
+
+    D2UnitStrc* pGolem = PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pUnit, PETTYPE_golem, 1);
+    D2UnitStrc* pGolemItem = nullptr;
+    D2UnitStrc* pFirstItem;
+    if (pGolem && pGolem->nClassId == 0x123 && D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_IronGolem, -1) && pGolem->pInventory
+        && (pFirstItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pGolem->pInventory)) != nullptr
+        && (pGolemItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pFirstItem)) != nullptr) {
+      bHasGolemItem = TRUE;
     }
 
-    bHasGolemItem = false;
-    write_golem_item:
-    pWritePtr[2] = bHasGolemItem;
-    char* pWritePtrAdv = pWritePtr + 3;
+    char* pFlag = pWritePtr;
+    *pWritePtr = (char)bHasGolemItem;
+    ++pWritePtr;
     if (bHasGolemItem) {
-      nSerializedSize = PlayerSave::SAVE_SerializeItemIfValid(pGame, pUnit, pGolemItem, pWritePtrAdv, (intptr_t)nEndOffset - (intptr_t)pWritePtrAdv, 0, bPage1, bPage2);
+      int32_t nSerializedSize = PlayerSave::SAVE_SerializeItemIfValid(pGame, pUnit, pGolemItem, pWritePtr, (intptr_t)nEndOffset - (intptr_t)pWritePtr, 0, bPage1, bPage2);
       if (nSerializedSize <= 0) {
-        pWritePtr[2] = '\0';
+        *pFlag = '\0';
       }
 
-      pWritePtrAdv += nSerializedSize;
+      pWritePtr += nSerializedSize;
     }
 
-    *ppWritePos = pWritePtrAdv;
+    *ppWritePos = pWritePtr;
     return 0;
 }
 

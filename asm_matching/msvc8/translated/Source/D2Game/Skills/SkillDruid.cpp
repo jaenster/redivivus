@@ -1191,52 +1191,46 @@ BOOL __fastcall ITEMEVENT_CycloneArmorAbsorb(::SGAMEDATA * pGame, uint32_t nUnit
     return 1;
 }
 
+static inline D2StatesTxt * GetStatesTxtInline(int nState) {
+    if (nState >= 0 && nState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtStates[nState];
+    }
+
+    return nullptr;
+}
+
 // Server-side Druid skill handler that accumulates to-hit from all active shape-shift/elemental states on pUnit (iterating sgptDataTable->pAllStatesDataTblFlag0x10) and applies a single combined physical hit to the target. For each state, retrieves the associated skill, sums SKILLS_CalcToHit values, resolves SrcDam from the skill TXT, then calls DAMAGE_CalculateAndApplyDamage on the target. Returns 1 on hit, 0 if no valid target.
 // 1.14d mac: 00254739
 BOOL __fastcall SKILLDRUID_ApplyAccumulatedStateDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nSkillLvl) {
-    D2StatListExStrc* pStatList;
-    eD2Skills eSkill;
-    uint32_t nToHit;
-    D2SkillsTxt* pSkillTxt;
-    eD2States eState;
-    D2DamageStrc sDamage;
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    int nStateIdx = 0;
     if (!pTarget) {
       return 0;
     }
 
     int nTotalToHit = 0;
-    uint8_t bySrcDam = 0x80;
-    if (D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x10Size > 0) {
-      eD2States eStateType;
-      do {
-        eState = (eD2States)(short int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x10[nStateIdx];
-        eStateType = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState);
-        D2StatesTxt* pStatesTxt;
-        if (eStateType != STATE_none && (pStatesTxt = (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr)) {
-          pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
-          if (pStatList) {
-            eSkill = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-            if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-              nToHit = D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl);
-              nTotalToHit += nToHit;
-              pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
-              if (pSkillTxt && pSkillTxt->SrcDam) {
-                bySrcDam = pSkillTxt->SrcDam;
-              }
+    uint8_t nSrcDam = 0x80;
+    for (int i = 0; i < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x10Size; i += 1) {
+      short nState = D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x10[i];
+      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (eD2States)nState) && GetStatesTxtInline(nState)) {
+        D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)nState);
+        if (pStatList) {
+          eD2Skills eSkill = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
+          if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+            nTotalToHit += D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl);
+            D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
+            if (pSkillTxt && pSkillTxt->SrcDam) {
+              nSrcDam = pSkillTxt->SrcDam;
             }
           }
         }
-
-        nStateIdx++;
-      } while (nStateIdx < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x10Size);
+      }
     }
 
+    D2DamageStrc sDamage;
     memset(&sDamage, 0, sizeof(sDamage));
     sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, nTotalToHit, 0);
     sDamage.dwHitClass = 1;
-    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, bySrcDam);
+    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, nSrcDam);
     return 1;
 }
 

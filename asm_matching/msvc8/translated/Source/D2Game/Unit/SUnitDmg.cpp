@@ -218,48 +218,32 @@ static void __stdcall DAMAGE_ApplyStun(D2UnitStrc * pUnit, int32_t nStunFrames, 
 }
 
 // Applies poison damage-over-time to pUnit2. nParam1=drain rate (UNITSTAT_hpregen penalty per frame), nParam2=duration in frames. If no existing STATE_poison stat list, allocates a new one and sets it up with the attacker's GUID/type and expiry event. If one already exists, extends duration and stacks rate if the new hit is stronger. Triggers STATREGEN timer for monster targets.
-static void __stdcall DAMAGE_ApplyPoison(D2UnitStrc * pUnit, int32_t nPoisonRate, int32_t nPoisonFrames, D2UnitStrc * pUnit2) {
-    int32_t nAttackerGUID;
-    if (!(nPoisonFrames > 0 && nPoisonRate > 0)) {
+static void __stdcall DAMAGE_ApplyPoison(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nPoisonRate, int32_t nPoisonFrames) {
+    if (nPoisonFrames <= 0 || nPoisonRate <= 0) {
       return;
     }
 
     D2StatListExStrc* pPoisonStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, STATE_poison);
     ::SGAMEDATA* pGame = SUnit::GetGamePointer(pUnit);
-    if (pUnit2 && pUnit2->eUnitType == UNIT_MONSTER) {
+    if ((!pUnit2 ? UNIT_COUNT : pUnit2->eUnitType) == UNIT_MONSTER) {
       GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_STATREGEN, 0);
       GAME::Event::SetEvent(pGame, pUnit2, 3, pGame->dwGameFrame + 1, 0, 0);
     }
 
-    int nEndFrame = pGame->dwGameFrame + nPoisonFrames;
+    int nEndFrame = nPoisonFrames + pGame->dwGameFrame;
     if (!pPoisonStatList) {
-      eD2UnitType eAttackerType;
       D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_poison, 1);
-      if (!pUnit) {
-        nAttackerGUID = -1;
-        eAttackerType = UNIT_COUNT;
-      } else {
-        nAttackerGUID = pUnit->nUnitGUID;
-        eAttackerType = pUnit->eUnitType;
-      }
-
-      pPoisonStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, eAttackerType, nAttackerGUID);
+      D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nEndFrame, 0, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetStatValue(pPoisonStatList, UNITSTAT_hpregen, -nPoisonRate, 0);
-      D2Common::Stats::StatsEx::SetState(pPoisonStatList, STATE_poison);
-      D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pPoisonStatList, SKILLS::SkillsServer::DefaultExpireFunction);
-      D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit2, pPoisonStatList, 1);
-      return;
+      D2Common::Stats::StatsEx::STATLIST_SetStatValue(pNewStatList, UNITSTAT_hpregen, -nPoisonRate, 0);
+      D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_poison);
+      D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pNewStatList, SKILLS::SkillsServer::DefaultExpireFunction);
+      D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit2, pNewStatList, 1);
+    } else if (-D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pPoisonStatList, UNITSTAT_hpregen, 0) <= nPoisonRate) {
+      D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pPoisonStatList, nEndFrame);
+      GAME::Event::SetEvent(pGame, pUnit2, 0xc, nEndFrame, 0, 0);
+      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pPoisonStatList, UNITSTAT_hpregen, -nPoisonRate, 0);
     }
-
-    int32_t nCurRegenRate = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pPoisonStatList, UNITSTAT_hpregen, 0);
-    if (!(-nPoisonRate == nCurRegenRate || nPoisonRate > -nCurRegenRate)) {
-      return;
-    }
-
-    D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pPoisonStatList, nEndFrame);
-    GAME::Event::SetEvent(pGame, pUnit2, 0xc, nEndFrame, 0, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pPoisonStatList, UNITSTAT_hpregen, -nPoisonRate, 0);
 }
 
 // @sourcefile .\UNIT\SUnitDmg.cpp
@@ -284,48 +268,32 @@ void __fastcall DAMAGE_OnColdExpire(D2UnitStrc * pUnit, eD2States eState, D2Stat
 }
 
 // Applies burning (fire DoT) damage to pUnit2, mirroring DAMAGE_ApplyPoison logic but for STATE_burning. nParam1=HP drain rate, nParam2=duration frames. Allocates or updates a stat list on the target with hpregen penalty and expiry event; stacks rate/extends duration if new hit is stronger than current burn.
-static void __stdcall DAMAGE_ApplyBurning(D2UnitStrc * pUnit, int32_t nBurnRate, int32_t nBurnFrames, D2UnitStrc * pUnit2) {
-    int32_t nAttackerGUID;
-    if (!(nBurnFrames > 0 && nBurnRate > 0)) {
+static void __stdcall DAMAGE_ApplyBurning(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nBurnRate, int32_t nBurnFrames) {
+    if (nBurnFrames <= 0 || nBurnRate <= 0) {
       return;
     }
 
     D2StatListExStrc* pBurnStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, STATE_burning);
     ::SGAMEDATA* pGame = SUnit::GetGamePointer(pUnit);
-    if (pUnit2 && pUnit2->eUnitType == UNIT_MONSTER) {
+    if ((!pUnit2 ? UNIT_COUNT : pUnit2->eUnitType) == UNIT_MONSTER) {
       GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_STATREGEN, 0);
       GAME::Event::SetEvent(pGame, pUnit2, 3, pGame->dwGameFrame + 1, 0, 0);
     }
 
-    int nEndFrame = pGame->dwGameFrame + nBurnFrames;
+    int nEndFrame = nBurnFrames + pGame->dwGameFrame;
     if (!pBurnStatList) {
-      eD2UnitType eAttackerType;
       D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_burning, 1);
-      if (!pUnit) {
-        nAttackerGUID = -1;
-        eAttackerType = UNIT_COUNT;
-      } else {
-        nAttackerGUID = pUnit->nUnitGUID;
-        eAttackerType = pUnit->eUnitType;
-      }
-
-      pBurnStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, eAttackerType, nAttackerGUID);
+      D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nEndFrame, 0, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetStatValue(pBurnStatList, UNITSTAT_hpregen, -nBurnRate, 0);
-      D2Common::Stats::StatsEx::SetState(pBurnStatList, STATE_burning);
-      D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pBurnStatList, SKILLS::SkillsServer::DefaultExpireFunction);
-      D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit2, pBurnStatList, 1);
-      return;
+      D2Common::Stats::StatsEx::STATLIST_SetStatValue(pNewStatList, UNITSTAT_hpregen, -nBurnRate, 0);
+      D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_burning);
+      D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pNewStatList, SKILLS::SkillsServer::DefaultExpireFunction);
+      D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit2, pNewStatList, 1);
+    } else if (-D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pBurnStatList, UNITSTAT_hpregen, 0) <= nBurnRate) {
+      D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pBurnStatList, nEndFrame);
+      GAME::Event::SetEvent(pGame, pUnit2, 0xc, nEndFrame, 0, 0);
+      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pBurnStatList, UNITSTAT_hpregen, -nBurnRate, 0);
     }
-
-    int32_t nCurRegenRate = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pBurnStatList, UNITSTAT_hpregen, 0);
-    if (!(-nBurnRate == nCurRegenRate || nBurnRate > -nCurRegenRate)) {
-      return;
-    }
-
-    D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pBurnStatList, nEndFrame);
-    GAME::Event::SetEvent(pGame, pUnit2, 0xc, nEndFrame, 0, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pBurnStatList, UNITSTAT_hpregen, -nBurnRate, 0);
 }
 
 // 1.14d mac: 0027b58c
@@ -848,83 +816,64 @@ void __fastcall DAMAGE_CalculateOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc 
 
 // Computes the effective resistance value for one damage type given a resist-table entry and a damage context. Reads the defender's raw resistance stat, subtracts pierce from the attacker if applicable, applies the difficulty resistance penalty for players (hardcoded -20/-50 for classic, or DifficultyLevels.txt ResistPenalty for LoD). Clamps the result to [-100, maxResist] where maxResist is 75 (or stat-extended up to 95) for players. Special case: physical resistance (damageresist) against a Sanctuary-wielding attacker vs. undead defender is forced to 0. Returns the final clamped resist value.
 static int32_t DAMAGE_CalculateResistance(D2ResistTableEntry * pEntry, D2DamageContext * pCtx) {
-    int nDifficulty;
-    BOOL eUnbreakableState;
-    int32_t nClampedResist;
-    int32_t nResistTotal = 0;
+    int32_t nResist = 0;
     if (pEntry->eResistStat != ~UNITSTAT_strength) {
-      nResistTotal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pDefender, pEntry->eResistStat, 0);
+      nResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pDefender, pEntry->eResistStat, 0);
     }
-    if (pEntry->ePierceStat != ~UNITSTAT_strength && (nResistTotal < 100 || !pCtx->bDefenderIsMonster)) {
-      int32_t nPierceStat;
-      nPierceStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pAttacker, pEntry->ePierceStat, 0);
-      if (nPierceStat) {
-        nResistTotal -= nPierceStat;
+
+    if (pEntry->ePierceStat != ~UNITSTAT_strength && (nResist < 100 || !pCtx->bDefenderIsMonster)) {
+      int32_t nPierce = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pAttacker, pEntry->ePierceStat, 0);
+      if (nPierce) {
+        nResist -= nPierce;
       }
     }
+
     if (!pCtx->bDefenderIsMonster && pEntry->eResistStat != UNITSTAT_damageresist && pEntry->eResistStat != UNITSTAT_magicresist) {
       if (pCtx->pGame->bExpansion) {
-        nResistTotal += pCtx->pDiffLevels->ResistPenalty;
+        nResist += pCtx->pDiffLevels->ResistPenalty;
       } else {
-        nDifficulty = (int)pCtx->pGame->nDifficulty;
-        switch (nDifficulty) {
+        switch (pCtx->pGame->nDifficulty) {
           case 1:
-            {
-              nResistTotal += -0x14;
-              break;
-            }
+            nResist -= 20;
+            break;
+
           case 2:
-            {
-              nResistTotal += -0x32;
-              break;
-            }
+            nResist -= 50;
+            break;
         }
       }
     }
 
-    int nMaxResist = nResistTotal;
-    if (nResistTotal <= 0) {
-      if (nResistTotal <= -100) {
-        return -100;
+    if (nResist <= 0) {
+      if (nResist <= -100) {
+        nResist = -100;
       }
-    } else {
-      if (!pCtx->bDefenderIsMonster) {
-        nMaxResist = 0x4b;
-        if (pEntry->eMaxResistStat != ~UNITSTAT_strength) {
-          nMaxResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pDefender, pEntry->eMaxResistStat, 0);
-          nMaxResist += 0x4b;
-          if (nMaxResist >= 0x5f) {
-            nMaxResist = 0x5f;
-          }
-        } else {
-          if (pEntry->eResistStat == UNITSTAT_damageresist) {
-            nMaxResist = 0x32;
-          }
-        }
 
-        nClampedResist = nResistTotal;
-        if (nResistTotal <= -100) {
-          nClampedResist = -100;
-        }
-        if (nClampedResist < nMaxResist) {
-          nMaxResist = nResistTotal;
-          if (nResistTotal <= -100) {
-            nMaxResist = -100;
-          }
-        }
-      }
-      if (pEntry->eResistStat == UNITSTAT_damageresist) {
-        eUnbreakableState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pCtx->pAttacker, STATE_sanctuary);
-        if (eUnbreakableState) {
-          eUnbreakableState = D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pCtx->pDefender);
-          if (eUnbreakableState) {
-            nMaxResist = 0;
-          }
-        }
-      }
+      return nResist;
     }
 
-    return nMaxResist;
+    if (!pCtx->bDefenderIsMonster) {
+      int32_t nMaxResist = 75;
+      eD2UnitStat eMaxResistStat = pEntry->eMaxResistStat;
+      if (eMaxResistStat != ~UNITSTAT_strength) {
+        nMaxResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pDefender, eMaxResistStat, 0) + 75;
+      } else if (pEntry->eResistStat == UNITSTAT_damageresist) {
+        nMaxResist = 50;
+      }
+
+      if (nMaxResist >= 95) {
+        nMaxResist = 95;
+      }
+
+      // min(max(nResist, -100), nMaxResist) as a macro pair expands it: the clamp is evaluated twice.
+      nResist = (nResist > -100 ? nResist : -100) < nMaxResist ? (nResist > -100 ? nResist : -100) : nMaxResist;
+    }
+
+    if (pEntry->eResistStat == UNITSTAT_damageresist && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pCtx->pAttacker, STATE_sanctuary) && D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pCtx->pDefender)) {
+      nResist = 0;
+    }
+
+    return nResist;
 }
 
 // Reduces nDamage via the defender's percent-absorb and flat-absorb stats (from pEntry). Percent absorb is capped at 40%; the absorbed amount is added to pCtx->pDamage->dwAbsLife (restores life). Flat absorb is applied after percent. Returns the remaining damage after both absorbs.
@@ -1653,8 +1602,8 @@ void __fastcall DAMAGE_ApplyDamageToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     DAMAGE_ApplyStun(pUnit, pDamage->dwStunLen, pUnit_00);
     DAMAGE_ApplyCold(pUnit, pDamage->dwColdLength, pUnit_00);
     DAMAGE_ApplyFreeze(pUnit, pDamage->dwFrzLength, pUnit_00);
-    DAMAGE_ApplyPoison(pUnit, pDamage->dwPoisDamage, pDamage->dwPoisLength, pUnit_00);
-    DAMAGE_ApplyBurning(pUnit, pDamage->dwBurnDmg, pDamage->dwBurnLen, pUnit_00);
+    DAMAGE_ApplyPoison(pUnit, pUnit_00, pDamage->dwPoisDamage, pDamage->dwPoisLength);
+    DAMAGE_ApplyBurning(pUnit, pUnit_00, pDamage->dwBurnDmg, pDamage->dwBurnLen);
     int32_t nNewHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_hitpoints, 0);
     if (nNewHp > 0) {
       pDamage->wResultFlags &= 0xfffd;

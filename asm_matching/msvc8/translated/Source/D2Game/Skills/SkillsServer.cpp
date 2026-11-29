@@ -166,6 +166,14 @@
 
 static_assert(sizeof(void*) != 4 || sizeof(D2DamageStrc) == 0x70, "D2DamageStrc is copied as 0x70 bytes");
 
+// The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 #ifndef D2_ALLOC_POOL_AT
@@ -1098,97 +1106,87 @@ void __fastcall SKILLS_UpdatePetMax(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int
 
 // Consumes one charge from a charged-skill item when cast. Looks up the weapon item by nWeaponUnitId, finds the matching charged-skill stat via ITEMMOD_FindChargedSkill, decrements the remaining charge count (floor 0), writes the updated stat back via STATLIST_SetStatValueInBaseArraySafe, and sends a 0x3E UpdateItemStats packet to the client to sync the new charge count.
 // @sourcefile .\SKILLS\Skills.cpp
-static void __stdcall SKILLS_UseChargedSkillCharge(::SGAMEDATA * pGame, D2SkillStrc * pSkill, D2UnitStrc * pUnit, uint32_t nWeaponUnitId) {
-    // Frame slots -12..-4 are ONE object: &pChargedStatList is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      D2StatListExStrc* pChargedStatList;
-      uint32_t nRemainingCharges;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
+static BOOL __stdcall SKILLS_UseChargedSkillCharge(::SGAMEDATA * pGame, D2SkillStrc * pSkill, uint32_t nWeaponUnitId, D2UnitStrc * pUnit) {
     D2UnitStrc* pWeaponUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nWeaponUnitId);
     if (!pWeaponUnit) {
-      return;
+      return 0;
     }
 
-    eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x382);
-    uint32_t nMaxChargeCount = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
-    __frame0.nRemainingCharges = 0;
-    __frame0.pChargedStatList = 0;
-    int nChargedStatRaw = D2Common::ITEMS::ItemMods::ITEMMOD_FindChargedSkill(pWeaponUnit, eSkillId, nMaxChargeCount, &__frame0.nRemainingCharges, &__frame0.pChargedStatList);
-    if (!(nChargedStatRaw && (int)__frame0.nRemainingCharges > 0)) {
-      return;
+    int nChargeSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x382);
+    int nChargeSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
+    uint32_t nCharges = 0;
+    D2StatListExStrc* pChargedStatList = nullptr;
+    if (!D2Common::ITEMS::ItemMods::ITEMMOD_FindChargedSkill(pWeaponUnit, nChargeSkillId, nChargeSkillLevel, &nCharges, &pChargedStatList) || (int)nCharges <= 0) {
+      return 0;
     }
 
-    uint32_t nLayer = (eSkillId << D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits)) + (D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask & nMaxChargeCount);
-    nChargedStatRaw = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(__frame0.pChargedStatList, UNITSTAT_item_charged_skill, nLayer);
-    if (!nChargedStatRaw) {
-      return;
+    nChargeSkillId = (nChargeSkillId << D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits)) + (nChargeSkillLevel & D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask);
+    int nStatValue = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pChargedStatList, UNITSTAT_item_charged_skill, nChargeSkillId);
+    if (!nStatValue) {
+      return 0;
     }
 
-    nMaxChargeCount = nChargedStatRaw >> 8;
-    if (!(nMaxChargeCount - 1 <= 0xfe)) {
-      return;
+    int nMaxCharges = nStatValue >> 8;
+    --nCharges;
+    if (nMaxCharges <= 0 || nMaxCharges > 255) {
+      return 0;
     }
 
-    __frame0.nRemainingCharges = (int)(__frame0.nRemainingCharges - 1) <= 0 ? 0 : __frame0.nRemainingCharges - 1;
-    if ((int)__frame0.nRemainingCharges >= (int)nMaxChargeCount) {
-      __frame0.nRemainingCharges = nMaxChargeCount;
-    }
+    nCharges = min(max((int)nCharges, 0), nMaxCharges); // steer-ok: windef.h min/max macros
+    nChargeSkillLevel = (nCharges & 0xff) + (nMaxCharges << 8);
+    D2Common::Stats::StatsEx::STATLIST_SetStatValueInBaseArraySafe(pChargedStatList, UNITSTAT_item_charged_skill, nChargeSkillLevel, nChargeSkillId, pWeaponUnit);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\SKILLS\\Skills.cpp", 0x3a5), pWeaponUnit, 1, 0xcc, nChargeSkillLevel, (uint16_t)nChargeSkillId);
+    return 1;
+}
 
-    uint32_t nStatValue = (nMaxChargeCount << 8) + (__frame0.nRemainingCharges & 0xff);
-    D2Common::Stats::StatsEx::STATLIST_SetStatValueInBaseArraySafe(__frame0.pChargedStatList, UNITSTAT_item_charged_skill, nStatValue, nLayer, pWeaponUnit);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\SKILLS\\Skills.cpp", 0x3a5), pWeaponUnit, '\x01', 0xcc, nStatValue, (uint16_t)nLayer);
+static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill);
+
+static inline BOOL IsPlayerInline(D2UnitStrc * pUnit) {
+    return pUnit && pUnit->eUnitType == UNIT_PLAYER;
 }
 
 // Deducts mana cost for casting a skill, or converts it to life if the caster has STATE_blood_mana. For charged skills (owner GUID != -1) delegates to SKILLS_UseChargedSkillCharge. Computes mana cost from SkillsTxt (mana + lvlmana*(level-1)) shifted by manashift, enforces minmana floor. Returns 1 on successful deduction or charge use, 0 if insufficient mana or no mana entry, 1 if unit is not a player.
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 002690e4
-void __fastcall CalculateManaUse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel) {
-    uint32_t dwSkillLevelMask;
-    int32_t nChargeConsumeResult;
-    int32_t nBloodManaReturn;
-    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
-      return;
+BOOL __fastcall CalculateManaUse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel) {
+    if (!IsPlayerInline(pUnit)) {
+      return 1;
     }
 
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
-    if (pSkill) {
-      eD2Skills eCurrentSkillId;
-      eCurrentSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x3bb);
-      if (eCurrentSkillId == eSkill) {
-        dwSkillLevelMask = D2Common::Skills::GetOwnerGUID(pSkill);
-        if (dwSkillLevelMask != -1) {
-          SKILLS_UseChargedSkillCharge(pGame, pSkill, pUnit, dwSkillLevelMask);
-          return;
-        }
+    if (pSkill && D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x3bb) == eSkill) {
+      int nOwnerGUID = D2Common::Skills::GetOwnerGUID(pSkill);
+      if (nOwnerGUID != -1) {
+        return SKILLS_UseChargedSkillCharge(pGame, pSkill, nOwnerGUID, pUnit);
       }
     }
 
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!(pSkillTxt && (pSkillTxt->mana || pSkillTxt->lvlmana))) {
-      return;
+    D2SkillsTxt* pSkillTxt = GetSkillsTxtInline(eSkill);
+    if (!pSkillTxt) {
+      return 0;
     }
 
-    int nManaCost = (int)pSkillTxt->lvlmana * ((int)(nSkillLevel - 1U) < 0 ? 0 : nSkillLevel - 1U) + (int)pSkillTxt->mana << D2_SHIFT_COUNT(pSkillTxt->manashift);
-    int nMinManaCost = pSkillTxt->minmana * 0x100;
+    if (!pSkillTxt->mana && !pSkillTxt->lvlmana) {
+      return 0;
+    }
+
+    int nLevelBonus = nSkillLevel - 1 < 0 ? 0 : nSkillLevel - 1;
+    int nManaCost = (pSkillTxt->mana + nLevelBonus * pSkillTxt->lvlmana) << pSkillTxt->manashift;
+    int nMinManaCost = pSkillTxt->minmana << 8;
     if (nMinManaCost > nManaCost) {
       nManaCost = nMinManaCost;
     }
 
-    BOOL eBloodManaState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_blood_mana);
-    if (eBloodManaState) {
-      SkillEMonst::SKILLEMONST_ProcessBloodMana(pUnit, nManaCost);
-      return;
+    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_blood_mana)) {
+      return SkillEMonst::SKILLEMONST_ProcessBloodMana(pUnit, nManaCost);
     }
 
-    nMinManaCost = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-    if (nMinManaCost < nManaCost) {
-      return;
+    if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0) < nManaCost) {
+      return 0;
     }
 
     D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_mana, -nManaCost, 0);
+    return 1;
 }
 
 // 1.14d mac: 002693c2
@@ -1453,59 +1451,40 @@ uint32_t __fastcall IsSkillBoundToClass(D2UnitStrc * pUnit, int32_t nSkillId) {
     return 0;
 }
 
+static inline D2StatesTxt * GetStatesTxtInline(int nState) {
+    if (nState >= 0 && nState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtStates[nState];
+    }
+
+    return nullptr;
+}
+
 // Removes all active states on pUnit that share the same group as eState (from States.txt). For each matching state found active, calls SetState(0), removes its stat list via STATLIST_RemoveAndRecalc/FreeStatList, and sets bDidRemoveState. If bRemoveOnly is 0, the target state itself is exempt from removal. Returns 1 if any state was removed, 0 otherwise (or if eState has no group).
 // 1.14d mac: 0026a660
 BOOL __fastcall D2UpdateState(D2UnitStrc * pUnit, eD2States eState, int32_t bRemoveOnly) {
-    BOOL nStateGroup;
-    D2StatListExStrc* pStatList;
-    eD2States eState_00;
-    int32_t bDidRemoveState;
-    int nStateTxtStride;
-    int nStateCount;
-    int sStateGroup;
-    if ((int)eState >= 0) {
-      uint8_t* pStateTxt;
-      nStateCount = D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize;
-      D2StatesTxt* pStatesTxt = (int)eState < nStateCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
-      if (pStatesTxt) {
-        sStateGroup = pStatesTxt->group;
-        if (sStateGroup) {
-          eState_00 = STATE_none;
-          bDidRemoveState = 0;
-          if (nStateCount > 0) {
-            nStateTxtStride = 0;
-            do {
-              if (eState_00 != eState || bRemoveOnly) {
-                if ((int)eState_00 < 0 || (int)eState_00 >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-                  pStateTxt = 0;
-                } else {
-                  pStateTxt = (uint8_t*)&D2Common::ITEMS::Items::sgptDataTable->pTxtStates[nStateTxtStride].state;
-                }
-                if (*(short int*)(pStateTxt + 0x1e) == sStateGroup) {
-                  nStateGroup = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState_00);
-                  if (nStateGroup) {
-                    bDidRemoveState = 1;
-                    D2Common::DATATBLS::ItemStats::SetState(pUnit, eState_00, 0);
-                    pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState_00);
-                    if (pStatList) {
-                      D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
-                      D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
-                    }
-                  }
-                }
-              }
+    D2StatesTxt* pStatesTxt = GetStatesTxtInline(eState);
+    if (!pStatesTxt || !pStatesTxt->group) {
+      return 0;
+    }
 
-              nStateTxtStride++;
-              eState_00 += STATE_freeze;
-            } while ((int)eState_00 < nStateCount);
+    BOOL bDidRemoveState = 0;
+    int nGroup = pStatesTxt->group;
+    int nStateCount = D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize;
+    for (int i = 0; i < nStateCount; ++i) {
+      if (i != (int)eState || bRemoveOnly) {
+        if (GetStatesTxtInline(i)->group == nGroup && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (eD2States)i)) {
+          bDidRemoveState = 1;
+          D2Common::DATATBLS::ItemStats::SetState(pUnit, (eD2States)i, 0);
+          D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)i);
+          if (pStatList) {
+            D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
+            D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
           }
-
-          return bDidRemoveState;
         }
       }
     }
 
-    return 0;
+    return bDidRemoveState;
 }
 
 // Sets skill data by entry type. The second parameter is a whole 32-bit value in EDX; typed from DL alone it was truncated to a byte.
@@ -1732,33 +1711,35 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_1(D2UnitStrc * p) {
     return p->eUnitFlags >> 1 & 1;
 }
 
+static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill);
+
 static BOOL __stdcall SKILLS_ValidateSkillTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill) {
-    uint32_t bCanAttack;
-    BOOL nAlignmentCheck;
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (!pTarget) {
       return 1;
     }
 
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!(pSkillTxt && (!(pSkillTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) || (bCanAttack = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pTarget) , bCanAttack != 0) || (nAlignmentCheck = UNIT::SUnit::UNITS_CheckSkillTargetAlignment(pGame, pUnit, pTarget, eSkill) , nAlignmentCheck || (bCanAttack = UNIT::SUnit::UNITS_CanUseSkillOnTarget(pGame, pUnit, pTarget, eSkill) , bCanAttack != 0))))) {
+    D2SkillsTxt* pSkillTxt = GetSkillsTxtInline(eSkill);
+    if (!pSkillTxt) {
       return 0;
     }
-    if (FlagBit_D2UnitStrc_eUnitFlags_1(pTarget)) {
-      if (pTarget->eUnitType == UNIT_MONSTER && pTarget->eAnimMode.ePlayerMode == Kick) {
-        if (pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-          return 1;
-        }
 
-        D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
-        return 1;
-      }
-      if (!(pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-        return 1;
+    if (pSkillTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
+      if (!UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pTarget) && !UNIT::SUnit::UNITS_CheckSkillTargetAlignment(pGame, pUnit, pTarget, eSkill) && !UNIT::SUnit::UNITS_CanUseSkillOnTarget(pGame, pUnit, pTarget, eSkill)) {
+        return 0;
       }
     }
 
-    D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
+    if (!FlagBit_D2UnitStrc_eUnitFlags_1(pTarget)) {
+      D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
+    } else if (pTarget->eUnitType == UNIT_MONSTER && pTarget->eAnimMode.ePlayerMode == Kick) {
+      if (!(pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+        D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
+      }
+    } else if (pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
+      D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
+    }
+
     return 1;
 }
 
@@ -4090,93 +4071,64 @@ int32_t __fastcall SKILL_SpawnMissileFunction(::SGAMEDATA * pGame, D2UnitStrc * 
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 0026bbab
 int32_t __fastcall SKILLS_StartCurrentSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    BOOL _bTargetValid;
-    bool bTargetValid;
-    D2RoomStrc* pUnitRoom;
-    eD2UnitType eUnitTypeForCheck;
-    int32_t dwSkillOwnerGUID;
-    eD2Skills eSkillDataId;
-    int nSkillDataFlags;
-    ::SGAMEDATA* pGameLocal = pGame;
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
     }
 
     eD2Skills eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0xbff);
-    _bTargetValid = SKILLS_ValidateSkillTarget(pGameLocal, pUnit, eSkill);
-    if (!_bTargetValid) {
-      if (!pUnit) {
-        return 0;
-      }
-      if (pUnit->eUnitType != UNIT_PLAYER) {
-        return 0;
+    if (!SKILLS_ValidateSkillTarget(pGame, pUnit, eSkill)) {
+      if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+        PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGame, pUnit, nullptr, 5, 0, 0, 1);
       }
 
-      PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGameLocal, pUnit, nullptr, 5, 0, 0, 1);
       return 0;
     }
 
+    int32_t dwSkillOwnerGUID;
+    eD2Skills eSkillDataId;
     int nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-    _bTargetValid = D2Common::Skills::SKILLS_GetSkillData(pSkill, &dwSkillOwnerGUID, &eSkillDataId, &nSkillLevel, &nSkillDataFlags);
-    if (_bTargetValid && !nSkillDataFlags) {
-      return 0;
-    }
-    if ((int)eSkill < 0) {
-      return 0;
-    }
-    if ((int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    int nSkillDataFlags;
+    if (D2Common::Skills::SKILLS_GetSkillData(pSkill, &dwSkillOwnerGUID, &eSkillDataId, &nSkillLevel, &nSkillDataFlags) && !nSkillDataFlags) {
       return 0;
     }
 
-    D2SkillsTxt* pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
+    D2SkillsTxt* pSkillsTxt = GetSkillsTxtInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
 
-    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGameLocal, pUnit);
-    if (pTarget && !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
-      uint32_t bCanUseSkill;
-      bCanUseSkill = UNIT::SUnit::UNITS_CanUseSkillOnTarget(pGameLocal, pUnit, pTarget, eSkill);
-      if (bCanUseSkill) {
+    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    if (pTarget && !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) && UNIT::SUnit::UNITS_CanUseSkillOnTarget(pGame, pUnit, pTarget, eSkill)) {
+      return 0;
+    }
+
+    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+      if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+        D2Common::Units::SetCurrentSkill(pUnit, nullptr);
+        int nType = UNIT_COUNT;
+        if (pUnit) {
+          nType = pUnit->eUnitType;
+        }
+
+        switch (nType) {
+          case UNIT_PLAYER:
+            PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGame, pUnit, nullptr, 5, 0, 0, 1);
+            break;
+          case UNIT_MONSTER:
+            return 0;
+        }
+
         return 0;
       }
     }
-    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-      pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      _bTargetValid = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pUnitRoom);
-      if (_bTargetValid) {
-        D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-        eUnitTypeForCheck = UNIT_COUNT;
-        if (pUnit) {
-          eUnitTypeForCheck = pUnit->eUnitType;
-        }
 
-        switch (eUnitTypeForCheck) {
-          default:
-            {
-              return 0;
-            }
-          case UNIT_MONSTER:
-            {
-              return 0;
-            }
-          case UNIT_PLAYER:
-            {
-              PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGameLocal, pUnit, nullptr, 5, 0, 0, 1);
-              return 0;
-            }
-        }
-      }
+    int32_t nResult = SKILLS_SrvStartSkill(pGame, pUnit, eSkill, nSkillLevel, 0);
+    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && !nResult) {
+      PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGame, pUnit, nullptr, 5, 0, 0, 1);
     }
 
-    ::SGAMEDATA* pGameForMove = pGameLocal;
-    _bTargetValid = SKILLS_SrvStartSkill(pGameLocal, pUnit, eSkill, nSkillLevel, 0);
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && !_bTargetValid) {
-      PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGameForMove, pUnit, nullptr, 5, 0, 0, 1);
-    }
-
-    return _bTargetValid;
+    return nResult;
 }
 
 // @sourcefile .\SKILLS\Skills.cpp

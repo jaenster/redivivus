@@ -2882,25 +2882,46 @@ D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * 
     return pDVar1;
 }
 
+// GetLevel as its callers inlined it.
+static D2_FORCEINLINE int GetLevelInline(D2UnitStrc * pUnit, eD2LevelId eLevel) {
+    if (pUnit) {
+      if (pUnit->eUnitType == UNIT_MONSTER) {
+        int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+        return nLevel > 1 ? nLevel : 1;
+      }
+
+      if (pUnit->eUnitType == UNIT_PLAYER) {
+        int nLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+        return nLevel > 1 ? nLevel : 1;
+      }
+
+      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit));
+    } else if (eLevel == LEVEL_None) {
+      return 1;
+    }
+
+    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
+    int nLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+    return nLevel > 1 ? nLevel : 1;
+}
+
 // Explicit GuardStack((int)pCreatedItem) tail: return value is the newly-created item unit, or NULL on failure.
 // 1.14d mac: 001c5348
 D2UnitStrc * __fastcall ITEM_CreateFromTemplate(D2UnitStrc * pUnit, int32_t nItemClassId, ::SGAMEDATA * pGame, int32_t dwMode, eD2ItemQuality eQuality, BOOL bIgnoreFlag, BOOL bBoughtFlag, int32_t nItemLevel, int32_t nCreateParam, int32_t nInitSeed, int32_t nModSeed) {
-    eD2LevelId eLevel;
-    ::SGAMEDATA* pUnitGame;
-    D2ItemGenContextStrc sItemGenCtx;
     if (nItemLevel <= 0) {
       nItemLevel = 1;
     }
 
+    D2ItemGenContextStrc sItemGenCtx;
     memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
     sItemGenCtx.wItemFormat = pGame->wItemFormat;
-    sItemGenCtx.dwMode = dwMode;
     sItemGenCtx.pSeed = 0;
+    sItemGenCtx.dwMode = dwMode;
     sItemGenCtx.nPosX = 0;
     sItemGenCtx.nPosY = 0;
     sItemGenCtx.pDrlgRoom = 0;
     sItemGenCtx.eQuality = eQuality;
-    sItemGenCtx.nFlags = sItemGenCtx.nFlags | (bIgnoreFlag ? ITEMFLAG_IGNORE : 0) | (bBoughtFlag ? ITEMFLAG_BOUGHT : 0);
+    sItemGenCtx.nFlags |= (bBoughtFlag ? ITEMFLAG_BOUGHT : 0) | (bIgnoreFlag ? ITEMFLAG_IGNORE : 0);
     sItemGenCtx.nItemClassid = nItemClassId;
     sItemGenCtx.pUnit = pUnit;
     sItemGenCtx.pGame = pGame;
@@ -2908,29 +2929,12 @@ D2UnitStrc * __fastcall ITEM_CreateFromTemplate(D2UnitStrc * pUnit, int32_t nIte
     sItemGenCtx.nInitSeed = nInitSeed;
     sItemGenCtx.nModSeed = nModSeed;
     if (nItemLevel == -1) {
-      D2RoomStrc* pRoom;
-      if (pUnit) {
-        if (pUnit->eUnitType == UNIT_MONSTER) {
-          nItemLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-        } else if (pUnit->eUnitType == UNIT_PLAYER) {
-          nItemLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
-        } else {
-          pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-          eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-          pUnitGame = UNIT::SUnit::GetGamePointer(pUnit);
-          nItemLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevel, pUnitGame->nDifficulty, pUnitGame->bExpansion);
-        }
-        if (1 < nItemLevel) {
-          goto create_item;
-        }
-      }
-
-      nItemLevel = 1;
+      sItemGenCtx.nItemLevel = GetLevelInline(pUnit, LEVEL_None);
+    } else {
+      sItemGenCtx.nItemLevel = nItemLevel;
     }
 
-    create_item:
-    sItemGenCtx.nItemLevel = nItemLevel;
-    if (nItemLevel <= 0) {
+    if (sItemGenCtx.nItemLevel <= 0) {
       sItemGenCtx.nItemLevel = 1;
     }
 
@@ -3154,101 +3158,66 @@ void __fastcall ITEM_DropEarOnPvpDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
     DropItem(pGame, nullptr, pUnit_00, pSpawnRoom, ptSpawnPos.x, ptSpawnPos.y);
 }
 
+static inline int GetGUIDInline(D2UnitStrc * pUnit) {
+    return !pUnit ? -1 : pUnit->nUnitGUID;
+}
+
 // Two explicit GuardStack tails: GuardStack((int)pClonedItem) on success, GuardStack(0) on failure. Returns the cloned item unit or NULL.
 // 1.14d mac: 001c6400
 D2UnitStrc * __fastcall ITEM_CloneFromSerializedData(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pSourceItem, BOOL bCloneSockets) {
-    // Frame slots -1060..-8 are ONE object: &stInventoryBuf is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int32_t stInventoryBuf;
-      D2UnitStrc* pUnitSaved;
-      uint32_t nUsedSocketCount;
-      int nSocketLoopIndex;
-      int nBytesConsumed;
-      ::SGAMEDATA* pGameSaved;
-      uint8_t* pSocketDataCursor;
-      uint8_t aSerializedItemData[1024];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 1052, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    BOOL _bPutItemSuccess;
-    BOOL bPutItemSuccess;
-    D2UnitStrc* pSocketedGem;
-    int nReplenishRate;
-    int32_t bTimerExists;
+    uint8_t aSerializedItemData[1024];
     D2UnitDataItemDetailsStrc stItemDetails;
-    int32_t nSocketPosY;
-    int32_t nSocketPosX;
-    int32_t nSocketSlot;
-    int32_t* pInventoryBuf;
-    __frame0.pUnitSaved = pUnit;
-    __frame0.pGameSaved = pGame;
+    int nBytesConsumed;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    size_t nSerializedSize = D2Common::ITEMS::Items::SerializeItem(pUnit, __frame0.aSerializedItemData, 0x400, (D2StatListExStrc*)0x1, 1, 0);
-    D2Common::ITEMS::Items::ExtractItemDetails(__frame0.aSerializedItemData, nSerializedSize, 1, &stItemDetails);
-    D2UnitStrc* pClonedItem = ITEM_CreateFromSaveData(pGame, pRoom, __frame0.aSerializedItemData, nSerializedSize, 1, &stItemDetails, &__frame0.nBytesConsumed, 0x60);
-    if (pClonedItem) {
-      __frame0.pSocketDataCursor = __frame0.aSerializedItemData + __frame0.nBytesConsumed;
-      nSerializedSize -= __frame0.nBytesConsumed;
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pClonedItem, ITEMFLAG_SERVER, 1);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pClonedItem, ITEMFLAG_NEW, 0);
-      if (bCloneSockets && stItemDetails.usedSockets) {
-        __frame0.nUsedSocketCount = stItemDetails.usedSockets;
-        __frame0.nSocketLoopIndex = 0;
-        if ((int)stItemDetails.usedSockets > 0) {
-          do {
-            D2Common::ITEMS::Items::ExtractItemDetails(__frame0.pSocketDataCursor, nSerializedSize, 1, &stItemDetails);
-            pSocketedGem = ITEM_CreateFromSaveData(pGame, nullptr, __frame0.pSocketDataCursor, nSerializedSize, 1, &stItemDetails, &__frame0.nBytesConsumed, 0x60);
-            if (!pSocketedGem) {
-              return nullptr;
-            }
-
-            __frame0.pSocketDataCursor += __frame0.nBytesConsumed;
-            nSerializedSize -= __frame0.nBytesConsumed;
-            D2Common::Units::ChangeAnimMode(pSocketedGem, 4);
-            nSocketPosY = 0;
-            nSocketPosX = 0;
-            nSocketSlot = 1;
-            bTimerExists = 0;
-            pInventoryBuf = &__frame0.stInventoryBuf;
-            _bPutItemSuccess = ItemMode::PutItemInItem(__frame0.pGameSaved, pClonedItem, pSocketedGem->nUnitGUID, D2Common::Units::GetGUID(pClonedItem), pInventoryBuf, bTimerExists, nSocketSlot, nSocketPosX, nSocketPosY);
-            if (!_bPutItemSuccess) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd4);
-              exit(-1);
-            }
-
-            D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pSocketedGem, ITEMFLAG_SERVER, 1);
-            D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pSocketedGem, ITEMFLAG_NEW, 0);
-            D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pSocketedGem, ITEMCMD_DELETE, 0);
-            __frame0.nSocketLoopIndex++;
-            pGame = __frame0.pGameSaved;
-          } while (__frame0.nSocketLoopIndex < (int)__frame0.nUsedSocketCount);
-        }
-      }
-
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(__frame0.pUnitSaved, ITEMFLAG_MAGICAL, 1);
-      nReplenishRate = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pClonedItem, UNITSTAT_item_replenish_durability, 0);
-      if (nReplenishRate) {
-        bTimerExists = GAME::Event::EVENT_GetTimerFrame(pGame, pClonedItem, UNITEVENTCALLBACK_STATREGEN);
-        if (!bTimerExists) {
-          GAME::Event::SetEvent(pGame, pClonedItem, 3, (int)(0x9c4 / nReplenishRate) + 1 + pGame->dwGameFrame, 0, 0);
-        }
-      }
-
-      nReplenishRate = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pClonedItem, UNITSTAT_item_replenish_quantity, 0);
-      if (nReplenishRate) {
-        bTimerExists = GAME::Event::EVENT_GetTimerFrame(pGame, pClonedItem, UNITEVENTCALLBACK_STATREGEN);
-        if (!bTimerExists) {
-          GAME::Event::SetEvent(pGame, pClonedItem, 3, (int)(0x9c4 / nReplenishRate) + 1 + pGame->dwGameFrame, 0, 0);
-        }
-      }
-
-      UNIT::ITEM_ClearFlagsAndCommands(pGame, pClonedItem);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pClonedItem, ITEMCMD_DELETE, 0);
-      return pClonedItem;
+    size_t nSerializedSize = D2Common::ITEMS::Items::SerializeItem(pUnit, aSerializedItemData, 0x400, (D2StatListExStrc*)0x1, 1, 0);
+    D2Common::ITEMS::Items::ExtractItemDetails(aSerializedItemData, nSerializedSize, 1, &stItemDetails);
+    D2UnitStrc* pClonedItem = ITEM_CreateFromSaveData(pGame, pRoom, aSerializedItemData, nSerializedSize, 1, &stItemDetails, &nBytesConsumed, 0x60);
+    if (!pClonedItem) {
+      return nullptr;
     }
 
-    return nullptr;
+    uint8_t* pSocketDataCursor = aSerializedItemData + nBytesConsumed;
+    nSerializedSize -= nBytesConsumed;
+    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pClonedItem, ITEMFLAG_SERVER, 1);
+    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pClonedItem, ITEMFLAG_NEW, 0);
+    if (bCloneSockets && stItemDetails.usedSockets) {
+      int nUsedSocketCount = stItemDetails.usedSockets;
+      for (int nSocket = 0; nSocket < nUsedSocketCount; ++nSocket) {
+        D2Common::ITEMS::Items::ExtractItemDetails(pSocketDataCursor, nSerializedSize, 1, &stItemDetails);
+        D2UnitStrc* pSocketedGem = ITEM_CreateFromSaveData(pGame, nullptr, pSocketDataCursor, nSerializedSize, 1, &stItemDetails, &nBytesConsumed, 0x60);
+        if (!pSocketedGem) {
+          return nullptr;
+        }
+
+        pSocketDataCursor += nBytesConsumed;
+        nSerializedSize -= nBytesConsumed;
+        D2Common::Units::ChangeAnimMode(pSocketedGem, 4);
+        int32_t nPutResult;
+        if (!ItemMode::PutItemInItem(pGame, pClonedItem, GetGUIDInline(pSocketedGem), D2Common::Units::GetGUID(pClonedItem), &nPutResult, 0, 1, 0, 0)) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd4);
+          exit(-1);
+        }
+
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pSocketedGem, ITEMFLAG_SERVER, 1);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pSocketedGem, ITEMFLAG_NEW, 0);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pSocketedGem, ITEMCMD_DELETE, 0);
+      }
+    }
+
+    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_MAGICAL, 1);
+    int nReplenishDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pClonedItem, UNITSTAT_item_replenish_durability, 0);
+    if (nReplenishDurability && !GAME::Event::EVENT_GetTimerFrame(pGame, pClonedItem, UNITEVENTCALLBACK_STATREGEN)) {
+      GAME::Event::SetEvent(pGame, pClonedItem, 3, pGame->dwGameFrame + 0x9c4 / nReplenishDurability + 1, 0, 0);
+    }
+
+    int nReplenishQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pClonedItem, UNITSTAT_item_replenish_quantity, 0);
+    if (nReplenishQuantity && !GAME::Event::EVENT_GetTimerFrame(pGame, pClonedItem, UNITEVENTCALLBACK_STATREGEN)) {
+      GAME::Event::SetEvent(pGame, pClonedItem, 3, pGame->dwGameFrame + 0x9c4 / nReplenishQuantity + 1, 0, 0);
+    }
+
+    UNIT::ITEM_ClearFlagsAndCommands(pGame, pClonedItem);
+    D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pClonedItem, ITEMCMD_DELETE, 0);
+    return pClonedItem;
 }
 
 // Three explicit GuardStack tails: GuardStack(0) on two early-out failure paths, GuardStack((int)pNewItem) on success. Matches its own doc comment: "Returns D2UnitStrc* or NULL on failure."

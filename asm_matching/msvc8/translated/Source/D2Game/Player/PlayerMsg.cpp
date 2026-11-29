@@ -798,64 +798,33 @@ void __fastcall SendUnitCast0x4d(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Clie
 
 // Sends the appropriate movement packet to pClient for pUnit's current move-mode (index nModeIndex into gaPlayerModeNetMsgTable). If pUnit has a target entity visible to the client, sends 0x10 (CharToObj); otherwise sends 0x0F (PlayerMove) with the unit's current tile position and path sub-step target coordinates. Skips self-movement (pUnit == client's own player).
 void __fastcall SendPlayerMoveOrObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ClientStrc * pClient, int32_t nModeIndex) {
-    uint16_t wPosY;
-    uint32_t dwUnitGUID;
-    uint32_t dwTargetGUID;
-    eD2UnitType eUnitType;
-    int32_t nPos;
-    int32_t wPosX;
-    D2UnitStrc* pSelfUnit = GAME::Clients::CLIENTS_GetControlUnit(pClient, 0);
-    if (pUnit == pSelfUnit) {
-      return;
-    }
-
-    pSelfUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (pSelfUnit) {
-      BOOL bIsNearClient;
-      bIsNearClient = GAME::Clients::IsUnitNearClient(pSelfUnit, pClient);
-      if (bIsNearClient) {
-        dwTargetGUID = pSelfUnit->nUnitGUID;
-        eUnitType = pSelfUnit->eUnitType;
-        if (!pUnit) {
-          dwUnitGUID = -1;
+    if (pUnit != GAME::Clients::CLIENTS_GetControlUnit(pClient, 0)) {
+      D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+      if (pTarget && GAME::Clients::IsUnitNearClient(pTarget, pClient)) {
+        int nTargetGUID = pTarget->nUnitGUID;
+        int nTargetType = pTarget->eUnitType;
+        int nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x10_UNITCHANGE_IDPOS(pClient, '\x10', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nObjModeByte, (uint8_t)nTargetType, nTargetGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+      } else {
+        D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
+        int nY;
+        if (pUnit->eUnitType == UNIT_OBJECT || ((int)pUnit->eUnitType > (int)UNIT_MISSILE && (int)pUnit->eUnitType <= (int)UNIT_WARP)) {
+          nY = pUnit->pPath.pStaticPath->nPosY;
         } else {
-          dwUnitGUID = pUnit->nUnitGUID;
+          nY = pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
         }
 
-        nPos = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        wPosY = (uint16_t)nPos;
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x10_UNITCHANGE_IDPOS(pClient, '\x10', '\0', dwUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nObjModeByte, (uint8_t)eUnitType, dwTargetGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), wPosY);
-        return;
+        int nX;
+        if (pUnit->eUnitType == UNIT_OBJECT || ((int)pUnit->eUnitType > (int)UNIT_MISSILE && (int)pUnit->eUnitType <= (int)UNIT_WARP)) {
+          nX = pUnit->pPath.pStaticPath->nPosX;
+        } else {
+          nX = pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
+        }
+
+        int nUnitGUID = pUnit->nUnitGUID;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x0F_UNITCHANGE_XYPOS(pClient, '\x0f', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nMoveModeByte, (uint16_t)D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath), (uint16_t)D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath), 0, nX, nY);
       }
     }
-
-    eUnitType = pUnit->eUnitType;
-    D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      wPosY = pDynamicPath->nTargetX;
-    } else if (pDynamicPath) {
-      nPos = D2Common::PATH::DynamicPath::GetYPos(pDynamicPath);
-      wPosY = (uint16_t)nPos;
-    } else {
-      wPosY = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      wPosX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPos = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      wPosX = nPos;
-    } else {
-      wPosX = 0;
-    }
-
-    dwTargetGUID = pUnit->nUnitGUID;
-    uint8_t byReserved = '\0';
-    uint32_t dwTargetYRaw = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
-    uint16_t wTargetY = (uint16_t)dwTargetYRaw;
-    uint32_t dwTargetY = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x0F_UNITCHANGE_XYPOS(pClient, '\x0f', '\0', dwTargetGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nMoveModeByte, (uint16_t)dwTargetY, wTargetY, byReserved, wPosX, wPosY);
 }
 
 // 1.14d mac: 0020697d

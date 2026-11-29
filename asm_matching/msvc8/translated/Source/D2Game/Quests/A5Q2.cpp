@@ -1086,69 +1086,36 @@ int32_t __fastcall Q32_GetRemainingPrisonersCount(D2QuestDataStrc * pQuestData) 
 // (SetEvent +0x19 frames) until the prisoner reaches the portal. No QuestRecord access.
 // 1.14d mac: 0023ca14
 void __fastcall Q32_PrisonerTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
-    eD2MonsterAnimMode eAnimMode;
-    int nUnitGUID;
-    int32_t nNewAnimMode;
-    if (!pUnit) {
-      nUnitGUID = -1;
-    } else {
-      nUnitGUID = pUnit->nUnitGUID;
-    }
+    int nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    for (int nPrisonerGroupIdx = 0; nPrisonerGroupIdx < 3; ++nPrisonerGroupIdx) {
+      if (nUnitGUID == pQuestData->pQuestSpecificData.pA5Q2->anBarricadePortalGUID[nPrisonerGroupIdx]) {
+        D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
+        switch (!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) {
+          case eD2MonsterAnimMode_ns::Neutral:
+            D2Common::Units::ChangeAnimMode(pUnit, 2);
+            break;
+          case Walk:
+            if (pA5Q2Data->abGroupWussiesKilled[nPrisonerGroupIdx] == 1) {
+              pA5Q2Data->anPrisonerTimerCount[nPrisonerGroupIdx]++;
+            }
 
-    D2QuestDataA5Q2Strc* pA5Q2Data;
-    pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
-    int nPrisonerGroupIdx;
-    nPrisonerGroupIdx = 0;
-    for (; nPrisonerGroupIdx < (int)(sizeof(pA5Q2Data->anBarricadePortalGUID) / sizeof(pA5Q2Data->anBarricadePortalGUID[0])); nPrisonerGroupIdx++) {
-      if (nUnitGUID == pA5Q2Data->anBarricadePortalGUID[nPrisonerGroupIdx]) {
-        break;
+            if (pA5Q2Data->anPrisonerTimerCount[nPrisonerGroupIdx] > 5) {
+              pA5Q2Data->abPrisonerArrivedAtPortal[nPrisonerGroupIdx] = 1;
+            }
+
+            if (pA5Q2Data->abPrisonerArrivedAtPortal[nPrisonerGroupIdx]) {
+              D2Common::Units::ChangeAnimMode(pUnit, 3);
+            }
+            break;
+          case eD2MonsterAnimMode_ns::GetHit:
+            D2Common::Units::ChangeAnimMode(pUnit, 4);
+            break;
+        }
+
+        GAME::Event::SetEvent(pQuestData->pGame, pUnit, 7, pQuestData->pGame->dwGameFrame + 0x19, 0, 0);
+        return;
       }
     }
-    if (nPrisonerGroupIdx >= 3) {
-      return;
-    }
-
-    if (!pUnit) {
-      eAnimMode = Death;
-    } else {
-      eAnimMode = pUnit->eAnimMode.ePlayerMode;
-    }
-
-    switch (eAnimMode) {
-      case eD2MonsterAnimMode_ns::Neutral:
-        {
-          nNewAnimMode = 2;
-          break;
-        }
-      case Walk:
-        {
-          if (pA5Q2Data->abGroupWussiesKilled[nPrisonerGroupIdx] == 1) {
-            pA5Q2Data->anPrisonerTimerCount[nPrisonerGroupIdx]++;
-          }
-          if (pA5Q2Data->anPrisonerTimerCount[nPrisonerGroupIdx] > 5) {
-            pA5Q2Data->abPrisonerArrivedAtPortal[nPrisonerGroupIdx] = 1;
-          }
-          if (!pA5Q2Data->abPrisonerArrivedAtPortal[nPrisonerGroupIdx]) {
-            goto rearm_timer;
-          }
-
-          nNewAnimMode = 3;
-          break;
-        }
-      default:
-        {
-          goto rearm_timer;
-        }
-      case eD2MonsterAnimMode_ns::GetHit:
-        {
-          nNewAnimMode = 4;
-          break;
-        }
-    }
-
-    D2Common::Units::ChangeAnimMode(pUnit, nNewAnimMode);
-    rearm_timer:
-    GAME::Event::SetEvent(pQuestData->pGame, pUnit, 7, pQuestData->pGame->dwGameFrame + 0x19, 0, 0);
 }
 
 // Q32_FindBarricadePortal (A5Q2 Rescue on Mount Arreat) -- lookup, no quest-state.

@@ -405,94 +405,111 @@ static void __stdcall SUNITINACTIVE_AllocInactiveListForRoom(::SGAMEDATA * pGame
     SUNITINACTIVE_AllocOrFindInactiveList(pGame, nAct, sRoomCoords.dwYStart, bCreate, sRoomCoords.dwXStart);
 }
 
+static inline D2MonStatsTxt * GetMonStatsTxtInline(int nMonsterId) {
+    if (nMonsterId >= 0 && nMonsterId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterId];
+    }
+
+    return nullptr;
+}
+
+static inline int GetMonBaseIdInline(int nMonsterId) {
+    if (nMonsterId >= 0 && nMonsterId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      D2MonStatsTxt* pMonStatsTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterId];
+      if (pMonStatsTxt) {
+        return pMonStatsTxt->BaseId;
+      }
+    }
+
+    return nMonsterId;
+}
+
+static inline uint8_t GetComponent10Inline(D2UnitStrc * pUnit) {
+    if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+      return pUnit->pUnitData.pUnitDataMonster->Components[10];
+    }
+
+    return 0;
+}
+
+static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+      return pUnit->pUnitData.pUnitDataMonster;
+    }
+
+    return nullptr;
+}
+
+static inline void SetComponentInline(D2UnitStrc * pUnit, int nComponent, uint8_t nValue) {
+    D2UnitDataMonsterStrc* pMonsterData = GetMonsterDataInline(pUnit);
+    if (pMonsterData) {
+      pMonsterData->Components[nComponent] = nValue;
+    }
+}
+
 // Restores a monster's AI/quest state when re-activating it from an inactive (saved/persisted) record. Reads the MonStats line by pnParam[1]; for NPC/interact/inTown monsters (re)creates AI command 10 and seeds its args from the inactive record's nAiArgument/nAiArgument2, and transfers the saved map-AI file via DRLGPRESET_TakeFileFromDrlgMap. Special-cases certain class ids (0x10b/0xf3, super-unique boss flag, plus BaseId 0x44/0x21f via SetAiArgument, and 0x137/0x138 byte fields) to re-apply per-monster AI arguments, and patches monster state flags when the AI-argument pointer equals the DEADEAD sentinel. pnParam is the monster D2UnitStrc.
 static void __stdcall SUNITINACTIVE_RestoreMonsterStateFromInactive(::SGAMEDATA * pGame, D2InactiveMonsterRecordStrc * pInactiveMonRec, D2UnitStrc * pUnit) {
-    D2MonStatsTxt* pAiCmd;
-    D2MonsterAiCmdStrc* pAiCmdNpc;
-    int nBaseId;
-    int32_t nArgNumber;
-    uint8_t byAiArgByte;
-    int nMonStatsIdx;
-    nMonStatsIdx = pUnit->nClassId;
-    if (nMonStatsIdx < 0 || nMonStatsIdx >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      pAiCmd = 0;
-    } else {
-      pAiCmd = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsIdx;
-    }
-
-    uint32_t dwMonStatsFlags;
-    dwMonStatsFlags = (uint32_t)pAiCmd->aFlagBytes[1];
-    if (Fog::BitBuffer::gadwBitMasks[1] & dwMonStatsFlags || Fog::BitBuffer::gadwBitMasks[0] & dwMonStatsFlags || Fog::BitBuffer::gadwBitMasks[2] & dwMonStatsFlags) {
-      D2MapAIStrc** ppMapAi;
-      pAiCmdNpc = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
-      if (pAiCmdNpc) {
-        pAiCmdNpc->nCmdArg[1] = pInactiveMonRec->nAiArgument;
-        pAiCmdNpc->nCmdArg[2] = pInactiveMonRec->nAiArgument2;
-        pAiCmdNpc->nCmdArg[3] = 0;
+    const int nClassId = pUnit->nClassId;
+    D2MonStatsTxt* pMonStatsTxt = GetMonStatsTxtInline(nClassId);
+    if (Fog::BitBuffer::gadwBitMasks[1] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[0] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[2] & (uint32_t)pMonStatsTxt->aFlagBytes[1]) {
+      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
+      if (pAiCmd) {
+        pAiCmd->nCmdArg[1] = pInactiveMonRec->nAiArgument;
+        pAiCmd->nCmdArg[2] = pInactiveMonRec->nAiArgument2;
+        pAiCmd->nCmdArg[3] = 0;
       }
 
-      ppMapAi = Ai::AiGeneral::GetMonsterMapAi(pUnit);
-      if (pInactiveMonRec->pMapAi) {
-        D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&pInactiveMonRec->pMapAi, ppMapAi);
+      D2MapAIStrc** ppSavedMapAi = &pInactiveMonRec->pMapAi;
+      D2MapAIStrc** ppMapAi = Ai::AiGeneral::GetMonsterMapAi(pUnit);
+      if (*ppSavedMapAi) {
+        D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(ppSavedMapAi, ppMapAi);
       }
     }
-    if ((nMonStatsIdx == 0x10b || nMonStatsIdx == 0xf3 || pInactiveMonRec->nTypeFlags & 0x800 && pInactiveMonRec->nBossNo == 6) && (pInactiveMonRec->nAiArgument || pInactiveMonRec->nAiArgument2)) {
-      pAiCmdNpc = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
-      if (pAiCmdNpc) {
-        pAiCmdNpc->nCmdArg[1] = pInactiveMonRec->nAiArgument;
-        pAiCmdNpc->nCmdArg[2] = pInactiveMonRec->nAiArgument2;
-      }
-    }
-    if (pUnit->eUnitType == UNIT_MONSTER) {
-      nBaseId = pUnit->nClassId;
-      if (nBaseId >= 0) {
-        D2MonStatsTxt* pMonStatsTxt = nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nBaseId : nullptr;
-        if (pMonStatsTxt) {
-          nBaseId = (int)pMonStatsTxt->BaseId;
-        }
-        if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-          if (nBaseId == 0x44) {
-            nBaseId = pInactiveMonRec->nAiArgument;
-            nArgNumber = 3;
-          } else {
-            if (nBaseId != 0x21f) {
-              goto restore_class_bytes_and_flags;
-            }
 
-            nBaseId = pInactiveMonRec->nAiArgument;
-            nArgNumber = 1;
-          }
-
-          Ai::AiGeneral::SetAiArgument(pUnit, nArgNumber, nBaseId);
+    if (nClassId == 0x10b || nClassId == 0xf3 || (pInactiveMonRec->nTypeFlags & 0x800) && pInactiveMonRec->nBossNo == 6) {
+      if (pInactiveMonRec->nAiArgument || pInactiveMonRec->nAiArgument2) {
+        D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
+        if (pAiCmd) {
+          pAiCmd->nCmdArg[1] = pInactiveMonRec->nAiArgument;
+          pAiCmd->nCmdArg[2] = pInactiveMonRec->nAiArgument2;
         }
       }
     }
 
-    restore_class_bytes_and_flags:
-    if (nMonStatsIdx == 0x138) {
-      byAiArgByte = (uint8_t)pInactiveMonRec->nAiArgument;
-      if (pUnit->eUnitType == UNIT_MONSTER) {
-        if (pUnit->pUnitData.pUnitDataMonster) {
-          pUnit->pUnitData.pUnitDataMonster->Components[10] = byAiArgByte;
-        }
-        if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-          pUnit->pUnitData.pUnitDataMonster->Components[0xb] = byAiArgByte;
-        }
-      }
-    } else if (nMonStatsIdx == 0x137 && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pUnit->pUnitData.pUnitDataMonster->Components[10] = (uint8_t)pInactiveMonRec->nAiArgument;
-    }
-    if (pInactiveMonRec->nAiArgument != gpInactiveMonsterStateFlagSentinel) {
-      return;
-    }
-    if (pInactiveMonRec->nAiArgument2 & gnMonsterStateFlagMask1) {
-      pUnit->eUnitFlags |= UNITFLAG_NOXP;
-    }
-    if (!(pInactiveMonRec->nAiArgument2 & gnMonsterStateFlagMask2)) {
-      return;
+    eD2UnitType eUnitType = UNIT_COUNT;
+    if (pUnit) {
+      eUnitType = pUnit->eUnitType;
     }
 
-    pUnit->eUnitFlags |= UNITFLAG_NOTC;
+    if (eUnitType == UNIT_MONSTER) {
+      const int nBaseId = GetMonBaseIdInline(pUnit->nClassId);
+      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        if (nBaseId == 0x44) {
+          Ai::AiGeneral::SetAiArgument(pUnit, 3, pInactiveMonRec->nAiArgument);
+        } else if (nBaseId == 0x21f) {
+          Ai::AiGeneral::SetAiArgument(pUnit, 1, pInactiveMonRec->nAiArgument);
+        }
+      }
+    }
+
+    if (nClassId == 0x138) {
+      const uint8_t nValue = (uint8_t)pInactiveMonRec->nAiArgument;
+      SetComponentInline(pUnit, 10, nValue);
+      SetComponentInline(pUnit, 11, nValue);
+    } else if (nClassId == 0x137) {
+      const uint8_t nValue = (uint8_t)pInactiveMonRec->nAiArgument;
+      SetComponentInline(pUnit, 10, nValue);
+    }
+
+    if (pInactiveMonRec->nAiArgument == gpInactiveMonsterStateFlagSentinel) {
+      if (pInactiveMonRec->nAiArgument2 & gnMonsterStateFlagMask1) {
+        pUnit->eUnitFlags |= UNITFLAG_NOXP;
+      }
+
+      if (pInactiveMonRec->nAiArgument2 & gnMonsterStateFlagMask2) {
+        pUnit->eUnitFlags |= UNITFLAG_NOTC;
+      }
+    }
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
@@ -513,120 +530,99 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_17(D2UnitStrc * p) 
 
 // Serializes a monster's transient state into an inactive-unit save record (nParam1 = destination record, pnParam = the D2UnitStrc). Writes a DEADEAD death marker + state flag masks when the corresponding mode flags are set, persists NPC/interact AI command args and any preset map-AI file reference, and stores special-case AI arguments for certain monster base ids (0x44, 0x21f) and class ids (0x10b, 0xf3). For super-unique boss types (0x137/0x138) saves a byte from the monster's extra data, else zeroes the saved arg field. Uses register-passed params (EDI/EBX/EAX).
 static void SUNITINACTIVE_SaveMonsterStateToInactive(D2InactiveMonsterRecordStrc * pInactiveMonsterRecord, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2MonStatsTxt* pAiCmd;
-    D2MonsterAiCmdStrc* pAiCmdNpc;
-    uint32_t dwSavedAiArg;
-    int nBaseId;
-    int32_t nArgNumber;
-    uint32_t pDeadMarker;
-    pDeadMarker = gpInactiveMonsterStateFlagSentinel;
-    int nMonStatsIdx;
-    nMonStatsIdx = pUnit->nClassId;
-    if (nMonStatsIdx < 0 || nMonStatsIdx >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      pAiCmd = 0;
-    } else {
-      pAiCmd = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsIdx;
-    }
+    const int nClassId = pUnit->nClassId;
+    D2MonStatsTxt* pMonStatsTxt = GetMonStatsTxtInline(nClassId);
     if (FlagBit_D2UnitStrc_eUnitFlags_26(pUnit)) {
+      pInactiveMonsterRecord->nAiArgument = gpInactiveMonsterStateFlagSentinel;
       pInactiveMonsterRecord->nAiArgument2 |= gnMonsterStateFlagMask1;
-      pInactiveMonsterRecord->nAiArgument = pDeadMarker;
     }
+
     if (FlagBit_D2UnitStrc_eUnitFlags_17(pUnit)) {
-      pInactiveMonsterRecord->nAiArgument = pDeadMarker;
+      pInactiveMonsterRecord->nAiArgument = gpInactiveMonsterStateFlagSentinel;
       pInactiveMonsterRecord->nAiArgument2 |= gnMonsterStateFlagMask2;
     }
 
-    uint32_t uVar1;
-    uVar1 = (uint32_t)pAiCmd->aFlagBytes[1];
-    if (Fog::BitBuffer::gadwBitMasks[1] & uVar1 || Fog::BitBuffer::gadwBitMasks[0] & uVar1 || Fog::BitBuffer::gadwBitMasks[2] & uVar1) {
-      D2MapAIStrc** ppMapAi;
-      pAiCmdNpc = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
-      if (pAiCmdNpc && pAiCmdNpc->nCmdArg[1]) {
-        pInactiveMonsterRecord->nAiArgument = pAiCmdNpc->nCmdArg[1];
-        pInactiveMonsterRecord->nAiArgument2 = pAiCmdNpc->nCmdArg[2];
+    if (Fog::BitBuffer::gadwBitMasks[1] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[0] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[2] & (uint32_t)pMonStatsTxt->aFlagBytes[1]) {
+      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
+      if (pAiCmd && pAiCmd->nCmdArg[1]) {
+        pInactiveMonsterRecord->nAiArgument = pAiCmd->nCmdArg[1];
+        pInactiveMonsterRecord->nAiArgument2 = pAiCmd->nCmdArg[2];
       }
 
-      ppMapAi = Ai::AiGeneral::GetMonsterMapAi(pUnit);
+      D2MapAIStrc** ppMapAi = Ai::AiGeneral::GetMonsterMapAi(pUnit);
       if (*ppMapAi) {
         D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(ppMapAi, &pInactiveMonsterRecord->pMapAi);
       }
     }
-    if (nMonStatsIdx == 0x10b || nMonStatsIdx == 0xf3 || pInactiveMonsterRecord->nTypeFlags & 0x800 && pInactiveMonsterRecord->nBossNo == 6) {
-      pAiCmdNpc = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
-      if (pAiCmdNpc) {
-        pInactiveMonsterRecord->nAiArgument = pAiCmdNpc->nCmdArg[1];
-        pInactiveMonsterRecord->nAiArgument2 = pAiCmdNpc->nCmdArg[2];
+
+    if (nClassId == 0x10b || nClassId == 0xf3 || (pInactiveMonsterRecord->nTypeFlags & 0x800) && pInactiveMonsterRecord->nBossNo == 6) {
+      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 10, 0);
+      if (pAiCmd) {
+        pInactiveMonsterRecord->nAiArgument = pAiCmd->nCmdArg[1];
+        pInactiveMonsterRecord->nAiArgument2 = pAiCmd->nCmdArg[2];
       }
     }
+
     if (pUnit->eUnitType == UNIT_MONSTER) {
-      nBaseId = pUnit->nClassId;
-      if (nBaseId >= 0) {
-        D2MonStatsTxt* pMonStatsTxt = nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nBaseId : nullptr;
-        if (pMonStatsTxt) {
-          nBaseId = (int)pMonStatsTxt->BaseId;
-        }
-        if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-          if (nBaseId == 0x44) {
-            nArgNumber = 3;
-          } else {
-            if (nBaseId != 0x21f) {
-              goto save_class_specific_state;
-            }
-
-            nArgNumber = 1;
-          }
-
-          dwSavedAiArg = Ai::AiGeneral::GetAiArgument(pUnit, nArgNumber);
-          pInactiveMonsterRecord->nAiArgument = dwSavedAiArg;
+      const int nBaseId = GetMonBaseIdInline(pUnit->nClassId);
+      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        if (nBaseId == 0x44) {
+          pInactiveMonsterRecord->nAiArgument = Ai::AiGeneral::GetAiArgument(pUnit, 3);
+        } else if (nBaseId == 0x21f) {
+          pInactiveMonsterRecord->nAiArgument = Ai::AiGeneral::GetAiArgument(pUnit, 1);
         }
       }
     }
 
-    save_class_specific_state:
-    if (nMonStatsIdx != 0x138) {
-      if (nMonStatsIdx != 0x137) {
-        return;
-      }
-      if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-        pInactiveMonsterRecord->nAiArgument = (uint32_t)pUnit->pUnitData.pUnitDataMonster->Components[10];
-        return;
-      }
-
-      pInactiveMonsterRecord->nAiArgument = 0;
-      return;
+    if (nClassId == 0x138) {
+      pInactiveMonsterRecord->nAiArgument = GetComponent10Inline(pUnit);
+    } else if (nClassId == 0x137) {
+      pInactiveMonsterRecord->nAiArgument = GetComponent10Inline(pUnit);
     }
+}
+
+static inline int32_t GetUnitXInline(D2UnitStrc * pUnit) {
+    switch ((int)pUnit->eUnitType) {
+      case UNIT_OBJECT:
+      case UNIT_ITEM:
+      case UNIT_WARP:
+        return pUnit->pPath.pStaticPath->nPosX;
+    }
+
+    return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
+}
+
+static inline int32_t GetUnitYInline(D2UnitStrc * pUnit) {
+    switch ((int)pUnit->eUnitType) {
+      case UNIT_OBJECT:
+      case UNIT_ITEM:
+      case UNIT_WARP:
+        return pUnit->pPath.pStaticPath->nPosY;
+    }
+
+    return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
+}
+
+static inline D2AiGeneralStrc * GetAiGeneralInline(D2UnitStrc * pUnit) {
     if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pInactiveMonsterRecord->nAiArgument = (uint32_t)pUnit->pUnitData.pUnitDataMonster->Components[10];
-      return;
+      return pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
-    pInactiveMonsterRecord->nAiArgument = 0;
+    return nullptr;
 }
 
 // Deactivates a monster when its area is unloaded/idled, serializing its full state into an InactiveMonsterRecord so it can be restored later. Strips all active states (removing/freeing their stat lists), fires the AITHINK timer trigger, then allocates a 0x5c record from the game memory pool and fills it: position (from static/dynamic path), classId, game frame, AI command type, name seed, saved monster state, type-flag bitmask (champion/unique/boss/minion/possessed/aligned/dead etc. via CheckMonsterType + alignment + anim mode), experience, max/current HP, level/area id, the 9-byte UMod list, owner/minion-list linkage, GUID and unit flags. Links the record into the per-act inactive list (SUNITINACTIVE_AllocOrFindInactiveList) keyed by room coords. No-op if unit or its room is null. Uses custom register args (pUnit in EAX).
 // @sourcefile .\UNIT\SUnitInactive.cpp
 static void __stdcall SUNITINACTIVE_DeactivateMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    BOOL nAiCmdType;
-    D2StatListExStrc* pStateStatList;
-    int nTmpVal;
-    D2AiGeneralStrc* pAiGeneral;
-    D2DrlgRoomCoordsStrc sRoomCoords;
-    BOOL bIsSlave;
-    BOOL bIsMinion;
-    D2MonsterDataMinionList* pMinionList;
-    eD2UnitType nOwnerType;
-    int nOwnerId;
-    short int nStateId;
     D2RoomStrc* pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!(pUnit && pUnitRoom)) {
+    if (!pUnit || !pUnitRoom) {
       return;
     }
 
-    for (nTmpVal = 0; nTmpVal < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x0BSize; nTmpVal++) {
-      nStateId = D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x0B[nTmpVal].nStateId;
-      nAiCmdType = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)nStateId);
-      if (nAiCmdType) {
-        pStateStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)nStateId);
+    for (int i = 0; i < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x0BSize; ++i) {
+      const int nStateId = D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x0B[i].nStateId;
+      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, nStateId)) {
+        D2StatListExStrc* pStateStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, nStateId);
         if (pStateStatList) {
           D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStateStatList);
           D2Common::Stats::StatsEx::FreeStatList(&pStateStatList->sStatList);
@@ -638,127 +634,81 @@ static void __stdcall SUNITINACTIVE_DeactivateMonster(::SGAMEDATA * pGame, D2Uni
     D2InactiveMonsterRecordStrc* pInactiveRec = D2_NEW_POOL_AT(pGame->pMemoryPool, D2InactiveMonsterRecordStrc, ".\\UNIT\\SUnitInactive.cpp", 0x528);
     memset(pInactiveRec, 0, sizeof(*pInactiveRec));
     pInactiveRec->nOwnerId = -1;
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTmpVal = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nTmpVal = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nTmpVal = 0;
-    }
-
-    pInactiveRec->nPosX = nTmpVal;
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTmpVal = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nTmpVal = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nTmpVal = 0;
-    }
-
-    pInactiveRec->nPosY = nTmpVal;
+    pInactiveRec->nPosX = GetUnitXInline(pUnit);
+    pInactiveRec->nPosY = GetUnitYInline(pUnit);
     pInactiveRec->nClassId = pUnit->nClassId;
     pInactiveRec->nGameFrame = pGame->dwGameFrame;
-    if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-    } else {
-      pAiGeneral = 0;
-    }
-
-    nTmpVal = D2Game::Monster::AI::ReturnFirstArgument((uint32_t*)&pAiGeneral->nFunctionId);
-    pInactiveRec->nAiCmdType = nTmpVal;
-    uint16_t wMonNameSeed = Monsters::GetNameSeed(pUnit);
-    pInactiveRec->nNameSeed = wMonNameSeed;
+    pInactiveRec->nAiCmdType = D2Game::Monster::AI::ReturnFirstArgument((uint32_t*)&GetAiGeneralInline(pUnit)->nFunctionId);
+    pInactiveRec->nNameSeed = Monsters::GetNameSeed(pUnit);
     SUNITINACTIVE_SaveMonsterStateToInactive(pInactiveRec, pGame, pUnit);
-    uint32_t dwMonTypeFlags = Monsters::CheckMonsterType(pUnit, 4);
-    if (dwMonTypeFlags) {
+    if (Monsters::CheckMonsterType(pUnit, 4)) {
       pInactiveRec->nTypeFlags |= 2;
     }
 
-    uint32_t nTmpUint = Monsters::CheckMonsterType(pUnit, 2);
-    if (nTmpUint) {
-      int16_t nBossNo;
+    if (Monsters::CheckMonsterType(pUnit, 2)) {
       pInactiveRec->nTypeFlags |= 0x800;
-      nBossNo = Monsters::GetBossNo(pUnit);
-      pInactiveRec->nBossNo = nBossNo;
+      pInactiveRec->nBossNo = Monsters::GetBossNo(pUnit);
     }
 
-    nTmpUint = Monsters::CheckMonsterType(pUnit, 1);
-    if (nTmpUint) {
+    if (Monsters::CheckMonsterType(pUnit, 1)) {
       pInactiveRec->nTypeFlags |= 1;
       Quests::QUESTS::QUEST_OnGoldenBirdCouncilKilled(pGame, pUnit);
     }
 
-    nTmpUint = Monsters::CheckMonsterType(pUnit, 0x10);
-    if (nTmpUint) {
+    if (Monsters::CheckMonsterType(pUnit, 0x10)) {
       pInactiveRec->nTypeFlags |= 0x20;
     }
 
-    nTmpUint = D2Game::Monster::GetMonsterFlags(pUnit, 2);
-    if (nTmpUint) {
+    if (D2Game::Monster::GetMonsterFlags(pUnit, 2)) {
       pInactiveRec->nTypeFlags |= 0x40;
     }
 
-    int32_t nAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
-    switch (nAlignment) {
-      case 2:
-        {
-          pInactiveRec->nTypeFlags |= 0x100;
-          break;
-        }
-      case 0:
-        {
-          pInactiveRec->nTypeFlags |= 0x200;
-          break;
-        }
-      case 1:
-        {
-          pInactiveRec->nTypeFlags |= 0x80;
-          break;
-        }
+    const int nAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
+    if (nAlignment == 2) {
+      pInactiveRec->nTypeFlags |= 0x100;
+    } else if (nAlignment == 0) {
+      pInactiveRec->nTypeFlags |= 0x200;
+    } else if (nAlignment == 1) {
+      pInactiveRec->nTypeFlags |= 0x80;
     }
 
     if (pUnit->nNodeTableIndex < 8) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56a);
       exit(-1);
     }
+
     if (pUnit->nNodeTableIndex != 0xb) {
       pInactiveRec->nTypeFlags |= 0x400;
     }
 
-    nTmpVal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_experience, 0);
-    pInactiveRec->nExperience = nTmpVal;
-    nAlignment = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
-    pInactiveRec->nMaxHp = nAlignment;
-    nTmpVal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    pInactiveRec->nHitpoints = nTmpVal;
-    eD2LevelId eLevelId = D2Game::Monster::GetMonsterArea(pUnit);
-    pInactiveRec->eLevelId = eLevelId;
+    pInactiveRec->nExperience = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_experience, 0);
+    pInactiveRec->nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+    pInactiveRec->nHitpoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    pInactiveRec->eLevelId = D2Game::Monster::GetMonsterArea(pUnit);
     uint8_t* pbyUModList = Monsters::GetMonUModList(pUnit);
     if (pbyUModList) {
-      pInactiveRec->nMonUMods[0] = *pbyUModList;
-      pInactiveRec->nMonUMods[1] = pbyUModList[1];
-      pInactiveRec->nMonUMods[2] = pbyUModList[2];
-      pInactiveRec->nMonUMods[3] = pbyUModList[3];
-      pInactiveRec->nMonUMods[4] = pbyUModList[4];
-      pInactiveRec->nMonUMods[5] = pbyUModList[5];
-      pInactiveRec->nMonUMods[6] = pbyUModList[6];
-      pInactiveRec->nMonUMods[7] = pbyUModList[7];
-      pInactiveRec->nMonUMods[8] = pbyUModList[8];
+      for (int i = 0; i < 9; ++i) {
+        pInactiveRec->nMonUMods[i] = pbyUModList[i];
+      }
     }
-    if (pUnit->eAnimMode.ePlayerMode == Kick || pUnit->eAnimMode.ePlayerMode == Death) {
+
+    if (pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead || pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death) {
       pInactiveRec->nTypeFlags |= 4;
     }
 
+    D2MonsterDataMinionList* pMinionList;
+    int nOwnerId;
+    eD2UnitType nOwnerType;
+    BOOL bIsMinion;
+    BOOL bIsSlave;
     Ai::AiGeneral::GetAndRemoveMinionList(pUnit, &nOwnerId, &nOwnerType, (uint32_t*)&bIsMinion, (uint32_t*)&bIsSlave, &pMinionList);
-    D2RoomStrc* pRoom = pUnitRoom;
     if (nOwnerId != -1 && nOwnerType == UNIT_MONSTER) {
       pInactiveRec->nOwnerId = nOwnerId;
       pInactiveRec->pMinionList = pMinionList;
       if (bIsMinion) {
         pInactiveRec->nTypeFlags |= 8;
       }
+
       if (bIsSlave) {
         pInactiveRec->nTypeFlags |= 0x10;
       }
@@ -767,10 +717,10 @@ static void __stdcall SUNITINACTIVE_DeactivateMonster(::SGAMEDATA * pGame, D2Uni
     pInactiveRec->nUnitGUID = pUnit->nUnitGUID;
     pInactiveRec->eUnitFlags = pUnit->eUnitFlags;
     pInactiveRec->eUnitFlagsEx = pUnit->eUnitFlagsEx;
+    D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pUnitRoom, &sRoomCoords);
-    eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
-    D2InactiveUnitListStrc* pInactiveList = SUNITINACTIVE_AllocOrFindInactiveList(pGame, (uint32_t)eActNo, sRoomCoords.dwYStart, 1, sRoomCoords.dwXStart);
+    const int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pUnitRoom));
+    D2InactiveUnitListStrc* pInactiveList = SUNITINACTIVE_AllocOrFindInactiveList(pGame, nAct, sRoomCoords.dwYStart, 1, sRoomCoords.dwXStart);
     pInactiveRec->pNext = pInactiveList->pInactiveMonsters;
     pInactiveList->pInactiveMonsters = pInactiveRec;
 }

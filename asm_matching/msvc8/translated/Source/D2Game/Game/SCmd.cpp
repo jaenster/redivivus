@@ -1348,67 +1348,50 @@ static BOOL __stdcall SCMD_ShouldSendPetLifeUpdate(D2UnitStrc * pRecipient, D2Un
 // Ensures a D2PartyDataStrc entry exists in pUnit2's player-data party list for the unit identified by pUnit, then checks whether the position/life snapshot has changed enough to warrant a network update. Both units must share the same party ID. Allocates a new node from the server memory pool if one is not found. Returns 1 if a state update should be broadcast (area changed, or life delta &gt;8 accumulated 6+ times), 0 otherwise.
 // @sourcefile .\GAME\SCmd.cpp
 static BOOL __stdcall SCMD_ShouldSendPartyLifeUpdate(D2UnitStrc * pTarget, int32_t nLifePercent, eD2LevelId eLevel, D2UnitStrc * pRecipient) {
-    int nUnitGUID;
-    ::SGAMEDATA* pGame;
-    pGame = UNIT::SUnit::GetGamePointer(pRecipient);
+    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pRecipient);
     if (!pGame) {
       return 0;
     }
 
-    int16_t nPartyId2;
-    nPartyId2 = UNIT::Party::GetPartyIdFromUnit(pGame, pRecipient);
-    if (nPartyId2 == -1) {
+    uint16_t nPartyId = UNIT::Party::GetPartyIdFromUnit(pGame, pRecipient);
+    if (nPartyId == 0xffff || nPartyId != (uint16_t)UNIT::Party::GetPartyIdFromUnit(pGame, pTarget)) {
       return 0;
     }
 
-    int16_t nPartyId1;
-    nPartyId1 = UNIT::Party::GetPartyIdFromUnit(pGame, pTarget);
-    if (nPartyId2 != nPartyId1) {
-      return 0;
-    }
-
-    D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pRecipient);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pRecipient);
     if (!pPlayerData) {
       return 0;
     }
 
-    D2PartyDataStrc* pPartyData;
-    pPartyData = pPlayerData->pPartyData;
-    if (!pTarget) {
-      nUnitGUID = -1;
-    } else {
-      nUnitGUID = pTarget->nUnitGUID;
-    }
+    D2PartyDataStrc* pPartyData = pPlayerData->pPartyData;
+    int nUnitGUID = !pTarget ? -1 : pTarget->nUnitGUID;
+    BOOL bFound = FALSE;
+    while (!bFound) {
+      if (!pPartyData) {
+        pPartyData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2PartyDataStrc, ".\\GAME\\SCmd.cpp", 0x6fa);
+        if (!pPartyData) {
+          return 0;
+        }
 
-    for (; pPartyData; pPartyData = pPartyData->pPrev) {
-      if (nUnitGUID == pPartyData->nUnitGUID) {
-        goto check_update_needed;
+        memset(pPartyData, 0, sizeof(*pPartyData));
+        pPartyData->pPrev = pPlayerData->pPartyData;
+        pPlayerData->pPartyData = pPartyData;
+        pPartyData->nUnitGUID = nUnitGUID;
+        bFound = TRUE;
+      } else if (nUnitGUID == pPartyData->nUnitGUID) {
+        bFound = TRUE;
+      } else {
+        pPartyData = pPartyData->pPrev;
       }
     }
 
-    pPartyData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2PartyDataStrc, ".\\GAME\\SCmd.cpp", 0x6fa);
-    if (pPartyData) {
-      BOOL BVar1;
-      pPartyData->nUnitGUID = 0;
-      pPartyData->nLifePercent = 0;
-      pPartyData->eLevelId = LEVEL_None;
-      *(uint32_t*)&pPartyData->nSkippedUpdates = 0;
-      pPartyData->pPrev = 0;
-      pPartyData->pPrev = pPlayerData->pPartyData;
-      pPlayerData->pPartyData = pPartyData;
-      pPartyData->nUnitGUID = nUnitGUID;
-      check_update_needed:
-      if (pPartyData->eLevelId != eLevel) {
-        pPartyData->nLifePercent = nLifePercent;
-        pPartyData->eLevelId = eLevel;
-        return 1;
-      }
-      BVar1 = SCMD_ShouldSendLifeUpdate(pPartyData, nLifePercent);
-      return BVar1;
+    if (pPartyData->eLevelId != eLevel) {
+      pPartyData->nLifePercent = nLifePercent;
+      pPartyData->eLevelId = eLevel;
+      return 1;
     }
 
-    return 0;
+    return SCMD_ShouldSendLifeUpdate(pPartyData, nLifePercent);
 }
 
 static BOOL __stdcall SCMD_DispatchUnitPartyData(D2UnitStrc * pUnit, int32_t nUnitLife, eD2LevelId eLevel, D2UnitStrc * pUnit2) {

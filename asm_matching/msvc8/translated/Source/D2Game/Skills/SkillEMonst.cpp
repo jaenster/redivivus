@@ -27,6 +27,14 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Skills/SkillSor.h"
 
+// The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
@@ -229,15 +237,13 @@ BOOL __fastcall SKILLEMONST_SrvStFn60_SuckBlood(::SGAMEDATA * pGame, D2UnitStrc 
     return 1;
 }
 
+static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
+static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill);
+
 // Server skill handler for Nihlathak's Corpse Explosion (skill 127). Finds the target unit via GetTargetEx, sets UNITFLAG_SKSRVDOFUNC, then checks for an existing combat entry. If the kill flag (bit 0 of entry+4) is set, heals the owner (or Nihlathak himself if no owner) by calc[0]% of the damage dealt, clamped to [1, max-hp]. Then processes the combat queue entry to apply the actual explosion damage. Returns TRUE if the combat entry existed.
 // 1.14d mac: 00256595
 BOOL __fastcall Skills_SrvDoFunc_127_SuckBlood(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    int nValue;
-    int nTargetHp;
-    int nDmgHp;
-    int32_t nHealAmount;
-    D2UnitStrc* pOwner;
-    D2SkillsTxt* pSkillTable = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTable = GetSkillsTxtInline(eSkill);
     if (!pSkillTable) {
       return 0;
     }
@@ -246,46 +252,31 @@ BOOL __fastcall Skills_SrvDoFunc_127_SuckBlood(::SGAMEDATA * pGame, D2UnitStrc *
     if (!pTargetUnit) {
       return 0;
     }
+
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    D2DamageStrc* pCombatEntryPtr = UNIT::SUnitDmg::DAMAGE_FindCombatEntry(pUnit, pTargetUnit);
-    if (!pCombatEntryPtr) {
+    D2DamageStrc* pDamage = UNIT::SUnitDmg::DAMAGE_FindCombatEntry(pUnit, pTargetUnit);
+    if (!pDamage) {
       return 0;
     }
-    if (pCombatEntryPtr->wResultFlags & 1) {
-      int nCurHp;
-      pOwner = 0;
-      if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+
+    if (pDamage->wResultFlags & 1) {
+      D2UnitStrc* pOwner = nullptr;
+      if (GetTypeInline(pUnit) == UNIT_MONSTER) {
         pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
         if (!pOwner) {
           pOwner = pUnit;
         }
       }
 
-      nCurHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_hitpoints, 0);
-      nValue = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pOwner);
-      nDmgHp = pCombatEntryPtr->dwPhysDamage;
-      nTargetHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTargetUnit, UNITSTAT_hitpoints, 0);
-      if (nDmgHp >= nTargetHp) {
-        nDmgHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTargetUnit, UNITSTAT_hitpoints, 0);
-      }
-
-      nHealAmount = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nDmgHp, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTable->calc[0], eSkill, nSkillLvl), 100);
-      nCurHp += nHealAmount;
-      nDmgHp = 1;
-      if (nCurHp >= 1) {
-        nDmgHp = nCurHp;
-      }
-      if (nDmgHp < nValue) {
-        nValue = nCurHp;
-        if (nCurHp < 1) {
-          nValue = 1;
-        }
-      }
-
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pOwner, UNITSTAT_hitpoints, nValue, 0);
+      int nLife = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_hitpoints, 0);
+      int nMaxLife = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pOwner);
+      int nAmount = min((int)pDamage->dwPhysDamage, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTargetUnit, UNITSTAT_hitpoints, 0)); // steer-ok: windef.h min/max macros
+      nLife += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nAmount, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTable->calc[0], eSkill, nSkillLvl), 100);
+      nLife = min(max(1, nLife), nMaxLife); // steer-ok: windef.h min/max macros
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pOwner, UNITSTAT_hitpoints, nLife, 0);
     }
 
     UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTargetUnit, 0);
