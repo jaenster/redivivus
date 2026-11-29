@@ -4195,19 +4195,25 @@ void __fastcall COMPRESS_FlushEncoderState(StormLinkedListStrc * pEncoder) {
     pSVar1->pNext = 0;
 }
 
+// TSLink<T> and TSList<T> constructors (Storm.h), inlined into the context's constructor: the
+// terminator link is cleared, then pointed at itself, then the link offset is cleared.
+static inline void StormLinkConstruct(StormLinkStrc * pLink) {
+    pLink->pPrevLink = 0;
+    pLink->pNext = 0;
+}
+
+static inline void StormListConstruct(StormLinkedListStrc * pList) {
+    StormLinkConstruct(&pList->head);
+    pList->head.pPrevLink = &pList->head;
+    pList->head.pNext = ~(intptr_t)&pList->head;
+    pList->nLinkOffset = 0;
+}
+
 // Initialise a Huffman encoder/decoder context: zero all linked-list sentinels, set epoch to 1, clear node-count and quick-table epoch
 D2CompressEncoderStrc * __fastcall HUFFMAN_InitContext(D2CompressEncoderStrc * pEncoder) {
     _eh_vector_constructor_iterator_(pEncoder->aNodePool, sizeof(D2CompressHuffNodeStrc), 0x203, (void (__fastcall *)(void*))LINKEDLIST_LinkBefore, (void (__fastcall *)(void*))LINKEDLIST_NodeDestructor);
-    pEncoder->ppFreeListTailLink = 0;
-    D2CompressHuffNodeStrc** ppDVar1 = &pEncoder->pFreeListSentinel;
-    *ppDVar1 = (D2CompressHuffNodeStrc*)ppDVar1;
-    pEncoder->ppFreeListTailLink = (D2CompressHuffNodeStrc**)~(uintptr_t)ppDVar1;
-    pEncoder->nFreeListBack = 0;
-    pEncoder->pWeightedListHead = 0;
-    ppDVar1 = &pEncoder->pSortedListRoot;
-    *ppDVar1 = (D2CompressHuffNodeStrc*)ppDVar1;
-    pEncoder->pWeightedListHead = (D2CompressHuffNodeStrc*)~(uintptr_t)ppDVar1;
-    pEncoder->nFreeListLinkOff = 0;
+    StormListConstruct((StormLinkedListStrc*)&pEncoder->nFreeListBack);
+    StormListConstruct((StormLinkedListStrc*)&pEncoder->nFreeListLinkOff);
     pEncoder->nRootWeight = 1;
     pEncoder->nNodeCount = 0;
     return pEncoder;
