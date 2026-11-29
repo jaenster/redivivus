@@ -5596,66 +5596,69 @@ BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
     exit(-1);
 }
 
+static inline int GetGUIDInline(D2UnitStrc * pUnit) {
+    return !pUnit ? -1 : pUnit->nUnitGUID;
+}
+
 // Server-side item-repair interaction handler. Given a cursor item and a Horadric Cube (nCubeGUID), validates that the cube is open and in the player's inventory (not while trading), then moves the cursor item into the cube page via SERVER_ItemToInventory. Sets *eResult=1 on soft failure (item not found, wrong mode). Returns 1 on successful placement, 0 otherwise. Halts fatally on null pGame/pUnit.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bf4f1
 BOOL __fastcall ITEMMODE_PlaceItemInCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nCursorItemGUID, int32_t nCubeGUID, int * eResult) {
-    D2UnitStrc* pCube;
-    uint32_t nCubeItemCode;
-    int nIsTrading;
-    D2UnitStrc* pCursorItem_lcl;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x14a7);
       exit(-1);
-    } else {
-      eInventoryPage eInvPage;
-      if (!pUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x14a8);
-        exit(-1);
-      }
+    }
 
-      SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x14ab);
-      *eResult = 0;
-      pCube = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nCubeGUID);
-      if (pCube && pCube->eAnimMode.ePlayerMode == Death) {
-        nCubeItemCode = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pCube);
-        if (nCubeItemCode == 0x20786f62) {
-          nIsTrading = PLAYER::PlayerTrade::IsInteractingWithPlayer(pGame, pUnit, 1);
-          if (nIsTrading) {
-            eInvPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pCube);
-            if (eInvPage != INVPAGE_INVENTORY) {
-              UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x13, pUnit);
-              return 0;
-            }
-          }
+    if (!pUnit) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x14a8);
+      exit(-1);
+    }
 
-          pCursorItem_lcl = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nCursorItemGUID);
-          if (!pCursorItem_lcl) {
-            *eResult = 1;
-            return 0;
-          }
-          if (pCursorItem_lcl->eUnitType != UNIT_ITEM) {
-            return 0;
-          }
-          if (pCursorItem_lcl->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run || pCursorItem_lcl->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::GetHit) {
-            if (pCube->eUnitType != UNIT_ITEM) {
-              return 0;
-            }
-            if (pCube->eAnimMode.ePlayerMode != Death) {
-              *eResult = 1;
-              return 0;
-            }
-
-            D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pCursorItem_lcl, INVPAGE_CUBE);
-            SERVER_ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x14ec, pGame, pUnit, pCursorItem_lcl->nUnitGUID, 0, 0, 1, 1, nullptr);
-            return 1;
-          }
-        }
-      }
-
+    SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x14ab);
+    *eResult = 0;
+    D2UnitStrc* pCube = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nCubeGUID);
+    if (!pCube) {
       *eResult = 1;
       return 0;
     }
+
+    if (GetAnimModeInline(pCube) != Death || D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pCube) != 0x20786f62) {
+      *eResult = 1;
+      return 0;
+    }
+
+    if (PLAYER::PlayerTrade::IsInteractingWithPlayer(pGame, pUnit, 1) && D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pCube) != INVPAGE_INVENTORY) {
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x13, pUnit);
+      return 0;
+    }
+
+    D2UnitStrc* pCursorItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nCursorItemGUID);
+    if (!pCursorItem) {
+      *eResult = 1;
+      return 0;
+    }
+
+    if (pCursorItem->eUnitType != UNIT_ITEM) {
+      return 0;
+    }
+
+    if (pCursorItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run && pCursorItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) {
+      *eResult = 1;
+      return 0;
+    }
+
+    if (GetTypeInline(pCube) == UNIT_ITEM) {
+      if (GetAnimModeInline(pCube) != Death) {
+        *eResult = 1;
+        return 0;
+      }
+
+      D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pCursorItem, INVPAGE_CUBE);
+      SERVER_ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x14ec, pGame, pUnit, GetGUIDInline(pCursorItem), 0, 0, 1, 1, nullptr);
+      return 1;
+    }
+
+    return 0;
 }
 
 // Server-side handler that moves a shop item from a vendor's inventory to the player's equipped body location after purchase. Validates the item exists and meets equip requirements, unregisters it from the vendor inventory, places it at the requested eBodyLoc, updates the primary weapon slot, applies socketed effects, clears the disabled flag, and refreshes inventory stats. Calls ERROR_UnrecoverableInternalError_Halt on any invariant violation.
