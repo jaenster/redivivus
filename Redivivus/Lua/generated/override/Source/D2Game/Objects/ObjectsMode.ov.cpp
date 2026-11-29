@@ -137,7 +137,7 @@ D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_UseWaygate", ::D2Game::Objects:
 D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenTimedDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8962, "np");
 D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_UseStairAlias", ::D2Game::Objects::ObjectsMode::d2lua_ov_8963, "np");
 D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenSlimeDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8964, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8965, "nnp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8965, "npn");
 D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnMonsterFromObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8966, "vpnn");
 D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnRandomMonsters", ::D2Game::Objects::ObjectsMode::d2lua_ov_8967, "vpw");
 D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnCompanionChests", ::D2Game::Objects::ObjectsMode::d2lua_ov_8968, "vpw");
@@ -249,7 +249,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(8962, "D2Game.Objects.ObjectsMode.OBJOP_OpenTimedDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8962, 2, "np", "D2ObjectOperateFnArg"),
     D2LUA_OV(8963, "D2Game.Objects.ObjectsMode.OBJOP_UseStairAlias", ::D2Game::Objects::ObjectsMode::d2lua_ov_8963, 2, "np", "D2ObjectOperateFnArg"),
     D2LUA_OV(8964, "D2Game.Objects.ObjectsMode.OBJOP_OpenSlimeDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8964, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8965, "D2Game.Objects.ObjectsMode.OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8965, 2, "nnp", "D2RoomStrc"),
+    D2LUA_OV(8965, "D2Game.Objects.ObjectsMode.OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8965, 2, "npn", "D2RoomStrc"),
     D2LUA_OV(8966, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnMonsterFromObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8966, 2, "vpnn", "D2ObjectModeArg"),
     D2LUA_OV(8967, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnRandomMonsters", ::D2Game::Objects::ObjectsMode::d2lua_ov_8967, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(8968, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnCompanionChests", ::D2Game::Objects::ObjectsMode::d2lua_ov_8968, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
