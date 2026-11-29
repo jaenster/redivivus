@@ -43,24 +43,17 @@ int Unreferenced_00568d70() {
 }
 
 int32_t __fastcall FindEndOfString(char * szString, int32_t nMaxSize) {
+    char* pStart = szString;
     char* pBufEnd = szString + nMaxSize;
-    char* pPosition = szString;
+    while (szString < pBufEnd && *szString) {
+      ++szString;
+    }
+
     if (szString >= pBufEnd) {
       return -1;
     }
 
-    while (*pPosition != '\0') {
-      pPosition++;
-      if (pPosition >= pBufEnd) {
-        return -1;
-      }
-    }
-
-    if (pPosition >= pBufEnd) {
-      return -1;
-    }
-
-    return (int32_t)((intptr_t)pPosition - (intptr_t)szString);
+    return szString - pStart;
 }
 
 // 1.14d mac: 0020ac18
