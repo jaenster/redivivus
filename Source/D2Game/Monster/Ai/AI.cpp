@@ -2661,12 +2661,14 @@ void __fastcall ForEachMinion(D2UnitStrc * nUnitParam, D2MinionForEachCtx * ppCa
       return;
     }
 
-    D2UnitStrc * nCallbackResult = ppCallbackCtx->pfnCallback((::SGAMEDATA*)ppCallbackCtx->pGame, ppCallbackCtx->pUnit, nUnitParam, (D2MonsterAiParameterStruct*)&ppCallbackCtx->pParams->pBestUnit);
-    if (!nCallbackResult) {
-      return;
+    ::SGAMEDATA* pGame = ppCallbackCtx->pGame;
+    D2UnitStrc* pOwner = ppCallbackCtx->pUnit;
+    D2UnitStrc* (__fastcall* pfnCallback)(::SGAMEDATA*, D2UnitStrc*, D2UnitStrc*, D2MonsterAiParameterStruct*) = ppCallbackCtx->pfnCallback;
+    D2MonsterAiParameterStruct* pParams = ppCallbackCtx->pParams;
+    D2UnitStrc* pFound = pfnCallback(pGame, pOwner, nUnitParam, pParams);
+    if (pFound) {
+      *pResult = pFound;
     }
-
-    *pResult = nCallbackResult;
 }
 
 static D2UnitStrc * __stdcall ForEachCallType3(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2MonsterAiParameterStruct * pAiParams, fpMonsterAiForEach pFunc) {
