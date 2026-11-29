@@ -7351,10 +7351,17 @@ void __fastcall CONTROLCONFIG_OnToggleUI(int32_t bClose) {
     CONTROLCONFIG_CalculateColumnBounds();
 }
 
+// The control-config panel geometry.
+#define UI_CONFIG_PANEL_LEFT ((ScreenSizeX - 0x26c) / 2)
+#define UI_CONFIG_PANEL_TOP ((WindowSizeY - 0x1a4) / 2)
+#define UI_CONFIG_PANEL_RIGHT (UI_CONFIG_PANEL_LEFT + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2))
+#define UI_CONFIG_PANEL_BOTTOM (UI_CONFIG_PANEL_TOP + 0x171)
+#define UI_CONFIG_PANEL_HEIGHT (UI_CONFIG_PANEL_BOTTOM - UI_CONFIG_PANEL_TOP)
+
 // 1.14d mac: 000cc803
 void __stdcall DRAW_ConfigControlsMenu() {
     // Static local variables (originally global data)
-    static int gnUICtrlConfigAnimationFrame; D2_STATIC_GUARD_BSS(gnUICtrlConfigAnimationFrame, "D2Client::UI::ui::DRAW_ConfigControlsMenu::gnUICtrlConfigAnimationFrame");
+    static uint32_t gnUICtrlConfigAnimationFrame; D2_STATIC_GUARD_BSS(gnUICtrlConfigAnimationFrame, "D2Client::UI::ui::DRAW_ConfigControlsMenu::gnUICtrlConfigAnimationFrame");
     static int gnUICtrlConfigLastMouseY; D2_STATIC_GUARD_BSS(gnUICtrlConfigLastMouseY, "D2Client::UI::ui::DRAW_ConfigControlsMenu::gnUICtrlConfigLastMouseY");
     static int gnUICtrlConfigLastMouseX; D2_STATIC_GUARD_BSS(gnUICtrlConfigLastMouseX, "D2Client::UI::ui::DRAW_ConfigControlsMenu::gnUICtrlConfigLastMouseX");
 
@@ -7368,27 +7375,27 @@ void __stdcall DRAW_ConfigControlsMenu() {
     }
 
     int nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
-    Engine::Gfx::D2GFX_DrawSolidRectExBySize(UI_GetConfigPanelLeft(), UI_GetConfigListTop(), ScreenSizeX - UI_GetConfigPanelLeft() * 2, 0x171, 0, DRAW_TRANSPARENT);
+    Engine::Gfx::D2GFX_DrawSolidRectExBySize(UI_CONFIG_PANEL_LEFT, UI_CONFIG_PANEL_TOP, ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2, UI_CONFIG_PANEL_HEIGHT, 0, DRAW_TRANSPARENT);
 
     RECT rcFrame;
-    rcFrame.left = UI_GetConfigPanelLeft();
-    rcFrame.top = UI_GetConfigListTop() + 3;
-    rcFrame.right = ScreenSizeX - UI_GetConfigPanelLeft() - 3;
-    rcFrame.bottom = UI_GetConfigListTop() + 0x170;
+    rcFrame.left = UI_CONFIG_PANEL_LEFT;
+    rcFrame.top = UI_CONFIG_PANEL_TOP + 3;
+    rcFrame.right = ScreenSizeX - UI_CONFIG_PANEL_LEFT - 3;
+    rcFrame.bottom = UI_CONFIG_PANEL_TOP + 0x170;
     DRAW_Direct_RectFrame(&rcFrame);
-    rcFrame.top = UI_GetConfigListTop() + 0x143;
+    rcFrame.top = UI_CONFIG_PANEL_TOP + 0x143;
     DRAW_Direct_RectFrame(&rcFrame);
 
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf51), UI_GetConfigPanelLeft() + 0x12, UI_GetConfigListTop() + 0x1e, 4, 0);
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf52), UI_GetConfigPanelLeft() + 0x12 + (ScreenSizeX - UI_GetConfigPanelLeft() * 2 - 0x31) / 3, UI_GetConfigListTop() + 0x1e, 4, 0);
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf53), UI_GetConfigPanelLeft() + 0x12 + (ScreenSizeX - UI_GetConfigPanelLeft() * 2 - 0x31) / 3 * 2, UI_GetConfigListTop() + 0x1e, 4, 0);
+    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf51), UI_CONFIG_PANEL_LEFT + 0x12, UI_CONFIG_PANEL_TOP + 0x1e, 4, 0);
+    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf52), UI_CONFIG_PANEL_LEFT + 0x12 + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3, UI_CONFIG_PANEL_TOP + 0x1e, 4, 0);
+    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf53), UI_CONFIG_PANEL_LEFT + 0x12 + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3 * 2, UI_CONFIG_PANEL_TOP + 0x1e, 4, 0);
 
     int nRow = 0;
-    while (nRow < 0xf && nRow < gnUICtrlConfigTotalRows) {
-      int nRowY = nRow * 0x12 + UI_GetConfigListTop() + 0x22;
+    while (nRow < ((UI_CONFIG_PANEL_TOP + 0x136) - (UI_CONFIG_PANEL_TOP + 0x28)) / 0x12 && nRow < gnUICtrlConfigTotalRows) {
+      int nRowY = nRow * 0x12 + UI_CONFIG_PANEL_TOP + 0x22;
       int nIndex = gnUICtrlConfigScrollOffset + nRow;
       BOOL bShowKeyBind;
-      if (gbUICtrlConfigKeyBindMode && nIndex == g_ControlConfigUIState && ((uint8_t)gnUICtrlConfigAnimationFrame & 0xf) <= 4) {
+      if (gbUICtrlConfigKeyBindMode && nIndex == g_ControlConfigUIState && (gnUICtrlConfigAnimationFrame & 0xf) <= 4) {
         bShowKeyBind = 0;
       } else {
         bShowKeyBind = 1;
@@ -7400,17 +7407,17 @@ void __stdcall DRAW_ConfigControlsMenu() {
       }
 
       if (nIndex == g_ControlConfigUIState) {
-        Engine::Gfx::D2GFX_DrawSolidRectExBySize(UI_GetConfigPanelLeft() + 0x12, nRowY + 1, (ScreenSizeX - UI_GetConfigPanelLeft() * 2 - 0x31) / 3 * 3, 0x12, 0, DRAW_TRANSPARENT);
-        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(gpStatDescriptorTable[nIndex].wStrId), UI_GetConfigPanelLeft() + 0x1e, nRowY + 0x12, gbUICtrlConfigKeyBindMode ? 3 : 0, 0);
+        Engine::Gfx::D2GFX_DrawSolidRectExBySize(UI_CONFIG_PANEL_LEFT + 0x12, nRowY + 1, (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3 * 3, 0x12, 0, DRAW_TRANSPARENT);
+        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(gpStatDescriptorTable[nIndex].wStrId), UI_CONFIG_PANEL_LEFT + 0x1e, nRowY + 0x12, gbUICtrlConfigKeyBindMode ? 3 : 0, 0);
       } else {
-        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(gpStatDescriptorTable[nIndex].wStrId), UI_GetConfigPanelLeft() + 0x1e, nRowY + 0x12, 0, 0);
+        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(gpStatDescriptorTable[nIndex].wStrId), UI_CONFIG_PANEL_LEFT + 0x1e, nRowY + 0x12, 0, 0);
       }
 
       if (bShowKeyBind || !nConfigControlSelected) {
-        D2Win::Src::D2WinFont::DRAW_text(CmdTbl::CMD_GetKeyNameForCommand(gpStatDescriptorTable[nIndex].nCmdIndex, 1), UI_GetConfigPanelLeft() + 0x1e + (ScreenSizeX - UI_GetConfigPanelLeft() * 2 - 0x31) / 3, nRowY + 0x12, UI_GetConfigControlTextColor(nIndex, 1), 0);
+        D2Win::Src::D2WinFont::DRAW_text(CmdTbl::CMD_GetKeyNameForCommand(gpStatDescriptorTable[nIndex].nCmdIndex, 1), UI_CONFIG_PANEL_LEFT + 0x1e + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3, nRowY + 0x12, UI_GetConfigControlTextColor(nIndex, 1), 0);
       }
       if (bShowKeyBind || nConfigControlSelected) {
-        D2Win::Src::D2WinFont::DRAW_text(CmdTbl::CMD_GetKeyNameForCommand(gpStatDescriptorTable[nIndex].nCmdIndex, 0), UI_GetConfigPanelLeft() + 0x1e + (ScreenSizeX - UI_GetConfigPanelLeft() * 2 - 0x31) / 3 * 2, nRowY + 0x12, UI_GetConfigControlTextColor(nIndex, 0), 0);
+        D2Win::Src::D2WinFont::DRAW_text(CmdTbl::CMD_GetKeyNameForCommand(gpStatDescriptorTable[nIndex].nCmdIndex, 0), UI_CONFIG_PANEL_LEFT + 0x1e + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3 * 2, nRowY + 0x12, UI_GetConfigControlTextColor(nIndex, 0), 0);
       }
     }
 
@@ -7418,13 +7425,13 @@ void __stdcall DRAW_ConfigControlsMenu() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = gpUICtrlConfigScrollbarDC6;
     sGfxData.nFrameNumber = 0xd;
-    for (int i = 0; i < 0x15; i++) {
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_GetConfigPanelRight() - 0x1f, UI_GetConfigListTop() + 0x3b + i * 0xc, -1, DRAW_SOLID, nullptr);
+    for (int i = 0; i < ((UI_CONFIG_PANEL_TOP + 0x131) - (UI_CONFIG_PANEL_TOP + 0x2f)) / 0xc; i++) {
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x1f, UI_CONFIG_PANEL_TOP + 0x3b + i * 0xc, -1, DRAW_SOLID, nullptr);
     }
 
     sGfxData.nFrameNumber = 0xe;
     for (int i = 0; i < gnUICtrlConfigScrollMaxLines; i++) {
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_GetConfigPanelRight() - 0x20, gnUICtrlConfigScrollPosition + 0xc + i * 0xc, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x20, gnUICtrlConfigScrollPosition + 0xc + i * 0xc, -1, DRAW_SOLID, nullptr);
     }
 
     if (gaControlConfigRegionMouseState[1] && UI_IsMouseOnUpArrow(nMouseX, nMouseY)) {
@@ -7432,14 +7439,14 @@ void __stdcall DRAW_ConfigControlsMenu() {
     } else {
       sGfxData.nFrameNumber = 0xb;
     }
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_GetConfigPanelRight() - 0x1f, UI_GetConfigListTop() + 0x2f, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x1f, UI_CONFIG_PANEL_TOP + 0x2f, -1, DRAW_SOLID, nullptr);
 
     if (gaControlConfigRegionMouseState[2] && UI_IsMouseOnDownArrow(nMouseX, nMouseY)) {
       sGfxData.nFrameNumber = 8;
     } else {
       sGfxData.nFrameNumber = 10;
     }
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_GetConfigPanelRight() - 0x1f, UI_GetConfigListTop() + 0x171 - 0x40, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x1f, UI_CONFIG_PANEL_TOP + UI_CONFIG_PANEL_HEIGHT - 0x40, -1, DRAW_SOLID, nullptr);
 
     for (uint32_t nButton = 0; nButton < 3; nButton++) {
       int nColor;
@@ -7449,12 +7456,12 @@ void __stdcall DRAW_ConfigControlsMenu() {
         nColor = 4;
       }
 
-      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(g_UIConfigTabTable[nButton].nLabelStringId), *(int*)g_UIConfigTabTable[nButton].aBounds + 10, UI_GetConfigListTop() + 0x171 - 0x12, nColor, 0);
+      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(g_UIConfigTabTable[nButton].nLabelStringId), *(int*)g_UIConfigTabTable[nButton].aBounds + 10, UI_CONFIG_PANEL_TOP + UI_CONFIG_PANEL_HEIGHT - 0x12, nColor, 0);
     }
 
     if (GetTickCount() < gdwUICtrlConfigKeyBindTimestamp + 2000) {
       int nCenterX = ScreenSizeX / 2;
-      int nTextY = UI_GetConfigListTop() + 0x171 + 0x1e;
+      int nTextY = UI_CONFIG_PANEL_TOP + UI_CONFIG_PANEL_HEIGHT + 0x1e;
       int nTextX = nCenterX - D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gnUICtrlConfigPendingKeyStrId)) / 2;
       D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gnUICtrlConfigPendingKeyStrId), nTextX, nTextY, 1, 1);
     }
