@@ -171,6 +171,70 @@ uint32_t __thiscall TSGrowableArray_Ui_CalcChunkSize(BigBuffer * pThis, uint32_t
     return nValue;
 }
 
+// D2_RoundUp, rounding up to a granularity, as its callers inlined it: the parameter changed and returned.
+static inline uint32_t D2_RoundUp(uint32_t n, uint32_t g) {
+    if (n % g) {
+        n = g - n % g + n;
+    }
+    return n;
+}
+
+static inline uint32_t BigBuffer_Count(BigBuffer * pBig) {
+    return pBig->nCount - pBig->nStartWord;
+}
+// The low limb of a 64-bit accumulator, leaving the carry in it.
+static inline uint32_t SBIG_ExtractLowPart(uint64_t * pnAccum) {
+    uint32_t nLow = (uint32_t)*pnAccum;
+    *pnAccum >>= 32;
+    return nLow;
+}
+// The same for a borrow: the remaining high part is sign-extended.
+static inline uint32_t SBIG_ExtractLowPartSigned(uint64_t * pnAccum) {
+    uint32_t nLow = (uint32_t)*pnAccum;
+    *pnAccum >>= 32;
+    if (*pnAccum >= 0x80000000) {
+      *pnAccum |= 0xFFFFFFFF00000000ULL;
+    }
+    return nLow;
+}
+static inline BOOL BigBuffer_IsUsed(BigBuffer * pBig, uint32_t nIndex) {
+    return nIndex + pBig->nStartWord < pBig->nCount;
+}
+static inline uint32_t BigBuffer_Get(BigBuffer * pBig, uint32_t nIndex) {
+    return BigBuffer_IsUsed(pBig, nIndex) ? pBig->pData[pBig->nStartWord + nIndex] : 0;
+}
+static inline void BigBuffer_Reserve(BigBuffer * pBig, uint32_t nAdditional) {
+    nAdditional += pBig->nCount;
+    if (nAdditional > pBig->nCapacity) {
+      uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : TSGrowableArray_Ui_CalcChunkSize(pBig, nAdditional);
+      TSFixedArray_Ui_ReallocData(pBig, D2_RoundUp(nAdditional, nChunk));
+    }
+}
+static inline void BigBuffer_GrowToFit(BigBuffer * pBig, uint32_t nIndex) {
+    if (nIndex < pBig->nCount) {
+      return;
+    }
+    BigBuffer_Reserve(pBig, nIndex - pBig->nCount + 1);
+    SMem::SMemZero(&pBig->pData[pBig->nCount], (nIndex - pBig->nCount + 1) * sizeof(uint32_t));
+    pBig->nCount = nIndex + 1;
+}
+static inline uint32_t * BigBuffer_At(BigBuffer * pBig, uint32_t nIndex) {
+    BigBuffer_GrowToFit(pBig, pBig->nStartWord + nIndex);
+    return &pBig->pData[pBig->nStartWord + nIndex];
+}
+// The array's own SetCount: grow (rounded to the chunk) when needed, then set the used length.
+static inline void BigBuffer_SetLength(BigBuffer * pBig, uint32_t nLength) {
+    if (nLength > pBig->nCount) {
+      BigBuffer_Reserve(pBig, nLength - pBig->nCount);
+    }
+    pBig->nCount = nLength;
+}
+// SetCount counts limbs from the offset.
+static inline void BigBuffer_SetCount(BigBuffer * pBig, uint32_t nCount) {
+    BigBuffer_SetLength(pBig, pBig->nStartWord + nCount);
+}
+
+
 // @was SBIG_AlignUpToMultiple (pass 6, 2026.08.28)
 // @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
 // @oracle-method CONFIRMED. 'if (n % m) n += m - n % m; return n' - round up to a multiple, matching the oracle's .RoundToChunk__34TSGrowableArray<3RGN,10TSCD<3RGN>>FUi @100419a0. Declared const in the oracle, and MSVC dropped the unused this here, which is why it presents as a free 2-argument function.
@@ -327,51 +391,13 @@ uint32_t __thiscall SBIG_BigBuffer_GetWord(BigBuffer * pThis, int32_t nOffset) {
 // @oracle-method PLAUSIBLE. The module has .Compare__FRC9BigBufferUi, the scalar overload already bound to BigBuffer_Compare_Ui 00422570; this is the two-BigBuffer overload, which MWCC inlined rather than emitting. Naming records the operand type, which is the part that was demonstrably wrong before - see the BitSet note.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
 int32_t __stdcall BigBuffer_Compare(BigBuffer * pBitSetA, BigBuffer * pBitSetB) {
-    uint32_t uWordB;
-    uint32_t uWordA;
-    int nWordA;
-    uint32_t nCountB = pBitSetB->nCount;
-    uint32_t nIndexB = pBitSetB->nStartWord;
-    int nByteOffsetB = nIndexB * 4;
-    uint32_t nIndexA = pBitSetA->nStartWord;
-    int nByteOffsetA = nIndexA * 4;
     int32_t nResult = 0;
-    do {
-      int nWordB;
-      if (!(nIndexA < pBitSetA->nCount)) {
-        if (nIndexB >= nCountB) {
-          return nResult;
-        }
-
-        nWordA = 0;
-      } else {
-        nWordA = *(int*)(nByteOffsetA + (char*)pBitSetA->pData);
+    for (uint32_t i = 0; BigBuffer_IsUsed(pBitSetA, i) || BigBuffer_IsUsed(pBitSetB, i); i++) {
+      if (BigBuffer_Get(pBitSetA, i) != BigBuffer_Get(pBitSetB, i)) {
+        nResult = BigBuffer_Get(pBitSetA, i) > BigBuffer_Get(pBitSetB, i) ? 1 : -1;
       }
-      if (nIndexB < nCountB) {
-        nWordB = *(int*)(nByteOffsetB + (char*)pBitSetB->pData);
-      } else {
-        nWordB = 0;
-      }
-      if (nWordA != nWordB) {
-        if (nIndexA < pBitSetA->nCount) {
-          uWordA = *(uint32_t*)(nByteOffsetA + (char*)pBitSetA->pData);
-        } else {
-          uWordA = 0;
-        }
-        if (nIndexB < nCountB) {
-          uWordB = *(uint32_t*)(nByteOffsetB + (char*)pBitSetB->pData);
-        } else {
-          uWordB = 0;
-        }
-
-        nResult = uWordB < uWordA ? 0x1 : -0x1;
-      }
-
-      nByteOffsetA += 4;
-      nByteOffsetB += 4;
-      nIndexA++;
-      nIndexB++;
-    } while (true);
+    }
+    return nResult;
 }
 
 // @was SBIG_BitSet_FindHighestBit (pass 6, 2026.08.28)
@@ -562,65 +588,6 @@ static inline void BigBuffer_Assign(BigBuffer * pDest, BigBuffer * pSrc) {
     }
     pDest->nGrowStep = pSrc->nGrowStep;
     pDest->nStartWord = pSrc->nStartWord;
-}
-
-// D2_RoundUp, rounding up to a granularity, as its callers inlined it: the parameter changed and returned.
-static inline uint32_t D2_RoundUp(uint32_t n, uint32_t g) {
-    if (n % g) {
-        n = g - n % g + n;
-    }
-    return n;
-}
-
-static inline uint32_t BigBuffer_Count(BigBuffer * pBig) {
-    return pBig->nCount - pBig->nStartWord;
-}
-// The low limb of a 64-bit accumulator, leaving the carry in it.
-static inline uint32_t SBIG_ExtractLowPart(uint64_t * pnAccum) {
-    uint32_t nLow = (uint32_t)*pnAccum;
-    *pnAccum >>= 32;
-    return nLow;
-}
-// The same for a borrow: the remaining high part is sign-extended.
-static inline uint32_t SBIG_ExtractLowPartSigned(uint64_t * pnAccum) {
-    uint32_t nLow = (uint32_t)*pnAccum;
-    *pnAccum >>= 32;
-    if (*pnAccum >= 0x80000000) {
-      *pnAccum |= 0xFFFFFFFF00000000ULL;
-    }
-    return nLow;
-}
-static inline BOOL BigBuffer_IsUsed(BigBuffer * pBig, uint32_t nIndex) {
-    return nIndex + pBig->nStartWord < pBig->nCount;
-}
-static inline uint32_t BigBuffer_Get(BigBuffer * pBig, uint32_t nIndex) {
-    return BigBuffer_IsUsed(pBig, nIndex) ? pBig->pData[pBig->nStartWord + nIndex] : 0;
-}
-static inline void BigBuffer_Reserve(BigBuffer * pBig, uint32_t nAdditional) {
-    nAdditional += pBig->nCount;
-    if (nAdditional > pBig->nCapacity) {
-      uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : TSGrowableArray_Ui_CalcChunkSize(pBig, nAdditional);
-      TSFixedArray_Ui_ReallocData(pBig, D2_RoundUp(nAdditional, nChunk));
-    }
-}
-static inline void BigBuffer_GrowToFit(BigBuffer * pBig, uint32_t nIndex) {
-    if (nIndex < pBig->nCount) {
-      return;
-    }
-    BigBuffer_Reserve(pBig, nIndex - pBig->nCount + 1);
-    SMem::SMemZero(&pBig->pData[pBig->nCount], (nIndex - pBig->nCount + 1) * sizeof(uint32_t));
-    pBig->nCount = nIndex + 1;
-}
-static inline uint32_t * BigBuffer_At(BigBuffer * pBig, uint32_t nIndex) {
-    BigBuffer_GrowToFit(pBig, pBig->nStartWord + nIndex);
-    return &pBig->pData[pBig->nStartWord + nIndex];
-}
-static inline void BigBuffer_SetCount(BigBuffer * pBig, uint32_t nCount) {
-    nCount += pBig->nStartWord;
-    if (nCount > pBig->nCount) {
-      BigBuffer_Reserve(pBig, nCount - pBig->nCount);
-    }
-    pBig->nCount = nCount;
 }
 
 // @was SBIG_ArrayByteEnsureAdditional (pass 6, 2026.08.28)
@@ -1583,65 +1550,13 @@ static uint32_t BigBuffer_IsZero(BigBuffer * pBignum) {
 // @oracle Mac PPC 1.10b Storm mangled symbol .Mul__FR9BigBufferRC9BigBufferUx @1009d9f0 -- scalar overload with a 64-bit multiplier; called by .FromStr and .Div where 1.14d calls this. Was SBIG_MulValue64.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBuffer_Mul_Ux(BigBuffer * pDest, BigBuffer * pSource, uint64_t nMultiplier) {
-    uint32_t nGranularity;
-    uint32_t nNewCapacity;
-    uint32_t nNeededLen;
-    int i;
-    uint32_t nAbsIndex;
-    uint32_t nWord;
-    uint32_t nSum;
     uint64_t nCarry = 0;
-    for (i = 0; nCarry || pSource->nStartWord + i < pSource->nCount; i++) {
-      nWord = pSource->nStartWord + i;
-      if (nWord < pSource->nCount) {
-        nWord = pSource->pData[nWord];
-      } else {
-        nWord = 0;
-      }
-
-      nCarry += (uint64_t)nWord * nMultiplier;
-      nSum = (uint32_t)nCarry;
-      nCarry >>= 32;
-      nAbsIndex = pDest->nStartWord + i;
-      if (nAbsIndex >= pDest->nCount) {
-        nNeededLen = nAbsIndex + 1;
-        if (nNeededLen > pDest->nCapacity) {
-          nGranularity = pDest->nGrowStep;
-          if (!nGranularity) {
-            nGranularity = TSGrowableArray_Ui_CalcChunkSize(pDest, nNeededLen);
-          }
-
-          nNewCapacity = nNeededLen;
-          if (nNeededLen % nGranularity) {
-            nNewCapacity = nGranularity - nNeededLen % nGranularity + nNeededLen;
-          }
-
-          TSFixedArray_Ui_ReallocData(pDest, nNewCapacity);
-        }
-
-        SMem::SMemZero(pDest->pData + pDest->nCount, (nAbsIndex + 1 - pDest->nCount) * sizeof(*pDest->pData));
-        pDest->nCount = nNeededLen;
-      }
-
-      pDest->pData[pDest->nStartWord + i] = nSum;
+    uint32_t i = 0;
+    for (; nCarry || BigBuffer_IsUsed(pSource, i); i++) {
+      nCarry += BigBuffer_Get(pSource, i) * nMultiplier;
+      *BigBuffer_At(pDest, i) = SBIG_ExtractLowPart(&nCarry);
     }
-
-    nWord = pDest->nStartWord + i;
-    if (nWord > pDest->nCount && nWord > pDest->nCapacity) {
-      nAbsIndex = pDest->nGrowStep;
-      if (!nAbsIndex) {
-        nAbsIndex = TSGrowableArray_Ui_CalcChunkSize(pDest, nWord);
-      }
-
-      nNeededLen = nWord;
-      if (nWord % nAbsIndex) {
-        nNeededLen = nAbsIndex - nWord % nAbsIndex + nWord;
-      }
-
-      TSFixedArray_Ui_ReallocData(pDest, nNeededLen);
-    }
-
-    pDest->nCount = nWord;
+    BigBuffer_SetCount(pDest, i);
 }
 
 // @renamed-from SBIG_BitwiseNot (2026-08-28, Storm PowerPC oracle pass 4)
