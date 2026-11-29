@@ -1713,33 +1713,35 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_1(D2UnitStrc * p) {
     return p->eUnitFlags >> 1 & 1;
 }
 
+static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill);
+
 static BOOL __stdcall SKILLS_ValidateSkillTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill) {
-    uint32_t bCanAttack;
-    BOOL nAlignmentCheck;
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (!pTarget) {
       return 1;
     }
 
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!(pSkillTxt && (!(pSkillTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) || (bCanAttack = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pTarget) , bCanAttack != 0) || (nAlignmentCheck = UNIT::SUnit::UNITS_CheckSkillTargetAlignment(pGame, pUnit, pTarget, eSkill) , nAlignmentCheck || (bCanAttack = UNIT::SUnit::UNITS_CanUseSkillOnTarget(pGame, pUnit, pTarget, eSkill) , bCanAttack != 0))))) {
+    D2SkillsTxt* pSkillTxt = GetSkillsTxtInline(eSkill);
+    if (!pSkillTxt) {
       return 0;
     }
-    if (FlagBit_D2UnitStrc_eUnitFlags_1(pTarget)) {
-      if (pTarget->eUnitType == UNIT_MONSTER && pTarget->eAnimMode.ePlayerMode == Kick) {
-        if (pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-          return 1;
-        }
 
-        D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
-        return 1;
-      }
-      if (!(pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-        return 1;
+    if (pSkillTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
+      if (!UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pTarget) && !UNIT::SUnit::UNITS_CheckSkillTargetAlignment(pGame, pUnit, pTarget, eSkill) && !UNIT::SUnit::UNITS_CanUseSkillOnTarget(pGame, pUnit, pTarget, eSkill)) {
+        return 0;
       }
     }
 
-    D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
+    if (!FlagBit_D2UnitStrc_eUnitFlags_1(pTarget)) {
+      D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
+    } else if (pTarget->eUnitType == UNIT_MONSTER && pTarget->eAnimMode.ePlayerMode == Kick) {
+      if (!(pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+        D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
+      }
+    } else if (pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
+      D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
+    }
+
     return 1;
 }
 
@@ -4071,93 +4073,64 @@ int32_t __fastcall SKILL_SpawnMissileFunction(::SGAMEDATA * pGame, D2UnitStrc * 
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 0026bbab
 int32_t __fastcall SKILLS_StartCurrentSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    BOOL _bTargetValid;
-    bool bTargetValid;
-    D2RoomStrc* pUnitRoom;
-    eD2UnitType eUnitTypeForCheck;
-    int32_t dwSkillOwnerGUID;
-    eD2Skills eSkillDataId;
-    int nSkillDataFlags;
-    ::SGAMEDATA* pGameLocal = pGame;
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
     }
 
     eD2Skills eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0xbff);
-    _bTargetValid = SKILLS_ValidateSkillTarget(pGameLocal, pUnit, eSkill);
-    if (!_bTargetValid) {
-      if (!pUnit) {
-        return 0;
-      }
-      if (pUnit->eUnitType != UNIT_PLAYER) {
-        return 0;
+    if (!SKILLS_ValidateSkillTarget(pGame, pUnit, eSkill)) {
+      if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+        PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGame, pUnit, nullptr, 5, 0, 0, 1);
       }
 
-      PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGameLocal, pUnit, nullptr, 5, 0, 0, 1);
       return 0;
     }
 
+    int32_t dwSkillOwnerGUID;
+    eD2Skills eSkillDataId;
     int nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-    _bTargetValid = D2Common::Skills::SKILLS_GetSkillData(pSkill, &dwSkillOwnerGUID, &eSkillDataId, &nSkillLevel, &nSkillDataFlags);
-    if (_bTargetValid && !nSkillDataFlags) {
-      return 0;
-    }
-    if ((int)eSkill < 0) {
-      return 0;
-    }
-    if ((int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    int nSkillDataFlags;
+    if (D2Common::Skills::SKILLS_GetSkillData(pSkill, &dwSkillOwnerGUID, &eSkillDataId, &nSkillLevel, &nSkillDataFlags) && !nSkillDataFlags) {
       return 0;
     }
 
-    D2SkillsTxt* pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
+    D2SkillsTxt* pSkillsTxt = GetSkillsTxtInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
 
-    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGameLocal, pUnit);
-    if (pTarget && !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
-      uint32_t bCanUseSkill;
-      bCanUseSkill = UNIT::SUnit::UNITS_CanUseSkillOnTarget(pGameLocal, pUnit, pTarget, eSkill);
-      if (bCanUseSkill) {
+    D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    if (pTarget && !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) && UNIT::SUnit::UNITS_CanUseSkillOnTarget(pGame, pUnit, pTarget, eSkill)) {
+      return 0;
+    }
+
+    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+      if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+        D2Common::Units::SetCurrentSkill(pUnit, nullptr);
+        int nType = UNIT_COUNT;
+        if (pUnit) {
+          nType = pUnit->eUnitType;
+        }
+
+        switch (nType) {
+          case UNIT_PLAYER:
+            PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGame, pUnit, nullptr, 5, 0, 0, 1);
+            break;
+          case UNIT_MONSTER:
+            return 0;
+        }
+
         return 0;
       }
     }
-    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-      pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      _bTargetValid = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pUnitRoom);
-      if (_bTargetValid) {
-        D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-        eUnitTypeForCheck = UNIT_COUNT;
-        if (pUnit) {
-          eUnitTypeForCheck = pUnit->eUnitType;
-        }
 
-        switch (eUnitTypeForCheck) {
-          default:
-            {
-              return 0;
-            }
-          case UNIT_MONSTER:
-            {
-              return 0;
-            }
-          case UNIT_PLAYER:
-            {
-              PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGameLocal, pUnit, nullptr, 5, 0, 0, 1);
-              return 0;
-            }
-        }
-      }
+    int32_t nResult = SKILLS_SrvStartSkill(pGame, pUnit, eSkill, nSkillLevel, 0);
+    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && !nResult) {
+      PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGame, pUnit, nullptr, 5, 0, 0, 1);
     }
 
-    ::SGAMEDATA* pGameForMove = pGameLocal;
-    _bTargetValid = SKILLS_SrvStartSkill(pGameLocal, pUnit, eSkill, nSkillLevel, 0);
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && !_bTargetValid) {
-      PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGameForMove, pUnit, nullptr, 5, 0, 0, 1);
-    }
-
-    return _bTargetValid;
+    return nResult;
 }
 
 // @sourcefile .\SKILLS\Skills.cpp
