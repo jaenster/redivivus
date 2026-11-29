@@ -10214,261 +10214,182 @@ void __stdcall INV_HandleRightClick(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000b6d92
 void __stdcall INPUT_InventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
-    // Frame slots -12..-4 are ONE object: &nNpcTopY is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int nNpcTopY;
-      INPUT_InventoryLeftClick_Slotm8 uSlot8;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int nCallResult;
-    int32_t nShopButtonIdx;
-    int* pnButtonXOffsets;
-    int32_t* pnButtonState;
-    uint16_t wszCostText[64];
-    int bHasSelectedTab;
-    uint8_t byNewShopPage;
-    int32_t nBufferSize;
-    uint16_t* pwszCostBuf;
-    int32_t nMsg;
-    int nMsg2;
-    int nClickedButton;
-    D2UIMouseMsgStrc* pUnderMouse2;
-    pUnderMouse2 = pMsg;
-    int32_t x;
-    x = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t y;
-    y = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if (g_nCurrentInventoryPage && g_nCurrentInventoryPage != 1 && g_nCurrentInventoryPage != 3 && g_nCurrentInventoryPage != 2 && g_nCurrentInventoryPage != 4) {
-      consume_click:
-      pUnderMouse2->bHandled = 1;
-      pUnderMouse2->dwResult = 0;
-      Storm::SMsgBreakHandlerChain(pUnderMouse2);
+    const int x = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    const int y = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    if (g_nCurrentInventoryPage != 0 && g_nCurrentInventoryPage != 1 && g_nCurrentInventoryPage != 3 && g_nCurrentInventoryPage != 2 && g_nCurrentInventoryPage != 4) {
+      goto consume_click;
+    }
+
+    if (!Panel::PANEL_CalculateBeltSlotIndex(pMsg) && INV_IsMouseOverCloseButton(x, y) && INV_IsPlayerInventoryMode()) {
+      gbInvPanelButtonPressed = 1;
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
-    BOOL bHasNpcGuid;
-    bHasNpcGuid = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
-    if (!bHasNpcGuid) {
-      bHasNpcGuid = INV_IsMouseOverCloseButton(x, y);
-      if (bHasNpcGuid) {
-        bHasNpcGuid = INV_IsPlayerInventoryMode();
-        if (bHasNpcGuid) {
-          gbInvPanelButtonPressed = 1;
-          pUnderMouse2->bHandled = 1;
-          pUnderMouse2->dwResult = 0;
-          Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-          Storm::SMsgBreakHandlerChain(pUnderMouse2);
-          return;
-        }
+    if (Cursor::GetCursorItem()) {
+      int nNpcGuid;
+      if (Panel::PANEL_CalculateBeltSlotIndex(pMsg) == 1) {
+        INV_EnterShopMode();
+        return;
       }
-    }
+      if (x < 0 || x > pInventoryScreenCoordinates.nLeft || y < 0 || y > pInventoryScreenCoordinates.nBottom) {
+        goto click_outside;
+      }
 
-    D2UnitStrc* pCursorItem_lcl;
-    pCursorItem_lcl = Cursor::GetCursorItem();
-    if (pCursorItem_lcl) {
-      DWORD dwMode;
-      bHasNpcGuid = Panel::PANEL_CalculateBeltSlotIndex(pUnderMouse2);
-      if (bHasNpcGuid != 1) {
-        if (true && x <= pInventoryScreenCoordinates.nLeft && y <= pInventoryScreenCoordinates.nBottom) {
-          pUnderMouse2->bHandled = 1;
-          pUnderMouse2->dwResult = 0;
-          Storm::SMsgBreakHandlerChain(pUnderMouse2);
-          if (x < pNpcInventoryGridScreenCoordinates.nPixelLeft) {
-            return;
-          }
-          if (x > pNpcInventoryGridScreenCoordinates.nRight) {
-            return;
-          }
-          if (y < pNpcInventoryGridScreenCoordinates.nTop) {
-            return;
-          }
-          if (y > pNpcInventoryGridScreenCoordinates.nBottom) {
-            return;
-          }
-
-          nCallResult = Cursor::GetItemType();
-          if (nCallResult == 6) {
-            return;
-          }
-
-          bHasNpcGuid = npcmenu::GetInteractedUnitGuid((int*)&nMsg);
-          if (!bHasNpcGuid) {
-            return;
-          }
-
-          __frame0.uSlot8.pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMsg, UNIT_MONSTER);
-          if (!__frame0.uSlot8.pNpcUnit) {
-            return;
-          }
-
-          Fog::File::CONTAINER_InitializeBuffer(wszCostText, 2, 0x40, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-          nBufferSize = 0x40;
-          pwszCostBuf = wszCostText;
-          pnButtonXOffsets = &__frame0.nNpcTopY;
-          bHasNpcGuid = npcmenu::NPCMENU_CalculateItemTransactionCost(Cursor::GetCursorItem(), 1, pnButtonXOffsets, pwszCostBuf, nBufferSize);
-          if (!bHasNpcGuid) {
-            return;
-          }
-
-          dwMode = (DWORD)pUnderMouse2->nWParam;
-          pCursorItem_lcl = Cursor::GetCursorItem();
-          if (!pCursorItem_lcl) {
-            return;
-          }
-
-          nCallResult = npcmenu::ShopAction(__frame0.uSlot8.pNpcUnit, pCursorItem_lcl, 1, x, y, dwMode, 1, 0);
-          if (!nCallResult) {
-            return;
-          }
-
-          Cursor::ITEM_SetItemOnHand(nullptr);
-          return;
-        }
-
-        ClickItemHandler(pUnderMouse2);
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      if (x < pNpcInventoryGridScreenCoordinates.nPixelLeft || x > pNpcInventoryGridScreenCoordinates.nRight || y < pNpcInventoryGridScreenCoordinates.nTop || y > pNpcInventoryGridScreenCoordinates.nBottom) {
+        return;
+      }
+      if (Cursor::GetItemType() == 6 || !npcmenu::GetInteractedUnitGuid(&nNpcGuid)) {
         return;
       }
 
+      D2UnitStrc* pNpc = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
+      if (!pNpc) {
+        return;
+      }
+
+      uint16_t wszCostText[64];
+      int nCost;
+      Fog::File::CONTAINER_InitializeBuffer(wszCostText, 2, 0x40, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      if (!npcmenu::NPCMENU_CalculateItemTransactionCost(Cursor::GetCursorItem(), 1, &nCost, wszCostText, 0x40)) {
+        return;
+      }
+
+      const DWORD dwMode = (DWORD)pMsg->nWParam;
+      D2UnitStrc* pCursorItem = Cursor::GetCursorItem();
+      if (pCursorItem && npcmenu::ShopAction(pNpc, pCursorItem, 1, x, y, dwMode, 1, 0)) {
+        Cursor::ITEM_SetItemOnHand(nullptr);
+      }
+      return;
+    }
+
+    if (Panel::PANEL_CalculateBeltSlotIndex(pMsg) == 1) {
       INV_EnterShopMode();
       return;
     }
 
-    bHasNpcGuid = Panel::PANEL_CalculateBeltSlotIndex(pUnderMouse2);
-    if (bHasNpcGuid == 1) {
-      INV_EnterShopMode();
-      return;
-    }
-
-    pUnderMouse2->bHandled = 0;
-    if (x < gnPanelOffsetX || x > ui::ScreenSizeX / 2 - 1 || y < gnPanelOffsetY - 0x1df + ScreenSizeY || y > gnPanelOffsetY - 0x1c1 + ScreenSizeY) {
-      if (x >= pNpcInventoryScreenCoordinates.nLeft && x <= pNpcInventoryScreenCoordinates.nRight) {
-        __frame0.nNpcTopY = gnPanelOffsetY - 0x6d + ScreenSizeY;
-        if (y >= __frame0.nNpcTopY && y <= pNpcInventoryScreenCoordinates.nBottom) {
-          nShopButtonIdx = 0;
-          bHasSelectedTab = 0;
-          __frame0.uSlot8.nSelectedShopTab = 0;
-          nMsg2 = -1;
-          if (gaNpcShopButtonTable[0] > 0) {
-            pnButtonState = &gaNpcShopButtons[0].nDrawCallback;
-            pnButtonXOffsets = NPCButtonArray + CurrentNpcButtonSelection * 4;
-            do {
-              if (*pnButtonState == 1) {
-                bHasSelectedTab = 1;
-                __frame0.uSlot8.nSelectedShopTab = nShopButtonIdx;
-              }
-              if (gnInvMouseX > *pnButtonXOffsets + gnPanelOffsetX && gnInvMouseX < *pnButtonXOffsets + gnPanelOffsetX + 0x2d && gnInvMouseY > __frame0.nNpcTopY && gnInvMouseY < gnPanelOffsetY - 0x41 + ScreenSizeY) {
-                nMsg2 = nShopButtonIdx;
-              }
-
-              nClickedButton = nMsg2;
-              nShopButtonIdx++;
-              pnButtonXOffsets++;
-              pnButtonState += 5;
-            } while (nShopButtonIdx < gaNpcShopButtonTable[0]);
-
-            if (nMsg2 != -1) {
-              if (gaNpcShopButtons[nMsg2].nSelectedState == 1) {
-                Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
-                if (bHasSelectedTab == 1) {
-                  if (nMsg2 != __frame0.uSlot8.nSelectedShopTab) {
-                    gaNpcShopButtons[nClickedButton].nDrawCallback = 1;
-                    gaNpcShopButtons[__frame0.uSlot8.nSelectedShopTab].nDrawCallback = 0;
-                    gShopTradeUIState = 1;
-                    goto consume_shop_button_click;
-                  }
-
-                  gaNpcShopButtons[nClickedButton].nDrawCallback = 0;
-                  g_nCurrentInventoryPage = 1;
-                  pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
-                  if (pCursorItem_lcl) {
-                    pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
-                    if (pCursorItem_lcl->pInventory) {
-                      pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pCursorItem_lcl->pInventory);
-                      if (!pCursorItem_lcl) {
-                        Cursor::ITEM_SetItemOnHand(nullptr);
-                        gShopTradeUIState = 1;
-                        goto consume_shop_button_click;
-                      }
-                    }
-                  }
-                } else {
-                  gaNpcShopButtons[nClickedButton].nDrawCallback = 1;
-                }
-
-                gShopTradeUIState = 1;
-              } else {
-                INV_EnterShopMode();
-                gShopTradeUIState = 0;
-              }
-            }
-          }
-
-          consume_shop_button_click:
-          pUnderMouse2->bHandled = 1;
-          pUnderMouse2->dwResult = 0;
-          Storm::SMsgBreakHandlerChain(pUnderMouse2);
-          return;
+    pMsg->bHandled = 0;
+    if (x >= gnPanelOffsetX && x <= ui::ScreenSizeX / 2 - 1 && y >= ScreenSizeY + gnPanelOffsetY - 0x1df && y <= gnPanelOffsetY + ScreenSizeY - 0x1c1) {
+      if (x >= gnPanelOffsetX && x <= gnPanelOffsetX + 0x50) {
+        if (gaNpcShopTabs[0].nHasItems && CurrentInventoryPage != 0) {
+          Sound::SOUND_PlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+          gnInvShopPage = 0;
+          INV_SetShopPageFromNpc(0);
         }
-        if (y >= pNpcInventoryScreenCoordinates.nTop && y <= pNpcInventoryScreenCoordinates.nBottom) {
-          if ((g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2) && x >= pNpcInventoryGridScreenCoordinates.nPixelLeft && x <= pNpcInventoryGridScreenCoordinates.nRight && y >= pNpcInventoryGridScreenCoordinates.nTop && y <= pNpcInventoryGridScreenCoordinates.nBottom) {
-            bHasNpcGuid = npcmenu::GetInteractedUnitGuid((int*)&nMsg);
-            if (bHasNpcGuid) {
-              pCursorItem_lcl = UNIT::CUnit::UNITS_FindClientSideUnit(nMsg, UNIT_MONSTER);
-              if (pCursorItem_lcl) {
-                ClickItemLeft(pCursorItem_lcl, pCursorItem_lcl->pInventory, x, y, (DWORD)pUnderMouse2->nWParam, (D2InventoryLayout*)&pNpcInventoryGridScreenCoordinates, CurrentInventoryPage);
-              }
-            }
-          }
-
-          goto consume_click;
+      } else if (x >= gnPanelOffsetX + 0x50 && x <= gnPanelOffsetX + 0xa0) {
+        if (gaNpcShopTabs[1].nHasItems && CurrentInventoryPage != 1) {
+          Sound::SOUND_PlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+          gnInvShopPage = 0;
+          INV_SetShopPageFromNpc(1);
         }
-      }
-
-      ClickItemHandler(pUnderMouse2);
-      return;
-    }
-    if (!(x > gnPanelOffsetX + 0x50)) {
-      if (!gaNpcShopTabs[0].nHasItems || CurrentInventoryPage == '\0') {
-        goto consume_tab_click;
-      }
-
-      Sound::SOUND_PlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
-      byNewShopPage = 0;
-    } else {
-      if (!(x > gnPanelOffsetX + 0xa0)) {
-        if (!gaNpcShopTabs[1].nHasItems || CurrentInventoryPage == '\x01') {
-          goto consume_tab_click;
+      } else if (x >= gnPanelOffsetX + 0xa0 && x <= gnPanelOffsetX + 0xf0) {
+        if (gaNpcShopTabs[2].nHasItems && CurrentInventoryPage != 2) {
+          Sound::SOUND_PlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+          gnInvShopPage = 0;
+          INV_SetShopPageFromNpc(2);
         }
-
-        Sound::SOUND_PlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
-        byNewShopPage = 1;
+      } else if (x > gnPanelOffsetX + 0xf0 && x < gnPanelOffsetX + 0x140) {
+        if (gaNpcShopTabs[3].nHasItems && CurrentInventoryPage != 3) {
+          Sound::SOUND_PlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+          gnInvShopPage = 0;
+          INV_SetShopPageFromNpc(3);
+        }
       } else {
-        if (!(x > gnPanelOffsetX + 0xf0)) {
-          if (!gaNpcShopTabs[2].nHasItems || CurrentInventoryPage == '\x02') {
-            goto consume_tab_click;
-          }
+        pMsg->bHandled = 1;
+        pMsg->dwResult = 0;
+        Storm::SMsgBreakHandlerChain(pMsg);
+        return;
+      }
 
-          Sound::SOUND_PlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
-          byNewShopPage = 2;
-        } else {
-          if (x <= gnPanelOffsetX + 0xf0 || x >= gnPanelOffsetX + 0x140 || !gaNpcShopTabs[3].nHasItems || CurrentInventoryPage == '\x03') {
-            goto consume_tab_click;
-          }
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
+    }
 
-          Sound::SOUND_PlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
-          byNewShopPage = 3;
+    if (x < pNpcInventoryScreenCoordinates.nLeft || x > pNpcInventoryScreenCoordinates.nRight) {
+      goto click_outside;
+    }
+
+    {
+      const int nButtonTop = ScreenSizeY + gnPanelOffsetY - 0x6d;
+      if (y >= nButtonTop && y <= pNpcInventoryScreenCoordinates.nBottom) {
+        int bHasSelected = 0;
+        int nSelected = 0;
+        int nClicked = -1;
+        for (int i = 0; i < gaNpcShopButtonTable[0]; i++) {
+          if (gaNpcShopButtons[i].nDrawCallback == 1) {
+            nSelected = i;
+            bHasSelected = 1;
+          }
+          if (gnInvMouseX > NPCButtonArray[CurrentNpcButtonSelection * 4 + i] + gnPanelOffsetX && gnInvMouseX < NPCButtonArray[CurrentNpcButtonSelection * 4 + i] + gnPanelOffsetX + 45 && gnInvMouseY > nButtonTop && gnInvMouseY < gnPanelOffsetY + ScreenSizeY - 0x41) {
+            nClicked = i;
+          }
+        }
+
+        if (nClicked != -1) {
+          if (gaNpcShopButtons[nClicked].nSelectedState == 1) {
+            Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+            if (bHasSelected == 1) {
+              if (nClicked == nSelected) {
+                gaNpcShopButtons[nClicked].nDrawCallback = 0;
+                g_nCurrentInventoryPage = 1;
+                if (UNIT::Player::GetPlayerUnit_UI()) {
+                  D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+                  if (pInventory && !D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory)) {
+                    Cursor::ITEM_SetItemOnHand(nullptr);
+                  }
+                }
+              } else {
+                gaNpcShopButtons[nClicked].nDrawCallback = 1;
+                gaNpcShopButtons[nSelected].nDrawCallback = 0;
+              }
+            } else {
+              gaNpcShopButtons[nClicked].nDrawCallback = 1;
+            }
+
+            gShopTradeUIState = 1;
+          } else {
+            INV_EnterShopMode();
+            gShopTradeUIState = 0;
+          }
+        }
+
+        pMsg->bHandled = 1;
+        pMsg->dwResult = 0;
+        Storm::SMsgBreakHandlerChain(pMsg);
+        return;
+      }
+    }
+
+    if (y < pNpcInventoryScreenCoordinates.nTop || y > pNpcInventoryScreenCoordinates.nBottom) {
+      goto click_outside;
+    }
+
+    {
+      int nNpcGuid;
+      if ((g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2) && x >= pNpcInventoryGridScreenCoordinates.nPixelLeft && x <= pNpcInventoryGridScreenCoordinates.nRight && y >= pNpcInventoryGridScreenCoordinates.nTop && y <= pNpcInventoryGridScreenCoordinates.nBottom && npcmenu::GetInteractedUnitGuid(&nNpcGuid)) {
+        D2UnitStrc* pNpc = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
+        if (pNpc) {
+          ClickItemLeft(pNpc, pNpc->pInventory, x, y, (DWORD)pMsg->nWParam, (D2InventoryLayout*)&pNpcInventoryGridScreenCoordinates, CurrentInventoryPage);
         }
       }
     }
 
-    gnInvShopPage = 0;
-    INV_SetShopPageFromNpc(byNewShopPage);
-    consume_tab_click:
-    pUnderMouse2->bHandled = 1;
-    pUnderMouse2->dwResult = 0;
-    Storm::SMsgBreakHandlerChain(pUnderMouse2);
+consume_click:
+    pMsg->bHandled = 1;
+    pMsg->dwResult = 0;
+    Storm::SMsgBreakHandlerChain(pMsg);
+    return;
+
+click_outside:
+    ClickItemHandler(pMsg);
 }
 
 // 1.14d mac: 000b7ac5
