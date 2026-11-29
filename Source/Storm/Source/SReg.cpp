@@ -106,7 +106,7 @@ BOOL __fastcall SREG_InternalDeleteEntry(DWORD byFlags, char * pszSubKey, LPCSTR
 // @wasnamed SSTR_RegistryReadValue
 // @basis internal. NOT an exported Storm symbol: no such name on the 337-entry Storm 1.10b export table. Renamed only to correct the module prefix - this is SReg code, not SStr code. Register-convention worker shared by SRegLoadValue, SRegLoadString and SRegLoadData: RegQueryValueExA against HKCU then HKLM, returning the REG type and byte count to the caller, which is what interprets them.
 // @blizzard InternalLoadEntry (SREG.CPP)
-static BOOL __stdcall SREG_InternalLoadEntry(LPDWORD pdwType, LPBYTE pbData, char * pszSubKey, uint8_t byFlags, DWORD dwBufSize, LPCSTR szValueName, LPDWORD pdwDataLen) {
+static BOOL __stdcall SREG_InternalLoadEntry(char * pszSubKey, LPCSTR szValueName, uint8_t byFlags, LPDWORD pdwType, LPBYTE pbData, DWORD dwBufSize, LPDWORD pdwDataLen) {
     char szKeyPath[260];
     *pdwDataLen = 0;
     HKEY hKey;
@@ -236,7 +236,7 @@ int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFl
       pdwDataLenActual = (LPDWORD)&pszSubKey;
     }
 
-    BOOL nResult = SREG_InternalLoadEntry((LPDWORD)&szValueName, pbData, pszSubKey, (uint8_t)nFlags, dwBufSize, szValueName, pdwDataLenActual);
+    BOOL nResult = SREG_InternalLoadEntry(pszSubKey, szValueName, (uint8_t)nFlags, (LPDWORD)&szValueName, pbData, dwBufSize, pdwDataLenActual);
     return nResult;
 }
 
@@ -265,7 +265,7 @@ BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlag
     D2_CHECKS_ASSUME_(dwOutBufSize);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
     BOOL bReadOk;
-    bReadOk = SREG_InternalLoadEntry(&dwType, (LPBYTE)szOutBuf, szSubKey, (uint8_t)nFlags, dwOutBufSize, szValueName, &dwDataLen);
+    bReadOk = SREG_InternalLoadEntry(szSubKey, szValueName, (uint8_t)nFlags, &dwType, (LPBYTE)szOutBuf, dwOutBufSize, &dwDataLen);
     if (bReadOk) {
       if (dwType != 1) {
         if (dwType == 4) {
@@ -320,7 +320,7 @@ BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
     BOOL bReadOk;
     *(uint32_t*)(char*)&__frame0.valueBuf &= -256;
-    bReadOk = SREG_InternalLoadEntry(&__frame0.dwType, (LPBYTE)__frame0.valueBuf, pTree, byFlags, 0x100, pKey, &__frame0.dwDataLen);
+    bReadOk = SREG_InternalLoadEntry(pTree, pKey, byFlags, &__frame0.dwType, (LPBYTE)__frame0.valueBuf, 0x100, &__frame0.dwDataLen);
     if (bReadOk) {
       switch (__frame0.dwType) {
         case 1:

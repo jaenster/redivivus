@@ -15791,7 +15791,7 @@ export interface NS_Storm_Source_SMem<T extends Tier> {
 }
 export interface NS_Storm_Source_SReg<T extends Tier> {
     readonly "SREG_InternalDeleteEntry": EngineFunction<(this: void, byFlags: number, pszSubKey: P<T, "char"> | undefined, szValueName: P<T, "LPCSTR"> | undefined) => number>;
-    readonly "SREG_InternalLoadEntry": EngineFunction<(this: void, pdwType: P<T, "LPDWORD"> | undefined, pbData: P<T, "LPBYTE"> | undefined, pszSubKey: P<T, "char"> | undefined, byFlags: number, dwBufSize: number, szValueName: P<T, "LPCSTR"> | undefined, pdwDataLen: P<T, "LPDWORD"> | undefined) => number>;
+    readonly "SREG_InternalLoadEntry": EngineFunction<(this: void, pszSubKey: P<T, "char"> | undefined, szValueName: P<T, "LPCSTR"> | undefined, byFlags: number, pdwType: P<T, "LPDWORD"> | undefined, pbData: P<T, "LPBYTE"> | undefined, dwBufSize: number, pdwDataLen: P<T, "LPDWORD"> | undefined) => number>;
     readonly "SREG_InternalSaveEntry": EngineFunction<(this: void, pszSubKey: P<T, "char"> | undefined, szValueName: P<T, "LPCSTR"> | undefined, dwType: number, pbData: P<T, "uint8_t"> | undefined, dwDataLen: number, dwFlags: number) => number>;
     readonly "SRegDeleteValue": EngineFunction<(this: void, pszSubKey: P<T, "char"> | undefined, szValueName: P<T, "LPCSTR"> | undefined, byFlags: number) => number>;
     readonly "SRegGetBaseKey": EngineFunction<(this: void, byFlags: number, szText: P<T, "char"> | undefined, nBufSize: number) => number>;
