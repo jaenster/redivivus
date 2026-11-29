@@ -2133,45 +2133,48 @@ int32_t __fastcall OBJECT_AlwaysReturnOne(::SGAMEDATA * pGame, D2RoomStrc * pRoo
 // Fills a rectangular grid region (pGridBounds [xMin,yMin,xMax,yMax]) with barrel/urn objects on a 2-tile stride. For each cell, advances the object-control seed and selects object class 0x0b or 0x0f (3-in-4 vs 1-in-4 chance), then checks spawn collision; if clear, creates the unit at that position. Stops after 32 spawned objects. Always returns 1.
 // 1.14d mac: 001ec8dd
 int32_t __fastcall OBJECT_PopulateGridObjects(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2DrlgRoomCoordsStrc * pGridBounds) {
-    BOOL nCollisionResult;
-    uint32_t nPosY;
-    uint32_t nObjClassIdRolled;
-    uint32_t sNewSeed;
-    int nXSize = pGridBounds->dwXSize;
-    int nXStart = pGridBounds->dwXStart;
-    int nYSize = pGridBounds->dwYSize;
-    int nYStart = pGridBounds->dwYStart;
+    const uint32_t nXEnd = pGridBounds->dwXSize + pGridBounds->dwXStart + 1;
+    const uint32_t nYEnd = pGridBounds->dwYSize + pGridBounds->dwYStart + 1;
     int nSpawnedCount = 0;
-    D2ObjectsTxt* pDVar1 = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(7);
+    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(7);
     D2SeedStrc* pCtrlSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
-    uint32_t nPosX = pGridBounds->dwXStart;
-    do {
-      D2CoordStrc sGridPos;
-      if (nPosX >= (uint32_t)(nXSize + 1 + nXStart)) {
-        return 1;
-      }
+    D2CoordStrc sGridPos;
+    int nObjClassId;
 
-      sGridPos.nX = nPosX;
-      for (nPosY = pGridBounds->dwYStart; nPosY < (uint32_t)(nYSize + 1 + nYStart); nPosY += 2) {
-        sNewSeed = D2_SeedRoll(pCtrlSeed);
-        sGridPos.nY = nPosY;
-        nCollisionResult = ROOM_CheckSpawnCollisionSimple(pRoom, pDVar1->SizeX, pDVar1->SizeY, &pGridBounds->dwXStart, &sGridPos.nX);
-        if (nCollisionResult == 1) {
-          if (!pRoom) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa88);
-            exit(-1);
+    for (uint32_t nPosX = pGridBounds->dwXStart; nPosX < nXEnd; nPosX += 2) {
+      uint32_t nPosY = pGridBounds->dwYStart;
+      if (nPosY < nYEnd) {
+        sGridPos.nX = nPosX;
+        do {
+          const uint64_t nSeed = (uint64_t)pCtrlSeed->nSeedLow * 0x6ac690c5 + pCtrlSeed->nSeedHigh;
+          pCtrlSeed->nSeedLow = (uint32_t)nSeed;
+          pCtrlSeed->nSeedHigh = (uint32_t)(nSeed >> 32);
+          if ((uint32_t)nSeed & 3) {
+            nObjClassId = 7;
+          } else {
+            nObjClassId = 0xb;
           }
 
-          UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xb + (sNewSeed & 3 ? -4 : 0), nPosX, nPosY, pGame, pRoom, 1, 0, 0);
-          nSpawnedCount++;
-          if (nSpawnedCount >= 0x20) {
-            return 1;
-          }
-        }
-      }
+          sGridPos.nY = nPosY;
+          if (ROOM_CheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &pGridBounds->dwXStart, &sGridPos.nX) == 1) {
+            if (!pRoom) {
+              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa88);
+              exit(-1);
+            }
 
-      nPosX += 2;
-    } while (true);
+            UNIT::SUnit::CreateUnit(UNIT_OBJECT, nObjClassId, nPosX, nPosY, pGame, pRoom, 1, 0, 0);
+            ++nSpawnedCount;
+            if (nSpawnedCount >= 0x20) {
+              return 1;
+            }
+          }
+
+          nPosY += 2;
+        } while (nPosY < nYEnd);
+      }
+    }
+
+    return 1;
 }
 
 // Fills a rectangular grid region with random item drops on a 2-tile stride (interior only: starts at xMin+1, yMin+1, capped to 12 cells per axis). For each cell, checks spawn collision and calls DROP_SpawnRandomItemInRoom if clear. Stops after 32 spawned items. Always returns 1.
