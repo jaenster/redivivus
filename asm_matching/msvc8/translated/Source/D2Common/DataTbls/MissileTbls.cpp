@@ -176,7 +176,7 @@ void __fastcall MissileCalcLinker(char * pSrc, void * pRecord, int32_t nOffset, 
 }
 
 // Validates a single field of a D2MissilesTxt row (indexed by nMissileIdx) against [nMinVal, nMaxVal] and clamps it in-place if out of range. Reads the field via eFieldType (0=signed byte, 1=unsigned byte, 2=signed short, 3=unsigned short, 4=uint32) at nFieldOffset into the Missile sub-struct. On violation, walks pFieldDescArray to find the matching descriptor, then writes back the clamped value at the same offset and width.
-static __inline void __stdcall MISSILETBLS_ValidateAndClampField(uint32_t eFieldType, int nMinVal, int nMaxVal, int32_t nFieldOffset, D2BinFieldInputStrc * pFieldDescArray, int32_t nMissileIdx) {
+static __inline int __stdcall MISSILETBLS_ValidateAndClampField(uint32_t eFieldType, int nMinVal, int nMaxVal, int32_t nFieldOffset, D2BinFieldInputStrc * pFieldDescArray, int32_t nMissileIdx) {
     D2MissilesTxt* pMissileTxt = nMissileIdx < 0 || nMissileIdx >= ITEMS::Items::sgptDataTable->nTxtMissilesSize ? 0 : ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileIdx;
     int nValue = 0;
     switch (eFieldType) {
@@ -208,16 +208,17 @@ static __inline void __stdcall MISSILETBLS_ValidateAndClampField(uint32_t eField
         case 0:
         case 1:
           *(char*)((intptr_t)&pMissileTxt->Missile + nFieldOffset) = (char)nValue;
-        return;
+        return nValue;
         case 2:
         case 3:
           *(short int*)((intptr_t)&pMissileTxt->Missile + nFieldOffset) = (short int)nValue;
-        return;
+        return nValue;
         case 4:
           *(int*)((intptr_t)&pMissileTxt->Missile + nFieldOffset) = nValue;
-        return;
+        return nValue;
       }
     }
+    return nValue;
 }
 
 // Builds the 147-column field-descriptor table for Missiles.txt (boolean bit-flags packed at offset 4, client/server Do/Hit/Dmg function-pointer columns, param/calc columns wired through MissileCalcLinker, sub-missile and overlay name links, damage/elemental-damage-by-level rows, velocity/accel, graphics, and collision columns) and compiles it into sgtDataTable.pTxtMissiles via CompileTxt (row stride 0x1a4). Post-compile: clamps each row's CollideType into 0..8. Finally serializes the compiled missile code table to a bin file via TXT_SaveTableToBinFile ("misscode"). __fastcall, pMemory = data-table pool. Called once at data-table load.
