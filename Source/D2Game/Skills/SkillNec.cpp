@@ -1733,66 +1733,32 @@ BOOL __fastcall Skills_SrvDoFunc_062_BonePrison(::SGAMEDATA * pGame, D2UnitStrc 
     -0x3
 }; D2_STATIC_GUARD(gnSkillMissileSubCount_BoneStructure, "D2Game::SKILLS::SkillNec::Skills_SrvDoFunc_062_BonePrison::gnSkillMissileSubCount_BoneStructure");
 
-    eD2UnitType eOwnerType;
-    int nY;
-    uint32_t nDir;
-    D2UnitStrc* pUnit_01;
     uint32_t nCursorX;
     uint32_t nCursorY;
-    D2UnitStrc* pPrevFirstMinion;
-    D2UnitStrc* pOwnerUnit = pUnit;
-    BOOL nPosY = SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nCursorX, &nCursorY);
-    if (!nPosY) {
+    if (!SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nCursorX, &nCursorY)) {
       return 0;
     }
+
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    D2UnitStrc* pFirstMinion = 0;
-    int nOffsetIdx = 0;
-    do {
-      D2UnitStrc* pUnit_00;
-      pUnit_00 = SKILLNEC_CreateSummonAtPosition(pGame, gaMissileOffsets_BoneStructure[nOffsetIdx] + nCursorX, gnSkillMissileSubCount_BoneStructure[nOffsetIdx] + nCursorY, nSkillLvl, eSkill, pUnit);
-      pUnit_01 = pOwnerUnit;
-      pPrevFirstMinion = pFirstMinion;
-      if (pUnit_00) {
+    D2UnitStrc* pFirstMinion = nullptr;
+    for (int i = 0; i < 12; ++i) {
+      D2UnitStrc* pMinion = SKILLNEC_CreateSummonAtPosition(pGame, nCursorX + gaMissileOffsets_BoneStructure[i], nCursorY + gnSkillMissileSubCount_BoneStructure[i], nSkillLvl, eSkill, pUnit);
+      if (pMinion) {
         if (!pFirstMinion) {
-          nPosY = 1;
-          pFirstMinion = pUnit_00;
-          Ai::AiGeneral::AssignMinionOwner(pGame, pUnit_00, D2Common::Units::GetGUID(pUnit_01), D2Common::Units::GetType(pOwnerUnit), 0, nPosY);
+          pFirstMinion = pMinion;
+          Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, D2Common::Units::GetGUID(pUnit), D2Common::Units::GetType(pUnit), 0, 1);
         } else {
-          Ai::AiGeneral::AssignMinionOwner(pGame, pUnit_00, pFirstMinion->nUnitGUID, pFirstMinion->eUnitType, 0, 0);
-          Ai::AiGeneral::AddMinionToList(pGame, pPrevFirstMinion, pUnit_00);
-          pUnit_01 = pOwnerUnit;
+          Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, !pFirstMinion ? -1 : pFirstMinion->nUnitGUID, !pFirstMinion ? UNIT_COUNT : pFirstMinion->eUnitType, 0, 0);
+          Ai::AiGeneral::AddMinionToList(pGame, pFirstMinion, pMinion);
         }
 
-        D2Common::Units::StoreOwner(pUnit_00, pUnit_01);
-        eOwnerType = pUnit_00->eUnitType;
-        if (eOwnerType == UNIT_OBJECT || (int)eOwnerType > 3 && (int)eOwnerType <= 5) {
-          nY = pUnit_00->pPath.pStaticPath->nPosY;
-        } else if (pUnit_00->pPath.pDynamicPath) {
-          nY = D2Common::PATH::DynamicPath::GetYPos(pUnit_00->pPath.pDynamicPath);
-        } else {
-          nY = 0;
-        }
-
-        eOwnerType = pUnit_00->eUnitType;
-        if (eOwnerType == UNIT_OBJECT || (int)eOwnerType > 3 && (int)eOwnerType <= 5) {
-          nDir = pUnit_00->pPath.pStaticPath->nPosX;
-        } else if (pUnit_00->pPath.pDynamicPath) {
-          nDir = D2Common::PATH::DynamicPath::GetXPos(pUnit_00->pPath.pDynamicPath);
-        } else {
-          nDir = 0;
-        }
-
-        nDir = D2Common::PATH::Path::DRLGPATH_GetDirectionFromCoords(nDir, nY, nCursorX, nCursorY);
-        D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit_00->pPath.pDynamicPath, (uint8_t)nDir);
+        D2Common::Units::StoreOwner(pMinion, pUnit);
+        D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pMinion->pPath.pDynamicPath, (uint8_t)D2Common::PATH::Path::DRLGPATH_GetDirectionFromCoords(GetUnitXInline(pMinion), GetUnitYInline(pMinion), nCursorX, nCursorY));
       }
-
-      nOffsetIdx++;
-      pUnit = pOwnerUnit;
-    } while (nOffsetIdx < 12);
+    }
 
     return 1;
 }
