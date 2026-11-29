@@ -332,22 +332,20 @@ void __stdcall FreeRosterPartyList() {
 }
 
 static void ROSTER_CollectPartiesIntoPartyList(D2RosterPartyListStrc * pRosterPartyList) {
-    D2RosterStrc* pRoster = gpRosterPlayers;
     D2RosterStrc* pPrev = 0;
+    D2RosterStrc* pRoster = gpRosterPlayers;
     while (pRoster) {
       if (pRoster->nPartyId == pRosterPartyList->nPartyId) {
-        D2RosterStrc** ppNextLink = &pRoster->pNext;
         D2RosterStrc* pMove = pRoster;
-        pRoster = *ppNextLink;
+        pRoster = pRoster->pNext;
         if (pPrev) {
           pPrev->pNext = pRoster;
-          *ppNextLink = pRosterPartyList->pOwner;
-          pRosterPartyList->pOwner = pMove;
         } else {
-          *ppNextLink = pRosterPartyList->pOwner;
           gpRosterPlayers = pRoster;
-          pRosterPartyList->pOwner = pMove;
         }
+
+        pMove->pNext = pRosterPartyList->pOwner;
+        pRosterPartyList->pOwner = pMove;
       } else {
         pPrev = pRoster;
         pRoster = pRoster->pNext;
