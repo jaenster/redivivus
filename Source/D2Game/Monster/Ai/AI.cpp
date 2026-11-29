@@ -6754,55 +6754,43 @@ void __fastcall AITHINK_Fn1_Catapult(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 // Frozen Horror AI decision function. If the monster's primary skill (Skill1) has a range exceeding the current distance to target and a difficulty-scaled RNG roll passes, casts that skill (freeze/cold attack) on the target provided the monster is not already in STATE_inferno. Otherwise, clears inferno state if present, then rolls again: if not engaged in combat and roll passes, resets to idle (ResetCombatTargetAndIdle); if engaged and roll passes, calls CalledOnEndAiFunction1 with mode 4; otherwise plans the next move using a difficulty-scaled step distance.
 // 1.14d mac: 002a00bd
 void __fastcall AITHINK_Fn1_FrozenHorror(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    uint32_t DVar1;
-    BOOL eFrostState;
-    uint32_t nSkillLevel;
     int nDistToTarget = pAiParam->nDistanceToTarget;
     int bEngagedInCombat = pAiParam->bEngagedInCombat;
-    D2UnitStrc* pAttacker = pAiParam->pTarget;
+    D2UnitStrc* pTarget = pAiParam->pTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
-    uint32_t nSkillLevelCached = 0;
+    int nSkillLevel = 0;
     if (pMonStats->aSkill[0] >= 0) {
-      D2SkillStrc* pSkill;
-      pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, (int)pMonStats->aSkill[0]);
+      D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, (int)pMonStats->aSkill[0]);
       if (pSkill) {
-        nSkillLevelCached = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-      }
-    }
-    if (pMonStats->aSkill[0] >= 0 && nDistToTarget < (int)((int)nSkillLevelCached < 0 ? 0 : nSkillLevelCached)) {
-      DVar1 = D2_SeedRoll(&pUnit->sSeed);
-      if ((int)(DVar1 % 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
-        eFrostState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno);
-        if (!eFrostState) {
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pAttacker, 0, 0);
-          return;
-        }
+        nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
       }
     }
 
-    eFrostState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno);
-    if (eFrostState) {
+    if (pMonStats->aSkill[0] >= 0 && nDistToTarget < (nSkillLevel < 0 ? 0 : nSkillLevel) && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[2][pGame->nDifficulty] && !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno)) {
+      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pTarget, 0, 0);
+      return;
+    }
+
+    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno)) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
     }
 
-    uint32_t uRandPct = pUnit->sSeed.nSeedLow;
     if (bEngagedInCombat) {
-      DVar1 = D2_SeedRoll(&pUnit->sSeed);
-      uRandPct = (uint32_t)pGame->nDifficulty;
-      if ((int)(DVar1 % 100) < (int)pMonStats->aip[0][uRandPct]) {
-        AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pAttacker);
+      if ((int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
+        AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
         return;
       }
-    } else {
-      DVar1 = D2_SeedRoll(&pUnit->sSeed);
-      uRandPct = (uint32_t)pGame->nDifficulty;
-      if ((int)(DVar1 % 100) < (int)pMonStats->aip[1][uRandPct]) {
-        MONSTERAI_WalkToUnit(pGame, pUnit, pAttacker);
-        return;
-      }
+
+      PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[3][pGame->nDifficulty]);
+      return;
     }
 
-    PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[3][uRandPct]);
+    if ((int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
+      MONSTERAI_WalkToUnit(pGame, pUnit, pTarget);
+      return;
+    }
+
+    PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[3][pGame->nDifficulty]);
 }
 
 // 1.14d mac: 002a0278
