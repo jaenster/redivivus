@@ -53,6 +53,16 @@ __attribute__((noinline)) inline BOOL __fastcall TXT_MonStats_GetFlagsByBitOffse
 }
 #endif // D2_DEFINED_INLINE_00457490
 
+// The monstats flag test the game inlines at its call sites: flag byte nFlag >> 3 of the
+// record, bit nFlag & 7; no record means no flag.
+inline uint32_t MONSTATS_TestFlagInline(const D2MonStatsTxt * pMonStatsTxt, TxtMonStatsField0x0c nFlag) {
+    if (!pMonStatsTxt) {
+      return 0;
+    }
+
+    return (uint32_t)pMonStatsTxt->aFlagBytes[(int)nFlag >> 3] & Fog::BitBuffer::gadwBitMasks[nFlag & 7];
+}
+
 __attribute__((noinline)) inline int32_t __fastcall TXT_MonStats_GetBaseId(D2UnitStrc * pUnit) {
     if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
       return -1;
