@@ -379,165 +379,91 @@ int __stdcall DetectCpuVendor() {
 }
 
 static void __stdcall DecodeCpuModelName(uint32_t nModel, int32_t nBrandId, char * pOutName, int32_t nVendor, int32_t nFamily, int32_t nType) {
-    int nCopyCount;
-    char* pSrcName;
-    memcpy(pOutName, "{Unknown}", sizeof("{Unknown}"));
-    if (nVendor != 1) {
-      if (nVendor != 2) {
-        if (nVendor == 3 && !nType) {
-          if (nFamily == 4) {
-            memcpy(pOutName, "MediaGX", sizeof("MediaGX"));
-            return;
-          }
-          if (nFamily == 5) {
-            if (nModel < 4) {
-              memcpy(pOutName, "6x86", sizeof("6x86"));
-              return;
-            }
-
-            /* Stores the 4 bytes "GXm\0" (Cyrix MediaGX, family 5 model >= 4) as an
-                         immediate, not a pointer. Provenance: 1.14d asm 0040e386 MOV
-                         [EDI],0x006d5847. */ memcpy(pOutName, "GXm", sizeof("GXm"));
-            return;
-          }
-          if (nFamily == 6) {
-            memcpy(pOutName, "6x86MX", sizeof("6x86MX"));
-            return;
-          }
+    strcpy(pOutName, "{Unknown}");
+    switch (nVendor) {
+      case 1:
+        if (nBrandId == 1) {
+          strcpy(pOutName, "Celeron");
+        } else if (nBrandId == 2) {
+          strcpy(pOutName, "Pentium III");
+        } else if (nBrandId == 3) {
+          strcpy(pOutName, "Pentium III Xeon");
+        } else if (nBrandId == 4) {
+          strcpy(pOutName, "Pentium III");
+        } else if (nBrandId == 8) {
+          strcpy(pOutName, "Pentium 4");
+        } else if (nBrandId == 0xe) {
+          strcpy(pOutName, "Xeon");
+        } else if (nType == 0 && nFamily == 5 && nModel < 4) {
+          strcpy(pOutName, "Pentium");
+        } else if (nType == 0 && nFamily == 5) {
+          strcpy(pOutName, "Pentium MMX");
+        } else if (nType == 1 && nFamily == 5 && nModel < 3) {
+          strcpy(pOutName, "Pentium OD586");
+        } else if (nType == 1 && nFamily == 5 && nModel == 3) {
+          strcpy(pOutName, "Pentium OD486");
+        } else if (nType == 1 && nFamily == 5 && nModel >= 4) {
+          strcpy(pOutName, "Pentium MMX OD586");
+        } else if (nType == 0 && nFamily == 6 && nModel < 3) {
+          strcpy(pOutName, "Pentium Pro");
+        } else if (nType == 1 && nFamily == 6) {
+          strcpy(pOutName, "Pentium II OD");
+        } else if (nType == 0 && nFamily == 6 && nModel < 5) {
+          strcpy(pOutName, "Pentium II");
+        } else if (nType == 0 && nFamily == 6 && nModel == 5) {
+          strcpy(pOutName, "Pentium II or Celeron");
+        } else if (nType == 0 && nFamily == 6 && nModel == 6) {
+          strcpy(pOutName, "Celeron");
+        } else if (nType == 0 && nFamily == 6 && nModel == 7) {
+          strcpy(pOutName, "Pentium III");
+        } else if (nType == 0 && nFamily == 6 && nModel >= 8) {
+          strcpy(pOutName, "Pentium III (no brand)");
+        } else if (nType == 0 && nFamily == 0xf) {
+          strcpy(pOutName, "Pentium 4 (no brand)");
         }
-      } else {
+        break;
+      case 2:
         if (nFamily == 4) {
-          memcpy(pOutName, "Am486DX4 or Am5x86", sizeof("Am486DX4 or Am5x86"));
-          return;
-        }
-        if (nFamily == 5) {
+          strcpy(pOutName, "Am486DX4 or Am5x86");
+        } else if (nFamily == 5) {
           if (nModel < 6) {
-            pOutName[0] = 'K';
-            pOutName[1] = '5';
-            pOutName[2] = '\0';
-            return;
-          }
-          if (nModel < 8) {
-            pOutName[0] = 'K';
-            pOutName[1] = '6';
-            pOutName[2] = '\0';
-            return;
-          }
-          if (nModel == 8) {
-            memcpy(pOutName, "K6-II", sizeof("K6-II"));
-            return;
-          }
-          if (nModel >= 9) {
-            memcpy(pOutName, "K6-III", sizeof("K6-III"));
-            return;
+            strcpy(pOutName, "K5");
+          } else if (nModel < 8) {
+            strcpy(pOutName, "K6");
+          } else if (nModel == 8) {
+            strcpy(pOutName, "K6-II");
+          } else if (nModel >= 9) {
+            strcpy(pOutName, "K6-III");
           }
         } else if (nFamily == 6) {
           if (nModel < 3) {
-            memcpy(pOutName, "Athlon", sizeof("Athlon"));
-            return;
-          }
-          if (nModel == 3) {
-            memcpy(pOutName, "Duron", sizeof("Duron"));
-            return;
-          }
-          if (nModel < 6) {
-            memcpy(pOutName, "Athlon", sizeof("Athlon"));
-            return;
-          }
-          if (nModel == 6) {
-            pSrcName = "Athlon MP, XP, or Mobile";
-            memcpy(pOutName, pSrcName, sizeof("Athlon MP, XP, or Mobile"));
-            return;
-          }
-          if (nModel == 7) {
-            memcpy(pOutName, "Duron Mobile", sizeof("Duron Mobile"));
-            return;
+            strcpy(pOutName, "Athlon");
+          } else if (nModel == 3) {
+            strcpy(pOutName, "Duron");
+          } else if (nModel < 6) {
+            strcpy(pOutName, "Athlon");
+          } else if (nModel == 6) {
+            strcpy(pOutName, "Athlon MP, XP, or Mobile");
+          } else if (nModel == 7) {
+            strcpy(pOutName, "Duron Mobile");
           }
         }
-      }
-    } else {
-      if (nBrandId == 1) {
-        memcpy(pOutName, "Celeron", sizeof("Celeron"));
-        return;
-      }
-      if (nBrandId == 2) {
-        memcpy(pOutName, "Pentium III", sizeof("Pentium III"));
-        return;
-      }
-      if (nBrandId == 3) {
-        memcpy(pOutName, "Pentium III Xeon", sizeof("Pentium III Xeon"));
-        return;
-      }
-      if (nBrandId == 4) {
-        memcpy(pOutName, "Pentium III", sizeof("Pentium III"));
-        return;
-      }
-      if (nBrandId == 8) {
-        memcpy(pOutName, "Pentium 4", sizeof("Pentium 4"));
-        return;
-      }
-      if (nBrandId == 0xe) {
-        memcpy(pOutName, "Xeon", sizeof("Xeon"));
-        return;
-      }
-      if (!nType) {
-        if (nFamily == 5) {
-          if (nModel < 4) {
-            memcpy(pOutName, "Pentium", sizeof("Pentium"));
-            return;
+        break;
+      case 3:
+        if (nType == 0) {
+          if (nFamily == 4) {
+            strcpy(pOutName, "MediaGX");
+          } else if (nFamily == 5) {
+            if (nModel < 4) {
+              strcpy(pOutName, "6x86");
+            } else {
+              strcpy(pOutName, "GXm");
+            }
+          } else if (nFamily == 6) {
+            strcpy(pOutName, "6x86MX");
           }
-
-          memcpy(pOutName, "Pentium MMX", sizeof("Pentium MMX"));
-          return;
         }
-        if (nFamily == 6) {
-          if (nModel < 3) {
-            memcpy(pOutName, "Pentium Pro", sizeof("Pentium Pro"));
-            return;
-          }
-          if (nModel < 5) {
-            memcpy(pOutName, "Pentium II", sizeof("Pentium II"));
-            return;
-          }
-          if (nModel == 5) {
-            memcpy(pOutName, "Pentium II or Celeron", sizeof("Pentium II or Celeron"));
-            return;
-          }
-          if (nModel == 6) {
-            memcpy(pOutName, "Celeron", sizeof("Celeron"));
-            return;
-          }
-          if (nModel == 7) {
-            memcpy(pOutName, "Pentium III", sizeof("Pentium III"));
-            return;
-          }
-          if (nModel >= 8) {
-            pSrcName = "Pentium III (no brand)";
-            memcpy(pOutName, pSrcName, sizeof("Pentium III (no brand)"));
-            return;
-          }
-        } else if (nFamily == 0xf) {
-          memcpy(pOutName, "Pentium 4 (no brand)", sizeof("Pentium 4 (no brand)"));
-        }
-      } else if (nType == 1) {
-        if (nFamily == 5) {
-          if (nModel < 3) {
-            memcpy(pOutName, "Pentium OD586", sizeof("Pentium OD586"));
-            return;
-          }
-          if (nModel == 3) {
-            memcpy(pOutName, "Pentium OD486", sizeof("Pentium OD486"));
-            return;
-          }
-          if (nModel >= 4) {
-            memcpy(pOutName, "Pentium MMX OD586", sizeof("Pentium MMX OD586"));
-            return;
-          }
-        } else if (nFamily == 6) {
-          memcpy(pOutName, "Pentium II OD", sizeof("Pentium II OD"));
-          return;
-        }
-      }
+        break;
     }
 }
 
