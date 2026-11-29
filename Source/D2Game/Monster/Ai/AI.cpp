@@ -6061,40 +6061,32 @@ void __fastcall AI_Fn1_Minion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
 // AI Function1 for suicide-charge minions (e.g. Fallen Shaman reanimates). Waits for a dwArg0 timer; on expiry executes CalledOnEndAiFunction1 (skill 0 = suicide charge). If not yet engaged in combat, RNG-decides to walk toward target or idle. Sets dwArg0 timer on first engagement.
 // 1.14d mac: 0029e540
 void __fastcall AI_Fn1_SuicideMinion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    uint32_t nDifficulty;
-    D2MonStatsTxt* pMonStats;
-    pMonStats = pAiParam->pMonStats;
-    D2UnitStrc* pTarget;
-    pTarget = pAiParam->pTarget;
-    int nArg0Timer;
-    nArg0Timer = pAiParam->pMonsterAiGeneral->dwArg0;
-    if (nArg0Timer) {
-      if (pGame->dwGameFrame > nArg0Timer) {
-        AI_ChangeModeAndTargetUnit(pGame, pUnit, 0, pTarget);
-        return;
-      }
-      if (!nArg0Timer) {
-        goto arm_fuse_or_approach;
-      }
-    } else {
-      uint32_t DVar1;
-      arm_fuse_or_approach:
-      if (!pAiParam->bEngagedInCombat) {
-        DVar1 = D2_SeedRoll(&pUnit->sSeed);
-        nDifficulty = (uint32_t)pGame->nDifficulty;
-        if ((int)(DVar1 % 100) < (int)pMonStats->aip[2][nDifficulty]) {
-          MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 0);
-          return;
-        }
-
-        PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[1][nDifficulty]);
-        return;
-      }
-      pAiParam->pMonsterAiGeneral->dwArg0 = (int)pMonStats->aip[4][pGame->nDifficulty] + pGame->dwGameFrame;
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    int bEngagedInCombat = pAiParam->bEngagedInCombat;
+    D2UnitStrc* pTarget = pAiParam->pTarget;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    if (pAiGeneral->dwArg0 && pGame->dwGameFrame > pAiGeneral->dwArg0) {
+      AI_ChangeModeAndTargetUnit(pGame, pUnit, 0, pTarget);
+      return;
     }
 
-    nDifficulty = (uint32_t)pGame->nDifficulty;
-    PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[1][nDifficulty]);
+    if (!pAiGeneral->dwArg0) {
+      if (bEngagedInCombat) {
+        pAiGeneral->dwArg0 = (int)pMonStats->aip[4][pGame->nDifficulty] + pGame->dwGameFrame;
+        PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[1][pGame->nDifficulty]);
+        return;
+      }
+
+      if ((int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
+        MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 0);
+        return;
+      }
+
+      PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[1][pGame->nDifficulty]);
+      return;
+    }
+
+    PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[1][pGame->nDifficulty]);
 }
 
 // Succubus monster AI action phase (AI function 1). If target lacks seduction stat-list, is in range, and a rand% roll passes: tries skills 1–4 in priority order (skill 1 if target life above threshold, skill 2 if self life below threshold, skill 3/4 based on target type). If bEngagedInCombat: rand roll decides PlanNextAiMove vs CalledOnEndAiFunction1(A4=walk). Idle: FindTargetAndDistance + skill 5 rand cast, or walk to target.
