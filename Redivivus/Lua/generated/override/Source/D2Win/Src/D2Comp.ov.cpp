@@ -116,7 +116,7 @@ D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadAllItemPalettes", ::D2Win::Src::D2Co
 D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_InitEmblemColorTables", ::D2Win::Src::D2Comp::d2lua_ov_12582, "v");
 D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetTitlePrefix", ::D2Win::Src::D2Comp::d2lua_ov_12583, "pnnn");
 D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_DrawUnitNameAndTitle", ::D2Win::Src::D2Comp::d2lua_ov_12584, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.DRAW_OOG_ChannelPlayers", ::D2Win::Src::D2Comp::d2lua_ov_12585, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.DRAW_OOG_ChannelPlayers", ::D2Win::Src::D2Comp::d2lua_ov_12585, "np");
 D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_AllocTxt_EverythingItems", ::D2Win::Src::D2Comp::d2lua_ov_12586, "v");
 D2LUA_OV_CHECK("D2Win.Src.D2Comp.AllocCharSelectComponent", ::D2Win::Src::D2Comp::d2lua_ov_12587, "pnnpp");
 
@@ -175,7 +175,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(12582, "D2Win.Src.D2Comp.D2COMP_InitEmblemColorTables", ::D2Win::Src::D2Comp::d2lua_ov_12582, 4, "v", ""),
     D2LUA_OV(12583, "D2Win.Src.D2Comp.D2COMP_GetTitlePrefix", ::D2Win::Src::D2Comp::d2lua_ov_12583, 4, "pnnn", "char"),
     D2LUA_OV(12584, "D2Win.Src.D2Comp.D2COMP_DrawUnitNameAndTitle", ::D2Win::Src::D2Comp::d2lua_ov_12584, 4, "np", "D2CharSelCompStrc"),
-    D2LUA_OV(12585, "D2Win.Src.D2Comp.DRAW_OOG_ChannelPlayers", ::D2Win::Src::D2Comp::d2lua_ov_12585, 4, "vp", "D2CharSelCompStrc"),
+    D2LUA_OV(12585, "D2Win.Src.D2Comp.DRAW_OOG_ChannelPlayers", ::D2Win::Src::D2Comp::d2lua_ov_12585, 4, "np", "D2CharSelCompStrc"),
     D2LUA_OV(12586, "D2Win.Src.D2Comp.D2COMP_AllocTxt_EverythingItems", ::D2Win::Src::D2Comp::d2lua_ov_12586, 4, "v", ""),
     D2LUA_OV(12587, "D2Win.Src.D2Comp.AllocCharSelectComponent", ::D2Win::Src::D2Comp::d2lua_ov_12587, 4, "pnnpp", "D2CharSelCompStrc|uint8_t|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),

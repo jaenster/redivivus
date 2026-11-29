@@ -2877,13 +2877,13 @@ export interface NS_D2Client_UI_Chat<T extends Tier> {
     readonly "CHAT_ExtractWhisperPrefix": EngineFunction<(this: void, szInput: P<T, "char"> | undefined, szOutPrefix: P<T, "char"> | undefined) => void>;
     readonly "CHAT_ExtractWhisperTarget": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => P<T, "char"> | undefined>;
     readonly "CHAT_HandleIMECandidateList": EngineFunction<(this: void, hImc: P<T, "HIMC"> | undefined) => void>;
-    readonly "CHAT_HandleResignCommand": EngineFunction<(this: void, szCommandName: P<T, "char"> | undefined, szInput: P<T, "char"> | undefined) => number>;
-    readonly "CHAT_HandleWhisperCommand": EngineFunction<(this: void, bInGame: number, szCommandName: P<T, "char"> | undefined, szInput: P<T, "char"> | undefined) => number>;
+    readonly "CHAT_HandleResignCommand": EngineFunction<(this: void, szInput: P<T, "char"> | undefined, szCommandName: P<T, "char"> | undefined) => number>;
+    readonly "CHAT_HandleWhisperCommand": EngineFunction<(this: void, bInGame: number, szInput: P<T, "char"> | undefined, szCommandName: P<T, "char"> | undefined) => number>;
     readonly "CHAT_InitEmpty": EngineFunction<(this: void) => void>;
     readonly "CHAT_InitEmpty_Unref_00477970": EngineFunction<(this: void) => void>;
     readonly "CHAT_InitHistoryIndices": EngineFunction<(this: void) => void>;
     readonly "CHAT_InitIME": EngineFunction<(this: void) => void>;
-    readonly "CHAT_IsWideStringASCII": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined) => number>;
+    readonly "CHAT_IsWideStringASCII": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined) => boolean>;
     readonly "CHAT_ParseCommand": EngineFunction<(this: void, ppszText: P<T, "char"> | undefined, pbCommandType: P<T, "uint8_t"> | undefined, szOutParam: P<T, "char"> | undefined) => number>;
     readonly "CHAT_ProcessBattleNetMessage": EngineFunction<(this: void) => number>;
     readonly "CHAT_ResetIMEState": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
@@ -12455,7 +12455,7 @@ export interface NS_D2Game_UNIT_SUnitDmg<T extends Tier> {
     readonly "SERVER_KillMonster": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAttacker: U<T> | undefined, bRemoveFromOwner: number) => void>;
     readonly "SERVER_PartyShareExperience": EngineFunction<(this: void, nBaseExperience: number, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pVictim: U<T> | undefined, nAttackerLevel: number, nVictimLevel: number) => void>;
     readonly "SERVER_PlayerUpdateExperience": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nPrevLevel: number, nXpGain: number, pUnit: U<T> | undefined) => void>;
-    readonly "SERVER_SEND_MercExperience": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nExperience: number, nMercLevel: number) => void>;
+    readonly "SERVER_SEND_MercExperience": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nMercLevel: number, nExperience: number) => void>;
     readonly "SKILL_CalculateDamageForEvent": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pTarget: U<T> | undefined, eSkill: number, nSkillLevel: number, pDamage: P<T, "D2DamageStrc"> | undefined) => void>;
     readonly "SUNITDMG_StatExpireCallback_ResumeAI": EngineFunction<(this: void, pUnit: U<T> | undefined, eState: number, pStatList: P<T, "D2StatListExStrc"> | undefined) => void>;
     readonly "XP_ApplyLevelExpRatio": EngineFunction<(this: void, nLevel: number, nExperience: number) => number>;
@@ -13959,7 +13959,7 @@ export interface NS_D2Win_Src_D2Comp<T extends Tier> {
     readonly "D2COMP_ValidateComponentType": EngineFunction<(this: void, dwComponentMask: number, bComponentType: number) => number>;
     readonly "D2COMP_ValidateEquippedItemForClass": EngineFunction<(this: void, nEquipSlot: number, pbyItemIndex: P<T, "uint8_t"> | undefined) => void>;
     readonly "D2COMP_ZeroBuffer512": EngineFunction<(this: void, pBuffer: P<T, "void"> | undefined) => P<T, "void"> | undefined>;
-    readonly "DRAW_OOG_ChannelPlayers": EngineFunction<(this: void, pA3Q6Data: P<T, "D2CharSelCompStrc"> | undefined) => void>;
+    readonly "DRAW_OOG_ChannelPlayers": EngineFunction<(this: void, pA3Q6Data: P<T, "D2CharSelCompStrc"> | undefined) => number>;
     readonly "LoadTxt": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, szTxtName: P<T, "char"> | undefined, pBinFields: P<T, "D2BinFieldInputStrc"> | undefined, pSize: P<T, "uint32_t"> | undefined, nLineLength: number) => P<T, "void"> | undefined>;
     readonly "Unreferenced_005049d0": EngineFunction<(this: void) => void>;
 }

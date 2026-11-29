@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1426 records, arm64: 1378 records; none on any other target.
+// i686: 1427 records, arm64: 1379 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -845,6 +845,7 @@ static const char kPart0[] =
     "struct D2MonTypeTxt;\n"
     "struct D2MonUModTxt;\n"
     "struct D2MonsterAiCmdStrc;\n"
+    "union D2MonsterAiGeneralOrClientFlagsUnion;\n"
     "struct D2MonsterAiParameterStruct;\n"
     "struct D2MonsterAiSelectTarget;\n"
     "struct D2MonsterAiStrc;\n"
@@ -3549,7 +3550,7 @@ static const char kPart1[] =
     "uint32_t dwVendorId;\n"
     "uint32_t dwDeviceId;\n"
     "char szName[256];\n"
-    "int nVideoMemTotal;\n"
+    "uint32_t nVideoMemTotal;\n"
     "uint32_t dwVideoMemFree;\n"
     "uint32_t dwTextureMemTotal;\n"
     "uint32_t dwTextureMemFree;\n"
@@ -23895,6 +23896,10 @@ static const char kPart9[] =
     "struct D2MonsterAiCmdStrc *pPrev;\n"
     "int nCmdArg[5];\n"
     "};\n"
+    "union D2MonsterAiGeneralOrClientFlagsUnion {\n"
+    "struct D2AiGeneralStrc *pAiGeneral;\n"
+    "uint16_t wClientFlags;\n"
+    "};\n"
     "struct D2MonsterAiParameterStruct {\n"
     "struct D2UnitStrc *pBestUnit;\n"
     "uint32_t nBestDistance;\n"
@@ -25389,13 +25394,13 @@ static const char kPart9[] =
     "uint8_t field_0x6e;\n"
     "uint8_t field_0x6f;\n"
     "};\n"
+    ""
+    ;
+static const char kPart10[] =
     "struct D2Quest33RewardEntryStrc {\n"
     "char *szPriceList;\n"
     "int nPriceCount;\n"
     "};\n"
-    ""
-    ;
-static const char kPart10[] =
     "struct D2Quest33RewardListStrc {\n"
     "struct D2Quest33RewardEntryStrc sClassRewads[7];\n"
     "};\n"
@@ -27189,10 +27194,10 @@ static const char kPart10[] =
     "uint8_t dsc2line[4];\n"
     "uint8_t dsc3line[7];\n"
     "uint8_t field_0x53;\n"
-    "short desctexta[6];\n"
+    "uint16_t desctexta[6];\n"
     "short dsc2texta[4];\n"
     "short dsc3texta[7];\n"
-    "short desctextb[6];\n"
+    "uint16_t desctextb[6];\n"
     "short dsc2textb[4];\n"
     "short dsc3textb[7];\n"
     "uint32_t desccalca[6];\n"
@@ -28363,7 +28368,7 @@ static const char kPart11[] =
     "uint8_t MonUModList[9];\n"
     "uint8_t pad0x25;\n"
     "int16_t nBossNo;\n"
-    "struct D2AiGeneralStrc *pAiGeneral;\n"
+    "union D2MonsterAiGeneralOrClientFlagsUnion pAiGeneralOrClientFlags;\n"
     "union D2MonsterPathParamOrNameUnion pPathParamOrName;\n"
     "struct D2MonsterAiStrc *pMonsterAi;\n"
     "int nAiRelated1;\n"
@@ -28807,7 +28812,7 @@ static const char kPart11[] =
     "struct D2ControlStrc sControl;\n"
     "int32_t nInsetX;\n"
     "int32_t nInsetY;\n"
-    "uint32_t nMaxLength;\n"
+    "int32_t nMaxLength;\n"
     "int32_t nScrollStart;\n"
     "int32_t nScrollEnd;\n"
     "int32_t nSelAnchor;\n"
@@ -31320,7 +31325,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1426;
+static const int kRecords = 1427;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -32153,6 +32158,7 @@ static const char kPart0[] =
     "struct D2MonTypeTxt;\n"
     "struct D2MonUModTxt;\n"
     "struct D2MonsterAiCmdStrc;\n"
+    "union D2MonsterAiGeneralOrClientFlagsUnion;\n"
     "struct D2MonsterAiParameterStruct;\n"
     "struct D2MonsterAiSelectTarget;\n"
     "struct D2MonsterAiStrc;\n"
@@ -55077,6 +55083,10 @@ static const char kPart9[] =
     "struct D2MonsterAiCmdStrc *pPrev;\n"
     "int nCmdArg[5];\n"
     "};\n"
+    "union D2MonsterAiGeneralOrClientFlagsUnion {\n"
+    "struct D2AiGeneralStrc *pAiGeneral;\n"
+    "uint16_t wClientFlags;\n"
+    "};\n"
     "struct D2MonsterAiParameterStruct {\n"
     "struct D2UnitStrc *pBestUnit;\n"
     "uint32_t nBestDistance;\n"
@@ -58411,10 +58421,10 @@ static const char kPart10[] =
     "uint8_t dsc2line[4];\n"
     "uint8_t dsc3line[7];\n"
     "uint8_t field_0x53;\n"
-    "short desctexta[6];\n"
+    "uint16_t desctexta[6];\n"
     "short dsc2texta[4];\n"
     "short dsc3texta[7];\n"
-    "short desctextb[6];\n"
+    "uint16_t desctextb[6];\n"
     "short dsc2textb[4];\n"
     "short dsc3textb[7];\n"
     "uint32_t desccalca[6];\n"
@@ -59585,7 +59595,7 @@ static const char kPart11[] =
     "uint8_t MonUModList[9];\n"
     "uint8_t pad0x25;\n"
     "int16_t nBossNo;\n"
-    "struct D2AiGeneralStrc *pAiGeneral;\n"
+    "union D2MonsterAiGeneralOrClientFlagsUnion pAiGeneralOrClientFlags;\n"
     "union D2MonsterPathParamOrNameUnion pPathParamOrName;\n"
     "struct D2MonsterAiStrc *pMonsterAi;\n"
     "int nAiRelated1;\n"
@@ -60029,7 +60039,7 @@ static const char kPart11[] =
     "struct D2ControlStrc sControl;\n"
     "int32_t nInsetX;\n"
     "int32_t nInsetY;\n"
-    "uint32_t nMaxLength;\n"
+    "int32_t nMaxLength;\n"
     "int32_t nScrollStart;\n"
     "int32_t nScrollEnd;\n"
     "int32_t nSelAnchor;\n"
@@ -60980,13 +60990,13 @@ static const char kPart11[] =
     "uint8_t aVerifier[32];\n"
     "char szUsername[256];\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct SID_C2S_AuthAccountLogon {\n"
     "uint8_t aClientPublicKeyA[32];\n"
     "char szUsername[256];\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SID_C2S_AuthAccountUpgradeProof {\n"
     "DWORD dwClientToken;\n"
     "struct D2XSHA1Strc shaPasswordProof;\n"
@@ -61753,7 +61763,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1378;
+static const int kRecords = 1379;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
