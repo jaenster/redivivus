@@ -10724,26 +10724,15 @@ D2UnitStrc * __fastcall SelectTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
 // Per-tick AI think handler (Function1) for the Diablo boss. Ensures a "home position" command (CmdId 10, the boss spawn/leash point) exists, selects a target within boss range (SelectTarget + AI_IsTargetWithinBossRange), then asks AI_Diablo_DecideAction for an action code (1-0x10). A leading special case casts Skill8 ("Diablogeddon", only Diablo Clone actually has Skill8) when not already auraed. The switch maps action codes to: approach/walk to target (1), end-think variants via CalledOnEndAiFunction1 (2/3/4), cast Skill1-7 with aura/state gating (5,6,7,8,9,0xd,0xf), melee approach (0xc), walk back toward the home command coords with collision-retry offset (0xe), and a random short walk (0x10). Per-difficulty fallback. Side effects: casts skills (SERVER_UNIT_CastSkill), issues walk commands, sets aura states, resets AiGeneral->dwArg0.
 // 1.14d mac: 002a802a
 void __fastcall AITHINK_Fn1_Diablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    short int nSkillId;
-    int nSkillIdx;
-    BOOL bSkillCastSucceeded;
-    uint32_t nPlayerGUID;
-    int nDistToHomePt;
-    uint32_t nTargetRisk;
-    int32_t nTargetPosY;
-    eD2UnitType eUnitType;
-    D2MonsterAiCmdStrc* pHomeCmdCopy;
-    int nAiParam;
-    int nMonAi;
-    int nMonStat;
     D2MonStatsTxt* pMonStat;
     pMonStat = pAiParam->pMonStats;
     D2MonsterAiCmdStrc* pMonAi;
     pMonAi = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pMonAi) {
       D2AiCmdArgumentsStrc aiCmdArgs;
-      eUnitType = pUnit->eUnitType;
+      eD2UnitType eUnitType;
       aiCmdArgs.nCmdId = 10;
+      eUnitType = pUnit->eUnitType;
       int nCmdArg1Value;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nCmdArg1Value = pUnit->pPath.pStaticPath->nPosX;
@@ -10770,206 +10759,173 @@ void __fastcall AITHINK_Fn1_Diablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     }
 
     D2UnitStrc* pTarget;
-    pTarget = SelectTarget(pGame, pUnit, (int*)&nTargetRisk, &nTargetPosY, pMonAi, AI_IsTargetWithinBossRange);
     D2AiGeneralStrc* pAiGeneral;
-    pAiGeneral = pAiParam->pMonsterAiGeneral;
     int32_t nDecision;
-    nDecision = AI_Diablo_DecideAction(pAiGeneral, pUnit, pTarget, nTargetRisk, nTargetPosY, pMonAi);
-    /* If you look up diablo in the monster stats you will see it has no skill8.
-
-                         However, diablo clone does have it, "Diablogeddon".
-
-                         So self if/block is for diablogaddon specifically */ if (nDecision != 5 && pMonStat->aSkill[7] >= 0) {
-      nSkillIdx = (int)pMonStat->aSkill[7];
+    {
+      int nTargetRisk;
+      int32_t nTargetPosY;
+      pTarget = SelectTarget(pGame, pUnit, &nTargetRisk, &nTargetPosY, pMonAi, AI_IsTargetWithinBossRange);
+      pAiGeneral = pAiParam->pMonsterAiGeneral;
+      nDecision = AI_Diablo_DecideAction(pAiGeneral, pUnit, pTarget, nTargetRisk, nTargetPosY, pMonAi);
+    }
+    // Diablo has no eighth skill in monstats; the clone (Diablogeddon) does.
+    if (nDecision != 5 && pMonStat->aSkill[7] >= 0) {
+      int nSkillIdx = (int)pMonStat->aSkill[7];
       D2SkillsTxt* pSkillsTxt = nSkillIdx >= 0 && nSkillIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillIdx : nullptr;
-      if (pSkillsTxt) {
-        nSkillId = pSkillsTxt->aurastate;
-        if (nSkillId >= 0) {
-          bSkillCastSucceeded = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)nSkillId);
-          if (!bSkillCastSucceeded) {
-            bSkillCastSucceeded = SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[7], (int)pMonStat->aSkill[7], pTarget, 0, 0);
-            if (bSkillCastSucceeded) {
-              pAiGeneral->dwArg0 = 0;
-              return;
-            }
-          }
+      if (pSkillsTxt && pSkillsTxt->aurastate >= 0 && !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)pSkillsTxt->aurastate)) {
+        if (SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[7], (int)pMonStat->aSkill[7], pTarget, 0, 0)) {
+          pAiGeneral->dwArg0 = 0;
+          return;
         }
       }
     }
-    if (false) {
-      default_case:
-      nDecision = 0xc;
-      switch (pGame->nDifficulty) {
-        case 1:
-          {
-            nDecision = 8;
-            break;
-          }
-        case 2:
-          {
-            nDecision = 4;
-            break;
-          }
-      }
 
-      goto idle;
-    }
-
+    BOOL bKeepDecision;
+    bKeepDecision = FALSE;
     switch (nDecision) {
       case 1:
-        AITACTICS_SetPathOverrides(pUnit, 0, 0x14, '\0');
-      nDecision = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-      WalkToCoords(pGame, pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), nDecision);
-      pAiGeneral->dwArg0 = 0;
-      return;
+        AITACTICS_SetPathOverrides(pUnit, 0, 20, '\0');
+        WalkToCoords(pGame, pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget));
+        break;
       case 2:
         AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
-      pAiGeneral->dwArg0 = 0;
-      return;
+        break;
       case 3:
         AI_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
-      pAiGeneral->dwArg0 = 0;
-      return;
+        break;
       case 4:
-        AI_ChangeModeAndTargetUnit(pGame, pUnit, 0xb, pTarget);
-      pAiGeneral->dwArg0 = 0;
-      return;
+        AI_ChangeModeAndTargetUnit(pGame, pUnit, 11, pTarget);
+        break;
       case 5:
-        if (pMonStat->aSkill[0] >= 0) {
-          bSkillCastSucceeded = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno);
-          if (!bSkillCastSucceeded) {
-            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[0], (int)pMonStat->aSkill[0], pTarget, 0, 0);
-            pAiGeneral->dwArg0 = nDecision;
-            return;
-          }
-
-          D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+        if (pMonStat->aSkill[0] < 0) {
+          PlanNextAiMove(pGame, pUnit, 2);
+          break;
         }
-      break;
+        if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno)) {
+          D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
+          PlanNextAiMove(pGame, pUnit, 2);
+          break;
+        }
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[0], (int)pMonStat->aSkill[0], pTarget, 0, 0);
+        bKeepDecision = TRUE;
+        break;
       case 6:
         if (pMonStat->aSkill[2] >= 0) {
           SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[2], (int)pMonStat->aSkill[2], pTarget, 0, 0);
-          pAiGeneral->dwArg0 = 0;
-          return;
-        }
-      nDecision = 2;
-      goto idle;
-      case 7:
-        if (pMonStat->aSkill[1] >= 0) {
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[1], (int)pMonStat->aSkill[1], pTarget, 0, 0);
-          pAiGeneral->dwArg0 = 0;
-          return;
-        }
-      break;
-      case 8:
-        if (pMonStat->aSkill[3] >= 0) {
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[3], (int)pMonStat->aSkill[3], pTarget, 0, 0);
-          pAiGeneral->dwArg0 = 0;
-          return;
-        }
-      break;
-      case 0xd:
-        if (pMonStat->aSkill[5] >= 0) {
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[5], (int)pMonStat->aSkill[5], pTarget, 0, 0);
-          pAiGeneral->dwArg0 = 0;
-          return;
-        }
-      break;
-      case 9:
-        nSkillId = pMonStat->aSkill[6];
-      if (nSkillId >= 0) {
-        nDecision = 0;
-        nPlayerGUID = 0;
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[6], (int)nSkillId, pTarget, nPlayerGUID, nDecision);
-        pAiGeneral->dwArg0 = 0;
-        return;
-      }
-
-      break;
-      case 10:
-        if (pMonStat->aSkill[4] >= 0) {
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[4], (int)pMonStat->aSkill[4], pTarget, 0, 0);
-          pAiGeneral->dwArg0 = 0;
-          return;
-        }
-      break;
-      default:
-        goto default_case;
-      case 0xc:
-        SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 4, 0);
-      pAiGeneral->dwArg0 = 0;
-      return;
-      case 0xe:
-        AITACTICS_SetPathOverrides(pUnit, 0, 0x32, 'd');
-      pHomeCmdCopy = pMonAi;
-      nDecision = MONSTERAI_CommandWalkToCoords(pGame, pUnit, pMonAi->nCmdArg[1], pMonAi->nCmdArg[2]);
-      if (nDecision) {
-        pAiGeneral->dwArg0 = 0;
-        return;
-      }
-
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
-      nTargetRisk = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      nTargetPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      nSkillIdx = pHomeCmdCopy->nCmdArg[1];
-      nMonStat = pMonAi->nCmdArg[2];
-      nDistToHomePt = MONSTERAI_GetDistanceToCoords(pUnit, nSkillIdx, nMonStat) >> 1;
-      nMonAi = 0x0;
-      nAiParam = 0x0;
-      if ((int)nTargetRisk < nSkillIdx) {
-        nMonAi = -1;
-      }
-      if (nSkillIdx < (int)nTargetRisk) {
-        nMonAi = 0x1;
-      }
-      if (nTargetPosY < nMonStat) {
-        nAiParam = -1;
-      }
-      if (nMonStat < nTargetPosY) {
-        nAiParam = 0x1;
-      }
-
-      AITACTICS_SetPathOverrides(pUnit, 0, 0x32, 'd');
-      nDecision = MONSTERAI_CommandWalkToCoords(pGame, pUnit, nDistToHomePt * nMonAi + nSkillIdx, (int32_t)(nMonStat + 0x10 + (nDistToHomePt * nAiParam - 0x10)));
-      if (nDecision) {
-        pAiGeneral->dwArg0 = 0;
-        return;
-      }
-
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
-      nDecision = 2;
-      goto idle;
-      case 0xf:
-        if (!pTarget || pTarget->eUnitType != UNIT_PLAYER) {
-          nDecision = 3;
         } else {
-          nPlayerGUID = PLAYER::Player::GetPlayerUniqueId(pTarget);
-          pTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nPlayerGUID);
-          if (!pTarget) {
+          PlanNextAiMove(pGame, pUnit, 2);
+        }
+        break;
+      case 7:
+        if (pMonStat->aSkill[1] < 0) {
+          PlanNextAiMove(pGame, pUnit, 2);
+          break;
+        }
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[1], (int)pMonStat->aSkill[1], pTarget, 0, 0);
+        break;
+      case 8:
+        if (pMonStat->aSkill[3] < 0) {
+          PlanNextAiMove(pGame, pUnit, 2);
+          break;
+        }
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[3], (int)pMonStat->aSkill[3], pTarget, 0, 0);
+        break;
+      case 13:
+        if (pMonStat->aSkill[5] < 0) {
+          PlanNextAiMove(pGame, pUnit, 2);
+          break;
+        }
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[5], (int)pMonStat->aSkill[5], pTarget, 0, 0);
+        break;
+      case 9:
+        if (pMonStat->aSkill[6] < 0) {
+          PlanNextAiMove(pGame, pUnit, 2);
+          break;
+        }
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[6], (int)pMonStat->aSkill[6], pTarget, 0, 0);
+        break;
+      case 10:
+        if (pMonStat->aSkill[4] < 0) {
+          PlanNextAiMove(pGame, pUnit, 2);
+          break;
+        }
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[4], (int)pMonStat->aSkill[4], pTarget, 0, 0);
+        break;
+      case 12:
+        SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 4, 0);
+        break;
+      case 14:
+        AITACTICS_SetPathOverrides(pUnit, 0, 50, 'd');
+        if (!MONSTERAI_CommandWalkToCoords(pGame, pUnit, pMonAi->nCmdArg[1], pMonAi->nCmdArg[2])) {
+          GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+          int nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+          int nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+          int nHomeX = pMonAi->nCmdArg[1];
+          int nHomeY = pMonAi->nCmdArg[2];
+          int nDistToHome = MONSTERAI_GetDistanceToCoords(pUnit, nHomeX, nHomeY);
+          int nDirX = 0;
+          int nDirY = 0;
+          if (nPosX < nHomeX) {
+            nDirX = -1;
+          }
+          if (nPosX > nHomeX) {
+            nDirX = 1;
+          }
+          if (nPosY < nHomeY) {
+            nDirY = -1;
+          }
+          if (nPosY > nHomeY) {
+            nDirY = 1;
+          }
+          AITACTICS_SetPathOverrides(pUnit, 0, 50, 'd');
+          if (!MONSTERAI_CommandWalkToCoords(pGame, pUnit, nHomeX + (nDistToHome >> 1) * nDirX, nHomeY + (nDistToHome >> 1) * nDirY)) {
+            GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+            PlanNextAiMove(pGame, pUnit, 2);
+          }
+        }
+        break;
+      case 15:
+        {
+          if (GetTypeInline(pTarget) != UNIT_PLAYER) {
+            PlanNextAiMove(pGame, pUnit, 3);
             break;
           }
-
-          nSkillId = pMonStat->aSkill[6];
-          nDecision = 2;
-          if (nSkillId >= 0) {
-            pTarget = 0;
-            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[6], (int)nSkillId, pTarget, nPlayerGUID, nDecision);
-            pAiGeneral->dwArg0 = 0;
-            return;
+          uint32_t nPortalGUID = PLAYER::Player::GetPlayerUniqueId(pTarget);
+          if (!UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nPortalGUID)) {
+            PlanNextAiMove(pGame, pUnit, 2);
+            break;
           }
+          if (pMonStat->aSkill[6] >= 0) {
+            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStat->aSkMode[6], (int)pMonStat->aSkill[6], nullptr, nPortalGUID, 2);
+            break;
+          }
+          PlanNextAiMove(pGame, pUnit, 2);
         }
-      goto idle;
-      case 0x10:
-        AITACTICS_SetPathOverrides(pUnit, 0, 0x14, '\0');
-      WalkRandomOffset(pGame, pUnit, 5);
-      pAiGeneral->dwArg0 = 0;
-      return;
+        break;
+      case 16:
+        AITACTICS_SetPathOverrides(pUnit, 0, 20, '\0');
+        WalkRandomOffset(pGame, pUnit, 5);
+        break;
+      default:
+        {
+          int nIdleFrames = 12;
+          switch (pGame->nDifficulty) {
+            case 1:
+              nIdleFrames = 8;
+              break;
+            case 2:
+              nIdleFrames = 4;
+              break;
+          }
+          PlanNextAiMove(pGame, pUnit, nIdleFrames);
+        }
+        break;
     }
-
-    nDecision = 2;
-    idle:
-    PlanNextAiMove(pGame, pUnit, nDecision);
-    pAiGeneral->dwArg0 = 0;
+    if (!bKeepDecision) {
+      pAiGeneral->dwArg0 = 0;
+    } else {
+      pAiGeneral->dwArg0 = nDecision;
+    }
 }
 
 // Server-side Baal AI action selector. Builds a 17-entry skill-weight table chosen by branch on whether Baal is in melee range vs colliding-with-wall vs ranged, then adjusts weights by target fire/light resist, the target's life%, cold state, difficulty, distance, whether the target casts a feared skill (Blizzard/Meteor/FireWall/ImmolationArrow over a level threshold), and Chaos-Sanctuary arena positioning. Filters out actions Baal cannot cast at the target position, sums the weights and does a seed-RNG weighted pick. Returns the chosen action index (0..16), or fixed codes (0x10 collision-blocked, 0xb fallback) when no valid target. Honors a precomputed override at *(nAiContext+0x14).
