@@ -1432,13 +1432,15 @@ static D2AutomapLayerStrc * AUTOMAP_AddLayer(int32_t nLayer) {
       }
     }
 
-    D2AutomapLayerStrc* pNew = D2_NEW_AT(D2AutomapLayerStrc, ".\\UI\\automap.cpp", 0x5ed);
-    memset(&pNew->fSaved, 0, offsetof(D2AutomapLayerStrc, pNext) - offsetof(D2AutomapLayerStrc, fSaved));
-    D2AutomapLayerStrc* pHead = sgpAutomapLayer; // steer-ok: the asm reads the list head before it stores nLayer
-    pNew->nLayer = nLayer;
-    pNew->pNext = pHead;
-    sgpAutomapLayer = pNew;
-    pLayer = pNew;
+    {
+      D2AutomapLayerStrc* pNew = D2_NEW_AT(D2AutomapLayerStrc, ".\\UI\\automap.cpp", 0x5ed);
+      memset(&pNew->fSaved, 0, offsetof(D2AutomapLayerStrc, pNext) - offsetof(D2AutomapLayerStrc, fSaved));
+      D2AutomapLayerStrc* pHead = sgpAutomapLayer; // steer-ok: the asm reads the list head before it stores nLayer
+      pNew->nLayer = nLayer;
+      pNew->pNext = pHead;
+      sgpAutomapLayer = pNew;
+      pLayer = pNew;
+    }
     switch_to_layer:
     if (pLayer != sgpAutomapLayerEx) {
       AUTOMAP_SaveCurrentLayer();
