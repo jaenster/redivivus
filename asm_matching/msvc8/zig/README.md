@@ -105,14 +105,25 @@ holds. `judge` stays up and judges one object per request against the original a
 does (same views, same `compare`), with the INSN_MATCH register-only test and the masked
 original bytes (`bh`) a vc8form tag records.
 
-`try-source` judges one hand-written function body: it replaces the definition after the
-function's `// 1.14d:` anchor in a copy of its TU, has the translator translate the copy, and
+`try-source` judges one hand-written function body: it replaces the function's definition in a
+copy of its TU (the one after a `// 1.14d: <address>` line when the TU has one, else the one
+the TU's source map `<tu>.cpp.map` names: by name, which of that name, and, where the TU defines
+fewer than the map lists, the preprocessor branch the VC8 build takes and the class it qualifies),
+has the translator translate the copy, and
 compiles and judges it as `trial` and `judge` do, beside the TU's unchanged copy for the
 `baseline` and `collateral` fields. Its reply is one JSON line: the status, the counts, the
 frames, the differing lines of `diff`'s side-by-side view and every other function of the TU whose
 status moved. Callers share `try-serve`, which the first one starts (POSIX hosts): one queue on
-`build/try-source.sock` that batches whatever arrives together into one trial round, under the
-build's lock and `WINE_BENCH_LOCK` when set, `D2_VC8_JOBS` (6) cl.exe at a time.
+`build/try-source.sock` (reached from `build/` when its path is longer than `sun_path` holds)
+that batches whatever arrives together into one trial round, under the build's lock and
+`WINE_BENCH_LOCK` when set, `D2_VC8_JOBS` (6) cl.exe at a time. It needs no built tree: the
+reference and its carve (`oracle ref`), the translated mirror, `build/cl.rsp` and the precompiled
+header are enough, which `oracle build` with a pattern no TU matches makes in seconds.
+
+The translator runs under `pnpm exec tsx`. When pnpm or node is not on PATH (a shell that did not
+read a login profile), `ts_translate.ensureTools` puts the first install it finds in front of PATH
+for every child: `$PNPM`, `$PNPM_HOME` and its `.tools`, `~/Library/pnpm`, `~/.local/share/pnpm`;
+`$NVM_BIN`, the newest `~/.nvm/versions/node`; `/opt/homebrew/bin`, `/usr/local/bin`.
 
 ## Modules
 

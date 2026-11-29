@@ -17,6 +17,7 @@ const util = @import("util.zig");
 const proc = @import("proc.zig");
 const objcache = @import("objcache.zig");
 const compile = @import("compile.zig");
+const c = @import("c");
 const gpa = util.gpa;
 
 const CLI = "packages/reconstruct/src/vc8/cli.ts";
@@ -37,6 +38,86 @@ pub fn checkout() !?[]const u8 {
     const daemon = try std.fmt.allocPrint(gpa, "{s}/code/ts/gr-daemon", .{util.getenv("HOME") orelse ""});
     if (util.exists(try util.join(daemon, CLI)) and util.exists(try util.join(daemon, PARSER))) return daemon;
     return null;
+}
+
+/// The translator runs under pnpm, and pnpm under node; neither need be on PATH outside a
+/// login shell (pnpm's own installer and nvm put them there from the shell's profile). When
+/// one is missing, the directory of the first one found among the usual installs goes in
+/// front of PATH, once, for every child: PNPM (the executable), PNPM_HOME and the versions it
+/// keeps under .tools, ~/Library/pnpm, ~/.local/share/pnpm; NVM_BIN, the newest
+/// ~/.nvm/versions/node; Homebrew's and /usr/local's bin.
+pub fn ensureTools() void {
+    if (builtin.os.tag == .windows) return;
+    const S = struct {
+        var done = false;
+    };
+    if (S.done) return;
+    S.done = true;
+    const home = util.getenv("HOME") orelse "";
+    var extra: std.ArrayList(u8) = .empty;
+    const tools = [_]struct { exe: []const u8, env_exe: ?[:0]const u8, env_dirs: []const [:0]const u8, dirs: []const []const u8, versioned: []const []const u8 }{
+        .{ .exe = "pnpm", .env_exe = "PNPM", .env_dirs = &.{"PNPM_HOME"}, .dirs = &.{ "Library/pnpm", ".local/share/pnpm" }, .versioned = &.{ "Library/pnpm/.tools/pnpm", ".local/share/pnpm/.tools/pnpm" } },
+        .{ .exe = "node", .env_exe = null, .env_dirs = &.{"NVM_BIN"}, .dirs = &.{}, .versioned = &.{".nvm/versions/node"} },
+    };
+    for (tools) |t| {
+        if (onPath(t.exe)) continue;
+        var found: ?[]const u8 = null;
+        if (t.env_exe) |e| if (util.getenv(e)) |p| if (proc.isFile(p)) {
+            found = util.dirname(p);
+        };
+        for (t.env_dirs) |e| if (found == null) if (util.getenv(e)) |d| {
+            if (hasExe(d, t.exe)) found = d else if (newestBin(util.join(d, ".tools/pnpm") catch continue, t.exe)) |b| found = b;
+        };
+        for (t.dirs) |d| if (found == null) {
+            const full = util.join(home, d) catch continue;
+            if (hasExe(full, t.exe)) found = full;
+        };
+        for (t.versioned) |d| if (found == null) {
+            found = newestBin(util.join(home, d) catch continue, t.exe);
+        };
+        for ([_][]const u8{ "/opt/homebrew/bin", "/usr/local/bin" }) |d| if (found == null and hasExe(d, t.exe)) {
+            found = d;
+        };
+        if (found) |d| {
+            extra.appendSlice(gpa, d) catch return;
+            extra.append(gpa, ':') catch return;
+        }
+    }
+    if (extra.items.len == 0) return;
+    const path = std.mem.concat(gpa, u8, &.{ extra.items, util.getenv("PATH") orelse "/usr/bin:/bin" }) catch return;
+    const pz = util.z(path) catch return;
+    _ = c.setenv("PATH", pz.ptr, 1);
+}
+
+fn hasExe(dir: []const u8, exe: []const u8) bool {
+    const p = util.join(dir, exe) catch return false;
+    const pz = util.z(p) catch return false;
+    return proc.isFile(p) and c.access(pz.ptr, c.X_OK) == 0;
+}
+
+fn onPath(exe: []const u8) bool {
+    var it = std.mem.tokenizeScalar(u8, util.getenv("PATH") orelse "", ':');
+    while (it.next()) |d| if (hasExe(d, exe)) return true;
+    return false;
+}
+
+/// <dir>/<version>/bin holding `exe`, the highest version (v24.1.0 over v9.0.0).
+fn newestBin(dir: []const u8, exe: []const u8) ?[]const u8 {
+    const names = proc.listDir(dir) catch return null;
+    var best: ?[]const u8 = null;
+    var best_v: [3]u32 = .{ 0, 0, 0 };
+    for (names) |n| {
+        const bin = std.fmt.allocPrint(gpa, "{s}/{s}/bin", .{ dir, n }) catch continue;
+        if (!hasExe(bin, exe)) continue;
+        var v: [3]u32 = .{ 0, 0, 0 };
+        var it = std.mem.tokenizeAny(u8, std.mem.trimStart(u8, n, "v"), "._-");
+        for (&v) |*x| x.* = std.fmt.parseInt(u32, it.next() orelse "0", 10) catch 0;
+        if (best == null or std.mem.order(u32, &v, &best_v) == .gt) {
+            best = bin;
+            best_v = v;
+        }
+    }
+    return best;
 }
 
 /// ORACLE_TRANSLATED, when set: a shipped tree chosen over any translator.
@@ -132,6 +213,7 @@ fn copyShipped(dir: []const u8, out: []const u8) ![2]u64 {
 /// Mirror `repo` into the empty directory `out` with the translator at `gr`, then write
 /// `out`/sources.tsv. Returns the translator's summary line.
 pub fn translateTree(gr: []const u8, repo: []const u8, out: []const u8) ![]const u8 {
+    ensureTools();
     const r = try proc.run(&.{ "pnpm", "--silent", "--dir", gr, "exec", "tsx", CLI, repo, out }, .{});
     if (r.status != 0 or !std.mem.startsWith(u8, r.out, "vc8_translate: ")) {
         std.debug.print("{s}{s}ghidra-reconstruct translation failed (exit {d})\n", .{ r.out, r.err, r.status });
@@ -194,6 +276,7 @@ pub const Translator = struct {
             // CreateProcess does not execute pnpm.cmd; invoke tsx's JS entry directly.
             try args.appendSlice(gpa, &.{ "node", try util.join(t.gr, "node_modules/tsx/dist/cli.mjs"), try util.join(t.gr, CLI), t.repo, out, "--serve" });
         } else {
+            ensureTools();
             try args.appendSlice(gpa, &.{ "pnpm", "--silent", "--dir", t.gr, "exec", "tsx", CLI, t.repo, out, "--serve" });
         }
         if (util.exists(quarantine_tsv)) try args.appendSlice(gpa, &.{ "--quarantine", quarantine_tsv });
@@ -218,6 +301,7 @@ pub const Translator = struct {
         if (builtin.os.tag == .windows) {
             try args.appendSlice(gpa, &.{ "node", try util.join(t.gr, "node_modules/tsx/dist/cli.mjs"), try util.join(t.gr, CLI), t.repo, "-", "--serve" });
         } else {
+            ensureTools();
             try args.appendSlice(gpa, &.{ "pnpm", "--silent", "--dir", t.gr, "exec", "tsx", CLI, t.repo, "-", "--serve" });
         }
         t.pipe = try proc.Pipe.spawn(args.items);
