@@ -4582,109 +4582,67 @@ int __fastcall Hits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarge
 
 // 1.14d mac: 001cc5a8
 int __fastcall MISSMODE_SrvDoFn01_BasicMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int nClassId;
-    uint32_t nUnitWidth;
-    D2UnitStrc* pTarget;
-    uint32_t nCoordY;
-    D2MissileSrvCollideCtxStrc sCollideCtx;
-    D2PathPointStrc* pFuncEntry;
-    MISSMODE_SrvDoFn01_BasicMissile_Slotmc uSlotC;
-    ::SGAMEDATA* nPathCoordCount = pGame;
-    uSlotC.pMissileTxt = GetMissilesTxtInline(GetClassIdInline(pUnit));
-    if (!uSlotC.pMissileTxt) {
-      nClassId = Hits(pGame, pUnit, nullptr, 1);
-      return nClassId;
+    D2MissilesTxt* pMissileTxt = GetMissilesTxtInline(GetClassIdInline(pUnit));
+    if (!pMissileTxt) {
+      return Hits(pGame, pUnit, nullptr, 1);
     }
 
-    int32_t nCurrentFrame = D2Common::PATH::DynamicPath::GetVelocity(pUnit->pPath.pDynamicPath);
-    if (nCurrentFrame) {
-      nCurrentFrame = UNIT::SUnit::UNITS_ProcessUnitMovement(pGame, pUnit);
-      if (nCurrentFrame == 2) {
-        nClassId = Hits(pGame, pUnit, nullptr, 1);
-        return nClassId;
+    if (D2Common::PATH::DynamicPath::GetVelocity(pUnit->pPath.pDynamicPath) && UNIT::SUnit::UNITS_ProcessUnitMovement(pGame, pUnit) == 2) {
+      return Hits(pGame, pUnit, nullptr, 1);
+    }
+
+    const int nFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit) - 1;
+    D2Common::Units::Missile::SetCurrentFrame(pUnit, nFrame);
+    if (nFrame <= 0) {
+      return Hits(pGame, pUnit, nullptr, 1);
+    }
+
+    const int nMode = pUnit->eAnimMode.ePlayerMode;
+    if (nMode) {
+      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
+      if (!pRoom || !pDynamicPath) {
+        return 2;
       }
-    }
 
-    nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
-    D2Common::Units::Missile::SetCurrentFrame(pUnit, nCurrentFrame - 1);
-    if (nCurrentFrame - 1 <= 0) {
-      nClassId = Hits(pGame, pUnit, nullptr, 1);
-      return nClassId;
-    }
+      uint16_t nCollision = D2Common::PATH::DynamicPath::CheckAndGetCollisionFlag(pDynamicPath);
+      if (nCollision & (COLLIDE_WALL | COLLIDE_BLOCK_PLAYER)) {
+        return 2;
+      }
 
-    eD2PlayerAnimMode eAnimMode = pUnit->eAnimMode.ePlayerMode;
-    if (eAnimMode == Death) {
-      return 1;
-    }
-
-    eD2CollisionUnitSize unitSize = eAnimMode;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (!(pRoom && pDynamicPath)) {
-      return 2;
-    }
-
-    eCollisionFlags eCollide = D2Common::PATH::DynamicPath::CheckAndGetCollisionFlag(pDynamicPath);
-    uint32_t nLocalSecurity = (uint32_t)eCollide;
-    if ((eCollide & (COLLIDE_WALL | COLLIDE_BLOCK_PLAYER)) != COLLIDE_NONE) {
-      return 2;
-    }
-    if (eAnimMode == TownWalk) {
-      return 1;
-    }
-
-    nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
-    int32_t nActivationFrame = D2Common::Units::Missile::GetActivateFrame(pUnit);
-    eD2CollisionUnitSize eAnimModeIdx = unitSize;
-    if (nCurrentFrame > nActivationFrame) {
-      return 1;
-    }
-    if (!(short int)nLocalSecurity) {
-      return 1;
-    }
-
-    D2MissileSrvDoFuncData* pDVar1 = gaMissileSrvDoFuncTable + unitSize;
-    if (!gaMissileSrvDoFuncTable[unitSize].pFunction) {
-      return 2;
-    }
-
-    sCollideCtx.pGame = pGame;
-    sCollideCtx.pMissile = pUnit;
-    sCollideCtx.pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    sCollideCtx.pMissileTxt = uSlotC.pMissileTxt;
-    unitSize = D2Common::Units::GetUnitSizeX(pUnit);
-    nCurrentFrame = D2Common::PATH::DynamicPath::GetInitCoords(pDynamicPath, &pFuncEntry);
-    uSlotC.nPathCoordIdx = 0;
-    if (nCurrentFrame <= 0) {
-      return 1;
-    }
-
-    pDynamicPath = (D2DynamicPathStrc*)&gaMissileSrvDoFuncTable[eAnimModeIdx].nFlags;
-    do {
-      uint32_t nCoordX;
-      nCoordX = (uint32_t)pFuncEntry[uSlotC.nPathCoordIdx].nX;
-      nCoordY = (uint32_t)pFuncEntry[uSlotC.nPathCoordIdx].nY;
-      eCollide = D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nCoordX, nCoordY, unitSize, pDynamicPath->Coords.tFixed.x);
-      nLocalSecurity = (uint32_t)eCollide;
-      if (eCollide != COLLIDE_NONE) {
-        pTarget = D2Common::Collision::CallCollisionFunction(pRoom, nCoordX, nCoordY, pDVar1->pFunction, &sCollideCtx, unitSize);
-        if (pTarget) {
-          nClassId = Hits(nPathCoordCount, pUnit, pTarget, 0);
-          return nClassId;
-        }
-        if (nLocalSecurity & 4) {
-          Hits(nPathCoordCount, pUnit, nullptr, 1);
+      if (nMode != 6 && D2Common::Units::Missile::GetCurrentFrame(pUnit) <= D2Common::Units::Missile::GetActivateFrame(pUnit) && nCollision) {
+        if (!gaMissileSrvDoFuncTable[nMode].pFunction) {
           return 2;
         }
-      }
 
-      uSlotC.nPathCoordIdx++;
-      if (uSlotC.nPathCoordIdx >= nCurrentFrame) {
-        return 1;
-      }
-    } while (true);
+        D2MissileSrvCollideCtxStrc sCollideCtx;
+        sCollideCtx.pGame = pGame;
+        sCollideCtx.pMissile = pUnit;
+        sCollideCtx.pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+        sCollideCtx.pMissileTxt = pMissileTxt;
+        const int nSize = D2Common::Units::GetUnitSizeX(pUnit);
+        D2PathPointStrc* pPoints;
+        const int nPoints = D2Common::PATH::DynamicPath::GetInitCoords(pDynamicPath, &pPoints);
+        for (int i = 0; i < nPoints; ++i) {
+          const int nX = pPoints[i].nX;
+          const int nY = pPoints[i].nY;
+          nCollision = D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nX, nY, nSize, gaMissileSrvDoFuncTable[nMode].nFlags);
+          if (nCollision) {
+            D2UnitStrc* pTarget = D2Common::Collision::CallCollisionFunction(pRoom, nX, nY, gaMissileSrvDoFuncTable[nMode].pFunction, &sCollideCtx, nSize);
+            if (pTarget) {
+              return Hits(pGame, pUnit, pTarget, 0);
+            }
 
-    return 2;
+            if (nCollision & 4) {
+              Hits(pGame, pUnit, nullptr, 1);
+              return 2;
+            }
+          }
+        }
+      }
+    }
+
+    return 1;
 }
 
 // 1.14d mac: 001cce2e
