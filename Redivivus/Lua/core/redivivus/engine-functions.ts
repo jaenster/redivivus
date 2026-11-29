@@ -5568,7 +5568,7 @@ export interface NS_D2Common_DATATBLS_MissileTbls<T extends Tier> {
     readonly "MISSILETBLS_CalculateVelocity": EngineFunction<(this: void, nMissileId: number, nLevel: number) => number>;
     readonly "MISSILETBLS_FreeTxt": EngineFunction<(this: void) => void>;
     readonly "MISSILETBLS_PadCodeTo4Chars": EngineFunction<(this: void, szText1: P<T, "char"> | undefined, szText2: P<T, "char"> | undefined) => void>;
-    readonly "MISSILETBLS_ValidateAndClampField": EngineFunction<(this: void, eFieldType: number, nMinVal: number, nMaxVal: number, nFieldOffset: number, pFieldDescArray: P<T, "D2BinFieldInputStrc"> | undefined, nMissileIdx: number) => void>;
+    readonly "MISSILETBLS_ValidateAndClampField": EngineFunction<(this: void, eFieldType: number, nMinVal: number, nMaxVal: number, nFieldOffset: number, pFieldDescArray: P<T, "D2BinFieldInputStrc"> | undefined, nMissileIdx: number) => number>;
     readonly "MISSILETBLS_ValidateCalcCode": EngineFunction<(this: void, szText: P<T, "char"> | undefined, pOutHasResolvedToConstant: P<T, "int"> | undefined, nAST: number, nKeywordNumber: number) => number>;
     readonly "MapMissilesTxtKeywordToNumber": EngineFunction<(this: void, szKey: P<T, "char"> | undefined) => number>;
     readonly "MissileCalcLinker": EngineFunction<(this: void, pSrc: P<T, "char"> | undefined, pRecord: P<T, "void"> | undefined, nOffset: number, nSize: number, nTxtRow: number, nTxtColumn: number) => void>;

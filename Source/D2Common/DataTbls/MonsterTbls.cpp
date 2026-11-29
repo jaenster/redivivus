@@ -1490,8 +1490,6 @@ int32_t __stdcall MONSTERTBLS_GetSuperUniquesTxtCount() {
 // Loads and compiles hireling.txt into sgtDataTable.pTxtHireling (record stride 0x118). Builds the column-binding descriptor (version/id/class/act/difficulty/seller/gold/level, namefirst/namelast, per-level stat-growth columns, 6 skill/mode/chance/level groups linked to the Skills table, hiredesc linked to the HireDesc table, equipment slots) and calls CompileTxt. Afterward initializes the nTxtHirelingIdLines lookup table to -1, resolves namefirst/namelast string-table ids, validates them on expansion games (error-halts on missing/ordering/range violations), and fills the (class,act-difficulty) -> row-index map. __fastcall(pMemory). Side effect: populates global hireling data table.
 // 1.14d mac: 00149550
 void __fastcall TXT_AllocTxt_hireling(D2PoolManagerStrc * pMemory) {
-    int nHirelingId;
-    uint16_t* pwStrLookup;
     D2BinFieldInputStrc hireling[70] = {
       {"version", FIELDTYPE_SHORT, 0, 0, 0},
       {"id", FIELDTYPE_INT, 0, 4, 0},
@@ -1565,26 +1563,16 @@ void __fastcall TXT_AllocTxt_hireling(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     sgtDataTable.pTxtHireling = (D2HirelingTxt*)DataTbls::CompileTxt(pMemory, "hireling", hireling, &sgtDataTable.nTxtHirelingSize, 0x118);
-    int* pIdLineInit = sgtDataTable.nTxtHirelingIdLines + 0x100;
-    do {
-      pIdLineInit[-0x100] = -1;
-      *pIdLineInit = -1;
-      pIdLineInit++;
-    } while ((intptr_t)pIdLineInit < (intptr_t)(sgtDataTable.nTxtHirelingIdLines + sizeof(sgtDataTable.nTxtHirelingIdLines) / sizeof(sgtDataTable.nTxtHirelingIdLines[0])));
-
-    BOOL bIsExpansion = Fog::D2CheckExpansionGame();
-    int nCounter = 0;
-    if (sgtDataTable.nTxtHirelingSize <= 0) {
-      return;
+    for (int nId = 0; nId < 0x100; nId++) {
+      sgtDataTable.nTxtHirelingIdLines[nId] = -1;
+      sgtDataTable.nTxtHirelingIdLines[0x100 + nId] = -1;
     }
 
-    do {
-      uint16_t uVar1;
-      pwStrLookup = 0;
-      uVar1 = D2Lang::StrTable::strtable::STRTABLE_LookupString((uint8_t*)&sgtDataTable.pTxtHireling[nCounter].namefirst[0], &pwStrLookup);
-      sgtDataTable.pTxtHireling[nCounter].nNameFirst = uVar1;
-      uVar1 = D2Lang::StrTable::strtable::STRTABLE_LookupString((uint8_t*)&sgtDataTable.pTxtHireling[nCounter].namelast[0], &pwStrLookup);
-      sgtDataTable.pTxtHireling[nCounter].nNameLast = uVar1;
+    BOOL bIsExpansion = Fog::D2CheckExpansionGame();
+    for (int nCounter = 0; nCounter < sgtDataTable.nTxtHirelingSize; nCounter++) {
+      uint16_t* pwStrLookup = 0;
+      sgtDataTable.pTxtHireling[nCounter].nNameFirst = D2Lang::StrTable::strtable::STRTABLE_LookupString((uint8_t*)sgtDataTable.pTxtHireling[nCounter].namefirst, &pwStrLookup);
+      sgtDataTable.pTxtHireling[nCounter].nNameLast = D2Lang::StrTable::strtable::STRTABLE_LookupString((uint8_t*)sgtDataTable.pTxtHireling[nCounter].namelast, &pwStrLookup);
       if (bIsExpansion) {
         if (sgtDataTable.pTxtHireling[nCounter].nNameFirst <= 0) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x816);
@@ -1600,16 +1588,13 @@ void __fastcall TXT_AllocTxt_hireling(D2PoolManagerStrc * pMemory) {
         }
       }
 
-      nHirelingId = sgtDataTable.pTxtHireling[nCounter].id;
-      if (nHirelingId < 0x100) {
-        nHirelingId = (uint32_t)(99 < sgtDataTable.pTxtHireling[nCounter].version) * 0x100 + nHirelingId;
-        if (sgtDataTable.nTxtHirelingIdLines[nHirelingId] < 0) {
-          sgtDataTable.nTxtHirelingIdLines[nHirelingId] = nCounter;
+      if (sgtDataTable.pTxtHireling[nCounter].id < 0x100) {
+        int nVersion = sgtDataTable.pTxtHireling[nCounter].version >= 100;
+        if (sgtDataTable.nTxtHirelingIdLines[nVersion * 0x100 + sgtDataTable.pTxtHireling[nCounter].id] < 0) {
+          sgtDataTable.nTxtHirelingIdLines[nVersion * 0x100 + sgtDataTable.pTxtHireling[nCounter].id] = nCounter;
         }
       }
-
-      nCounter++;
-    } while (nCounter < sgtDataTable.nTxtHirelingSize);
+    }
 }
 
 // 1.14d mac: 001497a6
