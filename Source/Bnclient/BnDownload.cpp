@@ -20,8 +20,8 @@ static_assert(sizeof(void*) != 4 || sizeof(D2BnetDownloadStateStrc) == 0x230, "D
 static_assert(sizeof(void*) != 4 || sizeof(SID_C2S_ExtraWork) == 0x1004, "SID_C2S_ExtraWork is 0x1004 bytes on x86");
 
 
-// The ExtraWork DLL's entry point, as GetProcAddress("ExtraWork") is called here: no arguments, BOOL result.
-typedef BOOL (__stdcall *pfnExtraWork)(void);
+// The ExtraWork DLL's entry point, as GetProcAddress("ExtraWork") is called here: the packet in ECX, BOOL result.
+typedef BOOL (__fastcall *pfnExtraWork)(SID_C2S_ExtraWork * pPacket);
 
 #ifndef RECON_FPTD_pfnCheckRevision
 #define RECON_FPTD_pfnCheckRevision
@@ -310,16 +310,16 @@ void __fastcall BNDOWNLOAD_ExtractFileFromArchive(char * szFileName, D2ArchiveSt
 }
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-static BOOL BNDOWNLOAD_LaunchVerifiedExecutables(LPCSTR szText1, LPCSTR szText2) {
-    while (*szText2) {
-      if (!D2Hell::D2FILE_VerifyFileSignature(szText2)) {
+static BOOL BNDOWNLOAD_LaunchVerifiedExecutables(LPCSTR szFileList, LPCSTR szDirectory) {
+    while (*szFileList) {
+      if (!D2Hell::D2FILE_VerifyFileSignature(szFileList)) {
         return 0;
       }
-      if ((intptr_t)ShellExecuteA((HWND)0x0, (LPCSTR)0x0, szText2, (LPCSTR)0x0, szText1, 1) <= 0x20) {
+      if ((intptr_t)ShellExecuteA((HWND)0x0, (LPCSTR)0x0, szFileList, (LPCSTR)0x0, szDirectory, 1) <= 0x20) {
         return 0;
       }
 
-      szText2 += Storm::Source::SSTR::SStrLen((char*)szText2) + 1;
+      szFileList += Storm::Source::SSTR::SStrLen((char*)szFileList) + 1;
     }
 
     return 1;
@@ -355,7 +355,7 @@ uint32_t __stdcall BNDOWNLOAD_HasPatchFilename() {
     return (uint32_t)(lpFileName_00881c58[0] != '\0');
 }
 
-static BOOL __stdcall BnetDownloadFile(SOCKET hSocket, char * szText, FILETIME * pTimestamp, int32_t nProgressMode, uint8_t bWriteFlags, uint8_t * * ppOutBuffer, uint32_t nFileSize) {
+static BOOL __stdcall BnetDownloadFile(SOCKET hSocket, char * szText, FILETIME * pTimestamp, int32_t nProgressMode, uint32_t bWriteFlags, uint8_t * * ppOutBuffer, uint32_t nFileSize) {
     int nRecvResult;
     uint8_t* pRecvBuf = (uint8_t*)Storm::Source::SMem::SMemAlloc(nFileSize, ".\\BnDownload.cpp", 0x385, 8);
     *ppOutBuffer = pRecvBuf;
@@ -392,7 +392,7 @@ static BOOL __stdcall BnetDownloadFile(SOCKET hSocket, char * szText, FILETIME *
     return 1;
 }
 
-static int32_t __stdcall BNDOWNLOAD_RecvFileFromSocket(LPCSTR pThis, SOCKET hSocket, uint32_t nOffset, uint32_t nTotalSize, int32_t nProgressMode, FILETIME * pFileTime) {
+static int32_t __stdcall BNDOWNLOAD_RecvFileFromSocket(SOCKET hSocket, LPCSTR pThis, FILETIME * pFileTime, uint32_t nOffset, uint32_t nTotalSize, int32_t nProgressMode) {
     uint32_t len;
     DWORD nNumberOfBytesToWrite;
     DWORD nBytesWritten;
@@ -440,213 +440,119 @@ static int32_t __stdcall BNDOWNLOAD_RecvFileFromSocket(LPCSTR pThis, SOCKET hSoc
 // Processes BNet prepatch.lst from downloaded MPQ archive - executes patches, extracts files, launches updates
 #if defined(_WIN32) || !D2_MAC_CARBON
 int __fastcall BNDOWNLOAD_ProcessPrepatchList(int * pResultOut) {
-    // Frame slots -4020..-3996 are ONE object: &dwAuthResult is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint32_t dwAuthResult;
-      char* dwTmp2;
-      D2MPQFileStrc* dwTmp;
-      int* pOpenFileOut;
-      char* pVerifySigOut;
-      D2ArchiveStrc* pArchiveHandle;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 24, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    // Frame -1044..-784 is ONE object: a call writes 260 literal bytes starting at &szEntryName.
-    // Separate locals let the compiler reorder them, and the write would run off the frame.
-    struct __frame1_t {
-      char szEntryName;
-      uint8_t auStack_413[259];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame1_t) == 260, "frame group __frame1_t must reproduce the Ghidra frame layout");
-    __frame1_t __frame1;
-    int bArchiveOpened;
-    DWORD nSize;
-    uint32_t nStrLen;
-    uint32_t nLineOffset;
-    char* pbArchivePath;
-    char* pListCursor;
-    char szRegistryPath[900];
-    D2MPQFileStrc* pcStrLenResult;
-    int32_t nErrorLine;
-    __frame0.pOpenFileOut = pResultOut;
     if (!pResultOut) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b5);
       exit(-1);
     }
 
     char szModulePath[260] = "";
-    /* DWORD nSize for GetModuleFileNameA */ /* LPSTR lpFilename for GetModuleFileNameA */ /* HMODULE hModule for GetModuleFileNameA */ GetModuleFileNameA((HMODULE)0x0, szModulePath, 0x104);
-    szModulePath[0x103] = '\0';
-    char* lpFileName = szModulePath;
-    char cCurrentChar = szModulePath[0];
-    while (cCurrentChar != '\0') {
-      pbArchivePath = Storm::Source::SSTR::SStrChr(lpFileName + 1, '\\');
-      if (!pbArchivePath) {
-        break;
-      }
-
-      lpFileName = Storm::Source::SSTR::SStrChr(lpFileName + 1, '\\');
-      cCurrentChar = *lpFileName;
+    GetModuleFileNameA(nullptr, szModulePath, sizeof(szModulePath));
+    szModulePath[259] = '\0';
+    char* pSlash = szModulePath;
+    while (*pSlash && Storm::Source::SSTR::SStrChr(pSlash + 1, '\\')) {
+      pSlash = Storm::Source::SSTR::SStrChr(pSlash + 1, '\\');
     }
+    *pSlash = '\0';
 
-    *lpFileName = '\0';
-    char cRegistryValue[1024] = "";
-    nErrorLine = Storm::Source::SReg::SRegLoadData("Patch", "Patches", 2, (LPBYTE)cRegistryValue, 0x3fe, nullptr);
-    if (!nErrorLine || cRegistryValue[0] == '\0') {
+    char szPatches[1024] = "";
+    if (!Storm::Source::SReg::SRegLoadData("Patch", "Patches", 2, (LPBYTE)szPatches, 0x3fe, nullptr) || !szPatches[0]) {
       *pResultOut = 0;
       return 0;
     }
 
-    char cArchiveListBuf[1024] = "";
-    LPSTR szSourceFileName = cArchiveListBuf;
-    lpFileName = cRegistryValue;
-    LPSTR pVerifySigResult = szSourceFileName;
-    do {
-      __frame0.pVerifySigOut = lpFileName;
-      bArchiveOpened = Storm::Source::SFile::SFileOpenArchive(lpFileName, nullptr, 0, &__frame0.pArchiveHandle);
-      if (!bArchiveOpened) {
-        /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(lpFileName);
-        *__frame0.pOpenFileOut = -1;
+    char szRunList[1024] = "";
+    char* pRun = szRunList;
+    char* szPatch = szPatches;
+    while (*szPatch) {
+      D2ArchiveStrc* pArchive;
+      if (!Storm::Source::SFile::SFileOpenArchive(szPatch, nullptr, 0, &pArchive)) {
+        DeleteFileA(szPatch);
+        *pResultOut = -1;
         return 0;
       }
 
-      Storm::Source::SFile::SFileAuthenticateArchive(__frame0.pArchiveHandle, &__frame0.dwAuthResult);
-      if (__frame0.dwAuthResult && __frame0.dwAuthResult < 5) {
-        Storm::Source::SFile::SFileCloseArchive(__frame0.pArchiveHandle);
-        /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(lpFileName);
-        *__frame0.pOpenFileOut = -1;
+      uint32_t dwAuthResult;
+      Storm::Source::SFile::SFileAuthenticateArchive(pArchive, &dwAuthResult);
+      if (dwAuthResult && dwAuthResult < 5) {
+        Storm::Source::SFile::SFileCloseArchive(pArchive);
+        DeleteFileA(szPatch);
+        *pResultOut = -1;
         return 0;
       }
 
-      bArchiveOpened = Storm::Source::SFile::SFileOpenFileEx(__frame0.pArchiveHandle, "Prepatch.lst", 0, (void**)&__frame0.dwTmp);
-      if (bArchiveOpened) {
-        nSize = Storm::Source::SFile::SFileGetFileSize(__frame0.dwTmp, (LPDWORD)0x0);
-        pbArchivePath = (char*)Storm::Source::SMem::SMemAlloc(nSize, ".\\BnDownload.cpp", 0x4f3, 0);
-        __frame0.dwTmp2 = pbArchivePath;
-        bArchiveOpened = Storm::Source::SFile::SFileReadFile(__frame0.dwTmp, pbArchivePath, nSize, nullptr, (LPOVERLAPPED)0x0);
-        if (bArchiveOpened) {
-          pListCursor = pbArchivePath;
-          lpFileName = __frame0.pVerifySigOut;
-          if (nSize > 0) {
-            do {
-              char szLineBuffer[256] = "";
-              nLineOffset = (uint32_t)(pListCursor - pbArchivePath);
-              lpFileName = szLineBuffer;
-              if (nLineOffset < nSize) {
-                bArchiveOpened = 0;
-                do {
-                  pbArchivePath = __frame0.dwTmp2;
-                  if (bArchiveOpened >= 0xff) {
-                    break;
-                  }
+      D2MPQFileStrc* pFile;
+      if (Storm::Source::SFile::SFileOpenFileEx(pArchive, "Prepatch.lst", 0, (void**)&pFile)) {
+        DWORD nSize = Storm::Source::SFile::SFileGetFileSize(pFile, nullptr);
+        char* pBuffer = (char*)Storm::Source::SMem::SMemAlloc(nSize, ".\\BnDownload.cpp", 0x4f3, 0);
+        if (Storm::Source::SFile::SFileReadFile(pFile, pBuffer, nSize, nullptr, nullptr)) {
+          char* pCursor = pBuffer;
+          while ((uint32_t)(pCursor - pBuffer) < nSize) {
+            char szLine[256] = "";
+            char* pOut = szLine;
+            while ((uint32_t)(pCursor - pBuffer) < nSize && pOut - szLine < 255 && *pCursor && *pCursor != '\r' && *pCursor != '\n') {
+              *pOut++ = *pCursor++;
+              *pOut = '\0';
+            }
 
-                  cCurrentChar = *pListCursor;
-                  if (cCurrentChar == '\0') {
-                    break;
-                  }
-                  if (cCurrentChar == '\r') {
-                    break;
-                  }
-                  if (cCurrentChar == '\n') {
-                    break;
-                  }
+            while ((uint32_t)(pCursor - pBuffer) < nSize && (*pCursor == '\r' || *pCursor == '\n')) {
+              pCursor++;
+            }
 
-                  *lpFileName = cCurrentChar;
-                  lpFileName++;
-                  nLineOffset++;
-                  bArchiveOpened++;
-                  pListCursor++;
-                  *lpFileName = '\0';
-                } while (nLineOffset < nSize);
+            char szEntryName[260] = "";
+            char szDestPath[260] = "";
+            if (Storm::Source::SSTR::SStrChr(szLine, ' ')) {
+              pSlash = Storm::Source::SSTR::SStrChr(szLine, ' ') + 1;
+              while (*pSlash == ' ') {
+                pSlash++;
               }
+              Storm::Source::SSTR::SStrCopy(szEntryName, pSlash, sizeof(szEntryName));
+              wsprintfA(szDestPath, "%s\\%s", szModulePath, pSlash);
+            }
 
-              nLineOffset = (uint32_t)(pListCursor - pbArchivePath);
-              for (; nLineOffset < nSize && (*pListCursor == '\r' || *pListCursor == '\n'); pListCursor++) {
-                nLineOffset++;
-              }
-
-              __frame1.szEntryName = '\0';
-              memset(__frame1.auStack_413, 0, sizeof(__frame1.auStack_413));
-              char cDestPathBuf[260] = "";
-              lpFileName = Storm::Source::SSTR::SStrChr(szLineBuffer, ' ');
-              if (lpFileName) {
-                lpFileName = Storm::Source::SSTR::SStrChr(szLineBuffer, ' ');
-                lpFileName++;
-                cCurrentChar = *lpFileName;
-                while (cCurrentChar == ' ') {
-                  lpFileName++;
-                  cCurrentChar = *lpFileName;
-                }
-
-                Storm::Source::SSTR::SStrCopy(&__frame1.szEntryName, lpFileName, 0x104);
-                /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(cDestPathBuf, "%s\\%s", szModulePath, lpFileName);
-                pbArchivePath = __frame0.dwTmp2;
-              }
-
-              bArchiveOpened = _strnicmp(szLineBuffer, "delete ", 7);
-              if (!bArchiveOpened) {
-                /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(cDestPathBuf);
-              } else {
-                bArchiveOpened = _strnicmp(szLineBuffer, "extract ", 8);
-                if (!bArchiveOpened) {
-                  BNDOWNLOAD_ExtractFileFromArchive(&__frame1.szEntryName, __frame0.pArchiveHandle, cDestPathBuf);
-                } else {
-                  bArchiveOpened = _strnicmp(szLineBuffer, "execute ", 8);
-                  if (!bArchiveOpened) {
-                    nStrLen = Storm::Source::SSTR::SStrCopy(pVerifySigResult, cDestPathBuf, 0x7fffffff);
-                    pVerifySigResult += nStrLen + 1;
-                  }
-                }
-              }
-
-              lpFileName = __frame0.pVerifySigOut;
-            } while ((uint32_t)((intptr_t)pListCursor - (intptr_t)pbArchivePath) < nSize);
+            if (!_strnicmp(szLine, "delete ", 7)) {
+              DeleteFileA(szDestPath);
+            } else if (!_strnicmp(szLine, "extract ", 8)) {
+              BNDOWNLOAD_ExtractFileFromArchive(szEntryName, pArchive, szDestPath);
+            } else if (!_strnicmp(szLine, "execute ", 8)) {
+              pRun += Storm::Source::SSTR::SStrCopy(pRun, szDestPath, 0x7fffffff) + 1;
+            }
           }
         }
 
-        Storm::Source::SMem::SMemFree(pbArchivePath, ".\\BnDownload.cpp", 0x528, 0);
-        Storm::Source::SFile::SFileCloseFile(__frame0.dwTmp);
-        szSourceFileName = pVerifySigResult;
+        Storm::Source::SMem::SMemFree(pBuffer, ".\\BnDownload.cpp", 0x528, 0);
+        Storm::Source::SFile::SFileCloseFile(pFile);
       }
 
-      Storm::Source::SFile::SFileCloseArchive(__frame0.pArchiveHandle);
-      nStrLen = Storm::Source::SSTR::SStrLen(lpFileName);
-      pbArchivePath = lpFileName + (nStrLen + 1);
-      lpFileName += nStrLen + 1;
-    } while (*pbArchivePath != '\0');
-
-    pbArchivePath = szRegistryPath;
-    __frame0.pVerifySigOut = lpFileName;
-    sprintf(pbArchivePath, "%s\\Game.exe", szModulePath);
-    Storm::Source::SReg::SRegSaveString("Patch", "Launcher", 2, pbArchivePath);
-    BOOL bIsExpansion = Fog::D2CheckExpansionGame();
-    if (bIsExpansion) {
-      bArchiveOpened = sprintf(pbArchivePath, "%s\\%s;", szModulePath, "d2exp.mpq");
-      pbArchivePath = szRegistryPath + bArchiveOpened;
+      Storm::Source::SFile::SFileCloseArchive(pArchive);
+      szPatch += Storm::Source::SSTR::SStrLen(szPatch) + 1;
     }
 
-    sprintf(pbArchivePath, "%s\\%s;%s\\%s", szModulePath, "d2data.mpq", szModulePath, "d2sfx.mpq");
-    Storm::Source::SReg::SRegSaveString("Patch", "SrcData", 2, szRegistryPath);
-    sprintf(szRegistryPath, "%s\\%s", szModulePath, "patch_d2.mpq");
-    Storm::Source::SReg::SRegSaveString("Patch", "DstData", 2, szRegistryPath);
-    if (szSourceFileName == cArchiveListBuf) {
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szSourceFileName, "%s\\bnupdate.exe", szModulePath);
-      nStrLen = Storm::Source::SSTR::SStrLen(szSourceFileName);
-      szSourceFileName += nStrLen + 1;
-      pVerifySigResult = szSourceFileName;
+    char szRegistryValue[900];
+    char* pWrite = szRegistryValue;
+    sprintf(pWrite, "%s\\Game.exe", szModulePath);
+    Storm::Source::SReg::SRegSaveString("Patch", "Launcher", 2, pWrite);
+    if (Fog::D2CheckExpansionGame()) {
+      pWrite += sprintf(pWrite, "%s\\%s;", szModulePath, "d2exp.mpq");
     }
 
-    *szSourceFileName = '\0';
+    sprintf(pWrite, "%s\\%s;%s\\%s", szModulePath, "d2data.mpq", szModulePath, "d2sfx.mpq");
+    Storm::Source::SReg::SRegSaveString("Patch", "SrcData", 2, szRegistryValue);
+    sprintf(szRegistryValue, "%s\\%s", szModulePath, "patch_d2.mpq");
+    Storm::Source::SReg::SRegSaveString("Patch", "DstData", 2, szRegistryValue);
+    if (pRun == szRunList) {
+      wsprintfA(pRun, "%s\\bnupdate.exe", szModulePath);
+      pRun += Storm::Source::SSTR::SStrLen(pRun) + 1;
+    }
+
+    *pRun = '\0';
     BNGatewayAccess::SaveAndUnload(&BnSend::ActualRealmInfo);
-    bIsExpansion = BNDOWNLOAD_LaunchVerifiedExecutables(szModulePath, cArchiveListBuf);
-    if (bIsExpansion) {
-      *__frame0.pOpenFileOut = 2;
-      return 1;
+    if (!BNDOWNLOAD_LaunchVerifiedExecutables(szRunList, szModulePath)) {
+      *pResultOut = -1;
+      return 0;
     }
 
-    *__frame0.pOpenFileOut = -1;
-    return 0;
+    *pResultOut = 2;
+    return 1;
 }
 #endif
 
@@ -991,7 +897,7 @@ uint32_t __stdcall BnetDownloadFile_II(void * lpThreadParam) {
               }
             }
             if (pDownloadCtxCopy->nFileType == 2) {
-              bRecvFileOk = BNDOWNLOAD_RecvFileFromSocket((LPCSTR)(pServerResp + 1), hSocketCopy, pDownloadCtxCopy->nCachedFileSize, pServerResp->dwFileSize, pDownloadCtxCopy->nConnMode, &pServerResp->ftFileTime);
+              bRecvFileOk = BNDOWNLOAD_RecvFileFromSocket(hSocketCopy, (LPCSTR)(pServerResp + 1), &pServerResp->ftFileTime, pDownloadCtxCopy->nCachedFileSize, pServerResp->dwFileSize, pDownloadCtxCopy->nConnMode);
               if (bRecvFileOk) {
                 NET_BNFTP_CLIENT_ProcessFile(pDownloadCtxCopy->nConnMode, pDownloadCtxCopy->nFileType, pServerResp->dwAdBannerId, pServerResp->dwAdBannerExt, (LPCSTR)&pServerResp->ftFileTime, (char*)(pServerResp + 1), pDownloadCtxCopy->szOutputPath, pFileData, pServerResp->dwFileSize, 0);
                 hSocket = hSocketCopy;
@@ -1009,7 +915,7 @@ uint32_t __stdcall BnetDownloadFile_II(void * lpThreadParam) {
               pResponseBuf = 0;
               Debug::DEBUG_Trace("WARNING: Failed to save to disk.");
             } else {
-              BVar1 = BnetDownloadFile(hSocketCopy, (char*)(pServerResp + 1), &pServerResp->ftFileTime, pDownloadCtxCopy->nConnMode, (uint8_t)pDownloadCtxCopy->nFileType, &pFileData, pServerResp->dwFileSize);
+              BVar1 = BnetDownloadFile(hSocketCopy, (char*)(pServerResp + 1), &pServerResp->ftFileTime, pDownloadCtxCopy->nConnMode, pDownloadCtxCopy->nFileType, &pFileData, pServerResp->dwFileSize);
               if (BVar1) {
                 NET_BNFTP_CLIENT_ProcessFile(pDownloadCtxCopy->nConnMode, pDownloadCtxCopy->nFileType, pServerResp->dwAdBannerId, pServerResp->dwAdBannerExt, (LPCSTR)&pServerResp->ftFileTime, (char*)(pServerResp + 1), pDownloadCtxCopy->szOutputPath, pFileData, pServerResp->dwFileSize, 0);
                 hSocket = hSocketCopy;
@@ -1345,7 +1251,7 @@ void __fastcall NET_BNFTP_CLIENT_ProcessFile(int32_t nOpcode, uint32_t nDownload
                 *(uint32_t*)(char*)&__frame1.sExtraWork.abWorkData = (uint32_t)(uint8_t)__frame1.byVersionByte;
                 __frame1.sExtraWork.wGameType = 1;
                 __frame1.sExtraWork.wLength = 4;
-                bOpened = (*pExtraWorkProc)();
+                bOpened = (*pExtraWorkProc)(&__frame1.sExtraWork);
                 if (!bOpened) {
                   pDestPtr = "<ERROR: ExtraWork DLL indicated failure!>";
                   goto log_extrawork_error;

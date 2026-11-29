@@ -6727,8 +6727,8 @@ start	end	name	tu	symbol	method	detail
 0051ea70	0051ea76	Bnclient::BnDownload::BNDOWNLOAD_GetProgress	Source/Bnclient/BnDownload	?BNDOWNLOAD_GetProgress@BnDownload@Bnclient@@YGHXZ	sourcemap	sourcemap BnDownload.cpp.map
 0051ea80	0051ea96	Bnclient::BnDownload::BNDOWNLOAD_SetPatchFilename	Source/Bnclient/BnDownload	?BNDOWNLOAD_SetPatchFilename@BnDownload@Bnclient@@YIHPAD@Z	sourcemap	sourcemap BnDownload.cpp.map
 0051eaa0	0051eaac	Bnclient::BnDownload::BNDOWNLOAD_HasPatchFilename	Source/Bnclient/BnDownload	?BNDOWNLOAD_HasPatchFilename@BnDownload@Bnclient@@YGIXZ	sourcemap	sourcemap BnDownload.cpp.map
-0051eab0	0051eba2	Bnclient::BnDownload::BnetDownloadFile	Source/Bnclient/BnDownload	?BnetDownloadFile@BnDownload@Bnclient@@YGHIPADPAU_FILETIME@@HEPAPAEI@Z	sourcemap	sourcemap BnDownload.cpp.map
-0051ebb0	0051ecf5	Bnclient::BnDownload::BNDOWNLOAD_RecvFileFromSocket	Source/Bnclient/BnDownload	?BNDOWNLOAD_RecvFileFromSocket@BnDownload@Bnclient@@YGHPBDIIIHPAU_FILETIME@@@Z	sourcemap	sourcemap BnDownload.cpp.map
+0051eab0	0051eba2	Bnclient::BnDownload::BnetDownloadFile	Source/Bnclient/BnDownload	?BnetDownloadFile@BnDownload@Bnclient@@YGHIPADPAU_FILETIME@@HIPAPAEI@Z	sourcemap	sourcemap BnDownload.cpp.map
+0051ebb0	0051ecf5	Bnclient::BnDownload::BNDOWNLOAD_RecvFileFromSocket	Source/Bnclient/BnDownload	?BNDOWNLOAD_RecvFileFromSocket@BnDownload@Bnclient@@YGHIPBDPAU_FILETIME@@IIH@Z	sourcemap	sourcemap BnDownload.cpp.map
 0051ed00	0051f2c4	Bnclient::BnDownload::BNDOWNLOAD_ProcessPrepatchList	Source/Bnclient/BnDownload	?BNDOWNLOAD_ProcessPrepatchList@BnDownload@Bnclient@@YIHPAH@Z	sourcemap	sourcemap BnDownload.cpp.map
 0051f2d0	0051f308	Bnclient::BnDownload::BNDOWNLOAD_ApplyPrepatch	Source/Bnclient/BnDownload	?BNDOWNLOAD_ApplyPrepatch@BnDownload@Bnclient@@YIHPAH@Z	sourcemap	sourcemap BnDownload.cpp.map
 0051f310	0051f904	Bnclient::BnDownload::BnetDownloadFile_II	Source/Bnclient/BnDownload	?BnetDownloadFile_II@BnDownload@Bnclient@@YGIPAX@Z	sourcemap	sourcemap BnDownload.cpp.map
