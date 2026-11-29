@@ -1402,9 +1402,9 @@ BOOL __fastcall SUNITNPC_BuyItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2Un
       }
 
       uint32_t nDifficulty = pGame->nDifficulty;
-      D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pPlayer);
-      int32_t nCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pPlayer, pStoreItem, nDifficulty, pPlayerData->pQuestRecord[nDifficulty], nNpcClassId, nTransactionType);
-      const int32_t nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0);
+      D2BitBufferStrc* pQuestFlags = D2Common::Units::GetPlayerData(pPlayer)->pQuestRecord[nDifficulty];
+      int32_t nCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pPlayer, pStoreItem, nDifficulty, pQuestFlags, nNpcClassId, nTransactionType);
+      int32_t nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0);
       const uint32_t nTotalGold = nGold + D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_goldbank, 0);
       if (nCost > (int32_t)nTotalGold) {
         GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x825), 0x2a, 0xc, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0), -1, 0);
@@ -1449,35 +1449,21 @@ BOOL __fastcall SUNITNPC_BuyItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2Un
       if (bStackBuy && D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_autostack(pStoreItem)) {
         const int32_t nStoreQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pStoreItem, UNITSTAT_quantity, 0);
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pStoreItem, UNITSTAT_quantity, 1, 0);
-        int32_t nUnitNpcClassId;
-        if (!pNpc) {
-          nUnitNpcClassId = -1;
-        } else {
-          nUnitNpcClassId = pNpc->nClassId;
-        }
-
-        const uint32_t nUnitCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pPlayer, pStoreItem, pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), nUnitNpcClassId, 0);
+        nCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pPlayer, pStoreItem, pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), !pNpc ? -1 : pNpc->nClassId, 0);
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pStoreItem, UNITSTAT_quantity, nStoreQuantity, 0);
-        const int32_t nAffordable = nTotalGold / nUnitCost;
+        const int32_t nAffordable = nTotalGold / nCost;
         int nStackSpace;
         D2UnitStrc* pStack = SUNITNPC_FindExistingStackInInventory(pGame, pPlayer, pStoreItem, &nStackSpace);
-        int32_t nCount = nStackSpace;
-        if (nCount >= nAffordable) {
-          nCount = nAffordable;
-        }
+        int32_t nCount = nStackSpace < nAffordable ? nStackSpace : nAffordable;
 
         if (pStack) {
-          nCount = nStackSpace;
-          if (nCount >= nAffordable) {
-            nCount = nAffordable;
-          }
-
+          nCount = nStackSpace < nAffordable ? nStackSpace : nAffordable;
           if (nCount <= 0) {
             GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x89a), 0x2a, 0xc, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0), -1, 0);
             return 0;
           }
 
-          if (!CheckIfPlayerCanAffordCost(pGame, pPlayer, nCount * nUnitCost)) {
+          if (!CheckIfPlayerCanAffordCost(pGame, pPlayer, nCount * nCost)) {
             GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x89f), 0x2a, 0xc, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0), -1, 0);
             return 0;
           }
@@ -1493,7 +1479,7 @@ BOOL __fastcall SUNITNPC_BuyItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2Un
         if (nCount <= 1) {
           nQuantity = 1;
         }
-        nCost = nQuantity * nUnitCost;
+        nCost = nQuantity * nCost;
       }
 
       BOOL bPlaced = 0;
@@ -1507,7 +1493,7 @@ BOOL __fastcall SUNITNPC_BuyItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2Un
           return 0;
         }
 
-        const int32_t nGoldBefore = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0);
+        nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0);
         const int32_t nBankBefore = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_goldbank, 0);
         D2UnitStrc* pItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pStoreItem, pNpc, 1);
         if (!pItem) {
@@ -1543,54 +1529,40 @@ BOOL __fastcall SUNITNPC_BuyItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2Un
             bCanEquip = false;
           }
 
-          if (nItemClassId == sunitproxy::gptItemCodeSwordType) {
-            if (!pWeapon) {
-              goto no_weapon;
-            }
-
-            if (nWeaponClass != 1) {
-              bCanEquip = false;
-            }
+          if (nItemClassId == sunitproxy::gptItemCodeSwordType && pWeapon && nWeaponClass != 1) {
+            bCanEquip = false;
           }
 
-          if (pWeapon) {
-            if (!D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Weapon)) {
-              goto try_equip;
-            }
-
-            goto place_in_inventory;
-          }
-
-        no_weapon:
-          if (nItemClassId != gptItemCodeArmor && nItemClassId != sunitproxy::gptItemCodeSwordType) {
-          try_equip:
+          if (pWeapon && !D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Weapon) || !pWeapon && nItemClassId != gptItemCodeArmor && nItemClassId != sunitproxy::gptItemCodeSwordType) {
             if (bCanEquip) {
               bPlaced = ITEMS::ItemMode::ITEMMODE_EquipItemAtBestBodyLoc(pGame, pPlayer, pItem, 0);
-              if (bPlaced) {
-                goto charge_for_item;
-              }
             }
           }
 
-        place_in_inventory:
-          if (bBought || (D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_INVENTORY), bPlaced = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0x90c, pGame, pPlayer, pItem->nUnitGUID, 0, 0, 1, 1, nullptr), !bPlaced)) {
-            if (nGoldBefore != D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0)) {
-              Party::ChangeGoldForPlayer(pPlayer, UNITSTAT_gold, nGoldBefore - D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0));
-            }
-
-            if (nBankBefore != D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_goldbank, 0)) {
-              Party::ChangeGoldForPlayer(pPlayer, UNITSTAT_goldbank, nBankBefore - D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_goldbank, 0));
-            }
-
-            ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pItem);
+          if (!bPlaced) {
             if (!bBought) {
-              GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x91c), 0x2a, 10, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0), -1, 0);
+              D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_INVENTORY);
+              bPlaced = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0x90c, pGame, pPlayer, pItem->nUnitGUID, 0, 0, 1, 1, nullptr);
             }
-            return 0;
+
+            if (!bPlaced) {
+              if (nGold - D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0)) {
+                Party::ChangeGoldForPlayer(pPlayer, UNITSTAT_gold, nGold - D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0));
+              }
+
+              if (nBankBefore - D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_goldbank, 0)) {
+                Party::ChangeGoldForPlayer(pPlayer, UNITSTAT_goldbank, nBankBefore - D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_goldbank, 0));
+              }
+
+              ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pItem);
+              if (!bBought) {
+                GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x91c), 0x2a, 10, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0), -1, 0);
+              }
+              return 0;
+            }
           }
         }
 
-      charge_for_item:
         SUNITNPC_RemovePurchasedItemFromStore(pGame, pNpc, pStoreItem, pPlayer, nTransactionType);
         D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_BOUGHT, 1);
         GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x932), 0x2a, 0, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0), pItem->nUnitGUID, 4);
