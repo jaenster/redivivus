@@ -11703,7 +11703,7 @@ export interface NS_D2Game_SKILLS_SkillBar<T extends Tier> {
     readonly "SKILLBAR_StateCallback_Whirlwind": EngineFunction<(this: void, pUnit: U<T> | undefined, eState: number, dwParam: P<T, "D2StatListExStrc"> | undefined) => void>;
     readonly "SKILLBAR_UpdateLeap": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "SKILLBAR_WhirlwindHitCycle": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, eSkill: number, nSkillLvl: number, pUnit: U<T> | undefined) => number>;
-    readonly "SKILL_DeactivateAndRestoreCollision": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined, eSkill: number, nCollideX: number, nCollideY: number) => void>;
+    readonly "SKILL_DeactivateAndRestoreCollision": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined, eSkill: number, nCollideX: number, nCollideY: number) => number>;
     readonly "SKILL_InitTransportPath": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined) => number>;
     readonly "Skills_SrvDoFunc_009_FrenzyMeleeHit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number, nSkillLvl: number) => number>;
     readonly "Skills_SrvDoFunc_068_WarCry": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number, nSkillLvl: number) => number>;
