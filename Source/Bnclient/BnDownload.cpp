@@ -836,9 +836,9 @@ uint32_t __stdcall BnetDownloadFile_II(void * lpThreadParam) {
       }
 
       nKeepAlive = 1;
-      setsockopt(hSocket, SOL_SOCKET, SO_KEEPALIVE, (char*)&nKeepAlive, sizeof(nKeepAlive));
+      setsockopt(hSocket, 0xffff, 8, (char*)&nKeepAlive, sizeof(nKeepAlive));
       nRecvTimeout = 15000;
-      setsockopt(hSocket, SOL_SOCKET, SO_RCVTIMEO, (char*)&nRecvTimeout, sizeof(nRecvTimeout));
+      setsockopt(hSocket, 0xffff, 0x1006, (char*)&nRecvTimeout, sizeof(nRecvTimeout));
       nRequestType = 2;
       if (send(hSocket, &nRequestType, 1, 0) != 1) {
         Debug::DEBUG_Trace("ERROR: Failed send to BNET for download.");

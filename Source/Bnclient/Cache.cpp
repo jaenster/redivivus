@@ -584,7 +584,7 @@ int32_t __stdcall CACHE_Open() {
 
     szFilePath[0] = '\0';
     CACHE_BuildFilePath(szFilePath);
-    ghCacheFileHandle = CreateFileA(szFilePath, GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    ghCacheFileHandle = CreateFileA(szFilePath, 0xc0000000, 0, nullptr, 4, 0x80, nullptr);
     if (ghCacheFileHandle == INVALID_HANDLE_VALUE) {
       CACHE_FreeAll();
       LeaveCriticalSection(&lpCriticalSection_00881894);
@@ -657,7 +657,7 @@ int32_t __stdcall CACHE_Open() {
       }
 
       gpCacheBufferPoolFirst = (uint8_t*)Storm::Source::SMem::SMemAlloc(nHashBytes, ".\\CACHE.CPP", 0x1cc, 8);
-      SetFilePointer(ghCacheFileHandle, gpCacheFileHeader->dwHashTableOffset, nullptr, FILE_BEGIN);
+      SetFilePointer(ghCacheFileHandle, gpCacheFileHeader->dwHashTableOffset, nullptr, 0);
       ReadFile(ghCacheFileHandle, gpCacheBufferPoolFirst, nHashBytes, &nTableRead, nullptr);
       if (nTableRead != nHashBytes) {
         nErrorCode = 8;
@@ -682,7 +682,7 @@ int32_t __stdcall CACHE_Open() {
       }
 
       gpCacheBlockTable = (D2BnCacheBlockEntryStrc*)Storm::Source::SMem::SMemAlloc(nBlockBytes, ".\\CACHE.CPP", 0x1e2, 8);
-      SetFilePointer(ghCacheFileHandle, gpCacheFileHeader->dwBlockTableOffset, nullptr, FILE_BEGIN);
+      SetFilePointer(ghCacheFileHandle, gpCacheFileHeader->dwBlockTableOffset, nullptr, 0);
       ReadFile(ghCacheFileHandle, gpCacheBlockTable, nBlockBytes, &nTableRead, nullptr);
       if (nTableRead != nBlockBytes) {
         nErrorCode = 11;
@@ -710,7 +710,7 @@ create:
         Storm::Source::SMem::SMemFree(gpCacheBlockTable, ".\\CACHE.CPP", 0x1fe, 0);
       }
       CACHE_DeleteFile();
-      ghCacheFileHandle = CreateFileA(szFilePath, GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+      ghCacheFileHandle = CreateFileA(szFilePath, 0xc0000000, 0, nullptr, 4, 0x80, nullptr);
       if (ghCacheFileHandle == INVALID_HANDLE_VALUE) {
         CACHE_FreeAll();
         LeaveCriticalSection(&lpCriticalSection_00881894);
@@ -965,7 +965,7 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
         }
 
         DWORD nBytes;
-        SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlock].nFileOffset, nullptr, FILE_BEGIN);
+        SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlock].nFileOffset, nullptr, 0);
         memset(&tOldHeader, 0, sizeof(tOldHeader));
         ReadFile(ghCacheFileHandle, &tOldHeader, 4, &nBytes, nullptr);
         if (nBytes != 4 || tOldHeader.dwHeaderSize != sizeof(D2BnCacheEntryHeaderStrc)) {
@@ -1066,7 +1066,7 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
       tEntryHeader.dwHeaderCrc32 = ~dwCrc;
     }
 
-    SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlock].nFileOffset, nullptr, FILE_BEGIN);
+    SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlock].nFileOffset, nullptr, 0);
     WriteFile(ghCacheFileHandle, &tEntryHeader, sizeof(tEntryHeader), &nBytes, nullptr);
     if (nBytes != sizeof(tEntryHeader)) {
       nRebuildReason = 0xd;
@@ -1092,7 +1092,7 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
       uint32_t nBlockBytes = nBlockCount * sizeof(D2BnCacheBlockEntryStrc);
 
       uint32_t* pBuffer = (uint32_t*)Storm::Source::SMem::SMemAlloc(nHashBytes > nBlockBytes ? nHashBytes : nBlockBytes, ".\\CACHE.CPP", 0x391, 0);
-      SetFilePointer(ghCacheFileHandle, gpCacheFileHeader->dwHashTableOffset, nullptr, FILE_BEGIN);
+      SetFilePointer(ghCacheFileHandle, gpCacheFileHeader->dwHashTableOffset, nullptr, 0);
       memcpy(pBuffer, gpCacheBufferPoolFirst, nHashBytes);
       CACHE_EncryptBlock(pBuffer, nHashBytes, CACHE_HashString(3, "(hash table)"));
       gpCacheFileHeader->dwHashTableCrc32 = CACHE_ComputeCRC32((uint8_t*)pBuffer, nHashBytes);
@@ -1103,7 +1103,7 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
         goto rebuild;
       }
 
-      SetFilePointer(ghCacheFileHandle, gpCacheFileHeader->dwBlockTableOffset, nullptr, FILE_BEGIN);
+      SetFilePointer(ghCacheFileHandle, gpCacheFileHeader->dwBlockTableOffset, nullptr, 0);
       memcpy(pBuffer, gpCacheBlockTable, nBlockBytes);
       CACHE_EncryptBlock(pBuffer, nBlockBytes, CACHE_HashString(3, "(block table)"));
       gpCacheFileHeader->dwBlockTableCrc32 = CACHE_ComputeCRC32((uint8_t*)pBuffer, nBlockBytes);
@@ -1127,7 +1127,7 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
       pHeader->dwHeaderCrc32 = ~dwCrc;
     }
 
-    SetFilePointer(ghCacheFileHandle, 0, nullptr, FILE_BEGIN);
+    SetFilePointer(ghCacheFileHandle, 0, nullptr, 0);
     WriteFile(ghCacheFileHandle, gpCacheFileHeader, sizeof(D2BnCacheFileHeaderStrc), &nBytes, nullptr);
     if (nBytes != sizeof(D2BnCacheFileHeaderStrc)) {
       nRebuildReason = 0x11;
