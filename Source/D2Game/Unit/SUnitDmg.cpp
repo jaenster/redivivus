@@ -3060,16 +3060,17 @@ int32_t __fastcall DAMAGE_SafeShiftMultiply(int32_t nMultiplicand, int32_t nMult
 }
 
 static int32_t __stdcall XP_ApplyLevelExpRatio(int32_t nLevel, int32_t nExperience) {
-    if (nExperience > 0) {
-      DWORD nExpRatioLevel = D2Common::DATATBLS::DataTbls::TXT_Experience_GetExpRatio(nLevel);
-      DWORD nExpRatioBase = D2Common::DATATBLS::DataTbls::TXT_Experience_GetExpRatio(0);
-      if (nExpRatioBase - 1 <= 0x1e) {
-        uint8_t byShift = (uint8_t)nExpRatioBase;
-        if (nExperience > 0x7fffffff >> D2_SHIFT_COUNT((char)((int)nExpRatioLevel >> D2_SHIFT_COUNT(byShift)) + byShift)) {
-          return (nExperience >> D2_SHIFT_COUNT(byShift)) * nExpRatioLevel;
-        }
+    if (nExperience <= 0) {
+      return nExperience;
+    }
 
-        nExperience = (int)(nExpRatioLevel * nExperience) >> D2_SHIFT_COUNT(byShift);
+    int nRatioLevel = D2Common::DATATBLS::DataTbls::TXT_Experience_GetExpRatio(nLevel);
+    int nRatioBase = D2Common::DATATBLS::DataTbls::TXT_Experience_GetExpRatio(0);
+    if (nRatioBase > 0 && nRatioBase < 32) {
+      if (nExperience > (0x7fffffff >> D2_SHIFT_COUNT(nRatioBase + (nRatioLevel >> D2_SHIFT_COUNT(nRatioBase))))) {
+        nExperience = nRatioLevel * (nExperience >> D2_SHIFT_COUNT(nRatioBase));
+      } else {
+        nExperience = nExperience * nRatioLevel >> D2_SHIFT_COUNT(nRatioBase);
       }
     }
 
