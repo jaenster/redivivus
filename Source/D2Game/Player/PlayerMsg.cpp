@@ -793,25 +793,13 @@ void __fastcall SendPlayerMoveOrObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
       if (pTarget && GAME::Clients::IsUnitNearClient(pTarget, pClient)) {
         int nTargetGUID = pTarget->nUnitGUID;
-        int nTargetType = pTarget->eUnitType;
-        int nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x10_UNITCHANGE_IDPOS(pClient, '\x10', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nObjModeByte, (uint8_t)nTargetType, nTargetGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+        eD2UnitType eTargetType = pTarget->eUnitType;
+        int nUnitGUID = GetGUIDInline(pUnit);
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x10_UNITCHANGE_IDPOS(pClient, '\x10', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nObjModeByte, (uint8_t)eTargetType, nTargetGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
       } else {
         D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-        int nY;
-        if (pUnit->eUnitType == UNIT_OBJECT || ((int)pUnit->eUnitType > (int)UNIT_MISSILE && (int)pUnit->eUnitType <= (int)UNIT_WARP)) {
-          nY = pUnit->pPath.pStaticPath->nPosY;
-        } else {
-          nY = pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
-        }
-
-        int nX;
-        if (pUnit->eUnitType == UNIT_OBJECT || ((int)pUnit->eUnitType > (int)UNIT_MISSILE && (int)pUnit->eUnitType <= (int)UNIT_WARP)) {
-          nX = pUnit->pPath.pStaticPath->nPosX;
-        } else {
-          nX = pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
-        }
-
+        int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+        int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
         int nUnitGUID = pUnit->nUnitGUID;
         GAME::SCmd::NET_D2GS_SERVER_Send_0x0F_UNITCHANGE_XYPOS(pClient, '\x0f', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nMoveModeByte, (uint16_t)D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath), (uint16_t)D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath), 0, nX, nY);
       }
