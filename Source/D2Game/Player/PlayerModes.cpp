@@ -2030,8 +2030,8 @@ void __fastcall PLRMODES_ProcessPlayerMode(::SGAMEDATA * pGame, D2UnitStrc * pUn
     &D2Game::PLAYER::PlayerModes::PLRMODES_ModeCallback_WalkRunBlock
 }; D2_STATIC_GUARD(gaPlayerModeCallbacks, "D2Game::PLAYER::PlayerModes::PLRMODES_ProcessPlayerMode::gaPlayerModeCallbacks");
 
-    int nAnimMode = !pUnit ? 0 : pUnit->eAnimMode.ePlayerMode;
-    if (gaPlayerModeCallbacks[!pUnit ? 0 : pUnit->eAnimMode.ePlayerMode]) {
+    int nAnimMode = GetAnimModeInline(pUnit);
+    if (gaPlayerModeCallbacks[GetAnimModeInline(pUnit)]) {
       if (gaPlayerModeCallbacks[nAnimMode](pGame, pUnit, nArg1, nArg2) == 2) {
         PLRMODES_OnModeComplete(pGame, pUnit, nArg1, nArg2);
       }
