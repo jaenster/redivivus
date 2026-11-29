@@ -186,6 +186,14 @@ static D2_FORCEINLINE D2QuestDataStrc * GetQuestDataInline(::SGAMEDATA * pGame, 
     return nullptr;
 }
 
+static inline D2MonStatsTxt * GetMonStatsTxtInline(int nMonClassId) {
+    if (nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonClassId];
+    }
+
+    return nullptr;
+}
+
 // 1.14d mac: 0021326f
 D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal) {
     D2QuestDataStrc* pQuestData;
@@ -1345,14 +1353,6 @@ void __fastcall Objects_InitFn23_LamEsenTome(D2ObjectInitFnArg * pInitArg) {
     exit(-1);
 }
 
-static inline D2MonStatsTxt * GetMonStatsTxtInline(int nMonClassId) {
-    if (nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonClassId];
-    }
-
-    return nullptr;
-}
-
 // 1.14d mac: 0021582d
 void __fastcall QUEST_CheckGoldenBirdDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit))) != ACT_III) {
@@ -1926,91 +1926,81 @@ void __fastcall QUEST_StubEmpty(D2QuestDataStrc * pQuestData, D2QuestArgStrc * p
 // Quest helper that spawns a monster (nMonstatClassId) at or near a desired tile (nSpawnX,nSpawnY) in pRoom. First nudges the point inward if it lies outside the room's DRLG bounds (up to 0x15 diagonal steps), then FindSpawnableLocation searches for a collision-free spot (COLLIDE_MONSTER) and SpawnMonsters as Neutral. On failure it retries with a wider search radius, optionally relocating to a better nearby room (DRLGROOM_FindBetterNearbyRoom), up to ~0x14 attempts, finally falling back to the original coords. If bSetResurrectFlag is set, ORs UNITFLAG_ISRESURRECT|UNITFLAG_ISINIT onto the spawned monster. No return; side effect is the created monster unit.
 // 1.14d mac: 00216c8b
 D2UnitStrc * __fastcall QUEST_SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_t nSpawnX, int32_t nSpawnY, D2RoomStrc * pRoom, int32_t bSetResurrectFlag, uint32_t nMonstatClassId) {
+    D2RoomStrc* pBestRoom = pRoom;
     D2DrlgRoomCoordsStrc sRoomCoords;
-    POINT sSpawnPoint;
-    D2RoomStrc* pBestRoom;
-    pBestRoom = pRoom;
-    ::SGAMEDATA* pGameSaved;
-    pGameSaved = pGame;
-    int32_t nOrigSpawnX;
-    nOrigSpawnX = nSpawnX;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-    int nOffsetAttempt;
-    nOffsetAttempt = 0;
+    POINT sSpawnPoint;
+    sSpawnPoint.x = nSpawnX;
     sSpawnPoint.y = nSpawnY;
-    do {
-      if (nSpawnX >= sRoomCoords.dwXStart && sSpawnPoint.y >= sRoomCoords.dwYStart && nSpawnX < sRoomCoords.dwXSize - 1 + sRoomCoords.dwXStart) {
-        sSpawnPoint.x = nSpawnX;
-        if (sSpawnPoint.y < sRoomCoords.dwYSize - 1 + sRoomCoords.dwYStart) {
-          goto place_monster;
-        }
+    int nOffsetAttempt = 0;
+    while (sSpawnPoint.x < sRoomCoords.dwXStart || sSpawnPoint.y < sRoomCoords.dwYStart || sSpawnPoint.x >= sRoomCoords.dwXStart + sRoomCoords.dwXSize - 1 || sSpawnPoint.y >= sRoomCoords.dwYStart + sRoomCoords.dwYSize - 1) {
+      ++nOffsetAttempt;
+      ++sSpawnPoint.x;
+      ++sSpawnPoint.y;
+      if (nOffsetAttempt > 0x14) {
+        sSpawnPoint.x = nSpawnY;
+        break;
       }
+    }
 
-      nOffsetAttempt++;
-      nSpawnX++;
-      sSpawnPoint.y++;
-    } while (nOffsetAttempt <= 0x14);
-
-    sSpawnPoint.x = nSpawnY;
-    place_monster:
     FindSpawnableLocation(pRoom, &sSpawnPoint, 2, 0x100, &pBestRoom, 6, 100);
-    LONG nX;
-    nX = sSpawnPoint.x;
-    D2RoomStrc* pRoom_00;
-    pRoom_00 = pBestRoom;
-    LONG nY;
-    nY = sSpawnPoint.y;
+    D2RoomStrc* pSpawnRoom = pBestRoom;
+    int nX;
+    int nY;
     if (!pBestRoom) {
-      nX = nOrigSpawnX;
-      pRoom_00 = pRoom;
+      pSpawnRoom = pRoom;
+      nX = nSpawnX;
       nY = nSpawnY;
+    } else {
+      nY = sSpawnPoint.y;
+      nX = sSpawnPoint.x;
     }
 
-    D2UnitStrc* pSpawnedMonster;
-    pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGameSaved, pRoom_00, nX, nY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    D2UnitStrc* pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nX, nY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0);
     if (!pSpawnedMonster) {
-      int nRetryCount;
-      pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGameSaved, pRoom_00, nX, nY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, 5, 0);
-      if (!pSpawnedMonster) {
-        nRetryCount = 0;
-        do {
-          sSpawnPoint.x = nX + 1;
-          sSpawnPoint.y = nY + 1;
-          pBestRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom_00, sSpawnPoint.x, sSpawnPoint.y);
-          if (!pBestRoom) {
-            sSpawnPoint.x = nOrigSpawnX;
-            sSpawnPoint.y = nSpawnY;
-            pBestRoom = pRoom;
-          }
+      pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nX, nY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, 5, 0);
+    }
 
-          FindSpawnableLocation(pBestRoom, &sSpawnPoint, 2, 0x100, &pBestRoom, 7, 100);
-          nX = sSpawnPoint.x;
-          pRoom_00 = pBestRoom;
-          nY = sSpawnPoint.y;
-          if (!pBestRoom) {
-            nX = nOrigSpawnX;
-            pRoom_00 = pRoom;
-            nY = nSpawnY;
-          }
-
-          nRetryCount++;
-          pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGameSaved, pRoom_00, nX, nY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, 10, 0);
-          if (pSpawnedMonster) {
-            goto finish_spawn;
-          }
-        } while (nRetryCount < 0x14);
-
-        pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGameSaved, pRoom, nOrigSpawnX, nSpawnY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, 0xf, 0);
-        if (!pSpawnedMonster) {
-          return nullptr;
+    if (!pSpawnedMonster) {
+      int nRetryCount = 0;
+      int nTryX = nX;
+      int nTryY = nY;
+      do {
+        ++nTryX;
+        ++nTryY;
+        sSpawnPoint.x = nTryX;
+        sSpawnPoint.y = nTryY;
+        pBestRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pSpawnRoom, nTryX, nTryY);
+        if (!pBestRoom) {
+          pBestRoom = pRoom;
+          sSpawnPoint.x = nSpawnX;
+          sSpawnPoint.y = nSpawnY;
         }
+
+        FindSpawnableLocation(pBestRoom, &sSpawnPoint, 2, 0x100, &pBestRoom, 7, 100);
+        pSpawnRoom = pBestRoom;
+        if (!pBestRoom) {
+          pSpawnRoom = pRoom;
+          nTryX = nSpawnX;
+          nTryY = nSpawnY;
+        } else {
+          nTryY = sSpawnPoint.y;
+          nTryX = sSpawnPoint.x;
+        }
+
+        ++nRetryCount;
+        pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nTryX, nTryY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, 10, 0);
+      } while (!pSpawnedMonster && nRetryCount < 0x14);
+
+      if (!pSpawnedMonster) {
+        pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnX, nSpawnY, nMonstatClassId, eD2MonsterAnimMode_ns::Neutral, 0xf, 0);
       }
     }
 
-    finish_spawn:
-    if (bSetResurrectFlag) {
+    if (pSpawnedMonster && bSetResurrectFlag) {
       pSpawnedMonster->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
     }
+
     return pSpawnedMonster;
 }
 
