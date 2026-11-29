@@ -120,32 +120,26 @@ static BOOL __stdcall SREG_InternalLoadEntry(char * pszSubKey, LPCSTR szValueNam
 
     SSTR::SStrPack(szKeyPath, pszSubKey, 0x104);
     if (!(byFlags & 4)) {
-      /* PHKEY phkResult for RegOpenKeyExA */ /* REGSAM samDesired for RegOpenKeyExA */ /* DWORD ulOptions for RegOpenKeyExA */ /* LPCSTR lpSubKey for RegOpenKeyExA */ /* HKEY hKey for RegOpenKeyExA */ dwErrCode = RegOpenKeyExA(HKEY_CURRENT_USER, szKeyPath, 0, 0x20019, &hKey);
+      dwErrCode = RegOpenKeyExA(HKEY_CURRENT_USER, szKeyPath, 0, 0x20019, &hKey);
       if (!dwErrCode) {
-        /* LPDWORD lpcbData for RegQueryValueExA */ /* LPBYTE lpData for RegQueryValueExA */ /* LPDWORD lpType for RegQueryValueExA */ /* LPDWORD lpReserved for RegQueryValueExA */ *pdwDataLen = dwBufSize;
-        /* LPCSTR lpValueName for RegQueryValueExA */ /* HKEY hKey for RegQueryValueExA */ dwErrCode = RegQueryValueExA(hKey, szValueName, (LPDWORD)0x0, pdwType, pbData, pdwDataLen);
-        /* HKEY hKey for RegCloseKey */ RegCloseKey(hKey);
-        if (!dwErrCode) {
-          return 1;
-        }
+        *pdwDataLen = dwBufSize;
+        dwErrCode = RegQueryValueExA(hKey, szValueName, (LPDWORD)0x0, pdwType, pbData, pdwDataLen);
+        RegCloseKey(hKey);
       }
     }
-    if (!(byFlags & 1)) {
-      /* PHKEY phkResult for RegOpenKeyExA */ /* REGSAM samDesired for RegOpenKeyExA */ /* DWORD ulOptions for RegOpenKeyExA */ /* LPCSTR lpSubKey for RegOpenKeyExA */ /* HKEY hKey for RegOpenKeyExA */ dwErrCode = RegOpenKeyExA(HKEY_LOCAL_MACHINE, szKeyPath, 0, 0x20019, &hKey);
-      if (dwErrCode) {
-        goto fail;
+    if (dwErrCode && !(byFlags & 1)) {
+      dwErrCode = RegOpenKeyExA(HKEY_LOCAL_MACHINE, szKeyPath, 0, 0x20019, &hKey);
+      if (!dwErrCode) {
+        *pdwDataLen = dwBufSize;
+        dwErrCode = RegQueryValueExA(hKey, szValueName, (LPDWORD)0x0, pdwType, pbData, pdwDataLen);
+        RegCloseKey(hKey);
       }
-
-      /* LPDWORD lpcbData for RegQueryValueExA */ /* LPBYTE lpData for RegQueryValueExA */ /* LPDWORD lpType for RegQueryValueExA */ /* LPDWORD lpReserved for RegQueryValueExA */ *pdwDataLen = dwBufSize;
-      /* LPCSTR lpValueName for RegQueryValueExA */ /* HKEY hKey for RegQueryValueExA */ dwErrCode = RegQueryValueExA(hKey, szValueName, (LPDWORD)0x0, pdwType, pbData, pdwDataLen);
-      /* HKEY hKey for RegCloseKey */ RegCloseKey(hKey);
     }
     if (!dwErrCode) {
       return 1;
     }
 
-    fail:
-    /* DWORD dwErrCode for SetLastError */ SetLastError(dwErrCode);
+    SetLastError(dwErrCode);
     return 0;
 }
 
