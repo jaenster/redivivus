@@ -19139,238 +19139,146 @@ D2UnitStrc * __fastcall DecideMephistoAlternateTarget(::SGAMEDATA * pGame, D2Uni
 // Server-side primary AI think function for the Mephisto act boss. Reads its AI state (dwArg0/1/2 in the D2AiGeneralStrc passed via pAiParam) plus current life%, distance to target and difficulty to pick the next action: melee, teleport-on-collision/range, or weighted-random cast among MonStats Skill1..6 (Sk*mode). Uses the unit RNG seed for all rolls. Mutates dwArg0 (skill-rotation counter), dwArg1 (sub-phase) and dwArg2 (next skill-state); issues moves/casts and schedules the next think via PlanNextAiMove. No return value.
 // 1.14d mac: 00296f68
 void __fastcall AITHINK_Fn1_Mephisto(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    uint32_t nSeedLowResult;
-    uint32_t nRoll100;
-    int nSeedHighPart;
-    BOOL bCarryFlag;
-    int64_t lSeedProduct;
-    D2SeedStrc sNewSeed;
-    int bCmdResult;
-    bCmdResult = pAiParam->bEngagedInCombat;
-    int currentDistance;
-    currentDistance = pAiParam->nDistanceToTarget;
-    D2UnitStrc* pTargetUnit;
-    pTargetUnit = pAiParam->pTarget;
-    D2AiGeneralStrc* pMephistoAi;
-    pMephistoAi = pAiParam->pMonsterAiGeneral;
-    D2MonStatsTxt* pMonStats;
-    pMonStats = pAiParam->pMonStats;
-    D2SeedStrc* pSeed;
-    pSeed = &pUnit->sSeed;
-    int32_t bCmdResult2;
-    bCmdResult2 = D2Common::Units::GetCurrentLifePercentage(pUnit);
-    int nDamagePct;
-    nDamagePct = (100 - bCmdResult2) / 5;
-    if (nDamagePct < 0) {
-      nDamagePct = 0;
+    int32_t nDistanceToTarget = pAiParam->nDistanceToTarget;
+    int32_t bEngagedInCombat = pAiParam->bEngagedInCombat;
+    D2UnitStrc* pTarget = pAiParam->pTarget;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    int32_t nLifePct = D2Common::Units::GetCurrentLifePercentage(pUnit);
+    int32_t nInjury = (100 - nLifePct) / 5;
+    if (nInjury < 0) {
+      nInjury = 0;
     }
 
-    uint32_t nSkillState;
-    nSkillState = pMephistoAi->dwArg2;
-    if (!bCmdResult) {
-      if (currentDistance > 0x14) {
-        nSkillState = 4;
-        goto dispatch_state;
-      }
-      if (!nSkillState) {
-        if (bCmdResult2 <= 0x14 && currentDistance < 5) {
-          sNewSeed = D2_SEED_NEXT(*pSeed);
-          *pSeed = sNewSeed;
-          if ((int32_t)(sNewSeed.nSeedLow % 100) < 0x28) {
-            nSkillState = 1;
-            goto dispatch_state;
-          }
-        }
-
-        sNewSeed = D2_SEED_NEXT(*pSeed);
-        *pSeed = sNewSeed;
-        if ((int)(sNewSeed.nSeedLow % 100) < nDamagePct + 0x32) {
-          lSeedProduct = (uint64_t)sNewSeed.nSeedLow * 0x6ac690c5;
-          nSeedHighPart = (int)((uint64_t)lSeedProduct >> 0x20);
-          nSeedLowResult = (uint32_t)lSeedProduct;
-          bCarryFlag = (uint32_t)((uint32_t)nSeedLowResult + (uint32_t)sNewSeed.nSeedHigh) < (uint32_t)nSeedLowResult;
-          nSeedLowResult += sNewSeed.nSeedHigh;
-          goto start_attack_sequence;
-        }
+    int32_t nState = pAiGeneral->dwArg2;
+    if (bEngagedInCombat) {
+      if ((int32_t)(D2_SeedRoll(pSeed) % 100) > pMonStats->aip[0][pGame->nDifficulty]) {
+        nState = 3;
       } else {
-        if (nSkillState <= 4) {
-          goto dispatch_state;
-        }
+        nState = 2;
+        pAiGeneral->dwArg0 = D2_SeedRoll(pSeed) % 3 + 3;
       }
-
-      sNewSeed = D2_SEED_NEXT(*pSeed);
-      nSkillState = 0;
-      *pSeed = sNewSeed;
-      if ((int32_t)(sNewSeed.nSeedLow % 100) < 0x41) {
-        sNewSeed = D2_SEED_NEXT_VAL(sNewSeed);
-        *pSeed = sNewSeed;
-        if ((int32_t)(sNewSeed.nSeedLow % 100) >= 0x41 && currentDistance <= 5) {
-          AITACTICS_SetPathOverrides(pUnit, 0, 0, '\x04');
-          MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTargetUnit, 7);
-          pMephistoAi->dwArg2 = 0;
-          return;
-        }
-
-        SetCombatStateAndApproachTarget(pGame, pUnit, pTargetUnit, 4, 0);
-        pMephistoAi->dwArg2 = 0;
-        return;
+    } else if (nDistanceToTarget > 20) {
+      nState = 4;
+    } else if (!nState) {
+      if (nLifePct <= 20 && nDistanceToTarget < 5 && (int32_t)(D2_SeedRoll(pSeed) % 100) < 40) {
+        nState = 1;
+      } else if ((int32_t)(D2_SeedRoll(pSeed) % 100) < nInjury + 50) {
+        nState = 2;
+        pAiGeneral->dwArg0 = D2_SeedRoll(pSeed) % 3 + 3;
+      } else {
+        goto approach_or_idle;
       }
-
-      bCmdResult2 = 10;
-      PlanNextAiMove(pGame, pUnit, bCmdResult2);
-      pMephistoAi->dwArg2 = nSkillState;
-      return;
     }
 
-    sNewSeed = D2_SEED_NEXT(*pSeed);
-    *pSeed = sNewSeed;
-    if ((int)(sNewSeed.nSeedLow % 100) > (int)pMonStats->aip[0][pGame->nDifficulty]) {
-      nSkillState = 3;
-    } else {
-      lSeedProduct = (uint64_t)sNewSeed.nSeedLow * 0x6ac690c5;
-      nSeedHighPart = (int)((uint64_t)lSeedProduct >> 0x20);
-      nSeedLowResult = (uint32_t)lSeedProduct;
-      bCarryFlag = (uint32_t)((uint32_t)nSeedLowResult + (uint32_t)sNewSeed.nSeedHigh) < (uint32_t)nSeedLowResult;
-      nSeedLowResult += sNewSeed.nSeedHigh;
-      start_attack_sequence:
-      pUnit->sSeed.nSeedHigh = nSeedHighPart + (uint32_t)bCarryFlag;
-      pSeed->nSeedLow = nSeedLowResult;
-      nSkillState = 2;
-      pMephistoAi->dwArg0 = nSeedLowResult % 3 + 3;
-    }
-
-    dispatch_state:
-    switch (nSkillState) {
+    switch (nState) {
       case 0:
-        nSkillState = 4;
-      bCmdResult2 = 5;
-      PlanNextAiMove(pGame, pUnit, bCmdResult2);
-      pMephistoAi->dwArg2 = nSkillState;
-      return;
-      case 1:
-        nSkillState = 0;
-      AITACTICS_SetPathOverrides(pUnit, 0, 0x32, '\0');
-      bCmdResult2 = WalkTowardsUnitOffset(pGame, pUnit, pTargetUnit, '\b', 1);
-      if (bCmdResult2) {
-        pMephistoAi->dwArg2 = nSkillState;
-        return;
-      }
-      if (bCmdResult) {
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[2], (int)pMonStats->aSkill[2], pTargetUnit, 0, 0);
-        pMephistoAi->dwArg2 = 0;
-        return;
-      }
-
-      break;
-      case 3:
-        nSkillState = 0;
-      nRoll100 = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-      if ((int)nRoll100 < nDamagePct + 0x50) {
-        nRoll100 = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-        if ((int)nRoll100 < 0x50 - nDamagePct) {
-          AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTargetUnit);
-          pMephistoAi->dwArg2 = 0;
-          return;
-        }
-
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[2], (int)pMonStats->aSkill[2], pTargetUnit, 0, 0);
-        pMephistoAi->dwArg2 = 0;
-        return;
-      }
-
-      AITACTICS_SetPathOverrides(pUnit, 0, 0x32, '\0');
-      goto approach_or_wander;
-      case 4:
-        nSkillState = 0;
-      AITACTICS_SetPathOverrides(pUnit, 0, 0x32, '\0');
-      bCmdResult2 = WalkRandomOffsetAroundUnit(pGame, pUnit, pTargetUnit, 6);
-      if (bCmdResult2) {
-        pMephistoAi->dwArg2 = nSkillState;
-        return;
-      }
-
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
-      bCmdResult = MONSTERAI_CommandWalkToDistance(pGame, pUnit, pTargetUnit, 0xc, 6);
-      goto wander_if_move_failed;
-    }
-    int* pArg0Counter;
-    pArg0Counter = &pMephistoAi->dwArg0;
-    (*pArg0Counter)--;
-    if (!*pArg0Counter) {
-      nSkillState = 0;
-    }
-    if (!pMephistoAi->dwArg1) {
-      pMephistoAi->dwArg1 = 2;
-      approach_or_wander:
-      bCmdResult = SetCombatStateAndApproachTarget(pGame, pUnit, pTargetUnit, 3, 1);
-      wander_if_move_failed:
-      if (!bCmdResult) {
-        WalkRandomOffset(pGame, pUnit, 0xc);
-        pMephistoAi->dwArg2 = nSkillState;
-        return;
-      }
-      pMephistoAi->dwArg2 = nSkillState;
-      return;
-    }
-
-    pMephistoAi->dwArg1++;
-    pTargetUnit = DecideMephistoAlternateTarget(pGame, pUnit, pMonStats, pTargetUnit);
-    nSeedHighPart = 0;
-    bCmdResult = 0;
-    short int* pSkillSlot;
-    pSkillSlot = pMonStats->aSkill;
-    do {
-      if (*pSkillSlot < 0) {
+        nState = 4;
+        PlanNextAiMove(pGame, pUnit, 5);
         break;
-      }
+      case 1:
+        nState = 0;
+        AITACTICS_SetPathOverrides(pUnit, 0, 50, 0);
+        if (WalkTowardsUnitOffset(pGame, pUnit, pTarget, 8, 1)) {
+          break;
+        }
+        if (bEngagedInCombat) {
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[2], (eD2Skills)pMonStats->aSkill[2], pTarget, 0, 0);
+          break;
+        }
+        // fall through
+      case 2:
+        if (--pAiGeneral->dwArg0 == 0) {
+          nState = 0;
+        }
+        if (pAiGeneral->dwArg1) {
+          ++pAiGeneral->dwArg1;
+          pTarget = DecideMephistoAlternateTarget(pGame, pUnit, pMonStats, pTarget);
+          int32_t nSkillCount = 0;
+          short* pSkill = pMonStats->aSkill;
+          for (int32_t i = 0; i < 8; ++i) {
+            if (*pSkill < 0) {
+              break;
+            }
+            ++nSkillCount;
+            ++pSkill;
+          }
 
-      bCmdResult++;
-      nSeedHighPart++;
-      pSkillSlot++;
-    } while (bCmdResult < 8);
+          if (nSkillCount > 0) {
+            int32_t nChance = 100 / nSkillCount;
+            int32_t nRoll = D2_SeedRoll(pSeed) % 100;
+            BOOL bBlocked = FALSE;
+            if (pGame->nDifficulty > 0 && pTarget && D2Common::Units::TestCollisionWithUnit(pUnit, pTarget, 4)) {
+              bBlocked = TRUE;
+            }
+            if (pGame->nDifficulty > 0 && (bBlocked || nDistanceToTarget > 30)) {
+              SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[5], (eD2Skills)pMonStats->aSkill[5], pTarget, 0, 0);
+            } else if (nDistanceToTarget < 15 && nRoll < nChance && pGame->nDifficulty > 0) {
+              SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], (eD2Skills)pMonStats->aSkill[4], pTarget, 0, 0);
+            } else if (nRoll < 2 * nChance) {
+              SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[3], (eD2Skills)pMonStats->aSkill[3], pTarget, 0, 0);
+            } else if (nRoll < 3 * nChance) {
+              SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (eD2Skills)pMonStats->aSkill[1], pTarget, 0, 0);
+            } else {
+              SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (eD2Skills)pMonStats->aSkill[0], pTarget, 0, 0);
+            }
+          } else {
+            WalkRandomOffset(pGame, pUnit, 6);
+          }
 
-    if (nSeedHighPart > 0) {
-      BOOL bCollideWithWall;
-      bCmdResult = (int)(100 / nSeedHighPart);
-      sNewSeed = D2_SEED_NEXT(*pSeed);
-      *pSeed = sNewSeed;
-      nSeedLowResult = sNewSeed.nSeedLow % 100;
-      bCarryFlag = FALSE;
-      if (pGame->nDifficulty > 0) {
-        if (pTargetUnit) {
-          bCollideWithWall = D2Common::Units::TestCollisionWithUnit(pUnit, pTargetUnit, 4);
-          if (bCollideWithWall) {
-            bCarryFlag = TRUE;
+          if ((int32_t)(D2_SeedRoll(pSeed) % 100) < 50 - nInjury) {
+            pAiGeneral->dwArg1 = 0;
+          }
+        } else {
+          pAiGeneral->dwArg1 = 2;
+          if (!SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 3, 1)) {
+            WalkRandomOffset(pGame, pUnit, 12);
           }
         }
-        if (pGame->nDifficulty > 0 && (bCarryFlag || currentDistance > 0x1e)) {
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[5], (int)pMonStats->aSkill[5], pTargetUnit, 0, 0);
-          goto roll_approach_next_think;
+        break;
+      case 3:
+        nState = 0;
+        if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < nInjury + 80) {
+          if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 80 - nInjury) {
+            AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+          } else {
+            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[2], (eD2Skills)pMonStats->aSkill[2], pTarget, 0, 0);
+          }
+        } else {
+          AITACTICS_SetPathOverrides(pUnit, 0, 50, 0);
+          if (!SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 3, 1)) {
+            WalkRandomOffset(pGame, pUnit, 12);
+          }
         }
-      }
-      if (currentDistance < 0xf && (int)nSeedLowResult < bCmdResult && pGame->nDifficulty > 0) {
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], (int)pMonStats->aSkill[4], pTargetUnit, 0, 0);
-      } else if ((int)nSeedLowResult < bCmdResult * 2) {
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[3], (int)pMonStats->aSkill[3], pTargetUnit, 0, 0);
-      } else if ((int)nSeedLowResult < bCmdResult * 3) {
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (int)pMonStats->aSkill[1], pTargetUnit, 0, 0);
-      } else {
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pTargetUnit, 0, 0);
-      }
-    } else {
-      WalkRandomOffset(pGame, pUnit, 6);
+        break;
+      case 4:
+        nState = 0;
+        AITACTICS_SetPathOverrides(pUnit, 0, 50, 0);
+        if (!WalkRandomOffsetAroundUnit(pGame, pUnit, pTarget, 6)) {
+          GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+          if (!MONSTERAI_CommandWalkToDistance(pGame, pUnit, pTarget, 12, 6)) {
+            WalkRandomOffset(pGame, pUnit, 12);
+          }
+        }
+        break;
+      default:
+      approach_or_idle:
+        nState = 0;
+        if ((int32_t)(D2_SeedRoll(pSeed) % 100) < 65) {
+          if ((int32_t)(D2_SeedRoll(pSeed) % 100) < 65 || nDistanceToTarget > 5) {
+            SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 4, 0);
+          } else {
+            AITACTICS_SetPathOverrides(pUnit, 0, 0, 4);
+            MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 7);
+          }
+        } else {
+          PlanNextAiMove(pGame, pUnit, 10);
+        }
+        break;
     }
 
-    roll_approach_next_think:
-    sNewSeed = D2_SEED_NEXT(*pSeed);
-    *pSeed = sNewSeed;
-    if ((int)(sNewSeed.nSeedLow % 100) < 0x32 - nDamagePct) {
-      pMephistoAi->dwArg1 = 0;
-      pMephistoAi->dwArg2 = nSkillState;
-      return;
-    }
-
-    pMephistoAi->dwArg2 = nSkillState;
+    pAiGeneral->dwArg2 = nState;
 }
 
 // Spawns one Uber minion for an Uber boss (Tristram event). Builds a 16-entry table: indices 0-7 map to monster class IDs 0x2D5-0x2DA (Uber minion types), indices 8-15 all map to mode 8. Selects a random index (seed & 7), picks the corresponding class and mode, then calls SpawnMonster. Grants the spawned unit UNITFLAG_NOXP and STATE_uberminion. If no anchor unit is supplied, spawns relative to pUnit itself.
