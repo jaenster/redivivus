@@ -826,66 +826,52 @@ BOOL __fastcall OBJOP_ExplodingTrap(D2ObjectOperateFnArg * pOperation) {
 // Object-operate handler that opens or closes a door unit, enforcing a 500ms tick debounce. Reads the victim's current anim mode: Walk/TownNeutral → check open-collision; if clear, block the path and set mode 0 (open); if blocked in both states and not TownNeutral, set mode 5 (close). TownWalk → check equipment restrictions; if locked, play sound and return. Death → remove collision and set mode 2. Updates dwTickCount on any mode change.
 // 1.14d mac: 001f154a
 BOOL __fastcall OBJOP_ToggleDoor(D2ObjectOperateFnArg * pOperation) {
-    eCollisionFlags nCollisionClose;
-    BOOL nEquipCheckResult;
-    POINT ptCoords;
-    eD2ObjectAnimMode eAnimMode;
-    int32_t nNewAnimMode;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim);
+    POINT ptCoords;
     D2Common::Units::GetCoords(pOperation->sArg.pVictim, &ptCoords);
     uint32_t nSizeX = D2Common::Units::GetUnitSizeX(pOperation->sArg.pVictim);
     uint32_t nSizeY = D2Common::Units::GetUnitSizeY(pOperation->sArg.pVictim);
     DWORD dwTickNow = GetTickCount();
-    D2UnitStrc* pVictimUnit = pOperation->sArg.pVictim;
-    if (!pVictimUnit) {
-      eAnimMode = eD2ObjectAnimMode_ns::Neutral;
-    } else {
-      eAnimMode = pVictimUnit->eAnimMode.eObjectMode;
-    }
-    if (!(dwTickNow >= pVictimUnit->dwTickCount + 500 && true)) {
+    uint32_t eAnimMode = !pOperation->sArg.pVictim ? eD2ObjectAnimMode_ns::Neutral : pOperation->sArg.pVictim->eAnimMode.eObjectMode;
+    if (dwTickNow < pOperation->sArg.pVictim->dwTickCount + 500) {
       return 1;
     }
 
     switch (eAnimMode) {
       case Special4:
-        nEquipCheckResult = ITEMS::ItemMode::ITEMMODE_ConsumeKey(pOperation->sArg.pGame, pOperation->pAttacker);
-      if (!nEquipCheckResult) {
-        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x16, pOperation->pAttacker);
-        return 1;
-      }
-
+        if (!ITEMS::ItemMode::ITEMMODE_ConsumeKey(pOperation->sArg.pGame, pOperation->pAttacker)) {
+          UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x16, pOperation->pAttacker);
+          return 1;
+        }
+        // fall through
       case eD2ObjectAnimMode_ns::Neutral:
         D2Common::Units::RemoveCollision_Vector(pOperation->sArg.pVictim);
-      nNewAnimMode = 2;
-      break;
-      case Opened:
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
+        pOperation->sArg.pVictim->dwTickCount = dwTickNow;
+        return 1;
 
+      case Opened:
       case Special3:
-        nCollisionClose = D2Common::Collision::CheckCollision_Vector(pRoom, ptCoords.x, ptCoords.y, nSizeX, nSizeY, 0x8180);
-      if (nCollisionClose == COLBIT_NONE) {
-        D2Common::Units::BlockCollisionPath(pOperation->sArg.pVictim, pRoom, ptCoords.x, ptCoords.y);
-        nNewAnimMode = 0;
-      } else {
-        nCollisionClose = D2Common::Collision::CheckCollision_Vector(pRoom, ptCoords.x, ptCoords.y, nSizeX, nSizeY, 0x8000);
-        if (nCollisionClose != COLBIT_NONE) {
+        if (!D2Common::Collision::CheckCollision_Vector(pRoom, ptCoords.x, ptCoords.y, nSizeX, nSizeY, 0x8180)) {
+          D2Common::Units::BlockCollisionPath(pOperation->sArg.pVictim, pRoom, ptCoords.x, ptCoords.y);
+          D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 0);
+          pOperation->sArg.pVictim->dwTickCount = dwTickNow;
+          return 1;
+        }
+
+        if (!D2Common::Collision::CheckCollision_Vector(pRoom, ptCoords.x, ptCoords.y, nSizeX, nSizeY, 0x8000)) {
+          if (eAnimMode != Special3) {
+            D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 5);
+            pOperation->sArg.pVictim->dwTickCount = dwTickNow;
+            break;
+          }
+        } else {
           D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 4);
           pOperation->sArg.pVictim->dwTickCount = dwTickNow;
           return 1;
         }
-        if (eAnimMode == Special3) {
-          return 1;
-        }
-
-        nNewAnimMode = 5;
-      }
-
-      break;
-      default:
-        return 1;
     }
 
-    D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, nNewAnimMode);
-    pOperation->sArg.pVictim->dwTickCount = dwTickNow;
     return 1;
 }
 
