@@ -4795,56 +4795,22 @@ int __fastcall MISSMODE_SrvDoFn03_StationaryCloud(::SGAMEDATA * pGame, D2UnitStr
 // Server-side missile per-frame update function (SrvDoFunc index 5): handles looping/sub-animation frame cycling for missiles that use SubStart/SubStop animation ranges. Registers a width-based collision entry each frame. When the frame reaches SubStart-1, picks a random sub-frame in [SubStart,SubStop) via the missile's PRNG; on SubStart itself, rewinds to SubStart-3; otherwise decrements the frame by 2 (floored at 0). Delegates to Missiles_SrvDoFunc_001 for the base per-frame logic.
 // 1.14d mac: 001ccf9d
 int __fastcall MISSMODE_SrvDoFn05_FireWall(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2MissilesTxt* pMissilesTxt;
-    int nGfxFrame;
-    int32_t nUnitPosY;
-    int32_t nUnitPosX = 0;
-    if (!pUnit || (nGfxFrame = pUnit->nClassId , nGfxFrame < 0) || nGfxFrame >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize || (pMissilesTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nGfxFrame , !pMissilesTxt)) {
-      nGfxFrame = MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
-      return nGfxFrame;
+    D2MissilesTxt* pMissilesTxt = GetMissilesTxtInline(GetClassIdInline(pUnit));
+    if (!pMissilesTxt) {
+      return MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    nGfxFrame = pUnit->nGfxCurrentFrame >> 8;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nUnitPosY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitPosY = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nUnitPosX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitPosX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    }
-
-    D2Common::Collision::AddCollision_Width(D2Common::Units::UNITS_GetRoom(pUnit), nUnitPosX, nUnitPosY, D2Common::Units::GetUnitSizeX(pUnit), 0x40);
+    int nGfxFrame = pUnit->nGfxCurrentFrame >> 8;
+    D2Common::Collision::AddCollision_Width(D2Common::Units::UNITS_GetRoom(pUnit), GetUnitXInline(pUnit), GetUnitYInline(pUnit), D2Common::Units::GetUnitSizeX(pUnit), 0x40);
     if (nGfxFrame == pMissilesTxt->SubStart - 1) {
-      uint32_t nRandOffset;
-      nRandOffset = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, (uint32_t)pMissilesTxt->SubStop - (uint32_t)pMissilesTxt->SubStart);
-      pUnit->nGfxCurrentFrame = nRandOffset + nGfxFrame << 8;
-      nGfxFrame = MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
-      return nGfxFrame;
-    }
-
-    uint8_t bySubStart = pMissilesTxt->SubStart;
-    uint32_t nCurFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
-    if (nCurFrame == bySubStart) {
-      pUnit->nGfxCurrentFrame = (bySubStart - 3) * 0x100;
-      nGfxFrame = MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
-      return nGfxFrame;
-    }
-
-    nUnitPosX = D2Common::Units::Missile::GetCurrentFrame(pUnit);
-    if (nUnitPosX < (int)(uint32_t)pMissilesTxt->SubStart) {
-      nGfxFrame += -2;
+      pUnit->nGfxCurrentFrame = (nGfxFrame + D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, pMissilesTxt->SubStop - pMissilesTxt->SubStart)) << 8;
+    } else if (D2Common::Units::Missile::GetCurrentFrame(pUnit) == pMissilesTxt->SubStart) {
+      pUnit->nGfxCurrentFrame = (pMissilesTxt->SubStart - 3) << 8;
+    } else if (D2Common::Units::Missile::GetCurrentFrame(pUnit) < pMissilesTxt->SubStart) {
+      nGfxFrame -= 2;
       if (nGfxFrame < 0) {
         nGfxFrame = 0;
       }
-
       pUnit->nGfxCurrentFrame = nGfxFrame << 8;
     }
 
