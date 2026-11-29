@@ -2978,7 +2978,7 @@ export interface NS_D2Client_UI_Dialog<T extends Tier> {
     readonly "INPUT_DialogNavigateUp": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INPUT_DialogPageDown": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INPUT_DialogPageUp": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
-    readonly "UI_ScrollNpcMenuList": EngineFunction<(this: void, nScrollDelta: number, pDialog: P<T, "D2DialogStrc"> | undefined) => void>;
+    readonly "UI_ScrollNpcMenuList": EngineFunction<(this: void, pDialog: P<T, "D2DialogStrc"> | undefined, nScrollDelta: number) => void>;
     readonly "Unreferenced_004b7bc0": EngineFunction<(this: void, pDialog: P<T, "D2DialogStrc"> | undefined) => void>;
     readonly "Unreferenced_004b8590": EngineFunction<(this: void, pDialog: P<T, "D2DialogStrc"> | undefined, nIndex: number) => P<T, "D2DialogStringData"> | undefined>;
     readonly "Unreferenced_004b85b0": EngineFunction<(this: void, pDialog: P<T, "D2DialogStrc"> | undefined, pRect: P<T, "RECT"> | undefined) => void>;

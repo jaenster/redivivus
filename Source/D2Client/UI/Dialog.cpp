@@ -141,7 +141,7 @@ D2DialogStrc * __stdcall DIALOG_GetActualDialog() {
 }
 
 // 1.14d mac: 000a41f4
-static void UI_ScrollNpcMenuList(int32_t nScrollDelta, D2DialogStrc * pDialog) {
+static void UI_ScrollNpcMenuList(D2DialogStrc * pDialog, int32_t nScrollDelta) {
     if (pDialog->nClickableCount <= 1) {
       return;
     }
@@ -443,42 +443,36 @@ void __stdcall INPUT_DialogEscapeKey(D2UIMouseMsgStrc * pMsg) {
     DIALOG_HandleEscapeKeyEvent((uint32_t)!pDialogActual->dwExtraParam2, pMsg);
 }
 
+// Offers the wheel message to each widget of the dialog in turn; true once one handles it.
+static D2_FORCEINLINE bool DIALOG_DispatchMouseWheel(D2DialogSubStrc* pDialogSub, D2UIMouseMsgStrc* pMsg) {
+    for (; pDialogSub; pDialogSub = pDialogSub->pNext) {
+      if (pDialogSub->pWidget && pDialogSub->pWidget->pVtable->OnMouseWheel(pDialogSub->pWidget, pMsg) == 1) {
+        return true;
+      }
+    }
+
+    return false;
+}
+
 // 1.14d mac: 000a4132
 void __stdcall INPUT_DialogMouseWheel(D2UIMouseMsgStrc * pMsg) {
-    int nSubResult;
-    int nScrollTicks;
-    int32_t nErrorCode;
-    int nScrollSign;
-    D2DialogSubStrc* pDialogSub;
-    D2DialogStrc* pDialog = gpDialogActual;
     short int wWheelDelta = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam);
     if (wWheelDelta) {
-      ::UIWidget* self;
-      nScrollSign = (int)wWheelDelta >> 0x1f;
-      nScrollTicks = (int)wWheelDelta / 0x78 + nScrollSign;
-      if (nScrollTicks != nScrollSign) {
+      int nScrollTicks = wWheelDelta / 0x78;
+      if (nScrollTicks) {
+        D2DialogStrc* pDialog = gpDialogActual;
         if (!gpDialogActual) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
           exit(-1);
         }
-
-        for (pDialogSub = gpDialogActual->pDialogSub; pDialogSub; pDialogSub = pDialogSub->pNext) {
-          self = pDialogSub->pWidget;
-          if (self) {
-            nSubResult = self->pVtable->OnMouseWheel(self, pMsg);
-            if (nSubResult == 1) {
-              return;
-            }
-          }
+        if (DIALOG_DispatchMouseWheel(gpDialogActual->pDialogSub, pMsg)) {
+          return;
         }
-
-        if (nScrollTicks - nScrollSign > 0) {
-          nErrorCode = -1;
+        if (nScrollTicks > 0) {
+          UI_ScrollNpcMenuList(pDialog, -1);
         } else {
-          nErrorCode = 1;
+          UI_ScrollNpcMenuList(pDialog, 1);
         }
-
-        UI_ScrollNpcMenuList(nErrorCode, pDialog);
       }
     }
 
@@ -533,7 +527,7 @@ void __stdcall INPUT_DialogNavigateUp(D2UIMouseMsgStrc * pMsg) {
     while (true) {
       ::UIWidget* self;
       if (!pDialogSub) {
-        UI_ScrollNpcMenuList(-1, pDialog);
+        UI_ScrollNpcMenuList(pDialog, -1);
         return;
       }
 
@@ -565,7 +559,7 @@ void __stdcall INPUT_DialogNavigateDown(D2UIMouseMsgStrc * pMsg) {
     while (true) {
       ::UIWidget* self;
       if (!pDialogSub) {
-        UI_ScrollNpcMenuList(1, pDialog);
+        UI_ScrollNpcMenuList(pDialog, 1);
         return;
       }
 
@@ -597,7 +591,7 @@ void __stdcall INPUT_DialogPageUp(D2UIMouseMsgStrc * pMsg) {
     while (true) {
       ::UIWidget* self;
       if (!pDialogSub) {
-        UI_ScrollNpcMenuList(-1, pDialog);
+        UI_ScrollNpcMenuList(pDialog, -1);
         return;
       }
 
@@ -629,7 +623,7 @@ void __stdcall INPUT_DialogPageDown(D2UIMouseMsgStrc * pMsg) {
     while (true) {
       ::UIWidget* self;
       if (!pDialogSub) {
-        UI_ScrollNpcMenuList(1, pDialog);
+        UI_ScrollNpcMenuList(pDialog, 1);
         return;
       }
 
