@@ -177,11 +177,11 @@ template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Clear() {
 }
 
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::DeleteNode(::StringEntryNode * pNode) {
-    TSLink<::StringEntryNode>* pNextBucketSlot = !pNode ? &this->tFullList.m_terminator : (TSLink<::StringEntryNode>*)((intptr_t)&pNode->m_hashval + this->tFullList.m_linkoffset);
-    intptr_t pNextLink = pNextBucketSlot->m_next;
+    TSLink<::StringEntryNode>* pLink = pNode ? (TSLink<::StringEntryNode>*)((intptr_t)&pNode->m_hashval + this->tFullList.m_linkoffset) : &this->tFullList.m_terminator;
+    ::StringEntryNode* pNextNode = (::StringEntryNode*)(pLink->m_next <= 0 ? 0 : pLink->m_next);
     this->Unlink(pNode);
     this->pVtable->InternalDelete(this, pNode);
-    return (::StringEntryNode*)(pNextLink <= 0 ? 0 : pNextLink);
+    return pNextNode;
 }
 
 template<> void TSExplicitList<StringEntryNode, -572662307>::Destructor() {
@@ -383,11 +383,11 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr
 }
 
 template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::DeleteNode(::StringEntryNode * pNode) {
-    TSLink<::StringEntryNode>* pNextLink = !pNode ? &this->m_terminator : (TSLink<::StringEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
-    intptr_t uNextEntry = pNextLink->m_next;
+    TSLink<::StringEntryNode>* pLink = pNode ? (TSLink<::StringEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset) : &this->m_terminator;
+    ::StringEntryNode* pNextNode = (::StringEntryNode*)(pLink->m_next <= 0 ? 0 : pLink->m_next);
     pNode->Destructor();
     Storm::Source::SMem::SMemFree(pNode, D2Common::Chat::Ignorelist::StringEntryNode::s___AUStringEntryNode___0074364c, -2, 0);
-    return (::StringEntryNode*)(uNextEntry <= 0 ? 0 : uNextEntry);
+    return pNextNode;
 }
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<StringEntryNode, -572662307> that no member owns
