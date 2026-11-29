@@ -1141,31 +1141,28 @@ void __stdcall AUTOMAP_SaveCurrentLayer() {
 // @sourcefile .\UI\automap.cpp
 // 1.14d mac: 0009afa3
 void __stdcall AUTOMAP_FreeCurrentLayerCells() {
-    D2AutomapLayerStrc* pSavedLayer = sgpAutomapLayerEx;
-    D2AutomapStrc* pMemoryToFree = sgpAutomapCellList;
-    if (!sgpAutomapLayerEx) {
+    D2AutomapLayerStrc* pLayer = sgpAutomapLayerEx;
+    if (!pLayer) {
       return;
     }
 
-    while (true) {
-      D2AutomapStrc* pNextCell;
-      sgpAutomapLayerEx = pSavedLayer;
-      if (!pMemoryToFree) {
-        break;
-      }
+    D2AutomapStrc* pCell = sgpAutomapCellList;
+    if (pCell) {
+      do {
+        D2AutomapStrc* pFree = pCell;
+        pCell = pCell->pNext;
+        D2_FREE_AT(pFree, ".\\UI\\automap.cpp", 0x51e);
+      } while (pCell);
 
-      pNextCell = pMemoryToFree->pNext;
-      D2_FREE_AT(pMemoryToFree, ".\\UI\\automap.cpp", 0x51e);
-      pSavedLayer = sgpAutomapLayerEx;
-      pMemoryToFree = pNextCell;
+      pLayer = sgpAutomapLayerEx;
     }
 
     sgpAutomapCellList = 0;
     nAutomapCellListSize = 0;
-    pSavedLayer->pFloors = 0;
-    pSavedLayer->pWalls = 0;
-    pSavedLayer->pObjects = 0;
-    pSavedLayer->pExtras = 0;
+    pLayer->pFloors = 0;
+    pLayer->pWalls = 0;
+    pLayer->pObjects = 0;
+    pLayer->pExtras = 0;
 }
 
 static void __stdcall AUTOMAP_InvalidateLayerEntry(int32_t nEntryOffset, HANDLE hFile, uint32_t * pLayerOffsets) {
@@ -1429,18 +1426,19 @@ void __stdcall AUTOMAP_AllocLayer(int32_t nLayer) {
 // 1.14d mac: 00097f65
 static D2AutomapLayerStrc * AUTOMAP_AddLayer(int32_t nLayer) {
     D2AutomapLayerStrc* pLayer;
-    D2AutomapLayerStrc* spAutomap;
     for (pLayer = sgpAutomapLayer; pLayer; pLayer = pLayer->pNext) {
       if (pLayer->nLayer == nLayer) {
         goto switch_to_layer;
       }
     }
 
-    pLayer = D2_NEW_AT(D2AutomapLayerStrc, ".\\UI\\automap.cpp", 0x5ed);
-    memset(pLayer, 0, sizeof(*pLayer));
-    pLayer->nLayer = nLayer;
-    pLayer->pNext = sgpAutomapLayer;
-    sgpAutomapLayer = pLayer;
+    D2AutomapLayerStrc* pNew = D2_NEW_AT(D2AutomapLayerStrc, ".\\UI\\automap.cpp", 0x5ed);
+    memset(&pNew->fSaved, 0, offsetof(D2AutomapLayerStrc, pNext) - offsetof(D2AutomapLayerStrc, fSaved));
+    D2AutomapLayerStrc* pHead = sgpAutomapLayer; // steer-ok: the asm reads the list head before it stores nLayer
+    pNew->nLayer = nLayer;
+    pNew->pNext = pHead;
+    sgpAutomapLayer = pNew;
+    pLayer = pNew;
     switch_to_layer:
     if (pLayer != sgpAutomapLayerEx) {
       AUTOMAP_SaveCurrentLayer();
