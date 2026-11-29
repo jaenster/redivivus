@@ -1290,47 +1290,38 @@ BOOL __fastcall ITEMMOD_RollRareAffixes(D2UnitStrc * pUnit, D2ItemGenContextStrc
 // Returns the book-table index for a scroll or tome item. Fetches the global book table via TXT_Books_GetTableInfo; looks up the item's class code in that table, matching either the book code (nParam==0) or the scroll code (nParam!=0). Returns the matched index, or the total book count if not found, or -1 if the table is null.
 // 1.14d mac: 001c97d4
 int32_t __fastcall ITEMMOD_GetScrollBookIndex(D2UnitStrc * pUnit, int32_t bMatchScrollCode) {
-    uint32_t nItemTxtIdx;
     D2BooksTableStrc* pBookTableInfo = D2Common::DATATBLS::ItemTbls::TXT_Books_GetTableInfo();
-    if (!pUnit) {
-      nItemTxtIdx = -1;
-    } else {
-      nItemTxtIdx = pUnit->nClassId;
-    }
-
-    D2ItemsTxt* pDVar4 = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemTxtIdx);
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit ? -1 : pUnit->nClassId);
     if (!pBookTableInfo) {
       return -1;
     }
-    if (!(pDVar4 && pBookTableInfo->pTable)) {
+
+    if (!pItemsTxt) {
       return pBookTableInfo->nSize;
     }
 
-    int nBookCount = pBookTableInfo->nSize;
-    int iBookEntry = 0;
-    if (nBookCount <= 0) {
-      return nBookCount;
+    if (!pBookTableInfo->pTable) {
+      return pBookTableInfo->nSize;
     }
 
-    char* pcVar1 = pBookTableInfo->pTable->bookspellcode;
-    while (true) {
-      int nBookCode = !bMatchScrollCode ? *(int*)pcVar1 : *(int*)(pcVar1 - 4);
-      if (pDVar4->dwCode == nBookCode) {
+    int nIndex = -1;
+    for (int i = 0; i < pBookTableInfo->nSize; ++i) {
+      if (bMatchScrollCode) {
+        if (pItemsTxt->dwCode == *(uint32_t*)pBookTableInfo->pTable[i].scrollspellcode) {
+          nIndex = i;
+          break;
+        }
+      } else if (pItemsTxt->dwCode == *(uint32_t*)pBookTableInfo->pTable[i].bookspellcode) {
+        nIndex = i;
         break;
       }
-
-      iBookEntry++;
-      pcVar1 += 0x20;
-      if (iBookEntry >= nBookCount) {
-        return nBookCount;
-      }
     }
 
-    if (iBookEntry < 0) {
-      return nBookCount;
+    if (nIndex < 0) {
+      nIndex = pBookTableInfo->nSize;
     }
 
-    return iBookEntry;
+    return nIndex;
 }
 
 // Selects and applies a set-item affix to pUnit during item generation. Builds a weighted candidate list from pTxtSetItems entries whose item code, level, and version match the item; if pItemGenContext->dwFileIndex (1-based) names a matching set item it is used directly, otherwise one is chosen by weighted random from the item's seed. Calls ApplyRuneAndGemStats(4) to stamp the set stats. Returns 1 on success, 0 if no candidate found.
