@@ -2305,90 +2305,68 @@ void __fastcall OBJECT_PopulateRoomObjects(::SGAMEDATA * pGame, D2RoomStrc * pRo
     // Static local variables (originally global data)
     static uint8_t gbObjectPopulateInitialized = 0x2; D2_STATIC_GUARD(gbObjectPopulateInitialized, "D2Game::Objects::OBJECT_PopulateRoomObjects::gbObjectPopulateInitialized");
 
-    D2ObjectRngStrc* pObjRng;
-    D2ObjectsTxt* pObjectsTxt;
-    D2ObjGroupTxt* pObjGroupTxt;
-    int nGroupEntry;
-    D2SeedStrc* pRoomSeed;
-    uint32_t nObjGrpId;
-    int nGrpEntryIdx;
-    int nSeedRoll;
-    int nObjGrpSlot;
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevelId);
+    D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
     if (!pLevelsTxt) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbec);
       exit(-1);
     }
 
-    BOOL bBadCodePtr = OBJECT_PopulateRoomSpecialObjects(pGame, pLevelsTxt, pRoom);
-    if (!bBadCodePtr) {
+    if (!OBJECT_PopulateRoomSpecialObjects(pGame, pLevelsTxt, pRoom)) {
       return;
     }
-    if (pRoom) {
-      pRoomSeed = &pRoom->sSeed;
-      nObjGrpSlot = 0;
-    } else {
-      pRoomSeed = 0;
-      nObjGrpSlot = 0;
-    }
 
-    do {
-      uint32_t DVar1;
-      nObjGrpId = (uint32_t)(uint8_t)pLevelsTxt->ObjGrp[nObjGrpSlot];
-      DVar1 = D2_SeedRoll(pRoomSeed);
-      nGrpEntryIdx = DVar1 % 100;
-      eLevelId = D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom);
-      pObjRng = ObjectsRgn::GetObjectLevelRng(pGame, eLevelId);
-      if (pObjRng->nLevelRooms > 0 && 0x60 < (pObjRng->pad_0x4 << 7) / pObjRng->nLevelRooms && !pObjRng->pad_0x10) {
-        pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjGrpId);
-        if (pObjectsTxt->SubClass != '\0') {
-          nGrpEntryIdx = 100;
-        }
+    D2SeedStrc* pRoomSeed = pRoom ? &pRoom->sSeed : nullptr;
+    for (int i = 0; i < 8; ++i) {
+      const int nObjGrpId = (uint8_t)pLevelsTxt->ObjGrp[i];
+      int nProbability = D2_SeedRoll(pRoomSeed) % 100;
+
+      D2ObjectRngStrc* pObjRng = ObjectsRgn::GetObjectLevelRng(pGame, D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom));
+      if (pObjRng->nLevelRooms > 0 && (pObjRng->pad_0x4 << 7) / pObjRng->nLevelRooms > 0x60 && !pObjRng->pad_0x10
+          && D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjGrpId)->SubClass) {
+        nProbability = 100;
       }
-      if (nObjGrpId && nGrpEntryIdx <= (int)(uint32_t)(uint8_t)pLevelsTxt->ObjPrb[nObjGrpSlot]) {
-        pObjGroupTxt = D2Common::DATATBLS::ObjectTbls::DATATBLS_GetObjGroupTxtRecord(nObjGrpId);
+
+      if (nObjGrpId && nProbability <= (uint8_t)pLevelsTxt->ObjPrb[i]) {
+        D2ObjGroupTxt* pObjGroupTxt = D2Common::DATATBLS::ObjectTbls::DATATBLS_GetObjGroupTxtRecord(nObjGrpId);
         if (!pObjGroupTxt) {
           return;
         }
 
-        nGroupEntry = 0;
-        DVar1 = D2_SeedRoll(pRoomSeed);
-        nSeedRoll = 0;
-        while (nObjGrpId = pObjGroupTxt->dwId[nGroupEntry]) {
-          nSeedRoll += (uint32_t)pObjGroupTxt->nProbability[nGroupEntry];
-          pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjGrpId);
-          if ((int)(DVar1 % 100) < nSeedRoll && pObjectsTxt->Gore <= gbObjectPopulateInitialized) {
+        const int nRoll = D2_SeedRoll(pRoomSeed) % 100;
+        int nProbAccum = 0;
+        for (int j = 0; j < 8; ++j) {
+          const uint32_t nObjClassId = pObjGroupTxt->dwId[j];
+          if (!nObjClassId) {
+            break;
+          }
+
+          nProbAccum += pObjGroupTxt->nProbability[j];
+          D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjClassId);
+          if (nRoll < nProbAccum && pObjectsTxt->Gore <= gbObjectPopulateInitialized) {
             if (pObjectsTxt->PopulateFn >= 10) {
               Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc43);
               exit(-1);
             }
+
             if (OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn]) {
-              /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn]);
-              if (bBadCodePtr) {
+              if (IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])) {
                 Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc46);
                 exit(-1);
               }
-              if (pObjGroupTxt->nDensity[nGroupEntry] >= 0x80) {
+
+              if (pObjGroupTxt->nDensity[j] >= 0x80) {
                 Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc47);
                 exit(-1);
               }
 
-              (*OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])(pGame, pRoom, pObjGroupTxt->nDensity[nGroupEntry], nObjGrpId, 100);
+              (*OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])(pGame, pRoom, pObjGroupTxt->nDensity[j], nObjClassId, 100);
             }
 
             break;
           }
-
-          nGroupEntry++;
-          if (nGroupEntry >= 8) {
-            break;
-          }
         }
       }
-
-      nObjGrpSlot++;
-    } while (nObjGrpSlot < 8);
+    }
 }
 
 void __fastcall OBJECT_CallPopulateFn(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nObjectClassId) {
