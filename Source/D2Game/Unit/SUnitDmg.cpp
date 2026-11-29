@@ -2991,7 +2991,7 @@ void __fastcall SKILL_CalculateDamageForEvent(::SGAMEDATA * pGame, D2UnitStrc * 
 }
 
 // Scales nExperience by the level-difference penalty between attacker and defender. When defender level > 24 and attacker is active, delegates to D2ApplyPercent with raw levels. Otherwise clamps the difference to 10 and looks up a penalty fraction from gaExperiencePenaultyHigherAttacker or gaExperiencePenaultyHigherDefender, then scales via D2ApplyPercent(exp, pct, 0x100). Returns unmodified experience when penalty is 0x100 (no penalty).
-static int32_t EXPERIENCE_ApplyLevelDiffPenaulty(int32_t nExperience, int32_t nDefenderLevel, int32_t nAttackerLevel) {
+static int32_t EXPERIENCE_ApplyLevelDiffPenaulty(int32_t nDefenderLevel, int32_t nExperience, int32_t nAttackerLevel) {
     // Static local variables (originally global data)
     static int gaExperiencePenaultyHigherDefender[11] = {
     0x100,
@@ -3108,11 +3108,10 @@ static uint32_t __stdcall CALC_Experience(::SGAMEDATA * pGame, uint32_t nBaseXp,
 
 // 1.14d mac: 00280d15
 static uint32_t __stdcall SERVER_CalculateExperienceForUnit(::SGAMEDATA * pGame, int32_t nKillerLevel, int32_t baseExperience, D2UnitStrc * pUnit, int32_t nPlayerLevel) {
-    eD2PlayerClassID ePlayerClass;
-    int32_t nXpAfterLevelPenalty;
     if (baseExperience > 0x7fffff) {
       baseExperience = 0x7fffff;
     }
+
     if (baseExperience <= 0) {
       return 1;
     }
@@ -3122,16 +3121,14 @@ static uint32_t __stdcall SERVER_CalculateExperienceForUnit(::SGAMEDATA * pGame,
       return 0;
     }
 
-    nXpAfterLevelPenalty = EXPERIENCE_ApplyLevelDiffPenaulty(baseExperience, nPlayerLevel, nKillerLevel);
-    uint32_t nXpAfterRatio = XP_ApplyLevelExpRatio(nPlayerLevel, nXpAfterLevelPenalty);
+    int nResult = EXPERIENCE_ApplyLevelDiffPenaulty(nPlayerLevel, baseExperience, nKillerLevel);
+    nResult = XP_ApplyLevelExpRatio(nPlayerLevel, nResult);
     int nPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_addexperience, 0);
     if (nPercent) {
-      nXpAfterLevelPenalty = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nXpAfterRatio, nPercent, 100);
-      nXpAfterRatio += nXpAfterLevelPenalty;
+      nResult += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nResult, nPercent, 100);
     }
 
-    nXpAfterRatio = CALC_Experience(pGame, nXpAfterRatio, pUnit, nPlayerLevel);
-    return nXpAfterRatio;
+    return CALC_Experience(pGame, nResult, pUnit, nPlayerLevel);
 }
 
 // 1.14d mac: 00281222
