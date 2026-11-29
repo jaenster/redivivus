@@ -284,18 +284,6 @@ BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlag
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t * pnOut) {
-    // Frame slots -276..-8 are ONE object: &dwDataLen is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      DWORD dwDataLen;
-      DWORD dwType;
-      int32_t* pnOutVal;
-      char valueBuf[256];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 268, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint32_t nParsed;
-    __frame0.pnOutVal = pnOut;
     D2_CHECKS_BEGIN;
     D2_CHECK(pTree);
     D2_CHECKS_ASSUME_(pTree);
@@ -308,28 +296,25 @@ BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t
     D2_CHECK(pnOut);
     D2_CHECKS_ASSUME_(pnOut);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    BOOL bReadOk;
-    *(uint32_t*)(char*)&__frame0.valueBuf &= -256;
-    bReadOk = SREG_InternalLoadEntry(pTree, pKey, byFlags, &__frame0.dwType, (LPBYTE)__frame0.valueBuf, 0x100, &__frame0.dwDataLen);
-    if (bReadOk) {
-      switch (__frame0.dwType) {
-        case 1:
-          {
-            nParsed = strtoul(__frame0.valueBuf, nullptr, 0);
-            *__frame0.pnOutVal = nParsed;
-            break;
-          }
-        case 4:
-          {
-            *__frame0.pnOutVal = *(uint32_t*)(char*)&__frame0.valueBuf;
-            break;
-          }
-      }
-
-      return 1;
+    DWORD dwType;
+    char szBuffer[256];
+    DWORD dwDataLen;
+    szBuffer[0] = '\0';
+    if (!SREG_InternalLoadEntry(pTree, pKey, byFlags, &dwType, (LPBYTE)szBuffer, 0x100, &dwDataLen)) {
+      return 0;
     }
 
-    return 0;
+    switch (dwType) {
+      case 4: // REG_DWORD
+        *pnOut = *(int32_t*)szBuffer;
+        break;
+
+      case 1: // REG_SZ
+        *pnOut = strtoul(szBuffer, nullptr, 0);
+        break;
+    }
+
+    return 1;
 }
 
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegSaveData"
