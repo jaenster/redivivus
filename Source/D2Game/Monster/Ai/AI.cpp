@@ -13680,43 +13680,30 @@ void __fastcall AITHINK_Fn1_NpcBarb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
 // Searches for a dead (inactive) monster corpse near pUnit's current room suitable for re-animation. Gets the unit's room coordinates and its upgrade skill offsets (used as search direction offsets). Iterates up to 3 times, shifting search coords by the offset each step, calling SUNITINACTIVE_CheckDeadMonsterAtCoords with a class-relative monster type filter (nClassId - 0x13). Returns non-zero handle to found dead unit, or 0 if none found within 3 tries. Halts with error 0x141b if room is null.
 // 1.14d mac: 002ae497
 int32_t __fastcall AI_Monster_FindDeadMonsterNearby(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    BOOL nDeadMonFound;
-    int nSearchIter;
-    D2DrlgRoomCoordsStrc roomCoords;
-    int32_t nClassIdMod;
-    ::SGAMEDATA* pGameRef = pGame;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141b);
       exit(-1);
     }
 
+    D2DrlgRoomCoordsStrc roomCoords;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
-    uint32_t nOffsetX = 0;
-    uint32_t nOffsetY = 0;
-    D2Common::Monsters::MONSTERS::MONSTERS_GetUpgradeSkillsAndCount(pUnit, &nOffsetX, &nOffsetY);
-    nOffsetX = -nOffsetX;
-    nOffsetY = -nOffsetY;
-    if (!pUnit) {
-      nClassIdMod = -0x14;
-      nSearchIter = 0;
-    } else {
-      nClassIdMod = pUnit->nClassId - 0x13;
-      nSearchIter = 0;
+    int nX = roomCoords.dwXStart;
+    int nY = roomCoords.dwYStart;
+    uint32_t nDirX = 0;
+    uint32_t nDirY = 0;
+    D2Common::Monsters::MONSTERS::MONSTERS_GetUpgradeSkillsAndCount(pUnit, &nDirX, &nDirY);
+    nDirX = -nDirX;
+    nDirY = -nDirY;
+    BOOL bFound = FALSE;
+    const int nClassIdMod = (!pUnit ? -1 : pUnit->nClassId) - 0x13;
+    for (int i = 0; !bFound && i < 3; ++i) {
+      nX += roomCoords.dwXSize * nDirX;
+      nY += roomCoords.dwYSize * nDirY;
+      bFound = UNIT::SUnitInactive::SUNITINACTIVE_CheckDeadMonsterAtCoords(pGame, pRoom, nX, nY, nClassIdMod);
     }
 
-    do {
-      if (nSearchIter >= 3) {
-        return 0;
-      }
-
-      roomCoords.dwYStart += roomCoords.dwYSize * nOffsetY;
-      roomCoords.dwXStart += roomCoords.dwXSize * nOffsetX;
-      nDeadMonFound = UNIT::SUnitInactive::SUNITINACTIVE_CheckDeadMonsterAtCoords(pGameRef, pRoom, roomCoords.dwXStart, roomCoords.dwYStart, nClassIdMod);
-      nSearchIter++;
-    } while (!nDeadMonFound);
-
-    return nDeadMonFound;
+    return bFound;
 }
 
 // Per-frame primary AI think routine for the catapult/siege "spotter" monster (monstats AI id 1 variant). On first activation it can scan for a nearby dead monster (AI_Monster_FindDeadMonsterNearby) and end its AI if found. Otherwise, on a cooldown derived from MonStats AI columns (TreasureClass+difficulty offsets) and dwArg2 timestamp, it picks/holds a skill index (dwArg0, reused for dwArg1 frames), computes a randomized spawn point near the target, validates it with GetFreeCoordinates_WithIncrementValue (LOS), and casts the chosen monster skill (geSkillEnumMonsterDefault[idx]) at that point — i.e. lobbing a catapult-style projectile. If no valid spot, schedules PlanNextAiMove. Uses the unit seed for all rolls; updates dwArg2 to the current game frame after a successful cast.
