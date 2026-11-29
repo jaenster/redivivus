@@ -24,6 +24,15 @@
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Client/UI/Chat.data.h"
 #include "Source/D2Client/UI/Help.data.h"
+
+// The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+
 #if !defined(_WIN32) && D2_MAC_CARBON
 #include "Source/MacSpecific/Source/MacShell/MacShell.h"
 // The text the Text Services Manager delivers for the chat line (Mac only, no Windows twin).
@@ -1218,223 +1227,154 @@ static void __stdcall CHAT_ExtractCommandParameter(int32_t nMaxLength, char * sz
 // Process chat commands (/fps, /framerate, /players, /nopickup, /ignore, /unignore, /filtermsg, /msg, /help, etc.). Parses command, checks game state, executes handler or sends message via NET_D2GS_CLIENT_Send_Chat.
 // Stack[0x8] nInputOffset is reused as the parse cursor: it is overwritten with pszInputBase + nInputOffset (asm 0047c44c..45b); the caller passes the count of leading spaces it skipped.
 static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * pszInputBase, int32_t nInputOffset) {
-    eD2GSGameType eGameType;
-    int32_t nCmpResult;
-    BOOL BVar1;
-    ::IgnoreList* ppIgnoreList;
-    ::IgnoreList* ppIgnoreList2;
-    uint16_t* pwLocaleString;
-    D2BNetClientCallbacksStrc* pBNetCallbacks;
-    uint16_t wStringId;
-    uint16_t* pwFormatArg;
-    uint16_t* pwMessage;
-    char* pdwChatBodyDst;
-    ChatCommandProcessor_Slotm990 uMsgBuffer1;
-    ChatCommandProcessor_Slotm580 uMsgBuffer3;
     D2ChatPacketBuildStrc sChatPacket;
-    uint16_t wszAccountName[34];
-    char szExtractedAccount[20];
-    IgnoreListVtable* pIgnoreListVtable;
-    memset(sChatPacket.szMsg, 0, 0x100);
-    char* pszInput;
-    pszInput = pszInputBase + nInputOffset;
+    memset(sChatPacket.szMsg, 0, sizeof(sChatPacket.szMsg));
     sChatPacket.nIMEMode = (uint8_t)gnLanguageCode;
-    char* pInputOffset;
-    pInputOffset = pszInput;
-    int nCompareResult;
-    nCompareResult = _stricmp(pszInput, "/fps");
-    if (!nCompareResult) {
+    char* pszInput = pszInputBase + nInputOffset;
+    char* pszCursor = pszInput;
+    if (!_stricmp(pszInput, "/fps")) {
       GAME::Rendering::STATLIST_ResetIfNotUpdating();
       ui::SetUIFlag(UI_CHATBOX, UI_RESET, 0);
       return;
     }
-
-    nCompareResult = _stricmp(pszInput, "/framerate");
-    if (!nCompareResult) {
+    if (!_stricmp(pszInput, "/framerate")) {
       GAME::Rendering::ResetStats();
       ui::SetUIFlag(UI_CHATBOX, UI_RESET, 0);
       return;
     }
+    if (!_strnicmp(pszInput, "/players", 8)) {
+      if (GAME::Game::CLIENT_GetD2GSGameType() == GAMETYPE_SINGLEPLAYER || GAME::Game::CLIENT_GetD2GSGameType() == GAMETYPE_SINGLEPLAYER_UNCAPPED
+          || GAME::Game::CLIENT_GetD2GSGameType() == GAMETYPE_OBNET_HOST || GAME::Game::CLIENT_GetD2GSGameType() == GAMETYPE_LAN_HOST) {
+        int nPlayers = atoi(pszInput + 8);
+        nPlayers = min(max(nPlayers, 1), 8);
 
-    nCompareResult = _strnicmp(pszInput, "/players", 8);
-    if (!nCompareResult && ((eGameType = GAME::Game::CLIENT_GetD2GSGameType() , eGameType == GAMETYPE_SINGLEPLAYER || (eGameType = GAME::Game::CLIENT_GetD2GSGameType() , eGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED)) || (eGameType = GAME::Game::CLIENT_GetD2GSGameType() , eGameType == GAMETYPE_OBNET_HOST) || (eGameType = GAME::Game::CLIENT_GetD2GSGameType() , eGameType == GAMETYPE_LAN_HOST))) {
-      DWORD nPlayerCount;
-      nPlayerCount = atoi(pszInput + 8);
-      if ((int)nPlayerCount > 1) {
-        if ((int)nPlayerCount >= 8) {
-          nPlayerCount = 8;
-        }
-      } else {
-        nPlayerCount = 1;
+        D2Game::PLAYER::Player::COMMAND_playersX(nPlayers);
+        sprintf(pszInput, "players set to %d", nPlayers);
       }
-
-      D2Game::PLAYER::Player::COMMAND_playersX(nPlayerCount);
-      sprintf(pszInput, "players set to %d", nPlayerCount);
     }
 
-    nCompareResult = _stricmp(pszInput, "/nopickup");
-    if (!nCompareResult) {
-      GAME::Select::gbSuppressItemSelection = (uint32_t)!GAME::Select::gbSuppressItemSelection;
-      goto close_chatbox;
-    }
-
-    nCompareResult = _stricmp(pszInput, "soundchaosdebug");
-    if (!nCompareResult) {
+    if (!_stricmp(pszInput, "/nopickup")) {
+      GAME::Select::gbSuppressItemSelection = !GAME::Select::gbSuppressItemSelection;
+    } else if (!_stricmp(pszInput, "soundchaosdebug")) {
       Sound::SoundChaosDebug();
-      goto close_chatbox;
-    }
-
-    sChatPacket.nMsgType = '\x01';
-    sChatPacket.nCmd = '\x15';
-    sChatPacket.nIMEMode = (uint8_t)gnLanguageCode;
-    if (!gbChatInputEnabled || (nCmpResult = CHAT_IsWideStringASCII(pwInputMessage) , (char)nCmpResult != '\0')) {
-      BVar1 = CHAT_ParseCommand(&pInputOffset, &sChatPacket.nMsgType, sChatPacket.szTarget);
-      pszInput = pInputOffset;
-      if (BVar1 && sChatPacket.nMsgType == '\0') {
-        sChatPacket.nCmd = '\x14';
-      }
-    }
-
-    nCmpResult = CHAT_CompareCaseInsensitive(pszInput, "/ignorepersist");
-    if (!nCmpResult) {
-      ppIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      ppIgnoreList2 = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      pIgnoreListVtable = ppIgnoreList2->_vfptr;
-      nCmpResult = ppIgnoreList->_vfptr->GetPersistentSetting(ppIgnoreList);
-      pIgnoreListVtable->SavePersistentSetting(ppIgnoreList2, (uint32_t)!nCmpResult);
-      Fog::File::CONTAINER_InitializeBuffer(uMsgBuffer1.wszMsgBuffer1 + 0x104, 2, 0x104, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      D2Lang::UTF8_ConvertToWideChar(uMsgBuffer1.wszMsgBuffer1 + 0x104, "<BattleNet>: ", 0x208);
-      ppIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      nCmpResult = ppIgnoreList->_vfptr->GetPersistentSetting(ppIgnoreList);
-      pwLocaleString = D2Lang::StrTable::strtable::GetLocaleString(nCmpResult ? 0x2ba1 : 0x2ba2);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(uMsgBuffer1.wszMsgBuffer1 + 0x104, pwLocaleString);
-      pwMessage = uMsgBuffer1.wszMsgBuffer1 + 0x104;
     } else {
-      nCmpResult = CHAT_CompareCaseInsensitive(pszInput, "/ignore ");
-      if (!nCmpResult || (nCmpResult = CHAT_CompareCaseInsensitive(pszInput, "/squelch ") , !nCmpResult)) {
-        Fog::File::CONTAINER_InitializeBuffer(&uMsgBuffer3, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        Fog::File::CONTAINER_InitializeBuffer(&uMsgBuffer1, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        Fog::File::CONTAINER_InitializeBuffer(wszAccountName, 2, 0x22, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        CHAT_ExtractCommandParameter(0x11, pszInput, szExtractedAccount);
-        nCmpResult = Storm::Source::SSTR::SStrCmpI(szExtractedAccount + 1, ClientModeInGame::D2IniData_client->szLastBnetAccount, 0x7fffffff);
-        if (nCmpResult) {
-          D2Lang::UTF8_ConvertToWideChar(uMsgBuffer1.wszMsgBuffer1, "<BattleNet>: ", 0x208);
-          D2Lang::UTF8_ConvertToWideChar(wszAccountName, szExtractedAccount, 0x22);
-          ppIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-          nCmpResult = ppIgnoreList->_vfptr->AddByPattern(ppIgnoreList, szExtractedAccount);
-          if (!nCmpResult) {
-            wStringId = 0x2ba4;
-            goto format_ignore_error;
-          }
-
-          pwLocaleString = wszAccountName;
-          pwFormatArg = D2Lang::StrTable::strtable::GetLocaleString(0x2ba3);
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, uMsgBuffer3.wszMsgBuffer3, pwFormatArg, pwLocaleString);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(uMsgBuffer1.wszMsgBuffer1, uMsgBuffer3.wszMsgBuffer3);
-        }
-      } else {
-        nCmpResult = CHAT_CompareCaseInsensitive(pszInput, "/unignore ");
-        if (nCmpResult) {
-          nCmpResult = CHAT_CompareCaseInsensitive(pszInput, "/unsquelch ");
-          if (nCmpResult) {
-            nCmpResult = CHAT_CompareCaseInsensitive(pszInput, "/filtermsg ");
-            if (!nCmpResult) {
-              Fog::File::CONTAINER_InitializeBuffer(&uMsgBuffer3, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-              CHAT_ExtractCommandParameter(0x104, pszInput, uMsgBuffer1.sCommandParam.szCommandParam);
-              D2Lang::UTF8_ConvertToWideChar(uMsgBuffer3.wszMsgBuffer3, "<BattleNet>: ", 0x208);
-              ppIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-              nCmpResult = ppIgnoreList->_vfptr->AddByAccountName(ppIgnoreList, uMsgBuffer1.sCommandParam.szCommandParam);
-              pwLocaleString = D2Lang::StrTable::strtable::GetLocaleString(nCmpResult ? 0x2ba7 : 0x2ba8);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(uMsgBuffer3.wszMsgBuffer3, pwLocaleString);
-              pwMessage = (uint16_t*)&uMsgBuffer3;
-            } else {
-              nCmpResult = CHAT_CompareCaseInsensitive(pszInput, "/unfiltermsg ");
-              if (nCmpResult) {
-                if (sChatPacket.nMsgType == '\x03' && (!gbChatInputEnabled || (nCmpResult = CHAT_IsWideStringASCII(pwInputMessage) , (char)nCmpResult != '\0'))) {
-                  BVar1 = CHAT_HandleWhisperCommand(1, "/msg", pszInput);
-                  if (!BVar1) {
-                    BVar1 = CHAT_HandleWhisperCommand(1, "/m", pszInput);
-                    if (!BVar1) {
-                      BVar1 = CHAT_HandleWhisperCommand(1, "/whisper", pszInput);
-                      if (!BVar1) {
-                        BVar1 = CHAT_HandleWhisperCommand(1, "/w", pszInput);
-                        if (!BVar1) {
-                          BVar1 = CHAT_HandleResignCommand("/help", pszInput);
-                          if (!BVar1) {
-                            BVar1 = CHAT_HandleResignCommand("/\?", pszInput);
-                            if (!BVar1) {
-                              pBNetCallbacks = ClientModeInGame::CLIENT_GetBNetClientCallbacks();
-                              if (pBNetCallbacks) {
-                                pBNetCallbacks->pfnSendChatCommand((uint8_t*)pszInput);
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                } else {
-                  nCmpResult = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwInputMessage);
-                  if (nCmpResult > 0) {
-                    pdwChatBodyDst = sChatPacket.szMsg;
-                    for (nCompareResult = 0x3f; nCompareResult; nCompareResult--) {
-                      *(uint32_t*)pdwChatBodyDst = *(uint32_t*)pszInput;
-                      pszInput += 4;
-                      pdwChatBodyDst += 4;
-                    }
-
-                    *(uint16_t*)pdwChatBodyDst = *(uint16_t*)pszInput;
-                    pdwChatBodyDst[2] = pszInput[2];
-                    sChatPacket.szMsg[0xff] = '\0';
-                    GAME::Msg::NET_D2GS_CLIENT_Send_Chat(&sChatPacket);
-                  }
-                }
-
-                goto close_chatbox;
-              }
-
-              Fog::File::CONTAINER_InitializeBuffer(uMsgBuffer3.wszMsgBuffer3 + 0x104, 2, 0x104, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-              CHAT_ExtractCommandParameter(0x104, pszInput, uMsgBuffer1.sCommandParam.szCommandParam);
-              D2Lang::UTF8_ConvertToWideChar(uMsgBuffer3.wszMsgBuffer3 + 0x104, "<BattleNet>: ", 0x208);
-              ppIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-              nCmpResult = ppIgnoreList->_vfptr->RemoveByAccountName(ppIgnoreList, uMsgBuffer1.sCommandParam.szCommandParam);
-              pwLocaleString = D2Lang::StrTable::strtable::GetLocaleString(nCmpResult ? 0x2ba9 : 0x2baa);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(uMsgBuffer3.wszMsgBuffer3 + 0x104, pwLocaleString);
-              pwMessage = uMsgBuffer3.wszMsgBuffer3 + 0x104;
-            }
-
-            goto print_reply;
-          }
+      sChatPacket.nMsgType = 1;
+      sChatPacket.nCmd = 0x15;
+      sChatPacket.nIMEMode = (uint8_t)gnLanguageCode;
+      if (!gbChatInputEnabled || (uint8_t)CHAT_IsWideStringASCII(pwInputMessage)) {
+        if (CHAT_ParseCommand(&pszCursor, &sChatPacket.nMsgType, sChatPacket.szTarget) && !sChatPacket.nMsgType) {
+          sChatPacket.nCmd = 0x14;
         }
 
-        Fog::File::CONTAINER_InitializeBuffer(&uMsgBuffer3, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        Fog::File::CONTAINER_InitializeBuffer(&uMsgBuffer1, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        Fog::File::CONTAINER_InitializeBuffer(wszAccountName, 2, 0x22, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        CHAT_ExtractCommandParameter(0x11, pszInput, szExtractedAccount);
-        D2Lang::UTF8_ConvertToWideChar(uMsgBuffer1.wszMsgBuffer1, "<BattleNet>: ", 0x208);
-        D2Lang::UTF8_ConvertToWideChar(wszAccountName, szExtractedAccount, 0x22);
-        ppIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-        nCmpResult = ppIgnoreList->_vfptr->RemoveByPattern(ppIgnoreList, szExtractedAccount);
-        if (nCmpResult) {
-          pwLocaleString = wszAccountName;
-          pwFormatArg = D2Lang::StrTable::strtable::GetLocaleString(0x2ba5);
-        } else {
-          wStringId = 0x2ba6;
-          format_ignore_error:
-          pwLocaleString = wszAccountName;
-          pwFormatArg = D2Lang::StrTable::strtable::GetLocaleString(wStringId);
-        }
-
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, uMsgBuffer3.wszMsgBuffer3, pwFormatArg, pwLocaleString);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(uMsgBuffer1.wszMsgBuffer1, uMsgBuffer3.wszMsgBuffer3);
+        pszInput = pszCursor;
       }
 
-      pwMessage = (uint16_t*)&uMsgBuffer1;
+      if (!CHAT_CompareCaseInsensitive(pszInput, "/ignorepersist")) {
+        ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+        ::IgnoreList* pSetList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+        IgnoreListVtable* pSetVtable = pSetList->_vfptr;
+        pSetVtable->SavePersistentSetting(pSetList, !pIgnoreList->_vfptr->GetPersistentSetting(pIgnoreList));
+        uint16_t wszText[0x104];
+        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x104, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        D2Lang::UTF8_ConvertToWideChar(wszText, "<BattleNet>: ", 0x208);
+        pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+        if (pIgnoreList->_vfptr->GetPersistentSetting(pIgnoreList)) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba1));
+        } else {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba2));
+        }
+
+        Text::TEXT_PrintGameString(wszText, 3);
+      } else if (!CHAT_CompareCaseInsensitive(pszInput, "/ignore ") || !CHAT_CompareCaseInsensitive(pszInput, "/squelch ")) {
+        uint16_t wszText[0x208];
+        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        uint16_t wszLine[0x208];
+        Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        uint16_t wszName[0x22];
+        Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x22, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        char szName[0x11];
+        CHAT_ExtractCommandParameter(sizeof(szName), pszInput, szName);
+        if (Storm::Source::SSTR::SStrCmpI(&szName[1], ClientModeInGame::D2IniData_client->szLastBnetAccount, 0x7fffffff)) {
+          D2Lang::UTF8_ConvertToWideChar(wszLine, "<BattleNet>: ", 0x208);
+          D2Lang::UTF8_ConvertToWideChar(wszName, szName, 0x22);
+          ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+          if (pIgnoreList->_vfptr->AddByPattern(pIgnoreList, szName)) {
+            D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba3), wszName);
+          } else {
+            D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba4), wszName);
+          }
+
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszText);
+        }
+
+        Text::TEXT_PrintGameString(wszLine, 3);
+      } else if (!CHAT_CompareCaseInsensitive(pszInput, "/unignore ") || !CHAT_CompareCaseInsensitive(pszInput, "/unsquelch ")) {
+        uint16_t wszText[0x208];
+        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        uint16_t wszLine[0x208];
+        Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        uint16_t wszName[0x22];
+        Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x22, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        char szName[0x11];
+        CHAT_ExtractCommandParameter(sizeof(szName), pszInput, szName);
+        D2Lang::UTF8_ConvertToWideChar(wszLine, "<BattleNet>: ", 0x208);
+        D2Lang::UTF8_ConvertToWideChar(wszName, szName, 0x22);
+        ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+        if (pIgnoreList->_vfptr->RemoveByPattern(pIgnoreList, szName)) {
+          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba5), wszName);
+        } else {
+          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba6), wszName);
+        }
+
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszText);
+        Text::TEXT_PrintGameString(wszLine, 3);
+      } else if (!CHAT_CompareCaseInsensitive(pszInput, "/filtermsg ")) {
+        uint16_t wszText[0x208];
+        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        char szFilter[0x104];
+        CHAT_ExtractCommandParameter(sizeof(szFilter), pszInput, szFilter);
+        D2Lang::UTF8_ConvertToWideChar(wszText, "<BattleNet>: ", 0x208);
+        ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+        if (pIgnoreList->_vfptr->AddByAccountName(pIgnoreList, szFilter)) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba7));
+        } else {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba8));
+        }
+
+        Text::TEXT_PrintGameString(wszText, 3);
+      } else if (!CHAT_CompareCaseInsensitive(pszInput, "/unfiltermsg ")) {
+        uint16_t wszText[0x104];
+        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x104, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        char szFilter[0x104];
+        CHAT_ExtractCommandParameter(sizeof(szFilter), pszInput, szFilter);
+        D2Lang::UTF8_ConvertToWideChar(wszText, "<BattleNet>: ", 0x208);
+        ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+        if (pIgnoreList->_vfptr->RemoveByAccountName(pIgnoreList, szFilter)) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba9));
+        } else {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2baa));
+        }
+
+        Text::TEXT_PrintGameString(wszText, 3);
+      } else if (sChatPacket.nMsgType == 3 && (!gbChatInputEnabled || (uint8_t)CHAT_IsWideStringASCII(pwInputMessage))) {
+        if (!CHAT_HandleWhisperCommand(1, "/msg", pszInput)
+            && !CHAT_HandleWhisperCommand(1, "/m", pszInput)
+            && !CHAT_HandleWhisperCommand(1, "/whisper", pszInput)
+            && !CHAT_HandleWhisperCommand(1, "/w", pszInput)
+            && !CHAT_HandleResignCommand("/help", pszInput)
+            && !CHAT_HandleResignCommand("/?", pszInput)) {
+          D2BNetClientCallbacksStrc* pBNetCallbacks = ClientModeInGame::CLIENT_GetBNetClientCallbacks();
+          if (pBNetCallbacks) {
+            pBNetCallbacks->pfnSendChatCommand((uint8_t*)pszInput);
+          }
+        }
+      } else if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwInputMessage) > 0) {
+        memcpy(sChatPacket.szMsg, pszInput, sizeof(sChatPacket.szMsg) - 1);
+        sChatPacket.szMsg[sizeof(sChatPacket.szMsg) - 1] = '\0';
+        GAME::Msg::NET_D2GS_CLIENT_Send_Chat(&sChatPacket);
+      }
     }
 
-    print_reply:
-    Text::TEXT_PrintGameString(pwMessage, 3);
-    close_chatbox:
     ui::SetUIFlag(UI_CHATBOX, UI_RESET, 0);
 }
 
