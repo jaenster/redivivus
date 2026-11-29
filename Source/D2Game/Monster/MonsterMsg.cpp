@@ -19,42 +19,19 @@ namespace D2Game::Monster::MonsterMsg {
 
 // Sends a skill-cast network message (0x4C or 0x4D) to pClient for a monster (pMonster) casting its current skill. If pTarget is near the client, sends 0x4C (unit-targeted cast) with target GUID; otherwise sends 0x4D (XY-targeted cast) using pMonster's SP1 path position. Skill ID and level are read from pMonster's active skill. EDI is callee-saved here (PUSH EDI on entry, then overwritten), not a parameter.
 static void __stdcall SendCastSkillMsg(D2ClientStrc * pClient, D2UnitStrc * pTarget, D2UnitStrc * pMonster) {
-    uint16_t wTargetY;
-    uint16_t wTargetX;
-    uint32_t nMonsterGUID;
-    uint32_t nSkillLevelPacked;
-    uint16_t wSkillPad;
-    uint32_t nTargetYPos;
-    int32_t nTargetX;
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pMonster);
     if (!pSkill) {
       return;
     }
 
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\MONSTER\\MonsterMsg.cpp", 0x96);
-    int nSkillLvl = D2Common::Skills::GetSkillLevel(pMonster, pSkill, 1);
-    uint8_t bySkillLvl = (uint8_t)nSkillLvl;
-    if (!pMonster) {
-      nMonsterGUID = -1;
+    uint8_t nSkillLevel = (uint8_t)D2Common::Skills::GetSkillLevel(pMonster, pSkill, 1);
+    uint32_t nMonsterGUID = !pMonster ? -1 : pMonster->nUnitGUID;
+    if (pTarget && GAME::Clients::IsUnitNearClient(pTarget, pClient)) {
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkill_XY(pClient, 1, nMonsterGUID, !pTarget ? UNIT_COUNT : pTarget->eUnitType, !pTarget ? -1 : pTarget->nUnitGUID, eSkillId, 0, nSkillLevel, 0);
     } else {
-      nMonsterGUID = pMonster->nUnitGUID;
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x4D_SKILL_XY(pClient, 1, nMonsterGUID, D2Common::PATH::DynamicPath::GetXSP1(pMonster->pPath.pDynamicPath), D2Common::PATH::DynamicPath::GetYSP1(pMonster->pPath.pDynamicPath), (uint16_t)eSkillId, 0, nSkillLevel, 0);
     }
-    if (pTarget) {
-      BOOL BVar1;
-      BVar1 = GAME::Clients::IsUnitNearClient(pTarget, pClient);
-      if (BVar1) {
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkill_XY(pClient, '\x01', nMonsterGUID, (uint8_t)pTarget->eUnitType, pTarget->nUnitGUID, (uint16_t)eSkillId, 0, bySkillLvl, 0);
-        return;
-      }
-    }
-
-    eSkillId &= 0xffff;
-    nTargetX = 0;
-    wSkillPad = 0;
-    nTargetYPos = D2Common::PATH::DynamicPath::GetYSP1(pMonster->pPath.pDynamicPath);
-    wTargetY = (uint16_t)nTargetYPos;
-    nTargetYPos = D2Common::PATH::DynamicPath::GetXSP1(pMonster->pPath.pDynamicPath);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x4D_SKILL_XY(pClient, 1, nMonsterGUID, (uint16_t)nTargetYPos, wTargetY, eSkillId, wSkillPad, bySkillLvl, nTargetX);
 }
 
 // Server-side: serialize a monster/NPC unit's current animation state into the appropriate D2GS update packet and send it to one client (pClientSide). Branches on the unit's player/anim mode (Death, Run, TownWalk, Kick, Skill1, Neutral, Walk, etc.) and on whether it has a valid target near the client, choosing the packet opcode (0x67 NpcMove / 0x68 NpcMoveToEntity / 0x69 NpcState / 0x6A NpcStateToEntity / 0x6B NpcAction / 0x6C NpcAttack / 0x6D NpcStop, plus cast-skill msg). Fills move params, HP%, direction, step number, last-hit class, and target position/GUID from the unit's dynamic path. Halts with an internal error if pUnit/pClientSide/path are NULL. __fastcall.
