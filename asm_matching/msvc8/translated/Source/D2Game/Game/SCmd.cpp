@@ -2391,215 +2391,179 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_10(D2UnitStrc * p
 
 // Server-to-client packet builder/sender for D2GS message 0xAC (spawn/add a monster on the client). For a UNIT_MONSTER, bit-packs into a temp BitBuffer: animation mode (clamped to Attack2/Block/Kick/Death/Neutral), component/equipment indices, boss/champion/unique/superunique/minion/ghostly type flags, superunique boss number, the UMod list, the monster name seed, pet ownership (owner GUID when the owner is a player whose pet type==7), an optional owner GUID for player-owned units, and the network-visible stat list (only stats flagged ITEMSTATCOSTFLAG_SEND_OTHER, written using each stat's sendBits/sendParamBits). Prepends the 0xAC header (id, GUID, classId, X/Y, hp%, total size) and dispatches via NET_D2GS_SERVER_SendPacket_Helper to the given client. No-op for null/non-monster units. Stack-guarded.
 void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    BOOL bHasComponents;
-    uint32_t nComponentData;
-    uint8_t* pbyUModList;
-    D2UnitStrc* pOwner;
-    uint32_t nStatIndex;
-    D2StatListExStrc* pStatListEx;
-    D2DataTableTxtStrc* pDataTable;
-    D2ItemStatCostTxt* pStatCostTxt;
-    uint32_t nComponentIdx;
-    int nIndex;
-    int32_t nSizeInBits;
-    D2StatStrc aStatBuf[16];
-    int nStatValue;
-    uint8_t* pComponentBytes;
-    int32_t nStatCount;
-    D2BitBufferStrc bitBuffer;
-    int bHasStats;
+    eD2UnitType eUnitType = UNIT_COUNT;
+    if (pUnit) {
+      eUnitType = pUnit->eUnitType;
+    }
+    if (eUnitType != UNIT_MONSTER) {
+      return;
+    }
+
     uint8_t aPacket[260];
-    eD2MonsterAnimMode eAnimMode;
-    uint8_t byComponent;
-    eD2UnitType eUnitType;
-    BOOL BVar1;
-    uint32_t nComponentBytes;
-    D2ClientStrc* pClientSaved = pClient;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
-      int32_t nScratch;
-      *(uint32_t*)((char*)&aPacket + 1) = pUnit->nUnitGUID;
-      aPacket[0] = 0xac;
-      *(uint16_t*)((char*)&aPacket + 5) = (uint16_t)pUnit->nClassId;
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        *(uint16_t*)((char*)&aPacket + 7) = (uint16_t)pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nScratch = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-        *(uint16_t*)((char*)&aPacket + 7) = (uint16_t)nScratch;
-      } else {
-        aPacket[7] = 0;
-        aPacket[8] = 0;
+    aPacket[0] = 0xac;
+    *(uint32_t*)(aPacket + 1) = pUnit->nUnitGUID;
+    *(uint16_t*)(aPacket + 5) = (uint16_t)pUnit->nClassId;
+    int nPosX;
+    switch ((int)pUnit->eUnitType) {
+      case UNIT_OBJECT:
+      case UNIT_ITEM:
+      case UNIT_WARP:
+        nPosX = pUnit->pPath.pStaticPath->nPosX;
+        break;
+      default:
+        nPosX = pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
+        break;
+    }
+
+    *(uint16_t*)(aPacket + 7) = (uint16_t)nPosX;
+    int nPosY;
+    switch ((int)pUnit->eUnitType) {
+      case UNIT_OBJECT:
+      case UNIT_ITEM:
+      case UNIT_WARP:
+        nPosY = pUnit->pPath.pStaticPath->nPosY;
+        break;
+      default:
+        nPosY = pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
+        break;
+    }
+
+    *(uint16_t*)(aPacket + 9) = (uint16_t)nPosY;
+    aPacket[0xb] = Monsters::MONSTER_GetHpPercent128(pUnit);
+    D2BitBufferStrc bitBuffer;
+    Fog::BitBuffer::InitBitBuffer(&bitBuffer, aPacket + 0xd, 0xf4);
+    if (pUnit->eAnimMode.ePlayerMode == eD2MonsterAnimMode_ns::Skill1) {
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pUnit->eAnimMode.ePlayerMode, 4);
+    } else if (pUnit->eAnimMode.ePlayerMode == eD2MonsterAnimMode_ns::Skill2) {
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pUnit->eAnimMode.ePlayerMode, 4);
+    } else if (pUnit->eAnimMode.ePlayerMode == eD2MonsterAnimMode_ns::Dead || pUnit->eAnimMode.ePlayerMode == Death) {
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pUnit->eAnimMode.ePlayerMode, 4);
+    } else {
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, eD2MonsterAnimMode_ns::Neutral, 4);
+    }
+
+    if (Monster::CheckComponents(pUnit)) {
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
+      uint8_t* pComponents = nullptr;
+      if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+        pComponents = pUnit->pUnitData.pUnitDataMonster->Components;
       }
-
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        *(uint16_t*)((char*)&aPacket + 9) = (uint16_t)pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nScratch = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-        *(uint16_t*)((char*)&aPacket + 9) = (uint16_t)nScratch;
-      } else {
-        aPacket[9] = 0;
-        aPacket[10] = 0;
-      }
-
-      aPacket[0xb] = Monsters::MONSTER_GetHpPercent128(pUnit);
-      Fog::BitBuffer::InitBitBuffer(&bitBuffer, aPacket + 0xd, 0xf4);
-      eAnimMode = pUnit->eAnimMode.ePlayerMode;
-      if (eAnimMode != eD2MonsterAnimMode_ns::Skill1 && eAnimMode != eD2MonsterAnimMode_ns::Skill2 && eAnimMode != eD2MonsterAnimMode_ns::Dead && eAnimMode != Death) {
-        eAnimMode = eD2MonsterAnimMode_ns::Neutral;
-      }
-
-      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, eAnimMode, 4);
-      BVar1 = Monster::CheckComponents(pUnit);
-      if (BVar1) {
-        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
-        if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-          pComponentBytes = pUnit->pUnitData.pUnitDataMonster->Components;
-          if (pComponentBytes) {
-            nComponentIdx = 0;
-            do {
-              byComponent = pComponentBytes[nComponentIdx];
-              nComponentData = D2Common::DATATBLS::OverlayTbls::GetComponentsData(pUnit, nComponentIdx);
-              if ((int)nComponentData < 3) {
-                nScratch = 1;
-              } else {
-                nStatIndex = nComponentData - 1;
-                if (!nStatIndex) {
-                  nScratch = 0;
-                  bHasStats = 0;
-                } else {
-                  nIndex = 0x1f;
-                  if (nStatIndex) {
-                    for (; !(nStatIndex >> nIndex); nIndex--) {}
-                  }
-
-                  nScratch = nIndex + 1;
-                  bHasStats = nScratch;
-                }
+      if (pComponents) {
+        for (int i = 0; i < 16; i++) {
+          uint8_t nComponent = pComponents[i];
+          int nComponentCount = D2Common::DATATBLS::OverlayTbls::GetComponentsData(pUnit, i);
+          int nBits;
+          if (nComponentCount < 3) {
+            nBits = 1;
+          } else {
+            uint32_t nMaxValue = nComponentCount - 1;
+            if (!nMaxValue) {
+              nBits = 0;
+            } else {
+              int nHighBit = 31;
+              while (!(nMaxValue >> nHighBit)) {
+                nHighBit--;
               }
 
-              Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, (uint32_t)byComponent, nScratch);
-              nComponentIdx++;
-            } while ((int)nComponentIdx < 0x10);
+              nBits = nHighBit + 1;
+            }
           }
+
+          Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nComponent, nBits);
         }
+      }
+    } else {
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
+    }
+
+    if (!Monsters::CheckMonUModList(pUnit) && !FlagBit_D2UnitStrc_eUnitFlags_9(pUnit)) {
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
+    } else {
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
+      BOOL bChampion = Monsters::CheckMonsterType(pUnit, MONTYPE_CHAMPION);
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, bChampion != 0, 1);
+      BOOL bUnique = Monsters::CheckMonsterType(pUnit, MONTYPE_UNIQUE);
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, bUnique != 0, 1);
+      BOOL bSuperUnique = Monsters::CheckMonsterType(pUnit, MONTYPE_SUPERUNIQUE);
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, bSuperUnique != 0, 1);
+      BOOL bMinion = Monsters::CheckMonsterType(pUnit, MONTYPE_MINION);
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, bMinion != 0, 1);
+      BOOL bGhostly = Monsters::CheckMonsterType(pUnit, MONTYPE_GHOSTLY);
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, bGhostly != 0, 1);
+      if (Monsters::CheckMonsterType(pUnit, MONTYPE_SUPERUNIQUE)) {
+        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, Monsters::GetBossNo(pUnit), 16);
+      }
+
+      uint8_t* pUModList = Monsters::GetMonUModList(pUnit);
+      if (pUModList) {
+        for (int i = 0; i < 9 && pUModList[i]; i++) {
+          Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pUModList[i], 8);
+        }
+      }
+
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 8);
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, Monsters::GetNameSeed(pUnit), 16);
+      D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+      if (pOwner && pOwner->eUnitType == UNIT_PLAYER && PLAYER::PlayerPets::GetOwnersPetType(pOwner, *(uint32_t*)(aPacket + 1)) == 7) {
+        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
+        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pOwner->nUnitGUID, 32);
       } else {
         Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
       }
+    }
 
-      nComponentIdx = Monsters::CheckMonUModList(pUnit);
-      if (!nComponentIdx && !FlagBit_D2UnitStrc_eUnitFlags_9(pUnit)) {
-        nScratch = 1;
-        nIndex = 0;
-      } else {
-        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
-        nComponentIdx = Monsters::CheckMonsterType(pUnit, MONTYPE_CHAMPION);
-        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, (uint32_t)(nComponentIdx != 0), 1);
-        nComponentIdx = Monsters::CheckMonsterType(pUnit, MONTYPE_UNIQUE);
-        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, (uint32_t)(nComponentIdx != 0), 1);
-        nComponentIdx = Monsters::CheckMonsterType(pUnit, MONTYPE_SUPERUNIQUE);
-        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, (uint32_t)(nComponentIdx != 0), 1);
-        nComponentIdx = Monsters::CheckMonsterType(pUnit, MONTYPE_MINION);
-        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, (uint32_t)(nComponentIdx != 0), 1);
-        nComponentIdx = Monsters::CheckMonsterType(pUnit, MONTYPE_GHOSTLY);
-        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, (uint32_t)(nComponentIdx != 0), 1);
-        nComponentIdx = Monsters::CheckMonsterType(pUnit, MONTYPE_SUPERUNIQUE);
-        if (nComponentIdx) {
-          Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, (int)Monsters::GetBossNo(pUnit), 0x10);
-        }
+    if (FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit) && pUnit->eOwnerType == UNIT_PLAYER) {
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pUnit->nOwnerGUID & 0x8fffffff, 31);
+    } else {
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
+    }
 
-        pbyUModList = Monsters::GetMonUModList(pUnit);
-        if (pbyUModList) {
-          nIndex = 0;
-          do {
-            if (!pbyUModList[nIndex]) {
-              break;
+    BOOL bStatsSent = FALSE;
+    D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatList(pUnit, STATE_none, 0x40);
+    if (pStatListEx) {
+      D2StatStrc aStats[16];
+      int nStatCount = D2Common::Stats::StatsEx::CopyStatsToBuffer(pStatListEx, aStats, 16);
+      if (nStatCount > 0) {
+        for (int i = 0; i < nStatCount; i++) {
+          uint16_t nLayer = aStats[i].uKey.sKey.wSubIndex;
+          int nStat = aStats[i].uKey.sKey.wStatIndex;
+          int nValue = aStats[i].nStatValue;
+          D2ItemStatCostTxt* pItemStatCostTxt = nullptr;
+          if (nStat >= 0 && nStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            pItemStatCostTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStat];
+          }
+          if (pItemStatCostTxt && (uint8_t)pItemStatCostTxt->dwItemStatFlags & (uint8_t)Fog::BitBuffer::gadwBitMasks[0] && pItemStatCostTxt->sendBits > 0) {
+            if (!bStatsSent) {
+              bStatsSent = TRUE;
+              Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
             }
 
-            Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, (uint32_t)pbyUModList[nIndex], 8);
-            nIndex++;
-          } while (nIndex < 9);
-        }
-
-        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 8);
-        nScratch = 0x10;
-        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, (uint32_t)Monsters::GetNameSeed(pUnit), nScratch);
-        pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
-        if (!pOwner || pOwner->eUnitType != UNIT_PLAYER || (nScratch = PLAYER::PlayerPets::GetOwnersPetType(pOwner, *(uint32_t*)((char*)&aPacket + 1)) , nScratch != 7)) {
-          nScratch = 1;
-          nIndex = 0;
-        } else {
-          Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
-          nIndex = pOwner->nUnitGUID;
-          nScratch = 32;
-        }
-      }
-
-      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nIndex, nScratch);
-      if (!FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit) || pUnit->eOwnerType != UNIT_PLAYER) {
-        nScratch = 1;
-        nStatIndex = 0;
-        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nStatIndex, 1);
-      } else {
-        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
-        nScratch = 0x1f;
-        nStatIndex = pUnit->nOwnerGUID & 0x8fffffff;
-        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nStatIndex, 0x1f);
-      }
-
-      bHasStats = 0;
-      pStatListEx = D2Common::Stats::StatsEx::GetStatList(pUnit, STATE_none, 0x40);
-      if (!pStatListEx) {
-        nSizeInBits = 1;
-        nScratch = 0;
-      } else {
-        nScratch = D2Common::Stats::StatsEx::CopyStatsToBuffer(pStatListEx, aStatBuf, 0x10);
-        nStatCount = nScratch;
-        if (nScratch <= 0 || (nIndex = 0 , pDataTable = D2Common::ITEMS::Items::sgptDataTable , nScratch <= 0)) {
-          Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
-          nSizeInBits = 1;
-          nScratch = 0;
-        } else {
-          do {
-            nStatIndex = (uint32_t)aStatBuf[nIndex].uKey.sKey.wStatIndex;
-            nComponentBytes = (uint32_t)(uint16_t)aStatBuf[nIndex].uKey.sKey.wSubIndex;
-            nStatValue = aStatBuf[nIndex].nStatValue;
-            pStatCostTxt = (int)nStatIndex < pDataTable->nTxtItemStatCostSize ? pDataTable->pTxtItemStatCost + nStatIndex : nullptr;
-            if (pStatCostTxt && (char)pStatCostTxt->dwItemStatFlags & (uint8_t)Fog::BitBuffer::gadwBitMasks[0] && pStatCostTxt->sendBits > '\0') {
-              if (!bHasStats) {
-                bHasStats = 1;
-                Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
-              }
-
-              Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nStatIndex, 9);
-              if (pStatCostTxt->sendParamBits) {
-                Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nComponentBytes & 0xffff, (uint32_t)pStatCostTxt->sendParamBits);
-              }
-
-              Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nStatValue, (uint32_t)pStatCostTxt->sendBits);
-              nScratch = nStatCount;
-              pDataTable = D2Common::ITEMS::Items::sgptDataTable;
+            Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nStat, 9);
+            if (pItemStatCostTxt->sendParamBits) {
+              Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nLayer, pItemStatCostTxt->sendParamBits);
             }
 
-            nIndex++;
-          } while (nIndex < nScratch);
-
-          if (!bHasStats) {
-            Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
-            nSizeInBits = 1;
-            nScratch = 0;
-          } else {
-            nSizeInBits = 9;
-            nScratch = 0x1ff;
+            Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nValue, pItemStatCostTxt->sendBits);
           }
         }
-      }
 
-      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, nScratch, nSizeInBits);
-      nScratch = Fog::BitBuffer::GetNextPositon(&bitBuffer);
-      aPacket[0xc] = (uint8_t)(nScratch + 0xdU);
-      SCMD_QueuePacketForClient(pClientSaved, aPacket, nScratch + 0xdU);
+        if (bStatsSent) {
+          Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0x1ff, 9);
+          goto send_packet;
+        }
+
+        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
+      } else {
+        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
+      }
     }
+
+    Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
+    send_packet:
+    int nPacketSize = Fog::BitBuffer::GetNextPositon(&bitBuffer) + 13;
+    aPacket[0xc] = (uint8_t)nPacketSize;
+    SCMD_QueuePacketForClient(pClient, aPacket, nPacketSize);
 }
 
 // Server-to-client Warden anti-cheat module packet. Opcode 0xAE, variable size (max 510 bytes).

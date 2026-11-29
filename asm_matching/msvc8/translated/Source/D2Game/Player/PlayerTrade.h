@@ -108,7 +108,7 @@ BOOL __fastcall CUBE_SpecialOutput_Unused2(::SGAMEDATA * pGame, struct D2UnitStr
 BOOL __fastcall CUBE_SpecialOutput_Unused3(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Generates cube recipe outputs. For each of 3 output slots: computes item level from nLvl/nPLvl/nILvl, calls special output hooks (cow portal, token respec), spawns or transforms items based on output type (0xff=use-item, 0xfe=use-type with upgrade, 0xfc=fixed classID, 0xfd=random by type), applies quality/affixes/mods/sockets, removes cube items, transfers outputs to inventory, and triggers quest hooks (Staff of Kings, Khalim's Will). Handles ethereal item socketing, runeword property removal, and nested cube item extraction.
 // @sourcefile .\PLAYER\PlrTrade.cpp
-void __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CubeMainTxt * pRecipe, struct D2CubeSetupStrc * pMatchedItems, uint32_t nUnused);
+struct D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CubeMainTxt * pRecipe, struct D2CubeSetupStrc * pMatchedItems, uint32_t nUnused);
 void __stdcall GetDateUnused(int * pnDate);
 // @sourcefile .\PLAYER\PlrTrade.cpp
 void __fastcall PLRTRADE_FreeTradeCopyInventory(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
