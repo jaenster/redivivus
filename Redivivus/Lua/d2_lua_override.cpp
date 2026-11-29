@@ -78,13 +78,16 @@ inline bool IsArmBranch(uint32_t n) {
 
 // The patch area at an entry the build leaves: five nops (x86) or one (arm64), or the jump an
 // earlier patch left.
+// The bytes of the x86 patch area: five nops, or jmp rel32.
+const size_t kPatchBytes = 5;
+
 bool HasPatchArea(const void* pEntry) {
     if (!kCanPatch || !pEntry) {
         return false;
     }
 #if D2LUA_OV_ARM64_MACH
     uint32_t n;
-    memcpy(&n, pEntry, 4);
+    memcpy(&n, pEntry, sizeof(n));
     return n == kArmNop || IsArmBranch(n);
 #else
     const uint8_t* p = (const uint8_t*)pEntry;
@@ -186,7 +189,7 @@ void RestoreProtection(void* p, size_t n, unsigned long nOld) {
 // the thunk and the same three bytes.
 uint64_t Load8(const uint8_t* p) {
     uint64_t v;
-    memcpy(&v, p, 8);
+    memcpy(&v, p, sizeof(v));
     return v;
 }
 
@@ -392,12 +395,12 @@ bool PatchEntry(int nId, const D2LuaOvEntry* e) {
     }
     uint64_t nOld = Load8(pEntry);
     uint8_t aNew[8];
-    memcpy(aNew, &nOld, 8);
+    memcpy(aNew, &nOld, sizeof(nOld));
     int32_t nRel32 = (int32_t)nRel;
     aNew[0] = 0xE9;  // jmp rel32: to the thunk
-    memcpy(aNew + 1, &nRel32, 4);
+    memcpy(aNew + 1, &nRel32, sizeof(nRel32));
     uint64_t nNew;
-    memcpy(&nNew, aNew, 8);
+    memcpy(&nNew, aNew, sizeof(nNew));
     bool bOk = StoreQuiesced(pEntry, nOld, nNew, &g_nQuiesceRetries);
     RestoreProtection(pEntry, 8, nProtect);
     if (bOk) {
@@ -428,10 +431,10 @@ void RestoreEntry(const D2LuaOvEntry* e) {
     }
     uint64_t nOld = Load8(pEntry);
     uint8_t aNew[8];
-    memcpy(aNew, &nOld, 8);
-    memset(aNew, 0x90, 5);
+    memcpy(aNew, &nOld, sizeof(nOld));
+    memset(aNew, 0x90, kPatchBytes);
     uint64_t nNew;
-    memcpy(&nNew, aNew, 8);
+    memcpy(&nNew, aNew, sizeof(nNew));
     Store8(pEntry, nOld, nNew);
     RestoreProtection(pEntry, 8, nProtect);
     g_nPatched--;

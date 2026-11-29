@@ -51,7 +51,7 @@ const uint8_t kNops[4] = { 0x1f, 0x20, 0x03, 0xd5 };
 const size_t kNopBytes = 4;
 bool IsPatchJump(const void* p) {
     uint32_t n;
-    memcpy(&n, p, 4);
+    memcpy(&n, p, sizeof(n));
     return (n & 0xfc000000u) == 0x14000000u;  // B
 }
 #else

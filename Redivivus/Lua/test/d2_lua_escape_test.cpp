@@ -371,13 +371,18 @@ static void InterruptionTests() {
     D2LuaRuntime* pRt = TestMakeRuntime(D2LUA_SIDE_SERVER, TestRoots(), { "alpha", "beta", "evil" }, "", { "evil", "alpha", "beta" });
     TestStart(pRt, 1);
     ClearLog();
+    // Sections of three budgets: the watchdog dates an entry only when it looks (every quarter
+    // budget), and on a loaded machine it may look late; three budgets leave two for that.
+    const int nSectionMs = (int)kTestBudgetMs * 3;
+    char szChunk[192];
+    snprintf(szChunk, sizeof(szChunk),
+             "local P = require('redivivus:test').probe local spins = P.criticalSection(%d) after_section = 'mod code ran after the section'",
+             nSectionMs);
     Clock::time_point tStart = Clock::now();
-    int nResult = D2LuaRt_Run(pRt, 1, "evil",
-                              "local P = require('redivivus:test').probe local spins = P.criticalSection(400) "
-                              "after_section = 'mod code ran after the section'");
+    int nResult = D2LuaRt_Run(pRt, 1, "evil", szChunk);
     int nMs = (int)std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - tStart).count();
-    printf("  the entry took %d ms (budget %u, section 400)\n", nMs, kTestBudgetMs);
-    Check(nResult == D2LUA_FAULT && nMs >= 400, "the budget ran out inside a core section; the section ran to its end (not cut at 250 ms)");
+    printf("  the entry took %d ms (budget %u, section %d)\n", nMs, kTestBudgetMs, nSectionMs);
+    Check(nResult == D2LUA_FAULT && nMs >= nSectionMs, "the budget ran out inside a core section; the section ran to its end (not cut at the budget)");
     TestExpect(pRt, 1, "alpha", "local P = require('redivivus:test').probe require('redivivus:shared').log('core state:', P.consistent(), P.sections())",
                "core state: true 1", "  the core's state is consistent: both steps of the section are done");
     Check(D2LuaRt_IsFaulted(pRt, "evil"), "  the mod is faulted, at its next instruction");
@@ -389,7 +394,7 @@ static void InterruptionTests() {
     TestRun(pRt, 1, "beta", "games[1].registry.example.register('beta:section', require('redivivus:test').probe.criticalSection)");
     ClearLog();
     lua_State* L = D2LuaRt_State(pRt);
-    lua_pushnumber(L, 400);
+    lua_pushnumber(L, nSectionMs);
     D2LuaRt_CallRegistry(pRt, 1, "example", "beta:section", 1);
     lua_settop(L, 0);
     Check(D2LuaRt_IsFaulted(pRt, "beta") && Logged("mod 'beta' ran past"), "a deadline that passed inside the core faults the owner when the entry ends in the core");

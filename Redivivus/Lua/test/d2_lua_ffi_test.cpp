@@ -272,12 +272,12 @@ struct Mem {
     }
     void Put(const char* pszField, uint64_t v) {
         const Field& f = pLayout->aFields.at(pszField);
-        memcpy(aBytes.data() + f.nOffset, &v, f.nSize <= 8 ? f.nSize : 8);  // little-endian on both targets
+        memcpy(aBytes.data() + f.nOffset, &v, f.nSize <= sizeof(v) ? f.nSize : sizeof(v));  // little-endian on both targets
     }
     uint64_t Get(const char* pszField) const {
         const Field& f = pLayout->aFields.at(pszField);
         uint64_t v = 0;
-        memcpy(&v, aBytes.data() + f.nOffset, f.nSize <= 8 ? f.nSize : 8);
+        memcpy(&v, aBytes.data() + f.nOffset, f.nSize <= sizeof(v) ? f.nSize : sizeof(v));
         return v;
     }
     void* Ptr() {
