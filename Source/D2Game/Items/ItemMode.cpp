@@ -6073,16 +6073,15 @@ BOOL __fastcall ITEMMODE_ProcessCorpsePickup(::SGAMEDATA * pGame, D2UnitStrc * p
 
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001c13fa
-void __fastcall ITEM_RemoveItemFromCurrentLocation(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pRuneword) {
+void __fastcall ITEM_RemoveItemFromCurrentLocation(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pItem) {
     if (!pGame || !pPlayer) {
       return;
     }
 
-    if (GetTypeInline(pRuneword) != UNIT_ITEM) {
+    if (GetTypeInline(pItem) != UNIT_ITEM) {
       return;
     }
 
-    D2UnitStrc* pItem = pRuneword;
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     if (!pInventory) {
       return;

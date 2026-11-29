@@ -8893,7 +8893,7 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
     readonly "ITEMS_RecalcAndRefreshInventory": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwUnused: number, bSendPacket: number) => void>;
     readonly "ITEMS_RecalcEquippedItemStates": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, bSendPacket: number) => void>;
     readonly "ITEM_InsertScrollIntoBook": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nScrollGUID: number, nBookGUID: number, pbBadParams: P<T, "BOOL"> | undefined) => number>;
-    readonly "ITEM_RemoveItemFromCurrentLocation": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, pRuneword: U<T> | undefined) => void>;
+    readonly "ITEM_RemoveItemFromCurrentLocation": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, pItem: U<T> | undefined) => void>;
     readonly "ITEM_TryPlaceInBelt": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nItemGUID: number, nBeltSlot: number, bAutoPlace: number, pbBadParams: P<T, "BOOL"> | undefined) => number>;
     readonly "PacketUpdateForClient": EngineFunction<(this: void, pUnit: U<T> | undefined, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
     readonly "PickingGold": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
