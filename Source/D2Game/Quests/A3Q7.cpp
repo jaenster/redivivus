@@ -314,43 +314,31 @@ uint8_t __fastcall Q24_TimerCallback_SpawnPortals(::SGAMEDATA * pGame, D2QuestDa
     0x3
 }; D2_STATIC_GUARD(gnA3Q7ArchonState2, "D2Game::Quests::QUESTS::A3Q7::Q24_TimerCallback_SpawnPortals::gnA3Q7ArchonState2");
 
-    D2SeedStrc* pSeed;
-    D2RoomStrc* pRoom;
-    D2UnitStrc* pDVar5;
-    uint32_t uVar2;
-    POINT ptUnitPos;
-    POINT ptPortalPos;
-    ::SGAMEDATA* pGameSaved;
     D2QuestDataA3Q7Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q7;
-    if (pQuestSpecificData->bPortalsSpawned) {
-      return '\x01';
-    }
-
-    ::SGAMEDATA* pSpawnRoom = pGame;
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q24_PartyMember_SetAbleGoToAct4);
-    pQuestSpecificData->bPortalsSpawned = true;
-    pQuestSpecificData->bTimerStarted = false;
-    D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pQuestSpecificData->nDarkWandererGUID);
-    if (pUnit) {
-      uint32_t DVar1;
-      pSeed = GetQuestControlSeed(pGame);
-      DVar1 = D2_SeedRoll(pSeed);
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      D2Common::Units::GetCoords(pUnit, &ptUnitPos);
-      pGameSaved = pSpawnRoom;
-      for (uVar2 = DVar1 & 1; uVar2 < 8; uVar2++) {
-        ptPortalPos.y = ptUnitPos.y + gnA3Q7ArchonState2[uVar2 * 2 + 1];
-        ptPortalPos.x = gnA3Q7ArchonState2[uVar2 * 2] + ptUnitPos.x;
-        FindSpawnableLocation(pRoom, &ptPortalPos, 3, 0x3f11, (D2RoomStrc**)&pSpawnRoom, 0xb, 100);
-        if (pSpawnRoom) {
-          UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x83, ptPortalPos.x, ptPortalPos.y, pGameSaved, (D2RoomStrc*)pSpawnRoom, 1, 0, 0);
+    if (!pQuestSpecificData->bPortalsSpawned) {
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q24_PartyMember_SetAbleGoToAct4);
+      pQuestSpecificData->bPortalsSpawned = true;
+      pQuestSpecificData->bTimerStarted = false;
+      D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pQuestSpecificData->nDarkWandererGUID);
+      if (pUnit) {
+        uint32_t nRand = D2_SeedRoll(GetQuestControlSeed(pGame));
+        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        POINT ptUnitPos;
+        D2Common::Units::GetCoords(pUnit, &ptUnitPos);
+        for (uint32_t i = nRand & 1; i < 8; ++i) {
+          POINT ptPortalPos = ptUnitPos;
+          ptPortalPos.x += gnA3Q7ArchonState2[i * 2];
+          ptPortalPos.y += gnA3Q7ArchonState2[i * 2 + 1];
+          D2RoomStrc* pSpawnRoom;
+          FindSpawnableLocation(pRoom, &ptPortalPos, 3, 0x3f11, &pSpawnRoom, 0xb, 100);
+          if (pSpawnRoom) {
+            UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x83, ptPortalPos.x, ptPortalPos.y, pGame, pSpawnRoom, 1, 0, 0);
+          }
         }
       }
-
-      return '\x01';
     }
 
-    return '\x01';
+    return 1;
 }
 
 // Arms the portal-spawn timer once, using the A3Q7 data of quest slot
