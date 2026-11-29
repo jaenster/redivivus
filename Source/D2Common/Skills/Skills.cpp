@@ -1910,25 +1910,18 @@ static uint32_t __stdcall SKILLS_CheckMonsterCorpseSelectable(int32_t bCheckDead
 }
 
 uint32_t __stdcall D2CheckIfCorpseIsConsumable(D2UnitStrc * pUnit, int32_t bCheckDead) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER && (pUnit->eAnimMode.ePlayerMode == Kick || bCheckDead && pUnit->eAnimMode.ePlayerMode == Death))) {
-      return 0;
+    int32_t nMonStatsId;
+    BOOL bCorpseSelFlag = 0;
+    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && (pUnit->eAnimMode.ePlayerMode == Kick || bCheckDead && pUnit->eAnimMode.ePlayerMode == Death) && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
+      nMonStatsId = pUnit->nClassId;
+      bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nMonStatsId, corpseSel);
     }
-
-    int bHasPassiveState = DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit);
-    if (bHasPassiveState) {
-      return 0;
-    }
-
-    int32_t nMonStatsId = pUnit->nClassId;
-    BOOL bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nMonStatsId, corpseSel);
     if (!bCorpseSelFlag) {
       return 0;
     }
-    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return (uint32_t)(ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].Velocity != 0);
-    }
 
-    return (uint32_t)(*(volatile uint8_t*)0x32 != 0);
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? &ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId] : nullptr;
+    return pMonStatsTxt->Velocity != 0;
 }
 
 // 1.14d mac: 00189072
