@@ -88,34 +88,53 @@ void OutOfMemoryHandler(char * format, ...) {
 }
 #endif
 
+// The number of bits needed to hold nValue (0 for 0): BSR plus one.
+static inline uint32_t BitLength(uint32_t nValue) {
+    if (!nValue) {
+      return 0;
+    }
+#if defined(_MSC_VER) && defined(_M_IX86)
+    __asm {
+      bsr eax, nValue
+      inc eax
+      mov nValue, eax
+    }
+    return nValue;
+#elif defined(_MSC_VER)
+    unsigned long nHighBit;
+    _BitScanReverse(&nHighBit, nValue);
+    return nHighBit + 1;
+#else
+    return 32 - __builtin_clz(nValue);
+#endif
+}
+
 static int32_t ComputeSizeClassIndex(int32_t nSize) {
     if (nSize <= 0x10) {
       return 0;
     }
-    if (nSize < 3) {
-      return -3;
-    }
 
-    uint32_t nValue = nSize - 1;
-    if (!nValue) {
-      return -4;
-    }
-
-    int nBitIndex = 0x1f;
-    if (nValue) {
-      for (; !(nValue >> nBitIndex); nBitIndex--) {}
-    }
-
-    return nBitIndex - 3;
+    uint32_t nBits = nSize < 3 ? 1 : BitLength(nSize - 1);
+    return nBits - 4;
 }
 
 int32_t __fastcall FindFirstFreeBit(uint32_t dwBits) {
+#if defined(_MSC_VER) && defined(_M_IX86)
+    __asm {
+      mov ebx, dwBits
+      not ebx
+      bsf eax, ebx
+      mov dwBits, eax
+    }
+    return dwBits;
+#else
     int nBitIndex = 0;
     if (~dwBits) {
       for (; !(~dwBits >> nBitIndex & 1); nBitIndex++) {}
     }
 
     return nBitIndex;
+#endif
 }
 
 static int32_t FindFreeSlotInBitmap(uint32_t * pnBitmap, uint32_t nTotalBits) {

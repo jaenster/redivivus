@@ -780,56 +780,62 @@ static uint8_t * __stdcall SKILLS_EmitFormulaBytecode(uint8_t * pWritePtr, D2Ski
     return nullptr;
 }
 
-static uint8_t * __fastcall SKILLS_WriteValueToBuffer(uint8_t * pBase, int nValue, int nBufferSize, D2QuestDataA5Q2Strc * pStruct, uint8_t * pWritePtr) {
+static uint8_t * __fastcall SKILLS_WriteValueToBuffer(uint8_t * pWritePtr, uint8_t * pBase, int nValue, int nBufferSize, D2QuestDataA5Q2Strc * pStruct) {
     if (nValue + 0x80U <= 0xff) {
-      if ((intptr_t)pWritePtr - (intptr_t)pBase < nBufferSize) {
-        *pWritePtr = 7;
-        pWritePtr[1] = (char)nValue;
-        pStruct->anWussieMonsterGUIDs[9]++;
-        return pWritePtr + 2;
+      if (pWritePtr - pBase >= nBufferSize) {
+        *pBase = 0;
+        return nullptr;
       }
+      *pWritePtr++ = 7;
+      *pWritePtr++ = (uint8_t)nValue;
     } else if (nValue + 0x8000U <= 0xffff) {
-      if ((int)(pWritePtr - pBase + 3) < nBufferSize) {
-        *pWritePtr = 8;
-        *(short int*)(pWritePtr + 1) = (short int)nValue;
-        pStruct->anWussieMonsterGUIDs[9]++;
-        return pWritePtr + 3;
+      if (pWritePtr - pBase + 3 >= nBufferSize) {
+        *pBase = 0;
+        return nullptr;
       }
-    } else if ((int)(pWritePtr - pBase + 5) < nBufferSize) {
-      *pWritePtr = 9;
-      *(int*)(pWritePtr + 1) = nValue;
-      pStruct->anWussieMonsterGUIDs[9]++;
-      return pWritePtr + 5;
+      *pWritePtr++ = 8;
+      *(short int*)pWritePtr = (short int)nValue;
+      pWritePtr += sizeof(short int);
+    } else {
+      if (pWritePtr - pBase + 5 >= nBufferSize) {
+        *pBase = 0;
+        return nullptr;
+      }
+      *pWritePtr++ = 9;
+      *(int*)pWritePtr = nValue;
+      pWritePtr += sizeof(int);
     }
-
-    *pBase = 0;
-    return nullptr;
+    pStruct->anWussieMonsterGUIDs[9]++;
+    return pWritePtr;
 }
 
-static uint8_t * __fastcall SKILLS_WriteValueToBuffer2(uint8_t * pBase, int nValue, int nBufferSize, D2QuestDataA5Q2Strc * pStruct, uint8_t * pWritePtr) {
+static uint8_t * __fastcall SKILLS_WriteValueToBuffer2(uint8_t * pWritePtr, uint8_t * pBase, int nValue, int nBufferSize, D2QuestDataA5Q2Strc * pStruct) {
     if (nValue + 0x80U <= 0xff) {
-      if ((intptr_t)pWritePtr - (intptr_t)pBase < nBufferSize) {
-        *pWritePtr = '\x04';
-        pWritePtr[1] = (uint8_t)nValue;
-        pStruct->anWussieMonsterGUIDs[9]++;
-        return pWritePtr + 2;
+      if (pWritePtr - pBase >= nBufferSize) {
+        *pBase = 0;
+        return nullptr;
       }
+      *pWritePtr++ = 4;
+      *pWritePtr++ = (uint8_t)nValue;
     } else if (nValue + 0x8000U <= 0xffff) {
-      if ((int)(pWritePtr - pBase + 3) < nBufferSize) {
-        *pWritePtr = '\x05';
-        *(short int*)(pWritePtr + 1) = (short int)nValue;
-        pStruct->anWussieMonsterGUIDs[9]++;
-        return pWritePtr + 3;
+      if (pWritePtr - pBase + 3 >= nBufferSize) {
+        *pBase = 0;
+        return nullptr;
       }
-    } else if ((int)(pWritePtr - pBase + 5) < nBufferSize) {
-      *pWritePtr = '\x06';
-      *(int*)(pWritePtr + 1) = nValue;
-      pStruct->anWussieMonsterGUIDs[9]++;
-      return pWritePtr + 5;
+      *pWritePtr++ = 5;
+      *(short int*)pWritePtr = (short int)nValue;
+      pWritePtr += sizeof(short int);
+    } else {
+      if (pWritePtr - pBase + 5 >= nBufferSize) {
+        *pBase = 0;
+        return nullptr;
+      }
+      *pWritePtr++ = 6;
+      *(int*)pWritePtr = nValue;
+      pWritePtr += sizeof(int);
     }
-
-    *pBase = '\0';
-    return nullptr;
+    pStruct->anWussieMonsterGUIDs[9]++;
+    return pWritePtr;
 }
 
 // Parse calc expression from skill desc into bytecode formula
@@ -939,11 +945,11 @@ int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pb
         *pbByteCodeOutput = 0;
         return 0;
         case 0x10:
-          pbWritePtr = SKILLS_WriteValueToBuffer(pbByteCodeOutput, __frame0.dwTokenValue, nMaxOutputSize, (D2QuestDataA5Q2Strc*)&__frame0.sOpStack, pbWritePtr);
+          pbWritePtr = SKILLS_WriteValueToBuffer(pbWritePtr, pbByteCodeOutput, __frame0.dwTokenValue, nMaxOutputSize, (D2QuestDataA5Q2Strc*)&__frame0.sOpStack);
         __frame0.bLastWasValue = 1;
         goto finish_token;
         case 0x11:
-          pbWritePtr = SKILLS_WriteValueToBuffer2(pbByteCodeOutput, __frame0.dwTokenValue, nMaxOutputSize, (D2QuestDataA5Q2Strc*)&__frame0.sOpStack, pbWritePtr);
+          pbWritePtr = SKILLS_WriteValueToBuffer2(pbWritePtr, pbByteCodeOutput, __frame0.dwTokenValue, nMaxOutputSize, (D2QuestDataA5Q2Strc*)&__frame0.sOpStack);
         __frame0.bLastWasValue = 1;
         bHasVarRef = true;
         goto finish_token;
@@ -1029,7 +1035,7 @@ int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pb
       uint32_t nConstValue;
       if (!bHasVarRef) {
         nConstValue = FOG_EvaluateCalcExpression((uint32_t*)pbByteCodeOutput, (int)(pbWritePtr - pbByteCodeOutput), nullptr, nullptr, 0, nullptr);
-        pbWritePtr = SKILLS_WriteValueToBuffer(pbByteCodeOutput, nConstValue, nMaxOutputSize, (D2QuestDataA5Q2Strc*)&__frame0.sOpStack, pbByteCodeOutput);
+        pbWritePtr = SKILLS_WriteValueToBuffer(pbByteCodeOutput, pbByteCodeOutput, nConstValue, nMaxOutputSize, (D2QuestDataA5Q2Strc*)&__frame0.sOpStack);
         pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &__frame0.sOpStack, pbByteCodeOutput, nMaxOutputSize, 0, nullptr, 0);
       }
 

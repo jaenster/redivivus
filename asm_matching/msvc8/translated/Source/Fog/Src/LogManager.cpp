@@ -359,23 +359,31 @@ namespace Fog { namespace Src { namespace LogManager {
 
 int __stdcall DetectCpuVendor() {
     char szCpuVendor[16];
+    ((uint32_t*)szCpuVendor)[0] = 0;
+    ((uint32_t*)szCpuVendor)[1] = 0;
+    ((uint32_t*)szCpuVendor)[2] = 0;
     ((uint32_t*)szCpuVendor)[3] = 0;
+#if defined(_MSC_VER) && defined(_M_IX86)
+    __asm {
+      mov eax, 0
+      cpuid
+      mov dword ptr [szCpuVendor], ebx
+      mov dword ptr [szCpuVendor + 4], edx
+      mov dword ptr [szCpuVendor + 8], ecx
+    }
+#else
     uint32_t* pCpuidResult = D2_Cpuid(0);
     ((uint32_t*)szCpuVendor)[0] = pCpuidResult[1];
     ((uint32_t*)szCpuVendor)[1] = pCpuidResult[2];
     ((uint32_t*)szCpuVendor)[2] = pCpuidResult[3];
-    bool bMatch = !strcmp(szCpuVendor, "GenuineIntel");
-    if (bMatch) {
+#endif
+    if (!strcmp(szCpuVendor, "GenuineIntel")) {
       return 1;
     }
-
-    bMatch = !strcmp(szCpuVendor, "AuthenticAMD");
-    if (bMatch) {
+    if (!strcmp(szCpuVendor, "AuthenticAMD")) {
       return 2;
     }
-
-    bMatch = !strcmp(szCpuVendor, "CyrixInstead");
-    return bMatch ? 0x3 : 0;
+    return !strcmp(szCpuVendor, "CyrixInstead") ? 3 : 0;
 }
 
 static void __stdcall DecodeCpuModelName(uint32_t nModel, int32_t nBrandId, char * pOutName, int32_t nVendor, int32_t nFamily, int32_t nType) {
@@ -470,7 +478,16 @@ static void __stdcall DecodeCpuModelName(uint32_t nModel, int32_t nBrandId, char
 // The CPU benchmark, special-folder, disk-space and OS-version queries are Windows-only (win32-on-mac.tsv). They are under `#if defined(_WIN32)`.
 #if defined(_WIN32)
 int64_t __stdcall GetTimestamp() {
-    int64_t nTsc = __rdtsc();
+    int64_t nTsc;
+#if defined(_MSC_VER) && defined(_M_IX86)
+    __asm {
+      rdtsc
+      mov dword ptr [nTsc], eax
+      mov dword ptr [nTsc + 4], edx
+    }
+#else
+    nTsc = __rdtsc();
+#endif
     return nTsc;
 }
 #endif
@@ -518,9 +535,18 @@ uint32_t __stdcall BenchmarkCpuSpeed() {
 }
 #endif
 
-uint64_t __stdcall GetCpuVersionInfo() {
-    uint32_t* pVersionInfo = D2_Cpuid(1);
-    return (uint64_t)((uint64_t)(uint32_t)pVersionInfo[2] << 32 | (uint64_t)(uint32_t)*pVersionInfo);
+uint32_t __stdcall GetCpuVersionInfo() {
+    uint32_t nVersion;
+#if defined(_MSC_VER) && defined(_M_IX86)
+    __asm {
+      mov eax, 1
+      cpuid
+      mov nVersion, eax
+    }
+#else
+    nVersion = *D2_Cpuid(1);
+#endif
+    return nVersion;
 }
 
 uint32_t __stdcall GetCpuBrandId() {
@@ -537,8 +563,17 @@ uint32_t __stdcall GetCpuBrandId() {
 }
 
 uint32_t __fastcall DispatchCpuidCall(int32_t nLeaf) {
-    uint32_t* pCpuidResult = D2_Cpuid(nLeaf);
-    return pCpuidResult[2];
+    uint32_t nEdx;
+#if defined(_MSC_VER) && defined(_M_IX86)
+    __asm {
+      mov eax, nLeaf
+      cpuid
+      mov nEdx, edx
+    }
+#else
+    nEdx = D2_Cpuid(nLeaf)[2];
+#endif
+    return nEdx;
 }
 
 #if defined(_WIN32)
@@ -1812,19 +1847,24 @@ void LOGMGR_DeleteHighResTimerLock() {
 // Atomic 64-bit store of *pllValue into *pllTarget: LOCK CMPXCHG8B retried until it succeeds, so the old value is never kept (ECX=target, EDX=value).
 // @renamed-from AtomicCompareExchange64 (asm 004107be JNZ loops back to the CMPXCHG8B)
 void __fastcall Atomic64Store(int64_t * pllTarget, int64_t * pllValue) {
-    bool bMatched;
+#if defined(_MSC_VER) && defined(_M_IX86)
+    // The original's assembly takes both arguments straight from ECX and EDX.
+    __asm {
+      mov edi, ecx
+      mov ebx, [edx]
+      mov ecx, [edx + 4]
+      mov eax, [edi]
+      mov edx, [edi + 4]
+    retry:
+      lock cmpxchg8b qword ptr [edi]
+      jne retry
+    }
+#else
     int64_t llNewValue = *pllValue;
-    uint32_t dwCompareLo = (uint32_t)*pllTarget;
-    uint32_t dwExpectedHi = (uint32_t)((uint64_t)*pllTarget >> 32);
-    do {
-      int64_t llCurrent;
-      llCurrent = (uint64_t)((uint64_t)(uint32_t)dwExpectedHi << 32 | (uint64_t)(uint32_t)dwCompareLo);
-      bMatched = D2_AtomicCompareExchange(pllTarget, &llCurrent, llNewValue);
-      if (bMatched) {} else {
-        dwExpectedHi = (uint32_t)((uint64_t)llCurrent >> 0x20);
-        dwCompareLo = (uint32_t)llCurrent;
-      }
-    } while (!bMatched);
+    int64_t llCurrent = *pllTarget;
+    while (!D2_AtomicCompareExchange(pllTarget, &llCurrent, llNewValue)) {
+    }
+#endif
 }
 #endif
 
