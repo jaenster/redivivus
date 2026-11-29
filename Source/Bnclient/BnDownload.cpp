@@ -767,240 +767,201 @@ done:
 
 // 1.14d mac: 00052b80
 uint32_t __stdcall BnetDownloadFile_II(void * lpThreadParam) {
-    u_short nPort;
-    char* pcToken;
-    int nConnResult;
-    D2BnFtpFileHeaderStrc* pServerResp;
-    BOOL BVar1;
-    DWORD nCachedSize;
-    int32_t bRecvFileOk;
+    D2BnetDownloadStateStrc* pDownloadCtx = (D2BnetDownloadStateStrc*)lpThreadParam;
+    uint8_t* pFileData = nullptr;
+    D2BnFtpFileHeaderStrc* pHeader = nullptr;
+    char* szCurrentIp = nullptr;
+    int nRetryCount = 0;
+    BOOL bRetriesExhausted = FALSE;
+    char szDnsResult[512];
+    char szBnetIp[256];
+    sockaddr_in sAddr;
+    int nAddrLen;
+    SOCKET hSocket;
     uint32_t nKeepAlive;
     uint32_t nRecvTimeout;
-    uint32_t nResponseSize;
-    char bReqType;
-    SOCKET hSocketCopy;
-    sockaddr sSockAddr;
-    char BnetIp[256];
-    char szDnsResult[512];
-    D2BnetDownloadStateStrc* pDownloadCtxCopy;
-    D2BnetDownloadStateStrc* pDownloadCtx;
-    pDownloadCtx = (D2BnetDownloadStateStrc*)lpThreadParam;
-    uint8_t* pFileData;
-    pFileData = 0;
-    D2BnFtpFileHeaderStrc* pResponseBuf;
-    pResponseBuf = 0;
-    char* pcCurrentIp;
-    pcCurrentIp = 0;
-    int nRetryCount;
-    nRetryCount = 0;
+    char nRequestType;
+    D2BnetDownloadStateStrc sRequest;
+    uint32_t nHeaderSize;
+    DWORD nCachedSize;
+
     szDnsResult[0] = '\0';
     gbBnetDownloadCancelFlag = 0;
-    int nSockAddrLen;
-    nSockAddrLen = 0x10;
-    uint32_t nSockResult;
-    nSockResult = BnSend::BNCLIENT_GetSocketPeerName(&sSockAddr, &nSockAddrLen);
-    if (!nSockResult) {
-      BnSend::GetBnetIp(BnetIp, 0x100);
-      BnSend::GetDnsRecordSync((char**)szDnsResult, BnetIp);
-      pcToken = strtok(szDnsResult, " ,;");
-      memset(sSockAddr.sa_data + 2, 0, 12 * sizeof(sSockAddr.sa_data[0]));
-      sSockAddr.sa_family = 2;
-      sSockAddr.sa_data[0] = '\0';
-      sSockAddr.sa_data[1] = '\0';
-      pcCurrentIp = pcToken;
-      nPort = ntohs(0x17e0);
-      /* char * cp for inet_addr */ sSockAddr.sa_data[0] = (char)nPort;
-      sSockAddr.sa_data[1] = (char)(nPort >> 8);
-      ((sockaddr_in*)&sSockAddr)->sin_addr = inet_addr(pcToken);
+    nAddrLen = sizeof(sAddr);
+    if (!BnSend::BNCLIENT_GetSocketPeerName((sockaddr*)&sAddr, &nAddrLen)) {
+      BnSend::GetBnetIp(szBnetIp, sizeof(szBnetIp));
+      BnSend::GetDnsRecordSync((char**)szDnsResult, szBnetIp);
+      szCurrentIp = strtok(szDnsResult, " ,;");
+      memset(&sAddr, 0, sizeof(sAddr));
+      sAddr.sin_family = AF_INET;
+      sAddr.sin_port = htons(6112);
+      sAddr.sin_addr.s_addr = inet_addr(szCurrentIp);
     } else {
-      /* u_short netshort for ntohs */ nPort = ntohs(0x17e0);
-      sSockAddr.sa_data[0] = (char)nPort;
-      sSockAddr.sa_data[1] = (char)(nPort >> 8);
-      memset(sSockAddr.sa_data + 6, 0, 8 * sizeof(sSockAddr.sa_data[0]));
+      sAddr.sin_port = htons(6112);
+      memset(sAddr.sin_zero, 0, sizeof(sAddr.sin_zero));
     }
 
-    SOCKET hSocket;
-    hSocket = socket(2, 1, 0);
-    do {
-      char szRequestBuf[560];
-      hSocketCopy = hSocket;
-      if (hSocket == -1) {
-        break;
-      }
+    hSocket = socket(AF_INET, SOCK_STREAM, 0);
+    if (hSocket != INVALID_SOCKET)
+    for (;;) {
+      if (connect(hSocket, (sockaddr*)&sAddr, sizeof(sAddr)) == SOCKET_ERROR) {
+        if (gbBnetDownloadCancelFlag || pDownloadCtx->nConnMode != -0x7ffffffe) {
+          Debug::DEBUG_Trace("Canceled download.");
+          break;
+        }
 
-      /* int namelen for connect */ /* sockaddr * name for connect */ /* SOCKET s for connect */ nConnResult = connect(hSocket, &sSockAddr, 0x10);
-      if (nConnResult != -1) {
-        /* int optlen for setsockopt */ /* char * optval for setsockopt */ /* int optname for setsockopt */ /* int level for setsockopt */ /* SOCKET s for setsockopt */ nKeepAlive = 1;
-        setsockopt(hSocket, 0xffff, 8, (char*)&nKeepAlive, 4);
-        /* int optlen for setsockopt */ /* char * optval for setsockopt */ /* int optname for setsockopt */ /* int level for setsockopt */ /* SOCKET s for setsockopt */ nRecvTimeout = 15000;
-        setsockopt(hSocket, 0xffff, 0x1006, (char*)&nRecvTimeout, 4);
-        /* int flags for send */ /* int len for send */ /* char * buf for send */ /* SOCKET s for send */ bReqType = '\x02';
-        nConnResult = send(hSocket, &bReqType, 1, 0);
-        pDownloadCtxCopy = pDownloadCtx;
-        if (nConnResult == 1) {
-          pcToken = szRequestBuf;
-          for (nConnResult = 0x8c; nConnResult; nConnResult--) {
-            *(uint32_t*)pcToken = *(uint32_t*)lpThreadParam;
-            lpThreadParam = &((D2BnetDownloadStateStrc*)lpThreadParam)->dwPlatformId;
-            pcToken += 4;
-          }
+        Fog::Src::Safesock::closeSocket(hSocket);
+        hSocket = INVALID_SOCKET;
+        if (++nRetryCount > 3) {
+          bRetriesExhausted = TRUE;
+          goto next_attempt;
+        }
 
-          /* int flags for send */ /* int len for send */ /* char * buf for send */ /* SOCKET s for send */ nSockResult = send(hSocket, szRequestBuf, (uint32_t)pDownloadCtx->nSendSize, 0);
-          if (nSockResult == pDownloadCtxCopy->nSendSize) {
-            nResponseSize = 0;
-            nSockResult = 0;
-            do {
-              /* int flags for recv */ /* int len for recv */ /* char * buf for recv */ /* SOCKET s for recv */ nConnResult = recv(hSocket, (char*)((intptr_t)&nResponseSize + nSockResult), 4 - nSockResult, 0);
-              if (nConnResult == -1 || nConnResult <= 0) {
-                goto request_failed;
-              }
-
-              nSockResult += nConnResult;
-            } while (nSockResult < 4);
-
-            if (nResponseSize >= 0x100) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ee);
-              exit(-1);
-            }
-
-            pServerResp = (D2BnFtpFileHeaderStrc*)Storm::Source::SMem::SMemAlloc(nResponseSize, ".\\BnDownload.cpp", 0x2ef, 0);
-            pResponseBuf = pServerResp;
-            if (!pServerResp) {
-              break;
-            }
-
-            BVar1 = NET_RecvExact(hSocket, (char*)&pServerResp->dwFileSize, nResponseSize - 4);
-            pDownloadCtxCopy = pDownloadCtx;
-            if (!BVar1) {
-              Debug::DEBUG_Trace("ERROR: Failed recv from BNET for download.");
-              hSocket = hSocketCopy;
-              break;
-            }
-            if (gbBnetDownloadCancelFlag) {
-              Debug::DEBUG_Trace("Canceled download(2).");
-              hSocket = hSocketCopy;
-              break;
-            }
-            if (pDownloadCtx->nFileType == 2) {
-              nCachedSize = BNDOWNLOAD_GetCachedFileSize((LPCSTR)(pServerResp + 1), &pServerResp->ftFileTime);
-              if (nCachedSize != pDownloadCtxCopy->nCachedFileSize) {
-                pDownloadCtxCopy->nCachedFileSize = nCachedSize;
-                Fog::Src::Safesock::closeSocket(hSocketCopy);
-                Storm::Source::SMem::SMemFree(pServerResp, ".\\BnDownload.cpp", 0x311, 0);
-                pResponseBuf = 0;
-                goto retry_with_new_socket;
-              }
-              if (gbBnetDownloadCancelFlag) {
-                Debug::DEBUG_Trace("Canceled download(3).");
-                hSocket = hSocketCopy;
-                break;
-              }
-            }
-            if (pDownloadCtxCopy->nFileType == 2) {
-              bRecvFileOk = BNDOWNLOAD_RecvFileFromSocket(hSocketCopy, (LPCSTR)(pServerResp + 1), &pServerResp->ftFileTime, pDownloadCtxCopy->nCachedFileSize, pServerResp->dwFileSize, pDownloadCtxCopy->nConnMode);
-              if (bRecvFileOk) {
-                NET_BNFTP_CLIENT_ProcessFile(pDownloadCtxCopy->nConnMode, pDownloadCtxCopy->nFileType, pServerResp->dwAdBannerId, pServerResp->dwAdBannerExt, (LPCSTR)&pServerResp->ftFileTime, (char*)(pServerResp + 1), pDownloadCtxCopy->szOutputPath, pFileData, pServerResp->dwFileSize, 0);
-                hSocket = hSocketCopy;
-                break;
-              }
-              if (gbBnetDownloadCancelFlag) {
-                Debug::DEBUG_Trace("ERROR: Cancelled download.");
-                hSocket = hSocketCopy;
-                break;
-              }
-
-              Fog::Src::Safesock::closeSocket(hSocketCopy);
-              Storm::Source::SMem::SMemFree(pServerResp, ".\\BnDownload.cpp", 0x331, 0);
-              pcToken = "WARNING: Failed to save to disk.";
-              pResponseBuf = 0;
-              Debug::DEBUG_Trace("WARNING: Failed to save to disk.");
-            } else {
-              BVar1 = BnetDownloadFile(hSocketCopy, (char*)(pServerResp + 1), &pServerResp->ftFileTime, pDownloadCtxCopy->nConnMode, pDownloadCtxCopy->nFileType, &pFileData, pServerResp->dwFileSize);
-              if (BVar1) {
-                NET_BNFTP_CLIENT_ProcessFile(pDownloadCtxCopy->nConnMode, pDownloadCtxCopy->nFileType, pServerResp->dwAdBannerId, pServerResp->dwAdBannerExt, (LPCSTR)&pServerResp->ftFileTime, (char*)(pServerResp + 1), pDownloadCtxCopy->szOutputPath, pFileData, pServerResp->dwFileSize, 0);
-                hSocket = hSocketCopy;
-                break;
-              }
-              if (gbBnetDownloadCancelFlag) {
-                Debug::DEBUG_Trace("ERROR: Cancelled download(2).");
-                hSocket = hSocketCopy;
-                break;
-              }
-
-              Fog::Src::Safesock::closeSocket(hSocketCopy);
-              Storm::Source::SMem::SMemFree(pServerResp, ".\\BnDownload.cpp", 0x34c, 0);
-              pcToken = "ERROR: Failed to copy file.";
-              pResponseBuf = 0;
-              Debug::DEBUG_Trace("ERROR: Failed to copy file.");
-            }
-
-            goto retry_with_new_socket;
+        Debug::DEBUG_Trace("WARNING: Failed to connect to download port. Retrying...");
+        Sleep(1000);
+        if (szDnsResult[0]) {
+          if (!szCurrentIp) {
+            szCurrentIp = strtok(szDnsResult, " ,;");
+          } else {
+            szCurrentIp = strtok(nullptr, " ,;");
           }
         }
 
-        request_failed:
+        if (!szCurrentIp) {
+          break;
+        }
+
+        sAddr.sin_addr.s_addr = inet_addr(szCurrentIp);
+        goto next_attempt;
+      }
+
+      nKeepAlive = 1;
+      setsockopt(hSocket, SOL_SOCKET, SO_KEEPALIVE, (char*)&nKeepAlive, sizeof(nKeepAlive));
+      nRecvTimeout = 15000;
+      setsockopt(hSocket, SOL_SOCKET, SO_RCVTIMEO, (char*)&nRecvTimeout, sizeof(nRecvTimeout));
+      nRequestType = 2;
+      if (send(hSocket, &nRequestType, 1, 0) != 1) {
         Debug::DEBUG_Trace("ERROR: Failed send to BNET for download.");
         break;
       }
-      if (gbBnetDownloadCancelFlag || ((D2BnetDownloadStateStrc*)lpThreadParam)->nConnMode != -0x7ffffffe) {
-        Debug::DEBUG_Trace("Canceled download.");
+
+      sRequest = *pDownloadCtx;
+      if (send(hSocket, (char*)&sRequest, pDownloadCtx->nSendSize, 0) != pDownloadCtx->nSendSize) {
+        Debug::DEBUG_Trace("ERROR: Failed send to BNET for download.");
         break;
       }
 
-      Fog::Src::Safesock::closeSocket(hSocket);
-      nRetryCount++;
-      hSocketCopy = -1;
-      if (nRetryCount > 3) {
+      nHeaderSize = 0;
+      for (uint32_t nReceived = 0; nReceived < 4;) {
+        int nResult = recv(hSocket, (char*)&nHeaderSize + nReceived, 4 - nReceived, 0);
+        if (nResult == SOCKET_ERROR || nResult <= 0) {
+          Debug::DEBUG_Trace("ERROR: Failed send to BNET for download.");
+          goto cleanup;
+        }
+        nReceived += nResult;
+      }
+
+      if (nHeaderSize >= 0x100) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ee);
+        exit(-1);
+      }
+
+      pHeader = (D2BnFtpFileHeaderStrc*)Storm::Source::SMem::SMemAlloc(nHeaderSize, ".\\BnDownload.cpp", 0x2ef, 0);
+      if (!pHeader) {
+        break;
+      }
+
+      if (!NET_RecvExact(hSocket, (char*)&pHeader->dwFileSize, nHeaderSize - 4)) {
         Debug::DEBUG_Trace("ERROR: Failed recv from BNET for download.");
-        hSocket = hSocketCopy;
         break;
       }
 
-      Debug::DEBUG_Trace("WARNING: Failed to connect to download port. Retrying...");
-      /* DWORD dwMilliseconds for Sleep */ Sleep(1000);
-      if (szDnsResult[0] != '\0') {
-        if (!pcCurrentIp) {
-          pcToken = szDnsResult;
-        } else {
-          pcToken = 0;
+      if (gbBnetDownloadCancelFlag) {
+        Debug::DEBUG_Trace("Canceled download(2).");
+        break;
+      }
+
+      if (pDownloadCtx->nFileType == 2) {
+        nCachedSize = BNDOWNLOAD_GetCachedFileSize(pHeader->szFileName, &pHeader->ftFileTime);
+        if (nCachedSize != pDownloadCtx->nCachedFileSize) {
+          pDownloadCtx->nCachedFileSize = nCachedSize;
+          Fog::Src::Safesock::closeSocket(hSocket);
+          Storm::Source::SMem::SMemFree(pHeader, ".\\BnDownload.cpp", 0x311, 0);
+          pHeader = nullptr;
+          goto next_attempt;
         }
 
-        pcCurrentIp = strtok(pcToken, " ,;");
+        if (gbBnetDownloadCancelFlag) {
+          Debug::DEBUG_Trace("Canceled download(3).");
+          break;
+        }
       }
 
-      hSocket = hSocketCopy;
-      if (!pcCurrentIp) {
+      if (pDownloadCtx->nFileType == 2) {
+        if (!BNDOWNLOAD_RecvFileFromSocket(hSocket, pHeader->szFileName, &pHeader->ftFileTime, pDownloadCtx->nCachedFileSize, pHeader->dwFileSize, pDownloadCtx->nConnMode)) {
+          if (gbBnetDownloadCancelFlag) {
+            Debug::DEBUG_Trace("ERROR: Cancelled download.");
+            break;
+          }
+
+          Fog::Src::Safesock::closeSocket(hSocket);
+          Storm::Source::SMem::SMemFree(pHeader, ".\\BnDownload.cpp", 0x331, 0);
+          pHeader = nullptr;
+          Debug::DEBUG_Trace("WARNING: Failed to save to disk.");
+          goto next_attempt;
+        }
+      } else {
+        if (!BnetDownloadFile(hSocket, pHeader->szFileName, &pHeader->ftFileTime, pDownloadCtx->nConnMode, pDownloadCtx->nFileType, &pFileData, pHeader->dwFileSize)) {
+          if (gbBnetDownloadCancelFlag) {
+            Debug::DEBUG_Trace("ERROR: Cancelled download(2).");
+            break;
+          }
+
+          Fog::Src::Safesock::closeSocket(hSocket);
+          Storm::Source::SMem::SMemFree(pHeader, ".\\BnDownload.cpp", 0x34c, 0);
+          pHeader = nullptr;
+          Debug::DEBUG_Trace("ERROR: Failed to copy file.");
+          goto next_attempt;
+        }
+      }
+
+      NET_BNFTP_CLIENT_ProcessFile(pDownloadCtx->nConnMode, pDownloadCtx->nFileType, pHeader->dwAdBannerId, pHeader->dwAdBannerExt, (LPCSTR)&pHeader->ftFileTime, pHeader->szFileName, pDownloadCtx->szOutputPath, pFileData, pHeader->dwFileSize, 0);
+      break;
+
+    next_attempt:
+      if (bRetriesExhausted) {
+        Debug::DEBUG_Trace("ERROR: Failed recv from BNET for download.");
         break;
       }
 
-      /* char * cp for inet_addr */ ((sockaddr_in*)&sSockAddr)->sin_addr = inet_addr(pcCurrentIp);
-      retry_with_new_socket:
-      /* int protocol for socket */ /* int type for socket */ /* int af for socket */ hSocket = socket(2, 1, 0);
-      lpThreadParam = (void*)pDownloadCtx;
-    } while (true);
+      hSocket = socket(AF_INET, SOCK_STREAM, 0);
+      if (hSocket == INVALID_SOCKET) {
+        break;
+      }
+    }
 
-    pDownloadCtxCopy = pDownloadCtx;
-    nConnResult = pDownloadCtx->nConnMode;
-    if (hSocket != -1) {
+  cleanup:
+    int nConnMode = pDownloadCtx->nConnMode;
+    if (hSocket != INVALID_SOCKET) {
       Fog::Src::Safesock::closeSocket(hSocket);
     }
     if (pFileData) {
       Storm::Source::SMem::SMemFree(pFileData, ".\\BnDownload.cpp", 0x366, 0);
     }
-    if (pResponseBuf) {
-      Storm::Source::SMem::SMemFree(pResponseBuf, ".\\BnDownload.cpp", 0x367, 0);
+    if (pHeader) {
+      Storm::Source::SMem::SMemFree(pHeader, ".\\BnDownload.cpp", 0x367, 0);
     }
 
-    Storm::Source::SMem::SMemFree(pDownloadCtxCopy, ".\\BnDownload.cpp", 0x368, 0);
-    if (nConnResult == -0x7ffffffe && gnNetworkSendState < 100) {
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00881f64);
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gbBnetFtpFileTransferActive[0] = '\0';
+    Storm::Source::SMem::SMemFree(pDownloadCtx, ".\\BnDownload.cpp", 0x368, 0);
+    if (nConnMode == -0x7ffffffe && gnNetworkSendState < 100) {
+      EnterCriticalSection(&lpCriticalSection_00881f64);
+      gbBnetFtpFileTransferActive[0] = '\0';
       gbBnetFtpFileTransferActive[1] = '\0';
       gnNetworkSendState = 0x65;
       LeaveCriticalSection(&lpCriticalSection_00881f64);
     }
 
-    /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&lpAddend_00881d5c);
+    InterlockedDecrement(&lpAddend_00881d5c);
     return 0;
 }
 
