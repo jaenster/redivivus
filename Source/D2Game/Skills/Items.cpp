@@ -718,55 +718,51 @@ uint16_t __thiscall ITEMMOD_GetMaxAffixGroupClassic(int32_t pThis, D2UnitStrc * 
 
 // Selects a random valid rare affix index for an item. Iterates the prefix (this==0) or suffix (this!=0) range of the rare-affix table, calls ITEMMOD_CanApplyAffix for each entry to build a candidate list (up to 511), then rolls a random index via the item's seed. Returns the 1-based affix table index of the chosen affix, or 0 if no valid affix found.
 uint16_t __thiscall GetMaxToRoll(int32_t pThis, D2UnitStrc * pUnit) {
-    int nAffixRangeBytes;
-    D2RareAffixCandidateStrc apiStack4108[512];
-    D2RareAffixTxt* pCurAffixEntry;
+    D2RareAffixCandidateStrc aCandidates[512];
     D2RareAffixTableStrc* pRareAffixTableInfo = D2Common::DATATBLS::ItemTbls::TXT_RareAffixes_GetTableInfo();
+    D2RareAffixTxt* pFirstAffix = nullptr;
     if (pThis) {
-      pCurAffixEntry = pRareAffixTableInfo->pPrefixStart;
+      pFirstAffix = pRareAffixTableInfo->pPrefixStart;
     } else {
-      pCurAffixEntry = pRareAffixTableInfo->pSuffixStart;
+      pFirstAffix = pRareAffixTableInfo->pSuffixStart;
     }
-    if (!pCurAffixEntry) {
+
+    if (!pFirstAffix) {
       return 0;
     }
 
-    int iVar2 = (int)((intptr_t)pCurAffixEntry - (intptr_t)pRareAffixTableInfo->pTable);
+    int nFirstIndex = pFirstAffix - pRareAffixTableInfo->pTable;
+    int nCount = 0;
     if (pThis) {
-      nAffixRangeBytes = (int)(pRareAffixTableInfo->nSize * 0x48 - (intptr_t)pRareAffixTableInfo->pPrefixStart + (intptr_t)pRareAffixTableInfo->pTable);
+      nCount = &pRareAffixTableInfo->pTable[pRareAffixTableInfo->nSize] - pRareAffixTableInfo->pPrefixStart;
     } else {
-      nAffixRangeBytes = (int)((intptr_t)pRareAffixTableInfo->pPrefixStart - (intptr_t)pRareAffixTableInfo->pSuffixStart);
+      nCount = pRareAffixTableInfo->pPrefixStart - pRareAffixTableInfo->pSuffixStart;
     }
 
-    uint32_t nCandidateCount = 0;
-    int iAffixEntry = 0;
-    if (!(nAffixRangeBytes / 0x48 > 0)) {
-      return 0;
-    }
-
-    do {
-      BOOL nCanApply;
-      nCanApply = D2Common::ITEMS::ItemMods::ITEMMOD_CanApplyAffix(pUnit, pCurAffixEntry);
-      if (nCanApply && (int)nCandidateCount < 0x1ff) {
-        apiStack4108[nCandidateCount].pAffixTxt = pCurAffixEntry;
-        apiStack4108[nCandidateCount].nAffixIndex = iAffixEntry + iVar2 / 0x48;
-        nCandidateCount++;
+    int nCandidateCount = 0;
+    for (int i = 0; i < nCount; ++i) {
+      if (D2Common::ITEMS::ItemMods::ITEMMOD_CanApplyAffix(pUnit, &pFirstAffix[i]) && nCandidateCount < 0x1ff) {
+        aCandidates[nCandidateCount].pAffixTxt = &pFirstAffix[i];
+        aCandidates[nCandidateCount].nAffixIndex = nFirstIndex + i;
+        ++nCandidateCount;
       }
-
-      pCurAffixEntry++;
-      iAffixEntry++;
-    } while (iAffixEntry < nAffixRangeBytes / 0x48);
+    }
 
     if (!nCandidateCount) {
       return 0;
     }
 
-    int32_t iVar1 = Seed::RollBetweenMinAndMax(D2Common::ITEMS::Items::GetItemSeed(pUnit), 0, nCandidateCount);
-    if (!(iVar1 < (int)nCandidateCount && apiStack4108 + iVar1)) {
+    int nPick = Seed::RollBetweenMinAndMax(D2Common::ITEMS::Items::GetItemSeed(pUnit), 0, nCandidateCount);
+    if (nPick >= nCandidateCount) {
       return 0;
     }
 
-    return (short int)apiStack4108[iVar1].nAffixIndex + 1;
+    D2RareAffixCandidateStrc* pCandidate = &aCandidates[nPick];
+    if (!pCandidate) {
+      return 0;
+    }
+
+    return pCandidate->nAffixIndex + 1;
 }
 
 // Version dispatcher: tail-calls GetMaxToRoll or ITEMMOD_GetMaxAffixGroupClassic, both uint32_t-returning ("chosen affix table index + 1, or 0"), as a bare statement.
