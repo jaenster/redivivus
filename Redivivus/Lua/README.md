@@ -101,12 +101,18 @@ full-screen control as Credits is.
 Every named function of the compiled game can be overridden, by the names of the source:
 `engine.<module>.<namespace>.<function>`, e.g. `engine.D2Common.Skills.GetSkillLevel` or
 `engine.D2Game.SKILLS.SkillsServer.CalculateManaUse` (the module is the Source directory, the rest
-the C++ namespace; a name two functions share in one namespace gets the address appended,
-`Ptr_0060f360`). The registry is generated from the tree's own definitions (`tools/src/overrides.ts`
-into `generated/override/`): 14542 functions, 14211 of them overridable. Refused, and listed with the
-reason (`engine.X.Y.refused`, and `override` raises it): 280 member functions, 34 that take `...`,
-17 that take or return a record by value. An override that the build cannot honour (an entry
-without its patch area) is refused at run time the same way.
+the C++ namespace, or the class for a member function; a name two functions share in one namespace
+gets the address appended, `Ptr_0060f360`). The registry is generated from the tree's own
+definitions (`tools/src/overrides.ts` into `generated/override/`): 14547 functions, 14508 of them
+overridable. Refused, and listed with the reason (`engine.X.Y.refused`, and `override` raises it):
+34 that take `...`, and 5 that take a record by value that is not plain (a platform's `in_addr`).
+Each target holds the functions it compiles (an `#if` around a definition leaves it out): the native
+macOS arm64 build 13907, 13869 of them overridable (33 variadic, 5 by value). An override that the
+build cannot honour (an entry without its patch area, a virtual member function) is refused at run
+time the same way. The tree's sources list 14 more functions the registry cannot place (an
+`operator=`, an address-named handler, 12 template members the tree does not define), and 11
+second copies of template members that the tree defines once: overriding that one definition
+covers both.
 
 ```ts
 engine.D2Common.Skills.SKILLS_GetManaCostMultiplier.override((next, skill) => next(skill) / 2);
@@ -130,6 +136,17 @@ engine.D2Common.Skills.SKILLS_GetManaCostMultiplier.override((next, skill) => ne
   what is below it. The time budget and the memory cap of every entry apply.
 - Overrides run compiled: LuaJIT records the override's body as traces (the host test checks it);
   `next` is a C function the trace stitches around.
+- A member function gets its object first: `override((next, self, ...args) => next(self, ...args))`.
+  `self` is an opaque value in the typed tier (handed back to `next` as it came: another object is
+  refused like any pointer the call was not given) and a typed cdata pointer in the raw tier. A
+  static member has no `self`. Every convention a member is declared with works (on i686 a default
+  member is `__thiscall`, `__fastcall` and `__stdcall` ones pass their object as their first
+  argument); a virtual one has no single entry and is refused.
+- A plain record by value (data members that are all numbers or booleans: the tree's point, coordinate
+  and colour records, `POINT`, `RECT`, `SIZE`, `FILETIME`, `LARGE_INTEGER`'s `QuadPart`) arrives as a
+  table of its fields, a copy, in both tiers; `next` takes a table back and a record result is
+  returned as a table, each field checked against its member's type (a missing or wrong one faults
+  the mod).
 
 ### The two tiers
 
@@ -194,14 +211,27 @@ type the fields of the 1344 records verified on both.
 
 ### How it works, and its limits
 
-A mods build compiles every unit with `-fpatchable-function-entry=5,0` and functions on 16 bytes:
-five nops at each entry. Overriding a function replaces them with a jump to its generated thunk
-(the function's own calling convention: `__fastcall`, `__stdcall`, `__thiscall`, `__cdecl`), in one
-locked 8-byte store while every other thread is suspended and none stands inside the five bytes;
-removing the last override stores the nops back. The thunk calls the original five bytes in, so
-nothing is relocated, and a function nobody overrides only runs its nops. Every patch is journaled
-and put back when its state goes (a game ends, a reload) and, for whatever is left, before the
-Mods screen restarts the game and at exit.
+A mods build compiles every unit with a patch area at each function's entry, which an override
+replaces with a jump to the function's generated thunk; the thunk calls the original just past the
+area, so nothing is relocated, and a function nobody overrides only runs its area. Every patch is
+journaled and put back when its state goes (a game ends, a reload) and, for whatever is left, before
+the Mods screen restarts the game and at exit.
+
+- i686 (and x86-64), Windows: `-fpatchable-function-entry=5,0` and functions on 16 bytes, five nops
+  at each entry. The jump (`jmp rel32`) goes in with one locked 8-byte store while every other
+  thread is suspended and none stands inside the five bytes; removing the last override stores the
+  nops back. The thunk has the function's own calling convention (`__fastcall`, `__stdcall`,
+  `__thiscall`, `__cdecl`).
+- arm64, native macOS: `-fpatchable-function-entry=1,0`, one nop at each entry, which an override
+  replaces with `B <thunk>` (the whole executable is within a branch's 128 MB); every convention is
+  AAPCS64's. B and NOP are instructions arm64 lets a running thread meet while they are changed,
+  but the text page is mapped read-and-execute and signed: it is made a private copy
+  (`vm_protect` with `VM_PROT_COPY`), written, made executable again and its instruction cache
+  invalidated while every other thread of the task is suspended. The writer runs from a page of
+  its own and calls the kernel through pointers resolved before, with its signals blocked. The
+  build is ad-hoc signed without the hardened runtime, which lets it run the written page; with the
+  hardened runtime it would need the `com.apple.security.cs.allow-unsigned-executable-memory`
+  entitlement.
 
 - Inlining: the build is unoptimised, and no function of the registry has an inlined copy in it
   (the DWARF of the mods build: 87414 inlined copies, all of 2177 library and platform helpers such
@@ -211,11 +241,14 @@ Mods screen restarts the game and at exit.
   copies; override the caller.
 - Static functions are reachable: each table is compiled into its own Source unit (the
   `.ov.cpp` `#include`s the unit), which takes the unit's place in a mods build.
-- Cost: a function nobody overrides runs five nops (no difference measurable in the server's frame
+- Cost: a function nobody overrides runs its nops (no difference measurable in the server's frame
   time); a patched one called on a thread whose state does not override it costs the thunk's check
-  (6 ns on arm64, 12 to 25 ns for i686 under emulation); an overridden call is one guarded entry
-  into Lua, 150 ns on arm64 and about 0.7 to 1.2 us for i686 where x86 is emulated (Wine on an
-  Apple Mac, Windows on ARM). The host test's `--bench-override` measures it.
+  (6 ns on native arm64, 12 to 25 ns for i686 under emulation); an overridden call is one guarded
+  entry into Lua. Native arm64 macOS, in the game: an identity override
+  (`(next, ...a) => next(...a)`) of a four-integer function takes 200 ns a call against 2 ns
+  unpatched (called 200000 times from a server tick); in the host test 152 ns. i686 where x86 is
+  emulated (Wine on an Apple Mac, Windows on ARM): about 0.7 to 1.2 us. The host test's
+  `--bench-override ROOT` measures it.
 - The time budget of an entry is dated by the watchdog, which looks every quarter of a budget: an
   entry is stopped between one and one and a quarter budgets after it started, and arming one reads
   no clock.
@@ -273,6 +306,20 @@ script's, so its waits and actions are the script's.
 |`tools/`|The generator (`src/gen.ts`), `rdvmod` (`src/cli.ts`), the TypeScriptToLua plugin, the MPQ library (`src/mpq`, copied from the mod portal; see its PROVENANCE), the selftest|
 |`examples/`|`cheap-mana` (a function override), `first-mod` and `second-mod` (TypeScript), `lua-mod` (plain Lua), `ui-mod` (a TSX panel), `charger` (a monster AI), `fallen-shaman` and `mephisto` (stock AIs ported; mephisto twice, with step-level tests), `type-tests`|
 |`test/`|The host test, its fixture mods, the adversarial escape suite, a stand-in engine for the world classes and the AI hook (`d2_lua_test_engine.cpp`)|
+
+## Builds
+
+|Target|Configure|Where the mods are|
+|-|-|-|
+|Windows i686|`cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DREDIVIVUS_MODS=ON` (LuaJIT's 32-bit build tools run in docker on a Mac)|`mods\` beside `d2.exe`|
+|macOS arm64|`cmake -S . -B build-mac -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mac-appleclang.cmake -DD2_XCODE="$(xcode-select -p)" -DREDIVIVUS_MODS=ON`, then `ninja -C build-mac d2_modern d2_modern_app`|`$D2_MODS_DIR`, else `mods/` beside the executable (outside a bundle) or beside `Diablo II.app`, else `~/Library/Application Support/Diablo II/mods`|
+|Windows x86-64|refused at configure time: a 64-bit Windows build with mods has never been verified||
+
+The native macOS build compiles the host's plain units as the host test does and the ones that
+reach the engine (`d2_lua.cpp`, `engine/`) with the game's flags, the C++ library read before the
+Win32 surface (`d2_lua_posix_prelude.h`); the Mods screen's restart and the mods directory go
+through POSIX there (`d2_lua_posix.cpp`). With the option off both builds compile to the same
+objects as without it.
 
 ## Commands
 

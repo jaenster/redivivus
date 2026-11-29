@@ -39,9 +39,7 @@ jobs:
           node-version: 24
       - name: Install the generator's packages
         working-directory: Redivivus/Lua/tools
-        run: |
-          corepack enable
-          pnpm install --frozen-lockfile
+        run: npx pnpm@10 install --frozen-lockfile
       - name: The generated sources match the tree
         run: node Redivivus/Lua/tools/src/gen.ts --check
 
