@@ -2627,262 +2627,169 @@ void __fastcall SUNITNPC_HandleTradeAction(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // Handle NPC sell transaction - transfer item from NPC to player inventory with cost calculation
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00286953
-eD2ServerIncomingStatus __fastcall SUNITNPC_SellItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t nNpcGUID, int32_t nItemGUID, int32_t nMode, int32_t nPrice) {
-    eInventoryPage ePage;
-    uint16_t uVar1;
-    D2ClientStrc* pClient;
-    D2BitBufferStrc* pQuestBuf;
-    int eVar9;
-    D2LowQualityItemsTxt* pLowQualityName;
-    D2BooksTxt* pBooksTxt;
-    eD2Skills eSkill;
-    int nNpcDataIdx;
-    int32_t nClonedItemGUID;
-    uint8_t bVar13;
-    uint8_t bVar16;
-    int32_t iVar14;
-    int32_t iVar17;
-    uint32_t* pnMode;
-    int nDVar5;
+static inline eD2PlayerAnimMode GetAnimModeInline(D2UnitStrc * pUnit) {
+    if (pUnit) {
+        return pUnit->eAnimMode.ePlayerMode;
+    }
+    return (eD2PlayerAnimMode)0;
+}
+
+eD2ServerIncomingStatus __fastcall SUNITNPC_SellItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t nNpcGUID, int32_t nItemGUID, uint16_t nMode, int32_t nPrice) {
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ae);
       exit(-1);
     }
 
-    D2UnitStrc* pInteractedNpc;
-    pInteractedNpc = SUnit::GetInteractedNpc(pGame, pPlayer);
-    D2UnitStrc* pDVar5;
-    pDVar5 = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
-    D2UnitStrc* pClonedItem;
-    pClonedItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-    if (!pClonedItem) {
+    D2UnitStrc* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pPlayer);
+    D2UnitStrc* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
+    D2UnitStrc* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
+    if (pItem) {
+      if (pNpc && pInteractedNpc == pNpc) {
+        if (!ITEMS::Items::Drop::AlreadyHoldingItem(pPlayer, pItem, nullptr)) {
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x4c2), 0x2a, 0xb, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0), -1, 0);
+          return SERVERSTATUS_BAD_PARAMS;
+        }
+
+        if (GetAnimModeInline(pItem) == nMode) {
+          if (!D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemFlag_Monster(pItem)) {
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x4de), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0), -1, 0);
+            return SERVERSTATUS_BAD_PARAMS;
+          }
+
+          int32_t nSellPrice = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pPlayer, pItem, pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), !pNpc ? -1 : pNpc->nClassId, 1);
+          BOOL bResellable = 1;
+          if (D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_LOW) {
+            D2LowQualityItemsTxt* pLowQualityTxt = D2Common::DATATBLS::ItemTbls::TXT_LowQualityItems_GetLine(D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItem));
+            if (!_stricmp(pLowQualityTxt->Name, "Cracked")) {
+              bResellable = 0;
+            }
+          }
+
+          if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x505, ".\\UNIT\\SUNITNPC.CPP")) {
+            bResellable = 0;
+          }
+
+          if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem) == ITEMTYPE_PlayerBodyPart) {
+            bResellable = 0;
+          }
+
+          if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_PLAYERNAME, 0x50d, ".\\UNIT\\SUNITNPC.CPP")) {
+            bResellable = 0;
+          }
+
+          if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_ETHEREAL, 0x511, ".\\UNIT\\SUNITNPC.CPP")) {
+            bResellable = 0;
+          }
+
+          if (ITEMS::ItemMode::ITEMMODE_HasSocketedItems(pItem, ".\\UNIT\\SUNITNPC.CPP", 0x513)) {
+            bResellable = 0;
+          }
+
+          if (PLAYER::PlayerPets::GetCarry1FlagOfitem(pItem)) {
+            bResellable = 0;
+          }
+
+          int nNpcIndex;
+          D2GameNpcStrc* pNpcData = sunitproxy::GetGameNpcByUnit(pGame, pNpc, &nNpcIndex);
+          if (*(char*)&sunitproxy::SUNITPROXY_AddPlayerInteraction(pGame, pNpcData, pPlayer)->bGambling) {
+            bResellable = 0;
+          }
+
+          D2UnitStrc* pResaleItem = nullptr;
+          if (bResellable && !SUNITNPC_CheckNpcCanSellItem(pGame, pNpc, pItem)) {
+            pResaleItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pItem, pNpc, 1);
+            if (!pResaleItem) {
+              GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x546), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0), -1, 0);
+              return SERVERSTATUS_BAD_PARAMS;
+            }
+
+            D2Common::Units::ChangeAnimMode(pResaleItem, 4);
+            const uint8_t nStorePage = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_storepage(pResaleItem);
+            if (nStorePage == INVPAGE_None) {
+              ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pResaleItem);
+              pResaleItem = nullptr;
+            } else {
+              D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pResaleItem, (eInventoryPage)nStorePage);
+              const int32_t nResaleGUID = GetGUIDInline(pResaleItem);
+              if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0x558, pGame, pNpc, nResaleGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pResaleItem), D2Common::Units::GetYPosFromDynamicPathUnit(pResaleItem), 1, 1, 0)) {
+                if (nStorePage == INVPAGE_TRADEGRID1) {
+                  D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pResaleItem, INVPAGE_TRADEGRID2);
+                  const int32_t nResaleGUID = GetGUIDInline(pResaleItem);
+                  if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0x55e, pGame, pNpc, nResaleGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pResaleItem), D2Common::Units::GetYPosFromDynamicPathUnit(pResaleItem), 1, 1, 0)) {
+                    ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pResaleItem);
+                  } else {
+                    SUNITNPC_SetItemForNpc(pNpc, pResaleItem, pGame, 1, 1);
+                    const int32_t nMaxDurability = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pResaleItem);
+                    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pResaleItem, UNITSTAT_durability, nMaxDurability, 0);
+                    const int32_t nMaxStack = D2Common::ITEMS::Items::ITEM_GetMaxStack(pResaleItem);
+                    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pResaleItem, UNITSTAT_quantity, nMaxStack, 0);
+                    const int32_t nResalePrice = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pPlayer, pResaleItem, pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), !pNpc ? -1 : pNpc->nClassId, 1);
+                    if (nSellPrice > nResalePrice) {
+                      nSellPrice = nResalePrice;
+                    }
+                  }
+                } else {
+                  ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pResaleItem);
+                }
+              } else {
+                SUNITNPC_SetItemForNpc(pNpc, pResaleItem, pGame, 1, 1);
+                const int32_t nMaxDurability = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pResaleItem);
+                D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pResaleItem, UNITSTAT_durability, nMaxDurability, 0);
+                const int32_t nMaxStack = D2Common::ITEMS::Items::ITEM_GetMaxStack(pResaleItem);
+                D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pResaleItem, UNITSTAT_quantity, nMaxStack, 0);
+                const int32_t nResalePrice = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pPlayer, pResaleItem, pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), !pNpc ? -1 : pNpc->nClassId, 1);
+                if (nSellPrice > nResalePrice) {
+                  nSellPrice = nResalePrice;
+                }
+              }
+            }
+          }
+
+          if (nMode == 0) {
+            if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Scroll)) {
+              SUNITNPC_ApplyScrollSkill(pPlayer, D2Common::DATATBLS::ItemTbls::TXT_Books_GetLine(D2Common::ITEMS::Items::GetMagicSuffix(pItem, 0))->scrollskill, 1);
+            } else if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Book)) {
+              const int32_t nQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0);
+              if (nQuantity >= 0) {
+                SUNITNPC_ApplyScrollSkill(pPlayer, D2Common::DATATBLS::ItemTbls::TXT_Books_GetLine(D2Common::ITEMS::Items::GetMagicSuffix(pItem, 0))->bookskill, nQuantity);
+              }
+            }
+
+            D2ClientStrc* pClient = SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x594);
+            uint32_t nUpdateFlags = 0;
+            D2Common::ITEMS::Items::ITEM_SetServerSideFlag(&nUpdateFlags, 0x20, 1);
+            D2Common::ITEMS::Items::ITEM_SetItemData_ePreviousPage(pItem, D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem));
+            GAME::SCmd::Send0x9DRemoveItemFromContainer(pClient, pPlayer, pItem, nUpdateFlags);
+            ITEMS::ItemMode::ITEMMODE_DeleteItemFromInventory(pGame, pPlayer, pItem, 0);
+          } else if (nMode == 4) {
+            if (!ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pPlayer, pItem)) {
+              GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x59f), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0), -1, 0);
+              return SERVERSTATUS_BAD_TARGET;
+            }
+          } else {
+            uint32_t nUpdateFlags;
+            if (!ITEMS::ItemMode::ITEMMODE_TakeItemFromBodyLoc(pGame, pPlayer, D2Common::ITEMS::Items::GetBodyLocation(pItem), 1, &nUpdateFlags)) {
+              if (pResaleItem) {
+                ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pResaleItem);
+              }
+              return SERVERSTATUS_BAD_TARGET;
+            }
+          }
+
+          ITEMS::Items::Drop::ITEM_GiveGoldOrDrop(pGame, pPlayer, nSellPrice);
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x5bd), 0x2a, 1, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0), nItemGUID, 3);
+          return SERVERSTATUS_OK;
+        }
+
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x4c7), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0), -1, 0);
+        return SERVERSTATUS_BAD_PARAMS;
+      }
+
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x4b9), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0), -1, 0);
       return SERVERSTATUS_BAD_TARGET;
     }
 
-    D2UnitStrc* pItemSaved;
-    pItemSaved = pClonedItem;
-    if (!pDVar5 || pInteractedNpc != pDVar5) {
-      bVar13 = 0;
-      iVar14 = -1;
-      eVar9 = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0);
-      iVar17 = 0x4b9;
-      goto reject_bad_target;
-    }
-
-    BOOL bHasItemFlag;
-    bHasItemFlag = ITEMS::Items::Drop::AlreadyHoldingItem(pPlayer, pClonedItem, nullptr);
-    if (!bHasItemFlag) {
-      iVar14 = -1;
-      eVar9 = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0);
-      bVar16 = (uint8_t)bHasItemFlag;
-      bVar13 = 0xb;
-      iVar17 = 0x4c2;
-      reject_bad_params:
-      pClient = SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", iVar17);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(pClient, 0x2a, bVar13, eVar9, iVar14, bVar16);
-      return SERVERSTATUS_BAD_PARAMS;
-    }
-    if (pClonedItem->eAnimMode.ePlayerMode != (nMode & 0xffff)) {
-      bVar16 = 0;
-      iVar14 = -1;
-      eVar9 = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0);
-      bVar13 = 9;
-      iVar17 = 0x4c7;
-      goto reject_bad_params;
-    }
-
-    bHasItemFlag = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemFlag_Monster(pClonedItem);
-    if (!bHasItemFlag) {
-      iVar14 = -1;
-      eVar9 = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0);
-      bVar16 = (uint8_t)bHasItemFlag;
-      bVar13 = 9;
-      iVar17 = 0x4de;
-      goto reject_bad_params;
-    }
-
-    eVar9 = pDVar5->nClassId;
-    int32_t nInteractedNpc;
-    nInteractedNpc = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pPlayer, pClonedItem, (uint32_t)pGame->nDifficulty, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), eVar9, 1);
-    int32_t bCanRepurchase;
-    bCanRepurchase = 1;
-    eVar9 = D2Common::ITEMS::Items::GetItemQuality(pClonedItem);
-    if (eVar9 == 1) {
-      eVar9 = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pClonedItem);
-      pLowQualityName = D2Common::DATATBLS::ItemTbls::TXT_LowQualityItems_GetLine(eVar9);
-      eVar9 = _stricmp(pLowQualityName->Name, "Cracked");
-      if (!eVar9) {
-        bCanRepurchase = 0;
-      }
-    }
-
-    bHasItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pClonedItem, ITEMFLAG_BROKEN, 0x505, ".\\UNIT\\SUNITNPC.CPP");
-    if (bHasItemFlag) {
-      bCanRepurchase = 0;
-    }
-
-    eD2ItemTypes eItemType;
-    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pClonedItem);
-    if (eItemType == ITEMTYPE_PlayerBodyPart) {
-      bCanRepurchase = 0;
-    }
-
-    bHasItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pClonedItem, ITEMFLAG_PLAYERNAME, 0x50d, ".\\UNIT\\SUNITNPC.CPP");
-    if (bHasItemFlag) {
-      bCanRepurchase = 0;
-    }
-
-    bHasItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pClonedItem, ITEMFLAG_ETHEREAL, 0x511, ".\\UNIT\\SUNITNPC.CPP");
-    if (bHasItemFlag) {
-      bCanRepurchase = 0;
-    }
-
-    bHasItemFlag = ITEMS::ItemMode::ITEMMODE_HasSocketedItems(pClonedItem, ".\\UNIT\\SUNITNPC.CPP", 0x513);
-    if (bHasItemFlag) {
-      bCanRepurchase = 0;
-    }
-
-    uint32_t uVar2;
-    uVar2 = PLAYER::PlayerPets::GetCarry1FlagOfitem(pClonedItem);
-    if (uVar2) {
-      bCanRepurchase = 0;
-    }
-
-    D2GameNpcStrc* pNpcData;
-    pNpcData = sunitproxy::GetGameNpcByUnit(pGame, pDVar5, &nNpcDataIdx);
-    D2NpcPlayerInteractionStrc* nInteractionNode;
-    nInteractionNode = sunitproxy::SUNITPROXY_AddPlayerInteraction(pGame, pNpcData, pPlayer);
-    if (*(char*)&nInteractionNode->bGambling != '\0') {
-      bCanRepurchase = 0;
-    }
-
-    pClonedItem = 0;
-    if (bCanRepurchase) {
-      bool bNpcCanSell;
-      bNpcCanSell = SUNITNPC_CheckNpcCanSellItem(pGame, pDVar5, pItemSaved);
-      if (!bNpcCanSell) {
-        pClonedItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pItemSaved, pDVar5, 1);
-        if (!pClonedItem) {
-          iVar14 = -1;
-          eVar9 = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0);
-          bVar16 = (uint8_t)(uintptr_t)pClonedItem;
-          bVar13 = 9;
-          iVar17 = 0x546;
-          goto reject_bad_params;
-        }
-
-        D2Common::Units::ChangeAnimMode(pClonedItem, 4);
-        ePage = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_storepage(pClonedItem);
-        bCanRepurchase = (uint32_t)((uint32_t)((uint32_t)bCanRepurchase >> 8 & 0xffffffu) << 8 | (uint32_t)(uint8_t)ePage);
-        if (ePage == INVPAGE_None) {
-          ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pClonedItem);
-          pClonedItem = 0;
-        } else {
-          D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pClonedItem, ePage);
-          nClonedItemGUID = pClonedItem->nUnitGUID;
-          eVar9 = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0x558, pGame, pDVar5, nClonedItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pClonedItem), D2Common::Units::GetYPosFromDynamicPathUnit(pClonedItem), 1, 1, 0);
-          if (!eVar9) {
-            if ((char)bCanRepurchase == '\x01') {
-              D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pClonedItem, INVPAGE_TRADEGRID2);
-              nClonedItemGUID = pClonedItem->nUnitGUID;
-              eVar9 = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0x55e, pGame, pDVar5, nClonedItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pClonedItem), D2Common::Units::GetYPosFromDynamicPathUnit(pClonedItem), 1, 1, 0);
-              if (eVar9) {
-                SUNITNPC_SetItemForNpc(pDVar5, pClonedItem, pGame, 1, 1);
-                iVar17 = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pClonedItem);
-                D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClonedItem, UNITSTAT_durability, iVar17, 0);
-                eVar9 = D2Common::ITEMS::Items::ITEM_GetMaxStack(pClonedItem);
-                D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClonedItem, UNITSTAT_quantity, eVar9, 0);
-                eVar9 = pDVar5->nClassId;
-                iVar17 = 1;
-                pQuestBuf = Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer);
-                bVar13 = pGame->nDifficulty;
-                goto cap_sell_price;
-              }
-
-              ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pClonedItem);
-            } else {
-              ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pClonedItem);
-            }
-          } else {
-            SUNITNPC_SetItemForNpc(pDVar5, pClonedItem, pGame, 1, 1);
-            iVar17 = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pClonedItem);
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClonedItem, UNITSTAT_durability, iVar17, 0);
-            eVar9 = D2Common::ITEMS::Items::ITEM_GetMaxStack(pClonedItem);
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClonedItem, UNITSTAT_quantity, eVar9, 0);
-            eVar9 = pDVar5->nClassId;
-            iVar17 = 1;
-            pQuestBuf = Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer);
-            bVar13 = pGame->nDifficulty;
-            cap_sell_price:
-            nDVar5 = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(pPlayer, pClonedItem, (uint32_t)bVar13, pQuestBuf, eVar9, iVar17);
-            if (nInteractedNpc > nDVar5) {
-              nInteractedNpc = nDVar5;
-            }
-          }
-        }
-      }
-    }
-
-    pDVar5 = pItemSaved;
-    if (!(short int)nMode) {
-      uVar2 = D2Common::ITEMS::Items::ITEMS_IsA(pItemSaved, ITEMTYPE_Scroll);
-      if (uVar2) {
-        eVar9 = 1;
-        uVar1 = D2Common::ITEMS::Items::GetMagicSuffix(pDVar5, 0);
-        pBooksTxt = D2Common::DATATBLS::ItemTbls::TXT_Books_GetLine((uint32_t)uVar1);
-        eSkill = pBooksTxt->scrollskill;
-        SUNITNPC_ApplyScrollSkill(pPlayer, eSkill, eVar9);
-      } else {
-        uVar2 = D2Common::ITEMS::Items::ITEMS_IsA(pDVar5, ITEMTYPE_Book);
-        if (uVar2) {
-          eVar9 = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pDVar5, UNITSTAT_quantity, 0);
-          if (eVar9 >= 0) {
-            uVar1 = D2Common::ITEMS::Items::GetMagicSuffix(pDVar5, 0);
-            pBooksTxt = D2Common::DATATBLS::ItemTbls::TXT_Books_GetLine((uint32_t)uVar1);
-            eSkill = pBooksTxt->bookskill;
-            SUNITNPC_ApplyScrollSkill(pPlayer, eSkill, eVar9);
-          }
-        }
-      }
-
-      pClient = SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x594);
-      nMode = 0;
-      D2Common::ITEMS::Items::ITEM_SetServerSideFlag((uint32_t*)&nMode, 0x20, 1);
-      ePage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pDVar5);
-      D2Common::ITEMS::Items::ITEM_SetItemData_ePreviousPage(pDVar5, ePage);
-      GAME::SCmd::Send0x9DRemoveItemFromContainer(pClient, pPlayer, pDVar5, nMode);
-      ITEMS::ItemMode::ITEMMODE_DeleteItemFromInventory(pGame, pPlayer, pDVar5, 0);
-    } else {
-      if ((short int)nMode == 4) {
-        bHasItemFlag = ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pPlayer, pItemSaved);
-        if (!bHasItemFlag) {
-          iVar14 = -1;
-          eVar9 = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0);
-          bVar13 = (uint8_t)bHasItemFlag;
-          iVar17 = 0x59f;
-          reject_bad_target:
-          bVar16 = 9;
-          pClient = SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", iVar17);
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(pClient, 0x2a, bVar16, eVar9, iVar14, bVar13);
-          return SERVERSTATUS_BAD_TARGET;
-        }
-      } else {
-        pnMode = (uint32_t*)&nMode;
-        bHasItemFlag = ITEMS::ItemMode::ITEMMODE_TakeItemFromBodyLoc(pGame, pPlayer, D2Common::ITEMS::Items::GetBodyLocation(pItemSaved), 1, pnMode);
-        if (!bHasItemFlag) {
-          if (!pClonedItem) {
-            return SERVERSTATUS_BAD_TARGET;
-          }
-
-          ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pClonedItem);
-          return SERVERSTATUS_BAD_TARGET;
-        }
-      }
-    }
-
-    ITEMS::Items::Drop::ITEM_GiveGoldOrDrop(pGame, pPlayer, nInteractedNpc);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x5bd), 0x2a, 1, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_gold, 0), nItemGUID, 3);
-    return SERVERSTATUS_OK;
+    return SERVERSTATUS_BAD_TARGET;
 }
 
 // Confirms and activates a mercenary hire: dismisses any existing PETTYPE_hireable merc (unlinks minion ownership, removes the pet, deletes the DRLG unit, frees the server unit), then resurrects pMerc at full HP via PETS_ResummonPetByUnit, clears frozen/shattered/recycled states, sets the appropriate unit flags (targetable, draw, no-nodraw), recalculates gamble result, positions the merc near the hiring player, and broadcasts merc packets to the game.
