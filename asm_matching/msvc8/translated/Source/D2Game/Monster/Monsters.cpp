@@ -1208,18 +1208,10 @@ static D2UnitStrc * __stdcall SERVER_SpawnMonsterInternal(int32_t nClassId, ::SG
 }
 
 static int32_t MONSTER_GetMinion1MonstatId(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      return -1;
-    }
-
-    int nClassId = pUnit->nClassId;
+    int nClassId = !pUnit ? -1 : pUnit->nClassId;
     D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
-    if (pMonStatsTxt) {
-      short int nMinion1Id;
-      nMinion1Id = pMonStatsTxt->minion1;
-      if (nMinion1Id >= 0 && (int)nMinion1Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-        nClassId = (int)nMinion1Id;
-      }
+    if (pMonStatsTxt && pMonStatsTxt->minion1 >= 0 && pMonStatsTxt->minion1 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return pMonStatsTxt->minion1;
     }
 
     return nClassId;

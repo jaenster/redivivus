@@ -53,55 +53,50 @@ int * * __fastcall MONSTER_FindUnitInPartySlot(D2UnitStrc * pUnit, ::SGAMEDATA *
 }
 
 void __fastcall MONSTER_SetClearPartyFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwFlagMask, int32_t bSet) {
-    if (!(pGame && pUnit && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER))) {
+    if (!pGame || !pUnit) {
       return;
     }
 
-    int** pPartySlot = MONSTER_FindUnitInPartySlot(pUnit, pGame);
+    int** pPartySlot;
+    if (pUnit->eUnitType == UNIT_PLAYER) {
+      pPartySlot = MONSTER_FindUnitInPartySlot(pUnit, pGame);
+    } else if (pUnit->eUnitType == UNIT_MONSTER) {
+      pPartySlot = MONSTER_FindUnitInPartySlot(pUnit, pGame);
+    } else {
+      return;
+    }
+
     if (!pPartySlot) {
       return;
     }
+
     if (bSet) {
       pPartySlot[1] = (int*)((uintptr_t)pPartySlot[1] | dwFlagMask);
-      return;
+    } else {
+      pPartySlot[1] = (int*)((uintptr_t)pPartySlot[1] & ~(uintptr_t)dwFlagMask);
     }
-
-    pPartySlot[1] = (int*)((uintptr_t)pPartySlot[1] & ~(uintptr_t)dwFlagMask);
 }
 
 static void __fastcall MONSTER_EquipFromClassTable(D2UnitStrc * pUnit) {
-    int nClassId;
-    D2MonEquipEntryStrc sEquipEntry;
-    int bNormalCode;
-    if (!pUnit) {
-      nClassId = -1;
-    } else {
-      nClassId = pUnit->nClassId;
-    }
-
+    int nClassId = !pUnit ? -1 : pUnit->nClassId;
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     int nMonsterLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    uint32_t* pEquipTableEntry = (uint32_t*)&gaMonsterEquipTable[nClassId - 540];
-    for (int nEquipSlotsLeft = 0; nEquipSlotsLeft < 4; nEquipSlotsLeft++) {
-      D2ItemsTxt* pItemsTxt;
-      sEquipEntry.dwItemCode = *pEquipTableEntry;
-      *(uint32_t*)((char*)&sEquipEntry + 4) = pEquipTableEntry[1];
-      pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(sEquipEntry.dwItemCode, &bNormalCode);
+    const D2MonEquipEntryStrc* pEquipTableEntry = (const D2MonEquipEntryStrc*)&gaMonsterEquipTable[nClassId - 540];
+    int bNormalCode;
+    for (int nEquipSlotsLeft = 4; nEquipSlotsLeft; nEquipSlotsLeft--) {
+      D2MonEquipEntryStrc sEquipEntry = *pEquipTableEntry;
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pEquipTableEntry->dwItemCode, &bNormalCode);
       switch (pGame->nDifficulty) {
         case 1:
-          {
-            sEquipEntry.dwItemCode = pItemsTxt->dwUberCode;
-            break;
-          }
+          sEquipEntry.dwItemCode = pItemsTxt->dwUberCode;
+          break;
         case 2:
-          {
-            sEquipEntry.dwItemCode = pItemsTxt->dwUltraCode;
-            break;
-          }
+          sEquipEntry.dwItemCode = pItemsTxt->dwUltraCode;
+          break;
       }
 
       MONSTER_CreateAndEquipItem(pGame, pUnit, &sEquipEntry, nMonsterLevel, QUALITY_MAGIC);
-      pEquipTableEntry += 6;
+      pEquipTableEntry += 3;
     }
 }
 
@@ -1068,7 +1063,6 @@ D2UnitStrc * __fastcall SpawnMonsterSetOwnOwner(::SGAMEDATA * pGame, D2RoomStrc 
 
 // 1.14d mac: 001e2bbf
 BOOL __fastcall SpawnMinions_AtXY(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int32_t nMinionCount, int16_t nFlags) {
-    D2UnknownCreateMonsterStrc sMonsterSpawnData;
     BOOL bAnySpawned = 0;
     if (!pUnit) {
       return 0;
@@ -1076,28 +1070,24 @@ BOOL __fastcall SpawnMinions_AtXY(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32
 
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     int nOwnerGUID = pUnit->nUnitGUID;
-    if (nMinionCount > 0) {
-      D2UnitStrc* pSpawnedMinion;
-      do {
-        sMonsterSpawnData.nClassId = nClassId;
-        sMonsterSpawnData.nSpawnRadius = nSpawnRadius;
-        sMonsterSpawnData.eMode = eMode;
-        sMonsterSpawnData.pRoom = pRoom;
-        sMonsterSpawnData.nY = nY;
-        sMonsterSpawnData.nGUID = 0;
-        sMonsterSpawnData.pGame = pGame;
-        sMonsterSpawnData.pCoordList = 0;
-        sMonsterSpawnData.nFlags = nFlags;
-        sMonsterSpawnData.nX = nX;
-        pSpawnedMinion = CreateMonster(&sMonsterSpawnData);
-        if (pSpawnedMinion) {
-          bAnySpawned = 1;
-          Ai::AiGeneral::AssignMinionOwner(pGame, pSpawnedMinion, nOwnerGUID, UNIT_MONSTER, 0, 0);
-          Ai::AiGeneral::AddMinionToList(pGame, pUnit, pSpawnedMinion);
-        }
-
-        nMinionCount--;
-      } while (nMinionCount);
+    for (int i = 0; i < nMinionCount; i++) {
+      D2UnknownCreateMonsterStrc sMonsterSpawnData;
+      sMonsterSpawnData.nGUID = 0;
+      sMonsterSpawnData.nClassId = nClassId;
+      sMonsterSpawnData.eMode = eMode;
+      sMonsterSpawnData.pGame = pGame;
+      sMonsterSpawnData.pCoordList = 0;
+      sMonsterSpawnData.pRoom = pRoom;
+      sMonsterSpawnData.nSpawnRadius = nSpawnRadius;
+      sMonsterSpawnData.nFlags = nFlags;
+      sMonsterSpawnData.nX = nX;
+      sMonsterSpawnData.nY = nY;
+      D2UnitStrc* pSpawnedMinion = CreateMonster(&sMonsterSpawnData);
+      if (pSpawnedMinion) {
+        bAnySpawned = 1;
+        Ai::AiGeneral::AssignMinionOwner(pGame, pSpawnedMinion, nOwnerGUID, UNIT_MONSTER, 0, 0);
+        Ai::AiGeneral::AddMinionToList(pGame, pUnit, pSpawnedMinion);
+      }
     }
 
     return bAnySpawned;
