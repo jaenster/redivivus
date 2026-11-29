@@ -358,7 +358,7 @@ static void __stdcall QUEST_DispatchBroadcast(bool bFlag1, uint8_t bFlag2, D2Que
 }
 
 // 1.14d mac: 00213a76
-static void __stdcall QUEST_DispatchToUnit(BOOL bForce, D2QuestArgStrc * pCall) {
+static void __stdcall QUEST_DispatchToUnit(bool bForce, D2QuestArgStrc * pCall) {
     BOOL bIsBadPtr;
     D2UnitQuestDataListStrc* pList = pCall->pTarget->uSideData.pServerSide.pQuestEventList;
     do {
@@ -368,7 +368,7 @@ static void __stdcall QUEST_DispatchToUnit(BOOL bForce, D2QuestArgStrc * pCall) 
       }
 
       pQuestData = pList->pQuestData;
-      if (pQuestData->sStateFunctions.fpQuestStateHandler[pCall->nEvent] && (pQuestData->bIsActive == '\x01' || (uint8_t)bForce != '\0')) {
+      if (pQuestData->sStateFunctions.fpQuestStateHandler[pCall->nEvent] && (pQuestData->bIsActive == '\x01' || bForce)) {
         /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)pQuestData->sStateFunctions.fpQuestStateHandler[pCall->nEvent]);
         if (bIsBadPtr) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x23e);
@@ -382,91 +382,74 @@ static void __stdcall QUEST_DispatchToUnit(BOOL bForce, D2QuestArgStrc * pCall) 
     } while (true);
 }
 
+static inline int GetSuperUniqueHcIdxInline(int nSuperUnique) {
+    if (nSuperUnique >= 0 && nSuperUnique < D2Common::ITEMS::Items::sgptDataTable->nTxtSuperUniquesSize) {
+      return D2Common::ITEMS::Items::sgptDataTable->pTxtSuperUniques[nSuperUnique].hcIdx;
+    }
+
+    return -1;
+}
+
 // Called server-side when any monster dies. Resolves the effective killer (falls back to the first client in SP if killer is null, or traces a minion back to its owner). Checks if the dead monster is a super-unique with a quest-relevant hcIdx or a special class ID (Diablo seal infectors 0xF2/0xF3, Baal 0x220, super-unique 0x187), then dispatches a QUEST_EVENT=8 (monster killed) to the resolved player unit via QUEST_DispatchToUnit.
 // 1.14d mac: 00213930
 void __fastcall QUEST_OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pKiller) {
-    uint32_t _bIsSuperUnique;
-    bool bIsSuperUnique;
-    D2ClientStrc* pFirstClient;
-    int nSuperUniqueHcIdx;
-    D2QuestArgStrc questArg2;
-    int32_t nOwnerType;
-    BOOL bForce;
-    uint32_t eMonQuestId;
-    D2UnitStrc* pEffectiveKiller = pKiller;
     if (!pUnit->uSideData.pClientSide.nSfxMode) {
       return;
     }
+
     if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER && !pKiller) {
-      pFirstClient = GAME::Clients::GetFirstClientOfGame(pGame);
+      D2ClientStrc* pFirstClient = GAME::Clients::GetFirstClientOfGame(pGame);
       if (pFirstClient) {
-        pEffectiveKiller = GAME::Clients::CLIENTS_GetControlUnit(pFirstClient, 0);
+        pKiller = GAME::Clients::CLIENTS_GetControlUnit(pFirstClient, 0);
       }
     }
 
+    D2QuestArgStrc questArg2;
     questArg2.pGame = pGame;
     questArg2.nEvent = 8;
     questArg2.pTarget = pUnit;
-    if (!pEffectiveKiller || (questArg2.pPlayer = pEffectiveKiller , pEffectiveKiller->eUnitType != UNIT_PLAYER)) {
-      questArg2.pPlayer = 0;
-      if (pEffectiveKiller && pEffectiveKiller->eUnitType == UNIT_MONSTER) {
-        Ai::AiGeneral::AIGENERAL_GetOwnerData(pEffectiveKiller, &eMonQuestId, &nOwnerType);
-        if (!nOwnerType) {
-          questArg2.pPlayer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, eMonQuestId);
+    if (pKiller && pKiller->eUnitType == UNIT_PLAYER) {
+      questArg2.pPlayer = pKiller;
+    } else {
+      questArg2.pPlayer = nullptr;
+      if (pKiller && pKiller->eUnitType == UNIT_MONSTER) {
+        int32_t nOwnerType;
+        uint32_t nOwnerGUID;
+        Ai::AiGeneral::AIGENERAL_GetOwnerData(pKiller, &nOwnerGUID, &nOwnerType);
+        if (nOwnerType == 0) {
+          questArg2.pPlayer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nOwnerGUID);
         }
       }
     }
 
-    bForce = FALSE;
-    _bIsSuperUnique = Monsters::CheckMonsterType(pUnit, 2);
-    if (_bIsSuperUnique) {
-      int16_t nBossNo;
-      nBossNo = Monsters::GetBossNo(pUnit);
-      nSuperUniqueHcIdx = (int)nBossNo;
-      if (nSuperUniqueHcIdx < 0 || nSuperUniqueHcIdx >= D2Common::ITEMS::Items::sgptDataTable->nTxtSuperUniquesSize) {
-        nSuperUniqueHcIdx = -1;
-      } else {
-        nSuperUniqueHcIdx = D2Common::ITEMS::Items::sgptDataTable->pTxtSuperUniques[nSuperUniqueHcIdx].hcIdx;
-      }
-
-      switch (nSuperUniqueHcIdx) {
+    bool bForce = false;
+    if (Monsters::CheckMonsterType(pUnit, 2)) {
+      int nBossNo = Monsters::GetBossNo(pUnit);
+      switch (GetSuperUniqueHcIdxInline(nBossNo)) {
         case 0x1a:
-
         case 0x1b:
-
         case 0x1d:
-
         case 0x24:
-
         case 0x25:
-
         case 0x26:
-
         case 0x27:
-
         case 0x2a:
-
         case 0x2b:
-
         case 0x2c:
-
         case 0x2d:
-
         case 0x3c:
-          bForce = TRUE;
+          bForce = true;
+          break;
       }
     }
 
-    uint32_t nMonClassId = pUnit->nClassId;
-    /* DiabloSealInfector */ switch (nMonClassId) {
+    switch ((uint32_t)pUnit->nClassId) {
       case 0xf2:
-
       case 0xf3:
-
       case 0x187:
-
       case 0x220:
-        /* baal */ bForce = TRUE;
+        bForce = true;
+        break;
     }
 
     QUEST_DispatchToUnit(bForce, &questArg2);
@@ -520,7 +503,7 @@ void __fastcall QUEST_OnUnitInteraction_Unused(::SGAMEDATA * pGame, D2UnitStrc *
     questArg.nEvent = 0;
     questArg.pTarget = pUnit;
     questArg.pPlayer = pPlayer;
-    QUEST_DispatchToUnit(FALSE, &questArg);
+    QUEST_DispatchToUnit(false, &questArg);
 }
 
 // NOTE: Register param types inferred (medium confidence): pClient (ECX): D2ClientStrc *, pUnitStrc (EDX): D2UnitStrc *
@@ -558,7 +541,7 @@ void __fastcall QUEST_OnItemPickedUp(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, 
     questArg.nEvent = 4;
     questArg.pTarget = pUnit;
     questArg.pPlayer = pPlayer;
-    QUEST_DispatchToUnit(FALSE, &questArg);
+    QUEST_DispatchToUnit(false, &questArg);
 }
 
 // 1.14d mac: 00213d8b
@@ -568,7 +551,7 @@ void __fastcall QUEST_OnItemDropped(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D
     questArg.nEvent = 5;
     questArg.pTarget = pUnit;
     questArg.pPlayer = pPlayer;
-    QUEST_DispatchToUnit(FALSE, &questArg);
+    QUEST_DispatchToUnit(false, &questArg);
 }
 
 void __fastcall QUEST_OnItemEvent_Unused(::SGAMEDATA * pGame, D2UnitStrc * pTarget) {
@@ -577,7 +560,7 @@ void __fastcall QUEST_OnItemEvent_Unused(::SGAMEDATA * pGame, D2UnitStrc * pTarg
     questArg.nEvent = 6;
     questArg.pTarget = pTarget;
     questArg.pPlayer = 0;
-    QUEST_DispatchToUnit(FALSE, &questArg);
+    QUEST_DispatchToUnit(false, &questArg);
 }
 
 // Advances the quest tick counter and fires/reschedules/frees expired quest timers in pQuestControl->pTimer.
