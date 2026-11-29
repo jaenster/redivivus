@@ -403,23 +403,31 @@ void __fastcall AIGENERAL_GetOwnerData(D2UnitStrc * pUnit, uint32_t * pnOwnerGUI
     *peOwnerType = pAiGeneral->eOwnerTypeEx;
 }
 
+static inline D2AiGeneralStrc * GetAiGeneralInline(D2UnitStrc * pUnit) {
+    if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+      return pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    }
+
+    return nullptr;
+}
+
 // Returns the owner unit for a monster. Walks pMonsterData->pAiGeneralOrClientFlags.pAiGeneral->pGame to call FindUnitFromTable with the owner's type and GUID.
 // 1.14d mac: 001a19ec D2Game::Ai::AiGeneral::GetOwnerUnit
 D2UnitStrc * __fastcall GetOwnerUnit(D2UnitStrc * pUnit) {
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
-      return nullptr;
-    }
-    if (!pUnit->pUnitData.pUnitDataMonster) {
+    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
       return nullptr;
     }
 
-    D2AiGeneralStrc* pMonsterAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-    if (!(pMonsterAiGeneral && pMonsterAiGeneral->pGame)) {
+    D2AiGeneralStrc* pAiGeneral = GetAiGeneralInline(pUnit);
+    if (!pAiGeneral) {
       return nullptr;
     }
 
-    D2UnitStrc* pDVar1 = UNIT::SUnit::FindUnitFromTable(pMonsterAiGeneral->pGame, pMonsterAiGeneral->eOwnerTypeEx, pMonsterAiGeneral->nOwnerGUIDEx);
-    return pDVar1;
+    if (!pAiGeneral->pGame) {
+      return nullptr;
+    }
+
+    return UNIT::SUnit::FindUnitFromTable(pAiGeneral->pGame, pAiGeneral->eOwnerTypeEx, pAiGeneral->nOwnerGUIDEx);
 }
 
 static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
