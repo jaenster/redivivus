@@ -27,7 +27,7 @@ typedef int (__fastcall *CalcGetFunctionParameterCount_t)(int nFunctionIndex);
 
 namespace Fog { namespace Skills {
 
-static void __fastcall SKILLS_PushValue(int * pStack, int value) {
+static inline void __fastcall SKILLS_PushValue(int * pStack, int value) {
     if (pStack[0x40] >= 0x40) {
       return;
     }
@@ -36,467 +36,209 @@ static void __fastcall SKILLS_PushValue(int * pStack, int value) {
     pStack[0x40]++;
 }
 
-int __fastcall SKILLS_PopValue(int * pValueStack) {
+static inline int __fastcall SKILLS_PopValue(int * pValueStack) {
     if (pValueStack[0x40] <= 0) {
       return 0;
     }
 
-    int nTopIdx = pValueStack[0x40] - 1;
-    pValueStack[0x40] = nTopIdx;
-    return pValueStack[nTopIdx];
+    return pValueStack[--pValueStack[0x40]];
 }
 
 // Stack-based bytecode evaluator for compiled skill and missile calc formulas. The 64-entry value stack keeps its count in the 65th slot, at byte offset 0x100 from the base, which is why it is one int[65] local and not a head plus a separate counter. Consecutive SKILLS_PopValue calls reuse the stack pointer in ECX without reloading it, so that callee is typed __fastcall_ecxsafe.
 // 1.14d mac: 002eab3c
 uint32_t __stdcall FOG_EvaluateCalcExpression(uint32_t * pFormula, int nFormulaSize, fnSkillCalcMethod pFunction, D2ItemsEventMethodStrc * pFunctionArray, int32_t nFunctionArraySize, void * pContext) {
-    uint32_t uFuncResult;
-    uint32_t nOperand3;
-    int uOperandB;
-    int uOperandA;
-    uint8_t* pbNext2;
-    uint32_t uVar1;
-    int nIntResult;
-    int aFormulaValueStack[65];
     if (nFormulaSize <= 0) {
-      return 0;
-    }
-
-    int nArgCount;
-    nArgCount = 0;
-    aFormulaValueStack[0x40] = 0;
-    uint8_t* pbReadPtr;
-    pbReadPtr = (uint8_t*)pFormula;
-    if (nFormulaSize <= 0) {
-      return 0;
-    }
-
-    while (true) {
-      pbNext2 = pbReadPtr + 1;
-      /* Opcode dispatch on *pbReadPtr (eD2SkillCalcOp). Bytecode VM ops:
-                         1=AST_CallbackTable (call fn from pFunctionArray, popping nArgCount operands)
-                         4/5/6=AST_Callback_Param_UInt8/UInt16/UInt32 (invoke pFunction stat/source
-                         callback)
-                         7/8/9=AST_Raw_Int8/Int16/Int32 (push literal: char/short/int)
-                         10=AST_LessThan 11=AST_GreaterThan 12=AST_LessOrEqualThan
-                         13=AST_GreaterOrEqualThan
-                         14=AST_Equal 15=AST_NotEqual 16=AST_Addition 17=AST_Substraction
-                         18=AST_Multiplication
-                         19=AST_Division 20=AST_Power 21=AST_Negate 22=AST_Ternary (a?b:c).
-                         (AST_Parenthesis_Open=2, AST_Callback_Param_Separator=3, AST_Ternary_Colon=23
-                         are
-                         compile-time-only markers, never executed here.) */ switch (*pbReadPtr) {
-        case 4:
-          if (!pFunction) {
-            return 0;
-          }
-        if ((intptr_t)pbNext2 - (intptr_t)pFormula >= nFormulaSize) {
-          return 0;
-        }
-
-        nArgCount = (*pFunction)((uint32_t)*pbNext2, pContext);
-        goto push_and_skip_byte_operand;
-        case 5:
-          if (!pFunction) {
-            return 0;
-          }
-        if ((intptr_t)pbNext2 - (intptr_t)pFormula >= nFormulaSize) {
-          return 0;
-        }
-
-        nArgCount = (*pFunction)((int)*(short int*)pbNext2, pContext);
-        SKILLS_PushValue(aFormulaValueStack, nArgCount);
-        pbNext2 = pbReadPtr + 3;
-        nArgCount = aFormulaValueStack[0x40];
-        break;
-        case 6:
-          if (!pFunction) {
-            return 0;
-          }
-        if ((intptr_t)pbNext2 - (intptr_t)pFormula >= nFormulaSize) {
-          return 0;
-        }
-
-        uFuncResult = (*pFunction)(*(int32_t*)pbNext2, pContext);
-        SKILLS_PushValue(aFormulaValueStack, uFuncResult);
-        pbNext2 = pbReadPtr + 5;
-        nArgCount = aFormulaValueStack[0x40];
-        break;
-        case 7:
-          if ((intptr_t)pbNext2 - (intptr_t)pFormula >= nFormulaSize) {
-            return 0;
-          }
-        nArgCount = (int)(char)*pbNext2;
-        push_and_skip_byte_operand:
-        SKILLS_PushValue(aFormulaValueStack, nArgCount);
-        pbNext2 = pbReadPtr + 2;
-        nArgCount = aFormulaValueStack[0x40];
-        break;
-        case 8:
-          if ((intptr_t)pbNext2 - (intptr_t)pFormula >= nFormulaSize) {
-            return 0;
-          }
-        SKILLS_PushValue(aFormulaValueStack, (int)*(short int*)pbNext2);
-        pbNext2 = pbReadPtr + 3;
-        nArgCount = aFormulaValueStack[0x40];
-        break;
-        case 9:
-          if ((intptr_t)pbNext2 - (intptr_t)pFormula >= nFormulaSize) {
-            return 0;
-          }
-        SKILLS_PushValue(aFormulaValueStack, *(uint32_t*)pbNext2);
-        pbNext2 = pbReadPtr + 5;
-        nArgCount = aFormulaValueStack[0x40];
-        break;
-        case 1:
-          uVar1 = (uint32_t)*pbNext2;
-        pbNext2 = pbReadPtr + 2;
-        if (!((int)uVar1 < nFunctionArraySize)) {
-          push_zero:
-          if (nArgCount < 0x40) {
-            aFormulaValueStack[nArgCount] = 0;
-            goto commit_push;
-          }
-        } else {
-          nIntResult = pFunctionArray[uVar1].nArgCount;
-          if (nIntResult != 3) {
-            if (nIntResult == 2) {
-              nArgCount = SKILLS_PopValue(aFormulaValueStack);
-              nIntResult = SKILLS_PopValue(aFormulaValueStack);
-            } else if (nIntResult == 1) {
-              nIntResult = SKILLS_PopValue(aFormulaValueStack);
-              nArgCount = 0;
-            } else {
-              if (nIntResult) {
-                goto push_zero;
-              }
-
-              nArgCount = 0;
-              nIntResult = 0;
-            }
-
-            uOperandB = pFunctionArray[uVar1].pfnMethod(nIntResult, nArgCount, 0, pContext);
-            SKILLS_PushValue(aFormulaValueStack, uOperandB);
-            nArgCount = aFormulaValueStack[0x40];
-            break;
-          }
-
-          nOperand3 = SKILLS_PopValue(aFormulaValueStack);
-          nArgCount = SKILLS_PopValue(aFormulaValueStack);
-          nIntResult = SKILLS_PopValue(aFormulaValueStack);
-          nArgCount = pFunctionArray[uVar1].pfnMethod(nIntResult, nArgCount, nOperand3, pContext);
-          SKILLS_PushValue(aFormulaValueStack, nArgCount);
-          nArgCount = aFormulaValueStack[0x40];
-        }
-
-        break;
-        default:
-          goto return_top_of_stack;
-        case 0x10:
-          if (nArgCount <= 0) {
-            nIntResult = 0;
-          } else {
-            nArgCount--;
-            aFormulaValueStack[0x40] = nArgCount;
-            nIntResult = aFormulaValueStack[nArgCount];
-          }
-        if (nArgCount <= 0) {
-          uOperandB = 0;
-        } else {
-          nArgCount--;
-          aFormulaValueStack[0x40] = nArgCount;
-          uOperandB = aFormulaValueStack[nArgCount];
-        }
-        if (nArgCount < 0x40) {
-          aFormulaValueStack[nArgCount] = uOperandB + nIntResult;
-          goto commit_push;
-        }
-
-        break;
-        case 0x11:
-          if (nArgCount <= 0) {
-            nIntResult = 0;
-          } else {
-            nArgCount--;
-            aFormulaValueStack[0x40] = nArgCount;
-            nIntResult = aFormulaValueStack[nArgCount];
-          }
-        if (nArgCount <= 0) {
-          uOperandB = 0;
-        } else {
-          nArgCount--;
-          aFormulaValueStack[0x40] = nArgCount;
-          uOperandB = aFormulaValueStack[nArgCount];
-        }
-        if (nArgCount < 0x40) {
-          aFormulaValueStack[nArgCount] = uOperandB - nIntResult;
-          goto commit_push;
-        }
-
-        break;
-        case 0x12:
-          if (nArgCount <= 0) {
-            nIntResult = 0;
-          } else {
-            nArgCount--;
-            aFormulaValueStack[0x40] = nArgCount;
-            nIntResult = aFormulaValueStack[nArgCount];
-          }
-        if (nArgCount <= 0) {
-          uOperandB = 0;
-        } else {
-          nArgCount--;
-          aFormulaValueStack[0x40] = nArgCount;
-          uOperandB = aFormulaValueStack[nArgCount];
-        }
-        if (nArgCount < 0x40) {
-          aFormulaValueStack[nArgCount] = uOperandB * nIntResult;
-          goto commit_push;
-        }
-
-        break;
-        case 0x13:
-          if (nArgCount <= 0) {
-            nIntResult = 0;
-          } else {
-            nArgCount--;
-            aFormulaValueStack[0x40] = nArgCount;
-            nIntResult = aFormulaValueStack[nArgCount];
-          }
-        if (nArgCount <= 0) {
-          uOperandB = 0;
-        } else {
-          nArgCount--;
-          aFormulaValueStack[0x40] = nArgCount;
-          uOperandB = aFormulaValueStack[nArgCount];
-        }
-        if (!nIntResult) {
-          goto push_zero;
-        }
-
-        uOperandB /= nIntResult;
-        SKILLS_PushValue(aFormulaValueStack, uOperandB);
-        nArgCount = aFormulaValueStack[0x40];
-        break;
-        case 0x15:
-          if (nArgCount <= 0) {
-            nIntResult = 0;
-          } else {
-            nArgCount--;
-            aFormulaValueStack[0x40] = nArgCount;
-            nIntResult = aFormulaValueStack[nArgCount];
-          }
-        if (nArgCount < 0x40) {
-          aFormulaValueStack[nArgCount] = -nIntResult;
-          goto commit_push;
-        }
-
-        break;
-        case 0x16:
-          if (nArgCount <= 0) {
-            nIntResult = 0;
-          } else {
-            nArgCount--;
-            aFormulaValueStack[0x40] = nArgCount;
-            nIntResult = aFormulaValueStack[nArgCount];
-          }
-        if (nArgCount <= 0) {
-          uOperandB = 0;
-        } else {
-          nArgCount--;
-          aFormulaValueStack[0x40] = nArgCount;
-          uOperandB = aFormulaValueStack[nArgCount];
-        }
-        if (nArgCount <= 0) {
-          uOperandB = nIntResult;
-        } else {
-          nArgCount--;
-          aFormulaValueStack[0x40] = nArgCount;
-          if (!aFormulaValueStack[nArgCount]) {
-            uOperandB = nIntResult;
-          }
-        }
-        if (nArgCount < 0x40) {
-          aFormulaValueStack[nArgCount] = uOperandB;
-          goto commit_push;
-        }
-
-        break;
-        case 0x14:
-          if (nArgCount <= 0) {
-            nIntResult = 0;
-          } else {
-            nArgCount--;
-            aFormulaValueStack[0x40] = nArgCount;
-            nIntResult = aFormulaValueStack[nArgCount];
-          }
-        if (nArgCount <= 0) {
-          uOperandB = 0;
-        } else {
-          nArgCount--;
-          aFormulaValueStack[0x40] = nArgCount;
-          uOperandB = aFormulaValueStack[nArgCount];
-        }
-        if (nIntResult > 0) {
-          uOperandA = uOperandB;
-          if (nIntResult > 1) {
-            nIntResult--;
-            do {
-              uOperandA *= uOperandB;
-              nIntResult--;
-            } while (nIntResult);
-          }
-        } else {
-          uOperandA = 1;
-        }
-        if (nArgCount < 0x40) {
-          aFormulaValueStack[nArgCount] = uOperandA;
-          goto commit_push;
-        }
-
-        break;
-        case 10:
-          if (nArgCount <= 0) {
-            nIntResult = 0;
-          } else {
-            nArgCount--;
-            aFormulaValueStack[0x40] = nArgCount;
-            nIntResult = aFormulaValueStack[nArgCount];
-          }
-        if (nArgCount <= 0) {
-          uOperandB = 0;
-        } else {
-          nArgCount--;
-          aFormulaValueStack[0x40] = nArgCount;
-          uOperandB = aFormulaValueStack[nArgCount];
-        }
-        if (nArgCount < 0x40) {
-          uVar1 = (uint32_t)(uOperandB < nIntResult);
-          push_comparison_result:
-          aFormulaValueStack[nArgCount] = uVar1;
-          commit_push:
-          aFormulaValueStack[0x40]++;
-          nArgCount = aFormulaValueStack[0x40];
-        }
-
-        break;
-        case 0xc:
-          if (nArgCount <= 0) {
-            nIntResult = 0;
-          } else {
-            nArgCount--;
-            aFormulaValueStack[0x40] = nArgCount;
-            nIntResult = aFormulaValueStack[nArgCount];
-          }
-        if (nArgCount <= 0) {
-          uOperandB = 0;
-        } else {
-          nArgCount--;
-          aFormulaValueStack[0x40] = nArgCount;
-          uOperandB = aFormulaValueStack[nArgCount];
-        }
-        if (nArgCount < 0x40) {
-          uVar1 = (uint32_t)(uOperandB <= nIntResult);
-          goto push_comparison_result;
-        }
-
-        break;
-        case 0xb:
-          if (nArgCount <= 0) {
-            nIntResult = 0;
-          } else {
-            nArgCount--;
-            aFormulaValueStack[0x40] = nArgCount;
-            nIntResult = aFormulaValueStack[nArgCount];
-          }
-        if (nArgCount <= 0) {
-          uOperandB = 0;
-        } else {
-          nArgCount--;
-          aFormulaValueStack[0x40] = nArgCount;
-          uOperandB = aFormulaValueStack[nArgCount];
-        }
-        if (nArgCount < 0x40) {
-          uVar1 = (uint32_t)(uOperandB > nIntResult);
-          goto push_comparison_result;
-        }
-
-        break;
-        case 0xd:
-          if (nArgCount <= 0) {
-            nIntResult = 0;
-          } else {
-            nArgCount--;
-            aFormulaValueStack[0x40] = nArgCount;
-            nIntResult = aFormulaValueStack[nArgCount];
-          }
-        if (nArgCount <= 0) {
-          uOperandB = 0;
-        } else {
-          nArgCount--;
-          aFormulaValueStack[0x40] = nArgCount;
-          uOperandB = aFormulaValueStack[nArgCount];
-        }
-        if (nArgCount < 0x40) {
-          uVar1 = (uint32_t)(uOperandB >= nIntResult);
-          goto push_comparison_result;
-        }
-
-        break;
-        case 0xe:
-          if (nArgCount <= 0) {
-            nIntResult = 0;
-          } else {
-            nArgCount--;
-            aFormulaValueStack[0x40] = nArgCount;
-            nIntResult = aFormulaValueStack[nArgCount];
-          }
-        if (nArgCount <= 0) {
-          uOperandB = 0;
-        } else {
-          nArgCount--;
-          aFormulaValueStack[0x40] = nArgCount;
-          uOperandB = aFormulaValueStack[nArgCount];
-        }
-        if (nArgCount < 0x40) {
-          uVar1 = (uint32_t)(uOperandB == nIntResult);
-          goto push_comparison_result;
-        }
-
-        break;
-        case 0xf:
-          if (nArgCount <= 0) {
-            nIntResult = 0;
-          } else {
-            nArgCount--;
-            aFormulaValueStack[0x40] = nArgCount;
-            nIntResult = aFormulaValueStack[nArgCount];
-          }
-        if (nArgCount <= 0) {
-          uOperandB = 0;
-        } else {
-          nArgCount--;
-          aFormulaValueStack[0x40] = nArgCount;
-          uOperandB = aFormulaValueStack[nArgCount];
-        }
-        if (nArgCount < 0x40) {
-          uVar1 = (uint32_t)(uOperandB != nIntResult);
-          goto push_comparison_result;
-        }
-
-        break;
-      }
-
-      pbReadPtr = pbNext2;
-      if ((intptr_t)pbNext2 - (intptr_t)pFormula >= nFormulaSize) {
         return 0;
-      }
     }
 
-    return_top_of_stack:
-    if (nArgCount && nArgCount > 0) {
-      aFormulaValueStack[0x40] = nArgCount - 1;
-      return aFormulaValueStack[nArgCount - 1];
+    uint8_t* pbRead = (uint8_t*)pFormula;
+    int aValueStack[65];
+    aValueStack[0x40] = 0;
+    if (pbRead - (uint8_t*)pFormula >= nFormulaSize) {
+        goto done;
     }
+
+    do {
+        uint8_t nOp = *pbRead++;
+        switch (nOp) {
+        case 4:
+            if (!pFunction) {
+                goto done;
+            }
+            if (pbRead - (uint8_t*)pFormula >= nFormulaSize) {
+                goto done;
+            }
+            SKILLS_PushValue(aValueStack, pFunction(*pbRead, pContext));
+            pbRead += 1;
+            break;
+        case 5:
+            if (!pFunction) {
+                goto done;
+            }
+            if (pbRead - (uint8_t*)pFormula >= nFormulaSize) {
+                goto done;
+            }
+            SKILLS_PushValue(aValueStack, pFunction(*(int16_t*)pbRead, pContext));
+            pbRead += sizeof(int16_t);
+            break;
+        case 6:
+            if (!pFunction) {
+                goto done;
+            }
+            if (pbRead - (uint8_t*)pFormula >= nFormulaSize) {
+                goto done;
+            }
+            SKILLS_PushValue(aValueStack, pFunction(*(int32_t*)pbRead, pContext));
+            pbRead += sizeof(int32_t);
+            break;
+        case 7:
+            if (pbRead - (uint8_t*)pFormula >= nFormulaSize) {
+                goto done;
+            }
+            SKILLS_PushValue(aValueStack, *(int8_t*)pbRead);
+            pbRead += 1;
+            break;
+        case 8:
+            if (pbRead - (uint8_t*)pFormula >= nFormulaSize) {
+                goto done;
+            }
+            SKILLS_PushValue(aValueStack, *(int16_t*)pbRead);
+            pbRead += sizeof(int16_t);
+            break;
+        case 9:
+            if (pbRead - (uint8_t*)pFormula >= nFormulaSize) {
+                goto done;
+            }
+            SKILLS_PushValue(aValueStack, *(int32_t*)pbRead);
+            pbRead += sizeof(int32_t);
+            break;
+        case 1: {
+            int nIndex = *pbRead++;
+            if (nIndex >= nFunctionArraySize) {
+                SKILLS_PushValue(aValueStack, 0);
+                break;
+            }
+            int nArgs = pFunctionArray[nIndex].nArgCount;
+            if (nArgs == 3) {
+                int nArg3 = SKILLS_PopValue(aValueStack);
+                int nArg2 = SKILLS_PopValue(aValueStack);
+                int nArg1 = SKILLS_PopValue(aValueStack);
+                SKILLS_PushValue(aValueStack, pFunctionArray[nIndex].pfnMethod(nArg1, nArg2, nArg3, pContext));
+            } else if (nArgs == 2) {
+                goto call_binary; // steer-ok: the asm places the two-argument call after the others, at the end of the case
+            } else if (nArgs == 1) {
+                int nArg1 = SKILLS_PopValue(aValueStack);
+                SKILLS_PushValue(aValueStack, pFunctionArray[nIndex].pfnMethod(nArg1, 0, 0, pContext));
+            } else if (nArgs == 0) {
+                SKILLS_PushValue(aValueStack, pFunctionArray[nIndex].pfnMethod(0, 0, 0, pContext));
+            } else {
+                SKILLS_PushValue(aValueStack, 0);
+            }
+            break;
+
+        call_binary:
+            int nArg2 = SKILLS_PopValue(aValueStack);
+            int nArg1 = SKILLS_PopValue(aValueStack);
+            SKILLS_PushValue(aValueStack, pFunctionArray[nIndex].pfnMethod(nArg1, nArg2, 0, pContext));
+            break;
+        }
+        case 16: {
+            int nRight = SKILLS_PopValue(aValueStack);
+            int nLeft = SKILLS_PopValue(aValueStack);
+            SKILLS_PushValue(aValueStack, nLeft + nRight);
+            break;
+        }
+        case 17: {
+            int nRight = SKILLS_PopValue(aValueStack);
+            int nLeft = SKILLS_PopValue(aValueStack);
+            SKILLS_PushValue(aValueStack, nLeft - nRight);
+            break;
+        }
+        case 18: {
+            int nRight = SKILLS_PopValue(aValueStack);
+            int nLeft = SKILLS_PopValue(aValueStack);
+            SKILLS_PushValue(aValueStack, nLeft * nRight);
+            break;
+        }
+        case 19: {
+            int nRight = SKILLS_PopValue(aValueStack);
+            int nLeft = SKILLS_PopValue(aValueStack);
+            if (nRight) {
+                SKILLS_PushValue(aValueStack, nLeft / nRight);
+            } else {
+                SKILLS_PushValue(aValueStack, 0);
+            }
+            break;
+        }
+        case 21:
+            SKILLS_PushValue(aValueStack, -SKILLS_PopValue(aValueStack));
+            break;
+        case 22: {
+            int nFalse = SKILLS_PopValue(aValueStack);
+            int nTrue = SKILLS_PopValue(aValueStack);
+            int nCondition = SKILLS_PopValue(aValueStack);
+            SKILLS_PushValue(aValueStack, nCondition ? nTrue : nFalse);
+            break;
+        }
+        case 20: {
+            int nExponent = SKILLS_PopValue(aValueStack);
+            int nBase = SKILLS_PopValue(aValueStack);
+            int nResult = nBase;
+            if (nExponent > 0) {
+                for (int i = 1; i < nExponent; ++i) {
+                    nResult *= nBase;
+                }
+            } else {
+                nResult = 1;
+            }
+            SKILLS_PushValue(aValueStack, nResult);
+            break;
+        }
+        case 10: {
+            int nRight = SKILLS_PopValue(aValueStack);
+            int nLeft = SKILLS_PopValue(aValueStack);
+            SKILLS_PushValue(aValueStack, nLeft < nRight);
+            break;
+        }
+        case 12: {
+            int nRight = SKILLS_PopValue(aValueStack);
+            int nLeft = SKILLS_PopValue(aValueStack);
+            SKILLS_PushValue(aValueStack, nLeft <= nRight);
+            break;
+        }
+        case 11: {
+            int nRight = SKILLS_PopValue(aValueStack);
+            int nLeft = SKILLS_PopValue(aValueStack);
+            SKILLS_PushValue(aValueStack, nLeft > nRight);
+            break;
+        }
+        case 13: {
+            int nRight = SKILLS_PopValue(aValueStack);
+            int nLeft = SKILLS_PopValue(aValueStack);
+            SKILLS_PushValue(aValueStack, nLeft >= nRight);
+            break;
+        }
+        case 14: {
+            int nRight = SKILLS_PopValue(aValueStack);
+            int nLeft = SKILLS_PopValue(aValueStack);
+            SKILLS_PushValue(aValueStack, nLeft == nRight);
+            break;
+        }
+        case 15: {
+            int nRight = SKILLS_PopValue(aValueStack);
+            int nLeft = SKILLS_PopValue(aValueStack);
+            SKILLS_PushValue(aValueStack, nLeft != nRight);
+            break;
+        }
+        default:
+            if (aValueStack[0x40]) {
+                return SKILLS_PopValue(aValueStack);
+            }
+            return 0;
+        }
+    } while (pbRead - (uint8_t*)pFormula < nFormulaSize);
+
+done:
     return 0;
 }
 
@@ -508,224 +250,160 @@ uint32_t __stdcall FOG_EvaluateCalcExpression(uint32_t * pFormula, int nFormulaS
 // 16=TOKEN_CUSTOM_RAW_CONSTANT (int literal / '.'id / 'string') 17=TOKEN_CUSTOM_FUNCTION_PARAMETER_CONSTANT (identifier)
 // 18=TOKEN_CUSTOM_FUNCTION_TABLE (identifier followed by '(').
 char * __fastcall SKILLS_ParseSkillDescription(CalcGetKeyWordToNumber_t pFuncLookup, CalcGetLinkerIndex_t pfnSkillLookup, D2SkillCalcOperandStackStrc * nParserContext, char * szToken, uint8_t * pTokenType, int * pnTokenValue) {
-    int nCtype;
-    int nLookupResult;
-    char* pcTokenEnd;
-    int bHasResolvedToConstant;
-    char szTokenBuf[256];
-    char* pcScan;
     *pnTokenValue = 0;
-    char cCur = *szToken;
-    CalcGetKeyWordToNumber_t local_118 = pFuncLookup;
-    CalcGetLinkerIndex_t pfnGetLinkerIndex = pfnSkillLookup;
-    int* pnValueOut = pnTokenValue;
-    uint8_t* local_10c = pTokenType;
-    for (; cCur != '\0' && (nCtype = isspace((int)cCur) , nCtype || *szToken == '\"'); szToken++) {
-      cCur = szToken[1];
-    }
-
-    nCtype = isdigit((int)*szToken);
-    int* pnTokenValueAlias = pnValueOut;
-    if (nCtype) {
-      *pTokenType = '\x10';
-      *pnValueOut = *szToken - 0x30;
-      nCtype = isdigit((int)szToken[1]);
-      while (true) {
+    while (*szToken && (isspace(*szToken) || *szToken == '"')) {
         szToken++;
-        if (!nCtype) {
-          break;
-        }
-
-        *pnTokenValueAlias = *szToken - 0x30 + *pnTokenValueAlias * 10;
-        nCtype = isdigit((int)szToken[1]);
-      }
-
-      return szToken;
     }
+
+    if (isdigit(*szToken)) {
+        *pTokenType = 16;
+        *pnTokenValue = *szToken - '0';
+        while (isdigit(*++szToken)) {
+            *pnTokenValue = *pnTokenValue * 10 + *szToken - '0';
+        }
+        return szToken;
+    }
+
     if (*szToken == '\'') {
-      szTokenBuf[0] = szToken[1];
-      nCtype = 1;
-      cCur = szToken[2];
-      pcTokenEnd = szToken + 2;
-      do {
-        if (cCur == '\0') {
-          break;
+        szToken++;
+        char szName[256];
+        int nLength = 0;
+        szName[nLength++] = *szToken;
+        szToken += nLength;
+        while (*szToken && *szToken != '\'') {
+            if (nLength < 255) {
+                szName[nLength++] = *szToken;
+            }
+            szToken++;
         }
-        if (cCur == '\'') {
-          if (*pcTokenEnd != '\0') {
-            pcTokenEnd++;
-          }
-
-          break;
+        if (*szToken) {
+            szToken++;
         }
-        if (nCtype < 0xff) {
-          szTokenBuf[nCtype] = cCur;
-          nCtype++;
+        szName[nLength] = '\0';
+
+        int bHasResolvedToConstant = 0;
+        int nAST = nParserContext->abTokenTypes[nParserContext->nTop - 1];
+        int nKeywordNumber = nParserContext->adwTokenValues[nParserContext->nTop - 1];
+        int nLinkerIndex = pfnSkillLookup(szName, &bHasResolvedToConstant, nAST, nKeywordNumber);
+        if (nLinkerIndex >= 0) {
+            *pTokenType = bHasResolvedToConstant ? 16 : 17;
+            *pnTokenValue = nLinkerIndex;
+        } else {
+            *pTokenType = 16;
+            *pnTokenValue = 0;
         }
-
-        cCur = pcTokenEnd[1];
-        pcTokenEnd++;
-      } while (true);
-
-      nLookupResult = nParserContext->nTop;
-      szTokenBuf[nCtype] = '\0';
-      local_10c = 0;
-      nCtype = (*pfnGetLinkerIndex)(szTokenBuf, (int*)&local_10c, (uint32_t)nParserContext->abTokenTypes[nLookupResult - 1], nParserContext->adwTokenValues[nLookupResult - 1]);
-      if (nCtype >= 0) {
-        *pTokenType = !local_10c + '\x10';
-        *pnValueOut = nCtype;
-        return pcTokenEnd;
-      }
-
-      *pTokenType = '\x10';
-      *pnValueOut = 0;
-      return pcTokenEnd;
+        return szToken;
     }
 
-    nCtype = isalpha((int)*szToken);
-    if (nCtype) {
-      szTokenBuf[0] = *szToken;
-      nCtype = 1;
-      nLookupResult = isalnum((int)szToken[1]);
-      while (true) {
-        pcTokenEnd = szToken + 1;
-        if (!nLookupResult) {
-          break;
-        }
-        if (nCtype < 0xff) {
-          szTokenBuf[nCtype] = *pcTokenEnd;
-          nCtype++;
-        }
-
-        nLookupResult = isalnum((int)szToken[2]);
-        szToken = pcTokenEnd;
-      }
-
-      cCur = *pcTokenEnd;
-      szTokenBuf[nCtype] = '\0';
-      do {
-        if (cCur == '\0') {
-          break;
-        }
-
-        nCtype = isspace((int)cCur);
-        if (!nCtype) {
-          if (*pcTokenEnd != '\0' && *pcTokenEnd == '(') {
-            nCtype = (*local_118)(szTokenBuf);
-            if (nCtype >= 0) {
-              *local_10c = '\x12';
-              *pnValueOut = nCtype;
-              return pcTokenEnd + 1;
+    if (isalpha(*szToken)) {
+        char szName[256];
+        int nLength = 0;
+        szName[nLength++] = *szToken;
+        szToken += nLength;
+        while (isalnum(*szToken)) {
+            if (nLength < 255) {
+                szName[nLength++] = *szToken;
             }
-          }
+            szToken++;
+        }
+        szName[nLength] = '\0';
 
-          break;
+        while (*szToken && isspace(*szToken)) {
+            szToken++;
+        }
+        if (*szToken && *szToken == '(') {
+            int nFunctionId = pFuncLookup(szName);
+            if (nFunctionId >= 0) {
+                *pTokenType = 18;
+                *pnTokenValue = nFunctionId;
+                return szToken + 1;
+            }
         }
 
-        cCur = pcTokenEnd[1];
-        pcTokenEnd++;
-      } while (true);
-
-      bHasResolvedToConstant = 0;
-      nCtype = (*pfnGetLinkerIndex)(szTokenBuf, &bHasResolvedToConstant, (uint32_t)nParserContext->abTokenTypes[nParserContext->nTop - 1], nParserContext->adwTokenValues[nParserContext->nTop - 1]);
-      if (nCtype >= 0) {
-        *local_10c = !bHasResolvedToConstant + '\x10';
-        *pnValueOut = nCtype;
-        return pcTokenEnd;
-      }
-
-      *local_10c = '\x10';
-      *pnValueOut = 0;
-      return pcTokenEnd;
+        int bHasResolvedToConstant = 0;
+        int nAST = nParserContext->abTokenTypes[nParserContext->nTop - 1];
+        int nKeywordNumber = nParserContext->adwTokenValues[nParserContext->nTop - 1];
+        int nLinkerIndex = pfnSkillLookup(szName, &bHasResolvedToConstant, nAST, nKeywordNumber);
+        if (nLinkerIndex >= 0) {
+            *pTokenType = bHasResolvedToConstant ? 16 : 17;
+            *pnTokenValue = nLinkerIndex;
+        } else {
+            *pTokenType = 16;
+            *pnTokenValue = 0;
+        }
+        return szToken;
     }
 
     switch (*szToken) {
-      case '(':
-        *pTokenType = '\0';
-      return szToken + 1;
-      case ')':
-        *pTokenType = '\x01';
-      return szToken + 1;
-      case '+':
-        *pTokenType = '\x03';
-      return szToken + 1;
-      case '-':
-        *pTokenType = '\x04';
-      return szToken + 1;
-      case '*':
-        *pTokenType = '\x05';
-      return szToken + 1;
-      case '/':
-        *pTokenType = '\x06';
-      return szToken + 1;
-      case '?':
-        *pTokenType = '\a';
-      return szToken + 1;
-      case ':':
-        *pTokenType = '\b';
-      return szToken + 1;
-      case '^':
-        *pTokenType = '\t';
-      return szToken + 1;
-      case ',':
-        *pTokenType = '\x02';
-      return szToken + 1;
-      case '<':
-        if (szToken[1] != '=') {
-          *pTokenType = '\v';
-          return szToken + 1;
+    case '(': *pTokenType = 0; return szToken + 1;
+    case ')': *pTokenType = 1; return szToken + 1;
+    case '+': *pTokenType = 3; return szToken + 1;
+    case '-': *pTokenType = 4; return szToken + 1;
+    case '*': *pTokenType = 5; return szToken + 1;
+    case '/': *pTokenType = 6; return szToken + 1;
+    case '?': *pTokenType = 7; return szToken + 1;
+    case ':': *pTokenType = 8; return szToken + 1;
+    case '^': *pTokenType = 9; return szToken + 1;
+    case ',': *pTokenType = 2; return szToken + 1;
+    case '<':
+        szToken++;
+        if (*szToken == '=') {
+            *pTokenType = 10;
+            return szToken + 1;
         }
-      *pTokenType = '\n';
-      return szToken + 2;
-      case '>':
-        if (szToken[1] != '=') {
-          *pTokenType = '\f';
-          return szToken + 1;
+        *pTokenType = 11;
+        return szToken;
+    case '>':
+        szToken++;
+        if (*szToken == '=') {
+            *pTokenType = 13;
+            return szToken + 1;
         }
-      *pTokenType = '\r';
-      return szToken + 2;
-      case '!':
-        if (szToken[1] == '=') {
-          *pTokenType = '\x0f';
-          return szToken + 2;
+        *pTokenType = 12;
+        return szToken;
+    case '!':
+        szToken++;
+        if (*szToken != '=') {
+            return nullptr;
         }
-      break;
-      case '=':
-        if (szToken[1] == '=') {
-          *pTokenType = '\x0e';
-          return szToken + 2;
+        *pTokenType = 15;
+        return szToken + 1;
+    case '=':
+        szToken++;
+        if (*szToken != '=') {
+            return nullptr;
         }
-      break;
-      case '.':
-        szTokenBuf[0] = szToken[1];
-      nCtype = 1;
-      pcTokenEnd = szToken + 2;
-      nLookupResult = isalnum((int)szToken[2]);
-      while (nLookupResult) {
-        if (nCtype < 0xff) {
-          szTokenBuf[nCtype] = *pcTokenEnd;
-          nCtype++;
+        *pTokenType = 14;
+        return szToken + 1;
+    case '.': {
+        szToken++;
+        char szName[256];
+        int nLength = 0;
+        szName[nLength++] = *szToken;
+        szToken += nLength;
+        while (isalnum(*szToken)) {
+            if (nLength < 255) {
+                szName[nLength++] = *szToken;
+            }
+            szToken++;
         }
+        szName[nLength] = '\0';
 
-        pcScan = pcTokenEnd + 1;
-        pcTokenEnd++;
-        nLookupResult = isalnum((int)*pcScan);
-      }
-
-      nLookupResult = nParserContext->nTop;
-      szTokenBuf[nCtype] = '\0';
-      local_118 = 0;
-      nCtype = (*pfnGetLinkerIndex)(szTokenBuf, (int*)&local_118, (uint32_t)nParserContext->abTokenTypes[nLookupResult - 1], nParserContext->adwTokenValues[nLookupResult - 1]);
-      if (nCtype >= 0) {
-        *local_10c = '\x10';
-        *pnValueOut = nCtype;
-        return pcTokenEnd;
-      }
-
-      break;
+        int bHasResolvedToConstant = 0;
+        int nAST = nParserContext->abTokenTypes[nParserContext->nTop - 1];
+        int nLinkerIndex = pfnSkillLookup(szName, &bHasResolvedToConstant, nAST, nParserContext->adwTokenValues[nParserContext->nTop - 1]);
+        if (nLinkerIndex >= 0) {
+            *pTokenType = 16;
+            *pnTokenValue = nLinkerIndex;
+            return szToken;
+        }
+        return nullptr;
     }
-
-    return nullptr;
+    case '\0':
+        return nullptr;
+    default:
+        return nullptr;
+    }
 }
 
 // Returns the operator precedence level for a skill formula opcode used by the calc compiler. Switches on the opcode byte (in AL): opcode 1 invokes a callback via pFunctionTable; opcodes 10-20 (0xa-0x14) return precedence 2; 0x15 returns 1; 0x16 returns 3; others return 0. Part of the skill formula expression evaluator (SKILLS_CompileSkillFormula).

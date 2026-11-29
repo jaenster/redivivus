@@ -1650,303 +1650,174 @@ void __fastcall BNSEND_SetGlobalFlag(DWORD dwThreadInitFlag) {
 // Battle.net connection orchestrator. Manages full logon sequence: server selection via fastest-connect test (select() on 64 candidate sockets, 5-second timeout per batch), protocol init (0x01 byte), SID_AUTHINFO (0x50) handshake, SID_AUTHCHECK (0x51) version/CD-key verification. Uses non-blocking socket multiplexing across up to 32 server candidates. Connection state machine: 2=searching, 3=accessing accounts, 4=checking version. Stores final socket in g_pBNetSocketData via InterlockedCompareExchange.
 // 1.14d mac: 0004fdf7
 BOOL __stdcall NET_SID_CLIENT_LogonSequence(char * szServerList) {
-    // One server being raced: its host name and the socket opened to it (0x108 bytes on x86).
+    // One server being raced: its host name and the socket opened to it.
     struct D2BnServerCandidateStrc {
       char szHost[0x100];
       D2NetDataStrc* pNetData;
-#if D2_ARCH_X86
-      uint8_t __pad104[4];
-#endif
+      uint32_t dwUnused;
     };
-    static_assert(sizeof(void*) != 4 || sizeof(D2BnServerCandidateStrc) == 0x108, "a server candidate is 0x108 bytes on x86");
-    // Frame slots -8496..-8 are ONE object: &nSIDState is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      intptr_t nSIDState;
-      int nSelectTimeouts;
-      int nCandidateCount;
-      char* pszNextServer;
-      D2NetDataStrc* pWinnerSocket;
-      uint8_t __pad20[3];
-      char bProtocolByte;
-      D2BnServerCandidateStrc aCandidates[32];
-      uint8_t sockaddrPeer[16];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8488, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    D2NetDataStrc* pNetData;
-    DWORD dwCurrentTick;
-    int nFDResult;
-    LONG lInterlockedResult;
-    D2NetDataStrc* pSocketResult;
-    BOOL BVar1;
-    D2NetDataStrc* pCandidate;
-    int32_t bAuthInfoAccepted;
-    uint32_t dwAuthCheckResponse;
-    uint32_t uWriteFDCount;
-    int iVar2;
-    uint32_t uExceptFDCount;
-    D2BnServerCandidateStrc* pCandidateSlot;
-    D2BnServerCandidateStrc* pCandidateIter;
-    int nLoopCounter;
-    fd_set fdWriteSet;
-    fd_set fdExceptSet;
-    intptr_t nSIDStateCheck[2];
-    timeval tvTimeout;
-    int nAddrLen;
-    D2BnServerCandidateStrc* pCandidateSlotNext;
-    bool bTooManyTimeouts;
-    char cChar;
-    SOCKET hSock;
-    D2BnServerCandidateStrc* pbVar3;
+    D2BnServerCandidateStrc aCandidates[32];
+
     Debug::DEBUG_Trace("sFastestConnect()");
-    memset(__frame0.aCandidates, 0, sizeof(__frame0.aCandidates));
+    memset(aCandidates, 0, sizeof(aCandidates));
     BnDownload::BNDOWNLOAD_ResetState(0x66);
     if (!szServerList) {
       return 1;
     }
 
-    /* DWORD dwMilliseconds for Sleep */ gbBNetSocketConnected = 0;
+    gbBNetSocketConnected = 0;
     g_nBNetConnectionState = 2;
     Sleep(10);
     Bnet::BnetLog_WriteLine("searching for the fastest server");
-    char* pszToken;
-    pszToken = strtok(szServerList, " ,;");
-    __frame0.nCandidateCount = 0;
-    __frame0.pszNextServer = pszToken;
-    DWORD dwBatchStartTick;
-    dwBatchStartTick = GetTickCount();
-    fnInterlockedCompareExchange pfnInterlocked;
-    pfnInterlocked = d2_InterlockedCompareExchange;
-    /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ dwBatchStartTick -= 5000;
+
+    char* pszToken = strtok(szServerList, " ,;");
+    int nCandidateCount = 0;
+    DWORD dwLastTick = GetTickCount() - 5000;
+    timeval tvTimeout;
+    tvTimeout.tv_sec = 1;
     tvTimeout.tv_usec = 0;
-    __frame0.nSelectTimeouts = 0;
-    /* LONG * Destination for InterlockedCompareExchange */ tvTimeout.tv_sec = 1;
-    pNetData = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0);
-    __frame0.pWinnerSocket = pNetData;
-    if (!pNetData) {
-      pCandidateSlotNext = __frame0.aCandidates;
-      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ while (true) {
-        __frame0.pWinnerSocket = pNetData;
-        lInterlockedResult = (*pfnInterlocked)(&Target_00881bfc, 0, 0);
-        if (lInterlockedResult) {
+    int nSelectTimeouts = 0;
+    D2NetDataStrc* pWinner = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0); // steer-ok: winbase.h InterlockedCompareExchangePointer
+    if (!pWinner) {
+      D2BnServerCandidateStrc* pNextCandidate = aCandidates;
+      do {
+        if (InterlockedCompareExchange(&Target_00881bfc, 0, 0)) {
           break;
         }
 
-        dwCurrentTick = GetTickCount();
-        if (dwCurrentTick - dwBatchStartTick >= 5000) {
-          dwBatchStartTick = GetTickCount();
-          if (pszToken && *pszToken != '\0' && __frame0.nCandidateCount < 0x20) {
+        if (GetTickCount() - dwLastTick >= 5000) {
+          dwLastTick = GetTickCount();
+          if (pszToken && *pszToken && nCandidateCount < 32) {
             Debug::DEBUG_Trace("  Try to connect to %s", pszToken);
-            pbVar3 = pCandidateSlotNext;
-            strcpy(pCandidateSlotNext->szHost, pszToken);
-            pNetData = Fog::Src::Safesock::Create(pCandidateSlotNext->szHost, 0x17e0, (LPTHREAD_START_ROUTINE)BnetReadFunction, (LPVOID)0x0, "Client->BNet", 1);
-            __frame0.nCandidateCount++;
-            pbVar3->pNetData = (D2NetDataStrc*)pNetData;
-            pCandidateSlotNext = pbVar3 + 1;
+            strcpy(pNextCandidate->szHost, pszToken);
+            pNextCandidate->pNetData = Fog::Src::Safesock::Create(pNextCandidate->szHost, 6112, (LPTHREAD_START_ROUTINE)BnetReadFunction, nullptr, "Client->BNet", 1);
+            ++nCandidateCount;
+            ++pNextCandidate;
             pszToken = strtok(nullptr, " ,;");
-            __frame0.pszNextServer = pszToken;
           }
         }
 
-        uWriteFDCount = 0;
-        uExceptFDCount = 0;
-        iVar2 = 0;
-        fdWriteSet.fd_count = 0;
-        fdExceptSet.fd_count = 0;
-        if (__frame0.nCandidateCount > 0) {
-          pCandidateSlot = __frame0.aCandidates;
-          nLoopCounter = __frame0.nCandidateCount;
-          do {
-            if (pCandidateSlot->pNetData) {
-              hSock = pCandidateSlot->pNetData->hSocket;
-              if (uWriteFDCount < 0x40) {
-                fdWriteSet.fd_array[uWriteFDCount] = hSock;
-                uWriteFDCount = fdWriteSet.fd_count + 1;
-                fdWriteSet.fd_count = uWriteFDCount;
-              }
-              if (uExceptFDCount < 0x40) {
-                fdExceptSet.fd_array[uExceptFDCount] = hSock;
-                uExceptFDCount = fdExceptSet.fd_count + 1;
-                fdExceptSet.fd_count = uExceptFDCount;
-              }
-
-              iVar2++;
-            }
-
-            pCandidateSlot++;
-            nLoopCounter--;
-          } while (nLoopCounter);
-
-          pszToken = __frame0.pszNextServer;
-          if (!iVar2) {
-            goto no_sockets_to_poll;
+        fd_set fdWriteSet;
+        fd_set fdExceptSet;
+        FD_ZERO(&fdWriteSet);
+        FD_ZERO(&fdExceptSet);
+        int nActive = 0;
+        for (int i = 0; i < nCandidateCount; ++i) {
+          if (aCandidates[i].pNetData) {
+            SOCKET hSocket = aCandidates[i].pNetData->hSocket;
+            FD_SET(hSocket, &fdWriteSet);
+            FD_SET(hSocket, &fdExceptSet);
+            ++nActive;
           }
+        }
 
-          /* timeval * timeout for select */ /* fd_set * exceptfds for select */ /* fd_set * writefds for select */ /* fd_set * readfds for select */ /* int nfds for select */ nLoopCounter = select(0x40, nullptr, &fdWriteSet, &fdExceptSet, &tvTimeout);
-          iVar2 = __frame0.nCandidateCount;
-          if (!nLoopCounter) {
-            iVar2 = __frame0.nSelectTimeouts + 1;
-            bTooManyTimeouts = __frame0.nSelectTimeouts > 0x3c;
-            pNetData = __frame0.pWinnerSocket;
-            pszToken = __frame0.pszNextServer;
-            pfnInterlocked = d2_InterlockedCompareExchange;
-            __frame0.nSelectTimeouts = iVar2;
-            if (bTooManyTimeouts) {
-              break;
-            }
-          } else if (nLoopCounter == -1) {
-            WSAGetLastError();
-            pszToken = __frame0.pszNextServer;
-          } else {
-            pCandidateIter = __frame0.aCandidates;
-            nLoopCounter = __frame0.nCandidateCount;
-            do {
-              /* fd_set * param_2 for __WSAFDIsSet */ /* SOCKET param_1 for __WSAFDIsSet */ if (pCandidateIter->pNetData) {
-                nFDResult = __WSAFDIsSet(pCandidateIter->pNetData->hSocket, &fdExceptSet);
-                if (nFDResult) {
-                  Fog::Src::Safesock::Free(pCandidateIter->pNetData);
-                  pCandidateIter->pNetData = 0;
-                }
-              }
-
-              pCandidateIter++;
-              nLoopCounter--;
-            } while (nLoopCounter);
-
-            nLoopCounter = 0;
-            pbVar3 = __frame0.aCandidates;
-            do {
-              /* fd_set * param_2 for __WSAFDIsSet */ /* SOCKET param_1 for __WSAFDIsSet */ if (pbVar3->pNetData) {
-                nFDResult = __WSAFDIsSet(pbVar3->pNetData->hSocket, &fdWriteSet);
-                if (nFDResult) {
-                  /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ pSocketResult = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, __frame0.aCandidates[nLoopCounter].pNetData, 0);
-                  if (!pSocketResult) {
-                    __frame0.pWinnerSocket = __frame0.aCandidates[nLoopCounter].pNetData;
-                    __frame0.pWinnerSocket->bConnected = 1;
-                    __frame0.pWinnerSocket->bInit = 0;
-                  }
-
-                  break;
-                }
-              }
-
-              nLoopCounter++;
-              pbVar3++;
-            } while (nLoopCounter < iVar2);
-
-            pNetData = __frame0.pWinnerSocket;
-            pszToken = __frame0.pszNextServer;
-            pfnInterlocked = d2_InterlockedCompareExchange;
-            if (__frame0.pWinnerSocket) {
-              break;
-            }
-          }
-        } else {
-          no_sockets_to_poll:
-          pNetData = __frame0.pWinnerSocket;
-          pfnInterlocked = d2_InterlockedCompareExchange;
-          if (!pszToken || *pszToken == '\0') {
+        if (!nActive) {
+          if (!pszToken || !*pszToken) {
             break;
           }
-
-          /* DWORD dwMilliseconds for Sleep */ Sleep(10);
+          Sleep(10);
+          continue;
         }
 
-        /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ pNetData = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0);
-        pfnInterlocked = d2_InterlockedCompareExchange;
-        __frame0.pWinnerSocket = pNetData;
-        if (pNetData) {
-          break;
+        int nResult = select(0x40, nullptr, &fdWriteSet, &fdExceptSet, &tvTimeout);
+        if (!nResult) {
+          if (nSelectTimeouts++ > 60) {
+            break;
+          }
+        } else if (nResult == SOCKET_ERROR) {
+          WSAGetLastError();
+        } else {
+          for (int i = 0; i < nCandidateCount; ++i) {
+            if (aCandidates[i].pNetData && __WSAFDIsSet(aCandidates[i].pNetData->hSocket, &fdExceptSet)) {
+              Fog::Src::Safesock::Free(aCandidates[i].pNetData);
+              aCandidates[i].pNetData = nullptr;
+            }
+          }
+
+          for (int i = 0; i < nCandidateCount; ++i) {
+            if (aCandidates[i].pNetData && __WSAFDIsSet(aCandidates[i].pNetData->hSocket, &fdWriteSet)) {
+              if (!InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, aCandidates[i].pNetData, 0)) { // steer-ok: winbase.h InterlockedCompareExchangePointer
+                pWinner = aCandidates[i].pNetData;
+                pWinner->bConnected = 1;
+                pWinner->bInit = 0;
+              }
+              break;
+            }
+          }
+
+          if (pWinner) {
+            break;
+          }
         }
+      } while (!(pWinner = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0))); // steer-ok: winbase.h InterlockedCompareExchangePointer
+    }
+
+    for (int i = 0; i < nCandidateCount; ++i) {
+      if (aCandidates[i].pNetData && aCandidates[i].pNetData != pWinner) {
+        Fog::Src::Safesock::Free(aCandidates[i].pNetData);
+        aCandidates[i].pNetData = nullptr;
       }
     }
-    if (__frame0.nCandidateCount > 0) {
-      pbVar3 = __frame0.aCandidates;
-      iVar2 = __frame0.nCandidateCount;
-      do {
-        pCandidate = pbVar3->pNetData;
-        if (pCandidate && pCandidate != pNetData) {
-          Fog::Src::Safesock::Free(pCandidate);
-          memset(&pbVar3->pNetData, 0, sizeof(pbVar3->pNetData));
-        }
 
-        pbVar3++;
-        iVar2--;
-        pfnInterlocked = d2_InterlockedCompareExchange;
-      } while (iVar2);
-    }
-    if (!pNetData) {
+    if (!pWinner) {
       Bnet::BnetLog_WriteLine("no servers found");
       return 0;
     }
 
     gbBNetSocketConnected = 1;
-    _net_sid::SID_GetState(&__frame0.nSIDState);
-    BVar1 = _net_sid::SID_GetReadyFlag();
-    /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ if (BVar1 || __frame0.nSIDState || (pSocketResult = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0) , !pSocketResult)) {
+    if (!BNCLIENT_IsSocketConnected()) {
       Debug::DEBUG_Trace("  Error, not connected.");
       return 0;
     }
 
-    /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ nAddrLen = 0x10;
-    pCandidate = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0);
-    if (pCandidate) {
-      bAuthInfoAccepted = Fog::Src::Safesock::GetPeerNameDoesReturn(pCandidate, (sockaddr*)__frame0.sockaddrPeer, &nAddrLen);
-      if (bAuthInfoAccepted) {
-        /* in_addr in for inet_ntoa */ pszToken = inet_ntoa((in_addr)*(uint32_t*)((char*)&__frame0.sockaddrPeer + 4));
-        Bnet::BnetLog_WriteLine("Connected to server %s", pszToken);
-      }
+    int nAddrLen = sizeof(sockaddr_in);
+    sockaddr_in sPeer;
+    D2NetDataStrc* pSocketData = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0); // steer-ok: winbase.h InterlockedCompareExchangePointer
+    if (pSocketData && Fog::Src::Safesock::GetPeerNameDoesReturn(pSocketData, (sockaddr*)&sPeer, &nAddrLen)) {
+      Bnet::BnetLog_WriteLine("Connected to server %s", inet_ntoa(sPeer.sin_addr));
     }
 
-    /* DWORD dwMilliseconds for Sleep */ g_nBNetConnectionState = 3;
+    g_nBNetConnectionState = 3;
     Sleep(10);
     Bnet::BnetLog_WriteLine("accessing accounts");
-    Fog::Src::Safesock::SAFESOCK_SetSocketNonBlocking(pNetData, 0);
-    __frame0.bProtocolByte = '\x01';
-    bAuthInfoAccepted = Fog::Src::Safesock::WSASocket2_Send(pNetData, &__frame0.bProtocolByte, 1);
-    if (bAuthInfoAccepted <= 0) {
+    Fog::Src::Safesock::SAFESOCK_SetSocketNonBlocking(pWinner, 0);
+    char bProtocolByte = 1;
+    if (Fog::Src::Safesock::WSASocket2_Send(pWinner, &bProtocolByte, 1) <= 0) {
       Debug::DEBUG_Trace("  Failed send.");
       return 0;
     }
 
     _net_sid::NET_SID_CLIENT_ResetRequireResponse(0x50);
     _net_sid::NET_SID_CLIENT_Send_0x50_AuthInfo();
-    BVar1 = _net_sid::NET_SID_CLIENT_WaitForPacketId(0x50);
-    if (!BVar1) {
-      _net_sid::SID_GetState(&__frame0.nSIDState);
-      BVar1 = _net_sid::SID_GetReadyFlag();
-      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ if (BVar1 || __frame0.nSIDState || (pSocketResult = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0) , !pSocketResult)) {
-        Fog::Src::Safesock::Free(pNetData);
-        /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, pNetData);
-        return 0;
-      }
+    if (!_net_sid::NET_SID_CLIENT_WaitForPacketId(0x50) && !BNCLIENT_IsSocketConnected()) {
+      Fog::Src::Safesock::Free(pWinner);
+      InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, pWinner); // steer-ok: winbase.h InterlockedCompareExchangePointer
+      return 0;
     }
 
-    BVar1 = _net_sid::SID_GetReadyFlag();
-    if (BVar1) {
+    if (_net_sid::SID_GetReadyFlag()) {
       SID_SetStateFlag1(0xb);
-    } else {
-      /* DWORD dwMilliseconds for Sleep */ g_nBNetConnectionState = 4;
-      Sleep(10);
-      Bnet::BnetLog_WriteLine("Checking for the latest version");
-      BnDownload::BNDOWNLOAD_ResetState(0x66);
-      _net_sid::NET_SID_CLIENT_ResetRequireResponse(0x51);
-      bAuthInfoAccepted = _net_sid::NET_SID_CLIENT_Send_0x51_AuthCheck();
-      if (!bAuthInfoAccepted || (BVar1 = _net_sid::NET_SID_CLIENT_WaitForPacketId(0x51) , !BVar1)) {
-        return 0;
-      }
-
-      _net_sid::SID_GetState(nSIDStateCheck);
-      if (!nSIDStateCheck[0]) {
-        dwAuthCheckResponse = _net_sid::SID_GetPacketResponseFlag(0x51);
-        if (dwAuthCheckResponse) {
-          NET_SID_CLIENT_Send_0x33_GetFileTime("bnserver-D2DV.ini", 0x80000004);
-          Bnet::BnetLog_WriteLine("Connected to Battle.net");
-        }
-      }
+      return 1;
     }
 
+    g_nBNetConnectionState = 4;
+    Sleep(10);
+    Bnet::BnetLog_WriteLine("Checking for the latest version");
+    BnDownload::BNDOWNLOAD_ResetState(0x66);
+    _net_sid::NET_SID_CLIENT_ResetRequireResponse(0x51);
+    if (!_net_sid::NET_SID_CLIENT_Send_0x51_AuthCheck()) {
+      return 0;
+    }
+    if (!_net_sid::NET_SID_CLIENT_WaitForPacketId(0x51)) {
+      return 0;
+    }
+
+    intptr_t nSIDState[2];
+    _net_sid::SID_GetState(nSIDState);
+    if (!nSIDState[0] && _net_sid::SID_GetPacketResponseFlag(0x51)) {
+      NET_SID_CLIENT_Send_0x33_GetFileTime("bnserver-D2DV.ini", 0x80000004);
+      Bnet::BnetLog_WriteLine("Connected to Battle.net");
+    }
     return 1;
 }
 

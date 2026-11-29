@@ -50,6 +50,13 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2BnCacheEntryHeaderStrc {
     /* 0x40 */ char szKey[260];
 }; __pragma(pack(pop)) D2_PACKED_END
 
+struct D2BnCacheHashEntryStrc {
+    /* 0x00 */ uint32_t dwHashA; // CACHE_HashString type 1 of the key
+    /* 0x04 */ uint32_t dwHashB; // CACHE_HashString type 2 of the key
+    /* 0x08 */ uint32_t dwLocale;
+    /* 0x0C */ uint32_t dwBlockIndex; // index into the block table; -1 never used, -2 deleted
+};
+
 #endif // D2_MODULE_Bnclient
 #ifndef D2_DEFINED_D2BnCacheFileHeaderStrc
 #define D2_DEFINED_D2BnCacheFileHeaderStrc
