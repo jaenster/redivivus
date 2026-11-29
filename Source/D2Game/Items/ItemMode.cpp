@@ -3019,92 +3019,80 @@ BOOL __fastcall ITEMMODE_RemoveItemIfOnCursor(::SGAMEDATA * pGame, D2UnitStrc * 
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bf10a
 BOOL __fastcall ITEM_InsertScrollIntoBook(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nScrollGUID, DWORD nBookGUID, BOOL * pbBadParams) {
-    uint16_t wScrollSuffix;
-    D2UnitStrc* pScroll;
-    uint32_t bIsScroll;
-    D2UnitStrc* pBook;
-    eD2ItemTypes eItemType;
-    int nBookQuantity;
-    int nScrollSuffix;
-    BOOL bToCursor;
-    D2RoomStrc* pRoom;
-    D2InventoryStrc* pInventory;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x144e);
       exit(-1);
-    } else {
-      uint16_t uVar1;
-      if (!pUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x144f);
-        exit(-1);
-      }
+    }
 
-      SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1452);
-      *pbBadParams = 0;
-      pScroll = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nScrollGUID);
-      if (!pScroll) {
-        *pbBadParams = 1;
+    if (!pUnit) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x144f);
+      exit(-1);
+    }
+
+    SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1452);
+    *pbBadParams = 0;
+    D2UnitStrc* pScroll = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nScrollGUID);
+    if (!pScroll) {
+      *pbBadParams = 1;
+      return 0;
+    }
+
+    if (pScroll->eUnitType != UNIT_ITEM) {
+      return 0;
+    }
+
+    if (pScroll->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run && pScroll->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit || !D2Common::ITEMS::Items::ITEMS_IsA(pScroll, ITEMTYPE_Scroll)) {
+      *pbBadParams = 1;
+      return 0;
+    }
+
+    D2UnitStrc* pBook = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nBookGUID);
+    if (!pBook) {
+      *pbBadParams = 1;
+      return 0;
+    }
+
+    if (pBook->eUnitType != UNIT_ITEM) {
+      return 0;
+    }
+
+    if (pBook->eAnimMode.ePlayerMode != Death || D2Common::ITEMS::Items::ITEM_GetItemData_wType(pBook) != ITEMTYPE_Book) {
+      *pbBadParams = 1;
+      return 0;
+    }
+
+    D2InventoryStrc* pInventory = pUnit->pInventory;
+    if (!pInventory) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1481);
+      exit(-1);
+    }
+
+    if (D2Common::ITEMS::Items::GetMagicSuffix(pScroll, 0) == D2Common::ITEMS::Items::GetMagicSuffix(pBook, 0)) {
+      if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pBook, UNITSTAT_quantity, 0) >= D2Common::ITEMS::Items::ITEM_GetMaxStack(pBook)) {
         return 0;
       }
-      if (pScroll->eUnitType != UNIT_ITEM) {
-        return 0;
-      }
-      if (pScroll->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run && pScroll->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit || (bIsScroll = D2Common::ITEMS::Items::ITEMS_IsA(pScroll, ITEMTYPE_Scroll) , !bIsScroll)) {
-        *pbBadParams = 1;
-        return 0;
-      }
 
-      pBook = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nBookGUID);
-      if (!pBook) {
-        *pbBadParams = 1;
-        return 0;
-      }
-      if (pBook->eUnitType != UNIT_ITEM) {
-        return 0;
-      }
-      if (pBook->eAnimMode.ePlayerMode != Death || (eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pBook) , eItemType != ITEMTYPE_Book)) {
-        *pbBadParams = 1;
-        return 0;
-      }
-
-      pInventory = pUnit->pInventory;
-      if (!pInventory) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1481);
-        exit(-1);
-      } else {
-        uVar1 = D2Common::ITEMS::Items::GetMagicSuffix(pBook, 0);
-        wScrollSuffix = D2Common::ITEMS::Items::GetMagicSuffix(pScroll, 0);
-        if (wScrollSuffix == uVar1) {
-          nBookQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pBook, UNITSTAT_quantity, 0);
-          nScrollSuffix = D2Common::ITEMS::Items::ITEM_GetMaxStack(pBook);
-          if (nBookQuantity >= nScrollSuffix) {
-            return 0;
-          }
-
-          bToCursor = ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pScroll);
-          if (!bToCursor) {
-            pRoom = D2Common::Units::UNITS_GetRoom(pScroll);
-            if (pRoom) {
-              D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, pScroll->eUnitType, pScroll->nUnitGUID);
-              D2Common::Units::RemoveCollision_Vector(pScroll);
-              D2Common::Unit::RemoveUnitFromRoom(pScroll);
-            }
-
-            pScroll->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-            Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pScroll);
-            D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, nullptr);
-          }
-
-          D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pBook, UNITSTAT_quantity, 1, 0);
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1494), pBook, '\x01', 0x46, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pBook, UNITSTAT_quantity, 0), 0);
-          ITEMMODE_UpdateBookSkillQuantity(1, pUnit, pBook);
-          return 1;
+      if (!ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pScroll)) {
+        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pScroll);
+        if (pRoom) {
+          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, pScroll->eUnitType, pScroll->nUnitGUID);
+          D2Common::Units::RemoveCollision_Vector(pScroll);
+          D2Common::Unit::RemoveUnitFromRoom(pScroll);
         }
 
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x149c);
-        exit(-1);
+        pScroll->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+        Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pScroll);
+        D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, nullptr);
       }
+
+      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pBook, UNITSTAT_quantity, 1, 0);
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1494), pBook, '\x01', 0x46, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pBook, UNITSTAT_quantity, 0), 0);
+      ITEMMODE_UpdateBookSkillQuantity(1, pUnit, pBook);
+      return 1;
     }
+
+    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x149c);
+    exit(-1);
 }
 
 // 1.14d mac: 001bfb7a
