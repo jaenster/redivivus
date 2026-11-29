@@ -1357,19 +1357,6 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyPress(::D2WinEditBox * pEditBox, uint8_t b
 
 // 1.14d mac: 00045eac
 BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirtualKey) {
-    SHORT wTabKeyState;
-    BOOL nHasText;
-    int bMouseResult;
-    uint32_t nFontHeight;
-    int32_t nMoveSize;
-    uint16_t* pwszNewCursor;
-    ::D2WinEditBox* pNextControl;
-    D2ControlMsg pFocusControlArg;
-    int32_t nSelStart;
-    char aKeyBuffer[4];
-    int32_t nLine;
-    uint16_t wChar;
-    aKeyBuffer[0] = nVirtualKey;
     if (!pEditBox) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
       exit(-1);
@@ -1378,255 +1365,203 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirt
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x302);
       exit(-1);
     }
-
-    uint32_t bShiftHeld;
-    bShiftHeld = pEditBox->sControl.dwState;
-    if (!(Fog::BitBuffer::gadwBitMasks[2] & bShiftHeld) || !(Fog::BitBuffer::gadwBitMasks[0] & bShiftHeld)) {
+    if (!(pEditBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pEditBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
       return 0;
     }
-
-    uint16_t* pwszCursor;
-    pwszCursor = pEditBox->wszText + pEditBox->nCursorIndex;
-    int pMouseArg;
-    pMouseArg = 0;
-    int32_t nSelEnd;
-    nSelEnd = 0;
-    uint16_t wKeyState;
-    wKeyState = GetKeyState(0x10);
-    bShiftHeld = (uint32_t)(wKeyState >> 0xf);
-    switch (aKeyBuffer[0]) {
-      case '\b':
-
-      case '.':
-        nHasText = D2WINEDITBOX_HasSelection(pEditBox);
-      if (nHasText) {
-        D2WINEDITBOX_HandleDelete(pEditBox);
-        pMouseArg = 1;
-        nSelEnd = 1;
-        pwszCursor = pEditBox->wszText + pEditBox->nCursorIndex;
-      }
-
-      break;
-      case '#':
-
-      case '$':
-
-      case '%':
-
-      case '&':
-
-      case '\'':
-
-      case '(':
-        if (!bShiftHeld) {
+    uint16_t* pwszCursor = &pEditBox->wszText[pEditBox->nCursorIndex];
+    BOOL bChanged = FALSE;
+    BOOL bDeleted = FALSE;
+    const BOOL bShiftHeld = ((uint32_t)GetKeyState(VK_SHIFT) >> 15) & 1;
+    switch (nVirtualKey) {
+      case VK_BACK:
+      case VK_DELETE:
+        if (D2WINEDITBOX_HasSelection(pEditBox)) {
+          D2WINEDITBOX_HandleDelete(pEditBox);
+          bChanged = TRUE;
+          bDeleted = TRUE;
+          pwszCursor = &pEditBox->wszText[pEditBox->nCursorIndex];
+        }
+        break;
+      case VK_END:
+      case VK_HOME:
+      case VK_LEFT:
+      case VK_UP:
+      case VK_RIGHT:
+      case VK_DOWN:
+        if (bShiftHeld) {
+          if (pEditBox->nSelAnchor == -1) {
+            pEditBox->nSelAnchor = pEditBox->nCursorIndex;
+            pEditBox->nSelCursor = pEditBox->nCursorIndex;
+          }
+        } else {
           D2WINEDITBOX_ClearSelection(pEditBox);
-        } else if (pEditBox->nSelAnchor == -1) {
-          pEditBox->nSelAnchor = pEditBox->nCursorIndex;
-          pEditBox->nSelCursor = pEditBox->nCursorIndex;
         }
+        break;
     }
-
-    switch (aKeyBuffer[0]) {
-      case '$':
-        move_cursor_to_start:
+    switch (nVirtualKey) {
+      case VK_HOME:
         pwszCursor = pEditBox->wszText;
-      if (bShiftHeld) {
-        pEditBox->nSelCursor = 0;
-      }
-
-      break;
-      case '#':
-        wChar = *pwszCursor;
-      pwszNewCursor = pwszCursor;
-      while (wChar != L'\0') {
-        pwszNewCursor++;
-        wChar = *pwszNewCursor;
-      }
-
-      move_cursor_and_select:
-      pwszCursor = pwszNewCursor;
-      if (bShiftHeld) {
-        pEditBox->nSelCursor = (int32_t)(pwszNewCursor - pEditBox->wszText);
-      }
-
-      break;
-      case '&':
-        if (!(pEditBox->nFlags & 8)) {
-          goto move_cursor_to_start;
+        if (bShiftHeld) {
+          pEditBox->nSelCursor = 0;
         }
-      D2WINEDITBOX_GetCaretPosition(pEditBox, &nSelStart, &nSelEnd);
-      nFontHeight = D2WinFont::D2WINFONT_GetCurrentFontHeight();
-      bMouseResult = nSelEnd - nFontHeight;
-      nLine = nSelStart;
-      move_cursor_vertically:
-      pFocusControlArg.uMsg = 0;
-      pFocusControlArg.pControl = &pEditBox->sControl;
-      D2WINEDITBOX_PlaceCaretAtPoint(&pFocusControlArg, nLine, bMouseResult);
-      pwszCursor = pEditBox->wszText + pEditBox->nCursorIndex;
-      break;
-      case 'p':
-        return 0;
-      case '(':
+        break;
+      case VK_END:
+        while (*pwszCursor) {
+          pwszCursor++;
+        }
+        if (bShiftHeld) {
+          pEditBox->nSelCursor = pwszCursor - pEditBox->wszText;
+        }
+        break;
+      case VK_UP:
         if (pEditBox->nFlags & 8) {
-          D2WINEDITBOX_GetCaretPosition(pEditBox, &nSelEnd, &nSelStart);
-          nFontHeight = D2WinFont::D2WINFONT_GetCurrentFontHeight();
-          bMouseResult = nFontHeight + nSelStart;
-          nLine = nSelEnd;
-          goto move_cursor_vertically;
-        }
-      wChar = *pwszCursor;
-      while (wChar != L'\0') {
-        pwszCursor++;
-        wChar = *pwszCursor;
-      }
-
-      if (bShiftHeld) {
-        pEditBox->nSelCursor = (int32_t)(pwszCursor - pEditBox->wszText);
-      }
-
-      break;
-      case '%':
-        pwszNewCursor = pwszCursor - 1;
-      if (*pwszNewCursor == L'\n') {
-        pwszNewCursor = pwszCursor - 2;
-      }
-
-      pwszCursor = pEditBox->wszText;
-      if (pwszNewCursor >= pwszCursor) {
-        pwszCursor = pwszNewCursor;
-        if (bShiftHeld && pEditBox->nSelAnchor != -1) {
-          pEditBox->nSelCursor = (int32_t)(pwszNewCursor - pEditBox->wszText);
-        }
-      }
-
-      break;
-      case '\'':
-        if (*pwszCursor != L'\0') {
-          pwszNewCursor = pwszCursor + 1;
-          if (pwszCursor[1] != L'\0' && pwszCursor[1] == L'\n') {
-            pwszNewCursor = pwszCursor + 2;
-          }
-
-          pwszCursor = pwszNewCursor;
+          int nCaretX;
+          int nCaretY;
+          D2WINEDITBOX_GetCaretPosition(pEditBox, &nCaretX, &nCaretY);
+          const int nFontHeight = D2WinFont::D2WINFONT_GetCurrentFontHeight();
+          D2ControlMsg tMsg;
+          tMsg.pControl = &pEditBox->sControl;
+          tMsg.uMsg = 0;
+          D2WINEDITBOX_PlaceCaretAtPoint(&tMsg, nCaretX, nCaretY - nFontHeight);
+          pwszCursor = &pEditBox->wszText[pEditBox->nCursorIndex];
+        } else {
+          pwszCursor = pEditBox->wszText;
           if (bShiftHeld) {
-            bShiftHeld = pEditBox->nSelAnchor + 1;
-            goto move_cursor_and_select;
+            pEditBox->nSelCursor = 0;
           }
         }
-      break;
-      case '\b':
-        if (pwszCursor > pEditBox->wszText && !nSelEnd) {
-          pwszNewCursor = pwszCursor - 1;
-          nLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszCursor);
-          nSelStart = (nLine + 1) * 2;
-          memmove(pwszNewCursor, pwszCursor, nSelStart);
-          if (pwszNewCursor > pEditBox->wszText && (short int)*(int32_t*)(pwszCursor - 2) == 0xd) {
-            pwszCursor += -2;
-            nMoveSize = nSelStart;
-            delete_line_break_partner:
-            memmove(pwszCursor, pwszCursor + 1, nMoveSize);
-            pwszNewCursor = pwszCursor;
+        break;
+      case VK_DOWN:
+        if (pEditBox->nFlags & 8) {
+          int nCaretX;
+          int nCaretY;
+          D2WINEDITBOX_GetCaretPosition(pEditBox, &nCaretX, &nCaretY);
+          const int nFontHeight = D2WinFont::D2WINFONT_GetCurrentFontHeight();
+          D2ControlMsg tMsg;
+          tMsg.pControl = &pEditBox->sControl;
+          tMsg.uMsg = 0;
+          D2WINEDITBOX_PlaceCaretAtPoint(&tMsg, nCaretX, nCaretY + nFontHeight);
+          pwszCursor = &pEditBox->wszText[pEditBox->nCursorIndex];
+        } else {
+          while (*pwszCursor) {
+            pwszCursor++;
           }
-
-          mark_text_changed:
-          pMouseArg = 1;
-          pwszCursor = pwszNewCursor;
-        }
-      break;
-      case '.':
-        if (*pwszCursor != L'\0' && !nSelEnd) {
-          nLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszCursor + 1);
-          memmove(pwszCursor, pwszCursor + 1, (nLine + 1) * sizeof(uint16_t));
-          pwszNewCursor = pwszCursor;
-          if (*pwszCursor != L'\0' && *pwszCursor == L'\n') {
-            nMoveSize = nLine - 1 + nLine + 1;
-            goto delete_line_break_partner;
+          if (bShiftHeld) {
+            pEditBox->nSelCursor = pwszCursor - pEditBox->wszText;
           }
-
-          goto mark_text_changed;
         }
-      break;
-      case '\r':
+        break;
+      case VK_LEFT:
+        pwszCursor--;
+        if (*pwszCursor == '\n') {
+          pwszCursor--;
+        }
+        if (pwszCursor < pEditBox->wszText) {
+          pwszCursor = pEditBox->wszText;
+        } else if (bShiftHeld && pEditBox->nSelAnchor != -1) {
+          pEditBox->nSelCursor = pwszCursor - pEditBox->wszText;
+        }
+        break;
+      case VK_RIGHT:
+        if (*pwszCursor) {
+          pwszCursor++;
+          if (*pwszCursor && *pwszCursor == '\n') {
+            pwszCursor++;
+          }
+          if (bShiftHeld && pEditBox->nSelAnchor != -1) {
+            pEditBox->nSelCursor = pwszCursor - pEditBox->wszText;
+          }
+        }
+        break;
+      case VK_BACK:
+        if (pwszCursor > pEditBox->wszText && !bDeleted) {
+          pwszCursor--;
+          const int nMoveLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszCursor + 1) + 1;
+          memmove(pwszCursor, pwszCursor + 1, nMoveLen * sizeof(uint16_t));
+          if (pwszCursor > pEditBox->wszText && pwszCursor[-1] == '\r') {
+            pwszCursor--;
+            memmove(pwszCursor, pwszCursor + 1, nMoveLen * sizeof(uint16_t));
+          }
+          bChanged = TRUE;
+        }
+        break;
+      case VK_DELETE:
+        if (*pwszCursor && !bDeleted) {
+          const int nMoveLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszCursor + 1) + 1;
+          memmove(pwszCursor, pwszCursor + 1, nMoveLen * sizeof(uint16_t));
+          if (*pwszCursor && *pwszCursor == '\n') {
+            memmove(pwszCursor, pwszCursor + 1, (nMoveLen - 1) * sizeof(uint16_t));
+          }
+          bChanged = TRUE;
+        }
+        break;
+      case VK_RETURN:
         if (pEditBox->pfnSubmit) {
-          bShiftHeld = pEditBox->nFlags;
+          const uint32_t bKeepFocus = pEditBox->nFlags & 2;
           D2WinButton::gnFormControlCount++;
           pEditBox->pfnSubmit(pEditBox->wszText);
           D2WinButton::gnFormControlCount--;
-          if (!(bShiftHeld & 2)) {
+          if (!bKeepFocus) {
+            goto submitted;
+          }
+          pwszCursor = &pEditBox->wszText[pEditBox->nCursorIndex];
+        }
+        break;
+      case VK_ESCAPE:
+        if (pEditBox->pfnSubmit) {
+          D2WinButton::gnFormControlCount++;
+          pEditBox->pfnSubmit(nullptr);
+          D2WinButton::gnFormControlCount--;
+        }
+      submitted:
+        return 1;
+      case VK_TAB: {
+        ::D2WinEditBox* pNextEditBox;
+        if (GetKeyState(VK_SHIFT) >= 0) {
+          pNextEditBox = pEditBox->pNextTabEditBox;
+          if (!pNextEditBox) {
             return 1;
           }
-
-          pwszCursor = pEditBox->wszText + pEditBox->nCursorIndex;
-        }
-      break;
-      case '\x1b':
-        if (!pEditBox->pfnSubmit) {
-          return 1;
-        }
-      D2WinButton::gnFormControlCount++;
-      pEditBox->pfnSubmit(nullptr);
-      D2WinButton::gnFormControlCount--;
-      return 1;
-      case '\t':
-        /* int nVirtKey for GetKeyState */ wTabKeyState = GetKeyState(0x10);
-      if (!(wTabKeyState & 0x8000)) {
-        pNextControl = pEditBox->pNextTabEditBox;
-        if (!pNextControl) {
-          return 1;
-        }
-
-        while (true) {
-          if (pNextControl == pEditBox) {
-            break;
-          }
-
-          bShiftHeld = pNextControl->sControl.dwState;
-          if (!(!(Fog::BitBuffer::gadwBitMasks[2] & bShiftHeld) || !(Fog::BitBuffer::gadwBitMasks[0] & bShiftHeld))) {
-            break;
-          }
-
-          pNextControl = pNextControl->pNextTabEditBox;
-          if (!pNextControl) {
-            D2WinMain::D2WINMAIN_SetFocusedControl(nullptr);
-            D2WINEDITBOX_SelectAll(nullptr);
+          do {
+            if (pNextEditBox == pEditBox) {
+              break;
+            }
+            if ((pNextEditBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) && (pNextEditBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+              break;
+            }
+            pNextEditBox = pNextEditBox->pNextTabEditBox;
+          } while (pNextEditBox);
+        } else {
+          pNextEditBox = pEditBox->pPrevTabEditBox;
+          if (!pNextEditBox) {
             return 1;
           }
+          do {
+            if (pNextEditBox == pEditBox) {
+              break;
+            }
+            if ((pNextEditBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) && (pNextEditBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+              break;
+            }
+            pNextEditBox = pNextEditBox->pPrevTabEditBox;
+          } while (pNextEditBox);
         }
-      } else {
-        pNextControl = pEditBox->pPrevTabEditBox;
-        if (!pNextControl) {
-          return 1;
-        }
-
-        do {
-          if (pNextControl == pEditBox) {
-            break;
-          }
-
-          bShiftHeld = pNextControl->sControl.dwState;
-          if (Fog::BitBuffer::gadwBitMasks[2] & bShiftHeld && Fog::BitBuffer::gadwBitMasks[0] & bShiftHeld) {
-            break;
-          }
-
-          pNextControl = pNextControl->pPrevTabEditBox;
-        } while (pNextControl);
+        D2WinMain::D2WINMAIN_SetFocusedControl(&pNextEditBox->sControl);
+        D2WINEDITBOX_SelectAll(pNextEditBox);
+        return 1;
       }
-
-      D2WinMain::D2WINMAIN_SetFocusedControl(&pNextControl->sControl);
-      D2WINEDITBOX_SelectAll(pNextControl);
-      return 1;
+      case VK_F1:
+        return 0;
     }
-
-    pEditBox->nCursorIndex = (int32_t)(pwszCursor - pEditBox->wszText);
+    pEditBox->nCursorIndex = pwszCursor - pEditBox->wszText;
     D2WINEDITBOX_UpdateCursorPosition(pEditBox);
-    if (!(!pMouseArg || !pEditBox->fpFilterCallback || (bMouseResult = pEditBox->fpFilterCallback(pEditBox, pEditBox->nCursorIndex, aKeyBuffer) , bMouseResult != 0) || aKeyBuffer[0] == '\b' || aKeyBuffer[0] == '.')) {
+    if (bChanged && pEditBox->fpFilterCallback && !pEditBox->fpFilterCallback(pEditBox, pEditBox->nCursorIndex, &nVirtualKey)
+        && nVirtualKey != VK_BACK && nVirtualKey != VK_DELETE) {
       return 0;
     }
-    if (!pEditBox->fpChangeCallback) {
-      return 1;
+    if (pEditBox->fpChangeCallback) {
+      pEditBox->fpChangeCallback(nullptr);
     }
-
-    pEditBox->fpChangeCallback(nullptr);
     return 1;
 }
 
