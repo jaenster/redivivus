@@ -1181,14 +1181,17 @@ static eD2ServerIncomingStatus __stdcall IsOtherAct(D2UnitStrc * pUnit, D2UnitSt
                          SERVERSTATUS_BAD_DATA. */ return eActThis != eActOther ? 2 : 0;
 }
 
+static inline int GetActMismatchInline(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+    eAct eActUnit = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit)));
+    if (eActUnit == D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit2)))) {
+      return 0;
+    }
+
+    return 2;
+}
+
 uint32_t __fastcall PLAYER_AreInDifferentActs(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct eActUnit = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
-    pRoom = D2Common::Units::UNITS_GetRoom(pUnit2);
-    eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct eActUnit2 = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
-    return (uint32_t)((eActUnit != eActUnit2 ? 2U : 0) != 0);
+    return GetActMismatchInline(pUnit, pUnit2) != 0;
 }
 
 // Server-side interact/pickup dispatcher: given a source player pUnit, a target eUnitType and its uuid, resolves the target via FindUnitFromTable and acts based on type and distance. PLAYER: pickup corpse if dead+not-trading else open trade (or walk if >8). MONSTER: trigger NPC AI think/interact if interact+npc, begin NPC interaction when close, else walk. OBJECT: validate range/LOS then Interact(mode 2) or walk. ITEM: SERVER_PickToCursor/SERVER_PickToInventory (per bSetting) when adjacent and unobstructed, else walk. WARP: TakeStairs when adjacent. Beyond ~0x33 tiles it bails. Returns eD2ServerIncomingStatus (OK / BAD_PARAMS / BAD_TARGET).
