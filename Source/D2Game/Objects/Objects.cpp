@@ -1274,90 +1274,58 @@ void __fastcall Objects_InitFn46(D2ObjectInitFnArg * pInitArg) {
 
 // Attempts to place an object unit at a pseudo-random position within a room, biased toward one edge/quarter depending on nParam4 (1=left half, 2=top quarter, else full random). Retries up to 5 times, checking collision via CheckCollision_Vector and an optional validation callback (pfnProc); calls CreateUnit on the first valid candidate. Returns the spawned D2UnitStrc* or NULL on failure.
 D2UnitStrc * __stdcall OBJECT_PlaceAtBiasedPosition(::SGAMEDATA * pGame, int32_t nClassId, int32_t nSizeX, int32_t nSizeY, D2RoomStrc * pRoom, int32_t nBiasMode, uint32_t dwCallbackArg, pfnObjectPlaceTestCallback pfnProc) {
-    eCollisionFlags wCollisionResult;
-    BOOL bBadCodePtr;
-    uint32_t nCallbackResult;
-    D2UnitStrc* pSpawnedUnit;
-    D2SeedStrc* pSeed;
-    uint32_t nCandidateX;
-    uint32_t nCandidateY;
     D2DrlgRoomCoordsStrc sRoomCoords;
-    int nRetries;
-    int32_t nLine;
-    int nYSize;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-    if (!(sRoomCoords.dwXSize >= nSizeX + 2 && sRoomCoords.dwYSize >= nSizeY + 2)) {
+    if (sRoomCoords.dwXSize < nSizeX + 2 || sRoomCoords.dwYSize < nSizeY + 2) {
       return nullptr;
     }
-    if (pRoom) {
-      pSeed = &pRoom->sSeed;
-      nRetries = 0;
-    } else {
-      pSeed = 0;
-      nRetries = 0;
-    }
 
-    do {
-      int nRoomWidth;
-      nYSize = sRoomCoords.dwYSize;
-      nRoomWidth = sRoomCoords.dwXSize;
+    D2SeedStrc* pSeed = pRoom ? &pRoom->sSeed : nullptr;
+    int nX;
+    int nY;
+    int i;
+    for (i = 0; i < 5; ++i) {
       switch (nBiasMode) {
         case 1:
-          {
-            nCandidateX = sRoomCoords.dwXSize >> 0x1f;
-            nCallbackResult = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, sRoomCoords.dwXSize / 2);
-            nCandidateX = ((int)(nRoomWidth + (nCandidateX & 3)) >> 2) + nCallbackResult + sRoomCoords.dwXStart;
-            nCandidateY = Seed::SEED_RollRange(pSeed, 1, 2);
-            nCandidateY += sRoomCoords.dwYStart;
-            break;
-          }
+          nX = sRoomCoords.dwXStart + sRoomCoords.dwXSize / 4 + D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, sRoomCoords.dwXSize / 2);
+          nY = sRoomCoords.dwYStart + Seed::SEED_RollRange(pSeed, 1, 2);
+          break;
+
         case 2:
-          {
-            nLine = Seed::SEED_RollRange(pSeed, 1, 2);
-            nCandidateX = nLine + sRoomCoords.dwXStart;
-            nCallbackResult = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nYSize / 2);
-            nCandidateY = nYSize / 4 + nCallbackResult + sRoomCoords.dwYStart;
-            break;
-          }
+          nX = sRoomCoords.dwXStart + Seed::SEED_RollRange(pSeed, 1, 2);
+          nY = sRoomCoords.dwYStart + sRoomCoords.dwYSize / 4 + D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, sRoomCoords.dwYSize / 2);
+          break;
+
         default:
-          {
-            nCandidateX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, sRoomCoords.dwXSize - nSizeX - 1);
-            nCandidateX += sRoomCoords.dwXStart;
-            nCandidateY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nYSize - nSizeY - 1);
-            nCandidateY += sRoomCoords.dwYStart;
-            break;
-          }
+          nX = sRoomCoords.dwXStart + D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, sRoomCoords.dwXSize - nSizeX - 1);
+          nY = sRoomCoords.dwYStart + D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, sRoomCoords.dwYSize - nSizeY - 1);
+          break;
       }
 
-      if (nCandidateX && nCandidateY && (int)(uint16_t)nCandidateX >= sRoomCoords.dwXStart + 1 && (int)(uint16_t)nCandidateY >= sRoomCoords.dwYStart + 1 && (int)(uint16_t)nCandidateX < sRoomCoords.dwXStart - 1 + sRoomCoords.dwXSize && (int)(uint16_t)nCandidateY < sRoomCoords.dwYStart - 1 + sRoomCoords.dwYSize) {
-        /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pfnProc);
-        if (bBadCodePtr) {
+      if (nX && nY
+          && (uint16_t)nX >= sRoomCoords.dwXStart + 1 && (uint16_t)nY >= sRoomCoords.dwYStart + 1
+          && (uint16_t)nX < sRoomCoords.dwXStart + sRoomCoords.dwXSize - 1 && (uint16_t)nY < sRoomCoords.dwYStart + sRoomCoords.dwYSize - 1) {
+        if (IsBadCodePtr((FARPROC)pfnProc)) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x634);
           exit(-1);
         }
 
-        wCollisionResult = D2Common::Collision::CheckCollision_Vector(pRoom, nCandidateX, nCandidateY, nSizeX + 6, nSizeY + 6, 0x3f11);
-        if (wCollisionResult == COLBIT_NONE) {
-          nCallbackResult = (*pfnProc)(pGame, dwCallbackArg, nCandidateX, nCandidateY);
-          if ((char)nCallbackResult != '\0') {
-            if (nRetries >= 5) {
-              return nullptr;
-            }
-            if (!pRoom) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64d);
-              exit(-1);
-            }
-
-            pSpawnedUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, nCandidateX, nCandidateY, pGame, pRoom, 1, 0, 0);
-            return pSpawnedUnit;
-          }
+        if (!D2Common::Collision::CheckCollision_Vector(pRoom, nX, nY, nSizeX + 6, nSizeY + 6, 0x3f11) && (*pfnProc)(pGame, (eD2LevelId)dwCallbackArg, nX, nY)) {
+          break;
         }
       }
+    }
 
-      nRetries++;
-    } while (nRetries < 5);
+    if (i >= 5) {
+      return nullptr;
+    }
 
-    return nullptr;
+    if (!pRoom) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64d);
+      exit(-1);
+    }
+
+    return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, nX, nY, pGame, pRoom, 1, 0, 0);
 }
 
 // Level-generation object populator: randomly scatters a class of decorative/destructible objects (barrels id3, racks id0x59, light id4, urns id0xd0/0xd1, etc.) across a DRLG room. Rolls the per-room spawn chance (nChancePercent) off the object control seed; if it passes, computes a target count from room area * nDensity, then repeatedly picks random in-room tiles, checks ROOM_CheckSpawnCollision, and CreateUnit(UNIT_OBJECT) the chosen class id from the per-type id table. Supports chaining/clustering extra objects around the first via direction-offset spread. Server-side, called during room realization. No return.
