@@ -2968,18 +2968,18 @@ void __fastcall SUNITNPC_ResurrectMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // Server-side NPC "use/talk" dispatcher: given the interacted NPC monster GUID and quest-state selector, performs the right NPC menu action and replies with a 0x58 OpenUI packet. Validates the monster (monstats interact flag, UNIT_MONSTER, has AI) then branches: trade-reward states route to NpcState_MoveState1To2 + SUNITNPC_HandleTradeAction for the appropriate vendor set; mercenary state sends the for-hire list. Handles act-specific quest actions by NPC class: Charsi imbue (A1Q3 ToolsOfTheTrade), Akara respec/skill-clear (A1Q1 Respec), Larzuk socketing (A5Q1), Anya personalize (A5Q4), and travel NPCs (Warriv/Meshif/Tyrael/Cain) loading the destination act level and enabling its waypoint. The imbue/socket/personalize branches create the reward item, place it in inventory or drop it at FindBestSpotToSpawnItem, and send OpenUI menu code 6 (success) or 7 (fail/drop). __fastcall: pGame(ECX), pUnit(EDX); pQState, item GUID, target-item GUID on stack.
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00289b3d
-// The monstats interact flag (bit 9) of a monster class, as its callers expanded it in place.
-static inline uint32_t NpcHasInteractFlag(int nClassId) {
-    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return 0;
+// One monstats flag bit of a monster class; 0 for a class outside the table.
+static inline int SUNITNPC_CheckMonStatsFlag(int nClassId, int nFlag) {
+    D2MonStatsTxt* pMonStats = nullptr;
+    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      pMonStats = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
     }
 
-    D2MonStatsTxt* pMonStats = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
     if (!pMonStats) {
       return 0;
     }
 
-    return pMonStats->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1];
+    return pMonStats->aFlagBytes[nFlag >> 3] & Fog::BitBuffer::gadwBitMasks[nFlag & 7];
 }
 
 int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQState, DWORD guid, DWORD nGuid) {
@@ -2989,7 +2989,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
     }
 
     int nNpcClassId = pNpc->nClassId;
-    if (!NpcHasInteractFlag(nNpcClassId)) {
+    if (!SUNITNPC_CheckMonStatsFlag(nNpcClassId, 9)) {
       return 0;
     }
 
@@ -3113,7 +3113,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
           D2Common::ITEMS::Items::ITEMS_SetPlayerName(pImbued, szPlayerName);
         }
 
-        if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xba9, pGame, pUnit, pImbued->nUnitGUID, 0, 0, 1, 1, nullptr)) {
+        if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xba9, pGame, pUnit, GetGUIDInline(pImbued), 0, 0, 1, 1, nullptr)) {
           D2Common::Units::ChangeAnimMode(pImbued, 3);
           POINT ptPlayer;
           D2Common::Units::GetCoords(pUnit, &ptPlayer);
@@ -3214,7 +3214,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
         ITEMS::ItemMode::ITEMMODE_SetItemIdentified(pGame, pSocketed, pUnit);
         D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pSocketed, INVPAGE_INVENTORY);
 
-        if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xc36, pGame, pUnit, pSocketed->nUnitGUID, 0, 0, 1, 1, nullptr)) {
+        if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xc36, pGame, pUnit, GetGUIDInline(pSocketed), 0, 0, 1, 1, nullptr)) {
           D2Common::Units::ChangeAnimMode(pSocketed, 3);
           POINT ptPlayer;
           D2Common::Units::GetCoords(pUnit, &ptPlayer);
