@@ -225,457 +225,405 @@ static int32_t CUBE_CountCubeItems(D2InventoryStrc * pInventory) {
 
 // Matches a single input descriptor (D2CubeInputStrc) against cube items. Checks flags (item code, item type, quality, unique ID, sockets, ethereal, normal/exceptional/elite tier, runeword), applies per-item stat requirements (op 15-26), and fills pMatchedItems entries with matched items. The usage array pItemUsedFlags tracks which items have been consumed. Returns 1 if the required quantity of matching items was found, 0 otherwise. Handles special output type 0xff (use-item) and 0xfe (use-type) by storing item pointers and upgrade class IDs in pMatchedItems for GenerateCubingResult.
 uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2InventoryStrc * pInventory, D2CubeMainTxt * pRecipe, int32_t nInputSlotIndex, D2CubeSetupStrc * pMatchedItems, int32_t * pItemUsedFlags) {
-    int iVar1;
-    eInventoryPage ePage;
-    uint8_t bHasMaxSockets;
-    D2UnitStrc* pCubeItem;
-    D2ItemsTxt* pCubeItemTxt;
-    uint32_t nItemCode;
-    uint32_t eItemQuality;
-    int nFileIndex;
-    int32_t nSocketCount;
-    uint32_t nMaxSockCount;
-    eD2ItemFlag eItemFlag;
-    int nStatValue;
-    D2ItemStatCostTxt* pItemStatCostTxt;
-    D2ItemsTxt* pUpgradeItemTxt;
-    BOOL bStackableResult;
-    D2CubeSetupEntryStrc* pOutputEntry;
-    bool bCodeMatches;
-    int nOutputSlots;
-    eD2UnitStat eStatId;
-    uint32_t nInputCode;
-    uint32_t nStatActual;
-    D2TxtLinkStrc* pTxtLink;
-    uint16_t wClassId;
     if (!pInventory) {
       return 0;
     }
 
-    uint16_t wInputFlags;
-    wInputFlags = pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade;
-    if (!(wInputFlags & 3)) {
+    if (!(pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 3)) {
       return 1;
     }
 
-    int nRequiredQty;
-    nRequiredQty = (int)pRecipe->pInputItem[nInputSlotIndex].nQuantity;
-    bool bAllSingular;
-    bAllSingular = true;
-    int nMatched;
-    nMatched = 0;
-    if (!nRequiredQty) {
+    BOOL bAllSingular = 1;
+    int32_t nMatched = 0;
+    int32_t nRequiredQty = pRecipe->pInputItem[nInputSlotIndex].nQuantity;
+    if (nRequiredQty <= 0) {
       nRequiredQty = 1;
     }
 
-    D2ItemsTxt* pInputItemTxt;
-    pInputItemTxt = 0;
-    if (wInputFlags & 1) {
-      wInputFlags = pRecipe->pInputItem[nInputSlotIndex].nItemClassId;
-      if (wInputFlags != 0xffff) {
-        pInputItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine((uint32_t)wInputFlags);
+    D2ItemsTxt* pInputItemTxt = nullptr;
+    if ((pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 1) && pRecipe->pInputItem[nInputSlotIndex].nItemClassId != 0xffff) {
+      pInputItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pRecipe->pInputItem[nInputSlotIndex].nItemClassId);
+    }
+
+    D2UnitStrc* pCubeItem;
+    D2ItemsTxt* pCubeItemTxt;
+    D2ItemStatCostTxt* pItemStatCostTxt;
+    eD2UnitStat eStatId;
+    int32_t nValue;
+    uint32_t nItemCode;
+    int32_t nCubeItems = 0;
+    D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
+    while (pNode) {
+      pCubeItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
+      pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode);
+      if (!pCubeItem || D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pCubeItem) != INVPAGE_CUBE) {
+        continue;
       }
-    }
 
-    int iCubeItem;
-    iCubeItem = 0;
-    D2UnitStrc* pInventoryNode;
-    pInventoryNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
-    if (!pInventoryNode) {
-      return (uint32_t)(nMatched == nRequiredQty);
-    }
+      ++nCubeItems;
+      const int32_t nItemClassId = pCubeItem->nClassId;
+      pCubeItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+      if (!pCubeItemTxt) {
+        continue;
+      }
 
-    for (; pInventoryNode; iCubeItem = iVar1) {
-      pCubeItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInventoryNode);
-      pInventoryNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pInventoryNode);
-      iVar1 = iCubeItem;
-      if (pCubeItem) {
-        ePage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pCubeItem);
-        if (ePage == INVPAGE_CUBE) {
-          iVar1 = iCubeItem + 1;
-          pCubeItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pCubeItem->nClassId);
-          if (pCubeItemTxt) {
-            nItemCode = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pCubeItem);
-            wInputFlags = pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade;
-            if (wInputFlags & 1) {
-              wClassId = pRecipe->pInputItem[nInputSlotIndex].nItemClassId;
-              if (wClassId != 0xffff) {
-                if (wInputFlags & 0x80) {
-                  nMaxSockCount = pCubeItemTxt->dwNormCode;
-                  if (nItemCode == nMaxSockCount) {
-                    if (pInputItemTxt->dwCode == nMaxSockCount) {
-                      goto base_item_matched;
-                    }
-                  } else {
-                    nStatActual = pCubeItemTxt->dwUberCode;
-                    if (nItemCode == nStatActual) {
-                      if (pInputItemTxt->dwCode == nMaxSockCount || pInputItemTxt->dwCode == nStatActual) {
-                        goto base_item_matched;
-                      }
-                    } else if (nItemCode == pCubeItemTxt->dwUltraCode && ((nInputCode = pInputItemTxt->dwCode , nInputCode == nMaxSockCount || nInputCode == nStatActual) || nInputCode == pCubeItemTxt->dwUltraCode)) {
-                      goto base_item_matched;
-                    }
-                  }
-                } else if ((uint32_t)wClassId == pCubeItem->nClassId) {
-                  goto base_item_matched;
-                }
-              } else {
-                base_item_matched:
-                if (pRecipe->pInputItem[nInputSlotIndex].nQuality) {
-                  bHasMaxSockets = pRecipe->pInputItem[nInputSlotIndex].nQuality;
-                  eItemQuality = D2Common::ITEMS::Items::GetItemQuality(pCubeItem);
-                  if (eItemQuality != bHasMaxSockets) {
-                    if (bHasMaxSockets == 9) {
-                      D2Common::Stats::StatsEx::STATLIST_GetUnitTotalStats(pCubeItem);
-                    }
-
-                    continue;
-                  }
-                }
-                if (!(pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x40) || (nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pCubeItem) , nFileIndex == pRecipe->pInputItem[nInputSlotIndex].nUniqueItemId - 1)) {
-                  wInputFlags = pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade;
-                  if (wInputFlags & 4) {
-                    nSocketCount = D2Common::ITEMS::Items::ITEM_GetSocketsCount(pCubeItem);
-                    if ((uint8_t)(char)nSocketCount <= '\0') {
-                      sockets_ok:
-                      wInputFlags = pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade;
-                      if (wInputFlags & 0x20) {
-                        nMaxSockCount = D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal(pCubeItem);
-                        if (!nMaxSockCount) {
-                          ethereal_ok:
-                          wInputFlags = pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade;
-                          if (wInputFlags & 0x100) {
-                            bCodeMatches = nItemCode == pCubeItemTxt->dwNormCode;
-                            if (!bCodeMatches) {
-                              continue;
-                            }
-                          } else {
-                            if (wInputFlags & 0x200) {
-                              bCodeMatches = nItemCode == pCubeItemTxt->dwUberCode;
-                              if (!bCodeMatches) {
-                                continue;
-                              }
-                            } else {
-                              if (wInputFlags & 0x400) {
-                                bCodeMatches = nItemCode == pCubeItemTxt->dwUltraCode;
-                                if (!bCodeMatches) {
-                                  continue;
-                                }
-                              }
-                            }
-                          }
-                          if ((!(wInputFlags & 0x800) || (eItemFlag = D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pCubeItem) , (eItemFlag & ITEMFLAG_RUNEWORD) == ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD))) && (pRecipe->nOp != 0x1c || pCubeItemTxt->bQuest == '\0' || pCubeItemTxt->bQuestDiffCheck == '\0' || (nFileIndex = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, UNITSTAT_questitemdifficulty, 0) , nFileIndex >= (int)(uint32_t)pGame->nDifficulty)) && (nInputSlotIndex || (bHasMaxSockets = pRecipe->pOutputItem[0].nType , bHasMaxSockets != 0xff && bHasMaxSockets != 0xfe) || !(pRecipe->pOutputItem[0].wFlagsAndUpgrade & 2) || (bHasMaxSockets = D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pCubeItem) , bHasMaxSockets != 0)) && (iVar1 >= 0x30 || !pItemUsedFlags[iCubeItem])) {
-                            if (!nInputSlotIndex) {
-                              if (pRecipe->nOp) {
-                                switch (pRecipe->nOp) {
-                                  case 0xf:
-                                    eStatId = pRecipe->nParam;
-                                  if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-                                    pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-                                    if (!pItemStatCostTxt) {
-                                      continue;
-                                    }
-
-                                    bHasMaxSockets = pItemStatCostTxt->valshift;
-                                    nFileIndex = pRecipe->nValue;
-                                    nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0);
-                                    if (nStatValue < nFileIndex >> D2_SHIFT_COUNT(bHasMaxSockets)) {
-                                      continue;
-                                    }
-                                  }
-
-                                  break;
-                                  case 0x10:
-                                    eStatId = pRecipe->nParam;
-                                  if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-                                    pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-                                    if (!pItemStatCostTxt) {
-                                      continue;
-                                    }
-
-                                    nFileIndex = pRecipe->nValue;
-                                    bHasMaxSockets = pItemStatCostTxt->valshift;
-                                    nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0);
-                                    if (nStatValue > nFileIndex >> D2_SHIFT_COUNT(bHasMaxSockets)) {
-                                      continue;
-                                    }
-                                  }
-
-                                  break;
-                                  case 0x11:
-                                    eStatId = pRecipe->nParam;
-                                  if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-                                    pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-                                    if (!pItemStatCostTxt) {
-                                      continue;
-                                    }
-
-                                    bHasMaxSockets = pItemStatCostTxt->valshift;
-                                    nFileIndex = pRecipe->nValue;
-                                    nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0);
-                                    bCodeMatches = nStatValue == nFileIndex >> D2_SHIFT_COUNT(bHasMaxSockets);
-                                    goto reject_if_equal;
-                                  }
-
-                                  break;
-                                  case 0x12:
-                                    eStatId = pRecipe->nParam;
-                                  if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-                                    pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-                                    if (!pItemStatCostTxt) {
-                                      continue;
-                                    }
-
-                                    bHasMaxSockets = pItemStatCostTxt->valshift;
-                                    nFileIndex = pRecipe->nValue;
-                                    nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0);
-                                    if (nStatValue != nFileIndex >> D2_SHIFT_COUNT(bHasMaxSockets)) {
-                                      continue;
-                                    }
-                                  }
-
-                                  break;
-                                  case 0x13:
-                                    eStatId = pRecipe->nParam;
-                                  if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-                                    pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-                                    if (!pItemStatCostTxt) {
-                                      continue;
-                                    }
-
-                                    nFileIndex = pRecipe->nValue;
-                                    bHasMaxSockets = pItemStatCostTxt->valshift;
-                                    nSocketCount = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0);
-                                    if (nSocketCount < nFileIndex >> D2_SHIFT_COUNT(bHasMaxSockets)) {
-                                      continue;
-                                    }
-                                  }
-
-                                  break;
-                                  case 0x14:
-                                    eStatId = pRecipe->nParam;
-                                  if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-                                    pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-                                    if (!pItemStatCostTxt) {
-                                      continue;
-                                    }
-
-                                    bHasMaxSockets = pItemStatCostTxt->valshift;
-                                    nFileIndex = pRecipe->nValue;
-                                    nSocketCount = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0);
-                                    if (nSocketCount > nFileIndex >> D2_SHIFT_COUNT(bHasMaxSockets)) {
-                                      continue;
-                                    }
-                                  }
-
-                                  break;
-                                  case 0x15:
-                                    eStatId = pRecipe->nParam;
-                                  if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-                                    pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-                                    if (!pItemStatCostTxt) {
-                                      continue;
-                                    }
-
-                                    bHasMaxSockets = pItemStatCostTxt->valshift;
-                                    nFileIndex = pRecipe->nValue;
-                                    nSocketCount = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0);
-                                    bCodeMatches = nSocketCount == nFileIndex >> D2_SHIFT_COUNT(bHasMaxSockets);
-                                    goto reject_if_equal;
-                                  }
-
-                                  break;
-                                  case 0x16:
-                                    eStatId = pRecipe->nParam;
-                                  if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-                                    pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-                                    if (!pItemStatCostTxt) {
-                                      continue;
-                                    }
-
-                                    nFileIndex = pRecipe->nValue;
-                                    bHasMaxSockets = pItemStatCostTxt->valshift;
-                                    nSocketCount = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0);
-                                    if (nSocketCount != nFileIndex >> D2_SHIFT_COUNT(bHasMaxSockets)) {
-                                      continue;
-                                    }
-                                  }
-
-                                  break;
-                                  case 0x17:
-                                    eStatId = pRecipe->nParam;
-                                  if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-                                    pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-                                    if (!pItemStatCostTxt) {
-                                      continue;
-                                    }
-
-                                    bHasMaxSockets = pItemStatCostTxt->valshift;
-                                    nFileIndex = pRecipe->nValue;
-                                    nSocketCount = D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0);
-                                    if (nSocketCount < nFileIndex >> D2_SHIFT_COUNT(bHasMaxSockets)) {
-                                      continue;
-                                    }
-                                  }
-
-                                  break;
-                                  case 0x18:
-                                    eStatId = pRecipe->nParam;
-                                  if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-                                    pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-                                    if (!pItemStatCostTxt) {
-                                      continue;
-                                    }
-
-                                    bHasMaxSockets = pItemStatCostTxt->valshift;
-                                    nFileIndex = pRecipe->nValue;
-                                    nSocketCount = D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0);
-                                    if (nSocketCount > nFileIndex >> D2_SHIFT_COUNT(bHasMaxSockets)) {
-                                      continue;
-                                    }
-                                  }
-
-                                  break;
-                                  case 0x19:
-                                    eStatId = pRecipe->nParam;
-                                  if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-                                    pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-                                    if (!pItemStatCostTxt) {
-                                      continue;
-                                    }
-
-                                    nFileIndex = pRecipe->nValue;
-                                    bHasMaxSockets = pItemStatCostTxt->valshift;
-                                    nSocketCount = D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0);
-                                    bCodeMatches = nSocketCount == nFileIndex >> D2_SHIFT_COUNT(bHasMaxSockets);
-                                    goto reject_if_equal;
-                                  }
-
-                                  break;
-                                  case 0x1a:
-                                    eStatId = pRecipe->nParam;
-                                  if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-                                    pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-                                    if (!pItemStatCostTxt) {
-                                      continue;
-                                    }
-
-                                    bHasMaxSockets = pItemStatCostTxt->valshift;
-                                    nFileIndex = pRecipe->nValue;
-                                    nSocketCount = D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0);
-                                    if (nSocketCount != nFileIndex >> D2_SHIFT_COUNT(bHasMaxSockets)) {
-                                      continue;
-                                    }
-                                  }
-
-                                  break;
-                                  case 0x1b:
-                                    nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pCubeItem);
-                                  bCodeMatches = nFileIndex == pRecipe->nValue;
-                                  reject_if_equal:
-                                  if (bCodeMatches) {
-                                    continue;
-                                  }
-                                }
-                              }
-
-                              pOutputEntry = &pMatchedItems->entry[0];
-                              nOutputSlots = 3;
-                              do {
-                                nItemCode = D2Common::ITEMS::Items::ITEM_GetItemData_nItemLevel(pCubeItem);
-                                pOutputEntry->nItemLevel = nItemCode;
-                                if (pRecipe->pOutputItem[0].wFlagsAndUpgrade & 1) {
-                                  pOutputEntry->pUnit1 = pCubeItem;
-                                }
-
-                                bHasMaxSockets = pRecipe->pOutputItem[0].nType;
-                                if (bHasMaxSockets == 0xff) {
-                                  pOutputEntry->pUnit1 = pCubeItem;
-                                  nItemCode = D2Common::Units::GetClassId(pCubeItem);
-                                  pOutputEntry->nClassId = nItemCode;
-                                  wInputFlags = pRecipe->pOutputItem[0].wFlagsAndUpgrade;
-                                  if (wInputFlags & 0x80) {
-                                    nItemCode = pCubeItemTxt->dwUberCode;
-                                    if (nItemCode != 0x20202020) {
-                                      pTxtLink = D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink;
-                                      resolve_uber_upgrade:
-                                      nItemCode = Fog::Src::Excel::GetClassIdFromName(pTxtLink, nItemCode, 0);
-                                      if ((int)nItemCode >= 0) {
-                                        pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemCode);
-                                        if (pUpgradeItemTxt) {
-                                          nFileIndex = pGame->bExpansion;
-                                          goto store_upgrade_class;
-                                        }
-                                      }
-                                    }
-                                  } else {
-                                    try_ultra_upgrade:
-                                    if (wInputFlags & 0x100 && pCubeItemTxt->dwUltraCode != 0x20202020 && (nItemCode = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUltraCode, 0) , (int)nItemCode >= 0) && (pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemCode) , pUpgradeItemTxt != 0)) {
-                                      nFileIndex = pGame->bExpansion;
-                                      store_upgrade_class:
-                                      if (nFileIndex || (uint16_t)pUpgradeItemTxt->wVersion < 100) {
-                                        pOutputEntry->nClassId = nItemCode;
-                                      }
-                                    }
-                                  }
-                                } else if (bHasMaxSockets == 0xfe) {
-                                  pOutputEntry->pUnit1 = pCubeItem;
-                                  pOutputEntry->nClassId = -1;
-                                  wInputFlags = pRecipe->pOutputItem[0].wFlagsAndUpgrade;
-                                  if (!(wInputFlags & 0x80)) {
-                                    goto try_ultra_upgrade;
-                                  }
-
-                                  nItemCode = pCubeItemTxt->dwUberCode;
-                                  if (nItemCode != 0x20202020) {
-                                    pTxtLink = D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink;
-                                    goto resolve_uber_upgrade;
-                                  }
-                                }
-
-                                pOutputEntry++;
-                                nOutputSlots--;
-                              } while (nOutputSlots);
-                            }
-                            if (iVar1 < 0x30) {
-                              pItemUsedFlags[iCubeItem] = 1;
-                            }
-
-                            nMatched++;
-                            bStackableResult = D2Common::ITEMS::Items::IsStackable(pCubeItem);
-                            if (bStackableResult) {
-                              bAllSingular = false;
-                            }
-                          }
-                        }
-                      } else {
-                        if (!(wInputFlags & 0x10) || (nMaxSockCount = D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal(pCubeItem) , nMaxSockCount != 0)) {
-                          goto ethereal_ok;
-                        }
-                      }
-                    }
-                  } else {
-                    if (!(wInputFlags & 8) || (nSocketCount = D2Common::ITEMS::Items::ITEM_GetSocketsCount(pCubeItem) , (uint8_t)(char)nSocketCount > '\0')) {
-                      goto sockets_ok;
-                    }
-                  }
-                }
+      nItemCode = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pCubeItem);
+      if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 1) {
+        if (pRecipe->pInputItem[nInputSlotIndex].nItemClassId != 0xffff) {
+          if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x80) {
+            if (nItemCode == pCubeItemTxt->dwNormCode) {
+              if (pInputItemTxt->dwCode != pCubeItemTxt->dwNormCode) {
+                continue;
+              }
+            } else if (nItemCode == pCubeItemTxt->dwUberCode) {
+              if (pInputItemTxt->dwCode != pCubeItemTxt->dwNormCode && pInputItemTxt->dwCode != pCubeItemTxt->dwUberCode) {
+                continue;
+              }
+            } else if (nItemCode == pCubeItemTxt->dwUltraCode) {
+              if (pInputItemTxt->dwCode != pCubeItemTxt->dwNormCode && pInputItemTxt->dwCode != pCubeItemTxt->dwUberCode && pInputItemTxt->dwCode != pCubeItemTxt->dwUltraCode) {
+                continue;
               }
             } else {
-              if (!(wInputFlags & 2) || (nMaxSockCount = D2Common::ITEMS::Items::ITEMS_IsA(pCubeItem, (eD2ItemTypes)pRecipe->pInputItem[nInputSlotIndex].nItemClassId) , nMaxSockCount != 0)) {
-                goto base_item_matched;
+              continue;
+            }
+          } else if (pRecipe->pInputItem[nInputSlotIndex].nItemClassId != pCubeItem->nClassId) {
+            continue;
+          }
+        }
+      } else if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 2) {
+        if (!D2Common::ITEMS::Items::ITEMS_IsA(pCubeItem, (eD2ItemTypes)pRecipe->pInputItem[nInputSlotIndex].nItemClassId)) {
+          continue;
+        }
+      }
+
+      if (pRecipe->pInputItem[nInputSlotIndex].nQuality && D2Common::ITEMS::Items::GetItemQuality(pCubeItem) != pRecipe->pInputItem[nInputSlotIndex].nQuality) {
+        if (pRecipe->pInputItem[nInputSlotIndex].nQuality == QUALITY_TAMPERED) {
+          D2Common::Stats::StatsEx::STATLIST_GetUnitTotalStats(pCubeItem);
+        }
+        continue;
+      }
+
+      if ((pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x40) && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pCubeItem) != pRecipe->pInputItem[nInputSlotIndex].nUniqueItemId - 1) {
+        continue;
+      }
+
+      if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 4) {
+        if ((uint8_t)D2Common::ITEMS::Items::ITEM_GetSocketsCount(pCubeItem) > 0) {
+          continue;
+        }
+      } else if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 8) {
+        if ((uint8_t)D2Common::ITEMS::Items::ITEM_GetSocketsCount(pCubeItem) <= 0) {
+          continue;
+        }
+      }
+
+      if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x20) {
+        if (D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal(pCubeItem)) {
+          continue;
+        }
+      } else if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x10) {
+        if (!D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal(pCubeItem)) {
+          continue;
+        }
+      }
+
+      if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x100) {
+        if (nItemCode != pCubeItemTxt->dwNormCode) {
+          continue;
+        }
+      } else if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x200) {
+        if (nItemCode != pCubeItemTxt->dwUberCode) {
+          continue;
+        }
+      } else if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x400) {
+        if (nItemCode != pCubeItemTxt->dwUltraCode) {
+          continue;
+        }
+      }
+
+      if ((pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x800) && (D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pCubeItem) & ITEMFLAG_RUNEWORD)) {
+        continue;
+      }
+
+      if (pRecipe->nOp == 0x1c && pCubeItemTxt->bQuest && pCubeItemTxt->bQuestDiffCheck && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, UNITSTAT_questitemdifficulty, 0) < pGame->nDifficulty) {
+        continue;
+      }
+
+      if (!nInputSlotIndex && (pRecipe->pOutputItem[0].nType == 0xff || pRecipe->pOutputItem[0].nType == 0xfe) && (pRecipe->pOutputItem[0].wFlagsAndUpgrade & 2) && !D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pCubeItem)) {
+        continue;
+      }
+
+      if (nCubeItems < 0x30 && pItemUsedFlags[nCubeItems - 1]) {
+        continue;
+      }
+
+      if (!nInputSlotIndex) {
+        if (pRecipe->nOp) {
+          switch (pRecipe->nOp) {
+          case 0xf: {
+            eStatId = pRecipe->nParam;
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              if (!pItemStatCostTxt) {
+                continue;
+              }
+
+              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0) < nValue) {
+                continue;
+              }
+            }
+            break;
+          }
+          case 0x10: {
+            eStatId = pRecipe->nParam;
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              if (!pItemStatCostTxt) {
+                continue;
+              }
+
+              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0) > nValue) {
+                continue;
+              }
+            }
+            break;
+          }
+          case 0x11: {
+            eStatId = pRecipe->nParam;
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              if (!pItemStatCostTxt) {
+                continue;
+              }
+
+              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0) == nValue) {
+                continue;
+              }
+            }
+            break;
+          }
+          case 0x12: {
+            eStatId = pRecipe->nParam;
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              if (!pItemStatCostTxt) {
+                continue;
+              }
+
+              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0) != nValue) {
+                continue;
+              }
+            }
+            break;
+          }
+          case 0x13: {
+            eStatId = pRecipe->nParam;
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              if (!pItemStatCostTxt) {
+                continue;
+              }
+
+              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0) < nValue) {
+                continue;
+              }
+            }
+            break;
+          }
+          case 0x14: {
+            eStatId = pRecipe->nParam;
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              if (!pItemStatCostTxt) {
+                continue;
+              }
+
+              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0) > nValue) {
+                continue;
+              }
+            }
+            break;
+          }
+          case 0x15: {
+            eStatId = pRecipe->nParam;
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              if (!pItemStatCostTxt) {
+                continue;
+              }
+
+              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0) == nValue) {
+                continue;
+              }
+            }
+            break;
+          }
+          case 0x16: {
+            eStatId = pRecipe->nParam;
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              if (!pItemStatCostTxt) {
+                continue;
+              }
+
+              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0) != nValue) {
+                continue;
+              }
+            }
+            break;
+          }
+          case 0x17: {
+            eStatId = pRecipe->nParam;
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              if (!pItemStatCostTxt) {
+                continue;
+              }
+
+              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0) < nValue) {
+                continue;
+              }
+            }
+            break;
+          }
+          case 0x18: {
+            eStatId = pRecipe->nParam;
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              if (!pItemStatCostTxt) {
+                continue;
+              }
+
+              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0) > nValue) {
+                continue;
+              }
+            }
+            break;
+          }
+          case 0x19: {
+            eStatId = pRecipe->nParam;
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              if (!pItemStatCostTxt) {
+                continue;
+              }
+
+              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0) == nValue) {
+                continue;
+              }
+            }
+            break;
+          }
+          case 0x1a: {
+            eStatId = pRecipe->nParam;
+            if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              if (!pItemStatCostTxt) {
+                continue;
+              }
+
+              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0) != nValue) {
+                continue;
+              }
+            }
+            break;
+          }
+          case 0x1b: {
+            if (D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pCubeItem) == pRecipe->nValue) {
+              continue;
+            }
+            break;
+          }
+          default:
+            break;
+          }
+        }
+
+        for (int32_t i = 0; i < 3; ++i) {
+          pMatchedItems->entry[i].nItemLevel = D2Common::ITEMS::Items::ITEM_GetItemData_nItemLevel(pCubeItem);
+          if (pRecipe->pOutputItem[0].wFlagsAndUpgrade & 1) {
+            pMatchedItems->entry[i].pUnit1 = pCubeItem;
+          }
+
+          if (pRecipe->pOutputItem[0].nType == 0xff) {
+            pMatchedItems->entry[i].pUnit1 = pCubeItem;
+            pMatchedItems->entry[i].nClassId = D2Common::Units::GetClassId(pCubeItem);
+          if (pRecipe->pOutputItem[0].wFlagsAndUpgrade & 0x80) {
+            if (pCubeItemTxt->dwUberCode != 0x20202020) {
+              const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUberCode, 0);
+              if (nUpgradeClassId >= 0) {
+                D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nUpgradeClassId);
+                if (pUpgradeItemTxt && (pGame->bExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
+                  pMatchedItems->entry[i].nClassId = nUpgradeClassId;
+                }
+              }
+            }
+          } else if (pRecipe->pOutputItem[0].wFlagsAndUpgrade & 0x100) {
+            if (pCubeItemTxt->dwUltraCode != 0x20202020) {
+              const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUltraCode, 0);
+              if (nUpgradeClassId >= 0) {
+                D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nUpgradeClassId);
+                if (pUpgradeItemTxt && (pGame->bExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
+                  pMatchedItems->entry[i].nClassId = nUpgradeClassId;
+                }
               }
             }
           }
+          } else if (pRecipe->pOutputItem[0].nType == 0xfe) {
+            pMatchedItems->entry[i].pUnit1 = pCubeItem;
+            pMatchedItems->entry[i].nClassId = -1;
+          if (pRecipe->pOutputItem[0].wFlagsAndUpgrade & 0x80) {
+            if (pCubeItemTxt->dwUberCode != 0x20202020) {
+              const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUberCode, 0);
+              if (nUpgradeClassId >= 0) {
+                D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nUpgradeClassId);
+                if (pUpgradeItemTxt && (pGame->bExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
+                  pMatchedItems->entry[i].nClassId = nUpgradeClassId;
+                }
+              }
+            }
+          } else if (pRecipe->pOutputItem[0].wFlagsAndUpgrade & 0x100) {
+            if (pCubeItemTxt->dwUltraCode != 0x20202020) {
+              const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUltraCode, 0);
+              if (nUpgradeClassId >= 0) {
+                D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nUpgradeClassId);
+                if (pUpgradeItemTxt && (pGame->bExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
+                  pMatchedItems->entry[i].nClassId = nUpgradeClassId;
+                }
+              }
+            }
+          }
+          }
         }
+      }
+
+      if (nCubeItems < 0x30) {
+        pItemUsedFlags[nCubeItems - 1] = 1;
+      }
+
+      ++nMatched;
+      if (D2Common::ITEMS::Items::IsStackable(pCubeItem)) {
+        bAllSingular = 0;
       }
     }
 
     if (!bAllSingular) {
-      return (uint32_t)(nMatched >= nRequiredQty);
+      return nMatched >= nRequiredQty;
     }
 
-    return (uint32_t)(nMatched == nRequiredQty);
+    return nMatched == nRequiredQty;
 }
 
 // Validates that cube items match a recipe's input requirements. Zeroes a 192-byte usage tracking array (48 ints for up to 48 cube items), then calls CheckIfCubeInputIsValidDetails for each of the 7 possible input slots. Returns 1 if all required inputs are satisfied, 0 otherwise. The usage array prevents an item from matching multiple input slots.
