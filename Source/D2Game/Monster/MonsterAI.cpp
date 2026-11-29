@@ -492,18 +492,24 @@ void __fastcall NPC_BeginInteractionFromUnit(::SGAMEDATA * pGame, D2UnitStrc * p
     NPC_BeginInteraction(pGame, pMonsterAi, nQuestActionType, pUnit, pMonster);
 }
 
+static inline uint32_t MONSTER_TestMonStatsFlagInline(D2MonStatsTxt * pMonStatsTxt, int nFlag) {
+    if (!pMonStatsTxt) {
+      return 0;
+    }
+
+    return pMonStatsTxt->aFlagBytes[nFlag >> 3] & Fog::BitBuffer::gadwBitMasks[nFlag & 7];
+}
+
 static BOOL __stdcall UnitHasSwitchAiSet(D2UnitStrc * pMonster) {
-    if ((pMonster ? pMonster->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
-      return 0;
+    if ((pMonster ? pMonster->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
+      int32_t nClassId = pMonster->nClassId;
+      D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      if (MONSTER_TestMonStatsFlagInline(pMonStatsTxt, 16)) {
+        return 1;
+      }
     }
 
-    int32_t nClassId = pMonster->nClassId;
-    D2MonStatsTxt* pMonStatsTxt;
-    if (!((pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr) && pMonStatsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[0])) {
-      return 0;
-    }
-
-    return 1;
+    return 0;
 }
 
 static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
