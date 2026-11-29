@@ -3465,81 +3465,52 @@ static void __stdcall BigBuffer_InvMod(BigBuffer * pnResult, BigBuffer * pnModul
 // PowMod: *pnResult = pnBase ^ pnExponent mod pnModulus over BigBuffer digits, scanning the exponent two bits at a time (square twice, then multiply by apBasePowers[bits] = base, base^2 or base^3) with BigBuffer_MulMod/Square/Div on pStack's scratch buffers.
 // Provenance: 1.14d asm 00425150; PPC Storm 1.10b symbol PowMod__FR9BigBufferRC9BigBufferRC9BigBufferRC9BigBufferR8BigStack (internal, not an export).
 static void __stdcall BigBuffer_PowMod(BigBuffer * pnResult, BigBuffer * pnBase, BigBuffer * pnExponent, BigBuffer * pnModulus, BigStack * pStack) {
-    int nBitPos;
-    BigBuffer* pnAcc;
-    BigBuffer* apBasePowers[4];
-    int nBitPairs;
     SBIG_TrimLeadingZeros(pnExponent);
-    if (pnExponent->nCount == pnExponent->nStartWord) {
+    if (!BigBuffer_Count(pnExponent)) {
       BigBuffer_SetOne(pnResult);
       return;
     }
 
-    uint32_t nStackBase;
-    nStackBase = pStack->nUsed;
-    BigBuffer* pnBaseSquared;
-    pnBaseSquared = pStack->aBuffers + (nStackBase + 1);
-    pStack->nUsed = nStackBase + 3;
-    if (pnResult == pnBase || pnResult == pnExponent || (pnAcc = pnResult , pnResult == pnModulus)) {
-      pStack->nUsed = nStackBase + 4;
-      pnAcc = pStack->aBuffers + (nStackBase + 3);
-    }
-
-    BigBuffer_MulMod(pnBase, pnBaseSquared, pnBase, pnModulus, pStack);
-    BigBuffer_MulMod(pnBase, pStack->aBuffers + (nStackBase + 2), pnBaseSquared, pnModulus, pStack);
-    apBasePowers[1] = pnBase;
-    apBasePowers[2] = pnBaseSquared;
-    apBasePowers[3] = pStack->aBuffers + (nStackBase + 2);
+    BigBuffer* pnQuotient = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer* pnSquare = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer* pnCube = &pStack->aBuffers[pStack->nUsed++];
+    BOOL bDistinct = pnResult == pnBase || pnResult == pnExponent || pnResult == pnModulus;
+    BigBuffer* pnAcc = bDistinct ? &pStack->aBuffers[pStack->nUsed++] : pnResult;
+    BigBuffer_MulMod(pnBase, pnSquare, pnBase, pnModulus, pStack);
+    BigBuffer_MulMod(pnBase, pnCube, pnSquare, pnModulus, pStack);
+    BigBuffer* apPowers[3] = { pnBase, pnSquare, pnCube };
     BigBuffer_SetOne(pnAcc);
-    int nWordIdx;
-    nWordIdx = pnExponent->nCount - pnExponent->nStartWord;
-    if (nWordIdx) {
-      uint32_t dwExpWord;
-      uint32_t nWordCounter;
-      nWordCounter = nWordIdx + 1;
+
+    uint32_t i = BigBuffer_Count(pnExponent);
+    if (BigBuffer_Count(pnExponent)) {
       do {
-        nWordCounter--;
-        nWordIdx--;
-        dwExpWord = nWordIdx + pnExponent->nStartWord;
-        if (dwExpWord < pnExponent->nCount) {
-          dwExpWord = pnExponent->pData[dwExpWord];
-        } else {
-          dwExpWord = 0;
-        }
-
-        nBitPos = 0x20;
-        if (nWordCounter == pnExponent->nCount - pnExponent->nStartWord && !(dwExpWord & 0xc0000000)) {
-          do {
-            dwExpWord *= 4;
-            nBitPos += -2;
-          } while (!(dwExpWord & 0xc0000000));
-
-          if ((uint32_t)nBitPos > 0) {
-            goto process_bit_pairs;
+        i--;
+        // steer-ok: the asm reads the exponent's count before its digit
+        uint32_t nEnd = pnExponent->nCount;
+        uint32_t dwDigit = BigBuffer_Get(pnExponent, i);
+        uint32_t nBits = 32;
+        if (i + 1 == nEnd - pnExponent->nStartWord) {
+          while (!(dwDigit & 0xC0000000)) {
+            dwDigit <<= 2;
+            nBits -= 2;
           }
-        } else {
-          process_bit_pairs:
-          nBitPairs = (nBitPos - 1U >> 1) + 1;
-          do {
-            BigBuffer_Square(pnAcc, pnAcc, pStack);
-            BigBuffer_Div(pStack->aBuffers + nStackBase, pnAcc, pnModulus, pStack, pnAcc);
-            BigBuffer_Square(pnAcc, pnAcc, pStack);
-            BigBuffer_Div(pStack->aBuffers + nStackBase, pnAcc, pnModulus, pStack, pnAcc);
-            if (dwExpWord >> 0x1e) {
-              BigBuffer_MulMod(apBasePowers[dwExpWord >> 0x1e], pnAcc, pnAcc, pnModulus, pStack);
-            }
-
-            dwExpWord *= 4;
-            nBitPairs--;
-          } while (nBitPairs);
         }
-      } while (nWordIdx);
+        for (; nBits > 0; nBits -= 2) {
+          BigBuffer_Square(pnAcc, pnAcc, pStack);
+          BigBuffer_Div(pnQuotient, pnAcc, pnModulus, pStack, pnAcc);
+          BigBuffer_Square(pnAcc, pnAcc, pStack);
+          BigBuffer_Div(pnQuotient, pnAcc, pnModulus, pStack, pnAcc);
+          if (dwDigit >> 30) {
+            BigBuffer_MulMod(apPowers[(dwDigit >> 30) - 1], pnAcc, pnAcc, pnModulus, pStack);
+          }
+          dwDigit <<= 2;
+        }
+      } while (i);
     }
     if (pnResult != pnAcc) {
       BigBuffer_Assign(pnResult, pnAcc);
       pStack->nUsed--;
     }
-
     pStack->nUsed -= 3;
 }
 
