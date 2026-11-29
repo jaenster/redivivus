@@ -3532,9 +3532,13 @@ eD2ServerIncomingStatus __fastcall SCMD_0x32_NpcBuyConfirm(::SGAMEDATA * pGame, 
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    uint32_t nFlags = pPacket->dwFlags & 0x7fffffff;
-    BOOL eResult = UNIT::SUNITNPC::SUNITNPC_HandleBuyConfirmation(pGame, pUnit, pPacket->dwNpcGUID, pPacket->dwItemGUID, nFlags >> 0x10, (uint16_t)nFlags, pPacket->dwCost, pPacket->dwFlags & 0x80000000);
-    return (eD2ServerIncomingStatus)eResult;
+    uint32_t nFlags = pPacket->dwFlags;
+    int32_t nNpcGUID = pPacket->dwNpcGUID;
+    int32_t nItemGUID = pPacket->dwItemGUID;
+    int32_t nCost = pPacket->dwCost;
+    uint32_t bMultiBuy = nFlags & 0x80000000;
+    nFlags &= 0x7fffffff;
+    return (eD2ServerIncomingStatus)UNIT::SUNITNPC::SUNITNPC_HandleBuyConfirmation(pGame, pUnit, nNpcGUID, nItemGUID, nFlags >> 0x10, (uint16_t)nFlags, nCost, bMultiBuy);
 }
 
 // C->S 0x33 handler for NPC sell transaction packet; validates packet length and forwards GUIDs/mode/param to SUNITNPC_SellItem.
