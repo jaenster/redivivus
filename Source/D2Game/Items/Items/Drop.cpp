@@ -732,50 +732,40 @@ static void __stdcall ITEM_RollSocketCount(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // Conditionally makes an item ethereal during drop generation. Eligible items are weapons or armor with durability, not unique or set quality, not quest items, and not flagged to suppress ethereal (pItemGenContext bit 1). Triggers on a 5% RNG roll or if the drop context forces ethereal (bit 2 or flag 0x400000). Applies ITEMMOD_ApplyEtherealBonus and halves max durability (setting current durability to the new max).
 static void ITEM_ApplyEthereal(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
-    int32_t _bIsQuestItem;
-    uint32_t bCheckResult;
-    BOOL bIsQuestItem;
-    if ((pItemGenContext->nFlags & ITEMFLAG_BOUGHT) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
+    if (pItemGenContext->nFlags & 2) {
       return;
     }
-
-    uint32_t bIsEligible = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon);
-    if (!(bIsEligible || (bCheckResult = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_AnyArmor) , bCheckResult != 0))) {
+    if (!D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon) && !D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_AnyArmor)) {
       return;
     }
-
-    bCheckResult = D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pUnit);
-    if (!bCheckResult) {
+    if (!D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pUnit)) {
       return;
     }
-
     switch (D2Common::ITEMS::Items::GetItemQuality(pUnit)) {
-      case 1:
-      case 5:
+      case QUALITY_LOW:
+      case QUALITY_SET:
         return;
     }
-
-    _bIsQuestItem = D2Common::ITEMS::Items::IsQuestItem(pUnit);
-    if (_bIsQuestItem) {
+    if (D2Common::ITEMS::Items::IsQuestItem(pUnit)) {
       return;
     }
 
-    D2SeedStrc* pItemSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-    bCheckResult = D2Common::Seed::UNIT_GetModuloFromSeed(pItemSeed, 100);
-    if (!((pItemGenContext->nFlags & ITEMFLAG_CURSOR) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD) || (pItemGenContext->neD2ItemFlag & ITEMFLAG_ETHEREAL) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD) || (int)bCheckResult < 5)) {
-      return;
+    BOOL bEthereal = FALSE;
+    if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(D2Common::ITEMS::Items::GetItemSeed(pUnit), 100) < 5) {
+      bEthereal = TRUE;
     }
-
-    D2Common::ITEMS::ItemMods::ITEMMOD_ApplyEtherealBonus(pUnit);
-    bCheckResult = D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pUnit);
-    if (!bCheckResult) {
-      return;
+    if (pItemGenContext->neD2ItemFlag & ITEMFLAG_ETHEREAL) {
+      bEthereal = TRUE;
     }
-
-    int32_t nMaxDurability = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxdurability, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxdurability, nMaxDurability / 2 + 1, 0);
-    int nDurabilityValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdurability, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_durability, nDurabilityValue, 0);
+    if ((pItemGenContext->nFlags & 4) || bEthereal) {
+      D2Common::ITEMS::ItemMods::ITEMMOD_ApplyEtherealBonus(pUnit);
+      if (D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pUnit)) {
+        int32_t nMaxDurability = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxdurability, 0) / 2 + 1;
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxdurability, nMaxDurability, 0);
+        int32_t nDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdurability, 0);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_durability, nDurability, 0);
+      }
+    }
 }
 
 // Applies item-type-specific post-generation properties to a newly dropped item. Switch on wType: PlayerBodyPart/BodyPart sets file index from ctx; Charm rolls forced magic affix; Book/Scroll sets magic suffix from scroll-book index. Falls through to StaffMod roll and socket count roll for all other types.
