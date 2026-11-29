@@ -3384,7 +3384,7 @@ void __stdcall CHATDLG_DestroyAllForms() {
     if (OOGUtilities::gnGameListFilterState == 1) {
       OOGUtilities::OOGUTIL_DestroyChatCommandsDialog();
     }
-    if (OOGUtilities::gpChatFormList == (void*)0x3) {
+    if (OOGUtilities::gpChatFormList == 0x3) {
       OOGUtilities::gpChatFormList = 0;
     }
     if (!pGameListCache) {
@@ -3553,7 +3553,7 @@ uint32_t __fastcall OOGMENU_CreateGame(mcp0x03data * pMcpData, char * szServerIp
     strcpy(OOGUtilities::D2IniData_multiplayer->szGAMENAME, pMcpData->szGameName);
     strcpy(OOGUtilities::D2IniData_multiplayer->szGamePassword, pMcpData->szGamePassword);
     strcpy(OOGUtilities::D2IniData_multiplayer->szGameDescription, pMcpData->szGameDescription);
-    OOGUtilities::gpChatFormList = (void*)0x1;
+    OOGUtilities::gpChatFormList = 0x1;
     if (OOGUtilities::D2IniData_multiplayer->szCharacterRealm[0] != '\0') {
       nHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (nHasPeer) {
@@ -3588,7 +3588,7 @@ void __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPa
     int32_t nHasPeer;
     uint16_t* pwszError;
     char cCur;
-    OOGUtilities::gpChatFormList = (void*)0x2;
+    OOGUtilities::gpChatFormList = 0x2;
     CHATDLG_DestroyAllForms();
     gpfnChatDlgCallback = OOGUtilities::OOG_DisableControlCallback;
     OOGUtilities::D2IniData_multiplayer->nJOINID = nJoinId;

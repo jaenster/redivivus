@@ -558,7 +558,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
       D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(gpDC6CursorOpenHand);
     }
 
-    if ((int)gpChatFormList == 2 && gdwGameJoinRequestTick > 0) {
+    if (gpChatFormList == 2 && gdwGameJoinRequestTick > 0) {
       if (GetTickCount() - gdwGameJoinRequestTick > 30000) {
         gpChatFormList = 0;
         /* Join Failed */
@@ -571,7 +571,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
     do {
       nLoopActivity = ComCallback::COMCALLBACK_ValidateGameJoinability() | D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket();
 
-      switch ((int)gpChatFormList) {
+      switch (gpChatFormList) {
         case 3:
           if (D2MCPClient::McpConnect::HasPeerName()) {
             D2McpGameInfoStrc* pMcpCharBuf = D2MCPClient::McpConnect::MCPCONNECT_GetCharSelectBuffer();
@@ -709,7 +709,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
             if (nGSRequestId && nGSRequestId == LastGameRequestId) {
               switch (D2MCPClient::McpConnect::GetD2GSJoinResult()) {
                 case 0:
-                  gpChatFormList = (void*)0x2;
+                  gpChatFormList = 0x2;
                   do {
                     CreateJoinGameRequestId++;
                   } while (!CreateJoinGameRequestId);
@@ -759,7 +759,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
           AbleToJoinGameOrBanned(bCanJoin);
         }
       }
-      if ((int)gpChatFormList == 3) {
+      if (gpChatFormList == 3) {
         dwElapsed = GetTickCount() - gdwOOGLobbyGameListRefreshTick;
         if (dwElapsed >= 15000) {
           gdwOOGLobbyGameListRefreshTick += dwElapsed;
@@ -2326,7 +2326,7 @@ void __stdcall OOGUTIL_RequestGameListFromServer() {
 // over d2cs; server replies with one 0x05 packet per game + a token=-2 terminator (see NET_MCP_CLIENT_Incoming0x05).
 void __stdcall OOGMENU_RequestGameList() {
     uint32_t aRequestBuf[6];
-    gpChatFormList = (void*)0x3;
+    gpChatFormList = 0x3;
     nGameListDifficultyFilter = 0;
     if (D2IniData_multiplayer->nScreenToShow == 2) {
       memset(aRequestBuf, 0, sizeof(aRequestBuf));

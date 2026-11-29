@@ -24,6 +24,6 @@ namespace D2Multi::OOGUtilities {
 extern char gszOogChatInputBuffer[512];
 extern D2IniConfigStrc * D2IniData_multiplayer;
 extern uint16_t LastGameRequestId;
-extern void * gpChatFormList;
+extern int32_t gpChatFormList;
 } // namespace D2Multi::OOGUtilities
 #endif // D2_MODULE_D2Multi

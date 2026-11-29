@@ -1371,10 +1371,10 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirt
     uint16_t* pwszCursor = &pEditBox->wszText[pEditBox->nCursorIndex];
     BOOL bChanged = FALSE;
     BOOL bDeleted = FALSE;
-    const BOOL bShiftHeld = ((uint32_t)GetKeyState(VK_SHIFT) >> 15) & 1;
+    const BOOL bShiftHeld = ((uint32_t)GetKeyState(0x10) >> 15) & 1;  // VK_SHIFT
     switch (nVirtualKey) {
-      case VK_BACK:
-      case VK_DELETE:
+      case 0x08:  // VK_BACK
+      case 0x2e:  // VK_DELETE
         if (D2WINEDITBOX_HasSelection(pEditBox)) {
           D2WINEDITBOX_HandleDelete(pEditBox);
           bChanged = TRUE;
@@ -1382,12 +1382,12 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirt
           pwszCursor = &pEditBox->wszText[pEditBox->nCursorIndex];
         }
         break;
-      case VK_END:
-      case VK_HOME:
-      case VK_LEFT:
-      case VK_UP:
-      case VK_RIGHT:
-      case VK_DOWN:
+      case 0x23:  // VK_END
+      case 0x24:  // VK_HOME
+      case 0x25:  // VK_LEFT
+      case 0x26:  // VK_UP
+      case 0x27:  // VK_RIGHT
+      case 0x28:  // VK_DOWN
         if (bShiftHeld) {
           if (pEditBox->nSelAnchor == -1) {
             pEditBox->nSelAnchor = pEditBox->nCursorIndex;
@@ -1399,13 +1399,13 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirt
         break;
     }
     switch (nVirtualKey) {
-      case VK_HOME:
+      case 0x24:  // VK_HOME
         pwszCursor = pEditBox->wszText;
         if (bShiftHeld) {
           pEditBox->nSelCursor = 0;
         }
         break;
-      case VK_END:
+      case 0x23:  // VK_END
         while (*pwszCursor) {
           pwszCursor++;
         }
@@ -1413,7 +1413,7 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirt
           pEditBox->nSelCursor = pwszCursor - pEditBox->wszText;
         }
         break;
-      case VK_UP:
+      case 0x26:  // VK_UP
         if (pEditBox->nFlags & 8) {
           int nCaretX;
           int nCaretY;
@@ -1431,7 +1431,7 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirt
           }
         }
         break;
-      case VK_DOWN:
+      case 0x28:  // VK_DOWN
         if (pEditBox->nFlags & 8) {
           int nCaretX;
           int nCaretY;
@@ -1451,7 +1451,7 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirt
           }
         }
         break;
-      case VK_LEFT:
+      case 0x25:  // VK_LEFT
         pwszCursor--;
         if (*pwszCursor == '\n') {
           pwszCursor--;
@@ -1462,7 +1462,7 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirt
           pEditBox->nSelCursor = pwszCursor - pEditBox->wszText;
         }
         break;
-      case VK_RIGHT:
+      case 0x27:  // VK_RIGHT
         if (*pwszCursor) {
           pwszCursor++;
           if (*pwszCursor && *pwszCursor == '\n') {
@@ -1473,7 +1473,7 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirt
           }
         }
         break;
-      case VK_BACK:
+      case 0x08:  // VK_BACK
         if (pwszCursor > pEditBox->wszText && !bDeleted) {
           pwszCursor--;
           const int nMoveLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszCursor + 1) + 1;
@@ -1485,7 +1485,7 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirt
           bChanged = TRUE;
         }
         break;
-      case VK_DELETE:
+      case 0x2e:  // VK_DELETE
         if (*pwszCursor && !bDeleted) {
           const int nMoveLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszCursor + 1) + 1;
           memmove(pwszCursor, pwszCursor + 1, nMoveLen * sizeof(uint16_t));
@@ -1495,7 +1495,7 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirt
           bChanged = TRUE;
         }
         break;
-      case VK_RETURN:
+      case 0x0d:  // VK_RETURN
         if (pEditBox->pfnSubmit) {
           const uint32_t bKeepFocus = pEditBox->nFlags & 2;
           D2WinButton::gnFormControlCount++;
@@ -1507,7 +1507,7 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirt
           pwszCursor = &pEditBox->wszText[pEditBox->nCursorIndex];
         }
         break;
-      case VK_ESCAPE:
+      case 0x1b:  // VK_ESCAPE
         if (pEditBox->pfnSubmit) {
           D2WinButton::gnFormControlCount++;
           pEditBox->pfnSubmit(nullptr);
@@ -1515,9 +1515,9 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirt
         }
       submitted:
         return 1;
-      case VK_TAB: {
+      case 0x09: {  // VK_TAB
         ::D2WinEditBox* pNextEditBox;
-        if (GetKeyState(VK_SHIFT) >= 0) {
+        if (GetKeyState(0x10) >= 0) {  // VK_SHIFT
           pNextEditBox = pEditBox->pNextTabEditBox;
           if (!pNextEditBox) {
             return 1;
@@ -1550,13 +1550,13 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyDown(::D2WinEditBox * pEditBox, char nVirt
         D2WINEDITBOX_SelectAll(pNextEditBox);
         return 1;
       }
-      case VK_F1:
+      case 0x70:  // VK_F1
         return 0;
     }
     pEditBox->nCursorIndex = pwszCursor - pEditBox->wszText;
     D2WINEDITBOX_UpdateCursorPosition(pEditBox);
     if (bChanged && pEditBox->fpFilterCallback && !pEditBox->fpFilterCallback(pEditBox, pEditBox->nCursorIndex, &nVirtualKey)
-        && nVirtualKey != VK_BACK && nVirtualKey != VK_DELETE) {
+        && nVirtualKey != 0x08 && nVirtualKey != 0x2e) {  // VK_BACK, VK_DELETE
       return 0;
     }
     if (pEditBox->fpChangeCallback) {
