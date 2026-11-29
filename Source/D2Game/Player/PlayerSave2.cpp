@@ -668,7 +668,7 @@ BOOL __fastcall SaveGolemItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char * *
     }
 
     *(uint16_t*)pWritePtr = 0x666b; // "kf"
-    pWritePtr += 2;
+    pWritePtr += sizeof(uint16_t);
 
     D2UnitStrc* pGolem = PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pUnit, PETTYPE_golem, 1);
     D2UnitStrc* pGolemItem = nullptr;
