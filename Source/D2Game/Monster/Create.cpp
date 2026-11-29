@@ -70,38 +70,25 @@ void __fastcall MONSTER_SetClearPartyFlags(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 static void __fastcall MONSTER_EquipFromClassTable(D2UnitStrc * pUnit) {
-    int nClassId;
-    D2MonEquipEntryStrc sEquipEntry;
-    int bNormalCode;
-    if (!pUnit) {
-      nClassId = -1;
-    } else {
-      nClassId = pUnit->nClassId;
-    }
-
+    int nClassId = !pUnit ? -1 : pUnit->nClassId;
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     int nMonsterLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    uint32_t* pEquipTableEntry = (uint32_t*)&gaMonsterEquipTable[nClassId - 540];
-    for (int nEquipSlotsLeft = 0; nEquipSlotsLeft < 4; nEquipSlotsLeft++) {
-      D2ItemsTxt* pItemsTxt;
-      sEquipEntry.dwItemCode = *pEquipTableEntry;
-      *(uint32_t*)((char*)&sEquipEntry + 4) = pEquipTableEntry[1];
-      pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(sEquipEntry.dwItemCode, &bNormalCode);
+    const D2MonEquipEntryStrc* pEquipTableEntry = (const D2MonEquipEntryStrc*)&gaMonsterEquipTable[nClassId - 540];
+    int bNormalCode;
+    for (int nEquipSlotsLeft = 4; nEquipSlotsLeft; nEquipSlotsLeft--) {
+      D2MonEquipEntryStrc sEquipEntry = *pEquipTableEntry;
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pEquipTableEntry->dwItemCode, &bNormalCode);
       switch (pGame->nDifficulty) {
         case 1:
-          {
-            sEquipEntry.dwItemCode = pItemsTxt->dwUberCode;
-            break;
-          }
+          sEquipEntry.dwItemCode = pItemsTxt->dwUberCode;
+          break;
         case 2:
-          {
-            sEquipEntry.dwItemCode = pItemsTxt->dwUltraCode;
-            break;
-          }
+          sEquipEntry.dwItemCode = pItemsTxt->dwUltraCode;
+          break;
       }
 
       MONSTER_CreateAndEquipItem(pGame, pUnit, &sEquipEntry, nMonsterLevel, QUALITY_MAGIC);
-      pEquipTableEntry += 6;
+      pEquipTableEntry += 3;
     }
 }
 
