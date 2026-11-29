@@ -7981,7 +7981,7 @@ void __fastcall MISSILE_CltDoFn33_TaintedSunControl(D2UnitStrc * pUnit) {
 }; D2_STATIC_GUARD(gaMissile033AngleLookupTableY, "D2Client::UNIT::Missile::MISSILE_CltDoFn33_TaintedSunControl::gaMissile033AngleLookupTableY");
 
     int32_t nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
-    int nSpreadIdx = 0;
+    int nSpreadIdx;
     for (nSpreadIdx = 0; nSpreadIdx < 4; ++nSpreadIdx) {
       if (nCurrentFrame > gaMissile033AngleLookupTableY[nSpreadIdx * 3]) {
         break;
