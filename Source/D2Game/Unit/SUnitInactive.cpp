@@ -997,53 +997,45 @@ static void __stdcall SUNITINACTIVE_RoomInitMonsters(::SGAMEDATA * pGame, D2Room
 // Returns 1 if a monster of class nParam is dead at the given subtile coordinates. First searches live units in the best nearby room for mode-0/death state; then searches the inactive monster record list (flag bit 2 = dead) for the coordinate bucket. Returns 0 if not found. Halts on null pGame/pRoom or zero coordinates.
 // 1.14d mac: 002836a0
 BOOL __fastcall SUNITINACTIVE_CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId) {
-    eAct eActNo;
-    bool bIsDead;
-    D2RoomStrc* pFoundRoom;
-    eD2LevelId eLevelId;
-    D2InactiveUnitListStrc* pInactiveList;
-    BOOL BVar1;
-    D2InactiveMonsterRecordStrc* pInactiveMonster;
-    D2UnitStrc* pUnit;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6da);
       exit(-1);
-    } else if (!pRoom) {
+    }
+
+    if (!pRoom) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6db);
       exit(-1);
-    } else {
-      if (!(nPosX && nPosY)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dc);
-        exit(-1);
-      }
-
-      pFoundRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nPosX, nPosY);
-      eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-      eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
-      if (pFoundRoom || (pFoundRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[eActNo], nPosX, nPosY) , pFoundRoom != 0)) {
-        for (pUnit = pFoundRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-          if (pUnit->eUnitType == UNIT_MONSTER && pUnit->nClassId == nClassId) {
-            BVar1 = SUnit::CheckForModeZeroDeath(pUnit);
-            if (BVar1) {
-              return 1;
-            }
-          }
-        }
-      }
-
-      pInactiveList = SUNITINACTIVE_AllocOrFindInactiveList(pGame, (uint32_t)eActNo, nPosY, 0, nPosX);
-      if (!pInactiveList) {
-        return 0;
-      }
-
-      for (pInactiveMonster = pInactiveList->pInactiveMonsters; pInactiveMonster; pInactiveMonster = pInactiveMonster->pNext) {
-        if (pInactiveMonster->nClassId == nClassId && pInactiveMonster->nTypeFlags & 4) {
-          return 1;
-        }
-      }
-
-      return 0;
     }
+
+    if (!(nPosX && nPosY)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dc);
+      exit(-1);
+    }
+
+    D2RoomStrc* pTargetRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nPosX, nPosY);
+    int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+    if (!pTargetRoom) {
+      pTargetRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[nAct], nPosX, nPosY);
+    }
+
+    if (pTargetRoom) {
+      for (D2UnitStrc* pUnit = pTargetRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+        if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->nClassId == nClassId && SUnit::CheckForModeZeroDeath(pUnit)) {
+          return TRUE;
+        }
+      }
+    }
+
+    D2InactiveUnitListStrc* pInactiveList = SUNITINACTIVE_AllocOrFindInactiveList(pGame, nAct, nPosY, 0, nPosX);
+    if (pInactiveList) {
+      for (D2InactiveMonsterRecordStrc* pInactiveMonster = pInactiveList->pInactiveMonsters; pInactiveMonster; pInactiveMonster = pInactiveMonster->pNext) {
+        if (pInactiveMonster->nClassId == nClassId && (pInactiveMonster->nTypeFlags & 4)) {
+          return TRUE;
+        }
+      }
+    }
+
+    return FALSE;
 }
 
 // @sourcefile .\UNIT\SUnitInactive.cpp
