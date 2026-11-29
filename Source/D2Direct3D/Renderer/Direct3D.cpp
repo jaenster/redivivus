@@ -1532,416 +1532,308 @@ HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, D
 }
 
 BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char * lpDriverName, void * lpContext) {
-    // Static local variables (originally global data)
     static int gnD3DBytesPerPixelDevice1; D2_STATIC_GUARD_BSS(gnD3DBytesPerPixelDevice1, "D2Direct3D::Renderer::Direct3DCallBack::gnD3DBytesPerPixelDevice1");
     static int gnD3DBytesPerPixelDevice0; D2_STATIC_GUARD_BSS(gnD3DBytesPerPixelDevice0, "D2Direct3D::Renderer::Direct3DCallBack::gnD3DBytesPerPixelDevice0");
 
-    // Frame slots -36..-12 are ONE object: &pPrimarySurface is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      IDirectDrawSurface7* pPrimarySurface;
-      IDirectDrawSurface7* pBackBufferSurface;
-      IDirectDraw1* pDirectDraw1;
-      IDirect3DDevice* pEnumDevice;
-      uint8_t* local_14;
-      void* pPrevExceptionRecord;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 24, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    HRESULT hDeviceIdResult;
-    int nDisplayModeIndex;
-    char* pszErrorMsg;
-    char* szDeviceNameDst;
-    DDDEVICEIDENTIFIER2 sDeviceIdentifier;
-    D3DDEVICEDESC sD3DHelDevDesc;
-    DDCAPS_DX7 nDDCapsSize;
-    D3DDEVICEDESC sD3DHalDevDesc;
-    DDSURFACEDESC2 nSurfDescSize;
-    bool bHasUIScreenMode;
-    bool bSupports32BitCutscene;
-    bool bSupportsGameDisplayMode;
-    bool bSupportsUIDisplayMode;
-    char cNameChar;
-    uint32_t dwModeFlags;
-    float fFreeBytes;
-    float fTotalBytes;
-    uint32_t* pdwTotalMemOut;
-    uint32_t* ppMemInterface;
-    uint16_t wGuidData3;
-    DWORD* pDisplayModeIndex;
-    uint32_t nExceptionState;
-    nExceptionState = -1;
-    pfnEHHandlerRoutine pfnSehHandler;
-    pfnSehHandler = SehHandler_6ca520;
-    __frame0.pPrevExceptionRecord = ExceptionList;
-    __frame0.pDirectDraw1 = 0;
-    nDDCapsSize.dwSize = sizeof(nDDCapsSize);
-    ExceptionList = &__frame0.pPrevExceptionRecord;
-    memset(&nDDCapsSize.dwCaps, 0, sizeof(nDDCapsSize) - sizeof(nDDCapsSize.dwSize));
-    __frame0.pPrimarySurface = 0;
-    __frame0.pBackBufferSurface = 0;
-    __frame0.pEnumDevice = 0;
+    IDirectDraw1* pDirectDraw1 = 0;
+    DDCAPS_DX7 sDDCaps = { sizeof(sDDCaps) };
+    IDirectDrawSurface7* pPrimarySurface = 0;
+    IDirectDrawSurface7* pBackBufferSurface = 0;
+    IDirect3DDevice* pEnumDevice = 0;
     g_pDirectDraw7 = 0;
     g_pDirect3D7 = 0;
-    nExceptionState = 0;
-    Fog::Source::SFile::SFILE_GetGlobalPointer();
-    int nEnumDeviceIdx;
-    nEnumDeviceIdx = gnDirect3DDeviceCount;
-    if (gnDirect3DDeviceCount >= 2) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** Exceeded Maximum Display Count (%d >= %d)", gnDirect3DDeviceCount, 2);
-      ExceptionList = __frame0.pPrevExceptionRecord;
-      return 0;
-    }
-
-    int nDeviceNameOffset;
-    nDeviceNameOffset = gnDirect3DDeviceCount * 0x3c0;
-    D2D3DDeviceSlotStrc* pDeviceBlock;
-    pDeviceBlock = gD3DDeviceBlock0 + gnDirect3DDeviceCount;
-    memset(pDeviceBlock, 0, offsetof(D2D3DDeviceSlotStrc, dwAgpMemTotal));
-    if (!lpGUID) {
-      pDeviceBlock->dwFlags |= Fog::BitBuffer::gadwBitMasks[0];
-    } else {
-      pDeviceBlock->dwFlags &= Fog::BitBuffer::gadwInvBitMasks[0];
-      gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data1 = lpGUID->Data1;
-      wGuidData3 = lpGUID->Data3;
-      gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data2 = lpGUID->Data2;
-      gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data3 = wGuidData3;
-      *(uint32_t*)gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data4 = *(uint32_t*)lpGUID->Data4;
-      *(uint32_t*)(gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data4 + 4) = *(uint32_t*)(lpGUID->Data4 + 4);
-    }
-
-    DWORD hResult;
-    hResult = DirectDrawCreate(lpGUID, &__frame0.pDirectDraw1, nullptr);
-    if (hResult) {
-      pszErrorMsg = "Enumeration DirectDrawCreate failed";
-    } else {
-      hResult = __frame0.pDirectDraw1->lpVtbl->QueryInterface((IDirectDraw*)__frame0.pDirectDraw1, (IID*)&IID_IDirectDraw7, (LPVOID*)&g_pDirectDraw7);
-      if (hResult) {
-        pszErrorMsg = "Enumeration failed to get DirectDraw4 interface";
-      } else {
-        __frame0.pDirectDraw1->lpVtbl->Release((IDirectDraw*)__frame0.pDirectDraw1);
-        __frame0.pDirectDraw1 = 0;
-        hDeviceIdResult = g_pDirectDraw7->lpVtbl->GetDeviceIdentifier(g_pDirectDraw7, &sDeviceIdentifier, 0);
-        if (!hDeviceIdResult) {
-          lpDriverName = sDeviceIdentifier.szDescription;
+    try {
+        Fog::Source::SFile::SFILE_GetGlobalPointer();
+        int nDevice = gnDirect3DDeviceCount;
+        if (nDevice >= 2) {
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** Exceeded Maximum Display Count (%d >= %d)", nDevice, 2);
+            return 0;
         }
 
-        strncpy(gD3DDeviceBlock0[nEnumDeviceIdx].szName, lpDriverName, 0x100);
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("\tChecking capabilities of %s...");
-        bSupportsUIDisplayMode = false;
-        if (!hDeviceIdResult) {
-          gD3DDeviceBlock0[nEnumDeviceIdx].dwVendorId = sDeviceIdentifier.dwVendorId;
-          gD3DDeviceBlock0[nEnumDeviceIdx].dwDeviceId = sDeviceIdentifier.dwDeviceId;
-          Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tVendorID = 0x%08x, DeviceID = 0x%08x", sDeviceIdentifier.dwVendorId);
+        D2D3DDeviceSlotStrc* pDevice = &gD3DDeviceBlock0[nDevice];
+        memset(pDevice, 0, offsetof(D2D3DDeviceSlotStrc, dwAgpMemTotal));
+        if (!lpGUID) {
+            pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[0];
+        } else {
+            pDevice->dwFlags &= Fog::BitBuffer::gadwInvBitMasks[0];
+            pDevice->guid = *lpGUID;
+        }
+
+        HRESULT hResult = DirectDrawCreate(lpGUID, &pDirectDraw1, nullptr);
+        if (hResult) {
+            DIRECTD3D_LogError("Enumeration DirectDrawCreate failed", hResult);
+            goto Cleanup;
+        }
+        hResult = pDirectDraw1->lpVtbl->QueryInterface((IDirectDraw*)pDirectDraw1, (IID*)&IID_IDirectDraw7, (LPVOID*)&g_pDirectDraw7);
+        if (hResult) {
+            DIRECTD3D_LogError("Enumeration failed to get DirectDraw4 interface", hResult);
+            goto Cleanup;
+        }
+        pDirectDraw1->lpVtbl->Release((IDirectDraw*)pDirectDraw1);
+        pDirectDraw1 = 0;
+
+        DDDEVICEIDENTIFIER2 sDeviceIdentifier;
+        hResult = g_pDirectDraw7->lpVtbl->GetDeviceIdentifier(g_pDirectDraw7, &sDeviceIdentifier, 0);
+        if (!hResult) {
+            strncpy(pDevice->szName, sDeviceIdentifier.szDescription, 0x100);
+        } else {
+            strncpy(pDevice->szName, lpDriverName, 0x100);
+        }
+        Fog::Src::LogManager::LOGFILE_WriteStringToFile("\tChecking capabilities of %s...", pDevice->szName);
+        if (!hResult) {
+            pDevice->dwVendorId = sDeviceIdentifier.dwVendorId;
+            pDevice->dwDeviceId = sDeviceIdentifier.dwDeviceId;
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tVendorID = 0x%08x, DeviceID = 0x%08x", pDevice->dwVendorId, pDevice->dwDeviceId);
         }
 
         hResult = g_pDirectDraw7->lpVtbl->QueryInterface(g_pDirectDraw7, (IID*)&D3DGuid, (LPVOID*)&g_pDirect3D7);
         if (hResult) {
-          pszErrorMsg = "Failed to get D3D interface";
-        } else {
-          hResult = g_pDirectDraw7->lpVtbl->SetCooperativeLevel(g_pDirectDraw7, ghD3DEnumWindowHandle, 0x11);
-          if (hResult) {
-            pszErrorMsg = "SetCooperativeLevel failed";
-          } else {
-            hResult = g_pDirectDraw7->lpVtbl->EnumDisplayModes(g_pDirectDraw7, 0, nullptr, pDeviceBlock, (void*)RENDERER_D3D_EnumDisplayModeCallback);
-            if (hResult) {
-              pszErrorMsg = "IDirectDraw_EnumDisplayModes";
-            } else {
-              if (!gD3DDeviceBlock0[nEnumDeviceIdx].nModeCount) {
-                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tCouldn\'t find any valid display modes.");
-                goto ReleaseD3DInterfacesCleanup;
-              }
-
-              bSupports32BitCutscene = false;
-              bHasUIScreenMode = false;
-              bSupportsGameDisplayMode = false;
-              for (nDisplayModeIndex = 0; nDisplayModeIndex < gD3DDeviceBlock0[nEnumDeviceIdx].nModeCount; nDisplayModeIndex++) {
-                dwModeFlags = *(uint32_t*)(nDeviceNameOffset + (char*)((char*)&gD3DDeviceBlock0 + 316) + nDisplayModeIndex * 0x14);
-                if (Fog::BitBuffer::gadwBitMasks[2] & dwModeFlags) {
-                  bSupports32BitCutscene = true;
-                }
-                if (Fog::BitBuffer::gadwBitMasks[3] & dwModeFlags) {
-                  bSupportsUIDisplayMode = true;
-                }
-                if (Fog::BitBuffer::gadwBitMasks[0] & dwModeFlags) {
-                  bHasUIScreenMode = true;
-                }
-                if (Fog::BitBuffer::gadwBitMasks[1] & dwModeFlags) {
-                  bSupportsGameDisplayMode = true;
-                }
-              }
-
-              if (bSupports32BitCutscene) {
-                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports 32 bit cutscenes.");
-                pDeviceBlock->dwFlags |= Fog::BitBuffer::gadwBitMasks[7];
-              }
-              if (bSupportsUIDisplayMode) {
-                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports 24 bit cutscenes.");
-                pDeviceBlock->dwFlags |= Fog::BitBuffer::gadwBitMasks[8];
-              }
-              if (!bHasUIScreenMode) {
-                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tCouldn\'t find valid display mode for user interface screens.");
-              }
-              if (!bSupportsGameDisplayMode) {
-                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tCouldn\'t find valid display mode for game screens.");
-                goto ReleaseD3DInterfacesCleanup;
-              }
-              if (!bHasUIScreenMode) {
-                goto ReleaseD3DInterfacesCleanup;
-              }
-
-              pDisplayModeIndex = (DWORD*)(nDeviceNameOffset + (char*)((char*)&gD3DDeviceBlock0 + 296) + gD3DDeviceBlock0[nEnumDeviceIdx].nModeCount * 0x14);
-              hResult = g_pDirectDraw7->lpVtbl->SetDisplayMode(g_pDirectDraw7, *(DWORD*)((char*)pDisplayModeIndex + 8), *(DWORD*)((char*)pDisplayModeIndex + 0xc), *(DWORD*)((char*)pDisplayModeIndex + 4), *(DWORD*)(nDeviceNameOffset + (char*)((char*)&gD3DDeviceBlock0 + 312) + gD3DDeviceBlock0[nEnumDeviceIdx].nModeCount * 0x14), 0);
-              if (hResult) {
-                pszErrorMsg = "IDirectDraw4_SetDisplayMode";
-              } else {
-                nSurfDescSize.dwSize = sizeof(nSurfDescSize);
-                memset(&nSurfDescSize.dwFlags, 0, sizeof(nSurfDescSize) - sizeof(nSurfDescSize.dwSize));
-                nSurfDescSize.dwFlags = 0x21;
-                nSurfDescSize.dwCaps = 0x6218;
-                nSurfDescSize.dwBackBufferCount = 1;
-                hResult = g_pDirectDraw7->lpVtbl->CreateSurface(g_pDirectDraw7, &nSurfDescSize, (void**)&__frame0.pPrimarySurface, nullptr);
-                if (hResult) {
-                  pszErrorMsg = "Failed to create primary surface";
-                } else {
-                  DDSCAPS2 dwGetSurfCaps;
-                  memset(&dwGetSurfCaps, 0, sizeof(dwGetSurfCaps));
-                  dwGetSurfCaps.dwCaps = 4;
-                  hResult = __frame0.pPrimarySurface->lpVtbl->GetAttachedSurface(__frame0.pPrimarySurface, &dwGetSurfCaps, (void**)&__frame0.pBackBufferSurface);
-                  if (hResult) {
-                    pszErrorMsg = "Failed to get backbuffer surface";
-                  } else {
-                    hResult = g_pDirectDraw7->lpVtbl->GetCaps(g_pDirectDraw7, &nDDCapsSize, nullptr);
-                    if (hResult) {
-                      pszErrorMsg = "Failed to get DD4 Caps";
-                    } else {
-                      if (!((uint8_t)nDDCapsSize.dwCaps & 1)) {
-                        Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t appear to support 3D.");
-                        goto ReleaseD3DInterfacesCleanup;
-                      }
-                      if (nDDCapsSize.dwCaps2 & 0x20000) {
-                        pDeviceBlock->dwFlags |= Fog::BitBuffer::gadwBitMasks[4];
-                      } else {
-                        Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t support gamma control.");
-                      }
-                      if (nDDCapsSize.dwCaps2 & 0x100000) {
-                        pDeviceBlock->dwFlags |= Fog::BitBuffer::gadwBitMasks[5];
-                        Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports gamma calibration.");
-                      }
-
-                      g_pDirect3D7->lpVtbl->CreateDevice(g_pDirect3D7, &IID_IDirect3DHALDevice, __frame0.pBackBufferSurface, &__frame0.pEnumDevice, nullptr);
-                      if (!__frame0.pEnumDevice) {
-                        Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t appear to have hardware 3D support");
-                        goto ReleaseD3DInterfacesCleanup;
-                      }
-
-                      sD3DHalDevDesc.dwSize = 0xfc;
-                      sD3DHelDevDesc.dwSize = 0xfc;
-                      hResult = __frame0.pEnumDevice->lpVtbl->GetCaps(__frame0.pEnumDevice, &sD3DHalDevDesc, &sD3DHelDevDesc);
-                      if (hResult) {
-                        RENDERER_DIRECT3D_ErrorLog("Failed to get D3D device caps", hResult);
-                        goto ReleaseD3DInterfacesCleanup;
-                      }
-                      if (!(sD3DHalDevDesc.dwDevCaps & 0x200)) {
-                        Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t support textures in video memory!");
-                        goto ReleaseD3DInterfacesCleanup;
-                      }
-                      if (sD3DHalDevDesc.dpcTriCaps.dwTextureCaps & 0x100) {
-                        Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports non-power of two textures.");
-                      }
-                      if (!((uint8_t)sD3DHalDevDesc.dwFlags & 0x40)) {
-                        Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoes not support triangles!");
-                        goto ReleaseD3DInterfacesCleanup;
-                      }
-                      if (!(sD3DHalDevDesc.dpcTriCaps.dwTextureCaps & 1)) {
-                        Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoes not support perspective correct textures!");
-                      }
-                      if (sD3DHalDevDesc.dpcTriCaps.dwTextureCaps & 0x20) {
-                        Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tRequires square textures!");
-                        pDeviceBlock->dwFlags |= Fog::BitBuffer::gadwBitMasks[2];
-                        goto ReleaseD3DInterfacesCleanup;
-                      }
-                      if ((uint8_t)sD3DHalDevDesc.dpcTriCaps.dwTextureFilterCaps & 0x20) {
-                        pDeviceBlock->dwFlags |= Fog::BitBuffer::gadwBitMasks[3];
-                      } else {
-                        Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t support mipmapping.");
-                      }
-
-                      fFreeBytes = (float)(int)nDDCapsSize.dwVidMemFree;
-                      gD3DDeviceBlock0[nEnumDeviceIdx].nVideoMemTotal = nDDCapsSize.dwVidMemTotal;
-                      gD3DDeviceBlock0[nEnumDeviceIdx].dwVideoMemFree = nDDCapsSize.dwVidMemFree;
-                      if ((int)nDDCapsSize.dwVidMemFree < 0) {
-                        fFreeBytes += 4294967296.0;
-                      }
-
-                      fTotalBytes = (float)(int)nDDCapsSize.dwVidMemTotal;
-                      if ((int)nDDCapsSize.dwVidMemTotal < 0) {
-                        fTotalBytes += 4294967296.0;
-                      }
-
-                      Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tVideo Memory Total= %2.3f MB, Free= %2.3f MB", (double)(fTotalBytes * 9.5367431640625e-7), (double)(fFreeBytes * 9.5367431640625e-7));
-                      pdwTotalMemOut = &gD3DDeviceBlock0[nEnumDeviceIdx].dwTextureMemFree;
-                      DDSCAPS2 dwMemCapsFlags;
-                      memset(&dwMemCapsFlags, 0, sizeof(dwMemCapsFlags));
-                      ppMemInterface = &gD3DDeviceBlock0[nEnumDeviceIdx].dwTextureMemTotal;
-                      dwMemCapsFlags.dwCaps = 0x5000;
-                      hResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &dwMemCapsFlags, (DWORD*)ppMemInterface, (DWORD*)pdwTotalMemOut);
-                      if (hResult) {
-                        pszErrorMsg = "Failed to get available texture memory";
-                      } else {
-                        fFreeBytes = (float)(int)*pdwTotalMemOut;
-                        if ((int)*pdwTotalMemOut < 0) {
-                          fFreeBytes += 4294967296.0;
-                        }
-
-                        fTotalBytes = (float)(int)*ppMemInterface;
-                        if ((int)*ppMemInterface < 0) {
-                          fTotalBytes += 4294967296.0;
-                        }
-
-                        Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tTexture Memory Total= %2.3f MB, Free= %2.3f MB", (double)(fTotalBytes * 9.5367431640625e-7), (double)(fFreeBytes * 9.5367431640625e-7));
-                        pdwTotalMemOut = &gD3DDeviceBlock0[nEnumDeviceIdx].dwLocalMemFree;
-                        dwMemCapsFlags.dwCaps2 = 0;
-                        dwMemCapsFlags.dwCaps3 = 0;
-                        dwMemCapsFlags.dwCaps4 = 0;
-                        ppMemInterface = &gD3DDeviceBlock0[nEnumDeviceIdx].dwLocalMemTotal;
-                        dwMemCapsFlags.dwCaps = 0x10005000;
-                        hResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &dwMemCapsFlags, (DWORD*)ppMemInterface, (DWORD*)pdwTotalMemOut);
-                        if (!hResult) {
-                          fFreeBytes = (float)(int)*pdwTotalMemOut;
-                          if ((int)*pdwTotalMemOut < 0) {
-                            fFreeBytes += 4294967296.0;
-                          }
-
-                          fTotalBytes = (float)(int)*ppMemInterface;
-                          if ((int)*ppMemInterface < 0) {
-                            fTotalBytes += 4294967296.0;
-                          }
-
-                          Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\t\tLocal Total= %2.3f MB, Free= %2.3f MB", (double)(fTotalBytes * 9.5367431640625e-7), (double)(fFreeBytes * 9.5367431640625e-7));
-                          if (!(nDDCapsSize.dwCaps2 & 0x200) || !(sD3DHalDevDesc.dwDevCaps & 0x1000)) {
-                            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\t\tDoes not support texturing from AGP memory.");
-                          } else {
-                            pDeviceBlock->dwFlags |= Fog::BitBuffer::gadwBitMasks[1];
-                            pdwTotalMemOut = &gD3DDeviceBlock0[nEnumDeviceIdx].dwAgpMemFree;
-                            dwMemCapsFlags.dwCaps2 = 0;
-                            dwMemCapsFlags.dwCaps3 = 0;
-                            dwMemCapsFlags.dwCaps4 = 0;
-                            ppMemInterface = &gD3DDeviceBlock0[nEnumDeviceIdx].dwAgpMemTotal;
-                            dwMemCapsFlags.dwCaps = 0x20005000;
-                            hResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &dwMemCapsFlags, (DWORD*)ppMemInterface, (DWORD*)pdwTotalMemOut);
-                            if (hResult) {
-                              DIRECTD3D_LogError("Failed to get available AGP texture memory", hResult);
-                            } else {
-                              fFreeBytes = (float)(int)*pdwTotalMemOut;
-                              if ((int)*pdwTotalMemOut < 0) {
-                                fFreeBytes += 4294967296.0;
-                              }
-
-                              fTotalBytes = (float)(int)*ppMemInterface;
-                              if ((int)*ppMemInterface < 0) {
-                                fTotalBytes += 4294967296.0;
-                              }
-
-                              Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\t\tAGP Total= %2.3f MB, Free= %2.3f MB", (double)(fTotalBytes * 9.5367431640625e-7), (double)(fFreeBytes * 9.5367431640625e-7));
-                            }
-                          }
-
-                          hResult = __frame0.pEnumDevice->lpVtbl->EnumTextureFormats(__frame0.pEnumDevice, D3D_EnumTextureFormatsCallback, (DWORD*)&pDeviceBlock->dwFlags);
-                          if (hResult) {
-                            RENDERER_DIRECT3D_ErrorLog("EnumTextureFormats() failed", hResult);
-                          } else {
-                            if (pDeviceBlock->dwFlags & Fog::BitBuffer::gadwBitMasks[9]) {
-                              Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports 1555 textures.");
-                              if (!gnDirect3DDeviceCount) {
-                                gdwD3DDeviceFlags[2].dwFlags = pDeviceBlock->dwFlags;
-                                gdwD3DDeviceFlags[2].guid.Data1 = gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data1;
-                                gdwD3DDeviceFlags[2].guid.Data2 = gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data2;
-                                gdwD3DDeviceFlags[2].guid.Data3 = gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data3;
-                                *(uint32_t*)((char*)&gdwD3DDeviceFlags[2].guid.Data4 + 4) = *(uint32_t*)(gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data4 + 4);
-                                *(uint32_t*)(char*)&gdwD3DDeviceFlags[2].guid.Data4 = *(uint32_t*)gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data4;
-                                gdwD3DDeviceFlags[2].dwDeviceId = gD3DDeviceBlock0[nEnumDeviceIdx].dwDeviceId;
-                                gdwD3DDeviceFlags[2].dwVendorId = gD3DDeviceBlock0[nEnumDeviceIdx].dwVendorId;
-                                szDeviceNameDst = gD3DDeviceBlock0[nEnumDeviceIdx].szName;
-                                pszErrorMsg = gdwD3DDeviceFlags[2].szName;
-                                do {
-                                  cNameChar = *szDeviceNameDst;
-                                  *pszErrorMsg = cNameChar;
-                                  szDeviceNameDst++;
-                                  pszErrorMsg++;
-                                } while (cNameChar != '\0');
-
-                                gdwD3DDeviceFlags[2].nBytesPerPixel = 2;
-                                gnD3DBytesPerPixelDevice0 = 2;
-                              } else if (gnDirect3DDeviceCount == 1) {
-                                gdwD3DDeviceFlags[3].dwFlags = pDeviceBlock->dwFlags;
-                                gdwD3DDeviceFlags[3].guid.Data1 = gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data1;
-                                gdwD3DDeviceFlags[3].guid.Data2 = gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data2;
-                                gdwD3DDeviceFlags[3].guid.Data3 = gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data3;
-                                *(uint32_t*)(char*)&gdwD3DDeviceFlags[3].guid.Data4 = *(uint32_t*)gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data4;
-                                *(uint32_t*)((char*)&gdwD3DDeviceFlags[3].guid.Data4 + 4) = *(uint32_t*)(gD3DDeviceBlock0[nEnumDeviceIdx].guid.Data4 + 4);
-                                gdwD3DDeviceFlags[3].dwVendorId = gD3DDeviceBlock0[nEnumDeviceIdx].dwVendorId;
-                                gdwD3DDeviceFlags[3].dwDeviceId = gD3DDeviceBlock0[nEnumDeviceIdx].dwDeviceId;
-                                szDeviceNameDst = gD3DDeviceBlock0[nEnumDeviceIdx].szName;
-                                pszErrorMsg = gdwD3DDeviceFlags[3].szName;
-                                do {
-                                  cNameChar = *szDeviceNameDst;
-                                  *pszErrorMsg = cNameChar;
-                                  szDeviceNameDst++;
-                                  pszErrorMsg++;
-                                } while (cNameChar != '\0');
-
-                                gdwD3DDeviceFlags[3].nBytesPerPixel = 2;
-                                gnD3DBytesPerPixelDevice1 = 2;
-                              }
-
-                              gnDirect3DDeviceCount++;
-                              Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tPassed requirements for Diablo II.");
-                            } else {
-                              Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoes not support any of the necessary texture formats!");
-                            }
-                          }
-
-                          goto ReleaseD3DInterfacesCleanup;
-                        }
-
-                        pszErrorMsg = "Failed to get available local texture memory";
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
+            DIRECTD3D_LogError("Failed to get D3D interface", hResult);
+            goto Cleanup;
         }
-      }
+        hResult = g_pDirectDraw7->lpVtbl->SetCooperativeLevel(g_pDirectDraw7, ghD3DEnumWindowHandle, 0x11);
+        if (hResult) {
+            DIRECTD3D_LogError("SetCooperativeLevel failed", hResult);
+            goto Cleanup;
+        }
+        hResult = g_pDirectDraw7->lpVtbl->EnumDisplayModes(g_pDirectDraw7, 0, nullptr, pDevice, (void*)RENDERER_D3D_EnumDisplayModeCallback);
+        if (hResult) {
+            DIRECTD3D_LogError("IDirectDraw_EnumDisplayModes", hResult);
+            goto Cleanup;
+        }
+        if (!pDevice->nModeCount) {
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tCouldn\'t find any valid display modes.");
+            goto Cleanup;
+        }
+
+        BOOL bHasUIMode = FALSE;
+        BOOL bHasGameMode = FALSE;
+        BOOL bHas32BitMode = FALSE;
+        BOOL bHas24BitMode = FALSE;
+        BOOL bInvalid = FALSE;
+        for (int i = 0; i < pDevice->nModeCount; ++i) {
+            if (pDevice->aModes[i].dwModeFlags & Fog::BitBuffer::gadwBitMasks[2]) {
+                bHas32BitMode = TRUE;
+            }
+            if (pDevice->aModes[i].dwModeFlags & Fog::BitBuffer::gadwBitMasks[3]) {
+                bHas24BitMode = TRUE;
+            }
+            if (pDevice->aModes[i].dwModeFlags & Fog::BitBuffer::gadwBitMasks[0]) {
+                bHasUIMode = TRUE;
+            }
+            if (pDevice->aModes[i].dwModeFlags & Fog::BitBuffer::gadwBitMasks[1]) {
+                bHasGameMode = TRUE;
+            }
+        }
+        if (bHas32BitMode) {
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports 32 bit cutscenes.");
+            pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[7];
+        }
+        if (bHas24BitMode) {
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports 24 bit cutscenes.");
+            pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[8];
+        }
+        if (!bHasUIMode) {
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tCouldn\'t find valid display mode for user interface screens.");
+            bInvalid = TRUE;
+        }
+        if (!bHasGameMode) {
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tCouldn\'t find valid display mode for game screens.");
+            goto Cleanup;
+        }
+        if (bInvalid) {
+            goto Cleanup;
+        }
+
+        D2D3DDisplayModeStrc* pMode = &pDevice->aModes[pDevice->nModeCount - 1];
+        hResult = g_pDirectDraw7->lpVtbl->SetDisplayMode(g_pDirectDraw7, pMode->dwWidth, pMode->dwHeight, pMode->dwBitsPerPixel, pMode->dwRefreshRate, 0);
+        if (hResult) {
+            DIRECTD3D_LogError("IDirectDraw4_SetDisplayMode", hResult);
+            goto Cleanup;
+        }
+
+        DDSURFACEDESC2 sSurfaceDesc = { sizeof(sSurfaceDesc) };
+        sSurfaceDesc.dwFlags = 0x21;
+        sSurfaceDesc.dwCaps = 0x6218;
+        sSurfaceDesc.dwBackBufferCount = 1;
+        hResult = g_pDirectDraw7->lpVtbl->CreateSurface(g_pDirectDraw7, &sSurfaceDesc, (void**)&pPrimarySurface, nullptr);
+        if (hResult) {
+            DIRECTD3D_LogError("Failed to create primary surface", hResult);
+            goto Cleanup;
+        }
+
+        DDSCAPS2 sAttachCaps;
+        memset(&sAttachCaps, 0, sizeof(sAttachCaps));
+        sAttachCaps.dwCaps = 4;
+        hResult = pPrimarySurface->lpVtbl->GetAttachedSurface(pPrimarySurface, &sAttachCaps, (void**)&pBackBufferSurface);
+        if (hResult) {
+            DIRECTD3D_LogError("Failed to get backbuffer surface", hResult);
+            goto Cleanup;
+        }
+        hResult = g_pDirectDraw7->lpVtbl->GetCaps(g_pDirectDraw7, &sDDCaps, nullptr);
+        if (hResult) {
+            DIRECTD3D_LogError("Failed to get DD4 Caps", hResult);
+            goto Cleanup;
+        }
+        if (!(sDDCaps.dwCaps & 1)) {
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t appear to support 3D.");
+            goto Cleanup;
+        }
+        if (sDDCaps.dwCaps2 & 0x20000) {
+            pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[4];
+        } else {
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t support gamma control.");
+        }
+        if (sDDCaps.dwCaps2 & 0x100000) {
+            pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[5];
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports gamma calibration.");
+        }
+
+        g_pDirect3D7->lpVtbl->CreateDevice(g_pDirect3D7, &IID_IDirect3DHALDevice, pBackBufferSurface, &pEnumDevice, nullptr);
+        if (!pEnumDevice) {
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t appear to have hardware 3D support");
+            goto Cleanup;
+        }
+
+        D3DDEVICEDESC sHalDesc;
+        D3DDEVICEDESC sHelDesc;
+        sHalDesc.dwSize = sizeof(sHalDesc);
+        sHelDesc.dwSize = sizeof(sHelDesc);
+        hResult = pEnumDevice->lpVtbl->GetCaps(pEnumDevice, &sHalDesc, &sHelDesc);
+        if (hResult) {
+            RENDERER_DIRECT3D_ErrorLog("Failed to get D3D device caps", hResult);
+            goto Cleanup;
+        }
+        if (!(sHalDesc.dwDevCaps & 0x200)) {
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t support textures in video memory!");
+            goto Cleanup;
+        }
+        if (sHalDesc.dpcTriCaps.dwTextureCaps & 0x100) {
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports non-power of two textures.");
+        }
+        if (sHalDesc.dwFlags & 0x40) {
+            if (!(sHalDesc.dpcTriCaps.dwTextureCaps & 1)) {
+                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoes not support perspective correct textures!");
+            }
+            if (sHalDesc.dpcTriCaps.dwTextureCaps & 0x20) {
+                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tRequires square textures!");
+                pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[2];
+                goto Cleanup;
+            }
+            if (sHalDesc.dpcTriCaps.dwTextureFilterCaps & 0x20) {
+                pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[3];
+            } else {
+                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t support mipmapping.");
+            }
+
+            pDevice->nVideoMemTotal = sDDCaps.dwVidMemTotal;
+            pDevice->dwVideoMemFree = sDDCaps.dwVidMemFree;
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tVideo Memory Total= %2.3f MB, Free= %2.3f MB", (uint32_t)pDevice->nVideoMemTotal / 1048576.0f, pDevice->dwVideoMemFree / 1048576.0f);
+
+            DDSCAPS2 sMemCaps;
+            memset(&sMemCaps, 0, sizeof(sMemCaps));
+            sMemCaps.dwCaps = 0x5000;
+            hResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &sMemCaps, (DWORD*)&pDevice->dwTextureMemTotal, (DWORD*)&pDevice->dwTextureMemFree);
+            if (hResult) {
+                DIRECTD3D_LogError("Failed to get available texture memory", hResult);
+                goto Cleanup;
+            }
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tTexture Memory Total= %2.3f MB, Free= %2.3f MB", pDevice->dwTextureMemTotal / 1048576.0f, pDevice->dwTextureMemFree / 1048576.0f);
+
+            memset(&sMemCaps, 0, sizeof(sMemCaps));
+            sMemCaps.dwCaps = 0x10005000;
+            hResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &sMemCaps, (DWORD*)&pDevice->dwLocalMemTotal, (DWORD*)&pDevice->dwLocalMemFree);
+            if (hResult) {
+                DIRECTD3D_LogError("Failed to get available local texture memory", hResult);
+                goto Cleanup;
+            }
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\t\tLocal Total= %2.3f MB, Free= %2.3f MB", pDevice->dwLocalMemTotal / 1048576.0f, pDevice->dwLocalMemFree / 1048576.0f);
+
+            if ((sDDCaps.dwCaps2 & 0x200) && (sHalDesc.dwDevCaps & 0x1000)) {
+                pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[1];
+                memset(&sMemCaps, 0, sizeof(sMemCaps));
+                sMemCaps.dwCaps = 0x20005000;
+                hResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &sMemCaps, (DWORD*)&pDevice->dwAgpMemTotal, (DWORD*)&pDevice->dwAgpMemFree);
+                if (hResult) {
+                    DIRECTD3D_LogError("Failed to get available AGP texture memory", hResult);
+                } else {
+                    Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\t\tAGP Total= %2.3f MB, Free= %2.3f MB", pDevice->dwAgpMemTotal / 1048576.0f, pDevice->dwAgpMemFree / 1048576.0f);
+                }
+            } else {
+                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\t\tDoes not support texturing from AGP memory.");
+            }
+
+            hResult = pEnumDevice->lpVtbl->EnumTextureFormats(pEnumDevice, D3D_EnumTextureFormatsCallback, (DWORD*)&pDevice->dwFlags);
+            if (hResult) {
+                RENDERER_DIRECT3D_ErrorLog("EnumTextureFormats() failed", hResult);
+                goto Cleanup;
+            }
+
+            BOOL bHasTextureFormat = FALSE;
+            if (pDevice->dwFlags & Fog::BitBuffer::gadwBitMasks[9]) {
+                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports 1555 textures.");
+                bHasTextureFormat = TRUE;
+            }
+            if (!bHasTextureFormat) {
+                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoes not support any of the necessary texture formats!");
+                goto Cleanup;
+            }
+
+            if (gnDirect3DDeviceCount == 0) {
+                gdwD3DDeviceFlags[2].dwFlags = pDevice->dwFlags;
+                gdwD3DDeviceFlags[2].guid = pDevice->guid;
+                gdwD3DDeviceFlags[2].dwVendorId = pDevice->dwVendorId;
+                gdwD3DDeviceFlags[2].dwDeviceId = pDevice->dwDeviceId;
+                strcpy(gdwD3DDeviceFlags[2].szName, pDevice->szName);
+                gdwD3DDeviceFlags[2].nBytesPerPixel = 2;
+                gnD3DBytesPerPixelDevice0 = 2;
+            } else if (gnDirect3DDeviceCount == 1) {
+                gdwD3DDeviceFlags[3].dwFlags = pDevice->dwFlags;
+                gdwD3DDeviceFlags[3].guid = pDevice->guid;
+                gdwD3DDeviceFlags[3].dwVendorId = pDevice->dwVendorId;
+                gdwD3DDeviceFlags[3].dwDeviceId = pDevice->dwDeviceId;
+                strcpy(gdwD3DDeviceFlags[3].szName, pDevice->szName);
+                gdwD3DDeviceFlags[3].nBytesPerPixel = 2;
+                gnD3DBytesPerPixelDevice1 = 2;
+            }
+            gnDirect3DDeviceCount++;
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tPassed requirements for Diablo II.");
+        } else {
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoes not support triangles!");
+        }
+    } catch (...) {
+        Fog::Src::LogManager::LOGFILE_WriteStringToFile(" ** Caught a failure in sEnumerateD3DDevices ** ");
+        if (!gnDirect3DDeviceCount) {
+            gdwD3DDeviceFlags[2].nBytesPerPixel = 0;
+        } else if (gnDirect3DDeviceCount == 1) {
+            gdwD3DDeviceFlags[3].nBytesPerPixel = 0;
+        }
     }
 
-    DIRECTD3D_LogError(pszErrorMsg, hResult);
-    ReleaseD3DInterfacesCleanup:
-    /* Cleanup: releases the device/interface objects; reached from 12 failure jumps
-                         and the catch-all continuation. */ nExceptionState = 2;
-    if (__frame0.pEnumDevice) {
-      __frame0.pEnumDevice->lpVtbl->Release(__frame0.pEnumDevice);
-      __frame0.pEnumDevice = 0;
+Cleanup:
+    try {
+        if (pEnumDevice) {
+            pEnumDevice->lpVtbl->Release(pEnumDevice);
+            pEnumDevice = 0;
+        }
+        if (pBackBufferSurface) {
+            pBackBufferSurface = 0;
+        }
+        if (pPrimarySurface) {
+            pPrimarySurface->lpVtbl->Release(pPrimarySurface);
+            pPrimarySurface = 0;
+        }
+        if (g_pDirect3D7) {
+            g_pDirect3D7->lpVtbl->Release(g_pDirect3D7);
+            g_pDirect3D7 = 0;
+        }
+        if (g_pDirectDraw7) {
+            g_pDirectDraw7->lpVtbl->Release(g_pDirectDraw7);
+            g_pDirectDraw7 = 0;
+        }
+    } catch (...) {
+        Fog::Src::LogManager::LOGFILE_WriteStringToFile(" ** Couldn\'t clean up sEnumerateD3DDevices ** ");
     }
-    if (__frame0.pBackBufferSurface) {
-      __frame0.pBackBufferSurface = 0;
-    }
-    if (__frame0.pPrimarySurface) {
-      __frame0.pPrimarySurface->lpVtbl->Release(__frame0.pPrimarySurface);
-      __frame0.pPrimarySurface = 0;
-    }
-    if (g_pDirect3D7) {
-      g_pDirect3D7->lpVtbl->Release(g_pDirect3D7);
-      g_pDirect3D7 = 0;
-    }
-    if (g_pDirectDraw7) {
-      g_pDirectDraw7->lpVtbl->Release(g_pDirectDraw7);
-      g_pDirectDraw7 = 0;
-    }
-
-    ExceptionList = __frame0.pPrevExceptionRecord;
     return 1;
 }
 
