@@ -1038,244 +1038,140 @@ void __fastcall BNDOWNLOAD_InitiateFileDownload(int32_t pDownloadCtx, uint32_t d
 // EDX nDownloadFlags: download context +0x22c (file download) or 2 (patch download); not read here.
 // 1.14d mac: 000527c1
 void __fastcall NET_BNFTP_CLIENT_ProcessFile(int32_t nOpcode, uint32_t nDownloadFlags, uint32_t eFileType, uint32_t pModTime, LPCSTR szSourcePath, char * szDestPath, char * pPoolMgr, void * nSize, int32_t bDeleteSource, int32_t bIsExtraWork) {
-    // Frame slots -4672..-4644 are ONE object: &dwStackPad5 is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint32_t dwStackPad5;
-      uint32_t dwStackPad4;
-      char* dwStackPad3;
-      char* dwStackPad2;
-      void* dwStackPad1;
-      int32_t dwStackPad0;
-      uint32_t dwAuthResult;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 28, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    // Frame slots -4625..-8 are ONE object: &byVersionByte is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    #pragma pack(push, 1)
-    struct __frame1_t {
-      uint8_t byVersionByte;
-      D2MPQFileStrc* archiveFileCtx;
-      SID_C2S_ExtraWork sExtraWork;
-      char szAdMessage[252];
-      char cTempDllPath[260];
-    };
-    #pragma pack(pop)
-    static_assert(sizeof(void*) != 4 || sizeof(__frame1_t) == 4617, "frame group __frame1_t must reproduce the Ghidra frame layout");
-    __frame1_t __frame1;
-    char* pDestPtr;
-    void* _Dst;
-    char* pbFtpEntryEnd;
-    int bOpened;
-    BOOL BVar1;
-    HMODULE hModule;
-    pfnExtraWork pExtraWorkProc;
-    int32_t nOpenResult;
-    uint32_t nIniLen;
-    FILETIME FStack_1224;
-    D2ArchiveStrc* pArchiveHandle;
-    char byScanChar;
-    char* pbStrCursor;
-    LPCSTR szDestPathSave;
-    szDestPathSave = szDestPath;
-    __frame1.archiveFileCtx = (D2MPQFileStrc*)nSize;
     switch (nOpcode) {
-      case -0x7ffffffd:
-        __frame0.dwStackPad5 = eFileType;
-      __frame0.dwStackPad4 = pModTime;
-      if (!szDestPath || (pDestPtr = szDestPath , (pDestPtr = pDestPtr + strlen(pDestPtr) + 1 , pDestPtr == szDestPath + 1))) {
-        __frame0.dwStackPad3 = 0;
-      } else {
-        int nStrLen;
-        nStrLen = (int)strlen(szDestPath);
-        __frame0.dwStackPad3 = (char*)D2_ALLOC_AT((size_t)(nStrLen + 1), ".\\BnDownload.cpp", 0x179);
-        intptr_t nCopyDelta = (intptr_t)__frame0.dwStackPad3 - (intptr_t)szDestPath;
-        do {
-          byScanChar = *szDestPath;
-          szDestPath[nCopyDelta] = byScanChar;
-          szDestPath++;
-        } while (byScanChar != '\0');
-      }
-      if (pPoolMgr) {
-        if (strlen(pPoolMgr) != 0) {
-          int nStrLen2;
-          nStrLen2 = (int)strlen(pPoolMgr);
-          __frame0.dwStackPad2 = (char*)D2_ALLOC_AT((size_t)(nStrLen2 + 1), ".\\BnDownload.cpp", 0x182);
-          pDestPtr = pPoolMgr;
-          do {
-            byScanChar = *pDestPtr;
-            pDestPtr[(intptr_t)__frame0.dwStackPad2 - (intptr_t)pPoolMgr] = byScanChar;
-            pDestPtr++;
-          } while (byScanChar != '\0');
-
-          goto queue_ad;
+      case -0x7ffffffd: {
+        D2BnAdInfoStrc sAdInfo;
+        sAdInfo.nAdId = eFileType;
+        sAdInfo.nExtension = pModTime;
+        char* szFileNameCopy;
+        if (szDestPath && strlen(szDestPath)) {
+          szFileNameCopy = (char*)D2_ALLOC_AT(strlen(szDestPath) + 1, ".\\BnDownload.cpp", 0x179);
+          strcpy(szFileNameCopy, szDestPath);
+        } else {
+          szFileNameCopy = nullptr;
         }
+        sAdInfo.szFileName = szFileNameCopy;
+        char* szUrlCopy;
+        if (pPoolMgr && strlen(pPoolMgr)) {
+          szUrlCopy = (char*)D2_ALLOC_AT(strlen(pPoolMgr) + 1, ".\\BnDownload.cpp", 0x182);
+          strcpy(szUrlCopy, pPoolMgr);
+        } else {
+          szUrlCopy = nullptr;
+        }
+        sAdInfo.szUrl = szUrlCopy;
+        void* pDataCopy;
+        if (bDeleteSource && nSize) {
+          pDataCopy = D2_ALLOC_AT(bDeleteSource, ".\\BnDownload.cpp", 0x18b);
+          memcpy(pDataCopy, nSize, bDeleteSource);
+        } else {
+          pDataCopy = nullptr;
+        }
+        sAdInfo.pData = pDataCopy;
+        sAdInfo.nDataSize = bDeleteSource;
+        BnSend::NET_SID_CLIENT_Send_0x21_DisplayAd(szDestPath, pPoolMgr);
+        char szMessage[512];
+        sprintf(szMessage, "<Received Ad: %s, %s>\n", sAdInfo.szFileName, sAdInfo.szUrl);
+        BNMESSQUEUE_EnqueueString(1, szMessage);
+        BNMESSQUEUE_EnqueueBytes(3, (char*)&sAdInfo, sizeof(sAdInfo));
+        break;
       }
-
-      __frame0.dwStackPad2 = 0;
-      queue_ad:
-      if (!bDeleteSource || !__frame1.archiveFileCtx) {
-        _Dst = 0;
-      } else {
-        _Dst = D2_ALLOC_AT(bDeleteSource, ".\\BnDownload.cpp", 0x18b);
-        memcpy(_Dst, __frame1.archiveFileCtx, bDeleteSource);
-      }
-      __frame0.dwStackPad0 = bDeleteSource;
-      __frame0.dwStackPad1 = _Dst;
-      BnSend::NET_SID_CLIENT_Send_0x21_DisplayAd((char*)szDestPathSave, pPoolMgr);
-      sprintf(__frame1.szAdMessage, "<Received Ad: %s, %s>\n", __frame0.dwStackPad3, __frame0.dwStackPad2);
-      BNMESSQUEUE_EnqueueString(1, __frame1.szAdMessage);
-      BNMESSQUEUE_EnqueueBytes(3, (char*)&__frame0.dwStackPad5, 0x18);
-      return;
-      case -0x7ffffffe:
-        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00881f64);
-      pDestPtr = gbBnetFtpFileTransferActive;
-      byScanChar = gbBnetFtpFileTransferActive[0];
-      while (byScanChar != '\0') {
-        bOpened = _stricmp(pDestPtr, szDestPath);
-        if (!bOpened) {
-          pbFtpEntryEnd = pDestPtr;
-          if (*pDestPtr != '\0') {
-            goto download_next_file;
+      case -0x7ffffffe: {
+        EnterCriticalSection(&lpCriticalSection_00881f64);
+        char* pEntry = gbBnetFtpFileTransferActive;
+        while (*pEntry) {
+          if (!_stricmp(pEntry, szDestPath)) {
+            break;
           }
-
+          pEntry += strlen(pEntry) + 1;
+        }
+        if (!*pEntry || !pEntry[strlen(pEntry) + 1]) {
+          BNDOWNLOAD_ResetState(0x65);
+        } else {
+          char* szNextFile = pEntry + strlen(pEntry) + 1;
+          FILETIME sFileTime = { 0, 0 };
+          BNDOWNLOAD_InitiateFileDownload(-0x7ffffffe, 2, 0, 0, &sFileTime, szNextFile, nullptr);
+        }
+        LeaveCriticalSection(&lpCriticalSection_00881f64);
+        break;
+      }
+      case -0x7fffffff:
+        Debug::DEBUG_Trace("Processing Version file");
+        strcpy(lpFileName_00881c58, szDestPath);
+        break;
+      case -0x7ffffffb:
+        if (bIsExtraWork) {
+          DeleteFileA(szDestPath);
+          break;
+        }
+      case -0x7ffffffa: {
+        D2ArchiveStrc* pArchive = nullptr;
+        D2MPQFileStrc* pLocaleFile = nullptr;
+        HMODULE hModule = nullptr;
+        char szDllPath[260] = "";
+        Debug::DEBUG_Trace("Processing ExtraWork file");
+        if (!Storm::Source::SFile::SFileOpenArchive(szDestPath, nullptr, 0, &pArchive)) {
           break;
         }
 
-        int nStrLen3;
-        nStrLen3 = (int)strlen(pDestPtr);
-        pbStrCursor = pDestPtr + (int)(nStrLen3 + 1);
-        pDestPtr += (int)(nStrLen3 + 1);
-        byScanChar = *pbStrCursor;
-      }
-
-      goto file_list_done;
-      case -0x7fffffff:
-        Debug::DEBUG_Trace("Processing Version file");
-      strcpy((char*)lpFileName_00881c58, szDestPath);
-      return;
-      case -0x7ffffffb:
-        {
-          if (bIsExtraWork) {
-            /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(szDestPath);
-            return;
-          }
-
-          case_0x80000006:
-          pArchiveHandle = 0;
-          __frame1.archiveFileCtx = 0;
-          __frame1.cTempDllPath[0] = '\0';
-          memset(__frame1.cTempDllPath + 1, 0, sizeof(__frame1.cTempDllPath) - sizeof(__frame1.cTempDllPath[0]));
-          Debug::DEBUG_Trace("Processing ExtraWork file");
-          bOpened = Storm::Source::SFile::SFileOpenArchive(szDestPath, nullptr, 0, &pArchiveHandle);
-          if (!bOpened) {
-            return;
-          }
-
-          Storm::Source::SFile::SFileAuthenticateArchive(pArchiveHandle, &__frame0.dwAuthResult);
-          if (!__frame0.dwAuthResult || __frame0.dwAuthResult >= 5) {
-            BVar1 = NET_CopyDllFromArchive(pArchiveHandle, __frame1.cTempDllPath, szDestPath);
-            if (!BVar1) {
-              Debug::DEBUG_Trace("<ERROR: Failed to extract ExtraWork DLL!>");
-            } else {
-              /* LPCSTR lpLibFileName for LoadLibraryA */ hModule = LoadLibraryA(__frame1.cTempDllPath);
-              if (!hModule) {
-                pDestPtr = "<ERROR: Failed to load ExtraWork DLL!>";
-                log_extrawork_error:
-                Debug::DEBUG_Trace(pDestPtr);
-              } else {
-                /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pExtraWorkProc = (pfnExtraWork)GetProcAddress(hModule, "ExtraWork");
-                if (!pExtraWorkProc) {
-                  pDestPtr = "<ERROR: Failed to get address of ExtraWork function!>";
-                  goto log_extrawork_error;
-                }
-
-                nOpenResult = Storm::Source::SFile::SFileOpenFile("data\\local\\use", &__frame1.archiveFileCtx);
-                if (!nOpenResult) {
-                  pDestPtr = "<ERROR: Failed to open game locale file!>";
-                  goto log_extrawork_error;
-                }
-
-                bOpened = Storm::Source::SFile::SFileReadFile(__frame1.archiveFileCtx, &__frame1.byVersionByte, 1, (uint32_t*)&FStack_1224.dwHighDateTime, (LPOVERLAPPED)0x0);
-                if (!bOpened) {
-                  pDestPtr = "<ERROR: Failed to read game locale file!>";
-                  goto log_extrawork_error;
-                }
-                if (FStack_1224.dwHighDateTime != 1) {
-                  pDestPtr = "<ERROR: Failed to read game locale file!>";
-                  goto log_extrawork_error;
-                }
-
-                Storm::Source::SFile::SFileCloseFile(__frame1.archiveFileCtx);
-                memset(&__frame1.sExtraWork, 0, sizeof(SID_C2S_ExtraWork));
-                *(uint32_t*)(char*)&__frame1.sExtraWork.abWorkData = (uint32_t)(uint8_t)__frame1.byVersionByte;
-                __frame1.sExtraWork.wGameType = 1;
-                __frame1.sExtraWork.wLength = 4;
-                bOpened = (*pExtraWorkProc)(&__frame1.sExtraWork);
-                if (!bOpened) {
-                  pDestPtr = "<ERROR: ExtraWork DLL indicated failure!>";
-                  goto log_extrawork_error;
-                }
-
-                BnSend::NET_SID_CLIENT_Send(0x4b, (char*)&__frame1.sExtraWork, __frame1.sExtraWork.wLength + 4);
-              }
-
-              szDestPath = (char*)szDestPathSave;
-              if (hModule) {
-                /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(hModule);
-                szDestPath = (char*)szDestPathSave;
-              }
-            }
+        uint32_t dwAuthResult;
+        Storm::Source::SFile::SFileAuthenticateArchive(pArchive, &dwAuthResult);
+        if (dwAuthResult && dwAuthResult < 5) {
+          Debug::DEBUG_Trace("<ERROR: Failed ExtraWork archive authentication!>");
+        } else if (!NET_CopyDllFromArchive(pArchive, szDllPath, szDestPath)) {
+          Debug::DEBUG_Trace("<ERROR: Failed to extract ExtraWork DLL!>");
+        } else {
+          hModule = LoadLibraryA(szDllPath);
+          pfnExtraWork pExtraWork;
+          uint8_t nLocale;
+          uint32_t nRead;
+          if (!hModule) {
+            Debug::DEBUG_Trace("<ERROR: Failed to load ExtraWork DLL!>");
+          } else if (!(pExtraWork = (pfnExtraWork)GetProcAddress(hModule, "ExtraWork"))) {
+            Debug::DEBUG_Trace("<ERROR: Failed to get address of ExtraWork function!>");
+          } else if (!Storm::Source::SFile::SFileOpenFile("data\\local\\use", &pLocaleFile)) {
+            Debug::DEBUG_Trace("<ERROR: Failed to open game locale file!>");
+          } else if (!Storm::Source::SFile::SFileReadFile(pLocaleFile, &nLocale, 1, &nRead, nullptr)) {
+            Debug::DEBUG_Trace("<ERROR: Failed to read game locale file!>");
+          } else if (nRead != 1) {
+            Debug::DEBUG_Trace("<ERROR: Failed to read game locale file!>");
           } else {
-            Debug::DEBUG_Trace("<ERROR: Failed ExtraWork archive authentication!>");
+            Storm::Source::SFile::SFileCloseFile(pLocaleFile);
+            SID_C2S_ExtraWork sExtraWork;
+            memset(&sExtraWork, 0, sizeof(sExtraWork));
+            sExtraWork.wGameType = 1;
+            sExtraWork.wLength = 4;
+            *(uint32_t*)sExtraWork.abWorkData = nLocale;
+            if (pExtraWork(&sExtraWork)) {
+              BnSend::NET_SID_CLIENT_Send(0x4b, (char*)&sExtraWork, sExtraWork.wLength + 4);
+            } else {
+              Debug::DEBUG_Trace("<ERROR: ExtraWork DLL indicated failure!>");
+            }
           }
-          if (pArchiveHandle) {
-            Storm::Source::SFile::SFileCloseArchive(pArchiveHandle);
-          }
-
-          /* DWORD dwMilliseconds for Sleep */ Sleep(0x32);
-          /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(szDestPath);
-          if (__frame1.cTempDllPath[0] != '\0') {
-            /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(__frame1.cTempDllPath);
-            return;
-          }
-
-          return;
         }
-      case -0x7ffffffa:
-        goto case_0x80000006;
-      default:
-        {
-          return;
+        if (hModule) {
+          FreeLibrary(hModule);
         }
-      case -0x7ffffffc:
+        if (pArchive) {
+          Storm::Source::SFile::SFileCloseArchive(pArchive);
+        }
+        Sleep(50);
+        DeleteFileA(szDestPath);
+        if (szDllPath[0]) {
+          DeleteFileA(szDllPath);
+        }
+        break;
+      }
+      case -0x7ffffffc: {
         Debug::DEBUG_Trace("Processing Bnserver.ini file");
-      nIniLen = Storm::Source::SSTR::SStrLen((char*)nSize);
-      pDestPtr = (char*)Storm::Source::SMem::SMemAlloc(nIniLen + 1, ".\\BnDownload.cpp", 0x23f, 0);
-      Storm::Source::SSTR::SStrCopy(pDestPtr, (char*)__frame1.archiveFileCtx, nIniLen + 1);
-      BNGatewayAccess::UpdateGatewaysFromIni(&BnSend::ActualRealmInfo, pDestPtr);
-      Storm::Source::SMem::SMemFree(pDestPtr, ".\\BnDownload.cpp", 0x245, 0);
-      BNGatewayAccess::SaveAndUnload(&BnSend::ActualRealmInfo);
-      return;
+        uint32_t nLength = Storm::Source::SSTR::SStrLen((char*)nSize);
+        char* szIniText = (char*)Storm::Source::SMem::SMemAlloc(nLength + 1, ".\\BnDownload.cpp", 0x23f, 0);
+        Storm::Source::SSTR::SStrCopy(szIniText, (char*)nSize, nLength + 1);
+        BNGatewayAccess::UpdateGatewaysFromIni(&BnSend::ActualRealmInfo, szIniText);
+        Storm::Source::SMem::SMemFree(szIniText, ".\\BnDownload.cpp", 0x245, 0);
+        BNGatewayAccess::SaveAndUnload(&BnSend::ActualRealmInfo);
+        break;
+      }
     }
-
-    download_next_file:
-    do {
-      byScanChar = *pbFtpEntryEnd;
-      pbFtpEntryEnd++;
-    } while (byScanChar != '\0');
-    if (*pbFtpEntryEnd != '\0') {
-      pDestPtr = pDestPtr + strlen(pDestPtr) + 1;
-      FStack_1224.dwLowDateTime = 0;
-      FStack_1224.dwHighDateTime = 0;
-      BNDOWNLOAD_InitiateFileDownload(-0x7ffffffe, 2, 0, 0, &FStack_1224, pDestPtr, nullptr);
-    } else {
-      file_list_done:
-      BNDOWNLOAD_ResetState(0x65);
-    }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00881f64);
 }
 
 // 1.14d mac: 00054562
