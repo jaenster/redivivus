@@ -324,67 +324,46 @@ namespace D2Game::Objects::ObjectsMode {
 // Drives day/night state transitions for ambient objects (e.g. torches, braziers). For class 399 objects, advances their animation frame using a seeded RNG and schedules the next frame event. For all others, queries the current period-of-day from the act environment: period 0 (night) activates the object and schedules re-check in 1000 frames; periods 1-2 (day transitions) schedule re-check in 600 frames; day period deactivates the object. Called per-game-tick by the object-mode update path.
 // 1.14d mac: 001eedfd
 void __fastcall OBJMODE_UpdateDayNightState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom;
-    D2SeedStrc* pSeed;
-    D2ObjectsTxt* pObjTxt;
-    eCollisionFlags eCollFlags;
-    uint32_t sNewSeed;
-    if (!pUnit) {
-      eCollFlags = COLLIDE_NONE;
-    } else {
-      eD2ObjectAnimMode eAnimMode;
-      eCollFlags = pUnit->eAnimMode.eMissileCollision;
-      if (pUnit->nClassId == 399) {
-        eAnimMode = (uint16_t)pUnit->eAnimMode.ePlayerMode;
-        switch (eAnimMode) {
-          default:
-            {
-              return;
-            }
-          case eD2ObjectAnimMode_ns::Neutral:
-            case Opened:
-              {
-                pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-                pSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
-                sNewSeed = D2_SeedRoll(pSeed);
-                GAME::Event::SetEvent(pGame, pUnit, 8, sNewSeed % 0xfa + 0x19 + pGame->dwGameFrame, 0, 0);
-                D2Common::Units::ChangeAnimMode(pUnit, 1);
-                pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
-                GAME::Event::SetEvent(pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);
-                return;
-              }
-        }
-      }
-    }
-
-    int32_t nPeriod = D2Common::Environment::DRLGENV_GetPeriodOfDayFromAct(pGame->pAct[0], nullptr);
-    if (nPeriod) {
-      if (nPeriod >= 0x1 && nPeriod <= 0x3) {
-        if (eCollFlags == COLLIDE_NONE) {
-          D2Common::Units::ChangeAnimMode(pUnit, 1);
-          if (!pUnit) {
-            nPeriod = -1;
-          } else {
-            nPeriod = pUnit->nClassId;
+    const int nMode = !pUnit ? 0 : pUnit->eAnimMode.eObjectMode;
+    if (pUnit && pUnit->nClassId == 399) {
+      switch ((uint16_t)nMode) {
+        case eD2ObjectAnimMode_ns::Neutral:
+        case Opened:
+          {
+            D2SeedStrc* pSeed = ObjectsRgn::GetObjectControlSeed(pGame, D2Common::Units::UNITS_GetRoom(pUnit));
+            GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + (uint32_t)D2_SeedRoll(pSeed) % 250 + 25, 0, 0);
+            D2Common::Units::ChangeAnimMode(pUnit, 1);
+            D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pUnit ? -1 : pUnit->nClassId);
+            GAME::Event::SetEvent(pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame + 1, 0, 0);
+            break;
           }
-
-          pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nPeriod);
-          GAME::Event::SetEvent(pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);
-        }
-
-        GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + 1000, 0, 0);
-        return;
       }
-
-      GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + 600, 0, 0);
       return;
     }
-    if (eCollFlags == COLLIDE_BLOCK_MISSILE || eCollFlags == COLLIDE_BLOCK_PLAYER) {
-      D2Common::Units::ChangeAnimMode(pUnit, 0);
-    }
 
-    GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + 1000, 0, 0);
-    return;
+    switch (D2Common::Environment::DRLGENV_GetPeriodOfDayFromAct(pGame->pAct[0], nullptr)) {
+      case 0:
+        if ((uint16_t)nMode == 2 || (uint16_t)nMode == 1) {
+          D2Common::Units::ChangeAnimMode(pUnit, 0);
+        }
+        GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + 1000, 0, 0);
+        return;
+
+      case 1:
+      case 2:
+      case 3:
+        if (!(uint16_t)nMode) {
+          D2Common::Units::ChangeAnimMode(pUnit, 1);
+          D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pUnit ? -1 : pUnit->nClassId);
+          GAME::Event::SetEvent(pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame + 1, 0, 0);
+        }
+        GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + 1000, 0, 0);
+        return;
+
+      default:
+        GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + 600, 0, 0);
+        return;
+    }
 }
 
 // 1.14d mac: 001ef192
