@@ -53,6 +53,7 @@ uint32_t __stdcall FOG_EvaluateCalcExpression(uint32_t * pFormula, int nFormulaS
 int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pbByteCodeOutput, int nMaxOutputSize, CalcGetKeyWordToNumber_t pDescTable, CalcGetFunctionParameterCount_t pOpcodeInfo, CalcGetLinkerIndex_t pfnGetLinkerIndex);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
+int __fastcall SKILLS_PopValue(int * pValueStack);
 // *pTokenType out is eD2SkillCalcToken:
 // 0=TOKEN_PAREN_OPEN '(' 1=TOKEN_PAREN_CLOSE ')' 2=TOKEN_COMMA ',' 3=TOKEN_PLUS '+'
 // 4=TOKEN_MINUS '-' 5=TOKEN_ASTERISK '*' 6=TOKEN_SLASH '/' 7=TOKEN_QUESTION_MARK '?'
