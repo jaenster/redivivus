@@ -5199,238 +5199,191 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
 // Draw UI label showing unit name/life under mouse cursor during gameplay
 // 1.14d mac: 000f5e90
 void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
-    // The values VC8 kept in pLevelTxtResult's one frame slot, one member each: a frame object reaches the slot.
-    union pLevelTxtResult_u {
-      D2LevelsTxt* pLevelsTxt;
-      int32_t nLevelTxtResult;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(pLevelTxtResult_u) == 4, "pLevelTxtResult_u must stay one 4-byte frame slot");
-    // Frame slots -1056..-4 are ONE object: &wszWarpName is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint16_t wszWarpName;
-      uint8_t aWarpNameBuf[142];
-      uint8_t wszObjBuf[256];
-      uint16_t wszObjectName;
-      uint8_t aObjectNameBuf[254];
-      char szTooltipBuf[128];
-      uint16_t wszNameBuf[130];
-      pLevelTxtResult_u pLevelTxtResult;
-      int nScreenX;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 1052, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int32_t nX;
-    int32_t nY;
-    int nClassId;
-    D2MonStatsTxt* pMonStats;
-    BOOL bHasInteract;
-    D2ObjectsTxt* pObjectTxt;
-    char* pszTooltip;
-    char* pszTooltipScan;
-    eD2LevelId eCurrentRoomLevel;
-    D2LevelsTxt* pLevelTxt;
-    D2RoomStrc* pRoom;
-    D2LvlWarpTxt* pShadow;
-    uint16_t* pwszTemp;
-    int nWarpTooltipY;
-    uint16_t wszLevelNameBuf[256];
-    uint8_t byObjSubClass;
-    char cTooltipChar;
-    uint32_t nObjClassId;
-    uint32_t nResult;
-    nResult = Path::DRAW_GetTypeOfBorder();
-    if (nResult == 3) {
+    if (Path::DRAW_GetTypeOfBorder() == 3) {
       return;
     }
     if (!pUnit) {
       return;
     }
-    if (pUnit->eUnitType == UNIT_WARP) {
-      D2UnitStrc* pPlayer;
-      pPlayer = UNIT::Player::GetPlayerUnit_UI();
-      nX = D2Common::Collision::GetCollisionDistance(pUnit, pPlayer);
-      if (nX > 100) {
-        return;
-      }
+
+    int nUnitType = pUnit ? pUnit->eUnitType : UNIT_COUNT;
+    if (nUnitType == UNIT_WARP && D2Common::Collision::GetCollisionDistance(pUnit, UNIT::Player::GetPlayerUnit_UI()) > 100) {
+      return;
     }
-
-    nResult = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    if (nResult) {
-      nX = D2Common::Units::GetPrecisionX(pUnit);
-      nY = D2Common::Units::GetPrecisionY(pUnit);
-      nResult = D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nX, nY);
-      if (!nResult) {
+    if (D2gfx::D2GFX::D2GFX_IsPerspectiveActive()) {
+      int nPrecisionX = D2Common::Units::GetPrecisionX(pUnit);
+      int nPrecisionY = D2Common::Units::GetPrecisionY(pUnit);
+      if (!D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
         return;
       }
 
-      D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nX, nY, 0, &__frame0.nScreenX, &__frame0.pLevelTxtResult.nLevelTxtResult);
-      nResult = Path::DRAW_GetTypeOfBorder();
-      switch (nResult) {
+      int nScreenX;
+      int nScreenY;
+      D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nScreenX, &nScreenY);
+      switch (Path::DRAW_GetTypeOfBorder()) {
         case 1:
-          {
-            nClassId = -(ScreenSizeX / 4);
-            __frame0.nScreenX += nClassId;
-            break;
-          }
+          nScreenX -= ScreenSizeX / 4;
+          break;
         case 2:
-          {
-            nClassId = ScreenSizeX / 4;
-            __frame0.nScreenX += nClassId;
-            break;
-          }
+          nScreenX += ScreenSizeX / 4;
+          break;
       }
 
-      gnMercenaryHealthBarScreenY = __frame0.pLevelTxtResult.nLevelTxtResult + 0x10;
-      nHealthBarScreenX = __frame0.nScreenX;
+      nHealthBarScreenX = nScreenX;
+      gnMercenaryHealthBarScreenY = nScreenY + 0x10;
     } else {
-      nX = D2Common::Units::GetScreenX(pUnit);
-      nY = Path::DRAW_GetWorldOffsetX();
-      nHealthBarScreenX = nX - nY;
-      nX = D2Common::Units::GetScreenY(pUnit);
-      nY = Path::DRAW_GetWorldOffsetY();
-      gnMercenaryHealthBarScreenY = nX - nY;
+      nHealthBarScreenX = D2Common::Units::GetScreenX(pUnit) - Path::DRAW_GetWorldOffsetX();
+      gnMercenaryHealthBarScreenY = D2Common::Units::GetScreenY(pUnit) - Path::DRAW_GetWorldOffsetY();
     }
 
     switch (pUnit->eUnitType) {
-      case UNIT_PLAYER:
-        Fog::File::CONTAINER_InitializeBuffer(__frame0.wszNameBuf, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      UI_FormatPlayerNameAndStatus(pUnit, __frame0.wszNameBuf, 0x80, &__frame0.nScreenX, (int*)&__frame0.pLevelTxtResult.nLevelTxtResult);
-      D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(__frame0.wszNameBuf, nHealthBarScreenX, gnMercenaryHealthBarScreenY - 0x48, __frame0.nScreenX, 1, __frame0.pLevelTxtResult.nLevelTxtResult);
-      return;
-      case UNIT_ITEM:
-        if (!Draw::GFX_bShowUIFlag.AltShowItems) {
-          UI_FormatItemNameWithQuality(pUnit, nullptr, 0);
-          return;
-        }
-      break;
-      case UNIT_MONSTER:
-        nClassId = pUnit->nClassId;
-      if (nClassId == 0x1a1 || nClassId == 0x1a2) {
-        pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
-        if (!pMonStats) {
-          gU16ImmunityStringBuffer2[0] = 0;
-          gU16ImmunityStringBuffer1[0] = 0;
-          gnMonsterHealthBarValue[0] = 0;
-          return;
-        }
-
-        pwszTemp = D2Lang::StrTable::strtable::GetLocaleString(pMonStats->NameStr);
-        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, pwszTemp);
-      } else {
-        nResult = D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC);
-        if (!nResult) {
-          if (nClassId == 0x164) {
-            __frame0.nScreenX = 3;
-            Fog::File::CONTAINER_InitializeBuffer(__frame0.wszNameBuf, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-            __frame0.pLevelTxtResult.nLevelTxtResult = 0x0;
-            nResult = UI_GetRosterPlayerInfoForDisplay(__frame0.wszNameBuf, (int*)&__frame0.pLevelTxtResult.nLevelTxtResult, &__frame0.nScreenX, pUnit);
-            if (nResult) {
-              if (__frame0.nScreenX == 3) {
-                return;
-              }
-
-              D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(__frame0.wszNameBuf, nHealthBarScreenX, gnMercenaryHealthBarScreenY - 0x48, __frame0.nScreenX, 1, __frame0.pLevelTxtResult.nLevelTxtResult);
-              return;
-            }
-          }
-
-          DRAW_MonsterHealthBar(pUnit);
-          return;
-        }
+      case UNIT_PLAYER: {
+        uint16_t wszName[0x80];
+        Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        int nHpBarValue;
+        int bIsPartied;
+        UI_FormatPlayerNameAndStatus(pUnit, wszName, 0x80, &bIsPartied, &nHpBarValue);
+        D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY - 0x48, bIsPartied, 1, nHpBarValue);
+        return;
       }
+      case UNIT_ITEM:
+        if (Draw::GFX_bShowUIFlag.AltShowItems) {
+          return;
+        }
 
-      UI_ShowMonsterNameBar(0, pUnit);
-      gU16ImmunityStringBuffer1[0] = 0;
-      gU16ImmunityStringBuffer2[0] = 0;
-      gnMonsterHealthBarValue[0] = 0;
-      return;
-      case UNIT_OBJECT:
-        Fog::File::CONTAINER_InitializeBuffer(__frame0.wszObjBuf, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(wszLevelNameBuf, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      __frame0.wszObjectName = L'\0';
-      Fog::File::CONTAINER_InitializeBuffer(__frame0.aObjectNameBuf, 2, 0x7f, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      bHasInteract = npcmenu::GetInteractedUnitGuid((int*)&__frame0.pLevelTxtResult.pLevelsTxt);
-      if (!bHasInteract) {
-        nResult = Text::TEXT_IsScrollingTextActive();
-        if (nResult != 1) {
-          pwszTemp = UNIT::CUnit::GetName(pUnit);
-          nObjClassId = pUnit->nClassId;
-          __frame0.nScreenX = D2Common::Units::GetNameOffsetFromObject(pUnit);
-          pObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine((uint16_t)nObjClassId);
-          byObjSubClass = pObjectTxt->SubClass;
-          if (byObjSubClass & 4) {
-            Fog::File::CONTAINER_InitializeBuffer(__frame0.wszNameBuf, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-            pwszTemp = CLIENT_GetLevelNameByLevelId((eD2LevelId)pUnit->pUnitData.pUnitDataObject->nShrineId);
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(&__frame0.wszObjectName, pwszTemp);
-            if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
-              pszTooltip = GAME::Roster::GetPortalOwnerName(pUnit->nUnitGUID);
-              if (!pszTooltip) {
-                pszTooltipScan = UNIT::Object::OBJECT_GetOwnerName(pUnit);
-                pszTooltip = pszTooltipScan + 1;
-                pszTooltipScan = pszTooltipScan + strlen(pszTooltipScan) + 1;
-                if (pszTooltipScan == pszTooltip) {
-                  goto show_portal_tooltip;
+        UI_FormatItemNameWithQuality(pUnit, nullptr, 0);
+        return;
+      case UNIT_MONSTER: {
+        int nClassId = pUnit->nClassId;
+        if (nClassId != 0x1a1 && nClassId != 0x1a2) {
+          if (!D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
+            if (nClassId == 0x164) {
+              int bIsPartied = 3;
+              uint16_t wszName[0x80];
+              Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+              int nHpBarValue = 0;
+              if (UI_GetRosterPlayerInfoForDisplay(wszName, &nHpBarValue, &bIsPartied, pUnit)) {
+                if (bIsPartied == 3) {
+                  return;
                 }
 
-                pszTooltip = UNIT::Object::OBJECT_GetOwnerName(pUnit);
+                D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY - 0x48, bIsPartied, 1, nHpBarValue);
+                return;
               }
-
-              sprintf(__frame0.szTooltipBuf, " (%s) ", pszTooltip);
-              D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(__frame0.wszNameBuf, __frame0.szTooltipBuf, 0x80);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(&__frame0.wszObjectName, __frame0.wszNameBuf);
             }
 
-            show_portal_tooltip:
-            D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(&__frame0.wszObjectName, nHealthBarScreenX, gnMercenaryHealthBarScreenY + __frame0.nScreenX, 0, 1);
+            DRAW_MonsterHealthBar(pUnit);
             return;
           }
-          if (!(byObjSubClass & 0x80)) {
-            if (!(byObjSubClass & 0x40)) {
-              D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszTemp, nHealthBarScreenX, gnMercenaryHealthBarScreenY + __frame0.nScreenX, 0, 1);
-              return;
-            }
 
-            pwszTemp = UNIT::CUnit::GetName(pUnit);
-            pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-            if (pRoom) {
-              eCurrentRoomLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-              pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eCurrentRoomLevel);
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLevelNameBuf, pwszTemp);
-              pwszTemp = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszLevelNameBuf, pwszTemp);
-              pwszTemp = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszLevelNameBuf, pwszTemp);
-              pwszTemp = D2Lang::StrTable::strtable::STRTABLE_GetStringByKey((uint8_t*)pLevelTxt->LevelName);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszLevelNameBuf, pwszTemp);
-              D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszLevelNameBuf, nHealthBarScreenX, gnMercenaryHealthBarScreenY + __frame0.nScreenX, 0, 1);
-              return;
-            }
+          UI_ShowMonsterNameBar(0, pUnit);
+        } else {
+          D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
+          if (pMonStats) {
+            D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(pMonStats->NameStr));
+            UI_ShowMonsterNameBar(0, pUnit);
           }
         }
+
+        gU16ImmunityStringBuffer1[0] = 0;
+        gU16ImmunityStringBuffer2[0] = 0;
+        gnMonsterHealthBarValue[0] = 0;
+        return;
       }
+      case UNIT_OBJECT: {
+        uint16_t wszOwner[0x80];
+        Fog::File::CONTAINER_InitializeBuffer(wszOwner, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        uint16_t wszLine[0x100];
+        Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        uint16_t wszText[0x80];
+        wszText[0] = L'\0';
+        Fog::File::CONTAINER_InitializeBuffer(wszText + 1, 2, 0x7f, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        int nInteractGuid;
+        if (npcmenu::GetInteractedUnitGuid(&nInteractGuid)) {
+          return;
+        }
+        if (Text::TEXT_IsScrollingTextActive() == 1) {
+          return;
+        }
 
-      break;
-      case UNIT_WARP:
-        pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      eCurrentRoomLevel = D2Common::DUNGEON::Dungeon::GetWarpDestinationLevel(pRoom, pUnit->nClassId);
-      __frame0.pLevelTxtResult.pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eCurrentRoomLevel);
-      if (__frame0.pLevelTxtResult.pLevelsTxt) {
-        pShadow = D2Common::DUNGEON::Dungeon::DUNGEON_GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
-        if (pShadow) {
-          nClassId = ((uint32_t)pShadow->SelectDX >> 1) + pShadow->SelectX + nHealthBarScreenX;
-          nWarpTooltipY = ((uint32_t)pShadow->SelectDY >> 1) + pShadow->SelectY + gnMercenaryHealthBarScreenY;
-          __frame0.wszWarpName = L'\0';
-          Fog::File::CONTAINER_InitializeBuffer(__frame0.aWarpNameBuf, 2, 199, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-          pwszTemp = __frame0.pLevelTxtResult.pLevelsTxt->wszLevelWarp;
-          if (eCurrentRoomLevel == LEVEL_DenOfEvil) {
-            nResult = GetQuestAvailabilityByIndex(0, 1);
-            pwszTemp = D2Lang::StrTable::strtable::GetLocaleString(nResult ? 0x13de : 0x13dd);
+        uint16_t* pwszName = UNIT::CUnit::GetName(pUnit);
+        int nObjectClassId = pUnit->nClassId;
+        int nNameOffset = D2Common::Units::GetNameOffsetFromObject(pUnit);
+        uint8_t nSubClass = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine((uint16_t)nObjectClassId)->SubClass;
+        if (nSubClass & 4) {
+          uint16_t wszPortalOwner[0x80];
+          Fog::File::CONTAINER_InitializeBuffer(wszPortalOwner, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, CLIENT_GetLevelNameByLevelId((eD2LevelId)pUnit->pUnitData.pUnitDataObject->nShrineId));
+          if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+            char szOwner[0x80];
+            char* pszOwnerName = GAME::Roster::GetPortalOwnerName(pUnit->nUnitGUID);
+            if (pszOwnerName) {
+              sprintf(szOwner, " (%s) ", pszOwnerName);
+              D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszPortalOwner, szOwner, 0x80);
+              D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszPortalOwner);
+            } else if (strlen(UNIT::Object::OBJECT_GetOwnerName(pUnit))) {
+              sprintf(szOwner, " (%s) ", UNIT::Object::OBJECT_GetOwnerName(pUnit));
+              D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszPortalOwner, szOwner, 0x80);
+              D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszPortalOwner);
+            }
           }
 
-          D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(&__frame0.wszWarpName, pwszTemp, 199);
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(&__frame0.wszWarpName, nClassId, nWarpTooltipY, 0, 1);
+          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszText, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
+          return;
         }
+        if (nSubClass & 0x80) {
+          return;
+        }
+        if (nSubClass & 0x40) {
+          uint16_t* pwszObjectName = UNIT::CUnit::GetName(pUnit);
+          D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+          if (!pRoom) {
+            return;
+          }
+
+          D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine, pwszObjectName);
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, D2Lang::StrTable::strtable::STRTABLE_GetStringByKey((uint8_t*)pLevelsTxt->LevelName));
+          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszLine, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
+          return;
+        }
+
+        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
+        return;
+      }
+      case UNIT_WARP: {
+        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        int nWarpClassId = pUnit->nClassId;
+        eD2LevelId eDestLevel = D2Common::DUNGEON::Dungeon::GetWarpDestinationLevel(pRoom, nWarpClassId);
+        D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eDestLevel);
+        if (!pLevelsTxt) {
+          return;
+        }
+
+        D2LvlWarpTxt* pLvlWarpTxt = D2Common::DUNGEON::Dungeon::DUNGEON_GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
+        if (!pLvlWarpTxt) {
+          return;
+        }
+
+        int nX = ((uint32_t)pLvlWarpTxt->SelectDX >> 1) + pLvlWarpTxt->SelectX + nHealthBarScreenX;
+        int nY = ((uint32_t)pLvlWarpTxt->SelectDY >> 1) + pLvlWarpTxt->SelectY + gnMercenaryHealthBarScreenY;
+        uint16_t wszWarpName[200];
+        wszWarpName[0] = L'\0';
+        Fog::File::CONTAINER_InitializeBuffer(wszWarpName + 1, 2, 199, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        uint16_t* pwszWarpName = pLevelsTxt->wszLevelWarp;
+        if (eDestLevel == LEVEL_DenOfEvil) {
+          if (GetQuestAvailabilityByIndex(0, 1)) {
+            pwszWarpName = D2Lang::StrTable::strtable::GetLocaleString(0x13de);
+          } else {
+            pwszWarpName = D2Lang::StrTable::strtable::GetLocaleString(0x13dd);
+          }
+        }
+
+        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszWarpName, pwszWarpName, 199);
+        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszWarpName, nX, nY, 0, 1);
+        return;
       }
     }
 }
@@ -6945,7 +6898,7 @@ static inline int UI_GetConfigListTop() {
 }
 
 // 1.14d mac: 000cd820
-static int UI_IsMouseOnUpArrow(int32_t nMouseX, int32_t nMouseY) {
+static inline int UI_IsMouseOnUpArrow(int32_t nMouseX, int32_t nMouseY) {
     if (nMouseX >= UI_GetConfigPanelRight() - 0x1f && nMouseX <= UI_GetConfigPanelRight() - 0x12) {
       const int nTop = UI_GetConfigListTop();
       if (nMouseY >= nTop + 0x23 && nMouseY <= nTop + 0x2f) {
@@ -6957,7 +6910,7 @@ static int UI_IsMouseOnUpArrow(int32_t nMouseX, int32_t nMouseY) {
 }
 
 // 1.14d mac: 000cd89c
-static int UI_IsMouseOnDownArrow(int32_t nMouseX, int32_t nMouseY) {
+static inline int UI_IsMouseOnDownArrow(int32_t nMouseX, int32_t nMouseY) {
     if (nMouseX >= UI_GetConfigPanelRight() - 0x1f && nMouseX <= UI_GetConfigPanelRight() - 0x12) {
       const int nTop = UI_GetConfigListTop();
       if (nMouseY >= nTop + 0x125 && nMouseY <= nTop + 0x131) {
@@ -7398,212 +7351,119 @@ void __fastcall CONTROLCONFIG_OnToggleUI(int32_t bClose) {
     CONTROLCONFIG_CalculateColumnBounds();
 }
 
+// The control-config panel geometry.
+#define UI_CONFIG_PANEL_LEFT ((ScreenSizeX - 0x26c) / 2)
+#define UI_CONFIG_PANEL_TOP ((WindowSizeY - 0x1a4) / 2)
+#define UI_CONFIG_PANEL_RIGHT (UI_CONFIG_PANEL_LEFT + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2))
+#define UI_CONFIG_PANEL_BOTTOM (UI_CONFIG_PANEL_TOP + 0x171)
+#define UI_CONFIG_PANEL_HEIGHT (UI_CONFIG_PANEL_BOTTOM - UI_CONFIG_PANEL_TOP)
+
 // 1.14d mac: 000cc803
 void __stdcall DRAW_ConfigControlsMenu() {
     // Static local variables (originally global data)
-    static int gnUICtrlConfigAnimationFrame; D2_STATIC_GUARD_BSS(gnUICtrlConfigAnimationFrame, "D2Client::UI::ui::DRAW_ConfigControlsMenu::gnUICtrlConfigAnimationFrame");
+    static uint32_t gnUICtrlConfigAnimationFrame; D2_STATIC_GUARD_BSS(gnUICtrlConfigAnimationFrame, "D2Client::UI::ui::DRAW_ConfigControlsMenu::gnUICtrlConfigAnimationFrame");
     static int gnUICtrlConfigLastMouseY; D2_STATIC_GUARD_BSS(gnUICtrlConfigLastMouseY, "D2Client::UI::ui::DRAW_ConfigControlsMenu::gnUICtrlConfigLastMouseY");
     static int gnUICtrlConfigLastMouseX; D2_STATIC_GUARD_BSS(gnUICtrlConfigLastMouseX, "D2Client::UI::ui::DRAW_ConfigControlsMenu::gnUICtrlConfigLastMouseX");
 
-    int nTmpWidth;
-    uint16_t* pwLocaleStr;
-    int32_t nColor_lcl;
-    DWORD dwTickCount;
-    uint16_t wStrId;
-    uint32_t nColByteOff;
-    int nLeftEdge2;
-    D2GfxDataStrc sGfxData;
-    RECT rcFrame;
-    int nRowYOff;
-    int nLoopIter;
-    int nRowIndex;
-    int nLeftEdge;
-    int bShowKeyBind;
-    BOOL bBold;
-    int nTmpX;
-    nTmpX = Cursor::GetMouseX();
-    int nMouseX;
-    nMouseX = nTmpX;
-    int nTmpY;
-    nTmpY = Cursor::GetMouseY();
-    int nMouseY;
-    nMouseY = nTmpY;
+    int nMouseX = Cursor::GetMouseX();
+    int nMouseY = Cursor::GetMouseY();
     UI_InitializeStatDescriptionPointers();
-    if (gnUICtrlConfigLastMouseX != nTmpX || gnUICtrlConfigLastMouseY != nTmpY || gnUICtrlConfigMouseButtonState) {
-      gnUICtrlConfigLastMouseX = nTmpX;
-      gnUICtrlConfigLastMouseY = nTmpY;
-      UI_UpdateConfigControlsState(nTmpX, nTmpY);
+    if (gnUICtrlConfigLastMouseX != nMouseX || gnUICtrlConfigLastMouseY != nMouseY || gnUICtrlConfigMouseButtonState) {
+      gnUICtrlConfigLastMouseX = nMouseX;
+      gnUICtrlConfigLastMouseY = nMouseY;
+      UI_UpdateConfigControlsState(nMouseX, nMouseY);
     }
 
-    int32_t nPrevFont;
-    nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
-    nTmpY = (ScreenSizeX - 0x26c) / 2;
-    Engine::Gfx::D2GFX_DrawSolidRectExBySize(nTmpY, (WindowSizeY - 0x1a4) / 2, ScreenSizeX + nTmpY * -2, 0x171, 0, DRAW_TRANSPARENT);
-    rcFrame.left = (ScreenSizeX - 0x26c) / 2;
-    rcFrame.bottom = (WindowSizeY - 0x1a4) / 2;
-    rcFrame.right = ScreenSizeX - rcFrame.left - 3;
-    rcFrame.top = rcFrame.bottom + 3;
-    rcFrame.bottom += 0x170;
-    DRAW_Direct_RectFrame(&rcFrame);
-    rcFrame.top = (WindowSizeY - 0x1a4) / 2 + 0x143;
-    DRAW_Direct_RectFrame(&rcFrame);
-    nTmpY = (WindowSizeY - 0x1a4) / 2 + 0x1e;
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf51), (ScreenSizeX - 0x26c) / 2 + 0x12, nTmpY, 4, 0);
-    nLeftEdge2 = (ScreenSizeX - 0x26c) / 2;
-    bBold = 0;
-    nTmpY = (WindowSizeY - 0x1a4) / 2 + 0x1e;
-    nColor_lcl = 4;
-    nTmpWidth = ScreenSizeX + nLeftEdge2 * -2;
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf52), (nTmpWidth - 0x31) / 3 + 0x12 + nLeftEdge2, nTmpY, nColor_lcl, bBold);
-    nTmpY = (WindowSizeY - 0x1a4) / 2 + 0x1e;
-    nLeftEdge2 = (ScreenSizeX - 0x26c) / 2;
-    bBold = 0;
-    nTmpWidth = ScreenSizeX + nLeftEdge2 * -2;
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf53), nLeftEdge2 + 0x12 + (nTmpWidth - 0x31) / 3 * 2, nTmpY, 4, bBold);
-    nTmpY = 0;
-    nTmpWidth = 0;
-    do {
-      if (nTmpY >= gnUICtrlConfigTotalRows) {
-        break;
-      }
+    int nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
+    Engine::Gfx::D2GFX_DrawSolidRectExBySize(UI_CONFIG_PANEL_LEFT, UI_CONFIG_PANEL_TOP, ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2, UI_CONFIG_PANEL_HEIGHT, 0, DRAW_TRANSPARENT);
 
-      nLeftEdge2 = nTmpWidth + 0x22 + (WindowSizeY - 0x1a4) / 2;
-      nTmpX = gnUICtrlConfigScrollOffset + nTmpY;
-      if (!gbUICtrlConfigKeyBindMode || nTmpX != g_ControlConfigUIState || (bShowKeyBind = 0 , ((uint8_t)gnUICtrlConfigAnimationFrame & 0xf) > 4)) {
+    RECT rcFrame;
+    rcFrame.left = UI_CONFIG_PANEL_LEFT;
+    rcFrame.top = UI_CONFIG_PANEL_TOP + 3;
+    rcFrame.right = ScreenSizeX - UI_CONFIG_PANEL_LEFT - 3;
+    rcFrame.bottom = UI_CONFIG_PANEL_TOP + 0x170;
+    DRAW_Direct_RectFrame(&rcFrame);
+    rcFrame.top = UI_CONFIG_PANEL_TOP + 0x143;
+    DRAW_Direct_RectFrame(&rcFrame);
+
+    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf51), UI_CONFIG_PANEL_LEFT + 0x12, UI_CONFIG_PANEL_TOP + 0x1e, 4, 0);
+    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf52), UI_CONFIG_PANEL_LEFT + 0x12 + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3, UI_CONFIG_PANEL_TOP + 0x1e, 4, 0);
+    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf53), UI_CONFIG_PANEL_LEFT + 0x12 + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3 * 2, UI_CONFIG_PANEL_TOP + 0x1e, 4, 0);
+
+    int nRow = 0;
+    while (nRow < ((UI_CONFIG_PANEL_TOP + 0x136) - (UI_CONFIG_PANEL_TOP + 0x28)) / 0x12 && nRow < gnUICtrlConfigTotalRows) {
+      int nRowY = nRow * 0x12 + UI_CONFIG_PANEL_TOP + 0x22;
+      int nIndex = gnUICtrlConfigScrollOffset + nRow;
+      BOOL bShowKeyBind;
+      if (gbUICtrlConfigKeyBindMode && nIndex == g_ControlConfigUIState && (gnUICtrlConfigAnimationFrame & 0xf) <= 4) {
+        bShowKeyBind = 0;
+      } else {
         bShowKeyBind = 1;
       }
 
-      nRowYOff = nTmpWidth + 0x12;
-      nLoopIter = nTmpY + 1;
-      nRowIndex = nTmpX;
-      if (gpStatDescriptorTable[nTmpX].nCmdIndex != 0x39) {
-        if (nTmpX == g_ControlConfigUIState) {
-          nTmpY = (ScreenSizeX - 0x26c) / 2;
-          Engine::Gfx::D2GFX_DrawSolidRectExBySize(nTmpY + 0x12, nLeftEdge2 + 1, (ScreenSizeX + nTmpY * -2 - 0x31) / 3 * 3, 0x12, 0, DRAW_TRANSPARENT);
-          nColByteOff = gbUICtrlConfigKeyBindMode ? 3 : 0;
-          nTmpY = ScreenSizeX - 0x26c - (ScreenSizeX - 0x26c >> 0x1f);
-          wStrId = gpStatDescriptorTable[nTmpX].wStrId;
-        } else {
-          nTmpY = ScreenSizeX - 0x26c - (ScreenSizeX - 0x26c >> 0x1f);
-          wStrId = gpStatDescriptorTable[nTmpX].wStrId;
-          nColByteOff = 0;
-        }
-
-        bBold = 0;
-        nLeftEdge2 += 0x12;
-        nTmpWidth = nLeftEdge2;
-        pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(wStrId);
-        D2Win::Src::D2WinFont::DRAW_text(pwLocaleStr, (nTmpY >> 1) + 0x1e, nTmpWidth, nColByteOff, bBold);
-        if (bShowKeyBind || !nConfigControlSelected) {
-          nLeftEdge = (ScreenSizeX - 0x26c) / 2;
-          bBold = 0;
-          nColor_lcl = UI_GetConfigControlTextColor(nRowIndex, 1);
-          nTmpY = (ScreenSizeX + nLeftEdge * -2 - 0x31) / 3 + 0x1e + nLeftEdge;
-          nTmpWidth = nLeftEdge2;
-          pwLocaleStr = CmdTbl::CMD_GetKeyNameForCommand(gpStatDescriptorTable[nTmpX].nCmdIndex, 1);
-          D2Win::Src::D2WinFont::DRAW_text(pwLocaleStr, nTmpY, nTmpWidth, nColor_lcl, bBold);
-          if (!bShowKeyBind && !nConfigControlSelected) {
-            goto next_row;
-          }
-        }
-
-        nLeftEdge = (ScreenSizeX - 0x26c) / 2;
-        bBold = 0;
-        nColor_lcl = UI_GetConfigControlTextColor(nRowIndex, 0);
-        nTmpWidth = ScreenSizeX + nLeftEdge * -2;
-        nTmpY = nLeftEdge + 0x1e;
-        pwLocaleStr = CmdTbl::CMD_GetKeyNameForCommand(gpStatDescriptorTable[nTmpX].nCmdIndex, 0);
-        D2Win::Src::D2WinFont::DRAW_text(pwLocaleStr, nTmpY + (nTmpWidth - 0x31) / 3 * 2, nLeftEdge2, nColor_lcl, bBold);
+      nRow++;
+      if (gpStatDescriptorTable[nIndex].nCmdIndex == 0x39) {
+        continue;
       }
 
-      next_row:
-      nTmpY = nLoopIter;
-      nTmpWidth = nRowYOff;
-      nTmpX = nMouseX;
-    } while (nLoopIter < 0xf);
+      if (nIndex == g_ControlConfigUIState) {
+        Engine::Gfx::D2GFX_DrawSolidRectExBySize(UI_CONFIG_PANEL_LEFT + 0x12, nRowY + 1, (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3 * 3, 0x12, 0, DRAW_TRANSPARENT);
+        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(gpStatDescriptorTable[nIndex].wStrId), UI_CONFIG_PANEL_LEFT + 0x1e, nRowY + 0x12, gbUICtrlConfigKeyBindMode ? 3 : 0, 0);
+      } else {
+        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(gpStatDescriptorTable[nIndex].wStrId), UI_CONFIG_PANEL_LEFT + 0x1e, nRowY + 0x12, 0, 0);
+      }
 
+      if (bShowKeyBind || !nConfigControlSelected) {
+        D2Win::Src::D2WinFont::DRAW_text(CmdTbl::CMD_GetKeyNameForCommand(gpStatDescriptorTable[nIndex].nCmdIndex, 1), UI_CONFIG_PANEL_LEFT + 0x1e + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3, nRowY + 0x12, UI_GetConfigControlTextColor(nIndex, 1), 0);
+      }
+      if (bShowKeyBind || nConfigControlSelected) {
+        D2Win::Src::D2WinFont::DRAW_text(CmdTbl::CMD_GetKeyNameForCommand(gpStatDescriptorTable[nIndex].nCmdIndex, 0), UI_CONFIG_PANEL_LEFT + 0x1e + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3 * 2, nRowY + 0x12, UI_GetConfigControlTextColor(nIndex, 0), 0);
+      }
+    }
+
+    D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = gpUICtrlConfigScrollbarDC6;
-    nTmpY = 0;
     sGfxData.nFrameNumber = 0xd;
-    nTmpWidth = 0;
-    do {
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ScreenSizeX - (ScreenSizeX - 0x26c) / 2 - 0x1f, nTmpWidth + 0x3b + (WindowSizeY - 0x1a4) / 2, -1, DRAW_SOLID, nullptr);
-      nTmpY++;
-      nTmpWidth += 0xc;
-      nTmpX = nMouseX;
-    } while (nTmpY < 0x15);
+    for (int i = 0; i < ((UI_CONFIG_PANEL_TOP + 0x131) - (UI_CONFIG_PANEL_TOP + 0x2f)) / 0xc; i++) {
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x1f, UI_CONFIG_PANEL_TOP + 0x3b + i * 0xc, -1, DRAW_SOLID, nullptr);
+    }
 
-    nTmpY = 0;
     sGfxData.nFrameNumber = 0xe;
-    if (gnUICtrlConfigScrollMaxLines > 0) {
-      nTmpWidth = 0;
-      do {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ScreenSizeX - (ScreenSizeX - 0x26c) / 2 - 0x20, nTmpWidth + 0xc + gnUICtrlConfigScrollPosition, -1, DRAW_SOLID, nullptr);
-        nTmpY++;
-        nTmpWidth += 0xc;
-      } while (nTmpY < gnUICtrlConfigScrollMaxLines);
+    for (int i = 0; i < gnUICtrlConfigScrollMaxLines; i++) {
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x20, gnUICtrlConfigScrollPosition + 0xc + i * 0xc, -1, DRAW_SOLID, nullptr);
     }
 
-    nTmpY = nMouseY;
-    if (!gaControlConfigRegionMouseState[1] || (nTmpWidth = (ScreenSizeX - 0x26c) / 2 , nTmpX < ScreenSizeX - nTmpWidth - 0x1f) || nTmpX > ScreenSizeX - nTmpWidth - 0x12 || (nTmpWidth = (WindowSizeY - 0x1a4) / 2 , nMouseY < nTmpWidth + 0x23 || nMouseY > nTmpWidth + 0x2f)) {
-      sGfxData.nFrameNumber = 0xb;
-    } else {
+    if (gaControlConfigRegionMouseState[1] && UI_IsMouseOnUpArrow(nMouseX, nMouseY)) {
       sGfxData.nFrameNumber = 9;
+    } else {
+      sGfxData.nFrameNumber = 0xb;
     }
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x1f, UI_CONFIG_PANEL_TOP + 0x2f, -1, DRAW_SOLID, nullptr);
 
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ScreenSizeX - (ScreenSizeX - 0x26c) / 2 - 0x1f, (WindowSizeY - 0x1a4) / 2 + 0x2f, -1, DRAW_SOLID, nullptr);
-    if (!gaControlConfigRegionMouseState[2] || (nTmpWidth = (ScreenSizeX - 0x26c) / 2 , nTmpX < ScreenSizeX - nTmpWidth - 0x1f) || nTmpX > ScreenSizeX - nTmpWidth - 0x12 || (nTmpX = (WindowSizeY - 0x1a4) / 2 , nTmpY < nTmpX + 0x125 || (sGfxData.nFrameNumber = 8 , nTmpY > nTmpX + 0x131))) {
+    if (gaControlConfigRegionMouseState[2] && UI_IsMouseOnDownArrow(nMouseX, nMouseY)) {
+      sGfxData.nFrameNumber = 8;
+    } else {
       sGfxData.nFrameNumber = 10;
     }
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x1f, UI_CONFIG_PANEL_TOP + UI_CONFIG_PANEL_HEIGHT - 0x40, -1, DRAW_SOLID, nullptr);
 
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ScreenSizeX - (ScreenSizeX - 0x26c) / 2 - 0x1f, (WindowSizeY - 0x1a4) / 2 + 0x131, -1, DRAW_SOLID, nullptr);
-    nTmpX = 0;
-#if D2_ARCH_X86
-    // aBounds - 4 is the entry's nTabId (the active button's text colour), aBounds - 10 its
-    // nLabelStringId; 0x1a is sizeof(D2UIConfigTabEntryStrc) with a 4-byte pfnAction.
-    nColByteOff = 0;
-    do {
-      if (nTmpX == gnUICtrlConfigActiveButton) {
-        nColor_lcl = *(int32_t*)(g_UIConfigTabTable[0].aBounds + (nColByteOff - 4));
+    for (uint32_t nButton = 0; nButton < 3; nButton++) {
+      int nColor;
+      if (nButton == (uint32_t)gnUICtrlConfigActiveButton) {
+        nColor = g_UIConfigTabTable[nButton].nTabId;
       } else {
-        nColor_lcl = 4;
+        nColor = 4;
       }
 
-      nTmpY = *(int*)(g_UIConfigTabTable[0].aBounds + nColByteOff);
-      bBold = 0;
-      nTmpWidth = (WindowSizeY - 0x1a4) / 2 + 0x15f;
-      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(*(uint16_t*)(g_UIConfigTabTable[0].aBounds + (nColByteOff - 10))), nTmpY + 10, nTmpWidth, nColor_lcl, bBold);
-      nColByteOff += 0x1a;
-      nTmpX++;
-    } while (nColByteOff < 0x4e);
-#else
-    // The byte walk above breaks twice with 64-bit pointers: nColByteOff is unsigned, so
-    // nColByteOff - 4 and - 10 are 4 GiB past the table instead of wrapping back, and the
-    // stride 0x1a is the 32-bit record size; pfnAction grows by 4 bytes, so nTabId and
-    // nLabelStringId of entries 1 and 2 are read out of the function pointers.
-    do {
-      if (nTmpX == gnUICtrlConfigActiveButton) {
-        nColor_lcl = g_UIConfigTabTable[nTmpX].nTabId;
-      } else {
-        nColor_lcl = 4;
-      }
+      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(g_UIConfigTabTable[nButton].nLabelStringId), *(int*)g_UIConfigTabTable[nButton].aBounds + 10, UI_CONFIG_PANEL_TOP + UI_CONFIG_PANEL_HEIGHT - 0x12, nColor, 0);
+    }
 
-      nTmpY = *(int*)&g_UIConfigTabTable[nTmpX].aBounds[0];
-      bBold = 0;
-      nTmpWidth = (WindowSizeY - 0x1a4) / 2 + 0x15f;
-      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(g_UIConfigTabTable[nTmpX].nLabelStringId), nTmpY + 10, nTmpWidth, nColor_lcl, bBold);
-      nTmpX++;
-    } while (nTmpX < (int)(sizeof(g_UIConfigTabTable) / sizeof(g_UIConfigTabTable[0])));
-#endif
-
-    dwTickCount = GetTickCount();
-    if (dwTickCount < gdwUICtrlConfigKeyBindTimestamp + 2000) {
-      nTmpY = ScreenSizeX / 2;
-      nTmpX = (WindowSizeY - 0x1a4) / 2 + 399;
-      pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gnUICtrlConfigPendingKeyStrId);
-      nColor_lcl = D2Win::Src::D2WinFont::DRAW_text0(pwLocaleStr);
-      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gnUICtrlConfigPendingKeyStrId), nTmpY - nColor_lcl / 2, nTmpX, 1, 1);
+    if (GetTickCount() < gdwUICtrlConfigKeyBindTimestamp + 2000) {
+      int nCenterX = ScreenSizeX / 2;
+      int nTextY = UI_CONFIG_PANEL_TOP + UI_CONFIG_PANEL_HEIGHT + 0x1e;
+      int nTextX = nCenterX - D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gnUICtrlConfigPendingKeyStrId)) / 2;
+      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gnUICtrlConfigPendingKeyStrId), nTextX, nTextY, 1, 1);
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);

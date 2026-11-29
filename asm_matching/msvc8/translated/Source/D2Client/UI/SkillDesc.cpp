@@ -6517,521 +6517,467 @@ static BOOL __stdcall SKILLDESC_DescLine30_DamageMinMax(D2UnitStrc * pUnit, uint
 
 // 1.14d mac: 000dd6ae
 BOOL __fastcall SKILLDESC_ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nDescLineIndex, int cCharClass) {
-    uint8_t bVar1;
+    int nCalcA;
+    int nCalcB;
+    int nTextB;
+    int nTextA;
     D2MissilesTxt* pMissileTxt;
-    D2DifficultyLevelsTxt* pDifficultyTxt;
-    int32_t nCalcValue;
-    uint16_t* pWszLocaleB;
-    int32_t nDescResult;
-    int nChargedSkill;
-    uint16_t* pWszLocale;
-    uint16_t wszLargeBuf[100];
-    uint16_t wszMidBuf[256];
-    uint16_t wszSmallBuf[32];
-    char szFormatBuf[32];
-    int32_t nSigned;
-    short int nSubMissileId;
+    int nMissileId;
+    int nFrames;
+    char szNumber[32];
+    uint16_t wszNumber[32];
+    uint16_t wszLine[256];
+    uint16_t wszMessage[100];
     if (!pSkillsTxt) {
       return 0;
     }
 
-    uint16_t* pwszOutputLocal;
-    pwszOutputLocal = pwszOutput;
-    D2UnitStrc* pUnitLocal;
-    pUnitLocal = pUnit;
-    D2SkillDescTxt* pSkillDesc;
-    pSkillDesc = D2Common::Skills::GetSkillDescription(eSkill);
+    D2SkillDescTxt* pSkillDesc = D2Common::Skills::GetSkillDescription(eSkill);
     if (!pSkillDesc) {
       return 0;
     }
 
-    D2SkillDescTxt* pSkillDescLocal;
-    pSkillDescLocal = pSkillDesc;
-    int32_t nCalcA;
-    nCalcA = D2Common::Skills::SKILLS_EvalDescCalcBytecode(pUnitLocal, pSkillDesc->desccalca[nDescLineIndex], eSkill, nSkillLevel);
-    int nCalcB;
-    nCalcB = D2Common::Skills::SKILLS_EvalDescCalcBytecode(pUnitLocal, pSkillDesc->desccalcb[nDescLineIndex], eSkill, nSkillLevel);
-    uint16_t wDescTextA;
-    wDescTextA = pSkillDesc->desctexta[nDescLineIndex];
-    uint16_t wDescTextB;
-    wDescTextB = pSkillDescLocal->desctextb[nDescLineIndex];
-    switch (pSkillDescLocal->descline[nDescLineIndex]) {
+    nCalcA = D2Common::Skills::SKILLS_EvalDescCalcBytecode(pUnit, pSkillDesc->desccalca[nDescLineIndex], eSkill, nSkillLevel);
+    nCalcB = D2Common::Skills::SKILLS_EvalDescCalcBytecode(pUnit, pSkillDesc->desccalcb[nDescLineIndex], eSkill, nSkillLevel);
+    nTextA = pSkillDesc->desctexta[nDescLineIndex];
+    nTextB = pSkillDesc->desctextb[nDescLineIndex];
+    switch (pSkillDesc->descline[nDescLineIndex]) {
       case 1:
         SKILLDESC_DescLine1_SkillParams(pSkillsTxt, pwszOutput, eSkill, nSkillLevel, nCalcA, nCalcIndex);
-      return 1;
+        return 1;
       case 2:
-        SKILLDESC_FormatSignedRangeOrValue(nCalcA, wDescTextA, wDescTextB, 1, pwszOutput);
-      return 1;
+        SKILLDESC_FormatSignedRangeOrValue(nCalcA, nTextA, nTextB, 1, pwszOutput);
+        return 1;
       case 3:
-        SKILLDESC_FormatSignedRangeOrValue(nCalcA, wDescTextA, wDescTextB, 0, pwszOutput);
-      return 1;
+        SKILLDESC_FormatSignedRangeOrValue(nCalcA, nTextA, nTextB, 0, pwszOutput);
+        return 1;
       case 4:
-        SKILLDESC_FormatSignedValue(nCalcA, wDescTextA, 1, pwszOutput);
-      return 1;
+        SKILLDESC_FormatSignedValue(nCalcA, nTextA, 1, pwszOutput);
+        return 1;
       case 5:
-        SKILLDESC_FormatSignedValue(nCalcA, wDescTextA, 0, pwszOutput);
-      return 1;
+        SKILLDESC_FormatSignedValue(nCalcA, nTextA, 0, pwszOutput);
+        return 1;
       case 6:
-        SKILLDESC_FormatValuePercentage(nCalcA, wDescTextA, 1, pwszOutput);
-      return 1;
+        SKILLDESC_FormatValuePercentage(nCalcA, nTextA, 1, pwszOutput);
+        return 1;
       case 7:
-        SKILLDESC_FormatValuePercentage(nCalcA, wDescTextA, 0, pwszOutput);
-      return 1;
+        SKILLDESC_FormatValuePercentage(nCalcA, nTextA, 0, pwszOutput);
+        return 1;
       case 8:
-        if (wDescTextA != 0x1506) {
-          pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
+        if ((uint16_t)nTextA != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
         }
-      if (wDescTextB != 0x1506) {
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      }
-
-      SKILLDESC_DescLine8_AppendToHit(eSkill, pUnitLocal, pwszOutput, nSkillLevel);
-      return 1;
+        if ((uint16_t)nTextB != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        }
+        SKILLDESC_DescLine8_AppendToHit(eSkill, pUnit, pwszOutput, nSkillLevel);
+        return 1;
       case 9:
-        if (wDescTextA != 0x1506) {
-          pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
+        if ((uint16_t)nTextA != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
         }
-      if (wDescTextB != 0x1506) {
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      }
-
-      SKILLDESC_DescLine9_ElemDamage(pUnitLocal, pwszOutput, eSkill, nCalcB, nSkillLevel, nCalcA);
-      return 1;
+        if ((uint16_t)nTextB != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        }
+        SKILLDESC_DescLine9_ElemDamage(pUnit, pwszOutput, eSkill, nCalcB, nSkillLevel, nCalcA);
+        return 1;
       case 10:
-        if (wDescTextA != 0x1506) {
-          pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
+        if ((uint16_t)nTextA != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
         }
-      if (wDescTextB != 0x1506) {
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      }
-
-      SKILLDESC_DescLineA_AppendDamageType(pUnitLocal, pwszOutput, pSkillsTxt, eSkill, nSkillLevel, 0);
-      return 1;
-      case 0xb:
-        if (wDescTextA != 0x1506) {
-          pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
+        if ((uint16_t)nTextB != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
         }
-      if (wDescTextB != 0x1506) {
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      }
-
-      SKILLDESC_DescLineB_SignedFormat(nSkillLevel, eSkill, pUnitLocal, pwszOutput, pSkillsTxt);
-      return 1;
-      case 0xc:
-        if (wDescTextB != 0x1506) {
-          pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
+        SKILLDESC_DescLineA_AppendDamageType(pUnit, pwszOutput, pSkillsTxt, eSkill, nSkillLevel, 0);
+        return 1;
+      case 11:
+        if ((uint16_t)nTextA != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
         }
-      SKILLDESC_FormatValueWithSign(nCalcA, wDescTextA, 0, pwszOutput);
-      return 1;
-      case 0xd:
+        if ((uint16_t)nTextB != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        }
+        SKILLDESC_DescLineB_SignedFormat(nSkillLevel, eSkill, pUnit, pwszOutput, pSkillsTxt);
+        return 1;
+      case 12:
+        if ((uint16_t)nTextB != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        }
+        SKILLDESC_FormatValueWithSign(nCalcA, nTextA, 0, pwszOutput);
+        return 1;
+      case 13:
         SKILLDESC_DescLineD_AppendDuration(pwszOutput, nCalcA, nCalcB, (int)pSkillsTxt->summon);
-      return 1;
-      case 0xe:
-        if (wDescTextA != 0x1506) {
-          pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
+        return 1;
+      case 14:
+        if ((uint16_t)nTextA != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
         }
-      if (wDescTextB != 0x1506) {
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      }
-
-      SKILLDESC_DescLineE_PerLevelBonus(eSkill, pUnitLocal, pwszOutput, nSkillLevel, pSkillsTxt);
-      return 1;
-      case 0xf:
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      wDescTextA = 0xf9b;
-      goto append_texta_textb_line;
-      case 0x10:
+        if ((uint16_t)nTextB != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        }
+        SKILLDESC_DescLineE_PerLevelBonus(eSkill, pUnit, pwszOutput, nSkillLevel, pSkillsTxt);
+        return 1;
+      case 15:
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        return 1;
+      case 16:
         SKILLDESC_FormatRangeWithStrings(nCalcA, pwszOutput, 0x10b0, nCalcB);
-      return 1;
-      case 0x11:
-        if (wDescTextB != 0x1506) {
-          pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
+        return 1;
+      case 17:
+        if ((uint16_t)nTextB != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
         }
-      SKILLDESC_FormatMinMaxRange(nCalcA, nCalcB, pwszOutput, 0, wDescTextA, 0x10be);
-      return 1;
-      case 0x12:
-        Fog::File::CONTAINER_InitializeBuffer(wszMidBuf, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszMidBuf, pWszLocale);
-      goto color_if_calc_positive;
-      case 0x13:
-        if (wDescTextB != 0x1506) {
-          pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
+        SKILLDESC_FormatMinMaxRange(nCalcA, nCalcB, pwszOutput, 0, nTextA, 0x10be);
+        return 1;
+      case 18:
+        Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+      append_level_line:
+        if (nCalcA > 0) {
+          ui::AppendAsWideChar(wszLine, nCalcA);
         }
-      SKILLDESC_FormatDecimalSigned(nCalcA, wDescTextA, pwszOutput);
-      return 1;
-      case 0x14:
-        nSigned = 1;
-      SKILLDESC_FormatThreeValues(nCalcA, wDescTextA, 0x10b3, wDescTextB, nSigned, pwszOutput);
-      return 1;
-      case 0x15:
-        nSigned = 0;
-      SKILLDESC_FormatThreeValues(nCalcA, wDescTextA, 0x10b3, wDescTextB, nSigned, pwszOutput);
-      return 1;
-      case 0x16:
-        SKILLDESC_DescLine16_MissileDamage(pUnitLocal, pSkillsTxt, (int)pSkillDescLocal->descmissile[0], nSkillLevel, pwszOutput);
-      return 1;
-      case 0x17:
-        nSubMissileId = pSkillDescLocal->descmissile[0];
-      goto format_missile_range;
-      case 0x18:
-        if (wDescTextB != 0x1506) {
-          pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-        }
-      SKILLDESC_DescLineA_AppendDamageType(pUnitLocal, pwszOutput, pSkillsTxt, eSkill, nSkillLevel, wDescTextA);
-      return 1;
-      case 0x19:
-        Fog::File::CONTAINER_InitializeBuffer(wszMidBuf, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszMidBuf, pWszLocale);
-      if (wDescTextB != 0x1506) {
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMidBuf, pWszLocale);
-      }
 
-      color_if_calc_positive:
-      if (nCalcA > 0) {
-        apply_calc_color:
-        ui::AppendAsWideChar(wszMidBuf, nCalcA);
-      }
-      append_line_and_newline:
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszMidBuf);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszMidBuf, pWszLocale);
-      ui::AppendAsWideChar(wszMidBuf, cCharClass);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszMidBuf);
-      return 1;
-      case 0x1a:
-        if (wDescTextA != 0x1506) {
-          pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszLine);
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        ui::AppendAsWideChar(wszLine, cCharClass);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszLine);
+        return 1;
+      case 19:
+        if ((uint16_t)nTextB != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
         }
-      if (wDescTextB != 0x1506) {
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      }
-
-      SKILLDESC_DescLine1A_SkillDamage(pwszOutput, pSkillsTxt, pUnitLocal, eSkill, nSkillLevel);
-      return 1;
-      case 0x1b:
-        if (wDescTextA != 0x1506) {
-          pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
+        SKILLDESC_FormatDecimalSigned(nCalcA, nTextA, pwszOutput);
+        return 1;
+      case 20:
+        SKILLDESC_FormatThreeValues(nCalcA, nTextA, 0x10b3, nTextB, 1, pwszOutput);
+        return 1;
+      case 21:
+        SKILLDESC_FormatThreeValues(nCalcA, nTextA, 0x10b3, nTextB, 0, pwszOutput);
+        return 1;
+      case 22:
+        SKILLDESC_DescLine16_MissileDamage(pUnit, pSkillsTxt, (int)pSkillDesc->descmissile[0], nSkillLevel, pwszOutput);
+        return 1;
+      case 23:
+        nMissileId = pSkillDesc->descmissile[0];
+        pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(nMissileId);
+        if (!pMissileTxt) {
+          return 0;
         }
-      if (wDescTextB != 0x1506) {
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      }
 
-      SKILLDESC_DescLine1B_AppendDamage(pUnitLocal, nSkillLevel, eSkill, pwszOutput);
-      return 1;
-      case 0x1c:
-        pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById((int)pSkillDescLocal->descmissile[0]);
-      if (pMissileTxt) {
+        nFrames = pMissileTxt->LevRange * nSkillLevel + pMissileTxt->Range;
+        SKILLDESC_FormatValueWithSign(nFrames, nTextA, 0, pwszOutput);
+        return 1;
+      case 24:
+        if ((uint16_t)nTextB != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        }
+        SKILLDESC_DescLineA_AppendDamageType(pUnit, pwszOutput, pSkillsTxt, eSkill, nSkillLevel, nTextA);
+        return 1;
+      case 25:
+        Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+        if ((uint16_t)nTextB != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        }
+
+        goto append_level_line;
+      case 26:
+        if ((uint16_t)nTextA != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+        }
+        if ((uint16_t)nTextB != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        }
+        SKILLDESC_DescLine1A_SkillDamage(pwszOutput, pSkillsTxt, pUnit, eSkill, nSkillLevel);
+        return 1;
+      case 27:
+        if ((uint16_t)nTextA != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+        }
+        if ((uint16_t)nTextB != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        }
+        SKILLDESC_DescLine1B_AppendDamage(pUnit, nSkillLevel, eSkill, pwszOutput);
+        return 1;
+      case 28:
+      {
+        D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pSkillDesc->descmissile[0]);
+        if (!pMissileTxt) {
+          return 0;
+        }
+
         SKILLDESC_FormatDecimalSigned(pMissileTxt->Param1, 0x10ae, pwszOutput);
         return 1;
       }
-
-      break;
-      case 0x1d:
-        pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById((int)pSkillDescLocal->descmissile[0]);
-      if (pMissileTxt) {
-        SKILLDESC_FormatValuePercentage(((int)pMissileTxt->LevRange * (nSkillLevel - 1) + (int)pMissileTxt->Range) * 2 / 3, 0x10b6, 0, pwszOutput);
-        return 1;
-      }
-
-      break;
-      case 0x1e:
-        pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById((int)pSkillDescLocal->descmissile[0]);
-      if (!pMissileTxt) {
-        return 0;
-      }
-
-      nSubMissileId = pMissileTxt->SubMissile1;
-      format_missile_range:
-      pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById((int)nSubMissileId);
-      if (pMissileTxt) {
-        nCalcValue = pMissileTxt->LevRange * nSkillLevel + (int)pMissileTxt->Range;
-        SKILLDESC_FormatValueWithSign(nCalcValue, wDescTextA, 0, pwszOutput);
-        return 1;
-      }
-
-      break;
-      case 0x1f:
-        bVar1 = GAME::Game::GetDificulity();
-      pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)bVar1);
-      nCalcValue = nCalcA;
-      if (pDifficultyTxt->AiCurseDivisor > 0) {
-        nCalcValue = nCalcA / pDifficultyTxt->AiCurseDivisor;
-      }
-
-      SKILLDESC_FormatValueWithSign(nCalcValue, wDescTextA, 0, pwszOutput);
-      return 1;
-      case 0x20:
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      SKILLDESC_FormatSignedRangeOrValue(nCalcA, wDescTextB, 0x10b3, 1, pwszOutput);
-      return 1;
-      case 0x21:
-        if (nSkillLevel <= 1) {
-          return 1;
-        }
-      append_texta_textb_line:
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-      goto append_and_newline;
-      case 0x22:
-        SKILLDESC_DescLine22_SkillSynergies(pUnitLocal, pwszOutput, eSkill, pSkillsTxt, nSkillLevel);
-      return 1;
-      case 0x23:
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      Fog::File::CONTAINER_InitializeBuffer(wszSmallBuf, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormatBuf, "%d-%d", nCalcA, nCalcB);
-      D2Lang::UTF8_ConvertToWideChar(wszSmallBuf, szFormatBuf, 0x20);
-      pWszLocale = wszSmallBuf;
-      goto append_and_newline;
-      case 0x24:
-        SKILLDESC_FormatTwoValuesSigned(wDescTextA, wDescTextB, 0, nCalcA, pwszOutput);
-      return 1;
-      case 0x25:
-        DistanceToYardsText(wDescTextA, pwszOutput, nCalcA);
-      return 1;
-      case 0x26:
-        nSigned = 0;
-      SKILLDESC_FormatMinMaxRange(nCalcA, nCalcB, pwszOutput, nSigned, wDescTextA, wDescTextB);
-      return 1;
-      case 0x27:
-        SKILLDESC_DescLine27_SkillElemCalc(pUnitLocal, pwszOutput, eSkill, nSkillLevel, pSkillsTxt);
-      return 1;
-      case 0x28:
-        if (wDescTextA == 0x1506) {
+      case 29:
+      {
+        D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pSkillDesc->descmissile[0]);
+        if (!pMissileTxt) {
           return 0;
         }
-      Fog::File::CONTAINER_InitializeBuffer(wszMidBuf, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-      pWszLocaleB = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-      goto format_and_color_text;
-      case 0x29:
+
+        SKILLDESC_FormatValuePercentage((pMissileTxt->LevRange * (nSkillLevel - 1) + pMissileTxt->Range) * 2 / 3, 0x10b6, 0, pwszOutput);
+        return 1;
+      }
+      case 30:
+        pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pSkillDesc->descmissile[0]);
+        if (!pMissileTxt) {
+          return 0;
+        }
+
+        nMissileId = pMissileTxt->SubMissile1;
+        pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(nMissileId);
+        if (!pMissileTxt) {
+          return 0;
+        }
+
+        nFrames = pMissileTxt->LevRange * nSkillLevel + pMissileTxt->Range;
+        SKILLDESC_FormatValueWithSign(nFrames, nTextA, 0, pwszOutput);
+        return 1;
+      case 31:
+      {
+        D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
+        int nDivisor = pDifficultyTxt->AiCurseDivisor;
+        SKILLDESC_FormatValueWithSign(nDivisor > 0 ? nCalcA / nDivisor : nCalcA, nTextA, 0, pwszOutput);
+        return 1;
+      }
+      case 32:
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+        SKILLDESC_FormatSignedRangeOrValue(nCalcA, nTextB, 0x10b3, 1, pwszOutput);
+        return 1;
+      case 33:
+        if (nSkillLevel > 1) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        }
+        return 1;
+      case 34:
+        SKILLDESC_DescLine22_SkillSynergies(pUnit, pwszOutput, eSkill, pSkillsTxt, nSkillLevel);
+        return 1;
+      case 35:
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        Fog::File::CONTAINER_InitializeBuffer(wszNumber, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        wsprintfA(szNumber, "%d-%d", nCalcA, nCalcB);
+        D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 0x20);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszNumber);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        return 1;
+      case 36:
+        SKILLDESC_FormatTwoValuesSigned(nTextA, nTextB, 0, nCalcA, pwszOutput);
+        return 1;
+      case 37:
+        DistanceToYardsText(nTextA, pwszOutput, nCalcA);
+        return 1;
+      case 38:
+        SKILLDESC_FormatMinMaxRange(nCalcA, nCalcB, pwszOutput, 0, nTextA, nTextB);
+        return 1;
+      case 39:
+        SKILLDESC_DescLine27_SkillElemCalc(pUnit, pwszOutput, eSkill, nSkillLevel, pSkillsTxt);
+        return 1;
+      case 40:
+        if ((uint16_t)nTextA == 0x1506) {
+          return 0;
+        }
+
+        Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(nTextA), D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        goto append_level_line;
+      case 41:
         SKILLDESC_DescLine29_FormatMonster(pwszOutput, pSkillsTxt, nCalcA, nCalcB);
-      return 1;
-      case 0x2a:
-        SKILLDESC_DescLine2A_DecimalRange(nCalcB, wDescTextB, 1, 0, wDescTextA, pwszOutput, nCalcA);
-      return 1;
-      case 0x2b:
-        SKILLDESC_FormatRangeDivided(pwszOutput, wDescTextA, wDescTextB, nCalcB, nCalcA, 10);
-      return 1;
-      case 0x2c:
-        SKILLDESC_FormatRangeDivided(pwszOutput, wDescTextA, wDescTextB, nCalcB, nCalcA, 100);
-      return 1;
-      case 0x2d:
+        return 1;
+      case 42:
+        SKILLDESC_DescLine2A_DecimalRange(nCalcB, nTextB, 1, 0, nTextA, pwszOutput, nCalcA);
+        return 1;
+      case 43:
+        SKILLDESC_FormatRangeDivided(pwszOutput, nTextA, nTextB, nCalcB, nCalcA, 10);
+        return 1;
+      case 44:
+        SKILLDESC_FormatRangeDivided(pwszOutput, nTextA, nTextB, nCalcB, nCalcA, 100);
+        return 1;
+      case 45:
         SKILLDESC_DescLine2D_SkillPassive(nSkillLevel, eSkill, pwszOutput);
-      return 1;
-      case 0x2e:
+        return 1;
+      case 46:
         if (!nCalcB) {
           return 0;
         }
-      if (wDescTextA == 0x1506) {
-        return 0;
-      }
-
-      Fog::File::CONTAINER_InitializeBuffer(wszMidBuf, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-      pWszLocaleB = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-      format_and_color_text:
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszMidBuf, pWszLocaleB, pWszLocale);
-      if (nCalcA <= 0) {
-        goto append_line_and_newline;
-      }
-
-      goto apply_calc_color;
-      case 0x2f:
-        SKILLDESC_FormatDamageMinMax(nCalcA, nCalcB, pwszOutput, 0, wDescTextA, 0);
-      return 1;
-      case 0x30:
-        SKILLDESC_DescLine30_DamageMinMax(pUnitLocal, pwszOutput, eSkill, pSkillsTxt, nSkillLevel);
-      return 1;
-      case 0x31:
-        nSigned = D2Common::Skills::SKILL_CalcMinDamage(pUnitLocal, eSkill, nSkillLevel, 1);
-      nDescResult = D2Common::Skills::SKILL_CalcMaxDamage(pUnitLocal, eSkill, nSkillLevel, 1) >> 8;
-      SKILLDESC_FormatDamageMinMax(nSigned >> 8, nDescResult, pwszOutput, 1, wDescTextA, 1);
-      return 1;
-      case 0x32:
-        SKILLDESC_DescLine32_MissileDamage(pUnitLocal, nSkillLevel, (int)pSkillDescLocal->descmissile[0], pwszOutputLocal, wDescTextA);
-      return 1;
-      case 0x33:
-        SKILLDESC_FormatStringWithCalc(nDescLineIndex, wDescTextA, nCalcA, pwszOutput);
-      return 1;
-      case 0x34:
-        nSigned = 1;
-      SKILLDESC_FormatMinMaxRange(nCalcA, nCalcB, pwszOutput, nSigned, wDescTextA, wDescTextB);
-      return 1;
-      case 0x35:
-        nChargedSkill = SpellSel::SPELLSEL_FindChargedSkill1(pUnitLocal, eSkill);
-      SKILLDESC_DescLine35_BonusList(nChargedSkill, wDescTextA);
-      return 1;
-      case 0x36:
-        nChargedSkill = SpellSel::SPELLSEL_FindChargedSkill2(pUnitLocal, eSkill);
-      SKILLDESC_DescLine35_BonusList(nChargedSkill, wDescTextA);
-      return 1;
-      case 0x37:
-        nChargedSkill = SpellSel::SPELLSEL_FindChargedSkill3(pUnitLocal, eSkill);
-      SKILLDESC_DescLine35_BonusList(nChargedSkill, wDescTextA);
-      return 1;
-      case 0x38:
-        nChargedSkill = SpellSel::SPELLSEL_FindChargedSkill4(pUnitLocal, eSkill);
-      SKILLDESC_DescLine35_BonusList(nChargedSkill, wDescTextA);
-      return 1;
-      case 0x39:
-        SKILLDESC_FormatValueWithSign(nCalcA, wDescTextA, 1, pwszOutput);
-      return 1;
-      case 0x3a:
-        SKILLDESC_FormatMinMaxRangeLabelsFirst(nCalcA, nCalcB, pwszOutput, 1, wDescTextA, wDescTextB);
-      return 1;
-      case 0x3b:
-        if (wDescTextB != 0x1506) {
-          pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
+        if ((uint16_t)nTextA == 0x1506) {
+          return 0;
         }
-      DamgeTypeToText((uint32_t)pSkillsTxt->EType, wDescTextA, nCalcA, nCalcB, pwszOutput);
-      return 1;
-      case 0x3c:
+
+        Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(nTextA), D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        goto append_level_line;
+      case 47:
+        SKILLDESC_FormatDamageMinMax(nCalcA, nCalcB, pwszOutput, 0, nTextA, 0);
+        return 1;
+      case 48:
+        SKILLDESC_DescLine30_DamageMinMax(pUnit, pwszOutput, eSkill, pSkillsTxt, nSkillLevel);
+        return 1;
+      case 49:
+      {
+        int nMinDamage = D2Common::Skills::SKILL_CalcMinDamage(pUnit, eSkill, nSkillLevel, 1) >> 8;
+        int nMaxDamage = D2Common::Skills::SKILL_CalcMaxDamage(pUnit, eSkill, nSkillLevel, 1) >> 8;
+        SKILLDESC_FormatDamageMinMax(nMinDamage, nMaxDamage, pwszOutput, 1, nTextA, 1);
+        return 1;
+      }
+      case 50:
+        SKILLDESC_DescLine32_MissileDamage(pUnit, nSkillLevel, (int)pSkillDesc->descmissile[0], pwszOutput, nTextA);
+        return 1;
+      case 51:
+        SKILLDESC_FormatStringWithCalc(nDescLineIndex, nTextA, nCalcA, pwszOutput);
+        return 1;
+      case 52:
+        SKILLDESC_FormatMinMaxRange(nCalcA, nCalcB, pwszOutput, 1, nTextA, nTextB);
+        return 1;
+      case 53:
+        SKILLDESC_DescLine35_BonusList(SpellSel::SPELLSEL_FindChargedSkill1(pUnit, eSkill), nTextA);
+        return 1;
+      case 54:
+        SKILLDESC_DescLine35_BonusList(SpellSel::SPELLSEL_FindChargedSkill2(pUnit, eSkill), nTextA);
+        return 1;
+      case 55:
+        SKILLDESC_DescLine35_BonusList(SpellSel::SPELLSEL_FindChargedSkill3(pUnit, eSkill), nTextA);
+        return 1;
+      case 56:
+        SKILLDESC_DescLine35_BonusList(SpellSel::SPELLSEL_FindChargedSkill4(pUnit, eSkill), nTextA);
+        return 1;
+      case 57:
+        SKILLDESC_FormatValueWithSign(nCalcA, nTextA, 1, pwszOutput);
+        return 1;
+      case 58:
+        SKILLDESC_FormatMinMaxRangeLabelsFirst(nCalcA, nCalcB, pwszOutput, 1, nTextA, nTextB);
+        return 1;
+      case 59:
+        if ((uint16_t)nTextB != 0x1506) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        }
+        DamgeTypeToText((uint32_t)pSkillsTxt->EType, nTextA, nCalcA, nCalcB, pwszOutput);
+        return 1;
+      case 60:
         if (!nCalcB) {
           nCalcB = 10;
         }
-      SKILLDESC_FormatDecimalWithStrings(wDescTextA, wDescTextB, nCalcB, nCalcA, pwszOutput, 1);
-      return 1;
-      case 0x3d:
+
+        SKILLDESC_FormatDecimalWithStrings(nTextA, nTextB, nCalcB, nCalcA, pwszOutput, 1);
+        return 1;
+      case 61:
         if (!nCalcB) {
           nCalcB = 10;
         }
-      SKILLDESC_FormatDecimalWithStrings(wDescTextA, wDescTextB, nCalcB, nCalcA, pwszOutput, 0);
-      return 1;
-      case 0x3e:
-        SKILLDESC_FormatMinMaxRangeLabelsFirst(nCalcA, nCalcB, pwszOutput, 0, wDescTextA, wDescTextB);
-      return 1;
-      case 0x3f:
-        SKILLDESC_DescLine3F_SignedPctRange(nCalcA, wDescTextB, 1, 1, wDescTextA, pwszOutput);
-      return 1;
-      case 0x40:
-        SKILLDESC_DescLine40_DecimalLabel(wDescTextB, nCalcA, 1, wDescTextA, pwszOutputLocal, nCalcB);
-      return 1;
-      case 0x41:
-        SKILLDESC_DescLine41_AppendStrings(wDescTextA, pwszOutput, wDescTextB);
-      return 1;
-      case 0x42:
-        SKILLDESC_DescLine42_CalcByIndex(nDescLineIndex, wDescTextA, nCalcA, pwszOutput);
-      return 1;
-      case 0x43:
-        SKILLDESC_DescLine3F_SignedPctRange(nCalcA, wDescTextB, 1, 0, wDescTextA, pwszOutput);
-      return 1;
-      case 0x44:
-        SKILLDESC_FormatValueTwoStrings(nCalcA, wDescTextA, wDescTextB, 0, pwszOutput);
-      return 1;
-      case 0x45:
-        SKILLDESC_DescLine45_DecimalLabel(wDescTextB, 0, 0, wDescTextA, pwszOutput, nCalcA);
-      return 1;
-      case 0x46:
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      SKILLDESC_FormatSignedValue(nCalcA, wDescTextB, 1, pwszOutput);
-      return 1;
-      case 0x47:
-        if (wDescTextA == 0x1506) {
+
+        SKILLDESC_FormatDecimalWithStrings(nTextA, nTextB, nCalcB, nCalcA, pwszOutput, 0);
+        return 1;
+      case 62:
+        SKILLDESC_FormatMinMaxRangeLabelsFirst(nCalcA, nCalcB, pwszOutput, 0, nTextA, nTextB);
+        return 1;
+      case 63:
+        SKILLDESC_DescLine3F_SignedPctRange(nCalcA, nTextB, 1, 1, nTextA, pwszOutput);
+        return 1;
+      case 64:
+        SKILLDESC_DescLine40_DecimalLabel(nTextB, nCalcA, 1, nTextA, pwszOutput, nCalcB);
+        return 1;
+      case 65:
+        SKILLDESC_DescLine41_AppendStrings(nTextA, pwszOutput, nTextB);
+        return 1;
+      case 66:
+        SKILLDESC_DescLine42_CalcByIndex(nDescLineIndex, nTextA, nCalcA, pwszOutput);
+        return 1;
+      case 67:
+        SKILLDESC_DescLine3F_SignedPctRange(nCalcA, nTextB, 1, 0, nTextA, pwszOutput);
+        return 1;
+      case 68:
+        SKILLDESC_FormatValueTwoStrings(nCalcA, nTextA, nTextB, 0, pwszOutput);
+        return 1;
+      case 69:
+        SKILLDESC_DescLine45_DecimalLabel(nTextB, 0, 0, nTextA, pwszOutput, nCalcA);
+        return 1;
+      case 70:
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+        SKILLDESC_FormatSignedValue(nCalcA, nTextB, 1, pwszOutput);
+        return 1;
+      case 71:
+        if ((uint16_t)nTextA == 0x1506) {
           return 0;
         }
-      if (wDescTextB == 0x1506) {
-        return 0;
-      }
+        if ((uint16_t)nTextB == 0x1506) {
+          return 0;
+        }
 
-      Fog::File::CONTAINER_InitializeBuffer(wszLargeBuf, 2, 100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszLargeBuf, D2Lang::StrTable::strtable::GetLocaleString(wDescTextB), nCalcA);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      goto append_formatted_line;
-      case 0x48:
+        Fog::File::CONTAINER_InitializeBuffer(wszMessage, 2, 100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(nTextB), nCalcA);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszMessage);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        return 1;
+      case 72:
         if (!nCalcA) {
           return 0;
         }
-      if (nCalcB <= 0) {
-        return 0;
-      }
+        if (nCalcB <= 0) {
+          return 0;
+        }
 
-      Fog::File::CONTAINER_InitializeBuffer(wszSmallBuf, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      SKILLDESC_FormatIntValue(wszSmallBuf, 1, nCalcA);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszSmallBuf);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(4000);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormatBuf, "%d", nCalcB);
-      goto append_calcb_and_texta;
-      case 0x49:
+        Fog::File::CONTAINER_InitializeBuffer(wszNumber, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        SKILLDESC_FormatIntValue(wszNumber, 1, nCalcA);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszNumber);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xfa0));
+        wsprintfA(szNumber, "%d", nCalcB);
+        D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 0x20);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszNumber);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        return 1;
+      case 73:
         if (!nCalcA) {
           return 0;
         }
-      if (nCalcB <= 0) {
-        return 0;
-      }
+        if (nCalcB <= 0) {
+          return 0;
+        }
 
-      Fog::File::CONTAINER_InitializeBuffer(wszSmallBuf, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormatBuf, "%d", nCalcA);
-      D2Lang::UTF8_ConvertToWideChar(wszSmallBuf, szFormatBuf, 0x20);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszSmallBuf);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(4000);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormatBuf, "%d", nCalcB);
-      append_calcb_and_texta:
-      D2Lang::UTF8_ConvertToWideChar(wszSmallBuf, szFormatBuf, 0x20);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszSmallBuf);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
-      goto append_and_newline;
-      case 0x4a:
-        if (wDescTextA == 0x1506) {
+        Fog::File::CONTAINER_InitializeBuffer(wszNumber, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        wsprintfA(szNumber, "%d", nCalcA);
+        D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 0x20);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszNumber);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xfa0));
+        wsprintfA(szNumber, "%d", nCalcB);
+        D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 0x20);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszNumber);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        return 1;
+      case 74:
+        if ((uint16_t)nTextA == 0x1506) {
           return 0;
         }
-      Fog::File::CONTAINER_InitializeBuffer(wszLargeBuf, 2, 100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszLargeBuf, D2Lang::StrTable::strtable::GetLocaleString(wDescTextA), nCalcA);
-      goto append_formatted_line;
-      case 0x4b:
-        if (wDescTextA == 0x1506) {
+
+        Fog::File::CONTAINER_InitializeBuffer(wszMessage, 2, 100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(nTextA), nCalcA);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszMessage);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        return 1;
+      case 75:
+        if ((uint16_t)nTextA == 0x1506) {
           return 0;
         }
-      Fog::File::CONTAINER_InitializeBuffer(wszLargeBuf, 2, 100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszLargeBuf, D2Lang::StrTable::strtable::GetLocaleString(wDescTextA), nCalcA, nCalcB);
-      append_formatted_line:
-      pWszLocale = wszLargeBuf;
-      append_and_newline:
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, pWszLocale);
-      return 1;
+
+        Fog::File::CONTAINER_InitializeBuffer(wszMessage, 2, 100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(nTextA), nCalcA, nCalcB);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, wszMessage);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        return 1;
     }
 
     return 0;
@@ -7241,221 +7187,168 @@ void __fastcall SKILLDESC_BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill
     D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltipBuf, nScreenX - 0x18, nTooltipHeight + 3 + nScreenY, 0, 0);
 }
 
+static inline D2SkillsTxt* SKILLDESC_GetSkillsTxt(eD2Skills eSkill) {
+    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill];
+    }
+
+    return nullptr;
+}
+
+static inline D2SkillDescTxt* SKILLDESC_GetSkillDescTxt(eD2Skills eSkill) {
+    D2SkillsTxt* pSkillsTxt = SKILLDESC_GetSkillsTxt(eSkill);
+    if (pSkillsTxt) {
+      int nDesc = pSkillsTxt->skilldesc;
+      if (nDesc >= 0 && nDesc < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
+        return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc[nDesc];
+      }
+    }
+
+    return nullptr;
+}
+
+static inline int SKILLDESC_GetMaxSkillLevel(eD2Skills eSkill) {
+    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      int nMaxLevel = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill].maxlvl;
+      if (nMaxLevel > 0) {
+        return nMaxLevel;
+      }
+    }
+
+    return 20;
+}
+
 // 1.14d mac: 000e601e
 void __fastcall SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nScreenX, int32_t nScreenY) {
-    BOOL nLineResult;
-    int32_t nClampedLevel;
-    uint16_t wStrId;
-    int nIter;
-    uint16_t wszSkillNameBuf[256];
-    uint16_t wszTooltipBuf[1024];
-    char szLevelBuf[32];
-    int nTooltipWidth;
-    uint16_t wszLevelBuf[64];
+    BOOL bAnyLine;
     int nTooltipHeight;
-    int bIsPassive;
-    D2SkillsTxt* pSkillTxt2;
-    D2SkillsTxt* pSkillTxt;
+    int nTooltipWidth;
+    char szNumber[32];
     if (!pUnit) {
       return;
     }
-    if ((int)eSkill < 0) {
-      return;
-    }
-    if ((int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      return;
-    }
 
-    int nSkillTxtOffset;
-    nSkillTxtOffset = eSkill * 0x23c;
-    D2SkillsTxt* pSkillsTxt;
-    pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
+    D2SkillsTxt* pSkillsTxt = SKILLDESC_GetSkillsTxt(eSkill);
     if (!pSkillsTxt) {
       return;
     }
 
-    D2UnitStrc* pUnitLocal;
-    pUnitLocal = pUnit;
-    D2SkillStrc* pSkillLocal;
-    pSkillLocal = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-    D2SkillStrc* pSkill;
-    pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-    if (!pSkill || (nIter = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) , !nIter)) {
-      bIsPassive = 0;
-    } else {
-      nIter = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
-      bIsPassive = 1;
-      if (nIter) {
-        bIsPassive = 0;
-      }
-    }
-
-    for (nIter = 0; nIter < 0x400; nIter++) {
-      wszTooltipBuf[nIter] = L'\0';
-    }
-
-    for (int iFill2 = 32; iFill2 < 64; iFill2++) {
-      wszLevelBuf[iFill2] = L'\0';
-    }
-
-    uint16_t* pWszLocale;
-    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x109c);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszTooltipBuf, pWszLocale);
-    int bAnyDescLine;
-    bAnyDescLine = 0;
-    nIter = 0x10;
-    do {
-      nLineResult = SKILLDESC_ProcessDescLine(pUnitLocal, wszTooltipBuf, pSkillsTxt, eSkill, nSkillLevel + 1, nCalcIndex, nIter, 1);
-      if (nLineResult) {
-        bAnyDescLine = 1;
-      }
-
-      nIter--;
-    } while (nIter >= 10);
-
-    if (bAnyDescLine) {
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-    }
-
-    bool bSectionHasDescLine;
-    bSectionHasDescLine = false;
-    nIter = 0;
-    do {
-      nClampedLevel = nSkillLevel;
-      if (nSkillLevel <= 0) {
-        nClampedLevel = 1;
-      }
-
-      nLineResult = SKILLDESC_ProcessDescLine(pUnitLocal, wszTooltipBuf, pSkillsTxt, eSkill, nClampedLevel, nCalcIndex, nIter, 1);
-      if (nLineResult) {
-        bSectionHasDescLine = true;
-      }
-
-      nIter++;
-    } while (nIter < 6);
-
-    if (bSectionHasDescLine) {
-      if (nSkillLevel <= 0) {
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x10ad);
+    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
+    D2SkillStrc* pBonusSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
+    BOOL bBonusOnly;
+    if (pBonusSkill) {
+      if (D2Common::Skills::GetSkillLevel(pUnit, pBonusSkill, 1) && !D2Common::Skills::GetSkillLevel(pUnit, pBonusSkill, 0)) {
+        bBonusOnly = 1;
       } else {
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szLevelBuf, "%d", nSkillLevel);
-        D2Lang::UTF8_ConvertToWideChar(wszLevelBuf + 0x20, szLevelBuf, 0x20);
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x109e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-        pWszLocale = wszLevelBuf + 0x20;
+        bBonusOnly = 0;
       }
-
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-      if (bIsPassive) {
-        pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x1112);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-      }
-
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
+    } else {
+      bBonusOnly = 0;
     }
 
-    bSectionHasDescLine = false;
-    nIter = 6;
-    do {
-      nClampedLevel = nSkillLevel;
+    uint16_t wszTooltip[1024];
+    for (int i = 0; i < 1024; i++) {
+      wszTooltip[i] = L'\0';
+    }
+
+    uint16_t wszNumber[32];
+    for (int i = 0; i < 32; i++) {
+      wszNumber[i] = L'\0';
+    }
+
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x109c));
+    bAnyLine = 0;
+    for (int nLine = 16; nLine >= 10; nLine--) {
+      if (SKILLDESC_ProcessDescLine(pUnit, wszTooltip, pSkillsTxt, eSkill, nSkillLevel + 1, nCalcIndex, nLine, 1)) {
+        bAnyLine = 1;
+      }
+    }
+
+    if (bAnyLine) {
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+    }
+
+    BOOL bCurrentLine = 0;
+    for (int nLine = 0; nLine < 6; nLine++) {
+      if (SKILLDESC_ProcessDescLine(pUnit, wszTooltip, pSkillsTxt, eSkill, nSkillLevel > 0 ? nSkillLevel : 1, nCalcIndex, nLine, 1)) {
+        bCurrentLine = 1;
+      }
+    }
+
+    if (bCurrentLine) {
       if (nSkillLevel <= 0) {
-        nClampedLevel = 1;
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x10ad));
+      } else {
+        wsprintfA(szNumber, "%d", nSkillLevel);
+        D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 32);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x109e));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, wszNumber);
       }
 
-      nLineResult = SKILLDESC_ProcessDescLine(pUnitLocal, wszTooltipBuf, pSkillsTxt, eSkill, nClampedLevel, nCalcIndex, nIter, 1);
-      if (nLineResult) {
-        bSectionHasDescLine = true;
+      if (bBonusOnly) {
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1112));
       }
 
-      nIter++;
-    } while (nIter < 10);
-
-    if (bSectionHasDescLine) {
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     }
-    if (pSkillLocal) {
-      int nCurSkillLevel;
-      if ((int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount || (nIter = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill].maxlvl , nIter <= 0)) {
-        nIter = 0x14;
-      }
 
-      nCurSkillLevel = D2Common::Skills::GetSkillLevel(pUnitLocal, pSkillLocal, 0);
-      if (nCurSkillLevel < nIter) {
-        goto append_required_level;
+    BOOL bNextLine = 0;
+    for (int nLine = 6; nLine < 10; nLine++) {
+      if (SKILLDESC_ProcessDescLine(pUnit, wszTooltip, pSkillsTxt, eSkill, nSkillLevel > 0 ? nSkillLevel : 1, nCalcIndex, nLine, 1)) {
+        bNextLine = 1;
       }
+    }
 
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x1111);
+    if (bNextLine) {
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+    }
+
+    if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0) >= SKILLDESC_GetMaxSkillLevel(eSkill)) {
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1111));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     } else {
-      append_required_level:
-      nIter = pSkillsTxt->reqlevel + nSkillLevel;
-      for (int iFill = 0; iFill < 32; iFill++) {
-        wszLevelBuf[iFill] = L'\0';
+      int nRequiredLevel = pSkillsTxt->reqlevel + nSkillLevel;
+      uint16_t wszRequiredLevel[32];
+      for (int i = 0; i < 32; i++) {
+        wszRequiredLevel[i] = L'\0';
       }
 
-      if (!nIter) {
-        goto append_desc_and_name;
+      if (nRequiredLevel) {
+        wsprintfA(szNumber, "%d", nRequiredLevel);
+        D2Lang::UTF8_ConvertToWideChar(wszRequiredLevel, szNumber, 32);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x105b));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, wszRequiredLevel);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
       }
-
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szLevelBuf, "%d", nIter);
-      D2Lang::UTF8_ConvertToWideChar(wszLevelBuf, szLevelBuf, 0x20);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x105b);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-      pWszLocale = wszLevelBuf;
     }
 
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-    append_desc_and_name:
-    if ((int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount && (pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill , pSkillTxt != nullptr) && (nIter = pSkillTxt->skilldesc , nIter >= 0) && nIter < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize && D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nIter) {
-      wStrId = D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc[nIter].strLong;
-    } else {
-      wStrId = 0x1506;
-    }
-    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wStrId);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-    for (nIter = 0; nIter < 256; nIter++) {
-      wszSkillNameBuf[nIter] = L'\0';
+    D2SkillDescTxt* pSkillDescTxt = SKILLDESC_GetSkillDescTxt(eSkill);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strLong));
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+    uint16_t wszSkillName[256];
+    for (int i = 0; i < 256; i++) {
+      wszSkillName[i] = L'\0';
     }
 
-    if ((int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount && (pSkillTxt2 = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill , pSkillTxt2 != nullptr) && (nIter = pSkillTxt2->skilldesc , nIter >= 0 && nIter < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize && D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nIter)) {
-      wStrId = D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc[nIter].strName;
-    } else {
-      wStrId = 0x1506;
+    pSkillDescTxt = SKILLDESC_GetSkillDescTxt(eSkill);
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSkillName, D2Lang::StrTable::strtable::GetLocaleString(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strName));
+    ui::AppendAsWideChar(wszSkillName, 2);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, wszSkillName);
+    if (bBonusOnly) {
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1113));
     }
 
-    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wStrId);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSkillNameBuf, pWszLocale);
-    ui::AppendAsWideChar(wszSkillNameBuf, 2);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, wszSkillNameBuf);
-    if (bIsPassive) {
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x1113);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
+    if (!SKILLDESC_HasAnyClassSkill(pUnit)) {
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1114));
     }
 
-    nIter = SKILLDESC_HasAnyClassSkill(pUnitLocal);
-    if (!nIter) {
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x1114);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipBuf, pWszLocale);
-    }
-
-    D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszTooltipBuf, &nTooltipWidth, &nTooltipHeight);
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltipBuf, nScreenX, nTooltipHeight + 3 + nScreenY, 1, 0);
+    D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszTooltip, &nTooltipWidth, &nTooltipHeight);
+    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, nScreenX, nTooltipHeight + nScreenY + 3, 1, 0);
 }
 
 // 1.14d mac: 000e65d2
