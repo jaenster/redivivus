@@ -17709,196 +17709,174 @@ void __fastcall AITHINK_Fn1_ThornHulk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 // Vampire-type monster AI tick. Reads target/distance/engagement from pAiParam and a per-difficulty MonStats flag word (skill availability bits 1/2/4). Maintains a skill-cooldown counter (dwArg2) and a phase/state in dwArg0 (1=normal, 2=fleeing/low-life). Finds a nearby secondary target (FindTargetAndDistance) for the vampiric special. Branches on whether it's attacking and on life percentage: at low life enters flee state and walks away; when engaged it rolls the seed to decide between melee (CalledOnEndAiFunction1), retreat/approach (SetCombatStateAndApproachTarget / WalkTowardsUnitOffset / MONSTERAI_CommandWalkToUnit) and casting one of skills 1-4 (SERVER_UNIT_CastSkill, gated by RNG chances and ranges read from the MonStats AI-param shorts). Falls through to PlanNextAiMove when no action triggers.
 // 1.14d mac: 00293314
 void __fastcall AITHINK_Fn1_Vampire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    uint32_t uRandPct;
-    bool bSignedLess;
-    uint32_t nNearestTargetDist;
-    uint32_t sSeedRoll;
-    D2MonStatsTxt* pMonStats;
-    pMonStats = pAiParam->pMonStats;
-    int nDistanceToTarget;
-    nDistanceToTarget = pAiParam->nDistanceToTarget;
-    int bEngagedInCombat;
-    bEngagedInCombat = pAiParam->bEngagedInCombat;
-    D2UnitStrc* pAttacker;
-    pAttacker = pAiParam->pTarget;
-    D2AiGeneralStrc* pMonsterAiGeneral;
-    pMonsterAiGeneral = pAiParam->pMonsterAiGeneral;
-    uint32_t nMonStatFlags;
-    nMonStatFlags = (uint32_t)pMonStats->aip[4][pGame->nDifficulty];
-    uint32_t bHasVampiricSkill;
-    bHasVampiricSkill = nMonStatFlags & 1;
-    if (pMonsterAiGeneral->dwArg2 > 0) {
-      pMonsterAiGeneral->dwArg2--;
+    int32_t nDistanceToTarget = pAiParam->nDistanceToTarget;
+    int32_t bEngagedInCombat = pAiParam->bEngagedInCombat;
+    D2UnitStrc* pTarget = pAiParam->pTarget;
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    int32_t nSkillFlags = pMonStats->aip[4][pGame->nDifficulty];
+    int32_t bVampireSkill = nSkillFlags & 1;
+    int32_t bSecondSkill = nSkillFlags & 2;
+    int32_t bThirdSkill = nSkillFlags & 4;
+    if (pAiGeneral->dwArg2 > 0) {
+      --pAiGeneral->dwArg2;
     }
 
-    D2UnitStrc* pNearTarget;
-    pNearTarget = FindTargetAndDistance(pGame, pUnit, &nNearestTargetDist, nullptr);
-    BOOL bIsAttacking;
-    bIsAttacking = MONSTERAI_IsMonsterAttacking(pUnit);
-    if (bIsAttacking) {
-      if (!pMonsterAiGeneral->dwArg0) {
-        pMonsterAiGeneral->dwArg0 = 1;
+    uint32_t nNearDistance;
+    D2UnitStrc* pNearTarget = FindTargetAndDistance(pGame, pUnit, &nNearDistance, nullptr);
+    if (MONSTERAI_IsMonsterAttacking(pUnit)) {
+      if (!pAiGeneral->dwArg0) {
+        pAiGeneral->dwArg0 = 1;
       }
-      if (nDistanceToTarget < 0x1e && nDistanceToTarget > pMonsterAiGeneral->dwArg1) {
-        pMonsterAiGeneral->dwArg1 = nDistanceToTarget;
+      if (nDistanceToTarget < 30 && nDistanceToTarget > pAiGeneral->dwArg1) {
+        pAiGeneral->dwArg1 = nDistanceToTarget;
       }
       if (bEngagedInCombat) {
-        sSeedRoll = D2_SeedRoll(&pUnit->sSeed);
-        if ((int32_t)(sSeedRoll % 100) > 0x1e || !bHasVampiricSkill) {
-          AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pAttacker);
-          return;
+        if ((int32_t)(D2_SeedRoll(pSeed) % 100) <= 30 && bVampireSkill) {
+          if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 50) {
+            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (eD2Skills)pMonStats->aSkill[0], pTarget, 0, 0);
+          } else {
+            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[3], (eD2Skills)pMonStats->aSkill[3], pTarget, 0, 0);
+          }
+        } else {
+          AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
         }
-
-        uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        goto pick_first_or_fourth_skill;
+        return;
       }
     }
 
-    int32_t nLifePct;
-    nLifePct = D2Common::Units::GetCurrentLifePercentage(pUnit);
-    if (pMonsterAiGeneral->dwArg0 == 2) {
-      uint32_t uRunSpeedBonusPct;
-      if (nLifePct >= 0x4b) {
-        pMonsterAiGeneral->dwArg0 = 1;
-        MONSTERAI_CommandWalkToUnit(pGame, pUnit, pAttacker, 7);
+    int32_t nLifePct = D2Common::Units::GetCurrentLifePercentage(pUnit);
+    if (pAiGeneral->dwArg0 == 2) {
+      if (nLifePct >= 75) {
+        pAiGeneral->dwArg0 = 1;
+        MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 7);
         return;
       }
-      if (nDistanceToTarget < 0xe || nDistanceToTarget <= pMonsterAiGeneral->dwArg1) {
-        uRunSpeedBonusPct = 0;
+      if (nDistanceToTarget < 14 || nDistanceToTarget <= pAiGeneral->dwArg1) {
+        int32_t nRunBonus = 0;
         if (pMonStats->Velocity > 0) {
-          uRunSpeedBonusPct = pMonStats->Run * 100 / (int)pMonStats->Velocity - 100;
+          nRunBonus = 100 * pMonStats->Run / pMonStats->Velocity - 100;
         }
-
-        uRunSpeedBonusPct = (int)uRunSpeedBonusPct <= 0 ? 0 : uRunSpeedBonusPct;
-        if ((int)uRunSpeedBonusPct >= 0x78) {
-          uRunSpeedBonusPct = 0x78;
-        }
-
-        AITACTICS_SetPathOverrides(pUnit, 0, uRunSpeedBonusPct, '\0');
-        nLifePct = WalkTowardsUnitOffset(pGame, pUnit, pAttacker, '\b', 1);
-        if (nLifePct) {
+        nRunBonus = nRunBonus <= 0 ? 0 : nRunBonus;
+        nRunBonus = nRunBonus >= 120 ? 120 : nRunBonus;
+        AITACTICS_SetPathOverrides(pUnit, 0, nRunBonus, 0);
+        if (WalkTowardsUnitOffset(pGame, pUnit, pTarget, 8, 1)) {
           return;
         }
       }
-      if (nDistanceToTarget >= pMonStats->aip[2][pGame->nDifficulty] || (uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) , (int)uRandPct >= (int)pMonStats->aip[1][pGame->nDifficulty])) {
-        PlanNextAiMove(pGame, pUnit, 0xf);
-        return;
-      }
-      if (nMonStatFlags & 2 && pMonsterAiGeneral->dwArg2 <= 0) {
-        uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        if ((int)uRandPct < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-          cast_second_skill:
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (int)pMonStats->aSkill[1], pAttacker, 0, 0);
-          pMonsterAiGeneral->dwArg2 = 0xb;
+      if (nDistanceToTarget < pMonStats->aip[2][pGame->nDifficulty] && (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[1][pGame->nDifficulty]) {
+        if (bSecondSkill && pAiGeneral->dwArg2 <= 0 && (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[3][pGame->nDifficulty]) {
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (eD2Skills)pMonStats->aSkill[1], pTarget, 0, 0);
+          pAiGeneral->dwArg2 = 11;
           return;
         }
-      }
-      if (nMonStatFlags & 4 && pMonsterAiGeneral->dwArg2 <= 0) {
-        uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        if ((int)uRandPct < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-          cast_third_skill:
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[2], (int)pMonStats->aSkill[2], pAttacker, 0, 0);
-          pMonsterAiGeneral->dwArg2 = 0xb;
+        if (bThirdSkill && pAiGeneral->dwArg2 <= 0 && (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[3][pGame->nDifficulty]) {
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[2], (eD2Skills)pMonStats->aSkill[2], pTarget, 0, 0);
+          pAiGeneral->dwArg2 = 11;
           return;
         }
-      }
-      if (!bHasVampiricSkill || !pNearTarget || (int)nNearestTargetDist > 0x14) {
-        SetCombatStateAndApproachTarget(pGame, pUnit, pAttacker, 4, 0);
-        return;
-      }
-    } else {
-      if (nLifePct < 0x21) {
-        pMonsterAiGeneral->dwArg0 = 2;
-        nLifePct = WalkTowardsUnitOffset(pGame, pUnit, pAttacker, '\b', 0);
-        if (nLifePct) {
-          return;
-        }
-      }
-      if (bEngagedInCombat) {
-        pMonsterAiGeneral->dwArg0 = 1;
-        sSeedRoll = D2_SeedRoll(&pUnit->sSeed);
-        if ((int)(sSeedRoll % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-          if (!bHasVampiricSkill || !pNearTarget || (uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) , (int)uRandPct > 0x1e)) {
-            AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pAttacker);
+        if (bVampireSkill && pNearTarget && (int32_t)nNearDistance <= 20) {
+          if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 50) {
+            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (eD2Skills)pMonStats->aSkill[0], pNearTarget, 0, 0);
             return;
           }
-          if ((int)nNearestTargetDist <= 0x14) {
-            goto cast_at_nearest_target;
-          }
-        }
-
-        uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        bSignedLess = (int32_t)uRandPct < 0x21;
-        approach_or_idle:
-        if (bSignedLess) {
-          SetCombatStateAndApproachTarget(pGame, pUnit, pAttacker, 4, 0);
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[3], (eD2Skills)pMonStats->aSkill[3], pNearTarget, 0, 0);
           return;
+        } else {
+          SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 4, 0);
         }
-        PlanNextAiMove(pGame, pUnit, 10);
-        return;
-      }
-      if (nDistanceToTarget >= pMonStats->aip[2][pGame->nDifficulty]) {
-        if (pMonsterAiGeneral->dwArg0 != 1) {
-          PlanNextAiMove(pGame, pUnit, 0xf);
-          return;
-        }
-
-        MONSTERAI_CommandWalkToUnit(pGame, pUnit, pAttacker, 7);
         return;
       }
 
-      pMonsterAiGeneral->dwArg0 = 1;
-      uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-      if ((int)uRandPct >= (int)pMonStats->aip[1][pGame->nDifficulty]) {
-        if (nDistanceToTarget > 0x14) {
-          MONSTERAI_CommandWalkToUnit(pGame, pUnit, pAttacker, 7);
-          return;
-        }
-        if (nDistanceToTarget < 9) {
-          uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-          if ((int)uRandPct < 0x32) {
-            WalkTowardsUnitOffset(pGame, pUnit, pAttacker, '\b', 0);
-            return;
-          }
-        }
-
-        uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        bSignedLess = (int32_t)uRandPct < 0x32;
-        goto approach_or_idle;
-      }
-      if (nMonStatFlags & 2 && pMonsterAiGeneral->dwArg2 <= 0) {
-        uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        if ((int)uRandPct < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-          goto cast_second_skill;
-        }
-      }
-      if (nMonStatFlags & 4 && pMonsterAiGeneral->dwArg2 <= 0) {
-        uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        if ((int)uRandPct < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-          goto cast_third_skill;
-        }
-      }
-      if (!bHasVampiricSkill || !pNearTarget || (int)nNearestTargetDist > 0x14) {
-        MONSTERAI_CommandWalkToUnit(pGame, pUnit, pAttacker, 7);
-        return;
-      }
-
-      uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-      if ((int)uRandPct >= 0x4b) {
-        SetCombatStateAndApproachTarget(pGame, pUnit, pAttacker, 4, 0);
-        return;
-      }
-    }
-
-    cast_at_nearest_target:
-    uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-    pAttacker = pNearTarget;
-    pick_first_or_fourth_skill:
-    if ((int)uRandPct < 0x32) {
-      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pAttacker, 0, 0);
+      PlanNextAiMove(pGame, pUnit, 15);
       return;
     }
-    SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[3], (int)pMonStats->aSkill[3], pAttacker, 0, 0);
+
+    if (nLifePct < 33) {
+      pAiGeneral->dwArg0 = 2;
+      if (WalkTowardsUnitOffset(pGame, pUnit, pTarget, 8, 0)) {
+        return;
+      }
+    }
+
+    if (bEngagedInCombat) {
+      pAiGeneral->dwArg0 = 1;
+      if ((int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty]) {
+        if (!bVampireSkill || !pNearTarget || (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) > 30) {
+          AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+          return;
+        }
+        if ((int32_t)nNearDistance <= 20) {
+          if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 50) {
+            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (eD2Skills)pMonStats->aSkill[0], pNearTarget, 0, 0);
+            return;
+          }
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[3], (eD2Skills)pMonStats->aSkill[3], pNearTarget, 0, 0);
+          return;
+        }
+      }
+
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 33) {
+        SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 4, 0);
+      } else {
+        PlanNextAiMove(pGame, pUnit, 10);
+      }
+      return;
+    }
+
+    if (nDistanceToTarget < pMonStats->aip[2][pGame->nDifficulty]) {
+      pAiGeneral->dwArg0 = 1;
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[1][pGame->nDifficulty]) {
+        if (bSecondSkill && pAiGeneral->dwArg2 <= 0 && (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[3][pGame->nDifficulty]) {
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (eD2Skills)pMonStats->aSkill[1], pTarget, 0, 0);
+          pAiGeneral->dwArg2 = 11;
+          return;
+        }
+        if (bThirdSkill && pAiGeneral->dwArg2 <= 0 && (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[3][pGame->nDifficulty]) {
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[2], (eD2Skills)pMonStats->aSkill[2], pTarget, 0, 0);
+          pAiGeneral->dwArg2 = 11;
+          return;
+        }
+        if (bVampireSkill && pNearTarget && (int32_t)nNearDistance <= 20) {
+          if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 75) {
+            if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 50) {
+              SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (eD2Skills)pMonStats->aSkill[0], pNearTarget, 0, 0);
+              return;
+            }
+            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[3], (eD2Skills)pMonStats->aSkill[3], pNearTarget, 0, 0);
+            return;
+          } else {
+            SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 4, 0);
+          }
+        } else {
+          MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 7);
+        }
+        return;
+      }
+
+      if (nDistanceToTarget > 20) {
+        MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 7);
+        return;
+      }
+      if (nDistanceToTarget < 9 && (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 50) {
+        WalkTowardsUnitOffset(pGame, pUnit, pTarget, 8, 0);
+        return;
+      }
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 50) {
+        SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 4, 0);
+      } else {
+        PlanNextAiMove(pGame, pUnit, 10);
+      }
+      return;
+    }
+
+    if (pAiGeneral->dwArg0 == 1) {
+      MONSTERAI_CommandWalkToUnit(pGame, pUnit, pTarget, 7);
+      return;
+    }
+
+    PlanNextAiMove(pGame, pUnit, 15);
 }
 
 // 1.14d mac: 00293c41
