@@ -3107,7 +3107,7 @@ static uint32_t __stdcall CALC_Experience(::SGAMEDATA * pGame, uint32_t nBaseXp,
 }
 
 // 1.14d mac: 00280d15
-static uint32_t __stdcall SERVER_CalculateExperienceForUnit(::SGAMEDATA * pGame, int32_t nKillerLevel, int32_t baseExperience, D2UnitStrc * pUnit, int32_t nPlayerLevel) {
+static uint32_t __stdcall SERVER_CalculateExperienceForUnit(::SGAMEDATA * pGame, int32_t nPlayerLevel, D2UnitStrc * pUnit, int32_t nKillerLevel, int32_t baseExperience) {
     if (baseExperience > 0x7fffff) {
       baseExperience = 0x7fffff;
     }
@@ -3222,30 +3222,26 @@ BOOL __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // Distributes kill XP among all party members near the victim. Calls ExperienceLoopOverPlayers to collect eligible players into D2PartyExperienceStrc. For a solo kill, computes and grants XP directly. For parties, computes each member's share proportionally by level and calls SERVER_PlayerUpdateExperience per member.
 // Passes ExperienceLoopOverPlayers by address.
-static void __stdcall SERVER_PartyShareExperience(int32_t nBaseExperience, D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pVictim, int32_t nAttackerLevel, int32_t nVictimLevel) {
-    uint32_t nXpForPlayer;
-    uint32_t nXpShareRatio;
+static void __stdcall SERVER_PartyShareExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pVictim, int32_t nAttackerLevel, int32_t nVictimLevel, int32_t nBaseExperience) {
     D2PartyExperienceStrc sParty;
-    D2UnitStrc* pPartyPlayer;
     memset(&sParty, 0, sizeof(sParty));
     sParty.pVictim = pVictim;
     Party::PARTY_IteratePartyMembersInSameLevel(pGame, pUnit, (pfnPartyMemberFilter)ExperienceLoopOverPlayers, &sParty);
-    if (!(sParty.nPlayers > 0 && sParty.nPlayerLevelSum > 0)) {
-      return;
-    }
-    if (sParty.nPlayers == 1) {
-      nXpForPlayer = SERVER_CalculateExperienceForUnit(pGame, nVictimLevel, nBaseExperience, pUnit, nAttackerLevel);
-      SERVER_PlayerUpdateExperience(pGame, nAttackerLevel, nXpForPlayer, pUnit);
+    if (sParty.nPlayers <= 0 || sParty.nPlayerLevelSum <= 0) {
       return;
     }
 
-    int nXpAdj = (sParty.nPlayers - 1) * nBaseExperience * 0x59;
-    for (nAttackerLevel = 0; nAttackerLevel < sParty.nPlayers; nAttackerLevel++) {
-      int32_t nPlayerLevel;
-      nPlayerLevel = sParty.nPlayerLevels[nAttackerLevel];
-      pPartyPlayer = sParty.pPlayers[nAttackerLevel];
-      /* This returns a variable in 2 registers, as its 8 bytes long. This is bugging
-                         ghidra */ nXpForPlayer = SERVER_CalculateExperienceForUnit(pGame, nVictimLevel, (int)((float)nPlayerLevel * ((float)(nXpAdj / 256 + nBaseExperience) / (float)sParty.nPlayerLevelSum)), pPartyPlayer, nPlayerLevel);
+    if (sParty.nPlayers == 1) {
+      SERVER_PlayerUpdateExperience(pGame, nAttackerLevel, SERVER_CalculateExperienceForUnit(pGame, nAttackerLevel, pUnit, nVictimLevel, nBaseExperience), pUnit);
+      return;
+    }
+
+    int nExperience = nBaseExperience + 89 * nBaseExperience * (sParty.nPlayers - 1) / 256;
+    float fMultiplier = (float)nExperience / (float)sParty.nPlayerLevelSum;
+    for (int i = 0; i < sParty.nPlayers; ++i) {
+      int32_t nPlayerLevel = sParty.nPlayerLevels[i];
+      D2UnitStrc* pPartyPlayer = sParty.pPlayers[i];
+      uint32_t nXpForPlayer = SERVER_CalculateExperienceForUnit(pGame, nPlayerLevel, pPartyPlayer, nVictimLevel, (int)((float)nPlayerLevel * fMultiplier));
       SERVER_PlayerUpdateExperience(pGame, nPlayerLevel, nXpForPlayer, pPartyPlayer);
     }
 }
@@ -3374,7 +3370,7 @@ void __fastcall SERVER_KillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     if (pMerc) {
       int32_t nPlayerLevel;
       nPlayerLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pMerc, UNITSTAT_level, 0);
-      nExperience_00 = SERVER_CalculateExperienceForUnit(pGame, victimLevel, baseExperience, pMerc, nPlayerLevel);
+      nExperience_00 = SERVER_CalculateExperienceForUnit(pGame, nPlayerLevel, pMerc, victimLevel, baseExperience);
       if (pUnit != pMerc) {
         nExperience_00 = (int)(nExperience_00 * 0x56) / 256;
       }
@@ -3384,9 +3380,9 @@ void __fastcall SERVER_KillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 
     int32_t attackerLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayerOwner, UNITSTAT_level, 0);
     if (SUnit::GetPartyId(pPlayerOwner) != 0xffff) {
-      SERVER_PartyShareExperience(baseExperience, pPlayerOwner, pGame, pVictim, attackerLevel, victimLevel);
+      SERVER_PartyShareExperience(pGame, pPlayerOwner, pVictim, attackerLevel, victimLevel, baseExperience);
     } else {
-      SERVER_PlayerUpdateExperience(pGame, attackerLevel, SERVER_CalculateExperienceForUnit(pGame, victimLevel, baseExperience, pPlayerOwner, attackerLevel), pPlayerOwner);
+      SERVER_PlayerUpdateExperience(pGame, attackerLevel, SERVER_CalculateExperienceForUnit(pGame, attackerLevel, pPlayerOwner, victimLevel, baseExperience), pPlayerOwner);
     }
 }
 
