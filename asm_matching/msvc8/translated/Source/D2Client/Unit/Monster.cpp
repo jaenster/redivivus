@@ -658,7 +658,7 @@ void __fastcall MONSTER_BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, 
 
 uint32_t __fastcall MONSTER_GetNameModifierStringId(D2UnitStrc * pUnit, uint16_t wMask) {
     if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return (uint32_t)(*(uint16_t*)&pUnit->pUnitData.pUnitDataMonster->pAiGeneral & wMask);
+      return (uint32_t)(pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags & wMask);
     }
 
     return 0;
@@ -675,7 +675,7 @@ void __fastcall MONSTER_SetMonStatsTxtAndType(D2UnitStrc * pUnit, uint16_t wPara
       return;
     }
 
-    *(uint16_t*)&pDVar1->pAiGeneral = wParam;
+    pDVar1->pAiGeneralOrClientFlags.wClientFlags = wParam;
     int nClassId = pUnit->nClassId;
     pDVar1->pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : 0;
 }
@@ -2318,7 +2318,7 @@ static inline D2MonStats2Txt * MONSTER_GetMonStats2Txt(int32_t nClassId) {
 // Nonzero when the monster's client type-flag word (the same word MONSTER_GetNameModifierStringId tests) has bit 0 set.
 static inline uint32_t MONSTER_HasTypeFlag1(D2UnitStrc * pUnit) {
     if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return *(uint16_t*)&pUnit->pUnitData.pUnitDataMonster->pAiGeneral & 1;
+      return pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags & 1;
     }
 
     return 0;

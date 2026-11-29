@@ -100,7 +100,7 @@ void __stdcall D2COMP_LoadGuildEmblemIcon(struct D2CharSelCompStrc * pCompUnit, 
 void __stdcall D2COMP_LoadAllItemPalettes();
 void __stdcall D2COMP_InitEmblemColorTables();
 int __fastcall D2COMP_DrawUnitNameAndTitle(struct D2CharSelCompStrc * pCompUnit);
-void __fastcall DRAW_OOG_ChannelPlayers(struct D2CharSelCompStrc * pA3Q6Data);
+BOOL __fastcall DRAW_OOG_ChannelPlayers(struct D2CharSelCompStrc * pA3Q6Data);
 void __stdcall D2COMP_AllocTxt_EverythingItems();
 #endif // D2_MODULE_D2Win
 // 16 internal functions (defined in .cpp)

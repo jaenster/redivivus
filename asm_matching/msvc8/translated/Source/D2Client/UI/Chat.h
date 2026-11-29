@@ -131,7 +131,7 @@ void __stdcall CHAT_ScrollHistory(int32_t nDirection);
 BOOL __stdcall CHAT_ParseCommand(char * * ppszText, uint8_t * pbCommandType, char * szOutParam);
 void __stdcall CHAT_CheckChatboxBounds(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall INPUT_HandleChatScroll(struct D2UIMouseMsgStrc * pMsg);
-int32_t __fastcall CHAT_IsWideStringASCII(uint16_t * wszText);
+bool __fastcall CHAT_IsWideStringASCII(uint16_t * wszText);
 void __stdcall CHAT_InitHistoryIndices();
 void __stdcall CHAT_ClearInput();
 // Routes incoming BNet chat packet by type - handles whispers, emotes, broadcasts, system messages

@@ -897,17 +897,16 @@ void __stdcall INPUT_HandleChatScroll(D2UIMouseMsgStrc * pMsg) {
     }
 }
 
-int32_t __fastcall CHAT_IsWideStringASCII(uint16_t * wszText) {
+bool __fastcall CHAT_IsWideStringASCII(uint16_t * wszText) {
     int i;
     int32_t nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
-    uint32_t uHighBits = (uint32_t)((uint32_t)nLength >> 8) & 0xffffffu;
     for (i = 0; i < nLength; i++) {
       if ((uint16_t)wszText[nLength] > 0xff) {
-        return (uint32_t)uHighBits << 8;
+        return false;
       }
     }
 
-    return (uint32_t)((uint32_t)((uint32_t)uHighBits & 0xffffffu) << 8 | (uint32_t)(uint8_t)1);
+    return true;
 }
 
 // 1.14d mac: 0009fd27
@@ -1091,7 +1090,7 @@ BOOL __stdcall CHAT_ProcessBattleNetMessage() {
 }
 
 // 1.14d mac: 000a04f0
-static BOOL CHAT_HandleResignCommand(char * szCommandName, char * szInput) {
+static BOOL CHAT_HandleResignCommand(char * szInput, char * szCommandName) {
     char szUsageMessage[256];
     MessageStrc MStack_124;
     char cScanChar;
@@ -1129,7 +1128,7 @@ static BOOL CHAT_HandleResignCommand(char * szCommandName, char * szInput) {
 }
 
 // 1.14d mac: 000a0289
-static BOOL __stdcall CHAT_HandleWhisperCommand(int32_t bInGame, char * szCommandName, char * szInput) {
+static BOOL __stdcall CHAT_HandleWhisperCommand(int32_t bInGame, char * szInput, char * szCommandName) {
     // Static local variables (originally global data)
     static char gszChatWhisperTargetName[2] = " "; D2_STATIC_GUARD(gszChatWhisperTargetName, "D2Client::UI::Chat::CHAT_HandleWhisperCommand::gszChatWhisperTargetName");
 
@@ -1261,7 +1260,7 @@ static void __fastcall ChatCommandProcessor(uint16_t * pwInputMessage, int, char
       sChatPacket.nMsgType = 1;
       sChatPacket.nCmd = 0x15;
       sChatPacket.nIMEMode = (uint8_t)gnLanguageCode;
-      if (!gbChatInputEnabled || (uint8_t)CHAT_IsWideStringASCII(pwInputMessage)) {
+      if (!gbChatInputEnabled || CHAT_IsWideStringASCII(pwInputMessage)) {
         if (CHAT_ParseCommand(&pszCursor, &sChatPacket.nMsgType, sChatPacket.szTarget) && !sChatPacket.nMsgType) {
           sChatPacket.nCmd = 0x14;
         }
@@ -1356,13 +1355,13 @@ static void __fastcall ChatCommandProcessor(uint16_t * pwInputMessage, int, char
         }
 
         Text::TEXT_PrintGameString(wszText, 3);
-      } else if (sChatPacket.nMsgType == 3 && (!gbChatInputEnabled || (uint8_t)CHAT_IsWideStringASCII(pwInputMessage))) {
-        if (!CHAT_HandleWhisperCommand(1, "/msg", pszInput)
-            && !CHAT_HandleWhisperCommand(1, "/m", pszInput)
-            && !CHAT_HandleWhisperCommand(1, "/whisper", pszInput)
-            && !CHAT_HandleWhisperCommand(1, "/w", pszInput)
-            && !CHAT_HandleResignCommand("/help", pszInput)
-            && !CHAT_HandleResignCommand("/?", pszInput)) {
+      } else if (sChatPacket.nMsgType == 3 && (!gbChatInputEnabled || CHAT_IsWideStringASCII(pwInputMessage))) {
+        if (!CHAT_HandleWhisperCommand(1, pszInput, "/msg")
+            && !CHAT_HandleWhisperCommand(1, pszInput, "/m")
+            && !CHAT_HandleWhisperCommand(1, pszInput, "/whisper")
+            && !CHAT_HandleWhisperCommand(1, pszInput, "/w")
+            && !CHAT_HandleResignCommand(pszInput, "/help")
+            && !CHAT_HandleResignCommand(pszInput, "/?")) {
           D2BNetClientCallbacksStrc* pBNetCallbacks = ClientModeInGame::CLIENT_GetBNetClientCallbacks();
           if (pBNetCallbacks) {
             pBNetCallbacks->pfnSendChatCommand((uint8_t*)pszInput);

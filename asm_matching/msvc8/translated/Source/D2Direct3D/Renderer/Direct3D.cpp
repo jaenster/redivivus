@@ -1728,7 +1728,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
 
             pDevice->nVideoMemTotal = sDDCaps.dwVidMemTotal;
             pDevice->dwVideoMemFree = sDDCaps.dwVidMemFree;
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tVideo Memory Total= %2.3f MB, Free= %2.3f MB", (uint32_t)pDevice->nVideoMemTotal / 1048576.0f, pDevice->dwVideoMemFree / 1048576.0f);
+            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tVideo Memory Total= %2.3f MB, Free= %2.3f MB", pDevice->nVideoMemTotal / 1048576.0f, pDevice->dwVideoMemFree / 1048576.0f);
 
             DDSCAPS2 sMemCaps;
             memset(&sMemCaps, 0, sizeof(sMemCaps));

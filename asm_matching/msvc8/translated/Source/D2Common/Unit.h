@@ -171,6 +171,14 @@ union D2MonsterPathParamOrNameUnion {
 };
 
 #endif // D2_DEFINED_D2MonsterPathParamOrNameUnion
+#ifndef D2_DEFINED_D2MonsterAiGeneralOrClientFlagsUnion
+#define D2_DEFINED_D2MonsterAiGeneralOrClientFlagsUnion
+union D2MonsterAiGeneralOrClientFlagsUnion {
+    /* 0x00 */ struct D2AiGeneralStrc * pAiGeneral; // server: AI general state
+    /* 0x00 */ uint16_t wClientFlags; // client: monster flag word (bit 0 set while interacting, name-modifier mask bits)
+};
+
+#endif // D2_DEFINED_D2MonsterAiGeneralOrClientFlagsUnion
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2UnitDataMonsterStrc {
     /* 0x00 */ struct D2MonStatsTxt * pMonStatsTxt; // Pointer to MonStats.txt record
     /* 0x04 */ uint8_t Components[16]; // HD,TR,LG,RA,LA,RH,LH,S1..S8,+1pad. Indices 0-15
@@ -180,7 +188,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2UnitDataMonsterStrc {
     /* 0x1C */ uint8_t MonUModList[9]; // Monster unique modifier list, 9 entries
     /* 0x25 */ uint8_t pad0x25; // Padding before nBossNo
     /* 0x26 */ int16_t nBossNo; // SuperUnique boss index
-    /* 0x28 */ struct D2AiGeneralStrc * pAiGeneral; // AI general state
+    /* 0x28 */ D2MonsterAiGeneralOrClientFlagsUnion pAiGeneralOrClientFlags; // Server: struct D2AiGeneralStrc*. Client: uint16_t flag word.
     /* 0x2C */ D2MonsterPathParamOrNameUnion pPathParamOrName; // Server: struct D2MonsterPathParamStrc* (0x24, MonsterMode.cpp). Client/common: wide super-unique name buffer.
     /* 0x30 */ struct D2MonsterAiStrc * pMonsterAi; // Monster AI data
     /* 0x34 */ int nAiRelated1; // AI related field 1, ptr-like in some contexts
