@@ -3361,85 +3361,65 @@ D2UnitStrc * __stdcall TEXT_GetOverheadSpeakerUnit() {
 }
 
 static BOOL TEXT_FormatEventMessage(D2Packet0x5aEventStructure * pEventData, uint16_t * wszText) {
-    uint16_t* pwszLocale;
-    uint16_t nStrId;
-    uint16_t awszPlayerName[16];
+    D2RosterStrc* pRoster = GAME::Roster::GetRosterByGUID(pEventData->nArg);
+    uint16_t wszPlayerName[16];
+    memset(wszPlayerName, 0, sizeof(wszPlayerName));
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     char szRosterName[16];
-    uint32_t nIgnoreFlag;
-    int32_t nPlayerGUID;
-    uint16_t* pwszArg;
-    D2RosterStrc* pRoster;
-    pRoster = GAME::Roster::GetRosterByGUID(pEventData->nArg);
-    memset(awszPlayerName, 0, 16 * sizeof(awszPlayerName[0]));
-    D2UnitStrc* pPlayerUnit_lcl;
-    pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
     if (pRoster) {
-      char* pszSrc;
-      pszSrc = GAME::Roster::GetRosterName(pRoster);
-      strcpy(szRosterName, pszSrc);
+      strcpy(szRosterName, GAME::Roster::GetRosterName(pRoster));
     } else {
       szRosterName[0] = '\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(awszPlayerName, szRosterName, 0x10);
+    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszPlayerName, szRosterName, 0x10);
     switch (pEventData->nArgTypes) {
-      case '\x01':
-        nStrId = 0x277a;
-      goto format_with_player_name;
-      case '\x02':
-        nStrId = 0x277b;
-      goto format_with_player_name;
-      case '\x03':
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, awszPlayerName);
-      pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xfba);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwszLocale);
-      Sound::SOUND_PlaySound(SOUND_CURSOR_AMAZON_DESELECT, nullptr, 0, 0, 0);
-      return 1;
-      case '\x04':
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, awszPlayerName);
-      pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xfbb);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwszLocale);
-      return 1;
-      case '\x05':
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, awszPlayerName);
-      pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xfbc);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwszLocale);
-      break;
-      case '\x06':
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, awszPlayerName);
-      pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xfbd);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwszLocale);
-      break;
-      case '\a':
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, awszPlayerName);
-      pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xfbe);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwszLocale);
-      break;
-      case '\b':
-        pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xfbf);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszLocale);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, awszPlayerName);
-      break;
-      case '\t':
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, awszPlayerName);
-      pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xfc0);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwszLocale);
-      break;
-      case '\n':
-        nStrId = 0x277c;
-      goto format_with_player_name;
-      case '\v':
-        nStrId = 0x277d;
-      format_with_player_name:
-      pwszArg = awszPlayerName;
-      pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(nStrId);
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x132, wszText, pwszLocale, pwszArg);
+      case 1:
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x132, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x277a), wszPlayerName);
+        break;
+      case 2:
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x132, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x277b), wszPlayerName);
+        break;
+      case 3:
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszPlayerName);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xfba));
+        Sound::SOUND_PlaySound(SOUND_CURSOR_AMAZON_DESELECT, nullptr, 0, 0, 0);
+        return 1;
+      case 4:
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszPlayerName);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xfbb));
+        return 1;
+      case 5:
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszPlayerName);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xfbc));
+        break;
+      case 6:
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszPlayerName);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xfbd));
+        break;
+      case 7:
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszPlayerName);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xfbe));
+        break;
+      case 8:
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xfbf));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszPlayerName);
+        break;
+      case 9:
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszPlayerName);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xfc0));
+        break;
+      case 10:
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x132, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x277c), wszPlayerName);
+        break;
+      case 11:
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x132, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x277d), wszPlayerName);
+        break;
     }
 
-    if (pPlayerUnit_lcl) {
-      nPlayerGUID = pPlayerUnit_lcl->nUnitGUID;
-      nIgnoreFlag = UNIT::PlayerList::GetFlag(nPlayerGUID, GAME::Roster::GetRosterGUID(pRoster), 4);
-      if (nIgnoreFlag) {
+    if (pPlayer) {
+      int nPlayerGUID = pPlayer->nUnitGUID;
+      if (UNIT::PlayerList::GetFlag(nPlayerGUID, GAME::Roster::GetRosterGUID(pRoster), 4)) {
         return 0;
       }
     }
