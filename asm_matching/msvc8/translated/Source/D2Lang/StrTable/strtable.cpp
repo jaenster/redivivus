@@ -468,38 +468,34 @@ void __stdcall Unreferenced_005248e0() {
     MPQ_d2exp = 0;
 }
 
-static uint16_t * __stdcall STRTABLE_GetStringByIndex(D2StringTableTblFileStrc * pStrTable, uint16_t * * ppEntryTable, uint16_t wRawIndex) {
-    uint32_t _wRawIndex;
-    uint16_t wBoundedIndex = wRawIndex;
-    _wRawIndex = (uint32_t)wRawIndex;
-    if (wBoundedIndex >= pStrTable->wIndexCount) {
-      _wRawIndex = 500;
+uint16_t * __fastcall STRTABLE_GetStringByIndex(D2StringTableTblFileStrc * pStrTable, uint16_t * * ppEntryTable, uint16_t wRawIndex) {
+    const uint16_t wIndexCount = pStrTable->wIndexCount;
+    uint16_t* pIndices = (uint16_t*)(pStrTable + 1);
+    D2StringTableTblNodeStrc* pNodes = (D2StringTableTblNodeStrc*)&pIndices[wIndexCount];
+    if (wRawIndex >= wIndexCount) {
+      wRawIndex = 500;
     }
 
-    uint32_t nStringIdx = (uint32_t)(&pStrTable[1].wCRC)[_wRawIndex];
-    if (!((int)nStringIdx < pStrTable->nNodeCount)) {
+    const int nStringIdx = pIndices[wRawIndex];
+    if (!(nStringIdx < pStrTable->nNodeCount)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x102);
       exit(-1);
     }
-
-    {
-      char* pcEntry;
-      pcEntry = (char*)&pStrTable[1].wCRC + nStringIdx * sizeof(D2StringTableTblNodeStrc) + (uint32_t)pStrTable->wIndexCount * sizeof(uint16_t);
-      if (!(pcEntry < (char*)&pStrTable->wCRC + pStrTable->dwFileSize)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x106);
-        exit(-1);
-      }
-      if (*pcEntry != '\x01') {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x107);
-        exit(-1);
-      }
-      if (!ppEntryTable[nStringIdx]) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x109);
-        exit(-1);
-      }
-
-      return ppEntryTable[nStringIdx];
+    if (!((char*)&pNodes[nStringIdx] < (char*)pStrTable + pStrTable->dwFileSize)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x106);
+      exit(-1);
     }
+    if (pNodes[nStringIdx].bUsed != 1) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x107);
+      exit(-1);
+    }
+    uint16_t** ppEntry = &ppEntryTable[nStringIdx];
+    if (!*ppEntry) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x109);
+      exit(-1);
+    }
+
+    return ppEntryTable[nStringIdx];
 }
 
 // @sourcefile .\StrTable\strtable.cpp
@@ -526,22 +522,18 @@ uint32_t __stdcall STRTABLE_HashString(char * szText, uint32_t nBucketCount) {
 // 1.14d mac: 002b914c
 uint16_t * __fastcall GetLocaleString(uint16_t nStringIndex) {
     uint16_t* pResult;
-    uint16_t wParamHigh;
-    DWORD dwRawIndex = (uint32_t)(uint32_t)(uint16_t)nStringIndex;
     if (nStringIndex >= 20000) {
       if (!gpStringTableExpansion) {
-        dwRawIndex = 0x2b46;
+        nStringIndex = 0x2b46;
       } else {
-        pResult = STRTABLE_GetStringByIndex(gpStringTableExpansion, gpStringIndexExpansion, nStringIndex + 0xb1e0);
+        pResult = STRTABLE_GetStringByIndex(gpStringTableExpansion, gpStringIndexExpansion, nStringIndex - 20000);
         if (pResult) {
           return pResult;
         }
       }
     }
-
-    uint16_t wClampedIndex = (uint16_t)dwRawIndex;
-    if (gpStringTablePatchD2 && wClampedIndex >= 10000) {
-      pResult = STRTABLE_GetStringByIndex(gpStringTablePatchD2, gpStringIndexPatchD2, wClampedIndex + 0xd8f0);
+    if (gpStringTablePatchD2 && nStringIndex >= 10000) {
+      pResult = STRTABLE_GetStringByIndex(gpStringTablePatchD2, gpStringIndexPatchD2, nStringIndex - 10000);
       if (pResult) {
         return pResult;
       }
@@ -551,8 +543,7 @@ uint16_t * __fastcall GetLocaleString(uint16_t nStringIndex) {
       exit(-1);
     }
 
-    pResult = STRTABLE_GetStringByIndex(gpStringTableBase, gpStringIndexBase, wClampedIndex);
-    return pResult;
+    return STRTABLE_GetStringByIndex(gpStringTableBase, gpStringIndexBase, nStringIndex);
 }
 
 // @sourcefile .\StrTable\strtable.cpp
