@@ -290,32 +290,26 @@ void __fastcall Q19_Callback04_ItemPickedUp(D2QuestDataStrc * pQuestData, D2Ques
 // 1.14d mac: 0022dbf5
 void __fastcall Q19_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Completed);
-    if (bQuestState) {
+    D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Completed)) {
       return;
     }
 
-    /* GetQuestState(KhalimsWill, Step0x07): if final step already set, jump to
-                         force StateFlag=2/prev=7 (resume) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Step0x07);
-    if (!bQuestState) {
-      D2QuestDataA3Q2Strc* pA1Q1Data;
-      /* GetQuestState(KhalimsWill, Step0x02): if intro step set, resume mid-quest
-                         (StateFlag=2, prev=7) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Step0x02);
-      if (bQuestState) {
+    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Step0x07)) {
+      pQuestData->nStateFlag = 2;
+      pQuestData->nStateFlagPrev = 7;
+    } else {
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Step0x02)) {
         pQuestData->nStateFlag = 2;
         pQuestData->nStateFlagPrev = 7;
       }
 
-      pA1Q1Data = pQuestData->pQuestSpecificData.pA3Q2;
-      if (!(pA1Q1Data->nKhalimsWillCount + pA1Q1Data->nKhalimsBrainCount + pA1Q1Data->nKhalimsHeartCount + pA1Q1Data->nKhalimsFlailCount)) {
-        return;
+      D2QuestDataA3Q2Strc* pA3Q2Data = pQuestData->pQuestSpecificData.pA3Q2;
+      if (pA3Q2Data->nKhalimsWillCount + pA3Q2Data->nKhalimsBrainCount + pA3Q2Data->nKhalimsHeartCount + pA3Q2Data->nKhalimsFlailCount) {
+        pQuestData->nStateFlag = 2;
+        pQuestData->nStateFlagPrev = 7;
       }
     }
-
-    pQuestData->nStateFlagPrev = 7;
-    pQuestData->nStateFlag = 2;
 }
 
 // OBJOP_UseStairDirect (Khalim's Will object op). Stair/teleport object operate fn: if the operating unit is walking, delegates to A2Q7::TakeStairs. No quest-state logic.
