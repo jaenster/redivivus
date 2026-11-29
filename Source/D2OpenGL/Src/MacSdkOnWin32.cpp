@@ -764,6 +764,12 @@ void *BinkOpenRefNum(void *, uint32_t dwFlags)
     return ::BinkOpen(s_hBinkFile, dwFlags);
 }
 
+int32_t BinkCopyToBuffer(HBINK hBink, void *pDest, int32_t nDestPitch, uint32_t nDestHeight, uint32_t, uint32_t,
+                         uint32_t dwFlags)
+{
+    return ::BinkCopyToBuffer(hBink, pDest, nDestPitch, nDestHeight, 0, 0, dwFlags);
+}
+
 // The Mac cursor procedures: Windows draws its own cursor.
 void MACCURSOR_InitCursor(void)
 {

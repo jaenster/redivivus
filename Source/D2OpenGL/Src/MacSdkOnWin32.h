@@ -352,6 +352,14 @@ void HANDLE_GetFileRefNum(void *hFile, int16_t *pRefNum);
 int16_t FilepathToFSSpec(void *pSpec, const void *szPath, int nFlags);
 // BinkOpen on the file HANDLE_GetFileRefNum last saw; the Mac passes the HFS refnum
 void *BinkOpenRefNum(void *pRefNum, uint32_t dwFlags);
+// The Mac OS X Bink the renderer was linked against (1.14d BinkCopyToBuffer 003017ad) blits a
+// 32-bit frame to the buffer's origin: its call into the blitter (00304be6) drops the x and y
+// arguments, and the rows follow the frame's own stride (640 pixels for every D2 video, which is
+// the caller's 0xa00 pitch). OGL_PlayVideoFile counts on that: it uploads the whole buffer and
+// draws texture rows from 0. Bink for Windows, and the FFmpeg shim standing in for it, place the
+// frame at (x, y), so the renderer's copy goes to the origin here.
+int32_t BinkCopyToBuffer(HBINK hBink, void *pDest, int32_t nDestPitch, uint32_t nDestHeight, uint32_t nDestX,
+                         uint32_t nDestY, uint32_t dwFlags);
 void MACCURSOR_InitCursor(void);
 void MACCURSOR_ShowDisplayCursor(void);
 void MACCURSOR_HideDisplayCursor(void);
