@@ -3013,25 +3013,18 @@ BOOL __fastcall Missiles_SrvHitFunc_ActivateObjectOnWallHit(::SGAMEDATA * pGame,
 
 // 1.14d mac: 001d3cfe
 BOOL __fastcall Missiles_SrvHitFunc_SpawnSubMissileAtWallHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    int nClassId;
     D2MissilesTxt* pMissileTxt = GetMissilesTxtInline(GetClassIdInline(pUnit));
-    if (!(pMissileTxt && pMissileTxt->HitSubMissile1 >= 0)) {
+    if (!pMissileTxt || pMissileTxt->HitSubMissile1 < 0) {
       return 1;
     }
+
     if (pTarget) {
       return 0;
     }
 
-    uint32_t uPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    uint32_t uPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    eMissilesId pSubMissNo = (eMissilesId)pMissileTxt->HitSubMissile1;
-    int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-    eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-    D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    pOwner = SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pGame, pOwner, eSkill, nSkillLvl, pSubMissNo, uPosX, uPosY);
-    if (pOwner) {
-      nSkillLvl = D2Common::Units::Missile::GetTargetX(pUnit);
-      D2Common::Units::Missile::SetTargetX(pOwner, nSkillLvl);
+    D2UnitStrc* pSubMissile = SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pGame, UNIT::SUnit::GetOwnerUnit(pGame, pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit), (eMissilesId)pMissileTxt->HitSubMissile1, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+    if (pSubMissile) {
+      D2Common::Units::Missile::SetTargetX(pSubMissile, D2Common::Units::Missile::GetTargetX(pUnit));
     }
 
     return 1;
