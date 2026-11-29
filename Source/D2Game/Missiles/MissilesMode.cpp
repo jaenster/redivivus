@@ -3186,13 +3186,6 @@ BOOL __fastcall Missiles_SrvHitFunc_SpawnFixedMissileStar(::SGAMEDATA * pGame, D
 // Server-side missile collision/hit handler. Validates the missile class against MissilesTxt, resolves the owner unit, and ignores impacts on non-"large" monsters (returns 2). On a valid hit it builds a D2DamageStrc via MISSILE_SetDamage, computes the area radius from MissilesTxt sHitPar1 or, if unset, from the skill's aurarangecalc, applies area damage to all units in range (SKILLS_ApplyAreaDamage), then spawns a radial burst of sub-missiles (MISSILES_SpawnRadialPattern18 using HitSubMissile1, count from sHitPar2). Returns a BOOL/result code (1 = stop, 2 = pass-through, 3 = no targets hit but burst spawned).
 // 1.14d mac: 001d45d0
 BOOL __fastcall Missiles_SrvHitFunc_AreaDamageLargeMonstersAndRadialBurst(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    BOOL bIsLarge;
-    int32_t nSkillLvl;
-    D2SkillsTxt* pSkillTxt;
-    int nStride;
-    D2DamageStrc sDamage;
-    D2UnitStrc* pTarget_00 = pTarget;
-    int nAreaRadiusTxt;
     D2MissilesTxt* pMissileTxt = GetMissilesTxtInline(GetClassIdInline(pUnit));
     if (!pMissileTxt) {
       return 1;
@@ -3202,52 +3195,54 @@ BOOL __fastcall Missiles_SrvHitFunc_AreaDamageLargeMonstersAndRadialBurst(::SGAM
     if (!pOwner) {
       return 1;
     }
-    if (pTarget) {
-      if (pTarget->eUnitType == UNIT_MONSTER) {
-        bIsLarge = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pTarget->nClassId, TXTMonStats2Field0x04DWORD_ns::large);
-        if (!bIsLarge) {
-          return 2;
+
+    BOOL bValidTarget = 1;
+    if (pTarget && (pTarget->eUnitType != UNIT_MONSTER || !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pTarget->nClassId, TXTMonStats2Field0x04DWORD_ns::large))) {
+      bValidTarget = 0;
+    }
+
+    if (bValidTarget) {
+      const int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      const int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+
+      BOOL nResult = 1;
+
+      D2DamageStrc sDamage;
+      memset(&sDamage, 0, sizeof(sDamage));
+      MISSILE_SetDamage(pGame, pOwner, pUnit, pTarget, &sDamage);
+
+      int nAreaRadius = pMissileTxt->sHitPar1;
+      if (nAreaRadius <= 0) {
+        eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
+        int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
+        D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
+        if (!pSkillTxt) {
+          return 1;
         }
-      } else {
-        return 2;
-      }
-    }
 
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    BOOL nTarget = 0x1;
-    memset(&sDamage, 0, sizeof(sDamage));
-    MISSILE_SetDamage(pGame, pOwner, pUnit, pTarget_00, &sDamage);
-    nAreaRadiusTxt = pMissileTxt->sHitPar1;
-    if (nAreaRadiusTxt <= 0) {
-      eD2Skills eSkill;
-      eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-      nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-      pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
-      if (!pSkillTxt) {
-        return 1;
+        nAreaRadius = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
+        if (nAreaRadius < 1) {
+          nAreaRadius = 1;
+        }
       }
 
-      nAreaRadiusTxt = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
-      if (nAreaRadiusTxt < 1) {
-        nAreaRadiusTxt = 1;
+      sDamage.dwHitFlags |= pMissileTxt->HitFlags;
+      sDamage.wResultFlags |= pMissileTxt->ResultFlags;
+
+      if (!SKILLS::SkillsServer::SKILLS_ApplyAreaDamage(pGame, pOwner, nX, nY, nAreaRadius, &sDamage, 0)) {
+        nResult = 3;
       }
+
+      int nStride = pMissileTxt->sHitPar2;
+      if (nStride < 1) {
+        nStride = 1;
+      }
+
+      MISSILES_SpawnRadialPattern18(pGame, (eMissilesId)pMissileTxt->HitSubMissile1, nAreaRadius, nStride, pUnit);
+      return nResult;
     }
 
-    sDamage.dwHitFlags |= pMissileTxt->HitFlags;
-    sDamage.wResultFlags |= pMissileTxt->ResultFlags;
-    bIsLarge = SKILLS::SkillsServer::SKILLS_ApplyAreaDamage(pGame, pOwner, nX, nY, nAreaRadiusTxt, &sDamage, 0);
-    if (!bIsLarge) {
-      nTarget = 0x3;
-    }
-
-    nStride = pMissileTxt->sHitPar2;
-    if (nStride < 1) {
-      nStride = 1;
-    }
-
-    MISSILES_SpawnRadialPattern18(pGame, (int)pMissileTxt->HitSubMissile1, nAreaRadiusTxt, nStride, pUnit);
-    return nTarget;
+    return 2;
 }
 
 // On-hit handler that spawns HitSubMissile1 at the current missile's position, aimed toward the missile's stored direction endpoint (SP1 of the dynamic path). Uses nFlags=0x21 (position+direction). Always returns TRUE.
