@@ -1912,7 +1912,7 @@ static uint32_t __stdcall SKILLS_CheckMonsterCorpseSelectable(int32_t bCheckDead
 uint32_t __stdcall D2CheckIfCorpseIsConsumable(D2UnitStrc * pUnit, int32_t bCheckDead) {
     int32_t nMonStatsId;
     BOOL bCorpseSelFlag = 0;
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && (pUnit->eAnimMode.ePlayerMode == Kick || bCheckDead && pUnit->eAnimMode.ePlayerMode == Death) && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
+    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && (pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead || (bCheckDead && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death)) && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
       nMonStatsId = pUnit->nClassId;
       bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nMonStatsId, corpseSel);
     }
@@ -1939,7 +1939,7 @@ uint32_t __stdcall SKILLS_IsCorpseValidForRevive(D2UnitStrc * pUnit) {
 }
 
 int __stdcall SKILLS_IsSelectableCorpse(D2UnitStrc * pUnit) {
-    BOOL bCorpseSel = (pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
+    BOOL bCorpseSel = (pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }
@@ -1962,7 +1962,7 @@ uint32_t __stdcall SKILL_CanReviveMonster(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001890f5
 int __stdcall SKILLS_IsSelectableCorpse2(D2UnitStrc * pUnit) {
-    BOOL bCorpseSel = (pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
+    BOOL bCorpseSel = (pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }
@@ -1971,7 +1971,7 @@ int __stdcall SKILLS_IsSelectableCorpse2(D2UnitStrc * pUnit) {
 }
 
 int __stdcall SKILLS_IsSelectableCorpse3(D2UnitStrc * pUnit) {
-    BOOL bCorpseSel = (pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
+    BOOL bCorpseSel = (pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }
