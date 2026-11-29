@@ -6041,72 +6041,55 @@ int __fastcall MISSILESMODE_SrvDoFn34_BaalTauntControl(::SGAMEDATA * pGame, D2Un
 // Server per-frame update for missile type 035 (oscillating/zigzag movement). Every Param1 frames, reads the stored target X/Y as a direction vector, randomly inverts one axis component via RNG, adds a 4x bias, then updates the missile's dynamic-path waypoint (SetSP1) and recalculates the path. Saves the new seed state and updated direction back into the missile's TargetX/Y fields. Falls through to Missiles_SrvDoFunc_001 each frame for standard processing.
 // 1.14d mac: 001d01ac
 int __fastcall MISSILESMODE_SrvDoFn35_RoyalStrikeChaosIce(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    short int nY;
-    int nNewDirY;
-    uint32_t nTargetX;
-    int nDirXSaved;
-    uint32_t nDirY;
-    int nInterval;
-    int nMissileId;
     D2MissilesTxt* pMissilesTxt = GetMissilesTxtInline(GetClassIdInline(pUnit));
     if (!pMissilesTxt) {
       return 2;
     }
 
-    nMissileId = pMissilesTxt->Param1;
-    int nFrameInterval = 1;
-    if (nMissileId >= 1) {
-      nFrameInterval = nMissileId;
-    }
-
-    int32_t nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-    if (nRemainingFrames % nFrameInterval) {
-      nMissileId = MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
-      return nMissileId;
+    const int nInterval = pMissilesTxt->Param1 < 1 ? 1 : pMissilesTxt->Param1;
+    if (D2Common::Units::Missile::GetRemainingFrames(pUnit) % nInterval) {
+      return MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
     }
 
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (!pSeed) {
-      // Never taken (&pUnit->sSeed is not null). 1.14d returns the address in EAX here.
-#if D2_ARCH_X86
-      return (int)(uint8_t*)((intptr_t)&pUnit->sSeed.nSeedLow + 2);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-      return 0;
-#endif
+      return 2;
     }
 
-    nRemainingFrames = D2Common::Units::Missile::GetTargetX(pUnit);
-    D2Common::Seed::InitSeed_Param_666(pSeed, nRemainingFrames);
-    nRemainingFrames = D2Common::Units::Missile::GetTargetY(pUnit);
-    nMissileId = (int)(short int)nRemainingFrames;
-    nFrameInterval = (int)(short int)((uint32_t)nRemainingFrames >> 0x10);
-    uint32_t DVar1 = D2_SeedRoll(pSeed);
-    if (DVar1 & 1) {
-      nNewDirY = -nFrameInterval;
-      nDirXSaved = nMissileId;
+    D2Common::Seed::InitSeed_Param_666(pSeed, D2Common::Units::Missile::GetTargetX(pUnit));
+
+    const uint32_t nPackedOffset = D2Common::Units::Missile::GetTargetY(pUnit);
+    const int nPrevOffsetX = (short)nPackedOffset;
+    const int nPrevOffsetY = (short)(nPackedOffset >> 16);
+
+    int nSignedOffsetX;
+    int nSignedOffsetY;
+    if (D2_SeedRoll(pSeed) & 1) {
+      nSignedOffsetX = nPrevOffsetX;
+      nSignedOffsetY = -nPrevOffsetY;
     } else {
-      nDirXSaved = -nMissileId;
-      nNewDirY = nFrameInterval;
+      nSignedOffsetX = -nPrevOffsetX;
+      nSignedOffsetY = nPrevOffsetY;
     }
 
-    nNewDirY += nMissileId * 4;
-    nDirXSaved += nFrameInterval * 4;
-    nDirY = nNewDirY / 4;
-    nInterval = nDirXSaved / 4;
-    if (!nDirY) {
-      nDirY = 1;
-    }
-    if (!nInterval) {
-      nInterval = 1;
+    int nNextOffsetX = (nSignedOffsetY + 4 * nPrevOffsetX) / 4;
+    int nNextOffsetY = (nSignedOffsetX + 4 * nPrevOffsetY) / 4;
+    if (!nNextOffsetX) {
+      nNextOffsetX = 1;
     }
 
-    nRemainingFrames = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    nY = (short int)nRemainingFrames + (short int)nInterval;
-    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (short int)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + (short int)nDirY, nY);
+    if (!nNextOffsetY) {
+      nNextOffsetY = 1;
+    }
+
+    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nNextOffsetX + D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nNextOffsetY + D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
     D2Common::PATH::DynamicPath::PATH_CalculatePath(pUnit->pPath.pDynamicPath, pUnit, 0);
-    nTargetX = D2Common::Seed::GetSeed_nSeedLow(pSeed);
-    D2Common::Units::Missile::SetTargetX(pUnit, nTargetX);
-    D2Common::Units::Missile::SetTargetY(pUnit, nInterval * 0x10000 + (uint32_t)(uint16_t)nDirY);
+
+    D2Common::Units::Missile::SetTargetX(pUnit, D2Common::Seed::GetSeed_nSeedLow(pSeed));
+    const uint16_t nPackedOffsetX = (uint16_t)nNextOffsetX;
+    const uint16_t nPackedOffsetY = (uint16_t)nNextOffsetY;
+    D2Common::Units::Missile::SetTargetY(pUnit, nPackedOffsetX + (nPackedOffsetY << 16));
+
     return MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
 }
 
