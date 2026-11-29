@@ -571,20 +571,11 @@ void __thiscall TSBaseArray_Ui_Copy(TSGrowableArray_Ui * pArray, uint32_t nCount
     pArray->nLen = nCount;
 }
 
-// The {data, count} pair a BigBuffer's limbs are copied through.
-struct TSArrayView_Ui {
-    uint32_t * pData;
-    uint32_t nCount;
-};
-
-// BigBuffer assignment, as the bignum routines inline it: the limbs through a view (skipped for
-// self-assignment), then the chunk size and the offset.
+// BigBuffer assignment, as the bignum routines inline it: the limbs (skipped for self-assignment),
+// then the chunk size and the offset.
 static inline void BigBuffer_Assign(BigBuffer * pDest, BigBuffer * pSrc) {
     if (pDest != pSrc) {
-      TSArrayView_Ui sView;
-      sView.pData = pSrc->pData;
-      sView.nCount = pSrc->nCount;
-      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pDest, sView.nCount, sView.pData);
+      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pDest, pSrc->nCount, pSrc->pData);
     }
     pDest->nGrowStep = pSrc->nGrowStep;
     pDest->nStartWord = pSrc->nStartWord;
@@ -3474,8 +3465,8 @@ static void __stdcall BigBuffer_PowMod(BigBuffer * pnResult, BigBuffer * pnBase,
     BigBuffer* pnQuotient = &pStack->aBuffers[pStack->nUsed++];
     BigBuffer* pnSquare = &pStack->aBuffers[pStack->nUsed++];
     BigBuffer* pnCube = &pStack->aBuffers[pStack->nUsed++];
-    BOOL bDistinct = pnResult == pnBase || pnResult == pnExponent || pnResult == pnModulus;
-    BigBuffer* pnAcc = bDistinct ? &pStack->aBuffers[pStack->nUsed++] : pnResult;
+    BOOL bAliased = pnResult == pnBase || pnResult == pnExponent || pnResult == pnModulus;
+    BigBuffer* pnAcc = bAliased ? &pStack->aBuffers[pStack->nUsed++] : pnResult;
     BigBuffer_MulMod(pnBase, pnSquare, pnBase, pnModulus, pStack);
     BigBuffer_MulMod(pnBase, pnCube, pnSquare, pnModulus, pStack);
     BigBuffer* apPowers[3] = { pnBase, pnSquare, pnCube };
@@ -3485,11 +3476,9 @@ static void __stdcall BigBuffer_PowMod(BigBuffer * pnResult, BigBuffer * pnBase,
     if (BigBuffer_Count(pnExponent)) {
       do {
         i--;
-        // steer-ok: the asm reads the exponent's count before its digit
-        uint32_t nEnd = pnExponent->nCount;
         uint32_t dwDigit = BigBuffer_Get(pnExponent, i);
         uint32_t nBits = 32;
-        if (i + 1 == nEnd - pnExponent->nStartWord) {
+        if (i + 1 == BigBuffer_Count(pnExponent)) {
           while (!(dwDigit & 0xC0000000)) {
             dwDigit <<= 2;
             nBits -= 2;
@@ -3717,7 +3706,8 @@ static int32_t __stdcall BigBuffer_IsPrime(BigStack * pStack, BigBuffer * pnCand
     if (BigBuffer_IsZero(pnCandidate) || !(BigBuffer_Get(pnCandidate, 0) & 1)) {
       bIsProbablePrime = 0;
     }
-    for (uint32_t i = 0; bIsProbablePrime && i < 171; i++) {
+    for (uint32_t i = 0; bIsProbablePrime && i < _countof(gaSBigSmallPrimesTable); i++) {
+      // Widened to 64 bits: primes past 32 bits would take the long division.
       uint64_t nPrime = gaSBigSmallPrimesTable[i];
       if (nPrime < 0x100000000ULL) {
         uint32_t nRemainder;
