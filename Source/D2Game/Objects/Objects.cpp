@@ -386,37 +386,25 @@ D2UnitStrc * __fastcall MakeRandomChest(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
 
 // 1.14d mac: 001ee131
 D2UnitStrc * __fastcall MakeRandomSparklyChest(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nMonStatsId, int32_t nPosX, int32_t nPosY, BOOL bUseMonStats) {
-    uint32_t seedTmp;
-    eD2LevelId eLevelId;
-    eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    int32_t nChestId;
-    nChestId = 0x173;
-    if (eLevelId != LEVEL_TowerCellarLevel5) {
-      nChestId = nMonStatsId;
-    }
-
-    D2UnitStrc* pUnit;
-    pUnit = MakeRandomChest(pGame, pRoom, nChestId, nPosX, nPosY, bUseMonStats);
-    if (!pUnit) {
-      return nullptr;
-    }
-    if (eLevelId >= LEVEL_MaggotLairLevel1 && eLevelId <= LEVEL_MaggotLairLevel1 + 0x2) {
-      D2SeedStrc* pObjSeed;
-      pObjSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
-      seedTmp = D2_SeedRoll(pObjSeed);
-      if ((int)(seedTmp % 100) > 0x32) {
-        goto mark_preoperate;
+    const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    D2UnitStrc* pUnit = MakeRandomChest(pGame, pRoom, eLevelId == LEVEL_TowerCellarLevel5 ? 0x173 : nMonStatsId, nPosX, nPosY, bUseMonStats);
+    if (pUnit) {
+      if (eLevelId >= LEVEL_MaggotLairLevel1 && eLevelId <= LEVEL_MaggotLairLevel1 + 0x2
+          && (int)((uint32_t)D2_SeedRoll(ObjectsRgn::GetObjectControlSeed(pGame, pRoom)) % 100) > 50) {
+        pUnit->eUnitFlags |= UNITFLAG_OBJPREOPERATE;
+        D2Common::Units::ChangeAnimMode(pUnit, 0);
+        return pUnit;
       }
+
+      UNIT::SUnit::SetSparklyChestFlag(pUnit, '\x01');
+      if (eLevelId == LEVEL_TowerCellarLevel5) {
+        pUnit->pUnitData.pUnitDataObject->nShrineId = 3;
+      }
+
+      pUnit->eUnitFlags |= UNITFLAG_OBJPREOPERATE;
+      D2Common::Units::ChangeAnimMode(pUnit, 0);
     }
 
-    UNIT::SUnit::SetSparklyChestFlag(pUnit, '\x01');
-    if (eLevelId == LEVEL_TowerCellarLevel5) {
-      pUnit->pUnitData.pUnitDataObject->nShrineId = 3;
-    }
-
-    mark_preoperate:
-    pUnit->eUnitFlags |= UNITFLAG_OBJPREOPERATE;
-    D2Common::Units::ChangeAnimMode(pUnit, 0);
     return pUnit;
 }
 
