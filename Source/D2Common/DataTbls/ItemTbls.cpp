@@ -1376,22 +1376,7 @@ int SORT_ItemDescPriority(const D2ItemStatCostDescPriorityStrc * pEntry1, const 
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00143eeb
 void __fastcall TXT_AllocTxt_itemstatcost(D2PoolManagerStrc * pMemory) {
-    uint8_t bVar2;
-    int nDepSlotIdx;
-    uint32_t nOpBaseStatId;
-    uint8_t* pOpRelPtr;
-    short int* pDepArrayCur;
     D2ItemStatCostDescPriorityStrc aDescPrioritySort[511];
-    int nOpStatSlot;
-    uint8_t* pHasOp45Dep;
-    uint8_t* pHasOpBaseDeps;
-    short int* pOpStat1;
-    uint8_t* pOpParam;
-    uint16_t* pOpBase;
-    uint8_t* pOp;
-    int nStatByteOffset;
-    short int* nStatOrdinal;
-    TXT_AllocTxt_itemstatcost_Slotm8 uSlot8;
     D2BinFieldInputStrc aFieldDefinitions[52] = {
       {"stat", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTable.pTxtItemStatCostLink},
       {"send bits", FIELDTYPE_CHAR, 0, 8, 0},
@@ -1459,176 +1444,92 @@ void __fastcall TXT_AllocTxt_itemstatcost(D2PoolManagerStrc * pMemory) {
     }
 
     MonsterTbls::sgtDataTable.dwChargedSkillLevelMask = (1 << D2_SHIFT_COUNT(MonsterTbls::sgtDataTable.nChargedSkillLevelBits)) - 1;
-    int nStatCount;
-    nStatCount = 0;
-    if (MonsterTbls::sgtDataTable.nTxtItemStatCostSize > 0) {
-      nStatOrdinal = MonsterTbls::sgtDataTable.pTxtItemStatCost->aOpBaseDependents;
-      do {
-        pDepArrayCur = nStatOrdinal;
-        for (nDepSlotIdx = 0x20; nDepSlotIdx; nDepSlotIdx--) {
-          pDepArrayCur[0] = -1;
-          pDepArrayCur[1] = -1;
-          pDepArrayCur += 2;
-        }
 
-        nStatCount++;
-        nStatOrdinal += 0xa2;
-      } while (nStatCount < MonsterTbls::sgtDataTable.nTxtItemStatCostSize);
+    D2ItemStatCostTxt* pItemStatCostTxt = MonsterTbls::sgtDataTable.pTxtItemStatCost;
+    for (int nStat = 0; nStat < MonsterTbls::sgtDataTable.nTxtItemStatCostSize; nStat++) {
+      for (int nDependent = 0; nDependent < 64; nDependent++) {
+        pItemStatCostTxt[nStat].aOpBaseDependents[nDependent] = -1;
+      }
     }
 
-    int nStatOrdinal2;
-    nStatOrdinal2 = 0x0;
-    nStatCount = MonsterTbls::sgtDataTable.nTxtItemStatCostSize;
-    if (MonsterTbls::sgtDataTable.nTxtItemStatCostSize > 0) {
-      D2ItemStatCostTxt* pDVar1;
-      pOpParam = &MonsterTbls::sgtDataTable.pTxtItemStatCost->opParam;
-      pHasOpBaseDeps = &MonsterTbls::sgtDataTable.pTxtItemStatCost->bHasOpBaseDependencies;
-      pOpStat1 = &MonsterTbls::sgtDataTable.pTxtItemStatCost->opStat1;
-      pOpBase = &MonsterTbls::sgtDataTable.pTxtItemStatCost->opBase;
-      pOp = &MonsterTbls::sgtDataTable.pTxtItemStatCost->op;
-      pHasOp45Dep = &MonsterTbls::sgtDataTable.pTxtItemStatCost->bHasOp4Or5Dependency;
-      nStatByteOffset = 4;
-      do {
-        pDVar1 = MonsterTbls::sgtDataTable.pTxtItemStatCost;
-        if (*pOp <= 0 || *pOp >= 0xe) {
-          *pOp = 0;
-          nStatCount = MonsterTbls::sgtDataTable.nTxtItemStatCostSize;
-        } else {
-          nOpBaseStatId = (uint32_t)*pOpBase;
-          if ((int)nOpBaseStatId < nStatCount) {
-            uSlot8.pDepSlot = 0;
-            MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpBaseStatId].bHasOpBaseDependencies = 1;
-            pDepArrayCur = pDVar1[nOpBaseStatId].aOpBaseDependents + 1;
-            do {
-              if ((int)(uint32_t)(uint16_t)pDepArrayCur[-1] >= MonsterTbls::sgtDataTable.nTxtItemStatCostSize) {
-                add_op_base_dependent:
-                if (uSlot8.pDepSlot < 0x40) {
-                  pDVar1[nOpBaseStatId].aOpBaseDependents[uSlot8.pDepSlot] = (short int)nStatOrdinal2;
-                }
-                break;
-              }
-              if ((int)(uint32_t)(uint16_t)*pDepArrayCur >= MonsterTbls::sgtDataTable.nTxtItemStatCostSize) {
-                uSlot8.pDepSlot++;
-                goto add_op_base_dependent;
-              }
-              if ((int)(uint32_t)(uint16_t)pDepArrayCur[1] >= MonsterTbls::sgtDataTable.nTxtItemStatCostSize) {
-                uSlot8.pDepSlot += 2;
-                goto add_op_base_dependent;
-              }
-              if ((int)(uint32_t)(uint16_t)pDepArrayCur[2] >= MonsterTbls::sgtDataTable.nTxtItemStatCostSize) {
-                uSlot8.pDepSlot += 3;
-                goto add_op_base_dependent;
-              }
-
-              uSlot8.pDepSlot += 4;
-              pDepArrayCur += 4;
-            } while (uSlot8.pDepSlot < 0x40);
-
-            if (*pOp == 4 || (nStatCount = MonsterTbls::sgtDataTable.nTxtItemStatCostSize , *pOp == 5)) {
-              *pHasOp45Dep = 1;
-              nStatCount = MonsterTbls::sgtDataTable.nTxtItemStatCostSize;
+    D2ItemStatCostTxt* pItemStatCost = MonsterTbls::sgtDataTable.pTxtItemStatCost;
+    for (int nStat = 0; nStat < MonsterTbls::sgtDataTable.nTxtItemStatCostSize; nStat++) {
+      if (pItemStatCost->op > 0 && pItemStatCost->op < 14) {
+        if (pItemStatCost->opBase < MonsterTbls::sgtDataTable.nTxtItemStatCostSize) {
+          D2ItemStatCostTxt* pOpBase = &MonsterTbls::sgtDataTable.pTxtItemStatCost[pItemStatCost->opBase];
+          int nDependent = 0;
+          pOpBase->bHasOpBaseDependencies = 1;
+          for (nDependent = 0; nDependent < 64; nDependent++) {
+            if ((uint16_t)pOpBase->aOpBaseDependents[nDependent] >= MonsterTbls::sgtDataTable.nTxtItemStatCostSize) {
+              break;
             }
           }
 
-          nOpStatSlot = 0;
-          uSlot8.pOpStatCur = (uint16_t*)pOpStat1;
-          do {
-            nOpBaseStatId = (uint32_t)*uSlot8.pOpStatCur;
-            if ((int)nOpBaseStatId >= nStatCount) {
+          if (nDependent < 64) {
+            pOpBase->aOpBaseDependents[nDependent] = (short)nStat;
+          }
+
+          if (pItemStatCost->op == 4 || pItemStatCost->op == 5) {
+            pItemStatCost->bHasOp4Or5Dependency = 1;
+          }
+        }
+
+        for (int nOpStat = 0; nOpStat < 3; nOpStat++) {
+          int nOpStatId = ((uint16_t*)&pItemStatCost->opStat1)[nOpStat];
+          if (nOpStatId >= MonsterTbls::sgtDataTable.nTxtItemStatCostSize) {
+            break;
+          }
+
+          pItemStatCost->bHasOpBaseDependencies = 1;
+
+          int nRelation = 0;
+          for (nRelation = 0; nRelation < 16; nRelation++) {
+            if (!MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpStatId].aOpRelations[nRelation].nSourceOp) {
               break;
             }
+          }
 
-            *pHasOpBaseDeps = 1;
-            nStatCount = 0;
-            pOpRelPtr = &MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpBaseStatId].aOpRelations[1].nSourceOp;
-            do {
-              if (pOpRelPtr[-6] == '\0') {
-                add_op_relation:
-                if (nStatCount >= 0x10) {
-                  break;
-                }
-                MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpBaseStatId].aOpRelations[nStatCount].nSourceStat = (short int)nStatOrdinal2;
-                MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpBaseStatId].aOpRelations[nStatCount].nSourceOp = *pOp;
-                MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpBaseStatId].aOpRelations[nStatCount].nOpBaseStat = *pOpBase;
-                MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpBaseStatId].aOpRelations[nStatCount].nSourceOpParam = *pOpParam;
-                MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpBaseStatId].bReferencedByOpStat = 1;
-                bVar2 = (uint8_t)Fog::BitBuffer::gadwBitMasks[6];
-                if (nStatByteOffset == 0x8e0 || nOpBaseStatId == 7 || (bVar2 = (uint8_t)Fog::BitBuffer::gadwBitMasks[7] , nStatByteOffset == 0xb68) || nOpBaseStatId == 9) {
-                  MonsterTbls::sgtDataTable.pTxtItemStatCost->saveBits[nStatByteOffset - 0x19] |= bVar2;
-                } else {
-                  if (nStatByteOffset != 0xdf0 && nOpBaseStatId != 0xb) {
-                    break;
-                  }
+          if (nRelation < 16) {
+            MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpStatId].aOpRelations[nRelation].nSourceStat = (short)nStat;
+            MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpStatId].aOpRelations[nRelation].nSourceOp = pItemStatCost->op;
+            MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpStatId].aOpRelations[nRelation].nOpBaseStat = pItemStatCost->opBase;
+            MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpStatId].aOpRelations[nRelation].nSourceOpParam = pItemStatCost->opParam;
+            MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpStatId].bReferencedByOpStat = 1;
 
-                  MonsterTbls::sgtDataTable.pTxtItemStatCost->saveBits[nStatByteOffset - 0x18] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[0];
-                }
-
-                MonsterTbls::sgtDataTable.pTxtItemStatCost->saveBits[nStatByteOffset - 0x19] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[5];
-                break;
-              }
-              if (!*pOpRelPtr) {
-                nStatCount++;
-                goto add_op_relation;
-              }
-              if (pOpRelPtr[6] == '\0') {
-                nStatCount += 2;
-                goto add_op_relation;
-              }
-              if (pOpRelPtr[0xc] == '\0') {
-                nStatCount += 3;
-                goto add_op_relation;
-              }
-
-              nStatCount += 4;
-              pOpRelPtr += 0x18;
-            } while (nStatCount < 0x10);
-
-            uSlot8.pOpStatCur++;
-            nOpStatSlot++;
-            nStatCount = MonsterTbls::sgtDataTable.nTxtItemStatCostSize;
-          } while (nOpStatSlot < 3);
+            if (nStat == 7 || nOpStatId == 7) {
+              ((uint8_t*)&MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].dwItemStatFlags)[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[6];
+              ((uint8_t*)&MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].dwItemStatFlags)[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[5];
+            } else if (nStat == 9 || nOpStatId == 9) {
+              ((uint8_t*)&MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].dwItemStatFlags)[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[7];
+              ((uint8_t*)&MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].dwItemStatFlags)[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[5];
+            } else if (nStat == 11 || nOpStatId == 11) {
+              ((uint8_t*)&MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].dwItemStatFlags)[1] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[0];
+              ((uint8_t*)&MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].dwItemStatFlags)[0] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[5];
+            }
+          }
         }
 
-        pOpBase += 0xa2;
-        pOpParam += sizeof(D2ItemStatCostTxt);
-        pOpStat1 += 0xa2;
-        pHasOpBaseDeps += sizeof(D2ItemStatCostTxt);
-        pHasOp45Dep += sizeof(D2ItemStatCostTxt);
-        pOp += sizeof(D2ItemStatCostTxt);
-        nStatOrdinal2++;
-        nStatByteOffset += sizeof(D2ItemStatCostTxt);
-      } while (nStatOrdinal2 < nStatCount);
+        pItemStatCost++;
+      } else {
+        pItemStatCost->op = 0;
+        pItemStatCost++;
+      }
     }
 
-    int nDescPriorityCopyIdx = 0;
-    int nDescPriorityCount = 0;
-    nDepSlotIdx = 0;
     MonsterTbls::sgtDataTable.nItemStatCostDescPrioritySize = 0;
-    if (nStatCount > 0) {
-      pDepArrayCur = &MonsterTbls::sgtDataTable.pTxtItemStatCost->descpriority;
-      do {
-        if (*(char*)(pDepArrayCur + 1) != '\0') {
-          aDescPrioritySort[nDescPriorityCount].nStatId = (short int)nDepSlotIdx;
-          aDescPrioritySort[nDescPriorityCount].nDescPriority = *pDepArrayCur;
-          nDescPriorityCount++;
-          MonsterTbls::sgtDataTable.nItemStatCostDescPrioritySize = nDescPriorityCount;
-        }
-
-        nDepSlotIdx++;
-        pDepArrayCur += 0xa2;
-      } while (nDepSlotIdx < nStatCount);
+    for (int nStat = 0; nStat < MonsterTbls::sgtDataTable.nTxtItemStatCostSize; nStat++) {
+      if (MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].descfunc) {
+        aDescPrioritySort[MonsterTbls::sgtDataTable.nItemStatCostDescPrioritySize].nStatId = (short)nStat;
+        aDescPrioritySort[MonsterTbls::sgtDataTable.nItemStatCostDescPrioritySize].nDescPriority = MonsterTbls::sgtDataTable.pTxtItemStatCost[nStat].descpriority;
+        MonsterTbls::sgtDataTable.nItemStatCostDescPrioritySize++;
+      }
     }
 
-    qsort(aDescPrioritySort, nDescPriorityCount, sizeof(D2ItemStatCostDescPriorityStrc), (int (*)(const void*, const void*))SORT_ItemDescPriority);
+    qsort(aDescPrioritySort, MonsterTbls::sgtDataTable.nItemStatCostDescPrioritySize, sizeof(D2ItemStatCostDescPriorityStrc), (int (*)(const void*, const void*))SORT_ItemDescPriority);
     MonsterTbls::sgtDataTable.pItemStatCostDescPriority = (short*)D2_ALLOC_POOL_AT(nullptr, MonsterTbls::sgtDataTable.nItemStatCostDescPrioritySize * sizeof(int16_t), ".\\DATATBLS\\ItemTbls.cpp", 0x748);
-    if (MonsterTbls::sgtDataTable.nItemStatCostDescPrioritySize <= 0) {
-      return;
+    for (int nStat = 0; nStat < MonsterTbls::sgtDataTable.nItemStatCostDescPrioritySize; nStat++) {
+      MonsterTbls::sgtDataTable.pItemStatCostDescPriority[nStat] = aDescPrioritySort[nStat].nStatId;
     }
-
-    do {
-      MonsterTbls::sgtDataTable.pItemStatCostDescPriority[nDescPriorityCopyIdx] = aDescPrioritySort[nDescPriorityCopyIdx].nStatId;
-      nDescPriorityCopyIdx++;
-    } while (nDescPriorityCopyIdx < MonsterTbls::sgtDataTable.nItemStatCostDescPrioritySize);
 }
 
 // @sourcefile .\DATATBLS\ItemTbls.cpp
