@@ -733,23 +733,7 @@ void __fastcall QUEST_RemoveQuestItemFromPlayer(::SGAMEDATA * pGame, D2UnitStrc 
 // Sends a 0x5D QuestState packet to the client for a specific quest identified by nInternalQuestNo. Looks up the matching D2QuestDataStrc, verifies the player is in the correct act, assembles the packet (quest flags + optional status-filter callback), appends extra data for Den of Evil (monsters remaining) or Rescue on Mount Arreat (prisoners remaining), then calls NET_D2GS_SERVER_Send_0x5D_QuestState.
 // @sourcefile .\QUESTS\QUESTS.CPP
 void __fastcall QUEST_SendQuestUpdateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nInternalQuestNo) {
-    void* nRetVal;
-    BOOL bBadPtr;
-    uint32_t nMonstersLeft;
-    int32_t nRemaining;
-    if (!pGame->pQuestControl) {
-      return;
-    }
-
-    D2QuestDataStrc* pQuestData = pGame->pQuestControl->pQuestData;
-    while (pQuestData) {
-      if (pQuestData->nQuestNoInternal == (nInternalQuestNo & 0xff)) {
-        break;
-      }
-
-      pQuestData = pQuestData->pPrev;
-    }
-
+    D2QuestDataStrc* pQuestData = GetQuestDataInline(pGame, (eD2QuestsInternal)(uint8_t)nInternalQuestNo);
     if (!pQuestData) {
       return;
     }
@@ -761,46 +745,36 @@ void __fastcall QUEST_SendQuestUpdateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    if (eLevel == LEVEL_None) {
-      return;
-    }
+    if (eLevel && pQuestData->nAct == D2Common::Drlg::GetActNoFromLevelNumber(eLevel)) {
+      D2GSPacketSrv0x5D sPacket;
+      memset(&sPacket, 0, sizeof(sPacket));
+      sPacket.nPacketId = 0x5d;
+      sPacket.nAlertFlags = pQuestData->nQuestPacketFlags;
+      sPacket.nQuestId = (uint8_t)nInternalQuestNo;
+      sPacket.nFilterStatus = 0;
+      D2BitBufferStrc* pBitBufferEx = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+      if (!pQuestData->fpStatusFilter) {
+        QUEST_GetQuestLogDisplayState(pQuestData, &sPacket.nFilterStatus, pBitBufferEx);
+      } else {
+        uint8_t nStatus = 0;
+        if (IsBadCodePtr((FARPROC)pQuestData->fpStatusFilter)) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x595);
+          exit(-1);
+        }
 
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    if (pQuestData->nAct != eActNo) {
-      return;
-    }
-
-    D2GSPacketSrv0x5D sPacket;
-    memset(&sPacket, 0, sizeof(sPacket));
-    sPacket.nQuestId = (uint8_t)nInternalQuestNo;
-    sPacket.nPacketId = ']';
-    sPacket.nAlertFlags = pQuestData->nQuestPacketFlags;
-    sPacket.nFilterStatus = '\0';
-    D2BitBufferStrc* pBitBufferEx = GetQuestBitBufferInline(pGame, pUnit);
-    if (!pQuestData->fpStatusFilter) {
-      QUEST_GetQuestLogDisplayState(pQuestData, &sPacket.nFilterStatus, pBitBufferEx);
-    } else {
-      bool bStatusResult;
-      /* FARPROC lpfn for IsBadCodePtr */ nInternalQuestNo &= 0xffffff;
-      bBadPtr = IsBadCodePtr((FARPROC)pQuestData->fpStatusFilter);
-      if (bBadPtr) {
-        QUEST_SendQuestUpdateToPlayer_HaltTail(0x595);
+        if (pQuestData->fpStatusFilter(pQuestData, pUnit, pGame->pQuestControl->pQuestFlags, pBitBufferEx, &nStatus) == 1) {
+          sPacket.nFilterStatus = nStatus;
+        }
       }
 
-      bStatusResult = pQuestData->fpStatusFilter(pQuestData, pUnit, pGame->pQuestControl->pQuestFlags, pBitBufferEx, (uint8_t*)((intptr_t)&nInternalQuestNo + 3));
-      if (bStatusResult) {
-        sPacket.nFilterStatus = *(uint8_t*)((char*)&nInternalQuestNo + 3);
+      if (pQuestData->nQuestIdReal == QUEST_DenOfEvil) {
+        sPacket.nExtra = (uint16_t)A1Q1::GetDenMonstersLeftToKillCount(pQuestData);
+      } else if (pQuestData->nQuestIdReal == QUEST_RescueOnMountArreat) {
+        sPacket.nExtra = (uint16_t)A5Q2::Q32_GetRemainingPrisonersCount(pQuestData);
       }
-    }
-    if (pQuestData->nQuestIdReal == QUEST_DenOfEvil) {
-      nMonstersLeft = A1Q1::GetDenMonstersLeftToKillCount(pQuestData);
-      sPacket.nExtra = (uint16_t)nMonstersLeft;
-    } else if (pQuestData->nQuestIdReal == QUEST_RescueOnMountArreat) {
-      nRemaining = A5Q2::Q32_GetRemainingPrisonersCount(pQuestData);
-      sPacket.nExtra = (uint16_t)nRemaining;
-    }
 
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &sPacket);
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &sPacket);
+    }
 }
 
 // 1.14d mac: 00214550
