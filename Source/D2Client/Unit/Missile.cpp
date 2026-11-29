@@ -8675,86 +8675,54 @@ void __fastcall MISSILE_CltDoFn59_WorldStoneChip(D2UnitStrc * pUnit) {
 // Client-side per-frame do-function for Anya's ice-magic missile (missile 054). On the final frame (nRemainingFrames==0) casts MISSILE_AnyaIcemagic at the missile position. Spawns 1, 4, or 8 MISSILE_Anyasteam1 particle missiles per frame depending on remaining-frame thresholds, applying random velocity offsets from the missile's seed. Creates a steam-vent every 7 frames. At frame 5 triggers a screen shake (magnitude 3, dur 600, freq 4000/3000). Delegates animation to Missiles_CltDoFunc_001.
 // 1.14d mac: 00113487
 void __fastcall MISSILE_CltDoFn54_AnyaCenter(D2UnitStrc * pUnit) {
-    int nSpawnIter;
-    int32_t nSkillLvl;
-    eD2Skills eSkillIdTmp;
-    D2UnitStrc* pNewMissile;
-    D2SkillArgStrc sSkillArg;
-    int nPosX;
-    int nPosY;
-    D2SeedStrc sSeedX;
-    D2SeedStrc sSeedY;
-    D2SeedStrc sSeedZ;
-    D2UnitStrc* pOwner;
-    pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
-    int32_t nRemainingFrames;
-    nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-    eD2UnitType eUnitType;
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPosX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nPosX = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nPosY = 0;
-    }
-    if (nRemainingFrames < 0x6e) {
-      int32_t nLevel;
-      if (!nRemainingFrames) {
-        nLevel = D2Common::Units::Missile::GetLevel(pUnit);
-        CastAttack(pOwner, MISSILE_AnyaIcemagic, nPosX, nPosY, D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
-        nSpawnIter = 8;
-      } else if (nRemainingFrames < 0x32) {
-        nSpawnIter = 8;
+    D2UnitStrc* pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
+    const int nFrame = D2Common::Units::Missile::GetRemainingFrames(pUnit);
+    const int nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    const int nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    if (nFrame < 0x6e) {
+      int nCount;
+      if (!nFrame) {
+        CastAttack(pOwner, MISSILE_AnyaIcemagic, nPosX, nPosY, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+        nCount = nFrame + 8;
+      } else if (nFrame < 0x32) {
+        nCount = 8;
       } else {
-        nSpawnIter = nRemainingFrames < 0x50 ? 0x5U : 0x1U;
+        nCount = nFrame < 0x50 ? 5 : 1;
       }
 
-      for (; nSpawnIter; nSpawnIter--) {
-        nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-        eSkillIdTmp = D2Common::Units::Missile::GetSkillId(pUnit);
+      for (int i = 0; i < nCount; ++i) {
+        const int32_t nLevel = D2Common::Units::Missile::GetLevel(pUnit);
+        const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
         if (pOwner) {
+          D2SkillArgStrc sSkillArg;
           memset(&sSkillArg, 0, sizeof(sSkillArg));
           sSkillArg.pOwner = pOwner;
           sSkillArg.nFlags = 1;
           sSkillArg.nX = nPosX + 2;
           sSkillArg.nY = nPosY + 2;
-          sSkillArg.eSkillNo = eSkillIdTmp;
-          sSkillArg.nSkillLevel = nSkillLvl;
+          sSkillArg.eSkillNo = eSkill;
+          sSkillArg.nSkillLevel = nLevel;
           sSkillArg.nMissileTxtNo = MISSILE_Anyasteam1;
-          pNewMissile = Missile::MakeMissile(&sSkillArg);
+          D2UnitStrc* pNewMissile = Missile::MakeMissile(&sSkillArg);
           if (pNewMissile) {
-            sSeedX = D2_SEED_NEXT(pUnit->sSeed);
-            pUnit->sSeed = sSeedX;
-            sSeedY = D2_SEED_NEXT_VAL(sSeedX);
-            pUnit->sSeed = sSeedY;
-            sSeedZ = D2_SEED_NEXT_VAL(sSeedY);
-            pUnit->sSeed = sSeedZ;
-            Engine::Particle::SetPosVectorShifted(pNewMissile, (int)(sSeedX.nSeedLow / 100) * 100 - sSeedX.nSeedLow + 0x32, (int)(sSeedY.nSeedLow / 100) * 100 - sSeedY.nSeedLow + 0x32, 0);
-            Engine::Particle::SetOffsetVector(pNewMissile, 0, 0, (sSeedZ.nSeedLow & 7) + 2, 1);
+            const uint32_t nRoll1 = D2_SeedRoll(&pUnit->sSeed);
+            const uint32_t nRoll2 = D2_SeedRoll(&pUnit->sSeed);
+            const uint32_t nRoll3 = D2_SeedRoll(&pUnit->sSeed);
+            Engine::Particle::SetPosVectorShifted(pNewMissile, 50 - nRoll1 % 100, 50 - nRoll2 % 100, 0);
+            Engine::Particle::SetOffsetVector(pNewMissile, 0, 0, (nRoll3 & 7) + 2, 1);
           }
         }
       }
     }
-    if (nRemainingFrames == 5) {
-      GAME::View::SetShake(3, 600, 4000, 3000);
-    } else if (nRemainingFrames >= 200) {
-      goto chain_basic_missile;
+
+    if (nFrame == 5) {
+      GAME::View::SetShake(nFrame - 2, 600, 4000, 3000);
     }
-    if (!(nRemainingFrames % 7)) {
+
+    if (nFrame < 200 && !(nFrame % 7)) {
       MISSILE_CreateSteamVent(pOwner, nPosX, nPosY, pUnit);
     }
 
-    chain_basic_missile:
     MISSILE_CltDoFn01_BasicMissile(pUnit);
 }
 
