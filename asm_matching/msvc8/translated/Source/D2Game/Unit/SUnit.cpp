@@ -144,9 +144,12 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Redivivus/Lua/d2_lua_hooks.h"
+
+using ::D2Common::Units::GetTypeInline;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1303,7 +1306,7 @@ uint32_t __fastcall UNITS_CheckIfCanAttackTarget(::SGAMEDATA * pGame, D2UnitStrc
       }
     }
 
-    while ((pTarget ? pTarget->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
+    while (GetTypeInline(pTarget) == UNIT_MONSTER) {
       D2UnitStrc* pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pTarget);
       if (!pOwnerUnit || pOwnerUnit == pTarget) {
         break;
@@ -1323,18 +1326,8 @@ uint32_t __fastcall UNITS_CheckIfCanAttackTarget(::SGAMEDATA * pGame, D2UnitStrc
     return !D2Common::PATH::Path::IsAllyOf(pUnit, pTarget);
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 0027af78
 BOOL __fastcall UNITS_CheckSkillTargetAlignment(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, D2UnitStrc * pTarget, eD2Skills eSkill) {
     if (pUnit && pTarget && (GetTypeInline(pUnit) == UNIT_PLAYER || GetTypeInline(pTarget) == UNIT_MONSTER)) {

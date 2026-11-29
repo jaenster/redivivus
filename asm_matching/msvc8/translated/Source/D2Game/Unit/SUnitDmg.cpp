@@ -30,8 +30,13 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Seed.inline.h"
+
+using ::D2Common::Units::GetTypeInline;
+
+using ::D2Common::Units::GetGUIDInline;
 
 static_assert(sizeof(void*) != 4 || sizeof(D2DamageStrc) == 0x70, "D2DamageStrc is copied as 0x70 bytes");
 
@@ -225,7 +230,7 @@ static void __stdcall DAMAGE_ApplyPoison(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
 
     D2StatListExStrc* pPoisonStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, STATE_poison);
     ::SGAMEDATA* pGame = SUnit::GetGamePointer(pUnit);
-    if ((!pUnit2 ? UNIT_COUNT : pUnit2->eUnitType) == UNIT_MONSTER) {
+    if (GetTypeInline(pUnit2) == UNIT_MONSTER) {
       GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_STATREGEN, 0);
       GAME::Event::SetEvent(pGame, pUnit2, 3, pGame->dwGameFrame + 1, 0, 0);
     }
@@ -275,7 +280,7 @@ static void __stdcall DAMAGE_ApplyBurning(D2UnitStrc * pUnit, D2UnitStrc * pUnit
 
     D2StatListExStrc* pBurnStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit2, STATE_burning);
     ::SGAMEDATA* pGame = SUnit::GetGamePointer(pUnit);
-    if ((!pUnit2 ? UNIT_COUNT : pUnit2->eUnitType) == UNIT_MONSTER) {
+    if (GetTypeInline(pUnit2) == UNIT_MONSTER) {
       GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_STATREGEN, 0);
       GAME::Event::SetEvent(pGame, pUnit2, 3, pGame->dwGameFrame + 1, 0, 0);
     }
@@ -443,7 +448,7 @@ static void __stdcall DAMAGE_ApplyFreeze(D2UnitStrc * pUnit, int32_t nFreezeFram
     if (DAMAGE_GetMonsterColdEffect(pGame, pUnit2) >= 0) {
       return;
     }
-    if ((!pUnit2 ? UNIT_COUNT : pUnit2->eUnitType) == UNIT_MONSTER) {
+    if (GetTypeInline(pUnit2) == UNIT_MONSTER) {
       const uint8_t nDifficulty = pGame->nDifficulty;
       const int nFreezeDivisor = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficulty)->MonsterFreezeDivisor;
       if (!nFreezeDivisor) {
@@ -1318,7 +1323,7 @@ void __fastcall DAMAGE_ApplyDefensiveReduction(::SGAMEDATA * pGame, D2UnitStrc *
     pDmg->dwDmgTotal = pDmg->dwLifeLeech + nDrStatValue;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetTypeInline;
 
 static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
@@ -2940,6 +2945,10 @@ void __fastcall SKILL_CalculateDamageForEvent(::SGAMEDATA * pGame, D2UnitStrc * 
 }
 
 // Scales nExperience by the level-difference penalty between attacker and defender. When defender level > 24 and attacker is active, delegates to D2ApplyPercent with raw levels. Otherwise clamps the difference to 10 and looks up a penalty fraction from gaExperiencePenaultyHigherAttacker or gaExperiencePenaultyHigherDefender, then scales via D2ApplyPercent(exp, pct, 0x100). Returns unmodified experience when penalty is 0x100 (no penalty).
+// Parameter order from the only caller (0057e480, at 0057e4c2): it loads the attacker level (EAX),
+// then the experience (ECX), then the defender level (EDX, the register it pushes next for
+// XP_ApplyLevelExpRatio). VC8 evaluates arguments right to left, so the defender level is the
+// first parameter. The Mac build has no out-of-line copy to confirm it.
 static int32_t EXPERIENCE_ApplyLevelDiffPenaulty(int32_t nDefenderLevel, int32_t nExperience, int32_t nAttackerLevel) {
     // Static local variables (originally global data)
     static int gaExperiencePenaultyHigherDefender[11] = {
@@ -3397,12 +3406,7 @@ void __fastcall DAMAGE_SetUnitToLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
     }
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // Server-side melee hit resolution between attacker pUnit and defender pUnit2. Validates both are player/monster, can attack each other, and are within melee range (range widened by nParam2 + the attacker's melee range; monster attackers get +2). Sets a "moving" flag if a player defender is running, then rolls the attack (DAMAGE_RollAttackHit using nParam1) and checks block/evasion (DAMAGE_CheckBlockAndEvasion), folding the resulting STATE_* flags into a packed uint16 result (hit / block / dodge / evade / parry bits, plus an uninterruptable-stun bit). Returns the packed hit-result word (0 = out of range / cannot attack).
 // Registers: pGame in ECX and pUnit in EDX (__fastcall); EAX is not an input.

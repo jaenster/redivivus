@@ -23,6 +23,7 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Seed.inline.h"
 
@@ -3158,9 +3159,7 @@ void __fastcall ITEM_DropEarOnPvpDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
     DropItem(pGame, nullptr, pUnit_00, pSpawnRoom, ptSpawnPos.x, ptSpawnPos.y);
 }
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    return !pUnit ? -1 : pUnit->nUnitGUID;
-}
+using ::D2Common::Units::GetGUIDInline;
 
 // Two explicit GuardStack tails: GuardStack((int)pClonedItem) on success, GuardStack(0) on failure. Returns the cloned item unit or NULL.
 // 1.14d mac: 001c6400

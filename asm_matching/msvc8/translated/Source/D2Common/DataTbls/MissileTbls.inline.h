@@ -29,4 +29,13 @@ __declspec(noinline) inline D2MissilesTxt * __fastcall GetMissleById(int32_t nMi
 }
 #endif // D2_DEFINED_INLINE_0046ace0
 
+// GetMissleById as the game inlines it at its call sites.
+static inline D2MissilesTxt * GetMissleByIdInline(int32_t nMissileId) {
+    if (nMissileId >= 0 && nMissileId < ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      return ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId;
+    }
+
+    return nullptr;
+}
+
 }}} // namespace D2Common::DATATBLS::MissileTbls

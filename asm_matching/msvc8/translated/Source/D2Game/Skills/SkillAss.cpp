@@ -26,6 +26,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Skills/SkillsServer.data.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
 
 static_assert(sizeof(void*) != 4 || sizeof(D2DamageStrc) == 0x70, "D2DamageStrc is copied as 0x70 bytes");
 
@@ -83,13 +84,7 @@ D2MonEquipTxt * __fastcall SKILLBAR_GetVelocityAndSpreadForMissile(int32_t nMonS
     return D2Common::ITEMS::Items::sgptDataTable->pTxtMonEquip + nMonEquipId;
 }
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 00248596
 BOOL __fastcall SKILLASS_SrvStFn22_PsychicHammer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -2444,17 +2439,11 @@ BOOL __fastcall Skills_SrvDoFunc_049_SummonShadowClone(::SGAMEDATA * pGame, D2Un
     return 1;
 }
 
-static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill) {
-    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill];
-    }
-
-    return nullptr;
-}
+using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
 
 static inline int GetSkillParam4Inline(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = GetSkillsTxtInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
     if (pSkillsTxt) {
       return pSkillsTxt->Param[3];
     }
@@ -2464,7 +2453,7 @@ static inline int GetSkillParam4Inline(eD2Skills eSkill) {
 
 // 1.14d mac: 0024cc82
 BOOL __fastcall SKILLASS_SrvStFn27_DragonTail(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = GetSkillsTxtInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }

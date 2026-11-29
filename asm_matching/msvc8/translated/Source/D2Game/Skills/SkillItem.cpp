@@ -147,6 +147,7 @@
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Monster.data.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Game/Skills/SkillItem.data.h"
@@ -1541,13 +1542,8 @@ BOOL __fastcall SKILLITEM_CastExplosivePotionSkill(::SGAMEDATA * pGame, D2UnitSt
     return BVar1;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetClassIdInline;
 // Resolves and invokes the item-spell handler for using a book/scroll/charged item. Determines the spell index: for Book/Scroll item types it reads the Books.txt line (via magic-suffix) else falls back to Items.txt dwPSpell. Indexes the global ITEMSPELLFUNCS table; if not flagged ITEMFLAG_CURSOR runs the pSpellInit callback, otherwise sets the cursor flag and runs pSpellDestroy. Clears the cursor flag and notifies the client when a callback returns 0. Returns 0 on early reject/handled-init; returns the destroy callback result otherwise.
 // @sourcefile .\SKILLS\SkillItem.cpp
 // 1.14d mac: 00258a80
@@ -2472,18 +2468,8 @@ BOOL __fastcall ITEMEVENT_SetRestInPeace(::SGAMEDATA * pGame, uint32_t nUnitEven
     return 0;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetGUIDInline;
 // Item reanimate event callback (not the Necromancer Revive skill): validates the corpse (consumable check, MonStats bounds), removes its collision, spawns a monster of class nMonsterClassId in a nearby room, sets ISREVIVE flags and STATE_revive, attaches minion AI, assigns the owner (GUID in nOwnerGUID) and schedules AI-think and expiry events. Returns 1 on success, 0 on any validation failure.
 // 1.14d mac: 0025a83e
 BOOL __fastcall SKILLITEM_ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pAttacker, D2UnitStrc * pTarget, D2DamageStrc * pDamage, int32_t nMonsterClassId, int32_t nOwnerGUID) {

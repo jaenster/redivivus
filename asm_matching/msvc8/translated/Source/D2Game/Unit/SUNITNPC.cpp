@@ -459,12 +459,7 @@ D2UnitStrc * __fastcall SUNITNPC_GenerateNpcItems(D2UnitStrc * pUnit, uint32_t d
     }
 }
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 00285bc9
 void __fastcall SUNITNPC_RefreshNpcItem(D2UnitStrc * pPlayerUnit, D2UnitStrc * pUnit, D2UnitStrc * pItem, ::SGAMEDATA * pGame, int32_t nParam2) {
     D2UnitStrc* pItemSlot;
@@ -2598,12 +2593,7 @@ void __fastcall SUNITNPC_HandleTradeAction(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // Handle NPC sell transaction - transfer item from NPC to player inventory with cost calculation
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00286953
-static inline eD2PlayerAnimMode GetAnimModeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eAnimMode.ePlayerMode;
-    }
-    return (eD2PlayerAnimMode)0;
-}
+using ::D2Common::Units::GetAnimModeInline;
 
 eD2ServerIncomingStatus __fastcall SUNITNPC_SellItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t nNpcGUID, int32_t nItemGUID, uint16_t nMode, int32_t nPrice) {
     if (!pGame) {

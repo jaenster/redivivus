@@ -8,6 +8,8 @@
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -383,7 +385,7 @@ void __fastcall AssignMinionOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32
     pAiGeneral->pGame = pGame;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 001a1cd0
 void __fastcall AIGENERAL_GetOwnerData(D2UnitStrc * pUnit, uint32_t * pnOwnerGUID, int * peOwnerType) {
@@ -430,7 +432,7 @@ D2UnitStrc * __fastcall GetOwnerUnit(D2UnitStrc * pUnit) {
     return UNIT::SUnit::FindUnitFromTable(pAiGeneral->pGame, pAiGeneral->eOwnerTypeEx, pAiGeneral->nOwnerGUIDEx);
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetTypeInline;
 
 static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
@@ -625,12 +627,7 @@ void __fastcall CallForEachMinion(D2UnitStrc * pUnit, void * pContext, void * pA
     }
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 001a2002
 void __fastcall GetAndRemoveMinionList(D2UnitStrc * pUnit, int * pOwnerId, eD2UnitType * pType, uint32_t * nFlagBit1, uint32_t * nFlagBit2, D2MonsterDataMinionList * * pMinionList) {

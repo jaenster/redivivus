@@ -761,7 +761,7 @@ static void MISSILE_UpdateLightFlicker(D2UnitStrc * pUnitRaw) {
     Draw::LightMap::SetRadiusY(pLightMap, nRadius);
 }
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 00114eb3
 int32_t __fastcall MISSILE_CltHitFn40_HealingBolt(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     if (!pTarget) {
@@ -1530,7 +1530,7 @@ D2UnitStrc * __fastcall MISSILE_CreatePeriodicTrail(D2UnitStrc * pUnit, int32_t 
     return pOwner;
 }
 
-static inline int GetClassIdInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetClassIdInline;
 // 1.14d mac: 001090ac
 void __fastcall MISSILE_SetupFallingZPos(D2UnitStrc * pUnit) {
     int nMissileId = GetClassIdInline(pUnit);
@@ -2241,12 +2241,7 @@ int32_t __fastcall MISSILE_CltHitFn09_HolyBolt(D2UnitStrc * pUnit, D2UnitStrc * 
     return 1;
 }
 
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 
 // Client missile hit callback that spawns an area-of-effect burst of up to three sub-missiles listed in CltHitSubMissile1-3 of the missile txt record. Computes the spawn radius from SHitCalc1 (falling back to Range + LevRange*(level-1)) and the sub-missile count from cHitPar1 (or skill calc[0] if cHitPar1 &lt; 1). Calls MISSILE_SpawnAreaOfEffect to place them. Always returns 1.
 // 1.14d mac: 0010e862
@@ -4297,13 +4292,7 @@ int32_t __fastcall MISSILE_CltHitFn37_RadamentHandOfGod(D2UnitStrc * pUnit, D2Un
     return 1;
 }
 
-// GetGUID as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 
 // Client missile hit callback for missile index 0x38 (Tainted Sun Ball chain). When pTarget is null (terrain hit): looks up the orbiting sun-ball missile by GUID stored in TargetX, builds a D2SkillArgStrc from the triggering missile's position/level/frame, spawns a new MISSILE_Taintedsunball, and stores the sun-ball GUID in the new missile's TargetX for tracking.
 // 1.14d mac: 00114c88

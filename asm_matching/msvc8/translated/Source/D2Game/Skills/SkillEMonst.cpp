@@ -25,7 +25,9 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Skills/SkillSor.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -237,13 +239,13 @@ BOOL __fastcall SKILLEMONST_SrvStFn60_SuckBlood(::SGAMEDATA * pGame, D2UnitStrc 
     return 1;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
-static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill);
+using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
 // Server skill handler for Nihlathak's Corpse Explosion (skill 127). Finds the target unit via GetTargetEx, sets UNITFLAG_SKSRVDOFUNC, then checks for an existing combat entry. If the kill flag (bit 0 of entry+4) is set, heals the owner (or Nihlathak himself if no owner) by calc[0]% of the damage dealt, clamped to [1, max-hp]. Then processes the combat queue entry to apply the actual explosion damage. Returns TRUE if the combat entry existed.
 // 1.14d mac: 00256595
 BOOL __fastcall Skills_SrvDoFunc_127_SuckBlood(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTable = GetSkillsTxtInline(eSkill);
+    D2SkillsTxt* pSkillTable = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTable) {
       return 0;
     }
@@ -283,12 +285,7 @@ BOOL __fastcall Skills_SrvDoFunc_127_SuckBlood(::SGAMEDATA * pGame, D2UnitStrc *
     return 1;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 // SrvDoFunc 128: monster-side summon skill. Gets the skill's target unit, calculates a game-frame deadline via calc[0], issues CreateMinion AI command, and optionally applies srvoverlay to the target. Returns FALSE if no valid target or caster is not a monster.
 // 1.14d mac: 002567c6
 BOOL __fastcall Skills_SrvDoFunc_128_MonsterCreateMinion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -552,12 +549,7 @@ static void __stdcall SKILLEMONST_ApplyAuraBuff(D2UnitStrc * pUnit, D2UnitStrc *
     SkillDruid::D2SetAurastatsFromSkills(pUnit, pStatList, pSkillRecord, eSkill, nSkillLvl);
 }
 
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 
 // Transforms a target monster into a new class derived from the skill's summon monster class (difficulty-scaled). Calls MONSTER_TransformMonsterClass, reattaches AI, fires lifecycle transition, applies STATE_changeclass, attaches a stat list (UNITSTAT_shortparam1 = new class id), and initialises sumumod umod slots on the target.
 static void __stdcall SKILLEMONST_TransformMonsterClass(D2UnitStrc * pUnit, DWORD dwParam, ::SGAMEDATA * pGame, D2UnitStrc * pUnit2, int32_t nSkillId) {
@@ -1219,35 +1211,15 @@ BOOL __fastcall fpBaalWaveFunction(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, 
     return _bResult;
 }
 
-static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill) {
-    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill];
-    }
-
-    return nullptr;
-}
+using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
 
-static inline int GetUnitXInline(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      return pUnit->pPath.pStaticPath->nPosX;
-    }
+using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 
-    return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
-}
-
-static inline int GetUnitYInline(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      return pUnit->pPath.pStaticPath->nPosY;
-    }
-
-    return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
-}
+using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 
 static inline int GetLinearParam56Inline(eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = GetSkillsTxtInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -1265,8 +1237,8 @@ BOOL __fastcall Skills_SrvDoFunc_141_BaalCorpseExplosionWave(::SGAMEDATA * pGame
     D2BaalWaveParamStrc sBaalWaveParam;
     memset(&sBaalWaveParam, 0, sizeof(sBaalWaveParam));
     sBaalWaveParam.nUnitFindFlags = 0x3002;
-    sBaalWaveParam.nX = GetUnitXInline(pUnit);
-    sBaalWaveParam.nY = GetUnitYInline(pUnit);
+    sBaalWaveParam.nX = GetXPosFromDynamicPathUnitInline(pUnit);
+    sBaalWaveParam.nY = GetYPosFromDynamicPathUnitInline(pUnit);
     sBaalWaveParam.pAttacker = pUnit;
     sBaalWaveParam.eSkillId = SKILL_BaalCorpseExplode;
     sBaalWaveParam.nSkillLevel = nSkillLvl;

@@ -1139,7 +1139,7 @@ static BOOL __stdcall SKILLS_UseChargedSkillCharge(::SGAMEDATA * pGame, D2SkillS
     return 1;
 }
 
-static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill);
+using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
 static inline BOOL IsPlayerInline(D2UnitStrc * pUnit) {
     return pUnit && pUnit->eUnitType == UNIT_PLAYER;
@@ -1161,7 +1161,7 @@ BOOL __fastcall CalculateManaUse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Ski
       }
     }
 
-    D2SkillsTxt* pSkillTxt = GetSkillsTxtInline(eSkill);
+    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1433,13 +1433,7 @@ void __fastcall Transmorgify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc
     GAME::SCmd::NET_D2GS_SERVER_Send_0x3F_SETSPELLICON(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\SKILLS\\Skills.cpp", 0x6af), nullptr, 0xff, _bTransmorgified, nStatIdPacket, sUnkPacketArg);
 }
 
-// GetClassId as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 
 // 1.14d mac: 0026a482
 uint32_t __fastcall IsSkillBoundToClass(D2UnitStrc * pUnit, int32_t nSkillId) {
@@ -1451,18 +1445,12 @@ uint32_t __fastcall IsSkillBoundToClass(D2UnitStrc * pUnit, int32_t nSkillId) {
     return 0;
 }
 
-static inline D2StatesTxt * GetStatesTxtInline(int nState) {
-    if (nState >= 0 && nState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtStates[nState];
-    }
-
-    return nullptr;
-}
+using ::D2Common::DATATBLS::DataTbls::TXT_States_GetLineInline;
 
 // Removes all active states on pUnit that share the same group as eState (from States.txt). For each matching state found active, calls SetState(0), removes its stat list via STATLIST_RemoveAndRecalc/FreeStatList, and sets bDidRemoveState. If bRemoveOnly is 0, the target state itself is exempt from removal. Returns 1 if any state was removed, 0 otherwise (or if eState has no group).
 // 1.14d mac: 0026a660
 BOOL __fastcall D2UpdateState(D2UnitStrc * pUnit, eD2States eState, int32_t bRemoveOnly) {
-    D2StatesTxt* pStatesTxt = GetStatesTxtInline(eState);
+    D2StatesTxt* pStatesTxt = TXT_States_GetLineInline(eState);
     if (!pStatesTxt || !pStatesTxt->group) {
       return 0;
     }
@@ -1472,7 +1460,7 @@ BOOL __fastcall D2UpdateState(D2UnitStrc * pUnit, eD2States eState, int32_t bRem
     int nStateCount = D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize;
     for (int i = 0; i < nStateCount; ++i) {
       if (i != (int)eState || bRemoveOnly) {
-        if (GetStatesTxtInline(i)->group == nGroup && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (eD2States)i)) {
+        if (TXT_States_GetLineInline(i)->group == nGroup && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (eD2States)i)) {
           bDidRemoveState = 1;
           D2Common::DATATBLS::ItemStats::SetState(pUnit, (eD2States)i, 0);
           D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)i);
@@ -1654,8 +1642,8 @@ BOOL __fastcall SKILLS_SrvStFn02_Kick(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
     return 1;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
-static inline int GetGUIDInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 0026aa6e
 BOOL __fastcall SKILLS_SrvStFn03_Unsummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
@@ -1711,7 +1699,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_1(D2UnitStrc * p) {
     return p->eUnitFlags >> 1 & 1;
 }
 
-static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill);
+using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
 static BOOL __stdcall SKILLS_ValidateSkillTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill) {
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
@@ -1719,7 +1707,7 @@ static BOOL __stdcall SKILLS_ValidateSkillTarget(::SGAMEDATA * pGame, D2UnitStrc
       return 1;
     }
 
-    D2SkillsTxt* pSkillTxt = GetSkillsTxtInline(eSkill);
+    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1753,13 +1741,7 @@ int32_t __fastcall SKILLS_CalcPerDelayInterval(::SGAMEDATA * pGame, D2UnitStrc *
     return (pGame->dwGameFrame - 1 + nPerDelay) / nPerDelay * nPerDelay + 1;
 }
 
-static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill) {
-    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill];
-    }
-
-    return nullptr;
-}
+using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
 static inline int32_t CalcPerDelayIntervalInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SkillsTxt * pSkillData, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nPerDelay = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillData->perdelay, eSkill, nSkillLvl);
@@ -1772,7 +1754,7 @@ static inline int32_t CalcPerDelayIntervalInline(::SGAMEDATA * pGame, D2UnitStrc
 
 // 1.14d mac: 0026bf10
 BOOL __fastcall SKILLS_SetPeriodicSkillTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bReset) {
-    D2SkillsTxt* pSkillTxt = GetSkillsTxtInline(eSkill);
+    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -2794,21 +2776,9 @@ void __fastcall SKILLS_SetupAnimTimerPercent(D2UnitStrc * pUnit, int32_t nPercen
     UNIT::SUnit::UNITS_SetupAnimTimerEventsFromPercent(UNIT::SUnit::GetGamePointer(pUnit), pUnit, nPercent);
 }
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
-// GetGUID as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 
 // 1.14d mac: 0026e624
 BOOL __fastcall SKILLS_ForceAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
@@ -4093,7 +4063,7 @@ int32_t __fastcall SKILLS_StartCurrentSkill(::SGAMEDATA * pGame, D2UnitStrc * pU
       return 0;
     }
 
-    D2SkillsTxt* pSkillsTxt = GetSkillsTxtInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }

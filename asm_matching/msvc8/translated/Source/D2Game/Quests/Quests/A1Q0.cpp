@@ -4,6 +4,8 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -25,13 +27,7 @@ void __fastcall Q00_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_SpokeToWarriv, QUESTSTATE_Completed);
 }
 
-// GetClassId as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 
 // Q00_Callback_00 (QUEST_SpokeToWarriv, state-handler slot 0x00). NPC-interact handler for Warriv (target class 0x9b). If the "spoke to Warriv" flag is NOT yet set, queues Warriv's first-greeting gossip line (Paladin gets a unique line, msg id 1; everyone else id 0). Reads but does not write quest state.
 void __fastcall Q00_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {

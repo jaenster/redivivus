@@ -75,7 +75,7 @@ int D2LuaFont_ByCode(void);
         return gpfnFontGetCharWidth ? gpfnFontGetCharWidth(nCode) : nullptr;                         \
     }                                                                                               \
     int D2LuaFont_ByCode(void) {                                                                    \
-        return gpfnFontGetCharWidth == &D2Win::Src::D2WinFont::FONT_GetCharWidthCallback;             \
+        return gpfnFontGetCharWidth == (pfnFontGetGlyphEntry)&D2Win::Src::D2WinFont::FONT_GetCharWidthCallback; \
     }
 #else
 #define D2LUA_AI_OVERLAY(pUnit, nAiIndex) ((void)0)

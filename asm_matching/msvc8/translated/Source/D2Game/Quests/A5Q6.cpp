@@ -15,6 +15,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -922,13 +923,7 @@ BOOL __fastcall OBJOP_A5Q6_TyraelPortalToEnd(D2ObjectOperateFnArg * pOperation) 
     return 0;
 }
 
-static inline D2MonStatsTxt * GetMonStatsTxtInline(int nMonClassId) {
-    if (nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonClassId];
-    }
-
-    return nullptr;
-}
+using ::D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline;
 
 // A5Q6 Eve of Destruction object-init fn 79. One-time (guarded by init flag): rolls up to 10 times for a random MonStats id with zoo!=0 and stores it in the quest-specific struct as the quest's random monster seed; on failure falls back to id 0. After latching the init flag, broadcasts the quest-special packet to all players via Q36_SendQuestSpecialPacketCallback.
 // 1.14d mac: 00243ed9
@@ -948,7 +943,7 @@ void __fastcall Objects_InitFn79_Zoo(D2ObjectInitFnArg * pInitArg) {
 
       pA5Q6Data->nQuestFlags = Seed::SEED_RollRange(GetQuestControlSeed(pQuestData->pGame), 1, nMonStatsSize);
       ++nAttempt;
-      D2MonStatsTxt* pMonStatsTxt = GetMonStatsTxtInline(pA5Q6Data->nQuestFlags);
+      D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(pA5Q6Data->nQuestFlags);
       int bZoo = 0;
       if (pMonStatsTxt) {
         bZoo = pMonStatsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[6];

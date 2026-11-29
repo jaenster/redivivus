@@ -173,6 +173,7 @@
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 
@@ -318,13 +319,7 @@ void __stdcall CLIENT_QuestEvent_PlaceHoradricStaff() {
     Engine::Gfx::GFX_PrecacheMonsterAllModes(0xd3, 1);
 }
 
-// GetGUID as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 
 // 1.14d mac: 00080565
 void __stdcall CLIENT_QuestEvent_RestoreTaintedSun() {

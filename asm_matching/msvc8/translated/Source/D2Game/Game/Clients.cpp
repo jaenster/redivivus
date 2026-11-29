@@ -274,12 +274,7 @@ void __fastcall SERVER_LinkServerPlayerUnitToClient(D2ClientStrc * pClient, D2Un
     pClient->pPlayer = 0;
 }
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 
 static void __stdcall CLIENT_SendHandshakePacket0x0B(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(pClient, 0xb, !pUnit ? 6 : pUnit->eUnitType, GetGUIDInline(pUnit));
@@ -1619,7 +1614,7 @@ D2PlayerBasicsData * __fastcall CLIENT_GetPlayerBasicsData(D2ClientStrc * pClien
     return (D2PlayerBasicsData*)&pClient->pPlayerBasicsData;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetTypeInline;
 
 // @sourcefile .\GAME\Clients.cpp
 // 1.14d mac: 001aabae
@@ -2334,12 +2329,7 @@ void __fastcall UnusedClientJoinGame(D2ClientStrc * pClient, int nClass) {
     return;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 void __fastcall UnusedClientJoinGame2(::SGAMEDATA * pGame, D2ClientStrc * pClient, uint8_t bActNo) {
     D2UnitStrc* pUnit = CLIENTS_GetControlUnit(pClient, 0);
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);

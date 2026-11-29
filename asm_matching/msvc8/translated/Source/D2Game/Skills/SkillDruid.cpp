@@ -17,6 +17,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Skills/SkillSor.h"
+#include "Source/D2Common/DataTbls/DataTbls.inline.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -1191,13 +1192,7 @@ BOOL __fastcall ITEMEVENT_CycloneArmorAbsorb(::SGAMEDATA * pGame, uint32_t nUnit
     return 1;
 }
 
-static inline D2StatesTxt * GetStatesTxtInline(int nState) {
-    if (nState >= 0 && nState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtStates[nState];
-    }
-
-    return nullptr;
-}
+using ::D2Common::DATATBLS::DataTbls::TXT_States_GetLineInline;
 
 // Server-side Druid skill handler that accumulates to-hit from all active shape-shift/elemental states on pUnit (iterating sgptDataTable->pAllStatesDataTblFlag0x10) and applies a single combined physical hit to the target. For each state, retrieves the associated skill, sums SKILLS_CalcToHit values, resolves SrcDam from the skill TXT, then calls DAMAGE_CalculateAndApplyDamage on the target. Returns 1 on hit, 0 if no valid target.
 // 1.14d mac: 00254739
@@ -1211,7 +1206,7 @@ BOOL __fastcall SKILLDRUID_ApplyAccumulatedStateDamage(::SGAMEDATA * pGame, D2Un
     uint8_t nSrcDam = 0x80;
     for (int i = 0; i < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x10Size; i += 1) {
       short nState = D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x10[i];
-      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (eD2States)nState) && GetStatesTxtInline(nState)) {
+      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (eD2States)nState) && TXT_States_GetLineInline(nState)) {
         D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)nState);
         if (pStatList) {
           eD2Skills eSkill = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);

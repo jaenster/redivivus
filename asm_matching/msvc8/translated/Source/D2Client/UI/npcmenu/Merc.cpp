@@ -18,6 +18,8 @@
 #include "Source/D2Client/Unit/Monster.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/UI/npcmenu.data.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -183,18 +185,8 @@ int __stdcall NPCMENU_ShowMercResurrectDialog() {
     return 0;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetGUIDInline;
 void __fastcall MERC_ClearHireInventory(D2UnitStrc * pUnit) {
     D2UnitStrc* pCarried;
     D2Client::Merc::D2MercForHire[0].bActive = 0;

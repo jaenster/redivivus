@@ -140,6 +140,7 @@
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
@@ -411,7 +412,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_12(D2UnitStrc * p) 
 
 // 1.14d mac: 001b6418
 void __fastcall SendDropItemPacket(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    if (!(pUnit && !FlagBit_D2UnitStrc_eUnitFlags_4(pUnit) && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run)) {
+    if (!(pUnit && !FlagBit_D2UnitStrc_eUnitFlags_4(pUnit) && pUnit->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Ground)) {
       return;
     }
 
@@ -424,13 +425,7 @@ void __fastcall SendDropItemPacket(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     GAME::SCmd::Send0x9CItemOnGround(pClient, pPlayerUnit_lcl, pUnit, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
 }
 
-static inline int CheckFlagsInline(D2UnitStrc * pUnit, uint32_t nFlags) {
-    if (pUnit) {
-      return (pUnit->eUnitFlags & nFlags) != 0;
-    }
-
-    return 0;
-}
+using ::D2Common::Units::CheckFlagsInline;
 
 void __fastcall PacketUpdateForClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     if (pUnit && CheckFlagsInline(pUnit, UNITFLAG_DOUPDATE)) {
@@ -737,8 +732,8 @@ static void ITEMMODE_GetEquippedWeapons(D2UnitStrc * * ppUnit1, D2UnitStrc * * p
 
     D2UnitStrc* pRightArmItem = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
     *ppUnit1 = pRightArmItem;
-    pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-    D2UnitStrc* pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
+    pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
+    D2UnitStrc* pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
     if (*ppUnit1 == pRightArmItem) {
       *ppUnit2 = pLeftArmItem;
     } else {
@@ -1417,7 +1412,7 @@ void __fastcall SERVER_PickToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       if (!(pItem && pItem->eUnitType == UNIT_ITEM)) {
         return;
       }
-      if (pItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run) {
+      if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Ground) {
         *pbResult = 1;
         return;
       }
@@ -1657,13 +1652,7 @@ BOOL __stdcall ITEMMODE_CheckAutoStack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 }
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // Fills a 10-element flag array (pdwParam[0..9]) describing the weapon/item type of pUnit for use by item-mode evaluation. Flags: [0]=Bow, [1]=Crossbow, [2]=BowQuiver, [3]=CrossbowQuiver, [4]=AnyShield, [5]=Weapon, [6]=TwoHanded, [7]=Assassin-HTH or Druid special, [8]=Throwable, [9]=Ring. pnParam supplies the player unit for class checks; halts with error if either pointer is NULL.
 // 1.14d mac: 001b7b07
@@ -1828,8 +1817,8 @@ BOOL __fastcall ITEMMODE_FindBestBodyLocForItem(D2UnitStrc * pUnit, D2UnitStrc *
       }
 
       pInventory = pUnit->pInventory;
-      pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-      pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
+      pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
+      pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
       eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2);
       nErrorLine = D2Common::ITEMS::Items::ITEMTYPE_IsQuiver(eItemType);
       if (nErrorLine) {
@@ -2028,9 +2017,9 @@ int32_t __fastcall ITEMMODE_CheckItemRequirements(D2UnitStrc * pUnit, D2UnitStrc
     BOOL bMeetsEquipReqs = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pUnit2, pUnit, 0, nullptr, nullptr, nullptr);
     if (bMeetsEquipReqs && D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit2)) {
       D2InventoryStrc* pInventory = pUnit->pInventory;
-      D2UnitStrc* pEquippedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
+      D2UnitStrc* pEquippedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
       if (pEquippedItem == pUnit2) {
-        pEquippedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
+        pEquippedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
       }
 
       if (!pEquippedItem || !D2Common::ITEMS::Items::ITEMS_IsA(pEquippedItem, D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit2))) {
@@ -2355,7 +2344,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       if (pCursor) {
         return 0;
       }
-      if (pItem->eAnimMode.ePlayerMode == Death) {
+      if (pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Container) {
         iVar1 = D2Common::ITEMS::Items::IsUseable(pItem);
         if (iVar1) {
           eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem);
@@ -2571,12 +2560,7 @@ static void __stdcall ITEMMODE_MergeStackableItems(::SGAMEDATA * pGame, D2UnitSt
     }
 }
 
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 // Server handler for stacking a stackable/socketable item onto another. Validates game and player unit, sends stackable-usage packets, then looks up both source and destination item units. If the destination is on the merc inventory page the operation is silently skipped. If IsItemSocketable confirms compatibility and class IDs match, calls ITEMMODE_MergeStackableItems, marks the destination with ITEMCMD_CURSOR_STACK_ITEM, upserts it in the update list, and refreshes the inventory. Returns 1 on success/handled, 0 if not applicable; calls ERROR_Halt on null game/player.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bd884
@@ -2712,7 +2696,7 @@ BOOL __fastcall ITEM_TryPlaceInBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       if (pBeltItem->eUnitType != UNIT_ITEM) {
         return 0;
       }
-      if (pBeltItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) {
+      if (pBeltItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
         *pbResultSaved = 1;
         return 0;
       }
@@ -2982,7 +2966,7 @@ BOOL __fastcall ITEM_InsertScrollIntoBook(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return 0;
     }
 
-    if (pScroll->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run && pScroll->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit || !D2Common::ITEMS::Items::ITEMS_IsA(pScroll, ITEMTYPE_Scroll)) {
+    if (pScroll->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Ground && pScroll->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor || !D2Common::ITEMS::Items::ITEMS_IsA(pScroll, ITEMTYPE_Scroll)) {
       *pbBadParams = 1;
       return 0;
     }
@@ -2997,7 +2981,7 @@ BOOL __fastcall ITEM_InsertScrollIntoBook(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return 0;
     }
 
-    if (pBook->eAnimMode.ePlayerMode != Death || D2Common::ITEMS::Items::ITEM_GetItemData_wType(pBook) != ITEMTYPE_Book) {
+    if (pBook->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container || D2Common::ITEMS::Items::ITEM_GetItemData_wType(pBook) != ITEMTYPE_Book) {
       *pbBadParams = 1;
       return 0;
     }
@@ -3457,7 +3441,7 @@ void __fastcall ITEMMODE_RebuildBookScrollSkillQuantities(::SGAMEDATA * pGameStr
     do {
       pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pCurItem);
       pCurItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurItem);
-      if (!pCurItem || pCurItem->eAnimMode.ePlayerMode == Death) {
+      if (!pCurItem || pCurItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Container) {
         ITEMMODE_ResetBookScrollSkillQuantity(pUnit, pCurItem);
         eInvPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pCurItem);
         if (eInvPage == INVPAGE_INVENTORY) {
@@ -3476,7 +3460,7 @@ void __fastcall ITEMMODE_RebuildBookScrollSkillQuantities(::SGAMEDATA * pGameStr
     while (pCurItem) {
       pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pCurItem);
       pExpiredScrollItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurItem);
-      if ((!pExpiredScrollItem || pExpiredScrollItem->eAnimMode.ePlayerMode == Death) && D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pExpiredScrollItem) == INVPAGE_INVENTORY) {
+      if ((!pExpiredScrollItem || pExpiredScrollItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Container) && D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pExpiredScrollItem) == INVPAGE_INVENTORY) {
         ITEMMODE_UpdateItemSkill(1, pExpiredScrollItem, pUnit);
         if (!--nExpiredScrollCount) {
           return;
@@ -3617,7 +3601,7 @@ void __fastcall UpdatePlayerItemState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
 // 1.14d mac: 001bea91
 void __fastcall ITEMMODE_SetItemIdentified(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
     D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 1);
-    if (!(!pUnit || pUnit->eAnimMode.ePlayerMode == Death)) {
+    if (!(!pUnit || pUnit->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Container)) {
       return;
     }
 
@@ -3808,7 +3792,7 @@ int __fastcall SERVER_ItemToInventory(char * szSourceFile, int32_t bAutoPlaceGri
 
     SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x87b);
     D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-    if (!(pItem && pItem->eUnitType == UNIT_ITEM && pItem->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::GetHit)) {
+    if (!(pItem && pItem->eUnitType == UNIT_ITEM && pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Cursor)) {
       return 0;
     }
 
@@ -3957,7 +3941,7 @@ BOOL __fastcall SERVER_TakeItemToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
         }
       }
     }
-    if (pItem->eAnimMode.ePlayerMode != Death) {
+    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container) {
       *pdwResult = 1;
       return 0;
     }
@@ -4071,7 +4055,7 @@ BOOL __fastcall SERVER_EquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return 0;
     }
 
-    if (pItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) {
+    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
       if (pbBadParams) {
         *pbBadParams = 1;
       }
@@ -4226,7 +4210,7 @@ void __fastcall ITEMMODE_RemoveItemFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pU
         if (pGameSaved) {
           SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x87b);
           pItemInInv = UNIT::SUnit::FindUnitFromTable(pGameSaved, UNIT_ITEM, nItemGUID);
-          if (pItemInInv && pItemInInv->eUnitType == UNIT_ITEM && pItemInInv->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::GetHit) {
+          if (pItemInInv && pItemInInv->eUnitType == UNIT_ITEM && pItemInInv->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Cursor) {
             eInvPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItemInInv);
             nSrcPage = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&nSrcPage + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)eInvPage);
             pReinventory = pUnit->pInventory;
@@ -4452,7 +4436,7 @@ BOOL __fastcall SERVER_Swap2HandItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
 
     eD2BodyLocDWORD nBodyLoc;
     if (pItem->eUnitType == UNIT_ITEM) {
-      if (pItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) {
+      if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
         *pbBadParams = 0;
         return 0;
       }
@@ -4472,7 +4456,7 @@ BOOL __fastcall SERVER_Swap2HandItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
 
       pBodyLocItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, nBodyLoc);
       D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pUnit, pInventory, &pBodyLocItem, nBodyLoc);
-      if (pBodyLocItem && pBodyLocItem->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral) {
+      if (pBodyLocItem && pBodyLocItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Equipment) {
         ITEMMODE_UnequipItemStats(pGame, pBodyLocItem, pUnit, 0, 1);
         if (!nForceEquip) {
           nPutResult = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pItem, pUnit, 0, nullptr, nullptr, nullptr);
@@ -4557,9 +4541,7 @@ BOOL __fastcall SERVER_Swap2HandItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
     return 0;
 }
 
-static inline eD2PlayerAnimMode GetAnimModeInline(D2UnitStrc * pUnit) {
-    return !pUnit ? Death : pUnit->eAnimMode.ePlayerMode;
-}
+using ::D2Common::Units::GetAnimModeInline;
 
 // Server-side: equips the item nItemGUID onto body slot eTargetBodyLoc for pUnit, specifically handling the weapon/shield arm-swap case (L_ARM<->R_ARM). Validates the item exists and is in the cursor/GetHit state, that the equip action resolves to slot type 7, and equip requirements pass. Frees the conflicting arm slot: unequips the existing arm item, places it back into the inventory grid (or fails), then equips the new item to the target slot, updating socketed stats, weapon skills, body-loc, page, and item command flags, and recalculates equipped item states. Writes a result token into pOutToken->nToken (1 = blocked). Returns 1 on full success, 0 otherwise; halts (Fog error) on null game/unit or inventory inconsistency.
 // @sourcefile .\ITEMS\ItemMode.cpp
@@ -4577,7 +4559,7 @@ BOOL __fastcall ITEMMODE_EquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pU
 
     *pOutToken = 0;
     D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-    if (!pItem || pItem->eUnitType != UNIT_ITEM || pItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) {
+    if (!pItem || pItem->eUnitType != UNIT_ITEM || pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
       return 0;
     }
 
@@ -4595,10 +4577,10 @@ BOOL __fastcall ITEMMODE_EquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pU
     D2UnitStrc* pSwapArmItem;
     eD2BodyLocDWORD nSwapBodyLoc;
     if (eTargetBodyLoc == BODYLOC_L_ARM) {
-      pSwapArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
+      pSwapArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
       nSwapBodyLoc = BODYLOC_R_ARM;
     } else {
-      pSwapArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
+      pSwapArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
       nSwapBodyLoc = BODYLOC_L_ARM;
     }
 
@@ -4612,7 +4594,7 @@ BOOL __fastcall ITEMMODE_EquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pU
       exit(-1);
     }
 
-    if (GetAnimModeInline(pSwapArmItem) != eD2PlayerAnimMode_ns::Neutral) {
+    if (GetAnimModeInline(pSwapArmItem) != eD2ItemAnimMode_ns::Equipment) {
       *pOutToken = 1;
       return 0;
     }
@@ -4661,7 +4643,7 @@ BOOL __fastcall ITEMMODE_EquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pU
       exit(-1);
     }
 
-    if (pEquipped->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Neutral) {
+    if (pEquipped->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
       *pOutToken = 1;
       return 0;
     }
@@ -4788,7 +4770,7 @@ BOOL __fastcall ITEMMODE_WeaponSwap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, boo
         pSwapSlot->pItem = pCurItem;
         if (pCurItem) {
           D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pUnit, pInventory, &pSwapSlot->pItem, pSwapSlot->eSourceBodyLoc);
-          if (!pSwapSlot->pItem || pSwapSlot->pItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Neutral) {
+          if (!pSwapSlot->pItem || pSwapSlot->pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
             goto reject_bad_params;
           }
         }
@@ -4955,7 +4937,7 @@ int __fastcall ITEMMODE_ExchangeInventoryItem(::SGAMEDATA * pGame, D2UnitStrc * 
     *pbBadParams = 0;
     SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xec6);
     D2UnitStrc* pSrcItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nCursorItemGUID);
-    if (!pSrcItem || pSrcItem->eUnitType != UNIT_ITEM || pSrcItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) {
+    if (!pSrcItem || pSrcItem->eUnitType != UNIT_ITEM || pSrcItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
       return 0;
     }
 
@@ -4982,7 +4964,7 @@ int __fastcall ITEMMODE_ExchangeInventoryItem(::SGAMEDATA * pGame, D2UnitStrc * 
       return 0;
     }
 
-    if (pDestItem->eAnimMode.ePlayerMode != Death) {
+    if (pDestItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container) {
       return 0;
     }
 
@@ -5118,7 +5100,7 @@ BOOL __fastcall ITEMMODE_UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", nLine);
       return 0;
     }
-    if (pScrollItem->eAnimMode.ePlayerMode == Walk) {
+    if (pScrollItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Belt) {
       _bIsScrollType = D2Common::ITEMS::Items::ITEMS_IsA(pScrollItem, ITEMTYPE_Scroll);
       if (!_bIsScrollType) {
         reject_bad_scroll:
@@ -5151,7 +5133,7 @@ BOOL __fastcall ITEMMODE_UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 
     eD2ItemAnimMode eScrollAnimMode = pScrollItem->eAnimMode.eItemMode;
-    if (pTargetItem->eAnimMode.ePlayerMode != Death && pTargetItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Neutral) {
+    if (pTargetItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container && pTargetItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
       if (eScrollAnimMode == Belt) {
         SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1010);
         ITEMMODE_ConsumeItemAndRemove(pGame, pUnit, pScrollItem);
@@ -5277,7 +5259,7 @@ BOOL __fastcall SERVER_BeltTakeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
         return 0;
       }
       if (pItem->eUnitType == UNIT_ITEM) {
-        if (pItem->eAnimMode.ePlayerMode != Walk) {
+        if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Belt) {
           *pdwResult = 1;
           return 0;
         }
@@ -5345,7 +5327,7 @@ BOOL __fastcall SERVER_UseItemAtCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       if (pCursorOrPet) {
         return 0;
       }
-      if (pItem->eAnimMode.ePlayerMode == Walk) {
+      if (pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Belt) {
         nBeltCol = D2Common::ITEMS::Items::IsUseable(pItem);
         if (nBeltCol) {
           bIsTrading = PLAYER::PlayerTrade::IsInteractingWithPlayer(pGame, pUnit, 1);
@@ -5475,7 +5457,7 @@ BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
       return 0;
     }
 
-    if (pSocketable->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) {
+    if (pSocketable->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
       *pnOutResult = 1;
       return 0;
     }
@@ -5494,7 +5476,7 @@ BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
       return 0;
     }
 
-    if (bCheckAnimMode && pContainer->eAnimMode.ePlayerMode != Death && pContainer->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Neutral) {
+    if (bCheckAnimMode && pContainer->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container && pContainer->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
       return 0;
     }
 
@@ -5557,9 +5539,7 @@ BOOL __fastcall PutItemInItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
     exit(-1);
 }
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    return !pUnit ? -1 : pUnit->nUnitGUID;
-}
+using ::D2Common::Units::GetGUIDInline;
 
 // Server-side item-repair interaction handler. Given a cursor item and a Horadric Cube (nCubeGUID), validates that the cube is open and in the player's inventory (not while trading), then moves the cursor item into the cube page via SERVER_ItemToInventory. Sets *eResult=1 on soft failure (item not found, wrong mode). Returns 1 on successful placement, 0 otherwise. Halts fatally on null pGame/pUnit.
 // @sourcefile .\ITEMS\ItemMode.cpp
@@ -5583,7 +5563,7 @@ BOOL __fastcall ITEMMODE_PlaceItemInCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return 0;
     }
 
-    if (GetAnimModeInline(pCube) != Death || D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pCube) != 0x20786f62) {
+    if (GetAnimModeInline(pCube) != eD2ItemAnimMode_ns::Container || D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pCube) != 0x20786f62) {
       *eResult = 1;
       return 0;
     }
@@ -5603,13 +5583,13 @@ BOOL __fastcall ITEMMODE_PlaceItemInCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return 0;
     }
 
-    if (pCursorItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run && pCursorItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) {
+    if (pCursorItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Ground && pCursorItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
       *eResult = 1;
       return 0;
     }
 
     if (GetTypeInline(pCube) == UNIT_ITEM) {
-      if (GetAnimModeInline(pCube) != Death) {
+      if (GetAnimModeInline(pCube) != eD2ItemAnimMode_ns::Container) {
         *eResult = 1;
         return 0;
       }
@@ -5650,7 +5630,7 @@ BOOL __fastcall ITEMMODE_EquipStoredItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     if (pItem->eUnitType != UNIT_ITEM) {
       return 0;
     }
-    if (pItem->eAnimMode.ePlayerMode != Death) {
+    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container) {
       return 0;
     }
 
@@ -6093,16 +6073,15 @@ BOOL __fastcall ITEMMODE_ProcessCorpsePickup(::SGAMEDATA * pGame, D2UnitStrc * p
 
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001c13fa
-void __fastcall ITEM_RemoveItemFromCurrentLocation(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pRuneword) {
+void __fastcall ITEM_RemoveItemFromCurrentLocation(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pItem) {
     if (!pGame || !pPlayer) {
       return;
     }
 
-    if (GetTypeInline(pRuneword) != UNIT_ITEM) {
+    if (GetTypeInline(pItem) != UNIT_ITEM) {
       return;
     }
 
-    D2UnitStrc* pItem = pRuneword;
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     if (!pInventory) {
       return;
@@ -6173,7 +6152,7 @@ BOOL __fastcall SERVER_PickToInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 
     if (pItem->eUnitType == UNIT_ITEM) {
-      if (pItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run) {
+      if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Ground) {
         *pbResult = 1;
         return 0;
       }
@@ -6348,7 +6327,7 @@ static void __stdcall ITEMMODE_RemoveItemsFromCube(::SGAMEDATA * pGame, D2UnitSt
         dwCarriedGUID = pCarriedItem->nUnitGUID;
         SERVER_ITEM_SendStackableUsagePackets(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x87b);
         pCubeItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwCarriedGUID);
-        if (pCubeItem && pCubeItem->eUnitType == UNIT_ITEM && pCubeItem->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::GetHit) {
+        if (pCubeItem && pCubeItem->eUnitType == UNIT_ITEM && pCubeItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Cursor) {
           eInvPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pCubeItem);
           nSrcPage = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&nSrcPage + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)eInvPage);
           pPlayerInventory = pUnit2->pInventory;
@@ -6461,7 +6440,7 @@ void __fastcall SERVER_DropItemFromPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
       SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x837);
       pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
-      if (!(pItem && pItem->eUnitType == UNIT_ITEM && pItem->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::GetHit)) {
+      if (!(pItem && pItem->eUnitType == UNIT_ITEM && pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Cursor)) {
         return;
       }
 
@@ -6517,7 +6496,7 @@ BOOL __fastcall ITEMMODE_EquipItemToSwapBodyLoc(::SGAMEDATA * pGame, D2UnitStrc 
       return 0;
     }
 
-    if (pItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) {
+    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Cursor) {
       *pbBadParams = 1;
       return 0;
     }
@@ -6660,7 +6639,7 @@ BOOL __fastcall Transmorgify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1627);
       exit(-1);
     }
-    if (pItem->eAnimMode.ePlayerMode != Death) {
+    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container) {
       return 0;
     }
 

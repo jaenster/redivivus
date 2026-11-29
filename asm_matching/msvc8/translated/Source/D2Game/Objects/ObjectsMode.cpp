@@ -160,6 +160,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/A1Q3.h"
 #include "Source/D2Game/Quests/A1Q4.h"
 #include "Source/D2Game/Quests/A1Q5.h"
@@ -176,6 +177,14 @@
 #include "Source/Fog/Src/Safesock.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Player/PlayerMsg.inline.h"
+
+using ::D2Common::Units::GetTypeInline;
+
+using ::D2Common::Units::GetGUIDInline;
+
+using ::D2Common::Units::GetClassIdInline;
+
+using ::D2Common::Units::GetAnimModeInline;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -324,7 +333,7 @@ namespace D2Game { namespace Objects { namespace ObjectsMode {
 // Drives day/night state transitions for ambient objects (e.g. torches, braziers). For class 399 objects, advances their animation frame using a seeded RNG and schedules the next frame event. For all others, queries the current period-of-day from the act environment: period 0 (night) activates the object and schedules re-check in 1000 frames; periods 1-2 (day transitions) schedule re-check in 600 frames; day period deactivates the object. Called per-game-tick by the object-mode update path.
 // 1.14d mac: 001eedfd
 void __fastcall OBJMODE_UpdateDayNightState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    const int nMode = !pUnit ? 0 : pUnit->eAnimMode.eObjectMode;
+    const int nMode = GetAnimModeInline(pUnit);
     if (pUnit && pUnit->nClassId == 399) {
       switch ((uint16_t)nMode) {
         case eD2ObjectAnimMode_ns::Neutral:
@@ -333,7 +342,7 @@ void __fastcall OBJMODE_UpdateDayNightState(::SGAMEDATA * pGame, D2UnitStrc * pU
             D2SeedStrc* pSeed = ObjectsRgn::GetObjectControlSeed(pGame, D2Common::Units::UNITS_GetRoom(pUnit));
             GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + (uint32_t)D2_SeedRoll(pSeed) % 250 + 25, 0, 0);
             D2Common::Units::ChangeAnimMode(pUnit, 1);
-            D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pUnit ? -1 : pUnit->nClassId);
+            D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(GetClassIdInline(pUnit));
             GAME::Event::SetEvent(pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame + 1, 0, 0);
             break;
           }
@@ -354,7 +363,7 @@ void __fastcall OBJMODE_UpdateDayNightState(::SGAMEDATA * pGame, D2UnitStrc * pU
       case 3:
         if (!(uint16_t)nMode) {
           D2Common::Units::ChangeAnimMode(pUnit, 1);
-          D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pUnit ? -1 : pUnit->nClassId);
+          D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(GetClassIdInline(pUnit));
           GAME::Event::SetEvent(pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame + 1, 0, 0);
         }
         GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + 1000, 0, 0);
@@ -581,7 +590,7 @@ void __fastcall OBJMODE_DispatchChestType(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // Per-frame server update for a proximity-triggered object (e.g. trap/shrine reacting to nearby players), driven by a 3-state machine stored in the object's data byte at szCharName[4] (0=idle,1=armed,2=fired). Scans the object's room for live players within collision range: in idle/armed it either plays the activation event (REFRESHVENDOR sound, -> mark armed) or, when already activated, runs MONSTERAI_CalculateCounterAttackDamage against the player (the trap's hit) and transitions to fired+update-flag; state 2 clears the update flag and returns to idle. Reschedules its own update event (event 3) using the object's txt FrameCnt timing (~0x19 frames when active, ~0xf otherwise).
 // 1.14d mac: 001eea02
 void __fastcall OBJMODE_UpdateProximityStateMachine(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int nAnimMode = !pUnit ? 0 : pUnit->eAnimMode.eObjectMode;
+    int nAnimMode = GetAnimModeInline(pUnit);
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
 
     int bArmed = 0;
@@ -599,7 +608,7 @@ void __fastcall OBJMODE_UpdateProximityStateMachine(::SGAMEDATA * pGame, D2UnitS
           D2UnitStrc* pTarget = pRoom->pUnitList;
           if (pTarget) {
             do {
-              const int eTargetType = pTarget ? pTarget->eUnitType : UNIT_COUNT;
+              const int eTargetType = GetTypeInline(pTarget);
               const int nTargetMode = pTarget ? pTarget->eAnimMode.ePlayerMode : 0;
               if (eTargetType == UNIT_PLAYER && nTargetMode != eD2PlayerAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pUnit, pTarget) <= 0) {
                 if (bArmed) {
@@ -629,7 +638,7 @@ void __fastcall OBJMODE_UpdateProximityStateMachine(::SGAMEDATA * pGame, D2UnitS
               pUnit->pUnitData.pUnitDataObject->nShrineId = 0;
             }
 
-            GAME::Event::SetEvent(pGame, pUnit, 3, (D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pUnit ? -1 : pUnit->nClassId)->FrameCnt[1] >> 8) + pGame->dwGameFrame + 1, 0, 0);
+            GAME::Event::SetEvent(pGame, pUnit, 3, (D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(GetClassIdInline(pUnit))->FrameCnt[1] >> 8) + pGame->dwGameFrame + 1, 0, 0);
             return;
           }
           break;
@@ -655,9 +664,9 @@ void __fastcall QUEST_DispatchObjectActivation(::SGAMEDATA * pGame, D2UnitStrc *
 
 // Sends the current server-side object state to a single client. Emits SCMD 0x0E (ObjectState) with the object's GUID, active flag (bit 1 of eUnitFlags), and current anim mode. For shrine-subclass objects in Neutral mode also sends SCMD 0x4D (UnitCastSkill) carrying the shrine code and the last activating player GUID. For portal-subclass objects sends SCMD 0x60 (TownPortalState).
 void __fastcall OBJECT_SendStateToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x0E_UNITCHANGE_ID(pClient, '\x0e', '\x02', !pUnit ? -1 : pUnit->nUnitGUID, '\x03', !pUnit ? 0 : (pUnit->eUnitFlags >> 1) & 1, (uint16_t)pUnit->eAnimMode.eMissileCollision);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x0E_UNITCHANGE_ID(pClient, '\x0e', '\x02', GetGUIDInline(pUnit), '\x03', !pUnit ? 0 : (pUnit->eUnitFlags >> 1) & 1, (uint16_t)pUnit->eAnimMode.eMissileCollision);
 
-    const uint8_t bySubClass = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pUnit ? -1 : pUnit->nClassId)->SubClass;
+    const uint8_t bySubClass = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(GetClassIdInline(pUnit))->SubClass;
     if (bySubClass) {
       if (bySubClass & 4) {
         GAME::SCmd::NET_D2GS_SERVER_Send_0x60_SETWARPDEST(pClient, pUnit);
@@ -670,7 +679,7 @@ void __fastcall OBJECT_SendStateToClient(D2UnitStrc * pUnit, D2ClientStrc * pCli
 
         int nActivatingGUID = pUnit->pUnitData.pUnitDataObject->nActivatingPlayerGUID;
         if (nActivatingGUID) {
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x4D_SKILL_XY(pClient, 2, !pUnit ? -1 : pUnit->nUnitGUID, 0, 0, nActivatingGUID - 1, 0, nCode, 0);
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x4D_SKILL_XY(pClient, 2, GetGUIDInline(pUnit), 0, 0, nActivatingGUID - 1, 0, nCode, 0);
         }
       }
     }
@@ -772,7 +781,7 @@ BOOL __fastcall OBJOP_UseTeleportPad(D2ObjectOperateFnArg * pOperation) {
       const int nTargetClassId = !pOperation->sArg.pVictim ? -1 : pOperation->sArg.pVictim->nClassId;
 
       D2UnitStrc* pUnit = pRoom->pUnitList;
-      while (pUnit && ((!pUnit ? UNIT_COUNT : pUnit->eUnitType) != UNIT_OBJECT || pUnit == pOperation->sArg.pVictim || (!pUnit ? -1 : pUnit->nClassId) != nTargetClassId)) {
+      while (pUnit && (GetTypeInline(pUnit) != UNIT_OBJECT || pUnit == pOperation->sArg.pVictim || GetClassIdInline(pUnit) != nTargetClassId)) {
         pUnit = pUnit->pRoomNext;
       }
 
@@ -787,7 +796,7 @@ BOOL __fastcall OBJOP_UseTeleportPad(D2ObjectOperateFnArg * pOperation) {
       for (uint32_t i = 0; i < nAdjRoomCount; ++i) {
         if (pAdjRooms[i] != pRoom) {
           pUnit = pAdjRooms[i]->pUnitList;
-          while (pUnit && ((!pUnit ? UNIT_COUNT : pUnit->eUnitType) != UNIT_OBJECT || pUnit == pOperation->sArg.pVictim || (!pUnit ? -1 : pUnit->nClassId) != nTargetClassId)) {
+          while (pUnit && (GetTypeInline(pUnit) != UNIT_OBJECT || pUnit == pOperation->sArg.pVictim || GetClassIdInline(pUnit) != nTargetClassId)) {
             pUnit = pUnit->pRoomNext;
           }
 
@@ -917,13 +926,7 @@ BOOL __fastcall OBJOP_UseStairway(D2ObjectOperateFnArg * pOperation) {
     return 1;
 }
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // Object operate-fn for waygate interaction. If the waygate is in Death mode (inactive/just activated), marks it updated and schedules its opening animation. If in Walk mode (active), searches the waygate's room and adjacent rooms for the first UNIT_WARP and calls TakeStairs on the attacking player to warp them. Returns 1 on success.
 // 1.14d mac: 001ef401
@@ -2019,7 +2022,7 @@ static void __stdcall SKILL_GetAttackRateForWeapon(D2UnitStrc * pUnit, D2SkillSt
     const int nToHit = *pnToHit;
     *pnToHit = nToHit + nToHit * (pSkillsTxt->ToHit + (nSkillLevel - 1) * pSkillsTxt->LevToHit + nBonus) / 100;
 
-    if ((!pUnit ? UNIT_COUNT : pUnit->eUnitType) == UNIT_PLAYER) {
+    if (GetTypeInline(pUnit) == UNIT_PLAYER) {
       int nCharClassId = pUnit->nClassId;
       D2CharStatsTxt* pCharStatsTxt = nCharClassId >= 0 && nCharClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nCharClassId : nullptr;
       if (pCharStatsTxt) {
@@ -2411,7 +2414,7 @@ static int OBJMODE_ApplyCounterAttackToNearbyUnits(D2ObjectOperateFnArg * ppGame
     POINT ptPos;
     D2Common::Units::GetCoords(ppGame->sArg.pVictim, &ptPos);
     for (D2UnitStrc* pTarget = D2Common::Units::UNITS_GetRoom(ppGame->sArg.pVictim)->pUnitList; pTarget; pTarget = pTarget->pRoomNext) {
-      const int eUnitType = pTarget ? pTarget->eUnitType : UNIT_COUNT;
+      const int eUnitType = GetTypeInline(pTarget);
       const int nAnimMode = pTarget ? pTarget->eAnimMode.ePlayerMode : 0;
       if (pTarget != ppGame->sArg.pVictim && eUnitType != UNIT_WARP) {
         if (eUnitType == UNIT_PLAYER) {
@@ -2604,12 +2607,7 @@ void __fastcall OBJECT_UpdateCollisionOnModeChange(::SGAMEDATA * pGame, D2UnitSt
     }
 }
 
-static inline eD2PlayerAnimMode GetAnimModeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eAnimMode.ePlayerMode;
-    }
-    return (eD2PlayerAnimMode)0;
-}
+using ::D2Common::Units::GetAnimModeInline;
 // 1.14d mac: 001f2b13
 BOOL __fastcall OBJOP_A2Q4_ArcaneSanctuaryPortal(D2ObjectOperateFnArg * pOperation) {
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim);

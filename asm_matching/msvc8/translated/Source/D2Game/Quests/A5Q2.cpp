@@ -8,6 +8,12 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
+
+using ::D2Common::Units::GetGUIDInline;
+
+using ::D2Common::Units::GetAnimModeInline;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -391,7 +397,7 @@ BOOL __fastcall Q32_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 int32_t __fastcall Q32_FindBarricadeGroup(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     int32_t* pPrisonerGUIDSlot;
     D2QuestDataA5Q2Strc* pA5Q2 = pQuestData->pQuestSpecificData.pA5Q2;
-    int nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    int nUnitGUID = GetGUIDInline(pUnit);
     int nBarricadeGroupIdx = 0;
     int32_t* pGroupGUIDRow = pA5Q2->anBarricadeGUIDs;
     do {
@@ -743,7 +749,7 @@ int32_t __fastcall Q32_SpawnBarricadePrisoners(D2QuestDataStrc * pQuestData, D2O
         if (pUnit) {
           pUnit->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
           D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
-          pA5Q2Data->anBarricadeGUIDs[nBarricadeGroupIdx * 5 + nSpawned] = !pUnit ? -1 : pUnit->nUnitGUID;
+          pA5Q2Data->anBarricadeGUIDs[nBarricadeGroupIdx * 5 + nSpawned] = GetGUIDInline(pUnit);
           ++nSpawned;
           QUEST_AttachToUnitByQuestId(pQuestData->pGame, pUnit, QUESTINT_RescueOnMountArreat);
           if (nSpawned >= 5) {
@@ -1086,11 +1092,11 @@ int32_t __fastcall Q32_GetRemainingPrisonersCount(D2QuestDataStrc * pQuestData) 
 // (SetEvent +0x19 frames) until the prisoner reaches the portal. No QuestRecord access.
 // 1.14d mac: 0023ca14
 void __fastcall Q32_PrisonerTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
-    int nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    int nUnitGUID = GetGUIDInline(pUnit);
     for (int nPrisonerGroupIdx = 0; nPrisonerGroupIdx < 3; ++nPrisonerGroupIdx) {
       if (nUnitGUID == pQuestData->pQuestSpecificData.pA5Q2->anBarricadePortalGUID[nPrisonerGroupIdx]) {
         D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
-        switch (!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) {
+        switch (GetAnimModeInline(pUnit)) {
           case eD2MonsterAnimMode_ns::Neutral:
             D2Common::Units::ChangeAnimMode(pUnit, 2);
             break;

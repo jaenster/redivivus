@@ -10,6 +10,10 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A3Q4.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
+
+using ::D2Common::Units::GetGUIDInline;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -552,7 +556,7 @@ void __fastcall Q22_TrackCouncilKill(::SGAMEDATA * pGame, D2UnitStrc * pKillerUn
       return;
     }
 
-    int nKillerGUID = !pKillerUnit ? -1 : pKillerUnit->nUnitGUID;
+    int nKillerGUID = GetGUIDInline(pKillerUnit);
     for (int i = 0; i < pQuestSpecificData->nCouncilKillCount; ++i) {
       if (pQuestSpecificData->anCouncilKillerGUIDs[i] == nKillerGUID) {
         return;
