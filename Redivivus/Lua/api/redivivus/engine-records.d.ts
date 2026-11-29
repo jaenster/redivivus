@@ -1035,6 +1035,15 @@ export interface D2BlizzardErrorArgument {
     szAttachment: CArray<Pointer<"char">>;
     nAttachmentCount: number;
 }
+/** struct D2BnAdInfoStrc (Source/Bnclient/BnDownload.h). */
+export interface D2BnAdInfoStrc {
+    nAdId: number;
+    nExtension: number;
+    szFileName: Pointer<"char">;
+    szUrl: Pointer<"char">;
+    pData: Pointer<"void">;
+    nDataSize: number;
+}
 /** struct D2BnBannerAdMsgStrc (Source/D2Multi/Src/ComCallback.h). */
 export interface D2BnBannerAdMsgStrc {
     dwBannerId: number;
@@ -1082,6 +1091,13 @@ export interface D2BnCacheFileHeaderStrc {
     dwHeaderCrc32: number;
     dwHashTableCrc32: number;
     dwBlockTableCrc32: number;
+}
+/** struct D2BnCacheHashEntryStrc (Source/Bnclient/Cache.h). */
+export interface D2BnCacheHashEntryStrc {
+    dwHashA: number;
+    dwHashB: number;
+    dwLocale: number;
+    dwBlockIndex: number;
 }
 /** struct D2BnFtpFileHeaderStrc (Source/Bnclient/BnDownload.h). */
 export interface D2BnFtpFileHeaderStrc {
@@ -2031,6 +2047,22 @@ export interface D2CubeInputStrc {
     nQuality: number;
     nQuantity: number;
 }
+/** struct D2CubeMainTxt (Source/D2Common/D2Common.h). */
+export interface D2CubeMainTxt {
+    nEnabled: number;
+    nLadder: number;
+    nMinDiff: number;
+    nClass: number;
+    nOp: number;
+    pad0x05: CArray<number>;
+    nParam: number;
+    nValue: number;
+    nNumInputs: number;
+    pad0x11: number;
+    wVersion: number;
+    pInputItem: CArray<D2CubeInputStrc>;
+    pOutputItem: CArray<D2CubeOutputStrc>;
+}
 /** struct D2CubeModStrc (Source/D2Common/Txt/Cube.h). */
 export interface D2CubeModStrc {
     nNameId: number;
@@ -2038,6 +2070,30 @@ export interface D2CubeModStrc {
     nMin: number;
     nMax: number;
     nChance: number;
+}
+/** struct D2CubeOutputModStrc (Source/D2Common/D2Common.h). */
+export interface D2CubeOutputModStrc {
+    nMod: number;
+    nModParam: number;
+    nModMin: number;
+    nModMax: number;
+    nModChance: number;
+    pad0x0B: number;
+}
+/** struct D2CubeOutputStrc (Source/D2Common/D2Common.h). */
+export interface D2CubeOutputStrc {
+    wFlagsAndUpgrade: number;
+    nItemClassId: number;
+    nUniqueItemId: number;
+    nQuality: number;
+    nQuantity: number;
+    nType: number;
+    nLvl: number;
+    nPLvl: number;
+    nILvl: number;
+    wPrefixId: CArray<number>;
+    wSuffixId: CArray<number>;
+    aMods: CArray<D2CubeOutputModStrc>;
 }
 /** struct D2CubeSetupEntryStrc (Source/D2Game/Player/PlayerTrade.h). */
 export interface D2CubeSetupEntryStrc {
@@ -16973,6 +17029,39 @@ export interface D2ItemDupeCacheEntryStrc {
     nInitSeed: number;
     nModSeed: number;
 }
+/** struct D2ItemGenContextStrc (Source/D2Game/D2Game.h). */
+export interface D2ItemGenContextStrc {
+    pUnit: Pointer<"D2UnitStrc">;
+    pSeed: Pointer<"D2SeedStrc">;
+    pGame: Pointer<"SGAMEDATA">;
+    nItemLevel: number;
+    field_0x10: number;
+    nItemClassid: number;
+    dwMode: number;
+    nPosX: number;
+    nPosY: number;
+    pDrlgRoom: Pointer<"D2RoomStrc">;
+    usually_one: number;
+    wItemFormat: number;
+    bFromCustomData: number;
+    eQuality: number;
+    nQuantity: number;
+    durability: number;
+    maxDurability: number;
+    dwFileIndex: number;
+    neD2ItemFlag: number;
+    nInitSeed: number;
+    nModSeed: number;
+    bGrade: number;
+    field_0x51: number;
+    field_0x52: number;
+    field_0x53: number;
+    nPresetQuantity: number;
+    szCustomName: CArray<number>;
+    nForcePrefix: CArray<number>;
+    nForceSuffix: CArray<number>;
+    nFlags: number;
+}
 /** struct D2ItemInventoryNodeStrc (Source/D2Common/D2Common.h). */
 export interface D2ItemInventoryNodeStrc {
     pInventory: Pointer<"D2InventoryStrc">;
@@ -23296,6 +23385,29 @@ export interface D2ObjectsTxt {
     field_0x1ba: number;
     field_0x1bb: number;
     AutoMap: number;
+}
+/** struct D2OldSaveHeaderStrc (Source/D2Game/Player/PlayerSave.h). */
+export interface D2OldSaveHeaderStrc {
+    dwMagic: number;
+    dwVersion: number;
+    szCharName: CArray<number>;
+    dwCharFlags: number;
+    wTxtSkillsCount: number;
+    wSkillTabCount: number;
+    wSkillListSize: number;
+    wClassId: number;
+    field_0x24: CArray<number>;
+    hotkeyData: CArray<CArray<number>>;
+    byLeftSkillHotkey: number;
+    byRightSkillHotkey: number;
+    byDifficulty: number;
+    wGuildFlags: number;
+    szGuildTag: CArray<number>;
+    szGuildName: CArray<number>;
+    byGuildInfoB: number;
+    byGuildInfoD: number;
+    byGuildInfoA: number;
+    dwInitSeed: number;
 }
 /** struct D2OnePacketClientStrc (Source/D2Net/D2Net.h). */
 export interface D2OnePacketClientStrc {
@@ -29890,10 +30002,12 @@ export interface EngineRecords {
     D2BitStreamReaderStrc: D2BitStreamReaderStrc;
     D2BitStreamWriterStrc: D2BitStreamWriterStrc;
     D2BlizzardErrorArgument: D2BlizzardErrorArgument;
+    D2BnAdInfoStrc: D2BnAdInfoStrc;
     D2BnBannerAdMsgStrc: D2BnBannerAdMsgStrc;
     D2BnCacheBlockEntryStrc: D2BnCacheBlockEntryStrc;
     D2BnCacheEntryHeaderStrc: D2BnCacheEntryHeaderStrc;
     D2BnCacheFileHeaderStrc: D2BnCacheFileHeaderStrc;
+    D2BnCacheHashEntryStrc: D2BnCacheHashEntryStrc;
     D2BnFtpFileHeaderStrc: D2BnFtpFileHeaderStrc;
     D2BnNewsEntryStrc: D2BnNewsEntryStrc;
     D2BnNewsTableStrc: D2BnNewsTableStrc;
@@ -29980,7 +30094,10 @@ export interface EngineRecords {
     D2CrashReportStrc: D2CrashReportStrc;
     D2CreateMonsterUnitStrc: D2CreateMonsterUnitStrc;
     D2CubeInputStrc: D2CubeInputStrc;
+    D2CubeMainTxt: D2CubeMainTxt;
     D2CubeModStrc: D2CubeModStrc;
+    D2CubeOutputModStrc: D2CubeOutputModStrc;
+    D2CubeOutputStrc: D2CubeOutputStrc;
     D2CubeSetupEntryStrc: D2CubeSetupEntryStrc;
     D2CubeSetupStrc: D2CubeSetupStrc;
     D2CursorDataStrc: D2CursorDataStrc;
@@ -30380,6 +30497,7 @@ export interface EngineRecords {
     D2ItemCalcContextStrc: D2ItemCalcContextStrc;
     D2ItemClassCandidateStrc: D2ItemClassCandidateStrc;
     D2ItemDupeCacheEntryStrc: D2ItemDupeCacheEntryStrc;
+    D2ItemGenContextStrc: D2ItemGenContextStrc;
     D2ItemInventoryNodeStrc: D2ItemInventoryNodeStrc;
     D2ItemRatioTxt: D2ItemRatioTxt;
     D2ItemSpellStrc: D2ItemSpellStrc;
@@ -30547,6 +30665,7 @@ export interface EngineRecords {
     D2ObjectRngStrc: D2ObjectRngStrc;
     D2ObjectSpawnOffsetGroupStrc: D2ObjectSpawnOffsetGroupStrc;
     D2ObjectsTxt: D2ObjectsTxt;
+    D2OldSaveHeaderStrc: D2OldSaveHeaderStrc;
     D2OnePacketClientStrc: D2OnePacketClientStrc;
     D2OogErrorDataStrc: D2OogErrorDataStrc;
     D2OverlayTxt: D2OverlayTxt;

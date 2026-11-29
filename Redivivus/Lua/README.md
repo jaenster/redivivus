@@ -170,14 +170,14 @@ other mod `engine.unsafe` is nil.
 The raw tier's ffi has the tree's records declared before a mod sees it, once per state: every
 struct and union of `Source/` whose layout LuaJIT computes exactly as the compiler does on the
 target the game is built for, with the typedef names their members use (`DWORD`, `eD2UnitType`, as
-the compiler's integer of that size). i686 (mingw-w64): 1423 of the 1429 records the headers
-compile; arm64 (Apple clang): 1375 of 1376. Left out, with the reason in
+the compiler's integer of that size). i686 (mingw-w64): 1426 of the 1432 records the headers
+compile; arm64 (Apple clang): 1378 of 1379. Left out, with the reason in
 `generated/ffi/verified-<arch>.tsv`: on i686 five packed records that hold a Windows `in_addr`
 (mingw aligns them to 4, LuaJIT to 1); on both `D2SkillsTxt`, a packed record of bitfield groups
 whose later members LuaJIT places one byte early; and what embeds them. Another target (x86-64,
 MSVC) declares none. The
 TypeScript types (`redivivus:mod`'s `Pointer<"D2UnitStrc">`, `core/redivivus/engine-records.ts`)
-type the fields of the 1344 records verified on both.
+type the fields of the 1347 records verified on both.
 
 - A mod must not `ffi.cdef` these names again: LuaJIT refuses to define a name twice, and the
   mod's patch fails. A record or typedef of its own under another name is fine.

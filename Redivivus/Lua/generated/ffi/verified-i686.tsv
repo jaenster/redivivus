@@ -33,7 +33,8 @@ S	D2CompressHuffNodeStrc	r	24	4	-	0
 S	D2ControlStrc	r	64	1	-	0
 S	D2CoordStrc	r	8	4	-	0
 S	D2CubeInputStrc	r	8	2	-	0
-S	D2CubeOutputStrc	r	84	2	-	0
+S	D2CubeOutputModStrc	r	12	4	-	0
+S	D2CubeOutputStrc	r	84	4	-	0
 S	D2CubeSetupEntryStrc	r	12	4	-	0
 S	D2D3DDisplayModeStrc	r	20	4	-	0
 S	D2DamageAuraArgView	r	112	1	-	0
@@ -424,10 +425,12 @@ C	D2BitStreamReader32Strc	0	struct
 C	D2BitStreamReaderStrc	0	struct
 C	D2BitStreamWriterStrc	0	struct
 C	D2BlizzardErrorArgument	0	struct
+C	D2BnAdInfoStrc	0	struct
 C	D2BnBannerAdMsgStrc	0	struct
 C	D2BnCacheBlockEntryStrc	0	struct
 C	D2BnCacheEntryHeaderStrc	0	struct
 C	D2BnCacheFileHeaderStrc	0	struct
+C	D2BnCacheHashEntryStrc	0	struct
 C	D2BnFtpFileHeaderStrc	0	struct
 C	D2BnNewsEntryStrc	0	struct
 C	D2BnNewsTableStrc	0	struct
@@ -516,6 +519,7 @@ C	D2CreateMonsterUnitStrc	0	struct
 C	D2CubeInputStrc	0	struct
 C	D2CubeMainTxt	0	struct
 C	D2CubeModStrc	0	struct
+C	D2CubeOutputModStrc	0	struct
 C	D2CubeOutputStrc	0	struct
 C	D2CubeSetupEntryStrc	0	struct
 C	D2CubeSetupStrc	0	struct
@@ -1858,10 +1862,12 @@ V	D2BitStreamReader32Strc	1c8cbfb5447fbf07	ok
 V	D2BitStreamReaderStrc	8bf6dde515d4e91d	ok
 V	D2BitStreamWriterStrc	de03b64af06c05f2	ok
 V	D2BlizzardErrorArgument	915c5d855cdd92e2	ok
+V	D2BnAdInfoStrc	af1824a8ffba76bd	ok
 V	D2BnBannerAdMsgStrc	d411d441acdc0306	ok
 V	D2BnCacheBlockEntryStrc	26dcc6e26f909a4c	ok
 V	D2BnCacheEntryHeaderStrc	29a4ec9cdae4159f	ok
 V	D2BnCacheFileHeaderStrc	59a510e8ac3d70b4	ok
+V	D2BnCacheHashEntryStrc	3d3960236929ce46	ok
 V	D2BnFtpFileHeaderStrc	b899c07714d322e8	ok
 V	D2BnNewsEntryStrc	a2c98519edd74b0c	ok
 V	D2BnNewsTableStrc	850ba11d3ac67c8e	ok
@@ -1950,7 +1956,8 @@ V	D2CreateMonsterUnitStrc	a0a296f167e69cbd	ok
 V	D2CubeInputStrc	d8d5ec7a56c74d85	ok
 V	D2CubeMainTxt	fe4e3cfbd44486b4	ok
 V	D2CubeModStrc	f057ee16fe37acb8	ok
-V	D2CubeOutputStrc	411cd13b10e8e489	ok
+V	D2CubeOutputModStrc	1139975cccbf1099	ok
+V	D2CubeOutputStrc	b103b87bb1b46374	ok
 V	D2CubeSetupEntryStrc	324134ccd9c7cc9a	ok
 V	D2CubeSetupStrc	18afb7027535a89b	ok
 V	D2CursorDataStrc	02146e97d2c696ea	ok
@@ -2360,7 +2367,7 @@ V	D2InventoryTxt	ac4cdfc3104a2ddd	ok
 V	D2ItemCalcContextStrc	8f882d0236f255e7	ok
 V	D2ItemClassCandidateStrc	4477f574f4695fef	ok
 V	D2ItemDupeCacheEntryStrc	f55ab3d6ae769383	ok
-V	D2ItemGenContextStrc	705a6b046a6d4a80	ok
+V	D2ItemGenContextStrc	d09065110365a42c	ok
 V	D2ItemInventoryNodeStrc	a62de62a759c014f	ok
 V	D2ItemRatioTxt	848063428f9d4bfc	ok
 V	D2ItemSpellStrc	dcd116bd4b87c2e7	ok
@@ -2529,7 +2536,7 @@ V	D2ObjectRngShrines	8e82d19a5d709a97	ok
 V	D2ObjectRngStrc	f2f6624926675716	ok
 V	D2ObjectSpawnOffsetGroupStrc	30c6c38a1db19279	ok
 V	D2ObjectsTxt	fce83e652f42043f	ok
-V	D2OldSaveHeaderStrc	50745009398fc1b7	ok
+V	D2OldSaveHeaderStrc	e738820bc641c32c	ok
 V	D2OnePacketClientStrc	29f0db74d400b6ef	ok
 V	D2OogErrorDataStrc	46b532357d43b6c7	ok
 V	D2OverlayTxt	69e341abb3655cbc	ok
