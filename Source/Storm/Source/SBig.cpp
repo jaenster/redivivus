@@ -3436,42 +3436,29 @@ void __stdcall SBigSquare(BigData * pResult, BigData * pBigSrc) {
 // @oracle Mac PPC 1.10b Storm mangled symbol .InvMod__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack @1009e5b0 -- 4 args; callee set {SetOne, SetZero, Div, Mul, Add, IsZero, Sub} matches .InvMod exactly. Was SBIG_ModInverse.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBuffer_InvMod(BigBuffer * pnResult, BigBuffer * pnModulus, BigStack * pStack, BigBuffer * pnInput) {
-    uint32_t nStackBase = pStack->nUsed;
-    BigBuffer* pResult = pStack->aBuffers + nStackBase;
-    BigBuffer* pDividend = pStack->aBuffers + (nStackBase + 1);
-    BigBuffer* pBignum = pStack->aBuffers + (nStackBase + 2);
-    BigBuffer* pQuotient = pStack->aBuffers + (nStackBase + 3);
-    BigBuffer* pnT1 = pStack->aBuffers + (nStackBase + 4);
-    pStack->nUsed = nStackBase + 5;
-    BigBuffer_Assign(pDividend, pnInput);
-    BigBuffer_Assign(pBignum, pnModulus);
+    BigBuffer* pnPrev = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer* pnNum = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer* pnDen = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer* pnQuotient = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer* pnRemainder = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer_Assign(pnNum, pnInput);
+    BigBuffer_Assign(pnDen, pnModulus);
     BigBuffer_SetOne(pnResult);
-    BigBuffer_SetZero(pResult);
-    uint32_t bIsZero = BigBuffer_IsZero(pBignum);
-    if (!bIsZero) {
-      int nSign = 1;
-      do {
-        BigBuffer_Div(pQuotient, pnT1, pBignum, pStack, pDividend);
-        BigBuffer_Mul(pQuotient, pQuotient, pResult, pStack);
-        BigBuffer_Add(pnResult, pQuotient, pQuotient);
-        BigBuffer_Assign(pnResult, pResult);
-        BigBuffer_Assign(pResult, pQuotient);
-        BigBuffer_Assign(pDividend, pBignum);
-        if (pBignum != pnT1) {
-          TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pBignum, pnT1->nCount, pnT1->pData);
-        }
-
-        pBignum->nGrowStep = pnT1->nGrowStep;
-        nSign = -nSign;
-        pBignum->nStartWord = pnT1->nStartWord;
-        bIsZero = BigBuffer_IsZero(pBignum);
-      } while (!bIsZero);
-
-      if (nSign < 0) {
-        BigBuffer_Sub(pnResult, pnModulus, pnResult);
-      }
+    BigBuffer_SetZero(pnPrev);
+    int nSign = 1;
+    while (!BigBuffer_IsZero(pnDen)) {
+      BigBuffer_Div(pnQuotient, pnRemainder, pnDen, pStack, pnNum);
+      BigBuffer_Mul(pnQuotient, pnQuotient, pnPrev, pStack);
+      BigBuffer_Add(pnResult, pnQuotient, pnQuotient);
+      BigBuffer_Assign(pnResult, pnPrev);
+      BigBuffer_Assign(pnPrev, pnQuotient);
+      BigBuffer_Assign(pnNum, pnDen);
+      BigBuffer_Assign(pnDen, pnRemainder);
+      nSign = -nSign;
     }
-
+    if (nSign < 0) {
+      BigBuffer_Sub(pnResult, pnModulus, pnResult);
+    }
     pStack->nUsed -= 5;
 }
 
