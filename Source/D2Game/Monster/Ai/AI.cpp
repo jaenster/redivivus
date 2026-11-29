@@ -402,6 +402,7 @@ static inline int GetClassIdInline(D2UnitStrc * pUnit);
 
 static inline int GetGUIDInline(D2UnitStrc * pUnit);
 static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
+static inline uint32_t MonStatsFlagBit(int nClassId, int nFlag);
 
 // 1.14d mac: 001a45b1
 BOOL __fastcall MonsterNeedsToOpenDoor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
@@ -3543,20 +3544,28 @@ D2UnitStrc * __fastcall MONSTERAI_FindTargetInRange(::SGAMEDATA * pGame, D2UnitS
 
 // 1.14d mac: 001a2971
 D2UnitStrc * __fastcall MONSTERAI_TargetCallback_FindNearbyPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pPlayerCandidate, D2MonsterAiParameterStruct * pSearchData) {
-    uint32_t nDistance;
-    int nClassId;
-    if ((GetTypeInline(pPlayerCandidate)) != UNIT_PLAYER) {
+    if (GetTypeInline(pPlayerCandidate) != UNIT_PLAYER) {
       return nullptr;
     }
 
-    uint32_t pFoundTarget = AI::GetDistance(pUnit, pPlayerCandidate);
-    if (!((int)pFoundTarget <= 0xf && (!pUnit || (nClassId = pUnit->nClassId , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || !(D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId) || !((uint8_t)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1]) || (nDistance = Quests::QUESTS::QUEST_NpcWantsInteract(pGame, pPlayerCandidate, pUnit) , nDistance && (int)pFoundTarget < (int)pSearchData->nBestDistance)))) {
+    int nDistance = (int)AI::GetDistance(pUnit, pPlayerCandidate);
+    if (nDistance > 15) {
       return nullptr;
     }
 
-    pSearchData->nBestDistance = pFoundTarget;
-    pSearchData->pBestUnit = pPlayerCandidate;
-    return pPlayerCandidate;
+    if (!MonStatsFlagBit(!pUnit ? -1 : pUnit->nClassId, 9)) {
+      pSearchData->nBestDistance = nDistance;
+      pSearchData->pBestUnit = pPlayerCandidate;
+      return pPlayerCandidate;
+    }
+
+    if (Quests::QUESTS::QUEST_NpcWantsInteract(pGame, pPlayerCandidate, pUnit) && nDistance < (int)pSearchData->nBestDistance) {
+      pSearchData->nBestDistance = nDistance;
+      pSearchData->pBestUnit = pPlayerCandidate;
+      return pPlayerCandidate;
+    }
+
+    return nullptr;
 }
 
 // 1.14d mac: 001a28f5
