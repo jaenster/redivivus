@@ -6392,56 +6392,27 @@ int __fastcall MISSILESMODE_SrvDoFn36_BaalFxControl(::SGAMEDATA * pGame, D2UnitS
 // Server-side missile per-frame do-function for missile type 037. On each frame, checks up to three sub-missiles (SubMissile1/2/3 from the missile txt row): if the missile's remaining frames match the corresponding ParamN threshold, spawns the sub-missile at the missile's current position via SKILLS_CreateMissileAtTarget, inheriting the owner, skill ID, and level. After sub-missile checks, calls Missiles_SrvDoFunc_001 for standard movement/collision processing.
 // 1.14d mac: 001d5e74
 int __fastcall MISSILESMODE_SrvDoFn37_Unused(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int32_t nRemainingFrames;
-    uint32_t nY;
-    uint32_t nX;
-    eD2Skills eSkill;
-    D2UnitStrc* pOwner;
-    eMissilesId pSubMissileId;
-    int nMissileClassId;
     D2MissilesTxt* pMissileTxt = GetMissilesTxtInline(GetClassIdInline(pUnit));
     if (!pMissileTxt) {
       return 2;
     }
-    if (pMissileTxt->SubMissile1 > 0) {
-      nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-      if (nRemainingFrames == pMissileTxt->Param1) {
-        nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        pSubMissileId = (eMissilesId)pMissileTxt->SubMissile1;
-        nRemainingFrames = D2Common::Units::Missile::GetLevel(pUnit);
-        eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-        pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-        SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pGame, pOwner, eSkill, nRemainingFrames, pSubMissileId, nX, nY);
-      }
-    }
-    if (pMissileTxt->SubMissile2 > 0) {
-      nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-      if (nRemainingFrames == pMissileTxt->Param2) {
-        nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        pSubMissileId = (eMissilesId)pMissileTxt->SubMissile2;
-        nRemainingFrames = D2Common::Units::Missile::GetLevel(pUnit);
-        eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-        pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-        SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pGame, pOwner, eSkill, nRemainingFrames, pSubMissileId, nX, nY);
-      }
-    }
-    if (pMissileTxt->SubMissile3 > 0) {
-      nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-      if (nRemainingFrames == pMissileTxt->Param3) {
-        nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        pSubMissileId = (eMissilesId)pMissileTxt->SubMissile3;
-        nRemainingFrames = D2Common::Units::Missile::GetLevel(pUnit);
-        eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-        pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-        SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pGame, pOwner, eSkill, nRemainingFrames, pSubMissileId, nX, nY);
-      }
+
+    if (pMissileTxt->SubMissile1 > 0 && D2Common::Units::Missile::GetRemainingFrames(pUnit) == pMissileTxt->Param1) {
+      SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pGame, UNIT::SUnit::GetOwnerUnit(pGame, pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit),
+                                                         (eMissilesId)pMissileTxt->SubMissile1, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
     }
 
-    nMissileClassId = MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
-    return nMissileClassId;
+    if (pMissileTxt->SubMissile2 > 0 && D2Common::Units::Missile::GetRemainingFrames(pUnit) == pMissileTxt->Param2) {
+      SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pGame, UNIT::SUnit::GetOwnerUnit(pGame, pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit),
+                                                         (eMissilesId)pMissileTxt->SubMissile2, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+    }
+
+    if (pMissileTxt->SubMissile3 > 0 && D2Common::Units::Missile::GetRemainingFrames(pUnit) == pMissileTxt->Param3) {
+      SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pGame, UNIT::SUnit::GetOwnerUnit(pGame, pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit),
+                                                         (eMissilesId)pMissileTxt->SubMissile3, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+    }
+
+    return MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
 }
 
 // JMP thunk
