@@ -501,12 +501,12 @@ addr	class	win_addr	evidence
 0015834a	shared-unpaired	00681630	DRLGOUTROOM_PathSearchStep: Windows allocates from sPathPool (900 nodes) inline, Mac has the allocator as its own function
 0015a9cc	shared-unpaired	006772c0	DRLGLEVEL_ParseLevelData: same name on Win, lays out level group with backtracking
 0015af30	shared-unpaired	00677030	Exact name DRLGPLACE_ACT5_ValidatePlacementList3 at 00677030; placement validator, no Mac API
-0015aff1	shared-unpaired	00676f50	DRLGPLACE_ACT2_ValidatePlacementList1: box check of node against earlier nodes except its linked node (Mac table 003e0044, stride 0xf0 with the next three; paired by table order)
-0015b05f	shared-unpaired	00676fc0	DRLGPLACE_ACT2_ValidatePlacementList2: same check on the second Act 2 list (table 003e0134)
+0015aff1	shared-unpaired	006770a0	DRLGPLACE_ACT4_ValidatePlacementList1: box check of node against earlier nodes except its linked node (Mac table 003e003c holds the Act 4 levels 0x67-0x6a)
+0015b05f	shared-unpaired	00677110	DRLGPLACE_ACT4_ValidatePlacementList2: same check on the second Act 4 list (Mac table 003e012c, level 0x6c)
 0015b0cd	shared-unpaired	00676c00	DRLGPLACE_Adjacent4DirMirrored: direction fixed to 3, one seed roll, flags 0x400000/0x800000; Windows inlines the border calc
 0015b186	shared-unpaired	00676150	fpLDE2: four directions mod 4, random start, returns 0 on wrap; Windows inlines CalcEdgeBorderCoords
-0015b3c0	shared-unpaired	006770a0	DRLGPLACE_ACT4_ValidatePlacementList1: same check (table 003e0224)
-0015b42e	shared-unpaired	00677110	DRLGPLACE_ACT4_ValidatePlacementList2: same check (table 003e0314)
+0015b3c0	shared-unpaired	00676f50	DRLGPLACE_ACT2_ValidatePlacementList1: same check (Mac table 003e021c holds the Act 2 levels 0x28-0x2d)
+0015b42e	shared-unpaired	00676fc0	DRLGPLACE_ACT2_ValidatePlacementList2: same check on the second Act 2 list (Mac table 003e030c, level 0x2e)
 0015b49c	shared-unpaired	006769a0	DRLGPLACE_Adjacent2DirRandom: directions 1 or 2 only, random first pick
 0015b566	shared-unpaired	00676280	fpLevelDataEntry: eight directions mod 8 (paired with 0015b622 by address order; Windows has two 8-direction callbacks)
 0015b622	shared-unpaired	00676ae0	DRLGPLACE_Adjacent8DirAligned: eight directions mod 8 (paired with 0015b566 by address order)
@@ -698,7 +698,7 @@ addr	class	win_addr	evidence
 002d42cf	shared-unpaired	00442180	OOGUTIL_HandleReplyCommand: same /r and /reply handling, the Mac takes the command only and reads the shared input buffer
 002d4558	shared-unpaired	0043e6e0	win someStrCompare is the same case-insensitive prefix compare (first string a parameter)
 002d45de	shared-unpaired	0043f870	win CHATDLG_ParseCommandArgument takes the text after the first space (source passed as a parameter)
-002d4627	shared-unpaired	0043e250	win StoreChatMsg allocates the same 0x10 node (line 0xc1d) and queues it under the chat critical section
+002d4627	shared-unpaired	0043e310	StoreData: allocs and copies the 0x10 chat node (StoreChatMsg inlined, line 0xc1d) and queues it under the chat critical section
 002d471f	shared-unpaired	0043dba0	win EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine clears the selected line
 002d474b	shared-unpaired	00440110	win EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState calls the same update and returns 1
 002d5842	shared-unpaired	00446cf0	win COMCALLBACK_GetCurrentChannelName returns the channel name buffer
@@ -708,9 +708,9 @@ addr	class	win_addr	evidence
 002d7874	shared-unpaired	0043cbe0	AppModeMultiplayerInit: stores the module handle, returns the app mode table
 002d788e	compiler		empty void body stub
 002d7ffc	mac-only		edit-box filter accepting letters, digits, space, apostrophe, hyphen, underscore; no verified win twin
-002d8084	shared-unpaired	004435d0	OOGUTIL_IsFirstCharPrintableAscii: first char above 0x1f (signed) and not above 0x7f
+002d8084	shared-unpaired	00443600	OOGUTIL_FilterPrintableAsciiChar: first char above 0x1f (signed) and not above 0x7f; used by JoinGame and the create-game dialog
 002d9d78	shared-unpaired	004456a0	EDITBOX_Cb_OOGUTIL_RefreshGameList: calls OOGUTIL_RefreshGameList, returns 1
-002d9d8d	shared-unpaired	00443600	OOGUTIL_FilterPrintableAsciiChar: same body as 004435d0 (002d8084)
+002d9d8d	shared-unpaired	004435d0	OOGUTIL_IsFirstCharPrintableAscii: same body as 00443600 (002d8084); used only by the create-game dialog
 002d9d9e	shared-unpaired	004456b0	EDITBOX_Cb_..._ForMaxPlayers: calls OOGUTIL_RefreshGameList, returns 1
 002d9db3	shared-unpaired	004456c0	EDITBOX_Cb_..._ForLevelRestriction: calls OOGUTIL_RefreshGameList, returns 1
 002dca5f	shared-unpaired	00449890	COMCALLBACK_RemoveUserFromList (the CD-key pair to hex writer called by COMCALLBACK_DetectCDKeyInMessage)

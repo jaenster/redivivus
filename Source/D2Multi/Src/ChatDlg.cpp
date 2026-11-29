@@ -2424,7 +2424,6 @@ void __stdcall CHATDLG_DeleteCriticalSection() {
 }
 
 // @sourcefile .\Src\ChatDlg.cpp
-// 1.14d mac: 002d4627
 static D2ChatDlgUnknown_0x10 * __stdcall StoreChatMsg(int32_t nColor, int32_t nLength, char * pString) {
     D2ChatDlgUnknown_0x10* pNode = D2_NEW_AT(D2ChatDlgUnknown_0x10, ".\\Src\\ChatDlg.cpp", 0xc1d);
     memset(pNode, 0, sizeof(*pNode));
@@ -2459,6 +2458,7 @@ static void CHATDLG_FreeChatMsgNode(void * * pChatNode) {
     D2_FREE_AT(pChatNode, ".\\Src\\ChatDlg.cpp", 0xc39);
 }
 
+// 1.14d mac: 002d4627
 static void StoreData(int32_t nColor, int32_t nLength, char * szText) {
     D2ChatDlgUnknown_0x10* pChatNode = StoreChatMsg(nColor, nLength, szText);
     if (!pChatNode) {

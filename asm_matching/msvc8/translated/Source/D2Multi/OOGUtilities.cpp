@@ -1360,7 +1360,7 @@ BOOL __stdcall OOGUTIL_SendPasswordPacket(DWORD dwParam1, DWORD dwParam2, char *
     return 0;
 }
 
-// 1.14d mac: 002d8084
+// 1.14d mac: 002d9d8d
 BOOL __stdcall OOGUTIL_IsFirstCharPrintableAscii(DWORD dwParam1, DWORD dwParam2, char * szText) {
     if (*szText >= ' ' && *szText < 0x80) {
       return 1;
@@ -1369,7 +1369,7 @@ BOOL __stdcall OOGUTIL_IsFirstCharPrintableAscii(DWORD dwParam1, DWORD dwParam2,
     return 0;
 }
 
-// 1.14d mac: 002d9d8d
+// 1.14d mac: 002d8084
 BOOL __stdcall OOGUTIL_FilterPrintableAsciiChar(DWORD dwParam1, DWORD dwParam2, char * szText) {
     if (*szText >= ' ' && *szText < 0x80) {
       return 1;
