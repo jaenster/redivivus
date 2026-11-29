@@ -987,72 +987,34 @@ void __fastcall Q33_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
 // fpActiveFilter callback for A5Q3 Prison of Ice: decides per-NPC whether a quest interaction icon is shown. Malah (0x201): show if RewardAwaits and Step0x08 not set; hide if Completed or RewardAwaits without active state; show on stateFlag==1; gate on scroll count when stateFlag==4. Frozen Anya monster (0x20f): show only while quest is active (bIsNotIntroduction), stateFlag<=4, and the player does not carry the ice scroll. Rescued Anya (0x200): show if RewardAwaits and Step0x09 not set.
 // 1.14d mac: 0023ce82
 bool __fastcall Q33_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
-    BOOL bQuestStateResult;
-    int nScrollCountOrStepState;
     if (nTargetClassId == 0x201) {
-      bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
-      if (bQuestStateResult) {
-        bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Step0x08);
-        if (!bQuestStateResult) {
-          return true;
-        }
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits) && !D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Step0x08)) {
+        return true;
       }
 
-      bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-      if (bQuestStateResult) {
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits)) {
         return false;
       }
 
-      bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
-      if (bQuestStateResult) {
+      if (pQuestData->nStateFlag == 1) {
+        return true;
+      }
+
+      if (pQuestData->nStateFlag == 4 && pQuestData->pQuestSpecificData.pA5Q3->nIceItemCount == 0) {
+        return true;
+      }
+    } else if (nTargetClassId == 0x20f) {
+      if (pQuestData->bIsNotIntroduction && pQuestData->nStateFlag < 5 && !ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20656369)) {
+        return true;
+      }
+    } else if (nTargetClassId == 0x200) {
+      if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits)) {
         return false;
       }
 
-      switch (pQuestData->nStateFlag) {
-        case 1:
-          {
-            return true;
-          }
-        default:
-          {
-            return false;
-          }
-        case 4:
-          {
-            nScrollCountOrStepState = pQuestData->pQuestSpecificData.pA5Q3->nIceItemCount;
-            break;
-          }
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Step0x09) == 0) {
+        return true;
       }
-    } else {
-      D2UnitStrc* pScrollItem;
-      if (nTargetClassId == 0x20f) {
-        if (pQuestData->bIsNotIntroduction == '\0') {
-          return false;
-        }
-        if (pQuestData->nStateFlag >= 5) {
-          return false;
-        }
-
-        pScrollItem = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20656369);
-        if (!pScrollItem) {
-          return true;
-        }
-
-        return false;
-      }
-      if (nTargetClassId != 0x200) {
-        return false;
-      }
-
-      bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
-      if (!bQuestStateResult) {
-        return false;
-      }
-
-      nScrollCountOrStepState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Step0x09);
-    }
-    if (!nScrollCountOrStepState) {
-      return true;
     }
 
     return false;
