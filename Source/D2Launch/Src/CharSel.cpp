@@ -519,184 +519,92 @@ void __stdcall DRAW_LocalCharsInSelectionScreen() {
 }
 
 void __stdcall DRAW_LocalCharsInSelectionScreen0() {
-    uint16_t* pwszLocaleStr;
-    uint32_t nLanguageCode;
-    uint32_t dwCompFlags;
-    char* pcSrc;
-    uint16_t wExpireStrIndex;
-    uint32_t nCopyDwords;
-    char* pcCopySrc;
-    D2CharSelStrc* pCharNameSrc;
-    D2CharSelLineBufStrc* pLineBufCursor;
-    char szRetrievingMsg[256];
-    D2CharSelLineBufStrc sLineBuf;
-    uint16_t wszLevelStr[10];
-    uint8_t byTextColor;
-    char cChar;
-    int32_t nHaltLine;
-    char* pcNextChar;
-    ::D2WinTextBox** ppSlotTextBox;
-    uint16_t wCharFlags;
-    BOOL bIsExpansion = Fog::D2CheckExpansionGame();
-    D2CharSelStrc* pCharEntry = D2CharSelStrcFirst;
-    if (bIsExpansion) {
+    if (Fog::D2CheckExpansionGame()) {
       DRAW_LocalCharsInSelectionScreen();
       return;
     }
 
+    D2CharSelStrc* pCharEntry = D2CharSelStrcFirst;
     int nSlotBoxY = gnCharSlotYPositions[0] - 0xd;
     int nCharIndex = 0;
-    int nLoopIdx = 0x100;
-    D2CharSelStrc* pCharSelIter = D2CharSelStrcFirst;
-    int nNavigationIndex = 0;
-    D2Lang::WideCharToUTF8(szRetrievingMsg, D2Lang::StrTable::strtable::GetLocaleString(0x1419), nLoopIdx);
+    char szRetrievingMsg[256];
+    D2Lang::WideCharToUTF8(szRetrievingMsg, D2Lang::StrTable::strtable::GetLocaleString(0x1419), 256);
     D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(gpControlCharSelArrows, 0);
-    if (gnCharSelScreenSlotCount > 0) {
-      nLoopIdx = 0;
-      do {
-        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gaCharSelScreenSlotControls[nLoopIdx]);
-        nLanguageCode = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
-        if (nLanguageCode == 7) {
-          D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLinePadding(gaCharSelScreenSlotControls[nLoopIdx], -1, -5);
-        }
-
-        nLoopIdx++;
-      } while (nLoopIdx < gnCharSelScreenSlotCount);
+    for (int i = 0; i < gnCharSelScreenSlotCount; i++) {
+      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gaCharSelScreenSlotControls[i]);
+      if (D2Lang::StrTable::strtable::MISC_GetLanguageCode() == 7) {
+        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLinePadding(gaCharSelScreenSlotControls[i], -1, -5);
+      }
     }
     if (gpCharSelStatusTextBox) {
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gpCharSelStatusTextBox);
     }
-    if (!((MainMenus::OogCurrentCharSelectionMode != CHAR_SELECTION_BNET || !gnCharSelBNetLoadState) && pCharEntry)) {
+    if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET && gnCharSelBNetLoadState) {
       return;
     }
 
-    do {
-      uint16_t wszClassName[100];
-      if (nCharIndex < g_nCharSelNavigationIndex || nCharIndex >= g_nCharSelNavigationIndex + gnCharSelScreenSlotCount) {
-        D2Win::Src::D2Comp::D2COMP_SetFlags(pCharEntry->pCharSelCompStrc, 0);
-      } else {
-        nCharIndex -= g_nCharSelNavigationIndex;
+    for (; pCharEntry; pCharEntry = pCharEntry->pNext, nCharIndex++) {
+      if (nCharIndex >= g_nCharSelNavigationIndex && nCharIndex < g_nCharSelNavigationIndex + gnCharSelScreenSlotCount) {
+        int nRow = nCharIndex - g_nCharSelNavigationIndex;
         D2Win::Src::D2Comp::D2COMP_SetScreenX(pCharEntry->pCharSelCompStrc, 0x221);
         D2Win::Src::D2Comp::D2COMP_SetScreenY(pCharEntry->pCharSelCompStrc, nSlotBoxY);
         if (pCharEntry->nEntryType == 1) {
           D2Win::Src::D2Comp::D2COMP_SetFlags(pCharEntry->pCharSelCompStrc, 0);
-          D2Win::Src::D2WinImage::D2WINIMAGE_SetPosition((::D2WinImage*)gpControlCharSelArrows, 0x200, gnCharSlotYPositions[nCharIndex] - 3);
+          D2Win::Src::D2WinImage::D2WINIMAGE_SetPosition((::D2WinImage*)gpControlCharSelArrows, 0x200, gnCharSlotYPositions[nRow] - 3);
           D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(gpControlCharSelArrows, 1);
-          nLoopIdx = 0;
-          byTextColor = 0;
-          nHaltLine = 1;
-          ppSlotTextBox = gaCharSelScreenSlotControls + nCharIndex;
-          D2Win::Src::D2WinTextBox::SetText(*ppSlotTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1419), nHaltLine, (bool)byTextColor, nLoopIdx);
+          D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x1419), 1, false, 0);
           if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET && gnCharSelLoadedCharCount) {
-            D2Win::Src::D2WinTextBox::SetText(*ppSlotTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1416), 0, false, 0);
-            D2Win::Src::D2WinTextBox::SetText(*ppSlotTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1417), 0, false, 0);
-            nSlotBoxY += 0x5d;
-            nCharIndex = nNavigationIndex;
+            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x1416), 0, false, 0);
+            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x1417), 0, false, 0);
           } else {
-            D2Win::Src::D2WinTextBox::SetText(*ppSlotTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1418), 0, false, 0);
-            D2Win::Src::D2WinTextBox::SetText(*ppSlotTextBox, (uint16_t*)pCharEntry->szCommandStringTable, 0, false, 0);
-            nSlotBoxY += 0x5d;
-            nCharIndex = nNavigationIndex;
+            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x1418), 0, false, 0);
+            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], (uint16_t*)pCharEntry->szCommandStringTable, 0, false, 0);
           }
         } else {
-          wCharFlags = pCharEntry->nCharacterFlags;
-          if (wCharFlags & 8) {
-            dwCompFlags = Fog::BitBuffer::gadwBitMasks[4] | 1;
+          const int bHardcore = pCharEntry->nCharacterFlags & 4;
+          uint32_t dwCompFlags = 1;
+          if (pCharEntry->nCharacterFlags & 8) {
+            dwCompFlags |= Fog::BitBuffer::gadwBitMasks[4];
           } else {
-            dwCompFlags = Fog::BitBuffer::gadwInvBitMasks[4] & 1;
+            dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[4];
           }
-          if (wCharFlags & 4) {
-            nLanguageCode = dwCompFlags | Fog::BitBuffer::gadwBitMasks[5];
+          if (bHardcore) {
+            dwCompFlags |= Fog::BitBuffer::gadwBitMasks[5];
           } else {
-            nLanguageCode = dwCompFlags & Fog::BitBuffer::gadwInvBitMasks[5];
+            dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[5];
           }
-
-          D2Win::Src::D2Comp::D2COMP_SetFlags(pCharEntry->pCharSelCompStrc, nLanguageCode);
+          D2Win::Src::D2Comp::D2COMP_SetFlags(pCharEntry->pCharSelCompStrc, dwCompFlags);
           if (pCharEntry->nEntryType == 2) {
-            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nCharIndex], D2Lang::StrTable::strtable::GetLocaleString(0x2b3b), 1, false, 0);
-            nSlotBoxY += 0x5d;
-            nCharIndex = nNavigationIndex;
+            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2b3b), 1, false, 0);
           } else {
             if (pCharEntry->nEntryType) {
               Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b0);
               exit(-1);
             }
 
-            sLineBuf.szNameBuf[0] = '\0';
-            pwszLocaleStr = wszClassName;
-            for (nLoopIdx = 0x32; nLoopIdx; nLoopIdx--) {
-              pwszLocaleStr[0] = L'\0';
-              pwszLocaleStr[1] = L'\0';
-              pwszLocaleStr += 2;
+            char szText[100];
+            szText[0] = '\0';
+            uint16_t wszClassName[100];
+            for (int i = 0; i < 100; i++) {
+              wszClassName[i] = 0;
             }
-
-            pcCopySrc = D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress((uint32_t)pCharEntry->ePlayerClassID, pCharEntry->nCharacterFlags >> 8 & 0x1f, wCharFlags & 4, pCharEntry->nCharacterFlags & 0x20);
-            pcSrc = pcCopySrc;
-            pCharNameSrc = pCharEntry;
-            if (pcCopySrc) {
-              pcSrc = pcSrc + strlen(pcSrc) + 1;
-              dwCompFlags = (uint32_t)((intptr_t)pcSrc - (intptr_t)pcCopySrc);
-              pcSrc = (char*)((char*)sLineBuf.wszLineBuf + 199);
-              do {
-                pcNextChar = pcSrc + 1;
-                pcSrc++;
-              } while (*pcNextChar != '\0');
-
-              for (nCopyDwords = dwCompFlags >> 2; nCopyDwords; nCopyDwords--) {
-                *(uint32_t*)pcSrc = *(uint32_t*)pcCopySrc;
-                pcCopySrc += 4;
-                pcSrc += 4;
-              }
-
-              for (dwCompFlags &= 3; pCharEntry = pCharSelIter , pCharNameSrc = pCharSelIter , dwCompFlags != 0; dwCompFlags--) {
-                *pcSrc = *pcCopySrc;
-                pcCopySrc++;
-                pcSrc++;
-              }
+            const int bExpansion = pCharEntry->nCharacterFlags & 0x20;
+            const char* pszTitle = D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress((uint32_t)pCharEntry->ePlayerClassID, pCharEntry->nCharacterFlags >> 8 & 0x1f, bHardcore, bExpansion);
+            if (pszTitle) {
+              strcat(szText, pszTitle);
             }
-
-            do {
-              pcSrc = pCharEntry->szCharname;
-              pcCopySrc = pCharEntry->szCharname;
-              pCharEntry = (D2CharSelStrc*)(pcCopySrc + 1);
-            } while (*pcSrc != '\0');
-
-            dwCompFlags = (uint32_t)((intptr_t)(pcCopySrc + 1) - (intptr_t)pCharNameSrc);
-            pcSrc = (char*)((char*)sLineBuf.wszLineBuf + 199);
-            do {
-              pcCopySrc = pcSrc + 1;
-              pcSrc++;
-            } while (*pcCopySrc != '\0');
-
-            for (nCopyDwords = dwCompFlags >> 2; nCopyDwords; nCopyDwords--) {
-              *(uint32_t*)pcSrc = *(uint32_t*)pCharNameSrc->szCharname;
-              pCharNameSrc = (D2CharSelStrc*)(pCharNameSrc->szCharname + 4);
-              pcSrc += 4;
+            strcat(szText, pCharEntry->szCharname);
+            if (strlen(pCharEntry->szGuildTag)) {
+              sprintf(szText + strlen(szText), " {%s}", pCharEntry->szGuildTag);
             }
-
-            for (dwCompFlags &= 3; pCharEntry = pCharSelIter , dwCompFlags != 0; dwCompFlags--) {
-              *pcSrc = pCharNameSrc->szCharname[0];
-              pCharNameSrc = (D2CharSelStrc*)(pCharNameSrc->szCharname + 1);
-              pcSrc++;
-            }
-
-            if (strlen(pCharSelIter->szGuildTag) != 0) {
-              pcSrc = sLineBuf.szNameBuf;
-              pcCopySrc = pcSrc + strlen(pcSrc);
-              pcSrc = pcCopySrc + 1;
-              sprintf(pcCopySrc, " {%s}", pCharSelIter->szGuildTag);
-            }
-
-            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gaCharSelScreenSlotControls[nCharIndex], sLineBuf.szNameBuf, 4 + (wCharFlags & 4 ? -3 : 0));
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gaCharSelScreenSlotControls[nRow], szText, bHardcore ? 1 : 4);
             CHARSEL_GetClassNameString((uint32_t)pCharEntry->ePlayerClassID, wszClassName);
-            pLineBufCursor = &sLineBuf;
-            for (nLoopIdx = 0x32; pCharEntry = pCharSelIter , nLoopIdx != 0; nLoopIdx--) {
-              pLineBufCursor->wszLineBuf[0] = L'\0';
-              pLineBufCursor->wszLineBuf[1] = L'\0';
-              pLineBufCursor = (D2CharSelLineBufStrc*)(pLineBufCursor->wszLineBuf + 2);
+            uint16_t wszLineBuf[100];
+            for (int i = 0; i < 100; i++) {
+              wszLineBuf[i] = 0;
             }
-
-            wszLevelStr[0] = L'\0';
+            uint16_t wszLevelStr[10];
+            wszLevelStr[0] = 0;
             wszLevelStr[1] = 0;
             wszLevelStr[2] = 0;
             wszLevelStr[3] = 0;
@@ -706,50 +614,43 @@ void __stdcall DRAW_LocalCharsInSelectionScreen0() {
             wszLevelStr[7] = 0;
             wszLevelStr[8] = 0;
             wszLevelStr[9] = 0;
-            sprintf(sLineBuf.szNameBuf, " %d ", (uint32_t)pCharSelIter->nLevel);
-            D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszLevelStr, sLineBuf.szNameBuf, 9);
-            pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfd9);
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(sLineBuf.wszLineBuf, pwszLocaleStr);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(sLineBuf.wszLineBuf, wszLevelStr);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(sLineBuf.wszLineBuf, wszClassName);
-            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nCharIndex], sLineBuf.wszLineBuf, 0, false, 0);
+            sprintf(szText, " %d ", (uint32_t)pCharEntry->nLevel);
+            D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszLevelStr, szText, 9);
+            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
+            D2Lang::Unicode::UNISYS::AppendToBuffer(wszLineBuf, wszLevelStr);
+            D2Lang::Unicode::UNISYS::AppendToBuffer(wszLineBuf, wszClassName);
+            D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], wszLineBuf, 0, false, 0);
             if (pCharEntry->nCharacterFlags & 0x20) {
-              D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nCharIndex], D2Lang::StrTable::strtable::GetLocaleString(0x2b45), 2, false, 0);
+              D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2b45), 2, false, 0);
             }
             if (pCharEntry->bAct) {
-              D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nCharIndex], D2Lang::StrTable::strtable::GetLocaleString(0x2aaf), 4, false, 0);
+              D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2aaf), 4, false, 0);
             }
 
-            nLanguageCode = CHARSEL_GetDaysUntilExpiry(pCharEntry->dwRealmParam);
-            if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET && nLanguageCode <= 0x3c) {
-              nHaltLine = 1;
-              if (!nLanguageCode) {
+            uint32_t nDaysLeft = CHARSEL_GetDaysUntilExpiry(pCharEntry->dwRealmParam);
+            if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET && nDaysLeft <= 60) {
+              int nColor = 1;
+              uint16_t wExpireStrIndex;
+              if (!nDaysLeft) {
                 wExpireStrIndex = 0x2b7e;
-              } else if (nLanguageCode < 2) {
+              } else if (nDaysLeft < 2) {
                 wExpireStrIndex = 0x2b7c;
               } else {
                 wExpireStrIndex = 0x2b7d;
-                if (nLanguageCode >= 0xf) {
-                  nHaltLine = 0;
+                if (nDaysLeft >= 15) {
+                  nColor = 0;
                 }
               }
-
-              D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, sLineBuf.wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(wExpireStrIndex), nLanguageCode);
-              D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nCharIndex], sLineBuf.wszLineBuf, nHaltLine, false, 0);
+              D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(wExpireStrIndex), nDaysLeft);
+              D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], wszLineBuf, nColor, false, 0);
             }
-
-            nSlotBoxY += 0x5d;
-            pCharEntry = pCharSelIter;
-            nCharIndex = nNavigationIndex;
           }
         }
+        nSlotBoxY += 0x5d;
+      } else {
+        D2Win::Src::D2Comp::D2COMP_SetFlags(pCharEntry->pCharSelCompStrc, 0);
       }
-
-      pCharEntry = pCharEntry->pNext;
-      nCharIndex++;
-      nNavigationIndex = nCharIndex;
-      pCharSelIter = pCharEntry;
-    } while (pCharEntry);
+    }
 }
 
 // @sourcefile .\Src\CharSel.cpp
