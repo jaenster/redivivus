@@ -334,105 +334,54 @@ D2UnitStrc * __fastcall MakeRandomShrine(::SGAMEDATA * pGame, D2RoomStrc * pRoom
 // Server-side object factory: spawns a random chest object unit in pRoom at (nPosX,nPosY), picking the chest class id from an act/level-specific table using the game's object-control seed (LCG-advanced via *0x6AC690C5). Act II Arcane Sanctuary, Act III Travincal, and generic act II/III have dedicated id sets; all other acts roll over a 13-entry default chest list. nMonStatsId==0x173 forces that specific chest id. Halts (unrecoverable) if pRoom is null. Returns the created UNIT_OBJECT chest (CreateUnit). Advances and writes back the object-control seed as a side effect.
 // 1.14d mac: 001ee205
 D2UnitStrc * __fastcall MakeRandomChest(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nMonStatsId, int32_t nPosX, int32_t nPosY, BOOL bUseMonStats) {
-    uint32_t nSeedLow2;
-    uint32_t nSeedLow;
+    eAct nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+    D2SeedStrc* pCtrlSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     int32_t nChestId;
-    int32_t nSeedHigh;
-    int32_t aDefaultChestIds[13];
-    int32_t aChestIdTable[4];
-    uint32_t seedTmp;
-    int64_t ullSeedProduct;
-    ::SGAMEDATA* pGameSaved;
-    pGameSaved = pGame;
-    eD2LevelId eLevelId;
-    eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct neAct;
-    neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
-    D2SeedStrc* pCtrlSeed;
-    pCtrlSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
-    eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    switch (neAct) {
+    switch (nAct) {
       case ACT_II:
-        {
-          if (eLevelId == LEVEL_ArcaneSanctuary) {
-            ullSeedProduct = (uint64_t)pCtrlSeed->nSeedLow * 0x6ac690c5 + (uint64_t)pCtrlSeed->nSeedHigh;
-            nSeedLow = (uint32_t)ullSeedProduct;
-            pCtrlSeed->nSeedLow = nSeedLow;
-            nSeedHigh = (int32_t)((uint64_t)ullSeedProduct >> 0x20);
-            aChestIdTable[0] = 0x183;
-            aChestIdTable[1] = 0x185;
-            aChestIdTable[2] = 0x186;
-            aChestIdTable[3] = 0x187;
-            nChestId = aChestIdTable[nSeedLow & 3];
-          } else {
-            ullSeedProduct = (uint64_t)pCtrlSeed->nSeedLow * 0x6ac690c5 + (uint64_t)pCtrlSeed->nSeedHigh;
-            nSeedLow2 = (uint32_t)ullSeedProduct;
-            pCtrlSeed->nSeedLow = nSeedLow2;
-            nSeedHigh = (int32_t)((uint64_t)ullSeedProduct >> 0x20);
-            aChestIdTable[2] = 0x57;
-            aChestIdTable[3] = 0x58;
-            nChestId = aChestIdTable[(nSeedLow2 & 1) + 2];
-          }
-
-          break;
+        if (eLevelId == LEVEL_ArcaneSanctuary) {
+          uint32_t nIndex = (uint32_t)D2_SeedRoll(pCtrlSeed) & 3;
+          int32_t aChestIds[] = { 0x183, 0x185, 0x186, 0x187 };
+          nChestId = aChestIds[nIndex];
+        } else {
+          uint32_t nIndex = (uint32_t)D2_SeedRoll(pCtrlSeed) & 1;
+          int32_t aChestIds[] = { 0x57, 0x58 };
+          nChestId = aChestIds[nIndex];
         }
+        break;
+
       case ACT_III:
-        {
-          if (eLevelId == LEVEL_Travincal) {
-            ullSeedProduct = (uint64_t)pCtrlSeed->nSeedLow * 0x6ac690c5 + (uint64_t)pCtrlSeed->nSeedHigh;
-            nSeedLow2 = (uint32_t)ullSeedProduct;
-            pCtrlSeed->nSeedLow = nSeedLow2;
-            nSeedHigh = (int32_t)((uint64_t)ullSeedProduct >> 0x20);
-            aChestIdTable[0] = 0x149;
-            aChestIdTable[1] = 0x14a;
-            aChestIdTable[2] = 0x14b;
-            aChestIdTable[3] = 0x14c;
-            nChestId = aChestIdTable[nSeedLow2 & 3];
-          } else {
-            ullSeedProduct = (uint64_t)pCtrlSeed->nSeedLow * 0x6ac690c5 + (uint64_t)pCtrlSeed->nSeedHigh;
-            nSeedLow2 = (uint32_t)ullSeedProduct;
-            pCtrlSeed->nSeedLow = nSeedLow2;
-            nSeedHigh = (int32_t)((uint64_t)ullSeedProduct >> 0x20);
-            aChestIdTable[2] = 0xb5;
-            aChestIdTable[3] = 0xb7;
-            nChestId = aChestIdTable[(nSeedLow2 & 1) + 2];
-          }
-
-          break;
+        if (eLevelId == LEVEL_Travincal) {
+          uint32_t nIndex = (uint32_t)D2_SeedRoll(pCtrlSeed) & 3;
+          int32_t aChestIds[] = { 0x149, 0x14a, 0x14b, 0x14c };
+          nChestId = aChestIds[nIndex];
+        } else {
+          uint32_t nIndex = (uint32_t)D2_SeedRoll(pCtrlSeed) & 1;
+          int32_t aChestIds[] = { 0xb5, 0xb7 };
+          nChestId = aChestIds[nIndex];
         }
+        break;
+
       default:
         {
-          seedTmp = D2_SeedRoll(pCtrlSeed);
-          aDefaultChestIds[0] = 5;
-          aDefaultChestIds[1] = 6;
-          aDefaultChestIds[2] = 0x8b;
-          aDefaultChestIds[3] = 0x8c;
-          aDefaultChestIds[4] = 0x8d;
-          aDefaultChestIds[5] = 0x90;
-          aDefaultChestIds[6] = 0xb0;
-          aDefaultChestIds[7] = 0xb1;
-          aDefaultChestIds[8] = 0xc6;
-          aDefaultChestIds[9] = 0xf0;
-          aDefaultChestIds[10] = 0xf1;
-          aDefaultChestIds[0xb] = 0xf2;
-          aDefaultChestIds[0xc] = 0xf3;
-          nChestId = aDefaultChestIds[seedTmp % 0xd];
-          goto create_chest;
+          uint32_t nIndex = (uint32_t)D2_SeedRoll(pCtrlSeed) % 13;
+          int32_t aChestIds[] = { 5, 6, 0x8b, 0x8c, 0x8d, 0x90, 0xb0, 0xb1, 0xc6, 0xf0, 0xf1, 0xf2, 0xf3 };
+          nChestId = aChestIds[nIndex];
         }
+        break;
     }
 
-    pCtrlSeed->nSeedHigh = nSeedHigh;
-    create_chest:
     if (nMonStatsId == 0x173) {
       nChestId = 0x173;
     }
+
     if (!pRoom) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x157);
       exit(-1);
     }
 
-    D2UnitStrc* pChestUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nChestId, nPosX, nPosY, pGameSaved, pRoom, 1, 0, 0);
-    return pChestUnit;
+    return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nChestId, nPosX, nPosY, pGame, pRoom, 1, 0, 0);
 }
 
 // 1.14d mac: 001ee131
