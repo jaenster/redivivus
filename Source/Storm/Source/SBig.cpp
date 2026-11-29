@@ -3737,152 +3737,67 @@ static int32_t __stdcall BigBuffer_IsPrime(BigStack * pStack, BigBuffer * pnCand
     0x3fd
 }; D2_STATIC_GUARD(gaSBigSmallPrimesTable, "Storm::Source::SBig::BigBuffer_IsPrime::gaSBigSmallPrimesTable");
 
-    BigBuffer* pBignum;
-    BigBuffer* pBVar1;
-    BOOL nCmp;
-    int32_t nCmpResult;
-    uint32_t nIterOrRem;
-    uint32_t nPrimeIdx;
-    BigBuffer* pnTmp;
-    uint32_t nSquareCount;
-    uint32_t dwLowWord;
-    dwLowWord = pStack->nUsed;
-    BigBuffer* pnNegOne;
-    pnNegOne = pStack->aBuffers + dwLowWord;
-    BigBuffer* pnOddPart;
-    pnOddPart = pStack->aBuffers + (dwLowWord + 1);
-    BigBuffer* pQuotient;
-    pQuotient = pStack->aBuffers + (dwLowWord + 2);
-    BigBuffer* pnWitness;
-    pnWitness = pStack->aBuffers + (dwLowWord + 3);
-    pStack->nUsed = dwLowWord + 4;
-    int bIsProbablePrime;
-    bIsProbablePrime = 1;
+    BigBuffer* pnNegOne = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer* pnOddPart = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer* pnWork = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer* pnWitness = &pStack->aBuffers[pStack->nUsed++];
+    int bIsProbablePrime = 1;
     SBIG_TrimLeadingZeros(pnCandidate);
-    uint32_t nShift;
-    nShift = BigBuffer_IsZero(pnCandidate);
-    if (!nShift) {
-      if (pnCandidate->nStartWord < pnCandidate->nCount) {
-        dwLowWord = pnCandidate->pData[pnCandidate->nStartWord];
-      } else {
-        dwLowWord = 0;
-      }
-      if (dwLowWord & 1) {
-        goto trial_division;
-      }
+    if (BigBuffer_IsZero(pnCandidate) || !(BigBuffer_Get(pnCandidate, 0) & 1)) {
+      bIsProbablePrime = 0;
     }
-
-    bIsProbablePrime = 0;
-    trial_division:
-    if (bIsProbablePrime) {
-      nPrimeIdx = 0;
-      do {
-        pBVar1 = pnWitness;
-        if (nPrimeIdx >= 171) {
-          break;
-        }
-        if (false || false) {
-          BigBuffer_FromUnsigned(gaSBigSmallPrimesTable[nPrimeIdx], pnWitness);
-          pBignum = pnOddPart;
-          BigBuffer_Div(pQuotient, pnOddPart, pBVar1, pStack, pnCandidate);
-          nShift = BigBuffer_IsZero(pBignum);
-          if (nShift) {
-            nCmp = BigBuffer_IsOne(pQuotient);
-            if (!nCmp) {
-              bIsProbablePrime = 0;
-            }
-          }
-        } else {
-          BigBuffer_Div_Ux(pQuotient, &nIterOrRem, pnCandidate, gaSBigSmallPrimesTable[nPrimeIdx]);
-          if (!nIterOrRem) {
-            nCmp = BigBuffer_IsOne(pQuotient);
-            if (!nCmp) {
-              bIsProbablePrime = 0;
-            }
-          }
-        }
-
-        nPrimeIdx++;
-      } while (bIsProbablePrime);
-    }
-    BigBuffer_Sub_Ui(pnNegOne, pnCandidate, 1);
-    pBVar1 = pnOddPart;
-    if (pnOddPart != pnNegOne) {
-      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnOddPart, pnNegOne->nCount, pnNegOne->pData);
-    }
-
-    pBVar1->nGrowStep = pnNegOne->nGrowStep;
-    pBVar1->nStartWord = pnNegOne->nStartWord;
-    nShift = SBIG_BigBuffer_FindLowestBit(pBVar1);
-    if (nShift) {
-      BigBuffer_Shr(pBVar1, pBVar1, nShift);
-    }
-    if (bIsProbablePrime) {
-      int nCmpNegOne;
-      nPrimeIdx = 0;
-      do {
-        pBVar1 = pnWitness;
-        if (nPrimeIdx >= 6) {
-          break;
-        }
-
-        BigBuffer_FromUnsigned(gaSBigSmallPrimesTable[nPrimeIdx], pnWitness);
-        nCmpResult = BigBuffer_Compare(pBVar1, pnCandidate);
-        if (nCmpResult >= 0) {
-          break;
-        }
-
-        BigBuffer_PowMod(pQuotient, pBVar1, pnOddPart, pnCandidate, pStack);
-        nCmp = BigBuffer_IsOne(pQuotient);
-        if (!nCmp) {
-          nCmpNegOne = BigBuffer_Compare(pQuotient, pnNegOne);
-          nSquareCount = 0;
-          while (nCmpNegOne) {
-            nIterOrRem = nSquareCount + 1;
-            if (nIterOrRem == nShift) {
-              bIsProbablePrime = 0;
-              break;
-            }
-
-            BigBuffer_MulMod(pQuotient, pQuotient, pQuotient, pnCandidate, pStack);
-            nCmp = BigBuffer_IsOne(pQuotient);
-            if (nCmp) {
-              bIsProbablePrime = 0;
-              break;
-            }
-
-            nCmpNegOne = BigBuffer_Compare(pQuotient, pnNegOne);
-            nSquareCount = nIterOrRem;
-          }
-        }
-
-        nPrimeIdx++;
-      } while (bIsProbablePrime);
-    }
-    if (bIsProbablePrime) {
-      int nPnOddPart = 0x0;
-      do {
-        pBVar1 = pnWitness;
-        if ((uint32_t)nPnOddPart >= 4) {
-          break;
-        }
-
-        BigBuffer_FromUnsigned(*(uint32_t*)((char*)gnSBigMillerRabinWitness + nPnOddPart), pnWitness);
-        BigBuffer_PowMod(pQuotient, pBVar1, pnCandidate, pnCandidate, pStack);
-        nCmpResult = BigBuffer_Compare(pQuotient, pBVar1);
-        if (nCmpResult) {
+    for (uint32_t i = 0; bIsProbablePrime && i < 171; i++) {
+      uint64_t nPrime = gaSBigSmallPrimesTable[i];
+      if (nPrime < 0x100000000ULL) {
+        uint32_t nRemainder;
+        BigBuffer_Div_Ux(pnWork, &nRemainder, pnCandidate, nPrime);
+        if (!nRemainder && !BigBuffer_IsOne(pnWork)) {
           bIsProbablePrime = 0;
         }
-
-        nPnOddPart += 4;
-      } while (bIsProbablePrime);
-
-      pStack->nUsed -= 4;
-      return bIsProbablePrime;
+      } else {
+        BigBuffer_FromUnsigned((uint32_t)nPrime, pnWitness);
+        BigBuffer_Div(pnWork, pnOddPart, pnWitness, pStack, pnCandidate);
+        if (BigBuffer_IsZero(pnOddPart) && !BigBuffer_IsOne(pnWork)) {
+          bIsProbablePrime = 0;
+        }
+      }
     }
-
+    BigBuffer_Sub_Ui(pnNegOne, pnCandidate, 1);
+    BigBuffer_Assign(pnOddPart, pnNegOne);
+    uint32_t nShift = SBIG_BigBuffer_FindLowestBit(pnOddPart);
+    if (nShift) {
+      BigBuffer_Shr(pnOddPart, pnOddPart, nShift);
+    }
+    for (uint32_t i = 0; bIsProbablePrime && i < 6; i++) {
+      BigBuffer_FromUnsigned(gaSBigSmallPrimesTable[i], pnWitness);
+      if (BigBuffer_Compare(pnWitness, pnCandidate) >= 0) {
+        break;
+      }
+      BigBuffer_PowMod(pnWork, pnWitness, pnOddPart, pnCandidate, pStack);
+      if (!BigBuffer_IsOne(pnWork)) {
+        uint32_t j = 0;
+        while (BigBuffer_Compare(pnWork, pnNegOne)) {
+          if (++j == nShift) {
+            bIsProbablePrime = 0;
+            break;
+          }
+          BigBuffer_MulMod(pnWork, pnWork, pnWork, pnCandidate, pStack);
+          if (BigBuffer_IsOne(pnWork)) {
+            bIsProbablePrime = 0;
+            break;
+          }
+        }
+      }
+    }
+    for (uint32_t i = 0; bIsProbablePrime && i < 1; i++) {
+      BigBuffer_FromUnsigned(gnSBigMillerRabinWitness[i], pnWitness);
+      BigBuffer_PowMod(pnWork, pnWitness, pnCandidate, pnCandidate, pStack);
+      if (BigBuffer_Compare(pnWork, pnWitness)) {
+        bIsProbablePrime = 0;
+      }
+    }
     pStack->nUsed -= 4;
-    return 0;
+    return bIsProbablePrime;
 }
 
 // @renamed-from SBIG_MillerRabinTestWrapper (2026-08-28, Storm PowerPC oracle pass 4)
