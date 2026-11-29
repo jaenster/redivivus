@@ -1137,295 +1137,180 @@ static BOOL ITEM_FallbackToRareQuality(D2ItemGenContextStrc * pItemGenContext, i
 // Apply quality tier to item and generate affixes based on quality type (magic/rare/set/unique/superior)
 // 1.14d mac: 001c1e61
 int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * ppItem, D2ItemGenContextStrc * pItemGenContext) {
-    uint16_t wRarePrefix;
-    uint16_t wRareSuffix;
-    int32_t iVar1;
-    BOOL nCrudeResult;
-    uint16_t wItemVersion;
-    uint32_t nSeedLow;
-    D2SeedStrc* pSeed;
-    D2MagicAffixTxt* pMagicAffixLine;
-    uint32_t nSeedLowBackup;
-    D2UnitStrc* pItem;
-    pItem = *ppItem;
-    if ((pItem ? pItem->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
+    D2UnitStrc* pItem = *ppItem;
+    if (!pItem || (!pItem ? 6 : (int)pItem->eUnitType) != UNIT_ITEM) {
       return 0;
     }
 
-    D2ItemsTxt* pItemTxt;
-    pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pItem ? -1 : pItem->nClassId);
     if (!pItemTxt) {
       return 0;
     }
 
     D2Common::ITEMS::Items::SetAutoMagic(*ppItem, 0);
-    int nAffixLoopIdx;
-    nAffixLoopIdx = 0;
-    do {
-      D2Common::ITEMS::Items::SetMagixPrefix(*ppItem, 0, nAffixLoopIdx);
-      D2Common::ITEMS::Items::SetMagicSuffix(*ppItem, 0, nAffixLoopIdx);
-      nAffixLoopIdx++;
-    } while (nAffixLoopIdx < 3);
-
+    for (int i = 0; i < 3; i++) {
+      D2Common::ITEMS::Items::SetMagixPrefix(*ppItem, 0, i);
+      D2Common::ITEMS::Items::SetMagicSuffix(*ppItem, 0, i);
+    }
     D2Common::ITEMS::Items::SetRarePrefix(*ppItem, 0);
     D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
-    eD2ItemQuality eQuality;
-    eQuality = ITEM_RollItemQuality(*ppItem, pItemGenContext);
+
+    eD2ItemQuality eQuality = ITEM_RollItemQuality(*ppItem, pItemGenContext);
     if (pItemGenContext->eQuality != QUALITY_INVALID) {
       eQuality = pItemGenContext->eQuality;
     }
-
     D2Common::ITEMS::Items::SetItemQuality(*ppItem, eQuality);
-    uint32_t bTypeCheck;
-    bTypeCheck = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_magic(*ppItem);
-    if (bTypeCheck) {
-      iVar1 = D2Common::ITEMS::Items::IsQuestItem(*ppItem);
-      if (iVar1) {
-        pItem = *ppItem;
-        eQuality = QUALITY_UNIQUE;
-        D2Common::ITEMS::Items::SetItemQuality(pItem, QUALITY_UNIQUE);
-      } else {
-        iVar1 = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(*ppItem);
-        if (iVar1) {
-          goto apply_type_quality_limits;
-        }
 
-        pItem = *ppItem;
-        eQuality = QUALITY_MAGIC;
-        D2Common::ITEMS::Items::SetItemQuality(pItem, QUALITY_MAGIC);
-      }
-    }
-
-    apply_type_quality_limits:
-    bTypeCheck = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_rare(*ppItem);
-    if (!bTypeCheck) {
-      nAffixLoopIdx = D2Common::ITEMS::Items::GetItemQuality(*ppItem);
-      if (nAffixLoopIdx == 6) {
+    if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_magic(*ppItem)) {
+      if (D2Common::ITEMS::Items::IsQuestItem(*ppItem)) {
+        D2Common::ITEMS::Items::SetItemQuality(*ppItem, QUALITY_UNIQUE);
+      } else if (!D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(*ppItem)) {
         D2Common::ITEMS::Items::SetItemQuality(*ppItem, QUALITY_MAGIC);
       }
     }
-
-    iVar1 = D2Common::ITEMS::Items::IsUnique(*ppItem);
-    if (iVar1) {
+    if (!D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_rare(*ppItem) && D2Common::ITEMS::Items::GetItemQuality(*ppItem) == QUALITY_RARE) {
+      D2Common::ITEMS::Items::SetItemQuality(*ppItem, QUALITY_MAGIC);
+    }
+    if (D2Common::ITEMS::Items::IsUnique(*ppItem)) {
       D2Common::ITEMS::Items::SetItemQuality(*ppItem, QUALITY_UNIQUE);
     }
-
-    bTypeCheck = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_normal(*ppItem);
-    if (bTypeCheck) {
+    if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_normal(*ppItem)) {
       D2Common::ITEMS::Items::SetItemQuality(*ppItem, QUALITY_NORMAL);
     }
 
-    nAffixLoopIdx = D2Common::ITEMS::Items::GetItemQuality(*ppItem);
-    switch (nAffixLoopIdx) {
-      case 1:
-        pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppItem);
-      nSeedLow = D2Common::Seed::GetSeed_nSeedLow(pSeed);
-      nCrudeResult = SKILLS::Items::ITEMMOD_ApplyCrudeQualityVersioned(*ppItem, pItemGenContext);
-      if (!nCrudeResult) {
-        ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeedLow);
+    int nSeed;
+    int32_t nDurability;
+    int32_t nMaxDurability;
+    switch (D2Common::ITEMS::Items::GetItemQuality(*ppItem)) {
+      case QUALITY_LOW: {
+        int nLowSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        if (!SKILLS::Items::ITEMMOD_ApplyCrudeQualityVersioned(*ppItem, pItemGenContext)) {
+          ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nLowSeed);
+        }
+        break;
       }
-
-      break;
-      case 2:
+      case QUALITY_NORMAL:
         ITEM_ApplyNormalTypeProperties(pGame, *ppItem, pItemGenContext);
-      break;
-      case 3:
+        break;
+      case QUALITY_SUPERIOR: {
         D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(*ppItem, -1);
-      pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppItem);
-      nSeedLow = D2Common::Seed::GetSeed_nSeedLow(pSeed);
-      nCrudeResult = SKILLS::Items::ITEMMOD_RollSuperiorQualityMods(*ppItem, pItemGenContext);
-      if (!nCrudeResult) {
-        ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeedLow);
+        int nLowSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        if (!SKILLS::Items::ITEMMOD_RollSuperiorQualityMods(*ppItem, pItemGenContext)) {
+          ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nLowSeed);
+        }
+        break;
       }
-
-      break;
-      case 6:
+      case QUALITY_RARE:
         D2Common::ITEMS::Items::SetRarePrefix(*ppItem, 0);
-      D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
-      pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppItem);
-      nSeedLowBackup = D2Common::Seed::GetSeed_nSeedLow(pSeed);
-      nCrudeResult = SKILLS::Items::RollingItem(*ppItem, pItemGenContext);
-      if (!nCrudeResult) {
-        nCrudeResult = ITEM_FallbackToMagicQuality(pItemGenContext, (int*)&nSeedLowBackup, ppItem);
-        if (!nCrudeResult) {
-          nCrudeResult = ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, (int*)&nSeedLowBackup);
-          if (!nCrudeResult) {
-            ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeedLowBackup);
+        D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
+        nSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        if (!SKILLS::Items::RollingItem(*ppItem, pItemGenContext)) {
+          if (!ITEM_FallbackToMagicQuality(pItemGenContext, &nSeed, ppItem) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
+            ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeed);
           }
         }
-      }
-
-      break;
-      case 4:
-        pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppItem);
-      nSeedLowBackup = D2Common::Seed::GetSeed_nSeedLow(pSeed);
-      nCrudeResult = ITEM_RollMagicPrefixSuffix(pItemGenContext, ppItem);
-      if (!nCrudeResult) {
-        nCrudeResult = ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, (int*)&nSeedLowBackup);
-        if (!nCrudeResult) {
-          ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeedLowBackup);
+        break;
+      case QUALITY_MAGIC:
+        nSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        if (!ITEM_RollMagicPrefixSuffix(pItemGenContext, ppItem)) {
+          if (!ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
+            ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeed);
+          }
         }
-      }
-
-      break;
-      case 7:
+        break;
+      case QUALITY_UNIQUE:
         D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(*ppItem, -1);
-      pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppItem);
-      nSeedLowBackup = D2Common::Seed::GetSeed_nSeedLow(pSeed);
-      nCrudeResult = ITEM_RollUniqueItem(pGame, *ppItem, pItemGenContext);
-      if (!nCrudeResult) {
-        bTypeCheck = D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(*ppItem);
-        if (bTypeCheck) {
-          wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(*ppItem);
-          if (wItemVersion >= 1) {
-            nAffixLoopIdx = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(*ppItem, UNITSTAT_durability, 0);
-            iVar1 = D2Common::Stats::StatsEx::SERVER_GetUnitStat(*ppItem, UNITSTAT_maxdurability, 0);
-            nAffixLoopIdx *= 3;
-            if (nAffixLoopIdx >= 0xff) {
-              nAffixLoopIdx = 0xff;
-            }
-
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, nAffixLoopIdx, 0);
-            nAffixLoopIdx = iVar1 * 3;
-            if (nAffixLoopIdx >= 0xff) {
-              nAffixLoopIdx = 0xff;
-            }
-
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, nAffixLoopIdx, 0);
+        nSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        if (!ITEM_RollUniqueItem(pGame, *ppItem, pItemGenContext)) {
+          if (D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(*ppItem) && D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(*ppItem) >= 1) {
+            nDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(*ppItem, UNITSTAT_durability, 0);
+            nMaxDurability = D2Common::Stats::StatsEx::SERVER_GetUnitStat(*ppItem, UNITSTAT_maxdurability, 0);
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, 3 * nDurability < 0xff ? 3 * nDurability : 0xff, 0);
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, 3 * nMaxDurability < 0xff ? 3 * nMaxDurability : 0xff, 0);
+          }
+          if (!ITEM_FallbackToRareQuality(pItemGenContext, &nSeed, ppItem) && !ITEM_FallbackToMagicQuality(pItemGenContext, &nSeed, ppItem) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
+            ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeed);
           }
         }
-
-        nCrudeResult = ITEM_FallbackToRareQuality(pItemGenContext, (int*)&nSeedLowBackup, ppItem);
-        if (!nCrudeResult) {
-          nCrudeResult = ITEM_FallbackToMagicQuality(pItemGenContext, (int*)&nSeedLowBackup, ppItem);
-          if (!nCrudeResult) {
-            nCrudeResult = ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, (int*)&nSeedLowBackup);
-            if (!nCrudeResult) {
-              ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeedLowBackup);
-            }
-          }
+        break;
+      case QUALITY_CRAFTED: {
+        D2Common::ITEMS::Items::SetRarePrefix(*ppItem, 0);
+        D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
+        int nLowSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        if (!SKILLS::Items::ITEMMOD_RollRareAffixes(*ppItem, pItemGenContext)) {
+          ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nLowSeed);
         }
+        break;
       }
-
-      break;
-      case 8:
+      case QUALITY_TAMPERED: {
         D2Common::ITEMS::Items::SetRarePrefix(*ppItem, 0);
-      D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
-      pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppItem);
-      nSeedLow = D2Common::Seed::GetSeed_nSeedLow(pSeed);
-      nCrudeResult = SKILLS::Items::ITEMMOD_RollRareAffixes(*ppItem, pItemGenContext);
-      if (!nCrudeResult) {
-        ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeedLow);
+        D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
+        nSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        uint16_t wPrefix = SKILLS::Items::ITEMMOD_SelectMagicAffixVersioned(*ppItem, 1);
+        uint16_t wSuffix = SKILLS::Items::ITEMMOD_SelectMagicAffixVersioned(*ppItem, 0);
+        if (wPrefix && wSuffix) {
+          D2Common::ITEMS::Items::SetRarePrefix(*ppItem, wPrefix);
+          D2Common::ITEMS::Items::SetRareSuffix(*ppItem, wSuffix);
+        } else {
+          ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeed);
+        }
+        break;
       }
-
-      break;
-      case 9:
-        D2Common::ITEMS::Items::SetRarePrefix(*ppItem, 0);
-      D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
-      pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppItem);
-      nSeedLowBackup = D2Common::Seed::GetSeed_nSeedLow(pSeed);
-      wRarePrefix = SKILLS::Items::ITEMMOD_SelectMagicAffixVersioned(*ppItem, 1);
-      wRareSuffix = SKILLS::Items::ITEMMOD_SelectMagicAffixVersioned(*ppItem, 0);
-      if (!wRarePrefix || !wRareSuffix) {
-        fallback_to_normal:
-        ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeedLowBackup);
-      } else {
-        D2Common::ITEMS::Items::SetRarePrefix(*ppItem, wRarePrefix);
-        D2Common::ITEMS::Items::SetRareSuffix(*ppItem, wRareSuffix);
-      }
-
-      break;
-      case 5:
+      case QUALITY_SET:
         D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(*ppItem, -1);
-      pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppItem);
-      nSeedLowBackup = D2Common::Seed::GetSeed_nSeedLow(pSeed);
-      nCrudeResult = SKILLS::Items::ITEMMOD_GenerateSetOrUniqueVersioned(*ppItem, pItemGenContext);
-      if (!nCrudeResult) {
-        bTypeCheck = D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(*ppItem);
-        if (bTypeCheck) {
-          wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(*ppItem);
-          if (wItemVersion >= 1) {
-            nAffixLoopIdx = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(*ppItem, UNITSTAT_durability, 0);
-            iVar1 = D2Common::Stats::StatsEx::SERVER_GetUnitStat(*ppItem, UNITSTAT_maxdurability, 0);
-            nAffixLoopIdx *= 2;
-            if (nAffixLoopIdx >= 0xff) {
-              nAffixLoopIdx = 0xff;
-            }
-
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, nAffixLoopIdx, 0);
-            nAffixLoopIdx = iVar1 * 2;
-            if (nAffixLoopIdx >= 0xff) {
-              nAffixLoopIdx = 0xff;
-            }
-
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, nAffixLoopIdx, 0);
+        nSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        if (!SKILLS::Items::ITEMMOD_GenerateSetOrUniqueVersioned(*ppItem, pItemGenContext)) {
+          if (D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(*ppItem) && D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(*ppItem) >= 1) {
+            nDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(*ppItem, UNITSTAT_durability, 0);
+            nMaxDurability = D2Common::Stats::StatsEx::SERVER_GetUnitStat(*ppItem, UNITSTAT_maxdurability, 0);
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, 2 * nDurability < 0xff ? 2 * nDurability : 0xff, 0);
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, 2 * nMaxDurability < 0xff ? 2 * nMaxDurability : 0xff, 0);
+          }
+          if (!ITEM_FallbackToMagicQuality(pItemGenContext, &nSeed, ppItem) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
+            ITEM_FallbackToNormalQuality(ppItem, pGame, pItemGenContext, nSeed);
           }
         }
-
-        nCrudeResult = ITEM_FallbackToMagicQuality(pItemGenContext, (int*)&nSeedLowBackup, ppItem);
-        if (!nCrudeResult) {
-          nCrudeResult = ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, (int*)&nSeedLowBackup);
-          if (!nCrudeResult) {
-            goto fallback_to_normal;
-          }
-        }
-      }
-
-      break;
+        break;
       default:
         return 0;
     }
 
-    nAffixLoopIdx = D2Common::ITEMS::Items::GetItemQuality(*ppItem);
-    if (nAffixLoopIdx <= 0) {
+    if (D2Common::ITEMS::Items::GetItemQuality(*ppItem) <= 0 || D2Common::ITEMS::Items::GetItemQuality(*ppItem) >= 10) {
       return 0;
     }
-
-    nAffixLoopIdx = D2Common::ITEMS::Items::GetItemQuality(*ppItem);
-    if (nAffixLoopIdx >= 10) {
-      return 0;
-    }
-
-    wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(*ppItem);
-    if (wItemVersion >= 100) {
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(*ppItem) >= 100) {
       ITEM_ApplyEthereal(*ppItem, pItemGenContext);
     }
-
-    nAffixLoopIdx = D2Common::ITEMS::Items::GetItemQuality(*ppItem);
-    if (nAffixLoopIdx >= 0x1 && nAffixLoopIdx <= 0x3) {
-      Drop::ITEM_RollSocketCount(pGame, *ppItem, pItemGenContext);
+    switch (D2Common::ITEMS::Items::GetItemQuality(*ppItem)) {
+      case QUALITY_LOW:
+      case QUALITY_NORMAL:
+      case QUALITY_SUPERIOR:
+        Drop::ITEM_RollSocketCount(pGame, *ppItem, pItemGenContext);
+        break;
     }
 
-    wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(*ppItem);
-    if (wItemVersion < 100) {
-      return 1;
-    }
-
-    nAffixLoopIdx = D2Common::ITEMS::Items::GetItemQuality(*ppItem);
-    switch (nAffixLoopIdx) {
-      case 1:
-
-      case 2:
-
-      case 3:
-
-      case 4:
-
-      case 6:
-
-      case 8:
-
-      case 9:
-        if ((uint16_t)pItemTxt->wAutoPrefix) {
-          wRarePrefix = SKILLS::Items::ITEMMOD_RollMagicAffixVersionedEx(*ppItem, 0, 1, 0, 1, 0, (uint32_t)(uint16_t)pItemTxt->wAutoPrefix);
-          if (wRarePrefix > 0) {
-            D2Common::ITEMS::Items::SetAutoMagic(*ppItem, wRarePrefix);
-            pMagicAffixLine = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint32_t)wRarePrefix);
-            D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, *ppItem, pMagicAffixLine, 0, 0);
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(*ppItem) >= 100) {
+      switch (D2Common::ITEMS::Items::GetItemQuality(*ppItem)) {
+        case QUALITY_LOW:
+        case QUALITY_NORMAL:
+        case QUALITY_SUPERIOR:
+        case QUALITY_MAGIC:
+        case QUALITY_RARE:
+        case QUALITY_CRAFTED:
+        case QUALITY_TAMPERED: {
+          int32_t nAutoPrefix = (uint16_t)pItemTxt->wAutoPrefix;
+          if (nAutoPrefix) {
+            uint16_t wAutoAffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersionedEx(*ppItem, 0, 1, 0, 1, 0, nAutoPrefix);
+            if (wAutoAffix > 0) {
+              D2Common::ITEMS::Items::SetAutoMagic(*ppItem, wAutoAffix);
+              D2MagicAffixTxt* pMagicAffixTxt = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(wAutoAffix);
+              D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, *ppItem, pMagicAffixTxt, 0, 0);
+            }
           }
+          break;
         }
+      }
     }
-
     return 1;
 }
 
