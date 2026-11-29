@@ -79,11 +79,10 @@ void __fastcall WARDEN_RC4Decrypt(D2RC4StateStrc * pState, int, uint8_t * pData,
 }
 
 static uint32_t __stdcall WARDEN_CheckSignatureMagic(int32_t nTotalLen, int32_t nDataLen, uint8_t * pBuffer, int * pnSigOffset) {
-    int nSigOffset = nTotalLen - nDataLen - 4;
-    *pnSigOffset = nSigOffset;
+    *pnSigOffset = nTotalLen - nDataLen - 4;
     if (nTotalLen >= nDataLen + 4U) {
       int32_t nMagic;
-      Storm::Source::SMem::SMemCopy(&nMagic, pBuffer + nSigOffset, sizeof(nMagic));
+      Storm::Source::SMem::SMemCopy(&nMagic, pBuffer + *pnSigOffset, sizeof(nMagic));
       return (uint32_t)(nMagic == 0x5349474e);
     }
 
