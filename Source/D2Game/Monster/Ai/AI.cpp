@@ -20575,67 +20575,65 @@ void __fastcall AI_Fn1_QuillMother(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
 // AI tick function for Evil Hole / Uber-portal spawner monsters. In Neutral mode closes with the target or casts skill 10. In Cast mode casts skill 0xb. In Throw mode (the spawn phase): on each spawn interval reads D2MonStatsTxt timing fields (difficulty-scaled), calls MONSTER_GetSpawnParameters, finds a nearby room, spawns a monster flagged NOXP|NOTC, and for class 0x2c7 (Uber portal) additionally sets STATE_uberminion and overlay 0xca. dwArg0 = next spawn tick, dwArg1 = remaining spawn count.
 // 1.14d mac: 0029b81d
 void __fastcall AI_Fn1_EvilHole(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    eD2MonsterAnimMode eAnimMode;
-    D2UnitStrc* pSpawnedUnit;
-    uint32_t nClassId;
-    eD2MonsterAnimMode eSpawnAnimMode;
-    uint32_t nSpawnOffset;
-    int32_t nDistToTarget;
-    int32_t nDistanceTmp = pAiParam->nDistanceToTarget;
+    int32_t nDistance = pAiParam->nDistanceToTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    eD2MonsterAnimMode eAnimMode;
     if (!pUnit) {
       eAnimMode = Death;
     } else {
       eAnimMode = pUnit->eAnimMode.ePlayerMode;
     }
+
     if (pAiGeneral->dwArg0 <= 0) {
       pAiGeneral->dwArg0 = (int)pMonStats->aip[1][pGame->nDifficulty] + pGame->dwGameFrame;
       pAiGeneral->dwArg1 = (int)pMonStats->aip[0][pGame->nDifficulty];
     }
 
-    int32_t nAiParam = nDistanceTmp;
     if (eAnimMode == eD2MonsterAnimMode_ns::Neutral) {
-      if (nDistanceTmp > 5) {
+      if (nDistance > 5) {
         PlanNextAiMove(pGame, pUnit, 5);
         return;
       }
 
       MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 10, 0, 0);
-    } else {
-      D2RoomStrc* pSpawnRoom;
-      if (eAnimMode != eD2MonsterAnimMode_ns::Skill3) {
-        if (eAnimMode == eD2MonsterAnimMode_ns::Skill4 && pAiGeneral->dwArg1 > 0) {
-          if (pGame->dwGameFrame > pAiGeneral->dwArg0) {
-            pAiGeneral->dwArg0 = (int)pMonStats->aip[1][pGame->nDifficulty] + pGame->dwGameFrame;
-            D2Common::Monsters::MONSTERS::MONSTER_GetSpawnParameters(pUnit, (int*)&nClassId, &nSpawnOffset, (uint32_t*)&nAiParam, &eSpawnAnimMode, 0, nullptr);
-            nDistToTarget = nAiParam;
-            pSpawnRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nSpawnOffset, nDistToTarget);
-            if (pSpawnRoom) {
-              pSpawnedUnit = Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nSpawnOffset, nAiParam, nClassId, eSpawnAnimMode, 2, 0x42);
-              if (pSpawnedUnit) {
-                pAiGeneral->dwArg1--;
-                pSpawnedUnit->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
-                if (pUnit && pUnit->nClassId == 0x2c7) {
-                  D2Common::DATATBLS::ItemStats::SetState(pSpawnedUnit, STATE_uberminion, 1);
-                  D2Common::Units::SetOverlay(pSpawnedUnit, 0xca, 0);
-                }
-              }
-            }
-          }
-
-          RestartAiThink(pGame, pUnit, (int)pMonStats->aip[1][pGame->nDifficulty]);
-          return;
-        }
-
-        MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
-        return;
-      }
-
-      MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 0xb, 0, 0);
+      RestartAiThink(pGame, pUnit, 20);
+      return;
     }
 
-    RestartAiThink(pGame, pUnit, 0x14);
+    if (eAnimMode == eD2MonsterAnimMode_ns::Skill3) {
+      MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 11, 0, 0);
+      RestartAiThink(pGame, pUnit, 20);
+      return;
+    }
+
+    if (eAnimMode == eD2MonsterAnimMode_ns::Skill4 && pAiGeneral->dwArg1 > 0) {
+      if (pGame->dwGameFrame > pAiGeneral->dwArg0) {
+        pAiGeneral->dwArg0 = (int)pMonStats->aip[1][pGame->nDifficulty] + pGame->dwGameFrame;
+        int nClassId;
+        uint32_t nX;
+        uint32_t nY;
+        eD2MonsterAnimMode eSpawnAnimMode;
+        D2Common::Monsters::MONSTERS::MONSTER_GetSpawnParameters(pUnit, &nClassId, &nX, &nY, &eSpawnAnimMode, 0, nullptr);
+        D2RoomStrc* pSpawnRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY);
+        if (pSpawnRoom) {
+          D2UnitStrc* pSpawnedUnit = Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nX, nY, nClassId, eSpawnAnimMode, 2, 0x42);
+          if (pSpawnedUnit) {
+            pAiGeneral->dwArg1--;
+            pSpawnedUnit->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
+            if (pUnit && pUnit->nClassId == 0x2c7) {
+              D2Common::DATATBLS::ItemStats::SetState(pSpawnedUnit, STATE_uberminion, 1);
+              D2Common::Units::SetOverlay(pSpawnedUnit, 0xca, 0);
+            }
+          }
+        }
+      }
+
+      RestartAiThink(pGame, pUnit, (int)pMonStats->aip[1][pGame->nDifficulty]);
+      return;
+    }
+
+    MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
 }
 
 // 1.14d mac: 0029bafb
