@@ -53,20 +53,28 @@ int * * __fastcall MONSTER_FindUnitInPartySlot(D2UnitStrc * pUnit, ::SGAMEDATA *
 }
 
 void __fastcall MONSTER_SetClearPartyFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwFlagMask, int32_t bSet) {
-    if (!(pGame && pUnit && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER))) {
+    if (!pGame || !pUnit) {
       return;
     }
 
-    int** pPartySlot = MONSTER_FindUnitInPartySlot(pUnit, pGame);
+    int** pPartySlot;
+    if (pUnit->eUnitType == UNIT_PLAYER) {
+      pPartySlot = MONSTER_FindUnitInPartySlot(pUnit, pGame);
+    } else if (pUnit->eUnitType == UNIT_MONSTER) {
+      pPartySlot = MONSTER_FindUnitInPartySlot(pUnit, pGame);
+    } else {
+      return;
+    }
+
     if (!pPartySlot) {
       return;
     }
+
     if (bSet) {
       pPartySlot[1] = (int*)((uintptr_t)pPartySlot[1] | dwFlagMask);
-      return;
+    } else {
+      pPartySlot[1] = (int*)((uintptr_t)pPartySlot[1] & ~(uintptr_t)dwFlagMask);
     }
-
-    pPartySlot[1] = (int*)((uintptr_t)pPartySlot[1] & ~(uintptr_t)dwFlagMask);
 }
 
 static void __fastcall MONSTER_EquipFromClassTable(D2UnitStrc * pUnit) {
