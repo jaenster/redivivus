@@ -958,45 +958,40 @@ static uint8_t GetHPRegen(D2UnitStrc * pUnit) {
 }
 
 // Computes projected mana percentage after applying active mana-pot regen. Factors in the CharStats base ManaRegen rate (scaled by 25), UNITSTAT_manarecovery, UNITSTAT_manarecoverybonus, elapsed game frames since the mana pot was applied (from StatList pointer arithmetic), and current/max mana. Returns 0–100 (clamped), or 0 if no mana-pot state active, zero max mana, or invalid class ID.
-static uint8_t GetMPRegen(D2UnitStrc * pUnit) {
-    int nManaRecoveryBonus;
-    ::SGAMEDATA* pGame;
-    int pManaPotStatList;
-    int nManaRegenBase;
-    int nManaRegenDivisor;
-    int nMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-    int32_t nMaxMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
-    D2StatListExStrc* pStatListMana = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_manapot);
-    uint8_t byPct;
-    D2CharStatsTxt* pCharStatsTxt = 0;
-    if (pStatListMana && nMaxMana && pUnit) {
-      nManaRegenBase = pUnit->nClassId;
-      pCharStatsTxt = !(nManaRegenBase < 0 || nManaRegenBase >= D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize) ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nManaRegenBase : nullptr;
+static inline D2CharStatsTxt * GetCharStatsTxtInline(int nClass) {
+    if (nClass >= 0 && nClass < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats[nClass];
     }
+
+    return nullptr;
+}
+
+static uint8_t GetMPRegen(D2UnitStrc * pUnit) {
+    int nMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    int nMaxMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
+    D2StatListExStrc* pStatListMana = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_manapot);
+    if (!pStatListMana || !nMaxMana) {
+      return 0;
+    }
+
+    D2CharStatsTxt* pCharStatsTxt = GetCharStatsTxtInline(pUnit ? pUnit->nClassId : -1);
     if (!pCharStatsTxt) {
       return 0;
     }
 
-    nManaRegenBase = (uint32_t)pCharStatsTxt->ManaRegen * 0x19;
-    if (!nManaRegenBase) {
-      nManaRegenBase = 0x1d4c;
+    int nManaRegen = 25 * pCharStatsTxt->ManaRegen;
+    if (!nManaRegen) {
+      nManaRegen = 7500;
     }
 
-    nManaRegenDivisor = 1;
-    if (nMaxMana / nManaRegenBase >= 1) {
-      nManaRegenDivisor = nMaxMana / nManaRegenBase;
-    }
-
-    nManaRegenBase = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_manarecoverybonus, 0);
-    nManaRecoveryBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_manarecovery, 0);
-    pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    pManaPotStatList = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pStatListMana);
-    byPct = (uint8_t)(((pManaPotStatList - pGame->dwGameFrame) * (nManaRecoveryBonus + (nManaRegenBase + 100) * nManaRegenDivisor / 100) + nMana) * 100 / nMaxMana);
-    if (byPct > 100) {
-      return 100;
-    }
-
-    return byPct;
+    int nQuotient = nMaxMana / nManaRegen;
+    int nManaMultiplier = nQuotient < 1 ? 1 : nQuotient;
+    int nRecoveryBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_manarecoverybonus, 0);
+    int nRecovery = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_manarecovery, 0);
+    int nFrameMultiplier = nManaMultiplier * (nRecoveryBonus + 100) / 100 + nRecovery;
+    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
+    uint8_t nPercent = (uint8_t)(100 * (nMana + nFrameMultiplier * (D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pStatListMana) - pGame->dwGameFrame)) / nMaxMana);
+    return nPercent > 100 ? 100 : nPercent;
 }
 
 // Server-side per-tick player vitals/position delta sync. For player pUnit observed by pUnit2's client, reads HP/mana/stamina/gold/exp stats and current XY (plus velocity from dynamic path), then sends the cheapest matching update packet vs the cached D2PlayerBasicsData: 0x18 PlayerHPMP if regen changed, else 0x95 LifeManaUpdate if HP/mana changed, else 0x96 WalkVerify for position; suppresses tiny HP changes (<10% delta) unless bForceUpdate; also fires 0x19 gold and 0x1A/1B/1C experience packets on change. Updates the cached basics and SkipTick throttle. Returns 1 if anything updated, 0 if skipped/invalid.
