@@ -3733,20 +3733,28 @@ eD2ServerIncomingStatus __fastcall SCMD_0x3C_SelectSkill(::SGAMEDATA * pGame, D2
       return SERVERSTATUS_BAD_PARAMS;
     }
 
+    uint32_t dwSkillIdWithHand = pPacket->dwSkillIdWithHand;
     uint32_t dwSkillOwnerId = pPacket->dwOwnerId;
-    int nHand = -((int)pPacket->dwSkillIdWithHand >> 0x1f);
-    eD2Skills eSkill = pPacket->dwSkillIdWithHand & 0x7fffffff;
-    if (!(true && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
+    int nHand = dwSkillIdWithHand >> 0x1f;
+    int nSkillId = dwSkillIdWithHand & 0x7fffffff;
+    if (nSkillId < 0) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, dwSkillOwnerId);
-    int nSkillLevel = pSkill ? D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) : 0;
-    if (!nSkillLevel) {
+    if (nSkillId >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    SKILLS::SkillsServer::Server_SelectSkill(pUnit, nHand, eSkill, dwSkillOwnerId);
+    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)nSkillId, dwSkillOwnerId);
+    if (!pSkill) {
+      return SERVERSTATUS_BAD_PARAMS;
+    }
+
+    if (!D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1)) {
+      return SERVERSTATUS_BAD_PARAMS;
+    }
+
+    SKILLS::SkillsServer::Server_SelectSkill(pUnit, nHand, (eD2Skills)nSkillId, dwSkillOwnerId);
     if (nHand) {
       D2Common::Units::InitLeftSkill(pUnit);
     } else {
