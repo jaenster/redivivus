@@ -130,7 +130,7 @@ D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_PlayerUpdateExperience", ::D2Game::U
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.ExperienceLoopOverPlayers", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11235, "npwp");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_PartyShareExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11236, "vnwpwnn");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_GetOwnerFromMonsterUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11237, "wpww");
-D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_SEND_MercExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11238, "vnwpwn");
+D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_SEND_MercExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11238, "vpwwnn");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.SERVER_KillExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11239, "vpww");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_AwardKillExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11240, "vpwn");
 D2LUA_OV_CHECK("D2Game.UNIT.SUnitDmg.DAMAGE_SetUnitToLevel", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11241, "vpwn");
@@ -197,7 +197,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11235, "D2Game.UNIT.SUnitDmg.ExperienceLoopOverPlayers", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11235, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2PartyExperienceStrc"),
     D2LUA_OV(11236, "D2Game.UNIT.SUnitDmg.SERVER_PartyShareExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11236, 2, "vnwpwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(11237, "D2Game.UNIT.SUnitDmg.SERVER_GetOwnerFromMonsterUnit", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11237, 2, "wpww", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(11238, "D2Game.UNIT.SUnitDmg.SERVER_SEND_MercExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11238, 2, "vnwpwn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(11238, "D2Game.UNIT.SUnitDmg.SERVER_SEND_MercExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11238, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(11239, "D2Game.UNIT.SUnitDmg.SERVER_KillExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11239, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(11240, "D2Game.UNIT.SUnitDmg.DAMAGE_AwardKillExperience", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11240, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(11241, "D2Game.UNIT.SUnitDmg.DAMAGE_SetUnitToLevel", ::D2Game::UNIT::SUnitDmg::d2lua_ov_11241, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),

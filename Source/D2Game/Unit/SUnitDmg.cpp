@@ -3374,11 +3374,12 @@ static D2UnitStrc * __stdcall SERVER_GetOwnerFromMonsterUnit(::SGAMEDATA * pGame
 
 // Sends the mercenary its share of an experience award. Non-standard convention: the experience amount arrives in EAX and the second unit in EDI, with three stack arguments (RET 0xc). Declaring only the stack arguments left the award looking like an unassigned local in the 'if (0 >= x) return' guard, so the merc experience gate ran on whatever EAX happened to hold.
 // 1.14d mac: 00281066
-static void __stdcall SERVER_SEND_MercExperience(int32_t nExperience, D2UnitStrc * pUnit2, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMercLevel) {
-    int32_t nMercGUID;
+static void __stdcall SERVER_SEND_MercExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nExperience, int32_t nMercLevel) {
     if (nExperience <= 0) {
       return;
     }
+
+    int32_t nMercGUID;
     if (!pUnit2) {
       nMercGUID = -1;
     } else {
@@ -3395,40 +3396,33 @@ static void __stdcall SERVER_SEND_MercExperience(int32_t nExperience, D2UnitStrc
       return;
     }
 
-    int nOwnerLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int32_t nOwnerLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
     if (nMercLevel >= nOwnerLevel) {
       return;
     }
 
-    uint32_t nMercGUID_00 = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit2, UNITSTAT_experience, 0);
-    uint32_t nValue = nMercGUID_00 + nExperience * 2;
-    int32_t pMercExpTxt = D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0);
-    if (!(nMercLevel < pMercExpTxt - 1)) {
+    uint32_t nOldExperience = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit2, UNITSTAT_experience, 0);
+    uint32_t nNewExperience = nOldExperience + nExperience * 2;
+    int32_t nMaxLevel = D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0) - 1;
+    if (nMercLevel >= nMaxLevel) {
       return;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_experience, nValue, 0);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0xA1_0xA2_0xA0_MercExperience(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUnitDmg.cpp", 0xfbd), pUnit2, 0xd, nMercGUID_00, nValue);
-    int32_t nLevel = nMercLevel;
-    do {
-      uint32_t nNewMercXp;
-      nOwnerLevel = nLevel + 1;
-      nNewMercXp = D2Common::Merc::GetBaseExperience(nOwnerLevel, pHirelingTxt->expPerLvl);
-      if (nNewMercXp > nValue) {
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_experience, nNewExperience, 0);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0xA1_0xA2_0xA0_MercExperience(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUnitDmg.cpp", 0xfbd), pUnit2, 0xd, nOldExperience, nNewExperience);
+    int32_t nLevel;
+    for (nLevel = nMercLevel; nLevel < nMaxLevel; nLevel++) {
+      if (D2Common::Merc::GetBaseExperience(nLevel + 1, pHirelingTxt->expPerLvl) > nNewExperience) {
         break;
       }
-
-      nLevel = nOwnerLevel;
-    } while (nOwnerLevel < pMercExpTxt - 1);
-
-    if (nLevel <= nMercLevel) {
-      return;
     }
 
-    D2Game::Monster::MonsterAI::MERC_ApplyLevelStats(pGame, pUnit, pUnit2, nLevel);
-    D2Game::Monster::MonsterAI::SendMercPackets(pGame, pUnit, 0);
-    SUnit::SetupUpdateEvent_AttachEventSound(pUnit2, 0x5b, pUnit);
-    SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 0xc, pUnit2, nullptr, nullptr);
+    if (nLevel > nMercLevel) {
+      D2Game::Monster::MonsterAI::MERC_ApplyLevelStats(pGame, pUnit, pUnit2, nLevel);
+      D2Game::Monster::MonsterAI::SendMercPackets(pGame, pUnit, 0);
+      SUnit::SetupUpdateEvent_AttachEventSound(pUnit2, 0x5b, pUnit);
+      SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 0xc, pUnit2, nullptr, nullptr);
+    }
 }
 
 // 1.14d mac: 00280a3f
@@ -3458,7 +3452,7 @@ void __fastcall SERVER_KillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         nExperience_00 = (int)(nExperience_00 * 0x56) / 256;
       }
 
-      SERVER_SEND_MercExperience(nExperience_00, pMerc, pGame, pPlayerOwner, nPlayerLevel);
+      SERVER_SEND_MercExperience(pGame, pPlayerOwner, pMerc, nExperience_00, nPlayerLevel);
     }
 
     int32_t attackerLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayerOwner, UNITSTAT_level, 0);
@@ -3481,7 +3475,7 @@ void __fastcall DAMAGE_AwardKillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUn
     } else {
       D2UnitStrc* pMercOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
       if (pMercOwner && pMercOwner->eUnitType == UNIT_PLAYER) {
-        SERVER_SEND_MercExperience(nXpGain, pUnit, pGame, pMercOwner, nKillerLevel);
+        SERVER_SEND_MercExperience(pGame, pMercOwner, pUnit, nXpGain, nKillerLevel);
       }
     }
 }
@@ -3523,7 +3517,7 @@ void __fastcall DAMAGE_SetUnitToLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
             if (pHirelingTxt) {
               pExpTxtLine = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
               nTargetExp = D2Common::Merc::GetBaseExperience(nTargetLevel, pHirelingTxt->expPerLvl);
-              SERVER_SEND_MercExperience(nTargetExp - pExpTxtLine, pUnit, pGame, pOwnerUnit, nCurrentLevel);
+              SERVER_SEND_MercExperience(pGame, pOwnerUnit, pUnit, nTargetExp - pExpTxtLine, nCurrentLevel);
             }
           }
         }
