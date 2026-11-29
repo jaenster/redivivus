@@ -1917,30 +1917,31 @@ BOOL __fastcall IsPortalFromDuriel(::SGAMEDATA * pGame, POINT * pPoint, eD2Level
 
 // 1.14d mac: 00216ad5
 BOOL __fastcall QUESTS_OpenQuestChest(D2ObjectOperateFnArg * pOperation) {
-    POINT sCoords;
-    D2UnitStrc* pObjectUnit = pOperation->sArg.pVictim;
-    if (pObjectUnit && pObjectUnit->eAnimMode.ePlayerMode != Death) {
-      return 0;
+    BOOL bCanOperate = 1;
+    if (pOperation->sArg.pVictim && pOperation->sArg.pVictim->eAnimMode.ePlayerMode != Death) {
+      bCanOperate = 0;
     }
 
-    D2Common::Units::GetCoords(pObjectUnit, &sCoords);
-    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
-    D2UnitStrc* pDVar1 = pOperation->sArg.pVictim;
-    if (pObjectsTxt->Mode[1]) {
-      ::SGAMEDATA* pGame;
-      D2Common::Units::ChangeAnimMode(pDVar1, 1);
-      pGame = pOperation->sArg.pGame;
-      GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
-    } else {
-      D2Common::Units::ChangeAnimMode(pDVar1, 2);
+    if (bCanOperate) {
+      POINT sCoords;
+      D2Common::Units::GetCoords(pOperation->sArg.pVictim, &sCoords);
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
+      if (pObjectsTxt->Mode[1]) {
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
+        GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pOperation->sArg.pGame->dwGameFrame, 0, 0);
+      } else {
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
+      }
+
+      D2UnitStrc* pObjectUnit = pOperation->sArg.pVictim;
+      if (pObjectUnit) {
+        pObjectUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+      }
+
+      return 1;
     }
 
-    pDVar1 = pOperation->sArg.pVictim;
-    if (pDVar1) {
-      pDVar1->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-    }
-
-    return 1;
+    return 0;
 }
 
 // @sourcefile .\QUESTS\QUESTS.CPP
