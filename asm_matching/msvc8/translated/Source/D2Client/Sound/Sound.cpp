@@ -117,23 +117,19 @@ void __fastcall SOUND_FadeOutMusic(int32_t nSoundId) {
 
 // 1.14d mac: 0009663c D2Client::Sound::SOUND_StopMusic
 void __stdcall SOUND_StopMusic() {
-    int32_t nSoundId;
-    D2SoundChannelNodeStrc* pDVar1;
-    D2SoundsTxt* pSoundsTxtLine;
-    D2SoundChannelStrc* nChanDataPtr;
-    for (pDVar1 = gpActiveSoundChannelsHead; pDVar1; pDVar1 = pDVar1->pNext) {
-      int nMusicRangeEnd;
-      nChanDataPtr = pDVar1->pChannel;
-      nMusicRangeEnd = SoundHdr::SOUNDHDR_GetGlobal0();
-      if (nChanDataPtr->nSoundId >= nMusicRangeEnd) {
-        nSoundId = nChanDataPtr->nSoundId;
-        nMusicRangeEnd = SoundHdr::SOUNDHDR_GetGlobal1();
-        if (nSoundId <= nMusicRangeEnd) {
-          pSoundsTxtLine = SoundHdr::TXT_sounds_GetLineBySoundId(nSoundId);
-          nChanDataPtr->bStopFlag = 1;
-          if (pSoundsTxtLine->Fade_Out && nChanDataPtr->nPlayMode == 1) {
-            SOUND_StopChannelGracefully(nChanDataPtr->nChannelHandle, 0, 0, (uint32_t)pSoundsTxtLine->Fade_Out);
-          }
+    D2SoundChannelNodeStrc* pNode = gpActiveSoundChannelsHead;
+    if (!gpActiveSoundChannelsHead) {
+      return;
+    }
+
+    for (; pNode; pNode = pNode->pNext) {
+      D2SoundChannelStrc* pChannel = pNode->pChannel;
+      if (pChannel->nSoundId >= SoundHdr::SOUNDHDR_GetGlobal0() && pChannel->nSoundId <= SoundHdr::SOUNDHDR_GetGlobal1()) {
+        D2SoundsTxt* pSoundsTxtLine = SoundHdr::TXT_sounds_GetLineBySoundId(pChannel->nSoundId);
+        pChannel->bStopFlag = 1;
+        uint8_t nFadeOut = pSoundsTxtLine->Fade_Out;
+        if (nFadeOut && pChannel->nPlayMode == 1) {
+          SOUND_StopChannelGracefully(pChannel->nChannelHandle, 0, 0, nFadeOut);
         }
       }
     }
