@@ -1183,7 +1183,7 @@ static void __stdcall PLAYER_InteractWithObject(int32_t nObjectGUID, D2UnderMous
 }
 
 // 1.14d mac: 001222c3
-static void PLAYER_InteractWithUnit(int32_t nTargetGUID, D2UnderMouseStrc * pUnderMouse) {
+static void PLAYER_InteractWithUnit(D2UnderMouseStrc * pUnderMouse, int32_t nTargetGUID) {
     uint32_t nDistance = D2Common::Collision::GetDistanceBetweenUnits(pUnderMouse->pTarget, pUnderMouse->pPlayer);
     if (nDistance <= 2) {
       BOOL bBlocked;
@@ -1211,7 +1211,7 @@ void __fastcall PLAYER_InteractAtTarget(D2UnitStrc * pTargetUnit) {
     sInteractInfo.pTarget = pTargetUnit;
     sInteractInfo.pPlayer = GetPlayerUnit_UI();
     sInteractInfo.nAttackActionType = 2;
-    PLAYER_InteractWithUnit(!pTargetUnit ? -1 : pTargetUnit->nUnitGUID, &sInteractInfo);
+    PLAYER_InteractWithUnit(&sInteractInfo, !pTargetUnit ? -1 : pTargetUnit->nUnitGUID);
 }
 
 // 1.14d mac: 00122391
@@ -1909,7 +1909,7 @@ static void INPUT_ExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
                   pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
                   bRoomInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
                   if (bRoomInTown) {
-                    PLAYER_InteractWithUnit(nTargetUnitGUID, pUnderMouse);
+                    PLAYER_InteractWithUnit(pUnderMouse, nTargetUnitGUID);
                     return;
                   }
                 }
