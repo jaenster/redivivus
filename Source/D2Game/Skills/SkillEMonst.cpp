@@ -1228,43 +1228,59 @@ BOOL __fastcall fpBaalWaveFunction(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, 
     return _bResult;
 }
 
+static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill) {
+    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill];
+    }
+
+    return nullptr;
+}
+
+
+static inline int GetUnitXInline(D2UnitStrc * pUnit) {
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      return pUnit->pPath.pStaticPath->nPosX;
+    }
+
+    return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
+}
+
+static inline int GetUnitYInline(D2UnitStrc * pUnit) {
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      return pUnit->pPath.pStaticPath->nPosY;
+    }
+
+    return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
+}
+
+static inline int GetLinearParam56Inline(eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillsTxt* pSkillsTxt = GetSkillsTxtInline(eSkill);
+    if (!pSkillsTxt) {
+      return 0;
+    }
+
+    if (nSkillLvl <= 0) {
+      return 0;
+    }
+
+    return (nSkillLvl - 1) * pSkillsTxt->Param[5] + pSkillsTxt->Param[4];
+}
+
 // SrvDoFunc 141: initiates Baal's corpse explosion wave. Builds a D2BaalWaveParamStrc from the caster's position, sets skill to SKILL_BaalCorpseExplode, computes wave distance from Param[4]+Param[5]*(lvl-1), assigns fpBaalWaveFunction callback, then calls SKILLS_ForEachUnitBaalWave to propagate the wave.
 // 1.14d mac: 00258808
 BOOL __fastcall Skills_SrvDoFunc_141_BaalCorpseExplosionWave(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillRecord;
     D2BaalWaveParamStrc sBaalWaveParam;
     memset(&sBaalWaveParam, 0, sizeof(sBaalWaveParam));
-    eD2UnitType ePosUnitType = pUnit->eUnitType;
-    sBaalWaveParam.nUnitFindFlags = 12290;
-    int nXValue;
-    if (ePosUnitType == UNIT_OBJECT || (int)ePosUnitType > 3 && (int)ePosUnitType <= 5) {
-      nXValue = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nXValue = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nXValue = 0;
-    }
-
-    sBaalWaveParam.nX = nXValue;
-    ePosUnitType = pUnit->eUnitType;
-    int nYValue;
-    if (ePosUnitType == UNIT_OBJECT || (int)ePosUnitType > 3 && (int)ePosUnitType <= 5) {
-      nYValue = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nYValue = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nYValue = 0;
-    }
-
-    sBaalWaveParam.nY = nYValue;
+    sBaalWaveParam.nUnitFindFlags = 0x3002;
+    sBaalWaveParam.nX = GetUnitXInline(pUnit);
+    sBaalWaveParam.nY = GetUnitYInline(pUnit);
     sBaalWaveParam.pAttacker = pUnit;
     sBaalWaveParam.eSkillId = SKILL_BaalCorpseExplode;
     sBaalWaveParam.nSkillLevel = nSkillLvl;
     sBaalWaveParam.fpFunction = fpBaalWaveFunction;
-    int nDistanceValue;
-    pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    nDistanceValue = !pSkillRecord || nSkillLvl <= 0 ? 0 : (nSkillLvl - 1) * pSkillRecord->Param[5] + pSkillRecord->Param[4];
-    sBaalWaveParam.nDistance = nDistanceValue;
+    sBaalWaveParam.nDistance = GetLinearParam56Inline(eSkill, nSkillLvl);
     SkillsServer::SKILLS_ForEachUnitBaalWave(pGame, &sBaalWaveParam);
     return 1;
 }
