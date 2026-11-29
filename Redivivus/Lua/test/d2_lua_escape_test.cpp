@@ -352,11 +352,16 @@ static void BillingTests() {
     Check(D2LuaRt_IsFaulted(pRt, "gamma") && !D2LuaRt_IsFaulted(pRt, "alpha"),
           "a handler the core calls for an event alpha's call raised: the handler's mod is faulted, not alpha");
     CheckLogged("(in a call that entered through mod 'alpha', which stays enabled)", "  the log names who was charged and who entered");
-    // Time in the core on evil's behalf is evil's.
+    // Time in the core on evil's behalf is evil's. The section lasts three budgets: the watchdog
+    // dates an entry only when it looks (every quarter budget), and a loaded machine may run it
+    // late, so a section just past one budget can end before it is seen. Three budgets leave two
+    // for that; a section the watchdog never sees over budget is still a failure.
     ClearLog();
-    TestRun(pRt, 1, "evil", "require('redivivus:test').probe.criticalSection(" "400" ")");
+    char szSection[96];
+    snprintf(szSection, sizeof(szSection), "require('redivivus:test').probe.criticalSection(%d)", (int)kTestBudgetMs * 3);
+    TestRun(pRt, 1, "evil", szSection);
     Check(D2LuaRt_IsFaulted(pRt, "evil") && Logged("mod 'evil' ran past its time budget") && !D2LuaRt_IsFaulted(pRt, "beta"),
-          "core work done for a mod (a 400 ms core section, budget 250) is billed to that mod");
+          "core work done for a mod (a core section of three budgets) is billed to that mod");
     D2LuaRt_Destroy(pRt);
 }
 
