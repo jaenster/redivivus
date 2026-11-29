@@ -14618,39 +14618,33 @@ void __fastcall AITHINK_Fn1_BaalTaunt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 
 // 1.14d mac: 002b06ac
 void __fastcall AITHINK_Fn1_BaalTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    uint32_t nRoll;
-    uint32_t nModulo;
-    int bEngagedInCombat;
-    D2MonStatsTxt* pMonStats;
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (pOwner) {
-      BOOL bOwnerDead;
-      bOwnerDead = UNIT::SUnit::CheckForModeZeroDeath(pOwner);
-      if (!bOwnerDead) {
-        pOwner = pAiParam->pTarget;
-        bEngagedInCombat = pAiParam->bEngagedInCombat;
-        pMonStats = pAiParam->pMonStats;
-        if (!pAiParam->pMonsterAiGeneral->dwArg2) {
-          nModulo = (uint32_t)pMonStats->aip[2][pGame->nDifficulty];
-          nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nModulo);
-          pAiParam->pMonsterAiGeneral->dwArg2 = pGame->dwGameFrame + (nRoll + nModulo) * 0x19;
-        }
-        if (pGame->dwGameFrame <= pAiParam->pMonsterAiGeneral->dwArg2) {
-          if (bEngagedInCombat) {
-            nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-            if ((int)nRoll < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-              AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pOwner);
-              return;
-            }
-          }
-
-          PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[1][pGame->nDifficulty]);
-          return;
-        }
-      }
+    if (!pOwner || UNIT::SUnit::CheckForModeZeroDeath(pOwner)) {
+      UNIT::SUnitDmg::SERVER_KillMonster(pGame, pUnit, nullptr, 1);
+      return;
     }
 
-    UNIT::SUnitDmg::SERVER_KillMonster(pGame, pUnit, nullptr, 1);
+    D2UnitStrc* pTarget = pAiParam->pTarget;
+    int bEngagedInCombat = pAiParam->bEngagedInCombat;
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    if (!pAiParam->pMonsterAiGeneral->dwArg2) {
+      uint32_t nDuration = (uint32_t)pMonStats->aip[2][pGame->nDifficulty];
+      uint32_t nFrames = (D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nDuration) + nDuration) * 25;
+      pAiParam->pMonsterAiGeneral->dwArg2 = pGame->dwGameFrame + nFrames;
+    }
+
+    if (pGame->dwGameFrame > pAiParam->pMonsterAiGeneral->dwArg2) {
+      UNIT::SUnitDmg::SERVER_KillMonster(pGame, pUnit, nullptr, 1);
+      return;
+    }
+
+    if (bEngagedInCombat && (int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
+      AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+      return;
+    }
+
+    PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[1][pGame->nDifficulty]);
 }
 
 // 1.14d mac: 002b07e8
