@@ -354,50 +354,46 @@ static BOOL __stdcall RENDERER_D3D_InitializeDevice(int nResolutionMode, HWND hW
     static unsigned int gdwD3DLocalTextureAvailableMemory; D2_STATIC_GUARD_BSS(gdwD3DLocalTextureAvailableMemory, "D2Direct3D::Renderer::RENDERER_D3D_InitializeDevice::gdwD3DLocalTextureAvailableMemory");
     static unsigned int gdwD3DAgpTextureAvailableMemory; D2_STATIC_GUARD_BSS(gdwD3DAgpTextureAvailableMemory, "D2Direct3D::Renderer::RENDERER_D3D_InitializeDevice::gdwD3DAgpTextureAvailableMemory");
 
-    char* szErrorMsg;
-    DDSURFACEDESC2 ddsurfacedesc;
-    D3DVIEWPORT sViewport;
     if (g_bDeviceInitialized) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);
       exit(-1);
     }
-    if (!nResolutionMode) {
-      RENDERER_nWindowWidth = 0x280;
-      RENDERER_nWindowHeight = 0x1e0;
+
+    HRESULT nResult;
+    const char* szErrorMsg;
+    DDSURFACEDESC2 ddsurfacedesc;
+    DDSCAPS2 ddscaps;
+    D3DVIEWPORT sViewport;
+    gnGlideWindowHandle = hWnd;
+    if (nResolutionMode == 0) {
+      RENDERER_nWindowWidth = 640;
+      RENDERER_nWindowHeight = 480;
     } else {
       RENDERER_nWindowWidth = 800;
       RENDERER_nWindowHeight = 600;
-      g_bPerspectiveMode = 0;
-      switch (nResolutionMode) {
-        default:
-          {
-            goto setup_device;
-          }
-        case 2:
-          {
-            break;
-          }
-      }
+    }
+    switch (nResolutionMode) {
+      case 0:
+      case 2:
+        g_bPerspectiveMode = 1;
+        break;
+      default:
+        g_bPerspectiveMode = 0;
+        break;
     }
 
-    g_bPerspectiveMode = 1;
-    setup_device:
-    gnGlideWindowHandle = hWnd;
-    DWORD nResult = g_pDirectDraw7->lpVtbl->SetCooperativeLevel(g_pDirectDraw7, hWnd, 0x411);
+    nResult = g_pDirectDraw7->lpVtbl->SetCooperativeLevel(g_pDirectDraw7, hWnd, 0x411);
     if (nResult) {
       DIRECTD3D_LogError("SetCooperativeLevel failed!", nResult);
-      RENDERER_D3D_ReleaseDevice();
-      gnGlideWindowHandle = (HWND)0x0;
-      return 0;
+      goto fail;
     }
-
-    nResult = g_pDirectDraw7->lpVtbl->SetDisplayMode(g_pDirectDraw7, RENDERER_nWindowWidth, RENDERER_nWindowHeight, 0x20, 0, 0);
+    nResult = g_pDirectDraw7->lpVtbl->SetDisplayMode(g_pDirectDraw7, RENDERER_nWindowWidth, RENDERER_nWindowHeight, 32, 0, 0);
     if (nResult) {
       DIRECTD3D_LogError("SetDisplayMode failed!", nResult);
       return 0;
     }
 
-    /* BOOL bRepaint for MoveWindow */ /* int nHeight for MoveWindow */ /* int nWidth for MoveWindow */ /* int Y for MoveWindow */ /* int X for MoveWindow */ /* HWND hWnd for MoveWindow */ MoveWindow(hWnd, 0, 0, RENDERER_nWindowWidth, RENDERER_nWindowHeight, 1);
+    MoveWindow(hWnd, 0, 0, RENDERER_nWindowWidth, RENDERER_nWindowHeight, 1);
     g_bDeviceInitialized = 1;
     g_bCutsceneModeActive = 0;
     ddsurfacedesc.dwSize = sizeof(ddsurfacedesc);
@@ -408,126 +404,111 @@ static BOOL __stdcall RENDERER_D3D_InitializeDevice(int nResolutionMode, HWND hW
     nResult = g_pDirectDraw7->lpVtbl->CreateSurface(g_pDirectDraw7, &ddsurfacedesc, (void**)&g_pD3DSurfaceBackbuffer, nullptr);
     if (nResult) {
       DIRECTD3D_LogError("CreateSurface failed!", nResult);
-      RENDERER_D3D_ReleaseDevice();
-      gnGlideWindowHandle = (HWND)0x0;
-      return 0;
+      goto fail;
     }
 
-    DDSCAPS2 iidData2;
-    memset(&iidData2, 0, sizeof(iidData2));
-    iidData2.dwCaps = 4;
-    nResult = g_pD3DSurfaceBackbuffer->lpVtbl->GetAttachedSurface(g_pD3DSurfaceBackbuffer, &iidData2, (void**)&D3DSurfaceSecondary);
+    memset(&ddscaps, 0, sizeof(ddscaps));
+    ddscaps.dwCaps = 4;
+    nResult = g_pD3DSurfaceBackbuffer->lpVtbl->GetAttachedSurface(g_pD3DSurfaceBackbuffer, &ddscaps, (void**)&D3DSurfaceSecondary);
     if (nResult) {
       DIRECTD3D_LogError("GetAttachedSurface failed!", nResult);
-      RENDERER_D3D_ReleaseDevice();
-      gnGlideWindowHandle = (HWND)0x0;
-      return 0;
+      goto fail;
     }
     if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[4]) {
       nResult = g_pD3DSurfaceBackbuffer->lpVtbl->QueryInterface(g_pD3DSurfaceBackbuffer, (GUID*)gszRendererD3DDeviceInitializationCode, (void**)&g_pDDGammaControl);
       if (nResult) {
         DIRECTD3D_LogError("Failed to get gamma control interface!", nResult);
-        RENDERER_D3D_ReleaseDevice();
-        gnGlideWindowHandle = (HWND)0x0;
-        return 0;
+        goto fail;
       }
-
       nResult = g_pDDGammaControl->lpVtbl->GetGammaRamp(g_pDDGammaControl, 0, g_OriginalGammaRamp);
       if (nResult) {
         DIRECTD3D_LogError("Failed to get original gamma ramp", nResult);
-        RENDERER_D3D_ReleaseDevice();
-        gnGlideWindowHandle = (HWND)0x0;
-        return 0;
+        goto fail;
       }
     }
 
     nResult = g_pDirect3D7->lpVtbl->CreateDevice(g_pDirect3D7, &IID_IDirect3DHALDevice, D3DSurfaceSecondary, &g_pD3DDevice, nullptr);
     if (nResult) {
       szErrorMsg = "Failed to create D3D device!";
-    } else {
-      nResult = g_pDirect3D7->lpVtbl->CreateViewport(g_pDirect3D7, &g_pD3DViewport, nullptr);
+      goto fail_d3d;
+    }
+    nResult = g_pDirect3D7->lpVtbl->CreateViewport(g_pDirect3D7, &g_pD3DViewport, nullptr);
+    if (nResult) {
+      szErrorMsg = "Failed to create viewport!";
+      goto fail_d3d;
+    }
+    nResult = g_pD3DDevice->lpVtbl->AddViewport(g_pD3DDevice, g_pD3DViewport);
+    if (nResult) {
+      szErrorMsg = "Failed to add viewport to device!";
+      goto fail_d3d;
+    }
+
+    memset(&sViewport, 0, sizeof(sViewport));
+    sViewport.dwSize = sizeof(sViewport);
+    sViewport.dwX = 0;
+    sViewport.dwY = 0;
+    sViewport.dwWidth = RENDERER_nWindowWidth;
+    sViewport.dwHeight = RENDERER_nWindowHeight;
+    sViewport.dvScaleX = 0.0f;
+    sViewport.dvScaleY = 0.0f;
+    sViewport.dvMaxX = (float)sViewport.dwWidth;
+    sViewport.dvMaxY = (float)sViewport.dwHeight;
+    sViewport.dvMinZ = 0.0f;
+    sViewport.dvMaxZ = 1.0f;
+    nResult = g_pD3DViewport->lpVtbl->SetViewport2(g_pD3DViewport, &sViewport);
+    if (nResult) {
+      szErrorMsg = "SetViewport failed!";
+      goto fail_d3d;
+    }
+    nResult = g_pD3DDevice->lpVtbl->SetCurrentViewport(g_pD3DDevice, g_pD3DViewport);
+    if (nResult) {
+      szErrorMsg = "SetCurrentViewport failed!";
+      goto fail_d3d;
+    }
+
+    memset(&ddscaps, 0, sizeof(ddscaps));
+    ddscaps.dwCaps = 0x5000;
+    nResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &ddscaps, (DWORD*)&gdwD3DTextureAvailableMemory, (DWORD*)&bD3DDeviceInitialized);
+    if (nResult) {
+      DIRECTD3D_LogError("Failed to get available texture memory", nResult);
+    }
+    memset(&ddscaps, 0, sizeof(ddscaps));
+    ddscaps.dwCaps = 0x10005000;
+    nResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &ddscaps, (DWORD*)&gdwD3DLocalTextureAvailableMemory, (DWORD*)&g_nVideoMemoryTotal);
+    if (nResult) {
+      DIRECTD3D_LogError("Failed to get available local texture memory", nResult);
+    }
+    if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[1]) {
+      memset(&ddscaps, 0, sizeof(ddscaps));
+      ddscaps.dwCaps = 0x20005000;
+      nResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &ddscaps, (DWORD*)&gdwD3DAgpTextureAvailableMemory, (DWORD*)&g_nVideoMemoryFree);
       if (nResult) {
-        szErrorMsg = "Failed to create viewport!";
-      } else {
-        nResult = g_pD3DDevice->lpVtbl->AddViewport(g_pD3DDevice, g_pD3DViewport);
-        if (nResult) {
-          szErrorMsg = "Failed to add viewport to device!";
-        } else {
-          memset(&sViewport, 0, sizeof(sViewport));
-          sViewport.dvScaleX = 0.0;
-          sViewport.dvScaleY = 0.0;
-          sViewport.dvMaxX = (float)RENDERER_nWindowWidth;
-          sViewport.dwSize = 0x2c;
-          sViewport.dwX = 0;
-          sViewport.dwY = 0;
-          sViewport.dwWidth = RENDERER_nWindowWidth;
-          sViewport.dwHeight = RENDERER_nWindowHeight;
-          if (RENDERER_nWindowWidth < 0) {
-            sViewport.dvMaxX += 4294967296.0;
-          }
-
-          sViewport.dvMaxY = (float)RENDERER_nWindowHeight;
-          if (RENDERER_nWindowHeight < 0) {
-            sViewport.dvMaxY += 4294967296.0;
-          }
-
-          sViewport.dvMinZ = 0.0;
-          sViewport.dvMaxZ = 1.0;
-          nResult = g_pD3DViewport->lpVtbl->SetViewport2(g_pD3DViewport, &sViewport);
-          if (nResult) {
-            szErrorMsg = "SetViewport failed!";
-          } else {
-            nResult = g_pD3DDevice->lpVtbl->SetCurrentViewport(g_pD3DDevice, g_pD3DViewport);
-            if (!nResult) {
-              memset(&iidData2, 0, sizeof(iidData2));
-              iidData2.dwCaps = 0x5000;
-              nResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &iidData2, (DWORD*)&gdwD3DTextureAvailableMemory, (DWORD*)&bD3DDeviceInitialized);
-              if (nResult) {
-                DIRECTD3D_LogError("Failed to get available texture memory", nResult);
-              }
-
-              memset(&iidData2, 0, sizeof(iidData2));
-              iidData2.dwCaps = 0x10005000;
-              nResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &iidData2, (DWORD*)&gdwD3DLocalTextureAvailableMemory, (DWORD*)&g_nVideoMemoryTotal);
-              if (nResult) {
-                DIRECTD3D_LogError("Failed to get available local texture memory", nResult);
-              }
-              if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[1]) {
-                memset(&iidData2, 0, sizeof(iidData2));
-                iidData2.dwCaps = 0x20005000;
-                nResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &iidData2, (DWORD*)&gdwD3DAgpTextureAvailableMemory, (DWORD*)&g_nVideoMemoryFree);
-                if (nResult) {
-                  DIRECTD3D_LogError("Failed to get available AGP texture memory", nResult);
-                }
-              }
-
-              g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x1d, 0);
-              g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x16, 1);
-              g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 4, 0);
-              g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 7, 0);
-              g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0xe, 0);
-              g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x1a, 1);
-              g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x19, 6);
-              g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x18, 0);
-              g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 0xc, 3);
-              RENDERER_D3D_SetTextureFilterMode(1);
-              g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 2, 2);
-              g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 3, 0);
-              g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 5, 2);
-              g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 6, 0);
-              RENDERER_D3D_AllocateTextureCaches();
-              d3dFloorCache::D3D_CreateSystemMemoryTexturesForTiles();
-              RENDERER_D3D_InitGroundTileCache();
-              return 1;
-            }
-
-            szErrorMsg = "SetCurrentViewport failed!";
-          }
-        }
+        DIRECTD3D_LogError("Failed to get available AGP texture memory", nResult);
       }
     }
 
-    RENDERER_DIRECT3D_ErrorLog(szErrorMsg, nResult);
+    g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x1d, 0);
+    g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x16, 1);
+    g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 4, 0);
+    g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 7, 0);
+    g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0xe, 0);
+    g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x1a, 1);
+    g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x19, 6);
+    g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x18, 0);
+    g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 0xc, 3);
+    RENDERER_D3D_SetTextureFilterMode(1);
+    g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 2, 2);
+    g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 3, 0);
+    g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 5, 2);
+    g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 6, 0);
+    RENDERER_D3D_AllocateTextureCaches();
+    d3dFloorCache::D3D_CreateSystemMemoryTexturesForTiles();
+    RENDERER_D3D_InitGroundTileCache();
+    return 1;
+
+fail_d3d:
+    RENDERER_DIRECT3D_ErrorLog((char*)szErrorMsg, nResult);
+fail:
     RENDERER_D3D_ReleaseDevice();
     gnGlideWindowHandle = (HWND)0x0;
     return 0;
