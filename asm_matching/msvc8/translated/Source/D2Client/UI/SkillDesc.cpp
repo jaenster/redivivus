@@ -5388,7 +5388,7 @@ static void __stdcall SKILLDESC_DescLineD_AppendDuration(uint16_t * wszText, int
 }
 
 // 1.14d mac: 000e1644
-static BOOL __stdcall DamgeTypeToText(int32_t eDamageType, uint16_t wDmgTypeStringId, int32_t nMinDamage, int32_t nMaxDamage, uint16_t * wszText) {
+static BOOL __stdcall DamgeTypeToText(int32_t nMinDamage, uint16_t wDmgTypeStringId, int32_t nMaxDamage, uint16_t * wszText, int32_t eDamageType) {
     uint16_t wszNumBuf[32];
     char szFormattedA[32];
     for (int iFill = 0; iFill < 32; iFill++) {
@@ -5424,7 +5424,7 @@ static BOOL __stdcall SKILLDESC_DescLineA_AppendDamageType(D2UnitStrc * pUnit, u
       return 0;
     }
 
-    return DamgeTypeToText((uint32_t)pSkillsTxt->EType, wDmgTypeLocaleId, nMinDmg >> 8, nMaxDmg >> 8, wszText);
+    return DamgeTypeToText(nMinDmg >> 8, wDmgTypeLocaleId, nMaxDmg >> 8, wszText, (uint32_t)pSkillsTxt->EType);
 }
 
 static BOOL __stdcall SKILLDESC_DescLine32_MissileDamage(D2UnitStrc * pUnit, int32_t nLevel, int32_t nMissileId, uint16_t * wszText, uint16_t wDmgTypeLocaleId) {
@@ -5435,7 +5435,7 @@ static BOOL __stdcall SKILLDESC_DescLine32_MissileDamage(D2UnitStrc * pUnit, int
     }
 
     uint8_t byElemType = D2Common::Units::Missile::GetElemTypeFromMissileId(nMissileId);
-    return DamgeTypeToText((uint32_t)byElemType, wDmgTypeLocaleId, nMinElemDmg, nMaxElemDmg, wszText);
+    return DamgeTypeToText(nMinElemDmg, wDmgTypeLocaleId, nMaxElemDmg, wszText, (uint32_t)byElemType);
 }
 
 // 1.14d mac: 000e08a8
@@ -5927,7 +5927,7 @@ static BOOL __stdcall SKILLDESC_DescLine27_SkillElemCalc(D2UnitStrc * pUnit, uin
       nMaxDmgFinal = sMonStats.nA1MaxD + nMaxDmgFinal;
     }
 
-    DamgeTypeToText(0, 0x10a0, nMinDmgFinal, nMaxDmgFinal, pOutText);
+    DamgeTypeToText(nMinDmgFinal, 0x10a0, nMaxDmgFinal, pOutText, 0);
     return 1;
 }
 
@@ -6103,7 +6103,7 @@ BOOL __stdcall SKILLDESC_DescLine22_SkillSynergies(D2UnitStrc * pUnit, uint16_t 
       nMinDmgFinal += nMonStatIdx;
     }
 
-    DamgeTypeToText(0, 0x10a0, nMinDamage, nMinDmgFinal, wszText);
+    DamgeTypeToText(nMinDamage, 0x10a0, nMinDmgFinal, wszText, 0);
     return 1;
 }
 
@@ -6859,7 +6859,7 @@ BOOL __fastcall SKILLDESC_ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOut
         if ((uint16_t)nTextB != 0x1506) {
           D2Lang::Unicode::UNISYS::AppendToBuffer(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
         }
-        DamgeTypeToText((uint32_t)pSkillsTxt->EType, nTextA, nCalcA, nCalcB, pwszOutput);
+        DamgeTypeToText(nCalcA, nTextA, nCalcB, pwszOutput, (uint32_t)pSkillsTxt->EType);
         return 1;
       case 60:
         if (!nCalcB) {
