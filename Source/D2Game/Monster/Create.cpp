@@ -439,67 +439,58 @@ BOOL __fastcall SpawnMinions_ByPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 }; D2_STATIC_GUARD(POINT_ARRAY_006e2cf0, "D2Game::Monster::Create::SpawnMinions_ByPattern::POINT_ARRAY_006e2cf0");
 
-    D2UnitStrc* pMinion;
-    int32_t nClampedPattern;
-    D2UnknownCreateMonsterStrc sCreateMonsterParams;
-    int nPatternSlotBase;
-    int32_t nSpawnY;
     if (!pUnit) {
       return 0;
     }
-    if (nSpawnX < 0 || (nClampedPattern = nSpawnX , nSpawnX > 2)) {
-      nClampedPattern = 0;
-    }
-
-    BOOL bSpawnedAny = 0;
-    ::SGAMEDATA* pGameSaved = pGame;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    int nSpawnerGUID = pUnit->nUnitGUID;
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nSpawnX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nSpawnX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
+    if (nSpawnX < 0 || nSpawnX > 2) {
       nSpawnX = 0;
     }
 
-    eD2UnitType eUnitTypeY = pUnit->eUnitType;
-    if (eUnitTypeY == UNIT_OBJECT || (int)eUnitTypeY > 3 && (int)eUnitTypeY <= 5) {
-      nSpawnY = pUnit->pPath.pStaticPath->nPosY;
+    BOOL bSpawnedAny = 0;
+    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    int nSpawnerGUID = pUnit->nUnitGUID;
+    int nUnitX;
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      nUnitX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
-      nSpawnY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
+      nUnitX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
     } else {
-      nSpawnY = 0;
+      nUnitX = 0;
     }
 
-    uint32_t sNextSeed = D2_SeedRoll(&pUnit->sSeed);
-    int nRandSlot = sNextSeed % 6;
-    if (nMinionCount > 0) {
-      int nPatternEntryIdx;
-      nPatternSlotBase = nClampedPattern * 6;
-      do {
-        nPatternEntryIdx = nPatternSlotBase + nRandSlot;
-        nRandSlot = (nRandSlot + 5) % 6;
-        sCreateMonsterParams.nX = POINT_ARRAY_006e2cf0[nPatternEntryIdx].x + nSpawnX;
-        sCreateMonsterParams.nY = POINT_ARRAY_006e2cf0[nPatternEntryIdx].y + nSpawnY;
-        sCreateMonsterParams.nGUID = 0;
-        sCreateMonsterParams.pCoordList = 0;
-        sCreateMonsterParams.nSpawnRadius = -1;
-        sCreateMonsterParams.nFlags = wFlags;
-        sCreateMonsterParams.nClassId = nClassId;
-        sCreateMonsterParams.eMode = eMode;
-        sCreateMonsterParams.pRoom = pRoom;
-        sCreateMonsterParams.pGame = pGameSaved;
-        pMinion = CreateMonster(&sCreateMonsterParams);
-        if (pMinion) {
-          bSpawnedAny = 1;
-          Ai::AiGeneral::AssignMinionOwner(pGameSaved, pMinion, nSpawnerGUID, UNIT_MONSTER, 0, 0);
-          Ai::AiGeneral::AddMinionToList(pGameSaved, pUnit, pMinion);
-        }
+    int nUnitY;
+    eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      nUnitY = pUnit->pPath.pStaticPath->nPosY;
+    } else if (pUnit->pPath.pDynamicPath) {
+      nUnitY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
+    } else {
+      nUnitY = 0;
+    }
 
-        nMinionCount--;
-      } while (nMinionCount);
+    int nDirection = D2_SeedRoll(&pUnit->sSeed) % 6;
+    for (int i = 0; i < nMinionCount; i++) {
+      int nMinionX = nUnitX + POINT_ARRAY_006e2cf0[nSpawnX * 6 + nDirection].x;
+      int nMinionY = nUnitY + POINT_ARRAY_006e2cf0[nSpawnX * 6 + nDirection].y;
+      nDirection = (nDirection + 5) % 6;
+      D2UnknownCreateMonsterStrc sMonsterSpawnData;
+      sMonsterSpawnData.nGUID = 0;
+      sMonsterSpawnData.nClassId = nClassId;
+      sMonsterSpawnData.eMode = eMode;
+      sMonsterSpawnData.pRoom = pRoom;
+      sMonsterSpawnData.nSpawnRadius = -1;
+      sMonsterSpawnData.pGame = pGame;
+      sMonsterSpawnData.pCoordList = 0;
+      sMonsterSpawnData.nFlags = wFlags;
+      sMonsterSpawnData.nX = nMinionX;
+      sMonsterSpawnData.nY = nMinionY;
+      D2UnitStrc* pMinion = CreateMonster(&sMonsterSpawnData);
+      if (pMinion) {
+        bSpawnedAny = 1;
+        Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, nSpawnerGUID, UNIT_MONSTER, 0, 0);
+        Ai::AiGeneral::AddMinionToList(pGame, pUnit, pMinion);
+      }
     }
 
     return bSpawnedAny;
