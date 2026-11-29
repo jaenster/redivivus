@@ -12331,608 +12331,473 @@ int __fastcall AI_Monster_CastSkillOnTarget(::SGAMEDATA * pGame, D2UnitStrc * pU
 // Per-frame primary AI for the Assassin Shadow Master/Warrior pet (the non-init/main tick). Handles owner-follow leashing (runs back if too far from owner via AI_Pet_EvaluateMovementPriority), continues a queued multi-frame skill (dwArg0 countdown), and auto-applies passive/aura skills (aitype 1/6). Acquires a target (own target, owner's target, or a resurrectable corpse/minion found via AI_Baal_FindEnemyAndMinionCallback ForEach scan), then scores every owned skill by aitype/aibonus/reqlevel/resist/life% to build a candidate list, and casts the best one on the chosen target via AI_Monster_CastSkillOnTarget. Falls back to PlanNextAiMove on no action. Pure server-side AI think; no return.
 // 1.14d mac: 002aa9cf
 void __fastcall AITHINK_Fn1_ShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    BOOL bVar3;
-    int32_t nDistSqOrResult;
-    int nSkillScore;
-    D2UnitStrc* pTmpUnit;
-    D2SkillStrc* pDVar7;
-    eD2Skills eSkillScore;
-    BOOL eUnitState;
-    BOOL bIsDead;
-    uint32_t nRandRoll;
-    BOOL bHasTransformState;
-    uint32_t nFleeCheckRoll;
-    int32_t bFleeResult;
-    int nResistOrStat;
-    D2MissilesTxt* pMissileTxt;
-    eD2UnitType eTargetType;
-    D2MonStatsTxt* pMonsterData;
-    BOOL BVar8;
-    D2StatListExStrc* pStatList;
-    int nCastResult;
-    uint32_t uVar9;
-    BOOL bInMeleeRange;
-    D2SkillsTxt* pSkillTxt;
-    D2SeedStrc* pUnitSeed;
-    D2AiSkillCandidateStrc aSkillCandidates[48];
-    D2AiShadowMasterScanStrc minionScanParams;
-    eD2UnitStat eUnitStat;
-    short int nAiBonus;
-    int32_t nCastX;
-    short int nReqLevel;
-    int32_t nTargetY;
-    uint32_t sNewSeed;
-    D2MonStatsTxt* pDVar1;
-    pDVar1 = pAiParam->pMonStats;
-    int fCastResult;
-    fCastResult = pAiParam->nDistanceToTarget;
-    int nParam1;
-    nParam1 = pAiParam->bEngagedInCombat;
-    D2SkillListStrc* pSkillsList;
-    pSkillsList = pUnit->pSkillsList;
-    D2AiGeneralStrc* pDVar2;
-    pDVar2 = pAiParam->pMonsterAiGeneral;
+    D2MonStatsTxt* pMonStats;
+    pMonStats = pAiParam->pMonStats;
     D2UnitStrc* pTarget;
     pTarget = pAiParam->pTarget;
+    BOOL bInCombat;
+    bInCombat = pAiParam->bEngagedInCombat;
+    int nTargetDistance;
+    nTargetDistance = pAiParam->nDistanceToTarget;
+    D2AiGeneralStrc* pAiGeneral;
+    pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2SkillListStrc* pSkillsList;
+    pSkillsList = pUnit->pSkillsList;
+    D2SeedStrc* pSeed;
+    pSeed = &pUnit->sSeed;
     if (!pSkillsList) {
       PlanNextAiMove(pGame, pUnit, 100);
       return;
     }
 
-    D2UnitStrc* pOther;
-    pOther = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    D2UnitStrc* pOwner;
+    pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
-    if (pOther) {
-      nDistSqOrResult = GetDistanceBetween(pUnit, pOther);
-      nSkillScore = (int)pDVar1->aip[1][2];
-      if (nDistSqOrResult > nSkillScore * nSkillScore) {
-        nSkillScore = AI_Pet_EvaluateMovementPriority(pGame, pUnit, nullptr, pOther, nParam1, pAiParam, 0, 6);
-        if (nSkillScore) {
-          return;
-        }
-      }
-    }
-    if (pDVar2->dwArg0 > 0) {
-      pTmpUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-      if (pTmpUnit) {
-        pTarget = pTmpUnit;
-      }
-      if (!pTarget) {
-        pDVar2->dwArg0 = 0;
-        pDVar2->dwArg1 = 0;
-      } else {
-        pDVar2->dwArg0--;
-        nSkillScore = AI_Monster_CastSkillOnTarget(pGame, pOther, pUnit, pDVar2->dwArg1, nParam1, pTarget, 0, 0, pAiParam);
-        if (nSkillScore) {
-          return;
-        }
-      }
-    }
-    if (fCastResult > pDVar1->aip[1][1]) {
-      D2SkillStrc* pSkillStrc;
-      pTarget = 0;
-      try_self_buffs:
-      for (pDVar7 = D2Common::Skills::GetFirstSkill(pSkillsList); pDVar7; pDVar7 = D2Common::Skills::GetNext(pDVar7)) {
-        eSkillScore = D2Common::Skills::GetSkillId(pDVar7, ".\\Ai\\AiThink4.cpp", 0xd73);
-        if ((int)eSkillScore >= 0 && (int)eSkillScore < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-          pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillScore;
-          if (pSkillTxt) {
-            switch (pSkillTxt->aitype) {
-              case '\x01':
-                {
-                  if (pSkillTxt->aurastate > 0) {
-                    eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)pSkillTxt->aurastate);
-                    if (!eUnitState) {
-                      bHasTransformState = MONSTERAI_HasConflictingStateInGroup(pUnit, (int)pSkillTxt->aurastate);
-                      if (!bHasTransformState || (nFleeCheckRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) , (int)nFleeCheckRoll < 4)) {
-                        sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-                        if ((int)(sNewSeed % 100) < 0x3c) {
-                          pSkillStrc = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkillScore, -1);
-                          if (pSkillStrc) {
-                            nDistSqOrResult = D2Common::Skills::SKILLS_GetSkillWeaponClass(pUnit, pSkillStrc);
-                            if (nDistSqOrResult == 1 && !nParam1) {
-                              fCastResult = MONSTERAI_CommandRunToUnit(pGame, pUnit, nullptr, 4);
-                            } else {
-                              nTargetY = 0;
-                              nCastX = 0;
-                              pTmpUnit = 0;
-                              nDistSqOrResult = D2Common::Skills::SKILL_GetMode(pSkillStrc);
-                              fCastResult = SERVER_UNIT_CastSkill(pGame, pUnit, (uint8_t)nDistSqOrResult, eSkillScore, pTmpUnit, nCastX, nTargetY);
-                            }
-                            if (fCastResult) {
-                              return;
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-
-                  break;
-                }
-              case '\x06':
-                {
-                  pSkillStrc = D2Common::Units::GetLeftSkill(pUnit);
-                  if (!pSkillStrc) {
-                    sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-                    if ((int)(sNewSeed % 100) < 0x14) {
-                      D2Common::Skills::SelectSkillLeft(pUnit, eSkillScore, -1);
-                    }
-                  }
-
-                  break;
-                }
-            }
-          }
-        }
-      }
-    } else if (!pTarget) {
-      goto try_self_buffs;
-    }
-
-    D2UnitStrc* pSkillIter;
-    pSkillIter = 0;
-    if (pOther) {
-      pSkillIter = UNIT::SUnit::GetTargetEx(pGame, pOther);
-      pTmpUnit = pTarget;
-      if (pSkillIter) {
-        bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pSkillIter);
-        if (bIsDead || (nRandRoll = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pSkillIter) , pTmpUnit = pSkillIter , !nRandRoll)) {
-          pSkillIter = 0;
-          pTmpUnit = pTarget;
-        }
-      }
-
-      pTarget = pTmpUnit;
-      nDistSqOrResult = GetDistanceBetween(pUnit, pOther);
-      if (nDistSqOrResult <= 0x90) {
-        fCastResult = AI_Pet_EvaluateMovementPriority(pGame, pUnit, pTarget, pOther, nParam1, pAiParam, 0, 6);
-        if (fCastResult) {
-          return;
-        }
-      }
-    }
-    if (!pTarget) {
-      PlanNextAiMove(pGame, pUnit, 0x19);
-      return;
-    }
-
-    fCastResult = pAiParam->pMonsterAiGeneral->dwArg2;
-    if (fCastResult <= 1) {
-      fCastResult = 1;
-    }
-
-    fCastResult = (int)pDVar1->aip[2][pGame->nDifficulty] + fCastResult * -2;
-    if (fCastResult > 5) {
-      if (fCastResult >= 100) {
-        fCastResult = 100;
-      }
-    } else {
-      fCastResult = 5;
-    }
-    if (nParam1) {
-      nFleeCheckRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-      if ((int)nFleeCheckRoll < fCastResult) {
-        fCastResult = AI_Monster_CastSkillOnTarget(pGame, pOther, pUnit, SKILL_Attack, nParam1, pTarget, 0, 0, pAiParam);
-        if (fCastResult) {
-          return;
-        }
-      }
-    }
-
-    minionScanParams.pNearestEnemy = 0;
-    minionScanParams.nCloseEnemyCount = 0;
-    minionScanParams.pOwnerNearestEnemy = 0;
-    minionScanParams.nOwnerCloseEnemyCount = 0;
-    minionScanParams.nInRangeCount = 0;
-    minionScanParams.nMinionCount = 0;
-    minionScanParams.pResurrectTarget = 0;
-    minionScanParams.pOwner = pOther;
-    minionScanParams.nNearestEnemyDist = 0x7fffffff;
-    minionScanParams.nOwnerNearestEnemyDist = 0x7fffffff;
-    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&minionScanParams, (fpMonsterAiForEach)AI_ShadowMaster_ScanCallback, 1);
-    pTmpUnit = minionScanParams.pResurrectTarget;
-    if (!nParam1) {
-      if (pSkillIter || (pSkillIter = minionScanParams.pOwnerNearestEnemy , minionScanParams.pOwnerNearestEnemy != 0) || minionScanParams.pResurrectTarget && (nDistSqOrResult = GetDistanceBetween(pUnit, minionScanParams.pResurrectTarget) , pSkillIter = pTmpUnit , nDistSqOrResult < 0x400)) {
-        pTarget = pSkillIter;
-      }
-
-      nFleeCheckRoll = MONSTERAI_IsValidResurrectionTarget(pUnit, pTarget);
-      if (!nFleeCheckRoll) {
-        pTmpUnit = Ai::AiGeneral::GetOwnerUnit(pTarget);
-        if (pTmpUnit) {
-          bHasTransformState = UNIT::SUnit::CheckForModeZeroDeath(pTmpUnit);
-          if (!bHasTransformState) {
-            nDistSqOrResult = GetDistanceBetween(pUnit, pTmpUnit);
-            if (nDistSqOrResult < 0x400) {
-              pTarget = pTmpUnit;
-            }
-          }
-        }
-      }
-    }
-
-    nDistSqOrResult = D2Common::Units::GetCurrentLifePercentage(pUnit);
-    nCastX = GetDistanceBetween(pUnit, pTarget);
-    if (pDVar1->aip[0][2] <= 0) {
-      bVar3 = FALSE;
-    } else {
-      bHasTransformState = D2Common::DATATBLS::ItemStats::STATES_HasPgsvFlagState(pUnit);
-      bVar3 = TRUE;
-      if (!bHasTransformState) {
-        bVar3 = FALSE;
-      }
-    }
-
-    bHasTransformState = D2Common::Units::TestCollisionWithUnit(pUnit, pTarget, 4);
-    int32_t nMinionCount;
-    nMinionCount = minionScanParams.nMinionCount;
-    int32_t iVar6;
-    iVar6 = minionScanParams.nInRangeCount;
-    int32_t iVar5;
-    iVar5 = minionScanParams.nOwnerCloseEnemyCount;
-    pTmpUnit = minionScanParams.pOwnerNearestEnemy;
-    int32_t iVar4;
-    iVar4 = minionScanParams.nCloseEnemyCount;
-    nTargetY = minionScanParams.nNearestEnemyDist;
-    if (3 < minionScanParams.nCloseEnemyCount) {
-      nFleeCheckRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 0x20);
-      if ((int)nFleeCheckRoll < iVar4 * 2) {
-        if (pOther) {
-          bFleeResult = GetDistanceBetween(pUnit, pOther);
-          if (bFleeResult > 0x24) {
-            MONSTERAI_CommandRunToUnitDirect(pGame, pUnit, pOther);
-            return;
-          }
-        }
-
-        bFleeResult = MONSTERAI_CommandRunAwayFromUnit(pGame, pUnit, pTarget, 8, 1);
-        if (bFleeResult) {
-          return;
-        }
-      }
-    }
-
-    nFleeCheckRoll = (uint32_t)pDVar1->aip[1][0];
-    int nTransformBonusAccum;
-    nTransformBonusAccum = 0;
-    aSkillCandidates[0].eSkillId = SKILL_Attack;
-    aSkillCandidates[0].nScore = 0;
-    aSkillCandidates[0].nUnused0C = 0;
-    aSkillCandidates[0].nUnused10 = 0;
-    int nSkillCandidateCount;
-    nSkillCandidateCount = 1;
-    aSkillCandidates[0].pTarget = pTarget;
-    D2SkillStrc* pSkillList;
-    pSkillList = D2Common::Skills::GetFirstSkill(pSkillsList);
-    if (pSkillList) {
-      do {
-        eSkillScore = D2Common::Skills::GetSkillId(pSkillList, ".\\Ai\\AiThink4.cpp", 0xe3d);
-        fCastResult = D2Common::Skills::GetSkillLevel(pUnit, pSkillList, 1);
-        if ((int)eSkillScore >= 0) {
-          if ((int)eSkillScore < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-            pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillScore;
-            if (pSkillTxt) {
-              nAiBonus = pSkillTxt->aibonus;
-              pSkillIter = pTarget;
-              nReqLevel = pSkillTxt->reqlevel;
-              nSkillScore = 0;
-              nCastResult = 0;
-              switch (pSkillTxt->EType) {
-                case ELEMENTAL_NONE:
-                  eUnitStat = UNITSTAT_damageresist;
-                break;
-                case ELEMENTAL_FIRE:
-                  eUnitStat = UNITSTAT_fireresist;
-                break;
-                case ELEMENTAL_LIGHTNING:
-                  eUnitStat = UNITSTAT_lightresist;
-                break;
-                case ELEMENTAL_COLD:
-
-                case ELEMENTAL_FREEZE:
-                  eUnitStat = UNITSTAT_coldresist;
-                break;
-                case ELEMENTAL_POISON:
-                  eUnitStat = UNITSTAT_poisonresist;
-                break;
-                default:
-                  goto score_skill;
-                case ELEMENTAL_MAGIC:
-                  eUnitStat = UNITSTAT_magicresist;
-                break;
-              }
-
-              nCastResult = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, eUnitStat, 0);
-              score_skill:
-              nCastResult = (int)((uint64_t)((int64_t)nCastResult * -0x66666667) >> 0x20);
-              fCastResult = (int)nAiBonus + nReqLevel / 4 + fCastResult + ((nCastResult >> 2) - (nCastResult >> 0x1f));
-              if (!false) {
-                switch (pSkillTxt->aitype) {
-                  case '\x01':
-                    if (pSkillTxt->aurastate > 0 && (BVar8 = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)pSkillTxt->aurastate) , !BVar8)) {
-                      break;
-                    }
-                  if (nTargetY <= 0x19) {
-                    fCastResult += -6;
-                  }
-
-                  BVar8 = MONSTERAI_HasConflictingStateInGroup(pUnit, (int)pSkillTxt->aurastate);
-                  if (BVar8) {
-                    fCastResult += -10;
-                  } else {
-                    fCastResult += 10;
-                  }
-
-                  uVar9 = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nFleeCheckRoll);
-                  pSkillIter = pUnit;
-                  nSkillScore = uVar9 + fCastResult;
-                  break;
-                  case '\x02':
-                    if ((pSkillTxt->aurastate <= 0 || (BVar8 = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)pSkillTxt->aurastate) , !BVar8)) && (pSkillTxt->auratargetstate <= 0 || (BVar8 = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, (int)pSkillTxt->auratargetstate) , !BVar8))) {
-                      if (nTargetY <= 0x19) {
-                        fCastResult += -10;
-                      }
-
-                      uVar9 = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nFleeCheckRoll);
-                      nSkillScore = uVar9 + fCastResult;
-                      break;
-                    }
-                  break;
-                  case '\x03':
-                    if (nMinionCount > 5) {
-                      fCastResult += nMinionCount * -2;
-                    }
-                  if (nTargetY <= 0x19) {
-                    fCastResult += -7;
-                  }
-                  if (iVar6 < 3) {
-                    fCastResult += -10;
-                  }
-
-                  uVar9 = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nFleeCheckRoll);
-                  nSkillScore = iVar6 * 3 - 9 + uVar9 + fCastResult;
-                  break;
-                  case '\x04':
-                    nCastResult = (int)pDVar1->aip[0][0];
-                  if (nCastX > nCastResult * nCastResult) {
-                    fCastResult += -10;
-                  }
-
-                  fCastResult += pDVar1->aip[0][1];
-                  if (nParam1 || nCastX <= 0x19) {
-                    fCastResult += 10;
-                  }
-                  if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
-                    if (pSkillTxt->aurastate > 0) {
-                      BVar8 = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)pSkillTxt->aurastate);
-                      if (BVar8) {
-                        pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->aurastate);
-                        if (pStatList) {
-                          nResistOrStat = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, (int)pSkillTxt->aurastat[0], 0);
-                          nTransformBonusAccum += nResistOrStat;
-                          if (nResistOrStat >= 3) {
-                            break;
-                          }
-                        }
-                      }
-                    }
-
-                    fCastResult += pDVar1->aip[0][2];
-                  } else {
-                    if (pDVar1->aip[0][2] <= 0 || bVar3) {
-                      fCastResult = fCastResult + 3 + nTransformBonusAccum * 4;
-                    } else {
-                      fCastResult += -10;
-                    }
-                  }
-
-                  uVar9 = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nFleeCheckRoll);
-                  nSkillScore = uVar9 + fCastResult;
-                  break;
-                  case '\x05':
-                    if (!bHasTransformState && (pSkillTxt->srvmissile[0] >= 0 || pSkillTxt->srvmissile[1] < 0 || (pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById((int)pSkillTxt->srvmissile[1]) , !pMissileTxt || (nCastResult = pMissileTxt->Range - 1 , nCastX < nCastResult * nCastResult)))) {
-                      if (nTargetY < 0x1a) {
-                        fCastResult += -5;
-                      }
-                      if (nCastX < 0x1a) {
-                        fCastResult += -5;
-                      }
-                      if (bVar3) {
-                        fCastResult += -5;
-                      }
-
-                      uVar9 = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nFleeCheckRoll);
-                      nSkillScore = uVar9 + fCastResult;
-                      break;
-                    }
-                  break;
-                  case '\x06':
-                    pDVar7 = D2Common::Units::GetLeftSkill(pUnit);
-                  if (!pDVar7) {
-                    uVar9 = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-                    if ((int)uVar9 < 0x14) {
-                      D2Common::Skills::SelectSkillLeft(pUnit, eSkillScore, -1);
-                    }
-                  } else {
-                    uVar9 = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-                    if ((int)uVar9 < 6) {
-                      D2Common::Skills::SelectSkillLeft(pUnit, eSkillScore, -1);
-                    }
-                  }
-
-                  break;
-                  case '\a':
-                    pUnitSeed = &pUnit->sSeed;
-                  uVar9 = D2Common::Seed::UNIT_GetModuloFromSeed(pUnitSeed, nFleeCheckRoll);
-                  if (nDistSqOrResult > 0x42) {
-                    nSkillScore = 0;
-                  } else {
-                    pSkillIter = 0;
-                    if (!pOther) {
-                      D2Common::Seed::UNIT_GetModuloFromSeed(pUnitSeed, 0x28);
-                      D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-                      D2Common::Seed::UNIT_GetModuloFromSeed(pUnitSeed, 0x28);
-                      D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-                    } else {
-                      D2Common::Units::GetXPosFromDynamicPathUnit(pOther);
-                      D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-                      D2Common::Units::GetXPosFromDynamicPathUnit(pOther);
-                      D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-                      D2Common::Units::GetXPosFromDynamicPathUnit(pOther);
-                      D2Common::Units::GetYPosFromDynamicPathUnit(pOther);
-                    }
-
-                    nSkillScore = uVar9 + fCastResult + 10;
-                    if (nDistSqOrResult < 0x2d) {
-                      nSkillScore = uVar9 + fCastResult + 0x14;
-                    }
-                  }
-
-                  break;
-                  case '\b':
-                    uVar9 = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nFleeCheckRoll);
-                  if (nDistSqOrResult > 0x42) {
-                    nSkillScore = 0;
-                  } else {
-                    nSkillScore = (uVar9 + fCastResult) * 2;
-                    pSkillIter = pUnit;
-                    if (nDistSqOrResult < 0x2d) {
-                      nSkillScore = (uVar9 + fCastResult) * 4;
-                    }
-                  }
-
-                  break;
-                  case '\v':
-                    if (!bHasTransformState && (pSkillTxt->srvmissile[0] >= 0 || pSkillTxt->srvmissile[1] < 0 || (pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById((int)pSkillTxt->srvmissile[1]) , !pMissileTxt || (nCastResult = pMissileTxt->Range - 1 , nCastX < nCastResult * nCastResult)))) {
-                      if (nTargetY < 0x1a) {
-                        fCastResult += -5;
-                      }
-                      if (nCastX < 0x1a) {
-                        fCastResult += -5;
-                      }
-                      if (bVar3) {
-                        fCastResult += -5;
-                      }
-
-                      uVar9 = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nFleeCheckRoll);
-                      nSkillScore = iVar6 * 3 + (uVar9 + fCastResult);
-                    }
-                  break;
-                  case '\f':
-                    eTargetType = D2Common::Units::GetType(pTarget);
-                  if (eTargetType != UNIT_MONSTER || (pMonsterData = ITEMS::ItemMode::GetMonsterData(pTarget) , pMonsterData && pMonsterData->aDrain[pGame->nDifficulty] >= 0x19)) {
-                    nCastResult = (int)pDVar1->aip[0][0];
-                    if (nCastX > nCastResult * nCastResult) {
-                      fCastResult += -10;
-                    }
-
-                    fCastResult += pDVar1->aip[0][1];
-                    if (nParam1 || nCastX <= 0x19) {
-                      fCastResult += 10;
-                    }
-                    if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2] && pSkillTxt->aurastate > 0) {
-                      BVar8 = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)pSkillTxt->aurastate);
-                      if (BVar8) {
-                        pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->aurastate);
-                        if (pStatList) {
-                          nCastResult = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, (int)pSkillTxt->aurastat[0], 0);
-                          nTransformBonusAccum += nCastResult;
-                          if (nCastResult >= 3) {
-                            break;
-                          }
-                        }
-                      }
-                    }
-
-                    uVar9 = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nFleeCheckRoll);
-                    nSkillScore = uVar9 + fCastResult;
-                    if (nDistSqOrResult < 0x4b) {
-                      nSkillScore += 8;
-                    }
-                    if (nDistSqOrResult < 0x32) {
-                      nSkillScore += 0xc;
-                    }
-                  }
-
-                  break;
-                  case '\r':
-                    nCastResult = nTransformBonusAccum;
-                  if (pDVar1->aip[0][2] > 0 && !bVar3) {
-                    nCastResult = -5;
-                  }
-
-                  fCastResult = fCastResult + pDVar1->aip[0][1] + nCastResult;
-                  if ((nDistSqOrResult < 0x32 || iVar4 > 3) && pTmpUnit && iVar5 < 4 && (bFleeResult = GetDistanceBetween(pUnit, pTmpUnit) , bFleeResult > 0x19)) {
-                    fCastResult += 0x14;
-                    pSkillIter = pTmpUnit;
-                  } else {
-                    if (nCastX < 0x19) {
-                      break;
-                    }
-                    if (nCastX > 0x144) {
-                      fCastResult += 10;
-                    }
-                  }
-
-                  uVar9 = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nFleeCheckRoll);
-                  nSkillScore = uVar9 + fCastResult;
-                }
-              }
-              if (nSkillScore > aSkillCandidates[nSkillCandidateCount - 1].nScore) {
-                aSkillCandidates[nSkillCandidateCount].eSkillId = eSkillScore;
-                aSkillCandidates[nSkillCandidateCount].pTarget = pSkillIter;
-                aSkillCandidates[nSkillCandidateCount].nScore = nSkillScore;
-                aSkillCandidates[nSkillCandidateCount].nUnused0C = 0;
-                aSkillCandidates[nSkillCandidateCount].nUnused10 = 0;
-                nSkillCandidateCount++;
-              }
-            }
-          }
-        }
-
-        pSkillList = D2Common::Skills::GetNext(pSkillList);
-      } while (pSkillList);
-
-      if (!nSkillCandidateCount) {
-        goto fallback_attack;
-      }
-    }
-
-    do {
-      nSkillCandidateCount--;
-      sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-      if (sNewSeed & 3) {
-        pTmpUnit = aSkillCandidates[nSkillCandidateCount].pTarget;
-        eSkillScore = aSkillCandidates[nSkillCandidateCount].eSkillId;
-        bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pTmpUnit, 0);
-        fCastResult = AI_Monster_CastSkillOnTarget(pGame, pOther, pUnit, eSkillScore, bInMeleeRange, pTmpUnit, aSkillCandidates[nSkillCandidateCount].nScore, aSkillCandidates[nSkillCandidateCount].nUnused0C, pAiParam);
-        if (fCastResult) {
-          pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkillScore);
-          if (!pSkillTxt) {
-            return;
-          }
-          if (pSkillTxt->srvdofunc != 0x13) {
-            return;
-          }
-
-          pDVar2->dwArg1 = eSkillScore;
-          pDVar2->dwArg0 = 0x19;
-          return;
-        }
-      }
-
-    } while (nSkillCandidateCount);
-
-    fallback_attack:
-    if (pTarget) {
-      bHasTransformState = D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0);
-      fCastResult = AI_Monster_CastSkillOnTarget(pGame, pOther, pUnit, SKILL_Attack, bHasTransformState, pTarget, 0, 0, pAiParam);
-      if (fCastResult) {
+    if (pOwner) {
+      int nOwnerDistance = GetDistanceBetween(pUnit, pOwner);
+      if (nOwnerDistance > pMonStats->aip[1][2] * pMonStats->aip[1][2] && AI_Pet_EvaluateMovementPriority(pGame, pUnit, nullptr, pOwner, bInCombat, pAiParam, 0, 6)) {
         return;
       }
     }
-    PlanNextAiMove(pGame, pUnit, 0xf);
+    if (pAiGeneral->dwArg0 > 0) {
+      D2UnitStrc* pCurrentTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+      if (pCurrentTarget) {
+        pTarget = pCurrentTarget;
+      }
+      if (!pTarget) {
+        pAiGeneral->dwArg0 = 0;
+        pAiGeneral->dwArg1 = 0;
+      } else {
+        --pAiGeneral->dwArg0;
+        if (AI_Monster_CastSkillOnTarget(pGame, pOwner, pUnit, (eD2Skills)pAiGeneral->dwArg1, bInCombat, pTarget, 0, 0, pAiParam)) {
+          return;
+        }
+      }
+    }
+    if (nTargetDistance > pMonStats->aip[1][1]) {
+      pTarget = nullptr;
+    }
+    if (!pTarget) {
+      for (D2SkillStrc* pSkill = D2Common::Skills::GetFirstSkill(pSkillsList); pSkill; pSkill = D2Common::Skills::GetNext(pSkill)) {
+        eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xd73);
+        D2SkillsTxt* pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+        if (pSkillTxt) {
+          switch (pSkillTxt->aitype) {
+            case 1:
+              if (pSkillTxt->aitype == 1 && pSkillTxt->aurastate > 0 && !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)pSkillTxt->aurastate)) {
+                if (!MONSTERAI_HasConflictingStateInGroup(pUnit, (eD2States)pSkillTxt->aurastate) || (int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 4) {
+                  if ((int)(D2_SeedRoll(&pUnit->sSeed) % 100) < 60) {
+                    D2SkillStrc* pUseSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkillId, -1);
+                    if (pUseSkill) {
+                      int bCommanded;
+                      if (D2Common::Skills::SKILLS_GetSkillWeaponClass(pUnit, pUseSkill) == 1) {
+                        if (!bInCombat) {
+                          bCommanded = MONSTERAI_CommandRunToUnit(pGame, pUnit, nullptr, 4);
+                        } else {
+                          bCommanded = SERVER_UNIT_CastSkill(pGame, pUnit, (uint8_t)D2Common::Skills::SKILL_GetMode(pUseSkill), eSkillId, nullptr, 0, 0);
+                        }
+                      } else {
+                        bCommanded = SERVER_UNIT_CastSkill(pGame, pUnit, (uint8_t)D2Common::Skills::SKILL_GetMode(pUseSkill), eSkillId, nullptr, 0, 0);
+                      }
+                      if (bCommanded) {
+                        return;
+                      }
+                    }
+                  }
+                }
+              }
+              break;
+            case 6:
+              if (!D2Common::Units::GetLeftSkill(pUnit) && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < 20) {
+                D2Common::Skills::SelectSkillLeft(pUnit, eSkillId, -1);
+              }
+              break;
+          }
+        }
+      }
+    }
+
+    D2UnitStrc* pOwnerTarget;
+    pOwnerTarget = nullptr;
+    if (pOwner) {
+      pOwnerTarget = UNIT::SUnit::GetTargetEx(pGame, pOwner);
+      if (pOwnerTarget) {
+        if (!UNIT::SUnit::CheckForModeZeroDeath(pOwnerTarget) && UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pOwnerTarget)) {
+          pTarget = pOwnerTarget;
+        } else {
+          pOwnerTarget = nullptr;
+        }
+      }
+      if (GetDistanceBetween(pUnit, pOwner) <= 144 && AI_Pet_EvaluateMovementPriority(pGame, pUnit, pTarget, pOwner, bInCombat, pAiParam, 0, 6)) {
+        return;
+      }
+    }
+    if (!pTarget) {
+      PlanNextAiMove(pGame, pUnit, 25);
+      return;
+    }
+
+    int nTurns;
+    nTurns = pAiParam->pMonsterAiGeneral->dwArg2;
+    if (nTurns <= 1) {
+      nTurns = 1;
+    }
+    int nAttackChance;
+    nAttackChance = pMonStats->aip[2][pGame->nDifficulty] - 2 * nTurns;
+    if (nAttackChance <= 5 || nAttackChance >= 100) {
+      if (nAttackChance <= 5) {
+        nAttackChance = 5;
+      } else {
+        nAttackChance = 100;
+      }
+    }
+    if (bInCombat && (int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < nAttackChance && AI_Monster_CastSkillOnTarget(pGame, pOwner, pUnit, SKILL_Attack, bInCombat, pTarget, 0, 0, pAiParam)) {
+      return;
+    }
+
+    D2AiShadowMasterScanStrc sScan;
+    memset(&sScan, 0, sizeof(sScan));
+    sScan.pOwner = pOwner;
+    sScan.nNearestEnemyDist = 0x7fffffff;
+    sScan.nOwnerNearestEnemyDist = 0x7fffffff;
+    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sScan, (fpMonsterAiForEach)AI_ShadowMaster_ScanCallback, 1);
+    if (!bInCombat) {
+      if (pOwnerTarget) {
+        pTarget = pOwnerTarget;
+      } else if (sScan.pOwnerNearestEnemy) {
+        pTarget = sScan.pOwnerNearestEnemy;
+      } else if (sScan.pResurrectTarget) {
+        D2UnitStrc* pResurrectTarget = sScan.pResurrectTarget;
+        if (GetDistanceBetween(pUnit, pResurrectTarget) < 1024) {
+          pTarget = pResurrectTarget;
+        }
+      }
+      if (!MONSTERAI_IsValidResurrectionTarget(pUnit, pTarget)) {
+        D2UnitStrc* pTargetOwner = Ai::AiGeneral::GetOwnerUnit(pTarget);
+        if (pTargetOwner && !UNIT::SUnit::CheckForModeZeroDeath(pTargetOwner) && GetDistanceBetween(pUnit, pTargetOwner) < 1024) {
+          pTarget = pTargetOwner;
+        }
+      }
+    }
+
+    int nLifePercent;
+    nLifePercent = D2Common::Units::GetCurrentLifePercentage(pUnit);
+    int nDistToTarget;
+    nDistToTarget = GetDistanceBetween(pUnit, pTarget);
+    BOOL bProgressive;
+    if (pMonStats->aip[0][2] > 0 && D2Common::DATATBLS::ItemStats::STATES_HasPgsvFlagState(pUnit)) {
+      bProgressive = TRUE;
+    } else {
+      bProgressive = FALSE;
+    }
+    BOOL bLineOfSight;
+    bLineOfSight = D2Common::Units::TestCollisionWithUnit(pUnit, pTarget, 4) == 0;
+    D2UnitStrc* pOwnerNearestEnemy;
+    pOwnerNearestEnemy = sScan.pOwnerNearestEnemy;
+    int nMinionCount;
+    nMinionCount = sScan.nMinionCount;
+    int nInRangeCount;
+    nInRangeCount = sScan.nInRangeCount;
+    int nCloseEnemyCount;
+    nCloseEnemyCount = sScan.nCloseEnemyCount;
+    int nNearestEnemyDist;
+    nNearestEnemyDist = sScan.nNearestEnemyDist;
+    int nOwnerCloseEnemyCount;
+    nOwnerCloseEnemyCount = sScan.nOwnerCloseEnemyCount;
+    if (nCloseEnemyCount > 3 && (int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 32) < 2 * nCloseEnemyCount) {
+      if (pOwner && GetDistanceBetween(pUnit, pOwner) > 36) {
+        MONSTERAI_CommandRunToUnitDirect(pGame, pUnit, pOwner);
+        return;
+      }
+      if (MONSTERAI_CommandRunAwayFromUnit(pGame, pUnit, pTarget, 8, 1)) {
+        return;
+      }
+    }
+
+    int nAuraStatBonus;
+    nAuraStatBonus = 0;
+    D2AiSkillCandidateStrc aSkillCandidates[48];
+    aSkillCandidates[0].eSkillId = SKILL_Attack;
+    aSkillCandidates[0].nScore = 0;
+    aSkillCandidates[0].pTarget = pTarget;
+    aSkillCandidates[0].nUnused0C = 0;
+    aSkillCandidates[0].nUnused10 = 0;
+    int nCandidateCount;
+    nCandidateCount = 1;
+    int nRandomRange;
+    nRandomRange = pMonStats->aip[1][0];
+    for (D2SkillStrc* pSkill = D2Common::Skills::GetFirstSkill(pSkillsList); pSkill; pSkill = D2Common::Skills::GetNext(pSkill)) {
+      eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xe3d);
+      int nResist = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+      D2SkillsTxt* pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+      if (pSkillTxt) {
+        D2UnitStrc* pSkillTarget = pTarget;
+        int nScore = 0;
+        int nBase = pSkillTxt->aibonus;
+        nBase += pSkillTxt->reqlevel / 4 + nResist;
+        nResist = 0;
+        switch (pSkillTxt->EType) {
+          case ELEMENTAL_NONE:
+            nResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_damageresist, 0);
+            break;
+          case ELEMENTAL_FIRE:
+            nResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_fireresist, 0);
+            break;
+          case ELEMENTAL_LIGHTNING:
+            nResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_lightresist, 0);
+            break;
+          case ELEMENTAL_COLD:
+          case ELEMENTAL_FREEZE:
+            nResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_coldresist, 0);
+            break;
+          case ELEMENTAL_POISON:
+            nResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_poisonresist, 0);
+            break;
+          case ELEMENTAL_MAGIC:
+            nResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_magicresist, 0);
+            break;
+        }
+        nBase += nResist / -10;
+        switch (pSkillTxt->aitype) {
+          case 1:
+            if (pSkillTxt->aurastate <= 0 || D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)pSkillTxt->aurastate)) {
+              if (nNearestEnemyDist <= 25) {
+                nBase -= 6;
+              }
+              if (MONSTERAI_HasConflictingStateInGroup(pUnit, (eD2States)pSkillTxt->aurastate)) {
+                nBase -= 10;
+              } else {
+                nBase += 10;
+              }
+              nScore = nBase + D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRandomRange);
+              pSkillTarget = pUnit;
+            }
+            break;
+          case 2:
+            if (pSkillTxt->aurastate <= 0 || !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)pSkillTxt->aurastate)) {
+              if (pSkillTxt->auratargetstate <= 0 || !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, (int)pSkillTxt->auratargetstate)) {
+                if (nNearestEnemyDist <= 25) {
+                  nBase -= 10;
+                }
+                nScore = nBase + D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRandomRange);
+              }
+            }
+            break;
+          case 3:
+            if (nMinionCount > 5) {
+              nBase += -2 * nMinionCount;
+            }
+            if (nNearestEnemyDist <= 25) {
+              nBase -= 7;
+            }
+            if (nInRangeCount < 3) {
+              nBase -= 10;
+            }
+            nScore = nBase + D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRandomRange) + 3 * (nInRangeCount - 3);
+            break;
+          case 4:
+            if (nDistToTarget > pMonStats->aip[0][0] * pMonStats->aip[0][0]) {
+              nBase -= 10;
+            }
+            nBase += pMonStats->aip[0][1];
+            if (bInCombat || nDistToTarget <= 25) {
+              nBase += 10;
+            }
+            if (pSkillTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[2]) {
+              D2StatListExStrc* pStatList = pSkillTxt->aurastate > 0 && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)pSkillTxt->aurastate) ? D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->aurastate) : nullptr;
+              if (pStatList) {
+                int nAuraStat = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, (int)pSkillTxt->aurastat[0], 0);
+                nAuraStatBonus += nAuraStat;
+                if (nAuraStat >= 3) {
+                  break;
+                }
+              }
+              nBase += pMonStats->aip[0][2];
+            } else if (pMonStats->aip[0][2] > 0 && !bProgressive) {
+              nBase -= 10;
+            } else {
+              nBase += 4 * nAuraStatBonus + 3;
+            }
+            nScore = nBase + D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRandomRange);
+            break;
+          case 5:
+            if (!bLineOfSight) {
+              break;
+            }
+            if (pSkillTxt->srvmissile[0] < 0) {
+              int nMissileId = pSkillTxt->srvmissile[1];
+              D2MissilesTxt* pMissileTxt = nMissileId < 0 ? nullptr : D2Common::DATATBLS::MissileTbls::GetMissleById(nMissileId);
+              if (pMissileTxt && nDistToTarget >= (pMissileTxt->Range - 1) * (pMissileTxt->Range - 1)) {
+                break;
+              }
+            }
+            if (nNearestEnemyDist <= 25) {
+              nBase -= 5;
+            }
+            if (nDistToTarget <= 25) {
+              nBase -= 5;
+            }
+            if (bProgressive) {
+              nBase -= 5;
+            }
+            nScore = nBase + D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRandomRange);
+            break;
+          case 6:
+            if (!D2Common::Units::GetLeftSkill(pUnit)) {
+              if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 20) {
+                D2Common::Skills::SelectSkillLeft(pUnit, eSkillId, -1);
+              }
+            } else {
+              if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 6) {
+                D2Common::Skills::SelectSkillLeft(pUnit, eSkillId, -1);
+              }
+            }
+            break;
+          case 7:
+            nScore = nBase + D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRandomRange);
+            if (nLifePercent > 66) {
+              nScore = 0;
+              break;
+            }
+            pSkillTarget = nullptr;
+            if (!pOwner) {
+              D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 40);
+              D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+              D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 40);
+              D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+            } else {
+              D2Common::Units::GetXPosFromDynamicPathUnit(pOwner);
+              D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+              D2Common::Units::GetXPosFromDynamicPathUnit(pOwner);
+              D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+              D2Common::Units::GetXPosFromDynamicPathUnit(pOwner);
+              D2Common::Units::GetYPosFromDynamicPathUnit(pOwner);
+            }
+            nScore += 10;
+            if (nLifePercent < 45) {
+              nScore += 10;
+            }
+            break;
+          case 8:
+            nScore = nBase + D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRandomRange);
+            if (nLifePercent > 66) {
+              nScore = 0;
+              break;
+            }
+            pSkillTarget = pUnit;
+            nScore *= 2;
+            if (nLifePercent < 45) {
+              nScore *= 2;
+            }
+            break;
+          case 11:
+            if (!bLineOfSight) {
+              break;
+            }
+            if (pSkillTxt->srvmissile[0] < 0) {
+              int nMissileId = pSkillTxt->srvmissile[1];
+              D2MissilesTxt* pMissileTxt = nMissileId < 0 ? nullptr : D2Common::DATATBLS::MissileTbls::GetMissleById(nMissileId);
+              if (pMissileTxt && nDistToTarget >= (pMissileTxt->Range - 1) * (pMissileTxt->Range - 1)) {
+                break;
+              }
+            }
+            if (nNearestEnemyDist <= 25) {
+              nBase -= 5;
+            }
+            if (nDistToTarget <= 25) {
+              nBase -= 5;
+            }
+            if (bProgressive) {
+              nBase -= 5;
+            }
+            nScore = nBase + D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRandomRange) + 3 * nInRangeCount;
+            break;
+          case 12:
+            if (D2Common::Units::GetType(pTarget) == UNIT_MONSTER) {
+              D2MonStatsTxt* pTargetMonStats = ITEMS::ItemMode::GetMonsterData(pTarget);
+              if (!pTargetMonStats || pTargetMonStats->aDrain[pGame->nDifficulty] < 25) {
+                break;
+              }
+            }
+            if (nDistToTarget > pMonStats->aip[0][0] * pMonStats->aip[0][0]) {
+              nBase -= 10;
+            }
+            nBase += pMonStats->aip[0][1];
+            if (bInCombat || nDistToTarget <= 25) {
+              nBase += 10;
+            }
+            if (pSkillTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[2]) {
+              D2StatListExStrc* pStatList = pSkillTxt->aurastate > 0 && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)pSkillTxt->aurastate) ? D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->aurastate) : nullptr;
+              if (pStatList) {
+                int nAuraStat = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, (int)pSkillTxt->aurastat[0], 0);
+                nAuraStatBonus += nAuraStat;
+                if (nAuraStat >= 3) {
+                  break;
+                }
+              }
+            }
+            nScore = nBase + D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRandomRange);
+            if (nLifePercent < 75) {
+              nScore += 8;
+            }
+            if (nLifePercent < 50) {
+              nScore += 12;
+            }
+            break;
+          case 13:
+            nBase += pMonStats->aip[0][1];
+            if (pMonStats->aip[0][2] > 0 && !bProgressive) {
+              nBase -= 5;
+            } else {
+              nBase += nAuraStatBonus;
+            }
+            if ((nLifePercent < 50 || nCloseEnemyCount > 3) && pOwnerNearestEnemy && nOwnerCloseEnemyCount < 4 && GetDistanceBetween(pUnit, pOwnerNearestEnemy) > 25) {
+              nBase += 20;
+              pSkillTarget = pOwnerNearestEnemy;
+            } else {
+              if (nDistToTarget < 25) {
+                break;
+              }
+              if (nDistToTarget > 324) {
+                nBase += 10;
+              }
+            }
+            nScore = nBase + D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRandomRange);
+            break;
+        }
+        if (nScore > aSkillCandidates[nCandidateCount - 1].nScore) {
+          aSkillCandidates[nCandidateCount].eSkillId = eSkillId;
+          aSkillCandidates[nCandidateCount].pTarget = pSkillTarget;
+          aSkillCandidates[nCandidateCount].nScore = nScore;
+          aSkillCandidates[nCandidateCount].nUnused0C = 0;
+          aSkillCandidates[nCandidateCount].nUnused10 = 0;
+          ++nCandidateCount;
+        }
+      }
+    }
+    while (nCandidateCount) {
+      --nCandidateCount;
+      if (D2_SeedRoll(&pUnit->sSeed) & 3) {
+        D2UnitStrc* pCastTarget = aSkillCandidates[nCandidateCount].pTarget;
+        eD2Skills eCastSkill = aSkillCandidates[nCandidateCount].eSkillId;
+        BOOL bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pCastTarget, 0);
+        if (AI_Monster_CastSkillOnTarget(pGame, pOwner, pUnit, eCastSkill, bInMeleeRange, pCastTarget, aSkillCandidates[nCandidateCount].nUnused0C, aSkillCandidates[nCandidateCount].nUnused10, pAiParam)) {
+          D2SkillsTxt* pCastSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eCastSkill);
+          if (pCastSkillTxt && pCastSkillTxt->srvdofunc == 0x13) {
+            pAiGeneral->dwArg1 = eCastSkill;
+            pAiGeneral->dwArg0 = 25;
+          }
+          return;
+        }
+      }
+    }
+    if (pTarget) {
+      BOOL bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0);
+      if (AI_Monster_CastSkillOnTarget(pGame, pOwner, pUnit, SKILL_Attack, bInMeleeRange, pTarget, 0, 0, pAiParam)) {
+        return;
+      }
+    }
+    PlanNextAiMove(pGame, pUnit, 15);
 }
 
 // 1.14d mac: 002ac17c
