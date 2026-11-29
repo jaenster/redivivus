@@ -125,11 +125,18 @@ static uint8_t BYTE_ARRAY_006e3138[80] = {
 
 namespace D2Game::SKILLS::SkillMonst {
 
+static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill) {
+    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill];
+    }
+
+    return nullptr;
+}
+
 // SrvStFunc 42: monster melee-hit skill state tick. If the caster is a player, delegates to Skills_SrvStFunc_32. Otherwise computes to-hit vs the target, rolls hit check, applies skill ResultFlags/HitFlags/HitClass on hit (with combat stat recalc), and calls DAMAGE_CalculateAndApplyDamage with flag 0x80.
 // 1.14d mac: 0025cd10
 BOOL __fastcall SKILLMONST_SrvStFn42_FireHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2DamageStrc sDamage;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = GetSkillsTxtInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -138,26 +145,26 @@ BOOL __fastcall SKILLMONST_SrvStFn42_FireHit(::SGAMEDATA * pGame, D2UnitStrc * p
     if (!pTarget) {
       return 0;
     }
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
-      BOOL BVar1;
-      BVar1 = SkillBar::SKILLBAR_SrvStFn32_StrikeWithAuraState(pGame, pUnit, eSkill, nSkillLvl);
-      return BVar1;
-    }
 
-    memset(&sDamage, 0, sizeof(sDamage));
-    sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl), 0);
-    if (sDamage.wResultFlags & 1U) {
-      sDamage.wResultFlags |= pSkillTxt->ResultFlags;
-      sDamage.dwHitFlags |= pSkillTxt->HitFlags;
-      if (pSkillTxt->HitClass) {
-        sDamage.dwHitClass = pSkillTxt->HitClass;
+    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
+      D2DamageStrc sDamage;
+      memset(&sDamage, 0, sizeof(sDamage));
+      sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl), 0);
+      if (sDamage.wResultFlags & 1) {
+        sDamage.wResultFlags |= pSkillTxt->ResultFlags;
+        sDamage.dwHitFlags |= pSkillTxt->HitFlags;
+        if (pSkillTxt->HitClass) {
+          sDamage.dwHitClass = pSkillTxt->HitClass;
+        }
+
+        Monsters::MONSTER_RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Skill1);
       }
 
-      Monsters::MONSTER_RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Skill1);
+      UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, 0x80);
+      return 1;
     }
 
-    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, 0x80);
-    return 1;
+    return SkillBar::SKILLBAR_SrvStFn32_StrikeWithAuraState(pGame, pUnit, eSkill, nSkillLvl);
 }
 
 // 1.14d mac: 0025ce78
