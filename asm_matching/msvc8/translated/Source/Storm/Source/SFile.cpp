@@ -3289,6 +3289,15 @@ D2ArchiveStrc * __fastcall SFILE_FreeArchiveRecord1(D2ArchiveStrc * pArchive, in
     return pArchive;
 }
 
+// TSLink<T>::Next and TSList<T>::IsEmpty (Storm.h): the link field holds a node only when positive.
+static inline StormLinkStrc * StormLinkNext(const StormLinkStrc * pLink) {
+    return (intptr_t)pLink->pNext > 0 ? (StormLinkStrc*)pLink->pNext : nullptr;
+}
+
+static inline BOOL StormListIsEmpty(const StormLinkedListStrc * pList) {
+    return !StormLinkNext(&pList->head);
+}
+
 uint32_t __stdcall SFILE_BuildDefaultOpenFlags() {
     uint32_t dwFlags = 0;
     if (gnSFileDirectAccessFlags & 1) {
@@ -3297,7 +3306,7 @@ uint32_t __stdcall SFILE_BuildDefaultOpenFlags() {
     if (gnSFileDirectAccessFlags & 2) {
       dwFlags |= 2;
     }
-    if ((gMpqArchiveList.head.pNext <= 0 || !gMpqArchiveList.head.pNext) && !gnSFileDirectAccessFlags) {
+    if (StormListIsEmpty(&gMpqArchiveList) && !gnSFileDirectAccessFlags) {
       dwFlags |= 1;
     }
 

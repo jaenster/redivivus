@@ -106,7 +106,7 @@ BOOL __fastcall SREG_InternalDeleteEntry(DWORD byFlags, char * pszSubKey, LPCSTR
 // @wasnamed SSTR_RegistryReadValue
 // @basis internal. NOT an exported Storm symbol: no such name on the 337-entry Storm 1.10b export table. Renamed only to correct the module prefix - this is SReg code, not SStr code. Register-convention worker shared by SRegLoadValue, SRegLoadString and SRegLoadData: RegQueryValueExA against HKCU then HKLM, returning the REG type and byte count to the caller, which is what interprets them.
 // @blizzard InternalLoadEntry (SREG.CPP)
-static BOOL __stdcall SREG_InternalLoadEntry(LPDWORD pdwType, LPBYTE pbData, char * pszSubKey, uint8_t byFlags, DWORD dwBufSize, LPCSTR szValueName, LPDWORD pdwDataLen) {
+static BOOL __stdcall SREG_InternalLoadEntry(char * pszSubKey, LPCSTR szValueName, uint8_t byFlags, LPDWORD pdwType, LPBYTE pbData, DWORD dwBufSize, LPDWORD pdwDataLen) {
     char szKeyPath[260];
     *pdwDataLen = 0;
     HKEY hKey;
@@ -120,32 +120,26 @@ static BOOL __stdcall SREG_InternalLoadEntry(LPDWORD pdwType, LPBYTE pbData, cha
 
     SSTR::SStrPack(szKeyPath, pszSubKey, 0x104);
     if (!(byFlags & 4)) {
-      /* PHKEY phkResult for RegOpenKeyExA */ /* REGSAM samDesired for RegOpenKeyExA */ /* DWORD ulOptions for RegOpenKeyExA */ /* LPCSTR lpSubKey for RegOpenKeyExA */ /* HKEY hKey for RegOpenKeyExA */ dwErrCode = RegOpenKeyExA(HKEY_CURRENT_USER, szKeyPath, 0, 0x20019, &hKey);
+      dwErrCode = RegOpenKeyExA(HKEY_CURRENT_USER, szKeyPath, 0, 0x20019, &hKey);
       if (!dwErrCode) {
-        /* LPDWORD lpcbData for RegQueryValueExA */ /* LPBYTE lpData for RegQueryValueExA */ /* LPDWORD lpType for RegQueryValueExA */ /* LPDWORD lpReserved for RegQueryValueExA */ *pdwDataLen = dwBufSize;
-        /* LPCSTR lpValueName for RegQueryValueExA */ /* HKEY hKey for RegQueryValueExA */ dwErrCode = RegQueryValueExA(hKey, szValueName, (LPDWORD)0x0, pdwType, pbData, pdwDataLen);
-        /* HKEY hKey for RegCloseKey */ RegCloseKey(hKey);
-        if (!dwErrCode) {
-          return 1;
-        }
+        *pdwDataLen = dwBufSize;
+        dwErrCode = RegQueryValueExA(hKey, szValueName, (LPDWORD)0x0, pdwType, pbData, pdwDataLen);
+        RegCloseKey(hKey);
       }
     }
-    if (!(byFlags & 1)) {
-      /* PHKEY phkResult for RegOpenKeyExA */ /* REGSAM samDesired for RegOpenKeyExA */ /* DWORD ulOptions for RegOpenKeyExA */ /* LPCSTR lpSubKey for RegOpenKeyExA */ /* HKEY hKey for RegOpenKeyExA */ dwErrCode = RegOpenKeyExA(HKEY_LOCAL_MACHINE, szKeyPath, 0, 0x20019, &hKey);
-      if (dwErrCode) {
-        goto fail;
+    if (dwErrCode && !(byFlags & 1)) {
+      dwErrCode = RegOpenKeyExA(HKEY_LOCAL_MACHINE, szKeyPath, 0, 0x20019, &hKey);
+      if (!dwErrCode) {
+        *pdwDataLen = dwBufSize;
+        dwErrCode = RegQueryValueExA(hKey, szValueName, (LPDWORD)0x0, pdwType, pbData, pdwDataLen);
+        RegCloseKey(hKey);
       }
-
-      /* LPDWORD lpcbData for RegQueryValueExA */ /* LPBYTE lpData for RegQueryValueExA */ /* LPDWORD lpType for RegQueryValueExA */ /* LPDWORD lpReserved for RegQueryValueExA */ *pdwDataLen = dwBufSize;
-      /* LPCSTR lpValueName for RegQueryValueExA */ /* HKEY hKey for RegQueryValueExA */ dwErrCode = RegQueryValueExA(hKey, szValueName, (LPDWORD)0x0, pdwType, pbData, pdwDataLen);
-      /* HKEY hKey for RegCloseKey */ RegCloseKey(hKey);
     }
     if (!dwErrCode) {
       return 1;
     }
 
-    fail:
-    /* DWORD dwErrCode for SetLastError */ SetLastError(dwErrCode);
+    SetLastError(dwErrCode);
     return 0;
 }
 
@@ -236,7 +230,7 @@ int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFl
       pdwDataLenActual = (LPDWORD)&pszSubKey;
     }
 
-    BOOL nResult = SREG_InternalLoadEntry((LPDWORD)&szValueName, pbData, pszSubKey, (uint8_t)nFlags, dwBufSize, szValueName, pdwDataLenActual);
+    BOOL nResult = SREG_InternalLoadEntry(pszSubKey, szValueName, (uint8_t)nFlags, (LPDWORD)&szValueName, pbData, dwBufSize, pdwDataLenActual);
     return nResult;
 }
 
@@ -247,7 +241,6 @@ int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFl
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlags, LPSTR szOutBuf, DWORD dwOutBufSize) {
-    DWORD dwTermOffset;
     DWORD dwType;
     DWORD dwDataLen;
     D2_CHECKS_BEGIN;
@@ -264,27 +257,24 @@ BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlag
     D2_CHECK(dwOutBufSize);
     D2_CHECKS_ASSUME_(dwOutBufSize);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    BOOL bReadOk;
-    bReadOk = SREG_InternalLoadEntry(&dwType, (LPBYTE)szOutBuf, szSubKey, (uint8_t)nFlags, dwOutBufSize, szValueName, &dwDataLen);
-    if (bReadOk) {
-      if (dwType != 1) {
-        if (dwType == 4) {
-          /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szOutBuf, "%u", *(uint32_t*)szOutBuf);
-          return 1;
-        }
-      } else {
-        dwTermOffset = dwOutBufSize - 1;
-        if (dwTermOffset >= dwDataLen) {
-          dwTermOffset = dwDataLen;
-        }
-
-        szOutBuf[dwTermOffset] = '\0';
-      }
-
-      return 1;
+    if (!SREG_InternalLoadEntry(szSubKey, szValueName, (uint8_t)nFlags, &dwType, (LPBYTE)szOutBuf, dwOutBufSize, &dwDataLen)) {
+      return 0;
     }
 
-    return 0;
+    switch (dwType) {
+      case 4: // REG_DWORD
+        {
+          DWORD dwValue = *(LPDWORD)szOutBuf;
+          wsprintfA(szOutBuf, "%u", dwValue);
+        }
+        break;
+
+      case 1: // REG_SZ
+        szOutBuf[dwOutBufSize - 1 < dwDataLen ? dwOutBufSize - 1 : dwDataLen] = '\0';
+        break;
+    }
+
+    return 1;
 }
 
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegLoadValue". Also one of the SReg names the PPC Diablo_II binary imports by name.
@@ -294,18 +284,6 @@ BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlag
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t * pnOut) {
-    // Frame slots -276..-8 are ONE object: &dwDataLen is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      DWORD dwDataLen;
-      DWORD dwType;
-      int32_t* pnOutVal;
-      char valueBuf[256];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 268, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint32_t nParsed;
-    __frame0.pnOutVal = pnOut;
     D2_CHECKS_BEGIN;
     D2_CHECK(pTree);
     D2_CHECKS_ASSUME_(pTree);
@@ -318,28 +296,25 @@ BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t
     D2_CHECK(pnOut);
     D2_CHECKS_ASSUME_(pnOut);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    BOOL bReadOk;
-    *(uint32_t*)(char*)&__frame0.valueBuf &= -256;
-    bReadOk = SREG_InternalLoadEntry(&__frame0.dwType, (LPBYTE)__frame0.valueBuf, pTree, byFlags, 0x100, pKey, &__frame0.dwDataLen);
-    if (bReadOk) {
-      switch (__frame0.dwType) {
-        case 1:
-          {
-            nParsed = strtoul(__frame0.valueBuf, nullptr, 0);
-            *__frame0.pnOutVal = nParsed;
-            break;
-          }
-        case 4:
-          {
-            *__frame0.pnOutVal = *(uint32_t*)(char*)&__frame0.valueBuf;
-            break;
-          }
-      }
-
-      return 1;
+    DWORD dwType;
+    char szBuffer[256];
+    DWORD dwDataLen;
+    szBuffer[0] = '\0';
+    if (!SREG_InternalLoadEntry(pTree, pKey, byFlags, &dwType, (LPBYTE)szBuffer, 0x100, &dwDataLen)) {
+      return 0;
     }
 
-    return 0;
+    switch (dwType) {
+      case 4: // REG_DWORD
+        *pnOut = *(int32_t*)szBuffer;
+        break;
+
+      case 1: // REG_SZ
+        *pnOut = strtoul(szBuffer, nullptr, 0);
+        break;
+    }
+
+    return 1;
 }
 
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegSaveData"

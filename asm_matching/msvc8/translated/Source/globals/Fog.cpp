@@ -871,16 +871,6 @@ namespace D2Direct3D { namespace Renderer {
 
 }} // namespace D2Direct3D::Renderer
 
-namespace Fog { namespace Src {
-
-// =============================================================================
-// Initialized scalars
-// =============================================================================
-
-int TokenHashMapBucketSize = 0x10; D2_GLOBAL_GUARD(TokenHashMapBucketSize, "Fog::Src::TokenHashMapBucketSize");
-
-}} // namespace Fog::Src
-
 namespace D2Gdi { namespace Renderer { namespace Windowed {
 
 }}} // namespace D2Gdi::Renderer::Windowed

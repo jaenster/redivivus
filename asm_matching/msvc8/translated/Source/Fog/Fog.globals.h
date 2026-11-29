@@ -31,7 +31,4 @@ extern uint8_t gabHuffmanCodeLengths[256];
 extern uint8_t * gaHuffmanFastDecodeTable[256];
 extern uint8_t gabHuffmanNextTable[256];
 }}} // namespace Fog::Source::SSComp
-namespace Fog { namespace Src {
-extern int TokenHashMapBucketSize;
-}} // namespace Fog::Src
 #endif // D2_MODULE_Fog
