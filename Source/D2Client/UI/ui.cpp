@@ -5199,238 +5199,191 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
 // Draw UI label showing unit name/life under mouse cursor during gameplay
 // 1.14d mac: 000f5e90
 void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
-    // The values VC8 kept in pLevelTxtResult's one frame slot, one member each: a frame object reaches the slot.
-    union pLevelTxtResult_u {
-      D2LevelsTxt* pLevelsTxt;
-      int32_t nLevelTxtResult;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(pLevelTxtResult_u) == 4, "pLevelTxtResult_u must stay one 4-byte frame slot");
-    // Frame slots -1056..-4 are ONE object: &wszWarpName is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint16_t wszWarpName;
-      uint8_t aWarpNameBuf[142];
-      uint8_t wszObjBuf[256];
-      uint16_t wszObjectName;
-      uint8_t aObjectNameBuf[254];
-      char szTooltipBuf[128];
-      uint16_t wszNameBuf[130];
-      pLevelTxtResult_u pLevelTxtResult;
-      int nScreenX;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 1052, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int32_t nX;
-    int32_t nY;
-    int nClassId;
-    D2MonStatsTxt* pMonStats;
-    BOOL bHasInteract;
-    D2ObjectsTxt* pObjectTxt;
-    char* pszTooltip;
-    char* pszTooltipScan;
-    eD2LevelId eCurrentRoomLevel;
-    D2LevelsTxt* pLevelTxt;
-    D2RoomStrc* pRoom;
-    D2LvlWarpTxt* pShadow;
-    uint16_t* pwszTemp;
-    int nWarpTooltipY;
-    uint16_t wszLevelNameBuf[256];
-    uint8_t byObjSubClass;
-    char cTooltipChar;
-    uint32_t nObjClassId;
-    uint32_t nResult;
-    nResult = Path::DRAW_GetTypeOfBorder();
-    if (nResult == 3) {
+    if (Path::DRAW_GetTypeOfBorder() == 3) {
       return;
     }
     if (!pUnit) {
       return;
     }
-    if (pUnit->eUnitType == UNIT_WARP) {
-      D2UnitStrc* pPlayer;
-      pPlayer = UNIT::Player::GetPlayerUnit_UI();
-      nX = D2Common::Collision::GetCollisionDistance(pUnit, pPlayer);
-      if (nX > 100) {
-        return;
-      }
+
+    int nUnitType = pUnit ? pUnit->eUnitType : UNIT_COUNT;
+    if (nUnitType == UNIT_WARP && D2Common::Collision::GetCollisionDistance(pUnit, UNIT::Player::GetPlayerUnit_UI()) > 100) {
+      return;
     }
-
-    nResult = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    if (nResult) {
-      nX = D2Common::Units::GetPrecisionX(pUnit);
-      nY = D2Common::Units::GetPrecisionY(pUnit);
-      nResult = D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nX, nY);
-      if (!nResult) {
+    if (D2gfx::D2GFX::D2GFX_IsPerspectiveActive()) {
+      int nPrecisionX = D2Common::Units::GetPrecisionX(pUnit);
+      int nPrecisionY = D2Common::Units::GetPrecisionY(pUnit);
+      if (!D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
         return;
       }
 
-      D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nX, nY, 0, &__frame0.nScreenX, &__frame0.pLevelTxtResult.nLevelTxtResult);
-      nResult = Path::DRAW_GetTypeOfBorder();
-      switch (nResult) {
+      int nScreenX;
+      int nScreenY;
+      D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nScreenX, &nScreenY);
+      switch (Path::DRAW_GetTypeOfBorder()) {
         case 1:
-          {
-            nClassId = -(ScreenSizeX / 4);
-            __frame0.nScreenX += nClassId;
-            break;
-          }
+          nScreenX -= ScreenSizeX / 4;
+          break;
         case 2:
-          {
-            nClassId = ScreenSizeX / 4;
-            __frame0.nScreenX += nClassId;
-            break;
-          }
+          nScreenX += ScreenSizeX / 4;
+          break;
       }
 
-      gnMercenaryHealthBarScreenY = __frame0.pLevelTxtResult.nLevelTxtResult + 0x10;
-      nHealthBarScreenX = __frame0.nScreenX;
+      nHealthBarScreenX = nScreenX;
+      gnMercenaryHealthBarScreenY = nScreenY + 0x10;
     } else {
-      nX = D2Common::Units::GetScreenX(pUnit);
-      nY = Path::DRAW_GetWorldOffsetX();
-      nHealthBarScreenX = nX - nY;
-      nX = D2Common::Units::GetScreenY(pUnit);
-      nY = Path::DRAW_GetWorldOffsetY();
-      gnMercenaryHealthBarScreenY = nX - nY;
+      nHealthBarScreenX = D2Common::Units::GetScreenX(pUnit) - Path::DRAW_GetWorldOffsetX();
+      gnMercenaryHealthBarScreenY = D2Common::Units::GetScreenY(pUnit) - Path::DRAW_GetWorldOffsetY();
     }
 
     switch (pUnit->eUnitType) {
-      case UNIT_PLAYER:
-        Fog::File::CONTAINER_InitializeBuffer(__frame0.wszNameBuf, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      UI_FormatPlayerNameAndStatus(pUnit, __frame0.wszNameBuf, 0x80, &__frame0.nScreenX, (int*)&__frame0.pLevelTxtResult.nLevelTxtResult);
-      D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(__frame0.wszNameBuf, nHealthBarScreenX, gnMercenaryHealthBarScreenY - 0x48, __frame0.nScreenX, 1, __frame0.pLevelTxtResult.nLevelTxtResult);
-      return;
-      case UNIT_ITEM:
-        if (!Draw::GFX_bShowUIFlag.AltShowItems) {
-          UI_FormatItemNameWithQuality(pUnit, nullptr, 0);
-          return;
-        }
-      break;
-      case UNIT_MONSTER:
-        nClassId = pUnit->nClassId;
-      if (nClassId == 0x1a1 || nClassId == 0x1a2) {
-        pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
-        if (!pMonStats) {
-          gU16ImmunityStringBuffer2[0] = 0;
-          gU16ImmunityStringBuffer1[0] = 0;
-          gnMonsterHealthBarValue[0] = 0;
-          return;
-        }
-
-        pwszTemp = D2Lang::StrTable::strtable::GetLocaleString(pMonStats->NameStr);
-        D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, pwszTemp);
-      } else {
-        nResult = D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC);
-        if (!nResult) {
-          if (nClassId == 0x164) {
-            __frame0.nScreenX = 3;
-            Fog::File::CONTAINER_InitializeBuffer(__frame0.wszNameBuf, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-            __frame0.pLevelTxtResult.nLevelTxtResult = 0x0;
-            nResult = UI_GetRosterPlayerInfoForDisplay(__frame0.wszNameBuf, (int*)&__frame0.pLevelTxtResult.nLevelTxtResult, &__frame0.nScreenX, pUnit);
-            if (nResult) {
-              if (__frame0.nScreenX == 3) {
-                return;
-              }
-
-              D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(__frame0.wszNameBuf, nHealthBarScreenX, gnMercenaryHealthBarScreenY - 0x48, __frame0.nScreenX, 1, __frame0.pLevelTxtResult.nLevelTxtResult);
-              return;
-            }
-          }
-
-          DRAW_MonsterHealthBar(pUnit);
-          return;
-        }
+      case UNIT_PLAYER: {
+        uint16_t wszName[0x80];
+        Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        int nHpBarValue;
+        int bIsPartied;
+        UI_FormatPlayerNameAndStatus(pUnit, wszName, 0x80, &bIsPartied, &nHpBarValue);
+        D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY - 0x48, bIsPartied, 1, nHpBarValue);
+        return;
       }
+      case UNIT_ITEM:
+        if (Draw::GFX_bShowUIFlag.AltShowItems) {
+          return;
+        }
 
-      UI_ShowMonsterNameBar(0, pUnit);
-      gU16ImmunityStringBuffer1[0] = 0;
-      gU16ImmunityStringBuffer2[0] = 0;
-      gnMonsterHealthBarValue[0] = 0;
-      return;
-      case UNIT_OBJECT:
-        Fog::File::CONTAINER_InitializeBuffer(__frame0.wszObjBuf, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(wszLevelNameBuf, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      __frame0.wszObjectName = L'\0';
-      Fog::File::CONTAINER_InitializeBuffer(__frame0.aObjectNameBuf, 2, 0x7f, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      bHasInteract = npcmenu::GetInteractedUnitGuid((int*)&__frame0.pLevelTxtResult.pLevelsTxt);
-      if (!bHasInteract) {
-        nResult = Text::TEXT_IsScrollingTextActive();
-        if (nResult != 1) {
-          pwszTemp = UNIT::CUnit::GetName(pUnit);
-          nObjClassId = pUnit->nClassId;
-          __frame0.nScreenX = D2Common::Units::GetNameOffsetFromObject(pUnit);
-          pObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine((uint16_t)nObjClassId);
-          byObjSubClass = pObjectTxt->SubClass;
-          if (byObjSubClass & 4) {
-            Fog::File::CONTAINER_InitializeBuffer(__frame0.wszNameBuf, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-            pwszTemp = CLIENT_GetLevelNameByLevelId((eD2LevelId)pUnit->pUnitData.pUnitDataObject->nShrineId);
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(&__frame0.wszObjectName, pwszTemp);
-            if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
-              pszTooltip = GAME::Roster::GetPortalOwnerName(pUnit->nUnitGUID);
-              if (!pszTooltip) {
-                pszTooltipScan = UNIT::Object::OBJECT_GetOwnerName(pUnit);
-                pszTooltip = pszTooltipScan + 1;
-                pszTooltipScan = pszTooltipScan + strlen(pszTooltipScan) + 1;
-                if (pszTooltipScan == pszTooltip) {
-                  goto show_portal_tooltip;
+        UI_FormatItemNameWithQuality(pUnit, nullptr, 0);
+        return;
+      case UNIT_MONSTER: {
+        int nClassId = pUnit->nClassId;
+        if (nClassId != 0x1a1 && nClassId != 0x1a2) {
+          if (!D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
+            if (nClassId == 0x164) {
+              int bIsPartied = 3;
+              uint16_t wszName[0x80];
+              Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+              int nHpBarValue = 0;
+              if (UI_GetRosterPlayerInfoForDisplay(wszName, &nHpBarValue, &bIsPartied, pUnit)) {
+                if (bIsPartied == 3) {
+                  return;
                 }
 
-                pszTooltip = UNIT::Object::OBJECT_GetOwnerName(pUnit);
+                D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY - 0x48, bIsPartied, 1, nHpBarValue);
+                return;
               }
-
-              sprintf(__frame0.szTooltipBuf, " (%s) ", pszTooltip);
-              D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(__frame0.wszNameBuf, __frame0.szTooltipBuf, 0x80);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(&__frame0.wszObjectName, __frame0.wszNameBuf);
             }
 
-            show_portal_tooltip:
-            D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(&__frame0.wszObjectName, nHealthBarScreenX, gnMercenaryHealthBarScreenY + __frame0.nScreenX, 0, 1);
+            DRAW_MonsterHealthBar(pUnit);
             return;
           }
-          if (!(byObjSubClass & 0x80)) {
-            if (!(byObjSubClass & 0x40)) {
-              D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszTemp, nHealthBarScreenX, gnMercenaryHealthBarScreenY + __frame0.nScreenX, 0, 1);
-              return;
-            }
 
-            pwszTemp = UNIT::CUnit::GetName(pUnit);
-            pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-            if (pRoom) {
-              eCurrentRoomLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-              pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eCurrentRoomLevel);
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLevelNameBuf, pwszTemp);
-              pwszTemp = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszLevelNameBuf, pwszTemp);
-              pwszTemp = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszLevelNameBuf, pwszTemp);
-              pwszTemp = D2Lang::StrTable::strtable::STRTABLE_GetStringByKey((uint8_t*)pLevelTxt->LevelName);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszLevelNameBuf, pwszTemp);
-              D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszLevelNameBuf, nHealthBarScreenX, gnMercenaryHealthBarScreenY + __frame0.nScreenX, 0, 1);
-              return;
-            }
+          UI_ShowMonsterNameBar(0, pUnit);
+        } else {
+          D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
+          if (pMonStats) {
+            D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(pMonStats->NameStr));
+            UI_ShowMonsterNameBar(0, pUnit);
           }
         }
+
+        gU16ImmunityStringBuffer1[0] = 0;
+        gU16ImmunityStringBuffer2[0] = 0;
+        gnMonsterHealthBarValue[0] = 0;
+        return;
       }
+      case UNIT_OBJECT: {
+        uint16_t wszOwner[0x80];
+        Fog::File::CONTAINER_InitializeBuffer(wszOwner, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        uint16_t wszLine[0x100];
+        Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        uint16_t wszText[0x80];
+        wszText[0] = L'\0';
+        Fog::File::CONTAINER_InitializeBuffer(wszText + 1, 2, 0x7f, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        int nInteractGuid;
+        if (npcmenu::GetInteractedUnitGuid(&nInteractGuid)) {
+          return;
+        }
+        if (Text::TEXT_IsScrollingTextActive() == 1) {
+          return;
+        }
 
-      break;
-      case UNIT_WARP:
-        pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      eCurrentRoomLevel = D2Common::DUNGEON::Dungeon::GetWarpDestinationLevel(pRoom, pUnit->nClassId);
-      __frame0.pLevelTxtResult.pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eCurrentRoomLevel);
-      if (__frame0.pLevelTxtResult.pLevelsTxt) {
-        pShadow = D2Common::DUNGEON::Dungeon::DUNGEON_GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
-        if (pShadow) {
-          nClassId = ((uint32_t)pShadow->SelectDX >> 1) + pShadow->SelectX + nHealthBarScreenX;
-          nWarpTooltipY = ((uint32_t)pShadow->SelectDY >> 1) + pShadow->SelectY + gnMercenaryHealthBarScreenY;
-          __frame0.wszWarpName = L'\0';
-          Fog::File::CONTAINER_InitializeBuffer(__frame0.aWarpNameBuf, 2, 199, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-          pwszTemp = __frame0.pLevelTxtResult.pLevelsTxt->wszLevelWarp;
-          if (eCurrentRoomLevel == LEVEL_DenOfEvil) {
-            nResult = GetQuestAvailabilityByIndex(0, 1);
-            pwszTemp = D2Lang::StrTable::strtable::GetLocaleString(nResult ? 0x13de : 0x13dd);
+        uint16_t* pwszName = UNIT::CUnit::GetName(pUnit);
+        int nObjectClassId = pUnit->nClassId;
+        int nNameOffset = D2Common::Units::GetNameOffsetFromObject(pUnit);
+        uint8_t nSubClass = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine((uint16_t)nObjectClassId)->SubClass;
+        if (nSubClass & 4) {
+          uint16_t wszPortalOwner[0x80];
+          Fog::File::CONTAINER_InitializeBuffer(wszPortalOwner, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, CLIENT_GetLevelNameByLevelId((eD2LevelId)pUnit->pUnitData.pUnitDataObject->nShrineId));
+          if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+            char szOwner[0x80];
+            char* pszOwnerName = GAME::Roster::GetPortalOwnerName(pUnit->nUnitGUID);
+            if (pszOwnerName) {
+              sprintf(szOwner, " (%s) ", pszOwnerName);
+              D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszPortalOwner, szOwner, 0x80);
+              D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszPortalOwner);
+            } else if (strlen(UNIT::Object::OBJECT_GetOwnerName(pUnit))) {
+              sprintf(szOwner, " (%s) ", UNIT::Object::OBJECT_GetOwnerName(pUnit));
+              D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszPortalOwner, szOwner, 0x80);
+              D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszPortalOwner);
+            }
           }
 
-          D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(&__frame0.wszWarpName, pwszTemp, 199);
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(&__frame0.wszWarpName, nClassId, nWarpTooltipY, 0, 1);
+          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszText, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
+          return;
         }
+        if (nSubClass & 0x80) {
+          return;
+        }
+        if (nSubClass & 0x40) {
+          uint16_t* pwszObjectName = UNIT::CUnit::GetName(pUnit);
+          D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+          if (!pRoom) {
+            return;
+          }
+
+          D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine, pwszObjectName);
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, D2Lang::StrTable::strtable::STRTABLE_GetStringByKey((uint8_t*)pLevelsTxt->LevelName));
+          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszLine, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
+          return;
+        }
+
+        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
+        return;
+      }
+      case UNIT_WARP: {
+        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        int nWarpClassId = pUnit->nClassId;
+        eD2LevelId eDestLevel = D2Common::DUNGEON::Dungeon::GetWarpDestinationLevel(pRoom, nWarpClassId);
+        D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eDestLevel);
+        if (!pLevelsTxt) {
+          return;
+        }
+
+        D2LvlWarpTxt* pLvlWarpTxt = D2Common::DUNGEON::Dungeon::DUNGEON_GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
+        if (!pLvlWarpTxt) {
+          return;
+        }
+
+        int nX = ((uint32_t)pLvlWarpTxt->SelectDX >> 1) + pLvlWarpTxt->SelectX + nHealthBarScreenX;
+        int nY = ((uint32_t)pLvlWarpTxt->SelectDY >> 1) + pLvlWarpTxt->SelectY + gnMercenaryHealthBarScreenY;
+        uint16_t wszWarpName[200];
+        wszWarpName[0] = L'\0';
+        Fog::File::CONTAINER_InitializeBuffer(wszWarpName + 1, 2, 199, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        uint16_t* pwszWarpName = pLevelsTxt->wszLevelWarp;
+        if (eDestLevel == LEVEL_DenOfEvil) {
+          if (GetQuestAvailabilityByIndex(0, 1)) {
+            pwszWarpName = D2Lang::StrTable::strtable::GetLocaleString(0x13de);
+          } else {
+            pwszWarpName = D2Lang::StrTable::strtable::GetLocaleString(0x13dd);
+          }
+        }
+
+        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszWarpName, pwszWarpName, 199);
+        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszWarpName, nX, nY, 0, 1);
+        return;
       }
     }
 }
