@@ -795,7 +795,7 @@ uint32_t __stdcall BnetDownloadFile_II(void * lpThreadParam) {
       memset(&sAddr, 0, sizeof(sAddr));
       sAddr.sin_family = AF_INET;
       sAddr.sin_port = htons(6112);
-      sAddr.sin_addr.s_addr = inet_addr(szCurrentIp);
+      sAddr.sin_addr = inet_addr(szCurrentIp);
     } else {
       sAddr.sin_port = htons(6112);
       memset(sAddr.sin_zero, 0, sizeof(sAddr.sin_zero));
@@ -831,7 +831,7 @@ uint32_t __stdcall BnetDownloadFile_II(void * lpThreadParam) {
           break;
         }
 
-        sAddr.sin_addr.s_addr = inet_addr(szCurrentIp);
+        sAddr.sin_addr = inet_addr(szCurrentIp);
         goto next_attempt;
       }
 
