@@ -494,7 +494,7 @@ int32_t __fastcall AUTOMAP_SetPartyNames(int32_t nAutoMapPartyNames) {
     return nAutoMapPartyNames;
 }
 
-void __fastcall AUTOMAP_RotateCellRight(uint32_t dwUnused, D2AutomapCellStrc * * ppRootNode) {
+inline void __fastcall AUTOMAP_RotateCellRight(uint32_t dwUnused, D2AutomapCellStrc * * ppRootNode) {
     D2AutomapCellStrc* pNode = *ppRootNode;
     if (!pNode) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x233);
@@ -514,7 +514,7 @@ void __fastcall AUTOMAP_RotateCellRight(uint32_t dwUnused, D2AutomapCellStrc * *
     }
 }
 
-void __fastcall AUTOMAP_RotateCellLeft(uint32_t dwUnused, D2AutomapCellStrc * * ppRootNode) {
+inline void __fastcall AUTOMAP_RotateCellLeft(uint32_t dwUnused, D2AutomapCellStrc * * ppRootNode) {
     D2AutomapCellStrc* pNode = *ppRootNode;
     if (!pNode) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x244);
@@ -539,23 +539,16 @@ void __stdcall AUTOMAP_RebalanceTreeRight(D2AutomapCellStrc * * ppRootNode) {
     D2AutomapCellStrc* pGrandChild;
     D2AutomapCellStrc* pNode = *ppRootNode;
     D2AutomapCellStrc* pChild = pNode->pLess;
-    D2AutomapCellStrc** ppChildSlot = &pNode->pLess;
-    if (pChild->wWeight == -1 || pChild->wWeight == 1) {
-      if (pChild->wWeight == -1) {
-        pNode->wWeight = 0;
-        pChild->wWeight = 0;
-        pChild = *ppChildSlot;
-        if (!pChild) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x245);
-          exit(-1);
-        }
+    if (pChild->wWeight != -1 && pChild->wWeight != 1) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
+      exit(-1);
+    }
 
-        *ppChildSlot = pChild->pMore;
-        pChild->pMore = pNode;
-        *ppRootNode = pChild;
-        return;
-      }
-
+    if (pChild->wWeight == -1) {
+      pNode->wWeight = 0;
+      pChild->wWeight = 0;
+      AUTOMAP_RotateCellLeft(0, &pNode);
+    } else {
       pGrandChild = pChild->pMore;
       nBalanceFactor = (int)pGrandChild->wWeight;
       if (nBalanceFactor != -1) {
@@ -574,21 +567,11 @@ void __stdcall AUTOMAP_RebalanceTreeRight(D2AutomapCellStrc * * ppRootNode) {
       }
 
       pGrandChild->wWeight = 0;
-      AUTOMAP_RotateCellRight(nBalanceFactor, ppChildSlot);
-      pChild = *ppChildSlot;
-      if (!pChild) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x245);
-        exit(-1);
-      }
-
-      *ppChildSlot = pChild->pMore;
-      pChild->pMore = pNode;
-      *ppRootNode = pChild;
-      return;
+      AUTOMAP_RotateCellRight(nBalanceFactor, &pNode->pLess);
+      AUTOMAP_RotateCellLeft(0, &pNode);
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
-    exit(-1);
+    *ppRootNode = pNode;
 }
 
 // AVL tree left rebalance: handles single left rotation (right-right case) and double left-right rotation based on grandchild balance factor. Halts on unexpected balance states.
@@ -597,62 +580,39 @@ void __stdcall AUTOMAP_RebalanceTreeLeft(D2AutomapCellStrc * * ppCell) {
     D2AutomapCellStrc* pRightLeft;
     D2AutomapCellStrc* pCell = *ppCell;
     D2AutomapCellStrc* pRight = pCell->pMore;
-    D2AutomapCellStrc** ppMore = &pCell->pMore;
-    if (pRight->wWeight == -1 || pRight->wWeight == 1) {
-      if (pRight->wWeight == 1) {
-        pCell->wWeight = 0;
-        pRight->wWeight = 0;
-        pRight = *ppMore;
-        if (!pRight) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x234);
-          exit(-1);
-        }
+    if (pRight->wWeight != -1 && pRight->wWeight != 1) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x294);
+      exit(-1);
+    }
 
-        *ppMore = pRight->pLess;
-        pRight->pLess = pCell;
-        *ppCell = pRight;
-        return;
-      }
-
+    if (pRight->wWeight == 1) {
+      pCell->wWeight = 0;
+      pRight->wWeight = 0;
+      AUTOMAP_RotateCellRight(0, &pCell);
+    } else {
       pRightLeft = pRight->pLess;
       nGrandChildWeight = (int)pRightLeft->wWeight;
       switch (nGrandChildWeight) {
         case -1:
-          {
-            pCell->wWeight = 0;
-            pRight->wWeight = 1;
-            break;
-          }
+          pCell->wWeight = 0;
+          pRight->wWeight = 1;
+          break;
         case 0:
-          {
-            pCell->wWeight = 0;
-            pRight->wWeight = 0;
-            break;
-          }
+          pCell->wWeight = 0;
+          pRight->wWeight = 0;
+          break;
         case 1:
-          {
-            pCell->wWeight = -1;
-            pRight->wWeight = 0;
-            break;
-          }
+          pCell->wWeight = -1;
+          pRight->wWeight = 0;
+          break;
       }
 
       pRightLeft->wWeight = 0;
-      AUTOMAP_RotateCellLeft(nGrandChildWeight, ppMore);
-      pRight = *ppMore;
-      if (!pRight) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x234);
-        exit(-1);
-      }
-
-      *ppMore = pRight->pLess;
-      pRight->pLess = pCell;
-      *ppCell = pRight;
-      return;
+      AUTOMAP_RotateCellLeft(nGrandChildWeight, &pCell->pMore);
+      AUTOMAP_RotateCellRight(0, &pCell);
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x294);
-    exit(-1);
+    *ppCell = pCell;
 }
 
 int __fastcall Unreferenced_00457ac0(D2AutomapCellStrc * pCellA, D2AutomapCellStrc * pCellB) {

@@ -5212,6 +5212,11 @@ void __fastcall Transmute(int32_t nParam) {
     GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 0x18, 0, 0);
 }
 
+// The inventory screens' point-in-box test: left and top inclusive, right exclusive, bottom inclusive.
+static inline BOOL INV_IsPointInBox(int nX, int nY, int nLeft, int nRight, int nTop, int nBottom) {
+    return nX >= nLeft && nX < nRight && nY >= nTop && nY <= nBottom;
+}
+
 // 1.14d mac: 000b9360
 void __stdcall INV_HandleCubeMouseMove(D2UIMouseMsgStrc * pMsg) {
     if (g_nCurrentInventoryPage != 0xe) {
@@ -5220,16 +5225,16 @@ void __stdcall INV_HandleCubeMouseMove(D2UIMouseMsgStrc * pMsg) {
 
     gnInvMouseX = (int)pMsg->uLParam.sMousePos.nMouseX;
     gnInvMouseY = (int)pMsg->uLParam.sMousePos.nMouseY;
-    if ((gnInvMouseX < pInventoryScreenCoordinates.nLeft || gnInvMouseX >= pInventoryScreenCoordinates.nRight || gnInvMouseY < pInventoryScreenCoordinates.nTop || gnInvMouseY > pInventoryScreenCoordinates.nBottom) && (gnInvMouseX < pTransmogrifyBoxGridScreenCoordinates.nPixelLeft || gnInvMouseX >= pTransmogrifyBoxGridScreenCoordinates.nRight || gnInvMouseY < pTransmogrifyBoxGridScreenCoordinates.nTop || gnInvMouseY > pTransmogrifyBoxGridScreenCoordinates.nBottom)) {
+    if (INV_IsPointInBox(gnInvMouseX, gnInvMouseY, pInventoryScreenCoordinates.nLeft, pInventoryScreenCoordinates.nRight, pInventoryScreenCoordinates.nTop, pInventoryScreenCoordinates.nBottom)
+        || INV_IsPointInBox(gnInvMouseX, gnInvMouseY, pTransmogrifyBoxGridScreenCoordinates.nPixelLeft, pTransmogrifyBoxGridScreenCoordinates.nRight, pTransmogrifyBoxGridScreenCoordinates.nTop, pTransmogrifyBoxGridScreenCoordinates.nBottom)) {
+      INV_HandleMouseMove(pMsg);
+    } else {
       gbInvItemUnderCursorExists = 0;
       gbInvBodySlotUnderCursorExists = 0;
       pItemToDescribe = 0;
       gpInvHoveredItem = 0;
       D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(nullptr, -1, -1, 0, 0);
-      return;
     }
-
-    INV_HandleMouseMove(pMsg);
 }
 
 // Handles left-click in cube window. Sets/clears gbInventoryDragInProgress based on cursor state. Picks up item from cube grid or places item, validates cube placement rules.
