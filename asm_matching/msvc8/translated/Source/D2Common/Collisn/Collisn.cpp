@@ -314,18 +314,22 @@ static void __stdcall AddCollision_Vector1(D2RoomStrc * pRoom, int32_t nX, int32
     *peCollisionCell |= eCollisionFlag;
 }
 
-eCollisionFlags __stdcall CheckCollision_BlockPlayerMissile(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
+// The masked collision cell at (nX,nY), COLLISION_INVALID without a room or grid. Inlined by its
+// callers: the mask is taken in 16 bits and widened on return.
+static inline eCollisionFlags COLLISN_GetCellMaskInline(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
     D2RoomStrc* pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
-    if (!pBetterRoom) {
-      return COLLISION_INVALID;
-    }
-
-    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom);
-    if (pCollisionMap && pCollisionMap->pMapStart) {
-      return pCollisionMap->pMapStart[(nY - pCollisionMap->sCoords.dwYStart) * pCollisionMap->sCoords.dwXSize - pCollisionMap->sCoords.dwXStart + nX] & eCollisionFlag;
+    if (pBetterRoom) {
+      D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom);
+      if (pCollisionMap && pCollisionMap->pMapStart) {
+        return pCollisionMap->pMapStart[(nY - pCollisionMap->sCoords.dwYStart) * pCollisionMap->sCoords.dwXSize - pCollisionMap->sCoords.dwXStart + nX] & eCollisionFlag;
+      }
     }
 
     return COLLISION_INVALID;
+}
+
+eCollisionFlags __stdcall CheckCollision_BlockPlayerMissile(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
+    return COLLISN_GetCellMaskInline(pRoom, nX, nY, eCollisionFlag);
 }
 
 void __stdcall AddCollision(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
@@ -684,18 +688,8 @@ static uint32_t __stdcall CheckCollision_Cross(D2RoomStrc * pRoom, int32_t nX, i
 }
 
 // Both early-outs share the epilogue at 0064d48f (MOV EAX,0x27 / POP ESI / POP EBP / RET 4); the success path reaches 0064d488 (MOVZX EAX,AX). The return really is EAX:4, and 0x27 is COLLISION_INVALID - the "no room, no collision grid" answer. Without explicit return storage the decompiler dropped the constant and fabricated a never-assigned local for both early exits.
-static int32_t __stdcall COLLISN_CheckCellMaskOrBlocked(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
-    D2RoomStrc* pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
-    if (!pBetterRoom) {
-      return 0x27;
-    }
-
-    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom);
-    if (pCollisionMap && pCollisionMap->pMapStart) {
-      return (uint32_t)(pCollisionMap->pMapStart[(nY - pCollisionMap->sCoords.dwYStart) * pCollisionMap->sCoords.dwXSize - pCollisionMap->sCoords.dwXStart + nX] & eCollisionFlag);
-    }
-
-    return 0x27;
+static eCollisionFlags __stdcall COLLISN_CheckCellMaskOrBlocked(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
+    return COLLISN_GetCellMaskInline(pRoom, nX, nY, eCollisionFlag);
 }
 
 static eCollisionFlags __stdcall CheckCollision_BoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {

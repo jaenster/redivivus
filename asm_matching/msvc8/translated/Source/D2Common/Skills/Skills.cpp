@@ -1946,19 +1946,12 @@ uint32_t __stdcall SKILLS_IsCorpseValidForRevive(D2UnitStrc * pUnit) {
 }
 
 int __stdcall SKILLS_IsSelectableCorpse(D2UnitStrc * pUnit) {
-    BOOL bCorpseSelFlag;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick) {
-      int bHasPassiveState;
-      bHasPassiveState = DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit);
-      if (!bHasPassiveState) {
-        bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel);
-        if (bCorpseSelFlag) {
-          return 1;
-        }
-      }
+    BOOL bCorpseSel = (pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
+    if (!bCorpseSel) {
+      return 0;
     }
 
-    return 0;
+    return 1;
 }
 
 uint32_t __stdcall SKILL_CanReviveMonster(D2UnitStrc * pUnit) {
@@ -1976,35 +1969,21 @@ uint32_t __stdcall SKILL_CanReviveMonster(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001890f5
 int __stdcall SKILLS_IsSelectableCorpse2(D2UnitStrc * pUnit) {
-    BOOL bCorpseSelFlag;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick) {
-      int bHasPassiveState;
-      bHasPassiveState = DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit);
-      if (!bHasPassiveState) {
-        bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel);
-        if (bCorpseSelFlag) {
-          return 1;
-        }
-      }
+    BOOL bCorpseSel = (pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
+    if (!bCorpseSel) {
+      return 0;
     }
 
-    return 0;
+    return 1;
 }
 
 int __stdcall SKILLS_IsSelectableCorpse3(D2UnitStrc * pUnit) {
-    BOOL bCorpseSelFlag;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick) {
-      int bHasPassiveState;
-      bHasPassiveState = DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit);
-      if (!bHasPassiveState) {
-        bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel);
-        if (bCorpseSelFlag) {
-          return 1;
-        }
-      }
+    BOOL bCorpseSel = (pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit->nClassId, corpseSel) : 0;
+    if (!bCorpseSel) {
+      return 0;
     }
 
-    return 0;
+    return 1;
 }
 
 // Returns the best matching thrown-weapon bonus value for a unit's equipped throwable item and the given skill. Queries stats 0x159/0x15A/0x15B (min/max/bonus depending on nParam 0/1/2) via STATLIST_GetItemStatBonusValues, then iterates entries to find the highest value whose item type matches pUnit1. Returns 0 if the item is not throwable, the skill has no applicable range-2 throwable type, or nParam is out of range.
