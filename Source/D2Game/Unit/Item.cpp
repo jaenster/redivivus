@@ -421,23 +421,22 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_23(D2UnitStrc * p
 
 // 1.14d mac: 001b58ac
 BOOL __fastcall ITEM_HasPendingInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitStrc* pFoundItem;
-    if (pUnit && (FlagBit_D2UnitStrc_eUnitFlagsEx_22(pUnit) || FlagBit_D2UnitStrc_eUnitFlagsEx_23(pUnit))) {
-      return 1;
-    }
+    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_22(pUnit) && !FlagBit_D2UnitStrc_eUnitFlagsEx_23(pUnit)) {
+      D2InventoryToBeUpdatedStrc* pUpdateEntry = D2Common::INVENTORY::Inventory::GetUpdates(pUnit->pInventory);
+      while (pUpdateEntry) {
+        D2UnitStrc* pFoundItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, D2Common::INVENTORY::Inventory::GetUpdatesUUid(pUpdateEntry));
+        D2InventoryToBeUpdatedStrc* pNextEntry = D2Common::INVENTORY::Inventory::GetNextUpdate(pUpdateEntry);
+        if (pFoundItem) {
+          return TRUE;
+        }
 
-    D2InventoryStrc* pInventory = pUnit->pInventory;
-    D2InventoryToBeUpdatedStrc* pUpdateEntry = D2Common::INVENTORY::Inventory::GetUpdates(pInventory);
-    while (pUpdateEntry) {
-      uint32_t dwFindGUID = D2Common::INVENTORY::Inventory::GetUpdatesUUid(pUpdateEntry);
-      pFoundItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwFindGUID);
-      pUpdateEntry = D2Common::INVENTORY::Inventory::GetNextUpdate(pUpdateEntry);
-      if (pFoundItem) {
-        return 1;
+        pUpdateEntry = pNextEntry;
       }
+
+      return FALSE;
     }
 
-    return 0;
+    return TRUE;
 }
 
 static void __stdcall Unreferenced_00597aa0(D2UnitStrc * pItem) {
