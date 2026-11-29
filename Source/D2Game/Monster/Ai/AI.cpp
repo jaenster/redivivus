@@ -5076,40 +5076,47 @@ void __fastcall AI_UberTristram_CheckDeathAndDropLoot(::SGAMEDATA * pGame, D2Uni
     } while (nClassId);
 }
 
+static inline int MONSTERAI_ValidateMonStatsId(int nMonStatsId) {
+    if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return -1;
+    }
+
+    return nMonStatsId;
+}
+
 // 1.14d mac: 0029c184
 void __fastcall AI_Fn1_InvisoSpawner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    uint32_t nMonsterBaseId;
-    BOOL bFoundPosition;
-    D2UnitStrc* pSpawnedMonster;
-    int32_t nSpawnYOut;
-    int32_t nSpawnXOut;
     int nDistanceToTarget = pAiParam->nDistanceToTarget;
-    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     if (!pAiGeneral->dwArg0) {
       pAiGeneral->dwArg1 = (int)pMonStats->aip[0][pGame->nDifficulty];
     }
+
     if (nDistanceToTarget <= pMonStats->aip[1][pGame->nDifficulty]) {
-      D2RoomStrc* pRoom;
       if (pAiGeneral->dwArg1 <= 0) {
         MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
         return;
       }
+
       if (pAiGeneral->dwArg0 <= pGame->dwGameFrame) {
-        pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        nMonsterBaseId = D2Common::Monsters::MONSTERS::GetMonsterBaseId(pRoom, D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x60 ? -1 : 0x60);
-        bFoundPosition = Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, pRoom, nullptr, nMonsterBaseId, &nSpawnYOut, &nSpawnXOut, 0);
-        if (bFoundPosition) {
-          pSpawnedMonster = Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnYOut, nSpawnXOut, nMonsterBaseId, eD2MonsterAnimMode_ns::Neutral, 2, 0x42);
-          if (pSpawnedMonster) {
+        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        uint32_t nMonsterBaseId = D2Common::Monsters::MONSTERS::GetMonsterBaseId(pRoom, MONSTERAI_ValidateMonStatsId(0x60));
+        int32_t nSpawnX;
+        int32_t nSpawnY;
+        if (Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, pRoom, nullptr, nMonsterBaseId, &nSpawnX, &nSpawnY, 0)) {
+          if (Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnX, nSpawnY, nMonsterBaseId, eD2MonsterAnimMode_ns::Neutral, 2, 0x42)) {
             pAiGeneral->dwArg1--;
-            pAiGeneral->dwArg0 = (int)pMonStats->aip[2][pGame->nDifficulty] + pGame->dwGameFrame;
+            pAiGeneral->dwArg0 = pGame->dwGameFrame + (int)pMonStats->aip[2][pGame->nDifficulty];
           }
         }
+
+        PlanNextAiMove(pGame, pUnit, 15);
+        return;
       }
     }
 
-    PlanNextAiMove(pGame, pUnit, 0xf);
+    PlanNextAiMove(pGame, pUnit, 15);
 }
 
 // AI tick for mosquito-nest spawner monsters. If target is in range and spawn count exceeds MonStats2 cap, idles. Otherwise, if spawn cooldown (dwArg0) has expired and a valid spawn tile exists, increments dwArg1, resets cooldown, and casts Skill1 to spawn a minion. Falls back to PlanNextAiMove(25).
