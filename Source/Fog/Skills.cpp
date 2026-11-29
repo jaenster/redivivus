@@ -250,224 +250,160 @@ done:
 // 16=TOKEN_CUSTOM_RAW_CONSTANT (int literal / '.'id / 'string') 17=TOKEN_CUSTOM_FUNCTION_PARAMETER_CONSTANT (identifier)
 // 18=TOKEN_CUSTOM_FUNCTION_TABLE (identifier followed by '(').
 char * __fastcall SKILLS_ParseSkillDescription(CalcGetKeyWordToNumber_t pFuncLookup, CalcGetLinkerIndex_t pfnSkillLookup, D2SkillCalcOperandStackStrc * nParserContext, char * szToken, uint8_t * pTokenType, int * pnTokenValue) {
-    int nCtype;
-    int nLookupResult;
-    char* pcTokenEnd;
-    int bHasResolvedToConstant;
-    char szTokenBuf[256];
-    char* pcScan;
     *pnTokenValue = 0;
-    char cCur = *szToken;
-    CalcGetKeyWordToNumber_t local_118 = pFuncLookup;
-    CalcGetLinkerIndex_t pfnGetLinkerIndex = pfnSkillLookup;
-    int* pnValueOut = pnTokenValue;
-    uint8_t* local_10c = pTokenType;
-    for (; cCur != '\0' && (nCtype = isspace((int)cCur) , nCtype || *szToken == '\"'); szToken++) {
-      cCur = szToken[1];
-    }
-
-    nCtype = isdigit((int)*szToken);
-    int* pnTokenValueAlias = pnValueOut;
-    if (nCtype) {
-      *pTokenType = '\x10';
-      *pnValueOut = *szToken - 0x30;
-      nCtype = isdigit((int)szToken[1]);
-      while (true) {
+    while (*szToken && (isspace(*szToken) || *szToken == '"')) {
         szToken++;
-        if (!nCtype) {
-          break;
-        }
-
-        *pnTokenValueAlias = *szToken - 0x30 + *pnTokenValueAlias * 10;
-        nCtype = isdigit((int)szToken[1]);
-      }
-
-      return szToken;
     }
+
+    if (isdigit(*szToken)) {
+        *pTokenType = 16;
+        *pnTokenValue = *szToken - '0';
+        while (isdigit(*++szToken)) {
+            *pnTokenValue = *pnTokenValue * 10 + *szToken - '0';
+        }
+        return szToken;
+    }
+
     if (*szToken == '\'') {
-      szTokenBuf[0] = szToken[1];
-      nCtype = 1;
-      cCur = szToken[2];
-      pcTokenEnd = szToken + 2;
-      do {
-        if (cCur == '\0') {
-          break;
+        szToken++;
+        char szName[256];
+        int nLength = 0;
+        szName[nLength++] = *szToken;
+        szToken += nLength;
+        while (*szToken && *szToken != '\'') {
+            if (nLength < 255) {
+                szName[nLength++] = *szToken;
+            }
+            szToken++;
         }
-        if (cCur == '\'') {
-          if (*pcTokenEnd != '\0') {
-            pcTokenEnd++;
-          }
-
-          break;
+        if (*szToken) {
+            szToken++;
         }
-        if (nCtype < 0xff) {
-          szTokenBuf[nCtype] = cCur;
-          nCtype++;
+        szName[nLength] = '\0';
+
+        int bHasResolvedToConstant = 0;
+        int nAST = nParserContext->abTokenTypes[nParserContext->nTop - 1];
+        int nKeywordNumber = nParserContext->adwTokenValues[nParserContext->nTop - 1];
+        int nLinkerIndex = pfnSkillLookup(szName, &bHasResolvedToConstant, nAST, nKeywordNumber);
+        if (nLinkerIndex >= 0) {
+            *pTokenType = bHasResolvedToConstant ? 16 : 17;
+            *pnTokenValue = nLinkerIndex;
+        } else {
+            *pTokenType = 16;
+            *pnTokenValue = 0;
         }
-
-        cCur = pcTokenEnd[1];
-        pcTokenEnd++;
-      } while (true);
-
-      nLookupResult = nParserContext->nTop;
-      szTokenBuf[nCtype] = '\0';
-      local_10c = 0;
-      nCtype = (*pfnGetLinkerIndex)(szTokenBuf, (int*)&local_10c, (uint32_t)nParserContext->abTokenTypes[nLookupResult - 1], nParserContext->adwTokenValues[nLookupResult - 1]);
-      if (nCtype >= 0) {
-        *pTokenType = !local_10c + '\x10';
-        *pnValueOut = nCtype;
-        return pcTokenEnd;
-      }
-
-      *pTokenType = '\x10';
-      *pnValueOut = 0;
-      return pcTokenEnd;
+        return szToken;
     }
 
-    nCtype = isalpha((int)*szToken);
-    if (nCtype) {
-      szTokenBuf[0] = *szToken;
-      nCtype = 1;
-      nLookupResult = isalnum((int)szToken[1]);
-      while (true) {
-        pcTokenEnd = szToken + 1;
-        if (!nLookupResult) {
-          break;
-        }
-        if (nCtype < 0xff) {
-          szTokenBuf[nCtype] = *pcTokenEnd;
-          nCtype++;
-        }
-
-        nLookupResult = isalnum((int)szToken[2]);
-        szToken = pcTokenEnd;
-      }
-
-      cCur = *pcTokenEnd;
-      szTokenBuf[nCtype] = '\0';
-      do {
-        if (cCur == '\0') {
-          break;
-        }
-
-        nCtype = isspace((int)cCur);
-        if (!nCtype) {
-          if (*pcTokenEnd != '\0' && *pcTokenEnd == '(') {
-            nCtype = (*local_118)(szTokenBuf);
-            if (nCtype >= 0) {
-              *local_10c = '\x12';
-              *pnValueOut = nCtype;
-              return pcTokenEnd + 1;
+    if (isalpha(*szToken)) {
+        char szName[256];
+        int nLength = 0;
+        szName[nLength++] = *szToken;
+        szToken += nLength;
+        while (isalnum(*szToken)) {
+            if (nLength < 255) {
+                szName[nLength++] = *szToken;
             }
-          }
+            szToken++;
+        }
+        szName[nLength] = '\0';
 
-          break;
+        while (*szToken && isspace(*szToken)) {
+            szToken++;
+        }
+        if (*szToken && *szToken == '(') {
+            int nFunctionId = pFuncLookup(szName);
+            if (nFunctionId >= 0) {
+                *pTokenType = 18;
+                *pnTokenValue = nFunctionId;
+                return szToken + 1;
+            }
         }
 
-        cCur = pcTokenEnd[1];
-        pcTokenEnd++;
-      } while (true);
-
-      bHasResolvedToConstant = 0;
-      nCtype = (*pfnGetLinkerIndex)(szTokenBuf, &bHasResolvedToConstant, (uint32_t)nParserContext->abTokenTypes[nParserContext->nTop - 1], nParserContext->adwTokenValues[nParserContext->nTop - 1]);
-      if (nCtype >= 0) {
-        *local_10c = !bHasResolvedToConstant + '\x10';
-        *pnValueOut = nCtype;
-        return pcTokenEnd;
-      }
-
-      *local_10c = '\x10';
-      *pnValueOut = 0;
-      return pcTokenEnd;
+        int bHasResolvedToConstant = 0;
+        int nAST = nParserContext->abTokenTypes[nParserContext->nTop - 1];
+        int nKeywordNumber = nParserContext->adwTokenValues[nParserContext->nTop - 1];
+        int nLinkerIndex = pfnSkillLookup(szName, &bHasResolvedToConstant, nAST, nKeywordNumber);
+        if (nLinkerIndex >= 0) {
+            *pTokenType = bHasResolvedToConstant ? 16 : 17;
+            *pnTokenValue = nLinkerIndex;
+        } else {
+            *pTokenType = 16;
+            *pnTokenValue = 0;
+        }
+        return szToken;
     }
 
     switch (*szToken) {
-      case '(':
-        *pTokenType = '\0';
-      return szToken + 1;
-      case ')':
-        *pTokenType = '\x01';
-      return szToken + 1;
-      case '+':
-        *pTokenType = '\x03';
-      return szToken + 1;
-      case '-':
-        *pTokenType = '\x04';
-      return szToken + 1;
-      case '*':
-        *pTokenType = '\x05';
-      return szToken + 1;
-      case '/':
-        *pTokenType = '\x06';
-      return szToken + 1;
-      case '?':
-        *pTokenType = '\a';
-      return szToken + 1;
-      case ':':
-        *pTokenType = '\b';
-      return szToken + 1;
-      case '^':
-        *pTokenType = '\t';
-      return szToken + 1;
-      case ',':
-        *pTokenType = '\x02';
-      return szToken + 1;
-      case '<':
-        if (szToken[1] != '=') {
-          *pTokenType = '\v';
-          return szToken + 1;
+    case '(': *pTokenType = 0; return szToken + 1;
+    case ')': *pTokenType = 1; return szToken + 1;
+    case '+': *pTokenType = 3; return szToken + 1;
+    case '-': *pTokenType = 4; return szToken + 1;
+    case '*': *pTokenType = 5; return szToken + 1;
+    case '/': *pTokenType = 6; return szToken + 1;
+    case '?': *pTokenType = 7; return szToken + 1;
+    case ':': *pTokenType = 8; return szToken + 1;
+    case '^': *pTokenType = 9; return szToken + 1;
+    case ',': *pTokenType = 2; return szToken + 1;
+    case '<':
+        szToken++;
+        if (*szToken == '=') {
+            *pTokenType = 10;
+            return szToken + 1;
         }
-      *pTokenType = '\n';
-      return szToken + 2;
-      case '>':
-        if (szToken[1] != '=') {
-          *pTokenType = '\f';
-          return szToken + 1;
+        *pTokenType = 11;
+        return szToken;
+    case '>':
+        szToken++;
+        if (*szToken == '=') {
+            *pTokenType = 13;
+            return szToken + 1;
         }
-      *pTokenType = '\r';
-      return szToken + 2;
-      case '!':
-        if (szToken[1] == '=') {
-          *pTokenType = '\x0f';
-          return szToken + 2;
+        *pTokenType = 12;
+        return szToken;
+    case '!':
+        szToken++;
+        if (*szToken != '=') {
+            return nullptr;
         }
-      break;
-      case '=':
-        if (szToken[1] == '=') {
-          *pTokenType = '\x0e';
-          return szToken + 2;
+        *pTokenType = 15;
+        return szToken + 1;
+    case '=':
+        szToken++;
+        if (*szToken != '=') {
+            return nullptr;
         }
-      break;
-      case '.':
-        szTokenBuf[0] = szToken[1];
-      nCtype = 1;
-      pcTokenEnd = szToken + 2;
-      nLookupResult = isalnum((int)szToken[2]);
-      while (nLookupResult) {
-        if (nCtype < 0xff) {
-          szTokenBuf[nCtype] = *pcTokenEnd;
-          nCtype++;
+        *pTokenType = 14;
+        return szToken + 1;
+    case '.': {
+        szToken++;
+        char szName[256];
+        int nLength = 0;
+        szName[nLength++] = *szToken;
+        szToken += nLength;
+        while (isalnum(*szToken)) {
+            if (nLength < 255) {
+                szName[nLength++] = *szToken;
+            }
+            szToken++;
         }
+        szName[nLength] = '\0';
 
-        pcScan = pcTokenEnd + 1;
-        pcTokenEnd++;
-        nLookupResult = isalnum((int)*pcScan);
-      }
-
-      nLookupResult = nParserContext->nTop;
-      szTokenBuf[nCtype] = '\0';
-      local_118 = 0;
-      nCtype = (*pfnGetLinkerIndex)(szTokenBuf, (int*)&local_118, (uint32_t)nParserContext->abTokenTypes[nLookupResult - 1], nParserContext->adwTokenValues[nLookupResult - 1]);
-      if (nCtype >= 0) {
-        *local_10c = '\x10';
-        *pnValueOut = nCtype;
-        return pcTokenEnd;
-      }
-
-      break;
+        int bHasResolvedToConstant = 0;
+        int nAST = nParserContext->abTokenTypes[nParserContext->nTop - 1];
+        int nLinkerIndex = pfnSkillLookup(szName, &bHasResolvedToConstant, nAST, nParserContext->adwTokenValues[nParserContext->nTop - 1]);
+        if (nLinkerIndex >= 0) {
+            *pTokenType = 16;
+            *pnTokenValue = nLinkerIndex;
+            return szToken;
+        }
+        return nullptr;
     }
-
-    return nullptr;
+    case '\0':
+        return nullptr;
+    default:
+        return nullptr;
+    }
 }
 
 // Returns the operator precedence level for a skill formula opcode used by the calc compiler. Switches on the opcode byte (in AL): opcode 1 invokes a callback via pFunctionTable; opcodes 10-20 (0xa-0x14) return precedence 2; 0x15 returns 1; 0x16 returns 3; others return 0. Part of the skill formula expression evaluator (SKILLS_CompileSkillFormula).
