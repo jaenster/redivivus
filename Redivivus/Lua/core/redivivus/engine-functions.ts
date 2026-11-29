@@ -811,131 +811,131 @@ export interface NS_D2CMP_SRC_Tilecmp<T extends Tier> {
     readonly "TILECMP_ValidateTilePixels": EngineFunction<(this: void, pTilePixels: P<T, "uint8_t"> | undefined, nPitch: number, pTile: P<T, "D2TileCmpTileSetStrc"> | undefined) => number>;
 }
 export interface NS_D2CMP_TSExplicitList_CELLIST_572662307<T extends Tier> {
-    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pSource: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => void>;
-    readonly "ChangeLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, nLinkOffset: number) => void>;
-    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => void>;
-    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pSource: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => P<T, "TSExplicitList_CELLIST_572662307"> | undefined>;
-    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pNode: P<T, "CELLIST"> | undefined) => P<T, "CELLIST"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">, pSource: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "ChangeLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">, nLinkOffset: number) => void>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">) => void>;
+    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">, pSource: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => P<T, "TSExplicitList_CELLIST_572662307"> | undefined>;
+    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">, pNode: P<T, "CELLIST"> | undefined) => P<T, "CELLIST"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">) => void>;
     readonly "LINKEDLIST_UnlinkSelf_Unref_00602140": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
     readonly "LINKEDLIST_UnlinkSelf_Unref_00602760": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
-    readonly "Link": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pNode: P<T, "CELLIST"> | undefined) => P<T, "TSLink_CELLIST"> | undefined>;
-    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pNode: P<T, "CELLIST"> | undefined, nLinkType: number, pExisting: P<T, "CELLIST"> | undefined) => void>;
-    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "CELLIST"> | undefined>;
-    readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pNode: P<T, "CELLIST"> | undefined) => P<T, "CELLIST"> | undefined>;
-    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pNode: P<T, "CELLIST"> | undefined) => P<T, "CELLIST"> | undefined>;
-    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, dwFlags: number) => P<T, "TSExplicitList_CELLIST_572662307"> | undefined>;
-    readonly "SetLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, nLinkOffset: number) => void>;
-    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => void>;
-    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, pNode: P<T, "CELLIST"> | undefined) => void>;
+    readonly "Link": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">, pNode: P<T, "CELLIST"> | undefined) => P<T, "TSLink_CELLIST"> | undefined>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">, pNode: P<T, "CELLIST"> | undefined, nLinkType: number, pExisting: P<T, "CELLIST"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "CELLIST"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">, pNode: P<T, "CELLIST"> | undefined) => P<T, "CELLIST"> | undefined>;
+    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">, pNode: P<T, "CELLIST"> | undefined) => P<T, "CELLIST"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">, dwFlags: number) => P<T, "TSExplicitList_CELLIST_572662307"> | undefined>;
+    readonly "SetLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">, nLinkOffset: number) => void>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">) => void>;
+    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">, pNode: P<T, "CELLIST"> | undefined) => void>;
     readonly "Unreferenced_00602730": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => P<T, "StormLinkedListStrc"> | undefined>;
     readonly "Unreferenced_00602750": EngineFunction<(this: void, pData: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
-    readonly "Unreferenced_00602950": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307"> | undefined) => void>;
+    readonly "Unreferenced_00602950": EngineFunction<(this: void, self: P<T, "TSExplicitList_CELLIST_572662307">) => void>;
 }
 export interface NS_D2CMP_TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16<T extends Tier> {
-    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined, pSource: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => void>;
-    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => void>;
-    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined>;
-    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined, pSource: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => void>;
-    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined, pNode: P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE"> | undefined, nLinkType: number, pExisting: P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE"> | undefined) => void>;
-    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE"> | undefined>;
-    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => void>;
+    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16">, pSource: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => void>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16">) => void>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16">) => P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined>;
+    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16">, pSource: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined) => P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16">) => void>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16">, pNode: P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE"> | undefined, nLinkType: number, pExisting: P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16">, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE"> | undefined>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16">) => void>;
     readonly "Unreferenced_00603f70": EngineFunction<(this: void, param_1: P<T, "void"> | undefined, param_2: number, param_3: number) => P<T, "void"> | undefined>;
 }
 export interface NS_D2CMP_TSExportTableSimple_CELLIST_HCELLIST___0<T extends Tier> {
-    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined) => P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined>;
-    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined, pNode: P<T, "CELLIST"> | undefined) => void>;
-    readonly "GenerateUniqueHandle": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined) => number>;
-    readonly "New": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined, pHandle: P<T, "uint32_t"> | undefined) => P<T, "CELLIST"> | undefined>;
-    readonly "Ptr": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined, nHandle: number) => P<T, "CELLIST"> | undefined>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0">) => P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined>;
+    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0">, pNode: P<T, "CELLIST"> | undefined) => void>;
+    readonly "GenerateUniqueHandle": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0">) => number>;
+    readonly "New": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0">, pHandle: P<T, "uint32_t"> | undefined) => P<T, "CELLIST"> | undefined>;
+    readonly "Ptr": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0">, nHandle: number) => P<T, "CELLIST"> | undefined>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined, dwFlags: number) => P<T, "TSExportTableSimple_CELLIST_HCELLIST___0"> | undefined>;
 }
 export interface NS_D2CMP_TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0<T extends Tier> {
-    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined) => P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined>;
-    readonly "DeleteUnlock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, pNode: P<T, "CELLIST"> | undefined, nLockedHandle: number) => void>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined) => void>;
-    readonly "IsForWriting": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, nLockedHandle: number) => number>;
-    readonly "Lock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, nHandle: number, pLockedHandle: P<T, "int32_t"> | undefined, bForWriting: number) => P<T, "CELLIST"> | undefined>;
-    readonly "NewLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, pHandle: P<T, "uint32_t"> | undefined, pLockedHandle: P<T, "int32_t"> | undefined) => P<T, "CELLIST"> | undefined>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0">) => P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined>;
+    readonly "DeleteUnlock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0">, pNode: P<T, "CELLIST"> | undefined, nLockedHandle: number) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0">) => void>;
+    readonly "IsForWriting": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0">, nLockedHandle: number) => number>;
+    readonly "Lock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0">, nHandle: number, pLockedHandle: P<T, "int32_t"> | undefined, bForWriting: number) => P<T, "CELLIST"> | undefined>;
+    readonly "NewLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0">, pHandle: P<T, "uint32_t"> | undefined, pLockedHandle: P<T, "int32_t"> | undefined) => P<T, "CELLIST"> | undefined>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, dwFlags: number) => P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined>;
-    readonly "SyncEnterLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, pLockedHandle: P<T, "int32_t"> | undefined, bForWriting: number) => void>;
-    readonly "SyncLeaveLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, nLockedHandle: number) => void>;
-    readonly "Unlock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"> | undefined, nLockedHandle: number) => void>;
+    readonly "SyncEnterLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0">, pLockedHandle: P<T, "int32_t"> | undefined, bForWriting: number) => void>;
+    readonly "SyncLeaveLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0">, nLockedHandle: number) => void>;
+    readonly "Unlock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0">, nLockedHandle: number) => void>;
 }
 export interface NS_D2CMP_TSGrowableArray_CELLIST<T extends Tier> {
-    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST"> | undefined, nCount: number) => number>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST"> | undefined) => void>;
-    readonly "New": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST"> | undefined) => P<T, "CELLIST"> | undefined>;
-    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST"> | undefined, nAlloc: number) => void>;
-    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST"> | undefined, nCount: number, bRound: number) => void>;
-    readonly "ReserveNoRound": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST"> | undefined, nCount: number) => void>;
+    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST">, nCount: number) => number>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST">) => void>;
+    readonly "New": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST">) => P<T, "CELLIST"> | undefined>;
+    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST">, nAlloc: number) => void>;
+    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST">, nCount: number, bRound: number) => void>;
+    readonly "ReserveNoRound": EngineFunction<(this: void, self: P<T, "TSGrowableArray_CELLIST">, nCount: number) => void>;
 }
 export interface NS_D2CMP_TSGrowableArray_TSExplicitList_CELLIST_572662307<T extends Tier> {
-    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined, nCount: number) => number>;
-    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined) => void>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined) => void>;
-    readonly "Destructor_UnwindThunk_Unref_00603270": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined) => void>;
-    readonly "Destructor_UnwindThunk_Unref_00604460": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined) => void>;
-    readonly "Destructor_UnwindThunk_Unref_00604800": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined) => void>;
-    readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined, nIndex: number) => P<T, "TSExplicitList_CELLIST_572662307"> | undefined>;
-    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined, nAlloc: number) => void>;
-    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined, nCount: number, bRound: number) => void>;
-    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined, dwFlags: number) => P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined>;
-    readonly "SetCount": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined, nCount: number) => void>;
-    readonly "Unreferenced_00601cf0": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined) => P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined>;
+    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">, nCount: number) => number>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">) => void>;
+    readonly "Destructor_UnwindThunk_Unref_00603270": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">) => void>;
+    readonly "Destructor_UnwindThunk_Unref_00604460": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">) => void>;
+    readonly "Destructor_UnwindThunk_Unref_00604800": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">) => void>;
+    readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">, nIndex: number) => P<T, "TSExplicitList_CELLIST_572662307"> | undefined>;
+    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">, nAlloc: number) => void>;
+    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">, nCount: number, bRound: number) => void>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">, dwFlags: number) => P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined>;
+    readonly "SetCount": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">, nCount: number) => void>;
+    readonly "Unreferenced_00601cf0": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307">) => P<T, "TSGrowableArray_TSExplicitList_CELLIST_572662307"> | undefined>;
 }
 export interface NS_D2CMP_TSHashObjectChunk_CELLIST_HASHKEY_NONE<T extends Tier> {
-    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE"> | undefined, dwFlags: number) => P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE">, dwFlags: number) => P<T, "TSHashObjectChunk_CELLIST_HASHKEY_NONE"> | undefined>;
 }
 export interface NS_D2CMP_TSHashObject_CELLIST_HASHKEY_NONE<T extends Tier> {
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashObject_CELLIST_HASHKEY_NONE"> | undefined) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashObject_CELLIST_HASHKEY_NONE">) => void>;
 }
 export interface NS_D2CMP_TSHashTableReuse_CELLIST_HASHKEY_NONE_0<T extends Tier> {
-    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined) => P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0">) => P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined>;
     readonly "Destroy": EngineFunction<(this: void, pThis: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined) => void>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0">) => void>;
     readonly "InternalDelete": EngineFunction<(this: void, pThis: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined, pNode: P<T, "CELLIST"> | undefined) => void>;
-    readonly "InternalDestroy": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined) => void>;
+    readonly "InternalDestroy": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0">) => void>;
     readonly "InternalNew": EngineFunction<(this: void, pThis: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined, pList: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "CELLIST"> | undefined>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined, dwFlags: number) => P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined>;
-    readonly "Unreferenced_00603ed0": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"> | undefined) => number>;
+    readonly "Unreferenced_00603ed0": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_CELLIST_HASHKEY_NONE_0">) => number>;
 }
 export interface NS_D2CMP_TSHashTable_CELLIST_HASHKEY_NONE<T extends Tier> {
-    readonly "ComputeSlot": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, dwHashVal: number) => number>;
-    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined) => P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined>;
-    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, pNode: P<T, "CELLIST"> | undefined) => void>;
+    readonly "ComputeSlot": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE">, dwHashVal: number) => number>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE">) => P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined>;
+    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE">, pNode: P<T, "CELLIST"> | undefined) => void>;
     readonly "Destroy": EngineFunction<(this: void, pThis: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined) => void>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined) => void>;
-    readonly "GrowListArray": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined) => void>;
-    readonly "InternalClear": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, bUnlinkOnly: number) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE">) => void>;
+    readonly "GrowListArray": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE">) => void>;
+    readonly "InternalClear": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE">, bUnlinkOnly: number) => void>;
     readonly "InternalDelete": EngineFunction<(this: void, pThis: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, pNode: P<T, "CELLIST"> | undefined) => void>;
     readonly "InternalNew": EngineFunction<(this: void, pThis: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, pList: P<T, "TSExplicitList_CELLIST_572662307"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "CELLIST"> | undefined>;
-    readonly "MonitorFullness": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, nSlot: number) => number>;
-    readonly "New": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_NONE"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "CELLIST"> | undefined>;
-    readonly "Ptr": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_NONE"> | undefined) => P<T, "CELLIST"> | undefined>;
+    readonly "MonitorFullness": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE">, nSlot: number) => number>;
+    readonly "New": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE">, dwHashVal: number, pKey: P<T, "HASHKEY_NONE"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "CELLIST"> | undefined>;
+    readonly "Ptr": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE">, dwHashVal: number, pKey: P<T, "HASHKEY_NONE"> | undefined) => P<T, "CELLIST"> | undefined>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, dwFlags: number) => P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined>;
-    readonly "Unlink": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE"> | undefined, pNode: P<T, "CELLIST"> | undefined) => void>;
+    readonly "Unlink": EngineFunction<(this: void, self: P<T, "TSHashTable_CELLIST_HASHKEY_NONE">, pNode: P<T, "CELLIST"> | undefined) => void>;
 }
 export interface NS_D2CMP_TSHashTable_MappingEntryNode_HASHKEY_STRI<T extends Tier> {
-    readonly "Clear_Unref_00604070": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined) => void>;
+    readonly "Clear_Unref_00604070": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI">) => void>;
 }
 export interface NS_D2CMP_TSLink_CELLIST<T extends Tier> {
     readonly "LINKEDLIST_UnlinkSelf_Unref_00601c70": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
-    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_CELLIST"> | undefined, nLinkOffset: number) => P<T, "TSLink_CELLIST"> | undefined>;
+    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_CELLIST">, nLinkOffset: number) => P<T, "TSLink_CELLIST"> | undefined>;
 }
 export interface NS_D2CMP_TSList_TCELENTRY_TSGetLink_TCELENTRY<T extends Tier> {
-    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined) => void>;
-    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, pSource: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined) => P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined>;
-    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, ptr: P<T, "TCELENTRY"> | undefined) => P<T, "TCELENTRY"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined) => void>;
-    readonly "Link": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, ptr: P<T, "TCELENTRY"> | undefined) => P<T, "TSLink_TCELENTRY"> | undefined>;
-    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, ptr: P<T, "TCELENTRY"> | undefined, nLinkType: number, pExisting: P<T, "TCELENTRY"> | undefined) => void>;
-    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, nLinkType: number, nExtraBytes: number, dwFlags: number) => P<T, "TCELENTRY"> | undefined>;
-    readonly "Next": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, ptr: P<T, "TCELENTRY"> | undefined) => P<T, "TCELENTRY"> | undefined>;
-    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, ptr: P<T, "TCELENTRY"> | undefined) => P<T, "TCELENTRY"> | undefined>;
-    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined) => void>;
-    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined, ptr: P<T, "TCELENTRY"> | undefined) => void>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">) => void>;
+    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">, pSource: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined) => P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY"> | undefined>;
+    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">, ptr: P<T, "TCELENTRY"> | undefined) => P<T, "TCELENTRY"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">) => void>;
+    readonly "Link": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">, ptr: P<T, "TCELENTRY"> | undefined) => P<T, "TSLink_TCELENTRY"> | undefined>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">, ptr: P<T, "TCELENTRY"> | undefined, nLinkType: number, pExisting: P<T, "TCELENTRY"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">, nLinkType: number, nExtraBytes: number, dwFlags: number) => P<T, "TCELENTRY"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">, ptr: P<T, "TCELENTRY"> | undefined) => P<T, "TCELENTRY"> | undefined>;
+    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">, ptr: P<T, "TCELENTRY"> | undefined) => P<T, "TCELENTRY"> | undefined>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">) => void>;
+    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSList_TCELENTRY_TSGetLink_TCELENTRY">, ptr: P<T, "TCELENTRY"> | undefined) => void>;
 }
 export interface NS_D2Client<T extends Tier> {
     readonly "Archive": NS_D2Client_Archive<T>;
@@ -2639,75 +2639,75 @@ export interface NS_D2Client_Source_ClientEngine<T extends Tier> {
     readonly "thunk_DRAW_Overlay_SecondsLeftToGame": EngineFunction<(this: void) => void>;
 }
 export interface NS_D2Client_TSExplicitList_SGAMEDATA_572662307<T extends Tier> {
-    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pSource: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
-    readonly "ChangeLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, nLinkOffset: number) => void>;
-    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pSource: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pSource: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "ChangeLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, nLinkOffset: number) => void>;
+    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pSource: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">) => void>;
     readonly "LINKEDLIST_UnlinkSelf_Unref_0044ed50": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
-    readonly "Link": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "TSLink_SGAMEDATA"> | undefined>;
-    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined, nLinkType: number, pExisting: P<T, "SGAMEDATA"> | undefined) => void>;
-    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "SGAMEDATA"> | undefined>;
-    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, dwFlags: number) => P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined>;
-    readonly "SetLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, nLinkOffset: number) => void>;
-    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "Link": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "TSLink_SGAMEDATA"> | undefined>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pNode: P<T, "SGAMEDATA"> | undefined, nLinkType: number, pExisting: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, dwFlags: number) => P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined>;
+    readonly "SetLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, nLinkOffset: number) => void>;
+    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "Unreferenced_0044ed40": EngineFunction<(this: void, param_1: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
     readonly "Unreferenced_0044ed90": EngineFunction<(this: void, param_1: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
     readonly "Unreferenced_0044f9d0": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => P<T, "StormLinkedListStrc"> | undefined>;
-    readonly "Unreferenced_0044f9f0": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
-    readonly "Unreferenced_0044fb50": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
-    readonly "Unreferenced_0044fd50": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "Unreferenced_0044f9f0": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">) => void>;
+    readonly "Unreferenced_0044fb50": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">) => void>;
+    readonly "Unreferenced_0044fd50": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">) => void>;
     readonly "Unreferenced_00450350": EngineFunction<(this: void, param_1: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
     readonly "Unreferenced_00450370": EngineFunction<(this: void, param_1: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
 }
 export interface NS_D2Client_TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16<T extends Tier> {
-    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"> | undefined) => P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"> | undefined) => void>;
-    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"> | undefined, pNode: P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE"> | undefined, nLinkType: number, pExisting: P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE"> | undefined) => void>;
-    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"> | undefined, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE"> | undefined>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16">) => P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16">) => void>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16">, pNode: P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE"> | undefined, nLinkType: number, pExisting: P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16">, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE"> | undefined>;
 }
 export interface NS_D2Client_TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0<T extends Tier> {
-    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined) => P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0">) => P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined, dwFlags: number) => P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined>;
 }
 export interface NS_D2Client_TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0<T extends Tier> {
-    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined) => P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined) => void>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0">) => P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0">) => void>;
 }
 export interface NS_D2Client_TSGrowableArray_SGAMEDATA<T extends Tier> {
-    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA"> | undefined, nCount: number) => number>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA"> | undefined) => void>;
-    readonly "New": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
-    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA"> | undefined, nAlloc: number) => void>;
-    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA"> | undefined, nCount: number, bRound: number) => void>;
-    readonly "ReserveNoRound": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA"> | undefined, nCount: number) => void>;
+    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA">, nCount: number) => number>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA">) => void>;
+    readonly "New": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA">) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA">, nAlloc: number) => void>;
+    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA">, nCount: number, bRound: number) => void>;
+    readonly "ReserveNoRound": EngineFunction<(this: void, self: P<T, "TSGrowableArray_SGAMEDATA">, nCount: number) => void>;
     readonly "RoundToMultiple": EngineFunction<(this: void, nValue: number, nMultiple: number) => number>;
 }
 export interface NS_D2Client_TSGrowableArray_TSExplicitList_SGAMEDATA_572662307<T extends Tier> {
-    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
-    readonly "Destructor_UnwindThunk_Unref_00450f70": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
-    readonly "Destructor_UnwindThunk_Unref_004545a0": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
-    readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined, nIndex: number) => P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined>;
-    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined, nCount: number, bRound: number) => void>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307">) => void>;
+    readonly "Destructor_UnwindThunk_Unref_00450f70": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307">) => void>;
+    readonly "Destructor_UnwindThunk_Unref_004545a0": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307">) => void>;
+    readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307">, nIndex: number) => P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined>;
+    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307">, nCount: number, bRound: number) => void>;
     readonly "RoundToMultiple": EngineFunction<(this: void, nValue: number, nMultiple: number) => number>;
-    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined, dwFlags: number) => P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307">, dwFlags: number) => P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined>;
     readonly "Unreferenced_0044de40": EngineFunction<(this: void) => number>;
-    readonly "Unreferenced_0044ffe0": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
+    readonly "Unreferenced_0044ffe0": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307">) => void>;
     readonly "Unreferenced_0044fff0": EngineFunction<(this: void, pArray: P<T, "TSGrowableArray_SGAMEDATA"> | undefined) => void>;
     readonly "Unreferenced_00450030": EngineFunction<(this: void, param_1: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined) => P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined>;
 }
 export interface NS_D2Client_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE<T extends Tier> {
-    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE"> | undefined, dwFlags: number) => P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE">, dwFlags: number) => P<T, "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE"> | undefined>;
 }
 export interface NS_D2Client_TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0<T extends Tier> {
-    readonly "InternalDestroy": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0"> | undefined) => void>;
-    readonly "Unreferenced_00451160": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0"> | undefined) => void>;
+    readonly "InternalDestroy": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0">) => void>;
+    readonly "Unreferenced_00451160": EngineFunction<(this: void, self: P<T, "TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0">) => void>;
 }
 export interface NS_D2Client_TSHashTable_SGAMEDATA_HASHKEY_NONE<T extends Tier> {
-    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE"> | undefined) => void>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE">) => void>;
 }
 export interface NS_D2Client_TSLink_SGAMEDATA<T extends Tier> {
     readonly "LINKEDLIST_UnlinkSelf_Unref_0044ddd0": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
-    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_SGAMEDATA"> | undefined, nLinkOffset: number) => P<T, "TSLink_SGAMEDATA"> | undefined>;
+    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_SGAMEDATA">, nLinkOffset: number) => P<T, "TSLink_SGAMEDATA"> | undefined>;
 }
 export interface NS_D2Client_UI<T extends Tier> {
     readonly "Automap": NS_D2Client_UI_Automap<T>;
@@ -6482,11 +6482,11 @@ export interface NS_D2Common_Environment<T extends Tier> {
     readonly "DRLGENV_UpdatePeriodOfDay": EngineFunction<(this: void, pDrlgAct: P<T, "D2DrlgActStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined) => number>;
 }
 export interface NS_D2Common_HASHKEY_STRI<T extends Tier> {
-    readonly "Assign": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI"> | undefined, pSource: P<T, "HASHKEY_STRI"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
-    readonly "Constructor": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI"> | undefined, szKey: P<T, "char"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI"> | undefined) => void>;
-    readonly "Destructor_Unref_0060dc90": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI"> | undefined) => void>;
-    readonly "Equals": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI"> | undefined, pOther: P<T, "HASHKEY_STRI"> | undefined) => number>;
+    readonly "Assign": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">, pSource: P<T, "HASHKEY_STRI"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">, szKey: P<T, "char"> | undefined) => P<T, "HASHKEY_STRI"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">) => void>;
+    readonly "Destructor_Unref_0060dc90": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">) => void>;
+    readonly "Equals": EngineFunction<(this: void, self: P<T, "HASHKEY_STRI">, pOther: P<T, "HASHKEY_STRI"> | undefined) => number>;
 }
 export interface NS_D2Common_INVENTORY<T extends Tier> {
     readonly "Inventory": NS_D2Common_INVENTORY_Inventory<T>;
@@ -7403,112 +7403,112 @@ export interface NS_D2Common_Stats_StatsEx<T extends Tier> {
     readonly "thunk_STATLIST_SetStatValue": EngineFunction<(this: void, pStatList: P<T, "D2StatListExStrc"> | undefined, eUnitStat: number, nValue: number, nLayer: number) => void>;
 }
 export interface NS_D2Common_TSExplicitList_MappingEntryNode_572662307<T extends Tier> {
-    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
-    readonly "ChangeLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, nLinkOffset: number) => void>;
-    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
-    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
-    readonly "Link": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "TSLink_MappingEntryNode"> | undefined>;
-    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined, nLinkType: number, pExisting: P<T, "MappingEntryNode"> | undefined) => void>;
-    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "MappingEntryNode"> | undefined>;
-    readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
-    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
-    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, dwFlags: number) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
-    readonly "SetLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, nLinkOffset: number) => void>;
-    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
-    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined) => void>;
-    readonly "Unreferenced_0060f360": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
+    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, pSource: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
+    readonly "ChangeLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, nLinkOffset: number) => void>;
+    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, pSource: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
+    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">) => void>;
+    readonly "Link": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "TSLink_MappingEntryNode"> | undefined>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, pNode: P<T, "MappingEntryNode"> | undefined, nLinkType: number, pExisting: P<T, "MappingEntryNode"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, dwFlags: number) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
+    readonly "SetLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, nLinkOffset: number) => void>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">) => void>;
+    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">, pNode: P<T, "MappingEntryNode"> | undefined) => void>;
+    readonly "Unreferenced_0060f360": EngineFunction<(this: void, self: P<T, "TSExplicitList_MappingEntryNode_572662307">) => void>;
 }
 export interface NS_D2Common_TSExplicitList_StringEntryNode_572662307<T extends Tier> {
-    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
-    readonly "ChangeLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, nLinkOffset: number) => void>;
-    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pSource: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;
-    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
-    readonly "Link": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "TSLink_StringEntryNode"> | undefined>;
-    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pNode: P<T, "StringEntryNode"> | undefined, nLinkType: number, pExisting: P<T, "StringEntryNode"> | undefined) => void>;
-    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "StringEntryNode"> | undefined>;
-    readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
-    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
-    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, dwFlags: number) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;
-    readonly "SetLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, nLinkOffset: number) => void>;
-    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
-    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => void>;
-    readonly "Unreferenced_0060f020": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
+    readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, pSource: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
+    readonly "ChangeLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, nLinkOffset: number) => void>;
+    readonly "CopyConstructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, pSource: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;
+    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">) => void>;
+    readonly "Link": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "TSLink_StringEntryNode"> | undefined>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, pNode: P<T, "StringEntryNode"> | undefined, nLinkType: number, pExisting: P<T, "StringEntryNode"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, nLocation: number, nExtraBytes: number, dwFlags: number) => P<T, "StringEntryNode"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, dwFlags: number) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;
+    readonly "SetLinkOffset": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, nLinkOffset: number) => void>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">) => void>;
+    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">, pNode: P<T, "StringEntryNode"> | undefined) => void>;
+    readonly "Unreferenced_0060f020": EngineFunction<(this: void, self: P<T, "TSExplicitList_StringEntryNode_572662307">) => void>;
 }
 export interface NS_D2Common_TSGrowableArray_TSExplicitList_MappingEntryNode_572662307<T extends Tier> {
-    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined, nCount: number) => number>;
-    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined) => void>;
-    readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined, nIndex: number) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
-    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined, nAlloc: number) => void>;
-    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined, nCount: number, bRound: number) => void>;
+    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">, nCount: number) => number>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">) => void>;
+    readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">, nIndex: number) => P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined>;
+    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">, nAlloc: number) => void>;
+    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">, nCount: number, bRound: number) => void>;
     readonly "RoundToMultiple": EngineFunction<(this: void, nValue: number, nMultiple: number) => number>;
-    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined, dwFlags: number) => P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined>;
-    readonly "SetCount": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined, nCount: number) => void>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">, dwFlags: number) => P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"> | undefined>;
+    readonly "SetCount": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_MappingEntryNode_572662307">, nCount: number) => void>;
 }
 export interface NS_D2Common_TSGrowableArray_TSExplicitList_StringEntryNode_572662307<T extends Tier> {
-    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined, nCount: number) => number>;
-    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined) => void>;
-    readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined, nIndex: number) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;
-    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined, nAlloc: number) => void>;
-    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined, nCount: number, bRound: number) => void>;
+    readonly "CalcChunkSize": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">, nCount: number) => number>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">) => void>;
+    readonly "OperatorIndex": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">, nIndex: number) => P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined>;
+    readonly "ReallocData": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">, nAlloc: number) => void>;
+    readonly "Reserve": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">, nCount: number, bRound: number) => void>;
     readonly "RoundToMultiple": EngineFunction<(this: void, nValue: number, nMultiple: number) => number>;
-    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined, dwFlags: number) => P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined>;
-    readonly "SetCount": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined, nCount: number) => void>;
+    readonly "ScalarDeletingDestructor": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">, dwFlags: number) => P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307"> | undefined>;
+    readonly "SetCount": EngineFunction<(this: void, self: P<T, "TSGrowableArray_TSExplicitList_StringEntryNode_572662307">, nCount: number) => void>;
 }
 export interface NS_D2Common_TSHashObject_MappingEntryNode_HASHKEY_STRI<T extends Tier> {
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashObject_MappingEntryNode_HASHKEY_STRI"> | undefined) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashObject_MappingEntryNode_HASHKEY_STRI">) => void>;
 }
 export interface NS_D2Common_TSHashObject_StringEntryNode_HASHKEY_STRI<T extends Tier> {
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashObject_StringEntryNode_HASHKEY_STRI"> | undefined) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashObject_StringEntryNode_HASHKEY_STRI">) => void>;
 }
 export interface NS_D2Common_TSHashTable_MappingEntryNode_HASHKEY_STRI<T extends Tier> {
-    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined) => void>;
-    readonly "ComputeSlot": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, dwHashVal: number) => number>;
-    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined) => P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI">) => void>;
+    readonly "ComputeSlot": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI">, dwHashVal: number) => number>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI">) => P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined>;
     readonly "Destroy": EngineFunction<(this: void, pThis: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined) => void>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined) => void>;
-    readonly "GrowListArray": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined) => void>;
-    readonly "InternalClear": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, bUnlinkOnly: number) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI">) => void>;
+    readonly "GrowListArray": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI">) => void>;
+    readonly "InternalClear": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI">, bUnlinkOnly: number) => void>;
     readonly "InternalDelete": EngineFunction<(this: void, pThis: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined) => void>;
     readonly "InternalNew": EngineFunction<(this: void, pThis: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, pList: P<T, "TSExplicitList_MappingEntryNode_572662307"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "MappingEntryNode"> | undefined>;
-    readonly "MonitorFullness": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, nSlot: number) => number>;
-    readonly "New_00610df0": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_STRI"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "MappingEntryNode"> | undefined>;
-    readonly "New_00611170": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, szKey: P<T, "char"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "MappingEntryNode"> | undefined>;
-    readonly "Next": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
-    readonly "Ptr_0060f1d0": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_STRI"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
-    readonly "Ptr_0060f510": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, szKey: P<T, "char"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "MonitorFullness": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI">, nSlot: number) => number>;
+    readonly "New_00610df0": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI">, dwHashVal: number, pKey: P<T, "HASHKEY_STRI"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "New_00611170": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI">, szKey: P<T, "char"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI">, pNode: P<T, "MappingEntryNode"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "Ptr_0060f1d0": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI">, dwHashVal: number, pKey: P<T, "HASHKEY_STRI"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
+    readonly "Ptr_0060f510": EngineFunction<(this: void, self: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI">, szKey: P<T, "char"> | undefined) => P<T, "MappingEntryNode"> | undefined>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined, dwFlags: number) => P<T, "TSHashTable_MappingEntryNode_HASHKEY_STRI"> | undefined>;
 }
 export interface NS_D2Common_TSHashTable_StringEntryNode_HASHKEY_STRI<T extends Tier> {
-    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined) => void>;
-    readonly "ComputeSlot": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, dwHashVal: number) => number>;
-    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined) => P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined>;
-    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => void>;
-    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">) => void>;
+    readonly "ComputeSlot": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">, dwHashVal: number) => number>;
+    readonly "Constructor": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">) => P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined>;
+    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">, pNode: P<T, "StringEntryNode"> | undefined) => void>;
+    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
     readonly "Destroy": EngineFunction<(this: void, pThis: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined) => void>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined) => void>;
-    readonly "GrowListArray": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined) => void>;
-    readonly "InternalClear": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, bUnlinkOnly: number) => void>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">) => void>;
+    readonly "GrowListArray": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">) => void>;
+    readonly "InternalClear": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">, bUnlinkOnly: number) => void>;
     readonly "InternalDelete": EngineFunction<(this: void, pThis: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => void>;
     readonly "InternalNew": EngineFunction<(this: void, pThis: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, pList: P<T, "TSExplicitList_StringEntryNode_572662307"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "StringEntryNode"> | undefined>;
-    readonly "MonitorFullness": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, nSlot: number) => number>;
-    readonly "New_00610be0": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_STRI"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "StringEntryNode"> | undefined>;
-    readonly "New_00610d60": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, szKey: P<T, "char"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "StringEntryNode"> | undefined>;
-    readonly "Next": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
-    readonly "Ptr_0060f590": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_STRI"> | undefined) => P<T, "StringEntryNode"> | undefined>;
-    readonly "Ptr_0060f8b0": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, szKey: P<T, "char"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "MonitorFullness": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">, nSlot: number) => number>;
+    readonly "New_00610be0": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">, dwHashVal: number, pKey: P<T, "HASHKEY_STRI"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "StringEntryNode"> | undefined>;
+    readonly "New_00610d60": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">, szKey: P<T, "char"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "StringEntryNode"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">, pNode: P<T, "StringEntryNode"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "Ptr_0060f590": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">, dwHashVal: number, pKey: P<T, "HASHKEY_STRI"> | undefined) => P<T, "StringEntryNode"> | undefined>;
+    readonly "Ptr_0060f8b0": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">, szKey: P<T, "char"> | undefined) => P<T, "StringEntryNode"> | undefined>;
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, dwFlags: number) => P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined>;
-    readonly "Unlink": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI"> | undefined, pNode: P<T, "StringEntryNode"> | undefined) => void>;
+    readonly "Unlink": EngineFunction<(this: void, self: P<T, "TSHashTable_StringEntryNode_HASHKEY_STRI">, pNode: P<T, "StringEntryNode"> | undefined) => void>;
 }
 export interface NS_D2Common_TSLink_MappingEntryNode<T extends Tier> {
-    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_MappingEntryNode"> | undefined, nLinkOffset: number) => P<T, "TSLink_MappingEntryNode"> | undefined>;
+    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_MappingEntryNode">, nLinkOffset: number) => P<T, "TSLink_MappingEntryNode"> | undefined>;
 }
 export interface NS_D2Common_TSLink_StringEntryNode<T extends Tier> {
-    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_StringEntryNode"> | undefined, nLinkOffset: number) => P<T, "TSLink_StringEntryNode"> | undefined>;
-    readonly "Unreferenced_0060e1b0": EngineFunction<(this: void, self: P<T, "TSLink_StringEntryNode"> | undefined) => void>;
+    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_StringEntryNode">, nLinkOffset: number) => P<T, "TSLink_StringEntryNode"> | undefined>;
+    readonly "Unreferenced_0060e1b0": EngineFunction<(this: void, self: P<T, "TSLink_StringEntryNode">) => void>;
 }
 export interface NS_D2Common_Text<T extends Tier> {
     readonly "AddNewGossipText": EngineFunction<(this: void, pGossipText: P<T, "D2GSPacketSrv0x27_TextStrc"> | undefined, nStringIndex: number, bMenu: number) => void>;
@@ -12128,30 +12128,30 @@ export interface NS_D2Game_Seed<T extends Tier> {
     readonly "SEED_RollRangeInclusive": EngineFunction<(this: void, pSeed: P<T, "D2SeedStrc"> | undefined, nMinValue: number, nMaxValue: number) => number>;
 }
 export interface NS_D2Game_TSExplicitList_SGAMEDATA_572662307<T extends Tier> {
-    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
-    readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
-    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pNode: P<T, "SGAMEDATA"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
 }
 export interface NS_D2Game_TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0<T extends Tier> {
-    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
-    readonly "GenerateUniqueHandle": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined) => number>;
-    readonly "New": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined, pHandle: P<T, "uint32_t"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
-    readonly "Ptr": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0"> | undefined, nHandle: number) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0">, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "GenerateUniqueHandle": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0">) => number>;
+    readonly "New": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0">, pHandle: P<T, "uint32_t"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "Ptr": EngineFunction<(this: void, self: P<T, "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0">, nHandle: number) => P<T, "SGAMEDATA"> | undefined>;
 }
 export interface NS_D2Game_TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0<T extends Tier> {
-    readonly "DeleteUnlock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined, nLockedHandle: number) => void>;
-    readonly "Lock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined, nHandle: number, pLockedHandle: P<T, "int32_t"> | undefined, bForWriting: number) => P<T, "SGAMEDATA"> | undefined>;
-    readonly "NewLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined, pHandle: P<T, "uint32_t"> | undefined, pLockedHandle: P<T, "int32_t"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
-    readonly "SyncLeaveLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined, nLockedHandle: number) => void>;
-    readonly "Unlock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0"> | undefined, nLockedHandle: number) => void>;
+    readonly "DeleteUnlock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0">, pNode: P<T, "SGAMEDATA"> | undefined, nLockedHandle: number) => void>;
+    readonly "Lock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0">, nHandle: number, pLockedHandle: P<T, "int32_t"> | undefined, bForWriting: number) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "NewLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0">, pHandle: P<T, "uint32_t"> | undefined, pLockedHandle: P<T, "int32_t"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "SyncLeaveLock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0">, nLockedHandle: number) => void>;
+    readonly "Unlock": EngineFunction<(this: void, self: P<T, "TSExportTableSync_SGAMEDATA_HSGAMEDATA___HSGAMEDATALOCK___CCritSect_0">, nLockedHandle: number) => void>;
 }
 export interface NS_D2Game_TSHashTable_SGAMEDATA_HASHKEY_NONE<T extends Tier> {
-    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
-    readonly "GrowListArray": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE"> | undefined) => void>;
-    readonly "MonitorFullness": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE"> | undefined, nSlot: number) => number>;
-    readonly "New": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_NONE"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "SGAMEDATA"> | undefined>;
-    readonly "Ptr": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE"> | undefined, dwHashVal: number, pKey: P<T, "HASHKEY_NONE"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
-    readonly "Unlink": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE"> | undefined, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "Delete": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE">, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "GrowListArray": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE">) => void>;
+    readonly "MonitorFullness": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE">, nSlot: number) => number>;
+    readonly "New": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE">, dwHashVal: number, pKey: P<T, "HASHKEY_NONE"> | undefined, nExtraBytes: number, dwFlags: number) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "Ptr": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE">, dwHashVal: number, pKey: P<T, "HASHKEY_NONE"> | undefined) => P<T, "SGAMEDATA"> | undefined>;
+    readonly "Unlink": EngineFunction<(this: void, self: P<T, "TSHashTable_SGAMEDATA_HASHKEY_NONE">, pNode: P<T, "SGAMEDATA"> | undefined) => void>;
 }
 export interface NS_D2Game_UNIT<T extends Tier> {
     readonly "Monster": NS_D2Game_UNIT_Monster<T>;
@@ -15898,37 +15898,37 @@ export interface NS_Storm_Source_SSystem<T extends Tier> {
     readonly "__break": EngineFunction<(this: void) => void>;
 }
 export interface NS_Storm_TSLink_CMDDEF<T extends Tier> {
-    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_CMDDEF"> | undefined, nLinkOffset: number) => P<T, "TSLink_CMDDEF"> | undefined>;
+    readonly "NextLink": EngineFunction<(this: void, self: P<T, "TSLink_CMDDEF">, nLinkOffset: number) => P<T, "TSLink_CMDDEF"> | undefined>;
 }
 export interface NS_Storm_TSList_ARCHIVEREC_TSGetLink_ARCHIVEREC<T extends Tier> {
-    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_ARCHIVEREC_TSGetLink_ARCHIVEREC"> | undefined) => void>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_ARCHIVEREC_TSGetLink_ARCHIVEREC">) => void>;
 }
 export interface NS_Storm_TSList_BREAKCMD_TSGetLink_BREAKCMD<T extends Tier> {
-    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_BREAKCMD_TSGetLink_BREAKCMD"> | undefined) => void>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_BREAKCMD_TSGetLink_BREAKCMD">) => void>;
 }
 export interface NS_Storm_TSList_CMDDEF_TSGetLink_CMDDEF<T extends Tier> {
-    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined) => void>;
-    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined, ptr: P<T, "CMDDEF"> | undefined) => P<T, "CMDDEF"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined) => void>;
-    readonly "Link": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined, ptr: P<T, "CMDDEF"> | undefined) => P<T, "TSLink_CMDDEF"> | undefined>;
-    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined, ptr: P<T, "CMDDEF"> | undefined, nLinkType: number, pExisting: P<T, "CMDDEF"> | undefined) => void>;
-    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined, nLinkType: number, nExtraBytes: number, dwFlags: number) => P<T, "CMDDEF"> | undefined>;
-    readonly "Next": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined, ptr: P<T, "CMDDEF"> | undefined) => P<T, "CMDDEF"> | undefined>;
-    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined, ptr: P<T, "CMDDEF"> | undefined) => P<T, "CMDDEF"> | undefined>;
-    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined) => void>;
-    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF"> | undefined, ptr: P<T, "CMDDEF"> | undefined) => void>;
+    readonly "Clear": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">) => void>;
+    readonly "DeleteNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">, ptr: P<T, "CMDDEF"> | undefined) => P<T, "CMDDEF"> | undefined>;
+    readonly "Destructor": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">) => void>;
+    readonly "Link": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">, ptr: P<T, "CMDDEF"> | undefined) => P<T, "TSLink_CMDDEF"> | undefined>;
+    readonly "LinkNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">, ptr: P<T, "CMDDEF"> | undefined, nLinkType: number, pExisting: P<T, "CMDDEF"> | undefined) => void>;
+    readonly "NewNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">, nLinkType: number, nExtraBytes: number, dwFlags: number) => P<T, "CMDDEF"> | undefined>;
+    readonly "Next": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">, ptr: P<T, "CMDDEF"> | undefined) => P<T, "CMDDEF"> | undefined>;
+    readonly "RawNext": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">, ptr: P<T, "CMDDEF"> | undefined) => P<T, "CMDDEF"> | undefined>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">) => void>;
+    readonly "UnlinkNode": EngineFunction<(this: void, self: P<T, "TSList_CMDDEF_TSGetLink_CMDDEF">, ptr: P<T, "CMDDEF"> | undefined) => void>;
 }
 export interface NS_Storm_TSList_EVENTREC_TSGetLink_EVENTREC<T extends Tier> {
-    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_EVENTREC_TSGetLink_EVENTREC"> | undefined) => void>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_EVENTREC_TSGetLink_EVENTREC">) => void>;
 }
 export interface NS_Storm_TSList_FILEREC_TSGetLink_FILEREC<T extends Tier> {
-    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_FILEREC_TSGetLink_FILEREC"> | undefined) => void>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_FILEREC_TSGetLink_FILEREC">) => void>;
 }
 export interface NS_Storm_TSList_HANDLER_TSGetLink_HANDLER<T extends Tier> {
-    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_HANDLER_TSGetLink_HANDLER"> | undefined) => void>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_HANDLER_TSGetLink_HANDLER">) => void>;
 }
 export interface NS_Storm_TSList_WNDREC_TSGetLink_WNDREC<T extends Tier> {
-    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_WNDREC_TSGetLink_WNDREC"> | undefined) => void>;
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_WNDREC_TSGetLink_WNDREC">) => void>;
 }
 export interface NS_Storm_WindowHandle<T extends Tier> {
     readonly "GenericWndProc": EngineFunction<(this: void, hWnd: P<T, "HWND"> | undefined, nMsg: number, nWParam: number, lParam: number) => number>;

@@ -763,7 +763,9 @@ export function engineTs(entries: Entry[]): string {
             }
             const shared = (e.side & SIDE_SERVER) !== 0 && (e.side & SIDE_CLIENT) !== 0;
             const types = kindTypes(e);
-            const params = ["this: void", ...e.paramNames.map((n, i) => `${n}: ${tsType(e.kinds[i + 1], types[i + 1], shared, e.records?.get(i + 1))}`)].join(", ");
+            // a member's object is never null
+            const params = ["this: void", ...e.paramNames.map((n, i) => `${n}: ${e.member && i === 0
+                ? tsType("p", types[1], shared).replace(/ \| undefined$/, "") : tsType(e.kinds[i + 1], types[i + 1], shared, e.records?.get(i + 1))}`)].join(", ");
             const ret = tsType(e.kinds[0], e.head.ret, shared, e.records?.get(0));
             out.push(`    readonly ${JSON.stringify(fname)}: EngineFunction<(${params}) => ${ret}>;`);
         }

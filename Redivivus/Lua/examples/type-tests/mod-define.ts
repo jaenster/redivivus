@@ -16,6 +16,15 @@ export const ok = defineMod({
             engine.D2Common.Skills.SKILLS_CalculateManaCost.override((next, skill, level) => next("x", level));
             // @ts-expect-error a refused function has no override
             engine.Storm.Source.SSTR.SStrPrintf.override(() => 0);
+            // a member function gets its object first, and next() takes it back first
+            engine.D2CMP.TSExplicitList_CELLIST_572662307.NewNode.override((next, self, location, extra, flags) =>
+                next(self, location, extra, flags));
+            // @ts-expect-error a member's next() takes its object first
+            engine.D2CMP.TSExplicitList_CELLIST_572662307.NewNode.override((next, self, location, extra, flags) => next(location, extra, flags));
+            // a plain record by value is a table of its fields
+            engine.D2Common.PATH.Path.DRLGPATH_SetPathPosition.override((next, at, room, path) => next({ x: at.x + 1, y: at.y }, room, path));
+            // @ts-expect-error the table has every field of the record
+            engine.D2Common.PATH.Path.DRLGPATH_SetPathPosition.override((next, at, room, path) => next({ x: at.x }, room, path));
         } else {
             // @ts-expect-error the client's engine has no server functions
             engine.D2Game;
