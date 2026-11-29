@@ -180,10 +180,22 @@ void __fastcall FreeMonsters(::SGAMEDATA * pGame) {
     } while (nBucketCount);
 }
 
+static inline uint32_t MONSTER_TestMonStatsFlagInline(D2MonStatsTxt * pMonStatsTxt, int nFlag) {
+    if (!pMonStatsTxt) {
+      return 0;
+    }
+
+    return pMonStatsTxt->aFlagBytes[nFlag >> 3] & Fog::BitBuffer::gadwBitMasks[nFlag & 7];
+}
+
 void __fastcall MONSTER_FreeAllResources(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int nClassId;
     UNIT::SUnitDmg::FreeCombat(pGame, pUnit);
-    if (!pUnit || (nClassId = pUnit->nClassId , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || !(D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId) || !((uint8_t)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1])) {
+    D2MonStatsTxt* pMonStatsTxt = nullptr;
+    if (pUnit) {
+      int nClassId = pUnit->nClassId;
+      pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    }
+    if (!MONSTER_TestMonStatsFlagInline(pMonStatsTxt, 9)) {
       UNIT::SUnit::UNITS_FreeInventoryItems(pGame, pUnit);
       D2Common::INVENTORY::Inventory::STRUCT_FreeInventory(pUnit->pInventory);
     }
@@ -191,8 +203,7 @@ void __fastcall MONSTER_FreeAllResources(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       D2Common::Chat::Free(pGame->pMemoryPool, pUnit->pHoverText);
     }
     if (pUnit->eUnitType == UNIT_MONSTER) {
-      D2UnitDataMonsterStrc* pMonsterData;
-      pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
       if (pMonsterData) {
         Ai::AiGeneral::FreeMonsterAi(pGame, pMonsterData->pAiGeneralOrClientFlags.pAiGeneral);
         MonsterMode::MONSTERDATA_FreeMonsterMode(pGame, pMonsterData->pPathParamOrName.pPathParam);
