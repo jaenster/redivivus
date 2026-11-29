@@ -1452,69 +1452,36 @@ void __fastcall MISSILE_CreateTrailMissile(D2UnitStrc * pUnit, eMissilesId nMiss
 // Spawns nCount child missiles of type nMissileId at random positions within a square of half-width nRadius centred on the parent missile unit. Only fires on frame 0 or when a seeded RNG check against nSpawnInterval passes. Positions are clamped symmetrically around the centre. The skill argument is initialised from the parent's owner, skill ID, and level; each child is created via MakeMissile.
 // 1.14d mac: 0010807d
 void __fastcall MISSILE_SpawnRandomScatter(D2UnitStrc * pUnit, uint32_t nSpawnInterval, int32_t nCount, int32_t nRadius, eMissilesId nMissileId) {
-    uint32_t nRandSpawnCheck;
-    uint32_t nRandX;
-    uint32_t nRandY;
+    if ((int)nMissileId < 0 || (int)nMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      return;
+    }
+
+    if (D2Common::Units::Missile::GetCurrentFrame(pUnit) && D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nSpawnInterval) > 0) {
+      return;
+    }
+
     D2SkillArgStrc sSkillArg;
-    int nCenterY;
-    if (!((int)nMissileId >= 0 && (int)nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
-      return;
-    }
-
-    int32_t nCurFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
-    if (!(!nCurFrame || (nRandSpawnCheck = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nSpawnInterval) , nRandSpawnCheck <= 0))) {
-      return;
-    }
-
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x20;
     sSkillArg.pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
     sSkillArg.pMissile = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-    eD2UnitType eUnitType = pUnit->eUnitType;
     sSkillArg.nMissileTxtNo = nMissileId;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nMissileId = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nMissileId = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nMissileId = MISSILE_Arrow;
-    }
 
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nCenterY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nCenterY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nCenterY = 0;
-    }
-    if (nCount <= 0) {
-      return;
-    }
-
-    uint32_t nDiameter = nRadius * 2;
-    int32_t nCountRemaining = nCount;
-    do {
-      int32_t nClampY;
-      nRandX = D2_SeedRollLimited(&pUnit->sSeed, nDiameter);
-      nRandY = D2_SeedRollLimited(&pUnit->sSeed, nDiameter);
-      nCurFrame = nRadius;
-      if ((int)(nRandX - nRadius) < 0) {
-        nCurFrame = -nRadius;
-      }
-
-      nClampY = nRadius;
-      if ((int)(nRandY - nRadius) < 0) {
-        nClampY = -nRadius;
-      }
-
-      sSkillArg.nUnitX = nMissileId + (nRandX - nRadius + nCurFrame);
-      sSkillArg.nUnitY = nClampY + nCenterY + (nRandY - nRadius);
+    int nOffsetX = 0;
+    int nOffsetY = 0;
+    const int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    const int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    for (int i = 0; i < nCount; ++i) {
+      nOffsetX = D2_SeedRollLimited(&pUnit->sSeed, 2 * nRadius) - nRadius;
+      nOffsetY = D2_SeedRollLimited(&pUnit->sSeed, 2 * nRadius) - nRadius;
+      nOffsetX += nOffsetX < 0 ? -nRadius : nRadius;
+      nOffsetY += nOffsetY < 0 ? -nRadius : nRadius;
+      sSkillArg.nUnitX = nOffsetX + nX;
+      sSkillArg.nUnitY = nOffsetY + nY;
       Missile::MakeMissile(&sSkillArg);
-      nCountRemaining--;
-    } while (nCountRemaining);
+    }
 }
 
 // Spawns one child missile (nMissileId) at a random offset within nRadius around pUnit every nInterval remaining-frames. Seeds pUnit->sSeed from (currentX + remainingFrames) for deterministic randomness, picks random offsets via RANDOM_RandomNumberSelector, and checks COLLIDE_WALL before spawning. Returns the new missile unit or null if interval not due, no owner, no room, or collision blocked. Used for periodic area-scatter effects.
