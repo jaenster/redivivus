@@ -5076,40 +5076,47 @@ void __fastcall AI_UberTristram_CheckDeathAndDropLoot(::SGAMEDATA * pGame, D2Uni
     } while (nClassId);
 }
 
+static inline int MONSTERAI_ValidateMonStatsId(int nMonStatsId) {
+    if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return -1;
+    }
+
+    return nMonStatsId;
+}
+
 // 1.14d mac: 0029c184
 void __fastcall AI_Fn1_InvisoSpawner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    uint32_t nMonsterBaseId;
-    BOOL bFoundPosition;
-    D2UnitStrc* pSpawnedMonster;
-    int32_t nSpawnYOut;
-    int32_t nSpawnXOut;
     int nDistanceToTarget = pAiParam->nDistanceToTarget;
-    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     if (!pAiGeneral->dwArg0) {
       pAiGeneral->dwArg1 = (int)pMonStats->aip[0][pGame->nDifficulty];
     }
+
     if (nDistanceToTarget <= pMonStats->aip[1][pGame->nDifficulty]) {
-      D2RoomStrc* pRoom;
       if (pAiGeneral->dwArg1 <= 0) {
         MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
         return;
       }
+
       if (pAiGeneral->dwArg0 <= pGame->dwGameFrame) {
-        pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        nMonsterBaseId = D2Common::Monsters::MONSTERS::GetMonsterBaseId(pRoom, D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x60 ? -1 : 0x60);
-        bFoundPosition = Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, pRoom, nullptr, nMonsterBaseId, &nSpawnYOut, &nSpawnXOut, 0);
-        if (bFoundPosition) {
-          pSpawnedMonster = Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnYOut, nSpawnXOut, nMonsterBaseId, eD2MonsterAnimMode_ns::Neutral, 2, 0x42);
-          if (pSpawnedMonster) {
+        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        uint32_t nMonsterBaseId = D2Common::Monsters::MONSTERS::GetMonsterBaseId(pRoom, MONSTERAI_ValidateMonStatsId(0x60));
+        int32_t nSpawnX;
+        int32_t nSpawnY;
+        if (Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, pRoom, nullptr, nMonsterBaseId, &nSpawnX, &nSpawnY, 0)) {
+          if (Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnX, nSpawnY, nMonsterBaseId, eD2MonsterAnimMode_ns::Neutral, 2, 0x42)) {
             pAiGeneral->dwArg1--;
-            pAiGeneral->dwArg0 = (int)pMonStats->aip[2][pGame->nDifficulty] + pGame->dwGameFrame;
+            pAiGeneral->dwArg0 = pGame->dwGameFrame + (int)pMonStats->aip[2][pGame->nDifficulty];
           }
         }
+
+        PlanNextAiMove(pGame, pUnit, 15);
+        return;
       }
     }
 
-    PlanNextAiMove(pGame, pUnit, 0xf);
+    PlanNextAiMove(pGame, pUnit, 15);
 }
 
 // AI tick for mosquito-nest spawner monsters. If target is in range and spawn count exceeds MonStats2 cap, idles. Otherwise, if spawn cooldown (dwArg0) has expired and a valid spawn tile exists, increments dwArg1, resets cooldown, and casts Skill1 to spawn a minion. Falls back to PlanNextAiMove(25).
@@ -11325,50 +11332,41 @@ void __fastcall AITHINK_Fn0_SentryTimerInit(::SGAMEDATA * pGame, D2UnitStrc * pU
 // Checks and optionally decrements a per-summon skill cooldown stored in pSkillCooldownTable. Returns 1 (ready/abort) if owner is absent or in town, or if cooldown has reached 0. If cooldown entry is negative (uninitialised), looks up the skill's calc[3] (cooldown frames) via D2GetSkillCalc and initialises it. If bDecrement!=0 and cooldown&gt;0, decrements by 1 and returns 0 (not ready). Side-effect: writes initialised/decremented cooldown back into the table entry at +0x18.
 // 1.14d mac: 002a8cc6
 BOOL __fastcall AI_Summon_CheckSkillCooldownTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pSkillCooldownTable, int32_t bDecrement) {
-    D2RoomStrc* pRoom;
-    BOOL bIsInTown;
-    int nSkillLvl;
-    int32_t nCooldownFrames;
-    eD2Skills eSkill;
-    D2AiGeneralStrc* nCooldownEntryRefetchPtr;
-    D2SkillsTxt* pSkillsTxt;
     D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (!pOwner) {
       MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
       return 1;
     }
-    if (pRoom = D2Common::Units::UNITS_GetRoom(pOwner) , !pRoom) {
-      MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
-      return 1;
-    }
-    if (bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) , bIsInTown != 0) {
+
+    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pOwner);
+    if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
       MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
       return 1;
     }
 
-    D2AiGeneralStrc* nCooldownEntryPtr = pSkillCooldownTable->pMonsterAiGeneral;
-    if (nCooldownEntryPtr->dwArg1 < 0) {
-      D2SkillStrc* pSkill;
-      eSkill = (eD2Skills)pSkillCooldownTable->pMonStats->aSkill[0];
-      if ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount || (pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills , !(pSkillsTxt + eSkill))) {
+    D2AiGeneralStrc* pAiGeneral = pSkillCooldownTable->pMonsterAiGeneral;
+    if (pAiGeneral->dwArg1 < 0) {
+      eD2Skills eSkill = (eD2Skills)pSkillCooldownTable->pMonStats->aSkill[0];
+      D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
+      if (!pSkillsTxt) {
         MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
         return 1;
       }
 
-      pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill);
+      D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill);
       if (!pSkill) {
         MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
         return 1;
       }
 
-      nSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-      nCooldownEntryRefetchPtr = pSkillCooldownTable->pMonsterAiGeneral;
-      nCooldownFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt[eSkill].calc[3], eSkill, nSkillLvl);
-      nCooldownEntryRefetchPtr->dwArg1 = nCooldownFrames;
+      int nSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+      D2AiGeneralStrc* pCooldown = pSkillCooldownTable->pMonsterAiGeneral;
+      pCooldown->dwArg1 = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[3], eSkill, nSkillLvl);
     }
-    if (nCooldownEntryPtr->dwArg1 > 0) {
+
+    if (pAiGeneral->dwArg1 > 0) {
       if (bDecrement) {
-        nCooldownEntryPtr->dwArg1--;
+        pAiGeneral->dwArg1--;
       }
 
       return 0;
@@ -13680,43 +13678,30 @@ void __fastcall AITHINK_Fn1_NpcBarb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
 // Searches for a dead (inactive) monster corpse near pUnit's current room suitable for re-animation. Gets the unit's room coordinates and its upgrade skill offsets (used as search direction offsets). Iterates up to 3 times, shifting search coords by the offset each step, calling SUNITINACTIVE_CheckDeadMonsterAtCoords with a class-relative monster type filter (nClassId - 0x13). Returns non-zero handle to found dead unit, or 0 if none found within 3 tries. Halts with error 0x141b if room is null.
 // 1.14d mac: 002ae497
 int32_t __fastcall AI_Monster_FindDeadMonsterNearby(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    BOOL nDeadMonFound;
-    int nSearchIter;
-    D2DrlgRoomCoordsStrc roomCoords;
-    int32_t nClassIdMod;
-    ::SGAMEDATA* pGameRef = pGame;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141b);
       exit(-1);
     }
 
+    D2DrlgRoomCoordsStrc roomCoords;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
-    uint32_t nOffsetX = 0;
-    uint32_t nOffsetY = 0;
-    D2Common::Monsters::MONSTERS::MONSTERS_GetUpgradeSkillsAndCount(pUnit, &nOffsetX, &nOffsetY);
-    nOffsetX = -nOffsetX;
-    nOffsetY = -nOffsetY;
-    if (!pUnit) {
-      nClassIdMod = -0x14;
-      nSearchIter = 0;
-    } else {
-      nClassIdMod = pUnit->nClassId - 0x13;
-      nSearchIter = 0;
+    int nX = roomCoords.dwXStart;
+    int nY = roomCoords.dwYStart;
+    uint32_t nDirX = 0;
+    uint32_t nDirY = 0;
+    D2Common::Monsters::MONSTERS::MONSTERS_GetUpgradeSkillsAndCount(pUnit, &nDirX, &nDirY);
+    nDirX = -nDirX;
+    nDirY = -nDirY;
+    BOOL bFound = FALSE;
+    const int nClassIdMod = (!pUnit ? -1 : pUnit->nClassId) - 0x13;
+    for (int i = 0; !bFound && i < 3; ++i) {
+      nX += roomCoords.dwXSize * nDirX;
+      nY += roomCoords.dwYSize * nDirY;
+      bFound = UNIT::SUnitInactive::SUNITINACTIVE_CheckDeadMonsterAtCoords(pGame, pRoom, nX, nY, nClassIdMod);
     }
 
-    do {
-      if (nSearchIter >= 3) {
-        return 0;
-      }
-
-      roomCoords.dwYStart += roomCoords.dwYSize * nOffsetY;
-      roomCoords.dwXStart += roomCoords.dwXSize * nOffsetX;
-      nDeadMonFound = UNIT::SUnitInactive::SUNITINACTIVE_CheckDeadMonsterAtCoords(pGameRef, pRoom, roomCoords.dwXStart, roomCoords.dwYStart, nClassIdMod);
-      nSearchIter++;
-    } while (!nDeadMonFound);
-
-    return nDeadMonFound;
+    return bFound;
 }
 
 // Per-frame primary AI think routine for the catapult/siege "spotter" monster (monstats AI id 1 variant). On first activation it can scan for a nearby dead monster (AI_Monster_FindDeadMonsterNearby) and end its AI if found. Otherwise, on a cooldown derived from MonStats AI columns (TreasureClass+difficulty offsets) and dwArg2 timestamp, it picks/holds a skill index (dwArg0, reused for dwArg1 frames), computes a randomized spawn point near the target, validates it with GetFreeCoordinates_WithIncrementValue (LOS), and casts the chosen monster skill (geSkillEnumMonsterDefault[idx]) at that point — i.e. lobbing a catapult-style projectile. If no valid spot, schedules PlanNextAiMove. Uses the unit seed for all rolls; updates dwArg2 to the current game frame after a successful cast.
@@ -21355,8 +21340,6 @@ BOOL __fastcall SKILL_CastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int
 
 // 1.14d mac: 0025cc00
 BOOL __fastcall MONSTERAI_CastItemEffectSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSubSkill, uint32_t nCoordX, uint32_t nCoordY, int32_t nParam2) {
-    eD2UnitType eOutUnitType;
-    int32_t nOutGUID;
     if (!pUnit) {
       return 0;
     }
@@ -21366,22 +21349,25 @@ BOOL __fastcall MONSTERAI_CastItemEffectSkill(D2UnitStrc * pUnit, eD2Skills eSki
       return 0;
     }
 
-    uint32_t nOutSP1X = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable);
-    if (nOutSP1X) {
+    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)) {
       return 0;
     }
 
-    uint32_t nOutSP1Y = nOutSP1X;
-    int32_t bCast = AI_Monster_CastItemEffectSkill(pGame, pUnit, eSkill, nSubSkill, nullptr, (int16_t)nCoordX, (int16_t)nCoordY, &eOutUnitType, &nOutGUID, &nOutSP1Y, &nOutSP1X, nParam2);
-    if (!bCast) {
+    eD2UnitType eOutUnitType;
+    int32_t nOutGUID;
+    uint32_t nOutX = 0;
+    uint32_t nOutY = 0;
+    if (!AI_Monster_CastItemEffectSkill(pGame, pUnit, eSkill, nSubSkill, nullptr, (int16_t)nCoordX, (int16_t)nCoordY, &eOutUnitType, &nOutGUID, &nOutX, &nOutY, nParam2)) {
       return 0;
     }
 
-    uint32_t nEffectiveX = nOutSP1Y;
-    uint32_t nEffectiveY = nOutSP1X;
-    if (!nOutSP1Y) {
+    uint32_t nEffectiveX = nOutX;
+    uint32_t nEffectiveY;
+    if (!nEffectiveX) {
       nEffectiveX = nCoordX;
       nEffectiveY = nCoordY;
+    } else {
+      nEffectiveY = nOutY;
     }
 
     UNIT::SUnitMsg::UnitQueuePacket0x9A(pUnit, eSkill, (uint8_t)nSubSkill, (uint16_t)nEffectiveX, (uint16_t)nEffectiveY, (uint8_t)nParam2);
