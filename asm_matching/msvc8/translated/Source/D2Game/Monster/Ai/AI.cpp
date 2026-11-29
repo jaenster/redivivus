@@ -20872,78 +20872,79 @@ void __fastcall AI_Fn1_TrapMelee(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
 // Server-side: tests whether a monster of nMonsterClassId may be placed at (nX,nY) in pRoom, with size-specific offset/collision rules for a few large/special monsters. Resolves the class to its BaseId, then for known oversized types (e.g. 0xCE, 0xE4, 0x12A, 0x14E, 0x210) it nudges the test coords and finds a better nearby room (DRLGROOM_FindBetterNearbyRoom). Returns 1 (allowed) for ordinary monsters or when bAllowSpecialCase bypasses the 0x12A case; returns 0 if no room found or CheckCollision_BlockAll_Width reports any blocking collision. Pure placement validation, no spawn side effects.
 // 1.14d mac: 001e03a3
 BOOL __fastcall MONSTERAI_CanSpawnMonsterAt(int32_t nMonsterClassId, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t bAllowSpecialCase) {
-    eCollisionFlags eCollision;
-    D2RoomStrc* pNearbyRoom;
-    int32_t eCollisionFlag;
-    if (nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterClassId) {
-      nMonsterClassId = (int32_t)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterClassId].BaseId;
-    }
-    if (nMonsterClassId < 0 || nMonsterClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      nMonsterClassId = -1;
-      check_y_offset_classes:
-      if (nMonsterClassId != 0xce) {
-        if (nMonsterClassId != 0xe4) {
-          return 1;
-        }
-
-        nY += 2;
-        goto find_room_at_pos;
-      }
-      nY += 3;
-      pNearbyRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
-      if (!pNearbyRoom) {
-        return 0;
-      }
+    D2MonStatsTxt* pMonStatsTxt = nMonsterClassId >= 0 && nMonsterClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterClassId] : nullptr;
+    int nBaseId;
+    if (!pMonStatsTxt) {
+      nBaseId = nMonsterClassId;
     } else {
-      if (nMonsterClassId > 0x12a) {
-        if (nMonsterClassId != 0x14e) {
-          if (nMonsterClassId != 0x210) {
-            return 1;
-          }
+      nBaseId = pMonStatsTxt->BaseId;
+    }
+    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      nBaseId = -1;
+    }
 
+    switch (nBaseId) {
+      case 0xce:
+        {
+          D2RoomStrc* pTargetRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY + 3);
+          if (!pTargetRoom) {
+            return 0;
+          }
+          if (D2Common::Collision::CheckCollision_BlockAll_Width(pTargetRoom, nX, nY + 3, COLLISION_UNIT_SIZE_SMALL, 0x3c01) != COLLIDE_NONE) {
+            return 0;
+          }
+          break;
+        }
+      case 0xe4:
+        nY += 2;
+        pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+        if (!pRoom) {
+          return 0;
+        }
+        if (D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nX, nY, COLLISION_UNIT_SIZE_SMALL, 0x3c01) != COLLIDE_NONE) {
+          return 0;
+        }
+        break;
+      case 0x12a:
+        if (!bAllowSpecialCase) {
+          pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+          if (!pRoom) {
+            return 0;
+          }
+          if (D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nX, nY, COLLISION_UNIT_SIZE_SMALL, 0x3c01) != COLLIDE_NONE) {
+            return 0;
+          }
+        }
+        break;
+      case 0x14e:
+        {
+          int nAdjustedX = nX - 2;
+          int nAdjustedY = nY - 2;
+          D2RoomStrc* pTargetRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nAdjustedX, nAdjustedY);
+          if (!pTargetRoom) {
+            return 0;
+          }
+          if (D2Common::Collision::CheckCollision_BlockAll_Width(pTargetRoom, nAdjustedX, nAdjustedY, COLLISION_UNIT_SIZE_SMALL, 0x1c0) != COLLIDE_NONE) {
+            return 0;
+          }
+          break;
+        }
+      case 0x210:
+        {
           nX += 2;
           nY += 4;
-          pNearbyRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
-          if (!pNearbyRoom) {
+          D2RoomStrc* pTargetRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+          if (!pTargetRoom) {
             return 0;
           }
-
-          eCollisionFlag = 0x3c01;
-        } else {
-          nX += -2;
-          nY += -2;
-          pNearbyRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
-          if (!pNearbyRoom) {
+          if (D2Common::Collision::CheckCollision_BlockAll_Width(pTargetRoom, nX, nY, COLLISION_UNIT_SIZE_SMALL, 0x3c01) != COLLIDE_NONE) {
             return 0;
           }
-
-          eCollisionFlag = 0x1c0;
+          break;
         }
-
-        goto test_position_free;
-      }
-      if (nMonsterClassId != 0x12a) {
-        goto check_y_offset_classes;
-      }
-      if (bAllowSpecialCase) {
-        return 1;
-      }
-
-      find_room_at_pos:
-      pNearbyRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
-      if (!pNearbyRoom) {
-        return 0;
-      }
     }
 
-    eCollisionFlag = 0x3c01;
-    test_position_free:
-    eCollision = D2Common::Collision::CheckCollision_BlockAll_Width(pNearbyRoom, nX, nY, COLLISION_UNIT_SIZE_SMALL, eCollisionFlag);
-    if (eCollision == COLLIDE_NONE) {
-      return 1;
-    }
-
-    return 0;
+    return 1;
 }
 
 // Validation predicate used by monster AI before casting a positional/teleport skill. Given a skill id, target unit and target X/Y (nParam1/nParam2), returns nonzero if the skill may be cast at the chosen position. Rejects invalid/passive skills (and id 0xa7); special-cases by srvdofunc/skill id: leap-type (srvdofunc 0x4d/0x4e) mirrors the target position past the caster and requires free coords + non-town room + no blocking collision + line of sight; id 199 spawns a predefined unit at the target; teleport-type ids (0xb8/0xcb and srvdofunc 0x43) find a better nearby room and require non-town + clear collision + LOS to nParam1/nParam2. Read-only except for the id-199 spawn path.
