@@ -254,6 +254,7 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
     int32_t nCubeItems = 0;
     D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
     while (pNode) {
+      D2CubeMainTxt* pRecord = pRecipe;
       pCubeItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
       pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode);
       if (!pCubeItem || D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pCubeItem) != INVPAGE_CUBE) {
@@ -268,9 +269,9 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
       }
 
       nItemCode = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pCubeItem);
-      if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 1) {
-        if (pRecipe->pInputItem[nInputSlotIndex].nItemClassId != 0xffff) {
-          if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x80) {
+      if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 1) {
+        if (pRecord->pInputItem[nInputSlotIndex].nItemClassId != 0xffff) {
+          if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x80) {
             if (nItemCode == pCubeItemTxt->dwNormCode) {
               if (pInputItemTxt->dwCode != pCubeItemTxt->dwNormCode) {
                 continue;
@@ -286,12 +287,12 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             } else {
               continue;
             }
-          } else if (pRecipe->pInputItem[nInputSlotIndex].nItemClassId != pCubeItem->nClassId) {
+          } else if (pRecord->pInputItem[nInputSlotIndex].nItemClassId != (!pCubeItem ? -1 : pCubeItem->nClassId)) {
             continue;
           }
         }
-      } else if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 2) {
-        if (!D2Common::ITEMS::Items::ITEMS_IsA(pCubeItem, (eD2ItemTypes)pRecipe->pInputItem[nInputSlotIndex].nItemClassId)) {
+      } else if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 2) {
+        if (!D2Common::ITEMS::Items::ITEMS_IsA(pCubeItem, (eD2ItemTypes)pRecord->pInputItem[nInputSlotIndex].nItemClassId)) {
           continue;
         }
       }
@@ -303,53 +304,53 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
         continue;
       }
 
-      if ((pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x40) && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pCubeItem) != pRecipe->pInputItem[nInputSlotIndex].nUniqueItemId - 1) {
+      if ((pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x40) && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pCubeItem) != pRecord->pInputItem[nInputSlotIndex].nUniqueItemId - 1) {
         continue;
       }
 
-      if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 4) {
+      if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 4) {
         if ((uint8_t)D2Common::ITEMS::Items::ITEM_GetSocketsCount(pCubeItem) > 0) {
           continue;
         }
-      } else if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 8) {
+      } else if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 8) {
         if ((uint8_t)D2Common::ITEMS::Items::ITEM_GetSocketsCount(pCubeItem) <= 0) {
           continue;
         }
       }
 
-      if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x20) {
+      if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x20) {
         if (D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal(pCubeItem)) {
           continue;
         }
-      } else if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x10) {
+      } else if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x10) {
         if (!D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal(pCubeItem)) {
           continue;
         }
       }
 
-      if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x100) {
+      if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x100) {
         if (nItemCode != pCubeItemTxt->dwNormCode) {
           continue;
         }
-      } else if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x200) {
+      } else if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x200) {
         if (nItemCode != pCubeItemTxt->dwUberCode) {
           continue;
         }
-      } else if (pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x400) {
+      } else if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x400) {
         if (nItemCode != pCubeItemTxt->dwUltraCode) {
           continue;
         }
       }
 
-      if ((pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x800) && (D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pCubeItem) & ITEMFLAG_RUNEWORD)) {
+      if ((pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x800) && (D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pCubeItem) & ITEMFLAG_RUNEWORD)) {
         continue;
       }
 
-      if (pRecipe->nOp == 0x1c && pCubeItemTxt->bQuest && pCubeItemTxt->bQuestDiffCheck && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, UNITSTAT_questitemdifficulty, 0) < pGame->nDifficulty) {
+      if (pRecord->nOp == 0x1c && pCubeItemTxt->bQuest && pCubeItemTxt->bQuestDiffCheck && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, UNITSTAT_questitemdifficulty, 0) < pGame->nDifficulty) {
         continue;
       }
 
-      if (!nInputSlotIndex && (pRecipe->pOutputItem[0].nType == 0xff || pRecipe->pOutputItem[0].nType == 0xfe) && (pRecipe->pOutputItem[0].wFlagsAndUpgrade & 2) && !D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pCubeItem)) {
+      if (!nInputSlotIndex && (pRecord->pOutputItem[0].nType == 0xff || pRecord->pOutputItem[0].nType == 0xfe) && (pRecord->pOutputItem[0].wFlagsAndUpgrade & 2) && !D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pCubeItem)) {
         continue;
       }
 
@@ -358,17 +359,17 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
       }
 
       if (!nInputSlotIndex) {
-        if (pRecipe->nOp) {
-          switch (pRecipe->nOp) {
+        if (pRecord->nOp) {
+          switch (pRecord->nOp) {
           case 0xf: {
-            eStatId = pRecipe->nParam;
+            eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
-              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
               if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0) < nValue) {
                 continue;
               }
@@ -376,14 +377,14 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             break;
           }
           case 0x10: {
-            eStatId = pRecipe->nParam;
+            eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
-              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
               if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0) > nValue) {
                 continue;
               }
@@ -391,14 +392,14 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             break;
           }
           case 0x11: {
-            eStatId = pRecipe->nParam;
+            eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
-              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
               if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0) == nValue) {
                 continue;
               }
@@ -406,14 +407,14 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             break;
           }
           case 0x12: {
-            eStatId = pRecipe->nParam;
+            eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
-              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
               if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0) != nValue) {
                 continue;
               }
@@ -421,14 +422,14 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             break;
           }
           case 0x13: {
-            eStatId = pRecipe->nParam;
+            eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
-              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
               if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0) < nValue) {
                 continue;
               }
@@ -436,14 +437,14 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             break;
           }
           case 0x14: {
-            eStatId = pRecipe->nParam;
+            eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
-              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
               if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0) > nValue) {
                 continue;
               }
@@ -451,14 +452,14 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             break;
           }
           case 0x15: {
-            eStatId = pRecipe->nParam;
+            eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
-              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
               if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0) == nValue) {
                 continue;
               }
@@ -466,14 +467,14 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             break;
           }
           case 0x16: {
-            eStatId = pRecipe->nParam;
+            eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
-              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
               if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0) != nValue) {
                 continue;
               }
@@ -481,14 +482,14 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             break;
           }
           case 0x17: {
-            eStatId = pRecipe->nParam;
+            eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
-              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
               if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0) < nValue) {
                 continue;
               }
@@ -496,14 +497,14 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             break;
           }
           case 0x18: {
-            eStatId = pRecipe->nParam;
+            eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
-              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
               if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0) > nValue) {
                 continue;
               }
@@ -511,14 +512,14 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             break;
           }
           case 0x19: {
-            eStatId = pRecipe->nParam;
+            eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
-              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
               if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0) == nValue) {
                 continue;
               }
@@ -526,14 +527,14 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             break;
           }
           case 0x1a: {
-            eStatId = pRecipe->nParam;
+            eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
               pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
-              nValue = pRecipe->nValue >> pItemStatCostTxt->valshift;
+              nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
               if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0) != nValue) {
                 continue;
               }
@@ -541,7 +542,7 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             break;
           }
           case 0x1b: {
-            if (D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pCubeItem) == pRecipe->nValue) {
+            if (D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pCubeItem) == pRecord->nValue) {
               continue;
             }
             break;
@@ -553,14 +554,14 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
 
         for (int32_t i = 0; i < 3; ++i) {
           pMatchedItems->entry[i].nItemLevel = D2Common::ITEMS::Items::ITEM_GetItemData_nItemLevel(pCubeItem);
-          if (pRecipe->pOutputItem[0].wFlagsAndUpgrade & 1) {
+          if (pRecord->pOutputItem[0].wFlagsAndUpgrade & 1) {
             pMatchedItems->entry[i].pUnit1 = pCubeItem;
           }
 
-          if (pRecipe->pOutputItem[0].nType == 0xff) {
+          if (pRecord->pOutputItem[0].nType == 0xff) {
             pMatchedItems->entry[i].pUnit1 = pCubeItem;
             pMatchedItems->entry[i].nClassId = D2Common::Units::GetClassId(pCubeItem);
-          if (pRecipe->pOutputItem[0].wFlagsAndUpgrade & 0x80) {
+          if (pRecord->pOutputItem[0].wFlagsAndUpgrade & 0x80) {
             if (pCubeItemTxt->dwUberCode != 0x20202020) {
               const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUberCode, 0);
               if (nUpgradeClassId >= 0) {
@@ -570,7 +571,7 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
                 }
               }
             }
-          } else if (pRecipe->pOutputItem[0].wFlagsAndUpgrade & 0x100) {
+          } else if (pRecord->pOutputItem[0].wFlagsAndUpgrade & 0x100) {
             if (pCubeItemTxt->dwUltraCode != 0x20202020) {
               const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUltraCode, 0);
               if (nUpgradeClassId >= 0) {
@@ -581,10 +582,10 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
               }
             }
           }
-          } else if (pRecipe->pOutputItem[0].nType == 0xfe) {
+          } else if (pRecord->pOutputItem[0].nType == 0xfe) {
             pMatchedItems->entry[i].pUnit1 = pCubeItem;
             pMatchedItems->entry[i].nClassId = -1;
-          if (pRecipe->pOutputItem[0].wFlagsAndUpgrade & 0x80) {
+          if (pRecord->pOutputItem[0].wFlagsAndUpgrade & 0x80) {
             if (pCubeItemTxt->dwUberCode != 0x20202020) {
               const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUberCode, 0);
               if (nUpgradeClassId >= 0) {
@@ -594,7 +595,7 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
                 }
               }
             }
-          } else if (pRecipe->pOutputItem[0].wFlagsAndUpgrade & 0x100) {
+          } else if (pRecord->pOutputItem[0].wFlagsAndUpgrade & 0x100) {
             if (pCubeItemTxt->dwUltraCode != 0x20202020) {
               const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUltraCode, 0);
               if (nUpgradeClassId >= 0) {
