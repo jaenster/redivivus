@@ -165,6 +165,27 @@ static BOOL __stdcall QUEST_AttachToUnit(::SGAMEDATA * pGame, D2QuestDataStrc * 
     return 1;
 }
 
+// GetQuestDataByQuestNoInternal as its callers expanded it.
+static D2_FORCEINLINE D2QuestDataStrc * GetQuestDataInline(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal) {
+    D2QuestControlStrc* pQuestControl = pGame->pQuestControl;
+    if ((int)eQuestNoInternal < 0) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
+      exit(-1);
+    }
+
+    if (!pQuestControl) {
+      return nullptr;
+    }
+
+    for (D2QuestDataStrc* pQuestData = pQuestControl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
+      if (pQuestData->nQuestNoInternal == eQuestNoInternal) {
+        return pQuestData;
+      }
+    }
+
+    return nullptr;
+}
+
 // 1.14d mac: 0021326f
 D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal) {
     D2QuestDataStrc* pQuestData;
@@ -465,73 +486,32 @@ void __fastcall QUEST_OnPlayerEnteredArea(::SGAMEDATA * pGame, int32_t ePrevious
 // Quest system hook called when a player disconnects. Iterates all items in the player's inventory looking for carried quest items (pItemTxt-&gt;bQuest != 0); for each found quest item fires fpQuestStateHandler[9] (the disconnect event handler) of the matching quest data node, validating the callback pointer with IsBadCodePtr first (halts on bad ptr). After the item loop, broadcasts quest event 10 (QUEST_EVENT_DISCONNECT_POST) to all quests via QUEST_DispatchBroadcast.
 // 1.14d mac: 00213bf6
 void __fastcall QUEST_OnPlayerDisconnect(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
-    QUESTCALLBACKFN lpfn;
-    D2UnitStrc* pNextItem;
-    D2UnitStrc* pCarriedItem;
-    uint32_t nItemClassId;
-    D2ItemsTxt* pItemTxt;
-    BOOL bIsBadPtr;
-    eD2QuestsInternal eQuestNoInternal;
-    D2QuestDataStrc* pMatchedQuestData;
     D2QuestArgStrc questArg2;
     questArg2.pPlayer = pPlayer;
+    D2InventoryStrc* pInventory = pPlayer->pInventory;
     questArg2.pGame = pGame;
     questArg2.nEvent = 9;
-    D2UnitStrc* pUnit;
-    pUnit = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pPlayer->pInventory);
-    while (true) {
-      ::SGAMEDATA* pGameLocal;
-      pGameLocal = pGame;
-      do {
-        if (!pUnit) {
-          questArg2.nEvent = 10;
-          QUEST_DispatchBroadcast(true, '\0', &questArg2);
-          return;
-        }
-
-        pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pUnit);
-        pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pUnit);
-        if (!pCarriedItem) {
-          nItemClassId = -1;
-        } else {
-          nItemClassId = pCarriedItem->nClassId;
-        }
-
-        pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-        pUnit = pNextItem;
-      } while (!pItemTxt || !pItemTxt->bQuest);
-
-      eQuestNoInternal = pItemTxt->bQuest - QUESTINT_DenOfEvil;
-      if ((int)eQuestNoInternal < 0) {
-        break;
-      }
-      if (pGameLocal->pQuestControl) {
-        for (pMatchedQuestData = pGameLocal->pQuestControl->pQuestData; pMatchedQuestData; pMatchedQuestData = pMatchedQuestData->pPrev) {
-          if (pMatchedQuestData->nQuestNoInternal == eQuestNoInternal) {
-            goto fire_disconnect_handler;
-          }
-        }
-      }
-
-      pMatchedQuestData = 0;
-      fire_disconnect_handler:
-      questArg2.pTarget = pCarriedItem;
-      if (pMatchedQuestData) {
-        lpfn = pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9];
-        if (lpfn) {
-          /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)lpfn);
-          if (bIsBadPtr) {
+    D2UnitStrc* pNextItem;
+    for (D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pItem; pItem = pNextItem) {
+      pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem);
+      D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
+      D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pCarriedItem ? -1 : pCarriedItem->nClassId);
+      if (pItemTxt && pItemTxt->bQuest) {
+        D2QuestDataStrc* pMatchedQuestData = GetQuestDataInline(pGame, (eD2QuestsInternal)(pItemTxt->bQuest - 1));
+        questArg2.pTarget = pCarriedItem;
+        if (pMatchedQuestData && pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9]) {
+          if (IsBadCodePtr((FARPROC)pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9])) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2de);
             exit(-1);
           }
 
-          (*pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9])(pMatchedQuestData, &questArg2);
+          pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9](pMatchedQuestData, &questArg2);
         }
       }
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
-    exit(-1);
+    questArg2.nEvent = 10;
+    QUEST_DispatchBroadcast(true, '\0', &questArg2);
 }
 
 void __fastcall QUEST_OnUnitInteraction_Unused(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pUnit) {
@@ -1406,18 +1386,6 @@ void __fastcall Objects_InitFn23_LamEsenTome(D2ObjectInitFnArg * pInitArg) {
 
     Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x983);
     exit(-1);
-}
-
-static inline D2QuestDataStrc * GetQuestDataInline(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal) {
-    if (pGame->pQuestControl) {
-      for (D2QuestDataStrc* pQuestData = pGame->pQuestControl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
-        if (pQuestData->nQuestNoInternal == eQuestNoInternal) {
-          return pQuestData;
-        }
-      }
-    }
-
-    return nullptr;
 }
 
 static inline D2MonStatsTxt * GetMonStatsTxtInline(int nMonClassId) {
