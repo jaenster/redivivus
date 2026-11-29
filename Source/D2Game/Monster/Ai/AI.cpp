@@ -16609,264 +16609,172 @@ D2UnitStrc * __fastcall MONSTERAI_FindLowHpTarget(::SGAMEDATA * dwUnused, D2Unit
 // Passes MONSTERAI_FindLowHpTarget by address.
 // 1.14d mac: 0029132f
 void __fastcall AITHINK_Fn1_Vulture(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    BOOL bShrinkOk;
-    D2RoomStrc* pTargetRoom;
-    D2UnitStrc* pOwner;
-    uint32_t nRoll;
-    uint32_t nDistToLandingSpot;
-    int32_t nLandingDist;
-    int nLandingRadius;
-    int32_t nLandingY;
-    D2AiLowLifeScanStrc DStack_4c;
-    POINT sSpawnPoint;
-    eD2UnitType eUnitTypeCheck;
-    int64_t nSeedMul64;
-    ::SGAMEDATA* pGameTmp;
-    POINT* pSpawnPoint;
-    D2SeedStrc sNewSeed;
-    int nMonStatsTxtAddr2;
-    int nMonStatsTxtAddr3;
-    int nTargetCopy;
-    int nTargetCopy2;
-    int32_t nUnitPosX;
-    nUnitPosX = pAiParam->nDistanceToTarget;
+    int nDistance;
+    nDistance = pAiParam->nDistanceToTarget;
+    BOOL bInCombat;
+    bInCombat = pAiParam->bEngagedInCombat;
     D2UnitStrc* pTarget;
     pTarget = pAiParam->pTarget;
-    sSpawnPoint.y = pAiParam->bEngagedInCombat;
-    D2MonStatsTxt* nMonStatsTxtAddr;
-    nMonStatsTxtAddr = pAiParam->pMonStats;
+    D2MonStatsTxt* pMonStats;
+    pMonStats = pAiParam->pMonStats;
     D2AiGeneralStrc* pAiGeneral;
     pAiGeneral = pAiParam->pMonsterAiGeneral;
-    int nAiArg0;
-    nAiArg0 = pAiGeneral->dwArg0;
-    ::SGAMEDATA* pGameCopy;
-    pGameCopy = pGame;
-    D2UnitStrc* pTargetCopy;
-    pTargetCopy = pTarget;
+    D2SeedStrc* pSeed;
+    pSeed = &pUnit->sSeed;
+    int nFlightTurns;
+    nFlightTurns = pAiGeneral->dwArg0;
     if (!pTarget) {
-      if (nAiArg0 < 1) {
-        goto schedule_rethink;
-      }
-
-      bShrinkOk = AI_Monster_ShrinkCollisionSize(pGame, pUnit);
-      if (bShrinkOk) {
-        goto start_landing;
-      }
-    }
-
-    int32_t nLandingX;
-    nLandingX = GetDistanceBetween(pUnit, pTarget);
-    uint32_t nUnitPosY;
-    nUnitPosY = (uint32_t)(nLandingX > 0x90);
-    if (pTarget) {
-      D2RoomStrc* pUnitRoom;
-      pTargetRoom = D2Common::Units::UNITS_GetRoom(pTarget);
-      pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      pTarget = pTargetCopy;
-      if (pTargetRoom != pUnitRoom && nUnitPosY) {
-        if (nAiArg0 < 1) {
-          MONSTERAI_CommandWalkToDistance(pGame, pUnit, pTargetCopy, 9, 0);
-          return;
-        }
-
-        bShrinkOk = AI_Monster_ShrinkCollisionSize(pGame, pUnit);
-        pTarget = pTargetCopy;
-        if (bShrinkOk) {
-          start_landing:
-          MONSTERAI_MoveToDistance(pGame, pUnit, pUnit, 9, 2, 3);
-          RestartAiThink(pGame, pUnit, 0xc);
-          pAiGeneral->dwArg0 = -1;
-          return;
-        }
-      }
-    }
-    if (!nAiArg0) {
-      pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
-      if (!pOwner && pTarget && nUnitPosY) {
-        nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        if ((int)nRoll < 0x3c) {
-          ClearCollisionAndResetPath(pGame, pUnit);
-          nRoll = D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 8);
-          pAiGeneral->dwArg0 = nRoll + 0x18;
-          MONSTERAI_MoveToDistance(pGame, pUnit, pTarget, 8, 8, 8);
-          RestartAiThink(pGame, pUnit, 0xc);
-          return;
-        }
-      }
-    }
-
-    DStack_4c.pBestUnit = 0;
-    DStack_4c.nBestDistance = 0x79;
-    DStack_4c.nLifePctThreshold = (int)nMonStatsTxtAddr->aip[2][pGame->nDifficulty];
-    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&DStack_4c, (fpMonsterAiForEach)MONSTERAI_FindLowHpTarget, 1);
-    if (nAiArg0 <= 1) {
-      if (0 < nAiArg0) {
-        goto try_landing;
-      }
-    } else {
-      if (!DStack_4c.pBestUnit && (nUnitPosX >= 6 || (nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) , (int)nRoll >= 0xf))) {
-        ClearCollisionAndResetPath(pGame, pUnit);
-        eUnitTypeCheck = pUnit->eUnitType;
-        if (eUnitTypeCheck == UNIT_OBJECT || (int)eUnitTypeCheck > 3 && (int)eUnitTypeCheck <= 5) {
-          nUnitPosX = pUnit->pPath.pStaticPath->nPosX;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nUnitPosX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nUnitPosX = 0;
-        }
-
-        eUnitTypeCheck = pUnit->eUnitType;
-        if (eUnitTypeCheck == UNIT_OBJECT || (int)eUnitTypeCheck > 3 && (int)eUnitTypeCheck <= 5) {
-          nUnitPosY = pUnit->pPath.pStaticPath->nPosY;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nUnitPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nUnitPosY = 0;
-        }
-        if (!pAiGeneral->dwArg1 || !pAiGeneral->dwArg2 || (nDistToLandingSpot = MONSTERAI_GetDistanceToCoords(pUnit, pAiGeneral->dwArg1, pAiGeneral->dwArg2) , nDistToLandingSpot <= 1)) {
-          eUnitTypeCheck = pTarget->eUnitType;
-          nLandingRadius = nAiArg0 + 8;
-          nTargetCopy2 = nLandingRadius;
-          if (eUnitTypeCheck == UNIT_OBJECT || (int)eUnitTypeCheck > 3 && (int)eUnitTypeCheck <= 5) {
-            nMonStatsTxtAddr3 = pTarget->pPath.pStaticPath->nPosX;
-          } else if (pTarget->pPath.pDynamicPath) {
-            nMonStatsTxtAddr3 = D2Common::PATH::DynamicPath::GetXPos(pTarget->pPath.pDynamicPath);
-          } else {
-            nMonStatsTxtAddr3 = 0x0;
-          }
-
-          nAiArg0 = nLandingRadius * 2;
-          nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nAiArg0);
-          nLandingX = nRoll + (nMonStatsTxtAddr3 - nTargetCopy2);
-          eUnitTypeCheck = pTarget->eUnitType;
-          if (eUnitTypeCheck == UNIT_OBJECT || (int)eUnitTypeCheck > 3 && (int)eUnitTypeCheck <= 5) {
-            nMonStatsTxtAddr2 = pTarget->pPath.pStaticPath->nPosY;
-          } else if (pTarget->pPath.pDynamicPath) {
-            nMonStatsTxtAddr2 = D2Common::PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
-          } else {
-            nMonStatsTxtAddr2 = 0x0;
-          }
-
-          nRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nAiArg0);
-          nLandingY = nRoll + (nMonStatsTxtAddr2 - nTargetCopy2);
-          nTargetCopy = nTargetCopy2 * 2;
-          if (nTargetCopy < 0xc) {
-            nTargetCopy = 0xc;
-          } else if (nTargetCopy > 0x24) {
-            nTargetCopy = 0x24;
-          }
-
-          nLandingDist = MONSTERAI_GetDistanceToCoords(pUnit, nLandingX, nLandingY);
-          while (nLandingDist < nTargetCopy) {
-            if (nLandingX < nUnitPosX) {
-              nLandingX--;
-            } else if (nUnitPosX < nLandingX) {
-              nLandingX++;
-            }
-            if (nLandingY < (int)nUnitPosY) {
-              nLandingY--;
-            } else if ((int)nUnitPosY < nLandingY) {
-              nLandingY++;
-            }
-            if (nLandingX == nUnitPosX && nLandingY == nUnitPosY) {
-              nLandingX++;
-              nLandingY++;
-            }
-
-            nLandingDist = MONSTERAI_GetDistanceToCoords(pUnit, nLandingX, nLandingY);
-          }
-
-          pAiGeneral->dwArg1 = nLandingX;
-          pAiGeneral->dwArg2 = nLandingY;
-          AITACTICS_SetPathOverrides(pUnit, 1, 0, '\0');
-          pGameTmp = pGameCopy;
-          MONSTERAI_CommandMoveToPosition(pGameCopy, pUnit, nLandingX, nLandingY, 8);
-          RestartAiThink(pGameTmp, pUnit, 0xc);
-          pAiGeneral->dwArg0--;
-          return;
-        }
-
-        sSpawnPoint.x = pAiGeneral->dwArg1;
-        sSpawnPoint.y = pAiGeneral->dwArg2;
-        if (pTarget) {
-          bShrinkOk = 1;
-          nLandingY = 0xffff;
-          nLandingX = D2Common::Units::GetUnitSizeX(pUnit);
-          pSpawnPoint = &sSpawnPoint;
-          pTargetRoom = D2Common::Units::UNITS_GetRoom(pTarget);
-          pTargetRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pTargetRoom, pSpawnPoint, nLandingX, nLandingY, bShrinkOk);
-          if (pTargetRoom) {
-            pAiGeneral->dwArg1 = sSpawnPoint.x;
-            pAiGeneral->dwArg2 = sSpawnPoint.y;
-            goto fly_to_waypoint;
-          }
-        }
-
-        bShrinkOk = 1;
-        nLandingY = 0xffff;
-        nLandingX = D2Common::Units::GetUnitSizeX(pUnit);
-        pSpawnPoint = &sSpawnPoint;
-        pTargetRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        pTargetRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pTargetRoom, pSpawnPoint, nLandingX, nLandingY, bShrinkOk);
-        if (pTargetRoom) {
-          pAiGeneral->dwArg1 = sSpawnPoint.x;
-          pAiGeneral->dwArg2 = sSpawnPoint.y;
-        }
-
-        fly_to_waypoint:
-        pAiGeneral->dwArg0--;
-        AITACTICS_SetPathOverrides(pUnit, 7, 0, '\0');
-        MONSTERAI_CommandMoveToPosition(pGame, pUnit, pAiGeneral->dwArg1, pAiGeneral->dwArg2, 8);
-        RestartAiThink(pGame, pUnit, 0xc);
+      if (nFlightTurns < 1) {
+        RestartAiThink(pGame, pUnit, 12);
         return;
       }
-
-      pAiGeneral->dwArg0 = 1;
-      nAiArg0 = 1;
-      try_landing:
-      bShrinkOk = AI_Monster_ShrinkCollisionSize(pGame, pUnit);
-      if (bShrinkOk) {
-        MONSTERAI_MoveToDistance(pGame, pUnit, pTarget, 9, 2, 3);
-        RestartAiThink(pGame, pUnit, 0xc);
+      if (AI_Monster_ShrinkCollisionSize(pGame, pUnit)) {
+        MONSTERAI_MoveToDistance(pGame, pUnit, pUnit, 9, 2, 3);
+        RestartAiThink(pGame, pUnit, 12);
         pAiGeneral->dwArg0 = -1;
         return;
       }
-
-      pAiGeneral->dwArg0 = 8;
-      RestartAiThink(pGame, pUnit, 0xc);
     }
-    if (sSpawnPoint.y) {
-      nSeedMul64 = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5;
-      sSpawnPoint.y = (LONG)((uint64_t)nSeedMul64 >> 0x20);
-      sNewSeed = (D2SeedStrc)(nSeedMul64 + (uint64_t)pUnit->sSeed.nSeedHigh);
-      pUnit->sSeed = sNewSeed;
-      if (!((int)(sNewSeed.nSeedLow % 100) >= (int)nMonStatsTxtAddr->aip[0][pGame->nDifficulty])) {
-        AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
-        return;
+    BOOL bFar;
+    bFar = GetDistanceBetween(pUnit, pTarget) > 144;
+    if (pTarget) {
+      if (D2Common::Units::UNITS_GetRoom(pTarget) != D2Common::Units::UNITS_GetRoom(pUnit) && bFar) {
+        if (nFlightTurns >= 1) {
+          if (AI_Monster_ShrinkCollisionSize(pGame, pUnit)) {
+            MONSTERAI_MoveToDistance(pGame, pUnit, pUnit, 9, 2, 3);
+            RestartAiThink(pGame, pUnit, 12);
+            pAiGeneral->dwArg0 = -1;
+            return;
+          }
+        } else {
+          MONSTERAI_CommandWalkToDistance(pGame, pUnit, pTarget, 9, 0);
+          return;
+        }
       }
-
-      RestartAiThink(pGame, pUnit, (int)nMonStatsTxtAddr->aip[1][pGame->nDifficulty]);
+    }
+    if (!nFlightTurns && !Ai::AiGeneral::GetOwnerUnit(pUnit) && pTarget && bFar && (int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 60) {
+      ClearCollisionAndResetPath(pGame, pUnit);
+      pAiGeneral->dwArg0 = D2Common::Seed::RNG_GetRandomInRange(pSeed, 8) + 24;
+      MONSTERAI_MoveToDistance(pGame, pUnit, pTarget, 8, 8, 8);
+      RestartAiThink(pGame, pUnit, 12);
       return;
     }
-    if (nAiArg0 != -1) {
-      nUnitPosY = (uint32_t)pGame->nDifficulty;
-      nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-      if ((int)nRoll >= (int)nMonStatsTxtAddr->aip[4][nUnitPosY]) {
-        RestartAiThink(pGame, pUnit, (int)nMonStatsTxtAddr->aip[1][nUnitPosY]);
+
+    D2AiLowLifeScanStrc sLowLifeScan;
+    sLowLifeScan.pBestUnit = 0;
+    sLowLifeScan.nBestDistance = 121;
+    sLowLifeScan.nLifePctThreshold = (int)pMonStats->aip[2][pGame->nDifficulty];
+    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sLowLifeScan, (fpMonsterAiForEach)MONSTERAI_FindLowHpTarget, 1);
+    if (nFlightTurns > 1) {
+      if (sLowLifeScan.pBestUnit) {
+        goto start_landing;
+      }
+      if (nDistance < 6 && (int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 15) {
+        start_landing:
+        pAiGeneral->dwArg0 = 1;
+        nFlightTurns = 1;
+        goto try_landing;
+      } else {
+        ClearCollisionAndResetPath(pGame, pUnit);
+        int nPosX;
+        nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+        int nPosY;
+        nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+        uint32_t nDistToLanding;
+        if (pAiGeneral->dwArg1 && pAiGeneral->dwArg2 && (nDistToLanding = MONSTERAI_GetDistanceToCoords(pUnit, pAiGeneral->dwArg1, pAiGeneral->dwArg2)) > 1) {
+          POINT sLanding;
+          sLanding.x = pAiGeneral->dwArg1;
+          sLanding.y = pAiGeneral->dwArg2;
+          if (pTarget && D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(D2Common::Units::UNITS_GetRoom(pTarget), &sLanding, D2Common::Units::GetUnitSizeX(pUnit), 0xffff, 1)) {
+            pAiGeneral->dwArg1 = sLanding.x;
+            pAiGeneral->dwArg2 = sLanding.y;
+          } else if (D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(D2Common::Units::UNITS_GetRoom(pUnit), &sLanding, D2Common::Units::GetUnitSizeX(pUnit), 0xffff, 1)) {
+            pAiGeneral->dwArg1 = sLanding.x;
+            pAiGeneral->dwArg2 = sLanding.y;
+          }
+          --pAiGeneral->dwArg0;
+          AITACTICS_SetPathOverrides(pUnit, 7, 0, '\0');
+          MONSTERAI_CommandMoveToPosition(pGame, pUnit, pAiGeneral->dwArg1, pAiGeneral->dwArg2, 8);
+          RestartAiThink(pGame, pUnit, 12);
+          return;
+        }
+        int nRadius;
+        nRadius = nFlightTurns + 8;
+        int nTargetX;
+        nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
+        int nMoveX;
+        nMoveX = nTargetX - nRadius + D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, 2 * nRadius);
+        int nTargetY;
+        nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+        int nMoveY;
+        nMoveY = nTargetY - nRadius + D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, 2 * nRadius);
+        int nMinDistance;
+        nMinDistance = nRadius << 1;
+        if (nMinDistance < 12) {
+          nMinDistance = 12;
+        } else if (nMinDistance > 36) {
+          nMinDistance = 36;
+        }
+        while ((int)MONSTERAI_GetDistanceToCoords(pUnit, nMoveX, nMoveY) < nMinDistance) {
+          if (nMoveX < nPosX) {
+            --nMoveX;
+          } else if (nMoveX > nPosX) {
+            ++nMoveX;
+          }
+          if (nMoveY < nPosY) {
+            --nMoveY;
+          } else if (nMoveY > nPosY) {
+            ++nMoveY;
+          }
+          if (nMoveX == nPosX && nMoveY == nPosY) {
+            ++nMoveX;
+            ++nMoveY;
+          }
+        }
+        pAiGeneral->dwArg1 = nMoveX;
+        pAiGeneral->dwArg2 = nMoveY;
+        AITACTICS_SetPathOverrides(pUnit, 1, 0, '\0');
+        MONSTERAI_CommandMoveToPosition(pGame, pUnit, nMoveX, nMoveY, 8);
+        RestartAiThink(pGame, pUnit, 12);
+        --pAiGeneral->dwArg0;
+        return;
+      }
+    } else if (nFlightTurns >= 1) {
+      try_landing:
+      if (AI_Monster_ShrinkCollisionSize(pGame, pUnit)) {
+        MONSTERAI_MoveToDistance(pGame, pUnit, pTarget, 9, 2, 3);
+        RestartAiThink(pGame, pUnit, 12);
+        pAiGeneral->dwArg0 = -1;
+        return;
+      }
+      pAiGeneral->dwArg0 = 8;
+      RestartAiThink(pGame, pUnit, 12);
+    }
+    if (bInCombat) {
+      D2SeedStrc sNewSeed = D2_SEED_NEXT(*pSeed);
+      *pSeed = sNewSeed;
+      if ((int)(sNewSeed.nSeedLow % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
+        AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+      } else {
+        RestartAiThink(pGame, pUnit, (int)pMonStats->aip[1][pGame->nDifficulty]);
+      }
+      return;
+    }
+    if (nFlightTurns != -1) {
+      int nDifficulty;
+      nDifficulty = pGame->nDifficulty;
+      if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) >= (int)pMonStats->aip[4][nDifficulty]) {
+        RestartAiThink(pGame, pUnit, (int)pMonStats->aip[1][nDifficulty]);
         return;
       }
     }
-
-    nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-    if ((int)nRoll < (int)nMonStatsTxtAddr->aip[3][pGame->nDifficulty]) {
+    if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
       SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 6, 0);
     } else {
       MONSTERAI_CommandWalkToDistance(pGame, pUnit, pTarget, 9, 0);
     }
-
     pAiGeneral->dwArg0 = 0;
-    schedule_rethink:
-    RestartAiThink(pGame, pUnit, 0xc);
+    RestartAiThink(pGame, pUnit, 12);
 }
 
 // Combat AI tick for the Mosquito-type monster (Act 3 swamp). Uses a 3-state machine in dwArg0/dwArg1: state 0=walk toward target; state 1=random wander with step counter; state 2=approach-offset walk that transitions back to state 1. When engaged in combat, rolls against Skill1 chance: on success casts Skill1 on target; otherwise calls CalledOnEndAiFunction1. Resets state machine if a 20% idle-retreat roll fires.
