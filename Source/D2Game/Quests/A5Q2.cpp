@@ -735,26 +735,21 @@ void __fastcall Q32_InitData(D2QuestDataStrc * pQuestData) {
 // 1.14d mac: 0023bf24
 int32_t __fastcall Q32_SpawnBarricadePrisoners(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * nBarricadeObjPtr, int32_t nBarricadeGroupIdx) {
     int32_t nSpawned = 0;
-    if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0')) {
-      return nSpawned;
-    }
-
-    int nAttempt = 0;
-    do {
-      D2UnitStrc* pUnit;
-      pUnit = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, nBarricadeObjPtr->pRoom, nBarricadeObjPtr->nX, nBarricadeObjPtr->nY, 0x216, eD2MonsterAnimMode_ns::Neutral, 5, 0);
-      if (pUnit) {
-        pUnit->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
-        pQuestData->pQuestSpecificData.pA5Q2->anBarricadeGUIDs[nBarricadeGroupIdx * 5 + nSpawned] = pUnit->nUnitGUID;
-        nSpawned++;
-        QUEST_AttachToUnitByQuestId(pQuestData->pGame, pUnit, QUESTINT_RescueOnMountArreat);
-        if (nSpawned >= 5) {
-          return nSpawned;
+    if (pQuestData && pQuestData->bIsNotIntroduction) {
+      for (int nAttempt = 0; nAttempt < 0x19; ++nAttempt) {
+        D2UnitStrc* pUnit = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, nBarricadeObjPtr->pRoom, nBarricadeObjPtr->nX, nBarricadeObjPtr->nY, 0x216, eD2MonsterAnimMode_ns::Neutral, 5, 0);
+        if (pUnit) {
+          pUnit->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
+          D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
+          pA5Q2Data->anBarricadeGUIDs[nBarricadeGroupIdx * 5 + nSpawned] = !pUnit ? -1 : pUnit->nUnitGUID;
+          ++nSpawned;
+          QUEST_AttachToUnitByQuestId(pQuestData->pGame, pUnit, QUESTINT_RescueOnMountArreat);
+          if (nSpawned >= 5) {
+            break;
+          }
         }
       }
-
-      nAttempt++;
-    } while (nAttempt < 0x19);
+    }
 
     return nSpawned;
 }
