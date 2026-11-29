@@ -1715,11 +1715,7 @@ BOOL __fastcall ITEMTBLS_CheckItemTypeRecursive(int32_t nItemTypeId, int32_t nTa
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00144883
 void __fastcall TXT_AllocTxt_itemtypes(D2PoolManagerStrc * pMemory) {
-    BOOL _bIsSubtype;
-    bool bIsSubtype;
-    uint32_t nCheckTypeId;
-    int nTypeCount;
-    uint8_t* pBitmap;
+    uint32_t* pEquivRow = 0;
     D2BinFieldInputStrc aFieldDefs[36] = {
       {"code", FIELDTYPE_CODE4, 0, 0, &MonsterTbls::sgtDataTable.pTxtItemTypesLink},
       {"equiv1", FIELDTYPE_CODE_SHORT, 0, 4, &MonsterTbls::sgtDataTable.pTxtItemTypesLink},
@@ -1761,44 +1757,23 @@ void __fastcall TXT_AllocTxt_itemtypes(D2PoolManagerStrc * pMemory) {
     MonsterTbls::sgtDataTable.pTxtItemTypesLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\ItemTbls.cpp", 0x884);
     MonsterTbls::sgtDataTable.pTxtItemTypes = (D2ItemTypesTxt*)DataTbls::CompileTxt(pMemory, "itemtypes", aFieldDefs, &MonsterTbls::sgtDataTable.nTxtItemTypesSize, 0xe4);
     if (!MonsterTbls::sgtDataTable.bUseTxt && gbTxtAllocCountHeader) {
-      nTypeCount = 0;
-      if (MonsterTbls::sgtDataTable.nTxtItemTypesSize > 0) {
-        do {
-          Fog::Src::Excel::FOG_AddTxtLinkRecord(MonsterTbls::sgtDataTable.pTxtItemTypesLink, *(uint32_t*)&MonsterTbls::sgtDataTable.pTxtItemTypes[nTypeCount].code[0]);
-          nTypeCount++;
-        } while (nTypeCount < MonsterTbls::sgtDataTable.nTxtItemTypesSize);
+      for (int nType = 0; nType < MonsterTbls::sgtDataTable.nTxtItemTypesSize; nType++) {
+        Fog::Src::Excel::FOG_AddTxtLinkRecord(MonsterTbls::sgtDataTable.pTxtItemTypesLink, *(uint32_t*)&MonsterTbls::sgtDataTable.pTxtItemTypes[nType].code[0]);
       }
     }
 
-    MonsterTbls::sgtDataTable.nItemTypesEquivRowDwords = (MonsterTbls::sgtDataTable.nTxtItemTypesSize + 0x1f) / 32;
-    size_t nAllocSize = MonsterTbls::sgtDataTable.nItemTypesEquivRowDwords * MonsterTbls::sgtDataTable.nTxtItemTypesSize * 4;
-    MonsterTbls::sgtDataTable.pTxtItemTypesUnknown = D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\DATATBLS\\ItemTbls.cpp", 0x893);
-    memset(MonsterTbls::sgtDataTable.pTxtItemTypesUnknown, 0, nAllocSize);
-    int nTypeIdx = 0;
-    nTypeCount = MonsterTbls::sgtDataTable.nTxtItemTypesSize;
-    if (MonsterTbls::sgtDataTable.nTxtItemTypesSize <= 0) {
-      return;
-    }
-
-    do {
-      int nBitIdx;
-      pBitmap = (uint8_t*)MonsterTbls::sgtDataTable.pTxtItemTypesUnknown;
-      nBitIdx = nTypeIdx * MonsterTbls::sgtDataTable.nItemTypesEquivRowDwords;
-      nCheckTypeId = 0;
-      if (nTypeCount > 0) {
-        do {
-          _bIsSubtype = ITEMTBLS_CheckItemTypeRecursive(nTypeIdx, nCheckTypeId);
-          if (_bIsSubtype) {
-            *(uint32_t*)(pBitmap + (((int)nCheckTypeId >> 5) * 4 + nBitIdx * 4)) |= Fog::BitBuffer::gadwBitMasks[nCheckTypeId & 0x1f];
-            nTypeCount = MonsterTbls::sgtDataTable.nTxtItemTypesSize;
-          }
-
-          nCheckTypeId++;
-        } while ((int)nCheckTypeId < nTypeCount);
+    MonsterTbls::sgtDataTable.nItemTypesEquivRowDwords = (MonsterTbls::sgtDataTable.nTxtItemTypesSize + 31) / 32;
+    int nCount = MonsterTbls::sgtDataTable.nTxtItemTypesSize * MonsterTbls::sgtDataTable.nItemTypesEquivRowDwords;
+    MonsterTbls::sgtDataTable.pTxtItemTypesUnknown = D2_ALLOC_POOL_AT(nullptr, nCount * sizeof(uint32_t), ".\\DATATBLS\\ItemTbls.cpp", 0x893);
+    memset(MonsterTbls::sgtDataTable.pTxtItemTypesUnknown, 0, nCount * sizeof(uint32_t));
+    for (int nType = 0; nType < MonsterTbls::sgtDataTable.nTxtItemTypesSize; nType++) {
+      pEquivRow = &((uint32_t*)MonsterTbls::sgtDataTable.pTxtItemTypesUnknown)[MonsterTbls::sgtDataTable.nItemTypesEquivRowDwords * nType];
+      for (int nEquivType = 0; nEquivType < MonsterTbls::sgtDataTable.nTxtItemTypesSize; nEquivType++) {
+        if (ITEMTBLS_CheckItemTypeRecursive(nType, nEquivType)) {
+          pEquivRow[nEquivType >> 5] |= Fog::BitBuffer::gadwBitMasks[nEquivType & 31];
+        }
       }
-
-      nTypeIdx++;
-    } while (nTypeIdx < nTypeCount);
+    }
 }
 
 // @sourcefile .\DATATBLS\ItemTbls.cpp
