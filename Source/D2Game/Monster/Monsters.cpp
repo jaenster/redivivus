@@ -870,67 +870,46 @@ static BOOL __stdcall MONSTER_CanApplyUniqueModifier(D2MonUModTxt * pD2MonUModTx
 
 // Selects a champion unique-modifier (UMod) index for a monster using weighted random selection. Iterates the MonUMod txt table, filters entries by applicability to this unit and difficulty, accumulates weights into a candidate list (max 256), then rolls via UNIT_GetModuloFromSeed. Returns the chosen UMod index, or 0 if none qualify.
 static int32_t MONSTER_SelectChampionMod(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
-    BOOL _bCanApply;
-    BOOL bCanApply;
-    int aCandidateTable[513];
-    uint16_t wCpick;
+    int aCandidateTable[512];
     int nCandidates = 0;
-    if (!(pGame && pGame->nDifficulty < 3)) {
+    if (!pGame) {
       return 0;
     }
 
-    BOOL nExpansion = pGame->bExpansion;
-    int nTxtSize = D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize;
+    uint8_t byDifficulty = pGame->nDifficulty;
+    if (byDifficulty >= 3) {
+      return 0;
+    }
+
+    BOOL bExpansion = pGame->bExpansion;
     int nTotalWeight = 0;
-    if (nTxtSize <= 0) {
-      return 0;
-    }
-
-    D2MonUModTxt* pUmodEntry = D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod;
+    int nUmodCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize;
+    D2MonUModTxt* pUmodEntry = 0 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod : nullptr;
     if (!pUmodEntry) {
       return 0;
     }
 
-    aCandidateTable[0x200] = (uint32_t)pGame->nDifficulty * 2 + 0xe;
-    int nUmodIdx = 0;
-    int nTxtSizeSaved = nTxtSize;
-    do {
-      int nCpickWeight;
-      wCpick = *(uint16_t*)((char*)pUmodEntry->cpick + (aCandidateTable[0x200] - 0xe));
-      nCpickWeight = (int)wCpick;
-      if ((short int)wCpick > 0 && pUmodEntry->champion != '\0') {
-        _bCanApply = MONSTER_CanApplyUniqueModifier(pUmodEntry, nExpansion, pUnit);
-        nTxtSize = nTxtSizeSaved;
-        if (_bCanApply) {
-          nTotalWeight += (short int)nCpickWeight;
-          aCandidateTable[nCandidates * 2] = nUmodIdx;
-          aCandidateTable[nCandidates * 2 + 1] = (int)(short int)nCpickWeight;
-          nCandidates++;
-          if (nCandidates >= 0x100) {
-            break;
-          }
+    for (int i = 0; i < nUmodCount; i++, pUmodEntry++) {
+      short nPick = pUmodEntry->cpick[byDifficulty];
+      if (nPick > 0 && pUmodEntry->champion && MONSTER_CanApplyUniqueModifier(pUmodEntry, bExpansion, pUnit)) {
+        nTotalWeight += nPick;
+        aCandidateTable[2 * nCandidates] = i;
+        aCandidateTable[2 * nCandidates + 1] = nPick;
+        nCandidates++;
+        if (nCandidates >= 256) {
+          break;
         }
       }
-
-      nUmodIdx++;
-      pUmodEntry++;
-    } while (nUmodIdx < nTxtSize);
-
-    uint32_t nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nTotalWeight);
-    nTxtSize = 0;
-    if (nCandidates <= 0) {
-      return 0;
     }
 
-    do {
-      nUmodIdx = nTxtSize * 2;
-      if ((int)nRoll < aCandidateTable[nUmodIdx + 1]) {
-        return aCandidateTable[nTxtSize * 2];
+    int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nTotalWeight);
+    for (int i = 0; i < nCandidates; i++) {
+      if (nRoll < aCandidateTable[2 * i + 1]) {
+        return aCandidateTable[2 * i];
       }
 
-      nTxtSize++;
-      nRoll -= aCandidateTable[nUmodIdx + 1];
-    } while (nTxtSize < nCandidates);
+      nRoll -= aCandidateTable[2 * i + 1];
+    }
 
     return 0;
 }
