@@ -159,7 +159,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2TimerArgStrc) == 0x8, "D2_NEW_AT(
 
 #ifndef RECON_FPTD_pfnObjectPlaceTestCallback
 #define RECON_FPTD_pfnObjectPlaceTestCallback
-typedef uint32_t (__fastcall *pfnObjectPlaceTestCallback)(::SGAMEDATA * pGame, eD2LevelId eLevel, int32_t nX, int32_t nY);
+typedef bool (__fastcall *pfnObjectPlaceTestCallback)(::SGAMEDATA * pGame, eD2LevelId eLevel, int32_t nX, int32_t nY);
 #endif
 
 static int gnDirectionXOffsets[8] = { -0x1, 0x0, 0x1, -0x1, 0x1, -0x1, 0x0, 0x1 }; D2_STATIC_GUARD(gnDirectionXOffsets, "gnDirectionXOffsets");
@@ -1114,68 +1114,43 @@ D2UnitStrc * __stdcall OBJECT_PlaceAtRandomPosition(::SGAMEDATA * pGame, int32_t
 
 // Places a new object unit (UNIT_OBJECT) at a randomly chosen collision-free position within pRoom, subject to a caller-supplied acceptance callback. Reads room coordinates, retries up to 5 times picking random (X,Y) offsets inside the room boundary (excluding the 1-tile border), checks collision via CheckCollision_Vector, and calls pfnProc(X,Y) — only spawning if pfnProc returns non-zero and no collision. Returns the spawned D2UnitStrc* or null if all retries fail or the room is too small for nSizeX×nSizeY.
 D2UnitStrc * __stdcall OBJECT_PlaceWithCallback(::SGAMEDATA * pGame, int32_t nObjClassId, int32_t nSizeX, int32_t nSizeY, D2RoomStrc * pRoom, uint32_t nUnused, pfnObjectPlaceTestCallback pfnProc) {
-    eCollisionFlags wCollisionResult;
-    BOOL bBadCodePtr;
-    D2UnitStrc* pSpawnedUnit;
-    uint32_t nX;
-    uint32_t nY;
     D2DrlgRoomCoordsStrc sRoomCoords;
-    int nRetries;
-    D2SeedStrc* pSeedInit;
-    D2SeedStrc* pSeed;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
     if (sRoomCoords.dwXSize < 2 || sRoomCoords.dwYSize < 2 || sRoomCoords.dwXSize <= nSizeX || sRoomCoords.dwYSize <= nSizeY) {
       return nullptr;
     }
 
-    int nYStart = sRoomCoords.dwYStart;
-    if (pRoom) {
-      pSeedInit = &pRoom->sSeed;
-      nRetries = 0;
-    } else {
-      pSeedInit = 0;
-      nRetries = 0;
-    }
-
-    do {
-      uint32_t nCallbackResult;
-      pSeed = pSeedInit;
-      nX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeedInit, sRoomCoords.dwXSize - nSizeX - 1);
-      nX += sRoomCoords.dwXStart;
-      nY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, sRoomCoords.dwYSize - nSizeY - 1);
-      nY += nYStart;
-      if (nX && nY && (int)(uint16_t)nX >= sRoomCoords.dwXStart + 1 && (int)(uint16_t)nY >= nYStart + 1 && (int)(uint16_t)nX < sRoomCoords.dwXStart - 1 + sRoomCoords.dwXSize && (int)(uint16_t)nY < nYStart - 1 + sRoomCoords.dwYSize) {
-        /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pfnProc);
-        if (bBadCodePtr) {
+    D2SeedStrc* pSeed = pRoom ? &pRoom->sSeed : nullptr;
+    int nX;
+    int nY;
+    int i;
+    for (i = 0; i < 5; ++i) {
+      nX = sRoomCoords.dwXStart + D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, sRoomCoords.dwXSize - nSizeX - 1);
+      nY = sRoomCoords.dwYStart + D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, sRoomCoords.dwYSize - nSizeY - 1);
+      if (nX && nY
+          && (uint16_t)nX >= sRoomCoords.dwXStart + 1 && (uint16_t)nY >= sRoomCoords.dwYStart + 1
+          && (uint16_t)nX < sRoomCoords.dwXStart + sRoomCoords.dwXSize - 1 && (uint16_t)nY < sRoomCoords.dwYStart + sRoomCoords.dwYSize - 1) {
+        if (IsBadCodePtr((FARPROC)pfnProc)) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x588);
           exit(-1);
         }
 
-        wCollisionResult = D2Common::Collision::CheckCollision_Vector(pRoom, nX, nY, nSizeX + 6, nSizeY + 6, 0x3f11);
-        nYStart = sRoomCoords.dwYStart;
-        if (wCollisionResult == COLBIT_NONE) {
-          nCallbackResult = (*pfnProc)(pGame, nUnused, nX, nY);
-          nYStart = sRoomCoords.dwYStart;
-          if ((char)nCallbackResult != '\0') {
-            if (nRetries >= 5) {
-              return nullptr;
-            }
-            if (!pRoom) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x593);
-              exit(-1);
-            }
-
-            pSpawnedUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nObjClassId, nX, nY, pGame, pRoom, 1, 0, 0);
-            return pSpawnedUnit;
-          }
+        if (!D2Common::Collision::CheckCollision_Vector(pRoom, nX, nY, nSizeX + 6, nSizeY + 6, 0x3f11) && (*pfnProc)(pGame, nUnused, nX, nY)) {
+          break;
         }
       }
+    }
 
-      nRetries++;
-      if (nRetries >= 5) {
-        return nullptr;
-      }
-    } while (true);
+    if (i >= 5) {
+      return nullptr;
+    }
+
+    if (!pRoom) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x593);
+      exit(-1);
+    }
+
+    return UNIT::SUnit::CreateUnit(UNIT_OBJECT, nObjClassId, nX, nY, pGame, pRoom, 1, 0, 0);
 }
 
 // Object init/spawn handler (OBJINIT slot 46): seeds a room with a population of monsters (classes 0x193/0x194, chosen 50/50 per object seed) scaled to room area ((Xsize*Ysize>>7)*0x1e>>8). Using the object-control seed it picks random in-room spawn points (modulo room width/height, power-of-2 fast path), validates each via ROOM_CheckSpawnCollision, and spawns a monster there with SpawnMonster (Neutral); on success it flags the spawner object (SetupUpdateFlag 2) and decrements the remaining count. Then it walks outward in seeded random directions (via gnDirectionXOffsets/gnDirectionYOffsets) to chain additional spawns around the first, retrying up to a bounded iteration count. Only runs while the object unit is null or dead. No return value.
