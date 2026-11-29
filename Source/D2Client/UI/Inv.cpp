@@ -44,6 +44,14 @@
 #include "Source/D2Client/UI/npcmenu.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
 
+// The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 #ifndef RECON_FPTD_fnUnitIterCallback
@@ -5766,345 +5774,240 @@ static void INV_DrawHirelingStats(D2UnitStrc * pUnit) {
     0x0,
     0x6
 }; D2_STATIC_GUARD(gaHirelingStatRows, "D2Client::UI::Inv::INV_DrawHirelingStats::gaHirelingStatRows");
-
-    uint8_t bVar1;
-    uint8_t cDifficulty;
-    int16_t wBonus;
-    int iStatRaw;
-    int32_t iServerStat;
-    BOOL bResult;
-    int iDamageValue;
-    int iStatCheck;
-    D2UnitStrc* pRightArmItem;
-    uint16_t* pwZeroCursor;
-    uint16_t wszStatText[128];
-    eD2UnitStat nPropertyArray1[12];
-    int iLoopCounter;
-    int iStatTableOffset;
-    int iYCoord;
-    int iTextWidth;
-    int iRightX;
-    int iLeftX;
-    D2DifficultyLevelsTxt* pDiffLevelsTxt;
-    int iDmgTypeLoopCount;
-    int iStatBonusPct;
-    INV_DrawHirelingStats_Slotm10 uSlot10;
-    int iStatValue;
-    eD2UnitStat nColorCode;
-    eD2UnitStat eStatId;
-    uint32_t nStatArrayIdx;
-    int nDiffLevelsTxt;
     if (!pUnit) {
       return;
     }
 
-    int32_t nPrevFont;
-    nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0);
-    uint32_t nStatIndex;
-    nStatIndex = 0;
-    do {
-      char szFormatBuffer[128];
-      nStatArrayIdx = nStatIndex;
-      iStatRaw = nStatIndex * 0x14;
-      for (iDamageValue = 0; iDamageValue < 0x80; iDamageValue++) {
-        wszStatText[iDamageValue] = L'\0';
+    const int nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0);
+    for (uint32_t nRow = 0; nRow < 12; nRow++) {
+      int nColor = 0;
+      uint16_t wszStatText[128];
+      char szStatText[128];
+      for (int i = 0; i < 128; i++) {
+        wszStatText[i] = L'\0';
       }
 
-      nColorCode = UNITSTAT_strength;
-      iStatTableOffset = iStatRaw;
-      iStatRaw = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, gaHirelingStatRows[nStatArrayIdx * 5 + 4], 0);
-      iStatValue = iStatRaw;
-      iServerStat = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, gaHirelingStatRows[nStatArrayIdx * 5 + 4], 0);
-      if (iStatRaw > iServerStat) {
-        nColorCode = UNITSTAT_vitality;
-      } else if (iStatValue < iServerStat) {
-        nColorCode = UNITSTAT_energy;
+      int nValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, (eD2UnitStat)gaHirelingStatRows[nRow * 5 + 4], 0);
+      const int nBaseValue = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, (eD2UnitStat)gaHirelingStatRows[nRow * 5 + 4], 0);
+      if (nValue > nBaseValue) {
+        nColor = 3;
+      } else if (nValue < nBaseValue) {
+        nColor = 1;
       }
 
-      iRightX = gaHirelingStatRows[nStatArrayIdx * 5] + gnPanelOffsetX;
-      iLeftX = gaHirelingStatRows[nStatArrayIdx * 5 + 1] + gnPanelOffsetX;
-      iYCoord = gaHirelingStatRows[nStatArrayIdx * 5 + 2] - gnPanelOffsetY - 2;
-      if (false) {
-        default_case:
-        iDamageValue = iStatValue;
-        goto format_value;
-      }
+      const int nLeftX = gaHirelingStatRows[nRow * 5] + gnPanelOffsetX;
+      const int nRightX = gaHirelingStatRows[nRow * 5 + 1] + gnPanelOffsetX;
+      int nY = gaHirelingStatRows[nRow * 5 + 2] - gnPanelOffsetY - 2;
 
-      switch (gaHirelingStatRows[nStatArrayIdx * 5 + 4]) {
-        case 6:
-          iServerStat = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
-        iStatCheck = iServerStat >> 8;
-        iServerStat = D2Common::Units::GetGUID(pUnit);
-        iServerStat = GAME::RosterPets::GetRosterPerHPPercent(iServerStat);
-        iStatRaw = iServerStat * iStatCheck / 100;
-        iDamageValue = UNIT::CUnit::IsActive(pUnit);
-        if (!iDamageValue && iStatRaw < 0) {
-          iStatRaw = 1;
+      switch (gaHirelingStatRows[nRow * 5 + 4]) {
+        case UNITSTAT_hitpoints: {
+          const int nMaxLife = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
+          int nLife = GAME::RosterPets::GetRosterPerHPPercent(D2Common::Units::GetGUID(pUnit)) * nMaxLife / 100;
+          if (!UNIT::CUnit::IsActive(pUnit) && nLife < 0) {
+            nLife = 1;
+          }
+
+          Storm::Source::SSTR::SStrPrintf(szStatText, 0x80, "%d / %d", nLife, nMaxLife);
+          D2Lang::UTF8_ConvertToWideChar(wszStatText, szStatText, 0x80);
+          if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxhp, 0) >> 8 < nMaxLife) {
+            nColor = 3;
+          }
+          break;
         }
+        case UNITSTAT_mindamage: {
+          D2UnitStrc* pWeapon = nullptr;
+          int nFlatDamage = 0;
+          int nDamagePercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
+          const int nMinPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
+          const int nMaxPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
+          if (nMinPercent + nDamagePercent > 0) {
+            nColor = 3;
+          } else if (nMinPercent + nDamagePercent < 0) {
+            nColor = 1;
+          }
 
-        Storm::Source::SSTR::SStrPrintf(szFormatBuffer, 0x80, "%d / %d", iStatRaw, iStatCheck);
-        D2Lang::UTF8_ConvertToWideChar(wszStatText, szFormatBuffer, 0x80);
-        iServerStat = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxhp, 0);
-        if (iServerStat >> 8 < iStatCheck) {
-          nColorCode = UNITSTAT_vitality;
+          if (pUnit->pInventory) {
+            pWeapon = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pUnit->pInventory, 4);
+          }
+
+          int nMaxDamage = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
+          if (pWeapon) {
+            if (D2Common::ITEMS::Items::IsTwoHanded(pWeapon)) {
+              nValue -= D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pWeapon, UNITSTAT_mindamage, 0);
+              nMaxDamage -= D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pWeapon, UNITSTAT_maxdamage, 0);
+              nValue += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
+              nMaxDamage += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
+            }
+
+            nFlatDamage = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wStrBonus(pWeapon);
+            if (nFlatDamage) {
+              nDamagePercent += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0) * nFlatDamage / 100;
+            }
+
+            nFlatDamage = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wDexBonus(pWeapon);
+            if (nFlatDamage) {
+              nDamagePercent += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0) * nFlatDamage / 100;
+            }
+
+            nDamagePercent += D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pWeapon, nullptr, 1);
+            nFlatDamage = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pWeapon, UNITSTAT_item_normaldamage, 0);
+          } else if (D2Common::Units::GetClassId(pUnit) == 0x10f) {
+            nDamagePercent += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
+          } else {
+            nDamagePercent += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0);
+          }
+
+          if (nDamagePercent <= -90) {
+            nDamagePercent = -90;
+          }
+
+          int nMin = (nMinPercent + nDamagePercent + 100) * nValue / 100 + nFlatDamage;
+          int nMax = (nMaxPercent + nDamagePercent + 100) * nMaxDamage / 100 + nFlatDamage;
+
+          struct {
+            eD2UnitStat eMinStat;
+            eD2UnitStat eMaxStat;
+            int nColor;
+          } aElemDamage[4] = {
+            {UNITSTAT_firemindam, UNITSTAT_firemaxdam, 1},
+            {UNITSTAT_lightmindam, UNITSTAT_lightmaxdam, 9},
+            {UNITSTAT_magicmindam, UNITSTAT_magicmaxdam, 3},
+            {UNITSTAT_coldmindam, UNITSTAT_coldmaxdam, 3},
+          };
+          for (int i = 0; i < 4; i++) {
+            nValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, aElemDamage[i].eMinStat, 0);
+            const int nElemMax = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, aElemDamage[i].eMaxStat, 0);
+            if (nValue || nElemMax) {
+              nColor = aElemDamage[i].nColor;
+            }
+
+            nMin += nValue;
+            nMax += nElemMax;
+          }
+
+          nValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonmindam, 0);
+          nFlatDamage = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonmaxdam, 0);
+          if (nValue || nFlatDamage) {
+            int nLength = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_poison_override_length, 0);
+            if (nLength <= 0) {
+              int nCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
+              if (nCount < 1) {
+                nCount = 1;
+              }
+
+              nLength = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonlength, 0) / nCount;
+            }
+
+            nMin += nLength * nValue >> 8;
+            nColor = 2;
+            nMax += nLength * nFlatDamage >> 8;
+          }
+
+          Storm::Source::SSTR::SStrPrintf(szStatText, 0x80, "%d-%d", nMin, nMax);
+          D2Lang::UTF8_ConvertToWideChar(wszStatText, szStatText, 0x80);
+          break;
         }
+        case UNITSTAT_armorclass: {
+          const int nDefense = D2Common::Units::GetDefense(pUnit);
+          if (D2Common::DATATBLS::ItemStats::STATES_HasArmBlueFlagState(pUnit)) {
+            nColor = 3;
+          }
 
-        break;
+          D2Lang::UI_FormatNumberWithCommas(wszStatText, nDefense, 0x80);
+          break;
+        }
+        case UNITSTAT_fireresist:
+        case UNITSTAT_lightresist:
+        case UNITSTAT_coldresist:
+        case UNITSTAT_poisonresist: {
+          D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
+          int nMaxResist = 0;
+          switch (gaHirelingStatRows[nRow * 5 + 4]) {
+            case UNITSTAT_fireresist:
+              if (D2Common::DATATBLS::ItemStats::STATES_HasRfBlueFlagState(pUnit)) {
+                nColor = 3;
+              }
+              if (D2Common::DATATBLS::ItemStats::STATES_HasRfRedFlagState(pUnit)) {
+                nColor = 1;
+              }
+              nMaxResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxfireresist, 0);
+              break;
+            case UNITSTAT_lightresist:
+              if (D2Common::DATATBLS::ItemStats::STATES_HasRlBlueFlagState(pUnit)) {
+                nColor = 3;
+              }
+              if (D2Common::DATATBLS::ItemStats::STATES_HasRlRedFlagState(pUnit)) {
+                nColor = 1;
+              }
+              nMaxResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxlightresist, 0);
+              break;
+            case UNITSTAT_coldresist:
+              if (D2Common::DATATBLS::ItemStats::STATES_HasRcBlueFlagState(pUnit)) {
+                nColor = 3;
+              }
+              if (D2Common::DATATBLS::ItemStats::STATES_HasRcRedFlagState(pUnit)) {
+                nColor = 1;
+              }
+              nMaxResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxcoldresist, 0);
+              break;
+            case UNITSTAT_poisonresist:
+              if (D2Common::DATATBLS::ItemStats::STATES_HasRpBlueFlagState(pUnit)) {
+                nColor = 3;
+              }
+              if (D2Common::DATATBLS::ItemStats::STATES_HasRpRedFlagState(pUnit)) {
+                nColor = 1;
+              }
+              nMaxResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxpoisonresist, 0);
+              break;
+          }
+
+          if (GAME::Game::CLIENT_CheckExpansion()) {
+            nValue += pDifficultyTxt->ResistPenalty;
+          } else {
+            switch (GAME::Game::GetDificulity()) {
+              case 1:
+                nValue -= 20;
+                break;
+              case 2:
+                nValue -= 50;
+                break;
+            }
+          }
+
+          nMaxResist = min(nMaxResist + 75, 95);
+          nValue = min(max(nValue, -100), nMaxResist);
+          if (nValue >= nMaxResist) {
+            nValue = nMaxResist;
+            nColor = 4;
+          } else if (nValue < 0) {
+            nColor = 1;
+          }
+
+          D2Lang::UI_FormatNumberWithCommas(wszStatText, nValue, 0x80);
+          break;
+        }
         default:
-          goto default_case;
-        case 0x15:
-          pRightArmItem = 0;
-        iStatBonusPct = 0;
-        iStatRaw = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
-        iDmgTypeLoopCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
-        nDiffLevelsTxt = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
-        if (iDmgTypeLoopCount + iStatRaw > 0) {
-          nColorCode = UNITSTAT_vitality;
-        } else {
-          if (iDmgTypeLoopCount + iStatRaw < 0) {
-            nColorCode = UNITSTAT_energy;
-          }
-        }
-        if (pUnit->pInventory) {
-          pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pUnit->pInventory, 4);
-        }
-
-        uSlot10.nMaxDamage = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
-        if (pRightArmItem) {
-          bResult = D2Common::ITEMS::Items::IsTwoHanded(pRightArmItem);
-          if (bResult) {
-            iDamageValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pRightArmItem, UNITSTAT_mindamage, 0);
-            iStatValue -= iDamageValue;
-            iDamageValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pRightArmItem, UNITSTAT_maxdamage, 0);
-            uSlot10.nMaxDamage -= iDamageValue;
-            iDamageValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
-            iStatValue += iDamageValue;
-            iDamageValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
-            uSlot10.nMaxDamage += iDamageValue;
-          }
-
-          wBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wStrBonus(pRightArmItem);
-          iStatBonusPct = (int)wBonus;
-          if (iStatBonusPct) {
-            iDamageValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0);
-            iStatRaw += iDamageValue * iStatBonusPct / 100;
-          }
-
-          wBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wDexBonus(pRightArmItem);
-          iStatBonusPct = (int)wBonus;
-          if (iStatBonusPct) {
-            iDamageValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
-            iStatRaw += iDamageValue * iStatBonusPct / 100;
-          }
-
-          iServerStat = D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pRightArmItem, nullptr, 1);
-          iStatRaw += iServerStat;
-          iStatBonusPct = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pRightArmItem, UNITSTAT_item_normaldamage, 0);
-        } else {
-          iServerStat = D2Common::Units::GetClassId(pUnit);
-          if (iServerStat == 0x10f) {
-            eStatId = UNITSTAT_dexterity;
-            iDamageValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
-          } else {
-            eStatId = UNITSTAT_strength;
-            iDamageValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0);
-          }
-
-          iStatRaw += iDamageValue;
-        }
-        if (iStatRaw <= -0x5a) {
-          iStatRaw = -0x5a;
-        }
-
-        iDamageValue = (iDmgTypeLoopCount + 100 + iStatRaw) * iStatValue / 100 + iStatBonusPct;
-        iStatRaw = (nDiffLevelsTxt + 0x64 + iStatRaw) * uSlot10.nMaxDamage / 100 + iStatBonusPct;
-        uSlot10.pDmgTypeStatArray = nPropertyArray1 + 1;
-        nPropertyArray1[0] = UNITSTAT_firemindam;
-        nPropertyArray1[1] = UNITSTAT_firemaxdam;
-        nPropertyArray1[2] = UNITSTAT_energy;
-        nPropertyArray1[3] = UNITSTAT_lightmindam;
-        nPropertyArray1[4] = UNITSTAT_lightmaxdam;
-        nPropertyArray1[5] = UNITSTAT_maxmana;
-        nPropertyArray1[6] = UNITSTAT_magicmindam;
-        nPropertyArray1[7] = UNITSTAT_magicmaxdam;
-        nPropertyArray1[8] = UNITSTAT_vitality;
-        nPropertyArray1[9] = UNITSTAT_coldmindam;
-        nPropertyArray1[10] = UNITSTAT_coldmaxdam;
-        nPropertyArray1[0xb] = UNITSTAT_vitality;
-        for (iDmgTypeLoopCount = 0; iDmgTypeLoopCount < 4; iDmgTypeLoopCount++) {
-          iStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, uSlot10.pDmgTypeStatArray[-1], 0);
-          iStatCheck = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, *uSlot10.pDmgTypeStatArray, 0);
-          if (iStatValue || iStatCheck) {
-            nColorCode = uSlot10.pDmgTypeStatArray[1];
-          }
-
-          iDamageValue += iStatValue;
-          uSlot10.pDmgTypeStatArray += 3;
-          iStatRaw += iStatCheck;
-        }
-
-        iStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonmindam, 0);
-        iStatBonusPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonmaxdam, 0);
-        if (iStatValue || iStatBonusPct) {
-          iStatCheck = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_poison_override_length, 0);
-          if (iStatCheck <= 0) {
-            iDmgTypeLoopCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
-            if (iDmgTypeLoopCount < 1) {
-              iDmgTypeLoopCount = 1;
-            }
-
-            iStatCheck = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonlength, 0);
-            iStatCheck /= iDmgTypeLoopCount;
-          }
-
-          iDamageValue += iStatCheck * iStatValue >> 8;
-          nColorCode = UNITSTAT_dexterity;
-          iStatRaw += iStatCheck * iStatBonusPct >> 8;
-        }
-
-        Storm::Source::SSTR::SStrPrintf(szFormatBuffer, 0x80, "%d-%d", iDamageValue, iStatRaw);
-        D2Lang::UTF8_ConvertToWideChar(wszStatText, szFormatBuffer, 0x80);
-        break;
-        case 0x1f:
-          iDamageValue = D2Common::Units::GetDefense(pUnit);
-        bResult = D2Common::DATATBLS::ItemStats::STATES_HasArmBlueFlagState(pUnit);
-        if (bResult) {
-          nColorCode = UNITSTAT_vitality;
-        }
-
-        goto format_value;
-        case 0x27:
-
-        case 0x29:
-
-        case 0x2b:
-
-        case 0x2d:
-          bVar1 = GAME::Game::GetDificulity();
-        pDiffLevelsTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)bVar1);
-        iStatRaw = 0;
-        switch (gaHirelingStatRows[nStatArrayIdx * 5 + 4]) {
-          case 0x27:
-            bResult = D2Common::DATATBLS::ItemStats::STATES_HasRfBlueFlagState(pUnit);
-          if (bResult) {
-            nColorCode = UNITSTAT_vitality;
-          }
-
-          bResult = D2Common::DATATBLS::ItemStats::STATES_HasRfRedFlagState(pUnit);
-          if (bResult) {
-            nColorCode = UNITSTAT_energy;
-          }
-
-          eStatId = UNITSTAT_maxfireresist;
+          D2Lang::UI_FormatNumberWithCommas(wszStatText, nValue, 0x80);
           break;
-          default:
-            goto apply_resist_penalty;
-          case 0x29:
-            bResult = D2Common::DATATBLS::ItemStats::STATES_HasRlBlueFlagState(pUnit);
-          if (bResult) {
-            nColorCode = UNITSTAT_vitality;
-          }
-
-          bResult = D2Common::DATATBLS::ItemStats::STATES_HasRlRedFlagState(pUnit);
-          if (bResult) {
-            nColorCode = UNITSTAT_energy;
-          }
-
-          eStatId = UNITSTAT_maxlightresist;
-          break;
-          case 0x2b:
-            bResult = D2Common::DATATBLS::ItemStats::STATES_HasRcBlueFlagState(pUnit);
-          if (bResult) {
-            nColorCode = UNITSTAT_vitality;
-          }
-
-          bResult = D2Common::DATATBLS::ItemStats::STATES_HasRcRedFlagState(pUnit);
-          if (bResult) {
-            nColorCode = UNITSTAT_energy;
-          }
-
-          eStatId = UNITSTAT_maxcoldresist;
-          break;
-          case 0x2d:
-            bResult = D2Common::DATATBLS::ItemStats::STATES_HasRpBlueFlagState(pUnit);
-          if (bResult) {
-            nColorCode = UNITSTAT_vitality;
-          }
-
-          bResult = D2Common::DATATBLS::ItemStats::STATES_HasRpRedFlagState(pUnit);
-          if (bResult) {
-            nColorCode = UNITSTAT_energy;
-          }
-
-          eStatId = UNITSTAT_maxpoisonresist;
-        }
-
-        iStatRaw = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, eStatId, 0);
-        apply_resist_penalty:
-        bResult = GAME::Game::CLIENT_CheckExpansion();
-        if (bResult) {
-          iDamageValue = iStatValue + pDiffLevelsTxt->ResistPenalty;
-        } else {
-          cDifficulty = GAME::Game::GetDificulity();
-          if (cDifficulty != '\x01') {
-            iDamageValue = iStatValue;
-            if (cDifficulty == '\x02') {
-              iDamageValue = iStatValue - 0x32;
-            }
-          } else {
-            iDamageValue = iStatValue - 0x14;
-          }
-        }
-
-        iStatRaw += 0x4b;
-        if (iStatRaw >= 0x5f) {
-          iStatRaw = 0x5f;
-        }
-
-        iStatCheck = iDamageValue;
-        if (iDamageValue <= -100) {
-          iStatCheck = -100;
-        }
-        if (iStatCheck < iStatRaw) {
-          if (iDamageValue <= -100) {
-            iDamageValue = -100;
-          }
-          if (iDamageValue < iStatRaw) {
-            if (iDamageValue < 0) {
-              nColorCode = UNITSTAT_energy;
-            }
-
-            goto format_value;
-          }
-        }
-
-        nColorCode = UNITSTAT_statpts;
-        iDamageValue = iStatRaw;
-        format_value:
-        D2Lang::UI_FormatNumberWithCommas(wszStatText, iDamageValue, 0x80);
       }
 
       D2Win::Src::D2WinFont::SetAndReturnLastFont(0);
-      iTextWidth = 0;
-      iLoopCounter = 0;
-      D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszStatText, &iTextWidth, &iLoopCounter);
-      iDamageValue = iStatTableOffset;
-      iStatRaw = *(int*)((char*)gaHirelingStatRows + (iStatTableOffset + 0xc));
-      iStatCheck = iYCoord;
-      if (iStatRaw && iTextWidth > iStatRaw) {
+      int nTextWidth = 0;
+      int nTextHeight = 0;
+      D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszStatText, &nTextWidth, &nTextHeight);
+      if (gaHirelingStatRows[nRow * 5 + 3] && nTextWidth > gaHirelingStatRows[nRow * 5 + 3]) {
         D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-        iStatCheck = iYCoord + 1;
-      }
-      if (!*(int*)((char*)gaHirelingStatRows + iDamageValue)) {
-        D2Win::Src::D2WinFont::DRAW_text(wszStatText, iLeftX - D2Win::Src::D2WinFont::DRAW_text0(wszStatText), iStatCheck, nColorCode, 0);
-      } else if (!*(int*)((char*)gaHirelingStatRows + (iDamageValue + 4))) {
-        D2Win::Src::D2WinFont::DRAW_text(wszStatText, iRightX, iStatCheck, nColorCode, 0);
-      } else {
-        ui::UI_DrawTextCentered(iRightX, iStatCheck, iLeftX, wszStatText, nColorCode);
+        nY++;
       }
 
-      nStatIndex++;
-    } while (nStatIndex < 0xc);
+      if (!gaHirelingStatRows[nRow * 5]) {
+        D2Win::Src::D2WinFont::DRAW_text(wszStatText, nRightX - D2Win::Src::D2WinFont::DRAW_text0(wszStatText), nY, nColor, 0);
+      } else if (!gaHirelingStatRows[nRow * 5 + 1]) {
+        D2Win::Src::D2WinFont::DRAW_text(wszStatText, nLeftX, nY, nColor, 0);
+      } else {
+        ui::UI_DrawTextCentered(nLeftX, nY, nRightX, wszStatText, nColor);
+      }
+    }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
