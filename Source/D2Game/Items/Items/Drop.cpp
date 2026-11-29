@@ -2882,25 +2882,46 @@ D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * 
     return pDVar1;
 }
 
+// GetLevel as its callers inlined it.
+static D2_FORCEINLINE int GetLevelInline(D2UnitStrc * pUnit, eD2LevelId eLevel) {
+    if (pUnit) {
+      if (pUnit->eUnitType == UNIT_MONSTER) {
+        int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+        return nLevel > 1 ? nLevel : 1;
+      }
+
+      if (pUnit->eUnitType == UNIT_PLAYER) {
+        int nLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+        return nLevel > 1 ? nLevel : 1;
+      }
+
+      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit));
+    } else if (eLevel == LEVEL_None) {
+      return 1;
+    }
+
+    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
+    int nLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+    return nLevel > 1 ? nLevel : 1;
+}
+
 // Explicit GuardStack((int)pCreatedItem) tail: return value is the newly-created item unit, or NULL on failure.
 // 1.14d mac: 001c5348
 D2UnitStrc * __fastcall ITEM_CreateFromTemplate(D2UnitStrc * pUnit, int32_t nItemClassId, ::SGAMEDATA * pGame, int32_t dwMode, eD2ItemQuality eQuality, BOOL bIgnoreFlag, BOOL bBoughtFlag, int32_t nItemLevel, int32_t nCreateParam, int32_t nInitSeed, int32_t nModSeed) {
-    eD2LevelId eLevel;
-    ::SGAMEDATA* pUnitGame;
-    D2ItemGenContextStrc sItemGenCtx;
     if (nItemLevel <= 0) {
       nItemLevel = 1;
     }
 
+    D2ItemGenContextStrc sItemGenCtx;
     memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
     sItemGenCtx.wItemFormat = pGame->wItemFormat;
-    sItemGenCtx.dwMode = dwMode;
     sItemGenCtx.pSeed = 0;
+    sItemGenCtx.dwMode = dwMode;
     sItemGenCtx.nPosX = 0;
     sItemGenCtx.nPosY = 0;
     sItemGenCtx.pDrlgRoom = 0;
     sItemGenCtx.eQuality = eQuality;
-    sItemGenCtx.nFlags = sItemGenCtx.nFlags | (bIgnoreFlag ? ITEMFLAG_IGNORE : 0) | (bBoughtFlag ? ITEMFLAG_BOUGHT : 0);
+    sItemGenCtx.nFlags |= (bBoughtFlag ? ITEMFLAG_BOUGHT : 0) | (bIgnoreFlag ? ITEMFLAG_IGNORE : 0);
     sItemGenCtx.nItemClassid = nItemClassId;
     sItemGenCtx.pUnit = pUnit;
     sItemGenCtx.pGame = pGame;
@@ -2908,29 +2929,12 @@ D2UnitStrc * __fastcall ITEM_CreateFromTemplate(D2UnitStrc * pUnit, int32_t nIte
     sItemGenCtx.nInitSeed = nInitSeed;
     sItemGenCtx.nModSeed = nModSeed;
     if (nItemLevel == -1) {
-      D2RoomStrc* pRoom;
-      if (pUnit) {
-        if (pUnit->eUnitType == UNIT_MONSTER) {
-          nItemLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-        } else if (pUnit->eUnitType == UNIT_PLAYER) {
-          nItemLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
-        } else {
-          pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-          eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-          pUnitGame = UNIT::SUnit::GetGamePointer(pUnit);
-          nItemLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevel, pUnitGame->nDifficulty, pUnitGame->bExpansion);
-        }
-        if (1 < nItemLevel) {
-          goto create_item;
-        }
-      }
-
-      nItemLevel = 1;
+      sItemGenCtx.nItemLevel = GetLevelInline(pUnit, LEVEL_None);
+    } else {
+      sItemGenCtx.nItemLevel = nItemLevel;
     }
 
-    create_item:
-    sItemGenCtx.nItemLevel = nItemLevel;
-    if (nItemLevel <= 0) {
+    if (sItemGenCtx.nItemLevel <= 0) {
       sItemGenCtx.nItemLevel = 1;
     }
 
