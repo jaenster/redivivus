@@ -13,6 +13,7 @@
 #include "Source/D2Game/Game/Targets.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Monster/Monsters.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Game/Player/Player.h"
 #include "Source/D2Game/Player/PlayerPets.h"
 #include "Source/D2Game/Quests/QUESTS.h"
@@ -176,7 +177,7 @@ void __fastcall MERC_ApplyLevelStats(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, 
     nHpRegen = nHpRegen < 0 ? 0 : nHpRegen;
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMerc, UNITSTAT_hpregen, nHpRegen, 0);
 
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < (int)(sizeof(pHirelingTxt->nSkillId) / sizeof(pHirelingTxt->nSkillId[0])); i++) {
       if ((int)pHirelingTxt->nSkillId[i] <= 0 || (int)pHirelingTxt->nSkillId[i] >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount || (char)pHirelingTxt->nSkillMode[i] >= 16) {
         return;
       }
@@ -492,19 +493,11 @@ void __fastcall NPC_BeginInteractionFromUnit(::SGAMEDATA * pGame, D2UnitStrc * p
     NPC_BeginInteraction(pGame, pMonsterAi, nQuestActionType, pUnit, pMonster);
 }
 
-static inline uint32_t MONSTER_TestMonStatsFlagInline(D2MonStatsTxt * pMonStatsTxt, int nFlag) {
-    if (!pMonStatsTxt) {
-      return 0;
-    }
-
-    return pMonStatsTxt->aFlagBytes[nFlag >> 3] & Fog::BitBuffer::gadwBitMasks[nFlag & 7];
-}
-
 static BOOL __stdcall UnitHasSwitchAiSet(D2UnitStrc * pMonster) {
     if ((pMonster ? pMonster->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
       int32_t nClassId = pMonster->nClassId;
       D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
-      if (MONSTER_TestMonStatsFlagInline(pMonStatsTxt, 16)) {
+      if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStatsTxt, switchai)) {
         return 1;
       }
     }

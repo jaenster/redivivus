@@ -180,14 +180,6 @@ void __fastcall FreeMonsters(::SGAMEDATA * pGame) {
     } while (nBucketCount);
 }
 
-static inline uint32_t MONSTER_TestMonStatsFlagInline(D2MonStatsTxt * pMonStatsTxt, int nFlag) {
-    if (!pMonStatsTxt) {
-      return 0;
-    }
-
-    return pMonStatsTxt->aFlagBytes[nFlag >> 3] & Fog::BitBuffer::gadwBitMasks[nFlag & 7];
-}
-
 void __fastcall MONSTER_FreeAllResources(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     UNIT::SUnitDmg::FreeCombat(pGame, pUnit);
     D2MonStatsTxt* pMonStatsTxt = nullptr;
@@ -195,7 +187,7 @@ void __fastcall MONSTER_FreeAllResources(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       int nClassId = pUnit->nClassId;
       pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     }
-    if (!MONSTER_TestMonStatsFlagInline(pMonStatsTxt, 9)) {
+    if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStatsTxt, interact)) {
       UNIT::SUnit::UNITS_FreeInventoryItems(pGame, pUnit);
       D2Common::INVENTORY::Inventory::STRUCT_FreeInventory(pUnit->pInventory);
     }
