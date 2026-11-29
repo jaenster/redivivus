@@ -282,28 +282,20 @@ FILETIME lpFileTime_008818ac = FILETIME(); D2_GLOBAL_GUARD(lpFileTime_008818ac, 
 namespace Bnclient::Cache {
 
 // 1.14d mac: 00059616
-static uint32_t CACHE_ComputeCRC32(int32_t nByteLen, uint8_t * pbData) {
-    int _bParamsValid;
-    bool bParamsValid;
-    if (pbData || (_bParamsValid = 0 , !nByteLen)) {
-      _bParamsValid = -1;
-    }
+static uint32_t CACHE_ComputeCRC32(uint8_t * pbData, uint32_t nByteLen) {
+    D2_CHECKS_BEGIN;
+    D2_CHECK(pbData || !nByteLen);
     if (!pbData && nByteLen) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
       exit(-1);
     }
-    if (!_bParamsValid) {
-      Storm::Source::SErr::SErrSetLastError(0x57);
-      return 0;
-    }
+    D2_CHECKS_END(Storm::Source::SErr::SErrSetLastError(0x57), 0);
 
-    uint32_t dwCrcAccum = -1;
-    for (; nByteLen; nByteLen--) {
-      dwCrcAccum = dwCrcAccum >> 8 ^ gaBnCacheCrc32Table[(*pbData ^ dwCrcAccum) & 0xff];
-      pbData++;
+    uint32_t dwCrc = 0xffffffff;
+    for (; nByteLen; --nByteLen, ++pbData) {
+      dwCrc = (dwCrc >> 8) ^ gaBnCacheCrc32Table[(*pbData ^ dwCrc) & 0xff];
     }
-
-    return ~dwCrcAccum;
+    return ~dwCrc;
 }
 
 static void CACHE_DecryptBlock(uint32_t * pdwData, uint32_t nByteLen, uint32_t dwKey) {
@@ -732,7 +724,7 @@ int32_t __stdcall CACHE_Open() {
               goto warn_invalid_cache;
             }
 
-            nTableSize = CACHE_ComputeCRC32(nTableByteSize, gpCacheBufferPoolFirst);
+            nTableSize = CACHE_ComputeCRC32(gpCacheBufferPoolFirst, nTableByteSize);
             if (gpCacheFileHeader->dwHashTableCrc32 != nTableSize) {
               nErrorCode = 9;
               goto warn_invalid_cache;
@@ -759,7 +751,7 @@ int32_t __stdcall CACHE_Open() {
               goto warn_invalid_cache;
             }
 
-            nTableSize = CACHE_ComputeCRC32(nTableByteSize, (uint8_t*)gpCacheBlockTable);
+            nTableSize = CACHE_ComputeCRC32((uint8_t*)gpCacheBlockTable, nTableByteSize);
             if (gpCacheFileHeader->dwBlockTableCrc32 != nTableSize) {
               nErrorCode = 0xc;
               goto warn_invalid_cache;
@@ -954,7 +946,7 @@ BOOL __fastcall CACHE_ReadData(char * szKey, FILETIME * pFileTimeOut, uint32_t *
             goto rebuild_corrupt_cache;
           }
 
-          nHashSlot = CACHE_ComputeCRC32(*pDataSizeOut, (uint8_t*)*ppDataBuf);
+          nHashSlot = CACHE_ComputeCRC32((uint8_t*)*ppDataBuf, *pDataSizeOut);
           if (entryHeader.dwDataCrc32 != nHashSlot) {
             nCorruptReason = 4;
             szCorruptKey = szKeySaved;
@@ -1116,7 +1108,7 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
           szCacheKey++;
         } while (cKeyCh != '\0');
 
-        abEntryHeader.dwDataCrc32 = CACHE_ComputeCRC32(nDataSize, (uint8_t*)pDataToWrite);
+        abEntryHeader.dwDataCrc32 = CACHE_ComputeCRC32((uint8_t*)pDataToWrite, nDataSize);
         nStrCopyOffset = 0x144;
         pEncryptBuf = (uint8_t*)&abEntryHeader;
         nHashCount = -1;
@@ -1158,7 +1150,7 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
             memcpy(puVar1, gpCacheBufferPoolFirst, nBlockIdx);
             nHashKey = CACHE_HashString(3, "(hash table)");
             CACHE_EncryptBlock(nHashKey, nBlockIdx, puVar1);
-            nHashKey = CACHE_ComputeCRC32(nBlockIdx, (uint8_t*)puVar1);
+            nHashKey = CACHE_ComputeCRC32((uint8_t*)puVar1, nBlockIdx);
             /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ gpCacheFileHeader->dwHashTableCrc32 = nHashKey;
             /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(ghCacheFileHandle, (LPCVOID)puVar1, nBlockIdx, &nBytesReadWrite, (LPOVERLAPPED)0x0);
             if (nBytesReadWrite != nBlockIdx) {
@@ -1169,7 +1161,7 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
               memcpy(puVar1, gpCacheBlockTable, nHashCount);
               nHashKey = CACHE_HashString(3, "(block table)");
               CACHE_EncryptBlock(nHashKey, nHashCount, puVar1);
-              nHashKey = CACHE_ComputeCRC32(nHashCount, (uint8_t*)puVar1);
+              nHashKey = CACHE_ComputeCRC32((uint8_t*)puVar1, nHashCount);
               hFile = ghCacheFileHandle;
               /* LPOVERLAPPED lpOverlapped for WriteFile */ gpCacheFileHeader->dwBlockTableCrc32 = nHashKey;
               /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(hFile, (LPCVOID)puVar1, nHashCount, &nBytesReadWrite, (LPOVERLAPPED)0x0);
