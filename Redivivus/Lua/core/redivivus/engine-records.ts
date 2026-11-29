@@ -2022,22 +2022,6 @@ export interface D2CubeInputStrc {
     nQuality: number;
     nQuantity: number;
 }
-/** struct D2CubeMainTxt (Source/D2Common/D2Common.h). */
-export interface D2CubeMainTxt {
-    nEnabled: number;
-    nLadder: number;
-    nMinDiff: number;
-    nClass: number;
-    nOp: number;
-    pad0x05: CArray<number>;
-    nParam: number;
-    nValue: number;
-    nNumInputs: number;
-    pad0x11: number;
-    wVersion: number;
-    pInputItem: CArray<D2CubeInputStrc>;
-    pOutputItem: CArray<D2CubeOutputStrc>;
-}
 /** struct D2CubeModStrc (Source/D2Common/Txt/Cube.h). */
 export interface D2CubeModStrc {
     nNameId: number;
@@ -2045,21 +2029,6 @@ export interface D2CubeModStrc {
     nMin: number;
     nMax: number;
     nChance: number;
-}
-/** struct D2CubeOutputStrc (Source/D2Common/D2Common.h). */
-export interface D2CubeOutputStrc {
-    wFlagsAndUpgrade: number;
-    nItemClassId: number;
-    nUniqueItemId: number;
-    nQuality: number;
-    nQuantity: number;
-    nType: number;
-    nLvl: number;
-    nPLvl: number;
-    nILvl: number;
-    wPrefixId: CArray<number>;
-    wSuffixId: CArray<number>;
-    aMods: CArray<number>;
 }
 /** struct D2CubeSetupEntryStrc (Source/D2Game/Player/PlayerTrade.h). */
 export interface D2CubeSetupEntryStrc {
@@ -16995,55 +16964,6 @@ export interface D2ItemDupeCacheEntryStrc {
     nInitSeed: number;
     nModSeed: number;
 }
-/** struct D2ItemGenContextStrc (Source/D2Game/D2Game.h). */
-export interface D2ItemGenContextStrc {
-    pUnit: Pointer<"D2UnitStrc">;
-    pSeed: Pointer<"D2SeedStrc">;
-    pGame: Pointer<"SGAMEDATA">;
-    nItemLevel: number;
-    field_0x10: number;
-    nItemClassid: number;
-    dwMode: number;
-    nPosX: number;
-    nPosY: number;
-    pDrlgRoom: Pointer<"D2RoomStrc">;
-    usually_one: number;
-    wItemFormat: number;
-    bFromCustomData: number;
-    eQuality: number;
-    nQuantity: number;
-    durability: number;
-    maxDurability: number;
-    dwFileIndex: number;
-    neD2ItemFlag: number;
-    nInitSeed: number;
-    nModSeed: number;
-    bGrade: number;
-    field_0x51: number;
-    field_0x52: number;
-    field_0x53: number;
-    nPresetQuantity: number;
-    szCustomName: CArray<number>;
-    nForcePrefix: number;
-    field_0x6c: number;
-    field_0x6d: number;
-    field_0x6e: number;
-    field_0x6f: number;
-    field_0x70: number;
-    field_0x71: number;
-    field_0x72: number;
-    field_0x73: number;
-    nForceSuffix: number;
-    field_0x78: number;
-    field_0x79: number;
-    field_0x7a: number;
-    field_0x7b: number;
-    field_0x7c: number;
-    field_0x7d: number;
-    field_0x7e: number;
-    field_0x7f: number;
-    nFlags: number;
-}
 /** struct D2ItemInventoryNodeStrc (Source/D2Common/D2Common.h). */
 export interface D2ItemInventoryNodeStrc {
     pInventory: Pointer<"D2InventoryStrc">;
@@ -23367,65 +23287,6 @@ export interface D2ObjectsTxt {
     field_0x1ba: number;
     field_0x1bb: number;
     AutoMap: number;
-}
-/** struct D2OldSaveHeaderStrc (Source/D2Game/Player/PlayerSave.h). */
-export interface D2OldSaveHeaderStrc {
-    saveDataBuf: CArray<number>;
-    szCharNameClient: CArray<number>;
-    byCharNamePad: number;
-    dwCharFlags: number;
-    wTxtSkillsCount: number;
-    wSkillTabCount: number;
-    wSkillListSize: number;
-    wClassId: number;
-    field_0x24: number;
-    field_0x25: number;
-    field_0x26: number;
-    field_0x27: number;
-    field_0x28: number;
-    field_0x29: number;
-    field_0x2a: number;
-    field_0x2b: number;
-    field_0x2c: number;
-    field_0x2d: number;
-    field_0x2e: number;
-    field_0x2f: number;
-    field_0x30: number;
-    field_0x31: number;
-    field_0x32: number;
-    field_0x33: number;
-    field_0x34: number;
-    field_0x35: number;
-    field_0x36: number;
-    field_0x37: number;
-    field_0x38: number;
-    field_0x39: number;
-    field_0x3a: number;
-    field_0x3b: number;
-    field_0x3c: number;
-    field_0x3d: number;
-    field_0x3e: number;
-    field_0x3f: number;
-    field_0x40: number;
-    field_0x41: number;
-    field_0x42: number;
-    field_0x43: number;
-    field_0x44: number;
-    field_0x45: number;
-    hotkeyData: CArray<number>;
-    byLeftSkillHotkey: number;
-    byRightSkillHotkey: number;
-    byDifficulty: number;
-    wGuildFlags: number;
-    wGuildTagHi: number;
-    wGuildTagLo: number;
-    guildNameRaw: CArray<number>;
-    byGuildInfoB: number;
-    byGuildInfoD: number;
-    byGuildInfoA: number;
-    wGuildInfoLo: number;
-    byGuildInfoC: number;
-    byInitSeedByte: number;
 }
 /** struct D2OnePacketClientStrc (Source/D2Net/D2Net.h). */
 export interface D2OnePacketClientStrc {
@@ -30111,9 +29972,7 @@ export interface EngineRecords {
     D2CrashReportStrc: D2CrashReportStrc;
     D2CreateMonsterUnitStrc: D2CreateMonsterUnitStrc;
     D2CubeInputStrc: D2CubeInputStrc;
-    D2CubeMainTxt: D2CubeMainTxt;
     D2CubeModStrc: D2CubeModStrc;
-    D2CubeOutputStrc: D2CubeOutputStrc;
     D2CubeSetupEntryStrc: D2CubeSetupEntryStrc;
     D2CubeSetupStrc: D2CubeSetupStrc;
     D2CursorDataStrc: D2CursorDataStrc;
@@ -30513,7 +30372,6 @@ export interface EngineRecords {
     D2ItemCalcContextStrc: D2ItemCalcContextStrc;
     D2ItemClassCandidateStrc: D2ItemClassCandidateStrc;
     D2ItemDupeCacheEntryStrc: D2ItemDupeCacheEntryStrc;
-    D2ItemGenContextStrc: D2ItemGenContextStrc;
     D2ItemInventoryNodeStrc: D2ItemInventoryNodeStrc;
     D2ItemRatioTxt: D2ItemRatioTxt;
     D2ItemSpellStrc: D2ItemSpellStrc;
@@ -30681,7 +30539,6 @@ export interface EngineRecords {
     D2ObjectRngStrc: D2ObjectRngStrc;
     D2ObjectSpawnOffsetGroupStrc: D2ObjectSpawnOffsetGroupStrc;
     D2ObjectsTxt: D2ObjectsTxt;
-    D2OldSaveHeaderStrc: D2OldSaveHeaderStrc;
     D2OnePacketClientStrc: D2OnePacketClientStrc;
     D2OogErrorDataStrc: D2OogErrorDataStrc;
     D2OverlayTxt: D2OverlayTxt;

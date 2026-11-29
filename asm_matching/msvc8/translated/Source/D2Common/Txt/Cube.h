@@ -42,6 +42,17 @@ struct D2CubeModStrc {
 };
 
 #endif // D2_MODULE_D2Common
+#ifndef D2_DEFINED_D2CubeOutputModStrc
+#define D2_DEFINED_D2CubeOutputModStrc
+struct D2CubeOutputModStrc {
+    /* 0x00 */ int nMod;
+    /* 0x04 */ short nModParam;
+    /* 0x06 */ short nModMin;
+    /* 0x08 */ short nModMax;
+    /* 0x0A */ uint8_t nModChance;
+    /* 0x0B */ uint8_t pad0x0B;
+};
+#endif // D2_DEFINED_D2CubeOutputModStrc
 #ifndef D2_DEFINED_D2CubeOutputStrc
 #define D2_DEFINED_D2CubeOutputStrc
 struct D2CubeOutputStrc {
@@ -56,7 +67,7 @@ struct D2CubeOutputStrc {
     /* 0x0B */ uint8_t nILvl;
     /* 0x0C */ uint16_t wPrefixId[3];
     /* 0x12 */ uint16_t wSuffixId[3];
-    /* 0x18 */ uint8_t aMods[60];
+    /* 0x18 */ D2CubeOutputModStrc aMods[5];
 };
 
 #endif // D2_DEFINED_D2CubeOutputStrc

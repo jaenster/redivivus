@@ -1186,204 +1186,160 @@ static BOOL __stdcall SERVER_CreatePlayerUnit(::SGAMEDATA * pGameStrc, D2ClientS
 // Parses and validates a legacy/single-player save-game character block when a client loads into the game, then instantiates the player unit. Copies the 0x82-byte save header from param_1_00, checks the magic (0xAA55AA55) and size, validates the char name matches the client's, and enforces expansion/hardcore/difficulty-progression rules (calling GuardStack with a distinct error code on each rejection). On success it applies guild tag/name/info and weapon-swap/class flags to the client, sets the act, restores the single-player init seed when applicable, creates the UNIT_PLAYER unit (CreateUnit + SERVER_InitPlayer) and sends the init-unit packet, then writes out skill-tab/skill-list counts, remaps the 8 hotkey + left/right skill-hotkey entries, and reports the skill list size via the out-params. *pdwParam signals a Battle.net redirect/abort path. Stack-guarded.
 // 1.14d mac: 00208027
 int __fastcall _oldSaveGameLoadingPart(::SGAMEDATA * pGame, D2ClientStrc * pClient, int * pnSaveFile, D2UnitStrc * * ppPlayer, uint32_t * pdwParam, uint32_t * pnSaveVersion, uint32_t * pnSkillTabCount, uint32_t * pnSkillCount, uint32_t * pnLeftSkillId, uint32_t * pnRightSkillId, uint32_t * pnSkillListSize) {
-    uint16_t wDifficultyBits;
-    eD2ArenaFlags eArenaFlags;
-    D2UnitStrc* pUnit;
-    ::SGAMEDATA* pGameCopy;
-    int nCopyCount;
-    uint8_t byActId;
-    uint8_t* pGuildDataSrc;
-    uint32_t nSkillId;
-    char* pGuildNameDst;
-    uint8_t* pHotkeyEntry;
-    uint32_t dwGuildTag;
-    D2OldSaveHeaderStrc sOldSaveHeader;
-    char szGuildName[28];
-    uint32_t dwGuildInfoPacked;
-    D2ClientStrc* pClient_00;
-    uint16_t wCharFlags;
-    D2UnitStrc** ppUnitOut = ppPlayer;
-    uint32_t* pBnetFlagOut = pdwParam;
+    char szGuildTag[4];
     *pnSkillListSize = 0;
-    D2OldSaveHeaderStrc* pDstBuf = &sOldSaveHeader;
-    for (nCopyCount = 0x20; nCopyCount; nCopyCount--) {
-      pDstBuf->saveDataBuf[0] = *pnSaveFile;
-      pnSaveFile++;
-      pDstBuf = (D2OldSaveHeaderStrc*)(pDstBuf->saveDataBuf + 1);
+    D2OldSaveHeaderStrc sOldSaveHeader = *(D2OldSaveHeaderStrc*)pnSaveFile;
+    GAME::Clients::SetFileFlags(pClient, 0);
+    if (sOldSaveHeader.dwMagic != 0xaa55aa55) {
+      if (BattleNetServerService) {
+        *pdwParam = 1;
+        return 0;
+      }
+
+      return 1;
+    }
+    if (sOldSaveHeader.wSkillListSize != 0x82) {
+      if (BattleNetServerService) {
+        *pdwParam = 1;
+        return 0;
+      }
+
+      return 0xe;
     }
 
-    uint32_t* pExpansionFlag = pnSaveVersion;
-    uint32_t dwExpansionBit;
-    *(short int*)pDstBuf->saveDataBuf = (short int)*pnSaveFile;
-    ::SGAMEDATA* pGameLocal = pGame;
-    GAME::Clients::SetFileFlags(pClient, 0);
-    if (sOldSaveHeader.saveDataBuf[0] == -0x55aa55ab) {
-      uint8_t byDifficultyHi;
-      if (sOldSaveHeader.wSkillListSize != 0x82) {
-        if (BattleNetServerService) {
-          *pBnetFlagOut = 1;
-          return 0;
-        }
-
-        return 0xe;
-      }
-
-      *pExpansionFlag = sOldSaveHeader.saveDataBuf[1];
-      if ((uint32_t)sOldSaveHeader.saveDataBuf[1] < 0x47 || (uint32_t)sOldSaveHeader.saveDataBuf[1] > 0x60) {
-        if (BattleNetServerService) {
-          *pBnetFlagOut = 1;
-          return 9;
-        }
-
+    uint32_t dwVersion = sOldSaveHeader.dwVersion;
+    *pnSaveVersion = dwVersion;
+    if (dwVersion >= 0x47 && dwVersion <= 0x60) {
+      sOldSaveHeader.szCharName[15] = '\0';
+      char* szCharName = GAME::Clients::GetCharName(pClient);
+      szCharName[15] = '\0';
+      if (_stricmp(szCharName, sOldSaveHeader.szCharName)) {
+        *pdwParam = 0;
         return 1;
       }
 
-      sOldSaveHeader.byCharNamePad = 0;
-      pGuildNameDst = GAME::Clients::GetCharName(pClient);
-      pGuildNameDst[0xf] = '\0';
-      nCopyCount = _stricmp(pGuildNameDst, sOldSaveHeader.szCharNameClient);
-      pGameCopy = pGameLocal;
-      if (nCopyCount) {
-        *pBnetFlagOut = 0;
-        return 1;
-      }
-
-      wCharFlags = (uint16_t)sOldSaveHeader.dwCharFlags;
-      dwExpansionBit = sOldSaveHeader.dwCharFlags & 0x20;
-      if (dwExpansionBit) {
-        if (!pGameLocal->bExpansion) {
+      uint16_t wCharFlags = (uint16_t)sOldSaveHeader.dwCharFlags;
+      uint16_t wExpansion = wCharFlags & 0x20;
+      if (wExpansion) {
+        if (!pGame->bExpansion) {
           return 0x18;
         }
-      } else {
-        if (pGameLocal->bExpansion) {
-          return 0x17;
-        }
+      } else if (pGame->bExpansion) {
+        return 0x17;
       }
       if (sOldSaveHeader.dwCharFlags & 4) {
         if (sOldSaveHeader.dwCharFlags & 8) {
           return 0x15;
         }
-
-        eArenaFlags = GAME::Arena::ARENA_GetFlags(pGameLocal);
-        if (!(eArenaFlags & ARENAFLAG_Hardcore)) {
+        if (!(GAME::Arena::ARENA_GetFlags(pGame) & ARENAFLAG_Hardcore)) {
           return 0x14;
         }
-      } else {
-        eArenaFlags = GAME::Arena::ARENA_GetFlags(pGameLocal);
-        if (eArenaFlags & ARENAFLAG_Hardcore) {
-          return 0x13;
-        }
+      } else if (GAME::Arena::ARENA_GetFlags(pGame) & ARENAFLAG_Hardcore) {
+        return 0x13;
       }
 
-      wDifficultyBits = wCharFlags >> 8 & 0x1f;
-      if (wDifficultyBits < 8 && pGameCopy->nDifficulty > 1) {
+      int nProgress = wCharFlags >> 8 & 0x1f;
+      if (nProgress < 8 && pGame->nDifficulty > 1) {
         return 0x12;
       }
-      if (dwExpansionBit && wDifficultyBits < 5 && pGameCopy->nDifficulty > 0) {
+      if ((wCharFlags & 0x20) && nProgress < 5 && pGame->nDifficulty > 0) {
         return 0x11;
       }
-      if (wDifficultyBits < 4 && pGameCopy->nDifficulty > 0) {
+      if (nProgress < 4 && pGame->nDifficulty > 0) {
         return 0x11;
       }
 
       GAME::Clients::SetGuildFlags(pClient, sOldSaveHeader.wGuildFlags);
-      pGuildDataSrc = sOldSaveHeader.guildNameRaw;
-      pGuildNameDst = szGuildName;
-      memcpy(pGuildNameDst, pGuildDataSrc, sizeof(szGuildName));
-      dwGuildTag = (uint32_t)((uint32_t)(uint16_t)sOldSaveHeader.wGuildTagLo << 16 | (uint32_t)(uint16_t)sOldSaveHeader.wGuildTagHi) & 0xffffff;
-      szGuildName[0x1b] = '\0';
-      GAME::Clients::SetGuildTag(pClient, (char*)&dwGuildTag);
+      char szGuildName[28];
+      memcpy(szGuildTag, sOldSaveHeader.szGuildTag, sizeof(szGuildTag));
+      memcpy(szGuildName, sOldSaveHeader.szGuildName, sizeof(szGuildName));
+      szGuildTag[3] = '\0';
+      szGuildName[27] = '\0';
+      GAME::Clients::SetGuildTag(pClient, szGuildTag);
       GAME::Clients::SetGuildName(pClient, szGuildName);
       GAME::Clients::SetGuildInfo(pClient, sOldSaveHeader.byGuildInfoB, sOldSaveHeader.byGuildInfoD, sOldSaveHeader.byGuildInfoA);
       if (sOldSaveHeader.dwCharFlags & 1) {
-        sOldSaveHeader.dwCharFlags &= -2;
-        *pBnetFlagOut = 1;
+        *pdwParam = 1;
+        sOldSaveHeader.dwCharFlags &= ~1;
         GAME::Clients::SetFileFlags(pClient, (int16_t)sOldSaveHeader.dwCharFlags);
         return 0;
       }
 
-      GAME::Clients::SetWeaponSwap(pClient, (uint8_t)(sOldSaveHeader.dwCharFlags >> 0xd) & 1);
-      *pBnetFlagOut = 0;
-      GAME::Clients::SetClassOfClient(pClient, (uint32_t)sOldSaveHeader.wClassId);
+      GAME::Clients::SetWeaponSwap(pClient, (sOldSaveHeader.dwCharFlags >> 13) & 1);
+      int nClass = sOldSaveHeader.wClassId;
+      *pdwParam = 0;
+      GAME::Clients::SetClassOfClient(pClient, nClass);
       GAME::Clients::SetFileFlags(pClient, wCharFlags);
-      pGameCopy = pGameLocal;
-      byActId = sOldSaveHeader.byDifficulty & 0xf;
-      byDifficultyHi = sOldSaveHeader.byDifficulty >> 4;
-      if (byActId >= 5 || byDifficultyHi >= 3) {
+      uint8_t nAct = sOldSaveHeader.byDifficulty & 0xf;
+      uint8_t nDifficulty = sOldSaveHeader.byDifficulty >> 4;
+      if (nAct >= 5 || nDifficulty >= 3) {
         return 9;
       }
-      if (pGameLocal->nGameType == SGAMETYPE_SINGLEPLAYER && !pGameLocal->bInitSeed) {
-        if (pGameLocal->nDifficulty == byDifficultyHi) {
-          pGameLocal->pInitSeed.nSeedLow = (uint32_t)((uint32_t)(uint8_t)sOldSaveHeader.byInitSeedByte << 24 | (uint32_t)((uint32_t)((uint32_t)(uint8_t)sOldSaveHeader.byGuildInfoC << 16 | (uint32_t)(uint16_t)sOldSaveHeader.wGuildInfoLo) & 0xffffffu));
-          if (pGameLocal->nDifficulty != byDifficultyHi) {
-            byActId = 0;
-          }
-        } else {
-          byActId = 0;
-        }
-      } else {
-        if (pGameLocal->nDifficulty != byDifficultyHi) {
-          byActId = 0;
-        }
+      if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER && !pGame->bInitSeed && pGame->nDifficulty == nDifficulty) {
+        pGame->pInitSeed.nSeedLow = sOldSaveHeader.dwInitSeed;
+      }
+      if (pGame->nDifficulty != nDifficulty) {
+        nAct = 0;
       }
 
-      GAME::Clients::CLIENT_SetAct(pClient, byActId);
-      pUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, (uint32_t)sOldSaveHeader.wClassId, 0, 0, pGameCopy, nullptr, 0, 0, 0);
-      *ppUnitOut = pUnit;
-      SERVER_InitPlayer(pGameCopy, pUnit, pClient);
-      pClient_00 = pClient;
-      UNIT::SUnitMsg::SERVER_SendInitUnitPacket(GAME::Clients::CLIENT_GetGame(pClient), *ppUnitOut, pClient_00);
+      GAME::Clients::CLIENT_SetAct(pClient, nAct);
+      *ppPlayer = UNIT::SUnit::CreateUnit(UNIT_PLAYER, nClass, 0, 0, pGame, nullptr, 0, 0, 0);
+      SERVER_InitPlayer(pGame, *ppPlayer, pClient);
+      UNIT::SUnitMsg::SERVER_SendInitUnitPacket(GAME::Clients::CLIENT_GetGame(pClient), *ppPlayer, pClient);
       *pnSkillTabCount = 0x10;
       *pnSkillCount = D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount;
-      if (sOldSaveHeader.wSkillTabCount <= 0x10) {
-        nSkillId = (uint32_t)sOldSaveHeader.wTxtSkillsCount;
-        if ((int)nSkillId <= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-          if (sOldSaveHeader.wSkillTabCount != 0x10) {
-            *pnSkillTabCount = (uint32_t)sOldSaveHeader.wSkillTabCount;
-          }
-          if (nSkillId != D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-            *pnSkillCount = nSkillId;
-          }
-
-          nCopyCount = 0;
-          pHotkeyEntry = sOldSaveHeader.hotkeyData + 1;
-          do {
-            nSkillId = (uint32_t)pHotkeyEntry[-1];
-            if (nSkillId - 0x9c <= 0x3c) {
-              nSkillId += 0x41;
-            } else if (nSkillId == 0xff) {
-              nSkillId = -1;
-            }
-
-            GAME::Clients::SetGotkeyInfo(pClient, nCopyCount, (uint16_t)nSkillId, *pHotkeyEntry, -1);
-            nCopyCount++;
-            pHotkeyEntry += 2;
-          } while (nCopyCount < 8);
-
-          nSkillId = (uint32_t)sOldSaveHeader.byLeftSkillHotkey;
-          if (nSkillId - 0x9c <= 0x3c) {
-            nSkillId += 0x41;
-          } else if (nSkillId == 0xff) {
-            nSkillId = -1;
-          }
-
-          *pnLeftSkillId = nSkillId;
-          nSkillId = (uint32_t)sOldSaveHeader.byRightSkillHotkey;
-          if (nSkillId - 0x9c <= 0x3c) {
-            nSkillId += 0x41;
-          } else if (nSkillId == 0xff) {
-            nSkillId = -1;
-          }
-
-          *pnRightSkillId = nSkillId;
-          *pnSkillListSize = (uint32_t)sOldSaveHeader.wSkillListSize;
+      if (sOldSaveHeader.wSkillTabCount > 0x10 || sOldSaveHeader.wTxtSkillsCount > D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+        if (BattleNetServerService) {
+          *pdwParam = 1;
           return 0;
         }
+
+        return 1;
       }
-    }
-    if (BattleNetServerService) {
-      *pBnetFlagOut = 1;
+      if (sOldSaveHeader.wSkillTabCount != 0x10) {
+        *pnSkillTabCount = sOldSaveHeader.wSkillTabCount;
+      }
+      if (sOldSaveHeader.wTxtSkillsCount != D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+        *pnSkillCount = sOldSaveHeader.wTxtSkillsCount;
+      }
+
+      int nSkillId;
+      int i;
+      uint8_t* pHotkeyEntry;
+      for (i = 0, pHotkeyEntry = &sOldSaveHeader.hotkeyData[0][1]; i < 8; i++, pHotkeyEntry += 2) {
+        nSkillId = pHotkeyEntry[-1];
+        if (nSkillId >= 156 && nSkillId <= 216) {
+          nSkillId += 65;
+        } else if (nSkillId == 0xff) {
+          nSkillId = -1;
+        }
+
+        GAME::Clients::SetGotkeyInfo(pClient, i, nSkillId, *pHotkeyEntry, -1);
+      }
+
+      nSkillId = sOldSaveHeader.byLeftSkillHotkey;
+      if (nSkillId >= 156 && nSkillId <= 216) {
+        nSkillId += 65;
+      } else if (nSkillId == 0xff) {
+        nSkillId = -1;
+      }
+
+      *pnLeftSkillId = nSkillId;
+      nSkillId = sOldSaveHeader.byRightSkillHotkey;
+      if (nSkillId >= 156 && nSkillId <= 216) {
+        nSkillId += 65;
+      } else if (nSkillId == 0xff) {
+        nSkillId = -1;
+      }
+
+      *pnRightSkillId = nSkillId;
+      *pnSkillListSize = sOldSaveHeader.wSkillListSize;
       return 0;
+    }
+
+    if (BattleNetServerService) {
+      *pdwParam = 1;
+      return 9;
     }
 
     return 1;

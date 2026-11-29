@@ -976,202 +976,127 @@ void __fastcall SKILLNEC_DispatchSummonMastery(D2UnitStrc * pUnit, int * pSummon
 
 // Server-side: applies a summon skill's full buff package onto a newly created pet/summon. Reads the skill's passivestat/passivecalc (5 entries) and aurastat/aurastatcalc (6 entries) from SkillsTxt, computing each value via D2GetSkillCalc and adding it to the summon's stat lists; for stats with itemevents it registers aura unit-events (D2SetAuraEvent). Sets the aurastate, scales the summon's max/current HP by the skill's calc[0] percentage, grants sumskill skills (auto-selecting flagged ones), wires auraevent callbacks, applies sumumod monster mods and sumoverlay. Finally calls SKILLASS_EquipSummonItems. pUnit=summoner, pSummonStatList/pSummon=the summon, eSkill=summon skill, nParam1=skill level, nParam2=item level (auto-derived from summoner level if 0). Returns 1 on success, 0 if skill is Attack or stat-list alloc fails.
 // 1.14d mac: 00263ec0
-BOOL __fastcall SKILLNEC_ApplySummonBuffs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pSummonStatList, eD2Skills eSkill, int32_t nSkillLvl, int32_t nItemLevel) {
-    int32_t nStatCalc;
-    D2SUnitEventStrc* fEventSearchResult;
-    int32_t nSummonGUID;
-    eD2Skills eSummonSkill;
-    eD2UnitStat eStatId;
-    int nHpBonus;
-    D2ItemStatCostTxt* pStatCostTxt;
-    int64_t nDivResult;
-    D2SkillsTxt* pSkillsTxt;
-    short int nEventOrState;
-    short int nTxtValue;
-    D2SkillsTxt* pSkillsTxtTbl;
-    D2UnitStrc* pSummon = pSummonStatList;
-    if ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      pSkillsTxt = 0;
-    } else {
-      pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
+// D2ApplyPercent as SKILLNEC_ApplySummonBuffs expanded it in place.
+// steer-ok: 005c4470 expands the ratio in place (cmp 0x100000, and -16, cmp 0x640, __alldiv) and has no call to 00483360
+static D2_FORCEINLINE int32_t D2ApplyPercentInline(int32_t nValue, int32_t nPercent, int32_t n100Percent) {
+    if (nValue > 0x100000) {
+      if (nValue >> 4 < n100Percent) {
+        return (int32_t)((int64_t)nPercent * (int64_t)nValue / n100Percent);
+      }
+      return nValue / n100Percent * nPercent;
     }
+    if (nPercent > 0x10000) {
+      if (nPercent >> 4 < n100Percent) {
+        return (int32_t)((int64_t)nPercent * (int64_t)nValue / n100Percent);
+      }
+      return nPercent / n100Percent * nValue;
+    }
+    return nPercent * nValue / n100Percent;
+}
+
+BOOL __fastcall SKILLNEC_ApplySummonBuffs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pSummonStatList, eD2Skills eSkill, int32_t nSkillLvl, int32_t nItemLevel) {
+    D2UnitStrc* pSummon = pSummonStatList;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (eSkill == SKILL_Attack) {
       return 0;
     }
 
-    int* pPassiveCalcCursor = pSkillsTxt->passivecalc;
-    short int* pPassiveStatCursor = pSkillsTxt->passivestat;
-    int iStatLoop = 5;
-    do {
-      if ((short int)*pPassiveStatCursor >= 0) {
-        eStatId = (eD2UnitStat)(short int)*pPassiveStatCursor;
-        if ((int)eStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize && (int)eStatId >= 0) {
-          pStatCostTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eStatId;
-          if (pStatCostTxt) {
-            nStatCalc = D2Common::Skills::D2GetSkillCalc(pUnit, *pPassiveCalcCursor, eSkill, nSkillLvl);
-            D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pSummonStatList, eStatId, nStatCalc, 0);
-            if (pStatCostTxt->itemevent1 > 0) {
-              fEventSearchResult = UNIT::SUnitEvent::UNITEVENT_FindByCallbackParams(pGame, pSummonStatList, 2, D2Common::Units::GetGUID(pSummonStatList), eStatId);
-              if (!fEventSearchResult) {
-                nStatCalc = D2Common::Units::GetGUID(pSummonStatList);
-                SkillsServer::D2SetAuraEvent(pGame, pSummonStatList, (int)pStatCostTxt->itemevent1, eStatId << 0x10, 0, (int)pStatCostTxt->itemeventfunc1, 2, nStatCalc);
-                nTxtValue = pStatCostTxt->itemevent2;
-                if (nTxtValue > 0) {
-                  nStatCalc = D2Common::Units::GetGUID(pSummonStatList);
-                  SkillsServer::D2SetAuraEvent(pGame, pSummonStatList, (int)nTxtValue, eStatId << 0x10, 0, (int)pStatCostTxt->itemeventfunc2, 2, nStatCalc);
-                }
+    for (int i = 0; i < 5; i++) {
+      if (pSkillsTxt->passivestat[i] >= 0 && pSkillsTxt->passivestat[i] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+        eD2UnitStat eStatId = (eD2UnitStat)pSkillsTxt->passivestat[i];
+        D2ItemStatCostTxt* pStatCostTxt = (int)eStatId >= 0 && (int)eStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eStatId : nullptr;
+        if (pStatCostTxt) {
+          int32_t nValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->passivecalc[i], eSkill, nSkillLvl);
+          D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pSummon, eStatId, nValue, 0);
+          if (pStatCostTxt->itemevent1 > 0 && !UNIT::SUnitEvent::UNITEVENT_FindByCallbackParams(pGame, pSummon, 2, D2Common::Units::GetGUID(pSummon), eStatId)) {
+            SkillsServer::D2SetAuraEvent(pGame, pSummon, (int)pStatCostTxt->itemevent1, eStatId << 0x10, 0, (int)pStatCostTxt->itemeventfunc1, 2, D2Common::Units::GetGUID(pSummon));
+            short nSecondEvent = pStatCostTxt->itemevent2;
+            if (nSecondEvent > 0) {
+              SkillsServer::D2SetAuraEvent(pGame, pSummon, (int)nSecondEvent, eStatId << 0x10, 0, (int)pStatCostTxt->itemeventfunc2, 2, D2Common::Units::GetGUID(pSummon));
+            }
+          }
+        }
+      }
+    }
+
+    D2StatListExStrc* pStatList = nullptr;
+    for (int i = 0; i < 6; i++) {
+      if (pSkillsTxt->aurastat[i] >= 0 && pSkillsTxt->aurastat[i] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+        eD2UnitStat eStatId = (eD2UnitStat)pSkillsTxt->aurastat[i];
+        D2ItemStatCostTxt* pStatCostTxt = (int)eStatId >= 0 && (int)eStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eStatId : nullptr;
+        if (pStatCostTxt) {
+          int32_t nValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[i], eSkill, nSkillLvl);
+          if (nValue) {
+            if (!pStatList) {
+              pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, D2Common::Units::GetType(pSummon), D2Common::Units::GetGUID(pSummon));
+              if (!pStatList) {
+                return 0;
+              }
+              D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pSummon, pStatList, 1);
+            }
+            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, eStatId, nValue, 0);
+            if (pStatCostTxt->itemevent1 > 0 && !UNIT::SUnitEvent::UNITEVENT_FindByCallbackParams(pGame, pSummon, 2, D2Common::Units::GetGUID(pSummon), eStatId)) {
+              SkillsServer::D2SetAuraEvent(pGame, pSummon, (int)pStatCostTxt->itemevent1, eStatId << 0x10, 0, (int)pStatCostTxt->itemeventfunc1, 2, D2Common::Units::GetGUID(pSummon));
+              short nSecondEvent = pStatCostTxt->itemevent2;
+              if (nSecondEvent > 0) {
+                SkillsServer::D2SetAuraEvent(pGame, pSummon, (int)nSecondEvent, eStatId << 0x10, 0, (int)pStatCostTxt->itemeventfunc2, 2, D2Common::Units::GetGUID(pSummon));
               }
             }
           }
         }
       }
+    }
 
-      pPassiveStatCursor++;
-      pPassiveCalcCursor++;
-      iStatLoop--;
-    } while (iStatLoop);
+    if (pSkillsTxt->aurastate > 0 && pSkillsTxt->aurastate <= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      D2Common::DATATBLS::ItemStats::SetState(pSummon, (int)pSkillsTxt->aurastate, 1);
+      if (pStatList) {
+        D2Common::Stats::StatsEx::SetState(pStatList, (int)pSkillsTxt->aurastate);
+      }
+    }
 
-    pSummonStatList = 0;
-    iStatLoop = 0;
-    int* pAuraCalcCursor = pSkillsTxt->aurastatcalc;
-    short int* pAuraStatCursor = pSkillsTxt->aurastat;
-    do {
-      if ((short int)*pAuraStatCursor >= 0) {
-        eStatId = (eD2UnitStat)(short int)*pAuraStatCursor;
-        if ((int)eStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize && (int)eStatId >= 0) {
-          pStatCostTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eStatId;
-          if (pStatCostTxt) {
-            nStatCalc = D2Common::Skills::D2GetSkillCalc(pUnit, *pAuraCalcCursor, eSkill, nSkillLvl);
-            if (nStatCalc) {
-              if (!pSummonStatList) {
-                nSummonGUID = D2Common::Units::GetGUID(pSummon);
-                pSummonStatList = (D2UnitStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, D2Common::Units::GetType(pSummon), nSummonGUID);
-                if (!pSummonStatList) {
-                  return 0;
-                }
+    int32_t nHpPercent = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
+    int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pSummon);
+    nMaxHp += D2ApplyPercentInline(nMaxHp, nHpPercent, 100);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pSummon, UNITSTAT_maxhp, nMaxHp, 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pSummon, UNITSTAT_hitpoints, nMaxHp, 0);
 
-                D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pSummon, (D2StatListExStrc*)pSummonStatList, 1);
-              }
-
-              D2Common::Stats::StatsEx::D2AddStatToStatsListEx((D2StatListExStrc*)pSummonStatList, eStatId, nStatCalc, 0);
-              if (pStatCostTxt->itemevent1 > 0) {
-                fEventSearchResult = UNIT::SUnitEvent::UNITEVENT_FindByCallbackParams(pGame, pSummon, 2, D2Common::Units::GetGUID(pSummon), eStatId);
-                if (!fEventSearchResult) {
-                  nStatCalc = D2Common::Units::GetGUID(pSummon);
-                  SkillsServer::D2SetAuraEvent(pGame, pSummon, (int)pStatCostTxt->itemevent1, eStatId << 0x10, 0, (int)pStatCostTxt->itemeventfunc1, 2, nStatCalc);
-                  nTxtValue = pStatCostTxt->itemevent2;
-                  if (nTxtValue > 0) {
-                    nStatCalc = D2Common::Units::GetGUID(pSummon);
-                    SkillsServer::D2SetAuraEvent(pGame, pSummon, (int)nTxtValue, eStatId << 0x10, 0, (int)pStatCostTxt->itemeventfunc2, 2, nStatCalc);
-                  }
-                }
-              }
+    for (int i = 0; i < 5; i++) {
+      if (pSkillsTxt->sumskill[i] > 0 && pSkillsTxt->sumskill[i] < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+        int32_t nSummonSkillLevel = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->sumskcalc[i], eSkill, nSkillLvl);
+        if (nSummonSkillLevel > 0) {
+          eD2Skills eSummonSkill = (eD2Skills)pSkillsTxt->sumskill[i];
+          D2SkillsTxt* pSummonSkillTxt = (int)eSummonSkill >= 0 && (int)eSummonSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSummonSkill : nullptr;
+          if (pSummonSkillTxt) {
+            SkillsServer::SetSkill(pSummon, (eD2Skills)pSkillsTxt->sumskill[i], nSummonSkillLevel, 0);
+            if (pSummonSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+              SkillsServer::Server_SelectSkill(pSummon, 0, (int)pSkillsTxt->sumskill[i], -1);
             }
           }
         }
       }
-
-      pAuraStatCursor++;
-      pAuraCalcCursor++;
-      iStatLoop++;
-    } while (iStatLoop < 6);
-
-    nTxtValue = pSkillsTxt->aurastate;
-    if (nTxtValue > 0 && (int)nTxtValue <= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      D2Common::DATATBLS::ItemStats::SetState(pSummon, (int)nTxtValue, 1);
-      if (pSummonStatList) {
-        D2Common::Stats::StatsEx::SetState((D2StatListExStrc*)pSummonStatList, (int)pSkillsTxt->aurastate);
-      }
     }
 
-    uint32_t nHpPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
-    uint32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pSummon);
-    if ((int)nMaxHp > 0x100000) {
-      if ((int)(nMaxHp & -16) < 0x640) {
-        nDivResult = (int64_t)(int)nMaxHp * (int64_t)(int)nHpPct / 100;
-        nHpBonus = (int)nDivResult;
-      } else {
-        nHpBonus = (int)nMaxHp / 100 * nHpPct;
-      }
-    } else {
-      if ((int)nHpPct > 0x10000) {
-        if ((int)(nHpPct & -16) < 0x640) {
-          nDivResult = (int64_t)(int)nMaxHp * (int64_t)(int)nHpPct / 100;
-          nHpBonus = (int)nDivResult;
-        } else {
-          nHpBonus = (int)nHpPct / 100 * nMaxHp;
-        }
-      } else {
-        nHpBonus = (int)(nMaxHp * nHpPct) / 100;
-      }
-    }
-
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pSummon, UNITSTAT_maxhp, nMaxHp + nHpBonus, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pSummon, UNITSTAT_hitpoints, nMaxHp + nHpBonus, 0);
-    short int* pSumSkillCursor = pSkillsTxt->sumskill;
-    int* pSumSkillCalc = pSkillsTxt->sumskcalc;
-    for (iStatLoop = 0; iStatLoop < 5; iStatLoop++) {
-      if (*pSumSkillCursor > 0 && (int)*pSumSkillCursor < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-        nStatCalc = D2Common::Skills::D2GetSkillCalc(pUnit, *pSumSkillCalc, eSkill, nSkillLvl);
-        if (nStatCalc > 0) {
-          eSummonSkill = (eD2Skills)*pSumSkillCursor;
-          if ((int)eSummonSkill >= 0 && (int)eSummonSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-            pSkillsTxtTbl = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills;
-            if (pSkillsTxtTbl + eSummonSkill) {
-              SkillsServer::SetSkill(pSummon, eSummonSkill, nStatCalc, 0);
-              if (pSkillsTxtTbl[eSummonSkill].aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
-                SkillsServer::Server_SelectSkill(pSummon, 0, (int)*pSumSkillCursor, -1);
-              }
-            }
-          }
-        }
-      }
-
-      pSumSkillCalc++;
-      pSumSkillCursor++;
-    }
-
-    pSumSkillCursor = pSkillsTxt->auraevent;
-    if (*pSumSkillCursor >= 0) {
+    if (pSkillsTxt->auraevent[0] >= 0) {
       UNIT::SUnitEvent::SUNITEVENT_RemoveEventsByQueueAndOwner(pGame, pSummon, 1, (int)pSkillsTxt->aurastate);
-      nHpBonus = 0;
-      do {
-        if (*pSumSkillCursor < 0) {
-          break;
-        }
-
-        SkillsServer::D2SetAuraEvent(pGame, pSummon, (int)*pSumSkillCursor, eSkill, nSkillLvl, (int)pSumSkillCursor[3], 1, (int)pSkillsTxt->aurastate);
-        nHpBonus++;
-        pSumSkillCursor++;
-      } while (nHpBonus < 3);
-    }
-
-    nTxtValue = pSkillsTxt->sumumod;
-    if (nTxtValue > 0 && nTxtValue < 0x2b) {
-      Monsters::InitUmods(pGame, pSummon, (int)nTxtValue, 1);
-    }
-
-    nTxtValue = pSkillsTxt->sumoverlay;
-    if (nTxtValue > 0 && (int)nTxtValue < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
-      D2Common::Units::SetOverlay(pSummon, (int)nTxtValue, 0);
-    }
-    if (!nItemLevel) {
-      int nEffectiveLvl;
-      nItemLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-      nHpBonus = nSkillLvl * 3;
-      nEffectiveLvl = nHpBonus;
-      if (nHpBonus <= 1) {
-        nEffectiveLvl = 1;
-      }
-      if (nEffectiveLvl < nItemLevel) {
-        nItemLevel = nHpBonus;
-        if (nHpBonus <= 1) {
-          nItemLevel = 1;
-        }
+      for (int i = 0; i < 3 && pSkillsTxt->auraevent[i] >= 0; i++) {
+        SkillsServer::D2SetAuraEvent(pGame, pSummon, (int)pSkillsTxt->auraevent[i], eSkill, nSkillLvl, (int)pSkillsTxt->auraeventfunc[i], 1, (int)pSkillsTxt->aurastate);
       }
     }
+    if (pSkillsTxt->sumumod > 0 && pSkillsTxt->sumumod < 0x2b) {
+      Monsters::InitUmods(pGame, pSummon, (int)pSkillsTxt->sumumod, 1);
+    }
+    if (pSkillsTxt->sumoverlay > 0 && pSkillsTxt->sumoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
+      D2Common::Units::SetOverlay(pSummon, (int)pSkillsTxt->sumoverlay, 0);
+    }
 
-    SkillAss::SKILLASS_EquipSummonItems(pGame, pUnit, pSummon, eSkill, nSkillLvl, nItemLevel, 0);
+    int32_t nLevel = nItemLevel;
+    if (!nLevel) {
+      int32_t nOwnerLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+      nLevel = nSkillLvl * 3;
+      nLevel = (nLevel > 1 ? nLevel : 1) < nOwnerLevel ? (nLevel > 1 ? nLevel : 1) : nOwnerLevel;
+    }
+
+    SkillAss::SKILLASS_EquipSummonItems(pGame, pUnit, pSummon, eSkill, nSkillLvl, nLevel, 0);
     return 1;
 }
 

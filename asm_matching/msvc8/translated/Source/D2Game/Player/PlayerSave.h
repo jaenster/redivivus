@@ -47,62 +47,26 @@ struct D2ItemDupeCacheEntryStrc {
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2OldSaveHeaderStrc {
-    /* 0x00 */ int saveDataBuf[2];
-    /* 0x08 */ char szCharNameClient[15];
-    /* 0x17 */ uint8_t byCharNamePad;
+    /* 0x00 */ uint32_t dwMagic;
+    /* 0x04 */ uint32_t dwVersion;
+    /* 0x08 */ char szCharName[16];
     /* 0x18 */ uint32_t dwCharFlags;
     /* 0x1C */ uint16_t wTxtSkillsCount;
     /* 0x1E */ uint16_t wSkillTabCount;
     /* 0x20 */ uint16_t wSkillListSize;
     /* 0x22 */ uint16_t wClassId;
-    /* 0x24 */ uint8_t field_0x24;
-    /* 0x25 */ uint8_t field_0x25;
-    /* 0x26 */ uint8_t field_0x26;
-    /* 0x27 */ uint8_t field_0x27;
-    /* 0x28 */ uint8_t field_0x28;
-    /* 0x29 */ uint8_t field_0x29;
-    /* 0x2A */ uint8_t field_0x2a;
-    /* 0x2B */ uint8_t field_0x2b;
-    /* 0x2C */ uint8_t field_0x2c;
-    /* 0x2D */ uint8_t field_0x2d;
-    /* 0x2E */ uint8_t field_0x2e;
-    /* 0x2F */ uint8_t field_0x2f;
-    /* 0x30 */ uint8_t field_0x30;
-    /* 0x31 */ uint8_t field_0x31;
-    /* 0x32 */ uint8_t field_0x32;
-    /* 0x33 */ uint8_t field_0x33;
-    /* 0x34 */ uint8_t field_0x34;
-    /* 0x35 */ uint8_t field_0x35;
-    /* 0x36 */ uint8_t field_0x36;
-    /* 0x37 */ uint8_t field_0x37;
-    /* 0x38 */ uint8_t field_0x38;
-    /* 0x39 */ uint8_t field_0x39;
-    /* 0x3A */ uint8_t field_0x3a;
-    /* 0x3B */ uint8_t field_0x3b;
-    /* 0x3C */ uint8_t field_0x3c;
-    /* 0x3D */ uint8_t field_0x3d;
-    /* 0x3E */ uint8_t field_0x3e;
-    /* 0x3F */ uint8_t field_0x3f;
-    /* 0x40 */ uint8_t field_0x40;
-    /* 0x41 */ uint8_t field_0x41;
-    /* 0x42 */ uint8_t field_0x42;
-    /* 0x43 */ uint8_t field_0x43;
-    /* 0x44 */ uint8_t field_0x44;
-    /* 0x45 */ uint8_t field_0x45;
-    /* 0x46 */ uint8_t hotkeyData[16];
+    /* 0x24 */ uint8_t field_0x24[34];
+    /* 0x46 */ uint8_t hotkeyData[8][2];
     /* 0x56 */ uint8_t byLeftSkillHotkey;
     /* 0x57 */ uint8_t byRightSkillHotkey;
-    /* 0x58 */ uint8_t byDifficulty;
+    /* 0x58 */ uint8_t byDifficulty; // act in the low nibble, difficulty in the high nibble
     /* 0x59 */ uint16_t wGuildFlags;
-    /* 0x5B */ uint16_t wGuildTagHi;
-    /* 0x5D */ uint16_t wGuildTagLo;
-    /* 0x5F */ uint8_t guildNameRaw[28];
+    /* 0x5B */ char szGuildTag[4];
+    /* 0x5F */ char szGuildName[28];
     /* 0x7B */ uint8_t byGuildInfoB;
     /* 0x7C */ uint8_t byGuildInfoD;
     /* 0x7D */ uint8_t byGuildInfoA;
-    /* 0x7E */ uint16_t wGuildInfoLo;
-    /* 0x80 */ uint8_t byGuildInfoC;
-    /* 0x81 */ uint8_t byInitSeedByte;
+    /* 0x7E */ uint32_t dwInitSeed;
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_MODULE_D2Game

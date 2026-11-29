@@ -676,24 +676,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemGenContextStrc {
     /* 0x53 */ uint8_t field_0x53;
     /* 0x54 */ int nPresetQuantity; // Preset item quantity/stack count; overrides computed amount (gold/quiver count) in ITEM_InitItemBaseStats when > 0
     /* 0x58 */ char szCustomName[16];
-    /* 0x68 */ int nForcePrefix; // Forced magic prefix id (>0 forces, <0 disables prefix); ITEM_RollMagicPrefixSuffix
-    /* 0x6C */ uint8_t field_0x6c;
-    /* 0x6D */ uint8_t field_0x6d; // No 1.14d read or write found (93 functions scanned). Was cMaxSockTier; ITEM_RollSocketCount's 0/1/2 -> 3/4/6 cap reads D2GameStrc+0x6D nDifficulty instead.
-    /* 0x6E */ uint8_t field_0x6e;
-    /* 0x6F */ uint8_t field_0x6f;
-    /* 0x70 */ uint8_t field_0x70;
-    /* 0x71 */ uint8_t field_0x71;
-    /* 0x72 */ uint8_t field_0x72;
-    /* 0x73 */ uint8_t field_0x73;
-    /* 0x74 */ int nForceSuffix; // Forced magic suffix id (>0 forces); ITEM_RollMagicPrefixSuffix
-    /* 0x78 */ uint8_t field_0x78;
-    /* 0x79 */ uint8_t field_0x79;
-    /* 0x7A */ uint8_t field_0x7a;
-    /* 0x7B */ uint8_t field_0x7b;
-    /* 0x7C */ uint8_t field_0x7c;
-    /* 0x7D */ uint8_t field_0x7d;
-    /* 0x7E */ uint8_t field_0x7e;
-    /* 0x7F */ uint8_t field_0x7f;
+    /* 0x68 */ int nForcePrefix[3]; // Forced magic prefix ids (>0 forces, <0 disables prefix); ITEM_RollMagicPrefixSuffix, the rare rolls and the cube outputs
+    /* 0x74 */ int nForceSuffix[3]; // Forced magic suffix ids (>0 forces); ITEM_RollMagicPrefixSuffix, the rare rolls and the cube outputs
     /* 0x80 */ eD2ItemFlag nFlags;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2ItemGenContextStrc

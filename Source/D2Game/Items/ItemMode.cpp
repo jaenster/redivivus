@@ -196,290 +196,200 @@ D2MonStatsTxt * __fastcall GetMonsterData(D2UnitStrc * pUnit) {
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001b5af6
 void __fastcall STATSLISTEX_FunctionCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItemOwner, eD2Skills eSkill, int nOldValue, int nNewValue) {
-    uint32_t _bIsMercUnit;
-    int _bChargedCountActive;
-    BOOL bIsMercUnit;
-    int fScaledHp;
-    int fNewValue;
-    D2MonStatsTxt* pMonsterData;
-    D2SkillsTxt* pSkillsTxt;
-    D2SkillStrc* pSkill;
-    D2ClientStrc* pClient;
-    D2SkillStrc* pLeftOrRightSkill;
-    uint32_t bIsMerc;
-    uint32_t nChargedSkillParam;
-    BOOL bChargedCountActive;
-    D2UnitStrc* pItemOwnerUnit;
-    int nTransformAnimMode;
-    BOOL eCurrentState;
-    int32_t nHpScaled;
-    int32_t nManaScaled;
-    int32_t nStaminaScaled;
-    int32_t pHpTxt;
-    int32_t pManaTxt;
-    int32_t pStaminaTxt;
-    uint32_t nChargedSkillId;
-    eD2States eState;
-    BOOL bStateActivate;
-    int nItemOwner;
-    eD2Skills fOldMaxStat;
-    fOldMaxStat = eSkill;
-    if (!pGame) {
-      return;
-    }
-    if (!pUnit) {
+    if (!pGame || !pUnit) {
       return;
     }
 
-    eD2UnitStat eStat;
-    eStat = eSkill >> 0x10;
-    D2ItemStatCostTxt* pStatCostTxt;
-    pStatCostTxt = (int)eStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eStat : nullptr;
+    eD2UnitStat eStat = (eD2UnitStat)((uint32_t)eSkill >> 0x10);
+    D2ItemStatCostTxt* pStatCostTxt = (int)eStat >= 0 && (int)eStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eStat : nullptr;
     if (!pStatCostTxt) {
       return;
     }
 
-    eSkill = SKILL_Attack;
+    int32_t nItemGUID = 0;
     if (pItemOwner) {
-      eSkill = pItemOwner->nUnitGUID;
+      nItemGUID = pItemOwner->nUnitGUID;
     }
     if (pStatCostTxt->itemevent1 > 0) {
-      D2SUnitEventStrc* fEventFound;
       if (nNewValue) {
-        fEventFound = UNIT::SUnitEvent::UNITEVENT_FindByCallbackParams(pGame, pUnit, 2, fOldMaxStat, fOldMaxStat);
-        if (!fEventFound) {
-          SKILLS::SkillsServer::D2SetAuraEvent(pGame, pUnit, (int)pStatCostTxt->itemevent1, fOldMaxStat, 0, (int)pStatCostTxt->itemeventfunc1, 2, fOldMaxStat);
+        if (!UNIT::SUnitEvent::UNITEVENT_FindByCallbackParams(pGame, pUnit, 2, eSkill, eSkill)) {
+          SKILLS::SkillsServer::D2SetAuraEvent(pGame, pUnit, (int)pStatCostTxt->itemevent1, eSkill, 0, (int)pStatCostTxt->itemeventfunc1, 2, eSkill);
           if (pStatCostTxt->itemevent2 > 0) {
-            SKILLS::SkillsServer::D2SetAuraEvent(pGame, pUnit, (int)pStatCostTxt->itemevent2, fOldMaxStat, 0, (int)pStatCostTxt->itemeventfunc2, 2, fOldMaxStat);
+            SKILLS::SkillsServer::D2SetAuraEvent(pGame, pUnit, (int)pStatCostTxt->itemevent2, eSkill, 0, (int)pStatCostTxt->itemeventfunc2, 2, eSkill);
           }
         }
       } else {
-        UNIT::SUnitEvent::SUNITEVENT_RemoveEventsByQueueAndOwner(pGame, pUnit, 2, fOldMaxStat);
+        UNIT::SUnitEvent::SUNITEVENT_RemoveEventsByQueueAndOwner(pGame, pUnit, 2, eSkill);
       }
     }
 
-    int fNewValue2;
-    fNewValue2 = nNewValue;
-    int nSkillLevel;
-    nSkillLevel = nOldValue;
     switch (eStat) {
       case UNITSTAT_maxhp:
-        if (nNewValue != nOldValue && nOldValue > 0 && (nItemOwner = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) , nItemOwner > 0)) {
-          if (nSkillLevel <= 0x100) {
-            nOldValue = 0x100;
-          }
-
-          nNewValue = (int)((float)nNewValue / (float)nOldValue * (float)nItemOwner);
-          fScaledHp = (int)(float)nNewValue;
-          nSkillLevel = fScaledHp;
-          if (fScaledHp <= 1) {
-            nSkillLevel = 1;
-          }
-
-          fNewValue = fNewValue2;
-          if (nSkillLevel < fNewValue2) {
-            fNewValue = fScaledHp;
-            if (fScaledHp <= 1) {
-              fNewValue = 1;
+        if (nNewValue != nOldValue && nOldValue > 0) {
+          int32_t nHitpoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+          if (nHitpoints > 0) {
+            if (nOldValue <= 0x100) {
+              nOldValue = 0x100;
             }
-          }
-
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, fNewValue, 0);
-          if (pUnit->eUnitType == UNIT_MONSTER) {
-            pMonsterData = GetMonsterData(pUnit);
-            if (pMonsterData && pMonsterData->DamageRegen) {
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hpregen, (fNewValue2 >> 8) * pMonsterData->DamageRegen >> 4, 0);
-              return;
+            float fScaled = (float)nNewValue / nOldValue * nHitpoints;
+            int32_t nScaled = (int)fScaled;
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, min(max(nScaled, 1), nNewValue), 0);
+            if (pUnit->eUnitType == UNIT_MONSTER) {
+              D2MonStatsTxt* pMonStatsTxt = GetMonsterData(pUnit);
+              if (pMonStatsTxt && pMonStatsTxt->DamageRegen) {
+                D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hpregen, (nNewValue >> 8) * pMonStatsTxt->DamageRegen >> 4, 0);
+              }
             }
           }
         }
-      break;
+        break;
       case UNITSTAT_maxmana:
-        if (nNewValue != nOldValue && nOldValue > 0 && (nItemOwner = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0) , nItemOwner > 0)) {
-          if (nSkillLevel <= 0x100) {
-            nOldValue = 0x100;
-          }
-
-          nNewValue = (int)((float)nNewValue / (float)nOldValue * (float)nItemOwner);
-          fScaledHp = (int)(float)nNewValue;
-          nSkillLevel = fScaledHp;
-          if (fScaledHp <= 1) {
-            nSkillLevel = 1;
-          }
-          if (nSkillLevel < fNewValue2) {
-            fNewValue2 = fScaledHp;
-            if (fScaledHp <= 1) {
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, 1, 0);
-              return;
+        if (nNewValue != nOldValue && nOldValue > 0) {
+          int32_t nMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
+          if (nMana > 0) {
+            if (nOldValue <= 0x100) {
+              nOldValue = 0x100;
             }
+            float fScaled = (float)nNewValue / nOldValue * nMana;
+            int32_t nScaled = (int)fScaled;
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, min(max(nScaled, 1), nNewValue), 0);
           }
-
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, fNewValue2, 0);
-          return;
         }
-      break;
+        break;
       case UNITSTAT_maxstamina:
-        if (nNewValue != nOldValue && nOldValue > 0 && (nItemOwner = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stamina, 0) , nItemOwner > 0)) {
-          if (nSkillLevel <= 0x100) {
-            nOldValue = 0x100;
-          }
-
-          nNewValue = (int)((float)nNewValue / (float)nOldValue * (float)nItemOwner);
-          fScaledHp = (int)(float)nNewValue;
-          nSkillLevel = fScaledHp;
-          if (fScaledHp <= 1) {
-            nSkillLevel = 1;
-          }
-          if (nSkillLevel < fNewValue2) {
-            fNewValue2 = fScaledHp;
-            if (fScaledHp <= 1) {
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_stamina, 1, 0);
-              return;
+        if (nNewValue != nOldValue && nOldValue > 0) {
+          int32_t nStamina = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stamina, 0);
+          if (nStamina > 0) {
+            if (nOldValue <= 0x100) {
+              nOldValue = 0x100;
             }
+            float fScaled = (float)nNewValue / nOldValue * nStamina;
+            int32_t nScaled = (int)fScaled;
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_stamina, min(max(nScaled, 1), nNewValue), 0);
           }
-
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_stamina, fNewValue2, 0);
-          return;
         }
-      break;
+        break;
       case UNITSTAT_item_nonclassskill:
-
-      case UNITSTAT_item_singleskill:
-        fOldMaxStat &= 0xffff;
-      pSkillsTxt = D2Common::Skills::TXT_Skills_GetLine(fOldMaxStat);
-      if (fOldMaxStat != SKILL_Attack && (eStat != UNITSTAT_item_singleskill || pUnit->eUnitType == UNIT_PLAYER && pUnit->nClassId == (int)pSkillsTxt->charclass)) {
-        pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, fOldMaxStat, -1);
-        if (!pSkill) {
-          pSkill = D2Common::Skills::AllocSkill(pUnit, fOldMaxStat);
-          D2Common::Skills::AddSkill(pUnit, fOldMaxStat, 0, 0, ".\\ITEMS\\ItemMode.cpp", 0xf9);
-          if (pUnit->eUnitType == UNIT_PLAYER) {
-            pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xfd);
-          } else {
-            pClient = 0;
+      case UNITSTAT_item_singleskill: {
+        eD2Skills eItemSkill = (eD2Skills)(uint16_t)eSkill;
+        D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLine(eItemSkill);
+        if (eItemSkill != SKILL_Attack && (eStat != UNITSTAT_item_singleskill || pUnit->eUnitType == UNIT_PLAYER && (!pUnit ? -1 : pUnit->nClassId) == (int)pSkillsTxt->charclass)) {
+          D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eItemSkill, -1);
+          if (!pSkill) {
+            pSkill = D2Common::Skills::AllocSkill(pUnit, eItemSkill);
+            D2Common::Skills::AddSkill(pUnit, eItemSkill, 0, 0, ".\\ITEMS\\ItemMode.cpp", 0xf9);
+            D2ClientStrc* pClient;
+            if (pUnit->eUnitType == UNIT_PLAYER) {
+              pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xfd);
+            } else {
+              pClient = 0;
+            }
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x21_SETSKILLLEVEL(pClient, pUnit, eItemSkill, 0, 0);
           }
 
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x21_SETSKILLLEVEL(pClient, pUnit, fOldMaxStat, 0, 0);
-        }
-
-        D2Common::Skills::SKILLS_UpdatePassiveSkillStats(pUnit, fOldMaxStat);
-        SKILLS::SkillsServer::SKILLS_UpdatePetMax(pGame, pUnit, fOldMaxStat);
-        if (nNewValue <= 0) {
-          nNewValue = 1;
-          nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
-          if (nSkillLevel) {
-            nNewValue = 0;
-            nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-            if (nSkillLevel) {
-              return;
+          D2Common::Skills::SKILLS_UpdatePassiveSkillStats(pUnit, eItemSkill);
+          SKILLS::SkillsServer::SKILLS_UpdatePetMax(pGame, pUnit, eItemSkill);
+          if (nNewValue <= 0) {
+            nNewValue = 1;
+            if (D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0)) {
+              nNewValue = 0;
+              if (D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1)) {
+                return;
+              }
+            }
+            if (D2Common::Units::GetLeftSkill(pUnit) == pSkill) {
+              SKILLS::SkillsServer::Server_SelectSkill(pUnit, 1, SKILL_Attack, -1);
+            }
+            if (D2Common::Units::GetRightSkill(pUnit) == pSkill) {
+              SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, SKILL_Attack, -1);
+            }
+            if (nNewValue) {
+              D2Common::Skills::AddSkill(pUnit, eItemSkill, 0, 1, ".\\ITEMS\\ItemMode.cpp", 0x11a);
             }
           }
-
-          pLeftOrRightSkill = D2Common::Units::GetLeftSkill(pUnit);
-          if (pLeftOrRightSkill == pSkill) {
-            SKILLS::SkillsServer::Server_SelectSkill(pUnit, 1, SKILL_Attack, -1);
-          }
-
-          pLeftOrRightSkill = D2Common::Units::GetRightSkill(pUnit);
-          if (pLeftOrRightSkill == pSkill) {
-            SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, SKILL_Attack, -1);
-          }
-          if (nNewValue) {
-            D2Common::Skills::AddSkill(pUnit, fOldMaxStat, 0, 1, ".\\ITEMS\\ItemMode.cpp", 0x11a);
-            return;
-          }
         }
+        break;
       }
-
-      break;
       case UNITSTAT_item_addclassskills:
-        if (pUnit->eUnitType == UNIT_PLAYER && pUnit->nClassId == (uint16_t)fOldMaxStat || (_bIsMercUnit = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit) , _bIsMercUnit != 0)) {
-          goto apply_passive_states;
+        if (pUnit->eUnitType == UNIT_PLAYER && (!pUnit ? -1 : pUnit->nClassId) == (uint16_t)eSkill) {
+          SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
+        } else if (D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit)) {
+          SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
+        } else {
+          eD2UnitType eUnitType = pUnit->eUnitType;
+          int nClassId = pUnit->nClassId;
+          int nAnimMode = (int)pUnit->eAnimMode.ePlayerMode;
+          D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ITEMS\\ItemMode.cpp", 0x130);
+          if (eUnitType == UNIT_PLAYER && nClassId == (uint16_t)eSkill) {
+            SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
+          }
         }
-      nNewValue = pUnit->eUnitType;
-      nOldValue = pUnit->nClassId;
-      nTransformAnimMode = (int)pUnit->eAnimMode.ePlayerMode;
-      D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, (eD2UnitType*)&nNewValue, &nOldValue, &nTransformAnimMode, ".\\ITEMS\\ItemMode.cpp", 0x130);
-      if (nNewValue) {
-        return;
-      }
-
-      fOldMaxStat &= 0xffff;
-      goto match_transformed_class;
+        break;
       case UNITSTAT_item_addskill_tab:
-        if (pUnit->eUnitType == UNIT_PLAYER && pUnit->nClassId == (uint16_t)fOldMaxStat >> 3 || (bIsMerc = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit) , bIsMerc != 0)) {
-          goto apply_passive_states;
+        if (pUnit->eUnitType == UNIT_PLAYER && (!pUnit ? -1 : pUnit->nClassId) == (uint16_t)eSkill >> 3) {
+          SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
+        } else if (D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit)) {
+          SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
+        } else {
+          eD2UnitType eUnitType = pUnit->eUnitType;
+          int nClassId = pUnit->nClassId;
+          int nAnimMode = (int)pUnit->eAnimMode.ePlayerMode;
+          D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ITEMS\\ItemMode.cpp", 0x145);
+          if (eUnitType == UNIT_PLAYER && nClassId == (uint16_t)eSkill >> 3) {
+            SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
+          }
         }
-      nNewValue = pUnit->eUnitType;
-      nOldValue = pUnit->nClassId;
-      nTransformAnimMode = (int)pUnit->eAnimMode.ePlayerMode;
-      D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, (eD2UnitType*)&nNewValue, &nOldValue, &nTransformAnimMode, ".\\ITEMS\\ItemMode.cpp", 0x145);
-      if (nNewValue) {
-        return;
-      }
-
-      fOldMaxStat = (uint16_t)fOldMaxStat >> 3;
-      match_transformed_class:
-      if (nOldValue == fOldMaxStat) {
-        apply_passive_states:
+        break;
+      case UNITSTAT_item_elemskill:
+      case UNITSTAT_item_allskills:
         SKILLS::SkillsServer::SKILLS_ApplyAllPassiveStates(pUnit);
-        return;
-      }
-      break;
-      case UNITSTAT_item_aura:
-        if (!nNewValue) {
-          SKILLS::SkillItem::SKILL_DeactivateAura(pGame, pUnit, eSkill, (uint16_t)fOldMaxStat);
-          return;
+        break;
+      case UNITSTAT_item_aura: {
+        int32_t nAuraSkill = (uint16_t)eSkill;
+        if (nNewValue) {
+          SKILLS::SkillItem::SKILL_ProcessPeriodicAuraTick(pGame, pUnit, nItemGUID, nAuraSkill, nNewValue);
+        } else {
+          SKILLS::SkillItem::SKILL_DeactivateAura(pGame, pUnit, nItemGUID, nAuraSkill);
         }
-      SKILLS::SkillItem::SKILL_ProcessPeriodicAuraTick(pGame, pUnit, eSkill, (uint16_t)fOldMaxStat, nNewValue);
-      return;
+        break;
+      }
       case UNITSTAT_item_charged_skill:
         if (pItemOwner) {
-          nChargedSkillParam = (uint16_t)fOldMaxStat;
-          nChargedSkillId = D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask & nChargedSkillParam;
-          nSkillLevel = (int)nChargedSkillParam >> D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits);
-          _bChargedCountActive = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItemOwner, eStat, (uint16_t)fOldMaxStat);
-          nNewValue = _bChargedCountActive & 0xff;
+          int32_t nLevelBits = D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits;
+          uint32_t nSkillLevel = D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask;
+          int32_t nLayer = (uint16_t)eSkill;
+          int32_t nChargedSkill = nLayer >> D2_SHIFT_COUNT(nLevelBits);
+          nSkillLevel &= nLayer;
+          int32_t nCharges = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItemOwner, eStat, nLayer) & 0xff;
+          if (nCharges > 0 && D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pItemOwner, nullptr) == pUnit) {
+            D2Common::Skills::thunk_SKILLS_AddOrRemoveItemSkill(pUnit, nItemGUID, nChargedSkill, nSkillLevel, nCharges, 0);
+          } else {
+            D2Common::Skills::thunk_SKILLS_AddOrRemoveItemSkill(pUnit, nItemGUID, nChargedSkill, nSkillLevel, 0, 1);
+            SKILLS::SkillsServer::SKILLS_UpdatePetMax(pGame, pUnit, nChargedSkill);
+          }
+        }
+        break;
+      case UNITSTAT_state: {
+        eD2States eState = (eD2States)(uint16_t)eSkill;
+        if ((int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+          BOOL bStateActive = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState);
           if (nNewValue) {
-            pItemOwnerUnit = D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pItemOwner, nullptr);
-            if (pItemOwnerUnit == pUnit) {
-              D2Common::Skills::thunk_SKILLS_AddOrRemoveItemSkill(pUnit, eSkill, nSkillLevel, nChargedSkillId, nNewValue, 0);
+            if (bStateActive) {
               return;
             }
+            SKILLS::SkillsServer::D2UpdateState(pUnit, eState, 0);
+            D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
+          } else {
+            if (!bStateActive) {
+              return;
+            }
+            SKILLS::SkillsServer::D2UpdateState(pUnit, eState, 1);
+            D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
           }
-
-          D2Common::Skills::thunk_SKILLS_AddOrRemoveItemSkill(pUnit, eSkill, nSkillLevel, nChargedSkillId, 0, 1);
-          SKILLS::SkillsServer::SKILLS_UpdatePetMax(pGame, pUnit, nSkillLevel);
-          return;
+          D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, eState, 1);
         }
-      break;
-      case UNITSTAT_state:
-        eState = (uint16_t)fOldMaxStat;
-      if (true && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-        eCurrentState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState);
-        if (nNewValue) {
-          if (eCurrentState) {
-            return;
-          }
-
-          SKILLS::SkillsServer::D2UpdateState(pUnit, eState, 0);
-          D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
-        } else {
-          if (!eCurrentState) {
-            return;
-          }
-
-          SKILLS::SkillsServer::D2UpdateState(pUnit, eState, 1);
-          D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
-        }
-
-        D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, eState, 1);
+        break;
       }
-
-      break;
-      case UNITSTAT_item_elemskill:
-
-      case UNITSTAT_item_allskills:
-        goto apply_passive_states;
     }
 }
 
