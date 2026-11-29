@@ -176,7 +176,7 @@ void __fastcall MERC_ApplyLevelStats(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, 
     nHpRegen = nHpRegen < 0 ? 0 : nHpRegen;
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMerc, UNITSTAT_hpregen, nHpRegen, 0);
 
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < (int)(sizeof(pHirelingTxt->nSkillId) / sizeof(pHirelingTxt->nSkillId[0])); i++) {
       if ((int)pHirelingTxt->nSkillId[i] <= 0 || (int)pHirelingTxt->nSkillId[i] >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount || (char)pHirelingTxt->nSkillMode[i] >= 16) {
         return;
       }
