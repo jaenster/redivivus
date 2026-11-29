@@ -11315,42 +11315,50 @@ void __fastcall AITHINK_Fn0_SentryTimerInit(::SGAMEDATA * pGame, D2UnitStrc * pU
 // Checks and optionally decrements a per-summon skill cooldown stored in pSkillCooldownTable. Returns 1 (ready/abort) if owner is absent or in town, or if cooldown has reached 0. If cooldown entry is negative (uninitialised), looks up the skill's calc[3] (cooldown frames) via D2GetSkillCalc and initialises it. If bDecrement!=0 and cooldown&gt;0, decrements by 1 and returns 0 (not ready). Side-effect: writes initialised/decremented cooldown back into the table entry at +0x18.
 // 1.14d mac: 002a8cc6
 BOOL __fastcall AI_Summon_CheckSkillCooldownTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pSkillCooldownTable, int32_t bDecrement) {
+    D2RoomStrc* pRoom;
+    BOOL bIsInTown;
+    int nSkillLvl;
+    int32_t nCooldownFrames;
+    eD2Skills eSkill;
+    D2AiGeneralStrc* nCooldownEntryRefetchPtr;
+    D2SkillsTxt* pSkillsTxt;
     D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (!pOwner) {
       MONSTERAI_CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
       return 1;
     }
-
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pOwner);
-    if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+    if (pRoom = D2Common::Units::UNITS_GetRoom(pOwner) , !pRoom) {
+      MONSTERAI_CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
+      return 1;
+    }
+    if (bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) , bIsInTown != 0) {
       MONSTERAI_CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
       return 1;
     }
 
-    D2AiGeneralStrc* pAiGeneral = pSkillCooldownTable->pMonsterAiGeneral;
-    if (pAiGeneral->dwArg1 < 0) {
-      eD2Skills eSkill = (eD2Skills)pSkillCooldownTable->pMonStats->aSkill[0];
-      D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
-      if (!pSkillsTxt) {
+    D2AiGeneralStrc* nCooldownEntryPtr = pSkillCooldownTable->pMonsterAiGeneral;
+    if (nCooldownEntryPtr->dwArg1 < 0) {
+      D2SkillStrc* pSkill;
+      eSkill = (eD2Skills)pSkillCooldownTable->pMonStats->aSkill[0];
+      if ((int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount || (pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills , !(pSkillsTxt + eSkill))) {
         MONSTERAI_CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
         return 1;
       }
 
-      D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill);
+      pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill);
       if (!pSkill) {
         MONSTERAI_CommandSkillAtPosition(pGame, pUnit, eD2MonsterAnimMode_ns::Death, 0, 0);
         return 1;
       }
 
-      int nSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-      // steer-ok: the asm loads the AI-general pointer again here, before the calc call.
-      D2AiGeneralStrc* pCooldown = pSkillCooldownTable->pMonsterAiGeneral;
-      pCooldown->dwArg1 = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[3], eSkill, nSkillLvl);
+      nSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+      nCooldownEntryRefetchPtr = pSkillCooldownTable->pMonsterAiGeneral;
+      nCooldownFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt[eSkill].calc[3], eSkill, nSkillLvl);
+      nCooldownEntryRefetchPtr->dwArg1 = nCooldownFrames;
     }
-
-    if (pAiGeneral->dwArg1 > 0) {
+    if (nCooldownEntryPtr->dwArg1 > 0) {
       if (bDecrement) {
-        pAiGeneral->dwArg1--;
+        nCooldownEntryPtr->dwArg1--;
       }
 
       return 0;
