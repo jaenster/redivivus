@@ -7134,323 +7134,234 @@ int32_t __fastcall HirelingFollowOwnerAction(::SGAMEDATA * pGame, D2UnitStrc * p
 }
 
 // Execute pet AI movement behavior (6 modes). Mode 0: explore around unit. Mode 1: follow nearby NPCs. Mode 2: random wander. Mode 3: teleport to random loc. Mode 4: check adjacent units. Mode 5: random walk around player. Returns 1 if movement started, 0 if blocked/idle.
+// ValidateClassId as its callers expanded it in place.
+static D2_FORCEINLINE int32_t ValidateMonStatsIdInline(int32_t nMonStatsId) {
+    if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return -1;
+    }
+    return nMonStatsId;
+}
+
 int32_t __fastcall AI_Pet_ExecuteMovementBehavior(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pPet, int32_t nBehaviorMode, int32_t bRun, int32_t nVelocity, int32_t nWalkRadius) {
-    // Static local variables (originally global data)
     static uint8_t gaDirection8ToStepIndex[8] = { 0x4, 0x3, 0x2, 0x1, 0x0, 0x7, 0x6, 0x5 }; D2_STATIC_GUARD(gaDirection8ToStepIndex, "D2Game::Monster::AI::AI_Pet_ExecuteMovementBehavior::gaDirection8ToStepIndex");
 
-    // The values VC8 kept in pPlayerData's one frame slot, one member each: a frame object reaches the slot.
-    union pPlayerData_u {
-      D2UnitDataPlayerStrc* pUnitDataPlayer;
-      int nPlayerData;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(pPlayerData_u) == 4, "pPlayerData_u must stay one 4-byte frame slot");
-    int32_t bWalkStarted0;
-    int32_t bWalkStarted1;
-    D2MonsterPathParamStrc* pPathParam;
-    uint32_t nNPCDist;
-    int bWalkStarted2;
-    uint32_t nRandOffset;
-    D2RoomStrc* pSpawnRoom;
-    D2RoomCoordListStrc* pCoordList;
-    BOOL bMoveResult;
-    uint8_t nNPCSlotIdx;
-    uint8_t nRandWalkRadius;
-    D2AdjacentUnitCheckArgStrc sAdjacentCheck;
-    uint32_t nOwnerAnimMode;
-    int nSpawnPosY;
-    int nSpawnPosX;
-    pPlayerData_u pPlayerData;
-    int32_t nLoopCounter;
-    int32_t nSpawnRadius;
-    int32_t nOwnerPosX;
-    BOOL bFoundRoom;
-    int pNPCInteract;
-    int nPet;
-    D2UnitStrc* pAdjacentUnit = pPet;
-    D2DynamicPathStrc* pDynamicPath = pOwner->pPath.pDynamicPath;
+    D2UnitStrc* pUnit = pPet;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    D2DynamicPathStrc* pOwnerPath = pOwner->pPath.pDynamicPath;
     eD2PlayerAnimMode eOwnerMode = pOwner->eAnimMode.ePlayerMode;
-    D2UnitStrc* pUnitSelf = pOwner;
-    pPlayerData.pUnitDataPlayer = D2Common::Units::GetPlayerData(pOwner);
-    uint32_t nLoopIdx = D2Common::PATH::DynamicPath::GetXSP3(pDynamicPath);
-    int32_t pSpawnedRoom = D2Common::PATH::DynamicPath::GetYSP3(pDynamicPath);
-    eD2UnitType eAnimMode = pPet->eUnitType;
-    if (eAnimMode == UNIT_OBJECT || (int)eAnimMode > 3 && (int)eAnimMode <= 5) {
-      nOwnerPosX = pPet->pPath.pStaticPath->nPosX;
-    } else if (pPet->pPath.pDynamicPath) {
-      nOwnerPosX = D2Common::PATH::DynamicPath::GetXPos(pPet->pPath.pDynamicPath);
-    } else {
-      nOwnerPosX = 0;
-    }
-
-    eAnimMode = pPet->eUnitType;
-    if (eAnimMode == UNIT_OBJECT || (int)eAnimMode > 3 && (int)eAnimMode <= 5) {
-      nPet = pPet->pPath.pStaticPath->nPosY;
-    } else if (pPet->pPath.pDynamicPath) {
-      nPet = D2Common::PATH::DynamicPath::GetYPos(pPet->pPath.pDynamicPath);
-    } else {
-      nPet = 0x0;
-    }
-
-    eAnimMode = pOwner->eUnitType;
-    if (eAnimMode == UNIT_OBJECT || (int)eAnimMode > 3 && (int)eAnimMode <= 5) {
-      nSpawnRadius = pOwner->pPath.pStaticPath->nPosX;
-    } else if (pOwner->pPath.pDynamicPath) {
-      nSpawnRadius = D2Common::PATH::DynamicPath::GetXPos(pOwner->pPath.pDynamicPath);
-    } else {
-      nSpawnRadius = 0;
-    }
-
-    eAnimMode = pOwner->eUnitType;
-    if (eAnimMode == UNIT_OBJECT || (int)eAnimMode > 3 && (int)eAnimMode <= 5) {
-      nLoopCounter = pOwner->pPath.pStaticPath->nPosY;
-    } else if (pOwner->pPath.pDynamicPath) {
-      nLoopCounter = D2Common::PATH::DynamicPath::GetYPos(pOwner->pPath.pDynamicPath);
-    } else {
-      nLoopCounter = 0;
-    }
-
+    uint32_t nTargetX = 0;
+    uint32_t nTargetY = 0;
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOwner);
+    int32_t nOwnerTargetX = D2Common::PATH::DynamicPath::GetXSP3(pOwnerPath);
+    int32_t nOwnerTargetY = D2Common::PATH::DynamicPath::GetYSP3(pOwnerPath);
+    int32_t nPetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nPetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nOwnerX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pOwner);
+    int32_t nOwnerY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pOwner);
     switch (nBehaviorMode) {
-      case 0:
-        pNPCInteract = D2Common::Units::GetDirectionToCoords(pOwner, nLoopIdx, pSpawnedRoom);
-      nWalkRadius = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&nWalkRadius + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)pNPCInteract);
-      nNPCSlotIdx = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2((uint8_t)pNPCInteract);
-      nWalkRadius = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&nWalkRadius + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)nNPCSlotIdx);
-      bWalkStarted1 = D2Common::Units::GetYPosFromDynamicPathUnit(pOwner);
-      bWalkStarted1 = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UNITS_GetRoom(pOwner), D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), bWalkStarted1);
-      pPlayerData.nPlayerData = 0x0;
-      do {
-        D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(gaDirection8ToStepIndex[(uint8_t)nWalkRadius], &nSpawnPosX, &nSpawnPosY);
-        pNPCInteract = nLoopIdx + nSpawnPosX * 8;
-        bWalkStarted2 = pSpawnedRoom + nSpawnPosY * 8;
-        bWalkStarted0 = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UNITS_GetRoom(pUnitSelf), pNPCInteract, bWalkStarted2);
-        if (bWalkStarted0 == bWalkStarted1) {
-          AITACTICS_SetPathOverrides(pAdjacentUnit, 0, nVelocity, '(');
-          if (bRun) {
-            bWalkStarted0 = MONSTERAI_CommandMoveToCoordsRetry(pGame, pAdjacentUnit, pNPCInteract, bWalkStarted2);
-            if (bWalkStarted0) {
-              return 1;
+      case 0: {
+        uint8_t nDirection = D2Common::Units::GetDirectionToCoords(pOwner, nOwnerTargetX, nOwnerTargetY);
+        nDirection = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(nDirection);
+        int32_t nOwnerGrid = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UNITS_GetRoom(pOwner), D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), D2Common::Units::GetYPosFromDynamicPathUnit(pOwner));
+        for (int32_t i = 0; i < 8; ++i) {
+          int nOffsetX;
+          int nOffsetY;
+          D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(gaDirection8ToStepIndex[nDirection], &nOffsetX, &nOffsetY);
+          nTargetX = nOwnerTargetX + 8 * nOffsetX;
+          nTargetY = nOwnerTargetY + 8 * nOffsetY;
+          if (D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UNITS_GetRoom(pOwner), nTargetX, nTargetY) == nOwnerGrid) {
+            AITACTICS_SetPathOverrides(pUnit, 0, nVelocity, 40);
+            if (bRun) {
+              if (MONSTERAI_CommandMoveToCoordsRetry(pGame, pUnit, nTargetX, nTargetY)) {
+                return 1;
+              }
+              if (MONSTERAI_CommandMoveToCoordsRetry(pGame, pUnit, (nPetX + nTargetX) / 2, (nPetY + nTargetY) / 2)) {
+                return 1;
+              }
+            } else {
+              if (MONSTERAI_CommandWalkToCoords(pGame, pUnit, nTargetX, nTargetY)) {
+                return 1;
+              }
+              if (MONSTERAI_CommandWalkToCoords(pGame, pUnit, (nPetX + nTargetX) / 2, (nPetY + nTargetY) / 2)) {
+                return 1;
+              }
             }
-
-            pNPCInteract = MONSTERAI_CommandMoveToCoordsRetry(pGame, pAdjacentUnit, (uint32_t)(nOwnerPosX + pNPCInteract) >> 1, (uint32_t)(nPet + (bWalkStarted2 - 0x19) + 25) >> 1);
-          } else {
-            bWalkStarted0 = MONSTERAI_CommandWalkToCoords(pGame, pAdjacentUnit, pNPCInteract, bWalkStarted2);
-            if (bWalkStarted0) {
-              return 1;
-            }
-
-            pNPCInteract = MONSTERAI_CommandWalkToCoords(pGame, pAdjacentUnit, (uint32_t)(nOwnerPosX + pNPCInteract) >> 1, (uint32_t)(nPet + (bWalkStarted2 - 0x19) + 25) >> 1);
           }
-          if (pNPCInteract) {
-            return 1;
-          }
+          nDirection = (nDirection + 1) & 7;
         }
 
-        nWalkRadius = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&nWalkRadius + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)((char)nWalkRadius + '\x01')) & -249;
-        pPlayerData.nPlayerData++;
-      } while (pPlayerData.nPlayerData < 8);
-
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pAdjacentUnit, UNITEVENTCALLBACK_AITHINK, 0);
-      bWalkStarted0 = MONSTERAI_CommandWalkRandomOffset(pGame, pAdjacentUnit, pUnitSelf, 4);
-      bWalkStarted1 = nLoopCounter;
-      if (bWalkStarted0) {
-        return 1;
-      }
-      if (bRun) {
-        bWalkStarted0 = MONSTERAI_CommandMoveToCoordsRetry(pGame, pAdjacentUnit, (nOwnerPosX + nSpawnRadius) / 2, (nPet + (nLoopCounter - 0x19) + 25) / 2);
-        if (bWalkStarted0) {
+        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+        if (MONSTERAI_CommandWalkRandomOffset(pGame, pUnit, pOwner, 4)) {
           return 1;
         }
+        if (bRun && MONSTERAI_CommandMoveToCoordsRetry(pGame, pUnit, (nPetX + nOwnerX) / 2, (nPetY + nOwnerY) / 2)) {
+          return 1;
+        }
+        if (MONSTERAI_CommandWalkToCoords(pGame, pUnit, (nPetX + nOwnerX) / 2, (nPetY + nOwnerY) / 2)) {
+          return 1;
+        }
+        return WalkToCoords(pGame, pUnit, nOwnerX, nOwnerY);
       }
-
-      bWalkStarted0 = MONSTERAI_CommandWalkToCoords(pGame, pAdjacentUnit, (nSpawnRadius + nOwnerPosX) / 2, (nPet + (bWalkStarted1 - 0x19) + 25) / 2);
-      if (bWalkStarted0) {
-        return 1;
-      }
-
-      bWalkStarted1 = WalkToCoords(pGame, pAdjacentUnit, nSpawnRadius, bWalkStarted1);
-      return bWalkStarted1;
-      case 1:
+      case 1: {
         if (eOwnerMode == Walk) {
-          AITACTICS_SetPathOverrides(pAdjacentUnit, 0, 0, 'd');
-          nRandOffset = nLoopIdx;
-          bWalkStarted1 = MONSTERAI_CommandWalkToCoords(pGame, pAdjacentUnit, nLoopIdx, pSpawnedRoom);
-          if (bWalkStarted1) {
+          AITACTICS_SetPathOverrides(pUnit, 0, 0, 100);
+          if (MONSTERAI_CommandWalkToCoords(pGame, pUnit, nOwnerTargetX, nOwnerTargetY)) {
             return 1;
           }
-
-          bWalkStarted1 = MONSTERAI_CommandWalkToCoords(pGame, pAdjacentUnit, (int)(nOwnerPosX + nRandOffset) / 2, (nPet + (pSpawnedRoom - 0x19) + 25) / 2);
-          if (bWalkStarted1) {
+          if (MONSTERAI_CommandWalkToCoords(pGame, pUnit, (nPetX + nOwnerTargetX) / 2, (nPetY + nOwnerTargetY) / 2)) {
             return 1;
           }
         }
-      bWalkStarted1 = nVelocity;
-      if (!nVelocity) {
-        nRandOffset = D2Common::Seed::UNIT_GetModuloFromSeed(&pAdjacentUnit->sSeed, 0x28);
-        bWalkStarted1 = nRandOffset + 0x28;
-      }
 
-      nNPCSlotIdx = pPlayerData.pUnitDataPlayer->nPosHistoryIndex;
-      pPathParam = MonsterMode::GetAiParamFromUnit(pAdjacentUnit);
-      bFoundRoom = FALSE;
-      nLoopCounter = 0;
-      do {
-        if (nNPCSlotIdx == '\0') {
-          nWalkRadius = (uint32_t)((uint32_t)(uint8_t)0x13 << 24 | (uint32_t)((uint32_t)nWalkRadius & 0xffffffu));
-          bWalkStarted0 = nWalkRadius;
-          *(uint8_t*)((char*)&nWalkRadius + 3) = 0x13;
-          nRandWalkRadius = *(uint8_t*)((char*)&nWalkRadius + 3);
-          nWalkRadius = bWalkStarted0;
+        int32_t nSpeed;
+        if (nVelocity) {
+          nSpeed = nVelocity;
         } else {
-          nRandWalkRadius = nNPCSlotIdx - 1;
-          nWalkRadius = (uint32_t)((uint32_t)(uint8_t)nRandWalkRadius << 24 | (uint32_t)((uint32_t)nWalkRadius & 0xffffffu));
+          nSpeed = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 40) + 40;
         }
 
-        pNPCInteract = pPlayerData.pUnitDataPlayer->aPosHistory[nRandWalkRadius].nX;
-        nVelocity = pPlayerData.pUnitDataPlayer->aPosHistory[nRandWalkRadius].nY;
-        if (pNPCInteract && nVelocity) {
-          nNPCDist = MONSTERAI_GetDistanceToCoords(pAdjacentUnit, pNPCInteract, nVelocity);
-          if (nNPCDist > 5) {
-            AITACTICS_SetPathOverrides(pAdjacentUnit, 0, bWalkStarted1, 'd');
-            if (bRun) {
-              bWalkStarted2 = MONSTERAI_CommandMoveToCoords(pGame, pAdjacentUnit, pNPCInteract, nVelocity);
-            } else {
-              bWalkStarted2 = MONSTERAI_CommandWalkToCoords(pGame, pAdjacentUnit, pNPCInteract, nVelocity);
-            }
-            if (bWalkStarted2) {
-              return 1;
-            }
+        uint8_t nHistoryIndex = pPlayerData->nPosHistoryIndex;
+        D2MonsterPathParamStrc* pPathParam = MonsterMode::GetAiParamFromUnit(pUnit);
+        BOOL bOverridden = FALSE;
+        for (int32_t i = 0; i < 20; ++i) {
+          if (!nHistoryIndex) {
+            nHistoryIndex = 19;
+          } else {
+            --nHistoryIndex;
+          }
 
-            GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pAdjacentUnit, UNITEVENTCALLBACK_AITHINK, 0);
-            AITACTICS_SetPathOverrides(pAdjacentUnit, 0xf, bWalkStarted1, 'd');
-            if (bRun) {
-              bWalkStarted2 = MONSTERAI_CommandMoveToCoordsRetry(pGame, pAdjacentUnit, pNPCInteract, nVelocity);
-            } else {
-              bWalkStarted2 = MONSTERAI_CommandWalkToCoords(pGame, pAdjacentUnit, pNPCInteract, nVelocity);
-            }
-            if (bWalkStarted2) {
+          int32_t nHistoryY;
+          int32_t nHistoryX = pPlayerData->aPosHistory[nHistoryIndex].nX;
+          nHistoryY = pPlayerData->aPosHistory[nHistoryIndex].nY;
+          if (!nHistoryX || !nHistoryY || (uint32_t)MONSTERAI_GetDistanceToCoords(pUnit, nHistoryX, nHistoryY) <= 5) {
+            continue;
+          }
+
+          AITACTICS_SetPathOverrides(pUnit, 0, nSpeed, 100);
+          if (bRun) {
+            if (MONSTERAI_CommandMoveToCoords(pGame, pUnit, nHistoryX, nHistoryY)) {
               return 1;
             }
-            if (!bFoundRoom) {
-              bFoundRoom = TRUE;
-              MonsterMode::MONSTERMODE_SetPathOverrides(pPathParam, 1, bWalkStarted1, 'd');
-              if (bRun) {
-                pNPCInteract = MONSTERAI_CommandMoveToCoordsRetry(pGame, pAdjacentUnit, pNPCInteract, nVelocity);
-              } else {
-                pNPCInteract = MONSTERAI_CommandWalkToCoords(pGame, pAdjacentUnit, pNPCInteract, nVelocity);
+          } else {
+            if (MONSTERAI_CommandWalkToCoords(pGame, pUnit, nHistoryX, nHistoryY)) {
+              return 1;
+            }
+          }
+
+          GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+          AITACTICS_SetPathOverrides(pUnit, 15, nSpeed, 100);
+          if (bRun) {
+            if (MONSTERAI_CommandMoveToCoordsRetry(pGame, pUnit, nHistoryX, nHistoryY)) {
+              return 1;
+            }
+          } else {
+            if (MONSTERAI_CommandWalkToCoords(pGame, pUnit, nHistoryX, nHistoryY)) {
+              return 1;
+            }
+          }
+
+          if (!bOverridden) {
+            bOverridden = TRUE;
+            MonsterMode::MONSTERMODE_SetPathOverrides(pPathParam, 1, nSpeed, 100);
+            if (bRun) {
+              if (MONSTERAI_CommandMoveToCoordsRetry(pGame, pUnit, nHistoryX, nHistoryY)) {
+                return 1;
               }
-              if (pNPCInteract) {
+            } else {
+              if (MONSTERAI_CommandWalkToCoords(pGame, pUnit, nHistoryX, nHistoryY)) {
                 return 1;
               }
             }
           }
         }
 
-        nLoopCounter++;
-        if (nLoopCounter >= 0x14) {
-          nNPCDist = AI::GetDistance(pAdjacentUnit, pUnitSelf);
-          nNPCDist >>= 2;
-          if ((int32_t)nNPCDist < 4) {
-            nNPCDist = 4;
-          }
-
-          AITACTICS_SetPathOverrides(pAdjacentUnit, 0, 0xf, '\0');
-          bWalkStarted1 = MONSTERAI_CommandWalkRandomOffset(pGame, pAdjacentUnit, pUnitSelf, (uint8_t)nNPCDist);
-          if (!bWalkStarted1) {
-            return 0;
-          }
-
-          return 1;
+        int32_t nDistance = (uint32_t)AI::GetDistance(pUnit, pOwner) / 4;
+        if (nDistance < 4) {
+          nDistance = 4;
         }
 
-        nNPCSlotIdx = *(uint8_t*)((char*)&nWalkRadius + 3);
-      } while (true);
-
+        AITACTICS_SetPathOverrides(pUnit, 0, 15, 0);
+        if (MONSTERAI_CommandWalkRandomOffset(pGame, pUnit, pOwner, nDistance)) {
+          return 1;
+        }
+        break;
+      }
       case 2:
-        nRandOffset = D2Common::Seed::UNIT_GetModuloFromSeed(&pAdjacentUnit->sSeed, 100);
-      if ((int)nRandOffset < 10) {
-        nRandOffset = D2Common::Seed::UNIT_GetModuloFromSeed(&pAdjacentUnit->sSeed, 3);
-        bWalkStarted1 = MONSTERAI_CommandWalkRandomOffset(pGame, pAdjacentUnit, pOwner, (char)nRandOffset + 3);
-        if (bWalkStarted1) {
-          return 1;
+        if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 10) {
+          if (MONSTERAI_CommandWalkRandomOffset(pGame, pUnit, pOwner, D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 3) + 3)) {
+            return 1;
+          }
+
+          GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+          AITACTICS_SetPathOverrides(pUnit, 0, 0, 40);
+          if (MONSTERAI_CommandWalkToCoords(pGame, pUnit, nOwnerTargetX, nOwnerTargetY)) {
+            return 1;
+          }
         }
 
-        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pAdjacentUnit, UNITEVENTCALLBACK_AITHINK, 0);
-        AITACTICS_SetPathOverrides(pAdjacentUnit, 0, 0, '(');
-        bWalkStarted1 = MONSTERAI_CommandWalkToCoords(pGame, pAdjacentUnit, nLoopIdx, pSpawnedRoom);
-        if (bWalkStarted1) {
-          return 1;
-        }
-      }
-
-      break;
-      case 3:
-        pSpawnRoom = D2Common::Units::UNITS_GetRoom(pOwner);
-      bWalkStarted1 = D2Common::Units::GetYPosFromDynamicPathUnit(pOwner);
-      pCoordList = D2Common::DUNGEON::Dungeon::DRLGROOM_GetCoordListFromSubtilePos(pSpawnRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), bWalkStarted1);
-      bMoveResult = Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, pSpawnRoom, pCoordList, D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x16b ? -1 : 0x16b, &nVelocity, &nWalkRadius, 0);
-      if (!bMoveResult) {
-        return 0;
-      }
-
-      pSpawnRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pSpawnRoom, nVelocity, nWalkRadius);
-      if (!pSpawnRoom) {
-        return 0;
-      }
-
-      bMoveResult = UNIT::SUnit::SUNIT_RelocateUnit(pGame, pAdjacentUnit, pSpawnRoom, nVelocity, nWalkRadius, 0, 0);
-      if (!bMoveResult) {
-        return 0;
-      }
-
-      D2Common::Unit::ROOM_LinkUnitToUpdateList(pAdjacentUnit);
-      pAdjacentUnit->eUnitFlagsEx |= UNITFLAGEX_TELEPORTED;
-      PlanNextAiMove(pGame, pAdjacentUnit, 5);
-      return 1;
-      case 4:
-        sAdjacentCheck.pSelf = pAdjacentUnit;
-      sAdjacentCheck.nAdjacentCount = 0;
-      PLAYER::PlayerPets::PetsForEach(pGame, pOwner, (pfnPetForEachCallback)MONSTERAI_CheckAdjacentUnit, &sAdjacentCheck);
-      if (sAdjacentCheck.nAdjacentCount >= 1) {
-        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pAdjacentUnit, UNITEVENTCALLBACK_AITHINK, 0);
-        bWalkStarted1 = WalkTowardsUnitOffset(pGame, pAdjacentUnit, pOwner, (uint8_t)nWalkRadius, 1);
-        if (bWalkStarted1) {
-          return 1;
+        PlanNextAiMove(pGame, pUnit, 15);
+        return 1;
+      case 3: {
+        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pOwner);
+        D2RoomCoordListStrc* pCoordList = D2Common::DUNGEON::Dungeon::DRLGROOM_GetCoordListFromSubtilePos(pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), D2Common::Units::GetYPosFromDynamicPathUnit(pOwner));
+        int32_t nSpawnX;
+        int32_t nSpawnY;
+        if (!Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, pRoom, pCoordList, ValidateMonStatsIdInline(0x16b), &nSpawnX, &nSpawnY, 0)) {
+          break;
         }
 
-        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pAdjacentUnit, UNITEVENTCALLBACK_AITHINK, 0);
-        bWalkStarted1 = MONSTERAI_CommandWalkRandomOffset(pGame, pAdjacentUnit, pOwner, (uint8_t)nWalkRadius);
-        if (bWalkStarted1) {
-          return 1;
+        pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nSpawnX, nSpawnY);
+        if (!pRoom) {
+          break;
         }
-      }
+        if (!UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, pRoom, nSpawnX, nSpawnY, 0, 0)) {
+          break;
+        }
 
-      break;
-      case 5:
-        AITACTICS_SetPathOverrides(pAdjacentUnit, 7, 0, '\0');
-      bWalkStarted1 = WalkRandomOffsetAroundUnit(pGame, pAdjacentUnit, pOwner, nWalkRadius);
-      if (bWalkStarted1) {
+        D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+        pUnit->eUnitFlagsEx |= UNITFLAGEX_TELEPORTED;
+        PlanNextAiMove(pGame, pUnit, 5);
         return 1;
       }
+      case 4: {
+        D2AdjacentUnitCheckArgStrc sAdjacentCheck;
+        sAdjacentCheck.pSelf = pUnit;
+        sAdjacentCheck.nAdjacentCount = 0;
+        PLAYER::PlayerPets::PetsForEach(pGame, pOwner, (pfnPetForEachCallback)MONSTERAI_CheckAdjacentUnit, &sAdjacentCheck);
+        if (sAdjacentCheck.nAdjacentCount >= 1) {
+          GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+          if (WalkTowardsUnitOffset(pGame, pUnit, pOwner, nWalkRadius, 1)) {
+            return 1;
+          }
 
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pAdjacentUnit, UNITEVENTCALLBACK_AITHINK, 0);
-      bWalkStarted1 = WalkTowardsUnitOffset(pGame, pAdjacentUnit, pOwner, (uint8_t)nWalkRadius, 1);
-      if (!bWalkStarted1) {
-        AITACTICS_SetPathOverrides(pAdjacentUnit, 0, 0, '(');
-        bWalkStarted1 = MONSTERAI_CommandWalkToCoords(pGame, pAdjacentUnit, nLoopIdx, pSpawnedRoom);
-        if (bWalkStarted1) {
+          GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+          if (MONSTERAI_CommandWalkRandomOffset(pGame, pUnit, pOwner, nWalkRadius)) {
+            return 1;
+          }
+        }
+
+        PlanNextAiMove(pGame, pUnit, 15);
+        return 1;
+      }
+      case 5:
+        AITACTICS_SetPathOverrides(pUnit, 7, 0, 0);
+        if (WalkRandomOffsetAroundUnit(pGame, pUnit, pOwner, nWalkRadius)) {
           return 1;
         }
 
-        return 0;
-      }
+        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+        if (WalkTowardsUnitOffset(pGame, pUnit, pOwner, nWalkRadius, 1)) {
+          return 1;
+        }
 
-      return 1;
-      default:
-        return 0;
+        AITACTICS_SetPathOverrides(pUnit, 0, 0, 40);
+        if (MONSTERAI_CommandWalkToCoords(pGame, pUnit, nOwnerTargetX, nOwnerTargetY)) {
+          return 1;
+        }
+        break;
     }
 
-    PlanNextAiMove(pGame, pAdjacentUnit, 0xf);
-    return 1;
+    return 0;
 }
 
 // Pet/minion follow-AI helper: decides which movement behavior a pet should execute relative to its owner this tick, then dispatches it via AI_Pet_ExecuteMovementBehavior. Computes owner distance, owner anim mode, and a follow-distance cap scaled by total pet count (capped at 0x24). If close, owner idle, and not flagged -> behavior 5 (settle). On owner teleport, if pet is far and out of town -> behavior 3 (teleport-to-owner). Otherwise compares owner vs pet grid cells and owner path segments to pick behavior 0 (move, owner walking/running or path turned), 1 (reposition, different cell or beyond cap), or 3 (far). Near a revealed-map target may upgrade to behavior 4. Returns the executed behavior code (0 if it declines to move).
