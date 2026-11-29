@@ -1859,6 +1859,32 @@ BOOL __fastcall Missiles_SrvHitFunc_AreaDamageWithDurationMod(::SGAMEDATA * pGam
     return 3 + (nMissileClassId ? -2 : 0);
 }
 
+static inline int GetUnitXInline(D2UnitStrc * pUnit) {
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      return pUnit->pPath.pStaticPath->nPosX;
+    }
+
+    if (pUnit->pPath.pDynamicPath) {
+      return D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
+    }
+
+    return 0;
+}
+
+static inline int GetUnitYInline(D2UnitStrc * pUnit) {
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      return pUnit->pPath.pStaticPath->nPosY;
+    }
+
+    if (pUnit->pPath.pDynamicPath) {
+      return D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
+    }
+
+    return 0;
+}
+
 // Spawns up to 18 child missiles in a fixed radial pattern around the parent missile's current position. Iterates the gaMissileOffsets_RadialPattern18 table in steps of nParam2*4 (stride to skip entries), each offset applied to the unit's X/Y center. nParam1 sets fixed lifetime (flag 0x8000). Inherits owner/skill/level from parent.
 // 1.14d mac: 001d1eb7
 static void __stdcall MISSILES_SpawnRadialPattern18(::SGAMEDATA * pGame, eMissilesId eMissileId, int32_t nLifetime, int32_t nStride, D2UnitStrc * pUnit) {
@@ -1904,34 +1930,18 @@ static void __stdcall MISSILES_SpawnRadialPattern18(::SGAMEDATA * pGame, eMissil
     -0x2
 }; D2_STATIC_GUARD(gaMissileOffsets_RadialPattern18, "D2Game::MISSILES::MissilesMode::MISSILES_SpawnRadialPattern18::gaMissileOffsets_RadialPattern18");
 
-    D2SkillArgStrc sSkillArg;
-    int nCenterY;
-    int nCenterX;
     if ((int)eMissileId < 0) {
       return;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nCenterX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nCenterX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nCenterX = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nCenterY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nCenterY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nCenterY = 0;
-    }
+    const int nCenterX = GetUnitXInline(pUnit);
+    const int nCenterY = GetUnitYInline(pUnit);
 
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
     int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
+
+    D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 1;
     if (nLifetime > 0) {
@@ -1939,21 +1949,20 @@ static void __stdcall MISSILES_SpawnRadialPattern18(::SGAMEDATA * pGame, eMissil
       sSkillArg.nTotalFrames = nLifetime;
     }
 
+    sSkillArg.eSkillNo = eSkill;
+    sSkillArg.pOwner = pOwner;
+    sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = eMissileId;
+
     if (nStride < 1) {
       nStride = 1;
     }
 
-    int nPatternOffset = 0;
-    sSkillArg.pOwner = pOwner;
-    sSkillArg.eSkillNo = eSkill;
-    sSkillArg.nSkillLevel = nSkillLvl;
-    do {
-      sSkillArg.nY = *(int*)((char*)gaMissileOffsets_RadialPattern18 + nPatternOffset) + nCenterY;
-      sSkillArg.nX = *(int*)((char*)gnSubMissileCount_RadialPattern18 + nPatternOffset) + nCenterX;
+    for (int i = 0; i < 18; i += nStride) {
+      sSkillArg.nX = nCenterX + gnSubMissileCount_RadialPattern18[i];
+      sSkillArg.nY = nCenterY + gaMissileOffsets_RadialPattern18[i];
       Missiles::CreatingMissile(pGame, &sSkillArg);
-      nPatternOffset += nStride * 4;
-    } while (nPatternOffset < 0x48);
+    }
 }
 
 // Server missile hit callback: applies area damage around the missile impact point then spawns a radial sub-missile burst. Reads skill/level from pUnit (missile), resolves the owner, computes AoE radius from MissileTxt.sHitPar1 or the skill's aurarangecalc, calls SKILLS_ApplyAreaDamage, then — if HitSubMissile1 &gt;= 0 — spawns a radial pattern via MISSILES_SpawnRadialPattern18. Returns 1 unconditionally except when area damage hits (returns 1 or 3 via pTarget cast).
