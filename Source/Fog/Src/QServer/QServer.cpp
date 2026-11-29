@@ -80,7 +80,8 @@ typedef int32_t (__fastcall *fpD2QServerSinglePlayerSendHook)(D2QServerStrc * pQ
 typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
 
-uint32_t nTokenBucketMask = 0xf; D2_GLOBAL_GUARD(nTokenBucketMask, "nTokenBucketMask");
+static int TokenHashMapBucketSize = 0x10; D2_STATIC_GUARD(TokenHashMapBucketSize, "Fog::Src::TokenHashMapBucketSize");
+static uint32_t nTokenBucketMask = 0xf; D2_STATIC_GUARD(nTokenBucketMask, "nTokenBucketMask");
 static uint32_t gnQServerIpConnCountModulo = 0x11; D2_STATIC_GUARD(gnQServerIpConnCountModulo, "gnQServerIpConnCountModulo");
 static uint32_t gnQServerHacklistBucketCount = 0x1; D2_STATIC_GUARD(gnQServerHacklistBucketCount, "gnQServerHacklistBucketCount");
 static uint32_t gbQServerUseDedicatedIoWorkers = 0; D2_STATIC_GUARD(gbQServerUseDedicatedIoWorkers, "gbQServerUseDedicatedIoWorkers");
