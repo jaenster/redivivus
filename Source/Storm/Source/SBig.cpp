@@ -545,6 +545,25 @@ void __thiscall TSBaseArray_Ui_Copy(TSGrowableArray_Ui * pArray, uint32_t nCount
     pArray->nLen = nCount;
 }
 
+// The {data, count} pair a BigBuffer's limbs are copied through.
+struct TSArrayView_Ui {
+    uint32_t * pData;
+    uint32_t nCount;
+};
+
+// BigBuffer assignment, as the bignum routines inline it: the limbs through a view (skipped for
+// self-assignment), then the chunk size and the offset.
+static inline void BigBuffer_Assign(BigBuffer * pDest, BigBuffer * pSrc) {
+    if (pDest != pSrc) {
+      TSArrayView_Ui sView;
+      sView.pData = pSrc->pData;
+      sView.nCount = pSrc->nCount;
+      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pDest, sView.nCount, sView.pData);
+    }
+    pDest->nGrowStep = pSrc->nGrowStep;
+    pDest->nStartWord = pSrc->nStartWord;
+}
+
 // D2_RoundUp, rounding up to a granularity, as its callers inlined it: the parameter changed and returned.
 static inline uint32_t D2_RoundUp(uint32_t n, uint32_t g) {
     if (n % g) {
@@ -2360,12 +2379,7 @@ static void __stdcall BigBuffer_ToStr(BigStack * pStack, BigBuffer * pValue, TSG
     int nMirrorOffset;
     BigBuffer* pDividend = pStack->aBuffers + pStack->nUsed;
     pStack->nUsed++;
-    if (pDividend != pValue) {
-      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pDividend, pValue->nCount, pValue->pData);
-    }
-
-    pDividend->nGrowStep = pValue->nGrowStep;
-    pDividend->nStartWord = pValue->nStartWord;
+    BigBuffer_Assign(pDividend, pValue);
     pOutBuffer->nLen = 0;
     do {
       BigBuffer_Div_Ux(pDividend, &nDigit, pDividend, 10);
@@ -2744,11 +2758,7 @@ void __stdcall SBigXor(BigData * pResult, BigData * pBigA, BigData * pBigB) {
 
 void __thiscall SBIG_CopyBigNumToTemp(BigStack * pStack, BigBuffer * pDest, BigBuffer * pSrc) {
     if (pDest != pSrc) {
-      uint32_t* pSrcData = pSrc->pData;
-      uint32_t nSrcCount = pSrc->nCount;
-      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pDest, nSrcCount, pSrcData);
-      pDest->nGrowStep = pSrc->nGrowStep;
-      pDest->nStartWord = pSrc->nStartWord;
+      BigBuffer_Assign(pDest, pSrc);
       pStack->nUsed--;
     }
 }
@@ -2783,12 +2793,7 @@ static void __stdcall BigBuffer_Div(BigBuffer * pQuotient, BigBuffer * pRemainde
     uint32_t nDivisorLen;
     nDivisorLen = pDivisor->nCount - uVar1;
     if (nDivisorLen > nDividendLen) {
-      if (pRemainder != pDividend) {
-        TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pRemainder, pDividend->nCount, pDividend->pData);
-      }
-
-      pRemainder->nGrowStep = pDividend->nGrowStep;
-      pRemainder->nStartWord = pDividend->nStartWord;
+      BigBuffer_Assign(pRemainder, pDividend);
       BigBuffer_SetZero(pQuotient);
       return;
     }
@@ -2953,48 +2958,18 @@ static void __stdcall BigBuffer_Gcd(BigBuffer * pnA, BigStack * pStack, BigBuffe
     BigBuffer* pBignum = pStack->aBuffers + (nStackBase + 1);
     int32_t nCmp = BigBuffer_Compare(pnA, pnB);
     if (nCmp > 0) {
-      if (pnResult != pnA) {
-        TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnResult, pnA->nCount, pnA->pData);
-      }
-
-      pnResult->nGrowStep = pnA->nGrowStep;
-      pnResult->nStartWord = pnA->nStartWord;
-      if (pBignum != pnB) {
-        TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pBignum, pnB->nCount, pnB->pData);
-      }
-
-      pBignum->nGrowStep = pnB->nGrowStep;
-      pBignum->nStartWord = pnB->nStartWord;
+      BigBuffer_Assign(pnResult, pnA);
+      BigBuffer_Assign(pBignum, pnB);
     } else {
-      if (pnResult != pnB) {
-        TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnResult, pnB->nCount, pnB->pData);
-      }
-
-      pnResult->nGrowStep = pnB->nGrowStep;
-      pnResult->nStartWord = pnB->nStartWord;
-      if (pBignum != pnA) {
-        TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pBignum, pnA->nCount, pnA->pData);
-      }
-
-      pBignum->nGrowStep = pnA->nGrowStep;
-      pBignum->nStartWord = pnA->nStartWord;
+      BigBuffer_Assign(pnResult, pnB);
+      BigBuffer_Assign(pBignum, pnA);
     }
 
     uint32_t bIsZero = BigBuffer_IsZero(pBignum);
     while (!bIsZero) {
       BigBuffer_Div(pnResult, pnQuotient, pBignum, pStack, pnResult);
-      if (pnResult != pBignum) {
-        TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnResult, pBignum->nCount, pBignum->pData);
-      }
-
-      pnResult->nGrowStep = pBignum->nGrowStep;
-      pnResult->nStartWord = pBignum->nStartWord;
-      if (pBignum != pnQuotient) {
-        TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pBignum, pnQuotient->nCount, pnQuotient->pData);
-      }
-
-      pBignum->nGrowStep = pnQuotient->nGrowStep;
-      pBignum->nStartWord = pnQuotient->nStartWord;
+      BigBuffer_Assign(pnResult, pBignum);
+      BigBuffer_Assign(pBignum, pnQuotient);
       bIsZero = BigBuffer_IsZero(pBignum);
     }
 
@@ -3177,9 +3152,7 @@ void __stdcall BigBuffer_Mul(BigBuffer * pnResult, BigBuffer * pnA, BigBuffer * 
       return;
     }
 
-    TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnResult, pnAcc->nCount, pnAcc->pData);
-    pnResult->nGrowStep = pnAcc->nGrowStep;
-    pnResult->nStartWord = pnAcc->nStartWord;
+    BigBuffer_Assign(pnResult, pnAcc);
     pStack->nUsed--;
 }
 
@@ -3205,14 +3178,7 @@ static void __stdcall BigBuffer_Pow(BigBuffer * pnResult, BigBuffer * pnBase, ui
     }
 
     BigBuffer* pnAcc = pnResult == pnBase ? &pStack->aBuffers[pStack->nUsed++] : pnResult;
-    if (pnAcc != pnBase) {
-      uint32_t* pBaseData = pnBase->pData;
-      uint32_t nBaseCount = pnBase->nCount;
-      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnAcc, nBaseCount, pBaseData);
-    }
-
-    pnAcc->nGrowStep = pnBase->nGrowStep;
-    pnAcc->nStartWord = pnBase->nStartWord;
+    BigBuffer_Assign(pnAcc, pnBase);
     while (dwBitMask > 1) {
       BigBuffer_Mul(pnAcc, pnAcc, pnAcc, pStack);
       dwBitMask >>= 1;
@@ -3221,14 +3187,10 @@ static void __stdcall BigBuffer_Pow(BigBuffer * pnResult, BigBuffer * pnBase, ui
       }
     }
 
-    if (pnResult == pnAcc) {
-      return;
+    if (pnResult != pnAcc) {
+      BigBuffer_Assign(pnResult, pnAcc);
+      pStack->nUsed--;
     }
-
-    TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnResult, pnAcc->nCount, pnAcc->pData);
-    pnResult->nGrowStep = pnAcc->nGrowStep;
-    pnResult->nStartWord = pnAcc->nStartWord;
-    pStack->nUsed--;
 }
 
 // @renamed-from SBIG_MontgomeryMul (2026-08-28, Storm PowerPC oracle pass 4)
@@ -3417,15 +3379,11 @@ void __stdcall BigBuffer_Rand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBu
 
     BigBuffer_Div(pnShiftTmp, pnQuotient, pnModulus, pStack, pnQuotient);
     if (pnInput != pnWork) {
-      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnInput, pnWork->nCount, pnWork->pData);
-      pnInput->nGrowStep = pnWork->nGrowStep;
-      pnInput->nStartWord = pnWork->nStartWord;
+      BigBuffer_Assign(pnInput, pnWork);
       pStack->nUsed--;
     }
     if (pnResult != pnQuotient) {
-      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnResult, pnQuotient->nCount, pnQuotient->pData);
-      pnResult->nGrowStep = pnQuotient->nGrowStep;
-      pnResult->nStartWord = pnQuotient->nStartWord;
+      BigBuffer_Assign(pnResult, pnQuotient);
       pStack->nUsed--;
     }
 
@@ -3618,9 +3576,7 @@ void __stdcall BigBuffer_Square(BigBuffer * pnResult, BigBuffer * pnInput, BigSt
       return;
     }
 
-    TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnResult, pnAcc->nCount, pnAcc->pData);
-    pnResult->nGrowStep = pnAcc->nGrowStep;
-    pnResult->nStartWord = pnAcc->nStartWord;
+    BigBuffer_Assign(pnResult, pnAcc);
     pStack->nUsed--;
 }
 
@@ -3707,18 +3663,8 @@ static void __stdcall BigBuffer_InvMod(BigBuffer * pnResult, BigBuffer * pnModul
     BigBuffer* pQuotient = pStack->aBuffers + (nStackBase + 3);
     BigBuffer* pnT1 = pStack->aBuffers + (nStackBase + 4);
     pStack->nUsed = nStackBase + 5;
-    if (pDividend != pnInput) {
-      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pDividend, pnInput->nCount, pnInput->pData);
-    }
-
-    pDividend->nGrowStep = pnInput->nGrowStep;
-    pDividend->nStartWord = pnInput->nStartWord;
-    if (pBignum != pnModulus) {
-      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pBignum, pnModulus->nCount, pnModulus->pData);
-    }
-
-    pBignum->nGrowStep = pnModulus->nGrowStep;
-    pBignum->nStartWord = pnModulus->nStartWord;
+    BigBuffer_Assign(pDividend, pnInput);
+    BigBuffer_Assign(pBignum, pnModulus);
     BigBuffer_SetOne(pnResult);
     BigBuffer_SetZero(pResult);
     uint32_t bIsZero = BigBuffer_IsZero(pBignum);
@@ -3728,24 +3674,9 @@ static void __stdcall BigBuffer_InvMod(BigBuffer * pnResult, BigBuffer * pnModul
         BigBuffer_Div(pQuotient, pnT1, pBignum, pStack, pDividend);
         BigBuffer_Mul(pQuotient, pQuotient, pResult, pStack);
         BigBuffer_Add(pnResult, pQuotient, pQuotient);
-        if (pnResult != pResult) {
-          TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnResult, pResult->nCount, pResult->pData);
-        }
-
-        pnResult->nGrowStep = pResult->nGrowStep;
-        pnResult->nStartWord = pResult->nStartWord;
-        if (pResult != pQuotient) {
-          TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pResult, pQuotient->nCount, pQuotient->pData);
-        }
-
-        pResult->nGrowStep = pQuotient->nGrowStep;
-        pResult->nStartWord = pQuotient->nStartWord;
-        if (pDividend != pBignum) {
-          TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pDividend, pBignum->nCount, pBignum->pData);
-        }
-
-        pDividend->nGrowStep = pBignum->nGrowStep;
-        pDividend->nStartWord = pBignum->nStartWord;
+        BigBuffer_Assign(pnResult, pResult);
+        BigBuffer_Assign(pResult, pQuotient);
+        BigBuffer_Assign(pDividend, pBignum);
         if (pBignum != pnT1) {
           TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pBignum, pnT1->nCount, pnT1->pData);
         }
@@ -3838,9 +3769,7 @@ static void __stdcall BigBuffer_PowMod(BigBuffer * pnResult, BigBuffer * pnBase,
       } while (nWordIdx);
     }
     if (pnResult != pnAcc) {
-      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnResult, pnAcc->nCount, pnAcc->pData);
-      pnResult->nGrowStep = pnAcc->nGrowStep;
-      pnResult->nStartWord = pnAcc->nStartWord;
+      BigBuffer_Assign(pnResult, pnAcc);
       pStack->nUsed--;
     }
 
