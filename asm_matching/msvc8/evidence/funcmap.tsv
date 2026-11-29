@@ -6571,9 +6571,9 @@ start	end	name	tu	symbol	method	detail
 00518c30	00518c67	Bnclient::BNCLIENT_GetBnetLogFilestream	Source/Bnclient/BNetGW	?BNCLIENT_GetBnetLogFilestream@Bnclient@@YGPAXXZ	sourcemap	sourcemap BNetGW.cpp.map
 00518c70	00518d3f	Bnclient::Bnet::BNET_LogIndent	Source/Bnclient/Bnet	?BNET_LogIndent@Bnet@Bnclient@@YAHHH@Z	sourcemap	sourcemap Bnet.cpp.map
 00518d40	00518dde	Bnclient::Bnet::BnetLog_WriteLine	Source/Bnclient/Bnet	?BnetLog_WriteLine@Bnet@Bnclient@@YAXPADZZ	sourcemap	sourcemap Bnet.cpp.map
-00518de0	00518e53	Bnclient::Cache::CACHE_ComputeCRC32	Source/Bnclient/Cache	?CACHE_ComputeCRC32@Cache@Bnclient@@YAIHPAE@Z	sourcemap	sourcemap Cache.cpp.map
+00518de0	00518e53	Bnclient::Cache::CACHE_ComputeCRC32	Source/Bnclient/Cache	?CACHE_ComputeCRC32@Cache@Bnclient@@YAIPAEI@Z	sourcemap	sourcemap Cache.cpp.map
 00518e60	00518eb7	Bnclient::Cache::CACHE_DecryptBlock	Source/Bnclient/Cache	?CACHE_DecryptBlock@Cache@Bnclient@@YAXPAIII@Z	sourcemap	sourcemap Cache.cpp.map
-00518ec0	00518f2c	Bnclient::Cache::CACHE_EncryptBlock	Source/Bnclient/Cache	?CACHE_EncryptBlock@Cache@Bnclient@@YAXIIPAI@Z	sourcemap	sourcemap Cache.cpp.map
+00518ec0	00518f2c	Bnclient::Cache::CACHE_EncryptBlock	Source/Bnclient/Cache	?CACHE_EncryptBlock@Cache@Bnclient@@YAXPAIII@Z	sourcemap	sourcemap Cache.cpp.map
 00518f30	00518f94	Bnclient::Cache::CACHE_GetFileTime	Source/Bnclient/Cache	?CACHE_GetFileTime@Cache@Bnclient@@YAPAU_FILETIME@@I@Z	sourcemap	sourcemap Cache.cpp.map
 00518fa0	00518ffb	Bnclient::Cache::CACHE_HashString	Source/Bnclient/Cache	?CACHE_HashString@Cache@Bnclient@@YGIHPAD@Z	sourcemap	sourcemap Cache.cpp.map
 00519000	0051910c	Bnclient::Cache::CACHE_InitCryptTable	Source/Bnclient/Cache	?CACHE_InitCryptTable@Cache@Bnclient@@YGXXZ	sourcemap	sourcemap Cache.cpp.map
