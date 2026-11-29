@@ -581,74 +581,70 @@ void __fastcall OBJMODE_DispatchChestType(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // Per-frame server update for a proximity-triggered object (e.g. trap/shrine reacting to nearby players), driven by a 3-state machine stored in the object's data byte at szCharName[4] (0=idle,1=armed,2=fired). Scans the object's room for live players within collision range: in idle/armed it either plays the activation event (REFRESHVENDOR sound, -> mark armed) or, when already activated, runs MONSTERAI_CalculateCounterAttackDamage against the player (the trap's hit) and transitions to fired+update-flag; state 2 clears the update flag and returns to idle. Reschedules its own update event (event 3) using the object's txt FrameCnt timing (~0x19 frames when active, ~0xf otherwise).
 // 1.14d mac: 001eea02
 void __fastcall OBJMODE_UpdateProximityStateMachine(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    uint32_t nNextEventFrame;
-    D2UnitStrc* pTarget;
-    POINT ptUnitCoords;
-    int nCounterAttacked;
-    eD2ObjectAnimMode eAnimMode;
-    eAnimMode = !pUnit ? eD2ObjectAnimMode_ns::Neutral : pUnit->eAnimMode.eObjectMode;
-    D2RoomStrc* pRoom;
-    pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    uint8_t cProximityState;
-    cProximityState = pUnit->pUnitData.pUnitDataObject->nShrineId;
-    int nActivated;
-    nActivated = 0;
-    if (cProximityState) {
-      if (cProximityState == 1) {
-        nActivated = 1;
-        goto scan_nearby_players;
-      }
-      if (cProximityState == 2 && eAnimMode != eD2ObjectAnimMode_ns::Neutral) {
-        D2Common::Units::ChangeAnimMode(pUnit, 0);
-        pUnit->pUnitData.pUnitDataObject->nShrineId = 0;
-      }
-    } else {
-      int32_t nCollisionDist;
-      scan_nearby_players:
-      D2Common::Units::GetCoords(pUnit, &ptUnitCoords);
-      pTarget = pRoom->pUnitList;
-      eAnimMode = eD2ObjectAnimMode_ns::Neutral;
-      nCounterAttacked = 0;
-      if (pTarget) {
-        do {
-          if (pTarget->eUnitType == UNIT_PLAYER && pTarget->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
-            nCollisionDist = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
-            if (nCollisionDist <= 0) {
-              if (nActivated) {
-                Monster::AI::MONSTERAI_CalculateCounterAttackDamage(pGame, pUnit, pTarget, 0);
-                nCounterAttacked = 1;
-              } else {
-                UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, UNITEVENTCALLBACK_REFRESHVENDOR, nullptr);
-                eAnimMode = Operating;
+    int nAnimMode = !pUnit ? 0 : pUnit->eAnimMode.eObjectMode;
+    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+
+    int bArmed = 0;
+    switch (pUnit->pUnitData.pUnitDataObject->nShrineId) {
+      case 1:
+        bArmed = 1;
+        // fall through
+      case 0:
+        {
+          POINT ptUnitCoords;
+          D2Common::Units::GetCoords(pUnit, &ptUnitCoords);
+
+          int bWarningTriggered = 0;
+          int bDamageTriggered = 0;
+          D2UnitStrc* pTarget = pRoom->pUnitList;
+          if (pTarget) {
+            do {
+              const int eTargetType = pTarget ? pTarget->eUnitType : UNIT_COUNT;
+              const int nTargetMode = pTarget ? pTarget->eAnimMode.ePlayerMode : 0;
+              if (eTargetType == UNIT_PLAYER && nTargetMode != eD2PlayerAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pUnit, pTarget) <= 0) {
+                if (bArmed) {
+                  Monster::AI::MONSTERAI_CalculateCounterAttackDamage(pGame, pUnit, pTarget, 0);
+                  bDamageTriggered = 1;
+                } else {
+                  UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, UNITEVENTCALLBACK_REFRESHVENDOR, nullptr);
+                  bWarningTriggered = 1;
+                }
               }
+
+              pTarget = pTarget->pRoomNext;
+            } while (pTarget);
+
+            if (bWarningTriggered) {
+              pUnit->pUnitData.pUnitDataObject->nShrineId = 1;
+              GAME::Event::SetEvent(pGame, pUnit, 3, pGame->dwGameFrame + 0x19, 0, 0);
+              return;
             }
           }
 
-          pTarget = pTarget->pRoomNext;
-        } while (pTarget);
+          if (bArmed) {
+            if (bDamageTriggered == 1) {
+              pUnit->pUnitData.pUnitDataObject->nShrineId = 2;
+              D2Common::Units::ChangeAnimMode(pUnit, 1);
+            } else {
+              pUnit->pUnitData.pUnitDataObject->nShrineId = 0;
+            }
 
-        if (eAnimMode != eD2ObjectAnimMode_ns::Neutral) {
-          pUnit->pUnitData.pUnitDataObject->nShrineId = 1;
-          nNextEventFrame = pGame->dwGameFrame + 0x19;
-          GAME::Event::SetEvent(pGame, pUnit, 3, nNextEventFrame, 0, 0);
-          return;
+            GAME::Event::SetEvent(pGame, pUnit, 3, (D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pUnit ? -1 : pUnit->nClassId)->FrameCnt[1] >> 8) + pGame->dwGameFrame + 1, 0, 0);
+            return;
+          }
+          break;
         }
-      }
-      if (nActivated) {
-        if (nCounterAttacked == 1) {
-          pUnit->pUnitData.pUnitDataObject->nShrineId = 2;
-          D2Common::Units::ChangeAnimMode(pUnit, 1);
-        } else {
+
+      case 2:
+        if (nAnimMode) {
+          D2Common::Units::ChangeAnimMode(pUnit, 0);
           pUnit->pUnitData.pUnitDataObject->nShrineId = 0;
         }
-
-        GAME::Event::SetEvent(pGame, pUnit, 3, (D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId)->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);
+        GAME::Event::SetEvent(pGame, pUnit, 3, pGame->dwGameFrame + 0xf, 0, 0);
         return;
-      }
     }
 
-    nNextEventFrame = pGame->dwGameFrame + 0xf;
-    GAME::Event::SetEvent(pGame, pUnit, 3, nNextEventFrame, 0, 0);
+    GAME::Event::SetEvent(pGame, pUnit, 3, pGame->dwGameFrame + 0xf, 0, 0);
 }
 
 // JMP thunk
