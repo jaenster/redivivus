@@ -2767,116 +2767,77 @@ void __stdcall RENDERER_D3D_ReleaseGroundTileCache() {
 }
 
 void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLight, int nPosX, int nPosY, int nWorldXpos, int nWorldYpos, uint32_t nAlpha, int nScreenPanels, void * pTileData) {
-    // Static local variables (originally global data)
     static uint16_t gdwRendererMode[4] = { 0x0, 0x5, 0x23, 0x1e }; D2_STATIC_GUARD(gdwRendererMode, "D2Direct3D::Renderer::DrawGroundTile::gdwRendererMode");
 
-    DWORD DVar2;
-    uint8_t byLightIntensity;
-    D2D3DVertexStrc* pAlpha;
-    BOOL BVar1;
-    BVar1 = d3dFloorCache::D3D_RenderFloorTileToTexture(pTile);
-    if (!BVar1) {
-      return;
+    if (!d3dFloorCache::D3D_RenderFloorTileToTexture(pTile)) {
+        return;
     }
 
     RENDERER_D3D_SetBlendMode(1);
-    char cAlphaByte;
-    cAlphaByte = (char)nAlpha;
-    SetBlendMode((char)nAlpha != -1 ? 4 : 1);
-    RENDERER_D3D_SetTextureFilterMode(pTileData ? 2 : 1);
-    D3DVB_Lock pVBLockFn;
-    pVBLockFn = g_pD3DGroundTileVB->lpVtbl->Lock;
-    if (pD2GFXRenderedDataStrc->bLowQuality) {
-      DVar2 = (*pVBLockFn)(g_pD3DGroundTileVB, 0x21, (void**)&pAlpha, nullptr);
-      if (DVar2) {
-        lock_failed:
-        DIRECTD3D_LogError("Vertex buffer lock failed!", DVar2);
-        return;
-      }
-
-      byLightIntensity = pLight->sLight.nIntensity;
-      pAlpha->dwDiffuse = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)cAlphaByte << 8 | (uint16_t)(uint8_t)g_aLightingTable[(uint32_t)pLight->sLight.nRed + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLight->sLight.nGreen + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLight->sLight.nBlue + ((uint32_t)byLightIntensity << 8)]);
-      pAlpha->fX = (float)pLight->nX;
-      pAlpha->fY = (float)pLight->nY;
-      byLightIntensity = pLight[5].sLight.nIntensity;
-      pAlpha[5].dwDiffuse = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)cAlphaByte << 8 | (uint16_t)(uint8_t)g_aLightingTable[(uint32_t)pLight[5].sLight.nRed + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLight[5].sLight.nGreen + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLight[5].sLight.nBlue + ((uint32_t)byLightIntensity << 8)]);
-      pAlpha[5].fX = (float)pLight[5].nX;
-      pAlpha[5].fY = (float)pLight[5].nY;
-      byLightIntensity = pLight[0x23].sLight.nIntensity;
-      pAlpha[35].dwDiffuse = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)cAlphaByte << 8 | (uint16_t)(uint8_t)g_aLightingTable[(uint32_t)pLight[0x23].sLight.nRed + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLight[0x23].sLight.nGreen + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLight[0x23].sLight.nBlue + ((uint32_t)byLightIntensity << 8)]);
-      pAlpha[35].fX = (float)pLight[0x23].nX;
-      pAlpha[35].fY = (float)pLight[0x23].nY;
-      byLightIntensity = pLight[0x1e].sLight.nIntensity;
-      pAlpha[30].dwDiffuse = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)cAlphaByte << 8 | (uint16_t)(uint8_t)g_aLightingTable[(uint32_t)pLight[0x1e].sLight.nRed + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLight[0x1e].sLight.nGreen + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLight[0x1e].sLight.nBlue + ((uint32_t)byLightIntensity << 8)]);
-      pAlpha[30].fX = (float)pLight[0x1e].nX;
-      pAlpha[30].fY = (float)pLight[0x1e].nY;
-      DVar2 = g_pD3DGroundTileVB->lpVtbl->Unlock(g_pD3DGroundTileVB);
-      if (DVar2) {
-        unlock_failed:
-        DIRECTD3D_LogError("Vertex buffer unlock failed!", DVar2);
-        return;
-      }
-
-      DVar2 = 6;
-      g_pD3DDevice->lpVtbl->DrawIndexedPrimitiveVB(g_pD3DDevice, 6, g_pD3DGroundTileVB, gdwRendererMode, 4, 0x1c);
+    int nBlendMode = 1;
+    const uint8_t nAlphaByte = (uint8_t)nAlpha;
+    if (nAlphaByte != 0xff) {
+        nBlendMode = 4;
+    }
+    SetBlendMode(nBlendMode);
+    if (pTileData) {
+        RENDERER_D3D_SetTextureFilterMode(2);
     } else {
-      D2GfxLightExStrc* pLightCursor;
-      DVar2 = (*pVBLockFn)(g_pD3DGroundTileVB, 0x21, (void**)&pAlpha, nullptr);
-      if (DVar2) {
-        goto lock_failed;
-      }
+        RENDERER_D3D_SetTextureFilterMode(1);
+    }
 
-      pTileData = (void*)0x4;
-      pLightCursor = pLight;
-      do {
-        byLightIntensity = pLightCursor->sLight.nIntensity;
-        pAlpha->dwDiffuse = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)cAlphaByte << 8 | (uint16_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor->sLight.nRed + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor->sLight.nGreen + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor->sLight.nBlue + ((uint32_t)byLightIntensity << 8)]);
-        pAlpha->fX = (float)pLightCursor->nX;
-        pAlpha->fY = (float)pLightCursor->nY;
-        byLightIntensity = pLightCursor[1].sLight.nIntensity;
-        pAlpha[1].dwDiffuse = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)cAlphaByte << 8 | (uint16_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[1].sLight.nRed + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[1].sLight.nGreen + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[1].sLight.nBlue + ((uint32_t)byLightIntensity << 8)]);
-        pAlpha[1].fX = (float)pLightCursor[1].nX;
-        pAlpha[1].fY = (float)pLightCursor[1].nY;
-        byLightIntensity = pLightCursor[2].sLight.nIntensity;
-        pAlpha[2].dwDiffuse = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)cAlphaByte << 8 | (uint16_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[2].sLight.nRed + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[2].sLight.nGreen + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[2].sLight.nBlue + ((uint32_t)byLightIntensity << 8)]);
-        pAlpha[2].fX = (float)pLightCursor[2].nX;
-        pAlpha[2].fY = (float)pLightCursor[2].nY;
-        byLightIntensity = pLightCursor[3].sLight.nIntensity;
-        pAlpha[3].dwDiffuse = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)cAlphaByte << 8 | (uint16_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[3].sLight.nRed + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[3].sLight.nGreen + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[3].sLight.nBlue + ((uint32_t)byLightIntensity << 8)]);
-        pAlpha[3].fX = (float)pLightCursor[3].nX;
-        pAlpha[3].fY = (float)pLightCursor[3].nY;
-        byLightIntensity = pLightCursor[4].sLight.nIntensity;
-        pAlpha[4].dwDiffuse = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)cAlphaByte << 8 | (uint16_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[4].sLight.nRed + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[4].sLight.nGreen + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[4].sLight.nBlue + ((uint32_t)byLightIntensity << 8)]);
-        pAlpha[4].fX = (float)pLightCursor[4].nX;
-        pAlpha[4].fY = (float)pLightCursor[4].nY;
-        byLightIntensity = pLightCursor[5].sLight.nIntensity;
-        pAlpha[5].dwDiffuse = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)cAlphaByte << 8 | (uint16_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[5].sLight.nRed + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[5].sLight.nGreen + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[5].sLight.nBlue + ((uint32_t)byLightIntensity << 8)]);
-        pAlpha[5].fX = (float)pLightCursor[5].nX;
-        pAlpha[5].fY = (float)pLightCursor[5].nY;
-        byLightIntensity = pLightCursor[6].sLight.nIntensity;
-        pAlpha[6].dwDiffuse = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)cAlphaByte << 8 | (uint16_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[6].sLight.nRed + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[6].sLight.nGreen + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[6].sLight.nBlue + ((uint32_t)byLightIntensity << 8)]);
-        pAlpha[6].fX = (float)pLightCursor[6].nX;
-        pAlpha[6].fY = (float)pLightCursor[6].nY;
-        byLightIntensity = pLightCursor[7].sLight.nIntensity;
-        pAlpha[7].dwDiffuse = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)cAlphaByte << 8 | (uint16_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[7].sLight.nRed + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[7].sLight.nGreen + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[7].sLight.nBlue + ((uint32_t)byLightIntensity << 8)]);
-        pAlpha[7].fX = (float)pLightCursor[7].nX;
-        pAlpha[7].fY = (float)pLightCursor[7].nY;
-        byLightIntensity = pLightCursor[8].sLight.nIntensity;
-        pAlpha[8].dwDiffuse = (uint32_t)((uint32_t)((uint32_t)((uint16_t)(uint8_t)cAlphaByte << 8 | (uint16_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[8].sLight.nRed + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[8].sLight.nGreen + ((uint32_t)byLightIntensity << 8)]) << 8 | (uint32_t)(uint8_t)g_aLightingTable[(uint32_t)pLightCursor[8].sLight.nBlue + ((uint32_t)byLightIntensity << 8)]);
-        pAlpha[8].fX = (float)pLightCursor[8].nX;
-        pAlpha[8].fY = (float)pLightCursor[8].nY;
-        pAlpha += 9;
-        pTileData = (void*)((char*)pTileData - 1);
-        pLightCursor += 9;
-      } while (pTileData);
-
-      DVar2 = g_pD3DGroundTileVB->lpVtbl->Unlock(g_pD3DGroundTileVB);
-      if (DVar2) {
-        goto unlock_failed;
-      }
-
-      DVar2 = 5;
-      g_pD3DDevice->lpVtbl->DrawIndexedPrimitiveVB(g_pD3DDevice, 5, g_pD3DGroundTileVB, gpD3DGroundTileVertexBuffer, 0x41, 0x1c);
+    const uint8_t* pShade;
+    if (pD2GFXRenderedDataStrc->bLowQuality) {
+        D2D3DVertexStrc* pVertex;
+        DWORD hResult = g_pD3DGroundTileVB->lpVtbl->Lock(g_pD3DGroundTileVB, 0x21, (void**)&pVertex, nullptr);
+        if (hResult) {
+            DIRECTD3D_LogError("Vertex buffer lock failed!", hResult);
+            return;
+        }
+        pShade = &g_aLightingTable[pLight[0].sLight.nIntensity << 8];
+        pVertex[0].dwDiffuse = (((((uint32_t)nAlphaByte << 8) | pShade[pLight[0].sLight.nRed]) << 8 | pShade[pLight[0].sLight.nGreen]) << 8) | pShade[pLight[0].sLight.nBlue];
+        pVertex[0].fX = (float)pLight[0].nX;
+        pVertex[0].fY = (float)pLight[0].nY;
+        pShade = &g_aLightingTable[pLight[5].sLight.nIntensity << 8];
+        pVertex[5].dwDiffuse = (((((uint32_t)nAlphaByte << 8) | pShade[pLight[5].sLight.nRed]) << 8 | pShade[pLight[5].sLight.nGreen]) << 8) | pShade[pLight[5].sLight.nBlue];
+        pVertex[5].fX = (float)pLight[5].nX;
+        pVertex[5].fY = (float)pLight[5].nY;
+        pShade = &g_aLightingTable[pLight[35].sLight.nIntensity << 8];
+        pVertex[35].dwDiffuse = (((((uint32_t)nAlphaByte << 8) | pShade[pLight[35].sLight.nRed]) << 8 | pShade[pLight[35].sLight.nGreen]) << 8) | pShade[pLight[35].sLight.nBlue];
+        pVertex[35].fX = (float)pLight[35].nX;
+        pVertex[35].fY = (float)pLight[35].nY;
+        pShade = &g_aLightingTable[pLight[30].sLight.nIntensity << 8];
+        pVertex[30].dwDiffuse = (((((uint32_t)nAlphaByte << 8) | pShade[pLight[30].sLight.nRed]) << 8 | pShade[pLight[30].sLight.nGreen]) << 8) | pShade[pLight[30].sLight.nBlue];
+        pVertex[30].fX = (float)pLight[30].nX;
+        pVertex[30].fY = (float)pLight[30].nY;
+        hResult = g_pD3DGroundTileVB->lpVtbl->Unlock(g_pD3DGroundTileVB);
+        if (hResult) {
+            DIRECTD3D_LogError("Vertex buffer unlock failed!", hResult);
+            return;
+        }
+        g_pD3DDevice->lpVtbl->DrawIndexedPrimitiveVB(g_pD3DDevice, 6, g_pD3DGroundTileVB, gdwRendererMode, 4, 0x1c);
+    } else {
+        D2D3DVertexStrc* pVertex;
+        DWORD hResult = g_pD3DGroundTileVB->lpVtbl->Lock(g_pD3DGroundTileVB, 0x21, (void**)&pVertex, nullptr);
+        if (hResult) {
+            DIRECTD3D_LogError("Vertex buffer lock failed!", hResult);
+            return;
+        }
+        const D2GfxLightExStrc* pCorner = pLight;
+        for (int i = 0; i < 36; ++i) {
+            pShade = &g_aLightingTable[pCorner->sLight.nIntensity << 8];
+            pVertex->dwDiffuse = (((((uint32_t)nAlphaByte << 8) | pShade[pCorner->sLight.nRed]) << 8 | pShade[pCorner->sLight.nGreen]) << 8) | pShade[pCorner->sLight.nBlue];
+            pVertex->fX = (float)pCorner->nX;
+            pVertex->fY = (float)pCorner->nY;
+            ++pVertex;
+            ++pCorner;
+        }
+        hResult = g_pD3DGroundTileVB->lpVtbl->Unlock(g_pD3DGroundTileVB);
+        if (hResult) {
+            DIRECTD3D_LogError("Vertex buffer unlock failed!", hResult);
+            return;
+        }
+        g_pD3DDevice->lpVtbl->DrawIndexedPrimitiveVB(g_pD3DDevice, 5, g_pD3DGroundTileVB, gpD3DGroundTileVertexBuffer, 0x41, 0x1c);
     }
 }
 
