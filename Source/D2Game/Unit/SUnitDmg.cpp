@@ -680,24 +680,7 @@ static void __stdcall DAMAGE_ApplyMonsterTypeBonusDamage(D2UnitStrc * pUnit, D2D
 // Server-side computation of a unit's full outgoing attack damage into pDmgStrc. Recalcs dual-wield/equipped weapon stats for weapon slot nParam, then accumulates: target-AC penetration and demon/undead/monster-type bonus vs monster targets; physical damage with crit/deadly-strike/critical-strike rolls (doubles phys, sets wResultFlags 0x2000); per-element (fire/light/cold/magic) rolls scaled by the bParam attack-rating-percent (0x80=100%); life/mana/stamina leech, poison (+length), cold/stun/burn lengths; and damage-conversion (nConvType) reallocating phys into an element. Dispatches the on-attack unit event and applies monster crit. bParam defaults to 0x80 if 0.
 // 1.14d mac: 0027bbd0
 void __fastcall DAMAGE_CalculateOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDmgStrc, int32_t bResetWeaponStats, uint8_t byScale) {
-    uint32_t uVar1;
-    int32_t nStatResult;
-    int32_t nConvDmg;
-    int nStatValue;
-    uint32_t nRollResult;
-    D2UnitStrc* pActiveWeapon;
-    int32_t nCritChance;
-    int32_t nDeadlyStrikeRoll;
-    uint32_t nElemDmgResult;
-    uint32_t nElemRoll;
-    int nPoisMinStat;
-    int nWeaponScalePct;
-    int nPoisMastery;
-    uint32_t nLeechPct;
-    if (!pUnit) {
-      return;
-    }
-    if (!pTarget) {
+    if (!pUnit || !pTarget) {
       return;
     }
     if (!byScale) {
@@ -705,211 +688,157 @@ void __fastcall DAMAGE_CalculateOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc 
     }
 
     PLAYER::Player::EQUIPMENT_RecalcDualWieldWeaponStats(pUnit, bResetWeaponStats);
-    eD2UnitType eAttackerType;
-    eAttackerType = pUnit->eUnitType;
-    eD2UnitType eTargetType;
-    eTargetType = pTarget->eUnitType;
+    eD2UnitType eAttackerType = pUnit->eUnitType;
+    eD2UnitType eTargetType = pTarget->eUnitType;
     pDmgStrc->dwHitFlags |= 0x20;
-    if ((eAttackerType == UNIT_PLAYER || (nStatResult = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit) , nStatResult == 2)) && eTargetType == UNIT_MONSTER) {
-      nConvDmg = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_damagetargetac, 0);
-      if (nConvDmg) {
-        nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_armorclass, 0);
-        nConvDmg = nStatValue + nConvDmg;
-        if (nConvDmg < 0) {
-          nConvDmg = 0;
+    if ((eAttackerType == UNIT_PLAYER || D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit) == 2) && eTargetType == UNIT_MONSTER) {
+      int32_t nTargetAcReduction = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_damagetargetac, 0);
+      if (nTargetAcReduction) {
+        int32_t nArmorClass = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_armorclass, 0) + nTargetAcReduction;
+        if (nArmorClass < 0) {
+          nArmorClass = 0;
         }
-
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTarget, UNITSTAT_armorclass, nConvDmg, 0);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTarget, UNITSTAT_armorclass, nArmorClass, 0);
       }
-
-      nRollResult = D2Common::Monsters::MONSTERS::IsDemon(pTarget);
-      if (nRollResult) {
-        nConvDmg = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_demondamage_percent, 0);
-        if (nConvDmg > 0) {
-          pDmgStrc->dwEnDmgPct += nConvDmg;
+      if (D2Common::Monsters::MONSTERS::IsDemon(pTarget)) {
+        int32_t nDemonDamagePct = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_demondamage_percent, 0);
+        if (nDemonDamagePct > 0) {
+          pDmgStrc->dwEnDmgPct += nDemonDamagePct;
         }
       }
-
       DAMAGE_ApplyUndeadBonusDamage(pDmgStrc, pUnit, pTarget);
       DAMAGE_ApplyMonsterTypeBonusDamage(pUnit, pDmgStrc, pTarget);
     }
+
     if (!(pDmgStrc->dwHitFlags & 1)) {
-      nElemDmgResult = DAMAGE_CalculatePhysicalDamage(pUnit, 1, nullptr, 0, 0, pDmgStrc->dwEnDmgPct, pDmgStrc->dwPhysDamage, byScale);
-      pDmgStrc->dwPhysDamage = nElemDmgResult;
-      if (!bResetWeaponStats && (pActiveWeapon = PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit) , pActiveWeapon != 0) && (nConvDmg = D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pActiveWeapon, nullptr, 2) , nConvDmg > 0 && (nCritChance = Seed::RollBetweenMinAndMax(&pUnit->sSeed, 0, 100) , nCritChance < nConvDmg)) || (nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_critical_strike, 0) , nStatValue > 0 && (nConvDmg = Seed::RollBetweenMinAndMax(&pUnit->sSeed, 0, 100) , nConvDmg < nStatValue)) || (nConvDmg = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_deadlystrike, 0) , nConvDmg > 0 && (nDeadlyStrikeRoll = Seed::RollBetweenMinAndMax(&pUnit->sSeed, 0, 100) , nDeadlyStrikeRoll < nConvDmg))) {
-        pDmgStrc->wResultFlags |= 0x2000;
+      pDmgStrc->dwPhysDamage = DAMAGE_CalculatePhysicalDamage(pUnit, 1, nullptr, 0, 0, pDmgStrc->dwEnDmgPct, pDmgStrc->dwPhysDamage, byScale);
+      D2UnitStrc* pWeapon;
+      int32_t nChance;
+      if (!bResetWeaponStats && (pWeapon = PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit)) != nullptr
+          && (nChance = D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pWeapon, nullptr, 2)) > 0 && Seed::RollBetweenMinAndMax(&pUnit->sSeed, 0, 100) < nChance
+        || (nChance = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_critical_strike, 0)) > 0 && Seed::RollBetweenMinAndMax(&pUnit->sSeed, 0, 100) < nChance
+        || (nChance = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_deadlystrike, 0)) > 0 && Seed::RollBetweenMinAndMax(&pUnit->sSeed, 0, 100) < nChance) {
         pDmgStrc->dwPhysDamage *= 2;
+        pDmgStrc->wResultFlags |= 0x2000;
       }
     }
+
     if (byScale != 0x80) {
-      uVar1 = (uint32_t)byScale;
-      nElemDmgResult = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_firemindam, UNITSTAT_passive_fire_mastery, 0, 0, pDmgStrc->dwFireDmg, pUnit, UNITSTAT_firemaxdam);
-      pDmgStrc->dwFireDmg = (int)(nElemDmgResult * uVar1) / 128;
-      nElemDmgResult = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_lightmindam, UNITSTAT_passive_ltng_mastery, 0, 0, pDmgStrc->dwLtngDamage, pUnit, UNITSTAT_lightmaxdam);
-      pDmgStrc->dwLtngDamage = (int)(nElemDmgResult * uVar1) / 128;
-      nElemDmgResult = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_coldmindam, UNITSTAT_passive_cold_mastery, 0, 0, pDmgStrc->dwColdDmg, pUnit, UNITSTAT_coldmaxdam);
-      pDmgStrc->dwColdDmg = (int)(nElemDmgResult * uVar1) / 128;
-      nElemDmgResult = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_magicmindam, UNITSTAT_passive_mag_mastery, 0, 0, pDmgStrc->dwMagDamage, pUnit, UNITSTAT_magicmaxdam);
-      nElemDmgResult = (int)(nElemDmgResult * uVar1) / 128;
+      int32_t nFire = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_firemindam, UNITSTAT_passive_fire_mastery, 0, 0, pDmgStrc->dwFireDmg, pUnit, UNITSTAT_firemaxdam);
+      pDmgStrc->dwFireDmg = nFire * byScale / 128;
+      int32_t nLightning = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_lightmindam, UNITSTAT_passive_ltng_mastery, 0, 0, pDmgStrc->dwLtngDamage, pUnit, UNITSTAT_lightmaxdam);
+      pDmgStrc->dwLtngDamage = nLightning * byScale / 128;
+      int32_t nCold = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_coldmindam, UNITSTAT_passive_cold_mastery, 0, 0, pDmgStrc->dwColdDmg, pUnit, UNITSTAT_coldmaxdam);
+      pDmgStrc->dwColdDmg = nCold * byScale / 128;
+      int32_t nMagic = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_magicmindam, UNITSTAT_passive_mag_mastery, 0, 0, pDmgStrc->dwMagDamage, pUnit, UNITSTAT_magicmaxdam);
+      pDmgStrc->dwMagDamage = nMagic * byScale / 128;
     } else {
-      nElemDmgResult = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_firemindam, UNITSTAT_passive_fire_mastery, 0, 0, pDmgStrc->dwFireDmg, pUnit, UNITSTAT_firemaxdam);
-      pDmgStrc->dwFireDmg = nElemDmgResult;
-      nElemDmgResult = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_lightmindam, UNITSTAT_passive_ltng_mastery, 0, 0, pDmgStrc->dwLtngDamage, pUnit, UNITSTAT_lightmaxdam);
-      pDmgStrc->dwLtngDamage = nElemDmgResult;
-      nElemDmgResult = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_coldmindam, UNITSTAT_passive_cold_mastery, 0, 0, pDmgStrc->dwColdDmg, pUnit, UNITSTAT_coldmaxdam);
-      pDmgStrc->dwColdDmg = nElemDmgResult;
-      nElemDmgResult = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_magicmindam, UNITSTAT_passive_mag_mastery, 0, 0, pDmgStrc->dwMagDamage, pUnit, UNITSTAT_magicmaxdam);
+      pDmgStrc->dwFireDmg = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_firemindam, UNITSTAT_passive_fire_mastery, 0, 0, pDmgStrc->dwFireDmg, pUnit, UNITSTAT_firemaxdam);
+      pDmgStrc->dwLtngDamage = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_lightmindam, UNITSTAT_passive_ltng_mastery, 0, 0, pDmgStrc->dwLtngDamage, pUnit, UNITSTAT_lightmaxdam);
+      pDmgStrc->dwColdDmg = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_coldmindam, UNITSTAT_passive_cold_mastery, 0, 0, pDmgStrc->dwColdDmg, pUnit, UNITSTAT_coldmaxdam);
+      pDmgStrc->dwMagDamage = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_magicmindam, UNITSTAT_passive_mag_mastery, 0, 0, pDmgStrc->dwMagDamage, pUnit, UNITSTAT_magicmaxdam);
     }
 
-    pDmgStrc->dwMagDamage = nElemDmgResult;
-    nElemDmgResult = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit);
-    if (eAttackerType == UNIT_MONSTER) {
-      if (!nElemDmgResult) {
-        if (!(pDmgStrc->dwHitFlags & 4)) {
-          nElemRoll = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_lifedrainmindam, ~UNITSTAT_strength, 0, 0, pDmgStrc->dwLifeLeech, pUnit, UNITSTAT_lifedrainmaxdam);
-          pDmgStrc->dwLifeLeech += (int)(nElemRoll * byScale) / 128;
-        }
-        if (!(pDmgStrc->dwHitFlags & 8)) {
-          nElemRoll = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_manadrainmindam, ~UNITSTAT_strength, 0, 0, pDmgStrc->dwManaLeech, pUnit, UNITSTAT_manadrainmaxdam);
-          pDmgStrc->dwManaLeech += (int)(nElemRoll * byScale) / 128;
-        }
-        if (!(pDmgStrc->dwHitFlags & 0x10)) {
-          nElemRoll = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_stamdrainmindam, ~UNITSTAT_strength, 0, 0, pDmgStrc->dwStamLeech, pUnit, UNITSTAT_stamdrainmaxdam);
-          pDmgStrc->dwStamLeech += (int)(nElemRoll * byScale) / 128;
-        }
-
-        goto roll_common_damage;
+    uint32_t nMercType = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit);
+    if (eAttackerType == UNIT_MONSTER && !nMercType) {
+      if (!(pDmgStrc->dwHitFlags & 4)) {
+        pDmgStrc->dwLifeLeech += (int32_t)DAMAGE_RollElementalDamageWithBonus(UNITSTAT_lifedrainmindam, ~UNITSTAT_strength, 0, 0, pDmgStrc->dwLifeLeech, pUnit, UNITSTAT_lifedrainmaxdam) * byScale / 128;
       }
-    } else if (eAttackerType != UNIT_PLAYER && !nElemDmgResult) {
-      goto roll_common_damage;
-    }
-    if (!(pDmgStrc->dwHitFlags & 4)) {
-      nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_lifedrainmindam, 0);
-      pDmgStrc->dwLifeLeech += nStatValue;
-    }
-    if (!(pDmgStrc->dwHitFlags & 8)) {
-      nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_manadrainmindam, 0);
-      pDmgStrc->dwManaLeech += nStatValue;
-    }
-
-    nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_bypass_undead, 0);
-    if (nStatValue) {
-      pDmgStrc->dwHitFlags |= 0x100;
-    }
-
-    nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_bypass_demons, 0);
-    if (nStatValue) {
-      pDmgStrc->dwHitFlags |= 0x200;
-    }
-
-    nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_bypass_beasts, 0);
-    if (nStatValue) {
-      pDmgStrc->dwHitFlags |= 0x400;
+      if (!(pDmgStrc->dwHitFlags & 8)) {
+        pDmgStrc->dwManaLeech += (int32_t)DAMAGE_RollElementalDamageWithBonus(UNITSTAT_manadrainmindam, ~UNITSTAT_strength, 0, 0, pDmgStrc->dwManaLeech, pUnit, UNITSTAT_manadrainmaxdam) * byScale / 128;
+      }
+      if (!(pDmgStrc->dwHitFlags & 0x10)) {
+        pDmgStrc->dwStamLeech += (int32_t)DAMAGE_RollElementalDamageWithBonus(UNITSTAT_stamdrainmindam, ~UNITSTAT_strength, 0, 0, pDmgStrc->dwStamLeech, pUnit, UNITSTAT_stamdrainmaxdam) * byScale / 128;
+      }
+    } else if (eAttackerType == UNIT_PLAYER || nMercType) {
+      if (!(pDmgStrc->dwHitFlags & 4)) {
+        pDmgStrc->dwLifeLeech += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_lifedrainmindam, 0);
+      }
+      if (!(pDmgStrc->dwHitFlags & 8)) {
+        pDmgStrc->dwManaLeech += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_manadrainmindam, 0);
+      }
+      if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_bypass_undead, 0)) {
+        pDmgStrc->dwHitFlags |= 0x100;
+      }
+      if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_bypass_demons, 0)) {
+        pDmgStrc->dwHitFlags |= 0x200;
+      }
+      if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_bypass_beasts, 0)) {
+        pDmgStrc->dwHitFlags |= 0x400;
+      }
     }
 
-    roll_common_damage:
-    nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonmindam, 0);
-    nPoisMinStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonmaxdam, 0);
-    nPoisMastery = 0;
-    if (nPoisMinStat > 0) {
-      nPoisMastery = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_pois_mastery, 0);
+    int32_t nPoisonMin = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonmindam, 0);
+    int32_t nPoisonMax = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonmaxdam, 0);
+    int32_t nPoisonMastery = 0;
+    if (nPoisonMax > 0) {
+      nPoisonMastery = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_pois_mastery, 0);
     }
-
-    uVar1 = (uint32_t)byScale;
-    nElemRoll = DAMAGE_RollPhysicalDamageRange(nPoisMastery, pUnit, nStatValue, nPoisMinStat, nPoisMastery, pDmgStrc->dwPoisDamage);
-    nStatValue = (int)(nElemRoll * uVar1) / 128;
-    pDmgStrc->dwPoisDamage = nStatValue;
-    if (nStatValue) {
-      nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_poison_override_length, 0);
-      if (nStatValue > 0) {
-        pDmgStrc->dwPoisLength += nStatValue;
+    int32_t nPoison = DAMAGE_RollPhysicalDamageRange(nPoisonMastery, pUnit, nPoisonMin, nPoisonMax, nPoisonMastery, pDmgStrc->dwPoisDamage);
+    pDmgStrc->dwPoisDamage = nPoison * byScale / 128;
+    if (pDmgStrc->dwPoisDamage) {
+      int32_t nOverrideLength = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_poison_override_length, 0);
+      if (nOverrideLength > 0) {
+        pDmgStrc->dwPoisLength += nOverrideLength;
       } else {
-        nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonlength, 0);
-        pDmgStrc->dwPoisLength += nStatValue;
-        nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
-        if (nStatValue > 1) {
-          pDmgStrc->dwPoisLength /= nStatValue;
+        pDmgStrc->dwPoisLength += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonlength, 0);
+        int32_t nPoisonCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
+        if (nPoisonCount > 1) {
+          pDmgStrc->dwPoisLength /= nPoisonCount;
         }
       }
     }
     if (pDmgStrc->dwColdDmg > 0) {
-      nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_coldlength, 0);
-      pDmgStrc->dwColdLength += (int)(nStatValue * uVar1) / 128;
+      pDmgStrc->dwColdLength += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_coldlength, 0) * byScale / 128;
     }
     if (!pDmgStrc->dwStunLen) {
-      nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stunlength, 0);
-      pDmgStrc->dwStunLen += (int)(nStatValue * uVar1) / 128;
+      pDmgStrc->dwStunLen += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stunlength, 0) * byScale / 128;
     }
 
-    nStatValue = pDmgStrc->dwBurnDmg;
-    nElemRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, 1);
-    nLeechPct = nStatValue * (uint32_t)byScale + 0x13c + nElemRoll;
-    nWeaponScalePct = (int)nLeechPct < 0 ? 0 : nLeechPct; // steer-ok: generated temporary, untouched; the body is pinned for the RollPhysicalDamageRange argument order
-    pDmgStrc->dwBurnDmg += nWeaponScalePct / 128;
+    int32_t nBurn = pDmgStrc->dwBurnDmg * byScale + 0x13c;
+    nBurn += D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, 1);
+    pDmgStrc->dwBurnDmg += (nBurn < 0 ? 0 : nBurn) / 128;
     if (pDmgStrc->dwBurnLen) {
-      nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_firelength, 0);
-      pDmgStrc->dwBurnLen += (int)(nStatValue * (uint32_t)byScale) / 128;
+      pDmgStrc->dwBurnLen += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_firelength, 0) * byScale / 128;
     }
-    if ((eAttackerType == UNIT_PLAYER || nElemDmgResult) && !(pDmgStrc->wResultFlags & 0x20)) {
+    if ((eAttackerType == UNIT_PLAYER || nMercType) && !(pDmgStrc->wResultFlags & 0x20)) {
       SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 3, pTarget, pUnit, pDmgStrc);
     }
+
     if (pDmgStrc->nConvType > 0) {
-      eD2ElementalDamageType byConvType;
-      nConvDmg = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pDmgStrc->dwPhysDamage, pDmgStrc->dwConvPct, 100);
+      int32_t nConvDmg = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pDmgStrc->dwPhysDamage, pDmgStrc->dwConvPct, 100);
       pDmgStrc->dwPhysDamage -= nConvDmg;
       pDmgStrc->dwPhysDamage = pDmgStrc->dwPhysDamage <= 0 ? 0 : pDmgStrc->dwPhysDamage;
-      byConvType = pDmgStrc->nConvType;
-      if (byConvType == ELEMENTAL_RANDOM) {
-        nElemDmgResult = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 5);
-        byConvType = (eD2ElementalDamageType)nElemDmgResult;
-        byConvType += ELEMENTAL_FIRE;
+      uint8_t nConvType = pDmgStrc->nConvType;
+      if (nConvType == ELEMENTAL_RANDOM) {
+        nConvType = (uint8_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 5) + ELEMENTAL_FIRE;
       }
-
-      switch (byConvType) {
+      switch (nConvType) {
         case ELEMENTAL_FIRE:
           pDmgStrc->dwFireDmg += nConvDmg;
-        break;
+          break;
         case ELEMENTAL_LIGHTNING:
           pDmgStrc->dwLtngDamage += nConvDmg;
-        break;
+          break;
         case ELEMENTAL_MAGIC:
           pDmgStrc->dwMagDamage += nConvDmg;
-        break;
+          break;
         case ELEMENTAL_COLD:
-          nStatValue = pDmgStrc->dwColdLength;
-        pDmgStrc->dwColdDmg += nConvDmg;
-        if (nStatValue < 0x32) {
-          nStatValue = 0x32;
-        }
-
-        pDmgStrc->dwColdLength = nStatValue;
-        break;
+          pDmgStrc->dwColdDmg += nConvDmg;
+          pDmgStrc->dwColdLength = pDmgStrc->dwColdLength < 50 ? 50 : pDmgStrc->dwColdLength;
+          break;
         case ELEMENTAL_POISON:
           pDmgStrc->dwPoisDamage += nConvDmg / 8;
-        nStatValue = pDmgStrc->dwPoisLength;
-        if (nStatValue < 0x32) {
-          nStatValue = 0x32;
-        }
-
-        pDmgStrc->dwPoisLength = nStatValue;
-        break;
+          pDmgStrc->dwPoisLength = pDmgStrc->dwPoisLength < 50 ? 50 : pDmgStrc->dwPoisLength;
+          break;
         case ELEMENTAL_BURNING:
-          nStatValue = pDmgStrc->dwBurnLen;
-        pDmgStrc->dwFireDmg += nConvDmg;
-        if (nStatValue < 0x32) {
-          nStatValue = 0x32;
-        }
-
-        pDmgStrc->dwBurnLen = nStatValue;
-        break;
+          pDmgStrc->dwFireDmg += nConvDmg;
+          pDmgStrc->dwBurnLen = pDmgStrc->dwBurnLen < 50 ? 50 : pDmgStrc->dwBurnLen;
+          break;
         case ELEMENTAL_FREEZE:
-          nStatValue = pDmgStrc->dwFrzLength;
-        pDmgStrc->dwColdDmg += nConvDmg;
-        if (nStatValue < 0x32) {
-          nStatValue = 0x32;
-        }
-
-        pDmgStrc->dwFrzLength = nStatValue;
+          pDmgStrc->dwColdDmg += nConvDmg;
+          pDmgStrc->dwFrzLength = pDmgStrc->dwFrzLength < 50 ? 50 : pDmgStrc->dwFrzLength;
+          break;
       }
     }
 
