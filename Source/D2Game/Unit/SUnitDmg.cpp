@@ -2945,6 +2945,10 @@ void __fastcall SKILL_CalculateDamageForEvent(::SGAMEDATA * pGame, D2UnitStrc * 
 }
 
 // Scales nExperience by the level-difference penalty between attacker and defender. When defender level > 24 and attacker is active, delegates to D2ApplyPercent with raw levels. Otherwise clamps the difference to 10 and looks up a penalty fraction from gaExperiencePenaultyHigherAttacker or gaExperiencePenaultyHigherDefender, then scales via D2ApplyPercent(exp, pct, 0x100). Returns unmodified experience when penalty is 0x100 (no penalty).
+// Parameter order from the only caller (0057e480, at 0057e4c2): it loads the attacker level (EAX),
+// then the experience (ECX), then the defender level (EDX, the register it pushes next for
+// XP_ApplyLevelExpRatio). VC8 evaluates arguments right to left, so the defender level is the
+// first parameter. The Mac build has no out-of-line copy to confirm it.
 static int32_t EXPERIENCE_ApplyLevelDiffPenaulty(int32_t nDefenderLevel, int32_t nExperience, int32_t nAttackerLevel) {
     // Static local variables (originally global data)
     static int gaExperiencePenaultyHigherDefender[11] = {

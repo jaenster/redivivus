@@ -693,6 +693,8 @@ BOOL __fastcall GOLD_DropGoldFromInventory(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return 0;
     }
 
+    // The original holds the amount unsigned (the test at 00535565 is JBE), keeps the clamped
+    // drop value apart from it (0053557b-0053557f), and tests the pile count before the loop.
     const uint32_t nAmount = nGoldAmount;
     if (nAmount > 0) {
       POINT ptCoords;
