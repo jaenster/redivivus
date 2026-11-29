@@ -49,4 +49,4 @@
 0061dca0 other  LvlTbls::TXT_Levels_GetMonLvlForDifficulty
 00643340 other  Drlg::Transform::DRLG_OrthToIsoCoordsDiv160
 006c75b0 other  SSTR::UTF8_DecodeNextChar
-006c76c0 other  SSTR::UTF8_EncodeChar
+006c76c0 other  SSTR::SUniSPutUTF8

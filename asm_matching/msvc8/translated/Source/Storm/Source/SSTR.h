@@ -164,7 +164,7 @@ char * __stdcall SStrDup(const char * szText);
 #else
 char * __stdcall SStrDup(char * szText);
 #endif
-int __stdcall UTF16_ToUTF8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t * pszUTF16Out, int nInBytes, int * pnCharsWritten, int * pnBytesRead);
+int __stdcall SUniConvertUTF16to8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t * pszUTF16Out, int nInBytes, int * pnCharsWritten, int * pnBytesRead);
 int __stdcall UTF8_ToUTF16(short * pszUTF16Out, int nOutMaxChars, uint8_t * pbUTF8In, int nInBytes, int * pnCharsWritten, int * pnBytesRead);
 int __stdcall TRANSTBL_Latin1ToUnicode(uint16_t * dest, uint8_t * src, int count);
 // Module-private: no other module references these
@@ -186,15 +186,15 @@ int32_t __stdcall SStrToInt(char * szText);
 uint32_t __stdcall SStrToUnsigned(char * szText);
 // Storm 64-bit string hash: hash = (table[c>>4]-table[c&15]) ^ (seed2+hash); seed2 = seed2*33 + c + hash + 3, per char (upper-cased and '/'->'\\' unless bCaseSensitive); qwSeed 0 means 0x7fed7fed7fed7fed; a 0 result becomes 1.
 // Provenance: 1.14d asm 00413dc0-00413f2c (SUB/SBB [c*8+0x6cee70]/[+0x6cee74], __allmul by 0x21, RET 0x10).
-ULONGLONG __stdcall SSTR_HashString64(uint8_t * pszText, uint8_t bCaseSensitive, ULONGLONG qwSeed);
+ULONGLONG __stdcall SStrHash64(uint8_t * pszText, uint8_t bCaseSensitive, ULONGLONG qwSeed);
 // Bob Jenkins hash over a byte buffer.
 // Name from the PowerPC 1.13c Storm traceback table (bjhash @10047b40).
 uint32_t __fastcall SSTR_bjhash(uint8_t * pData, uint32_t nLength, uint32_t nInitVal);
 double __fastcall _Pow_int(uint32_t nValue, double dBase);
 // Scales dBase by a power of ten. Returns a double in ST(0), not through a hidden return pointer, so dBase sits at Stack[0x4] and nExp at Stack[0xc]. An 80-bit x87 return type would make Ghidra add a __return_storage_ptr__ at Stack[0x4] and shift every argument by four bytes.
 double SSTR_PowDoubleInt(double dBase, int nExp);
-void __stdcall SSTR_InitPow10Table();
-void __stdcall SSTR_InitConversionTables();
+void __stdcall SSTR_InitializeFloatDigits();
+void __stdcall SStrInitialize();
 // Converts a decimal string to a SIGNED 64-bit integer returned in EDX:EAX. Handles a
 // negative sign prefix; returns 0 for NULL input.
 // @retype uint32_t@EAX -> longlong@EDX:EAX, 2026-08-28, from the disassembly - NOT from the comment
@@ -240,7 +240,7 @@ float __stdcall SStrToFloat(char * pStr);
 int __stdcall UTF16_CalculateUTF8Length(uint16_t * pszUTF16, int nMaxChars, int * pnCharsRead);
 int __stdcall UTF8_CalculateUTF16Length(char * szText, int nMaxBytes, int * pnBytesRead);
 uint32_t __stdcall UTF8_DecodeNextChar(uint8_t * pbText, int * pnBytesRead);
-void __stdcall UTF8_EncodeChar(uint32_t uCodepoint, uint8_t * pbOut);
+void __stdcall SUniSPutUTF8(uint32_t uCodepoint, uint8_t * pbOut);
 // ECX is not an argument: neither this body nor UTF8_AdvanceToCharBoundary reads it.
 void __stdcall UTF8_StepBackOneChar(uint8_t * str_base, int position);
 // ECX is not an argument: neither this body nor UTF8_AdvanceToCharBoundary reads it.

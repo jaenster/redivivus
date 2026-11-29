@@ -378,6 +378,13 @@ BOOL PeekMessageA(LPMSG lpMsg, HWND hWnd, UINT wMsgFilterMin, UINT wMsgFilterMax
     return TakeMessage(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax, (wRemoveMsg & PM_REMOVE) != 0);
 }
 
+// TakeMessage hands out a posted WM_QUIT whatever the filter, as Windows does, so one peek
+// for WM_CLOSE sees both.
+BOOL Win32Posix_QuitPending(void) {
+    MSG tMsg;
+    return PeekMessageA(&tMsg, nullptr, kWmClose, kWmClose, PM_NOREMOVE);
+}
+
 // Waits for a message: FALSE for WM_QUIT, TRUE for anything else.
 BOOL GetMessageA(LPMSG lpMsg, HWND hWnd, UINT wMsgFilterMin, UINT wMsgFilterMax) {
     if (!lpMsg) {

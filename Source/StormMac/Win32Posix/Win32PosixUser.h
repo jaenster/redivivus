@@ -207,13 +207,40 @@ struct SDL_Window;
 // The SDL window behind a top-level HWND, or NULL.
 SDL_Window* Win32Posix_GetSdlWindow(HWND hWnd);
 // Where the window's client area lands in its drawable, in pixels: the client keeps the
-// size the game gave it and is scaled, aspect kept, into the window SDL has.
+// size the game gave it and is scaled, aspect kept, into the window SDL has. Under
+// kWin32PosixScaleInteger the scale is a whole number of pixels per client pixel (when the
+// drawable holds the client at least once), black around it. The mouse maps through the
+// same rectangle.
 BOOL Win32Posix_GetViewport(HWND hWnd, int* pnX, int* pnY, int* pnWidth, int* pnHeight);
+// How a renderer scales the game's picture into that rectangle.
+//   sharp    nearest-neighbour to the largest whole multiple of the picture that fits, then
+//            one linear pass to the rectangle: square pixels, all of the same width
+//   integer  the whole multiple only (the rectangle is one), nearest-neighbour
+//   smooth   one linear pass from the picture to the rectangle
+// The setting is Scale in [Video] of Win32Posix.ini in the install directory; D2_SCALE in the
+// environment and "-scale <name>" on the command line override it for a run. Sharp when
+// none names a mode.
+enum Win32PosixScale {
+    kWin32PosixScaleSharp = 0,
+    kWin32PosixScaleInteger = 1,
+    kWin32PosixScaleSmooth = 2,
+};
+int Win32Posix_GetScaleMode(void);
+// Makes nMode the scaling, now and on the next launch (Scale in Win32Posix.ini); FALSE for a
+// mode that is none of the three, or when the .ini could not be written.
+BOOL Win32Posix_SetScaleMode(int nMode);
+// The largest whole multiple of a nWidth x nHeight picture that fits nViewWidth x
+// nViewHeight, at least 1: the prescale of the sharp mode.
+int Win32Posix_ScaleMultiple(int nWidth, int nHeight, int nViewWidth, int nViewHeight);
 // The SDL_WindowFlags every later CreateWindowExA adds (SDL_WINDOW_OPENGL by default).
 void Win32Posix_SetWindowCreateFlags(uint64_t nFlags);
 // Relative mouse mode: the OS cursor is hidden and held, and WM_MOUSEMOVE carries a cursor
 // the layer moves by the relative motion, kept inside the client area.
 BOOL Win32Posix_SetRelativeMouse(HWND hWnd, BOOL bRelative);
+// A close of the main window (Cmd-Q, its close button) or a WM_QUIT is waiting. A modal loop
+// that takes no messages, as the video players' do, ends on it and leaves the message for
+// the game's own loop, as Windows' does on WM_QUIT.
+BOOL Win32Posix_QuitPending(void);
 // A screenshot the run's script (D2_POSIX_SCRIPT, UserScript.cpp) asks of the renderer: true,
 // with the path, once for each "shot" step; the renderer saves the next frame it presents.
 bool Win32Posix_TakeShotRequest(char* szPath, size_t nSize);

@@ -251,7 +251,7 @@
       ]
     },
     {
-      "name": "D2vsprintf",
+      "name": "SSTR_ISStrVPrintf",
       "address": "00413a00",
       "lines": [
         {
@@ -261,7 +261,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "D2vsprintf",
+        "SSTR_ISStrVPrintf",
         "vsprintf",
         "_vsnprintf"
       ],
@@ -302,7 +302,7 @@
       "calledFunctions": [
         "SStrPrintf",
         "SErrSetLastError",
-        "D2vsprintf"
+        "SSTR_ISStrVPrintf"
       ],
       "usedTypes": [
         "uint32_t"
@@ -322,7 +322,7 @@
       "calledFunctions": [
         "SStrVPrintf",
         "SErrSetLastError",
-        "D2vsprintf"
+        "SSTR_ISStrVPrintf"
       ],
       "usedTypes": [
         "uint32_t",
@@ -477,7 +477,7 @@
       ]
     },
     {
-      "name": "SSTR_HashString64",
+      "name": "SStrHash64",
       "address": "00413dc0",
       "lines": [
         {
@@ -487,7 +487,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "SSTR_HashString64",
+        "SStrHash64",
         "_allmul",
         "SErrSetLastError"
       ],
@@ -674,7 +674,7 @@
       ]
     },
     {
-      "name": "SSTR_InitPow10Table",
+      "name": "SSTR_InitializeFloatDigits",
       "address": "004142a0",
       "lines": [
         {
@@ -684,7 +684,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "SSTR_InitPow10Table"
+        "SSTR_InitializeFloatDigits"
       ],
       "usedTypes": [
         "uint32_t"
@@ -720,7 +720,7 @@
       ]
     },
     {
-      "name": "SSTR_InitConversionTables",
+      "name": "SStrInitialize",
       "address": "00414360",
       "lines": [
         {
@@ -730,8 +730,8 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "SSTR_InitConversionTables",
-        "SSTR_InitPow10Table"
+        "SStrInitialize",
+        "SSTR_InitializeFloatDigits"
       ],
       "dh": "44dca0f1"
     },
@@ -777,7 +777,7 @@
       "calledFunctions": [
         "SStrToDouble",
         "SErrSetLastError",
-        "SSTR_InitConversionTables",
+        "SStrInitialize",
         "SSTR_PowDoubleInt",
         "SStrToInt"
       ],
@@ -805,7 +805,7 @@
       "calledFunctions": [
         "SStrToFloat",
         "SErrSetLastError",
-        "SSTR_InitConversionTables",
+        "SStrInitialize",
         "SSTR_PowDoubleInt",
         "SStrToInt"
       ],
@@ -854,7 +854,7 @@
       ]
     },
     {
-      "name": "UTF16_ToUTF8",
+      "name": "SUniConvertUTF16to8",
       "address": "006c7130",
       "lines": [
         {
@@ -864,7 +864,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "UTF16_ToUTF8"
+        "SUniConvertUTF16to8"
       ],
       "usedTypes": [
         "uint16_t",
@@ -1006,7 +1006,7 @@
       ]
     },
     {
-      "name": "UTF8_EncodeChar",
+      "name": "SUniSPutUTF8",
       "address": "006c76c0",
       "lines": [
         {
@@ -1016,7 +1016,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "UTF8_EncodeChar"
+        "SUniSPutUTF8"
       ],
       "usedTypes": [
         "uint32_t",

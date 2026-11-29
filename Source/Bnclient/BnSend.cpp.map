@@ -601,7 +601,7 @@
       "calledFunctions": [
         "NET_SID_CLIENT_Send_0x0E_ChatCommand",
         "TRANSTBL_Latin1ToUnicode",
-        "UTF16_ToUTF8",
+        "SUniConvertUTF16to8",
         "NET_SID_CLIENT_Send",
         "__security_check_cookie"
       ],

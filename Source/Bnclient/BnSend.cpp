@@ -461,7 +461,7 @@ void __fastcall NET_SID_CLIENT_Send_0x0E_ChatCommand(uint8_t * szChatText) {
         nUnicodeLen = Storm::Source::SSTR::TRANSTBL_Latin1ToUnicode(wUnicodeBuf, szChatText, 0x1ff);
         if (nUnicodeLen) {
           wUnicodeBuf[nUnicodeLen] = 0;
-          nUtf8Result = Storm::Source::SSTR::UTF16_ToUTF8(szUtf8Buf, 0x1ff, wUnicodeBuf, 0x1ff, (int*)&nUnicodeLen, nullptr);
+          nUtf8Result = Storm::Source::SSTR::SUniConvertUTF16to8(szUtf8Buf, 0x1ff, wUnicodeBuf, 0x1ff, (int*)&nUnicodeLen, nullptr);
           if (!nUtf8Result) {
             szUtf8Buf[nUnicodeLen] = 0;
             NET_SID_CLIENT_Send(0xe, (char*)szUtf8Buf, nUnicodeLen);

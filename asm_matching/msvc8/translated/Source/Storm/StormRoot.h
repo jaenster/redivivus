@@ -39,8 +39,8 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2StormAsyncOpStrc {
     /* 0x08 */ HANDLE hCompletionEvent; // caller's completion event HANDLE; SetEvent on completion or cancellation
     /* 0x0C */ struct D2MPQFileStrc * pFile; // file record the request reads; SFILE_ReleaseFileHandle drops its nRefCount (+0x144) and frees it at 0 (asm 0041a04a)
     /* 0x10 */ int nFilePos; // base file position / chunk start offset
-    /* 0x14 */ uint32_t nSeekFilePos; // absolute file byte position used for seek-order scheduling (SFILE_SelectAsyncRequest)
-    /* 0x18 */ int dwDueTick; // GetTickCount() + caller timeout (SFILE_IssueRequest 00419852-00419861); SFILE_SelectAsyncRequest ranks by due tick minus now (0041a514)
+    /* 0x14 */ uint32_t nSeekFilePos; // absolute file byte position used for seek-order scheduling (SFILE_CheckRequests)
+    /* 0x18 */ int dwDueTick; // GetTickCount() + caller timeout (SFILE_IssueRequest 00419852-00419861); SFILE_CheckRequests ranks by due tick minus now (0041a514)
     /* 0x1C */ int bUrgent; // nonzero caps the scheduler's time-to-due at 1000 ms (0041a51a); set by SFILE_IssueRequest (0041986d) and SFILE_SetRequestUrgentByBuffer (0041a919)
     /* 0x20 */ void * pChunkWritePtr; // write position of the current chunk
     /* 0x24 */ void * pReadBufferBase; // start of the caller's buffer (SFILE_IssueRequest)

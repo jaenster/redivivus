@@ -18,10 +18,16 @@
 // in the compatibility profile, the renderer being fixed-function), and a frame is presented
 // with SDL_GL_SwapWindow.
 //
-// The renderer draws 640x480 or 800x600 under its own gluOrtho2D. The viewport is where
-// Win32Posix puts that client in the window's drawable (Win32Posix_GetViewport: centred,
-// high-DPI pixels), fitted to the renderer's aspect so a full screen of another shape is
-// letterboxed, and follows the window when it is resized or goes full screen.
+// The renderer draws 640x480 or 800x600 under its own gluOrtho2D, into a framebuffer object
+// of that size, so the frame is the game's pixels whatever the window. At the swap that
+// frame is scaled into where Win32Posix puts the client in the window's drawable
+// (Win32Posix_GetViewport: centred, high-DPI pixels, letterboxed), as Win32Posix's scaling
+// setting asks (Win32Posix_GetScaleMode): sharp blits it nearest-neighbour into a second
+// framebuffer of the largest whole multiple that fits and that one linear into the viewport;
+// integer blits it nearest-neighbour into the viewport, a whole multiple then; smooth blits it
+// linear. A GL with no framebuffer objects draws straight into the viewport instead, linear
+// as the renderer's own texture filters leave it. Either way the rectangle follows the window
+// when it is resized or goes full screen.
 //
 // Win32Posix build only.
 #if !defined(_WIN32) && D2_BACKEND_POSIX
@@ -49,10 +55,124 @@ enum : DWORD {
     kDmPelsHeight = 0x00100000,
 };
 
+// The framebuffer-object names (glext.h, ARB_framebuffer_object and its EXT forms).
+enum : GLenum {
+    kGlFramebuffer = 0x8D40,
+    kGlReadFramebuffer = 0x8CA8,
+    kGlDrawFramebuffer = 0x8CA9,
+    kGlRenderbuffer = 0x8D41,
+    kGlColorAttachment0 = 0x8CE0,
+    kGlFramebufferComplete = 0x8CD5,
+    kGlRgba8 = 0x8058,
+};
+
+// The framebuffer-object entry points, from SDL_GL_GetProcAddress once a context is current.
+struct SdlGlFbo {
+    void (*pfnGenFramebuffers)(GLsizei, GLuint *);
+    void (*pfnDeleteFramebuffers)(GLsizei, const GLuint *);
+    void (*pfnBindFramebuffer)(GLenum, GLuint);
+    GLenum (*pfnCheckFramebufferStatus)(GLenum);
+    void (*pfnGenRenderbuffers)(GLsizei, GLuint *);
+    void (*pfnDeleteRenderbuffers)(GLsizei, const GLuint *);
+    void (*pfnBindRenderbuffer)(GLenum, GLuint);
+    void (*pfnRenderbufferStorage)(GLenum, GLenum, GLsizei, GLsizei);
+    void (*pfnFramebufferRenderbuffer)(GLenum, GLenum, GLenum, GLuint);
+    void (*pfnBlitFramebuffer)(GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLbitfield, GLenum);
+    bool bReady;
+};
+
+// A colour-only framebuffer of one size.
+struct SdlGlTarget {
+    GLuint hFramebuffer;
+    GLuint hColor;
+    int nWidth, nHeight;
+};
+
+SdlGlFbo gtSdlGlFbo;
+SdlGlTarget gtSdlGlScene;     // the renderer's frame, at its own size
+SdlGlTarget gtSdlGlPrescaled; // sharp: the frame at a whole multiple
+
 SDL_Window * gpSdlGlWindow;   // the game window the context is on
 SDL_GLContext ghSdlGlContext;
 // The viewport last set, in the drawable's bottom-up pixels: x, y, width, height.
 int gaSdlGlViewport[4];
+
+template <typename Fn> void sSdlGlProc(Fn * ppfn, const char * szName, const char * szExtName) {
+    SDL_FunctionPointer pfn = SDL_GL_GetProcAddress(szName);
+    if (!pfn) {
+        pfn = SDL_GL_GetProcAddress(szExtName);
+    }
+    *ppfn = reinterpret_cast<Fn>(pfn);
+}
+
+// The entry points, once for the context; false when the GL has no framebuffer objects.
+bool sSdlGlLoadFbo() {
+    SdlGlFbo & f = gtSdlGlFbo;
+    sSdlGlProc(&f.pfnGenFramebuffers, "glGenFramebuffers", "glGenFramebuffersEXT");
+    sSdlGlProc(&f.pfnDeleteFramebuffers, "glDeleteFramebuffers", "glDeleteFramebuffersEXT");
+    sSdlGlProc(&f.pfnBindFramebuffer, "glBindFramebuffer", "glBindFramebufferEXT");
+    sSdlGlProc(&f.pfnCheckFramebufferStatus, "glCheckFramebufferStatus", "glCheckFramebufferStatusEXT");
+    sSdlGlProc(&f.pfnGenRenderbuffers, "glGenRenderbuffers", "glGenRenderbuffersEXT");
+    sSdlGlProc(&f.pfnDeleteRenderbuffers, "glDeleteRenderbuffers", "glDeleteRenderbuffersEXT");
+    sSdlGlProc(&f.pfnBindRenderbuffer, "glBindRenderbuffer", "glBindRenderbufferEXT");
+    sSdlGlProc(&f.pfnRenderbufferStorage, "glRenderbufferStorage", "glRenderbufferStorageEXT");
+    sSdlGlProc(&f.pfnFramebufferRenderbuffer, "glFramebufferRenderbuffer", "glFramebufferRenderbufferEXT");
+    sSdlGlProc(&f.pfnBlitFramebuffer, "glBlitFramebuffer", "glBlitFramebufferEXT");
+    f.bReady = f.pfnGenFramebuffers && f.pfnDeleteFramebuffers && f.pfnBindFramebuffer &&
+               f.pfnCheckFramebufferStatus && f.pfnGenRenderbuffers && f.pfnDeleteRenderbuffers &&
+               f.pfnBindRenderbuffer && f.pfnRenderbufferStorage && f.pfnFramebufferRenderbuffer &&
+               f.pfnBlitFramebuffer;
+    return f.bReady;
+}
+
+void sSdlGlFreeTarget(SdlGlTarget & t) {
+    if (t.hFramebuffer) {
+        gtSdlGlFbo.pfnDeleteFramebuffers(1, &t.hFramebuffer);
+    }
+    if (t.hColor) {
+        gtSdlGlFbo.pfnDeleteRenderbuffers(1, &t.hColor);
+    }
+    memset(&t, 0, sizeof(t));
+}
+
+// The target at nWidth x nHeight, made again when its size changed; false when the GL would
+// not make it. Leaves the default framebuffer bound.
+bool sSdlGlSizeTarget(SdlGlTarget & t, int nWidth, int nHeight) {
+    const SdlGlFbo & f = gtSdlGlFbo;
+    if (t.hFramebuffer && t.nWidth == nWidth && t.nHeight == nHeight) {
+        return true;
+    }
+    sSdlGlFreeTarget(t);
+    f.pfnGenRenderbuffers(1, &t.hColor);
+    f.pfnBindRenderbuffer(kGlRenderbuffer, t.hColor);
+    f.pfnRenderbufferStorage(kGlRenderbuffer, kGlRgba8, nWidth, nHeight);
+    f.pfnBindRenderbuffer(kGlRenderbuffer, 0);
+    f.pfnGenFramebuffers(1, &t.hFramebuffer);
+    f.pfnBindFramebuffer(kGlFramebuffer, t.hFramebuffer);
+    f.pfnFramebufferRenderbuffer(kGlFramebuffer, kGlColorAttachment0, kGlRenderbuffer, t.hColor);
+    GLenum nStatus = f.pfnCheckFramebufferStatus(kGlFramebuffer);
+    f.pfnBindFramebuffer(kGlFramebuffer, 0);
+    if (nStatus != kGlFramebufferComplete) {
+        LOGFILE_WriteStringToFile((char *)"OpenGLSDL: *** a %dx%d framebuffer is incomplete (%04x).", nWidth, nHeight,
+                                  (unsigned)nStatus);
+        sSdlGlFreeTarget(t);
+        return false;
+    }
+    t.nWidth = nWidth;
+    t.nHeight = nHeight;
+    return true;
+}
+
+// The renderer's framebuffer at its resolution, bound, with the viewport on it; false (and
+// the default framebuffer) when there is none.
+bool sSdlGlBindScene() {
+    if (!gtSdlGlFbo.bReady || !sSdlGlSizeTarget(gtSdlGlScene, INT_005e9e24, INT_005e9e28)) {
+        return false;
+    }
+    gtSdlGlFbo.pfnBindFramebuffer(kGlFramebuffer, gtSdlGlScene.hFramebuffer);
+    ::glViewport(0, 0, INT_005e9e24, INT_005e9e28);
+    return true;
+}
 
 // Where the renderer's client lands in the drawable, in GL's bottom-up rows; the client itself
 // (the renderer's size from the origin) while Win32Posix has no answer.
@@ -82,47 +202,37 @@ void sSdlGlClientInDrawable(int anViewport[4]) {
     anViewport[3] = INT_005e9e28;
 }
 
-// Sets the viewport to the client's place in the drawable when that moved (or always).
+// Follows the client's place in the drawable when that moved (or always): the rectangle the
+// frame is scaled into at the swap, and the renderer's framebuffer bound again. Without one
+// the viewport itself is that rectangle.
 void sSdlGlFollowWindow(BOOL bAlways) {
     int anViewport[4];
     sSdlGlClientInDrawable(anViewport);
+    bool bScene = sSdlGlBindScene();
     if (!bAlways && memcmp(anViewport, gaSdlGlViewport, sizeof(anViewport)) == 0) {
         return;
     }
-    ::glViewport(anViewport[0], anViewport[1], anViewport[2], anViewport[3]);
+    if (!bScene) {
+        ::glViewport(anViewport[0], anViewport[1], anViewport[2], anViewport[3]);
+    }
     memcpy(gaSdlGlViewport, anViewport, sizeof(gaSdlGlViewport));
 }
 
-// A "shot" step of the run's script (D2_POSIX_SCRIPT): the back buffer's client area, before
-// the swap, as a BMP at the renderer's resolution; a "wshot" step the whole drawable, bars included.
-void sSdlGlTakeShot() {
-    char szShot[1024];
-    int anRect[4];
-    bool bWindow = false;
-    if (Win32Posix_TakeShotRequest(szShot, sizeof(szShot))) {
-        memcpy(anRect, gaSdlGlViewport, sizeof(anRect));
-    } else if (Win32Posix_TakeWindowShotRequest(szShot, sizeof(szShot)) &&
-               SDL_GetWindowSizeInPixels(gpSdlGlWindow, &anRect[2], &anRect[3])) {
-        anRect[0] = 0;
-        anRect[1] = 0;
-        bWindow = true;
-    } else {
-        return;
-    }
-    const int nWidth = anRect[2];
-    const int nHeight = anRect[3];
+// Saves nWidth x nHeight of the bound read framebuffer from (nX, nY) as a BMP of nShotWidth x
+// nShotHeight (scaled nearest-neighbour when that differs).
+void sSdlGlSaveShot(const char * szShot, int nX, int nY, int nWidth, int nHeight, int nShotWidth, int nShotHeight) {
     SDL_Surface * pFrame = SDL_CreateSurface(nWidth, nHeight, SDL_PIXELFORMAT_ARGB8888);
     SDL_Surface * pShot = nullptr;
     if (pFrame) {
         // GL rows run bottom-up: read each into its top-down place. A row is whole words, so
         // the pack alignment the renderer set does not matter.
         for (int nRow = 0; nRow < nHeight; nRow++) {
-            glReadPixels(anRect[0], anRect[1] + nHeight - 1 - nRow, nWidth, 1, GL_BGRA,
-                         GL_UNSIGNED_INT_8_8_8_8_REV, (uint8_t *)pFrame->pixels + (size_t)nRow * pFrame->pitch);
+            glReadPixels(nX, nY + nHeight - 1 - nRow, nWidth, 1, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV,
+                         (uint8_t *)pFrame->pixels + (size_t)nRow * pFrame->pitch);
         }
-        pShot = (bWindow || (nWidth == INT_005e9e24 && nHeight == INT_005e9e28))
+        pShot = (nWidth == nShotWidth && nHeight == nShotHeight)
                     ? pFrame
-                    : SDL_ScaleSurface(pFrame, INT_005e9e24, INT_005e9e28, SDL_SCALEMODE_NEAREST);
+                    : SDL_ScaleSurface(pFrame, nShotWidth, nShotHeight, SDL_SCALEMODE_NEAREST);
     }
     if (!pShot || !SDL_SaveBMP(pShot, szShot)) {
         LOGFILE_WriteStringToFile((char *)"OpenGLSDLSwapBuffers: *** screenshot %s failed. (%s)", szShot, SDL_GetError());
@@ -133,6 +243,74 @@ void sSdlGlTakeShot() {
     if (pFrame) {
         SDL_DestroySurface(pFrame);
     }
+}
+
+// A "shot" step of the run's script (D2_POSIX_SCRIPT): the frame the renderer drew, before
+// the swap, as a BMP at the renderer's resolution.
+void sSdlGlTakeShot() {
+    char szShot[1024];
+    if (!Win32Posix_TakeShotRequest(szShot, sizeof(szShot))) {
+        return;
+    }
+    if (gtSdlGlScene.hFramebuffer) {
+        sSdlGlSaveShot(szShot, 0, 0, gtSdlGlScene.nWidth, gtSdlGlScene.nHeight, INT_005e9e24, INT_005e9e28);
+    } else {
+        sSdlGlSaveShot(szShot, gaSdlGlViewport[0], gaSdlGlViewport[1], gaSdlGlViewport[2], gaSdlGlViewport[3],
+                       INT_005e9e24, INT_005e9e28);
+    }
+}
+
+// A "wshot" step: the whole drawable as it is about to be shown, at its pixel size.
+void sSdlGlTakeWindowShot() {
+    char szShot[1024];
+    int nWidth = 0, nHeight = 0;
+    if (!Win32Posix_TakeWindowShotRequest(szShot, sizeof(szShot)) ||
+        !SDL_GetWindowSizeInPixels(gpSdlGlWindow, &nWidth, &nHeight)) {
+        return;
+    }
+    sSdlGlSaveShot(szShot, 0, 0, nWidth, nHeight, nWidth, nHeight);
+}
+
+// Scales the renderer's frame into the client's place in the default framebuffer, black
+// around it, and leaves the default framebuffer bound for the swap.
+void sSdlGlPresentScene() {
+    const SdlGlFbo & f = gtSdlGlFbo;
+    const int nGameWidth = gtSdlGlScene.nWidth, nGameHeight = gtSdlGlScene.nHeight;
+    const int nX = gaSdlGlViewport[0], nY = gaSdlGlViewport[1];
+    const int nWidth = gaSdlGlViewport[2], nHeight = gaSdlGlViewport[3];
+
+    f.pfnBindFramebuffer(kGlFramebuffer, 0);
+    GLfloat afClear[4];
+    glGetFloatv(GL_COLOR_CLEAR_VALUE, afClear);
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glClearColor(afClear[0], afClear[1], afClear[2], afClear[3]);
+
+    int nMode = Win32Posix_GetScaleMode();
+    int nMultiple = Win32Posix_ScaleMultiple(nGameWidth, nGameHeight, nWidth, nHeight);
+    bool bWhole = nWidth == nGameWidth * nMultiple && nHeight == nGameHeight * nMultiple;
+    GLuint hSource = gtSdlGlScene.hFramebuffer;
+    int nSourceWidth = nGameWidth, nSourceHeight = nGameHeight;
+    if (nMode == kWin32PosixScaleSharp && !bWhole && nMultiple > 1 &&
+        sSdlGlSizeTarget(gtSdlGlPrescaled, nGameWidth * nMultiple, nGameHeight * nMultiple)) {
+        // Sharp: whole blocks first, then the one linear pass to the viewport.
+        f.pfnBindFramebuffer(kGlReadFramebuffer, gtSdlGlScene.hFramebuffer);
+        f.pfnBindFramebuffer(kGlDrawFramebuffer, gtSdlGlPrescaled.hFramebuffer);
+        f.pfnBlitFramebuffer(0, 0, nGameWidth, nGameHeight, 0, 0, gtSdlGlPrescaled.nWidth, gtSdlGlPrescaled.nHeight,
+                             GL_COLOR_BUFFER_BIT, GL_NEAREST);
+        hSource = gtSdlGlPrescaled.hFramebuffer;
+        nSourceWidth = gtSdlGlPrescaled.nWidth;
+        nSourceHeight = gtSdlGlPrescaled.nHeight;
+    }
+    // Integer, or a viewport that is a whole multiple: nearest. Smooth, sharp's second pass,
+    // or sharp with no multiple above 1: linear.
+    bool bNearest = hSource == gtSdlGlScene.hFramebuffer &&
+                    (nMode == kWin32PosixScaleInteger || (nMode == kWin32PosixScaleSharp && bWhole));
+    f.pfnBindFramebuffer(kGlReadFramebuffer, hSource);
+    f.pfnBindFramebuffer(kGlDrawFramebuffer, 0);
+    f.pfnBlitFramebuffer(0, 0, nSourceWidth, nSourceHeight, nX, nY, nX + nWidth, nY + nHeight, GL_COLOR_BUFFER_BIT,
+                         bNearest ? GL_NEAREST : GL_LINEAR);
+    f.pfnBindFramebuffer(kGlFramebuffer, 0);
 }
 
 // Full screen: the resolution (0 640x480, otherwise 800x600) as the reported display mode.
@@ -218,6 +396,9 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     }
     gpSdlGlWindow = pWindow;
     ghSdlGlContext = hContext;
+    if (!sSdlGlLoadFbo()) {
+        LOGFILE_WriteStringToFile((char *)"OpenGLSDLOpenWindow: no framebuffer objects, drawing into the window.");
+    }
 
     // Win32Posix delivers the mouse in client coordinates: the client's origin is 0, 0.
     SHORT_ARRAY_00552b38[0] = 0;
@@ -225,10 +406,14 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     sSdlGlFollowWindow(1);
     int nDrawableWidth = 0, nDrawableHeight = 0;
     SDL_GetWindowSizeInPixels(pWindow, &nDrawableWidth, &nDrawableHeight);
-    LOGFILE_WriteStringToFile((char *)"OpenGLSDLOpenWindow: %dx%d %s, viewport %dx%d at %d,%d of %dx%d.", INT_005e9e24,
-                              INT_005e9e28, (SDL_GetWindowFlags(pWindow) & SDL_WINDOW_FULLSCREEN) ? "full screen" : "windowed",
+    static const char * const kaszScale[] = {"sharp", "integer", "smooth"};
+    int nScale = Win32Posix_GetScaleMode();
+    LOGFILE_WriteStringToFile((char *)"OpenGLSDLOpenWindow: %dx%d %s, viewport %dx%d at %d,%d of %dx%d, %s%s.",
+                              INT_005e9e24, INT_005e9e28,
+                              (SDL_GetWindowFlags(pWindow) & SDL_WINDOW_FULLSCREEN) ? "full screen" : "windowed",
                               gaSdlGlViewport[2], gaSdlGlViewport[3], gaSdlGlViewport[0], gaSdlGlViewport[1],
-                              nDrawableWidth, nDrawableHeight);
+                              nDrawableWidth, nDrawableHeight, nScale >= 0 && nScale <= 2 ? kaszScale[nScale] : "?",
+                              gtSdlGlScene.hFramebuffer ? "" : " (no framebuffer: linear)");
     // What OGL_MacSetRenderer records for an accelerated renderer, and the open resolution.
     DAT_00552b20 = 1;
     DAT_003ce7e8 = nResolution;
@@ -240,8 +425,16 @@ void OGL_MacCloseWindow() {
         return;
     }
     if (SDL_GL_GetCurrentContext() == ghSdlGlContext) {
+        if (gtSdlGlFbo.bReady) {
+            gtSdlGlFbo.pfnBindFramebuffer(kGlFramebuffer, 0);
+            sSdlGlFreeTarget(gtSdlGlPrescaled);
+            sSdlGlFreeTarget(gtSdlGlScene);
+        }
         SDL_GL_MakeCurrent(gpSdlGlWindow, nullptr);
     }
+    memset(&gtSdlGlScene, 0, sizeof(gtSdlGlScene));
+    memset(&gtSdlGlPrescaled, 0, sizeof(gtSdlGlPrescaled));
+    memset(&gtSdlGlFbo, 0, sizeof(gtSdlGlFbo));
     SDL_GL_DestroyContext(ghSdlGlContext);
     ghSdlGlContext = nullptr;
     gpSdlGlWindow = nullptr;
@@ -252,6 +445,10 @@ void OGL_MacSwapBuffers() {
         return;
     }
     sSdlGlTakeShot();
+    if (gtSdlGlScene.hFramebuffer) {
+        sSdlGlPresentScene();
+    }
+    sSdlGlTakeWindowShot();
     SDL_GL_SwapWindow(gpSdlGlWindow);
     sSdlGlFollowWindow(0);
 }

@@ -259,9 +259,86 @@ bool MpqDir_Store(const std::string& sDir) {
     return WritePrivateProfileStringA("Paths", "MpqDir", MpqDirSlot().c_str(), POSIX_SettingsFile()) != 0;
 }
 
+// ---- the picture's scaling (Win32PosixUser.h) ----
+
+namespace {
+
+const char* const kScaleNames[] = {"sharp", "integer", "smooth"};
+
+int ScaleModeByName(const char* szName) {
+    for (int i = 0; i < (int)(sizeof(kScaleNames) / sizeof(kScaleNames[0])); i++) {
+        if (strcasecmp(szName, kScaleNames[i]) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+std::string ScaleIniPath() {
+    return Path_ToWindows(InstallDir() + "/Win32Posix.ini");
+}
+
+// The word after "-scale" on the command line, or empty.
+std::string ScaleArgument() {
+    const char* p = GetCommandLineA();
+    bool bScaleNext = false;
+    while (*p) {
+        while (*p == ' ' || *p == '\t') {
+            p++;
+        }
+        size_t nLen = strcspn(p, " \t");
+        if (!nLen) {
+            break;
+        }
+        if (bScaleNext) {
+            return std::string(p, nLen);
+        }
+        bScaleNext = nLen == 6 && strncasecmp(p, "-scale", 6) == 0;
+        p += nLen;
+    }
+    return std::string();
+}
+
+int& ScaleModeSlot() {
+    static int nMode = [] {
+        std::string sArgument = ScaleArgument();
+        if (!sArgument.empty() && ScaleModeByName(sArgument.c_str()) >= 0) {
+            fprintf(stderr, "Win32Posix: scale %s (the command line)\n", sArgument.c_str());
+            return ScaleModeByName(sArgument.c_str());
+        }
+        const char* szEnv = getenv("D2_SCALE");
+        if (szEnv && ScaleModeByName(szEnv) >= 0) {
+            fprintf(stderr, "Win32Posix: scale %s (D2_SCALE)\n", szEnv);
+            return ScaleModeByName(szEnv);
+        }
+        char szValue[32];
+        if (GetPrivateProfileStringA("Video", "Scale", "", szValue, sizeof(szValue), ScaleIniPath().c_str()) &&
+            ScaleModeByName(szValue) >= 0) {
+            fprintf(stderr, "Win32Posix: scale %s (Win32Posix.ini)\n", szValue);
+            return ScaleModeByName(szValue);
+        }
+        return (int)kWin32PosixScaleSharp;
+    }();
+    return nMode;
+}
+
+}  // namespace
+
 }  // namespace Win32Posix
 
 using namespace Win32Posix;
+
+int Win32Posix_GetScaleMode(void) {
+    return ScaleModeSlot();
+}
+
+BOOL Win32Posix_SetScaleMode(int nMode) {
+    if (nMode < 0 || nMode >= (int)(sizeof(kScaleNames) / sizeof(kScaleNames[0]))) {
+        return FALSE;
+    }
+    ScaleModeSlot() = nMode;
+    return WritePrivateProfileStringA("Video", "Scale", kScaleNames[nMode], ScaleIniPath().c_str()) != 0;
+}
 
 namespace {
 

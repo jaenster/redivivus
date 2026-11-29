@@ -313,7 +313,7 @@ void __stdcall SMEM_ComputePageSize() {
     }
 }
 
-static void __stdcall SMemWriteBlockHeader(uint8_t byFlags, int32_t nExtraBytes, D2FogHeapDescStrc * nHeap, D2FogHeapBlockHdrStrc * pwHeader, int32_t nBlockSize) {
+static void __stdcall SMEM_FillBlockHeaderAndSignatures(uint8_t byFlags, int32_t nExtraBytes, D2FogHeapDescStrc * nHeap, D2FogHeapBlockHdrStrc * pwHeader, int32_t nBlockSize) {
     pwHeader->wBlockSize = (uint16_t)nBlockSize;
     pwHeader->byPadding = (uint8_t)nExtraBytes;
     pwHeader->byFlags = byFlags;
@@ -418,7 +418,7 @@ static void SMemGetBlockDataAndSize(uint8_t * nBlockAddr, int * pnOutDataSize, i
     *pnOutDataSize = static_cast<int>(pwBlockHdr->wBlockSize) - *pnOutHeaderSize;
 }
 
-static BOOL SMemCommitMorePages(int32_t nTargetOffset, D2FogHeapDescStrc * pHeap) {
+static BOOL SMEM_GrowCommitSize(int32_t nTargetOffset, D2FogHeapDescStrc * pHeap) {
     uint32_t dwSize = nTargetOffset - pHeap->nCommitted;
     if (pHeap->nPageAlignMask - 1 & dwSize) {
       dwSize += pHeap->nPageAlignMask - (pHeap->nPageAlignMask - 1 & dwSize);
@@ -723,7 +723,7 @@ static int32_t __stdcall SMemReallocInPlace(D2FogHeapBlockHdrStrc * pBlock, int3
             return 0;
           }
 
-          BVar1 = SMemCommitMorePages(nCurSize, pHeap);
+          BVar1 = SMEM_GrowCommitSize(nCurSize, pHeap);
           if (!BVar1) {
             return 0;
           }
@@ -745,7 +745,7 @@ static int32_t __stdcall SMemReallocInPlace(D2FogHeapBlockHdrStrc * pBlock, int3
       SMEM_CombineFreeBlocks(pHeap);
     }
 
-    SMemWriteBlockHeader(pBlock->byFlags & 0xfe | nLayoutFlag != 0, nUsedSize, pHeap, pBlock, nTotalSize);
+    SMEM_FillBlockHeaderAndSignatures(pBlock->byFlags & 0xfe | nLayoutFlag != 0, nUsedSize, pHeap, pBlock, nTotalSize);
     pHeap->nBytesInUse += nNewSize - nOldSize;
     return 1;
 }
@@ -758,7 +758,7 @@ static void __stdcall SMemShrinkBlock(D2FogHeapBlockHdrStrc * pBlock, int32_t nO
     SMemCalculateAllocationLayout(nNewSize, &nLayoutHigh, &nTotalSize, &nUsedSize, &nLayoutFlag);
     uint8_t byHeaderFlags = pBlock->byFlags & 0xfe | nLayoutFlag != 0;
     SMemCoalesceFreeBlocks(&nTotalSize, pBlock, pHeap, &nUsedSize);
-    SMemWriteBlockHeader(byHeaderFlags, nUsedSize, pHeap, pBlock, nTotalSize);
+    SMEM_FillBlockHeaderAndSignatures(byHeaderFlags, nUsedSize, pHeap, pBlock, nTotalSize);
     pHeap->nBytesInUse += nNewSize - nOldSize;
 }
 
@@ -1392,7 +1392,7 @@ static uint32_t * __stdcall SMEM_AllocateHeapBlock(uint32_t nSize, uint8_t byFla
         pHeap = pActiveHeap;
       }
       if (nNeededTotal > pHeap->nCommitted) {
-        nBlockResult = SMemCommitMorePages(nNeededTotal, pHeap);
+        nBlockResult = SMEM_GrowCommitSize(nNeededTotal, pHeap);
         if (!nBlockResult) {
           return nullptr;
         }
@@ -1404,7 +1404,7 @@ static uint32_t * __stdcall SMEM_AllocateHeapBlock(uint32_t nSize, uint8_t byFla
 
     pHeap->nBytesInUse += nSize;
     pHeap->nAllocCount++;
-    SMemWriteBlockHeader((nBestFit ? 0x10U : 0) | (nIsLargeAlloc ? 4U : 0) | nLayoutHigh != 0 | byFlags, nUsedSize, pHeap, pAllocBlock, nTotalSize);
+    SMEM_FillBlockHeaderAndSignatures((nBestFit ? 0x10U : 0) | (nIsLargeAlloc ? 4U : 0) | nLayoutHigh != 0 | byFlags, nUsedSize, pHeap, pAllocBlock, nTotalSize);
     nPageSize = g_SMemPageSize;
     nBinIndex = 0;
     if (nIsLargeAlloc) {
@@ -1506,7 +1506,7 @@ static uint32_t * __stdcall SMEM_SatisfyAllocRequest(D2FogHeapDescStrc * pHeap, 
     SMEM_FatalError(8, (uint32_t*)pHeap->szName, pHeap->nSourceLine);
 }
 
-static uint32_t * __stdcall SMemReallocCore(int * pnLockIndex, D2FogHeapDescStrc * pHeap, void * pOldObject, D2FogHeapBlockHdrStrc * pBlock, uint8_t byFlags, uint32_t nNewSize) {
+static uint32_t * __stdcall SMEM_SatisfyReAllocRequest(int * pnLockIndex, D2FogHeapDescStrc * pHeap, void * pOldObject, D2FogHeapBlockHdrStrc * pBlock, uint8_t byFlags, uint32_t nNewSize) {
     void* pNewObject;
     int nHeaderOffset;
     uint32_t nOldSize;
@@ -1687,7 +1687,7 @@ uint32_t * __stdcall SMemHeapReAlloc(uint32_t nHeapId, uint32_t dwAllocFlags, ui
 #endif
 
         pHeap = SMEM_LockHeapByBlockPtr(&nHeapId, pBlockHeader);
-        pResult = SMemReallocCore((int*)&nHeapId, pHeap, pResult, pBlockHeader, (uint8_t)dwAllocFlags, nAllocSize);
+        pResult = SMEM_SatisfyReAllocRequest((int*)&nHeapId, pHeap, pResult, pBlockHeader, (uint8_t)dwAllocFlags, nAllocSize);
         SMEM_UnlockHeap((int*)&nHeapId);
         return pResult;
       }
@@ -1720,7 +1720,7 @@ void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, char * szSourceFile,
         }
 
         pHeap = SMEM_LockHeapByBlockPtr((uint32_t*)&nSourceFile, pBlockHdr);
-        pResult = SMemReallocCore((int*)&nSourceFile, pHeap, pBlock, pBlockHdr, (uint8_t)dwFlags, nSize);
+        pResult = SMEM_SatisfyReAllocRequest((int*)&nSourceFile, pHeap, pBlock, pBlockHdr, (uint8_t)dwFlags, nSize);
         if (nSourceFile != -1) {
           /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(DebugMemoryCriticalSection + nSourceFile);
         }

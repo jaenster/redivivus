@@ -506,7 +506,7 @@ void Storm::Source::SFile::SFileEnableSeekOptimization(BOOL bEnable) {
 }
 
 static void SFILE_ConvertRelativePathName(const char* szFileName, char* szOutPath, int32_t bStripDir);
-static uint32_t SFILE_FindFileOnDisk(const char* szFileName, uint32_t dwFlags, char* szOutPath);
+static uint32_t SFILE_CheckFileExistsOnDisk(const char* szFileName, uint32_t dwFlags, char* szOutPath);
 static D2MPQBlockEntryStrc* GetFileBlockEntry(D2ArchiveStrc* pArchive, const char* szFileName, uint32_t dwFlags,
                                               D2ArchiveStrc** ppArchiveOut);
 static int SFILE_GetHashTableIndex(uint32_t nUnused, const char* szFileName, D2ArchiveStrc* pArchive,
@@ -522,7 +522,7 @@ int SFileFileExistsEx(D2ArchiveStrc* pArchive, const char* szFileName, uint32_t 
     }
     SFILE_LOCK();
     SFILE_InitCryptTable();
-    if ((dwFlags & 3) == 0 || SFILE_FindFileOnDisk(szFileName, dwFlags, szDiskPath) == 0) {
+    if ((dwFlags & 3) == 0 || SFILE_CheckFileExistsOnDisk(szFileName, dwFlags, szDiskPath) == 0) {
         nResult = GetFileBlockEntry(pArchive, szFileName, dwFlags, NULL) != NULL;
     } else {
         nResult = 2;
@@ -552,7 +552,7 @@ static void SFILE_InitCryptTable(void) {
 }
 
 // 1.14d mac: 0001387f
-static uint32_t SFILE_FindFileOnDisk(const char* szFileName, uint32_t dwFlags, char* szOutPath) {
+static uint32_t SFILE_CheckFileExistsOnDisk(const char* szFileName, uint32_t dwFlags, char* szOutPath) {
     uint32_t nFound = 0;
     if ((dwFlags & 3) != 0) {
         if (dwFlags & 2) {
@@ -1086,7 +1086,7 @@ int Storm::Source::SFile::SFileOpenFileEx(D2ArchiveStrc* hArchive, const char* s
             SFILE_InitCryptTable();
             bool bFromArchive = true;
             if ((dwFlags & 3) != 0) {
-                if (SFILE_FindFileOnDisk(szFileName, dwFlags, szDiskPath) == 0) {
+                if (SFILE_CheckFileExistsOnDisk(szFileName, dwFlags, szDiskPath) == 0) {
                     bFromArchive = true;
                 } else {
                     HANDLE hDisk = CreateFile(szDiskPath, 0x80000000, 1, 0, 3, 0x8000000, 0);
@@ -1405,7 +1405,7 @@ static D2StormAsyncOpStrc* IssueRequest(D2MPQFileStrc* pFile, uint32_t nFileOffs
                                               uint32_t nBytesToRead, int32_t nTimeoutMs, int32_t nPriority,
                                               HANDLE hCompletionEvent, BOOL bAutoFree, BOOL bQueueImmediately,
                                               void* pCompletion);
-static uint32_t SFILE_InternalReadFile(uint32_t nUnused, uint32_t nOffset, D2MPQFileStrc* pFile,
+static uint32_t SFILE_InternalReadUnaligned(uint32_t nUnused, uint32_t nOffset, D2MPQFileStrc* pFile,
                                              void* pDestination, uint32_t nBytes);
 
 // 1.14d mac: 00012ac1
@@ -1490,7 +1490,7 @@ int Storm::Source::SFile::SFileReadFileEx2(D2MPQFileStrc* hFile, void* pBuffer, 
     uint32_t nOffset = *pPos;
     D2ArchiveStrc* pArchive = hFile->pArchive;
     if (hFile->hFile == 0 && pArchive->nArchiveType == 0) {
-        nReadLen = SFILE_InternalReadFile(nReadLen, nOffset, hFile, pReadBase, nReadLen);
+        nReadLen = SFILE_InternalReadUnaligned(nReadLen, nOffset, hFile, pReadBase, nReadLen);
         if (hFile->bChecksumEnabled != 0 && hFile->nChecksumState == 2 &&
             hFile->nExpectedFileSize == hFile->pBlockEntry->dwFileSize) {
             STORM_Crc32(NULL, 0, &hFile->dwComputedCRC, 4);
@@ -1661,7 +1661,7 @@ static D2StormAsyncOpStrc* IssueRequest(D2MPQFileStrc* pFile, uint32_t nFileOffs
 // Reads from an archive file the sector way: the unaligned head and tail through the
 // archive's one-sector cache, the aligned middle straight into the destination; the file's
 // CRC runs along while the reads are in order.
-static uint32_t SFILE_InternalReadFile(uint32_t nUnused, uint32_t nOffset, D2MPQFileStrc* pFile,
+static uint32_t SFILE_InternalReadUnaligned(uint32_t nUnused, uint32_t nOffset, D2MPQFileStrc* pFile,
                                              void* pDestination, uint32_t nBytes) {
     uint8_t* pOutput = (uint8_t*)pDestination;
     uint32_t nFileSize = pFile->pBlockEntry->dwFileSize;
@@ -2392,7 +2392,7 @@ static DWORD SFILE_CdThreadProc(LPVOID pParam) {
                 } else {
                     D2MPQFileStrc* pFile = pCurrent->pFile;
                     if (pFile->hFile == 0) {
-                        uint32_t nRead = SFILE_InternalReadFile((uint32_t)(uintptr_t)pDest, pCurrent->nFilePos, pFile,
+                        uint32_t nRead = SFILE_InternalReadUnaligned((uint32_t)(uintptr_t)pDest, pCurrent->nFilePos, pFile,
                                                                 pDest, pCurrent->nBytesToRead);
                         pCurrent = s_pCurrentRequest;
                         pCurrent->nChunkBytesRead = nRead;

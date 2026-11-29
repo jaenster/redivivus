@@ -6072,9 +6072,20 @@ void __stdcall GetAndDispatchAllPossible() {
 #if !defined(_WIN32) && D2_MAC_CARBON
     MAC_ProcessEvents();
 #endif
+#if D2_BACKEND_POSIX
+    // Win32Posix's video players end on a waiting close and leave it queued (Windows' D2DDraw
+    // player takes the WM_QUIT itself and exits). Dispatched here, the close posts WM_QUIT
+    // (D2Win's WndProc), which this drain drops: post it again after the drain, so the
+    // videos that follow end and the menu's MessagePump stops on it.
+    BOOL bQuit = 0;
+#endif
     while (PeekMessageA(&msg, (HWND)0x0, 0, 0, 1)) {
       switch (msg.message) {
         case 0x12:
+#if D2_BACKEND_POSIX
+          bQuit = 1;
+          break;
+#endif
         case 0x102:
         case 0x201:
         case 0x202:
@@ -6089,6 +6100,11 @@ void __stdcall GetAndDispatchAllPossible() {
           break;
       }
     }
+#if D2_BACKEND_POSIX
+    if (bQuit) {
+      PostQuitMessage(0);
+    }
+#endif
 }
 
 // 1.14d mac: 002ca053

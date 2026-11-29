@@ -54,7 +54,7 @@
       ]
     },
     {
-      "name": "SSIG_FindSignatureMarker",
+      "name": "Signature_HasMagic",
       "address": "0041d340",
       "lines": [
         {
@@ -64,7 +64,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSIG_FindSignatureMarker"
+        "Signature_HasMagic"
       ],
       "usedTypes": [
         "int32_t",
@@ -293,7 +293,7 @@
       "calledFunctions": [
         "SSIG_HashData",
         "SSignatureGenerate",
-        "SSIG_FindSignatureMarker",
+        "Signature_HasMagic",
         "SMemFill",
         "SMemCopy",
         "SSIG_InitRSAPair",

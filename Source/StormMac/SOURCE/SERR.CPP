@@ -455,7 +455,7 @@ uint32_t SErrGetErrorStr(uint32_t dwErrCode, char* szBuffer, size_t nBufferSize)
 
 // 1.14d mac: 00010d65
 // A formatted line and CRLF to the log file.
-void SERR_WriteLogLineF(HANDLE hFile, const char* szFormat, ...) {
+void SERR_WriteLine(HANDLE hFile, const char* szFormat, ...) {
     char szBuffer[2048];
     va_list tArgs;
     DWORD nWritten;
@@ -528,7 +528,7 @@ static void WriteErrorLog(const char* pszText) {
     SStrPack(szPath, szFileName, 0x104);
     HANDLE hFile = CreateFile(szPath, 0x40000000, 3, 0, 2, 0x80, 0);
     if (hFile != 0) {
-        LogComputerInfoHeader(1, (void (*)(void*, const char*, ...))SERR_WriteLogLineF, (void*)hFile, "Error", aLocalTime);
+        LogComputerInfoHeader(1, (void (*)(void*, const char*, ...))SERR_WriteLine, (void*)hFile, "Error", aLocalTime);
         SERR_WriteLogTextCRLF(hFile, pszText);
         if (g_pfnErrorLogExtraInfo != NULL) {
             // a run-time sized array: 1.14d moves esp down 0x1450 here (lea esi, [ebx - 0x1450]; mov esp, esi)

@@ -423,11 +423,11 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00411910	00411994	Storm::Source::SMem::SMEM_CheckValidBlock	Source/Storm/Source/SMem	sourcemap	54	54	0	1.000	MATCH		132	0
 004119b0	00411a15	Storm::Source::SMem::SMemCalculateAllocationLayout	Source/Storm/Source/SMem	sourcemap	36	36	0	1.000	MATCH	2 refs unverified	101	0
 00411a20	00411a50	Storm::Source::SMem::SMEM_ComputePageSize	Source/Storm/Source/SMem	sourcemap	18	18	0	1.000	MATCH	2 refs unverified	48	0
-00411a50	00411a79	Storm::Source::SMem::SMemWriteBlockHeader	Source/Storm/Source/SMem	sourcemap	16	16	0	1.000	MATCH		41	0
+00411a50	00411a79	Storm::Source::SMem::SMEM_FillBlockHeaderAndSignatures	Source/Storm/Source/SMem	sourcemap	16	16	0	1.000	MATCH		41	0
 00411a80	00411a95	Storm::Source::SMem::SMEM_FreeHeap	Source/Storm/Source/SMem	sourcemap	8	8	0	1.000	MATCH		21	0
 00411aa0	00411b8f	Storm::Source::SMem::SMEM_FreeHeapBlock	Source/Storm/Source/SMem	sourcemap	81	79	0	0.438	OUR-2		116	99
 00411b90	00411bc1	Storm::Source::SMem::SMemGetBlockDataAndSize	Source/Storm/Source/SMem	sourcemap	19	19	0	1.000	MATCH		49	0
-00411bd0	00411c15	Storm::Source::SMem::SMemCommitMorePages	Source/Storm/Source/SMem	sourcemap	30	30	0	1.000	MATCH		69	0
+00411bd0	00411c15	Storm::Source::SMem::SMEM_GrowCommitSize	Source/Storm/Source/SMem	sourcemap	30	30	0	1.000	MATCH		69	0
 00411c20	00411c63	Storm::Source::SMem::SMEM_SatisfyFreeRequest	Source/Storm/Source/SMem	sourcemap	25	25	0	1.000	MATCH	1 refs unverified	67	0
 00411c70	00411ccf	Storm::Source::SMem::SMemCoalesceFreeBlocks	Source/Storm/Source/SMem	sourcemap	38	38	0	1.000	MATCH		95	0
 00411cd0	00411d31	Storm::Source::SMem::SMemInitialize	Source/Storm/Source/SMem	sourcemap	28	28	0	1.000	MATCH	5 refs unverified	97	0
@@ -451,7 +451,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00412b10	00412b9f	Storm::Source::SMem::SMemHeapSize	Source/Storm/Source/SMem	sourcemap	55	55	0	1.000	MATCH	2 refs unverified	143	0
 00412ba0	00412e37	Storm::Source::SMem::SMEM_AllocateHeapBlock	Source/Storm/Source/SMem	sourcemap	239	233	0	0.453	OUR-6		309	212
 00412e40	00412f2c	Storm::Source::SMem::SMEM_SatisfyAllocRequest	Source/Storm/Source/SMem	sourcemap	77	78	0	0.697	OUR+1		160	6
-00412f30	0041301a	Storm::Source::SMem::SMemReallocCore	Source/Storm/Source/SMem	sourcemap	103	103	191	0.825	INSN_COUNT_MATCH	10 refs differ; 1 refs unverified	215	4
+00412f30	0041301a	Storm::Source::SMem::SMEM_SatisfyReAllocRequest	Source/Storm/Source/SMem	sourcemap	103	103	191	0.825	INSN_COUNT_MATCH	10 refs differ; 1 refs unverified	215	4
 00413020	004130f2	Storm::Source::SMem::SMemAlloc	Source/Storm/Source/SMem	sourcemap	69	72	0	0.582	OUR+3		147	46
 00413100	00413247	Storm::Source::SMem::SMemDumpState	Source/Storm/Source/SMem	sourcemap	101	99	0	0.850	OUR-2		296	24
 00413250	0041330c	Storm::Source::SMem::SMemHeapAlloc	Source/Storm/Source/SMem	sourcemap	61	61	0	1.000	MATCH	6 refs unverified	188	0
@@ -466,23 +466,23 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00413740	00413741	Fog::Src::LogManager::LOGMANAGER_UnwindDestructor_NoOp_Unref_00413740	Source/Fog/Src/LogManager	sourcemap	1	1	0	1.000	MATCH		1	0
 00413750	004137f2	Storm::Source::SSTR::SStrLen	Source/Storm/Source/SSTR	sourcemap	72	72	0	1.000	MATCH	1 refs unverified	162	0
 00413800	004139f6	Storm::Source::SSTR::SStrPack	Source/Storm/Source/SSTR	sourcemap	186	195	0	0.226	OUR+9		110	117
-00413a00	00413a31	Storm::Source::SSTR::D2vsprintf	Source/Storm/Source/SSTR	sourcemap	21	21	0	1.000	MATCH		49	0
+00413a00	00413a31	Storm::Source::SSTR::SSTR_ISStrVPrintf	Source/Storm/Source/SSTR	sourcemap	21	21	0	1.000	MATCH		49	0
 00413a40	00413a76	Storm::Source::SSTR::SStrPrintf	Source/Storm/Source/SSTR	sourcemap	27	27	0	1.000	MATCH		54	0
 00413a80	00413ab6	Storm::Source::SSTR::SStrVPrintf	Source/Storm/Source/SSTR	sourcemap	27	27	0	1.000	MATCH		54	0
 00413ac0	00413b2a	Storm::Source::SSTR::SStrToInt	Source/Storm/Source/SSTR	sourcemap	44	44	0	1.000	MATCH		106	0
 00413b30	00413b7d	Storm::Source::SSTR::SStrToUnsigned	Source/Storm/Source/SSTR	sourcemap	30	30	0	1.000	MATCH		77	0
 00413b80	00413cde	Storm::Source::SSTR::SStrTokenize	Source/Storm/Source/SSTR	sourcemap	141	143	0	0.303	OUR+2		112	90
 00413ce0	00413db8	Storm::Source::SSTR::SStrHash	Source/Storm/Source/SSTR	sourcemap	79	79	0	1.000	MATCH	4 refs unverified	216	0
-00413dc0	00413f2f	Storm::Source::SSTR::SSTR_HashString64	Source/Storm/Source/SSTR	sourcemap	131	162	0	0.177	OUR+31		66	83
+00413dc0	00413f2f	Storm::Source::SSTR::SStrHash64	Source/Storm/Source/SSTR	sourcemap	131	162	0	0.177	OUR+31		66	83
 00413f30	00414144	Storm::Source::SSTR::SSTR_bjhash	Source/Storm/Source/SSTR	sourcemap	189	189	0	1.000	MATCH		487	0
 00414150	004141d3	Storm::Source::SSTR::SStrHashHT	Source/Storm/Source/SSTR	sourcemap	44	44	0	1.000	MATCH	1 refs unverified	124	0
 004141e0	004141f3	Storm::Source::SSTR::SStrUpper	Source/Storm/Source/SSTR	sourcemap	8	8	0	1.000	MATCH		19	0
 00414200	00414213	Storm::Source::SSTR::SStrLower	Source/Storm/Source/SSTR	sourcemap	8	8	0	1.000	MATCH		19	0
 00414220	00414252	Storm::Source::SSTR::_Pow_int	Source/Storm/Source/SSTR	sourcemap	25	25	0	1.000	MATCH		50	0
 00414260	00414293	Storm::Source::SSTR::SSTR_PowDoubleInt	Source/Storm/Source/SSTR	sourcemap	27	27	0	1.000	MATCH		51	0
-004142a0	00414303	Storm::Source::SSTR::SSTR_InitPow10Table	Source/Storm/Source/SSTR	sourcemap	44	49	0	0.409	OUR+5		44	36
+004142a0	00414303	Storm::Source::SSTR::SSTR_InitializeFloatDigits	Source/Storm/Source/SSTR	sourcemap	44	49	0	0.409	OUR+5		44	36
 00414310	0041435f	Storm::Source::SSTR::SStrDup	Source/Storm/Source/SSTR	sourcemap	36	36	0	1.000	MATCH		79	0
-00414360	00414370	Storm::Source::SSTR::SSTR_InitConversionTables	Source/Storm/Source/SSTR	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	16	0
+00414360	00414370	Storm::Source::SSTR::SStrInitialize	Source/Storm/Source/SSTR	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	16	0
 00414370	004144a1	Storm::Source::SSTR::SStrToInt64	Source/Storm/Source/SSTR	sourcemap	125	143	0	0.306	OUR+18		113	118
 004144c0	004146e3	Storm::Source::SSTR::SStrToDouble	Source/Storm/Source/SSTR	sourcemap	215	225	0	0.450	OUR+10		304	154
 004146f0	00414926	Storm::Source::SSTR::SStrToFloat	Source/Storm/Source/SSTR	sourcemap	223	224	0	0.362	OUR+1		231	170
@@ -517,14 +517,14 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004157c0	004158db	Storm::Source::SFile::SFILE_HandleAsyncReadError	Source/Storm/Source/SFile	sourcemap	108	107	0	0.744	OUR-1		197	31
 004158e0	00415921	Storm::Source::SFile::SFILE_BuildDefaultBasePath	Source/Storm/Source/SFile	sourcemap	17	17	0	1.000	MATCH	3 refs unverified	65	0
 00415930	00415938	Storm::Source::SFile::SFILE_CheckArchiveHandle	Source/Storm/Source/SFile	sourcemap	3	3	0	1.000	MATCH		8	0
-00415940	00415950	Storm::Source::SFile::SFILE_FileExistsOnDisk	Source/Storm/Source/SFile	sourcemap	6	6	0	1.000	MATCH		16	0
+00415940	00415950	Storm::Source::SFile::SFILE_CheckFileExists	Source/Storm/Source/SFile	sourcemap	6	6	0	1.000	MATCH		16	0
 00415950	00415958	Storm::Source::SFile::SFILE_CheckFileHandle	Source/Storm/Source/SFile	sourcemap	3	3	0	1.000	MATCH		8	0
 00415960	00415a7e	Storm::Source::SFile::SFILE_CheckForCdRom	Source/Storm/Source/SFile	sourcemap	87	87	0	1.000	MATCH	1 refs unverified	286	0
 00415a80	00415af7	Storm::Source::SFile::SFILE_ConvertRelativePathName	Source/Storm/Source/SFile	sourcemap	38	38	0	1.000	MATCH	3 refs unverified	119	0
-00415b00	00415b86	Storm::Source::SFile::SFILE_FindFileOnDisk	Source/Storm/Source/SFile	sourcemap	53	45	0	0.673	OUR-8		92	10
-00415b90	00415ba4	Storm::Source::SFile::SFILE_EnsureHashSource	Source/Storm/Source/SFile	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	20	0
+00415b00	00415b86	Storm::Source::SFile::SFILE_CheckFileExistsOnDisk	Source/Storm/Source/SFile	sourcemap	53	45	0	0.673	OUR-8		92	10
+00415b90	00415ba4	Storm::Source::SFile::SFILE_Initialize	Source/Storm/Source/SFile	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	20	0
 00415bb0	00415d4e	Storm::Source::SFile::SFileAuthenticateArchiveEx	Source/Storm/Source/SFile	sourcemap	130	130	0	1.000	MATCH	4 refs unverified	408	0
-00415d50	00415eb9	Storm::Source::SFile::SFILE_ComputeFileHash	Source/Storm/Source/SFile	sourcemap	130	130	0	1.000	MATCH	4 refs unverified	361	0
+00415d50	00415eb9	Storm::Source::SFile::SFileCalcFileCrc	Source/Storm/Source/SFile	sourcemap	130	130	0	1.000	MATCH	4 refs unverified	361	0
 00415ec0	00415ed8	Storm::Source::SFile::SFileRegisterLoadNotifyProc	Source/Storm/Source/SFile	sourcemap	8	8	0	1.000	MATCH	2 refs unverified	24	0
 00415ee0	00415f0a	Storm::Source::SFile::SFileDdaInitialize	Source/Storm/Source/SFile	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	42	0
 00415f10	00415f62	Storm::Source::SFile::SFILE_SetArchivePriority	Source/Storm/Source/SFile	sourcemap	24	24	0	1.000	MATCH	2 refs unverified	82	0
@@ -631,11 +631,11 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00417e30	00417e50	Storm::Source::SFile::SFILE_CompareFileRecord3	Source/Storm/Source/SFile	sourcemap	14	14	0	1.000	MATCH		32	0
 00417e50	00417e82	Storm::Source::SFile::LINKEDLIST_UnlinkSelf_Unref_00417e50	Source/Storm/Source/SFile	sourcemap	20	20	0	1.000	MATCH		50	0
 00417e90	00417ed2	Storm::Source::SFile::TSList_UnlinkNode_00417e90	Source/Storm/Source/SFile	sourcemap	27	27	0	1.000	MATCH		66	0
-00417f10	0041813c	Storm::Source::SFile::SFILE_SearchFileInArchives	Source/Storm/Source/SFile	sourcemap	177	189	0	0.628	OUR+12		361	117
+00417f10	0041813c	Storm::Source::SFile::SFILE_GetFileBlockEntry	Source/Storm/Source/SFile	sourcemap	177	189	0	0.628	OUR+12		361	117
 00418140	004181e9	Storm::Source::SFile::SFileDdaGetPos	Source/Storm/Source/SFile	sourcemap	62	59	0	0.645	OUR-3		106	7
 004181f0	004182cf	Storm::Source::SFile::SFileDdaGetVolume	Source/Storm/Source/SFile	sourcemap	79	79	0	1.000	MATCH	5 refs unverified	223	0
 004182d0	0041838b	Storm::Source::SFile::SFileDdaSetVolume	Source/Storm/Source/SFile	sourcemap	64	64	0	1.000	MATCH	5 refs unverified	187	0
-00418390	004183ec	Storm::Source::SFile::SFILE_OpenFileInternal	Source/Storm/Source/SFile	sourcemap	36	36	0	1.000	MATCH	2 refs unverified	92	0
+00418390	004183ec	Storm::Source::SFile::SFileFileExistsEx	Source/Storm/Source/SFile	sourcemap	36	36	0	1.000	MATCH	2 refs unverified	92	0
 004183f0	00418422	Storm::Source::SFile::SFILE_CloseAllOpenFiles1_Unref_004183f0	Source/Storm/Source/SFile	sourcemap	20	20	0	1.000	MATCH		50	0
 00418430	00418462	Storm::Source::SFile::SFILE_CloseAllOpenFiles1_Unref_00418430	Source/Storm/Source/SFile	sourcemap	20	20	0	1.000	MATCH		50	0
 00418470	00418490	Storm::Source::SFile::Unreferenced_00418470	Source/Storm/Source/SFile	sourcemap	9	9	0	1.000	MATCH		32	0
@@ -664,7 +664,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00418a40	00418a50	Storm::Source::SFile::Unreferenced_00418a40	Source/Storm/Source/SFile	sourcemap	4	4	0	1.000	MATCH		16	0
 00418a50	00418b20	Storm::Source::SFile::SFILE_FreeArchiveRecord	Source/Storm/Source/SFile	sourcemap	64	64	0	1.000	MATCH		208	0
 00418b20	00418b4b	Storm::Source::SFile::SFILE_FreeArchiveRecord1	Source/Storm/Source/SFile	sourcemap	18	18	0	1.000	MATCH		43	0
-00418b50	00418b7e	Storm::Source::SFile::SFILE_GetOpenFlags	Source/Storm/Source/SFile	sourcemap	16	14	0	0.533	OUR-2		20	14
+00418b50	00418b7e	Storm::Source::SFile::SFILE_BuildDefaultOpenFlags	Source/Storm/Source/SFile	sourcemap	16	14	0	0.533	OUR-2		20	14
 00418b80	00418b98	Storm::Source::SFile::SFILE_CloseArchiveByName	Source/Storm/Source/SFile	sourcemap	10	10	0	1.000	MATCH		24	0
 00418ba0	00418bd2	Storm::Source::SFile::SFILE_CloseAllOpenFiles1_Unref_00418ba0	Source/Storm/Source/SFile	sourcemap	20	20	0	1.000	MATCH		50	0
 00418be0	00418c12	Storm::Source::SFile::SFILE_CloseAllOpenFiles1	Source/Storm/Source/SFile	sourcemap	20	20	0	1.000	MATCH		50	0
@@ -710,7 +710,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0041a110	0041a2b7	Storm::Source::SFile::SFileDestroy	Source/Storm/Source/SFile	sourcemap	124	138	0	0.809	OUR+14		377	20
 0041a2c0	0041a300	Storm::Source::SFile::SFILE_DeleteAsyncRequestGetNext	Source/Storm/Source/SFile	sourcemap	28	28	0	0.964	MATCH	1 refs unverified	64	0
 0041a300	0041a442	Storm::Source::SFile::SFILE_CancelRequest	Source/Storm/Source/SFile	sourcemap	112	111	0	0.484	OUR-1		174	100
-0041a450	0041a54f	Storm::Source::SFile::SFILE_SelectAsyncRequest	Source/Storm/Source/SFile	sourcemap	92	85	0	0.508	OUR-7		151	75
+0041a450	0041a54f	Storm::Source::SFile::SFILE_CheckRequests	Source/Storm/Source/SFile	sourcemap	92	85	0	0.508	OUR-7		151	75
 0041a550	0041a876	Storm::Source::SFile::SFILE_CdThreadProc	Source/Storm/Source/SFile	sourcemap	246	245	0	0.794	OUR-1		684	74
 0041a880	0041a8c3	Storm::Source::SFile::SFILE_CreateCdThread	Source/Storm/Source/SFile	sourcemap	20	20	0	1.000	MATCH	4 refs unverified	67	0
 0041a8d0	0041a8ed	Storm::Source::SFile::Unreferenced_0041a8d0	Source/Storm/Source/SFile	sourcemap	12	12	0	1.000	MATCH	2 refs unverified	29	0
@@ -794,7 +794,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0041d300	0041d319	Storm::Source::SMem::SMemZero	Source/Storm/Source/SMem	sourcemap	11	11	0	1.000	MATCH		25	0
 0041d320	0041d32d	Storm::Source::SSignature::SSIG_InitBigNum	Source/Storm/Source/SSignature	sourcemap	7	7	0	1.000	MATCH		13	0
 0041d330	0041d339	Storm::Source::SSignature::SSIG_FreeBigNum	Source/Storm/Source/SSignature	sourcemap	4	4	0	1.000	MATCH		9	0
-0041d340	0041d36e	Storm::Source::SSignature::SSIG_FindSignatureMarker	Source/Storm/Source/SSignature	sourcemap	18	18	0	1.000	MATCH		46	0
+0041d340	0041d36e	Storm::Source::SSignature::Signature_HasMagic	Source/Storm/Source/SSignature	sourcemap	18	18	0	1.000	MATCH		46	0
 0041d370	0041d3ae	Storm::Source::SSignature::SSIG_HashData	Source/Storm/Source/SSignature	sourcemap	22	24	0	0.826	OUR+2		57	5
 0041d3b0	0041d40f	Storm::Source::SSignature::SSignatureVerifyStream_Begin	Source/Storm/Source/SSignature	sourcemap	37	37	0	1.000	MATCH		95	0
 0041d410	0041d414	Storm::Source::SSignature::SSignatureVerifyStream_GetSignatureLength	Source/Storm/Source/SSignature	sourcemap	2	2	0	1.000	MATCH		4	0
@@ -14944,11 +14944,11 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006c6e70	006c6fff	Storm::Source::SBMP::SBmpAllocLoadImage	Source/Storm/Source/SBMP	sourcemap	159	159	0	1.000	MATCH		399	0
 006c7000	006c7026	Storm::Source::SBMP::SBmpSaveImage	Source/Storm/Source/SBMP	sourcemap	18	18	0	1.000	MATCH		38	0
 006c7030	006c712b	Storm::Source::SSTR::UTF16_CalculateUTF8Length	Source/Storm/Source/SSTR	sourcemap	82	82	0	1.000	MATCH		245	0
-006c7130	006c72f0	Storm::Source::SSTR::UTF16_ToUTF8	Source/Storm/Source/SSTR	sourcemap	140	142	0	0.447	OUR+2		216	153
+006c7130	006c72f0	Storm::Source::SSTR::SUniConvertUTF16to8	Source/Storm/Source/SSTR	sourcemap	140	142	0	0.447	OUR+2		216	153
 006c72f0	006c740c	Storm::Source::SSTR::UTF8_CalculateUTF16Length	Source/Storm/Source/SSTR	sourcemap	88	88	0	1.000	MATCH	2 refs unverified	257	0
 006c7410	006c75a8	Storm::Source::SSTR::UTF8_ToUTF16	Source/Storm/Source/SSTR	sourcemap	120	119	0	0.117	OUR-1		32	183
 006c75b0	006c76bb	Storm::Source::SSTR::UTF8_DecodeNextChar	Source/Storm/Source/SSTR	sourcemap	108	108	0	1.000	MATCH		267	0
-006c76c0	006c778f	Storm::Source::SSTR::UTF8_EncodeChar	Source/Storm/Source/SSTR	sourcemap	70	70	0	1.000	MATCH		207	0
+006c76c0	006c778f	Storm::Source::SSTR::SUniSPutUTF8	Source/Storm/Source/SSTR	sourcemap	70	70	0	1.000	MATCH		207	0
 006c7790	006c77aa	Storm::Source::SSTR::UTF8_AdvanceToCharBoundary	Source/Storm/Source/SSTR	sourcemap	12	12	0	1.000	MATCH		26	0
 006c77b0	006c77c7	Storm::Source::SSTR::UTF8_StepBackOneChar	Source/Storm/Source/SSTR	sourcemap	10	1	0	0.182	OUR-9		3	0
 006c77d0	006c77ec	Storm::Source::SSTR::UTF8_StepForwardOneChar	Source/Storm/Source/SSTR	sourcemap	11	1	0	0.167	OUR-10		3	0

@@ -117,7 +117,7 @@ extern uint32_t gbCompressionDebugOutput;
 static SLogRecord* LockLog(uint32_t nHandle, uint32_t* pnSlotOut, int32_t bAllocate);
 static void SLOG_FlushLog(SLogRecord* pLog);
 static BOOL OpenLogFile(const char* szFileName, HANDLE* pnFileHandle, uint32_t dwFlags);
-static BOOL SLOG_EnsureFileOpen(SLogRecord* pLog);
+static BOOL SLOG_PrepareLog(SLogRecord* pLog);
 static void SLOG_OutputTime(SLogRecord* pLog, int32_t bHasData);
 static void SLOG_WriteIndentSpaces(SLogRecord* pLog);
 static int STORM_GetMacPathPrefixLength(char* szPath);
@@ -337,7 +337,7 @@ void SLogDump(uint32_t nHandle, const uint8_t* pData, uint32_t nLength) {
     if (!pLog) {
         return;
     }
-    if (SLOG_EnsureFileOpen(pLog)) {
+    if (SLOG_PrepareLog(pLog)) {
         for (uint32_t nRow = 0; nRow < nLength; nRow += 8) {
             SLOG_OutputTime(pLog, 0);
             SLOG_WriteIndentSpaces(pLog);
@@ -389,7 +389,7 @@ void SLogDump(uint32_t nHandle, const uint8_t* pData, uint32_t nLength) {
 
 // 1.14d mac: 00018659
 // Opens the record's file when it has none; failing, the record forgets its name.
-static BOOL SLOG_EnsureFileOpen(SLogRecord* pLog) {
+static BOOL SLOG_PrepareLog(SLogRecord* pLog) {
     BOOL bResult = 1;
     if (pLog->hFile == 0) {
         if (!OpenLogFile(pLog->szFileName, &pLog->hFile, pLog->dwFlags)) {
@@ -496,7 +496,7 @@ void SLogPend(uint32_t nHandle, const char* szFormat, va_list pArgList) {
     if (!pLog) {
         return;
     }
-    if (SLOG_EnsureFileOpen(pLog)) {
+    if (SLOG_PrepareLog(pLog)) {
         SLOG_OutputTime(pLog, 1);
         SLOG_WriteIndentSpaces(pLog);
         vsprintf(pLog->acBuffer + pLog->nUsed, szFormat, pArgList);

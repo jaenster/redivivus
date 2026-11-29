@@ -293,7 +293,9 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     int height;
     CGRect local_9c;
     GDHandle hDisplayDevice;
-    int aiStack_80[19];
+    // The AGL attribute list is one GLint[20] at frame -0x84 (80 bytes); a scalar and a
+    // separate array let the compiler place the tail anywhere.
+    GLint aPixelAttribs[20];
     HIRect local_34;
     CGRect local_24;
     uint8_t* puVar1;
@@ -331,29 +333,28 @@ BOOL OGL_MacOpenWindow(int nResolution) {
       BringToFront(WindowRef_00552b30);
     }
 
-    GLint aPixelAttribs;
-    aPixelAttribs = 0x32;
-    aiStack_80[0] = DAT_003ce7ec;
-    aiStack_80[1] = 4;
-    aiStack_80[2] = 5;
-    aiStack_80[3] = 0x49;
-    aiStack_80[4] = 0x48;
+    aPixelAttribs[0] = 0x32;
+    aPixelAttribs[1] = DAT_003ce7ec;
+    aPixelAttribs[2] = 4;
+    aPixelAttribs[3] = 5;
+    aPixelAttribs[4] = 0x49;
+    aPixelAttribs[5] = 0x48;
     iVar4 = 6;
     if (DAT_00552b24 == 1) {
-      aiStack_80[5] = 0x36;
+      aPixelAttribs[6] = 0x36;
       iVar4 = 7;
     }
 
-    (&aPixelAttribs)[iVar4] = 0x46;
-    aiStack_80[iVar4] = DAT_003ce7f0;
-    aiStack_80[iVar4 + 1] = 0;
+    aPixelAttribs[iVar4] = 0x46;
+    aPixelAttribs[iVar4 + 1] = DAT_003ce7f0;
+    aPixelAttribs[iVar4 + 2] = 0;
     while (true) {
       if (DAT_003ce7f0 == -1) {
-        (&aPixelAttribs)[iVar4] = 0;
+        aPixelAttribs[iVar4] = 0;
       }
 
       hDisplayDevice = OGL_MacGetDisplayDevice(CGDirectDisplayID_00552b2c);
-      pix = aglChoosePixelFormat(&hDisplayDevice, 1, &aPixelAttribs);
+      pix = aglChoosePixelFormat(&hDisplayDevice, 1, aPixelAttribs);
       if (pix || DAT_003ce7f0 == -1) {
         break;
       }

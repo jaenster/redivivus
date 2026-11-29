@@ -353,7 +353,14 @@ uint16_t * __fastcall FORMS_TextInput_GetValue(D2ControlStrc * pControl) {
         exit(-1);
       }
 
+      // pControl[1] is the 0x40 bytes past the control header: wszText at +0x5C in 32 bits. The
+      // header is wider on 64-bit, so the field is named instead (it dropped the first two
+      // characters of every typed name).
+#if D2_ARCH_X86
       return (uint16_t*)&pControl[1].fpDraw;
+#else
+      return ((::D2WinEditBox*)pControl)->wszText;
+#endif
     }
 }
 
@@ -657,10 +664,19 @@ BOOL __stdcall Mouse(D2ControlMsg * pEditBox) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x73a);
         exit(-1);
       }
+      // pDVar1[10] is bPendingPush at +0x280 in 32 bits; ten 64-bit control headers reach past the
+      // edit box into the next heap block, so the field is named instead.
+#if D2_ARCH_X86
       if (pDVar1[10].neD2FormType) {
         pDVar1[10].neD2FormType = 0;
         return 1;
       }
+#else
+      if (((::D2WinEditBox*)pDVar1)->bPendingPush) {
+        ((::D2WinEditBox*)pDVar1)->bPendingPush = 0;
+        return 1;
+      }
+#endif
 
       return 0;
     }

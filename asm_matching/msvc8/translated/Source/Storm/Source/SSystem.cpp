@@ -33,7 +33,7 @@ int __stdcall SSYSTEM_Shutdown(uint32_t nShutdownCode) {
 void __stdcall SSYSTEM_Initialize() {
     SMem::SMemInitialize();
     SLog::SLogInitialize();
-    SSTR::SSTR_InitConversionTables();
+    SSTR::SStrInitialize();
 }
 #endif
 

@@ -438,8 +438,8 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2StormAsyncOpStrc {
     /* 0x08 */ HANDLE hCompletionEvent; // caller's completion event HANDLE; SetEvent on completion or cancellation
     /* 0x0C */ struct D2MPQFileStrc * pFile; // file record the request reads; SFILE_ReleaseFileHandle drops its nRefCount (+0x144) and frees it at 0 (asm 0041a04a)
     /* 0x10 */ int nFilePos; // base file position / chunk start offset
-    /* 0x14 */ uint32_t nSeekFilePos; // absolute file byte position used for seek-order scheduling (SFILE_SelectAsyncRequest)
-    /* 0x18 */ int dwDueTick; // GetTickCount() + caller timeout (SFILE_IssueRequest 00419852-00419861); SFILE_SelectAsyncRequest ranks by due tick minus now (0041a514)
+    /* 0x14 */ uint32_t nSeekFilePos; // absolute file byte position used for seek-order scheduling (SFILE_CheckRequests)
+    /* 0x18 */ int dwDueTick; // GetTickCount() + caller timeout (SFILE_IssueRequest 00419852-00419861); SFILE_CheckRequests ranks by due tick minus now (0041a514)
     /* 0x1C */ int bUrgent; // nonzero caps the scheduler's time-to-due at 1000 ms (0041a51a); set by SFILE_IssueRequest (0041986d) and SFILE_SetRequestUrgentByBuffer (0041a919)
     /* 0x20 */ void * pChunkWritePtr; // write position of the current chunk
     /* 0x24 */ void * pReadBufferBase; // start of the caller's buffer (SFILE_IssueRequest)
@@ -961,7 +961,7 @@ namespace Storm { namespace Source { namespace SFile {
 BOOL __stdcall SFileDdaInitialize(struct IDirectSound * lpDS);
 // @oracle PPC Mac Storm 1.10b export table: SFileEnableDirectAccess
 // @oracle-basis Two independent facts. (1) The global it writes is read only inside Storm SFile: by
-// SFILE_GetOpenFlags, which turns its low bits into the open-flag word every SFileLoadFile call uses,
+// SFILE_BuildDefaultOpenFlags, which turns its low bits into the open-flag word every SFileLoadFile call uses,
 // and by SFileDdaBeginEx. Nothing in D2GFX or any other graphics code touches it, so the old
 // D2GFX_ name was a straight misattribution. (2) Its single caller SFILE_InitializeFileSystem is the
 // Storm bootstrap and issues four consecutive SFile API calls: SFileSetBasePath(".\\"), this function
@@ -970,10 +970,10 @@ BOOL __stdcall SFileDdaInitialize(struct IDirectSound * lpDS);
 // remaining slots, and this one takes the BOOL while the other takes the tuning value.
 // @wasnamed D2GFX_SetUseDirect2
 // Enables direct (non-archive) file access. The stored value is consumed by
-// SFILE_GetOpenFlags as a bit field, so callers may pass more than 0/1.
+// SFILE_BuildDefaultOpenFlags as a bit field, so callers may pass more than 0/1.
 int32_t __stdcall SFileEnableDirectAccess(BOOL D2Ini_bUseDirect);
 // @oracle PPC Mac Storm 1.10b export table: SFileEnableSeekOptimization
-// @oracle-basis The global is read at exactly one site, in SFILE_SelectAsyncRequest, as a pure boolean
+// @oracle-basis The global is read at exactly one site, in SFILE_CheckRequests, as a pure boolean
 // gate: when it is zero the scheduler takes the first eligible request in queue order; when it is
 // non-zero it instead computes each request's seek distance from the current file position and picks
 // the nearest, wrapping distant requests by +0x8000000 so they sort last. Selecting the request with
@@ -1071,7 +1071,7 @@ int __stdcall SFileReadFile(struct D2MPQFileStrc * pMPQFile, void * pOutputBuffe
 BOOL __stdcall SFileDdaBeginEx(struct D2MPQFileStrc * hFile, uint32_t dwBufferBytes, uint32_t dwFlags, uint32_t dwInitialPos, int32_t lVolume, int32_t lPan, struct IDirectSoundBuffer * lpDSB);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileLoadFile"
 // @wasnamed SFILE_LoadFileToMemory
-// @basis behaviour-confirmed as part of a three-way arity lock. The real API has exactly one 5/7/8-parameter family: SFileLoadFile(filename, buffer, bytes, extrabytes, callback) = 5, SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback) = 7, SFileLoadFileEx2(... , readflags) = 8. This is the 5-parameter member; it forwards to the 8-parameter worker with archive = NULL, flags = SFILE_GetOpenFlags() and readflags = 0, which is exactly the set of defaults the 5-parameter signature implies. Note its first parameter is the FILENAME - it is currently mistyped D2ArchiveStrc *, and lands in the worker's filename slot.
+// @basis behaviour-confirmed as part of a three-way arity lock. The real API has exactly one 5/7/8-parameter family: SFileLoadFile(filename, buffer, bytes, extrabytes, callback) = 5, SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback) = 7, SFileLoadFileEx2(... , readflags) = 8. This is the 5-parameter member; it forwards to the 8-parameter worker with archive = NULL, flags = SFILE_BuildDefaultOpenFlags() and readflags = 0, which is exactly the set of defaults the 5-parameter signature implies. Note its first parameter is the FILENAME - it is currently mistyped D2ArchiveStrc *, and lands in the worker's filename slot.
 // @seealso SFileLoadFileEx 0041b680, SFileLoadFileEx2 0041af60
 #if !defined(_WIN32) && D2_MAC_CARBON
 uint32_t __stdcall SFileLoadFile(const char * pArchive, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nSize, LPOVERLAPPED nReadCtx);
@@ -1368,7 +1368,7 @@ char * __stdcall SStrDup(const char * szText);
 #else
 char * __stdcall SStrDup(char * szText);
 #endif
-int __stdcall UTF16_ToUTF8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t * pszUTF16Out, int nInBytes, int * pnCharsWritten, int * pnBytesRead);
+int __stdcall SUniConvertUTF16to8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t * pszUTF16Out, int nInBytes, int * pnCharsWritten, int * pnBytesRead);
 int __stdcall UTF8_ToUTF16(short * pszUTF16Out, int nOutMaxChars, uint8_t * pbUTF8In, int nInBytes, int * pnCharsWritten, int * pnBytesRead);
 int __stdcall TRANSTBL_Latin1ToUnicode(uint16_t * dest, uint8_t * src, int count);
 }}} // namespace Storm::Source::SSTR

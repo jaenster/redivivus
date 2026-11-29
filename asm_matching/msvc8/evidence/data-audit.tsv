@@ -366,7 +366,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006cee08	18	18	.rdata	Storm	s_SMemHeapReAlloc___006cee08			strlit	use	TerminatedCString	MATCH		-1	0	18	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006cee1c	14	14	.rdata	Storm	s_SMemReAlloc___006cee1c			strlit	use	TerminatedCString	MATCH		-1	0	14	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006cee30	64	64	.rdata	Storm	gnHashLowTable	?gnHashLowTable@?1??SStrHash@SSTR@Source@Storm@@YGIPADEI@Z@4PAIA	Source/Storm/Source/SSTR	data	name	uint[16]	MATCH		-1	0	64	
-006cee70	128	128	.rdata	Storm	gaHashSeedTable	?gaHashSeedTable@?1??SSTR_HashString64@SSTR@Source@Storm@@YG_KPAEE_K@Z@4PAUD2HashSeedPairStrc@@A	Source/Storm/Source/SSTR	data	name	D2HashSeedPairStrc[16]	MATCH		-1	0	128	
+006cee70	128	128	.rdata	Storm	gaHashSeedTable	?gaHashSeedTable@?1??SStrHash64@SSTR@Source@Storm@@YG_KPAEE_K@Z@4PAUD2HashSeedPairStrc@@A	Source/Storm/Source/SSTR	data	name	D2HashSeedPairStrc[16]	MATCH		-1	0	128	
 006ceef0	8	8	.rdata	D2CMP	gdConst1	__real@3ff0000000000000	Source/D2CMP/Draw	literal	datamap	double	MATCH		-1	0	8	
 006ceef8	18	18	.rdata	Storm	s___SOURCE_SSTR_CPP_006ceef8			strlit	use	TerminatedCString	MATCH		-1	0	18	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006cef10	8	8	.rdata	D2CMP	gfFloatScalingFactor	__real@3fb99999a0000000	Source/D2CMP/Draw	literal	datamap	double	VALUE	VALUE	3	4	4	FLOAT; 4 bytes differ; referenced by our code

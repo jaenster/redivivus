@@ -174,14 +174,18 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
     EventRecord local_7c;
     Point local_68;
     HANDLE hFile;
-    uint32_t local_54;
-    float local_50;
-    uint32_t local_4c;
-    uint32_t local_48;
-    GLfloat local_44;
-    float local_40;
-    GLfloat local_3c;
-    float local_38[9];
+    // The screen quad: four strip vertices of {x, y, s, t}, one frame run from
+    // ebp-0x50 to ebp-0x14. The asm emits vertex 0 directly and loops over the
+    // other three with a 0x10 stride from ebp-0x40, so this is one array.
+    struct D2OGLVideoVertexStrc {
+      GLfloat x;
+      GLfloat y;
+      GLfloat s;
+      GLfloat t;
+    };
+    D2OGLVideoVertexStrc aQuad[4];
+    float fTexBottom;
+    float fTop;
     int local_14;
     local_14 = *(int*)PTR____stack_chk_guard_003961fc;
     if (!pBuffer) {
@@ -238,6 +242,11 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
               if (iVar4) {
                 goto LAB_002dedd0;
               }
+#if D2_BACKEND_POSIX
+              if (Win32Posix_QuitPending()) {
+                goto LAB_002dedd0;
+              }
+#endif
               if (pfnFrame) {
                 (*pfnFrame)();
               }
@@ -283,36 +292,38 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
                     }
                   }
 
-                  local_38[0] = (float)((double)(uint32_t)uVar6) / (float)(int)DAT_00552578;
-                  local_40 = (1.0 - local_38[0]) * 0.5;
-                  y_00 = (1.0 - local_40) * (float)DAT_00552570;
-                  local_54 = 0;
-                  local_40 *= (float)DAT_00552570;
-                  local_4c = 0;
-                  local_48 = 0;
-                  local_44 = 0.0;
-                  local_3c = 0.0;
-                  local_38[1] = (float)DAT_0055256c;
-                  local_38[3] = 1.0;
-                  local_38[4] = 0.0;
-                  local_38[7] = 1.0;
-                  local_50 = y_00;
-                  local_38[2] = y_00;
-                  local_38[5] = local_38[1];
-                  local_38[6] = local_40;
-                  local_38[8] = local_38[0];
+                  fTexBottom = (float)((double)(uint32_t)uVar6) / (float)(int)DAT_00552578;
+                  fTop = (1.0 - fTexBottom) * 0.5;
+                  y_00 = (1.0 - fTop) * (float)DAT_00552570;
+                  fTop *= (float)DAT_00552570;
+                  aQuad[0].x = 0.0;
+                  aQuad[0].y = y_00;
+                  aQuad[0].s = 0.0;
+                  aQuad[0].t = 0.0;
+                  aQuad[1].x = 0.0;
+                  aQuad[1].y = fTop;
+                  aQuad[1].s = 0.0;
+                  aQuad[1].t = fTexBottom;
+                  aQuad[2].x = (float)DAT_0055256c;
+                  aQuad[2].y = y_00;
+                  aQuad[2].s = 1.0;
+                  aQuad[2].t = 0.0;
+                  aQuad[3].x = aQuad[2].x;
+                  aQuad[3].y = fTop;
+                  aQuad[3].s = 1.0;
+                  aQuad[3].t = fTexBottom;
                   glClear(0x4000);
                   glBegin(5);
                   glTexCoord2f(0.0, 0.0);
                   glVertex2f(0.0, y_00);
-                  iVar4 = 0;
+                  iVar4 = 1;
                   do {
-                    x = *(GLfloat*)((uintptr_t)&local_44 + iVar4);
-                    y = *(GLfloat*)((uintptr_t)&local_40 + iVar4);
-                    glTexCoord2f(*(GLfloat*)((uintptr_t)local_38 + iVar4 - 4), *(GLfloat*)((uintptr_t)local_38 + iVar4));
+                    x = aQuad[iVar4].x;
+                    y = aQuad[iVar4].y;
+                    glTexCoord2f(aQuad[iVar4].s, aQuad[iVar4].t);
                     glVertex2f(x, y);
-                    iVar4 += 0x10;
-                  } while (iVar4 != 0x30);
+                    iVar4++;
+                  } while (iVar4 != _countof(aQuad));
 
                   glEnd();
                   OGL_MacSwapBuffers();

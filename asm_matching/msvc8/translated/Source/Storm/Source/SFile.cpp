@@ -508,7 +508,7 @@ static int __stdcall SFILE_CheckArchiveHandle(D2ArchiveStrc * pArchive, D2Archiv
     return 1;
 }
 
-static uint32_t SFILE_FileExistsOnDisk(LPCSTR szText) {
+static uint32_t SFILE_CheckFileExists(LPCSTR szText) {
     DWORD dwFileAttributes = (DWORD)GetFileAttributesA(szText) >> 4;
     return ~dwFileAttributes & 1;
 }
@@ -575,14 +575,14 @@ static void __stdcall SFILE_ConvertRelativePathName(int32_t bStripDir, char * sz
     _fullpath(szOutPath, szTmpPath, 0x104);
 }
 
-static uint32_t __stdcall SFILE_FindFileOnDisk(uint8_t bSearchFlags, LPCSTR szOutPath, char * szFileName) {
+static uint32_t __stdcall SFILE_CheckFileExistsOnDisk(uint8_t bSearchFlags, LPCSTR szOutPath, char * szFileName) {
     uint32_t dwFileAttributes = 0;
     if (!(bSearchFlags & 3)) {
       return dwFileAttributes;
     }
     if (bSearchFlags & 2) {
       SFILE_ConvertRelativePathName(1, szFileName, (char*)szOutPath);
-      dwFileAttributes = SFILE_FileExistsOnDisk(szOutPath);
+      dwFileAttributes = SFILE_CheckFileExists(szOutPath);
       if (dwFileAttributes) {
         return dwFileAttributes;
       }
@@ -599,18 +599,18 @@ static uint32_t __stdcall SFILE_FindFileOnDisk(uint8_t bSearchFlags, LPCSTR szOu
         pFound = strstr(szFileName, "\\\\");
         if (!pFound) {
           SFILE_ConvertRelativePathName(0, szFileName, (char*)szOutPath);
-          dwFileAttributes = SFILE_FileExistsOnDisk(szOutPath);
+          dwFileAttributes = SFILE_CheckFileExists(szOutPath);
           return dwFileAttributes;
         }
       }
     }
 
     SSTR::SStrCopy((char*)szOutPath, szFileName, 0x104);
-    dwFileAttributes = SFILE_FileExistsOnDisk(szOutPath);
+    dwFileAttributes = SFILE_CheckFileExists(szOutPath);
     return dwFileAttributes;
 }
 
-void __stdcall SFILE_EnsureHashSource() {
+void __stdcall SFILE_Initialize() {
     if (g_pStormMpqCryptTable) {
       return;
     }
@@ -951,7 +951,7 @@ uint32_t __stdcall SFileAuthenticateArchiveEx(D2ArchiveStrc * pArchive, uint32_t
 }
 
 // @sourcefile .\SOURCE\SFILE.CPP
-uint32_t __stdcall SFILE_ComputeFileHash(LPCSTR szFileName) {
+uint32_t __stdcall SFileCalcFileCrc(LPCSTR szFileName) {
     uint32_t nChunkSize;
     DWORD nBytesRead;
     LPCSTR szFileNameLocal = szFileName;
@@ -1038,7 +1038,7 @@ int __stdcall SFILE_SetArchivePriority(D2ArchiveStrc * pArchive, int32_t bDecrem
 
 // @oracle PPC Mac Storm 1.10b export table: SFileEnableDirectAccess
 // @oracle-basis Two independent facts. (1) The global it writes is read only inside Storm SFile: by
-// SFILE_GetOpenFlags, which turns its low bits into the open-flag word every SFileLoadFile call uses,
+// SFILE_BuildDefaultOpenFlags, which turns its low bits into the open-flag word every SFileLoadFile call uses,
 // and by SFileDdaBeginEx. Nothing in D2GFX or any other graphics code touches it, so the old
 // D2GFX_ name was a straight misattribution. (2) Its single caller SFILE_InitializeFileSystem is the
 // Storm bootstrap and issues four consecutive SFile API calls: SFileSetBasePath(".\\"), this function
@@ -1047,7 +1047,7 @@ int __stdcall SFILE_SetArchivePriority(D2ArchiveStrc * pArchive, int32_t bDecrem
 // remaining slots, and this one takes the BOOL while the other takes the tuning value.
 // @wasnamed D2GFX_SetUseDirect2
 // Enables direct (non-archive) file access. The stored value is consumed by
-// SFILE_GetOpenFlags as a bit field, so callers may pass more than 0/1.
+// SFILE_BuildDefaultOpenFlags as a bit field, so callers may pass more than 0/1.
 // 1.14d mac: 000136bd
 int32_t __stdcall SFileEnableDirectAccess(BOOL D2Ini_bUseDirect) {
     gnSFileDirectAccessFlags = D2Ini_bUseDirect;
@@ -1055,7 +1055,7 @@ int32_t __stdcall SFileEnableDirectAccess(BOOL D2Ini_bUseDirect) {
 }
 
 // @oracle PPC Mac Storm 1.10b export table: SFileEnableSeekOptimization
-// @oracle-basis The global is read at exactly one site, in SFILE_SelectAsyncRequest, as a pure boolean
+// @oracle-basis The global is read at exactly one site, in SFILE_CheckRequests, as a pure boolean
 // gate: when it is zero the scheduler takes the first eligible request in queue order; when it is
 // non-zero it instead computes each request's seek distance from the current file position and picks
 // the nearest, wrapping distant requests by +0x8000000 so they sort last. Selecting the request with
@@ -1452,7 +1452,7 @@ void __stdcall SFileSetLocale(uint16_t nLocale) {
 
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileSetPlatform"
 // @wasnamed SFILE_SetErrorCallback
-// @basis behaviour-confirmed and sibling-corroborated, contradicting the old name. The body sets one global scalar and registers nothing - there is no function pointer and no error path in it, so it cannot be a callback setter. The global it writes (gnSFileSearchHashOffset) is consumed in exactly one place, SFILE_SearchFileInArchives, as the argument immediately after gnSFileSearchLocale. gnSFileSearchLocale is written by SFileSetLocale at 004166d0, i.e. the adjacent function. The real API contains exactly one such pair, SFileSetLocale / SFileSetPlatform, and locale + platform are the two MPQ hash-table search selectors.
+// @basis behaviour-confirmed and sibling-corroborated, contradicting the old name. The body sets one global scalar and registers nothing - there is no function pointer and no error path in it, so it cannot be a callback setter. The global it writes (gnSFileSearchHashOffset) is consumed in exactly one place, SFILE_GetFileBlockEntry, as the argument immediately after gnSFileSearchLocale. gnSFileSearchLocale is written by SFileSetLocale at 004166d0, i.e. the adjacent function. The real API contains exactly one such pair, SFileSetLocale / SFileSetPlatform, and locale + platform are the two MPQ hash-table search selectors.
 void __stdcall SFileSetPlatform(uint8_t byPlatform) {
     gnSFileSearchHashOffset = byPlatform;
 }
@@ -2612,7 +2612,7 @@ void __fastcall TSList_UnlinkNode_00417e90(StormLinkedListStrc * pThis, int, Sto
     pLink->pNext = 0;
 }
 
-int __fastcall SFILE_SearchFileInArchives(D2ArchiveStrc * pArchive, D2MPQBlockEntryStrc * * ppBlockEntryOut, char * szFileName, uint8_t bSearchFlags, D2ArchiveStrc * * ppArchiveOut, char * szDiskPathOut) {
+int __fastcall SFILE_GetFileBlockEntry(D2ArchiveStrc * pArchive, D2MPQBlockEntryStrc * * ppBlockEntryOut, char * szFileName, uint8_t bSearchFlags, D2ArchiveStrc * * ppArchiveOut, char * szDiskPathOut) {
     int nRet;
     uint32_t nPrefixLen;
     uint32_t nSepLen;
@@ -2655,7 +2655,7 @@ int __fastcall SFILE_SearchFileInArchives(D2ArchiveStrc * pArchive, D2MPQBlockEn
           szFileName_00 = szPrefixedName;
         }
         if (bSearchFlags & 3 && (!pSearchArchive || !pSearchArchive->nFlags)) {
-          bFoundOnDisk = SFILE_FindFileOnDisk(bSearchFlags, szDiskPath, szFileName_00);
+          bFoundOnDisk = SFILE_CheckFileExistsOnDisk(bSearchFlags, szDiskPath, szFileName_00);
           if (bFoundOnDisk) {
             if (szDiskPathOut) {
               SSTR::SStrCopy(szDiskPathOut, szDiskPath, 0x104);
@@ -2833,7 +2833,7 @@ BOOL __stdcall SFileDdaSetVolume(D2MPQFileStrc * hFile, int32_t lVolume, int32_t
     return 0;
 }
 
-int __stdcall SFILE_OpenFileInternal(D2ArchiveStrc * pArchive, char * szFileName, uint8_t bSearchFlags) {
+int __stdcall SFileFileExistsEx(D2ArchiveStrc * pArchive, char * szFileName, uint8_t bSearchFlags) {
     D2_CHECKS_BEGIN;
     D2_CHECK(szFileName);
     D2_CHECKS_ASSUME_(szFileName);
@@ -2841,8 +2841,8 @@ int __stdcall SFILE_OpenFileInternal(D2ArchiveStrc * pArchive, char * szFileName
     D2_CHECKS_ASSUME_(*szFileName != '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
-    SFILE_EnsureHashSource();
-    int nResult = SFILE_SearchFileInArchives(pArchive, nullptr, szFileName, bSearchFlags, nullptr, nullptr);
+    SFILE_Initialize();
+    int nResult = SFILE_GetFileBlockEntry(pArchive, nullptr, szFileName, bSearchFlags, nullptr, nullptr);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
     return nResult;
 }
@@ -3289,7 +3289,7 @@ D2ArchiveStrc * __fastcall SFILE_FreeArchiveRecord1(D2ArchiveStrc * pArchive, in
     return pArchive;
 }
 
-uint32_t __stdcall SFILE_GetOpenFlags() {
+uint32_t __stdcall SFILE_BuildDefaultOpenFlags() {
     uint32_t dwFlags = 0;
     if (gnSFileDirectAccessFlags & 1) {
       dwFlags = 1;
@@ -3305,8 +3305,8 @@ uint32_t __stdcall SFILE_GetOpenFlags() {
 }
 
 void __stdcall SFILE_CloseArchiveByName(char * szText) {
-    uint32_t dwFlags = SFILE_GetOpenFlags();
-    SFILE_OpenFileInternal(nullptr, szText, (uint8_t)dwFlags);
+    uint32_t dwFlags = SFILE_BuildDefaultOpenFlags();
+    SFileFileExistsEx(nullptr, szText, (uint8_t)dwFlags);
 }
 
 void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418ba0(D2ArchiveStrc * pArchive) {
@@ -3676,7 +3676,7 @@ int __stdcall SFILE_EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, v
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
-    SFILE_EnsureHashSource();
+    SFILE_Initialize();
     if (!pArchive) {
       SErr::SErrSetLastError(0x57);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
@@ -3783,9 +3783,9 @@ int __stdcall SFileOpenFileEx(D2ArchiveStrc * pArchive, char * szFileName, uint3
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
-    SFILE_EnsureHashSource();
+    SFILE_Initialize();
     nResult = 0;
-    nOpenResult = SFILE_SearchFileInArchives(pArchive, &pBlockEntry, szFileName, (uint8_t)dwFlags, &pArchiveFound, szResolvedPath);
+    nOpenResult = SFILE_GetFileBlockEntry(pArchive, &pBlockEntry, szFileName, (uint8_t)dwFlags, &pArchiveFound, szResolvedPath);
     if (nOpenResult) {
       if (nOpenResult == 2) {
         /* HANDLE hTemplateFile for CreateFileA */ /* DWORD dwFlagsAndAttributes for CreateFileA */ /* DWORD dwCreationDisposition for CreateFileA */ /* LPSECURITY_ATTRIBUTES lpSecurityAttributes for CreateFileA */ /* DWORD dwShareMode for CreateFileA */ /* DWORD dwDesiredAccess for CreateFileA */ /* LPCSTR lpFileName for CreateFileA */ hDiskFile = CreateFileA(szResolvedPath, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
@@ -4040,7 +4040,7 @@ int __stdcall SFileCloseFile(D2MPQFileStrc * pMPQFile) {
 // @blizzard SFileOpenFile (SFILE.CPP)
 // 1.14d mac: 00014de3
 int32_t __stdcall SFileOpenFile(char * szFilename, D2MPQFileStrc * * ppFile) {
-    int nResult = SFileOpenFileEx(nullptr, szFilename, SFILE_GetOpenFlags(), (void**)ppFile);
+    int nResult = SFileOpenFileEx(nullptr, szFilename, SFILE_BuildDefaultOpenFlags(), (void**)ppFile);
     return nResult;
 }
 
@@ -4588,7 +4588,7 @@ int __stdcall SFILE_CancelRequest(void * hFileHandle, D2MPQFileStrc * pMPQFile) 
     return nCancelled;
 }
 
-void __stdcall SFILE_SelectAsyncRequest(D2ArchiveStrc * nFileHandle, uint32_t nCurrentFilePos, D2StormAsyncOpStrc * * ppReadyRequest, D2StormAsyncOpStrc * * ppTimeoutRequest, int32_t * ppMinTimeout) {
+void __stdcall SFILE_CheckRequests(D2ArchiveStrc * nFileHandle, uint32_t nCurrentFilePos, D2StormAsyncOpStrc * * ppReadyRequest, D2StormAsyncOpStrc * * ppTimeoutRequest, int32_t * ppMinTimeout) {
     int32_t nTimeRemaining;
     uint32_t nReadAhead;
     D2ArchiveStrc* nFileCtx;
@@ -4680,7 +4680,7 @@ DWORD __stdcall SFILE_CdThreadProc(void * lpThreadParam) {
         }
 
         SFILE_CheckAudioStreams();
-        SFILE_SelectAsyncRequest(nLastFileHandle, nLastSeekPos, &pPriorityRequest, &pNormalRequest, &nWaitTime);
+        SFILE_CheckRequests(nLastFileHandle, nLastSeekPos, &pPriorityRequest, &pNormalRequest, &nWaitTime);
         pDVar2 = pPriorityRequest;
         if ((!pNormalRequest || (pSelectedRequest = pNormalRequest , nWaitTime > 1000)) && (!pPriorityRequest || (pSelectedRequest = pPriorityRequest , dwCurrentTick - dwLastTickCount < nThrottleDelay))) {
           /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
@@ -4823,7 +4823,7 @@ static inline void* STORMLIST_Head(const StormLinkedListStrc* pList) {
     return pList->head.pNext > 0 ? (void*)pList->head.pNext : nullptr;
 }
 
-// Under the SFile lock, sets the urgent flag (+0x1c) of every queued Storm read request whose buffer base (+0x24, SFILE_IssueRequest) is pReadBuffer. No-op if pReadBuffer is NULL. SFILE_SelectAsyncRequest caps an urgent request's deadline at 1000 ms (0041a51a).
+// Under the SFile lock, sets the urgent flag (+0x1c) of every queued Storm read request whose buffer base (+0x24, SFILE_IssueRequest) is pReadBuffer. No-op if pReadBuffer is NULL. SFILE_CheckRequests caps an urgent request's deadline at 1000 ms (0041a51a).
 static void SFILE_SetRequestUrgentByBuffer(void * pReadBuffer, BOOL bUrgent) {
     D2StormAsyncOpStrc* pAsyncRequest;
     if (!pReadBuffer) {
@@ -5485,10 +5485,10 @@ BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, ui
 
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileLoadFile"
 // @wasnamed SFILE_LoadFileToMemory
-// @basis behaviour-confirmed as part of a three-way arity lock. The real API has exactly one 5/7/8-parameter family: SFileLoadFile(filename, buffer, bytes, extrabytes, callback) = 5, SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback) = 7, SFileLoadFileEx2(... , readflags) = 8. This is the 5-parameter member; it forwards to the 8-parameter worker with archive = NULL, flags = SFILE_GetOpenFlags() and readflags = 0, which is exactly the set of defaults the 5-parameter signature implies. Note its first parameter is the FILENAME - it is currently mistyped D2ArchiveStrc *, and lands in the worker's filename slot.
+// @basis behaviour-confirmed as part of a three-way arity lock. The real API has exactly one 5/7/8-parameter family: SFileLoadFile(filename, buffer, bytes, extrabytes, callback) = 5, SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback) = 7, SFileLoadFileEx2(... , readflags) = 8. This is the 5-parameter member; it forwards to the 8-parameter worker with archive = NULL, flags = SFILE_BuildDefaultOpenFlags() and readflags = 0, which is exactly the set of defaults the 5-parameter signature implies. Note its first parameter is the FILENAME - it is currently mistyped D2ArchiveStrc *, and lands in the worker's filename slot.
 // @seealso SFileLoadFileEx 0041b680, SFileLoadFileEx2 0041af60
 uint32_t __stdcall SFileLoadFile(char * pArchive, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nSize, LPOVERLAPPED nReadCtx) {
-    uint32_t nOpenFlags = SFileLoadFileEx2(nullptr, pArchive, ppOutBuffer, pdwOutSize, nSize, SFILE_GetOpenFlags(), nReadCtx, 0);
+    uint32_t nOpenFlags = SFileLoadFileEx2(nullptr, pArchive, ppOutBuffer, pdwOutSize, nSize, SFILE_BuildDefaultOpenFlags(), nReadCtx, 0);
     return nOpenFlags;
 }
 
@@ -5668,11 +5668,11 @@ int __stdcall SFileOpenArchive(char * szArchiveName, int * pUserData, uint32_t n
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
-    SFILE_EnsureHashSource();
+    SFILE_Initialize();
     SSTR::SStrCopy(szFullPath, szArchiveName, 0x104);
     szFullPath[0x103] = '\0';
     uint32_t dwFileAttribs;
-    dwFileAttribs = SFILE_FileExistsOnDisk(szFullPath);
+    dwFileAttribs = SFILE_CheckFileExists(szFullPath);
     if (!dwFileAttribs) {
       char* pDriveSep;
       if (*szArchiveName != '\\') {
@@ -5750,7 +5750,7 @@ void __stdcall SFileOpenFileAsArchive(D2ArchiveStrc * nParentArchive, char * szF
     D2ArchiveStrc* pArchive;
     D2MPQFileStrc* pOpenedFile;
     D2MPQFileStrc** pMpqFile = &__frame0.pBlockInfo;
-    int nOpenResult = SFileOpenFileEx(nParentArchive, szFileName, SFILE_GetOpenFlags(), (void**)pMpqFile);
+    int nOpenResult = SFileOpenFileEx(nParentArchive, szFileName, SFILE_BuildDefaultOpenFlags(), (void**)pMpqFile);
     if (!nOpenResult) {
       return;
     }
@@ -5761,8 +5761,8 @@ void __stdcall SFileOpenFileAsArchive(D2ArchiveStrc * nParentArchive, char * szF
     if (pOpenedFile->hFile != (HANDLE)-1) {
       SFileCloseFile(pMPQFile);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
-      nSearchFlags = SFILE_GetOpenFlags();
-      SFILE_FindFileOnDisk((uint8_t)nSearchFlags, __frame0.szResolvedPath, szFileName);
+      nSearchFlags = SFILE_BuildDefaultOpenFlags();
+      SFILE_CheckFileExistsOnDisk((uint8_t)nSearchFlags, __frame0.szResolvedPath, szFileName);
       SFileOpenArchive(szFileName, pUserData, nFlags, ppArchive);
       return;
     }

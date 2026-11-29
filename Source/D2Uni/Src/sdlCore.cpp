@@ -1,9 +1,13 @@
 // sdlCore.cpp - D2Uni's SDL3 back end, the Win32Posix build's (D2_BACKEND_POSIX) only one: the
 // game draws into the shared 8-bit back buffer as it does under DrawSprocket and QuickDraw, and
 // SdlBlit converts it through the palette into an ARGB8888 streaming texture, which the SDL
-// renderer scales into the window's client area (Win32Posix_GetViewport: aspect kept, centred)
-// with vsync as the settings ask. Windowed and full screen are the same path: Win32Posix sizes
-// the window, the viewport follows it.
+// renderer scales into the window's client area (Win32Posix_GetViewport: aspect kept, centred,
+// in the drawable's pixels) with vsync as the settings ask. Windowed and full screen are the
+// same path: Win32Posix sizes the window, the viewport follows it. The scaling is Win32Posix's
+// setting (Win32Posix_GetScaleMode): sharp draws the frame nearest-neighbour into a target
+// texture of the largest whole multiple that fits and that one linear into the viewport;
+// integer draws it nearest-neighbour into the viewport, which is then that multiple; smooth
+// draws it linear into the viewport.
 //
 // Ours, not reconstructed: no Mac build has an SDL back end. It keeps the QuickDraw back end's
 // (qdCore.cpp) shape - the surface teardown, the 640x480 and 800x600 buffers, the cutscene
@@ -32,6 +36,7 @@ static_assert(SDL_BYTEORDER == SDL_LIL_ENDIAN,
 
 // The Win32 messages the cutscene's quit test takes off the queue (winuser.h).
 enum : UINT {
+    kSdlWmQuit = 0x0012,
     kSdlWmKeyFirst = 0x0100,  // WM_KEYDOWN
     kSdlWmKeyLast = 0x0109,   // WM_UNICHAR
     kSdlWmKeyDown = 0x0100,
@@ -50,6 +55,7 @@ static const int gaSdlScreenHeights[2] = {480, 600};
 static HWND ghSdlWindow;               // the game window the surface was made for
 static SDL_Renderer * gpSdlRenderer;
 static SDL_Texture * gpSdlTexture;
+static SDL_Texture * gpSdlPrescaled;   // sharp: the frame at a whole multiple, a render target
 static uint32_t * gpSdlFrame;          // the converted frame, gnUniScreenWidth ARGB words a row
 static uint32_t gaSdlPalette[256];     // the colour table as ARGB words
 static BOOL gbSdlInCutscene;
@@ -91,6 +97,10 @@ static void sSdlRebuildPalette() {
 // Drops the back buffer, the frame and the texture and every size, and tells D2gfx there is no
 // buffer (QuickDraw's QDDeactivateSurface). The renderer stays with the window.
 static void sSdlDeactivateSurface() {
+    if (gpSdlPrescaled) {
+        SDL_DestroyTexture(gpSdlPrescaled);
+        gpSdlPrescaled = nullptr;
+    }
     if (gpSdlTexture) {
         SDL_DestroyTexture(gpSdlTexture);
         gpSdlTexture = nullptr;
@@ -152,7 +162,6 @@ static BOOL sSdlCreateSurface(int nResolution, int nDepth) {
         sSdlDeactivateSurface();
         return 0;
     }
-    // Each game pixel a whole block of screen pixels, as D2Gdi's StretchBlt.
     SDL_SetTextureScaleMode(gpSdlTexture, SDL_SCALEMODE_NEAREST);
 
     size_t nPixels = (size_t)gnUniScreenWidth * (size_t)gnUniScreenHeight;
@@ -194,6 +203,64 @@ static void sSdlConvertFrame() {
     }
 }
 
+// The sharp mode's target: the frame at nMultiple times its size, made again when that
+// changes. NULL when the renderer has no target textures.
+static SDL_Texture * sSdlPrescaled(int nMultiple) {
+    int nWidth = gnUniScreenWidth * nMultiple;
+    int nHeight = gnUniScreenHeight * nMultiple;
+    if (gpSdlPrescaled && (gpSdlPrescaled->w != nWidth || gpSdlPrescaled->h != nHeight)) {
+        SDL_DestroyTexture(gpSdlPrescaled);
+        gpSdlPrescaled = nullptr;
+    }
+    if (!gpSdlPrescaled) {
+        gpSdlPrescaled = SDL_CreateTexture(gpSdlRenderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_TARGET, nWidth,
+                                           nHeight);
+        if (!gpSdlPrescaled) {
+            LogPrintf("SDLPresent: no %dx%d prescale target, drawing linear: %s", nWidth, nHeight, SDL_GetError());
+            return nullptr;
+        }
+        SDL_SetTextureScaleMode(gpSdlPrescaled, SDL_SCALEMODE_LINEAR);
+    }
+    return gpSdlPrescaled;
+}
+
+// Draws the frame's texture into tDest (drawable pixels) as the scaling setting asks.
+static void sSdlRenderScaled(const SDL_FRect & tDest) {
+    int nMode = Win32Posix_GetScaleMode();
+    int nMultiple = Win32Posix_ScaleMultiple(gnUniScreenWidth, gnUniScreenHeight, (int)tDest.w, (int)tDest.h);
+    bool bWhole = tDest.w == (float)(gnUniScreenWidth * nMultiple) && tDest.h == (float)(gnUniScreenHeight * nMultiple);
+    SDL_Texture * pPrescaled = nullptr;
+    if (nMode == kWin32PosixScaleSharp && !bWhole && nMultiple > 1) {
+        pPrescaled = sSdlPrescaled(nMultiple);
+    }
+    if (pPrescaled && SDL_SetRenderTarget(gpSdlRenderer, pPrescaled)) {
+        // Sharp: whole blocks first, then the one linear pass to the viewport.
+        SDL_SetTextureScaleMode(gpSdlTexture, SDL_SCALEMODE_NEAREST);
+        SDL_RenderTexture(gpSdlRenderer, gpSdlTexture, nullptr, nullptr);
+        SDL_SetRenderTarget(gpSdlRenderer, nullptr);
+        SDL_RenderTexture(gpSdlRenderer, pPrescaled, nullptr, &tDest);
+        return;
+    }
+    // Integer, or a viewport that is a whole multiple: nearest. Smooth, or sharp with no
+    // multiple above 1 (or no target): linear.
+    bool bNearest = nMode == kWin32PosixScaleInteger || (nMode == kWin32PosixScaleSharp && bWhole);
+    SDL_SetTextureScaleMode(gpSdlTexture, bNearest ? SDL_SCALEMODE_NEAREST : SDL_SCALEMODE_LINEAR);
+    SDL_RenderTexture(gpSdlRenderer, gpSdlTexture, nullptr, &tDest);
+}
+
+// A "wshot" step of the run's script: the whole drawable as drawn, before the present.
+static void sSdlTakeWindowShot() {
+    char szShot[1024];
+    if (!Win32Posix_TakeWindowShotRequest(szShot, sizeof(szShot))) {
+        return;
+    }
+    SDL_Surface * pShot = SDL_RenderReadPixels(gpSdlRenderer, nullptr);
+    if (!pShot || !SDL_SaveBMP(pShot, szShot)) {
+        LogPrintf("SDLPresent: screenshot %s failed: %s", szShot, SDL_GetError());
+    }
+    SDL_DestroySurface(pShot);
+}
+
 // Uploads the frame and scales it into the client area, black around it.
 static BOOL sSdlPresent() {
     if (!gpSdlRenderer || !gpSdlTexture || !gpUniBackBuffer) {
@@ -217,18 +284,12 @@ static BOOL sSdlPresent() {
     int nX, nY, nWidth, nHeight;
     if (Win32Posix_GetViewport(ghSdlWindow, &nX, &nY, &nWidth, &nHeight) && nWidth > 0 && nHeight > 0) {
         SDL_FRect tDest = {(float)nX, (float)nY, (float)nWidth, (float)nHeight};
-        SDL_RenderTexture(gpSdlRenderer, gpSdlTexture, nullptr, &tDest);
+        sSdlRenderScaled(tDest);
     } else {
+        SDL_SetTextureScaleMode(gpSdlTexture, SDL_SCALEMODE_NEAREST);
         SDL_RenderTexture(gpSdlRenderer, gpSdlTexture, nullptr, nullptr);
     }
-    if (Win32Posix_TakeWindowShotRequest(szShot, sizeof(szShot))) {
-        // The whole window as presented, bars included.
-        SDL_Surface * pShot = SDL_RenderReadPixels(gpSdlRenderer, nullptr);
-        if (!pShot || !SDL_SaveBMP(pShot, szShot)) {
-            LogPrintf("SDLPresent: screenshot %s failed: %s", szShot, SDL_GetError());
-        }
-        SDL_DestroySurface(pShot);
-    }
+    sSdlTakeWindowShot();
     SDL_RenderPresent(gpSdlRenderer);
     return 1;
 }
@@ -409,16 +470,26 @@ int * SdlGetRenderStatistics() {
 }
 
 // The Bink loop's quit test: a key or mouse button press waiting (QuickDraw asks OSEventAvail),
-// taken off the queue with every other key and mouse message behind it (FlushEvents).
+// taken off the queue with every other key and mouse message behind it (FlushEvents). A
+// filtered peek also hands out a posted WM_QUIT (as on Windows): it is posted again and ends
+// the video.
 BOOL SdlInputPending() {
     MSG tMsg;
     BOOL bPressed = 0;
     while (PeekMessageA(&tMsg, nullptr, kSdlWmKeyFirst, kSdlWmKeyLast, PM_REMOVE)) {
+        if (tMsg.message == kSdlWmQuit) {
+            PostQuitMessage((int)tMsg.wParam);
+            return 1;
+        }
         if (tMsg.message == kSdlWmKeyDown || tMsg.message == kSdlWmSysKeyDown) {
             bPressed = 1;
         }
     }
     while (PeekMessageA(&tMsg, nullptr, kSdlWmMouseFirst, kSdlWmMouseLast, PM_REMOVE)) {
+        if (tMsg.message == kSdlWmQuit) {
+            PostQuitMessage((int)tMsg.wParam);
+            return 1;
+        }
         if (tMsg.message == kSdlWmLButtonDown || tMsg.message == kSdlWmRButtonDown ||
             tMsg.message == kSdlWmMButtonDown) {
             bPressed = 1;
