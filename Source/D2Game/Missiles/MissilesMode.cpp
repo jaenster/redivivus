@@ -1726,17 +1726,17 @@ BOOL __fastcall Missiles_SrvHitFunc_PierceOrExplodeOnWall(::SGAMEDATA * pGame, D
 // Server hit function for chain/pierce missiles with bounce (e.g. Chain Lightning). On hit: if TargetX (remaining chain count) &gt; 1, reads missile position, determines chain radius from MissileTxt.sHitPar1 (or from skill aurarangecalc if &lt; 1), finds a new target via SKILLS_FindNextUnitInAreaByGUID (excluding original pTarget). If a distinct chain target is found, spawns a new missile via CreatingMissile with same skill/level, setting TargetX = chainCount - 1. Always returns 3 (pierce/continue). Returns 1 if missile class is out of bounds. Returns 3 immediately if owner or target is null.
 // 1.14d mac: 001d1500
 BOOL __fastcall Missiles_SrvHitFunc_ChainPierceWithBounce(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    int32_t nSkillLvl;
-    D2SkillsTxt* pSkillTxt;
-    D2SkillArgStrc sSkillArg;
-    int nMissileClassId;
     D2MissilesTxt* pMissileTxt = GetMissilesTxtInline(GetClassIdInline(pUnit));
     if (!pMissileTxt) {
       return 1;
     }
 
     D2UnitStrc* pOwnerUnit = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (!(pOwnerUnit && pTarget)) {
+    if (!pOwnerUnit) {
+      return 3;
+    }
+
+    if (!pTarget) {
       return 3;
     }
 
@@ -1747,39 +1747,47 @@ BOOL __fastcall Missiles_SrvHitFunc_ChainPierceWithBounce(::SGAMEDATA * pGame, D
 
     int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    nMissileClassId = pMissileTxt->sHitPar1;
-    if (nMissileClassId <= 0) {
-      eD2Skills eSkill;
-      eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-      nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-      pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
+    int nRange = pMissileTxt->sHitPar1;
+    if (nRange <= 0) {
+      eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
+      int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
+      D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
       if (!pSkillTxt) {
         return 3;
       }
 
-      nMissileClassId = D2Common::Skills::D2GetSkillCalc(pOwnerUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
-      if (nMissileClassId < 1) {
-        nMissileClassId = 1;
+      nRange = D2Common::Skills::D2GetSkillCalc(pOwnerUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
+      if (nRange < 1) {
+        nRange = 1;
       }
     }
 
-    D2UnitStrc* pChainTarget = SKILLS::SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pOwnerUnit, nX, nY, nMissileClassId, 0x88583, pTarget->nUnitGUID, nullptr);
-    if (pChainTarget && pChainTarget != pTarget) {
-      memset(&sSkillArg, 0, sizeof(sSkillArg));
-      sSkillArg.nMissileTxtNo = pUnit->nClassId;
-      sSkillArg.nFlags = 0x21;
-      sSkillArg.pOwner = pOwnerUnit;
-      sSkillArg.pTarget = pChainTarget;
-      sSkillArg.nX = nX;
-      sSkillArg.nY = nY;
-      sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pChainTarget);
-      sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pChainTarget);
-      sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
-      sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      pOwnerUnit = Missiles::CreatingMissile(pGame, &sSkillArg);
-      if (pOwnerUnit) {
-        D2Common::Units::Missile::SetTargetX(pOwnerUnit, nChainCount - 1);
-      }
+    D2UnitStrc* pPrevious = pTarget;
+    pTarget = SKILLS::SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pOwnerUnit, nX, nY, nRange, 0x88583, !pTarget ? -1 : pTarget->nUnitGUID, nullptr);
+    if (!pTarget) {
+      return 3;
+    }
+
+    if (pTarget == pPrevious) {
+      return 3;
+    }
+
+    D2SkillArgStrc sSkillArg;
+    memset(&sSkillArg, 0, sizeof(sSkillArg));
+    sSkillArg.nFlags = 0x21;
+    sSkillArg.pOwner = pOwnerUnit;
+    sSkillArg.pTarget = pTarget;
+    sSkillArg.nMissileTxtNo = pUnit->nClassId;
+    sSkillArg.nX = nX;
+    sSkillArg.nY = nY;
+    sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+    sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+    sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
+    sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
+
+    D2UnitStrc* pSubMissile = Missiles::CreatingMissile(pGame, &sSkillArg);
+    if (pSubMissile) {
+      D2Common::Units::Missile::SetTargetX(pSubMissile, nChainCount - 1);
     }
 
     return 3;
