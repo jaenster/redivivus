@@ -2497,23 +2497,17 @@ static int32_t __fastcall CLIENT_ReadAndLoadSaveFile(::SGAMEDATA * pGame, D2Clie
 
 // Offline save load. The game arrives in EDI; modelled as a local, the reconstruction loaded the character through an uninitialised game pointer.
 static int32_t __fastcall CLIENT_LoadPlayerFromDisk(::SGAMEDATA * pGame, char * szText, D2ClientStrc * pClient, D2UnitStrc * * pOutUnitHolder, D2RoomStrc * pRoom, uint32_t nX, uint32_t nY) {
-    ::SGAMEDATA* pGameLocalTmp;
-    D2UnitStrc* pUnit = 0;
+    int32_t nResult = 0xe;
+    D2UnitStrc* pUnit = nullptr;
     if (!BattleNetServerService) {
-      int32_t nResult = CLIENT_ReadAndLoadSaveFile(pGame, pClient, szText, &pUnit, pRoom, nX, nY);
+      nResult = CLIENT_ReadAndLoadSaveFile(pGame, pClient, szText, &pUnit, pRoom, nX, nY);
       if (pUnit) {
-        D2UnitStrc* pLoadedUnit = pUnit;
         Quests::QUESTS::QUEST_OnPlayerJoinGame(pGame, pUnit, 0);
-        *pOutUnitHolder = pLoadedUnit;
-        return nResult;
       }
-
-      *pOutUnitHolder = 0;
-      return nResult;
     }
 
-    *pOutUnitHolder = 0;
-    return 0xe;
+    *pOutUnitHolder = pUnit;
+    return nResult;
 }
 
 static int32_t __stdcall CLIENT_LoadPlayerFromNetworkSave(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2UnitStrc * * ppUnit, D2RoomStrc * pRoom, uint32_t nSpawnX, uint32_t nSpawnY) {
