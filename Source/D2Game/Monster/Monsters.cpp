@@ -883,13 +883,12 @@ static int32_t MONSTER_SelectChampionMod(D2UnitStrc * pUnit, ::SGAMEDATA * pGame
 
     BOOL bExpansion = pGame->bExpansion;
     int nTotalWeight = 0;
-    int nUmodCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize;
     D2MonUModTxt* pUmodEntry = 0 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod : nullptr;
     if (!pUmodEntry) {
       return 0;
     }
 
-    for (int i = 0; i < nUmodCount; i++, pUmodEntry++) {
+    for (int i = 0; i < D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize; i++, pUmodEntry++) {
       short nPick = pUmodEntry->cpick[byDifficulty];
       if (nPick > 0 && pUmodEntry->champion && MONSTER_CanApplyUniqueModifier(pUmodEntry, bExpansion, pUnit)) {
         nTotalWeight += nPick;
@@ -1132,7 +1131,7 @@ static D2UnitStrc * __stdcall SERVER_SpawnMonsterInternal(int32_t nClassId, ::SG
     if (pCoordList) {
       pMonster = Monster::Create::SpawnMonsterInRoomCoordList(pGame, pRoom, pCoordList, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0x40);
     } else if (nGUID == -1) {
-      pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, nGUID, 0x40);
+      pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0x40);
       if (!pMonster) {
         pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, 5, 0x40);
       }
