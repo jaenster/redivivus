@@ -3126,137 +3126,98 @@ D2UnitStrc * __fastcall ITEMMODE_CanEquipOnBodyLoc(D2InventoryStrc * pInventory,
 // Decides whether item pUnit2 can be equipped to body-loc *pdwParam on unit pUnit given up-to-two items (*ppConflict1/*ppConflict2) already occupying the slot/alt-slot. Normalizes which conflict is "the other hand" (swapping to the alternate body-loc via ITEMMODE_GetAlternateBodyLoc when needed). For arm slots (R/L/swapped R/L) it enforces missile-weapon rules: bow/xbow ("shoots") needs a matching-ammo conflict, quiver/arrows must match the other hand's shoots type, and two one-handed weapons may coexist only for dual-wield-capable units (monster, class 4 = Barbarian, or class 6 with two hand-to-hand weapons), rejecting illegal two-handed combos via IsTwoHanded/BARBARIAN_CheckItemData. Returns 1 if the equip is allowed, 0 otherwise. Note: pSwappedConflict is read before assignment (likely intended NULL) — minor decompiler artifact.
 // 1.14d mac: 001c016d
 uint32_t __fastcall ITEMMODE_ResolveEquipConflict(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2UnitStrc * * ppConflict1, D2UnitStrc * * ppConflict2, eD2BodyLocDWORD * peBodyLoc) {
-    int _eAltBodyLoc;
-    uint32_t _bIsWeaponType;
-    BOOL _bIsTwoHanded;
-    uint32_t _bConflictIsWeapon;
-    BOOL bIsTwoHanded;
-    BOOL bConflictIsWeapon;
-    eD2BodyLoc eAltBodyLoc;
-    int32_t nShootsOrQuiver;
-    BOOL bIsWeaponType;
-    eD2ItemTypes eCompatibleType;
-    int32_t nShootsOrQuiverCheck;
-    if (!pUnit || (pUnit2 ? pUnit2->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
+    if (!pUnit || !pUnit2 || GetTypeInline(pUnit2) != UNIT_ITEM) {
       return 0;
     }
 
-    D2UnitStrc* pConflict1Saved = *ppConflict1;
-    D2UnitStrc* pDVar1 = *ppConflict2;
-    if (pConflict1Saved) {
-      if (pDVar1) {
+    D2UnitStrc* pConflict1 = *ppConflict1;
+    if (pConflict1) {
+      if (*ppConflict2) {
         return 0;
       }
-    } else {
-      if (!pDVar1) {
-        return 1;
-      }
+    } else if (!*ppConflict2) {
+      return 1;
     }
 
-    _eAltBodyLoc = ITEMMODE_GetAlternateBodyLoc(*peBodyLoc);
-    if (pConflict1Saved) {
-      *ppConflict1 = pDVar1;
-      *ppConflict2 = pConflict1Saved;
-      *peBodyLoc = _eAltBodyLoc;
+    int nAltBodyLoc = ITEMMODE_GetAlternateBodyLoc(*peBodyLoc);
+    if (pConflict1) {
+      *ppConflict1 = *ppConflict2;
+      *ppConflict2 = pConflict1;
+      *peBodyLoc = (eD2BodyLocDWORD)nAltBodyLoc;
     }
 
     switch (*peBodyLoc) {
       case BODYLOC_R_ARM:
-
       case BODYLOC_L_ARM:
-
       case BODYLOC_SWAPPED_R_ARM:
-
       case BODYLOC_SWAPPED_L_ARM:
-        nShootsOrQuiver = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pUnit2);
-      if (nShootsOrQuiver > 0) {
-        if (!*ppConflict2) {
-          return 1;
-        }
-
-        eCompatibleType = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pUnit2);
-        _bIsWeaponType = D2Common::ITEMS::Items::ITEMS_IsA(*ppConflict2, eCompatibleType);
-        return (uint32_t)(_bIsWeaponType != 0);
-      }
-
-      nShootsOrQuiverCheck = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit2);
-      if (nShootsOrQuiverCheck) {
-        if (!*ppConflict2) {
-          return 1;
-        }
-
-        nShootsOrQuiverCheck = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(*ppConflict2);
-        if (nShootsOrQuiverCheck <= 0) {
-          return 0;
-        }
-
-        pConflict1Saved = *ppConflict2;
-      } else {
-        nShootsOrQuiverCheck = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(*ppConflict2);
-        if (nShootsOrQuiverCheck <= 0) {
-          nShootsOrQuiverCheck = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(*ppConflict2);
-          if (nShootsOrQuiverCheck > 0) {
-            eCompatibleType = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(*ppConflict2);
-            _bIsWeaponType = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, eCompatibleType);
-            return (uint32_t)(_bIsWeaponType != 0);
-          }
-
-          _bIsTwoHanded = D2Common::ITEMS::Items::IsTwoHanded(pUnit2);
-          if (!(!_bIsTwoHanded || (nShootsOrQuiverCheck = D2Common::ITEMS::Items::BARBARIAN_CheckItemData_b1or2Handed_isTrue(pUnit, pUnit2) , nShootsOrQuiverCheck != 0))) {
-            return 0;
-          }
-
-          _bIsTwoHanded = D2Common::ITEMS::Items::IsTwoHanded(*ppConflict2);
-          if (!(!_bIsTwoHanded || (nShootsOrQuiverCheck = D2Common::ITEMS::Items::BARBARIAN_CheckItemData_b1or2Handed_isTrue(pUnit, *ppConflict2) , nShootsOrQuiverCheck != 0))) {
-            return 0;
-          }
-
-          _bIsWeaponType = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon);
-          _bConflictIsWeapon = D2Common::ITEMS::Items::ITEMS_IsA(*ppConflict2, ITEMTYPE_Weapon);
-          if (_bIsWeaponType) {
-            if (!_bConflictIsWeapon) {
-              return (uint32_t)!*ppConflict1;
-            }
-            if (pUnit->eUnitType == UNIT_MONSTER) {
+        {
+          if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pUnit2) > 0) {
+            if (!*ppConflict2) {
               return 1;
             }
 
-            switch (pUnit->nClassId) {
-              case 4:
-                {
-                  return 1;
-                }
-              case 6:
-                {
-                  _bIsWeaponType = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_HandtoHand);
-                  if (_bIsWeaponType) {
-                    _bIsWeaponType = D2Common::ITEMS::Items::ITEMS_IsA(*ppConflict2, ITEMTYPE_HandtoHand);
-                    if (_bIsWeaponType) {
-                      return 1;
-                    }
-                  }
-
-                  break;
-                }
-            }
-          } else {
-            if (_bConflictIsWeapon) {
-              return (uint32_t)!*ppConflict1;
-            }
+            return D2Common::ITEMS::Items::ITEMS_IsA(*ppConflict2, D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pUnit2)) != 0;
           }
 
-          return 0;
+          if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit2)) {
+            if (!*ppConflict2) {
+              return 1;
+            }
+
+            if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(*ppConflict2) <= 0) {
+              return 0;
+            }
+
+            return D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(*ppConflict2)) != 0;
+          }
+
+          if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(*ppConflict2) > 0) {
+            return D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(*ppConflict2)) != 0;
+          }
+
+          if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(*ppConflict2) > 0) {
+            return D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(*ppConflict2)) != 0;
+          }
+
+          if (D2Common::ITEMS::Items::IsTwoHanded(pUnit2) && !D2Common::ITEMS::Items::BARBARIAN_CheckItemData_b1or2Handed_isTrue(pUnit, pUnit2)) {
+            return 0;
+          }
+
+          if (D2Common::ITEMS::Items::IsTwoHanded(*ppConflict2) && !D2Common::ITEMS::Items::BARBARIAN_CheckItemData_b1or2Handed_isTrue(pUnit, *ppConflict2)) {
+            return 0;
+          }
+
+          uint32_t bIsWeapon = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon);
+          uint32_t bConflictIsWeapon = D2Common::ITEMS::Items::ITEMS_IsA(*ppConflict2, ITEMTYPE_Weapon);
+          if (bIsWeapon) {
+            if (bConflictIsWeapon) {
+              if (GetTypeInline(pUnit) == UNIT_MONSTER) {
+                return 1;
+              }
+
+              switch (pUnit->nClassId) {
+                case 4:
+                  return 1;
+                case 6:
+                  if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_HandtoHand) && D2Common::ITEMS::Items::ITEMS_IsA(*ppConflict2, ITEMTYPE_HandtoHand)) {
+                    return 1;
+                  }
+
+                  return 0;
+                default:
+                  return 0;
+              }
+            }
+          } else if (!bConflictIsWeapon) {
+            return 0;
+          }
+
+          return *ppConflict1 == nullptr;
         }
-
-        pConflict1Saved = *ppConflict2;
-      }
-
-      eCompatibleType = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pConflict1Saved);
-      _bIsWeaponType = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, eCompatibleType);
-      return (uint32_t)(_bIsWeaponType != 0);
+      default:
+        return *ppConflict1 == nullptr;
     }
-
-    return (uint32_t)!*ppConflict1;
 }
 
 // Registers: pGame (ECX) and pUnit (EDX) are passed by the callers but not read.
