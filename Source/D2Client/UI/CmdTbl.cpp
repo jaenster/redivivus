@@ -921,7 +921,7 @@ void __fastcall CMD_InvokeCallbackByParam(int32_t nScrollDirection) {
 }
 
 // Validates whether a command can be bound to mouse buttons (0x103-0x104). Returns false if command handler exists and button is left/right click, true otherwise. Used during key binding setup to prevent invalid mouse button assignments.
-static BOOL CMD_ValidateMouseButtonBinding(uint16_t nMouseButton, int32_t nCmdIndex, uint16_t * pErrorCode) {
+static inline BOOL CMD_ValidateMouseButtonBinding(uint16_t nMouseButton, int32_t nCmdIndex, uint16_t * pErrorCode) {
     switch (nMouseButton) {
       case 0x103:
       case 0x104:
@@ -952,20 +952,6 @@ int32_t SORT_CompareInts(D2KeyBindStrc * pA, D2KeyBindStrc * pB) {
     return pB->nSlot ? 1 : 0;
 }
 
-// A wheel key may only take a command without a second handler.
-static inline int CMD_IsKeyBindable(int nCmdIndex, int nKeyCode) {
-    switch (nKeyCode) {
-      case 0x103:
-      case 0x104:
-        if (gaCmdBindings[nCmdIndex].pfnAltHandler) {
-          return 0;
-        }
-        break;
-    }
-
-    return 1;
-}
-
 // Rebuilds derived mouse button bindings (0x100-0x104) from command table. Scans all key bindings and populates gKeyBindingTable slots for left/right/middle/scroll/forward mouse buttons. Invalidates bindings (sets 0xFFFF) if command has no handler or conflicts with mouse-specific restrictions.
 // 1.14d mac: 000a1800
 void __stdcall CMD_RebuildDerivedBindings() {
@@ -977,11 +963,11 @@ void __stdcall CMD_RebuildDerivedBindings() {
     gpfnMouseRightButtonHandler = 0;
     gpfnMouseRightButtonAltHandler = 0;
     gpfnMouseMiddleButtonHandler = 0;
-    for (int i = 0; i < 114; i++) {
+    for (int i = 0; i < (int)(sizeof(g_KeyBindingsTable) / sizeof(g_KeyBindingsTable[0])); i++) {
       if (g_KeyBindingsTable[i].wKeyCode > 0xdf && g_KeyBindingsTable[i].nCmdIndex < 0x39) {
         switch (g_KeyBindingsTable[i].wKeyCode) {
           case 0x100:
-            if (CMD_IsKeyBindable(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode)) {
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
               gpfnMouseLeftButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               gpfnMouseLeftButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
               break;
@@ -989,7 +975,7 @@ void __stdcall CMD_RebuildDerivedBindings() {
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x101:
-            if (CMD_IsKeyBindable(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode)) {
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
               gpfnMouseMiddleButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               gpfnMouseRightButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
               break;
@@ -997,7 +983,7 @@ void __stdcall CMD_RebuildDerivedBindings() {
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x102:
-            if (CMD_IsKeyBindable(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode)) {
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
               gpfnMouseRightButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               gpfnMouseMiddleButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
               break;
@@ -1005,14 +991,14 @@ void __stdcall CMD_RebuildDerivedBindings() {
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x103:
-            if (CMD_IsKeyBindable(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode)) {
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
               gpfnScrollUpButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               break;
             }
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x104:
-            if (CMD_IsKeyBindable(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode)) {
+            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].wKeyCode, g_KeyBindingsTable[i].nCmdIndex, nullptr)) {
               gpfnScrollDownButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               break;
             }
