@@ -424,12 +424,18 @@ void __fastcall SendDropItemPacket(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     GAME::SCmd::Send0x9CItemOnGround(pClient, pPlayerUnit_lcl, pUnit, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
 }
 
-void __fastcall PacketUpdateForClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    if (!(pUnit && pUnit->eUnitFlags & UNITFLAG_DOUPDATE)) {
-      return;
+static inline int CheckFlagsInline(D2UnitStrc * pUnit, uint32_t nFlags) {
+    if (pUnit) {
+      return (pUnit->eUnitFlags & nFlags) != 0;
     }
 
-    SendDropItemPacket(pUnit, pClient);
+    return 0;
+}
+
+void __fastcall PacketUpdateForClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
+    if (pUnit && CheckFlagsInline(pUnit, UNITFLAG_DOUPDATE)) {
+      SendDropItemPacket(pUnit, pClient);
+    }
 }
 
 // @sourcefile .\ITEMS\ItemMode.cpp
