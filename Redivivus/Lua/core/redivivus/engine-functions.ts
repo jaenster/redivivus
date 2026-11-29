@@ -8927,9 +8927,9 @@ export interface NS_D2Game_ITEMS_Items_Drop<T extends Tier> {
     readonly "ITEM_CreateItemInstance": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pItemGenCtx: P<T, "D2ItemGenContextStrc"> | undefined, bFromCustomData: number) => U<T> | undefined>;
     readonly "ITEM_DeleteItemAndFreeUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "ITEM_DropEarOnPvpDeath": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
-    readonly "ITEM_FallbackToMagicQuality": EngineFunction<(this: void, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined, pnSeed: P<T, "int"> | undefined, ppUnit: P<T, "D2UnitStrc"> | undefined) => number>;
-    readonly "ITEM_FallbackToNormalQuality": EngineFunction<(this: void, ppUnit: P<T, "D2UnitStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined, nModSeedVal: number) => void>;
-    readonly "ITEM_FallbackToRareQuality": EngineFunction<(this: void, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined, pnSeed: P<T, "int"> | undefined, ppUnit: P<T, "D2UnitStrc"> | undefined) => number>;
+    readonly "ITEM_FallbackToMagicQuality": EngineFunction<(this: void, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined, ppUnit: P<T, "D2UnitStrc"> | undefined, pnSeed: P<T, "int"> | undefined) => number>;
+    readonly "ITEM_FallbackToNormalQuality": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined, ppUnit: P<T, "D2UnitStrc"> | undefined, nModSeedVal: number) => void>;
+    readonly "ITEM_FallbackToRareQuality": EngineFunction<(this: void, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined, ppUnit: P<T, "D2UnitStrc"> | undefined, pnSeed: P<T, "int"> | undefined) => number>;
     readonly "ITEM_FallbackToSuperiorQuality": EngineFunction<(this: void, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined, ppUnit: P<T, "D2UnitStrc"> | undefined, pnSeed: P<T, "int"> | undefined) => number>;
     readonly "ITEM_FreeItemInventoryAndTimers": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "ITEM_GetTotalMagicFind": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
@@ -10429,8 +10429,8 @@ export interface NS_D2Game_PLAYER_PlayerScreen<T extends Tier> {
 }
 export interface NS_D2Game_PLAYER_PlayerTrade<T extends Tier> {
     readonly "CUBE_CountCubeItems": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined) => number>;
-    readonly "CUBE_GenerateOutput": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pRecipe: P<T, "D2CubeMainTxt"> | undefined, pMatchedItems: P<T, "D2CubeSetupStrc"> | undefined, nUnused: number) => void>;
-    readonly "CUBE_HandleTransmuteButtonClick": EngineFunction<(this: void, pPlayer: U<T> | undefined, nButtonId: number, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "CUBE_GenerateOutput": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pRecipe: P<T, "D2CubeMainTxt"> | undefined, pMatchedItems: P<T, "D2CubeSetupStrc"> | undefined, nUnused: number) => U<T> | undefined>;
+    readonly "CUBE_HandleTransmuteButtonClick": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, nButtonId: number) => void>;
     readonly "CUBE_HasAnyItemsInCube": EngineFunction<(this: void, pPlayer: U<T> | undefined) => number>;
     readonly "CUBE_MatchAndExecuteRecipe": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined) => void>;
     readonly "CUBE_MatchInputDescriptorToCubeItems": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined, pRecipe: P<T, "D2CubeMainTxt"> | undefined, nInputSlotIndex: number, pMatchedItems: P<T, "D2CubeSetupStrc"> | undefined, pItemUsedFlags: P<T, "int32_t"> | undefined) => number>;
