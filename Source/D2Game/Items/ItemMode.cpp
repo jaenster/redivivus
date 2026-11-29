@@ -531,79 +531,69 @@ static void __stdcall ITEMMODE_UpdateBookSkillQuantity(int32_t nQuantityDelta, D
 // Server-side: adjusts the charge/quantity of a skill granted by a charged item (pUnit) on its owner (pUnit2). If nParam==0, decrements remaining charges; if nParam!=0, allocates the skill if missing then increments or adds charges. Sends NET_D2GS 0x22 update packet to the client. If charges reach zero, resets left/right hand skill to Attack if either was bound to this skill.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001b6609
-static void __stdcall ITEMMODE_UpdateItemSkill(int32_t bAddCharges, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    uint32_t _bIsBook;
-    BOOL bIsBook;
-    int32_t iVar1;
-    int nUnitGUID;
+static BOOL __stdcall ITEMMODE_UpdateItemSkill(int32_t bAddCharges, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     eD2Skills eSkill = ITEMMODE_GetItemSkillId(pUnit);
-    eD2UnitType t2_c0 = pUnit2->eUnitType;
-    if (eSkill == ~SKILL_Attack) {
-      return;
-    }
-
-    int nQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_quantity, 0);
-    if (!nQuantity) {
-      _bIsBook = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Book);
-      if (_bIsBook) {
-        return;
-      }
-
-      nQuantity = 1;
-    }
-
-    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit2, eSkill, -1);
-    if (bAddCharges) {
-      if (!pSkill) {
-        D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit2, UNITSTAT_newskills, nQuantity, 0);
-        SKILLS::SkillsServer::SKILL_AllocSkillPoint(pUnit2, eSkill);
-        pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit2, eSkill, -1);
-        if (!pSkill) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x225);
-          exit(-1);
+    if (eSkill != ~SKILL_Attack) {
+      int nQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_quantity, 0);
+      if (nQuantity || !D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Book)) {
+        if (!nQuantity) {
+          nQuantity = 1;
         }
-      } else {
-        iVar1 = D2Common::Skills::SKILL_GetQuantity(pSkill);
-        nQuantity = iVar1 + nQuantity;
+
+        D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit2, eSkill, -1);
+        int nNewQuantity;
+        if (bAddCharges) {
+          if (!pSkill) {
+            nNewQuantity = nQuantity;
+            D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit2, UNITSTAT_newskills, nNewQuantity, 0);
+            SKILLS::SkillsServer::SKILL_AllocSkillPoint(pUnit2, eSkill);
+            pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit2, eSkill, -1);
+            if (!pSkill) {
+              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x225);
+              exit(-1);
+            }
+          } else {
+            nNewQuantity = D2Common::Skills::SKILL_GetQuantity(pSkill) + nQuantity;
+          }
+        } else {
+          if (pSkill) {
+            nNewQuantity = D2Common::Skills::SKILL_GetQuantity(pSkill) - nQuantity;
+            if (nNewQuantity < 0) {
+              nNewQuantity = 0;
+            }
+          } else {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x230);
+            exit(-1);
+          }
+        }
+
+        D2Common::Skills::SKILL_SetQuantity(pSkill, nNewQuantity);
+        int nUnitGUID;
+        eD2UnitType eUnitType;
+        if (!pUnit2) {
+          nUnitGUID = -1;
+          eUnitType = UNIT_COUNT;
+        } else {
+          nUnitGUID = pUnit2->nUnitGUID;
+          eUnitType = pUnit2->eUnitType;
+        }
+
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x234), (uint8_t)eUnitType, nUnitGUID, eSkill, (uint8_t)nNewQuantity);
+        if (!nNewQuantity) {
+          if (D2Common::Units::GetLeftSkill(pUnit2) == pSkill) {
+            SKILLS::SkillsServer::Server_SelectSkill(pUnit2, 1, SKILL_Attack, -1);
+          }
+
+          if (D2Common::Units::GetRightSkill(pUnit2) == pSkill) {
+            SKILLS::SkillsServer::Server_SelectSkill(pUnit2, 0, SKILL_Attack, -1);
+          }
+        }
+
+        return 1;
       }
-    } else {
-      if (!pSkill) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x230);
-        exit(-1);
-      }
-
-      iVar1 = D2Common::Skills::SKILL_GetQuantity(pSkill);
-      nQuantity = iVar1 - nQuantity;
-      if (nQuantity < 0) {
-        nQuantity = 0;
-      }
     }
 
-    D2Common::Skills::SKILL_SetQuantity(pSkill, nQuantity);
-    if (!pUnit2) {
-      nUnitGUID = -1;
-      *(uint8_t*)(char*)&bAddCharges = 6;
-    } else {
-      *(uint8_t*)(char*)&bAddCharges = (uint8_t)t2_c0;
-      nUnitGUID = pUnit2->nUnitGUID;
-    }
-
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x234), (uint8_t)bAddCharges, nUnitGUID, eSkill, (uint8_t)nQuantity);
-    if (nQuantity) {
-      return;
-    }
-
-    D2SkillStrc* pLeftOrRightSkill = D2Common::Units::GetLeftSkill(pUnit2);
-    if (pLeftOrRightSkill == pSkill) {
-      SKILLS::SkillsServer::Server_SelectSkill(pUnit2, 1, SKILL_Attack, -1);
-    }
-
-    pLeftOrRightSkill = D2Common::Units::GetRightSkill(pUnit2);
-    if (pLeftOrRightSkill != pSkill) {
-      return;
-    }
-
-    SKILLS::SkillsServer::Server_SelectSkill(pUnit2, 0, SKILL_Attack, -1);
+    return 0;
 }
 
 // 1.14d mac: 001b658d
