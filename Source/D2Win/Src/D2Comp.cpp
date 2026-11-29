@@ -3951,7 +3951,7 @@ int __fastcall D2COMP_DrawUnitNameAndTitle(D2CharSelCompStrc * pCompUnit) {
 }
 
 // 1.14d mac: 0003fe9e
-void __fastcall DRAW_OOG_ChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
+BOOL __fastcall DRAW_OOG_ChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
     if (!pA3Q6Data) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x748);
       exit(-1);
@@ -3963,13 +3963,13 @@ void __fastcall DRAW_OOG_ChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
     }
 
     if (!(pA3Q6Data->nFlags & Fog::BitBuffer::gadwBitMasks[3])) {
-      return;
+      return 0;
     }
 
     tagRECT rcHitTest;
     SetRect(&rcHitTest, pA3Q6Data->nScreenX - 0x1e, pA3Q6Data->nScreenY - 0x50, pA3Q6Data->nScreenX + 0x1e, pA3Q6Data->nScreenY + 0x14);
     if (!D2WinMain::D2WINMAIN_TestMouseInRect(&rcHitTest)) {
-      return;
+      return 0;
     }
 
     int nXCenter = pA3Q6Data->nScreenX;
@@ -4106,6 +4106,8 @@ void __fastcall DRAW_OOG_ChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
 
       D2WinFont::DRAW_text((uint16_t*)pLine, nXCenter - (*(int*)(pLine + 0x200) >> 1), nYPos, nLineColor, 0);
     }
+
+    return 1;
 }
 
 // The weapon-class code scan of D2COMP_GetWeaponClassCodeIndex, inlined at its call sites.
