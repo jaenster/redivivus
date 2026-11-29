@@ -6483,79 +6483,70 @@ void __fastcall MISSILE_CltDoFn23_DenOfEvilLight(D2UnitStrc * pUnit) {
 // Client-side per-frame tick for missile func 024 (appears to be a Thunderstorm / chain-lightning style missile). Within the CltParam1..Range-CltParam1 frame window, periodically spawns a CltSubMissile1 trail via MISSILE_CreatePeriodicTrail and sets up descent animation. In a secondary frame window (CltParam1..CltParam1+0x7D), iterates room objects with classId 0x11-0x15 (lightning rods/pylons): spawns CltSubMissile1 attacks at each, and every 8 frames fires CltSubMissile2 as a chained missile between two rod units, randomly cycling the target rod. Falls through to Missiles_CltDoFunc_001 each frame; removes missile if MissilesTxt lookup fails.
 // 1.14d mac: 0010ac53
 void __fastcall MISSILE_CltDoFn24_CairnStones(D2UnitStrc * pUnit) {
-    D2UnitStrc* pOwner;
-    D2UnitStrc* pTrailMissile;
-    D2RoomStrc* pRoom;
-    int32_t nMissileLevel;
-    D2UnitStrc* pSubMissile;
-    uint32_t uRandMod;
-    uint32_t uFrameModulo;
-    D2MissilesTxt* pMissileTxt;
-    bool bFrameAligned;
-    D2SkillArgStrc sSkillArg;
     int nClassId;
-    uint32_t nCurrentFrame;
-    pMissileTxt = 0;
-    if (pUnit) {
-      nClassId = pUnit->nClassId;
-      pMissileTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
-    }
+    D2MissilesTxt* pMissileTxt = pUnit && (nClassId = pUnit->nClassId) >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
     if (!pMissileTxt) {
       MISSILE_RemoveClientSide(pUnit);
       return;
     }
 
-    nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
-    pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
-    nClassId = pMissileTxt->CltParam1;
-    if ((int)nCurrentFrame < pMissileTxt->Range - nClassId && (int)nCurrentFrame > nClassId && pMissileTxt->CltSubMissile1 > 0) {
-      pTrailMissile = MISSILE_CreatePeriodicTrail(pUnit, pMissileTxt->CltParam3, pMissileTxt->CltParam2, (int)pMissileTxt->CltSubMissile1);
+    int nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
+    D2UnitStrc* pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
+    const int nDelay = pMissileTxt->CltParam1;
+    const int nEnd = nDelay + 0x7d;
+    if (nCurrentFrame < pMissileTxt->Range - nDelay && nCurrentFrame > nDelay && pMissileTxt->CltSubMissile1 > 0) {
+      D2UnitStrc* pTrailMissile = MISSILE_CreatePeriodicTrail(pUnit, pMissileTxt->CltParam3, pMissileTxt->CltParam2, (int)pMissileTxt->CltSubMissile1);
       if (pTrailMissile) {
         MISSILE_SetupDescentAnim(pTrailMissile);
       }
     }
-    if ((int)nCurrentFrame < nClassId + 0x7d && (int)nCurrentFrame > nClassId) {
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      for (pTrailMissile = pRoom->pUnitList; pTrailMissile; pTrailMissile = pTrailMissile->pRoomNext) {
-        if (pTrailMissile->eUnitType == UNIT_OBJECT && (uint32_t)pTrailMissile->nClassId >= 0x11 && (uint32_t)pTrailMissile->nClassId < 0x16) {
+
+    if (nCurrentFrame < nEnd && nCurrentFrame > nDelay) {
+      D2UnitStrc* pStone = D2Common::Units::UNITS_GetRoom(pUnit)->pUnitList;
+      do {
+        if (!pStone) {
+          break;
+        }
+
+        if (pStone->eUnitType == UNIT_OBJECT && (uint32_t)pStone->nClassId >= 0x11 && (uint32_t)pStone->nClassId < 0x16) {
           if (pMissileTxt->CltSubMissile1 > 0) {
-            nMissileLevel = D2Common::Units::Missile::GetLevel(pUnit);
-            pSubMissile = CastAttack(pOwner, (int)pMissileTxt->CltSubMissile1, D2Common::Units::GetXPosFromDynamicPathUnit(pTrailMissile), D2Common::Units::GetYPosFromDynamicPathUnit(pTrailMissile), D2Common::Units::Missile::GetSkillId(pUnit), nMissileLevel);
+            const int32_t nLevel = D2Common::Units::Missile::GetLevel(pUnit);
+            D2UnitStrc* pSubMissile = CastAttack(pOwner, (int)pMissileTxt->CltSubMissile1, D2Common::Units::GetXPosFromDynamicPathUnit(pStone), D2Common::Units::GetYPosFromDynamicPathUnit(pStone), D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
             if (pSubMissile) {
               MISSILE_SetupDescentAnim(pSubMissile);
             }
           }
-          if (pMissileTxt->CltSubMissile2 > 0) {
-            bFrameAligned = !((int)nCurrentFrame % 8);
-            if (bFrameAligned) {
-              nMissileLevel = D2Common::Units::Missile::GetTargetX(pUnit);
-              if (!nMissileLevel || (pSubMissile = CUnit::UNITS_FindClientSideUnit(nMissileLevel, UNIT_OBJECT) , !pSubMissile)) {
-                D2Common::Units::Missile::SetTargetX(pUnit, pTrailMissile->nUnitGUID);
-              } else {
-                memset(&sSkillArg, 0, sizeof(sSkillArg));
-                sSkillArg.nFlags = 0x421;
-                sSkillArg.pOwner = pOwner;
-                sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTrailMissile);
-                sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTrailMissile);
-                sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
-                sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-                sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile2;
-                sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pSubMissile);
-                sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pSubMissile);
-                Missile::MakeMissile(&sSkillArg);
-                uRandMod = D2Common::Seed::UNIT_GetModuloFromSeed(&pSubMissile->sSeed, 4);
-                if (!uRandMod) {
-                  D2Common::Units::Missile::SetTargetX(pUnit, pTrailMissile->nUnitGUID);
-                }
+
+          if (pMissileTxt->CltSubMissile2 > 0 && !(nCurrentFrame % 8)) {
+            int32_t nTargetGUID = D2Common::Units::Missile::GetTargetX(pUnit);
+            D2UnitStrc* pTarget = nTargetGUID ? CUnit::UNITS_FindClientSideUnit(nTargetGUID, UNIT_OBJECT) : nullptr;
+            if (!pTarget) {
+              D2Common::Units::Missile::SetTargetX(pUnit, GetGUIDInline(pStone));
+            } else {
+              D2SkillArgStrc sSkillArg;
+              memset(&sSkillArg, 0, sizeof(sSkillArg));
+              sSkillArg.nFlags = 0x421;
+              sSkillArg.pOwner = pOwner;
+              sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pStone);
+              sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pStone);
+              sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
+              sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
+              sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile2;
+              sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+              sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+              Missile::MakeMissile(&sSkillArg);
+              if (!D2Common::Seed::UNIT_GetModuloFromSeed(&pTarget->sSeed, 4)) {
+                D2Common::Units::Missile::SetTargetX(pUnit, GetGUIDInline(pStone));
               }
             }
           }
         }
-      }
+
+        pStone = pStone->pRoomNext;
+      } while (pStone);
     }
 
     MISSILE_CltDoFn01_BasicMissile(pUnit);
-    return;
 }
 
 // Client-side per-frame do-function for missile type 025 (periodic scatter spawner). Every CltParam3 frames (default 1), spawns a CltSubMissile1 child missile at the parent's current position offset by a seeded random displacement: X/Y each within +/-CltParam1 tiles, plus an additional +/-CltParam2 base offset drawn separately. The child is aimed at the base position (nX/nY) with the random offset applied to nUnitX/Y. Delegates movement to Missiles_CltDoFunc_001; removes client-side on invalid TXT.
