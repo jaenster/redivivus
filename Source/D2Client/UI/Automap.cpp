@@ -1426,18 +1426,19 @@ void __stdcall AUTOMAP_AllocLayer(int32_t nLayer) {
 // 1.14d mac: 00097f65
 static D2AutomapLayerStrc * AUTOMAP_AddLayer(int32_t nLayer) {
     D2AutomapLayerStrc* pLayer;
-    D2AutomapLayerStrc* spAutomap;
     for (pLayer = sgpAutomapLayer; pLayer; pLayer = pLayer->pNext) {
       if (pLayer->nLayer == nLayer) {
         goto switch_to_layer;
       }
     }
 
-    pLayer = D2_NEW_AT(D2AutomapLayerStrc, ".\\UI\\automap.cpp", 0x5ed);
-    memset(pLayer, 0, sizeof(*pLayer));
-    pLayer->nLayer = nLayer;
-    pLayer->pNext = sgpAutomapLayer;
-    sgpAutomapLayer = pLayer;
+    D2AutomapLayerStrc* pNew = D2_NEW_AT(D2AutomapLayerStrc, ".\\UI\\automap.cpp", 0x5ed);
+    memset(&pNew->fSaved, 0, offsetof(D2AutomapLayerStrc, pNext) - offsetof(D2AutomapLayerStrc, fSaved));
+    D2AutomapLayerStrc* pHead = sgpAutomapLayer; // steer-ok: the asm reads the list head before it stores nLayer
+    pNew->nLayer = nLayer;
+    pNew->pNext = pHead;
+    sgpAutomapLayer = pNew;
+    pLayer = pNew;
     switch_to_layer:
     if (pLayer != sgpAutomapLayerEx) {
       AUTOMAP_SaveCurrentLayer();
