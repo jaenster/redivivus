@@ -1149,7 +1149,7 @@ BOOL __fastcall OBJOP_OpenSlimeDoor(D2ObjectOperateFnArg * pOperation) {
 }
 
 // 1.14d mac: 001f3602
-static BOOL __stdcall OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction(int32_t nMonClassId, D2RoomStrc * pRoom) {
+static BOOL __stdcall OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction(D2RoomStrc * pRoom, int32_t nMonClassId) {
     eD2LevelId eLevel;
     if (nMonClassId == 0xea && pRoom) {
       eAct eVar1;
@@ -1277,34 +1277,20 @@ void __fastcall OBJMODE_SpawnSiegeMonsterD(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 static void __stdcall OBJMODE_DispatchOperateCallback(D2ObjectOperateFnArg * pOperation, uint8_t nFunctionId) {
-    BOOL _bBadCallback;
-    BOOL bBadCallback;
-    BOOL bActAllowed;
-    D2RoomStrc* pRoom;
-    int32_t nErrorLine;
-    uint32_t uFunctionIdx = (uint32_t)nFunctionId;
-    if (!((int)uFunctionIdx < gnObjectOperateCallbackCount && gapObjectOperateCallbacks[uFunctionIdx])) {
-      return;
-    }
+    if (nFunctionId < gnObjectOperateCallbackCount && gapObjectOperateCallbacks[nFunctionId]) {
+      if (IsBadCodePtr((FARPROC)gapObjectOperateCallbacks[nFunctionId])) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56c);
+        exit(-1);
+      }
 
-    /* FARPROC lpfn for IsBadCodePtr */ _bBadCallback = IsBadCodePtr((FARPROC)gapObjectOperateCallbacks[uFunctionIdx]);
-    if (_bBadCallback) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56c);
-      exit(-1);
-    }
-    if (gapObjectOperateCallbacks[uFunctionIdx] == OBJMODE_SpawnRandomMonsters) {
-      nErrorLine = ObjectsRgn::OBJECTRGN_GetTrapMonsterClassId(&pOperation->sArg);
-      pRoom = D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim);
-      _bBadCallback = OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction(nErrorLine, pRoom);
-      if (!_bBadCallback) {
+      if (gapObjectOperateCallbacks[nFunctionId] == OBJMODE_SpawnRandomMonsters
+          && !OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction(D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim), ObjectsRgn::OBJECTRGN_GetTrapMonsterClassId(&pOperation->sArg))) {
         return;
       }
-    }
 
-    struct D2UnitStrc* t2_c1 = pOperation->sArg.pVictim;
-    ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-    GAME::Event::SetEvent(pGame, t2_c1, 4, pGame->dwGameFrame + 0x23, 0, 0);
-    UNIT::SUnit::SetupUpdateEvent_AttachEventSound(t2_c1, UNITEVENTCALLBACK_REFRESHVENDOR, nullptr);
+      GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.pVictim, 4, pOperation->sArg.pGame->dwGameFrame + 0x23, 0, 0);
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->sArg.pVictim, UNITEVENTCALLBACK_REFRESHVENDOR, nullptr);
+    }
 }
 
 static BOOL OBJMODE_CheckInventoryHasItemType(eD2ItemTypes eItemType, D2UnitStrc * pUnit) {
