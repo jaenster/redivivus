@@ -2473,13 +2473,7 @@ void __fastcall OBJECT_CallPopulateFn(::SGAMEDATA * pGame, D2RoomStrc * pRoom, i
 
 // Spawns one object from an ObjGroup.txt group entry into pRoom during level population. Rolls the game control seed against a cumulative probability table (up to 8 entries); on a hit, looks up the Objects.txt PopulateFn index and dispatches to OBJECTSPOPULATEFN[fn](pGame, pRoom, density, classId, 100). Validates the fn index and code pointer; halts with a fatal error on invalid entries. Skips if the room has no valid level ID.
 void __fastcall OBJECT_PopulateFromObjGroup(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nObjGroupId) {
-    int _bBadCodePtr;
-    BOOL bBadCodePtr;
-    uint32_t nProbRoll;
-    D2ObjectsTxt* pObjectsTxt;
-    uint32_t nObjClassId;
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom);
-    if (eLevelId == LEVEL_None) {
+    if (D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom) == LEVEL_None) {
       return;
     }
 
@@ -2489,38 +2483,37 @@ void __fastcall OBJECT_PopulateFromObjGroup(::SGAMEDATA * pGame, D2RoomStrc * pR
       return;
     }
 
-    uint32_t sNewSeed = D2_SeedRoll(pCtrlSeed);
+    const int nProbability = (int)(D2_SeedRoll(pCtrlSeed) % 100);
     int nProbAccum = 0;
-    int nGroupEntryIdx = 0;
-    while (nObjClassId = pObjGroupTxt->dwId[nGroupEntryIdx]) {
-      uint32_t nSeedRoll = sNewSeed;
-      nProbAccum += (uint32_t)pObjGroupTxt->nProbability[nGroupEntryIdx];
-      if ((int)(nSeedRoll + (int)(sNewSeed / 100) * -100) < nProbAccum) {
-        pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjClassId);
+    for (int i = 0; i < 8; ++i) {
+      const int nObjClassId = pObjGroupTxt->dwId[i];
+      if (!nObjClassId) {
+        return;
+      }
+
+      nProbAccum += pObjGroupTxt->nProbability[i];
+      if (nProbability < nProbAccum) {
+        D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjClassId);
         if (!(pObjectsTxt->PopulateFn < 10)) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca8);
           exit(-1);
         }
+
         if (!OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn]) {
           return;
         }
 
-        /* FARPROC lpfn for IsBadCodePtr */ _bBadCodePtr = IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn]);
-        if (_bBadCodePtr) {
+        if (IsBadCodePtr((FARPROC)OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcab);
           exit(-1);
         }
-        if (!(pObjGroupTxt->nDensity[nGroupEntryIdx] < 0x80)) {
+
+        if (!(pObjGroupTxt->nDensity[i] < 0x80)) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcac);
           exit(-1);
         }
 
-        (*OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])(pGame, pRoom, pObjGroupTxt->nDensity[nGroupEntryIdx], nObjClassId, 100);
-        return;
-      }
-
-      nGroupEntryIdx++;
-      if (nGroupEntryIdx >= 8) {
+        (*OBJECTSPOPULATEFN[pObjectsTxt->PopulateFn])(pGame, pRoom, pObjGroupTxt->nDensity[i], nObjClassId, 100);
         return;
       }
     }
