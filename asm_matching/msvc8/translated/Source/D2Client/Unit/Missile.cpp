@@ -4622,119 +4622,30 @@ void __fastcall MISSILE_CltDoFn66_WorldStoneShake(D2UnitStrc * pUnit) {
 // Missile hit-function #48: the Freezing Arrow / cold-catapult explosion burst. On impact at the firing unit's position it spawns a central Freezingarrowexp1 missile, then loops over a fixed 4-point offset table (the aExplosionOffsets array, +1/0/-1 deltas) spawning a Freezingarrowexp2 aimed at each offset (PATH_SetDirectionToTarget) plus a CatapultColdExplosion missile at that tile. Each catapult explosion has its total frame count and velocity randomized using the firing unit's RNG seed (the standard *0x6ac690c5 LCG, power-of-two masked or modulo), and a client particle projectile (PARTICLE_InitProjectile) is initialized for it. Always returns 1. Drives the staggered multi-tile cold explosion visual/damage pattern.
 // 1.14d mac: 00115174
 int32_t __fastcall MISSILE_CltHitFn48_CatapultColdBall(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    uint32_t nRandFrames;
-    int nTargetY;
-    int nTargetX;
-    int aExplosionOffsets[16];
-    D2DynamicPathStrc* pDynPath;
-    int nAdjustedFrames;
-    int32_t nPosY;
-    int32_t nPosX;
-    D2UnitStrc* pExplosionMissile;
-    uint32_t nSeedLowTmp;
-    D2SeedStrc sNewSeed;
-    uint64_t uSeedHighTmp;
-    aExplosionOffsets[9] = 1;
-    aExplosionOffsets[10] = 1;
-    aExplosionOffsets[0xb] = 1;
-    aExplosionOffsets[0] = 1;
-    aExplosionOffsets[1] = 1;
-    aExplosionOffsets[7] = 1;
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    aExplosionOffsets[8] = 0;
-    aExplosionOffsets[0xc] = 0;
-    aExplosionOffsets[0xd] = -1;
-    aExplosionOffsets[0xe] = -1;
-    aExplosionOffsets[0xf] = -1;
-    aExplosionOffsets[2] = 0;
-    aExplosionOffsets[3] = -1;
-    aExplosionOffsets[4] = -1;
-    aExplosionOffsets[5] = -1;
-    aExplosionOffsets[6] = 0;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPosX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nPosX = 0;
-    }
+    const int aOffsetX[] = { 0, 1, 1, 1, 0, -1, -1, -1 };
+    const int aOffsetY[] = { 1, 1, 0, -1, -1, -1, 0, 1 };
 
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nPosY = 0;
-    }
-
-    int32_t nLevel = D2Common::Units::Missile::GetLevel(pUnit);
-    MakeMissileAtXY(pUnit, MISSILE_Freezingarrowexp1, 0, 0, D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
-    int nOffsetIdx = 0;
-    do {
-      D2UnitStrc* pSubMissile;
-      nTargetX = aExplosionOffsets[nOffsetIdx + 8] + nPosX;
-      nTargetY = aExplosionOffsets[nOffsetIdx] + nPosY;
-      nLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      pSubMissile = MakeMissileAtXY(pUnit, MISSILE_Freezingarrowexp2, 0, 0, D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
+    const int nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    const int nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    MakeMissileAtXY(pUnit, MISSILE_Freezingarrowexp1, 0, 0, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+    for (int i = 0; i < 8; ++i) {
+      const int nTargetX = aOffsetX[i] + nPosX;
+      const int nTargetY = aOffsetY[i] + nPosY;
+      D2UnitStrc* pSubMissile = MakeMissileAtXY(pUnit, MISSILE_Freezingarrowexp2, 0, 0, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
       if (pSubMissile) {
         D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pSubMissile->pPath.pDynamicPath, nTargetX, nTargetY, 0);
       }
 
-      nLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      pSubMissile = MakeMissileAtXY(pUnit, MISSILE_CatapultColdExplosion, nTargetX, nTargetY, D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
-      pExplosionMissile = pSubMissile;
-      if (pSubMissile) {
-        nLevel = D2Common::Units::Missile::GetTotalFrames(pSubMissile);
-        nRandFrames = nLevel / 2;
-        if ((int)nRandFrames <= 0) {
-          nRandFrames = 0;
-        } else {
-          nSeedLowTmp = pUnit->sSeed.nSeedLow;
-          uSeedHighTmp = (uint64_t)pUnit->sSeed.nSeedHigh;
-          pSubMissile = pExplosionMissile;
-          if (nRandFrames & nRandFrames - 1) {
-            sNewSeed = (D2SeedStrc)((uint64_t)nSeedLowTmp * 0x6ac690c5 + uSeedHighTmp);
-            pUnit->sSeed.nSeedHigh = sNewSeed.nSeedHigh;
-            pUnit->sSeed.nSeedLow = sNewSeed.nSeedLow;
-            nRandFrames = (uint32_t)(sNewSeed.nSeedLow % nRandFrames);
-          } else {
-            sNewSeed = (D2SeedStrc)((uint64_t)nSeedLowTmp * 0x6ac690c5 + uSeedHighTmp);
-            pUnit->sSeed.nSeedHigh = sNewSeed.nSeedHigh;
-            pUnit->sSeed.nSeedLow = sNewSeed.nSeedLow;
-            nRandFrames = nRandFrames - 1 & sNewSeed.nSeedLow;
-          }
-        }
-
-        nAdjustedFrames = nLevel - nRandFrames;
-        D2Common::Units::Missile::SetTotalFrames(pSubMissile, nAdjustedFrames);
-        pDynPath = pSubMissile->pPath.pDynamicPath;
-        nRandFrames = D2Common::PATH::DynamicPath::GetVelocity(pDynPath);
-        if ((int)nRandFrames <= 0) {
-          nRandFrames = 0;
-        } else {
-          uSeedHighTmp = (uint64_t)pUnit->sSeed.nSeedHigh;
-          nSeedLowTmp = pUnit->sSeed.nSeedLow;
-          pSubMissile = pExplosionMissile;
-          if (nRandFrames & nRandFrames - 1) {
-            sNewSeed = (D2SeedStrc)((uint64_t)nSeedLowTmp * 0x6ac690c5 + uSeedHighTmp);
-            pUnit->sSeed.nSeedHigh = sNewSeed.nSeedHigh;
-            pUnit->sSeed.nSeedLow = sNewSeed.nSeedLow;
-            nRandFrames = (uint32_t)(sNewSeed.nSeedLow % nRandFrames);
-          } else {
-            sNewSeed = (D2SeedStrc)((uint64_t)nSeedLowTmp * 0x6ac690c5 + uSeedHighTmp);
-            pUnit->sSeed.nSeedHigh = sNewSeed.nSeedHigh;
-            pUnit->sSeed.nSeedLow = sNewSeed.nSeedLow;
-            nRandFrames = nRandFrames - 1 & sNewSeed.nSeedLow;
-          }
-        }
-
-        D2Common::PATH::DynamicPath::SetVelocities(pDynPath, nRandFrames, ".\\UNIT\\Missile.cpp", 0x1a6b);
-        Engine::Particle::PARTICLE_InitProjectile(pSubMissile, 0x1e, nAdjustedFrames);
+      D2UnitStrc* pExplosion = MakeMissileAtXY(pUnit, MISSILE_CatapultColdExplosion, nTargetX, nTargetY, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+      if (pExplosion) {
+        int nFrames = D2Common::Units::Missile::GetTotalFrames(pExplosion);
+        nFrames -= D2_SeedRollLimited(&pUnit->sSeed, nFrames / 2);
+        D2Common::Units::Missile::SetTotalFrames(pExplosion, nFrames);
+        D2DynamicPathStrc* pDynPath = pExplosion->pPath.pDynamicPath;
+        D2Common::PATH::DynamicPath::SetVelocities(pDynPath, D2_SeedRollLimited(&pUnit->sSeed, D2Common::PATH::DynamicPath::GetVelocity(pDynPath)), ".\\UNIT\\Missile.cpp", 0x1a6b);
+        Engine::Particle::PARTICLE_InitProjectile(pExplosion, 0x1e, nFrames);
       }
-
-      nOffsetIdx++;
-    } while (nOffsetIdx < 8);
+    }
 
     return 1;
 }
