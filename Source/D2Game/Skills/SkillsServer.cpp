@@ -2855,28 +2855,27 @@ BOOL __fastcall SKILLS_ForceAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 }
 
-// 1.14d mac: 0026e772
-BOOL __fastcall SKILLS_CanSwitchAi(D2UnitStrc * pUnit, int32_t nAiSpecialState) {
-    BOOL bCanApply;
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
-      int nMonClassId;
-      nMonClassId = pUnit->nClassId;
-      if (nMonClassId >= 0) {
-        D2MonStatsTxt* pMonStatsTxt = nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
-        if (pMonStatsTxt) {
-          nMonClassId = (int)pMonStatsTxt->BaseId;
-        }
-        if (nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nMonClassId == 0x1ec) {
-          bCanApply = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_attached);
-          if (bCanApply) {
-            return 0;
-          }
-        }
+static inline int GetMonBaseIdInline(int nMonsterId) {
+    if (nMonsterId >= 0 && nMonsterId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      D2MonStatsTxt* pMonStatsTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterId];
+      if (pMonStatsTxt) {
+        return pMonStatsTxt->BaseId;
       }
     }
 
-    bCanApply = Monster::AI::MONSTERAI_CanSwitchAi(pUnit, nAiSpecialState);
-    return (uint32_t)(bCanApply != 0);
+    return nMonsterId;
+}
+
+// 1.14d mac: 0026e772
+BOOL __fastcall SKILLS_CanSwitchAi(D2UnitStrc * pUnit, int32_t nAiSpecialState) {
+    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+      int nBaseId = GetMonBaseIdInline(pUnit->nClassId);
+      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nBaseId == 0x1ec && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_attached)) {
+        return 0;
+      }
+    }
+
+    return Monster::AI::MONSTERAI_CanSwitchAi(pUnit, nAiSpecialState) != 0;
 }
 
 // 1.14d mac: 0026e931
