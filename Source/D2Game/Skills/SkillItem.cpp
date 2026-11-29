@@ -1958,7 +1958,15 @@ BOOL __fastcall ITEMEVENT_ChanceToDimVision(::SGAMEDATA * pGame, uint32_t nUnitE
 
 // 1.14d mac: 002597f3
 BOOL __fastcall ITEMEVENT_DamageToMana(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER && pDamage && pDamage->dwDmgTotal > 0)) {
+    if (!pUnit || GetTypeInline(pUnit) != UNIT_PLAYER) {
+      return 0;
+    }
+
+    if (!pDamage) {
+      return 0;
+    }
+
+    if (pDamage->dwDmgTotal <= 0) {
       return 0;
     }
 
@@ -1967,19 +1975,15 @@ BOOL __fastcall ITEMEVENT_DamageToMana(::SGAMEDATA * pGame, uint32_t nUnitEvent,
       return 0;
     }
 
-    uint32_t nMaxMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
+    int nMaxMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
     int nCurMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-    if (nCurMana >= (int)nMaxMana) {
+    if (nCurMana >= nMaxMana) {
       return 0;
     }
 
-    nStatPct = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pDamage->dwDmgTotal, nStatPct, 100);
-    uint32_t nNewMana = nStatPct + nCurMana <= 0 ? 0 : nStatPct + nCurMana;
-    if ((int)nNewMana < (int)nMaxMana) {
-      nMaxMana = nNewMana;
-    }
-
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nMaxMana, 0);
+    int nNewMana = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pDamage->dwDmgTotal, nStatPct, 100) + nCurMana;
+    nNewMana = nNewMana > 0 ? nNewMana : 0;
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nNewMana < nMaxMana ? nNewMana : nMaxMana, 0);
     D2Common::Units::SetOverlay(pUnit, 0x98, 0);
     return 1;
 }
