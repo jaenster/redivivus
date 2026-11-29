@@ -1453,59 +1453,40 @@ uint32_t __fastcall IsSkillBoundToClass(D2UnitStrc * pUnit, int32_t nSkillId) {
     return 0;
 }
 
+static inline D2StatesTxt * GetStatesTxtInline(int nState) {
+    if (nState >= 0 && nState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtStates[nState];
+    }
+
+    return nullptr;
+}
+
 // Removes all active states on pUnit that share the same group as eState (from States.txt). For each matching state found active, calls SetState(0), removes its stat list via STATLIST_RemoveAndRecalc/FreeStatList, and sets bDidRemoveState. If bRemoveOnly is 0, the target state itself is exempt from removal. Returns 1 if any state was removed, 0 otherwise (or if eState has no group).
 // 1.14d mac: 0026a660
 BOOL __fastcall D2UpdateState(D2UnitStrc * pUnit, eD2States eState, int32_t bRemoveOnly) {
-    BOOL nStateGroup;
-    D2StatListExStrc* pStatList;
-    eD2States eState_00;
-    int32_t bDidRemoveState;
-    int nStateTxtStride;
-    int nStateCount;
-    int sStateGroup;
-    if ((int)eState >= 0) {
-      uint8_t* pStateTxt;
-      nStateCount = D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize;
-      D2StatesTxt* pStatesTxt = (int)eState < nStateCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
-      if (pStatesTxt) {
-        sStateGroup = pStatesTxt->group;
-        if (sStateGroup) {
-          eState_00 = STATE_none;
-          bDidRemoveState = 0;
-          if (nStateCount > 0) {
-            nStateTxtStride = 0;
-            do {
-              if (eState_00 != eState || bRemoveOnly) {
-                if ((int)eState_00 < 0 || (int)eState_00 >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-                  pStateTxt = 0;
-                } else {
-                  pStateTxt = (uint8_t*)&D2Common::ITEMS::Items::sgptDataTable->pTxtStates[nStateTxtStride].state;
-                }
-                if (*(short int*)(pStateTxt + 0x1e) == sStateGroup) {
-                  nStateGroup = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState_00);
-                  if (nStateGroup) {
-                    bDidRemoveState = 1;
-                    D2Common::DATATBLS::ItemStats::SetState(pUnit, eState_00, 0);
-                    pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState_00);
-                    if (pStatList) {
-                      D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
-                      D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
-                    }
-                  }
-                }
-              }
+    D2StatesTxt* pStatesTxt = GetStatesTxtInline(eState);
+    if (!pStatesTxt || !pStatesTxt->group) {
+      return 0;
+    }
 
-              nStateTxtStride++;
-              eState_00 += STATE_freeze;
-            } while ((int)eState_00 < nStateCount);
+    BOOL bDidRemoveState = 0;
+    int nGroup = pStatesTxt->group;
+    int nStateCount = D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize;
+    for (int i = 0; i < nStateCount; ++i) {
+      if (i != (int)eState || bRemoveOnly) {
+        if (GetStatesTxtInline(i)->group == nGroup && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (eD2States)i)) {
+          bDidRemoveState = 1;
+          D2Common::DATATBLS::ItemStats::SetState(pUnit, (eD2States)i, 0);
+          D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)i);
+          if (pStatList) {
+            D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
+            D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
           }
-
-          return bDidRemoveState;
         }
       }
     }
 
-    return 0;
+    return bDidRemoveState;
 }
 
 // Sets skill data by entry type. The second parameter is a whole 32-bit value in EDX; typed from DL alone it was truncated to a byte.
