@@ -680,42 +680,25 @@ void __fastcall QUEST_DispatchObjectActivation(::SGAMEDATA * pGame, D2UnitStrc *
 
 // Sends the current server-side object state to a single client. Emits SCMD 0x0E (ObjectState) with the object's GUID, active flag (bit 1 of eUnitFlags), and current anim mode. For shrine-subclass objects in Neutral mode also sends SCMD 0x4D (UnitCastSkill) carrying the shrine code and the last activating player GUID. For portal-subclass objects sends SCMD 0x60 (TownPortalState).
 void __fastcall OBJECT_SendStateToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    uint8_t bySubClass;
-    uint32_t nUnitGUID;
-    if (!pUnit) {
-      bySubClass = 0;
-      nUnitGUID = -1;
-    } else {
-      nUnitGUID = pUnit->nUnitGUID;
-      bySubClass = (uint8_t)(pUnit->eUnitFlags >> 1) & 1;
-    }
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x0E_UNITCHANGE_ID(pClient, '\x0e', '\x02', !pUnit ? -1 : pUnit->nUnitGUID, '\x03', !pUnit ? 0 : (pUnit->eUnitFlags >> 1) & 1, (uint16_t)pUnit->eAnimMode.eMissileCollision);
 
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x0E_UNITCHANGE_ID(pClient, '\x0e', '\x02', nUnitGUID, '\x03', bySubClass, (uint32_t)pUnit->eAnimMode.eMissileCollision);
-    D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
-    bySubClass = pObjectTxt->SubClass;
-    if (!bySubClass) {
-      return;
-    }
-    if (bySubClass & 4) {
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x60_SETWARPDEST(pClient, pUnit);
-      return;
-    }
-    if (!(pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral && bySubClass & 1)) {
-      return;
-    }
+    const uint8_t bySubClass = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pUnit ? -1 : pUnit->nClassId)->SubClass;
+    if (bySubClass) {
+      if (bySubClass & 4) {
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x60_SETWARPDEST(pClient, pUnit);
+      } else if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral && bySubClass & 1) {
+        D2ShrinesTxt* pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pUnit);
+        uint8_t nCode = 0;
+        if (pShrinesTxt) {
+          nCode = pShrinesTxt->nCode;
+        }
 
-    D2ShrinesTxt* pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pUnit);
-    bySubClass = 0;
-    if (pShrinesTxt) {
-      bySubClass = pShrinesTxt->nCode;
+        int nActivatingGUID = pUnit->pUnitData.pUnitDataObject->nActivatingPlayerGUID;
+        if (nActivatingGUID) {
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x4D_SKILL_XY(pClient, 2, !pUnit ? -1 : pUnit->nUnitGUID, 0, 0, nActivatingGUID - 1, 0, nCode, 0);
+        }
+      }
     }
-
-    int nActivatingGUID = pUnit->pUnitData.pUnitDataObject->nActivatingPlayerGUID;
-    if (!nActivatingGUID) {
-      return;
-    }
-
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x4D_SKILL_XY(pClient, 2, pUnit->nUnitGUID, 0, 0, nActivatingGUID - 1, 0, bySubClass, 0);
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
