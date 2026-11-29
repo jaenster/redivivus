@@ -12126,7 +12126,7 @@ export interface NS_D2Game_SKILLS_SkillsServer<T extends Tier> {
     readonly "SKILLS_PeriodicSkillSpawnAndTimer": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "SKILLS_PeriodicSkillsCallback": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nSkillId: number, nArg2: number) => void>;
     readonly "SKILLS_PeriodicStatsCallback": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nOwnerGUID: number, nSkillId: number) => void>;
-    readonly "SKILLS_SetPeriodicSkillTimer": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number, nSkillLevel: number, bReset: number) => void>;
+    readonly "SKILLS_SetPeriodicSkillTimer": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number, nSkillLevel: number, bReset: number) => number>;
     readonly "SKILLS_SetPeriodicStatOrSkillTimer": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nStatId: number, eSkill: number, nSkillLvl: number, bPeriodicSkill: number) => number>;
     readonly "SKILLS_SetSkillDataByEType": EngineFunction<(this: void, pUnitStrc: U<T> | undefined, nUnitLow: P<T, "D2DamageStrc"> | undefined, dwValue: number, nSkillId: number) => void>;
     readonly "SKILLS_SetSrvDoFuncAndAttackTarget": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwUnused: number) => number>;
