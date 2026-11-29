@@ -14,6 +14,9 @@
 //                                      into DIR (rdvmod build --out DIR)
 //   d2_lua_host_test --bench           time a few hot loops (CHECKHOOK costs show here)
 //   d2_lua_host_test --bench-dispatch ROOT TMP   time event dispatch and wrap chains through the core
+//   d2_lua_host_test --ffi-layout DECLS DUMP   LuaJIT's view of the record declarations DECLS
+//                                      against the compiler's layout dump DUMP, one verdict per
+//                                      record (tools/src/ffi-verify.ts runs it)
 //   d2_lua_host_test --runaway         run the compiled-loop checks even in a build without
 //                                      LUAJIT_ENABLE_CHECKHOOK (they then never return)
 //
@@ -156,6 +159,11 @@ int main(int argc, char** argv) {
             pszTsMods = argv[++i];
         } else if (strcmp(argv[i], "--bench-dispatch") == 0 && i + 2 < argc) {
             return RunDispatchBench(argv[i + 1], argv[i + 2]);
+        } else if (strcmp(argv[i], "--bench-override") == 0 && i + 1 < argc) {
+            RunOverrideTests(argv[i + 1], true);
+            return 0;
+        } else if (strcmp(argv[i], "--ffi-layout") == 0 && i + 2 < argc) {
+            return RunFfiLayout(argv[i + 1], argv[i + 2]);
         } else if (strcmp(argv[i], "--bench") == 0) {
             return Bench();
         } else if (strcmp(argv[i], "--runaway") == 0) {

@@ -4,6 +4,7 @@
 #
 #   cmake/luajit-make.sh --out DIR [--cross PREFIX] [--target-sys Windows|Linux|Darwin]
 #                        [--bits 32|64] [--xcflags "FLAGS"] [--cc "COMPILER FLAGS"] [--src DIR]
+#                        [--host-cc "COMPILER FLAGS"]
 #
 # --cc sets the target compiler of a native build (no --cross), e.g. "gcc -m32" for a 32-bit
 # build on a 64-bit x86 Linux.
@@ -18,7 +19,9 @@
 #   - 32-bit target, anything else (an Apple Silicon or Intel Mac has no 32-bit compiler):
 #     the same upstream make runs in a pinned linux/amd64 container (needs docker), for the
 #     i686-w64-mingw32 target only.
-# LUAJIT_HOST_CC overrides the choice; LUAJIT_DOCKER=1 forces the container.
+# LUAJIT_HOST_CC (or --host-cc: a native macOS build passes its own compiler and SDK, since the
+# plain cc may read a Command Line Tools SDK that does not match it) overrides the choice;
+# LUAJIT_DOCKER=1 forces the container.
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd -P)
@@ -33,6 +36,7 @@ while [ $# -gt 0 ]; do
     --bits) BITS=$2; shift 2 ;;
     --xcflags) XCFLAGS=$2; shift 2 ;;
     --cc) TARGET_CC=$2; shift 2 ;;
+    --host-cc) [ -n "$2" ] && LUAJIT_HOST_CC=${LUAJIT_HOST_CC:-$2}; shift 2 ;;
     *) echo "luajit-make: unknown argument $1" >&2; exit 2 ;;
   esac
 done

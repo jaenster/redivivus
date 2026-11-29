@@ -1328,7 +1328,7 @@ void __fastcall UpdateActEnvironments(::SGAMEDATA * pGame) {
 // Core 25 FPS server game loop. Updates environment→metrics→rooms→timers(missiles/players/monsters/objects/items)→clients→unit flags. Periodic cleanup: quests every 20 frames, idle rooms every 12 frames, dungeon levels every 11 frames, dropped items every 1500 frames (60 seconds). Debug modes 1-4 trigger crashes/allocs for testing. Called from QSERVER_TickAllGames (cooperative loop) or TASK_GameTickCallback (BNet task scheduler).
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 001ae017
-void __fastcall ServerGameLoop(::SGAMEDATA * pGame) {
+void __fastcall ServerGameLoop(::SGAMEDATA * pGame) { D2LUA_GAME_SCOPE_BEGIN(pGame);
     int nUpdateTickMode = pGame->dwUpdateTick;
     pGame->dwGameFrame++;
     /* This is most likely something from the server, as sets 0 to a nullptr which
@@ -1374,7 +1374,7 @@ void __fastcall ServerGameLoop(::SGAMEDATA * pGame) {
       } while (nUpdateTickMode);
     }
 
-    /* Every 1500 frames (60 seconds) */ GAME_FreeUnusedItemsPeriodic(pGame);
+    /* Every 1500 frames (60 seconds) */ GAME_FreeUnusedItemsPeriodic(pGame); D2LUA_GAME_SCOPE_END();
 }
 
 // Sends player vital stats (life/mana/stamina/position). The client arrives in ESI - 0052d982 MOV ECX,ESI reads it on entry. Modelled as a local, the reconstruction read it uninitialised and faulted on the server thread before the packet flush, so no 0x04 SCMD_STARTACT ever reached the client.

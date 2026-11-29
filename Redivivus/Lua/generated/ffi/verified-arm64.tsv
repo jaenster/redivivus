@@ -1,0 +1,3063 @@
+# The raw tier's record layouts verified on arm64: written by Redivivus/Lua/tools/src/ffi-verify.ts, read by tools/src/gen.ts.
+# Rows: S a typedef name's fact, A a typedef name that is a record, C a record this target compiles (variant, kind),
+# M a conditional member it has, V a record's verdict for the declaration of that hash (ok, or why not).
+# compiler: Apple LLVM 21.0.0 (clang-2100.1.1.101)
+S	ADDRESS	r	16	8	-	0
+S	ADDRESS_MODE	u	4	4	-	0
+S	BOOL	i	4	4	-	0
+S	BYTE	u	1	1	-	0
+S	BigBuffer	r	24	8	-	0
+S	BigStack	r	388	1	-	0
+S	CHAR	i	1	1	-	0
+S	CMDPARAMSVALUE	r	8	8	-	0
+S	CRITICAL_SECTION	r	40	8	-	0
+S	ChatCommandProcessor_Slotm580_At208	r	1040	1	-	0
+S	ChatCommandProcessor_Slotm990_At208	r	1040	1	-	0
+S	ChatCommandProcessor_Slotm990_At30c	r	1040	1	-	0
+S	D2AITypes	u	4	4	-	0
+S	D2AnimDataRecordStrc	r	160	1	-	0
+S	D2AsyncDataCallbackStrc	r	48	1	-	0
+S	D2AsyncDataSlotStrc	r	20	1	-	0
+S	D2AutomapCellStrc	r	32	8	-	0
+S	D2BeltsEntryStrc	r	16	4	-	0
+S	D2CDKeyHashStrc	r	36	4	-	0
+S	D2CelDecodeStateStrc	r	160	8	-	0
+S	D2ChangedStatArrayStrc	r	16	8	-	0
+S	D2CharItemStrc	r	8	4	-	0
+S	D2CharSelCompFlags	u	4	4	-	0
+S	D2CharSelSaveDataStrc	r	256	2	-	0
+S	D2ClientHotKeyStrc	r	8	4	-	0
+S	D2ClientVisibilityBufferStrc	r	504	1	-	0
+S	D2ClientVisibilityEntryStrc	r	9	1	-	0
+S	D2CompressHuffNodeStrc	r	40	8	-	0
+S	D2ControlStrc	r	104	1	-	0
+S	D2CoordStrc	r	8	4	-	0
+S	D2CubeInputStrc	r	8	2	-	0
+S	D2CubeOutputStrc	r	84	2	-	0
+S	D2CubeSetupEntryStrc	r	16	8	-	0
+S	D2DamageAuraArgView	r	128	1	-	0
+S	D2DamageStrc	r	112	4	-	0
+S	D2DialogStringData	r	276	1	-	0
+S	D2DrlgCoordStrc	r	16	4	-	0
+S	D2DrlgCoordsStrc	r	16	1	-	0
+S	D2DrlgExitPointStrc	r	20	1	-	0
+S	D2DrlgGridStrc	r	32	8	-	0
+S	D2DrlgLevelDataEntry	r	20	1	-	0
+S	D2DrlgLevelDataUnion	r	8	8	-	0
+S	D2DrlgLevelWarpCoordinatesStrc	r	76	4	-	0
+S	D2DrlgOrthLinkUnion	r	8	8	-	0
+S	D2DrlgOutRoomPathNodeStrc	r	56	8	-	0
+S	D2DrlgPathNodeStrc	r	104	8	-	0
+S	D2DrlgPresetTypeIndexStrc	r	12	4	-	0
+S	D2DrlgPresetTypeStrc	r	28	4	-	0
+S	D2DrlgRoomAStarNodeStrc	r	48	8	-	0
+S	D2DrlgRoomCoordsStrc	r	32	4	-	0
+S	D2DrlgRoomExDataUnion	r	8	8	-	0
+S	D2DrlgRoomTilesStrc	r	48	8	-	0
+S	D2DrlgSpawnPointStrc	r	12	4	-	0
+S	D2DrlgTileDataStrc	r	72	8	-	0
+S	D2DynamicPathCoordsStrc	r	8	2	-	0
+S	D2DynamicPathCoordsUnion	r	8	4	-	0
+S	D2EventEntryStrc	r	76	1	-	0
+S	D2FogDebugModuleEntryStrc	r	556	1	-	0
+S	D2FogHeapBlockHdrStrc	r	8	1	-	0
+S	D2FogHeapBlockLinkUnion	r	4	4	-	0
+S	D2GSGameSetupMsgUnion	r	46	1	-	0
+S	D2GSMsg67GameLogonSPStrc	r	46	1	-	0
+S	D2GSMsg68GameLogonMultiStrc	r	37	1	-	0
+S	D2GSMsg6CUploadSaveStrc	r	6	1	-	0
+S	D2GSMsg6DPingStrc	r	9	1	-	0
+S	D2GSPacketClt0x89	r	2	1	-	0
+S	D2GSPacketSrv0x27_Entry	r	4	2	-	0
+S	D2GSPacketSrv0x4C	r	16	1	-	0
+S	D2GSPacketSrv0x4D	r	17	1	-	0
+S	D2GSPacketSrv0x7F	r	10	1	-	0
+S	D2GSPacketSrv0x90	r	13	1	-	0
+S	D2GSPacketSrv0x9E_0x9F_0xA0_Value	r	4	4	-	0
+S	D2GameNpcStrc	r	108	1	-	0
+S	D2GameRecordEntryStrc	r	24	1	-	0
+S	D2GemsTxt	r	192	1	-	0
+S	D2GfxLightStrc	r	4	1	-	0
+S	D2GridScreenCoordinates	r	24	4	-	0
+S	D2InventoryBodyStrc	r	200	1	-	0
+S	D2InventoryEntryStrc	r	20	4	-	0
+S	D2ItemInventoryNodeStrc	r	44	1	-	0
+S	D2ItemStatCostFlags	u	4	4	-	0
+S	D2ItemStatCostOpRelationStrc	r	6	2	-	0
+S	D2KeyBindStrc	r	10	1	-	0
+S	D2LevelDefsColor	r	4	1	-	0
+S	D2LinkNodeStrc	r	16	8	-	0
+S	D2ListBoxItemStrc	r	12302	1	-	0
+S	D2MagixAffixModStrc	r	16	4	-	0
+S	D2MercSaveDataStrc	r	32	4	-	0
+S	D2MonPropTxtEntry	r	16	4	-	0
+S	D2MonStatsTxtTC	r	8	2	-	0
+S	D2MonsterPathParamOrNameUnion	r	8	8	-	0
+S	D2MonsterRegionFieldStrc	r	52	1	-	0
+S	D2MonsterRegionFieldSubStrc	r	16	1	-	0
+S	D2NPCMessageStrc	r	12	4	-	0
+S	D2NpcMenuOptionFunc	p	8	8	-	0
+S	D2NpcTradeStateStrc	r	48	8	-	0
+S	D2ObjectModeArg	r	16	8	-	0
+S	D2ObjectRngShrines	r	96	8	-	0
+S	D2PacketD2GS_SC_0xFFFD	r	189	1	-	0
+S	D2PaletteEntryStrc	r	4	1	-	0
+S	D2ParsedActTreasureClassStrc	r	120	8	-	0
+S	D2ParsedChestTreasureClassStrc	r	24	8	-	0
+S	D2ParsedDifficultyTreasureClassStrc	r	360	8	-	0
+S	D2ParticleOffset3DVectorStrc	r	12	4	-	0
+S	D2PathPointStrc	r	4	2	-	0
+S	D2PathUnion	r	8	8	-	0
+S	D2PcxRgbStrc	r	3	1	-	0
+S	D2PetDataStrc	r	12	4	-	0
+S	D2PoolManagerStrc	r	11324	1	-	0
+S	D2PoolStrc	r	76	1	-	0
+S	D2QSQueueStrc	r	60	1	-	0
+S	D2QServerClientConnectionStrc	r	1692	1	-	0
+S	D2QServerClientIpHashBucketTable	p	8	8	-	0
+S	D2QServerClientReadFlags	u	4	4	-	0
+S	D2QServerClientStrcExt	r	84	1	-	0
+S	D2QServerClientWriteFlags	u	4	4	-	0
+S	D2QServerTokenFilterEntryStrc	r	8	4	-	0
+S	D2QServerWorkerTelemetryStrc	r	176	1	-	0
+S	D2Quest33RewardEntryStrc	r	16	8	-	0
+S	D2QuestArgStrcUnion1	r	16	8	-	0
+S	D2QuestArgStrcUnion2	r	8	2	-	0
+S	D2QuestArgStrcUnion3	r	8	4	-	0
+S	D2QuestDataA1Q4SubStrc	r	136	8	-	0
+S	D2QuestDataCallbacksStrc	r	120	8	-	0
+S	D2QuestGUIDStrc	r	132	4	-	0
+S	D2QuestLogEntryStrc	r	618	1	-	0
+S	D2QuestSpecificDataUnion	r	8	8	-	0
+S	D2RoomExStrc	r	412	1	-	0
+S	D2RosterPetSeedStrc	r	12	1	-	0
+S	D2SMemLink	u	4	4	-	0
+S	D2SUnitMsg23Strc	r	8	4	-	0
+S	D2SUnitMsg99Strc	r	12	4	-	0
+S	D2SUnitMsg9AStrc	r	12	2	-	0
+S	D2SUnitMsg9EStrc	r	12	4	-	0
+S	D2SUnitMsgA1Strc	r	16	4	-	0
+S	D2SUnitMsgA3Strc	r	32	1	-	0
+S	D2SUnitMsgA4Strc	r	4	2	-	0
+S	D2SUnitMsgA5Strc	r	12	4	-	0
+S	D2SUnitMsgABStrc	r	12	4	-	0
+S	D2SUnitMsgArgsUnion	r	32	4	-	0
+S	D2SaveFileHeaderStrc	r	335	1	-	0
+S	D2SaveHandSkillStrc	r	4	2	-	0
+S	D2SaveHotKeyStrc	r	4	2	-	0
+S	D2SaveWaypointListEntryStrc	r	24	1	-	0
+S	D2SaveWaypointListStrc	r	72	1	-	0
+S	D2SeedStrc	r	8	4	-	0
+S	D2SetItemsTxtEntry	r	32	4	-	0
+S	D2SetsTxtFStrc	r	16	4	-	0
+S	D2SetsTxtPStrc	r	32	4	-	0
+S	D2Sha1ContextStrc	r	96	4	-	0
+S	D2SkillAuraArgStrc	r	96	8	-	0
+S	D2SmackerContextStrc	r	24	8	-	0
+S	D2SockaddrInStrc	r	16	1	-	0
+S	D2SpriteCacheEntryStrc	r	48	8	-	0
+S	D2SrpSaltVerifierStrc	r	64	1	-	0
+S	D2StatInfoStrc	r	16	8	-	0
+S	D2StatKeyStrc	r	4	2	-	0
+S	D2StatKeyUnion	r	4	4	-	0
+S	D2StatListStrc	r	92	1	-	0
+S	D2StormLinkWords	r	16	8	-	0
+S	D2TimerStrc	r	72	1	-	0
+S	D2TombCanyonPresetStrc	r	16	4	-	0
+S	D2UIMsgLParamUnion	r	8	8	-	0
+S	D2UIMsgMousePosStrc	r	4	2	-	0
+S	D2UiPartyBoxStrc	r	40	8	-	0
+S	D2UnionData0x64	r	72	8	-	0
+S	D2UniqueCandidateStrc	r	8	4	-	0
+S	D2UniqueSetItemsTxtEntry	r	16	4	-	0
+S	D2UnitDataClientSide	r	64	8	-	0
+S	D2UnitDataServerSide	r	68	1	-	0
+S	D2UnitDataUnion	r	8	8	-	0
+S	D2UnitFindArgDataStrc	r	136	1	-	0
+S	D2UnitFindArgStrc	r	72	8	-	0
+S	D2UnitFindDataStrc	r	64	8	-	0
+S	D2Wall2DrawEntryStrc	r	32	8	-	0
+S	D2Wall2DrawListStrc	r	96040	1	-	0
+S	D2WaypointStrc	r	16	2	-	0
+S	D2WinImage	r	120	1	-	0
+S	D2WinListEntries	r	56	8	-	0
+S	D2WinPopupEntry	r	136	1	-	0
+S	D2WinTextBoxListStateStrc	r	96	8	-	0
+S	D2XSHA1Strc	r	20	4	-	0
+S	D3DTextureCacheStrc	r	48	8	-	0
+S	DRAWMODE	u	4	4	-	0
+S	DWORD	u	4	4	-	0
+S	DWORD64	u	8	8	-	0
+S	EH3_EXCEPTION_REGISTRATION	r	32	8	-	0
+S	EH3_FILTER	p	8	8	-	0
+S	EH3_HANDLER	p	8	8	-	0
+S	EH3_SCOPETABLE_ENTRY	r	24	8	-	0
+S	EH4_EXCEPTION_REGISTRATION	r	24	8	-	0
+S	EH4_EXCEPT_HANDLER	p	8	8	-	0
+S	FILETIME	r	8	4	-	0
+S	GUID	r	16	4	-	0
+S	GrAspectRatio_t	u	4	4	-	0
+S	GrLOD_t	u	4	4	-	0
+S	GrLfbWriteMode_t	u	4	4	-	0
+S	GrOriginLocation_t	u	4	4	-	0
+S	GrTextureFormat_t	u	4	4	-	0
+S	HANDLE	p	8	8	-	0
+S	HMODULE	p	8	8	-	0
+S	HRESULT	i	4	4	-	0
+S	HWND	p	8	8	-	0
+S	IDirect3DTexture2	c	0	0	-	0
+S	IDirectDrawSurface7	c	0	0	-	0
+S	IMAGE_DATA_DIRECTORY	r	8	4	-	0
+S	KDHELP	r	112	8	-	0
+S	LARGE_INTEGER	r	8	8	-	0
+S	LCID	u	4	4	-	0
+S	LONG	i	4	4	-	0
+S	LPARAM	i	8	8	-	0
+S	LPBYTE	p	8	8	-	0
+S	LPCRITICAL_SECTION	p	8	8	-	0
+S	LPCWSTR	p	8	8	-	0
+S	LPSTR	p	8	8	-	0
+S	LPWSTR	p	8	8	-	0
+S	LRESULT	i	8	8	-	0
+S	POINT	r	8	4	-	0
+S	QUESTCALLBACKFN	p	8	8	-	0
+S	RECT	r	16	4	-	0
+S	SOCKET	u	8	8	-	0
+S	SYSTEMTIME	r	16	2	-	0
+S	StormLinkStrc	r	16	8	-	0
+S	TSGrowableArray_Uc	r	24	8	-	0
+S	UINT	u	4	4	-	0
+S	ULONGLONG	u	8	8	-	0
+S	WAVEFORMATEX	r	18	1	-	0
+S	WINDOWPLACEMENT	r	44	4	-	0
+S	WORD	u	2	2	-	0
+S	WPARAM	u	8	8	-	0
+S	_OVERLAPPED	r	32	8	-	0
+S	_SYSTEM_INFO	r	48	8	-	0
+S	__time32_t	i	4	4	-	0
+S	ct_data	r	4	2	-	0
+S	eAct	u	1	1	-	0
+S	eCollisionFlags	u	2	2	-	0
+S	eD2ArenaFlags	u	4	4	-	0
+S	eD2BinFieldInputType	u	4	4	-	0
+S	eD2BlizzardErrorFlags	u	1	1	-	0
+S	eD2BodyLoc	u	1	1	-	0
+S	eD2BodyLocDWORD	u	4	4	-	0
+S	eD2CollisionShapeType	u	4	4	-	0
+S	eD2DrlgType	u	4	4	-	0
+S	eD2ElementalDamageType	u	1	1	-	0
+S	eD2FormType	u	4	4	-	0
+S	eD2GSConnectionType	u	4	4	-	0
+S	eD2GSGameType	u	4	4	-	0
+S	eD2GridCellFlags	u	4	4	-	0
+S	eD2HostGameType	u	1	1	-	0
+S	eD2InventoryGrid	u	1	1	-	0
+S	eD2InventoryGridType	u	1	1	-	0
+S	eD2ItemAnimMode	u	4	4	-	0
+S	eD2ItemCmd	u	4	4	-	0
+S	eD2ItemFlag	i	4	4	-	0
+S	eD2ItemQuality	u	4	4	-	0
+S	eD2ItemTypes	u	4	4	-	0
+S	eD2LevelId	u	4	4	-	0
+S	eD2MonsterAnimMode	u	4	4	-	0
+S	eD2ObjectAnimMode	u	4	4	-	0
+S	eD2ObjectClientFn	u	1	1	-	0
+S	eD2PlayerAnimMode	u	4	4	-	0
+S	eD2PlayerClassID	u	1	1	-	0
+S	eD2PlayerStatus	u	2	2	-	0
+S	eD2Quests	u	4	4	-	0
+S	eD2QuestsInternal	u	4	4	-	0
+S	eD2Skills	u	4	4	-	0
+S	eD2States	u	4	4	-	0
+S	eD2TimerType	u	1	1	-	0
+S	eD2UnitFlags	u	4	4	-	0
+S	eD2UnitFlagsEx	u	4	4	-	0
+S	eD2UnitStat	u	4	4	-	0
+S	eD2UnitType	u	4	4	-	0
+S	eDrlgDirection	u	4	4	-	0
+S	eInventoryPage	u	1	1	-	0
+S	eMissilesId	u	4	4	-	0
+S	eOogErrorCode	u	4	4	-	0
+S	eOverlayId	u	4	4	-	0
+S	eSkillEType	u	4	4	-	0
+S	eTCFlags	u	1	1	-	0
+S	fpTimerFunction	p	8	8	-	0
+S	fpTimerFunctionEx	p	8	8	-	0
+S	gz_header	r	72	8	-	0
+S	in_addr	r	4	4	-	0
+S	inflate_code	r	4	2	-	0
+S	pfnCryptAcquireContextA	p	8	8	-	0
+S	pfnCryptCreateHash	p	8	8	-	0
+S	pfnCryptDestroyHash	p	8	8	-	0
+S	pfnCryptDestroyKey	p	8	8	-	0
+S	pfnCryptHashData	p	8	8	-	0
+S	pfnCryptImportKey	p	8	8	-	0
+S	pfnCryptReleaseContext	p	8	8	-	0
+S	pfnCryptSignHashA	p	8	8	-	0
+S	pfnCryptVerifySignatureA	p	8	8	-	0
+S	static_tree_desc	r	32	8	-	0
+S	tagRECT	r	16	4	-	0
+S	tree_desc	r	24	8	-	0
+S	uD2QuestArgStrcUnion	r	16	8	-	0
+S	uD2UnitMode	r	4	4	-	0
+S	u_short	u	2	2	-	0
+S	z_stream	r	88	8	-	0
+A	D2SbigArrayStrc	BigBuffer
+A	WINDOWPLACEMENT	tagWINDOWPLACEMENT
+C	ADDRESS	1	struct
+C	AITHINK_Fn1_DruidBear_Slotmc	0	union
+C	AI_Hireling_ThinkMeleeCombat_Slotm14	0	union
+C	AI_Hireling_ThinkRangedCombat_Slotm10	0	union
+C	ARGLIST	0	struct
+C	AllocObjectControl_Slotm8	0	union
+C	AllocObjectControl_Slotmc	0	union
+C	AutomapSeedHeader	0	struct
+C	BINK	0	struct
+C	BITMAPFILEHEADER	0	struct
+C	BREAKCMD	0	struct
+C	BetaScreenEntry	0	struct
+C	BigBuffer	0	struct
+C	BigData	0	struct
+C	BigStack	0	struct
+C	BnCDKeyHashInput26	0	struct
+C	BnDoubleHashInput	0	struct
+C	BnMessQueue	0	struct
+C	ButtonImplementation	0	struct
+C	ButtonImplementationVtable	0	struct
+C	ButtonWrapper	0	struct
+C	ButtonWrapperVtable	0	struct
+C	CACHE_ReadData_Slotm160	0	union
+C	CAtlException	0	struct
+C	CCritSect	0	struct
+C	CMDDEF	0	struct
+C	CMDERROR	0	struct
+C	CMDPARAMS	0	struct
+C	CMDPARAMSVALUE	0	union
+C	CODEC_DecompressAllFrames_Slotm338	0	union
+C	COMPRESS_BuildHuffmanDecodeTable_Slotm20c	0	union
+C	CRASH_DumpRegisters_Slotm6e0	0	union
+C	CV_INFO_PDB20	0	struct
+C	CV_INFO_PDB70	0	struct
+C	ChatCommandProcessor_Slotm580	0	union
+C	ChatCommandProcessor_Slotm580_At208	0	struct
+C	ChatCommandProcessor_Slotm990	0	union
+C	ChatCommandProcessor_Slotm990_At208	0	struct
+C	ChatCommandProcessor_Slotm990_At30c	0	struct
+C	ChatIgnoreList	0	struct
+C	ChatIgnoreListVtable	0	struct
+C	CreateItemIronGolemItem_Slotm10	0	union
+C	D2Act5SpecialPresetStrc	0	struct
+C	D2AdjacentUnitCheckArgStrc	0	struct
+C	D2AiAllyHealScanStrc	0	struct
+C	D2AiBloodLordScanStrc	0	struct
+C	D2AiClassCountScanStrc	0	struct
+C	D2AiCmdArgumentsStrc	0	struct
+C	D2AiCorpseScanStrc	0	struct
+C	D2AiGeneralStrc	0	struct
+C	D2AiImpScanStrc	0	struct
+C	D2AiListStrc	0	struct
+C	D2AiLowLifeScanStrc	0	struct
+C	D2AiMephistoScanStrc	0	struct
+C	D2AiMinionHealScanStrc	0	struct
+C	D2AiNearbyAllyScanStrc	0	struct
+C	D2AiNearestUnitScanStrc	0	struct
+C	D2AiParamStrc	0	struct
+C	D2AiResurrectScanStrc	0	struct
+C	D2AiShadowMasterScanStrc	0	struct
+C	D2AiSkillCandidateStrc	0	struct
+C	D2AiSummonScanStrc	0	struct
+C	D2AiThreatScanStrc	0	struct
+C	D2AiWoundedAllyScanStrc	0	struct
+C	D2AllStatesDataTbl	0	struct
+C	D2AmbientSoundEntryStrc	0	struct
+C	D2AnimDataBucketStrc	0	struct
+C	D2AnimDataRecordStrc	0	struct
+C	D2AnimDataStrc	0	struct
+C	D2AppModeBootstrapStrc	0	struct
+C	D2ArchiveStrc	0	struct
+C	D2AreaHitNearestCtx	0	struct
+C	D2AreaHitNextGUIDCtx	0	struct
+C	D2ArenaControlStrc	0	struct
+C	D2ArenaTxt	0	struct
+C	D2ArmTypeTxt	0	struct
+C	D2AsyncDataCallbackStrc	0	struct
+C	D2AsyncDataSlotStrc	0	struct
+C	D2AsyncDataStrc	0	struct
+C	D2AsyncData_Line0x128	0	struct
+C	D2AttackSpeedStringStrc	0	struct
+C	D2AuraEnchantedStrc	0	struct
+C	D2AutoMapLvlTbls	0	struct
+C	D2AutomapCellStrc	0	struct
+C	D2AutomapDrawCtxStrc	0	struct
+C	D2AutomapFileEntryStrc	0	struct
+C	D2AutomapLayerStrc	0	struct
+C	D2AutomapRelatedTxt	0	struct
+C	D2AutomapStrc	0	struct
+C	D2AutomapTxt	0	struct
+C	D2AutomapUnknown	0	struct
+C	D2BNetChatEventStrc	0	struct
+C	D2BNetClientCallbacksStrc	0	struct
+C	D2BNetGatewayAccessStr	0	struct
+C	D2BNetRealmEntryStrc	0	struct
+C	D2BNetSystemInfoStrc	0	struct
+C	D2BaalFxSpiritSpawnStrc	0	struct
+C	D2BaalWaveParamStrc	0	struct
+C	D2BattleNetEventCallbackTable	0	struct
+C	D2BeltsEntryStrc	0	struct
+C	D2BeltsTxt	0	struct
+C	D2BinFieldExcelStrc	0	struct
+C	D2BinFieldHashNodeStrc	0	struct
+C	D2BinFieldInputStrc	0	struct
+C	D2BinRecordSpanStrc	0	struct
+C	D2BitBufferStrc	0	struct
+C	D2BitStreamReader32Strc	0	struct
+C	D2BitStreamReaderStrc	0	struct
+C	D2BitStreamWriterStrc	0	struct
+C	D2BlizzardErrorArgument	0	struct
+C	D2BnBannerAdMsgStrc	0	struct
+C	D2BnCacheBlockEntryStrc	0	struct
+C	D2BnCacheEntryHeaderStrc	0	struct
+C	D2BnCacheFileHeaderStrc	0	struct
+C	D2BnFtpFileHeaderStrc	0	struct
+C	D2BnNewsEntryStrc	0	struct
+C	D2BnNewsTableStrc	0	struct
+C	D2BnReadUserDataStrc	0	struct
+C	D2BnSha1ContextStrc	0	struct
+C	D2BnetDownloadStateStrc	0	struct
+C	D2BodyClickTable	0	struct
+C	D2BodyLocsTxt	0	struct
+C	D2BooksTableStrc	0	struct
+C	D2BooksTxt	0	struct
+C	D2BoundingBoxStrc	0	struct
+C	D2CDKeyHashStrc	0	struct
+C	D2CUnitEventStrc	0	struct
+C	D2CelCacheBlockStrc	0	struct
+C	D2CelDataHashEntryStrc	0	struct
+C	D2CelDataHashTableStrc	0	struct
+C	D2CelDecodeStateStrc	0	struct
+C	D2CelFileCacheEntryStrc	0	struct
+C	D2ChangedStatArrayStrc	0	struct
+C	D2ChannelUserNameNodeStrc	0	struct
+C	D2ChannelUserStrc	0	struct
+C	D2CharItemStrc	0	struct
+C	D2CharPortraitTextStrc	0	struct
+C	D2CharSelCompStrc	0	struct
+C	D2CharSelLineBufStrc	0	struct
+C	D2CharSelSaveDataStrc	0	struct
+C	D2CharSelStrc	0	struct
+C	D2CharStatsTxt	0	struct
+C	D2CharTemplateTxt	0	struct
+C	D2ChatBroadcastCtx	0	struct
+C	D2ChatCommandStrc	0	struct
+C	D2ChatDlgUnknown_0x10	0	struct
+C	D2ChatMessage	0	struct
+C	D2ChatPacketBuildStrc	0	struct
+C	D2ChatPacketSendStrc	0	struct
+C	D2ChatPlayerNameNodeStrc	0	struct
+C	D2ClassIconWithNameStrc	0	struct
+C	D2ClientGameDataStrc	0	struct
+C	D2ClientHotKeyStrc	0	struct
+C	D2ClientLightPulseStrc	0	struct
+C	D2ClientMonAnimModeEntryStrc	0	struct
+C	D2ClientSoundChannelStrc	0	struct
+C	D2ClientSpriteLoadStatusStrc	0	struct
+C	D2ClientStrc	0	struct
+C	D2ClientTimerStrc	0	struct
+C	D2ClientVisibilityBufferStrc	0	struct
+C	D2ClientVisibilityEntryStrc	0	struct
+C	D2CmdBindingStrc	0	struct
+C	D2CmdTbl_Line0x50f	0	struct
+C	D2CodecBitStateStrc	0	struct
+C	D2CodecFrameBoundsStrc	0	struct
+C	D2CodecFrameComponentStrc	0	struct
+C	D2CodecFrameIterStrc	0	struct
+C	D2CodecPixelBufferEntryStrc	0	struct
+C	D2CofCacheStrc	0	struct
+C	D2CofHeaderDisk	0	struct
+C	D2CofLayerDisk	0	struct
+C	D2CofPathOverrideStrc	0	struct
+C	D2CofTextureCacheEntryStrc	0	struct
+C	D2ColorInfo	0	struct
+C	D2ColorInfo2	0	struct
+C	D2ColorsTxt	0	struct
+C	D2CombatEntryStrc	0	struct
+C	D2CompCharacterCompositeItemStrc	0	struct
+C	D2CompCodeTxt	0	struct
+C	D2CompCofCacheEntryStrc	0	struct
+C	D2CompCofListNodeStrc	0	struct
+C	D2CompositListStrc	0	struct
+C	D2CompositTxt	0	struct
+C	D2CompressEncoderStrc	0	struct
+C	D2CompressHuffNodeStrc	0	struct
+C	D2ConfigControlDescStrc	0	struct
+C	D2ControlMsg	0	struct
+C	D2ControlStrc	0	struct
+C	D2CoordStrc	0	struct
+C	D2CoordUnsignedStrc	0	struct
+C	D2CoordsShort	0	struct
+C	D2CorpseExplosionArgStrc	0	struct
+C	D2CorpseSkillEventArgStrc	0	struct
+C	D2CorpseStrc	0	struct
+C	D2CrashDumpRecordStrc	0	struct
+C	D2CrashDumpRequestStrc	0	struct
+C	D2CrashFrameStrc	0	struct
+C	D2CrashReportStrc	0	struct
+C	D2CreateMonsterUnitStrc	0	struct
+C	D2CubeInputStrc	0	struct
+C	D2CubeMainTxt	0	struct
+C	D2CubeModStrc	0	struct
+C	D2CubeOutputStrc	0	struct
+C	D2CubeSetupEntryStrc	0	struct
+C	D2CubeSetupStrc	0	struct
+C	D2CursorDataStrc	0	struct
+C	D2CutsceneDescStrc	0	struct
+C	D2D3DDeviceInfoStrc	0	struct
+C	D2D3DTileCornerStrc	0	struct
+C	D2DamageAuraArgUnion	0	union
+C	D2DamageAuraArgView	0	struct
+C	D2DamageContext	0	struct
+C	D2DamageStrc	0	struct
+C	D2DataArrayStrc	0	struct
+C	D2DataTableTxtStrc	0	struct
+C	D2DccFileHeaderStrc	0	struct
+C	D2DebugModuleInfo	0	struct
+C	D2DialogStrc	0	struct
+C	D2DialogStringData	0	struct
+C	D2DialogSubStrc	0	struct
+C	D2DifficultyLevelsTxt	0	struct
+C	D2DnsThreadParamStrc	0	struct
+C	D2DrawFloorStrc	0	struct
+C	D2DrawWallStrc	0	struct
+C	D2DrlgAStarContextStrc	0	struct
+C	D2DrlgActEnvironmentData	0	struct
+C	D2DrlgActStrc	0	struct
+C	D2DrlgActWarpsInfoStrc	0	struct
+C	D2DrlgAnimTileGridStrc	0	struct
+C	D2DrlgCoordIndexCtxStrc	0	struct
+C	D2DrlgCoordListStrc	0	struct
+C	D2DrlgCoordStrc	0	struct
+C	D2DrlgCoordsStrc	0	struct
+C	D2DrlgDeleteStrc	0	struct
+C	D2DrlgEnvironmentStrc	0	struct
+C	D2DrlgExitPointStrc	0	struct
+C	D2DrlgFileCacheNodeStrc	0	struct
+C	D2DrlgFileStrc	0	struct
+C	D2DrlgGridStrc	0	struct
+C	D2DrlgGridTileDataStrc	0	struct
+C	D2DrlgLevelDataEntry	0	struct
+C	D2DrlgLevelDataList	0	struct
+C	D2DrlgLevelDataPresetArea	0	struct
+C	D2DrlgLevelDataUnion	0	union
+C	D2DrlgLevelDataWildernessLevel	0	struct
+C	D2DrlgLevelLinkNodeStrc	0	struct
+C	D2DrlgLevelPlacementStrc	0	struct
+C	D2DrlgLevelStrc	0	struct
+C	D2DrlgLevelWarpCoordinatesStrc	0	struct
+C	D2DrlgMapStrc	0	struct
+C	D2DrlgOrthLinkUnion	0	union
+C	D2DrlgOrthStrc	0	struct
+C	D2DrlgOutRoomPathNodeStrc	0	struct
+C	D2DrlgOutRoomPathPoolStrc	0	struct
+C	D2DrlgOutdoorRoomStrc	0	struct
+C	D2DrlgPathNodeStrc	0	struct
+C	D2DrlgPathScannerStrc	0	struct
+C	D2DrlgPathSearchCtxStrc	0	struct
+C	D2DrlgPresetRoomStrc	0	struct
+C	D2DrlgPresetTypeIndexStrc	0	struct
+C	D2DrlgPresetTypeStrc	0	struct
+C	D2DrlgPresetTypeTablesStrc	0	struct
+C	D2DrlgReplaceRoomStrc	0	struct
+C	D2DrlgRoomAStarNodeStrc	0	struct
+C	D2DrlgRoomCoordsStrc	0	struct
+C	D2DrlgRoomExDataPreset	0	struct
+C	D2DrlgRoomExDataPresetWorldCoordinatesBurialGrounds	0	struct
+C	D2DrlgRoomExDataUnion	0	union
+C	D2DrlgRoomExNearNodeStrc	0	struct
+C	D2DrlgRoomExRoomTileNodeStrc	0	struct
+C	D2DrlgRoomExTileBucketStrc	0	struct
+C	D2DrlgRoomTilesListStrc	0	struct
+C	D2DrlgRoomTilesStrc	0	struct
+C	D2DrlgSpawnPointStrc	0	struct
+C	D2DrlgStrc	0	struct
+C	D2DrlgSubLevelPlaceStrc	0	struct
+C	D2DrlgSubstGroupStrc	0	struct
+C	D2DrlgTileDataStrc	0	struct
+C	D2DrlgTileGridStrc	0	struct
+C	D2DrlgTileLinkStrc	0	struct
+C	D2DrlgVertexStrc	0	struct
+C	D2DrlgWallLayerGridsStrc	0	struct
+C	D2DynamicPathCoordsStrc	0	struct
+C	D2DynamicPathCoordsUnion	0	union
+C	D2DynamicPathStrc	0	struct
+C	D2ElemDmgStatTripleStrc	0	struct
+C	D2ElemTypesTxt	0	struct
+C	D2EndGameUiState	0	struct
+C	D2EscMenuHeaderStrc	0	struct
+C	D2EscMenuItemStrc	0	struct
+C	D2EscMenuUIFlagStrc	0	struct
+C	D2EventControlStrc	0	struct
+C	D2EventEntryStrc	0	struct
+C	D2EventStrc	0	struct
+C	D2EventsTxt	0	struct
+C	D2ExitCutsceneState	0	struct
+C	D2ExpFieldFileStrc	0	struct
+C	D2ExperienceTxt	0	struct
+C	D2FILE_GetSignerOrganization_Slotm24	0	union
+C	D2FILE_GetSignerOrganization_Slotm38	0	union
+C	D2FileChunkHeaderStrc	0	struct
+C	D2FogAddressInfoStrc	0	struct
+C	D2FogArchiveStrc	0	struct
+C	D2FogDebugModuleEntryStrc	0	struct
+C	D2FogDebugModuleTableStrc	0	struct
+C	D2FogHeapBlockHdrStrc	0	struct
+C	D2FogHeapBlockLinkUnion	0	union
+C	D2FogHeapDescStrc	0	struct
+C	D2FogLargeBlockHdrStrc	0	struct
+C	D2FogModuleNodeStrc	0	struct
+C	D2FontCacheEntryStrc	0	struct
+C	D2FontGlyphStrc	0	struct
+C	D2FontTableHeaderStrc	0	struct
+C	D2GFXWindowPlacementStrc	0	struct
+C	D2GSClientMsgEnvelopeStrc	0	struct
+C	D2GSGameSetupMsgUnion	0	union
+C	D2GSMsg67GameLogonSPStrc	0	struct
+C	D2GSMsg68GameLogonMultiStrc	0	struct
+C	D2GSMsg6CUploadSaveStrc	0	struct
+C	D2GSMsg6DPingStrc	0	struct
+C	D2GSPacket0x18Decoded	0	struct
+C	D2GSPacket0x95Decoded	0	struct
+C	D2GSPacket0x96Decoded	0	struct
+C	D2GSPacketClt0x01_WalkToLocation	0	struct
+C	D2GSPacketClt0x02_WalkToEntity	0	struct
+C	D2GSPacketClt0x03_RunToLocation	0	struct
+C	D2GSPacketClt0x04_RunToEntity	0	struct
+C	D2GSPacketClt0x05_LeftSkillOnLocation	0	struct
+C	D2GSPacketClt0x06_LeftSkillOnEntity	0	struct
+C	D2GSPacketClt0x07_LeftSkillOnEntityEx	0	struct
+C	D2GSPacketClt0x08_LeftSkillOnLocationEx	0	struct
+C	D2GSPacketClt0x09_LeftSkillOnEntityEx2	0	struct
+C	D2GSPacketClt0x0A_LeftSkillOnEntityEx3	0	struct
+C	D2GSPacketClt0x0B_Keepalive	0	struct
+C	D2GSPacketClt0x0C_RightSkillOnLocation	0	struct
+C	D2GSPacketClt0x0D_RightSkillOnEntity	0	struct
+C	D2GSPacketClt0x0E_RightSkillOnEntityEx	0	struct
+C	D2GSPacketClt0x0F_RightSkillOnLocationEx	0	struct
+C	D2GSPacketClt0x10_RightSkillOnEntityEx2	0	struct
+C	D2GSPacketClt0x11_RightSkillOnEntityEx3	0	struct
+C	D2GSPacketClt0x12_CancelChanneledSkill	0	struct
+C	D2GSPacketClt0x13_InteractWithEntity	0	struct
+C	D2GSPacketClt0x14_OverheadMessage	0	struct
+C	D2GSPacketClt0x15_ChatMessage	0	struct
+C	D2GSPacketClt0x16_PickUpItem	0	struct
+C	D2GSPacketClt0x17_DropItem	0	struct
+C	D2GSPacketClt0x18_InsertItemToBuffer	0	struct
+C	D2GSPacketClt0x19_RemoveItemFromBuffer	0	struct
+C	D2GSPacketClt0x1A_EquipItem	0	struct
+C	D2GSPacketClt0x1B_UnequipItem	0	struct
+C	D2GSPacketClt0x1C_UnequipToCursor	0	struct
+C	D2GSPacketClt0x1D_Swap2HandItem	0	struct
+C	D2GSPacketClt0x1E_RemoveItemFromBelt	0	struct
+C	D2GSPacketClt0x1F_SwapCursorAndGridItem	0	struct
+C	D2GSPacketClt0x20_UseItemAtLocation	0	struct
+C	D2GSPacketClt0x21_MergeStackables	0	struct
+C	D2GSPacketClt0x22_ItemToBelt	0	struct
+C	D2GSPacketClt0x23_ItemToBelt	0	struct
+C	D2GSPacketClt0x24_ItemFromBelt	0	struct
+C	D2GSPacketClt0x25_SwapBeltItem	0	struct
+C	D2GSPacketClt0x26_UseItemAtPlayerCoords	0	struct
+C	D2GSPacketClt0x27_UseItemOnItem	0	struct
+C	D2GSPacketClt0x28_SocketItem	0	struct
+C	D2GSPacketClt0x29_ScrollIntoBook	0	struct
+C	D2GSPacketClt0x2A_ItemToCube	0	struct
+C	D2GSPacketClt0x2C_DeadStub	0	struct
+C	D2GSPacketClt0x2D_DeadStub	0	struct
+C	D2GSPacketClt0x2E_DeadStub	0	struct
+C	D2GSPacketClt0x2F_NpcInteract	0	struct
+C	D2GSPacketClt0x30_NpcCancelDialog	0	struct
+C	D2GSPacketClt0x31_NpcGossip	0	struct
+C	D2GSPacketClt0x32_NpcBuyConfirm	0	struct
+C	D2GSPacketClt0x33_NpcSell	0	struct
+C	D2GSPacketClt0x34_CainIdentify	0	struct
+C	D2GSPacketClt0x35_NpcRepair	0	struct
+C	D2GSPacketClt0x36_HireMerc	0	struct
+C	D2GSPacketClt0x37_GambleConfirm	0	struct
+C	D2GSPacketClt0x38_NpcMenuSelect	0	struct
+C	D2GSPacketClt0x3A_AllocStatPoint	0	struct
+C	D2GSPacketClt0x3B_AllocSkillPoint	0	struct
+C	D2GSPacketClt0x3C_SelectSkill	0	struct
+C	D2GSPacketClt0x3D_ActivateObject	0	struct
+C	D2GSPacketClt0x3E_QuestItemPickup	0	struct
+C	D2GSPacketClt0x3F_PlayEmote	0	struct
+C	D2GSPacketClt0x40_RefreshQuestData	0	struct
+C	D2GSPacketClt0x41_Resurrect	0	struct
+C	D2GSPacketClt0x44_StaffInOrifice	0	struct
+C	D2GSPacketClt0x46_NpcInteractMerc	0	struct
+C	D2GSPacketClt0x47_CommandMercenary	0	struct
+C	D2GSPacketClt0x48_CutsceneOver	0	struct
+C	D2GSPacketClt0x49_TakeWaypoint	0	struct
+C	D2GSPacketClt0x4B_ForceUnitUpdate	0	struct
+C	D2GSPacketClt0x4C_TransmogrifyItem2	0	struct
+C	D2GSPacketClt0x4D_ResetNpcIntroFlag	0	struct
+C	D2GSPacketClt0x4F_ClickButton	0	struct
+C	D2GSPacketClt0x50_DropGold	0	struct
+C	D2GSPacketClt0x51_SetHotkey	0	struct
+C	D2GSPacketClt0x52_Unused	0	struct
+C	D2GSPacketClt0x53_StartRunning	0	struct
+C	D2GSPacketClt0x54_StopRunning	0	struct
+C	D2GSPacketClt0x58_MarkQuestDone	0	struct
+C	D2GSPacketClt0x59_CommandNPC	0	struct
+C	D2GSPacketClt0x5D	0	struct
+C	D2GSPacketClt0x5D_PartyScreenToggle	0	struct
+C	D2GSPacketClt0x5E	0	struct
+C	D2GSPacketClt0x5E_PartyScreenAction	0	struct
+C	D2GSPacketClt0x60_WeaponSwap	0	struct
+C	D2GSPacketClt0x61_MercEquipItem	0	struct
+C	D2GSPacketClt0x62_ResurrectMerc	0	struct
+C	D2GSPacketClt0x63_ItemToBeltAuto	0	struct
+C	D2GSPacketClt0x66	0	struct
+C	D2GSPacketClt0x66_WardenStub	0	struct
+C	D2GSPacketClt0x67	0	struct
+C	D2GSPacketClt0x68	0	struct
+C	D2GSPacketClt0x6C	0	struct
+C	D2GSPacketClt0x6D	0	struct
+C	D2GSPacketClt0x89	0	struct
+C	D2GSPacketClt_CMD_INT	0	struct
+C	D2GSPacketClt_CMD_INT_INT	0	struct
+C	D2GSPacketClt_CMD_INT_INT_INT	0	struct
+C	D2GSPacketClt_CMD_INT_INT_INT_INT	0	struct
+C	D2GSPacketClt_CMD_SHORT	0	struct
+C	D2GSPacketClt_CMD_SHORT_SHORT	0	struct
+C	D2GSPacketClt_CMD_SHORT_SHORT_SHORT	0	struct
+C	D2GSPacketClt_CMD_SHORT_SHORT_SHORT_SHORT	0	struct
+C	D2GSPacketSrv0x01	0	struct
+C	D2GSPacketSrv0x03	0	struct
+C	D2GSPacketSrv0x07	0	struct
+C	D2GSPacketSrv0x08	0	struct
+C	D2GSPacketSrv0x09	0	struct
+C	D2GSPacketSrv0x0A	0	struct
+C	D2GSPacketSrv0x0C	0	struct
+C	D2GSPacketSrv0x0D	0	struct
+C	D2GSPacketSrv0x0E	0	struct
+C	D2GSPacketSrv0x0F	0	struct
+C	D2GSPacketSrv0x10	0	struct
+C	D2GSPacketSrv0x11	0	struct
+C	D2GSPacketSrv0x15	0	struct
+C	D2GSPacketSrv0x1C	0	struct
+C	D2GSPacketSrv0x1F	0	struct
+C	D2GSPacketSrv0x20	0	struct
+C	D2GSPacketSrv0x22_0x23	0	struct
+C	D2GSPacketSrv0x23	0	struct
+C	D2GSPacketSrv0x26	0	struct
+C	D2GSPacketSrv0x27	0	struct
+C	D2GSPacketSrv0x27_Entry	0	struct
+C	D2GSPacketSrv0x27_EntryStrc	0	struct
+C	D2GSPacketSrv0x27_TextStrc	0	struct
+C	D2GSPacketSrv0x28	0	struct
+C	D2GSPacketSrv0x29	0	struct
+C	D2GSPacketSrv0x2A	0	struct
+C	D2GSPacketSrv0x2C	0	struct
+C	D2GSPacketSrv0x3F	0	struct
+C	D2GSPacketSrv0x40	0	struct
+C	D2GSPacketSrv0x42	0	struct
+C	D2GSPacketSrv0x47	0	struct
+C	D2GSPacketSrv0x48	0	struct
+C	D2GSPacketSrv0x4C	0	struct
+C	D2GSPacketSrv0x4C_0x4D	0	union
+C	D2GSPacketSrv0x4D	0	struct
+C	D2GSPacketSrv0x4E	0	struct
+C	D2GSPacketSrv0x50	0	struct
+C	D2GSPacketSrv0x51	0	struct
+C	D2GSPacketSrv0x53	0	struct
+C	D2GSPacketSrv0x57	0	struct
+C	D2GSPacketSrv0x58	0	struct
+C	D2GSPacketSrv0x5B	0	struct
+C	D2GSPacketSrv0x5C	0	struct
+C	D2GSPacketSrv0x5D	0	struct
+C	D2GSPacketSrv0x5E	0	struct
+C	D2GSPacketSrv0x5F	0	struct
+C	D2GSPacketSrv0x60	0	struct
+C	D2GSPacketSrv0x61	0	struct
+C	D2GSPacketSrv0x62	0	struct
+C	D2GSPacketSrv0x63	0	struct
+C	D2GSPacketSrv0x65	0	struct
+C	D2GSPacketSrv0x67	0	struct
+C	D2GSPacketSrv0x68	0	struct
+C	D2GSPacketSrv0x69	0	struct
+C	D2GSPacketSrv0x6A	0	struct
+C	D2GSPacketSrv0x6B	0	struct
+C	D2GSPacketSrv0x6C	0	struct
+C	D2GSPacketSrv0x6D	0	struct
+C	D2GSPacketSrv0x73	0	struct
+C	D2GSPacketSrv0x74	0	struct
+C	D2GSPacketSrv0x75	0	struct
+C	D2GSPacketSrv0x76	0	struct
+C	D2GSPacketSrv0x78	0	struct
+C	D2GSPacketSrv0x79	0	struct
+C	D2GSPacketSrv0x7A	0	struct
+C	D2GSPacketSrv0x7B	0	struct
+C	D2GSPacketSrv0x7C	0	struct
+C	D2GSPacketSrv0x7D	0	struct
+C	D2GSPacketSrv0x7E	0	struct
+C	D2GSPacketSrv0x7F	0	struct
+C	D2GSPacketSrv0x7F_0x90	0	union
+C	D2GSPacketSrv0x81	0	struct
+C	D2GSPacketSrv0x82	0	struct
+C	D2GSPacketSrv0x84	0	struct
+C	D2GSPacketSrv0x8A	0	struct
+C	D2GSPacketSrv0x8B	0	struct
+C	D2GSPacketSrv0x8C	0	struct
+C	D2GSPacketSrv0x8D	0	struct
+C	D2GSPacketSrv0x8E	0	struct
+C	D2GSPacketSrv0x8F	0	struct
+C	D2GSPacketSrv0x90	0	struct
+C	D2GSPacketSrv0x91	0	struct
+C	D2GSPacketSrv0x93	0	struct
+C	D2GSPacketSrv0x94SkillStrc	0	struct
+C	D2GSPacketSrv0x98	0	struct
+C	D2GSPacketSrv0x9B	0	struct
+C	D2GSPacketSrv0x9C	0	struct
+C	D2GSPacketSrv0x9D	0	struct
+C	D2GSPacketSrv0x9E_0x9F_0xA0	0	struct
+C	D2GSPacketSrv0x9E_0x9F_0xA0_Value	0	union
+C	D2GSPacketSrv0xA3	0	struct
+C	D2GSPacketSrv0xA5	0	struct
+C	D2GSPacketSrv0xA7	0	struct
+C	D2GSPacketSrv0xA8	0	struct
+C	D2GSPacketSrv0xA9	0	struct
+C	D2GSPacketSrv0xAA	0	struct
+C	D2GSPacketSrv0xAB	0	struct
+C	D2GSPacketSrv0xAE	0	struct
+C	D2GSPacketSrv0xB2	0	struct
+C	D2GSPacketSrv0xB4	0	struct
+C	D2GSPacketSrvTextData	0	struct
+C	D2GSPacketSrv_CMD_BYTE_INT	0	struct
+C	D2GambleTableStrc	0	struct
+C	D2GambleTxt	0	struct
+C	D2GameClients_Line0x347	0	struct
+C	D2GameListEntryStrc	0	struct
+C	D2GameNpcArrayStrc	0	struct
+C	D2GameNpcControlStrc	0	struct
+C	D2GameNpcStrc	0	struct
+C	D2GamePalShiftGreenBloodStrc	0	struct
+C	D2GamePalShiftRandTransformStrc	0	struct
+C	D2GameRecordEntryStrc	0	struct
+C	D2GameRecordFileHeaderStrc	0	struct
+C	D2GameRecordStrc	0	struct
+C	D2GameViewStrc	0	struct
+C	D2Game_Line0x13af	0	struct
+C	D2Game_Line0x546	0	struct
+C	D2GemsTableStrc	0	struct
+C	D2GemsTxt	0	struct
+C	D2GfxCellModeCacheStrc	0	struct
+C	D2GfxCellNodeStrc	0	struct
+C	D2GfxDataStrc	0	struct
+C	D2GfxHashEntryStrc	0	struct
+C	D2GfxHashTableStrc	0	struct
+C	D2GfxHelperStrc	0	struct
+C	D2GfxInfoStrc	0	struct
+C	D2GfxInfoUnkStrc	0	struct
+C	D2GfxLightExStrc	0	struct
+C	D2GfxLightStrc	0	struct
+C	D2GfxMemoryStrc	0	struct
+C	D2GfxNinePatchCoordsStrc	0	struct
+C	D2GfxSettingsStrc	0	struct
+C	D2GfxSmack	0	struct
+C	D2GfxTileRectStrc	0	struct
+C	D2GfxUnknown_0xa8	0	struct
+C	D2GfxUtilNodeStrc	0	struct
+C	D2GifLzwEncoderStrc	0	struct
+C	D2GossipTextStrc	0	struct
+C	D2GridScreenCoordinates	0	struct
+C	D2GroundItemLabelStrc	0	struct
+C	D2GroundSubTileStrc	0	struct
+C	D2HSLColorStrc	0	struct
+C	D2HashSeedPairStrc	0	struct
+C	D2HighResTimestampStrc	0	struct
+C	D2HireDescTxt	0	struct
+C	D2HireablesListStrc	0	struct
+C	D2HirelingHireData	0	struct
+C	D2HirelingStatLabelStrc	0	struct
+C	D2HirelingTxt	0	struct
+C	D2HitClassTxt	0	struct
+C	D2HoverTextStrc	0	struct
+C	D2HuffQuickEntryStrc	0	struct
+C	D2HuffmanContextStrc	0	struct
+C	D2ImagehlpSymbol64BufStrc	0	struct
+C	D2ImagehlpSymbolBufStrc	1	struct
+C	D2InactiveItemRecordBufferStrc	0	struct
+C	D2InactiveItemRecordStrc	0	struct
+C	D2InactiveMonsterRecordStrc	0	struct
+C	D2InactiveUnitListStrc	0	struct
+C	D2InactiveUnitRecordStrc	0	struct
+C	D2IniConfigStrc	0	struct
+C	D2IniConfigValuesStrc	0	struct
+C	D2InvClassIdOverwrite	0	struct
+C	D2InventoryBodyStrc	0	struct
+C	D2InventoryDimensions2Strc	0	struct
+C	D2InventoryDimensionsStrc	0	struct
+C	D2InventoryEntryStrc	0	struct
+C	D2InventoryGridInfoStrc	0	struct
+C	D2InventoryGridStrc	0	struct
+C	D2InventoryLayout	0	struct
+C	D2InventoryScreenCoordinates	0	struct
+C	D2InventorySizesStrc	0	struct
+C	D2InventoryStrc	0	struct
+C	D2InventoryToBeUpdatedStrc	0	struct
+C	D2InventoryTxt	0	struct
+C	D2ItemCalcContextStrc	0	struct
+C	D2ItemClassCandidateStrc	0	struct
+C	D2ItemDupeCacheEntryStrc	0	struct
+C	D2ItemGenContextStrc	0	struct
+C	D2ItemInventoryNodeStrc	0	struct
+C	D2ItemRatioTxt	0	struct
+C	D2ItemSpellStrc	0	struct
+C	D2ItemStatCostDescPriorityStrc	0	struct
+C	D2ItemStatCostOpRelationStrc	0	struct
+C	D2ItemStatCostTxt	0	struct
+C	D2ItemTypeBaseIdEntryStrc	0	struct
+C	D2ItemTypeDefaultSlotStrc	0	struct
+C	D2ItemTypesTxt	0	struct
+C	D2ItemWeaponClassCodeStrc	0	struct
+C	D2ItemsEventMethodStrc	0	struct
+C	D2ItemsTableStrc	0	struct
+C	D2ItemsTxt	0	struct
+C	D2KeyBindStrc	0	struct
+C	D2KeyFileHeaderStrc	0	struct
+C	D2KeyFileStrc	0	struct
+C	D2LRUCacheNodeStrc	0	struct
+C	D2LRUCacheStrc	0	struct
+C	D2LadderRowBufStrc	0	struct
+C	D2LanGameEntryStrc	0	struct
+C	D2LangTableEntryStrc	0	struct
+C	D2LeapArcSegmentStrc	0	struct
+C	D2LevelDefsColor	0	struct
+C	D2LevelDefsTxt	0	struct
+C	D2LevelPlayerCountArgStrc	0	struct
+C	D2LevelsTxt	0	struct
+C	D2LightMapCellStrc	0	struct
+C	D2LightMapStrc	0	struct
+C	D2LinkNodeStrc	0	struct
+C	D2ListBoxItemStrc	0	struct
+C	D2LobbyControlsStrc	0	struct
+C	D2LogRecordStrc	0	struct
+C	D2LowQualityItemsTableStrc	0	struct
+C	D2LowQualityItemsTxt	0	struct
+C	D2LvlMazeTxt	0	struct
+C	D2LvlPrestTxt	0	struct
+C	D2LvlSubTxt	0	struct
+C	D2LvlTblsTxt	0	struct
+C	D2LvlTypeTileLibrariesStrc	0	struct
+C	D2LvlTypesTxt	0	struct
+C	D2LvlWarpTxt	0	struct
+C	D2LzwBufferStateStrc	0	struct
+C	D2MPQBlockEntryStrc	0	struct
+C	D2MPQFileStrc	0	struct
+C	D2MPQHashEntryStrc	0	struct
+C	D2MPQHeaderStrc	0	struct
+C	D2MagicAffixCandidateStrc	0	struct
+C	D2MagicAffixTableStrc	0	struct
+C	D2MagicAffixTxt	0	struct
+C	D2MagixAffixModStrc	0	struct
+C	D2ManaAbsorbFieldStrc	0	struct
+C	D2MapAIStrc	0	struct
+C	D2McpGameInfoStrc	0	struct
+C	D2MemoryManagerStrc	0	struct
+C	D2MercBaseStrc	0	struct
+C	D2MercDifficultyStrc	0	struct
+C	D2MercForHire	0	struct
+C	D2MercInitArgStrc	0	struct
+C	D2MercQuaternaryStrc	0	struct
+C	D2MercQuinaryStrc	0	struct
+C	D2MercRolledStatsStrc	0	struct
+C	D2MercSaveDataStrc	0	struct
+C	D2MercSecondaryStrc	0	struct
+C	D2MercTertiaryStrc	0	struct
+C	D2MercWeaponAnimMapStrc	0	struct
+C	D2MindBlastArgStrc	0	struct
+C	D2MinionForEachCtx	0	struct
+C	D2MissCalcTxt	0	struct
+C	D2Missile031SpreadStrc	0	struct
+C	D2Missile032SpreadStrc	0	struct
+C	D2Missile036SpreadStrc	0	struct
+C	D2MissileCalcContextStrc	0	struct
+C	D2MissileCltCollideCtxStrc	0	struct
+C	D2MissileDamageDataStrc	0	struct
+C	D2MissileRandCalcStrc	0	struct
+C	D2MissileSrvCollideCtxStrc	0	struct
+C	D2MissileSrvDoFuncData	0	struct
+C	D2MissileStreamStrc	0	struct
+C	D2MissilesTxt	0	struct
+C	D2ModeChangeStrc	0	struct
+C	D2MonAiTxt	0	struct
+C	D2MonCofComponentTableStrc	0	struct
+C	D2MonEquipEntryStrc	0	struct
+C	D2MonEquipTxt	0	struct
+C	D2MonItemPercentTxt	0	struct
+C	D2MonLvlTxt	0	struct
+C	D2MonModeTableRowStrc	0	struct
+C	D2MonModeTxt	0	struct
+C	D2MonModeTxtSmall	0	struct
+C	D2MonMsgAnimModeStrc	0	struct
+C	D2MonPlaceTxt	0	struct
+C	D2MonPresetTxt	0	struct
+C	D2MonPresetTxtPlace	0	struct
+C	D2MonPropTxt	0	struct
+C	D2MonPropTxtEntry	0	struct
+C	D2MonSeqMonsterTbls	0	struct
+C	D2MonSeqTxt	0	struct
+C	D2MonSoundsTxt	0	struct
+C	D2MonStatAnimEntryStrc	0	struct
+C	D2MonStats2Txt	0	struct
+C	D2MonStatsExTxtSlot	0	union
+C	D2MonStatsInitStrc	0	struct
+C	D2MonStatsTxt	0	struct
+C	D2MonStatsTxtTC	0	struct
+C	D2MonTypeTxt	0	struct
+C	D2MonUModTxt	0	struct
+C	D2MonsterAiCmdStrc	0	struct
+C	D2MonsterAiParameterStruct	0	struct
+C	D2MonsterAiSelectTarget	0	struct
+C	D2MonsterAiStrc	0	struct
+C	D2MonsterAiSubStrc	0	struct
+C	D2MonsterAnimModeFlagsStrc	0	struct
+C	D2MonsterCastPetHeadStrc	0	struct
+C	D2MonsterCastPetStrc	0	struct
+C	D2MonsterCofStatusEntryStrc	0	struct
+C	D2MonsterData0x2c	0	union
+C	D2MonsterDataComponents	0	struct
+C	D2MonsterDataMinionList	0	struct
+C	D2MonsterEquipEntryStrc	0	struct
+C	D2MonsterForEachStruct	0	struct
+C	D2MonsterLevelDataStrc	0	struct
+C	D2MonsterModeStrc	0	struct
+C	D2MonsterNameStrc	0	struct
+C	D2MonsterPalShiftSlotStrc	0	struct
+C	D2MonsterPathParamOrNameUnion	0	union
+C	D2MonsterPathParamStrc	0	struct
+C	D2MonsterRegionFieldStrc	0	struct
+C	D2MonsterRegionFieldSubStrc	0	struct
+C	D2MonsterRegionStrc	0	struct
+C	D2MonsterUModHandlerRowStrc	0	struct
+C	D2NET_CLIENT_D2GS_ServerToClient	0	struct
+C	D2NET_SERVER_D2GS_ClientToServer	0	struct
+C	D2NPCMessageStrc	0	struct
+C	D2NPCMessageTableStrc	0	struct
+C	D2NPCSpeechStrc	0	struct
+C	D2NecroSkillArgStrc	0	struct
+C	D2NetDataStrc	0	struct
+C	D2NodeUnkownStrc	0	struct
+C	D2NpcCashTabStrc	0	struct
+C	D2NpcControlInitStrc	0	struct
+C	D2NpcGreetingSoundsStrc	0	struct
+C	D2NpcItemTablesStrc	0	struct
+C	D2NpcMenuOptions	0	struct
+C	D2NpcPlayerInteractionStrc	0	struct
+C	D2NpcProxyInventoryStrc	0	struct
+C	D2NpcQuestCallbackEntry	0	struct
+C	D2NpcShopButtonStrc	0	struct
+C	D2NpcShopTabStrc	0	struct
+C	D2NpcTradeItemStrc	0	struct
+C	D2NpcTradeStateStrc	0	struct
+C	D2NpcTxt	0	struct
+C	D2ObjGroupTxt	0	struct
+C	D2ObjModeFuncEntryStrc	0	struct
+C	D2ObjModeTxt	0	struct
+C	D2ObjTypeTxt	0	struct
+C	D2ObjectControlStrc	0	struct
+C	D2ObjectControlSub0x1110	0	struct
+C	D2ObjectControlSub0x1110Strc	0	struct
+C	D2ObjectInitFnArg	0	struct
+C	D2ObjectModeArg	0	struct
+C	D2ObjectOperateFnArg	0	struct
+C	D2ObjectPopulateEntryStrc	0	struct
+C	D2ObjectRngArray	0	struct
+C	D2ObjectRngShrines	0	struct
+C	D2ObjectRngStrc	0	struct
+C	D2ObjectSpawnOffsetGroupStrc	0	struct
+C	D2ObjectsTxt	0	struct
+C	D2OldSaveHeaderStrc	0	struct
+C	D2OnePacketClientStrc	0	struct
+C	D2OogErrorDataStrc	0	struct
+C	D2OverlayTxt	0	struct
+C	D2Packet0x5aEventStructure	0	struct
+C	D2PacketD2GS_SC_0xFF01	0	struct
+C	D2PacketD2GS_SC_0xFFFD	0	struct
+C	D2PacketListStrc	0	struct
+C	D2PacketsClientStrc	0	struct
+C	D2PalShiftEntryStrc	0	struct
+C	D2PaletteEntryStrc	0	struct
+C	D2ParsedActTreasureClassStrc	0	struct
+C	D2ParsedChestTreasureClassStrc	0	struct
+C	D2ParsedDifficultyTreasureClassStrc	0	struct
+C	D2ParsedTreasureClassEntriesStrc	0	struct
+C	D2ParsedTreasureClassStrc	0	struct
+C	D2ParticleOffset3DVectorStrc	0	struct
+C	D2ParticleStrc	0	struct
+C	D2PartyDataStrc	0	struct
+C	D2PartyExperienceStrc	0	struct
+C	D2PartyJoinArgsStrc	0	struct
+C	D2PassiveSkillsPerClassStrc	0	struct
+C	D2PathDirectionVectorStrc	0	struct
+C	D2PathExtractFrameStrc	0	struct
+C	D2PathPointStrc	0	struct
+C	D2PathPosStrc	0	struct
+C	D2PathTypeArg	0	struct
+C	D2PathUnion	0	union
+C	D2PcxHeaderStrc	0	struct
+C	D2PcxRgbStrc	0	struct
+C	D2PetArgStrc	0	struct
+C	D2PetArguments	0	struct
+C	D2PetDataStrc	0	struct
+C	D2PetListStrc	0	struct
+C	D2PetStrc	0	struct
+C	D2PetTypeTxt	0	struct
+C	D2PickableStrc	0	struct
+C	D2PlayerBasicsData	0	struct
+C	D2PlayerClassTxt	0	struct
+C	D2PlayerHostileCheckArgStrc	0	struct
+C	D2PlayerInitStatsStrc	0	struct
+C	D2PlayerListStrc	0	struct
+C	D2PlayerListSubStrc	0	struct
+C	D2PlayerMessageThreadArgsStrc	0	struct
+C	D2PlayerModeAttribsStrc	0	struct
+C	D2PlayerModeFnPairStrc	0	struct
+C	D2PlayerModeNetMsgStrc	0	struct
+C	D2PlayerMsgUnknownStrc	0	struct
+C	D2PlayerWaypointsStrc	0	struct
+C	D2PlrModeTxt	0	struct
+C	D2PlrTypeModeTxt	0	struct
+C	D2PoolBlockEntryStrc	0	struct
+C	D2PoolBlockStrc	0	struct
+C	D2PoolManagerStrc	0	struct
+C	D2PoolStrc	0	struct
+C	D2PresetUnitStrc	0	struct
+C	D2ProfilingDumpFrequency	0	struct
+C	D2PropertiesTxt	0	struct
+C	D2PropertyFuncEntryStrc	0	struct
+C	D2QSQueueEntryStrc	0	struct
+C	D2QSQueueStrc	0	struct
+C	D2QSSocketStrc	0	struct
+C	D2QServerClientConnectionStrc	0	struct
+C	D2QServerClientContainerStrc	0	struct
+C	D2QServerClientListStrc	0	struct
+C	D2QServerClientPacketStrc	0	struct
+C	D2QServerClientStrcExt	0	struct
+C	D2QServerField0x20	0	struct
+C	D2QServerField17Strc	0	struct
+C	D2QServerField7StrcWrapper	0	struct
+C	D2QServerGameStatsStrc	0	struct
+C	D2QServerHacklistEntryStrc	0	struct
+C	D2QServerIpConnCountEntryStrc	0	struct
+C	D2QServerIpRateEntryStrc	0	struct
+C	D2QServerModePacketNodeStrc	0	struct
+C	D2QServerStrc	0	struct
+C	D2QServerTokenFilterEntryStrc	0	struct
+C	D2QServerTokenHashMapData	0	struct
+C	D2QServerUnitRecordStrc	0	struct
+C	D2QServerWorkerTelemetryStrc	0	struct
+C	D2QServerWorkerThreadContextStrc	0	struct
+C	D2QualityItemsTableStrc	0	struct
+C	D2QualityItemsTxt	0	struct
+C	D2Quest33RewardEntryStrc	0	struct
+C	D2Quest33RewardListStrc	0	struct
+C	D2QuestAreaIntroStrc	0	struct
+C	D2QuestArgStrc	0	struct
+C	D2QuestArgStrcUnion1	0	struct
+C	D2QuestArgStrcUnion2	0	struct
+C	D2QuestArgStrcUnion3	0	struct
+C	D2QuestControlStrc	0	struct
+C	D2QuestDataA1Q1Strc	0	struct
+C	D2QuestDataA1Q2Strc	0	struct
+C	D2QuestDataA1Q3Strc	0	struct
+C	D2QuestDataA1Q4Strc	0	struct
+C	D2QuestDataA1Q4SubStrc	0	struct
+C	D2QuestDataA1Q5Strc	0	struct
+C	D2QuestDataA1Q6Strc	0	struct
+C	D2QuestDataA2Q0Strc	0	struct
+C	D2QuestDataA2Q1Strc	0	struct
+C	D2QuestDataA2Q2Strc	0	struct
+C	D2QuestDataA2Q3Strc	0	struct
+C	D2QuestDataA2Q4Strc	0	struct
+C	D2QuestDataA2Q5Strc	0	struct
+C	D2QuestDataA2Q6Strc	0	struct
+C	D2QuestDataA2Q7Strc	0	struct
+C	D2QuestDataA2Q8Strc	0	struct
+C	D2QuestDataA3Q0Strc	0	struct
+C	D2QuestDataA3Q1Strc	0	struct
+C	D2QuestDataA3Q2Strc	0	struct
+C	D2QuestDataA3Q3Strc	0	struct
+C	D2QuestDataA3Q4Strc	0	struct
+C	D2QuestDataA3Q5Strc	0	struct
+C	D2QuestDataA3Q6Strc	0	struct
+C	D2QuestDataA3Q7Strc	0	struct
+C	D2QuestDataA4Q1Strc	0	struct
+C	D2QuestDataA4Q2Strc	0	struct
+C	D2QuestDataA4Q3Strc	0	struct
+C	D2QuestDataA5Q1Strc	0	struct
+C	D2QuestDataA5Q2Strc	0	struct
+C	D2QuestDataA5Q3Strc	0	struct
+C	D2QuestDataA5Q4Strc	0	struct
+C	D2QuestDataA5Q5Strc	0	struct
+C	D2QuestDataA5Q6Strc	0	struct
+C	D2QuestDataCallbacksStrc	0	struct
+C	D2QuestDataStrc	0	struct
+C	D2QuestGUIDStrc	0	struct
+C	D2QuestIconsPositionningStrc	0	struct
+C	D2QuestInitDataExtended	0	struct
+C	D2QuestInitDataSimple	0	struct
+C	D2QuestJoinFrameSlotUnion	0	union
+C	D2QuestLogEntryStrc	0	struct
+C	D2QuestLogInfoStrc	0	struct
+C	D2QuestLogPanelRectStrc	0	struct
+C	D2QuestLogStrc	0	struct
+C	D2QuestSpecificDataUnion	0	union
+C	D2QuestTimerStrc	0	struct
+C	D2RC4StateStrc	0	struct
+C	D2RareAffixCandidateStrc	0	struct
+C	D2RareAffixTableStrc	0	struct
+C	D2RareAffixTxt	0	struct
+C	D2RealmCharListCacheEntryStrc	0	struct
+C	D2RenderStatisticsStrc	0	struct
+C	D2RendererFunctionsStrc	0	struct
+C	D2RepairTypeEntryStrc	0	struct
+C	D2ResistTableEntry	0	struct
+C	D2RoomCollisionGridStrc	0	struct
+C	D2RoomCoordListStrc	0	struct
+C	D2RoomExStrc	0	struct
+C	D2RoomStrc	0	struct
+C	D2RosterLinkListStrc	0	struct
+C	D2RosterMercArg	0	struct
+C	D2RosterPartyListStrc	0	struct
+C	D2RosterPetSeedStrc	0	struct
+C	D2RosterPetStrc	0	struct
+C	D2RosterStrc	0	struct
+C	D2RuneTableStrc	0	struct
+C	D2RunesTxt	0	struct
+C	D2RunesTxtTableStrc	0	struct
+C	D2SCmdPayload_5u32_u8	0	struct
+C	D2SCmdPayload_u32_u16	0	struct
+C	D2SCmdPayload_u32_u16_u8	0	struct
+C	D2SErrMessageSourceStrc	0	struct
+C	D2SFileSignatureKeyStrc	0	struct
+C	D2SLogStrc	0	struct
+C	D2SMemTablesStrc	0	struct
+C	D2SSCompDeflateBlockEntryStrc	0	struct
+C	D2SUnitEventStrc	0	struct
+C	D2SUnitMsg23Strc	0	struct
+C	D2SUnitMsg99Strc	0	struct
+C	D2SUnitMsg9AStrc	0	struct
+C	D2SUnitMsg9EStrc	0	struct
+C	D2SUnitMsgA1Strc	0	struct
+C	D2SUnitMsgA3Strc	0	struct
+C	D2SUnitMsgA4Strc	0	struct
+C	D2SUnitMsgA5Strc	0	struct
+C	D2SUnitMsgABStrc	0	struct
+C	D2SUnitMsgArgsUnion	0	union
+C	D2SUnitMsgStrc	0	struct
+C	D2SUnitProxyStrc_Line0x85	0	struct
+C	D2SUnitStairs	0	struct
+C	D2SaveFileBufferStrc	0	struct
+C	D2SaveFileHeaderStrc	0	struct
+C	D2SaveFileNpcStrc	0	struct
+C	D2SaveFileQuestsStrc	0	struct
+C	D2SaveFileWaypointsStrc	0	struct
+C	D2SaveHandSkillStrc	0	struct
+C	D2SaveHeaderStrc	0	struct
+C	D2SaveHotKeyStrc	0	struct
+C	D2SaveWaypointListEntryStrc	0	struct
+C	D2SaveWaypointListStrc	0	struct
+C	D2ScompArenaStrc	0	struct
+C	D2ScreenMessageListStrc	0	struct
+C	D2SeedStrc	0	struct
+C	D2ServerCmdStrc	0	struct
+C	D2ServerMessageHandleStrc	0	struct
+C	D2SetItemsTxt	0	struct
+C	D2SetItemsTxtEntry	0	struct
+C	D2SetsTxt	0	struct
+C	D2SetsTxtFStrc	0	struct
+C	D2SetsTxtPStrc	0	struct
+C	D2SevtHandlerNodeStrc	0	struct
+C	D2SevtHandlerTableStrc	0	struct
+C	D2SevtTypeEntryStrc	0	struct
+C	D2Sha1ContextStrc	0	struct
+C	D2ShrineDispatchEntryStrc	0	struct
+C	D2ShrinesTableEntryStrc	0	struct
+C	D2ShrinesTxt	0	struct
+C	D2SidAuthCheckPacketStrc	0	struct
+C	D2SidPasswordProofInputStrc	0	struct
+C	D2SkillAreaDamageArgStrc	0	struct
+C	D2SkillArgStrc	0	struct
+C	D2SkillAuraArgStrc	0	struct
+C	D2SkillAuraCtxStrc	0	struct
+C	D2SkillAuraTargetArgStrc	0	struct
+C	D2SkillCalcContextStrc	0	struct
+C	D2SkillCalcOperandStackStrc	0	struct
+C	D2SkillCalcTxt	0	struct
+C	D2SkillCallbackContextStrc	0	struct
+C	D2SkillChargeDescStrc	0	struct
+C	D2SkillCurseArgStrc	0	struct
+C	D2SkillDescTxt	0	struct
+C	D2SkillHitCountArgStrc	0	struct
+C	D2SkillListStrc	0	struct
+C	D2SkillNextTargetSearchStrc	0	struct
+C	D2SkillStrc	0	struct
+C	D2SkillsHeaderTxt	0	struct
+C	D2SkillsPerClassCounter	0	struct
+C	D2SkillsPerClassStrc	0	struct
+C	D2SkillsTxt	0	struct
+C	D2SmackerContextStrc	0	struct
+C	D2SmackerGlideBufferStrc	0	struct
+C	D2SockaddrInStrc	0	struct
+C	D2SocketOffsetStrc	0	struct
+C	D2SoundChannelNodeStrc	0	struct
+C	D2SoundChannelStrc	0	struct
+C	D2SoundEaxEnvironStrc	0	struct
+C	D2SoundEnvironTxt	0	struct
+C	D2SoundListNodeStrc	0	struct
+C	D2SoundSmpStrc	0	struct
+C	D2SoundStringKeyStrc	0	struct
+C	D2SoundWavCacheEntryStrc	0	struct
+C	D2SoundsTxt	0	struct
+C	D2SoundsTxtSmall	0	struct
+C	D2SpeechBankStrc	0	struct
+C	D2SpellSelGridIndexStrc	0	struct
+C	D2SpellSelGridRegionStrc	0	struct
+C	D2SpriteCache	0	struct
+C	D2SpriteCacheEntryStrc	0	struct
+C	D2SpriteDecodeRequestStrc	0	struct
+C	D2Srp	0	struct
+C	D2SrpCredentialsStrc	0	struct
+C	D2SrpSaltVerifierStrc	0	struct
+C	D2SrpSeedEntropyStrc	0	struct
+C	D2SrpServerSessionStrc	0	struct
+C	D2SsigContextStrc	0	struct
+C	D2StatDescRowStrc	0	struct
+C	D2StatInfoStrc	0	struct
+C	D2StatKeyStrc	0	struct
+C	D2StatKeyUnion	0	union
+C	D2StatListExStrc	0	struct
+C	D2StatListStrc	0	struct
+C	D2StatPanelRowStrc	0	struct
+C	D2StatScreenButtonStrc	0	struct
+C	D2StatStrc	0	struct
+C	D2StateExArgStrc	0	struct
+C	D2StatesDataTbls	0	struct
+C	D2StatesTxt	0	struct
+C	D2StaticFieldArgStrc	0	struct
+C	D2StaticPathStrc	0	struct
+C	D2StorePageTxt	0	struct
+C	D2StormAsyncCompletionStrc	0	struct
+C	D2StormAsyncOpStrc	0	struct
+C	D2StormAudioStreamRec	0	struct
+C	D2StormCryptApiStrc	0	struct
+C	D2StormLinkWords	0	struct
+C	D2StormListHead	0	struct
+C	D2StringTableTblFileStrc	0	struct
+C	D2SubMissileAreaArgStrc	0	struct
+C	D2SuperUniquesTxt	0	struct
+C	D2SystemInfoStrc	0	struct
+C	D2TCStackEntryStrc	0	struct
+C	D2TSExplicitListHeadStrc	0	struct
+C	D2TaskNodeStrc	0	struct
+C	D2TaskQueueSlotStrc	0	struct
+C	D2TextBoxStrc	0	struct
+C	D2TextLineStrc	0	struct
+C	D2TgaHeaderStrc	0	struct
+C	D2TileCmpSubTileOffset	0	struct
+C	D2TileCmpTileNodeStrc	0	struct
+C	D2TileCmpTileSetListStrc	0	struct
+C	D2TileCmpTileSetStrc	0	struct
+C	D2TileLibraryEntryStrc	0	struct
+C	D2TileLibraryHashNodeStrc	0	struct
+C	D2TileLibraryHashRefStrc	0	struct
+C	D2TileLibraryHashStrc	0	struct
+C	D2TileLibraryHeaderStrc	0	struct
+C	D2TileProjectStrc	0	struct
+C	D2TimerArgStrc	0	struct
+C	D2TimerListStrc	0	struct
+C	D2TimerQueueStrc	0	struct
+C	D2TimerStrc	0	struct
+C	D2TimerTypeMethodsExStrc	0	struct
+C	D2TimerTypeMethodsStrc	0	struct
+C	D2TombCanyonPresetRegionStrc	0	struct
+C	D2TombCanyonPresetStrc	0	struct
+C	D2TooltipTextStrc	0	struct
+C	D2TradeItemUidPairStrc	0	struct
+C	D2TradeRecordStrc	0	struct
+C	D2TreasureClassExSubSubTxt	0	struct
+C	D2TreasureClassExTxt	0	struct
+C	D2TxtCodeBufUnion	0	union
+C	D2TxtLinkNodeStrc	0	struct
+C	D2TxtLinkStrc	0	struct
+C	D2TxtLinkSub0x08Strc	0	struct
+C	D2UIConfigTabEntryStrc	0	struct
+C	D2UIFlagDescStrc	0	struct
+C	D2UIFlagInitStrc	0	struct
+C	D2UIFlagStrc	0	struct
+C	D2UIKeyBindingSetStrc	0	struct
+C	D2UIMouseMsgStrc	0	struct
+C	D2UIMsgLParamUnion	0	union
+C	D2UIMsgMousePosStrc	0	struct
+C	D2UberBossImmunityStrc	0	struct
+C	D2UiLevelLineTextStrc	0	struct
+C	D2UiPartyBoxStrc	0	struct
+C	D2UiPartyStrc	0	struct
+C	D2UnderMouseStrc	0	struct
+C	D2UnicodeKamapEntryStrc	0	struct
+C	D2UnionData0x64	0	union
+C	D2UniqueCandidatePoolStrc	0	struct
+C	D2UniqueCandidateStrc	0	struct
+C	D2UniqueItemsTxt	0	struct
+C	D2UniqueNameTablesStrc	0	struct
+C	D2UniqueSetItemsTxtEntry	0	struct
+C	D2UnitDataClientSide	0	struct
+C	D2UnitDataItemDetailsStrc	0	struct
+C	D2UnitDataItemStrc	0	struct
+C	D2UnitDataMissileStrc	0	struct
+C	D2UnitDataMonsterStrc	0	struct
+C	D2UnitDataObjectStrc	0	struct
+C	D2UnitDataPlayerArenaStrc	0	struct
+C	D2UnitDataPlayerInteractedNPCStrc	0	struct
+C	D2UnitDataPlayerPetsStrc	0	struct
+C	D2UnitDataPlayerSkillUnknown	0	struct
+C	D2UnitDataPlayerStrc	0	struct
+C	D2UnitDataServerSide	0	struct
+C	D2UnitDataUnion	0	union
+C	D2UnitDataWarpStrc	0	struct
+C	D2UnitEvent	0	union
+C	D2UnitFindArgDataStrc	0	struct
+C	D2UnitFindArgStrc	0	struct
+C	D2UnitFindDataStrc	0	struct
+C	D2UnitFindsStrc	0	struct
+C	D2UnitNodeStrc	0	struct
+C	D2UnitPartyControl	0	struct
+C	D2UnitPartyControlSub	0	struct
+C	D2UnitPartyControlSubSub	0	struct
+C	D2UnitPlayerListStrc	0	struct
+C	D2UnitProximityNodeStrc	0	struct
+C	D2UnitQuestDataListStrc	0	struct
+C	D2UnitStatDiminishedEntryStrc	0	struct
+C	D2UnitStrc	0	struct
+C	D2UnkOutdoorStrc	0	struct
+C	D2UnknownCreateMonsterStrc	0	struct
+C	D2UnknownItemRelatedStruct	0	struct
+C	D2UntranslatedStringCacheNodeStrc	0	struct
+C	D2UseMenuTmp	0	struct
+C	D2Utf8DecodeRowStrc	0	struct
+C	D2Wall2CellStrc	0	struct
+C	D2Wall2DrawContextStrc	0	struct
+C	D2Wall2DrawEntryStrc	0	struct
+C	D2Wall2DrawListStrc	0	struct
+C	D2WardenModuleFuncsStrc	0	struct
+C	D2WardenModuleObjectStrc	0	struct
+C	D2WardenModuleStrc	0	struct
+C	D2WarpChanceStrc	0	struct
+C	D2WaypointListEntryStrc	0	struct
+C	D2WaypointStrc	0	struct
+C	D2WeaponSwapSlotStrc	0	struct
+C	D2WeatherBubbleStrc	0	struct
+C	D2WeatherLineOffsetStrc	0	struct
+C	D2WeatherParticleStrc	0	struct
+C	D2WinAccountList	0	struct
+C	D2WinAccountListEntry	0	struct
+C	D2WinAnimImage	0	struct
+C	D2WinAnimImageNotifyStrc	0	struct
+C	D2WinButton	0	struct
+C	D2WinEditBox	0	struct
+C	D2WinImage	0	struct
+C	D2WinImageEx	0	struct
+C	D2WinImageHitArea	0	struct
+C	D2WinList	0	struct
+C	D2WinListEntries	0	struct
+C	D2WinListEntry	0	struct
+C	D2WinPopup	0	struct
+C	D2WinPopupEntry	0	struct
+C	D2WinProgressBar	0	struct
+C	D2WinScrollbar	0	struct
+C	D2WinSmack	0	struct
+C	D2WinTextBox	0	struct
+C	D2WinTextBoxLineStrc	0	struct
+C	D2WinTextBoxListStateStrc	0	struct
+C	D2WinTimer	0	struct
+C	D2WinTrustData	0	struct
+C	D2WinTrustFileInfo	0	struct
+C	D2WinWndHandlerStrc	0	struct
+C	D2WispFindScratchUnion	0	union
+C	D2XSHA1ContextStrc	0	struct
+C	D2XSHA1Strc	0	struct
+C	D2ZlibExtraLBitsBlOrderStrc	0	struct
+C	D2fpSkillFuncArg	0	struct
+C	D2fpSkillFuncSub	0	struct
+C	D3DTextureCacheSetStrc	0	struct
+C	DC6	0	struct
+C	DC6Block	0	struct
+C	DRAW_UI_StatWindow_I_Slotm10	0	union
+C	DRAW_UI_Waypoint_Slotm8	0	union
+C	DRLGPRESET_BuildPresetArea_Slotm10	0	union
+C	DRLGROOMEX_InitializePresetRoom_Slotm10	0	union
+C	DSBCAPS	0	struct
+C	DSBUFFERDESC	0	struct
+C	DSCAPS	0	struct
+C	Direct3D	0	struct
+C	DrlgVertBorderVariantPair	0	struct
+C	EH3_EXCEPTION_REGISTRATION	0	struct
+C	EH3_SCOPETABLE_ENTRY	0	struct
+C	EH4_EXCEPTION_REGISTRATION	0	struct
+C	EHExceptionRecord	0	struct
+C	EHRegistrationNode	0	struct
+C	EditBoxImplementation	0	struct
+C	EditBoxImplementationVtable	0	struct
+C	EditBoxWrapper	0	struct
+C	EditBoxWrapperVtable	0	struct
+C	FORMS_AnimFrameStrc	0	struct
+C	FORMS_PredefinedFormStrc	0	struct
+C	FPO_DATA_WORD	0	struct
+C	FogCritSectLockStrc	0	struct
+C	GFXUTIL_BuildCofParams_Slotmc	0	union
+C	GrLfbInfo_t	0	struct
+C	GrTexInfo	0	struct
+C	HANDLER	0	struct
+C	HASHKEY_NONE	0	struct
+C	HASHKEY_STRI	0	struct
+C	HIMC__	0	struct
+C	HeapManager	0	struct
+C	IDirectSound	0	struct
+C	IDirectSound3DBuffer	0	struct
+C	IDirectSound3DBufferVtbl	0	struct
+C	IDirectSoundBuffer	0	struct
+C	IDirectSoundBufferVtbl	0	struct
+C	IDirectSoundVtbl	0	struct
+C	IKsPropertySet	0	struct
+C	IKsPropertySetVtbl	0	struct
+C	IMAGEHLP_LINE64	1	struct
+C	IMAGEHLP_MODULE	1	struct
+C	IMAGEHLP_MODULE64	0	struct
+C	IMAGE_DATA_DIRECTORY	0	struct
+C	IMAGE_DOS_HEADER	0	struct
+C	IMAGE_NT_HEADERS	0	struct
+C	IMAGE_OPTIONAL_HEADER32	0	struct
+C	IMAGE_SECTION_HEADER	0	struct
+C	INPUT_InventoryLeftClick_Slotm8	0	union
+C	INV_DrawHirelingStats_Slotm10	0	union
+C	ITEM_BuildSetItemTooltip_Slotm8	0	union
+C	IgnoreListVtable	0	struct
+C	Item	0	struct
+C	JPEG_CORE_PROPERTIES	0	struct
+C	KDHELP	1	struct
+C	LIGHTMAP_ApplyStaticLightWithShadow_Slotm24	0	union
+C	LIGHTMAP_ApplyStaticLightWithShadow_Slotm28	0	union
+C	LLDVRM_RESULT	0	struct
+C	Library	0	struct
+C	LibraryVtable	0	struct
+C	ListBoxImplementation	0	struct
+C	ListBoxImplementationVtable	0	struct
+C	ListBoxWrapper	0	struct
+C	ListBoxWrapperVtable	0	struct
+C	MCPPacketClt0x01	0	struct
+C	MCPPacketClt0x05	0	struct
+C	MCPPacketClt0x16	0	struct
+C	MCPPacketClt0x19	0	struct
+C	MCPPacketCltStr	0	struct
+C	MCPPacketSrv0x04	0	struct
+C	MCP_CHARCREATE	0	struct
+C	MCP_CREATEGAME	0	struct
+C	MINIDUMP_EXCEPTION_INFORMATION	0	struct
+C	MISSMODE_SrvDoFn01_BasicMissile_Slotmc	0	union
+C	MONSTERAI_FindBestTarget_Slotm28	0	union
+C	MONSTERAI_FindBestTarget_Slotm30	0	union
+C	MessageStrc	0	struct
+C	MissileStream_Update_Slotm14	0	union
+C	Objects_PopulateFn7_CorpseOnStick_Slotm14	0	union
+C	PKWARE_STREAM	0	struct
+C	PcxPaletteTrailer	0	struct
+C	Q23_Callback08_MonsterKilled_Slotm8	0	union
+C	QServer	0	struct
+C	ReAlloc_Slotm10	0	union
+C	SCMD	0	struct
+C	SCompCodecEntryStrc	0	struct
+C	SCompEncodeCodecEntryStrc	0	struct
+C	SErrAppFatalContextStrc	0	struct
+C	SFILE_CheckAudioStreams_Slotmc	0	union
+C	SFILE_s_OpenArchive_Slotm8	0	union
+C	SFILE_s_OpenArchive_Slotmc	0	union
+C	SID_C2S_AuthAccountChangeProof	0	struct
+C	SID_C2S_AuthAccountCreate	0	struct
+C	SID_C2S_AuthAccountLogon	0	struct
+C	SID_C2S_AuthAccountUpgradeProof	0	struct
+C	SID_C2S_AuthInfo	0	struct
+C	SID_C2S_CheckAd	0	struct
+C	SID_C2S_ClickAd	0	struct
+C	SID_C2S_ClientId2	0	struct
+C	SID_C2S_DisplayAd	0	struct
+C	SID_C2S_ExtraWork	0	struct
+C	SID_C2S_GetAdvListEx	0	struct
+C	SID_C2S_GetFileTime	0	struct
+C	SID_C2S_LocaleInfo	0	struct
+C	SID_C2S_LogonResponse	0	struct
+C	SID_C2S_ReportVersion	0	struct
+C	SID_C2S_StartAdvex3	0	struct
+C	SID_C2S_StartVersioning	0	struct
+C	SID_S2C_AuthCheck	0	struct
+C	SID_S2C_AuthInfo	0	struct
+C	SKILLBAR_SrvStFn38_Whirlwind_Slotm18	0	union
+C	SKILLDESC_DrawSkillDmgProgressive_Slotmc	0	union
+C	SKILL_ExecuteClientProgressWithAura_Slotm8	0	union
+C	SMemBlockDetailsStrc	0	struct
+C	SMemHeapDetailsStrc	0	struct
+C	SMemHeapStatsStrc	0	struct
+C	SMemReallocInPlace_Slotm10	0	union
+C	SOUND_UpdateChannelParams_Slotm0c	0	union
+C	SOUND_UpdateChannelParams_Slotm14	0	union
+C	STACKFRAME	1	struct
+C	SUNITINACTIVE_RoomInitMonsters_Slotm18	0	union
+C	SUNITINACTIVE_RoomInitMonsters_Slotmc	0	union
+C	SUNITINACTIVE_RoomInit_Slotm14	0	union
+C	ScreenMessage_t	0	struct
+C	Shrines_StormShrineFunction_Slotm8	0	union
+C	Shrines_StormShrineFunction_Slotmc	0	union
+C	Skills_SrvDoFunc_025_Enchant_Slotmc	0	union
+C	Skills_SrvDoFunc_029_ThunderStorm_Slotmc	0	union
+C	Skills_SrvDoFunc_030_CastCurseAoE_Slotmc	0	union
+C	Skills_SrvDoFunc_047_CloakOfShadows_Slotm14	0	union
+C	Skills_SrvDoFunc_066_Conviction_Slotm8	0	union
+C	Skills_SrvDoFunc_066_Conviction_Slotmc	0	union
+C	Skills_SrvDoFunc_081_HolyFreeze_Slotm8	0	union
+C	Skills_SrvDoFunc_081_HolyFreeze_Slotmc	0	union
+C	SocketThreadMain_Slotm634	0	union
+C	SocketThreadMain_Slotm638	0	union
+C	SpinnerImplementation	0	struct
+C	SpinnerImplementationVtable	0	struct
+C	SpinnerWrapper	0	struct
+C	SpinnerWrapperVtable	0	struct
+C	StormBreakCmdStrc	0	struct
+C	StormCmdProcessingStrc	0	struct
+C	StormEventRecStrc	0	struct
+C	StormFaultHandlerNode	0	struct
+C	StormFaultHandlerNodeStrc	0	struct
+C	StormLinkStrc	0	struct
+C	StormLinkedListStrc	0	struct
+C	StormSErrHandlerNode	0	struct
+C	StormWndRecStrc	0	struct
+C	TCmpStruct	0	struct
+C	TDcmpStruct	0	struct
+C	TEXT_DrawScrollingTextBox_Slotm10	0	union
+C	TEXT_FindNonOverlappingRect_Slotmc	0	union
+C	TGAHeaderStrc	0	struct
+C	THREADNAME_INFO	0	struct
+C	TSGrowableArray_Uc	0	struct
+C	TSGrowableArray_Ui	0	struct
+C	TXT_AllocTxt_itemstatcost_Slotm8	0	union
+C	UIWidget	0	struct
+C	UIWidgetVtable	0	struct
+C	UI_ShowGoldTransactionDialog_Slotm14	0	union
+C	UpdateGatewaysFromIni_Slotm1c	0	union
+C	VS_FIXEDFILEINFO	0	struct
+C	WIN32_FIND_DATA	0	struct
+C	WardenClient	0	struct
+C	WardenClientVtable	0	struct
+C	ZlibHuffCode	0	struct
+C	_AppBarData	0	struct
+C	_OSVERSIONINFOA	0	struct
+C	_PROCESS_INFORMATION	0	struct
+C	_SID_IDENTIFIER_AUTHORITY	0	struct
+C	_STARTUPINFOA	0	struct
+C	_STARTUPINFOW	0	struct
+C	_Unwind_Exception	0	struct
+C	_WIN32_FIND_DATAW	0	struct
+C	_oldSaveGameLoadingPart7_part1_Slotm8	0	union
+C	ct_data	0	struct
+C	deflate_state	0	struct
+C	gz_header	0	struct
+C	inflateSync_Slotm8	0	union
+C	inflate_code	0	struct
+C	inflate_state	0	struct
+C	mcp0x03data	0	struct
+C	static_tree_desc	0	struct
+C	tagMONITORINFO	0	struct
+C	tagTRACKMOUSEEVENT	0	struct
+C	tagWINDOWPLACEMENT	0	struct
+C	tree_desc	0	struct
+C	uD2QuestArgStrcUnion	0	union
+C	uD2UnitMode	0	union
+C	z_stream	0	struct
+M	D2AsyncDataCallbackStrc	#1
+M	D2FogHeapBlockLinkUnion	#1
+M	D2FogHeapDescStrc	#14
+M	D2SoundSmpStrc	#3
+M	D2SoundSmpStrc	#4
+V	ADDRESS	ffde0b01a067e6b6	ok
+V	AITHINK_Fn1_DruidBear_Slotmc	322270be36cf9191	ok
+V	AI_Hireling_ThinkMeleeCombat_Slotm14	b5b5d670a0a6a158	ok
+V	AI_Hireling_ThinkRangedCombat_Slotm10	ac770bbf39638a11	ok
+V	ARGLIST	c74936cd198ef899	ok
+V	AllocObjectControl_Slotm8	97aa66eb92430a43	ok
+V	AllocObjectControl_Slotmc	320765b27b11552f	ok
+V	AutomapSeedHeader	24201611b53a9ce6	ok
+V	BINK	e104f894bacdded7	ok
+V	BITMAPFILEHEADER	c8c9d4557a4bea67	ok
+V	BREAKCMD	53b9185a01b6e78b	ok
+V	BetaScreenEntry	feda1d39016d201f	ok
+V	BigBuffer	bb2a1736eec74d64	ok
+V	BigData	fa2dd22373c5cb20	ok
+V	BigStack	646a15efe8512bfa	ok
+V	BnCDKeyHashInput26	cade54b5d223396c	ok
+V	BnDoubleHashInput	dfb067a7efde9622	ok
+V	BnMessQueue	5ea0c56de4648bff	ok
+V	ButtonImplementation	f1f3cc1b8e2537b6	ok
+V	ButtonImplementationVtable	e5eb74bf6dfc0857	ok
+V	ButtonWrapper	0968b139fa42ed62	ok
+V	ButtonWrapperVtable	1a704dc2d5756a69	ok
+V	CACHE_ReadData_Slotm160	d67ffe74178461ed	ok
+V	CAtlException	b35c7742338d2023	ok
+V	CCritSect	15d0291d6e67010b	ok
+V	CMDDEF	8883eaf6564a9c80	ok
+V	CMDERROR	d487e336193f04e6	ok
+V	CMDPARAMS	0365feb6fd21e6ca	ok
+V	CMDPARAMSVALUE	8a4ae7fe0bc61efe	ok
+V	CODEC_DecompressAllFrames_Slotm338	c758e7c944b17e12	ok
+V	COMPRESS_BuildHuffmanDecodeTable_Slotm20c	dddafe68e5df0ccd	ok
+V	CRASH_DumpRegisters_Slotm6e0	6939c1973d10ee0f	ok
+V	CV_INFO_PDB20	2aa885c8d402ba71	ok
+V	CV_INFO_PDB70	f1bde6eb3ed1b1c1	ok
+V	ChatCommandProcessor_Slotm580	ab68ee7db66646bb	ok
+V	ChatCommandProcessor_Slotm580_At208	cb0e3ec2e17e3b9b	ok
+V	ChatCommandProcessor_Slotm990	20b9535b75cf4831	ok
+V	ChatCommandProcessor_Slotm990_At208	c0c85dfa2ad812fc	ok
+V	ChatCommandProcessor_Slotm990_At30c	7d82134c08ed39e7	ok
+V	ChatIgnoreList	996f5bfabb5c59c6	ok
+V	ChatIgnoreListVtable	9be347a7dc182498	ok
+V	CreateItemIronGolemItem_Slotm10	fb9e3ef0425e6b90	ok
+V	D2Act5SpecialPresetStrc	180fe1b83c70082a	ok
+V	D2AdjacentUnitCheckArgStrc	47084bfd4d7d2c6b	ok
+V	D2AiAllyHealScanStrc	21c1e39de50a3a0d	ok
+V	D2AiBloodLordScanStrc	3893f48c3314976e	ok
+V	D2AiClassCountScanStrc	5ba878a9960f285b	ok
+V	D2AiCmdArgumentsStrc	6367d7c6d11ec6c3	ok
+V	D2AiCorpseScanStrc	df57fb05bc6bbe96	ok
+V	D2AiGeneralStrc	a79c024cbd5c690d	ok
+V	D2AiImpScanStrc	208952b21bba3ae7	ok
+V	D2AiListStrc	c66ab97ba8a2cf7e	ok
+V	D2AiLowLifeScanStrc	9f42e0360545335f	ok
+V	D2AiMephistoScanStrc	372fca4798d3d125	ok
+V	D2AiMinionHealScanStrc	440c18a1c6f9442d	ok
+V	D2AiNearbyAllyScanStrc	32b70b400b3e1d11	ok
+V	D2AiNearestUnitScanStrc	abb1eb5b3eb01a29	ok
+V	D2AiParamStrc	b32af8e2cb3d47d9	ok
+V	D2AiResurrectScanStrc	ebaab19d94b70694	ok
+V	D2AiShadowMasterScanStrc	e77f58e6f6632ae0	ok
+V	D2AiSkillCandidateStrc	e39c22988c87ca46	ok
+V	D2AiSummonScanStrc	f8726b14cabe5485	ok
+V	D2AiThreatScanStrc	79cbc9c0b77c69e8	ok
+V	D2AiWoundedAllyScanStrc	0e71caf7fd9f9c8e	ok
+V	D2AllStatesDataTbl	340962a89fd1ddec	ok
+V	D2AmbientSoundEntryStrc	ebdfa3782c7e2430	ok
+V	D2AnimDataBucketStrc	31a1b13f7f55c2ed	ok
+V	D2AnimDataRecordStrc	73dcb89544931a4e	ok
+V	D2AnimDataStrc	25f43bbc0060645b	ok
+V	D2AppModeBootstrapStrc	f92a29267088dc08	ok
+V	D2ArchiveStrc	75fa0cac557e2eb1	ok
+V	D2AreaHitNearestCtx	c17d5875cb8be48a	ok
+V	D2AreaHitNextGUIDCtx	c81308432fb414b9	ok
+V	D2ArenaControlStrc	1ad5c6baba4052f0	ok
+V	D2ArenaTxt	9b90aa1bf6bf4918	ok
+V	D2ArmTypeTxt	1d22989c736adc15	ok
+V	D2AsyncDataCallbackStrc	3150475be2fbb319	ok
+V	D2AsyncDataSlotStrc	4bf5ec2cbf530ccc	ok
+V	D2AsyncDataStrc	caab4ef0cdbcad39	ok
+V	D2AsyncData_Line0x128	54abc1ef0260a964	ok
+V	D2AttackSpeedStringStrc	a54015393772a058	ok
+V	D2AuraEnchantedStrc	b2f9b70574917f97	ok
+V	D2AutoMapLvlTbls	550d82bf2f5eeb20	ok
+V	D2AutomapCellStrc	5ea437bc8ebc6570	ok
+V	D2AutomapDrawCtxStrc	95a18cf34aa74509	ok
+V	D2AutomapFileEntryStrc	848dc0e19c951e54	ok
+V	D2AutomapLayerStrc	a615d6455d463d57	ok
+V	D2AutomapRelatedTxt	317e6e0aa3b7a7ab	ok
+V	D2AutomapStrc	c56099d1b9bb4845	ok
+V	D2AutomapTxt	c44549e7653056a0	ok
+V	D2AutomapUnknown	7aff83a1dbaa52a6	ok
+V	D2BNetChatEventStrc	a3f9e00717ba1134	ok
+V	D2BNetClientCallbacksStrc	e746e1b558fa584d	ok
+V	D2BNetGatewayAccessStr	c5fe4ac758f8c96f	ok
+V	D2BNetRealmEntryStrc	b62f9a1709db4823	ok
+V	D2BNetSystemInfoStrc	2b4fe0341f69fda3	ok
+V	D2BaalFxSpiritSpawnStrc	84e34caa5933566c	ok
+V	D2BaalWaveParamStrc	2b3da0be1f825527	ok
+V	D2BattleNetEventCallbackTable	cb533465969eaa8d	ok
+V	D2BeltsEntryStrc	c74ac3b99c7d0a3b	ok
+V	D2BeltsTxt	7ac0e6d4251e9691	ok
+V	D2BinFieldExcelStrc	7f4f4cbcf8d1bfee	ok
+V	D2BinFieldHashNodeStrc	0161a0309fea6857	ok
+V	D2BinFieldInputStrc	5c661a14705df904	ok
+V	D2BinRecordSpanStrc	219601d380c75d3f	ok
+V	D2BitBufferStrc	02795bc842144126	ok
+V	D2BitStreamReader32Strc	1c8cbfb5447fbf07	ok
+V	D2BitStreamReaderStrc	8bf6dde515d4e91d	ok
+V	D2BitStreamWriterStrc	de03b64af06c05f2	ok
+V	D2BlizzardErrorArgument	915c5d855cdd92e2	ok
+V	D2BnBannerAdMsgStrc	d411d441acdc0306	ok
+V	D2BnCacheBlockEntryStrc	26dcc6e26f909a4c	ok
+V	D2BnCacheEntryHeaderStrc	29a4ec9cdae4159f	ok
+V	D2BnCacheFileHeaderStrc	59a510e8ac3d70b4	ok
+V	D2BnFtpFileHeaderStrc	b899c07714d322e8	ok
+V	D2BnNewsEntryStrc	a2c98519edd74b0c	ok
+V	D2BnNewsTableStrc	850ba11d3ac67c8e	ok
+V	D2BnReadUserDataStrc	cb6ff3e9ae1f7b03	ok
+V	D2BnSha1ContextStrc	8b421004e34f38b1	ok
+V	D2BnetDownloadStateStrc	f7c093603678fdda	ok
+V	D2BodyClickTable	9e241a003fe91b90	ok
+V	D2BodyLocsTxt	b8fe51859373ee52	ok
+V	D2BooksTableStrc	9e90ca2f2b69fa12	ok
+V	D2BooksTxt	8cf4e74d67e186a2	ok
+V	D2BoundingBoxStrc	1ea09433f1c93fc8	ok
+V	D2CDKeyHashStrc	4932cc79dfce0ef7	ok
+V	D2CUnitEventStrc	58e25d19375cd89c	ok
+V	D2CelCacheBlockStrc	b8d401f1038e37e5	ok
+V	D2CelDataHashEntryStrc	408d47d3412634d4	ok
+V	D2CelDataHashTableStrc	366a3b75a66e7121	ok
+V	D2CelDecodeStateStrc	04450341cc252073	ok
+V	D2CelFileCacheEntryStrc	80259d55c2ba548d	ok
+V	D2ChangedStatArrayStrc	2fc159b2ace0f8a0	ok
+V	D2ChannelUserNameNodeStrc	053b6272d2718d47	ok
+V	D2ChannelUserStrc	2997412257e128e2	ok
+V	D2CharItemStrc	6985da769d68ab6d	ok
+V	D2CharPortraitTextStrc	2ce95d29d9eb9deb	ok
+V	D2CharSelCompStrc	0b29b655cc03b5e1	ok
+V	D2CharSelLineBufStrc	fdfc9d47f5cd335e	ok
+V	D2CharSelSaveDataStrc	1ee23fb8ea186048	ok
+V	D2CharSelStrc	cea629502924abb0	ok
+V	D2CharStatsTxt	bf1ffe32cbe9676b	ok
+V	D2CharTemplateTxt	7755e10cb1f53474	ok
+V	D2ChatBroadcastCtx	f157cd52b659495c	ok
+V	D2ChatCommandStrc	5e65be7c497b263b	ok
+V	D2ChatDlgUnknown_0x10	2ceb1823bbc645fd	ok
+V	D2ChatMessage	2b20784a65ec70b6	ok
+V	D2ChatPacketBuildStrc	449baa1866f8301f	ok
+V	D2ChatPacketSendStrc	2442f0fd0d27f9b4	ok
+V	D2ChatPlayerNameNodeStrc	58125a768a8efdf7	ok
+V	D2ClassIconWithNameStrc	16c1f2eaad9b082f	ok
+V	D2ClientGameDataStrc	05ed071fc65be772	ok
+V	D2ClientHotKeyStrc	041418ae10e8d4aa	ok
+V	D2ClientLightPulseStrc	6758ec2d8d8bc3f4	ok
+V	D2ClientMonAnimModeEntryStrc	98209c4fa3eb8d58	ok
+V	D2ClientSoundChannelStrc	15f326124c715f2c	ok
+V	D2ClientSpriteLoadStatusStrc	729312b5c0ac79a9	ok
+V	D2ClientStrc	1fdbf4d9633e5aff	ok
+V	D2ClientTimerStrc	d99c62c341105bf4	ok
+V	D2ClientVisibilityBufferStrc	5f23e20e2e1456e2	ok
+V	D2ClientVisibilityEntryStrc	a2ab8878667527da	ok
+V	D2CmdBindingStrc	a9e2c83d15dbba78	ok
+V	D2CmdTbl_Line0x50f	540c367c14e3b3de	ok
+V	D2CodecBitStateStrc	a6207ac2251585e1	ok
+V	D2CodecFrameBoundsStrc	6cae217935ec7459	ok
+V	D2CodecFrameComponentStrc	43239aa695619681	ok
+V	D2CodecFrameIterStrc	fa92f9fb1ab485f4	ok
+V	D2CodecPixelBufferEntryStrc	b0fb0eafcec92058	ok
+V	D2CofCacheStrc	1a4c8b2364d9da94	ok
+V	D2CofHeaderDisk	dcda03b0f204f8bd	ok
+V	D2CofLayerDisk	0518571a53fa6d75	ok
+V	D2CofPathOverrideStrc	489b9a856f51edef	ok
+V	D2CofTextureCacheEntryStrc	182038303d911005	ok
+V	D2ColorInfo	ec54280e129a83a2	ok
+V	D2ColorInfo2	ad13cc94acccf8e4	ok
+V	D2ColorsTxt	933890a6c32ac077	ok
+V	D2CombatEntryStrc	582240fd4e30b65e	ok
+V	D2CompCharacterCompositeItemStrc	fcd4d8ff1c2358ba	ok
+V	D2CompCodeTxt	f924adbb3b1543d6	ok
+V	D2CompCofCacheEntryStrc	36a8a91bdbd1262d	ok
+V	D2CompCofListNodeStrc	8e01bf276a31c5c1	ok
+V	D2CompositListStrc	47ac0746cd23d94c	ok
+V	D2CompositTxt	ef3538783048bf73	ok
+V	D2CompressEncoderStrc	8e02264645c4081c	ok
+V	D2CompressHuffNodeStrc	87205cdd3fecaaca	ok
+V	D2ConfigControlDescStrc	2b62c5e247f1bd96	ok
+V	D2ControlMsg	f4f4511e31b6de85	ok
+V	D2ControlStrc	ab4a0aecbf8e7a4f	ok
+V	D2CoordStrc	e05621629f153bad	ok
+V	D2CoordUnsignedStrc	97f0a68974b5ac6c	ok
+V	D2CoordsShort	3399b32436890980	ok
+V	D2CorpseExplosionArgStrc	53116e65bee7df71	ok
+V	D2CorpseSkillEventArgStrc	88baa40211d4674b	ok
+V	D2CorpseStrc	a2c06ba67feac8f6	ok
+V	D2CrashDumpRecordStrc	abedf8657689f7d5	ok
+V	D2CrashDumpRequestStrc	e8052ab661990d7b	ok
+V	D2CrashFrameStrc	63ed0c00f13bdfe5	ok
+V	D2CrashReportStrc	c9ac340df0c4e20d	ok
+V	D2CreateMonsterUnitStrc	a0a296f167e69cbd	ok
+V	D2CubeInputStrc	d8d5ec7a56c74d85	ok
+V	D2CubeMainTxt	fe4e3cfbd44486b4	ok
+V	D2CubeModStrc	f057ee16fe37acb8	ok
+V	D2CubeOutputStrc	411cd13b10e8e489	ok
+V	D2CubeSetupEntryStrc	324134ccd9c7cc9a	ok
+V	D2CubeSetupStrc	18afb7027535a89b	ok
+V	D2CursorDataStrc	02146e97d2c696ea	ok
+V	D2CutsceneDescStrc	189abb77856533a6	ok
+V	D2D3DDeviceInfoStrc	d1760679a5b8dbf3	ok
+V	D2D3DTileCornerStrc	f0ad892ecf375340	ok
+V	D2DamageAuraArgUnion	c08a0308c811db58	ok
+V	D2DamageAuraArgView	c9bde04439c106d0	ok
+V	D2DamageContext	ffa94e5f1e519fb0	ok
+V	D2DamageStrc	0fe5d7f262a12380	ok
+V	D2DataArrayStrc	db2d7ce67c72b131	ok
+V	D2DataTableTxtStrc	e1ef9b7d6aff7dd9	ok
+V	D2DccFileHeaderStrc	eab6a6e52bf49bc8	ok
+V	D2DebugModuleInfo	d2c8d3ac4d048c93	ok
+V	D2DialogStrc	4d65e9e2c29d5cc2	ok
+V	D2DialogStringData	2eadee00ac9b0639	ok
+V	D2DialogSubStrc	395a591a31aac746	ok
+V	D2DifficultyLevelsTxt	a34424de3c59cc4a	ok
+V	D2DnsThreadParamStrc	9c5bb870f4f3e605	ok
+V	D2DrawFloorStrc	8fe68cae05641686	ok
+V	D2DrawWallStrc	587fa053bad3b570	ok
+V	D2DrlgAStarContextStrc	cee0170011bc206b	ok
+V	D2DrlgActEnvironmentData	549166aaeff37b88	ok
+V	D2DrlgActStrc	661fe41878a2eb8a	ok
+V	D2DrlgActWarpsInfoStrc	aadcd47eaf5bc24e	ok
+V	D2DrlgAnimTileGridStrc	11cd26b2d1ebaecd	ok
+V	D2DrlgCoordIndexCtxStrc	620bf9f10d562156	ok
+V	D2DrlgCoordListStrc	f446a0a42a4a0588	ok
+V	D2DrlgCoordStrc	514278e5326372e1	ok
+V	D2DrlgCoordsStrc	07da33c9ff0369df	ok
+V	D2DrlgDeleteStrc	16e73de7acb9451d	ok
+V	D2DrlgEnvironmentStrc	b74643a5a2f3b2ba	ok
+V	D2DrlgExitPointStrc	b5c418b02e9e8fab	ok
+V	D2DrlgFileCacheNodeStrc	743bf790f4bcdc39	ok
+V	D2DrlgFileStrc	1a2f65d7240f3eb9	ok
+V	D2DrlgGridStrc	e5d0fa7cadbee690	ok
+V	D2DrlgGridTileDataStrc	cdacd9bc4028ddc2	ok
+V	D2DrlgLevelDataEntry	2f1b9dd674086395	ok
+V	D2DrlgLevelDataList	6e2ed53a357729df	ok
+V	D2DrlgLevelDataPresetArea	58ba2a4e4fea1000	ok
+V	D2DrlgLevelDataUnion	2bbbbabddddff540	ok
+V	D2DrlgLevelDataWildernessLevel	ea30646d99cc33be	ok
+V	D2DrlgLevelLinkNodeStrc	ee7f18ec3cb764f6	ok
+V	D2DrlgLevelPlacementStrc	54c3cdb4d2db5619	ok
+V	D2DrlgLevelStrc	d39df9af6a9055db	ok
+V	D2DrlgLevelWarpCoordinatesStrc	6bb8e5b59278756a	ok
+V	D2DrlgMapStrc	5fddb6e2f4f43226	ok
+V	D2DrlgOrthLinkUnion	39d48a861225806c	ok
+V	D2DrlgOrthStrc	6463e9fa2931ea98	ok
+V	D2DrlgOutRoomPathNodeStrc	0f99179243419524	ok
+V	D2DrlgOutRoomPathPoolStrc	5fc4b2a38b49afba	ok
+V	D2DrlgOutdoorRoomStrc	216ada8c9102d351	ok
+V	D2DrlgPathNodeStrc	bb36a45734b5fb65	ok
+V	D2DrlgPathScannerStrc	0614bafd635be3ee	ok
+V	D2DrlgPathSearchCtxStrc	db3ba87ecc03f0f0	ok
+V	D2DrlgPresetRoomStrc	431ebd7df6dbd3e0	ok
+V	D2DrlgPresetTypeIndexStrc	1a07f4d4fcb89982	ok
+V	D2DrlgPresetTypeStrc	0606d4bc397bb871	ok
+V	D2DrlgPresetTypeTablesStrc	da17a1f892b5996f	ok
+V	D2DrlgReplaceRoomStrc	19d89325a248d175	ok
+V	D2DrlgRoomAStarNodeStrc	31600cc3ba2abe03	ok
+V	D2DrlgRoomCoordsStrc	369026cf9a30317c	ok
+V	D2DrlgRoomExDataPreset	74bc9ce6ddfc4c93	ok
+V	D2DrlgRoomExDataPresetWorldCoordinatesBurialGrounds	e5fb0c4645e62352	ok
+V	D2DrlgRoomExDataUnion	22f88f7289571841	ok
+V	D2DrlgRoomExNearNodeStrc	7d895f9668b7b552	ok
+V	D2DrlgRoomExRoomTileNodeStrc	ac52d321d7878af0	ok
+V	D2DrlgRoomExTileBucketStrc	d48f21e6fdfca5d8	ok
+V	D2DrlgRoomTilesListStrc	f3d8c25493680328	ok
+V	D2DrlgRoomTilesStrc	f7b1fd7940b22647	ok
+V	D2DrlgSpawnPointStrc	e712c7c177ca67e3	ok
+V	D2DrlgStrc	38237f25a5f1ac07	ok
+V	D2DrlgSubLevelPlaceStrc	a8946b3dc8d143ad	ok
+V	D2DrlgSubstGroupStrc	bef05d56d6d45d48	ok
+V	D2DrlgTileDataStrc	c1c67866d2f7a1b4	ok
+V	D2DrlgTileGridStrc	ae5b4915daca125d	ok
+V	D2DrlgTileLinkStrc	34c562ff45f9ae72	ok
+V	D2DrlgVertexStrc	91d9232375f0f1e0	ok
+V	D2DrlgWallLayerGridsStrc	40f9bc9187e95b41	ok
+V	D2DynamicPathCoordsStrc	c1712117fb2cd036	ok
+V	D2DynamicPathCoordsUnion	05171527a8d1a3fb	ok
+V	D2DynamicPathStrc	d9d0cb429868202c	ok
+V	D2ElemDmgStatTripleStrc	f3627f0adbd97c61	ok
+V	D2ElemTypesTxt	023afe73f1c4279c	ok
+V	D2EndGameUiState	e500736068482ced	ok
+V	D2EscMenuHeaderStrc	f6ec5e54e36a06cd	ok
+V	D2EscMenuItemStrc	0dfdf9e51b182548	ok
+V	D2EscMenuUIFlagStrc	eb20280937846247	ok
+V	D2EventControlStrc	39b93dc42717098d	ok
+V	D2EventEntryStrc	05eff0150568c173	ok
+V	D2EventStrc	96850ae3f997c7d0	ok
+V	D2EventsTxt	9cae513ecd8a6a0d	ok
+V	D2ExitCutsceneState	db66cb8493204b5f	ok
+V	D2ExpFieldFileStrc	8dc9fe88dc181fa6	ok
+V	D2ExperienceTxt	ace5e923e569aec4	ok
+V	D2FILE_GetSignerOrganization_Slotm24	e8002359bbb1b15f	ok
+V	D2FILE_GetSignerOrganization_Slotm38	8261fd5cf79bb694	ok
+V	D2FileChunkHeaderStrc	6478f877089b605a	ok
+V	D2FogAddressInfoStrc	12931b825530f8d7	ok
+V	D2FogArchiveStrc	799c650bc65f6d49	ok
+V	D2FogDebugModuleEntryStrc	57b2f3e5ba6645ae	ok
+V	D2FogDebugModuleTableStrc	0f10e7515ece9b23	ok
+V	D2FogHeapBlockHdrStrc	fff609a4706b795b	ok
+V	D2FogHeapBlockLinkUnion	368d366a4d6f3969	ok
+V	D2FogHeapDescStrc	6bc1764a549bc1e4	ok
+V	D2FogLargeBlockHdrStrc	5c7beac722d65aa0	ok
+V	D2FogModuleNodeStrc	e11cc71287ee3869	ok
+V	D2FontCacheEntryStrc	b44a57d6bbc8964b	ok
+V	D2FontGlyphStrc	d6cd6ec34024cfd3	ok
+V	D2FontTableHeaderStrc	c1f8ede8af77ce8e	ok
+V	D2GFXWindowPlacementStrc	a51095a2c178f4d6	ok
+V	D2GSClientMsgEnvelopeStrc	88c49e9102c7bd72	ok
+V	D2GSGameSetupMsgUnion	73cc193bc5e3fa80	ok
+V	D2GSMsg67GameLogonSPStrc	acc3448275bc44b7	ok
+V	D2GSMsg68GameLogonMultiStrc	4c899f96ef6ac0c3	ok
+V	D2GSMsg6CUploadSaveStrc	1b53365c60e05bd8	ok
+V	D2GSMsg6DPingStrc	632b311cb2e9a41c	ok
+V	D2GSPacket0x18Decoded	a75292aa78aa6d74	ok
+V	D2GSPacket0x95Decoded	7926f3cd87ab7b5b	ok
+V	D2GSPacket0x96Decoded	6fb07b6d4ba6ca04	ok
+V	D2GSPacketClt0x01_WalkToLocation	7107cc9cc53bd7f2	ok
+V	D2GSPacketClt0x02_WalkToEntity	140e695a0bfcfaa8	ok
+V	D2GSPacketClt0x03_RunToLocation	7d4e76a5ed011dc1	ok
+V	D2GSPacketClt0x04_RunToEntity	7fc26bd4c6d5e5bd	ok
+V	D2GSPacketClt0x05_LeftSkillOnLocation	49f5ad4a9c6a33f3	ok
+V	D2GSPacketClt0x06_LeftSkillOnEntity	831ce7505d0b7217	ok
+V	D2GSPacketClt0x07_LeftSkillOnEntityEx	909197b306523897	ok
+V	D2GSPacketClt0x08_LeftSkillOnLocationEx	c060f804cd7ec193	ok
+V	D2GSPacketClt0x09_LeftSkillOnEntityEx2	0cbc1365bd3cc754	ok
+V	D2GSPacketClt0x0A_LeftSkillOnEntityEx3	94f00d0dbb22a314	ok
+V	D2GSPacketClt0x0B_Keepalive	ae2332d530c23e6c	ok
+V	D2GSPacketClt0x0C_RightSkillOnLocation	e5a449cd2099fda4	ok
+V	D2GSPacketClt0x0D_RightSkillOnEntity	f1f605c4b589b9d8	ok
+V	D2GSPacketClt0x0E_RightSkillOnEntityEx	ad59152d0876861e	ok
+V	D2GSPacketClt0x0F_RightSkillOnLocationEx	5fd195102db39ee2	ok
+V	D2GSPacketClt0x10_RightSkillOnEntityEx2	f15120bf35e84e09	ok
+V	D2GSPacketClt0x11_RightSkillOnEntityEx3	c74375fb9a6b8bb2	ok
+V	D2GSPacketClt0x12_CancelChanneledSkill	ed61db251294f37d	ok
+V	D2GSPacketClt0x13_InteractWithEntity	c6f2e42f57328f2c	ok
+V	D2GSPacketClt0x14_OverheadMessage	1f7594e61b6d9299	ok
+V	D2GSPacketClt0x15_ChatMessage	389740af2c03f389	ok
+V	D2GSPacketClt0x16_PickUpItem	2575ba2e351fe8fb	ok
+V	D2GSPacketClt0x17_DropItem	51a13752b32c3af6	ok
+V	D2GSPacketClt0x18_InsertItemToBuffer	4693719830c6baae	ok
+V	D2GSPacketClt0x19_RemoveItemFromBuffer	ce89c727cc4d2c08	ok
+V	D2GSPacketClt0x1A_EquipItem	08c895b4d1550f59	ok
+V	D2GSPacketClt0x1B_UnequipItem	c199c274059bef04	ok
+V	D2GSPacketClt0x1C_UnequipToCursor	f033ca598bb85dfd	ok
+V	D2GSPacketClt0x1D_Swap2HandItem	8b7254f1548646f1	ok
+V	D2GSPacketClt0x1E_RemoveItemFromBelt	ed67e3087cfc305a	ok
+V	D2GSPacketClt0x1F_SwapCursorAndGridItem	d3aa8ce586300b31	ok
+V	D2GSPacketClt0x20_UseItemAtLocation	53e270763b959c69	ok
+V	D2GSPacketClt0x21_MergeStackables	f2ae98f8c73d7123	ok
+V	D2GSPacketClt0x22_ItemToBelt	eeb49f310b60b717	ok
+V	D2GSPacketClt0x23_ItemToBelt	911523534a33ec6c	ok
+V	D2GSPacketClt0x24_ItemFromBelt	cdf5884e36c7e0a5	ok
+V	D2GSPacketClt0x25_SwapBeltItem	3257e2c75a71cbe5	ok
+V	D2GSPacketClt0x26_UseItemAtPlayerCoords	4539d8635890fa62	ok
+V	D2GSPacketClt0x27_UseItemOnItem	452964182d93ede1	ok
+V	D2GSPacketClt0x28_SocketItem	8ca1ed8ed5bb3756	ok
+V	D2GSPacketClt0x29_ScrollIntoBook	89812001536e4b16	ok
+V	D2GSPacketClt0x2A_ItemToCube	0af4e29bfd5e1aad	ok
+V	D2GSPacketClt0x2C_DeadStub	3c5e380ca318abfd	ok
+V	D2GSPacketClt0x2D_DeadStub	3170d2630a174d3a	ok
+V	D2GSPacketClt0x2E_DeadStub	75b1cdb8c0a45cf2	ok
+V	D2GSPacketClt0x2F_NpcInteract	f02364191386c970	ok
+V	D2GSPacketClt0x30_NpcCancelDialog	fd1374b1b62bd1af	ok
+V	D2GSPacketClt0x31_NpcGossip	2697bd5921db4dbc	ok
+V	D2GSPacketClt0x32_NpcBuyConfirm	a0d6da45bf4d6ef3	ok
+V	D2GSPacketClt0x33_NpcSell	e4b4e09d93f7e39a	ok
+V	D2GSPacketClt0x34_CainIdentify	40f0222f472c581e	ok
+V	D2GSPacketClt0x35_NpcRepair	93244b46ec658236	ok
+V	D2GSPacketClt0x36_HireMerc	8da498f2a25b4f14	ok
+V	D2GSPacketClt0x37_GambleConfirm	06e4bd9442784b28	ok
+V	D2GSPacketClt0x38_NpcMenuSelect	c0fde3978eb2c233	ok
+V	D2GSPacketClt0x3A_AllocStatPoint	3926fc6a9c8346ce	ok
+V	D2GSPacketClt0x3B_AllocSkillPoint	28c7d5b6ba4fc719	ok
+V	D2GSPacketClt0x3C_SelectSkill	8ae650fe9c0b3532	ok
+V	D2GSPacketClt0x3D_ActivateObject	6759e6ea5ba3a759	ok
+V	D2GSPacketClt0x3E_QuestItemPickup	d5793757c52e9352	ok
+V	D2GSPacketClt0x3F_PlayEmote	4b537b0d658dd41d	ok
+V	D2GSPacketClt0x40_RefreshQuestData	49d12dbdb3cf6549	ok
+V	D2GSPacketClt0x41_Resurrect	6bd08e04ca63bea8	ok
+V	D2GSPacketClt0x44_StaffInOrifice	17b9a8ddd04eda51	ok
+V	D2GSPacketClt0x46_NpcInteractMerc	ba037bcb4fdc1f56	ok
+V	D2GSPacketClt0x47_CommandMercenary	997b916b1f67f3b7	ok
+V	D2GSPacketClt0x48_CutsceneOver	f2a026233eb385c3	ok
+V	D2GSPacketClt0x49_TakeWaypoint	146e6bc8009a3e7a	ok
+V	D2GSPacketClt0x4B_ForceUnitUpdate	17f22f44a4d37d51	ok
+V	D2GSPacketClt0x4C_TransmogrifyItem2	05e9cf3c76c503e1	ok
+V	D2GSPacketClt0x4D_ResetNpcIntroFlag	3611439e5634569f	ok
+V	D2GSPacketClt0x4F_ClickButton	e280611776783164	ok
+V	D2GSPacketClt0x50_DropGold	7a435fad50c0c78a	ok
+V	D2GSPacketClt0x51_SetHotkey	c0afe53b20cac37a	ok
+V	D2GSPacketClt0x52_Unused	85a63004a184a4ef	ok
+V	D2GSPacketClt0x53_StartRunning	ceab6fa1676c61cf	ok
+V	D2GSPacketClt0x54_StopRunning	08a85ecf5aa9dc44	ok
+V	D2GSPacketClt0x58_MarkQuestDone	eb3821f2c3e3551d	ok
+V	D2GSPacketClt0x59_CommandNPC	832d09643013139d	ok
+V	D2GSPacketClt0x5D	017dd99c632aea7f	ok
+V	D2GSPacketClt0x5D_PartyScreenToggle	ed91ec7808b289f9	ok
+V	D2GSPacketClt0x5E	7fa4827a852f2bb2	ok
+V	D2GSPacketClt0x5E_PartyScreenAction	1afd32d4633322c6	ok
+V	D2GSPacketClt0x60_WeaponSwap	937323bef17fedb5	ok
+V	D2GSPacketClt0x61_MercEquipItem	72b14ebabc33a329	ok
+V	D2GSPacketClt0x62_ResurrectMerc	6657ab9b04660f0a	ok
+V	D2GSPacketClt0x63_ItemToBeltAuto	14c99d2c7bb01969	ok
+V	D2GSPacketClt0x66	d46f845c6e94a43e	ok
+V	D2GSPacketClt0x66_WardenStub	4c0dba9b93c9bab1	ok
+V	D2GSPacketClt0x67	0f880c32d2fbb475	ok
+V	D2GSPacketClt0x68	d1189116edddd60c	ok
+V	D2GSPacketClt0x6C	028c529f59e4aab7	ok
+V	D2GSPacketClt0x6D	bfdbfa07c2be96cc	ok
+V	D2GSPacketClt0x89	c33dddd7e354af7e	ok
+V	D2GSPacketClt_CMD_INT	49cdcdf16366af17	ok
+V	D2GSPacketClt_CMD_INT_INT	8431d164c01b8e97	ok
+V	D2GSPacketClt_CMD_INT_INT_INT	53375a584704df5c	ok
+V	D2GSPacketClt_CMD_INT_INT_INT_INT	ffbff3e7a955bbb9	ok
+V	D2GSPacketClt_CMD_SHORT	24d9181ce5e4443c	ok
+V	D2GSPacketClt_CMD_SHORT_SHORT	b9b5a741159c23d3	ok
+V	D2GSPacketClt_CMD_SHORT_SHORT_SHORT	464afb57ad953de3	ok
+V	D2GSPacketClt_CMD_SHORT_SHORT_SHORT_SHORT	01c463201c420322	ok
+V	D2GSPacketSrv0x01	2b2375757e556bf2	ok
+V	D2GSPacketSrv0x03	614d5e6d429ee822	ok
+V	D2GSPacketSrv0x07	6d7187e24c1de6ea	ok
+V	D2GSPacketSrv0x08	7705876fca3714c8	ok
+V	D2GSPacketSrv0x09	222104ccf75205d3	ok
+V	D2GSPacketSrv0x0A	5d1404a86867e9fe	ok
+V	D2GSPacketSrv0x0C	7129911b468963ef	ok
+V	D2GSPacketSrv0x0D	fac142e4e9965b5b	ok
+V	D2GSPacketSrv0x0E	6626b43b330dab8d	ok
+V	D2GSPacketSrv0x0F	a1df23084166d23b	ok
+V	D2GSPacketSrv0x10	0312c1ea7f7052e4	ok
+V	D2GSPacketSrv0x11	c651962bf512c315	ok
+V	D2GSPacketSrv0x15	9ecf4f740b09fc86	ok
+V	D2GSPacketSrv0x1C	79523fbe5c402a33	ok
+V	D2GSPacketSrv0x1F	4a598c51245ffa95	ok
+V	D2GSPacketSrv0x20	267bcdd1b43cde2e	ok
+V	D2GSPacketSrv0x22_0x23	250aed417ca6b711	ok
+V	D2GSPacketSrv0x23	3fddfa2d90676e37	ok
+V	D2GSPacketSrv0x26	24251abebfb7ccb1	ok
+V	D2GSPacketSrv0x27	0b8eaefd37e21e81	ok
+V	D2GSPacketSrv0x27_Entry	9a60dc53c62c77d1	ok
+V	D2GSPacketSrv0x27_EntryStrc	821e6eda23c4f405	ok
+V	D2GSPacketSrv0x27_TextStrc	e103740f28d70011	ok
+V	D2GSPacketSrv0x28	26f5bf9a56a7bfa9	ok
+V	D2GSPacketSrv0x29	27b3235b820cdc5a	ok
+V	D2GSPacketSrv0x2A	37558b32b76e4cc3	ok
+V	D2GSPacketSrv0x2C	365c11e8002ebe33	ok
+V	D2GSPacketSrv0x3F	73502859cc20d2ad	ok
+V	D2GSPacketSrv0x40	6aed672c208c548e	ok
+V	D2GSPacketSrv0x42	9de7ca263d39b34f	ok
+V	D2GSPacketSrv0x47	b9c13290f2444d43	ok
+V	D2GSPacketSrv0x48	4c436ab5981a748d	ok
+V	D2GSPacketSrv0x4C	139e8d555ce8bff1	ok
+V	D2GSPacketSrv0x4C_0x4D	777cb271973f5f77	ok
+V	D2GSPacketSrv0x4D	25aee11ab8cc06b0	ok
+V	D2GSPacketSrv0x4E	c5cb6e8b4fe17482	ok
+V	D2GSPacketSrv0x50	75366164e6d4f191	ok
+V	D2GSPacketSrv0x51	a87dc56212178e93	ok
+V	D2GSPacketSrv0x53	f08be35bf05d9549	ok
+V	D2GSPacketSrv0x57	3abe95c372eb330f	ok
+V	D2GSPacketSrv0x58	5c53d4e6fb8ac162	ok
+V	D2GSPacketSrv0x5B	303ab24c76244fb5	ok
+V	D2GSPacketSrv0x5C	13c2b61ff9d0831e	ok
+V	D2GSPacketSrv0x5D	3711b60a6d32220e	ok
+V	D2GSPacketSrv0x5E	b87b039fcabea10f	ok
+V	D2GSPacketSrv0x5F	68f2adeb7e5f58aa	ok
+V	D2GSPacketSrv0x60	9643a58ba2c279dc	ok
+V	D2GSPacketSrv0x61	c91772fb6cf0d6d0	ok
+V	D2GSPacketSrv0x62	3a7c43832faa5bf8	ok
+V	D2GSPacketSrv0x63	744a437e9848d7eb	ok
+V	D2GSPacketSrv0x65	803c8cd329bd86fd	ok
+V	D2GSPacketSrv0x67	7385fcaeb794ab70	ok
+V	D2GSPacketSrv0x68	d8f60c22e5bf23dc	ok
+V	D2GSPacketSrv0x69	3bd04b20267b89bf	ok
+V	D2GSPacketSrv0x6A	9a421f26203ebdef	ok
+V	D2GSPacketSrv0x6B	17f1c38228fb334c	ok
+V	D2GSPacketSrv0x6C	185cccd50aebb474	ok
+V	D2GSPacketSrv0x6D	dab87a56f5fc16de	ok
+V	D2GSPacketSrv0x73	72ed5efbfd1f38db	ok
+V	D2GSPacketSrv0x74	02288dd9e923e039	ok
+V	D2GSPacketSrv0x75	912b2a83f940e5cd	ok
+V	D2GSPacketSrv0x76	bd715a5b488e3b50	ok
+V	D2GSPacketSrv0x78	5481ec122b13df54	ok
+V	D2GSPacketSrv0x79	71f19ebb0f4ad5ce	ok
+V	D2GSPacketSrv0x7A	eee4654f732f3bac	ok
+V	D2GSPacketSrv0x7B	badb3e4936ea0fe9	ok
+V	D2GSPacketSrv0x7C	8742deb6b636ed1b	ok
+V	D2GSPacketSrv0x7D	a9f890559e31420a	ok
+V	D2GSPacketSrv0x7E	37d48d9ef0a827ce	ok
+V	D2GSPacketSrv0x7F	6adcf86b9e8b1a54	ok
+V	D2GSPacketSrv0x7F_0x90	da5725a947b82e62	ok
+V	D2GSPacketSrv0x81	25a9b3ba0e30287b	ok
+V	D2GSPacketSrv0x82	94ae298e46cf034d	ok
+V	D2GSPacketSrv0x84	2efa687bcf375b77	ok
+V	D2GSPacketSrv0x8A	0f608c0b759843d4	ok
+V	D2GSPacketSrv0x8B	14a896337ee7af15	ok
+V	D2GSPacketSrv0x8C	204e20cfec888982	ok
+V	D2GSPacketSrv0x8D	64f74a97d884cd42	ok
+V	D2GSPacketSrv0x8E	98c6bb7c00e875ec	ok
+V	D2GSPacketSrv0x8F	2beee94848a267ca	ok
+V	D2GSPacketSrv0x90	970a706bfedc6707	ok
+V	D2GSPacketSrv0x91	c150ade5949842ea	ok
+V	D2GSPacketSrv0x93	1bd1b6aea1fa1324	ok
+V	D2GSPacketSrv0x94SkillStrc	80ca4592c358dd5b	ok
+V	D2GSPacketSrv0x98	059178d8ce34b7b1	ok
+V	D2GSPacketSrv0x9B	b38a42cfd920aa21	ok
+V	D2GSPacketSrv0x9C	7b07067db26ee115	ok
+V	D2GSPacketSrv0x9D	17243fce36d25270	ok
+V	D2GSPacketSrv0x9E_0x9F_0xA0	515533c4b3526b7e	ok
+V	D2GSPacketSrv0x9E_0x9F_0xA0_Value	29190314d0060abf	ok
+V	D2GSPacketSrv0xA3	a77de1c3d2c69316	ok
+V	D2GSPacketSrv0xA5	767d3b7d60f00c23	ok
+V	D2GSPacketSrv0xA7	d2c613b8354ebd7a	ok
+V	D2GSPacketSrv0xA8	1e3f3207754191d3	ok
+V	D2GSPacketSrv0xA9	e1a3fc69ab37d07d	ok
+V	D2GSPacketSrv0xAA	f7a7ba94ace4c7ac	ok
+V	D2GSPacketSrv0xAB	9086b9d31f0e789a	ok
+V	D2GSPacketSrv0xAE	da79ad06989d3b71	ok
+V	D2GSPacketSrv0xB2	de39ada76d70629b	ok
+V	D2GSPacketSrv0xB4	616cf755f9e0eb5b	ok
+V	D2GSPacketSrvTextData	69b00b63e93c3665	ok
+V	D2GSPacketSrv_CMD_BYTE_INT	bce3afbec0e5c32b	ok
+V	D2GambleTableStrc	1a6ec27e55fd3c9b	ok
+V	D2GambleTxt	d86f3d1d5699bc8a	ok
+V	D2GameClients_Line0x347	a4aef261065a4974	ok
+V	D2GameListEntryStrc	a5f51b56db35f9f0	ok
+V	D2GameNpcArrayStrc	7bdc11ccaef6c9ef	ok
+V	D2GameNpcControlStrc	90f8fd4cf9a7d9f5	ok
+V	D2GameNpcStrc	05d84420432799a9	ok
+V	D2GamePalShiftGreenBloodStrc	77eb315227a0aa43	ok
+V	D2GamePalShiftRandTransformStrc	8a085bb460f11db7	ok
+V	D2GameRecordEntryStrc	03f0e2300eedd902	ok
+V	D2GameRecordFileHeaderStrc	e4f15e080bd2fba5	ok
+V	D2GameRecordStrc	4a7d35fc9a5e3d24	ok
+V	D2GameViewStrc	46ebcef7f11380be	ok
+V	D2Game_Line0x13af	b289e82dc17aeffa	ok
+V	D2Game_Line0x546	5037242d77502bf8	ok
+V	D2GemsTableStrc	3c190c311308e9a8	ok
+V	D2GemsTxt	8aa0bab06f48a310	ok
+V	D2GfxCellModeCacheStrc	e134f6395a54d2a2	ok
+V	D2GfxCellNodeStrc	92b648aa4a8b75fc	ok
+V	D2GfxDataStrc	8c78eace33327aa3	ok
+V	D2GfxHashEntryStrc	9d5199b0b612cbf8	ok
+V	D2GfxHashTableStrc	164e3552bdd8c934	ok
+V	D2GfxHelperStrc	54750db68aff695f	ok
+V	D2GfxInfoStrc	0701cfa343829b5c	ok
+V	D2GfxInfoUnkStrc	179e26e583743d47	ok
+V	D2GfxLightExStrc	92ccfd53942e7da4	ok
+V	D2GfxLightStrc	2d907d3163ea0a33	ok
+V	D2GfxMemoryStrc	a94ce173876ba7b2	ok
+V	D2GfxNinePatchCoordsStrc	c67586609122ed08	ok
+V	D2GfxSettingsStrc	e43f4de6bb1651ff	ok
+V	D2GfxSmack	ff87f45920257c9a	ok
+V	D2GfxTileRectStrc	fde64d752d96fb56	ok
+V	D2GfxUnknown_0xa8	3430159c2798daa2	ok
+V	D2GfxUtilNodeStrc	5661489d0c2c91be	ok
+V	D2GifLzwEncoderStrc	e34ab172b9fc1f37	ok
+V	D2GossipTextStrc	876054b612b4922b	ok
+V	D2GridScreenCoordinates	825aae70d097d215	ok
+V	D2GroundItemLabelStrc	c523b167d433d0c4	ok
+V	D2GroundSubTileStrc	387e20d01827f823	ok
+V	D2HSLColorStrc	46cb8c12ca32c42b	ok
+V	D2HashSeedPairStrc	eb95728283967835	ok
+V	D2HighResTimestampStrc	29ac5a163eb851c4	ok
+V	D2HireDescTxt	e16046ddc70fe84e	ok
+V	D2HireablesListStrc	a2e4514732d92a6d	ok
+V	D2HirelingHireData	e4abdcf3bf318fcc	ok
+V	D2HirelingStatLabelStrc	5c65bb3ab69066f1	ok
+V	D2HirelingTxt	f8db5c13412f96c4	ok
+V	D2HitClassTxt	978edf80146c89eb	ok
+V	D2HoverTextStrc	3d39338b0ba5c927	ok
+V	D2HuffQuickEntryStrc	f784ea2a1732b3a1	ok
+V	D2HuffmanContextStrc	bfbf6b36f00df168	ok
+V	D2ImagehlpSymbol64BufStrc	5583df817e622ac9	ok
+V	D2ImagehlpSymbolBufStrc	8bad241665624040	ok
+V	D2InactiveItemRecordBufferStrc	1b87a6ad77247fea	ok
+V	D2InactiveItemRecordStrc	ea26bbcaa442f739	ok
+V	D2InactiveMonsterRecordStrc	6c3f2be66ff24ca8	ok
+V	D2InactiveUnitListStrc	2faac58e1658ce95	ok
+V	D2InactiveUnitRecordStrc	be8e9b85b278d37c	ok
+V	D2IniConfigStrc	b10f829593e546f8	ok
+V	D2IniConfigValuesStrc	cee54cb49d8aafbf	ok
+V	D2InvClassIdOverwrite	2d71009c7a7942e8	ok
+V	D2InventoryBodyStrc	c015dc1a66da5c77	ok
+V	D2InventoryDimensions2Strc	d6776d5e84dfd890	ok
+V	D2InventoryDimensionsStrc	8ee621fb94b9290d	ok
+V	D2InventoryEntryStrc	8c177340504437f4	ok
+V	D2InventoryGridInfoStrc	a6b2f0c38dc3c883	ok
+V	D2InventoryGridStrc	567f309ca1a6927a	ok
+V	D2InventoryLayout	2e57bb57cd72fe8a	ok
+V	D2InventoryScreenCoordinates	b209d0a4269d50c0	ok
+V	D2InventorySizesStrc	1cede5c15920e71d	ok
+V	D2InventoryStrc	d2b805642232b507	ok
+V	D2InventoryToBeUpdatedStrc	9c2ca7e73bf05409	ok
+V	D2InventoryTxt	ac4cdfc3104a2ddd	ok
+V	D2ItemCalcContextStrc	8f882d0236f255e7	ok
+V	D2ItemClassCandidateStrc	4477f574f4695fef	ok
+V	D2ItemDupeCacheEntryStrc	f55ab3d6ae769383	ok
+V	D2ItemGenContextStrc	705a6b046a6d4a80	ok
+V	D2ItemInventoryNodeStrc	a62de62a759c014f	ok
+V	D2ItemRatioTxt	848063428f9d4bfc	ok
+V	D2ItemSpellStrc	dcd116bd4b87c2e7	ok
+V	D2ItemStatCostDescPriorityStrc	ee8abf1ee17833b1	ok
+V	D2ItemStatCostOpRelationStrc	43dbd79095331220	ok
+V	D2ItemStatCostTxt	18634c4c3ef995b8	ok
+V	D2ItemTypeBaseIdEntryStrc	89d1eb52a3a75c79	ok
+V	D2ItemTypeDefaultSlotStrc	23c5edc0b590e8e1	ok
+V	D2ItemTypesTxt	084e15c6b7c39856	ok
+V	D2ItemWeaponClassCodeStrc	10f6817e4972eacb	ok
+V	D2ItemsEventMethodStrc	bc43e64d155fab9d	ok
+V	D2ItemsTableStrc	4e435d67cde6dd40	ok
+V	D2ItemsTxt	6f5765337c68ade7	ok
+V	D2KeyBindStrc	328a419d954b409d	ok
+V	D2KeyFileHeaderStrc	848b7866c1ef7625	ok
+V	D2KeyFileStrc	680306e3934cf5e2	ok
+V	D2LRUCacheNodeStrc	e03eaa38c0274821	ok
+V	D2LRUCacheStrc	2cbba16411c1a032	ok
+V	D2LadderRowBufStrc	31c516669f72dc9e	ok
+V	D2LanGameEntryStrc	4dee2261d3cee085	ok
+V	D2LangTableEntryStrc	088cb7d8333cb09b	ok
+V	D2LeapArcSegmentStrc	27b2c5fb440fcc64	ok
+V	D2LevelDefsColor	a9b60560ab664435	ok
+V	D2LevelDefsTxt	f81d272a0efb8e5f	ok
+V	D2LevelPlayerCountArgStrc	b611f2ffa06a9e3a	ok
+V	D2LevelsTxt	c56647bbd7504ff5	ok
+V	D2LightMapCellStrc	9b7028c9c2f214fe	ok
+V	D2LightMapStrc	5c9bc1449273337f	ok
+V	D2LinkNodeStrc	165deb7ba13d85e7	ok
+V	D2ListBoxItemStrc	651b546607814140	ok
+V	D2LobbyControlsStrc	8b8f5200b5a2ef2b	ok
+V	D2LogRecordStrc	8a36d3f8cea83584	ok
+V	D2LowQualityItemsTableStrc	635aaae688b6f64d	ok
+V	D2LowQualityItemsTxt	76a6f67e0f5ec2c7	ok
+V	D2LvlMazeTxt	842b3806e8a8b0d4	ok
+V	D2LvlPrestTxt	48c38d756750a083	ok
+V	D2LvlSubTxt	8c6fbdb6df8bf6ca	ok
+V	D2LvlTblsTxt	ec4e08608152cfc6	ok
+V	D2LvlTypeTileLibrariesStrc	bea5461d6c733723	ok
+V	D2LvlTypesTxt	ac02ecdc3222f465	ok
+V	D2LvlWarpTxt	fd3c39630069ab0b	ok
+V	D2LzwBufferStateStrc	b79b278121a80264	ok
+V	D2MPQBlockEntryStrc	5b737b3141415de9	ok
+V	D2MPQFileStrc	478bb2db08a523ea	ok
+V	D2MPQHashEntryStrc	0eeceeccc49d6676	ok
+V	D2MPQHeaderStrc	b77595a52e3933bf	ok
+V	D2MagicAffixCandidateStrc	36017a04484a1da8	ok
+V	D2MagicAffixTableStrc	df0f6c0aa6f4d9ea	ok
+V	D2MagicAffixTxt	5777596a40e08921	ok
+V	D2MagixAffixModStrc	eaa1f1852cae3730	ok
+V	D2ManaAbsorbFieldStrc	15926b972a7d614e	ok
+V	D2MapAIStrc	c9e30ca336dd86b6	ok
+V	D2McpGameInfoStrc	05d3ccd084b27c26	ok
+V	D2MemoryManagerStrc	6a348278e0692212	ok
+V	D2MercBaseStrc	9f532ba637bc44d6	ok
+V	D2MercDifficultyStrc	2cc35009e2246306	ok
+V	D2MercForHire	991998034c0e65f3	ok
+V	D2MercInitArgStrc	a1b1db03f9c9a4b7	ok
+V	D2MercQuaternaryStrc	7bfc32dbe4ac285e	ok
+V	D2MercQuinaryStrc	fecb712f1a153ce0	ok
+V	D2MercRolledStatsStrc	bb85d64659097a57	ok
+V	D2MercSaveDataStrc	995ec46ea70bad93	ok
+V	D2MercSecondaryStrc	9713c32a92193f13	ok
+V	D2MercTertiaryStrc	9dc380d13d24a6fb	ok
+V	D2MercWeaponAnimMapStrc	a5e5d35960eec718	ok
+V	D2MindBlastArgStrc	3b5c073f995e2681	ok
+V	D2MinionForEachCtx	2437dcba43f28589	ok
+V	D2MissCalcTxt	f509b4fa74254886	ok
+V	D2Missile031SpreadStrc	177fc459fdcf2d95	ok
+V	D2Missile032SpreadStrc	d044ae9fed249bd3	ok
+V	D2Missile036SpreadStrc	a7da009a521f910c	ok
+V	D2MissileCalcContextStrc	51536f574188b478	ok
+V	D2MissileCltCollideCtxStrc	113fcb13cd76fc6a	ok
+V	D2MissileDamageDataStrc	95c3a16acbf2e311	ok
+V	D2MissileRandCalcStrc	1fb422a830c42e89	ok
+V	D2MissileSrvCollideCtxStrc	fe60cc9bf7e83037	ok
+V	D2MissileSrvDoFuncData	1cca6d0af7a44780	ok
+V	D2MissileStreamStrc	fa31755a2f221e31	ok
+V	D2MissilesTxt	24ed4f66769e6984	ok
+V	D2ModeChangeStrc	a191d51d870101f7	ok
+V	D2MonAiTxt	89e302a3d6961dbf	ok
+V	D2MonCofComponentTableStrc	b7e05638de77e0b5	ok
+V	D2MonEquipEntryStrc	cef3780acd7e2ddd	ok
+V	D2MonEquipTxt	84618d4654ac159b	ok
+V	D2MonItemPercentTxt	87433aeddbb0f314	ok
+V	D2MonLvlTxt	9567a05ca88feb62	ok
+V	D2MonModeTableRowStrc	c6e5a6767a155b0a	ok
+V	D2MonModeTxt	9aefe723fc69cbe8	ok
+V	D2MonModeTxtSmall	d6aa22ca9be4aaae	ok
+V	D2MonMsgAnimModeStrc	c55fd55512872212	ok
+V	D2MonPlaceTxt	1ec1171a582fdca2	ok
+V	D2MonPresetTxt	d823ca0d1fc5cf0e	ok
+V	D2MonPresetTxtPlace	f6a85420fce6d981	ok
+V	D2MonPropTxt	3641c5c7ad200f88	ok
+V	D2MonPropTxtEntry	6084d46b85fd7c8d	ok
+V	D2MonSeqMonsterTbls	cfd14a4bfea9371b	ok
+V	D2MonSeqTxt	59ed75e4633cf057	ok
+V	D2MonSoundsTxt	bd071141bbe6ccd7	ok
+V	D2MonStatAnimEntryStrc	7a000dcad8978c30	ok
+V	D2MonStats2Txt	366015a8dc882427	ok
+V	D2MonStatsExTxtSlot	9257c6c2ca07bfd5	ok
+V	D2MonStatsInitStrc	b414e5cfb16718c9	ok
+V	D2MonStatsTxt	65cda7999c48d4f1	ok
+V	D2MonStatsTxtTC	0773907f1d50901c	ok
+V	D2MonTypeTxt	e0377f82bcf39f77	ok
+V	D2MonUModTxt	aa2a1e4be598a398	ok
+V	D2MonsterAiCmdStrc	f4486ed367d39a6f	ok
+V	D2MonsterAiParameterStruct	42b56ef185f87519	ok
+V	D2MonsterAiSelectTarget	845dd60d5c52f7d1	ok
+V	D2MonsterAiStrc	6e5a7b7f52aa7c5c	ok
+V	D2MonsterAiSubStrc	a8fdfc9791b0cf95	ok
+V	D2MonsterAnimModeFlagsStrc	3db1d681c8990b80	ok
+V	D2MonsterCastPetHeadStrc	03fd10bfee227b62	ok
+V	D2MonsterCastPetStrc	7276e1835ce5000e	ok
+V	D2MonsterCofStatusEntryStrc	850f9ddae120b5e5	ok
+V	D2MonsterData0x2c	0a9029e1a2171b9e	ok
+V	D2MonsterDataComponents	6454013b51e04894	ok
+V	D2MonsterDataMinionList	e897afea3d830191	ok
+V	D2MonsterEquipEntryStrc	9e6045bcb435cd5f	ok
+V	D2MonsterForEachStruct	e6b7b3f8d9057179	ok
+V	D2MonsterLevelDataStrc	30191db4624c860f	ok
+V	D2MonsterModeStrc	92b30159e84b7c21	ok
+V	D2MonsterNameStrc	669a3ea8108a6e7f	ok
+V	D2MonsterPalShiftSlotStrc	4b878ee851b97ffc	ok
+V	D2MonsterPathParamOrNameUnion	d7ed4e3656518c09	ok
+V	D2MonsterPathParamStrc	8d09a95a04c63901	ok
+V	D2MonsterRegionFieldStrc	32f00aedc64a8f81	ok
+V	D2MonsterRegionFieldSubStrc	af1a883c17c6d80d	ok
+V	D2MonsterRegionStrc	2aee5373de79370b	ok
+V	D2MonsterUModHandlerRowStrc	37f343fbe76f97bb	ok
+V	D2NET_CLIENT_D2GS_ServerToClient	45ad7854682bd094	ok
+V	D2NET_SERVER_D2GS_ClientToServer	41015d10e69c0ce2	ok
+V	D2NPCMessageStrc	75a92271e2eb2bf4	ok
+V	D2NPCMessageTableStrc	ba02d2bf3541b573	ok
+V	D2NPCSpeechStrc	a9d7dec5d473a2a4	ok
+V	D2NecroSkillArgStrc	87504dde4c8207c0	ok
+V	D2NetDataStrc	8c8f2d785efb1415	ok
+V	D2NodeUnkownStrc	15667310ddfa88bc	ok
+V	D2NpcCashTabStrc	3f3e01b1fcf392fc	ok
+V	D2NpcControlInitStrc	a9269b0a8ff092d8	ok
+V	D2NpcGreetingSoundsStrc	638bad023f7478f8	ok
+V	D2NpcItemTablesStrc	7417cb6ed4ae90b8	ok
+V	D2NpcMenuOptions	1e5f7717008ecf27	ok
+V	D2NpcPlayerInteractionStrc	5a7bbd0f0b719a9d	ok
+V	D2NpcProxyInventoryStrc	7439d048614b6d67	ok
+V	D2NpcQuestCallbackEntry	cb28e7d1adbde976	ok
+V	D2NpcShopButtonStrc	658ea2df6a6aace1	ok
+V	D2NpcShopTabStrc	71da22e4f897033f	ok
+V	D2NpcTradeItemStrc	6f3db116ecf27445	ok
+V	D2NpcTradeStateStrc	ecc161371900f36a	ok
+V	D2NpcTxt	9fb49abfd689790d	ok
+V	D2ObjGroupTxt	5e168cf468f3172f	ok
+V	D2ObjModeFuncEntryStrc	8e313e01fd1a185e	ok
+V	D2ObjModeTxt	ecd0d3c909a64d86	ok
+V	D2ObjTypeTxt	909ca90a1c460026	ok
+V	D2ObjectControlStrc	7743008b198df798	ok
+V	D2ObjectControlSub0x1110	1b6f1544f25d5120	ok
+V	D2ObjectControlSub0x1110Strc	b63e21c4749cb4ac	ok
+V	D2ObjectInitFnArg	87222341b80deec4	ok
+V	D2ObjectModeArg	9032cfead0ffa4a7	ok
+V	D2ObjectOperateFnArg	93cc8071c1a0829d	ok
+V	D2ObjectPopulateEntryStrc	e57d349e3fa87eda	ok
+V	D2ObjectRngArray	430073596854ad59	ok
+V	D2ObjectRngShrines	8e82d19a5d709a97	ok
+V	D2ObjectRngStrc	f2f6624926675716	ok
+V	D2ObjectSpawnOffsetGroupStrc	30c6c38a1db19279	ok
+V	D2ObjectsTxt	fce83e652f42043f	ok
+V	D2OldSaveHeaderStrc	50745009398fc1b7	ok
+V	D2OnePacketClientStrc	29f0db74d400b6ef	ok
+V	D2OogErrorDataStrc	46b532357d43b6c7	ok
+V	D2OverlayTxt	69e341abb3655cbc	ok
+V	D2Packet0x5aEventStructure	f77f472631e39572	ok
+V	D2PacketD2GS_SC_0xFF01	0f372d6269b487a0	ok
+V	D2PacketD2GS_SC_0xFFFD	7592b0bf3872cb1c	ok
+V	D2PacketListStrc	f56afc2e6c1fd4c0	ok
+V	D2PacketsClientStrc	235a338bd2624d80	ok
+V	D2PalShiftEntryStrc	6b297585b66f0149	ok
+V	D2PaletteEntryStrc	93172ef812749e76	ok
+V	D2ParsedActTreasureClassStrc	0c043ac8f763c87c	ok
+V	D2ParsedChestTreasureClassStrc	8a6ef4d2c5ede3ea	ok
+V	D2ParsedDifficultyTreasureClassStrc	40a7af26235757fe	ok
+V	D2ParsedTreasureClassEntriesStrc	40393edb4e1971c2	ok
+V	D2ParsedTreasureClassStrc	97ee22f47339e6eb	ok
+V	D2ParticleOffset3DVectorStrc	ea97d85d3de838cd	ok
+V	D2ParticleStrc	e6cf90bfb257073a	ok
+V	D2PartyDataStrc	f4cec3659e34e7ee	ok
+V	D2PartyExperienceStrc	1654bbdb463a70a4	ok
+V	D2PartyJoinArgsStrc	0bccedaacd2a099e	ok
+V	D2PassiveSkillsPerClassStrc	fb0724afd06a3356	ok
+V	D2PathDirectionVectorStrc	02f5e649776e0cd2	ok
+V	D2PathExtractFrameStrc	3917cd43e55a32b3	ok
+V	D2PathPointStrc	4777fc24ac1a9671	ok
+V	D2PathPosStrc	870bba1cb8c92f9c	ok
+V	D2PathTypeArg	9121039154bd48ef	ok
+V	D2PathUnion	e2a7d2d002c41e16	ok
+V	D2PcxHeaderStrc	c81bb120f0b21f8d	ok
+V	D2PcxRgbStrc	f24702bdbd4062e4	ok
+V	D2PetArgStrc	6ffa3f0e7be592a1	ok
+V	D2PetArguments	7b722d7e515f9667	ok
+V	D2PetDataStrc	96cfe154c06e6990	ok
+V	D2PetListStrc	5ed1720463f2fd1f	ok
+V	D2PetStrc	bacdf03a9cabf13a	ok
+V	D2PetTypeTxt	487b10c643e7824a	ok
+V	D2PickableStrc	14a77b0e9b679e60	ok
+V	D2PlayerBasicsData	05d37043e7b1376d	ok
+V	D2PlayerClassTxt	5047bf49fa318d98	ok
+V	D2PlayerHostileCheckArgStrc	5574e192515b6410	ok
+V	D2PlayerInitStatsStrc	2a6f716f5ce2fc71	ok
+V	D2PlayerListStrc	cfbc67d1c2798dc1	ok
+V	D2PlayerListSubStrc	649321e966c30680	ok
+V	D2PlayerMessageThreadArgsStrc	13f6b3841dfd8020	ok
+V	D2PlayerModeAttribsStrc	93aec66e65e9994a	ok
+V	D2PlayerModeFnPairStrc	efcc76a348eacd0e	ok
+V	D2PlayerModeNetMsgStrc	ff0807b1eb1cd3d3	ok
+V	D2PlayerMsgUnknownStrc	af0e3b7f985b7f2f	ok
+V	D2PlayerWaypointsStrc	9deb3131dc888883	ok
+V	D2PlrModeTxt	3de7bf9fad5560f1	ok
+V	D2PlrTypeModeTxt	d69e00b78db1c5d3	ok
+V	D2PoolBlockEntryStrc	d0eeb5d3324192ed	ok
+V	D2PoolBlockStrc	b33d00f22b082f4f	ok
+V	D2PoolManagerStrc	8397f2418fc37b55	ok
+V	D2PoolStrc	56f888c472cf1186	ok
+V	D2PresetUnitStrc	f038c4206c65f512	ok
+V	D2ProfilingDumpFrequency	881f93b0177935ea	ok
+V	D2PropertiesTxt	dd1e273e02dc3b8c	ok
+V	D2PropertyFuncEntryStrc	11fe8a5c9746fbf9	ok
+V	D2QSQueueEntryStrc	e7ae35dec2ba334f	ok
+V	D2QSQueueStrc	d9987555d6aa1b01	ok
+V	D2QSSocketStrc	a9e3ed4fb2eb1f23	ok
+V	D2QServerClientConnectionStrc	b72615557c64f30d	ok
+V	D2QServerClientContainerStrc	2045bbbc5e0ea976	ok
+V	D2QServerClientListStrc	7b05a6d9d0dc8559	ok
+V	D2QServerClientPacketStrc	b153abfadde9b866	ok
+V	D2QServerClientStrcExt	aa19d43c29c28abf	ok
+V	D2QServerField0x20	2315e220c3210859	ok
+V	D2QServerField17Strc	f3b9761a5a71d87e	ok
+V	D2QServerField7StrcWrapper	ffe967c412cd53ff	ok
+V	D2QServerGameStatsStrc	577e6ac55caf0b35	ok
+V	D2QServerHacklistEntryStrc	2115221ac75f15e5	ok
+V	D2QServerIpConnCountEntryStrc	013fa5bbec95d257	ok
+V	D2QServerIpRateEntryStrc	bc071c9a424e6438	ok
+V	D2QServerModePacketNodeStrc	10f71eaaf9f7d3da	ok
+V	D2QServerStrc	5501b7b4fed958b9	ok
+V	D2QServerTokenFilterEntryStrc	cb47d38ac5bc5710	ok
+V	D2QServerTokenHashMapData	0fa42dc6d7a86bb8	ok
+V	D2QServerUnitRecordStrc	b0fc255dcc54a585	ok
+V	D2QServerWorkerTelemetryStrc	1cf3c446822c51e7	ok
+V	D2QServerWorkerThreadContextStrc	52660b5cd7def87b	ok
+V	D2QualityItemsTableStrc	ac9957e6322893ef	ok
+V	D2QualityItemsTxt	4967bf3dba7f4088	ok
+V	D2Quest33RewardEntryStrc	36605afced9cd271	ok
+V	D2Quest33RewardListStrc	c4409f6c28fe8922	ok
+V	D2QuestAreaIntroStrc	6e1a80a033ea161d	ok
+V	D2QuestArgStrc	89f45b68a125fa2b	ok
+V	D2QuestArgStrcUnion1	5e027bde919565f8	ok
+V	D2QuestArgStrcUnion2	bab2aacdd03a632a	ok
+V	D2QuestArgStrcUnion3	4fd17368d91ced1e	ok
+V	D2QuestControlStrc	7b91b55b0b7a012d	ok
+V	D2QuestDataA1Q1Strc	f3c8ee4df949caf1	ok
+V	D2QuestDataA1Q2Strc	e41139a29ae0b9dd	ok
+V	D2QuestDataA1Q3Strc	644818319cde1e9f	ok
+V	D2QuestDataA1Q4Strc	ee78945c58b54446	ok
+V	D2QuestDataA1Q4SubStrc	171202a8585ccf92	ok
+V	D2QuestDataA1Q5Strc	032eba269ddad6ba	ok
+V	D2QuestDataA1Q6Strc	11cab386b2547ea9	ok
+V	D2QuestDataA2Q0Strc	34fbb322b215dac0	ok
+V	D2QuestDataA2Q1Strc	62026522ac8d758e	ok
+V	D2QuestDataA2Q2Strc	13e7991de6918bc1	ok
+V	D2QuestDataA2Q3Strc	46bfa5307fc9d0f1	ok
+V	D2QuestDataA2Q4Strc	6e8ab07a7668164d	ok
+V	D2QuestDataA2Q5Strc	27d96b9b19315533	ok
+V	D2QuestDataA2Q6Strc	33fa99d57f23bf38	ok
+V	D2QuestDataA2Q7Strc	14a908c5d0aa2854	ok
+V	D2QuestDataA2Q8Strc	1d9fc34576b25569	ok
+V	D2QuestDataA3Q0Strc	31a7474b5056120a	ok
+V	D2QuestDataA3Q1Strc	3075cefdfa6da307	ok
+V	D2QuestDataA3Q2Strc	cef979e40da7049d	ok
+V	D2QuestDataA3Q3Strc	a99c78560b21dcff	ok
+V	D2QuestDataA3Q4Strc	6a4ca5a9d0ed0342	ok
+V	D2QuestDataA3Q5Strc	758bd3d08b274f4a	ok
+V	D2QuestDataA3Q6Strc	c125045c58cb4887	ok
+V	D2QuestDataA3Q7Strc	8a4171c7b5fc8eb5	ok
+V	D2QuestDataA4Q1Strc	5b29304135b475e9	ok
+V	D2QuestDataA4Q2Strc	8f665a9291e5a398	ok
+V	D2QuestDataA4Q3Strc	d964f37c0c72fbb1	ok
+V	D2QuestDataA5Q1Strc	599ca3df6bef5825	ok
+V	D2QuestDataA5Q2Strc	9d9a815cd44573bf	ok
+V	D2QuestDataA5Q3Strc	2ded917d19e10670	ok
+V	D2QuestDataA5Q4Strc	506dc5700f760f6f	ok
+V	D2QuestDataA5Q5Strc	ecdce49701dd2b9b	ok
+V	D2QuestDataA5Q6Strc	b35cfa5399397598	ok
+V	D2QuestDataCallbacksStrc	05c8b062cbf42079	ok
+V	D2QuestDataStrc	3d899d7cf237c377	ok
+V	D2QuestGUIDStrc	def170f9b40b43a6	ok
+V	D2QuestIconsPositionningStrc	4676fd721560b575	ok
+V	D2QuestInitDataExtended	751a29b6672a4c9a	ok
+V	D2QuestInitDataSimple	db834a671ed7ce1c	ok
+V	D2QuestJoinFrameSlotUnion	58d38e7a50bef8ae	ok
+V	D2QuestLogEntryStrc	01808e03ef152d1f	ok
+V	D2QuestLogInfoStrc	71171c46cc15a085	ok
+V	D2QuestLogPanelRectStrc	c4b88e8d6bd11611	ok
+V	D2QuestLogStrc	d9280b3eb8243067	ok
+V	D2QuestSpecificDataUnion	eee45d4d98308120	ok
+V	D2QuestTimerStrc	ce84ad0964f10f02	ok
+V	D2RC4StateStrc	21c10a8cc9ab6d5a	ok
+V	D2RareAffixCandidateStrc	b9020832775a206d	ok
+V	D2RareAffixTableStrc	249d35ceb3883373	ok
+V	D2RareAffixTxt	031af59990b5f59f	ok
+V	D2RealmCharListCacheEntryStrc	36cc675c2af807d8	ok
+V	D2RenderStatisticsStrc	ec872e6d3c122184	ok
+V	D2RendererFunctionsStrc	0b58c1655befeea2	ok
+V	D2RepairTypeEntryStrc	bde1b2b221ada115	ok
+V	D2ResistTableEntry	be5af87f9b96d8eb	ok
+V	D2RoomCollisionGridStrc	21f234af71af0b42	ok
+V	D2RoomCoordListStrc	9364d6bb730edec6	ok
+V	D2RoomExStrc	658d4eea80bfa917	ok
+V	D2RoomStrc	d3060098da6933f3	ok
+V	D2RosterLinkListStrc	db9a05945272192e	ok
+V	D2RosterMercArg	8f02bc09b51a6e51	ok
+V	D2RosterPartyListStrc	32904ff480d298b3	ok
+V	D2RosterPetSeedStrc	601dfe45bac14fcf	ok
+V	D2RosterPetStrc	960f4340666a3217	ok
+V	D2RosterStrc	7ba9431ce6bf4161	ok
+V	D2RuneTableStrc	e3146b29085acab7	ok
+V	D2RunesTxt	78ab62ae5d7c8cf7	ok
+V	D2RunesTxtTableStrc	689b6c72e890d0bf	ok
+V	D2SCmdPayload_5u32_u8	a0d7f5e4af57ecf8	ok
+V	D2SCmdPayload_u32_u16	24191c299bb719ba	ok
+V	D2SCmdPayload_u32_u16_u8	2d30a90bfdaba3f5	ok
+V	D2SErrMessageSourceStrc	3f31af58a80b220f	ok
+V	D2SFileSignatureKeyStrc	6f3c9556966f3b30	ok
+V	D2SLogStrc	164178c1f5405e41	ok
+V	D2SMemTablesStrc	f812c774a0c362eb	ok
+V	D2SSCompDeflateBlockEntryStrc	7ba15aa2ac521592	ok
+V	D2SUnitEventStrc	13c322ca303048d0	ok
+V	D2SUnitMsg23Strc	281c642b01c7a2ee	ok
+V	D2SUnitMsg99Strc	ae2331aa6a434b4a	ok
+V	D2SUnitMsg9AStrc	2014012bae15e605	ok
+V	D2SUnitMsg9EStrc	c0fa1f584190a812	ok
+V	D2SUnitMsgA1Strc	85b17a957045ff92	ok
+V	D2SUnitMsgA3Strc	f4c4b60dffa685c6	ok
+V	D2SUnitMsgA4Strc	bcf4e3068d00af0d	ok
+V	D2SUnitMsgA5Strc	4ff223ecad0dc660	ok
+V	D2SUnitMsgABStrc	47cf69ff04f85bda	ok
+V	D2SUnitMsgArgsUnion	be617519efe15581	ok
+V	D2SUnitMsgStrc	0c60fcfd49707d33	ok
+V	D2SUnitProxyStrc_Line0x85	4e40ff66afec56a3	ok
+V	D2SUnitStairs	8114a3361abb3eac	ok
+V	D2SaveFileBufferStrc	44b85af8a4b103cd	ok
+V	D2SaveFileHeaderStrc	d19dc236b384a191	ok
+V	D2SaveFileNpcStrc	019a962d883dc3a5	ok
+V	D2SaveFileQuestsStrc	acf2eb9b50a70c1f	ok
+V	D2SaveFileWaypointsStrc	a63d5448b91c4a00	ok
+V	D2SaveHandSkillStrc	79a6116d37934bc4	ok
+V	D2SaveHeaderStrc	a20640b0965e4090	ok
+V	D2SaveHotKeyStrc	3171f5c8d9fb0875	ok
+V	D2SaveWaypointListEntryStrc	ed3c11d11693dfac	ok
+V	D2SaveWaypointListStrc	1f40db36373c8961	ok
+V	D2ScompArenaStrc	319b769f877f2365	ok
+V	D2ScreenMessageListStrc	f8cb53f40edaa7e3	ok
+V	D2SeedStrc	19cb175784760e25	ok
+V	D2ServerCmdStrc	9eda9fa9a108f2cc	ok
+V	D2ServerMessageHandleStrc	8686ae9227b1f5ca	ok
+V	D2SetItemsTxt	35567ac02d63b7f8	ok
+V	D2SetItemsTxtEntry	1b08a55003543708	ok
+V	D2SetsTxt	d023375cb994ecff	ok
+V	D2SetsTxtFStrc	e679d79cd89530dc	ok
+V	D2SetsTxtPStrc	6f182aee9d29ea83	ok
+V	D2SevtHandlerNodeStrc	f1ee7b2c39ff6cc1	ok
+V	D2SevtHandlerTableStrc	a0745e0214082854	ok
+V	D2SevtTypeEntryStrc	4b3e23bd90e7e82b	ok
+V	D2Sha1ContextStrc	f01458d20a0ccf6e	ok
+V	D2ShrineDispatchEntryStrc	f23175c36e9bf696	ok
+V	D2ShrinesTableEntryStrc	95c8005ab3281f74	ok
+V	D2ShrinesTxt	b552b8f3c2e9eeb4	ok
+V	D2SidAuthCheckPacketStrc	1f46d98e8baef5cd	ok
+V	D2SidPasswordProofInputStrc	77fd0a7dba4efbfb	ok
+V	D2SkillAreaDamageArgStrc	47a1ff22c669a586	ok
+V	D2SkillArgStrc	b69e163b0a322822	ok
+V	D2SkillAuraArgStrc	b39e497939532a64	ok
+V	D2SkillAuraCtxStrc	023686633b2c7dc5	ok
+V	D2SkillAuraTargetArgStrc	52fe72de235bbe60	ok
+V	D2SkillCalcContextStrc	a491722b33364c92	ok
+V	D2SkillCalcOperandStackStrc	76cfbaf3d9ac2ba3	ok
+V	D2SkillCalcTxt	4188f101792377d4	ok
+V	D2SkillCallbackContextStrc	0099ed687ae6883d	ok
+V	D2SkillChargeDescStrc	7bfe3c30cbcb2607	ok
+V	D2SkillCurseArgStrc	68019477e51bc3b2	ok
+V	D2SkillDescTxt	f8cd3ba172713934	ok
+V	D2SkillHitCountArgStrc	a899532e38546b21	ok
+V	D2SkillListStrc	2586242c3d8e754d	ok
+V	D2SkillNextTargetSearchStrc	5ad97c7226204ab0	ok
+V	D2SkillStrc	20df689783368620	ok
+V	D2SkillsHeaderTxt	81ef0ea841c19827	ok
+V	D2SkillsPerClassCounter	e1ac8dd2eb3725f4	ok
+V	D2SkillsPerClassStrc	af6f1a00a81582a0	ok
+V	D2SkillsTxt	37be83277fe0bad2	member field_0x229: offset compiler 553, luajit 552
+V	D2SmackerContextStrc	cbda4c4467b0d82e	ok
+V	D2SmackerGlideBufferStrc	89c8a9eea03028a9	ok
+V	D2SockaddrInStrc	6268b006a20a9d88	ok
+V	D2SocketOffsetStrc	a6a0d2bf556ecd67	ok
+V	D2SoundChannelNodeStrc	99d96895ec0dd051	ok
+V	D2SoundChannelStrc	1d23db7a860e168d	ok
+V	D2SoundEaxEnvironStrc	2d200481c6789b44	ok
+V	D2SoundEnvironTxt	470aea3dcf3d3307	ok
+V	D2SoundListNodeStrc	993fd4016f6b513f	ok
+V	D2SoundSmpStrc	768ed2587da715b1	ok
+V	D2SoundStringKeyStrc	291edabab28df1b9	ok
+V	D2SoundWavCacheEntryStrc	9050c1f5999814d9	ok
+V	D2SoundsTxt	d3878adaa9e32ab6	ok
+V	D2SoundsTxtSmall	757aff3d82f16ed0	ok
+V	D2SpeechBankStrc	9b0a65a28fcaa939	ok
+V	D2SpellSelGridIndexStrc	c158225e8c63fe2d	ok
+V	D2SpellSelGridRegionStrc	8f10da434e00e9ba	ok
+V	D2SpriteCache	5a816640d58d050b	ok
+V	D2SpriteCacheEntryStrc	48dfec7cf86d0563	ok
+V	D2SpriteDecodeRequestStrc	7d6ca14723c5cd82	ok
+V	D2Srp	9d23d71a12e55b0f	ok
+V	D2SrpCredentialsStrc	9475e07f6505b4bf	ok
+V	D2SrpSaltVerifierStrc	8b2489574f3b249d	ok
+V	D2SrpSeedEntropyStrc	1539f31d268abecc	ok
+V	D2SrpServerSessionStrc	6a861f4955dcb486	ok
+V	D2SsigContextStrc	ea66005bc4de5132	ok
+V	D2StatDescRowStrc	2ec00a320aa30524	ok
+V	D2StatInfoStrc	a62733dfa759b122	ok
+V	D2StatKeyStrc	8578a281197e3b56	ok
+V	D2StatKeyUnion	1d2d042b73310040	ok
+V	D2StatListExStrc	d6c21e440834767f	ok
+V	D2StatListStrc	50948d0968e9ac7a	ok
+V	D2StatPanelRowStrc	ddb0d461e4bbd669	ok
+V	D2StatScreenButtonStrc	ffcca449ef699f6c	ok
+V	D2StatStrc	3df54ba045267804	ok
+V	D2StateExArgStrc	77ada2ebef5c7554	ok
+V	D2StatesDataTbls	79ff5869a5e2d41d	ok
+V	D2StatesTxt	dd50391133a2d434	ok
+V	D2StaticFieldArgStrc	0838ceaeabce5cee	ok
+V	D2StaticPathStrc	11bfc22c59f77623	ok
+V	D2StorePageTxt	d1d3958e56696186	ok
+V	D2StormAsyncCompletionStrc	ce3a1a7346807b14	ok
+V	D2StormAsyncOpStrc	7c75bb397b5470dd	ok
+V	D2StormAudioStreamRec	7837c0c2941a49ad	ok
+V	D2StormCryptApiStrc	2afc543207378936	ok
+V	D2StormLinkWords	c8493716b0d1be3b	ok
+V	D2StormListHead	0da8f374189d80d9	ok
+V	D2StringTableTblFileStrc	ee827dddca6180d2	ok
+V	D2SubMissileAreaArgStrc	55c24d5418658c00	ok
+V	D2SuperUniquesTxt	e00f65eff610571a	ok
+V	D2SystemInfoStrc	37018dbe8a091826	ok
+V	D2TCStackEntryStrc	8af86767af05bc93	ok
+V	D2TSExplicitListHeadStrc	f6238632a89623af	ok
+V	D2TaskNodeStrc	87c8b8a5f5e3390b	ok
+V	D2TaskQueueSlotStrc	1b1ef63582ec5bbd	ok
+V	D2TextBoxStrc	0def278eb7326613	ok
+V	D2TextLineStrc	3c2f07b07c124e3f	ok
+V	D2TgaHeaderStrc	d5eedeedd8fa5129	ok
+V	D2TileCmpSubTileOffset	becfa040467041d7	ok
+V	D2TileCmpTileNodeStrc	0d14747ffce7e1a8	ok
+V	D2TileCmpTileSetListStrc	b994acc6425e9883	ok
+V	D2TileCmpTileSetStrc	e71355d14170a851	ok
+V	D2TileLibraryEntryStrc	1f749c2cb1be73af	ok
+V	D2TileLibraryHashNodeStrc	16b6e5e387ca3395	ok
+V	D2TileLibraryHashRefStrc	5f679ade5cf5ed2e	ok
+V	D2TileLibraryHashStrc	ae9aaf310d4b2eb9	ok
+V	D2TileLibraryHeaderStrc	9fea64de3cfdafc6	ok
+V	D2TileProjectStrc	02de7a0443c4c6ef	ok
+V	D2TimerArgStrc	f9ec016532a92789	ok
+V	D2TimerListStrc	710d17c7537b0e12	ok
+V	D2TimerQueueStrc	0e3e02dbf6475635	ok
+V	D2TimerStrc	03bcc6b506801bbd	ok
+V	D2TimerTypeMethodsExStrc	d50a3fba3187f006	ok
+V	D2TimerTypeMethodsStrc	b3c0c40edabe6e5a	ok
+V	D2TombCanyonPresetRegionStrc	ed1eb16c19770625	ok
+V	D2TombCanyonPresetStrc	fe1f4ab657946176	ok
+V	D2TooltipTextStrc	ca592b3c9e38d475	ok
+V	D2TradeItemUidPairStrc	85d8307d770f5281	ok
+V	D2TradeRecordStrc	871ef413a6478b72	ok
+V	D2TreasureClassExSubSubTxt	31e12cf88ede080d	ok
+V	D2TreasureClassExTxt	ff0b24901ed50f43	ok
+V	D2TxtCodeBufUnion	380d06ce9bafa16f	ok
+V	D2TxtLinkNodeStrc	c93354c847be9149	ok
+V	D2TxtLinkStrc	c7c8d4570ab322f8	ok
+V	D2TxtLinkSub0x08Strc	a4e05ab026911097	ok
+V	D2UIConfigTabEntryStrc	4df60215384cae8a	ok
+V	D2UIFlagDescStrc	6fb2bd8bb1de05cb	ok
+V	D2UIFlagInitStrc	457223393709c5cf	ok
+V	D2UIFlagStrc	f8b6e6c5224053d8	ok
+V	D2UIKeyBindingSetStrc	37c085619b8676a1	ok
+V	D2UIMouseMsgStrc	198e93031b3da909	ok
+V	D2UIMsgLParamUnion	7ef4d6a472e0c5d8	ok
+V	D2UIMsgMousePosStrc	d0ab055091c7c43c	ok
+V	D2UberBossImmunityStrc	584876536c083748	ok
+V	D2UiLevelLineTextStrc	e3e78af82522265c	ok
+V	D2UiPartyBoxStrc	051935fd588bedfd	ok
+V	D2UiPartyStrc	9d93f19104a2c94a	ok
+V	D2UnderMouseStrc	a3847a29ec03550f	ok
+V	D2UnicodeKamapEntryStrc	591d4e3e8ec981a9	ok
+V	D2UnionData0x64	48d94644a28c7deb	ok
+V	D2UniqueCandidatePoolStrc	b39d0e78c2526fe2	ok
+V	D2UniqueCandidateStrc	59a0a17a94b2795e	ok
+V	D2UniqueItemsTxt	50e0b213175fb3cb	ok
+V	D2UniqueNameTablesStrc	0d571395a0c1fe39	ok
+V	D2UniqueSetItemsTxtEntry	a53edd5527c836f2	ok
+V	D2UnitDataClientSide	9ab3de5c3d50e049	ok
+V	D2UnitDataItemDetailsStrc	b680671858708edb	ok
+V	D2UnitDataItemStrc	73687e7e2f1240d3	ok
+V	D2UnitDataMissileStrc	1fc78b0075fb46b8	ok
+V	D2UnitDataMonsterStrc	a9f92bc453be1bcb	ok
+V	D2UnitDataObjectStrc	074991867b6a3f02	ok
+V	D2UnitDataPlayerArenaStrc	5285e6382ac3335f	ok
+V	D2UnitDataPlayerInteractedNPCStrc	5e6fa33f208753bb	ok
+V	D2UnitDataPlayerPetsStrc	578ecb03310fb10d	ok
+V	D2UnitDataPlayerSkillUnknown	f300913ea0b7caf4	ok
+V	D2UnitDataPlayerStrc	fca1539dd567a134	ok
+V	D2UnitDataServerSide	707ba75e4a233426	ok
+V	D2UnitDataUnion	62dba2eaf2bdb23f	ok
+V	D2UnitDataWarpStrc	8b7581a839835f60	ok
+V	D2UnitEvent	5fd3295da65d8820	ok
+V	D2UnitFindArgDataStrc	3fb5a94aadb3234f	ok
+V	D2UnitFindArgStrc	1a0bcb0ed23f43c4	ok
+V	D2UnitFindDataStrc	fa8fee590dfffbf1	ok
+V	D2UnitFindsStrc	cbce29f792278bcc	ok
+V	D2UnitNodeStrc	a617170f8aa53790	ok
+V	D2UnitPartyControl	77bda4947d77557d	ok
+V	D2UnitPartyControlSub	aae01fba37a3cca6	ok
+V	D2UnitPartyControlSubSub	407b03d0dc92f232	ok
+V	D2UnitPlayerListStrc	556dc225e590e0ee	ok
+V	D2UnitProximityNodeStrc	5f44f1f367a76f1c	ok
+V	D2UnitQuestDataListStrc	3a1010e2c5aa283b	ok
+V	D2UnitStatDiminishedEntryStrc	e36a20b426dbfcf9	ok
+V	D2UnitStrc	15d553572b0eeba8	ok
+V	D2UnkOutdoorStrc	45fcf3e0bd992071	ok
+V	D2UnknownCreateMonsterStrc	fa2ec283c9783f72	ok
+V	D2UnknownItemRelatedStruct	725a64115cde71ce	ok
+V	D2UntranslatedStringCacheNodeStrc	ebece4af62d572f5	ok
+V	D2UseMenuTmp	ac4be314ec3ee0a0	ok
+V	D2Utf8DecodeRowStrc	ba58863b791cc272	ok
+V	D2Wall2CellStrc	115d963b16dd47b6	ok
+V	D2Wall2DrawContextStrc	65b1feeeb76886ab	ok
+V	D2Wall2DrawEntryStrc	f8d0bd23cf9a3d6b	ok
+V	D2Wall2DrawListStrc	dc179ff7489babdb	ok
+V	D2WardenModuleFuncsStrc	d4a2ad8daa1a6ee0	ok
+V	D2WardenModuleObjectStrc	9a90dfe0ebb69e6e	ok
+V	D2WardenModuleStrc	5598f6ab70803243	ok
+V	D2WarpChanceStrc	6cb7c96b69ee822e	ok
+V	D2WaypointListEntryStrc	afd8b36decd42cab	ok
+V	D2WaypointStrc	b5794980e6749d02	ok
+V	D2WeaponSwapSlotStrc	684333fce74f936d	ok
+V	D2WeatherBubbleStrc	4fa99ee3ec665ad3	ok
+V	D2WeatherLineOffsetStrc	2ad77be163af6858	ok
+V	D2WeatherParticleStrc	c217753bca13bd90	ok
+V	D2WinAccountList	d0eb1bdd67a49ee8	ok
+V	D2WinAccountListEntry	dd7a4e549d4ede65	ok
+V	D2WinAnimImage	cabb56c53f32d536	ok
+V	D2WinAnimImageNotifyStrc	ff7d31b6b8b305ab	ok
+V	D2WinButton	efd51b0d7a68230b	ok
+V	D2WinEditBox	747b41d83a2f1bf5	ok
+V	D2WinImage	18a0f086af121bbd	ok
+V	D2WinImageEx	33cda77c892bceaa	ok
+V	D2WinImageHitArea	441e528053ff710c	ok
+V	D2WinList	9c4e63b1cd994b6e	ok
+V	D2WinListEntries	a5437934f00fc431	ok
+V	D2WinListEntry	df6e4c4f1328057d	ok
+V	D2WinPopup	35f7755fac7b10d4	ok
+V	D2WinPopupEntry	499732849a37dc14	ok
+V	D2WinProgressBar	8b09795ac22858ce	ok
+V	D2WinScrollbar	a8c7cd734441f6af	ok
+V	D2WinSmack	fc72ca16164caff1	ok
+V	D2WinTextBox	bb19ede65e57f47c	ok
+V	D2WinTextBoxLineStrc	5f45977923e90514	ok
+V	D2WinTextBoxListStateStrc	5d0b89624d7049b7	ok
+V	D2WinTimer	fd34bd2a7992bae0	ok
+V	D2WinTrustData	d1de7d296aa90484	ok
+V	D2WinTrustFileInfo	b9800ce116c85c0b	ok
+V	D2WinWndHandlerStrc	9cb4c1629880d2fd	ok
+V	D2WispFindScratchUnion	1cd774ea08895fd7	ok
+V	D2XSHA1ContextStrc	0d508eadab250e4d	ok
+V	D2XSHA1Strc	ef8faa26bbb863a1	ok
+V	D2ZlibExtraLBitsBlOrderStrc	b65aff6c5fd82105	ok
+V	D2fpSkillFuncArg	beccf717929252ec	ok
+V	D2fpSkillFuncSub	6d3abf9cba66fad4	ok
+V	D3DTextureCacheSetStrc	fff9081a324b1035	ok
+V	DC6	17305085cb0e520b	ok
+V	DC6Block	97d41cd9ba729dc2	ok
+V	DRAW_UI_StatWindow_I_Slotm10	efcaee397a8bf221	ok
+V	DRAW_UI_Waypoint_Slotm8	67ae9f133758b1a6	ok
+V	DRLGPRESET_BuildPresetArea_Slotm10	8ec9c04248d80219	ok
+V	DRLGROOMEX_InitializePresetRoom_Slotm10	0d32c982efb7cd8a	ok
+V	DSBCAPS	26542f1caeb85667	ok
+V	DSBUFFERDESC	6c5cf5e0734880ce	ok
+V	DSCAPS	c7e6cbb808364dde	ok
+V	Direct3D	f6e3c2f0f32d013a	ok
+V	DrlgVertBorderVariantPair	d07e103dbc1b298e	ok
+V	EH3_EXCEPTION_REGISTRATION	efca832b94faa80e	ok
+V	EH3_SCOPETABLE_ENTRY	4222a280e431998a	ok
+V	EH4_EXCEPTION_REGISTRATION	ee2fe59b8d141d9b	ok
+V	EHExceptionRecord	262d9d0e89c831d5	ok
+V	EHRegistrationNode	d04a96b31af8ce74	ok
+V	EditBoxImplementation	6166cc2f8494914c	ok
+V	EditBoxImplementationVtable	7348f2b94089e2ac	ok
+V	EditBoxWrapper	a9b587c08d470c5c	ok
+V	EditBoxWrapperVtable	95a773122321de84	ok
+V	FORMS_AnimFrameStrc	4e2c886beeaddd94	ok
+V	FORMS_PredefinedFormStrc	777617244b97897b	ok
+V	FPO_DATA_WORD	87c1985dc7efa757	ok
+V	FogCritSectLockStrc	945c1ee3dd4adaea	ok
+V	GFXUTIL_BuildCofParams_Slotmc	8c69fe2f3599e462	ok
+V	GrLfbInfo_t	c6428595198e505e	ok
+V	GrTexInfo	4aea2851d4d2ebf7	ok
+V	HANDLER	00733849cd2e0090	ok
+V	HASHKEY_NONE	203beb3a37f7d37f	ok
+V	HASHKEY_STRI	bdd01415f3665555	ok
+V	HIMC__	042add1a5bb92f0e	ok
+V	HeapManager	5598b233cec14e74	ok
+V	IDirectSound	8d9ef260902f1814	ok
+V	IDirectSound3DBuffer	7798d138b2f35f24	ok
+V	IDirectSound3DBufferVtbl	1b8f5a7bf5a6c90f	ok
+V	IDirectSoundBuffer	5844a284f7eb89af	ok
+V	IDirectSoundBufferVtbl	ef5a2e9c4fabe804	ok
+V	IDirectSoundVtbl	05e6f8bd61fbd22e	ok
+V	IKsPropertySet	e349a2fda091e87f	ok
+V	IKsPropertySetVtbl	c01227e5dd61b6ee	ok
+V	IMAGEHLP_LINE64	0b67a6f0639d319f	ok
+V	IMAGEHLP_MODULE	7e885e36910429da	ok
+V	IMAGEHLP_MODULE64	9f1d42a4e615bf16	ok
+V	IMAGE_DATA_DIRECTORY	8918ab7957819566	ok
+V	IMAGE_DOS_HEADER	f3b775d9c30646a0	ok
+V	IMAGE_NT_HEADERS	bf4086d6f360a703	ok
+V	IMAGE_OPTIONAL_HEADER32	52755668413ad38d	ok
+V	IMAGE_SECTION_HEADER	538bf45781f39fda	ok
+V	INPUT_InventoryLeftClick_Slotm8	8da37c1a4b3c5bb4	ok
+V	INV_DrawHirelingStats_Slotm10	77e6a3fd137d58ee	ok
+V	ITEM_BuildSetItemTooltip_Slotm8	7bb58ab2a9eab4f3	ok
+V	IgnoreListVtable	ecb8e62beef7c072	ok
+V	Item	ae996dbb4fe8de71	ok
+V	JPEG_CORE_PROPERTIES	2cc97b832a543364	ok
+V	KDHELP	8b99995f526671c3	ok
+V	LIGHTMAP_ApplyStaticLightWithShadow_Slotm24	71da1e7184e96683	ok
+V	LIGHTMAP_ApplyStaticLightWithShadow_Slotm28	c59b1e8e6adf8f2e	ok
+V	LLDVRM_RESULT	a7eaa767636a5941	ok
+V	Library	944056b4f5c3a83a	ok
+V	LibraryVtable	12f491f5f5afc486	ok
+V	ListBoxImplementation	7bfff4a9741cbe85	ok
+V	ListBoxImplementationVtable	5bbe00666ef40345	ok
+V	ListBoxWrapper	29b964b86858a426	ok
+V	ListBoxWrapperVtable	6e341e07f8ecf442	ok
+V	MCPPacketClt0x01	f373e2d8e7498725	ok
+V	MCPPacketClt0x05	0be9f01b86819633	ok
+V	MCPPacketClt0x16	707fd3f8c7e2320d	ok
+V	MCPPacketClt0x19	4e84139015ff1742	ok
+V	MCPPacketCltStr	fda883f1fb20041a	ok
+V	MCPPacketSrv0x04	5e48339288828c13	ok
+V	MCP_CHARCREATE	ffe4c0a3199663b0	ok
+V	MCP_CREATEGAME	985b765301c801c7	ok
+V	MINIDUMP_EXCEPTION_INFORMATION	9b82070baf43dcfd	ok
+V	MISSMODE_SrvDoFn01_BasicMissile_Slotmc	40e1b5ade3002030	ok
+V	MONSTERAI_FindBestTarget_Slotm28	7f4720baaee573b8	ok
+V	MONSTERAI_FindBestTarget_Slotm30	9e0ae3dff7caca30	ok
+V	MessageStrc	669d16d3f5eee0b2	ok
+V	MissileStream_Update_Slotm14	5e1a7a50db47e38a	ok
+V	Objects_PopulateFn7_CorpseOnStick_Slotm14	52de5b07044a6f7e	ok
+V	PKWARE_STREAM	89b9b9ea8d61bf62	ok
+V	PcxPaletteTrailer	91396faaea690ebe	ok
+V	Q23_Callback08_MonsterKilled_Slotm8	15995958079101c6	ok
+V	QServer	701bf86513849d34	ok
+V	ReAlloc_Slotm10	31dd061863add448	ok
+V	SCMD	d11ac06889f4eeee	ok
+V	SCompCodecEntryStrc	0564ba6f24867e2a	ok
+V	SCompEncodeCodecEntryStrc	235ee63f35f653a0	ok
+V	SErrAppFatalContextStrc	2ff507b30432c607	ok
+V	SFILE_CheckAudioStreams_Slotmc	1e2b02a7c244dae0	ok
+V	SFILE_s_OpenArchive_Slotm8	b953f109b89fe1c6	ok
+V	SFILE_s_OpenArchive_Slotmc	87cf0452a0702f96	ok
+V	SID_C2S_AuthAccountChangeProof	a48cd2ef17a373c4	ok
+V	SID_C2S_AuthAccountCreate	f685bc62272ccb1e	ok
+V	SID_C2S_AuthAccountLogon	22c4a7e7d2b6495f	ok
+V	SID_C2S_AuthAccountUpgradeProof	e9a2c20c18b6d6aa	ok
+V	SID_C2S_AuthInfo	3467470281292c4f	ok
+V	SID_C2S_CheckAd	9b489c0121ea341a	ok
+V	SID_C2S_ClickAd	9ab847e0bca6fda3	ok
+V	SID_C2S_ClientId2	cacd4360ec4aa127	ok
+V	SID_C2S_DisplayAd	397c35753a77e71a	ok
+V	SID_C2S_ExtraWork	b0c52fec2de5e7ae	ok
+V	SID_C2S_GetAdvListEx	3fb8064f05018b05	ok
+V	SID_C2S_GetFileTime	57b4c499904c90b6	ok
+V	SID_C2S_LocaleInfo	d41bca71fb98c898	ok
+V	SID_C2S_LogonResponse	73c8fc82be2503d3	ok
+V	SID_C2S_ReportVersion	80b06d259ed944c2	ok
+V	SID_C2S_StartAdvex3	149d9ff3dc032784	ok
+V	SID_C2S_StartVersioning	38e6a983e45f6317	ok
+V	SID_S2C_AuthCheck	b9323f11bdabf887	ok
+V	SID_S2C_AuthInfo	cd02deeb096a8ad4	ok
+V	SKILLBAR_SrvStFn38_Whirlwind_Slotm18	327338b33e115d7d	ok
+V	SKILLDESC_DrawSkillDmgProgressive_Slotmc	45f9c2c44fcb2408	ok
+V	SKILL_ExecuteClientProgressWithAura_Slotm8	73a0b5cc409d5ca2	ok
+V	SMemBlockDetailsStrc	9df05f52e6aca57d	ok
+V	SMemHeapDetailsStrc	baf7c726b6995cdb	ok
+V	SMemHeapStatsStrc	40e633df42a5c0aa	ok
+V	SMemReallocInPlace_Slotm10	c76e4a1a0ed85385	ok
+V	SOUND_UpdateChannelParams_Slotm0c	4c22a8d3ecd015ca	ok
+V	SOUND_UpdateChannelParams_Slotm14	c6512f5c8dc3d769	ok
+V	STACKFRAME	4f96f7d786758491	ok
+V	SUNITINACTIVE_RoomInitMonsters_Slotm18	ddac41b13ca4d7ae	ok
+V	SUNITINACTIVE_RoomInitMonsters_Slotmc	ed92ef385ba4ef15	ok
+V	SUNITINACTIVE_RoomInit_Slotm14	0ae6b086d8c4c957	ok
+V	ScreenMessage_t	2023458d434a6403	ok
+V	Shrines_StormShrineFunction_Slotm8	c717660036c9cb56	ok
+V	Shrines_StormShrineFunction_Slotmc	4716b562fc5a7a2f	ok
+V	Skills_SrvDoFunc_025_Enchant_Slotmc	f0795231a8cc5bdb	ok
+V	Skills_SrvDoFunc_029_ThunderStorm_Slotmc	4566dfe6d40349a1	ok
+V	Skills_SrvDoFunc_030_CastCurseAoE_Slotmc	fc614d99bb8fa8ad	ok
+V	Skills_SrvDoFunc_047_CloakOfShadows_Slotm14	445197a9117b5621	ok
+V	Skills_SrvDoFunc_066_Conviction_Slotm8	42072017885ef924	ok
+V	Skills_SrvDoFunc_066_Conviction_Slotmc	15b2aca99205e83e	ok
+V	Skills_SrvDoFunc_081_HolyFreeze_Slotm8	2accd584e7ee0f6b	ok
+V	Skills_SrvDoFunc_081_HolyFreeze_Slotmc	71cc80c262de8b1b	ok
+V	SocketThreadMain_Slotm634	822d208ffab407a8	ok
+V	SocketThreadMain_Slotm638	c3eb52e42f3102ac	ok
+V	SpinnerImplementation	cea810038018c48d	ok
+V	SpinnerImplementationVtable	566d9d21c0d0adb4	ok
+V	SpinnerWrapper	d1c83e9a55f7bdeb	ok
+V	SpinnerWrapperVtable	bc2cca9060ddac80	ok
+V	StormBreakCmdStrc	0a542acd17b6fc17	ok
+V	StormCmdProcessingStrc	238ee088c2e1950b	ok
+V	StormEventRecStrc	4f2b612da79844ef	ok
+V	StormFaultHandlerNode	e6b96c78d7919f1e	ok
+V	StormFaultHandlerNodeStrc	4768c0ea3f454b90	ok
+V	StormLinkStrc	b81375a9378bab21	ok
+V	StormLinkedListStrc	7f66f7cd399b0d7f	ok
+V	StormSErrHandlerNode	4b0eb8e3a2467a31	ok
+V	StormWndRecStrc	3aca1d62ea2c4eff	ok
+V	TCmpStruct	aa17507ee372252b	ok
+V	TDcmpStruct	4e9da0d09ce15837	ok
+V	TEXT_DrawScrollingTextBox_Slotm10	62f40cb74a818fcf	ok
+V	TEXT_FindNonOverlappingRect_Slotmc	c113e46dcc690ad8	ok
+V	TGAHeaderStrc	a9bd0569beaebe07	ok
+V	THREADNAME_INFO	e09fbb95fd662782	ok
+V	TSGrowableArray_Uc	bcb7c53b4e355fda	ok
+V	TSGrowableArray_Ui	ceae9f05a80755b5	ok
+V	TXT_AllocTxt_itemstatcost_Slotm8	68509ca60f5312a0	ok
+V	UIWidget	eddf84f4a648d6fe	ok
+V	UIWidgetVtable	5c57ffa4758e836e	ok
+V	UI_ShowGoldTransactionDialog_Slotm14	207047b30f9865b2	ok
+V	UpdateGatewaysFromIni_Slotm1c	eeb721ad3847828d	ok
+V	VS_FIXEDFILEINFO	d0efb5ad40ee5d3e	ok
+V	WIN32_FIND_DATA	adaf92b39a584ab3	ok
+V	WardenClient	9ce4aa5dbe9f6a84	ok
+V	WardenClientVtable	f457cb744d9692a2	ok
+V	ZlibHuffCode	123f73bae7ee616e	ok
+V	_AppBarData	a8e501a3fad12734	ok
+V	_OSVERSIONINFOA	c84b0d6c5f99bd3b	ok
+V	_PROCESS_INFORMATION	83986445eaff0005	ok
+V	_SID_IDENTIFIER_AUTHORITY	08abf728a42c8129	ok
+V	_STARTUPINFOA	a59dfe0e4177b57a	ok
+V	_STARTUPINFOW	f10fdb18a5fb5f79	ok
+V	_Unwind_Exception	a04882e714b9e4a8	ok
+V	_WIN32_FIND_DATAW	ebbcdc1519b2444f	ok
+V	_oldSaveGameLoadingPart7_part1_Slotm8	8008ad9e7bd45951	ok
+V	ct_data	4bd85e729edb9863	ok
+V	deflate_state	0652e5a1df4ddb18	ok
+V	gz_header	1c2ade4ccf5452d4	ok
+V	inflateSync_Slotm8	2f79be1545306e5d	ok
+V	inflate_code	f75a48137044b684	ok
+V	inflate_state	554a70742f1d3b61	ok
+V	mcp0x03data	a5576451ac612ade	ok
+V	static_tree_desc	cde110221f704f2e	ok
+V	tagMONITORINFO	a33bb330f4105512	ok
+V	tagTRACKMOUSEEVENT	90457cd4983acdb3	ok
+V	tagWINDOWPLACEMENT	025278d292288c17	ok
+V	tree_desc	2ce5637d7a677c3c	ok
+V	uD2QuestArgStrcUnion	d4c002cca31a8e62	ok
+V	uD2UnitMode	1d7e1f1efc72214b	ok
+V	z_stream	f91a1750a5a61151	ok

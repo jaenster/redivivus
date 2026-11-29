@@ -1,0 +1,7 @@
+{
+  "name": "raw-inspect",
+  "version": "0.1.0",
+  "title": "Raw inspect (raw-tier override example)",
+  "author": "Redivivus",
+  "dependencies": ["redivivus >= 0.1"]
+}

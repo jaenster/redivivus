@@ -19,12 +19,31 @@ endif()
 file(GLOB _lua_host_test_sources CONFIGURE_DEPENDS
     "${D2_ROOT}/Redivivus/Lua/*.cpp"
     "${D2_ROOT}/Redivivus/Lua/generated/*.cpp"
+    "${D2_ROOT}/Redivivus/Lua/generated/ffi/d2_lua_ffi.gen.cpp"
     "${D2_ROOT}/Redivivus/Lua/test/*.cpp"
     "${D2_ROOT}/Redivivus/Lua/test/generated/*.cpp")
 list(REMOVE_ITEM _lua_host_test_sources "${D2_ROOT}/Redivivus/Lua/d2_lua.cpp")
 # The engine enum value checks include the engine's headers, which do not build beside this one's.
 list(FILTER _lua_host_test_sources EXCLUDE REGEX "_asserts\\.gen\\.cpp$")
 add_executable(d2_lua_host_test EXCLUDE_FROM_ALL ${_lua_host_test_sources})
+# The dispatch of an overridden call and the guarded entries it goes through run on every call of
+# an overridden function: optimised, as in the game's build (the root CMakeLists.txt).
+set_source_files_properties("${D2_ROOT}/Redivivus/Lua/d2_lua_override.cpp" "${D2_ROOT}/Redivivus/Lua/d2_lua_host.cpp"
+    PROPERTIES COMPILE_OPTIONS "-O2")
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86|i[3-6]86)$")
+    set_property(SOURCE "${D2_ROOT}/Redivivus/Lua/d2_lua_override.cpp" "${D2_ROOT}/Redivivus/Lua/d2_lua_host.cpp"
+        APPEND PROPERTY COMPILE_OPTIONS -msse2 -mfpmath=sse)
+endif()
+# The override fixture's table (#includes test/override/d2_lua_override_fixture.cpp) gets the game's
+# patchable entries on an x86 target, so the host test patches and restores real entries there.
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86|i[3-6]86|AMD64|x86_64|amd64)$" AND NOT (APPLE AND CMAKE_OSX_ARCHITECTURES STREQUAL "arm64"))
+    set_source_files_properties("${D2_ROOT}/Redivivus/Lua/test/generated/d2_lua_override_fixture.ov.cpp" PROPERTIES
+        COMPILE_OPTIONS "-fpatchable-function-entry=5,0;-falign-functions=16")
+elseif(APPLE AND (CMAKE_OSX_ARCHITECTURES STREQUAL "arm64" OR (NOT CMAKE_OSX_ARCHITECTURES AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")))
+    # arm64 macOS: the one nop the native game's units have (cmake/mac-modern.cmake).
+    set_source_files_properties("${D2_ROOT}/Redivivus/Lua/test/generated/d2_lua_override_fixture.ov.cpp" PROPERTIES
+        COMPILE_OPTIONS "-fpatchable-function-entry=1,0")
+endif()
 if(PROJECT_NAME STREQUAL d2_lua_host_test)
     set_target_properties(d2_lua_host_test PROPERTIES EXCLUDE_FROM_ALL OFF)
 endif()
@@ -45,6 +64,18 @@ else()
     target_link_libraries(d2_lua_host_test PRIVATE Threads::Threads)
 endif()
 target_link_libraries(d2_lua_host_test PRIVATE luajit)
+# The raw tier's layout dump, compiled with the game's flags where the game is built (i686 Windows,
+# arm64 macOS), so the test checks the declared layouts against the compiler in-process.
+if(NOT COMMAND d2_lua_layout_dump_flags)
+    include("${D2_ROOT}/cmake/lua-layout-dump.cmake")
+endif()
+add_library(d2_lua_host_test_dump OBJECT EXCLUDE_FROM_ALL "${D2_ROOT}/Redivivus/Lua/generated/ffi/d2_lua_ffi_dump.gen.cpp")
+d2_lua_layout_dump_flags(d2_lua_host_test_dump _dump_supported)
+if(_dump_supported)
+    target_sources(d2_lua_host_test PRIVATE $<TARGET_OBJECTS:d2_lua_host_test_dump>)
+    target_compile_definitions(d2_lua_host_test PRIVATE D2_LUA_FFI_DUMP_LINKED=1)
+    d2_lua_layout_dump_link(d2_lua_host_test)
+endif()
 add_dependencies(d2_lua_host_test luajit_make)
 if(NOT DEFINED D2_LUA_API_CHECK)
     include("${D2_ROOT}/cmake/lua-api.cmake")

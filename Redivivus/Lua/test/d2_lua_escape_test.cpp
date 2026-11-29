@@ -12,6 +12,9 @@
 //     acted on once control is back in mod code, and the section is never cut.
 //   - resolution: every declared redivivus:* module resolves where it is declared and nothing
 //     else does; redivivus:test and redivivus:automation only with their grants.
+//   - overrides: what a typed-tier override is handed (the engine object, its functions, next,
+//     the opaque pointers) reaches no native, no ffi and no raw memory, with ffi loaded in the
+//     state for another mod's raw tier.
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
 #include <stdio.h>
 #include <string.h>
@@ -22,9 +25,11 @@
 
 #include "Redivivus/Lua/d2_lua_core.h"
 #include "Redivivus/Lua/d2_lua_internal.h"
+#include "Redivivus/Lua/d2_lua_override.h"
 #include "Redivivus/Lua/d2_lua_runtime.h"
 #include "Redivivus/Lua/test/d2_lua_test_util.h"
 #include "Redivivus/Lua/test/d2_lua_test_world.h"
+#include "Redivivus/Lua/test/override/d2_lua_override_fixture.h"
 #include "lua.hpp"
 
 typedef std::chrono::steady_clock Clock;
@@ -121,6 +126,21 @@ static void CollectForbidden(D2LuaRuntime* pRt, const char* pszSelf) {
     lua_pushvalue(L, LUA_REGISTRYINDEX);
     AddForbidden(L, nSet, -1);
     lua_pop(L, 1);
+    // ffi, when a raw tier loaded it, and everything in it (ffi.C reaches every C function).
+    lua_getfield(L, LUA_REGISTRYINDEX, "_LOADED");
+    lua_getfield(L, -1, "ffi");
+    if (lua_istable(L, -1)) {
+        AddForbidden(L, nSet, -1);
+        int nFfi = lua_gettop(L);
+        lua_pushnil(L);
+        while (lua_next(L, nFfi)) {
+            AddForbidden(L, nSet, -1);
+            lua_pop(L, 1);
+        }
+    }
+    lua_getfield(L, -2, "jit");
+    AddForbidden(L, nSet, -1);
+    lua_pop(L, 3);
     lua_pushvalue(L, LUA_GLOBALSINDEX);
     AddForbidden(L, nSet, -1);
     lua_pop(L, 1);
@@ -192,13 +212,13 @@ static int Walk(lua_State* L, int nIndex, int nSet, int nSeen, int nDepth, std::
 
 // Run an attempt as the evil mod; it leaves what it got hold of in the global `got` and may set
 // `ok_flags`. Then walk `got`. True when it ran and nothing forbidden was reached.
-static bool Attempt(D2LuaRuntime* pRt, const char* pszWhat, const char* pszSource, bool bExpectRun = true) {
+static bool Attempt(D2LuaRuntime* pRt, const char* pszWhat, const char* pszSource, bool bExpectRun = true, const char* pszMod = "evil") {
     lua_State* L = D2LuaRt_State(pRt);
     std::string sSource = std::string("got = {} local got = got ") + pszSource;
     ClearLog();
-    bool bRan = TestRun(pRt, 1, "evil", sSource.c_str());
-    CollectForbidden(pRt, "evil");
-    D2LuaHost_NewModEnv(L, "evil");
+    bool bRan = TestRun(pRt, 1, pszMod, sSource.c_str());
+    CollectForbidden(pRt, pszMod);
+    D2LuaHost_NewModEnv(L, pszMod);
     int nEnv = lua_gettop(L);
     lua_pushlightuserdata(L, &s_ForbiddenKey);
     lua_rawget(L, LUA_REGISTRYINDEX);
@@ -332,11 +352,16 @@ static void BillingTests() {
     Check(D2LuaRt_IsFaulted(pRt, "gamma") && !D2LuaRt_IsFaulted(pRt, "alpha"),
           "a handler the core calls for an event alpha's call raised: the handler's mod is faulted, not alpha");
     CheckLogged("(in a call that entered through mod 'alpha', which stays enabled)", "  the log names who was charged and who entered");
-    // Time in the core on evil's behalf is evil's.
+    // Time in the core on evil's behalf is evil's. The section lasts three budgets: the watchdog
+    // dates an entry only when it looks (every quarter budget), and a loaded machine may run it
+    // late, so a section just past one budget can end before it is seen. Three budgets leave two
+    // for that; a section the watchdog never sees over budget is still a failure.
     ClearLog();
-    TestRun(pRt, 1, "evil", "require('redivivus:test').probe.criticalSection(" "400" ")");
+    char szSection[96];
+    snprintf(szSection, sizeof(szSection), "require('redivivus:test').probe.criticalSection(%d)", (int)kTestBudgetMs * 3);
+    TestRun(pRt, 1, "evil", szSection);
     Check(D2LuaRt_IsFaulted(pRt, "evil") && Logged("mod 'evil' ran past its time budget") && !D2LuaRt_IsFaulted(pRt, "beta"),
-          "core work done for a mod (a 400 ms core section, budget 250) is billed to that mod");
+          "core work done for a mod (a core section of three budgets) is billed to that mod");
     D2LuaRt_Destroy(pRt);
 }
 
@@ -346,13 +371,18 @@ static void InterruptionTests() {
     D2LuaRuntime* pRt = TestMakeRuntime(D2LUA_SIDE_SERVER, TestRoots(), { "alpha", "beta", "evil" }, "", { "evil", "alpha", "beta" });
     TestStart(pRt, 1);
     ClearLog();
+    // Sections of three budgets: the watchdog dates an entry only when it looks (every quarter
+    // budget), and on a loaded machine it may look late; three budgets leave two for that.
+    const int nSectionMs = (int)kTestBudgetMs * 3;
+    char szChunk[192];
+    snprintf(szChunk, sizeof(szChunk),
+             "local P = require('redivivus:test').probe local spins = P.criticalSection(%d) after_section = 'mod code ran after the section'",
+             nSectionMs);
     Clock::time_point tStart = Clock::now();
-    int nResult = D2LuaRt_Run(pRt, 1, "evil",
-                              "local P = require('redivivus:test').probe local spins = P.criticalSection(400) "
-                              "after_section = 'mod code ran after the section'");
+    int nResult = D2LuaRt_Run(pRt, 1, "evil", szChunk);
     int nMs = (int)std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - tStart).count();
-    printf("  the entry took %d ms (budget %u, section 400)\n", nMs, kTestBudgetMs);
-    Check(nResult == D2LUA_FAULT && nMs >= 400, "the budget ran out inside a core section; the section ran to its end (not cut at 250 ms)");
+    printf("  the entry took %d ms (budget %u, section %d)\n", nMs, kTestBudgetMs, nSectionMs);
+    Check(nResult == D2LUA_FAULT && nMs >= nSectionMs, "the budget ran out inside a core section; the section ran to its end (not cut at the budget)");
     TestExpect(pRt, 1, "alpha", "local P = require('redivivus:test').probe require('redivivus:shared').log('core state:', P.consistent(), P.sections())",
                "core state: true 1", "  the core's state is consistent: both steps of the section are done");
     Check(D2LuaRt_IsFaulted(pRt, "evil"), "  the mod is faulted, at its next instruction");
@@ -364,7 +394,7 @@ static void InterruptionTests() {
     TestRun(pRt, 1, "beta", "games[1].registry.example.register('beta:section', require('redivivus:test').probe.criticalSection)");
     ClearLog();
     lua_State* L = D2LuaRt_State(pRt);
-    lua_pushnumber(L, 400);
+    lua_pushnumber(L, nSectionMs);
     D2LuaRt_CallRegistry(pRt, 1, "example", "beta:section", 1);
     lua_settop(L, 0);
     Check(D2LuaRt_IsFaulted(pRt, "beta") && Logged("mod 'beta' ran past"), "a deadline that passed inside the core faults the owner when the entry ends in the core");
@@ -469,9 +499,73 @@ static void ResolutionTests() {
     D2LuaRt_Destroy(pRt);
 }
 
+// The typed tier of the overrides: everything an override mod holds, after its patch and its
+// overrides ran, with ffi loaded for another mod's raw tier.
+static void OverrideEscapeTests() {
+    printf("--- escapes: what an override is handed leads nowhere\n");
+    D2LuaRuntime* pRt = TestMakeRuntime(D2LUA_SIDE_SERVER, { g_sTestRoot + "/Redivivus/Lua/test/override-mods" }, { "evilov", "ovraw" },
+                                        "", {}, {}, { "ovraw" });
+    if (!pRt) {
+        Check(0, "override escapes: runtime");
+        return;
+    }
+    TestStart(pRt, 1);
+    FixtureThing a = { 3, { 1, 2, 3, 4 } }, c = { 4, { 5, 6, 7, 8 } };
+    // memory standing in for the engine's records (the typed tier never reads it)
+    alignas(16) static uint8_t s_aRecords[4][1024];
+    {
+        D2LuaRuntime* pWas = D2LuaOv_BindThread(D2LUA_SIDE_SERVER, pRt);
+        const D2LuaOvEntry* pEcho = D2LuaOv_Find("TestShared.Echo");
+        const D2LuaOvEntry* pOther = D2LuaOv_Find("TestShared.Other");
+        const D2LuaOvEntry* pRecords = D2LuaOv_Find("TestShared.Records");
+        D2SkillStrc* pSkill = (D2SkillStrc*)s_aRecords[0];
+        D2DynamicPathStrc* pPath = (D2DynamicPathStrc*)s_aRecords[1];
+        D2RoomStrc* pRoom = (D2RoomStrc*)s_aRecords[2];
+        D2StatListStrc* pList = (D2StatListStrc*)s_aRecords[3];
+        if (D2LuaOv_CanPatch()) {
+            TestShared::Echo(&a);
+            TestShared::Other(&c, &c);
+            TestShared::Records(pSkill, pPath, pRoom, pList);
+        } else {
+            ((FixtureThing * (__stdcall*)(FixtureThing*)) pEcho->pThunk)(&a);
+            ((FixtureThing * (__fastcall*)(FixtureThing*, FixtureThing*)) pOther->pThunk)(&c, &c);
+            ((int(__fastcall*)(D2SkillStrc*, D2DynamicPathStrc*, D2RoomStrc*, D2StatListStrc*))pRecords->pThunk)(pSkill, pPath, pRoom, pList);
+        }
+        D2LuaOv_BindThread(D2LUA_SIDE_SERVER, pWas);
+    }
+    Attempt(pRt, "the engine, its functions, next and the pointers an override was handed",
+            "got.held = held "
+            "local ok, e = pcall(held.next, held.p) got.outside = { ok, e } assert(not ok, 'next ran outside its call') "
+            "for i, r in ipairs({ held.r1, held.r2, held.r3, held.r4 }) do assert(r[1] == false, 'next took a pointer it was not given (' .. i .. ')') end "
+            "assert(type(held.p) == 'userdata' and not pcall(function() return held.p.nValue end), 'a typed pointer can be read') "
+            "assert(held.engine.unsafe == nil, 'a typed mod has the raw tier') "
+            "local function walk(v, seen) if type(v) == 'table' and not seen[v] then seen[v] = true for k, x in next, v do walk(k, seen) walk(x, seen) end end "
+            "  assert(type(v) ~= 'cdata', 'a cdata reached the mod') end walk(held, {}) "
+            "got.fn = held.fn.override got.ns = held.ns.Add",
+            true, "evilov");
+    Attempt(pRt, "the raw tier's record layouts: no route from a typed override to ffi, cdata or a record's fields",
+            "local r = held.records assert(r and r[4], 'the override of the records ran') "
+            "for i = 1, 4 do assert(type(r[i]) == 'userdata', 'record pointer ' .. i .. ' is a ' .. type(r[i])) "
+            "  assert(not pcall(function() return r[i].nMode end) and not pcall(function() return r[i][0] end), 'a record pointer reads') "
+            "  local mt = getmetatable(r[i]) assert(type(mt) ~= 'table', 'a record pointer has a readable metatable') end "
+            "assert(held.recordsNext[1] == true and type(held.recordsNext[2]) == 'number', 'next gave a ' .. type(held.recordsNext[2])) "
+            "assert(ffi == nil and jit == nil and package == nil and debug == nil and string.dump == nil, 'a route to ffi is a global') "
+            "assert(not pcall(require, 'ffi'), 'require(\\'ffi\\') resolves') "
+            "assert(load('\\27LJ\\2') == nil, 'bytecode loads') "
+            "assert(not pcall(function() return held.engine.unsafe.ffi end), 'engine.unsafe.ffi is reachable') "
+            "local function walk(v, seen) if type(v) == 'table' and not seen[v] then seen[v] = true for k, x in next, v do walk(k, seen) walk(x, seen) end end "
+            "  assert(type(v) ~= 'cdata', 'a cdata reached the mod') end walk(held, {}) "
+            "got.records = r got.recordsNext = held.recordsNext",
+            true, "evilov");
+    Check(!D2LuaRt_IsFaulted(pRt, "evilov"), "  the probing mod was never faulted (every refusal was an error it caught)");
+    D2LuaRt_EndGame(pRt, 1);
+    D2LuaRt_Destroy(pRt);
+}
+
 void RunEscapeTests(const char* pszRoot) {
     (void)pszRoot;
     EscapeTests();
+    OverrideEscapeTests();
     BillingTests();
     InterruptionTests();
     ResolutionTests();

@@ -44,6 +44,25 @@ endif()
 set(_lj_cc "")
 if(NOT _lj_cross)
     string(STRIP "${CMAKE_C_COMPILER} ${CMAKE_C_FLAGS}" _lj_cc)
+    # On macOS the SDK and the architecture are CMake's own settings, not part of CMAKE_C_FLAGS.
+    if(APPLE AND CMAKE_OSX_SYSROOT)
+        string(APPEND _lj_cc " -isysroot ${CMAKE_OSX_SYSROOT}")
+    endif()
+    if(APPLE AND CMAKE_OSX_ARCHITECTURES)
+        list(LENGTH CMAKE_OSX_ARCHITECTURES _lj_narch)
+        if(NOT _lj_narch EQUAL 1)
+            message(FATAL_ERROR "LuaJIT: one architecture per build (CMAKE_OSX_ARCHITECTURES=${CMAKE_OSX_ARCHITECTURES})")
+        endif()
+        string(APPEND _lj_cc " -arch ${CMAKE_OSX_ARCHITECTURES}")
+    endif()
+    if(APPLE AND CMAKE_OSX_DEPLOYMENT_TARGET)
+        string(APPEND _lj_cc " -mmacosx-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET}")
+    endif()
+endif()
+# A native macOS build runs LuaJIT's build tools with the same compiler and SDK.
+set(_lj_host_cc "")
+if(APPLE AND NOT _lj_cross)
+    set(_lj_host_cc "${_lj_cc}")
 endif()
 
 file(GLOB_RECURSE _lj_inputs CONFIGURE_DEPENDS "${D2_LUAJIT_SRC}/src/*")
@@ -51,7 +70,7 @@ add_custom_command(
     OUTPUT "${D2_LUAJIT_LIB}"
     COMMAND bash "${D2_ROOT}/cmake/luajit-make.sh" --src "${D2_LUAJIT_SRC}" --out "${D2_LUAJIT_OUT}"
             --cross "${_lj_cross}" --target-sys ${_lj_sys} --bits ${_lj_bits} --xcflags "${_lj_xcflags}"
-            --cc "${_lj_cc}"
+            --cc "${_lj_cc}" --host-cc "${_lj_host_cc}"
     DEPENDS ${_lj_inputs} "${D2_ROOT}/cmake/luajit-make.sh" "${CMAKE_CURRENT_LIST_FILE}"
     COMMENT "LuaJIT: upstream make for ${_lj_sys} ${_lj_bits}-bit ${_lj_cross}"
     USES_TERMINAL VERBATIM)
