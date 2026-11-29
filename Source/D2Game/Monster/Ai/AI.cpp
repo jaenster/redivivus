@@ -10206,358 +10206,271 @@ int32_t __fastcall CalculateRiskAncientsAndDiablo(::SGAMEDATA * pGameStrc, D2Uni
 // Action weight slots (aActionWeights index): 5 melee skill mod, 6 lightning, 7 cold adjust, 8 fire adjust, 9 range bias, 10 fire, 12 skill, 13 cold, 14 teleport, 15 arena target. aActionWeightTemplate is built first and copied over aActionWeights with REP MOVSD (17 dwords).
 // 1.14d mac: 002a73ca
 int32_t __fastcall AI_Diablo_DecideAction(D2AiGeneralStrc * pDiabloAiCtx, D2UnitStrc * pDiabloUnit, D2UnitStrc * pTargetEnemyUnit, uint32_t nTargetDistance, int32_t nChaosArenaRadius, D2MonsterAiCmdStrc * pChaosArenaData) {
-    bool bSignedGreater;
-    int32_t nWeightedDist;
-    int32_t nPosCoord;
+    int32_t nPosYOrDist;
+    int32_t nPosX;
     D2RoomStrc* pRoom;
-    uint32_t nGuidOrCollisionFlag;
+    uint32_t nGuidOrCollisionDist;
+    D2UnitStrc* pArenaPlayerMarker;
     eD2LevelId eLevelId;
-    uint32_t nTotalWeightSum;
+    uint32_t nDistance;
     eD2Skills eSkillId;
-    int nSkillLevel;
-    BOOL eUnitState;
-    int32_t* pTemplateSrc;
-    int32_t* pWeightDst;
-    bool bVar16;
     int32_t eCollisionFlag;
-    D2MonsterLevelDataStrc sLevelDifficultyData;
-    int32_t aActionWeightTemplate[17];
-    int32_t aActionWeights[17];
     eD2UnitType eUnitType;
     eD2CollisionShapeType nType;
-    D2UnitStrc* pRoomQueryUnit;
-    uint32_t sNextSeed;
-    int nWeightCumul;
-    nWeightCumul = 0;
+    D2SeedStrc sNewSeed;
     if (pDiabloAiCtx->dwArg0) {
       return pDiabloAiCtx->dwArg0;
     }
     if (!pTargetEnemyUnit) {
       eUnitType = pDiabloUnit->eUnitType;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nWeightedDist = pDiabloUnit->pPath.pStaticPath->nPosY;
+        nPosYOrDist = pDiabloUnit->pPath.pStaticPath->nPosY;
       } else if (pDiabloUnit->pPath.pDynamicPath) {
-        nWeightedDist = D2Common::PATH::DynamicPath::GetYPos(pDiabloUnit->pPath.pDynamicPath);
+        nPosYOrDist = D2Common::PATH::DynamicPath::GetYPos(pDiabloUnit->pPath.pDynamicPath);
       } else {
-        nWeightedDist = 0;
+        nPosYOrDist = 0;
       }
 
       eUnitType = pDiabloUnit->eUnitType;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nPosCoord = pDiabloUnit->pPath.pStaticPath->nPosX;
+        nPosX = pDiabloUnit->pPath.pStaticPath->nPosX;
       } else if (pDiabloUnit->pPath.pDynamicPath) {
-        nPosCoord = D2Common::PATH::DynamicPath::GetXPos(pDiabloUnit->pPath.pDynamicPath);
+        nPosX = D2Common::PATH::DynamicPath::GetXPos(pDiabloUnit->pPath.pDynamicPath);
       } else {
-        nPosCoord = 0;
+        nPosX = 0;
       }
 
       eCollisionFlag = 0x40;
       nType = COLLISION_PATTERN_BIG_UNIT_PRESENCE;
-      nWeightedDist = D2Common::Collision::CheckCollision_BlockPlayer_Type(D2Common::Units::UNITS_GetRoom(pDiabloUnit), nPosCoord, nWeightedDist, nType, eCollisionFlag);
-      if (nWeightedDist) {
+      nPosYOrDist = D2Common::Collision::CheckCollision_BlockPlayer_Type(D2Common::Units::UNITS_GetRoom(pDiabloUnit), nPosX, nPosYOrDist, nType, eCollisionFlag);
+      if (nPosYOrDist) {
         return 0x10;
       }
 
-      sNextSeed = D2_SeedRoll(&pDiabloUnit->sSeed);
-      return (int)(sNextSeed % 1000) < 1 ? 0x4 : 0xb;
+      sNewSeed = D2_SEED_NEXT(pDiabloUnit->sSeed);
+      pDiabloUnit->sSeed = sNewSeed;
+      return (int)(sNewSeed.nSeedLow % 1000) < 1 ? 0x4 : 0xb;
     }
 
-    ::SGAMEDATA* pGame;
-    pGame = UNIT::SUnit::GetGamePointer(pTargetEnemyUnit);
-    if (!pGame) {
-      pGame = UNIT::SUnit::GetGamePointer(pDiabloUnit);
+    ::SGAMEDATA* pGameFromTarget;
+    pGameFromTarget = UNIT::SUnit::GetGamePointer(pTargetEnemyUnit);
+    if (!pGameFromTarget) {
+      pGameFromTarget = UNIT::SUnit::GetGamePointer(pDiabloUnit);
     }
 
-    D2UnitStrc* pArenaPlayerMarker;
-    pArenaPlayerMarker = 0;
-    bool bMarkerNearArenaCenter;
+    D2UnitStrc* pArenaMarkerUnit;
+    pArenaMarkerUnit = 0;
+    BOOL bMarkerNearArenaCenter;
     bMarkerNearArenaCenter = false;
-    if (pTargetEnemyUnit->eUnitType == UNIT_PLAYER) {
-      nGuidOrCollisionFlag = PLAYER::Player::GetPlayerUniqueId(pTargetEnemyUnit);
-      pArenaPlayerMarker = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nGuidOrCollisionFlag);
+    if (GetTypeInline(pTargetEnemyUnit) == UNIT_PLAYER) {
+      nGuidOrCollisionDist = PLAYER::Player::GetPlayerUniqueId(pTargetEnemyUnit);
+      pArenaPlayerMarker = UNIT::SUnit::FindUnitFromTable(pGameFromTarget, UNIT_OBJECT, nGuidOrCollisionDist);
+      pArenaMarkerUnit = pArenaPlayerMarker;
       if (pArenaPlayerMarker) {
         pRoom = D2Common::Units::UNITS_GetRoom(pArenaPlayerMarker);
         eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
         if (eLevelId == LEVEL_ChaosSanctuary) {
-          nTotalWeightSum = D2Common::Collision::GetDistanceToXY(pArenaPlayerMarker, pChaosArenaData->nCmdArg[1], pChaosArenaData->nCmdArg[2]);
-          if (nTotalWeightSum < 0x55) {
+          nDistance = D2Common::Collision::GetDistanceToXY(pArenaPlayerMarker, pChaosArenaData->nCmdArg[1], pChaosArenaData->nCmdArg[2]);
+          if (nDistance < 0x55) {
             bMarkerNearArenaCenter = true;
           }
         }
       }
     }
 
-    bool bTargetHasFearedSkill;
+    BOOL bTargetHasFearedSkill;
     bTargetHasFearedSkill = false;
-    D2SkillStrc* pDVar1;
-    pDVar1 = D2Common::Units::GetLeftSkill(pTargetEnemyUnit);
-    if (pDVar1) {
-      bool bSignedGreater2;
-      eSkillId = D2Common::Skills::GetSkillId(pDVar1, ".\\Ai\\AiThink4.cpp", 0x27f);
+    D2SkillStrc* pSkill;
+    pSkill = D2Common::Units::GetLeftSkill(pTargetEnemyUnit);
+    if (pSkill) {
+      eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0x27f);
       if (eSkillId == SKILL_Blizzard || eSkillId == SKILL_Meteor) {
-        bTargetHasFearedSkill = true;
+        bTargetHasFearedSkill = TRUE;
       }
       if (eSkillId == SKILL_FireWall) {
-        nSkillLevel = D2Common::Skills::GetSkillLevel(pTargetEnemyUnit, pDVar1, 1);
-        bSignedGreater2 = nSkillLevel > 3;
-      } else {
-        if (eSkillId != SKILL_ImmolationArrow) {
-          goto check_right_skill;
+        if (D2Common::Skills::GetSkillLevel(pTargetEnemyUnit, pSkill, 1) > 3) {
+          bTargetHasFearedSkill = TRUE;
         }
-
-        nSkillLevel = D2Common::Skills::GetSkillLevel(pTargetEnemyUnit, pDVar1, 1);
-        bSignedGreater2 = nSkillLevel > 7;
-      }
-      if (bSignedGreater2) {
-        bTargetHasFearedSkill = true;
+      } else if (eSkillId == SKILL_ImmolationArrow) {
+        if (D2Common::Skills::GetSkillLevel(pTargetEnemyUnit, pSkill, 1) > 7) {
+          bTargetHasFearedSkill = TRUE;
+        }
       }
     }
 
-    check_right_skill:
-    pDVar1 = D2Common::Units::GetRightSkill(pTargetEnemyUnit);
-    if (pDVar1) {
-      eSkillId = D2Common::Skills::GetSkillId(pDVar1, ".\\Ai\\AiThink4.cpp", 0x286);
+    pSkill = D2Common::Units::GetRightSkill(pTargetEnemyUnit);
+    if (pSkill) {
+      eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0x286);
       if (eSkillId == SKILL_Blizzard || eSkillId == SKILL_Meteor) {
-        bTargetHasFearedSkill = true;
+        bTargetHasFearedSkill = TRUE;
       }
       if (eSkillId == SKILL_FireWall) {
-        nSkillLevel = D2Common::Skills::GetSkillLevel(pTargetEnemyUnit, pDVar1, 1);
-        bSignedGreater = nSkillLevel > 3;
-      } else {
-        if (eSkillId != SKILL_ImmolationArrow) {
-          goto build_weights;
+        if (D2Common::Skills::GetSkillLevel(pTargetEnemyUnit, pSkill, 1) > 3) {
+          bTargetHasFearedSkill = TRUE;
         }
-
-        nSkillLevel = D2Common::Skills::GetSkillLevel(pTargetEnemyUnit, pDVar1, 1);
-        bSignedGreater = nSkillLevel > 7;
-      }
-      if (bSignedGreater) {
-        bTargetHasFearedSkill = true;
+      } else if (eSkillId == SKILL_ImmolationArrow) {
+        if (D2Common::Skills::GetSkillLevel(pTargetEnemyUnit, pSkill, 1) > 7) {
+          bTargetHasFearedSkill = TRUE;
+        }
       }
     }
 
-    build_weights:
-    bVar16 = false;
-    bool bVar15;
-    bVar15 = false;
+    BOOL bTargetVeryFar = FALSE;
+    BOOL bTargetFar = FALSE;
     if (pChaosArenaData) {
-      nWeightedDist = AI_GetWeightedDistanceToPoint(pTargetEnemyUnit, pChaosArenaData->nCmdArg[1], pChaosArenaData->nCmdArg[2]);
-      if (nWeightedDist > 0x55) {
-        bVar15 = true;
+      nPosYOrDist = AI_GetWeightedDistanceToPoint(pTargetEnemyUnit, pChaosArenaData->nCmdArg[1], pChaosArenaData->nCmdArg[2]);
+      if (nPosYOrDist > 0x55) {
+        bTargetFar = TRUE;
       }
-      if (nWeightedDist > 0x69) {
-        bVar16 = true;
+      if (nPosYOrDist > 0x69) {
+        bTargetVeryFar = TRUE;
       }
     }
 
     BOOL bIsInMeleeRange;
     bIsInMeleeRange = D2Common::Units::IsInMeleeRange(pDiabloUnit, pTargetEnemyUnit, 0);
-    nGuidOrCollisionFlag = CollisionWithWall(pDiabloUnit, pTargetEnemyUnit);
+    BOOL bCanAttack;
+    bCanAttack = CollisionWithWall(pDiabloUnit, pTargetEnemyUnit);
     int nFireResist;
     nFireResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTargetEnemyUnit, UNITSTAT_fireresist, 0);
     int nLightResist;
     nLightResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTargetEnemyUnit, UNITSTAT_lightresist, 0);
-    bool bWeightsChosen;
-    bWeightsChosen = false;
+    int32_t aActionWeights[17];
+    BOOL bInitialized;
+    bInitialized = FALSE;
     if (bIsInMeleeRange) {
-      aActionWeightTemplate[2] = 0x28;
-      aActionWeightTemplate[5] = 0x28;
-      aActionWeightTemplate[7] = 0x28;
-      aActionWeightTemplate[0] = 0;
-      aActionWeightTemplate[1] = 0;
-      aActionWeightTemplate[3] = 0x46;
-      aActionWeightTemplate[4] = 0;
-      aActionWeightTemplate[6] = 0x18;
-      aActionWeightTemplate[8] = 0xf;
-      memset(aActionWeightTemplate + 9, 0, 8 * sizeof(aActionWeightTemplate[0]));
-      pTemplateSrc = aActionWeightTemplate;
-      pWeightDst = aActionWeights;
-      memcpy(pWeightDst, pTemplateSrc, sizeof(aActionWeights));
-      nWeightedDist = D2Common::Units::GetCurrentLifePercentage(pTargetEnemyUnit);
-      if (nWeightedDist < 0x14) {
-        aActionWeights[2] = 0x32;
+      int32_t aMeleeWeights[17] = {0, 0, 40, 70, 0, 40, 24, 40, 15, 0, 0, 0, 0, 0, 0, 0, 0};
+      memcpy(aActionWeights, aMeleeWeights, sizeof(aActionWeights));
+      if (D2Common::Units::GetCurrentLifePercentage(pTargetEnemyUnit) < 20) {
+        aActionWeights[2] = 50;
       }
-
-      eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTargetEnemyUnit, STATE_cold);
-      if (eUnitState) {
+      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTargetEnemyUnit, STATE_cold)) {
         aActionWeights[7] = 0;
         aActionWeights[8] = 0;
       }
       if (nFireResist > nLightResist) {
-        aActionWeights[6] += -10;
+        aActionWeights[6] -= 10;
       }
       if (nFireResist < nLightResist) {
         aActionWeights[6] += 10;
       }
-      if (!nGuidOrCollisionFlag) {
+      if (!bCanAttack) {
         aActionWeights[5] = 0;
         aActionWeights[6] = 0;
       }
       if (bMarkerNearArenaCenter) {
-        aActionWeights[0xf] = 10;
+        aActionWeights[15] = 10;
       }
-
-      bWeightsChosen = true;
+      bInitialized = TRUE;
     }
-    if (!nGuidOrCollisionFlag) {
-      if (!bWeightsChosen) {
-        memset(aActionWeightTemplate, 0, 4 * sizeof(aActionWeightTemplate[0]));
-        aActionWeightTemplate[4] = 5;
-        aActionWeightTemplate[5] = 0;
-        aActionWeightTemplate[6] = 0x19;
-        aActionWeightTemplate[7] = 0;
-        aActionWeightTemplate[8] = 0x19;
-        aActionWeightTemplate[9] = 0x28;
-        aActionWeightTemplate[10] = 0;
-        aActionWeightTemplate[0xb] = 0;
-        aActionWeightTemplate[0xc] = 0x19;
-        memset(aActionWeightTemplate + 13, 0, 4 * sizeof(aActionWeightTemplate[0]));
-        pTemplateSrc = aActionWeightTemplate;
-        pWeightDst = aActionWeights;
-        memcpy(pWeightDst, pTemplateSrc, sizeof(aActionWeights));
+    if (!bCanAttack) {
+      if (!bInitialized) {
+        int32_t aBlockedWeights[17] = {0, 0, 0, 0, 5, 0, 25, 0, 25, 40, 0, 0, 25, 0, 0, 0, 0};
+        memcpy(aActionWeights, aBlockedWeights, sizeof(aActionWeights));
         if (nChaosArenaRadius < 2) {
-          aActionWeights[8] += -5;
           aActionWeights[6] = 0;
-          aActionWeights[1] = 0x19;
+          aActionWeights[1] = 25;
+          aActionWeights[8] -= 5;
           aActionWeights[9] = 0;
         }
-        if (bTargetHasFearedSkill) {
-          if (!bVar15) {
-            aActionWeights[0xd] = 0xf;
-          } else {
-            weigh_outside_arena_blocked:
-            aActionWeights[1] = 0;
-            aActionWeights[0xc] = 0xf;
-            aActionWeights[0xd] = 0x19;
-            if (!aActionWeights[9]) {
-              aActionWeights[9] = 0x14;
-            }
-            if (nChaosArenaRadius < 2) {
-              aActionWeights[9] += -5;
-            }
+        if (bTargetHasFearedSkill && !bTargetFar) {
+          aActionWeights[13] = 15;
+        } else if (bTargetFar) {
+          aActionWeights[1] = 0;
+          aActionWeights[12] = 15;
+          aActionWeights[13] = 25;
+          if (!aActionWeights[9]) {
+            aActionWeights[9] = 20;
           }
-        } else if (bVar15) {
-          goto weigh_outside_arena_blocked;
+          if (nChaosArenaRadius < 2) {
+            aActionWeights[9] -= 5;
+          }
         }
-        if (bVar16) {
-          aActionWeights[0xe] = 0x3c;
+        if (bTargetVeryFar) {
+          aActionWeights[14] = 60;
         }
         if (bMarkerNearArenaCenter) {
-          aActionWeights[0xf] = 0x14;
+          aActionWeights[15] = 20;
         }
       }
-    } else {
-      if (!bWeightsChosen) {
-        aActionWeightTemplate[5] = 0x19;
-        aActionWeightTemplate[6] = 0x19;
-        aActionWeightTemplate[9] = 0x14;
-        aActionWeightTemplate[0xc] = 0x14;
-        memset(aActionWeightTemplate, 0, 5 * sizeof(aActionWeightTemplate[0]));
-        aActionWeightTemplate[7] = 0;
-        aActionWeightTemplate[8] = 0xf;
-        aActionWeightTemplate[10] = 10;
-        aActionWeightTemplate[0xb] = 0;
-        memset(aActionWeightTemplate + 13, 0, 4 * sizeof(aActionWeightTemplate[0]));
-        pTemplateSrc = aActionWeightTemplate;
-        pWeightDst = aActionWeights;
-        memcpy(pWeightDst, pTemplateSrc, sizeof(aActionWeights));
-        nTotalWeightSum = AI::GetDistance(pDiabloUnit, pTargetEnemyUnit);
-        if (nTotalWeightSum > 0x19) {
-          aActionWeights[8] += -5;
-          aActionWeights[10] = 0x14;
-          aActionWeights[5] = 0;
+    } else if (!bInitialized) {
+      int32_t aOpenWeights[17] = {0, 0, 0, 0, 0, 25, 25, 0, 15, 20, 10, 0, 20, 0, 0, 0, 0};
+      memcpy(aActionWeights, aOpenWeights, sizeof(aActionWeights));
+      nDistance = AI::GetDistance(pDiabloUnit, pTargetEnemyUnit);
+      if (nDistance > 25) {
+        aActionWeights[10] = 20;
+        aActionWeights[5] = 0;
+        aActionWeights[8] -= 5;
+      }
+      if (nFireResist > nLightResist) {
+        aActionWeights[6] -= 10;
+        aActionWeights[8] -= 10;
+      }
+      if (nFireResist < nLightResist) {
+        aActionWeights[6] += 10;
+        aActionWeights[8] += 10;
+      }
+      if (nChaosArenaRadius < 2) {
+        aActionWeights[6] -= 10;
+      }
+      if (nChaosArenaRadius > 3) {
+        aActionWeights[6] += 5;
+      }
+      if (nTargetDistance > 60) {
+        aActionWeights[9] += 10;
+      }
+      D2MonsterLevelDataStrc sLevelDifficultyData;
+      MONSTER_InitLevelDifficultyScaling(pGameFromTarget, &sLevelDifficultyData, D2Common::Units::UNITS_GetRoom(pDiabloUnit), pDiabloUnit);
+      if (nChaosArenaRadius < 2 && (int)sLevelDifficultyData.nDifficulty < 2) {
+        aActionWeights[9] = 0;
+      }
+      if (bTargetHasFearedSkill && !bTargetFar) {
+        aActionWeights[6] += 10;
+        aActionWeights[10] = 30;
+        aActionWeights[13] = 15;
+      } else if (bTargetFar) {
+        aActionWeights[1] = 0;
+        aActionWeights[12] = 10;
+        aActionWeights[10] = 0;
+        aActionWeights[13] = 15;
+        if (!aActionWeights[9]) {
+          aActionWeights[9] = 10;
         }
-        if (nFireResist > nLightResist) {
-          aActionWeights[6] += -10;
-          aActionWeights[8] += -10;
-        }
-        if (nFireResist < nLightResist) {
-          aActionWeights[6] += 10;
-          aActionWeights[8] += 10;
-        }
-        if (nChaosArenaRadius < 2) {
-          aActionWeights[6] += -10;
-        }
-        if (nChaosArenaRadius > 3) {
-          aActionWeights[6] += 5;
-        }
-        if (0x3c < nTargetDistance) {
-          aActionWeights[9] += 10;
-        }
-
-        pRoomQueryUnit = pDiabloUnit;
-        MONSTER_InitLevelDifficultyScaling(pGame, &sLevelDifficultyData, D2Common::Units::UNITS_GetRoom(pDiabloUnit), pRoomQueryUnit);
-        if (nChaosArenaRadius < 2 && (int)sLevelDifficultyData.nDifficulty < 2) {
-          aActionWeights[9] = 0;
-        }
-        if (bTargetHasFearedSkill) {
-          if (!bVar15) {
-            aActionWeights[6] += 10;
-            aActionWeights[10] = 0x1e;
-            aActionWeights[0xd] = 0xf;
-          } else {
-            weigh_outside_arena_clear:
-            aActionWeights[1] = 0;
-            aActionWeights[0xc] = 10;
-            aActionWeights[10] = 0;
-            aActionWeights[0xd] = 0xf;
-            if (!aActionWeights[9]) {
-              aActionWeights[9] = 10;
-            }
-          }
-        } else if (bVar15) {
-          goto weigh_outside_arena_clear;
-        }
-        if (bVar16) {
-          aActionWeights[9] = 0x14;
-          aActionWeights[0xe] = 0x3c;
-        }
-        if (bMarkerNearArenaCenter) {
-          aActionWeights[0xf] = 0xf;
-        }
-
-        goto pick_action;
+      }
+      if (bTargetVeryFar) {
+        aActionWeights[9] = 20;
+        aActionWeights[14] = 60;
+      }
+      if (bMarkerNearArenaCenter) {
+        aActionWeights[15] = 15;
       }
     }
-
-    pick_action:
-    nGuidOrCollisionFlag = AI_Monster_ValidateSkillAtPosition(pGame, pDiabloUnit, 199, pTargetEnemyUnit, 0, 0);
-    if (nGuidOrCollisionFlag) {
+    if (AI_Monster_ValidateSkillAtPosition(pGameFromTarget, pDiabloUnit, 199, pTargetEnemyUnit, 0, 0)) {
       aActionWeights[9] = 0;
     }
-    if (aActionWeights[0xf] && pArenaPlayerMarker) {
-      nGuidOrCollisionFlag = AI_Monster_ValidateSkillAtPosition(pGame, pDiabloUnit, 199, pArenaPlayerMarker, 0, 0);
-      if (!nGuidOrCollisionFlag) {
-        aActionWeights[0xf] = 0;
-      }
+    if (aActionWeights[15] && pArenaMarkerUnit && !AI_Monster_ValidateSkillAtPosition(pGameFromTarget, pDiabloUnit, 199, pArenaMarkerUnit, 0, 0)) {
+      aActionWeights[15] = 0;
     }
 
-    int* pWeightSrc = aActionWeights;
-    nTotalWeightSum = 0;
-    int i;
-    for (i = 0; i < 0x11; i++) {
-      nTotalWeightSum += *pWeightSrc;
-      pWeightSrc++;
+    int32_t* pWeight;
+    pWeight = aActionWeights;
+    int nTotalWeight;
+    nTotalWeight = 0;
+    for (int n = 17; n; --n) {
+      nTotalWeight += *pWeight++;
     }
-
-    uint32_t nRandResult = 0;
-    if ((int)nTotalWeightSum > 0) {
-      nRandResult = D2_SeedRollLimited(&pDiabloUnit->sSeed, nTotalWeightSum);
-    }
-
-    pWeightSrc = aActionWeights;
-    i = 0;
-    do {
-      nWeightCumul += *pWeightSrc;
-      if ((int)nRandResult < nWeightCumul) {
+    int nRoll;
+    nRoll = D2_SeedRollLimited(&pDiabloUnit->sSeed, nTotalWeight);
+    int nWeightSum;
+    nWeightSum = 0;
+    pWeight = aActionWeights;
+    for (int i = 0; i < 17; ++i, ++pWeight) {
+      nWeightSum += *pWeight;
+      if (nRoll < nWeightSum) {
         return i;
       }
-
-      i++;
-      pWeightSrc++;
-    } while (i < 0x11);
-
-    return 0xb;
+    }
+    return 11;
 }
 
 // 1.14d mac: 002a7c1a
