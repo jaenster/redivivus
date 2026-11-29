@@ -4620,7 +4620,7 @@ static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
     if (pUnit) {
         return pUnit->eUnitType;
     }
-    return (eD2UnitType)6;
+    return UNIT_COUNT;
 }
 
 // The item data of an item unit, NULL for anything else.
