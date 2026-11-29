@@ -159,6 +159,9 @@
 #include "Source/D2Game/Player/PlayerMsg.data.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Skills/SkillAss.h"
+#include "Source/D2Common/DataTbls/DataTbls.inline.h"
+
+using ::D2Common::Units::GetGUIDInline;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -698,7 +701,7 @@ D2WaypointStrc * __fastcall GetWaypointsForCurrentDifficulty(::SGAMEDATA * pGame
     return pPlayerData->pWaypoint[pGame->nDifficulty];
 }
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 001fed6c
 void __fastcall UpgradeLifeAndHitClass(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     uint32_t wPosY;
@@ -726,21 +729,9 @@ void __fastcall UpgradeLifeAndHitClass(D2UnitStrc * pUnit, D2ClientStrc * pClien
     GAME::SCmd::NET_D2GS_SERVER_Send_0x0D_UNITCHANGE_XY(pClient, '\r', '\0', GetGUIDInline(pUnit), '\x13', (uint16_t)wPosX, (uint16_t)wPosY, (uint8_t)dwLastHitClass, (uint8_t)nPlayerLife);
 }
 
-// GetGUID as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 001fee3d
 void __fastcall SendReassignPlayer(D2UnitStrc * pUnitStrc, D2ClientStrc * pClient, uint8_t bWarpFade) {
@@ -926,14 +917,7 @@ static uint8_t GetHPRegen(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// Computes projected mana percentage after applying active mana-pot regen. Factors in the CharStats base ManaRegen rate (scaled by 25), UNITSTAT_manarecovery, UNITSTAT_manarecoverybonus, elapsed game frames since the mana pot was applied (from StatList pointer arithmetic), and current/max mana. Returns 0–100 (clamped), or 0 if no mana-pot state active, zero max mana, or invalid class ID.
-static inline D2CharStatsTxt * GetCharStatsTxtInline(int nClass) {
-    if (nClass >= 0 && nClass < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats[nClass];
-    }
-
-    return nullptr;
-}
+using ::D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLineInline;
 
 static uint8_t GetMPRegen(D2UnitStrc * pUnit) {
     int nMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
@@ -943,7 +927,7 @@ static uint8_t GetMPRegen(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2CharStatsTxt* pCharStatsTxt = GetCharStatsTxtInline(pUnit ? pUnit->nClassId : -1);
+    D2CharStatsTxt* pCharStatsTxt = INV_GetCharStatsTxtLineInline(pUnit ? pUnit->nClassId : -1);
     if (!pCharStatsTxt) {
       return 0;
     }

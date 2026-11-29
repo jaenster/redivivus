@@ -12,6 +12,8 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/Game/PalShift.data.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -329,13 +331,7 @@ D2GamePalShiftRandTransformStrc * * __fastcall PALSHIFT_GetMonsterTransform(D2Un
     return (D2GamePalShiftRandTransformStrc**)(pPalShiftEntryPtr->aPalShifts + nPalShiftIndex * 0x100);
 }
 
-// GetClassId as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 
 // 1.14d mac: 000743c6
 int32_t __fastcall PALSHIFT_GenerateShiftDuration(D2UnitStrc * pUnitSeedBase, uint16_t nSeedInput) {

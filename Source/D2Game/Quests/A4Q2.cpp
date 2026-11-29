@@ -14,6 +14,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Player/PlayerMsg.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A4Q1.h"
@@ -821,12 +822,7 @@ static void __stdcall Q27_ActivateAllSealsKillChaos(D2QuestDataA4Q2Strc * pQuest
     }
 }
 
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 // [A4Q3 Terror's End] Monster-kill handler (callback slot 0x08). If the killed unit is Diablo (0xf3): notify (classic), record Diablo's room, mark quest completed in the A4Q2 struct, set state 0xd (JustCompleted) & broadcast, then iterate players to credit/propagate completion and send state (Q27_PlayerCheckNearDiablo / PropagateCompletionToParty / SetCannotComplete / CheckCompletionSendState), and arm the QuitGameAfterDia timer. If a non-Diablo seal-boss dies: count it; once 3 bosses + all 5 seals are down, trigger Q27_ActivateAllSealsKillChaos and arm the spawn-Diablo timer.
 // 1.14d mac: 002366c8
 void __fastcall Q27_Callback_08_KillHandler(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {

@@ -43,6 +43,7 @@
 #include "Source/D2Client/UI/Panel.data.h"
 #include "Source/D2Client/UI/npcmenu.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -3394,13 +3395,7 @@ void __stdcall INV_HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
     CurrentInventoryPage = bySavedPage;
 }
 
-// GetClassId as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 
 // 1.14d mac: 000b5ded
 static int32_t __stdcall ClickItemRight(int32_t nMouseX, int32_t nMouseY, uint8_t nPage, D2UnitStrc * pPlayer, D2InventoryStrc * pInventory) {

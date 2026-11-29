@@ -139,6 +139,7 @@
 #include "Source/D2Game/Quests/Quests/Quest40.h"
 #include "Source/D2Game/Seed.inline.h"
 #include "Source/Fog/Src/Safesock.h"
+#include "Source/D2Common/Units/Units.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1009,7 +1010,7 @@ void __fastcall Objects_InitFn05_Door(D2ObjectInitFnArg * pInitArg) {
 
 }
 
-static inline eD2PlayerAnimMode GetAnimModeInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetAnimModeInline;
 // 1.14d mac: 001ed3fe
 void __fastcall Objects_InitFn11_TownPortal(D2ObjectInitFnArg * pInitArg) {
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pInitArg->pRoom);
@@ -1709,13 +1710,7 @@ D2UnitStrc * __fastcall Objects_PopulateFn6_Corpse(::SGAMEDATA * pGame, D2RoomSt
     return pUnit;
 }
 
-// GetAnimMode as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2PlayerAnimMode GetAnimModeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eAnimMode.ePlayerMode;
-    }
-    return (eD2PlayerAnimMode)0;
-}
+using ::D2Common::Units::GetAnimModeInline;
 
 // Room-population helper (populate function index 8). Skips the room if a level quest-status check fails or nDensity exceeds 0x80. Advances the room seed and bails if the seed mod 100 exceeds nChancePercent. Otherwise calls OBJECT_PlaceWithCallback to spawn the object (nObjectClassId) in the room using a 2*SizeX+1 by 2*SizeY+1 footprint, sets UNITFLAG_TARGETABLE based on the object's Selectable field, then registers the spawn position via AddPointsToLevelRngPoints2.
 // 1.14d mac: 001ec011

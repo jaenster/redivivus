@@ -140,6 +140,7 @@
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
@@ -424,13 +425,7 @@ void __fastcall SendDropItemPacket(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     GAME::SCmd::Send0x9CItemOnGround(pClient, pPlayerUnit_lcl, pUnit, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
 }
 
-static inline int CheckFlagsInline(D2UnitStrc * pUnit, uint32_t nFlags) {
-    if (pUnit) {
-      return (pUnit->eUnitFlags & nFlags) != 0;
-    }
-
-    return 0;
-}
+using ::D2Common::Units::CheckFlagsInline;
 
 void __fastcall PacketUpdateForClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     if (pUnit && CheckFlagsInline(pUnit, UNITFLAG_DOUPDATE)) {
@@ -1657,13 +1652,7 @@ BOOL __stdcall ITEMMODE_CheckAutoStack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 }
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // Fills a 10-element flag array (pdwParam[0..9]) describing the weapon/item type of pUnit for use by item-mode evaluation. Flags: [0]=Bow, [1]=Crossbow, [2]=BowQuiver, [3]=CrossbowQuiver, [4]=AnyShield, [5]=Weapon, [6]=TwoHanded, [7]=Assassin-HTH or Druid special, [8]=Throwable, [9]=Ring. pnParam supplies the player unit for class checks; halts with error if either pointer is NULL.
 // 1.14d mac: 001b7b07
@@ -2571,12 +2560,7 @@ static void __stdcall ITEMMODE_MergeStackableItems(::SGAMEDATA * pGame, D2UnitSt
     }
 }
 
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 // Server handler for stacking a stackable/socketable item onto another. Validates game and player unit, sends stackable-usage packets, then looks up both source and destination item units. If the destination is on the merc inventory page the operation is silently skipped. If IsItemSocketable confirms compatibility and class IDs match, calls ITEMMODE_MergeStackableItems, marks the destination with ITEMCMD_CURSOR_STACK_ITEM, upserts it in the update list, and refreshes the inventory. Returns 1 on success/handled, 0 if not applicable; calls ERROR_Halt on null game/player.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bd884
@@ -4612,7 +4596,7 @@ BOOL __fastcall ITEMMODE_EquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pU
       exit(-1);
     }
 
-    if (GetAnimModeInline(pSwapArmItem) != eD2PlayerAnimMode_ns::Neutral) {
+    if (GetAnimModeInline(pSwapArmItem) != eD2ItemAnimMode_ns::Equipment) {
       *pOutToken = 1;
       return 0;
     }
@@ -5583,7 +5567,7 @@ BOOL __fastcall ITEMMODE_PlaceItemInCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return 0;
     }
 
-    if (GetAnimModeInline(pCube) != Death || D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pCube) != 0x20786f62) {
+    if (GetAnimModeInline(pCube) != eD2ItemAnimMode_ns::Container || D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pCube) != 0x20786f62) {
       *eResult = 1;
       return 0;
     }
@@ -5609,7 +5593,7 @@ BOOL __fastcall ITEMMODE_PlaceItemInCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 
     if (GetTypeInline(pCube) == UNIT_ITEM) {
-      if (GetAnimModeInline(pCube) != Death) {
+      if (GetAnimModeInline(pCube) != eD2ItemAnimMode_ns::Container) {
         *eResult = 1;
         return 0;
       }

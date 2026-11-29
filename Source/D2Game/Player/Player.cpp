@@ -28,6 +28,7 @@
 #include "Source/D2Game/Unit/sunitproxy.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -126,13 +127,7 @@ void __fastcall STRUCT_FillPlayerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
     UNIT::SUnit::SetAlignment(pUnit, '\x02', 1);
 }
 
-// GetGUID as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 
 static void PLAYER_FreeAllCorpseUnits(D2UnitStrc * pPlayer, ::SGAMEDATA * pGame) {
     D2CorpseStrc* pRoomCorpse;

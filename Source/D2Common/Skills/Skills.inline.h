@@ -30,6 +30,15 @@ __attribute__((noinline)) inline D2SkillsTxt * __fastcall TXT_Skills_GetLine(eD2
 }
 #endif // D2_DEFINED_INLINE_0045c4b0
 
+// TXT_Skills_GetLine as the game inlines it at its call sites.
+static inline D2SkillsTxt * TXT_Skills_GetLineInline(eD2Skills eSkill) {
+    if ((int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      return ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
+    }
+
+    return nullptr;
+}
+
 __attribute__((noinline)) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid) {
     if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
       return;

@@ -9,6 +9,10 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
+
+using ::D2Common::Units::GetTypeInline;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 

@@ -19,6 +19,7 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/Waypoints.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
@@ -1781,13 +1782,6 @@ void __stdcall StoreOwnerInfo(D2UnitStrc * pUnit, eD2UnitType eUnitType, int32_t
     StoreOwnerTypeAndGUID(pUnit, eUnitType, nOwnerId);
 }
 
-// GetGUID as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
 
 // 1.14d mac: 00190e08
 void __stdcall StoreOwner(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
@@ -1908,13 +1902,6 @@ int32_t __stdcall GetCurrentLifePercentage(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// GetClassId as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
 
 // 1.14d mac: 001910c5
 BOOL __stdcall IsSoftMonster(D2UnitStrc * pUnit) {
@@ -2217,7 +2204,6 @@ int32_t __stdcall GetDefense(D2UnitStrc * pUnit) {
     return nBaseArmor;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
 
 static inline int32_t GetToHitFactorInline(D2UnitStrc * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
@@ -2605,7 +2591,6 @@ BOOL __stdcall TestCollisionBetweenInteractingUnits(D2UnitStrc * pUnit, D2UnitSt
     return 0;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
 
 // 1.14d mac: 0019242c
 BOOL __stdcall IsInMeleeRange(D2UnitStrc * pUnit, D2UnitStrc * pTarget, int32_t nAttackerExtendRange) {
@@ -2641,13 +2626,6 @@ BOOL __stdcall IsInMeleeRange(D2UnitStrc * pUnit, D2UnitStrc * pTarget, int32_t 
     return !TestCollisionWithUnit(pUnit, pTarget, 0x804);
 }
 
-// GetAnimMode as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2PlayerAnimMode GetAnimModeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eAnimMode.ePlayerMode;
-    }
-    return (eD2PlayerAnimMode)0;
-}
 
 // Returns TRUE if the unit is currently in a movement animation mode. For players, checks GetAnimOrSeqMode result: modes 2, 3, or 6. For monsters, checks for Walk or Skill3 mode, plus special-cases base ID 0x6E (Oblivion Knight with Decrepify walk). Returns FALSE for missiles (halts) and all other types.
 // 1.14d mac: 0019252b
@@ -2735,7 +2713,6 @@ void __stdcall Return(D2UnitStrc * pUnit, int32_t nParam) {
 
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
 
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 00192892
@@ -2755,12 +2732,6 @@ void __stdcall InitRightSkill(D2UnitStrc * pUnit) {
     pPlayerData->nRightSkillOwnerGUID = Skills::GetOwnerGUID(pSkill);
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
 
 static inline D2UnitDataPlayerStrc * GetPlayerDataInline(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {

@@ -29,6 +29,11 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
+
+using ::D2Common::Units::GetTypeInline;
+
+using ::D2Common::Units::GetGUIDInline;
 
 static_assert(sizeof(void*) != 4 || sizeof(D2DamageStrc) == 0x70, "D2DamageStrc is copied as 0x70 bytes");
 
@@ -251,7 +256,7 @@ BOOL __fastcall Skills_SrvStFunc_21_IsRevivableCorpse(::SGAMEDATA * pGame, D2Uni
     return BVar1;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 00262b10
 void __fastcall SKILLNEC_OnCurseExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * dwParam) {
@@ -1432,30 +1437,16 @@ BOOL __fastcall Skills_SrvDoFunc_057_IronGolem(::SGAMEDATA * pGame, D2UnitStrc *
     return 1;
 }
 
-static inline int GetUnitXInline(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      return pUnit->pPath.pStaticPath->nPosX;
-    }
+using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 
-    return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
-}
-
-static inline int GetUnitYInline(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      return pUnit->pPath.pStaticPath->nPosY;
-    }
-
-    return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
-}
+using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 
 // Necromancer Revive skill server handler. Removes the corpse's collision footprint, finds a free spawn coordinate near the corpse via GetFreeCoordinates_WithNeighboorRooms, sets UNITFLAG_TARGETABLE/CANBEATTACKED/etc, triggers mage-think AI, transitions the unit through a Death lifecycle event, frees its minions and clears its right skill, then relocates the unit to the new position — effectively converting a corpse into a living Revived monster.
 static BOOL __stdcall SKILLNEC_ReviveCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2Common::Collision::RemoveCollision_Type(D2Common::Units::UNITS_GetRoom(pUnit), GetUnitXInline(pUnit), GetUnitYInline(pUnit), D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x8000);
+    D2Common::Collision::RemoveCollision_Type(D2Common::Units::UNITS_GetRoom(pUnit), GetXPosFromDynamicPathUnitInline(pUnit), GetYPosFromDynamicPathUnitInline(pUnit), D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x8000);
     POINT ptRevivePos;
-    ptRevivePos.x = GetUnitXInline(pUnit);
-    ptRevivePos.y = GetUnitYInline(pUnit);
+    ptRevivePos.x = GetXPosFromDynamicPathUnitInline(pUnit);
+    ptRevivePos.y = GetYPosFromDynamicPathUnitInline(pUnit);
     D2RoomStrc* pRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(D2Common::Units::UNITS_GetRoom(pUnit), &ptRevivePos, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 1);
     if (!pRoom) {
       return 0;
@@ -1756,7 +1747,7 @@ BOOL __fastcall Skills_SrvDoFunc_062_BonePrison(::SGAMEDATA * pGame, D2UnitStrc 
         }
 
         D2Common::Units::StoreOwner(pMinion, pUnit);
-        D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pMinion->pPath.pDynamicPath, (uint8_t)D2Common::PATH::Path::DRLGPATH_GetDirectionFromCoords(GetUnitXInline(pMinion), GetUnitYInline(pMinion), nCursorX, nCursorY));
+        D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pMinion->pPath.pDynamicPath, (uint8_t)D2Common::PATH::Path::DRLGPATH_GetDirectionFromCoords(GetXPosFromDynamicPathUnitInline(pMinion), GetYPosFromDynamicPathUnitInline(pMinion), nCursorX, nCursorY));
       }
     }
 
@@ -2163,12 +2154,7 @@ BOOL __fastcall ITEMEVENT_BloodGolemLifeSteal(::SGAMEDATA * pGame, uint32_t nUni
     return 1;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 // Item-event callback that drains life from a revived necromancer minion back to its owner. Fires when pUnit is a monster with pParam->offset_0x4c damage dealt. Looks up the owner via GetOwnerUnit, checks owner is alive and above 0xFF HP, reads the monster's Skill1 leech rate from MonStats.txt via GetSkillParam4, subtracts a percentage of the dealt damage from owner HP (floor 0x100), and reduces the tracked damage value in pParam.
 // 1.14d mac: 002676d5
 BOOL __fastcall ITEMEVENT_BloodGolemShareDamage(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int32_t nSkillLvl) {

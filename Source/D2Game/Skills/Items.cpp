@@ -7,7 +7,10 @@
 #include "Source/D2Game/Seed.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Seed.inline.h"
+
+using ::D2Common::Units::GetClassIdInline;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 

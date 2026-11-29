@@ -398,10 +398,10 @@ void __fastcall AttachCorrectAiFunctionToMonster(::SGAMEDATA * pGame, D2UnitStrc
     }
 }
 
-static inline int GetClassIdInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetClassIdInline;
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit);
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetGUIDInline;
+using ::D2Common::Units::GetTypeInline;
 static inline uint32_t MonStatsFlagBit(int nClassId, TxtMonStatsField0x0c nFlag);
 
 // 1.14d mac: 001a45b1
@@ -1935,26 +1935,14 @@ int32_t __fastcall GetDistance(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     return nWeightedDist / 2;
 }
 
-static inline int GetUnitPosXInline(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      return pUnit->pPath.pStaticPath->nPosX;
-    }
-    return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
-}
-static inline int GetUnitPosYInline(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      return pUnit->pPath.pStaticPath->nPosY;
-    }
-    return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
-}
+using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 
 // Computes a weighted Chebyshev-style distance from pUnit to (nTargetX, nTargetY), subtracting half the unit's X size from each axis delta (clamped to 0). Returns (max*2 + min)/2, biasing toward the dominant axis. Used by monster AI to score approach distance accounting for unit collision size.
 // 1.14d mac: 001a5291
 int32_t __fastcall AI_GetWeightedDistanceToPoint(D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY) {
-    int nDiffX = GetUnitPosXInline(pUnit) - nTargetX;
-    int nDiffY = GetUnitPosYInline(pUnit) - nTargetY;
+    int nDiffX = GetXPosFromDynamicPathUnitInline(pUnit) - nTargetX;
+    int nDiffY = GetYPosFromDynamicPathUnitInline(pUnit) - nTargetY;
     if (nDiffX < 0) {
       nDiffX = -nDiffX;
     }
@@ -2777,13 +2765,7 @@ D2UnitStrc * __fastcall ForEach(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Monst
     }
 }
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-        return (eD2UnitType)6;
-    }
-    return pUnit->eUnitType;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // ForEach callback: for each living monster pOther within pCountBuf[3] distance of pUnit, increments a bucket in pCountBuf based on classId. Buckets 0-7 track specific Pandemonium-era minion classes (0x2C0, 0x2C1, 0x2C5, 0x2C7, 0x2C8, 0x2DB/DC/DD, plus a generic overflow bucket). Used to tally nearby minion composition for AI decisions.
 uint32_t __fastcall AI_CountNearbyMinionsByClass(uint32_t nUnused, D2UnitStrc * pUnit, D2UnitStrc * pOther, int * pCountBuf) {
@@ -2913,13 +2895,7 @@ BOOL __fastcall MONSTERAI_HasSkillInSlots(D2UnitStrc * pUnit, int32_t nSkillId) 
     return 0;
 }
 
-// GetGUID as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-        return (int)(-1);
-    }
-    return pUnit->nUnitGUID;
-}
+using ::D2Common::Units::GetGUIDInline;
 
 // 1.14d mac: 001a6a21
 void __fastcall MONSTERAI_SetOwnerGUIDAndType(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
@@ -4057,12 +4033,7 @@ D2UnitStrc * __fastcall MONSTERAI_GetTarget_WithWander(::SGAMEDATA * pGame, D2Un
     return nullptr;
 }
 
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 // HIDDEN/MULTILAYER AI TARGET:
 // Similar to GetTarget_WithWander but requires LOS
 // Used by lurker-type monsters that hide underground/invisible
@@ -15466,13 +15437,7 @@ void __fastcall AITHINK_Fn1_Goatman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     }
 }
 
-// GetAnimMode as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2PlayerAnimMode GetAnimModeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eAnimMode.ePlayerMode;
-    }
-    return (eD2PlayerAnimMode)0;
-}
+using ::D2Common::Units::GetAnimModeInline;
 
 // Unit-iteration callback used to locate a dead Fallen corpse eligible for revival by a Fallen Shaman. Accepts pCandidate if: it is a different monster unit; its base MonStats ID is 0x13 (Fallen) or 0x3A (Carver); alignment is neutral (0) and the corpse-dead flag (eUnitFlags bit 1) is set; has no passive or light state active; is in death animation mode (Kick); and is within the search radius stored in pOutResult[3]. On match, stores candidate in pOutResult[0], distance in pOutResult[2], and increments count at pOutResult[1].
 // 1.14d mac: 0028ef46
