@@ -527,55 +527,57 @@ void __fastcall Q32_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q2.cpp
 // 1.14d mac: 0023b47e
 void __fastcall Q32_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel - 0x6fU <= 1 && pQuestData->bIsNotIntroduction != '\0' && pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters < 5) {
-      bool bStateFlagAdvanced;
-      bStateFlagAdvanced = false;
-      if (pQuestData->nStateFlag == 1 || pQuestData->nStateFlag == 2) {
-        QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x278);
-        bStateFlagAdvanced = true;
-      }
-      if (!pQuestData->nStateFlagPrev) {
-        pQuestData->nQuestPacketFlags = '\0';
-        QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
-        pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
-      } else if (!bStateFlagAdvanced) {
+    int32_t nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
+    switch (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel) {
+      case 0x6f:
+      case 0x70:
+        {
+          if (!pQuestData->bIsNotIntroduction || pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters >= 5) {
+            break;
+          }
+
+          bool bStateFlagAdvanced = false;
+          if (pQuestData->nStateFlag == 1 || pQuestData->nStateFlag == 2) {
+            QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x278);
+            bStateFlagAdvanced = true;
+          }
+
+          if (!pQuestData->nStateFlagPrev) {
+            pQuestData->nQuestPacketFlags = '\0';
+            QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
+            pQuestData->sStateFunctions.fpQuestStateHandler[2] = nullptr;
+          } else if (!bStateFlagAdvanced) {
+            return;
+          }
+
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q32_UpdateQuestStep);
+          return;
+        }
+    }
+
+    if (nOldLevel == 0x6d) {
+      QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
+      if (pQuestData->nStateFlag != 2) {
         return;
       }
 
+      D2UnitStrc* pPlayer = pQuestArgs->pPlayer;
+      ::SGAMEDATA* pGame = pQuestArgs->pGame;
+      D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pPlayer)->pQuestRecord[pGame->nDifficulty];
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed) == 1 || D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits) == 1) {
+        return;
+      }
+
+      QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x294);
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q32_UpdateQuestStep);
-      return;
-    }
-    if (pQuestArgs->sQuestArgs.sLevelChange.nOldLevel != 0x6d) {
-      return;
-    }
+      if (pQuestData->nStateFlagPrev || !pQuestData->bIsNotIntroduction || pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters >= 5) {
+        return;
+      }
 
-    QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
-    if (pQuestData->nStateFlag != 2) {
-      return;
+      pQuestData->nQuestPacketFlags = '\0';
+      QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
+      pQuestData->sStateFunctions.fpQuestStateHandler[2] = nullptr;
     }
-
-    ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    if (bQuestState == 1) {
-      return;
-    }
-
-    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
-    if (bQuestState == 1) {
-      return;
-    }
-
-    QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x294);
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q32_UpdateQuestStep);
-    if (!(!pQuestData->nStateFlagPrev && pQuestData->bIsNotIntroduction != '\0' && pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters < 5)) {
-      return;
-    }
-
-    pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
 }
 
 // Q32_ActiveFilter (A5Q2 Rescue on Mount Arreat) -- fpActiveFilter: should this unit be quest-active for the player?
