@@ -670,9 +670,7 @@ void __fastcall Q10_GetQuestInfo(::SGAMEDATA * pGame, uint32_t * pdwBoxCount, bo
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheHoradricStaff);
     if (pQuestData) {
       *pdwBoxCount = pQuestData->pQuestSpecificData.pA2Q2->nBoxCount;
-      *pdwBoxCount = 0;
-      *pbInfoPresent = true;
-      return;
+      *pbInfoPresent = pQuestData->pQuestSpecificData.pA2Q2->bHasCube;
     }
 
     *pdwBoxCount = 0;
