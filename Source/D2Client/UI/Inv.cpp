@@ -1872,221 +1872,201 @@ static void __stdcall INV_CalcWeaponDamageRange(D2UnitStrc * pUnit, eD2UnitStat 
 // Formats weapon damage text for item tooltips, handling one-handed, two-handed, barbarian dual-wield, throwable, and missile potion damage display. Calculates min/max damage based on weapon type, applies color coding for modified stats, and formats elemental damage for missile potions with duration scaling.
 // 1.14d mac: 000bd87b
 void __stdcall szPrintfBuffer(D2UnitStrc * pUnit, uint16_t * wszText) {
-    int32_t nElemMinDamage;
-    int32_t nElemDuration;
-    uint16_t wStringId;
-    int iDurationFrames;
-    uint16_t* pwLocaleStr;
-    uint32_t nColor;
-    uint16_t* pszBufCursor;
-    uint16_t wszTwoHandDamageBuffer[128];
-    uint16_t wszTempBuffer[256];
-    uint16_t wszDamageTextBuf[256];
-    char szPrintfBuffer[256];
-    int bIsDamageModified;
-    int32_t nMaxDamage;
-    uint32_t nMinDamage;
-    for (iDurationFrames = 0; iDurationFrames < 0x100; iDurationFrames++) {
-      wszTempBuffer[iDurationFrames] = L'\0';
+    uint16_t wszValue[256];
+    char szValue[256];
+    int bModified;
+    int nMaxDamage;
+    int nMinDamage;
+
+    for (int i = 0; i < 256; i++) {
+      wszValue[i] = L'\0';
     }
 
-    uint16_t* pwColorPrefix = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-    uint16_t* pwColorSuffix = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-    uint32_t nTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_MissilePotion);
-    if (nTypeCheck) {
-      nTypeCheck = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wMissileType(pUnit);
-      nMinDamage = nTypeCheck;
-      for (iDurationFrames = 0; iDurationFrames < 0x100; iDurationFrames++) {
-        wszDamageTextBuf[iDurationFrames] = L'\0';
+    uint16_t* pwszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+    uint16_t* pwszNewLine = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+
+    if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_MissilePotion)) {
+      nMinDamage = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wMissileType(pUnit);
+      uint16_t wszLine[256];
+      for (int i = 0; i < 256; i++) {
+        wszLine[i] = L'\0';
       }
 
-      int nUnit = 0x0;
-      nElemMinDamage = D2Common::Units::Missile::GetMinElemDamage(nullptr, pPlayerUnit_lcl, nTypeCheck, 1);
-      nMaxDamage = D2Common::Units::Missile::GetMaxElemDamage(nullptr, pPlayerUnit_lcl, nMinDamage, 1);
-      pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xd8b);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszDamageTextBuf, pwLocaleStr);
-      ui::AppendAsWideChar(wszDamageTextBuf, 0);
-      uint8_t bColorCode = D2Common::Units::Missile::GetElemTypeFromMissileId(nMinDamage);
-      switch (bColorCode) {
-        case 5:
-          nUnit = (int)0x2;
-        nElemDuration = D2Common::Units::Missile::GetElementalLength(nullptr, pPlayerUnit_lcl, nMinDamage, 1);
-        iDurationFrames = nElemDuration / 0x19;
-        if (iDurationFrames <= 0) {
-          iDurationFrames = 1;
+      int nColor = 0;
+      int nMissileMin = D2Common::Units::Missile::GetMinElemDamage(nullptr, pPlayer, nMinDamage, 1);
+      nMaxDamage = D2Common::Units::Missile::GetMaxElemDamage(nullptr, pPlayer, nMinDamage, 1);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xd8b));
+      ui::AppendAsWideChar(wszLine, 0);
+
+      switch (D2Common::Units::Missile::GetElemTypeFromMissileId(nMinDamage)) {
+        case 5: {
+          nColor = 2;
+          int nFrames = D2Common::Units::Missile::GetElementalLength(nullptr, pPlayer, nMinDamage, 1) / 25;
+          if (nFrames <= 0) {
+            nFrames = 1;
+          }
+
+          nMissileMin /= nFrames;
+          nMaxDamage /= nFrames;
+          break;
         }
-
-        nElemMinDamage /= iDurationFrames;
-        nMaxDamage /= iDurationFrames;
-        break;
         case 4:
-          nUnit = 0x3;
-        break;
+          nColor = 3;
+          break;
         case 1:
-          nUnit = 0x1;
-        break;
+          nColor = 1;
+          break;
         case 2:
-          nUnit = (int)0x4;
-        break;
+          nColor = 4;
+          break;
       }
 
-      nElemMinDamage += D2Common::Units::Missile::GetMinDamage(nullptr, pPlayerUnit_lcl, nMinDamage, 1);
-      int nCalcMinDamage = nElemMinDamage >> 8;
-      nElemMinDamage = D2Common::Units::Missile::GetMaxDamage(nullptr, pPlayerUnit_lcl, nMinDamage, 1);
-      iDurationFrames = nElemMinDamage + nMaxDamage >> 8;
-      if (iDurationFrames <= nCalcMinDamage) {
-        iDurationFrames = nCalcMinDamage;
+      nMissileMin += D2Common::Units::Missile::GetMinDamage(nullptr, pPlayer, nMinDamage, 1);
+      int nMissileMax = nMaxDamage + D2Common::Units::Missile::GetMaxDamage(nullptr, pPlayer, nMinDamage, 1);
+      nMissileMin >>= 8;
+      nMissileMax >>= 8;
+      if (nMissileMax <= nMissileMin) {
+        nMissileMax = nMissileMin;
       }
 
-      Storm::Source::SSTR::SStrPrintf(szPrintfBuffer, 0x100, "%i", nCalcMinDamage);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszTempBuffer, szPrintfBuffer, 9);
-      ui::AppendAsWideChar(wszTempBuffer, nUnit);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf, pwColorPrefix);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf, wszTempBuffer);
-      if (nCalcMinDamage != iDurationFrames) {
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf, pwColorPrefix);
-        pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xd88);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf, pwLocaleStr);
-        Storm::Source::SSTR::SStrPrintf(szPrintfBuffer, 0x100, "%i", iDurationFrames);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszTempBuffer, szPrintfBuffer, 9);
-        ui::AppendAsWideChar(wszTempBuffer, nUnit);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf, pwColorPrefix);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf, wszTempBuffer);
+      Storm::Source::SSTR::SStrPrintf(szValue, sizeof(szValue), "%i", nMissileMin);
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszValue, szValue, 9);
+      ui::AppendAsWideChar(wszValue, nColor);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, pwszSpace);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszValue);
+      if (nMissileMin != nMissileMax) {
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, pwszSpace);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xd88));
+        Storm::Source::SSTR::SStrPrintf(szValue, sizeof(szValue), "%i", nMissileMax);
+        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszValue, szValue, 9);
+        ui::AppendAsWideChar(wszValue, nColor);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, pwszSpace);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszValue);
       }
 
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf, pwColorSuffix);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszDamageTextBuf);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, pwszNewLine);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszLine);
       return;
     }
 
-    BOOL BVar1;
-    bIsDamageModified = 0;
-    nElemMinDamage = D2Common::ITEMS::Items::BARBARIAN_CheckItemData_b1or2Handed_isTrue(pPlayerUnit_lcl, pUnit);
-    if (nElemMinDamage) {
-      INV_CalcWeaponDamageRange(pPlayerUnit_lcl, UNITSTAT_secondary_mindamage, UNITSTAT_secondary_maxdamage, (int*)&nMinDamage, &nMaxDamage, &bIsDamageModified, pUnit);
-      for (iDurationFrames = 0; iDurationFrames < 0x80; iDurationFrames++) {
-        wszTwoHandDamageBuffer[iDurationFrames] = L'\0';
+    bModified = 0;
+    if (D2Common::ITEMS::Items::BARBARIAN_CheckItemData_b1or2Handed_isTrue(pPlayer, pUnit)) {
+      uint16_t wszTwoHand[128];
+      uint16_t wszOneHand[128];
+
+      INV_CalcWeaponDamageRange(pPlayer, UNITSTAT_secondary_mindamage, UNITSTAT_secondary_maxdamage, &nMinDamage, &nMaxDamage, &bModified, pUnit);
+      for (int i = 0; i < 128; i++) {
+        wszTwoHand[i] = L'\0';
       }
 
-      pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xd8a);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszTwoHandDamageBuffer, pwLocaleStr);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTwoHandDamageBuffer, pwColorPrefix);
-      Storm::Source::SSTR::SStrPrintf(szPrintfBuffer, 0x100, "%i", nMinDamage);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszTempBuffer, szPrintfBuffer, 5);
-      if (bIsDamageModified) {
-        ui::AppendAsWideChar(wszTempBuffer, 3);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszTwoHand, D2Lang::StrTable::strtable::GetLocaleString(0xd8a));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTwoHand, pwszSpace);
+      Storm::Source::SSTR::SStrPrintf(szValue, sizeof(szValue), "%i", nMinDamage);
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszValue, szValue, 5);
+      if (bModified) {
+        ui::AppendAsWideChar(wszValue, 3);
       }
 
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTwoHandDamageBuffer, wszTempBuffer);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTwoHandDamageBuffer, pwColorPrefix);
-      pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xd88);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTwoHandDamageBuffer, pwLocaleStr);
-      Storm::Source::SSTR::SStrPrintf(szPrintfBuffer, 0x100, "%i", nMaxDamage);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszTempBuffer, szPrintfBuffer, 5);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTwoHandDamageBuffer, pwColorPrefix);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTwoHandDamageBuffer, wszTempBuffer);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTwoHandDamageBuffer, pwColorSuffix);
-      INV_CalcWeaponDamageRange(pPlayerUnit_lcl, UNITSTAT_mindamage, UNITSTAT_maxdamage, (int*)&nMinDamage, &nMaxDamage, &bIsDamageModified, pUnit);
-      pszBufCursor = wszDamageTextBuf + 0x80;
-      for (iDurationFrames = 0x40; iDurationFrames; iDurationFrames--) {
-        pszBufCursor[0] = L'\0';
-        pszBufCursor[1] = L'\0';
-        pszBufCursor += 2;
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTwoHand, wszValue);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTwoHand, pwszSpace);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTwoHand, D2Lang::StrTable::strtable::GetLocaleString(0xd88));
+      Storm::Source::SSTR::SStrPrintf(szValue, sizeof(szValue), "%i", nMaxDamage);
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszValue, szValue, 5);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTwoHand, pwszSpace);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTwoHand, wszValue);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTwoHand, pwszNewLine);
+
+      INV_CalcWeaponDamageRange(pPlayer, UNITSTAT_mindamage, UNITSTAT_maxdamage, &nMinDamage, &nMaxDamage, &bModified, pUnit);
+      for (int i = 0; i < 128; i++) {
+        wszOneHand[i] = L'\0';
       }
 
-      pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xd89);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszDamageTextBuf + 0x80, pwLocaleStr);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf + 0x80, pwColorPrefix);
-      Storm::Source::SSTR::SStrPrintf(szPrintfBuffer, 0x100, "%i", nMinDamage);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszTempBuffer, szPrintfBuffer, 5);
-      if (bIsDamageModified) {
-        ui::AppendAsWideChar(wszTempBuffer, 3);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOneHand, D2Lang::StrTable::strtable::GetLocaleString(0xd89));
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOneHand, pwszSpace);
+      Storm::Source::SSTR::SStrPrintf(szValue, sizeof(szValue), "%i", nMinDamage);
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszValue, szValue, 5);
+      if (bModified) {
+        ui::AppendAsWideChar(wszValue, 3);
       }
 
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf + 0x80, wszTempBuffer);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf + 0x80, pwColorPrefix);
-      pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xd88);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf + 0x80, pwLocaleStr);
-      Storm::Source::SSTR::SStrPrintf(szPrintfBuffer, 0x100, "%i", nMaxDamage);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszTempBuffer, szPrintfBuffer, 5);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf + 0x80, pwColorPrefix);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf + 0x80, wszTempBuffer);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf + 0x80, pwColorSuffix);
-      ui::AppendAsWideChar(wszTwoHandDamageBuffer, 0);
-      ui::AppendAsWideChar(wszDamageTextBuf + 0x80, 0);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszTwoHandDamageBuffer);
-      pwLocaleStr = wszDamageTextBuf + 0x80;
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOneHand, wszValue);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOneHand, pwszSpace);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOneHand, D2Lang::StrTable::strtable::GetLocaleString(0xd88));
+      Storm::Source::SSTR::SStrPrintf(szValue, sizeof(szValue), "%i", nMaxDamage);
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszValue, szValue, 5);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOneHand, pwszSpace);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOneHand, wszValue);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOneHand, pwszNewLine);
+
+      ui::AppendAsWideChar(wszTwoHand, 0);
+      ui::AppendAsWideChar(wszOneHand, 0);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszTwoHand);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszOneHand);
     } else {
-      BVar1 = D2Common::ITEMS::Items::IsTwoHanded(pUnit);
-      if (BVar1) {
-        INV_CalcWeaponDamageRange(pPlayerUnit_lcl, UNITSTAT_secondary_mindamage, UNITSTAT_secondary_maxdamage, (int*)&nMinDamage, &nMaxDamage, &bIsDamageModified, pUnit);
+      uint16_t wStringId;
+      if (D2Common::ITEMS::Items::IsTwoHanded(pUnit)) {
+        INV_CalcWeaponDamageRange(pPlayer, UNITSTAT_secondary_mindamage, UNITSTAT_secondary_maxdamage, &nMinDamage, &nMaxDamage, &bModified, pUnit);
         wStringId = 0xd8a;
       } else {
-        INV_CalcWeaponDamageRange(pPlayerUnit_lcl, UNITSTAT_mindamage, UNITSTAT_maxdamage, (int*)&nMinDamage, &nMaxDamage, &bIsDamageModified, pUnit);
+        INV_CalcWeaponDamageRange(pPlayer, UNITSTAT_mindamage, UNITSTAT_maxdamage, &nMinDamage, &nMaxDamage, &bModified, pUnit);
         wStringId = 0xd89;
       }
-      if (nMaxDamage <= (int)(nMinDamage + 1)) {
+      if (nMaxDamage <= nMinDamage + 1) {
         nMaxDamage = nMinDamage + 1;
       }
 
-      pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(wStringId);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwLocaleStr);
-      Storm::Source::SSTR::SStrPrintf(szPrintfBuffer, 0x100, "%i", nMinDamage);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszTempBuffer, szPrintfBuffer, 9);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwColorPrefix);
-      if (bIsDamageModified) {
-        ui::AppendAsWideChar(wszTempBuffer, 3);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, D2Lang::StrTable::strtable::GetLocaleString(wStringId));
+      Storm::Source::SSTR::SStrPrintf(szValue, sizeof(szValue), "%i", nMinDamage);
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszValue, szValue, 9);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwszSpace);
+      if (bModified) {
+        ui::AppendAsWideChar(wszValue, 3);
       }
 
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszTempBuffer);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwColorPrefix);
-      pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xd88);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwLocaleStr);
-      Storm::Source::SSTR::SStrPrintf(szPrintfBuffer, 0x100, "%i", nMaxDamage);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszTempBuffer, szPrintfBuffer, 9);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwColorPrefix);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszTempBuffer);
-      pwLocaleStr = pwColorSuffix;
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszValue);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwszSpace);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xd88));
+      Storm::Source::SSTR::SStrPrintf(szValue, sizeof(szValue), "%i", nMaxDamage);
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszValue, szValue, 9);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwszSpace);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszValue);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwszNewLine);
     }
 
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwLocaleStr);
-    bIsDamageModified = 0;
-    nElemMinDamage = D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pUnit, UNITSTAT_item_mindamage_percent, 0);
-    if (nElemMinDamage || (nElemMinDamage = D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pUnit, UNITSTAT_item_maxdamage_percent, 0) , nElemMinDamage != 0) || (nElemMinDamage = D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pUnit, UNITSTAT_item_throw_mindamage, 0) , nElemMinDamage != 0) || (nElemMinDamage = D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pUnit, UNITSTAT_item_throw_maxdamage, 0) , nElemMinDamage != 0)) {
-      bIsDamageModified = 1;
+    bModified = 0;
+    if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pUnit, UNITSTAT_item_mindamage_percent, 0)
+        || D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pUnit, UNITSTAT_item_maxdamage_percent, 0)
+        || D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pUnit, UNITSTAT_item_throw_mindamage, 0)
+        || D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pUnit, UNITSTAT_item_throw_maxdamage, 0)) {
+      bModified = 1;
     }
 
-    nElemMinDamage = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pUnit);
-    if (!nElemMinDamage) {
-      return;
-    }
+    if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pUnit)) {
+      uint16_t wszLine[256];
+      for (int i = 0; i < 256; i++) {
+        wszLine[i] = L'\0';
+      }
 
-    for (iDurationFrames = 0; iDurationFrames < 0x100; iDurationFrames++) {
-      wszDamageTextBuf[iDurationFrames] = L'\0';
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xd8b));
+      ui::AppendAsWideChar(wszLine, 0);
+      INV_CalcWeaponDamageRange(pPlayer, UNITSTAT_item_throw_mindamage, UNITSTAT_item_throw_maxdamage, &nMinDamage, &nMaxDamage, &bModified, pUnit);
+      Storm::Source::SSTR::SStrPrintf(szValue, sizeof(szValue), "%i", nMinDamage);
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszValue, szValue, 9);
+      const int nColor = bModified ? 3 : 0;
+      ui::AppendAsWideChar(wszValue, nColor);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, pwszSpace);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszValue);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, pwszSpace);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xd88));
+      Storm::Source::SSTR::SStrPrintf(szValue, sizeof(szValue), "%i", nMaxDamage);
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszValue, szValue, 9);
+      ui::AppendAsWideChar(wszValue, nColor);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, pwszSpace);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszValue);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, pwszNewLine);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLine);
     }
-
-    pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xd8b);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszDamageTextBuf, pwLocaleStr);
-    ui::AppendAsWideChar(wszDamageTextBuf, 0);
-    INV_CalcWeaponDamageRange(pPlayerUnit_lcl, UNITSTAT_item_throw_mindamage, UNITSTAT_item_throw_maxdamage, (int*)&nMinDamage, &nMaxDamage, &bIsDamageModified, pUnit);
-    Storm::Source::SSTR::SStrPrintf(szPrintfBuffer, 0x100, "%i", nMinDamage);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszTempBuffer, szPrintfBuffer, 9);
-    nColor = bIsDamageModified ? 3 : 0;
-    ui::AppendAsWideChar(wszTempBuffer, nColor);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf, pwColorPrefix);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf, wszTempBuffer);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf, pwColorPrefix);
-    pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xd88);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf, pwLocaleStr);
-    Storm::Source::SSTR::SStrPrintf(szPrintfBuffer, 0x100, "%i", nMaxDamage);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszTempBuffer, szPrintfBuffer, 9);
-    ui::AppendAsWideChar(wszTempBuffer, nColor);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf, pwColorPrefix);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf, wszTempBuffer);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszDamageTextBuf, pwColorSuffix);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszDamageTextBuf);
-    return;
 }
 
 // 1.14d mac: 000be922
