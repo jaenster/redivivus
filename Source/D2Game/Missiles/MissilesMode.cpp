@@ -3711,29 +3711,28 @@ void __fastcall Missiles_SrvDmgFunc_PhysToElementalByCalc1(::SGAMEDATA * pGame, 
 
 // 1.14d mac: 001d6895
 void __fastcall Missiles_SrvDmgFunc_RecalcElementalWithClear(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage) {
-    int nClassId;
     D2MissilesTxt* pMissilesTxt = GetMissilesTxtInline(GetClassIdInline(pUnit));
     if (!pMissilesTxt) {
       return;
     }
 
-    uint32_t nCalcExpression = pMissilesTxt->DmgCalc1;
-    int32_t nCalcResult = D2Common::Units::Missile::MISSILE_EvalMissileCalc(pUnit, UNIT::SUnit::GetOwnerUnit(pGame, pUnit), nCalcExpression, -1, -1);
-    if (nCalcResult <= 0) {
+    int32_t nPercent = D2Common::Units::Missile::MISSILE_EvalMissileCalc(pUnit, UNIT::SUnit::GetOwnerUnit(pGame, pUnit), pMissilesTxt->DmgCalc1, -1, -1);
+    if (nPercent <= 0) {
       return;
     }
-    if (nCalcResult >= 100) {
-      nCalcResult = 100;
+
+    if (nPercent >= 100) {
+      nPercent = 100;
     }
 
-    nCalcResult = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pDamage->dwPhysDamage, nCalcResult, 100);
-    if (nCalcResult >= pDamage->dwPhysDamage) {
-      nCalcResult = pDamage->dwPhysDamage;
+    int32_t nDamage = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pDamage->dwPhysDamage, nPercent, 100);
+    if (nDamage >= pDamage->dwPhysDamage) {
+      nDamage = pDamage->dwPhysDamage;
     }
 
-    int32_t nElemDamage = MISSILES_CalculateElementalDamage(pGame, pUnit, pTarget, pDamage);
+    nDamage += MISSILES_CalculateElementalDamage(pGame, pUnit, pTarget, pDamage);
     MISSILES_ClearDamageStruct(pGame, pUnit, pDamage);
-    MISSILES_AddElementalDamageBonus(pGame, pUnit, pTarget, pDamage, nCalcResult + nElemDamage);
+    MISSILES_AddElementalDamageBonus(pGame, pUnit, pTarget, pDamage, nDamage);
 }
 
 // MISSILESSRVDMGFUNCS entry (Hits passes the D2DamageStrc that MISSILE_SetDamage filled). Sets pDamage->dwFrzLength (+0x34) to the unit's coldlength stat scaled by MissilesTxt dParam1 percent (negative treated as 0) and clears dwColdLength (+0x30).
