@@ -1040,37 +1040,56 @@ static uint8_t * __stdcall GFX_LoadCompositCof(uint8_t * * pnOutCofData, uint32_
     return pGfxCofData;
 }
 
+// GetType and GetClassId as their callers inlined them.
+static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
+    eD2UnitType eUnitType = UNIT_COUNT;
+    if (pUnit) {
+        eUnitType = pUnit->eUnitType;
+    }
+    return eUnitType;
+}
+
+static inline int GetClassIdInline(D2UnitStrc * pUnit) {
+    if (!pUnit) {
+        return -1;
+    }
+    return pUnit->nClassId;
+}
+
+// Loads a unit's composite COF for one mode and marks that component loaded.
+static inline BOOL GFX_LoadCompositeModeCof(D2UnitStrc * pUnit, int32_t nMode) {
+    uint8_t* pCofData;
+    if (!GFX_LoadCompositCof(&pCofData, nMode, pUnit)) {
+        return 0;
+    }
+
+    GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nMode, '\x01');
+    return 1;
+}
+
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00069a64
-static void GFX_LoadMonsterModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
+static uint32_t GFX_LoadMonsterModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
     eD2UnitType eUnitType;
     int32_t nAnimMode;
     int nClassId;
 
-    eD2UnitType eTypeValue = UNIT_COUNT;
-    if (pUnit) {
-      eTypeValue = pUnit->eUnitType;
-    }
-
-    eUnitType = eTypeValue;
-    const int nClassValue = !pUnit ? -1 : pUnit->nClassId;
-    nClassId = nClassValue;
+    eUnitType = GetTypeInline(pUnit);
+    nClassId = GetClassIdInline(pUnit);
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x464);
-    uint32_t bHasComponent = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, nComponent);
-    if (bHasComponent) {
-      uint8_t byComponent = GfxUtil::GFXUTIL_GetGfxInfoComponent(pUnit, nComponent);
-      if (byComponent) {
-        return;
+    if (D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, nComponent)) {
+      if (GfxUtil::GFXUTIL_GetGfxInfoComponent(pUnit, nComponent)) {
+        return 0;
       }
 
       uint8_t* nOutCofData;
       if (!GFX_LoadCompositCof(&nOutCofData, nComponent, pUnit)) {
-        return;
+        return 0;
       }
 
       GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nComponent, '\x01');
-      return;
+      return 1;
     }
 
     Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x486);
@@ -1079,29 +1098,25 @@ static void GFX_LoadMonsterModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00064d30
-static void GFX_LoadObjectModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
+static uint32_t GFX_LoadObjectModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
     uint8_t* nCofDataResult;
     eD2UnitType eUnitType;
     int32_t nAnimMode;
     int nClassId;
 
-    eD2UnitType eTypeValue = UNIT_COUNT;
-    if (pUnit) {
-      eTypeValue = pUnit->eUnitType;
-    }
-
-    eUnitType = eTypeValue;
-    const int nClassValue = !pUnit ? -1 : pUnit->nClassId;
-    nClassId = nClassValue;
+    eUnitType = GetTypeInline(pUnit);
+    nClassId = GetClassIdInline(pUnit);
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x4be);
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
     if (!pObjectsTxt) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c2);
       exit(-1);
-    } else if (pObjectsTxt->Mode[nComponent] == 1) {
+    }
+
+    if (pObjectsTxt->Mode[nComponent] == 1) {
       if (GfxUtil::GFXUTIL_GetGfxInfoComponent(pUnit, nComponent)) {
-        return;
+        return 0;
       }
 
       if (!GFX_LoadCompositCof(&nCofDataResult, nComponent, pUnit)) {
@@ -1110,11 +1125,11 @@ static void GFX_LoadObjectModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
       }
 
       GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nComponent, '\x01');
-      return;
-    } else {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4dc);
-      exit(-1);
+      return 1;
     }
+
+    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4dc);
+    exit(-1);
 }
 
 static uint32_t GFX_LoadGenericModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
@@ -1878,42 +1893,35 @@ static void GFX_LoadMonsterModeCofByState(D2UnitStrc * pUnit, uint32_t nAnimMode
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00064afb
 D2GfxInfoUnkStrc * __fastcall GFX_EnsureUnitCofLoaded(D2UnitStrc * pUnit, int32_t nWeaponClass, int nAnimMode) {
-    D2GfxInfoUnkStrc* pGfxInfo;
+    eD2UnitType eUnitType;
+    int32_t nModeDefault;
     int nClassId;
-    eD2UnitType eUnitType = UNIT_COUNT;
-    if (pUnit) {
-      eUnitType = pUnit->eUnitType;
-      nClassId = pUnit->nClassId;
-    } else {
-      nClassId = -1;
+
+    eUnitType = GetTypeInline(pUnit);
+    nClassId = GetClassIdInline(pUnit);
+    nModeDefault = D2Common::Units::GetAnimOrSeqMode(pUnit);
+    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nModeDefault, ".\\ENGINE\\Gfx.cpp", 0x502);
+    if (nAnimMode == -1) {
+      nAnimMode = nModeDefault;
     }
 
-    uint32_t nModeDefault = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, (int*)&nModeDefault, ".\\ENGINE\\Gfx.cpp", 0x502);
-    uint32_t nModeEff = nAnimMode;
-    if (nAnimMode == -1) {
-      nModeEff = nModeDefault;
-    }
     if (eUnitType == UNIT_MONSTER) {
-      GFX_LoadMonsterModeCofByState(pUnit, nModeEff);
-      pGfxInfo = GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, nModeEff);
-      return pGfxInfo;
+      GFX_LoadMonsterModeCofByState(pUnit, nAnimMode);
+      return GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, nAnimMode);
     }
+
     if (eUnitType == UNIT_PLAYER) {
-      uint8_t* bLoaded;
-      uint8_t* pCofData = 0;
-      bLoaded = GFX_LoadCompositCof(&pCofData, nModeEff, pUnit);
-      if (bLoaded) {
-        GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nModeEff, '\x01');
+      uint8_t* pCofData;
+      if (GFX_LoadCompositCof(&pCofData, nAnimMode, pUnit)) {
+        GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nAnimMode, '\x01');
       }
 
-      pGfxInfo = GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1);
-      return pGfxInfo;
+      return GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1);
     }
+
     if (eUnitType == UNIT_OBJECT) {
-      GFX_LoadObjectModeCof(pUnit, nModeEff);
-      pGfxInfo = GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1);
-      return pGfxInfo;
+      GFX_LoadObjectModeCof(pUnit, nAnimMode);
+      return GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1);
     }
 
     return nullptr;
@@ -2420,47 +2428,24 @@ void __fastcall GFX_AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, in
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00067e08
 void __fastcall GFX_LoadUnitModeCof(D2UnitStrc * pUnit, int32_t nUnused) {
-    // Frame slots -20..-12 are ONE object: &nCompositResult is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint8_t* nCompositResult;
-      int nClassId;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint8_t* bLoaded;
-    eD2UnitType eUnitType = UNIT_COUNT;
-    if (pUnit) {
-      eUnitType = pUnit->eUnitType;
-      __frame0.nClassId = pUnit->nClassId;
-    } else {
-      __frame0.nClassId = -1;
-    }
+    eD2UnitType eUnitType;
+    int32_t nSeqMode;
+    int nClassId;
 
-    uint32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &__frame0.nClassId, (int*)&nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd17);
-    uint32_t nSeqModeCopy = nSeqMode;
+    eUnitType = GetTypeInline(pUnit);
+    nClassId = GetClassIdInline(pUnit);
+    nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd17);
     switch (eUnitType) {
       case UNIT_PLAYER:
-        {
-          bLoaded = GFX_LoadCompositCof(&__frame0.nCompositResult, nSeqMode, pUnit);
-          if (!bLoaded) {
-            return;
-          }
-
-          GfxUtil::GFXUTIL_SetGfxInfoComponent(pUnit, nSeqModeCopy, '\x01');
-          return;
-        }
+        GFX_LoadCompositeModeCof(pUnit, nSeqMode);
+        return;
       case UNIT_MONSTER:
-        {
-          GFX_LoadMonsterModeCofByState(pUnit, nSeqMode);
-          return;
-        }
+        GFX_LoadMonsterModeCofByState(pUnit, nSeqMode);
+        return;
       case UNIT_OBJECT:
-        {
-          GFX_LoadObjectModeCof(pUnit, nSeqMode);
-          return;
-        }
+        GFX_LoadObjectModeCof(pUnit, nSeqMode);
+        return;
     }
 
     Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd26);

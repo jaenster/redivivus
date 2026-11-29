@@ -1183,7 +1183,7 @@ static void __stdcall PLAYER_InteractWithObject(int32_t nObjectGUID, D2UnderMous
 }
 
 // 1.14d mac: 001222c3
-static void PLAYER_InteractWithUnit(int32_t nTargetGUID, D2UnderMouseStrc * pUnderMouse) {
+static void PLAYER_InteractWithUnit(D2UnderMouseStrc * pUnderMouse, int32_t nTargetGUID) {
     uint32_t nDistance = D2Common::Collision::GetDistanceBetweenUnits(pUnderMouse->pTarget, pUnderMouse->pPlayer);
     if (nDistance <= 2) {
       BOOL bBlocked;
@@ -1211,7 +1211,7 @@ void __fastcall PLAYER_InteractAtTarget(D2UnitStrc * pTargetUnit) {
     sInteractInfo.pTarget = pTargetUnit;
     sInteractInfo.pPlayer = GetPlayerUnit_UI();
     sInteractInfo.nAttackActionType = 2;
-    PLAYER_InteractWithUnit(!pTargetUnit ? -1 : pTargetUnit->nUnitGUID, &sInteractInfo);
+    PLAYER_InteractWithUnit(&sInteractInfo, !pTargetUnit ? -1 : pTargetUnit->nUnitGUID);
 }
 
 // 1.14d mac: 00122391
@@ -1909,7 +1909,7 @@ static void INPUT_ExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
                   pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
                   bRoomInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
                   if (bRoomInTown) {
-                    PLAYER_InteractWithUnit(nTargetUnitGUID, pUnderMouse);
+                    PLAYER_InteractWithUnit(pUnderMouse, nTargetUnitGUID);
                     return;
                   }
                 }
@@ -2835,146 +2835,5 @@ void __fastcall PLAYER_ProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
     CLIENT_ResolvePlayerCollision(pUnit);
 }
 
-uint8_t * __fastcall Unreferenced_004637f0(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return pUnit->pUnitData.pUnitDataMonster->Components;
-    }
-
-    return nullptr;
-}
-
-uint16_t * __fastcall PLAYER_GetMonsterOwnerId(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.wszMonsterName;
-    }
-
-    return nullptr;
-}
-
-static void __stdcall PLAYER_PlaceUnitInRoom(int32_t nX, D2RoomStrc * pRoom, D2UnitStrc * pUnit, int32_t nY) {
-    if (pUnit) {
-      pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW | UNITFLAG_TARGETABLE;
-    }
-
-    D2Common::Units::InitializeStaticPath(pUnit, pRoom, nX, nY);
-    D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
-    D2Common::Unit::DRLGROOM_AddUnitToRoom(pUnit, pRoom);
-}
-
-// 1.14d mac: 000fdb30
-void __fastcall CLIENT_UpdateMonsterAllegiance(D2UnitStrc * pUnit, uint8_t byOldAllegiance, uint8_t byNewAllegiance) {
-    int nOldAllegiance = byOldAllegiance;
-    int nNewAllegiance = byNewAllegiance;
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER && nOldAllegiance != nNewAllegiance)) {
-      return;
-    }
-
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!pRoom) {
-      return;
-    }
-    if (nNewAllegiance == 2) {
-      D2Common::DUNGEON::Dungeon::DRLGROOM_IncreaseAlliedCount(pRoom);
-    } else {
-      if (nOldAllegiance == 2) {
-        D2Common::DUNGEON::Dungeon::DRLGROOM_DecreaseAlliedCount(pRoom);
-      }
-    }
-
-    D2Common::PATH::DynamicPath::PATH_UpdateCollisionWidth(pUnit);
-}
-
-// 1.14d mac: 000fdbf0
-void __stdcall CLIENT_ClearServerAndClientUnitLists() {
-    int nSize = 0x300;
-    D2UnitStrc** ppUnit = CUnit::ServerSideUnitHashTables[0];
-    for (; nSize; nSize--) {
-      *ppUnit = 0;
-      ppUnit++;
-    }
-
-    nSize = 0x300;
-    ppUnit = CUnit::ClientSideUnitHashTables[0];
-    for (; nSize; nSize--) {
-      *ppUnit = 0;
-      ppUnit++;
-    }
-}
-
-// Iterates all 128 buckets of the server-side unit hash table. For each unit calls CLIENT_UpdateUnitFrame, then looks up the matching entry in the client-side hash table and dispatches CLIENT_DispatchMonsterAiBehavior (monsters) or OBJECT_ExecuteClientFunction (objects). Halts fatally on unit-type mismatch.
-// 1.14d mac: 000fe0e7
-void __stdcall CUNIT_UpdateClientFramesAndAI(D2UnitStrc * * pUnitHashTable) {
-    for (int nBucketIdx = 0; nBucketIdx < 0x80; nBucketIdx++) {
-      D2UnitStrc* pCurUnit = pUnitHashTable[nBucketIdx];
-      while (pCurUnit) {
-        D2UnitStrc* pNextUnit = pCurUnit->pListNext; // steer-ok: next link saved before the frame update and AI dispatch can touch the node
-        uint32_t nUnitGUID = pCurUnit->nUnitGUID;
-        eD2UnitType eCurUnitType = pCurUnit->eUnitType;
-        Path::CLIENT_UpdateUnitFrame(pCurUnit);
-        D2UnitStrc* pUnit;
-        for (pUnit = CUnit::ClientSideUnitHashTables[eCurUnitType][nUnitGUID & 0x7f]; pUnit; pUnit = pUnit->pListNext) {
-          if (pUnit->nUnitGUID == nUnitGUID) {
-            break;
-          }
-        }
-
-        if (pUnit) {
-          eD2UnitType eMatchedUnitType = pUnit->eUnitType;
-          if (eMatchedUnitType != eCurUnitType) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
-            exit(-1);
-          }
-          if (eMatchedUnitType == UNIT_MONSTER) {
-            Source::ClientEngine::CLIENT_DispatchMonsterAiBehavior(pUnit);
-          } else if (eMatchedUnitType == UNIT_OBJECT) {
-            Object::OBJECT_ExecuteClientFunction(pUnit);
-          }
-        }
-
-        pCurUnit = pNextUnit;
-      }
-    }
-}
-
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
-void __fastcall HANDSHAKE_SetClientPlayerUnit(D2UnitStrc * pUnit) {
-    if (CUnit::pPlayerUnit) {
-      UI::ui::UI_FreeAllPanelAssets();
-    }
-    if (pUnit) {
-      D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, 0);
-      nD2PlayerClassID = (eD2PlayerClassID)GetClassIdInline(pUnit);
-      GAME::Game::GAMEDATA_SetClickModifier(0);
-      UI::ui::UI_LoadAllPanelAssets();
-    }
-
-    CUnit::pPlayerUnit = pUnit;
-}
-
-// 1.14d mac: 000fc9b5
-D2UnitStrc * __stdcall GetPlayerUnit_UI() {
-    return CUnit::pPlayerUnit;
-}
-
-// 1.14d mac: 000fe6b2
-D2UnitStrc * __stdcall GetPlayerUnit_Net() {
-    return CUnit::pPlayerUnit;
-}
-
-// 1.14d mac: 000fe6c3
-uint32_t __stdcall IsPlayerDead() {
-    if (!CUnit::pPlayerUnit) {
-      return 1;
-    }
-
-    return (uint32_t)(CUnit::pPlayerUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead);
-}
-
-static void * keep_00463bc0 = (0 ? (PLAYER_PlaceUnitInRoom(*(int32_t *)0, *(D2RoomStrc * *)0, *(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::Player

@@ -1408,9 +1408,9 @@ export interface NS_D2Client_Engine_Gfx<T extends Tier> {
     readonly "GFX_LoadCompositCof": EngineFunction<(this: void, pnOutCofData: P<T, "uint8_t"> | undefined, nAnimMode: number, pUnit: U<T> | undefined) => P<T, "uint8_t"> | undefined>;
     readonly "GFX_LoadGenericModeCof": EngineFunction<(this: void, pUnit: U<T> | undefined, nComponent: number) => number>;
     readonly "GFX_LoadMonsterCofArchive": EngineFunction<(this: void, nCofNameIndex: number) => void>;
-    readonly "GFX_LoadMonsterModeCof": EngineFunction<(this: void, pUnit: U<T> | undefined, nComponent: number) => void>;
+    readonly "GFX_LoadMonsterModeCof": EngineFunction<(this: void, pUnit: U<T> | undefined, nComponent: number) => number>;
     readonly "GFX_LoadMonsterModeCofByState": EngineFunction<(this: void, pUnit: U<T> | undefined, nAnimMode: number) => void>;
-    readonly "GFX_LoadObjectModeCof": EngineFunction<(this: void, pUnit: U<T> | undefined, nComponent: number) => void>;
+    readonly "GFX_LoadObjectModeCof": EngineFunction<(this: void, pUnit: U<T> | undefined, nComponent: number) => number>;
     readonly "GFX_LoadUnitModeCof": EngineFunction<(this: void, pUnit: U<T> | undefined, nUnused: number) => void>;
     readonly "GFX_PrecacheMonsterAllModes": EngineFunction<(this: void, nMonsterClassId: number, nFlags: number) => void>;
     readonly "GFX_PrecacheMonsterCofSprites": EngineFunction<(this: void, pMonStatsTxt: P<T, "D2MonStatsTxt"> | undefined, nModeId: number, bSync: number, pComponentTable: P<T, "short"> | undefined) => void>;
@@ -1907,8 +1907,8 @@ export interface NS_D2Client_GAME_RosterPets<T extends Tier> {
 export interface NS_D2Client_GAME_SCmd<T extends Tier> {
     readonly "CLIENT_GetCurrentRoomAct": EngineFunction<(this: void) => number>;
     readonly "CLIENT_GetUnitAct": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
-    readonly "DecodeIncoming0x18": EngineFunction<(this: void, pDest: P<T, "D2GSPacket0x18Decoded"> | undefined, pBytes: P<T, "char"> | undefined) => void>;
-    readonly "DecodeIncoming0x95": EngineFunction<(this: void, pDest: P<T, "D2GSPacket0x95Decoded"> | undefined, pBytes: P<T, "char"> | undefined) => void>;
+    readonly "DecodeIncoming0x18": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, pDest: P<T, "D2GSPacket0x18Decoded"> | undefined) => void>;
+    readonly "DecodeIncoming0x95": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, pDest: P<T, "D2GSPacket0x95Decoded"> | undefined) => void>;
     readonly "DecodeIncoming0x96": EngineFunction<(this: void, pDest: P<T, "D2GSPacket0x96Decoded"> | undefined, pBytes: P<T, "char"> | undefined) => void>;
     readonly "DownloadSave": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined) => void>;
     readonly "FreeServerCmd": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
@@ -4871,7 +4871,7 @@ export interface NS_D2Client_UNIT_Player<T extends Tier> {
     readonly "PLAYER_HandlePlayerDeath": EngineFunction<(this: void, pDeathMsg: P<T, "D2GSPacketSrv0x74"> | undefined) => void>;
     readonly "PLAYER_InteractAtTarget": EngineFunction<(this: void, pTargetUnit: U<T> | undefined) => void>;
     readonly "PLAYER_InteractWithObject": EngineFunction<(this: void, nObjectGUID: number, pUnderMouse: P<T, "D2UnderMouseStrc"> | undefined) => void>;
-    readonly "PLAYER_InteractWithUnit": EngineFunction<(this: void, nTargetGUID: number, pUnderMouse: P<T, "D2UnderMouseStrc"> | undefined) => void>;
+    readonly "PLAYER_InteractWithUnit": EngineFunction<(this: void, pUnderMouse: P<T, "D2UnderMouseStrc"> | undefined, nTargetGUID: number) => void>;
     readonly "PLAYER_InteractWithUnitByType": EngineFunction<(this: void, eTargetUnitType: number, nTargetGUID: number, pUnderMouse: P<T, "D2UnderMouseStrc"> | undefined) => void>;
     readonly "PLAYER_PlaceUnitInRoom": EngineFunction<(this: void, nX: number, pRoom: P<T, "D2RoomStrc"> | undefined, pUnit: U<T> | undefined, nY: number) => void>;
     readonly "PLAYER_ProcessPlayerModeSimulation": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
