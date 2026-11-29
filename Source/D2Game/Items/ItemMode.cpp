@@ -6269,44 +6269,46 @@ BOOL __fastcall ITEMMODE_ProcessCorpsePickup(::SGAMEDATA * pGame, D2UnitStrc * p
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001c13fa
 void __fastcall ITEM_RemoveItemFromCurrentLocation(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pRuneword) {
-    eInventoryPage ePreviousPage;
-    int32_t nBodyLocOrXPos;
-    D2ClientStrc* pClient;
-    eD2ItemFlag nRuneword;
-    D2UnitStrc* pItemRef = pRuneword;
-    if (!(pGame && pPlayer && pRuneword && pRuneword->eUnitType == UNIT_ITEM && pPlayer->pInventory)) {
+    if (!pGame || !pPlayer) {
       return;
     }
 
-    eD2ItemAnimMode eItemAnimMode = pRuneword->eAnimMode.eItemMode;
-    switch (eItemAnimMode) {
+    if (GetTypeInline(pRuneword) != UNIT_ITEM) {
+      return;
+    }
+
+    D2UnitStrc* pItem = pRuneword;
+    D2InventoryStrc* pInventory = pPlayer->pInventory;
+    if (!pInventory) {
+      return;
+    }
+
+    switch (pItem->eAnimMode.eItemMode) {
       case Container:
         {
-          ePreviousPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pRuneword);
-          D2Common::ITEMS::Items::ITEM_SetItemData_ePreviousPage(pItemRef, ePreviousPage);
-          if (pPlayer->eUnitType == UNIT_PLAYER) {
-            pClient = UNIT::SUnit::SUNIT_GetClient(pPlayer, ".\\ITEMS\\ItemMode.cpp", 0x1a75);
+          D2Common::ITEMS::Items::ITEM_SetItemData_ePreviousPage(pItem, D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem));
+          if (GetTypeInline(pPlayer) == UNIT_PLAYER) {
+            D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pPlayer, ".\\ITEMS\\ItemMode.cpp", 0x1a75);
             if (pClient) {
-              nRuneword = 0x0;
-              D2Common::ITEMS::Items::ITEM_SetServerSideFlag((uint32_t*)&nRuneword, 0x20, 1);
-              GAME::SCmd::Send0x9DRemoveItemFromContainer(pClient, pPlayer, pItemRef, nRuneword);
+              uint32_t nFlags = 0;
+              D2Common::ITEMS::Items::ITEM_SetServerSideFlag(&nFlags, 0x20, 1);
+              GAME::SCmd::Send0x9DRemoveItemFromContainer(pClient, pPlayer, pItem, (eD2ItemFlag)nFlags);
             }
           }
 
-          ITEMMODE_DeleteItemFromInventory(pGame, pPlayer, pItemRef, 0);
+          ITEMMODE_DeleteItemFromInventory(pGame, pPlayer, pItem, 0);
           break;
         }
       case Equipment:
         {
-          nBodyLocOrXPos = D2Common::INVENTORY::Inventory::INVENTORY_GetItemXPosition(pPlayer->pInventory, pRuneword);
-          ITEMMODE_TakeItemFromBodyLoc(pGame, pPlayer, (eD2BodyLoc)nBodyLocOrXPos, 1, (uint32_t*)&pRuneword);
-          return;
+          int32_t nBodyLoc = D2Common::INVENTORY::Inventory::INVENTORY_GetItemXPosition(pInventory, pItem);
+          uint32_t bBadParams;
+          ITEMMODE_TakeItemFromBodyLoc(pGame, pPlayer, (eD2BodyLoc)nBodyLoc, 1, &bBadParams);
+          break;
         }
       case Cursor:
-        {
-          ITEMMODE_RemoveItemIfOnCursor(pGame, pPlayer, pRuneword);
-          return;
-        }
+        ITEMMODE_RemoveItemIfOnCursor(pGame, pPlayer, pItem);
+        break;
     }
 }
 
