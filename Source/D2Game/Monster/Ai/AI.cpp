@@ -1934,33 +1934,26 @@ int32_t __fastcall GetDistance(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     return nWeightedDist / 2;
 }
 
+static inline int GetUnitPosXInline(D2UnitStrc * pUnit) {
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      return pUnit->pPath.pStaticPath->nPosX;
+    }
+    return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
+}
+static inline int GetUnitPosYInline(D2UnitStrc * pUnit) {
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      return pUnit->pPath.pStaticPath->nPosY;
+    }
+    return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
+}
+
 // Computes a weighted Chebyshev-style distance from pUnit to (nTargetX, nTargetY), subtracting half the unit's X size from each axis delta (clamped to 0). Returns (max*2 + min)/2, biasing toward the dominant axis. Used by monster AI to score approach distance accounting for unit collision size.
 // 1.14d mac: 001a5291
 int32_t __fastcall AI_GetWeightedDistanceToPoint(D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY) {
-    int nDiffX;
-    int nDiffY;
-    uint32_t nSizeX;
-    int nHalfSizeOffset;
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nDiffX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nDiffX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nDiffX = 0;
-    }
-
-    nDiffX -= nTargetX;
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nDiffY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nDiffY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nDiffY = 0;
-    }
-
-    nDiffY -= nTargetY;
+    int nDiffX = GetUnitPosXInline(pUnit) - nTargetX;
+    int nDiffY = GetUnitPosYInline(pUnit) - nTargetY;
     if (nDiffX < 0) {
       nDiffX = -nDiffX;
     }
@@ -1968,10 +1961,9 @@ int32_t __fastcall AI_GetWeightedDistanceToPoint(D2UnitStrc * pUnit, int32_t nTa
       nDiffY = -nDiffY;
     }
 
-    nSizeX = (uint32_t)D2Common::Units::GetUnitSizeX(pUnit) >> 1;
-    nHalfSizeOffset = nSizeX + 1;
-    nDiffX -= nHalfSizeOffset;
-    nDiffY -= nHalfSizeOffset;
+    int nHalfSize = ((uint32_t)D2Common::Units::GetUnitSizeX(pUnit) >> 1) + 1;
+    nDiffX -= nHalfSize;
+    nDiffY -= nHalfSize;
     if (nDiffX < 0) {
       nDiffX = 0;
     }
@@ -1979,12 +1971,14 @@ int32_t __fastcall AI_GetWeightedDistanceToPoint(D2UnitStrc * pUnit, int32_t nTa
       nDiffY = 0;
     }
 
-    nHalfSizeOffset = nDiffY + nDiffX * 2;
-    if (nDiffX <= nDiffY) {
-      nHalfSizeOffset = nDiffX + nDiffY * 2;
+    int nWeighted;
+    if (nDiffX > nDiffY) {
+      nWeighted = nDiffY + nDiffX * 2;
+    } else {
+      nWeighted = nDiffX + nDiffY * 2;
     }
 
-    return nHalfSizeOffset / 2;
+    return nWeighted / 2;
 }
 
 // 1.14d mac: 001a533d
