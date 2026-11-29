@@ -110,12 +110,22 @@ static int32_t ComputeSizeClassIndex(int32_t nSize) {
 }
 
 int32_t __fastcall FindFirstFreeBit(uint32_t dwBits) {
+#if defined(_MSC_VER) && defined(_M_IX86)
+    __asm {
+      mov ebx, dwBits
+      not ebx
+      bsf eax, ebx
+      mov dwBits, eax
+    }
+    return dwBits;
+#else
     int nBitIndex = 0;
     if (~dwBits) {
       for (; !(~dwBits >> nBitIndex & 1); nBitIndex++) {}
     }
 
     return nBitIndex;
+#endif
 }
 
 static int32_t FindFreeSlotInBitmap(uint32_t * pnBitmap, uint32_t nTotalBits) {

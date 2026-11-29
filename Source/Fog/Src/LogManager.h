@@ -66,7 +66,7 @@ uint32_t LOGMGR_GetHighResolutionTime();
 int __stdcall DetectCpuVendor();
 int64_t __stdcall GetTimestamp();
 uint32_t __stdcall BenchmarkCpuSpeed();
-uint64_t __stdcall GetCpuVersionInfo();
+uint32_t __stdcall GetCpuVersionInfo();
 uint32_t __stdcall GetCpuBrandId();
 uint32_t __fastcall DispatchCpuidCall(int32_t nLeaf);
 void __stdcall LogCpuInfo();
