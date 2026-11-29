@@ -14576,8 +14576,8 @@ export interface NS_Fog_Skills<T extends Tier> {
     readonly "SKILLS_ParseSkillDescription": EngineFunction<(this: void, pFuncLookup: P<T, "CalcGetKeyWordToNumber_t"> | undefined, pfnSkillLookup: P<T, "CalcGetLinkerIndex_t"> | undefined, nParserContext: P<T, "D2SkillCalcOperandStackStrc"> | undefined, szToken: P<T, "char"> | undefined, pTokenType: P<T, "uint8_t"> | undefined, pnTokenValue: P<T, "int"> | undefined) => P<T, "char"> | undefined>;
     readonly "SKILLS_PopValue": EngineFunction<(this: void, pValueStack: P<T, "int"> | undefined) => number>;
     readonly "SKILLS_PushValue": EngineFunction<(this: void, pStack: P<T, "int"> | undefined, value: number) => void>;
-    readonly "SKILLS_WriteValueToBuffer": EngineFunction<(this: void, pBase: P<T, "uint8_t"> | undefined, nValue: number, nBufferSize: number, pStruct: P<T, "D2QuestDataA5Q2Strc"> | undefined, pWritePtr: P<T, "uint8_t"> | undefined) => P<T, "uint8_t"> | undefined>;
-    readonly "SKILLS_WriteValueToBuffer2": EngineFunction<(this: void, pBase: P<T, "uint8_t"> | undefined, nValue: number, nBufferSize: number, pStruct: P<T, "D2QuestDataA5Q2Strc"> | undefined, pWritePtr: P<T, "uint8_t"> | undefined) => P<T, "uint8_t"> | undefined>;
+    readonly "SKILLS_WriteValueToBuffer": EngineFunction<(this: void, pWritePtr: P<T, "uint8_t"> | undefined, pBase: P<T, "uint8_t"> | undefined, nValue: number, nBufferSize: number, pStruct: P<T, "D2QuestDataA5Q2Strc"> | undefined) => P<T, "uint8_t"> | undefined>;
+    readonly "SKILLS_WriteValueToBuffer2": EngineFunction<(this: void, pWritePtr: P<T, "uint8_t"> | undefined, pBase: P<T, "uint8_t"> | undefined, nValue: number, nBufferSize: number, pStruct: P<T, "D2QuestDataA5Q2Strc"> | undefined) => P<T, "uint8_t"> | undefined>;
 }
 export interface NS_Fog_Source<T extends Tier> {
     readonly "SFile": NS_Fog_Source_SFile<T>;

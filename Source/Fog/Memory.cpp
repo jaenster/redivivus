@@ -100,6 +100,10 @@ static inline uint32_t BitLength(uint32_t nValue) {
       mov nValue, eax
     }
     return nValue;
+#elif defined(_MSC_VER)
+    unsigned long nHighBit;
+    _BitScanReverse(&nHighBit, nValue);
+    return nHighBit + 1;
 #else
     return 32 - __builtin_clz(nValue);
 #endif

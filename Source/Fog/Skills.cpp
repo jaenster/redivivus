@@ -795,7 +795,7 @@ static uint8_t * __fastcall SKILLS_WriteValueToBuffer(uint8_t * pWritePtr, uint8
       }
       *pWritePtr++ = 8;
       *(short int*)pWritePtr = (short int)nValue;
-      pWritePtr += 2;
+      pWritePtr += sizeof(short int);
     } else {
       if (pWritePtr - pBase + 5 >= nBufferSize) {
         *pBase = 0;
@@ -803,7 +803,7 @@ static uint8_t * __fastcall SKILLS_WriteValueToBuffer(uint8_t * pWritePtr, uint8
       }
       *pWritePtr++ = 9;
       *(int*)pWritePtr = nValue;
-      pWritePtr += 4;
+      pWritePtr += sizeof(int);
     }
     pStruct->anWussieMonsterGUIDs[9]++;
     return pWritePtr;
@@ -824,7 +824,7 @@ static uint8_t * __fastcall SKILLS_WriteValueToBuffer2(uint8_t * pWritePtr, uint
       }
       *pWritePtr++ = 5;
       *(short int*)pWritePtr = (short int)nValue;
-      pWritePtr += 2;
+      pWritePtr += sizeof(short int);
     } else {
       if (pWritePtr - pBase + 5 >= nBufferSize) {
         *pBase = 0;
@@ -832,7 +832,7 @@ static uint8_t * __fastcall SKILLS_WriteValueToBuffer2(uint8_t * pWritePtr, uint
       }
       *pWritePtr++ = 6;
       *(int*)pWritePtr = nValue;
-      pWritePtr += 4;
+      pWritePtr += sizeof(int);
     }
     pStruct->anWussieMonsterGUIDs[9]++;
     return pWritePtr;
