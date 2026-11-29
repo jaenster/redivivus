@@ -43,7 +43,7 @@ namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2563 = &AddStringData; 
 namespace D2Client::UI::Dialog { constexpr auto d2lua_ov_2564 = &DIALOG_ClearReceivedQuestAvailabilityPacket; }
 
 D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_GetActualDialog", ::D2Client::UI::Dialog::d2lua_ov_2528, "p");
-D2LUA_OV_CHECK("D2Client.UI.Dialog.UI_ScrollNpcMenuList", ::D2Client::UI::Dialog::d2lua_ov_2529, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Dialog.UI_ScrollNpcMenuList", ::D2Client::UI::Dialog::d2lua_ov_2529, "vnp");
 D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_HandleMouseUpEvent", ::D2Client::UI::Dialog::d2lua_ov_2530, "npp");
 D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_HandleMouseDownEvent", ::D2Client::UI::Dialog::d2lua_ov_2531, "npp");
 D2LUA_OV_CHECK("D2Client.UI.Dialog.INPUT_DialogClickHandler", ::D2Client::UI::Dialog::d2lua_ov_2532, "vp");
@@ -82,7 +82,7 @@ D2LUA_OV_CHECK("D2Client.UI.Dialog.DIALOG_ClearReceivedQuestAvailabilityPacket",
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2528, "D2Client.UI.Dialog.DIALOG_GetActualDialog", ::D2Client::UI::Dialog::d2lua_ov_2528, 4, "p", "D2DialogStrc"),
-    D2LUA_OV(2529, "D2Client.UI.Dialog.UI_ScrollNpcMenuList", ::D2Client::UI::Dialog::d2lua_ov_2529, 4, "vpn", "D2DialogStrc"),
+    D2LUA_OV(2529, "D2Client.UI.Dialog.UI_ScrollNpcMenuList", ::D2Client::UI::Dialog::d2lua_ov_2529, 4, "vnp", "D2DialogStrc"),
     D2LUA_OV(2530, "D2Client.UI.Dialog.DIALOG_HandleMouseUpEvent", ::D2Client::UI::Dialog::d2lua_ov_2530, 4, "npp", "D2DialogStrc|D2UIMouseMsgStrc"),
     D2LUA_OV(2531, "D2Client.UI.Dialog.DIALOG_HandleMouseDownEvent", ::D2Client::UI::Dialog::d2lua_ov_2531, 4, "npp", "D2DialogStrc|D2UIMouseMsgStrc"),
     D2LUA_OV(2532, "D2Client.UI.Dialog.INPUT_DialogClickHandler", ::D2Client::UI::Dialog::d2lua_ov_2532, 4, "vp", "D2UIMouseMsgStrc"),

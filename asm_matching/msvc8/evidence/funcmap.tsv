@@ -4450,7 +4450,7 @@ start	end	name	tu	symbol	method	detail
 004b6da0	004b6dc3	D2Client::UI::npcmenu::NPCMENU_EnableAkaraRespecOption	Source/D2Client/UI/npcmenu	?NPCMENU_EnableAkaraRespecOption@npcmenu@UI@D2Client@@YGHXZ	sourcemap	sourcemap npcmenu.cpp.map
 004b6dd0	004b70e2	D2Client::UI::npcmenu::UI_HandleNpcInteractionPacket	Source/D2Client/UI/npcmenu	?UI_HandleNpcInteractionPacket@npcmenu@UI@D2Client@@YIXEHPADE@Z	sourcemap	sourcemap npcmenu.cpp.map
 004b70f0	004b70f6	D2Client::UI::Dialog::DIALOG_GetActualDialog	Source/D2Client/UI/Dialog	?DIALOG_GetActualDialog@Dialog@UI@D2Client@@YGPAUD2DialogStrc@@XZ	sourcemap	sourcemap Dialog.cpp.map
-004b7100	004b7148	D2Client::UI::Dialog::UI_ScrollNpcMenuList	Source/D2Client/UI/Dialog	?UI_ScrollNpcMenuList@Dialog@UI@D2Client@@YAXPAUD2DialogStrc@@H@Z	sourcemap	sourcemap Dialog.cpp.map
+004b7100	004b7148	D2Client::UI::Dialog::UI_ScrollNpcMenuList	Source/D2Client/UI/Dialog	?UI_ScrollNpcMenuList@Dialog@UI@D2Client@@YAXHPAUD2DialogStrc@@@Z	sourcemap	sourcemap Dialog.cpp.map
 004b7180	004b71fd	D2Client::UI::Dialog::DIALOG_HandleMouseUpEvent	Source/D2Client/UI/Dialog	?DIALOG_HandleMouseUpEvent@Dialog@UI@D2Client@@YAHPAUD2DialogStrc@@PAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Dialog.cpp.map
 004b7200	004b7265	D2Client::UI::Dialog::DIALOG_HandleMouseDownEvent	Source/D2Client/UI/Dialog	?DIALOG_HandleMouseDownEvent@Dialog@UI@D2Client@@YGHPAUD2DialogStrc@@PAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Dialog.cpp.map
 004b7270	004b72dc	D2Client::UI::Dialog::INPUT_DialogClickHandler	Source/D2Client/UI/Dialog	?INPUT_DialogClickHandler@Dialog@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Dialog.cpp.map
