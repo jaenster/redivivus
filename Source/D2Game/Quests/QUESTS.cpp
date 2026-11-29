@@ -187,11 +187,13 @@ D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, 
 }
 
 int * __fastcall Unreferenced_00543690(intptr_t param_1, int param_2) {
-    int** ppNode; // list node {int* pEntry; node* pNext}
-    int* piVar2;
-    for (ppNode = *(int***)(param_1 + 0x74); ppNode && (piVar2 = ppNode[0] , piVar2 != 0); ppNode = (int**)ppNode[1]) {
-      if (*piVar2 == param_2) {
-        return piVar2;
+    for (int** ppNode = *(int***)(param_1 + 0x74); ppNode; ppNode = (int**)ppNode[1]) {
+      if (!ppNode[0]) {
+        break;
+      }
+
+      if (*ppNode[0] == param_2) {
+        return ppNode[0];
       }
     }
 
