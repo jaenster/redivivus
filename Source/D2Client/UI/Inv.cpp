@@ -8391,511 +8391,382 @@ void __stdcall DRAW_UI_Inventory() {
     static uint32_t gShopItemNameOffsetB = 0x4; D2_STATIC_GUARD(gShopItemNameOffsetB, "D2Client::UI::Inv::DRAW_UI_Inventory::gShopItemNameOffsetB");
     static uint32_t gShopItemNameOffsetA = -0x5; D2_STATIC_GUARD(gShopItemNameOffsetA, "D2Client::UI::Inv::DRAW_UI_Inventory::gShopItemNameOffsetA");
     static uint32_t gShopItemNameOffsetX = 0x4; D2_STATIC_GUARD(gShopItemNameOffsetX, "D2Client::UI::Inv::DRAW_UI_Inventory::gShopItemNameOffsetX");
-
-    DWORD dwTickCount;
-    BOOL bIsExpansion;
-    D2UnitStrc* pSlotItem;
-    uint16_t* pwszText;
-    int32_t nDrawTextWidth;
-    int nWeaponHandedness;
-    char* pszRosterName;
-    D2UnitStrc* pMonsterUnit;
-    int32_t nDrawY;
-    int nTradeNameWidth;
-    uint16_t wszStashGoldText[100];
-    uint16_t wszPlayerName[24];
-    uint16_t wszGoldText[16];
-    char szGoldCount[16];
-    uint16_t wszTradePartnerName[24];
-    D2UnitStrc* pRArmItem;
-    D2GfxDataStrc sGfxData;
-    uint8_t byPrevInvPage;
-    DRAWMODE eDrawMode;
-    int32_t nDrawColor;
-    int32_t nDrawFlags;
-    GLOBALPALLETE nGlobalPaletteShift;
-    D2GamePalShiftGreenBloodStrc* pPalette;
-    int32_t nSlotItem;
-    int nMouseX;
-    nMouseX = Cursor::GetMouseX();
-    int32_t nLArmItem;
-    nLArmItem = Cursor::GetMouseY();
+    int nMouseX = Cursor::GetMouseX();
+    int nMouseY = Cursor::GetMouseY();
     if (g_nCurrentInventoryPage == 10) {
       return;
     }
-    if (g_nCurrentInventoryPage - 1U <= 8) {
-      dwTickCount = GetTickCount();
-      if (dwTickCount > gnInvShopPage) {
+
+    if (g_nCurrentInventoryPage >= 1 && g_nCurrentInventoryPage <= 9) {
+      if (GetTickCount() > gnInvShopPage) {
         gnInvShopPage = 0;
       }
-      if (gbInvNeedsRefresh == 1 && !gnInvShopPage) {
-        bIsExpansion = npcmenu::GetInteractedUnitGuid((int*)&pRArmItem);
-        if (bIsExpansion) {
-          INV_SetShopPageFromNpc(CurrentInventoryPage);
-          gbInvNeedsRefresh = 0;
-        }
+
+      int nInteractGuid;
+      if (gbInvNeedsRefresh == 1 && !gnInvShopPage && npcmenu::GetInteractedUnitGuid(&nInteractGuid)) {
+        INV_SetShopPageFromNpc(CurrentInventoryPage);
+        gbInvNeedsRefresh = 0;
       }
 
       DRAW_UI_Inventory_DrawShop();
       DRAW_UI_INVENTORY_Gold(2);
     }
 
-    int bIsTwoHandedEquipped;
-    bIsTwoHandedEquipped = g_nCurrentInventoryPage;
+    D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nDirection = 0;
-    if (bIsTwoHandedEquipped >= 0xc) {
-      uint32_t bIsPlayerDead;
-      if (bIsTwoHandedEquipped > 0xd) {
-        if (bIsTwoHandedEquipped == 0xe) {
-          bIsExpansion = GAME::Game::GAMEDATA_GetExitFlag3();
-          if (bIsExpansion || (bIsPlayerDead = UNIT::Player::IsPlayerDead() , bIsPlayerDead != 0)) {
-            ui::SetUIFlag(UI_CUBE, UI_RESET, 0);
-            GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 0x17, 0, 0);
-            return;
-          }
+
+    switch (g_nCurrentInventoryPage) {
+      case 14:
+        if (!GAME::Game::GAMEDATA_GetExitFlag3() && !UNIT::Player::IsPlayerDead()) {
           if (gpInvCubeBgImage) {
             sGfxData.pDC6 = gpInvCubeBgImage;
             sGfxData.nFrameNumber = 0;
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
             sGfxData.nFrameNumber = 1;
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
             sGfxData.nFrameNumber = 2;
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
             sGfxData.nFrameNumber = 3;
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
           }
 
-          byPrevInvPage = CurrentInventoryPage;
-          if (!gpInvCubeImage1 || gpInvCubeImage2 >= 0xe) {
+          uint8_t nPrevPage = CurrentInventoryPage;
+          if (!gpInvCubeImage1 || gpInvCubeImage2 >= 14) {
             CurrentInventoryPage = 3;
-            pSlotItem = UNIT::Player::GetPlayerUnit_UI();
-            DRAW_UI_InventoryContent(pSlotItem);
+            DRAW_UI_InventoryContent(UNIT::Player::GetPlayerUnit_UI());
+            CurrentInventoryPage = nPrevPage;
           }
 
-          CurrentInventoryPage = byPrevInvPage;
           sGfxData.pDC6 = ui::GetBuySellBtnDC6();
           sGfxData.nFrameNumber = gbInvCubePageOpen + 10;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x113, gnPanelOffsetY - 0x41 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x113, ScreenSizeY + gnPanelOffsetY - 0x41, -1, DRAW_SOLID, nullptr);
           sGfxData.pDC6 = gpInvShopTab1Image;
           sGfxData.nFrameNumber = gbInvCubePageOpen2;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x90, gnPanelOffsetY - 0xbc + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x90, ScreenSizeY + gnPanelOffsetY - 0xbc, -1, DRAW_SOLID, nullptr);
           if (gpInvCubeImage1) {
-            dwTickCount = GetTickCount();
-            if (dwTickCount - gpInvCubeImage3 <= 0x46 || (gpInvCubeImage2++ , gpInvCubeImage3 = dwTickCount , gpInvCubeImage2 < 0x1e)) {
-              sGfxData.nFrameNumber = gpInvCubeImage2;
-              sGfxData.pDC6 = gpInvCubeImage4;
-              D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2, ScreenSizeY / 2 - 1, -1, DRAW_LIGHTTRANSPARENT, nullptr);
-            } else {
-              gpInvCubeImage1 = 0;
-              if (gpInvCubeImage4) {
-                Core::Archive::DC6_FreeAndDelete(gpInvCubeImage4);
-                gpInvCubeImage4 = 0;
+            DWORD dwTick = GetTickCount();
+            if (dwTick - gpInvCubeImage3 > 70) {
+              gpInvCubeImage3 = dwTick;
+              if (++gpInvCubeImage2 >= 30) {
+                gpInvCubeImage1 = 0;
+                if (gpInvCubeImage4) {
+                  Core::Archive::DC6_FreeAndDelete(gpInvCubeImage4);
+                  gpInvCubeImage4 = 0;
+                }
+                goto cube_anim_done;
               }
             }
+
+            sGfxData.pDC6 = gpInvCubeImage4;
+            sGfxData.nFrameNumber = gpInvCubeImage2;
+            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2, ScreenSizeY / 2 - 1, -1, DRAW_LIGHTTRANSPARENT, nullptr);
           }
 
+        cube_anim_done:
           D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-          nSlotItem = nLArmItem;
-          bIsTwoHandedEquipped = nMouseX;
-          bIsExpansion = INV_IsMouseOverTransmuteBtn(nMouseX, nLArmItem);
-          if (bIsExpansion) {
-            pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1030);
-            nDrawFlags = 0;
-            bIsTwoHandedEquipped = gnPanelOffsetY - 100 + ScreenSizeY;
-            nDrawColor = 0;
-            nDrawTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pwszText);
-            nDrawY = gnPanelOffsetX - nDrawTextWidth / 2 + 0x121;
-          } else {
-            bIsExpansion = CheckSomeCoords(bIsTwoHandedEquipped, nSlotItem);
-            if (!bIsExpansion) {
-              goto draw_inventory_panel;
-            }
-
-            pwszText = D2Lang::StrTable::strtable::GetLocaleString(0xd0d);
-            nDrawFlags = 0;
-            bIsTwoHandedEquipped = gnPanelOffsetY - 0xdf + ScreenSizeY;
-            nDrawColor = 0;
-            nDrawTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pwszText);
-            nDrawY = gnPanelOffsetX - nDrawTextWidth / 2 + 0x9e;
+          if (INV_IsMouseOverTransmuteBtn(nMouseX, nMouseY)) {
+            uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1030);
+            D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszText, gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(pwszText) / 2 + 0x121, ScreenSizeY + gnPanelOffsetY - 0x64, 0, 0);
+          } else if (CheckSomeCoords(nMouseX, nMouseY)) {
+            uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0xd0d);
+            D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszText, gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(pwszText) / 2 + 0x9e, ScreenSizeY + gnPanelOffsetY - 0xdf, 0, 0);
           }
-
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszText, nDrawY, bIsTwoHandedEquipped, nDrawColor, nDrawFlags);
+        } else {
+          ui::SetUIFlag(UI_CUBE, UI_RESET, 0);
+          GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 0x17, 0, 0);
+          return;
         }
-      } else {
+        break;
+      case 12:
+      case 13: {
         if (gpInvStashImage1) {
-          bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-          if (bIsExpansion) {
+          if (GAME::Game::CLIENT_CheckExpansion()) {
             sGfxData.pDC6 = gpInvStashImage2;
           } else {
             sGfxData.pDC6 = gpInvStashImage1;
           }
-
           sGfxData.nFrameNumber = 0;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 1;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 2;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 3;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
         }
 
-        pSlotItem = UNIT::Player::GetPlayerUnit_UI();
-        bIsPlayerDead = D2Common::Units::GetStashGoldLimit(pSlotItem);
-        Fog::File::CONTAINER_InitializeBuffer(wszStashGoldText, 2, 100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszStashGoldText, D2Lang::StrTable::strtable::GetLocaleString(0xfd3), bIsPlayerDead);
-        bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-        bIsTwoHandedEquipped = gnPanelOffsetY - 0x19f;
-        if (!bIsExpansion) {
-          bIsTwoHandedEquipped = gnPanelOffsetY - 0xdb;
+        uint32_t nGoldLimit = D2Common::Units::GetStashGoldLimit(UNIT::Player::GetPlayerUnit_UI());
+        uint16_t wszGoldLimit[100];
+        Fog::File::CONTAINER_InitializeBuffer(wszGoldLimit, 2, 100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszGoldLimit, D2Lang::StrTable::strtable::GetLocaleString(0xfd3), nGoldLimit);
+        if (GAME::Game::CLIENT_CheckExpansion()) {
+          D2Win::Src::D2WinFont::DRAW_text(wszGoldLimit, gnPanelOffsetX + 0x4e, ScreenSizeY + gnPanelOffsetY - 0x19f, 0, 0);
+        } else {
+          D2Win::Src::D2WinFont::DRAW_text(wszGoldLimit, gnPanelOffsetX + 0x4e, ScreenSizeY + gnPanelOffsetY - 0xdb, 0, 0);
         }
 
-        D2Win::Src::D2WinFont::DRAW_text(wszStashGoldText, gnPanelOffsetX + 0x4e, bIsTwoHandedEquipped + ScreenSizeY, 0, 0);
-        byPrevInvPage = CurrentInventoryPage;
+        uint8_t nPrevPage = CurrentInventoryPage;
         CurrentInventoryPage = 4;
-        pSlotItem = UNIT::Player::GetPlayerUnit_UI();
-        DRAW_UI_InventoryContent(pSlotItem);
-        CurrentInventoryPage = byPrevInvPage;
+        DRAW_UI_InventoryContent(UNIT::Player::GetPlayerUnit_UI());
+        CurrentInventoryPage = nPrevPage;
+
         sGfxData.pDC6 = ui::GetBuySellBtnDC6();
         sGfxData.nFrameNumber = gbInvStashPageOpen + 10;
-        bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-        if (!bIsExpansion) {
-          nDrawTextWidth = gnPanelOffsetX + 0x113;
-        } else {
-          nDrawTextWidth = gnPanelOffsetX + 0x110;
-        }
+        int nButtonX = !GAME::Game::CLIENT_CheckExpansion() ? gnPanelOffsetX + 0x113 : gnPanelOffsetX + 0x110;
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nButtonX, INV_GetGoldButtonY(), -1, DRAW_SOLID, nullptr);
 
-        pPalette = 0;
-        eDrawMode = DRAW_SOLID;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nDrawTextWidth, INV_GetGoldButtonY(), -1, eDrawMode, pPalette);
         DRAW_UI_INVENTORY_Gold(0);
-        bIsTwoHandedEquipped = Cursor::GetMouseX();
-        nTradeNameWidth = Cursor::GetMouseY();
-        bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-        if (!bIsExpansion) {
-          nWeaponHandedness = gnPanelOffsetX + 0x113;
-        } else {
-          nWeaponHandedness = gnPanelOffsetX + 0x110;
+        int nCursorX = Cursor::GetMouseX();
+        int nCursorY = Cursor::GetMouseY();
+        int nButtonLeft = !GAME::Game::CLIENT_CheckExpansion() ? gnPanelOffsetX + 0x113 : gnPanelOffsetX + 0x110;
+        if (nCursorX >= nButtonLeft && nCursorX <= INV_GetGoldButtonX() + 0x28 && nCursorY >= INV_GetGoldButtonY() - 0x23 && nCursorY <= INV_GetGoldButtonY() + 5) {
+          uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1030);
+          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszText, INV_GetGoldButtonX() - D2Win::Src::D2WinFont::DRAW_text0(pwszText) / 2 + 12, INV_GetGoldButtonY() - 0x23, 0, 0);
         }
-        if (bIsTwoHandedEquipped >= nWeaponHandedness) {
-          nDrawTextWidth = INV_GetGoldButtonX();
-          if (bIsTwoHandedEquipped <= nDrawTextWidth + 0x28) {
-            nDrawTextWidth = INV_GetGoldButtonY();
-            if (nTradeNameWidth >= nDrawTextWidth - 0x23) {
-              nDrawTextWidth = INV_GetGoldButtonY();
-              if (nTradeNameWidth <= nDrawTextWidth + 5) {
-                pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1030);
-                nDrawTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pwszText);
-                nDrawFlags = 0;
-                nDrawColor = 0;
-                nDrawY = INV_GetGoldButtonY();
-                bIsTwoHandedEquipped = nDrawY - 0x23;
-                nDrawY = INV_GetGoldButtonX();
-                nDrawY += 0xc - nDrawTextWidth / 2;
-                D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszText, nDrawY, bIsTwoHandedEquipped, nDrawColor, nDrawFlags);
-              }
-            }
-          }
-        }
+        break;
       }
     }
 
-    draw_inventory_panel:
     sGfxData.pDC6 = Panel::InvChar;
     sGfxData.nFrameNumber = 4;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x140, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x140, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 5;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x40, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x40, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 6;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x140, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x140, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 7;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x40, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x40, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+
     InitializeiInventoryPages();
-    if (gbInvExpansionTabVisible) {
-      bIsExpansion = Fog::D2CheckExpansionGame();
-      if (bIsExpansion) {
-        bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-        if (bIsExpansion) {
-          sGfxData.pDC6 = gpInvBodySlotImage4;
-          sGfxData.nFrameNumber = 0;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gShopItemNameOffsetA + gaPlayerBodySlotScreenCoords[5].nLeft, gShopItemNameOffsetX + gaPlayerBodySlotScreenCoords[5].nBottom, -1, DRAW_SOLID, nullptr);
-          sGfxData.pDC6 = gpInvBodySlotImage4;
-          sGfxData.nFrameNumber = 1;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gShopItemNameOffsetC + gaPlayerBodySlotScreenCoords[4].nLeft, gShopItemNameOffsetB + gaPlayerBodySlotScreenCoords[4].nBottom, -1, DRAW_SOLID, nullptr);
-        }
-      }
+
+    if (gbInvExpansionTabVisible && Fog::D2CheckExpansionGame() && GAME::Game::CLIENT_CheckExpansion()) {
+      sGfxData.pDC6 = gpInvBodySlotImage4;
+      sGfxData.nFrameNumber = 0;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gShopItemNameOffsetA, gaPlayerBodySlotScreenCoords[5].nBottom + gShopItemNameOffsetX, -1, DRAW_SOLID, nullptr);
+      sGfxData.pDC6 = gpInvBodySlotImage4;
+      sGfxData.nFrameNumber = 1;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gShopItemNameOffsetC, gaPlayerBodySlotScreenCoords[4].nBottom + gShopItemNameOffsetB, -1, DRAW_SOLID, nullptr);
     }
 
-    D2UnitStrc* pUnit;
-    pUnit = UNIT::Player::GetPlayerUnit_UI();
-    D2InventoryStrc* pInventory;
-    pInventory = pUnit->pInventory;
-    pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 3);
-    if (!pSlotItem) {
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+    D2InventoryStrc* pInventory = pPlayer->pInventory;
+
+    if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 3)) {
       sGfxData.pDC6 = gpInvMercHelmetSlotImage;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnHirelingLArmSlotImageOffsetY + gaPlayerBodySlotScreenCoords[3].nLeft, gnHirelingLArmSlotImageOffsetX + gaPlayerBodySlotScreenCoords[3].nBottom, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[3].nLeft + gnHirelingLArmSlotImageOffsetY, gaPlayerBodySlotScreenCoords[3].nBottom + gnHirelingLArmSlotImageOffsetX, -1, DRAW_SOLID, nullptr);
     }
-
-    pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 8);
-    if (!pSlotItem) {
+    if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 8)) {
       sGfxData.pDC6 = gpInvMercArmorSlotImage;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnHirelingHeadSlotImageSizeWidth + gaPlayerBodySlotScreenCoords[8].nLeft, gnInvMercArmorSlotImageOffsetY + gaPlayerBodySlotScreenCoords[8].nBottom, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[8].nLeft + gnHirelingHeadSlotImageSizeWidth, gaPlayerBodySlotScreenCoords[8].nBottom + gnInvMercArmorSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
     }
-
-    pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 9);
-    if (!pSlotItem) {
+    if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 9)) {
       sGfxData.pDC6 = gpInvMercWeaponSlotImage1;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gHirelingHeadSlotImageOffsetZ + gaPlayerBodySlotScreenCoords[9].nLeft, gHirelingHeadSlotImageOffsetX + gaPlayerBodySlotScreenCoords[9].nBottom, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[9].nLeft + gHirelingHeadSlotImageOffsetZ, gaPlayerBodySlotScreenCoords[9].nBottom + gHirelingHeadSlotImageOffsetX, -1, DRAW_SOLID, nullptr);
     }
-
-    pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 1);
-    if (!pSlotItem) {
+    if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 1)) {
       sGfxData.pDC6 = gpInvMercWeaponSlotImage2;
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnHirelingHeadSlotImageOffsetY + gaPlayerBodySlotScreenCoords[1].nLeft, gnInvMercWeaponSlot2ImageOffsetY + gaPlayerBodySlotScreenCoords[1].nBottom, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[1].nLeft + gnHirelingHeadSlotImageOffsetY, gaPlayerBodySlotScreenCoords[1].nBottom + gnInvMercWeaponSlot2ImageOffsetY, -1, DRAW_SOLID, nullptr);
     }
-
-    pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 10);
-    if (!pSlotItem) {
+    if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 10)) {
       sGfxData.pDC6 = gpInvMercWeaponSlotImage2;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gHirelingRArmSlotImageOffsetR + gaPlayerBodySlotScreenCoords[10].nLeft, gHirelingRArmSlotImageOffsetS + gaPlayerBodySlotScreenCoords[10].nBottom, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[10].nLeft + gHirelingRArmSlotImageOffsetR, gaPlayerBodySlotScreenCoords[10].nBottom + gHirelingRArmSlotImageOffsetS, -1, DRAW_SOLID, nullptr);
     }
-
-    pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 2);
-    if (!pSlotItem) {
+    if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 2)) {
       sGfxData.pDC6 = gpInvBodySlotImage1;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gHirelingRArmSlotImageOffsetT + gaPlayerBodySlotScreenCoords[2].nLeft, gHirelingRArmSlotImageOffsetU + gaPlayerBodySlotScreenCoords[2].nBottom, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[2].nLeft + gHirelingRArmSlotImageOffsetT, gaPlayerBodySlotScreenCoords[2].nBottom + gHirelingRArmSlotImageOffsetU, -1, DRAW_SOLID, nullptr);
     }
-
-    pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 6);
-    if (!pSlotItem) {
+    if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 6)) {
       sGfxData.pDC6 = gpInvBodySlotImage1;
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gHirelingRArmSlotImageOffsetZ + gaPlayerBodySlotScreenCoords[6].nLeft, gHirelingRArmSlotImageOffsetY + gaPlayerBodySlotScreenCoords[6].nBottom, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[6].nLeft + gHirelingRArmSlotImageOffsetZ, gaPlayerBodySlotScreenCoords[6].nBottom + gHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
     }
-
-    pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 7);
-    if (!pSlotItem) {
+    if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 7)) {
       sGfxData.pDC6 = gpInvBodySlotImage1;
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gHirelingRArmSlotImageOffsetV + gaPlayerBodySlotScreenCoords[7].nLeft, gHirelingRArmSlotImageOffsetW + gaPlayerBodySlotScreenCoords[7].nBottom, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[7].nLeft + gHirelingRArmSlotImageOffsetV, gaPlayerBodySlotScreenCoords[7].nBottom + gHirelingRArmSlotImageOffsetW, -1, DRAW_SOLID, nullptr);
     }
 
-    bIsTwoHandedEquipped = 0;
-    nTradeNameWidth = 0;
-    bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-    if (bIsExpansion && gbInvExpansionTabVisible) {
-      bIsTwoHandedEquipped = 4;
-      nTradeNameWidth = -4;
+    int nOffsetX = 0;
+    int nOffsetY = 0;
+    if (GAME::Game::CLIENT_CheckExpansion() && gbInvExpansionTabVisible) {
+      nOffsetX = 4;
+      nOffsetY = -4;
     }
 
-    D2UnitStrc* pLArmItem;
-    pLArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-    pRArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-    nWeaponHandedness = D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pInventory);
-    uint32_t nUnit;
-    nUnit = (uint32_t)(nWeaponHandedness == 2);
-    pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-    if (!pSlotItem) {
+    D2UnitStrc* pRightHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
+    D2UnitStrc* pLeftHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
+    BOOL bTwoHanded = D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pPlayer, pInventory) == 2;
+
+    if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5)) {
       sGfxData.pDC6 = gpInvBodySlotImage2;
       sGfxData.nFrameNumber = 0;
-      if (!pLArmItem || !nUnit) {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnInvLArmSlotImageOffsetX + gaPlayerBodySlotScreenCoords[5].nLeft + bIsTwoHandedEquipped, gnInvLArmSlotImageOffsetY + gaPlayerBodySlotScreenCoords[5].nBottom + nTradeNameWidth, -1, DRAW_SOLID, nullptr);
+      if (pRightHandItem) {
+        if (!bTwoHanded) {
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
+        }
+      } else {
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
       }
     }
-
-    D2UnitStrc* pArmItemAgain;
-    pArmItemAgain = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-    if (!pArmItemAgain) {
+    if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4)) {
       sGfxData.pDC6 = gpInvBodySlotImage2;
       sGfxData.nFrameNumber = 0;
-      if (!pRArmItem || !nUnit) {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnHirelingRArmSlotImageOffsetX + gaPlayerBodySlotScreenCoords[4].nLeft + bIsTwoHandedEquipped, gnHirelingRArmSlotImageOffsetY + gaPlayerBodySlotScreenCoords[4].nBottom + nTradeNameWidth, -1, DRAW_SOLID, nullptr);
+      if (pLeftHandItem) {
+        if (!bTwoHanded) {
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
+        }
+      } else {
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
       }
     }
 
     sGfxData.pDC6 = gpInvBodySlotImage2;
     sGfxData.nFrameNumber = 0;
-    if (pLArmItem) {
-      if (pRArmItem) {
-        if (!nUnit) {
-          pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-          if (!pSlotItem) {
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnInvLArmSlotImageOffsetX + gaPlayerBodySlotScreenCoords[5].nLeft, gnInvLArmSlotImageOffsetY + gaPlayerBodySlotScreenCoords[5].nBottom, -1, DRAW_SOLID, nullptr);
-          }
-
-          pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-          if (!pSlotItem) {
-            nTradeNameWidth = gnHirelingRArmSlotImageOffsetY + gaPlayerBodySlotScreenCoords[4].nBottom;
-            bIsTwoHandedEquipped = gnHirelingRArmSlotImageOffsetX + gaPlayerBodySlotScreenCoords[4].nLeft;
-            goto draw_empty_arm_slot;
-          }
+    if (pRightHandItem && pLeftHandItem) {
+      if (!bTwoHanded) {
+        if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5)) {
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
         }
-      } else {
-        pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-        if (!pSlotItem) {
-          nTradeNameWidth = gnHirelingRArmSlotImageOffsetY + gaPlayerBodySlotScreenCoords[4].nBottom;
-          bIsTwoHandedEquipped = gnHirelingRArmSlotImageOffsetX + gaPlayerBodySlotScreenCoords[4].nLeft;
-          goto draw_empty_arm_slot;
+        if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4)) {
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
         }
       }
-    } else {
-      if (pRArmItem) {
-        pSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-        if (!pSlotItem) {
-          nTradeNameWidth = gnInvLArmSlotImageOffsetY + gaPlayerBodySlotScreenCoords[5].nBottom;
-          bIsTwoHandedEquipped = gnInvLArmSlotImageOffsetX + gaPlayerBodySlotScreenCoords[5].nLeft;
-          draw_empty_arm_slot:
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, bIsTwoHandedEquipped, nTradeNameWidth, -1, DRAW_SOLID, nullptr);
-        }
+    } else if (!pRightHandItem && pLeftHandItem) {
+      if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5)) {
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+      }
+    } else if (pRightHandItem && !pLeftHandItem) {
+      if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4)) {
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
       }
     }
-    if (!(g_nCurrentInventoryPage != 0xb || !gpInvShopTabImage)) {
+
+    if (g_nCurrentInventoryPage == 11 && gpInvShopTabImage) {
       sGfxData.pDC6 = gpInvShopTabImage;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
       sGfxData.nFrameNumber = 2;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
       sGfxData.nFrameNumber = 3;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+
       sGfxData.pDC6 = ui::GetBuySellBtnDC6();
       if (gbInvTradeWindowOpen2) {
         sGfxData.nFrameNumber = 0x11;
-        D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, gnPanelOffsetX + 0x113, gnPanelOffsetY - 0x116 + ScreenSizeY, -1, DRAW_SOLID, PALETTE_GREEN);
+        D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, gnPanelOffsetX + 0x113, ScreenSizeY + gnPanelOffsetY - 0x116, -1, DRAW_SOLID, PALETTE_GREEN);
       } else {
         sGfxData.nFrameNumber = 0x10;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x113, gnPanelOffsetY - 0x116 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x113, ScreenSizeY + gnPanelOffsetY - 0x116, -1, DRAW_SOLID, nullptr);
       }
+
       if (gpInvItemDescPending) {
-        nGlobalPaletteShift = PALETTE_RED;
         sGfxData.nFrameNumber = 0x10;
-        D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, gnPanelOffsetX + 0xdf, gnPanelOffsetY - 0x40 + ScreenSizeY, -1, DRAW_SOLID, nGlobalPaletteShift);
+        D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, gnPanelOffsetX + 0xdf, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, PALETTE_RED);
+      } else if (!gbInvTradeWindowOpen && !gbTradeConfirmationPending) {
+        sGfxData.nFrameNumber = 0x10;
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0xdf, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, nullptr);
       } else {
-        if (gbInvTradeWindowOpen || gbTradeConfirmationPending) {
-          nGlobalPaletteShift = PALETTE_GREEN;
-          sGfxData.nFrameNumber = 0x11;
-          D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, gnPanelOffsetX + 0xdf, gnPanelOffsetY - 0x40 + ScreenSizeY, -1, DRAW_SOLID, nGlobalPaletteShift);
-        } else {
-          sGfxData.nFrameNumber = 0x10;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0xdf, gnPanelOffsetY - 0x40 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
-        }
+        sGfxData.nFrameNumber = 0x11;
+        D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, gnPanelOffsetX + 0xdf, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, PALETTE_GREEN);
       }
 
-      sGfxData.nFrameNumber = 10;
+      int nAcceptFrame = 10;
       if (gbInvTradeAcceptClicked == 1) {
-        sGfxData.nFrameNumber = 0xb;
+        nAcceptFrame = 11;
       }
+      sGfxData.nFrameNumber = nAcceptFrame;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x113, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, nullptr);
 
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x113, gnPanelOffsetY - 0x40 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
-      byPrevInvPage = CurrentInventoryPage;
+      uint8_t nPrevPage = CurrentInventoryPage;
       CurrentInventoryPage = 1;
-      pSlotItem = UNIT::Player::GetPlayerUnit_UI();
-      DRAW_UI_InventoryContent(pSlotItem);
+      DRAW_UI_InventoryContent(UNIT::Player::GetPlayerUnit_UI());
       CurrentInventoryPage = 2;
-      pSlotItem = UNIT::Player::GetPlayerUnit_UI();
-      DRAW_UI_InventoryContent(pSlotItem);
-      CurrentInventoryPage = byPrevInvPage;
+      DRAW_UI_InventoryContent(UNIT::Player::GetPlayerUnit_UI());
+      CurrentInventoryPage = nPrevPage;
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
+
+      uint16_t wszPlayerName[0x17];
       Fog::File::CONTAINER_InitializeBuffer(wszPlayerName, 2, 0x17, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      pSlotItem = UNIT::Player::GetPlayerUnit_UI();
-      if (pSlotItem) {
-        pszRosterName = GAME::Roster::GetPlayerRosterName(pSlotItem);
-        if (pszRosterName) {
-          D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszPlayerName, pszRosterName, 0x17);
+      D2UnitStrc* pLocalPlayer = UNIT::Player::GetPlayerUnit_UI();
+      if (pLocalPlayer) {
+        char* pszName = GAME::Roster::GetPlayerRosterName(pLocalPlayer);
+        if (pszName) {
+          D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszPlayerName, pszName, 0x17);
         }
       }
 
-      Fog::File::CONTAINER_InitializeBuffer(wszTradePartnerName, 2, 0x17, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      pwszText = (uint16_t*)Trade::TRADE_GetTradeWindowPtr();
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszTradePartnerName, pwszText);
-      nDrawTextWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszTradePartnerName);
-      nDrawY = D2Win::Src::D2WinFont::DRAW_text0(wszTradePartnerName);
-      if (nDrawY > 0x70) {
-        pwszText = wszTradePartnerName + nDrawTextWidth;
-        do {
-          *pwszText = L'\0';
-          pwszText--;
-          nDrawTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszTradePartnerName);
-        } while (nDrawTextWidth > 0x70);
+      uint16_t wszName[0x17];
+      Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x17, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszName, (uint16_t*)Trade::TRADE_GetTradeWindowPtr());
+      int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszName);
+      while (D2Win::Src::D2WinFont::DRAW_text0(wszName) > 0x70) {
+        wszName[nLength] = L'\0';
+        nLength--;
       }
+      D2Win::Src::D2WinFont::DRAW_text(wszName, gnPanelOffsetX + 0x19, 0x1b - gnPanelOffsetY, 0, 0);
 
-      D2Win::Src::D2WinFont::DRAW_text(wszTradePartnerName, gnPanelOffsetX + 0x19, 0x1b - gnPanelOffsetY, 0, 0);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszTradePartnerName, wszPlayerName);
-      nDrawTextWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszTradePartnerName);
-      nDrawY = D2Win::Src::D2WinFont::DRAW_text0(wszTradePartnerName);
-      if (nDrawY > 0x70) {
-        pwszText = wszTradePartnerName + nDrawTextWidth;
-        do {
-          *pwszText = L'\0';
-          pwszText--;
-          nDrawTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszTradePartnerName);
-        } while (nDrawTextWidth > 0x70);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszName, wszPlayerName);
+      nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszName);
+      while (D2Win::Src::D2WinFont::DRAW_text0(wszName) > 0x70) {
+        wszName[nLength] = L'\0';
+        nLength--;
       }
+      D2Win::Src::D2WinFont::DRAW_text(wszName, gnPanelOffsetX + 0x19, 0xf2 - gnPanelOffsetY, 0, 0);
 
-      D2Win::Src::D2WinFont::DRAW_text(wszTradePartnerName, gnPanelOffsetX + 0x19, 0xf2 - gnPanelOffsetY, 0, 0);
-      bIsExpansion = 0;
-      bIsTwoHandedEquipped = 0x1b - gnPanelOffsetY;
-      nDrawY = 0;
-      pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x8a7);
-      nDrawTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pwszText);
-      nTradeNameWidth = gnPanelOffsetX - nDrawTextWidth / 2;
-      pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x8a7);
-      D2Win::Src::D2WinFont::DRAW_text(pwszText, nTradeNameWidth + 0xbb, bIsTwoHandedEquipped, nDrawY, bIsExpansion);
-      Fog::File::CONTAINER_InitializeBuffer(wszGoldText, 2, 0xf, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      bIsTwoHandedEquipped = D2CLIENT_GetTradeAcceptedFlags();
-      Storm::Source::SSTR::SStrPrintf(szGoldCount, 0xf, "%d", bIsTwoHandedEquipped);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszGoldText, szGoldCount, 0xf);
-      D2Win::Src::D2WinFont::DRAW_text(wszGoldText, gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(wszGoldText) + 0x124, 0x1b - gnPanelOffsetY, 0, 0);
-      bIsExpansion = 0;
-      bIsTwoHandedEquipped = 0xf2 - gnPanelOffsetY;
-      nDrawY = 0;
-      pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x8a7);
-      nDrawTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pwszText);
-      nTradeNameWidth = gnPanelOffsetX - nDrawTextWidth / 2;
-      pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x8a7);
-      D2Win::Src::D2WinFont::DRAW_text(pwszText, nTradeNameWidth + 0xbb, bIsTwoHandedEquipped, nDrawY, bIsExpansion);
-      bIsTwoHandedEquipped = D2CLIENT_GetTradePlayerGoldAmount();
-      Storm::Source::SSTR::SStrPrintf(szGoldCount, 0xf, "%d", bIsTwoHandedEquipped);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszGoldText, szGoldCount, 0xf);
-      D2Win::Src::D2WinFont::DRAW_text(wszGoldText, gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(wszGoldText) + 0x124, 0xf2 - gnPanelOffsetY, 0, 0);
+      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x8a7), gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(0x8a7)) / 2 + 0xbb, 0x1b - gnPanelOffsetY, 0, 0);
+
+      uint16_t wszGold[0xf];
+      Fog::File::CONTAINER_InitializeBuffer(wszGold, 2, 0xf, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      char szGold[16];
+      Storm::Source::SSTR::SStrPrintf(szGold, 0xf, "%d", D2CLIENT_GetTradeAcceptedFlags());
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszGold, szGold, 0xf);
+      D2Win::Src::D2WinFont::DRAW_text(wszGold, gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(wszGold) + 0x124, 0x1b - gnPanelOffsetY, 0, 0);
+
+      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x8a7), gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(0x8a7)) / 2 + 0xbb, 0xf2 - gnPanelOffsetY, 0, 0);
+
+      Storm::Source::SSTR::SStrPrintf(szGold, 0xf, "%d", D2CLIENT_GetTradePlayerGoldAmount());
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszGold, szGold, 0xf);
+      D2Win::Src::D2WinFont::DRAW_text(wszGold, gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(wszGold) + 0x124, 0xf2 - gnPanelOffsetY, 0, 0);
     }
 
-    byPrevInvPage = CurrentInventoryPage;
+    uint8_t nPrevPage = CurrentInventoryPage;
     CurrentInventoryPage = 0;
-    pSlotItem = UNIT::Player::GetPlayerUnit_UI();
-    DRAW_UI_InventoryContent(pSlotItem);
-    CurrentInventoryPage = byPrevInvPage;
+    DRAW_UI_InventoryContent(UNIT::Player::GetPlayerUnit_UI());
+    CurrentInventoryPage = nPrevPage;
+
     InitInventory();
-    if (g_nCurrentInventoryPage - 1U <= 8) {
+    if (g_nCurrentInventoryPage >= 1 && g_nCurrentInventoryPage <= 9) {
       INV_DrawNpcButtonTooltip();
     }
-
     DRAW_UI_INVENTORY_Gold(1);
+
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
-    sGfxData.nFrameNumber = gbInvPanelButtonPressed != 0 ? 11 : 10;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x12e, gnPanelOffsetY - 0x40 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    pSlotItem = UNIT::Player::GetPlayerUnit_UI();
-    nDrawTextWidth = 0;
-    if (g_nCurrentInventoryPage - 1U <= 8 && nMouseX < ui::ScreenSizeX / 2) {
-      bIsExpansion = npcmenu::GetInteractedUnitGuid(&nMouseX);
-      if (bIsExpansion) {
-        pMonsterUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMouseX, UNIT_MONSTER);
-        if (pMonsterUnit) {
-          nDrawTextWidth = 1;
-          pSlotItem = pMonsterUnit;
+    sGfxData.nFrameNumber = (gbInvPanelButtonPressed != 0) + 10;
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x12e, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, nullptr);
+
+    D2UnitStrc* pDescUnit = UNIT::Player::GetPlayerUnit_UI();
+    BOOL bOtherUnit = 0;
+    if (g_nCurrentInventoryPage >= 1 && g_nCurrentInventoryPage <= 9 && nMouseX < ui::ScreenSizeX / 2) {
+      int nUnitGuid;
+      if (npcmenu::GetInteractedUnitGuid(&nUnitGuid)) {
+        D2UnitStrc* pMonster = UNIT::CUnit::UNITS_FindClientSideUnit(nUnitGuid, UNIT_MONSTER);
+        if (pMonster) {
+          pDescUnit = pMonster;
+          bOtherUnit = 1;
         }
       }
     }
 
-    LoadItemDesc(pSlotItem, nDrawTextWidth);
+    LoadItemDesc(pDescUnit, bOtherUnit);
 }
 
 // 1.14d mac: 000b4483
