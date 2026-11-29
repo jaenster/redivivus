@@ -729,101 +729,104 @@ void __fastcall SOUND_StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarge
     SOUND_SetChannelPriority(nSoundId, nFadeTarget);
 }
 
+// SOUND_IsChannelAvailable with both comparisons on, as the channel sort inlined it.
+static inline BOOL SOUND_ChannelSortsBefore(D2SoundChannelStrc * pChanA, D2SoundChannelStrc * pChanB) {
+    if (pChanA->nPriorityByte > pChanB->nPriorityByte) {
+      return 1;
+    }
+    if (pChanA->nPriorityByte < pChanB->nPriorityByte) {
+      return 0;
+    }
+    if (pChanA->fPanResult < pChanB->fPanResult) {
+      return 1;
+    }
+    if (pChanA->fPanResult > pChanB->fPanResult) {
+      return 0;
+    }
+    if (pChanA->nScheduledTime > pChanB->nScheduledTime) {
+      return 1;
+    }
+    if (pChanA->nScheduledTime < pChanB->nScheduledTime) {
+      return 0;
+    }
+
+    return pChanB < pChanA;
+}
+
+// A channel fading out to silence: it is let run out rather than stopped.
+static inline BOOL SOUND_IsFadingToSilence(D2SoundChannelStrc * pChannel) {
+    return pChannel->bFadeActive && !pChannel->nFadeDir;
+}
+
+// SOUND_CalculateUnitDistance as the channel update inlined it.
+static inline float SOUND_CalculateUnitDistanceInline(int32_t nSoundId, D2UnitStrc * pUnit) {
+    D2SoundsTxt* pSoundsTxt = SoundHdr::TXT_sounds_GetLineBySoundId(nSoundId);
+    if (pSoundsTxt) {
+      if (pSoundsTxt->Falloff == 4) {
+        return 0.0f;
+      }
+      if (pSoundsTxt->nGroupStartIndex == 0xca) {
+        D2SoundEnvironTxt* pSoundEnvTxt = SoundHdr::GetSoundEnvironLine(SoundHdr::GetSoundEnv());
+        if (pSoundEnvTxt && (char)pSoundEnvTxt->Indoors) {
+          return 0.5f;
+        }
+
+        return 0.0f;
+      }
+    }
+
+    if (D2Common::Units::TestCollisionWithUnit(UNIT::Player::GetPlayerUnit_UI(), pUnit, 2)) {
+      return 0.5f;
+    }
+
+    return 0.0f;
+}
+
+static inline float SOUND_MinFloat(float fA, float fB) {
+    return fA < fB ? fA : fB;
+}
+
+static inline float SOUND_MaxFloat(float fA, float fB) {
+    return fA > fB ? fA : fB;
+}
+
 // 1.14d mac: 00096858
 void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
-    // Static local variables (originally global data)
     static uint32_t gnSoundVolumeUpdateFrame; D2_STATIC_GUARD_BSS(gnSoundVolumeUpdateFrame, "D2Client::Sound::SOUND_UpdateAllChannels::gnSoundVolumeUpdateFrame");
 
-    // Frame slots -68..-4 are ONE object: &fDir1 is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      float fDir1;
-      float fDirX2;
-      float fDirX3;
-      D2SoundChannelStrc* pChanEntrySave;
-      uint32_t bMasterVolOn;
-      D2FloatIntUnion fClosestDist;
-      D2UnitStrc* pClosestUnit;
-      D2SoundChannelNodeStrc* pSortedFlag;
-      uint32_t bVolumeEnabled;
-      int nUnitCount;
-      float fIndoorsSum;
-      D2SoundListNodeStrc* pUnitListLocal;
-      float fUnitDistSmooth;
-      uint32_t pFrameTime;
-      D2SoundListNodeStrc* pFreeChannelList;
-      D2SoundsTxt* pSoundsTxtLocal;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 64, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    D2SoundChannelNodeStrc* pDVar1;
-    D2UnitStrc* pUnit_00;
-    D2SoundListNodeStrc* pDVar2;
-    uint32_t nGlobal3OrSortA;
-    eD2Sounds nSoundId;
-    D2SoundsTxt* pSoundsTxt;
-    int nFadeVolStart;
-    uint32_t uVar3;
-    D2SoundEnvironTxt* pSoundEnvTxt;
-    D2UnitStrc* pUnit;
-    D2ClientSoundChannelStrc* ppStreamHandle;
-    BOOL bUiFlag;
-    D2SoundChannelStrc* pTrackedUnit;
-    D2SoundChannelStrc* pChanEntry;
-    intptr_t nStreamListKey;
-    D2SoundChannelNodeStrc* puSortHead;
-    int nFadeSize;
-    float fIndoorsSmoothed;
-    bool bMenuPaused;
-    D2SoundChannelStrc* nSortDataB;
     if (!gnSoundChannelCount) {
       return;
     }
 
-    __frame0.pFreeChannelList = 0;
-    __frame0.pFrameTime = nFrameTime;
-    if (gbSoundChaosEnabled) {
-      nGlobal3OrSortA = SoundHdr::SOUNDHDR_GetGlobal3();
-      if (!(nGlobal3OrSortA % 3)) {
-        nSoundId = _Utils::RollRandomNumber(0xb76, 0x1230);
-        SOUND_PlaySound(nSoundId, nullptr, 0, 0, 0);
-      }
+    D2SoundListNodeStrc* pFreeList = nullptr;
+    if (gbSoundChaosEnabled && SoundHdr::SOUNDHDR_GetGlobal3() % 3 == 0) {
+      const eD2Sounds nRandomSoundId = _Utils::RollRandomNumber(0xb76, 0x1230);
+      SOUND_PlaySound(nRandomSoundId, nullptr, 0, 0, 0);
     }
 
+    D2SoundChannelNodeStrc* pNode;
+    BOOL bSorted;
     do {
-      __frame0.pSortedFlag = (D2SoundChannelNodeStrc*)0x1;
-      puSortHead = gpActiveSoundChannelsHead;
-      if (!gpActiveSoundChannelsHead) {
-        goto update_channels;
+      bSorted = 1;
+      for (pNode = gpActiveSoundChannelsHead; pNode; pNode = pNode->pNext) {
+        if (pNode->pNext && SOUND_ChannelSortsBefore(pNode->pNext->pChannel, pNode->pChannel)) {
+          D2SoundChannelStrc* pSwap = pNode->pChannel;
+          pNode->pChannel = pNode->pNext->pChannel;
+          pNode->pNext->pChannel = pSwap;
+          bSorted = 0;
+        }
       }
+    } while (!bSorted);
 
-      do {
-        pDVar1 = puSortHead->pNext;
-        if (pDVar1) {
-          pTrackedUnit = puSortHead->pChannel;
-          nSortDataB = pDVar1->pChannel;
-          if (nSortDataB->nPriorityByte > pTrackedUnit->nPriorityByte || nSortDataB->nPriorityByte >= pTrackedUnit->nPriorityByte && (nSortDataB->fPanResult < pTrackedUnit->fPanResult || nSortDataB->fPanResult <= pTrackedUnit->fPanResult && (nSortDataB->nScheduledTime > pTrackedUnit->nScheduledTime || nSortDataB->nScheduledTime >= pTrackedUnit->nScheduledTime && pTrackedUnit < nSortDataB))) {
-            puSortHead->pChannel = nSortDataB;
-            pDVar1->pChannel = pTrackedUnit;
-            __frame0.pSortedFlag = 0;
-          }
+    for (pNode = gpActiveSoundChannelsHead; pNode; pNode = pNode->pNext) {
+      D2SoundChannelStrc* pChannel = pNode->pChannel;
+      if (pChannel->bStopFlag && !SOUND_IsFadingToSilence(pChannel)) {
+        if (!pChannel->nPlayMode) {
+          pChannel->nPlayMode = 2;
         }
-
-        puSortHead = puSortHead->pNext;
-      } while (puSortHead);
-
-      puSortHead = gpActiveSoundChannelsHead;
-    } while (!__frame0.pSortedFlag);
-
-    for (; puSortHead; puSortHead = puSortHead->pNext) {
-      pTrackedUnit = puSortHead->pChannel;
-      if (pTrackedUnit->bStopFlag && (!pTrackedUnit->bFadeActive || pTrackedUnit->nFadeDir)) {
-        if (!pTrackedUnit->nPlayMode) {
-          pTrackedUnit->nPlayMode = 2;
-        }
-        if (pTrackedUnit->nPlayMode == 1) {
-          GAME::Sound::SOUND_StopAndDetach(pTrackedUnit->pClientChannel);
-          if (pTrackedUnit->pClientChannel) {
+        if (pChannel->nPlayMode == 1) {
+          GAME::Sound::SOUND_StopAndDetach(pChannel->pClientChannel);
+          if (pChannel->pClientChannel) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
             exit(-1);
           }
@@ -831,303 +834,219 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
       }
     }
 
-    update_channels:
-    nFadeVolStart = D2Sound::Src::D2SoundFast::SOUND_GetMasterVolume();
-    __frame0.bMasterVolOn = (uint32_t)(nFadeVolStart > 0);
-    for (__frame0.pSortedFlag = gpActiveSoundChannelsHead; __frame0.pSortedFlag; __frame0.pSortedFlag = __frame0.pSortedFlag->pNext) {
-      float afSoundDir[3];
-      pChanEntry = __frame0.pSortedFlag->pChannel;
-      __frame0.pChanEntrySave = pChanEntry;
-      pSoundsTxt = SoundHdr::TXT_sounds_GetLineBySoundId(pChanEntry->nSoundId);
-      __frame0.bVolumeEnabled = __frame0.bMasterVolOn;
-      __frame0.pSoundsTxtLocal = pSoundsTxt;
-      nFadeVolStart = SoundHdr::SOUNDHDR_GetGlobal0();
-      if (pChanEntry->nSoundId >= nFadeVolStart) {
-        nFadeVolStart = SoundHdr::SOUNDHDR_GetGlobal1();
-        if (pChanEntry->nSoundId <= nFadeVolStart) {
-          nFadeVolStart = D2Sound::Src::D2SoundFast::SOUND_GetMusicVolume();
-          if (!nFadeVolStart) {
-            __frame0.bVolumeEnabled = 0;
-          }
-        }
+    const BOOL bMasterVolumeOn = D2Sound::Src::D2SoundFast::SOUND_GetMasterVolume() > 0;
+    for (pNode = gpActiveSoundChannelsHead; pNode; pNode = pNode->pNext) {
+      D2SoundChannelStrc* pChannel = pNode->pChannel;
+      D2SoundsTxt* pSoundsTxt = SoundHdr::TXT_sounds_GetLineBySoundId(pChannel->nSoundId);
+      BOOL bAudible = bMasterVolumeOn;
+      if (pChannel->nSoundId >= SoundHdr::SOUNDHDR_GetGlobal0() && pChannel->nSoundId <= SoundHdr::SOUNDHDR_GetGlobal1() && !D2Sound::Src::D2SoundFast::SOUND_GetMusicVolume()) {
+        bAudible = 0;
       }
-      if (pChanEntry->nPlayMode == 2) {
-        if (pChanEntry->pClientChannel) {
+
+      if (pChannel->nPlayMode == 2) {
+        if (pChannel->pClientChannel) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x349);
           exit(-1);
         }
-        if (!pSoundsTxt->Loop || pSoundsTxt->Duration || pChanEntry->bStopFlag) {
-          D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Alloc(&__frame0.pFreeChannelList, (intptr_t)pChanEntry);
+        if (pSoundsTxt->Loop && !pSoundsTxt->Duration && !pChannel->bStopFlag) {
+          if (pChannel->bFadeActive) {
+            pChannel->nPriority = pChannel->nFadeDir;
+            pChannel->bFadeActive = 0;
+          }
+          pChannel->nPlayMode = 0;
         } else {
-          if (pChanEntry->bFadeActive) {
-            pChanEntry->nPriority = pChanEntry->nFadeDir;
-            pChanEntry->bFadeActive = 0;
-          }
-
-          pChanEntry->nPlayMode = 0;
+          D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Alloc(&pFreeList, (intptr_t)pChannel);
         }
-      } else {
-        if (GAME::Game::ServerLoadingComplete && __frame0.pSoundsTxtLocal->Tracking && pChanEntry->pUnitList) {
-          __frame0.fDir1 = 0.0;
-          __frame0.pClosestUnit = 0;
-          __frame0.fDirX2 = 0.0;
-          __frame0.nUnitCount = 0;
-          __frame0.fDirX3 = 0.0;
-          afSoundDir[0] = 0.0;
-          afSoundDir[1] = 0.0;
-          afSoundDir[2] = 0.0;
-          __frame0.fClosestDist.fValue = -1.0;
-          __frame0.fIndoorsSum = 0.0;
-          __frame0.pUnitListLocal = pChanEntry->pUnitList;
-          do {
-            pUnit_00 = (D2UnitStrc*)__frame0.pUnitListLocal->nItemKey;
-            if (!pUnit_00) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x36c);
-              exit(-1);
-            }
+        continue;
+      }
 
-            SOUND_CalculateUnitDirection(pUnit_00, pChanEntry->nSoundId, &__frame0.fDir1);
-            __frame0.fUnitDistSmooth = _Utils::CalculateHypotenusePowered(__frame0.fDir1, __frame0.fDirX2);
-            if (!__frame0.pClosestUnit || __frame0.fUnitDistSmooth < __frame0.fClosestDist.fValue) {
-              __frame0.fClosestDist.fValue = __frame0.fUnitDistSmooth;
-              afSoundDir[0] = __frame0.fDir1;
-              afSoundDir[1] = __frame0.fDirX2;
-              afSoundDir[2] = __frame0.fDirX3;
-              __frame0.pClosestUnit = pUnit_00;
-            }
-
-            pSoundsTxt = SoundHdr::TXT_sounds_GetLineBySoundId(pChanEntry->nSoundId);
-            if (pSoundsTxt) {
-              if (pSoundsTxt->Falloff == 4) {
-                __frame0.fUnitDistSmooth = 0.0;
-              } else {
-                if (pSoundsTxt->nGroupStartIndex != 0xca) {
-                  goto occlusion_by_collision;
-                }
-
-                uVar3 = SoundHdr::GetSoundEnv();
-                pSoundEnvTxt = SoundHdr::GetSoundEnvironLine(uVar3);
-                if (!pSoundEnvTxt || (char)pSoundEnvTxt->Indoors == '\0') {
-                  __frame0.fUnitDistSmooth = 0.0;
-                } else {
-                  __frame0.fUnitDistSmooth = 0.5;
-                }
-              }
-            } else {
-              occlusion_by_collision:
-              pUnit = UNIT::Player::GetPlayerUnit_UI();
-              bUiFlag = D2Common::Units::TestCollisionWithUnit(pUnit, pUnit_00, 2);
-              if (!bUiFlag) {
-                __frame0.fUnitDistSmooth = 0.0;
-              } else {
-                __frame0.fUnitDistSmooth = 0.5;
-              }
-            }
-
-            __frame0.pUnitListLocal = __frame0.pUnitListLocal->pNext;
-            __frame0.fIndoorsSum = __frame0.fUnitDistSmooth + __frame0.fIndoorsSum;
-            __frame0.nUnitCount++;
-          } while (__frame0.pUnitListLocal);
-
-          SOUND_Calculate3DPosition(afSoundDir, pChanEntry);
-          __frame0.fClosestDist.fValue = __frame0.fIndoorsSum / (float)__frame0.nUnitCount;
-          fIndoorsSmoothed = pChanEntry->fUnitDistance;
-          if (!(__frame0.fClosestDist.fValue <= pChanEntry->fUnitDistance)) {
-            if (fIndoorsSmoothed + 0.05000000074505806 < __frame0.fClosestDist.fValue) {
-              __frame0.fClosestDist.fValue = fIndoorsSmoothed + 0.05000000074505806;
-            }
-          } else {
-            if (__frame0.fClosestDist.fValue < fIndoorsSmoothed - 0.05000000074505806) {
-              __frame0.fClosestDist.fValue = fIndoorsSmoothed - 0.05000000074505806;
-            }
-          }
-
-          pChanEntry->fUnitDistance = (float)d2_bits_to_float(__frame0.fClosestDist);
-        }
-
-        uVar3 = __frame0.pFrameTime;
-        if (pChanEntry->bFadeActive) {
-          if (__frame0.pFrameTime > pChanEntry->nFadeEndTime) {
-            nFadeVolStart = pChanEntry->nFadeDir;
-            pChanEntry->bFadeActive = 0;
-          } else {
-            nGlobal3OrSortA = pChanEntry->nFadeStartTime;
-            if (__frame0.pFrameTime < nGlobal3OrSortA) {
-              pChanEntry->nPriority = pChanEntry->nFadeInitialVolume;
-              goto start_or_update_playback;
-            }
-
-            nFadeVolStart = (int)((pChanEntry->nFadeDir - pChanEntry->nFadeInitialVolume) * (__frame0.pFrameTime - nGlobal3OrSortA)) / (int)(pChanEntry->nFadeEndTime - nGlobal3OrSortA) + pChanEntry->nFadeInitialVolume;
-          }
-
-          pChanEntry->nPriority = nFadeVolStart;
-        }
-
-        start_or_update_playback:
-        __frame0.fClosestDist.fValue = SoundHdr::SOUNDHDR_GetFalloffMax(pChanEntry->nSoundId);
-        pSoundsTxt = __frame0.pSoundsTxtLocal;
-        __frame0.pClosestUnit = (D2UnitStrc*)d2_bits_of(__frame0.fClosestDist.fValue * __frame0.fClosestDist.fValue);
-        if (!pChanEntry->nPlayMode && uVar3 >= pChanEntry->nScheduledTime && pChanEntry->nPriority) {
-          if (__frame0.bVolumeEnabled && pChanEntry->fPanResult <= (float)d2_bits_to_float(__frame0.pClosestUnit)) {
-            if (pChanEntry->pClientChannel) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a1);
-              exit(-1);
-            }
-
-            pDVar2 = pChanEntry->pUnitList;
-            pTrackedUnit = 0;
-            nStreamListKey = 0;
-            if (pDVar2 && !pDVar2->pNext) {
-              nStreamListKey = pDVar2->nItemKey;
-            }
-            if (pChanEntry->fPosX == 0.0 && pChanEntry->fPosY == 0.0 && pChanEntry->fPosZ == 0.0) {
-              __frame0.fClosestDist.fValue = 0.0;
-            } else {
-              __frame0.fClosestDist.nValue = 1;
-            }
-            if (__frame0.pSoundsTxtLocal->Defer_Inst || __frame0.pSoundsTxtLocal->Stop_Inst) {
-              pTrackedUnit = SOUND_SetChannelProperties(__frame0.pSoundsTxtLocal->nGroupStartIndex, nStreamListKey, pChanEntry);
-            }
-            if (nStreamListKey && pChanEntry->nSoundId >= 0xb76 && pChanEntry->nSoundId <= 0x1230) {
-              pTrackedUnit = SOUND_FindActiveStreamChannel(pChanEntry, nStreamListKey);
-              pChanEntry = __frame0.pChanEntrySave;
-              pSoundsTxt = __frame0.pSoundsTxtLocal;
-            }
-            if ((!pSoundsTxt->Defer_Inst || pChanEntry->pUnitList || !__frame0.fClosestDist.nValue) && pTrackedUnit) {
-              if (!pSoundsTxt->Stop_Inst) {
-                pChanEntry->bStopFlag = 1;
-                D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Alloc(&__frame0.pFreeChannelList, (intptr_t)pChanEntry);
-                continue;
-              }
-
-              pTrackedUnit->bStopFlag = 1;
-              D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Alloc(&__frame0.pFreeChannelList, (intptr_t)pTrackedUnit);
-            }
-
-            nFadeVolStart = *(int*)pChanEntry->undefined_0x41;
-            if (nFadeVolStart) {
-              *(uint32_t*)pChanEntry->undefined_0x41 = 0;
-              pChanEntry->nParam = nFadeVolStart;
-            }
-
-            nFadeSize = 0;
-            nGlobal3OrSortA = 0;
-            if (nFadeVolStart) {
-              nGlobal3OrSortA = 3;
-              nFadeSize = pChanEntry->nPriority;
-              pChanEntry->nPriority = 0;
-            } else {
-              if (__frame0.pSoundsTxtLocal->Fade_In && !pChanEntry->bFadeActive && !(pChanEntry->nVolume & 2)) {
-                nGlobal3OrSortA = (uint32_t)__frame0.pSoundsTxtLocal->Fade_In;
-                nFadeSize = pChanEntry->nPriority;
-                pChanEntry->nPriority = 0;
-              }
-            }
-
-            ppStreamHandle = GAME::Sound::SOUND_PlaySoundWithPanning(pChanEntry);
-            pChanEntry->pClientChannel = ppStreamHandle;
-            if (ppStreamHandle) {
-              pChanEntry->nPlayMode = 1;
-              if (nGlobal3OrSortA) {
-                pChanEntry->nFadeInitialVolume = pChanEntry->nPriority;
-                pChanEntry->nFadeDir = nFadeSize;
-                pChanEntry->nFadeStartTime = __frame0.pFrameTime;
-                pChanEntry->nFadeEndTime = nGlobal3OrSortA + __frame0.pFrameTime;
-                pChanEntry->bFadeActive = 1;
-              }
-            }
-
-            __frame0.pSoundsTxtLocal = SoundHdr::TXT_sounds_GetLineBySoundId(pChanEntry->nSoundId);
-          }
-          if (!pChanEntry->pClientChannel && !__frame0.pSoundsTxtLocal->Loop && (!__frame0.pSoundsTxtLocal->Async_Only || __frame0.pSoundsTxtLocal->nLoadState != 1)) {
-            D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Alloc(&__frame0.pFreeChannelList, (intptr_t)pChanEntry);
-          }
-        }
-
-        pSoundsTxt = __frame0.pSoundsTxtLocal;
-        if (pChanEntry->nPlayMode == 1) {
-          ppStreamHandle = pChanEntry->pClientChannel;
-          if (!ppStreamHandle) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f3);
+      if (GAME::Game::ServerLoadingComplete && pSoundsTxt->Tracking && pChannel->pUnitList) {
+        float afDirection[3];
+        float afClosest[3];
+        afDirection[0] = 0.0f;
+        afDirection[1] = 0.0f;
+        afDirection[2] = 0.0f;
+        D2UnitStrc* pClosestUnit = nullptr;
+        int nUnitCount = 0;
+        afClosest[0] = 0.0f;
+        afClosest[1] = 0.0f;
+        afClosest[2] = 0.0f;
+        float fClosestDist = -1.0f;
+        float fOcclusionSum = 0.0f;
+        for (D2SoundListNodeStrc* pUnitNode = pChannel->pUnitList; pUnitNode; pUnitNode = pUnitNode->pNext) {
+          D2UnitStrc* pUnit = (D2UnitStrc*)pUnitNode->nItemKey;
+          if (!pUnit) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x36c);
             exit(-1);
           }
-          if (__frame0.pSoundsTxtLocal->Duration && __frame0.pFrameTime - pChanEntry->nScheduledTime > (uint32_t)(uint16_t)__frame0.pSoundsTxtLocal->Duration || !__frame0.bVolumeEnabled || (float)d2_bits_to_float(__frame0.pClosestUnit) < pChanEntry->fPanResult) {
-            GAME::Sound::SOUND_StopAndDetach(ppStreamHandle);
-            if (pChanEntry->pClientChannel) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
-              exit(-1);
+
+          SOUND_CalculateUnitDirection(pUnit, pChannel->nSoundId, afDirection);
+          const float fDist = _Utils::CalculateHypotenusePowered(afDirection[0], afDirection[1]);
+          if (!pClosestUnit || fDist < fClosestDist) {
+            afClosest[0] = afDirection[0];
+            afClosest[1] = afDirection[1];
+            afClosest[2] = afDirection[2];
+            pClosestUnit = pUnit;
+            fClosestDist = fDist;
+          }
+
+          fOcclusionSum += SOUND_CalculateUnitDistanceInline(pChannel->nSoundId, pUnit);
+          ++nUnitCount;
+        }
+
+        SOUND_Calculate3DPosition(afClosest, pChannel);
+        const float fTarget = fOcclusionSum / nUnitCount;
+        if (fTarget > pChannel->fUnitDistance) {
+          pChannel->fUnitDistance = SOUND_MinFloat(pChannel->fUnitDistance + 0.05000000074505806, fTarget);
+        } else {
+          pChannel->fUnitDistance = SOUND_MaxFloat(pChannel->fUnitDistance - 0.05000000074505806, fTarget);
+        }
+      }
+
+      if (pChannel->bFadeActive) {
+        if (nFrameTime > pChannel->nFadeEndTime) {
+          pChannel->bFadeActive = 0;
+          pChannel->nPriority = pChannel->nFadeDir;
+        } else if (nFrameTime < (uint32_t)pChannel->nFadeStartTime) {
+          pChannel->nPriority = pChannel->nFadeInitialVolume;
+        } else {
+          pChannel->nPriority = pChannel->nFadeInitialVolume + (pChannel->nFadeDir - pChannel->nFadeInitialVolume) * (int)(nFrameTime - pChannel->nFadeStartTime) / (int)(pChannel->nFadeEndTime - pChannel->nFadeStartTime);
+        }
+      }
+
+      const float fFalloffMax = SoundHdr::SOUNDHDR_GetFalloffMax(pChannel->nSoundId);
+      const float fFalloffMaxSq = fFalloffMax * fFalloffMax;
+      if (!pChannel->nPlayMode && nFrameTime >= pChannel->nScheduledTime && pChannel->nPriority) {
+        if (bAudible && pChannel->fPanResult <= fFalloffMaxSq) {
+          if (pChannel->pClientChannel) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a1);
+            exit(-1);
+          }
+
+          intptr_t nListKey = 0;
+          D2SoundChannelStrc* pRival = nullptr;
+          if (pChannel->pUnitList && !pChannel->pUnitList->pNext) {
+            nListKey = pChannel->pUnitList->nItemKey;
+          }
+
+          const BOOL bHasPosition = pChannel->fPosX != 0.0f || pChannel->fPosY != 0.0f || pChannel->fPosZ != 0.0f;
+          if (pSoundsTxt->Defer_Inst || pSoundsTxt->Stop_Inst) {
+            pRival = SOUND_SetChannelProperties(pSoundsTxt->nGroupStartIndex, nListKey, pChannel);
+          }
+          if (nListKey && pChannel->nSoundId >= 0xb76 && pChannel->nSoundId <= 0x1230) {
+            pRival = SOUND_FindActiveStreamChannel(pChannel, nListKey);
+          }
+          if (!(pSoundsTxt->Defer_Inst && !pChannel->pUnitList && bHasPosition) && pRival) {
+            if (pSoundsTxt->Stop_Inst) {
+              pRival->bStopFlag = 1;
+              D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Alloc(&pFreeList, (intptr_t)pRival);
+            } else {
+              pChannel->bStopFlag = 1;
+              D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Alloc(&pFreeList, (intptr_t)pChannel);
+              continue;
             }
-          } else {
-            GAME::Sound::SOUND_UpdateChannelParams(ppStreamHandle);
-            if (pSoundsTxt->nLoadState == 2) {
-              SoundHdr::SOUNDHDR_UpdateLRUTimestamp(pChanEntry->nSoundId);
+          }
+
+          BOOL bRestart = 0;
+          const int nRestartParam = *(int*)pChannel->undefined_0x41;
+          if (nRestartParam) {
+            *(int*)pChannel->undefined_0x41 = 0;
+            pChannel->nParam = nRestartParam;
+            bRestart = 1;
+          }
+
+          int nFadeTarget = 0;
+          uint32_t nFadeDuration = 0;
+          if (bRestart) {
+            nFadeDuration = 3;
+            nFadeTarget = pChannel->nPriority;
+            pChannel->nPriority = 0;
+          } else if (pSoundsTxt->Fade_In && !pChannel->bFadeActive && !(pChannel->nVolume & 2)) {
+            nFadeDuration = pSoundsTxt->Fade_In;
+            nFadeTarget = pChannel->nPriority;
+            pChannel->nPriority = 0;
+          }
+
+          pChannel->pClientChannel = GAME::Sound::SOUND_PlaySoundWithPanning(pChannel);
+          if (pChannel->pClientChannel) {
+            pChannel->nPlayMode = 1;
+            if (nFadeDuration) {
+              pChannel->nFadeInitialVolume = pChannel->nPriority;
+              pChannel->nFadeDir = nFadeTarget;
+              pChannel->nFadeStartTime = nFrameTime;
+              pChannel->nFadeEndTime = nFrameTime + nFadeDuration;
+              pChannel->bFadeActive = 1;
             }
+          }
+
+          pSoundsTxt = SoundHdr::TXT_sounds_GetLineBySoundId(pChannel->nSoundId);
+        }
+
+        if (!pChannel->pClientChannel && !pSoundsTxt->Loop && (!pSoundsTxt->Async_Only || pSoundsTxt->nLoadState != 1)) {
+          D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Alloc(&pFreeList, (intptr_t)pChannel);
+        }
+      }
+
+      if (pChannel->nPlayMode == 1) {
+        if (!pChannel->pClientChannel) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f3);
+          exit(-1);
+        }
+        if ((!pSoundsTxt->Duration || nFrameTime - pChannel->nScheduledTime <= (uint32_t)(uint16_t)pSoundsTxt->Duration) && bAudible && !(pChannel->fPanResult > fFalloffMaxSq)) {
+          GAME::Sound::SOUND_UpdateChannelParams(pChannel->pClientChannel);
+          if (pSoundsTxt->nLoadState == 2) {
+            SoundHdr::SOUNDHDR_UpdateLRUTimestamp(pChannel->nSoundId);
+          }
+        } else {
+          GAME::Sound::SOUND_StopAndDetach(pChannel->pClientChannel);
+          if (pChannel->pClientChannel) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
+            exit(-1);
           }
         }
       }
     }
 
-    __frame0.pSortedFlag = 0;
-    for (pDVar2 = __frame0.pFreeChannelList; pDVar2; pDVar2 = pDVar2->pNext) {
-      SOUND_ReleaseChannel((D2SoundChannelStrc*)pDVar2->nItemKey);
+    for (D2SoundListNodeStrc* pFree = pFreeList; pFree; pFree = pFree->pNext) {
+      SOUND_ReleaseChannel((D2SoundChannelStrc*)pFree->nItemKey);
     }
 
-    D2Sound::D2SoundUntil::SOUNDUTIL_FreeLinkedList(&__frame0.pFreeChannelList);
-    eD2GSGameType eGameType = GAME::Game::CLIENT_GetD2GSGameType();
-    if ((eGameType == GAMETYPE_SINGLEPLAYER || (eGameType = GAME::Game::CLIENT_GetD2GSGameType() , eGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED)) && (bUiFlag = UI::ui::UI_GetFlag(UI_ESCMENU) , bUiFlag || (bUiFlag = UI::ui::UI_GetFlag(UI_CONFIG) , bUiFlag != 0))) {
-      bMenuPaused = true;
+    D2Sound::D2SoundUntil::SOUNDUTIL_FreeLinkedList(&pFreeList);
+
+    BOOL bMenuOpen;
+    if ((GAME::Game::CLIENT_GetD2GSGameType() == GAMETYPE_SINGLEPLAYER || GAME::Game::CLIENT_GetD2GSGameType() == GAMETYPE_SINGLEPLAYER_UNCAPPED) && (UI::ui::UI_GetFlag(UI_ESCMENU) || UI::ui::UI_GetFlag(UI_CONFIG))) {
+      bMenuOpen = 1;
     } else {
-      bMenuPaused = false;
+      bMenuOpen = 0;
     }
 
-    __frame0.fClosestDist.fValue = 0.0;
-    puSortHead = gpActiveSoundChannelsHead;
-    do {
-      if (!puSortHead) {
+    BOOL bSoloPlaying = 0;
+    for (pNode = gpActiveSoundChannelsHead; pNode; pNode = pNode->pNext) {
+      D2SoundChannelStrc* pChannel = pNode->pChannel;
+      if (SoundHdr::TXT_sounds_GetLineBySoundId(pChannel->nSoundId)->Solo && !SOUND_IsFadingToSilence(pChannel)) {
+        bSoloPlaying = 1;
         break;
-      }
-
-      pTrackedUnit = puSortHead->pChannel;
-      pSoundsTxt = SoundHdr::TXT_sounds_GetLineBySoundId(pTrackedUnit->nSoundId);
-      if (pSoundsTxt->Solo && (!pTrackedUnit->bFadeActive || pTrackedUnit->nFadeDir)) {
-        __frame0.fClosestDist.nValue = 1;
-        break;
-      }
-
-      puSortHead = puSortHead->pNext;
-    } while (true);
-
-    if (__frame0.pFrameTime > gnSoundVolumeUpdateFrame) {
-      if (bMenuPaused) {
-        nSoundVolumeLeftChannel = (int)(nSoundVolumeLeftChannel - 5U) < 0 ? 0 : nSoundVolumeLeftChannel - 5U;
-      } else {
-        nFadeVolStart = nSoundVolumeLeftChannel + 5;
-        nSoundVolumeLeftChannel = 100;
-        if (nFadeVolStart < 0x65) {
-          nSoundVolumeLeftChannel = nFadeVolStart;
-        }
-      }
-      if (__frame0.fClosestDist.nValue) {
-        nSoundVolumeRightChannel += -2;
-        if (nSoundVolumeRightChannel < 0x46) {
-          gnSoundVolumeUpdateFrame = __frame0.pFrameTime;
-          nSoundVolumeRightChannel = 0x46;
-          return;
-        }
-      } else {
-        nSoundVolumeRightChannel += 2;
-        if (100 < nSoundVolumeRightChannel) {
-          nSoundVolumeRightChannel = 100;
-          gnSoundVolumeUpdateFrame = __frame0.pFrameTime;
-          return;
-        }
       }
     }
 
-    gnSoundVolumeUpdateFrame = __frame0.pFrameTime;
-    return;
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
-    exit(-1);
+    if (nFrameTime > gnSoundVolumeUpdateFrame) {
+      if (bMenuOpen) {
+        const int nVolume = nSoundVolumeLeftChannel - 5;
+        nSoundVolumeLeftChannel = nVolume < 0 ? 0 : nVolume;
+      } else {
+        const int nVolume = nSoundVolumeLeftChannel + 5;
+        nSoundVolumeLeftChannel = nVolume > 100 ? 100 : nVolume;
+      }
+      if (bSoloPlaying) {
+        const int nVolume = nSoundVolumeRightChannel - 2;
+        nSoundVolumeRightChannel = nVolume < 70 ? 70 : nVolume;
+      } else {
+        const int nVolume = nSoundVolumeRightChannel + 2;
+        nSoundVolumeRightChannel = nVolume > 100 ? 100 : nVolume;
+      }
+    }
+
+    gnSoundVolumeUpdateFrame = nFrameTime;
 }
 
 // 1.14d mac: 00095f13

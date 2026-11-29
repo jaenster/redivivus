@@ -3384,7 +3384,7 @@ void __stdcall CHATDLG_DestroyAllForms() {
     if (OOGUtilities::gnGameListFilterState == 1) {
       OOGUtilities::OOGUTIL_DestroyChatCommandsDialog();
     }
-    if (OOGUtilities::gpChatFormList == (void*)0x3) {
+    if (OOGUtilities::gpChatFormList == 0x3) {
       OOGUtilities::gpChatFormList = 0;
     }
     if (!pGameListCache) {
@@ -3553,7 +3553,7 @@ uint32_t __fastcall OOGMENU_CreateGame(mcp0x03data * pMcpData, char * szServerIp
     strcpy(OOGUtilities::D2IniData_multiplayer->szGAMENAME, pMcpData->szGameName);
     strcpy(OOGUtilities::D2IniData_multiplayer->szGamePassword, pMcpData->szGamePassword);
     strcpy(OOGUtilities::D2IniData_multiplayer->szGameDescription, pMcpData->szGameDescription);
-    OOGUtilities::gpChatFormList = (void*)0x1;
+    OOGUtilities::gpChatFormList = 0x1;
     if (OOGUtilities::D2IniData_multiplayer->szCharacterRealm[0] != '\0') {
       nHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (nHasPeer) {
@@ -3588,7 +3588,7 @@ void __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPa
     int32_t nHasPeer;
     uint16_t* pwszError;
     char cCur;
-    OOGUtilities::gpChatFormList = (void*)0x2;
+    OOGUtilities::gpChatFormList = 0x2;
     CHATDLG_DestroyAllForms();
     gpfnChatDlgCallback = OOGUtilities::OOG_DisableControlCallback;
     OOGUtilities::D2IniData_multiplayer->nJOINID = nJoinId;
@@ -4150,39 +4150,32 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     ::D2WinButton** ppUserListBtn;
     D2ControlStrc** pForm;
     D2LobbyControlsStrc* ppFormIter;
-    char nMusicLevel[256];
+    char szRealmAndName[256];
     GetTickCount();
-    BOOL bSocketConnected = Fog::D2CheckExpansionGame();
-    int bExpansion = D2Lang::StrTable::strtable::TABLES_LoadStrings(D2Win::Src::D2WinArchive::ReturnZero(), nullptr, bSocketConnected);
-    if (!bExpansion) {
+    if (!D2Lang::StrTable::strtable::TABLES_LoadStrings(D2Win::Src::D2WinArchive::ReturnZero(), nullptr, Fog::D2CheckExpansionGame())) {
       return 1;
     }
 
     OOGUtilities::gpChatFormList = 0;
-    pNetworkUnknown = pD2IniConfig->pBNetClientCallbacks;
     gnOpenBNetMode = 0;
     gbLobbyInitialized = 1;
+    pNetworkUnknown = pD2IniConfig->pBNetClientCallbacks;
     if (!pNetworkUnknown) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce7);
       exit(-1);
     }
 
-    bSocketConnected = pNetworkUnknown->pfnIsSocketConnected();
-    if (!bSocketConnected) {
+    if (!pNetworkUnknown->pfnIsSocketConnected()) {
       gnOpenBNetMode = 4;
-      D2Lang::StrTable::strtable::STRINGTABLE_FreeStringTables();
-      return 1;
-    }
-
+    } else {
     IMAGE_LoadPredefinedImagesExEx();
     D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(gpDC6CursorOpenHand);
     gpChatMessagesTextBox = 0;
-    DC6* pBackgroundDC6 = gpDC6WaitingRoomBackground;
     if (OOGUtilities::D2IniData_multiplayer->padding_0x35F[2]) {
-      pBackgroundDC6 = gpDC6BnetBackground;
+      D2Win::Src::D2WinMain::D2WINMAIN_SetBackgroundDC6(gpDC6BnetBackground);
+    } else {
+      D2Win::Src::D2WinMain::D2WINMAIN_SetBackgroundDC6(gpDC6WaitingRoomBackground);
     }
-
-    D2Win::Src::D2WinMain::D2WINMAIN_SetBackgroundDC6(pBackgroundDC6);
     if (OOGUtilities::D2IniData_multiplayer->padding_0x35F[2]) {
       ppFormIter = &gpLobbyForm0;
       pPredefFormIter = OOGUtilities::gaPredefinedForms_b;
@@ -4212,13 +4205,13 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
       D2Win::Src::D2WinMain::SetUnsetFlag0x08(gpLobbyForm0.pCtlLobbyUserListPrevLineButton, 1);
       D2Win::Src::D2WinMain::SetUnsetFlag0x08(gpLobbyForm0.pCtlLobbyUserListNextLineButton, 1);
       ppUserListBtn = gaChatUserListButtonArray;
-      bExpansion = 0x28;
+      int nX = 0x28;
       do {
-        pUserListButton = D2Win::Src::D2WinButton::D2WinButton(bExpansion, 0x24f, 0x3c, 100, nullptr, ComCallback::COMCALLBACK_HandleUserListClick, 0, 0, 4, 0, nullptr);
+        pUserListButton = D2Win::Src::D2WinButton::D2WinButton(nX, 0x24f, 0x3c, 100, nullptr, ComCallback::COMCALLBACK_HandleUserListClick, 0, 0, 4, 0, nullptr);
         *ppUserListBtn = pUserListButton;
-        bExpansion += 0x3c;
+        nX += 0x3c;
         ppUserListBtn++;
-      } while (bExpansion < 700);
+      } while (nX < 700);
 
       gpCtlLobbyAccountList = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x14);
       D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(gpCtlLobbyAccountList, 0);
@@ -4252,29 +4245,29 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     gnOogReplyCommandIndex = 0;
     D2Sound::Src::D2SoundFast::SOUND_InitSoundEffectBuffers();
     D2Sound::Src::D2SoundFast::SOUND_LoadWavFile("data\\global\\sfx\\cursor\\button.wav");
-    bExpansion = D2Sound::Src::D2SoundFast::SOUND_GetOptionsMusic();
-    if (bExpansion) {
+    if (D2Sound::Src::D2SoundFast::SOUND_GetOptionsMusic()) {
       D2Sound::Src::D2SoundFast::SOUND_SetMusicEnabled(1);
     }
 
     gbIsChannelScreen = (uint32_t)(OOGUtilities::D2IniData_multiplayer->nScreenToShow == 4);
     D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyLadderButton->sControl, (uint32_t)!gbIsChannelScreen);
-    uint32_t bMcpRestored = OOGUtilities::OOGMENU_RestoreMCPConnection();
-    if (bMcpRestored) {
-      sprintf(nMusicLevel, "%s,%s", pD2IniConfig->szCharacterRealm, pD2IniConfig->szNAME);
-      dwFlags = (uint32_t)((pD2IniConfig->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) != 0);
+    if (OOGUtilities::OOGMENU_RestoreMCPConnection()) {
+      sprintf(szRealmAndName, "%s,%s", pD2IniConfig->szCharacterRealm, pD2IniConfig->szNAME);
+      dwFlags = 0;
+      if (pD2IniConfig->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+        dwFlags = 1;
+      }
       if (OOGUtilities::D2IniData_multiplayer->padding_0x35F[2]) {
         dwFlags |= 2;
       }
 
-      pNetworkUnknown->pfnEnterChatAndJoinChannel(pD2IniConfig->szNAME, nMusicLevel, (char*)0x25, (char*)(pD2IniConfig->padding_0x35F + 2), dwFlags);
+      pNetworkUnknown->pfnEnterChatAndJoinChannel(pD2IniConfig->szNAME, szRealmAndName, (char*)0x25, (char*)(pD2IniConfig->padding_0x35F + 2), dwFlags);
     } else {
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("[D2MULTI]  Could not restore MCP connection.");
       pNetworkUnknown->pfnDisconnect();
     }
 
-    bSocketConnected = pNetworkUnknown->pfnIsSocketConnected();
-    if (bSocketConnected) {
+    if (pNetworkUnknown->pfnIsSocketConnected()) {
       D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull(0);
       /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0077ae28);
       if (!OOGUtilities::D2IniData_multiplayer->padding_0x35F[2]) {
@@ -4285,8 +4278,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
       }
 
       /* Wait until game is either created or failed */ D2Win::Src::D2WinMain::MessagePump((pfnFramePump)OOGUtilities::JoinOrCreateGame);
-      bSocketConnected = D2MCPClient::McpConnect::getIsMPCJoinSuccesfull();
-      if (bSocketConnected) {
+      if (D2MCPClient::McpConnect::getIsMPCJoinSuccesfull()) {
         D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x13_CancelGameCreate();
         D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull(0);
       }
@@ -4366,6 +4358,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     D2Win::Src::D2WinMain::D2WINMAIN_SetBackgroundDC6(nullptr);
     D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(nullptr);
     LAUNCHER_FreeLauncherImages();
+    }
     D2Lang::StrTable::strtable::STRINGTABLE_FreeStringTables();
     return 1;
 }

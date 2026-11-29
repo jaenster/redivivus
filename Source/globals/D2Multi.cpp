@@ -548,7 +548,7 @@ namespace D2Multi::OOGUtilities {
 
 D2IniConfigStrc * D2IniData_multiplayer = 0; D2_GLOBAL_GUARD(D2IniData_multiplayer, "D2Multi::OOGUtilities::D2IniData_multiplayer");
 uint16_t LastGameRequestId = 0; D2_GLOBAL_GUARD(LastGameRequestId, "D2Multi::OOGUtilities::LastGameRequestId");
-void * gpChatFormList = 0; D2_GLOBAL_GUARD(gpChatFormList, "D2Multi::OOGUtilities::gpChatFormList");
+int32_t gpChatFormList = 0; D2_GLOBAL_GUARD(gpChatFormList, "D2Multi::OOGUtilities::gpChatFormList");
 
 } // namespace D2Multi::OOGUtilities
 
