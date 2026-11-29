@@ -2444,35 +2444,52 @@ BOOL __fastcall Skills_SrvDoFunc_049_SummonShadowClone(::SGAMEDATA * pGame, D2Un
     return 1;
 }
 
+static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill) {
+    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill];
+    }
+
+    return nullptr;
+}
+
+
+static inline int GetSkillParam4Inline(eD2Skills eSkill) {
+    D2SkillsTxt* pSkillsTxt = GetSkillsTxtInline(eSkill);
+    if (pSkillsTxt) {
+      return pSkillsTxt->Param[3];
+    }
+
+    return 0;
+}
+
 // 1.14d mac: 0024cc82
 BOOL __fastcall SKILLASS_SrvStFn27_DragonTail(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2DamageStrc sDamage;
-    D2SkillsTxt* pDVar1 = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pDVar1) {
+    D2SkillsTxt* pSkillsTxt = GetSkillsTxtInline(eSkill);
+    if (!pSkillsTxt) {
       return 0;
     }
 
-    SkillsServer::SKILLS_ApplyAttackRateBuff(pUnit, pDVar1->Param[3]);
+    SkillsServer::SKILLS_ApplyAttackRateBuff(pUnit, GetSkillParam4Inline(eSkill));
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (!pTarget) {
       return 0;
     }
 
-    uint32_t nToHit = D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl);
-    int nProgToHit = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_progressive_tohit, 0);
+    int nToHit = D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl) + D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_progressive_tohit, 0);
+    D2DamageStrc sDamage;
     memset(&sDamage, 0, sizeof(sDamage));
-    sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, nToHit + nProgToHit, 0);
-    if (!(sDamage.wResultFlags & 1U)) {
+    sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, nToHit, 0);
+    if (!(sDamage.wResultFlags & 1)) {
       return 0;
     }
 
     SKILLASS_FillKickDamage(pGame, &sDamage, pTarget, eSkill, nSkillLvl, pUnit);
-    *(uint8_t*)(char*)&nSkillLvl = pDVar1->SrcDam;
-    if (!(uint8_t)nSkillLvl) {
-      *(uint8_t*)(char*)&nSkillLvl = 0x80;
+    uint8_t nSrcDam = pSkillsTxt->SrcDam;
+    if (!nSrcDam) {
+      nSrcDam = 0x80;
     }
 
-    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, (uint8_t)nSkillLvl);
+    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, nSrcDam);
     return 1;
 }
 
