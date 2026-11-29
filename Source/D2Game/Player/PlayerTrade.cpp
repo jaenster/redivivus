@@ -1555,7 +1555,7 @@ static void __stdcall CUBE_MatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
 }
 
 // Handles cube transmute button clicks from the client UI. Button 0x17 clears the interact item and checks item levels. Button 0x18 triggers cube transmutation via ItemCubingSetup. This is the entry point for all cube recipe processing.
-static void CUBE_HandleTransmuteButtonClick(D2UnitStrc * pPlayer, uint16_t nButtonId, ::SGAMEDATA * pGame) {
+static void CUBE_HandleTransmuteButtonClick(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, uint16_t nButtonId) {
     BOOL _bHasInteract;
     bool bHasInteract;
     uint32_t dwInteractGUID;
@@ -2420,249 +2420,188 @@ static void __stdcall PLRTRADE_ExecuteTrade(::SGAMEDATA * pGame, D2UnitStrc * pU
 // Several exits go through GuardStack tails with the status (0, 1 or 3) in AL.
 // 1.14d mac: 00210037
 eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint16_t nButtonId, uint32_t nGoldAmount) {
-    bool bHasInteract;
-    bool bVar1;
-    D2ClientStrc* pClient;
-    char* szCharName;
-    uint32_t nCurrentGold;
-    int nPartnerGold;
-    D2UnitStrc* pCursorItem;
-    DWORD dwTick;
-    uint8_t byTradeAction;
-    int32_t nLine;
-    uint32_t dwInteractGUID;
-    eD2UnitType eInteractType;
-    D2GSPacketSrv0x78 sPacket;
-    uint32_t nStackCookie;
-    uint32_t nCancelReason;
-    uint8_t byGoldSide;
-    ::SGAMEDATA* pGame2;
-    int nPartnerUnit;
-    ::SGAMEDATA* pGame01;
-    pGame01 = pGame;
     if (!pUnit) {
       return SERVERSTATUS_BAD_TARGET;
     }
 
-    BOOL bHasInteractInfo;
-    bHasInteractInfo = UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, &dwInteractGUID);
-    if (!bHasInteractInfo) {
-      pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xc0c);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(pClient, 0xc);
-      return SERVERSTATUS_OK;
-    }
-    if ((uint16_t)(nButtonId - 0x12) <= 2) {
-      if (eInteractType == UNIT_OBJECT) {
+    eD2UnitType eInteractType;
+    uint32_t dwInteractGUID;
+    if (UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, &dwInteractGUID)) {
+      if (nButtonId >= 0x12 && nButtonId <= 0x14) {
+        if (eInteractType != UNIT_OBJECT) {
+          return SERVERSTATUS_BAD_TARGET;
+        }
+
         GOLD_HandleStashGoldTransaction(nGoldAmount, pGame, nButtonId, pUnit, dwInteractGUID);
         return SERVERSTATUS_OK;
       }
 
-      return SERVERSTATUS_BAD_TARGET;
-    }
-    if ((uint16_t)(nButtonId - 0x17) <= 1) {
-      if (eInteractType == UNIT_ITEM) {
-        CUBE_HandleTransmuteButtonClick(pUnit, nButtonId, pGame);
+      if (nButtonId >= 0x17 && nButtonId <= 0x18) {
+        if (eInteractType != UNIT_ITEM) {
+          return SERVERSTATUS_BAD_PARAMS;
+        }
+
+        CUBE_HandleTransmuteButtonClick(pGame, pUnit, nButtonId);
         return SERVERSTATUS_OK;
       }
 
-      return SERVERSTATUS_BAD_PARAMS;
-    }
-    if (eInteractType != UNIT_PLAYER) {
-      pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb31);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(pClient, 0xd);
-      return SERVERSTATUS_BAD_PARAMS;
-    }
-
-    D2UnitStrc* pTradePartner;
-    pTradePartner = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, dwInteractGUID);
-    D2UnitStrc* pPartnerUnit;
-    pPartnerUnit = pTradePartner;
-    if (!pTradePartner) {
-      int bPendingUpdates;
-      bPendingUpdates = UNIT::ITEM_HasPendingInventoryUpdates(pGame, pUnit);
-      if (bPendingUpdates) {
-        return SERVERSTATUS_OK;
+      if (eInteractType != UNIT_PLAYER) {
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb31), 0xd);
+        return SERVERSTATUS_BAD_PARAMS;
       }
 
-      pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xc06);
-      byTradeAction = 0xc;
-      goto send_trade_action;
-    }
+      D2UnitStrc* pTradePartner = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, dwInteractGUID);
+      if (pTradePartner) {
+        D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+        D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::GetPlayerData(pTradePartner);
+        switch (nButtonId) {
+          case 2: {
+            if ((pPlayerData->dwTradeState != 2 && pPlayerData->dwTradeState != 1) || (pPartnerData->dwTradeState != 2 && pPartnerData->dwTradeState != 1)) {
+              if (UNIT::ITEM_HasPendingInventoryUpdates(pGame, pUnit) || UNIT::ITEM_HasPendingInventoryUpdates(pGame, pTradePartner)) {
+                return SERVERSTATUS_OK;
+              }
 
-    D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2UnitDataPlayerStrc* pPartnerData;
-    pPartnerData = D2Common::Units::GetPlayerData(pTradePartner);
-    switch (nButtonId) {
-      case 2:
-        if ((pPlayerData->dwTradeState == 2 || pPlayerData->dwTradeState == 1) && (pPartnerData->dwTradeState == 2 || pPartnerData->dwTradeState == 1)) {
-          PLRTRADE_CancelTradeAndCleanup(pGame01, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
-          dwTick = GetTickCount();
-          pPartnerData->nAcceptTradeTick = dwTick;
-          pPlayerData->nAcceptTradeTick = dwTick;
-        } else {
-          bHasInteractInfo = UNIT::ITEM_HasPendingInventoryUpdates(pGame01, pUnit);
-          if (!bHasInteractInfo) {
-            bHasInteractInfo = UNIT::ITEM_HasPendingInventoryUpdates(pGame01, pTradePartner);
-            if (!bHasInteractInfo) {
-              PLRTRADE_CancelTradeAndCleanup(pGame01, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
-              dwTick = GetTickCount();
+              PLRTRADE_CancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
+              const DWORD dwTick = GetTickCount();
+              pPartnerData->nAcceptTradeTick = dwTick;
+              pPlayerData->nAcceptTradeTick = dwTick;
+            } else {
+              PLRTRADE_CancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
+              const DWORD dwTick = GetTickCount();
               pPartnerData->nAcceptTradeTick = dwTick;
               pPlayerData->nAcceptTradeTick = dwTick;
             }
-          }
-        }
-      break;
-      case 3:
-        bHasInteractInfo = UNIT::ITEM_HasPendingInventoryUpdates(pGame01, pUnit);
-      if (bHasInteractInfo || (bHasInteractInfo = UNIT::ITEM_HasPendingInventoryUpdates(pGame01, pTradePartner) , bHasInteractInfo != 0)) {
-        if (pPlayerData->dwTradeState == 7) {
-          pPlayerData->dwTradeState = 0xe;
-          break;
-        }
-        if (pPlayerData->dwTradeState == 8) {
-          pPlayerData->dwTradeState = 0xf;
-          break;
-        }
-
-        nCancelReason = 0xc;
-        PLRTRADE_CancelTradeAndCleanup(pGame01, pUnit, pTradePartner, pPlayerData, pPartnerData, nCancelReason);
-        break;
-      }
-
-      bHasInteractInfo = Quests::QUESTS::A4Q3::Q27_IsClassicGameCompleted(pGame01);
-      if (bHasInteractInfo) {
-        PLRTRADE_CancelTradeAndCleanup(pGame01, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
-        break;
-      }
-      if (pPlayerData->dwTradeState != 2 || pPartnerData->dwTradeState != 1) {
-        PLRTRADE_CancelTradeAndCleanup(pGame01, pUnit, pTradePartner, pPlayerData, pPartnerData, 0xc);
-        break;
-      }
-
-      TRADE_SendTradeCompleteToPlayers(pUnit, pTradePartner, pPlayerData, pPartnerData);
-      pGame2 = pGame01;
-      bVar1 = InitCopyInventoryForTrade(pGame01, pUnit);
-      pTradePartner = pPartnerUnit;
-      if (!bVar1) {
-        pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb65);
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(pClient, 0xc);
-        pClient = UNIT::SUnit::SUNIT_GetClient(pPartnerUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb66);
-        byTradeAction = 0xc;
-      } else {
-        bVar1 = InitCopyInventoryForTrade(pGame2, pPartnerUnit);
-        if (bVar1) {
-          sPacket.nPacketId = 'x';
-          pClient = UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb76);
-          szCharName = GAME::Clients::GetCharName(pClient);
-          *(uint32_t*)(char*)&sPacket.szName = *(uint32_t*)szCharName;
-          *(uint32_t*)((char*)&sPacket.szName + 4) = *(uint32_t*)(szCharName + 4);
-          *(uint32_t*)((char*)&sPacket.szName + 8) = *(uint32_t*)(szCharName + 8);
-          sPacket.nUnitGUID = pTradePartner->nUnitGUID;
-          *(uint32_t*)((char*)&sPacket.szName + 12) = *(uint32_t*)(szCharName + 0xc) & 0xffffff;
-          pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb79);
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x78_TRADENAME(pClient, &sPacket);
-          pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb7a);
-          szCharName = GAME::Clients::GetCharName(pClient);
-          *(uint32_t*)(char*)&sPacket.szName = *(uint32_t*)szCharName;
-          *(uint32_t*)((char*)&sPacket.szName + 4) = *(uint32_t*)(szCharName + 4);
-          *(uint32_t*)((char*)&sPacket.szName + 8) = *(uint32_t*)(szCharName + 8);
-          sPacket.nUnitGUID = pUnit->nUnitGUID;
-          *(uint32_t*)((char*)&sPacket.szName + 12) = *(uint32_t*)(szCharName + 0xc) & 0xffffff;
-          pClient = UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb7d);
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x78_TRADENAME(pClient, &sPacket);
-          break;
-        }
-
-        PLRTRADE_FreeTradeCopyInventory(pGame2, pUnit);
-        pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb6d);
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(pClient, 0xc);
-        pClient = UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb6e);
-        byTradeAction = 0xc;
-      }
-
-      goto send_trade_action;
-      case 8:
-        nCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-      if (nGoldAmount > nCurrentGold) {
-        bHasInteractInfo = UNIT::ITEM_HasPendingInventoryUpdates(pGame01, pUnit);
-        if (!bHasInteractInfo) {
-          bHasInteractInfo = UNIT::ITEM_HasPendingInventoryUpdates(pGame01, pTradePartner);
-          if (!bHasInteractInfo) {
-            PLRTRADE_CancelTradeAndCleanup(pGame01, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
-          }
-        }
-      } else {
-        nPartnerUnit = (int)D2Common::Units::GetInventoryGoldLimit(pTradePartner);
-        nPartnerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTradePartner, UNITSTAT_gold, 0);
-        if (nPartnerGold + nGoldAmount > nPartnerUnit) {
-          nGoldAmount = nPartnerUnit - nPartnerGold;
-        }
-        if (pPlayerData->pTradeCopyInventory) {
-          byGoldSide = '\0';
-          pPlayerData->pTradeCopyInventory->nGoldOffered = nGoldAmount;
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x79_TRADEGOLD(UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xbc3), nGoldAmount, byGoldSide);
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x79_TRADEGOLD(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbc4), nGoldAmount, '\x01');
-        }
-      }
-
-      break;
-      case 4:
-        bHasInteractInfo = UNIT::ITEM_HasPendingInventoryUpdates(pGame01, pUnit);
-      if (!bHasInteractInfo && (bHasInteractInfo = UNIT::ITEM_HasPendingInventoryUpdates(pGame01, pTradePartner) , !bHasInteractInfo)) {
-        bHasInteractInfo = Quests::QUESTS::A4Q3::Q27_IsClassicGameCompleted(pGame01);
-        if (bHasInteractInfo) {
-          nCancelReason = 9;
-          PLRTRADE_CancelTradeAndCleanup(pGame01, pUnit, pTradePartner, pPlayerData, pPartnerData, nCancelReason);
-          break;
-        }
-        if (pPlayerData->dwTradeState != 3) {
-          nLine = 0xbd2;
-        } else {
-          pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory);
-          if (!pCursorItem) {
-            pClient = UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xbdc);
-            GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(pClient, 5);
-            if (pPlayerData->dwTradeState == 3) {
-              pPlayerData->dwTradeState = 4;
-              if (pPartnerData->dwTradeState == 4) {
-                PLRTRADE_ExecuteTrade(pGame01, pTradePartner, pPlayerData, pPartnerData, pUnit);
-                dwTick = GetTickCount();
-                pPartnerData->nAcceptTradeTick = dwTick;
-                pPlayerData->nAcceptTradeTick = dwTick;
-              }
-            }
-
             break;
           }
+          case 3: {
+            if (UNIT::ITEM_HasPendingInventoryUpdates(pGame, pUnit) || UNIT::ITEM_HasPendingInventoryUpdates(pGame, pTradePartner)) {
+              const int32_t nTradeState = pPlayerData->dwTradeState;
+              if (nTradeState == 7) {
+                pPlayerData->dwTradeState = 0xe;
+              } else if (nTradeState == 8) {
+                pPlayerData->dwTradeState = 0xf;
+              } else {
+                PLRTRADE_CancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 0xc);
+              }
+              return SERVERSTATUS_OK;
+            }
 
-          nLine = 0xbd7;
+            if (Quests::QUESTS::A4Q3::Q27_IsClassicGameCompleted(pGame)) {
+              PLRTRADE_CancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
+              return SERVERSTATUS_OK;
+            }
+
+            if (pPlayerData->dwTradeState != 2 || pPartnerData->dwTradeState != 1) {
+              PLRTRADE_CancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 0xc);
+              return SERVERSTATUS_OK;
+            }
+
+            TRADE_SendTradeCompleteToPlayers(pUnit, pTradePartner, pPlayerData, pPartnerData);
+            if (!InitCopyInventoryForTrade(pGame, pUnit)) {
+              GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb65), 0xc);
+              GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb66), 0xc);
+              return SERVERSTATUS_OK;
+            }
+
+            if (!InitCopyInventoryForTrade(pGame, pTradePartner)) {
+              PLRTRADE_FreeTradeCopyInventory(pGame, pUnit);
+              GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb6d), 0xc);
+              GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb6e), 0xc);
+              return SERVERSTATUS_OK;
+            }
+
+            D2GSPacketSrv0x78 sPacket;
+            sPacket.nPacketId = 0x78;
+            memcpy(sPacket.szName, GAME::Clients::GetCharName(UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb76)), sizeof(sPacket.szName));
+            sPacket.szName[15] = '\0';
+            sPacket.nUnitGUID = pTradePartner->nUnitGUID;
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x78_TRADENAME(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb79), &sPacket);
+
+            memcpy(sPacket.szName, GAME::Clients::GetCharName(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb7a)), sizeof(sPacket.szName));
+            sPacket.szName[15] = '\0';
+            sPacket.nUnitGUID = pUnit->nUnitGUID;
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x78_TRADENAME(UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb7d), &sPacket);
+            break;
+          }
+          case 8: {
+            if (nGoldAmount > D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0)) {
+              if (!UNIT::ITEM_HasPendingInventoryUpdates(pGame, pUnit) && !UNIT::ITEM_HasPendingInventoryUpdates(pGame, pTradePartner)) {
+                PLRTRADE_CancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
+              }
+            } else {
+              const uint32_t nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pTradePartner);
+              const uint32_t nPartnerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTradePartner, UNITSTAT_gold, 0);
+              if (nPartnerGold + nGoldAmount > nGoldLimit) {
+                nGoldAmount = nGoldLimit - nPartnerGold;
+              }
+
+              if (pPlayerData->pTradeCopyInventory) {
+                pPlayerData->pTradeCopyInventory->nGoldOffered = nGoldAmount;
+                GAME::SCmd::NET_D2GS_SERVER_Send_0x79_TRADEGOLD(UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xbc3), nGoldAmount, 0);
+                GAME::SCmd::NET_D2GS_SERVER_Send_0x79_TRADEGOLD(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbc4), nGoldAmount, 1);
+              }
+            }
+            break;
+          }
+          case 4: {
+            if (!UNIT::ITEM_HasPendingInventoryUpdates(pGame, pUnit) && !UNIT::ITEM_HasPendingInventoryUpdates(pGame, pTradePartner)) {
+              if (Quests::QUESTS::A4Q3::Q27_IsClassicGameCompleted(pGame)) {
+                PLRTRADE_CancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
+                return SERVERSTATUS_OK;
+              }
+
+              if (pPlayerData->dwTradeState != 3) {
+                GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbd2), 6);
+                return SERVERSTATUS_OK;
+              }
+
+              if (D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory)) {
+                GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbd7), 6);
+                return SERVERSTATUS_OK;
+              }
+
+              GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xbdc), 5);
+              if (pPlayerData->dwTradeState != 3) {
+                return SERVERSTATUS_OK;
+              }
+
+              pPlayerData->dwTradeState = 4;
+              if (pPartnerData->dwTradeState != 4) {
+                return SERVERSTATUS_OK;
+              }
+
+              PLRTRADE_ExecuteTrade(pGame, pTradePartner, pPlayerData, pPartnerData, pUnit);
+              const DWORD dwTick = GetTickCount();
+              pPartnerData->nAcceptTradeTick = dwTick;
+              pPlayerData->nAcceptTradeTick = dwTick;
+            } else {
+              GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbee), 6);
+            }
+            break;
+          }
+          case 7: {
+            if (pPlayerData->dwTradeState == 4) {
+              pPlayerData->dwTradeState = 3;
+            }
+            if (pPartnerData->dwTradeState == 4) {
+              pPartnerData->dwTradeState = 3;
+            }
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbfd), 6);
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xbfe), 6);
+            break;
+          }
+          default:
+            break;
         }
       } else {
-        nLine = 0xbee;
-      }
-
-      goto send_unaccept;
-      case 7:
-        if (pPlayerData->dwTradeState == 4) {
-          pPlayerData->dwTradeState = 3;
+        if (!UNIT::ITEM_HasPendingInventoryUpdates(pGame, pUnit)) {
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xc06), 0xc);
         }
-      if (pPartnerData->dwTradeState == 4) {
-        pPartnerData->dwTradeState = 3;
       }
-
-      pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbfd);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(pClient, 6);
-      nLine = 0xbfe;
-      pUnit = pTradePartner;
-      send_unaccept:
-      pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", nLine);
-      byTradeAction = 6;
-      send_trade_action:
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(pClient, byTradeAction);
-      break;
+      return SERVERSTATUS_OK;
     }
 
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xc0c), 0xc);
     return SERVERSTATUS_OK;
 }
 
