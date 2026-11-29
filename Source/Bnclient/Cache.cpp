@@ -309,18 +309,19 @@ static void CACHE_DecryptBlock(uint32_t * pdwData, uint32_t nByteLen, uint32_t d
 }
 
 static void CACHE_EncryptBlock(uint32_t * pdwData, uint32_t nByteLen, uint32_t dwKey) {
-    uint32_t nDwordCount;
-    uint32_t dwPlainDword;
-    uint32_t* pCryptTableBase = g_pCacheCryptTable;
-    int nEncSeed = -0x11111112;
-    for (nDwordCount = nByteLen >> 2; nDwordCount; nDwordCount--) {
-      uint32_t uVar1;
-      uVar1 = pCryptTableBase[(dwKey & 0xff) + 0x400];
-      dwPlainDword = *pdwData;
-      *pdwData = nEncSeed + uVar1 + dwKey ^ dwPlainDword;
-      dwKey = dwKey >> 0xb | (~dwKey << 0x15) + 0x11111111;
-      pdwData++;
-      nEncSeed = (nEncSeed + uVar1) * 0x21 + 3 + dwPlainDword;
+    uint32_t nSeed = 0xeeeeeeee;
+    uint32_t nCount = nByteLen >> 2;
+    if (nCount) {
+      uint32_t* pCryptTable = g_pCacheCryptTable;
+      do {
+        --nCount;
+        uint32_t dwPlain = *pdwData;
+        nSeed += pCryptTable[0x400 + (dwKey & 0xff)];
+        *pdwData = dwPlain ^ (dwKey + nSeed);
+        nSeed = dwPlain + nSeed + (nSeed << 5) + 3;
+        dwKey = ((~dwKey << 0x15) + 0x11111111) | (dwKey >> 0xb);
+        ++pdwData;
+      } while (nCount);
     }
 }
 
