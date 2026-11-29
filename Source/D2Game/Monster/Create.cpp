@@ -53,50 +53,55 @@ int * * __fastcall MONSTER_FindUnitInPartySlot(D2UnitStrc * pUnit, ::SGAMEDATA *
 }
 
 void __fastcall MONSTER_SetClearPartyFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwFlagMask, int32_t bSet) {
-    if (!pGame || !pUnit) {
+    if (!(pGame && pUnit && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER))) {
       return;
     }
 
-    int** pPartySlot;
-    if (pUnit->eUnitType == UNIT_PLAYER) {
-      pPartySlot = MONSTER_FindUnitInPartySlot(pUnit, pGame);
-    } else if (pUnit->eUnitType == UNIT_MONSTER) {
-      pPartySlot = MONSTER_FindUnitInPartySlot(pUnit, pGame);
-    } else {
-      return;
-    }
-
+    int** pPartySlot = MONSTER_FindUnitInPartySlot(pUnit, pGame);
     if (!pPartySlot) {
       return;
     }
-
     if (bSet) {
       pPartySlot[1] = (int*)((uintptr_t)pPartySlot[1] | dwFlagMask);
-    } else {
-      pPartySlot[1] = (int*)((uintptr_t)pPartySlot[1] & ~(uintptr_t)dwFlagMask);
+      return;
     }
+
+    pPartySlot[1] = (int*)((uintptr_t)pPartySlot[1] & ~(uintptr_t)dwFlagMask);
 }
 
 static void __fastcall MONSTER_EquipFromClassTable(D2UnitStrc * pUnit) {
-    int nClassId = !pUnit ? -1 : pUnit->nClassId;
+    int nClassId;
+    D2MonEquipEntryStrc sEquipEntry;
+    int bNormalCode;
+    if (!pUnit) {
+      nClassId = -1;
+    } else {
+      nClassId = pUnit->nClassId;
+    }
+
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     int nMonsterLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    const D2MonEquipEntryStrc* pEquipTableEntry = (const D2MonEquipEntryStrc*)&gaMonsterEquipTable[nClassId - 540];
-    int bNormalCode;
-    for (int nEquipSlotsLeft = 4; nEquipSlotsLeft; nEquipSlotsLeft--) {
-      D2MonEquipEntryStrc sEquipEntry = *pEquipTableEntry;
-      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pEquipTableEntry->dwItemCode, &bNormalCode);
+    uint32_t* pEquipTableEntry = (uint32_t*)&gaMonsterEquipTable[nClassId - 540];
+    for (int nEquipSlotsLeft = 0; nEquipSlotsLeft < 4; nEquipSlotsLeft++) {
+      D2ItemsTxt* pItemsTxt;
+      sEquipEntry.dwItemCode = *pEquipTableEntry;
+      *(uint32_t*)((char*)&sEquipEntry + 4) = pEquipTableEntry[1];
+      pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(sEquipEntry.dwItemCode, &bNormalCode);
       switch (pGame->nDifficulty) {
         case 1:
-          sEquipEntry.dwItemCode = pItemsTxt->dwUberCode;
-          break;
+          {
+            sEquipEntry.dwItemCode = pItemsTxt->dwUberCode;
+            break;
+          }
         case 2:
-          sEquipEntry.dwItemCode = pItemsTxt->dwUltraCode;
-          break;
+          {
+            sEquipEntry.dwItemCode = pItemsTxt->dwUltraCode;
+            break;
+          }
       }
 
       MONSTER_CreateAndEquipItem(pGame, pUnit, &sEquipEntry, nMonsterLevel, QUALITY_MAGIC);
-      pEquipTableEntry += 3;
+      pEquipTableEntry += 6;
     }
 }
 
