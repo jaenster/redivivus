@@ -4175,19 +4175,22 @@ void __fastcall DRAW_OOG_ChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
     }
 }
 
+// The weapon-class code scan of D2COMP_GetWeaponClassCodeIndex, inlined at its call sites.
+static inline int D2COMP_LookupWeaponClassCodeIndex(int32_t nWeaponClassCode) {
+    for (uint32_t nIndex = 0; nIndex < gnCompWeaponClassCodeMapCount; nIndex++) {
+      if (nWeaponClassCode == gaCompWeaponClassCodeMap[nIndex * 2]) {
+        return gaCompWeaponClassCodeMap[nIndex * 2 + 1];
+      }
+    }
+
+    return 0;
+}
+
 void __stdcall D2COMP_AllocTxt_EverythingItems() {
     // Static local variables (originally global data)
     static void * gpHitClassTxt; D2_STATIC_GUARD_BSS(gpHitClassTxt, "D2Win::Src::D2Comp::D2COMP_AllocTxt_EverythingItems::gpHitClassTxt");
     static uint32_t gbD2CompItemsAllocated; D2_STATIC_GUARD_BSS(gbD2CompItemsAllocated, "D2Win::Src::D2Comp::D2COMP_AllocTxt_EverythingItems::gbD2CompItemsAllocated");
 
-    uint32_t nTwoHandedMapIdx;
-    uint32_t nCodeMapIdx;
-    int nCodeIndex;
-    int nItemCode;
-    int nEquipTableOffset;
-    uint32_t nCodeMapCount;
-    bool bIsEquippable;
-    D2ItemsTxt* pItemsBase;
     if (gbD2CompItemsAllocated) {
       return;
     }
@@ -4221,30 +4224,17 @@ void __stdcall D2COMP_AllocTxt_EverythingItems() {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     gnItemTypesCacheHandle = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\Src\\D2Comp.cpp", 0xacb);
-    int32_t nLineCount;
-    nLineCount = 0xe4;
-    uint32_t* pSize;
-    pSize = &gnD2CompCompressionBufferSize;
-    D2BinFieldInputStrc* pBitFieldExcel;
-    pBitFieldExcel = aItemTypesFieldDefs;
-    char* szTxtName;
-    szTxtName = "itemtypes";
-    gpItemTypesTxt = (D2ItemTypesTxt*)LoadTxt(D2WinArchive::ReturnZero(), szTxtName, pBitFieldExcel, pSize, nLineCount);
+    gpItemTypesTxt = (D2ItemTypesTxt*)LoadTxt(D2WinArchive::ReturnZero(), "itemtypes", aItemTypesFieldDefs, &gnD2CompCompressionBufferSize, 0xe4);
+
     D2BinFieldInputStrc aHitClassFieldDefs[2] = {
       {"code", FIELDTYPE_CODE4, 0, 0, &gnHitClassTxtLinkHandle},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     gnHitClassTxtLinkHandle = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\Src\\D2Comp.cpp", 0xad7);
-    nLineCount = 4;
-    pSize = 0;
-    pBitFieldExcel = aHitClassFieldDefs;
-    szTxtName = "hitclass";
-    gpHitClassTxt = LoadTxt(D2WinArchive::ReturnZero(), szTxtName, pBitFieldExcel, pSize, nLineCount);
-    D2PoolManagerStrc* pArchive;
-    pArchive = D2WinArchive::ReturnZero();
-    D2COMP_AllocTxt_Items(pArchive);
-    int nSlotIdx;
-    nSlotIdx = 4;
+    gpHitClassTxt = LoadTxt(D2WinArchive::ReturnZero(), "hitclass", aHitClassFieldDefs, 0, 4);
+
+    D2COMP_AllocTxt_Items(D2WinArchive::ReturnZero());
+
     gaCompCharacterCompositeItems[1].nItemCode = 0x2074696c;
     gaCompCharacterCompositeItems[1].nItemTypeIndex = 3;
     gaCompCharacterCompositeItems[1].nWeaponClass = gaCompWeaponClassByCodeIndex[0];
@@ -4254,84 +4244,55 @@ void __stdcall D2COMP_AllocTxt_EverythingItems() {
     gaCompCharacterCompositeItems[3].nItemCode = 0x20797668;
     gaCompCharacterCompositeItems[3].nItemTypeIndex = 3;
     gaCompCharacterCompositeItems[3].nWeaponClass = gaCompWeaponClassByCodeIndex[0];
-    int nNextFreeSlot;
-    nNextFreeSlot = 4;
-    int nItemIndex;
-    nItemIndex = 0;
-    if (0 < nD2CompItemsSize) {
+
+    int nNextFreeSlot = 4;
+    for (int nItemIndex = 0; nItemIndex < nD2CompItemsSize; nItemIndex++) {
+      D2ItemsTxt* pItemTxt = &pD2CompItems[nItemIndex];
+      int nItemCode;
+      if (pItemTxt->dwAlternateGfx) {
+        nItemCode = pItemTxt->dwAlternateGfx;
+      } else {
+        nItemCode = pItemTxt->dwCode;
+      }
+
+      BOOL bIsEquippable = TRUE;
+      if (!(D2COMP_IsItemTypeDescendant(pItemTxt->wType, 0x2d) || D2COMP_IsItemTypeDescendant(pItemTxt->wType, 3)
+            || D2COMP_IsItemTypeDescendant(pItemTxt->wType, 0x33) || D2COMP_IsItemTypeDescendant(pItemTxt->wType, 0x25))
+          || D2COMP_IsItemTypeDescendant(pItemTxt->wType, 0x4b)) {
+        bIsEquippable = FALSE;
+      }
+
       int nDupCheckIdx;
-      nEquipTableOffset = 0x30;
-      do {
-        pItemsBase = pD2CompItems;
-        nItemCode = pD2CompItems[nItemIndex].dwAlternateGfx;
-        if (!nItemCode) {
-          nItemCode = pD2CompItems[nItemIndex].dwCode;
+      for (nDupCheckIdx = 0; nDupCheckIdx < nNextFreeSlot; nDupCheckIdx++) {
+        if (gaCompCharacterCompositeItems[nDupCheckIdx].nItemCode == nItemCode) {
+          goto next_item;
+        }
+      }
+
+      if (bIsEquippable == TRUE) {
+        int nSlot = nNextFreeSlot;
+        while ((D2COMP_IsItemTypeDescendant(gaCompDefaultCompositeItems[nSlot].nItemTypeIndex, 0x2d) && D2COMP_IsItemTypeDescendant(pItemTxt->wType, 0x2d))
+               || (D2COMP_IsItemTypeDescendant(gaCompDefaultCompositeItems[nSlot].nItemTypeIndex, 0x32) && D2COMP_IsItemTypeDescendant(pItemTxt->wType, 0x32))
+               || gaCompCharacterCompositeItems[nSlot].nItemCode) {
+          nSlot++;
         }
 
-        nLineCount = D2COMP_IsItemTypeDescendant((int)pD2CompItems[nItemIndex].wType, 0x2d);
-        if (!nLineCount && (nLineCount = D2COMP_IsItemTypeDescendant((int)pItemsBase[nItemIndex].wType, 3) , !nLineCount) && (nLineCount = D2COMP_IsItemTypeDescendant((int)pItemsBase[nItemIndex].wType, 0x33) , !nLineCount) && (nLineCount = D2COMP_IsItemTypeDescendant((int)pItemsBase[nItemIndex].wType, 0x25) , !nLineCount) || (nLineCount = D2COMP_IsItemTypeDescendant((int)pItemsBase[nItemIndex].wType, 0x4b) , nLineCount != 0)) {
-          bIsEquippable = false;
-        } else {
-          bIsEquippable = true;
+        if (nSlot >= 0xff) {
+          nSlot = nNextFreeSlot;
         }
 
-        nDupCheckIdx = 0;
-        if (nSlotIdx > 0) {
-          do {
-            if (gaCompCharacterCompositeItems[nDupCheckIdx].nItemCode == nItemCode) {
-              goto next_item;
-            }
+        gaCompCharacterCompositeItems[nSlot].nItemCode = nItemCode;
+        gaCompCharacterCompositeItems[nSlot].nItemTypeIndex = pItemTxt->wType;
+        gaCompCharacterCompositeItems[nSlot].nWeaponClass = gaCompWeaponClassByCodeIndex[D2COMP_LookupWeaponClassCodeIndex(pItemTxt->dwWClass)];
+        gaCompTwoHandedWeaponClass[nSlot] = gaCompWeaponClassByCodeIndex[D2COMP_LookupWeaponClassCodeIndex(pItemTxt->dw2HandedWClass)];
 
-            nDupCheckIdx++;
-          } while (nDupCheckIdx < nSlotIdx);
+        if (nNextFreeSlot == nSlot) {
+          nNextFreeSlot++;
         }
+      }
 
-        nDupCheckIdx = nEquipTableOffset;
-        if (bIsEquippable) {
-          for (; (nLineCount = D2COMP_IsItemTypeDescendant(*(int32_t*)((intptr_t)&gaCompDefaultCompositeItems[0].nItemTypeIndex + nDupCheckIdx), 0x2d) , nLineCount && (nLineCount = D2COMP_IsItemTypeDescendant((int)pItemsBase[nItemIndex].wType, 0x2d) , nLineCount != 0)) || (nLineCount = D2COMP_IsItemTypeDescendant(*(int32_t*)((intptr_t)&gaCompDefaultCompositeItems[0].nItemTypeIndex + nDupCheckIdx), 0x32) , nLineCount && (nLineCount = D2COMP_IsItemTypeDescendant((int)pItemsBase[nItemIndex].wType, 0x32) , nLineCount != 0)) || *(int*)((intptr_t)&gaCompCharacterCompositeItems[0].nItemCode + nDupCheckIdx); nDupCheckIdx += 0xc) {
-            nSlotIdx++;
-          }
-
-          nDupCheckIdx = nSlotIdx;
-          if (nSlotIdx >= 0xff) {
-            nDupCheckIdx = nNextFreeSlot;
-          }
-
-          gaCompCharacterCompositeItems[nDupCheckIdx].nItemCode = nItemCode;
-          gaCompCharacterCompositeItems[nDupCheckIdx].nItemTypeIndex = (int)pItemsBase[nItemIndex].wType;
-          nCodeMapCount = gnCompWeaponClassCodeMapCount;
-          for (nCodeMapIdx = 0; nCodeMapIdx < gnCompWeaponClassCodeMapCount; nCodeMapIdx++) {
-            if (pItemsBase[nItemIndex].dwWClass == gaCompWeaponClassCodeMap[nCodeMapIdx * 2]) {
-              nCodeIndex = gaCompWeaponClassCodeMap[nCodeMapIdx * 2 + 1];
-              goto store_weapon_class;
-            }
-          }
-
-          nCodeIndex = 0;
-          store_weapon_class:
-          gaCompCharacterCompositeItems[nDupCheckIdx].nWeaponClass = gaCompWeaponClassByCodeIndex[nCodeIndex];
-          for (nTwoHandedMapIdx = 0; nTwoHandedMapIdx < nCodeMapCount; nTwoHandedMapIdx++) {
-            if (pItemsBase[nItemIndex].dw2HandedWClass == gaCompWeaponClassCodeMap[nTwoHandedMapIdx * 2]) {
-              nCodeIndex = gaCompWeaponClassCodeMap[nTwoHandedMapIdx * 2 + 1];
-              goto store_two_handed_class;
-            }
-          }
-
-          nCodeIndex = 0;
-          store_two_handed_class:
-          gaCompTwoHandedWeaponClass[nDupCheckIdx] = gaCompWeaponClassByCodeIndex[nCodeIndex];
-          nSlotIdx = nNextFreeSlot;
-          if (nNextFreeSlot == nDupCheckIdx) {
-            nSlotIdx = nNextFreeSlot + 1;
-            nEquipTableOffset += 0xc;
-            nNextFreeSlot = nSlotIdx;
-          }
-        }
-
-        next_item:
-        ;
-        nItemIndex++;
-      } while (nItemIndex < nD2CompItemsSize);
+    next_item:
+      ;
     }
 
     gnMaxCharacters = 0xff;
