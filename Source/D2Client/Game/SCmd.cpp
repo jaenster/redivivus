@@ -2210,7 +2210,7 @@ static void __stdcall SCMD_DecodeRelativeCoordinates(uint8_t nByteX, uint8_t nBy
 }
 
 // 1.14d mac: 00077353
-static void __stdcall DecodeIncoming0x18(D2GSPacket0x18Decoded * pDest, char * pBytes) {
+static void __stdcall DecodeIncoming0x18(char * pBytes, D2GSPacket0x18Decoded * pDest) {
     D2BitBufferStrc sBitBuf;
     Fog::BitBuffer::InitBitBuffer(&sBitBuf, (uint8_t*)pBytes, 0xf);
     uint32_t nField = Fog::BitBuffer::ReadUnsigned(&sBitBuf, 8);
@@ -2238,7 +2238,7 @@ static void __stdcall DecodeIncoming0x18(D2GSPacket0x18Decoded * pDest, char * p
 // 1.14d mac: 00077faf
 void __fastcall NET_D2GS_CLIENT_Incoming0x18_PLAYERCOMMONSTATCHANGE_BIG(char * pBytes) {
     D2GSPacket0x18Decoded sDecoded;
-    DecodeIncoming0x18(&sDecoded, pBytes);
+    DecodeIncoming0x18(pBytes, &sDecoded);
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_Net();
     if (!pUnit) {
       return;
@@ -2269,7 +2269,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x18_PLAYERCOMMONSTATCHANGE_BIG(char * p
 }
 
 // 1.14d mac: 0007743d
-static void __stdcall DecodeIncoming0x95(D2GSPacket0x95Decoded * pDest, char * pBytes) {
+static void __stdcall DecodeIncoming0x95(char * pBytes, D2GSPacket0x95Decoded * pDest) {
     D2BitBufferStrc sBitBuf;
     Fog::BitBuffer::InitBitBuffer(&sBitBuf, (uint8_t*)pBytes, 0xd);
     uint32_t nField = Fog::BitBuffer::ReadUnsigned(&sBitBuf, 8);
@@ -2293,7 +2293,7 @@ static void __stdcall DecodeIncoming0x95(D2GSPacket0x95Decoded * pDest, char * p
 // 1.14d mac: 000797b0
 void __fastcall NET_D2GS_CLIENT_Incoming0x95_PLAYERCOMMONSTATCHANGE_MEDIUM(char * pBytes) {
     D2GSPacket0x95Decoded sDecoded;
-    DecodeIncoming0x95(&sDecoded, pBytes);
+    DecodeIncoming0x95(pBytes, &sDecoded);
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_Net();
     if (!pUnit) {
       return;
@@ -3765,10 +3765,10 @@ void __fastcall NET_D2GS_CLIENT_PacketHandle_to0xAF(char * pBytes, uint32_t nSiz
           }
           switch (nPacketId) {
             case 0x18:
-              DecodeIncoming0x18((D2GSPacket0x18Decoded*)decodeBuffer, pBytes);
+              DecodeIncoming0x18(pBytes, (D2GSPacket0x18Decoded*)decodeBuffer);
             break;
             case 0x95:
-              DecodeIncoming0x95((D2GSPacket0x95Decoded*)decodeBuffer, pBytes);
+              DecodeIncoming0x95(pBytes, (D2GSPacket0x95Decoded*)decodeBuffer);
             break;
             case 0x96:
               DecodeIncoming0x96((D2GSPacket0x96Decoded*)(decodeBuffer + 4), pBytes);
