@@ -1545,10 +1545,10 @@ void __fastcall MONSTER_CorpseExplode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, u
       nMinDamage = (int)(nDamageAdjusted * 0x3c) / 100;
     }
 
-    uint32_t nRandDamage = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nDamageAdjusted - nMinDamage);
+    int nDamageRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nDamageAdjusted - nMinDamage) + nMinDamage;
     memset(&sDamage, 0, sizeof(sDamage));
-    sDamage.dwPhysDamage = nRandDamage + nMinDamage << 6;
-    sDamage.dwFireDmg = sDamage.dwPhysDamage;
+    sDamage.dwPhysDamage = nDamageRoll << 6;
+    sDamage.dwFireDmg = nDamageRoll << 6;
     UNIT::SUnitDmg::DAMAGE_ApplyAreaOfEffectDamage(pGame, pCorpseMissile, nPosX, nPosY, pGame->nDifficulty + 4, &sDamage, 0, 0, nullptr, 0x581);
 }
 
