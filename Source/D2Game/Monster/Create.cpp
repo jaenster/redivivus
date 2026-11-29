@@ -1063,7 +1063,6 @@ D2UnitStrc * __fastcall SpawnMonsterSetOwnOwner(::SGAMEDATA * pGame, D2RoomStrc 
 
 // 1.14d mac: 001e2bbf
 BOOL __fastcall SpawnMinions_AtXY(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int32_t nMinionCount, int16_t nFlags) {
-    D2UnknownCreateMonsterStrc sMonsterSpawnData;
     BOOL bAnySpawned = 0;
     if (!pUnit) {
       return 0;
@@ -1071,28 +1070,24 @@ BOOL __fastcall SpawnMinions_AtXY(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32
 
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     int nOwnerGUID = pUnit->nUnitGUID;
-    if (nMinionCount > 0) {
-      D2UnitStrc* pSpawnedMinion;
-      do {
-        sMonsterSpawnData.nClassId = nClassId;
-        sMonsterSpawnData.nSpawnRadius = nSpawnRadius;
-        sMonsterSpawnData.eMode = eMode;
-        sMonsterSpawnData.pRoom = pRoom;
-        sMonsterSpawnData.nY = nY;
-        sMonsterSpawnData.nGUID = 0;
-        sMonsterSpawnData.pGame = pGame;
-        sMonsterSpawnData.pCoordList = 0;
-        sMonsterSpawnData.nFlags = nFlags;
-        sMonsterSpawnData.nX = nX;
-        pSpawnedMinion = CreateMonster(&sMonsterSpawnData);
-        if (pSpawnedMinion) {
-          bAnySpawned = 1;
-          Ai::AiGeneral::AssignMinionOwner(pGame, pSpawnedMinion, nOwnerGUID, UNIT_MONSTER, 0, 0);
-          Ai::AiGeneral::AddMinionToList(pGame, pUnit, pSpawnedMinion);
-        }
-
-        nMinionCount--;
-      } while (nMinionCount);
+    for (int i = 0; i < nMinionCount; i++) {
+      D2UnknownCreateMonsterStrc sMonsterSpawnData;
+      sMonsterSpawnData.nGUID = 0;
+      sMonsterSpawnData.nClassId = nClassId;
+      sMonsterSpawnData.eMode = eMode;
+      sMonsterSpawnData.pGame = pGame;
+      sMonsterSpawnData.pCoordList = 0;
+      sMonsterSpawnData.pRoom = pRoom;
+      sMonsterSpawnData.nSpawnRadius = nSpawnRadius;
+      sMonsterSpawnData.nFlags = nFlags;
+      sMonsterSpawnData.nX = nX;
+      sMonsterSpawnData.nY = nY;
+      D2UnitStrc* pSpawnedMinion = CreateMonster(&sMonsterSpawnData);
+      if (pSpawnedMinion) {
+        bAnySpawned = 1;
+        Ai::AiGeneral::AssignMinionOwner(pGame, pSpawnedMinion, nOwnerGUID, UNIT_MONSTER, 0, 0);
+        Ai::AiGeneral::AddMinionToList(pGame, pUnit, pSpawnedMinion);
+      }
     }
 
     return bAnySpawned;
