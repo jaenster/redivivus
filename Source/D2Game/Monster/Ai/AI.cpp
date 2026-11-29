@@ -16709,19 +16709,24 @@ void __fastcall AITHINK_Fn1_Mosquito(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
 // 1.14d mac: 00291de9
 uint32_t __fastcall MONSTERAI_IsSpecificMonsterAlive(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg) {
-    int32_t nBaseId;
-    if ((GetTypeInline(pUnit)) == UNIT_MONSTER) {
-      BOOL bIsDead;
-      bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit);
-      if (!bIsDead) {
-        nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit);
-        if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nBaseId == 0x76) {
-          return 1;
-        }
-      }
+    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+      return 0;
     }
 
-    return 0;
+    if (D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit)) {
+      return 0;
+    }
+
+    int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit);
+    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      nBaseId = -1;
+    }
+
+    if (nBaseId != 0x76) {
+      return 0;
+    }
+
+    return 1;
 }
 
 // Per-frame primary AI for the Will-o-Wisp / Burning Soul monster, driven by a state machine in pMonsterAiGeneral->dwArg0 plus a large hardcoded table of per-state X/Y move offsets (local_218). State 4: locates the group of 4-5 sibling wisps via FindAllMatchingUnitsInNeighboredRooms and synchronizes their AI args/timers so they teleport-strike in formation. Other states drive approach (CommandWalkToUnit), random offset moves, blink/skill casts at offset positions (CommandSkillAtPosition skill 7), and end-of-behavior transitions (CalledOnEndAiFunction1). On a successful melee window against a live player it attaches a timed mana-burn/magic stat (UNITSTAT_item_magicbonus) curse with a SetEvent timeout. Reschedules itself with PlanNextAiMove on a 0x151/0x43-frame cadence. Server-side AI think; no return.
