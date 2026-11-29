@@ -308,7 +308,7 @@ static void CACHE_DecryptBlock(uint32_t * pdwData, uint32_t nByteLen, uint32_t d
     }
 }
 
-static void CACHE_EncryptBlock(uint32_t dwKey, uint32_t nByteLen, uint32_t * pdwData) {
+static void CACHE_EncryptBlock(uint32_t * pdwData, uint32_t nByteLen, uint32_t dwKey) {
     uint32_t nDwordCount;
     uint32_t dwPlainDword;
     uint32_t* pCryptTableBase = g_pCacheCryptTable;
@@ -968,251 +968,210 @@ BOOL __fastcall CACHE_ReadData(char * szKey, FILETIME * pFileTimeOut, uint32_t *
 // @sourcefile .\CACHE.CPP
 // 1.14d mac: 0005a010
 BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_t nDataSize, FILETIME * pFileTime, uint32_t nExpiryTime, int32_t nCacheExpiry) {
-    LPFILETIME pCurrentFileTime;
-    uint32_t nHashKey;
-    uint32_t nHash2;
-    uint32_t* puVar1;
-    D2BnCacheBlockEntryStrc* pNewBlockEntry;
-    uint32_t nHashSlot;
-    uint32_t nProbeSlot;
-    DWORD* pHashEntry;
-    int nStrCopyOffset;
-    char* pszKeyDst;
-    uint32_t* pBlockEntry;
-    uint8_t* pEncryptBuf;
-    uint8_t* pCrc32Cursor;
-    DWORD nBytesReadWrite;
-    D2BnCacheEntryHeaderStrc entryHeaderSize;
-    D2BnCacheEntryHeaderStrc abEntryHeader;
-    char cKeyCh;
-    HANDLE hFile;
-    FILETIME* lpFileTime2;
-    uint32_t nBlockIdx;
-    nBlockIdx = 0;
-    if (!szCacheKey || *szCacheKey == '\0' || !pDataToWrite || !nDataSize || !pFileTime || !nCacheExpiry || !gbCacheIsOpen || nDataSize > 0x1000000) {
+    D2BnCacheEntryHeaderStrc tEntryHeader;
+    D2BnCacheEntryHeaderStrc tOldHeader;
+
+    if (!szCacheKey || !*szCacheKey || !pDataToWrite || !nDataSize || !pFileTime || !nCacheExpiry || !gbCacheIsOpen || nDataSize > 0x1000000) {
       return 0;
     }
 
-    uint32_t nRebuildReason;
-    nRebuildReason = 0;
+    uint32_t nRebuildReason = 0;
     EnterCriticalSection(&lpCriticalSection_00881894);
     CACHE_RemoveEntry(szCacheKey);
-    uint32_t nHashCount;
-    nHashCount = gpCacheFileHeader->nBlockTableSize;
-    if (nHashCount > 0) {
-      pBlockEntry = &gpCacheBlockTable->dwBlockSize;
-      do {
-        if (!pBlockEntry[2] && *pBlockEntry >= nDataSize + 0x144) {
+
+    uint32_t nNeeded = nDataSize + sizeof(D2BnCacheEntryHeaderStrc);
+    uint32_t nBlock = 0;
+    while (nBlock < gpCacheFileHeader->nBlockTableSize) {
+      if (!gpCacheBlockTable[nBlock].dwFlags && gpCacheBlockTable[nBlock].dwBlockSize >= nNeeded) {
+        break;
+      }
+      ++nBlock;
+    }
+
+    if (nBlock >= gpCacheFileHeader->nBlockTableSize) {
+      for (nBlock = 0; nBlock < gpCacheFileHeader->nBlockTableSize; ++nBlock) {
+        if (gpCacheBlockTable[nBlock].dwBlockSize < nNeeded) {
+          continue;
+        }
+
+        DWORD nBytes;
+        SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlock].nFileOffset, nullptr, FILE_BEGIN);
+        memset(&tOldHeader, 0, sizeof(tOldHeader));
+        ReadFile(ghCacheFileHandle, &tOldHeader, 4, &nBytes, nullptr);
+        if (nBytes != 4 || tOldHeader.dwHeaderSize != sizeof(D2BnCacheEntryHeaderStrc)) {
           break;
         }
 
-        nBlockIdx++;
-        pBlockEntry += 4;
-      } while (nBlockIdx < nHashCount);
-    }
-
-    D2BnCacheFileHeaderStrc* pFileHeader;
-    pFileHeader = gpCacheFileHeader;
-    if (nBlockIdx >= nHashCount) {
-      LONG nFileTimeCmp;
-      nBlockIdx = 0;
-      if (nHashCount > 0) {
-        do {
-          if (gpCacheBlockTable[nBlockIdx].dwBlockSize >= nDataSize + 0x144) {
-            /* DWORD dwMoveMethod for SetFilePointer */ /* PLONG lpDistanceToMoveHigh for SetFilePointer */ /* LONG lDistanceToMove for SetFilePointer */ /* HANDLE hFile for SetFilePointer */ SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlockIdx].nFileOffset, (PLONG)0x0, 0);
-            memset(&entryHeaderSize, 0, sizeof(D2BnCacheEntryHeaderStrc));
-            /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ ReadFile(ghCacheFileHandle, &entryHeaderSize, 4, &nBytesReadWrite, (LPOVERLAPPED)0x0);
-            pFileHeader = gpCacheFileHeader;
-            /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ if (nBytesReadWrite != 4) {
-              break;
-            }
-            if (entryHeaderSize.dwHeaderSize != 0x144) {
-              break;
-            }
-
-            ReadFile(ghCacheFileHandle, &entryHeaderSize.dwUnk04, 0x140, &nBytesReadWrite, (LPOVERLAPPED)0x0);
-            pFileHeader = gpCacheFileHeader;
-            if (nBytesReadWrite != 0x140) {
-              break;
-            }
-
-            lpFileTime2 = &entryHeaderSize.ftExpiry;
-            /* FILETIME * lpFileTime2 for CompareFileTime */ pCurrentFileTime = CACHE_GetFileTime(0);
-            /* FILETIME * lpFileTime1 for CompareFileTime */ nFileTimeCmp = CompareFileTime(pCurrentFileTime, lpFileTime2);
-            pFileHeader = gpCacheFileHeader;
-            if (nFileTimeCmp > 0) {
-              break;
-            }
-          }
-
-          nBlockIdx++;
-        } while (nBlockIdx < pFileHeader->nBlockTableSize);
-      }
-    }
-    if (nBlockIdx < pFileHeader->nBlockTableSize) {
-      nHashCount = 0;
-      if (pFileHeader->nHashTableSize > 0) {
-        puVar1 = (uint32_t*)(gpCacheBufferPoolFirst + 0xc);
-        do {
-          if (*puVar1 == nBlockIdx) {
-            *puVar1 = -2;
-          }
-
-          nHashCount++;
-          puVar1 += 4;
-        } while (nHashCount < pFileHeader->nHashTableSize);
-      }
-
-      write_cache_entry:
-      nHashKey = CACHE_HashString(0, szCacheKey);
-      nBytesReadWrite = CACHE_HashString(1, szCacheKey);
-      nHash2 = CACHE_HashString(2, szCacheKey);
-      nHashCount = gpCacheFileHeader->nHashTableSize - 1;
-      nHashSlot = nHashCount & nHashKey;
-      nStrCopyOffset = *(int*)(gpCacheBufferPoolFirst + ((nHashSlot << 4) + 0xc));
-      nProbeSlot = nHashSlot;
-      while (nStrCopyOffset != -1 && nStrCopyOffset != -2 && (nProbeSlot = nProbeSlot + 1 & nHashCount) != nHashSlot) {
-        nStrCopyOffset = *(int*)(gpCacheBufferPoolFirst + ((nProbeSlot << 4) + 0xc));
-      }
-
-      pHashEntry = (DWORD*)(gpCacheBufferPoolFirst + (nProbeSlot << 4));
-      if (*(int*)(gpCacheBufferPoolFirst + ((nProbeSlot << 4) + 0xc)) == -1 || *(int*)(gpCacheBufferPoolFirst + ((nProbeSlot << 4) + 0xc)) == -2) {
-        pHashEntry[1] = nHash2;
-        *pHashEntry = nBytesReadWrite;
-        pNewBlockEntry = gpCacheBlockTable;
-        pHashEntry[3] = nBlockIdx;
-        pHashEntry[2] = 0;
-        pNewBlockEntry[nBlockIdx].dwDataSize = nDataSize;
-        pNewBlockEntry[nBlockIdx].dwFlags = 0xc0000000;
-        memset(&abEntryHeader, 0, sizeof(D2BnCacheEntryHeaderStrc));
-        abEntryHeader.dwHeaderSize = 0x144;
-        pCurrentFileTime = CACHE_GetFileTime(0);
-        abEntryHeader.ftNow.dwLowDateTime = pCurrentFileTime->dwLowDateTime;
-        abEntryHeader.ftNow.dwHighDateTime = pCurrentFileTime->dwHighDateTime;
-        abEntryHeader.ftFileTime.dwLowDateTime = pFileTime->dwLowDateTime;
-        abEntryHeader.ftFileTime.dwHighDateTime = pFileTime->dwHighDateTime;
-        pCurrentFileTime = CACHE_GetFileTime(nExpiryTime);
-        abEntryHeader.ftExpiry.dwLowDateTime = pCurrentFileTime->dwLowDateTime;
-        abEntryHeader.ftExpiry.dwHighDateTime = pCurrentFileTime->dwHighDateTime;
-        pCurrentFileTime = CACHE_GetFileTime(nCacheExpiry);
-        abEntryHeader.ftCacheExpiry.dwLowDateTime = pCurrentFileTime->dwLowDateTime;
-        abEntryHeader.ftCacheExpiry.dwHighDateTime = pCurrentFileTime->dwHighDateTime;
-        pCurrentFileTime = CACHE_GetFileTime(0);
-        abEntryHeader.ftCurrent.dwLowDateTime = pCurrentFileTime->dwLowDateTime;
-        abEntryHeader.ftCurrent.dwHighDateTime = pCurrentFileTime->dwHighDateTime;
-        pszKeyDst = (char*)&abEntryHeader + 0x40;
-        do {
-          cKeyCh = *szCacheKey;
-          *pszKeyDst = cKeyCh;
-          pszKeyDst++;
-          szCacheKey++;
-        } while (cKeyCh != '\0');
-
-        abEntryHeader.dwDataCrc32 = CACHE_ComputeCRC32((uint8_t*)pDataToWrite, nDataSize);
-        nStrCopyOffset = 0x144;
-        pEncryptBuf = (uint8_t*)&abEntryHeader;
-        nHashCount = -1;
-        do {
-          nHashCount = nHashCount >> 8 ^ gaBnCacheCrc32Table[(*pEncryptBuf ^ nHashCount) & 0xff];
-          nStrCopyOffset--;
-          pEncryptBuf += 1;
-        } while (nStrCopyOffset);
-
-        abEntryHeader.dwHeaderCrc32 = ~nHashCount;
-        /* DWORD dwMoveMethod for SetFilePointer */ /* PLONG lpDistanceToMoveHigh for SetFilePointer */ /* LONG lDistanceToMove for SetFilePointer */ /* HANDLE hFile for SetFilePointer */ SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlockIdx].nFileOffset, (PLONG)0x0, 0);
-        /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(ghCacheFileHandle, (LPCVOID)&abEntryHeader, 0x144, &nBytesReadWrite, (LPOVERLAPPED)0x0);
-        if (nBytesReadWrite != 0x144) {
-          nRebuildReason = 0xd;
-        } else {
-          /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(ghCacheFileHandle, pDataToWrite, nDataSize, &nBytesReadWrite, (LPOVERLAPPED)0x0);
-          if (nBytesReadWrite != nDataSize) {
-            nRebuildReason = 0xe;
-          } else {
-            nBlockIdx = gpCacheFileHeader->nHashTableSize;
-            if (nBlockIdx < 0x400) {
-              nBlockIdx = 0x400;
-            }
-
-            nHashCount = gpCacheFileHeader->nBlockTableSize;
-            nBlockIdx = nBlockIdx << 4;
-            if (nHashCount < 0x400) {
-              nHashCount = 0x400;
-            }
-
-            nHashCount = nHashCount << 4;
-            nProbeSlot = nBlockIdx;
-            if (nBlockIdx <= nHashCount) {
-              nProbeSlot = nHashCount;
-            }
-
-            puVar1 = (uint32_t*)Storm::Source::SMem::SMemAlloc(nProbeSlot, ".\\CACHE.CPP", 0x391, 0);
-            /* DWORD dwMoveMethod for SetFilePointer */ /* PLONG lpDistanceToMoveHigh for SetFilePointer */ /* LONG lDistanceToMove for SetFilePointer */ /* HANDLE hFile for SetFilePointer */ SetFilePointer(ghCacheFileHandle, gpCacheFileHeader->dwHashTableOffset, (PLONG)0x0, 0);
-            memcpy(puVar1, gpCacheBufferPoolFirst, nBlockIdx);
-            nHashKey = CACHE_HashString(3, "(hash table)");
-            CACHE_EncryptBlock(nHashKey, nBlockIdx, puVar1);
-            nHashKey = CACHE_ComputeCRC32((uint8_t*)puVar1, nBlockIdx);
-            /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ gpCacheFileHeader->dwHashTableCrc32 = nHashKey;
-            /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(ghCacheFileHandle, (LPCVOID)puVar1, nBlockIdx, &nBytesReadWrite, (LPOVERLAPPED)0x0);
-            if (nBytesReadWrite != nBlockIdx) {
-              Storm::Source::SMem::SMemFree(puVar1, ".\\CACHE.CPP", 0x39d, 0);
-              nRebuildReason = 0xf;
-            } else {
-              /* PLONG lpDistanceToMoveHigh for SetFilePointer */ /* LONG lDistanceToMove for SetFilePointer */ /* HANDLE hFile for SetFilePointer */ SetFilePointer(ghCacheFileHandle, gpCacheFileHeader->dwBlockTableOffset, (PLONG)0x0, 0);
-              memcpy(puVar1, gpCacheBlockTable, nHashCount);
-              nHashKey = CACHE_HashString(3, "(block table)");
-              CACHE_EncryptBlock(nHashKey, nHashCount, puVar1);
-              nHashKey = CACHE_ComputeCRC32((uint8_t*)puVar1, nHashCount);
-              hFile = ghCacheFileHandle;
-              /* LPOVERLAPPED lpOverlapped for WriteFile */ gpCacheFileHeader->dwBlockTableCrc32 = nHashKey;
-              /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(hFile, (LPCVOID)puVar1, nHashCount, &nBytesReadWrite, (LPOVERLAPPED)0x0);
-              Storm::Source::SMem::SMemFree(puVar1, ".\\CACHE.CPP", 0x3ab, 0);
-              pFileHeader = gpCacheFileHeader;
-              if (nBytesReadWrite != nHashCount) {
-                nRebuildReason = 0x10;
-              } else {
-                gpCacheFileHeader->dwHeaderCrc32 = 0;
-                nStrCopyOffset = 0x2c;
-                nBlockIdx = -1;
-                pCrc32Cursor = (uint8_t*)pFileHeader;
-                do {
-                  nBlockIdx = nBlockIdx >> 8 ^ gaBnCacheCrc32Table[(*pCrc32Cursor ^ nBlockIdx) & 0xff];
-                  nStrCopyOffset--;
-                  pCrc32Cursor += 1;
-                } while (nStrCopyOffset);
-
-                /* DWORD dwMoveMethod for SetFilePointer */ /* PLONG lpDistanceToMoveHigh for SetFilePointer */ pFileHeader->dwHeaderCrc32 = ~nBlockIdx;
-                /* LONG lDistanceToMove for SetFilePointer */ /* HANDLE hFile for SetFilePointer */ SetFilePointer(ghCacheFileHandle, 0, (PLONG)0x0, 0);
-                /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(ghCacheFileHandle, (LPCVOID)gpCacheFileHeader, 0x2c, &nBytesReadWrite, (LPOVERLAPPED)0x0);
-                if (nBytesReadWrite == 0x2c) {
-                  goto cleanup;
-                }
-
-                nRebuildReason = 0x11;
-              }
-            }
-          }
+        ReadFile(ghCacheFileHandle, &tOldHeader.dwUnk04, sizeof(D2BnCacheEntryHeaderStrc) - 4, &nBytes, nullptr);
+        if (nBytes != sizeof(D2BnCacheEntryHeaderStrc) - 4) {
+          break;
         }
-      } else {
-        nRebuildReason = 0xc;
+
+        if (CompareFileTime(CACHE_GetFileTime(0), &tOldHeader.ftExpiry) > 0) {
+          break;
+        }
+      }
+    }
+
+    D2BnCacheFileHeaderStrc* pFileHeader = gpCacheFileHeader;
+    if (nBlock < pFileHeader->nBlockTableSize) {
+      D2BnCacheHashEntryStrc* pHashTable = (D2BnCacheHashEntryStrc*)gpCacheBufferPoolFirst;
+      for (uint32_t i = 0; i < pFileHeader->nHashTableSize; ++i) {
+        if (pHashTable[i].dwBlockIndex == nBlock) {
+          pHashTable[i].dwBlockIndex = (uint32_t)-2;
+        }
       }
     } else {
-      if (nBlockIdx < 0x400) {
-        pNewBlockEntry = gpCacheBlockTable + nBlockIdx;
-        pNewBlockEntry->nFileOffset = pFileHeader->dwFileSize;
-        pNewBlockEntry->dwBlockSize = nDataSize + 0x144;
-        pFileHeader->dwFileSize += nDataSize + 0x144;
-        pFileHeader->nBlockTableSize = nBlockIdx + 1;
-        goto write_cache_entry;
+      if (nBlock >= 0x400) {
+        nRebuildReason = 0xb;
+        goto rebuild;
       }
 
-      nRebuildReason = 0xb;
+      gpCacheBlockTable[nBlock].nFileOffset = pFileHeader->dwFileSize;
+      gpCacheBlockTable[nBlock].dwBlockSize = nNeeded;
+      pFileHeader->dwFileSize += nNeeded;
+      pFileHeader->nBlockTableSize = nBlock + 1;
     }
 
+    {
+      uint32_t nHash0 = CACHE_HashString(0, szCacheKey);
+      uint32_t nHash1 = CACHE_HashString(1, szCacheKey);
+      uint32_t nHash2 = CACHE_HashString(2, szCacheKey);
+      uint32_t nSlot = nHash0 & (gpCacheFileHeader->nHashTableSize - 1);
+      uint32_t nStartSlot = nSlot;
+      D2BnCacheHashEntryStrc* pHashTable = (D2BnCacheHashEntryStrc*)gpCacheBufferPoolFirst;
+      uint32_t nEntryBlock = pHashTable[nSlot].dwBlockIndex;
+      while (nEntryBlock != (uint32_t)-1 && nEntryBlock != (uint32_t)-2) {
+        nSlot = (nSlot + 1) & (gpCacheFileHeader->nHashTableSize - 1);
+        if (nSlot == nStartSlot) {
+          break;
+        }
+        nEntryBlock = pHashTable[nSlot].dwBlockIndex;
+      }
+
+      D2BnCacheHashEntryStrc* pHashEntry = &pHashTable[nSlot];
+      if (pHashEntry->dwBlockIndex != (uint32_t)-1 && pHashEntry->dwBlockIndex != (uint32_t)-2) {
+        nRebuildReason = 0xc;
+        goto rebuild;
+      }
+
+      pHashEntry->dwHashA = nHash1;
+      pHashEntry->dwHashB = nHash2;
+      pHashEntry->dwBlockIndex = nBlock;
+      pHashEntry->dwLocale = 0;
+    }
+
+    {
+    DWORD nBytes;
+    gpCacheBlockTable[nBlock].dwDataSize = nDataSize;
+    gpCacheBlockTable[nBlock].dwFlags = 0xc0000000;
+
+    memset(&tEntryHeader, 0, sizeof(tEntryHeader));
+    tEntryHeader.dwHeaderSize = sizeof(D2BnCacheEntryHeaderStrc);
+    {
+      LPFILETIME pNow = CACHE_GetFileTime(0);
+      tEntryHeader.ftNow.dwLowDateTime = pNow->dwLowDateTime;
+      tEntryHeader.ftNow.dwHighDateTime = pNow->dwHighDateTime;
+      tEntryHeader.ftFileTime.dwLowDateTime = pFileTime->dwLowDateTime;
+      tEntryHeader.ftFileTime.dwHighDateTime = pFileTime->dwHighDateTime;
+      LPFILETIME pExpiry = CACHE_GetFileTime(nExpiryTime);
+      tEntryHeader.ftExpiry.dwLowDateTime = pExpiry->dwLowDateTime;
+      tEntryHeader.ftExpiry.dwHighDateTime = pExpiry->dwHighDateTime;
+      LPFILETIME pCacheExpiry = CACHE_GetFileTime(nCacheExpiry);
+      tEntryHeader.ftCacheExpiry.dwLowDateTime = pCacheExpiry->dwLowDateTime;
+      tEntryHeader.ftCacheExpiry.dwHighDateTime = pCacheExpiry->dwHighDateTime;
+      LPFILETIME pCurrent = CACHE_GetFileTime(0);
+      tEntryHeader.ftCurrent.dwLowDateTime = pCurrent->dwLowDateTime;
+      tEntryHeader.ftCurrent.dwHighDateTime = pCurrent->dwHighDateTime;
+    }
+    strcpy(tEntryHeader.szKey, szCacheKey);
+    tEntryHeader.dwDataCrc32 = CACHE_ComputeCRC32((uint8_t*)pDataToWrite, nDataSize);
+    {
+      uint32_t nLeft = sizeof(tEntryHeader);
+      uint8_t* pByte = (uint8_t*)&tEntryHeader;
+      uint32_t dwCrc = 0xffffffff;
+      for (; nLeft; --nLeft, ++pByte) {
+        dwCrc = (dwCrc >> 8) ^ gaBnCacheCrc32Table[(*pByte ^ dwCrc) & 0xff];
+      }
+      tEntryHeader.dwHeaderCrc32 = ~dwCrc;
+    }
+
+    SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlock].nFileOffset, nullptr, FILE_BEGIN);
+    WriteFile(ghCacheFileHandle, &tEntryHeader, sizeof(tEntryHeader), &nBytes, nullptr);
+    if (nBytes != sizeof(tEntryHeader)) {
+      nRebuildReason = 0xd;
+      goto rebuild;
+    }
+
+    WriteFile(ghCacheFileHandle, pDataToWrite, nDataSize, &nBytes, nullptr);
+    if (nBytes != nDataSize) {
+      nRebuildReason = 0xe;
+      goto rebuild;
+    }
+
+    {
+      uint32_t nHashCount = gpCacheFileHeader->nHashTableSize;
+      if (nHashCount < 0x400) {
+        nHashCount = 0x400;
+      }
+      uint32_t nHashBytes = nHashCount * sizeof(D2BnCacheHashEntryStrc);
+      uint32_t nBlockCount = gpCacheFileHeader->nBlockTableSize;
+      if (nBlockCount < 0x400) {
+        nBlockCount = 0x400;
+      }
+      uint32_t nBlockBytes = nBlockCount * sizeof(D2BnCacheBlockEntryStrc);
+
+      uint32_t* pBuffer = (uint32_t*)Storm::Source::SMem::SMemAlloc(nHashBytes > nBlockBytes ? nHashBytes : nBlockBytes, ".\\CACHE.CPP", 0x391, 0);
+      SetFilePointer(ghCacheFileHandle, gpCacheFileHeader->dwHashTableOffset, nullptr, FILE_BEGIN);
+      memcpy(pBuffer, gpCacheBufferPoolFirst, nHashBytes);
+      CACHE_EncryptBlock(pBuffer, nHashBytes, CACHE_HashString(3, "(hash table)"));
+      gpCacheFileHeader->dwHashTableCrc32 = CACHE_ComputeCRC32((uint8_t*)pBuffer, nHashBytes);
+      WriteFile(ghCacheFileHandle, pBuffer, nHashBytes, &nBytes, nullptr);
+      if (nBytes != nHashBytes) {
+        Storm::Source::SMem::SMemFree(pBuffer, ".\\CACHE.CPP", 0x39d, 0);
+        nRebuildReason = 0xf;
+        goto rebuild;
+      }
+
+      SetFilePointer(ghCacheFileHandle, gpCacheFileHeader->dwBlockTableOffset, nullptr, FILE_BEGIN);
+      memcpy(pBuffer, gpCacheBlockTable, nBlockBytes);
+      CACHE_EncryptBlock(pBuffer, nBlockBytes, CACHE_HashString(3, "(block table)"));
+      gpCacheFileHeader->dwBlockTableCrc32 = CACHE_ComputeCRC32((uint8_t*)pBuffer, nBlockBytes);
+      WriteFile(ghCacheFileHandle, pBuffer, nBlockBytes, &nBytes, nullptr);
+      Storm::Source::SMem::SMemFree(pBuffer, ".\\CACHE.CPP", 0x3ab, 0);
+      if (nBytes != nBlockBytes) {
+        nRebuildReason = 0x10;
+        goto rebuild;
+      }
+    }
+
+    {
+      D2BnCacheFileHeaderStrc* pHeader = gpCacheFileHeader;
+      pHeader->dwHeaderCrc32 = 0;
+      uint32_t nLeft = sizeof(D2BnCacheFileHeaderStrc);
+      uint8_t* pByte = (uint8_t*)pHeader;
+      uint32_t dwCrc = 0xffffffff;
+      for (; nLeft; --nLeft, ++pByte) {
+        dwCrc = (dwCrc >> 8) ^ gaBnCacheCrc32Table[(*pByte ^ dwCrc) & 0xff];
+      }
+      pHeader->dwHeaderCrc32 = ~dwCrc;
+    }
+
+    SetFilePointer(ghCacheFileHandle, 0, nullptr, FILE_BEGIN);
+    WriteFile(ghCacheFileHandle, gpCacheFileHeader, sizeof(D2BnCacheFileHeaderStrc), &nBytes, nullptr);
+    if (nBytes != sizeof(D2BnCacheFileHeaderStrc)) {
+      nRebuildReason = 0x11;
+      goto rebuild;
+    }
+    }
+    goto done;
+
+rebuild:
     Bnet::BnetLog_WriteLine("bncache.dat is corrupt (%d) - rebuilding archive", nRebuildReason);
     CACHE_Rebuild();
-    cleanup:
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00881894);
-    return (uint32_t)!nRebuildReason;
+done:
+    LeaveCriticalSection(&lpCriticalSection_00881894);
+    return nRebuildReason == 0;
 }
 
 void StaticInit_CriticalSection_00881894() {
