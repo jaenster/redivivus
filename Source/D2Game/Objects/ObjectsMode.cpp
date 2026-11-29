@@ -3698,32 +3698,19 @@ static BOOL __stdcall OBJMODE_ApplyWellHealing(::SGAMEDATA * pGame, D2ObjectsTxt
 
 // 1.14d mac: 001f2364
 BOOL __fastcall OBJOP_ActivateHealingWell(D2ObjectOperateFnArg * pOperation) {
-    int nDefaultSize;
-    eD2UnitType eHealedType;
-    uint8_t nDoubledSize;
     D2ObjectsTxt* pTxtObjects = D2Common::Units::GetObjectTxtRecordFromObject(pOperation->sArg.pVictim);
     uint8_t byChargesLeft = pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId;
     if (byChargesLeft) {
-      ::SGAMEDATA* pGame;
-      eHealedType = OBJMODE_ApplyWellHealing(pOperation->sArg.pGame, pTxtObjects, pOperation->pAttacker);
-      if (eHealedType == UNIT_PLAYER) {
-        return 0;
-      }
-
-      byChargesLeft--;
-      nDoubledSize = OBJECT_GetDoubledTxtSize(pTxtObjects);
-      if (byChargesLeft <= nDoubledSize) {
-        nDefaultSize = OBJECT_GetDefaultSize();
-        if (!(int)(byChargesLeft % (int)(nDoubledSize / nDefaultSize))) {
-          nDefaultSize = OBJECT_GetDefaultSize();
-          D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, nDefaultSize - (int)(byChargesLeft / pTxtObjects->Parm[2]));
+      if (OBJMODE_ApplyWellHealing(pOperation->sArg.pGame, pTxtObjects, pOperation->pAttacker)) {
+        byChargesLeft--;
+        uint8_t nDoubledSize = OBJECT_GetDoubledTxtSize(pTxtObjects);
+        if (byChargesLeft <= nDoubledSize && !(byChargesLeft % (uint8_t)(nDoubledSize / OBJECT_GetDefaultSize()))) {
+          D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, OBJECT_GetDefaultSize() - byChargesLeft / pTxtObjects->Parm[2]);
         }
-      }
 
-      pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId = byChargesLeft;
-      pGame = pOperation->sArg.pGame;
-      GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 2, pGame->dwGameFrame + 1 + pTxtObjects->Parm[0], 0, 0);
-      return 0;
+        pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId = byChargesLeft;
+        GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.pVictim, 2, pOperation->sArg.pGame->dwGameFrame + pTxtObjects->Parm[0] + 1, 0, 0);
+      }
     }
 
     return 0;
