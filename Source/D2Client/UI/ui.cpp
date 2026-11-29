@@ -6654,43 +6654,37 @@ void __stdcall UI_InitializeStatDescriptionPointers() {
     gnUICtrlConfigScrollMaxLines = 6;
 }
 
-int __stdcall UI_GetControlConfigRowCount() {
-    uint32_t nScrollExtra = WindowSizeY - 0x1a4 >> 0x1f;
-    int i = 0;
+// Control-configuration panel geometry: the list box, its scroll track and the visible line count.
+#define UI_CTRLCFG_LIST_TOP() ((WindowSizeY - 0x1a4) / 2)
+#define UI_CTRLCFG_PANEL_LEFT() ((ScreenSizeX - 0x26c) / 2)
+#define UI_CTRLCFG_PANEL_RIGHT() (UI_CTRLCFG_PANEL_LEFT() + (ScreenSizeX - UI_CTRLCFG_PANEL_LEFT() * 2))
+#define UI_CTRLCFG_TRACK_TOP() (UI_CTRLCFG_LIST_TOP() + 0x2f)
+#define UI_CTRLCFG_TRACK_BOTTOM() (UI_CTRLCFG_LIST_TOP() + 0x125)
+#define UI_CTRLCFG_THUMB_HEIGHT() (gnUICtrlConfigScrollMaxLines * 12)
+#define UI_CTRLCFG_TRACK_SPAN() (UI_CTRLCFG_TRACK_BOTTOM() - UI_CTRLCFG_TRACK_TOP() - UI_CTRLCFG_THUMB_HEIGHT())
+#define UI_CTRLCFG_VISIBLE_LINES() (((UI_CTRLCFG_LIST_TOP() + 0x136) - (UI_CTRLCFG_LIST_TOP() + 0x28)) / 0x12)
+
+inline int __stdcall UI_GetControlConfigRowCount() {
     int nRows = gnUICtrlConfigTotalRows;
-    do {
-      nRows--;
-      if (nRows <= 0) {
-        return (uint64_t)nScrollExtra << 0x20;
+    for (int i = 0; i < UI_CTRLCFG_VISIBLE_LINES(); i++) {
+      if (--nRows <= 0) {
+        return 0;
       }
+    }
 
-      i++;
-    } while (i < 0xf);
-
-    return (uint64_t)((uint64_t)(uint32_t)nScrollExtra << 32 | (uint64_t)(uint32_t)nRows);
+    return nRows;
 }
 
 // 1.14d mac: 000cdbd0
 void __fastcall UI_ScrollConfigListVertical(int32_t nSteps) {
-    int nNewOffset;
     if (nSteps < -1) {
-      if (nSteps >= 0) {
-        return;
-      }
-
-      nNewOffset = -nSteps;
-      do {
+      for (int32_t i = nSteps; i < 0; i++) {
         UI_ScrollConfigListVertical(-1);
-        nNewOffset--;
-      } while (nNewOffset);
+      }
 
       return;
     }
     if (nSteps > 1) {
-      if (nSteps <= 0) {
-        return;
-      }
-
       for (int32_t i = 0; i < nSteps; i++) {
         UI_ScrollConfigListVertical(1);
       }
@@ -6698,153 +6692,112 @@ void __fastcall UI_ScrollConfigListVertical(int32_t nSteps) {
       return;
     }
 
-    int64_t lRowCount = UI_GetControlConfigRowCount();
-    int iVar1 = (int)lRowCount;
-    nNewOffset = gnUICtrlConfigScrollOffset;
+    const int nMaxOffset = UI_GetControlConfigRowCount();
     if (nSteps < 0) {
-      if (gnUICtrlConfigScrollOffset > 0) {
-        nNewOffset = gnUICtrlConfigScrollOffset - 1;
+      const int nNewOffset = gnUICtrlConfigScrollOffset <= 0 ? gnUICtrlConfigScrollOffset : gnUICtrlConfigScrollOffset - 1;
+      if (nNewOffset >= 0) {
+        gnUICtrlConfigScrollOffset = nNewOffset;
       }
-      if (nNewOffset < 0) {
-        gnUICtrlConfigScrollPosition = (gnUICtrlConfigScrollMaxLines * -0xc + 0xf6) * gnUICtrlConfigScrollOffset / iVar1 + 0x2f + (WindowSizeY - 0x1a4) / 2;
-        return;
-      }
-    } else {
-      if (nSteps < 1) {
-        gnUICtrlConfigScrollPosition = (gnUICtrlConfigScrollMaxLines * -0xc + 0xf6) * gnUICtrlConfigScrollOffset / iVar1 + 0x2f + (WindowSizeY - 0x1a4) / 2;
-        return;
-      }
-      if (gnUICtrlConfigScrollOffset < iVar1) {
-        nNewOffset = gnUICtrlConfigScrollOffset + 1;
-      }
-      if (nNewOffset > iVar1) {
-        gnUICtrlConfigScrollPosition = (gnUICtrlConfigScrollMaxLines * -0xc + 0xf6) * gnUICtrlConfigScrollOffset / iVar1 + 0x2f + (WindowSizeY - 0x1a4) / 2;
-        return;
+    } else if (nSteps > 0) {
+      const int nNewOffset = gnUICtrlConfigScrollOffset >= nMaxOffset ? gnUICtrlConfigScrollOffset : gnUICtrlConfigScrollOffset + 1;
+      if (nNewOffset <= nMaxOffset) {
+        gnUICtrlConfigScrollOffset = nNewOffset;
       }
     }
 
-    gnUICtrlConfigScrollOffset = nNewOffset;
-    gnUICtrlConfigScrollPosition = (gnUICtrlConfigScrollMaxLines * -0xc + 0xf6) * gnUICtrlConfigScrollOffset / iVar1 + 0x2f + (WindowSizeY - 0x1a4) / 2;
+    gnUICtrlConfigScrollPosition = UI_CTRLCFG_TRACK_SPAN() * gnUICtrlConfigScrollOffset / nMaxOffset + UI_CTRLCFG_TRACK_TOP();
 }
 
 // 1.14d mac: 000cdd36
 void __fastcall UI_ScrollConfigListHorizontal(int32_t nSteps) {
-    int nNewSelectedRow;
-    int64_t lRowCount;
-    int nCount;
-    nCount = gnUICtrlConfigTotalRows;
     if (!nSteps) {
       return;
     }
     if (nSteps < -1) {
-      if (nSteps >= 0) {
-        return;
-      }
-
-      nCount = -nSteps;
-      do {
+      for (int32_t i = nSteps; i < 0; i++) {
         UI_ScrollConfigListHorizontal(-1);
-        nCount--;
-      } while (nCount);
+      }
 
       return;
     }
     if (nSteps > 1) {
-      if (nSteps <= 0) {
-        return;
-      }
-
       for (int32_t i = 0; i < nSteps; i++) {
         UI_ScrollConfigListHorizontal(1);
       }
 
       return;
     }
+
+    const int nRowCount = gnUICtrlConfigTotalRows;
     if (nSteps < 0) {
-      nNewSelectedRow = g_ControlConfigUIState;
-      if (g_ControlConfigUIState > 0) {
-        nNewSelectedRow = g_ControlConfigUIState - 1;
+      const int nNewRow = g_ControlConfigUIState <= 0 ? g_ControlConfigUIState : g_ControlConfigUIState - 1;
+      if (nNewRow >= 0) {
+        g_ControlConfigUIState = nNewRow;
       }
-      if (nNewSelectedRow < 0) {
-        goto scroll_to_selection;
+    } else if (nSteps > 0 && g_ControlConfigUIState < nRowCount) {
+      const int nNewRow = g_ControlConfigUIState + 1;
+      if (nNewRow < nRowCount) {
+        g_ControlConfigUIState = nNewRow;
       }
-    } else if (nSteps < 1 || g_ControlConfigUIState >= gnUICtrlConfigTotalRows || (nNewSelectedRow = g_ControlConfigUIState + 1 , nNewSelectedRow >= gnUICtrlConfigTotalRows)) {
-      goto scroll_to_selection;
     }
 
-    g_ControlConfigUIState = nNewSelectedRow;
-    scroll_to_selection:
-    nNewSelectedRow = g_ControlConfigUIState;
-    int nNewScrollOffset = gnUICtrlConfigScrollOffset;
-    if (!(g_ControlConfigUIState >= gnUICtrlConfigScrollOffset)) {
-      nCount = WindowSizeY - 0x1a4;
-      gnUICtrlConfigScrollOffset = g_ControlConfigUIState;
-      lRowCount = UI_GetControlConfigRowCount();
-      gnUICtrlConfigScrollPosition = (gnUICtrlConfigScrollMaxLines * -0xc + 0xf6) * nNewSelectedRow / (int)lRowCount + 0x2f + nCount / 2;
+    const int nSelectedRow = g_ControlConfigUIState;
+    int nScrollOffset = gnUICtrlConfigScrollOffset;
+    if (nSelectedRow < nScrollOffset) {
+      const int nTrackTop = UI_CTRLCFG_TRACK_TOP();
+      gnUICtrlConfigScrollOffset = nSelectedRow;
+      gnUICtrlConfigScrollPosition = nSelectedRow * UI_CTRLCFG_TRACK_SPAN() / UI_GetControlConfigRowCount() + nTrackTop;
       return;
     }
 
-    int nVisibleMaxRow;
     while (true) {
-      nVisibleMaxRow = nNewScrollOffset;
-      for (nNewSelectedRow = 0; nVisibleMaxRow < nCount && nNewSelectedRow < 0xf; nNewSelectedRow++) {
-        nVisibleMaxRow++;
+      int nLastVisibleRow = nScrollOffset;
+      for (int nLine = 0; nLastVisibleRow < nRowCount && nLine < 0xf; nLine++) {
+        nLastVisibleRow++;
       }
 
-      if (g_ControlConfigUIState < nVisibleMaxRow) {
+      if (g_ControlConfigUIState < nLastVisibleRow) {
         break;
       }
 
-      lRowCount = UI_GetControlConfigRowCount();
-      nVisibleMaxRow = (int)lRowCount;
-      nNewSelectedRow = nNewScrollOffset;
-      if (nNewScrollOffset < nVisibleMaxRow) {
-        nNewSelectedRow = nNewScrollOffset + 1;
-      }
-      if (nNewSelectedRow <= nVisibleMaxRow) {
-        nNewScrollOffset = nNewSelectedRow;
+      const int nMaxOffset = UI_GetControlConfigRowCount();
+      const int nNewOffset = nScrollOffset >= nMaxOffset ? nScrollOffset : nScrollOffset + 1;
+      if (nNewOffset <= nMaxOffset) {
+        nScrollOffset = nNewOffset;
       }
 
-      gnUICtrlConfigScrollPosition = (gnUICtrlConfigScrollMaxLines * -0xc + 0xf6) * nNewScrollOffset / nVisibleMaxRow + 0x2f + (WindowSizeY - 0x1a4) / 2;
+      gnUICtrlConfigScrollPosition = UI_CTRLCFG_TRACK_SPAN() * nScrollOffset / nMaxOffset + UI_CTRLCFG_TRACK_TOP();
     }
 
-    gnUICtrlConfigScrollOffset = nNewScrollOffset;
-    return;
+    gnUICtrlConfigScrollOffset = nScrollOffset;
 }
 
 // 1.14d mac: 000ce8ba
 static int32_t UI_GetControlConfigRowAtY(int32_t nMouseY) {
-    int nCurRow;
-    int i = 0;
-    nCurRow = gnUICtrlConfigScrollOffset;
-    if (nCurRow < gnUICtrlConfigTotalRows) {
-      int nCurrentRowY;
-      nCurrentRowY = (WindowSizeY - 0x1a4) / 2 + 0x3a;
+    int nCurRow = gnUICtrlConfigScrollOffset;
+    const int nRowCount = gnUICtrlConfigTotalRows;
+    int nLine = 0;
+    if (nCurRow < nRowCount) {
+      int nRowY = UI_CTRLCFG_LIST_TOP() + 0x3a;
       do {
-        if (i >= 0xf) {
-          if (nCurRow < gnUICtrlConfigTotalRows) {
-            return nCurRow;
-          }
-
+        if (nLine >= 0xf) {
           break;
         }
-        if (nMouseY <= nCurrentRowY) {
+        if (nMouseY <= nRowY) {
           return nCurRow;
         }
 
         nCurRow++;
-        i++;
-        nCurrentRowY += 0x12;
-      } while (nCurRow < gnUICtrlConfigTotalRows);
+        nLine++;
+        nRowY += 0x12;
+      } while (nCurRow < nRowCount);
+
+      if (nCurRow < nRowCount) {
+        return nCurRow;
+      }
     }
 
-    i = gnUICtrlConfigTotalRows;
-    if (gnUICtrlConfigTotalRows < 0) {
-      return i;
-    }
-
-    i = gnUICtrlConfigTotalRows - 1;
-    return i;
+    return nRowCount < 0 ? nRowCount : nRowCount - 1;
 }
 
 uint32_t __stdcall UI_IsMouseInRightColumn(int32_t nMouseX) {
