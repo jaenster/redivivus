@@ -870,67 +870,45 @@ static BOOL __stdcall MONSTER_CanApplyUniqueModifier(D2MonUModTxt * pD2MonUModTx
 
 // Selects a champion unique-modifier (UMod) index for a monster using weighted random selection. Iterates the MonUMod txt table, filters entries by applicability to this unit and difficulty, accumulates weights into a candidate list (max 256), then rolls via UNIT_GetModuloFromSeed. Returns the chosen UMod index, or 0 if none qualify.
 static int32_t MONSTER_SelectChampionMod(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
-    BOOL _bCanApply;
-    BOOL bCanApply;
-    int aCandidateTable[513];
-    uint16_t wCpick;
+    int aCandidateTable[512];
     int nCandidates = 0;
-    if (!(pGame && pGame->nDifficulty < 3)) {
+    if (!pGame) {
       return 0;
     }
 
-    BOOL nExpansion = pGame->bExpansion;
-    int nTxtSize = D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize;
+    uint8_t byDifficulty = pGame->nDifficulty;
+    if (byDifficulty >= 3) {
+      return 0;
+    }
+
+    BOOL bExpansion = pGame->bExpansion;
     int nTotalWeight = 0;
-    if (nTxtSize <= 0) {
-      return 0;
-    }
-
-    D2MonUModTxt* pUmodEntry = D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod;
+    D2MonUModTxt* pUmodEntry = 0 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonUmod : nullptr;
     if (!pUmodEntry) {
       return 0;
     }
 
-    aCandidateTable[0x200] = (uint32_t)pGame->nDifficulty * 2 + 0xe;
-    int nUmodIdx = 0;
-    int nTxtSizeSaved = nTxtSize;
-    do {
-      int nCpickWeight;
-      wCpick = *(uint16_t*)((char*)pUmodEntry->cpick + (aCandidateTable[0x200] - 0xe));
-      nCpickWeight = (int)wCpick;
-      if ((short int)wCpick > 0 && pUmodEntry->champion != '\0') {
-        _bCanApply = MONSTER_CanApplyUniqueModifier(pUmodEntry, nExpansion, pUnit);
-        nTxtSize = nTxtSizeSaved;
-        if (_bCanApply) {
-          nTotalWeight += (short int)nCpickWeight;
-          aCandidateTable[nCandidates * 2] = nUmodIdx;
-          aCandidateTable[nCandidates * 2 + 1] = (int)(short int)nCpickWeight;
-          nCandidates++;
-          if (nCandidates >= 0x100) {
-            break;
-          }
+    for (int i = 0; i < D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize; i++, pUmodEntry++) {
+      short nPick = pUmodEntry->cpick[byDifficulty];
+      if (nPick > 0 && pUmodEntry->champion && MONSTER_CanApplyUniqueModifier(pUmodEntry, bExpansion, pUnit)) {
+        nTotalWeight += nPick;
+        aCandidateTable[2 * nCandidates] = i;
+        aCandidateTable[2 * nCandidates + 1] = nPick;
+        nCandidates++;
+        if (nCandidates >= 256) {
+          break;
         }
       }
-
-      nUmodIdx++;
-      pUmodEntry++;
-    } while (nUmodIdx < nTxtSize);
-
-    uint32_t nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nTotalWeight);
-    nTxtSize = 0;
-    if (nCandidates <= 0) {
-      return 0;
     }
 
-    do {
-      nUmodIdx = nTxtSize * 2;
-      if ((int)nRoll < aCandidateTable[nUmodIdx + 1]) {
-        return aCandidateTable[nTxtSize * 2];
+    int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nTotalWeight);
+    for (int i = 0; i < nCandidates; i++) {
+      if (nRoll < aCandidateTable[2 * i + 1]) {
+        return aCandidateTable[2 * i];
       }
 
-      nTxtSize++;
-      nRoll -= aCandidateTable[nUmodIdx + 1];
-    } while (nTxtSize < nCandidates);
+      nRoll -= aCandidateTable[2 * i + 1];
+    }
 
     return 0;
 }
@@ -1143,83 +1121,67 @@ static void __stdcall MONSTER_TransferEnchantments(D2UnitStrc * pSrcUnit, BOOL b
 // Server-side core monster-spawn helper. Spawns a monster of nClassId in pRoom for pGame at (nX,nY); if both coords are 0 it first calls SPAWN_FindRandomPositionForMonster to pick a spot. If pCoordList is given, spawns using the coord-list overload; otherwise spawns at the point. nGUID==-1 means a fresh GUID (tries flags 0x40 in pBestRoom then pRoom); a specific GUID retries (flags 0x62) across the best room, the room, a re-rolled random position, and finally a spiral free-coord search before giving up. On success: assigns the unique-monster type, sets a monster-data type flag (bit 0) when the unit is a token-1 monster, runs the golden-bird quest drop check, and assigns minion ownership. Returns the spawned D2UnitStrc* or NULL on failure. Uses custom register args (nClassId@EBX, pGame@EDI, rest on stack).
 // 1.14d mac: 001e3725
 static D2UnitStrc * __stdcall SERVER_SpawnMonsterInternal(int32_t nClassId, ::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2RoomCoordListStrc * pCoordList, int32_t nX, int32_t nY, int32_t nGUID, BOOL bSetOrNotUnknown) {
-    BOOL bFoundPos;
-    D2UnitStrc* pSpawnedUnitCoord;
-    D2UnitStrc* pSpawnedUnit3;
-    D2UnitStrc* pSpawnedUnit4;
-    D2UnitStrc* pSpawnedUnit5;
-    int32_t nOwnerGUID;
-    POINT ptFallbackCoord;
-    uint16_t* pMonType;
-    D2RoomStrc* pBestRoom;
-    pBestRoom = pRoom;
-    if (!(nX || nY || (bFoundPos = Spawn::SPAWN_FindRandomPositionForMonster(pGame, pRoom, pCoordList, nClassId, &nX, &nY, bSetOrNotUnknown) , bFoundPos != 0))) {
-      return nullptr;
-    }
-    if (pCoordList) {
-      pSpawnedUnitCoord = Monster::Create::SpawnMonsterInRoomCoordList(pGame, pBestRoom, pCoordList, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0x40);
-    } else {
-      D2UnitStrc* pSpawnedUnit2;
-      if (nGUID == -1) {
-        pSpawnedUnitCoord = Monster::Create::SpawnMonsterAtRoomPos(pGame, pBestRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0x40);
-        if (pSpawnedUnitCoord) {
-          goto setup_spawned_monster;
-        }
-
-        pSpawnedUnitCoord = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, 5, 0x40);
-      } else {
-        pSpawnedUnit2 = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pBestRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, nGUID, -1, 0x62);
-        pSpawnedUnitCoord = pSpawnedUnit2;
-        if (pSpawnedUnit2 || (pSpawnedUnit3 = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, nGUID, 5, 0x62) , pBestRoom = pRoom , pSpawnedUnitCoord = pSpawnedUnit3 , pSpawnedUnit3 != 0) || (bFoundPos = Spawn::SPAWN_FindRandomPositionForMonster(pGame, pRoom, nullptr, nClassId, &nX, &nY, 0) , bFoundPos && (pSpawnedUnit4 = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pBestRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, nGUID, -1, 0x62) , pBestRoom = pRoom , pSpawnedUnitCoord = pSpawnedUnit4 , pSpawnedUnit4 != 0))) {
-          goto setup_spawned_monster;
-        }
-
-        ptFallbackCoord.x = nX;
-        ptFallbackCoord.y = nY;
-        D2Common::Collision::COLLISION_FindFreeCoordSpiral(pBestRoom, &ptFallbackCoord, 1, 0x3c01, &pRoom);
-        if (!pRoom) {
-          return nullptr;
-        }
-
-        pSpawnedUnit5 = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, ptFallbackCoord.x, ptFallbackCoord.y, nClassId, eD2MonsterAnimMode_ns::Neutral, nGUID, -1, 0x62);
-        pSpawnedUnitCoord = pSpawnedUnit5;
+    if (!nX && !nY) {
+      if (!Spawn::SPAWN_FindRandomPositionForMonster(pGame, pRoom, pCoordList, nClassId, &nX, &nY, bSetOrNotUnknown)) {
+        return nullptr;
       }
     }
-    if (!pSpawnedUnitCoord) {
+
+    D2UnitStrc* pMonster = nullptr;
+    if (pCoordList) {
+      pMonster = Monster::Create::SpawnMonsterInRoomCoordList(pGame, pRoom, pCoordList, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0x40);
+    } else if (nGUID == -1) {
+      pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0x40);
+      if (!pMonster) {
+        pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, 5, 0x40);
+      }
+    } else {
+      pMonster = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, nGUID, -1, 0x62);
+      if (!pMonster) {
+        pMonster = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, nGUID, 5, 0x62);
+        if (!pMonster) {
+          if (Spawn::SPAWN_FindRandomPositionForMonster(pGame, pRoom, nullptr, nClassId, &nX, &nY, 0)) {
+            pMonster = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nX, nY, nClassId, eD2MonsterAnimMode_ns::Neutral, nGUID, -1, 0x62);
+          }
+
+          if (!pMonster) {
+            POINT ptFreeCoord;
+            ptFreeCoord.x = nX;
+            ptFreeCoord.y = nY;
+            D2RoomStrc* pFreeRoom;
+            D2Common::Collision::COLLISION_FindFreeCoordSpiral(pRoom, &ptFreeCoord, 1, 0x3c01, &pFreeRoom);
+            if (!pFreeRoom) {
+              return nullptr;
+            }
+
+            pMonster = Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pFreeRoom, ptFreeCoord.x, ptFreeCoord.y, nClassId, eD2MonsterAnimMode_ns::Neutral, nGUID, -1, 0x62);
+          }
+        }
+      }
+    }
+
+    if (!pMonster) {
       return nullptr;
     }
 
-    setup_spawned_monster:
-    SetUniqueMonsterType(pGame, pSpawnedUnitCoord);
-    if (pSpawnedUnitCoord && pSpawnedUnitCoord->eUnitType == UNIT_MONSTER && pSpawnedUnitCoord->pUnitData.pUnitDataMonster) {
-      pMonType = &pSpawnedUnitCoord->pUnitData.pUnitDataMonster->eMonsterType;
-      *pMonType |= 1;
+    SetUniqueMonsterType(pGame, pMonster);
+    if (pMonster && pMonster->eUnitType == UNIT_MONSTER) {
+      D2UnitDataMonsterStrc* pMonsterData = pMonster->pUnitData.pUnitDataMonster;
+      if (pMonsterData) {
+        pMonsterData->eMonsterType |= 1;
+      }
     }
 
-    Quests::QUESTS::QUEST_CheckGoldenBirdDrop(pGame, pSpawnedUnitCoord);
-    if (!pSpawnedUnitCoord) {
-      nOwnerGUID = -1;
-    } else {
-      nOwnerGUID = pSpawnedUnitCoord->nUnitGUID;
-    }
-
-    Ai::AiGeneral::AssignMinionOwner(pGame, pSpawnedUnitCoord, nOwnerGUID, UNIT_MONSTER, 1, 0);
-    return pSpawnedUnitCoord;
+    Quests::QUESTS::QUEST_CheckGoldenBirdDrop(pGame, pMonster);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pMonster, !pMonster ? -1 : pMonster->nUnitGUID, UNIT_MONSTER, 1, 0);
+    return pMonster;
 }
 
 static int32_t MONSTER_GetMinion1MonstatId(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-      return -1;
-    }
-
-    int nClassId = pUnit->nClassId;
+    int nClassId = !pUnit ? -1 : pUnit->nClassId;
     D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
-    if (pMonStatsTxt) {
-      short int nMinion1Id;
-      nMinion1Id = pMonStatsTxt->minion1;
-      if (nMinion1Id >= 0 && (int)nMinion1Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-        nClassId = (int)nMinion1Id;
-      }
+    if (pMonStatsTxt && pMonStatsTxt->minion1 >= 0 && pMonStatsTxt->minion1 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return pMonStatsTxt->minion1;
     }
 
     return nClassId;
@@ -1553,10 +1515,10 @@ void __fastcall MONSTER_CorpseExplode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, u
       nMinDamage = (int)(nDamageAdjusted * 0x3c) / 100;
     }
 
-    uint32_t nRandDamage = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nDamageAdjusted - nMinDamage);
+    int nDamageRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nDamageAdjusted - nMinDamage) + nMinDamage;
     memset(&sDamage, 0, sizeof(sDamage));
-    sDamage.dwPhysDamage = nRandDamage + nMinDamage << 6;
-    sDamage.dwFireDmg = sDamage.dwPhysDamage;
+    sDamage.dwPhysDamage = nDamageRoll << 6;
+    sDamage.dwFireDmg = nDamageRoll << 6;
     UNIT::SUnitDmg::DAMAGE_ApplyAreaOfEffectDamage(pGame, pCorpseMissile, nPosX, nPosY, pGame->nDifficulty + 4, &sDamage, 0, 0, nullptr, 0x581);
 }
 
