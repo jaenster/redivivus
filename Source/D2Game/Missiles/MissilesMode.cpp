@@ -5983,74 +5983,51 @@ int __fastcall MISSILESMODE_SrvDoFn33_VineRecyclerDelay(::SGAMEDATA * pGame, D2U
 // Server per-frame tick for missile type 030 (aura-linked orbiting sub-missile spawner). Each Param1 frames, spawns a sub-missile (SubMissile1) at a random offset (±Param2) around the target unit. If the owner has an aura target-state, threads the aura stat-list pointer into the spawned missile's TargetX slot. Calls Missiles_SrvDoFunc_001 for standard motion/hit processing each frame.
 // 1.14d mac: 001cfaed
 int __fastcall MISSILESMODE_SrvDoFn30_RabiesPlague(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int32_t nCurrentFrame;
-    uint32_t nOffsetX;
-    D2StatListExStrc* pAuraStatList;
-    D2SkillArgStrc sSkillArg;
-    int nInterval;
-    int nMissileClassId;
     D2MissilesTxt* pMissileTxt = GetMissilesTxtInline(GetClassIdInline(pUnit));
-    if (!(pMissileTxt && pMissileTxt->SubMissile1 >= 0)) {
+    if (!pMissileTxt || pMissileTxt->SubMissile1 < 0) {
       return 2;
     }
 
-    ::SGAMEDATA* pGameSaved = pGame;
-    eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-    D2SkillsTxt* pSkillTxt = GetSkillsTxtInline(eSkill);
+    D2SkillsTxt* pSkillTxt = GetSkillsTxtInline(D2Common::Units::Missile::GetSkillId(pUnit));
     if (!pSkillTxt) {
       return 2;
     }
 
-    uint32_t nOffsetY = D2Common::Units::Missile::GetTargetY(pUnit);
-    D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Units::Missile::GetTargetX(pUnit), nOffsetY);
-    D2UnitStrc* pTargetSaved = pTarget;
-    D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGameSaved, pUnit);
-    if (pTarget && pOwner) {
-      BOOL bOwnerDead;
-      bOwnerDead = UNIT::SUnit::CheckForModeZeroDeath(pOwner);
-      if (!bOwnerDead) {
-        nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
-        if (nCurrentFrame >= 0) {
-          MISSILES_UpdatePathToOwner(pGameSaved, pUnit);
-          nInterval = 1;
-          if (pMissileTxt->Param1 >= 1) {
-            nInterval = pMissileTxt->Param1;
-          }
+    D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Units::Missile::GetTargetX(pUnit), D2Common::Units::Missile::GetTargetY(pUnit));
+    D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+    if (!pTarget || !pOwner || UNIT::SUnit::CheckForModeZeroDeath(pOwner) || D2Common::Units::Missile::GetCurrentFrame(pUnit) < 0) {
+      Hits(pGame, pUnit, nullptr, 1);
+      return 2;
+    }
 
-          nCurrentFrame = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-          if (!(nCurrentFrame % nInterval)) {
-            memset(&sSkillArg, 0, sizeof(sSkillArg));
-            sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->SubMissile1;
-            sSkillArg.nFlags = 2;
-            sSkillArg.pOwner = pTarget;
-            sSkillArg.pMissile = pUnit;
-            sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
-            sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-            nMissileClassId = pMissileTxt->Param2;
-            nOffsetY = nMissileClassId * 2 + 1;
-            pTargetSaved = (D2UnitStrc*)&pTargetSaved->sSeed;
-            nOffsetX = D2Common::Seed::UNIT_GetModuloFromSeed((D2SeedStrc*)pTargetSaved, nOffsetY);
-            sSkillArg.nUnitX = nOffsetX - nMissileClassId;
-            nOffsetY = D2Common::Seed::UNIT_GetModuloFromSeed((D2SeedStrc*)pTargetSaved, nOffsetY);
-            sSkillArg.nUnitY = nOffsetY - nMissileClassId;
-            pTarget = Missiles::CreatingMissile(pGameSaved, &sSkillArg);
-            if (pSkillTxt->auratargetstate > 0) {
-              pAuraStatList = D2Common::Stats::StatsEx::GetStatsByState(pOwner, (int)pSkillTxt->auratargetstate);
-              if (pTarget && pAuraStatList) {
-                nMissileClassId = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pAuraStatList);
-                D2Common::Units::Missile::SetTargetX(pTarget, nMissileClassId);
-              }
-            }
-          }
+    MISSILES_UpdatePathToOwner(pGame, pUnit);
 
-          MISSMODE_SrvDoFn01_BasicMissile(pGameSaved, pUnit);
-          return 1;
+    int nInterval = pMissileTxt->Param1 < 1 ? 1 : pMissileTxt->Param1;
+    if (!(D2Common::Units::Missile::GetRemainingFrames(pUnit) % nInterval)) {
+      D2SkillArgStrc sSkillArg;
+      memset(&sSkillArg, 0, sizeof(sSkillArg));
+      sSkillArg.nFlags = 2;
+      sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->SubMissile1;
+      sSkillArg.pOwner = pTarget;
+      sSkillArg.pMissile = pUnit;
+      sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
+      sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
+
+      int nRange = pMissileTxt->Param2;
+      sSkillArg.nUnitX = D2Common::Seed::UNIT_GetModuloFromSeed(&pTarget->sSeed, 2 * nRange + 1) - nRange;
+      sSkillArg.nUnitY = D2Common::Seed::UNIT_GetModuloFromSeed(&pTarget->sSeed, 2 * nRange + 1) - nRange;
+
+      D2UnitStrc* pSubMissile = Missiles::CreatingMissile(pGame, &sSkillArg);
+      if (pSkillTxt->auratargetstate > 0) {
+        D2StatListExStrc* pAuraStatList = D2Common::Stats::StatsEx::GetStatsByState(pOwner, (int)pSkillTxt->auratargetstate);
+        if (pSubMissile && pAuraStatList) {
+          D2Common::Units::Missile::SetTargetX(pSubMissile, D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pAuraStatList));
         }
       }
     }
 
-    Hits(pGameSaved, pUnit, nullptr, 1);
-    return 2;
+    MISSMODE_SrvDoFn01_BasicMissile(pGame, pUnit);
+    return 1;
 }
 
 // Server-side missile per-frame DoFunc #031. Validates pUnit's missile class id against the Missiles.txt table; if SubMissile1 is set and the missile has a valid owner with directional path flags, it spawns two SubMissile1 child missiles in opposite directions (forward/backward target offsets) via CreatingMissile, then delegates to Missiles_SrvDoFunc_001. When there is no owner, it runs the expiration/impact path: applies the next-hit state, dispatches unit events, optionally invokes the server hit-func from MISSILESSRVHITFUNCS, and (if the kill/collide flag is set) removes the missile's collision footprint from its room.
