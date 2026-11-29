@@ -305,17 +305,17 @@ void __stdcall LAUNCHER_DisconnectFromBnet() {
 // 1.14d mac: 002ba973
 int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
     // Static local variables (originally global data)
-    static uint32_t gnBnetAccountLoginFailCount = 0x1; D2_STATIC_GUARD(gnBnetAccountLoginFailCount, "D2Launch::Launcher::ShowOogErrorDialog::gnBnetAccountLoginFailCount");
+    static int gnBnetAccountLoginFailCount = 0x1; D2_STATIC_GUARD(gnBnetAccountLoginFailCount, "D2Launch::Launcher::ShowOogErrorDialog::gnBnetAccountLoginFailCount");
     static char gszOogLastIniStringCache[16] = {}; D2_STATIC_GUARD(gszOogLastIniStringCache, "D2Launch::Launcher::ShowOogErrorDialog::gszOogLastIniStringCache");
 
     int32_t nErrorAddress;
-    int nTitleStrId;
-    int nPopupType;
-    uint16_t nBodyStrId;
     uint16_t awszCharName[512];
     uint16_t awszFooter[512];
     uint16_t awszTitle[512];
     uint16_t awszBody[512];
+    int nTitleStrId;
+    int nBodyStrId;
+    int nPopupType;
     eOogErrorCode eErrorCode = pErrorData->eErrorCode;
     for (nTitleStrId = 0; nTitleStrId < (int)_countof(awszBody); nTitleStrId++) {
       awszBody[nTitleStrId] = L'\0';
@@ -390,8 +390,8 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       break;
       case OOG_ERROR_GENERIC:
         nTitleStrId = 0x147f;
-      nFooterStrId = 0x1446;
       nBodyStrId = 0x1445;
+      nFooterStrId = 0x1446;
       nPopupType = 2;
       break;
       case OOG_ERROR_CREATE_ACCOUNT_1:
@@ -507,8 +507,8 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       return 0;
       default:
         nTitleStrId = 0x1480;
-      nFooterStrId = 0x1446;
       nBodyStrId = 0x1445;
+      nFooterStrId = 0x1446;
       nPopupType = 2;
     }
 
