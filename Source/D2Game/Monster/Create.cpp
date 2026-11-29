@@ -366,21 +366,23 @@ D2UnitStrc * __fastcall SpawnMonsterBase(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // Spawns nMinionCount minions of nClassId near pUnit, assigning each as a minion owned by pUnit's GUID. Calls SpawnMonster for each slot, then AssignMinionOwner + AddMinionToList. Returns 1 (true) if at least one minion spawned successfully, 0 if pUnit is null or none spawned.
 // 1.14d mac: 001e2af7
-void __fastcall SpawnMinions_BySlot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int32_t nMinionCount, int16_t wFlags) {
-    BOOL bSpawnedAny;
+BOOL __fastcall SpawnMinions_BySlot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int32_t nMinionCount, int16_t wFlags) {
     if (!pUnit) {
-      return;
+      return FALSE;
     }
 
+    BOOL bSpawnedAny = FALSE;
     int32_t nUnitGUID = pUnit->nUnitGUID;
     for (int32_t i = 0; i < nMinionCount; i++) {
-      D2UnitStrc* pMinion;
-      pMinion = SpawnMonsterAtUnit(pGame, pUnit, nClassId, eMode, nSpawnRadius, wFlags);
+      D2UnitStrc* pMinion = SpawnMonsterAtUnit(pGame, pUnit, nClassId, eMode, nSpawnRadius, wFlags);
       if (pMinion) {
+        bSpawnedAny = TRUE;
         Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, nUnitGUID, UNIT_MONSTER, 0, 0);
         Ai::AiGeneral::AddMinionToList(pGame, pUnit, pMinion);
       }
     }
+
+    return bSpawnedAny;
 }
 
 // 1.14d mac: 001e3065
