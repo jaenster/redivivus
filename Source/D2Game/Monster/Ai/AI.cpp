@@ -3692,7 +3692,6 @@ void __fastcall AITACTICS_SetPathOverrides(D2UnitStrc * pUnit, int32_t nPathType
 int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nRadius) {
     int nX;
     int nY;
-    uint32_t nWalkOffsetY;
     eD2UnitType eUnitType = pUnit->eUnitType;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nX = pUnit->pPath.pStaticPath->nPosX;
@@ -3711,34 +3710,26 @@ int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
       nY = 0;
     }
 
+    int nOffsetX;
+    int nOffsetY;
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    D2SeedStrc sSeedNext = D2_SEED_NEXT(*pSeed);
-    pSeed->nSeedHigh = sSeedNext.nSeedHigh;
-    pSeed->nSeedLow = sSeedNext.nSeedLow;
-    if (sSeedNext.nSeedLow & 1) {
-      nRadius = (uint8_t)nRadius;
-      nWalkOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRadius);
+    if (D2_SeedRoll(pSeed) & 1) {
+      nOffsetX = (uint8_t)nRadius;
+      nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, (uint8_t)nRadius);
     } else {
-      uint32_t nRange = nRadius & 0xff;
-      nRadius = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRange);
-      nWalkOffsetY = nRange;
+      nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, (uint8_t)nRadius);
+      nOffsetY = (uint8_t)nRadius;
     }
 
-    sSeedNext = D2_SEED_NEXT(*pSeed);
-    pSeed->nSeedHigh = sSeedNext.nSeedHigh;
-    pSeed->nSeedLow = sSeedNext.nSeedLow;
-    if (sSeedNext.nSeedLow & 1) {
-      nRadius = -nRadius;
+    if (D2_SeedRoll(pSeed) & 1) {
+      nOffsetX = -nOffsetX;
     }
 
-    sSeedNext = D2_SEED_NEXT_VAL(sSeedNext);
-    *pSeed = sSeedNext;
-    if (sSeedNext.nSeedLow & 1) {
-      nWalkOffsetY = -nWalkOffsetY;
+    if (D2_SeedRoll(pSeed) & 1) {
+      nOffsetY = -nOffsetY;
     }
 
-    int32_t nResult = StartMonsterMove(pGame, pUnit, nullptr, Walk, nRadius + nX, nWalkOffsetY + nY, '\x01', '\0');
-    return nResult;
+    return StartMonsterMove(pGame, pUnit, nullptr, Walk, nOffsetX + nX, nOffsetY + nY, '\x01', '\0');
 }
 
 // Sends an NPC dialogue message to a player, either as a 0x27 NPC-info network packet (bSendPacket != 0) or as a hover-text overlay on the NPC unit (bSendPacket == 0). In packet mode, builds a minimal D2GSPacketSrv0x27 with one message entry and sends it to the player's client. In hover mode, formats the message index into a string, allocates a D2HoverTextStrc on the NPC, links it to the room update list, sets UNITFLAG_HASTXTMSG, and schedules an expiry event (event type 6). No-ops if nMessageId is 0.
