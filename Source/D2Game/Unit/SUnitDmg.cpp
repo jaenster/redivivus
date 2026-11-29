@@ -816,83 +816,64 @@ void __fastcall DAMAGE_CalculateOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc 
 
 // Computes the effective resistance value for one damage type given a resist-table entry and a damage context. Reads the defender's raw resistance stat, subtracts pierce from the attacker if applicable, applies the difficulty resistance penalty for players (hardcoded -20/-50 for classic, or DifficultyLevels.txt ResistPenalty for LoD). Clamps the result to [-100, maxResist] where maxResist is 75 (or stat-extended up to 95) for players. Special case: physical resistance (damageresist) against a Sanctuary-wielding attacker vs. undead defender is forced to 0. Returns the final clamped resist value.
 static int32_t DAMAGE_CalculateResistance(D2ResistTableEntry * pEntry, D2DamageContext * pCtx) {
-    int nDifficulty;
-    BOOL eUnbreakableState;
-    int32_t nClampedResist;
-    int32_t nResistTotal = 0;
+    int32_t nResist = 0;
     if (pEntry->eResistStat != ~UNITSTAT_strength) {
-      nResistTotal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pDefender, pEntry->eResistStat, 0);
+      nResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pDefender, pEntry->eResistStat, 0);
     }
-    if (pEntry->ePierceStat != ~UNITSTAT_strength && (nResistTotal < 100 || !pCtx->bDefenderIsMonster)) {
-      int32_t nPierceStat;
-      nPierceStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pAttacker, pEntry->ePierceStat, 0);
-      if (nPierceStat) {
-        nResistTotal -= nPierceStat;
+
+    if (pEntry->ePierceStat != ~UNITSTAT_strength && (nResist < 100 || !pCtx->bDefenderIsMonster)) {
+      int32_t nPierce = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pAttacker, pEntry->ePierceStat, 0);
+      if (nPierce) {
+        nResist -= nPierce;
       }
     }
+
     if (!pCtx->bDefenderIsMonster && pEntry->eResistStat != UNITSTAT_damageresist && pEntry->eResistStat != UNITSTAT_magicresist) {
       if (pCtx->pGame->bExpansion) {
-        nResistTotal += pCtx->pDiffLevels->ResistPenalty;
+        nResist += pCtx->pDiffLevels->ResistPenalty;
       } else {
-        nDifficulty = (int)pCtx->pGame->nDifficulty;
-        switch (nDifficulty) {
+        switch (pCtx->pGame->nDifficulty) {
           case 1:
-            {
-              nResistTotal += -0x14;
-              break;
-            }
+            nResist -= 20;
+            break;
+
           case 2:
-            {
-              nResistTotal += -0x32;
-              break;
-            }
+            nResist -= 50;
+            break;
         }
       }
     }
 
-    int nMaxResist = nResistTotal;
-    if (nResistTotal <= 0) {
-      if (nResistTotal <= -100) {
-        return -100;
+    if (nResist <= 0) {
+      if (nResist <= -100) {
+        nResist = -100;
       }
-    } else {
-      if (!pCtx->bDefenderIsMonster) {
-        nMaxResist = 0x4b;
-        if (pEntry->eMaxResistStat != ~UNITSTAT_strength) {
-          nMaxResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pDefender, pEntry->eMaxResistStat, 0);
-          nMaxResist += 0x4b;
-          if (nMaxResist >= 0x5f) {
-            nMaxResist = 0x5f;
-          }
-        } else {
-          if (pEntry->eResistStat == UNITSTAT_damageresist) {
-            nMaxResist = 0x32;
-          }
-        }
 
-        nClampedResist = nResistTotal;
-        if (nResistTotal <= -100) {
-          nClampedResist = -100;
-        }
-        if (nClampedResist < nMaxResist) {
-          nMaxResist = nResistTotal;
-          if (nResistTotal <= -100) {
-            nMaxResist = -100;
-          }
-        }
-      }
-      if (pEntry->eResistStat == UNITSTAT_damageresist) {
-        eUnbreakableState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pCtx->pAttacker, STATE_sanctuary);
-        if (eUnbreakableState) {
-          eUnbreakableState = D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pCtx->pDefender);
-          if (eUnbreakableState) {
-            nMaxResist = 0;
-          }
-        }
-      }
+      return nResist;
     }
 
-    return nMaxResist;
+    if (!pCtx->bDefenderIsMonster) {
+      int32_t nMaxResist = 75;
+      eD2UnitStat eMaxResistStat = pEntry->eMaxResistStat;
+      if (eMaxResistStat != ~UNITSTAT_strength) {
+        nMaxResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pDefender, eMaxResistStat, 0) + 75;
+      } else if (pEntry->eResistStat == UNITSTAT_damageresist) {
+        nMaxResist = 50;
+      }
+
+      if (nMaxResist >= 95) {
+        nMaxResist = 95;
+      }
+
+      // min(max(nResist, -100), nMaxResist) as a macro pair expands it: the clamp is evaluated twice.
+      nResist = (nResist > -100 ? nResist : -100) < nMaxResist ? (nResist > -100 ? nResist : -100) : nMaxResist;
+    }
+
+    if (pEntry->eResistStat == UNITSTAT_damageresist && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pCtx->pAttacker, STATE_sanctuary) && D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pCtx->pDefender)) {
+      nResist = 0;
+    }
+
+    return nResist;
 }
 
 // Reduces nDamage via the defender's percent-absorb and flat-absorb stats (from pEntry). Percent absorb is capped at 40%; the absorbed amount is added to pCtx->pDamage->dwAbsLife (restores life). Flat absorb is applied after percent. Returns the remaining damage after both absorbs.
