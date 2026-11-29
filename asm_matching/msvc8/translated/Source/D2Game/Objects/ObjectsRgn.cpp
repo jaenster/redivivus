@@ -206,12 +206,10 @@ D2ObjectRngShrines * __fastcall GetShrinesRng(::SGAMEDATA * pGame) {
 }
 
 void __fastcall IncrementObjectTypeCount(::SGAMEDATA * pGame, uint32_t nObjectType) {
-    if (nObjectType >= 100) {
-      return;
+    if (nObjectType < 100) {
+      D2ObjectControlStrc* pObjectControl = pGame->pObjectControl;
+      ++pObjectControl->aObjectTypeCount[nObjectType];
     }
-
-    short int* pnTypeCount = &pGame->pObjectControl->aObjectTypeCount[nObjectType];
-    (*pnTypeCount)++;
 }
 
 void __fastcall Send_0x26_Chat(D2ClientStrc * pClient, char * * ppMessage) {

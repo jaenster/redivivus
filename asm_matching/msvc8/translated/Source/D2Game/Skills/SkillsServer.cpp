@@ -1772,32 +1772,44 @@ int32_t __fastcall SKILLS_CalcPerDelayInterval(::SGAMEDATA * pGame, D2UnitStrc *
     return (pGame->dwGameFrame - 1 + nPerDelay) / nPerDelay * nPerDelay + 1;
 }
 
-// 1.14d mac: 0026bf10
-void __fastcall SKILLS_SetPeriodicSkillTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bReset) {
-    if (!((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
-      return;
+static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill) {
+    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill];
     }
 
-    D2SkillsTxt* pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
-    if (!(pSkillTxt && (Fog::BitBuffer::gadwBitMasks[6] & pSkillTxt->aFlagBytes[0] || Fog::BitBuffer::gadwBitMasks[5] & pSkillTxt->aFlagBytes[0]))) {
-      return;
-    }
+    return nullptr;
+}
 
-    int32_t nPerDelay = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->perdelay, eSkill, nSkillLevel);
+static inline int32_t CalcPerDelayIntervalInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SkillsTxt * pSkillData, eD2Skills eSkill, int32_t nSkillLvl) {
+    int32_t nPerDelay = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillData->perdelay, eSkill, nSkillLvl);
     if (nPerDelay <= 5) {
       nPerDelay = 5;
     }
 
-    int nGameFrame = pGame->dwGameFrame;
-    if (bReset) {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, -1);
-      nSkillLevel = 0;
-      eSkill = ~SKILL_Attack;
-    } else {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, eSkill);
+    return (pGame->dwGameFrame - 1 + nPerDelay) / nPerDelay * nPerDelay + 1;
+}
+
+// 1.14d mac: 0026bf10
+BOOL __fastcall SKILLS_SetPeriodicSkillTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bReset) {
+    D2SkillsTxt* pSkillTxt = GetSkillsTxtInline(eSkill);
+    if (!pSkillTxt) {
+      return 0;
     }
 
-    GAME::Event::SetEvent(pGame, pUnit, 8, (nGameFrame - 1 + nPerDelay) / nPerDelay * nPerDelay + 1, eSkill, nSkillLevel);
+    if (pSkillTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[6] || pSkillTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[5]) {
+      int nFrame = CalcPerDelayIntervalInline(pGame, pUnit, pSkillTxt, eSkill, nSkillLevel);
+      if (bReset) {
+        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, -1);
+        GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, nFrame, -1, 0);
+      } else {
+        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, eSkill);
+        GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, nFrame, eSkill, nSkillLevel);
+      }
+
+      return 1;
+    }
+
+    return 0;
 }
 
 // 1.14d mac: 0026c057
@@ -2855,28 +2867,27 @@ BOOL __fastcall SKILLS_ForceAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 }
 
-// 1.14d mac: 0026e772
-BOOL __fastcall SKILLS_CanSwitchAi(D2UnitStrc * pUnit, int32_t nAiSpecialState) {
-    BOOL bCanApply;
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
-      int nMonClassId;
-      nMonClassId = pUnit->nClassId;
-      if (nMonClassId >= 0) {
-        D2MonStatsTxt* pMonStatsTxt = nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
-        if (pMonStatsTxt) {
-          nMonClassId = (int)pMonStatsTxt->BaseId;
-        }
-        if (nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nMonClassId == 0x1ec) {
-          bCanApply = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_attached);
-          if (bCanApply) {
-            return 0;
-          }
-        }
+static inline int GetMonBaseIdInline(int nMonsterId) {
+    if (nMonsterId >= 0 && nMonsterId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      D2MonStatsTxt* pMonStatsTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterId];
+      if (pMonStatsTxt) {
+        return pMonStatsTxt->BaseId;
       }
     }
 
-    bCanApply = Monster::AI::MONSTERAI_CanSwitchAi(pUnit, nAiSpecialState);
-    return (uint32_t)(bCanApply != 0);
+    return nMonsterId;
+}
+
+// 1.14d mac: 0026e772
+BOOL __fastcall SKILLS_CanSwitchAi(D2UnitStrc * pUnit, int32_t nAiSpecialState) {
+    if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+      int nBaseId = GetMonBaseIdInline(pUnit->nClassId);
+      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nBaseId == 0x1ec && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_attached)) {
+        return 0;
+      }
+    }
+
+    return Monster::AI::MONSTERAI_CanSwitchAi(pUnit, nAiSpecialState) != 0;
 }
 
 // 1.14d mac: 0026e931

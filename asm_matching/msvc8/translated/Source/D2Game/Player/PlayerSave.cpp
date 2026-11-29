@@ -2466,37 +2466,29 @@ int32_t __fastcall SERVER_LoadPlayerFromSaveFile(::SGAMEDATA * pGame, D2ClientSt
     return nResult;
 }
 
-static int32_t __fastcall CLIENT_ReadAndLoadSaveFile(D2ClientStrc * pClient, D2RoomStrc * pRoom, D2UnitStrc * * ppUnit, ::SGAMEDATA * pGame, char * charName, uint32_t nX, uint32_t nY) {
-    // Frame slots -9728..-8 are ONE object: &pLoadedUnit is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      D2UnitStrc* pLoadedUnit;
-      uint8_t saveBuffer[8192];
-      char saveDirectory[1024];
-      char saveFile[500];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 9720, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint32_t nBytesRead;
+static int32_t __fastcall CLIENT_ReadAndLoadSaveFile(::SGAMEDATA * pGame, D2ClientStrc * pClient, char * charName, D2UnitStrc * * ppUnit, D2RoomStrc * pRoom, uint32_t nX, uint32_t nY) {
+    char saveDirectory[1024];
+    char saveFile[500];
+    uint8_t saveBuffer[0x2000];
+    D2UnitStrc* pLoadedUnit = nullptr;
     int32_t nLoadResult = 0;
-    __frame0.pLoadedUnit = 0;
-    *ppUnit = 0;
-    Fog::Source::SFile::GetAndCreateSavePath(__frame0.saveDirectory, 0x400);
-    sprintf(__frame0.saveFile, "%s%s.d2s", __frame0.saveDirectory, charName);
-    FILE* pFile = fopen(__frame0.saveFile, "rb");
+    *ppUnit = nullptr;
+    Fog::Source::SFile::GetAndCreateSavePath(saveDirectory, sizeof(saveDirectory));
+    sprintf(saveFile, "%s%s.d2s", saveDirectory, charName);
+    FILE* pFile = fopen(saveFile, "rb");
     if (pFile) {
-      nBytesRead = (uint32_t)fread(__frame0.saveBuffer, 1, 0x2000, pFile);
+      uint32_t nBytesRead = (uint32_t)fread(saveBuffer, 1, sizeof(saveBuffer), pFile);
       fclose(pFile);
       if (nBytesRead) {
-        nLoadResult = SERVER_LoadPlayerFromSaveFile(pGame, pClient, (D2SaveFileHeaderStrc*)__frame0.saveBuffer, nBytesRead, &__frame0.pLoadedUnit, pRoom, nX, nY);
+        nLoadResult = SERVER_LoadPlayerFromSaveFile(pGame, pClient, (D2SaveFileHeaderStrc*)saveBuffer, nBytesRead, &pLoadedUnit, pRoom, nX, nY);
         if (nLoadResult) {
           return nLoadResult;
         }
       }
     }
 
-    *ppUnit = __frame0.pLoadedUnit;
-    if (!__frame0.pLoadedUnit) {
+    *ppUnit = pLoadedUnit;
+    if (!pLoadedUnit) {
       nLoadResult = 0xe;
     }
 
@@ -2505,23 +2497,17 @@ static int32_t __fastcall CLIENT_ReadAndLoadSaveFile(D2ClientStrc * pClient, D2R
 
 // Offline save load. The game arrives in EDI; modelled as a local, the reconstruction loaded the character through an uninitialised game pointer.
 static int32_t __fastcall CLIENT_LoadPlayerFromDisk(::SGAMEDATA * pGame, char * szText, D2ClientStrc * pClient, D2UnitStrc * * pOutUnitHolder, D2RoomStrc * pRoom, uint32_t nX, uint32_t nY) {
-    ::SGAMEDATA* pGameLocalTmp;
-    D2UnitStrc* pUnit = 0;
+    int32_t nResult = 0xe;
+    D2UnitStrc* pUnit = nullptr;
     if (!BattleNetServerService) {
-      int32_t nResult = CLIENT_ReadAndLoadSaveFile(pClient, pRoom, &pUnit, pGame, szText, nX, nY);
+      nResult = CLIENT_ReadAndLoadSaveFile(pGame, pClient, szText, &pUnit, pRoom, nX, nY);
       if (pUnit) {
-        D2UnitStrc* pLoadedUnit = pUnit;
         Quests::QUESTS::QUEST_OnPlayerJoinGame(pGame, pUnit, 0);
-        *pOutUnitHolder = pLoadedUnit;
-        return nResult;
       }
-
-      *pOutUnitHolder = 0;
-      return nResult;
     }
 
-    *pOutUnitHolder = 0;
-    return 0xe;
+    *pOutUnitHolder = pUnit;
+    return nResult;
 }
 
 static int32_t __stdcall CLIENT_LoadPlayerFromNetworkSave(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2UnitStrc * * ppUnit, D2RoomStrc * pRoom, uint32_t nSpawnX, uint32_t nSpawnY) {
@@ -2552,28 +2538,30 @@ static int32_t __stdcall CLIENT_LoadPlayerFromNetworkSave(::SGAMEDATA * pGame, D
 // 1.14d mac: 0020a9b6
 BOOL __fastcall CLIENT_LoadOrCreatePlayerUnit(::SGAMEDATA * pGame, D2ClientStrc * pClient, char * pClientCharName, BOOL bLoadFromSave, D2UnitStrc * * ppUnitOut, D2RoomStrc * pRoomOrNull, uint32_t nX, uint32_t nY) {
     BOOL bResult;
-    /* This is the loader for battle net. unkBool is always 1 from the path of
-                         ClientJoinGame */ if (pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST || BattleNetServerService) {
+    if (pGame->nGameType != SGAMETYPE_OBNET_HOST && pGame->nGameType != SGAMETYPE_LAN_HOST && !BattleNetServerService) {
+      if (bLoadFromSave) {
+        bResult = CLIENT_LoadPlayerFromDisk(pGame, pClientCharName, pClient, ppUnitOut, pRoomOrNull, nX, nY);
+      } else {
+        bResult = SERVER_CreatePlayerUnit(pGame, pClient, ppUnitOut);
+      }
+    } else {
       if (bLoadFromSave) {
         bResult = CLIENT_LoadPlayerFromNetworkSave(pGame, pClient, ppUnitOut, pRoomOrNull, nX, nY);
-        goto finish_player_unit;
+      } else {
+        bResult = SERVER_CreatePlayerUnit(pGame, pClient, ppUnitOut);
       }
-    } else if (bLoadFromSave) {
-      bResult = CLIENT_LoadPlayerFromDisk(pGame, pClientCharName, pClient, ppUnitOut, pRoomOrNull, nX, nY);
-      goto finish_player_unit;
     }
 
-    bResult = SERVER_CreatePlayerUnit(pGame, pClient, ppUnitOut);
-    finish_player_unit:
-    if (!bResult) {
-      if (!*ppUnitOut) {
-        return 0xe;
-      }
-
-      SKILLS::SkillsServer::SKILLS_UpdatePassivesAndPets(*ppUnitOut);
-      bResult = 0;
+    if (bResult) {
+      return bResult;
     }
-    return bResult;
+
+    if (!*ppUnitOut) {
+      return 0xe;
+    }
+
+    SKILLS::SkillsServer::SKILLS_UpdatePassivesAndPets(*ppUnitOut);
+    return 0;
 }
 
 void __stdcall WapperSaveGameAllGameTypes(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char * szText) {

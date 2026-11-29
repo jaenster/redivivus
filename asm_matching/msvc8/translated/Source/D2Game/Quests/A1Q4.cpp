@@ -1145,56 +1145,42 @@ BOOL __fastcall OBJOP_A1Q4_OpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
 // A1Q4 (Search for Cain) object init/refresh callback for the Cairn-Stones portal object (classId 0x11). If the quest is active and the portal object has not yet been armed, stores the object GUID and schedules Q04_SpawnTristramPortal via AddQuestTimer. Calls SetupUpdateFlag on the object unit to trigger a rendering update. Guards against re-entry via flag bytes on the quest-specific data struct.
 // 1.14d mac: 0021ae79
 void __fastcall Objects_InitFn06_CairnStone(D2ObjectInitFnArg * pInitArg) {
-    uint32_t nPortalSpawned;
-    D2QuestDataA1Q4Strc* pObject;
-    char cFlagByte;
-    D2UnitStrc* pObjectUnit;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheSearchForCain);
     if (pQuestData) {
-      int32_t nClassId;
-      pObjectUnit = pInitArg->pObject;
-      if (!pObjectUnit) {
-        nClassId = -1;
-      } else {
-        nClassId = pObjectUnit->nClassId;
-      }
-
-      pObject = pQuestData->pQuestSpecificData.pA1Q4;
-      if (pQuestData->bIsNotIntroduction == '\0' || pObject->sSub.bStonesRestorePending) {
-        cFlagByte = *(char*)((intptr_t)&pObject->sSub.nStoneAttemptCount + 1);
-        pObject->sSub.bStonesRestorePending = 0;
-        if (cFlagByte == '\0' && nClassId == 0x11) {
-          if (!pInitArg->pObject) {
-            nPortalSpawned = -1;
-          } else {
-            nPortalSpawned = pInitArg->pObject->nUnitGUID;
-          }
-
-          pObject->sSub.nPortalGUID = nPortalSpawned;
-          if ((char)pObject->sSub.nStoneAttemptCount == '\0') {
-            *(uint8_t*)&pObject->sSub.nStoneAttemptCount = 1;
-            AddQuestTimer(pQuestData, Q04_SpawnTristramPortal, 1);
+      D2UnitStrc* pObjectUnit = pInitArg->pObject;
+      int32_t nClassId = !pObjectUnit ? -1 : pObjectUnit->nClassId;
+      D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
+      if (pQuestData->bIsNotIntroduction && !pA1Q4Data->sSub.bStonesRestorePending) {
+        if (pA1Q4Data->sSub.bStonesSolved) {
+          D2Common::Units::ChangeAnimMode(pObjectUnit, 2);
+        } else if (pA1Q4Data->sSub.bQuestObjectsActivated) {
+          D2Common::Units::ChangeAnimMode(pObjectUnit, 2);
+        } else {
+          int nStoneIdx = nClassId - 0x11;
+          if (pA1Q4Data->sSub.bPortalSpawnPending[nStoneIdx] == 1) {
+            pA1Q4Data->sSub.bPortalSpawnPending[nStoneIdx] = 0;
+            D2Common::Units::ChangeAnimMode(pInitArg->pObject, 0);
           }
         }
-
-        D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
         return;
       }
-      if (!pObject->sSub.bStonesSolved && pObject->sSub.bQuestObjectsActivated == '\0') {
-        if (pObject->sSub.bPortalSpawnPending[nClassId - 0x11] == 1) {
-          pObject->sSub.bPortalSpawnPending[nClassId - 0x11] = 0;
-          D2Common::Units::ChangeAnimMode(pInitArg->pObject, 0);
-          return;
+
+      pA1Q4Data->sSub.bStonesRestorePending = 0;
+      if (!*((uint8_t*)&pA1Q4Data->sSub.nStoneAttemptCount + 1) && nClassId == 0x11) {
+        pA1Q4Data->sSub.nPortalGUID = !pInitArg->pObject ? -1 : pInitArg->pObject->nUnitGUID;
+        if (!*(uint8_t*)&pA1Q4Data->sSub.nStoneAttemptCount) {
+          *(uint8_t*)&pA1Q4Data->sSub.nStoneAttemptCount = 1;
+          AddQuestTimer(pQuestData, Q04_SpawnTristramPortal, 1);
         }
-      } else {
-        D2Common::Units::ChangeAnimMode(pObjectUnit, 2);
       }
+
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
     } else {
-      pObjectUnit = pInitArg->pObject;
-      if (!pObjectUnit || pObjectUnit->eAnimMode.eObjectMode != 2) {
-        D2Common::Units::ChangeAnimMode(pObjectUnit, 2);
+      if (pInitArg->pObject && pInitArg->pObject->eAnimMode.eObjectMode == 2) {
         return;
       }
+
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
     }
 }
 

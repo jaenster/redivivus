@@ -324,67 +324,46 @@ namespace D2Game { namespace Objects { namespace ObjectsMode {
 // Drives day/night state transitions for ambient objects (e.g. torches, braziers). For class 399 objects, advances their animation frame using a seeded RNG and schedules the next frame event. For all others, queries the current period-of-day from the act environment: period 0 (night) activates the object and schedules re-check in 1000 frames; periods 1-2 (day transitions) schedule re-check in 600 frames; day period deactivates the object. Called per-game-tick by the object-mode update path.
 // 1.14d mac: 001eedfd
 void __fastcall OBJMODE_UpdateDayNightState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom;
-    D2SeedStrc* pSeed;
-    D2ObjectsTxt* pObjTxt;
-    eCollisionFlags eCollFlags;
-    uint32_t sNewSeed;
-    if (!pUnit) {
-      eCollFlags = COLLIDE_NONE;
-    } else {
-      eD2ObjectAnimMode eAnimMode;
-      eCollFlags = pUnit->eAnimMode.eMissileCollision;
-      if (pUnit->nClassId == 399) {
-        eAnimMode = (uint16_t)pUnit->eAnimMode.ePlayerMode;
-        switch (eAnimMode) {
-          default:
-            {
-              return;
-            }
-          case eD2ObjectAnimMode_ns::Neutral:
-            case Opened:
-              {
-                pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-                pSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
-                sNewSeed = D2_SeedRoll(pSeed);
-                GAME::Event::SetEvent(pGame, pUnit, 8, sNewSeed % 0xfa + 0x19 + pGame->dwGameFrame, 0, 0);
-                D2Common::Units::ChangeAnimMode(pUnit, 1);
-                pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
-                GAME::Event::SetEvent(pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);
-                return;
-              }
-        }
-      }
-    }
-
-    int32_t nPeriod = D2Common::Environment::DRLGENV_GetPeriodOfDayFromAct(pGame->pAct[0], nullptr);
-    if (nPeriod) {
-      if (nPeriod >= 0x1 && nPeriod <= 0x3) {
-        if (eCollFlags == COLLIDE_NONE) {
-          D2Common::Units::ChangeAnimMode(pUnit, 1);
-          if (!pUnit) {
-            nPeriod = -1;
-          } else {
-            nPeriod = pUnit->nClassId;
+    const int nMode = !pUnit ? 0 : pUnit->eAnimMode.eObjectMode;
+    if (pUnit && pUnit->nClassId == 399) {
+      switch ((uint16_t)nMode) {
+        case eD2ObjectAnimMode_ns::Neutral:
+        case Opened:
+          {
+            D2SeedStrc* pSeed = ObjectsRgn::GetObjectControlSeed(pGame, D2Common::Units::UNITS_GetRoom(pUnit));
+            GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + (uint32_t)D2_SeedRoll(pSeed) % 250 + 25, 0, 0);
+            D2Common::Units::ChangeAnimMode(pUnit, 1);
+            D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pUnit ? -1 : pUnit->nClassId);
+            GAME::Event::SetEvent(pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame + 1, 0, 0);
+            break;
           }
-
-          pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nPeriod);
-          GAME::Event::SetEvent(pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);
-        }
-
-        GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + 1000, 0, 0);
-        return;
       }
-
-      GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + 600, 0, 0);
       return;
     }
-    if (eCollFlags == COLLIDE_BLOCK_MISSILE || eCollFlags == COLLIDE_BLOCK_PLAYER) {
-      D2Common::Units::ChangeAnimMode(pUnit, 0);
-    }
 
-    GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + 1000, 0, 0);
-    return;
+    switch (D2Common::Environment::DRLGENV_GetPeriodOfDayFromAct(pGame->pAct[0], nullptr)) {
+      case 0:
+        if ((uint16_t)nMode == 2 || (uint16_t)nMode == 1) {
+          D2Common::Units::ChangeAnimMode(pUnit, 0);
+        }
+        GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + 1000, 0, 0);
+        return;
+
+      case 1:
+      case 2:
+      case 3:
+        if (!(uint16_t)nMode) {
+          D2Common::Units::ChangeAnimMode(pUnit, 1);
+          D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pUnit ? -1 : pUnit->nClassId);
+          GAME::Event::SetEvent(pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame + 1, 0, 0);
+        }
+        GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + 1000, 0, 0);
+        return;
+
+      default:
+        GAME::Event::SetEvent(pGame, pUnit, 8, pGame->dwGameFrame + 600, 0, 0);
+        return;
+    }
 }
 
 // 1.14d mac: 001ef192
@@ -680,42 +659,25 @@ void __fastcall QUEST_DispatchObjectActivation(::SGAMEDATA * pGame, D2UnitStrc *
 
 // Sends the current server-side object state to a single client. Emits SCMD 0x0E (ObjectState) with the object's GUID, active flag (bit 1 of eUnitFlags), and current anim mode. For shrine-subclass objects in Neutral mode also sends SCMD 0x4D (UnitCastSkill) carrying the shrine code and the last activating player GUID. For portal-subclass objects sends SCMD 0x60 (TownPortalState).
 void __fastcall OBJECT_SendStateToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    uint8_t bySubClass;
-    uint32_t nUnitGUID;
-    if (!pUnit) {
-      bySubClass = 0;
-      nUnitGUID = -1;
-    } else {
-      nUnitGUID = pUnit->nUnitGUID;
-      bySubClass = (uint8_t)(pUnit->eUnitFlags >> 1) & 1;
-    }
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x0E_UNITCHANGE_ID(pClient, '\x0e', '\x02', !pUnit ? -1 : pUnit->nUnitGUID, '\x03', !pUnit ? 0 : (pUnit->eUnitFlags >> 1) & 1, (uint16_t)pUnit->eAnimMode.eMissileCollision);
 
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x0E_UNITCHANGE_ID(pClient, '\x0e', '\x02', nUnitGUID, '\x03', bySubClass, (uint32_t)pUnit->eAnimMode.eMissileCollision);
-    D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
-    bySubClass = pObjectTxt->SubClass;
-    if (!bySubClass) {
-      return;
-    }
-    if (bySubClass & 4) {
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x60_SETWARPDEST(pClient, pUnit);
-      return;
-    }
-    if (!(pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral && bySubClass & 1)) {
-      return;
-    }
+    const uint8_t bySubClass = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pUnit ? -1 : pUnit->nClassId)->SubClass;
+    if (bySubClass) {
+      if (bySubClass & 4) {
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x60_SETWARPDEST(pClient, pUnit);
+      } else if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral && bySubClass & 1) {
+        D2ShrinesTxt* pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pUnit);
+        uint8_t nCode = 0;
+        if (pShrinesTxt) {
+          nCode = pShrinesTxt->nCode;
+        }
 
-    D2ShrinesTxt* pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pUnit);
-    bySubClass = 0;
-    if (pShrinesTxt) {
-      bySubClass = pShrinesTxt->nCode;
+        int nActivatingGUID = pUnit->pUnitData.pUnitDataObject->nActivatingPlayerGUID;
+        if (nActivatingGUID) {
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x4D_SKILL_XY(pClient, 2, !pUnit ? -1 : pUnit->nUnitGUID, 0, 0, nActivatingGUID - 1, 0, nCode, 0);
+        }
+      }
     }
-
-    int nActivatingGUID = pUnit->pUnitData.pUnitDataObject->nActivatingPlayerGUID;
-    if (!nActivatingGUID) {
-      return;
-    }
-
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x4D_SKILL_XY(pClient, 2, pUnit->nUnitGUID, 0, 0, nActivatingGUID - 1, 0, bySubClass, 0);
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
@@ -1149,7 +1111,7 @@ BOOL __fastcall OBJOP_OpenSlimeDoor(D2ObjectOperateFnArg * pOperation) {
 }
 
 // 1.14d mac: 001f3602
-static BOOL __stdcall OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction(int32_t nMonClassId, D2RoomStrc * pRoom) {
+static BOOL __stdcall OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction(D2RoomStrc * pRoom, int32_t nMonClassId) {
     eD2LevelId eLevel;
     if (nMonClassId == 0xea && pRoom) {
       eAct eVar1;
@@ -1277,34 +1239,20 @@ void __fastcall OBJMODE_SpawnSiegeMonsterD(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 static void __stdcall OBJMODE_DispatchOperateCallback(D2ObjectOperateFnArg * pOperation, uint8_t nFunctionId) {
-    BOOL _bBadCallback;
-    BOOL bBadCallback;
-    BOOL bActAllowed;
-    D2RoomStrc* pRoom;
-    int32_t nErrorLine;
-    uint32_t uFunctionIdx = (uint32_t)nFunctionId;
-    if (!((int)uFunctionIdx < gnObjectOperateCallbackCount && gapObjectOperateCallbacks[uFunctionIdx])) {
-      return;
-    }
+    if (nFunctionId < gnObjectOperateCallbackCount && gapObjectOperateCallbacks[nFunctionId]) {
+      if (IsBadCodePtr((FARPROC)gapObjectOperateCallbacks[nFunctionId])) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56c);
+        exit(-1);
+      }
 
-    /* FARPROC lpfn for IsBadCodePtr */ _bBadCallback = IsBadCodePtr((FARPROC)gapObjectOperateCallbacks[uFunctionIdx]);
-    if (_bBadCallback) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56c);
-      exit(-1);
-    }
-    if (gapObjectOperateCallbacks[uFunctionIdx] == OBJMODE_SpawnRandomMonsters) {
-      nErrorLine = ObjectsRgn::OBJECTRGN_GetTrapMonsterClassId(&pOperation->sArg);
-      pRoom = D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim);
-      _bBadCallback = OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction(nErrorLine, pRoom);
-      if (!_bBadCallback) {
+      if (gapObjectOperateCallbacks[nFunctionId] == OBJMODE_SpawnRandomMonsters
+          && !OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction(D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim), ObjectsRgn::OBJECTRGN_GetTrapMonsterClassId(&pOperation->sArg))) {
         return;
       }
-    }
 
-    struct D2UnitStrc* t2_c1 = pOperation->sArg.pVictim;
-    ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-    GAME::Event::SetEvent(pGame, t2_c1, 4, pGame->dwGameFrame + 0x23, 0, 0);
-    UNIT::SUnit::SetupUpdateEvent_AttachEventSound(t2_c1, UNITEVENTCALLBACK_REFRESHVENDOR, nullptr);
+      GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.pVictim, 4, pOperation->sArg.pGame->dwGameFrame + 0x23, 0, 0);
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->sArg.pVictim, UNITEVENTCALLBACK_REFRESHVENDOR, nullptr);
+    }
 }
 
 static BOOL OBJMODE_CheckInventoryHasItemType(eD2ItemTypes eItemType, D2UnitStrc * pUnit) {
@@ -2171,16 +2119,15 @@ static int32_t __stdcall OBJMODE_GetModifiedStatValueFromShrine(eD2UnitStat eUni
 
 // 1.14d mac: 001f3e45
 void __fastcall Shrines_CombatBoostFunction(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
-    int32_t nLine;
-    uint8_t byShrineCode = pTxtShrines->nCode;
-    if ((int)(uint32_t)byShrineCode >= SHRINESCOUNT) {
+    if (pTxtShrines->nCode >= SHRINESCOUNT) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9c1);
       exit(-1);
     }
 
-    nLine = OBJMODE_GetModifiedStatValueFromShrine(UNITSTAT_tohit, pTxtShrines->dwArg0, pArguments->pAttacker);
-    D2StatListExStrc* pStatEx = ApplyShrineBonus(pArguments->sArg.pVictim, pArguments->pAttacker, pTxtShrines->dwDurationInFrames, pTxtShrines->dwArg1, UNITSTAT_damagepercent, OBJECTSHRINEFUNCTION[byShrineCode].nState, nullptr);
-    D2Common::Stats::StatsEx::STATLIST_SetStatValue(pStatEx, UNITSTAT_tohit, nLine, 0);
+    D2ShrinesTableEntryStrc* pShrine = &OBJECTSHRINEFUNCTION[pTxtShrines->nCode];
+    int32_t nValue = OBJMODE_GetModifiedStatValueFromShrine(UNITSTAT_tohit, pTxtShrines->dwArg0, pArguments->pAttacker);
+    D2StatListExStrc* pStatEx = ApplyShrineBonus(pArguments->sArg.pVictim, pArguments->pAttacker, pTxtShrines->dwDurationInFrames, pTxtShrines->dwArg1, UNITSTAT_damagepercent, pShrine->nState, nullptr);
+    D2Common::Stats::StatsEx::STATLIST_SetStatValue(pStatEx, UNITSTAT_tohit, nValue, 0);
 }
 
 // 1.14d mac: 001f5465
@@ -2192,36 +2139,30 @@ void __fastcall SHRINE_OnStaminaExpire(D2UnitStrc * pUnit, eD2States eState, D2S
 
 // 1.14d mac: 001f3fd0
 void __fastcall Shrines_StaminaBoostFunction(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
-    int32_t pvStatValue;
-    uint32_t uShrineCode = (uint32_t)pTxtShrines->nCode;
-    if ((int)uShrineCode >= SHRINESCOUNT) {
+    if (pTxtShrines->nCode >= SHRINESCOUNT) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9e7);
       exit(-1);
     }
 
-    pvStatValue = D2Common::Stats::StatsEx::STATLIST_GetMaxStaminaFromUnit(pArguments->pAttacker);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pArguments->pAttacker, UNITSTAT_stamina, pvStatValue, 0);
-    pvStatValue = OBJMODE_GetModifiedStatValueFromShrine(OBJECTSHRINEFUNCTION[uShrineCode].eStat, pTxtShrines->dwArg0, pArguments->pAttacker);
-    D2StatListExStrc* pStatEx = ApplyShrineBonus(pArguments->sArg.pVictim, pArguments->pAttacker, pTxtShrines->dwDurationInFrames, pvStatValue, OBJECTSHRINEFUNCTION[uShrineCode].eStat, OBJECTSHRINEFUNCTION[uShrineCode].nState, SHRINE_OnStaminaExpire);
-    D2Common::Stats::StatsEx::STATLIST_SetStatValue(pStatEx, UNITSTAT_stamina, pvStatValue * 2, 0);
+    D2ShrinesTableEntryStrc* pShrine = &OBJECTSHRINEFUNCTION[pTxtShrines->nCode];
+    int32_t nMaxStamina = D2Common::Stats::StatsEx::STATLIST_GetMaxStaminaFromUnit(pArguments->pAttacker);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pArguments->pAttacker, UNITSTAT_stamina, nMaxStamina, 0);
+    int32_t nValue = OBJMODE_GetModifiedStatValueFromShrine(pShrine->eStat, pTxtShrines->dwArg0, pArguments->pAttacker);
+    D2StatListExStrc* pStatEx = ApplyShrineBonus(pArguments->sArg.pVictim, pArguments->pAttacker, pTxtShrines->dwDurationInFrames, nValue, pShrine->eStat, pShrine->nState, SHRINE_OnStaminaExpire);
+    D2Common::Stats::StatsEx::STATLIST_SetStatValue(pStatEx, UNITSTAT_stamina, nValue * 2, 0);
     D2Common::Stats::StatsEx::STATLIST_SetStatValue(pStatEx, UNITSTAT_staminarecoverybonus, 1000, 0);
 }
 
 // 1.14d mac: 001f3d62
 void __fastcall Shrines_StatBoostFunction(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
-    int32_t nModifiedStatValue;
-    uint32_t uShrineIdx = (uint32_t)pTxtShrines->nCode;
-    if ((int)uShrineIdx >= SHRINESCOUNT) {
+    if (pTxtShrines->nCode >= SHRINESCOUNT) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9f9);
       exit(-1);
     }
-    if (OBJECTSHRINEFUNCTION[uShrineIdx].eStat != ~UNITSTAT_strength) {
-      nModifiedStatValue = OBJMODE_GetModifiedStatValueFromShrine(OBJECTSHRINEFUNCTION[uShrineIdx].eStat, pTxtShrines->dwArg0, pArguments->pAttacker);
-    } else {
-      nModifiedStatValue = 0;
-    }
 
-    ApplyShrineBonus(pArguments->sArg.pVictim, pArguments->pAttacker, pTxtShrines->dwDurationInFrames, nModifiedStatValue, OBJECTSHRINEFUNCTION[uShrineIdx].eStat, OBJECTSHRINEFUNCTION[uShrineIdx].nState, nullptr);
+    D2ShrinesTableEntryStrc* pShrine = &OBJECTSHRINEFUNCTION[pTxtShrines->nCode];
+    int32_t nValue = pShrine->eStat != ~UNITSTAT_strength ? OBJMODE_GetModifiedStatValueFromShrine(pShrine->eStat, pTxtShrines->dwArg0, pArguments->pAttacker) : 0;
+    ApplyShrineBonus(pArguments->sArg.pVictim, pArguments->pAttacker, pTxtShrines->dwDurationInFrames, nValue, pShrine->eStat, pShrine->nState, nullptr);
 }
 
 void __fastcall SKILLS_UpdatePassivesAndPets_Thunk(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
@@ -3705,32 +3646,19 @@ static BOOL __stdcall OBJMODE_ApplyWellHealing(::SGAMEDATA * pGame, D2ObjectsTxt
 
 // 1.14d mac: 001f2364
 BOOL __fastcall OBJOP_ActivateHealingWell(D2ObjectOperateFnArg * pOperation) {
-    int nDefaultSize;
-    eD2UnitType eHealedType;
-    uint8_t nDoubledSize;
     D2ObjectsTxt* pTxtObjects = D2Common::Units::GetObjectTxtRecordFromObject(pOperation->sArg.pVictim);
     uint8_t byChargesLeft = pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId;
     if (byChargesLeft) {
-      ::SGAMEDATA* pGame;
-      eHealedType = OBJMODE_ApplyWellHealing(pOperation->sArg.pGame, pTxtObjects, pOperation->pAttacker);
-      if (eHealedType == UNIT_PLAYER) {
-        return 0;
-      }
-
-      byChargesLeft--;
-      nDoubledSize = OBJECT_GetDoubledTxtSize(pTxtObjects);
-      if (byChargesLeft <= nDoubledSize) {
-        nDefaultSize = OBJECT_GetDefaultSize();
-        if (!(int)(byChargesLeft % (int)(nDoubledSize / nDefaultSize))) {
-          nDefaultSize = OBJECT_GetDefaultSize();
-          D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, nDefaultSize - (int)(byChargesLeft / pTxtObjects->Parm[2]));
+      if (OBJMODE_ApplyWellHealing(pOperation->sArg.pGame, pTxtObjects, pOperation->pAttacker)) {
+        byChargesLeft--;
+        uint8_t nDoubledSize = OBJECT_GetDoubledTxtSize(pTxtObjects);
+        if (byChargesLeft <= nDoubledSize && !(byChargesLeft % (uint8_t)(nDoubledSize / OBJECT_GetDefaultSize()))) {
+          D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, OBJECT_GetDefaultSize() - byChargesLeft / pTxtObjects->Parm[2]);
         }
-      }
 
-      pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId = byChargesLeft;
-      pGame = pOperation->sArg.pGame;
-      GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 2, pGame->dwGameFrame + 1 + pTxtObjects->Parm[0], 0, 0);
-      return 0;
+        pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId = byChargesLeft;
+        GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.pVictim, 2, pOperation->sArg.pGame->dwGameFrame + pTxtObjects->Parm[0] + 1, 0, 0);
+      }
     }
 
     return 0;

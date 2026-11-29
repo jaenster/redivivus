@@ -2310,38 +2310,27 @@ D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int3
 }
 
 static void ClearInteractOnFreePlayer(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
-    D2MonsterAiStrc* pMonsterAi;
-    if (!pUnit->uSideData.pServerSide.bInteracting) {
-      return;
-    }
+    int32_t nInteractGUID = pUnit->uSideData.pServerSide.dwInteractGUID;
+    eD2UnitType eInteractType = pUnit->uSideData.pServerSide.dwInteractType;
+    if (pUnit->uSideData.pServerSide.bInteracting) {
+      D2UnitStrc* pInteractedUnit = FindUnitFromTable(pGame, eInteractType, nInteractGUID);
+      if (pInteractedUnit) {
+        switch (pInteractedUnit->eUnitType) {
+          case UNIT_MONSTER:
+            D2Game::Monster::MonsterAI::FreeSpecificAiForUnit(pGame, pUnit, !pInteractedUnit->pUnitData.pUnitDataMonster ? nullptr : pInteractedUnit->pUnitData.pUnitDataMonster->pMonsterAi);
+            sunitproxy::SUNITPROXY_RemovePlayerFromNpc(pGame, pUnit, pInteractedUnit);
+            break;
 
-    D2UnitStrc* pInteractedUnit = FindUnitFromTable(pGame, pUnit->uSideData.pServerSide.dwInteractType, pUnit->uSideData.pServerSide.dwInteractGUID);
-    if (!pInteractedUnit) {
-      return;
-    }
-
-    switch (pInteractedUnit->eUnitType) {
-      case UNIT_MONSTER:
-        {
-          pMonsterAi = pInteractedUnit->pUnitData.pUnitDataMonster ? pInteractedUnit->pUnitData.pUnitDataMonster->pMonsterAi : 0;
-
-          D2Game::Monster::MonsterAI::FreeSpecificAiForUnit(pGame, pUnit, pMonsterAi);
-          sunitproxy::SUNITPROXY_RemovePlayerFromNpc(pGame, pUnit, pInteractedUnit);
-          break;
+          case UNIT_OBJECT:
+            Objects::ObjectsMode::OBJMODE_OnWaypointFinish(pGame, pInteractedUnit);
+            break;
         }
-      case UNIT_OBJECT:
-        {
-          Objects::ObjectsMode::OBJMODE_OnWaypointFinish(pGame, pInteractedUnit);
-          pUnit->uSideData.pServerSide.bInteracting = 0;
-          pUnit->uSideData.pServerSide.dwInteractType = UNIT_COUNT;
-          pUnit->uSideData.pServerSide.dwInteractGUID = -1;
-          return;
-        }
-    }
 
-    pUnit->uSideData.pServerSide.bInteracting = 0;
-    pUnit->uSideData.pServerSide.dwInteractType = UNIT_COUNT;
-    pUnit->uSideData.pServerSide.dwInteractGUID = -1;
+        pUnit->uSideData.pServerSide.dwInteractGUID = -1;
+        pUnit->uSideData.pServerSide.dwInteractType = UNIT_COUNT;
+        pUnit->uSideData.pServerSide.bInteracting = 0;
+      }
+    }
 }
 
 // 1.14d mac: 00277c20

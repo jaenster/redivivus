@@ -382,17 +382,17 @@ BOOL __fastcall SKILLAMA_SrvStFn10_LightningStrike(::SGAMEDATA * pGame, D2UnitSt
 
 // 1.14d mac: 00246bfe
 uint32_t __fastcall SKILLAMZ_AuraCallback_InnerSight_SlowMissiles(D2SkillCallbackContextStrc * pContext, D2UnitStrc * pTargetUnit) {
+    eD2Skills* pSkillParamArr = (eD2Skills*)pContext->pCallbackArg;
     D2StateExArgStrc sStateArg;
     memset(&sStateArg, 0, sizeof(sStateArg));
     sStateArg.pUnit = pContext->pUnit;
-    eD2Skills* pSkillParamArr = (eD2Skills*)pContext->pCallbackArg;
-    sStateArg.eSkill = *pSkillParamArr;
+    sStateArg.pTarget = pTargetUnit;
+    sStateArg.eSkill = pSkillParamArr[0];
     sStateArg.nSkillLvl = pSkillParamArr[1];
     sStateArg.nDurationInFrames = pSkillParamArr[2];
     sStateArg.eStat = pSkillParamArr[4];
     sStateArg.nSkillCalc = pSkillParamArr[5];
     sStateArg.eAuraState = pSkillParamArr[3];
-    sStateArg.pTarget = pTargetUnit;
     SkillsServer::SetStateWithExpiryTime(&sStateArg);
     return 1;
 }

@@ -462,23 +462,26 @@ void __fastcall Q02_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q2.cpp
 // 1.14d mac: 002186d8
 void __fastcall Q02_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    int32_t nOldLevel;
-    nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
-    if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x11 && pQuestData->bIsNotIntroduction == '\x01') {
-      bool bStateFlagLow;
-      bStateFlagLow = pQuestData->nStateFlag < 3;
-      if (bStateFlagLow) {
+    int32_t nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
+    if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x11 && pQuestData->bIsNotIntroduction == 1) {
+      bool bStateUpdated = false;
+      if (pQuestData->nStateFlag < 3) {
         QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q2.cpp", 0x1e9);
         pQuestData->nQuestPacketFlags = '\0';
+        bStateUpdated = true;
       }
+
       if (pQuestData->nStateFlagPrev == 1 || !pQuestData->nStateFlagPrev) {
         QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q02_NotifyQuestStateToPlayer, 1);
-        goto sync_quest_step;
+        bStateUpdated = true;
       }
-      if (bStateFlagLow) {
-        goto sync_quest_step;
+
+      if (bStateUpdated) {
+        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q02_SyncQuestStepToPlayer);
+        return;
       }
     }
+
     if (nOldLevel != 1) {
       return;
     }
@@ -488,23 +491,16 @@ void __fastcall Q02_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
       return;
     }
 
-    ::SGAMEDATA* pGame;
-    pGame = pQuestArgs->pGame;
-    D2BitBufferStrc* pBitBuffer;
-    pBitBuffer = GetQuestBitBufferInline(pGame, pQuestArgs->pPlayer);
-    BOOL bQuestState;
-    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    if (bQuestState == 1) {
-      return;
-    }
-
-    /* GetQuestState(QUESTSTATE_RewardAwaits=1): skip if reward already pending */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
-    if (bQuestState == 1) {
-      return;
+    {
+      D2UnitStrc* pPlayer = pQuestArgs->pPlayer;
+      ::SGAMEDATA* pGame = pQuestArgs->pGame;
+      D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pPlayer)->pQuestRecord[pGame->nDifficulty];
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed) == 1 || D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits) == 1) {
+        return;
+      }
     }
 
     QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q2.cpp", 0x207);
-    sync_quest_step:
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q02_SyncQuestStepToPlayer);
 }
 

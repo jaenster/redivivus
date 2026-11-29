@@ -2379,9 +2379,7 @@ static int32_t __stdcall OBJECT_RollAndDispatchPopulateFn(::SGAMEDATA * pGame, D
 
 // Populates special objects for one room during level generation. Skips rooms that already have a waypoint, are outdoors-bordered, or are in town. Lazily initialises the per-level object RNG's room count on first call. Increments the room counter (pad_0x4) and, if the room's populate-fn pointer is set, calls OBJECT_RollAndDispatchPopulateFn; returns 1 on success, 0 otherwise.
 static BOOL __stdcall OBJECT_PopulateRoomSpecialObjects(::SGAMEDATA * pGame, D2LevelsTxt * pLevelsTxt, D2RoomStrc * pRoom) {
-    int32_t nPopResult;
-    BOOL bResult = D2Common::DUNGEON::Dungeon::HasWaypoint(pRoom);
-    if (bResult) {
+    if (D2Common::DUNGEON::Dungeon::HasWaypoint(pRoom)) {
       return 0;
     }
 
@@ -2391,31 +2389,31 @@ static BOOL __stdcall OBJECT_PopulateRoomSpecialObjects(::SGAMEDATA * pGame, D2L
       return 0;
     }
 
-    bResult = D2Common::DUNGEON::Dungeon::DRLGROOM_HasOutdoorBorder(pRoom);
-    if (!(!bResult && (int)eLevelId < D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize)) {
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_HasOutdoorBorder(pRoom)) {
       return 0;
     }
 
-    bResult = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (bResult) {
+    if ((int)eLevelId >= D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
       return 0;
     }
+
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+      return 0;
+    }
+
     if (pObjRng->nLevelRooms == 0x7fffffff) {
-      nPopResult = D2Common::DUNGEON::Dungeon::GetNumberOfPopulatedRoomsInLevel(pGame->pAct[pObjRng->nAct], eLevelId);
-      pObjRng->nLevelRooms = nPopResult;
+      pObjRng->nLevelRooms = D2Common::DUNGEON::Dungeon::GetNumberOfPopulatedRoomsInLevel(pGame->pAct[pObjRng->nAct], eLevelId);
     }
 
-    pObjRng->pad_0x4++;
-    if (!pLevelsTxt->Themes) {
-      return 1;
+    pObjRng->pad_0x4 += 1;
+
+    if (pLevelsTxt->Themes) {
+      if (OBJECT_RollAndDispatchPopulateFn(pGame, pRoom, pLevelsTxt->Themes, pObjRng) == 1) {
+        return 0;
+      }
     }
 
-    nPopResult = OBJECT_RollAndDispatchPopulateFn(pGame, pRoom, pLevelsTxt->Themes, pObjRng);
-    if (nPopResult != 1) {
-      return 1;
-    }
-
-    return 0;
+    return 1;
 }
 
 // Populates a room with objects drawn from the level's ObjGrp/ObjPrb table entries. For each of up to 8 group slots, rolls the room seed, checks spawn density constraints, then picks one object from the group's weighted probability list and invokes its PopulateFn dispatch (via OBJECTSPOPULATEFN table). Falls through special-object population first via OBJECT_PopulateRoomSpecialObjects.

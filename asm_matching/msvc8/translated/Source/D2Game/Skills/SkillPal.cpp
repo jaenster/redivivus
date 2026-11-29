@@ -860,18 +860,30 @@ BOOL __fastcall Skills_SrvDoFunc_067_Charge(::SGAMEDATA * pGame, D2UnitStrc * pU
     return 1;
 }
 
+static inline uint32_t RollSeedInline(D2SeedStrc * pSeed, int nRange) {
+    if (nRange <= 0) {
+      return 0;
+    }
+
+    if (nRange & (nRange - 1)) {
+      uint64_t nSeed = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + pSeed->nSeedHigh;
+      pSeed->nSeedHigh = (uint32_t)(nSeed >> 32);
+      pSeed->nSeedLow = (uint32_t)nSeed;
+      return (uint32_t)nSeed % nRange;
+    }
+
+    uint64_t nSeed = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + pSeed->nSeedHigh;
+    pSeed->nSeedLow = (uint32_t)nSeed;
+    pSeed->nSeedHigh = (uint32_t)(nSeed >> 32);
+    return (uint32_t)nSeed & (nRange - 1);
+}
+
 // Rolls a random physical damage value for pUnit scaled by 256. Reads min/max damage stats from the active weapon (main-hand or off-hand via INVENTORY_GetWeaponHandedness, or bare-hand stats if no weapon). Uses the unit's seed for the RNG roll. Returns the resulting damage value (fixed-point *256).
 static int32_t SKILLPAL_RollRandomDamage(D2UnitStrc * pUnit) {
     int nMinDmg;
     int nMaxDmg;
-    uint32_t nRange;
-    uint64_t nSeedHigh;
-    uint32_t nSeedLowOld;
-    D2SeedStrc newSeed;
-    D2UnitStrc* pActiveWeapon = PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit);
-    if (pActiveWeapon) {
-      nMinDmg = D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pUnit->pInventory);
-      if (nMinDmg == 2) {
+    if (PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit)) {
+      if (D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pUnit->pInventory) == 2) {
         nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
         nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
       } else {
@@ -890,32 +902,17 @@ static int32_t SKILLPAL_RollRandomDamage(D2UnitStrc * pUnit) {
       }
     }
 
-    nMinDmg *= 0x100;
-    nMaxDmg *= 0x100;
+    nMinDmg <<= 8;
+    nMaxDmg <<= 8;
     if (nMinDmg < 1) {
       nMinDmg = 0x100;
     }
+
     if (nMaxDmg <= nMinDmg) {
       nMaxDmg = nMinDmg + 0x100;
     }
 
-    nRange = nMaxDmg - nMinDmg;
-    if ((int)nRange <= 0) {
-      return nMinDmg;
-    }
-
-    nSeedLowOld = pUnit->sSeed.nSeedLow;
-    nSeedHigh = (uint64_t)pUnit->sSeed.nSeedHigh;
-    if (nRange & nRange - 1) {
-      newSeed = (D2SeedStrc)((uint64_t)nSeedLowOld * 0x6ac690c5 + nSeedHigh);
-      pUnit->sSeed.nSeedHigh = newSeed.nSeedHigh;
-      pUnit->sSeed.nSeedLow = newSeed.nSeedLow;
-      return (int)(newSeed.nSeedLow % nRange) + nMinDmg;
-    }
-
-    newSeed = (D2SeedStrc)((uint64_t)nSeedLowOld * 0x6ac690c5 + nSeedHigh);
-    pUnit->sSeed = newSeed;
-    return (nRange - 1 & newSeed.nSeedLow) + nMinDmg;
+    return RollSeedInline(&pUnit->sSeed, nMaxDmg - nMinDmg) + nMinDmg;
 }
 
 // Server strike function for Paladin skill index 35 (Zeal-tier elemental strike). Performs a to-hit check against the current skill target, then calculates fire, cold, and lightning damage from skill calc[0..2], applies passive elemental mastery bonuses to each element, cycles the hit-class through three states (0x20/0x30/0x40) via SKILL_GetParam1/SetParam1, and calls DAMAGE_CalculateAndApplyDamage.
@@ -1508,62 +1505,71 @@ BOOL __fastcall SKILLPAL_ApplyRedemptionEffect(::SGAMEDATA * pGame, D2UnitStrc *
     return 1;
 }
 
+static inline D2SkillsTxt * GetSkillsTxtInline(eD2Skills eSkill) {
+    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill];
+    }
+
+    return nullptr;
+}
+
+
+static inline BOOL ApplyRedemptionInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCorpse, eD2Skills eSkill, int32_t nSkillLvl, BOOL bSkipChanceRoll) {
+    D2SkillsTxt* pSkillsTxt = GetSkillsTxtInline(eSkill);
+    if (!pSkillsTxt) {
+      return 0;
+    }
+
+    if (!pCorpse) {
+      return 0;
+    }
+
+    if (!D2Common::Skills::SKILLS_IsSelectableCorpse3(pCorpse)) {
+      return 0;
+    }
+
+    if (!bSkipChanceRoll) {
+      int nChance = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
+      if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) >= nChance) {
+        return 0;
+      }
+    }
+
+    int nLifeBonus = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl) << 8;
+    int nMaxLife = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+    int nNewHp = nLifeBonus + D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    if (nMaxLife < nNewHp) {
+      nNewHp = nMaxLife;
+    }
+
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nNewHp, 0);
+    int nManaBonus = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[2], eSkill, nSkillLvl) << 8;
+    int nMaxMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
+    int nNewMana = nManaBonus + D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    if (nMaxMana < nNewMana) {
+      nNewMana = nMaxMana;
+    }
+
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nNewMana, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pCorpse, STATE_redeemed, 1);
+    pCorpse->eUnitFlags &= ~(UNITFLAG_TARGETABLE | UNITFLAG_CANBEATTACKED);
+    return 1;
+}
+
 // Redemption skill unit-iterator callback. For each pUnit corpse: checks it is a selectable corpse, rolls a chance against calc[0] using the caster's seed; on success heals the caster by calc[1] life and calc[2] mana (capped to txt max), sets STATE_redeemed on the corpse, clears its CANBEATTACKED/TARGETABLE flags, and increments the redemption counter in the callback args. Returns 1 if redeemed.
 // Only reference: pushed in Skills_SrvDoFunc_082_Redemption (0x005d100e).
 // 1.14d mac: 00276341
 uint32_t __fastcall SKILLPAL_AuraCallback_Redemption(D2SkillCallbackContextStrc * pContext, D2UnitStrc * pUnit) {
-    eD2Skills* pSkillCallbackArgs = (eD2Skills*)pContext->pCallbackArg;
-    eD2Skills eSkill = *pSkillCallbackArgs;
+    D2SkillHitCountArgStrc* pArgs = (D2SkillHitCountArgStrc*)pContext->pCallbackArg;
     D2UnitStrc* pCasterUnit = pContext->pUnit;
-    int32_t nSkillLvl = pSkillCallbackArgs[1];
-    if ((int)eSkill < 0) {
-      return 0;
-    }
-    if (!((int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
-      return 0;
-    }
-
-    D2SkillsTxt* pSkillRecord = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
-    if (!pSkillRecord) {
-      return 0;
-    }
-    if (!pUnit) {
-      return 0;
+    int32_t nSkillLvl = pArgs->nSkillLvl;
+    eD2Skills eSkill = pArgs->eSkill;
+    BOOL bResult = ApplyRedemptionInline(pContext->pGame, pCasterUnit, pUnit, eSkill, nSkillLvl, 0);
+    if (bResult) {
+      ++pArgs->nHitCount;
     }
 
-    int nStatVal = D2Common::Skills::SKILLS_IsSelectableCorpse3(pUnit);
-    if (!nStatVal) {
-      return 0;
-    }
-
-    int32_t nCalcVal = D2Common::Skills::D2GetSkillCalc(pCasterUnit, pSkillRecord->calc[0], eSkill, nSkillLvl);
-    uint32_t uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pCasterUnit->sSeed, 100);
-    if ((int)uRandPct >= nCalcVal) {
-      return 0;
-    }
-
-    nCalcVal = D2Common::Skills::D2GetSkillCalc(pCasterUnit, pSkillRecord->calc[1], eSkill, nSkillLvl);
-    int32_t nMaxVal = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pCasterUnit);
-    nStatVal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCasterUnit, UNITSTAT_hitpoints, 0);
-    nStatVal += nCalcVal * 0x100;
-    if (nMaxVal < nStatVal) {
-      nStatVal = nMaxVal;
-    }
-
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pCasterUnit, UNITSTAT_hitpoints, nStatVal, 0);
-    nCalcVal = D2Common::Skills::D2GetSkillCalc(pCasterUnit, pSkillRecord->calc[2], eSkill, nSkillLvl);
-    nMaxVal = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pCasterUnit);
-    nStatVal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCasterUnit, UNITSTAT_mana, 0);
-    nStatVal += nCalcVal * 0x100;
-    if (nMaxVal < nStatVal) {
-      nStatVal = nMaxVal;
-    }
-
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pCasterUnit, UNITSTAT_mana, nStatVal, 0);
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_redeemed, 1);
-    pUnit->eUnitFlags &= ~(UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
-    pSkillCallbackArgs[2] += SKILL_Kick;
-    return 1;
+    return bResult;
 }
 
 // Server-side do-function for Paladin skill Holy Shock (skill 82). Validates the skill record's aurastate, calculates mana cost and delay interval, iterates passivestat/passivecalc pairs to build self-buff arrays, then broadcasts SKILLPAL_ApplyAuraStateToTarget to all units in range via SKILLS_InvokeCallbackNoTarget. Outside town, applies lightning damage to enemies in the aura radius via SKILLS_ApplyAreaEffect. Deducts mana from player casters and manages the nomanaregen state.

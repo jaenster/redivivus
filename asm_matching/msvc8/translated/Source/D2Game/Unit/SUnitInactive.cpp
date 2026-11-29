@@ -166,39 +166,32 @@ static void SUNITINACTIVE_FreeInactiveMonster(::SGAMEDATA * pGame, D2InactiveMon
 
 // @sourcefile .\UNIT\SUnitInactive.cpp
 static void __stdcall SUNITINACTIVE_FindAndRemoveInactiveUnitsByRoom(D2InactiveUnitRecordStrc * * ppInactiveUnits, D2InactiveItemRecordStrc * * ppInactiveItems, D2RoomStrc * pRoom, ::SGAMEDATA * pGame) {
+    *ppInactiveUnits = nullptr;
+    *ppInactiveItems = nullptr;
+    int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
     D2DrlgRoomCoordsStrc sRoomCoords;
-    *ppInactiveUnits = 0;
-    *ppInactiveItems = 0;
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-    D2InactiveUnitListStrc* pMemoryToFree = pGame->pInactiveUnitList[neAct];
-    D2InactiveUnitListStrc* pPrevNode = 0;
-    if (!pMemoryToFree) {
-      return;
-    }
 
-    while (sRoomCoords.dwXStart <= pMemoryToFree->nX) {
-      D2InactiveUnitListStrc** pNextLink;
-      if (sRoomCoords.dwXStart == pMemoryToFree->nX && sRoomCoords.dwYStart == pMemoryToFree->nY) {
-        if (pPrevNode) {
-          pPrevNode->pNext = pMemoryToFree->pNext;
+    D2InactiveUnitListStrc* pPrevious = nullptr;
+    for (D2InactiveUnitListStrc* pList = pGame->pInactiveUnitList[nAct]; pList; pList = pList->pNext) {
+      if (sRoomCoords.dwXStart > pList->nX) {
+        return;
+      }
+
+      if (sRoomCoords.dwXStart == pList->nX && sRoomCoords.dwYStart == pList->nY) {
+        if (pPrevious) {
+          pPrevious->pNext = pList->pNext;
         } else {
-          pGame->pInactiveUnitList[neAct] = pMemoryToFree->pNext;
+          pGame->pInactiveUnitList[nAct] = pList->pNext;
         }
 
-        *ppInactiveUnits = pMemoryToFree->pInactiveUnits;
-        *ppInactiveItems = pMemoryToFree->pInactiveItems;
-        D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree, ".\\UNIT\\SUnitInactive.cpp", 0xb6);
+        *ppInactiveUnits = pList->pInactiveUnits;
+        *ppInactiveItems = pList->pInactiveItems;
+        D2_FREE_POOL_AT(pGame->pMemoryPool, pList, ".\\UNIT\\SUnitInactive.cpp", 0xb6);
         return;
       }
 
-      pNextLink = &pMemoryToFree->pNext;
-      pPrevNode = pMemoryToFree;
-      pMemoryToFree = *pNextLink;
-      if (!*pNextLink) {
-        return;
-      }
+      pPrevious = pList;
     }
 }
 
@@ -365,59 +358,51 @@ static void SUNITINACTIVE_FreeInactiveMonsterList(::SGAMEDATA * pGame, D2Inactiv
 // @sourcefile .\UNIT\SUnitInactive.cpp
 // 1.14d mac: 00283887
 static D2InactiveUnitListStrc * __stdcall SUNITINACTIVE_AllocOrFindInactiveList(::SGAMEDATA * pGame, int32_t nAct, int32_t nY, int32_t bCreate, int32_t x) {
-    D2InactiveUnitListStrc* pNextList;
-    pNextList = pGame->pInactiveUnitList[nAct];
-    bool bFoundExact;
-    bFoundExact = false;
-    D2InactiveUnitListStrc* pPrevList;
-    pPrevList = 0;
-    if (pNextList) {
-      D2InactiveUnitListStrc* pCurList;
-      while (true) {
-        pCurList = pNextList;
-        if (!(x != pCurList->nX || nY != pCurList->nY)) {
-          break;
-        }
-        if (pCurList->nX < x || (pNextList = pCurList->pNext , pPrevList = pCurList , !pNextList)) {
-          goto return_or_insert;
-        }
+    BOOL bFound = FALSE;
+    D2InactiveUnitListStrc* pCurrent = pGame->pInactiveUnitList[nAct];
+    D2InactiveUnitListStrc* pPrevious = nullptr;
+    while (pCurrent) {
+      if (x == pCurrent->nX && nY == pCurrent->nY) {
+        bFound = TRUE;
+        break;
       }
 
-      bFoundExact = true;
+      if (x > pCurrent->nX) {
+        break;
+      }
+
+      pPrevious = pCurrent;
+      pCurrent = pCurrent->pNext;
     }
 
-    return_or_insert:
     if (!bCreate) {
-      return bFoundExact ? (D2InactiveUnitListStrc*)pNextList : nullptr;
-    }
-    D2InactiveUnitListStrc* pResultList = pNextList;
-    if (bFoundExact) {
-      return pResultList;
+      return bFound ? pCurrent : nullptr;
     }
 
-    pResultList = D2_NEW_POOL_AT(pGame->pMemoryPool, D2InactiveUnitListStrc, ".\\UNIT\\SUnitInactive.cpp", 0x424);
-    pResultList->pInactiveItems = 0;
-    pResultList->pInactiveMonsters = 0;
-    pResultList->pInactiveUnits = 0;
-    pResultList->nX = x;
-    pResultList->nY = nY;
-    pResultList->pNext = pNextList;
-    if (pPrevList) {
-      pPrevList->pNext = pResultList;
-      return pResultList;
+    if (!bFound) {
+      D2InactiveUnitListStrc* pNew = D2_NEW_POOL_AT(pGame->pMemoryPool, D2InactiveUnitListStrc, ".\\UNIT\\SUnitInactive.cpp", 0x424);
+      memset(&pNew->pInactiveItems, 0, sizeof(pNew->pInactiveItems) + sizeof(pNew->pInactiveMonsters) + sizeof(pNew->pInactiveUnits));
+      pNew->nX = x;
+      pNew->nY = nY;
+      pNew->pNext = pCurrent;
+      if (pPrevious) {
+        pPrevious->pNext = pNew;
+      } else {
+        pGame->pInactiveUnitList[nAct] = pNew;
+      }
+
+      pCurrent = pNew;
     }
 
-    pGame->pInactiveUnitList[nAct] = pResultList;
-    return pResultList;
+    return pCurrent;
 }
 
 // 1.14d mac: 002839fb
 static void __stdcall SUNITINACTIVE_AllocInactiveListForRoom(::SGAMEDATA * pGame, int32_t bCreate, D2RoomStrc * pRoom) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
-    SUNITINACTIVE_AllocOrFindInactiveList(pGame, (uint32_t)eActNo, sRoomCoords.dwYStart, bCreate, sRoomCoords.dwXStart);
+    int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+    SUNITINACTIVE_AllocOrFindInactiveList(pGame, nAct, sRoomCoords.dwYStart, bCreate, sRoomCoords.dwXStart);
 }
 
 // Restores a monster's AI/quest state when re-activating it from an inactive (saved/persisted) record. Reads the MonStats line by pnParam[1]; for NPC/interact/inTown monsters (re)creates AI command 10 and seeds its args from the inactive record's nAiArgument/nAiArgument2, and transfers the saved map-AI file via DRLGPRESET_TakeFileFromDrlgMap. Special-cases certain class ids (0x10b/0xf3, super-unique boss flag, plus BaseId 0x44/0x21f via SetAiArgument, and 0x137/0x138 byte fields) to re-apply per-monster AI arguments, and patches monster state flags when the AI-argument pointer equals the DEADEAD sentinel. pnParam is the monster D2UnitStrc.
@@ -1012,53 +997,45 @@ static void __stdcall SUNITINACTIVE_RoomInitMonsters(::SGAMEDATA * pGame, D2Room
 // Returns 1 if a monster of class nParam is dead at the given subtile coordinates. First searches live units in the best nearby room for mode-0/death state; then searches the inactive monster record list (flag bit 2 = dead) for the coordinate bucket. Returns 0 if not found. Halts on null pGame/pRoom or zero coordinates.
 // 1.14d mac: 002836a0
 BOOL __fastcall SUNITINACTIVE_CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId) {
-    eAct eActNo;
-    bool bIsDead;
-    D2RoomStrc* pFoundRoom;
-    eD2LevelId eLevelId;
-    D2InactiveUnitListStrc* pInactiveList;
-    BOOL BVar1;
-    D2InactiveMonsterRecordStrc* pInactiveMonster;
-    D2UnitStrc* pUnit;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6da);
       exit(-1);
-    } else if (!pRoom) {
+    }
+
+    if (!pRoom) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6db);
       exit(-1);
-    } else {
-      if (!(nPosX && nPosY)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dc);
-        exit(-1);
-      }
-
-      pFoundRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nPosX, nPosY);
-      eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-      eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
-      if (pFoundRoom || (pFoundRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[eActNo], nPosX, nPosY) , pFoundRoom != 0)) {
-        for (pUnit = pFoundRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-          if (pUnit->eUnitType == UNIT_MONSTER && pUnit->nClassId == nClassId) {
-            BVar1 = SUnit::CheckForModeZeroDeath(pUnit);
-            if (BVar1) {
-              return 1;
-            }
-          }
-        }
-      }
-
-      pInactiveList = SUNITINACTIVE_AllocOrFindInactiveList(pGame, (uint32_t)eActNo, nPosY, 0, nPosX);
-      if (!pInactiveList) {
-        return 0;
-      }
-
-      for (pInactiveMonster = pInactiveList->pInactiveMonsters; pInactiveMonster; pInactiveMonster = pInactiveMonster->pNext) {
-        if (pInactiveMonster->nClassId == nClassId && pInactiveMonster->nTypeFlags & 4) {
-          return 1;
-        }
-      }
-
-      return 0;
     }
+
+    if (!(nPosX && nPosY)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dc);
+      exit(-1);
+    }
+
+    D2RoomStrc* pTargetRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nPosX, nPosY);
+    int nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+    if (!pTargetRoom) {
+      pTargetRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[nAct], nPosX, nPosY);
+    }
+
+    if (pTargetRoom) {
+      for (D2UnitStrc* pUnit = pTargetRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+        if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->nClassId == nClassId && SUnit::CheckForModeZeroDeath(pUnit)) {
+          return TRUE;
+        }
+      }
+    }
+
+    D2InactiveUnitListStrc* pInactiveList = SUNITINACTIVE_AllocOrFindInactiveList(pGame, nAct, nPosY, 0, nPosX);
+    if (pInactiveList) {
+      for (D2InactiveMonsterRecordStrc* pInactiveMonster = pInactiveList->pInactiveMonsters; pInactiveMonster; pInactiveMonster = pInactiveMonster->pNext) {
+        if (pInactiveMonster->nClassId == nClassId && (pInactiveMonster->nTypeFlags & 4)) {
+          return TRUE;
+        }
+      }
+    }
+
+    return FALSE;
 }
 
 // @sourcefile .\UNIT\SUnitInactive.cpp

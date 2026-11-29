@@ -1958,7 +1958,15 @@ BOOL __fastcall ITEMEVENT_ChanceToDimVision(::SGAMEDATA * pGame, uint32_t nUnitE
 
 // 1.14d mac: 002597f3
 BOOL __fastcall ITEMEVENT_DamageToMana(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER && pDamage && pDamage->dwDmgTotal > 0)) {
+    if (!pUnit || GetTypeInline(pUnit) != UNIT_PLAYER) {
+      return 0;
+    }
+
+    if (!pDamage) {
+      return 0;
+    }
+
+    if (pDamage->dwDmgTotal <= 0) {
       return 0;
     }
 
@@ -1967,19 +1975,15 @@ BOOL __fastcall ITEMEVENT_DamageToMana(::SGAMEDATA * pGame, uint32_t nUnitEvent,
       return 0;
     }
 
-    uint32_t nMaxMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
+    int nMaxMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
     int nCurMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-    if (nCurMana >= (int)nMaxMana) {
+    if (nCurMana >= nMaxMana) {
       return 0;
     }
 
-    nStatPct = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pDamage->dwDmgTotal, nStatPct, 100);
-    uint32_t nNewMana = nStatPct + nCurMana <= 0 ? 0 : nStatPct + nCurMana;
-    if ((int)nNewMana < (int)nMaxMana) {
-      nMaxMana = nNewMana;
-    }
-
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nMaxMana, 0);
+    int nNewMana = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pDamage->dwDmgTotal, nStatPct, 100) + nCurMana;
+    nNewMana = nNewMana > 0 ? nNewMana : 0;
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nNewMana < nMaxMana ? nNewMana : nMaxMana, 0);
     D2Common::Units::SetOverlay(pUnit, 0x98, 0);
     return 1;
 }
@@ -2392,26 +2396,29 @@ BOOL __fastcall ITEMEVENT_SkillOnGetHit(::SGAMEDATA * pGame, uint32_t nUnitEvent
       return 0;
     }
 
-    uint32_t eSkillLevel = (uint16_t)(D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask & eSkill);
-    eD2Skills eProcSkill = (int)(uint16_t)eSkill >> D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits);
-    if (!(pDamage && pDamage->wResultFlags & 4)) {
+    int nLayer = (uint16_t)eSkill;
+    eD2Skills eProcSkill = nLayer >> D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits);
+    int nProcSkillLevel = nLayer & D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask;
+    if (!pDamage) {
       return 0;
     }
 
-    uint32_t nRandRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, 100);
-    D2SkillsTxt* pSkillsTxt = !((int)nRandRoll >= nProcChance) ? D2Common::Skills::TXT_Skills_GetLine(eProcSkill) : 0;
-    if (!pSkillsTxt) {
+    if (!(pDamage->wResultFlags & 4)) {
       return 0;
     }
 
-    nProcChance = 0;
+    if ((int)D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, 100) >= nProcChance) {
+      return 0;
+    }
+
+    if (!D2Common::Skills::TXT_Skills_GetLine(eProcSkill)) {
+      return 0;
+    }
+
     if (!pTarget) {
-      uint32_t nCastX;
-      nRandRoll = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
-      nCastX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
-      Monster::AI::MONSTERAI_CastItemEffectSkill(pUnit, eProcSkill, eSkillLevel, nCastX, nRandRoll, nProcChance);
+      Monster::AI::MONSTERAI_CastItemEffectSkill(pUnit, eProcSkill, nProcSkillLevel, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath), 0);
     } else {
-      Monster::AI::SKILL_CastOnTargetUnit(pUnit, eProcSkill, eSkillLevel, pTarget, 0);
+      Monster::AI::SKILL_CastOnTargetUnit(pUnit, eProcSkill, nProcSkillLevel, pTarget, 0);
     }
 
     return 1;

@@ -165,6 +165,27 @@ static BOOL __stdcall QUEST_AttachToUnit(::SGAMEDATA * pGame, D2QuestDataStrc * 
     return 1;
 }
 
+// GetQuestDataByQuestNoInternal as its callers expanded it.
+static D2_FORCEINLINE D2QuestDataStrc * GetQuestDataInline(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal) {
+    D2QuestControlStrc* pQuestControl = pGame->pQuestControl;
+    if ((int)eQuestNoInternal < 0) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
+      exit(-1);
+    }
+
+    if (!pQuestControl) {
+      return nullptr;
+    }
+
+    for (D2QuestDataStrc* pQuestData = pQuestControl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
+      if (pQuestData->nQuestNoInternal == eQuestNoInternal) {
+        return pQuestData;
+      }
+    }
+
+    return nullptr;
+}
+
 // 1.14d mac: 0021326f
 D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal) {
     D2QuestDataStrc* pQuestData;
@@ -187,11 +208,13 @@ D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, 
 }
 
 int * __fastcall Unreferenced_00543690(intptr_t param_1, int param_2) {
-    int** ppNode; // list node {int* pEntry; node* pNext}
-    int* piVar2;
-    for (ppNode = *(int***)(param_1 + 0x74); ppNode && (piVar2 = ppNode[0] , piVar2 != 0); ppNode = (int**)ppNode[1]) {
-      if (*piVar2 == param_2) {
-        return piVar2;
+    for (int** ppNode = *(int***)(param_1 + 0x74); ppNode; ppNode = (int**)ppNode[1]) {
+      if (!ppNode[0]) {
+        break;
+      }
+
+      if (*ppNode[0] == param_2) {
+        return ppNode[0];
       }
     }
 
@@ -463,73 +486,32 @@ void __fastcall QUEST_OnPlayerEnteredArea(::SGAMEDATA * pGame, int32_t ePrevious
 // Quest system hook called when a player disconnects. Iterates all items in the player's inventory looking for carried quest items (pItemTxt-&gt;bQuest != 0); for each found quest item fires fpQuestStateHandler[9] (the disconnect event handler) of the matching quest data node, validating the callback pointer with IsBadCodePtr first (halts on bad ptr). After the item loop, broadcasts quest event 10 (QUEST_EVENT_DISCONNECT_POST) to all quests via QUEST_DispatchBroadcast.
 // 1.14d mac: 00213bf6
 void __fastcall QUEST_OnPlayerDisconnect(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
-    QUESTCALLBACKFN lpfn;
-    D2UnitStrc* pNextItem;
-    D2UnitStrc* pCarriedItem;
-    uint32_t nItemClassId;
-    D2ItemsTxt* pItemTxt;
-    BOOL bIsBadPtr;
-    eD2QuestsInternal eQuestNoInternal;
-    D2QuestDataStrc* pMatchedQuestData;
     D2QuestArgStrc questArg2;
     questArg2.pPlayer = pPlayer;
+    D2InventoryStrc* pInventory = pPlayer->pInventory;
     questArg2.pGame = pGame;
     questArg2.nEvent = 9;
-    D2UnitStrc* pUnit;
-    pUnit = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pPlayer->pInventory);
-    while (true) {
-      ::SGAMEDATA* pGameLocal;
-      pGameLocal = pGame;
-      do {
-        if (!pUnit) {
-          questArg2.nEvent = 10;
-          QUEST_DispatchBroadcast(true, '\0', &questArg2);
-          return;
-        }
-
-        pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pUnit);
-        pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pUnit);
-        if (!pCarriedItem) {
-          nItemClassId = -1;
-        } else {
-          nItemClassId = pCarriedItem->nClassId;
-        }
-
-        pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-        pUnit = pNextItem;
-      } while (!pItemTxt || !pItemTxt->bQuest);
-
-      eQuestNoInternal = pItemTxt->bQuest - QUESTINT_DenOfEvil;
-      if ((int)eQuestNoInternal < 0) {
-        break;
-      }
-      if (pGameLocal->pQuestControl) {
-        for (pMatchedQuestData = pGameLocal->pQuestControl->pQuestData; pMatchedQuestData; pMatchedQuestData = pMatchedQuestData->pPrev) {
-          if (pMatchedQuestData->nQuestNoInternal == eQuestNoInternal) {
-            goto fire_disconnect_handler;
-          }
-        }
-      }
-
-      pMatchedQuestData = 0;
-      fire_disconnect_handler:
-      questArg2.pTarget = pCarriedItem;
-      if (pMatchedQuestData) {
-        lpfn = pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9];
-        if (lpfn) {
-          /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)lpfn);
-          if (bIsBadPtr) {
+    D2UnitStrc* pNextItem;
+    for (D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pItem; pItem = pNextItem) {
+      pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem);
+      D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
+      D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pCarriedItem ? -1 : pCarriedItem->nClassId);
+      if (pItemTxt && pItemTxt->bQuest) {
+        D2QuestDataStrc* pMatchedQuestData = GetQuestDataInline(pGame, (eD2QuestsInternal)(pItemTxt->bQuest - 1));
+        questArg2.pTarget = pCarriedItem;
+        if (pMatchedQuestData && pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9]) {
+          if (IsBadCodePtr((FARPROC)pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9])) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2de);
             exit(-1);
           }
 
-          (*pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9])(pMatchedQuestData, &questArg2);
+          pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9](pMatchedQuestData, &questArg2);
         }
       }
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
-    exit(-1);
+    questArg2.nEvent = 10;
+    QUEST_DispatchBroadcast(true, '\0', &questArg2);
 }
 
 void __fastcall QUEST_OnUnitInteraction_Unused(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pUnit) {
@@ -1406,32 +1388,28 @@ void __fastcall Objects_InitFn23_LamEsenTome(D2ObjectInitFnArg * pInitArg) {
     exit(-1);
 }
 
-// 1.14d mac: 0021582d
-void __fastcall QUEST_CheckGoldenBirdDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2QuestDataStrc* pQuestData;
-    int nMonClassId;
-    D2RoomStrc* pRoom;
-    pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevel;
-    eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct eActNo;
-    eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    if (eActNo != ACT_III) {
-      return;
-    }
-    if (pGame->pQuestControl) {
-      for (pQuestData = pGame->pQuestControl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
-        if (pQuestData->nQuestNoInternal == QUESTINT_TheGoldenBird) {
-          goto check_drop_conditions;
-        }
-      }
+static inline D2MonStatsTxt * GetMonStatsTxtInline(int nMonClassId) {
+    if (nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonClassId];
     }
 
-    pQuestData = 0;
-    check_drop_conditions:
-    if (pUnit && (nMonClassId = pUnit->nClassId , nMonClassId >= 0) && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId && pQuestData && pQuestData->bIsNotIntroduction == '\x01' && nMonClassId != 0x197 && !(D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonClassId].aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6])) {
-      A3Q5::Q21_CheckGoldenBirdDropConditions(pQuestData, pUnit);
+    return nullptr;
+}
+
+// 1.14d mac: 0021582d
+void __fastcall QUEST_CheckGoldenBirdDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    if (D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit))) != ACT_III) {
       return;
+    }
+
+    D2QuestDataStrc* pQuestData = GetQuestDataInline(pGame, QUESTINT_TheGoldenBird);
+    if (!pUnit) {
+      return;
+    }
+
+    D2MonStatsTxt* pMonStatsTxt = GetMonStatsTxtInline(pUnit->nClassId);
+    if (pMonStatsTxt && pQuestData && pQuestData->bIsNotIntroduction == 1 && pUnit->nClassId != 0x197 && !(pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6])) {
+      A3Q5::Q21_CheckGoldenBirdDropConditions(pQuestData, pUnit);
     }
 }
 
@@ -1915,30 +1893,31 @@ BOOL __fastcall IsPortalFromDuriel(::SGAMEDATA * pGame, POINT * pPoint, eD2Level
 
 // 1.14d mac: 00216ad5
 BOOL __fastcall QUESTS_OpenQuestChest(D2ObjectOperateFnArg * pOperation) {
-    POINT sCoords;
-    D2UnitStrc* pObjectUnit = pOperation->sArg.pVictim;
-    if (pObjectUnit && pObjectUnit->eAnimMode.ePlayerMode != Death) {
-      return 0;
+    BOOL bCanOperate = 1;
+    if (pOperation->sArg.pVictim && pOperation->sArg.pVictim->eAnimMode.ePlayerMode != Death) {
+      bCanOperate = 0;
     }
 
-    D2Common::Units::GetCoords(pObjectUnit, &sCoords);
-    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
-    D2UnitStrc* pDVar1 = pOperation->sArg.pVictim;
-    if (pObjectsTxt->Mode[1]) {
-      ::SGAMEDATA* pGame;
-      D2Common::Units::ChangeAnimMode(pDVar1, 1);
-      pGame = pOperation->sArg.pGame;
-      GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
-    } else {
-      D2Common::Units::ChangeAnimMode(pDVar1, 2);
+    if (bCanOperate) {
+      POINT sCoords;
+      D2Common::Units::GetCoords(pOperation->sArg.pVictim, &sCoords);
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
+      if (pObjectsTxt->Mode[1]) {
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
+        GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pOperation->sArg.pGame->dwGameFrame, 0, 0);
+      } else {
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
+      }
+
+      D2UnitStrc* pObjectUnit = pOperation->sArg.pVictim;
+      if (pObjectUnit) {
+        pObjectUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+      }
+
+      return 1;
     }
 
-    pDVar1 = pOperation->sArg.pVictim;
-    if (pDVar1) {
-      pDVar1->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-    }
-
-    return 1;
+    return 0;
 }
 
 // @sourcefile .\QUESTS\QUESTS.CPP
@@ -2956,25 +2935,29 @@ void __fastcall QUEST_HellPortalActChange(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // 1.14d mac: 0023cbdc
 BOOL __fastcall Q32_CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnitFallback) {
-    D2ClientStrc* pClient;
-    uint32_t nRoomIndex;
-    D2RoomStrc** ppAdjacentRooms;
-    uint32_t nRoomCount;
-    D2UnitStrc* pIterUnit;
-    if (!pUnit && (pGame->nGameType != SGAMETYPE_SINGLEPLAYER || (pClient = GAME::Clients::GetFirstClientOfGame(pGame) , !pClient) || (pUnit = GAME::Clients::CLIENTS_GetControlUnit(pClient, 0) , !pUnit))) {
-      pUnit = pUnitFallback;
+    if (!pUnit) {
+      if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER) {
+        D2ClientStrc* pClient = GAME::Clients::GetFirstClientOfGame(pGame);
+        if (pClient) {
+          pUnit = GAME::Clients::CLIENTS_GetControlUnit(pClient, 0);
+        }
+      }
+
+      if (!pUnit) {
+        pUnit = pUnitFallback;
+      }
     }
 
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!pRoom) {
-      return 0;
-    }
-
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
-    for (nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
-      for (pIterUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
-        if (pIterUnit->eUnitType == UNIT_MONSTER && pIterUnit->nClassId == 0x1b2 && pIterUnit->eAnimMode.ePlayerMode == Kick) {
-          return 1;
+    D2RoomStrc** ppAdjacentRooms;
+    uint32_t nRoomCount;
+    if (pRoom) {
+      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
+      for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; ++nRoomIndex) {
+        for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
+          if ((!pIterUnit ? UNIT_COUNT : pIterUnit->eUnitType) == UNIT_MONSTER && (!pIterUnit ? -1 : pIterUnit->nClassId) == 0x1b2 && (!pIterUnit ? Death : pIterUnit->eAnimMode.ePlayerMode) == Kick) {
+            return 1;
+          }
         }
       }
     }
