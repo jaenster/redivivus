@@ -2126,6 +2126,17 @@ static void __stdcall QUEST_InitializeQuestDataStruct(::SGAMEDATA * pGame, uint3
     pQuestData->sQuestGUID.nPlayerCount = 0;
 }
 
+static D2_FORCEINLINE void InitQuestDataInline(D2QuestDataStrc * pQuestData, ::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal, uint8_t nAct) {
+    memset(pQuestData, 0, sizeof(*pQuestData));
+    pQuestData->nQuestNoInternal = eQuestNoInternal;
+    pQuestData->pGame = pGame;
+    pQuestData->bIsActive = 0;
+    pQuestData->nStateFlagPrev = 0;
+    pQuestData->bIsNotIntroduction = 1;
+    pQuestData->nAct = nAct;
+    pQuestData->sQuestGUID.nPlayerCount = 0;
+}
+
 // Builds the game's quest-state object graph at game creation. Allocates one 0xF8-byte D2QuestDataStrc per entry in aQuestInitDataExtended (the real act quests) and per entry in QuestInitDataSimple (sub-quests/QUESTINT_SimpleQuest1+), linking them into a singly-linked list via pPrev, stamping nAct/nQuestNoInternal/pGame and calling each entry's fpQuestInit/fpQuestData callback (validated with IsBadCodePtr). Then allocates the 0x24-byte D2QuestControlStrc head (pQuestData=list, fresh seed derived from the game seed with nSeedHigh=0x29A, a quest-flag BitBuffer) and stores it in pGame->pQuestControl. Halts via ERROR_UnrecoverableInternalError on a bad callback pointer.
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 00213579
@@ -2151,80 +2162,48 @@ void __fastcall AllocQuestControl(::SGAMEDATA * pGame) {
 }; D2_STATIC_GUARD(QuestInitDataSimple, "D2Game::Quests::QUESTS::AllocQuestControl::QuestInitDataSimple");
     static int nQuestDataSimpleSize = 0x4; D2_STATIC_GUARD(nQuestDataSimpleSize, "D2Game::Quests::QUESTS::AllocQuestControl::nQuestDataSimpleSize");
 
-    BOOL bBadCodePtr2;
-    uint32_t nSeedHigh;
-    D2QuestDataStrc* pQuestData;
-    D2QuestDataStrc* pQuestDataPrev;
-    uint8_t byActNo;
-    uint32_t lSeedCalc;
-    uint32_t nSimpleIdx;
-    int nSimpleAct;
-    eD2QuestsInternal nSimpleActNo;
-    D2QuestDataStrc* pMemory = 0;
-    int nIndex = 0;
-    if (nQuestDataExtendedSize > 0) {
-      BOOL bBadCodePtr;
-      pQuestData = 0;
-      do {
-        pMemory = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataStrc, ".\\QUESTS\\QUESTS.CPP", 0x195);
-        byActNo = (uint8_t)aQuestInitDataExtended[nIndex].nAct;
-        nSimpleActNo = aQuestInitDataExtended[nIndex].nQuestNoInternal;
-        memset(pMemory, 0, sizeof(*pMemory));
-        pMemory->pPrev = pQuestData;
-        pMemory->nQuestNoInternal = nSimpleActNo;
-        pMemory->pGame = pGame;
-        pMemory->bIsActive = '\0';
-        pMemory->nStateFlagPrev = 0;
-        pMemory->bIsNotIntroduction = '\x01';
-        pMemory->nAct = byActNo;
-        pMemory->sQuestGUID.nPlayerCount = 0;
-        if (aQuestInitDataExtended[nIndex].fpQuestInit) {
-          /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)aQuestInitDataExtended[nIndex].fpQuestInit);
-          if (bBadCodePtr) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x19b);
-            exit(-1);
-          }
-
-          aQuestInitDataExtended[nIndex].fpQuestInit(pMemory);
+    D2QuestDataStrc* pQuestDataPrev = nullptr;
+    D2QuestDataStrc* pQuestData = nullptr;
+    int nIndex;
+    for (nIndex = 0; nIndex < nQuestDataExtendedSize; ++nIndex) {
+      pQuestData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataStrc, ".\\QUESTS\\QUESTS.CPP", 0x195);
+      InitQuestDataInline(pQuestData, pGame, aQuestInitDataExtended[nIndex].nQuestNoInternal, (uint8_t)aQuestInitDataExtended[nIndex].nAct);
+      pQuestData->pPrev = pQuestDataPrev;
+      pQuestDataPrev = pQuestData;
+      if (aQuestInitDataExtended[nIndex].fpQuestInit) {
+        if (IsBadCodePtr((FARPROC)aQuestInitDataExtended[nIndex].fpQuestInit)) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x19b);
+          exit(-1);
         }
 
-        nIndex++;
-        pQuestData = pMemory;
-      } while (nIndex < nQuestDataExtendedSize);
+        aQuestInitDataExtended[nIndex].fpQuestInit(pQuestData);
+      }
     }
 
-    nIndex = 0;
-    D2QuestDataStrc* pSimpleQuestData = pMemory;
-    if (nQuestDataSimpleSize > 0) {
-      do {
-        pSimpleQuestData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataStrc, ".\\QUESTS\\QUESTS.CPP", 0x1a1);
-        memset(pSimpleQuestData, 0, sizeof(*pSimpleQuestData));
-        pSimpleQuestData->nQuestNoInternal = nIndex + QUESTINT_SimpleQuest1;
-        pSimpleQuestData->pGame = pGame;
-        pSimpleQuestData->bIsActive = '\x01';
-        pSimpleQuestData->nStateFlagPrev = 0;
-        pSimpleQuestData->bIsNotIntroduction = '\0';
-        nSimpleAct = QuestInitDataSimple[nIndex].nAct;
-        pSimpleQuestData->pPrev = pMemory;
-        pSimpleQuestData->nAct = (uint8_t)nSimpleAct;
-        if (QuestInitDataSimple[nIndex].fpQuestData) {
-          /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr2 = IsBadCodePtr((FARPROC)QuestInitDataSimple[nIndex].fpQuestData);
-          if (bBadCodePtr2) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
-            exit(-1);
-          }
-
-          QuestInitDataSimple[nIndex].fpQuestData(pSimpleQuestData);
+    for (nIndex = 0; nIndex < nQuestDataSimpleSize; ++nIndex) {
+      pQuestData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataStrc, ".\\QUESTS\\QUESTS.CPP", 0x1a1);
+      memset(pQuestData, 0, sizeof(*pQuestData));
+      pQuestData->nQuestNoInternal = (eD2QuestsInternal)(nIndex + QUESTINT_SimpleQuest1);
+      pQuestData->pGame = pGame;
+      pQuestData->bIsActive = 1;
+      pQuestData->nStateFlagPrev = 0;
+      pQuestData->bIsNotIntroduction = 0;
+      pQuestData->nAct = (uint8_t)QuestInitDataSimple[nIndex].nAct;
+      pQuestData->pPrev = pQuestDataPrev;
+      pQuestDataPrev = pQuestData;
+      if (QuestInitDataSimple[nIndex].fpQuestData) {
+        if (IsBadCodePtr((FARPROC)QuestInitDataSimple[nIndex].fpQuestData)) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
+          exit(-1);
         }
 
-        nIndex++;
-        pMemory = pSimpleQuestData;
-      } while (nIndex < nQuestDataSimpleSize);
+        QuestInitDataSimple[nIndex].fpQuestData(pQuestData);
+      }
     }
 
     D2QuestControlStrc* pQuestControl = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestControlStrc, ".\\QUESTS\\QUESTS.CPP", 0x1b2);
     pQuestControl->bPickedSet = 0;
-    pQuestControl->pQuestData = pSimpleQuestData;
+    pQuestControl->pQuestData = pQuestData;
     pQuestControl->pTimer = 0;
     pQuestControl->nTickcount = 0;
     D2Common::Seed::SEED_InitDefault(&pQuestControl->sSeed);
