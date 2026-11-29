@@ -1408,32 +1408,40 @@ void __fastcall Objects_InitFn23_LamEsenTome(D2ObjectInitFnArg * pInitArg) {
     exit(-1);
 }
 
-// 1.14d mac: 0021582d
-void __fastcall QUEST_CheckGoldenBirdDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2QuestDataStrc* pQuestData;
-    int nMonClassId;
-    D2RoomStrc* pRoom;
-    pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevel;
-    eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct eActNo;
-    eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    if (eActNo != ACT_III) {
-      return;
-    }
+static inline D2QuestDataStrc * GetQuestDataInline(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal) {
     if (pGame->pQuestControl) {
-      for (pQuestData = pGame->pQuestControl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
-        if (pQuestData->nQuestNoInternal == QUESTINT_TheGoldenBird) {
-          goto check_drop_conditions;
+      for (D2QuestDataStrc* pQuestData = pGame->pQuestControl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
+        if (pQuestData->nQuestNoInternal == eQuestNoInternal) {
+          return pQuestData;
         }
       }
     }
 
-    pQuestData = 0;
-    check_drop_conditions:
-    if (pUnit && (nMonClassId = pUnit->nClassId , nMonClassId >= 0) && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId && pQuestData && pQuestData->bIsNotIntroduction == '\x01' && nMonClassId != 0x197 && !(D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonClassId].aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6])) {
-      A3Q5::Q21_CheckGoldenBirdDropConditions(pQuestData, pUnit);
+    return nullptr;
+}
+
+static inline D2MonStatsTxt * GetMonStatsTxtInline(int nMonClassId) {
+    if (nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonClassId];
+    }
+
+    return nullptr;
+}
+
+// 1.14d mac: 0021582d
+void __fastcall QUEST_CheckGoldenBirdDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    if (D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit))) != ACT_III) {
       return;
+    }
+
+    D2QuestDataStrc* pQuestData = GetQuestDataInline(pGame, QUESTINT_TheGoldenBird);
+    if (!pUnit) {
+      return;
+    }
+
+    D2MonStatsTxt* pMonStatsTxt = GetMonStatsTxtInline(pUnit->nClassId);
+    if (pMonStatsTxt && pQuestData && pQuestData->bIsNotIntroduction == 1 && pUnit->nClassId != 0x197 && !(pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6])) {
+      A3Q5::Q21_CheckGoldenBirdDropConditions(pQuestData, pUnit);
     }
 }
 
