@@ -926,7 +926,8 @@ void __fastcall ITEMMODE_UnequipItemStats(::SGAMEDATA * pGame, D2UnitStrc * pIte
     const eD2UnitType eUnitType = pUnit ? pUnit->eUnitType : UNIT_COUNT;
     pItemOwner = 0;
     if (eUnitType == UNIT_PLAYER) {
-      pItemOwner = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
+      D2InventoryStrc* pInventory = pUnit->pInventory;
+      pItemOwner = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
     }
 
     bIsBroken = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x3d8, ".\\ITEMS\\ItemMode.cpp");
