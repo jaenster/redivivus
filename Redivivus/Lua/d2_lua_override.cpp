@@ -97,8 +97,8 @@ bool HasPatchArea(const void* pEntry) {
     return n == kArmNop || IsArmBranch(n);
 #else
     const uint8_t* p = (const uint8_t*)pEntry;
-    // Five one-byte nops (GCC, and what RestoreEntry writes back), clang's one five-byte nop
-    // (nopl disp8(%rax,%rax,1), 0f 1f 44 00 disp8), or the jump.
+    // Five one-byte nops (GCC; RestoreEntry's on Windows), one five-byte nop (clang's, and
+    // RestoreEntry's elsewhere: nopl disp8(%rax,%rax,1), 0f 1f 44 00 disp8), or the jump.
     return (p[0] == 0x90 && p[1] == 0x90 && p[2] == 0x90 && p[3] == 0x90 && p[4] == 0x90) ||
            (p[0] == 0x0F && p[1] == 0x1F && p[2] == 0x44 && p[3] == 0x00) || p[0] == 0xE9;
 #endif
@@ -210,7 +210,8 @@ bool Store8(uint8_t* p, uint64_t nOld, uint64_t nNew) {
 // the five bytes past their first (a thread there would resume in the middle of the jump). A thread
 // on the first byte runs the jump; one past the bytes is not affected. Nothing here allocates or
 // takes a lock while threads are suspended (one of them may hold the heap's). Elsewhere than
-// Windows the store is made as it is: the host test runs no other thread through the entry then.
+// Windows the store is made as it is: the entry there holds one instruction before and after it
+// (clang's five-byte nop, which RestoreEntry also writes, or the jump), so no thread stands inside.
 bool StoreQuiesced(uint8_t* pEntry, uint64_t nOld, uint64_t nNew, int* pnRetries) {
 #if defined(_WIN32)
     const DWORD nSelf = GetCurrentThreadId();
@@ -462,7 +463,15 @@ void RestoreEntry(const D2LuaOvEntry* e) {
     uint64_t nOld = Load8(pEntry);
     uint8_t aNew[8];
     memcpy(aNew, &nOld, sizeof(nOld));
+#if defined(_WIN32)
     memset(aNew, 0x90, kPatchBytes);
+#else
+    // One five-byte nop (nopl 0(%rax,%rax,1)), not five one-byte ones: elsewhere than Windows no
+    // thread is stopped for the next patch (StoreQuiesced), and a thread that ran into the first
+    // of five nops could stand inside the jump that patch writes. One instruction has no inside.
+    static const uint8_t kLongNop[5] = { 0x0F, 0x1F, 0x44, 0x00, 0x00 };
+    memcpy(aNew, kLongNop, kPatchBytes);
+#endif
     uint64_t nNew;
     memcpy(&nNew, aNew, sizeof(nNew));
     Store8(pEntry, nOld, nNew);
