@@ -818,7 +818,6 @@ D2LvlMazeTxt * __fastcall TXT_LvlMaze_FindLineByLevelId(int32_t nLevelId) {
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 00145bc6
 void __fastcall TXT_AllocTxt_lvlsub(D2PoolManagerStrc * pMemory, int32_t nParam, BOOL bGametypeIsOBNetHost) {
-    int nPrevSubType;
     D2BinFieldInputStrc lvlsub[23] = {
       {"Type", FIELDTYPE_INT, 0, 0, 0},
       {"File", FIELDTYPE_ASCII, 0x3b, 4, 0},
@@ -844,80 +843,55 @@ void __fastcall TXT_AllocTxt_lvlsub(D2PoolManagerStrc * pMemory, int32_t nParam,
       {"Expansion", FIELDTYPE_INT, 0, 0x158, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    int nMaxTypeId = 0;
-    sgpTxtLvlSub = (D2LvlSubTxt*)DataTbls::CompileTxt(pMemory, "lvlsub", lvlsub, &nTxtLvlSubSize, 0x15c);
+    int nMaxType = 0;
+    D2LvlSubTxt* pTxtRows = (D2LvlSubTxt*)DataTbls::CompileTxt(pMemory, "lvlsub", lvlsub, &nTxtLvlSubSize, 0x15c);
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     {
       static const DataTbls::D2BinRecordSpanStrc aLvlSubSpans[] = {
         {0, 0, 0x50},
         {0x11c, offsetof(D2LvlSubTxt, Prob), 0x40}
       };
-      sgpTxtLvlSub = (D2LvlSubTxt*)DataTbls::WidenBinTable(sgpTxtLvlSub, nTxtLvlSubSize, 0x15c, sizeof(D2LvlSubTxt), aLvlSubSpans, 2);
+      pTxtRows = (D2LvlSubTxt*)DataTbls::WidenBinTable(pTxtRows, nTxtLvlSubSize, 0x15c, sizeof(D2LvlSubTxt), aLvlSubSpans, 2);
     }
 #endif
-    D2LvlSubTxt* pLvlSubTxt = sgpTxtLvlSub;
-    int i = nTxtLvlSubSize;
-    int nRowCount = nTxtLvlSubSize;
-    if (nTxtLvlSubSize > 0) {
-      size_t nAllocSize;
-      do {
-        if (pLvlSubTxt->Type > nMaxTypeId) {
-          nMaxTypeId = pLvlSubTxt->Type;
-        }
+    sgpTxtLvlSub = pTxtRows;
+    for (int i = 0; i < nTxtLvlSubSize; i++) {
+      if (pTxtRows[i].Type > nMaxType) {
+        nMaxType = pTxtRows[i].Type;
+      }
+    }
 
-        i--;
-        pLvlSubTxt++;
-      } while (i);
-
-      if (nMaxTypeId) {
-        nAllocSize = nMaxTypeId * 4 + 4;
-        gpnLvlSubTypeToIndex = (int*)D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\DATATBLS\\LvlTbls.cpp", 0x3a6);
-        memset(gpnLvlSubTypeToIndex, 0, nAllocSize);
-        i = 0;
-        nRowCount = nTxtLvlSubSize;
-        if (nTxtLvlSubSize > 0) {
-          nMaxTypeId = 0;
-          pLvlSubTxt = sgpTxtLvlSub;
-          do {
-            nPrevSubType = pLvlSubTxt->Type;
-            if (nPrevSubType != nMaxTypeId) {
-              gpnLvlSubTypeToIndex[nPrevSubType] = i;
-              nMaxTypeId = nPrevSubType;
-              nRowCount = nTxtLvlSubSize;
-            }
-
-            i++;
-            pLvlSubTxt++;
-          } while (i < nRowCount);
+    if (nMaxType) {
+      size_t nAllocSize = (nMaxType + 1) * sizeof(int);
+      gpnLvlSubTypeToIndex = (int*)D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\DATATBLS\\LvlTbls.cpp", 0x3a6);
+      memset(gpnLvlSubTypeToIndex, 0, nAllocSize);
+      int nLastType = 0;
+      D2LvlSubTxt* pLvlSubTxt = sgpTxtLvlSub;
+      for (int i = 0; i < nTxtLvlSubSize; i++) {
+        if (pLvlSubTxt[i].Type != nLastType) {
+          nLastType = pLvlSubTxt[i].Type;
+          gpnLvlSubTypeToIndex[nLastType] = i;
         }
       }
     }
+
     if (nParam || bGametypeIsOBNetHost) {
-      gpaDrlgLvlSubPresetFiles = (D2DrlgFileStrc**)D2_ALLOC_AT(nRowCount * sizeof(D2DrlgFileStrc*), ".\\DATATBLS\\LvlTbls.cpp", 0x3b6);
+      gpaDrlgLvlSubPresetFiles = (D2DrlgFileStrc**)D2_ALLOC_AT(nTxtLvlSubSize * sizeof(D2DrlgFileStrc*), ".\\DATATBLS\\LvlTbls.cpp", 0x3b6);
       memset(gpaDrlgLvlSubPresetFiles, 0, nTxtLvlSubSize * sizeof(D2DrlgFileStrc*));
     }
 
-    pLvlSubTxt = sgpTxtLvlSub;
+    D2LvlSubTxt* pLvlSubTxt = sgpTxtLvlSub;
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
-    i = 0;
-    if (nTxtLvlSubSize <= 0) {
-      return;
-    }
-
-    char* szCurrentFile = pLvlSubTxt->File;
-    do {
-      LVLTBLS_FixPathSlashes("DATA\\GLOBAL\\TILES", szCurrentFile);
-      if ((bIsExpansion || !((D2LvlSubTxt*)(szCurrentFile - offsetof(D2LvlSubTxt, File)))->Expansion) && (nParam || bGametypeIsOBNetHost)) {
-        Drlg::Preset::AllocDrlgFile(gpaDrlgLvlSubPresetFiles + i, nullptr, szCurrentFile);
+    for (int i = 0; i < nTxtLvlSubSize; i++, pLvlSubTxt++) {
+      LVLTBLS_FixPathSlashes("DATA\\GLOBAL\\TILES", pLvlSubTxt->File);
+      if ((bIsExpansion || !pLvlSubTxt->Expansion) && (nParam || bGametypeIsOBNetHost)) {
+        Drlg::Preset::AllocDrlgFile(&gpaDrlgLvlSubPresetFiles[i], nullptr, pLvlSubTxt->File);
         if (!gpaDrlgLvlSubPresetFiles[i]->nSubstGroups) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c8);
           exit(-1);
         }
       }
-
-      szCurrentFile += sizeof(D2LvlSubTxt);
-      i++;
-    } while (i < nTxtLvlSubSize);
+    }
 }
 
 // Frees all resources associated with the LvlSub (level sub-preset) table. Releases each preset DS1 file handle in gpaDrlgLvlSubPresetFiles, frees the file array, calls DRLGMAZE_FreeRoomPresetData on each sgpTxtLvlSub entry, unloads the compiled bin, and frees the gpnLvlSubTypeToIndex lookup array. Nulls all pointers on completion.
@@ -1705,14 +1679,7 @@ void __fastcall TXT_AllocTxt_automap(D2PoolManagerStrc * pMemory) {
     // Static local variables (originally global data)
     static int nTxtAutoMapSize; D2_STATIC_GUARD_BSS(nTxtAutoMapSize, "D2Common::DATATBLS::LvlTbls::TXT_AllocTxt_automap::nTxtAutoMapSize");
 
-    int32_t nLevelType;
-    int* pMiddlePointer;
-    int* pCelField;
-    D2AutoMapLvlTbls* pNext;
-    uint8_t* pbTxtRow;
     int nTxtAutomapSize;
-    int nSameTypeStart;
-    int nIndex;
     Seed::SEED_InitDefault(psDataTableSeed);
     Seed::InitSeed_Param_666(psDataTableSeed, 0);
     D2BinFieldInputStrc automap[10] = {
@@ -1760,29 +1727,21 @@ void __fastcall TXT_AllocTxt_automap(D2PoolManagerStrc * pMemory) {
     DataTbls::UnloadBin(pTxtAutomap);
     pAutoMapLvlTbls = pAutoMapLvlTbls_lcl;
     nTxtAutoMapSize = nTxtAutomapSize;
-    pMiddlePointer = &gpaAutoMapRelated[0].nCount;
-    do {
-      ((D2AutomapRelatedTxt*)(pMiddlePointer - 1))->nIndex = -1;
-      *pMiddlePointer = -1;
-      pMiddlePointer += 2;
-    } while ((intptr_t)pMiddlePointer < (intptr_t)&gpaAutoMapRelated + 292);
+    for (int nType = 0; nType < (int)_countof(gpaAutoMapRelated); nType++) {
+      gpaAutoMapRelated[nType].nIndex = -1;
+      gpaAutoMapRelated[nType].nCount = -1;
+    }
 
     int nAutoMapRow = 0;
     while (nAutoMapRow < nTxtAutomapSize) {
-      nIndex = pAutoMapLvlTbls_lcl[nAutoMapRow].nLevelType;
-      pNext = &pAutoMapLvlTbls_lcl[nAutoMapRow];
-      gpaAutoMapRelated[nIndex].nIndex = nAutoMapRow;
-      for (nSameTypeStart = nAutoMapRow + 1; nSameTypeStart < nTxtAutomapSize; nSameTypeStart++) {
-        pNext++;
-        if (nIndex != pNext->nLevelType) {
-          break;
-        }
-
+      int nLevelType = pAutoMapLvlTbls_lcl[nAutoMapRow].nLevelType;
+      gpaAutoMapRelated[nLevelType].nIndex = nAutoMapRow;
+      while (nAutoMapRow + 1 < nTxtAutomapSize && nLevelType == pAutoMapLvlTbls_lcl[nAutoMapRow + 1].nLevelType) {
         nAutoMapRow++;
       }
 
       nAutoMapRow++;
-      gpaAutoMapRelated[nIndex].nCount = nAutoMapRow;
+      gpaAutoMapRelated[nLevelType].nCount = nAutoMapRow;
     }
 
     if (!(nAutoMapRow <= nTxtAutomapSize)) {
