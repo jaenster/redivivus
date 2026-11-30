@@ -9,6 +9,7 @@
 #include "Source/D2Lang/D2Lang.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Lang/StrTable/strtable.data.h"
+#include "Source/D2Lang/StrTable/strtable.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -958,56 +959,42 @@ void __stdcall STRTABLE_FormatNumber(uint16_t * wszText, uint32_t nValue, int32_
 }
 
 #if !D2_MAC_CARBON
-void __stdcall STRTABLE_FormatInt64(uint16_t * wszText, int32_t nValueLo, int32_t nValueHi, int32_t nMaxLen) {
-    int nOutPos2;
-    bool bNeedNeg;
+void __stdcall STRTABLE_FormatInt64(uint16_t * wszText, int64_t nValue, int32_t nMaxLen) {
     uint16_t wszFallback[2];
     char szDigitBuf[64];
-    char cChar;
-    int nDigitBufIdx;
     int nCommaCounter = 0;
     if (nMaxLen <= 2) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x519);
       exit(-1);
     }
-    if (nValueHi <= 0 && (nValueHi < 0 || false)) {
-      *wszText = L'-';
-      wszText++;
+    if (nValue < 0) {
+      *wszText++ = L'-';
       nMaxLen--;
-      bNeedNeg = nValueLo != 0;
-      nValueLo = -nValueLo;
-      nValueHi = -(nValueHi + (uint32_t)bNeedNeg);
+      nValue = -nValue;
     }
 
-    _i64toa((uint64_t)((uint64_t)(uint32_t)nValueHi << 32 | (uint64_t)(uint32_t)nValueLo), szDigitBuf, 10);
+    _i64toa(nValue, szDigitBuf, 10);
     int nDigitCount = (int)strlen(szDigitBuf);
     if (nDigitCount) {
-      int nOutPos;
-      nOutPos = (nDigitCount - 1) / 3 + nDigitCount;
+      int nOutPos = (nDigitCount - 1) / 3 + nDigitCount;
       if (nOutPos >= 1 && nOutPos < nMaxLen - 1) {
         wszText[nOutPos] = L'\0';
-        while (nOutPos) {
-          nDigitBufIdx = nDigitCount + 3;
-          nDigitCount--;
-          nOutPos2 = nOutPos - 1;
-          nCommaCounter++;
-          wszText[nOutPos2] = (short int)szDigitBuf[nDigitBufIdx - 4];
-          if (nCommaCounter >= 3) {
+        while (nDigitCount) {
+          if (!nOutPos) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x533);
+            exit(-1);
+          }
+
+          wszText[--nOutPos] = szDigitBuf[--nDigitCount];
+          if (++nCommaCounter >= 3) {
             nCommaCounter = 0;
-            if (nOutPos2 > 0) {
-              nOutPos2 = nOutPos - 2;
-              wszText[nOutPos2] = L',';
+            if (nOutPos > 0) {
+              wszText[--nOutPos] = L',';
             }
           }
-          if (!nDigitCount) {
-            return;
-          }
-
-          nOutPos = nOutPos2;
         }
 
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x533);
-        exit(-1);
+        return;
       }
     }
 
@@ -1109,51 +1096,31 @@ void __stdcall STRTABLE_FormatUInt64WithAbbrev(uint16_t * wszText, uint32_t dwVa
 }
 
 static void STRTABLE_LoadAbbreviationSymbols() {
-    uint16_t* pwsAbbrevStr;
-    char* pszScanPtr;
     char szAbbrevBuf[8];
-    char cCurChar;
-    if (gpStringTableBase) {
-      pwsAbbrevStr = STRTABLE_GetStringByIndex(gpStringTableBase, gpStringIndexBase, 0x14d0);
-      Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, (uint16_t*)pwsAbbrevStr, 5);
-      if ((uint32_t)(int)strlen(szAbbrevBuf) > 1) {
-        gcAbbrevKilSymbol = 0x4b;
-      } else {
-        gcAbbrevKilSymbol = (short int)szAbbrevBuf[0];
-      }
-      if (gpStringTableBase) {
-        pwsAbbrevStr = STRTABLE_GetStringByIndex(gpStringTableBase, gpStringIndexBase, 0x14d1);
-        Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, (uint16_t*)pwsAbbrevStr, 5);
-        if ((uint32_t)(int)strlen(szAbbrevBuf) > 1) {
-          gcAbbrevMilSymbol = 0x4d;
-        } else {
-          gcAbbrevMilSymbol = (short int)szAbbrevBuf[0];
-        }
-        if (gpStringTableBase) {
-          pwsAbbrevStr = STRTABLE_GetStringByIndex(gpStringTableBase, gpStringIndexBase, 0x14d2);
-          Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, (uint16_t*)pwsAbbrevStr, 5);
-          if ((uint32_t)(int)strlen(szAbbrevBuf) > 1) {
-            gcAbbrevBilSymbol = 0x42;
-          } else {
-            gcAbbrevBilSymbol = (short int)szAbbrevBuf[0];
-          }
-          if (gpStringTableBase) {
-            pwsAbbrevStr = STRTABLE_GetStringByIndex(gpStringTableBase, gpStringIndexBase, 0x14d3);
-            Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, (uint16_t*)pwsAbbrevStr, 5);
-            if ((uint32_t)(int)strlen(szAbbrevBuf) > 1) {
-              gcAbbrevTrilSymbol = 0x54;
-              return;
-            }
-
-            gcAbbrevTrilSymbol = (short int)szAbbrevBuf[0];
-            return;
-          }
-        }
-      }
+    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleStringInline(0x14d0), 5);
+    if (strlen(szAbbrevBuf) > 1) {
+      gcAbbrevKilSymbol = 'K';
+    } else {
+      gcAbbrevKilSymbol = szAbbrevBuf[0];
     }
-
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x246);
-    exit(-1);
+    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleStringInline(0x14d1), 5);
+    if (strlen(szAbbrevBuf) > 1) {
+      gcAbbrevMilSymbol = 'M';
+    } else {
+      gcAbbrevMilSymbol = szAbbrevBuf[0];
+    }
+    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleStringInline(0x14d2), 5);
+    if (strlen(szAbbrevBuf) > 1) {
+      gcAbbrevBilSymbol = 'B';
+    } else {
+      gcAbbrevBilSymbol = szAbbrevBuf[0];
+    }
+    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleStringInline(0x14d3), 5);
+    if (strlen(szAbbrevBuf) > 1) {
+      gcAbbrevTrilSymbol = 'T';
+    } else {
+      gcAbbrevTrilSymbol = szAbbrevBuf[0];
+    }
 }
 
 // Loads and validates a .tbl string table. Takes ONE argument, the filename, in EDX - all three callers (00525b33, 00525cc5, 00525e54) set EDX only and never touch ECX. The PUSH ECX at 00525923 is MSVC's local-allocation idiom, not a parameter; read as one, it produced a phantom ECX argument that callers passed uninitialised, and that phantom is the local the CRC is computed into and compared against the file's stored CRC.

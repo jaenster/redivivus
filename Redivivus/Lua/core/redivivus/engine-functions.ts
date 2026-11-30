@@ -12811,7 +12811,7 @@ export interface NS_D2Lang_StrTable_strtable<T extends Tier> {
     readonly "STRINGTABLE_FreeStringTables": EngineFunction<(this: void) => void>;
     readonly "STRTABLE_CalculateCRC": EngineFunction<(this: void, pwCRC: P<T, "uint16_t"> | undefined, pBuffer: P<T, "uint8_t"> | undefined, nOffset: number, nEndOffset: number) => void>;
     readonly "STRTABLE_FindStringByKey": EngineFunction<(this: void, ppHashTable: P<T, "uint16_t"> | undefined, pbKey: P<T, "uint8_t"> | undefined, pnTextOut: P<T, "uint16_t"> | undefined, pStrTable: P<T, "D2StringTableTblFileStrc"> | undefined) => number>;
-    readonly "STRTABLE_FormatInt64": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nValueLo: number, nValueHi: number, nMaxLen: number) => void>;
+    readonly "STRTABLE_FormatInt64": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nValue: number, nMaxLen: number) => void>;
     readonly "STRTABLE_FormatNumber": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, nValue: number, nMaxLen: number) => void>;
     readonly "STRTABLE_FormatUInt64WithAbbrev": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, dwValueLo: number, dwValueHi: number, nMaxLen: number) => void>;
     readonly "STRTABLE_FreeMemory": EngineFunction<(this: void, pMemory: P<T, "void"> | undefined) => void>;
@@ -15794,8 +15794,8 @@ export interface NS_Storm_Source_SSTR<T extends Tier> {
     readonly "UTF8_AdvanceToCharBoundary": EngineFunction<(this: void, pszBase: P<T, "uint8_t"> | undefined, nPosition: number, nDirection: number) => number>;
     readonly "UTF8_CalculateUTF16Length": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nMaxBytes: number, pnBytesRead: P<T, "int"> | undefined) => number>;
     readonly "UTF8_DecodeNextChar": EngineFunction<(this: void, pbText: P<T, "uint8_t"> | undefined, pnBytesRead: P<T, "int"> | undefined) => number>;
-    readonly "UTF8_StepBackOneChar": EngineFunction<(this: void, str_base: P<T, "uint8_t"> | undefined, position: number) => void>;
-    readonly "UTF8_StepForwardOneChar": EngineFunction<(this: void, str_base: P<T, "uint8_t"> | undefined, position: number) => void>;
+    readonly "UTF8_StepBackOneChar": EngineFunction<(this: void, str_base: P<T, "uint8_t"> | undefined, position: number) => number>;
+    readonly "UTF8_StepForwardOneChar": EngineFunction<(this: void, str_base: P<T, "uint8_t"> | undefined, position: number) => number>;
     readonly "UTF8_ToUTF16": EngineFunction<(this: void, pszUTF16Out: P<T, "short"> | undefined, nOutMaxChars: number, pbUTF8In: P<T, "uint8_t"> | undefined, nInBytes: number, pnCharsWritten: P<T, "int"> | undefined, pnBytesRead: P<T, "int"> | undefined) => number>;
     readonly "_Pow_int": EngineFunction<(this: void, nValue: number, dBase: number) => number>;
 }

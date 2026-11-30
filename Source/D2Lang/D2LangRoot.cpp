@@ -64,67 +64,44 @@ static D2Utf8DecodeRowStrc gaUtf8DecodeTable[7] = {
 namespace D2Lang {
 
 void __stdcall UI_FormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, int32_t nMaxLen) {
-    // Frame slots -76..-8 are ONE object: &nCommaCounter is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int nCommaCounter;
-      char aDigitBuffer[64];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 68, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int nFormattedLen;
-    int nWritePos;
-    char cCurChar;
-    int nDigitIdx;
-    __frame0.nCommaCounter = 0;
+    char szDigitBuf[64];
+    int nCommaCounter = 0;
     if (nMaxLen <= 2) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b9);
       exit(-1);
     }
     if (nNumber < 0) {
-      *wszText = L'-';
-      wszText++;
+      *wszText++ = L'-';
       nMaxLen--;
       nNumber = -nNumber;
     }
 
-    _itoa(nNumber, __frame0.aDigitBuffer, 10);
-    char* pcDigitPtr;
-    int nDigitCount = (int)strlen(__frame0.aDigitBuffer);
-    if (nDigitCount) {
-      nFormattedLen = (nDigitCount - 1) / 3 + nDigitCount;
-      if (nFormattedLen >= 1 && nFormattedLen < nMaxLen - 1) {
-        wszText[nFormattedLen] = L'\0';
-        while (nFormattedLen) {
-          nDigitIdx = nDigitCount - 1;
-          nDigitCount--;
-          __frame0.nCommaCounter++;
-          nWritePos = nFormattedLen - 1;
-          wszText[nWritePos] = (short int)__frame0.aDigitBuffer[nDigitIdx];
-          if (__frame0.nCommaCounter >= 3) {
-            if ((uint32_t)(int)strlen(__frame0.aDigitBuffer) > 3) {
-              __frame0.nCommaCounter = 0;
-              if (nWritePos > 0) {
-                nWritePos = nFormattedLen - 2;
-                wszText[nWritePos] = L',';
-              }
-            }
-          }
-          if (!nDigitCount) {
-            return;
-          }
-
-          nFormattedLen = nWritePos;
+    _itoa(nNumber, szDigitBuf, 10);
+    int nDigitCount = (int)strlen(szDigitBuf);
+    int nOutPos;
+    if (nDigitCount && (nOutPos = (nDigitCount - 1) / 3 + nDigitCount) >= 1 && nOutPos < nMaxLen - 1) {
+      wszText[nOutPos] = L'\0';
+      while (nDigitCount) {
+        if (!nOutPos) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d3);
+          exit(-1);
         }
 
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d3);
-        exit(-1);
+        wszText[--nOutPos] = szDigitBuf[--nDigitCount];
+        if (++nCommaCounter >= 3 && strlen(szDigitBuf) > 3) {
+          nCommaCounter = 0;
+          if (nOutPos > 0) {
+            wszText[--nOutPos] = L',';
+          }
+        }
       }
+    } else {
+      uint16_t wszFallback[2];
+      wszFallback[0] = L'\0';
+      wszFallback[1] = L'\0';
+      UTF8_ConvertToWideChar(wszFallback, "*", 2);
+      Unicode::UNISYS::STRING_CopyWideString(wszText, wszFallback);
     }
-
-    __frame0.nCommaCounter = 0;
-    UTF8_ConvertToWideChar((uint16_t*)&__frame0.nCommaCounter, "*", 2);
-    Unicode::UNISYS::STRING_CopyWideString(wszText, (uint16_t*)&__frame0.nCommaCounter);
 }
 
 // Decodes next UTF-8 character from byte stream. Multi-byte decoding using table at gaUtf8DecodeTable. Returns character width in bytes or -1 on error. Validates continuation bytes (0x80 mask).

@@ -96,7 +96,7 @@ uint16_t __fastcall Unreferenced_00525010(uint16_t wValue);
 void __stdcall STRTABLE_CalculateCRC(uint16_t * pwCRC, uint8_t * pBuffer, uint32_t nOffset, uint32_t nEndOffset);
 void __fastcall STRTABLE_NormalizeLanguageCode(char * szText);
 uint32_t __fastcall STRTABLE_GetLanguageId(char * szText);
-void __stdcall STRTABLE_FormatInt64(uint16_t * wszText, int32_t nValueLo, int32_t nValueHi, int32_t nMaxLen);
+void __stdcall STRTABLE_FormatInt64(uint16_t * wszText, int64_t nValue, int32_t nMaxLen);
 #endif // D2_MODULE_D2Lang
 // 4 internal functions (defined in .cpp)
 

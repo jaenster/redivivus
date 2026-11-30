@@ -2991,13 +2991,13 @@ static int __fastcall UTF8_AdvanceToCharBoundary(uint8_t * pszBase, int nPositio
 }
 
 // ECX is not an argument: neither this body nor UTF8_AdvanceToCharBoundary reads it.
-void __stdcall UTF8_StepBackOneChar(uint8_t * str_base, int position) {
-    UTF8_AdvanceToCharBoundary(str_base, position, -1);
+int __stdcall UTF8_StepBackOneChar(uint8_t * str_base, int position) {
+    return UTF8_AdvanceToCharBoundary(str_base, position, -1);
 }
 
 // ECX is not an argument: neither this body nor UTF8_AdvanceToCharBoundary reads it.
-void __stdcall UTF8_StepForwardOneChar(uint8_t * str_base, int position) {
-    UTF8_AdvanceToCharBoundary(str_base, position + 1, 1);
+int __stdcall UTF8_StepForwardOneChar(uint8_t * str_base, int position) {
+    return UTF8_AdvanceToCharBoundary(str_base, position + 1, 1);
 }
 
 static int __thiscall TRANSTBL_UnicodeToSingleByte(uint16_t * pThis, uint16_t * pXlatTbl, uint8_t * pbOut, int nCount) {
