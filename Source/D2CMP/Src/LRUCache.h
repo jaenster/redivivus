@@ -64,7 +64,6 @@ namespace D2CMP::SRC::LRUCache {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
 // @sourcefile .\SRC\LRUCache.cpp
 void __fastcall LRUCACHE_Init(struct D2LRUCacheStrc * pCache, struct D2PoolManagerStrc * pMemory, uint32_t dwBufSize, pfnLruFreeEntry pfnFreeEntry, int32_t nMaxCount);
-void LRUCACHE_Unlink(struct D2LRUCacheNodeStrc * pNode, struct D2LRUCacheStrc * pCache);
 void __fastcall LRUCACHE_ForEach(struct D2LRUCacheStrc * pCache, fpLRUCacheForEachFn pfnCallback, uint32_t dwCallbackData);
 // @sourcefile .\SRC\LRUCache.cpp
 void __fastcall LRUCACHE_FreeEntry(struct D2LRUCacheStrc * pCache, struct D2LRUCacheNodeStrc * pNode);

@@ -22,21 +22,16 @@ namespace D2Direct3D::d3dSubtileCache {
 
 int __fastcall D3DSUBTILE_Initialize(D3DSubtileCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, uint32_t dwTextureSize) {
     D3DSubtileCacheNodeStrc* pCurrentNode;
-    uint32_t uNodeCountCandidate = (uint32_t)(nAvailableMemory - nBaseMemoryUsed) / dwTextureSize;
-    pCache->nMaxNodes = uNodeCountCandidate;
-    if ((int)uNodeCountCandidate >= 0x800) {
-      uNodeCountCandidate = 0x800;
-    }
-
-    pCache->nMaxNodes = uNodeCountCandidate;
-    D3DSubtileCacheNodeStrc* pNodeBuffer = (D3DSubtileCacheNodeStrc*)D2_ALLOC_AT(uNodeCountCandidate * sizeof(D3DSubtileCacheNodeStrc), ".\\Src\\d3dSubtileCache.cpp", 0x2d);
-    pCache->pNodeBuffer = pNodeBuffer;
-    if (!pNodeBuffer) {
+    pCache->nMaxNodes = (uint32_t)(nAvailableMemory - nBaseMemoryUsed) / dwTextureSize;
+    pCache->nMaxNodes = pCache->nMaxNodes < 0x800 ? pCache->nMaxNodes : 0x800;
+    int nSize = pCache->nMaxNodes * sizeof(D3DSubtileCacheNodeStrc);
+    pCache->pNodeBuffer = (D3DSubtileCacheNodeStrc*)D2_ALLOC_AT(nSize, ".\\Src\\d3dSubtileCache.cpp", 0x2d);
+    if (!pCache->pNodeBuffer) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e);
       exit(-1);
     }
 
-    memset(pNodeBuffer, 0, uNodeCountCandidate * sizeof(*pNodeBuffer));
+    memset(pCache->pNodeBuffer, 0, nSize);
     for (int nNodeIndex = 0; nNodeIndex <= pCache->nMaxNodes - 1; nNodeIndex++) {
       BOOL bSurfaceCreated;
       pCurrentNode = &pCache->pNodeBuffer[nNodeIndex];
@@ -315,68 +310,48 @@ void __fastcall D3DSUBTILE_Free(D3DSubtileCacheStrc * pCache, BOOL bInvalidateAl
     }
 }
 
+static inline D3DSubtileCacheNodeStrc* D3DSUBTILE_PopFreeHeadInline(D3DSubtileCacheStrc * pCache) {
+    D3DSubtileCacheNodeStrc* pNode = pCache->pFreeHead;
+    if (!pNode) {
+      return 0;
+    }
+
+    D3DSubtileCacheNodeStrc* pNewFreeHead = pNode->pNext;
+    pCache->pFreeHead = pNewFreeHead;
+    if (pNewFreeHead) {
+      pNewFreeHead->pPrev = 0;
+    } else {
+      pCache->pFreeTail = 0;
+    }
+
+    pNode->pNext = 0;
+    pNode->pPrev = 0;
+    return pNode;
+}
+
+static inline int D3DSUBTILE_AllocateNodeInline(D3DSubtileCacheStrc * pCache) {
+    if (pCache->nUsedCount == pCache->nMaxNodes) {
+      return 0;
+    }
+
+    D3DSubtileCacheNodeStrc* pNode = D3DSUBTILE_PopFreeHeadInline(pCache);
+    if (!pCache->pUsedHead) {
+      pCache->pUsedHead = pNode;
+    } else {
+      pCache->pUsedTail->pNext = pNode;
+      pNode->pPrev = pCache->pUsedTail;
+    }
+
+    pCache->nUsedCount++;
+    pCache->pUsedTail = pNode;
+    return pNode->nIndex + 1;
+}
+
 int32_t __fastcall D3DSUBTILE_EnsureAvailableNode(D3DSubtileCacheStrc * pCache) {
-    D3DSubtileCacheNodeStrc* pFreeNode;
-    D3DSubtileCacheNodeStrc* pNextUsedNode;
     int nAllocResult = D3DSUBTILE_AllocateNodeFromFreeList(pCache);
     while (!nAllocResult) {
-      do {
-        if (pCache->nUsedCount) {
-          pFreeNode = pCache->pUsedHead;
-          if (pFreeNode) {
-            pNextUsedNode = pFreeNode->pNext;
-            pCache->pUsedHead = pNextUsedNode;
-            if (pNextUsedNode) {
-              pNextUsedNode->pPrev = 0;
-            } else {
-              pCache->pUsedTail = 0;
-            }
-
-            pFreeNode->pNext = 0;
-            pFreeNode->pPrev = 0;
-            if (pFreeNode->pSubTile) {
-              pFreeNode->pSubTile->nTextureCacheIndex = 0;
-              pFreeNode->pSubTile = 0;
-            }
-            if (!pCache->pFreeHead) {
-              pCache->pFreeHead = pFreeNode;
-            } else {
-              pCache->pFreeTail->pNext = pFreeNode;
-              pFreeNode->pPrev = pCache->pFreeTail;
-            }
-
-            pCache->pFreeTail = pFreeNode;
-          }
-
-          pCache->nUsedCount--;
-        }
-      } while (pCache->nUsedCount == pCache->nMaxNodes);
-
-      pFreeNode = pCache->pFreeHead;
-      if (!pFreeNode) {
-        pFreeNode = 0;
-      } else {
-        pNextUsedNode = pFreeNode->pNext;
-        pCache->pFreeHead = pNextUsedNode;
-        if (pNextUsedNode) {
-          pNextUsedNode->pPrev = 0;
-        } else {
-          pCache->pFreeTail = 0;
-        }
-
-        pFreeNode->pNext = 0;
-        pFreeNode->pPrev = 0;
-      }
-      if (!pCache->pUsedHead) {
-        pCache->pUsedHead = pFreeNode;
-      } else {
-        pCache->pUsedTail->pNext = pFreeNode;
-        pFreeNode->pPrev = pCache->pUsedTail;
-      }
-
-      pCache->nUsedCount++;
-      pCache->pUsedTail = pFreeNode;
-      nAllocResult = pFreeNode->nIndex + 1;
+      D3DSUBTILE_EvictLRU(pCache);
+      nAllocResult = D3DSUBTILE_AllocateNodeInline(pCache);
     }
 
     return nAllocResult;

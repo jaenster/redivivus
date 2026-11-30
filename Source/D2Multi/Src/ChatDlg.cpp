@@ -1690,7 +1690,7 @@ int32_t gaChatTextBoxFontParams[2] = {}; D2_GLOBAL_GUARD(gaChatTextBoxFontParams
 static ::D2WinTextBox * BattleNetNews = 0; D2_STATIC_GUARD(BattleNetNews, "BattleNetNews");
 ::D2WinTextBox * gpControlJoinGameError = 0; D2_GLOBAL_GUARD(gpControlJoinGameError, "gpControlJoinGameError");
 static uint32_t gnOpenBNetMode = 0; D2_STATIC_GUARD(gnOpenBNetMode, "gnOpenBNetMode");
-static ChatDlgCallback gpfnChatDlgCallback = (ChatDlgCallback)0; D2_STATIC_GUARD(gpfnChatDlgCallback, "gpfnChatDlgCallback");
+ChatDlgCallback gpfnChatDlgCallback = (ChatDlgCallback)0; D2_GLOBAL_GUARD(gpfnChatDlgCallback, "gpfnChatDlgCallback");
 D2ChatDlgUnknown_0x10 * gpChatMessageQueueHead = 0; D2_GLOBAL_GUARD(gpChatMessageQueueHead, "gpChatMessageQueueHead");
 static D2ChatDlgUnknown_0x10 * gpChatMessageQueueTail = 0; D2_STATIC_GUARD(gpChatMessageQueueTail, "gpChatMessageQueueTail");
 static D2ChatPlayerNameNodeStrc * gpChatPlayerNameListHead = 0; D2_STATIC_GUARD(gpChatPlayerNameListHead, "gpChatPlayerNameListHead");
@@ -3762,70 +3762,49 @@ uint32_t __fastcall OOGMENU_CreateGame(mcp0x03data * pMcpData, char * szServerIp
     return 1;
 }
 
+static inline BOOL CHATDLG_SetDestroyCallbackInline(uint32_t dwUnused, ChatDlgCallback pfnCallback) {
+    if (!pfnCallback) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x559);
+      exit(-1);
+    }
+
+    CHATDLG_DestroyAllForms();
+    gpfnChatDlgCallback = pfnCallback;
+    return 1;
+}
+
 // Battle.net game creation and joining functions - handle both realm and open bnet modes
 // 1.14d mac: 002d20b0
-void __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp) {
-    void* nAddress;
-    int32_t nHasPeer;
-    uint16_t* pwszError;
-    char cCur;
+BOOL __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp) {
     OOGUtilities::gpChatFormList = 0x2;
-    CHATDLG_DestroyAllForms();
-    gpfnChatDlgCallback = OOGUtilities::OOG_DisableControlCallback;
+    CHATDLG_SetDestroyCallbackInline(0, OOGUtilities::OOG_DisableControlCallback);
     OOGUtilities::D2IniData_multiplayer->nJOINID = nJoinId;
-    char* pcDst = OOGUtilities::D2IniData_multiplayer->szGAMENAME;
-    char* pcSrc = szGameName;
-    do {
-      cCur = *pcSrc;
-      *pcDst = cCur;
-      pcSrc++;
-      pcDst++;
-    } while (cCur != '\0');
-
-    pcDst = OOGUtilities::D2IniData_multiplayer->szGamePassword;
-    pcSrc = szPassword;
-    do {
-      cCur = *pcSrc;
-      *pcDst = cCur;
-      pcSrc++;
-      pcDst++;
-    } while (cCur != '\0');
-
+    strcpy(OOGUtilities::D2IniData_multiplayer->szGAMENAME, szGameName);
+    strcpy(OOGUtilities::D2IniData_multiplayer->szGamePassword, szPassword);
     if (OOGUtilities::D2IniData_multiplayer->szCharacterRealm[0] != '\0') {
-      uint16_t uVar1;
-      nHasPeer = D2MCPClient::McpConnect::HasPeerName();
-      if (nHasPeer) {
+      if (D2MCPClient::McpConnect::HasPeerName()) {
         OOGUtilities::D2IniData_multiplayer->nGAMETYPE = GAMETYPE_BNET;
-        uVar1 = CreateJoinGameRequestId;
         do {
-          CreateJoinGameRequestId = uVar1 + 1;
-          uVar1 = 0;
+          CreateJoinGameRequestId++;
         } while (!CreateJoinGameRequestId);
 
         D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x04_JoinGame(szGameName, szPassword, CreateJoinGameRequestId);
         OOGUtilities::LastGameRequestId = CreateJoinGameRequestId;
         D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(&pGameListCache->sControl, 1);
-        return;
+        return TRUE;
       }
 
       OOGUtilities::gpChatFormList = 0;
-      pwszError = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
-      UIMENU_DrawSpecificJoinGameError(pwszError, OOGUtilities::OOG_DisableControlCallback);
-      return;
+      UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1413), OOGUtilities::OOG_DisableControlCallback);
+      return FALSE;
     }
 
     OOGUtilities::D2IniData_multiplayer->nGAMETYPE = GAMETYPE_OBNET_JOIN;
-    pcSrc = OOGUtilities::D2IniData_multiplayer->szSERVERIP;
-    do {
-      cCur = *szServerIp;
-      *pcSrc = cCur;
-      szServerIp++;
-      pcSrc++;
-    } while (cCur != '\0');
-
+    strcpy(OOGUtilities::D2IniData_multiplayer->szSERVERIP, szServerIp);
     gnOpenBNetMode = 1;
     D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(nullptr);
     D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    return TRUE;
 }
 
 // Change callback of gpCtlChannelNameEditBox: calls CHATDLG_UpdateChannelOkButtonState and returns 1.

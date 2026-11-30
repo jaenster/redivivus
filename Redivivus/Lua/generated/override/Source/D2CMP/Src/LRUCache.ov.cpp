@@ -27,7 +27,7 @@ D2LUA_OV_CHECK("D2CMP.SRC.LRUCache.LRUCACHE_GetOrAlloc", ::D2CMP::SRC::LRUCache:
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(597, "D2CMP.SRC.LRUCache.LRUCACHE_Init", ::D2CMP::SRC::LRUCache::d2lua_ov_597, 6, "vppnpn", "D2LRUCacheStrc|D2PoolManagerStrc|pfnLruFreeEntry"),
     D2LUA_OV(598, "D2CMP.SRC.LRUCache.LRUCACHE_PopOldest", ::D2CMP::SRC::LRUCache::d2lua_ov_598, 6, "pp", "D2LRUCacheNodeStrc|D2LRUCacheStrc"),
-    D2LUA_OV(599, "D2CMP.SRC.LRUCache.LRUCACHE_Unlink", ::D2CMP::SRC::LRUCache::d2lua_ov_599, 6, "vpp", "D2LRUCacheNodeStrc|D2LRUCacheStrc"),
+    D2LUA_OV(599, "D2CMP.SRC.LRUCache.LRUCACHE_Unlink", ::D2CMP::SRC::LRUCache::d2lua_ov_599, 6, "vpp", "D2LRUCacheStrc|D2LRUCacheNodeStrc"),
     D2LUA_OV(600, "D2CMP.SRC.LRUCache.LRUCACHE_ForEach", ::D2CMP::SRC::LRUCache::d2lua_ov_600, 6, "vppn", "D2LRUCacheStrc|fpLRUCacheForEachFn"),
     D2LUA_OV(601, "D2CMP.SRC.LRUCache.LRUCACHE_AllocEntry", ::D2CMP::SRC::LRUCache::d2lua_ov_601, 6, "ppn", "D2LRUCacheNodeStrc|D2LRUCacheStrc"),
     D2LUA_OV(602, "D2CMP.SRC.LRUCache.LRUCACHE_FreeEntry", ::D2CMP::SRC::LRUCache::d2lua_ov_602, 6, "vpp", "D2LRUCacheStrc|D2LRUCacheNodeStrc"),

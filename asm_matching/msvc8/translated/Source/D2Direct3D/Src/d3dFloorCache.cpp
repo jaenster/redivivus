@@ -333,68 +333,48 @@ void __fastcall D3DFLOOR_Free(D3DFloorCacheStrc * pCache, BOOL bInvalidateAll) {
     }
 }
 
+static inline D3DFloorCacheNodeStrc* D3DFLOOR_PopFreeHeadInline(D3DFloorCacheStrc * pCache) {
+    D3DFloorCacheNodeStrc* pNode = pCache->pFreeHead;
+    if (!pNode) {
+      return 0;
+    }
+
+    D3DFloorCacheNodeStrc* pNewFreeHead = pNode->pNext;
+    pCache->pFreeHead = pNewFreeHead;
+    if (pNewFreeHead) {
+      pNewFreeHead->pPrev = 0;
+    } else {
+      pCache->pFreeTail = 0;
+    }
+
+    pNode->pNext = 0;
+    pNode->pPrev = 0;
+    return pNode;
+}
+
+static inline int D3DFLOOR_AllocateNodeInline(D3DFloorCacheStrc * pCache) {
+    if (pCache->nUsedCount == pCache->nMaxNodes) {
+      return 0;
+    }
+
+    D3DFloorCacheNodeStrc* pNode = D3DFLOOR_PopFreeHeadInline(pCache);
+    if (!pCache->pUsedHead) {
+      pCache->pUsedHead = pNode;
+    } else {
+      pCache->pUsedTail->pNext = pNode;
+      pNode->pPrev = pCache->pUsedTail;
+    }
+
+    pCache->nUsedCount++;
+    pCache->pUsedTail = pNode;
+    return pNode->nIndex + 1;
+}
+
 int32_t __fastcall D3DFLOOR_EnsureAvailableNode(D3DFloorCacheStrc * pCache) {
-    D3DFloorCacheNodeStrc* pNode;
-    D3DFloorCacheNodeStrc* pNextNode;
     int nAllocResult = D3DFLOOR_AllocateNodeFromFreeList(pCache);
     while (!nAllocResult) {
-      do {
-        if (pCache->nUsedCount) {
-          pNode = pCache->pUsedHead;
-          if (pNode) {
-            pNextNode = pNode->pNext;
-            pCache->pUsedHead = pNextNode;
-            if (pNextNode) {
-              pNextNode->pPrev = 0;
-            } else {
-              pCache->pUsedTail = 0;
-            }
-
-            pNode->pNext = 0;
-            pNode->pPrev = 0;
-            if (pNode->pTile) {
-              pNode->pTile->nTextureCacheIndex = 0;
-              pNode->pTile = 0;
-            }
-            if (!pCache->pFreeHead) {
-              pCache->pFreeHead = pNode;
-            } else {
-              pCache->pFreeTail->pNext = pNode;
-              pNode->pPrev = pCache->pFreeTail;
-            }
-
-            pCache->pFreeTail = pNode;
-          }
-
-          pCache->nUsedCount--;
-        }
-      } while (pCache->nUsedCount == pCache->nMaxNodes);
-
-      pNode = pCache->pFreeHead;
-      if (!pNode) {
-        pNode = 0;
-      } else {
-        pNextNode = pNode->pNext;
-        pCache->pFreeHead = pNextNode;
-        if (pNextNode) {
-          pNextNode->pPrev = 0;
-        } else {
-          pCache->pFreeTail = 0;
-        }
-
-        pNode->pNext = 0;
-        pNode->pPrev = 0;
-      }
-      if (!pCache->pUsedHead) {
-        pCache->pUsedHead = pNode;
-      } else {
-        pCache->pUsedTail->pNext = pNode;
-        pNode->pPrev = pCache->pUsedTail;
-      }
-
-      pCache->nUsedCount++;
-      pCache->pUsedTail = pNode;
-      nAllocResult = pNode->nIndex + 1;
+      D3DFLOOR_EvictLRU(pCache);
+      nAllocResult = D3DFLOOR_AllocateNodeInline(pCache);
     }
 
     return nAllocResult;

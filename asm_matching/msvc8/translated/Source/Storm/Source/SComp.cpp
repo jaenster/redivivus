@@ -865,13 +865,17 @@ static void __stdcall SCOMP_ReleaseTempBuffer(int32_t bShared, void * pBuf) {
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779214);
 }
 
+// Two byte ranges of the same length overlap.
+static inline BOOL SCOMP_RangesOverlap(uint8_t* pA, uint8_t* pB, uint32_t nSize) {
+    return pA + nSize > pB && pB + nSize > pA;
+}
+
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SCompCompress". SComp exports exactly two symbols, SCompCompress and SCompDecompress.
 // @wasnamed SCOMP_Compress
 // @basis behaviour-confirmed. (dst, pdstlen, src, srclen, methodmask, level, userdata). Counts the set bits of the method mask, rejects any bit outside the supported set (mask & 0xffffff34), walks the codec dispatch table paSCompCompressCodecTable forward applying each selected codec, ping-pongs between the destination and a scratch buffer from SCOMP_s_AllocDecompressBuffer, drops any codec that failed to shrink the data, and writes the surviving method mask as the FIRST OUTPUT BYTE - the byte SCompDecompress reads back.
 // @seealso SCompDecompress 0041e720
 BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSrc, uint32_t nSrcLen, uint32_t nMethodMask, uint32_t nLevel, uint32_t dwUserData) {
-    // Static local variables (originally global data)
-    static SCompEncodeCodecEntryStrc paSCompCompressCodecTable[5] = {
+    static const SCompEncodeCodecEntryStrc paSCompCompressCodecTable[5] = {
     {
         /* .dwMethodMask = */ 0x40,
         /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::SCOMP_AdpcmMonoCompress
@@ -894,107 +898,72 @@ BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSr
     }
 }; D2_STATIC_GUARD(paSCompCompressCodecTable, "Storm::Source::SComp::SCompCompress::paSCompCompressCodecTable");
 
-    // Frame slots -12..-4 are ONE object: &nResultLen is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint32_t nResultLen;
-      uint32_t* pTempBuf;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint32_t* _Src;
-    uint32_t* pScratch;
-    uint32_t _Size;
-    uint32_t nUnsupportedMask;
-    uint32_t nSrcLenCur;
-    nSrcLenCur = nSrcLen;
-    uint32_t* pSrcCur;
-    pSrcCur = pSrc;
-    SCompEncodeCodecEntryStrc* pEntry;
-    if (!((pDst && pnDstLen ? (*pnDstLen < nSrcLen) - 1 : 0) & (pSrc != 0 ? (uint32_t)-1 : 0))) {
-      SErr::SErrSetLastError(0x57);
-    } else {
-      uint32_t nMethodBit;
-      nSrcLen = (uint32_t)((nMethodMask & 0x40) != 0);
-      if (nMethodMask & 0x80) {
-        nSrcLen++;
-      }
-      if (nMethodMask & 1) {
-        nSrcLen++;
-      }
-      if (nMethodMask & 2) {
-        nSrcLen++;
-      }
-      if (nMethodMask & 8) {
-        nSrcLen++;
-      }
+    D2_CHECKS_BEGIN;
+    D2_CHECK(pDst);
+    D2_CHECKS_ASSUME_(pDst);
+    D2_CHECK(pnDstLen);
+    D2_CHECKS_ASSUME_(pnDstLen);
+    D2_CHECK(*pnDstLen >= nSrcLen);
+    D2_CHECKS_ASSUME_(*pnDstLen >= nSrcLen);
+    D2_CHECK(pSrc);
+    D2_CHECKS_ASSUME_(pSrc);
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
-      nUnsupportedMask = nMethodMask & -204;
-      if (!nUnsupportedMask) {
-        if (nSrcLen >= 2 || (__frame0.pTempBuf = 0 , pDst + nSrcLenCur > (unsigned char*)pSrc && (uint8_t*)((char*)pSrc + nSrcLenCur) > pDst) && nSrcLen) {
-          __frame0.pTempBuf = SCOMP_s_AllocDecompressBuffer(nSrcLenCur, (int32_t*)&nUnsupportedMask);
+    uint32_t nPasses = 0;
+    uint32_t dwUnsupported = nMethodMask;
+    for (int i = 0; i < (int)_countof(paSCompCompressCodecTable); i++) {
+      if (nMethodMask & paSCompCompressCodecTable[i].dwMethodMask) {
+        nPasses++;
+      }
+      dwUnsupported &= ~paSCompCompressCodecTable[i].dwMethodMask;
+    }
+    if (dwUnsupported) {
+      return 0;
+    }
+
+    int32_t bTempBufShared = 0;
+    uint8_t* pWorkBuf = nullptr;
+    if (nPasses >= 2 || SCOMP_RangesOverlap(pDst, (uint8_t*)pSrc, nSrcLen) && nPasses) {
+      pWorkBuf = (uint8_t*)SCOMP_s_AllocDecompressBuffer(nSrcLen, &bTempBufShared);
+    }
+
+    // Passes alternate between the work buffer and the destination after its method byte.
+    uint8_t* pIn = (uint8_t*)pSrc;
+    uint32_t nInSize = nSrcLen;
+    for (int i = 0; i < (int)_countof(paSCompCompressCodecTable); i++) {
+      if (paSCompCompressCodecTable[i].dwMethodMask & nMethodMask) {
+        nPasses--;
+        uint8_t* pOut = (nPasses & 1) ? pWorkBuf : pDst + 1;
+        if (SCOMP_RangesOverlap(pOut, pIn, nInSize)) {
+          pOut = SCOMP_RangesOverlap(pOut, pWorkBuf, nInSize) ? pDst + 1 : pWorkBuf;
         }
-
-        pEntry = &paSCompCompressCodecTable[0];
-        nMethodBit = nMethodMask;
-        do {
-          _Src = pSrcCur;
-          _Size = nSrcLenCur;
-          if (pEntry->dwMethodMask & nMethodBit) {
-            nSrcLen--;
-            pScratch = __frame0.pTempBuf;
-            if (!(nSrcLen & 1)) {
-              pScratch = (uint32_t*)(pDst + 1);
-            }
-
-            _Src = pScratch;
-            if ((uint32_t*)((char*)pScratch + nSrcLenCur) > pSrcCur && (uint32_t*)(nSrcLenCur + (char*)pSrcCur) > pScratch) {
-              _Src = __frame0.pTempBuf;
-              if ((uint32_t*)((char*)pScratch + nSrcLenCur) > __frame0.pTempBuf && (uint32_t*)(nSrcLenCur + (char*)__frame0.pTempBuf) > pScratch) {
-                _Src = (uint32_t*)(pDst + 1);
-              }
-            }
-
-            __frame0.nResultLen = nSrcLenCur - 1;
-            pEntry->pfnCodec((short int*)_Src, &__frame0.nResultLen, (short int*)pSrcCur, nSrcLenCur, &nLevel, dwUserData);
-            nMethodBit = nMethodMask;
-            _Size = __frame0.nResultLen;
-            if (__frame0.nResultLen + 1 >= nSrcLenCur) {
-              nMethodMask &= ~pEntry->dwMethodMask;
-              nMethodBit = nMethodMask;
-              _Src = pSrcCur;
-              _Size = nSrcLenCur;
-            }
-          }
-
-          pEntry++;
-          pSrcCur = _Src;
-          nSrcLenCur = _Size;
-        } while ((intptr_t)pEntry < (intptr_t)((char*)&paSCompCompressCodecTable + sizeof(paSCompCompressCodecTable)));
-
-        if (_Src != (uint32_t*)pDst) {
-          if (_Src != (uint32_t*)(pDst + 1)) {
-            if (!nMethodBit) {
-              SMem::SMemCopy(pDst, _Src, _Size);
-              goto cleanup;
-            }
-
-            SMem::SMemCopy(pDst + 1, _Src, _Size);
-            nMethodBit = nMethodMask & 0xff;
-          }
-
-          *pDst = (uint8_t)nMethodBit;
-          _Size++;
+        uint32_t nOutSize = nInSize - 1;
+        paSCompCompressCodecTable[i].pfnCodec((short*)pOut, &nOutSize, (short*)pIn, nInSize, &nLevel, dwUserData);
+        // A pass that does not shrink the data is dropped from the method byte.
+        if (nOutSize + 1 < nInSize) {
+          pIn = pOut;
+          nInSize = nOutSize;
+        } else {
+          nMethodMask &= ~paSCompCompressCodecTable[i].dwMethodMask;
         }
-
-        cleanup:
-        *pnDstLen = _Size;
-        SCOMP_ReleaseTempBuffer(nUnsupportedMask, __frame0.pTempBuf);
-        return 1;
       }
     }
 
-    return 0;
+    if (pIn != pDst) {
+      if (pIn == pDst + 1) {
+        *pDst = (uint8_t)nMethodMask;
+        nInSize++;
+      } else if (nMethodMask) {
+        SMem::SMemCopy(pDst + 1, pIn, nInSize);
+        *pDst = (uint8_t)nMethodMask;
+        nInSize++;
+      } else {
+        SMem::SMemCopy(pDst, pIn, nInSize);
+      }
+    }
+    *pnDstLen = nInSize;
+    SCOMP_ReleaseTempBuffer(bTempBufShared, pWorkBuf);
+    return 1;
 }
 
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SCompDecompress". SComp exports exactly two symbols, SCompCompress and SCompDecompress.

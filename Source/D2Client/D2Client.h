@@ -402,9 +402,9 @@ struct D2BNetClientCallbacksStrc {
     /* 0x08 */ int (__fastcall *pfnSendLogonRequest)(char *, char *);
     /* 0x0C */ BOOL (__stdcall *pfnWaitForLogonResponse)();
     /* 0x10 */ BOOL (__stdcall *pfnDisconnect)();
-    /* 0x14 */ void (__fastcall *pfnSendChatCommand)(uint8_t *);
+    /* 0x14 */ BOOL (__fastcall *pfnSendChatCommand)(uint8_t *);
     /* 0x18 */ void * (__stdcall *pfnGetChannelNamePtr)();
-    /* 0x1C */ void (__fastcall *pfnSendJoinChannel)(char *, int, int);
+    /* 0x1C */ BOOL (__fastcall *pfnSendJoinChannel)(char *, int, int);
     /* 0x20 */ char * (__fastcall *pfnSendGetChannelList)(int);
     /* 0x24 */ int (__fastcall *pfnDequeueMessage)(int *, void *);
     /* 0x28 */ int (__fastcall *pfnGetStateAndClear)(intptr_t *);

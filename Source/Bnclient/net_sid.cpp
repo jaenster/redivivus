@@ -637,6 +637,25 @@ BOOL __fastcall NET_SID_CLIENT_Incoming_NewsInfo(char * pBytes, uint32_t nSize) 
     return ::Bnclient::BnSend::NET_SID_CLIENT_Incoming0x46(pBytes, nSize);
 }
 
+static inline BOOL NET_SID_CLIENT_IsValidAuthInfo(const char* pPacket, uint32_t nPacketSize) {
+    if (nPacketSize < sizeof(SID_S2C_AuthInfo) + 1 || pPacket[nPacketSize - 1] != '\0') {
+      return FALSE;
+    }
+
+    int nNullCount = 0;
+    for (uint32_t i = offsetof(SID_S2C_AuthInfo, szArchiveFilename); i < nPacketSize - 1; i++) {
+      if (pPacket[i] == '\0') {
+        nNullCount++;
+      }
+    }
+
+    if (nNullCount != 1) {
+      return FALSE;
+    }
+
+    return TRUE;
+}
+
 // SID_AUTH_INFO (0x50) packet handler - Server sends version check challenge
 // Receives initial authentication information from Battle.net server including:
 // - Server token (4 bytes) for challenge-response authentication
@@ -648,41 +667,22 @@ BOOL __fastcall NET_SID_CLIENT_Incoming_NewsInfo(char * pBytes, uint32_t nSize) 
 // for version verification. Formula string drives the CheckRevision algorithm.
 // 1.14d mac: 00051c15
 BOOL __fastcall NET_SID_CLIENT_Incoming_AuthInfo(SID_S2C_AuthInfo * pPacketData, uint32_t nPacketSize) {
+    if (!NET_SID_CLIENT_IsValidAuthInfo((const char*)pPacketData, nPacketSize)) {
+      return 0;
+    }
+
     FILETIME ftArchiveTimestamp;
-    if (!(nPacketSize >= 0x16 && *(char*)((char*)pPacketData + (nPacketSize - 1)) == '\0')) {
-      return 0;
-    }
-
-    uint32_t nByteIndex = 0x14;
-    int nNullCount = 0;
-    if (!(0x14 < nPacketSize - 1)) {
-      return 0;
-    }
-
-    do {
-      if (*(char*)((intptr_t)&pPacketData->dwServerToken + nByteIndex) == '\0') {
-        nNullCount++;
-      }
-
-      nByteIndex++;
-    } while (nByteIndex < nPacketSize - 1);
-
-    if (nNullCount != 1) {
-      return 0;
-    }
-
     ftArchiveTimestamp.dwLowDateTime = pPacketData->ftArchiveTimeLow;
     ftArchiveTimestamp.dwHighDateTime = pPacketData->ftArchiveTimeHigh;
-    uint32_t dwClientToken = pPacketData->dwClientToken; // steer-ok: generated form, kept as emitted
-    DWORD dwServerToken = pPacketData->dwServerToken; // steer-ok: generated form, kept as emitted
-    char* szText = &pPacketData->szArchiveFilename;
-    uint32_t pArchiveNameEnd = Storm::Source::SSTR::SStrLen(szText);
-    char* szCheckRevisionFormula = szText + (pArchiveNameEnd + 1); // steer-ok: generated form, kept as emitted
+    DWORD dwServerToken = pPacketData->dwServerToken;
+    uint32_t dwClientToken = pPacketData->dwClientToken;
+    char* szArchiveFilename = &pPacketData->szArchiveFilename;
+    char* szCheckRevisionFormula = szArchiveFilename + Storm::Source::SSTR::SStrLen(szArchiveFilename) + 1;
     BnSend::BNSEND_SetServerToken(dwClientToken);
     BnSend::BNSEND_SetClientToken(dwServerToken);
     BnSend::BNSEND_SendString(szCheckRevisionFormula);
     BnDownload::BNDOWNLOAD_SetPatchFilename("");
-    BnDownload::BNDOWNLOAD_InitiateFileDownload(-0x7fffffff, 3, 0, 0, &ftArchiveTimestamp, szText, nullptr);
+    BnDownload::BNDOWNLOAD_InitiateFileDownload(-0x7fffffff, 3, 0, 0, &ftArchiveTimestamp, szArchiveFilename, nullptr);
     return 1;
 }
 

@@ -143,5 +143,5 @@ fnAppModeRun * (__fastcall AppModeMultiplayerInit)(HMODULE hModule);
 // Multiplayer app mode shutdown (no-op).
 void __stdcall AppModeMultiplayerShutdown();
 // Battle.net game creation and joining functions - handle both realm and open bnet modes
-void __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp);
+BOOL __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp);
 } // namespace D2Multi::ChatDlg
