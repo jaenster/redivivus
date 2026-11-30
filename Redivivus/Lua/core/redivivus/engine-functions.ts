@@ -12544,7 +12544,6 @@ export interface NS_D2Gdi_Renderer_Windowed<T extends Tier> {
     readonly "DrawSolidRect": EngineFunction<(this: void, pRect: P<T, "tagRECT"> | undefined, nPaletteIndex: number) => void>;
     readonly "DrawSolidRectAlpha": EngineFunction<(this: void, nXStart: number, nYStart: number, nXEnd: number, nYEnd: number, dwColor: number, nAlpha: number) => void>;
     readonly "DrawSolidRectEx": EngineFunction<(this: void, nXStart: number, nYStart: number, nXEnd: number, nYEnd: number, dwColor: number, nDrawMode: number) => void>;
-    readonly "DrawSolidRect_HaltTail": EngineFunction<(this: void, nLine: number) => void>;
     readonly "DrawSolidSquare": EngineFunction<(this: void, pPoint: P<T, "POINT"> | undefined, nSize: number, nPaletteIndex: number) => void>;
     readonly "DrawString": EngineFunction<(this: void, nPosX: number, nPosY: number, szFormat: P<T, "char"> | undefined, va: P<T, "va_list"> | undefined) => void>;
     readonly "DrawTransWallTile": EngineFunction<(this: void, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined, nPosX: number, nPosY: number, pLight: P<T, "D2GfxLightStrc"> | undefined, nScreenPanels: number, nAlpha: number) => number>;

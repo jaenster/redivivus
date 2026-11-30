@@ -4,231 +4,231 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14330 = &MISC_OperatorDeleteShim; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14331 = &SMEM_FatalError; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14332 = &SMEM_GetHandleByCaller; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14333 = &Unreferenced_004116e0; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14334 = &SMemExtractBucketIndex; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14329 = &MISC_OperatorDeleteShim; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14330 = &SMEM_FatalError; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14331 = &SMEM_GetHandleByCaller; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14332 = &Unreferenced_004116e0; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14333 = &SMemExtractBucketIndex; }
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14335 = &SMEM_LockHeapByBlockPtr; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14334 = &SMEM_LockHeapByBlockPtr; }
 #endif
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14336 = &SMemFindHeapByHash; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14337 = &SMEM_Warning; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14338 = &SMEM_UnlockHeap; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14335 = &SMemFindHeapByHash; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14336 = &SMEM_Warning; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14337 = &SMEM_UnlockHeap; }
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14339 = &SMEM_AllocateHeap; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14338 = &SMEM_AllocateHeap; }
 #endif
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14340 = &SMEM_CheckValidBlock; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14341 = &SMemCalculateAllocationLayout; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14342 = &SMEM_ComputePageSize; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14343 = &SMEM_FillBlockHeaderAndSignatures; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14344 = &SMEM_FreeHeap; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14339 = &SMEM_CheckValidBlock; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14340 = &SMemCalculateAllocationLayout; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14341 = &SMEM_ComputePageSize; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14342 = &SMEM_FillBlockHeaderAndSignatures; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14343 = &SMEM_FreeHeap; }
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14345 = &SMEM_FreeHeapBlock; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14344 = &SMEM_FreeHeapBlock; }
 #endif
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14346 = &SMemGetBlockDataAndSize; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14347 = &SMEM_GrowCommitSize; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14345 = &SMemGetBlockDataAndSize; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14346 = &SMEM_GrowCommitSize; }
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14348 = &SMEM_SatisfyFreeRequest; }
-#endif
-#if D2_ARCH_X64 || D2_ARCH_ARM64
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14349 = &SMemCoalesceFreeBlocks; }
-#endif
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14350 = &SMemInitialize; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14351 = &SMemSetDebugFlags; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14352 = &Unreferenced_00411da0; }
-#if D2_ARCH_X64 || D2_ARCH_ARM64
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14353 = &SMEM_CombineFreeBlocks; }
-#endif
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14354 = &SMEM_DestroyHeap; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14355 = &SMEM_FreeEmptyHeaps; }
-#if D2_ARCH_X64 || D2_ARCH_ARM64
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14356 = &SMemReallocInPlace; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14347 = &SMEM_SatisfyFreeRequest; }
 #endif
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14357 = &SMemShrinkBlock; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14348 = &SMemCoalesceFreeBlocks; }
 #endif
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14358 = &SMemDestroy; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14359 = &SMemFindNextBlock; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14360 = &SMemFindNextHeap; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14361 = &SMemFree; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14362 = &SMemGetHeapByCaller; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14363 = &SMemGetHeapByPtr; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14364 = &SMemGetSize; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14365 = &SMemHeapCreate; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14366 = &SMemHeapDestroy; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14367 = &SMemHeapFree; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14368 = &SMemHeapSize; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14349 = &SMemInitialize; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14350 = &SMemSetDebugFlags; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14351 = &Unreferenced_00411da0; }
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14369 = &SMEM_AllocateHeapBlock; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14352 = &SMEM_CombineFreeBlocks; }
+#endif
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14353 = &SMEM_DestroyHeap; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14354 = &SMEM_FreeEmptyHeaps; }
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14355 = &SMemReallocInPlace; }
 #endif
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14370 = &SMEM_SatisfyAllocRequest; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14356 = &SMemShrinkBlock; }
+#endif
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14357 = &SMemDestroy; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14358 = &SMemFindNextBlock; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14359 = &SMemFindNextHeap; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14360 = &SMemFree; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14361 = &SMemGetHeapByCaller; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14362 = &SMemGetHeapByPtr; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14363 = &SMemGetSize; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14364 = &SMemHeapCreate; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14365 = &SMemHeapDestroy; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14366 = &SMemHeapFree; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14367 = &SMemHeapSize; }
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14368 = &SMEM_AllocateHeapBlock; }
 #endif
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14371 = &SMEM_SatisfyReAllocRequest; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14369 = &SMEM_SatisfyAllocRequest; }
 #endif
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14372 = &SMemAlloc; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14373 = &SMemDumpState; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14374 = &SMemHeapAlloc; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14375 = &SMemHeapReAlloc; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14376 = &SMemReAlloc; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14377 = &SMemCmp; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14378 = &SMemCopy; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14379 = &SMemFill; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14380 = &SMemMove; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14381 = &SMemZero; }
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14370 = &SMEM_SatisfyReAllocRequest; }
+#endif
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14371 = &SMemAlloc; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14372 = &SMemDumpState; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14373 = &SMemHeapAlloc; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14374 = &SMemHeapReAlloc; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14375 = &SMemReAlloc; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14376 = &SMemCmp; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14377 = &SMemCopy; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14378 = &SMemFill; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14379 = &SMemMove; }
+namespace Storm::Source::SMem { constexpr auto d2lua_ov_14380 = &SMemZero; }
 
-D2LUA_OV_CHECK("Storm.Source.SMem.MISC_OperatorDeleteShim", ::Storm::Source::SMem::d2lua_ov_14330, "vp");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FatalError", ::Storm::Source::SMem::d2lua_ov_14331, "vnpn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_GetHandleByCaller", ::Storm::Source::SMem::d2lua_ov_14332, "npn");
-D2LUA_OV_CHECK("Storm.Source.SMem.Unreferenced_004116e0", ::Storm::Source::SMem::d2lua_ov_14333, "pp");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemExtractBucketIndex", ::Storm::Source::SMem::d2lua_ov_14334, "nn");
+D2LUA_OV_CHECK("Storm.Source.SMem.MISC_OperatorDeleteShim", ::Storm::Source::SMem::d2lua_ov_14329, "vp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FatalError", ::Storm::Source::SMem::d2lua_ov_14330, "vnpn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_GetHandleByCaller", ::Storm::Source::SMem::d2lua_ov_14331, "npn");
+D2LUA_OV_CHECK("Storm.Source.SMem.Unreferenced_004116e0", ::Storm::Source::SMem::d2lua_ov_14332, "pp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemExtractBucketIndex", ::Storm::Source::SMem::d2lua_ov_14333, "nn");
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_LockHeapByBlockPtr", ::Storm::Source::SMem::d2lua_ov_14335, "ppp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_LockHeapByBlockPtr", ::Storm::Source::SMem::d2lua_ov_14334, "ppp");
 #endif
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemFindHeapByHash", ::Storm::Source::SMem::d2lua_ov_14336, "ppnn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_Warning", ::Storm::Source::SMem::d2lua_ov_14337, "vpnn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_UnlockHeap", ::Storm::Source::SMem::d2lua_ov_14338, "vp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemFindHeapByHash", ::Storm::Source::SMem::d2lua_ov_14335, "ppnn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_Warning", ::Storm::Source::SMem::d2lua_ov_14336, "vpnn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_UnlockHeap", ::Storm::Source::SMem::d2lua_ov_14337, "vp");
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_AllocateHeap", ::Storm::Source::SMem::d2lua_ov_14339, "pnnnnnnp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_AllocateHeap", ::Storm::Source::SMem::d2lua_ov_14338, "pnnnnnnp");
 #endif
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_CheckValidBlock", ::Storm::Source::SMem::d2lua_ov_14340, "npnpn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemCalculateAllocationLayout", ::Storm::Source::SMem::d2lua_ov_14341, "vnpppp");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_ComputePageSize", ::Storm::Source::SMem::d2lua_ov_14342, "v");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FillBlockHeaderAndSignatures", ::Storm::Source::SMem::d2lua_ov_14343, "vnnppn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FreeHeap", ::Storm::Source::SMem::d2lua_ov_14344, "vp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_CheckValidBlock", ::Storm::Source::SMem::d2lua_ov_14339, "npnpn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemCalculateAllocationLayout", ::Storm::Source::SMem::d2lua_ov_14340, "vnpppp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_ComputePageSize", ::Storm::Source::SMem::d2lua_ov_14341, "v");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FillBlockHeaderAndSignatures", ::Storm::Source::SMem::d2lua_ov_14342, "vnnppn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FreeHeap", ::Storm::Source::SMem::d2lua_ov_14343, "vp");
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FreeHeapBlock", ::Storm::Source::SMem::d2lua_ov_14345, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FreeHeapBlock", ::Storm::Source::SMem::d2lua_ov_14344, "vpp");
 #endif
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemGetBlockDataAndSize", ::Storm::Source::SMem::d2lua_ov_14346, "vpppp");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_GrowCommitSize", ::Storm::Source::SMem::d2lua_ov_14347, "nnp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemGetBlockDataAndSize", ::Storm::Source::SMem::d2lua_ov_14345, "vpppp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_GrowCommitSize", ::Storm::Source::SMem::d2lua_ov_14346, "nnp");
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_SatisfyFreeRequest", ::Storm::Source::SMem::d2lua_ov_14348, "vppp");
-#endif
-#if D2_ARCH_X64 || D2_ARCH_ARM64
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemCoalesceFreeBlocks", ::Storm::Source::SMem::d2lua_ov_14349, "vpppp");
-#endif
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemInitialize", ::Storm::Source::SMem::d2lua_ov_14350, "v");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemSetDebugFlags", ::Storm::Source::SMem::d2lua_ov_14351, "vnn");
-D2LUA_OV_CHECK("Storm.Source.SMem.Unreferenced_00411da0", ::Storm::Source::SMem::d2lua_ov_14352, "n");
-#if D2_ARCH_X64 || D2_ARCH_ARM64
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_CombineFreeBlocks", ::Storm::Source::SMem::d2lua_ov_14353, "vp");
-#endif
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_DestroyHeap", ::Storm::Source::SMem::d2lua_ov_14354, "pp");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FreeEmptyHeaps", ::Storm::Source::SMem::d2lua_ov_14355, "v");
-#if D2_ARCH_X64 || D2_ARCH_ARM64
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemReallocInPlace", ::Storm::Source::SMem::d2lua_ov_14356, "npnnp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_SatisfyFreeRequest", ::Storm::Source::SMem::d2lua_ov_14347, "vppp");
 #endif
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemShrinkBlock", ::Storm::Source::SMem::d2lua_ov_14357, "vpnnp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemCoalesceFreeBlocks", ::Storm::Source::SMem::d2lua_ov_14348, "vpppp");
 #endif
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemDestroy", ::Storm::Source::SMem::d2lua_ov_14358, "n");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemFindNextBlock", ::Storm::Source::SMem::d2lua_ov_14359, "nnppp");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemFindNextHeap", ::Storm::Source::SMem::d2lua_ov_14360, "nnpp");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemFree", ::Storm::Source::SMem::d2lua_ov_14361, "nppnn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemGetHeapByCaller", ::Storm::Source::SMem::d2lua_ov_14362, "npn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemGetHeapByPtr", ::Storm::Source::SMem::d2lua_ov_14363, "np");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemGetSize", ::Storm::Source::SMem::d2lua_ov_14364, "nppn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapCreate", ::Storm::Source::SMem::d2lua_ov_14365, "nnnn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapDestroy", ::Storm::Source::SMem::d2lua_ov_14366, "nn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapFree", ::Storm::Source::SMem::d2lua_ov_14367, "nnnp");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapSize", ::Storm::Source::SMem::d2lua_ov_14368, "nnnp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemInitialize", ::Storm::Source::SMem::d2lua_ov_14349, "v");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemSetDebugFlags", ::Storm::Source::SMem::d2lua_ov_14350, "vnn");
+D2LUA_OV_CHECK("Storm.Source.SMem.Unreferenced_00411da0", ::Storm::Source::SMem::d2lua_ov_14351, "n");
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_AllocateHeapBlock", ::Storm::Source::SMem::d2lua_ov_14369, "pnnp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_CombineFreeBlocks", ::Storm::Source::SMem::d2lua_ov_14352, "vp");
+#endif
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_DestroyHeap", ::Storm::Source::SMem::d2lua_ov_14353, "pp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FreeEmptyHeaps", ::Storm::Source::SMem::d2lua_ov_14354, "v");
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemReallocInPlace", ::Storm::Source::SMem::d2lua_ov_14355, "npnnp");
 #endif
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_SatisfyAllocRequest", ::Storm::Source::SMem::d2lua_ov_14370, "ppnnp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemShrinkBlock", ::Storm::Source::SMem::d2lua_ov_14356, "vpnnp");
+#endif
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemDestroy", ::Storm::Source::SMem::d2lua_ov_14357, "n");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemFindNextBlock", ::Storm::Source::SMem::d2lua_ov_14358, "nnppp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemFindNextHeap", ::Storm::Source::SMem::d2lua_ov_14359, "nnpp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemFree", ::Storm::Source::SMem::d2lua_ov_14360, "nppnn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemGetHeapByCaller", ::Storm::Source::SMem::d2lua_ov_14361, "npn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemGetHeapByPtr", ::Storm::Source::SMem::d2lua_ov_14362, "np");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemGetSize", ::Storm::Source::SMem::d2lua_ov_14363, "nppn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapCreate", ::Storm::Source::SMem::d2lua_ov_14364, "nnnn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapDestroy", ::Storm::Source::SMem::d2lua_ov_14365, "nn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapFree", ::Storm::Source::SMem::d2lua_ov_14366, "nnnp");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapSize", ::Storm::Source::SMem::d2lua_ov_14367, "nnnp");
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_AllocateHeapBlock", ::Storm::Source::SMem::d2lua_ov_14368, "pnnp");
 #endif
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_SatisfyReAllocRequest", ::Storm::Source::SMem::d2lua_ov_14371, "pppppnn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_SatisfyAllocRequest", ::Storm::Source::SMem::d2lua_ov_14369, "ppnnp");
 #endif
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemAlloc", ::Storm::Source::SMem::d2lua_ov_14372, "pnpnn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemDumpState", ::Storm::Source::SMem::d2lua_ov_14373, "npn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapAlloc", ::Storm::Source::SMem::d2lua_ov_14374, "pnnn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapReAlloc", ::Storm::Source::SMem::d2lua_ov_14375, "pnnpn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemReAlloc", ::Storm::Source::SMem::d2lua_ov_14376, "ppnpnn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemCmp", ::Storm::Source::SMem::d2lua_ov_14377, "nppn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemCopy", ::Storm::Source::SMem::d2lua_ov_14378, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemFill", ::Storm::Source::SMem::d2lua_ov_14379, "vpnn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemMove", ::Storm::Source::SMem::d2lua_ov_14380, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemZero", ::Storm::Source::SMem::d2lua_ov_14381, "vpn");
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_SatisfyReAllocRequest", ::Storm::Source::SMem::d2lua_ov_14370, "pppppnn");
+#endif
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemAlloc", ::Storm::Source::SMem::d2lua_ov_14371, "pnpnn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemDumpState", ::Storm::Source::SMem::d2lua_ov_14372, "npn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapAlloc", ::Storm::Source::SMem::d2lua_ov_14373, "pnnn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapReAlloc", ::Storm::Source::SMem::d2lua_ov_14374, "pnnpn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemReAlloc", ::Storm::Source::SMem::d2lua_ov_14375, "ppnpnn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemCmp", ::Storm::Source::SMem::d2lua_ov_14376, "nppn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemCopy", ::Storm::Source::SMem::d2lua_ov_14377, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemFill", ::Storm::Source::SMem::d2lua_ov_14378, "vpnn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemMove", ::Storm::Source::SMem::d2lua_ov_14379, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SMem.SMemZero", ::Storm::Source::SMem::d2lua_ov_14380, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(14330, "Storm.Source.SMem.MISC_OperatorDeleteShim", ::Storm::Source::SMem::d2lua_ov_14330, 6, "vp", "void"),
-    D2LUA_OV(14331, "Storm.Source.SMem.SMEM_FatalError", ::Storm::Source::SMem::d2lua_ov_14331, 6, "vnpn", "uint32_t"),
-    D2LUA_OV(14332, "Storm.Source.SMem.SMEM_GetHandleByCaller", ::Storm::Source::SMem::d2lua_ov_14332, 6, "npn", "char"),
-    D2LUA_OV(14333, "Storm.Source.SMem.Unreferenced_004116e0", ::Storm::Source::SMem::d2lua_ov_14333, 6, "pp", "void|D2FogHeapBlockHdrStrc"),
-    D2LUA_OV(14334, "Storm.Source.SMem.SMemExtractBucketIndex", ::Storm::Source::SMem::d2lua_ov_14334, 6, "nn", ""),
+    D2LUA_OV(14329, "Storm.Source.SMem.MISC_OperatorDeleteShim", ::Storm::Source::SMem::d2lua_ov_14329, 6, "vp", "void"),
+    D2LUA_OV(14330, "Storm.Source.SMem.SMEM_FatalError", ::Storm::Source::SMem::d2lua_ov_14330, 6, "vnpn", "uint32_t"),
+    D2LUA_OV(14331, "Storm.Source.SMem.SMEM_GetHandleByCaller", ::Storm::Source::SMem::d2lua_ov_14331, 6, "npn", "char"),
+    D2LUA_OV(14332, "Storm.Source.SMem.Unreferenced_004116e0", ::Storm::Source::SMem::d2lua_ov_14332, 6, "pp", "void|D2FogHeapBlockHdrStrc"),
+    D2LUA_OV(14333, "Storm.Source.SMem.SMemExtractBucketIndex", ::Storm::Source::SMem::d2lua_ov_14333, 6, "nn", ""),
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-    D2LUA_OV(14335, "Storm.Source.SMem.SMEM_LockHeapByBlockPtr", ::Storm::Source::SMem::d2lua_ov_14335, 6, "ppp", "D2FogHeapDescStrc|uint32_t|D2FogHeapBlockHdrStrc"),
+    D2LUA_OV(14334, "Storm.Source.SMem.SMEM_LockHeapByBlockPtr", ::Storm::Source::SMem::d2lua_ov_14334, 6, "ppp", "D2FogHeapDescStrc|uint32_t|D2FogHeapBlockHdrStrc"),
 #endif
-    D2LUA_OV(14336, "Storm.Source.SMem.SMemFindHeapByHash", ::Storm::Source::SMem::d2lua_ov_14336, 6, "ppnn", "uint32_t|uint32_t"),
-    D2LUA_OV(14337, "Storm.Source.SMem.SMEM_Warning", ::Storm::Source::SMem::d2lua_ov_14337, 6, "vpnn", "uint32_t"),
-    D2LUA_OV(14338, "Storm.Source.SMem.SMEM_UnlockHeap", ::Storm::Source::SMem::d2lua_ov_14338, 6, "vp", "int"),
+    D2LUA_OV(14335, "Storm.Source.SMem.SMemFindHeapByHash", ::Storm::Source::SMem::d2lua_ov_14335, 6, "ppnn", "uint32_t|uint32_t"),
+    D2LUA_OV(14336, "Storm.Source.SMem.SMEM_Warning", ::Storm::Source::SMem::d2lua_ov_14336, 6, "vpnn", "uint32_t"),
+    D2LUA_OV(14337, "Storm.Source.SMem.SMEM_UnlockHeap", ::Storm::Source::SMem::d2lua_ov_14337, 6, "vp", "int"),
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-    D2LUA_OV(14339, "Storm.Source.SMem.SMEM_AllocateHeap", ::Storm::Source::SMem::d2lua_ov_14339, 6, "pnnnnnnp", "D2FogHeapDescStrc|uint32_t"),
+    D2LUA_OV(14338, "Storm.Source.SMem.SMEM_AllocateHeap", ::Storm::Source::SMem::d2lua_ov_14338, 6, "pnnnnnnp", "D2FogHeapDescStrc|uint32_t"),
 #endif
-    D2LUA_OV(14340, "Storm.Source.SMem.SMEM_CheckValidBlock", ::Storm::Source::SMem::d2lua_ov_14340, 6, "npnpn", "void|char"),
-    D2LUA_OV(14341, "Storm.Source.SMem.SMemCalculateAllocationLayout", ::Storm::Source::SMem::d2lua_ov_14341, 6, "vnpppp", "int|int|int|int"),
-    D2LUA_OV(14342, "Storm.Source.SMem.SMEM_ComputePageSize", ::Storm::Source::SMem::d2lua_ov_14342, 6, "v", ""),
-    D2LUA_OV(14343, "Storm.Source.SMem.SMEM_FillBlockHeaderAndSignatures", ::Storm::Source::SMem::d2lua_ov_14343, 6, "vnnppn", "D2FogHeapDescStrc|D2FogHeapBlockHdrStrc"),
-    D2LUA_OV(14344, "Storm.Source.SMem.SMEM_FreeHeap", ::Storm::Source::SMem::d2lua_ov_14344, 6, "vp", "D2FogHeapDescStrc"),
+    D2LUA_OV(14339, "Storm.Source.SMem.SMEM_CheckValidBlock", ::Storm::Source::SMem::d2lua_ov_14339, 6, "npnpn", "void|char"),
+    D2LUA_OV(14340, "Storm.Source.SMem.SMemCalculateAllocationLayout", ::Storm::Source::SMem::d2lua_ov_14340, 6, "vnpppp", "int|int|int|int"),
+    D2LUA_OV(14341, "Storm.Source.SMem.SMEM_ComputePageSize", ::Storm::Source::SMem::d2lua_ov_14341, 6, "v", ""),
+    D2LUA_OV(14342, "Storm.Source.SMem.SMEM_FillBlockHeaderAndSignatures", ::Storm::Source::SMem::d2lua_ov_14342, 6, "vnnppn", "D2FogHeapDescStrc|D2FogHeapBlockHdrStrc"),
+    D2LUA_OV(14343, "Storm.Source.SMem.SMEM_FreeHeap", ::Storm::Source::SMem::d2lua_ov_14343, 6, "vp", "D2FogHeapDescStrc"),
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-    D2LUA_OV(14345, "Storm.Source.SMem.SMEM_FreeHeapBlock", ::Storm::Source::SMem::d2lua_ov_14345, 6, "vpp", "D2FogHeapBlockHdrStrc|D2FogHeapDescStrc"),
+    D2LUA_OV(14344, "Storm.Source.SMem.SMEM_FreeHeapBlock", ::Storm::Source::SMem::d2lua_ov_14344, 6, "vpp", "D2FogHeapBlockHdrStrc|D2FogHeapDescStrc"),
 #endif
-    D2LUA_OV(14346, "Storm.Source.SMem.SMemGetBlockDataAndSize", ::Storm::Source::SMem::d2lua_ov_14346, 6, "vpppp", "uint8_t|int|int|D2FogHeapBlockHdrStrc"),
-    D2LUA_OV(14347, "Storm.Source.SMem.SMEM_GrowCommitSize", ::Storm::Source::SMem::d2lua_ov_14347, 6, "nnp", "D2FogHeapDescStrc"),
+    D2LUA_OV(14345, "Storm.Source.SMem.SMemGetBlockDataAndSize", ::Storm::Source::SMem::d2lua_ov_14345, 6, "vpppp", "uint8_t|int|int|D2FogHeapBlockHdrStrc"),
+    D2LUA_OV(14346, "Storm.Source.SMem.SMEM_GrowCommitSize", ::Storm::Source::SMem::d2lua_ov_14346, 6, "nnp", "D2FogHeapDescStrc"),
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-    D2LUA_OV(14348, "Storm.Source.SMem.SMEM_SatisfyFreeRequest", ::Storm::Source::SMem::d2lua_ov_14348, 6, "vppp", "void|D2FogHeapDescStrc|D2FogHeapBlockHdrStrc"),
-#endif
-#if D2_ARCH_X64 || D2_ARCH_ARM64
-    D2LUA_OV(14349, "Storm.Source.SMem.SMemCoalesceFreeBlocks", ::Storm::Source::SMem::d2lua_ov_14349, 6, "vpppp", "int|D2FogHeapBlockHdrStrc|D2FogHeapDescStrc|int"),
-#endif
-    D2LUA_OV(14350, "Storm.Source.SMem.SMemInitialize", ::Storm::Source::SMem::d2lua_ov_14350, 6, "v", ""),
-    D2LUA_OV(14351, "Storm.Source.SMem.SMemSetDebugFlags", ::Storm::Source::SMem::d2lua_ov_14351, 6, "vnn", ""),
-    D2LUA_OV(14352, "Storm.Source.SMem.Unreferenced_00411da0", ::Storm::Source::SMem::d2lua_ov_14352, 6, "n", ""),
-#if D2_ARCH_X64 || D2_ARCH_ARM64
-    D2LUA_OV(14353, "Storm.Source.SMem.SMEM_CombineFreeBlocks", ::Storm::Source::SMem::d2lua_ov_14353, 6, "vp", "D2FogHeapDescStrc"),
-#endif
-    D2LUA_OV(14354, "Storm.Source.SMem.SMEM_DestroyHeap", ::Storm::Source::SMem::d2lua_ov_14354, 6, "pp", "D2FogHeapDescStrc|D2FogHeapDescStrc"),
-    D2LUA_OV(14355, "Storm.Source.SMem.SMEM_FreeEmptyHeaps", ::Storm::Source::SMem::d2lua_ov_14355, 6, "v", ""),
-#if D2_ARCH_X64 || D2_ARCH_ARM64
-    D2LUA_OV(14356, "Storm.Source.SMem.SMemReallocInPlace", ::Storm::Source::SMem::d2lua_ov_14356, 6, "npnnp", "D2FogHeapBlockHdrStrc|D2FogHeapDescStrc"),
+    D2LUA_OV(14347, "Storm.Source.SMem.SMEM_SatisfyFreeRequest", ::Storm::Source::SMem::d2lua_ov_14347, 6, "vppp", "void|D2FogHeapDescStrc|D2FogHeapBlockHdrStrc"),
 #endif
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-    D2LUA_OV(14357, "Storm.Source.SMem.SMemShrinkBlock", ::Storm::Source::SMem::d2lua_ov_14357, 6, "vpnnp", "D2FogHeapBlockHdrStrc|D2FogHeapDescStrc"),
+    D2LUA_OV(14348, "Storm.Source.SMem.SMemCoalesceFreeBlocks", ::Storm::Source::SMem::d2lua_ov_14348, 6, "vpppp", "int|D2FogHeapBlockHdrStrc|D2FogHeapDescStrc|int"),
 #endif
-    D2LUA_OV(14358, "Storm.Source.SMem.SMemDestroy", ::Storm::Source::SMem::d2lua_ov_14358, 6, "n", ""),
-    D2LUA_OV(14359, "Storm.Source.SMem.SMemFindNextBlock", ::Storm::Source::SMem::d2lua_ov_14359, 6, "nnppp", "uint8_t|uint8_t|int"),
-    D2LUA_OV(14360, "Storm.Source.SMem.SMemFindNextHeap", ::Storm::Source::SMem::d2lua_ov_14360, 6, "nnpp", "HSHEAP|SMemHeapDetailsStrc"),
-    D2LUA_OV(14361, "Storm.Source.SMem.SMemFree", ::Storm::Source::SMem::d2lua_ov_14361, 6, "nppnn", "void|char"),
-    D2LUA_OV(14362, "Storm.Source.SMem.SMemGetHeapByCaller", ::Storm::Source::SMem::d2lua_ov_14362, 6, "npn", "char"),
-    D2LUA_OV(14363, "Storm.Source.SMem.SMemGetHeapByPtr", ::Storm::Source::SMem::d2lua_ov_14363, 6, "np", "uint8_t"),
-    D2LUA_OV(14364, "Storm.Source.SMem.SMemGetSize", ::Storm::Source::SMem::d2lua_ov_14364, 6, "nppn", "void|char"),
-    D2LUA_OV(14365, "Storm.Source.SMem.SMemHeapCreate", ::Storm::Source::SMem::d2lua_ov_14365, 6, "nnnn", ""),
-    D2LUA_OV(14366, "Storm.Source.SMem.SMemHeapDestroy", ::Storm::Source::SMem::d2lua_ov_14366, 6, "nn", ""),
-    D2LUA_OV(14367, "Storm.Source.SMem.SMemHeapFree", ::Storm::Source::SMem::d2lua_ov_14367, 6, "nnnp", "void"),
-    D2LUA_OV(14368, "Storm.Source.SMem.SMemHeapSize", ::Storm::Source::SMem::d2lua_ov_14368, 6, "nnnp", "void"),
+    D2LUA_OV(14349, "Storm.Source.SMem.SMemInitialize", ::Storm::Source::SMem::d2lua_ov_14349, 6, "v", ""),
+    D2LUA_OV(14350, "Storm.Source.SMem.SMemSetDebugFlags", ::Storm::Source::SMem::d2lua_ov_14350, 6, "vnn", ""),
+    D2LUA_OV(14351, "Storm.Source.SMem.Unreferenced_00411da0", ::Storm::Source::SMem::d2lua_ov_14351, 6, "n", ""),
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-    D2LUA_OV(14369, "Storm.Source.SMem.SMEM_AllocateHeapBlock", ::Storm::Source::SMem::d2lua_ov_14369, 6, "pnnp", "uint32_t|D2FogHeapDescStrc"),
+    D2LUA_OV(14352, "Storm.Source.SMem.SMEM_CombineFreeBlocks", ::Storm::Source::SMem::d2lua_ov_14352, 6, "vp", "D2FogHeapDescStrc"),
+#endif
+    D2LUA_OV(14353, "Storm.Source.SMem.SMEM_DestroyHeap", ::Storm::Source::SMem::d2lua_ov_14353, 6, "pp", "D2FogHeapDescStrc|D2FogHeapDescStrc"),
+    D2LUA_OV(14354, "Storm.Source.SMem.SMEM_FreeEmptyHeaps", ::Storm::Source::SMem::d2lua_ov_14354, 6, "v", ""),
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+    D2LUA_OV(14355, "Storm.Source.SMem.SMemReallocInPlace", ::Storm::Source::SMem::d2lua_ov_14355, 6, "npnnp", "D2FogHeapBlockHdrStrc|D2FogHeapDescStrc"),
 #endif
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-    D2LUA_OV(14370, "Storm.Source.SMem.SMEM_SatisfyAllocRequest", ::Storm::Source::SMem::d2lua_ov_14370, 6, "ppnnp", "uint32_t|D2FogHeapDescStrc|int"),
+    D2LUA_OV(14356, "Storm.Source.SMem.SMemShrinkBlock", ::Storm::Source::SMem::d2lua_ov_14356, 6, "vpnnp", "D2FogHeapBlockHdrStrc|D2FogHeapDescStrc"),
+#endif
+    D2LUA_OV(14357, "Storm.Source.SMem.SMemDestroy", ::Storm::Source::SMem::d2lua_ov_14357, 6, "n", ""),
+    D2LUA_OV(14358, "Storm.Source.SMem.SMemFindNextBlock", ::Storm::Source::SMem::d2lua_ov_14358, 6, "nnppp", "uint8_t|uint8_t|int"),
+    D2LUA_OV(14359, "Storm.Source.SMem.SMemFindNextHeap", ::Storm::Source::SMem::d2lua_ov_14359, 6, "nnpp", "HSHEAP|SMemHeapDetailsStrc"),
+    D2LUA_OV(14360, "Storm.Source.SMem.SMemFree", ::Storm::Source::SMem::d2lua_ov_14360, 6, "nppnn", "void|char"),
+    D2LUA_OV(14361, "Storm.Source.SMem.SMemGetHeapByCaller", ::Storm::Source::SMem::d2lua_ov_14361, 6, "npn", "char"),
+    D2LUA_OV(14362, "Storm.Source.SMem.SMemGetHeapByPtr", ::Storm::Source::SMem::d2lua_ov_14362, 6, "np", "uint8_t"),
+    D2LUA_OV(14363, "Storm.Source.SMem.SMemGetSize", ::Storm::Source::SMem::d2lua_ov_14363, 6, "nppn", "void|char"),
+    D2LUA_OV(14364, "Storm.Source.SMem.SMemHeapCreate", ::Storm::Source::SMem::d2lua_ov_14364, 6, "nnnn", ""),
+    D2LUA_OV(14365, "Storm.Source.SMem.SMemHeapDestroy", ::Storm::Source::SMem::d2lua_ov_14365, 6, "nn", ""),
+    D2LUA_OV(14366, "Storm.Source.SMem.SMemHeapFree", ::Storm::Source::SMem::d2lua_ov_14366, 6, "nnnp", "void"),
+    D2LUA_OV(14367, "Storm.Source.SMem.SMemHeapSize", ::Storm::Source::SMem::d2lua_ov_14367, 6, "nnnp", "void"),
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+    D2LUA_OV(14368, "Storm.Source.SMem.SMEM_AllocateHeapBlock", ::Storm::Source::SMem::d2lua_ov_14368, 6, "pnnp", "uint32_t|D2FogHeapDescStrc"),
 #endif
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-    D2LUA_OV(14371, "Storm.Source.SMem.SMEM_SatisfyReAllocRequest", ::Storm::Source::SMem::d2lua_ov_14371, 6, "pppppnn", "uint32_t|int|D2FogHeapDescStrc|void|D2FogHeapBlockHdrStrc"),
+    D2LUA_OV(14369, "Storm.Source.SMem.SMEM_SatisfyAllocRequest", ::Storm::Source::SMem::d2lua_ov_14369, 6, "ppnnp", "uint32_t|D2FogHeapDescStrc|int"),
 #endif
-    D2LUA_OV(14372, "Storm.Source.SMem.SMemAlloc", ::Storm::Source::SMem::d2lua_ov_14372, 6, "pnpnn", "void|char"),
-    D2LUA_OV(14373, "Storm.Source.SMem.SMemDumpState", ::Storm::Source::SMem::d2lua_ov_14373, 6, "npn", "pfnSMemDumpCallback"),
-    D2LUA_OV(14374, "Storm.Source.SMem.SMemHeapAlloc", ::Storm::Source::SMem::d2lua_ov_14374, 6, "pnnn", "uint32_t"),
-    D2LUA_OV(14375, "Storm.Source.SMem.SMemHeapReAlloc", ::Storm::Source::SMem::d2lua_ov_14375, 6, "pnnpn", "uint32_t|uint32_t"),
-    D2LUA_OV(14376, "Storm.Source.SMem.SMemReAlloc", ::Storm::Source::SMem::d2lua_ov_14376, 6, "ppnpnn", "void|void|char"),
-    D2LUA_OV(14377, "Storm.Source.SMem.SMemCmp", ::Storm::Source::SMem::d2lua_ov_14377, 6, "nppn", "uint8_t|uint8_t"),
-    D2LUA_OV(14378, "Storm.Source.SMem.SMemCopy", ::Storm::Source::SMem::d2lua_ov_14378, 6, "vppn", "void|void"),
-    D2LUA_OV(14379, "Storm.Source.SMem.SMemFill", ::Storm::Source::SMem::d2lua_ov_14379, 6, "vpnn", "void"),
-    D2LUA_OV(14380, "Storm.Source.SMem.SMemMove", ::Storm::Source::SMem::d2lua_ov_14380, 6, "vppn", "void|void"),
-    D2LUA_OV(14381, "Storm.Source.SMem.SMemZero", ::Storm::Source::SMem::d2lua_ov_14381, 6, "vpn", "void"),
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+    D2LUA_OV(14370, "Storm.Source.SMem.SMEM_SatisfyReAllocRequest", ::Storm::Source::SMem::d2lua_ov_14370, 6, "pppppnn", "uint32_t|int|D2FogHeapDescStrc|void|D2FogHeapBlockHdrStrc"),
+#endif
+    D2LUA_OV(14371, "Storm.Source.SMem.SMemAlloc", ::Storm::Source::SMem::d2lua_ov_14371, 6, "pnpnn", "void|char"),
+    D2LUA_OV(14372, "Storm.Source.SMem.SMemDumpState", ::Storm::Source::SMem::d2lua_ov_14372, 6, "npn", "pfnSMemDumpCallback"),
+    D2LUA_OV(14373, "Storm.Source.SMem.SMemHeapAlloc", ::Storm::Source::SMem::d2lua_ov_14373, 6, "pnnn", "uint32_t"),
+    D2LUA_OV(14374, "Storm.Source.SMem.SMemHeapReAlloc", ::Storm::Source::SMem::d2lua_ov_14374, 6, "pnnpn", "uint32_t|uint32_t"),
+    D2LUA_OV(14375, "Storm.Source.SMem.SMemReAlloc", ::Storm::Source::SMem::d2lua_ov_14375, 6, "ppnpnn", "void|void|char"),
+    D2LUA_OV(14376, "Storm.Source.SMem.SMemCmp", ::Storm::Source::SMem::d2lua_ov_14376, 6, "nppn", "uint8_t|uint8_t"),
+    D2LUA_OV(14377, "Storm.Source.SMem.SMemCopy", ::Storm::Source::SMem::d2lua_ov_14377, 6, "vppn", "void|void"),
+    D2LUA_OV(14378, "Storm.Source.SMem.SMemFill", ::Storm::Source::SMem::d2lua_ov_14378, 6, "vpnn", "void"),
+    D2LUA_OV(14379, "Storm.Source.SMem.SMemMove", ::Storm::Source::SMem::d2lua_ov_14379, 6, "vppn", "void|void"),
+    D2LUA_OV(14380, "Storm.Source.SMem.SMemZero", ::Storm::Source::SMem::d2lua_ov_14380, 6, "vpn", "void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SMem = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

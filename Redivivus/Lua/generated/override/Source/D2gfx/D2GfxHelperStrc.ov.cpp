@@ -4,51 +4,51 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2gfx { constexpr auto d2lua_ov_12869 = &D2GFX_ClearYBuffer; }
-namespace D2gfx { constexpr auto d2lua_ov_12870 = static_cast<void (__fastcall *)(uint8_t *, int32_t, int32_t)>(&fpDrawVisTile); }
-namespace D2gfx { constexpr auto d2lua_ov_12871 = &DRAW_DrawWallTileWithLighting; }
-namespace D2gfx { constexpr auto d2lua_ov_12872 = &fpDrawWallTile; }
-namespace D2gfx { constexpr auto d2lua_ov_12873 = &fpDrawBlendedVisTile; }
-namespace D2gfx { constexpr auto d2lua_ov_12874 = &fpDrawRoofTile; }
-namespace D2gfx { constexpr auto d2lua_ov_12875 = &D2GFXHELPER_DrawGroundTileDispatch1; }
-namespace D2gfx { constexpr auto d2lua_ov_12876 = &D2GFXHELPER_DrawGroundTileDispatch2; }
-namespace D2gfx { constexpr auto d2lua_ov_12877 = &D2GFXHELPER_DrawGroundTileWithLight; }
-namespace D2gfx { constexpr auto d2lua_ov_12878 = &D2GFXHELPER_DrawGroundTileWithPerspectiveLight; }
-namespace D2gfx { constexpr auto d2lua_ov_12879 = &fpDrawGroundTile; }
-namespace D2gfx { constexpr auto d2lua_ov_12880 = &D2GFX_SetupRenderFunctions; }
-namespace D2gfx { constexpr auto d2lua_ov_12881 = &Unreferenced_004f8dd0; }
-namespace D2gfx { constexpr auto d2lua_ov_12882 = &fpFillYBufferTable; }
+namespace D2gfx { constexpr auto d2lua_ov_12868 = &D2GFX_ClearYBuffer; }
+namespace D2gfx { constexpr auto d2lua_ov_12869 = static_cast<void (__fastcall *)(uint8_t *, int32_t, int32_t)>(&fpDrawVisTile); }
+namespace D2gfx { constexpr auto d2lua_ov_12870 = &DRAW_DrawWallTileWithLighting; }
+namespace D2gfx { constexpr auto d2lua_ov_12871 = &fpDrawWallTile; }
+namespace D2gfx { constexpr auto d2lua_ov_12872 = &fpDrawBlendedVisTile; }
+namespace D2gfx { constexpr auto d2lua_ov_12873 = &fpDrawRoofTile; }
+namespace D2gfx { constexpr auto d2lua_ov_12874 = &D2GFXHELPER_DrawGroundTileDispatch1; }
+namespace D2gfx { constexpr auto d2lua_ov_12875 = &D2GFXHELPER_DrawGroundTileDispatch2; }
+namespace D2gfx { constexpr auto d2lua_ov_12876 = &D2GFXHELPER_DrawGroundTileWithLight; }
+namespace D2gfx { constexpr auto d2lua_ov_12877 = &D2GFXHELPER_DrawGroundTileWithPerspectiveLight; }
+namespace D2gfx { constexpr auto d2lua_ov_12878 = &fpDrawGroundTile; }
+namespace D2gfx { constexpr auto d2lua_ov_12879 = &D2GFX_SetupRenderFunctions; }
+namespace D2gfx { constexpr auto d2lua_ov_12880 = &Unreferenced_004f8dd0; }
+namespace D2gfx { constexpr auto d2lua_ov_12881 = &fpFillYBufferTable; }
 
-D2LUA_OV_CHECK("D2gfx.D2GFX_ClearYBuffer", ::D2gfx::d2lua_ov_12869, "v");
-D2LUA_OV_CHECK("D2gfx.fpDrawVisTile", ::D2gfx::d2lua_ov_12870, "vpnn");
-D2LUA_OV_CHECK("D2gfx.DRAW_DrawWallTileWithLighting", ::D2gfx::d2lua_ov_12871, "vpnnn");
-D2LUA_OV_CHECK("D2gfx.fpDrawWallTile", ::D2gfx::d2lua_ov_12872, "vpnnp");
-D2LUA_OV_CHECK("D2gfx.fpDrawBlendedVisTile", ::D2gfx::d2lua_ov_12873, "vpnnn");
-D2LUA_OV_CHECK("D2gfx.fpDrawRoofTile", ::D2gfx::d2lua_ov_12874, "vpnnpn");
-D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileDispatch1", ::D2gfx::d2lua_ov_12875, "vppn");
-D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileDispatch2", ::D2gfx::d2lua_ov_12876, "vppp");
-D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileWithLight", ::D2gfx::d2lua_ov_12877, "vpnnpn");
-D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileWithPerspectiveLight", ::D2gfx::d2lua_ov_12878, "vpnnpp");
-D2LUA_OV_CHECK("D2gfx.fpDrawGroundTile", ::D2gfx::d2lua_ov_12879, "npnnp");
-D2LUA_OV_CHECK("D2gfx.D2GFX_SetupRenderFunctions", ::D2gfx::d2lua_ov_12880, "v");
-D2LUA_OV_CHECK("D2gfx.Unreferenced_004f8dd0", ::D2gfx::d2lua_ov_12881, "v");
-D2LUA_OV_CHECK("D2gfx.fpFillYBufferTable", ::D2gfx::d2lua_ov_12882, "vpnnn");
+D2LUA_OV_CHECK("D2gfx.D2GFX_ClearYBuffer", ::D2gfx::d2lua_ov_12868, "v");
+D2LUA_OV_CHECK("D2gfx.fpDrawVisTile", ::D2gfx::d2lua_ov_12869, "vpnn");
+D2LUA_OV_CHECK("D2gfx.DRAW_DrawWallTileWithLighting", ::D2gfx::d2lua_ov_12870, "vpnnn");
+D2LUA_OV_CHECK("D2gfx.fpDrawWallTile", ::D2gfx::d2lua_ov_12871, "vpnnp");
+D2LUA_OV_CHECK("D2gfx.fpDrawBlendedVisTile", ::D2gfx::d2lua_ov_12872, "vpnnn");
+D2LUA_OV_CHECK("D2gfx.fpDrawRoofTile", ::D2gfx::d2lua_ov_12873, "vpnnpn");
+D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileDispatch1", ::D2gfx::d2lua_ov_12874, "vppn");
+D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileDispatch2", ::D2gfx::d2lua_ov_12875, "vppp");
+D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileWithLight", ::D2gfx::d2lua_ov_12876, "vpnnpn");
+D2LUA_OV_CHECK("D2gfx.D2GFXHELPER_DrawGroundTileWithPerspectiveLight", ::D2gfx::d2lua_ov_12877, "vpnnpp");
+D2LUA_OV_CHECK("D2gfx.fpDrawGroundTile", ::D2gfx::d2lua_ov_12878, "npnnp");
+D2LUA_OV_CHECK("D2gfx.D2GFX_SetupRenderFunctions", ::D2gfx::d2lua_ov_12879, "v");
+D2LUA_OV_CHECK("D2gfx.Unreferenced_004f8dd0", ::D2gfx::d2lua_ov_12880, "v");
+D2LUA_OV_CHECK("D2gfx.fpFillYBufferTable", ::D2gfx::d2lua_ov_12881, "vpnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12869, "D2gfx.D2GFX_ClearYBuffer", ::D2gfx::d2lua_ov_12869, 4, "v", ""),
-    D2LUA_OV(12870, "D2gfx.fpDrawVisTile", ::D2gfx::d2lua_ov_12870, 4, "vpnn", "uint8_t"),
-    D2LUA_OV(12871, "D2gfx.DRAW_DrawWallTileWithLighting", ::D2gfx::d2lua_ov_12871, 4, "vpnnn", "uint8_t"),
-    D2LUA_OV(12872, "D2gfx.fpDrawWallTile", ::D2gfx::d2lua_ov_12872, 4, "vpnnp", "uint8_t|uint8_t"),
-    D2LUA_OV(12873, "D2gfx.fpDrawBlendedVisTile", ::D2gfx::d2lua_ov_12873, 4, "vpnnn", "uint8_t"),
-    D2LUA_OV(12874, "D2gfx.fpDrawRoofTile", ::D2gfx::d2lua_ov_12874, 4, "vpnnpn", "uint8_t|int"),
-    D2LUA_OV(12875, "D2gfx.D2GFXHELPER_DrawGroundTileDispatch1", ::D2gfx::d2lua_ov_12875, 4, "vppn", "D2GroundSubTileStrc|uint8_t"),
-    D2LUA_OV(12876, "D2gfx.D2GFXHELPER_DrawGroundTileDispatch2", ::D2gfx::d2lua_ov_12876, 4, "vppp", "D2GroundSubTileStrc|uint8_t|int"),
-    D2LUA_OV(12877, "D2gfx.D2GFXHELPER_DrawGroundTileWithLight", ::D2gfx::d2lua_ov_12877, 4, "vpnnpn", "D2GroundSubTileStrc|uint8_t"),
-    D2LUA_OV(12878, "D2gfx.D2GFXHELPER_DrawGroundTileWithPerspectiveLight", ::D2gfx::d2lua_ov_12878, 4, "vpnnpp", "D2GroundSubTileStrc|uint8_t|int"),
-    D2LUA_OV(12879, "D2gfx.fpDrawGroundTile", ::D2gfx::d2lua_ov_12879, 4, "npnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc"),
-    D2LUA_OV(12880, "D2gfx.D2GFX_SetupRenderFunctions", ::D2gfx::d2lua_ov_12880, 4, "v", ""),
-    D2LUA_OV(12881, "D2gfx.Unreferenced_004f8dd0", ::D2gfx::d2lua_ov_12881, 4, "v", ""),
-    D2LUA_OV(12882, "D2gfx.fpFillYBufferTable", ::D2gfx::d2lua_ov_12882, 4, "vpnnn", "void"),
+    D2LUA_OV(12868, "D2gfx.D2GFX_ClearYBuffer", ::D2gfx::d2lua_ov_12868, 4, "v", ""),
+    D2LUA_OV(12869, "D2gfx.fpDrawVisTile", ::D2gfx::d2lua_ov_12869, 4, "vpnn", "uint8_t"),
+    D2LUA_OV(12870, "D2gfx.DRAW_DrawWallTileWithLighting", ::D2gfx::d2lua_ov_12870, 4, "vpnnn", "uint8_t"),
+    D2LUA_OV(12871, "D2gfx.fpDrawWallTile", ::D2gfx::d2lua_ov_12871, 4, "vpnnp", "uint8_t|uint8_t"),
+    D2LUA_OV(12872, "D2gfx.fpDrawBlendedVisTile", ::D2gfx::d2lua_ov_12872, 4, "vpnnn", "uint8_t"),
+    D2LUA_OV(12873, "D2gfx.fpDrawRoofTile", ::D2gfx::d2lua_ov_12873, 4, "vpnnpn", "uint8_t|int"),
+    D2LUA_OV(12874, "D2gfx.D2GFXHELPER_DrawGroundTileDispatch1", ::D2gfx::d2lua_ov_12874, 4, "vppn", "D2GroundSubTileStrc|uint8_t"),
+    D2LUA_OV(12875, "D2gfx.D2GFXHELPER_DrawGroundTileDispatch2", ::D2gfx::d2lua_ov_12875, 4, "vppp", "D2GroundSubTileStrc|uint8_t|int"),
+    D2LUA_OV(12876, "D2gfx.D2GFXHELPER_DrawGroundTileWithLight", ::D2gfx::d2lua_ov_12876, 4, "vpnnpn", "D2GroundSubTileStrc|uint8_t"),
+    D2LUA_OV(12877, "D2gfx.D2GFXHELPER_DrawGroundTileWithPerspectiveLight", ::D2gfx::d2lua_ov_12877, 4, "vpnnpp", "D2GroundSubTileStrc|uint8_t|int"),
+    D2LUA_OV(12878, "D2gfx.fpDrawGroundTile", ::D2gfx::d2lua_ov_12878, 4, "npnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc"),
+    D2LUA_OV(12879, "D2gfx.D2GFX_SetupRenderFunctions", ::D2gfx::d2lua_ov_12879, 4, "v", ""),
+    D2LUA_OV(12880, "D2gfx.Unreferenced_004f8dd0", ::D2gfx::d2lua_ov_12880, 4, "v", ""),
+    D2LUA_OV(12881, "D2gfx.fpFillYBufferTable", ::D2gfx::d2lua_ov_12881, 4, "vpnnn", "void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2gfx_D2GfxHelperStrc = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
