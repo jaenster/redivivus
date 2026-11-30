@@ -84,7 +84,7 @@ D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntPowMod", ::Bnclient::SHA::d2lua_ov_238, 
 D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntPowModValue", ::Bnclient::SHA::d2lua_ov_239, "vppnp");
 #endif
 #if !D2_OS_MAC
-D2LUA_OV_CHECK("Bnclient.SHA.Unreferenced_0052a5f0", ::Bnclient::SHA::d2lua_ov_240, "vp");
+D2LUA_OV_CHECK("Bnclient.SHA.Unreferenced_0052a5f0", ::Bnclient::SHA::d2lua_ov_240, "np");
 #endif
 D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntFree", ::Bnclient::SHA::d2lua_ov_241, "vp");
 
@@ -127,7 +127,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(239, "Bnclient.SHA.SHA1_BigIntPowModValue", ::Bnclient::SHA::d2lua_ov_239, 4, "vppnp", "BigData|BigData|BigData"),
 #endif
 #if !D2_OS_MAC
-    D2LUA_OV(240, "Bnclient.SHA.Unreferenced_0052a5f0", ::Bnclient::SHA::d2lua_ov_240, 4, "vp", "void"),
+    D2LUA_OV(240, "Bnclient.SHA.Unreferenced_0052a5f0", ::Bnclient::SHA::d2lua_ov_240, 4, "np", "void"),
 #endif
     D2LUA_OV(241, "Bnclient.SHA.SHA1_BigIntFree", ::Bnclient::SHA::d2lua_ov_241, 4, "vp", "BigData"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),

@@ -146,7 +146,7 @@ D2LUA_OV_CHECK("Storm.Source.SMem.SMemReAlloc", ::Storm::Source::SMem::d2lua_ov_
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14276, "Storm.Source.SMem.MISC_OperatorDeleteShim", ::Storm::Source::SMem::d2lua_ov_14276, 6, "vp", "void"),
-    D2LUA_OV(14277, "Storm.Source.SMem.SMEM_FatalError", ::Storm::Source::SMem::d2lua_ov_14277, 6, "vnpn", "uint32_t"),
+    D2LUA_OV(14277, "Storm.Source.SMem.SMEM_FatalError", ::Storm::Source::SMem::d2lua_ov_14277, 6, "vnpn", "char"),
     D2LUA_OV(14278, "Storm.Source.SMem.SMEM_GetHandleByCaller", ::Storm::Source::SMem::d2lua_ov_14278, 6, "npn", "char"),
     D2LUA_OV(14279, "Storm.Source.SMem.Unreferenced_004116e0", ::Storm::Source::SMem::d2lua_ov_14279, 6, "pp", "void|D2FogHeapBlockHdrStrc"),
     D2LUA_OV(14280, "Storm.Source.SMem.SMemExtractBucketIndex", ::Storm::Source::SMem::d2lua_ov_14280, 6, "nn", ""),
@@ -154,10 +154,10 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14281, "Storm.Source.SMem.SMEM_LockHeapByBlockPtr", ::Storm::Source::SMem::d2lua_ov_14281, 6, "ppp", "D2FogHeapDescStrc|uint32_t|D2FogHeapBlockHdrStrc"),
 #endif
     D2LUA_OV(14282, "Storm.Source.SMem.SMemFindHeapByHash", ::Storm::Source::SMem::d2lua_ov_14282, 6, "ppnn", "uint32_t|uint32_t"),
-    D2LUA_OV(14283, "Storm.Source.SMem.SMEM_Warning", ::Storm::Source::SMem::d2lua_ov_14283, 6, "vpnn", "uint32_t"),
+    D2LUA_OV(14283, "Storm.Source.SMem.SMEM_Warning", ::Storm::Source::SMem::d2lua_ov_14283, 6, "vpnn", "char"),
     D2LUA_OV(14284, "Storm.Source.SMem.SMEM_UnlockHeap", ::Storm::Source::SMem::d2lua_ov_14284, 6, "vp", "int"),
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-    D2LUA_OV(14285, "Storm.Source.SMem.SMEM_AllocateHeap", ::Storm::Source::SMem::d2lua_ov_14285, 6, "pnnnnnnp", "D2FogHeapDescStrc|uint32_t"),
+    D2LUA_OV(14285, "Storm.Source.SMem.SMEM_AllocateHeap", ::Storm::Source::SMem::d2lua_ov_14285, 6, "pnnnnnnp", "D2FogHeapDescStrc|char"),
 #endif
     D2LUA_OV(14286, "Storm.Source.SMem.SMEM_CheckValidBlock", ::Storm::Source::SMem::d2lua_ov_14286, 6, "npnpn", "void|char"),
     D2LUA_OV(14287, "Storm.Source.SMem.SMemCalculateAllocationLayout", ::Storm::Source::SMem::d2lua_ov_14287, 6, "vnpppp", "int|int|int|int"),

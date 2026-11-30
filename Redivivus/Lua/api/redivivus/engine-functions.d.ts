@@ -310,7 +310,7 @@ export interface NS_Bnclient_SHA<T extends Tier> {
     readonly "SHA1_FromBigIntBytes": EngineFunction<(this: void, pData: P<T, "void"> | undefined, nByteCount: number) => P<T, "BigData"> | undefined>;
     readonly "SHA1_HashWideString": EngineFunction<(this: void, pHashOut: P<T, "uint8_t"> | undefined, pWideStr: P<T, "char"> | undefined, nLength: number) => P<T, "uint8_t"> | undefined>;
     readonly "SHA1_ToBigIntBytes": EngineFunction<(this: void, pBigNum: P<T, "BigData"> | undefined, pOutBuf: P<T, "uint8_t"> | undefined, nBufSize: number) => number>;
-    readonly "Unreferenced_0052a5f0": EngineFunction<(this: void, pContext: P<T, "void"> | undefined) => void>;
+    readonly "Unreferenced_0052a5f0": EngineFunction<(this: void, pContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_Bnclient_SHA1<T extends Tier> {
     readonly "SHA1Final": EngineFunction<(this: void, digest: P<T, "uint8_t"> | undefined, context: P<T, "D2BnSha1ContextStrc"> | undefined) => void>;
@@ -15117,12 +15117,12 @@ export interface NS_Storm_Source_SBMP<T extends Tier> {
     readonly "SBMP_FlushPacket": EngineFunction<(this: void, pState: P<T, "D2GifLzwEncoderStrc"> | undefined, ppOutput: P<T, "uint8_t"> | undefined) => void>;
     readonly "SBMP_LoadFromMemory": EngineFunction<(this: void, pData: P<T, "uint8_t"> | undefined, dataSize: number, pPaletteOut: P<T, "uint32_t"> | undefined, pixels: P<T, "uint8_t"> | undefined, nMaxPixelBytes: number, pWidth: P<T, "uint32_t"> | undefined, pHeight: P<T, "uint32_t"> | undefined, pBpp: P<T, "uint32_t"> | undefined) => number>;
     readonly "SBMP_Output": EngineFunction<(this: void, pState: P<T, "D2GifLzwEncoderStrc"> | undefined, ppOutput: P<T, "uint8_t"> | undefined, value: number) => void>;
-    readonly "SBMP_UncompressPcxImage": EngineFunction<(this: void, dstSize: number, dst: P<T, "uint8_t"> | undefined, srcSize: number, src: P<T, "uint8_t"> | undefined, width: number, stride: number, bytesPerPixel: number) => void>;
+    readonly "SBMP_UncompressPcxImage": EngineFunction<(this: void, dstSize: number, dst: P<T, "uint8_t"> | undefined, srcSize: number, src: P<T, "uint8_t"> | undefined, width: number, stride: number, nPlanes: number) => void>;
     readonly "SBMP_ValidateTGAHeader": EngineFunction<(this: void, descriptor: P<T, "TGAHeaderStrc"> | undefined) => number>;
     readonly "SBMP_WriteTGA": EngineFunction<(this: void, pPixels: P<T, "uint8_t"> | undefined, hFile: P<T, "void"> | undefined, nPalettePtr: P<T, "uint8_t"> | undefined, width: number, height: number, bpp: number, stride: number) => number>;
-    readonly "SBmpAllocLoadImage": EngineFunction<(this: void, szText: P<T, "char"> | undefined, pPalette: P<T, "void"> | undefined, ppOutputBuf: P<T, "void"> | undefined, pnWidth: P<T, "uint32_t"> | undefined, pnHeight: P<T, "uint32_t"> | undefined, pnBpp: P<T, "uint32_t"> | undefined, nBppOverride: number, pfnAlloc: P<T, "pfnSBmpAllocCallback"> | undefined) => number>;
+    readonly "SBmpAllocLoadImage": EngineFunction<(this: void, szText: P<T, "char"> | undefined, pPalette: P<T, "void"> | undefined, ppOutputBuf: P<T, "void"> | undefined, pnWidth: P<T, "uint32_t"> | undefined, pnHeight: P<T, "uint32_t"> | undefined, pnBpp: P<T, "uint32_t"> | undefined, nExpectedBpp: number, pfnAlloc: P<T, "pfnSBmpAllocCallback"> | undefined) => number>;
     readonly "SBmpDecodeImage": EngineFunction<(this: void, nFormat: number, pData: P<T, "void"> | undefined, nDataSize: number, pPalette: P<T, "void"> | undefined, pbPixels: P<T, "uint8_t"> | undefined, nPixelBufSize: number, pnWidth: P<T, "uint32_t"> | undefined, pnHeight: P<T, "uint32_t"> | undefined, pnBpp: P<T, "uint32_t"> | undefined) => number>;
-    readonly "SBmpLoadImage": EngineFunction<(this: void, pszPath: P<T, "char"> | undefined, pPalette: P<T, "void"> | undefined, pPixels: P<T, "void"> | undefined, nFlags: number, pnWidth: P<T, "uint32_t"> | undefined, pnHeight: P<T, "uint32_t"> | undefined, pnBpp: P<T, "uint32_t"> | undefined) => number>;
+    readonly "SBmpLoadImage": EngineFunction<(this: void, pszPath: P<T, "char"> | undefined, pPalette: P<T, "void"> | undefined, pPixels: P<T, "void"> | undefined, nPixelBufferSize: number, pnWidth: P<T, "uint32_t"> | undefined, pnHeight: P<T, "uint32_t"> | undefined, pnBpp: P<T, "uint32_t"> | undefined) => number>;
     readonly "SBmpSaveImage": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined, nPalette: P<T, "uint8_t"> | undefined, pbPixels: P<T, "uint8_t"> | undefined, nWidth: number, nHeight: number, nBpp: number) => void>;
     readonly "SBmpSaveImageEx": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined, nPalette: P<T, "uint8_t"> | undefined, pbPixels: P<T, "uint8_t"> | undefined, nWidth: number, nHeight: number, nBpp: number, dwStride: number) => void>;
 }
@@ -15214,10 +15214,10 @@ export interface NS_Storm_Source_SBig<T extends Tier> {
     readonly "SBigGcd": EngineFunction<(this: void, pResult: P<T, "BigData"> | undefined, pBigA: P<T, "BigData"> | undefined, pBigB: P<T, "BigData"> | undefined) => void>;
     readonly "SBigInc": EngineFunction<(this: void, pDstBignum: P<T, "BigData"> | undefined, pSrcBignum: P<T, "BigData"> | undefined) => void>;
     readonly "SBigInvMod": EngineFunction<(this: void, pResult: P<T, "BigData"> | undefined, pInput: P<T, "BigData"> | undefined, pModulus: P<T, "BigData"> | undefined) => void>;
-    readonly "SBigIsOdd": EngineFunction<(this: void, pBigNum: P<T, "BigData"> | undefined) => void>;
-    readonly "SBigIsOne": EngineFunction<(this: void, pBigNum: P<T, "BigData"> | undefined) => void>;
-    readonly "SBigIsPrime": EngineFunction<(this: void, pBigNum: P<T, "BigData"> | undefined) => void>;
-    readonly "SBigIsZero": EngineFunction<(this: void, pBigNum: P<T, "BigData"> | undefined) => void>;
+    readonly "SBigIsOdd": EngineFunction<(this: void, pBigNum: P<T, "BigData"> | undefined) => number>;
+    readonly "SBigIsOne": EngineFunction<(this: void, pBigNum: P<T, "BigData"> | undefined) => number>;
+    readonly "SBigIsPrime": EngineFunction<(this: void, pBigNum: P<T, "BigData"> | undefined) => number>;
+    readonly "SBigIsZero": EngineFunction<(this: void, pBigNum: P<T, "BigData"> | undefined) => number>;
     readonly "SBigMod": EngineFunction<(this: void, pResult: P<T, "BigData"> | undefined, pBigA: P<T, "BigData"> | undefined, pBigB: P<T, "BigData"> | undefined) => void>;
     readonly "SBigMul": EngineFunction<(this: void, pResult: P<T, "BigData"> | undefined, pBigA: P<T, "BigData"> | undefined, pBigB: P<T, "BigData"> | undefined) => void>;
     readonly "SBigMulMod": EngineFunction<(this: void, pResult: P<T, "BigData"> | undefined, pBigA: P<T, "BigData"> | undefined, pBigB: P<T, "BigData"> | undefined, pModulus: P<T, "BigData"> | undefined) => void>;
@@ -15272,10 +15272,10 @@ export interface NS_Storm_Source_SBig<T extends Tier> {
     readonly "TSGrowableArray_UcAlt_Reserve": EngineFunction<(this: void, pArray: P<T, "TSGrowableArray_Uc"> | undefined, nAdditional: number, bAlignToGranularity: number) => void>;
     readonly "TSGrowableArray_UcAlt_RoundToChunk": EngineFunction<(this: void, nValue: number, nMultiple: number) => number>;
     readonly "TSGrowableArray_Uc_CalcChunkSize": EngineFunction<(this: void, pThis: P<T, "BigBuffer"> | undefined, nValue: number) => number>;
-    readonly "TSGrowableArray_Uc_New": EngineFunction<(this: void, pArray: P<T, "uint32_t"> | undefined) => number>;
-    readonly "TSGrowableArray_Uc_Reserve": EngineFunction<(this: void, pArray: P<T, "uint32_t"> | undefined, nAdditional: number, bAlignToGranularity: number) => void>;
+    readonly "TSGrowableArray_Uc_New": EngineFunction<(this: void, pArray: P<T, "TSGrowableArray_Uc"> | undefined) => P<T, "uint8_t"> | undefined>;
+    readonly "TSGrowableArray_Uc_Reserve": EngineFunction<(this: void, pArray: P<T, "TSGrowableArray_Uc"> | undefined, nAdditional: number, bAlignToGranularity: number) => void>;
     readonly "TSGrowableArray_Uc_RoundToChunk": EngineFunction<(this: void, nValue: number, nMultiple: number) => number>;
-    readonly "TSGrowableArray_Uc_SetCount": EngineFunction<(this: void, pArray: P<T, "uint32_t"> | undefined, nNewCount: number) => void>;
+    readonly "TSGrowableArray_Uc_SetCount": EngineFunction<(this: void, pArray: P<T, "TSGrowableArray_Uc"> | undefined, nNewCount: number) => void>;
     readonly "TSGrowableArray_Ui_Assign": EngineFunction<(this: void, pDest: P<T, "uint32_t"> | undefined, pSource: P<T, "TSGrowableArray_Ui"> | undefined) => P<T, "void"> | undefined>;
     readonly "TSGrowableArray_Ui_CalcChunkSize": EngineFunction<(this: void, pThis: P<T, "BigBuffer"> | undefined, nValue: number) => number>;
     readonly "TSGrowableArray_Ui_Reserve": EngineFunction<(this: void, pArray: P<T, "uint32_t"> | undefined, nAdditional: number, bAlignToGranularity: number) => void>;
@@ -15731,13 +15731,13 @@ export interface NS_Storm_Source_SLog<T extends Tier> {
 }
 export interface NS_Storm_Source_SMem<T extends Tier> {
     readonly "MISC_OperatorDeleteShim": EngineFunction<(this: void, p: P<T, "void"> | undefined) => void>;
-    readonly "SMEM_AllocateHeap": EngineFunction<(this: void, nSourceLine: number, dwHash: number, nBucketIndex: number, dwPageAlignMask: number, nCommitSize: number, nReserveSize: number, pnName: P<T, "uint32_t"> | undefined) => P<T, "D2FogHeapDescStrc"> | undefined>;
+    readonly "SMEM_AllocateHeap": EngineFunction<(this: void, nSourceLine: number, dwHash: number, nBucketIndex: number, dwPageAlignMask: number, nCommitSize: number, nReserveSize: number, szName: P<T, "char"> | undefined) => P<T, "D2FogHeapDescStrc"> | undefined>;
     readonly "SMEM_AllocateHeapBlock": EngineFunction<(this: void, nSize: number, byFlags: number, pHeap: P<T, "D2FogHeapDescStrc"> | undefined) => P<T, "uint32_t"> | undefined>;
     readonly "SMEM_CheckValidBlock": EngineFunction<(this: void, pObject: P<T, "void"> | undefined, bReportError: number, szSourceName: P<T, "char"> | undefined, nSourceLine: number) => number>;
     readonly "SMEM_CombineFreeBlocks": EngineFunction<(this: void, pHeap: P<T, "D2FogHeapDescStrc"> | undefined) => void>;
     readonly "SMEM_ComputePageSize": EngineFunction<(this: void) => void>;
     readonly "SMEM_DestroyHeap": EngineFunction<(this: void, ppHeap: P<T, "D2FogHeapDescStrc"> | undefined) => P<T, "D2FogHeapDescStrc"> | undefined>;
-    readonly "SMEM_FatalError": EngineFunction<(this: void, nErrorCode: number, pnName: P<T, "uint32_t"> | undefined, nSourceLine: number) => void>;
+    readonly "SMEM_FatalError": EngineFunction<(this: void, nErrorCode: number, szSourceName: P<T, "char"> | undefined, nSourceLine: number) => void>;
     readonly "SMEM_FillBlockHeaderAndSignatures": EngineFunction<(this: void, byFlags: number, nExtraBytes: number, nHeap: P<T, "D2FogHeapDescStrc"> | undefined, pwHeader: P<T, "D2FogHeapBlockHdrStrc"> | undefined, nBlockSize: number) => void>;
     readonly "SMEM_FreeEmptyHeaps": EngineFunction<(this: void) => void>;
     readonly "SMEM_FreeHeap": EngineFunction<(this: void, ppListHead: P<T, "D2FogHeapDescStrc"> | undefined) => void>;
@@ -15749,7 +15749,7 @@ export interface NS_Storm_Source_SMem<T extends Tier> {
     readonly "SMEM_SatisfyFreeRequest": EngineFunction<(this: void, pObject: P<T, "void"> | undefined, pHeap: P<T, "D2FogHeapDescStrc"> | undefined, pBlock: P<T, "D2FogHeapBlockHdrStrc"> | undefined) => void>;
     readonly "SMEM_SatisfyReAllocRequest": EngineFunction<(this: void, pnLockIndex: P<T, "int"> | undefined, pHeap: P<T, "D2FogHeapDescStrc"> | undefined, pOldObject: P<T, "void"> | undefined, pBlock: P<T, "D2FogHeapBlockHdrStrc"> | undefined, byFlags: number, nNewSize: number) => P<T, "uint32_t"> | undefined>;
     readonly "SMEM_UnlockHeap": EngineFunction<(this: void, pnBucketIndex: P<T, "int"> | undefined) => void>;
-    readonly "SMEM_Warning": EngineFunction<(this: void, pnName: P<T, "uint32_t"> | undefined, nSourceLine: number, dwErrorCode: number) => void>;
+    readonly "SMEM_Warning": EngineFunction<(this: void, szSourceName: P<T, "char"> | undefined, nSourceLine: number, dwErrorCode: number) => void>;
     readonly "SMemAlloc": EngineFunction<(this: void, nSize: number, szFile: P<T, "char"> | undefined, nLine: number, nFlags: number) => P<T, "void"> | undefined>;
     readonly "SMemCalculateAllocationLayout": EngineFunction<(this: void, nSize: number, pnOutProtected: P<T, "int"> | undefined, pnOutTotalSize: P<T, "int"> | undefined, pnOutPadding: P<T, "int"> | undefined, pnOutDebug: P<T, "int"> | undefined) => void>;
     readonly "SMemCmp": EngineFunction<(this: void, pLeft: P<T, "uint8_t"> | undefined, pRight: P<T, "uint8_t"> | undefined, nLength: number) => number>;
@@ -15841,7 +15841,7 @@ export interface NS_Storm_Source_SSTR<T extends Tier> {
     readonly "UTF8_DecodeNextChar": EngineFunction<(this: void, pbText: P<T, "uint8_t"> | undefined, pnBytesRead: P<T, "int"> | undefined) => number>;
     readonly "UTF8_StepBackOneChar": EngineFunction<(this: void, str_base: P<T, "uint8_t"> | undefined, position: number) => number>;
     readonly "UTF8_StepForwardOneChar": EngineFunction<(this: void, str_base: P<T, "uint8_t"> | undefined, position: number) => number>;
-    readonly "UTF8_ToUTF16": EngineFunction<(this: void, pszUTF16Out: P<T, "short"> | undefined, nOutMaxChars: number, pbUTF8In: P<T, "uint8_t"> | undefined, nInBytes: number, pnCharsWritten: P<T, "int"> | undefined, pnBytesRead: P<T, "int"> | undefined) => number>;
+    readonly "UTF8_ToUTF16": EngineFunction<(this: void, pszUTF16Out: P<T, "WCHAR"> | undefined, nOutMaxCodeUnits: number, pbUTF8In: P<T, "uint8_t"> | undefined, nInBytes: number, pnCodeUnitsWritten: P<T, "int"> | undefined, pnBytesRead: P<T, "int"> | undefined) => number>;
     readonly "_Pow_int": EngineFunction<(this: void, nValue: number, dBase: number) => number>;
 }
 export interface NS_Storm_Source_SSignature<T extends Tier> {
