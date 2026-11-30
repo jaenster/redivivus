@@ -1378,6 +1378,83 @@ int32_t __fastcall WalkRandomOffsetAroundUnit(::SGAMEDATA * pGame, D2UnitStrc * 
     return nResult;
 }
 
+} // namespace D2Game::Monster::AI
+
+namespace D2Game::Monster::AI::BloodRaven {
+
+// Tail-calls MONSTERAI_ExecuteLifecycleTransition (already fixed to return int32_t) as its final statement, dropping the result.
+// 1.14d mac: 001a37bc
+int32_t __fastcall AI_BloodRaven_MoveRandomNearTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint32_t nRadius) {
+    uint32_t nOffsetX;
+    D2ModeChangeStrc sMonsterKillArgs;
+    int32_t nTargetPosX;
+    int nTarget;
+    eD2UnitType eVar1 = pTarget->eUnitType;
+    ::SGAMEDATA* pGameSaved = pGame;
+    D2UnitStrc* pUnitSaved = pUnit;
+    if (eVar1 == UNIT_OBJECT || (int)eVar1 > 3 && (int)eVar1 <= 5) {
+      nTargetPosX = pTarget->pPath.pStaticPath->nPosX;
+    } else if (pTarget->pPath.pDynamicPath) {
+      nTargetPosX = D2Common::PATH::DynamicPath::GetXPos(pTarget->pPath.pDynamicPath);
+    } else {
+      nTargetPosX = 0;
+    }
+
+    eVar1 = pTarget->eUnitType;
+    if (eVar1 == UNIT_OBJECT || (int)eVar1 > 3 && (int)eVar1 <= 5) {
+      nTarget = pTarget->pPath.pStaticPath->nPosY;
+    } else if (pTarget->pPath.pDynamicPath) {
+      nTarget = D2Common::PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
+    } else {
+      nTarget = 0x0;
+    }
+
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    D2SeedStrc sSeedNext = D2_SEED_NEXT(pUnit->sSeed);
+    pSeed->nSeedHigh = sSeedNext.nSeedHigh;
+    pSeed->nSeedLow = sSeedNext.nSeedLow;
+    if (sSeedNext.nSeedLow & 1) {
+      nOffsetX = nRadius & 0xff;
+      nRadius = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nOffsetX);
+    } else {
+      nRadius &= 0xff;
+      nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRadius);
+    }
+
+    D2UnitStrc* pSelf = pUnitSaved;
+    sSeedNext = D2_SEED_NEXT(*pSeed);
+    pSeed->nSeedHigh = sSeedNext.nSeedHigh;
+    pSeed->nSeedLow = sSeedNext.nSeedLow;
+    if (sSeedNext.nSeedLow & 1) {
+      nOffsetX = -nOffsetX;
+    }
+
+    sSeedNext = D2_SEED_NEXT_VAL(sSeedNext);
+    *pSeed = sSeedNext;
+    if (sSeedNext.nSeedLow & 1) {
+      nRadius = -nRadius;
+    }
+
+    int nTargetUnitType = nTargetPosX + nOffsetX;
+    eD2MonsterAnimMode eMoveMode = eD2MonsterAnimMode_ns::Run;
+    BOOL eDecrepifyState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnitSaved, STATE_decrepify);
+    if (eDecrepifyState) {
+      MonsterMode::ResetEngagedCombatAndStats(pSelf);
+      eMoveMode = Walk;
+    }
+
+    D2Common::PATH::DynamicPath::SetStepNum(pSelf->pPath.pDynamicPath, 1);
+    MonsterMode::MONMODE_InitModeChange(pSelf, eMoveMode, &sMonsterKillArgs);
+    sMonsterKillArgs.nTargetX = nTargetUnitType;
+    sMonsterKillArgs.nTargetY = (int)(nTarget + (nRadius - 0x19) + 25);
+    int32_t nLifecycleResult = MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameSaved, &sMonsterKillArgs, 1);
+    return nLifecycleResult;
+}
+
+} // namespace D2Game::Monster::AI::BloodRaven
+
+namespace D2Game::Monster::AI {
+
 // 1.14d mac: 001a391a
 int __fastcall SetCombatStateAndApproachTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint8_t nState, int32_t directionFlags) {
     uint32_t seedNext = D2_SeedRoll(&pUnit->sSeed);

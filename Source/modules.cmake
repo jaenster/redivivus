@@ -720,7 +720,6 @@ set(D2_MODULE_D2Game_UNITS
     Source/D2Game/Skills/SkillAma.cpp  # 005da8b0, 1 run
     Source/D2Game/Monster/Ai/AiUtil.cpp  # 005dc380, 1 run
     Source/D2Game/Monster/Ai/AiTactics.cpp  # 005dde50, 1 run
-    Source/D2Game/Monster/Ai/BloodRaven.cpp  # 005df680, 1 run
     Source/D2Game/Monster/Ai/ObjEval.cpp  # 005df990, 1 run
     Source/D2Game/Monster/Ai/QuestsFX.cpp  # 005dfbf0, 1 run
     Source/D2Game/Monster/Ai/AiThink4.cpp  # 005e0160, 1 run
