@@ -206,7 +206,7 @@ D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_DecodeCDKey26Char", ::Bnclient::BnSend::d
 D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_PrepareCDKeyHash", ::Bnclient::BnSend::d2lua_ov_175, "nnpnp");
 D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x42_CDKey3", ::Bnclient::BnSend::d2lua_ov_176, "n");
 D2LUA_OV_CHECK("Bnclient.BnSend.Unreferenced_0051e240", ::Bnclient::BnSend::d2lua_ov_177, "n");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_DecodeCDKeys", ::Bnclient::BnSend::d2lua_ov_178, "v");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_DecodeCDKeys", ::Bnclient::BnSend::d2lua_ov_178, "n");
 D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_HashCDKeyByType", ::Bnclient::BnSend::d2lua_ov_179, "vpnn");
 D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_SendRawBytes", ::Bnclient::BnSend::d2lua_ov_180, "npn");
 D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_SendString", ::Bnclient::BnSend::d2lua_ov_181, "np");
@@ -312,7 +312,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(175, "Bnclient.BnSend.BNSEND_PrepareCDKeyHash", ::Bnclient::BnSend::d2lua_ov_175, 4, "nnpnp", "char|D2CDKeyHashStrc"),
     D2LUA_OV(176, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x42_CDKey3", ::Bnclient::BnSend::d2lua_ov_176, 4, "n", ""),
     D2LUA_OV(177, "Bnclient.BnSend.Unreferenced_0051e240", ::Bnclient::BnSend::d2lua_ov_177, 4, "n", ""),
-    D2LUA_OV(178, "Bnclient.BnSend.BNNEWS_DecodeCDKeys", ::Bnclient::BnSend::d2lua_ov_178, 4, "v", ""),
+    D2LUA_OV(178, "Bnclient.BnSend.BNNEWS_DecodeCDKeys", ::Bnclient::BnSend::d2lua_ov_178, 4, "n", ""),
     D2LUA_OV(179, "Bnclient.BnSend.BNSEND_HashCDKeyByType", ::Bnclient::BnSend::d2lua_ov_179, 4, "vpnn", "D2CDKeyHashStrc"),
     D2LUA_OV(180, "Bnclient.BnSend.BNSEND_SendRawBytes", ::Bnclient::BnSend::d2lua_ov_180, 4, "npn", "void"),
     D2LUA_OV(181, "Bnclient.BnSend.BNSEND_SendString", ::Bnclient::BnSend::d2lua_ov_181, 4, "np", "char"),
