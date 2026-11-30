@@ -504,143 +504,89 @@ uint32_t __fastcall GetItemUserData(::ListBoxImplementation * pThis, int, int nI
 }
 
 void __fastcall Draw(::ListBoxImplementation * pThis, int) {
-    uint32_t nFontId;
-    ListBoxImplementation_OnUpArrow pfnScroll;
-    D2UIMouseMsgStrc aMouseMsgBuf;
-    D2GfxDataStrc sGfxData;
     RECT rcFrame;
-    uint32_t nTextColor;
-    PD2ListBoxItemAuxData pItemEntry;
-    uint32_t* pnRepeatCount;
-    rcFrame.left = pThis->nPosX;
     rcFrame.top = pThis->nPosY;
-    rcFrame.right = pThis->nWidth - 1 + rcFrame.left;
-    rcFrame.bottom = pThis->nHeight - 1 + rcFrame.top;
+    rcFrame.left = pThis->nPosX;
+    rcFrame.right = pThis->nPosX + pThis->nWidth - 1;
+    rcFrame.bottom = pThis->nPosY + pThis->nHeight - 1;
     ui::DRAW_Direct_RectFrame(&rcFrame);
-    int32_t nPrevFontId;
-    nPrevFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(pThis->nDefaultFont);
-    int nScrollOffset;
-    nScrollOffset = 0;
+
+    int32_t nPrevFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(pThis->nDefaultFont);
+
+    D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = UNIT::Object::gpMessageLogDC6;
-    sGfxData.nFrameNumber = pThis->bScrollUpPressed != 0 ? 0xbU : 0x9U;
+    sGfxData.nFrameNumber = pThis->bScrollUpPressed ? 11 : 9;
     sGfxData.nDirection = 0;
     D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pThis->nScrollBarX, pThis->nScrollBarY, -1, DRAW_SOLID, nullptr);
-    int nVisibleLineCount;
-    nVisibleLineCount = 0;
-    if ((int)pThis->nScrollBarTileCount > 0) {
-      do {
-        sGfxData.nFrameNumber = 0xd;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pThis->nScrollBarX, nScrollOffset + 0xc + pThis->nScrollBarY, -1, DRAW_SOLID, nullptr);
-        nVisibleLineCount++;
-        nScrollOffset += 0xc;
-      } while (nVisibleLineCount < (int)pThis->nScrollBarTileCount);
+
+    int nTile;
+    for (nTile = 0; nTile < (int)pThis->nScrollBarTileCount; nTile++) {
+      sGfxData.nFrameNumber = 13;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pThis->nScrollBarX, pThis->nScrollBarY + 12 * nTile + 12, -1, DRAW_SOLID, nullptr);
     }
 
-    sGfxData.nFrameNumber = pThis->bScrollDownPressed != 0 ? 0xaU : 0x8U;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pThis->nScrollBarX, pThis->nScrollBarY + nVisibleLineCount * 0xc, -1, DRAW_SOLID, nullptr);
-    nVisibleLineCount = 0;
-    int nVisibleItemCount;
-    nVisibleItemCount = vc8_thiscall(GetVisibleItemCount)(pThis);
-    int nItemIdx;
-    nItemIdx = pThis->nFirstVisibleIndex;
-    nScrollOffset = 0;
-    if (nItemIdx < nItemIdx + nVisibleItemCount) {
-      uint16_t (*pwszLine)[1024];
-      pItemEntry = &pThis->aItems[nItemIdx].dwAuxData;
-      do {
-        if (nItemIdx >= 0x80) {
-          break;
-        }
-        if (pThis->nSelectedIndex == nItemIdx && pThis->pfnOnItemActivated) {
-          nTextColor = 3;
-        } else {
-          nTextColor = ((D2ListBoxItemStrc*)((char*)pItemEntry - 0x300a))->dwValue;
-        }
+    sGfxData.nFrameNumber = pThis->bScrollDownPressed ? 10 : 8;
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pThis->nScrollBarX, pThis->nScrollBarY + 12 * nTile, -1, DRAW_SOLID, nullptr);
 
-        nFontId = ((D2ListBoxItemStrc*)((char*)pItemEntry - 0x300a))->dwAuxData;
-        if (nFontId == 0xe) {
-          nFontId = pThis->nDefaultFont;
-        }
+    int nDrawnLines = 0;
+    const int nVisibleItemCount = vc8_thiscall(GetVisibleItemCount)(pThis);
+    int nRow = 0;
+    for (int nItemIdx = pThis->nFirstVisibleIndex; nItemIdx < pThis->nFirstVisibleIndex + nVisibleItemCount && nItemIdx < 0x80; nItemIdx++) {
+      D2ListBoxItemStrc* pItem = &pThis->aItems[nItemIdx];
+      uint32_t nTextColor;
+      if (pThis->nSelectedIndex == nItemIdx && pThis->pfnOnItemActivated) {
+        nTextColor = 3;
+      } else {
+        nTextColor = pItem->dwValue;
+      }
 
-        D2Win::Src::D2WinFont::SetAndReturnLastFont(nFontId);
-        if (((D2ListBoxItemStrc*)((char*)pItemEntry - 0x300a))->wszText[0][0] != L'\0') {
-          vc8_thiscall(DrawTruncatedText)(pThis, (uint16_t*)(D2ListBoxItemStrc*)((char*)pItemEntry - 0x300a), pThis->nPosX + 0x20, pThis->nItemSpacing * nScrollOffset + pThis->nLineHeight * nVisibleLineCount + 0x19 + pThis->nPosY, nTextColor);
-          nVisibleLineCount++;
-        }
-
-        pwszLine = ((D2ListBoxItemStrc*)((char*)pItemEntry - 0x300a))->wszText + 1;
-        if ((*pwszLine)[0] != L'\0') {
-          vc8_thiscall(DrawTruncatedText)(pThis, *pwszLine, pThis->nPosX + 0x20, pThis->nItemSpacing * nScrollOffset + pThis->nLineHeight * nVisibleLineCount + 0x19 + pThis->nPosY, nTextColor);
-          nVisibleLineCount++;
-        }
-
-        pwszLine = ((D2ListBoxItemStrc*)((char*)pItemEntry - 0x300a))->wszText + 2;
-        if ((*pwszLine)[0] != L'\0') {
-          vc8_thiscall(DrawTruncatedText)(pThis, *pwszLine, pThis->nPosX + 0x20, pThis->nItemSpacing * nScrollOffset + pThis->nLineHeight * nVisibleLineCount + 0x19 + pThis->nPosY, nTextColor);
-          nVisibleLineCount++;
-        }
-
-        pwszLine = ((D2ListBoxItemStrc*)((char*)pItemEntry - 0x300a))->wszText + 3;
-        if ((*pwszLine)[0] != L'\0') {
-          vc8_thiscall(DrawTruncatedText)(pThis, *pwszLine, pThis->nPosX + 0x20, pThis->nItemSpacing * nScrollOffset + pThis->nLineHeight * nVisibleLineCount + 0x19 + pThis->nPosY, nTextColor);
-          nVisibleLineCount++;
-        }
-
-        pwszLine = ((D2ListBoxItemStrc*)((char*)pItemEntry - 0x300a))->wszText + 4;
-        if ((*pwszLine)[0] != L'\0') {
-          vc8_thiscall(DrawTruncatedText)(pThis, *pwszLine, pThis->nPosX + 0x20, pThis->nItemSpacing * nScrollOffset + pThis->nLineHeight * nVisibleLineCount + 0x19 + pThis->nPosY, nTextColor);
-          nVisibleLineCount++;
-        }
-
-        pwszLine = ((D2ListBoxItemStrc*)((char*)pItemEntry - 0x300a))->wszText + 5;
-        if ((*pwszLine)[0] != L'\0') {
-          vc8_thiscall(DrawTruncatedText)(pThis, *pwszLine, pThis->nPosX + 0x20, pThis->nItemSpacing * nScrollOffset + pThis->nLineHeight * nVisibleLineCount + 0x19 + pThis->nPosY, nTextColor);
-          nVisibleLineCount++;
-        }
-
-        pItemEntry = (PD2ListBoxItemAuxData)((char*)pItemEntry + 0x300e);
-        nItemIdx++;
-        nScrollOffset++;
-      } while (nItemIdx < pThis->nFirstVisibleIndex + nVisibleItemCount);
+      D2Win::Src::D2WinFont::SetAndReturnLastFont(pItem->dwAuxData != 0xe ? pItem->dwAuxData : pThis->nDefaultFont);
+      if (pItem->wszText[0][0]) {
+        vc8_thiscall(DrawTruncatedText)(pThis, pItem->wszText[0], pThis->nPosX + 0x20, pThis->nPosY + 0x19 + pThis->nItemSpacing * nRow + pThis->nLineHeight * nDrawnLines, nTextColor);
+        nDrawnLines++;
+      }
+      if (pItem->wszText[1][0]) {
+        vc8_thiscall(DrawTruncatedText)(pThis, pItem->wszText[1], pThis->nPosX + 0x20, pThis->nPosY + 0x19 + pThis->nItemSpacing * nRow + pThis->nLineHeight * nDrawnLines, nTextColor);
+        nDrawnLines++;
+      }
+      if (pItem->wszText[2][0]) {
+        vc8_thiscall(DrawTruncatedText)(pThis, pItem->wszText[2], pThis->nPosX + 0x20, pThis->nPosY + 0x19 + pThis->nItemSpacing * nRow + pThis->nLineHeight * nDrawnLines, nTextColor);
+        nDrawnLines++;
+      }
+      if (pItem->wszText[3][0]) {
+        vc8_thiscall(DrawTruncatedText)(pThis, pItem->wszText[3], pThis->nPosX + 0x20, pThis->nPosY + 0x19 + pThis->nItemSpacing * nRow + pThis->nLineHeight * nDrawnLines, nTextColor);
+        nDrawnLines++;
+      }
+      if (pItem->wszText[4][0]) {
+        vc8_thiscall(DrawTruncatedText)(pThis, pItem->wszText[4], pThis->nPosX + 0x20, pThis->nPosY + 0x19 + pThis->nItemSpacing * nRow + pThis->nLineHeight * nDrawnLines, nTextColor);
+        nDrawnLines++;
+      }
+      if (pItem->wszText[5][0]) {
+        vc8_thiscall(DrawTruncatedText)(pThis, pItem->wszText[5], pThis->nPosX + 0x20, pThis->nPosY + 0x19 + pThis->nItemSpacing * nRow + pThis->nLineHeight * nDrawnLines, nTextColor);
+        nDrawnLines++;
+      }
+      nRow++;
     }
 
     vc8_thiscall(pThis->pVtable->DrawScrollbar)(pThis);
     pThis->nDrawCount++;
-    uint32_t uMouseY;
-    uMouseY = Cursor::GetMouseY();
-    nFontId = Cursor::GetMouseX();
-    nScrollOffset = pThis->nScrollBarX;
-    nFontId &= 0xffff;
-    aMouseMsgBuf.uLParam.nLParam = nFontId | uMouseY << 0x10;
-    uMouseY &= 0xffff;
-    if ((int)nFontId > nScrollOffset) {
-      if ((int)nFontId < nScrollOffset + 0x10 && (int)uMouseY > pThis->nScrollBarY - 0xc && (int)uMouseY < pThis->nScrollBarY && pThis->bScrollUpPressed == 1) {
-        pnRepeatCount = &pThis->nScrollRepeatCount;
-        (*pnRepeatCount)++;
-        if (!*pnRepeatCount || !(pThis->nScrollRepeatCount % 10)) {
-          goto restore_font;
-        }
 
-        pfnScroll = pThis->pVtable->OnUpArrow;
-      } else {
-        if ((int)nFontId <= nScrollOffset || (int)nFontId >= nScrollOffset + 0x10 || (nScrollOffset = pThis->nScrollBarY + pThis->nScrollBarTileCount * 0xc , (int)uMouseY <= nScrollOffset - 0xc || (int)uMouseY >= nScrollOffset || pThis->bScrollDownPressed != 1)) {
-          goto restore_font;
-        }
-
-        pnRepeatCount = &pThis->nScrollRepeatCount;
-        (*pnRepeatCount)++;
-        if (!*pnRepeatCount || !(pThis->nScrollRepeatCount % 10)) {
-          goto restore_font;
-        }
-
-        pfnScroll = (ListBoxImplementation_OnUpArrow)pThis->pVtable->OnDownArrow;
+    D2UIMouseMsgStrc tMsg;
+    const uint32_t nMousePos = (uint16_t)Cursor::GetMouseX() | ((uint32_t)(uint16_t)Cursor::GetMouseY() << 16);
+    tMsg.uLParam.nLParam = nMousePos;
+    const int nMouseX = (uint16_t)nMousePos;
+    const int nMouseY = nMousePos >> 16;
+    if (nMouseX > pThis->nScrollBarX && nMouseX < pThis->nScrollBarX + 16 && nMouseY > pThis->nScrollBarY - 12 && nMouseY < pThis->nScrollBarY && pThis->bScrollUpPressed == 1) {
+      if (++pThis->nScrollRepeatCount && pThis->nScrollRepeatCount % 10) {
+        vc8_thiscall(pThis->pVtable->OnUpArrow)(pThis, &tMsg);
       }
-
-      vc8_thiscall((*pfnScroll))(pThis, &aMouseMsgBuf);
+    } else if (nMouseX > pThis->nScrollBarX && nMouseX < pThis->nScrollBarX + 16 && nMouseY > pThis->nScrollBarY + 12 * (int)pThis->nScrollBarTileCount - 12 && nMouseY < pThis->nScrollBarY + 12 * (int)pThis->nScrollBarTileCount && pThis->bScrollDownPressed == 1) {
+      if (++pThis->nScrollRepeatCount && pThis->nScrollRepeatCount % 10) {
+        vc8_thiscall(pThis->pVtable->OnDownArrow)(pThis, &tMsg);
+      }
     }
 
-    restore_font:
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFontId);
 }
 

@@ -6756,42 +6756,11 @@ int __stdcall NPCMENU_MercListDrawCallback() {
 
 // 1.14d mac: 000c9d69
 int __stdcall NPCMENU_BuildMercHireMenu() {
-    uint8_t bVar1;
-    BOOL bIsExpansion;
-    uint32_t nDifficulty;
-    int nLoopCounter;
-    uint16_t* pszDialogPtr;
-    uint16_t wszGoldFmtBuf[300];
-    uint16_t wszMercDesc2[150];
-    uint16_t wszMercDesc[150];
-    D2HirelingHireData mercHireData;
-    uint16_t wszLabelBuf[20];
-    uint16_t wszFmtCode[6];
-    char szNumAnsi[12];
-    uint16_t wNumCharBuf[10];
-    int32_t nMercAct;
-    uint32_t dwListBoxFontArg;
-    uint16_t* dwListBoxScrollArg;
-    uint16_t* dwListBoxHighlightArg;
-    uint16_t* dwListBoxTranspArg;
-    uint16_t* dwListBoxBorderArg;
-    uint16_t* dwListBoxAlignArg;
-    int nListBoxLineIdx;
-    uint32_t dwListBoxColorArg;
-    uint32_t dwListBoxEnabledArg;
-    int32_t nDialogX;
-    int32_t nDialogY;
-    size_t nLabelMaxLen;
-    int32_t nMercActRolled;
-    int32_t nMercTypeDescIdx;
-    D2HirelingHireData* pHireData;
-    ListBoxWrapperVtable* pListBoxVtbl;
-    D2MercForHire* pMercForHire;
-    uint16_t* pNullSentinel;
     if (gNpcMenuState.pInteractionDialog) {
       Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
       gNpcMenuState.pInteractionDialog = 0;
     }
+
     if (gNpcMenuState.pMercListDialog) {
       Dialog::FreeDialogStrc(gNpcMenuState.pMercListDialog);
       if (gNpcMenuState.pMercListBox) {
@@ -6806,21 +6775,15 @@ int __stdcall NPCMENU_BuildMercHireMenu() {
 
     gNpcMenuState.pMercListDialog = Dialog::AllocDialogStrc((ui::ScreenSizeX - 0x1ea) / 2, ui::WindowSizeY / 2 - 0xc3, NPCMENU_MercListDrawCallback, nullptr, 0, 0, 0, 0x1ea, 0x15e, 0, 1);
     Dialog::DIALOG_SetHighlightStyle(gNpcMenuState.pMercListDialog, 1);
-    uint16_t nNameStringId = 0;
-    eD2UnitStat eStatId = UNITSTAT_goldbank;
-    for (nLoopCounter = 0; nLoopCounter < 0x12c; nLoopCounter++) {
-      wszGoldFmtBuf[nLoopCounter] = L'\0';
-    }
 
-    nLoopCounter = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), eStatId, nNameStringId);
-    nNameStringId = 0;
-    eStatId = UNITSTAT_gold;
-    nLoopCounter += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), eStatId, nNameStringId);
-    D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(300, wszGoldFmtBuf, D2Lang::StrTable::strtable::GetLocaleString(0xd24), nLoopCounter);
-    Dialog::AddStringData(gNpcMenuState.pMercListDialog, wszGoldFmtBuf, 0x15, 0, 4, 1, nullptr, 0);
-    int32_t nMercSeed = 1;
-    fpDialogFunc pfnCloseCallback = NPCMENU_MercListDrawCallback;
-    Dialog::AddStringData(gNpcMenuState.pMercListDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd48), 0x13b, 0, 0, 1, pfnCloseCallback, nMercSeed);
+    uint16_t wszGold[300];
+    for (int i = 0; i < 300; i++) {
+      wszGold[i] = 0;
+    }
+    D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(300, wszGold, D2Lang::StrTable::strtable::GetLocaleString(0xd24), D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0) + D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0));
+    Dialog::AddStringData(gNpcMenuState.pMercListDialog, wszGold, 0x15, 0, 4, 1, nullptr, 0);
+    Dialog::AddStringData(gNpcMenuState.pMercListDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd48), 0x13b, 0, 0, 1, NPCMENU_MercListDrawCallback, 1);
+
     gNpcMenuState.pMercListBox = (::ListBoxWrapper*)new ListBoxWrapperClass((ui::ScreenSizeX - 0x1ea) / 2, ui::WindowSizeY / 2 - 0xa0, 0x1ea, 0x118, 6, 0, 1, (fpListBoxItemActivated)Merc::NPCMENU_ShowMercResurrectDialog, false);
     if (!gNpcMenuState.pMercListBox) {
       NPCMENU_MercListDrawCallback();
@@ -6828,148 +6791,111 @@ int __stdcall NPCMENU_BuildMercHireMenu() {
     }
 
     Dialog::AllocDialogSub(gNpcMenuState.pMercListDialog, gNpcMenuState.pMercListBox, 0x23, 0x1e);
+    D2MercForHire* pMercForHire = gNpcMenuState.aMercForHire;
     int nActiveMercCount = 0;
-    uint32_t nMercLoopIdx = 0;
-    do {
-      uint16_t wszMercTypeBuf[150];
-      pMercForHire = &gNpcMenuState.aMercForHire[nMercLoopIdx];
-      if (gNpcMenuState.aMercForHire[nMercLoopIdx].bActive) {
-        nNameStringId = gNpcMenuState.aMercForHire[nMercLoopIdx].nNameStringId;
-        nMercAct = D2Common::Merc::GetMercAct(GAME::Game::CLIENT_CheckExpansion(), 0, nNameStringId);
-        bVar1 = GAME::Game::GetDificulity();
-        nMercActRolled = pMercForHire->nSeed;
-        nDifficulty = (uint32_t)bVar1; // steer-ok: generated form, kept as emitted
-        pHireData = &mercHireData;
-        bIsExpansion = D2Common::Merc::RollMercStats(GAME::Game::CLIENT_CheckExpansion(), UNIT::Player::GetPlayerUnit_UI(), nMercActRolled, nMercAct, nDifficulty, pHireData);
-        nMercTypeDescIdx = mercHireData.nHireDescription;
-        nDialogY = mercHireData.nDefense; // steer-ok: generated form, kept as emitted
-        nMercSeed = mercHireData.nHp;
-        nMercActRolled = mercHireData.nLevel;
-        if (!bIsExpansion) {
+    int nMercIdx;
+    for (nMercIdx = 0; nMercIdx < 10; nMercIdx++) {
+      if (pMercForHire->bActive) {
+        D2HirelingHireData tHireData;
+        const int32_t nMercAct = D2Common::Merc::GetMercAct(GAME::Game::CLIENT_CheckExpansion(), 0, pMercForHire->nNameStringId);
+        const int nDifficulty = GAME::Game::GetDificulity();
+        if (!D2Common::Merc::RollMercStats(GAME::Game::CLIENT_CheckExpansion(), UNIT::Player::GetPlayerUnit_UI(), pMercForHire->nSeed, nMercAct, nDifficulty, &tHireData)) {
           return 0;
         }
 
-        for (nLoopCounter = 0; nLoopCounter < 0x96; nLoopCounter++) {
-          wszMercDesc[nLoopCounter] = L'\0';
+        const int32_t nLevel = tHireData.nLevel;
+        const int32_t nHp = tHireData.nHp;
+        const int32_t nDefense = tHireData.nDefense;
+        const int32_t nCost = tHireData.nCost;
+        const int32_t nHireDescription = tHireData.nHireDescription;
+
+        uint16_t wszText[150];
+        for (int i = 0; i < 150; i++) {
+          wszText[i] = 0;
+        }
+        uint16_t wszHover[150];
+        for (int i = 0; i < 150; i++) {
+          wszHover[i] = 0;
         }
 
-        pszDialogPtr = wszMercDesc2;
-        for (nLoopCounter = 0x4b; nDialogX = mercHireData.nCost , nLoopCounter != 0; nLoopCounter--) {
-          pszDialogPtr[0] = L'\0';
-          pszDialogPtr[1] = L'\0';
-          pszDialogPtr += 2;
-        }
-
-        nNameStringId = gNpcMenuState.aMercForHire[nMercLoopIdx].nNameStringId;
-        nMercAct = nMercActRolled;
+        uint16_t nNameStringId = pMercForHire->nNameStringId;
         if (nNameStringId == 0x421) {
           nNameStringId = 0x2b0d;
         }
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, D2Lang::StrTable::strtable::GetLocaleString(nNameStringId));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9c));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
 
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(nNameStringId);
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszMercDesc, pszDialogPtr);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9c);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        nLabelMaxLen = 0x14;
-        for (int iFill = 0; iFill < 20; iFill++) {
-          wszLabelBuf[iFill] = L'\0';
+        uint16_t wszLabel[20];
+        for (int i = 0; i < 20; i++) {
+          wszLabel[i] = 0;
+        }
+        uint16_t wszNumber[10];
+        wszNumber[0] = 0;
+        wszNumber[1] = 0;
+        wszNumber[2] = 0;
+        wszNumber[3] = 0;
+        wszNumber[4] = 0;
+        wszNumber[5] = 0;
+        wszNumber[6] = 0;
+        wszNumber[7] = 0;
+        wszNumber[8] = 0;
+        wszNumber[9] = 0;
+        char szNumber[12];
+        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd28), 20);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLabel);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        wsprintfA(szNumber, "%2u", nLevel);
+        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNumber, szNumber, 9);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumber);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd26), 20);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLabel);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        wsprintfA(szNumber, "%2u", nHp);
+        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNumber, szNumber, 9);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumber);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd27), 20);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLabel);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        wsprintfA(szNumber, "%2u", nDefense);
+        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNumber, szNumber, 9);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumber);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd29), 20);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLabel);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        wsprintfA(szNumber, "%2u", nCost);
+        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNumber, szNumber, 9);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumber);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszHover, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszHover, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        if (D2Common::Merc::GetMercTypeString(nHireDescription)) {
+          uint16_t wszDesc[150];
+          Fog::File::CONTAINER_InitializeBuffer(wszDesc, 2, 150, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+          uint16_t wszFormat[6] = { 'a', '0', ':', '%', '0', 0 };
+          Inv::wsprintf(wszDesc, wszFormat, D2Common::Merc::GetMercTypeString(nHireDescription), nullptr);
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszHover, wszDesc);
         }
 
-        wNumCharBuf[0] = L'\0';
-        wNumCharBuf[1] = 0;
-        wNumCharBuf[2] = 0;
-        wNumCharBuf[3] = 0;
-        wNumCharBuf[4] = 0;
-        wNumCharBuf[5] = 0;
-        wNumCharBuf[6] = 0;
-        wNumCharBuf[7] = 0;
-        wNumCharBuf[8] = 0;
-        wNumCharBuf[9] = 0;
-        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLabelBuf, D2Lang::StrTable::strtable::GetLocaleString(0xd28), nLabelMaxLen);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, wszLabelBuf);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szNumAnsi, "%2u", nMercAct);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wNumCharBuf, szNumAnsi, 9);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, wNumCharBuf);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLabelBuf, D2Lang::StrTable::strtable::GetLocaleString(0xd26), 0x14);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, wszLabelBuf);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szNumAnsi, "%2u", nMercSeed);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wNumCharBuf, szNumAnsi, 9);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, wNumCharBuf);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLabelBuf, D2Lang::StrTable::strtable::GetLocaleString(0xd27), 0x14);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, wszLabelBuf);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szNumAnsi, "%2u", nDialogY);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wNumCharBuf, szNumAnsi, 9);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, wNumCharBuf);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLabelBuf, D2Lang::StrTable::strtable::GetLocaleString(0xd29), 0x14);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, wszLabelBuf);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, pszDialogPtr);
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szNumAnsi, "%2u", nDialogX);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wNumCharBuf, szNumAnsi, 9);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc, wNumCharBuf);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc2, pszDialogPtr);
-        pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc2, pszDialogPtr);
-        pszDialogPtr = D2Common::Merc::GetMercTypeString(nMercTypeDescIdx);
-        if (pszDialogPtr) {
-          Fog::File::CONTAINER_InitializeBuffer(wszMercTypeBuf, 2, 0x96, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-          pNullSentinel = 0;
-          memcpy(wszFmtCode, D2_U16("a0:%0"), 0xc);
-          Inv::wsprintf(wszMercTypeBuf, wszFmtCode, D2Common::Merc::GetMercTypeString(nMercTypeDescIdx), pNullSentinel);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszMercDesc2, wszMercTypeBuf);
-        }
-
-        vc8_thiscall(gNpcMenuState.pMercListBox->pVtable->AddItem)(gNpcMenuState.pMercListBox, wszMercDesc, wszMercDesc2, nullptr, nullptr, nullptr, nullptr, nMercLoopIdx, 0, 1, 0xe);
+        vc8_thiscall(gNpcMenuState.pMercListBox->pVtable->AddItem)(gNpcMenuState.pMercListBox, wszText, wszHover, nullptr, nullptr, nullptr, nullptr, nMercIdx, 0, 1, 0xe);
         nActiveMercCount++;
       }
 
-      nMercLoopIdx++;
-    } while ((int)nMercLoopIdx < 10);
+      pMercForHire++;
+    }
 
     if (!nActiveMercCount) {
-      pListBoxVtbl = gNpcMenuState.pMercListBox->pVtable; // steer-ok: generated form, kept as emitted
-      dwListBoxFontArg = 0xe;
-      dwListBoxEnabledArg = 1;
-      dwListBoxColorArg = 0;
-      nListBoxLineIdx = 10;
-      dwListBoxAlignArg = 0;
-      dwListBoxTranspArg = 0;
-      dwListBoxBorderArg = 0;
-      dwListBoxHighlightArg = 0;
-      dwListBoxScrollArg = 0;
-      pszDialogPtr = D2Lang::StrTable::strtable::GetLocaleString(0xd25);
-      vc8_thiscall(pListBoxVtbl->AddItem)(gNpcMenuState.pMercListBox, pszDialogPtr, dwListBoxScrollArg, dwListBoxHighlightArg, dwListBoxBorderArg, dwListBoxTranspArg, dwListBoxAlignArg, nListBoxLineIdx, dwListBoxColorArg, dwListBoxEnabledArg, dwListBoxFontArg);
+      vc8_thiscall(gNpcMenuState.pMercListBox->pVtable->AddItem)(gNpcMenuState.pMercListBox, D2Lang::StrTable::strtable::GetLocaleString(0xd25), nullptr, nullptr, nullptr, nullptr, nullptr, 10, 0, 1, 0xe);
     }
 
     Dialog::DIALOG_SetSelectedLine(gNpcMenuState.pMercListDialog, -1);
