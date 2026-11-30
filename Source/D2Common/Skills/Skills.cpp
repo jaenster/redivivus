@@ -143,6 +143,24 @@ static int32_t gnSkillCalcMethodCount = 0x7; D2_STATIC_GUARD(gnSkillCalcMethodCo
 
 namespace D2Common::Skills {
 
+// D2GetSkillCalc as its callers expanded it (SKILLS_CalcToHit 006449f0, SKILLS_GetElementalLength
+// 00644f20). It lives here, not in Skills.inline.h, because it evaluates through this TU's static
+// method table. Forced: VC8 at /Ob1 leaves it a call, the original expanded it.
+static D2_FORCEINLINE int32_t D2GetSkillCalcInline(D2UnitStrc * pUnit, int32_t calc, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillCalcContextStrc sCalcCtx;
+    if (!ITEMS::Items::sgptDataTable->pSkillsCode) {
+      return 0;
+    }
+    if (!((uint32_t)calc < (uint32_t)ITEMS::Items::sgptDataTable->nSkillsCodeSize)) {
+      return 0;
+    }
+
+    sCalcCtx.pUnit = pUnit;
+    sCalcCtx.nSkillId = eSkill;
+    sCalcCtx.nSkillLevel = nSkillLvl;
+    return Fog::Skills::FOG_EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + calc), ITEMS::Items::sgptDataTable->nSkillsCodeSize - calc, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+}
+
 // Calculates a skill parameter value using Param[6] and Param[7] from SkillsTxt. Formula: (level - 1) * Param[7] + Param[6]. Returns 0 if skill ID or level is invalid.
 int32_t __fastcall SKILLS_CalcSkillParam(eD2Skills eSkill, int32_t nSkillLevel) {
     const D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -1341,29 +1359,15 @@ uint32_t __stdcall SKILLS_CheckRequiredAttributes(D2UnitStrc * pUnit, eD2Skills 
 
 // 1.14d mac: 00185ef3
 uint32_t __stdcall SKILLS_CalcToHit(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel) {
-    D2SkillCalcContextStrc sCalcCtx;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
     if (nSkillLevel <= 0) {
       return 0;
     }
-
-    uint32_t nToHitCalcIdx = pSkillTxt->ToHitCalc;
-    if (nToHitCalcIdx != -1) {
-      if (!ITEMS::Items::sgptDataTable->pSkillsCode) {
-        return 0;
-      }
-      if (!(nToHitCalcIdx < (uint32_t)ITEMS::Items::sgptDataTable->nSkillsCodeSize)) {
-        return 0;
-      }
-
-      sCalcCtx.pUnit = pUnit;
-      sCalcCtx.nSkillId = eSkill;
-      sCalcCtx.nSkillLevel = nSkillLevel;
-      uint32_t uFormulaResult = Fog::Skills::FOG_EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + nToHitCalcIdx), ITEMS::Items::sgptDataTable->nSkillsCodeSize - nToHitCalcIdx, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
-      return uFormulaResult;
+    if (pSkillTxt->ToHitCalc != -1) {
+      return D2GetSkillCalcInline(pUnit, pSkillTxt->ToHitCalc, eSkill, nSkillLevel);
     }
 
     return (nSkillLevel - 1) * pSkillTxt->LevToHit + pSkillTxt->ToHit;
@@ -1568,47 +1572,31 @@ int32_t __stdcall SERVER_MaxDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t
 // Computes the synergy duration/length bonus for a skill at a given level. Uses the ELevLen breakpoint array (three tiers: levels 1-8, 9-16, 17+) to compute a scaled length offset added to ELen, then optionally evaluates ELenSymPerCalc formula for a percent modifier. Used to calculate e.g. cold duration granted by a synergy skill. Returns 0 if skill or level is invalid.
 // 1.14d mac: 00185d88
 int32_t __stdcall SKILLS_GetElementalLength(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t nUnused) {
-    int nLevelLenOffset;
-    D2SkillCalcContextStrc sCalcCtx;
-    if (eSkillId < 0) {
-      return 0;
-    }
-    if (!(eSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
-      return 0;
-    }
-
-    D2SkillsTxt* pSkillTxt = ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId;
+    int nLevelLength;
+    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline((eD2Skills)eSkillId);
     if (!pSkillTxt) {
       return 0;
     }
     if (nSkillLevel <= 0) {
       return 0;
     }
-    if (nSkillLevel > 0x10) {
-      nLevelLenOffset = (nSkillLevel - 0x10) * pSkillTxt->ELevLen[2] + pSkillTxt->ELevLen[1] * 8 + pSkillTxt->ELevLen[0] * 7;
+    if (nSkillLevel > 16) {
+      nLevelLength = (nSkillLevel - 16) * pSkillTxt->ELevLen[2] + pSkillTxt->ELevLen[1] * 8 + pSkillTxt->ELevLen[0] * 7;
+    } else if (nSkillLevel > 8) {
+      nLevelLength = (nSkillLevel - 8) * pSkillTxt->ELevLen[1] + pSkillTxt->ELevLen[0] * 7;
     } else {
-      if (nSkillLevel > 8) {
-        nLevelLenOffset = (nSkillLevel - 8) * pSkillTxt->ELevLen[1] + pSkillTxt->ELevLen[0] * 7;
-      } else {
-        nLevelLenOffset = (nSkillLevel - 1) * pSkillTxt->ELevLen[0];
+      nLevelLength = (nSkillLevel - 1) * pSkillTxt->ELevLen[0];
+    }
+
+    int32_t nLength = pSkillTxt->ELen + nLevelLength;
+    if (pSkillTxt->ELenSymPerCalc != -1) {
+      int32_t nPercent = D2GetSkillCalcInline(pUnit, pSkillTxt->ELenSymPerCalc, (eD2Skills)eSkillId, nSkillLevel);
+      if (nPercent) {
+        nLength += DATATBLS::DataTbls::D2ApplyPercent(nLength, nPercent, 100);
       }
     }
 
-    uint32_t uCalcResult = pSkillTxt->ELenSymPerCalc;
-    int32_t nSynergyLen = pSkillTxt->ELen + nLevelLenOffset;
-    if (uCalcResult != -1 && ITEMS::Items::sgptDataTable->pSkillsCode && uCalcResult < (uint32_t)ITEMS::Items::sgptDataTable->nSkillsCodeSize) {
-      int32_t nPercentBonus;
-      sCalcCtx.nSkillLevel = nSkillLevel;
-      sCalcCtx.pUnit = pUnit;
-      sCalcCtx.nSkillId = eSkillId;
-      uCalcResult = Fog::Skills::FOG_EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + uCalcResult), ITEMS::Items::sgptDataTable->nSkillsCodeSize - uCalcResult, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
-      if (uCalcResult) {
-        nPercentBonus = DATATBLS::DataTbls::D2ApplyPercent(nSynergyLen, uCalcResult, 100);
-        nSynergyLen += nPercentBonus;
-      }
-    }
-
-    return nSynergyLen;
+    return nLength;
 }
 
 // 1.14d mac: 00188be7
@@ -2946,19 +2934,7 @@ uint32_t __fastcall SKILLS_EvalSkillDescCalc_Chained(eD2Skills eSkill, uint8_t b
 
 // 1.14d mac: 001860eb
 int32_t __stdcall D2GetSkillCalc(D2UnitStrc * pUnit, int32_t calc, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillCalcContextStrc sCalcCtx;
-    if (!ITEMS::Items::sgptDataTable->pSkillsCode) {
-      return 0;
-    }
-    if (!((uint32_t)calc < (uint32_t)ITEMS::Items::sgptDataTable->nSkillsCodeSize)) {
-      return 0;
-    }
-
-    sCalcCtx.pUnit = pUnit;
-    sCalcCtx.nSkillId = eSkill;
-    sCalcCtx.nSkillLevel = nSkillLvl;
-    uint32_t nCalcResult = Fog::Skills::FOG_EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + calc), ITEMS::Items::sgptDataTable->nSkillsCodeSize - calc, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
-    return nCalcResult;
+    return D2GetSkillCalcInline(pUnit, calc, eSkill, nSkillLvl);
 }
 
 // 1.14d mac: 001863b8
