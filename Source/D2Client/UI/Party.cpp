@@ -480,36 +480,29 @@ void __stdcall UI_DrawPartyButtons(D2UiPartyStrc * pUiParty) {
 }
 
 static void __stdcall UI_DrawPartyMemberLevelName(D2UiPartyStrc * pUiParty, int32_t nColor, int32_t nScreenY) {
-    int nLevelNameWidth;
     uint16_t wszLevelName[255];
-    uint16_t wszEllipsis[5];
-    uint16_t wLastCharTmp;
-    for (nLevelNameWidth = 0; nLevelNameWidth < 255; nLevelNameWidth++) {
-      wszLevelName[nLevelNameWidth] = L'\0';
+    for (int i = 0; i < 255; i++) {
+      wszLevelName[i] = L'\0';
     }
 
-    uint16_t* wSource = ui::CLIENT_GetLevelNameByLevelId(pUiParty->eLevelId);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLevelName, wSource);
-    uint16_t* pTruncate = wszLevelName + 0xfe;
-    int32_t nPixelWidth = D2Win::Src::D2WinFont::DRAW_text0(wszLevelName);
-    if (nPixelWidth > 0x8c) {
-      char szEllipsis[5];
-      nPixelWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLevelName);
-      wLastCharTmp = wszLevelName[nPixelWidth - 1];
-      memcpy(szEllipsis, "....", 5);
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLevelName, ui::CLIENT_GetLevelNameByLevelId(pUiParty->eLevelId));
+    uint16_t* pTruncate = &wszLevelName[0xfe];
+    if (D2Win::Src::D2WinFont::DRAW_text0(wszLevelName) > 0x8c) {
+      int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLevelName);
+      uint16_t wLastChar = wszLevelName[nLength - 1];
+      char szEllipsis[] = "....";
+      uint16_t wszEllipsis[5];
       wszEllipsis[0] = L'\0';
       wszEllipsis[1] = L'\0';
       wszEllipsis[2] = L'\0';
       wszEllipsis[3] = L'\0';
       wszEllipsis[4] = L'\0';
       D2Lang::UTF8_ConvertToWideChar(wszEllipsis, szEllipsis, 5);
-      wszEllipsis[3] = wLastCharTmp;
-      nPixelWidth = D2Win::Src::D2WinFont::DRAW_text0(wszEllipsis);
-      nLevelNameWidth = D2Win::Src::D2WinFont::DRAW_text0(wszLevelName);
-      while (nLevelNameWidth > 0x8b - nPixelWidth) {
-        pTruncate--;
+      wszEllipsis[3] = wLastChar;
+      int nMaxWidth = 0x8b - D2Win::Src::D2WinFont::DRAW_text0(wszEllipsis);
+      while (D2Win::Src::D2WinFont::DRAW_text0(wszLevelName) > nMaxWidth) {
+        --pTruncate;
         *pTruncate = L'\0';
-        nLevelNameWidth = D2Win::Src::D2WinFont::DRAW_text0(wszLevelName);
       }
 
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszLevelName, wszEllipsis);
