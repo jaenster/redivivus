@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1422 records, arm64: 1374 records; none on any other target.
+// i686: 1407 records, arm64: 1370 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -29778,15 +29778,6 @@ static const char kPart11[] =
     "void **pChunkTail;\n"
     "uint32_t nFreeBytes;\n"
     "};\n"
-    "struct IDirect3DDevice {\n"
-    "struct Direct3DDevice7Vtable *lpVtbl;\n"
-    "};\n"
-    "struct IDirect3DInterface7 {\n"
-    "struct Direct3D7Vtable *lpVtbl;\n"
-    "};\n"
-    "struct IDirect3DTexture2 {\n"
-    "struct IDirect3DTexture2Vtbl *lpVtbl;\n"
-    "};\n"
     "struct IDirect3DTexture2Vtbl {\n"
     "void *QueryInterface;\n"
     "void *AddRef;\n"
@@ -29794,12 +29785,6 @@ static const char kPart11[] =
     "void *GetHandle;\n"
     "void *PaletteChanged;\n"
     "void *Load;\n"
-    "};\n"
-    ""
-    ;
-static const char kPart12[] =
-    "struct IDirect3DVertexBuffer {\n"
-    "struct IDirect3DVertexBufferVtbl *lpVtbl;\n"
     "};\n"
     "struct IDirect3DVertexBufferVtbl {\n"
     "void *QueryInterface;\n"
@@ -29811,9 +29796,9 @@ static const char kPart12[] =
     "uint8_t **GetVertexBufferDesc;\n"
     "uint8_t **Optimize;\n"
     "};\n"
-    "struct IDirect3DViewport3 {\n"
-    "struct IDirect3DViewport3Vtbl *lpVtbl;\n"
-    "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct IDirect3DViewport3Vtbl {\n"
     "void *QueryInterface;\n"
     "void *AddRef;\n"
@@ -29836,12 +29821,6 @@ static const char kPart12[] =
     "uint8_t **SetBackgroundDepth2;\n"
     "uint8_t **GetBackgroundDepth2;\n"
     "void *Clear2;\n"
-    "};\n"
-    "struct IDirectDraw {\n"
-    "struct IDirectDrawVtbl *lpVtbl;\n"
-    "};\n"
-    "struct IDirectDraw1 {\n"
-    "struct IDirectDraw1Vtbl *lpVtbl;\n"
     "};\n"
     "struct IDirectDraw1Vtbl {\n"
     "void *QueryInterface;\n"
@@ -29868,18 +29847,12 @@ static const char kPart12[] =
     "void *SetDisplayMode;\n"
     "void *WaitForVerticalBlank;\n"
     "};\n"
-    "struct IDirectDrawGammaControl {\n"
-    "struct IDirectDrawGammaControlVtbl *lpVtbl;\n"
-    "};\n"
     "struct IDirectDrawGammaControlVtbl {\n"
     "void *QueryInterface;\n"
     "void *AddRef;\n"
     "void *Release;\n"
     "void *GetGammaRamp;\n"
     "void *SetGammaRamp;\n"
-    "};\n"
-    "struct IDirectDrawPalette {\n"
-    "struct IDirectDrawPaletteVtbl *lpVtbl;\n"
     "};\n"
     "struct IDirectDrawPaletteVtbl {\n"
     "void *QueryInterface;\n"
@@ -29889,9 +29862,6 @@ static const char kPart12[] =
     "void *GetEntries;\n"
     "void *Initialize;\n"
     "void *SetEntries;\n"
-    "};\n"
-    "struct IDirectDrawSurface1 {\n"
-    "struct IDirectDrawSurface1Vtbl *lpVtbl;\n"
     "};\n"
     "struct IDirectDrawSurface1Vtbl {\n"
     "void *QueryInterface;\n"
@@ -29930,9 +29900,6 @@ static const char kPart12[] =
     "void *UpdateOverlay;\n"
     "void *UpdateOverlayDisplay;\n"
     "void *UpdateOverlayZOrder;\n"
-    "};\n"
-    "struct IDirectDrawSurface7 {\n"
-    "struct IDirectDrawSurface7Vtbl *lpVtbl;\n"
     "};\n"
     "struct IDirectDrawSurface7Vtbl {\n"
     "void *QueryInterface;\n"
@@ -30017,12 +29984,6 @@ static const char kPart12[] =
     "void *StartModeTest;\n"
     "void *EvaluateMode;\n"
     "};\n"
-    "struct IDirectSound {\n"
-    "struct IDirectSoundVtbl *lpVtbl;\n"
-    "};\n"
-    "struct IDirectSound3DBuffer {\n"
-    "struct IDirectSound3DBufferVtbl *lpVtbl;\n"
-    "};\n"
     "struct IDirectSound3DBufferVtbl {\n"
     "void *QueryInterface;\n"
     "void *AddRef;\n"
@@ -30045,9 +30006,6 @@ static const char kPart12[] =
     "void *SetMode;\n"
     "void *SetPosition;\n"
     "void *SetVelocity;\n"
-    "};\n"
-    "struct IDirectSoundBuffer {\n"
-    "struct IDirectSoundBufferVtbl *lpVtbl;\n"
     "};\n"
     "struct IDirectSoundBufferVtbl {\n"
     "void *QueryInterface;\n"
@@ -30084,9 +30042,6 @@ static const char kPart12[] =
     "void *GetSpeakerConfig;\n"
     "void *SetSpeakerConfig;\n"
     "void *Initialize;\n"
-    "};\n"
-    "struct IKsPropertySet {\n"
-    "struct IKsPropertySetVtbl *lpVtbl;\n"
     "};\n"
     "struct IKsPropertySetVtbl {\n"
     "void *QueryInterface;\n"
@@ -31265,7 +31220,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1422;
+static const int kRecords = 1407;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -60374,12 +60329,6 @@ static const char kPart11[] =
     "void **pChunkTail;\n"
     "uint32_t nFreeBytes;\n"
     "};\n"
-    "struct IDirectSound {\n"
-    "struct IDirectSoundVtbl *lpVtbl;\n"
-    "};\n"
-    "struct IDirectSound3DBuffer {\n"
-    "struct IDirectSound3DBufferVtbl *lpVtbl;\n"
-    "};\n"
     "struct IDirectSound3DBufferVtbl {\n"
     "void *QueryInterface;\n"
     "void *AddRef;\n"
@@ -60402,9 +60351,6 @@ static const char kPart11[] =
     "void *SetMode;\n"
     "void *SetPosition;\n"
     "void *SetVelocity;\n"
-    "};\n"
-    "struct IDirectSoundBuffer {\n"
-    "struct IDirectSoundBufferVtbl *lpVtbl;\n"
     "};\n"
     "struct IDirectSoundBufferVtbl {\n"
     "void *QueryInterface;\n"
@@ -60441,9 +60387,6 @@ static const char kPart11[] =
     "void *GetSpeakerConfig;\n"
     "void *SetSpeakerConfig;\n"
     "void *Initialize;\n"
-    "};\n"
-    "struct IKsPropertySet {\n"
-    "struct IKsPropertySetVtbl *lpVtbl;\n"
     "};\n"
     "struct IKsPropertySetVtbl {\n"
     "void *QueryInterface;\n"
@@ -60879,9 +60822,6 @@ static const char kPart11[] =
     "struct D2XSHA1Strc shaPasswordProof;\n"
     "struct D2SrpSaltVerifierStrc sSaltVerifier;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SID_C2S_AuthInfo {\n"
     "uint32_t dwProtocolId;\n"
     "char szPlatform[4];\n"
@@ -60905,6 +60845,9 @@ static const char kPart12[] =
     "uint32_t dwAdId;\n"
     "uint32_t dwRequestType;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct SID_C2S_ClientId2 {\n"
     "uint32_t dwServerVersion;\n"
     "uint32_t dwRegVersion;\n"
@@ -61643,7 +61586,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1374;
+static const int kRecords = 1370;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

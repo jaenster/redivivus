@@ -28610,14 +28610,6 @@ export interface HeapManager {
     pChunkTail: Pointer<"void">;
     nFreeBytes: number;
 }
-/** struct IDirectSound (Source/D2Sound/D2Sound.h). */
-export interface IDirectSound {
-    lpVtbl: Pointer<"IDirectSoundVtbl">;
-}
-/** struct IDirectSound3DBuffer (Source/D2Client/D2Client.h). */
-export interface IDirectSound3DBuffer {
-    lpVtbl: Pointer<"IDirectSound3DBufferVtbl">;
-}
 /** struct IDirectSound3DBufferVtbl (Source/D2Client/D2Client.h). */
 export interface IDirectSound3DBufferVtbl {
     QueryInterface: Pointer<"void">;
@@ -28641,10 +28633,6 @@ export interface IDirectSound3DBufferVtbl {
     SetMode: Pointer<"void">;
     SetPosition: Pointer<"void">;
     SetVelocity: Pointer<"void">;
-}
-/** struct IDirectSoundBuffer (Source/Storm/Source/SFile.h). */
-export interface IDirectSoundBuffer {
-    lpVtbl: Pointer<"IDirectSoundBufferVtbl">;
 }
 /** struct IDirectSoundBufferVtbl (Source/Storm/Source/SFile.h). */
 export interface IDirectSoundBufferVtbl {
@@ -28683,10 +28671,6 @@ export interface IDirectSoundVtbl {
     GetSpeakerConfig: Pointer<"void">;
     SetSpeakerConfig: Pointer<"void">;
     Initialize: Pointer<"void">;
-}
-/** struct IKsPropertySet (Source/D2Client/D2Client.h). */
-export interface IKsPropertySet {
-    lpVtbl: Pointer<"IKsPropertySetVtbl">;
 }
 /** struct IKsPropertySetVtbl (Source/D2Client/D2Client.h). */
 export interface IKsPropertySetVtbl {
@@ -31032,13 +31016,9 @@ export interface EngineRecords {
     HASHKEY_NONE: HASHKEY_NONE;
     HASHKEY_STRI: HASHKEY_STRI;
     HeapManager: HeapManager;
-    IDirectSound: IDirectSound;
-    IDirectSound3DBuffer: IDirectSound3DBuffer;
     IDirectSound3DBufferVtbl: IDirectSound3DBufferVtbl;
-    IDirectSoundBuffer: IDirectSoundBuffer;
     IDirectSoundBufferVtbl: IDirectSoundBufferVtbl;
     IDirectSoundVtbl: IDirectSoundVtbl;
-    IKsPropertySet: IKsPropertySet;
     IKsPropertySetVtbl: IKsPropertySetVtbl;
     IMAGEHLP_MODULE64: IMAGEHLP_MODULE64;
     INPUT_InventoryLeftClick_Slotm8: INPUT_InventoryLeftClick_Slotm8;

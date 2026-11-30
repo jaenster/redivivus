@@ -7,6 +7,8 @@
 // the next chunk of its data, up to 0x2000 frames at a time when it loops. The original
 // name of this file is not recorded; see Source/StormMac/README.md.
 #include "Win32Mac.h"
+// This file is the layer: its IDirectSound and IDirectSoundBuffer are the records below.
+#define D2_WIN32MAC_DIRECTSOUND_LAYER
 #include "Win32MacDirectSound.h"
 
 #if !defined(_WIN32) && D2_MAC_CARBON
