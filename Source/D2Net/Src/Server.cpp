@@ -201,6 +201,11 @@ int NET_D2GS_CLIENT_INCOMING_SIZE[181] = {
 }; D2_GLOBAL_GUARD(NET_D2GS_CLIENT_INCOMING_SIZE, "NET_D2GS_CLIENT_INCOMING_SIZE");
 static D2QServerStrc * gpQServer = 0; D2_STATIC_GUARD(gpQServer, "gpQServer");
 static uint32_t gnDefaultClientGameToken = 0; D2_STATIC_GUARD(gnDefaultClientGameToken, "gnDefaultClientGameToken");
+#if D2_TARGET_SERVER
+// Redivivus: set by QSERVER_CreateAndInitServer (below). Nonzero: the stream to every client is
+// the raw one, every packet sent as NET_D2GS_SERVER_SendPacketToClient sends a mode-2 packet.
+static int gbServerRawStream = 0;
+#endif
 
 namespace D2Net::Game::Server {
 
@@ -360,7 +365,11 @@ int32_t __stdcall NET_D2GS_SERVER_SendPacketToClient(uint8_t nMode, int32_t nCli
     if (nMode != '\0' || *pBytes != -0x51) {
       uint32_t pbCompressedEnd;
       Fog::Src::D2Net::NET_D2GS_SERVER_LogSentPacket(pBytes, nSize);
-      if (nMode != '\x02') {
+      if (nMode != '\x02'
+#if D2_TARGET_SERVER
+          && !gbServerRawStream
+#endif
+          ) {
         pbCompressedEnd = Fog::Src::D2Net::NET_D2GS_SERVER_CompressPacket(pBuffer + 2, 1032, pBytes, nSize);
         if (!pbCompressedEnd) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x178);
@@ -519,6 +528,32 @@ void __stdcall NET_D2GS_SERVER_Send_0xAF00() {
 void __stdcall QSERVER_CreateAndInit(eD2GSConnectionType neD2GSConnectionType, eD2GSGameType eD2GameType) {
     gpQServer = Fog::Src::NET_QServer_Init(neD2GSConnectionType, 3, 4000, eD2GameType, NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect, NET_D2GS_SERVER_Send_0xAF01, NET_D2GS_CLIENT_Send_0x70, HandleIncomingPacketBuffer);
 }
+
+#if D2_TARGET_SERVER
+// Redivivus, for the dedicated server's host (Redivivus/Server): not in 1.14d, whose game server
+// listens on TCP 4000 and greets each client with 0xAF01, after which every packet goes out
+// Huffman-compressed behind a length prefix.
+//
+// The greeting a raw stream starts with: 0xAF00 to the client just accepted, the packet the
+// single-player connection gets (NET_D2GS_SERVER_Send_0xAF00). It puts the client in its
+// unframed receive path, which reads the packets as they are.
+static int32_t __fastcall NET_D2GS_SERVER_Send_0xAF00ToClient(D2QServerStrc * pQServer, uint32_t nClientId, char * pszSourceFile, int nLine) {
+    uint8_t aPacketFrame[4];
+    aPacketFrame[0] = 0xaf;
+    aPacketFrame[1] = 0;
+    NET_D2GS_SERVER_SendPacketToClient('\0', nClientId, (char*)aPacketFrame, 2);
+    return 1;
+}
+
+// QSERVER_CreateAndInit with the listener's port as an argument, and with bRawStream the raw
+// stream: the 0xAF00 greeting, then every packet as NET_D2GS_SERVER_SendPacketToClient sends a
+// mode-2 one, uncompressed and unframed.
+void __stdcall QSERVER_CreateAndInitServer(eD2GSConnectionType neD2GSConnectionType, eD2GSGameType eD2GameType, uint16_t nPort, BOOL bRawStream) {
+    gbServerRawStream = bRawStream ? 1 : 0;
+    gpQServer = Fog::Src::NET_QServer_Init(neD2GSConnectionType, 3, nPort, eD2GameType, NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect,
+        bRawStream ? NET_D2GS_SERVER_Send_0xAF00ToClient : NET_D2GS_SERVER_Send_0xAF01, NET_D2GS_CLIENT_Send_0x70, HandleIncomingPacketBuffer);
+}
+#endif
 
 // 1.14d mac: 002dd7a0
 BOOL __stdcall NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer() {
