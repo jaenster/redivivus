@@ -4,66 +4,66 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13570 = &inflateResetKeep; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13571 = &inflateReset; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13572 = &inflateReset2; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13573 = &inflateInit2_; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13574 = &inflateInit_; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13575 = &inflatePrime; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13576 = &fixedtables; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13577 = &updatewindow; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13578 = &inflate; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13579 = &inflateEnd; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13580 = &inflateGetDictionary; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13581 = &inflateSetDictionary; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13582 = &inflateGetHeader; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13583 = &syncsearch; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13584 = &inflateSync; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13585 = &inflateSyncPoint; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13586 = &inflateCopy; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13587 = &inflateUndermine; }
-namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13588 = &inflateMark; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13567 = &inflateResetKeep; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13568 = &inflateReset; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13569 = &inflateReset2; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13570 = &inflateInit2_; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13571 = &inflateInit_; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13572 = &inflatePrime; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13573 = &fixedtables; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13574 = &updatewindow; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13575 = &inflate; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13576 = &inflateEnd; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13577 = &inflateGetDictionary; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13578 = &inflateSetDictionary; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13579 = &inflateGetHeader; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13580 = &syncsearch; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13581 = &inflateSync; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13582 = &inflateSyncPoint; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13583 = &inflateCopy; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13584 = &inflateUndermine; }
+namespace Storm::_3rdparty::zlib::inflate { constexpr auto d2lua_ov_13585 = &inflateMark; }
 
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateResetKeep", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13570, "np");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateReset", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13571, "np");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateReset2", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13572, "npn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateInit2_", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13573, "npnpn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateInit_", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13574, "nppn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflatePrime", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13575, "npnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.fixedtables", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13576, "vp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.updatewindow", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13577, "nppn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflate", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13578, "npn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateEnd", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13579, "np");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateGetDictionary", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13580, "nppp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateSetDictionary", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13581, "nppn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateGetHeader", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13582, "npp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.syncsearch", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13583, "npnp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateSync", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13584, "np");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateSyncPoint", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13585, "np");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateCopy", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13586, "npp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateUndermine", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13587, "npn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateMark", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13588, "np");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateResetKeep", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13567, "np");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateReset", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13568, "np");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateReset2", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13569, "npn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateInit2_", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13570, "npnpn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateInit_", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13571, "nppn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflatePrime", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13572, "npnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.fixedtables", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13573, "vp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.updatewindow", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13574, "nppn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflate", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13575, "npn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateEnd", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13576, "np");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateGetDictionary", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13577, "nppp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateSetDictionary", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13578, "nppn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateGetHeader", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13579, "npp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.syncsearch", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13580, "npnp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateSync", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13581, "np");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateSyncPoint", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13582, "np");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateCopy", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13583, "npp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateUndermine", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13584, "npn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.inflate.inflateMark", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13585, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13570, "Storm._3rdparty.zlib.inflate.inflateResetKeep", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13570, 6, "np", "z_stream"),
-    D2LUA_OV(13571, "Storm._3rdparty.zlib.inflate.inflateReset", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13571, 6, "np", "z_stream"),
-    D2LUA_OV(13572, "Storm._3rdparty.zlib.inflate.inflateReset2", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13572, 6, "npn", "z_stream"),
-    D2LUA_OV(13573, "Storm._3rdparty.zlib.inflate.inflateInit2_", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13573, 6, "npnpn", "z_stream|char"),
-    D2LUA_OV(13574, "Storm._3rdparty.zlib.inflate.inflateInit_", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13574, 6, "nppn", "z_stream|char"),
-    D2LUA_OV(13575, "Storm._3rdparty.zlib.inflate.inflatePrime", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13575, 6, "npnn", "z_stream"),
-    D2LUA_OV(13576, "Storm._3rdparty.zlib.inflate.fixedtables", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13576, 6, "vp", "inflate_state"),
-    D2LUA_OV(13577, "Storm._3rdparty.zlib.inflate.updatewindow", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13577, 6, "nppn", "z_stream|uint8_t"),
-    D2LUA_OV(13578, "Storm._3rdparty.zlib.inflate.inflate", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13578, 6, "npn", "z_stream"),
-    D2LUA_OV(13579, "Storm._3rdparty.zlib.inflate.inflateEnd", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13579, 6, "np", "z_stream"),
-    D2LUA_OV(13580, "Storm._3rdparty.zlib.inflate.inflateGetDictionary", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13580, 6, "nppp", "z_stream|uint8_t|uint32_t"),
-    D2LUA_OV(13581, "Storm._3rdparty.zlib.inflate.inflateSetDictionary", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13581, 6, "nppn", "z_stream|uint8_t"),
-    D2LUA_OV(13582, "Storm._3rdparty.zlib.inflate.inflateGetHeader", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13582, 6, "npp", "z_stream|gz_header"),
-    D2LUA_OV(13583, "Storm._3rdparty.zlib.inflate.syncsearch", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13583, 6, "npnp", "uint32_t|uint8_t"),
-    D2LUA_OV(13584, "Storm._3rdparty.zlib.inflate.inflateSync", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13584, 6, "np", "z_stream"),
-    D2LUA_OV(13585, "Storm._3rdparty.zlib.inflate.inflateSyncPoint", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13585, 6, "np", "z_stream"),
-    D2LUA_OV(13586, "Storm._3rdparty.zlib.inflate.inflateCopy", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13586, 6, "npp", "z_stream|z_stream"),
-    D2LUA_OV(13587, "Storm._3rdparty.zlib.inflate.inflateUndermine", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13587, 6, "npn", "z_stream"),
-    D2LUA_OV(13588, "Storm._3rdparty.zlib.inflate.inflateMark", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13588, 6, "np", "z_stream"),
+    D2LUA_OV(13567, "Storm._3rdparty.zlib.inflate.inflateResetKeep", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13567, 6, "np", "z_stream"),
+    D2LUA_OV(13568, "Storm._3rdparty.zlib.inflate.inflateReset", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13568, 6, "np", "z_stream"),
+    D2LUA_OV(13569, "Storm._3rdparty.zlib.inflate.inflateReset2", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13569, 6, "npn", "z_stream"),
+    D2LUA_OV(13570, "Storm._3rdparty.zlib.inflate.inflateInit2_", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13570, 6, "npnpn", "z_stream|char"),
+    D2LUA_OV(13571, "Storm._3rdparty.zlib.inflate.inflateInit_", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13571, 6, "nppn", "z_stream|char"),
+    D2LUA_OV(13572, "Storm._3rdparty.zlib.inflate.inflatePrime", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13572, 6, "npnn", "z_stream"),
+    D2LUA_OV(13573, "Storm._3rdparty.zlib.inflate.fixedtables", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13573, 6, "vp", "inflate_state"),
+    D2LUA_OV(13574, "Storm._3rdparty.zlib.inflate.updatewindow", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13574, 6, "nppn", "z_stream|uint8_t"),
+    D2LUA_OV(13575, "Storm._3rdparty.zlib.inflate.inflate", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13575, 6, "npn", "z_stream"),
+    D2LUA_OV(13576, "Storm._3rdparty.zlib.inflate.inflateEnd", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13576, 6, "np", "z_stream"),
+    D2LUA_OV(13577, "Storm._3rdparty.zlib.inflate.inflateGetDictionary", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13577, 6, "nppp", "z_stream|uint8_t|uint32_t"),
+    D2LUA_OV(13578, "Storm._3rdparty.zlib.inflate.inflateSetDictionary", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13578, 6, "nppn", "z_stream|uint8_t"),
+    D2LUA_OV(13579, "Storm._3rdparty.zlib.inflate.inflateGetHeader", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13579, 6, "npp", "z_stream|gz_header"),
+    D2LUA_OV(13580, "Storm._3rdparty.zlib.inflate.syncsearch", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13580, 6, "npnp", "uint32_t|uint8_t"),
+    D2LUA_OV(13581, "Storm._3rdparty.zlib.inflate.inflateSync", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13581, 6, "np", "z_stream"),
+    D2LUA_OV(13582, "Storm._3rdparty.zlib.inflate.inflateSyncPoint", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13582, 6, "np", "z_stream"),
+    D2LUA_OV(13583, "Storm._3rdparty.zlib.inflate.inflateCopy", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13583, 6, "npp", "z_stream|z_stream"),
+    D2LUA_OV(13584, "Storm._3rdparty.zlib.inflate.inflateUndermine", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13584, 6, "npn", "z_stream"),
+    D2LUA_OV(13585, "Storm._3rdparty.zlib.inflate.inflateMark", ::Storm::_3rdparty::zlib::inflate::d2lua_ov_13585, 6, "np", "z_stream"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_3rdparty_zlib_inflate = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

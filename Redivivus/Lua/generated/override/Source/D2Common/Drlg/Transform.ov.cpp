@@ -4,48 +4,48 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5666 = &CoordsMapToScreen; }
-namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5667 = &DRLG_MapWorldToScreenCoords; }
-namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5668 = &DRLG_CoordsScreenToWorldTile; }
-namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5669 = &CoordsMiniMapToScreen; }
-namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5670 = &DRLG_OrthToIsoCoordsDiv160; }
-namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5671 = &SizeMiniMapToScreen; }
-namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5672 = &DRLG_OrthToIsoCoordsDiv32; }
-namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5673 = &SizeMapToScreen; }
-namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5674 = &SizeRoomToWorld; }
-namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5675 = &SizeWorldToRoom; }
-namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5676 = &DRLG_ScreenToWorldShift5; }
-namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5677 = &DRLG_ScreenToWorldNoShift; }
-namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5678 = &CoordsRoomToWorld; }
+namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5664 = &CoordsMapToScreen; }
+namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5665 = &DRLG_MapWorldToScreenCoords; }
+namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5666 = &DRLG_CoordsScreenToWorldTile; }
+namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5667 = &CoordsMiniMapToScreen; }
+namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5668 = &DRLG_OrthToIsoCoordsDiv160; }
+namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5669 = &SizeMiniMapToScreen; }
+namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5670 = &DRLG_OrthToIsoCoordsDiv32; }
+namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5671 = &SizeMapToScreen; }
+namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5672 = &SizeRoomToWorld; }
+namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5673 = &SizeWorldToRoom; }
+namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5674 = &DRLG_ScreenToWorldShift5; }
+namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5675 = &DRLG_ScreenToWorldNoShift; }
+namespace D2Common::Drlg::Transform { constexpr auto d2lua_ov_5676 = &CoordsRoomToWorld; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.Transform.CoordsMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5666, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Transform.DRLG_MapWorldToScreenCoords", ::D2Common::Drlg::Transform::d2lua_ov_5667, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Transform.DRLG_CoordsScreenToWorldTile", ::D2Common::Drlg::Transform::d2lua_ov_5668, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Transform.CoordsMiniMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5669, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Transform.DRLG_OrthToIsoCoordsDiv160", ::D2Common::Drlg::Transform::d2lua_ov_5670, "nnnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Transform.SizeMiniMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5671, "vnnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Transform.DRLG_OrthToIsoCoordsDiv32", ::D2Common::Drlg::Transform::d2lua_ov_5672, "vnnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Transform.SizeMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5673, "vnnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Transform.SizeRoomToWorld", ::D2Common::Drlg::Transform::d2lua_ov_5674, "vnnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Transform.SizeWorldToRoom", ::D2Common::Drlg::Transform::d2lua_ov_5675, "vnnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Transform.DRLG_ScreenToWorldShift5", ::D2Common::Drlg::Transform::d2lua_ov_5676, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Transform.DRLG_ScreenToWorldNoShift", ::D2Common::Drlg::Transform::d2lua_ov_5677, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Transform.CoordsRoomToWorld", ::D2Common::Drlg::Transform::d2lua_ov_5678, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Transform.CoordsMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5664, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Transform.DRLG_MapWorldToScreenCoords", ::D2Common::Drlg::Transform::d2lua_ov_5665, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Transform.DRLG_CoordsScreenToWorldTile", ::D2Common::Drlg::Transform::d2lua_ov_5666, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Transform.CoordsMiniMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5667, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Transform.DRLG_OrthToIsoCoordsDiv160", ::D2Common::Drlg::Transform::d2lua_ov_5668, "nnnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Transform.SizeMiniMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5669, "vnnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Transform.DRLG_OrthToIsoCoordsDiv32", ::D2Common::Drlg::Transform::d2lua_ov_5670, "vnnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Transform.SizeMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5671, "vnnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Transform.SizeRoomToWorld", ::D2Common::Drlg::Transform::d2lua_ov_5672, "vnnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Transform.SizeWorldToRoom", ::D2Common::Drlg::Transform::d2lua_ov_5673, "vnnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Transform.DRLG_ScreenToWorldShift5", ::D2Common::Drlg::Transform::d2lua_ov_5674, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Transform.DRLG_ScreenToWorldNoShift", ::D2Common::Drlg::Transform::d2lua_ov_5675, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Transform.CoordsRoomToWorld", ::D2Common::Drlg::Transform::d2lua_ov_5676, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5666, "D2Common.Drlg.Transform.CoordsMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5666, 6, "vpp", "int32_t|int32_t"),
-    D2LUA_OV(5667, "D2Common.Drlg.Transform.DRLG_MapWorldToScreenCoords", ::D2Common::Drlg::Transform::d2lua_ov_5667, 6, "vpp", "int32_t|int32_t"),
-    D2LUA_OV(5668, "D2Common.Drlg.Transform.DRLG_CoordsScreenToWorldTile", ::D2Common::Drlg::Transform::d2lua_ov_5668, 6, "vpp", "int32_t|int32_t"),
-    D2LUA_OV(5669, "D2Common.Drlg.Transform.CoordsMiniMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5669, 6, "vpp", "int32_t|int32_t"),
-    D2LUA_OV(5670, "D2Common.Drlg.Transform.DRLG_OrthToIsoCoordsDiv160", ::D2Common::Drlg::Transform::d2lua_ov_5670, 6, "nnnpp", "int32_t|int32_t"),
-    D2LUA_OV(5671, "D2Common.Drlg.Transform.SizeMiniMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5671, 6, "vnnpp", "int32_t|int32_t"),
-    D2LUA_OV(5672, "D2Common.Drlg.Transform.DRLG_OrthToIsoCoordsDiv32", ::D2Common::Drlg::Transform::d2lua_ov_5672, 6, "vnnpp", "int32_t|int32_t"),
-    D2LUA_OV(5673, "D2Common.Drlg.Transform.SizeMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5673, 6, "vnnpp", "int32_t|int32_t"),
-    D2LUA_OV(5674, "D2Common.Drlg.Transform.SizeRoomToWorld", ::D2Common::Drlg::Transform::d2lua_ov_5674, 6, "vnnpp", "int32_t|int32_t"),
-    D2LUA_OV(5675, "D2Common.Drlg.Transform.SizeWorldToRoom", ::D2Common::Drlg::Transform::d2lua_ov_5675, 6, "vnnpp", "int32_t|int32_t"),
-    D2LUA_OV(5676, "D2Common.Drlg.Transform.DRLG_ScreenToWorldShift5", ::D2Common::Drlg::Transform::d2lua_ov_5676, 6, "vpp", "int32_t|int32_t"),
-    D2LUA_OV(5677, "D2Common.Drlg.Transform.DRLG_ScreenToWorldNoShift", ::D2Common::Drlg::Transform::d2lua_ov_5677, 6, "vpp", "int32_t|int32_t"),
-    D2LUA_OV(5678, "D2Common.Drlg.Transform.CoordsRoomToWorld", ::D2Common::Drlg::Transform::d2lua_ov_5678, 6, "vpp", "int32_t|int32_t"),
+    D2LUA_OV(5664, "D2Common.Drlg.Transform.CoordsMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5664, 6, "vpp", "int32_t|int32_t"),
+    D2LUA_OV(5665, "D2Common.Drlg.Transform.DRLG_MapWorldToScreenCoords", ::D2Common::Drlg::Transform::d2lua_ov_5665, 6, "vpp", "int32_t|int32_t"),
+    D2LUA_OV(5666, "D2Common.Drlg.Transform.DRLG_CoordsScreenToWorldTile", ::D2Common::Drlg::Transform::d2lua_ov_5666, 6, "vpp", "int32_t|int32_t"),
+    D2LUA_OV(5667, "D2Common.Drlg.Transform.CoordsMiniMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5667, 6, "vpp", "int32_t|int32_t"),
+    D2LUA_OV(5668, "D2Common.Drlg.Transform.DRLG_OrthToIsoCoordsDiv160", ::D2Common::Drlg::Transform::d2lua_ov_5668, 6, "nnnpp", "int32_t|int32_t"),
+    D2LUA_OV(5669, "D2Common.Drlg.Transform.SizeMiniMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5669, 6, "vnnpp", "int32_t|int32_t"),
+    D2LUA_OV(5670, "D2Common.Drlg.Transform.DRLG_OrthToIsoCoordsDiv32", ::D2Common::Drlg::Transform::d2lua_ov_5670, 6, "vnnpp", "int32_t|int32_t"),
+    D2LUA_OV(5671, "D2Common.Drlg.Transform.SizeMapToScreen", ::D2Common::Drlg::Transform::d2lua_ov_5671, 6, "vnnpp", "int32_t|int32_t"),
+    D2LUA_OV(5672, "D2Common.Drlg.Transform.SizeRoomToWorld", ::D2Common::Drlg::Transform::d2lua_ov_5672, 6, "vnnpp", "int32_t|int32_t"),
+    D2LUA_OV(5673, "D2Common.Drlg.Transform.SizeWorldToRoom", ::D2Common::Drlg::Transform::d2lua_ov_5673, 6, "vnnpp", "int32_t|int32_t"),
+    D2LUA_OV(5674, "D2Common.Drlg.Transform.DRLG_ScreenToWorldShift5", ::D2Common::Drlg::Transform::d2lua_ov_5674, 6, "vpp", "int32_t|int32_t"),
+    D2LUA_OV(5675, "D2Common.Drlg.Transform.DRLG_ScreenToWorldNoShift", ::D2Common::Drlg::Transform::d2lua_ov_5675, 6, "vpp", "int32_t|int32_t"),
+    D2LUA_OV(5676, "D2Common.Drlg.Transform.CoordsRoomToWorld", ::D2Common::Drlg::Transform::d2lua_ov_5676, 6, "vpp", "int32_t|int32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_Transform = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

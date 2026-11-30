@@ -385,14 +385,6 @@ extern uint32_t gnSoundInitCooldown;
 extern unsigned int gnSoundLastPlayerAnimModeTime;
 extern int geSoundLastPlayerAnimMode;
 }}} // namespace D2Client::UNIT::UnitSnd
-namespace D2Client { namespace Warden {
-// const WardenClient::vftable
-extern void * vftable[7];
-}} // namespace D2Client::Warden
-namespace D2Client { namespace Warden { namespace NWardenClient {
-// const NWardenClient::Library::vftable
-extern void * vftable[7];
-}}} // namespace D2Client::Warden::NWardenClient
 namespace D2Client { namespace Waypoint {
 extern int32_t nWaypointSignature;
 extern bool bNeedAllocation;

@@ -20,5 +20,5 @@ Source/D2Win/	/GS-	evidence/flags.md "/GS-"
 Source/D2gfx/	/GS-	evidence/flags.md "/GS-"
 Source/Fog/	/EHa	evidence/flags.md "/EHa for Fog": the queue templates' empty-bodied constructors and destructors keep their EH frames (0040faa0, 0040fb50, 0040fcb0), which /EHsc drops
 Source/D2Hell/	/Y- /O1 /Oy- /Ob1	evidence/flags.md "/O1 for D2Hell"
-3rdparty/crashy/	/Y- /DWINSOCK_API_LINKAGE=DECLSPEC_IMPORT	crashy's InternalCheckCorp (004016c0) calls WSAStartup/gethostbyname/WSACleanup through the IAT, the rest of the game through import stubs (vc8_compat.h); /Y- because the precompiled header already fixed the linkage
+3rdparty/crashy/	/Y- /Ob2 /DWINSOCK_API_LINKAGE=DECLSPEC_IMPORT	crashy's InternalCheckCorp (004016c0) calls WSAStartup/gethostbyname/WSACleanup through the IAT, the rest of the game through import stubs (vc8_compat.h); /Y- because the precompiled header already fixed the linkage; /Ob2 because Report's scalar deleting destructor (00401090) expands ~Report (004010d0) inline although Report.cpp never marks it inline, while Fog calls it out of line
 Source/Storm/3rdparty/zlib/	/Y- /Ob2	evidence/flags.md "zlib 1.2.8 genuine sources": the original inlines static helpers (flush_pending, inflateReset) the way /Ob2 does; /Y- so the precompiled header does not drop it

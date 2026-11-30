@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-constexpr auto d2lua_ov_4636 = static_cast<TSExplicitList<::MappingEntryNode, -572662307>* (TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::OperatorIndex);
-constexpr auto d2lua_ov_4637 = static_cast<TSLink<::MappingEntryNode>* (TSLink<MappingEntryNode>::*)(intptr_t)>(&TSLink<MappingEntryNode>::NextLink);
-constexpr auto d2lua_ov_4638 = static_cast<uint32_t (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(uint32_t)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::ComputeSlot);
+constexpr auto d2lua_ov_4634 = static_cast<TSExplicitList<::MappingEntryNode, -572662307>* (TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::OperatorIndex);
+constexpr auto d2lua_ov_4635 = static_cast<TSLink<::MappingEntryNode>* (TSLink<MappingEntryNode>::*)(intptr_t)>(&TSLink<MappingEntryNode>::NextLink);
+constexpr auto d2lua_ov_4636 = static_cast<uint32_t (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(uint32_t)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::ComputeSlot);
 
-D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.OperatorIndex", ::d2lua_ov_4636, "ppn");
-D2LUA_OV_CHECK("D2Common.TSLink_MappingEntryNode.NextLink", ::d2lua_ov_4637, "ppn");
-D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.ComputeSlot", ::d2lua_ov_4638, "npn");
+D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.OperatorIndex", ::d2lua_ov_4634, "ppn");
+D2LUA_OV_CHECK("D2Common.TSLink_MappingEntryNode.NextLink", ::d2lua_ov_4635, "ppn");
+D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.ComputeSlot", ::d2lua_ov_4636, "npn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4636, "D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.OperatorIndex", ::d2lua_ov_4636, 6, "ppn", "TSExplicitList_MappingEntryNode_572662307|TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
-    D2LUA_OV(4637, "D2Common.TSLink_MappingEntryNode.NextLink", ::d2lua_ov_4637, 6, "ppn", "TSLink_MappingEntryNode|TSLink_MappingEntryNode"),
-    D2LUA_OV(4638, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.ComputeSlot", ::d2lua_ov_4638, 6, "npn", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
+    D2LUA_OV(4634, "D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.OperatorIndex", ::d2lua_ov_4634, 6, "ppn", "TSExplicitList_MappingEntryNode_572662307|TSGrowableArray_TSExplicitList_MappingEntryNode_572662307"),
+    D2LUA_OV(4635, "D2Common.TSLink_MappingEntryNode.NextLink", ::d2lua_ov_4635, 6, "ppn", "TSLink_MappingEntryNode|TSLink_MappingEntryNode"),
+    D2LUA_OV(4636, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.ComputeSlot", ::d2lua_ov_4636, 6, "npn", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Chat_stpl_MappingEntryNode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

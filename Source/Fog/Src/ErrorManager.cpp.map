@@ -1363,7 +1363,7 @@
       ]
     },
     {
-      "name": "__GSHandlerCheck_EH_6c9bfb",
+      "name": "_ehhandler$?DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z",
       "address": "006c9bfb",
       "lines": [
         {
@@ -1371,9 +1371,7 @@
           "address": "006c9bfb"
         }
       ],
-      "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "__GSHandlerCheck_EH_6c9bfb",
         "__security_check_cookie"
       ],
       "usedTypes": [

@@ -261,6 +261,30 @@
       ]
     },
     {
+      "name": "Library",
+      "address": "0047fc30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0047fc30"
+        }
+      ],
+      "namespace": "Library",
+      "calledFunctions": [
+        "Constructor"
+      ],
+      "usedTypes": [
+        "Library"
+      ],
+      "dh": "08832d5e",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
       "name": "WARDEN_DestroyModuleObject",
       "address": "0047fc40",
       "lines": [
@@ -412,7 +436,7 @@
           "address": "00480000"
         }
       ],
-      "namespace": "D2Client::Warden::WardenClient::WardenClient",
+      "namespace": "WardenClient",
       "calledFunctions": [
         "SendPacket",
         "NET_D2GS_CLIENT_Send_0x66"
@@ -446,7 +470,7 @@
           "address": "00480020"
         }
       ],
-      "namespace": "D2Client::Warden::WardenClient::WardenClient",
+      "namespace": "WardenClient",
       "calledFunctions": [
         "CheckModule",
         "WARDEN_ResolveAndLoadModule"
@@ -480,7 +504,7 @@
           "address": "00480040"
         }
       ],
-      "namespace": "D2Client::Warden::WardenClient::WardenClient",
+      "namespace": "WardenClient",
       "calledFunctions": [
         "LoadModule",
         "sprintf",
@@ -521,7 +545,7 @@
           "address": "004800c0"
         }
       ],
-      "namespace": "D2Client::Warden::WardenClient::WardenClient",
+      "namespace": "WardenClient",
       "calledFunctions": [
         "AllocateMemory",
         "SMemAlloc"
@@ -551,7 +575,7 @@
           "address": "004800e0"
         }
       ],
-      "namespace": "D2Client::Warden::WardenClient::WardenClient",
+      "namespace": "WardenClient",
       "calledFunctions": [
         "FreeMemory",
         "SMemFree"
@@ -580,7 +604,7 @@
           "address": "00480100"
         }
       ],
-      "namespace": "D2Client::Warden::WardenClient::WardenClient",
+      "namespace": "WardenClient",
       "calledFunctions": [
         "SetRC4Data",
         "SMemFree",
@@ -616,7 +640,7 @@
           "address": "00480150"
         }
       ],
-      "namespace": "D2Client::Warden::WardenClient::WardenClient",
+      "namespace": "WardenClient",
       "calledFunctions": [
         "GetRC4Data",
         "SMemCopy",
@@ -643,7 +667,7 @@
       ]
     },
     {
-      "name": "Constructor",
+      "name": "WardenClient",
       "address": "004801c0",
       "lines": [
         {
@@ -651,7 +675,7 @@
           "address": "004801c0"
         }
       ],
-      "namespace": "D2Client::Warden::WardenClient::WardenClient",
+      "namespace": "WardenClient",
       "calledFunctions": [
         "Constructor"
       ],

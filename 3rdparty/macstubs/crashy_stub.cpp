@@ -12,8 +12,7 @@
 // otherwise read Report.cpp's __thiscall Open, Close, IsOpen and AddAttachment as __cdecl.
 #if !defined(_WIN32)
 
-struct Report;
-struct D2BlizzardErrorArgument;
+#include "3rdparty/crashy/crashy.h"
 
 typedef void (*CrashyWriteLine)(Report*, char*);
 
@@ -45,15 +44,18 @@ void ErrorReportingSetSupportPath(const char* szPath) { (void)szPath; }
 } } } // namespace Fog::Src::ErrorManager
 
 namespace Fog { namespace _3rdparty { namespace crashy {
-void AddAttachment(Report* pReport, char* szPath, signed char bFlag) { (void)pReport; (void)szPath; (void)bFlag; }
 unsigned isDebuggerPresent() { return 0; }
 bool ErrorReportingLaunch(char* szText, D2BlizzardErrorArgument* pArg) { (void)szText; (void)pArg; return false; }
 void SYSTEM_SetGlobalString(char* szText) { (void)szText; }
 void thunk_InitializeDebugSubsystem() {}
-bool Open(Report* pReport, char* szPath) { (void)pReport; (void)szPath; return false; }
-void Close(Report* pReport) { (void)pReport; }
-bool IsOpen(Report* pReport) { (void)pReport; return false; }
-void Printf(Report* pReport, char* szFormat, ...) { (void)pReport; (void)szFormat; }
 } } } // namespace Fog::_3rdparty::crashy
+
+Report::Report() : pFile(0), nAttachmentCount(0) { szFilePath[0] = '\0'; szReportDir[0] = '\0'; }
+Report::~Report() {}
+int8_t Report::Open(char* szPath) { (void)szPath; return 0; }
+int8_t Report::Close() { return 1; }
+bool Report::IsOpen() { return false; }
+int8_t Report::AddAttachment(char* szPath, int8_t bFlag) { (void)szPath; (void)bFlag; return 0; }
+int32_t Report::Printf(char* szFormat, ...) { (void)szFormat; return 0; }
 
 #endif  // !defined(_WIN32)

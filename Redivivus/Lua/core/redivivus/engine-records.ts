@@ -28759,24 +28759,6 @@ export interface LLDVRM_RESULT {
     qwQuotient: CInt64;
     qwRemainder: CInt64;
 }
-/** struct Library (Source/D2Client/D2Client.h). */
-export interface Library {
-    _vfptr: Pointer<"LibraryVtable">;
-}
-/** struct LibraryVtable (Source/D2Client/D2Client.h). */
-export interface LibraryVtable {
-    SendPacket: Pointer<"void">;
-    CheckModule: Pointer<"void">;
-    LoadModule: Pointer<"void">;
-    AllocateMemory: Pointer<"void">;
-    FreeMemory: Pointer<"void">;
-    SetRC4Data: Pointer<"void">;
-    GetRC4Data: Pointer<"void">;
-    field_0x1c: number;
-    field_0x1d: number;
-    field_0x1e: number;
-    field_0x1f: number;
-}
 /** struct ListBoxImplementation (Source/D2Client/D2Client.h). */
 export interface ListBoxImplementation {
     pVtable: Pointer<"ListBoxImplementationVtable">;
@@ -29554,24 +29536,6 @@ export interface UI_ShowGoldTransactionDialog_Slotm14 {
 export interface UpdateGatewaysFromIni_Slotm1c {
     nFieldLen: number;
     nTmp1: Pointer<"char">;
-}
-/** struct WardenClient (Source/D2Client/D2Client.h). */
-export interface WardenClient {
-    _vfptr: Pointer<"WardenClientVtable">;
-}
-/** struct WardenClientVtable (Source/D2Client/D2Client.h). */
-export interface WardenClientVtable {
-    SendPacket: Pointer<"void">;
-    CheckModule: Pointer<"void">;
-    LoadModule: Pointer<"void">;
-    AllocateMemory: Pointer<"void">;
-    FreeMemory: Pointer<"void">;
-    SetRC4Data: Pointer<"void">;
-    GetRC4Data: Pointer<"void">;
-    field_0x1c: number;
-    field_0x1d: number;
-    field_0x1e: number;
-    field_0x1f: number;
 }
 /** struct ZlibHuffCode (Source/globals/globals.h). */
 export interface ZlibHuffCode {
@@ -31004,8 +30968,6 @@ export interface EngineRecords {
     LIGHTMAP_ApplyStaticLightWithShadow_Slotm24: LIGHTMAP_ApplyStaticLightWithShadow_Slotm24;
     LIGHTMAP_ApplyStaticLightWithShadow_Slotm28: LIGHTMAP_ApplyStaticLightWithShadow_Slotm28;
     LLDVRM_RESULT: LLDVRM_RESULT;
-    Library: Library;
-    LibraryVtable: LibraryVtable;
     ListBoxImplementation: ListBoxImplementation;
     ListBoxImplementationVtable: ListBoxImplementationVtable;
     ListBoxWrapper: ListBoxWrapper;
@@ -31107,8 +31069,6 @@ export interface EngineRecords {
     UIWidgetVtable: UIWidgetVtable;
     UI_ShowGoldTransactionDialog_Slotm14: UI_ShowGoldTransactionDialog_Slotm14;
     UpdateGatewaysFromIni_Slotm1c: UpdateGatewaysFromIni_Slotm1c;
-    WardenClient: WardenClient;
-    WardenClientVtable: WardenClientVtable;
     ZlibHuffCode: ZlibHuffCode;
     _Unwind_Exception: _Unwind_Exception;
     _oldSaveGameLoadingPart7_part1_Slotm8: _oldSaveGameLoadingPart7_part1_Slotm8;

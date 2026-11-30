@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::TileSub { constexpr auto d2lua_ov_5663 = &DRLGOUTDOOR_ApplySubstitutionGroup; }
-namespace D2Common::Drlg::TileSub { constexpr auto d2lua_ov_5664 = &InitializeDrlgFile; }
-namespace D2Common::Drlg::TileSub { constexpr auto d2lua_ov_5665 = &AddSecondaryBorder; }
+namespace D2Common::Drlg::TileSub { constexpr auto d2lua_ov_5661 = &DRLGOUTDOOR_ApplySubstitutionGroup; }
+namespace D2Common::Drlg::TileSub { constexpr auto d2lua_ov_5662 = &InitializeDrlgFile; }
+namespace D2Common::Drlg::TileSub { constexpr auto d2lua_ov_5663 = &AddSecondaryBorder; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.TileSub.DRLGOUTDOOR_ApplySubstitutionGroup", ::D2Common::Drlg::TileSub::d2lua_ov_5663, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.TileSub.InitializeDrlgFile", ::D2Common::Drlg::TileSub::d2lua_ov_5664, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.TileSub.AddSecondaryBorder", ::D2Common::Drlg::TileSub::d2lua_ov_5665, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.TileSub.DRLGOUTDOOR_ApplySubstitutionGroup", ::D2Common::Drlg::TileSub::d2lua_ov_5661, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.TileSub.InitializeDrlgFile", ::D2Common::Drlg::TileSub::d2lua_ov_5662, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.TileSub.AddSecondaryBorder", ::D2Common::Drlg::TileSub::d2lua_ov_5663, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5663, "D2Common.Drlg.TileSub.DRLGOUTDOOR_ApplySubstitutionGroup", ::D2Common::Drlg::TileSub::d2lua_ov_5663, 6, "vpp", "D2UnkOutdoorStrc|D2LvlSubTxt"),
-    D2LUA_OV(5664, "D2Common.Drlg.TileSub.InitializeDrlgFile", ::D2Common::Drlg::TileSub::d2lua_ov_5664, 6, "vpp", "D2PoolManagerStrc|D2LvlSubTxt"),
-    D2LUA_OV(5665, "D2Common.Drlg.TileSub.AddSecondaryBorder", ::D2Common::Drlg::TileSub::d2lua_ov_5665, 6, "vp", "D2UnkOutdoorStrc"),
+    D2LUA_OV(5661, "D2Common.Drlg.TileSub.DRLGOUTDOOR_ApplySubstitutionGroup", ::D2Common::Drlg::TileSub::d2lua_ov_5661, 6, "vpp", "D2UnkOutdoorStrc|D2LvlSubTxt"),
+    D2LUA_OV(5662, "D2Common.Drlg.TileSub.InitializeDrlgFile", ::D2Common::Drlg::TileSub::d2lua_ov_5662, 6, "vpp", "D2PoolManagerStrc|D2LvlSubTxt"),
+    D2LUA_OV(5663, "D2Common.Drlg.TileSub.AddSecondaryBorder", ::D2Common::Drlg::TileSub::d2lua_ov_5663, 6, "vp", "D2UnkOutdoorStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_TileSub = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

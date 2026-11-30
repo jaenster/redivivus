@@ -804,19 +804,21 @@ BOOL __stdcall WARDEN_DownloadModule(char * szKey, void * pData, uint32_t nSize)
 }
 #endif
 
-void __thiscall SendPacket(::WardenClient * pThis, void * pData, uint32_t nLen) {
-    GAME::Msg::NET_D2GS_CLIENT_Send_0x66(pData, nLen);
+} // namespace D2Client::Warden
+
+void WardenClient::SendPacket(void * pData, uint32_t nLen) {
+    D2Client::GAME::Msg::NET_D2GS_CLIENT_Send_0x66(pData, nLen);
 }
 
-bool __thiscall CheckModule(::WardenClient * pThis, uint8_t * pModuleHash, void * pRc4Key) {
-    BOOL bResult = WARDEN_ResolveAndLoadModule(pRc4Key, pModuleHash);
+bool WardenClient::CheckModule(uint8_t * pModuleHash, void * pRc4Key) {
+    BOOL bResult = D2Client::Warden::WARDEN_ResolveAndLoadModule(pRc4Key, pModuleHash);
     return bResult;
 }
 
 #if !defined(_WIN32)
 // Windows-only: the Mac build loads no Warden module.
 #else
-void __thiscall LoadModule(::WardenClient * pThis, uint8_t * pModuleHash, void * pData, uint32_t nSize) {
+void WardenClient::LoadModule(uint8_t * pModuleHash, void * pData, uint32_t nSize) {
     char szModuleFile[40];
     _FILETIME fileTime;
     uint32_t i = 0;
@@ -838,18 +840,18 @@ void __thiscall LoadModule(::WardenClient * pThis, uint8_t * pModuleHash, void *
 #endif
 
 // @sourcefile .\WARDEN\WardenClient.cpp
-void * __thiscall AllocateMemory(::WardenClient * pThis, uint32_t nSize) {
+void * WardenClient::AllocateMemory(uint32_t nSize) {
     void* pMemory = Storm::Source::SMem::SMemAlloc(nSize, ".\\WARDEN\\WardenClient.cpp", 0x274, 0);
     return pMemory;
 }
 
 // @sourcefile .\WARDEN\WardenClient.cpp
-void __thiscall FreeMemory(::WardenClient * pThis, void * pMem) {
+void WardenClient::FreeMemory(void * pMem) {
     Storm::Source::SMem::SMemFree(pMem, ".\\WARDEN\\WardenClient.cpp", 0x27b, 0);
 }
 
 // @sourcefile .\WARDEN\WardenClient.cpp
-void __thiscall SetRC4Data(::WardenClient * pThis, void * pData, uint32_t nSize) {
+void WardenClient::SetRC4Data(void * pData, uint32_t nSize) {
     if (gpWardenResponseData) {
       Storm::Source::SMem::SMemFree(gpWardenResponseData, ".\\WARDEN\\WardenClient.cpp", 0x283, 0);
     }
@@ -860,7 +862,7 @@ void __thiscall SetRC4Data(::WardenClient * pThis, void * pData, uint32_t nSize)
 }
 
 // @sourcefile .\WARDEN\WardenClient.cpp
-bool __thiscall GetRC4Data(::WardenClient * pThis, void * pDest, uint32_t * pnSize) {
+bool WardenClient::GetRC4Data(void * pDest, uint32_t * pnSize) {
     if (!gpWardenResponseData) {
       return false;
     }
@@ -879,10 +881,7 @@ bool __thiscall GetRC4Data(::WardenClient * pThis, void * pDest, uint32_t * pnSi
     return true;
 }
 
-::WardenClient * __thiscall Constructor(::WardenClient * pThis) {
-    pThis->_vfptr = (WardenClientVtable*)(void*)Warden::vftable;
-    return pThis;
-}
+namespace D2Client::Warden {
 
 // @sourcefile .\WARDEN\WardenClient.cpp
 void __stdcall WARDEN_UnloadActiveModule() {
@@ -907,13 +906,12 @@ void __stdcall WARDEN_UnloadActiveModule() {
     gpWardenActiveModule = 0;
 }
 
+// The client every loaded module is handed. A file-scope object: the original initialises it in its
+// data (0x721c98 holds the vfptr), with no first-use guard.
+static ::WardenClient gWardenClient; D2_STATIC_GUARD(gWardenClient, "D2Client::Warden::gWardenClient");
+
 // @sourcefile .\WARDEN\WardenClient.cpp
 void __fastcall WARDEN_ActivatePendingModule() {
-    // Static local variables (originally global data)
-    static ::WardenClient gWardenClient = {
-    /* ._vfptr = */ (WardenClientVtable*)&D2Client::Warden::vftable
-}; D2_STATIC_GUARD(gWardenClient, "D2Client::Warden::WARDEN_ActivatePendingModule::gWardenClient");
-
     D2WardenModuleObjectStrc* pVtable;
     D2WardenModuleStrc* pModule;
     uint32_t initArg;

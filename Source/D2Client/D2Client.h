@@ -109,7 +109,6 @@ struct IDirectSoundBuffer;
 struct IKsPropertySet;
 struct IKsPropertySetVtbl;
 struct Library;
-struct LibraryVtable;
 struct ListBoxImplementation;
 struct ListBoxImplementationVtable;
 struct ListBoxWrapper;
@@ -123,7 +122,6 @@ struct SpinnerWrapperVtable;
 struct UIWidget;
 struct UIWidgetVtable;
 struct WardenClient;
-struct WardenClientVtable;
 
 #ifndef RECON_FPTD_ACTCALLBACKFN
 #define RECON_FPTD_ACTCALLBACKFN
@@ -3498,28 +3496,7 @@ struct IKsPropertySetVtbl {
 struct Item {
 };
 #endif // D2_DEFINED_Item
-#ifndef D2_DEFINED_Library
-#define D2_DEFINED_Library
-struct Library {
-    /* 0x00 */ struct LibraryVtable * _vfptr;
-};
-#endif // D2_DEFINED_Library
-#ifndef D2_DEFINED_LibraryVtable
-#define D2_DEFINED_LibraryVtable
-struct LibraryVtable {
-    /* 0x00 */ void (__thiscall *SendPacket)(::Library *, void *, uint32_t);
-    /* 0x04 */ int8_t (__thiscall *CheckModule)(::Library *, uint8_t *, void *);
-    /* 0x08 */ void (__thiscall *LoadModule)(::Library *, uint8_t *, void *, uint32_t);
-    /* 0x0C */ void * (__thiscall *AllocateMemory)(::Library *, uint32_t);
-    /* 0x10 */ void (__thiscall *FreeMemory)(::Library *, void *);
-    /* 0x14 */ void (__thiscall *SetRC4Data)(::Library *, void *, uint32_t);
-    /* 0x18 */ int8_t (__thiscall *GetRC4Data)(::Library *, void *, uint32_t *);
-    /* 0x1C */ uint8_t field_0x1c;
-    /* 0x1D */ uint8_t field_0x1d;
-    /* 0x1E */ uint8_t field_0x1e;
-    /* 0x1F */ uint8_t field_0x1f;
-};
-#endif // D2_DEFINED_LibraryVtable
+#include "Source/D2Client/Warden/WardenClasses.h"
 #ifndef D2_DEFINED_ListBoxImplementation
 #define D2_DEFINED_ListBoxImplementation
 D2_PACKED_BEGIN struct __attribute__((packed)) ListBoxImplementation {
@@ -3760,28 +3737,6 @@ struct UIWidgetVtable {
     /* 0x2C */ int (__thiscall *GetValue)(::UIWidget *);
 };
 #endif // D2_DEFINED_UIWidgetVtable
-#ifndef D2_DEFINED_WardenClient
-#define D2_DEFINED_WardenClient
-struct WardenClient {
-    /* 0x00 */ struct WardenClientVtable * _vfptr;
-};
-#endif // D2_DEFINED_WardenClient
-#ifndef D2_DEFINED_WardenClientVtable
-#define D2_DEFINED_WardenClientVtable
-struct WardenClientVtable {
-    /* 0x00 */ void (__thiscall *SendPacket)(::WardenClient *, void *, uint32_t);
-    /* 0x04 */ bool (__thiscall *CheckModule)(::WardenClient *, uint8_t *, void *);
-    /* 0x08 */ void (__thiscall *LoadModule)(::WardenClient *, uint8_t *, void *, uint32_t);
-    /* 0x0C */ void * (__thiscall *AllocateMemory)(::WardenClient *, uint32_t);
-    /* 0x10 */ void (__thiscall *FreeMemory)(::WardenClient *, void *);
-    /* 0x14 */ void (__thiscall *SetRC4Data)(::WardenClient *, void *, uint32_t);
-    /* 0x18 */ bool (__thiscall *GetRC4Data)(::WardenClient *, void *, uint32_t *);
-    /* 0x1C */ uint8_t field_0x1c;
-    /* 0x1D */ uint8_t field_0x1d;
-    /* 0x1E */ uint8_t field_0x1e;
-    /* 0x1F */ uint8_t field_0x1f;
-};
-#endif // D2_DEFINED_WardenClientVtable
 
 // Functions
 namespace D2Client::_Message {
