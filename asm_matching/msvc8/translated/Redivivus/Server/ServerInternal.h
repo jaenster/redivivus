@@ -60,6 +60,16 @@ void ResetRealmState();
 // The command line the engine is started with, set by rd_server_run.
 const char * EngineCommandLine();
 
+// The listener as the config asked for it: the TCP port (4000 when the config left it 0), the
+// per-address connection limit to hand the engine (0: leave the engine's own) and whether the
+// stream goes out raw.
+struct ListenerConfig {
+    uint16_t nPort;
+    int32_t nConnectionsPerIp;
+    bool bRawStream;
+};
+const ListenerConfig & Listener();
+
 // One pass's host work, run by the server loop at the start of every pass: the functions
 // posted with rd_server_post, then the character deliveries that arrived since.
 void RunPendingWork();
