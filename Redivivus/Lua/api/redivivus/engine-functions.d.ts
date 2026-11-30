@@ -7551,7 +7551,7 @@ export interface NS_D2Common_Txt_Cube<T extends Tier> {
     readonly "CUBE_ParseInputItemField": EngineFunction<(this: void, pszField: P<T, "char"> | undefined, pLine: P<T, "D2CubeMainTxt"> | undefined, index: number, dwUnused1: number, dwUnused2: number, dwUnused3: number) => void>;
     readonly "CUBE_ParseOutputItem": EngineFunction<(this: void, pOutput: P<T, "D2CubeOutputStrc"> | undefined, pszField: P<T, "char"> | undefined) => number>;
     readonly "CUBE_ParseOutputItemField": EngineFunction<(this: void, pszField: P<T, "char"> | undefined, pLine: P<T, "D2CubeMainTxt"> | undefined, index: number, dwUnused1: number, dwUnused2: number, dwUnused3: number) => void>;
-    readonly "CUBE_TokenizeAndParseInt": EngineFunction<(this: void, szText: P<T, "char"> | undefined, ppszText: P<T, "char"> | undefined) => number>;
+    readonly "CUBE_TokenizeAndParseInt": EngineFunction<(this: void, ppszText: P<T, "char"> | undefined, szText: P<T, "char"> | undefined) => number>;
     readonly "DATATBLS_LinkerItemStatCost": EngineFunction<(this: void, pszStatName: P<T, "char"> | undefined, pnStatId: P<T, "int32_t"> | undefined, nParam3: number, nParam4: number, nParam5: number, nParam6: number) => void>;
     readonly "FIELDTBLS_AllocPlayerData_NoOp": EngineFunction<(this: void, dwUnused: U<T> | undefined) => void>;
     readonly "FIELDTBLS_AllocPlayerData_NoOp_Unref_00663740": EngineFunction<(this: void, dwUnused: U<T> | undefined) => void>;
