@@ -1,6 +1,6 @@
 // Win32Posix: DirectSound (Win32PosixDirectSound.h) on an SDL3 audio stream. The shared code
-// (D2Sound, Storm's SFile streams) calls through the COM interface classes of the shared headers
-// (Source/D2Sound/D2Sound.h, Source/Storm/Storm.h, Source/D2Client/Sound/Sound.h), `p->Play(...)`.
+// (D2Sound, Storm's SFile streams) calls through the COM interface classes of
+// Source/D2Sound/DSoundInterfaces.h, `p->Play(...)`.
 // COM is a binary contract, so each interface here is a C record whose first member points at a
 // table of functions in the interfaces' slot order taking the object first: the vtable layout a
 // class of pure virtual methods has under the Itanium ABI too (as Wine's C DirectSound serves
@@ -203,7 +203,7 @@ struct DirectSoundObject;
 struct SoundBufferObject;
 struct Sound3DObject;
 
-// ---- the vtables, in the shared headers' slot order ----
+// ---- the vtables, in DSoundInterfaces.h's slot order ----
 struct DirectSoundVtbl {
     HRESULT (*QueryInterface)(void*, const GUID*, void**);
     ULONG (*AddRef)(void*);

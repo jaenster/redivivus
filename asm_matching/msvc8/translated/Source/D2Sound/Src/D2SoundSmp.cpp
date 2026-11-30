@@ -114,7 +114,7 @@ void __fastcall SOUNDSMP_WriteToBuffer(D2SoundSmpStrc * ppSoundSmp, int nWritePo
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
     __frame0.pBytesLocked2 = nBytesToWrite;
-    HRESULT nLockResult = ppSoundSmp->pDSBuffer->Lock(nLockOffset, nBytesToWrite, (void**)&__frame0.pLockedBuf1, &__frame0.pBytesLocked2, nullptr, nullptr, 0);
+    HRESULT nLockResult = ppSoundSmp->pDSBuffer->lpVtbl->Lock(ppSoundSmp->pDSBuffer, nLockOffset, nBytesToWrite, (void**)&__frame0.pLockedBuf1, &__frame0.pBytesLocked2, nullptr, nullptr, 0);
     if (nLockResult < 0) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSoundSmpCs);
       return;
@@ -163,7 +163,7 @@ void __fastcall SOUNDSMP_WriteToBuffer(D2SoundSmpStrc * ppSoundSmp, int nWritePo
       }
     }
 
-    ppSoundSmp->pDSBuffer->Unlock(__frame0.pLockedBuf1, __frame0.pBytesLocked2, nullptr, 0);
+    ppSoundSmp->pDSBuffer->lpVtbl->Unlock(ppSoundSmp->pDSBuffer, __frame0.pLockedBuf1, __frame0.pBytesLocked2, nullptr, 0);
     if (!ppSoundSmp->bLooping && ppSoundSmp->nWritePos >= ppSoundSmp->nPcmSize) {
       ppSoundSmp->bAtEnd = 1;
     }
@@ -180,14 +180,14 @@ BOOL __fastcall SOUNDSMP_ClearBuffer(IDirectSoundBuffer * pSoundSmp, DWORD dwWri
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
-    HRESULT nHResult = pSoundSmp->Lock(dwWriteOffset, nBytesToClear, &pLockedBuf, (DWORD*)&nBytesToClear, nullptr, nullptr, 0);
+    HRESULT nHResult = pSoundSmp->lpVtbl->Lock(pSoundSmp, dwWriteOffset, nBytesToClear, &pLockedBuf, (DWORD*)&nBytesToClear, nullptr, nullptr, 0);
     if (nHResult < 0) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSoundSmpCs);
       return 0;
     }
 
     memset(pLockedBuf, 0, nBytesToClear);
-    pSoundSmp->Unlock(pLockedBuf, nBytesToClear, nullptr, 0);
+    pSoundSmp->lpVtbl->Unlock(pSoundSmp, pLockedBuf, nBytesToClear, nullptr, 0);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSoundSmpCs);
     return 1;
 }
@@ -211,7 +211,7 @@ static BOOL __stdcall SOUNDSMP_CreateSoundBuffer(uint32_t nFlags, D2SoundSmpStrc
     tBufferDesc.dwBufferBytes = nBufSize;
     tBufferDesc.lpwfxFormat = &tWaveFormat;
     IDirectSound* pDSDevice = SOUND_GetDirectSoundDevice();
-    HRESULT nHResult = pDSDevice->CreateSoundBuffer(&tBufferDesc, (void**)&pSoundSmp->pDSBuffer, nullptr);
+    HRESULT nHResult = pDSDevice->lpVtbl->CreateSoundBuffer(pDSDevice, &tBufferDesc, (void**)&pSoundSmp->pDSBuffer, nullptr);
     if (nHResult >= 0) {
       pSoundSmp->dwFlags = nFlags;
       pSoundSmp->nBufSize = nBufSize;
@@ -242,22 +242,22 @@ static BOOL __stdcall SOUNDSMP_CreateSoundBuffer(uint32_t nFlags, D2SoundSmpStrc
     tBufferDesc.dwBufferBytes = nBufSize;
     tBufferDesc.lpwfxFormat = &tWaveFormat;
     IDirectSound* pDSDevice = SOUND_GetDirectSoundDevice();
-    HRESULT nHResult = pDSDevice->CreateSoundBuffer(&tBufferDesc, (void**)&pSoundSmp->pDSBuffer, nullptr);
+    HRESULT nHResult = pDSDevice->lpVtbl->CreateSoundBuffer(pDSDevice, &tBufferDesc, (void**)&pSoundSmp->pDSBuffer, nullptr);
     if (nHResult < 0) {
       return 0;
     }
     if (u3DFlag) {
       DWORD dw3DFlag;
-      nHResult = pSoundSmp->pDSBuffer->QueryInterface((GUID*)&Sound::gIID_IDirectSound3DBuffer, (void**)&pSoundSmp->pDS3DBuffer);
+      nHResult = pSoundSmp->pDSBuffer->lpVtbl->QueryInterface(pSoundSmp->pDSBuffer, (GUID*)&Sound::gIID_IDirectSound3DBuffer, (void**)&pSoundSmp->pDS3DBuffer);
       if (nHResult < 0) {
-        pSoundSmp->pDSBuffer->Release();
+        pSoundSmp->pDSBuffer->lpVtbl->Release(pSoundSmp->pDSBuffer);
         return 0;
       }
       if (u3DFlag) {
         dw3DFlag = SOUND_GetSound3DFlag();
         if (dw3DFlag) {
           ppEaxInterface2 = &pSoundSmp->pEaxInterface;
-          nHResult = pSoundSmp->pDS3DBuffer->QueryInterface((GUID*)&Sound::gIID_IKsPropertySet, (void**)ppEaxInterface2);
+          nHResult = pSoundSmp->pDS3DBuffer->lpVtbl->QueryInterface(pSoundSmp->pDS3DBuffer, (GUID*)&Sound::gIID_IKsPropertySet, (void**)ppEaxInterface2);
           if (nHResult >= 0) {
             dwEaxCapabilities = 0;
             dw3DFlag = SOUND_GetSoundQualityFlag();
@@ -267,14 +267,14 @@ static BOOL __stdcall SOUNDSMP_CreateSoundBuffer(uint32_t nFlags, D2SoundSmpStrc
               pObstructionGuid = gEAXPropertyGuid_Obstruction;
             }
 
-            nHResult = (*ppEaxInterface2)->QuerySupport(pObstructionGuid, 1, (ULONG*)&dwEaxCapabilities);
+            nHResult = (*ppEaxInterface2)->lpVtbl->QuerySupport(*ppEaxInterface2, pObstructionGuid, 1, (ULONG*)&dwEaxCapabilities);
             if (!(nHResult >= 0 && ((uint8_t)dwEaxCapabilities & 3) == 3)) {
-              (*ppEaxInterface2)->Release();
-              pSoundSmp->pDSBuffer->Release();
+              (*ppEaxInterface2)->lpVtbl->Release(*ppEaxInterface2);
+              pSoundSmp->pDSBuffer->lpVtbl->Release(pSoundSmp->pDSBuffer);
               return 0;
             }
           } else {
-            pSoundSmp->pDSBuffer->Release();
+            pSoundSmp->pDSBuffer->lpVtbl->Release(pSoundSmp->pDSBuffer);
             return 0;
           }
         }
@@ -358,7 +358,7 @@ BOOL __fastcall SOUNDSMP_Play(D2SoundSmpStrc * ppSoundSmp) {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
-    HRESULT nHResult = ppSoundSmp->pDSBuffer->Play(0, 0, 1);
+    HRESULT nHResult = ppSoundSmp->pDSBuffer->lpVtbl->Play(ppSoundSmp->pDSBuffer, 0, 0, 1);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ if (nHResult < 0) {
       LeaveCriticalSection(&gSoundSmpCs);
       return 0;
@@ -384,7 +384,7 @@ uint32_t __fastcall SOUNDSMP_GetStatus(D2SoundSmpStrc * ppSoundSmp) {
     DWORD dwStatus;
     if (ppSoundSmp && ppSoundSmp->pDSBuffer) {
       EnterCriticalSection(&gSoundSmpCs);
-      if (ppSoundSmp->pDSBuffer->GetStatus(&dwStatus) < 0) {
+      if (ppSoundSmp->pDSBuffer->lpVtbl->GetStatus(ppSoundSmp->pDSBuffer, &dwStatus) < 0) {
         LeaveCriticalSection(&gSoundSmpCs);
         return 0;
       }
@@ -419,7 +419,7 @@ void __fastcall SOUNDSMP_SetVolume(D2SoundSmpStrc * ppSoundSmp, int nVolume) {
     nErrorAddr = (int)((1.0 - ppSoundSmp->fEaxObstruction) * (float)nErrorAddr);
     apply_volume:
     fVar1 = SOUNDSMP_ClampVolume(0.0, 255.0, (float)nErrorAddr);
-    ppSoundSmp->pDSBuffer->SetVolume((int)fVar1);
+    ppSoundSmp->pDSBuffer->lpVtbl->SetVolume(ppSoundSmp->pDSBuffer, (int)fVar1);
 }
 
 // Returns pSoundSmp->nVolume, the value SOUNDSMP_SetVolume stores; halts (line 740) on NULL.
@@ -449,7 +449,7 @@ void __fastcall SOUNDSMP_SetPan(D2SoundSmpStrc * ppSoundSmp, int32_t nPan) {
       nDSPan = 0;
     }
 
-    ppSoundSmp->pDSBuffer->SetPan(nDSPan);
+    ppSoundSmp->pDSBuffer->lpVtbl->SetPan(ppSoundSmp->pDSBuffer, nDSPan);
 }
 
 // 1.14d mac: 002e9470
@@ -463,7 +463,7 @@ void __fastcall SOUNDSMP_Set3DPosition(D2SoundSmpStrc * pThis, int, float nSound
         return;
       }
 
-      pThis->pDS3DBuffer->SetPosition(nSoundHandle, fY, pD2SoundsTxt, 0);
+      pThis->pDS3DBuffer->lpVtbl->SetPosition(pThis->pDS3DBuffer, nSoundHandle, fY, pD2SoundsTxt, 0);
       return;
 #endif
     }
@@ -540,7 +540,7 @@ void __fastcall SOUNDSMP_SetEaxObstruction(D2SoundSmpStrc * pSoundSmp, float fOb
     fObstruction = 1.0 - fObstruction;
     float fVar2 = SOUNDSMP_ClampVolume(0.0, 1.0, fObstruction);
     int nEaxLevel = (int)fVar2;
-    pSoundSmp->pEaxInterface->Set(gEAXPropertyGuid_Obstruction, 7, nullptr, 0, &nEaxLevel, 4);
+    pSoundSmp->pEaxInterface->lpVtbl->Set(pSoundSmp->pEaxInterface, gEAXPropertyGuid_Obstruction, 7, nullptr, 0, &nEaxLevel, 4);
 #endif
 }
 
@@ -568,14 +568,14 @@ void __fastcall SOUNDSMP_SetEaxRoomLevel(D2SoundSmpStrc * pSoundSmp, float fPara
         fParam = -1.0;
       }
 
-      pSoundSmp->pEaxInterface->Set(gaEAXPropertyGuid_ObstructionParams, 1, nullptr, 0, &fParam, 4);
+      pSoundSmp->pEaxInterface->lpVtbl->Set(pSoundSmp->pEaxInterface, gaEAXPropertyGuid_ObstructionParams, 1, nullptr, 0, &fParam, 4);
       return;
     }
 
     float fVar2 = SOUNDSMP_ClampVolume(0.0, 1.0, fParam);
     int nEaxLevel = (int)fVar2;
-    pSoundSmp->pEaxInterface->Set(gEAXPropertyGuid_Obstruction, 5, nullptr, 0, &nEaxLevel, 4);
-    pSoundSmp->pEaxInterface->Set(gEAXPropertyGuid_Obstruction, 4, nullptr, 0, &nEaxLevel, 4);
+    pSoundSmp->pEaxInterface->lpVtbl->Set(pSoundSmp->pEaxInterface, gEAXPropertyGuid_Obstruction, 5, nullptr, 0, &nEaxLevel, 4);
+    pSoundSmp->pEaxInterface->lpVtbl->Set(pSoundSmp->pEaxInterface, gEAXPropertyGuid_Obstruction, 4, nullptr, 0, &nEaxLevel, 4);
 #endif
 }
 
@@ -680,7 +680,7 @@ void __fastcall SOUNDSMP_CancelStream(D2SoundSmpStrc * ppnParam) {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
       if (ppnParam->pStreamFile) {
         Storm::Source::SFile::SFileDdaEnd(ppnParam->pStreamFile);
-        ppnParam->pDSBuffer->Stop();
+        ppnParam->pDSBuffer->lpVtbl->Stop(ppnParam->pDSBuffer);
         Fog::Source::SFile::ERRORMANAGER_FCloseFile(ppnParam->pStreamFile);
         ppnParam->pStreamFile = 0;
         ppnParam->bIsPlaying = 0;
@@ -702,7 +702,7 @@ void __fastcall SOUNDSMP_Stop(D2SoundSmpStrc * ppnParam) {
         SOUNDSMP_CancelStream(ppnParam);
       }
 
-      ppnParam->pDSBuffer->Stop();
+      ppnParam->pDSBuffer->lpVtbl->Stop(ppnParam->pDSBuffer);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ ppnParam->bIsPlaying = 0;
       LeaveCriticalSection(&gSoundSmpCs);
       return;
@@ -754,14 +754,14 @@ BOOL __fastcall SOUNDSMP_CheckBufferLost(D2SoundSmpStrc * ppnParam) {
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
     DWORD dwBufferStatus;
-    HRESULT nHResult = ppnParam->pDSBuffer->GetStatus(&dwBufferStatus);
+    HRESULT nHResult = ppnParam->pDSBuffer->lpVtbl->GetStatus(ppnParam->pDSBuffer, &dwBufferStatus);
     if (nHResult < 0) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSoundSmpCs);
       return FALSE;
     }
     if (dwBufferStatus & dwBufferLostFlag) {
       do {
-        nHResult = ppnParam->pDSBuffer->Restore();
+        nHResult = ppnParam->pDSBuffer->lpVtbl->Restore(ppnParam->pDSBuffer);
         if (nHResult == nBufferLost) {
           Sleep(10);
         }
@@ -783,20 +783,20 @@ static void SOUNDSMP_ReleaseInterfaces(D2SoundSmpStrc * ppnParam) {
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
     IKsPropertySet* pInterface = ppnParam->pEaxInterface;
     if (pInterface) {
-      pInterface->Release();
+      pInterface->lpVtbl->Release(pInterface);
       ppnParam->pEaxInterface = 0;
     }
 
     IDirectSound3DBuffer* This = ppnParam->pDS3DBuffer;
     if (This) {
-      This->Release();
+      This->lpVtbl->Release(This);
       ppnParam->pDS3DBuffer = 0;
     }
 #endif
 
     IDirectSoundBuffer* This_00 = ppnParam->pDSBuffer;
     if (This_00) {
-      This_00->Release();
+      This_00->lpVtbl->Release(This_00);
       ppnParam->pDSBuffer = 0;
     }
 
@@ -852,19 +852,19 @@ void __fastcall SOUNDSMP_Reset(D2SoundSmpStrc * pSoundSmp) {
         SOUNDSMP_CreateSoundBuffer(nFlags, pSoundSmp);
       }
 
-      pSoundSmp->pDSBuffer->SetCurrentPosition(0);
+      pSoundSmp->pDSBuffer->lpVtbl->SetCurrentPosition(pSoundSmp->pDSBuffer, 0);
 #if !defined(_WIN32) && D2_MAC_CARBON
       SOUNDSMP_SetPan(pSoundSmp, 0x80);
 #else
       This = pSoundSmp->pDS3DBuffer;
       if (This) {
-        This->SetMaxDistance(100.0, 0);
-        pSoundSmp->pDS3DBuffer->SetMinDistance(2.0, 0);
+        This->lpVtbl->SetMaxDistance(This, 100.0, 0);
+        pSoundSmp->pDS3DBuffer->lpVtbl->SetMinDistance(pSoundSmp->pDS3DBuffer, 2.0, 0);
       }
       if (pSoundSmp->dwFlags & 2) {
         vc8_thiscall(SOUNDSMP_Set3DPosition)(pSoundSmp, 0.0, 0.0, 0.0);
       } else {
-        pSoundSmp->pDSBuffer->SetPan(0);
+        pSoundSmp->pDSBuffer->lpVtbl->SetPan(pSoundSmp->pDSBuffer, 0);
       }
 #endif
 
@@ -951,7 +951,7 @@ DWORD __stdcall D2SOUNDSMP_SoundUpdateThreadProc(void * lpThreadParam) {
                 SOUNDSMP_CancelStream(pSoundSmp);
               }
 
-              pSoundSmp->pDSBuffer->Stop();
+              pSoundSmp->pDSBuffer->lpVtbl->Stop(pSoundSmp->pDSBuffer);
               /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pSoundSmp->bIsPlaying = 0;
               LeaveCriticalSection(&gSoundSmpCs);
             }
@@ -974,13 +974,13 @@ DWORD __stdcall D2SOUNDSMP_SoundUpdateThreadProc(void * lpThreadParam) {
               SOUNDSMP_CancelStream(pSoundSmp);
             }
 
-            pSoundSmp->pDSBuffer->Stop();
+            pSoundSmp->pDSBuffer->lpVtbl->Stop(pSoundSmp->pDSBuffer);
             /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pSoundSmp->bIsPlaying = 0;
             LeaveCriticalSection(&gSoundSmpCs);
           }
         } else {
           if (pSoundSmp->bIsPlaying) {
-            HVar1 = pSoundSmp->pDSBuffer->GetCurrentPosition((DWORD*)&__frame0.pPlayCursor, &__frame0.nWriteCursorBytes);
+            HVar1 = pSoundSmp->pDSBuffer->lpVtbl->GetCurrentPosition(pSoundSmp->pDSBuffer, (DWORD*)&__frame0.pPlayCursor, &__frame0.nWriteCursorBytes);
             if (HVar1 >= 0) {
               nBufMask = pSoundSmp->nBufSize - 1;
               pListNode = pSoundSmp->field_08 & nBufMask;
@@ -1010,7 +1010,7 @@ DWORD __stdcall D2SOUNDSMP_SoundUpdateThreadProc(void * lpThreadParam) {
                   pSoundSmp->bLoaded = 0;
                 }
                 if ((uint32_t)pSoundSmp->field_08 > pSoundSmp->nPcmSize) {
-                  pSoundSmp->pDSBuffer->Stop();
+                  pSoundSmp->pDSBuffer->lpVtbl->Stop(pSoundSmp->pDSBuffer);
                   pSoundSmp->bIsPlaying = 0;
                 }
               }

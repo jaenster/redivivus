@@ -116,18 +116,18 @@ BOOL __fastcall SOUND_ToggleEAXEnvironmentPreset(int nPresetType) {
     }
     if (nPresetType == 1) {
       float fPropertyValue = 0.0f;
-      hResult = Sound::gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved1, 2, nullptr, 0, &fPropertyValue, 4);
+      hResult = Sound::gpDirectSoundEAXInterface->lpVtbl->Set(Sound::gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved1, 2, nullptr, 0, &fPropertyValue, 4);
       if (hResult < 0) {
         return 0;
       }
     } else {
       int32_t nPropertyValue = -10000;
-      hResult = Sound::gpDirectSoundEAXInterface->Set(Sound::gEAXPropertyGuid_Reserved2, 2, nullptr, 0, &nPropertyValue, 4);
+      hResult = Sound::gpDirectSoundEAXInterface->lpVtbl->Set(Sound::gpDirectSoundEAXInterface, Sound::gEAXPropertyGuid_Reserved2, 2, nullptr, 0, &nPropertyValue, 4);
       if (hResult < 0) {
         return 0;
       }
 
-      hResult = Sound::gpDirectSoundEAXInterface->Set(Sound::gEAXPropertyGuid_Reserved2, 3, nullptr, 0, &nPropertyValue, 4);
+      hResult = Sound::gpDirectSoundEAXInterface->lpVtbl->Set(Sound::gpDirectSoundEAXInterface, Sound::gEAXPropertyGuid_Reserved2, 3, nullptr, 0, &nPropertyValue, 4);
       if (hResult < 0) {
         return 0;
       }

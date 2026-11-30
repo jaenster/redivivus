@@ -19,7 +19,7 @@
 
 namespace {
 
-// The COM interfaces as the shared headers declare them (D2Sound.h, Storm.h, Sound.h): classes of
+// The COM interfaces as Source/D2Sound/DSoundInterfaces.h declares them: classes of
 // pure virtual methods in slot order, called `p->Play(...)` as D2Sound calls them, so the test
 // goes through the same vtable layout the game's calls take into the layer's C records.
 struct DS {

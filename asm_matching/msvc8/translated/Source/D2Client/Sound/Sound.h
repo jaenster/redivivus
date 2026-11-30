@@ -59,6 +59,8 @@ struct D2SoundChannelStrc;
 struct D2SoundListNodeStrc;
 struct IDirectSound3DBuffer;
 struct IKsPropertySet;
+struct IDirectSound3DBufferVtbl;
+struct IKsPropertySetVtbl;
 
 // Data types
 #ifndef D2_DEFINED_D2ClientSoundChannelStrc
@@ -183,40 +185,56 @@ struct D2SoundSmpStrc {
 #ifndef D2_DEFINED_IDirectSound3DBuffer
 #define D2_DEFINED_IDirectSound3DBuffer
 struct IDirectSound3DBuffer {
-    /* 0x00 */ virtual HRESULT __stdcall QueryInterface(GUID *, void * *) = 0;
-    /* 0x04 */ virtual ULONG __stdcall AddRef() = 0;
-    /* 0x08 */ virtual ULONG __stdcall Release() = 0;
-    /* 0x0C */ virtual HRESULT __stdcall GetAllParameters() = 0; // signature not recovered
-    /* 0x10 */ virtual HRESULT __stdcall GetConeAngles() = 0; // signature not recovered
-    /* 0x14 */ virtual HRESULT __stdcall GetConeOrientation() = 0; // signature not recovered
-    /* 0x18 */ virtual HRESULT __stdcall GetConeOutsideVolume() = 0; // signature not recovered
-    /* 0x1C */ virtual HRESULT __stdcall GetMaxDistance() = 0; // signature not recovered
-    /* 0x20 */ virtual HRESULT __stdcall GetMinDistance() = 0; // signature not recovered
-    /* 0x24 */ virtual HRESULT __stdcall GetMode() = 0; // signature not recovered
-    /* 0x28 */ virtual HRESULT __stdcall GetPosition() = 0; // signature not recovered
-    /* 0x2C */ virtual HRESULT __stdcall GetVelocity() = 0; // signature not recovered
-    /* 0x30 */ virtual HRESULT __stdcall SetAllParameters() = 0; // signature not recovered
-    /* 0x34 */ virtual HRESULT __stdcall SetConeAngles() = 0; // signature not recovered
-    /* 0x38 */ virtual HRESULT __stdcall SetConeOrientation() = 0; // signature not recovered
-    /* 0x3C */ virtual HRESULT __stdcall SetConeOutsideVolume() = 0; // signature not recovered
-    /* 0x40 */ virtual HRESULT __stdcall SetMaxDistance(float, DWORD) = 0;
-    /* 0x44 */ virtual HRESULT __stdcall SetMinDistance(float, DWORD) = 0;
-    /* 0x48 */ virtual HRESULT __stdcall SetMode() = 0; // signature not recovered
-    /* 0x4C */ virtual HRESULT __stdcall SetPosition(float, float, float, DWORD) = 0;
-    /* 0x50 */ virtual HRESULT __stdcall SetVelocity() = 0; // signature not recovered
+    /* 0x00 */ struct IDirectSound3DBufferVtbl * lpVtbl;
 };
+
 #endif // D2_DEFINED_IDirectSound3DBuffer
+#ifndef D2_DEFINED_IDirectSound3DBufferVtbl
+#define D2_DEFINED_IDirectSound3DBufferVtbl
+struct IDirectSound3DBufferVtbl {
+    /* 0x00 */ HRESULT (__stdcall *QueryInterface)(void *, GUID *, void * *);
+    /* 0x04 */ ULONG (__stdcall *AddRef)(void *);
+    /* 0x08 */ ULONG (__stdcall *Release)(void *);
+    /* 0x0C */ void * GetAllParameters;
+    /* 0x10 */ void * GetConeAngles;
+    /* 0x14 */ void * GetConeOrientation;
+    /* 0x18 */ void * GetConeOutsideVolume;
+    /* 0x1C */ void * GetMaxDistance;
+    /* 0x20 */ void * GetMinDistance;
+    /* 0x24 */ void * GetMode;
+    /* 0x28 */ void * GetPosition;
+    /* 0x2C */ void * GetVelocity;
+    /* 0x30 */ void * SetAllParameters;
+    /* 0x34 */ void * SetConeAngles;
+    /* 0x38 */ void * SetConeOrientation;
+    /* 0x3C */ void * SetConeOutsideVolume;
+    /* 0x40 */ HRESULT (__stdcall *SetMaxDistance)(void *, float, DWORD);
+    /* 0x44 */ HRESULT (__stdcall *SetMinDistance)(void *, float, DWORD);
+    /* 0x48 */ void * SetMode;
+    /* 0x4C */ HRESULT (__stdcall *SetPosition)(void *, float, float, float, DWORD);
+    /* 0x50 */ void * SetVelocity;
+};
+
+#endif // D2_DEFINED_IDirectSound3DBufferVtbl
 #ifndef D2_DEFINED_IKsPropertySet
 #define D2_DEFINED_IKsPropertySet
 struct IKsPropertySet {
-    /* 0x00 */ virtual HRESULT __stdcall QueryInterface(GUID *, void * *) = 0;
-    /* 0x04 */ virtual ULONG __stdcall AddRef() = 0;
-    /* 0x08 */ virtual ULONG __stdcall Release() = 0;
-    /* 0x0C */ virtual HRESULT __stdcall Get() = 0; // signature not recovered
-    /* 0x10 */ virtual HRESULT __stdcall Set(void *, ULONG, void *, ULONG, void *, ULONG) = 0;
-    /* 0x14 */ virtual HRESULT __stdcall QuerySupport(void *, ULONG, ULONG *) = 0;
+    /* 0x00 */ struct IKsPropertySetVtbl * lpVtbl;
 };
+
 #endif // D2_DEFINED_IKsPropertySet
+#ifndef D2_DEFINED_IKsPropertySetVtbl
+#define D2_DEFINED_IKsPropertySetVtbl
+struct IKsPropertySetVtbl {
+    /* 0x00 */ HRESULT (__stdcall *QueryInterface)(void *, GUID *, void * *);
+    /* 0x04 */ ULONG (__stdcall *AddRef)(void *);
+    /* 0x08 */ ULONG (__stdcall *Release)(void *);
+    /* 0x0C */ void * Get;
+    /* 0x10 */ HRESULT (__stdcall *Set)(void *, void *, ULONG, void *, ULONG, void *, ULONG);
+    /* 0x14 */ HRESULT (__stdcall *QuerySupport)(void *, void *, ULONG, ULONG *);
+};
+
+#endif // D2_DEFINED_IKsPropertySetVtbl
 namespace D2Client { namespace Sound {
 
 // Function declarations

@@ -78,7 +78,7 @@ void __fastcall D3DTEXCACHE_SetPalette(D3DTextureCacheStrc * pCache, void * pPal
     for (int nNodeIndex = 0; nNodeIndex < pCache->nMaxNodes - 1; nNodeIndex++) {
       D3DTextureCacheNodeStrc* pNode = &pCache->pNodeBuffer[nNodeIndex];
       if (pNode->pSurface) {
-        DWORD nResult = pNode->pSurface->SetPalette((IDirectDrawPalette*)pPalette);
+        DWORD nResult = pNode->pSurface->lpVtbl->SetPalette(pNode->pSurface, (IDirectDrawPalette*)pPalette);
         if (nResult) {
           Renderer::DIRECTD3D_LogError("SetPalette (texture surface)", nResult);
           return;

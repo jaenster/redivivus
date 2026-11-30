@@ -10,7 +10,7 @@
 // they read them.
 //
 // The shared code spells each call as the Windows build makes it, `p->Play(...)` through the
-// COM interface classes of the shared headers. On the Mac the records below stand in for those
+// COM interface classes of DSoundInterfaces.h. On the Mac the records below stand in for those
 // classes (D2_DEFINED_I*): each method is a plain inline member forwarding to the layer's
 // function, so the call compiles to the direct call the 1.14d Mac build makes. The shared code's
 // IDirectSound3DBuffer has no Mac counterpart: the layer's QueryInterface answers

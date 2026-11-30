@@ -28610,6 +28610,77 @@ export interface HeapManager {
     pChunkTail: Pointer<"void">;
     nFreeBytes: number;
 }
+/** struct IDirectSound3DBufferVtbl (Source/D2Client/D2Client.h). */
+export interface IDirectSound3DBufferVtbl {
+    QueryInterface: Pointer<"void">;
+    AddRef: Pointer<"void">;
+    Release: Pointer<"void">;
+    GetAllParameters: Pointer<"void">;
+    GetConeAngles: Pointer<"void">;
+    GetConeOrientation: Pointer<"void">;
+    GetConeOutsideVolume: Pointer<"void">;
+    GetMaxDistance: Pointer<"void">;
+    GetMinDistance: Pointer<"void">;
+    GetMode: Pointer<"void">;
+    GetPosition: Pointer<"void">;
+    GetVelocity: Pointer<"void">;
+    SetAllParameters: Pointer<"void">;
+    SetConeAngles: Pointer<"void">;
+    SetConeOrientation: Pointer<"void">;
+    SetConeOutsideVolume: Pointer<"void">;
+    SetMaxDistance: Pointer<"void">;
+    SetMinDistance: Pointer<"void">;
+    SetMode: Pointer<"void">;
+    SetPosition: Pointer<"void">;
+    SetVelocity: Pointer<"void">;
+}
+/** struct IDirectSoundBufferVtbl (Source/Storm/Source/SFile.h). */
+export interface IDirectSoundBufferVtbl {
+    QueryInterface: Pointer<"void">;
+    AddRef: Pointer<"void">;
+    Release: Pointer<"void">;
+    GetCaps: Pointer<"void">;
+    GetCurrentPosition: Pointer<"void">;
+    GetFormat: Pointer<"void">;
+    GetVolume: Pointer<"void">;
+    GetPan: Pointer<"void">;
+    GetFrequency: Pointer<"void">;
+    GetStatus: Pointer<"void">;
+    Initialize: Pointer<"void">;
+    Lock: Pointer<"void">;
+    Play: Pointer<"void">;
+    SetCurrentPosition: Pointer<"void">;
+    SetFormat: Pointer<"void">;
+    SetVolume: Pointer<"void">;
+    SetPan: Pointer<"void">;
+    SetFrequency: Pointer<"void">;
+    Stop: Pointer<"void">;
+    Unlock: Pointer<"void">;
+    Restore: Pointer<"void">;
+}
+/** struct IDirectSoundVtbl (Source/D2Sound/D2Sound.h). */
+export interface IDirectSoundVtbl {
+    QueryInterface: Pointer<"void">;
+    AddRef: Pointer<"void">;
+    Release: Pointer<"void">;
+    CreateSoundBuffer: Pointer<"void">;
+    GetCaps: Pointer<"void">;
+    DuplicateSoundBuffer: Pointer<"void">;
+    SetCooperativeLevel: Pointer<"void">;
+    Compact: Pointer<"void">;
+    GetSpeakerConfig: Pointer<"void">;
+    SetSpeakerConfig: Pointer<"void">;
+    Initialize: Pointer<"void">;
+}
+/** struct IKsPropertySetVtbl (Source/D2Client/D2Client.h). */
+export interface IKsPropertySetVtbl {
+    QueryInterface: Pointer<"void">;
+    AddRef: Pointer<"void">;
+    Release: Pointer<"void">;
+    Get: Pointer<"void">;
+    Set: Pointer<"void">;
+    QuerySupport: Pointer<"void">;
+}
 /** struct IMAGEHLP_MODULE64 (Source/Fog/Debug.h). */
 export interface IMAGEHLP_MODULE64 {
     SizeOfStruct: number;
@@ -30945,6 +31016,10 @@ export interface EngineRecords {
     HASHKEY_NONE: HASHKEY_NONE;
     HASHKEY_STRI: HASHKEY_STRI;
     HeapManager: HeapManager;
+    IDirectSound3DBufferVtbl: IDirectSound3DBufferVtbl;
+    IDirectSoundBufferVtbl: IDirectSoundBufferVtbl;
+    IDirectSoundVtbl: IDirectSoundVtbl;
+    IKsPropertySetVtbl: IKsPropertySetVtbl;
     IMAGEHLP_MODULE64: IMAGEHLP_MODULE64;
     INPUT_InventoryLeftClick_Slotm8: INPUT_InventoryLeftClick_Slotm8;
     INV_DrawHirelingStats_Slotm10: INV_DrawHirelingStats_Slotm10;

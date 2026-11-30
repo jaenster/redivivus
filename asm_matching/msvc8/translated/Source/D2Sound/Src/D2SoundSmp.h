@@ -47,24 +47,33 @@ typedef HRESULT (__stdcall *IUnknown_QueryInterface)(void * This, GUID * riid, v
 typedef ULONG (__stdcall *IUnknown_Release)(void * This);
 #endif
 
+struct IDirectSoundVtbl;
 
 // Data types
 #ifndef D2_DEFINED_IDirectSound
 #define D2_DEFINED_IDirectSound
 struct IDirectSound {
-    /* 0x00 */ virtual HRESULT __stdcall QueryInterface(GUID *, void * *) = 0;
-    /* 0x04 */ virtual ULONG __stdcall AddRef() = 0;
-    /* 0x08 */ virtual ULONG __stdcall Release() = 0;
-    /* 0x0C */ virtual HRESULT __stdcall CreateSoundBuffer(void *, void * *, void *) = 0;
-    /* 0x10 */ virtual HRESULT __stdcall GetCaps(void *) = 0;
-    /* 0x14 */ virtual HRESULT __stdcall DuplicateSoundBuffer() = 0; // signature not recovered
-    /* 0x18 */ virtual HRESULT __stdcall SetCooperativeLevel(HWND, DWORD) = 0;
-    /* 0x1C */ virtual HRESULT __stdcall Compact() = 0; // signature not recovered
-    /* 0x20 */ virtual HRESULT __stdcall GetSpeakerConfig() = 0; // signature not recovered
-    /* 0x24 */ virtual HRESULT __stdcall SetSpeakerConfig() = 0; // signature not recovered
-    /* 0x28 */ virtual HRESULT __stdcall Initialize() = 0; // signature not recovered
+    /* 0x00 */ struct IDirectSoundVtbl * lpVtbl;
 };
+
 #endif // D2_DEFINED_IDirectSound
+#ifndef D2_DEFINED_IDirectSoundVtbl
+#define D2_DEFINED_IDirectSoundVtbl
+struct IDirectSoundVtbl {
+    /* 0x00 */ HRESULT (__stdcall *QueryInterface)(void *, GUID *, void * *);
+    /* 0x04 */ ULONG (__stdcall *AddRef)(void *);
+    /* 0x08 */ ULONG (__stdcall *Release)(void *);
+    /* 0x0C */ HRESULT (__stdcall *CreateSoundBuffer)(void *, void *, void * *, void *);
+    /* 0x10 */ HRESULT (__stdcall *GetCaps)(void *, void *);
+    /* 0x14 */ void * DuplicateSoundBuffer;
+    /* 0x18 */ HRESULT (__stdcall *SetCooperativeLevel)(void *, HWND, DWORD);
+    /* 0x1C */ void * Compact;
+    /* 0x20 */ void * GetSpeakerConfig;
+    /* 0x24 */ void * SetSpeakerConfig;
+    /* 0x28 */ void * Initialize;
+};
+
+#endif // D2_DEFINED_IDirectSoundVtbl
 namespace D2Sound { namespace Src { namespace D2SoundSmp {
 
 // Function declarations

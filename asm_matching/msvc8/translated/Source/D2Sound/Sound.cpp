@@ -52,12 +52,12 @@ namespace D2Sound { namespace Sound {
 // 1.14d mac: 002e7662
 void __stdcall SOUND_ReleaseEAXInterfaces() {
     if (gpDirectSoundEAXInterface) {
-      gpDirectSoundEAXInterface->Release();
+      gpDirectSoundEAXInterface->lpVtbl->Release(gpDirectSoundEAXInterface);
       gpDirectSoundEAXInterface = 0;
     }
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
     if (gpEAXInterface1) {
-      gpEAXInterface1->Release();
+      gpEAXInterface1->lpVtbl->Release(gpEAXInterface1);
       gpEAXInterface1 = 0;
     }
 #endif
@@ -65,7 +65,7 @@ void __stdcall SOUND_ReleaseEAXInterfaces() {
       return;
     }
 
-    gpEAXInterface2->Release();
+    gpEAXInterface2->lpVtbl->Release(gpEAXInterface2);
     gpEAXInterface2 = 0;
 }
 
@@ -80,9 +80,9 @@ void __fastcall SOUND_ApplyEAXEnvironment(D2SoundEaxEnvironStrc * pEnviron) {
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
     if (gnSoundQualityMode == 1) {
       fAttenuation.fValue = Src::D2SoundSmp::SOUNDSMP_ClampAttenuation((float)pEnviron->nRoom);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved1, 1, nullptr, 0, pEnviron, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved1, 2, nullptr, 0, &fAttenuation, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved1, 3, nullptr, 0, &pEnviron->fDecayTime, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved1, 1, nullptr, 0, pEnviron, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved1, 2, nullptr, 0, &fAttenuation, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved1, 3, nullptr, 0, &pEnviron->fDecayTime, 4);
     }
 #endif
 #if !defined(_WIN32) && D2_MAC_CARBON
@@ -92,21 +92,21 @@ void __fastcall SOUND_ApplyEAXEnvironment(D2SoundEaxEnvironStrc * pEnviron) {
 #endif
     if (SOUND_EAX_SET_IS_EAX2) {
       fAttenuation.nValue = 0x20;
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 0xb, nullptr, 0, pEnviron, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 0xf, nullptr, 0, &fAttenuation, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 0xb, nullptr, 0, pEnviron, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 0xc, nullptr, 0, &pEnviron->fEnvSize, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 0xd, nullptr, 0, &pEnviron->fEnvDiffusion, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 2, nullptr, 0, &pEnviron->nRoom, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 3, nullptr, 0, &pEnviron->nRoomHF, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 5, nullptr, 0, &pEnviron->fDecayTime, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 6, nullptr, 0, &pEnviron->fDecayHFRatio, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 7, nullptr, 0, &pEnviron->nReflections, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 8, nullptr, 0, &pEnviron->fReflectionsDelay, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 9, nullptr, 0, &pEnviron->nReverb, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 10, nullptr, 0, &pEnviron->fReverbDelay, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 4, nullptr, 0, &pEnviron->fRoomRolloff, 4);
-      gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved2, 0xe, nullptr, 0, &pEnviron->fAirAbsorptionHF, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 0xb, nullptr, 0, pEnviron, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 0xf, nullptr, 0, &fAttenuation, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 0xb, nullptr, 0, pEnviron, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 0xc, nullptr, 0, &pEnviron->fEnvSize, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 0xd, nullptr, 0, &pEnviron->fEnvDiffusion, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 2, nullptr, 0, &pEnviron->nRoom, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 3, nullptr, 0, &pEnviron->nRoomHF, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 5, nullptr, 0, &pEnviron->fDecayTime, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 6, nullptr, 0, &pEnviron->fDecayHFRatio, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 7, nullptr, 0, &pEnviron->nReflections, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 8, nullptr, 0, &pEnviron->fReflectionsDelay, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 9, nullptr, 0, &pEnviron->nReverb, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 10, nullptr, 0, &pEnviron->fReverbDelay, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 4, nullptr, 0, &pEnviron->fRoomRolloff, 4);
+      gpDirectSoundEAXInterface->lpVtbl->Set(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 0xe, nullptr, 0, &pEnviron->fAirAbsorptionHF, 4);
     }
 
     g_bEAXEnabled = (uint32_t)(pEnviron->nRoom == -10000);
@@ -119,11 +119,11 @@ void __stdcall SOUND_ShutdownDirectSound() {
     SOUND_StopSoundThread();
     SOUND_ReleaseEAXInterfaces();
     if (gpDSoundPrimaryBuffer) {
-      gpDSoundPrimaryBuffer->Release();
+      gpDSoundPrimaryBuffer->lpVtbl->Release(gpDSoundPrimaryBuffer);
       gpDSoundPrimaryBuffer = 0;
     }
     if (gpDirectSound) {
-      gpDirectSound->Release();
+      gpDirectSound->lpVtbl->Release(gpDirectSound);
       gpDirectSound = 0;
     }
     if (!gbDirectSoundCritSecInitialized) {
@@ -164,7 +164,7 @@ void __stdcall SOUND_InitDirectSound() {
     }
 
     HWND hWnd = D2gfx::D2GFX::GetHwnd();
-    HRESULT hResultDSCall = gpDirectSound->SetCooperativeLevel(hWnd, 2);
+    HRESULT hResultDSCall = gpDirectSound->lpVtbl->SetCooperativeLevel(gpDirectSound, hWnd, 2);
     if (hResultDSCall < 0) {
       szErrorMsg = SOUND_GetDirectSoundErrorString(hResultDSCall);
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("DirectSound error: %s returned on SetCooperativeLevel", szErrorMsg);
@@ -178,7 +178,7 @@ void __stdcall SOUND_InitDirectSound() {
     tPrimaryBufferDesc.dwFlags = 1;
     tPrimaryBufferDesc.dwBufferBytes = 0;
     tPrimaryBufferDesc.lpwfxFormat = 0;
-    hResultDSCall = gpDirectSound->CreateSoundBuffer(&tPrimaryBufferDesc, (void**)&gpDSoundPrimaryBuffer, nullptr);
+    hResultDSCall = gpDirectSound->lpVtbl->CreateSoundBuffer(gpDirectSound, &tPrimaryBufferDesc, (void**)&gpDSoundPrimaryBuffer, nullptr);
     if (hResultDSCall < 0) {
       szErrorMsg = SOUND_GetDirectSoundErrorString(hResultDSCall);
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: %s returned on failed CreateSoundBuffer", szErrorMsg);
@@ -187,7 +187,7 @@ void __stdcall SOUND_InitDirectSound() {
     }
 
     gDSoundCapsBuffer.dwSize = sizeof(gDSoundCapsBuffer);
-    hResultDSCall = gpDirectSound->GetCaps(&gDSoundCapsBuffer);
+    hResultDSCall = gpDirectSound->lpVtbl->GetCaps(gpDirectSound, &gDSoundCapsBuffer);
     if (hResultDSCall < 0) {
       szErrorMsg = SOUND_GetDirectSoundErrorString(hResultDSCall);
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: %s returned on failed GetCaps", szErrorMsg);
@@ -203,11 +203,11 @@ void __stdcall SOUND_InitDirectSound() {
     tPrimaryFormat.nBlockAlign = 4;
     tPrimaryFormat.wBitsPerSample = 0x10;
     tPrimaryFormat.nAvgBytesPerSec = 0x15888;
-    hResultDSCall = gpDSoundPrimaryBuffer->SetFormat(&tPrimaryFormat);
+    hResultDSCall = gpDSoundPrimaryBuffer->lpVtbl->SetFormat(gpDSoundPrimaryBuffer, &tPrimaryFormat);
     if (hResultDSCall < 0) {
       szErrorMsg = SOUND_GetDirectSoundErrorString(hResultDSCall);
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: %s returned on failed SetFormat", szErrorMsg);
-      gpDSoundPrimaryBuffer->Release();
+      gpDSoundPrimaryBuffer->lpVtbl->Release(gpDSoundPrimaryBuffer);
       SOUND_ShutdownDirectSound();
       return;
     }
@@ -220,8 +220,8 @@ void __stdcall SOUND_InitDirectSound() {
       tEaxBufferDesc.dwBufferBytes = 0x400;
       tEaxBufferDesc.dwFlags = 0x12;
       tEaxBufferDesc.lpwfxFormat = &tSecondaryFormat;
-      hResultDSCall = gpDirectSound->CreateSoundBuffer(&tEaxBufferDesc, (void**)&gpEAXInterface2, nullptr);
-      if (hResultDSCall < 0 || gpEAXInterface2->QueryInterface((GUID*)&gIID_IKsPropertySet, (void**)&gpDirectSoundEAXInterface) < 0 || gpDirectSoundEAXInterface->QuerySupport(gEAXPropertyGuid_Reserved2, 1, &aEAXSupportCaps) < 0 || ((uint8_t)aEAXSupportCaps & 3) != 3 || (BVar2 = SOUND_ToggleEAXEnvironmentPreset(2) , !BVar2)) {
+      hResultDSCall = gpDirectSound->lpVtbl->CreateSoundBuffer(gpDirectSound, &tEaxBufferDesc, (void**)&gpEAXInterface2, nullptr);
+      if (hResultDSCall < 0 || gpEAXInterface2->lpVtbl->QueryInterface(gpEAXInterface2, (GUID*)&gIID_IKsPropertySet, (void**)&gpDirectSoundEAXInterface) < 0 || gpDirectSoundEAXInterface->lpVtbl->QuerySupport(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 1, &aEAXSupportCaps) < 0 || ((uint8_t)aEAXSupportCaps & 3) != 3 || (BVar2 = SOUND_ToggleEAXEnvironmentPreset(2) , !BVar2)) {
         SOUND_ReleaseEAXInterfaces();
         SOUND_ShutdownDirectSound();
         gnSoundQualityMode = 0;
@@ -234,9 +234,9 @@ void __stdcall SOUND_InitDirectSound() {
     DSBCAPS sPrimaryBufferCaps;
     memset(&sPrimaryBufferCaps, 0, sizeof(sPrimaryBufferCaps));
     sPrimaryBufferCaps.dwSize = sizeof(sPrimaryBufferCaps);
-    gpDSoundPrimaryBuffer->GetCaps(&sPrimaryBufferCaps);
+    gpDSoundPrimaryBuffer->lpVtbl->GetCaps(gpDSoundPrimaryBuffer, &sPrimaryBufferCaps);
     Src::D2SoundSmp::SOUNDSMP_ClearBuffer(gpDSoundPrimaryBuffer, 0, sPrimaryBufferCaps.dwBufferBytes);
-    gpDSoundPrimaryBuffer->Play(0, 0, 1);
+    gpDSoundPrimaryBuffer->lpVtbl->Play(gpDSoundPrimaryBuffer, 0, 0, 1);
     Src::D2SoundSmp::SOUNDSMP_CreateSoundThread();
     SOUND_InitMusicBuffer(gbSoundInBackground);
     Src::D2SoundFast::SOUND_LoadRegistrySettings();
@@ -268,7 +268,10 @@ void __stdcall SOUND_InitDirectSound() {
       return;
     }
 
-    HRESULT hResultDSCall = gpDirectSound->SetCooperativeLevel(D2gfx::D2GFX::GetHwnd(), 2);
+    IDirectSoundVtbl* pIVar1 = gpDirectSound->lpVtbl;
+    
+    
+    HRESULT hResultDSCall = pIVar1->SetCooperativeLevel(gpDirectSound, (HWND)(D2gfx::D2GFX::GetHwnd()), (uint32_t)(2));
     if (hResultDSCall < 0) {
       szErrorMsg = SOUND_GetDirectSoundErrorString(hResultDSCall);
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("DirectSound error: %s returned on SetCooperativeLevel", szErrorMsg);
@@ -286,7 +289,7 @@ void __stdcall SOUND_InitDirectSound() {
 
     tPrimaryBufferDesc.dwBufferBytes = 0;
     tPrimaryBufferDesc.lpwfxFormat = 0;
-    hResultDSCall = gpDirectSound->CreateSoundBuffer(&tPrimaryBufferDesc, (void**)&gpDSoundPrimaryBuffer, nullptr);
+    hResultDSCall = gpDirectSound->lpVtbl->CreateSoundBuffer(gpDirectSound, &tPrimaryBufferDesc, (void**)&gpDSoundPrimaryBuffer, nullptr);
     if (hResultDSCall < 0) {
       szErrorMsg = SOUND_GetDirectSoundErrorString(hResultDSCall);
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: %s returned on failed CreateSoundBuffer", szErrorMsg);
@@ -296,7 +299,7 @@ void __stdcall SOUND_InitDirectSound() {
     }
 
     gDSoundCapsBuffer.dwSize = 0x60;
-    hResultDSCall = gpDirectSound->GetCaps(&gDSoundCapsBuffer);
+    hResultDSCall = gpDirectSound->lpVtbl->GetCaps(gpDirectSound, &gDSoundCapsBuffer);
     if (hResultDSCall < 0) {
       szErrorMsg = SOUND_GetDirectSoundErrorString(hResultDSCall);
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: %s returned on failed GetCaps", szErrorMsg);
@@ -317,11 +320,11 @@ void __stdcall SOUND_InitDirectSound() {
     tPrimaryFormat.wBitsPerSample = 0x10;
     tPrimaryFormat.nBlockAlign = 4;
     tPrimaryFormat.nAvgBytesPerSec = 0x15888;
-    hResultDSCall = gpDSoundPrimaryBuffer->SetFormat(&tPrimaryFormat);
+    hResultDSCall = gpDSoundPrimaryBuffer->lpVtbl->SetFormat(gpDSoundPrimaryBuffer, &tPrimaryFormat);
     if (hResultDSCall < 0) {
       szErrorMsg = SOUND_GetDirectSoundErrorString(hResultDSCall);
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: %s returned on failed SetFormat", szErrorMsg);
-      gpDSoundPrimaryBuffer->Release();
+      gpDSoundPrimaryBuffer->lpVtbl->Release(gpDSoundPrimaryBuffer);
       SOUND_ShutdownDirectSound();
       return;
     }
@@ -338,10 +341,10 @@ void __stdcall SOUND_InitDirectSound() {
       tEaxBufferDesc.lpwfxFormat = &tSecondaryFormat;
       ULONG nEAXSupport;
       if (!gnSoundQualityMode) {
-        if (gpDirectSound->CreateSoundBuffer(&tEaxBufferDesc, (void**)&gpEAXInterface2, nullptr) >= 0
-            && gpEAXInterface2->QueryInterface((GUID*)&gIID_IDirectSound3DBuffer, (void**)&gpEAXInterface1) >= 0
-            && gpEAXInterface1->QueryInterface((GUID*)&gIID_IKsPropertySet, (void**)&gpDirectSoundEAXInterface) >= 0
-            && gpDirectSoundEAXInterface->QuerySupport(gEAXPropertyGuid_Reserved2, 1, &nEAXSupport) >= 0
+        if (gpDirectSound->lpVtbl->CreateSoundBuffer(gpDirectSound, &tEaxBufferDesc, (void**)&gpEAXInterface2, nullptr) >= 0
+            && gpEAXInterface2->lpVtbl->QueryInterface(gpEAXInterface2, (GUID*)&gIID_IDirectSound3DBuffer, (void**)&gpEAXInterface1) >= 0
+            && gpEAXInterface1->lpVtbl->QueryInterface(gpEAXInterface1, (GUID*)&gIID_IKsPropertySet, (void**)&gpDirectSoundEAXInterface) >= 0
+            && gpDirectSoundEAXInterface->lpVtbl->QuerySupport(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 1, &nEAXSupport) >= 0
             && (nEAXSupport & 3) == 3
             && SOUND_ToggleEAXEnvironmentPreset(2)) {
           gnSoundQualityMode = 2;
@@ -350,10 +353,10 @@ void __stdcall SOUND_InitDirectSound() {
         }
       }
       if (!gnSoundQualityMode) {
-        if (gpDirectSound->CreateSoundBuffer(&tEaxBufferDesc, (void**)&gpEAXInterface2, nullptr) >= 0
-            && gpEAXInterface2->QueryInterface((GUID*)&gIID_IDirectSound3DBuffer, (void**)&gpEAXInterface1) >= 0
-            && gpEAXInterface1->QueryInterface((GUID*)&gIID_IKsPropertySet, (void**)&gpDirectSoundEAXInterface) >= 0
-            && gpDirectSoundEAXInterface->QuerySupport(gEAXPropertyGuid_Reserved1, 0, &nEAXSupport) >= 0
+        if (gpDirectSound->lpVtbl->CreateSoundBuffer(gpDirectSound, &tEaxBufferDesc, (void**)&gpEAXInterface2, nullptr) >= 0
+            && gpEAXInterface2->lpVtbl->QueryInterface(gpEAXInterface2, (GUID*)&gIID_IDirectSound3DBuffer, (void**)&gpEAXInterface1) >= 0
+            && gpEAXInterface1->lpVtbl->QueryInterface(gpEAXInterface1, (GUID*)&gIID_IKsPropertySet, (void**)&gpDirectSoundEAXInterface) >= 0
+            && gpDirectSoundEAXInterface->lpVtbl->QuerySupport(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved1, 0, &nEAXSupport) >= 0
             && (nEAXSupport & 3) == 3
             && SOUND_ToggleEAXEnvironmentPreset(1)) {
           gnSoundQualityMode = 1;
@@ -371,9 +374,9 @@ void __stdcall SOUND_InitDirectSound() {
     DSBCAPS sPrimaryBufferCaps;
     memset(&sPrimaryBufferCaps, 0, sizeof(sPrimaryBufferCaps));
     sPrimaryBufferCaps.dwSize = sizeof(sPrimaryBufferCaps);
-    gpDSoundPrimaryBuffer->GetCaps(&sPrimaryBufferCaps);
+    gpDSoundPrimaryBuffer->lpVtbl->GetCaps(gpDSoundPrimaryBuffer, &sPrimaryBufferCaps);
     Src::D2SoundSmp::SOUNDSMP_ClearBuffer(gpDSoundPrimaryBuffer, 0, sPrimaryBufferCaps.dwBufferBytes);
-    gpDSoundPrimaryBuffer->Play(0, 0, 1);
+    gpDSoundPrimaryBuffer->lpVtbl->Play(gpDSoundPrimaryBuffer, 0, 0, 1);
     Src::D2SoundSmp::SOUNDSMP_CreateSoundThread();
     SOUND_InitMusicBuffer(gbSoundInBackground);
     Src::D2SoundFast::SOUND_LoadRegistrySettings();

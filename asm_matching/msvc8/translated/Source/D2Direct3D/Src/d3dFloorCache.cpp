@@ -113,7 +113,7 @@ void __fastcall D3DFLOOR_SetPalette(D3DFloorCacheStrc * pCache, void * pPalette)
     for (int nNodeIndex = 0; nNodeIndex < pCache->nMaxNodes - 1; nNodeIndex++) {
       D3DFloorCacheNodeStrc* pNode = &pCache->pNodeBuffer[nNodeIndex];
       if (pNode->pSurface) {
-        DWORD nResult = pNode->pSurface->SetPalette((IDirectDrawPalette*)pPalette);
+        DWORD nResult = pNode->pSurface->lpVtbl->SetPalette(pNode->pSurface, (IDirectDrawPalette*)pPalette);
         if (nResult) {
           Renderer::DIRECTD3D_LogError("SetPalette (floor surface)", nResult);
           return;
@@ -435,10 +435,10 @@ void __stdcall D3D_RenderBinkVideoFrame() {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
-    HRESULT dwHResult = g_pD3DSurfaceBackbuffer->Lock(nullptr, &dwSurfDescSize, 0x21, nullptr);
+    HRESULT dwHResult = g_pD3DSurfaceBackbuffer->lpVtbl->Lock(g_pD3DSurfaceBackbuffer, nullptr, &dwSurfDescSize, 0x21, nullptr);
     if (!dwHResult) {
       BinkCopyToBuffer(gpBinkVideoD3D, dwSurfDescSize.lpSurface, dwSurfDescSize.lPitch, gpBinkVideoD3D->Height, gnD3DBinkVideoXOffset, gnD3DBinkVideoYOffset, gnBinkDDSurfaceType);
-      g_pD3DSurfaceBackbuffer->Unlock(nullptr);
+      g_pD3DSurfaceBackbuffer->lpVtbl->Unlock(g_pD3DSurfaceBackbuffer, nullptr);
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&RENDERER_SelectedRendererCore->sLock);

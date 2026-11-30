@@ -423,7 +423,7 @@ static int32_t SFILE_GetStreamPosition(D2StormAudioStreamRec * pStream) {
     __frame0_t __frame0;
     __frame0.nPosition = 0;
     __frame0.nPosHigh = 0;
-    HRESULT nBufOffset = pStream->pStream->GetCurrentPosition(&__frame0.nPosition, (DWORD*)&__frame0.nPosHigh);
+    HRESULT nBufOffset = pStream->pStream->lpVtbl->GetCurrentPosition(pStream->pStream, &__frame0.nPosition, (DWORD*)&__frame0.nPosHigh);
     if (nBufOffset < 0) {
       return -1;
     }
@@ -448,7 +448,7 @@ static void SFILE_HandleAsyncReadError(D2StormAsyncOpStrc * pAsyncOp) {
     D2StormAudioStreamRec* pParentStream;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
     void** ppLockedBuffer = &pAsyncOp->pChunkWritePtr;
-    HRESULT nResult = pAsyncOp->pStream->Lock(pAsyncOp->nStreamPos, gnSFileWaveStreamBufferSize, ppLockedBuffer, (DWORD*)&nBytesRead, nullptr, nullptr, 0);
+    HRESULT nResult = pAsyncOp->pStream->lpVtbl->Lock(pAsyncOp->pStream, pAsyncOp->nStreamPos, gnSFileWaveStreamBufferSize, ppLockedBuffer, (DWORD*)&nBytesRead, nullptr, nullptr, 0);
     if (nResult >= 0 && nBytesRead == gnSFileWaveStreamBufferSize) {
       IDirectSoundBuffer* This;
       nCopyBytes = nBytesRead;
@@ -461,7 +461,7 @@ static void SFILE_HandleAsyncReadError(D2StormAsyncOpStrc * pAsyncOp) {
         SMem::SMemFill((void*)((char*)*ppLockedBuffer + nCopyBytes), nBytesRead - nCopyBytes, pAsyncOp->pParentStream->bIs16Bit);
       }
 
-      pAsyncOp->pStream->Unlock(*ppLockedBuffer, nBytesRead, nullptr, 0);
+      pAsyncOp->pStream->lpVtbl->Unlock(pAsyncOp->pStream, *ppLockedBuffer, nBytesRead, nullptr, 0);
       pAsyncOp->pParentStream->nBytePos = nBytesRead - pAsyncOp->pParentStream->nDataChunkOffset + pAsyncOp->nFilePos;
       pParentStream = pAsyncOp->pParentStream;
       if (pParentStream->nBytePos > pParentStream->nDataChunkSize) {
@@ -479,7 +479,7 @@ static void SFILE_HandleAsyncReadError(D2StormAsyncOpStrc * pAsyncOp) {
         }
         if (pAsyncOp->nBytesToRead - pParentStream->nDataChunkOffset + pAsyncOp->nFilePos >= nCopyBytes) {
           This = pAsyncOp->pParentStream->pStream;
-          This->Play(0, 0, 1);
+          This->lpVtbl->Play(This, 0, 0, 1);
           pAsyncOp->pParentStream->nStreamType = 2;
         }
       }
@@ -2770,10 +2770,10 @@ BOOL __stdcall SFileDdaGetVolume(D2MPQFileStrc * hFile, int32_t * plVolume, int3
       do {
         if (pStream->pMpqFile == hFile) {
           if (pStream->lVolume == 0x7fffffff) {
-            pStream->pStream->GetVolume((LONG*)&pStream->lVolume);
+            pStream->pStream->lpVtbl->GetVolume(pStream->pStream, (LONG*)&pStream->lVolume);
           }
           if (pStream->lPan == 0x7fffffff) {
-            pStream->pStream->GetPan((LONG*)&pStream->lPan);
+            pStream->pStream->lpVtbl->GetPan(pStream->pStream, (LONG*)&pStream->lPan);
           }
           if (plVolume) {
             *plVolume = pStream->lVolume;
@@ -2809,11 +2809,11 @@ BOOL __stdcall SFileDdaSetVolume(D2MPQFileStrc * hFile, int32_t lVolume, int32_t
         if (pStream->pMpqFile == hFile) {
           if (lVolume != 0x7fffffff && lVolume != pStream->lVolume) {
             pStream->lVolume = lVolume;
-            pStream->pStream->SetVolume(lVolume);
+            pStream->pStream->lpVtbl->SetVolume(pStream->pStream, lVolume);
           }
           if (lPan != 0x7fffffff && lPan != pStream->lPan) {
             pStream->lPan = lPan;
-            pStream->pStream->SetPan(lPan);
+            pStream->pStream->lpVtbl->SetPan(pStream->pStream, lPan);
           }
 
           /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
@@ -4106,7 +4106,7 @@ AUDIOSTREAM::~AUDIOSTREAM() {
       Storm::Source::SMem::SMemFree(pFile, "delete", -1, 0);
     }
     if (pStream && bAllocatedStream) {
-      pStream->Release();
+      pStream->lpVtbl->Release(pStream);
     }
 }
 
@@ -4240,10 +4240,10 @@ void __stdcall SFILE_CheckAudioStreams() {
               }
 
               uSlotC.pChunkBuffer = 0;
-              nStreamWriteResult = pRequest->pStream->Lock(pRequest->nWritePos, nBytesToRead, (void**)&uSlotC, (DWORD*)&nBytesToRead, nullptr, nullptr, 0);
+              nStreamWriteResult = pRequest->pStream->lpVtbl->Lock(pRequest->pStream, pRequest->nWritePos, nBytesToRead, (void**)&uSlotC, (DWORD*)&nBytesToRead, nullptr, nullptr, 0);
               if (nStreamWriteResult >= 0) {
                 SMem::SMemFill(uSlotC.pChunkBuffer, nBytesToRead, pRequest->bIs16Bit);
-                pRequest->pStream->Unlock(uSlotC.pChunkBuffer, nBytesToRead, nullptr, 0);
+                pRequest->pStream->lpVtbl->Unlock(pRequest->pStream, uSlotC.pChunkBuffer, nBytesToRead, nullptr, 0);
                 pRequest->nBytePos += nBytesToRead;
                 pRequest->nBytesPastEnd += nBytesToRead;
                 pRequest->nWritePos += nBytesToRead;
@@ -4258,7 +4258,7 @@ void __stdcall SFILE_CheckAudioStreams() {
             goto service_stream;
           }
 
-          pRequest->pStream->Stop();
+          pRequest->pStream->lpVtbl->Stop(pRequest->pStream);
           pRequest->nStreamType = 4;
           nChunkSize = gnSFileWaveStreamBufferSize;
         }
@@ -4764,7 +4764,7 @@ DWORD __stdcall SFILE_CdThreadProc(void * lpThreadParam) {
               pDVar2 = gpCurrentAsyncIORequest;
             } else {
               if (pDVar2->nBytesToRead) {
-                pDVar2->pStream->Stop();
+                pDVar2->pStream->lpVtbl->Stop(pDVar2->pStream);
                 pDVar2 = gpCurrentAsyncIORequest;
                 if (gpCurrentAsyncIORequest->pParentStream) {
                   gpCurrentAsyncIORequest->pParentStream->nStreamType = 4;
@@ -5439,16 +5439,16 @@ BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, ui
 
                 __frame0.sDsBufferDesc.pWaveFormatEx = &wFormatTag;
                 __frame0.sDsBufferDesc.pDsBufferBytes = dwBufferBytes;
-                g_pDirectSound->CreateSoundBuffer(&__frame0.sDsBufferDesc.nDsBufferDescSize, (void**)&lpDSB, nullptr);
+                g_pDirectSound->lpVtbl->CreateSoundBuffer(g_pDirectSound, &__frame0.sDsBufferDesc.nDsBufferDescSize, (void**)&lpDSB, nullptr);
                 if (!lpDSB) {
                   return 0;
                 }
               }
               if (lVolume && lVolume != 0x7fffffff) {
-                lpDSB->SetVolume(lVolume);
+                lpDSB->lpVtbl->SetVolume(lpDSB, lVolume);
               }
               if (lPan && lPan != 0x7fffffff) {
-                lpDSB->SetPan(lPan);
+                lpDSB->lpVtbl->SetPan(lpDSB, lPan);
               }
 
               /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
@@ -5471,7 +5471,7 @@ BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, ui
               pAudioStreamRec->nRefCount = 1;
               pAudioStreamRec->bIs16Bit = wFormatTag.wBitsPerSample == 8 ? 0x80 : 0;
               hFile->nRefCount++;
-              lpDSB->SetCurrentPosition(0);
+              lpDSB->lpVtbl->SetCurrentPosition(lpDSB, 0);
               /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pFile->bStreamActive = 1;
               LeaveCriticalSection(&lpCriticalSection_00779068);
               SFILE_CreateCdThread();

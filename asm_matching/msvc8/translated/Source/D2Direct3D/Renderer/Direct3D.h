@@ -471,6 +471,12 @@ typedef HRESULT (__stdcall *QueryInterface)(struct IDirectDraw * This, IID * rii
 typedef ULONG (__stdcall *Release)(struct IDirectDraw * This);
 #endif
 
+struct IDirect3DTexture2Vtbl;
+struct IDirect3DVertexBufferVtbl;
+struct IDirect3DViewport3Vtbl;
+struct IDirectDraw1Vtbl;
+struct IDirectDrawGammaControlVtbl;
+struct IDirectDrawSurface7Vtbl;
 
 // Data types
 #ifndef D2_DEFINED_D2D3DDisplayModeStrc
@@ -655,220 +661,436 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct DDSURFACEDESC2 {
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_DEFINED_DDSURFACEDESC2
-#ifndef D2_DEFINED_IDirect3DInterface7
-#define D2_DEFINED_IDirect3DInterface7
-struct IDirect3DInterface7 {
-    /* 0x00 */ virtual HRESULT __stdcall QueryInterface(void *, void * *) = 0;
-    /* 0x04 */ virtual ULONG __stdcall AddRef() = 0;
-    /* 0x08 */ virtual ULONG __stdcall Release() = 0;
-    /* 0x0C */ virtual HRESULT __stdcall EnumDevices(void *, LPVOID) = 0;
-    /* 0x10 */ virtual HRESULT __stdcall CreateLight(void * *, struct IUnknown *) = 0;
-    /* 0x14 */ virtual HRESULT __stdcall CreateMaterial(void * *, struct IUnknown *) = 0;
-    /* 0x18 */ virtual HRESULT __stdcall CreateViewport(struct IDirect3DViewport3 * *, struct IUnknown *) = 0;
-    /* 0x1C */ virtual HRESULT __stdcall FindDevice(void *, void *) = 0;
-    /* 0x20 */ virtual HRESULT __stdcall CreateDevice(void *, struct IDirectDrawSurface7 *, struct IDirect3DDevice * *, struct IUnknown *) = 0;
-    /* 0x24 */ virtual HRESULT __stdcall CreateVertexBuffer(void *, struct IDirect3DVertexBuffer * *, DWORD, struct IUnknown *) = 0;
-    /* 0x28 */ virtual HRESULT __stdcall EnumZBufferFormats(void *, void *, LPVOID) = 0;
-    /* 0x2C */ virtual HRESULT __stdcall EvictManagedTextures() = 0;
+#ifndef D2_DEFINED_Direct3D7Vtable
+#define D2_DEFINED_Direct3D7Vtable
+struct Direct3D7Vtable {
+    /* 0x00 */ HRESULT (__stdcall *QueryInterface)(struct IDirect3DInterface7 *, void *, void * *);
+    /* 0x04 */ ULONG (__stdcall *AddRef)(struct IDirect3DInterface7 *);
+    /* 0x08 */ ULONG (__stdcall *Release)(struct IDirect3DInterface7 *);
+    /* 0x0C */ HRESULT (__stdcall *EnumDevices)(struct IDirect3DInterface7 *, void *, LPVOID);
+    /* 0x10 */ HRESULT (__stdcall *CreateLight)(struct IDirect3DInterface7 *, void * *, struct IUnknown *);
+    /* 0x14 */ HRESULT (__stdcall *CreateMaterial)(struct IDirect3DInterface7 *, void * *, struct IUnknown *);
+    /* 0x18 */ HRESULT (__stdcall *CreateViewport)(struct IDirect3DInterface7 *, struct IDirect3DViewport3 * *, struct IUnknown *);
+    /* 0x1C */ HRESULT (__stdcall *FindDevice)(struct IDirect3DInterface7 *, void *, void *);
+    /* 0x20 */ HRESULT (__stdcall *CreateDevice)(struct IDirect3DInterface7 *, void *, struct IDirectDrawSurface7 *, struct IDirect3DDevice * *, struct IUnknown *);
+    /* 0x24 */ HRESULT (__stdcall *CreateVertexBuffer)(struct IDirect3DInterface7 *, void *, struct IDirect3DVertexBuffer * *, DWORD, struct IUnknown *);
+    /* 0x28 */ HRESULT (__stdcall *EnumZBufferFormats)(struct IDirect3DInterface7 *, void *, void *, LPVOID);
+    /* 0x2C */ HRESULT (__stdcall *EvictManagedTextures)(struct IDirect3DInterface7 *);
+    /* 0x30 */ uint8_t field_0x30;
+    /* 0x31 */ uint8_t field_0x31;
+    /* 0x32 */ uint8_t field_0x32;
+    /* 0x33 */ uint8_t field_0x33;
+    /* 0x34 */ uint8_t field_0x34;
+    /* 0x35 */ uint8_t field_0x35;
+    /* 0x36 */ uint8_t field_0x36;
+    /* 0x37 */ uint8_t field_0x37;
+    /* 0x38 */ uint8_t field_0x38;
+    /* 0x39 */ uint8_t field_0x39;
+    /* 0x3A */ uint8_t field_0x3a;
+    /* 0x3B */ uint8_t field_0x3b;
+    /* 0x3C */ uint8_t field_0x3c;
+    /* 0x3D */ uint8_t field_0x3d;
+    /* 0x3E */ uint8_t field_0x3e;
+    /* 0x3F */ uint8_t field_0x3f;
+    /* 0x40 */ uint8_t field_0x40;
+    /* 0x41 */ uint8_t field_0x41;
+    /* 0x42 */ uint8_t field_0x42;
+    /* 0x43 */ uint8_t field_0x43;
+    /* 0x44 */ uint8_t field_0x44;
+    /* 0x45 */ uint8_t field_0x45;
+    /* 0x46 */ uint8_t field_0x46;
+    /* 0x47 */ uint8_t field_0x47;
+    /* 0x48 */ uint8_t field_0x48;
+    /* 0x49 */ uint8_t field_0x49;
+    /* 0x4A */ uint8_t field_0x4a;
+    /* 0x4B */ uint8_t field_0x4b;
+    /* 0x4C */ uint8_t field_0x4c;
+    /* 0x4D */ uint8_t field_0x4d;
+    /* 0x4E */ uint8_t field_0x4e;
+    /* 0x4F */ uint8_t field_0x4f;
+    /* 0x50 */ uint8_t field_0x50;
+    /* 0x51 */ uint8_t field_0x51;
+    /* 0x52 */ uint8_t field_0x52;
+    /* 0x53 */ uint8_t field_0x53;
+    /* 0x54 */ uint8_t field_0x54;
+    /* 0x55 */ uint8_t field_0x55;
+    /* 0x56 */ uint8_t field_0x56;
+    /* 0x57 */ uint8_t field_0x57;
+    /* 0x58 */ uint8_t field_0x58;
+    /* 0x59 */ uint8_t field_0x59;
+    /* 0x5A */ uint8_t field_0x5a;
+    /* 0x5B */ uint8_t field_0x5b;
+    /* 0x5C */ uint8_t field_0x5c;
+    /* 0x5D */ uint8_t field_0x5d;
+    /* 0x5E */ uint8_t field_0x5e;
+    /* 0x5F */ uint8_t field_0x5f;
+    /* 0x60 */ uint8_t field_0x60;
+    /* 0x61 */ uint8_t field_0x61;
+    /* 0x62 */ uint8_t field_0x62;
+    /* 0x63 */ uint8_t field_0x63;
+    /* 0x64 */ uint8_t field_0x64;
+    /* 0x65 */ uint8_t field_0x65;
+    /* 0x66 */ uint8_t field_0x66;
+    /* 0x67 */ uint8_t field_0x67;
+    /* 0x68 */ uint8_t field_0x68;
+    /* 0x69 */ uint8_t field_0x69;
+    /* 0x6A */ uint8_t field_0x6a;
+    /* 0x6B */ uint8_t field_0x6b;
+    /* 0x6C */ uint8_t field_0x6c;
+    /* 0x6D */ uint8_t field_0x6d;
+    /* 0x6E */ uint8_t field_0x6e;
+    /* 0x6F */ uint8_t field_0x6f;
+    /* 0x70 */ uint8_t field_0x70;
+    /* 0x71 */ uint8_t field_0x71;
+    /* 0x72 */ uint8_t field_0x72;
+    /* 0x73 */ uint8_t field_0x73;
+    /* 0x74 */ uint8_t field_0x74;
+    /* 0x75 */ uint8_t field_0x75;
+    /* 0x76 */ uint8_t field_0x76;
+    /* 0x77 */ uint8_t field_0x77;
+    /* 0x78 */ uint8_t field_0x78;
+    /* 0x79 */ uint8_t field_0x79;
+    /* 0x7A */ uint8_t field_0x7a;
+    /* 0x7B */ uint8_t field_0x7b;
+    /* 0x7C */ uint8_t field_0x7c;
+    /* 0x7D */ uint8_t field_0x7d;
+    /* 0x7E */ uint8_t field_0x7e;
+    /* 0x7F */ uint8_t field_0x7f;
+    /* 0x80 */ uint8_t field_0x80;
+    /* 0x81 */ uint8_t field_0x81;
+    /* 0x82 */ uint8_t field_0x82;
+    /* 0x83 */ uint8_t field_0x83;
+    /* 0x84 */ uint8_t field_0x84;
+    /* 0x85 */ uint8_t field_0x85;
+    /* 0x86 */ uint8_t field_0x86;
+    /* 0x87 */ uint8_t field_0x87;
+    /* 0x88 */ uint8_t field_0x88;
+    /* 0x89 */ uint8_t field_0x89;
+    /* 0x8A */ uint8_t field_0x8a;
+    /* 0x8B */ uint8_t field_0x8b;
+    /* 0x8C */ uint8_t field_0x8c;
+    /* 0x8D */ uint8_t field_0x8d;
+    /* 0x8E */ uint8_t field_0x8e;
+    /* 0x8F */ uint8_t field_0x8f;
+    /* 0x90 */ uint8_t field_0x90;
+    /* 0x91 */ uint8_t field_0x91;
+    /* 0x92 */ uint8_t field_0x92;
+    /* 0x93 */ uint8_t field_0x93;
+    /* 0x94 */ uint8_t field_0x94;
+    /* 0x95 */ uint8_t field_0x95;
+    /* 0x96 */ uint8_t field_0x96;
+    /* 0x97 */ uint8_t field_0x97;
+    /* 0x98 */ uint8_t field_0x98;
+    /* 0x99 */ uint8_t field_0x99;
+    /* 0x9A */ uint8_t field_0x9a;
+    /* 0x9B */ uint8_t field_0x9b;
+    /* 0x9C */ uint8_t field_0x9c;
+    /* 0x9D */ uint8_t field_0x9d;
+    /* 0x9E */ uint8_t field_0x9e;
+    /* 0x9F */ uint8_t field_0x9f;
+    /* 0xA0 */ uint8_t field_0xa0;
+    /* 0xA1 */ uint8_t field_0xa1;
+    /* 0xA2 */ uint8_t field_0xa2;
+    /* 0xA3 */ uint8_t field_0xa3;
+    /* 0xA4 */ uint8_t field_0xa4;
+    /* 0xA5 */ uint8_t field_0xa5;
+    /* 0xA6 */ uint8_t field_0xa6;
+    /* 0xA7 */ uint8_t field_0xa7;
+    /* 0xA8 */ uint8_t field_0xa8;
+    /* 0xA9 */ uint8_t field_0xa9;
+    /* 0xAA */ uint8_t field_0xaa;
+    /* 0xAB */ uint8_t field_0xab;
+    /* 0xAC */ uint8_t field_0xac;
+    /* 0xAD */ uint8_t field_0xad;
+    /* 0xAE */ uint8_t field_0xae;
+    /* 0xAF */ uint8_t field_0xaf;
+    /* 0xB0 */ uint8_t field_0xb0;
+    /* 0xB1 */ uint8_t field_0xb1;
+    /* 0xB2 */ uint8_t field_0xb2;
+    /* 0xB3 */ uint8_t field_0xb3;
+    /* 0xB4 */ uint8_t field_0xb4;
+    /* 0xB5 */ uint8_t field_0xb5;
+    /* 0xB6 */ uint8_t field_0xb6;
+    /* 0xB7 */ uint8_t field_0xb7;
+    /* 0xB8 */ uint8_t field_0xb8;
+    /* 0xB9 */ uint8_t field_0xb9;
+    /* 0xBA */ uint8_t field_0xba;
+    /* 0xBB */ uint8_t field_0xbb;
+    /* 0xBC */ uint8_t field_0xbc;
+    /* 0xBD */ uint8_t field_0xbd;
+    /* 0xBE */ uint8_t field_0xbe;
+    /* 0xBF */ uint8_t field_0xbf;
+    /* 0xC0 */ uint8_t field_0xc0;
+    /* 0xC1 */ uint8_t field_0xc1;
+    /* 0xC2 */ uint8_t field_0xc2;
+    /* 0xC3 */ uint8_t field_0xc3;
+    /* 0xC4 */ uint8_t field_0xc4;
+    /* 0xC5 */ uint8_t field_0xc5;
+    /* 0xC6 */ uint8_t field_0xc6;
+    /* 0xC7 */ uint8_t field_0xc7;
 };
-#endif // D2_DEFINED_IDirect3DInterface7
+
+#endif // D2_DEFINED_Direct3D7Vtable
+#ifndef D2_DEFINED_Direct3DDevice7Vtable
+#define D2_DEFINED_Direct3DDevice7Vtable
+struct Direct3DDevice7Vtable {
+    /* 0x00 */ HRESULT (__stdcall *QueryInterface)(void *, GUID *, void * *);
+    /* 0x04 */ ULONG (__stdcall *AddRef)(void *);
+    /* 0x08 */ ULONG (__stdcall *Release)(void *);
+    /* 0x0C */ HRESULT (__stdcall *GetCaps)(void *, void *, void *);
+    /* 0x10 */ uint8_t ** field4;
+    /* 0x14 */ HRESULT (__stdcall *AddViewport)(void *, void *);
+    /* 0x18 */ uint8_t ** field6;
+    /* 0x1C */ uint8_t ** field7;
+    /* 0x20 */ HRESULT (__stdcall *EnumTextureFormats)(void *, D3DEnumPixelFormatsCallback, DWORD *);
+    /* 0x24 */ HRESULT (__stdcall *BeginScene)(void *);
+    /* 0x28 */ HRESULT (__stdcall *EndScene)(void *);
+    /* 0x2C */ uint8_t ** field11;
+    /* 0x30 */ HRESULT (__stdcall *SetCurrentViewport)(void *, void *);
+    /* 0x34 */ uint8_t ** field13;
+    /* 0x38 */ uint8_t ** field14;
+    /* 0x3C */ uint8_t ** field15;
+    /* 0x40 */ uint8_t ** field16;
+    /* 0x44 */ uint8_t ** field17;
+    /* 0x48 */ uint8_t ** field18;
+    /* 0x4C */ uint8_t ** field19;
+    /* 0x50 */ uint8_t ** field20;
+    /* 0x54 */ uint8_t ** field21;
+    /* 0x58 */ HRESULT (__stdcall *SetRenderState)(void *, DWORD, DWORD);
+    /* 0x5C */ uint8_t ** field23;
+    /* 0x60 */ uint8_t ** field24;
+    /* 0x64 */ uint8_t ** field25;
+    /* 0x68 */ uint8_t ** field26;
+    /* 0x6C */ uint8_t ** field27;
+    /* 0x70 */ HRESULT (__stdcall *DrawPrimitive)(void *, DWORD, DWORD, void *, DWORD, DWORD);
+    /* 0x74 */ HRESULT (__stdcall *DrawIndexedPrimitive)(void *, DWORD, DWORD, void *, DWORD, WORD *, DWORD, DWORD);
+    /* 0x78 */ uint8_t ** field30;
+    /* 0x7C */ uint8_t ** field31;
+    /* 0x80 */ uint8_t ** field32;
+    /* 0x84 */ uint8_t ** field33;
+    /* 0x88 */ HRESULT (__stdcall *DrawPrimitiveVB)(void *, DWORD, void *, DWORD, DWORD, DWORD);
+    /* 0x8C */ HRESULT (__stdcall *DrawIndexedPrimitiveVB)(void *, DWORD, void *, WORD *, DWORD, DWORD);
+    /* 0x90 */ uint8_t ** field36;
+    /* 0x94 */ uint8_t ** field37;
+    /* 0x98 */ HRESULT (__stdcall *SetTexture)(void *, DWORD, void *);
+    /* 0x9C */ uint8_t ** field39;
+    /* 0xA0 */ HRESULT (__stdcall *SetTextureStageState)(void *, DWORD, DWORD, DWORD);
+    /* 0xA4 */ uint8_t ** field41;
+    /* 0xA8 */ uint8_t ** field42;
+    /* 0xAC */ uint8_t ** field43;
+    /* 0xB0 */ uint8_t ** field44;
+    /* 0xB4 */ uint8_t ** field45;
+    /* 0xB8 */ uint8_t ** field46;
+    /* 0xBC */ uint8_t ** field47;
+    /* 0xC0 */ uint8_t ** field48;
+    /* 0xC4 */ uint8_t ** field49;
+};
+
+#endif // D2_DEFINED_Direct3DDevice7Vtable
 #ifndef D2_DEFINED_IDirect3DDevice
 #define D2_DEFINED_IDirect3DDevice
 struct IDirect3DDevice {
-    /* 0x00 */ virtual HRESULT __stdcall QueryInterface(GUID *, void * *) = 0;
-    /* 0x04 */ virtual ULONG __stdcall AddRef() = 0;
-    /* 0x08 */ virtual ULONG __stdcall Release() = 0;
-    /* 0x0C */ virtual HRESULT __stdcall GetCaps(void *, void *) = 0;
-    /* 0x10 */ virtual HRESULT __stdcall field4() = 0; // signature not recovered
-    /* 0x14 */ virtual HRESULT __stdcall AddViewport(void *) = 0;
-    /* 0x18 */ virtual HRESULT __stdcall field6() = 0; // signature not recovered
-    /* 0x1C */ virtual HRESULT __stdcall field7() = 0; // signature not recovered
-    /* 0x20 */ virtual HRESULT __stdcall EnumTextureFormats(D3DEnumPixelFormatsCallback, DWORD *) = 0;
-    /* 0x24 */ virtual HRESULT __stdcall BeginScene() = 0;
-    /* 0x28 */ virtual HRESULT __stdcall EndScene() = 0;
-    /* 0x2C */ virtual HRESULT __stdcall field11() = 0; // signature not recovered
-    /* 0x30 */ virtual HRESULT __stdcall SetCurrentViewport(void *) = 0;
-    /* 0x34 */ virtual HRESULT __stdcall field13() = 0; // signature not recovered
-    /* 0x38 */ virtual HRESULT __stdcall field14() = 0; // signature not recovered
-    /* 0x3C */ virtual HRESULT __stdcall field15() = 0; // signature not recovered
-    /* 0x40 */ virtual HRESULT __stdcall field16() = 0; // signature not recovered
-    /* 0x44 */ virtual HRESULT __stdcall field17() = 0; // signature not recovered
-    /* 0x48 */ virtual HRESULT __stdcall field18() = 0; // signature not recovered
-    /* 0x4C */ virtual HRESULT __stdcall field19() = 0; // signature not recovered
-    /* 0x50 */ virtual HRESULT __stdcall field20() = 0; // signature not recovered
-    /* 0x54 */ virtual HRESULT __stdcall field21() = 0; // signature not recovered
-    /* 0x58 */ virtual HRESULT __stdcall SetRenderState(DWORD, DWORD) = 0;
-    /* 0x5C */ virtual HRESULT __stdcall field23() = 0; // signature not recovered
-    /* 0x60 */ virtual HRESULT __stdcall field24() = 0; // signature not recovered
-    /* 0x64 */ virtual HRESULT __stdcall field25() = 0; // signature not recovered
-    /* 0x68 */ virtual HRESULT __stdcall field26() = 0; // signature not recovered
-    /* 0x6C */ virtual HRESULT __stdcall field27() = 0; // signature not recovered
-    /* 0x70 */ virtual HRESULT __stdcall DrawPrimitive(DWORD, DWORD, void *, DWORD, DWORD) = 0;
-    /* 0x74 */ virtual HRESULT __stdcall DrawIndexedPrimitive(DWORD, DWORD, void *, DWORD, WORD *, DWORD, DWORD) = 0;
-    /* 0x78 */ virtual HRESULT __stdcall field30() = 0; // signature not recovered
-    /* 0x7C */ virtual HRESULT __stdcall field31() = 0; // signature not recovered
-    /* 0x80 */ virtual HRESULT __stdcall field32() = 0; // signature not recovered
-    /* 0x84 */ virtual HRESULT __stdcall field33() = 0; // signature not recovered
-    /* 0x88 */ virtual HRESULT __stdcall DrawPrimitiveVB(DWORD, void *, DWORD, DWORD, DWORD) = 0;
-    /* 0x8C */ virtual HRESULT __stdcall DrawIndexedPrimitiveVB(DWORD, void *, WORD *, DWORD, DWORD) = 0;
-    /* 0x90 */ virtual HRESULT __stdcall field36() = 0; // signature not recovered
-    /* 0x94 */ virtual HRESULT __stdcall field37() = 0; // signature not recovered
-    /* 0x98 */ virtual HRESULT __stdcall SetTexture(DWORD, void *) = 0;
-    /* 0x9C */ virtual HRESULT __stdcall field39() = 0; // signature not recovered
-    /* 0xA0 */ virtual HRESULT __stdcall SetTextureStageState(DWORD, DWORD, DWORD) = 0;
-    /* 0xA4 */ virtual HRESULT __stdcall field41() = 0; // signature not recovered
-    /* 0xA8 */ virtual HRESULT __stdcall field42() = 0; // signature not recovered
-    /* 0xAC */ virtual HRESULT __stdcall field43() = 0; // signature not recovered
-    /* 0xB0 */ virtual HRESULT __stdcall field44() = 0; // signature not recovered
-    /* 0xB4 */ virtual HRESULT __stdcall field45() = 0; // signature not recovered
-    /* 0xB8 */ virtual HRESULT __stdcall field46() = 0; // signature not recovered
-    /* 0xBC */ virtual HRESULT __stdcall field47() = 0; // signature not recovered
-    /* 0xC0 */ virtual HRESULT __stdcall field48() = 0; // signature not recovered
-    /* 0xC4 */ virtual HRESULT __stdcall field49() = 0; // signature not recovered
+    /* 0x00 */ struct Direct3DDevice7Vtable * lpVtbl;
 };
+
 #endif // D2_DEFINED_IDirect3DDevice
+#ifndef D2_DEFINED_IDirect3DInterface7
+#define D2_DEFINED_IDirect3DInterface7
+struct IDirect3DInterface7 {
+    /* 0x00 */ struct Direct3D7Vtable * lpVtbl;
+};
+
+#endif // D2_DEFINED_IDirect3DInterface7
 #ifndef D2_DEFINED_IDirect3DTexture2
 #define D2_DEFINED_IDirect3DTexture2
 struct IDirect3DTexture2 {
-    /* 0x00 */ virtual HRESULT __stdcall QueryInterface(GUID *, void * *) = 0;
-    /* 0x04 */ virtual ULONG __stdcall AddRef() = 0;
-    /* 0x08 */ virtual ULONG __stdcall Release() = 0;
-    /* 0x0C */ virtual HRESULT __stdcall GetHandle(struct IDirect3DDevice *, DWORD *) = 0;
-    /* 0x10 */ virtual HRESULT __stdcall PaletteChanged(DWORD, DWORD) = 0;
-    /* 0x14 */ virtual HRESULT __stdcall Load(void *) = 0; // Load(This, lpD3DTextureSrc)
+    /* 0x00 */ struct IDirect3DTexture2Vtbl * lpVtbl;
 };
+
 #endif // D2_DEFINED_IDirect3DTexture2
+#ifndef D2_DEFINED_IDirect3DTexture2Vtbl
+#define D2_DEFINED_IDirect3DTexture2Vtbl
+struct IDirect3DTexture2Vtbl {
+    /* 0x00 */ HRESULT (__stdcall *QueryInterface)(void *, GUID *, void * *);
+    /* 0x04 */ ULONG (__stdcall *AddRef)(void *);
+    /* 0x08 */ ULONG (__stdcall *Release)(void *);
+    /* 0x0C */ HRESULT (__stdcall *GetHandle)(struct IDirect3DTexture2 *, struct IDirect3DDevice *, DWORD *);
+    /* 0x10 */ HRESULT (__stdcall *PaletteChanged)(struct IDirect3DTexture2 *, DWORD, DWORD);
+    /* 0x14 */ HRESULT (__stdcall *Load)(void *, void *); // Load(This, lpD3DTextureSrc)
+};
+
+#endif // D2_DEFINED_IDirect3DTexture2Vtbl
 #ifndef D2_DEFINED_IDirect3DVertexBuffer
 #define D2_DEFINED_IDirect3DVertexBuffer
 struct IDirect3DVertexBuffer {
-    /* 0x00 */ virtual HRESULT __stdcall QueryInterface(GUID *, void * *) = 0;
-    /* 0x04 */ virtual ULONG __stdcall AddRef() = 0;
-    /* 0x08 */ virtual ULONG __stdcall Release() = 0;
-    /* 0x0C */ virtual HRESULT __stdcall Lock(DWORD, void * *, DWORD *) = 0; // dwFlags, out data ptr, out size
-    /* 0x10 */ virtual HRESULT __stdcall Unlock() = 0;
-    /* 0x14 */ virtual HRESULT __stdcall ProcessVertices() = 0; // signature not recovered
-    /* 0x18 */ virtual HRESULT __stdcall GetVertexBufferDesc() = 0; // signature not recovered
-    /* 0x1C */ virtual HRESULT __stdcall Optimize() = 0; // signature not recovered
+    /* 0x00 */ struct IDirect3DVertexBufferVtbl * lpVtbl;
 };
+
 #endif // D2_DEFINED_IDirect3DVertexBuffer
+#ifndef D2_DEFINED_IDirect3DVertexBufferVtbl
+#define D2_DEFINED_IDirect3DVertexBufferVtbl
+struct IDirect3DVertexBufferVtbl {
+    /* 0x00 */ HRESULT (__stdcall *QueryInterface)(void *, GUID *, void * *);
+    /* 0x04 */ ULONG (__stdcall *AddRef)(void *);
+    /* 0x08 */ ULONG (__stdcall *Release)(void *);
+    /* 0x0C */ HRESULT (__stdcall *Lock)(void *, DWORD, void * *, DWORD *); // dwFlags, out data ptr, out size
+    /* 0x10 */ HRESULT (__stdcall *Unlock)(void *);
+    /* 0x14 */ uint8_t * * ProcessVertices;
+    /* 0x18 */ uint8_t * * GetVertexBufferDesc;
+    /* 0x1C */ uint8_t * * Optimize;
+};
+
+#endif // D2_DEFINED_IDirect3DVertexBufferVtbl
 #ifndef D2_DEFINED_IDirect3DViewport3
 #define D2_DEFINED_IDirect3DViewport3
 struct IDirect3DViewport3 {
-    /* 0x00 */ virtual HRESULT __stdcall QueryInterface(GUID *, void * *) = 0;
-    /* 0x04 */ virtual ULONG __stdcall AddRef() = 0;
-    /* 0x08 */ virtual ULONG __stdcall Release() = 0;
-    /* 0x0C */ virtual HRESULT __stdcall Initialize() = 0; // signature not recovered
-    /* 0x10 */ virtual HRESULT __stdcall GetViewport() = 0; // signature not recovered
-    /* 0x14 */ virtual HRESULT __stdcall SetViewport() = 0; // signature not recovered
-    /* 0x18 */ virtual HRESULT __stdcall TransformVertices() = 0; // signature not recovered
-    /* 0x1C */ virtual HRESULT __stdcall LightElements() = 0; // signature not recovered
-    /* 0x20 */ virtual HRESULT __stdcall SetBackground() = 0; // signature not recovered
-    /* 0x24 */ virtual HRESULT __stdcall GetBackground() = 0; // signature not recovered
-    /* 0x28 */ virtual HRESULT __stdcall SetBackgroundDepth() = 0; // signature not recovered
-    /* 0x2C */ virtual HRESULT __stdcall GetBackgroundDepth() = 0; // signature not recovered
-    /* 0x30 */ virtual HRESULT __stdcall Clear() = 0; // signature not recovered
-    /* 0x34 */ virtual HRESULT __stdcall AddLight() = 0; // signature not recovered
-    /* 0x38 */ virtual HRESULT __stdcall DeleteLight() = 0; // signature not recovered
-    /* 0x3C */ virtual HRESULT __stdcall NextLight() = 0; // signature not recovered
-    /* 0x40 */ virtual HRESULT __stdcall GetViewport2() = 0; // signature not recovered
-    /* 0x44 */ virtual HRESULT __stdcall SetViewport2(void *) = 0;
-    /* 0x48 */ virtual HRESULT __stdcall SetBackgroundDepth2() = 0; // signature not recovered
-    /* 0x4C */ virtual HRESULT __stdcall GetBackgroundDepth2() = 0; // signature not recovered
-    /* 0x50 */ virtual HRESULT __stdcall Clear2(DWORD, void *, DWORD, DWORD, float, DWORD) = 0;
+    /* 0x00 */ struct IDirect3DViewport3Vtbl * lpVtbl;
 };
+
 #endif // D2_DEFINED_IDirect3DViewport3
+#ifndef D2_DEFINED_IDirect3DViewport3Vtbl
+#define D2_DEFINED_IDirect3DViewport3Vtbl
+struct IDirect3DViewport3Vtbl {
+    /* 0x00 */ HRESULT (__stdcall *QueryInterface)(void *, GUID *, void * *);
+    /* 0x04 */ ULONG (__stdcall *AddRef)(void *);
+    /* 0x08 */ ULONG (__stdcall *Release)(void *);
+    /* 0x0C */ uint8_t ** Initialize;
+    /* 0x10 */ uint8_t ** GetViewport;
+    /* 0x14 */ uint8_t ** SetViewport;
+    /* 0x18 */ uint8_t ** TransformVertices;
+    /* 0x1C */ uint8_t ** LightElements;
+    /* 0x20 */ uint8_t ** SetBackground;
+    /* 0x24 */ uint8_t ** GetBackground;
+    /* 0x28 */ uint8_t ** SetBackgroundDepth;
+    /* 0x2C */ uint8_t ** GetBackgroundDepth;
+    /* 0x30 */ uint8_t ** Clear;
+    /* 0x34 */ uint8_t ** AddLight;
+    /* 0x38 */ uint8_t ** DeleteLight;
+    /* 0x3C */ uint8_t ** NextLight;
+    /* 0x40 */ uint8_t ** GetViewport2;
+    /* 0x44 */ HRESULT (__stdcall *SetViewport2)(void *, void *);
+    /* 0x48 */ uint8_t ** SetBackgroundDepth2;
+    /* 0x4C */ uint8_t ** GetBackgroundDepth2;
+    /* 0x50 */ HRESULT (__stdcall *Clear2)(void *, DWORD, void *, DWORD, DWORD, float, DWORD);
+};
+
+#endif // D2_DEFINED_IDirect3DViewport3Vtbl
 #ifndef D2_DEFINED_IDirectDraw1
 #define D2_DEFINED_IDirectDraw1
 struct IDirectDraw1 {
-    /* 0x00 */ virtual HRESULT __stdcall QueryInterface(IID *, LPVOID *) = 0;
-    /* 0x04 */ virtual ULONG __stdcall AddRef() = 0;
-    /* 0x08 */ virtual ULONG __stdcall Release() = 0;
-    /* 0x0C */ virtual HRESULT __stdcall Compact() = 0;
-    /* 0x10 */ virtual HRESULT __stdcall CreateClipper(DWORD, void * *, struct IUnknown *) = 0;
-    /* 0x14 */ virtual HRESULT __stdcall CreatePalette(DWORD, PALETTEENTRY *, struct IDirectDrawPalette * *, struct IUnknown *) = 0;
-    /* 0x18 */ virtual HRESULT __stdcall CreateSurface(void *, void * *, void *) = 0;
-    /* 0x1C */ virtual HRESULT __stdcall DuplicateSurface(struct IDirectDrawSurface1 *, struct IDirectDrawSurface1 * *) = 0;
-    /* 0x20 */ virtual HRESULT __stdcall EnumDisplayModes(DWORD, void *, void *, void *) = 0;
-    /* 0x24 */ virtual HRESULT __stdcall EnumSurfaces(DWORD, struct DDSURFACEDESC *, LPVOID, void *) = 0;
-    /* 0x28 */ virtual HRESULT __stdcall FlipToGDISurface() = 0;
-    /* 0x2C */ virtual HRESULT __stdcall GetCaps(void *, void *) = 0;
-    /* 0x30 */ virtual HRESULT __stdcall GetDisplayMode(struct DDSURFACEDESC *) = 0;
-    /* 0x34 */ virtual HRESULT __stdcall GetFourCCCodes(DWORD *, DWORD *) = 0;
-    /* 0x38 */ virtual HRESULT __stdcall GetGDISurface(struct IDirectDrawSurface1 * *) = 0;
-    /* 0x3C */ virtual HRESULT __stdcall GetMonitorFrequency(DWORD *) = 0;
-    /* 0x40 */ virtual HRESULT __stdcall GetScanLine(DWORD *) = 0;
-    /* 0x44 */ virtual HRESULT __stdcall GetVerticalBlankStatus(BOOL *) = 0;
-    /* 0x48 */ virtual HRESULT __stdcall Initialize(void *) = 0;
-    /* 0x4C */ virtual HRESULT __stdcall RestoreDisplayMode() = 0;
-    /* 0x50 */ virtual HRESULT __stdcall SetCooperativeLevel(HWND, DWORD) = 0;
-    /* 0x54 */ virtual HRESULT __stdcall SetDisplayMode(DWORD, DWORD, DWORD) = 0;
-    /* 0x58 */ virtual HRESULT __stdcall WaitForVerticalBlank(DWORD, HANDLE) = 0;
+    /* 0x00 */ struct IDirectDraw1Vtbl * lpVtbl;
 };
+
 #endif // D2_DEFINED_IDirectDraw1
+#ifndef D2_DEFINED_IDirectDraw1Vtbl
+#define D2_DEFINED_IDirectDraw1Vtbl
+struct IDirectDraw1Vtbl {
+    /* 0x00 */ HRESULT (__stdcall *QueryInterface)(struct IDirectDraw *, IID *, LPVOID *);
+    /* 0x04 */ ULONG (__stdcall *AddRef)(struct IDirectDraw *);
+    /* 0x08 */ ULONG (__stdcall *Release)(struct IDirectDraw *);
+    /* 0x0C */ HRESULT (__stdcall *Compact)(struct IDirectDraw1 *);
+    /* 0x10 */ HRESULT (__stdcall *CreateClipper)(struct IDirectDraw1 *, DWORD, void * *, struct IUnknown *);
+    /* 0x14 */ HRESULT (__stdcall *CreatePalette)(struct IDirectDraw1 *, DWORD, PALETTEENTRY *, struct IDirectDrawPalette * *, struct IUnknown *);
+    /* 0x18 */ HRESULT (__stdcall *CreateSurface)(void *, void *, void * *, void *);
+    /* 0x1C */ HRESULT (__stdcall *DuplicateSurface)(struct IDirectDraw1 *, struct IDirectDrawSurface1 *, struct IDirectDrawSurface1 * *);
+    /* 0x20 */ HRESULT (__stdcall *EnumDisplayModes)(void *, DWORD, void *, void *, void *);
+    /* 0x24 */ HRESULT (__stdcall *EnumSurfaces)(struct IDirectDraw1 *, DWORD, struct DDSURFACEDESC *, LPVOID, void *);
+    /* 0x28 */ HRESULT (__stdcall *FlipToGDISurface)(struct IDirectDraw1 *);
+    /* 0x2C */ HRESULT (__stdcall *GetCaps)(void *, void *, void *);
+    /* 0x30 */ HRESULT (__stdcall *GetDisplayMode)(struct IDirectDraw1 *, struct DDSURFACEDESC *);
+    /* 0x34 */ HRESULT (__stdcall *GetFourCCCodes)(struct IDirectDraw1 *, DWORD *, DWORD *);
+    /* 0x38 */ HRESULT (__stdcall *GetGDISurface)(struct IDirectDraw1 *, struct IDirectDrawSurface1 * *);
+    /* 0x3C */ HRESULT (__stdcall *GetMonitorFrequency)(struct IDirectDraw1 *, DWORD *);
+    /* 0x40 */ HRESULT (__stdcall *GetScanLine)(struct IDirectDraw1 *, DWORD *);
+    /* 0x44 */ HRESULT (__stdcall *GetVerticalBlankStatus)(struct IDirectDraw1 *, BOOL *);
+    /* 0x48 */ HRESULT (__stdcall *Initialize)(struct IDirectDraw1 *, void *);
+    /* 0x4C */ HRESULT (__stdcall *RestoreDisplayMode)(struct IDirectDraw1 *);
+    /* 0x50 */ HRESULT (__stdcall *SetCooperativeLevel)(void *, HWND, DWORD);
+    /* 0x54 */ HRESULT (__stdcall *SetDisplayMode)(void *, DWORD, DWORD, DWORD);
+    /* 0x58 */ HRESULT (__stdcall *WaitForVerticalBlank)(struct IDirectDraw1 *, DWORD, HANDLE);
+};
+
+#endif // D2_DEFINED_IDirectDraw1Vtbl
 #ifndef D2_DEFINED_IDirectDrawGammaControl
 #define D2_DEFINED_IDirectDrawGammaControl
 struct IDirectDrawGammaControl {
-    /* 0x00 */ virtual HRESULT __stdcall QueryInterface(GUID *, void * *) = 0;
-    /* 0x04 */ virtual ULONG __stdcall AddRef() = 0;
-    /* 0x08 */ virtual ULONG __stdcall Release() = 0;
-    /* 0x0C */ virtual HRESULT __stdcall GetGammaRamp(DWORD, void *) = 0;
-    /* 0x10 */ virtual HRESULT __stdcall SetGammaRamp(DWORD, void *) = 0;
+    /* 0x00 */ struct IDirectDrawGammaControlVtbl * lpVtbl;
 };
+
 #endif // D2_DEFINED_IDirectDrawGammaControl
+#ifndef D2_DEFINED_IDirectDrawGammaControlVtbl
+#define D2_DEFINED_IDirectDrawGammaControlVtbl
+struct IDirectDrawGammaControlVtbl {
+    /* 0x00 */ HRESULT (__stdcall *QueryInterface)(void *, GUID *, void * *);
+    /* 0x04 */ ULONG (__stdcall *AddRef)(void *);
+    /* 0x08 */ ULONG (__stdcall *Release)(void *);
+    /* 0x0C */ HRESULT (__stdcall *GetGammaRamp)(void *, DWORD, void *);
+    /* 0x10 */ HRESULT (__stdcall *SetGammaRamp)(void *, DWORD, void *);
+};
+
+#endif // D2_DEFINED_IDirectDrawGammaControlVtbl
 #ifndef D2_DEFINED_IDirectDrawSurface7
 #define D2_DEFINED_IDirectDrawSurface7
 struct IDirectDrawSurface7 {
-    /* 0x00 */ virtual HRESULT __stdcall QueryInterface(GUID *, void * *) = 0;
-    /* 0x04 */ virtual ULONG __stdcall AddRef() = 0;
-    /* 0x08 */ virtual ULONG __stdcall Release() = 0;
-    /* 0x0C */ virtual HRESULT __stdcall AddAttachedSurface(struct IDirectDrawSurface7 *) = 0;
-    /* 0x10 */ virtual HRESULT __stdcall AddOverlayDirtyRect(RECT *) = 0;
-    /* 0x14 */ virtual HRESULT __stdcall Blt(RECT *, struct IDirectDrawSurface7 *, RECT *, DWORD, void *) = 0;
-    /* 0x18 */ virtual HRESULT __stdcall BltBatch(void *, DWORD, DWORD) = 0;
-    /* 0x1C */ virtual HRESULT __stdcall BltFast(DWORD, DWORD, struct IDirectDrawSurface7 *, RECT *, DWORD) = 0;
-    /* 0x20 */ virtual HRESULT __stdcall DeleteAttachedSurface(DWORD, struct IDirectDrawSurface7 *) = 0;
-    /* 0x24 */ virtual HRESULT __stdcall EnumAttachedSurfaces(LPVOID, void *) = 0;
-    /* 0x28 */ virtual HRESULT __stdcall EnumOverlayZOrders(DWORD, LPVOID, void *) = 0;
-    /* 0x2C */ virtual HRESULT __stdcall Flip(void *, DWORD) = 0;
-    /* 0x30 */ virtual HRESULT __stdcall GetAttachedSurface(void *, void * *) = 0;
-    /* 0x34 */ virtual HRESULT __stdcall GetBltStatus(DWORD) = 0;
-    /* 0x38 */ virtual HRESULT __stdcall GetCaps(void *) = 0;
-    /* 0x3C */ virtual HRESULT __stdcall GetClipper(void * *) = 0;
-    /* 0x40 */ virtual HRESULT __stdcall GetColorKey(DWORD, void *) = 0;
-    /* 0x44 */ virtual HRESULT __stdcall GetDC(HDC *) = 0;
-    /* 0x48 */ virtual HRESULT __stdcall GetFlipStatus(DWORD) = 0;
-    /* 0x4C */ virtual HRESULT __stdcall GetOverlayPosition(long *, long *) = 0;
-    /* 0x50 */ virtual HRESULT __stdcall GetPalette(struct IDirectDrawPalette * *) = 0;
-    /* 0x54 */ virtual HRESULT __stdcall GetPixelFormat(void *) = 0;
-    /* 0x58 */ virtual HRESULT __stdcall GetSurfaceDesc(struct DDSURFACEDESC2 *) = 0;
-    /* 0x5C */ virtual HRESULT __stdcall Initialize(void *, struct DDSURFACEDESC2 *) = 0;
-    /* 0x60 */ virtual HRESULT __stdcall IsLost() = 0;
-    /* 0x64 */ virtual HRESULT __stdcall Lock(void *, struct DDSURFACEDESC2 *, DWORD, void *) = 0;
-    /* 0x68 */ virtual HRESULT __stdcall ReleaseDC(HDC) = 0;
-    /* 0x6C */ virtual HRESULT __stdcall Restore() = 0;
-    /* 0x70 */ virtual HRESULT __stdcall SetClipper(void *) = 0;
-    /* 0x74 */ virtual HRESULT __stdcall SetColorKey(DWORD, void *) = 0;
-    /* 0x78 */ virtual HRESULT __stdcall SetOverlayPosition(long, long) = 0;
-    /* 0x7C */ virtual HRESULT __stdcall SetPalette(struct IDirectDrawPalette *) = 0;
-    /* 0x80 */ virtual HRESULT __stdcall Unlock(void *) = 0;
-    /* 0x84 */ virtual HRESULT __stdcall UpdateOverlay(RECT *, struct IDirectDrawSurface7 *, RECT *, DWORD, void *) = 0;
-    /* 0x88 */ virtual HRESULT __stdcall UpdateOverlayDisplay(DWORD) = 0;
-    /* 0x8C */ virtual HRESULT __stdcall UpdateOverlayZOrder(DWORD, struct IDirectDrawSurface7 *) = 0;
-    /* 0x90 */ virtual HRESULT __stdcall GetDDInterface(LPVOID *) = 0;
-    /* 0x94 */ virtual HRESULT __stdcall PageLock(DWORD) = 0;
-    /* 0x98 */ virtual HRESULT __stdcall PageUnlock(DWORD) = 0;
-    /* 0x9C */ virtual HRESULT __stdcall SetSurfaceDesc(struct DDSURFACEDESC2 *, DWORD) = 0;
-    /* 0xA0 */ virtual HRESULT __stdcall SetPrivateData(void *, LPVOID, DWORD, DWORD) = 0;
-    /* 0xA4 */ virtual HRESULT __stdcall GetPrivateData(void *, LPVOID, DWORD *) = 0;
-    /* 0xA8 */ virtual HRESULT __stdcall FreePrivateData(void *) = 0;
-    /* 0xAC */ virtual HRESULT __stdcall GetUniquenessValue(DWORD *) = 0;
-    /* 0xB0 */ virtual HRESULT __stdcall ChangeUniquenessValue() = 0;
-    /* 0xB4 */ virtual HRESULT __stdcall SetPriority(DWORD) = 0;
-    /* 0xB8 */ virtual HRESULT __stdcall GetPriority(DWORD *) = 0;
-    /* 0xBC */ virtual HRESULT __stdcall SetLOD(DWORD) = 0;
-    /* 0xC0 */ virtual HRESULT __stdcall GetLOD(DWORD *) = 0;
+    /* 0x00 */ struct IDirectDrawSurface7Vtbl * lpVtbl;
 };
+
 #endif // D2_DEFINED_IDirectDrawSurface7
+#ifndef D2_DEFINED_IDirectDrawSurface7Vtbl
+#define D2_DEFINED_IDirectDrawSurface7Vtbl
+struct IDirectDrawSurface7Vtbl {
+    /* 0x00 */ HRESULT (__stdcall *QueryInterface)(void *, GUID *, void * *);
+    /* 0x04 */ ULONG (__stdcall *AddRef)(void *);
+    /* 0x08 */ ULONG (__stdcall *Release)(void *);
+    /* 0x0C */ HRESULT (__stdcall *AddAttachedSurface)(struct IDirectDrawSurface7 *, struct IDirectDrawSurface7 *);
+    /* 0x10 */ HRESULT (__stdcall *AddOverlayDirtyRect)(struct IDirectDrawSurface7 *, RECT *);
+    /* 0x14 */ HRESULT (__stdcall *Blt)(struct IDirectDrawSurface7 *, RECT *, struct IDirectDrawSurface7 *, RECT *, DWORD, void *);
+    /* 0x18 */ HRESULT (__stdcall *BltBatch)(struct IDirectDrawSurface7 *, void *, DWORD, DWORD);
+    /* 0x1C */ HRESULT (__stdcall *BltFast)(struct IDirectDrawSurface7 *, DWORD, DWORD, struct IDirectDrawSurface7 *, RECT *, DWORD);
+    /* 0x20 */ HRESULT (__stdcall *DeleteAttachedSurface)(struct IDirectDrawSurface7 *, DWORD, struct IDirectDrawSurface7 *);
+    /* 0x24 */ HRESULT (__stdcall *EnumAttachedSurfaces)(struct IDirectDrawSurface7 *, LPVOID, void *);
+    /* 0x28 */ HRESULT (__stdcall *EnumOverlayZOrders)(struct IDirectDrawSurface7 *, DWORD, LPVOID, void *);
+    /* 0x2C */ HRESULT (__stdcall *Flip)(void *, void *, DWORD);
+    /* 0x30 */ HRESULT (__stdcall *GetAttachedSurface)(void *, void *, void * *);
+    /* 0x34 */ HRESULT (__stdcall *GetBltStatus)(struct IDirectDrawSurface7 *, DWORD);
+    /* 0x38 */ HRESULT (__stdcall *GetCaps)(struct IDirectDrawSurface7 *, void *);
+    /* 0x3C */ HRESULT (__stdcall *GetClipper)(struct IDirectDrawSurface7 *, void * *);
+    /* 0x40 */ HRESULT (__stdcall *GetColorKey)(struct IDirectDrawSurface7 *, DWORD, void *);
+    /* 0x44 */ HRESULT (__stdcall *GetDC)(struct IDirectDrawSurface7 *, HDC *);
+    /* 0x48 */ HRESULT (__stdcall *GetFlipStatus)(struct IDirectDrawSurface7 *, DWORD);
+    /* 0x4C */ HRESULT (__stdcall *GetOverlayPosition)(struct IDirectDrawSurface7 *, long *, long *);
+    /* 0x50 */ HRESULT (__stdcall *GetPalette)(struct IDirectDrawSurface7 *, struct IDirectDrawPalette * *);
+    /* 0x54 */ HRESULT (__stdcall *GetPixelFormat)(struct IDirectDrawSurface7 *, void *);
+    /* 0x58 */ HRESULT (__stdcall *GetSurfaceDesc)(struct IDirectDrawSurface7 *, struct DDSURFACEDESC2 *);
+    /* 0x5C */ HRESULT (__stdcall *Initialize)(struct IDirectDrawSurface7 *, void *, struct DDSURFACEDESC2 *);
+    /* 0x60 */ HRESULT (__stdcall *IsLost)(struct IDirectDrawSurface7 *);
+    /* 0x64 */ HRESULT (__stdcall *Lock)(void *, void *, struct DDSURFACEDESC2 *, DWORD, void *);
+    /* 0x68 */ HRESULT (__stdcall *ReleaseDC)(struct IDirectDrawSurface7 *, HDC);
+    /* 0x6C */ HRESULT (__stdcall *Restore)(struct IDirectDrawSurface7 *);
+    /* 0x70 */ HRESULT (__stdcall *SetClipper)(struct IDirectDrawSurface7 *, void *);
+    /* 0x74 */ HRESULT (__stdcall *SetColorKey)(struct IDirectDrawSurface7 *, DWORD, void *);
+    /* 0x78 */ HRESULT (__stdcall *SetOverlayPosition)(struct IDirectDrawSurface7 *, long, long);
+    /* 0x7C */ HRESULT (__stdcall *SetPalette)(struct IDirectDrawSurface7 *, struct IDirectDrawPalette *);
+    /* 0x80 */ HRESULT (__stdcall *Unlock)(void *, void *);
+    /* 0x84 */ HRESULT (__stdcall *UpdateOverlay)(struct IDirectDrawSurface7 *, RECT *, struct IDirectDrawSurface7 *, RECT *, DWORD, void *);
+    /* 0x88 */ HRESULT (__stdcall *UpdateOverlayDisplay)(struct IDirectDrawSurface7 *, DWORD);
+    /* 0x8C */ HRESULT (__stdcall *UpdateOverlayZOrder)(struct IDirectDrawSurface7 *, DWORD, struct IDirectDrawSurface7 *);
+    /* 0x90 */ HRESULT (__stdcall *GetDDInterface)(struct IDirectDrawSurface7 *, LPVOID *);
+    /* 0x94 */ HRESULT (__stdcall *PageLock)(struct IDirectDrawSurface7 *, DWORD);
+    /* 0x98 */ HRESULT (__stdcall *PageUnlock)(struct IDirectDrawSurface7 *, DWORD);
+    /* 0x9C */ HRESULT (__stdcall *SetSurfaceDesc)(struct IDirectDrawSurface7 *, struct DDSURFACEDESC2 *, DWORD);
+    /* 0xA0 */ HRESULT (__stdcall *SetPrivateData)(struct IDirectDrawSurface7 *, void *, LPVOID, DWORD, DWORD);
+    /* 0xA4 */ HRESULT (__stdcall *GetPrivateData)(struct IDirectDrawSurface7 *, void *, LPVOID, DWORD *);
+    /* 0xA8 */ HRESULT (__stdcall *FreePrivateData)(struct IDirectDrawSurface7 *, void *);
+    /* 0xAC */ HRESULT (__stdcall *GetUniquenessValue)(struct IDirectDrawSurface7 *, DWORD *);
+    /* 0xB0 */ HRESULT (__stdcall *ChangeUniquenessValue)(struct IDirectDrawSurface7 *);
+    /* 0xB4 */ HRESULT (__stdcall *SetPriority)(struct IDirectDrawSurface7 *, DWORD);
+    /* 0xB8 */ HRESULT (__stdcall *GetPriority)(struct IDirectDrawSurface7 *, DWORD *);
+    /* 0xBC */ HRESULT (__stdcall *SetLOD)(struct IDirectDrawSurface7 *, DWORD);
+    /* 0xC0 */ HRESULT (__stdcall *GetLOD)(struct IDirectDrawSurface7 *, DWORD *);
+};
+
+#endif // D2_DEFINED_IDirectDrawSurface7Vtbl
 #ifndef D2_DEFINED_D2D3DDeviceSlotStrc
 #define D2_DEFINED_D2D3DDeviceSlotStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2D3DDeviceSlotStrc {
