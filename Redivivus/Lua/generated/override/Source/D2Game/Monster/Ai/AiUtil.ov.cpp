@@ -125,7 +125,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(8593, "D2Game.Monster.AI.MONSTERAI_ValidateSwitchTarget", ::D2Game::Monster::AI::d2lua_ov_8593, 2, "nppwnw", "D2UnitStrc|int|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(8594, "D2Game.Monster.AI.MONSTERAI_FindSwitchAiTarget", ::D2Game::Monster::AI::d2lua_ov_8594, 2, "nnnpppw", "D2UnitStrc|int|SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(8595, "D2Game.Monster.AI.MONSTERAI_FindBestTarget", ::D2Game::Monster::AI::d2lua_ov_8595, 2, "wpwppp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2AiGeneralStrc|int32_t|BOOL"),
-    D2LUA_OV(8596, "D2Game.Monster.AI.FindTargetAndDistance", ::D2Game::Monster::AI::d2lua_ov_8596, 2, "wpwpp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|uint32_t|BOOL"),
+    D2LUA_OV(8596, "D2Game.Monster.AI.FindTargetAndDistance", ::D2Game::Monster::AI::d2lua_ov_8596, 2, "wpwpp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|int32_t|BOOL"),
     D2LUA_OV(8597, "D2Game.Monster.AI.MONSTERAI_ApplyTerrorToMonster", ::D2Game::Monster::AI::d2lua_ov_8597, 2, "vpwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

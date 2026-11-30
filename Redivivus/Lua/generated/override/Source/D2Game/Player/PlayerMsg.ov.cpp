@@ -296,7 +296,7 @@ D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x5F_SyncPosition", ::D2Game::PLAYE
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x60_WeaponSwap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9315, "npwpn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.MERC_SwapEquippedItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9316, "nwwpw");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.EquipOrUnequipMercItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9317, "nwnwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.MERC_CanEquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9318, "vwpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.MERC_CanEquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9318, "nwpww");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x61_MercEquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9319, "npwpn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x63_ItemToBeltAuto", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9320, "npwpn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x66_WardenResponse_ReturnOk", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9321, "npwpn");
@@ -447,7 +447,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9315, "D2Game.PLAYER.PlayerMsg.SCMD_0x60_WeaponSwap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9315, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x60_WeaponSwap"),
     D2LUA_OV(9316, "D2Game.PLAYER.PlayerMsg.MERC_SwapEquippedItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9316, 2, "nwwpw", "D2UnitStrc|D2UnitStrc|SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(9317, "D2Game.PLAYER.PlayerMsg.EquipOrUnequipMercItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9317, 2, "nwnwp", "D2UnitStrc|D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(9318, "D2Game.PLAYER.PlayerMsg.MERC_CanEquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9318, 2, "vwpww", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9318, "D2Game.PLAYER.PlayerMsg.MERC_CanEquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9318, 2, "nwpww", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(9319, "D2Game.PLAYER.PlayerMsg.SCMD_0x61_MercEquipItem", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9319, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x61_MercEquipItem"),
     D2LUA_OV(9320, "D2Game.PLAYER.PlayerMsg.SCMD_0x63_ItemToBeltAuto", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9320, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x63_ItemToBeltAuto"),
     D2LUA_OV(9321, "D2Game.PLAYER.PlayerMsg.PLRMSG_Cmd0x66_WardenResponse_ReturnOk", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_9321, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x66_WardenStub"),
