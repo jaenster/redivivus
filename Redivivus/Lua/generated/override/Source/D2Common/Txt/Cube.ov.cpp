@@ -47,8 +47,8 @@ D2LUA_OV_CHECK("D2Common.Txt.Cube.FIELDTBLS_AllocPlayerData_NoOp_Unref_00663740"
 D2LUA_OV_CHECK("D2Common.Txt.Cube.TXT_GetCharTemplateTxtRecordCount", ::D2Common::Txt::Cube::d2lua_ov_6723, "n");
 D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_PadItemCodeString", ::D2Common::Txt::Cube::d2lua_ov_6724, "vpp");
 D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_TokenizeAndParseInt", ::D2Common::Txt::Cube::d2lua_ov_6725, "npp");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_ParseInputItem", ::D2Common::Txt::Cube::d2lua_ov_6726, "vpp");
-D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_ParseOutputItem", ::D2Common::Txt::Cube::d2lua_ov_6727, "vpp");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_ParseInputItem", ::D2Common::Txt::Cube::d2lua_ov_6726, "npp");
+D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_ParseOutputItem", ::D2Common::Txt::Cube::d2lua_ov_6727, "npp");
 D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_ParseInputItemField", ::D2Common::Txt::Cube::d2lua_ov_6728, "vppnnnn");
 D2LUA_OV_CHECK("D2Common.Txt.Cube.CUBE_ParseOutputItemField", ::D2Common::Txt::Cube::d2lua_ov_6729, "vppnnnn");
 D2LUA_OV_CHECK("D2Common.Txt.Cube.DATATBLS_LinkerItemStatCost", ::D2Common::Txt::Cube::d2lua_ov_6730, "vppnnnn");
@@ -80,8 +80,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(6723, "D2Common.Txt.Cube.TXT_GetCharTemplateTxtRecordCount", ::D2Common::Txt::Cube::d2lua_ov_6723, 6, "n", ""),
     D2LUA_OV(6724, "D2Common.Txt.Cube.CUBE_PadItemCodeString", ::D2Common::Txt::Cube::d2lua_ov_6724, 6, "vpp", "char|char"),
     D2LUA_OV(6725, "D2Common.Txt.Cube.CUBE_TokenizeAndParseInt", ::D2Common::Txt::Cube::d2lua_ov_6725, 6, "npp", "char|char"),
-    D2LUA_OV(6726, "D2Common.Txt.Cube.CUBE_ParseInputItem", ::D2Common::Txt::Cube::d2lua_ov_6726, 6, "vpp", "char|D2CubeInputStrc"),
-    D2LUA_OV(6727, "D2Common.Txt.Cube.CUBE_ParseOutputItem", ::D2Common::Txt::Cube::d2lua_ov_6727, 6, "vpp", "D2CubeOutputStrc|char"),
+    D2LUA_OV(6726, "D2Common.Txt.Cube.CUBE_ParseInputItem", ::D2Common::Txt::Cube::d2lua_ov_6726, 6, "npp", "char|D2CubeInputStrc"),
+    D2LUA_OV(6727, "D2Common.Txt.Cube.CUBE_ParseOutputItem", ::D2Common::Txt::Cube::d2lua_ov_6727, 6, "npp", "D2CubeOutputStrc|char"),
     D2LUA_OV(6728, "D2Common.Txt.Cube.CUBE_ParseInputItemField", ::D2Common::Txt::Cube::d2lua_ov_6728, 6, "vppnnnn", "char|D2CubeMainTxt"),
     D2LUA_OV(6729, "D2Common.Txt.Cube.CUBE_ParseOutputItemField", ::D2Common::Txt::Cube::d2lua_ov_6729, 6, "vppnnnn", "char|D2CubeMainTxt"),
     D2LUA_OV(6730, "D2Common.Txt.Cube.DATATBLS_LinkerItemStatCost", ::D2Common::Txt::Cube::d2lua_ov_6730, 6, "vppnnnn", "char|int32_t"),

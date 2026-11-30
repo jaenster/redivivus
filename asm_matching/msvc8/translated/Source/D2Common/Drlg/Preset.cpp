@@ -574,6 +574,44 @@ void PRESET_LeaveCriticalSection_0096d610() {
     LeaveCriticalSection(&lpCriticalSection_0096d610);
 }
 
+static inline void DRLGPRESET_PadItemCode(char * pCode, const char * szText) {
+    if (!szText[0]) {
+      pCode[0] = ' ';
+      pCode[1] = ' ';
+      pCode[2] = ' ';
+      pCode[3] = ' ';
+      return;
+    }
+
+    pCode[0] = szText[0];
+    if (!szText[1]) {
+      pCode[1] = ' ';
+      pCode[2] = ' ';
+      pCode[3] = ' ';
+      return;
+    }
+
+    pCode[1] = szText[1];
+    if (!szText[2]) {
+      pCode[2] = ' ';
+      pCode[3] = ' ';
+      return;
+    }
+
+    pCode[2] = szText[2];
+    pCode[3] = ' ';
+}
+
+static inline BOOL DRLGPRESET_HasSubstGroups(D2DrlgFileStrc * pFile) {
+    switch (pFile->nAct) {
+      case 1:
+      case 2:
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
 // Parses DS1/preset file into D2DrlgFileStrc: loads DS1 blob, reads header/version, sets layer pointers, converts tile orientation for old versions, builds preset-unit list (monsters/objects/items), optional subst-groups and paths, and populates substitution group data when present.
 // @sourcefile .\DRLG\Preset.cpp
 // 1.14d mac: 0015e1f2
@@ -581,392 +619,248 @@ void __fastcall ParsePresetsOfDrlgFile(D2DrlgFileStrc * pFile, D2PoolManagerStrc
     // Static local variables (originally global data)
     static char * gpD2DrlgFileBuffer = (char*)"HDM"; D2_STATIC_GUARD(gpD2DrlgFileBuffer, "D2Common::Drlg::Preset::ParsePresetsOfDrlgFile::gpD2DrlgFileBuffer");
 
-    int nStrLen;
-    int nCharLower;
-    D2MonPresetTxt* pMonPresetTxt;
-    int32_t nClassId;
-    int32_t pDataCursor;
-    D2PresetUnitStrc* pPreset;
-    D2DrlgSubstGroupStrc* pSubstGroups;
-    D2MapAIStrc* pPathNodes;
-    D2PathPosStrc* pDVar2;
-    uint32_t* pMonStatCheck;
-    uint32_t* pCursor;
-    uint32_t i;
-    int* pPathEntry;
-    int32_t pClassId;
-    int32_t nPresetClassId;
-    int nUnitCount;
-    uint32_t nPresetCount;
-    int szItemCode;
-    int nWallLayerIdx;
-    uint8_t byPresetType;
-    uint32_t eCellUnitType;
-    uint32_t* pnPosY;
-    int nBuffer;
-    int nPcVar1;
-    int32_t nPcVar12;
-    int nBuffer2;
-    int32_t* pDs1File;
-    pDs1File = (int32_t*)D2Hell::D2FILE_AllocAndLoadD2File(pMemory, pBuffer, nullptr, ".\\DRLG\\Preset.cpp", 0x300);
-    pFile->pDS1File = pDs1File;
-    int32_t nDs1Version;
-    nDs1Version = *pDs1File;
-    pFile->nWidth = pDs1File[1];
-    uint32_t* pMonStatCursor;
-    pMonStatCursor = (uint32_t*)(pDs1File + 3);
-    uint32_t nActId;
-    nActId = 0;
-    pFile->nHeight = pDs1File[2];
-    if (nDs1Version >= 8) {
-      nActId = *pMonStatCursor;
-      pMonStatCursor = (uint32_t*)(pDs1File + 4);
-      if ((int)nActId > 4) {
-        nActId = 4;
+    int32_t* pData = (int32_t*)D2Hell::D2FILE_AllocAndLoadD2File(pMemory, pBuffer, nullptr, ".\\DRLG\\Preset.cpp", 0x300);
+    pFile->pDS1File = pData;
+    uint32_t nAct = 0;
+    int nVersion = *pData++;
+    pFile->nWidth = *pData++;
+    pFile->nHeight = *pData++;
+    if (nVersion >= 8) {
+      nAct = *pData++;
+      if ((int)nAct > 4) {
+        nAct = 4;
       }
     }
 
     pFile->nAct = 0;
-    if (nDs1Version >= 10) {
-      pFile->nAct = *pMonStatCursor;
-      pMonStatCursor++;
+    if (nVersion >= 10) {
+      pFile->nAct = *pData++;
     }
-    if (nDs1Version >= 3) {
-      i = *pMonStatCursor;
-      pMonStatCursor++;
-      if ((int)i > 0) {
-        do {
-          nStrLen = D2Hell::SSTR_StringLength((char*)pMonStatCursor);
-          i--;
-          pMonStatCursor = (uint32_t*)((char*)pMonStatCursor + (nStrLen + 1));
-        } while (i);
+
+    if (nVersion >= 3) {
+      int nFiles = *pData++;
+      for (int i = 0; i < nFiles; ++i) {
+        pData = (int32_t*)((char*)pData + D2Hell::SSTR_StringLength((char*)pData) + 1);
       }
     }
 
-    int eUnitType;
-    eUnitType = (pFile->nHeight + 1) * (pFile->nWidth + 1);
-    if (nDs1Version >= 0x9 && nDs1Version <= 0xd) {
-      pMonStatCursor += 2;
+    int nCells = (pFile->nWidth + 1) * (pFile->nHeight + 1);
+    if (nVersion >= 9 && nVersion <= 13) {
+      pData += 2;
     }
-    if (nDs1Version >= 4) {
-      void** ppLayer;
-      pMonStatCheck = pMonStatCursor + 1;
-      pFile->nWallLayers = *pMonStatCursor;
-      if (nDs1Version >= 0x10) {
-        pFile->nFloorLayers = *pMonStatCheck;
-        pMonStatCheck = pMonStatCursor + 2;
+
+    if (nVersion >= 4) {
+      pFile->nWallLayers = *pData++;
+      if (nVersion >= 16) {
+        pFile->nFloorLayers = *pData++;
       } else {
         pFile->nFloorLayers = 1;
       }
 
-      nStrLen = 0;
-      if (pFile->nWallLayers > 0) {
-        ppLayer = pFile->pTileTypeLayer;
-        do {
-          ppLayer[4] = pMonStatCheck;
-          *ppLayer = pMonStatCheck + eUnitType;
-          nStrLen++;
-          pMonStatCheck = pMonStatCheck + eUnitType + eUnitType;
-          ppLayer++;
-        } while (nStrLen < pFile->nWallLayers);
+      for (int i = 0; i < pFile->nWallLayers; ++i) {
+        pFile->pWallLayer[i] = pData;
+        pData += nCells;
+        pFile->pTileTypeLayer[i] = pData;
+        pData += nCells;
       }
 
-      nStrLen = 0;
-      if (pFile->nFloorLayers > 0) {
-        ppLayer = pFile->pFloorLayer;
-        do {
-          *ppLayer = pMonStatCheck;
-          nStrLen++;
-          pMonStatCheck += eUnitType;
-          ppLayer++;
-        } while (nStrLen < pFile->nFloorLayers);
+      for (int i = 0; i < pFile->nFloorLayers; ++i) {
+        pFile->pFloorLayer[i] = pData;
+        pData += nCells;
       }
     } else {
-      pFile->pWallLayer[0] = pMonStatCursor;
-      pMonStatCursor += eUnitType;
-      pFile->pFloorLayer[0] = pMonStatCursor;
-      pMonStatCursor += eUnitType;
-      pFile->pTileTypeLayer[0] = pMonStatCursor;
-      pFile->pSubstGroupTags = pMonStatCursor + eUnitType;
+      pFile->pWallLayer[0] = pData;
+      pData += nCells;
+      pFile->pFloorLayer[0] = pData;
+      pData += nCells;
+      pFile->pTileTypeLayer[0] = pData;
+      pData += nCells;
+      pFile->pSubstGroupTags = pData;
       pFile->nWallLayers = 1;
-      pMonStatCheck = pMonStatCursor + eUnitType + eUnitType;
+      pData += nCells;
     }
-    if (nDs1Version < 7) {
-      nWallLayerIdx = 0;
-      if (pFile->nWallLayers > 0) {
-        pBuffer = (char*)pFile->pTileTypeLayer;
-        do {
-          pPathEntry = *(int**)pBuffer;
-          if (eUnitType > 0) {
-            szItemCode = eUnitType;
-            do {
-              nStrLen = DrlgAnim::DRLGPRESET_MapTileType(*pPathEntry);
-              *pPathEntry = nStrLen;
-              pPathEntry++;
-              szItemCode--;
-            } while (szItemCode);
-          }
 
-          pBuffer += sizeof(*pFile->pTileTypeLayer);
-          nWallLayerIdx++;
-        } while (nWallLayerIdx < pFile->nWallLayers);
+    if (nVersion < 7) {
+      for (int i = 0; i < pFile->nWallLayers; ++i) {
+        int* pTileType = (int*)pFile->pTileTypeLayer[i];
+        for (int j = 0; j < nCells; ++j) {
+          *pTileType = DrlgAnim::DRLGPRESET_MapTileType(*pTileType);
+          ++pTileType;
+        }
       }
     }
 
-    pFile->pShadowLayer = pMonStatCheck;
-    uint32_t* pCursor2;
-    pCursor2 = pMonStatCheck + eUnitType;
-    if (pFile->nAct - 1U <= 1) {
-      pFile->pSubstGroupTags = pCursor2;
-      pCursor2 += eUnitType;
+    pFile->pShadowLayer = pData;
+    pData += nCells;
+    if (DRLGPRESET_HasSubstGroups(pFile)) {
+      pFile->pSubstGroupTags = pData;
+      pData += nCells;
     }
-    if (nDs1Version > 1) {
-      nUnitCount = *pCursor2;
-      pCursor2++;
-      pCursor = pCursor2;
-      if (nUnitCount > 0) {
-        do {
-          eUnitType = *pCursor;
-          pClassId = pCursor[1];
-          nWallLayerIdx = 0;
-          nBuffer = pClassId;
-          switch (eUnitType) {
-            case 1:
-              {
-                nWallLayerIdx = 1;
-                if (nDs1Version > 4) {
-                  nPresetCount = 0;
-                  pMonPresetTxt = DATATBLS::MonsterTbls::MONSTERTBLS_GetMonPresetRecord(nActId, (int*)&nPresetCount);
-                  if (pMonPresetTxt && nBuffer < (int)nPresetCount) {
-                    byPresetType = pMonPresetTxt[nBuffer].nType;
-                    nBuffer = (int)(uint32_t)pMonPresetTxt[nBuffer].wPlace;
-                    switch (byPresetType) {
-                      case 0:
-                        {
-                          nClassId = DATATBLS::MonsterTbls::MONSTERTBLS_GetSuperUniquesTxtCount();
-                          nBuffer += ITEMS::Items::sgptDataTable->nTxtMonStatsSize + nClassId;
-                          break;
-                        }
-                      case 2:
-                        {
-                          nBuffer += ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
-                          break;
-                        }
-                      default:
-                        {
-                          nBuffer = -1;
-                          break;
-                        }
-                      case 1:
-                        {
-                          break;
-                        }
-                    }
+
+    if (nVersion > 1) {
+      int nObjects = *pData++;
+      for (int i = 0; i < nObjects; ++i) {
+        int nType = *pData++;
+        int nIndex = *pData++;
+        int nMode = 0;
+        switch (nType) {
+          case 1:
+            nMode = 1;
+            if (nVersion > 4) {
+              int nRecords = 0;
+              D2MonPresetTxt* pMonPreset = DATATBLS::MonsterTbls::MONSTERTBLS_GetMonPresetRecord(nAct, &nRecords);
+              if (pMonPreset && nIndex < nRecords) {
+                uint8_t nPlace = pMonPreset[nIndex].nType;
+                nIndex = pMonPreset[nIndex].wPlace;
+                switch (nPlace) {
+                  case 0:
+                    nIndex += DATATBLS::MonsterTbls::MONSTERTBLS_GetSuperUniquesTxtCount();
+                    nIndex += ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+                    break;
+                  case 1:
+                    break;
+                  case 2:
+                    nIndex += ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+                    break;
+                  default:
+                    nIndex = -1;
+                    break;
+                }
+              }
+
+              if (nAct == 2) {
+                if (nIndex < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+                  if (nIndex == DATATBLS::MonsterTbls::CheckMonStatId(0x129)) {
+                    nIndex = 0x17e;
+                    nType = 2;
+                    nMode = 0;
+                  } else if (nIndex == DATATBLS::MonsterTbls::CheckMonStatId(0x16e)) {
+                    nIndex = 0x194;
+                    nType = 2;
+                    nMode = 0;
                   }
-
-                  pClassId = nBuffer;
-                  if (nActId == 2) {
-                    if (nBuffer < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-                      pDataCursor = DATATBLS::MonsterTbls::CheckMonStatId(0x129);
-                      if (pClassId == pDataCursor) {
-                        pClassId = 0x17e;
-                      } else {
-                        nPcVar12 = DATATBLS::MonsterTbls::CheckMonStatId(0x16e);
-                        if (pClassId != nPcVar12) {
-                          goto add_preset_unit;
-                        }
-
-                        pClassId = 0x194;
-                      }
-
-                      convert_to_object_preset:
-                      eUnitType = 2;
-                      nWallLayerIdx = 0;
-                      nPresetClassId = pClassId;
+                }
+              } else if (nAct == 4) {
+                if (nIndex < ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nIndex >= 0) {
+                  switch (nIndex) {
+                    case 0x202:
+                      nIndex = 0x1cd;
+                      nType = 2;
+                      nMode = 0;
                       break;
-                    }
-                  } else if (nActId == 4 && nBuffer < ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nBuffer >= 0) {
-                    if (nBuffer != 0x202) {
-                      if (nBuffer <= 0x218 || nBuffer > 0x21b) {
-                        goto add_preset_unit;
-                      }
-
-                      pClassId = 0x3f5 - nBuffer;
-                    } else {
-                      pClassId = 0x1cd;
-                    }
-
-                    goto convert_to_object_preset;
+                    case 0x219:
+                    case 0x21a:
+                    case 0x21b:
+                      nIndex = 0x3f5 - nIndex;
+                      nType = 2;
+                      nMode = 0;
+                      break;
                   }
                 }
-
-                break;
               }
-            case 2:
-              {
-                if (nDs1Version > 5) {
-                  if (pClassId < 0x96) {
-                    pClassId = gpsPresetObjectTable[(int)(pClassId + nActId * 0x96)];
-                  } else {
-                    pClassId += -0x96;
-                  }
-                } else {
-                  if (pClassId != 0x23d) {
-                    goto add_preset_unit;
-                  }
-
-                  pClassId = -1;
-                }
-
-                nWallLayerIdx = 0;
-                nPresetClassId = pClassId;
-                break;
+            }
+            break;
+          case 2:
+            if (nVersion > 5) {
+              if (nIndex < 0x96) {
+                nIndex = gpsPresetObjectTable[nIndex + nAct * 0x96];
+              } else {
+                nIndex -= 0x96;
               }
-            case 4:
-              {
-                if (nDs1Version > 4) {
-                  strncpy((char*)&szItemCode, (&gpD2DrlgFileBuffer)[pClassId], 4);
-                  szItemCode &= 0xffffff;
-                  nStrLen = 0;
-                  do {
-                    nCharLower = tolower((int)*(char*)((intptr_t)&szItemCode + nStrLen));
-                    *(char*)((intptr_t)&szItemCode + nStrLen) = (char)nCharLower;
-                    nStrLen++;
-                  } while (nStrLen < 3);
-
-                  if ((char)szItemCode == '\0') {
-                    nWallLayerIdx = 0x202020;
-                  } else if (*(uint8_t*)((char*)&szItemCode + 1) == '\0') {
-                    nWallLayerIdx = (int)((uint32_t)nWallLayerIdx & 0xffff0000u | (uint32_t)(uint16_t)(uint16_t)((uint16_t)(uint8_t)0x20 << 8 | (uint16_t)(uint8_t)(char)szItemCode));
-                    nWallLayerIdx = (uint32_t)((uint32_t)(uint16_t)0x20 << 16 | (uint32_t)(uint16_t)nWallLayerIdx);
-                  } else {
-                    nWallLayerIdx = (int)((uint32_t)nWallLayerIdx & 0xffff0000u | (uint32_t)(uint16_t)(uint16_t)szItemCode);
-                    nWallLayerIdx = (uint32_t)((uint32_t)(uint16_t)0x20 << 16 | (uint32_t)(uint16_t)nWallLayerIdx);
-                    if (*(uint8_t*)((char*)&szItemCode + 2) != '\0') {
-                      nWallLayerIdx = szItemCode & 0xffffff;
-                    }
-                  }
-
-                  nWallLayerIdx = (uint32_t)((uint32_t)(uint8_t)0x20 << 24 | (uint32_t)((uint32_t)nWallLayerIdx & 0xffffffu));
-                  DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(nWallLayerIdx, (int*)&nBuffer);
-                }
-
-                nWallLayerIdx = 3;
-                pClassId = nBuffer;
-                break;
+            } else if (nIndex == 0x23d) {
+              nIndex = -1;
+            }
+            break;
+          case 4:
+            if (nVersion > 4) {
+              char szCode[4];
+              strncpy(szCode, (&gpD2DrlgFileBuffer)[nIndex], 4);
+              szCode[3] = '\0';
+              for (int j = 0; j < 3; ++j) {
+                szCode[j] = (char)tolower(szCode[j]);
               }
-          }
 
-          add_preset_unit:
-          pCursor2 = pCursor + 4;
-          nPresetCount = 0;
-          if (nDs1Version > 5) {
-            nPresetCount = *pCursor2;
-            pCursor2 = pCursor + 5;
-          }
-          if (pClassId >= 0 && (eUnitType != 1 || nDs1Version > 4)) {
-            pPreset = DrlgRoom::AllocPresetUnit(nullptr, nullptr, eUnitType, pClassId, nWallLayerIdx, pCursor[2], pCursor[3]);
-            pPreset->pPresetUnitNext = pFile->pPresetUnit;
-            pFile->pPresetUnit = pPreset;
-            pPreset->nFlags |= nPresetCount;
-          }
-
-          nUnitCount--;
-          pCursor = pCursor2;
-        } while (nUnitCount);
-      }
-    }
-    if (nDs1Version >= 0xc && pFile->nAct - 1U <= 1) {
-      if (nDs1Version >= 0x12) {
-        pCursor2++;
-      }
-
-      eCellUnitType = *pCursor2;
-      pFile->nSubstGroups = eCellUnitType;
-      pCursor2++;
-      pSubstGroups = (D2DrlgSubstGroupStrc*)D2_ALLOC_POOL_AT(nullptr, eCellUnitType * sizeof(D2DrlgSubstGroupStrc), ".\\DRLG\\Preset.cpp", 0x476);
-      nStrLen = 0;
-      pFile->pSubstGroups = pSubstGroups;
-      if (pFile->nSubstGroups > 0) {
-        nCharLower = 0;
-        pCursor = pCursor2;
-        do {
-          *(uint32_t*)((intptr_t)&pFile->pSubstGroups->tBox.nPosX + nCharLower) = *pCursor;
-          *(uint32_t*)((intptr_t)&pFile->pSubstGroups->tBox.nPosY + nCharLower) = pCursor[1];
-          *(uint32_t*)((intptr_t)&pFile->pSubstGroups->tBox.nWidth + nCharLower) = pCursor[2];
-          pCursor2 = pCursor + 4;
-          *(uint32_t*)((intptr_t)&pFile->pSubstGroups->tBox.nHeight + nCharLower) = pCursor[3];
-          if (nDs1Version >= 0xd) {
-            *(uint32_t*)((intptr_t)&pFile->pSubstGroups->nVariantCount + nCharLower) = *pCursor2;
-            pCursor2 = pCursor + 5;
-          }
-
-          nStrLen++;
-          nCharLower += 0x18;
-          pCursor = pCursor2;
-        } while (nStrLen < pFile->nSubstGroups);
-      }
-    }
-    if (nDs1Version < 0xe) {
-      return;
-    }
-
-    nUnitCount = *pCursor2;
-    pCursor2++;
-    if (nUnitCount <= 0) {
-      return;
-    }
-
-    do {
-      nPcVar1 = (int)*pCursor2;
-      pCursor = pCursor2 + 1;
-      pnPosY = pCursor2 + 2;
-      pCursor2 += 3;
-      if (nPcVar1) {
-        for (pPreset = pFile->pPresetUnit; pPreset; pPreset = pPreset->pPresetUnitNext) {
-          if (pPreset->nPosX == *pCursor && pPreset->nPosY == *pnPosY) {
-            pPathNodes = D2_NEW_POOL_AT(nullptr, D2MapAIStrc, ".\\DRLG\\Preset.cpp", 0x4a8);
-            pPreset->pMapAI = pPathNodes;
-            pDVar2 = (D2PathPosStrc*)D2_ALLOC_POOL_AT(nullptr, nPcVar1 * sizeof(D2PathPosStrc), ".\\DRLG\\Preset.cpp", 0x4a9);
-            pPreset->pMapAI->pPosition = pDVar2;
-            pPreset->pMapAI->nSize = nPcVar1;
-            if (nPcVar1 > 0) {
-              nStrLen = 0;
-              pCursor = pCursor2;
-              nBuffer2 = nPcVar1;
-              do {
-                *(uint32_t*)((intptr_t)&pPreset->pMapAI->pPosition->nXpos + nStrLen) = *pCursor;
-                *(uint32_t*)((intptr_t)&pPreset->pMapAI->pPosition->nYpos + nStrLen) = pCursor[1];
-                pDVar2 = pPreset->pMapAI->pPosition;
-                pCursor2 = pCursor + 2;
-                if (nDs1Version >= 0xf) {
-                  *(uint32_t*)((intptr_t)&pDVar2->nDirection + nStrLen) = *pCursor2;
-                  pCursor2 = pCursor + 3;
-                } else {
-                  *(uint32_t*)((intptr_t)&pDVar2->nDirection + nStrLen) = 1;
-                }
-
-                nStrLen += 0xc;
-                nBuffer2 += -1;
-                pCursor = pCursor2;
-              } while (nBuffer2);
-
-              nPresetClassId = 0;
+              uint32_t dwCode = 0;
+              DRLGPRESET_PadItemCode((char*)&dwCode, szCode);
+              DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwCode, &nIndex);
             }
 
-            goto next_path_record;
-          }
+            nMode = 3;
+            break;
         }
 
-        pCursor2 += nPcVar1 * 2;
-        if (nDs1Version >= 0xf) {
-          pCursor2 += nPcVar1;
+        int nX = *pData++;
+        int nY = *pData++;
+        int nFlags = 0;
+        if (nVersion > 5) {
+          nFlags = *pData++;
+        }
+
+        if (nIndex >= 0 && (nType != 1 || nVersion > 4)) {
+          D2PresetUnitStrc* pPresetUnit = DrlgRoom::AllocPresetUnit(nullptr, nullptr, nType, nIndex, nMode, nX, nY);
+          pPresetUnit->pPresetUnitNext = pFile->pPresetUnit;
+          pFile->pPresetUnit = pPresetUnit;
+          pPresetUnit->nFlags |= nFlags;
         }
       }
+    }
 
-      next_path_record:
-      nUnitCount--;
-    } while (nUnitCount);
+    if (nVersion >= 12 && DRLGPRESET_HasSubstGroups(pFile)) {
+      if (nVersion >= 18) {
+        ++pData;
+      }
+
+      pFile->nSubstGroups = *pData++;
+      pFile->pSubstGroups = (D2DrlgSubstGroupStrc*)D2_ALLOC_POOL_AT(nullptr, pFile->nSubstGroups * sizeof(D2DrlgSubstGroupStrc), ".\\DRLG\\Preset.cpp", 0x476);
+      for (int i = 0; i < pFile->nSubstGroups; ++i) {
+        pFile->pSubstGroups[i].tBox.nPosX = *pData++;
+        pFile->pSubstGroups[i].tBox.nPosY = *pData++;
+        pFile->pSubstGroups[i].tBox.nWidth = *pData++;
+        pFile->pSubstGroups[i].tBox.nHeight = *pData++;
+        if (nVersion >= 13) {
+          pFile->pSubstGroups[i].nVariantCount = *pData++;
+        }
+      }
+    }
+
+    if (nVersion >= 14) {
+      int nNodes = *pData++;
+      for (int i = 0; i < nNodes; ++i) {
+        int nPoints = *pData++;
+        int nX = *pData++;
+        int nY = *pData++;
+        if (nPoints) {
+          D2PresetUnitStrc* pPresetUnit = pFile->pPresetUnit;
+          while (pPresetUnit) {
+            if (pPresetUnit->nPosX == nX && pPresetUnit->nPosY == nY) {
+              break;
+            }
+
+            pPresetUnit = pPresetUnit->pPresetUnitNext;
+          }
+
+          if (pPresetUnit) {
+            pPresetUnit->pMapAI = D2_NEW_POOL_AT(nullptr, D2MapAIStrc, ".\\DRLG\\Preset.cpp", 0x4a8);
+            pPresetUnit->pMapAI->pPosition = (D2PathPosStrc*)D2_ALLOC_POOL_AT(nullptr, nPoints * sizeof(D2PathPosStrc), ".\\DRLG\\Preset.cpp", 0x4a9);
+            pPresetUnit->pMapAI->nSize = nPoints;
+            for (int j = 0; j < nPoints; ++j) {
+              pPresetUnit->pMapAI->pPosition[j].nXpos = *pData++;
+              pPresetUnit->pMapAI->pPosition[j].nYpos = *pData++;
+              if (nVersion >= 15) {
+                pPresetUnit->pMapAI->pPosition[j].nDirection = *pData++;
+              } else {
+                pPresetUnit->pMapAI->pPosition[j].nDirection = 1;
+              }
+            }
+          } else {
+            pData += 2 * nPoints;
+            if (nVersion >= 15) {
+              pData += nPoints;
+            }
+          }
+        }
+      }
+    }
 }
 
 // Thread-safe DS1/preset file cache: under a global critical section, searches the linked cache list by filename. If found, atomically increments the refcount and returns the existing D2DrlgFileStrc. If not found, allocates a new cache node and D2DrlgFileStrc, copies the filename, links the node at the list head, calls ParsePresetsOfDrlgFile to load the DS1 data, then returns the new entry.
@@ -2086,208 +1980,153 @@ void __fastcall DRLGPRESET_CreateMonsterPresets(D2RoomExStrc * pRoomEx) {
 // Builds preset-area grid flags from DS1 data. Sets vis/warp flag bits, loads DS1 file if needed, allocates pops arrays, scans wall layers to mark vis flags and pop locations, records spawn points, and marks grid flags for special objects. Uses LvlPrest Scan/Pops settings to control scanning.
 // @sourcefile .\DRLG\Preset.cpp
 static void __stdcall DRLGPRESET_BuildPresetArea(D2DrlgMapStrc * pDrlgMap, D2DrlgLevelStrc * pLevel, D2DrlgGridStrc * pDrlgGrid, int32_t nFlags, BOOL bSingleRoom) {
-    int nWarpDestLevel;
-    int nCellX;
-    D2DrlgCoordStrc* pPosLocationArray;
-    D2ObjectsTxt* pObjectsTxt;
-    int32_t nObjCellX;
-    uint32_t* pIndexIter;
-    D2DrlgFileStrc* pDrlgFile;
-    void** pLayerEntry;
-    uint32_t nTileType;
-    int aTileFlagsBuf[256];
-    int aWallFlagsBuf[256];
-    int nPopPosOffset;
-    void** pLayerPtr;
-    uint32_t nPopSubIndex;
-    D2DrlgFileStrc* pFile;
-    int32_t nCellFlags;
-    DRLGPRESET_BuildPresetArea_Slotm10 uSlot10;
-    int32_t nErrLine;
-    size_t nPopsArrayBytes;
-    D2PresetUnitStrc* pPresetUnit;
-    uSlot10.pDrlg = pLevel->pDrlg;
-    D2PoolManagerStrc* nXIndex = uSlot10.pDrlg->pMemoryPool;
-    int* pPopsConfig = DrlgRoom::DRLGWARP_GetVisArrayFromLevelId(uSlot10.pDrlg, pLevel->eD2LevelId);
-    uint32_t nFlagBit = 0x10;
-    int nVisIndex = 0;
-    do {
-      if (pPopsConfig[nVisIndex]) {
-        nWarpDestLevel = DrlgWarp::DRLGWARP_GetWarpDestinationFromArray(pLevel, (uint8_t)nVisIndex);
-        if (nWarpDestLevel == -1) {
-          nFlags |= nFlagBit;
-        }
+    D2DrlgStrc* pDrlg = pLevel->pDrlg;
+    D2PoolManagerStrc* pMemoryPool = pDrlg->pMemoryPool;
+    int* pVisArray = DrlgRoom::DRLGWARP_GetVisArrayFromLevelId(pDrlg, pLevel->eD2LevelId);
+    int nWarpFlag = 0x10;
+    for (int i = 0; i < 8; ++i) {
+      if (pVisArray[i] && DrlgWarp::DRLGWARP_GetWarpDestinationFromArray(pLevel, (uint8_t)i) == -1) {
+        nFlags |= nWarpFlag;
       }
 
-      nVisIndex++;
-      nFlagBit *= 2;
-    } while (nVisIndex < 8);
+      nWarpFlag <<= 1;
+    }
 
     DrlgGrid::AlterAllGridFlags(pDrlgGrid, nFlags, 0);
-    D2LvlPrestTxt* pLvlPrest = pDrlgMap->pTxtLevelPrest;
-    int nScanMode = pLvlPrest->Scan;
-    int32_t nPopsCount = pLvlPrest->Pops;
+    int bScan = pDrlgMap->pTxtLevelPrest->Scan;
+    int nPops = pDrlgMap->pTxtLevelPrest->Pops;
     int nPopCount = 0;
-    if (!nScanMode && !nPopsCount) {
+    if (!bScan && !nPops) {
       return;
     }
 
-    int32_t nPopsConfig = nPopsCount;
-    AllocDrlgFile(&pDrlgMap->pDrlgFile, uSlot10.pDrlg->pDS1MemPool, pLvlPrest->File[pDrlgMap->nRandomMapFileSelector]);
-    D2PoolManagerStrc* pMemoryOrXIndex = nXIndex;
-    DRLGPRESET_AddPresetUnitToDrlgMap(nXIndex, pDrlgMap, &pLevel->sSeed);
+    AllocDrlgFile(&pDrlgMap->pDrlgFile, pDrlg->pDS1MemPool, pDrlgMap->pTxtLevelPrest->File[pDrlgMap->nRandomMapFileSelector]);
+    DRLGPRESET_AddPresetUnitToDrlgMap(pMemoryPool, pDrlgMap, &pLevel->sSeed);
     if (pDrlgMap->pDrlgFile->nWidth != pDrlgMap->nSizeX) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b9);
       exit(-1);
     }
 
-    {
-      int* pAllocatedArray;
-      if (pDrlgMap->pDrlgFile->nHeight != pDrlgMap->nSizeY) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8ba);
-        exit(-1);
-      }
+    if (pDrlgMap->pDrlgFile->nHeight != pDrlgMap->nSizeY) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8ba);
+      exit(-1);
+    }
 
-      {
-        if (nPopsCount) {
-          pAllocatedArray = (int*)D2_ALLOC_POOL_AT(pMemoryOrXIndex, nPopsCount * sizeof(int), ".\\DRLG\\Preset.cpp", 0x8bf);
-          pDrlgMap->pPopsIndex = pAllocatedArray;
-          pAllocatedArray = (int*)D2_ALLOC_POOL_AT(pMemoryOrXIndex, nPopsCount * sizeof(int), ".\\DRLG\\Preset.cpp", 0x8c0);
-          pDrlgMap->pPopsSubIndex = pAllocatedArray;
-          pAllocatedArray = (int*)D2_ALLOC_POOL_AT(pMemoryOrXIndex, nPopsCount * sizeof(int), ".\\DRLG\\Preset.cpp", 0x8c1);
-          pDrlgMap->pPopsOrientation = pAllocatedArray;
-          pPosLocationArray = (D2DrlgCoordStrc*)D2_ALLOC_POOL_AT(pMemoryOrXIndex, nPopsCount * sizeof(D2DrlgCoordStrc), ".\\DRLG\\Preset.cpp", 0x8c2);
-          pDrlgMap->pPosLocation = pPosLocationArray;
-        }
+    if (nPops) {
+      pDrlgMap->pPopsIndex = (int*)D2_ALLOC_POOL_AT(pMemoryPool, nPops * sizeof(int), ".\\DRLG\\Preset.cpp", 0x8bf);
+      pDrlgMap->pPopsSubIndex = (int*)D2_ALLOC_POOL_AT(pMemoryPool, nPops * sizeof(int), ".\\DRLG\\Preset.cpp", 0x8c0);
+      pDrlgMap->pPopsOrientation = (int*)D2_ALLOC_POOL_AT(pMemoryPool, nPops * sizeof(int), ".\\DRLG\\Preset.cpp", 0x8c1);
+      pDrlgMap->pPosLocation = (D2DrlgCoordStrc*)D2_ALLOC_POOL_AT(pMemoryPool, nPops * sizeof(D2DrlgCoordStrc), ".\\DRLG\\Preset.cpp", 0x8c2);
+    }
 
-        nPopsArrayBytes = nPopsCount * 4;
-        memset(pDrlgMap->pPopsIndex, 0, nPopsArrayBytes);
-        memset(pDrlgMap->pPopsSubIndex, 0, nPopsArrayBytes);
-        memset(pDrlgMap->pPopsOrientation, 0, nPopsArrayBytes);
-        memset(pDrlgMap->pPosLocation, 0, nPopsCount * sizeof(D2DrlgCoordStrc));
-        pDrlgFile = pDrlgMap->pDrlgFile;
-        D2DrlgCoordStrc fileCoords = {0};
-        D2DrlgGridStrc wallGrid = {0};
-        D2DrlgGridStrc tileGrid = {0};
-        fileCoords.nWidth = pDrlgFile->nWidth + 1;
-        fileCoords.nHeight = pDrlgFile->nHeight + 1;
-        uSlot10.nWallLayerIndex = 0;
-        pFile = pDrlgFile;
-        if (pDrlgFile->nWallLayers > 0) {
-          pLayerEntry = pDrlgFile->pWallLayer;
-          do {
-            DrlgGrid::FillExternalCellFlags(&wallGrid, (D2DrlgMapStrc*)pLayerEntry[-4], &fileCoords, pDrlgFile->nWidth + 1, aWallFlagsBuf);
-            DrlgGrid::FillExternalCellFlags(&tileGrid, (D2DrlgMapStrc*)*pLayerEntry, &fileCoords, pDrlgFile->nWidth + 1, aTileFlagsBuf);
-            nFlags = 0;
-            if (pDrlgFile->nHeight > 0) {
-              do {
-                nCellX = 0;
-                if (pFile->nWidth > 0) {
-                  do {
-                    nCellFlags = DrlgGrid::GetGridFlags(&wallGrid, nCellX, nFlags);
-                    nFlagBit = DrlgGrid::GetGridFlags(&tileGrid, nCellX, nFlags);
-                    nPopSubIndex = nFlagBit >> 8 & 0xff;
-                    nTileType = nFlagBit >> 0x14 & 0x3f;
-                    if (nCellFlags == 0xb || nCellFlags == 10) {
-                      if (nScanMode && nTileType <= 7 && (!nPopSubIndex || nPopSubIndex == 4 || nFlagBit & 0x80000000)) {
-                        if (bSingleRoom) {
-                          nCellFlags = 0;
-                          nErrLine = 0;
-                        } else {
-                          nCellFlags = (nCellX + (nCellX >> 0x1f & 7)) >> 3;
-                          nErrLine = nFlags / 8;
-                        }
-
-                        DrlgGrid::AlterGridFlag(pDrlgGrid, nCellFlags, nErrLine, 1 << (char)nTileType + 4U, 0);
-                      }
-                      if (nPopsConfig && nTileType >= 0x8 && nTileType <= 0x1d) {
-                        nVisIndex = 0;
-                        if (nPopCount > 0) {
-                          pIndexIter = (uint32_t*)pDrlgMap->pPopsIndex;
-                          do {
-                            if (*pIndexIter == nTileType) {
-                              pDrlgMap->pPosLocation[nVisIndex].nWidth = nCellX;
-                              pDrlgMap->pPosLocation[nVisIndex].nHeight = nFlags;
-                              break;
-                            }
-
-                            nVisIndex++;
-                            pIndexIter++;
-                          } while (nVisIndex < nPopCount);
-                        }
-                        if (nVisIndex == nPopCount) {
-                          pDrlgMap->pPopsIndex[nPopCount] = nTileType;
-                          pDrlgMap->pPopsSubIndex[nPopCount] = nPopSubIndex;
-                          pDrlgMap->pPosLocation[nPopCount].nPosX = nCellX;
-                          pDrlgMap->pPosLocation[nPopCount].nPosY = nFlags;
-                          nPopCount++;
-                        }
-                      }
-                      if (nScanMode && nTileType >= 0x1e && nTileType <= 0x21) {
-                        pLevel->aSpawnPoints[pLevel->nSpawnPointCount].nX = nCellX + pDrlgMap->nRealOffsetX;
-                        pLevel->aSpawnPoints[pLevel->nSpawnPointCount].nY = pDrlgMap->nRealOffsetY + nFlags;
-                        switch (nTileType) {
-                          case 0x1e:
-                            pLevel->aSpawnPoints[pLevel->nSpawnPointCount].nSpawnType = nPopSubIndex;
-                          break;
-                          case 0x1f:
-                            pLevel->aSpawnPoints[pLevel->nSpawnPointCount].nSpawnType = nPopSubIndex + 5;
-                          break;
-                          case 0x20:
-                            pLevel->aSpawnPoints[pLevel->nSpawnPointCount].nSpawnType = 10;
-                          break;
-                          case 0x21:
-                            pLevel->aSpawnPoints[pLevel->nSpawnPointCount].nSpawnType = 0xb;
-                        }
-
-                        pLevel->nSpawnPointCount++;
-                      }
-                    }
-
-                    nCellX++;
-                  } while (nCellX < pFile->nWidth);
-                }
-
-                nFlags++;
-                pDrlgFile = pFile;
-              } while (nFlags < pFile->nHeight);
-            }
-
-            DrlgGrid::ResetGrid(&tileGrid);
-            DrlgGrid::ResetGrid(&wallGrid);
-            pLayerEntry = pLayerEntry + 1;
-            uSlot10.nWallLayerIndex++;
-            nPopsCount = nPopsConfig;
-            pLayerPtr = pLayerEntry;
-          } while (uSlot10.nWallLayerIndex < pDrlgFile->nWallLayers);
-        }
-        if (nPopsCount) {
-          DRLGPRESET_InitDrlgMapPopLocations(nPopCount, pDrlgMap);
-        }
-        if (!nScanMode) {
-          return;
-        }
-
-        for (pPresetUnit = pDrlgFile->pPresetUnit; pPresetUnit; pPresetUnit = pPresetUnit->pPresetUnitNext) {
-          if (pPresetUnit->eType == UNIT_OBJECT && pPresetUnit->nClassId < 0x23d) {
-            pObjectsTxt = DATATBLS::ObjectTbls::TXT_Objects_GetLine(pPresetUnit->nClassId);
-            if (pObjectsTxt->SubClass & 0x40U) {
+    memset(pDrlgMap->pPopsIndex, 0, nPops * sizeof(int));
+    memset(pDrlgMap->pPopsSubIndex, 0, nPops * sizeof(int));
+    memset(pDrlgMap->pPopsOrientation, 0, nPops * sizeof(int));
+    memset(pDrlgMap->pPosLocation, 0, nPops * sizeof(D2DrlgCoordStrc));
+    D2DrlgFileStrc* pFile = pDrlgMap->pDrlgFile;
+    D2DrlgCoordStrc tFileCoord = {0};
+    D2DrlgGridStrc tTileTypeGrid = {0};
+    D2DrlgGridStrc tWallGrid = {0};
+    int aTileTypeCellFlags[256];
+    int aWallCellFlags[256];
+    tFileCoord.nWidth = pFile->nWidth + 1;
+    tFileCoord.nHeight = pFile->nHeight + 1;
+    for (int i = 0; i < pFile->nWallLayers; ++i) {
+      DrlgGrid::FillExternalCellFlags(&tTileTypeGrid, (D2DrlgMapStrc*)pFile->pTileTypeLayer[i], &tFileCoord, pFile->nWidth + 1, aTileTypeCellFlags);
+      DrlgGrid::FillExternalCellFlags(&tWallGrid, (D2DrlgMapStrc*)pFile->pWallLayer[i], &tFileCoord, pFile->nWidth + 1, aWallCellFlags);
+      for (int nY = 0; nY < pFile->nHeight; ++nY) {
+        for (int nX = 0; nX < pFile->nWidth; ++nX) {
+          int nTileType = DrlgGrid::GetGridFlags(&tTileTypeGrid, nX, nY);
+          int nWallFlags = DrlgGrid::GetGridFlags(&tWallGrid, nX, nY);
+          uint32_t nIndex = ((uint32_t)nWallFlags >> 20) & 0x3f;
+          int nSubIndex = (nWallFlags >> 8) & 0xff;
+          int nUpperBit = nWallFlags & 0x80000000;
+          if (nTileType == 0xb || nTileType == 0xa) {
+            if (bScan && nIndex <= 7 && (!nSubIndex || nSubIndex == 4 || nUpperBit)) {
+              int nGridX;
+              int nGridY;
               if (bSingleRoom) {
-                nObjCellX = 0;
-                nErrLine = 0;
+                nGridX = 0;
+                nGridY = 0;
               } else {
-                nVisIndex = pPresetUnit->nPosX / 5;
-                nWarpDestLevel = pPresetUnit->nPosY / 5;
-                nObjCellX = nVisIndex / 8;
-                nErrLine = nWarpDestLevel / 8;
+                nGridX = nX / 8;
+                nGridY = nY / 8;
               }
 
-              DrlgGrid::AlterGridFlag(pDrlgGrid, nObjCellX, nErrLine, 0x30000, 0);
+              DrlgGrid::AlterGridFlag(pDrlgGrid, nGridX, nGridY, 1 << (nIndex + 4), 0);
+            }
+
+            if (nPops && nIndex >= 8 && nIndex <= 0x1d) {
+              int nPop = 0;
+              while (nPop < nPopCount) {
+                if (pDrlgMap->pPopsIndex[nPop] == nIndex) {
+                  pDrlgMap->pPosLocation[nPop].nWidth = nX;
+                  pDrlgMap->pPosLocation[nPop].nHeight = nY;
+                  break;
+                }
+
+                ++nPop;
+              }
+
+              if (nPop == nPopCount) {
+                pDrlgMap->pPopsIndex[nPopCount] = nIndex;
+                pDrlgMap->pPopsSubIndex[nPopCount] = nSubIndex;
+                pDrlgMap->pPosLocation[nPopCount].nPosX = nX;
+                pDrlgMap->pPosLocation[nPopCount].nPosY = nY;
+                ++nPopCount;
+              }
+            }
+
+            if (bScan && nIndex >= 0x1e && nIndex <= 0x21) {
+              pLevel->aSpawnPoints[pLevel->nSpawnPointCount].nX = nX + pDrlgMap->nRealOffsetX;
+              pLevel->aSpawnPoints[pLevel->nSpawnPointCount].nY = nY + pDrlgMap->nRealOffsetY;
+              switch (nIndex) {
+                case 0x1e:
+                  pLevel->aSpawnPoints[pLevel->nSpawnPointCount].nSpawnType = nSubIndex;
+                  break;
+                case 0x1f:
+                  pLevel->aSpawnPoints[pLevel->nSpawnPointCount].nSpawnType = nSubIndex + 5;
+                  break;
+                case 0x20:
+                  pLevel->aSpawnPoints[pLevel->nSpawnPointCount].nSpawnType = 10;
+                  break;
+                case 0x21:
+                  pLevel->aSpawnPoints[pLevel->nSpawnPointCount].nSpawnType = 11;
+                  break;
+                case 0x22:
+                  pLevel->aSpawnPoints[pLevel->nSpawnPointCount].nSpawnType = 12;
+                  break;
+              }
+
+              ++pLevel->nSpawnPointCount;
             }
           }
         }
+      }
 
-        return;
+      DrlgGrid::ResetGrid(&tWallGrid);
+      DrlgGrid::ResetGrid(&tTileTypeGrid);
+    }
+
+    if (nPops) {
+      DRLGPRESET_InitDrlgMapPopLocations(nPopCount, pDrlgMap);
+    }
+
+    if (bScan) {
+      for (D2PresetUnitStrc* pPresetUnit = pFile->pPresetUnit; pPresetUnit; pPresetUnit = pPresetUnit->pPresetUnitNext) {
+        if (pPresetUnit->eType == UNIT_OBJECT && pPresetUnit->nClassId < 0x23d && DATATBLS::ObjectTbls::TXT_Objects_GetLine(pPresetUnit->nClassId)->SubClass & 0x40) {
+          int nGridX;
+          int nGridY;
+          if (bSingleRoom) {
+            nGridX = 0;
+            nGridY = 0;
+          } else {
+            nGridX = pPresetUnit->nPosX / 5 / 8;
+            nGridY = pPresetUnit->nPosY / 5 / 8;
+          }
+
+          DrlgGrid::AlterGridFlag(pDrlgGrid, nGridX, nGridY, 0x30000, 0);
+        }
       }
     }
 }
