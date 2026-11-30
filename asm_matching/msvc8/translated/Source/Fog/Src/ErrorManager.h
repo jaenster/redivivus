@@ -17,7 +17,7 @@
 // Forward declarations
 struct EHExceptionRecord;
 struct EHRegistrationNode;
-struct Report;
+class Report;
 typedef int _EXCEPTION_DISPOSITION;
 #ifndef _WIN32  // provided by the Win32 SDK / CRT on Windows
 struct _CONTEXT;

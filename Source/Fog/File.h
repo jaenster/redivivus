@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2CrashReportStrc;
-struct Report;
+class Report;
 #ifndef _WIN32  // provided by the Win32 SDK / CRT on Windows
 struct _EXCEPTION_POINTERS;
 #endif // _WIN32

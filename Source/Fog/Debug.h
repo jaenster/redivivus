@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2SkillsTxt;
-struct Report;
+class Report;
 #ifndef RECON_FPTD_fnCrashOutputLine
 #define RECON_FPTD_fnCrashOutputLine
 typedef void (__fastcall *fnCrashOutputLine)(::Report * pReport, char * szString);
