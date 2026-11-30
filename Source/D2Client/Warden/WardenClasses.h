@@ -26,12 +26,12 @@ struct Library {
 #define D2_DEFINED_WardenClient
 // WardenClient: the game's side of the interface (WARDEN\WardenClient.cpp).
 struct WardenClient : Library {
-    void SendPacket(void * pData, uint32_t nLen);
-    bool CheckModule(uint8_t * pModuleHash, void * pRc4Key);
-    void LoadModule(uint8_t * pModuleHash, void * pData, uint32_t nSize);
-    void * AllocateMemory(uint32_t nSize);
-    void FreeMemory(void * pMem);
-    void SetRC4Data(void * pData, uint32_t nSize);
-    bool GetRC4Data(void * pDest, uint32_t * pnSize);
+    virtual void SendPacket(void * pData, uint32_t nLen);
+    virtual bool CheckModule(uint8_t * pModuleHash, void * pRc4Key);
+    virtual void LoadModule(uint8_t * pModuleHash, void * pData, uint32_t nSize);
+    virtual void * AllocateMemory(uint32_t nSize);
+    virtual void FreeMemory(void * pMem);
+    virtual void SetRC4Data(void * pData, uint32_t nSize);
+    virtual bool GetRC4Data(void * pDest, uint32_t * pnSize);
 };
 #endif // D2_DEFINED_WardenClient
