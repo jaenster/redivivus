@@ -70,6 +70,9 @@ public:
     /* 0x00 */ TSLink<T>* m_prevlink; // previous node's link, or the list head's own terminator link
     /* 0x04 */ intptr_t m_next; // address of the next element (not its link), or ~address of the list terminator at the end
 
+    TSLink() : m_prevlink(0), m_next(0) {
+    }
+
     TSLink<T>* NextLink(intptr_t nLinkOffset);
     static void __fastcall LINKEDLIST_UnlinkSelf_Unref_0044ddd0(StormLinkStrc* pNode);
     static void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601c70(StormLinkStrc* pNode);
@@ -81,6 +84,15 @@ class TSList {
 public:
     /* 0x00 */ int m_linkoffset;
     /* 0x04 */ TSLink<T> m_terminator; // the head's own link: m_prevlink = last link (self when empty), m_next = first element or ~&m_terminator when empty
+
+    TSList() : m_linkoffset(0) {
+      InitializeTerminator();
+    }
+
+    void InitializeTerminator() {
+      m_terminator.m_prevlink = &m_terminator;
+      m_terminator.m_next = ~(intptr_t)&m_terminator;
+    }
 
     void UnlinkAll();
     TSLink<T>* Link(T* ptr);
@@ -100,6 +112,16 @@ class TSExplicitList {
 public:
     /* 0x00 */ int m_linkoffset;
     /* 0x04 */ TSLink<T> m_terminator; // the head's own link: m_prevlink = last link (self when empty), m_next = first element or ~&m_terminator when empty
+
+    TSExplicitList() {
+      m_linkoffset = OFFSET;
+      InitializeTerminator();
+    }
+
+    void InitializeTerminator() {
+      m_terminator.m_prevlink = &m_terminator;
+      m_terminator.m_next = ~(intptr_t)&m_terminator;
+    }
 
     void Assign(TSExplicitList<T, OFFSET>* pSource);
     TSLink<T>* Link(T* pNode);
@@ -143,6 +165,9 @@ public:
     /* 0x04 */ uint32_t m_count; // used element count
     /* 0x08 */ T* m_data; // element buffer
     /* 0x0C */ uint32_t m_chunk; // growth granularity; 0 = CalcChunkSize picks one
+
+    TSGrowableArray() : m_alloc(0), m_count(0), m_data(0), m_chunk(0) {
+    }
 
     T* OperatorIndex(uint32_t nIndex);
     static int Unreferenced_0044de40();
