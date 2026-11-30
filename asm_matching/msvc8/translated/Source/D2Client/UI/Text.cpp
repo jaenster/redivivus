@@ -5981,31 +5981,23 @@ uint16_t * __fastcall TEXT_LookupSoundStringIndex(uint16_t nSoundId) {
 }; D2_STATIC_GUARD(gaSoundStringKeys, "D2Client::UI::Text::TEXT_LookupSoundStringIndex::gaSoundStringKeys");
     static int gSoundStringLookupPrevIdx = 0x20f; D2_STATIC_GUARD(gSoundStringLookupPrevIdx, "D2Client::UI::Text::TEXT_LookupSoundStringIndex::gSoundStringLookupPrevIdx");
 
-    int nIdx;
-    uint16_t* pWVar1;
+    int nStartIdx;
     int nEndIdx;
     if (gaSoundStringKeys[100].nSoundId > nSoundId) {
-      nIdx = 0;
+      nStartIdx = 0;
       nEndIdx = 100;
     } else {
-      nIdx = 100;
+      nStartIdx = 100;
       nEndIdx = gSoundStringLookupPrevIdx;
     }
 
-    while (true) {
-      if (nIdx >= nEndIdx) {
-        pWVar1 = D2Lang::StrTable::strtable::GetLocaleString(0xe8c);
-        return pWVar1;
-      }
+    for (int nIdx = nStartIdx; nIdx < nEndIdx; nIdx++) {
       if (gaSoundStringKeys[nIdx].nSoundId == nSoundId) {
-        break;
+        return D2Lang::StrTable::strtable::GetLocaleString(gaSoundStringKeys[nIdx].nStringKey);
       }
-
-      nIdx++;
     }
 
-    pWVar1 = D2Lang::StrTable::strtable::GetLocaleString(gaSoundStringKeys[nIdx].nStringKey);
-    return pWVar1;
+    return D2Lang::StrTable::strtable::GetLocaleString(0xe8c);
 }
 
 // 1.14d mac: 000ef610
