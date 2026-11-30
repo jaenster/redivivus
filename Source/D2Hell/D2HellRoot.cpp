@@ -744,6 +744,53 @@ void __fastcall D2MEM_VirtualFree(LPVOID pAddress) {
 }
 
 void __fastcall D2MEM_CopyRows(char * pCharSelComp, uint8_t * pSrc, int32_t nDstStride, int32_t nSrcStride, int32_t nRows, uint32_t nBytesPerRow) {
+#if defined(_MSC_VER) && defined(_M_IX86)
+    int32_t nSrcSkip = nSrcStride - nBytesPerRow;
+    int32_t nDstSkip = nDstStride - nBytesPerRow;
+    __asm {
+      mov edi, pCharSelComp
+      mov esi, pSrc
+      mov ebx, nRows
+    NextRow:
+      mov edx, nBytesPerRow
+      mov ecx, edx
+      and edx, 3
+      jz CopyDwords
+      cmp edx, 1
+      jz CopyOne
+      cmp edx, 2
+      jz CopyTwo
+      mov al, [esi]
+      mov [edi], al
+      mov al, [esi+1]
+      mov [edi+1], al
+      mov al, [esi+2]
+      mov [edi+2], al
+      add edi, 3
+      add esi, 3
+      jmp CopyDwords
+    CopyTwo:
+      mov al, [esi]
+      mov [edi], al
+      mov al, [esi+1]
+      mov [edi+1], al
+      add edi, 2
+      add esi, 2
+      jmp CopyDwords
+    CopyOne:
+      mov al, [esi]
+      mov [edi], al
+      inc edi
+      inc esi
+    CopyDwords:
+      shr ecx, 2
+      rep movsd
+      add esi, nSrcSkip
+      add edi, nDstSkip
+      dec ebx
+      jnz NextRow
+    }
+#else
     do {
       uint32_t nRemainder;
       nRemainder = nBytesPerRow & 3;
@@ -785,6 +832,7 @@ void __fastcall D2MEM_CopyRows(char * pCharSelComp, uint8_t * pSrc, int32_t nDst
       pCharSelComp += nDstStride - nBytesPerRow;
       nRows--;
     } while (nRows);
+#endif
 }
 
 BOOL __fastcall D2MEM_CompareBytes(uint8_t * pBuf1, uint8_t * pBuf2, uint32_t nByteCount) {
@@ -858,12 +906,20 @@ int32_t D2MEM_FindLowestSetBit(uint32_t dwMask) {
       return 0;
     }
 
-    int nBitPos = 0;
-    if (dwMask) {
-      for (; !(dwMask >> nBitPos & 1); nBitPos++) {}
+#if defined(_MSC_VER) && defined(_M_IX86)
+    int32_t nBitPos;
+    __asm {
+      bsf eax, dwMask
+      inc eax
+      mov nBitPos, eax
     }
+    return nBitPos;
+#else
+    int nBitPos = 0;
+    for (; !(dwMask >> nBitPos & 1); nBitPos++) {}
 
     return nBitPos + 1;
+#endif
 }
 
 #if defined(_WIN32)
