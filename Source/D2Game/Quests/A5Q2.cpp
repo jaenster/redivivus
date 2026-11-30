@@ -1093,9 +1093,10 @@ int32_t __fastcall Q32_GetRemainingPrisonersCount(D2QuestDataStrc * pQuestData) 
 // 1.14d mac: 0023ca14
 void __fastcall Q32_PrisonerTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     int nUnitGUID = GetGUIDInline(pUnit);
-    for (int nPrisonerGroupIdx = 0; nPrisonerGroupIdx < 3; ++nPrisonerGroupIdx) {
-      if (nUnitGUID == pQuestData->pQuestSpecificData.pA5Q2->anBarricadePortalGUID[nPrisonerGroupIdx]) {
-        D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
+    int nPrisonerGroupIdx = 0;
+    D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
+    for (; nPrisonerGroupIdx < 3; ++nPrisonerGroupIdx) {
+      if (nUnitGUID == pA5Q2Data->anBarricadePortalGUID[nPrisonerGroupIdx]) {
         switch (GetAnimModeInline(pUnit)) {
           case eD2MonsterAnimMode_ns::Neutral:
             D2Common::Units::ChangeAnimMode(pUnit, Walk);
