@@ -63,19 +63,119 @@ static inline eD2ItemQuality GetItemQualityInline(D2UnitStrc * pUnit) {
     return QUALITY_NORMAL;
 }
 
-// ITEM_GetItemsTxt_bHasInv as the game inlines it: ITEMS_CountContainerItems 0062a900.
+// ITEM_GetItemsTxt_bHasInv as the game inlines it: ITEMS_CountContainerItems 0062a900, GetItemColor 0062c100.
 static inline int32_t ITEM_GetItemsTxt_bHasInvInline(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_ITEM)) {
+    if (Units::GetTypeInline(pUnit) != UNIT_ITEM) {
       return 0;
     }
 
-    int nClassId = pUnit->nClassId;
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pUnit));
     if (pItemsTxt) {
       return pItemsTxt->bHasInv;
     }
 
     return 0;
+}
+
+// ITEMS_ValidateItemQualityCode (0062a250) as the game inlines it: GetItemColor 0062c100.
+static inline char ITEMS_ValidateItemQualityCodeInline(int32_t nCode, uint32_t nQuality) {
+    if (nCode <= 0 || nCode >= 9 || (int32_t)nQuality < 0 || (int32_t)nQuality >= 0x15) {
+      return '\0';
+    }
+
+    uint8_t nPacked = nQuality & 0x1f;
+    nPacked += nCode << 5;
+    return (char)nPacked;
+}
+// GetMagicSuffix as the game inlines it: GetItemColor 0062c100.
+static inline uint16_t GetMagicSuffixInline(D2UnitStrc * pUnit, int nIndex) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      return pUnit->pUnitData.pUnitDataItem->wMagicSuffix[nIndex];
+    }
+
+    return 0;
+}
+
+static inline int16_t GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      return pUnit->pUnitData.pUnitDataItem->wMagicPrefix[nIndex];
+    }
+
+    return 0;
+}
+
+static inline uint16_t GetAutoMagicInline(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      return pUnit->pUnitData.pUnitDataItem->wAutoMagic;
+    }
+
+    return 0;
+}
+
+// ITEMS_WriteClampedValueToBitBuffer (0062af50) as the game inlines it at the call sites with a constant width.
+static inline void ITEMS_WriteClampedValueToBitBufferInline(int32_t nBits, uint32_t nValue, D2BitBufferStrc * pBitBuffer) {
+    if (nBits != 32) {
+      nValue = min(max(nValue, 0), (1 << D2_SHIFT_COUNT(nBits)) - 1); // steer-ok: windef.h min/max macros
+    }
+
+    Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, nValue, nBits);
+}
+
+static inline eD2BodyLoc GetBodyLocationInline(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      return pUnit->pUnitData.pUnitDataItem->eBodyLoc;
+    }
+
+    return BODYLOC_NONE;
+}
+
+static inline eInventoryPage ITEM_GetContainingInventoryPageInline(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      return pUnit->pUnitData.pUnitDataItem->ePage;
+    }
+
+    return INVPAGE_None;
+}
+
+static inline eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      return pUnit->pUnitData.pUnitDataItem->dwItemFlags;
+    }
+
+    return 0;
+}
+
+static inline char * ITEM_GetItemData_szPlayerNameInline(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      return pUnit->pUnitData.pUnitDataItem->szPlayerName;
+    }
+
+    return nullptr;
+}
+
+static inline uint8_t ITEM_GetItemData_nEarLevelInline(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      return pUnit->pUnitData.pUnitDataItem->nEarLevel;
+    }
+
+    return 1;
+}
+
+static inline D2ItemStatCostTxt * TXT_ItemStatCost_GetLineInline(eD2UnitStat eUnitStat) {
+    if ((int)eUnitStat >= 0 && (int)eUnitStat < sgptDataTable->nTxtItemStatCostSize) {
+      return sgptDataTable->pTxtItemStatCost + eUnitStat;
+    }
+
+    return nullptr;
+}
+
+// Whether an item lies on the floor (on the ground or still dropping).
+static inline BOOL ITEMS_IsOnGroundInline(D2UnitStrc * pItem) {
+    if (pItem && (pItem->eAnimMode.eItemMode == Ground || pItem->eAnimMode.eItemMode == Dropped)) {
+      return TRUE;
+    }
+
+    return FALSE;
 }
 
 } // namespace D2Common::ITEMS::Items
