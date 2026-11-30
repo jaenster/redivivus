@@ -112,16 +112,6 @@ __attribute__((noinline)) inline int32_t __fastcall ValidateClassId(int32_t nCla
 }
 #endif // D2_DEFINED_INLINE_00463900
 
-// ValidateClassId as the game inlines it at its call sites: the class id, or -1 when it is
-// outside monstats.
-static inline int32_t ValidateClassIdInline(int32_t nClassId) {
-    if (nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return -1;
-    }
-
-    return nClassId;
-}
-
 __attribute__((noinline)) inline uint32_t __fastcall GetSomeMonsterStatFlag(int32_t nMonsterClassId, uint32_t nStatBitIndex) {
     D2MonStats2Txt* pMonStatsExTxt = nullptr;
     if (nMonsterClassId >= 0 && nMonsterClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
