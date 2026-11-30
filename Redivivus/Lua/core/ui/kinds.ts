@@ -139,8 +139,8 @@ kinds.rich = {
 
 // --- controls -----------------------------------------------------------------------------------
 
-function buttonLabel(w: Widget): string {
-    return w.str("label", w.str("text", ""));
+function buttonLabel(ctx: Context, w: Widget): string {
+    return ctx.theme.buttonText(w.str("label", w.str("text", "")));
 }
 
 /**
@@ -149,7 +149,7 @@ function buttonLabel(w: Widget): string {
  */
 function buttonArt(ctx: Context, w: Widget): [ButtonVariant, string] {
     let variant = w.str("variant", ButtonVariant.Medium) as ButtonVariant;
-    const label = buttonLabel(w);
+    const label = buttonLabel(ctx, w);
     if (variant === ButtonVariant.Small) {
         // Fonts follow the art's height, so measure in each candidate's font until one fits.
         variant = ctx.theme.fitButton(0);
@@ -385,8 +385,9 @@ kinds.textField = {
 
 // --- tabs -----------------------------------------------------------------------------------------
 
-function tabLabels(w: Widget): string[] {
-    return (w.props.labels as string[] | undefined) ?? [];
+function tabLabels(ctx: Context, w: Widget): string[] {
+    const labels = (w.props.labels as string[] | undefined) ?? [];
+    return labels.map((l) => ctx.theme.buttonText(l));
 }
 
 /**
@@ -395,7 +396,7 @@ function tabLabels(w: Widget): string[] {
  * whose row fits, with the labels cut to its room; failing that the smallest.
  */
 function tabArt(ctx: Context, w: Widget, width: number): ButtonVariant {
-    const labels = tabLabels(w);
+    const labels = tabLabels(ctx, w);
     const variants = ctx.theme.tabVariants();
     const gap = w.num("gap", 2);
     let widest: ButtonVariant | undefined = undefined;
@@ -416,7 +417,7 @@ function tabArt(ctx: Context, w: Widget, width: number): ButtonVariant {
 
 /** Each tab's x and width, in the art tabArt picks for the inner width, placed by `justify`. */
 function tabRects(ctx: Context, w: Widget): number[] {
-    const labels = tabLabels(w);
+    const labels = tabLabels(ctx, w);
     const b = inner(ctx, w);
     const tw = ctx.theme.buttonSize(tabArt(ctx, w, b[2]))[0];
     const gap = w.num("gap", 2);
@@ -434,13 +435,13 @@ function tabRects(ctx: Context, w: Widget): number[] {
 kinds.tabs = {
     rigid: true,
     measure(ctx, w, availW) {
-        const labels = tabLabels(w);
+        const labels = tabLabels(ctx, w);
         const size = ctx.theme.buttonSize(tabArt(ctx, w, availW));
         return [labels.length * size[0] + Math.max(0, labels.length - 1) * w.num("gap", 2), size[1]];
     },
     paint(ctx, w) {
         const r = tabRects(ctx, w);
-        const labels = tabLabels(w);
+        const labels = tabLabels(ctx, w);
         const b = inner(ctx, w);
         const variant = tabArt(ctx, w, b[2]);
         const font = ctx.theme.font(ctx.theme.buttonFont(ctx.theme.buttonSize(variant)[1]));

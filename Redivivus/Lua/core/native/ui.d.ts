@@ -24,7 +24,7 @@ export interface NativeUi {
     drawNineSlice(sprite: number, frames: number[], x: number, y: number, w: number, h: number, mode: number): void;
     fillRect(x: number, y: number, w: number, h: number, rgb: number, alpha: number): void;
     drawLine(x0: number, y0: number, x1: number, y1: number, rgb: number, alpha: number): void;
-    drawText(font: number, text: string, x: number, y: number, colour: number): void;
+    drawText(font: number, text: string, x: number, y: number, colour: number, mode?: number): void;
     pushScissor(x: number, y: number, w: number, h: number): void;
     popScissor(): void;
 }

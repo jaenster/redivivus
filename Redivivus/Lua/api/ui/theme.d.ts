@@ -15,6 +15,8 @@ export interface Theme {
     buttonRoom(variant: ButtonVariant): number;
     /** The art a Small button with a label this wide is drawn with: the smallest it fits in. */
     fitButton(labelWidth: number): ButtonVariant;
+    /** A button's or tab's label as the theme writes it (measured and cut in this form). */
+    buttonText(label: string): string;
     /** The font a button's label is drawn in, by the height of its art. */
     buttonFont(height: number): FontRole;
     /** The art tabs may use, smallest first; a row of tabs uses one for all of them. */

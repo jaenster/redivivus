@@ -223,6 +223,16 @@ class StockTheme implements Theme {
     buttonRoom(variant: ButtonVariant): number {
         return BUTTON_ROOM[isArt(variant) ? variant : this.fitButton(0)] ?? 0;
     }
+    buttonText(label: string): string {
+        // The game's button strings are capitals throughout (Exocet's lower case is small capitals,
+        // which mixed into a label reads as two fonts). ASCII only, as Lua's string.upper does.
+        let out = "";
+        for (let i = 0; i < label.length; i++) {
+            const c = label.charCodeAt(i);
+            out += c >= 0x61 && c <= 0x7a ? String.fromCharCode(c - 0x20) : label.charAt(i);
+        }
+        return out;
+    }
     fitButton(labelWidth: number): ButtonVariant {
         for (let i = 0; i < SMALL_ART.length; i++) if (labelWidth <= BUTTON_ROOM[SMALL_ART[i]]) return SMALL_ART[i];
         return SMALL_ART[SMALL_ART.length - 1];
@@ -344,14 +354,16 @@ class StockTheme implements Theme {
         // FontExocet10 when h >= 35, else FontRidiculous; x = left + max(0, (w - textW) / 2); baseline
         // y = bottom - (h - lineH) / 2 + off, off 4 when h >= 35, 3 when h == 32, 2 when h > 20, else 1;
         // pressed moves it 2 left and 2 down. lineH is the .tbl line height, which is
-        // fontLineHeight * 10 / 16 rounded up.
+        // fontLineHeight * 10 / 16 rounded up. The glyphs are drawn DRAW_DARKTRANSPARENT (the
+        // multiply table), so the label reads as cut into the stone: the font's light edge
+        // pixels vanish into the art and only its dark core shows.
         const font = this.font(this.buttonFont(h));
         const tw = b.measureText(font, label);
         const lineH = Math.ceil((b.fontLineHeight(font) * 10) / 16);
         const off = h >= 35 ? 4 : h === 32 ? 3 : h > 20 ? 2 : 1;
         const bottom = y + h - 1;
         const baseline = bottom - Math.floor((h - lineH) / 2) + off + (pressed ? 2 : 0);
-        b.drawText(font, label, x + Math.max(0, Math.floor((w - tw) / 2)) - (pressed ? 2 : 0), baseline - b.fontAscent(font) + 1, colour);
+        b.drawText(font, label, x + Math.max(0, Math.floor((w - tw) / 2)) - (pressed ? 2 : 0), baseline - b.fontAscent(font) + 1, colour, BlendMode.AlphaBlack);
     }
 
     paintButton(b: Backend, w: Widget, variant: ButtonVariant, label: string, pressed: boolean, _hover: boolean, disabled: boolean): void {

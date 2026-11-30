@@ -381,8 +381,9 @@ static int N_drawText(lua_State* L) {
     int x = IntArg(L, 3);
     int y = IntArg(L, 4);
     int c = IntArg(L, 5);
+    int m = lua_isnoneornil(L, 6) ? 0 : IntArg(L, 6);
     if (Drawing(L) && f > 0 && nLen > 0) {
-        Ui(L)->DrawText(f, psz, nLen > 1024 ? 1024 : nLen, x, y, c);
+        Ui(L)->DrawText(f, psz, nLen > 1024 ? 1024 : nLen, x, y, c, m);
     }
     return 0;
 }

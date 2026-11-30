@@ -94,7 +94,7 @@ export class HeadlessMetrics implements Backend {
     drawNineSlice(_s: SpriteHandle, _fr: number[], _x: number, _y: number, _w: number, _h: number, _m: BlendMode): void {}
     fillRect(_x: number, _y: number, _w: number, _h: number, _rgb: number, _a: number): void {}
     drawLine(_x0: number, _y0: number, _x1: number, _y1: number, _rgb: number, _a: number): void {}
-    drawText(_f: FontHandle, _t: string, _x: number, _y: number, _c: number): void {}
+    drawText(_f: FontHandle, _t: string, _x: number, _y: number, _c: number, _mode?: BlendMode): void {}
     pushScissor(_x: number, _y: number, _w: number, _h: number): void {}
     popScissor(): void {}
 }
