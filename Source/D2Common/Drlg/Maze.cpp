@@ -387,7 +387,7 @@ void __stdcall DRLGMAZE_PickRoomPresets(D2RoomExStrc * pRoomEx) {
     D2LvlMazeTxt* pMazeTxt;
     pMazeTxt = pRoomEx->pLevel->pDrlgLevelData.pTxtLvlMaze;
     for (pNeighbor = pRoomEx->pLevel->pRoomExFirst; pNeighbor; pNeighbor = pNeighbor->pRoomExNext) {
-      if (pRoomEx != pNeighbor && ~(pNeighbor->pRoomExData.pRoomExDataPreset->nFlags >> 1) & 1) {
+      if (pNeighbor != pRoomEx && ~(pNeighbor->pRoomExData.pRoomExDataPreset->nFlags >> 1) & 1) {
         nDeltaX = 0;
         nDeltaY = 0;
         _bWithinDistance = DrlgRoom::DRLGCOORDS_IsWithinDistance(&pRoomEx->sCoords, &pNeighbor->sCoords, 1, &nDeltaX, &nDeltaY);
@@ -414,6 +414,27 @@ void __stdcall DRLGMAZE_PickRoomPresets(D2RoomExStrc * pRoomEx) {
     }
 }
 
+// AllocateRoomEx (00670d70) as the original expands it in DRLGMAZE_AllocRoomExAndPickPreset (00670de0)
+// and DRLGMAZE_CanPlaceRoomInDirection (00672340).
+static inline D2RoomExStrc * AllocateRoomExInline(D2RoomExStrc * pSourceRoom, eDrlgDirection eNeighborDir, int bPickPresets) {
+    D2RoomExStrc* pRoomEx = DrlgRoom::DRLGROOMEX_AllocRoomEx(pSourceRoom->pLevel, 2);
+    D2LvlMazeTxt* pMaze = pRoomEx->pLevel->pDrlgLevelData.pTxtLvlMaze;
+    pRoomEx->sCoords.WorldSize.x = pMaze->SizeX;
+    pRoomEx->sCoords.WorldSize.y = pMaze->SizeY;
+    if (!DRLGMAZE_PlaceRoomAdjacent(eNeighborDir, pRoomEx, pSourceRoom)) {
+      DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pRoomEx);
+      return nullptr;
+    }
+
+    DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pSourceRoom, pRoomEx, eNeighborDir);
+    if (bPickPresets) {
+      DRLGMAZE_PickRoomPresets(pRoomEx);
+    }
+
+    DrlgRoom::AddRoomExToLevel(pSourceRoom->pLevel, pRoomEx);
+    return pRoomEx;
+}
+
 // Allocates a new maze room, sets its size from LvlMaze.txt, attempts to replace the source room at the given direction, and picks presets if successful. EDI is callee-saved, not a parameter: pushed at 00670d79 and overwritten at 00670d84 before any read (1.14d asm).
 // 1.14d mac: 001535f2
 static D2RoomExStrc * __stdcall AllocateRoomEx(D2RoomExStrc * pSourceRoom, eDrlgDirection eNeighborDir, int bPickPresets) {
@@ -438,28 +459,19 @@ static D2RoomExStrc * __stdcall AllocateRoomEx(D2RoomExStrc * pSourceRoom, eDrlg
 
 // 1.14d mac: 0015337a
 static D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomExAndPickPreset(D2RoomExStrc * pSourceRoom, eDrlgDirection eDir, uint32_t argPresetIndex, uint32_t argVariant, int32_t argPickSource) {
-    int _bReplaceOk;
-    bool bReplaceOk;
-    D2RoomExStrc* pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pSourceRoom->pLevel, 2);
-    D2LvlMazeTxt* pLvlMazeTxt = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-    pNewRoom->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
-    pNewRoom->sCoords.WorldSize.y = pLvlMazeTxt->SizeY;
-    _bReplaceOk = DRLGMAZE_PlaceRoomAdjacent(eDir, pNewRoom, pSourceRoom);
-    if (!_bReplaceOk) {
-      DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
+    D2RoomExStrc* pNewRoom = AllocateRoomExInline(pSourceRoom, eDir, FALSE);
+    if (!pNewRoom) {
       return nullptr;
     }
 
-    DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pSourceRoom, pNewRoom, eDir);
-    DrlgRoom::AddRoomExToLevel(pSourceRoom->pLevel, pNewRoom);
     if (argPickSource) {
       DRLGMAZE_PickRoomPreset(pSourceRoom, 1);
     }
 
-    D2DrlgPresetRoomStrc* pDVar1 = pNewRoom->pRoomExData.pRoomExDataPreset;
-    pDVar1->nFlags |= 2;
-    pDVar1->nLevelPrest = argPresetIndex;
-    pDVar1->nPickedFile = argVariant;
+    D2DrlgPresetRoomStrc* pPreset = pNewRoom->pRoomExData.pRoomExDataPreset;
+    pPreset->nFlags |= 2;
+    pPreset->nLevelPrest = argPresetIndex;
+    pPreset->nPickedFile = argVariant;
     return pNewRoom;
 }
 
@@ -1342,16 +1354,8 @@ static BOOL DRLGMAZE_CanPlaceRoomInDirection(D2RoomExStrc * pRoomEx, eDrlgDirect
       }
     }
 
-    D2RoomExStrc* pTestRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pRoomEx->pLevel, 2);
-    D2LvlMazeTxt* pLvlMazeTxt = pTestRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-    pTestRoom->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
-    pTestRoom->sCoords.WorldSize.y = pLvlMazeTxt->SizeY;
-    if (!DRLGMAZE_PlaceRoomAdjacent(eDirection, pTestRoom, pRoomEx)) {
-      DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pTestRoom);
-      pTestRoom = nullptr;
-    } else {
-      DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pRoomEx, pTestRoom, eDirection);
-      DrlgRoom::AddRoomExToLevel(pRoomEx->pLevel, pTestRoom);
+    D2RoomExStrc* pTestRoom = AllocateRoomExInline(pRoomEx, eDirection, FALSE);
+    if (pTestRoom) {
       DRLGMAZE_PickRoomPreset(pTestRoom, 1);
     }
 
