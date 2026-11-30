@@ -278,300 +278,196 @@ static BOOL __stdcall CUBE_ParseInputItem(char * pszField, D2CubeInputStrc * pIn
     return TRUE;
 }
 
+static inline char * CUBE_NextToken(char * * ppszText, const char * szSet) {
+    char* szToken = *ppszText;
+    *ppszText += strcspn(szToken, szSet);
+    if (**ppszText) {
+      **ppszText = '\0';
+      ++*ppszText;
+    } else {
+      *ppszText = nullptr;
+    }
+
+    return szToken;
+}
+
+static D2_FORCEINLINE BOOL CUBE_SetOutputItemByCode(D2CubeOutputStrc * pOutput, char * szText) {
+    int nItemClassId;
+    if (strlen(szText) <= 4 && DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(CUBE_StringToCode(szText), &nItemClassId)) {
+      pOutput->nType = 0xfc;
+      pOutput->nItemClassId = nItemClassId;
+      return TRUE;
+    }
+
+    return FALSE;
+}
+
+static D2_FORCEINLINE BOOL CUBE_SetOutputItemByName(D2CubeOutputStrc * pOutput, char * szText) {
+    int nLinkIndex;
+    if (strlen(szText) <= 4 && (nLinkIndex = Fog::Src::Excel::GetClassIdFromName(DATATBLS::MonsterTbls::sgtDataTable.pTxtItemTypesLink, CUBE_StringToCode(szText), 0)) >= 0) {
+      pOutput->nType = 0xfd;
+      pOutput->nItemClassId = nLinkIndex;
+      return TRUE;
+    }
+
+    nLinkIndex = -1;
+    if (DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItemsLink) {
+      nLinkIndex = Fog::Src::Excel::GetLinkNodeIndex(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItemsLink, szText, 0);
+    }
+
+    if (nLinkIndex >= 0) {
+      int nItemClassId;
+      DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItems[nLinkIndex].dwItemCode, &nItemClassId);
+      pOutput->wFlagsAndUpgrade |= 8;
+      pOutput->nType = 0xfc;
+      pOutput->nQuality = QUALITY_UNIQUE;
+      pOutput->nUniqueItemId = nLinkIndex + 1;
+      pOutput->nItemClassId = nItemClassId;
+      pOutput->nILvl = DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItems[nLinkIndex].lvl;
+      return TRUE;
+    }
+
+    nLinkIndex = -1;
+    if (DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItemsLink) {
+      nLinkIndex = Fog::Src::Excel::GetLinkNodeIndex(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItemsLink, szText, 0);
+    }
+
+    if (nLinkIndex >= 0) {
+      int nItemClassId;
+      DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItems[nLinkIndex].dwItemCode, &nItemClassId);
+      pOutput->wFlagsAndUpgrade |= 8;
+      pOutput->nType = 0xfc;
+      pOutput->nQuality = QUALITY_SET;
+      pOutput->nUniqueItemId = nLinkIndex + 1;
+      pOutput->nItemClassId = nItemClassId;
+      pOutput->nILvl = DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItems[nLinkIndex].lvl;
+    }
+
+    return FALSE;
+}
+
+static D2_FORCEINLINE BOOL CUBE_SetOutputItemBySpecialName(D2CubeOutputStrc * pOutput, char * szText) {
+    if (!_stricmp(szText, "Cow Portal")) {
+      pOutput->nType = 1;
+      return TRUE;
+    }
+
+    if (!_stricmp(szText, "Pandemonium Portal")) {
+      pOutput->nType = 2;
+      return TRUE;
+    }
+
+    if (!_stricmp(szText, "Pandemonium Finale Portal")) {
+      pOutput->nType = 3;
+      return TRUE;
+    }
+
+    if (!strcmp(szText, "usetype")) {
+      pOutput->nType = 0xff;
+      return TRUE;
+    }
+
+    if (!strcmp(szText, "useitem")) {
+      pOutput->nType = 0xfe;
+      return TRUE;
+    }
+
+    return FALSE;
+}
+
 // CUBE_ParseOutputItem
 // Parses cubeserver output token into D2CubeOutputStrc (portals/useitem/usetype/item code, qty, pre/suf, quality, flags: eth/sock/mod/uns/rem/reg/exc/eli/rep/rch).
 // 1.14d mac: 001417d2
-static void __stdcall CUBE_ParseOutputItem(D2CubeOutputStrc * pOutput, char * pszField) {
-    D2CubeOutputStrc* pDVar1;
-    int32_t nItemTypeClassId;
-    int32_t nLinkIndex;
-    long int nAtol;
-    char* pszScan;
-    bool bTokenMatch;
-    char* pszPadded;
-    int nOutput;
-    int nPszPadded;
-    uint32_t nPszPadded2;
-    D2CubeOutputStrc* pOutputCopy;
-    pOutputCopy = pOutput;
-    if (*pszField == '\"') {
-      pszField++;
+static BOOL __stdcall CUBE_ParseOutputItem(D2CubeOutputStrc * pOutput, char * pszField) {
+    char* szText = pszField;
+    if (*szText == '\"') {
+      ++szText;
     }
 
-    char cCur;
-    cCur = *pszField;
-    char* pszCursor;
-    pszCursor = pszField;
-    while (cCur != '\0') {
+    for (char* pszCursor = szText; *pszCursor; ++pszCursor) {
       if (*pszCursor == '\"') {
         *pszCursor = '\0';
       }
-
-      pszCursor++;
-      cCur = *pszCursor;
     }
 
-    char* pszItemCodeField;
-    pszItemCodeField = pszField;
-    size_t nSpanLen;
-    nSpanLen = strcspn(pszField, ",");
-    pszCursor = pszField + nSpanLen;
-    if (*pszCursor != '\0') {
-      *pszCursor = '\0';
-      pszCursor++;
+    char* pszNext = &szText[strcspn(szText, ",")];
+    if (*pszNext) {
+      *pszNext = '\0';
+      ++pszNext;
     } else {
-      pszCursor = 0;
+      pszNext = nullptr;
     }
 
-    char* szPaddedCode;
-    szPaddedCode = pszCursor;
-    int nTokenCmpLen;
-    nTokenCmpLen = _stricmp(pszField, "Cow Portal");
-    if (!nTokenCmpLen) {
-      pOutputCopy->nType = 1;
-    } else {
-      D2ItemsTxt* pItemsTxt;
-      nTokenCmpLen = _stricmp(pszField, "Pandemonium Portal");
-      if (!nTokenCmpLen) {
-        pOutputCopy->nType = 2;
-      } else {
-        nTokenCmpLen = _stricmp(pszField, "Pandemonium Finale Portal");
-        if (!nTokenCmpLen) {
-          pOutputCopy->nType = 3;
-        } else {
-          bTokenMatch = !strcmp(pszItemCodeField, "usetype");
-          pszCursor = szPaddedCode;
-          if (bTokenMatch) {
-            pOutputCopy->nType = 0xff;
-          } else {
-            bTokenMatch = !strcmp(pszItemCodeField, "useitem");
-            if (bTokenMatch) {
-              pOutputCopy->nType = 0xfe;
-            } else {
-              if ((uint32_t)(int)strlen(pszItemCodeField) <= 4) {
-                CUBE_PadItemCodeString(pszItemCodeField, (char*)&nPszPadded2);
-                pItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(nPszPadded2, (int*)&nPszPadded);
-                if (pItemsTxt) {
-                  pOutputCopy->nType = 0xfc;
-                  pOutputCopy->nItemClassId = (uint16_t)nPszPadded;
-                  pszCursor = szPaddedCode;
-                  goto parse_modifiers;
-                }
-              }
-              if ((uint32_t)(int)strlen(pszItemCodeField) <= 4) {
-                CUBE_PadItemCodeString(pszItemCodeField, (char*)&nPszPadded2);
-                nItemTypeClassId = Fog::Src::Excel::GetClassIdFromName(DATATBLS::MonsterTbls::sgtDataTable.pTxtItemTypesLink, nPszPadded2, 0);
-                if (nItemTypeClassId >= 0) {
-                  pOutputCopy->nType = 0xfd;
-                  pOutputCopy->nItemClassId = (uint16_t)nItemTypeClassId;
-                  pszCursor = szPaddedCode;
-                  goto parse_modifiers;
-                }
-              }
-              if (!DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItemsLink || (nLinkIndex = Fog::Src::Excel::GetLinkNodeIndex(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItemsLink, pszItemCodeField, 0) , nLinkIndex < 0)) {
-                if (!DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItemsLink) {
-                  return;
-                }
-
-                nLinkIndex = Fog::Src::Excel::GetLinkNodeIndex(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItemsLink, pszItemCodeField, 0);
-                if (nLinkIndex < 0) {
-                  return;
-                }
-
-                DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItems[nLinkIndex].dwItemCode, (int*)&nOutput);
-                pOutputCopy->wFlagsAndUpgrade |= 8;
-                pOutputCopy->nType = 0xfc;
-                pOutputCopy->nQuality = 5;
-                pOutputCopy->nUniqueItemId = (short int)nLinkIndex + 1;
-                pOutputCopy->nItemClassId = (uint16_t)nOutput;
-                pOutputCopy->nILvl = (uint8_t)DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItems[nLinkIndex].lvl;
-                return;
-              }
-
-              DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItems[nLinkIndex].dwItemCode, (int*)&nPszPadded);
-              pOutputCopy->wFlagsAndUpgrade |= 8;
-              pOutputCopy->nType = 0xfc;
-              pOutputCopy->nQuality = 7;
-              pOutputCopy->nUniqueItemId = (short int)nLinkIndex + 1;
-              pOutputCopy->nItemClassId = (uint16_t)nPszPadded;
-              pOutputCopy->nILvl = (uint8_t)DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItems[nLinkIndex].lvl;
-              pszCursor = szPaddedCode;
-            }
-          }
-        }
-      }
+    if (!CUBE_SetOutputItemBySpecialName(pOutput, szText) && !CUBE_SetOutputItemByCode(pOutput, szText) && !CUBE_SetOutputItemByName(pOutput, szText)) {
+      return FALSE;
     }
 
-    parse_modifiers:
-    if (pszCursor) {
-      pszPadded = (char*)pOutputCopy->wSuffixId;
-      pszItemCodeField = (char*)pOutputCopy->wPrefixId;
+    uint16_t* pPrefix;
+    uint16_t* pSuffix;
+    if (pszNext) {
+      pSuffix = pOutput->wSuffixId;
+      pPrefix = pOutput->wPrefixId;
       do {
-        pszCursor = szPaddedCode;
-        nSpanLen = strcspn(szPaddedCode, "=,");
-        pDVar1 = pOutput;
-        pszScan = pszCursor + nSpanLen;
-        if (*pszScan != '\0') {
-          *pszScan = '\0';
-          szPaddedCode = pszScan + 1;
+        char* pszToken = CUBE_NextToken(&pszNext, "=,");
+        if (!pszToken) {
+          break;
+        }
+
+        if (!strcmp(pszToken, "qty")) {
+          pOutput->nQuantity = atoi(CUBE_NextToken(&pszNext, ","));
+        } else if (!strcmp(pszToken, "pre")) {
+          *pPrefix = atoi(CUBE_NextToken(&pszNext, ","));
+          ++pPrefix;
+        } else if (!strcmp(pszToken, "suf")) {
+          *pSuffix = atoi(CUBE_NextToken(&pszNext, ","));
+          ++pSuffix;
+        } else if (!strcmp(pszToken, "low")) {
+          pOutput->nQuality = QUALITY_LOW;
+        } else if (!strcmp(pszToken, "nor")) {
+          pOutput->nQuality = QUALITY_NORMAL;
+        } else if (!strcmp(pszToken, "hiq")) {
+          pOutput->nQuality = QUALITY_SUPERIOR;
+        } else if (!strcmp(pszToken, "mag")) {
+          pOutput->nQuality = QUALITY_MAGIC;
+        } else if (!strcmp(pszToken, "set")) {
+          pOutput->nQuality = QUALITY_SET;
+        } else if (!strcmp(pszToken, "rar")) {
+          pOutput->nQuality = QUALITY_RARE;
+        } else if (!strcmp(pszToken, "uni")) {
+          pOutput->nQuality = QUALITY_UNIQUE;
+        } else if (!strcmp(pszToken, "crf")) {
+          pOutput->nQuality = QUALITY_CRAFTED;
+        } else if (!strcmp(pszToken, "tmp")) {
+          pOutput->nQuality = QUALITY_TAMPERED;
+        } else if (!strcmp(pszToken, "eth")) {
+          pOutput->wFlagsAndUpgrade |= 4;
+        } else if (!strcmp(pszToken, "sock")) {
+          pOutput->wFlagsAndUpgrade |= 2;
+          pOutput->nQuantity = CUBE_TokenizeAndParseInt(",", &pszNext);
+        } else if (!strcmp(pszToken, "mod")) {
+          pOutput->wFlagsAndUpgrade |= 1;
+        } else if (!strcmp(pszToken, "uns")) {
+          pOutput->wFlagsAndUpgrade |= 0x10;
+        } else if (!strcmp(pszToken, "rem")) {
+          pOutput->wFlagsAndUpgrade |= 0x20;
+        } else if (!strcmp(pszToken, "reg")) {
+          pOutput->wFlagsAndUpgrade |= 0x40;
+          pOutput->nType = 0xff;
+        } else if (!strcmp(pszToken, "exc")) {
+          pOutput->wFlagsAndUpgrade |= 0x80;
+        } else if (!strcmp(pszToken, "eli")) {
+          pOutput->wFlagsAndUpgrade |= 0x100;
+        } else if (!strcmp(pszToken, "rep")) {
+          pOutput->wFlagsAndUpgrade |= 0x200;
+        } else if (!strcmp(pszToken, "rch")) {
+          pOutput->wFlagsAndUpgrade |= 0x400;
         } else {
-          szPaddedCode = 0;
+          break;
         }
-
-        pszScan = szPaddedCode;
-        if (!pszCursor) {
-          return;
-        }
-
-        bTokenMatch = !strcmp(pszCursor, "qty");
-        if (bTokenMatch) {
-          nSpanLen = strcspn(szPaddedCode, ",");
-          pszCursor = pszScan + nSpanLen;
-          if (*pszCursor != '\0') {
-            *pszCursor = '\0';
-            szPaddedCode = pszCursor + 1;
-            nAtol = atoi(pszScan);
-            pOutput->nQuantity = (uint8_t)nAtol;
-          } else {
-            szPaddedCode = 0;
-            nAtol = atoi(pszScan);
-            pOutput->nQuantity = (uint8_t)nAtol;
-          }
-        } else {
-          bTokenMatch = !strcmp(pszCursor, "pre");
-          if (bTokenMatch) {
-            nSpanLen = strcspn(szPaddedCode, ",");
-            pszCursor = pszScan + nSpanLen;
-            if (*pszCursor != '\0') {
-              *pszCursor = '\0';
-              szPaddedCode = pszCursor + 1;
-            } else {
-              szPaddedCode = 0;
-            }
-
-            nAtol = atoi(pszScan);
-            *(short int*)pszItemCodeField = (short int)nAtol;
-            pszItemCodeField += 2;
-          } else {
-            bTokenMatch = !strcmp(pszCursor, "suf");
-            if (bTokenMatch) {
-              nSpanLen = strcspn(szPaddedCode, ",");
-              pszCursor = pszScan + nSpanLen;
-              if (*pszCursor != '\0') {
-                *pszCursor = '\0';
-                szPaddedCode = pszCursor + 1;
-              } else {
-                szPaddedCode = 0;
-              }
-
-              nAtol = atoi(pszScan);
-              *(short int*)pszPadded = (short int)nAtol;
-              pszPadded += 2;
-            } else {
-              bTokenMatch = !strcmp(pszCursor, "low");
-              if (bTokenMatch) {
-                pOutput->nQuality = 1;
-              } else {
-                bTokenMatch = !strcmp(pszCursor, "nor");
-                if (bTokenMatch) {
-                  pOutput->nQuality = 2;
-                } else {
-                  bTokenMatch = !strcmp(pszCursor, "hiq");
-                  if (bTokenMatch) {
-                    pOutput->nQuality = 3;
-                  } else {
-                    bTokenMatch = !strcmp(pszCursor, "mag");
-                    if (bTokenMatch) {
-                      pOutput->nQuality = 4;
-                    } else {
-                      bTokenMatch = !strcmp(pszCursor, "set");
-                      if (bTokenMatch) {
-                        pOutput->nQuality = 5;
-                      } else {
-                        bTokenMatch = !strcmp(pszCursor, "rar");
-                        if (bTokenMatch) {
-                          pOutput->nQuality = 6;
-                        } else {
-                          bTokenMatch = !strcmp(pszCursor, "uni");
-                          if (bTokenMatch) {
-                            pOutput->nQuality = 7;
-                          } else {
-                            bTokenMatch = !strcmp(pszCursor, "crf");
-                            if (bTokenMatch) {
-                              pOutput->nQuality = 8;
-                            } else {
-                              bTokenMatch = !strcmp(pszCursor, "tmp");
-                              if (bTokenMatch) {
-                                pOutput->nQuality = 9;
-                              } else {
-                                bTokenMatch = !strcmp(pszCursor, "eth");
-                                if (bTokenMatch) {
-                                  pOutput->wFlagsAndUpgrade |= 4;
-                                } else {
-                                  bTokenMatch = !strcmp(pszCursor, "sock");
-                                  if (bTokenMatch) {
-                                    pOutput->wFlagsAndUpgrade |= 2;
-                                    nLinkIndex = CUBE_TokenizeAndParseInt(",", &szPaddedCode);
-                                    pDVar1->nQuantity = (uint8_t)nLinkIndex;
-                                  } else {
-                                    bTokenMatch = !strcmp(pszCursor, "mod");
-                                    if (bTokenMatch) {
-                                      pOutput->wFlagsAndUpgrade |= 1;
-                                    } else {
-                                      bTokenMatch = !strcmp(pszCursor, "uns");
-                                      if (bTokenMatch) {
-                                        pOutput->wFlagsAndUpgrade |= 0x10;
-                                      } else {
-                                        bTokenMatch = !strcmp(pszCursor, "rem");
-                                        if (bTokenMatch) {
-                                          pOutput->wFlagsAndUpgrade |= 0x20;
-                                        } else {
-                                          bTokenMatch = !strcmp(pszCursor, "reg");
-                                          if (bTokenMatch) {
-                                            pOutput->wFlagsAndUpgrade |= 0x40;
-                                            pOutput->nType = 0xff;
-                                          } else {
-                                            bTokenMatch = !strcmp(pszCursor, "exc");
-                                            if (bTokenMatch) {
-                                              pOutput->wFlagsAndUpgrade |= 0x80;
-                                            } else {
-                                              bTokenMatch = !strcmp(pszCursor, "eli");
-                                              if (bTokenMatch) {
-                                                pOutput->wFlagsAndUpgrade |= 0x100;
-                                              } else {
-                                                bTokenMatch = !strcmp(pszCursor, "rep");
-                                                if (bTokenMatch) {
-                                                  pOutput->wFlagsAndUpgrade |= 0x200;
-                                                } else {
-                                                  bTokenMatch = !strcmp(pszCursor, "rch");
-                                                  if (!bTokenMatch) {
-                                                    return;
-                                                  }
-
-                                                  pOutput->wFlagsAndUpgrade |= 0x400;
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      } while (szPaddedCode);
+      } while (pszNext);
     }
+
+    return TRUE;
 }
 
 // Wrapper for parsing a single input item field from CubMain.txt. Calls CUBE_ParseInputItem to populate a D2CubeInputStrc at the specified index in the recipe's pInputItem array. Used during CubMain.txt loading.
