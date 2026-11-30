@@ -8,6 +8,8 @@
 #     POSIX layer's wherever the build is simply not Windows.
 #   - no bundle and no frameworks: OpenGL is libGL (an OpenGL 2.1 compatibility context through
 #     SDL3, as on the Mac), and the Mac menu bar (Win32Posix/MacMenu.mm) is not built.
+#   - the renderer: D2OpenGL by default, where the Mac defaults to D2Uni. -nogl asks for D2Uni,
+#     and a GL that gives no 2.1 context falls back to it (OGL_SdlPreferOpenGL, oglSdl.cpp).
 #   - the player's files follow XDG: saves and Registry.ini under $XDG_DATA_HOME/Diablo II
 #     (default ~/.local/share/Diablo II), see Win32Posix/KernelPaths.cpp.
 #
@@ -19,7 +21,7 @@
 #   the layer's unit tests (d2_win32posix_test, d2_sockets_test, d2_smem_test, ...).
 
 option(REDIVIVUS_OPENGL
-    "Link the D2OpenGL renderer into d2_modern as video mode 5 (-opengl), defining D2_RENDERER_OPENGL=1." ON)
+    "Link the D2OpenGL renderer into d2_modern as video mode 5 (the default; -nogl for D2Uni), defining D2_RENDERER_OPENGL=1." ON)
 option(REDIVIVUS_MODS
     "Mods: the mod runtime (Redivivus/Lua, on LuaJIT from 3rdparty/luajit) in d2_modern, every game unit compiled with D2_FEATURE_MODS=1." OFF)
 option(REDIVIVUS_MODS_PATCHABLE "Mods: patchable function entries, which function overrides need." ON)

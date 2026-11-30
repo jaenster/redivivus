@@ -29,7 +29,9 @@ and 800x600 buffers, the surface teardown, the 32-bit cutscene surface, the pale
 presents by converting the 8-bit back buffer through the palette into an ARGB8888 streaming
 texture, scaled into the client area `Win32Posix_GetViewport` gives (aspect kept, nearest), with
 vsync when the settings ask. D2gfx picks it as mode 2 on the modern Mac (`D2GFX.cpp`,
-`Main.cpp`); D2OpenGL takes mode 5 once it is linked in (`D2_RENDERER_OPENGL`).
+`Main.cpp`); D2OpenGL takes mode 5 once it is linked in (`D2_RENDERER_OPENGL`), with `-opengl` on
+the Mac and by default on Linux, where D2Uni is `-nogl` and the fallback when no OpenGL 2.1
+context opens.
 
 Every POSIX difference in the shared files is an `#if D2_BACKEND_POSIX` branch, so the PowerPC
 preprocessed output is unchanged byte for byte:

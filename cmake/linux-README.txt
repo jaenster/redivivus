@@ -4,8 +4,11 @@ Redivivus for Linux
 Diablo II 1.14d recovered as source that builds, compiled natively for Linux (x86_64 or arm64):
 the game on SDL3 and the Win32Posix layer, and the dedicated server.
 
-  diablo2         the game. Software rendering (D2Uni) by default; -opengl for D2OpenGL
-                  (an OpenGL 2.1 compatibility context). -w runs in a window.
+  diablo2         the game. Renders with D2OpenGL (an OpenGL 2.1 compatibility context)
+                  by default; where no such context opens (no GL, or one older than 2.1)
+                  it says so and renders in software (D2Uni) instead. -nogl asks for
+                  software rendering, -opengl for OpenGL without falling back. -w runs
+                  in a window.
   d2host          the dedicated game server (no window, no sound).
   libSDL3.so.0    SDL3, found beside the programs before the system's.
 

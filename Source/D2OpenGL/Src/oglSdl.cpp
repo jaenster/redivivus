@@ -44,12 +44,14 @@
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 
 #include <SDL3/SDL.h>
+#include <stdio.h>
 #include <string.h>
 
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2OpenGL/Src/MacSdkOnWin32.h"
 #include "Source/D2OpenGL/Src/globals.h"
 #include "Source/D2OpenGL/Src/oglMac.h"
+#include "Source/D2OpenGL/Src/oglSdl.h"
 #include "Source/D2gfx/Src/D2GFX.h"
 #include "Source/Fog/Src/LogManager.h"
 
@@ -745,6 +747,86 @@ void OGL_MacSwapBuffers() {
     sSdlGlTakeWindowShot();
     SDL_GL_SwapWindow(gpSdlGlWindow);
     sSdlGlFollowWindow(0);
+}
+
+namespace {
+
+// Whether the command line holds szArg as a word of its own, in any case.
+bool sSdlGlHasArg(const char * szArg) {
+    const char * szLine = GetCommandLineA();
+    const size_t nArg = strlen(szArg);
+    for (const char * p = szLine; p && *p; p++) {
+        if ((p == szLine || p[-1] == ' ' || p[-1] == '\t' || p[-1] == '"') && SDL_strncasecmp(p, szArg, nArg) == 0 &&
+            (p[nArg] == '\0' || p[nArg] == ' ' || p[nArg] == '\t' || p[nArg] == '"')) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Opens a hidden window with the context OGL_MacOpenWindow asks for and reads its version. On
+// failure szWhy says why, and the return is false.
+bool sSdlGlProbe(char * szWhy, size_t nWhy, char * szWhat, size_t nWhat) {
+    if (!SDL_InitSubSystem(SDL_INIT_VIDEO)) {
+        SDL_snprintf(szWhy, nWhy, "no video (%s)", SDL_GetError());
+        return false;
+    }
+    bool bOk = false;
+    SDL_GL_ResetAttributes();
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 2);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 1);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_COMPATIBILITY);
+    SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 0);
+    SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
+    SDL_GL_SetAttribute(SDL_GL_ACCELERATED_VISUAL, 1);
+    SDL_Window * pWindow = SDL_CreateWindow("Diablo II", 64, 64, SDL_WINDOW_OPENGL | SDL_WINDOW_HIDDEN);
+    if (!pWindow) {
+        SDL_snprintf(szWhy, nWhy, "no OpenGL window (%s)", SDL_GetError());
+    } else {
+        SDL_GLContext hContext = SDL_GL_CreateContext(pWindow);
+        if (!hContext) {
+            SDL_snprintf(szWhy, nWhy, "no OpenGL 2.1 context (%s)", SDL_GetError());
+        } else {
+            const char * szVersion = (const char *)::glGetString(GL_VERSION);
+            const char * szRenderer = (const char *)::glGetString(GL_RENDERER);
+            int nMajor = 0, nMinor = 0;
+            if (!szVersion || sscanf(szVersion, "%d.%d", &nMajor, &nMinor) != 2) {
+                SDL_snprintf(szWhy, nWhy, "no OpenGL version (%s)", szVersion ? szVersion : "none");
+            } else if (nMajor < 2 || (nMajor == 2 && nMinor < 1)) {
+                SDL_snprintf(szWhy, nWhy, "OpenGL %s is older than 2.1", szVersion);
+            } else {
+                SDL_snprintf(szWhat, nWhat, "OpenGL %s, %s", szVersion, szRenderer ? szRenderer : "?");
+                bOk = true;
+            }
+            SDL_GL_MakeCurrent(pWindow, nullptr);
+            SDL_GL_DestroyContext(hContext);
+        }
+        SDL_DestroyWindow(pWindow);
+    }
+    SDL_GL_ResetAttributes();
+    SDL_QuitSubSystem(SDL_INIT_VIDEO);
+    return bOk;
+}
+
+}  // namespace
+
+BOOL OGL_SdlPreferOpenGL(BOOL bAsked) {
+    if (bAsked) {
+        return 1;
+    }
+    if (sSdlGlHasArg("-nogl")) {
+        LOGFILE_WriteStringToFile((char *)"OpenGLSDL: -nogl: rendering with D2Uni.");
+        return 0;
+    }
+    char szWhy[512] = "";
+    char szWhat[256] = "";
+    if (!sSdlGlProbe(szWhy, sizeof(szWhy), szWhat, sizeof(szWhat))) {
+        LOGFILE_WriteStringToFile((char *)"OpenGLSDL: *** %s: rendering with D2Uni instead.", szWhy);
+        fprintf(stderr, "Diablo II: %s: rendering with D2Uni (software) instead.\n", szWhy);
+        return 0;
+    }
+    LOGFILE_WriteStringToFile((char *)"OpenGLSDL: %s: rendering with D2OpenGL (-nogl for D2Uni).", szWhat);
+    return 1;
 }
 
 }  // namespace D2OpenGL::oglMac

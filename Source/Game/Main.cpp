@@ -28,6 +28,9 @@ static_assert(sizeof(void*) != 4 || sizeof(D2IniConfigStrc) == 0x3cd, "D2IniConf
 #error "Main.cpp: define exactly one of D2_TARGET_CLIENT or D2_TARGET_SERVER"
 #endif
 #include "Redivivus/Lua/d2_lua.h"
+#if !defined(_WIN32) && D2_BACKEND_POSIX && D2_OS_LINUX && D2_RENDERER_OPENGL && D2_TARGET_CLIENT
+#include "Source/D2OpenGL/Src/oglSdl.h"
+#endif
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1169,9 +1172,15 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
     }
 #elif D2_BACKEND_POSIX
     // The Win32Posix builds (the modern Mac, Linux): the software renderer (D2Uni on SDL3, mode
-    // 2), or OpenGL once it is linked in (D2_RENDERER_OPENGL) and asked for.
+    // 2), or OpenGL once it is linked in (D2_RENDERER_OPENGL). The Mac opens OpenGL when -opengl
+    // asks for it; Linux unless -nogl asks for D2Uni or no OpenGL 2.1 context opens.
 #if D2_RENDERER_OPENGL
-    if (pD2IniData->bOPENGL) {
+#if D2_OS_LINUX && D2_TARGET_CLIENT
+    BOOL bOpenGL = D2OpenGL::oglMac::OGL_SdlPreferOpenGL(pD2IniData->bOPENGL);
+#else
+    BOOL bOpenGL = pD2IniData->bOPENGL;
+#endif
+    if (bOpenGL) {
       eD2ApplicationModeAndRenderer = RENDERED_Unused5;
     } else
 #endif
