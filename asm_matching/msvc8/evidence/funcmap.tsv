@@ -14320,9 +14320,9 @@ start	end	name	tu	symbol	method	detail
 006c6990	006c6a7e	Storm::Source::SBMP::SBMP_DecodePcxMem	Source/Storm/Source/SBMP	?SBMP_DecodePcxMem@SBMP@Source@Storm@@YIHPAIHPAUD2PcxHeaderStrc@@HPAE2HPAH3@Z	sourcemap	sourcemap SBMP.cpp.map
 006c6a80	006c6b69	Storm::Source::SBMP::SBmpDecodeImage	Source/Storm/Source/SBMP	?SBmpDecodeImage@SBMP@Source@Storm@@YGHHPAXI0PAEHPAI22@Z	sourcemap	sourcemap SBMP.cpp.map
 006c6b70	006c6cb0	Storm::Source::SBMP::SBmpLoadImage	Source/Storm/Source/SBMP	?SBmpLoadImage@SBMP@Source@Storm@@YGIPADPAX1HPAI22@Z	sourcemap	sourcemap SBMP.cpp.map
-006c6cb0	006c6e6c	Storm::Source::SBMP::SBmpSaveImageEx	Source/Storm/Source/SBMP	?SBmpSaveImageEx@SBMP@Source@Storm@@YGXPBDPAE1HHHK@Z	sourcemap	sourcemap SBMP.cpp.map
+006c6cb0	006c6e6c	Storm::Source::SBMP::SBmpSaveImageEx	Source/Storm/Source/SBMP	?SBmpSaveImageEx@SBMP@Source@Storm@@YGHPBDPAE1HHHK@Z	sourcemap	sourcemap SBMP.cpp.map
 006c6e70	006c6fff	Storm::Source::SBMP::SBmpAllocLoadImage	Source/Storm/Source/SBMP	?SBmpAllocLoadImage@SBMP@Source@Storm@@YGIPADPAXPAPAXPAI33IP6GPAXI@Z@Z	sourcemap	sourcemap SBMP.cpp.map
-006c7000	006c7026	Storm::Source::SBMP::SBmpSaveImage	Source/Storm/Source/SBMP	?SBmpSaveImage@SBMP@Source@Storm@@YGXPBDPAE1HHH@Z	sourcemap	sourcemap SBMP.cpp.map
+006c7000	006c7026	Storm::Source::SBMP::SBmpSaveImage	Source/Storm/Source/SBMP	?SBmpSaveImage@SBMP@Source@Storm@@YGHPBDPAE1HHH@Z	sourcemap	sourcemap SBMP.cpp.map
 006c7030	006c712b	Storm::Source::SSTR::UTF16_CalculateUTF8Length	Source/Storm/Source/SSTR	?UTF16_CalculateUTF8Length@SSTR@Source@Storm@@YGHPAGHPAH@Z	sourcemap	sourcemap SSTR.cpp.map
 006c7130	006c72f0	Storm::Source::SSTR::SUniConvertUTF16to8	Source/Storm/Source/SSTR	?SUniConvertUTF16to8@SSTR@Source@Storm@@YGHPAEHPAGHPAH2@Z	sourcemap	sourcemap SSTR.cpp.map
 006c72f0	006c740c	Storm::Source::SSTR::UTF8_CalculateUTF16Length	Source/Storm/Source/SSTR	?UTF8_CalculateUTF16Length@SSTR@Source@Storm@@YGHPADHPAH@Z	sourcemap	sourcemap SSTR.cpp.map
