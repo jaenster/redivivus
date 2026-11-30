@@ -585,341 +585,121 @@ void __stdcall DRAW_BuildBrightenTable(LPPALETTEENTRY pPalette) {
 }
 
 void __stdcall DRAW_BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorStrc * pHSLPalette) {
-    double dVar1;
-    uint8_t bVar3;
-    D2HSLColorStrc* pHSLLoopPtr;
-    D2HSLColorStrc* pHSLCopySrc;
-    D2HSLColorStrc* pHSLSrcBase = pHSLPalette;
-    D2HSLColorStrc* pHSLSrc;
-    int nHSLSrcOffset;
-    int nEntryCount;
-    uint32_t nColorIdx;
-    long double fColorMagnitude;
-    D2HSLColorStrc ahslBuffer[256];
-    tagRGBQUAD rgbBuffer[256];
-    double dHueWrapped;
-    float fHueFloat;
-    float fHueWrapped;
-    D2HSLColorStrc* pDVar4 = pHSLPalette + 2;
-    uint32_t nTableIdx = 0;
-    LPPALETTEENTRY pDestEntry = pPalette + 0x14d40;
-    do {
-      dVar1 = (double)nTableIdx;
-      dVar1 *= 15.0;
-      pHSLLoopPtr = ahslBuffer + 1;
-      nHSLSrcOffset = 0x40;
-      pHSLCopySrc = pDVar4;
-      do {
-        pHSLLoopPtr[-1].dHue = pHSLCopySrc[-2].dHue;
-        pHSLLoopPtr[-1].dSaturation = pHSLCopySrc[-2].dSaturation;
-        pHSLLoopPtr[-1].dLightness = pHSLCopySrc[-2].dLightness;
-        dHueWrapped = dVar1 + pHSLLoopPtr[-1].dHue;
-        pHSLLoopPtr[-1].dHue = dHueWrapped;
-        if (360.0 < dHueWrapped) {
-          pHSLLoopPtr[-1].dHue = dHueWrapped - 360.0;
+    PALETTEENTRY aRGBBuffer[256];
+    D2HSLColorStrc aHSLBuffer[256];
+    uint32_t nShift;
+    uint32_t nColor;
+    uint32_t nIndex;
+
+    for (nShift = 0; nShift < 24; nShift++) {
+      const double dHueShift = (float)nShift * 15.0;
+      for (nColor = 0; nColor < 0x100; nColor++) {
+        aHSLBuffer[nColor] = pHSLPalette[nColor];
+        aHSLBuffer[nColor].dHue += dHueShift;
+        if (aHSLBuffer[nColor].dHue > 360.0) {
+          aHSLBuffer[nColor].dHue -= 360.0;
         }
-
-        pHSLLoopPtr->dHue = pHSLCopySrc[-1].dHue;
-        pHSLLoopPtr->dSaturation = pHSLCopySrc[-1].dSaturation;
-        pHSLLoopPtr->dLightness = pHSLCopySrc[-1].dLightness;
-        dHueWrapped = pHSLLoopPtr->dHue + dVar1;
-        pHSLLoopPtr->dHue = dHueWrapped;
-        if (360.0 < dHueWrapped) {
-          pHSLLoopPtr->dHue = dHueWrapped - 360.0;
-        }
-
-        pHSLLoopPtr[1].dHue = pHSLCopySrc->dHue;
-        pHSLLoopPtr[1].dSaturation = pHSLCopySrc->dSaturation;
-        pHSLLoopPtr[1].dLightness = pHSLCopySrc->dLightness;
-        dHueWrapped = dVar1 + pHSLLoopPtr[1].dHue;
-        pHSLLoopPtr[1].dHue = dHueWrapped;
-        if (360.0 < dHueWrapped) {
-          pHSLLoopPtr[1].dHue = dHueWrapped - 360.0;
-        }
-
-        pHSLLoopPtr[2].dHue = pHSLCopySrc[1].dHue;
-        pHSLLoopPtr[2].dSaturation = pHSLCopySrc[1].dSaturation;
-        pHSLLoopPtr[2].dLightness = pHSLCopySrc[1].dLightness;
-        dHueWrapped = dVar1 + pHSLLoopPtr[2].dHue;
-        pHSLLoopPtr[2].dHue = dHueWrapped;
-        if (360.0 < dHueWrapped) {
-          pHSLLoopPtr[2].dHue = dHueWrapped - 360.0;
-        }
-
-        pHSLLoopPtr += 4;
-        pHSLCopySrc += 4;
-        nHSLSrcOffset--;
-      } while (nHSLSrcOffset);
-
-      DRAW_ConvertPaletteHSLtoRGB(ahslBuffer, &rgbBuffer[0].rgbBlue);
-      nColorIdx = 0;
-      do {
-        bVar3 = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, (uint32_t)rgbBuffer[nColorIdx].rgbBlue, (uint32_t)rgbBuffer[nColorIdx].rgbGreen, (uint32_t)rgbBuffer[nColorIdx].rgbRed);
-        (&pDestEntry->peRed)[nColorIdx] = bVar3;
-        nColorIdx++;
-      } while (nColorIdx < 0x100);
-
-      nTableIdx++;
-      pDestEntry += 0x40;
-    } while (nTableIdx < 0x18);
-
-    uint32_t nHueShift = 0;
-    pDestEntry = pPalette + 0x15340;
-    do {
-      fHueFloat = (float)nHueShift;
-      pHSLLoopPtr = ahslBuffer;
-      pHSLSrc = pHSLSrcBase;
-      for (nEntryCount = 0; nEntryCount < 0x100; nEntryCount++) {
-        pHSLLoopPtr->dHue = pHSLSrc->dHue;
-        pHSLLoopPtr->dSaturation = pHSLSrc->dSaturation;
-        pHSLLoopPtr->dLightness = pHSLSrc->dLightness;
-        fHueWrapped = (float)pHSLLoopPtr->dHue + fHueFloat * 15.0;
-        pHSLLoopPtr->dHue = (double)fHueWrapped;
-        if (360.0 < fHueWrapped) {
-          pHSLLoopPtr->dHue = (double)(fHueWrapped - 360.0);
-        }
-
-        pHSLLoopPtr->dSaturation = 0.5;
-        dVar1 = pHSLLoopPtr->dLightness - 0.10000000149011612;
-        pHSLLoopPtr->dLightness = dVar1;
-        if (dVar1 < 0.0) {
-          pHSLLoopPtr->dLightness = 0.0;
-        }
-
-        pHSLLoopPtr++;
-        pHSLSrc++;
       }
-
-      DRAW_ConvertPaletteHSLtoRGB(ahslBuffer, &rgbBuffer[0].rgbBlue);
-      nTableIdx = 0;
-      do {
-        bVar3 = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, (uint32_t)rgbBuffer[nTableIdx].rgbBlue, (uint32_t)rgbBuffer[nTableIdx].rgbGreen, (uint32_t)rgbBuffer[nTableIdx].rgbRed);
-        (&pDestEntry->peRed)[nTableIdx] = bVar3;
-        nTableIdx++;
-      } while (nTableIdx < 0x100);
-
-      nHueShift++;
-      pDestEntry += 0x40;
-    } while (nHueShift < 0x18);
-
-    LPPALETTEENTRY pTempDestTable = pPalette + 0x15940;
-    nHueShift = 0;
-    do {
-      fHueFloat = (float)nHueShift;
-      pHSLLoopPtr = ahslBuffer;
-      pHSLSrc = pHSLSrcBase;
-      for (nEntryCount = 0; nEntryCount < 0x100; nEntryCount++) {
-        pHSLLoopPtr->dHue = pHSLSrc->dHue;
-        pHSLLoopPtr->dSaturation = pHSLSrc->dSaturation;
-        pHSLLoopPtr->dLightness = pHSLSrc->dLightness;
-        fHueWrapped = fHueFloat * 15.0 + (float)pHSLLoopPtr->dHue;
-        pHSLLoopPtr->dHue = (double)fHueWrapped;
-        if (360.0 < fHueWrapped) {
-          pHSLLoopPtr->dHue = (double)(fHueWrapped - 360.0);
-        }
-
-        pHSLLoopPtr->dSaturation = 0.5;
-        dVar1 = pHSLLoopPtr->dLightness + 0.20000000298023224;
-        pHSLLoopPtr->dLightness = dVar1;
-        if (1.0 < dVar1) {
-          pHSLLoopPtr->dLightness = 1.0;
-        }
-
-        pHSLLoopPtr++;
-        pHSLSrc++;
+      DRAW_ConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
+      for (nColor = 0; nColor < 0x100; nColor++) {
+        ((uint8_t*)pPalette)[0x53500 + 0x100 * nShift + nColor] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
       }
+    }
 
-      DRAW_ConvertPaletteHSLtoRGB(ahslBuffer, &rgbBuffer[0].rgbBlue);
-      nTableIdx = 0;
-      do {
-        bVar3 = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, (uint32_t)rgbBuffer[nTableIdx].rgbBlue, (uint32_t)rgbBuffer[nTableIdx].rgbGreen, (uint32_t)rgbBuffer[nTableIdx].rgbRed);
-        (&pTempDestTable->peRed)[nTableIdx] = bVar3;
-        nTableIdx++;
-      } while (nTableIdx < 0x100);
+    for (nShift = 0; nShift < 24; nShift++) {
+      const double dHueShift = (float)nShift * 15.0;
+      for (nColor = 0; nColor < 0x100; nColor++) {
+        aHSLBuffer[nColor] = pHSLPalette[nColor];
+        aHSLBuffer[nColor].dHue += dHueShift;
+        if (aHSLBuffer[nColor].dHue > 360.0) {
+          aHSLBuffer[nColor].dHue -= 360.0;
+        }
+        aHSLBuffer[nColor].dSaturation = 0.5;
+        aHSLBuffer[nColor].dLightness -= 0.1f;
+        if (aHSLBuffer[nColor].dLightness < 0.0) {
+          aHSLBuffer[nColor].dLightness = 0.0;
+        }
+      }
+      DRAW_ConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
+      for (nIndex = 0; nIndex < 0x100; nIndex++) {
+        ((uint8_t*)pPalette)[0x54d00 + 0x100 * nShift + nIndex] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nIndex].peRed, aRGBBuffer[nIndex].peGreen, aRGBBuffer[nIndex].peBlue);
+      }
+    }
 
-      nHueShift++;
-      nEntryCount = 0x100;
-      pTempDestTable += 0x40;
-    } while (nHueShift < 0x18);
+    for (nShift = 0; nShift < 24; nShift++) {
+      const double dHueShift = (float)nShift * 15.0;
+      for (nColor = 0; nColor < 0x100; nColor++) {
+        aHSLBuffer[nColor] = pHSLPalette[nColor];
+        aHSLBuffer[nColor].dHue += dHueShift;
+        if (aHSLBuffer[nColor].dHue > 360.0) {
+          aHSLBuffer[nColor].dHue -= 360.0;
+        }
+        aHSLBuffer[nColor].dSaturation = 0.5;
+        aHSLBuffer[nColor].dLightness += 0.2f;
+        if (aHSLBuffer[nColor].dLightness > 1.0) {
+          aHSLBuffer[nColor].dLightness = 1.0;
+        }
+      }
+      DRAW_ConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
+      for (nColor = 0; nColor < 0x100; nColor++) {
+        ((uint8_t*)pPalette)[0x56500 + 0x100 * nShift + nColor] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
+      }
+    }
 
-    pHSLLoopPtr = ahslBuffer;
-    pHSLSrc = pHSLSrcBase;
-    do {
-      pHSLLoopPtr->dHue = pHSLSrc->dHue;
-      pHSLLoopPtr->dLightness = pHSLSrc->dLightness;
-      pHSLLoopPtr->dSaturation = 0.0;
-      nEntryCount--;
-      pHSLLoopPtr->dLightness *= 0.5;
-      pHSLLoopPtr++;
-      pHSLSrc++;
-    } while (nEntryCount);
+    for (nColor = 0; nColor < 0x100; nColor++) {
+      aHSLBuffer[nColor] = pHSLPalette[nColor];
+      aHSLBuffer[nColor].dSaturation = 0.0;
+      aHSLBuffer[nColor].dLightness *= 0.5;
+    }
+    DRAW_ConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
+    for (nColor = 0; nColor < 0x100; nColor++) {
+      ((uint8_t*)pPalette)[0x57d00 + nColor] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
+    }
 
-    DRAW_ConvertPaletteHSLtoRGB(ahslBuffer, &rgbBuffer[0].rgbBlue);
-    nTableIdx = 0;
-    do {
-      bVar3 = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, (uint32_t)rgbBuffer[nTableIdx].rgbBlue, (uint32_t)rgbBuffer[nTableIdx].rgbGreen, (uint32_t)rgbBuffer[nTableIdx].rgbRed);
-      (&pPalette[0x15f40].peRed)[nTableIdx] = bVar3;
-      nTableIdx++;
-    } while (nTableIdx < 0x100);
+    for (nColor = 0; nColor < 0x100; nColor++) {
+      aHSLBuffer[nColor] = pHSLPalette[nColor];
+      aHSLBuffer[nColor].dSaturation = 0.0;
+      aHSLBuffer[nColor].dLightness = (aHSLBuffer[nColor].dLightness + 0.2f) / 1.2f;
+    }
+    DRAW_ConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
+    for (nColor = 0; nColor < 0x100; nColor++) {
+      ((uint8_t*)pPalette)[0x57e00 + nColor] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
+    }
 
-    nEntryCount = 0x100;
-    pHSLLoopPtr = ahslBuffer;
-    pHSLSrc = pHSLSrcBase;
-    do {
-      pHSLLoopPtr->dHue = pHSLSrc->dHue;
-      pHSLLoopPtr->dLightness = pHSLSrc->dLightness;
-      pHSLLoopPtr->dSaturation = 0.0;
-      nEntryCount--;
-      pHSLLoopPtr->dLightness = (pHSLLoopPtr->dLightness + 0.20000000298023224) / 1.2000000476837158;
-      pHSLLoopPtr++;
-      pHSLSrc++;
-    } while (nEntryCount);
-
-    DRAW_ConvertPaletteHSLtoRGB(ahslBuffer, &rgbBuffer[0].rgbBlue);
-    nTableIdx = 0;
-    do {
-      bVar3 = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, (uint32_t)rgbBuffer[nTableIdx].rgbBlue, (uint32_t)rgbBuffer[nTableIdx].rgbGreen, (uint32_t)rgbBuffer[nTableIdx].rgbRed);
-      (&pPalette[0x15f80].peRed)[nTableIdx] = bVar3;
-      nTableIdx++;
-    } while (nTableIdx < 0x100);
-
-    intptr_t nPaletteNeg = -(intptr_t)pHSLPalette;
-    intptr_t iVar5 = (intptr_t)ahslBuffer + (nPaletteNeg + 0x18);
-    intptr_t iVar2 = -(intptr_t)pHSLPalette;
-    intptr_t nHSLEntryBufOffset = (intptr_t)ahslBuffer + iVar2;
-    uint8_t* pbHSLDest = (uint8_t*)(pPalette + 0x15fc0);
-    nHueShift = 0;
-    do {
-      pHSLLoopPtr = ahslBuffer + 1;
-      pTempDestTable = (LPPALETTEENTRY)0x40;
-      pHSLCopySrc = pDVar4;
-      do {
-        if (45.0 < pHSLCopySrc[-2].dHue && pHSLCopySrc[-2].dHue < 315.0) {
-          dVar1 = (double)(int)nHueShift;
-          pHSLLoopPtr[-1].dHue = pHSLCopySrc[-2].dHue;
-          pHSLLoopPtr[-1].dSaturation = pHSLCopySrc[-2].dSaturation;
-          pHSLLoopPtr[-1].dLightness = pHSLCopySrc[-2].dLightness;
-          if ((int)nHueShift < 0) {
-            dVar1 += 4294967296.0;
-          }
-
-          dVar1 = dVar1 * 15.0 + pHSLLoopPtr[-1].dHue;
-          pHSLLoopPtr[-1].dHue = dVar1;
-          if (360.0 < dVar1) {
-            pHSLLoopPtr[-1].dHue = dVar1 - 360.0;
+    for (nShift = 0; nShift < 24; nShift++) {
+      for (nColor = 0; nColor < 0x100; nColor++) {
+        if (pHSLPalette[nColor].dHue > 45.0 && pHSLPalette[nColor].dHue < 315.0) {
+          aHSLBuffer[nColor] = pHSLPalette[nColor];
+          aHSLBuffer[nColor].dHue += (float)nShift * 15.0;
+          if (aHSLBuffer[nColor].dHue > 360.0) {
+            aHSLBuffer[nColor].dHue -= 360.0;
           }
         }
-        if (45.0 < pHSLCopySrc[-1].dHue && pHSLCopySrc[-1].dHue < 315.0) {
-          dVar1 = (double)(int)nHueShift;
-          pHSLLoopPtr->dHue = pHSLCopySrc[-1].dHue;
-          pHSLLoopPtr->dSaturation = pHSLCopySrc[-1].dSaturation;
-          pHSLLoopPtr->dLightness = pHSLCopySrc[-1].dLightness;
-          if ((int)nHueShift < 0) {
-            dVar1 += 4294967296.0;
-          }
+      }
+      DRAW_ConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
+      for (nColor = 0; nColor < 0x100; nColor++) {
+        ((uint8_t*)pPalette)[0x57f00 + 0x100 * nShift + nColor] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
+      }
+    }
 
-          dVar1 = dVar1 * 15.0 + pHSLLoopPtr->dHue;
-          pHSLLoopPtr->dHue = dVar1;
-          if (360.0 < dVar1) {
-            pHSLLoopPtr->dHue = dVar1 - 360.0;
-          }
-        }
-        if (45.0 < pHSLCopySrc->dHue && pHSLCopySrc->dHue < 315.0) {
-          dVar1 = (double)(int)nHueShift;
-          *(uint32_t*)(nHSLEntryBufOffset + (char*)pHSLCopySrc) = *(uint32_t*)&pHSLCopySrc->dHue;
-          *(uint32_t*)((intptr_t)ahslBuffer + (iVar2 + (intptr_t)pHSLCopySrc)) = *(uint32_t*)((intptr_t)&pHSLCopySrc->dHue + 4);
-          *(uint32_t*)((intptr_t)ahslBuffer + (iVar2 + (intptr_t)pHSLCopySrc)) = *(uint32_t*)&pHSLCopySrc->dSaturation;
-          *(uint32_t*)((intptr_t)ahslBuffer + (iVar2 + (intptr_t)pHSLCopySrc)) = *(uint32_t*)((intptr_t)&pHSLCopySrc->dSaturation + 4);
-          *(uint32_t*)((intptr_t)ahslBuffer + (iVar2 + (intptr_t)pHSLCopySrc)) = *(uint32_t*)&pHSLCopySrc->dLightness;
-          *(uint32_t*)((intptr_t)ahslBuffer + (iVar2 + (intptr_t)pHSLCopySrc)) = *(uint32_t*)((intptr_t)&pHSLCopySrc->dLightness + 4);
-          if ((int)nHueShift < 0) {
-            dVar1 += 4294967296.0;
-          }
+    for (nShift = 0; nShift < 12; nShift++) {
+      const double dHue = (float)nShift * 30.0;
+      for (nColor = 0; nColor < 0x100; nColor++) {
+        aHSLBuffer[nColor] = pHSLPalette[nColor];
+        aHSLBuffer[nColor].dHue = dHue;
+        aHSLBuffer[nColor].dSaturation = 1.0;
+      }
+      DRAW_ConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
+      for (nColor = 0; nColor < 0x100; nColor++) {
+        ((uint8_t*)pPalette)[0x59800 + 0x100 * nShift + nColor] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
+      }
+    }
 
-          dVar1 = dVar1 * 15.0 + *(double*)(nHSLEntryBufOffset + (char*)pHSLCopySrc);
-          *(double*)(nHSLEntryBufOffset + (char*)pHSLCopySrc) = dVar1;
-          if (360.0 < dVar1) {
-            *(double*)(nHSLEntryBufOffset + (char*)pHSLCopySrc) = dVar1 - 360.0;
-          }
-        }
-        if (45.0 < pHSLCopySrc[1].dHue && pHSLCopySrc[1].dHue < 315.0) {
-          dVar1 = (double)(int)nHueShift;
-          *(uint32_t*)(iVar5 + (char*)pHSLCopySrc) = *(uint32_t*)&pHSLCopySrc[1].dHue;
-          *(uint32_t*)((intptr_t)ahslBuffer + (nPaletteNeg + (intptr_t)pHSLCopySrc)) = *(uint32_t*)((intptr_t)&pHSLCopySrc[1].dHue + 4);
-          *(uint32_t*)((intptr_t)ahslBuffer + (nPaletteNeg + (intptr_t)pHSLCopySrc)) = *(uint32_t*)&pHSLCopySrc[1].dSaturation;
-          *(uint32_t*)((intptr_t)ahslBuffer + (nPaletteNeg + (intptr_t)pHSLCopySrc)) = *(uint32_t*)((intptr_t)&pHSLCopySrc[1].dSaturation + 4);
-          *(uint32_t*)((intptr_t)ahslBuffer + (nPaletteNeg + (intptr_t)pHSLCopySrc)) = *(uint32_t*)&pHSLCopySrc[1].dLightness;
-          *(uint32_t*)((intptr_t)ahslBuffer + (nPaletteNeg + (intptr_t)pHSLCopySrc)) = *(uint32_t*)((intptr_t)&pHSLCopySrc[1].dLightness + 4);
-          if ((int)nHueShift < 0) {
-            dVar1 += 4294967296.0;
-          }
-
-          dVar1 = dVar1 * 15.0 + *(double*)(iVar5 + (char*)pHSLCopySrc);
-          *(double*)(iVar5 + (char*)pHSLCopySrc) = dVar1;
-          if (360.0 < dVar1) {
-            *(double*)(iVar5 + (char*)pHSLCopySrc) = dVar1 - 360.0;
-          }
-        }
-
-        pHSLLoopPtr += 4;
-        pHSLCopySrc += 4;
-        pTempDestTable = (LPPALETTEENTRY)((char*)pTempDestTable - 1);
-      } while (pTempDestTable);
-
-      DRAW_ConvertPaletteHSLtoRGB(ahslBuffer, &rgbBuffer[0].rgbBlue);
-      nTableIdx = 0;
-      do {
-        bVar3 = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, (uint32_t)rgbBuffer[nTableIdx].rgbBlue, (uint32_t)rgbBuffer[nTableIdx].rgbGreen, (uint32_t)rgbBuffer[nTableIdx].rgbRed);
-        pbHSLDest[nTableIdx] = bVar3;
-        nTableIdx++;
-      } while (nTableIdx < 0x100);
-
-      pbHSLDest += 0x100;
-      nHueShift++;
-    } while (nHueShift < 0x18);
-
-    nHueShift = 0;
-    pDestEntry = pPalette + 0x16600;
-    do {
-      D2HSLColorStrc* pHSLEntry;
-      fHueFloat = (float)nHueShift;
-      nEntryCount = 0x100;
-      pHSLEntry = ahslBuffer;
-      pHSLSrc = pHSLSrcBase;
-      do {
-        pHSLEntry->dLightness = pHSLSrc->dLightness;
-        pHSLEntry->dHue = (double)(fHueFloat * 30.0);
-        nEntryCount--;
-        pHSLEntry->dSaturation = 1.0;
-        pHSLEntry++;
-        pHSLSrc++;
-      } while (nEntryCount);
-
-      DRAW_ConvertPaletteHSLtoRGB(ahslBuffer, &rgbBuffer[0].rgbBlue);
-      nTableIdx = 0;
-      do {
-        bVar3 = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, (uint32_t)rgbBuffer[nTableIdx].rgbBlue, (uint32_t)rgbBuffer[nTableIdx].rgbGreen, (uint32_t)rgbBuffer[nTableIdx].rgbRed);
-        (&pDestEntry->peRed)[nTableIdx] = bVar3;
-        nTableIdx++;
-      } while (nTableIdx < 0x100);
-
-      nHueShift++;
-      pDestEntry += 0x40;
-    } while (nHueShift < 0xc);
-
-    pDestEntry = pPalette + 0x16940;
-    uint8_t* pbSrcPalEntry = &pPalette->peGreen;
-    for (int pHSLSource = 0; pHSLSource < 0x100; pHSLSource++) {
-      fColorMagnitude = sqrt((double)((uint32_t)*pbSrcPalEntry * (uint32_t)*pbSrcPalEntry + (uint32_t)((tagPALETTEENTRY*)(pbSrcPalEntry - 1))->peRed * (uint32_t)((tagPALETTEENTRY*)(pbSrcPalEntry - 1))->peRed + (uint32_t)pbSrcPalEntry[1] * (uint32_t)pbSrcPalEntry[1]));
-      nTableIdx = (int)fColorMagnitude & 0xff;
-      bVar3 = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, nTableIdx, 0, 0);
-      pDestEntry[-0x40].peRed = bVar3;
-      bVar3 = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, 0, nTableIdx, 0);
-      pDestEntry->peRed = bVar3;
-      bVar3 = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, 0, 0, nTableIdx);
-      pDestEntry[0x40].peRed = bVar3;
-      pbSrcPalEntry += 4;
-      pDestEntry = (LPPALETTEENTRY)&pDestEntry->peGreen;
+    for (nIndex = 0; nIndex < 0x100; nIndex++) {
+      const uint8_t nGrey = (uint8_t)sqrt((double)(pPalette[nIndex].peGreen * pPalette[nIndex].peGreen + pPalette[nIndex].peRed * pPalette[nIndex].peRed + pPalette[nIndex].peBlue * pPalette[nIndex].peBlue));
+      ((uint8_t*)pPalette)[0x5a400 + nIndex] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, nGrey, 0, 0);
+      ((uint8_t*)pPalette)[0x5a500 + nIndex] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, 0, nGrey, 0);
+      ((uint8_t*)pPalette)[0x5a600 + nIndex] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, 0, 0, nGrey);
     }
 }
 
