@@ -89,8 +89,13 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SaveFileQuestsStrc {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
+// One difficulty's D2WaypointStrc image in the save record, held without a byte or word array: the
+// original frames of SaveWaypoints (005693e0) and _oldSaveGameLoadingPart3 (00532c70) have no /GS
+// cookie, which an embedded D2WaypointStrc (uint16_t aWaypointBits[7]) would add.
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SaveWaypointListEntryStrc {
-    /* 0x00 */ D2WaypointStrc pWaypoints;
+    /* 0x00 */ uint16_t nSignature;
+    /* 0x02 */ uint32_t dwWaypointBits[3];
+    /* 0x0E */ uint16_t wWaypointBitsTail;
     /* 0x10 */ uint32_t field1_0x10;
     /* 0x14 */ uint32_t field2_0x14;
 }; D2_PACKED_END
