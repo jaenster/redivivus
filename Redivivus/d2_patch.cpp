@@ -126,10 +126,12 @@ void __fastcall D2PATCH_ClientMessageInGame(char* pBytes, uint32_t nSize) {
     g_pfnClientMessageInGame(pBytes, nSize);
 }
 
-// The original, reached INDIRECTLY so the redirect below cannot rewrite it and
-// turn the wrapper into infinite recursion. A `CALL [mem]` is not a `CALL rel32`.
-void (*g_pfnLRUCacheUnlink)(D2LRUCacheNodeStrc*, D2LRUCacheStrc*) =
-    &D2CMP::SRC::LRUCache::LRUCACHE_Unlink;
+// The originals, reached INDIRECTLY so the redirects below cannot rewrite them and
+// turn the wrappers into infinite recursion. A `CALL [mem]` is not a `CALL rel32`.
+void (__fastcall* g_pfnLRUCacheFreeEntry)(D2LRUCacheStrc*, D2LRUCacheNodeStrc*) =
+    &D2CMP::SRC::LRUCache::LRUCACHE_FreeEntry;
+void (__fastcall* g_pfnLRUCacheMoveToFront)(D2LRUCacheStrc*, D2LRUCacheNodeStrc*) =
+    &D2CMP::SRC::LRUCache::LRUCACHE_MoveToFront;
 
 // ---------------------------------------------------------------------------
 // LRUCACHE_Unlink writes through a null pointer on a single-entry list:
@@ -142,27 +144,44 @@ void (*g_pfnLRUCacheUnlink)(D2LRUCacheNodeStrc*, D2LRUCacheStrc*) =
 // Blizzard's bug, not a reconstruction artifact - D2BS carries the same fix as
 // GameCrashFix. Pre-empt the case in a wrapper rather than guarding inside the
 // function, because the wrapper is something we can own.
+//
+// LRUCACHE_Unlink is file-static in the original (VC8 passes it pCache in EDX and
+// pNode in EAX), so it has no symbol to redirect. Its only two callers are
+// LRUCACHE_FreeEntry and LRUCACHE_MoveToFront, and both call it exactly when the
+// cache is not empty and the node is not null; their wrappers repair the list in
+// that same state, before the original runs. Unlink then finds an empty list and
+// returns at once, and the caller goes on as it would have after the old Unlink
+// wrapper returned.
+// The call sites each redirect expects; counted in the mingw build.
+const int kLRUFreeEntryCalls = 4;
+const int kLRUMoveToFrontCalls = 2;
+
 long g_nLRUSingleNode = 0;
 
-void D2PATCH_LRUCACHE_Unlink(D2LRUCacheNodeStrc* pEntry, D2LRUCacheStrc* pCache) {
-    if (pEntry && pCache) {
-        D2LRUCacheNodeStrc* pNode = pEntry;
-        if (pNode == pCache->pLRUTail && !pNode->pPrev) {
-            // The only node in the list. Unlink it the way the tail branch would
-            // have if it had checked: empty the list, clear the node's links.
-            pCache->pLRUHead = 0;
-            pCache->pLRUTail = 0;
-            pNode->pNext = 0;
-            pNode->pPrev = 0;
-            if (++g_nLRUSingleNode <= 8 || (g_nLRUSingleNode % 256) == 0) {
-                D2TraceFmt("D2PATCH lru-single-node hits=%ld entry=%08X cache=%08X",
-                           g_nLRUSingleNode, (unsigned)(uintptr_t)pEntry,
-                           (unsigned)(uintptr_t)pCache);
-            }
-            return;
-        }
+void RepairLRUSingleNode(D2LRUCacheStrc* pCache, D2LRUCacheNodeStrc* pNode) {
+    if (!pCache || !pNode || !pCache->nCount) return;
+    if (pNode != pCache->pLRUTail || pNode->pPrev) return;
+    // The only node in the list. Unlink it the way the tail branch would have if
+    // it had checked: empty the list, clear the node's links.
+    pCache->pLRUHead = 0;
+    pCache->pLRUTail = 0;
+    pNode->pNext = 0;
+    pNode->pPrev = 0;
+    if (++g_nLRUSingleNode <= 8 || (g_nLRUSingleNode % 256) == 0) {
+        D2TraceFmt("D2PATCH lru-single-node hits=%ld node=%08X cache=%08X",
+                   g_nLRUSingleNode, (unsigned)(uintptr_t)pNode,
+                   (unsigned)(uintptr_t)pCache);
     }
-    g_pfnLRUCacheUnlink(pEntry, pCache);
+}
+
+void __fastcall D2PATCH_LRUCACHE_FreeEntry(D2LRUCacheStrc* pCache, D2LRUCacheNodeStrc* pNode) {
+    RepairLRUSingleNode(pCache, pNode);
+    g_pfnLRUCacheFreeEntry(pCache, pNode);
+}
+
+void __fastcall D2PATCH_LRUCACHE_MoveToFront(D2LRUCacheStrc* pCache, D2LRUCacheNodeStrc* pNode) {
+    RepairLRUSingleNode(pCache, pNode);
+    g_pfnLRUCacheMoveToFront(pCache, pNode);
 }
 
 // ---------------------------------------------------------------------------
@@ -343,11 +362,13 @@ int D2PATCH_RedirectFormatString(const char* pszOld, const char* pszNew, int nEx
 void D2PATCH_InstallAll(void) {
     if (InterlockedExchange(&g_bInstalled, 1)) return;
 
-    // LRUCACHE_Unlink has exactly two direct callers, LRUCACHE_FreeEntry and
-    // LRUCACHE_MoveToFront. If that ever stops being true the patch says so and
-    // does nothing.
-    D2PATCH_RedirectAllCalls((void*)&D2CMP::SRC::LRUCache::LRUCACHE_Unlink,
-                             (void*)&D2PATCH_LRUCACHE_Unlink, 2);
+    // LRUCACHE_FreeEntry: two calls from SpriteCache and two from LRUCache itself
+    // (FreeAll, GetOrAlloc). LRUCACHE_MoveToFront: two calls from SpriteCache. If
+    // that ever stops being true the patch says so and does nothing.
+    D2PATCH_RedirectAllCalls((void*)&D2CMP::SRC::LRUCache::LRUCACHE_FreeEntry,
+                             (void*)&D2PATCH_LRUCACHE_FreeEntry, kLRUFreeEntryCalls);
+    D2PATCH_RedirectAllCalls((void*)&D2CMP::SRC::LRUCache::LRUCACHE_MoveToFront,
+                             (void*)&D2PATCH_LRUCACHE_MoveToFront, kLRUMoveToFrontCalls);
 
     // One call each, from NET_D2GS_SERVER_HandleAnyIncomingPacket.
     D2PATCH_RedirectAllCalls((void*)&D2Game::GAME::CCmd::NET_D2GS_SERVER_ProcessClientMessage_GameSetup,

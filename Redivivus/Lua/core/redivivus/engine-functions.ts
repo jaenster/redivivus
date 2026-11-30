@@ -702,7 +702,7 @@ export interface NS_D2CMP_SRC_LRUCache<T extends Tier> {
     readonly "LRUCACHE_Init": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, pMemory: P<T, "D2PoolManagerStrc"> | undefined, dwBufSize: number, pfnFreeEntry: P<T, "pfnLruFreeEntry"> | undefined, nMaxCount: number) => void>;
     readonly "LRUCACHE_MoveToFront": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, pNode: P<T, "D2LRUCacheNodeStrc"> | undefined) => void>;
     readonly "LRUCACHE_PopOldest": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined) => P<T, "D2LRUCacheNodeStrc"> | undefined>;
-    readonly "LRUCACHE_Unlink": EngineFunction<(this: void, pNode: P<T, "D2LRUCacheNodeStrc"> | undefined, pCache: P<T, "D2LRUCacheStrc"> | undefined) => void>;
+    readonly "LRUCACHE_Unlink": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, pNode: P<T, "D2LRUCacheNodeStrc"> | undefined) => void>;
 }
 export interface NS_D2CMP_SRC_Raw<T extends Tier> {
     readonly "RAW_CreateCelFrames": EngineFunction<(this: void, pRawFile: P<T, "CELLIST"> | undefined, pCelFile: P<T, "DC6"> | undefined) => void>;
