@@ -2366,41 +2366,26 @@ int __stdcall ITEM_CalcWeaponAttackSpeed(D2UnitStrc * pUnit, D2UnitStrc * pItem)
 // Checks whether all charged-skill stats (stat 0xCC) on pItem are at full charges. Returns true if the item has at least one charged stat and all are fully charged. Optionally writes a 4-byte result struct to pOutFullyCharged: byte[0]=hasChargedSkills, byte[1..3]=false if any charge is depleted.
 // 1.14d mac: 0016febd
 BOOL __stdcall ITEMS_CheckChargedSkillFullyCharged(D2UnitStrc * pItem, BOOL * pOutFullyCharged) {
-    int _bResult;
-    int _bHasCharged;
-    bool bHasCharged;
-    bool bResult;
-    D2StatStrc aChargeStatBuf[64];
+    D2StatStrc aChargeStats[64];
     if (pOutFullyCharged) {
-      *pOutFullyCharged = 1;
+      *pOutFullyCharged = TRUE;
     }
 
-    int32_t nStatCount = Stats::StatsEx::STATLIST_GetItemStatBonusValues(pItem, 0xcc, aChargeStatBuf, 0x40);
+    BOOL bHasCharges = FALSE;
+    int nStatCount = Stats::StatsEx::STATLIST_GetItemStatBonusValues(pItem, UNITSTAT_item_charged_skill, aChargeStats, _countof(aChargeStats));
     if (nStatCount > 0) {
-      int nStatIdx;
-      _bHasCharged = 1;
-      _bResult = 1;
+      bHasCharges = TRUE;
       if (pOutFullyCharged) {
-        nStatIdx = 0;
-        _bResult = _bHasCharged;
-        if (nStatCount > 0) {
-          do {
-            if ((int)(aChargeStatBuf[nStatIdx].nStatValue & 0xffU) < aChargeStatBuf[nStatIdx].nStatValue >> 8) {
-              *pOutFullyCharged = 0;
-              return _bHasCharged;
-            }
-
-            nStatIdx++;
-          } while (nStatIdx < nStatCount);
-
-          return _bHasCharged;
+        for (int i = 0; i < nStatCount; i++) {
+          if ((aChargeStats[i].nStatValue & 0xFF) < (aChargeStats[i].nStatValue >> 8)) {
+            *pOutFullyCharged = FALSE;
+            break;
+          }
         }
       }
-    } else {
-      _bResult = 0;
     }
 
-    return _bResult;
+    return bHasCharges;
 }
 
 // 1.14d mac: 00173cd5
