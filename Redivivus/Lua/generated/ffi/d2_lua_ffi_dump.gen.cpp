@@ -309,6 +309,7 @@
 #include "Source/D2Common/Item.h"
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Items/Items.h"
+#include "Source/D2Common/Items/Items.inline.h"
 #include "Source/D2Common/Logging/Logging.h"
 #include "Source/D2Common/Logging/ProfCore.h"
 #include "Source/D2Common/Merc.h"
