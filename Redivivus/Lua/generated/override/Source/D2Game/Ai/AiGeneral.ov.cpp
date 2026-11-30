@@ -4,93 +4,93 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7259 = &AllocAiGeneral; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7260 = &SetAiArgument; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7261 = &GetAiArgument; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7262 = &CreateAiCmdStrc; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7263 = &FreeAi; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7264 = &FreeAiCmds; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7265 = &ResetAiGeneralStrc; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7266 = &GetAiCmd; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7267 = &AI_SetCurrentAiCommand; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7268 = &FindMonsterAiCmd; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7269 = &CreateAiCmdAndFill; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7270 = &AI_CreateCmdIfNotExists; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7271 = &GetMonsterMapAi; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7272 = &AssignMinionOwner; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7273 = &AIGENERAL_GetOwnerData; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7274 = static_cast<D2UnitStrc * (__fastcall *)(D2UnitStrc *)>(&GetOwnerUnit); }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7275 = &AddMinionToList; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7276 = &FreeAiOfMinions; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7277 = &FreeAiOfMinionsLessSafe; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7278 = &ClearMinionList; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7279 = &CallForEachMinion; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7280 = &GetAndRemoveMinionList; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7281 = &ReplaceMinionList; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7282 = &AddMinionToAi; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7283 = &RemoveMinionsFromAiIfFlag1Set2Not; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7284 = &MONSTER_GetUnitData_AiGeneral_Offset0x3C; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7285 = &CreateMinion; }
-namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7286 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2AiGeneralStrc *)>(&FreeMonsterAi); }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7253 = &AllocAiGeneral; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7254 = &SetAiArgument; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7255 = &GetAiArgument; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7256 = &CreateAiCmdStrc; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7257 = &FreeAi; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7258 = &FreeAiCmds; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7259 = &ResetAiGeneralStrc; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7260 = &GetAiCmd; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7261 = &AI_SetCurrentAiCommand; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7262 = &FindMonsterAiCmd; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7263 = &CreateAiCmdAndFill; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7264 = &AI_CreateCmdIfNotExists; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7265 = &GetMonsterMapAi; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7266 = &AssignMinionOwner; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7267 = &AIGENERAL_GetOwnerData; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7268 = static_cast<D2UnitStrc * (__fastcall *)(D2UnitStrc *)>(&GetOwnerUnit); }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7269 = &AddMinionToList; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7270 = &FreeAiOfMinions; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7271 = &FreeAiOfMinionsLessSafe; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7272 = &ClearMinionList; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7273 = &CallForEachMinion; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7274 = &GetAndRemoveMinionList; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7275 = &ReplaceMinionList; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7276 = &AddMinionToAi; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7277 = &RemoveMinionsFromAiIfFlag1Set2Not; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7278 = &MONSTER_GetUnitData_AiGeneral_Offset0x3C; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7279 = &CreateMinion; }
+namespace D2Game::Ai::AiGeneral { constexpr auto d2lua_ov_7280 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2AiGeneralStrc *)>(&FreeMonsterAi); }
 
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.AllocAiGeneral", ::D2Game::Ai::AiGeneral::d2lua_ov_7259, "pp");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.SetAiArgument", ::D2Game::Ai::AiGeneral::d2lua_ov_7260, "vwnn");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.GetAiArgument", ::D2Game::Ai::AiGeneral::d2lua_ov_7261, "nwn");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.CreateAiCmdStrc", ::D2Game::Ai::AiGeneral::d2lua_ov_7262, "ppw");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.FreeAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7263, "vpw");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.FreeAiCmds", ::D2Game::Ai::AiGeneral::d2lua_ov_7264, "vpp");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.ResetAiGeneralStrc", ::D2Game::Ai::AiGeneral::d2lua_ov_7265, "vpw");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.GetAiCmd", ::D2Game::Ai::AiGeneral::d2lua_ov_7266, "pw");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.AI_SetCurrentAiCommand", ::D2Game::Ai::AiGeneral::d2lua_ov_7267, "vwnp");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.FindMonsterAiCmd", ::D2Game::Ai::AiGeneral::d2lua_ov_7268, "pwnn");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.CreateAiCmdAndFill", ::D2Game::Ai::AiGeneral::d2lua_ov_7269, "vpwp");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.AI_CreateCmdIfNotExists", ::D2Game::Ai::AiGeneral::d2lua_ov_7270, "ppwnn");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.GetMonsterMapAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7271, "pw");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.AssignMinionOwner", ::D2Game::Ai::AiGeneral::d2lua_ov_7272, "vpwnnnn");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.AIGENERAL_GetOwnerData", ::D2Game::Ai::AiGeneral::d2lua_ov_7273, "vwpp");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.GetOwnerUnit", ::D2Game::Ai::AiGeneral::d2lua_ov_7274, "ww");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.AddMinionToList", ::D2Game::Ai::AiGeneral::d2lua_ov_7275, "vpww");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.FreeAiOfMinions", ::D2Game::Ai::AiGeneral::d2lua_ov_7276, "vw");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.FreeAiOfMinionsLessSafe", ::D2Game::Ai::AiGeneral::d2lua_ov_7277, "vw");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.ClearMinionList", ::D2Game::Ai::AiGeneral::d2lua_ov_7278, "vpp");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.CallForEachMinion", ::D2Game::Ai::AiGeneral::d2lua_ov_7279, "vwppp");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.GetAndRemoveMinionList", ::D2Game::Ai::AiGeneral::d2lua_ov_7280, "vwppppp");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.ReplaceMinionList", ::D2Game::Ai::AiGeneral::d2lua_ov_7281, "vpwnnnnp");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.AddMinionToAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7282, "vwp");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.RemoveMinionsFromAiIfFlag1Set2Not", ::D2Game::Ai::AiGeneral::d2lua_ov_7283, "vw");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.MONSTER_GetUnitData_AiGeneral_Offset0x3C", ::D2Game::Ai::AiGeneral::d2lua_ov_7284, "nw");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.CreateMinion", ::D2Game::Ai::AiGeneral::d2lua_ov_7285, "vpwp");
-D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.FreeMonsterAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7286, "vpp");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.AllocAiGeneral", ::D2Game::Ai::AiGeneral::d2lua_ov_7253, "pp");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.SetAiArgument", ::D2Game::Ai::AiGeneral::d2lua_ov_7254, "vwnn");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.GetAiArgument", ::D2Game::Ai::AiGeneral::d2lua_ov_7255, "nwn");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.CreateAiCmdStrc", ::D2Game::Ai::AiGeneral::d2lua_ov_7256, "ppw");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.FreeAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7257, "vpw");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.FreeAiCmds", ::D2Game::Ai::AiGeneral::d2lua_ov_7258, "vpp");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.ResetAiGeneralStrc", ::D2Game::Ai::AiGeneral::d2lua_ov_7259, "vpw");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.GetAiCmd", ::D2Game::Ai::AiGeneral::d2lua_ov_7260, "pw");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.AI_SetCurrentAiCommand", ::D2Game::Ai::AiGeneral::d2lua_ov_7261, "vwnp");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.FindMonsterAiCmd", ::D2Game::Ai::AiGeneral::d2lua_ov_7262, "pwnn");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.CreateAiCmdAndFill", ::D2Game::Ai::AiGeneral::d2lua_ov_7263, "vpwp");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.AI_CreateCmdIfNotExists", ::D2Game::Ai::AiGeneral::d2lua_ov_7264, "ppwnn");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.GetMonsterMapAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7265, "pw");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.AssignMinionOwner", ::D2Game::Ai::AiGeneral::d2lua_ov_7266, "vpwnnnn");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.AIGENERAL_GetOwnerData", ::D2Game::Ai::AiGeneral::d2lua_ov_7267, "vwpp");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.GetOwnerUnit", ::D2Game::Ai::AiGeneral::d2lua_ov_7268, "ww");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.AddMinionToList", ::D2Game::Ai::AiGeneral::d2lua_ov_7269, "vpww");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.FreeAiOfMinions", ::D2Game::Ai::AiGeneral::d2lua_ov_7270, "vw");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.FreeAiOfMinionsLessSafe", ::D2Game::Ai::AiGeneral::d2lua_ov_7271, "vw");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.ClearMinionList", ::D2Game::Ai::AiGeneral::d2lua_ov_7272, "vpp");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.CallForEachMinion", ::D2Game::Ai::AiGeneral::d2lua_ov_7273, "vwppp");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.GetAndRemoveMinionList", ::D2Game::Ai::AiGeneral::d2lua_ov_7274, "vwppppp");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.ReplaceMinionList", ::D2Game::Ai::AiGeneral::d2lua_ov_7275, "vpwnnnnp");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.AddMinionToAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7276, "vwp");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.RemoveMinionsFromAiIfFlag1Set2Not", ::D2Game::Ai::AiGeneral::d2lua_ov_7277, "vw");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.MONSTER_GetUnitData_AiGeneral_Offset0x3C", ::D2Game::Ai::AiGeneral::d2lua_ov_7278, "nw");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.CreateMinion", ::D2Game::Ai::AiGeneral::d2lua_ov_7279, "vpwp");
+D2LUA_OV_CHECK("D2Game.Ai.AiGeneral.FreeMonsterAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7280, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7259, "D2Game.Ai.AiGeneral.AllocAiGeneral", ::D2Game::Ai::AiGeneral::d2lua_ov_7259, 2, "pp", "D2AiGeneralStrc|SGAMEDATA"),
-    D2LUA_OV(7260, "D2Game.Ai.AiGeneral.SetAiArgument", ::D2Game::Ai::AiGeneral::d2lua_ov_7260, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(7261, "D2Game.Ai.AiGeneral.GetAiArgument", ::D2Game::Ai::AiGeneral::d2lua_ov_7261, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(7262, "D2Game.Ai.AiGeneral.CreateAiCmdStrc", ::D2Game::Ai::AiGeneral::d2lua_ov_7262, 2, "ppw", "D2MonsterAiCmdStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7263, "D2Game.Ai.AiGeneral.FreeAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7263, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7264, "D2Game.Ai.AiGeneral.FreeAiCmds", ::D2Game::Ai::AiGeneral::d2lua_ov_7264, 2, "vpp", "D2AiGeneralStrc|SGAMEDATA"),
-    D2LUA_OV(7265, "D2Game.Ai.AiGeneral.ResetAiGeneralStrc", ::D2Game::Ai::AiGeneral::d2lua_ov_7265, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7266, "D2Game.Ai.AiGeneral.GetAiCmd", ::D2Game::Ai::AiGeneral::d2lua_ov_7266, 2, "pw", "D2MonsterAiCmdStrc|D2UnitStrc"),
-    D2LUA_OV(7267, "D2Game.Ai.AiGeneral.AI_SetCurrentAiCommand", ::D2Game::Ai::AiGeneral::d2lua_ov_7267, 2, "vwnp", "D2UnitStrc|D2MonsterAiCmdStrc"),
-    D2LUA_OV(7268, "D2Game.Ai.AiGeneral.FindMonsterAiCmd", ::D2Game::Ai::AiGeneral::d2lua_ov_7268, 2, "pwnn", "D2MonsterAiCmdStrc|D2UnitStrc"),
-    D2LUA_OV(7269, "D2Game.Ai.AiGeneral.CreateAiCmdAndFill", ::D2Game::Ai::AiGeneral::d2lua_ov_7269, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiCmdArgumentsStrc"),
-    D2LUA_OV(7270, "D2Game.Ai.AiGeneral.AI_CreateCmdIfNotExists", ::D2Game::Ai::AiGeneral::d2lua_ov_7270, 2, "ppwnn", "D2MonsterAiCmdStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7271, "D2Game.Ai.AiGeneral.GetMonsterMapAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7271, 2, "pw", "D2MapAIStrc|D2UnitStrc"),
-    D2LUA_OV(7272, "D2Game.Ai.AiGeneral.AssignMinionOwner", ::D2Game::Ai::AiGeneral::d2lua_ov_7272, 2, "vpwnnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7273, "D2Game.Ai.AiGeneral.AIGENERAL_GetOwnerData", ::D2Game::Ai::AiGeneral::d2lua_ov_7273, 2, "vwpp", "D2UnitStrc|uint32_t|int"),
-    D2LUA_OV(7274, "D2Game.Ai.AiGeneral.GetOwnerUnit", ::D2Game::Ai::AiGeneral::d2lua_ov_7274, 2, "ww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7275, "D2Game.Ai.AiGeneral.AddMinionToList", ::D2Game::Ai::AiGeneral::d2lua_ov_7275, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7276, "D2Game.Ai.AiGeneral.FreeAiOfMinions", ::D2Game::Ai::AiGeneral::d2lua_ov_7276, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(7277, "D2Game.Ai.AiGeneral.FreeAiOfMinionsLessSafe", ::D2Game::Ai::AiGeneral::d2lua_ov_7277, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(7278, "D2Game.Ai.AiGeneral.ClearMinionList", ::D2Game::Ai::AiGeneral::d2lua_ov_7278, 2, "vpp", "SGAMEDATA|D2MonsterDataMinionList"),
-    D2LUA_OV(7279, "D2Game.Ai.AiGeneral.CallForEachMinion", ::D2Game::Ai::AiGeneral::d2lua_ov_7279, 2, "vwppp", "D2UnitStrc|void|void|pfnMinionForEachCallback"),
-    D2LUA_OV(7280, "D2Game.Ai.AiGeneral.GetAndRemoveMinionList", ::D2Game::Ai::AiGeneral::d2lua_ov_7280, 2, "vwppppp", "D2UnitStrc|int|eD2UnitType|uint32_t|uint32_t|D2MonsterDataMinionList"),
-    D2LUA_OV(7281, "D2Game.Ai.AiGeneral.ReplaceMinionList", ::D2Game::Ai::AiGeneral::d2lua_ov_7281, 2, "vpwnnnnp", "SGAMEDATA|D2UnitStrc|D2MonsterDataMinionList"),
-    D2LUA_OV(7282, "D2Game.Ai.AiGeneral.AddMinionToAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7282, 2, "vwp", "D2UnitStrc|D2AiGeneralStrc"),
-    D2LUA_OV(7283, "D2Game.Ai.AiGeneral.RemoveMinionsFromAiIfFlag1Set2Not", ::D2Game::Ai::AiGeneral::d2lua_ov_7283, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(7284, "D2Game.Ai.AiGeneral.MONSTER_GetUnitData_AiGeneral_Offset0x3C", ::D2Game::Ai::AiGeneral::d2lua_ov_7284, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(7285, "D2Game.Ai.AiGeneral.CreateMinion", ::D2Game::Ai::AiGeneral::d2lua_ov_7285, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiCmdArgumentsStrc"),
-    D2LUA_OV(7286, "D2Game.Ai.AiGeneral.FreeMonsterAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7286, 2, "vpp", "SGAMEDATA|D2AiGeneralStrc"),
+    D2LUA_OV(7253, "D2Game.Ai.AiGeneral.AllocAiGeneral", ::D2Game::Ai::AiGeneral::d2lua_ov_7253, 2, "pp", "D2AiGeneralStrc|SGAMEDATA"),
+    D2LUA_OV(7254, "D2Game.Ai.AiGeneral.SetAiArgument", ::D2Game::Ai::AiGeneral::d2lua_ov_7254, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(7255, "D2Game.Ai.AiGeneral.GetAiArgument", ::D2Game::Ai::AiGeneral::d2lua_ov_7255, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(7256, "D2Game.Ai.AiGeneral.CreateAiCmdStrc", ::D2Game::Ai::AiGeneral::d2lua_ov_7256, 2, "ppw", "D2MonsterAiCmdStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7257, "D2Game.Ai.AiGeneral.FreeAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7257, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7258, "D2Game.Ai.AiGeneral.FreeAiCmds", ::D2Game::Ai::AiGeneral::d2lua_ov_7258, 2, "vpp", "D2AiGeneralStrc|SGAMEDATA"),
+    D2LUA_OV(7259, "D2Game.Ai.AiGeneral.ResetAiGeneralStrc", ::D2Game::Ai::AiGeneral::d2lua_ov_7259, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7260, "D2Game.Ai.AiGeneral.GetAiCmd", ::D2Game::Ai::AiGeneral::d2lua_ov_7260, 2, "pw", "D2MonsterAiCmdStrc|D2UnitStrc"),
+    D2LUA_OV(7261, "D2Game.Ai.AiGeneral.AI_SetCurrentAiCommand", ::D2Game::Ai::AiGeneral::d2lua_ov_7261, 2, "vwnp", "D2UnitStrc|D2MonsterAiCmdStrc"),
+    D2LUA_OV(7262, "D2Game.Ai.AiGeneral.FindMonsterAiCmd", ::D2Game::Ai::AiGeneral::d2lua_ov_7262, 2, "pwnn", "D2MonsterAiCmdStrc|D2UnitStrc"),
+    D2LUA_OV(7263, "D2Game.Ai.AiGeneral.CreateAiCmdAndFill", ::D2Game::Ai::AiGeneral::d2lua_ov_7263, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiCmdArgumentsStrc"),
+    D2LUA_OV(7264, "D2Game.Ai.AiGeneral.AI_CreateCmdIfNotExists", ::D2Game::Ai::AiGeneral::d2lua_ov_7264, 2, "ppwnn", "D2MonsterAiCmdStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7265, "D2Game.Ai.AiGeneral.GetMonsterMapAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7265, 2, "pw", "D2MapAIStrc|D2UnitStrc"),
+    D2LUA_OV(7266, "D2Game.Ai.AiGeneral.AssignMinionOwner", ::D2Game::Ai::AiGeneral::d2lua_ov_7266, 2, "vpwnnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7267, "D2Game.Ai.AiGeneral.AIGENERAL_GetOwnerData", ::D2Game::Ai::AiGeneral::d2lua_ov_7267, 2, "vwpp", "D2UnitStrc|uint32_t|int"),
+    D2LUA_OV(7268, "D2Game.Ai.AiGeneral.GetOwnerUnit", ::D2Game::Ai::AiGeneral::d2lua_ov_7268, 2, "ww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7269, "D2Game.Ai.AiGeneral.AddMinionToList", ::D2Game::Ai::AiGeneral::d2lua_ov_7269, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7270, "D2Game.Ai.AiGeneral.FreeAiOfMinions", ::D2Game::Ai::AiGeneral::d2lua_ov_7270, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(7271, "D2Game.Ai.AiGeneral.FreeAiOfMinionsLessSafe", ::D2Game::Ai::AiGeneral::d2lua_ov_7271, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(7272, "D2Game.Ai.AiGeneral.ClearMinionList", ::D2Game::Ai::AiGeneral::d2lua_ov_7272, 2, "vpp", "SGAMEDATA|D2MonsterDataMinionList"),
+    D2LUA_OV(7273, "D2Game.Ai.AiGeneral.CallForEachMinion", ::D2Game::Ai::AiGeneral::d2lua_ov_7273, 2, "vwppp", "D2UnitStrc|void|void|pfnMinionForEachCallback"),
+    D2LUA_OV(7274, "D2Game.Ai.AiGeneral.GetAndRemoveMinionList", ::D2Game::Ai::AiGeneral::d2lua_ov_7274, 2, "vwppppp", "D2UnitStrc|int|eD2UnitType|uint32_t|uint32_t|D2MonsterDataMinionList"),
+    D2LUA_OV(7275, "D2Game.Ai.AiGeneral.ReplaceMinionList", ::D2Game::Ai::AiGeneral::d2lua_ov_7275, 2, "vpwnnnnp", "SGAMEDATA|D2UnitStrc|D2MonsterDataMinionList"),
+    D2LUA_OV(7276, "D2Game.Ai.AiGeneral.AddMinionToAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7276, 2, "vwp", "D2UnitStrc|D2AiGeneralStrc"),
+    D2LUA_OV(7277, "D2Game.Ai.AiGeneral.RemoveMinionsFromAiIfFlag1Set2Not", ::D2Game::Ai::AiGeneral::d2lua_ov_7277, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(7278, "D2Game.Ai.AiGeneral.MONSTER_GetUnitData_AiGeneral_Offset0x3C", ::D2Game::Ai::AiGeneral::d2lua_ov_7278, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(7279, "D2Game.Ai.AiGeneral.CreateMinion", ::D2Game::Ai::AiGeneral::d2lua_ov_7279, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiCmdArgumentsStrc"),
+    D2LUA_OV(7280, "D2Game.Ai.AiGeneral.FreeMonsterAi", ::D2Game::Ai::AiGeneral::d2lua_ov_7280, 2, "vpp", "SGAMEDATA|D2AiGeneralStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Ai_AiGeneral = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

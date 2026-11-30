@@ -3336,33 +3336,77 @@ void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418ba0(D2ArchiveStrc * pArchive
     pArchive->pNext = 0;
 }
 
-void __fastcall SFILE_CloseAllOpenFiles1(D2ArchiveStrc * pArchive) {
-    D2ArchiveStrc** ppPrevSlot;
-    D2ArchiveStrc* pNextNode = pArchive->pPrevLink;
-    if (!pNextNode) {
-      return;
+} // namespace Storm::Source::SFile
+
+// TSLinkedNode<T> with its TSLink: a record's link into its list, unlinked by its destructor.
+// AUDIOSTREAM and REQUEST derive from it (SFILE.CPP's NODEDECL), so it is destroyed after their
+// own destructors' bodies and VC8 gives those the C++ EH frames the original has; their unwind
+// funclets call this destructor out of line.
+template<class T>
+struct TSLinkedNode {
+    StormLinkStrc* m_prevlink; // the previous element's link, or the list's own terminator link
+    intptr_t m_next; // the next element, or ~&terminator at the end
+
+    ~TSLinkedNode() {
+      StormLinkStrc* pPrev = m_prevlink;
+      if (pPrev) {
+        *(StormLinkStrc**)D2_StormNextLink(this, -1) = pPrev;
+        m_prevlink->pNext = m_next;
+        m_prevlink = 0;
+        m_next = 0;
+      }
     }
+};
 
-    ppPrevSlot = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
-    *ppPrevSlot = pNextNode;
-    pArchive->pPrevLink->pNext = pArchive->pNext;
-    pArchive->pPrevLink = 0;
-    pArchive->pNext = 0;
-}
+// AUDIOSTREAM: same layout as D2StormAudioStreamRec, which the rest of Storm uses.
+struct AUDIOSTREAM : TSLinkedNode<AUDIOSTREAM> {
+    D2MPQFileStrc* pMpqFile;
+    uint32_t nWritePos;
+    uint32_t dwAvgBytesPerSec;
+    uint32_t nNoCleanupFlag;
+    int nStreamType;
+    uint32_t nBytesPastEnd;
+    uint32_t nDataChunkOffset;
+    uint32_t nDataChunkSize;
+    uint32_t nInitialPos;
+    uint32_t nCurrentPos;
+    uint32_t nBytePos;
+    int lVolume;
+    int lPan;
+    IDirectSoundBuffer* pStream;
+    uint32_t nBufferSize;
+    uint32_t bAllocatedStream;
+    uint8_t bIs16Bit;
+    uint8_t field_0x49[3];
+    uint32_t nRefCount;
 
-void __fastcall SFILE_CloseAllOpenFiles2(D2ArchiveStrc * pArchive) {
-    D2ArchiveStrc** ppPrevSlot;
-    D2ArchiveStrc* pNextNode = pArchive->pPrevLink;
-    if (!pNextNode) {
-      return;
-    }
+    ~AUDIOSTREAM();
+};
+static_assert(sizeof(void*) != 4 || sizeof(AUDIOSTREAM) == sizeof(D2StormAudioStreamRec), "AUDIOSTREAM is D2StormAudioStreamRec");
 
-    ppPrevSlot = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
-    *ppPrevSlot = pNextNode;
-    pArchive->pPrevLink->pNext = pArchive->pNext;
-    pArchive->pPrevLink = 0;
-    pArchive->pNext = 0;
-}
+// REQUEST: same layout as D2StormAsyncOpStrc.
+struct REQUEST : TSLinkedNode<REQUEST> {
+    HANDLE hCompletionEvent;
+    D2MPQFileStrc* pFile;
+    int nFilePos;
+    uint32_t nSeekFilePos;
+    int dwDueTick;
+    int bUrgent;
+    void* pChunkWritePtr;
+    void* pReadBufferBase;
+    IDirectSoundBuffer* pStream;
+    uint32_t nStreamPos;
+    AUDIOSTREAM* pParentStream;
+    int nBytesToRead;
+    uint32_t bAutoFree;
+    uint32_t nChunkBytesRead;
+    D2StormAsyncCompletionStrc* pCompletion;
+
+    ~REQUEST();
+};
+static_assert(sizeof(void*) != 4 || sizeof(REQUEST) == sizeof(D2StormAsyncOpStrc), "REQUEST is D2StormAsyncOpStrc");
+
+namespace Storm::Source::SFile {
 
 void __fastcall SFILE_CloseStream1(StormLinkedListStrc * pListHead) {
     StormLinkStrc** ppPrevSlot;
@@ -4054,48 +4098,28 @@ int32_t __stdcall SFileOpenFile(char * szFilename, D2MPQFileStrc * * ppFile) {
     return nResult;
 }
 
-// Destroys an audio-stream record: releases its MPQ file (refcount +0x144), Releases the DirectSound buffer if owned, unlinks it from the stream list.
+} // namespace Storm::Source::SFile
+
+// Destroys an audio-stream record: releases its MPQ file (refcount +0x144) and the DirectSound buffer if owned; its TSLinkedNode base then unlinks it from the stream list.
 // Provenance: 004199ca..00419a34 field accesses on the 0x50-byte stream record.
-// Deleting destructor of the AUDIOSTREAM record.
 // Name from the PowerPC 1.13c Storm traceback table (AUDIOSTREAM::~AUDIOSTREAM @1001d280).
-void __fastcall AUDIOSTREAM_Destructor(D2StormAudioStreamRec * pAudioStream) {
-    uint32_t* pRefCount;
-    pfnEHHandlerRoutine pExceptionHandler = __GSHandlerCheck_EH_6c9e98;
-    void* local_10 = ExceptionList;
-    ExceptionList = &local_10;
-    D2MPQFileStrc* pMPQFile = pAudioStream->pMpqFile;
-    int dwExceptionState = 0;
-    if (pMPQFile) {
-      pRefCount = &pMPQFile->nRefCount;
-      (*pRefCount)--;
-      if (!*pRefCount) {
-        SFILE_FreeFileRecord(pMPQFile);
-        SMem::SMemFree(pMPQFile, "delete", -1, 0);
-      }
+AUDIOSTREAM::~AUDIOSTREAM() {
+    D2MPQFileStrc* pFile = pMpqFile;
+    if (pFile && !--pFile->nRefCount) {
+      Storm::Source::SFile::SFILE_FreeFileRecord(pFile);
+      Storm::Source::SMem::SMemFree(pFile, "delete", -1, 0);
     }
-
-    IDirectSoundBuffer* This = pAudioStream->pStream;
-    if (This && pAudioStream->bAllocatedStream) {
-      This->lpVtbl->Release(This);
+    if (pStream && bAllocatedStream) {
+      pStream->lpVtbl->Release(pStream);
     }
-
-    D2StormAudioStreamRec* pLinkedFile = pAudioStream->pPrevLink;
-    if (pLinkedFile) {
-      D2StormAudioStreamRec** pPrevSlot;
-      pPrevSlot = (D2StormAudioStreamRec**)D2_StormNextLink(pAudioStream, -1);
-      *pPrevSlot = pLinkedFile;
-      pAudioStream->pPrevLink->pNext = pAudioStream->pNext;
-      pAudioStream->pPrevLink = 0;
-      pAudioStream->pNext = 0;
-    }
-
-    ExceptionList = local_10;
 }
+
+namespace Storm::Source::SFile {
 
 // Scalar deleting destructor of the audio-stream record: SFILE_DestroyAudioStream, then frees it when bit0 of the flag is set; returns the record.
 // Provenance: CALL 004199a0, TEST [EBP+8],1, RET 4.
 D2StormAudioStreamRec * __thiscall SFILE_DeleteAudioStream(D2StormAudioStreamRec * pAudioStream, uint8_t bDelete) {
-    AUDIOSTREAM_Destructor(pAudioStream);
+    ((AUDIOSTREAM*)pAudioStream)->~AUDIOSTREAM();
     if (bDelete & 1 && pAudioStream) {
       SMem::SMemFree(pAudioStream, "delete", -1, 0);
     }
@@ -4158,7 +4182,7 @@ D2StormAudioStreamRec * __thiscall SFILE_AudioStreamListDeleteNode(StormLinkedLi
     }
 
     D2StormAudioStreamRec* pNext = (intptr_t)pLink->pNext <= 0 ? nullptr : pLink->pNext;
-    AUDIOSTREAM_Destructor(pNode);
+    ((AUDIOSTREAM*)pNode)->~AUDIOSTREAM();
     SMem::SMemFree(pNode, sRTTI_AUDIOSTREAM_AllocTag, -2, 0);
     return pNext;
 }
@@ -4176,7 +4200,7 @@ static void __stdcall SFILE_ReleaseAudioStream(D2StormAudioStreamRec * pAudioStr
       return;
     }
 
-    AUDIOSTREAM_Destructor(pAudioStream);
+    ((AUDIOSTREAM*)pAudioStream)->~AUDIOSTREAM();
     SMem::SMemFree(pAudioStream, "delete", -1, 0);
 }
 
@@ -4365,7 +4389,7 @@ BOOL __stdcall SFileDdaDestroy() {
         pnRefCount = &pCurrentRequest->nRefCount;
         (*pnRefCount)--;
         if (!*pnRefCount) {
-          AUDIOSTREAM_Destructor(pCurrentRequest);
+          ((AUDIOSTREAM*)pCurrentRequest)->~AUDIOSTREAM();
           SMem::SMemFree(pCurrentRequest, "delete", -1, 0);
         }
 
@@ -4379,49 +4403,28 @@ BOOL __stdcall SFileDdaDestroy() {
     return 1;
 }
 
-// Takes a D2StormAsyncOpStrc: drops the request's references to its file record (+0xc) and parent audio stream (+0x30), freeing either at zero, then unlinks the request from its list. Provenance: 1.14d asm 0041a04a/0041a077.
-void __fastcall SFILE_ReleaseAsyncRequest(D2StormAsyncOpStrc * pAsyncOp) {
-    uint32_t* pAudioRefCount;
-    pfnEHHandlerRoutine pExceptionHandler = __GSHandlerCheck_EH_6c9ec8;
-    void* local_10 = ExceptionList;
-    ExceptionList = &local_10;
-    D2MPQFileStrc* pMPQFile = pAsyncOp->pFile;
-    uint32_t dwExceptionState = 0;
-    if (pMPQFile) {
-      pAudioRefCount = &pMPQFile->nRefCount;
-      (*pAudioRefCount)--;
-      if (!*pAudioRefCount) {
-        SFILE_FreeFileRecord(pMPQFile);
-        SMem::SMemFree(pMPQFile, "delete", -1, 0);
-      }
+} // namespace Storm::Source::SFile
+
+// The async request's destructor: drops its references to its file record (+0xc) and parent audio stream (+0x30), freeing either at zero; its TSLinkedNode base then unlinks it from its list. Provenance: 1.14d asm 0041a04a/0041a077.
+REQUEST::~REQUEST() {
+    D2MPQFileStrc* pRequestFile = pFile;
+    if (pRequestFile && !--pRequestFile->nRefCount) {
+      Storm::Source::SFile::SFILE_FreeFileRecord(pRequestFile);
+      Storm::Source::SMem::SMemFree(pRequestFile, "delete", -1, 0);
     }
 
-    D2StormAudioStreamRec* pAudioStream = pAsyncOp->pParentStream;
-    if (pAudioStream) {
-      pAudioRefCount = &pAudioStream->nRefCount;
-      (*pAudioRefCount)--;
-      if (!*pAudioRefCount) {
-        AUDIOSTREAM_Destructor(pAudioStream);
-        SMem::SMemFree(pAudioStream, "delete", -1, 0);
-      }
+    AUDIOSTREAM* pStream = pParentStream;
+    if (pStream && !--pStream->nRefCount) {
+      pStream->~AUDIOSTREAM();
+      Storm::Source::SMem::SMemFree(pStream, "delete", -1, 0);
     }
-
-    StormLinkStrc* pLinkedRecord = pAsyncOp->pPrevLink;
-    if (pLinkedRecord) {
-      StormLinkStrc** pPrevSlot;
-      pPrevSlot = (StormLinkStrc**)D2_StormNextLink(pAsyncOp, -1);
-      *pPrevSlot = pLinkedRecord;
-      pAsyncOp->pPrevLink->pNext = (intptr_t)pAsyncOp->pNext;
-      pAsyncOp->pPrevLink = 0;
-      pAsyncOp->pNext = 0;
-    }
-
-    ExceptionList = local_10;
 }
 
-// Deleting destructor of an async request (D2StormAsyncOpStrc): SFILE_ReleaseAsyncRequest, then SMemFree when bit 0 of bParam is set. Provenance: 1.14d asm 0041a0e0; the record is allocated with the REQUEST tag.
+namespace Storm::Source::SFile {
+
+// Deleting destructor of an async request (D2StormAsyncOpStrc): ~REQUEST, then SMemFree when bit 0 of bParam is set. Provenance: 1.14d asm 0041a0e0; the record is allocated with the REQUEST tag.
 D2StormAsyncOpStrc * __thiscall SFILE_DeleteAsyncRequest(D2StormAsyncOpStrc * pAsyncOp, uint8_t byFlags) {
-    SFILE_ReleaseAsyncRequest(pAsyncOp);
+    ((REQUEST*)pAsyncOp)->~REQUEST();
     if (byFlags & 1 && pAsyncOp) {
       SMem::SMemFree(pAsyncOp, "delete", -1, 0);
     }
@@ -4451,7 +4454,7 @@ int __stdcall SFileDestroy() {
     }
     if (gpCurrentAsyncIORequest) {
       D2StormAsyncOpStrc* pAsyncRequest = gpCurrentAsyncIORequest;
-      SFILE_ReleaseAsyncRequest(gpCurrentAsyncIORequest);
+      ((REQUEST*)gpCurrentAsyncIORequest)->~REQUEST();
       SMem::SMemFree(pAsyncRequest, "delete", -1, 0);
       gpCurrentAsyncIORequest = 0;
     }
@@ -4462,7 +4465,7 @@ int __stdcall SFileDestroy() {
         break;
       }
 
-      SFILE_ReleaseAsyncRequest((D2StormAsyncOpStrc*)gSFileAsyncReqQueue.head.pNext);
+      ((REQUEST*)gSFileAsyncReqQueue.head.pNext)->~REQUEST();
       SMem::SMemFree((void*)pListHead, "delete", -1, 0);
     }
 
@@ -4473,7 +4476,7 @@ int __stdcall SFileDestroy() {
       }
 
       SErr::SErrReportResourceLeak("AUDIOSTREAM");
-      AUDIOSTREAM_Destructor((D2StormAudioStreamRec*)pListHead);
+      ((AUDIOSTREAM*)pListHead)->~AUDIOSTREAM();
       SMem::SMemFree((void*)pListHead, "delete", -1, 0);
     }
 
@@ -4523,7 +4526,7 @@ D2StormAsyncOpStrc * __thiscall SFILE_DeleteAsyncRequestGetNext(StormLinkedListS
     }
 
     D2StormAsyncOpStrc* pNext = (intptr_t)pLink->pNext <= 0 ? nullptr : pLink->pNext;
-    SFILE_ReleaseAsyncRequest(pAsyncOp);
+    ((REQUEST*)pAsyncOp)->~REQUEST();
     SMem::SMemFree(pAsyncOp, sRTTI_REQUEST_AllocTag, -2, 0);
     return pNext;
 }
@@ -4588,7 +4591,7 @@ int __stdcall SFILE_CancelRequest(void * hFileHandle, D2MPQFileStrc * pMPQFile) 
         }
 
         pPrevRequest = pRequest->pNext;
-        SFILE_ReleaseAsyncRequest(pRequest);
+        ((REQUEST*)pRequest)->~REQUEST();
         SMem::SMemFree(pRequest, sRTTI_REQUEST_AllocTag, -2, 0);
         pRequest = (intptr_t)pPrevRequest <= 0 ? nullptr : pPrevRequest;
       }
@@ -4787,7 +4790,7 @@ DWORD __stdcall SFILE_CdThreadProc(void * lpThreadParam) {
           hEvent = pDVar2->hCompletionEvent;
           /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
           if (gpCurrentAsyncIORequest->bAutoFree) {
-            SFILE_ReleaseAsyncRequest(gpCurrentAsyncIORequest);
+            ((REQUEST*)gpCurrentAsyncIORequest)->~REQUEST();
             SMem::SMemFree(gpCurrentAsyncIORequest, "delete", -1, 0);
           }
 
@@ -4907,7 +4910,7 @@ BOOL __stdcall SFileDdaEnd(D2MPQFileStrc * hFile) {
           pRefCount = &pCurrentRequest->nRefCount;
           (*pRefCount)--;
           if (!*pRefCount) {
-            AUDIOSTREAM_Destructor(pCurrentRequest);
+            ((AUDIOSTREAM*)pCurrentRequest)->~AUDIOSTREAM();
             SMem::SMemFree(pCurrentRequest, "delete", -1, 0);
           }
         }
@@ -5103,7 +5106,7 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
         /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
         /* HANDLE hObject for CloseHandle */ CloseHandle(hAsyncIOEvent);
         nSectorRemainder = pAsyncRequest->nChunkBytesRead;
-        SFILE_ReleaseAsyncRequest(pAsyncRequest);
+        ((REQUEST*)pAsyncRequest)->~REQUEST();
         SMem::SMemFree(pAsyncRequest, "delete", -1, 0);
         nBytesAvail = nCursor + nSectorRemainder;
       }
@@ -6092,16 +6095,6 @@ void __fastcall CrcBuffer(uint8_t * pbData, int32_t nLength, uint32_t * pdwCrc, 
     }
 
     *pdwCrc = dwCrc;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9e98(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9ec8(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
 }
 
 void StaticInit_gMpqArchiveList() {

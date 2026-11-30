@@ -5177,12 +5177,8 @@ export interface NS_D2Common_Chat<T extends Tier> {
     readonly "__GSHandlerCheck_EH_6ca2e8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "__GSHandlerCheck_EH_6ca326": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "__GSHandlerCheck_EH_6ca366": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca3b9": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "__GSHandlerCheck_EH_6ca3e8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "__GSHandlerCheck_EH_6ca418": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca475": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca4b1": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca4e1": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_D2Common_Chat_Ignorelist<T extends Tier> {
     readonly "ChatIgnoreList": NS_D2Common_Chat_Ignorelist_ChatIgnoreList<T>;
@@ -5221,8 +5217,6 @@ export interface NS_D2Common_Chat_Ignorelist_IgnoreList<T extends Tier> {
     readonly "CheckIgnored": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined, szPlayerName: P<T, "char"> | undefined) => number>;
     readonly "ClearAccountMappings": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined) => void>;
     readonly "CloseAppendFile": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined) => void>;
-    readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined) => P<T, "IgnoreList"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined) => void>;
     readonly "GetMappedValue": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined, szKey: P<T, "char"> | undefined, szOut: P<T, "char"> | undefined, nOutSize: number) => number>;
     readonly "GetPersistentSetting": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined) => number>;
     readonly "LoadFromFile": EngineFunction<(this: void, pThis: P<T, "IgnoreList"> | undefined) => void>;
@@ -15525,7 +15519,6 @@ export interface NS_Storm_Source_SErr<T extends Tier> {
     readonly "Unreferenced_0041c7f0": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => P<T, "StormLinkStrc"> | undefined>;
 }
 export interface NS_Storm_Source_SFile<T extends Tier> {
-    readonly "AUDIOSTREAM_Destructor": EngineFunction<(this: void, pAudioStream: P<T, "D2StormAudioStreamRec"> | undefined) => void>;
     readonly "CrcBuffer": EngineFunction<(this: void, pbData: P<T, "uint8_t"> | undefined, nLength: number, pdwCrc: P<T, "uint32_t"> | undefined, byFlags: number) => void>;
     readonly "LINKEDLIST_UnlinkSelf_Unref_004167b0": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
     readonly "LINKEDLIST_UnlinkSelf_Unref_00417860": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
@@ -15555,7 +15548,6 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFILE_CheckFileHandle": EngineFunction<(this: void, pMPQFile: P<T, "D2MPQFileStrc"> | undefined, ppMPQFile: P<T, "D2MPQFileStrc"> | undefined) => number>;
     readonly "SFILE_CheckForCdRom": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => number>;
     readonly "SFILE_CheckRequests": EngineFunction<(this: void, nFileHandle: P<T, "D2ArchiveStrc"> | undefined, nCurrentFilePos: number, ppReadyRequest: P<T, "D2StormAsyncOpStrc"> | undefined, ppTimeoutRequest: P<T, "D2StormAsyncOpStrc"> | undefined, ppMinTimeout: P<T, "int32_t"> | undefined) => void>;
-    readonly "SFILE_CloseAllOpenFiles1": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined) => void>;
     readonly "SFILE_CloseAllOpenFiles1_Unref_004168f0": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined) => void>;
     readonly "SFILE_CloseAllOpenFiles1_Unref_00417900": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined) => void>;
     readonly "SFILE_CloseAllOpenFiles1_Unref_004183f0": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined) => void>;
@@ -15566,7 +15558,6 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFILE_CloseAllOpenFiles1_Unref_00418880": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined) => void>;
     readonly "SFILE_CloseAllOpenFiles1_Unref_004188c0": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined) => void>;
     readonly "SFILE_CloseAllOpenFiles1_Unref_00418ba0": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined) => void>;
-    readonly "SFILE_CloseAllOpenFiles2": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined) => void>;
     readonly "SFILE_CloseArchiveByName": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => void>;
     readonly "SFILE_CloseStream1": EngineFunction<(this: void, pListHead: P<T, "StormLinkedListStrc"> | undefined) => void>;
     readonly "SFILE_CloseStream2": EngineFunction<(this: void, pListHead: P<T, "StormLinkedListStrc"> | undefined) => void>;
@@ -15625,7 +15616,6 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFILE_IssueRequest": EngineFunction<(this: void, nFileOffset: number, pChunkWritePtr: P<T, "void"> | undefined, pReadBufferBase: P<T, "void"> | undefined, pStream: P<T, "IDirectSoundBuffer"> | undefined, pUserCtx2: number, pParentStream: P<T, "D2StormAudioStreamRec"> | undefined, nChunkSize: number, nTimeoutMs: number, bUrgent: number, hCompletionEvent: P<T, "HANDLE"> | undefined, bQueueImmediately: number, bIsLastChunk: number, pCompletion: P<T, "D2StormAsyncCompletionStrc"> | undefined, pMPQFile: P<T, "D2MPQFileStrc"> | undefined) => P<T, "D2StormAsyncOpStrc"> | undefined>;
     readonly "SFILE_ReadAdditionalAttributes": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, pAttributesBuffer: P<T, "D2MPQBlockEntryStrc"> | undefined, nNumEntries: number) => number>;
     readonly "SFILE_ReadFileChecked": EngineFunction<(this: void, pMPQFile: P<T, "int32_t"> | undefined, pOutputBuf: P<T, "void"> | undefined, nBytesToRead: number, pszFileName: P<T, "char"> | undefined, hFile: P<T, "HANDLE"> | undefined, pdwBytesRead: P<T, "LPDWORD"> | undefined, nFileOffset: number) => number>;
-    readonly "SFILE_ReleaseAsyncRequest": EngineFunction<(this: void, pAsyncOp: P<T, "D2StormAsyncOpStrc"> | undefined) => void>;
     readonly "SFILE_ReleaseAudioStream": EngineFunction<(this: void, pAudioStream: P<T, "D2StormAudioStreamRec"> | undefined) => void>;
     readonly "SFILE_RemoveAsyncRequestFromQueue": EngineFunction<(this: void, pListContext: P<T, "void"> | undefined, pNode: P<T, "StormEventRecStrc"> | undefined) => P<T, "StormEventRecStrc"> | undefined>;
     readonly "SFILE_SearchHashTable": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, nLocale: number, cPlatform: number, szFileName: P<T, "char"> | undefined) => number>;
@@ -15745,8 +15735,6 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "Unreferenced_00418ff0": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => P<T, "StormLinkStrc"> | undefined>;
     readonly "Unreferenced_00419060": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => P<T, "StormLinkStrc"> | undefined>;
     readonly "Unreferenced_0041a8d0": EngineFunction<(this: void, pThreadId: P<T, "DWORD"> | undefined, pThreadHandle: P<T, "HANDLE"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6c9e98": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6c9ec8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_Storm_Source_SLog<T extends Tier> {
     readonly "SLOG_FlushLog": EngineFunction<(this: void, pLog: P<T, "D2SLogStrc"> | undefined) => void>;
