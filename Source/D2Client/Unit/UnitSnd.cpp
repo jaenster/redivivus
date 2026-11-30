@@ -2545,14 +2545,19 @@ static int32_t GetSndUnitMode(D2UnitStrc * pUnit) {
     return nAnimMode;
 }
 
-// 1.14d mac: 00129248
-static int * UNITSND_GetBaseSoundId(uint32_t nUnitClassId) {
+// UNITSND_GetBaseSoundId as UNITSND_PlayPlayerSound expands it.
+static D2_FORCEINLINE int * UNITSND_GetBaseSoundIdInline(uint32_t nUnitClassId) {
     if (nUnitClassId >= 7) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb22);
       exit(-1);
     }
 
     return gaUnitSoundTableByClassId[nUnitClassId];
+}
+
+// 1.14d mac: 00129248
+static int * UNITSND_GetBaseSoundId(uint32_t nUnitClassId) {
+    return UNITSND_GetBaseSoundIdInline(nUnitClassId);
 }
 
 // Returns the D2MonSoundsTxt record for a unit's sound set. For monsters, resolves in priority order: super-unique boss sound override (MonSound), unique/minion UMonSound field, then base MonStats sound. Returns line 0 (silent) if pUnit is null or class ID is out of range.
@@ -3817,209 +3822,173 @@ static void UNITSND_PlayFleeSound(D2UnitStrc * pUnit) {
 // Plays the appropriate player/character sound effect for a given animation-mode/event code (nAnimModeParam, low 16 bits). Looks up the per-class sound table (gaUnitSoundTableByClassId indexed by nClassId 0-6); aborts loudly for invalid units. Maps the code into one of three ranges: anim modes 0x19-0x20 (footstep/run sounds gated by channel availability), special scheduled sequences 0x21-0x53 (WALL2_ScheduleSoundSequence for timed multi-part sounds), and small codes 1-0x18 (cursor/UI/item sounds and the class voice/attack sounds from the table, with duplicate-suppression within ~75ms via gnSoundLastPlayerAnimModeTime). Plays via SOUND_PlaySound and routes the result to overhead-text display. Skips if the local player is dead.
 // 1.14d mac: 0012a5cd
 void __fastcall UNITSND_PlayPlayerSound(D2UnitStrc * pUnit, uint16_t nAnimModeParam) {
-    uint32_t nResult;
-    int nChannelId;
-    int32_t nErrorLine;
-    if (!pUnit || (uint32_t)pUnit->nClassId >= 7) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb22);
-      exit(-1);
-    }
-
-    int* pSoundTable;
-    pSoundTable = gaUnitSoundTableByClassId[pUnit->nClassId];
+    int* pSoundTable = UNITSND_GetBaseSoundIdInline(D2Common::Units::GetClassIdInline(pUnit));
     if (!pSoundTable) {
       return;
     }
 
-    uint32_t nMode;
-    nMode = (uint32_t)nAnimModeParam;
-    eD2Sounds eSoundId;
-    eSoundId = SOUND_NONE;
-    D2UnitStrc* pLocalPlayer;
-    pLocalPlayer = Player::GetPlayerUnit_UI();
-    if (pUnit == pLocalPlayer) {
-      nResult = Player::IsPlayerDead();
-      if (nResult) {
-        return;
-      }
-    }
-    if (nMode >= 0x19 && nMode <= 0x20) {
-      nResult = Sound::SOUND_FindChannelForSound(pUnit);
-      if (!nResult) {
-        eSoundId = pSoundTable[8] - 0x32 + nMode * 2;
-      }
-    }
-    if (nMode >= 0x21 && nMode <= 0x53) {
-      eSoundId = pSoundTable[9] - 0x21 + nMode;
-      if (nMode == 0x23) {
-        GAME::Wall2::WALL2_ScheduleSoundSequence(0x1250, 0, 300, 1, eSoundId, 0xfa, 1);
-        return;
-      }
-      if (nMode == 0x22) {
-        GAME::Wall2::WALL2_ScheduleSoundSequence(0x124e, 0x1db, 800, 1, eSoundId, 0x20d, 1);
-        return;
-      }
-      if (nMode == 0x25) {
-        GAME::Wall2::WALL2_ScheduleSoundSequence(0, 0, 0x5dc, 0, eSoundId, 0, 0);
-        return;
-      }
-      if (nMode == 0x21) {
-        GAME::Wall2::WALL2_ScheduleSoundSequence(0x124d, 0, 0x1db, 0, eSoundId, 0x1a9, 1);
-        return;
-      }
-      if (nMode == 0x32) {
-        GAME::Wall2::WALL2_ScheduleSoundSequence(0x1255, 0x1db, 0x44c, 1, eSoundId, 0x20d, 1);
-        return;
-      }
-      if (nMode == 0x34) {
-        GAME::Wall2::WALL2_ScheduleSoundSequence(0x1256, 0, 0x1a9, 1, eSoundId, 0x177, 1);
-        return;
-      }
-      if (nMode == 0x42) {
-        GAME::Wall2::WALL2_ScheduleSoundSequence(0x1254, 0, 0x1a9, 0, eSoundId, 0x177, 1);
-        return;
-      }
-      if (nMode == 0x4b) {
-        GAME::Wall2::WALL2_ScheduleSoundSequence(0x1257, 0, 0x1db, 0, eSoundId, 0x145, 1);
-        return;
-      }
-      if (nMode == 0x50) {
-        GAME::Wall2::WALL2_ScheduleSoundSequence(0x125a, 0, 500, 1, eSoundId, 0x1db, 1);
-        return;
-      }
-      if (nMode == 0x52) {
-        GAME::Wall2::WALL2_ScheduleSoundSequence(0x1259, 0, 0x226, 1, eSoundId, 400, 1);
-        return;
-      }
-      if (nMode == 0x53) {
-        GAME::Wall2::WALL2_ScheduleSoundSequence(0x1258, 0, 0x20d, 1, eSoundId, 0x1a9, 1);
-        return;
-      }
-
-      switch (nMode) {
-        case 0x26:
-
-        case 0x28:
-
-        case 0x29:
-
-        case 0x2a:
-
-        case 0x2b:
-
-        case 0x2c:
-
-        case 0x2e:
-
-        case 0x2f:
-
-        case 0x37:
-
-        case 0x38:
-          nErrorLine = 0;
-        goto play_and_show_overhead;
-      }
-
-      nErrorLine = 0xc;
-      play_and_show_overhead:
-      nChannelId = Sound::SOUND_PlaySound(eSoundId, pUnit, nErrorLine, 0, 0);
-      nResult = Sound::SOUND_GetSoundIdByChannelHandle(nChannelId);
-      UI::Text::TEXT_SetUnitOverheadFromSoundTable(pUnit, nResult);
+    const uint32_t nMode = nAnimModeParam;
+    eD2Sounds eSoundId = SOUND_NONE;
+    D2UnitStrc* pSoundTarget = pUnit;
+    if (pUnit == Player::GetPlayerUnit_UI() && Player::IsPlayerDead()) {
       return;
     }
 
-    bool bCheckDuplicate;
-    bCheckDuplicate = false;
-    D2UnitStrc* pSoundTarget;
-    pSoundTarget = pUnit;
-    uint32_t nAnimMode;
-    nAnimMode = gnSoundLastPlayerAnimModeTime;
-    eD2Sounds eLastAnimMode;
-    eLastAnimMode = geSoundLastPlayerAnimMode;
+    if (nMode >= 0x19 && nMode <= 0x20 && !Sound::SOUND_FindChannelForSound(pUnit)) {
+      eSoundId = pSoundTable[8] + 2 * (nMode - 0x19);
+    }
+
+    if (nMode >= 0x21 && nMode <= 0x53) {
+      const eD2Sounds eHintSound = pSoundTable[9] + nMode - 0x21;
+      if (nMode == 0x23) {
+        GAME::Wall2::WALL2_ScheduleSoundSequence(0x1250, 0, 300, 1, eHintSound, 0xfa, 1);
+        return;
+      }
+      if (nMode == 0x22) {
+        GAME::Wall2::WALL2_ScheduleSoundSequence(0x124e, 0x1db, 800, 1, eHintSound, 0x20d, 1);
+        return;
+      }
+      if (nMode == 0x25) {
+        GAME::Wall2::WALL2_ScheduleSoundSequence(0, 0, 0x5dc, 0, eHintSound, 0, 0);
+        return;
+      }
+      if (nMode == 0x21) {
+        GAME::Wall2::WALL2_ScheduleSoundSequence(0x124d, 0, 0x1db, 0, eHintSound, 0x1a9, 1);
+        return;
+      }
+      if (nMode == 0x32) {
+        GAME::Wall2::WALL2_ScheduleSoundSequence(0x1255, 0x1db, 0x44c, 1, eHintSound, 0x20d, 1);
+        return;
+      }
+      if (nMode == 0x34) {
+        GAME::Wall2::WALL2_ScheduleSoundSequence(0x1256, 0, 0x1a9, 1, eHintSound, 0x177, 1);
+        return;
+      }
+      if (nMode == 0x42) {
+        GAME::Wall2::WALL2_ScheduleSoundSequence(0x1254, 0, 0x1a9, 0, eHintSound, 0x177, 1);
+        return;
+      }
+      if (nMode == 0x4b) {
+        GAME::Wall2::WALL2_ScheduleSoundSequence(0x1257, 0, 0x1db, 0, eHintSound, 0x145, 1);
+        return;
+      }
+      if (nMode == 0x50) {
+        GAME::Wall2::WALL2_ScheduleSoundSequence(0x125a, 0, 500, 1, eHintSound, 0x1db, 1);
+        return;
+      }
+      if (nMode == 0x52) {
+        GAME::Wall2::WALL2_ScheduleSoundSequence(0x1259, 0, 0x226, 1, eHintSound, 400, 1);
+        return;
+      }
+      if (nMode == 0x53) {
+        GAME::Wall2::WALL2_ScheduleSoundSequence(0x1258, 0, 0x20d, 1, eHintSound, 0x1a9, 1);
+        return;
+      }
+
+      int nPlayFlags;
+      switch (nMode) {
+        case 0x26:
+        case 0x28:
+        case 0x29:
+        case 0x2a:
+        case 0x2b:
+        case 0x2c:
+        case 0x2e:
+        case 0x2f:
+        case 0x37:
+        case 0x38:
+          nPlayFlags = 0;
+          break;
+        default:
+          nPlayFlags = 0xc;
+          break;
+      }
+
+      UI::Text::TEXT_SetUnitOverheadFromSoundTable(pUnit, Sound::SOUND_GetSoundIdByChannelHandle(Sound::SOUND_PlaySound(eHintSound, pUnit, nPlayFlags, 0, 0)));
+      return;
+    }
+
+    BOOL bCheckRepeat = FALSE;
     switch (nMode) {
       case 0x13:
         eSoundId = pSoundTable[2];
-      goto skip_if_unit_playing;
+        bCheckRepeat = TRUE;
+        break;
       case 0x15:
         eSoundId = pSoundTable[3];
-      goto skip_if_unit_playing;
+        bCheckRepeat = TRUE;
+        break;
       case 0x16:
         eSoundId = pSoundTable[4];
-      goto skip_if_unit_playing;
+        bCheckRepeat = TRUE;
+        break;
       case 0x17:
         eSoundId = pSoundTable[5];
-      goto skip_if_unit_playing;
+        bCheckRepeat = TRUE;
+        break;
       case 0x14:
         eSoundId = pSoundTable[6];
-      goto skip_if_unit_playing;
+        bCheckRepeat = TRUE;
+        break;
       case 0x18:
         eSoundId = pSoundTable[7];
-      skip_if_unit_playing:
-      bCheckDuplicate = true;
-      nResult = Sound::SOUND_FindChannelForSound(pUnit);
-      if (nResult) {
-        return;
-      }
-
-      dedupe_and_play:
-      if (eSoundId == SOUND_NONE) {
-        return;
-      }
-      nAnimMode = gnSoundLastPlayerAnimModeTime;
-      eLastAnimMode = geSoundLastPlayerAnimMode;
-      if (bCheckDuplicate) {
-        nAnimMode = GAME::Game::gnRecordingIndex();
-        eLastAnimMode = eSoundId;
-        if (eSoundId == geSoundLastPlayerAnimMode && nAnimMode - gnSoundLastPlayerAnimModeTime < 0x4b) {
-          return;
-        }
-      }
-
-      break;
+        bCheckRepeat = TRUE;
+        break;
       case 1:
         eSoundId = SOUND_ITEM_WAND;
-      break;
+        break;
       case 2:
         eSoundId = SOUND_CURSOR_LEVEL_UP;
-      pSoundTarget = 0;
-      break;
+        pSoundTarget = nullptr;
+        break;
       case 3:
         eSoundId = SOUND_CURSOR_CONVERT_ITEM;
-      pSoundTarget = 0;
-      break;
+        pSoundTarget = nullptr;
+        break;
       case 4:
         eSoundId = SOUND_CURSOR_IDENTIFY_READY;
-      pSoundTarget = 0;
-      break;
+        pSoundTarget = nullptr;
+        break;
       case 5:
         eSoundId = SOUND_CURSOR_IDENTIFY_ITEM;
-      pSoundTarget = 0;
-      break;
+        pSoundTarget = nullptr;
+        break;
       case 6:
         eSoundId = SOUND_CURSOR_REPAIR_ITEM;
-      pSoundTarget = 0;
-      break;
+        pSoundTarget = nullptr;
+        break;
       case 7:
         eSoundId = SOUND_HEAVY_RUN_DIRT_2;
-      break;
+        break;
       case 8:
         eSoundId = SOUND_HEAVY_RUN_DIRT_3;
-      break;
+        break;
       case 9:
         eSoundId = SOUND_CURSOR_CONVERT_READY;
-      break;
-      default:
-        goto dedupe_and_play;
+        break;
       case 0xb:
         eSoundId = SOUND_ITEM_QUIVER;
-      break;
+        break;
     }
 
-    gnSoundLastPlayerAnimModeTime = nAnimMode;
-    geSoundLastPlayerAnimMode = eLastAnimMode;
-    nChannelId = Sound::SOUND_PlaySound(eSoundId, pSoundTarget, 0, 0, 0);
-    nResult = Sound::SOUND_GetSoundIdByChannelHandle(nChannelId);
-    UI::Text::TEXT_SetUnitOverheadFromSoundTable(pUnit, nResult);
+    if (bCheckRepeat && Sound::SOUND_FindChannelForSound(pUnit)) {
+      return;
+    }
+    if (eSoundId == SOUND_NONE) {
+      return;
+    }
+
+    if (bCheckRepeat) {
+      const uint32_t nTick = GAME::Game::gnRecordingIndex();
+      if (eSoundId == geSoundLastPlayerAnimMode && nTick - gnSoundLastPlayerAnimModeTime < 0x4b) {
+        return;
+      }
+
+      gnSoundLastPlayerAnimModeTime = nTick;
+      geSoundLastPlayerAnimMode = eSoundId;
+    }
+
+    UI::Text::TEXT_SetUnitOverheadFromSoundTable(pUnit, Sound::SOUND_GetSoundIdByChannelHandle(Sound::SOUND_PlaySound(eSoundId, pSoundTarget, 0, 0, 0)));
 }
 
 // Client-side dispatcher that plays a contextual voice/ambience sound for a unit (mercenary/NPC/player) identified by GUID+type. Switches on a sound command (low 16 bits): quest-instruction lines, skill cast sound (from the unit's modifier-skill state via STATE_evade statlist), find-item/guardian/jade barks, taunt (from MonSounds.txt), flee sound, NPC greeting (cmd 0x12, SOUND_SelectNpcGreetingSound), durability-break cursor sound, and class-specific (Necromancer/other 0x10f) action grunts whose sound id is then surfaced as overhead text. Falls through to UNITSND_PlayPlayerSound for player units. No-op if the unit can't be resolved.
