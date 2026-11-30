@@ -15917,7 +15917,6 @@ export interface NS_Storm_Source_SSignature<T extends Tier> {
     readonly "Unreferenced_00425830": EngineFunction<(this: void, pValue: P<T, "uint32_t"> | undefined, pBytes: P<T, "uint8_t"> | undefined) => number>;
     readonly "Unreferenced_00425ee0": EngineFunction<(this: void, nValue: number, pBytes: P<T, "uint8_t"> | undefined) => void>;
     readonly "__GSHandlerCheck_EH_6c9ef8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6c9f28": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_Storm_Source_SSystem<T extends Tier> {
     readonly "ILT_strpbrk": EngineFunction<(this: void, _Str: P<T, "char"> | undefined, _Control: P<T, "char"> | undefined) => P<T, "char"> | undefined>;

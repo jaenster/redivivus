@@ -1079,46 +1079,6 @@
           "Stack[0x10]:4"
         ]
       ]
-    },
-    {
-      "name": "__GSHandlerCheck_EH_6c9f28",
-      "address": "006c9f28",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006c9f28"
-        }
-      ],
-      "namespace": "Storm::Source::SSignature",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6c9f28",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "edc70c1c",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
     }
   ]
 }

@@ -34,7 +34,6 @@ namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14455 = &CryptRSA_
 namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14456 = &CryptRSA_Process; }
 namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14457 = &SSIG_FreeBigNum_Unref_00518b80; }
 namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14458 = &__GSHandlerCheck_EH_6c9ef8; }
-namespace Storm::Source::SSignature { constexpr auto d2lua_ov_14459 = &__GSHandlerCheck_EH_6c9f28; }
 
 D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Initialize", ::Storm::Source::SSignature::d2lua_ov_14429, "vp");
 D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_InitBigNum", ::Storm::Source::SSignature::d2lua_ov_14430, "pp");
@@ -66,7 +65,6 @@ D2LUA_OV_CHECK("Storm.Source.SSignature.CryptRSA_Prepare", ::Storm::Source::SSig
 D2LUA_OV_CHECK("Storm.Source.SSignature.CryptRSA_Process", ::Storm::Source::SSignature::d2lua_ov_14456, "vppn");
 D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_FreeBigNum_Unref_00518b80", ::Storm::Source::SSignature::d2lua_ov_14457, "vp");
 D2LUA_OV_CHECK("Storm.Source.SSignature.__GSHandlerCheck_EH_6c9ef8", ::Storm::Source::SSignature::d2lua_ov_14458, "npppp");
-D2LUA_OV_CHECK("Storm.Source.SSignature.__GSHandlerCheck_EH_6c9f28", ::Storm::Source::SSignature::d2lua_ov_14459, "npppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14429, "Storm.Source.SSignature.Sha1_Initialize", ::Storm::Source::SSignature::d2lua_ov_14429, 6, "vp", "D2Sha1ContextStrc"),
@@ -99,7 +97,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14456, "Storm.Source.SSignature.CryptRSA_Process", ::Storm::Source::SSignature::d2lua_ov_14456, 6, "vppn", "BigData|uint8_t"),
     D2LUA_OV(14457, "Storm.Source.SSignature.SSIG_FreeBigNum_Unref_00518b80", ::Storm::Source::SSignature::d2lua_ov_14457, 6, "vp", "uint32_t"),
     D2LUA_OV(14458, "Storm.Source.SSignature.__GSHandlerCheck_EH_6c9ef8", ::Storm::Source::SSignature::d2lua_ov_14458, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(14459, "Storm.Source.SSignature.__GSHandlerCheck_EH_6c9f28", ::Storm::Source::SSignature::d2lua_ov_14459, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SSignature = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

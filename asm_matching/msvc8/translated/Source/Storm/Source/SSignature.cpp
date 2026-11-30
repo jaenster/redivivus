@@ -687,9 +687,4 @@ _EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9ef8(EHExceptionRecord * pException
     return ExceptionContinueSearch;
 }
 
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9f28(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
 }}} // namespace Storm::Source::SSignature
