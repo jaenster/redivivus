@@ -4,7 +4,7 @@
   "file": "3rdparty/crashy/Report.cpp",
   "functions": [
     {
-      "name": "Constructor",
+      "name": "Report",
       "address": "00401070",
       "lines": [
         {
@@ -12,7 +12,7 @@
           "address": "00401070"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::Report",
+      "namespace": "Report",
       "calledFunctions": [
         "Constructor"
       ],
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "00401090",
       "lines": [
         {
@@ -36,7 +36,7 @@
           "address": "00401090"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::Report",
+      "namespace": "Report",
       "calledFunctions": [
         "ScalarDeletingDestructor",
         "fclose",
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "name": "Destructor",
+      "name": "~Report",
       "address": "004010d0",
       "lines": [
         {
@@ -67,7 +67,7 @@
           "address": "004010d0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::Report",
+      "namespace": "Report",
       "calledFunctions": [
         "Destructor",
         "fclose"
@@ -92,7 +92,7 @@
           "address": "00401100"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::Report",
+      "namespace": "Report",
       "calledFunctions": [
         "Open",
         "_time64",
@@ -130,7 +130,7 @@
           "address": "004011f0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::Report",
+      "namespace": "Report",
       "calledFunctions": [
         "Close",
         "fclose"
@@ -156,7 +156,7 @@
           "address": "00401210"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::Report",
+      "namespace": "Report",
       "calledFunctions": [
         "IsOpen"
       ],
@@ -180,7 +180,7 @@
           "address": "00401220"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::Report",
+      "namespace": "Report",
       "calledFunctions": [
         "AddAttachment",
         "__security_check_cookie",
@@ -218,7 +218,7 @@
           "address": "00401380"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::Report",
+      "namespace": "Report",
       "calledFunctions": [
         "Printf",
         "vfprintf"

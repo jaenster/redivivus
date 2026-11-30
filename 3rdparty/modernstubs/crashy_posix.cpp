@@ -88,6 +88,80 @@ bool StorePath(char* pSlot, size_t nSlotSize, const std::string& s) {
 
 }  // namespace
 
+Report::Report() {
+    pFile = nullptr;
+    nAttachmentCount = 0;
+    szReportDir[0] = '\0';
+    szFilePath[0] = '\0';
+}
+
+Report::~Report() {
+    if (pFile) {
+        fclose(pFile);
+        pFile = nullptr;
+    }
+}
+
+int8_t Report::Open(char* szFileName) {
+    time_t tNow = time(nullptr);
+    struct tm tLocal;
+    localtime_r(&tNow, &tLocal);
+    char szStamp[32];
+    strftime(szStamp, sizeof(szStamp), "%Y-%m-%d %H.%M.%S", &tLocal);
+    std::string sDir = ReportRoot() + "/" + szStamp;
+    if (!MakeDirs(sDir) || !StorePath(szReportDir, sizeof(szReportDir), sDir) ||
+        !StorePath(szFilePath, sizeof(szFilePath), sDir + "/" + szFileName)) {
+        return 0;
+    }
+    pFile = fopen(szFilePath, "w");
+    return pFile != nullptr;
+}
+
+int8_t Report::Close() {
+    if (pFile) {
+        fclose(pFile);
+        pFile = nullptr;
+    }
+    return 1;
+}
+
+bool Report::IsOpen() {
+    return pFile != nullptr;
+}
+
+int8_t Report::AddAttachment(char* szPath, int8_t bCopyToReportDir) {
+    const int nSlots = (int)(sizeof(aszAttachmentPaths) / sizeof(aszAttachmentPaths[0]));
+    if (nAttachmentCount >= nSlots || !szPath) {
+        return 0;
+    }
+    std::string sPath = Win32Posix::Path_ToPosix(szPath);
+    if (bCopyToReportDir && szReportDir[0]) {
+        size_t nSlash = sPath.find_last_of('/');
+        std::string sCopy = std::string(szReportDir) + "/" +
+                            (nSlash == std::string::npos ? sPath : sPath.substr(nSlash + 1));
+        if (!CopyFileBytes(sPath.c_str(), sCopy.c_str())) {
+            return 0;
+        }
+        sPath = sCopy;
+    }
+    if (!StorePath(aszAttachmentPaths[nAttachmentCount], sizeof(aszAttachmentPaths[0]), sPath)) {
+        return 0;
+    }
+    nAttachmentCount++;
+    return 1;
+}
+
+int32_t Report::Printf(char* szFormat, ...) {
+    if (!pFile) {
+        return 0;
+    }
+    va_list tArgs;
+    va_start(tArgs, szFormat);
+    int nWritten = vfprintf(pFile, szFormat, tArgs);
+    va_end(tArgs);
+    return nWritten;
+}
+
 namespace Fog::_3rdparty::crashy {
 
 // The thread the crash path treats as the main one (Fog/Debug.cpp), set by the last of the
@@ -97,94 +171,6 @@ uint32_t dwCurrentThreadId = 0;
 
 void __stdcall SetCurrentThreadId() {
     dwCurrentThreadId = GetCurrentThreadId();
-}
-
-::Report* __thiscall ScalarDeletingDestructor(::Report* pThis, uint32_t nFlags) {
-    Destructor(pThis);
-    if (nFlags & 1) {
-        ::operator delete(pThis);
-    }
-    return pThis;
-}
-
-namespace {
-ReportVtable gReportVtable = {ScalarDeletingDestructor};
-}
-
-::Report* __thiscall Constructor(::Report* pThis) {
-    pThis->_vfptr = &gReportVtable;
-    pThis->pFile = nullptr;
-    pThis->nAttachmentCount = 0;
-    pThis->szReportDir[0] = '\0';
-    pThis->szFilePath[0] = '\0';
-    return pThis;
-}
-
-void __thiscall Destructor(::Report* pThis) {
-    if (pThis->pFile) {
-        fclose(pThis->pFile);
-        pThis->pFile = nullptr;
-    }
-}
-
-int8_t __thiscall Open(::Report* pThis, char* szFileName) {
-    time_t tNow = time(nullptr);
-    struct tm tLocal;
-    localtime_r(&tNow, &tLocal);
-    char szStamp[32];
-    strftime(szStamp, sizeof(szStamp), "%Y-%m-%d %H.%M.%S", &tLocal);
-    std::string sDir = ReportRoot() + "/" + szStamp;
-    if (!MakeDirs(sDir) || !StorePath(pThis->szReportDir, sizeof(pThis->szReportDir), sDir) ||
-        !StorePath(pThis->szFilePath, sizeof(pThis->szFilePath), sDir + "/" + szFileName)) {
-        return 0;
-    }
-    pThis->pFile = fopen(pThis->szFilePath, "w");
-    return pThis->pFile != nullptr;
-}
-
-int8_t __thiscall Close(::Report* pThis) {
-    if (pThis->pFile) {
-        fclose(pThis->pFile);
-        pThis->pFile = nullptr;
-    }
-    return 1;
-}
-
-bool __thiscall IsOpen(::Report* pThis) {
-    return pThis->pFile != nullptr;
-}
-
-int8_t __thiscall AddAttachment(::Report* pThis, char* szPath, int8_t bCopyToReportDir) {
-    const int nSlots = (int)(sizeof(pThis->aszAttachmentPaths) / sizeof(pThis->aszAttachmentPaths[0]));
-    if (pThis->nAttachmentCount >= nSlots || !szPath) {
-        return 0;
-    }
-    std::string sPath = Win32Posix::Path_ToPosix(szPath);
-    if (bCopyToReportDir && pThis->szReportDir[0]) {
-        size_t nSlash = sPath.find_last_of('/');
-        std::string sCopy = std::string(pThis->szReportDir) + "/" +
-                            (nSlash == std::string::npos ? sPath : sPath.substr(nSlash + 1));
-        if (!CopyFileBytes(sPath.c_str(), sCopy.c_str())) {
-            return 0;
-        }
-        sPath = sCopy;
-    }
-    if (!StorePath(pThis->aszAttachmentPaths[pThis->nAttachmentCount], sizeof(pThis->aszAttachmentPaths[0]), sPath)) {
-        return 0;
-    }
-    pThis->nAttachmentCount++;
-    return 1;
-}
-
-int32_t Printf(::Report* pThis, char* szFormat, ...) {
-    if (!pThis->pFile) {
-        return 0;
-    }
-    va_list tArgs;
-    va_start(tArgs, szFormat);
-    int nWritten = vfprintf(pThis->pFile, szFormat, tArgs);
-    va_end(tArgs);
-    return nWritten;
 }
 
 uint32_t __stdcall isDebuggerPresent() {

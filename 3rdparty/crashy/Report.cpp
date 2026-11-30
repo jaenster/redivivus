@@ -8,50 +8,32 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-namespace Fog::_3rdparty::crashy {
-
-::Report * __thiscall Constructor(::Report * pThis) {
-    pThis->_vfptr = (ReportVtable*)(void*)crashy::vftable;
-    pThis->pFile = 0;
-    pThis->nAttachmentCount = 0;
-    pThis->szReportDir[0] = '\0';
-    pThis->szFilePath[0] = '\0';
-    return pThis;
+Report::Report() {
+    pFile = 0;
+    nAttachmentCount = 0;
+    szReportDir[0] = '\0';
+    szFilePath[0] = '\0';
 }
 
-::Report * __thiscall ScalarDeletingDestructor(::Report * pThis, uint32_t nFlags) {
-    pThis->_vfptr = (ReportVtable*)(void*)crashy::vftable;
-    if (pThis->pFile) {
-      fclose(pThis->pFile);
-      pThis->pFile = 0;
-    }
-    if (nFlags & 1) {
-      Storm::Source::SMem::MISC_OperatorDeleteShim(pThis);
-    }
-
-    return pThis;
-}
-
-void __thiscall Destructor(::Report * pThis) {
-    pThis->_vfptr = (ReportVtable*)(void*)crashy::vftable;
-    if (!pThis->pFile) {
+Report::~Report() {
+    if (!pFile) {
       return;
     }
 
-    fclose(pThis->pFile);
-    pThis->pFile = 0;
+    fclose(pFile);
+    pFile = 0;
 }
 
-int8_t __thiscall Open(::Report * pThis, char * szFileName) {
+int8_t Report::Open(char * szFileName) {
     bool bSuccess;
     bool bGotPath;
     tm localTime;
     __time64_t tTime = _time64(nullptr);
     _localtime64_s(&localTime, &tTime);
     if (gszCrashLogTempDir[0] == '\0') {
-      bSuccess = File::FILETOOLS_GetTempPath_UTF8(gszCrashLogTempDir);
+      bSuccess = Fog::File::FILETOOLS_GetTempPath_UTF8(gszCrashLogTempDir);
       if (bSuccess) {
-        bSuccess = File::STRING_AppendBlizzardErrorSubfolderToPath(0, gszCrashLogTempDir);
+        bSuccess = Fog::File::STRING_AppendBlizzardErrorSubfolderToPath(0, gszCrashLogTempDir);
         if (!bSuccess) {
           return '\0';
         }
@@ -60,41 +42,41 @@ int8_t __thiscall Open(::Report * pThis, char * szFileName) {
       }
     }
 
-    char* szDest = pThis->szReportDir;
-    int nLen1 = File::STRING_FormatVarArgs(szDest, 0x400, "%s/%04d-%02d-%02d %02d.%02d.%02d", gszCrashLogTempDir, localTime.tm_year + 0x76c, localTime.tm_mon + 1, localTime.tm_mday, localTime.tm_hour, localTime.tm_min, localTime.tm_sec);
+    char* szDest = szReportDir;
+    int nLen1 = Fog::File::STRING_FormatVarArgs(szDest, 0x400, "%s/%04d-%02d-%02d %02d.%02d.%02d", gszCrashLogTempDir, localTime.tm_year + 0x76c, localTime.tm_mon + 1, localTime.tm_mday, localTime.tm_hour, localTime.tm_min, localTime.tm_sec);
     if (!(nLen1 + 1U < 0x401)) {
       return '\0';
     }
 
-    bSuccess = File::FILETOOLS_CreateFolder_UTF8(szDest);
+    bSuccess = Fog::File::FILETOOLS_CreateFolder_UTF8(szDest);
     if (!bSuccess) {
       return '\0';
     }
 
-    nLen1 = File::STRING_FormatVarArgs(pThis->szFilePath, 0x400, "%s/%s", szDest, szFileName);
+    nLen1 = Fog::File::STRING_FormatVarArgs(szFilePath, 0x400, "%s/%s", szDest, szFileName);
     if (!(nLen1 + 1U < 0x401)) {
       return '\0';
     }
 
-    FILE* pFile = File::FILETOOLS_OpenFile_WriteMode_UTF8(pThis->szFilePath);
-    pThis->pFile = pFile;
-    return pFile != 0;
+    FILE* pOpened = Fog::File::FILETOOLS_OpenFile_WriteMode_UTF8(szFilePath);
+    pFile = pOpened;
+    return pOpened != 0;
 }
 
-int8_t __thiscall Close(::Report * pThis) {
-    if (pThis->pFile) {
-      fclose(pThis->pFile);
-      pThis->pFile = 0;
+int8_t Report::Close() {
+    if (pFile) {
+      fclose(pFile);
+      pFile = 0;
     }
 
     return '\x01';
 }
 
-bool __thiscall IsOpen(::Report * pThis) {
-    return pThis->pFile != 0;
+bool Report::IsOpen() {
+    return pFile != 0;
 }
 
-int8_t __thiscall AddAttachment(::Report * pThis, char * szPath, int8_t bCopyToReportDir) {
+int8_t Report::AddAttachment(char * szPath, int8_t bCopyToReportDir) {
     bool bVar1;
     char* pBaseDirPtr;
     char* pDst;
@@ -104,15 +86,15 @@ int8_t __thiscall AddAttachment(::Report * pThis, char * szPath, int8_t bCopyToR
     char cCh;
     uint32_t local_8;
     ::Report* pFileReg;
-    pFileReg = pThis;
-    if (pThis->nAttachmentCount >= 0x10) {
+    pFileReg = this;
+    if (nAttachmentCount >= 0x10) {
       return '\0';
     }
     if (bCopyToReportDir != '\0') {
-      if (pThis->szReportDir[0] != '\0') {
+      if (szReportDir[0] != '\0') {
         pDst = szPathCopy;
         nCopyRemaining = 0x3ff;
-        pBaseDirPtr = pThis->szReportDir;
+        pBaseDirPtr = szReportDir;
         do {
           cCh = *pBaseDirPtr;
           *pDst = cCh;
@@ -132,12 +114,12 @@ int8_t __thiscall AddAttachment(::Report * pThis, char * szPath, int8_t bCopyToR
         *pDst = '\0';
         pBaseDirPtr = pBaseDirPtr + strlen(pBaseDirPtr) + 1;
         copy_file_into_report_dir:
-        pBaseDirPtr += -1 - (intptr_t)pThis->szReportDir;
+        pBaseDirPtr += -1 - (intptr_t)szReportDir;
         if (pBaseDirPtr < (char*)0x400) {
           szPathCopy[(intptr_t)pBaseDirPtr] = '/';
-          bVar1 = File::FILETOOLS_ExtractFilename(szPathCopy + (intptr_t)(pBaseDirPtr + 1), szPath, (uint32_t)((intptr_t)&local_8 - (intptr_t)(szPathCopy + (intptr_t)(pBaseDirPtr + 1))));
+          bVar1 = Fog::File::FILETOOLS_ExtractFilename(szPathCopy + (intptr_t)(pBaseDirPtr + 1), szPath, (uint32_t)((intptr_t)&local_8 - (intptr_t)(szPathCopy + (intptr_t)(pBaseDirPtr + 1))));
           if (bVar1) {
-            File::FILETOOLS_CopyFile_UTF8(szPath, szPathCopy);
+            Fog::File::FILETOOLS_CopyFile_UTF8(szPath, szPathCopy);
             szPath = szPathCopy;
             goto store_path;
           }
@@ -175,11 +157,9 @@ int8_t __thiscall AddAttachment(::Report * pThis, char * szPath, int8_t bCopyToR
     return '\0';
 }
 
-int32_t Printf(::Report * pThis, char * szFormat, ...) {
+int32_t Report::Printf(char * szFormat, ...) {
     va_list __va;
     va_start(__va, szFormat);
-    int nWritten = vfprintf(pThis->pFile, szFormat, __va);
+    int nWritten = vfprintf(pFile, szFormat, __va);
     return nWritten;
 }
-
-} // namespace Fog::_3rdparty::crashy
