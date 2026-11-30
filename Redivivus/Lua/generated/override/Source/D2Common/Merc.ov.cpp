@@ -39,7 +39,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(6240, "D2Common.Merc.GetCounter1", ::D2Common::Merc::d2lua_ov_6240, 6, "nw", "D2UnitStrc"),
     D2LUA_OV(6241, "D2Common.Merc.GetCounter2", ::D2Common::Merc::d2lua_ov_6241, 6, "nw", "D2UnitStrc"),
     D2LUA_OV(6242, "D2Common.Merc.ANIM_GetSequenceFrameInfo", ::D2Common::Merc::d2lua_ov_6242, 6, "vpnnpppp", "D2MonSeqTxt|uint32_t|uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(6243, "D2Common.Merc.ANIM_GetEventFrame", ::D2Common::Merc::d2lua_ov_6243, 6, "vpnp", "D2MonSeqTxt|uint32_t"),
+    D2LUA_OV(6243, "D2Common.Merc.ANIM_GetEventFrame", ::D2Common::Merc::d2lua_ov_6243, 6, "vpnp", "D2MonSeqTxt|int32_t"),
     D2LUA_OV(6244, "D2Common.Merc.MERC_GenerateStatsFromSeed", ::D2Common::Merc::d2lua_ov_6244, 6, "nnpn", "D2MercRolledStatsStrc"),
     D2LUA_OV(6245, "D2Common.Merc.GetMercTypeString", ::D2Common::Merc::d2lua_ov_6245, 6, "pn", "uint16_t"),
     D2LUA_OV(6246, "D2Common.Merc.GetMercAct", ::D2Common::Merc::d2lua_ov_6246, 6, "nnnn", ""),

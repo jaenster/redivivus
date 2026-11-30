@@ -6936,7 +6936,7 @@ export interface NS_D2Common_Logging_ProfCore<T extends Tier> {
     readonly "Unreferenced_00611650": EngineFunction<(this: void) => number>;
 }
 export interface NS_D2Common_Merc<T extends Tier> {
-    readonly "ANIM_GetEventFrame": EngineFunction<(this: void, pSeqData: P<T, "D2MonSeqTxt"> | undefined, nFrameIdx: number, pnEvent: P<T, "uint32_t"> | undefined) => void>;
+    readonly "ANIM_GetEventFrame": EngineFunction<(this: void, pSeqData: P<T, "D2MonSeqTxt"> | undefined, nFrameIdx: number, pnEvent: P<T, "int32_t"> | undefined) => void>;
     readonly "ANIM_GetSequenceFrameInfo": EngineFunction<(this: void, pSeqData: P<T, "D2MonSeqTxt"> | undefined, nStartFrame: number, nEndFrame: number, pnMode: P<T, "uint32_t"> | undefined, pnFrame: P<T, "uint32_t"> | undefined, pnDirection: P<T, "uint32_t"> | undefined, pnEvent: P<T, "uint32_t"> | undefined) => void>;
     readonly "GetBaseExperience": EngineFunction<(this: void, nLevel: number, nExpPerLevel: number) => number>;
     readonly "GetCounter1": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;

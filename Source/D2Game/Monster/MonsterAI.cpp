@@ -25,6 +25,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Game/Monster/MonsterAI.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -373,15 +374,6 @@ void __fastcall NpcState_MoveState0To1(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
     pSubAi->nState = 1;
     UNIT::SUNITNPC::SUNITNPC_OnInteractHeal(pGame, pUnit, pTargetUnit);
-}
-
-// The monster's AI block as the original's header accessor returns it.
-static inline D2MonsterAiStrc * GetMonsterAiInline(D2UnitStrc * pUnit) {
-    if ((!pUnit ? (eD2UnitType)6 : pUnit->eUnitType) == UNIT_MONSTER) {
-        D2UnitDataMonsterStrc* pData = pUnit->pUnitData.pUnitDataMonster;
-        return !pData ? nullptr : pData->pMonsterAi;
-    }
-    return nullptr;
 }
 
 // 1.14d mac: 001d8f33

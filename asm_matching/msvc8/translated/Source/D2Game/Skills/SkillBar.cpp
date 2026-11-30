@@ -865,58 +865,60 @@ static BOOL SKILLAMZ_GetPlagueJavelinCloudCount(D2UnitStrc * pUnit) {
 
 // Per-frame tick callback for Amazon Plague Javelin. For monster units returns a seeded RNG result. For players, checks whether the current frame has reached the stored next-cloud-frame (skill param4); if so, computes the next cloud interval based on the active weapon attack speed (bucketed into 4/6/8/10/12/14/16 frames), and returns 1 or 2 indicating how many poison clouds to spawn this tick.
 static int32_t __stdcall SKILLAMZ_CreatePlagueJavelinClouds(::SGAMEDATA * pGame, D2SkillStrc * pSkill, D2UnitStrc * pUnit) {
-    int nAttackFrames;
     if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
-      uint32_t sNewSeed;
-      sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-      return (uint8_t)~(uint8_t)sNewSeed & 1;
+      if (D2_SeedRoll(&pUnit->sSeed) & 1) {
+        return 0;
+      }
+      return 1;
     }
     if (!pGame->bExpansion) {
       return 1;
     }
 
-    int32_t nLastCloudFrame = D2Common::Skills::SKILL_GetParam4(pSkill);
-    if (!nLastCloudFrame) {
+    int32_t nNextCloudFrame = D2Common::Skills::SKILL_GetParam4(pSkill);
+    if (!nNextCloudFrame) {
       D2Common::Skills::SKILL_SetParam4(pSkill, pGame->dwGameFrame + 4);
       return 1;
     }
-    if (pGame->dwGameFrame < nLastCloudFrame) {
+    if (pGame->dwGameFrame < nNextCloudFrame) {
       return 0;
     }
 
+    int32_t nCloudCount = 1;
+    int32_t nCloudInterval;
     D2UnitStrc* pItem = PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit);
     if (!pItem) {
-      nAttackFrames = 10;
+      nCloudInterval = 10;
     } else {
-      nAttackFrames = D2Common::ITEMS::Items::ITEM_CalcWeaponAttackSpeed(pUnit, pItem);
-      if (nAttackFrames < 0xc) {
-        nAttackFrames = 4;
-      } else if (nAttackFrames < 0xf) {
-        nAttackFrames = 6;
-      } else if (nAttackFrames < 0x12) {
-        nAttackFrames = 8;
-      } else if (nAttackFrames < 0x14) {
-        nAttackFrames = 10;
-      } else if (nAttackFrames < 0x17) {
-        nAttackFrames = 0xc;
+      const int32_t nAttackFrames = D2Common::ITEMS::Items::ITEM_CalcWeaponAttackSpeed(pUnit, pItem);
+      if (nAttackFrames < 12) {
+        nCloudInterval = 4;
+      } else if (nAttackFrames < 15) {
+        nCloudInterval = 6;
+      } else if (nAttackFrames < 18) {
+        nCloudInterval = 8;
+      } else if (nAttackFrames < 20) {
+        nCloudInterval = 10;
+      } else if (nAttackFrames < 23) {
+        nCloudInterval = 12;
+      } else if (nAttackFrames < 26) {
+        nCloudInterval = 14;
       } else {
-        nAttackFrames = nAttackFrames >= 0x1a ? 0x10U : 0xeU;
+        nCloudInterval = 16;
       }
     }
 
-    BOOL nNextCloudFrame = SKILLAMZ_GetPlagueJavelinCloudCount(pUnit);
-    int32_t iVar1 = 2;
-    if (!nNextCloudFrame) {
-      iVar1 = 1;
+    if (SKILLAMZ_GetPlagueJavelinCloudCount(pUnit)) {
+      nCloudCount = 2;
     }
 
-    int nPar4 = nLastCloudFrame + nAttackFrames;
-    if (nPar4 < pGame->dwGameFrame) {
-      nPar4 = pGame->dwGameFrame + nAttackFrames;
+    nNextCloudFrame += nCloudInterval;
+    if (nNextCloudFrame < pGame->dwGameFrame) {
+      nNextCloudFrame = pGame->dwGameFrame + nCloudInterval;
     }
 
-    D2Common::Skills::SKILL_SetParam4(pSkill, nPar4);
-    return iVar1;
+    D2Common::Skills::SKILL_SetParam4(pSkill, nNextCloudFrame);
+    return nCloudCount;
 }
 
 using ::D2Common::Skills::TXT_Skills_GetLineInline;

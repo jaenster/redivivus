@@ -20,6 +20,7 @@
 #include "Source/D2Game/Unit/sunitproxy.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1157,89 +1158,62 @@ void __stdcall SUNITPROXY_BuildNpcItemTables(int32_t nNpcIndex) {
 
 // One-time startup initializer that walks the full monster stats table and calls SUNITPROXY_BuildNpcItemTables for every monster flagged as interactive (interact != 0). Maps well-known NPC monster IDs (Akara, Charsi, Gheed, Drognan, etc. through Act 5 vendors) to their fixed NPC item table indices (0..0x10). NPCs without a recognised ID are silently skipped.
 void __stdcall SUNITPROXY_InitAllNpcItemTables() {
-    int32_t nNpcTableIdx;
-    int nMonStatsSize;
-    nMonStatsSize = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
-    eD2MonsterClassId nMonIdx;
-    nMonIdx = MonsterUnitSkeleton1;
-    if (nMonStatsSize <= 0) {
-      return;
-    }
-
-    do {
-      if (!((int)nMonIdx < 0 || (int)nMonIdx >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || !(D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonIdx) || !((uint8_t)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonIdx].aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1]))) {
-        if ((int)nMonIdx <= 0x195) {
-          if (nMonIdx != MonsterUnitJamella) {
-            switch (nMonIdx) {
-              case MonsterUnitHalbu:
-                nNpcTableIdx = 0xc;
-              break;
-              case MonsterUnitAlkor:
-                nNpcTableIdx = 7;
-              break;
-              case MonsterUnitCharsi:
-                nNpcTableIdx = 2;
-              break;
-              case MonsterUnitFara:
-                nNpcTableIdx = 3;
-              break;
-              case MonsterUnitAsheara:
-                nNpcTableIdx = 10;
-              break;
-              case MonsterUnitHratli:
-                nNpcTableIdx = 6;
-              break;
-              case MonsterUnitAkara:
-                nNpcTableIdx = 0;
-              break;
-              default:
-                goto next_monster;
-              case MonsterUnitDrognan:
-                nNpcTableIdx = 5;
-              break;
-              case MonsterUnitLysander:
-                nNpcTableIdx = 4;
-              break;
-              case MonsterUnitOrmus:
-                nNpcTableIdx = 8;
-              break;
-              case MonsterUnitGheed:
-                nNpcTableIdx = 1;
-              break;
-              case MonsterUnitElzix:
-                nNpcTableIdx = 9;
-              break;
-            }
-
-            SUNITPROXY_BuildNpcItemTables(nNpcTableIdx);
-          } else {
-            nNpcTableIdx = 0xd;
-            SUNITPROXY_BuildNpcItemTables(nNpcTableIdx);
-          }
-        } else {
-          switch (nMonIdx) {
-            case MonsterUnitDrehya1:
-
-            case MonsterUnitTown:
-              nNpcTableIdx = 0x10;
+    const int32_t nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    for (int32_t nMonIdx = 0; nMonIdx < nMonStatsCount; ++nMonIdx) {
+      if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonIdx), interact)) {
+        switch (nMonIdx) {
+          case MonsterUnitHalbu:
+            SUNITPROXY_BuildNpcItemTables(12);
             break;
-            case MonsterUnitMalah:
-              nNpcTableIdx = 0xe;
+          case MonsterUnitAlkor:
+            SUNITPROXY_BuildNpcItemTables(7);
             break;
-            default:
-              goto next_monster;
-            case MonsterUnitLarzuk:
-              nNpcTableIdx = 0xf;
+          case MonsterUnitCharsi:
+            SUNITPROXY_BuildNpcItemTables(2);
             break;
-          }
-
-          SUNITPROXY_BuildNpcItemTables(nNpcTableIdx);
+          case MonsterUnitFara:
+            SUNITPROXY_BuildNpcItemTables(3);
+            break;
+          case MonsterUnitAsheara:
+            SUNITPROXY_BuildNpcItemTables(10);
+            break;
+          case MonsterUnitHratli:
+            SUNITPROXY_BuildNpcItemTables(6);
+            break;
+          case MonsterUnitAkara:
+            SUNITPROXY_BuildNpcItemTables(0);
+            break;
+          case MonsterUnitDrognan:
+            SUNITPROXY_BuildNpcItemTables(5);
+            break;
+          case MonsterUnitLysander:
+            SUNITPROXY_BuildNpcItemTables(4);
+            break;
+          case MonsterUnitOrmus:
+            SUNITPROXY_BuildNpcItemTables(8);
+            break;
+          case MonsterUnitGheed:
+            SUNITPROXY_BuildNpcItemTables(1);
+            break;
+          case MonsterUnitElzix:
+            SUNITPROXY_BuildNpcItemTables(9);
+            break;
+          case MonsterUnitJamella:
+            SUNITPROXY_BuildNpcItemTables(13);
+            break;
+          case MonsterUnitDrehya1:
+          case MonsterUnitTown:
+            SUNITPROXY_BuildNpcItemTables(16);
+            break;
+          case MonsterUnitMalah:
+            SUNITPROXY_BuildNpcItemTables(14);
+            break;
+          case MonsterUnitLarzuk:
+            SUNITPROXY_BuildNpcItemTables(15);
+            break;
         }
       }
-
-      next_monster:
-      nMonIdx += MonsterUnitReturned1;
-    } while ((int)nMonIdx < nMonStatsSize);
+    }
 }
 
 // @sourcefile .\UNIT\sunitproxy.cpp

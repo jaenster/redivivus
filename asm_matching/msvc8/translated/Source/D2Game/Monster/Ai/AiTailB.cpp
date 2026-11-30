@@ -338,93 +338,85 @@ BOOL __fastcall AI_Monster_AcquireKillerAsTarget(::SGAMEDATA * pGame, D2UnitStrc
 
 // Server-side helper that makes pUnit perform a skill's "ItemEffect" cast (eSkill/nSubSkill), used for item/charge-triggered monster skills. Looks up the SkillsTxt row; bails if Attack or the skill has no ItemEffect. Saves and temporarily overrides the unit's SP1 target coords/target unit (from pUnit2 or nParam1/nParam2), then per the skill's ItemTarget column selects a target: self(1), random walk point(2), corpse(3), or the unit's killer(4), writing the chosen unit type/GUID/coords through the optional out-params (peUnitType,pnParam,pnParam1,pnParam2). Optionally starts the skill and spawns its missile, then restores the original target/coords and the SKSRVDOFUNC unit flag. Returns the spawned missile/unit pointer cast to int32.
 int32_t __fastcall AI_Monster_CastItemEffectSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSubSkill, D2UnitStrc * pUnit2, int16_t nTargetX, int16_t nTargetY, eD2UnitType * peUnitType, int * pTargetGUID, uint32_t * pOutX, uint32_t * pOutY, int32_t nParam) {
-    BOOL _bStarted;
-    BOOL bStarted;
-    uint32_t nOutCoord;
-    uint32_t nOutCoordY;
-    int bTargetFound;
-    D2SkillsTxt* pSkillTxt;
-    pSkillTxt = (int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? 0 : D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
-    if (eSkill == SKILL_Attack || !pSkillTxt->ItemEffect) {
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    if (eSkill == SKILL_Attack) {
       return 0;
     }
 
-    D2UnitStrc* pTargetUnit;
-    pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    uint32_t nSavedSP1X;
-    nSavedSP1X = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
-    uint32_t nSavedSP1Y;
-    nSavedSP1Y = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
-    eD2UnitFlags eSavedUnitFlags;
-    eSavedUnitFlags = pUnit->eUnitFlags;
+    if (!pSkillTxt->ItemEffect) {
+      return 0;
+    }
+
+    D2UnitStrc* pOldTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    const int32_t nOldX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
+    const int32_t nOldY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
+    const uint32_t bOldFlag = pUnit->eUnitFlags >> 6 & 1;
     if (pUnit2) {
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pUnit2);
     } else {
       D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nTargetX, nTargetY);
     }
+
     if (peUnitType) {
       *peUnitType = UNIT_COUNT;
       *pTargetGUID = -1;
     }
+
     if (pOutX) {
       *pOutX = 0;
       *pOutY = 0;
     }
 
-    int32_t nUnit2;
-    nUnit2 = 0x0;
+    int32_t nResult = 0;
     switch (pSkillTxt->ItemTarget) {
-      case '\x01':
+      case 1:
         D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pUnit);
-      if (peUnitType) {
-        *peUnitType = pUnit->eUnitType;
-        *pTargetGUID = pUnit->nUnitGUID;
-      }
-
-      break;
-      case '\x02':
-        _bStarted = MONSTERAI_FindRandomWalkPoint(pGame, pUnit, eSkill, nSubSkill);
-      if (!_bStarted) {
-        goto restore_target;
-      }
-      if (pOutX) {
-        nOutCoord = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
-        *pOutX = nOutCoord;
-      }
-      if (pOutY) {
-        nOutCoordY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
-        *pOutY = nOutCoordY;
-      }
-
-      break;
-      case '\x03':
-        bTargetFound = AI_Monster_FindAndTargetCorpse(pGame, pUnit, eSkill, nSubSkill, peUnitType, pTargetGUID);
-      goto require_target;
-      case '\x04':
-        bTargetFound = AI_Monster_AcquireKillerAsTarget(pGame, pUnit, eSkill, nSubSkill, peUnitType, pTargetGUID);
-      require_target:
-      if (!bTargetFound) {
-        goto restore_target;
-      }
+        if (peUnitType) {
+          *peUnitType = pUnit->eUnitType;
+          *pTargetGUID = pUnit->nUnitGUID;
+        }
+        break;
+      case 2:
+        if (!MONSTERAI_FindRandomWalkPoint(pGame, pUnit, eSkill, nSubSkill)) {
+          goto restore_target;
+        }
+        if (pOutX) {
+          *pOutX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
+        }
+        if (pOutY) {
+          *pOutY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
+        }
+        break;
+      case 3:
+        if (!AI_Monster_FindAndTargetCorpse(pGame, pUnit, eSkill, nSubSkill, peUnitType, pTargetGUID)) {
+          goto restore_target;
+        }
+        break;
+      case 4:
+        if (!AI_Monster_AcquireKillerAsTarget(pGame, pUnit, eSkill, nSubSkill, peUnitType, pTargetGUID)) {
+          goto restore_target;
+        }
+        break;
     }
 
-    if (!(pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) || (_bStarted = SKILLS::SkillsServer::SKILLS_SrvStartSkill(pGame, pUnit, eSkill, nSubSkill, 1) , _bStarted != 0)) {
-      nUnit2 = SKILLS::SkillsServer::SKILL_SpawnMissileFunction(pGame, pUnit, eSkill, nSubSkill, 0, 1, nParam);
+    if ((pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) && !SKILLS::SkillsServer::SKILLS_SrvStartSkill(pGame, pUnit, eSkill, nSubSkill, 1)) {
+      goto restore_target;
     }
 
-    restore_target:
-    if (!pTargetUnit) {
-      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (int16_t)nSavedSP1X, (int16_t)nSavedSP1Y);
+    nResult = SKILLS::SkillsServer::SKILL_SpawnMissileFunction(pGame, pUnit, eSkill, nSubSkill, 0, 1, nParam);
+restore_target:
+    if (pOldTarget) {
+      D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pOldTarget);
     } else {
-      D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
-    }
-    if (eSavedUnitFlags >> 6 & 1) {
-      pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
-      return nUnit2;
+      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nOldX, nOldY);
     }
 
-    pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
-    return nUnit2;
+    if (bOldFlag) {
+      pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
+    } else {
+      pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
+    }
+    return nResult;
 }
 
 // Makes a monster cast a skill (eSkill/nSubSkill) on a specific target unit if the caster is not in STATE_uninterruptable. Calls AI_Monster_CastItemEffectSkill; on success queues a 0x99 packet to broadcast the cast to nearby clients, encoding target type/GUID or fallback SP1 coordinates. Returns 1 on success, 0 otherwise.
