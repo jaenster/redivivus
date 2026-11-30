@@ -183,22 +183,19 @@ template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::Clear() {
 }
 
 template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::DeleteNode(CMDDEF * ptr) {
-    CMDDEF* dwNextLink = ptr;
-    if (!ptr) {
-      dwNextLink = (CMDDEF*)&this->m_terminator;
-    }
+    CMDDEF* pLink = ptr ? ptr : (CMDDEF*)&this->m_terminator;
 
-    dwNextLink = dwNextLink->pNext;
-    StormLinkStrc* pNextNode = (StormLinkStrc*)ptr->pPrev;
-    if (pNextNode) {
+    CMDDEF* pNextDef = (intptr_t)pLink->pNext <= 0 ? nullptr : pLink->pNext;
+    StormLinkStrc* pPrevNode = (StormLinkStrc*)ptr->pPrev;
+    if (pPrevNode) {
       StormLinkStrc** pBackLinkSlot;
       pBackLinkSlot = (StormLinkStrc**)D2_StormNextLink(ptr, -1);
-      *pBackLinkSlot = pNextNode;
+      *pBackLinkSlot = pPrevNode;
       ptr->pPrev->pNext = ptr->pNext;
       ptr->pPrev = 0;
       ptr->pNext = 0;
     }
 
     Storm::Source::SMem::SMemFree(ptr, s___AUCMDDEF___0074c47c, -2, 0);
-    return (intptr_t)dwNextLink <= 0 ? nullptr : dwNextLink;
+    return pNextDef;
 }
