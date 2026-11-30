@@ -201,8 +201,8 @@ export interface NS_Bnclient_BnSend<T extends Tier> {
     readonly "NET_SID_CLIENT_Send_0x09_GetAdvListEx": EngineFunction<(this: void, szText1: P<T, "char"> | undefined, szText2: P<T, "char"> | undefined, dwParam1: number, dwParam2: number) => P<T, "void"> | undefined>;
     readonly "NET_SID_CLIENT_Send_0x0B_GetChannelList": EngineFunction<(this: void, bIsExpansionChar: number) => P<T, "char"> | undefined>;
     readonly "NET_SID_CLIENT_Send_0x0B_GetChannelList_0x0A_EnterChat": EngineFunction<(this: void, szText1: P<T, "char"> | undefined, szText2: P<T, "char"> | undefined, dwProductCode: P<T, "char"> | undefined) => number>;
-    readonly "NET_SID_CLIENT_Send_0x0C_JoinChannel": EngineFunction<(this: void, szText: P<T, "char"> | undefined, bForceJoin: number, nJoinType: number) => void>;
-    readonly "NET_SID_CLIENT_Send_0x0E_ChatCommand": EngineFunction<(this: void, szChatText: P<T, "uint8_t"> | undefined) => void>;
+    readonly "NET_SID_CLIENT_Send_0x0C_JoinChannel": EngineFunction<(this: void, szText: P<T, "char"> | undefined, bForceJoin: number, nJoinType: number) => number>;
+    readonly "NET_SID_CLIENT_Send_0x0E_ChatCommand": EngineFunction<(this: void, szChatText: P<T, "uint8_t"> | undefined) => number>;
     readonly "NET_SID_CLIENT_Send_0x10_LeaveChat": EngineFunction<(this: void) => number>;
     readonly "NET_SID_CLIENT_Send_0x12_LocaleInfo": EngineFunction<(this: void) => void>;
     readonly "NET_SID_CLIENT_Send_0x15_CheckAd": EngineFunction<(this: void) => number>;
@@ -13462,7 +13462,7 @@ export interface NS_D2Multi_ChatDlg<T extends Tier> {
     readonly "LAUNCHER_SetGameListCacheActive": EngineFunction<(this: void, bActive: number) => number>;
     readonly "LAUNCHER_StringManipUtility": EngineFunction<(this: void, szText: P<T, "char"> | undefined, cSeparator: number, bFindLast: number) => void>;
     readonly "OOGMENU_CreateGame": EngineFunction<(this: void, pMcpData: P<T, "mcp0x03data"> | undefined, szServerIp: P<T, "char"> | undefined) => number>;
-    readonly "OOGMENU_JoinGame": EngineFunction<(this: void, nJoinId: number, szGameName: P<T, "char"> | undefined, szPassword: P<T, "char"> | undefined, szServerIp: P<T, "char"> | undefined) => void>;
+    readonly "OOGMENU_JoinGame": EngineFunction<(this: void, nJoinId: number, szGameName: P<T, "char"> | undefined, szPassword: P<T, "char"> | undefined, szServerIp: P<T, "char"> | undefined) => number>;
     readonly "OOGUTIL_HandleChatCommands": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => void>;
     readonly "OOGUTIL_HandleReplyCommand": EngineFunction<(this: void, szText1: P<T, "char"> | undefined, szText2: P<T, "char"> | undefined) => number>;
     readonly "OOGUTIL_SendChatMessage": EngineFunction<(this: void, szText: P<T, "char"> | undefined, bUseChannelPrefix: number) => number>;
@@ -15139,8 +15139,8 @@ export interface NS_Storm_Source_SBMP<T extends Tier> {
     readonly "SBmpAllocLoadImage": EngineFunction<(this: void, szText: P<T, "char"> | undefined, pPalette: P<T, "void"> | undefined, ppOutputBuf: P<T, "void"> | undefined, pnWidth: P<T, "uint32_t"> | undefined, pnHeight: P<T, "uint32_t"> | undefined, pnBpp: P<T, "uint32_t"> | undefined, nExpectedBpp: number, pfnAlloc: P<T, "pfnSBmpAllocCallback"> | undefined) => number>;
     readonly "SBmpDecodeImage": EngineFunction<(this: void, nFormat: number, pData: P<T, "void"> | undefined, nDataSize: number, pPalette: P<T, "void"> | undefined, pbPixels: P<T, "uint8_t"> | undefined, nPixelBufSize: number, pnWidth: P<T, "uint32_t"> | undefined, pnHeight: P<T, "uint32_t"> | undefined, pnBpp: P<T, "uint32_t"> | undefined) => number>;
     readonly "SBmpLoadImage": EngineFunction<(this: void, pszPath: P<T, "char"> | undefined, pPalette: P<T, "void"> | undefined, pPixels: P<T, "void"> | undefined, nPixelBufferSize: number, pnWidth: P<T, "uint32_t"> | undefined, pnHeight: P<T, "uint32_t"> | undefined, pnBpp: P<T, "uint32_t"> | undefined) => number>;
-    readonly "SBmpSaveImage": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined, nPalette: P<T, "uint8_t"> | undefined, pbPixels: P<T, "uint8_t"> | undefined, nWidth: number, nHeight: number, nBpp: number) => void>;
-    readonly "SBmpSaveImageEx": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined, nPalette: P<T, "uint8_t"> | undefined, pbPixels: P<T, "uint8_t"> | undefined, nWidth: number, nHeight: number, nBpp: number, dwStride: number) => void>;
+    readonly "SBmpSaveImage": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined, nPalette: P<T, "uint8_t"> | undefined, pbPixels: P<T, "uint8_t"> | undefined, nWidth: number, nHeight: number, nBpp: number) => number>;
+    readonly "SBmpSaveImageEx": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined, nPalette: P<T, "uint8_t"> | undefined, pbPixels: P<T, "uint8_t"> | undefined, nWidth: number, nHeight: number, nBpp: number, dwStride: number) => number>;
 }
 export interface NS_Storm_Source_SBig<T extends Tier> {
     readonly "BigBuffer_Add": EngineFunction<(this: void, pSourceA: P<T, "BigBuffer"> | undefined, pSourceB: P<T, "BigBuffer"> | undefined, pDest: P<T, "BigBuffer"> | undefined) => void>;

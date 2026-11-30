@@ -244,7 +244,7 @@ D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_DrawSpecificJoinGameError", ::D2Multi::Ch
 D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ResetButtonsAndForms", ::D2Multi::ChatDlg::d2lua_ov_12219, "v");
 D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_CreateAllForms", ::D2Multi::ChatDlg::d2lua_ov_12220, "v");
 D2LUA_OV_CHECK("D2Multi.ChatDlg.OOGMENU_CreateGame", ::D2Multi::ChatDlg::d2lua_ov_12221, "npp");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.OOGMENU_JoinGame", ::D2Multi::ChatDlg::d2lua_ov_12222, "vnppp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.OOGMENU_JoinGame", ::D2Multi::ChatDlg::d2lua_ov_12222, "nnppp");
 D2LUA_OV_CHECK("D2Multi.ChatDlg.EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState", ::D2Multi::ChatDlg::d2lua_ov_12223, "np");
 D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_OnPressChatWarningCancel", ::D2Multi::ChatDlg::d2lua_ov_12224, "np");
 D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_DrawTitleOnCenterSmaller", ::D2Multi::ChatDlg::d2lua_ov_12225, "vpp");
@@ -388,7 +388,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(12219, "D2Multi.ChatDlg.CHATDLG_ResetButtonsAndForms", ::D2Multi::ChatDlg::d2lua_ov_12219, 4, "v", ""),
     D2LUA_OV(12220, "D2Multi.ChatDlg.CHATDLG_CreateAllForms", ::D2Multi::ChatDlg::d2lua_ov_12220, 4, "v", ""),
     D2LUA_OV(12221, "D2Multi.ChatDlg.OOGMENU_CreateGame", ::D2Multi::ChatDlg::d2lua_ov_12221, 4, "npp", "mcp0x03data|char"),
-    D2LUA_OV(12222, "D2Multi.ChatDlg.OOGMENU_JoinGame", ::D2Multi::ChatDlg::d2lua_ov_12222, 4, "vnppp", "char|char|char"),
+    D2LUA_OV(12222, "D2Multi.ChatDlg.OOGMENU_JoinGame", ::D2Multi::ChatDlg::d2lua_ov_12222, 4, "nnppp", "char|char|char"),
     D2LUA_OV(12223, "D2Multi.ChatDlg.EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState", ::D2Multi::ChatDlg::d2lua_ov_12223, 4, "np", "void"),
     D2LUA_OV(12224, "D2Multi.ChatDlg.CHATDLG_OnPressChatWarningCancel", ::D2Multi::ChatDlg::d2lua_ov_12224, 4, "np", "D2ControlMsg"),
     D2LUA_OV(12225, "D2Multi.ChatDlg.UIMENU_DrawTitleOnCenterSmaller", ::D2Multi::ChatDlg::d2lua_ov_12225, 4, "vpp", "uint16_t|ChatDlgCallback"),
