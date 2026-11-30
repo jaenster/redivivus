@@ -4,66 +4,63 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8608 = &AI_Baal_IsPortalInRange; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8609 = &RiskAssignmentBaal; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8610 = &SelectTargetBaal; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8611 = &AI_BAAL_IsUnitInRange; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8612 = &AI_BAAL_IsSkillPowerful; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8613 = &AI_BAAL_HasPowerfulSkill; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8614 = &AI_BAAL_SelectWeightedAction; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8615 = &AI_BAAL_CloneChooseAction; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8616 = &AI_BAAL_ThroneRoomChooseAction; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8617 = &AI_Baal_SelectActionWeighted; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8618 = &AI_BaalEvaluateCombatAction; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8619 = &AI_BAAL_CountLivingMinions; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8620 = &AI_Baal_SpawnClone; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8621 = &AI_Baal_ExecuteAction; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8622 = &BaalCrabAi_ResetInfernoAndReattach; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8623 = &AI_Fn1_BaalCrab; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8624 = &AI_Baal_SpawnTentacle; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8625 = &AI_Fn1_UberBaal; }
-namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8626 = &AI_Fn1_BaalCrabClone; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8598 = &RiskAssignmentBaal; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8599 = &SelectTargetBaal; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8600 = &AI_BAAL_IsUnitInRange; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8601 = &AI_BAAL_IsSkillPowerful; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8602 = &AI_BAAL_HasPowerfulSkill; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8603 = &AI_BAAL_SelectWeightedAction; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8604 = &AI_BAAL_CloneChooseAction; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8605 = &AI_BAAL_ThroneRoomChooseAction; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8606 = &AI_Baal_SelectActionWeighted; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8607 = &AI_BaalEvaluateCombatAction; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8608 = &AI_BAAL_CountLivingMinions; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8609 = &AI_Baal_SpawnClone; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8610 = &AI_Baal_ExecuteAction; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8611 = &BaalCrabAi_ResetInfernoAndReattach; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8612 = &AI_Fn1_BaalCrab; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8613 = &AI_Baal_SpawnTentacle; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8614 = &AI_Fn1_UberBaal; }
+namespace D2Game::Monster::AI::Baal { constexpr auto d2lua_ov_8615 = &AI_Fn1_BaalCrabClone; }
 
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Baal_IsPortalInRange", ::D2Game::Monster::AI::Baal::d2lua_ov_8608, "wpwwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.RiskAssignmentBaal", ::D2Game::Monster::AI::Baal::d2lua_ov_8609, "nwwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.SelectTargetBaal", ::D2Game::Monster::AI::Baal::d2lua_ov_8610, "wpppppw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BAAL_IsUnitInRange", ::D2Game::Monster::AI::Baal::d2lua_ov_8611, "nwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BAAL_IsSkillPowerful", ::D2Game::Monster::AI::Baal::d2lua_ov_8612, "nwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BAAL_HasPowerfulSkill", ::D2Game::Monster::AI::Baal::d2lua_ov_8613, "nw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BAAL_SelectWeightedAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8614, "npnw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BAAL_CloneChooseAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8615, "npwnw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BAAL_ThroneRoomChooseAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8616, "npwnnnw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Baal_SelectActionWeighted", ::D2Game::Monster::AI::Baal::d2lua_ov_8617, "nppwnnnnnw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BaalEvaluateCombatAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8618, "nwppnnpw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BAAL_CountLivingMinions", ::D2Game::Monster::AI::Baal::d2lua_ov_8619, "vwpp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Baal_SpawnClone", ::D2Game::Monster::AI::Baal::d2lua_ov_8620, "bppw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Baal_ExecuteAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8621, "vpwpwnp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.BaalCrabAi_ResetInfernoAndReattach", ::D2Game::Monster::AI::Baal::d2lua_ov_8622, "vpwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Fn1_BaalCrab", ::D2Game::Monster::AI::Baal::d2lua_ov_8623, "vpwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Baal_SpawnTentacle", ::D2Game::Monster::AI::Baal::d2lua_ov_8624, "vpw");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Fn1_UberBaal", ::D2Game::Monster::AI::Baal::d2lua_ov_8625, "vpwp");
-D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Fn1_BaalCrabClone", ::D2Game::Monster::AI::Baal::d2lua_ov_8626, "vpwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.RiskAssignmentBaal", ::D2Game::Monster::AI::Baal::d2lua_ov_8598, "nwwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.SelectTargetBaal", ::D2Game::Monster::AI::Baal::d2lua_ov_8599, "wpppppw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BAAL_IsUnitInRange", ::D2Game::Monster::AI::Baal::d2lua_ov_8600, "nwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BAAL_IsSkillPowerful", ::D2Game::Monster::AI::Baal::d2lua_ov_8601, "nwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BAAL_HasPowerfulSkill", ::D2Game::Monster::AI::Baal::d2lua_ov_8602, "nw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BAAL_SelectWeightedAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8603, "npnw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BAAL_CloneChooseAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8604, "npwnw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BAAL_ThroneRoomChooseAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8605, "npwnnnw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Baal_SelectActionWeighted", ::D2Game::Monster::AI::Baal::d2lua_ov_8606, "nppwnnnnnw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BaalEvaluateCombatAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8607, "nwppnnpw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_BAAL_CountLivingMinions", ::D2Game::Monster::AI::Baal::d2lua_ov_8608, "vwpp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Baal_SpawnClone", ::D2Game::Monster::AI::Baal::d2lua_ov_8609, "bppw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Baal_ExecuteAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8610, "vpwpwnp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.BaalCrabAi_ResetInfernoAndReattach", ::D2Game::Monster::AI::Baal::d2lua_ov_8611, "vpwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Fn1_BaalCrab", ::D2Game::Monster::AI::Baal::d2lua_ov_8612, "vpwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Baal_SpawnTentacle", ::D2Game::Monster::AI::Baal::d2lua_ov_8613, "vpw");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Fn1_UberBaal", ::D2Game::Monster::AI::Baal::d2lua_ov_8614, "vpwp");
+D2LUA_OV_CHECK("D2Game.Monster.AI.Baal.AI_Fn1_BaalCrabClone", ::D2Game::Monster::AI::Baal::d2lua_ov_8615, "vpwp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8608, "D2Game.Monster.AI.Baal.AI_Baal_IsPortalInRange", ::D2Game::Monster::AI::Baal::d2lua_ov_8608, 2, "wpwwp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc|D2MonsterAiParameterStruct"),
-    D2LUA_OV(8609, "D2Game.Monster.AI.Baal.RiskAssignmentBaal", ::D2Game::Monster::AI::Baal::d2lua_ov_8609, 2, "nwwp", "D2UnitStrc|D2UnitStrc|void"),
-    D2LUA_OV(8610, "D2Game.Monster.AI.Baal.SelectTargetBaal", ::D2Game::Monster::AI::Baal::d2lua_ov_8610, 2, "wpppppw", "D2UnitStrc|SGAMEDATA|int|int|void|fpAiTargetPredicate|D2UnitStrc"),
-    D2LUA_OV(8611, "D2Game.Monster.AI.Baal.AI_BAAL_IsUnitInRange", ::D2Game::Monster::AI::Baal::d2lua_ov_8611, 2, "nwp", "D2UnitStrc|int"),
-    D2LUA_OV(8612, "D2Game.Monster.AI.Baal.AI_BAAL_IsSkillPowerful", ::D2Game::Monster::AI::Baal::d2lua_ov_8612, 2, "nwp", "D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(8613, "D2Game.Monster.AI.Baal.AI_BAAL_HasPowerfulSkill", ::D2Game::Monster::AI::Baal::d2lua_ov_8613, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(8614, "D2Game.Monster.AI.Baal.AI_BAAL_SelectWeightedAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8614, 2, "npnw", "int|D2UnitStrc"),
-    D2LUA_OV(8615, "D2Game.Monster.AI.Baal.AI_BAAL_CloneChooseAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8615, 2, "npwnw", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8616, "D2Game.Monster.AI.Baal.AI_BAAL_ThroneRoomChooseAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8616, 2, "npwnnnw", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8617, "D2Game.Monster.AI.Baal.AI_Baal_SelectActionWeighted", ::D2Game::Monster::AI::Baal::d2lua_ov_8617, 2, "nppwnnnnnw", "SGAMEDATA|D2AiGeneralStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8618, "D2Game.Monster.AI.Baal.AI_BaalEvaluateCombatAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8618, 2, "nwppnnpw", "D2UnitStrc|SGAMEDATA|D2AiGeneralStrc|D2MonsterAiCmdStrc|D2UnitStrc"),
-    D2LUA_OV(8619, "D2Game.Monster.AI.Baal.AI_BAAL_CountLivingMinions", ::D2Game::Monster::AI::Baal::d2lua_ov_8619, 2, "vwpp", "D2UnitStrc|D2UnitStrc|int"),
-    D2LUA_OV(8620, "D2Game.Monster.AI.Baal.AI_Baal_SpawnClone", ::D2Game::Monster::AI::Baal::d2lua_ov_8620, 2, "bppw", "SGAMEDATA|D2AiGeneralStrc|D2UnitStrc"),
-    D2LUA_OV(8621, "D2Game.Monster.AI.Baal.AI_Baal_ExecuteAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8621, 2, "vpwpwnp", "SGAMEDATA|D2UnitStrc|D2AiGeneralStrc|D2UnitStrc|D2MonsterAiCmdStrc"),
-    D2LUA_OV(8622, "D2Game.Monster.AI.Baal.BaalCrabAi_ResetInfernoAndReattach", ::D2Game::Monster::AI::Baal::d2lua_ov_8622, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8623, "D2Game.Monster.AI.Baal.AI_Fn1_BaalCrab", ::D2Game::Monster::AI::Baal::d2lua_ov_8623, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8624, "D2Game.Monster.AI.Baal.AI_Baal_SpawnTentacle", ::D2Game::Monster::AI::Baal::d2lua_ov_8624, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8625, "D2Game.Monster.AI.Baal.AI_Fn1_UberBaal", ::D2Game::Monster::AI::Baal::d2lua_ov_8625, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
-    D2LUA_OV(8626, "D2Game.Monster.AI.Baal.AI_Fn1_BaalCrabClone", ::D2Game::Monster::AI::Baal::d2lua_ov_8626, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8598, "D2Game.Monster.AI.Baal.RiskAssignmentBaal", ::D2Game::Monster::AI::Baal::d2lua_ov_8598, 2, "nwwp", "D2UnitStrc|D2UnitStrc|void"),
+    D2LUA_OV(8599, "D2Game.Monster.AI.Baal.SelectTargetBaal", ::D2Game::Monster::AI::Baal::d2lua_ov_8599, 2, "wpppppw", "D2UnitStrc|SGAMEDATA|int|int|void|fpAiTargetPredicate|D2UnitStrc"),
+    D2LUA_OV(8600, "D2Game.Monster.AI.Baal.AI_BAAL_IsUnitInRange", ::D2Game::Monster::AI::Baal::d2lua_ov_8600, 2, "nwp", "D2UnitStrc|int"),
+    D2LUA_OV(8601, "D2Game.Monster.AI.Baal.AI_BAAL_IsSkillPowerful", ::D2Game::Monster::AI::Baal::d2lua_ov_8601, 2, "nwp", "D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(8602, "D2Game.Monster.AI.Baal.AI_BAAL_HasPowerfulSkill", ::D2Game::Monster::AI::Baal::d2lua_ov_8602, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(8603, "D2Game.Monster.AI.Baal.AI_BAAL_SelectWeightedAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8603, 2, "npnw", "int|D2UnitStrc"),
+    D2LUA_OV(8604, "D2Game.Monster.AI.Baal.AI_BAAL_CloneChooseAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8604, 2, "npwnw", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8605, "D2Game.Monster.AI.Baal.AI_BAAL_ThroneRoomChooseAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8605, 2, "npwnnnw", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8606, "D2Game.Monster.AI.Baal.AI_Baal_SelectActionWeighted", ::D2Game::Monster::AI::Baal::d2lua_ov_8606, 2, "nppwnnnnnw", "SGAMEDATA|D2AiGeneralStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8607, "D2Game.Monster.AI.Baal.AI_BaalEvaluateCombatAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8607, 2, "nwppnnpw", "D2UnitStrc|SGAMEDATA|D2AiGeneralStrc|D2MonsterAiCmdStrc|D2UnitStrc"),
+    D2LUA_OV(8608, "D2Game.Monster.AI.Baal.AI_BAAL_CountLivingMinions", ::D2Game::Monster::AI::Baal::d2lua_ov_8608, 2, "vwpp", "D2UnitStrc|D2UnitStrc|int"),
+    D2LUA_OV(8609, "D2Game.Monster.AI.Baal.AI_Baal_SpawnClone", ::D2Game::Monster::AI::Baal::d2lua_ov_8609, 2, "bppw", "SGAMEDATA|D2AiGeneralStrc|D2UnitStrc"),
+    D2LUA_OV(8610, "D2Game.Monster.AI.Baal.AI_Baal_ExecuteAction", ::D2Game::Monster::AI::Baal::d2lua_ov_8610, 2, "vpwpwnp", "SGAMEDATA|D2UnitStrc|D2AiGeneralStrc|D2UnitStrc|D2MonsterAiCmdStrc"),
+    D2LUA_OV(8611, "D2Game.Monster.AI.Baal.BaalCrabAi_ResetInfernoAndReattach", ::D2Game::Monster::AI::Baal::d2lua_ov_8611, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8612, "D2Game.Monster.AI.Baal.AI_Fn1_BaalCrab", ::D2Game::Monster::AI::Baal::d2lua_ov_8612, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8613, "D2Game.Monster.AI.Baal.AI_Baal_SpawnTentacle", ::D2Game::Monster::AI::Baal::d2lua_ov_8613, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8614, "D2Game.Monster.AI.Baal.AI_Fn1_UberBaal", ::D2Game::Monster::AI::Baal::d2lua_ov_8614, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
+    D2LUA_OV(8615, "D2Game.Monster.AI.Baal.AI_Fn1_BaalCrabClone", ::D2Game::Monster::AI::Baal::d2lua_ov_8615, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2AiParamStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Monster_Ai_Baal = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -1,0 +1,111 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/D2Game/Monster/Ai/ObjEval.cpp",
+  "functions": [
+    {
+      "name": "MONSTERAI_CalculateTrapDamage",
+      "address": "005df990",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005df990"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CalculateTrapDamage",
+        "RANDOM_RandomNumberSelector",
+        "TXT_Objects_GetLine",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit"
+      ],
+      "usedTypes": [
+        "D2ObjectsTxt",
+        "D2UnitStrc",
+        "uint32_t"
+      ],
+      "dh": "5e5dee3a",
+      "paramStorage": [
+        [
+          "pUnit",
+          "EAX:4"
+        ],
+        [
+          "dwParam2",
+          "EBX:4"
+        ],
+        [
+          "nDamageMin",
+          "EDI:4"
+        ],
+        [
+          "nDamageMax",
+          "EDX:4"
+        ],
+        [
+          "nHitRoll",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CalculateCounterAttackDamage",
+      "address": "005dfa00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005dfa00"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CalculateCounterAttackDamage",
+        "UNITS_GetRoom",
+        "DRLGROOM_GetLevelIdFromRoom",
+        "DRLGROOM_IsRoomInTown",
+        "TestCollisionBetweenInteractingUnits",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit",
+        "STATSEX_GetCurrentStat",
+        "RANDOM_RandomNumberSelector",
+        "MONSTERAI_CalculateTrapDamage",
+        "memset",
+        "UNIT_GetUnitState",
+        "DAMAGE_ApplyDefensiveReduction",
+        "DAMAGE_ApplyDamageToUnit",
+        "SERVER_GetHitCalculation"
+      ],
+      "usedTypes": [
+        "D2DamageStrc",
+        "D2RoomStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "4452bf8b",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pVictim",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nDmgType",
+          "Stack[0x8]:4"
+        ]
+      ]
+    }
+  ]
+}

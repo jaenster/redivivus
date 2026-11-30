@@ -51,17 +51,6 @@ static char gszSrcFileAiBaal[16] = {
 
 namespace D2Game::Monster::AI::Baal {
 
-// 1.14d mac: 002b0375
-D2UnitStrc * __fastcall AI_Baal_IsPortalInRange(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * portal, D2MonsterAiParameterStruct * pAiParam) {
-    if (portal && portal->eUnitType == UNIT_OBJECT && portal->nClassId == 0x233) {
-      int32_t nCollisionDist;
-      nCollisionDist = D2Common::Collision::GetCollisionDistance(portal, pUnit);
-      return nCollisionDist > (int)pAiParam->nBestDistance ? nullptr : portal;
-    }
-
-    return 0;
-}
-
 // Calculate threat/risk score for Baal monster based on target distance, resistances, and skill levels
 // @sourcefile .\Ai\AiBaal.cpp
 // 1.14d mac: 001a125d

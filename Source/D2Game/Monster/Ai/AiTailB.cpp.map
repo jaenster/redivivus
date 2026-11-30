@@ -1,0 +1,345 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/D2Game/Monster/Ai/AiTailB.cpp",
+  "functions": [
+    {
+      "name": "MONSTERAI_FindRandomWalkPoint",
+      "address": "005fd850",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005fd850"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_FindRandomWalkPoint",
+        "UNITS_GetRoom",
+        "GetXPos",
+        "GetYPos",
+        "PATH_GetUnitCollisionPattern",
+        "GetCollisionType",
+        "CheckCollision_BlockAll_Type",
+        "SetSP1"
+      ],
+      "usedTypes": [
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eCollisionFlags",
+        "eD2CollisionShapeType",
+        "eD2Skills",
+        "eD2UnitType",
+        "int32_t",
+        "uint64_t"
+      ],
+      "dh": "a8d9ed46",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nSkillId",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nSubSkill",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_FindAndTargetCorpse",
+      "address": "005fd9c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005fd9c0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_FindAndTargetCorpse",
+        "GetTargetEx",
+        "SKILLS_FindNearbyCorpse",
+        "SetTargetUnitForDynamicUnit"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t"
+      ],
+      "dh": "3f7bfe73",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nRange",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nFlags",
+          "Stack[0x8]:4"
+        ],
+        [
+          "peUnitType",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pTargetGUID",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_AcquireKillerAsTarget",
+      "address": "005fda10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005fda10"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_AcquireKillerAsTarget",
+        "GetTargetEx",
+        "GetKillerUnit",
+        "SetTargetUnitForDynamicUnit"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType"
+      ],
+      "dh": "031f574a",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nRange",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nFlags",
+          "Stack[0x8]:4"
+        ],
+        [
+          "peUnitType",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pTargetGUID",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_CastItemEffectSkill",
+      "address": "005fda80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005fda80"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_CastItemEffectSkill",
+        "GetTargetEx",
+        "GetXSP1",
+        "GetYSP1",
+        "SetSP1",
+        "SetTargetUnitForDynamicUnit",
+        "MONSTERAI_FindRandomWalkPoint",
+        "AI_Monster_FindAndTargetCorpse",
+        "AI_Monster_AcquireKillerAsTarget",
+        "SKILLS_SrvStartSkill",
+        "SKILL_SpawnMissileFunction"
+      ],
+      "usedTypes": [
+        "D2SkillsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "eD2UnitFlags",
+        "eD2UnitType",
+        "int16_t",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "9d6eb320",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "eSkill",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nSubSkill",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pUnit2",
+          "Stack[0xc]:4"
+        ],
+        [
+          "nTargetX",
+          "Stack[0x10]:2"
+        ],
+        [
+          "nTargetY",
+          "Stack[0x14]:2"
+        ],
+        [
+          "peUnitType",
+          "Stack[0x18]:4"
+        ],
+        [
+          "pTargetGUID",
+          "Stack[0x1c]:4"
+        ],
+        [
+          "pOutX",
+          "Stack[0x20]:4"
+        ],
+        [
+          "pOutY",
+          "Stack[0x24]:4"
+        ],
+        [
+          "nParam",
+          "Stack[0x28]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SKILL_CastOnTargetUnit",
+      "address": "005fdca0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005fdca0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "SKILL_CastOnTargetUnit",
+        "GetGamePointer",
+        "UNIT_GetUnitState",
+        "AI_Monster_CastItemEffectSkill",
+        "UnitQueuePacket0x99"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "1230a1d2",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "eSkill",
+          "EDX:4"
+        ],
+        [
+          "nSubSkill",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nParam",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CastItemEffectSkill",
+      "address": "005fdd60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005fdd60"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CastItemEffectSkill",
+        "GetGamePointer",
+        "UNIT_GetUnitState",
+        "AI_Monster_CastItemEffectSkill",
+        "UnitQueuePacket0x9A"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "e6b70384",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "eSkill",
+          "EDX:4"
+        ],
+        [
+          "nSubSkill",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nCoordX",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nCoordY",
+          "Stack[0xc]:4"
+        ],
+        [
+          "nParam2",
+          "Stack[0x10]:4"
+        ]
+      ]
+    }
+  ]
+}

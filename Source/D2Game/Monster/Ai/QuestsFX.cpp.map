@@ -1,0 +1,360 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/D2Game/Monster/Ai/QuestsFX.cpp",
+  "functions": [
+    {
+      "name": "QUESTFX_KillMonstersAroundBoss",
+      "address": "005dfbf0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005dfbf0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "QUESTFX_KillMonstersAroundBoss",
+        "UNITS_GetRoom",
+        "GetXPos",
+        "GetYPos",
+        "memset",
+        "InitializeUnitFindData",
+        "UNITFINDS_FindCullRange",
+        "STATSEX_GetAlignment",
+        "MONSTER_IsMonsterUndead",
+        "RANDOM_RandomNumberSelector",
+        "SetEvent",
+        "InitUmods",
+        "FreeUnitFindData",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit"
+      ],
+      "usedTypes": [
+        "D2RoomStrc",
+        "D2UnitFindArgStrc",
+        "D2UnitFindDataStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "324fa6f6",
+      "paramStorage": [
+        [
+          "pGame",
+          "EDI:4"
+        ],
+        [
+          "pUnit",
+          "EBX:4"
+        ],
+        [
+          "nRadius",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nMinDelay",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nMaxDelay",
+          "Stack[0xc]:4"
+        ],
+        [
+          "bUndeadOnly",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "QUESTFX_BloodRavenDeath",
+      "address": "005dfd90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005dfd90"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "QUESTFX_BloodRavenDeath",
+        "QUESTFX_KillMonstersAroundBoss"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "45d301e3",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Mephisto_SpawnDeathMissile",
+      "address": "005dfdb0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005dfdb0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Mephisto_SpawnDeathMissile",
+        "memset",
+        "CreatingMissile"
+      ],
+      "usedTypes": [
+        "D2SkillArgStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "08c9a70e",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "QUESTFX_AndarielDeath",
+      "address": "005dfe00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005dfe00"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "QUESTFX_AndarielDeath",
+        "QUESTFX_KillMonstersAroundBoss"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "c7cb5f00",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "QUESTFX_RadamentDeath",
+      "address": "005dfe20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005dfe20"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "QUESTFX_RadamentDeath",
+        "QUESTFX_KillMonstersAroundBoss",
+        "GetYPos",
+        "GetXPos",
+        "SKILLS_CreateMissileAtTarget"
+      ],
+      "usedTypes": [
+        "D2MissilesTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "dd3fff67",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Boss_LaunchOrbAtObject",
+      "address": "005dfee0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005dfee0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Boss_LaunchOrbAtObject",
+        "UNITS_GetRoom",
+        "FindUnitInNeighboredRooms",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit",
+        "memset",
+        "GetXPos",
+        "GetYPos",
+        "CreatingMissile",
+        "SetTargetX",
+        "ToggleHasPortalFlagRoom",
+        "ChangeAnimMode",
+        "TXT_Objects_GetLine",
+        "SetEvent"
+      ],
+      "usedTypes": [
+        "D2ObjectsTxt",
+        "D2RoomStrc",
+        "D2SkillArgStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t"
+      ],
+      "dh": "1b5e5f03",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "QUESTFX_IzualDeath",
+      "address": "005e0020",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e0020"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "QUESTFX_IzualDeath",
+        "QUESTFX_KillMonstersAroundBoss"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "cc08388c",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "QUESTFX_ShenkDeath",
+      "address": "005e0040",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e0040"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "QUESTFX_ShenkDeath",
+        "QUESTFX_KillMonstersAroundBoss"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "3d135622",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_Noop",
+      "address": "005e0060",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e0060"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_Noop"
+      ],
+      "dh": "320e5150"
+    },
+    {
+      "name": "AI_UberTristram_CheckDeathAndDropLoot",
+      "address": "005e0070",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e0070"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_UberTristram_CheckDeathAndDropLoot",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit",
+        "ITEM_RewardItemToDrop",
+        "ITEMMODE_RechargeItem"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "e2d11c42",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
+    }
+  ]
+}

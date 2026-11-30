@@ -88,7 +88,7 @@
 25	Source/D2Game/Game/Server.cpp
 10	Source/D2Game/Items/ItemMode.cpp
 1	Source/D2Game/Missiles/MissilesMode.cpp
-21	Source/D2Game/Monster/Ai/AI.cpp
+4	Source/D2Game/Monster/Ai/AiThink4.cpp
 4	Source/D2Game/Monster/Ai/Baal.cpp
 1	Source/D2Game/Monster/Create.cpp
 1	Source/D2Game/Monster/MonsterRegion.cpp

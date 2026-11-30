@@ -400,6 +400,7 @@
 #include "Source/D2Game/Missiles/MissilesMode.h"
 #include "Source/D2Game/Missiles/MissilesMode/SrvDoFunc.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
+#include "Source/D2Game/Monster/Ai/AI.inline.h"
 #include "Source/D2Game/Monster/Ai/Baal.h"
 #include "Source/D2Game/Monster/Ai/BloodRaven.h"
 #include "Source/D2Game/Monster/Create.h"
