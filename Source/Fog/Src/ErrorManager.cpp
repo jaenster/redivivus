@@ -1107,7 +1107,7 @@ void __fastcall ShowUnrecoverableErrorDialog(int32_t eErrorType, char * szText, 
     strcat(szFinalErrorMessage, "\n");
     LogManager::LogWithCategoryVarArgs("", "%s", szFinalErrorMessage);
     LogManager::ExitOrCrashCleanUpJmp();
-    MessageBoxA(NULL, szMessageBoxBuffer, szTitleBuffer, MB_ICONEXCLAMATION);
+    MessageBoxA(NULL, szMessageBoxBuffer, szTitleBuffer, 0x30);
 }
 
 #if defined(_WIN32)

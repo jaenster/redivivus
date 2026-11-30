@@ -536,10 +536,10 @@ BOOL __stdcall D2CheckExpansionGame() {
       gbExpansionCheckDone = 1;
       Source::SFile::SFILE_GetInstallPath(szMpqPath, sizeof(szMpqPath));
       Storm::Source::SSTR::SStrPack(szMpqPath, "d2exp.mpq", sizeof(szMpqPath));
-      BOOL bFound = GetFileAttributesA(szMpqPath) != INVALID_FILE_ATTRIBUTES;
+      BOOL bFound = GetFileAttributesA(szMpqPath) != -1;
       if (!bFound) {
         Storm::Source::SSTR::SStrCopy(szMpqPath, "d2exp.mpq", sizeof(szMpqPath));
-        bFound = GetFileAttributesA(szMpqPath) != INVALID_FILE_ATTRIBUTES;
+        bFound = GetFileAttributesA(szMpqPath) != -1;
       }
       if (bFound) {
         MPQ_d2expMpq_Exists = TRUE;
