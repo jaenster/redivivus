@@ -1675,7 +1675,7 @@ start	end	name	tu	symbol	method	detail
 0043fbd0	0043fc14	D2Multi::ChatDlg::CHATDLG_ResetButtonsAndForms	Source/D2Multi/Src/ChatDlg	?CHATDLG_ResetButtonsAndForms@ChatDlg@D2Multi@@YGXXZ	sourcemap	sourcemap ChatDlg.cpp.map
 0043fc20	0043fe39	D2Multi::ChatDlg::CHATDLG_CreateAllForms	Source/D2Multi/Src/ChatDlg	?CHATDLG_CreateAllForms@ChatDlg@D2Multi@@YGXXZ	sourcemap	sourcemap ChatDlg.cpp.map
 0043fe40	0043ff9d	D2Multi::ChatDlg::OOGMENU_CreateGame	Source/D2Multi/Src/ChatDlg	?OOGMENU_CreateGame@ChatDlg@D2Multi@@YIIPAUmcp0x03data@@PAD@Z	sourcemap	sourcemap ChatDlg.cpp.map
-0043ffa0	00440107	D2Multi::ChatDlg::OOGMENU_JoinGame	Source/D2Multi/Src/ChatDlg	?OOGMENU_JoinGame@ChatDlg@D2Multi@@YIXFPAD00@Z	sourcemap	sourcemap ChatDlg.cpp.map
+0043ffa0	00440107	D2Multi::ChatDlg::OOGMENU_JoinGame	Source/D2Multi/Src/ChatDlg	?OOGMENU_JoinGame@ChatDlg@D2Multi@@YIHFPAD00@Z	sourcemap	sourcemap ChatDlg.cpp.map
 00440110	0044011d	D2Multi::ChatDlg::EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState	Source/D2Multi/Src/ChatDlg	?EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState@ChatDlg@D2Multi@@YGHPAX@Z	sourcemap	sourcemap ChatDlg.cpp.map
 00440120	0044013a	D2Multi::ChatDlg::CHATDLG_OnPressChatWarningCancel	Source/D2Multi/Src/ChatDlg	?CHATDLG_OnPressChatWarningCancel@ChatDlg@D2Multi@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap ChatDlg.cpp.map
 00440140	004401b5	D2Multi::ChatDlg::UIMENU_DrawTitleOnCenterSmaller	Source/D2Multi/Src/ChatDlg	?UIMENU_DrawTitleOnCenterSmaller@ChatDlg@D2Multi@@YIXPAGP6GHPAUD2ControlMsg@@@Z@Z	sourcemap	sourcemap ChatDlg.cpp.map
