@@ -71,8 +71,11 @@ elseif(APPLE)
 else()
     set(_srvlib_map "${CMAKE_CURRENT_BINARY_DIR}/redivivus_server.map")
     file(WRITE "${_srvlib_map}" "{\n  global:\n    rd_*;\n  local:\n    *;\n};\n")
+    # The C++ runtime is linked in, the unwinder is not: the engine's threads end in ExitThread,
+    # which is pthread_exit, whose forced unwind runs in the system's libgcc_s. A private copy
+    # of the unwinder (-static-libgcc) would then be handed libgcc_s's frames and abort.
     target_link_options(redivivus_server PRIVATE "LINKER:--version-script=${_srvlib_map}" "LINKER:--no-undefined"
-        -static-libgcc -static-libstdc++)
+        -static-libstdc++)
 endif()
 
 # ---- the static library ----
@@ -105,7 +108,9 @@ add_custom_command(OUTPUT "${_srvlib_archive}"
     COMMAND "${CMAKE_CXX_COMPILER}" -r -nostdlib -o "${_srvlib_core}" "$<TARGET_OBJECTS:redivivus_server_objs>"
     COMMAND "${CMAKE_COMMAND}" -E rm -f "${_srvlib_archive}"
     COMMAND ${_srvlib_combine}
-    DEPENDS redivivus_server_objs ${D2_SERVER_LIB_GROUP}
+    # The objects themselves, not only the target: an object library has no file of its own,
+    # so naming it alone would not rebuild the archive when one of its units changes.
+    DEPENDS redivivus_server_objs "$<TARGET_OBJECTS:redivivus_server_objs>" ${D2_SERVER_LIB_GROUP}
     COMMAND_EXPAND_LISTS
     COMMENT "Linking the static server library")
 add_custom_target(redivivus_server_static DEPENDS "${_srvlib_archive}")
@@ -150,9 +155,6 @@ set(D2_SERVER_LIB_PC "${CMAKE_CURRENT_BINARY_DIR}/redivivus_server.pc")
 set(_srvlib_pc_private "-lstdc++ -lm")
 if(NOT WIN32)
     string(APPEND _srvlib_pc_private " -lpthread -ldl")
-endif()
-if(TARGET SDL3::SDL3)
-    string(APPEND _srvlib_pc_private " -lSDL3")
 endif()
 file(WRITE "${D2_SERVER_LIB_PC}"
 "prefix=\${pcfiledir}/../..
