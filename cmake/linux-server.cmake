@@ -11,9 +11,10 @@
 # one rescanned group: only what the server reaches is pulled in, as on Windows. The server
 # itself is a library with a C API (Redivivus/Server/include/redivivus/server.h, built by
 # cmake/server-library.cmake); d2host is the default host on it. The Win32 surface is the
-# Win32Posix layer, compiled again as position-independent code for the shared library and
-# linked as an archive, so only what the server reaches comes along. No mods: the Lua runtime
-# is the game's here.
+# Win32Posix layer without its SDL3 units (headless, below), compiled again as position-
+# independent code for the shared library and linked as an archive, so only what the server
+# reaches comes along. It needs no SDL3 to build: a machine with only clang, CMake and Ninja
+# builds it. No mods: the Lua runtime is the game's here.
 
 set(D2_LINUX_SERVER_MODULES Fog Game Storm D2Hell D2Lang D2Net D2Game D2CMP D2Common)
 
@@ -43,18 +44,28 @@ foreach(m IN LISTS D2_LINUX_SERVER_MODULES)
     list(APPEND D2_LINUX_SERVER_LIBRARIES d2srv_${m})
 endforeach()
 
-# The Win32Posix layer for the server library: the same units as the game's, as an archive of
-# position-independent objects.
-add_library(d2srv_win32posix STATIC EXCLUDE_FROM_ALL ${_posix_kernel} ${_posix_rest})
+# The Win32Posix layer for the server library, headless: the kernel, the sockets, the shell and
+# the rectangles, and UserHeadless.cpp for the few user calls the engine modules link (a message
+# box to stderr, an empty queue, no windows) in place of the SDL3 units - the windows, the
+# messages, the input, the display, the clipboard, the sound and the data-folder picker. No SDL
+# at build or run time: the library and d2host need only the C and C++ runtimes. As an archive
+# of position-independent objects, so only what the server reaches comes along.
+set(D2_SERVER_POSIX_SDL_UNITS UserWindow UserMessages UserKeys UserMouse UserDisplay UserScript
+    UserClipboard UserGDI UserString UserMac GameData DirectSound)
+set(_srv_posix ${_posix_kernel} ${_posix_rest})
+foreach(_unit IN LISTS D2_SERVER_POSIX_SDL_UNITS)
+    list(FILTER _srv_posix EXCLUDE REGEX "/Win32Posix/${_unit}\\.cpp$")
+endforeach()
+add_library(d2srv_win32posix STATIC EXCLUDE_FROM_ALL ${_srv_posix})
 d2_win32posix_setup(d2srv_win32posix)
 set_target_properties(d2srv_win32posix PROPERTIES POSITION_INDEPENDENT_CODE ON)
-target_link_libraries(d2srv_win32posix PRIVATE SDL3::SDL3)
+target_compile_definitions(d2srv_win32posix PRIVATE D2_WIN32POSIX_HEADLESS=1)
 
 set(D2_SERVER_LIB_PLATFORM_SOURCES
     "${CMAKE_SOURCE_DIR}/Source/globals/globals.cpp"
     "${CMAKE_SOURCE_DIR}/3rdparty/modernstubs/crashy_posix.cpp")
 set(D2_SERVER_LIB_GROUP ${D2_LINUX_SERVER_LIBRARIES} d2srv_win32posix)
-set(D2_SERVER_LIB_SYSTEM_LIBS SDL3::SDL3 Threads::Threads ${CMAKE_DL_LIBS} m)
+set(D2_SERVER_LIB_SYSTEM_LIBS Threads::Threads ${CMAKE_DL_LIBS} m)
 set(D2_SERVER_LIB_SETUP d2_linux_server_setup)
 include("${CMAKE_SOURCE_DIR}/cmake/server-library.cmake")
 # As before the library: d2host exports its symbols, so a crash report can name them.
