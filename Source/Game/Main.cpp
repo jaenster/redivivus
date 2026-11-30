@@ -728,27 +728,13 @@ void __fastcall Unreferenced_00405550(char * szString) {
 }
 
 int32_t __stdcall INI_FindConfigValueIndex(uint8_t * pbArgName) {
-    int nIndex = 0;
-    char* pbEntry = D2IniConfigValues[0].szCmdLineArg;
-    uint32_t nByteOffset = 0;
-    uint8_t* pbArgCursor = pbArgName;
-    char* pbEntryStart = pbEntry;
-    do {
-      int nCmp;
-      nCmp = strcmp(pbEntry, (char*)pbArgCursor);
-      if (!nCmp) {
+    for (int nIndex = 0; nIndex < _countof(D2IniConfigValues); nIndex++) {
+      if (!strcmp(D2IniConfigValues[nIndex].szCmdLineArg, (char*)pbArgName)) {
         return nIndex;
       }
+    }
 
-      nByteOffset += 0x5c;
-      nIndex++;
-      pbEntry = pbEntryStart + 0x5c;
-      pbArgCursor = pbArgName;
-      pbEntryStart = pbEntry;
-      if (nByteOffset >= 0x14d8) {
-        return -1;
-      }
-    } while (true);
+    return -1;
 }
 
 uint32_t __fastcall INI_IsDelimiterChar(char cChar) {

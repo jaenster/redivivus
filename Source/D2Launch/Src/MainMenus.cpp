@@ -5009,7 +5009,7 @@ BOOL __fastcall MAINMENU_CheckFileExists(char * szFileName) {
     return 1;
 }
 
-static void MAINMENU_GetLocalizedFilePath(char * szPathFormat, char * szOutPath, char * szResolution) {
+static void MAINMENU_GetLocalizedFilePath(char * szOutPath, char * szPathFormat, char * szResolution) {
     char szLangAbbrev[4];
     D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation(szLangAbbrev, 0);
     sprintf(szOutPath, szPathFormat, "DATA\\LOCAL", szLangAbbrev, szResolution);
@@ -6123,7 +6123,7 @@ static void __stdcall UIMENU_PlayCutScene(char * szSceneName, D2ControlMsg * pCo
         strcpy(szResolution, "640x146");
       }
 
-      MAINMENU_GetLocalizedFilePath(szSceneName, szFilePath, szResolution);
+      MAINMENU_GetLocalizedFilePath(szFilePath, szSceneName, szResolution);
       D2gfx::D2GFX::D2GFX_PlayCutScene(szFilePath, nFlags, nullptr);
       D2Win::D2GFX::SetResolutionModeWithEndCutScene(1);
     }
@@ -7134,7 +7134,7 @@ void __stdcall MAINMENU_PlayD2Intro() {
       strcpy(szResolution, "640x146");
     }
 
-    MAINMENU_GetLocalizedFilePath("%s\\video\\%s\\d2intro%s.bik", szVideoPath, szResolution);
+    MAINMENU_GetLocalizedFilePath(szVideoPath, "%s\\video\\%s\\d2intro%s.bik", szResolution);
     D2gfx::D2GFX::D2GFX_PlayCutScene(szVideoPath, nCutSceneFlags, nullptr);
     UIMENU_MainScreenBeforeMenu();
 }
