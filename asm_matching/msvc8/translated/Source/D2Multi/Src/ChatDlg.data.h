@@ -109,7 +109,6 @@ extern int32_t gaChatTextBoxFontParams[2];
 extern ::D2WinTextBox * gpChatMessagesTextBox;
 extern ::D2WinEditBox * gpChatDlgInputEditBox;
 extern ::D2WinTextBox * gpControlJoinGameError;
-extern uint32_t gnOpenBNetMode;
 extern D2ChatDlgUnknown_0x10 * gpChatMessageQueueHead;
 
 namespace D2Multi { namespace OOGUtilities {
