@@ -1733,32 +1733,6 @@ void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, char * szSourceFile,
     return pResult;
 }
 
-// Compares two memory blocks (Storm's memcmp).
-// Name from the PowerPC 1.13c Storm traceback table (exported SMemCmp @10025840, one run with SMemZero/Move/Fill/Copy).
-int __stdcall SMemCmp(uint8_t * pLeft, uint8_t * pRight, uint32_t nLength) {
-    return memcmp(pLeft, pRight, nLength);
-}
-
-// @blizzard SMemCopy (Storm ordinal 491)
-void __stdcall SMemCopy(void * _Dst, void * _Src, size_t _Size) {
-    memcpy(_Dst, _Src, _Size);
-}
-
-// @blizzard SMemFill (Storm ordinal 492)
-void __stdcall SMemFill(void * pMemory, size_t nSize, uint8_t bValue) {
-    memset(pMemory, (uint32_t)bValue, nSize);
-}
-
-// @blizzard SMemMove (Storm ordinal 493)
-void __stdcall SMemMove(void * pDest, void * pSrc, size_t nSize) {
-    memmove(pDest, pSrc, nSize);
-}
-
-// @blizzard SMemZero (Storm ordinal 494)
-void __stdcall SMemZero(void * pMemory, size_t nSize) {
-    memset(pMemory, 0, nSize);
-}
-
 static void * keep_00411740 = (0 ? (SMemFindHeapByHash(*(uint32_t * *)0, *(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace Storm::Source::SMem

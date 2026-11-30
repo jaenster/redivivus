@@ -4,7 +4,6 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12291 = &EDITBOX_Cb_COMCALLBACK_ClearChannelUserList; }
 namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12292 = &COMCALLBACK_HandleBannerAdFile; }
 namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12293 = &Unreferenced_00446ca0; }
 namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12294 = &COMCALLBACK_GetCurrentChannelName; }
@@ -56,7 +55,6 @@ namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12339 = &COMCALLBACK_Ha
 namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12340 = &COMCALLBACK_RemoveUserFromList; }
 namespace D2Multi::ComCallback { constexpr auto d2lua_ov_12341 = &COMCALLBACK_DetectCDKeyInMessage; }
 
-D2LUA_OV_CHECK("D2Multi.ComCallback.EDITBOX_Cb_COMCALLBACK_ClearChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12291, "np");
 D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleBannerAdFile", ::D2Multi::ComCallback::d2lua_ov_12292, "np");
 D2LUA_OV_CHECK("D2Multi.ComCallback.Unreferenced_00446ca0", ::D2Multi::ComCallback::d2lua_ov_12293, "n");
 D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_GetCurrentChannelName", ::D2Multi::ComCallback::d2lua_ov_12294, "p");
@@ -109,7 +107,6 @@ D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_RemoveUserFromList", ::D2Multi::
 D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_DetectCDKeyInMessage", ::D2Multi::ComCallback::d2lua_ov_12341, "nppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12291, "D2Multi.ComCallback.EDITBOX_Cb_COMCALLBACK_ClearChannelUserList", ::D2Multi::ComCallback::d2lua_ov_12291, 4, "np", "void"),
     D2LUA_OV(12292, "D2Multi.ComCallback.COMCALLBACK_HandleBannerAdFile", ::D2Multi::ComCallback::d2lua_ov_12292, 4, "np", "D2BnBannerAdMsgStrc"),
     D2LUA_OV(12293, "D2Multi.ComCallback.Unreferenced_00446ca0", ::D2Multi::ComCallback::d2lua_ov_12293, 4, "n", ""),
     D2LUA_OV(12294, "D2Multi.ComCallback.COMCALLBACK_GetCurrentChannelName", ::D2Multi::ComCallback::d2lua_ov_12294, 4, "p", "char"),

@@ -1068,6 +1068,442 @@ void __fastcall MONUNIQUE_PregnantCorpseBurst(D2UnitStrc * pUnit) {
     Sound::SOUND_PlaySound(SOUND_NECROMANCER_NEEDMANA_1, pUnit, 0, 0, 0);
 }
 
+}}} // namespace D2Client::UNIT::MonUnique
+
+namespace D2Client { namespace UNIT { namespace Monster {
+
+// Iterates the monster's MonUModList (up to 9 modifiers) and calls, for each slot, the function pointer at gapMonUniqueModDispatchTable[modIdx*5 + nIndex], passing bIsChampion. nIndex selects the lifecycle phase (e.g. apply, remove). Skips null entries. Guards: unit must be a monster with valid pMonData and a non-null mod list.
+// 1.14d mac: 0011d4a5
+void __stdcall MONUNIQUE_DispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nIndex) {
+    // Static local variables (originally global data)
+    static fnMonUniqueModCallback gapMonUniqueModDispatchTable[216] = {
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Client::UNIT::MonUnique::MakeMonsterCorpseExplodeAttack,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Client::UNIT::MonUnique::MONUNIQUE_SpawnDeathMissile,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Client::UNIT::MonUnique::MONUNIQUE_DurielDeathAndSpawn,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Client::UNIT::MonUnique::MONUNIQUE_ApplyModifierGriswold,
+    &D2Client::UNIT::MonUnique::MONUNIQUE_ApplyModifierTheSmith,
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Client::UNIT::MonUnique::MONUNIQUE_SpawnDeathMissile,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Client::UNIT::MonUnique::MONUNIQUE_SpawnBugLightning,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Client::MONUNIQUE_DispatchDeathEffect,
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Client::UNIT::MonUnique::MONUNIQUE_ApplyModifierGriswold,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Client::UNIT::MonUnique::MONUNIQUE_ApplyModifierNihlathak,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Client::UNIT::MonUnique::MakeFireExposionAttack,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    (fnMonUniqueModCallback)&D2Client::UNIT::MonUnique::MONUNIQUE_SpawnExplodingArrowDeath,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    (fnMonUniqueModCallback)&D2Client::UNIT::MonUnique::MONUNIQUE_SpawnSuicideExplosion,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Client::MONUNIQUE_Clt_SpawnPainWormDeathExplosion,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Client::UNIT::MonUnique::MONUNIQUE_SpawnDeathMissile,
+    nullptr,
+    nullptr,
+    nullptr
+}; D2_STATIC_GUARD(gapMonUniqueModDispatchTable, "D2Client::UNIT::Monster::MONUNIQUE_DispatchModifierByIndex::gapMonUniqueModDispatchTable");
+
+    uint32_t bIsChampion;
+    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+      return;
+    }
+
+    D2UnitDataMonsterStrc* pMonData = pUnit->pUnitData.pUnitDataMonster;
+    if (!pMonData) {
+      return;
+    }
+
+    uint8_t* pUModList = pMonData->MonUModList;
+    if (!pUModList) {
+      return;
+    }
+    if (false || !pMonData) {
+      bIsChampion = 0;
+    } else {
+      bIsChampion = (uint8_t)((uint8_t)pMonData->eMonsterType >> 3) & 1;
+    }
+
+    int i = 0;
+    if (nIndex != 4) {
+      do {
+        fnMonUniqueModCallback pfnHandler = gapMonUniqueModDispatchTable[nIndex + (uint32_t)pUModList[i] * 5];
+        if (pfnHandler) {
+          (*pfnHandler)(pUnit, (uint32_t)pUModList[i], bIsChampion);
+        }
+
+        i++;
+      } while (i < 9);
+
+      return;
+    }
+
+    do {
+      fnMonUniqueModCallback pfnHandler2 = gapMonUniqueModDispatchTable[(uint32_t)pUModList[i] * 5 + 4];
+      if (pfnHandler2) {
+        (*pfnHandler2)(pUnit2, (uint32_t)pUModList[i], bIsChampion);
+      }
+
+      i++;
+    } while (i < 9);
+}
+
+// 1.14d mac: 0011d489
+void __fastcall MONUNIQUE_DispatchModIdle(D2UnitStrc * pUnit) {
+    MONUNIQUE_DispatchModifierByIndex(pUnit, nullptr, 0);
+}
+
+// 1.14d mac: 0011d572
+void __fastcall MONUNIQUE_DispatchModWalk(D2UnitStrc * pUnit) {
+    MONUNIQUE_DispatchModifierByIndex(pUnit, nullptr, 1);
+}
+
+// 1.14d mac: 0011d58e
+void __fastcall MONUNIQUE_DispatchModGetHit(D2UnitStrc * pUnit) {
+    MONUNIQUE_DispatchModifierByIndex(pUnit, nullptr, 2);
+}
+
+// 1.14d mac: 0011d5aa
+void __fastcall MONUNIQUE_DispatchModDeath(D2UnitStrc * pUnit) {
+    MONUNIQUE_DispatchModifierByIndex(pUnit, nullptr, 3);
+}
+
+// 1.14d mac: 0011d5c6
+void __fastcall MONUNIQUE_DispatchModAttack(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+    if (!(pUnit && pUnit2 && pUnit->eUnitType == UNIT_MONSTER)) {
+      return;
+    }
+
+    MONUNIQUE_DispatchModifierByIndex(pUnit, pUnit2, 4);
+}
+
+// Builds the localized display name string (into wszText) for a unique/champion monster by concatenating its rolled affix string-table entries (mods stored in the monster's UnitData pWaypoint array) plus an optional title/suffix string id. Minions get a simpler "<suffix> minion of <owner>" form (string ids 0xf9b/0xc95). For regular uniques it sets font 6, appends the suffix then each modifier's localized word (separated by gnMonsterUniqueNameBuffer), bounded by nPrefixId-1 max characters and a ~0x1e0-pixel width budget measured via DRAW_text0, then restores the prior font. No-op for non-monsters or monsters without unit data; class ids 0x2c0-0x2c5 skip the modifier loop.
+// 1.14d mac: 0011d5f0
+void __fastcall MONSTER_BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nPrefixId, uint16_t nSuffixId) {
+    // Static local variables (originally global data)
+    static uint16_t gwMonsterSoundTableSize[44] = {
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0xc85,
+    0xc86,
+    0xc87,
+    0xc88,
+    0xc89,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0xc8b,
+    0xc8a,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0xc91,
+    0xc8c,
+    0xc8e,
+    0xc8d,
+    0xc8f,
+    0xc90,
+    0xc92,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0
+}; D2_STATIC_GUARD(gwMonsterSoundTableSize, "D2Client::UNIT::Monster::MONSTER_BuildUniqueName::gwMonsterSoundTableSize");
+
+    int _nSuffixId;
+    uint16_t* pszLocaleStr;
+    int32_t nWordWidth;
+    int nTotalWideLen = 0;
+    *wszText = L'\0';
+    if (!((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+      return;
+    }
+
+    uint8_t* pMonUModList = pUnit->pUnitData.pUnitDataMonster->MonUModList;
+    if (!pMonUModList) {
+      return;
+    }
+
+    int32_t nPrevFont = IsMonsterMinion(pUnit);
+    if (nPrevFont) {
+      if (nSuffixId) {
+        pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nSuffixId);
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pszLocaleStr);
+        pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pszLocaleStr);
+        pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xc95);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pszLocaleStr);
+        return;
+      }
+
+      pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xc95);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pszLocaleStr);
+      return;
+    }
+
+    nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
+    int32_t nTotalPixelWidth = 0;
+    if (nSuffixId) {
+      pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nSuffixId);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pszLocaleStr);
+      pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nSuffixId);
+      nTotalWideLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszLocaleStr);
+      pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nSuffixId);
+      nTotalPixelWidth = D2Win::Src::D2WinFont::DRAW_text0(pszLocaleStr);
+    }
+
+    uint32_t nWordCount = (uint32_t)(nSuffixId != 0);
+    if (!(pUnit->nClassId < 0x2c0 || pUnit->nClassId > 0x2c5)) {
+      return;
+    }
+
+    _nSuffixId = 0;
+    do {
+      uint8_t byModId;
+      byModId = pMonUModList[_nSuffixId];
+      if (gwMonsterSoundTableSize[byModId]) {
+        if (nWordCount && nTotalWideLen + 1 < nPrefixId - 1) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, gnMonsterUniqueNameBuffer);
+          nWordWidth = D2Win::Src::D2WinFont::DRAW_text0(gnMonsterUniqueNameBuffer);
+          nTotalPixelWidth += nWordWidth;
+          nTotalWideLen++;
+        }
+        if (nTotalWideLen < nPrefixId - 1) {
+          pszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(gwMonsterSoundTableSize[byModId]);
+          nWordWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszLocaleStr);
+          if (nWordWidth + nTotalWideLen < nPrefixId - 1) {
+            nWordWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszLocaleStr);
+            nTotalWideLen += nWordWidth;
+            nWordWidth = D2Win::Src::D2WinFont::DRAW_text0(pszLocaleStr);
+            nTotalPixelWidth += nWordWidth;
+            D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pszLocaleStr);
+            nWordCount++;
+          }
+        }
+        if (nTotalPixelWidth > 0x1e0) {
+          break;
+        }
+      }
+
+      _nSuffixId++;
+    } while (_nSuffixId < 9);
+
+    D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
+}
+
+}}} // namespace D2Client::UNIT::Monster
+
+namespace D2Client { namespace UNIT { namespace MonUnique {
+
 void __fastcall SetNameSeed_Unref_005a0160(D2UnitStrc * pUnit, uint16_t nNameSeed) {
     if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;

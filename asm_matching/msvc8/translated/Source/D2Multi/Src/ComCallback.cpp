@@ -344,12 +344,6 @@ uint32_t gdwLastChatSendTick = 0; D2_GLOBAL_GUARD(gdwLastChatSendTick, "gdwLastC
 
 namespace D2Multi { namespace ComCallback {
 
-// 1.14d mac: 002d0e2d
-int __stdcall EDITBOX_Cb_COMCALLBACK_ClearChannelUserList(void * pUnused) {
-    COMCALLBACK_ClearChannelUserList();
-    return 1;
-}
-
 static int COMCALLBACK_HandleBannerAdFile(D2BnBannerAdMsgStrc * pBannerAdData) {
     char* pszExtension;
     int nExtChar;

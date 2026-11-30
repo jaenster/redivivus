@@ -73,11 +73,6 @@ namespace Storm::Source::SMem { constexpr auto d2lua_ov_14352 = &SMemDumpState; 
 namespace Storm::Source::SMem { constexpr auto d2lua_ov_14353 = &SMemHeapAlloc; }
 namespace Storm::Source::SMem { constexpr auto d2lua_ov_14354 = &SMemHeapReAlloc; }
 namespace Storm::Source::SMem { constexpr auto d2lua_ov_14355 = &SMemReAlloc; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14356 = &SMemCmp; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14357 = &SMemCopy; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14358 = &SMemFill; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14359 = &SMemMove; }
-namespace Storm::Source::SMem { constexpr auto d2lua_ov_14360 = &SMemZero; }
 
 D2LUA_OV_CHECK("Storm.Source.SMem.MISC_OperatorDeleteShim", ::Storm::Source::SMem::d2lua_ov_14309, "vp");
 D2LUA_OV_CHECK("Storm.Source.SMem.SMEM_FatalError", ::Storm::Source::SMem::d2lua_ov_14310, "vnpn");
@@ -148,11 +143,6 @@ D2LUA_OV_CHECK("Storm.Source.SMem.SMemDumpState", ::Storm::Source::SMem::d2lua_o
 D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapAlloc", ::Storm::Source::SMem::d2lua_ov_14353, "pnnn");
 D2LUA_OV_CHECK("Storm.Source.SMem.SMemHeapReAlloc", ::Storm::Source::SMem::d2lua_ov_14354, "pnnpn");
 D2LUA_OV_CHECK("Storm.Source.SMem.SMemReAlloc", ::Storm::Source::SMem::d2lua_ov_14355, "ppnpnn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemCmp", ::Storm::Source::SMem::d2lua_ov_14356, "nppn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemCopy", ::Storm::Source::SMem::d2lua_ov_14357, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemFill", ::Storm::Source::SMem::d2lua_ov_14358, "vpnn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemMove", ::Storm::Source::SMem::d2lua_ov_14359, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SMem.SMemZero", ::Storm::Source::SMem::d2lua_ov_14360, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14309, "Storm.Source.SMem.MISC_OperatorDeleteShim", ::Storm::Source::SMem::d2lua_ov_14309, 6, "vp", "void"),
@@ -224,11 +214,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14353, "Storm.Source.SMem.SMemHeapAlloc", ::Storm::Source::SMem::d2lua_ov_14353, 6, "pnnn", "uint32_t"),
     D2LUA_OV(14354, "Storm.Source.SMem.SMemHeapReAlloc", ::Storm::Source::SMem::d2lua_ov_14354, 6, "pnnpn", "uint32_t|uint32_t"),
     D2LUA_OV(14355, "Storm.Source.SMem.SMemReAlloc", ::Storm::Source::SMem::d2lua_ov_14355, 6, "ppnpnn", "void|void|char"),
-    D2LUA_OV(14356, "Storm.Source.SMem.SMemCmp", ::Storm::Source::SMem::d2lua_ov_14356, 6, "nppn", "uint8_t|uint8_t"),
-    D2LUA_OV(14357, "Storm.Source.SMem.SMemCopy", ::Storm::Source::SMem::d2lua_ov_14357, 6, "vppn", "void|void"),
-    D2LUA_OV(14358, "Storm.Source.SMem.SMemFill", ::Storm::Source::SMem::d2lua_ov_14358, 6, "vpnn", "void"),
-    D2LUA_OV(14359, "Storm.Source.SMem.SMemMove", ::Storm::Source::SMem::d2lua_ov_14359, 6, "vppn", "void|void"),
-    D2LUA_OV(14360, "Storm.Source.SMem.SMemZero", ::Storm::Source::SMem::d2lua_ov_14360, 6, "vpn", "void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SMem = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
