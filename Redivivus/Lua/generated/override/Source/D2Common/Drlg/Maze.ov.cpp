@@ -58,7 +58,7 @@ D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_PickRoomPreset", ::D2Common::Drlg::M
 D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_FindAndReplacePreset", ::D2Common::Drlg::Maze::d2lua_ov_5377, "ppnnnn");
 D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_PickRoomPresets", ::D2Common::Drlg::Maze::d2lua_ov_5378, "vp");
 D2LUA_OV_CHECK("D2Common.Drlg.Maze.AllocateRoomEx", ::D2Common::Drlg::Maze::d2lua_ov_5379, "ppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_AllocRoomExAndPickPreset", ::D2Common::Drlg::Maze::d2lua_ov_5380, "pnpnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_AllocRoomExAndPickPreset", ::D2Common::Drlg::Maze::d2lua_ov_5380, "ppnnnn");
 D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_AllocRoomAndPickPreset", ::D2Common::Drlg::Maze::d2lua_ov_5381, "pnpn");
 D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_AddSpecialPreset", ::D2Common::Drlg::Maze::d2lua_ov_5382, "pnnnp");
 D2LUA_OV_CHECK("D2Common.Drlg.Maze.DRLGMAZE_BuildRoomGrid", ::D2Common::Drlg::Maze::d2lua_ov_5383, "vnp");
@@ -106,7 +106,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(5377, "D2Common.Drlg.Maze.DRLGMAZE_FindAndReplacePreset", ::D2Common::Drlg::Maze::d2lua_ov_5377, 6, "ppnnnn", "D2RoomExStrc|D2DrlgLevelStrc"),
     D2LUA_OV(5378, "D2Common.Drlg.Maze.DRLGMAZE_PickRoomPresets", ::D2Common::Drlg::Maze::d2lua_ov_5378, 6, "vp", "D2RoomExStrc"),
     D2LUA_OV(5379, "D2Common.Drlg.Maze.AllocateRoomEx", ::D2Common::Drlg::Maze::d2lua_ov_5379, 6, "ppnn", "D2RoomExStrc|D2RoomExStrc"),
-    D2LUA_OV(5380, "D2Common.Drlg.Maze.DRLGMAZE_AllocRoomExAndPickPreset", ::D2Common::Drlg::Maze::d2lua_ov_5380, 6, "pnpnnn", "D2RoomExStrc|D2RoomExStrc"),
+    D2LUA_OV(5380, "D2Common.Drlg.Maze.DRLGMAZE_AllocRoomExAndPickPreset", ::D2Common::Drlg::Maze::d2lua_ov_5380, 6, "ppnnnn", "D2RoomExStrc|D2RoomExStrc"),
     D2LUA_OV(5381, "D2Common.Drlg.Maze.DRLGMAZE_AllocRoomAndPickPreset", ::D2Common::Drlg::Maze::d2lua_ov_5381, 6, "pnpn", "D2RoomExStrc|D2RoomExStrc"),
     D2LUA_OV(5382, "D2Common.Drlg.Maze.DRLGMAZE_AddSpecialPreset", ::D2Common::Drlg::Maze::d2lua_ov_5382, 6, "pnnnp", "D2RoomExStrc|D2DrlgLevelStrc"),
     D2LUA_OV(5383, "D2Common.Drlg.Maze.DRLGMAZE_BuildRoomGrid", ::D2Common::Drlg::Maze::d2lua_ov_5383, 6, "vnp", "D2DrlgLevelStrc"),

@@ -6103,7 +6103,7 @@ export interface NS_D2Common_Drlg_Maze<T extends Tier> {
     readonly "Crypt": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
     readonly "DRLGMAZE_AddSpecialPreset": EngineFunction<(this: void, nDirection: number, nPresetIndex: number, nVariant: number, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => P<T, "D2RoomExStrc"> | undefined>;
     readonly "DRLGMAZE_AllocRoomAndPickPreset": EngineFunction<(this: void, eDirection: number, pSourceRoom: P<T, "D2RoomExStrc"> | undefined, bPickPresets: number) => P<T, "D2RoomExStrc"> | undefined>;
-    readonly "DRLGMAZE_AllocRoomExAndPickPreset": EngineFunction<(this: void, eDir: number, pSourceRoom: P<T, "D2RoomExStrc"> | undefined, argPresetIndex: number, argVariant: number, argPickSource: number) => P<T, "D2RoomExStrc"> | undefined>;
+    readonly "DRLGMAZE_AllocRoomExAndPickPreset": EngineFunction<(this: void, pSourceRoom: P<T, "D2RoomExStrc"> | undefined, eDir: number, argPresetIndex: number, argVariant: number, argPickSource: number) => P<T, "D2RoomExStrc"> | undefined>;
     readonly "DRLGMAZE_BuildRoomGrid": EngineFunction<(this: void, nGridSize: number, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
     readonly "DRLGMAZE_CanPlaceRoomInDirection": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, eDirection: number) => number>;
     readonly "DRLGMAZE_ExpandCatacombsLevel": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, bIsCatacombsLevel1: number) => void>;
@@ -7679,7 +7679,7 @@ export interface NS_D2Common_Units<T extends Tier> {
     readonly "StoreOwner": EngineFunction<(this: void, pUnit: U<T> | undefined, pOwner: U<T> | undefined) => void>;
     readonly "StoreOwnerInfo": EngineFunction<(this: void, pUnit: U<T> | undefined, eUnitType: number, nOwnerId: number) => void>;
     readonly "StoreOwnerTypeAndGUID": EngineFunction<(this: void, pUnit: U<T> | undefined, eUnitType: number, nOwnerGUID: number) => void>;
-    readonly "TestCollision": EngineFunction<(this: void, nX1: number, nSize2: number, nX2: number, nY1: number, nSize1: number, nY2: number, pRoom: P<T, "D2RoomStrc"> | undefined, eCollisionFlag: number) => number>;
+    readonly "TestCollision": EngineFunction<(this: void, nX1: number, nY1: number, nSize1: number, nX2: number, nY2: number, nSize2: number, pRoom: P<T, "D2RoomStrc"> | undefined, eCollisionFlag: number) => number>;
     readonly "TestCollisionBetweenInteractingUnits": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, eCollisionFlag: number) => number>;
     readonly "TestCollisionByCoordinates": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: number, nY: number, eCollisionFlag: number) => number>;
     readonly "TestCollisionWithUnit": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, eCollisionFlag: number) => number>;
