@@ -242,9 +242,9 @@ int __stdcall UTF8_CalculateUTF16Length(char * szText, int nMaxBytes, int * pnBy
 uint32_t __stdcall UTF8_DecodeNextChar(uint8_t * pbText, int * pnBytesRead);
 void __stdcall SUniSPutUTF8(uint32_t uCodepoint, uint8_t * pbOut);
 // ECX is not an argument: neither this body nor UTF8_AdvanceToCharBoundary reads it.
-void __stdcall UTF8_StepBackOneChar(uint8_t * str_base, int position);
+int __stdcall UTF8_StepBackOneChar(uint8_t * str_base, int position);
 // ECX is not an argument: neither this body nor UTF8_AdvanceToCharBoundary reads it.
-void __stdcall UTF8_StepForwardOneChar(uint8_t * str_base, int position);
+int __stdcall UTF8_StepForwardOneChar(uint8_t * str_base, int position);
 void __stdcall TRANSTBL_UnicodeToLatin1(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount);
 void __stdcall TRANSTBL_UnicodeToLatin2(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount);
 void __stdcall TRANSTBL_UnicodeToKorean(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount);

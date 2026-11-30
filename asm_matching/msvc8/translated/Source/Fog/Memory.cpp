@@ -232,8 +232,7 @@ static int32_t FindFreeSlotInBitmap(uint32_t * pnBitmap, uint32_t nTotalBits) {
       test_tail_word_or_advance:
       if (nWordCount <= 8) {
         if (nTotalBits & 0x1f && pnBitmap[nWordCount] != gdwFogMemoryAllocFlags[nTotalBits & 0x1f]) {
-          nFreeSlot = FindFirstFreeBit(pnBitmap[nWordCount]);
-          nFreeSlot = nWordCount * 0x20 + (nFreeSlot + nBaseOffset);
+          return nWordCount * 0x20 + (FindFirstFreeBit(pnBitmap[nWordCount]) + nBaseOffset);
         }
 
         return nFreeSlot;
