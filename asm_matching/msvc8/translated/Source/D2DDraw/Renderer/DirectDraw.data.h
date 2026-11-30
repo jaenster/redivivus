@@ -31,9 +31,7 @@ extern IDirectDrawSurface1 * gpDDrawBackBuffer;
 extern IDirectDrawSurface1 * pDirectDrawSurface;
 extern IDirectDrawPalette * pDirectDrawPalette;
 extern uint32_t gnDDrawFlipState;
-extern uint32_t gnDDrawPaletteSize;
 extern uint8_t gaSmackerPaletteRemap[256];
-extern void * gpSmackerImageBuffer;
 // @data gbSmackerPaletteDirty
 // @wasnamed gnBinkDDrawYOffset
 // @evidence Set to 1 after a palette rebuild at 00513674, gates

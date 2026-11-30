@@ -250,9 +250,6 @@ void __stdcall SOUND_InitDirectSound() {
     static DSCAPS gDSoundCapsBuffer = {}; D2_STATIC_GUARD(gDSoundCapsBuffer, "D2Sound::Sound::SOUND_InitDirectSound::gDSoundCapsBuffer");
 
     char* szErrorMsg;
-    BOOL BVar2;
-    WAVEFORMATEX tSecondaryFormat;
-    ULONG aEAXSupportCaps;
     if (gbDSoundPrimaryBufferMode && gbDirectSoundDelayWorkaround) {
       return;
     }
@@ -320,8 +317,8 @@ void __stdcall SOUND_InitDirectSound() {
     tPrimaryFormat.wFormatTag = 1;
     tPrimaryFormat.nChannels = 2;
     tPrimaryFormat.nSamplesPerSec = 0x5622;
-    tPrimaryFormat.nBlockAlign = 4;
     tPrimaryFormat.wBitsPerSample = 0x10;
+    tPrimaryFormat.nBlockAlign = 4;
     tPrimaryFormat.nAvgBytesPerSec = 0x15888;
     hResultDSCall = gpDSoundPrimaryBuffer->lpVtbl->SetFormat(gpDSoundPrimaryBuffer, &tPrimaryFormat);
     if (hResultDSCall < 0) {
@@ -334,33 +331,43 @@ void __stdcall SOUND_InitDirectSound() {
 
     gnSoundQualityMode = 0;
     if (gbSound3DEnabled) {
+      WAVEFORMATEX tSecondaryFormat;
       Src::D2SoundSmp::SOUNDSMP_InitWaveFormat(&tSecondaryFormat, 1);
       DSBUFFERDESC tEaxBufferDesc;
       memset(&tEaxBufferDesc, 0, sizeof(tEaxBufferDesc));
-      tEaxBufferDesc.lpwfxFormat = &tSecondaryFormat;
       tEaxBufferDesc.dwSize = sizeof(tEaxBufferDesc);
       tEaxBufferDesc.dwBufferBytes = 0x400;
       tEaxBufferDesc.dwFlags = 0x12;
+      tEaxBufferDesc.lpwfxFormat = &tSecondaryFormat;
+      ULONG nEAXSupport;
       if (!gnSoundQualityMode) {
-        hResultDSCall = gpDirectSound->lpVtbl->CreateSoundBuffer(gpDirectSound, &tEaxBufferDesc, (void**)&gpEAXInterface2, nullptr);
-        if (hResultDSCall < 0 || (hResultDSCall = gpEAXInterface2->lpVtbl->QueryInterface(gpEAXInterface2, (GUID*)&gIID_IDirectSound3DBuffer, (void**)&gpEAXInterface1) , hResultDSCall < 0) || (hResultDSCall = gpEAXInterface1->lpVtbl->QueryInterface(gpEAXInterface1, (GUID*)&gIID_IKsPropertySet, (void**)&gpDirectSoundEAXInterface) , hResultDSCall < 0) || (hResultDSCall = gpDirectSoundEAXInterface->lpVtbl->QuerySupport(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 1, &aEAXSupportCaps) , hResultDSCall < 0 || ((uint8_t)aEAXSupportCaps & 3) != 3) || (BVar2 = SOUND_ToggleEAXEnvironmentPreset(2) , !BVar2)) {
-          SOUND_ReleaseEAXInterfaces();
-          if (!gnSoundQualityMode) {
-            hResultDSCall = gpDirectSound->lpVtbl->CreateSoundBuffer(gpDirectSound, &tEaxBufferDesc, (void**)&gpEAXInterface2, nullptr);
-            if (hResultDSCall < 0 || (hResultDSCall = gpEAXInterface2->lpVtbl->QueryInterface(gpEAXInterface2, (GUID*)&gIID_IDirectSound3DBuffer, (void**)&gpEAXInterface1) , hResultDSCall < 0) || (hResultDSCall = gpEAXInterface1->lpVtbl->QueryInterface(gpEAXInterface1, (GUID*)&gIID_IKsPropertySet, (void**)&gpDirectSoundEAXInterface) , hResultDSCall < 0 || (hResultDSCall = gpDirectSoundEAXInterface->lpVtbl->QuerySupport(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved1, 0, &aEAXSupportCaps) , hResultDSCall < 0 || ((uint8_t)aEAXSupportCaps & 3) != 3) || (BVar2 = SOUND_ToggleEAXEnvironmentPreset(1) , !BVar2))) {
-              SOUND_ReleaseEAXInterfaces();
-              if (!gnSoundQualityMode) {
-                Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: Unsupported EAX or EAX emulation");
-                SOUND_ShutdownDirectSound();
-                return;
-              }
-            } else {
-              gnSoundQualityMode = 1;
-            }
-          }
-        } else {
+        if (gpDirectSound->lpVtbl->CreateSoundBuffer(gpDirectSound, &tEaxBufferDesc, (void**)&gpEAXInterface2, nullptr) >= 0
+            && gpEAXInterface2->lpVtbl->QueryInterface(gpEAXInterface2, (GUID*)&gIID_IDirectSound3DBuffer, (void**)&gpEAXInterface1) >= 0
+            && gpEAXInterface1->lpVtbl->QueryInterface(gpEAXInterface1, (GUID*)&gIID_IKsPropertySet, (void**)&gpDirectSoundEAXInterface) >= 0
+            && gpDirectSoundEAXInterface->lpVtbl->QuerySupport(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved2, 1, &nEAXSupport) >= 0
+            && (nEAXSupport & 3) == 3
+            && SOUND_ToggleEAXEnvironmentPreset(2)) {
           gnSoundQualityMode = 2;
+        } else {
+          SOUND_ReleaseEAXInterfaces();
         }
+      }
+      if (!gnSoundQualityMode) {
+        if (gpDirectSound->lpVtbl->CreateSoundBuffer(gpDirectSound, &tEaxBufferDesc, (void**)&gpEAXInterface2, nullptr) >= 0
+            && gpEAXInterface2->lpVtbl->QueryInterface(gpEAXInterface2, (GUID*)&gIID_IDirectSound3DBuffer, (void**)&gpEAXInterface1) >= 0
+            && gpEAXInterface1->lpVtbl->QueryInterface(gpEAXInterface1, (GUID*)&gIID_IKsPropertySet, (void**)&gpDirectSoundEAXInterface) >= 0
+            && gpDirectSoundEAXInterface->lpVtbl->QuerySupport(gpDirectSoundEAXInterface, gEAXPropertyGuid_Reserved1, 0, &nEAXSupport) >= 0
+            && (nEAXSupport & 3) == 3
+            && SOUND_ToggleEAXEnvironmentPreset(1)) {
+          gnSoundQualityMode = 1;
+        } else {
+          SOUND_ReleaseEAXInterfaces();
+        }
+      }
+      if (!gnSoundQualityMode) {
+        Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: Unsupported EAX or EAX emulation");
+        SOUND_ShutdownDirectSound();
+        return;
       }
     }
 
