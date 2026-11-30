@@ -131,15 +131,11 @@ D2LinkNodeStrc * __fastcall TASK_UnlinkTaskFromList(D2LinkNodeStrc * pLink) {
 uint32_t __stdcall TASK_GetTimestamp() {
     LARGE_INTEGER perfCount;
     if (gbPerformanceCounterAvailable) {
-      int64_t nPerfCountMs;
-      /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&perfCount);
-      nPerfCountMs = _allmul(perfCount.u.LowPart, perfCount.u.HighPart, 1000, 0);
-      nPerfCountMs = _alldiv((uint32_t)nPerfCountMs, (uint32_t)((uint64_t)nPerfCountMs >> 0x20), gnPerformanceFrequency.u.LowPart, gnPerformanceFrequency.u.HighPart);
-      return (uint32_t)nPerfCountMs;
+      QueryPerformanceCounter(&perfCount);
+      return (uint32_t)(perfCount.QuadPart * 1000 / gnPerformanceFrequency.QuadPart);
     }
 
-    DWORD dwTickCount = GetTickCount();
-    return dwTickCount;
+    return GetTickCount();
 }
 
 // nSlotToken in EAX: enters aTaskQueueCriticalSections[nSlotToken & 0x1f] and returns gaTaskQueueHeadArray[nSlotToken & 0x1f]; when that slot is NULL it leaves the section again, so a non-NULL result is returned with the section held (release with TASK_LeaveQueueCriticalSection).

@@ -743,47 +743,45 @@ static void __stdcall AddMinionToAi(D2UnitStrc * pOwner, D2AiGeneralStrc * pTarg
     } while (pMinionListHead);
 }
 
+// Detaches every minion of pAiGeneral's list: resets each live monster minion's owner link.
+static void __stdcall DetachMinionsFromAi(D2AiGeneralStrc * pAiGeneral) {
+    ::SGAMEDATA* pGame = pAiGeneral->pGame;
+    for (D2MonsterDataMinionList* pMinionNode = pAiGeneral->pMinionList; pMinionNode; pMinionNode = pMinionNode->pNext) {
+      D2UnitStrc* pMinionUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionNode->nMinionGUID);
+      if (D2Common::Units::GetTypeInline(pMinionUnit) == UNIT_MONSTER) {
+        D2AiGeneralStrc* pMinionAi;
+        if (pMinionUnit->pUnitData.pUnitDataMonster) {
+          pMinionAi = pMinionUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+        } else {
+          pMinionAi = 0;
+        }
+
+        pMinionAi->nOwnerGUIDEx = -1;
+        pMinionAi->eOwnerTypeEx = UNIT_MONSTER;
+        pMinionAi->pGame = pGame;
+      }
+    }
+}
+
 // Conditionally manages minion ownership based on AI flags 1 and 2. If flag 1 is set and flag 2 is NOT set, detaches all minions from the owner (resets their nOwnerGUIDEx to -1). If both flags are set, calls AddMinionToAi instead. No-ops when flag 1 is clear.
 // 1.14d mac: 001a20f7
 void __fastcall RemoveMinionsFromAiIfFlag1Set2Not(D2UnitStrc * pUnit) {
-    D2AiGeneralStrc* pMinionAi;
     D2AiGeneralStrc* pAiGeneral;
-    ::SGAMEDATA* pGame;
-    D2MonsterDataMinionList* pMinionNode;
     if (!pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster) {
       pAiGeneral = 0;
     } else {
       pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
-    uint32_t nFlagVal = Monster::AI::GetFlagBit(pAiGeneral, 1);
-    if (!nFlagVal) {
+    if (!Monster::AI::GetFlagBit(pAiGeneral, 1)) {
+      return;
+    }
+    if (Monster::AI::GetFlagBit(pAiGeneral, 2)) {
+      AddMinionToAi(pUnit, pAiGeneral);
       return;
     }
 
-    nFlagVal = Monster::AI::GetFlagBit(pAiGeneral, 2);
-    if (!nFlagVal) {
-      D2UnitStrc* pMinionUnit;
-      pGame = pAiGeneral->pGame;
-      for (pMinionNode = pAiGeneral->pMinionList; pMinionNode; pMinionNode = pMinionNode->pNext) {
-        pMinionUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionNode->nMinionGUID);
-        if ((pMinionUnit ? pMinionUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
-          if (pMinionUnit->pUnitData.pUnitDataMonster) {
-            pMinionAi = pMinionUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-          } else {
-            pMinionAi = 0;
-          }
-
-          pMinionAi->nOwnerGUIDEx = -1;
-          pMinionAi->eOwnerTypeEx = UNIT_MONSTER;
-          pMinionAi->pGame = pGame;
-        }
-      }
-
-      return;
-    }
-
-    AddMinionToAi(pUnit, pAiGeneral);
+    DetachMinionsFromAi(pAiGeneral);
 }
 
 // 1.14d mac: 001a22a1

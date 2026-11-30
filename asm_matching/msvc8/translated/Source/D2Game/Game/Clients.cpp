@@ -2400,7 +2400,6 @@ void __fastcall FreePendingDrlgDeletes(::SGAMEDATA * pGame) {
 }
 
 void __fastcall MovementUpdateForClient(::SGAMEDATA * pGame, D2RoomStrc * * ppRoom, D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType;
     D2UnitStrc* pRoomUnit;
     if (!ppRoom) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x131);
@@ -2408,9 +2407,7 @@ void __fastcall MovementUpdateForClient(::SGAMEDATA * pGame, D2RoomStrc * * ppRo
     }
 
     for (pRoomUnit = ((D2RoomStrc*)ppRoom)->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
-      eUnitType = UNIT_COUNT;
-      eUnitType = pRoomUnit->eUnitType;
-      switch (eUnitType) {
+      switch (D2Common::Units::GetTypeInline(pRoomUnit)) {
         case UNIT_PLAYER:
           {
             PLAYER::Player::PLAYER_ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
