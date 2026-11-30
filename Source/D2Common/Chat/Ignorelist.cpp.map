@@ -359,6 +359,98 @@
       ]
     },
     {
+      "name": "CalcChunkSize",
+      "address": "0060e2a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060e2a0"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>",
+      "calledFunctions": [
+        "CalcChunkSize"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>",
+        "uint32_t"
+      ],
+      "dh": "9a5746de",
+      "paramStorage": [
+        [
+          "nCount",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CalcChunkSize",
+      "address": "0060e300",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060e300"
+        }
+      ],
+      "namespace": "TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>",
+      "calledFunctions": [
+        "CalcChunkSize"
+      ],
+      "usedTypes": [
+        "TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>",
+        "uint32_t"
+      ],
+      "dh": "a1a73e33",
+      "paramStorage": [
+        [
+          "nCount",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "UnlinkAll",
+      "address": "0060e820",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060e820"
+        }
+      ],
+      "namespace": "TSExplicitList<StringEntryNode, -572662307>",
+      "calledFunctions": [
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSExplicitList<StringEntryNode, -572662307>",
+        "TSLink<StringEntryNode>",
+        "TSLink<StringEntryNode> *",
+        "intptr_t"
+      ],
+      "dh": "a6a623c9"
+    },
+    {
+      "name": "UnlinkAll",
+      "address": "0060ecb0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060ecb0"
+        }
+      ],
+      "namespace": "TSExplicitList<MappingEntryNode, -572662307>",
+      "calledFunctions": [
+        "UnlinkAll"
+      ],
+      "usedTypes": [
+        "TSExplicitList<MappingEntryNode, -572662307>",
+        "TSLink<MappingEntryNode>",
+        "TSLink<MappingEntryNode> *",
+        "intptr_t"
+      ],
+      "dh": "de0dbcd9"
+    },
+    {
       "name": "Clear",
       "address": "0060ed60",
       "lines": [

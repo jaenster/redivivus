@@ -4,31 +4,6 @@
   "file": "Source/D2Common/Drlg/stpl_StringEntryNode.cpp",
   "functions": [
     {
-      "name": "CalcChunkSize",
-      "address": "0060e2a0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0060e2a0"
-        }
-      ],
-      "namespace": "TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>",
-      "calledFunctions": [
-        "CalcChunkSize"
-      ],
-      "usedTypes": [
-        "TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>",
-        "uint32_t"
-      ],
-      "dh": "9a5746de",
-      "paramStorage": [
-        [
-          "nCount",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "RoundToMultiple",
       "address": "0060e2e0",
       "lines": [
@@ -303,27 +278,6 @@
           "Stack[0x4]:4"
         ]
       ]
-    },
-    {
-      "name": "UnlinkAll",
-      "address": "0060e820",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0060e820"
-        }
-      ],
-      "namespace": "TSExplicitList<StringEntryNode, -572662307>",
-      "calledFunctions": [
-        "UnlinkAll"
-      ],
-      "usedTypes": [
-        "TSExplicitList<StringEntryNode, -572662307>",
-        "TSLink<StringEntryNode>",
-        "TSLink<StringEntryNode> *",
-        "intptr_t"
-      ],
-      "dh": "a6a623c9"
     },
     {
       "name": "CopyConstructor",
