@@ -621,41 +621,41 @@ static uint32_t STRING_CheckIfPlayerNameDoNotContainForbidenChars(char * szText,
 // Validates an incoming client join request before admitting them to a game. Checks: player name length ≤16 and language < 14, existing client name matches pPlayerName, token is valid, char class < 7, name contains no forbidden chars, then calls BattleNetServerService->fpFindPlayerToken to verify the BNet token. Calls GuardStack(1) on success, GuardStack(0) on any failure — callers treat the stack-cookie result as the admit/reject signal.
 // 1.14d mac: 001aca16
 BOOL __fastcall NET_D2GS_SERVER_IsValidChecks(int32_t nClientID, uint16_t nGameToken, uint8_t charClass, char * pPlayerName, uint32_t gameHash, char * byRef1, uint32_t * byRef2, uint8_t language, uint32_t * byRef3, uint32_t * byRef4, uint32_t * byRef5, uint32_t * byRef6, uint32_t dwParam) {
-    int32_t nCheckResult2;
-    uint32_t bNameValid;
-    int nFindTokenResult;
     char szExistingPlayerName[16];
-    BOOL bGotPlayerName = SCmd::STRING_CheckIfStringLengthDoNotExceedSize(pPlayerName, 0x10);
-    if (bGotPlayerName && language < 0xe) {
-      bGotPlayerName = Clients::NET_D2GS_SERVER_GetPlayerNameByClientId(nClientID, szExistingPlayerName);
-      if (bGotPlayerName) {
-        bGotPlayerName = Clients::CLIENTS_IsCharacterNameFree(pPlayerName, szExistingPlayerName);
-        if (bGotPlayerName) {
-          nCheckResult2 = SERVER_IsTokenValid(nGameToken);
-          if (nCheckResult2 && charClass < 7) {
-            bNameValid = STRING_CheckIfPlayerNameDoNotContainForbidenChars(pPlayerName, 0x10);
-            if (bNameValid) {
-              if (BattleNetServerService) {
-                /* FARPROC lpfn for IsBadCodePtr */ bGotPlayerName = IsBadCodePtr((FARPROC)BattleNetServerService->fpFindPlayerToken);
-                if (bGotPlayerName) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x75b);
-                  exit(-1);
-                }
+    if (!SCmd::STRING_CheckIfStringLengthDoNotExceedSize(pPlayerName, 0x10)) {
+      return 0;
+    }
+    if (language >= 0xe) {
+      return 0;
+    }
+    if (!Clients::NET_D2GS_SERVER_GetPlayerNameByClientId(nClientID, szExistingPlayerName)) {
+      return 0;
+    }
+    if (!Clients::CLIENTS_IsCharacterNameFree(pPlayerName, szExistingPlayerName)) {
+      return 0;
+    }
+    if (!SERVER_IsTokenValid(nGameToken)) {
+      return 0;
+    }
+    if (charClass >= 7) {
+      return 0;
+    }
+    if (!STRING_CheckIfPlayerNameDoNotContainForbidenChars(pPlayerName, 0x10)) {
+      return 0;
+    }
+    if (BattleNetServerService) {
+      if (IsBadCodePtr((FARPROC)BattleNetServerService->fpFindPlayerToken)) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x75b);
+        exit(-1);
+      }
 
-                /* Here is the bnetserver server asked how to see/find the players token */ nFindTokenResult = BattleNetServerService->fpFindPlayerToken(pPlayerName, gameHash, (int)nGameToken, byRef1, (uint8_t*)byRef2, (uint8_t*)byRef3, (uint8_t*)byRef4, (uint8_t*)byRef5, (uint8_t*)byRef6);
-                if (!nFindTokenResult) {
-                  return 0;
-                }
-              }
-
-              return 1;
-            }
-          }
-        }
+      /* Here is the bnetserver server asked how to see/find the players token */
+      if (!BattleNetServerService->fpFindPlayerToken(pPlayerName, gameHash, (int)nGameToken, byRef1, (uint8_t*)byRef2, (uint8_t*)byRef3, (uint8_t*)byRef4, (uint8_t*)byRef5, (uint8_t*)byRef6)) {
+        return 0;
       }
     }
 
-    return 0;
+    return 1;
 }
 
 // Tears down game completely. First clears token from global 1024-slot table (0x882d18-0x883d38) under csGameHash lock. Then frees subsystems in order: MonsterRegion, ObjectControl, QuestControl, NpcControl, all clients, all units (5 types), inactive unit lists, timer queue, party, arena. Frees all 5 acts via FreeDungeons. Finally destroys memory pool, leaves and deletes critical section. Called after 5 min idle timeout or when game empties (frames 1500-7500 with zero clients).

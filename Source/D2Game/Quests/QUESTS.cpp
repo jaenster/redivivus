@@ -1827,14 +1827,8 @@ void __fastcall QUEST_SendNpcGossipPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
     sQuestArgsBuf.pPlayer = pUnit;
     QUEST_DispatchBroadcast(true, '\x01', &sQuestArgsBuf);
     sPacket0x27Buf.nId = 0x27;
-    if (!pTarget) {
-      sPacket0x27Buf.nUnitGUID = -1;
-      sPacket0x27Buf.eUnitType = 6;
-    } else {
-      sPacket0x27Buf.nUnitGUID = pTarget->nUnitGUID;
-      sPacket0x27Buf.eUnitType = (uint8_t)pTarget->eUnitType;
-    }
-
+    sPacket0x27Buf.nUnitGUID = D2Common::Units::GetGUIDInline(pTarget);
+    sPacket0x27Buf.eUnitType = (uint8_t)D2Common::Units::GetTypeInline(pTarget);
     D2Common::Text::BuildPacket0x27Messages(pTxtMsg, &sPacket0x27Buf.nMessageCount);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x27_NpcInfo(pClient, &sPacket0x27Buf);
     D2Common::Text::STRUCT_FreeTxtMessageForPacket0x27(pTxtMsg);
