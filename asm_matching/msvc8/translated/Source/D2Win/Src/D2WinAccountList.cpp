@@ -149,7 +149,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
         return 0;
       }
 
-      int nClickedIdx = (D2WinMain::nPosX - pAccountList->sControl.dwPosX) / 0x78 + (pAccountList->sControl.dwSizeY - pAccountList->sControl.dwPosY + 4 + D2WinMain::nPosY) / 0x14 * 6;
+      int nClickedIdx = (D2WinMain::gptMouse.x - pAccountList->sControl.dwPosX) / 0x78 + (pAccountList->sControl.dwSizeY - pAccountList->sControl.dwPosY + 4 + D2WinMain::gptMouse.y) / 0x14 * 6;
       pCurEntry = pAccountList->pFirstEntry;
       nEntryIdx = 0;
       do {

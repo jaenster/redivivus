@@ -873,8 +873,8 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg)
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e6);
       exit(-1);
     }
-    int nY = pEditBox->sControl.dwSizeY - pEditBox->nInsetY - pEditBox->sControl.dwPosY + D2WinMain::nPosY; // steer-ok: folded into the call it loses MATCH
-    int nX = D2WinMain::nPosX - pEditBox->nInsetX - pEditBox->sControl.dwPosX; // steer-ok: folded into the call it loses MATCH
+    int nY = pEditBox->sControl.dwSizeY - pEditBox->nInsetY - pEditBox->sControl.dwPosY + D2WinMain::gptMouse.y; // steer-ok: folded into the call it loses MATCH
+    int nX = D2WinMain::gptMouse.x - pEditBox->nInsetX - pEditBox->sControl.dwPosX; // steer-ok: folded into the call it loses MATCH
     return D2WINEDITBOX_PlaceCaretAtPoint(pControlMsg, nX, nY);
 }
 
@@ -1775,9 +1775,9 @@ BOOL __stdcall PushFlag0x8(D2ControlMsg * pControlMsg) {
     int32_t dwErrorLineOrTick;
     OnPress pfnOnPress;
     int nMouseY;
-    nMouseY = D2WinMain::nPosY;
+    nMouseY = D2WinMain::gptMouse.y;
     int nMouseX;
-    nMouseX = D2WinMain::nPosX;
+    nMouseX = D2WinMain::gptMouse.x;
     ::D2WinEditBox* pEditBox;
     pEditBox = (::D2WinEditBox*)pControlMsg->pControl;
     if (!pEditBox) {

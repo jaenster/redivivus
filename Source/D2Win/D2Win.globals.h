@@ -23,8 +23,7 @@ struct D2WinEditBox;
 typedef LRESULT (__stdcall *WndProcB)(HWND param_1, uint32_t uMsg, uint32_t param_3, LPARAM param_4);
 
 namespace D2Win::Src::D2WinMain {
-extern int nPosX;
-extern int nPosY;
+extern POINT gptMouse;
 } // namespace D2Win::Src::D2WinMain
 
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)

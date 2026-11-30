@@ -508,7 +508,7 @@ BOOL __fastcall D2WINMAIN_GetControlVisible(struct D2ControlStrc * pControl);
 // Every control constructor sets this bit and every control Draw/Push/Key/Mouse handler skips the control while it is clear, so it is the active flag (drawn and takes input), not a disabled flag.
 // Provenance: asm 004f9740..004f9779; set at creation e.g. 005012d3 (D2WinButton), tested e.g. 005010c1 (button Push), 004fbf71 (textbox Draw).
 void __fastcall D2WINMAIN_SetControlActive(struct D2ControlStrc * pControl, BOOL bActive);
-// Tests if current mouse position (D2Client::Mouse::nPosX/Y) is inside the specified RECT using PtInRect
+// Tests if the current mouse position (gptMouse) is inside the specified RECT using PtInRect
 BOOL __stdcall D2WINMAIN_TestMouseInRect(RECT * pRect);
 void __stdcall RENDERER_DrawOutOfGameScene();
 // Sets gbCursorVisible cursor visibility flag
@@ -614,6 +614,5 @@ void __fastcall D2WINTIMER_SetRepeating(::D2WinTimer * pTimer);
 
 // Globals
 namespace D2Win::Src::D2WinMain {
-extern int nPosX;
-extern int nPosY;
+extern POINT gptMouse;
 } // namespace D2Win::Src::D2WinMain

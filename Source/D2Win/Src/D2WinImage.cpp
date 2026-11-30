@@ -314,8 +314,8 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
 
     uint32_t dwState = pImage->sControl.dwState;
     if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
-      const int nRelMouseY = pImage->sControl.dwSizeY - pImage->sControl.dwPosY + D2WinMain::nPosY;
-      const int nRelMouseX = D2WinMain::nPosX - pImage->sControl.dwPosX;
+      const int nRelMouseY = pImage->sControl.dwSizeY - pImage->sControl.dwPosY + D2WinMain::gptMouse.y;
+      const int nRelMouseX = D2WinMain::gptMouse.x - pImage->sControl.dwPosX;
       const D2WinImageHitArea* pHitAreaTable = pImage->pHitAreas;
       if (pHitAreaTable) {
         for (int nHitAreaIdx = 0; pHitAreaTable[nHitAreaIdx].pfnOnHit; ++nHitAreaIdx) {
