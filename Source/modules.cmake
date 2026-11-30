@@ -131,6 +131,7 @@ set(D2_MODULE_Storm_UNITS
     Source/Storm/Source/SErr.cpp  # 0041c0e0, 9 runs
     Source/Storm/WindowHandle.cpp  # 0041c2a0, 8 runs
     Source/Storm/Source/SComp.cpp  # 0041c3d0, 10 runs
+    Source/Storm/Source/SMemOps.cpp  # 0041d200, 1 run
     Source/Storm/Source/SSignature.cpp  # 0041d320, 4 runs
     Source/Storm/Source/SLog.cpp  # 0041fa40, 1 run
     Source/Storm/StormRoot.cpp  # 00420290, 1 run
@@ -857,7 +858,9 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/Drlg/TileSub.cpp  # 0066f990, 3 runs
     Source/D2Common/Drlg/Maze.cpp  # 00670880, 1 run
     Source/D2Common/Drlg/OutPlace.cpp  # 006755c0, 4 runs
-    Source/D2Common/Drlg/Path.cpp  # 00678b10, 1 run
+    Source/D2Common/Drlg/Path.cpp  # 00678b10, 2 runs
+    Source/D2Common/Drlg/PathMisc.cpp  # 00678f70, 1 run
+    Source/D2Common/Drlg/IDAstar.cpp  # 0067a550, 1 run
     Source/D2Common/Path/PathWF.cpp  # 0067bbf0, 1 run
     Source/D2Common/Drlg/DrlgVer.cpp  # 0067cdd0, 1 run
     Source/D2Common/Drlg/OutRoom.cpp  # 0067d610, 1 run
@@ -888,6 +891,7 @@ set(D2_MODULE_D2Direct3D_UNITS
     Source/D2Direct3D/Src/d3dCore.cpp  # 006b4fd0, 1 run
     Source/D2Direct3D/Src/d3dSprite.cpp  # 006b5b10, 1 run
     Source/D2Direct3D/Src/d3dEngine.cpp  # 006b72a0, 1 run
+    Source/D2Direct3D/Src/d3dWall.cpp  # 006b7f20, 1 run
     Source/D2Direct3D/Src/d3dSmack.cpp  # 006b9a10, 1 run
     Source/D2Direct3D/Src/d3dTextureCache.cpp  # 006ba420, 1 run
     Source/D2Direct3D/Src/d3dSubtileCache.cpp  # 006ba9a0, 1 run

@@ -1,0 +1,159 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/Storm/Source/SMemOps.cpp",
+  "functions": [
+    {
+      "name": "SMemCmp",
+      "address": "0041d200",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0041d200"
+        }
+      ],
+      "namespace": "Storm::Source::SMem",
+      "calledFunctions": [
+        "SMemCmp"
+      ],
+      "usedTypes": [
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "281705d4",
+      "paramStorage": [
+        [
+          "pLeft",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pRight",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nLength",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SMemCopy",
+      "address": "0041d2a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0041d2a0"
+        }
+      ],
+      "namespace": "Storm::Source::SMem",
+      "calledFunctions": [
+        "SMemCopy",
+        "memcpy"
+      ],
+      "dh": "eed7332d",
+      "paramStorage": [
+        [
+          "_Dst",
+          "Stack[0x4]:4"
+        ],
+        [
+          "_Src",
+          "Stack[0x8]:4"
+        ],
+        [
+          "_Size",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SMemFill",
+      "address": "0041d2c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0041d2c0"
+        }
+      ],
+      "namespace": "Storm::Source::SMem",
+      "calledFunctions": [
+        "SMemFill",
+        "memset"
+      ],
+      "usedTypes": [
+        "uint8_t"
+      ],
+      "dh": "070a07f0",
+      "paramStorage": [
+        [
+          "pMemory",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nSize",
+          "Stack[0x8]:4"
+        ],
+        [
+          "bValue",
+          "Stack[0xc]:1"
+        ]
+      ]
+    },
+    {
+      "name": "SMemMove",
+      "address": "0041d2e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0041d2e0"
+        }
+      ],
+      "namespace": "Storm::Source::SMem",
+      "calledFunctions": [
+        "SMemMove",
+        "memmove"
+      ],
+      "dh": "293531d9",
+      "paramStorage": [
+        [
+          "pDest",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pSrc",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nSize",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SMemZero",
+      "address": "0041d300",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0041d300"
+        }
+      ],
+      "namespace": "Storm::Source::SMem",
+      "calledFunctions": [
+        "SMemZero",
+        "memset"
+      ],
+      "dh": "c44eb7f3",
+      "paramStorage": [
+        [
+          "pMemory",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nSize",
+          "Stack[0x8]:4"
+        ]
+      ]
+    }
+  ]
+}

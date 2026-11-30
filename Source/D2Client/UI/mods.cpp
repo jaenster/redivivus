@@ -135,44 +135,6 @@ static D2SkillChargeDescStrc gaSkillChargeDescTable[6] = {
         /* .nDescVal = */ 0x2
     }
 }; D2_STATIC_GUARD(gaSkillChargeDescTable, "gaSkillChargeDescTable");
-D2SkillDescDamageFunc gapSkillDamageDescFuncTable[36] = {
-    nullptr,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgType1,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgBasic,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgAuraElem,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgDualWield,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgElem2H,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgElemental,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgWithElem,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgPoisonRange,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgBow,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgThrow,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgKick,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgFist,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgSimple,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgTrap,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgConversion,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgSummon,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgProgressive,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgProgElem,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgType3,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgType2,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgAura,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgComplex,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgRanged,
-    &D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgElem2HAlt,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr,
-    nullptr
-}; D2_GLOBAL_GUARD(gapSkillDamageDescFuncTable, "gapSkillDamageDescFuncTable");
 
 
 
