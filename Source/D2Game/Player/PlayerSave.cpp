@@ -1382,7 +1382,7 @@ int __fastcall _oldSaveGameLoadingPart3(D2UnitStrc * pUnit, uint32_t * pdwSaveDa
     int nDiffIndex = 0;
     D2WaypointStrc** ppWaypoint = pPlayerData->pWaypoint;
     D2SaveWaypointListStrc* pWaypointBits = &aWaypointBlock.pActWaypoints;
-    while ((wWaypointVersion = pWaypointBits->pWaypoints[0].pWaypoints.nSignature , wWaypointVersion == 0x102 || wWaypointVersion == 0x101) || !wWaypointVersion) {
+    while ((wWaypointVersion = pWaypointBits->pWaypoints[0].nSignature , wWaypointVersion == 0x102 || wWaypointVersion == 0x101) || !wWaypointVersion) {
       D2Common::Waypoints::CopyWaypointBits(*ppWaypoint, (uint8_t*)pWaypointBits);
       nDiffIndex++;
       ppWaypoint++;
