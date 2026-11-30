@@ -1519,9 +1519,10 @@ int32_t __fastcall STATLIST_CalcCombinedStatValue(D2StatListExStrc * pStatList, 
             }
 
             nRelatedStatVal = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)wBaseStat << 0x10);
+            nApplyResult3 = nRelatedStatVal - nApplyResult3;
             pOpRelation = pOpRelationSaved;
-            if (nRelatedStatVal - nApplyResult3) {
-              nCombinedValue += (uint32_t)pCharStatsTxt->ManaPerMagic << 6 << 6;
+            if (nApplyResult3) {
+              nCombinedValue += pCharStatsTxt->ManaPerMagic * nApplyResult3 << 6;
             }
           }
         }
@@ -1546,9 +1547,9 @@ int32_t __fastcall STATLIST_CalcCombinedStatValue(D2StatListExStrc * pStatList, 
             pOpRelation = pOpRelationSaved;
             if (nApplyResult3) {
               if (eStatType == UNITSTAT_maxstamina) {
-                nCombinedValue += (uint32_t)pCharStatsTxt->StaminaPerVitality << 6 << 6;
+                nCombinedValue += pCharStatsTxt->StaminaPerVitality * nApplyResult3 << 6;
               } else {
-                nCombinedValue += (uint32_t)pCharStatsTxt->LifePerVitality << 6 << 6;
+                nCombinedValue += pCharStatsTxt->LifePerVitality * nApplyResult3 << 6;
               }
             }
           }
