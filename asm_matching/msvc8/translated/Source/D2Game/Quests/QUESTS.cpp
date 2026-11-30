@@ -1853,25 +1853,20 @@ BOOL __fastcall IsPortalFromDuriel(::SGAMEDATA * pGame, POINT * pPoint, eD2Level
 
 // 1.14d mac: 00216ad5
 BOOL __fastcall QUESTS_OpenQuestChest(D2ObjectOperateFnArg * pOperation) {
-    BOOL bCanOperate = 1;
-    if (pOperation->sArg.pVictim && pOperation->sArg.pVictim->eAnimMode.ePlayerMode != Death) {
-      bCanOperate = 0;
-    }
-
-    if (bCanOperate) {
+    if (D2Common::Units::GetAnimModeInline(pOperation->sArg.pVictim) == eD2ObjectAnimMode_ns::Neutral) {
       POINT sCoords;
       D2Common::Units::GetCoords(pOperation->sArg.pVictim, &sCoords);
       D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
       if (pObjectsTxt->Mode[1]) {
-        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, Operating);
         GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pOperation->sArg.pGame->dwGameFrame, 0, 0);
       } else {
-        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, Opened);
       }
 
-      D2UnitStrc* pObjectUnit = pOperation->sArg.pVictim;
-      if (pObjectUnit) {
-        pObjectUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+      D2UnitStrc* pObject = pOperation->sArg.pVictim;
+      if (pObject) {
+        pObject->eUnitFlags &= ~UNITFLAG_TARGETABLE;
       }
 
       return 1;
@@ -2879,7 +2874,7 @@ BOOL __fastcall Q32_CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
       for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; ++nRoomIndex) {
         for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
-          if (GetTypeInline(pIterUnit) == UNIT_MONSTER && GetClassIdInline(pIterUnit) == 0x1b2 && GetAnimModeInline(pIterUnit) == Kick) {
+          if (GetTypeInline(pIterUnit) == UNIT_MONSTER && GetClassIdInline(pIterUnit) == 0x1b2 && GetAnimModeInline(pIterUnit) == eD2MonsterAnimMode_ns::Dead) {
             return 1;
           }
         }

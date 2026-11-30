@@ -707,11 +707,7 @@ uint16_t __fastcall ITEMMOD_GetMaxAffixGroupClassic(int32_t pThis, int, D2UnitSt
     }
 
     int nPick = Seed::RollBetweenMinAndMax(D2Common::ITEMS::Items::GetItemSeed(pUnit), 0, nCandidateCount);
-    if (nPick >= nCandidateCount) {
-      return 0;
-    }
-
-    D2RareAffixCandidateStrc* pCandidate = &aCandidates[nPick];
+    D2RareAffixCandidateStrc* pCandidate = nPick < nCandidateCount ? &aCandidates[nPick] : nullptr;
     if (!pCandidate) {
       return 0;
     }
@@ -756,11 +752,7 @@ uint16_t __fastcall GetMaxToRoll(int32_t pThis, int, D2UnitStrc * pUnit) {
     }
 
     int nPick = Seed::RollBetweenMinAndMax(D2Common::ITEMS::Items::GetItemSeed(pUnit), 0, nCandidateCount);
-    if (nPick >= nCandidateCount) {
-      return 0;
-    }
-
-    D2RareAffixCandidateStrc* pCandidate = &aCandidates[nPick];
+    D2RareAffixCandidateStrc* pCandidate = nPick < nCandidateCount ? &aCandidates[nPick] : nullptr;
     if (!pCandidate) {
       return 0;
     }
