@@ -97,7 +97,10 @@ bool HasPatchArea(const void* pEntry) {
     return n == kArmNop || IsArmBranch(n);
 #else
     const uint8_t* p = (const uint8_t*)pEntry;
-    return (p[0] == 0x90 && p[1] == 0x90 && p[2] == 0x90 && p[3] == 0x90 && p[4] == 0x90) || p[0] == 0xE9;
+    // Five one-byte nops (GCC, and what RestoreEntry writes back), clang's one five-byte nop
+    // (nopl disp8(%rax,%rax,1), 0f 1f 44 00 disp8), or the jump.
+    return (p[0] == 0x90 && p[1] == 0x90 && p[2] == 0x90 && p[3] == 0x90 && p[4] == 0x90) ||
+           (p[0] == 0x0F && p[1] == 0x1F && p[2] == 0x44 && p[3] == 0x00) || p[0] == 0xE9;
 #endif
 }
 
