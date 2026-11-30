@@ -64,7 +64,7 @@ static inline void ITEM_EditItemData_eItemFlagInline(D2UnitStrc * pUnit, eD2Item
 }
 
 // GetItemQuality (00627e70) as the game inlines it: ITEM_RollSocketCount 0062bcb0.
-static inline eD2ItemQuality GetItemQualityInline(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE eD2ItemQuality GetItemQualityInline(D2UnitStrc * pUnit) {
     if (Units::GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->eQuality;
     }
@@ -97,7 +97,7 @@ static inline char ITEMS_ValidateItemQualityCodeInline(int32_t nCode, uint32_t n
     return (char)nPacked;
 }
 // GetMagicSuffix as the game inlines it: GetItemColor 0062c100.
-static inline uint16_t GetMagicSuffixInline(D2UnitStrc * pUnit, int nIndex) {
+static D2_FORCEINLINE uint16_t GetMagicSuffixInline(D2UnitStrc * pUnit, int nIndex) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->wMagicSuffix[nIndex];
     }
@@ -105,7 +105,7 @@ static inline uint16_t GetMagicSuffixInline(D2UnitStrc * pUnit, int nIndex) {
     return 0;
 }
 
-static inline int16_t GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex) {
+static D2_FORCEINLINE int16_t GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->wMagicPrefix[nIndex];
     }
@@ -122,7 +122,7 @@ static inline uint16_t GetAutoMagicInline(D2UnitStrc * pUnit) {
 }
 
 // ITEMS_WriteClampedValueToBitBuffer (0062af50) as the game inlines it at the call sites with a constant width.
-static inline void ITEMS_WriteClampedValueToBitBufferInline(int32_t nBits, uint32_t nValue, D2BitBufferStrc * pBitBuffer) {
+static D2_FORCEINLINE void ITEMS_WriteClampedValueToBitBufferInline(int32_t nBits, uint32_t nValue, D2BitBufferStrc * pBitBuffer) {
     if (nBits != 32) {
       nValue = min(max(nValue, 0), (1 << D2_SHIFT_COUNT(nBits)) - 1); // steer-ok: windef.h min/max macros
     }
@@ -146,7 +146,7 @@ static inline eInventoryPage ITEM_GetContainingInventoryPageInline(D2UnitStrc * 
     return INVPAGE_None;
 }
 
-static inline eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->dwItemFlags;
     }
@@ -154,7 +154,7 @@ static inline eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc * pUnit)
     return 0;
 }
 
-static inline char * ITEM_GetItemData_szPlayerNameInline(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE char * ITEM_GetItemData_szPlayerNameInline(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->szPlayerName;
     }
@@ -162,12 +162,56 @@ static inline char * ITEM_GetItemData_szPlayerNameInline(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-static inline uint8_t ITEM_GetItemData_nEarLevelInline(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE uint8_t ITEM_GetItemData_nEarLevelInline(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->nEarLevel;
     }
 
     return 1;
+}
+
+// The item-data getters SerializeComplexItem (0062fff0) expands: ITEM_GetItemData_wItemVersion
+// (0062a670) with its three halts, ITEM_GetItemData_nItemLevel (006281e0) and
+// ITEM_GetItemData_bVariant (006283f0). The writer halts, so VC8 refuses a plain inline there;
+// these and the getters above that it expands are forced.
+static D2_FORCEINLINE uint16_t ITEM_GetItemData_wItemVersionInline(D2UnitStrc * pUnit) {
+    if (!pUnit) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1504);
+      exit(-1);
+    }
+
+    if (pUnit->eUnitType != UNIT_ITEM) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1505);
+      exit(-1);
+    }
+
+    if (!pUnit->pUnitData.pUnitDataItem) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1507);
+      exit(-1);
+    }
+
+    return pUnit->pUnitData.pUnitDataItem->wItemVersion;
+}
+
+static D2_FORCEINLINE int32_t ITEM_GetItemData_nItemLevelInline(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
+      if (pItemData->nItemLevel < 1) {
+        pItemData->nItemLevel = 1;
+      }
+
+      return pItemData->nItemLevel;
+    }
+
+    return 1;
+}
+
+static D2_FORCEINLINE uint8_t ITEM_GetItemData_bVariantInline(D2UnitStrc * pUnit) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      return pUnit->pUnitData.pUnitDataItem->bVariant;
+    }
+
+    return 0;
 }
 
 static inline D2ItemStatCostTxt * TXT_ItemStatCost_GetLineInline(eD2UnitStat eUnitStat) {
