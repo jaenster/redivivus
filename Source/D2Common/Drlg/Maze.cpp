@@ -437,7 +437,7 @@ static D2RoomExStrc * __stdcall AllocateRoomEx(D2RoomExStrc * pSourceRoom, eDrlg
 }
 
 // 1.14d mac: 0015337a
-static D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomExAndPickPreset(eDrlgDirection eDir, D2RoomExStrc * pSourceRoom, uint32_t argPresetIndex, uint32_t argVariant, int32_t argPickSource) {
+static D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomExAndPickPreset(D2RoomExStrc * pSourceRoom, eDrlgDirection eDir, uint32_t argPresetIndex, uint32_t argVariant, int32_t argPickSource) {
     int _bReplaceOk;
     bool bReplaceOk;
     D2RoomExStrc* pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pSourceRoom->pLevel, 2);
@@ -764,8 +764,8 @@ static void DRLGMAZE_PlaceAct5LavaPresets(D2DrlgLevelStrc * pLevel) {
       exit(-1);
     }
 
-    DRLGMAZE_AllocRoomExAndPickPreset(gaAct5LavaPresets[nDirection * 6 + 1], pSourceRoom, gaAct5LavaPresets[nDirection * 6], gaAct5LavaPresets[nDirection * 6 + 2], 1);
-    DRLGMAZE_AllocRoomExAndPickPreset(gaAct5LavaPresets[nDirection * 6 + 4], pSourceRoom, gaAct5LavaPresets[nDirection * 6 + 3], gaAct5LavaPresets[nDirection * 6 + 5], 1);
+    DRLGMAZE_AllocRoomExAndPickPreset(pSourceRoom, gaAct5LavaPresets[nDirection * 6 + 1], gaAct5LavaPresets[nDirection * 6], gaAct5LavaPresets[nDirection * 6 + 2], 1);
+    DRLGMAZE_AllocRoomExAndPickPreset(pSourceRoom, gaAct5LavaPresets[nDirection * 6 + 4], gaAct5LavaPresets[nDirection * 6 + 3], gaAct5LavaPresets[nDirection * 6 + 5], 1);
     DRLGMAZE_ExpandRoomsWithPresets(pLevel, 0x344, nullptr);
 }
 
@@ -2136,7 +2136,7 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
         DRLGMAZE_PickRoomPreset(pNewRoom, 1);
       }
 
-      DRLGMAZE_AllocRoomExAndPickPreset(DIRECTION_SOUTHEAST, pNewRoom, 0x14d, 0, 1);
+      DRLGMAZE_AllocRoomExAndPickPreset(pNewRoom, DIRECTION_SOUTHEAST, 0x14d, 0, 1);
       pNewRoom = DRLGMAZE_FindRightMostRoom(pDrlgLevelStrc);
       pTempRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pNewRoom->pLevel, 2);
       pLvlData = pTempRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
@@ -2170,7 +2170,7 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
         DRLGMAZE_PickRoomPreset(pNewRoom, 1);
       }
 
-      pNewRoom = DRLGMAZE_AllocRoomExAndPickPreset(eDir, pNewRoom, 0x150, 0, 1);
+      pNewRoom = DRLGMAZE_AllocRoomExAndPickPreset(pNewRoom, eDir, 0x150, 0, 1);
       pRoomEx = DrlgRoom::DRLGROOMEX_AllocRoomEx(pNewRoom->pLevel, 2);
       pLvlData = pRoomEx->pLevel->pDrlgLevelData.pTxtLvlMaze;
       pRoomEx->sCoords.WorldSize.x = pLvlData->SizeX;
@@ -3021,7 +3021,7 @@ static void __stdcall DRLGMAZE_GenerateBarracksLayout(D2DrlgLevelStrc * pDrlgLev
     switch (nJailExitVariant) {
       case 0:
         {
-          pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(DIRECTION_SOUTHWEST, pJailRoom, 0xa7, 0, 1);
+          pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHWEST, 0xa7, 0, 1);
           DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pBarracksLevel, DIRECTION_SOUTHWEST, 0);
           nOffsetX -= pConnectorRoom->sCoords.WorldPosition.x + pLvlMazeTxt->SizeX;
           nOffsetY += pBarracksLevel->sCoordinatesAndSize.WorldSize.y / 2 - pConnectorRoom->sCoords.WorldPosition.y;
@@ -3029,7 +3029,7 @@ static void __stdcall DRLGMAZE_GenerateBarracksLayout(D2DrlgLevelStrc * pDrlgLev
         }
       case 1:
         {
-          pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(DIRECTION_NORTHWEST, pJailRoom, 0xa7, 1, 1);
+          pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_NORTHWEST, 0xa7, 1, 1);
           DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pBarracksLevel, DIRECTION_NORTHWEST, 0);
           nOffsetX = nOffsetX - 6 + (pBarracksLevel->sCoordinatesAndSize.WorldSize.x / 2 - pConnectorRoom->sCoords.WorldPosition.x);
           nOffsetY -= pConnectorRoom->sCoords.WorldPosition.y + pLvlMazeTxt->SizeY;
@@ -3037,7 +3037,7 @@ static void __stdcall DRLGMAZE_GenerateBarracksLayout(D2DrlgLevelStrc * pDrlgLev
         }
       case 2:
         {
-          pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(DIRECTION_SOUTHEAST, pJailRoom, 0xa7, 2, 1);
+          pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHEAST, 0xa7, 2, 1);
           DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pBarracksLevel, DIRECTION_SOUTHEAST, 0);
           nOffsetX += pBarracksLevel->sCoordinatesAndSize.WorldSize.x - pConnectorRoom->sCoords.WorldPosition.x;
           nOffsetY = nOffsetY + 1 + (pBarracksLevel->sCoordinatesAndSize.WorldSize.y / 2 - pConnectorRoom->sCoords.WorldPosition.y);
@@ -3098,9 +3098,9 @@ static void DRLGMAZE_GenerateRiverOfFlames(D2DrlgLevelStrc * pDrlgLevelStrc) {
 
     D2DrlgLevelStrc* pChaosLevel = GetLevelAndAlloc(pDrlgLevelStrc->pDrlg, 0x6c);
     D2RoomExStrc* pNewRoom = DRLGMAZE_FindBottomMostRoom(pDrlgLevelStrc);
-    DRLGMAZE_AllocRoomExAndPickPreset(DIRECTION_NORTHWEST, pNewRoom, 0x354, -1, 1);
+    DRLGMAZE_AllocRoomExAndPickPreset(pNewRoom, DIRECTION_NORTHWEST, 0x354, -1, 1);
     pNewRoom = DRLGMAZE_FindTopMostRoom(pDrlgLevelStrc);
-    pNewRoom = DRLGMAZE_AllocRoomExAndPickPreset(DIRECTION_NORTHEAST, pNewRoom, 0x357, -1, 1);
+    pNewRoom = DRLGMAZE_AllocRoomExAndPickPreset(pNewRoom, DIRECTION_NORTHEAST, 0x357, -1, 1);
     D2RoomExStrc* pRoomEx = DrlgRoom::DRLGROOMEX_AllocRoomEx(pNewRoom->pLevel, 2);
     D2LvlMazeTxt* pLvlMazeTxt = pRoomEx->pLevel->pDrlgLevelData.pTxtLvlMaze;
     pRoomEx->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
