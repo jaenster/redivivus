@@ -4,75 +4,75 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13209 = &QSSOCKET_SetCallbackHandler1; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13210 = &NET_MCP_CLIENT_SendPacketToSafesocket; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13211 = &QSSOCKET_SendWithTimeout; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13212 = &ReadBytesFromSocket; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13213 = &ProcessReceivedData; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13214 = &QSSOCKET_SetCallbackHandler2; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13215 = &QSSOCKET_BlockSocket; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13216 = &CloseSocket; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13217 = &ReceiveLoopCallback; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13218 = &QSSOCKET_ThreadEntryPoint; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13219 = &NET_MCP_CLIENT_CreateConnectionThread; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13207 = &QSSOCKET_SetCallbackHandler1; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13208 = &NET_MCP_CLIENT_SendPacketToSafesocket; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13209 = &QSSOCKET_SendWithTimeout; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13210 = &ReadBytesFromSocket; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13211 = &ProcessReceivedData; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13212 = &QSSOCKET_SetCallbackHandler2; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13213 = &QSSOCKET_BlockSocket; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13214 = &CloseSocket; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13215 = &ReceiveLoopCallback; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13216 = &QSSOCKET_ThreadEntryPoint; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13217 = &NET_MCP_CLIENT_CreateConnectionThread; }
 #if !D2_MAC_CARBON
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13220 = &QSSOCKET_Initialize; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13218 = &QSSOCKET_Initialize; }
 #endif
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13221 = &D2QSSOCKET_BlockSocketIfValid; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13222 = &STRUCT_D2QSSocket_Init; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13223 = &FreeD2QSSocket; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13224 = &QSSOCKET_WaitForEvent; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13225 = &NET_D2QSocket_GetSafesock; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13226 = &QSSOCKET_SignalEvent; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13227 = &NET_MCP_CLIENT_SendPacketToQSocket; }
-namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13228 = &NET_MCP_CLIENT_Send; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13219 = &D2QSSOCKET_BlockSocketIfValid; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13220 = &STRUCT_D2QSSocket_Init; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13221 = &FreeD2QSSocket; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13222 = &QSSOCKET_WaitForEvent; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13223 = &NET_D2QSocket_GetSafesock; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13224 = &QSSOCKET_SignalEvent; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13225 = &NET_MCP_CLIENT_SendPacketToQSocket; }
+namespace Fog::Src::D2QSSocket { constexpr auto d2lua_ov_13226 = &NET_MCP_CLIENT_Send; }
 
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_SetCallbackHandler1", ::Fog::Src::D2QSSocket::d2lua_ov_13209, "vppp");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.NET_MCP_CLIENT_SendPacketToSafesocket", ::Fog::Src::D2QSSocket::d2lua_ov_13210, "nppn");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_SendWithTimeout", ::Fog::Src::D2QSSocket::d2lua_ov_13211, "nppn");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.ReadBytesFromSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13212, "nppn");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.ProcessReceivedData", ::Fog::Src::D2QSSocket::d2lua_ov_13213, "nppn");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_SetCallbackHandler2", ::Fog::Src::D2QSSocket::d2lua_ov_13214, "vpnnn");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_BlockSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13215, "vp");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.CloseSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13216, "vp");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.ReceiveLoopCallback", ::Fog::Src::D2QSSocket::d2lua_ov_13217, "np");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_ThreadEntryPoint", ::Fog::Src::D2QSSocket::d2lua_ov_13218, "np");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.NET_MCP_CLIENT_CreateConnectionThread", ::Fog::Src::D2QSSocket::d2lua_ov_13219, "vp");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_SetCallbackHandler1", ::Fog::Src::D2QSSocket::d2lua_ov_13207, "vppp");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.NET_MCP_CLIENT_SendPacketToSafesocket", ::Fog::Src::D2QSSocket::d2lua_ov_13208, "nppn");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_SendWithTimeout", ::Fog::Src::D2QSSocket::d2lua_ov_13209, "nppn");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.ReadBytesFromSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13210, "nppn");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.ProcessReceivedData", ::Fog::Src::D2QSSocket::d2lua_ov_13211, "nppn");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_SetCallbackHandler2", ::Fog::Src::D2QSSocket::d2lua_ov_13212, "vpnnn");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_BlockSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13213, "vp");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.CloseSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13214, "vp");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.ReceiveLoopCallback", ::Fog::Src::D2QSSocket::d2lua_ov_13215, "np");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_ThreadEntryPoint", ::Fog::Src::D2QSSocket::d2lua_ov_13216, "np");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.NET_MCP_CLIENT_CreateConnectionThread", ::Fog::Src::D2QSSocket::d2lua_ov_13217, "vp");
 #if !D2_MAC_CARBON
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_Initialize", ::Fog::Src::D2QSSocket::d2lua_ov_13220, "pp");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_Initialize", ::Fog::Src::D2QSSocket::d2lua_ov_13218, "pp");
 #endif
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.D2QSSOCKET_BlockSocketIfValid", ::Fog::Src::D2QSSocket::d2lua_ov_13221, "vp");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.STRUCT_D2QSSocket_Init", ::Fog::Src::D2QSSocket::d2lua_ov_13222, "ppnp");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.FreeD2QSSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13223, "vp");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_WaitForEvent", ::Fog::Src::D2QSSocket::d2lua_ov_13224, "npn");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.NET_D2QSocket_GetSafesock", ::Fog::Src::D2QSSocket::d2lua_ov_13225, "pp");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_SignalEvent", ::Fog::Src::D2QSSocket::d2lua_ov_13226, "vp");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.NET_MCP_CLIENT_SendPacketToQSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13227, "nppn");
-D2LUA_OV_CHECK("Fog.Src.D2QSSocket.NET_MCP_CLIENT_Send", ::Fog::Src::D2QSSocket::d2lua_ov_13228, "nppn");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.D2QSSOCKET_BlockSocketIfValid", ::Fog::Src::D2QSSocket::d2lua_ov_13219, "vp");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.STRUCT_D2QSSocket_Init", ::Fog::Src::D2QSSocket::d2lua_ov_13220, "ppnp");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.FreeD2QSSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13221, "vp");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_WaitForEvent", ::Fog::Src::D2QSSocket::d2lua_ov_13222, "npn");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.NET_D2QSocket_GetSafesock", ::Fog::Src::D2QSSocket::d2lua_ov_13223, "pp");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.QSSOCKET_SignalEvent", ::Fog::Src::D2QSSocket::d2lua_ov_13224, "vp");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.NET_MCP_CLIENT_SendPacketToQSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13225, "nppn");
+D2LUA_OV_CHECK("Fog.Src.D2QSSocket.NET_MCP_CLIENT_Send", ::Fog::Src::D2QSSocket::d2lua_ov_13226, "nppn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13209, "Fog.Src.D2QSSocket.QSSOCKET_SetCallbackHandler1", ::Fog::Src::D2QSSocket::d2lua_ov_13209, 6, "vppp", "D2QSSocketStrc|void|void"),
-    D2LUA_OV(13210, "Fog.Src.D2QSSocket.NET_MCP_CLIENT_SendPacketToSafesocket", ::Fog::Src::D2QSSocket::d2lua_ov_13210, 6, "nppn", "D2NetDataStrc|char"),
-    D2LUA_OV(13211, "Fog.Src.D2QSSocket.QSSOCKET_SendWithTimeout", ::Fog::Src::D2QSSocket::d2lua_ov_13211, 6, "nppn", "D2QSSocketStrc|char"),
-    D2LUA_OV(13212, "Fog.Src.D2QSSocket.ReadBytesFromSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13212, 6, "nppn", "D2QSSocketStrc|char"),
-    D2LUA_OV(13213, "Fog.Src.D2QSSocket.ProcessReceivedData", ::Fog::Src::D2QSSocket::d2lua_ov_13213, 6, "nppn", "D2QSSocketStrc|void"),
-    D2LUA_OV(13214, "Fog.Src.D2QSSocket.QSSOCKET_SetCallbackHandler2", ::Fog::Src::D2QSSocket::d2lua_ov_13214, 6, "vpnnn", "D2QSSocketStrc"),
-    D2LUA_OV(13215, "Fog.Src.D2QSSocket.QSSOCKET_BlockSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13215, 6, "vp", "D2QSSocketStrc"),
-    D2LUA_OV(13216, "Fog.Src.D2QSSocket.CloseSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13216, 6, "vp", "D2QSSocketStrc"),
-    D2LUA_OV(13217, "Fog.Src.D2QSSocket.ReceiveLoopCallback", ::Fog::Src::D2QSSocket::d2lua_ov_13217, 6, "np", "D2QSSocketStrc"),
-    D2LUA_OV(13218, "Fog.Src.D2QSSocket.QSSOCKET_ThreadEntryPoint", ::Fog::Src::D2QSSocket::d2lua_ov_13218, 6, "np", "D2QSSocketStrc"),
-    D2LUA_OV(13219, "Fog.Src.D2QSSocket.NET_MCP_CLIENT_CreateConnectionThread", ::Fog::Src::D2QSSocket::d2lua_ov_13219, 6, "vp", "D2QSSocketStrc"),
+    D2LUA_OV(13207, "Fog.Src.D2QSSocket.QSSOCKET_SetCallbackHandler1", ::Fog::Src::D2QSSocket::d2lua_ov_13207, 6, "vppp", "D2QSSocketStrc|void|void"),
+    D2LUA_OV(13208, "Fog.Src.D2QSSocket.NET_MCP_CLIENT_SendPacketToSafesocket", ::Fog::Src::D2QSSocket::d2lua_ov_13208, 6, "nppn", "D2NetDataStrc|char"),
+    D2LUA_OV(13209, "Fog.Src.D2QSSocket.QSSOCKET_SendWithTimeout", ::Fog::Src::D2QSSocket::d2lua_ov_13209, 6, "nppn", "D2QSSocketStrc|char"),
+    D2LUA_OV(13210, "Fog.Src.D2QSSocket.ReadBytesFromSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13210, 6, "nppn", "D2QSSocketStrc|char"),
+    D2LUA_OV(13211, "Fog.Src.D2QSSocket.ProcessReceivedData", ::Fog::Src::D2QSSocket::d2lua_ov_13211, 6, "nppn", "D2QSSocketStrc|void"),
+    D2LUA_OV(13212, "Fog.Src.D2QSSocket.QSSOCKET_SetCallbackHandler2", ::Fog::Src::D2QSSocket::d2lua_ov_13212, 6, "vpnnn", "D2QSSocketStrc"),
+    D2LUA_OV(13213, "Fog.Src.D2QSSocket.QSSOCKET_BlockSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13213, 6, "vp", "D2QSSocketStrc"),
+    D2LUA_OV(13214, "Fog.Src.D2QSSocket.CloseSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13214, 6, "vp", "D2QSSocketStrc"),
+    D2LUA_OV(13215, "Fog.Src.D2QSSocket.ReceiveLoopCallback", ::Fog::Src::D2QSSocket::d2lua_ov_13215, 6, "np", "D2QSSocketStrc"),
+    D2LUA_OV(13216, "Fog.Src.D2QSSocket.QSSOCKET_ThreadEntryPoint", ::Fog::Src::D2QSSocket::d2lua_ov_13216, 6, "np", "D2QSSocketStrc"),
+    D2LUA_OV(13217, "Fog.Src.D2QSSocket.NET_MCP_CLIENT_CreateConnectionThread", ::Fog::Src::D2QSSocket::d2lua_ov_13217, 6, "vp", "D2QSSocketStrc"),
 #if !D2_MAC_CARBON
-    D2LUA_OV(13220, "Fog.Src.D2QSSocket.QSSOCKET_Initialize", ::Fog::Src::D2QSSocket::d2lua_ov_13220, 6, "pp", "HANDLE|D2QSSocketStrc"),
+    D2LUA_OV(13218, "Fog.Src.D2QSSocket.QSSOCKET_Initialize", ::Fog::Src::D2QSSocket::d2lua_ov_13218, 6, "pp", "HANDLE|D2QSSocketStrc"),
 #endif
-    D2LUA_OV(13221, "Fog.Src.D2QSSocket.D2QSSOCKET_BlockSocketIfValid", ::Fog::Src::D2QSSocket::d2lua_ov_13221, 6, "vp", "D2QSSocketStrc"),
-    D2LUA_OV(13222, "Fog.Src.D2QSSocket.STRUCT_D2QSSocket_Init", ::Fog::Src::D2QSSocket::d2lua_ov_13222, 6, "ppnp", "D2QSSocketStrc|char|char"),
-    D2LUA_OV(13223, "Fog.Src.D2QSSocket.FreeD2QSSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13223, 6, "vp", "D2QSSocketStrc"),
-    D2LUA_OV(13224, "Fog.Src.D2QSSocket.QSSOCKET_WaitForEvent", ::Fog::Src::D2QSSocket::d2lua_ov_13224, 6, "npn", "D2QSSocketStrc"),
-    D2LUA_OV(13225, "Fog.Src.D2QSSocket.NET_D2QSocket_GetSafesock", ::Fog::Src::D2QSSocket::d2lua_ov_13225, 6, "pp", "D2NetDataStrc|D2QSSocketStrc"),
-    D2LUA_OV(13226, "Fog.Src.D2QSSocket.QSSOCKET_SignalEvent", ::Fog::Src::D2QSSocket::d2lua_ov_13226, 6, "vp", "D2QSSocketStrc"),
-    D2LUA_OV(13227, "Fog.Src.D2QSSocket.NET_MCP_CLIENT_SendPacketToQSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13227, 6, "nppn", "D2QSSocketStrc|char"),
-    D2LUA_OV(13228, "Fog.Src.D2QSSocket.NET_MCP_CLIENT_Send", ::Fog::Src::D2QSSocket::d2lua_ov_13228, 6, "nppn", "D2QSSocketStrc|char"),
+    D2LUA_OV(13219, "Fog.Src.D2QSSocket.D2QSSOCKET_BlockSocketIfValid", ::Fog::Src::D2QSSocket::d2lua_ov_13219, 6, "vp", "D2QSSocketStrc"),
+    D2LUA_OV(13220, "Fog.Src.D2QSSocket.STRUCT_D2QSSocket_Init", ::Fog::Src::D2QSSocket::d2lua_ov_13220, 6, "ppnp", "D2QSSocketStrc|char|char"),
+    D2LUA_OV(13221, "Fog.Src.D2QSSocket.FreeD2QSSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13221, 6, "vp", "D2QSSocketStrc"),
+    D2LUA_OV(13222, "Fog.Src.D2QSSocket.QSSOCKET_WaitForEvent", ::Fog::Src::D2QSSocket::d2lua_ov_13222, 6, "npn", "D2QSSocketStrc"),
+    D2LUA_OV(13223, "Fog.Src.D2QSSocket.NET_D2QSocket_GetSafesock", ::Fog::Src::D2QSSocket::d2lua_ov_13223, 6, "pp", "D2NetDataStrc|D2QSSocketStrc"),
+    D2LUA_OV(13224, "Fog.Src.D2QSSocket.QSSOCKET_SignalEvent", ::Fog::Src::D2QSSocket::d2lua_ov_13224, 6, "vp", "D2QSSocketStrc"),
+    D2LUA_OV(13225, "Fog.Src.D2QSSocket.NET_MCP_CLIENT_SendPacketToQSocket", ::Fog::Src::D2QSSocket::d2lua_ov_13225, 6, "nppn", "D2QSSocketStrc|char"),
+    D2LUA_OV(13226, "Fog.Src.D2QSSocket.NET_MCP_CLIENT_Send", ::Fog::Src::D2QSSocket::d2lua_ov_13226, 6, "nppn", "D2QSSocketStrc|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_D2QSSocket = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

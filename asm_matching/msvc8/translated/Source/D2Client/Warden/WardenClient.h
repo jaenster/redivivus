@@ -17,34 +17,6 @@
 // Forward declarations
 struct D2WardenModuleObjectStrc;
 struct WardenClient;
-#ifndef RECON_FPTD_WardenClient_AllocateMemory
-#define RECON_FPTD_WardenClient_AllocateMemory
-typedef void * (__fastcall *WardenClient_AllocateMemory)(::WardenClient * pThis, int, uint32_t nSize);
-#endif
-#ifndef RECON_FPTD_WardenClient_CheckModule
-#define RECON_FPTD_WardenClient_CheckModule
-typedef bool (__fastcall *WardenClient_CheckModule)(::WardenClient * pThis, int, uint8_t * pModuleHash, void * pRc4Key);
-#endif
-#ifndef RECON_FPTD_WardenClient_FreeMemory
-#define RECON_FPTD_WardenClient_FreeMemory
-typedef void (__fastcall *WardenClient_FreeMemory)(::WardenClient * pThis, int, void * pMem);
-#endif
-#ifndef RECON_FPTD_WardenClient_GetRC4Data
-#define RECON_FPTD_WardenClient_GetRC4Data
-typedef bool (__fastcall *WardenClient_GetRC4Data)(::WardenClient * pThis, int, void * pDest, uint32_t * pnSize);
-#endif
-#ifndef RECON_FPTD_WardenClient_LoadModule
-#define RECON_FPTD_WardenClient_LoadModule
-typedef void (__fastcall *WardenClient_LoadModule)(::WardenClient * pThis, int, uint8_t * pModuleHash, void * pData, uint32_t nSize);
-#endif
-#ifndef RECON_FPTD_WardenClient_SendPacket
-#define RECON_FPTD_WardenClient_SendPacket
-typedef void (__fastcall *WardenClient_SendPacket)(::WardenClient * pThis, int, void * pData, uint32_t nLen);
-#endif
-#ifndef RECON_FPTD_WardenClient_SetRC4Data
-#define RECON_FPTD_WardenClient_SetRC4Data
-typedef void (__fastcall *WardenClient_SetRC4Data)(::WardenClient * pThis, int, void * pData, uint32_t nSize);
-#endif
 #ifndef RECON_FPTD_fpWardenGenerateRC4Keys
 #define RECON_FPTD_fpWardenGenerateRC4Keys
 typedef void (__fastcall *fpWardenGenerateRC4Keys)(struct D2WardenModuleObjectStrc * pThis, int, void * pSeed, uint32_t nSeedLen);
@@ -104,44 +76,10 @@ struct D2WardenModuleStrc {
 };
 
 #endif // D2_DEFINED_D2WardenModuleStrc
-#ifndef D2_DEFINED_WardenClientVtable
-#define D2_DEFINED_WardenClientVtable
-struct WardenClientVtable {
-    /* 0x00 */ void (__fastcall *SendPacket)(::WardenClient *, int, void *, uint32_t);
-    /* 0x04 */ bool (__fastcall *CheckModule)(::WardenClient *, int, uint8_t *, void *);
-    /* 0x08 */ void (__fastcall *LoadModule)(::WardenClient *, int, uint8_t *, void *, uint32_t);
-    /* 0x0C */ void * (__fastcall *AllocateMemory)(::WardenClient *, int, uint32_t);
-    /* 0x10 */ void (__fastcall *FreeMemory)(::WardenClient *, int, void *);
-    /* 0x14 */ void (__fastcall *SetRC4Data)(::WardenClient *, int, void *, uint32_t);
-    /* 0x18 */ bool (__fastcall *GetRC4Data)(::WardenClient *, int, void *, uint32_t *);
-    /* 0x1C */ uint8_t field_0x1c;
-    /* 0x1D */ uint8_t field_0x1d;
-    /* 0x1E */ uint8_t field_0x1e;
-    /* 0x1F */ uint8_t field_0x1f;
-};
-
-#endif // D2_DEFINED_WardenClientVtable
-#ifndef D2_DEFINED_WardenClient
-#define D2_DEFINED_WardenClient
-struct WardenClient {
-    /* 0x00 */ struct WardenClientVtable * _vfptr;
-};
-
-#endif // D2_DEFINED_WardenClient
+#include "Source/D2Client/Warden/WardenClasses.h"
 namespace D2Client { namespace Warden {
 
 // Function declarations
-void __fastcall SendPacket(::WardenClient * pThis, int, void * pData, uint32_t nLen);
-bool __fastcall CheckModule(::WardenClient * pThis, int, uint8_t * pModuleHash, void * pRc4Key);
-void __fastcall LoadModule(::WardenClient * pThis, int, uint8_t * pModuleHash, void * pData, uint32_t nSize);
-// @sourcefile .\WARDEN\WardenClient.cpp
-void * __fastcall AllocateMemory(::WardenClient * pThis, int, uint32_t nSize);
-// @sourcefile .\WARDEN\WardenClient.cpp
-void __fastcall FreeMemory(::WardenClient * pThis, int, void * pMem);
-// @sourcefile .\WARDEN\WardenClient.cpp
-void __fastcall SetRC4Data(::WardenClient * pThis, int, void * pData, uint32_t nSize);
-// @sourcefile .\WARDEN\WardenClient.cpp
-bool __fastcall GetRC4Data(::WardenClient * pThis, int, void * pDest, uint32_t * pnSize);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __fastcall WARDEN_RC4Decrypt(struct D2RC4StateStrc * pState, int, uint8_t * pData, uint32_t nLen);
@@ -153,7 +91,6 @@ void __fastcall WARDEN_CbFreeModuleStruct(void * pModuleStruct);
 // @sourcefile .\WARDEN\WardenClient.cpp
 struct D2WardenModuleStrc * __fastcall WARDEN_DestroyModuleObject(struct D2WardenModuleStrc * ppModule, int, uint8_t bFreeStruct);
 BOOL __stdcall WARDEN_DownloadModule(char * szKey, void * pData, uint32_t nSize);
-::WardenClient * __fastcall Constructor(::WardenClient * pThis, int);
 // @sourcefile .\WARDEN\WardenClient.cpp
 void __stdcall WARDEN_UnloadActiveModule();
 // @sourcefile .\WARDEN\WardenClient.cpp

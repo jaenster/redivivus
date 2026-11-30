@@ -172,7 +172,6 @@ void ERROR_UnrecoverableInternalError_Any(eFOG_ErrorType eErrorType, uint32_t dw
 // EDI is not an argument: saved at 00408b40 PUSH EDI, then loaded from [EBP+0xc].
 void __fastcall ShowUnrecoverableErrorDialog(int32_t eErrorType, char * szText, int nLine, char * szSourceFile, va_list vaArgs);
 void __fastcall StubHook2_Unref_004095d0(int32_t nReserved);
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9bfb(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
 #endif // D2_MODULE_Fog
 // 1 internal function (defined in .cpp)
 

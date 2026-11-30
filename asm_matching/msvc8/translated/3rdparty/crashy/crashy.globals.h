@@ -19,9 +19,3 @@ namespace Fog { namespace _3rdparty { namespace crashy {
 extern uint32_t dwCurrentThreadId;
 }}} // namespace Fog::_3rdparty::crashy
 
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_crashy)
-namespace Fog { namespace _3rdparty { namespace crashy {
-// const crashy::Report::vftable
-extern void * vftable[1];
-}}} // namespace Fog::_3rdparty::crashy
-#endif // D2_MODULE_crashy

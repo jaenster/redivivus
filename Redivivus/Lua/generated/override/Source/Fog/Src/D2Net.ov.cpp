@@ -4,21 +4,21 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src::D2Net { constexpr auto d2lua_ov_13200 = &NET_SERVER_SentPacketLog_Clear; }
-namespace Fog::Src::D2Net { constexpr auto d2lua_ov_13201 = &NET_D2GS_SERVER_LogSentPacket; }
-namespace Fog::Src::D2Net { constexpr auto d2lua_ov_13202 = &NET_D2GS_SERVER_CompressPacket; }
-namespace Fog::Src::D2Net { constexpr auto d2lua_ov_13203 = &NET_D2GS_CLIENT_DecompressPacket; }
+namespace Fog::Src::D2Net { constexpr auto d2lua_ov_13198 = &NET_SERVER_SentPacketLog_Clear; }
+namespace Fog::Src::D2Net { constexpr auto d2lua_ov_13199 = &NET_D2GS_SERVER_LogSentPacket; }
+namespace Fog::Src::D2Net { constexpr auto d2lua_ov_13200 = &NET_D2GS_SERVER_CompressPacket; }
+namespace Fog::Src::D2Net { constexpr auto d2lua_ov_13201 = &NET_D2GS_CLIENT_DecompressPacket; }
 
-D2LUA_OV_CHECK("Fog.Src.D2Net.NET_SERVER_SentPacketLog_Clear", ::Fog::Src::D2Net::d2lua_ov_13200, "v");
-D2LUA_OV_CHECK("Fog.Src.D2Net.NET_D2GS_SERVER_LogSentPacket", ::Fog::Src::D2Net::d2lua_ov_13201, "vpn");
-D2LUA_OV_CHECK("Fog.Src.D2Net.NET_D2GS_SERVER_CompressPacket", ::Fog::Src::D2Net::d2lua_ov_13202, "npnpn");
-D2LUA_OV_CHECK("Fog.Src.D2Net.NET_D2GS_CLIENT_DecompressPacket", ::Fog::Src::D2Net::d2lua_ov_13203, "npnpn");
+D2LUA_OV_CHECK("Fog.Src.D2Net.NET_SERVER_SentPacketLog_Clear", ::Fog::Src::D2Net::d2lua_ov_13198, "v");
+D2LUA_OV_CHECK("Fog.Src.D2Net.NET_D2GS_SERVER_LogSentPacket", ::Fog::Src::D2Net::d2lua_ov_13199, "vpn");
+D2LUA_OV_CHECK("Fog.Src.D2Net.NET_D2GS_SERVER_CompressPacket", ::Fog::Src::D2Net::d2lua_ov_13200, "npnpn");
+D2LUA_OV_CHECK("Fog.Src.D2Net.NET_D2GS_CLIENT_DecompressPacket", ::Fog::Src::D2Net::d2lua_ov_13201, "npnpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13200, "Fog.Src.D2Net.NET_SERVER_SentPacketLog_Clear", ::Fog::Src::D2Net::d2lua_ov_13200, 6, "v", ""),
-    D2LUA_OV(13201, "Fog.Src.D2Net.NET_D2GS_SERVER_LogSentPacket", ::Fog::Src::D2Net::d2lua_ov_13201, 6, "vpn", "char"),
-    D2LUA_OV(13202, "Fog.Src.D2Net.NET_D2GS_SERVER_CompressPacket", ::Fog::Src::D2Net::d2lua_ov_13202, 6, "npnpn", "char|char"),
-    D2LUA_OV(13203, "Fog.Src.D2Net.NET_D2GS_CLIENT_DecompressPacket", ::Fog::Src::D2Net::d2lua_ov_13203, 6, "npnpn", "char|char"),
+    D2LUA_OV(13198, "Fog.Src.D2Net.NET_SERVER_SentPacketLog_Clear", ::Fog::Src::D2Net::d2lua_ov_13198, 6, "v", ""),
+    D2LUA_OV(13199, "Fog.Src.D2Net.NET_D2GS_SERVER_LogSentPacket", ::Fog::Src::D2Net::d2lua_ov_13199, 6, "vpn", "char"),
+    D2LUA_OV(13200, "Fog.Src.D2Net.NET_D2GS_SERVER_CompressPacket", ::Fog::Src::D2Net::d2lua_ov_13200, 6, "npnpn", "char|char"),
+    D2LUA_OV(13201, "Fog.Src.D2Net.NET_D2GS_CLIENT_DecompressPacket", ::Fog::Src::D2Net::d2lua_ov_13201, 6, "npnpn", "char|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_D2Net = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

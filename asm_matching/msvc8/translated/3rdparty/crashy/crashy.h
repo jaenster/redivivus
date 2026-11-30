@@ -11,42 +11,38 @@
 
 #include <cstdint>
 #include <cstddef>
+#include <cstdio>
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
 struct D2BlizzardErrorArgument;
-struct Report;
-struct ReportVtable;
 
 // Data types
 #ifndef D2_DEFINED_Report
 #define D2_DEFINED_Report
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct Report {
-    /* 0x000 */ struct ReportVtable * _vfptr;
+// crashy's crash report: the Crash.txt it writes, the folder it lives in and the files attached to
+// it. A class with a virtual destructor (RTTI .?AVReport@crashy@@, vftable 006ff984): the compiler
+// stores the vfptr and writes the scalar deleting destructor, its only slot.
+class Report {
+public:
     /* 0x004 */ FILE * pFile;
     /* 0x008 */ char szFilePath[1024];
     /* 0x408 */ char szReportDir[1024];
     /* 0x808 */ int32_t nAttachmentCount;
     /* 0x80C */ char aszAttachmentPaths[16][1024];
-}; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_Report
-#ifndef D2_DEFINED_ReportVtable
-#define D2_DEFINED_ReportVtable
-struct ReportVtable {
-    /* 0x00 */ ::Report * (__fastcall *ScalarDeletingDestructor)(::Report *, int, uint32_t);
+
+    Report();
+    virtual ~Report();
+    int8_t Open(char * szFileName);
+    int8_t Close();
+    bool IsOpen();
+    int8_t AddAttachment(char * szPath, int8_t bCopyToReportDir);
+    int32_t Printf(char * szFormat, ...);
 };
-#endif // D2_DEFINED_ReportVtable
+#endif // D2_DEFINED_Report
 
 // Functions
 namespace Fog { namespace _3rdparty { namespace crashy {
-::Report * __fastcall Constructor(::Report * pThis, int);
-::Report * __fastcall ScalarDeletingDestructor(::Report * pThis, int, uint32_t nFlags);
-void __fastcall Destructor(::Report * pThis, int);
-int8_t __fastcall Open(::Report * pThis, int, char * szFileName);
-int8_t __fastcall Close(::Report * pThis, int);
-bool __fastcall IsOpen(::Report * pThis, int);
-int8_t __fastcall AddAttachment(::Report * pThis, int, char * szPath, int8_t bCopyToReportDir);
-int32_t Printf(::Report * pThis, char * szFormat, ...);
 uint32_t __stdcall isDebuggerPresent();
 // @wasnamed TerminateProcess - named after the Win32 API it calls; the body read as infinite recursion.
 // @evidence PUSH ECX; CALL GetCurrentProcess [0x006cc13c]; PUSH EAX; CALL TerminateProcess [0x006cc274].

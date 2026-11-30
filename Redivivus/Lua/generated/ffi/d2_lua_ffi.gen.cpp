@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1404 records, arm64: 1377 records; none on any other target.
+// i686: 1400 records, arm64: 1373 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -30156,22 +30156,6 @@ static const char kPart12[] =
     "uint64_t qwQuotient;\n"
     "uint64_t qwRemainder;\n"
     "};\n"
-    "struct Library {\n"
-    "struct LibraryVtable *_vfptr;\n"
-    "};\n"
-    "struct LibraryVtable {\n"
-    "void *SendPacket;\n"
-    "void *CheckModule;\n"
-    "void *LoadModule;\n"
-    "void *AllocateMemory;\n"
-    "void *FreeMemory;\n"
-    "void *SetRC4Data;\n"
-    "void *GetRC4Data;\n"
-    "uint8_t field_0x1c;\n"
-    "uint8_t field_0x1d;\n"
-    "uint8_t field_0x1e;\n"
-    "uint8_t field_0x1f;\n"
-    "};\n"
     "struct __attribute__((packed)) ListBoxImplementation {\n"
     "struct ListBoxImplementationVtable *pVtable;\n"
     "void *pfnCharFilter;\n"
@@ -30954,22 +30938,6 @@ static const char kPart12[] =
     "int nFieldLen;\n"
     "char *nTmp1;\n"
     "};\n"
-    "struct WardenClient {\n"
-    "struct WardenClientVtable *_vfptr;\n"
-    "};\n"
-    "struct WardenClientVtable {\n"
-    "void *SendPacket;\n"
-    "void *CheckModule;\n"
-    "void *LoadModule;\n"
-    "void *AllocateMemory;\n"
-    "void *FreeMemory;\n"
-    "void *SetRC4Data;\n"
-    "void *GetRC4Data;\n"
-    "uint8_t field_0x1c;\n"
-    "uint8_t field_0x1d;\n"
-    "uint8_t field_0x1e;\n"
-    "uint8_t field_0x1f;\n"
-    "};\n"
     "struct ZlibHuffCode {\n"
     "uint8_t op;\n"
     "uint8_t bits;\n"
@@ -31200,7 +31168,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1404;
+static const int kRecords = 1400;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -60672,22 +60640,6 @@ static const char kPart11[] =
     "uint64_t qwQuotient;\n"
     "uint64_t qwRemainder;\n"
     "};\n"
-    "struct Library {\n"
-    "struct LibraryVtable *_vfptr;\n"
-    "};\n"
-    "struct LibraryVtable {\n"
-    "void *SendPacket;\n"
-    "void *CheckModule;\n"
-    "void *LoadModule;\n"
-    "void *AllocateMemory;\n"
-    "void *FreeMemory;\n"
-    "void *SetRC4Data;\n"
-    "void *GetRC4Data;\n"
-    "uint8_t field_0x1c;\n"
-    "uint8_t field_0x1d;\n"
-    "uint8_t field_0x1e;\n"
-    "uint8_t field_0x1f;\n"
-    "};\n"
     "struct __attribute__((packed)) ListBoxImplementation {\n"
     "struct ListBoxImplementationVtable *pVtable;\n"
     "void *pfnCharFilter;\n"
@@ -60876,9 +60828,6 @@ static const char kPart11[] =
     "struct D2PoolBlockStrc *pFoundBlock;\n"
     "int nOldBlockSize;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SCMD {\n"
     "uint8_t __empty;\n"
     "};\n"
@@ -60895,6 +60844,9 @@ static const char kPart12[] =
     "int32_t nTraceFlags;\n"
     "DWORD dwThreadId;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "union SFILE_CheckAudioStreams_Slotmc {\n"
     "void *pChunkBuffer;\n"
     "int32_t nRequestOrdinal;\n"
@@ -61397,22 +61349,6 @@ static const char kPart12[] =
     "struct WIN32_FIND_DATA {\n"
     "char cFileName[260];\n"
     "};\n"
-    "struct WardenClient {\n"
-    "struct WardenClientVtable *_vfptr;\n"
-    "};\n"
-    "struct WardenClientVtable {\n"
-    "void *SendPacket;\n"
-    "void *CheckModule;\n"
-    "void *LoadModule;\n"
-    "void *AllocateMemory;\n"
-    "void *FreeMemory;\n"
-    "void *SetRC4Data;\n"
-    "void *GetRC4Data;\n"
-    "uint8_t field_0x1c;\n"
-    "uint8_t field_0x1d;\n"
-    "uint8_t field_0x1e;\n"
-    "uint8_t field_0x1f;\n"
-    "};\n"
     "struct ZlibHuffCode {\n"
     "uint8_t op;\n"
     "uint8_t bits;\n"
@@ -61690,7 +61626,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1377;
+static const int kRecords = 1373;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

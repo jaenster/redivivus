@@ -193,12 +193,6 @@ namespace Storm { namespace Source {
 namespace Fog { namespace _3rdparty { namespace crashy {
 
 // =============================================================================
-// Initialized data (arrays, structs, tables)
-// =============================================================================
-
-void * vftable[1] = { (void*)&Fog::_3rdparty::crashy::ScalarDeletingDestructor }; D2_GLOBAL_GUARD(vftable, "Fog::_3rdparty::crashy::vftable");
-
-// =============================================================================
 // Initialized scalars
 // =============================================================================
 

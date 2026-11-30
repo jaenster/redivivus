@@ -969,6 +969,7 @@ export interface NS_D2Client<T extends Tier> {
     readonly "UNIT": NS_D2Client_UNIT<T>;
     readonly "Units": NS_D2Client_Units<T>;
     readonly "Warden": NS_D2Client_Warden<T>;
+    readonly "WardenClient": NS_D2Client_WardenClient<T>;
     readonly "_Message": NS_D2Client__Message<T>;
     readonly "_SkillHelpers": NS_D2Client__SkillHelpers<T>;
     readonly "_Utils": NS_D2Client__Utils<T>;
@@ -4982,15 +4983,6 @@ export interface NS_D2Client_Units<T extends Tier> {
     readonly "IsUnitDistanceLowerThan700": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
 }
 export interface NS_D2Client_Warden<T extends Tier> {
-    readonly "NWardenClient": NS_D2Client_Warden_NWardenClient<T>;
-    readonly "AllocateMemory": EngineFunction<(this: void, pThis: P<T, "WardenClient"> | undefined, nSize: number) => P<T, "void"> | undefined>;
-    readonly "CheckModule": EngineFunction<(this: void, pThis: P<T, "WardenClient"> | undefined, pModuleHash: P<T, "uint8_t"> | undefined, pRc4Key: P<T, "void"> | undefined) => boolean>;
-    readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "WardenClient"> | undefined) => P<T, "WardenClient"> | undefined>;
-    readonly "FreeMemory": EngineFunction<(this: void, pThis: P<T, "WardenClient"> | undefined, pMem: P<T, "void"> | undefined) => void>;
-    readonly "GetRC4Data": EngineFunction<(this: void, pThis: P<T, "WardenClient"> | undefined, pDest: P<T, "void"> | undefined, pnSize: P<T, "uint32_t"> | undefined) => boolean>;
-    readonly "LoadModule": EngineFunction<(this: void, pThis: P<T, "WardenClient"> | undefined, pModuleHash: P<T, "uint8_t"> | undefined, pData: P<T, "void"> | undefined, nSize: number) => void>;
-    readonly "SendPacket": EngineFunction<(this: void, pThis: P<T, "WardenClient"> | undefined, pData: P<T, "void"> | undefined, nLen: number) => void>;
-    readonly "SetRC4Data": EngineFunction<(this: void, pThis: P<T, "WardenClient"> | undefined, pData: P<T, "void"> | undefined, nSize: number) => void>;
     readonly "Unreferenced_0047fbc0": EngineFunction<(this: void, pModule: P<T, "D2WardenModuleStrc"> | undefined) => P<T, "D2WardenModuleStrc"> | undefined>;
     readonly "WARDEN_ActivatePendingModule": EngineFunction<(this: void) => void>;
     readonly "WARDEN_CbAllocModuleStruct": EngineFunction<(this: void, nSize: number) => void>;
@@ -5011,8 +5003,14 @@ export interface NS_D2Client_Warden<T extends Tier> {
     readonly "WARDEN_UnloadActiveModule": EngineFunction<(this: void) => void>;
     readonly "WARDEN_VerifyModuleSignature": EngineFunction<(this: void, nKeySize: number, szModuleName: P<T, "char"> | undefined, pData: P<T, "uint8_t"> | undefined, pModulus: P<T, "void"> | undefined, pExponent: P<T, "void"> | undefined, nExponentLen: number, nSigDataLen: number, nTotalLen: number) => number>;
 }
-export interface NS_D2Client_Warden_NWardenClient<T extends Tier> {
-    readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "Library"> | undefined) => P<T, "Library"> | undefined>;
+export interface NS_D2Client_WardenClient<T extends Tier> {
+    readonly "AllocateMemory": EngineFunction<(this: void, self: P<T, "WardenClient">, nSize: number) => P<T, "void"> | undefined>;
+    readonly "CheckModule": EngineFunction<(this: void, self: P<T, "WardenClient">, pModuleHash: P<T, "uint8_t"> | undefined, pRc4Key: P<T, "void"> | undefined) => boolean>;
+    readonly "FreeMemory": EngineFunction<(this: void, self: P<T, "WardenClient">, pMem: P<T, "void"> | undefined) => void>;
+    readonly "GetRC4Data": EngineFunction<(this: void, self: P<T, "WardenClient">, pDest: P<T, "void"> | undefined, pnSize: P<T, "uint32_t"> | undefined) => boolean>;
+    readonly "LoadModule": EngineFunction<(this: void, self: P<T, "WardenClient">, pModuleHash: P<T, "uint8_t"> | undefined, pData: P<T, "void"> | undefined, nSize: number) => void>;
+    readonly "SendPacket": EngineFunction<(this: void, self: P<T, "WardenClient">, pData: P<T, "void"> | undefined, nLen: number) => void>;
+    readonly "SetRC4Data": EngineFunction<(this: void, self: P<T, "WardenClient">, pData: P<T, "void"> | undefined, nSize: number) => void>;
 }
 export interface NS_D2Client__Message<T extends Tier> {
     readonly "MESSAGE_OnActivate": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
@@ -14806,7 +14804,6 @@ export interface NS_Fog_Src_ErrorManager<T extends Tier> {
     readonly "StubHook2_Unref_004095d0": EngineFunction<(this: void, nReserved: number) => void>;
     readonly "Unreferenced_00407dd0": EngineFunction<(this: void) => number>;
     readonly "WriteCrashReportProcessInfo": EngineFunction<(this: void, pReport: P<T, "Report"> | undefined) => boolean>;
-    readonly "__GSHandlerCheck_EH_6c9bfb": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_Fog_Src_Excel<T extends Tier> {
     readonly "FOG_AddTxtLinkRecord": EngineFunction<(this: void, pTxtLink: P<T, "D2TxtLinkStrc"> | undefined, nItemCode: number) => number>;
