@@ -2576,14 +2576,6 @@ D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTableByIndex(int32_t nIndex) {
 // Loads and compiles the MonEquip.txt data table at startup. Declares the column schema (monster link, level, oninit, three item/loc/mod triplets with BodyLocs/Items excel linkers) and calls CompileTxt to allocate sgtDataTable.pTxtMonEquip (record size 0x1c). Halts with fatal error 0xd1c if the row count overflows 0x7fff. Post-processes: back-links each MonStats row to its first MonEquip row (nMonEquipId) and validates each equipment slot's loc and item code (blanks slots whose item name isn't a valid excel class id). Side effects only; no return.
 // 1.14d mac: 0014a5c3
 void __fastcall TXT_AllocTxt_MonEquip(D2PoolManagerStrc * pMemory) {
-    int nMonStatIdx;
-    D2MonEquipTxt* pMonStatEntry;
-    uint8_t* pLocSlot;
-    int* pdwItemCode;
-    int nSlotLoop;
-    int nEquipRow;
-    int32_t nErrCode;
-    char* pMonStatsCode;
     D2BinFieldInputStrc monequip[13] = {
       {"monster", FIELDTYPE_NAME_SHORT, 0, 0, &sgtDataTable.pTxtMonStatsLink},
       {"level", FIELDTYPE_SHORT, 0, 2, 0},
@@ -2605,51 +2597,30 @@ void __fastcall TXT_AllocTxt_MonEquip(D2PoolManagerStrc * pMemory) {
       exit(-1);
     }
 
-    {
-      int nMonStatCount;
-      nMonStatCount = 0;
-      if (ITEMS::Items::sgptDataTable->nTxtMonStatsSize > 0) {
-        nMonStatIdx = 0;
-        do {
-          pMonStatsCode = sgtDataTable.pTxtMonStats->Code;
-          (pMonStatsCode + (nMonStatIdx + 0x1a))[0] = -1;
-          (pMonStatsCode + (nMonStatIdx + 0x1a))[1] = -1;
-          nMonStatCount++;
-          nMonStatIdx += 0x1a8;
-        } while (nMonStatCount < ITEMS::Items::sgptDataTable->nTxtMonStatsSize);
-      }
+    for (int nMonStatsId = 0; nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize; nMonStatsId++) {
+      sgtDataTable.pTxtMonStats[nMonStatsId].nMonEquipId = -1;
+    }
 
-      nEquipRow = 0;
-      if (sgtDataTable.nTxtMonEquipSize <= 0) {
-        return;
-      }
-
-      do {
-        pMonStatEntry = &sgtDataTable.pTxtMonEquip[nEquipRow];
-        if (pMonStatEntry->monster >= 0) {
-          nMonStatCount = (int)pMonStatEntry->monster;
-          if (nMonStatCount < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-            if (sgtDataTable.pTxtMonStats[nMonStatCount].nMonEquipId < 0) {
-              sgtDataTable.pTxtMonStats[nMonStatCount].nMonEquipId = (short int)nEquipRow;
-            }
-
-            pLocSlot = pMonStatEntry->loc;
-            pdwItemCode = pMonStatEntry->item;
-            for (nSlotLoop = 0; nSlotLoop < 3; nSlotLoop++) {
-              if ((char)*pLocSlot <= 0 || (char)*pLocSlot >= 11 || *pdwItemCode != 0x20202020 && (nErrCode = Fog::Src::Excel::GetClassIdFromName(ITEMS::Items::sgptDataTable->sTxtItemsLink, *pdwItemCode, 1) , nErrCode < 0)) {
-                *pLocSlot = 0;
-              }
-
-              pdwItemCode++;
-              pLocSlot++;
-            }
-          }
+    for (int nEquipRow = 0; nEquipRow < sgtDataTable.nTxtMonEquipSize; nEquipRow++) {
+      D2MonEquipTxt* pMonEquipTxt = &sgtDataTable.pTxtMonEquip[nEquipRow];
+      if (pMonEquipTxt->monster >= 0 && pMonEquipTxt->monster < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        if (sgtDataTable.pTxtMonStats[pMonEquipTxt->monster].nMonEquipId < 0) {
+          sgtDataTable.pTxtMonStats[pMonEquipTxt->monster].nMonEquipId = (short int)nEquipRow;
         }
 
-        nEquipRow++;
-      } while (nEquipRow < sgtDataTable.nTxtMonEquipSize);
+        uint8_t* pLoc = pMonEquipTxt->loc;
+        int* pItemCode = pMonEquipTxt->item;
+        for (int nSlot = 0; nSlot < 3; nSlot++) {
+          if ((char)*pLoc <= 0 || (char)*pLoc >= 11) {
+            *pLoc = 0;
+          } else if (*pItemCode != 0x20202020 && Fog::Src::Excel::GetClassIdFromName(ITEMS::Items::sgptDataTable->sTxtItemsLink, *pItemCode, 1) < 0) {
+            *pLoc = 0;
+          }
 
-      return;
+          pItemCode++;
+          pLoc++;
+        }
+      }
     }
 }
 
