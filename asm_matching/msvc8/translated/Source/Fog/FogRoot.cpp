@@ -531,28 +531,22 @@ BOOL __stdcall D2CheckExpansionGame() {
     static BOOL MPQ_d2expMpq_Exists; D2_STATIC_GUARD_BSS(MPQ_d2expMpq_Exists, "Fog::D2CheckExpansionGame::MPQ_d2expMpq_Exists");
     static uint32_t gbExpansionCheckDone; D2_STATIC_GUARD_BSS(gbExpansionCheckDone, "Fog::D2CheckExpansionGame::gbExpansionCheckDone");
 
-    BOOL BVar1;
-    char szMpqPath[260];
+    char szMpqPath[MAX_PATH];
     if (!gbExpansionCheckDone) {
       gbExpansionCheckDone = 1;
-      Source::SFile::SFILE_GetInstallPath(szMpqPath, 0x104);
-      Storm::Source::SSTR::SStrPack(szMpqPath, "d2exp.mpq", 0x104);
-      DWORD dwFileAttributes = GetFileAttributesA(szMpqPath);
-      if (dwFileAttributes == -1) {
-        Storm::Source::SSTR::SStrCopy(szMpqPath, "d2exp.mpq", 0x104);
-        /* LPCSTR lpFileName for GetFileAttributesA */ dwFileAttributes = GetFileAttributesA(szMpqPath);
-        if (dwFileAttributes == -1) {
-          BVar1 = MPQ_d2expMpq_Exists;
-          return BVar1;
-        }
+      Source::SFile::SFILE_GetInstallPath(szMpqPath, sizeof(szMpqPath));
+      Storm::Source::SSTR::SStrPack(szMpqPath, "d2exp.mpq", sizeof(szMpqPath));
+      BOOL bFound = GetFileAttributesA(szMpqPath) != INVALID_FILE_ATTRIBUTES;
+      if (!bFound) {
+        Storm::Source::SSTR::SStrCopy(szMpqPath, "d2exp.mpq", sizeof(szMpqPath));
+        bFound = GetFileAttributesA(szMpqPath) != INVALID_FILE_ATTRIBUTES;
       }
-
-      MPQ_d2expMpq_Exists = 1;
-      return 1;
+      if (bFound) {
+        MPQ_d2expMpq_Exists = TRUE;
+      }
     }
 
-    BVar1 = MPQ_d2expMpq_Exists;
-    return BVar1;
+    return MPQ_d2expMpq_Exists;
 }
 
 int32_t __fastcall BitScanReverse(uint32_t dwBits) {
