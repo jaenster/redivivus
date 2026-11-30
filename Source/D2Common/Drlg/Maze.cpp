@@ -110,66 +110,49 @@ namespace D2Common::Drlg::Maze {
 
 // Positions a replacement DRLG room adjacent to an existing room in one of 8 directions (0-7: W, N, E, S, and the four diagonals) by computing the new room's world position from the source room's position and size, then validates the placement: walks the source room's orth (adjacency) list calling FreeRoomEx, and returns the Manhattan-distance-based fitness from ComputeRectanglesManhattanDistance. Returns 0/false (as a float-derived bool) if any adjacency check fails or direction is out of range. Mutates pNewRoom's coords in place. (pRoomExStrc passed in ESI.)
 static int __stdcall DRLGMAZE_PlaceRoomAdjacent(int nDirection, D2RoomExStrc * pNewRoom, D2RoomExStrc * pRoomExStrc) {
-    int nCoordVal;
-    BOOL fManhattanDist;
-    D2DrlgOrthStrc* pRoomData;
-    D2DrlgCoordsStrc* pCoords;
-    pCoords = &pNewRoom->sCoords;
+    D2DrlgCoordsStrc* pCoords = &pNewRoom->sCoords;
     switch (nDirection) {
       case 0:
         pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldPosition.x - pRoomExStrc->sCoords.WorldSize.x;
-      nCoordVal = pRoomExStrc->sCoords.WorldPosition.y;
-      break;
+        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldPosition.y;
+        break;
       case 1:
         pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldPosition.x;
-      nCoordVal = pRoomExStrc->sCoords.WorldPosition.y - pRoomExStrc->sCoords.WorldSize.y;
-      break;
+        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldPosition.y - pRoomExStrc->sCoords.WorldSize.y;
+        break;
       case 2:
         pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldSize.x + pRoomExStrc->sCoords.WorldPosition.x;
-      nCoordVal = pRoomExStrc->sCoords.WorldPosition.y;
-      break;
+        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldPosition.y;
+        break;
       case 3:
-        nCoordVal = pRoomExStrc->sCoords.WorldPosition.x;
-      goto set_x_and_y_below;
+        pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldPosition.x;
+        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldSize.y + pRoomExStrc->sCoords.WorldPosition.y;
+        break;
       case 4:
         pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldPosition.x - pRoomExStrc->sCoords.WorldSize.x;
-      nCoordVal = pRoomExStrc->sCoords.WorldPosition.y - pRoomExStrc->sCoords.WorldSize.y;
-      break;
+        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldPosition.y - pRoomExStrc->sCoords.WorldSize.y;
+        break;
       case 5:
         pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldSize.x + pRoomExStrc->sCoords.WorldPosition.x;
-      nCoordVal = pRoomExStrc->sCoords.WorldPosition.y - pRoomExStrc->sCoords.WorldSize.y;
-      break;
-      case 6:
-        nCoordVal = pRoomExStrc->sCoords.WorldSize.x + pRoomExStrc->sCoords.WorldPosition.x;
-      goto set_x_and_y_below;
-      case 7:
-        nCoordVal = pRoomExStrc->sCoords.WorldPosition.x - pRoomExStrc->sCoords.WorldSize.x;
-      set_x_and_y_below:
-      pCoords->WorldPosition.x = nCoordVal;
-      nCoordVal = pRoomExStrc->sCoords.WorldSize.y + pRoomExStrc->sCoords.WorldPosition.y;
-      break;
-      default:
-        goto check_orth_overlap;
-    }
-
-    pNewRoom->sCoords.WorldPosition.y = nCoordVal;
-    check_orth_overlap:
-    pRoomData = pRoomExStrc->pOrth;
-    while (true) {
-      if (!pRoomData) {
-        fManhattanDist = DrlgRoom::DRLGROOM_IsRoomClearOfOthers(pNewRoom->pLevel, pNewRoom, pRoomExStrc, 0);
-        return fManhattanDist;
-      }
-
-      nCoordVal = DrlgRoom::DRLGROOM_CoordsWithinDistance(pCoords, pRoomData->psCoordinatesAndSize, 0);
-      if (!nCoordVal) {
+        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldPosition.y - pRoomExStrc->sCoords.WorldSize.y;
         break;
-      }
-
-      pRoomData = pRoomData->pNext;
+      case 6:
+        pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldSize.x + pRoomExStrc->sCoords.WorldPosition.x;
+        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldSize.y + pRoomExStrc->sCoords.WorldPosition.y;
+        break;
+      case 7:
+        pCoords->WorldPosition.x = pRoomExStrc->sCoords.WorldPosition.x - pRoomExStrc->sCoords.WorldSize.x;
+        pCoords->WorldPosition.y = pRoomExStrc->sCoords.WorldSize.y + pRoomExStrc->sCoords.WorldPosition.y;
+        break;
     }
 
-    return 0;
+    for (D2DrlgOrthStrc* pOrth = pRoomExStrc->pOrth; pOrth; pOrth = pOrth->pNext) {
+      if (!DrlgRoom::DRLGROOM_CoordsWithinDistance(pCoords, pOrth->psCoordinatesAndSize, 0)) {
+        return 0;
+      }
+    }
+
+    return DrlgRoom::DRLGROOM_IsRoomClearOfOthers(pNewRoom->pLevel, pNewRoom, pRoomExStrc, 0);
 }
 
 // Directly sets a room's preset ID and variant in pRoomExData. Writes nPresetId and nVariant (stack arg) to the room data, and sets or clears the 'has preset' flag based on bHasPreset (stack arg). Returns the room pointer. No callers found (dead code).
