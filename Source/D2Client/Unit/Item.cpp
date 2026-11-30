@@ -1933,7 +1933,6 @@ void __fastcall HandleItemEquip(uint8_t * pBytes) {
     bool bNeedsGfxReload;
     D2UnitDataItemDetailsStrc stItemDetails;
     D2InventoryStrc* pOwnerInventory;
-    uint32_t bIsLocalPlayer;
     D2InventoryStrc* pInventory;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 0xd, pBytes[2] - 0xd, 0, &stItemDetails);
     D2UnitStrc* pLocalPlayer;
@@ -1948,24 +1947,18 @@ void __fastcall HandleItemEquip(uint8_t * pBytes) {
       return;
     }
 
-    D2UnitStrc* pItem;
-    pItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytes + 4), UNIT_ITEM);
+    D2UnitStrc* pItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytes + 4), UNIT_ITEM);
     if (pItem) {
-      uint32_t nFlagOrComponent;
-      nFlagOrComponent = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD);
-      if (!nFlagOrComponent) {
+      if (D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD)) {
+        ITEM_RemoveEquippedItemForSwap(pItem, pOwnerUnit);
+        pItem = ITEM_CreateItemFromBodyPacket(0, 0, 0, pBytes, &stItemDetails);
+      } else {
         ITEM_DropItemToGroundWithMode(pItem, 0, 0, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
-        goto equip_on_body;
       }
-
-      ITEM_RemoveEquippedItemForSwap(pItem, pOwnerUnit);
-      bIsLocalPlayer = 0;
     } else {
-      bIsLocalPlayer = (uint32_t)(pOwnerUnit == pLocalPlayer);
+      pItem = ITEM_CreateItemFromBodyPacket(0, 0, pOwnerUnit == pLocalPlayer, pBytes, &stItemDetails);
     }
 
-    pItem = ITEM_CreateItemFromBodyPacket(0, 0, bIsLocalPlayer, pBytes, &stItemDetails);
-    equip_on_body:
     if (pItem) {
       D2Common::ITEMS::Items::SetBodyLoc(pItem, stItemDetails.nBodyLoc);
     }
