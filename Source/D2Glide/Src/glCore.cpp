@@ -497,11 +497,12 @@ BOOL __stdcall RENDERER_GLIDE_IsPerspectiveMode() {
     return gbGlidePerspectiveMode;
 }
 
-BOOL __stdcall RENDERER_GLIDE_InitTextureMemory() {
-    // Static local variables (originally global data)
-    static uint32_t gnGlideTexMemBaseAddress[3] = {}; D2_STATIC_GUARD(gnGlideTexMemBaseAddress, "D2Glide::Renderer::Glide::RENDERER_GLIDE_InitTextureMemory::gnGlideTexMemBaseAddress");
-    static uint32_t gnGlideTextureMemoryMax[3] = {}; D2_STATIC_GUARD(gnGlideTextureMemoryMax, "D2Glide::Renderer::Glide::RENDERER_GLIDE_InitTextureMemory::gnGlideTextureMemoryMax");
+// Per-TMU texture memory range from grTexMinAddress/grTexMaxAddress. Plain globals, not
+// function statics: only external linkage reproduces the original's register use here.
+uint32_t gnGlideTexMemBaseAddress[3] = {}; D2_GLOBAL_GUARD(gnGlideTexMemBaseAddress, "gnGlideTexMemBaseAddress");
+uint32_t gnGlideTextureMemoryMax[3] = {}; D2_GLOBAL_GUARD(gnGlideTextureMemoryMax, "gnGlideTextureMemoryMax");
 
+BOOL __stdcall RENDERER_GLIDE_InitTextureMemory() {
     uint32_t dwAlignMask = gnGlideTextureMemoryMask - 1;
     uint32_t nTotalTexMem = 0;
     uint32_t nLargeTexSize = 0x10000;
