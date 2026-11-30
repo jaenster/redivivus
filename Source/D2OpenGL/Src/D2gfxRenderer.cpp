@@ -273,9 +273,14 @@ void __fastcall ClearScreen(BOOL bPartial) {
     OGL_ClearScreen(bPartial);
 }
 
-// Win 50 / Mac 53. The Mac types the argument list as the char * it is on i386.
+// Win 50 / Mac 53. The Mac types the argument list as the char * it is on i386. Where va_list is
+// a record passed by value (arm64 Linux), the record's address is passed in its place.
 void __fastcall DrawString(int nX, int nY, char * szFormat, va_list va) {
+#if !defined(_WIN32) && defined(__aarch64__) && !defined(__APPLE__)
+    OGL_DrawString(nX, nY, szFormat, reinterpret_cast<char *>(&va));
+#else
     OGL_DrawString(nX, nY, szFormat, reinterpret_cast<char *>(va));
+#endif
 }
 
 // Win 51 / Mac 54

@@ -79,9 +79,15 @@ int POSIX_LocateGameData(void) {
             SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, kTitle,
                                      "Diablo II needs the game files from your own Diablo II install "
                                      "(the folder with d2data.mpq, d2exp.mpq and the other .mpq files).\n\n"
+#if defined(__APPLE__)
                                      "Place that folder next to Diablo II.app, put the .mpq files in "
                                      "~/Library/Application Support/Diablo II, or choose the folder the "
                                      "next time the game starts.",
+#else
+                                     "Place that folder next to the diablo2 program, put the .mpq files in "
+                                     "~/.local/share/Diablo II, or choose the folder the "
+                                     "next time the game starts.",
+#endif
                                      nullptr);
             return 0;
         }

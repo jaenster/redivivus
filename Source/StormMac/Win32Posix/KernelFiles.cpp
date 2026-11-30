@@ -19,7 +19,11 @@
 #include <fcntl.h>
 #include <string.h>
 #include <strings.h>
+#if defined(__APPLE__)
 #include <sys/mount.h>
+#else
+#include <sys/vfs.h>
+#endif
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <unistd.h>
@@ -124,12 +128,23 @@ bool WildMatch(const char* szPattern, const char* szName) {
     return *szPattern == '\0';
 }
 
+// The times of a stat record. Linux's stat has no birth time: the last status change stands in.
+#if defined(__APPLE__)
+const struct timespec& StatBirth(const struct stat& t) { return t.st_birthtimespec; }
+const struct timespec& StatAccess(const struct stat& t) { return t.st_atimespec; }
+const struct timespec& StatWrite(const struct stat& t) { return t.st_mtimespec; }
+#else
+const struct timespec& StatBirth(const struct stat& t) { return t.st_ctim; }
+const struct timespec& StatAccess(const struct stat& t) { return t.st_atim; }
+const struct timespec& StatWrite(const struct stat& t) { return t.st_mtim; }
+#endif
+
 void FillFindData(WIN32_FIND_DATAA* pData, const struct stat& tStat, const char* szName) {
     memset(pData, 0, sizeof(*pData));
     pData->dwFileAttributes = AttributesOf(tStat, szName);
-    pData->ftCreationTime = FileTime_FromTimespec(tStat.st_birthtimespec);
-    pData->ftLastAccessTime = FileTime_FromTimespec(tStat.st_atimespec);
-    pData->ftLastWriteTime = FileTime_FromTimespec(tStat.st_mtimespec);
+    pData->ftCreationTime = FileTime_FromTimespec(StatBirth(tStat));
+    pData->ftLastAccessTime = FileTime_FromTimespec(StatAccess(tStat));
+    pData->ftLastWriteTime = FileTime_FromTimespec(StatWrite(tStat));
     uint64_t nSize = S_ISDIR(tStat.st_mode) ? 0 : (uint64_t)tStat.st_size;
     pData->nFileSizeHigh = (DWORD)(nSize >> 32);
     pData->nFileSizeLow = (DWORD)nSize;
@@ -354,13 +369,13 @@ BOOL GetFileTime(HANDLE hFile, LPFILETIME lpCreationTime, LPFILETIME lpLastAcces
         return FALSE;
     }
     if (lpCreationTime) {
-        *lpCreationTime = FileTime_FromTimespec(tStat.st_birthtimespec);
+        *lpCreationTime = FileTime_FromTimespec(StatBirth(tStat));
     }
     if (lpLastAccessTime) {
-        *lpLastAccessTime = FileTime_FromTimespec(tStat.st_atimespec);
+        *lpLastAccessTime = FileTime_FromTimespec(StatAccess(tStat));
     }
     if (lpLastWriteTime) {
-        *lpLastWriteTime = FileTime_FromTimespec(tStat.st_mtimespec);
+        *lpLastWriteTime = FileTime_FromTimespec(StatWrite(tStat));
     }
     return TRUE;
 }
@@ -570,6 +585,7 @@ BOOL GetVolumeInformationA(LPCSTR lpRootPathName, LPSTR lpVolumeNameBuffer, DWOR
     if (!StatVolume(lpRootPathName, &tStat)) {
         return FALSE;
     }
+#if defined(__APPLE__)
     if (lpVolumeNameBuffer && nVolumeNameSize) {
         const char* szName = strrchr(tStat.f_mntonname, '/');
         szName = szName && szName[1] ? szName + 1 : "Macintosh HD";
@@ -578,6 +594,17 @@ BOOL GetVolumeInformationA(LPCSTR lpRootPathName, LPSTR lpVolumeNameBuffer, DWOR
     if (lpVolumeSerialNumber) {
         *lpVolumeSerialNumber = (DWORD)tStat.f_fsid.val[0] ^ (DWORD)tStat.f_fsid.val[1];
     }
+#else
+    // Linux's statfs names neither the mount point nor the file system: the volume is "Linux".
+    if (lpVolumeNameBuffer && nVolumeNameSize) {
+        snprintf(lpVolumeNameBuffer, nVolumeNameSize, "%s", "Linux");
+    }
+    if (lpVolumeSerialNumber) {
+        int aFsid[2];
+        memcpy(aFsid, &tStat.f_fsid, sizeof(aFsid));
+        *lpVolumeSerialNumber = (DWORD)aFsid[0] ^ (DWORD)aFsid[1];
+    }
+#endif
     if (lpMaximumComponentLength) {
         *lpMaximumComponentLength = 255;
     }
@@ -585,11 +612,23 @@ BOOL GetVolumeInformationA(LPCSTR lpRootPathName, LPSTR lpVolumeNameBuffer, DWOR
         *lpFileSystemFlags = 0x2 | 0x4;  // FILE_CASE_PRESERVED_NAMES | FILE_UNICODE_ON_DISK
     }
     if (lpFileSystemNameBuffer && nFileSystemNameSize) {
+#if defined(__APPLE__)
         std::string sName = tStat.f_fstypename;
+#else
+        std::string sName;
+        switch ((unsigned long)tStat.f_type) {
+        case 0xEF53: sName = "ext4"; break;
+        case 0x58465342: sName = "xfs"; break;
+        case 0x9123683E: sName = "btrfs"; break;
+        case 0x01021994: sName = "tmpfs"; break;
+        case 0x794C7630: sName = "overlay"; break;
+        default: sName = "unknown"; break;
+        }
+#endif
         for (char& c : sName) {
             c = (char)toupper((unsigned char)c);
         }
-        strlcpy(lpFileSystemNameBuffer, sName.c_str(), nFileSystemNameSize);
+        snprintf(lpFileSystemNameBuffer, nFileSystemNameSize, "%s", sName.c_str());
     }
     return TRUE;
 }

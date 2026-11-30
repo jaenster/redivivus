@@ -44,6 +44,12 @@
 #include <pthread.h>
 #define D2LUA_OV_ARM64_MACH 1
 #endif
+#if defined(__linux__) && defined(__aarch64__)
+#define D2LUA_OV_ARM64_LINUX 1
+#endif
+#if D2LUA_OV_ARM64_MACH || D2LUA_OV_ARM64_LINUX
+#define D2LUA_OV_ARM64 1
+#endif
 
 #include "Redivivus/Lua/d2_lua_api.h"
 #include "Redivivus/Lua/d2_lua_internal.h"
@@ -62,13 +68,13 @@ struct Registry {
     int nOverridable = 0;
 };
 
-#if defined(__i386__) || defined(__x86_64__) || D2LUA_OV_ARM64_MACH
+#if defined(__i386__) || defined(__x86_64__) || D2LUA_OV_ARM64
 const bool kCanPatch = true;
 #else
 const bool kCanPatch = false;
 #endif
 
-#if D2LUA_OV_ARM64_MACH
+#if D2LUA_OV_ARM64
 // arm64: the one nop of -fpatchable-function-entry=1,0, or the B an earlier patch left.
 const uint32_t kArmNop = 0xd503201fu;
 inline bool IsArmBranch(uint32_t n) {
@@ -85,7 +91,7 @@ bool HasPatchArea(const void* pEntry) {
     if (!kCanPatch || !pEntry) {
         return false;
     }
-#if D2LUA_OV_ARM64_MACH
+#if D2LUA_OV_ARM64
     uint32_t n;
     memcpy(&n, pEntry, sizeof(n));
     return n == kArmNop || IsArmBranch(n);
@@ -354,7 +360,28 @@ bool ArmStoreQuiesced(uint32_t* pAt, uint32_t nOld, uint32_t nNew) {
     pthread_sigmask(SIG_SETMASK, &tWas, nullptr);
     return nResult == 0;
 }
+#endif
 
+#if D2LUA_OV_ARM64_LINUX
+// --- arm64 Linux ------------------------------------------------------------------------------------
+//
+// The same single aligned store as on macOS, nop to B and back. Linux maps the text page writable
+// and executable at once, so no other thread is stopped: one running code on the page meanwhile
+// still executes it and meets the old instruction or the new one. The cache is cleaned for the word
+// when the page is made read-and-execute again (RestoreProtection).
+bool ArmStoreQuiesced(uint32_t* pAt, uint32_t nOld, uint32_t nNew) {
+    unsigned long nProtect = 0;
+    if (!MakeWritable(pAt, sizeof(*pAt), &nProtect)) {
+        return false;
+    }
+    uint32_t nExpect = nOld;
+    bool bOk = __atomic_compare_exchange_n(pAt, &nExpect, nNew, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
+    RestoreProtection(pAt, sizeof(*pAt), nProtect);
+    return bOk;
+}
+#endif
+
+#if D2LUA_OV_ARM64
 // B to the thunk: a signed 26-bit word offset (128 MB either way, which one executable spans).
 bool ArmBranch(const void* pFrom, const void* pTo, uint32_t* pnOut) {
     intptr_t nDelta = (intptr_t)pTo - (intptr_t)pFrom;
@@ -374,7 +401,7 @@ int g_nQuiesceRetries = 0;
 
 bool PatchEntry(int nId, const D2LuaOvEntry* e) {
     (void)nId;
-#if D2LUA_OV_ARM64_MACH
+#if D2LUA_OV_ARM64
     uint32_t* pAt = (uint32_t*)e->pEntry;
     uint32_t nBranch;
     if (*pAt != kArmNop || !ArmBranch(pAt, e->pThunk, &nBranch) || !ArmStoreQuiesced(pAt, kArmNop, nBranch)) {
@@ -414,7 +441,7 @@ bool PatchEntry(int nId, const D2LuaOvEntry* e) {
 // one inside the jump does not exist (a jump is one instruction), one past it is in the thunk, which
 // stays.
 void RestoreEntry(const D2LuaOvEntry* e) {
-#if D2LUA_OV_ARM64_MACH
+#if D2LUA_OV_ARM64
     uint32_t* pAt = (uint32_t*)e->pEntry;
     uint32_t nWas = *pAt;
     if (IsArmBranch(nWas)) {

@@ -11,14 +11,19 @@
 // MAP_JIT, and the code the game generates or loads at run time (D2Hell, the Warden loader) is
 // x86 code either way. The EXECUTE protections map to their data equivalents.
 //
-// VirtualQuery and the IsBad*Ptr probes read the task's own map (mach_vm_region) for memory the
-// layer did not reserve; __PAGEZERO is reported reserved, as it is.
+// VirtualQuery and the IsBad*Ptr probes read the task's own map (mach_vm_region; on Linux
+// /proc/self/maps) for memory the layer did not reserve; __PAGEZERO (on Linux the kernel's
+// lowest 64 KB) is reported reserved, as it is.
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 
 #include <errno.h>
+#if defined(__APPLE__)
 #include <mach-o/getsect.h>
 #include <mach/mach.h>
 #include <mach/mach_vm.h>
+#else
+#include <fcntl.h>
+#endif
 #include <sys/mman.h>
 #include <unistd.h>
 
@@ -136,6 +141,82 @@ LPVOID Reserve(uintptr_t nAddress, size_t nSize, DWORD flAllocationType, DWORD f
     return (LPVOID)nBase;
 }
 
+#if !defined(__APPLE__)
+// The end of the user address space (47 bits on x86-64, 48 on arm64), Mach's name for it.
+#if defined(__x86_64__)
+constexpr uintptr_t MACH_VM_MAX_ADDRESS = (uintptr_t)1 << 47;
+#else
+constexpr uintptr_t MACH_VM_MAX_ADDRESS = (uintptr_t)1 << 48;
+#endif
+// The Mach protection bits HostRegion reports.
+constexpr int VM_PROT_READ = 1;
+constexpr int VM_PROT_WRITE = 2;
+constexpr int VM_PROT_EXECUTE = 4;
+
+// One line of /proc/self/maps: "start-end perms ...". False when it is not one.
+bool ParseMapsLine(const char* p, uintptr_t* pnStart, uintptr_t* pnEnd, int* pnProt) {
+    char* pEnd;
+    unsigned long long nStart = strtoull(p, &pEnd, 16);
+    if (*pEnd != '-') {
+        return false;
+    }
+    unsigned long long nStop = strtoull(pEnd + 1, &pEnd, 16);
+    if (*pEnd != ' ' || !pEnd[1] || !pEnd[2] || !pEnd[3]) {
+        return false;
+    }
+    *pnStart = (uintptr_t)nStart;
+    *pnEnd = (uintptr_t)nStop;
+    *pnProt = (pEnd[1] == 'r' ? VM_PROT_READ : 0) | (pEnd[2] == 'w' ? VM_PROT_WRITE : 0) |
+              (pEnd[3] == 'x' ? VM_PROT_EXECUTE : 0);
+    return true;
+}
+
+// The process's map at an address: the region at or after it. False past the last region. Read
+// with the system's calls into a buffer on the stack: nothing here allocates.
+bool HostRegion(uintptr_t nAddress, uintptr_t* pnStart, uintptr_t* pnEnd, int* pnProt) {
+    int fd = open("/proc/self/maps", O_RDONLY | O_CLOEXEC);
+    if (fd < 0) {
+        return false;
+    }
+    char aBuf[4096];
+    size_t nHave = 0;
+    bool bFound = false;
+    for (;;) {
+        ssize_t nRead = read(fd, aBuf + nHave, sizeof(aBuf) - 1 - nHave);
+        if (nRead <= 0) {
+            break;
+        }
+        nHave += (size_t)nRead;
+        aBuf[nHave] = '\0';
+        char* pLine = aBuf;
+        char* pNewline;
+        while ((pNewline = strchr(pLine, '\n')) != nullptr) {
+            *pNewline = '\0';
+            uintptr_t nStart, nStop;
+            int nProt;
+            if (ParseMapsLine(pLine, &nStart, &nStop, &nProt) && nStop > nAddress) {
+                *pnStart = nStart;
+                *pnEnd = nStop;
+                *pnProt = nProt;
+                bFound = true;
+                break;
+            }
+            pLine = pNewline + 1;
+        }
+        if (bFound) {
+            break;
+        }
+        nHave = (size_t)(aBuf + nHave - pLine);
+        memmove(aBuf, pLine, nHave);
+    }
+    close(fd);
+    return bFound;
+}
+
+uintptr_t PageZeroEnd() {
+    return kGranularity;
+}
+#else
 // The task's map at an address: the region at or after it. False past the last region.
 bool HostRegion(uintptr_t nAddress, uintptr_t* pnStart, uintptr_t* pnEnd, int* pnProt) {
     mach_vm_address_t nStart = nAddress;
@@ -160,6 +241,7 @@ uintptr_t PageZeroEnd() {
     }();
     return nEnd;
 }
+#endif
 
 DWORD Win32Protection(int nProt) {
     if (nProt & VM_PROT_WRITE) {

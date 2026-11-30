@@ -61,6 +61,31 @@ extern "C" void* _AddressOfReturnAddress(void);
 // Core type aliases MUST come before system headers to prevent
 // std::byte (C++17) from shadowing our byte typedef
 
+#if !defined(_WIN32) && D2_BACKEND_POSIX && defined(__linux__)
+// glibc's <sys/types.h> and <sys/select.h>, which <cstdlib> reaches under _GNU_SOURCE (macOS's
+// C library does not), define u_long (64 bits) and fd_set (a bit set), two names the Win32
+// surface defines as Winsock has them (Win32Posix.h, Win32PosixSockets.h). They are read here
+// first under other names, with the host's fd_set macros put away, so the surface's are the only
+// u_long and fd_set a game unit sees. A unit that reads the host's own first (Win32PosixHost.h)
+// has both headers already, and this changes nothing for it.
+#  pragma push_macro("u_long")
+#  pragma push_macro("fd_set")
+#  undef u_long
+#  undef fd_set
+#  define u_long D2Host_u_long
+#  define fd_set D2Host_fd_set
+#  include <sys/types.h>
+#  include <sys/select.h>
+#  undef u_long
+#  undef fd_set
+#  pragma pop_macro("fd_set")
+#  pragma pop_macro("u_long")
+#  undef FD_SETSIZE
+#  undef FD_ZERO
+#  undef FD_ISSET
+#  undef FD_SET
+#  undef FD_CLR
+#endif
 #include <cstdint>
 #include <cstddef>
 // Off Windows the C library keeps its own FILE (the Mac's struct __sFILE, glibc's _IO_FILE)
@@ -114,6 +139,11 @@ typedef struct _iobuf FILE;
 // MSVC _locale_t stub (not available on all platforms)
 #ifndef _WIN32
 typedef void* _locale_t;
+#endif
+#if !defined(_WIN32) && defined(__linux__)
+// The character classes (toupper, isspace ...): the Windows and macOS headers above bring
+// <ctype.h> along, glibc's do not.
+#include <cctype>
 #endif
 
 // Ghidra-style lowercase type aliases (used throughout reconstructed code)
@@ -1046,8 +1076,9 @@ extern "C" uint32_t _ValidateEH3RN(void* pRegistration);
 extern "C" void __fastcall __security_check_cookie(uintptr_t nCookie);
 extern "C" void ___report_gsfailure(void);
 extern "C" void CallDestructExceptionObject(int* pExceptionObject);
-#if D2_OS_MAC
-// The Mac vtables hold the C++ runtime's pure-virtual trap (___cxa_pure_virtual).
+#if D2_OS_MAC || D2_BACKEND_POSIX
+// The Mac vtables hold the C++ runtime's pure-virtual trap (___cxa_pure_virtual), as every build
+// on the Itanium C++ ABI does (the Win32Posix builds).
 extern "C" void __cxa_pure_virtual(void);
 #define _purecall __cxa_pure_virtual
 #else

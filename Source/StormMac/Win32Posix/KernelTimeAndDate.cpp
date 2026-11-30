@@ -90,6 +90,19 @@ struct timespec FileTime_ToTimespec(const FILETIME& tFileTime) {
 
 using namespace Win32Posix;
 
+#if !defined(__APPLE__)
+namespace {
+// macOS's clock_gettime_nsec_np, and its CLOCK_UPTIME_RAW (the monotonic clock that stops while
+// the machine sleeps): Linux's CLOCK_MONOTONIC is that clock.
+uint64_t clock_gettime_nsec_np(clockid_t nClock) {
+    struct timespec t;
+    clock_gettime(nClock, &t);
+    return (uint64_t)t.tv_sec * 1000000000u + (uint64_t)t.tv_nsec;
+}
+constexpr clockid_t CLOCK_UPTIME_RAW = CLOCK_MONOTONIC;
+}  // namespace
+#endif
+
 extern "C" DWORD GetTickCount() {
     return (DWORD)(clock_gettime_nsec_np(CLOCK_MONOTONIC) / 1000000);
 }

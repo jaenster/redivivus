@@ -83,11 +83,11 @@ void OGL_DrawString(int nX, int nY, char * szFormat, char * va) {
     char local_214[512];
     uint8_t* puVar1 = (uint8_t*)PTR____stack_chk_guard_003961fc;
     int local_14 = *(int*)PTR____stack_chk_guard_003961fc;
-#if !defined(_WIN32) && defined(__x86_64__)
-    // The SysV x86-64 va_list is an array of one record, and the char * the caller passes
-    // (D2gfxRenderer.cpp DrawString) is that record's address: copy the record back.
+#if !defined(_WIN32) && (defined(__x86_64__) || (defined(__aarch64__) && !defined(__APPLE__)))
+    // The SysV x86-64 va_list is an array of one record, and arm64 Linux's a record: the char *
+    // the caller passes (D2gfxRenderer.cpp DrawString) is that record's address, copy it back.
     va_list vaArgs;
-    memcpy(vaArgs, va, sizeof(va_list));
+    memcpy(&vaArgs, va, sizeof(va_list));
     vsprintf(local_214, szFormat, vaArgs);
 #else
     vsprintf(local_214, szFormat, va);

@@ -39,8 +39,10 @@ endif()
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86|i[3-6]86|AMD64|x86_64|amd64)$" AND NOT (APPLE AND CMAKE_OSX_ARCHITECTURES STREQUAL "arm64"))
     set_source_files_properties("${D2_ROOT}/Redivivus/Lua/test/generated/d2_lua_override_fixture.ov.cpp" PROPERTIES
         COMPILE_OPTIONS "-fpatchable-function-entry=5,0;-falign-functions=16")
-elseif(APPLE AND (CMAKE_OSX_ARCHITECTURES STREQUAL "arm64" OR (NOT CMAKE_OSX_ARCHITECTURES AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")))
-    # arm64 macOS: the one nop the native game's units have (cmake/mac-modern.cmake).
+elseif((APPLE AND (CMAKE_OSX_ARCHITECTURES STREQUAL "arm64" OR (NOT CMAKE_OSX_ARCHITECTURES AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")))
+       OR (CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$"))
+    # arm64 macOS and Linux: the one nop the native game's units have (cmake/mac-modern.cmake,
+    # cmake/linux-modern.cmake).
     set_source_files_properties("${D2_ROOT}/Redivivus/Lua/test/generated/d2_lua_override_fixture.ov.cpp" PROPERTIES
         COMPILE_OPTIONS "-fpatchable-function-entry=1,0")
 endif()

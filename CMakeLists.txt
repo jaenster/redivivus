@@ -37,6 +37,11 @@ if(APPLE)
     endif()
     return()
 endif()
+# The native Linux build (toolchain cmake/linux-clang.cmake) is cmake/linux-modern.cmake.
+if(D2_LINUX_MODERN)
+    include("${CMAKE_SOURCE_DIR}/cmake/linux-modern.cmake")
+    return()
+endif()
 
 if(NOT WIN32 OR NOT (CMAKE_SIZEOF_VOID_P EQUAL 4 OR CMAKE_SIZEOF_VOID_P EQUAL 8))
     message(FATAL_ERROR "Redivivus targets 32-bit Windows. Configure with "

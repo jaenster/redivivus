@@ -12,6 +12,7 @@
 #pragma once
 
 #if D2_FEATURE_MODS
+#include <stdarg.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
@@ -131,7 +132,7 @@ namespace D2LuaOv {
 // thunk while the function is overridden.
 #if defined(__i386__) || defined(__x86_64__)
 constexpr int kSkip = 5;
-#elif defined(__aarch64__) && defined(__APPLE__)
+#elif defined(__aarch64__) && (defined(__APPLE__) || defined(__linux__))
 constexpr int kSkip = 4;  // the one nop (-fpatchable-function-entry=1,0)
 #else
 constexpr int kSkip = 0;
@@ -157,6 +158,12 @@ struct TypeTag {
 template <class T>
 const char TypeTag<T>::c = 0;
 
+// arm64 Linux's va_list is a record (AAPCS64) where every other target's is a pointer, or an
+// array that decays to one. It travels as the address of the thunk's own copy: an opaque pointer
+// like the others, which next() reads the record back through.
+template <class U>
+constexpr bool kRecordVaList = std::is_class<U>::value && std::is_same<U, va_list>::value;
+
 template <class T>
 constexpr char KindOf() {
     if constexpr (std::is_reference<T>::value) {
@@ -172,6 +179,8 @@ constexpr char KindOf() {
         } else if constexpr (std::is_pointer<U>::value) {
             using P = typename std::remove_cv<typename std::remove_pointer<U>::type>::type;
             return std::is_same<P, D2UnitStrc>::value ? 'w' : 'p';
+        } else if constexpr (kRecordVaList<U>) {
+            return 'p';
         } else if constexpr (std::is_class<U>::value || std::is_union<U>::value) {
             return Record<U>::kFields > 0 ? 'c' : 'x';
         } else {
@@ -242,8 +251,9 @@ inline const char* GetRecordFields(lua_State* L, int i, T* pOut) {
     return pszFailed;
 }
 
+// v is the thunk's own argument (Run's), which lives until the chain has run.
 template <class T>
-inline void Push(D2LuaOvFrame* f, int i, T v) {
+inline void Push(D2LuaOvFrame* f, int i, const T& v) {
     constexpr char k = KindOf<T>();
     if constexpr (k == 'n' && Integer<T>::kFloat) {
         D2LuaOv_PushNumber(f, (double)v);
@@ -251,6 +261,8 @@ inline void Push(D2LuaOvFrame* f, int i, T v) {
         D2LuaOv_PushInteger(f, (int64_t)v);
     } else if constexpr (k == 'b') {
         D2LuaOv_PushBool(f, v);
+    } else if constexpr (kRecordVaList<typename std::remove_cv<T>::type>) {
+        D2LuaOv_PushPointer(f, i, (const void*)&v, &TypeTag<typename std::remove_cv<T>::type>::c, false);
     } else if constexpr (k == 'w' || k == 'p') {
         D2LuaOv_PushPointer(f, i, (const void*)v, &TypeTag<typename std::remove_cv<T>::type>::c, k == 'w');
     } else if constexpr (k == 'r') {
@@ -325,6 +337,8 @@ struct Arg {
             return Integer<T>::From(D2LuaOv_ArgInteger(L, f, i, Integer<T>::kBits));
         } else if constexpr (k == 'b') {
             return D2LuaOv_ArgBool(L, f, i);
+        } else if constexpr (kRecordVaList<typename std::remove_cv<T>::type>) {
+            return *(const T*)D2LuaOv_ArgPointer(L, f, i, &TypeTag<typename std::remove_cv<T>::type>::c, false);
         } else if constexpr (k == 'w' || k == 'p') {
             return (T)D2LuaOv_ArgPointer(L, f, i, &TypeTag<typename std::remove_cv<T>::type>::c, k == 'w');
         } else if constexpr (k == 'c') {
