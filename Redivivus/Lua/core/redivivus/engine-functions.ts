@@ -8143,12 +8143,14 @@ export interface NS_D2Game_GAME<T extends Tier> {
     readonly "Task": NS_D2Game_GAME_Task<T>;
 }
 export interface NS_D2Game_GAME_Arena<T extends Tier> {
-    readonly "ARENA_ApplyScoreModifier": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nScoreType: number, dwParam: number) => void>;
+    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
+    readonly "ARENA_ApplyScoreModifier": RefusedFunction;
     readonly "ARENA_BroadcastKillToPlayers": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nBroadcastMode: number, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
     readonly "ARENA_BroadcastScoreOnJoin": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
     readonly "ARENA_ClearScoreDirty": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "ARENA_ClearUpdateFlag": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
-    readonly "ARENA_GetArenaTxtRecord": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
+    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
+    readonly "ARENA_GetArenaTxtRecord": RefusedFunction;
     readonly "ARENA_GetClientUpdateFlag": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
     readonly "ARENA_GetFlags": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
     readonly "ARENA_GetTemplate": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
@@ -8160,7 +8162,8 @@ export interface NS_D2Game_GAME_Arena<T extends Tier> {
     readonly "ARENA_IsNoCubeRecipes": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
     readonly "ARENA_IsScoreDirty": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ARENA_SetOrClearFlags": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, value: number, isOr: number) => void>;
-    readonly "ARENA_TestFlag": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, dwFlagMask: number) => boolean>;
+    /** Cannot be overridden: it is inlined (always_inline) at its call sites, so an override would miss them. */
+    readonly "ARENA_TestFlag": RefusedFunction;
     readonly "ARENA_TestFlags": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, eMask: number) => number>;
     readonly "ARENA_UpdatePlayerKillState": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
     readonly "AllocArenaControl": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nArena: number, eArenaFlags: number, nTemplate: number) => void>;
@@ -10356,7 +10359,7 @@ export interface NS_D2Game_PLAYER_PlayerSave2<T extends Tier> {
     readonly "PLRSAVE_ReadQuestsFromBuffer": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, ppQuestBuffer: P<T, "int"> | undefined, pnBytesRead: P<T, "int"> | undefined, dwParam: number) => number>;
     readonly "PLRSAVE_SetSkillIfNonZero": EngineFunction<(this: void, dwParam: number, pUnit: U<T> | undefined, eSkill: number, nSkillLevel: number) => void>;
     readonly "ReadStats": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, ppReadPos: P<T, "short"> | undefined, pEndBuf: P<T, "short"> | undefined, nFormat: number, nStatCount: number) => number>;
-    readonly "ReadStatsLong": EngineFunction<(this: void, pUnit: U<T> | undefined, ppReadPos: P<T, "short"> | undefined, pEndBuf: P<T, "short"> | undefined, nFileVersion: number) => number>;
+    readonly "ReadStatsLong": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, ppReadPos: P<T, "short"> | undefined, pEndBuf: P<T, "short"> | undefined, nFileVersion: number) => number>;
     readonly "ReadWaypoints": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, ppReadPos: P<T, "short"> | undefined, pEndBuf: P<T, "short"> | undefined, dwParam: number) => number>;
     readonly "SaveCorpseItems": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, ppWritePos: P<T, "uint8_t"> | undefined, pEndAddress: P<T, "uint8_t"> | undefined, bPage1: number, bPage2: number) => number>;
     readonly "SaveGolemItems": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, ppWritePos: P<T, "char"> | undefined, nEndOffset: P<T, "uint8_t"> | undefined, bPage1: number, bPage2: number) => number>;
