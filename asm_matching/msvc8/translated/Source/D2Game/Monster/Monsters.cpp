@@ -150,6 +150,13 @@
 #include "Source/D2Game/Skills/SkillSor.h"
 #include "Source/Fog/Src/Safesock.h"
 
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
