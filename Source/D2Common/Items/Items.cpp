@@ -3503,88 +3503,63 @@ uint8_t __stdcall ITEM_GetMaxSockCount(D2UnitStrc * pUnit) {
 // Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls ITEM_GetMaxSockCount for a hard cap, rolls the final count, sets ITEMFLAG_SOCKETED, and writes UNITSTAT_item_numsockets via STATLIST_SetUnitStat.
 // 1.14d mac: 001742ac D2Common::ITEMS::Items::ITEM_RollSocketCount
 void __stdcall ITEM_RollSocketCount(D2UnitStrc * pUnit, int nMaxSocksRandom) {
-    eD2ItemQuality nQuality;
-    D2UnitStrc* pUnit_00 = pUnit;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
+    if (GetTypeInline(pUnit) != UNIT_ITEM) {
       return;
     }
 
-    uint8_t bDim = 0;
-    uint32_t nUnit = 0x0;
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit_00->nClassId);
-    if (pItemsTxt) {
-      bDim = pItemsTxt->bInvWidth;
-      nUnit = (uint32_t)((uint32_t)(uint8_t)pItemsTxt->bInvHeight << 0x18);
+    int nMaxSockets = 6;
+    uint8_t nWidth = 0;
+    uint8_t nHeight = 0;
+    ITEM_GetItemsTxt_nWidthAndHeightInline(pUnit, &nWidth, &nHeight);
+    int nArea = nWidth * nHeight;
+    if (nArea <= 6) {
+      nMaxSockets = nArea;
     }
-
-    uint32_t nSocketArea = (nUnit >> 0x18) * (uint32_t)bDim;
-    uint32_t nMaxAllowed = 6;
-    if ((int32_t)nSocketArea <= 6) {
-      nMaxAllowed = nSocketArea;
-    }
-    if (!nSocketArea) {
+    if (!nArea) {
       return;
     }
-    if (pUnit_00->eUnitType == UNIT_ITEM && pUnit_00->pUnitData.pUnitDataItem) {
-      nQuality = pUnit_00->pUnitData.pUnitDataItem->eQuality;
-    } else {
-      nQuality = QUALITY_NORMAL;
-    }
 
-    nSocketArea = nMaxSocksRandom;
+    eD2ItemQuality nQuality = GetItemQualityInline(pUnit);
     switch (nQuality) {
       case QUALITY_SET:
-
-      case QUALITY_UNIQUE:
-        nSocketArea = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_item_numsockets, 0);
-      if ((int)nSocketArea <= 0) {
-        nSocketArea = nMaxSocksRandom;
-        if (nMaxAllowed) {
-          nMaxAllowed = 1;
+      case QUALITY_UNIQUE: {
+        int nStatSockets = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_numsockets, 0);
+        if (nStatSockets > 0) {
+          nMaxSocksRandom = nStatSockets;
+        } else if (nMaxSockets >= 1) {
+          nMaxSockets = 1;
         }
+        break;
       }
-
-      break;
       case QUALITY_RARE:
-        if ((int32_t)nMaxAllowed >= 2) {
-          nMaxAllowed = 2;
+        if (nMaxSockets >= 2) {
+          nMaxSockets = 2;
         }
-      break;
+        break;
       case QUALITY_MAGIC:
-        if ((int32_t)nMaxAllowed >= 4) {
-          nMaxAllowed = 4;
+        if (nMaxSockets >= 4) {
+          nMaxSockets = 4;
         }
-      break;
+        break;
       case QUALITY_CRAFTED:
-
       case QUALITY_TAMPERED:
-        if ((int32_t)nMaxAllowed >= 3) {
-          nMaxAllowed = 3;
+        if (nMaxSockets >= 3) {
+          nMaxSockets = 3;
         }
+        break;
     }
 
-    bDim = ITEM_GetMaxSockCount(pUnit_00);
-    if (bDim <= nMaxAllowed) {
-      bDim = ITEM_GetMaxSockCount(pUnit_00);
-      nMaxAllowed = (uint32_t)bDim;
+    if (nMaxSockets >= ITEM_GetMaxSockCount(pUnit)) {
+      nMaxSockets = ITEM_GetMaxSockCount(pUnit);
     }
 
-    uint32_t nMinSockets = nSocketArea;
-    if ((int)nSocketArea <= 1) {
-      nMinSockets = 1;
-    }
-    if ((int)nMinSockets < (int)nMaxAllowed && (nMaxAllowed = nSocketArea , (int)nSocketArea <= 1)) {
-      nMaxAllowed = 1;
-    } else if ((int)nMaxAllowed <= 0) {
+    nMaxSocksRandom = (nMaxSocksRandom > 1 ? nMaxSocksRandom : 1) < nMaxSockets ? (nMaxSocksRandom > 1 ? nMaxSocksRandom : 1) : nMaxSockets;
+    if (nMaxSocksRandom <= 0) {
       return;
     }
-    if (pUnit_00->eUnitType == UNIT_ITEM && pUnit_00->pUnitData.pUnitDataItem) {
-      eD2ItemFlag* pItemFlagsField;
-      pItemFlagsField = &pUnit_00->pUnitData.pUnitDataItem->dwItemFlags;
-      *pItemFlagsField |= ITEMFLAG_SOCKETED;
-    }
 
-    Stats::StatsEx::STATLIST_SetUnitStat(pUnit_00, UNITSTAT_item_numsockets, nMaxAllowed, 0);
+    ITEM_EditItemData_eItemFlagInline(pUnit, ITEMFLAG_SOCKETED, TRUE);
+    Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_item_numsockets, nMaxSocksRandom, 0);
 }
 
 // Sets the socket count on an item, clamping to [1, min(6, itemArea, ITEM_GetMaxSockCount)]. Only acts on UNIT_ITEM with nonzero grid area (width*height). Sets ITEMFLAG_SOCKETED on item flags and writes UNITSTAT_item_numsockets via STATLIST_SetUnitStat.

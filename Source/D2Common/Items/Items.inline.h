@@ -10,6 +10,7 @@
 #include "Source/D2Common/DataTbls/ItemTbls.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/D2UnitDataItemStrc.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 // The item helpers of the original's D2Common/CmnItems.h that it expands at their call sites.
 // VC8 at /Ob1 expands only functions marked inline, so the exported copies call these and the
@@ -51,6 +52,15 @@ static inline void ITEM_EditItemData_eItemFlagInline(D2UnitStrc * pUnit, eD2Item
     }
 
     pItemData->dwItemFlags &= ~eItemFlag;
+}
+
+// GetItemQuality (00627e70) as the game inlines it: ITEM_RollSocketCount 0062bcb0.
+static inline eD2ItemQuality GetItemQualityInline(D2UnitStrc * pUnit) {
+    if (Units::GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      return pUnit->pUnitData.pUnitDataItem->eQuality;
+    }
+
+    return QUALITY_NORMAL;
 }
 
 } // namespace D2Common::ITEMS::Items
