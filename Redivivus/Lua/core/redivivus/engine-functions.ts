@@ -4035,7 +4035,7 @@ export interface NS_D2Client_UI_npcmenu<T extends Tier> {
     readonly "NPCMENU_GambleMouseCallback": EngineFunction<(this: void) => number>;
     readonly "NPCMENU_GetCurrentShopMode": EngineFunction<(this: void) => number>;
     readonly "NPCMENU_GetMonsterSpecialType": EngineFunction<(this: void) => number>;
-    readonly "NPCMENU_HandleMenuSelection": EngineFunction<(this: void, bReopenMenu: number, pUnit: U<T> | undefined) => void>;
+    readonly "NPCMENU_HandleMenuSelection": EngineFunction<(this: void, pUnit: U<T> | undefined, bReopenMenu: number) => void>;
     readonly "NPCMENU_HandlePlayerInteractionEnd": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "NPCMENU_HandleQuestItemPacket": EngineFunction<(this: void, byUnitType: number, nUnitGUID: number) => void>;
     readonly "NPCMENU_HandleTradeAccepted": EngineFunction<(this: void) => void>;
