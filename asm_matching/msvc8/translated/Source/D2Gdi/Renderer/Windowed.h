@@ -230,7 +230,6 @@ void __fastcall RENDERER_WINDOWED_DrawLineBresenham(POINT * pnEndPoint, POINT * 
 void __fastcall DrawRect(RECT * pRect, int nPaletteIndex);
 void __fastcall DrawRectEx(RECT * pRect, int nPaletteIndex);
 void __fastcall DrawSolidRect(tagRECT * pRect, uint8_t nPaletteIndex);
-void __stdcall DrawSolidRect_HaltTail(int nLine);
 void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex);
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
 void __stdcall RENDERER_WINDOWED_ClearFramebuffer(int bPartial);

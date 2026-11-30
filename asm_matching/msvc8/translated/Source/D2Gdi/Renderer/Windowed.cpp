@@ -1049,60 +1049,47 @@ void __fastcall DrawRectEx(RECT * pRect, int nPaletteIndex) {
 }
 
 void __fastcall DrawSolidRect(tagRECT * pRect, uint8_t nPaletteIndex) {
-    uint8_t* _Dst;
-    size_t _Size;
-    int nRight = pRect->left;
-    int nRightEdge = pRect->right;
-    if (nRight > nRightEdge) {
+    if (!(pRect->left <= pRect->right)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15e);
       exit(-1);
     }
-
-    int nBottom = pRect->top;
-    int nTop = pRect->bottom;
-    if (!(nBottom <= nTop)) {
-      DrawSolidRect_HaltTail(0x15f);
+    if (!(pRect->top <= pRect->bottom)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15f);
+      exit(-1);
+    }
+    if (pRect->right < 0 || pRect->left >= RENDERER_nWindowWidth || pRect->bottom < 0 || pRect->top >= RENDERER_nWindowHeight) {
       return;
     }
-    if (!(nRightEdge >= 0 && nRight < RENDERER_nWindowWidth && nTop >= 0 && nBottom < RENDERER_nWindowHeight)) {
-      return;
-    }
-    if (nRight < 0) {
+    if (pRect->left < 0) {
       pRect->left = 0;
     }
-    if (nRightEdge >= RENDERER_nWindowWidth) {
+    if (pRect->right >= RENDERER_nWindowWidth) {
       pRect->right = RENDERER_nWindowWidth - 1;
     }
-    if (nBottom < 0) {
+    if (pRect->top < 0) {
       pRect->top = 0;
     }
-    if (nTop >= RENDERER_nWindowHeight) {
+    if (pRect->bottom >= RENDERER_nWindowHeight) {
       pRect->bottom = RENDERER_nWindowHeight - 1;
     }
 
-    _Size = pRect->right - pRect->left;
-    nRight = pRect->bottom - pRect->top;
-    if (!(_Size && nRight)) {
+    const uint32_t nFillWidth = pRect->right - pRect->left;
+    int nRowCount = pRect->bottom - pRect->top;
+    if (!nFillWidth || !nRowCount) {
       return;
     }
 
-    _Dst = gpRenderBackBufferBits + (pRect->top * RENDERER_nWindowWidth + pRect->left);
-    do {
-      nRight--;
-      if (_Size > 0) {
-        memset(_Dst, nPaletteIndex, _Size);
+    uint8_t* pRowDst = gpRenderBackBufferBits + (pRect->top * RENDERER_nWindowWidth + pRect->left);
+    while (nRowCount--) {
+      for (uint32_t x = 0; x < nFillWidth; x++) {
+        pRowDst[x] = nPaletteIndex;
       }
 
-      _Dst += RENDERER_nWindowWidth;
-    } while (nRight);
-
-    return;
+      pRowDst += RENDERER_nWindowWidth;
+    }
 }
 
-void __stdcall DrawSolidRect_HaltTail(int nLine) {
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
-}
+
 
 void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex) {
     tagRECT sRect;

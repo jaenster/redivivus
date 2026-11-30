@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Multi::OOG::ChatDlg { constexpr auto d2lua_ov_12099 = &CHATDLG_GameListCallback_Noop; }
-namespace D2Multi::OOG::ChatDlg { constexpr auto d2lua_ov_12100 = &CHATDLG_PrintCallback_SetFlag; }
+namespace D2Multi::OOG::ChatDlg { constexpr auto d2lua_ov_12098 = &CHATDLG_GameListCallback_Noop; }
+namespace D2Multi::OOG::ChatDlg { constexpr auto d2lua_ov_12099 = &CHATDLG_PrintCallback_SetFlag; }
 
-D2LUA_OV_CHECK("D2Multi.OOG.ChatDlg.CHATDLG_GameListCallback_Noop", ::D2Multi::OOG::ChatDlg::d2lua_ov_12099, "v");
-D2LUA_OV_CHECK("D2Multi.OOG.ChatDlg.CHATDLG_PrintCallback_SetFlag", ::D2Multi::OOG::ChatDlg::d2lua_ov_12100, "nn");
+D2LUA_OV_CHECK("D2Multi.OOG.ChatDlg.CHATDLG_GameListCallback_Noop", ::D2Multi::OOG::ChatDlg::d2lua_ov_12098, "v");
+D2LUA_OV_CHECK("D2Multi.OOG.ChatDlg.CHATDLG_PrintCallback_SetFlag", ::D2Multi::OOG::ChatDlg::d2lua_ov_12099, "nn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12099, "D2Multi.OOG.ChatDlg.CHATDLG_GameListCallback_Noop", ::D2Multi::OOG::ChatDlg::d2lua_ov_12099, 4, "v", ""),
-    D2LUA_OV(12100, "D2Multi.OOG.ChatDlg.CHATDLG_PrintCallback_SetFlag", ::D2Multi::OOG::ChatDlg::d2lua_ov_12100, 4, "nn", ""),
+    D2LUA_OV(12098, "D2Multi.OOG.ChatDlg.CHATDLG_GameListCallback_Noop", ::D2Multi::OOG::ChatDlg::d2lua_ov_12098, 4, "v", ""),
+    D2LUA_OV(12099, "D2Multi.OOG.ChatDlg.CHATDLG_PrintCallback_SetFlag", ::D2Multi::OOG::ChatDlg::d2lua_ov_12099, 4, "nn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Multi_OOG_ChatDlg = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
