@@ -502,120 +502,102 @@ BOOL __stdcall RENDERER_GLIDE_InitTextureMemory() {
     static uint32_t gnGlideTexMemBaseAddress[3] = {}; D2_STATIC_GUARD(gnGlideTexMemBaseAddress, "D2Glide::Renderer::Glide::RENDERER_GLIDE_InitTextureMemory::gnGlideTexMemBaseAddress");
     static uint32_t gnGlideTextureMemoryMax[3] = {}; D2_STATIC_GUARD(gnGlideTextureMemoryMax, "D2Glide::Renderer::Glide::RENDERER_GLIDE_InitTextureMemory::gnGlideTextureMemoryMax");
 
-    int32_t nAllocSize;
-    int nVramStart;
-    int nTotalTexMem;
-    uint32_t nSecondaryTMUFlag;
-    uint32_t nSubtileTexSize;
-    uint32_t nFloorTexSize;
-    uint32_t dwAlignMask;
-    uint32_t nTexMemMax;
-    uint32_t* pnTexMemBase;
-    uint32_t nMaskTmp = gnGlideTextureMemoryMask - 1;
-    int nCacheEnd = 0;
+    uint32_t dwAlignMask = gnGlideTextureMemoryMask - 1;
+    uint32_t nTotalTexMem = 0;
     uint32_t nLargeTexSize = 0x10000;
     uint32_t nMedTexSize = 0x4000;
     uint32_t nSmallTexSize = 0x1000;
-    if (nMaskTmp & 0x10000) {
-      nLargeTexSize = (nMaskTmp | 0x10000) + 1;
+    if (dwAlignMask & 0x10000) {
+      nLargeTexSize = (dwAlignMask | 0x10000) + 1;
     }
-    if (nMaskTmp & 0x4000) {
-      nMedTexSize = (nMaskTmp | 0x4000) + 1;
+    if (dwAlignMask & 0x4000) {
+      nMedTexSize = (dwAlignMask | 0x4000) + 1;
     }
-    if (nMaskTmp & 0x1000) {
-      nSmallTexSize = (nMaskTmp | 0x1000) + 1;
-    }
-
-    for (nTotalTexMem = 0; nTotalTexMem < gnGlideTextureMemoryUsed; nTotalTexMem++) {
-      FxU32 nTexMemAddr;
-      nTexMemAddr = (*GLIDEDLL_grTexMinAddress_4)(nTotalTexMem);
-      gnGlideTexMemBaseAddress[nTotalTexMem] = nTexMemAddr;
-      nTexMemAddr = (*GLIDEDLL_grTexMaxAddress_4)(nTotalTexMem);
-      gnGlideTextureMemoryMax[nTotalTexMem] = nTexMemAddr;
-      pnTexMemBase = gnGlideTexMemBaseAddress + nTotalTexMem;
-      nCacheEnd += nTexMemAddr - *pnTexMemBase;
+    if (dwAlignMask & 0x1000) {
+      nSmallTexSize = (dwAlignMask | 0x1000) + 1;
     }
 
-    nMaskTmp = gnGlideTexMemBaseAddress[0];
-    float fTotalTexMemBytes = (float)nCacheEnd;
-    if (nCacheEnd < 0) {
-      fTotalTexMemBytes += 4294967296.0;
+    for (int nTMU = 0; nTMU < gnGlideTextureMemoryUsed; nTMU++) {
+      gnGlideTexMemBaseAddress[nTMU] = (*GLIDEDLL_grTexMinAddress_4)(nTMU);
+      gnGlideTextureMemoryMax[nTMU] = (*GLIDEDLL_grTexMaxAddress_4)(nTMU);
+      nTotalTexMem += gnGlideTextureMemoryMax[nTMU] - gnGlideTexMemBaseAddress[nTMU];
     }
-    if (!(3670016.0 <= fTotalTexMemBytes)) {
+
+    if ((float)nTotalTexMem < 3.5 * 1024 * 1024) {
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t have enough video memory (3.5 MB) to adequately run Diablo II!\n");
       return 0;
     }
+
+    uint32_t nVramStart = gnGlideTexMemBaseAddress[0];
+    int nTMU = 0;
     if (gbGlidePerspectiveMode) {
-      dwAlignMask = gnGlideTextureMemoryMask - 1;
-      nSubtileTexSize = 0x400;
-      if (dwAlignMask & 0x400) {
-        nSubtileTexSize = (dwAlignMask | 0x400) + 1;
+      uint32_t dwTileAlignMask = gnGlideTextureMemoryMask - 1;
+      uint32_t nSubtileTexSize = 0x400;
+      if (dwTileAlignMask & 0x400) {
+        nSubtileTexSize = (dwTileAlignMask | 0x400) + 1;
+      }
+      uint32_t nFloorTexSize = 0x8000;
+      if (dwTileAlignMask & 0x8000) {
+        nFloorTexSize = (dwTileAlignMask | 0x8000) + 1;
       }
 
-      nFloorTexSize = 0x8000;
-      if (dwAlignMask & 0x8000) {
-        nFloorTexSize = (dwAlignMask | 0x8000) + 1;
-      }
-
-      nMaskTmp += RENDERER_GLIDE_InitDebugFont(gnGlideTexMemBaseAddress[0], gnGlideTextureMemoryMask);
-      nCacheEnd = nMaskTmp;
-      nMaskTmp = gnGlideTextureMemoryMax[0] - nCacheEnd;
-      if (gnGlideTextureMemoryUsed >= 2) {
-        gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes = nMaskTmp * 3 >> 2;
-        if ((uint32_t)gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes < 0x1ccccc) {
-          gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes = 0x1ccccc;
+      nVramStart += RENDERER_GLIDE_InitDebugFont(nVramStart, gnGlideTextureMemoryMask);
+      uint32_t nFree = gnGlideTextureMemoryMax[0] - nVramStart;
+      uint32_t nCacheEnd;
+      if (gnGlideTextureMemoryUsed > 1) {
+        uint32_t nFloorSize = 3 * nFree / 4;
+        if (nFloorSize < 0x1ccccc) {
+          nFloorSize = 0x1ccccc;
         }
-
-        nCacheEnd = glFloorCache::GLFLOOR_Initialize(&glBlocks::gGlideFloorTextureCache, nCacheEnd, gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes + nCacheEnd, nFloorTexSize);
+        gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes = nFloorSize;
+        nCacheEnd = glFloorCache::GLFLOOR_Initialize(&glBlocks::gGlideFloorTextureCache, nVramStart, nFloorSize + nVramStart, nFloorTexSize);
         gnTextureMemoryUsageBytes.nGlideSubtileCacheMemBytes = gnGlideTextureMemoryMax[0] - nCacheEnd;
-        nMaskTmp = glSubtileCache::GLSUBTILE_Initialize(&glBlocks::gGlideSubtileTextureCache, nCacheEnd, gnGlideTextureMemoryMax[0], nSubtileTexSize);
+        nCacheEnd = glSubtileCache::GLSUBTILE_Initialize(&glBlocks::gGlideSubtileTextureCache, nCacheEnd, gnGlideTextureMemoryMax[0], nSubtileTexSize);
       } else {
-        gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes = nMaskTmp >> 1;
-        if ((uint32_t)gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes >= 0x300000) {
-          gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes = 0x300000;
+        uint32_t nFloorSize = nFree / 2;
+        if (nFree / 2 >= 0x300000) {
+          nFloorSize = 0x300000;
         }
-
-        nMaskTmp >>= 2;
-        if (nMaskTmp >= 0x100000) {
-          nMaskTmp = 0x100000;
+        uint32_t nSubtileSize = nFree / 4;
+        if (nFree / 4 >= 0x100000) {
+          nSubtileSize = 0x100000;
         }
-
-        nCacheEnd = glFloorCache::GLFLOOR_Initialize(&glBlocks::gGlideFloorTextureCache, nCacheEnd, gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes + nCacheEnd, nFloorTexSize);
-        gnTextureMemoryUsageBytes.nGlideSubtileCacheMemBytes = nMaskTmp;
-        nMaskTmp = glSubtileCache::GLSUBTILE_Initialize(&glBlocks::gGlideSubtileTextureCache, nCacheEnd, nMaskTmp + nCacheEnd, nSubtileTexSize);
-      }
-      if (1 < gnGlideTextureMemoryUsed) {
-        nMaskTmp = gnGlideTexMemBaseAddress[1];
+        gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes = nFloorSize;
+        nCacheEnd = glFloorCache::GLFLOOR_Initialize(&glBlocks::gGlideFloorTextureCache, nVramStart, nFloorSize + nVramStart, nFloorTexSize);
+        gnTextureMemoryUsageBytes.nGlideSubtileCacheMemBytes = nSubtileSize;
+        nCacheEnd = glSubtileCache::GLSUBTILE_Initialize(&glBlocks::gGlideSubtileTextureCache, nCacheEnd, nSubtileSize + nCacheEnd, nSubtileTexSize);
       }
 
-      nSecondaryTMUFlag = (uint32_t)(1 < gnGlideTextureMemoryUsed);
-      nTexMemMax = gnGlideTextureMemoryMax[nSecondaryTMUFlag];
-      nCacheEnd = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache, nMaskTmp, (nTexMemMax - nMaskTmp) * 0x19 / 100 + nMaskTmp, nLargeTexSize);
+      if (gnGlideTextureMemoryUsed > 1) {
+        nCacheEnd = gnGlideTexMemBaseAddress[1];
+        nTMU = 1;
+      }
+
+      uint32_t nStart = nCacheEnd;
+      uint32_t nSize = gnGlideTextureMemoryMax[nTMU] - nStart;
+      nCacheEnd = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache, nStart, nStart + 25 * nSize / 100, nLargeTexSize);
       gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = gGlideVertex0.aTextureCache[0].nMaxEntries * nLargeTexSize;
-      nCacheEnd = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 1, nCacheEnd, (nTexMemMax - nMaskTmp) * 0x41 / 100 + nMaskTmp, nMedTexSize);
+      nCacheEnd = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 1, nCacheEnd, nStart + 65 * nSize / 100, nMedTexSize);
       gnTextureMemoryUsageBytes.nGlideMediumTextureCacheMemBytes = gGlideVertex0.aTextureCache[1].nMaxEntries * nMedTexSize;
-      glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 2, nCacheEnd, gnGlideTextureMemoryMax[nSecondaryTMUFlag], nSmallTexSize);
+      glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 2, nCacheEnd, gnGlideTextureMemoryMax[nTMU], nSmallTexSize);
       gnTextureMemoryUsageBytes.nGlideLargeTextureCacheMemBytes = gGlideVertex0.aTextureCache[2].nMaxEntries * nSmallTexSize;
-    } else {
-      if (RENDERER_nWindowWidth == 800 && RENDERER_nWindowHeight == 600) {
-        nMaskTmp += GLSMACK_AllocTextureMemory(gnGlideTexMemBaseAddress[0], gnGlideTextureMemoryMask);
-        nCacheEnd = nMaskTmp;
-        nTotalTexMem = gnGlideTextureMemoryMax[0] - nCacheEnd;
-        if (gnGlideTextureMemoryUsed > 1) {
-          nCacheEnd = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 1, nCacheEnd, (uint32_t)(nTotalTexMem * 0x32) / 100 + nCacheEnd, nMedTexSize);
-          gnTextureMemoryUsageBytes.nGlideMediumTextureCacheMemBytes = gGlideVertex0.aTextureCache[1].nMaxEntries * nMedTexSize;
-          glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 2, nCacheEnd, gnGlideTextureMemoryMax[0], nSmallTexSize);
-          gnTextureMemoryUsageBytes.nGlideLargeTextureCacheMemBytes = gGlideVertex0.aTextureCache[2].nMaxEntries * nSmallTexSize;
-          glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache, gnGlideTexMemBaseAddress[1], gnGlideTextureMemoryMax[1], nLargeTexSize);
-          gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = gGlideVertex0.aTextureCache[0].nMaxEntries * nLargeTexSize;
-        } else {
-          nVramStart = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache, nCacheEnd, (uint32_t)(nTotalTexMem * 0x32) / 100 + nCacheEnd, nLargeTexSize);
-          gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = gGlideVertex0.aTextureCache[0].nMaxEntries * nLargeTexSize;
-          nCacheEnd = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 1, nVramStart, (uint32_t)(nTotalTexMem * 0x4b) / 100 + nCacheEnd, nMedTexSize);
-          gnTextureMemoryUsageBytes.nGlideMediumTextureCacheMemBytes = gGlideVertex0.aTextureCache[1].nMaxEntries * nMedTexSize;
-          glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 2, nCacheEnd, gnGlideTextureMemoryMax[0], nSmallTexSize);
-          gnTextureMemoryUsageBytes.nGlideLargeTextureCacheMemBytes = gGlideVertex0.aTextureCache[2].nMaxEntries * nSmallTexSize;
-        }
+    } else if (RENDERER_nWindowWidth == 800 && RENDERER_nWindowHeight == 600) {
+      nVramStart += GLSMACK_AllocTextureMemory(nVramStart, gnGlideTextureMemoryMask);
+      uint32_t nFree = gnGlideTextureMemoryMax[0] - nVramStart;
+      if (gnGlideTextureMemoryUsed > 1) {
+        int nCacheEnd = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 1, nVramStart, nVramStart + 50 * nFree / 100, nMedTexSize);
+        gnTextureMemoryUsageBytes.nGlideMediumTextureCacheMemBytes = gGlideVertex0.aTextureCache[1].nMaxEntries * nMedTexSize;
+        glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 2, nCacheEnd, gnGlideTextureMemoryMax[0], nSmallTexSize);
+        gnTextureMemoryUsageBytes.nGlideLargeTextureCacheMemBytes = gGlideVertex0.aTextureCache[2].nMaxEntries * nSmallTexSize;
+        glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache, gnGlideTexMemBaseAddress[1], gnGlideTextureMemoryMax[1], nLargeTexSize);
+        gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = gGlideVertex0.aTextureCache[0].nMaxEntries * nLargeTexSize;
+      } else {
+        int nCacheEnd = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache, nVramStart, nVramStart + 50 * nFree / 100, nLargeTexSize);
+        gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = gGlideVertex0.aTextureCache[0].nMaxEntries * nLargeTexSize;
+        nCacheEnd = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 1, nCacheEnd, nVramStart + 75 * nFree / 100, nMedTexSize);
+        gnTextureMemoryUsageBytes.nGlideMediumTextureCacheMemBytes = gGlideVertex0.aTextureCache[1].nMaxEntries * nMedTexSize;
+        glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 2, nCacheEnd, gnGlideTextureMemoryMax[0], nSmallTexSize);
+        gnTextureMemoryUsageBytes.nGlideLargeTextureCacheMemBytes = gGlideVertex0.aTextureCache[2].nMaxEntries * nSmallTexSize;
       }
     }
 
