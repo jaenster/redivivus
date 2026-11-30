@@ -369,7 +369,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006cee70	128	128	.rdata	Storm	gaHashSeedTable	?gaHashSeedTable@?1??SStrHash64@SSTR@Source@Storm@@YG_KPAEE_K@Z@4PAUD2HashSeedPairStrc@@A	Source/Storm/Source/SSTR	data	name	D2HashSeedPairStrc[16]	MATCH		-1	0	128	
 006ceef0	8	8	.rdata	D2CMP	gdConst1	__real@3ff0000000000000	Source/D2CMP/Draw	literal	datamap	double	MATCH		-1	0	8	
 006ceef8	18	18	.rdata	Storm	s___SOURCE_SSTR_CPP_006ceef8			strlit	use	TerminatedCString	MATCH		-1	0	18	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
-006cef10	8	8	.rdata	D2CMP	gfFloatScalingFactor	__real@3fb99999a0000000	Source/D2CMP/Draw	literal	datamap	double	VALUE	VALUE	3	4	4	FLOAT; 4 bytes differ; referenced by our code
+006cef10	8	8	.rdata	D2CMP	gfFloatScalingFactor	__real@3fe0000000000000	Source/D2CMP/Draw	literal	datamap	double	MATCH		-1	0	8	
 006cef18	8	8	.rdata	Storm	cSStrAtoDecimalPoint	_cSStrAtoDecimalPoint	Source/Storm/Source/SSTR	data	name	undefined8	MATCH		-1	0	8	
 006cef20	1	1	.rdata	Global	gbFloatConstantBase	?gbFloatConstantBase@@3EA	Source/globals/globals	data	name	byte	MATCH		-1	0	1	address claimed by 2 symbols
 006cef20	1	8	.rdata	D2CMP	gbFloatConstantBase	__real@0000000000000000	Source/D2CMP/Draw	literal	datamap	byte	MATCH		-1	0	1	address claimed by 2 symbols
@@ -1660,6 +1660,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006dd45c	12	12	.rdata	D2Glide	s_glide3x_dll_006dd45c			strlit	use	TerminatedCString	MATCH		-1	0	12	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006dd468	17	17	.rdata	D2Glide	s___Src_glCore_cpp_006dd468			strlit	use	TerminatedCString	MATCH		-1	0	17	untyped string, 4 code and 0 data uses in the original; 4 of 4 uses agree
 006dd480	74	74	.rdata	D2Glide	s___Doesn_t_have_enough_video_memor_006dd480			strlit	use	TerminatedCString	MATCH		-1	0	74	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
+006dd4d0	1	8	.rdata	D2Glide	gnFontCharacterSpacing	__real@414c000000000000	Source/D2Glide/Src/glCore	literal	datamap	byte	MATCH		-1	0	1	
 006dd4d6	31	0	.rdata	?	s_LAOpening_Glide_window_failed__006dd4d6			strlit	none	string	UNUSED		-1	0	0	untyped string, 0 code and 0 data uses in the original
 006dd4f8	19	19	.rdata	D2Glide	s___Src_glSprite_cpp_006dd4f8			strlit	use	string	MATCH		-1	0	19	untyped string, 4 code and 0 data uses in the original; 4 of 4 uses agree
 006dd510	1	1	.rdata	D2Glide	gnFontKerningTracking	_gnFontKerningTracking	Source/D2Glide/Renderer/Glide	data	name	byte	MATCH		-1	0	1	
@@ -2385,13 +2386,13 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006e5e70	41	41	.rdata	D2CMP	lpOutputString_006e5e70			strlit	use	char[41]	MATCH		-1	0	41	typed string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006e5e9c	32	32	.rdata	D2CMP	s_Unable_to_extract_palette_from__006e5e9c			strlit	use	string	MATCH		-1	0	32	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006e5ebc	16	16	.rdata	D2CMP	s_Unable_to_open__006e5ebc			strlit	use	string	MATCH		-1	0	16	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
-006e5ed0	8	8	.rdata	D2CMP	gdConst30		Source/D2CMP/Draw	const	tu-literal	double	MATCH		-1	0	8	double 30.0 read by Source/D2CMP/Draw
-006e5ed8	8	8	.rdata	D2CMP	gdConst315		Source/D2CMP/Draw	const	tu-literal	double	MATCH		-1	0	8	double 315.0 read by Source/D2CMP/Draw
-006e5ee0	8	8	.rdata	D2CMP	gdConst45		Source/D2CMP/Draw	const	tu-literal	double	MATCH		-1	0	8	double 45.0 read by Source/D2CMP/Draw
-006e5ee8	8	8	.rdata	D2CMP	gdConst1_2		Source/D2CMP/Draw	const	tu-literal	double	MATCH		-1	0	8	double 1.2000000476837158 read by Source/D2CMP/Draw
+006e5ed0	8	8	.rdata	D2CMP	gdConst30	__real@403e000000000000	Source/D2CMP/Draw	literal	datamap	double	MATCH		-1	0	8	
+006e5ed8	8	8	.rdata	D2CMP	gdConst315	__real@4073b00000000000	Source/D2CMP/Draw	literal	datamap	double	MATCH		-1	0	8	
+006e5ee0	8	8	.rdata	D2CMP	gdConst45	__real@4046800000000000	Source/D2CMP/Draw	literal	datamap	double	MATCH		-1	0	8	
+006e5ee8	8	8	.rdata	D2CMP	gdConst1_2	__real@3ff3333340000000	Source/D2CMP/Draw	literal	datamap	double	MATCH		-1	0	8	
 006e5ef0	8	8	.rdata	D2CMP	gdConst0_2	__real@3fc99999a0000000	Source/D2CMP/Draw	literal	datamap	double	MATCH		-1	0	8	
-006e5ef8	8	8	.rdata	D2CMP	gdConst0_1		Source/D2CMP/Draw	const	tu-literal	double	MATCH		-1	0	8	double 0.10000000149011612 read by Source/D2CMP/Draw
-006e5f00	8	8	.rdata	D2CMP	gdConst15		Source/D2CMP/Draw	const	tu-literal	double	MATCH		-1	0	8	double 15.0 read by Source/D2CMP/Draw
+006e5ef8	8	8	.rdata	D2CMP	gdConst0_1	__real@3fb99999a0000000	Source/D2CMP/Draw	literal	datamap	double	MATCH		-1	0	8	
+006e5f00	8	8	.rdata	D2CMP	gdConst15	__real@402e000000000000	Source/D2CMP/Draw	literal	datamap	double	MATCH		-1	0	8	
 006e5f08	18	18	.rdata	D2CMP	s___SRC_FastCmp_cpp_006e5f08			strlit	use	TerminatedCString	MATCH		-1	0	18	untyped string, 7 code and 0 data uses in the original; 7 of 7 uses agree
 006e5f1c	19	19	.rdata	D2CMP	s___SRC_LRUCache_cpp_006e5f1c			strlit	use	string	MATCH		-1	0	19	untyped string, 4 code and 0 data uses in the original; 4 of 4 uses agree
 006e5f30	18	18	.rdata	D2CMP	s___SRC_Tilecmp_cpp_006e5f30			strlit	use	string	MATCH		-1	0	18	untyped string, 28 code and 0 data uses in the original; 28 of 28 uses agree
@@ -3276,6 +3277,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006e8cd0	320	320	.rdata	D2Common	gaAnimTableExpansion	_gaAnimTableExpansion	Source/D2Common/Units/Units	data	name	int[80]	MATCH		-1	0	320	
 006e8e10	18	18	.rdata	D2Common	s___UNITS_Units_cpp_006e8e10			strlit	use	string	MATCH		-1	0	18	untyped string, 23 code and 0 data uses in the original; 23 of 23 uses agree
 006e8e24	60	60	.rdata	D2Common	gaUnitStatDiminished	?gaUnitStatDiminished@?1??GetDiminishedStat@Units@D2Common@@YAHPAUD2UnitStrc@@H@Z@4PAUD2UnitStatDiminishedEntryStrc@@A	Source/D2Common/Units/Units	data	name	D2UnitStatDiminishedEntryStrc[5]	MATCH		-1	0	60	
+006e8e60	392	392	.rdata	D2Common	gdwUnitStrucFieldMask	?gaClassWeaponFrameBonus@?1??UNITS_GetFrameBonus@Units@D2Common@@YGIPAUD2UnitStrc@@@Z@4PAIA	Source/D2Common/Units/Units	data	datamap	uint[98]	MATCH		-1	0	392	
 006e8fe8	3	3	.rdata	D2Common	s_wt_006e8fe8			strlit	use	TerminatedCString	MATCH		-1	0	3	untyped string, 2 code and 0 data uses in the original; 1 of 1 uses agree
 006e8fec	21	21	.rdata	D2Common	s__02u__02u__02u__03u__006e8fec			strlit	use	TerminatedCString	MATCH		-1	0	21	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
 006e9004	37	37	.rdata	D2Common	s__01lu__01lu__01lu__02lu___50s___5_006e9004			strlit	use	TerminatedCString	MATCH		-1	0	37	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
@@ -4983,7 +4985,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006ee81c	1	1	.rdata	D2Common	gaCubeRecipeItemTypeFlags_11	_gaCubeRecipeItemTypeFlags_11	Source/D2Common/Txt/Cube	data	name	undefined1	MATCH		-1	0	1	
 006ee820	1	1	.rdata	D2Common	gaCubeRecipeItemTypeFlags_10	_gaCubeRecipeItemTypeFlags_10	Source/D2Common/Txt/Cube	data	name	undefined1	MATCH		-1	0	1	
 006ee824	3	4	.rdata	D2Common	gaCubeRecipeItemTypeFlags_9	_gaCubeRecipeItemTypeFlags_9	Source/D2Common/Txt/Cube	data	name	char[3]	MATCH		-1	0	3	
-006ee828	4	4	.rdata	D2Common	gaCubeRecipeItemTypeFlags_8	?gaCubeRecipeItemTypeFlags_8@?1??CUBE_ParseInputItem@Cube@Txt@D2Common@@YGXPADPAUD2CubeInputStrc@@@Z@4HA	Source/D2Common/Txt/Cube	data	name	int	MATCH		-1	0	4	
+006ee828	4	4	.rdata	D2Common	gaCubeRecipeItemTypeFlags_8	?gaCubeRecipeItemTypeFlags_8@?1??CUBE_ParseInputItem@Cube@Txt@D2Common@@YGHPADPAUD2CubeInputStrc@@@Z@4HA	Source/D2Common/Txt/Cube	data	name	int	MATCH		-1	0	4	
 006ee82c	2	2	.rdata	D2Common	gaCubeRecipeItemTypeFlags_7	_gaCubeRecipeItemTypeFlags_7	Source/D2Common/Txt/Cube	data	name	char[2]	MATCH		-1	0	2	
 006ee84c	8	8	.rdata	D2Common	s_useitem_006ee84c			strlit	use	string	MATCH		-1	0	8	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006ee854	8	8	.rdata	D2Common	s_usetype_006ee854			strlit	use	string	MATCH		-1	0	8	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
@@ -7928,7 +7930,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0077bd94	4	4	.bss	D2Multi	gpChatDlgInputEditBox	?gpChatDlgInputEditBox@@3PAUD2WinEditBox@@A	Source/D2Multi/Src/ChatDlg	data	name	D2WinEditBox *	MATCH		-1	0	4	
 0077bd98	4	4	.bss	D2Multi	BattleNetNews	_BattleNetNews	Source/D2Multi/Src/ChatDlg	data	name	D2WinTextBox *	MATCH		-1	0	4	
 0077bd9c	4	4	.bss	D2Multi	gpControlJoinGameError	?gpControlJoinGameError@@3PAUD2WinTextBox@@A	Source/D2Multi/Src/ChatDlg	data	name	D2WinTextBox *	MATCH		-1	0	4	
-0077bda0	4	4	.bss	D2Multi	gnOpenBNetMode	?gnOpenBNetMode@@3IA	Source/D2Multi/Src/ChatDlg	data	name	undefined4	MATCH		-1	0	4	
+0077bda0	4	4	.bss	D2Multi	gnOpenBNetMode	_gnOpenBNetMode	Source/D2Multi/Src/ChatDlg	data	name	undefined4	MATCH		-1	0	4	
 0077bda4	4	4	.bss	D2Multi	gpfnChatDlgCallback	_gpfnChatDlgCallback	Source/D2Multi/Src/ChatDlg	data	name	ChatDlgCallback *	MATCH		-1	0	4	
 0077bda8	4	4	.bss	D2Multi	gdwLastChannelListClickTick	?gdwLastChannelListClickTick@?1??OOGUTIL_HandleChannelListDoubleClick@OOGUtilities@D2Multi@@YGHPAUD2ControlMsg@@@Z@4IA	Source/D2Multi/Src/ChatDlg	data	name	uint	MATCH		-1	0	4	
 0077bdac	4	4	.bss	D2Multi	gpChatMessageQueueHead	?gpChatMessageQueueHead@@3PAUD2ChatDlgUnknown_0x10@@A	Source/D2Multi/Src/ChatDlg	data	name	D2ChatDlgUnknown_0x10 *	MATCH		-1	0	4	
@@ -9146,7 +9148,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0087e97c	4	4	.bss	D2Glide	GLIDEDLL_grDepthMask@4	?GLIDEDLL_grDepthMask_4@Glide@Renderer@D2Glide@@3P6GXH@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grDepthMask *	MATCH		-1	0	4	
 0087e980	288	288	.bss	D2Glide	gaGlidePaletteTableData	?gaGlidePaletteTableData@?1??SetPaletteTable@Glide@Renderer@D2Glide@@YIXPAPAE@Z@4PAPAEA	Source/D2Glide/Src/glCore	data	name	BYTE *[72]	MATCH		-1	0	288	
 0087eaa0	4	4	.bss	D2Glide	GLIDEDLL_grDrawPoint@4	?GLIDEDLL_grDrawPoint_4@Glide@Renderer@D2Glide@@3P6GXPAX@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grDrawPoint *	MATCH		-1	0	4	
-0087eaa4	12	12	.bss	D2Glide	gnGlideTexMemBaseAddress	?gnGlideTexMemBaseAddress@?1??RENDERER_GLIDE_InitTextureMemory@Glide@Renderer@D2Glide@@YGHXZ@4PAIA	Source/D2Glide/Src/glCore	data	name	uint[3]	MATCH		-1	0	12	
+0087eaa4	12	12	.bss	D2Glide	gnGlideTexMemBaseAddress	?gnGlideTexMemBaseAddress@Glide@Renderer@D2Glide@@3PAIA	Source/D2Glide/Src/glCore	data	name	uint[3]	MATCH		-1	0	12	
 0087eab0	4	4	.bss	D2Glide	GLIDEDLL_grGlideShutdown@0	?GLIDEDLL_grGlideShutdown_0@Glide@Renderer@D2Glide@@3P6GXXZA	Source/D2Glide/Renderer/Glide	data	datamap	grGlideShutdown *	MATCH		-1	0	4	
 0087eab4	4	4	.bss	D2Glide	GLIDEDLL_grDitherMode@4	?GLIDEDLL_grDitherMode_4@Glide@Renderer@D2Glide@@3P6GXI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grDitherMode *	MATCH		-1	0	4	
 0087eab8	4	4	.bss	D2Glide	GLIDEDLL_grTexDownloadMipMap@16	?GLIDEDLL_grTexDownloadMipMap_16@Glide@Renderer@D2Glide@@3P6GXIIIPAUGrTexInfo@@@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grTexDownloadMipMap *	MATCH		-1	0	4	
@@ -9160,7 +9162,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0087ead8	4	4	.bss	D2Glide	GLIDEDLL_grLfbUnlock@8	?GLIDEDLL_grLfbUnlock_8@Glide@Renderer@D2Glide@@3P6GHII@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grLfbUnlock *	MATCH		-1	0	4	
 0087eadc	4	4	.bss	D2Glide	GLIDEDLL_grLfbLock@24	?GLIDEDLL_grLfbLock_24@Glide@Renderer@D2Glide@@3P6GHIIIIHPAUGrLfbInfo_t@@@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grLfbLock *	MATCH		-1	0	4	
 0087eae0	4	4	.bss	D2Glide	GLIDEDLL_grLoadGammaTable@16	?GLIDEDLL_grLoadGammaTable_16@Glide@Renderer@D2Glide@@3P6GXIPAI00@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grLoadGammaTable *	MATCH		-1	0	4	
-0087eae4	12	12	.bss	D2Glide	gnGlideTextureMemoryMax	?gnGlideTextureMemoryMax@?1??RENDERER_GLIDE_InitTextureMemory@Glide@Renderer@D2Glide@@YGHXZ@4PAIA	Source/D2Glide/Src/glCore	data	name	uint[3]	MATCH		-1	0	12	
+0087eae4	12	12	.bss	D2Glide	gnGlideTextureMemoryMax	?gnGlideTextureMemoryMax@Glide@Renderer@D2Glide@@3PAIA	Source/D2Glide/Src/glCore	data	name	uint[3]	MATCH		-1	0	12	
 0087eaf0	4	4	.bss	D2Glide	GLIDEDLL_grAlphaCombine@20	?GLIDEDLL_grAlphaCombine_20@Glide@Renderer@D2Glide@@3P6GXIIIIH@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grAlphaCombine *	MATCH		-1	0	4	
 0087eaf4	4	4	.bss	D2Glide	GLIDEDLL_grSstWinOpen@28	?GLIDEDLL_grSstWinOpen_28@Glide@Renderer@D2Glide@@3P6GIIIIIIHH@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grSstWinOpen *	MATCH		-1	0	4	
 0087eaf8	4	4	.bss	D2Glide	GLIDEDLL_grDisable@4	?GLIDEDLL_grDisable_4@?1??RENDERER_GLIDE_LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grDisable *	MATCH		-1	0	4	
@@ -9273,7 +9275,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00881280	4	4	.bss	D2DDraw	pDirectDrawSurface	?pDirectDrawSurface@@3PAUIDirectDrawSurface1@@A	Source/D2DDraw/Renderer/DirectDraw	data	name	IDirectDrawSurface1 *	MATCH		-1	0	4	
 00881290	4	4	.bss	D2DDraw	pDirectDrawPalette	?pDirectDrawPalette@@3PAUIDirectDrawPalette@@A	Source/D2DDraw/Renderer/DirectDraw	data	name	IDirectDrawPalette *	MATCH		-1	0	4	
 00881294	4	4	.bss	D2DDraw	gnDDrawFlipState	?gnDDrawFlipState@@3IA	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
-00881298	4	4	.bss	D2DDraw	gnDDrawPaletteSize	?gnDDrawPaletteSize@@3IA	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
+00881298	4	4	.bss	D2DDraw	gnDDrawPaletteSize	_gnDDrawPaletteSize	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
 0088129c	4	4	.bss	D2DDraw	gnDDrawSurfaceXMin	?gnDDrawSurfaceXMin@@3IA	Source/D2DDraw/Src/ddSprite	data	name	undefined4	MATCH		-1	0	4	
 008812a0	4	4	.bss	D2DDraw	gnDDrawRenderWidth	?gnDDrawRenderWidth@@3IA	Source/D2DDraw/Src/ddSprite	data	name	undefined4	MATCH		-1	0	4	
 008812a8	384	384	.bss	D2DDraw	gaD2ddDebugFontCharOffsets	_gaD2ddDebugFontCharOffsets	Source/D2DDraw/Renderer/DirectDraw	data	name	uint32_t[96]	MATCH		-1	0	384	
@@ -9281,7 +9283,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 008815a8	4	4	.bss	D2DDraw	gnD2ddDebugFontBkColor	?gnD2ddDebugFontBkColor@?1??D2ddDebugFont_Alloc@DirectDraw@Renderer@D2DDraw@@YGXXZ@4KA	Source/D2DDraw/Renderer/DirectDraw	data	name	COLORREF	MATCH		-1	0	4	
 008815ac	4	4	.bss	D2DDraw	gpD2ddDebugFont	_gpD2ddDebugFont	Source/D2DDraw/Renderer/DirectDraw	data	name	D2ddDebugFont *	MATCH		-1	0	4	
 008815b0	256	256	.bss	D2DDraw	gaSmackerPaletteRemap	?gaSmackerPaletteRemap@@3PAEA	Source/D2DDraw/Renderer/DirectDraw	data	name	byte[256]	MATCH		-1	0	256	
-008816b0	4	4	.bss	D2DDraw	gpSmackerImageBuffer	?gpSmackerImageBuffer@@3PAXA	Source/D2DDraw/Renderer/DirectDraw	data	name	void *	MATCH		-1	0	4	
+008816b0	4	4	.bss	D2DDraw	gpSmackerImageBuffer	_gpSmackerImageBuffer	Source/D2DDraw/Renderer/DirectDraw	data	name	void *	MATCH		-1	0	4	
 008816b4	4	4	.bss	D2DDraw	gbSmackerPaletteDirty	?gbSmackerPaletteDirty@@3IA	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
 008816b8	4	4	.bss	D2DDraw	gnBinkDDrawYOffset	_gnBinkDDrawYOffset	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
 008816bc	4	4	.bss	D2DDraw	gnBinkDDrawXOffset	_gnBinkDDrawXOffset	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	

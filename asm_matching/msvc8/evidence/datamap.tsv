@@ -15,11 +15,11 @@ symbol	address	uses	other_addresses
 ?ActualRealmInfo@BnSend@Bnclient@@3UD2BNetGatewayAccessStr@@A	00881838	8	
 ?AncientPickLocation@?1??PickSummonerLocation@Maze@Drlg@D2Common@@YIXPAUD2DrlgLevelStrc@@@Z@4PAUD2DrlgReplaceRoomStrc@@A	006f00f8	1	
 ?Arrow@Panel@UI@D2Client@@3PAUDC6@@A	007bef78	3	
-?AutoMapLeft2@Automap@UI@D2Client@@3IA	007a51e4	2	
-?AutoMapLeft3@Automap@UI@D2Client@@3IA	007a51e8	2	
-?AutoMapLeft@Automap@UI@D2Client@@3HA	007a51e0	4	
-?AutoMapMoveX@Automap@UI@D2Client@@3HA	007a5188	4	
-?AutoMapMoveY@Automap@UI@D2Client@@3HA	007a518c	4	
+?AutoMapLeft2@Automap@UI@D2Client@@3IA	007a51e4	5	
+?AutoMapLeft3@Automap@UI@D2Client@@3IA	007a51e8	3	
+?AutoMapLeft@Automap@UI@D2Client@@3HA	007a51e0	11	
+?AutoMapMoveX@Automap@UI@D2Client@@3HA	007a5188	5	
+?AutoMapMoveY@Automap@UI@D2Client@@3HA	007a518c	5	
 ?AutoMapPartyNames@Automap@UI@D2Client@@3IA	007113e8	4	
 ?BattleNetServerService@@3PAUD2BattleNetEventCallbackTable@@A	00883d50	26	
 ?BigBankPageScreenCoordinates@Inv@UI@D2Client@@3UD2InventoryScreenCoordinates@@A	007bcaf4	4	
@@ -40,7 +40,7 @@ symbol	address	uses	other_addresses
 ?CurrentApplication@Main@Game@@3PAP6IHPAUD2IniConfigStrc@@@ZA	0074c700	1	
 ?CurrentRendingEngine@Rendering@GAME@D2Client@@3HA	00712ccc	8	
 ?D2CLIENT_ExitVar3@@3HA	007a0620	14	
-?D2CharSelStrcFirst@CharSel@D2Launch@@3PAUD2CharSelStrc@@A	00779dbc	8	
+?D2CharSelStrcFirst@CharSel@D2Launch@@3PAUD2CharSelStrc@@A	00779dbc	11	
 ?D2DrawFloorStrc_007c8a28@?1??dFloorDraw@Draw@GAME@D2Client@@YIXPAUD2GameViewStrc@@@Z@4UD2DrawFloorStrc@@A	007c8a28	1	
 ?D2DrlgReplaceRoomStrc_006f00d8@?1??Lair@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z@4UD2DrlgReplaceRoomStrc@@A	006f00d8	1	
 ?D2DrlgReplaceRoomStrc_006f00e8@?1??Lair@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z@4UD2DrlgReplaceRoomStrc@@A	006f00e8	1	
@@ -62,6 +62,8 @@ symbol	address	uses	other_addresses
 ?D2IniData_multiplayer@OOGUtilities@D2Multi@@3PAUD2IniConfigStrc@@A	0077bbd8	59	
 ?D2NPCSpeech@@3PAUD2NPCSpeechStrc@@A	00726850	11	
 ?D2NpcMenuOptions@NPC@D2Client@@3PAU0@A	00726c48	83	
+?D2Quest33RewardListStrc_NIGHTMARE@?1??Q33_Callback11_ScrollMessage@A5Q3@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z@4UD2Quest33RewardListStrc@@A	00735efc	1	
+?D2Quest33RewardListStrc_NORMAL@?1??Q33_Callback11_ScrollMessage@A5Q3@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z@4UD2Quest33RewardListStrc@@A	00735f6c	1	
 ?D3DGuid@@3U_GUID@@A	006ff558	1	
 ?D3DSurfaceSecondary@@3PAUIDirectDrawSurface7@@A	00970e6c	4	
 ?DC6_CharSelect_CreateNewCharImage@@3PAUDC6@@A	00779794	2	
@@ -205,8 +207,8 @@ symbol	address	uses	other_addresses
 ?GLIDEDLL_grTexDownloadMipMap_16@Glide@Renderer@D2Glide@@3P6GXIIIPAUGrTexInfo@@@ZA	0087eab8	5	
 ?GLIDEDLL_grTexDownloadTable_8@Glide@Renderer@D2Glide@@3P6GXIPAX@ZA	0087eb40	2	
 ?GLIDEDLL_grTexFilterMode_12@@3P6GXIII@ZA	0087eafc	7	
-?GLIDEDLL_grTexMaxAddress_4@Glide@Renderer@D2Glide@@3P6GII@ZA	0087eb44	1	
-?GLIDEDLL_grTexMinAddress_4@@3P6GII@ZA	0087eb24	1	
+?GLIDEDLL_grTexMaxAddress_4@Glide@Renderer@D2Glide@@3P6GII@ZA	0087eb44	2	
+?GLIDEDLL_grTexMinAddress_4@@3P6GII@ZA	0087eb24	2	
 ?GLIDEDLL_grTexMipMapMode_12@?1??RENDERER_GLIDE_LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXIIH@ZA	0087ead4	1	
 ?GLIDEDLL_grTexSource_16@@3P6GXIIIPAUGrTexInfo@@@ZA	0087eb98	3	
 ?GLIDEDLL_grTexTextureMemRequired_8@?1??RENDERER_GLIDE_LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GIIPAUGrTexInfo@@@ZA	0087eb00	1	
@@ -268,7 +270,7 @@ symbol	address	uses	other_addresses
 ?MPQ_d2video@D2WinArchive@Src@D2Win@@3PAUD2FogArchiveStrc@@A	007d5614	3	
 ?MPQ_patch_d2@@3PAUD2FogArchiveStrc@@A	008829e0	5	
 ?MPQ_patch_d2@D2WinArchive@Src@D2Win@@3PAUD2FogArchiveStrc@@A	007d5630	3	
-?MiniMapType@Automap@UI@D2Client@@3IA	007a5150	10	
+?MiniMapType@Automap@UI@D2Client@@3IA	007a5150	14	
 ?MouseX@Cursor@D2Client@@3HA	007a6ab0	13	007a6ab4:3
 ?MouseXOffset@Path@UI@D2Client@@3IA	007a520c	9	
 ?MouseY@Cursor@D2Client@@3HA	007a6aac	16	
@@ -293,8 +295,8 @@ symbol	address	uses	other_addresses
 ?RENDERER_CurrentRenderedFunctions@@3PAUD2RendererFunctionsStrc@@A	007c8cc0	60	
 ?RENDERER_SelectedRendererCore@@3PAUD2RendererCoreStrc@@A	007c9134	42	
 ?RENDERER_WINDOWED_hPalette@@3PAUHPALETTE__@@A	0098a160	4	
-?RENDERER_nWindowHeight@@3HA	007c913c	78	007c9138:2
-?RENDERER_nWindowWidth@@3HA	007c9138	103	007c913c:2
+?RENDERER_nWindowHeight@@3HA	007c913c	79	007c9138:2
+?RENDERER_nWindowWidth@@3HA	007c9138	104	007c913c:2
 ?RackTypeCount@?1??OBJECTS_SpawnArmorStandOrWeaponRack@Objects@D2Game@@YGXPAUSGAMEDATA@@PAUD2RoomStrc@@PAUD2DrlgRoomCoordsStrc@@H@Z@4HA	00731eb0	1	
 ?RandomObjectsInit@?1??SERVER_InitUnitObject@Objects@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAUD2RoomStrc@@HHHH@Z@4PAP6IPAU4@01HHHH@ZA	00731d28	2	
 ?RealmDNS@?1??BattleConnectFastest@BnSend@Bnclient@@YGHXZ@4PADA	008818e8	4	
@@ -315,18 +317,18 @@ symbol	address	uses	other_addresses
 ?STATESCLTEVENTFUNC@?1??AttachClientStateHandler@Skills@SKILLS@D2Client@@YIPAUD2CUnitEventStrc@@PAUD2UnitStrc@@HHHIHH@Z@4PAP6IHH00III@ZA	00727db4	1	
 ?STATESREMFUNC@?1??STATES_DispatchRemFunc@PlrSkills@UNIT@D2Client@@YIXPAUD2UnitStrc@@I@Z@4PAP6IX0I@ZA	0072a710	1	
 ?STATESSETFUNC@?1??STATES_DispatchSetFunc@PlrSkills@UNIT@D2Client@@YIXPAUD2UnitStrc@@I@Z@4PAP6IX0I@ZA	0072a690	1	
-?ScreenSizeX@ui@UI@D2Client@@3HA	0071146c	214	
+?ScreenSizeX@ui@UI@D2Client@@3HA	0071146c	216	
 ?ScreenSizeY@Inv@UI@D2Client@@3HA	00711470	186	007a285c:102
 ?ServerLoadingComplete@Game@GAME@D2Client@@3HA	007a061c	26	
-?ServerSideUnitHashTables@CUnit@UNIT@D2Client@@3PAY0IA@PAUD2UnitStrc@@A	007a5e70	30	
+?ServerSideUnitHashTables@CUnit@UNIT@D2Client@@3PAY0IA@PAUD2UnitStrc@@A	007a5e70	31	
 ?SettedUp@Record@GAME@D2Client@@3HA	007a2780	2	
-?TotalCurrentChars@CharSel@D2Launch@@3HA	00779dc4	15	
+?TotalCurrentChars@CharSel@D2Launch@@3HA	00779dc4	16	
 ?WEATHER_bCanMud@?1??WeatherEffects@Weather@Draw@D2Client@@YGXXZ@4HA	007a8a40	2	
 ?WEATHER_bCanRain@?1??WeatherEffects@Weather@Draw@D2Client@@YGXXZ@4HA	007a8a44	2	
 ?WinMain_hInstance@Main@Game@@3PAUHINSTANCE__@@A	0074c718	3	
 ?WinMain_nShowCmd@?1??WinMain@Main@Game@@YGHPAUHINSTANCE__@@0PADH@Z@4HA	0074c71c	1	
-?WindowSizeX@SpellSel@UI@D2Client@@3HA	007a5220	38	
-?WindowSizeY@ui@UI@D2Client@@3HA	007a521c	37	
+?WindowSizeX@SpellSel@UI@D2Client@@3HA	007a5220	48	
+?WindowSizeY@ui@UI@D2Client@@3HA	007a521c	43	
 ?_00BorderFrame@Panel@UI@D2Client@@3PAUDC6@@A	007bef18	8	
 ?_00CtrlPnl7@Panel@UI@D2Client@@3PAUDC6@@A	007bef74	6	
 ?_GLIDEDLL_grSstWinClose_4@@3P6GHI@ZA	0087efa4	1	
@@ -385,7 +387,7 @@ symbol	address	uses	other_addresses
 ?aNpcGossipData@Quest40@QUESTS@Quests@D2Game@@3PAUD2NPCMessageTableStrc@@A	00732ff8	1	
 ?aOBJECTCLASSID@?1??MakeRandomShrine@Objects@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAUD2RoomStrc@@HHHH@Z@4PAHA	006e1080	1	
 ?aPlayerInventoryPage@?1??UNITS_GetInventoryRecordId@Units@D2Common@@YGHPAUD2UnitStrc@@EH@Z@4PAHA	00744544	2	
-?aQuestInitDataExtended@QUESTS@Quests@D2Game@@3PAUD2QuestInitDataExtended@@A	00731510	1	
+?aQuestInitDataExtended@QUESTS@Quests@D2Game@@3PAUD2QuestInitDataExtended@@A	00731510	3	
 ?aShrineDispatchTable@Object@UNIT@D2Client@@3PAUD2ShrineDispatchEntryStrc@@A	006da8c0	6	
 ?aTaskQueueCriticalSections@@3PAU_RTL_CRITICAL_SECTION@@A	0088c7a8	12	
 ?aTimerIndexUnitTypeLookupTable@Dispatch@Event@GAME@D2Game@@3PAHA	006e0b9c	2	
@@ -465,11 +467,11 @@ symbol	address	uses	other_addresses
 ?gFogMemoryPoolPadding@?1??ERRORMANAGER_InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4_KA	0074f0e0	1	
 ?gFreeUnitsOrder@?1??FreeAllUnits@CUnit@UNIT@D2Client@@YGXXZ@4PAIA	006d6abc	2	
 ?gGlideDebugCharGfxHandle@?1??DrawString@Windowed@Renderer@D2Gdi@@YIXHHPAD0@Z@4IA	0074c5c0	1	
-?gGlideFloorTextureCache@glBlocks@D2Glide@@3UGlFloorCacheStrc@@A	0087eb68	8	
+?gGlideFloorTextureCache@glBlocks@D2Glide@@3UGlFloorCacheStrc@@A	0087eb68	10	
 ?gGlideOpenWindowConfig@@3U_GUID@@A	00881144	2	
 ?gGlidePaletteEntry0@@3PAIA	0087eba0	7	
-?gGlideSubtileTextureCache@glBlocks@D2Glide@@3UGlSubtileCacheStrc@@A	0087eb48	8	
-?gGlideVertex0@@3UD2GlideVertexTexCacheBlockStrc@@A	0087eff8	8	
+?gGlideSubtileTextureCache@glBlocks@D2Glide@@3UGlSubtileCacheStrc@@A	0087eb48	10	
+?gGlideVertex0@@3UD2GlideVertexTexCacheBlockStrc@@A	0087eff8	26	
 ?gHirelingHeadSlotImageOffsetX@?1??DRAW_UI_Inventory@Inv@UI@D2Client@@YGXXZ@4IA	007220c4	1	
 ?gHirelingHeadSlotImageOffsetZ@?1??DRAW_UI_Inventory@Inv@UI@D2Client@@YGXXZ@4IA	007220c0	1	
 ?gHirelingRArmSlotImageOffsetR@?1??DRAW_UI_Inventory@Inv@UI@D2Client@@YGXXZ@4IA	007220d0	1	
@@ -510,12 +512,12 @@ symbol	address	uses	other_addresses
 ?gQuestUIDescInitC@?1??DRAW_UI_Quest@QuestLog@UI@D2Client@@YGXXZ@4IA	00724218	1	
 ?gQuestUIDescInitD@?1??DRAW_UI_Quest@QuestLog@UI@D2Client@@YGXXZ@4IA	00724214	1	
 ?gQuestUIDescInitE@?1??DRAW_UI_Quest@QuestLog@UI@D2Client@@YGXXZ@4HA	00724210	1	
-?gRenderBufferPitch@@3HA	007d544c	10	
+?gRenderBufferPitch@@3HA	007d544c	11	
 ?gRoomLightPulse@D2Client@@3UD2ClientLightPulseStrc@@A	007a742c	39	
 ?gSFileAsyncReqQueue@SFile@Source@Storm@@3UStormLinkedListStrc@@A	00708360	11	
 ?gSFileAudioStreamList@SFile@Source@Storm@@3UStormLinkedListStrc@@A	00708378	10	
 ?gSFileOpenFileList@SFile@Source@Storm@@3UStormLinkedListStrc@@A	0070836c	11	
-?gSFileStreamRecordList@SFile@Source@Storm@@3UStormLinkedListStrc@@A	00708384	14	
+?gSFileStreamRecordList@SFile@Source@Storm@@3UStormLinkedListStrc@@A	00708384	15	
 ?gShopItemNameOffsetA@?1??DRAW_UI_Inventory@Inv@UI@D2Client@@YGXXZ@4IA	00722108	1	
 ?gShopItemNameOffsetB@?1??DRAW_UI_Inventory@Inv@UI@D2Client@@YGXXZ@4IA	00722104	1	
 ?gShopItemNameOffsetC@?1??DRAW_UI_Inventory@Inv@UI@D2Client@@YGXXZ@4IA	00722100	1	
@@ -570,7 +572,7 @@ symbol	address	uses	other_addresses
 ?gWindowRect@?1??D2GFX_SetVideoMode@D2GFX@D2Win@@YGHH@Z@4UtagRECT@@A	007d5580	4	
 ?gZlibExtraLBitsBlOrder@@3UD2ZlibExtraLBitsBlOrderStrc@@A	006d0d90	6	
 ?g_CdKeyCharToDigitTable@?1??NET_SID_CLIENT_ExpandCdKeyToBase5@_net_sid@Bnclient@@YIXPADPAE@Z@4PAEA	006e0100	1	
-?g_CharSelectBuffer@@3UD2McpGameInfoStrc@@A	00799108	2	
+?g_CharSelectBuffer@@3UD2McpGameInfoStrc@@A	00799108	19	
 ?g_IDEAKeySchedules@Bnclient@@3PAEA	00882878	4	
 ?g_OriginalGammaRamp@@3PAY0BAA@GA	0096fcb8	2	
 ?g_SMemCachedHeapNameHash@?1??SMEM_GetHandleByCaller@SMem@Source@Storm@@YAIPADI@Z@4IA	007768a8	2	
@@ -602,7 +604,7 @@ symbol	address	uses	other_addresses
 ?g_nBytesPerPixel@@3IA	00970e80	1	
 ?g_nCurrentAlphaBlendMode@@3IA	00970e58	3	
 ?g_nCurrentFilterMode@@3IA	00970e5c	3	
-?g_nCurrentInventoryPage@Inv@UI@D2Client@@3HA	007bcbf0	84	
+?g_nCurrentInventoryPage@Inv@UI@D2Client@@3HA	007bcbf0	92	
 ?g_nCurrentTextureOpMode@@3IA	00970e54	3	
 ?g_nDebugLoggingFlag@?1??DEBUG_SetLoggingFlag@Debug@Bnclient@@YIXPAUD2IniConfigStrc@@@Z@4PAU4@A	0088185c	1	
 ?g_nFirstUnreadNewsIndex@@3IA	00881c40	2	
@@ -611,6 +613,7 @@ symbol	address	uses	other_addresses
 ?g_nPathStripOffset@?1??StripPathPrefixToRelative@ErrorManager@Src@Fog@@YIPADPAD@Z@4IA	0074f0d4	4	
 ?g_nSkillSelectProcCount@?1??SKILL_ExecuteSelectProc@CUnit@UNIT@D2Client@@YGIPAUD2UnitStrc@@I0@Z@4HA	00711f50	1	
 ?g_nTradeWindowState@Trade@UI@D2Client@@3HA	007c0e7c	19	
+?g_nVideoMemoryFree@@3IA	0096f4d8	1	
 ?g_nVideoMemoryTotal@@3IA	0096f4d0	1	
 ?g_pBNetGameListData@@3PAXA	008818d0	6	
 ?g_pCacheCryptTable@@3PAIA	00881888	7	
@@ -656,9 +659,11 @@ symbol	address	uses	other_addresses
 ?gaCelCmpPaletteShift8To16bppHigh@?1??CELCMP_GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	006e5dc0	1	
 ?gaCelCmpPaletteShift8To16bppLow@?1??CELCMP_GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	006e5da8	1	
 ?gaCelDataHashTable@@3UD2CelDataHashTableStrc@@A	0088cb20	3	
+?gaChampionModifierTitles@?1??DefineSuperMonster@MonUnique@UNIT@D2Client@@YIXPAUD2UnitStrc@@HH@Z@4PAIA	006da488	2	
 ?gaChatInputBuffer@@3DA	007bb5e0	12	
 ?gaChatUserListButtonArray@@3PAPAUD2WinButton@@A	0077ad78	6	
 ?gaChattablePlayers@?1??ROSTER_GetArenaKillCountGlobal@D2Client@@YGIXZ@4IA	00712f04	1	
+?gaClassWeaponFrameBonus@?1??UNITS_GetFrameBonus@Units@D2Common@@YGIPAUD2UnitStrc@@@Z@4PAIA	006e8e60	2	
 ?gaClientModeHandlerTable@?1??CmdLine_SetAppMode@ClientModeInGame@D2Client@@YGHPAUCMDPARAMS@@PAD@Z@4PAPADA	0070ee70	1	
 ?gaCliffWallGridOffsets@?1??PlaceCliffs@OutDesr@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z@4PAIA	006f2390	1	
 ?gaCmdBindings@@3PAUD2CmdBindingStrc@@A	00712698	22	
@@ -675,7 +680,7 @@ symbol	address	uses	other_addresses
 ?gaDC6CharCreatePaladin@@3PAPAUDC6@@A	00779858	7	
 ?gaDC6CharCreateSorceress@@3PAPAUDC6@@A	00779844	7	
 ?gaDC6CharCreateSorceressSel@@3PAPAUDC6@@A	0077989c	5	
-?gaDirectDrawDitherPaletteRemap@@3PAEA	007c8cc8	21	
+?gaDirectDrawDitherPaletteRemap@@3PAEA	007c8cc8	22	
 ?gaDirection8ToStepIndex@?1??AI_Pet_ExecuteMovementBehavior@AI@Monster@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@1HHHH@Z@4PAEA	006e34f8	1	
 ?gaDrlgCatacombsReplacements_A@?1??DRLGMAZE_ReplaceCatacombsRooms@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z@4PAUD2DrlgReplaceRoomStrc@@A	006efc68	1	
 ?gaDrlgCatacombsReplacements_B@?1??DRLGMAZE_ReplaceCatacombsRooms@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z@4PAUD2DrlgReplaceRoomStrc@@A	006efca8	1	
@@ -701,9 +706,9 @@ symbol	address	uses	other_addresses
 ?gaGlidePaletteTable@?1??SetPaletteTable@Renderer@D2Direct3D@@YIXPAPAE@Z@4PAPAEA	0096f280	2	
 ?gaGlidePaletteTableData@?1??SetPaletteTable@Glide@Renderer@D2Glide@@YIXPAPAE@Z@4PAPAEA	0087e980	2	
 ?gaGlideSmackerVertices@Glide@Renderer@D2Glide@@3PAUD2GlideVertexStrc@@A	00880b78	4	
-?gaGroundTileRowOffsets@D2GFX@D2gfx@@3PAHA	0072db48	2	0072dbc0:1
-?gaGroundTileRowWidths@D2GFX@D2gfx@@3PAHA	0072db84	3	
-?gaGroundTileSrcPointers@D2GFX@D2gfx@@3PAHA	0072dbc0	2	0072db48:1
+?gaGroundTileRowOffsets@D2GFX@D2gfx@@3PAHA	0072db48	3	0072dbc0:1
+?gaGroundTileRowWidths@D2GFX@D2gfx@@3PAHA	0072db84	4	
+?gaGroundTileSrcPointers@D2GFX@D2gfx@@3PAHA	0072dbc0	3	0072db48:1
 ?gaHirelingStatLabelX@?1??INV_DrawHirelingStatLabels@Inv@UI@D2Client@@YGXXZ@4PAUD2HirelingStatLabelStrc@@A	006d9ae8	4	
 ?gaHirelingStatRows@?1??INV_DrawHirelingStats@Inv@UI@D2Client@@YAXPAUD2UnitStrc@@@Z@4PAHA	007221a8	4	
 ?gaHuffmanFastDecodeTable@SSComp@Source@Fog@@3PAPAEA	0075afa0	1	
@@ -731,6 +736,7 @@ symbol	address	uses	other_addresses
 ?gaMirroredDirection@?1??HirelingFollowOwnerAction@AI@Monster@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@1HHHH@Z@4PAEA	006e34f0	1	
 ?gaMissile028SpreadTableX@?1??MISSILE_CltDoFn28_MephistoDoNotDraw@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	006db7e0	1	
 ?gaMissile028SpreadTableY@?1??MISSILE_CltDoFn28_MephistoDoNotDraw@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	006db7d0	1	
+?gaMissile031SpreadRangeData@?1??MISSILE_CltDoFn31_HoradricStaff@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAUD2Missile031SpreadStrc@@A	006db7f0	2	
 ?gaMissile033AngleLookupTableY@?1??MISSILE_CltDoFn33_TaintedSunControl@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAHA	006db890	4	
 ?gaMissileCalcMethods@?1??MISSILE_EvalMissileCalc@Missile@Units@D2Common@@YGHPAUD2UnitStrc@@0IHH@Z@4PAUD2ItemsEventMethodStrc@@A	00745828	1	
 ?gaMissileOffsets_BoneStructure@?1??Skills_SrvDoFunc_062_BonePrison@SkillNec@SKILLS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@IH@Z@4PAHA	006e304c	1	
@@ -758,7 +764,7 @@ symbol	address	uses	other_addresses
 ?gaOutJungPresetOffsetByLevel@OutJung@Drlg@D2Common@@3PAHA	006f2370	1	
 ?gaOutJungSpecialPresetRandOffsets@?1??BuildJungle@OutJung@Drlg@D2Common@@YIXPAUD2DrlgLevelStrc@@@Z@4PAY02HA	006f2328	1	
 ?gaOutPlaceAdjacentRoadIndex@@3PAHA	006f0fe8	1	
-?gaPaletteColorLUT@D2GFX@D2gfx@@3PAY0BAA@EA	007d2348	37	
+?gaPaletteColorLUT@D2GFX@D2gfx@@3PAY0BAA@EA	007d2348	69	
 ?gaPaletteCurrentBuffer@?1??D2GFX_SetPalette@D2GFX@D2gfx@@YGXPAUtagPALETTEENTRY@@@Z@4PAU4@A	007c9378	2	
 ?gaPaletteEntries@@3PAUtagPALETTEENTRY@@A	00880d40	14	
 ?gaPaletteTableLocal@?1??SetPaletteTable@DirectDraw@Renderer@D2DDraw@@YIXPAPAE@Z@4PAPAEA	00880c20	2	
@@ -766,6 +772,7 @@ symbol	address	uses	other_addresses
 ?gaPathDiagonalOffsets@?1??FindDiagonalNonCollisionCoords@Create@Monster@D2Game@@YGHPAUD2RoomStrc@@PAH1@Z@4PAUtagPOINT@@A	006e2d50	1	
 ?gaPathDirectionLookupTable@@3PAHA	006f1e18	1	
 ?gaPathWeightTable@?1??DRLGPATH_GetWeightedDistancePacked@Path@Drlg@D2Common@@YGHII@Z@4PAHA	006f1698	1	
+?gaPlayerCompositeOverrideGfx@?1??COMPOSIT_BuildCofPath@Composit@COMPOSIT@D2Common@@YGXPAUD2UnitStrc@@IIIPAUD2InventoryStrc@@PADPAHHI@Z@4PAUD2CofPathOverrideStrc@@A	00745900	2	
 ?gaPlayerModeCallbacks@?1??PLRMODES_ProcessPlayerMode@PlayerModes@PLAYER@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@HH@Z@4PAP6IH01HH@ZA	00732c10	2	
 ?gaPlayerModeMoveFuncs@PlayerModes@PLAYER@D2Game@@3PAUD2PlayerModeFnPairStrc@@A	006e1740	8	
 ?gaPredefinedForms_b@OOGUtilities@D2Multi@@3PAUFORMS_PredefinedFormStrc@@A	0070ce50	81	
@@ -837,7 +844,7 @@ symbol	address	uses	other_addresses
 ?gabHuffmanCodeLengths@SSComp@Source@Fog@@3PAEA	007076c0	3	
 ?gabHuffmanNextTable@SSComp@Source@Fog@@3PAEA	0075b6a0	1	
 ?gabSrpModulusN@?1??NET_SID_CLIENT_InitializeSRP@_net_sid@Bnclient@@YGXXZ@4PAEA	0073016c	1	
-?gadwBitMasks@BitBuffer@Fog@@3PAIA	006ce268	345	0096f398:1
+?gadwBitMasks@BitBuffer@Fog@@3PAIA	006ce268	357	0096f398:1
 ?gadwHealingPotionCodes@?1??ITEM_CheckIfBothItemsAreSameTypeOfPotions@Items@ITEMS@D2Common@@YGHPAUD2UnitStrc@@0@Z@4PAIA	00744684	2	
 ?gadwHuffmanBitMasks@?1??NET_D2GS_CLIENT_DecompressPacket@D2Net@Src@Fog@@YIHPADI0I@Z@4PAIA	007077c0	1	
 ?gadwInvBitMasks@BitBuffer@Fog@@3PAIA	006ce2e8	17	
@@ -904,7 +911,7 @@ symbol	address	uses	other_addresses
 ?gbGlideInScene@@3IA	0087efe4	3	
 ?gbGlideInitialized@@3IA	0087efcc	4	
 ?gbGlideIsDebugBuild@@3IA	0087efb8	3	
-?gbGlidePerspectiveMode@@3IA	0087efe8	4	
+?gbGlidePerspectiveMode@@3IA	0087efe8	5	
 ?gbHasLegacyEMU10K1Driver@D2Sound@@3IA	00881788	2	
 ?gbHasLegacySoundDriverCrlds3d@D2Sound@@3IA	0088178c	3	
 ?gbInvBodySlotUnderCursorExists@Inv@UI@D2Client@@3IA	007bcbe8	14	
@@ -930,7 +937,7 @@ symbol	address	uses	other_addresses
 ?gbPerformanceCounterAvailable@@3IA	0088c7a0	3	
 ?gbPlayingCutScene@@3IA	0087efd0	3	
 ?gbQuestLogDrawFlag@?1??DRAW_UI_Quest@QuestLog@UI@D2Client@@YGXXZ@4HA	007c0270	1	
-?gbQuestReconnectMode@D2Game@@3EA	0073150c	1	
+?gbQuestReconnectMode@D2Game@@3EA	0073150c	2	
 ?gbSFileSeekOptimization@SFile@Source@Storm@@3IA	00708350	1	
 ?gbSMemReuseCachedHeapNameHash@?1??SMEM_GetHandleByCaller@SMem@Source@Storm@@YAIPADI@Z@4HA	00708340	2	
 ?gbSSystemErrorDialogActive@@3HA	007790e4	1	
@@ -1034,7 +1041,7 @@ symbol	address	uses	other_addresses
 ?geLastProcessedAmbientMusicLevelId@?1??SOUND_UpdateAmbientMusic@UnitSnd@UNIT@D2Client@@YGXXZ@4IA	007c88cc	2	
 ?geModState@Main@Game@@3IA	0074c704	2	
 ?geSkillETypeTable@?1??SERVER_AppendDamageToUnitEvent@SkillsServer@SKILLS@D2Game@@YIXPAUD2UnitStrc@@PAUD2DamageStrc@@IHHPAIPAH@Z@4PAHA	006e1278	1	
-?geSoundLastPlayerAnimMode@UnitSnd@UNIT@D2Client@@3HA	007c88c8	1	
+?geSoundLastPlayerAnimMode@UnitSnd@UNIT@D2Client@@3HA	007c88c8	3	
 ?ghAccelTable@Game@GAME@D2Client@@3PAUHACCEL__@@A	007a0708	2	007a070c:1
 ?ghBannerAdProcess@@3IA	0077b0a4	3	
 ?ghClipboardMem@?1??D2WINEDITBOX_SetClipboardText@D2WinEditBox@Src@D2Win@@YIHPAD@Z@4PAXA	00841d80	5	
@@ -1061,7 +1068,7 @@ symbol	address	uses	other_addresses
 ?gnAutoMapInitialZoomLevel@?1??AUTOMAP_Init@Automap@UI@D2Client@@YGXXZ@4PAIA	00711258	2	
 ?gnAutomapCachedAutoMapLeft@?1??AUTOMAP_SetupPosition@Automap@UI@D2Client@@YGXXZ@4HA	007a51ec	2	
 ?gnAutomapCachedMercPurchaseMode@?1??AUTOMAP_SetupPosition@Automap@UI@D2Client@@YGXXZ@4HA	007a51f0	2	
-?gnAutomapCenterX@Automap@UI@D2Client@@3HA	007a51dc	4	
+?gnAutomapCenterX@Automap@UI@D2Client@@3HA	007a51dc	6	
 ?gnAutomapClipBottom@Automap@UI@D2Client@@3HA	007a51d4	3	
 ?gnAutomapClipLeft@Automap@UI@D2Client@@3HA	007a51c8	3	
 ?gnAutomapClipRight@Automap@UI@D2Client@@3HA	007a51d0	3	
@@ -1111,8 +1118,7 @@ symbol	address	uses	other_addresses
 ?gnD3DTextureCacheBlockSize@@3IA	0096f4dc	2	
 ?gnD3DTextureCacheCount@@3HA	009702b8	3	
 ?gnD3DTextureCapFlags@Renderer@D2Direct3D@@3IA	0096f3a8	8	006ce278:1
-?gnDDrawFlipState@@3IA	00881294	4	
-?gnDDrawPaletteSize@@3IA	00881298	2	
+?gnDDrawFlipState@@3IA	00881294	5	
 ?gnDDrawRenderWidth@@3IA	008812a0	6	
 ?gnDDrawSurfaceHeight@@3IA	00881260	3	
 ?gnDDrawSurfaceXMin@@3IA	0088129c	5	
@@ -1166,11 +1172,13 @@ symbol	address	uses	other_addresses
 ?gnGlideSpriteSecondaryTMUEnabled@@3IA	0087eff0	2	
 ?gnGlideTMUHandle@Glide@Renderer@D2Glide@@3IA	00880bf4	2	
 ?gnGlideTMUIndex@@3IA	0087eff4	1	
+?gnGlideTexMemBaseAddress@Glide@Renderer@D2Glide@@3PAIA	0087eaa4	5	
 ?gnGlideTextureFilteringMode@@3IA	0087efe0	4	
-?gnGlideTextureMemoryMask@@3HA	0087efbc	1	
-?gnGlideTextureMemoryUsed@@3HA	0087efb4	9	
+?gnGlideTextureMemoryMask@@3HA	0087efbc	3	
+?gnGlideTextureMemoryMax@Glide@Renderer@D2Glide@@3PAIA	0087eae4	9	
+?gnGlideTextureMemoryUsed@@3HA	0087efb4	14	
 ?gnGlideTextureMode@@3IA	0072f254	5	
-?gnGlideWindowHandle@@3PAUHWND__@@A	007c9140	25	
+?gnGlideWindowHandle@@3PAUHWND__@@A	007c9140	26	
 ?gnGoldDialogTransactionMode@ui@UI@D2Client@@3IA	007a2a68	9	
 ?gnGoldDialogTransactionType@ui@UI@D2Client@@3HA	007a279c	5	
 ?gnGoldItemClassId@?1??DROP_SpawnGoldInRoom@Drop@Items@ITEMS@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAUD2RoomStrc@@PAUtagPOINT@@@Z@4IA	0088c6f8	3	
@@ -1241,8 +1249,9 @@ symbol	address	uses	other_addresses
 ?gnMonItemPercentTxtRecordCount@MonsterTbls@DATATBLS@D2Common@@3IA	0096d480	3	
 ?gnMonsterAiCommandCounter@?1??AI_Monster_ExecuteAiCommands@AI@Monster@D2Game@@YI_NPAUSGAMEDATA@@PAUD2UnitStrc@@PAUD2AiParamStrc@@@Z@4HA	0088cadc	2	
 ?gnMonsterAnimModeSequenceFlags@?1??MONSTER_HasAnimModeSequence@MonsterMode@Monster@D2Game@@YAIPAUD2UnitStrc@@I@Z@4PAUD2MonsterAnimModeFlagsStrc@@A	006e23d0	2	
+?gnMonsterCompositeOverrideCount@?1??COMPOSIT_BuildCofPath@Composit@COMPOSIT@D2Common@@YGXPAUD2UnitStrc@@IIIPAUD2InventoryStrc@@PADPAHHI@Z@4IA	0074591c	1	
 ?gnMonsterSpecialType@npcmenu@UI@D2Client@@3IA	007c0c5c	1	
-?gnMonsterUniqueNameBuffer@Monster@UNIT@D2Client@@3PAGA	007c0c58	2	
+?gnMonsterUniqueNameBuffer@Monster@UNIT@D2Client@@3PAGA	007c0c58	3	
 ?gnMouseWheelScrollAccumulator@?1??INPUT_HandleMouseWheel@Game@GAME@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z@4HA	007a06f8	3	
 ?gnMouseWorldXBorder@?1??DRAW_UpdateMouseWorldOffsets@Path@UI@D2Client@@YGXXZ@4HA	007a5204	3	
 ?gnMusicBufferSize@?1??SOUND_InitMusicBuffer@Sound@D2Sound@@YIXH@Z@4IA	008817a0	2	
@@ -1257,7 +1266,6 @@ symbol	address	uses	other_addresses
 ?gnObjectSpawnGroupCount@?1??Objects_PopulateFn7_CorpseOnStick@Objects@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAUD2RoomStrc@@EHG@Z@4IA	00731e64	1	
 ?gnObjectsModeFunctionDispatchTableCount@?1??OBJMODE_DispatchOperateFunction@ObjectsMode@Objects@D2Game@@YGIPAUSGAMEDATA@@EPAUD2UnitStrc@@@Z@4HA	00732fac	1	
 ?gnOogReplyCommandIndex@?1??CHATDLG_RunChatLobbyScreen@ChatDlg@D2Multi@@YIHPAUD2IniConfigStrc@@@Z@4EA	0077b0b4	1	
-?gnOpenBNetMode@@3IA	0077bda0	7	
 ?gnOutdoorsGridWidthByLevel@@3PAHA	006f061c	2	
 ?gnOverlayTblsCount@?1??MONSTER_GetComponentOverlay@OverlayTbls@DATATBLS@D2Common@@YGIPAUD2UnitStrc@@II@Z@4PAPAIA	007489a8	1	
 ?gnOverlayTblsMaxId@?1??MONSTER_GetComponentOverlay@OverlayTbls@DATATBLS@D2Common@@YGIPAUD2UnitStrc@@II@Z@4PAPAIA	00748a18	1	
@@ -1266,6 +1274,7 @@ symbol	address	uses	other_addresses
 ?gnPartyRosterRowHeight@?1??UI_DrawPartyRoster@ui@UI@D2Client@@YGXXZ@4HA	007111c8	2	
 ?gnPerformanceFrequency@@3T_LARGE_INTEGER@@A	0088c790	4	
 ?gnPlayerCashDisplay@ui@UI@D2Client@@3HA	007c5474	16	
+?gnPlayerCompositeOverrideCount@?1??COMPOSIT_BuildCofPath@Composit@COMPOSIT@D2Common@@YGXPAUD2UnitStrc@@IIIPAUD2InventoryStrc@@PADPAHHI@Z@4IA	00745910	1	
 ?gnProfileDialogMode@OOGUtilities@D2Multi@@3HA	00798cac	5	
 ?gnProfileUserExpansionFlag@OOGUtilities@D2Multi@@3HA	00798ce8	3	
 ?gnProfileUserHardcoreFlag@OOGUtilities@D2Multi@@3HA	00798ce4	4	
@@ -1288,7 +1297,7 @@ symbol	address	uses	other_addresses
 ?gnSSystemAsyncReadSize@@3IA	007790a4	2	
 ?gnSSystemOption1@@3IA	0077909c	3	
 ?gnSSystemOption3@@3IA	00779098	3	
-?gnSSystemWaveBufferSize@@3IA	007790a0	2	
+?gnSSystemWaveBufferSize@@3IA	007790a0	4	
 ?gnSavedMusicVolume@?1??D2WIN_HandleActivation@D2WinMain@Src@D2Win@@YGXPAUD2UIMouseMsgStrc@@@Z@4IA	007d55f8	2	
 ?gnScaleFactor@@3HA	007b57e4	3	
 ?gnScompTempBufferCapacity@?1??SCOMP_s_AllocDecompressBuffer@SComp@Source@Storm@@YAPAIIPAH@Z@4IA	00779208	3	
@@ -1317,7 +1326,7 @@ symbol	address	uses	other_addresses
 ?gnSmackerGlideXOffset@?1??DrawString@Windowed@Renderer@D2Gdi@@YIXHHPAD0@Z@4IA	0098a174	1	
 ?gnSoundInitCooldown@UnitSnd@UNIT@D2Client@@3IA	007c88c0	4	
 ?gnSoundLastInitTick@UnitSnd@UNIT@D2Client@@3HA	007c88b8	4	
-?gnSoundLastPlayerAnimModeTime@UnitSnd@UNIT@D2Client@@3IA	007c88c4	1	
+?gnSoundLastPlayerAnimModeTime@UnitSnd@UNIT@D2Client@@3IA	007c88c4	3	
 ?gnSoundQualityMode@@3HA	00881774	9	
 ?gnSoundShakeVolume@View@GAME@D2Client@@3HA	007b8d2c	6	
 ?gnSpellSelKeyBindTextDrawMode@?1??SPELLSEL_DrawKeyBindingText@SpellSel@UI@D2Client@@YIXHHHH@Z@4IA	007c0830	2	
@@ -1334,7 +1343,7 @@ symbol	address	uses	other_addresses
 ?gnTcpIpJoinId@@3FA	007a0520	2	
 ?gnTextOverheadCounter@Text@UI@D2Client@@3IA	007bf20e	2	
 ?gnTextSystemInitFlag@UseItem@UI@D2Client@@3IA	007c5488	4	
-?gnTextureMemoryUsageBytes@@3UD2RenderStatisticsStrc@@A	007c90c8	2	
+?gnTextureMemoryUsageBytes@@3UD2RenderStatisticsStrc@@A	007c90c8	15	
 ?gnTileClipLeft@D2gfx@@3HA	007ca318	2	
 ?gnTileClipRight@D2gfx@@3HA	007d233c	2	
 ?gnTileClipXMax@D2gfx@@3HA	007c9784	1	
@@ -1373,7 +1382,7 @@ symbol	address	uses	other_addresses
 ?gnWeatherTransitionTicksRemaining@?1??WEATHER_UpdateTransition@Weather@Draw@D2Client@@YGXPAUD2SeedStrc@@@Z@4IA	007a8a3c	4	
 ?gpActiveSoundChannelsHead@@3PAUD2SoundChannelNodeStrc@@A	007c5458	28	
 ?gpAncientsCloudSeed@?1??DRAW_Background_Ancients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4PAUD2SeedStrc@@A	00712c50	4	
-?gpBNetCallbacks@Launcher@D2Launch@@3PAUD2BNetClientCallbacksStrc@@A	0077abf0	65	
+?gpBNetCallbacks@Launcher@D2Launch@@3PAUD2BNetClientCallbacksStrc@@A	0077abf0	67	
 ?gpBNetWriteUserData@@3PAXA	008818d4	8	
 ?gpCharSelScreenControl@@3PAUD2WinButton@@A	00779c80	7	
 ?gpChatCommandsBackground@OOGUtilities@D2Multi@@3PAUD2ControlStrc@@A	00798cbc	2	
@@ -1409,6 +1418,7 @@ symbol	address	uses	other_addresses
 ?gpCurrentDialog@ui@UI@D2Client@@3PAUSpinnerWrapper@@A	007a27a4	6	
 ?gpCurrentExceptionContext@@3PAXA	00992b14	2	
 ?gpCurrentExceptionFilter@@3P6IHPAUD2CrashReportStrc@@PAX@ZA	00992b10	3	
+?gpD2DrlgFileBuffer@?1??ParsePresetsOfDrlgFile@Preset@Drlg@D2Common@@YIXPAUD2DrlgFileStrc@@PAUD2PoolManagerStrc@@PAD@Z@4PADA	00748ad4	1	
 ?gpDC6AmazonTab@@3PAUDC6@@A	0077bc7c	3	
 ?gpDC6AssassinTab@@3PAUDC6@@A	0077bc94	3	
 ?gpDC6BarbarianTab@@3PAUDC6@@A	0077bc8c	3	
@@ -1484,11 +1494,11 @@ symbol	address	uses	other_addresses
 ?gpItemTypeTableContext@?1??D2COMMON_Set_gpItemTypeTableContext@Logging@D2Common@@YIXI@Z@4_KA	0096ca50	1	
 ?gpLauncherImageResource2@@3PAUDC6@@A	0077bd2c	3	
 ?gpLightMap@LightMap@Draw@D2Client@@3PAUD2LightMapStrc@@A	007b5668	9	
-?gpLineBufferTileArray@D2GFX@D2gfx@@3PAY1CA@CA@EA	007ca320	5	
+?gpLineBufferTileArray@D2GFX@D2gfx@@3PAY1CA@CA@EA	007ca320	6	
 ?gpLoadingScreenDC6@@3PAUDC6@@A	007a2888	8	
 ?gpLobbyForm0@@3UD2LobbyControlsStrc@@A	0077b058	99	
 ?gpMainMenuCreditTimerControl@?1??MAINMENU_InitCreditsScreen@MainMenus@D2Launch@@YGHPAUD2ControlMsg@@@Z@4PAUD2ControlStrc@@A	00779968	2	
-?gpMessageLogDC6@Object@UNIT@D2Client@@3PAUDC6@@A	007c546c	3	
+?gpMessageLogDC6@Object@UNIT@D2Client@@3PAUDC6@@A	007c546c	4	
 ?gpMusicStreamBuffer@D2SoundFast@Src@D2Sound@@3PAUD2SoundSmpStrc@@A	00881794	10	008817a8:1,0072f874:1
 ?gpNpcMenuShopInventoryDC6@@3PAUDC6@@A	007c0dc8	4	
 ?gpOOGGameListTextBox@OOGUtilities@D2Multi@@3PAUD2WinTextBox@@A	00798bc0	5	
@@ -1522,7 +1532,6 @@ symbol	address	uses	other_addresses
 ?gpRosterPlayers@Roster@GAME@D2Client@@3PAUD2RosterStrc@@A	007bb5c0	20	
 ?gpServerMemHeap@Memory@Fog@@3IA	00708000	4	
 ?gpSevtBreakCmdListHead@@3UStormLinkedListStrc@@A	007088e8	13	
-?gpSmackerImageBuffer@@3PAXA	008816b0	7	
 ?gpSmackerVideoBuffer@@3PADA	0087e860	3	
 ?gpSoundLRUListHead@@3PAUD2SoundListNodeStrc@@A	007bc9b8	4	
 ?gpStringBufferBase@strtable@StrTable@D2Lang@@3PAGA	008829c4	2	
@@ -1562,11 +1571,13 @@ symbol	address	uses	other_addresses
 ?gpfnSpriteCacheFreeEntry@@3P6IXPAX@ZA	0088cb1c	3	
 ?gpfnSpriteCacheValidateCallback@?1??SPRITECACHE_ReleaseHashEntry@SpriteCache@SRC@D2CMP@@YIXPAUD2GfxHashEntryStrc@@@Z@4P6IXIHH@ZA	0089db5c	1	
 ?gpnLightmapRowPointers@Glide@Renderer@D2Glide@@3PAPAEA	00880454	1	
-?gpnLvlSubTypeToIndex@@3PAHA	0096ca18	3	
-?gpsPresetObjectTable@D2Common@@3PAHA	00748ad8	1	
+?gpnLvlSubTypeToIndex@@3PAHA	0096ca18	4	
+?gpsPresetObjectTable@D2Common@@3PAHA	00748ad8	2	
 ?gpszDiabloIICaption@@3PADA	0070ee50	2	
 ?gpszDiabloIICaptionCopy@?1??StaticInit_gpszDiabloIICaptionCopy@ClientModeInGame@D2Client@@YAXXZ@4PBDB	007a0450	1	
 ?gpszItemNoInvGfx@?1??ITEM_GetTxtItemTypes_invgfx@Items@ITEMS@D2Common@@YGPAY0CA@DPAUD2UnitStrc@@I@Z@4PADA	007446e4	1	
+?gptItemCodeArmor@SUNITNPC@UNIT@D2Game@@3IA	00883e9c	2	
+?gptItemCodeSwordType@sunitproxy@UNIT@D2Game@@3IA	00883ea0	1	
 ?gptMouse@D2WinMain@Src@D2Win@@3UtagPOINT@@A	007d55a4	25	
 ?gsD3DAdapterGuid@@3U_GUID@@A	0096f3ac	1	
 ?gsD3DTextureDescTemplate@@3PAIA	0074c024	5	
@@ -1648,12 +1659,14 @@ symbol	address	uses	other_addresses
 ?nAutoMapParty@Automap@UI@D2Client@@3HA	007113e4	4	
 ?nAutoMapPlayerTargetX@?1??AUTOMAP_Update@Automap@UI@D2Client@@YGXXZ@4HA	007a5200	2	
 ?nAutoMapPlayerTargetY@?1??AUTOMAP_Update@Automap@UI@D2Client@@YGXXZ@4HA	007a51f8	1	
-?nAutoMapScrollX@Automap@UI@D2Client@@3HA	007a5198	1	
-?nAutoMapScrollY@Automap@UI@D2Client@@3HA	007a519c	1	
+?nAutoMapScreenOffsetX@?1??AUTOMAP_DrawMap@Automap@UI@D2Client@@YGXXZ@4HA	007a5190	1	
+?nAutoMapScrollX@Automap@UI@D2Client@@3HA	007a5198	2	
+?nAutoMapScrollY@Automap@UI@D2Client@@3HA	007a519c	2	
+?nAutoMapViewCenterY@?1??AUTOMAP_DrawMap@Automap@UI@D2Client@@YGXXZ@4HA	007a5194	1	
 ?nAutomapCellListSize@Automap@UI@D2Client@@3HA	007a515c	1	
-?nAutomapCenterY@Automap@UI@D2Client@@3HA	007a51d8	2	
+?nAutomapCenterY@Automap@UI@D2Client@@3HA	007a51d8	4	
 ?nCashDisplayItemCount@UseItem@UI@D2Client@@3HA	007278fc	8	
-?nCharacterSelectionIndex@@3HA	00779da4	8	
+?nCharacterSelectionIndex@@3HA	00779da4	9	
 ?nColor@@3UtagRGBQUAD@@A	007beef8	2	
 ?nCursorDataIndex@Cursor@D2Client@@3HA	007a6adc	21	
 ?nD2CompItemsSize@D2Comp@Src@D2Win@@3HA	008426ec	2	
@@ -1682,7 +1695,7 @@ symbol	address	uses	other_addresses
 ?nTxtCubeMainSize@Cube@Txt@D2Common@@3HA	0096d62c	3	
 ?nTxtGemsSize@ItemTbls@DATATBLS@D2Common@@3UD2GemsTableStrc@@A	0096ca90	12	
 ?nTxtLvlMazeSize@LvlTbls@DATATBLS@D2Common@@3HA	0096ca0c	2	
-?nTxtLvlSubSize@LvlTbls@DATATBLS@D2Common@@3HA	0096ca14	4	
+?nTxtLvlSubSize@LvlTbls@DATATBLS@D2Common@@3HA	0096ca14	11	
 ?nTxtLvlTypesSize@LvlTbls@DATATBLS@D2Common@@3HA	0096c9fc	6	
 ?nTxtLvlWarpSize@LvlTbls@DATATBLS@D2Common@@3HA	0096ca04	2	
 ?nTxtMonModeSize@TokTbls@DATATBLS@D2Common@@3IA	0096d4b8	3	
@@ -1698,7 +1711,7 @@ symbol	address	uses	other_addresses
 ?pArgList@UnDecorator@@0PAVReplicator@@A	0096e23c	6	
 ?pAudioDeviceContext@@3HA	007c8c84	2	
 ?pAudioMixerInterface@Sound@GAME@D2Client@@3HA	007c8c78	11	
-?pAutoMapDC6@Automap@UI@D2Client@@3PAPAUDC6@@A	007a5168	14	
+?pAutoMapDC6@Automap@UI@D2Client@@3PAPAUDC6@@A	007a5168	24	
 ?pBankPageGridScreenCoordinates@Inv@UI@D2Client@@3UD2GridScreenCoordinates@@A	007bcb40	9	
 ?pBankPageScreenCoordinates@Inv@UI@D2Client@@3UD2InventoryScreenCoordinates@@A	007bca68	4	
 ?pBigBankPageGridScreenCoordinates@Inv@UI@D2Client@@3UD2GridScreenCoordinates@@A	007bca78	9	
@@ -1738,7 +1751,7 @@ symbol	address	uses	other_addresses
 ?pNpcInventoryGridScreenCoordinates@Inv@UI@D2Client@@3UD2GridScreenCoordinates@@A	007bcb58	20	
 ?pNpcInventoryScreenCoordinates@Inv@UI@D2Client@@3UD2InventoryScreenCoordinates@@A	007bcbb0	16	
 ?pPanel_inv_goldbtn@Party@UI@D2Client@@3PAUDC6@@A	007bf024	4	
-?pPlayerUnit@CUnit@UNIT@D2Client@@3PAUD2UnitStrc@@A	007a6a70	12	
+?pPlayerUnit@CUnit@UNIT@D2Client@@3PAUD2UnitStrc@@A	007a6a70	13	
 ?pRawSaveBuffer@Save@D2Game@@3PAEA	007a5224	5	
 ?pRosterPet@RosterPets@GAME@D2Client@@3PAUD2RosterPetStrc@@A	007bb5bc	21	
 ?pStackWalk@Debug@Fog@@3P6GHKPAX0000P6GPAX0K@ZP6GK0K@Z0@ZA	0075d008	2	
@@ -1791,13 +1804,13 @@ symbol	address	uses	other_addresses
 ?sPredefinedDataUnknown@?1??MONSTER_SpawnPredefinedAtUnit@Create@Monster@D2Game@@YIHPAUSGAMEDATA@@PAUD2RoomStrc@@HHPAUD2UnitStrc@@HG@Z@4PAHA	0073d4f0	1	
 ?sgpAutomapCellList@Automap@UI@D2Client@@3PAUD2AutomapStrc@@A	007a5158	2	
 ?sgpAutomapLayer@Automap@UI@D2Client@@3PAUD2AutomapLayerStrc@@A	007a5160	6	007a5164:1
-?sgpAutomapLayerEx@Automap@UI@D2Client@@3PAUD2AutomapLayerStrc@@A	007a5164	7	007a5160:1
+?sgpAutomapLayerEx@Automap@UI@D2Client@@3PAUD2AutomapLayerStrc@@A	007a5164	14	007a5160:1
 ?sgpDrlgAct@Game@GAME@D2Client@@3PAUD2DrlgActStrc@@A	007a0634	51	
 ?sgpTxtLvlMaze@LvlTbls@DATATBLS@D2Common@@3PAUD2LvlMazeTxt@@A	0096ca08	3	
-?sgpTxtLvlSub@LvlTbls@DATATBLS@D2Common@@3PAUD2LvlSubTxt@@A	0096ca10	5	
+?sgpTxtLvlSub@LvlTbls@DATATBLS@D2Common@@3PAUD2LvlSubTxt@@A	0096ca10	8	
 ?sgpTxtObjects@ObjectTbls@DATATBLS@D2Common@@3PAUD2ObjectsTxt@@A	0096d470	5	
-?sgptDataTable@Items@ITEMS@D2Common@@3PAUD2DataTableTxtStrc@@A	00744304	1339	
-?sgtDataTable@MonsterTbls@DATATBLS@D2Common@@3UD2DataTableTxtStrc@@A	0096bc30	841	0096bc2c:1
+?sgptDataTable@Items@ITEMS@D2Common@@3PAUD2DataTableTxtStrc@@A	00744304	1383	
+?sgtDataTable@MonsterTbls@DATATBLS@D2Common@@3UD2DataTableTxtStrc@@A	0096bc30	864	0096bc2c:1
 ?sinTable_f32@@3PAMA	00707800	2	
 ?skillpoints@Panel@UI@D2Client@@3PAUDC6@@A	007bef20	4	
 ?static_bl_desc@?1??_tr_init@trees@zlib@_3rdparty@Storm@@YIXPAUdeflate_state@@@Z@4Ustatic_tree_desc@@A	0070891c	1	
@@ -1862,7 +1875,7 @@ _DebuggerWasPresent	0096d720	2
 _Destination_00881bf4	00881bf4	5	
 _Destination_00881c00	00881c00	8	
 _DoserrorNoMem	0074a1dc	1	
-_DrawShopRelated	007bcbec	4	
+_DrawShopRelated	007bcbec	8	
 _ErrnoNoMem	0074a1d8	1	
 _FORMS_PredefinedFormStrc_0070e920	0070e920	1	
 _FORMS_PredefinedFormStrc_0070e950	0070e950	2	
@@ -1920,7 +1933,7 @@ _ScreenMessagesMaybe	007bf1e4	10
 _ScreenPartyMessages	007bf1ea	10	
 _SizeCurrentSelectedEscMenuItem	007bc95c	1	
 _StartingAct	00883d44	3	
-_Target_00881bfc	00881bfc	10	
+_Target_00881bfc	00881bfc	11	
 _TokenHashMapBucketSize	0074c3e0	7	00989c28:1
 _TypeOfShopMaybe	007bcc05	1	
 _UINT_007c8c94	007c8c94	4	
@@ -1992,7 +2005,7 @@ ___sbh_pHeaderList	00993b34	10
 ___sbh_pHeaderScan	00993b3c	4	
 ___sbh_sizeHeaderList	00993b40	3	
 ___sbh_threshold	00993b38	2	
-___security_cookie	00749de0	334	
+___security_cookie	00749de0	337	
 ___security_cookie_complement	00749de4	3	
 ___sse2_available	00994c88	4	
 ___type_info_root_node	0096e010	4	
@@ -2081,17 +2094,21 @@ __real@3f1a36e2e0000000	006deb28	2
 __real@3f50000000000000	006d7130	6	
 __real@3f70000000000000	006d6f08	1	
 __real@3f847ae147ae147b	006ccbf8	1	
-__real@3fb99999a0000000	006cef10	1	
+__real@3fb99999a0000000	006e5ef8	2	
 __real@3fc3333333333333	006d6e68	1	
-__real@3fc99999a0000000	006e5ef0	1	
+__real@3fc99999a0000000	006e5ef0	3	
 __real@3fd0000000000000	006ccc30	1	
-__real@3fe0000000000000	006cef10	4	006e5e38:1
+__real@3fe0000000000000	006cef10	8	
 __real@3feb333333333333	006d6e60	1	
 __real@3ff0000000000000	006ceef0	2	
+__real@3ff3333340000000	006e5ee8	1	
 __real@40000000	006deb0c	1	
 __real@4014000000000000	006dc670	1	
 __real@4024000000000000	006cd040	2	
+__real@402e000000000000	006e5f00	4	
+__real@403e000000000000	006e5ed0	1	
 __real@403e99a027525461	006ccc10	2	
+__real@4046800000000000	006e5ee0	1	
 __real@404e000000000000	006e5e40	1	
 __real@4054000000000000	006d6be8	1	
 __real@4059000000000000	006cd038	3	
@@ -2101,7 +2118,8 @@ __real@4066800000000000	006e5e60	1
 __real@406e000000000000	006e5e58	1	
 __real@406fe00000000000	006dbd68	4	
 __real@4070900000000000	006d73f8	1	
-__real@4076800000000000	006e5e38	1	
+__real@4073b00000000000	006e5ed8	1	
+__real@4076800000000000	006e5e38	5	
 __real@4076d40000000000	006ccc08	2	
 __real@4084000000000000	006da698	1	
 __real@408f400000000000	006db9d0	1	
@@ -2110,6 +2128,7 @@ __real@40ba180000000000	006ccc18	1
 __real@40e1d58800000000	006ccc28	1	
 __real@413a42a300000000	006ccc00	1	
 __real@4147ffff80000000	006f3018	1	
+__real@414c000000000000	006dd4d0	1	
 __real@4150017ec0000000	006f3010	1	
 __real@42700000	006d9100	1	
 __real@42c80000	006deb10	1	
@@ -2120,7 +2139,7 @@ __real@442f0000	006d9110	1
 __real@447a0000	006d9118	1	
 __real@44bb8000	006d9114	1	
 __real@44fa0000	006d9104	4	
-__real@4f800000	006cccb8	25	
+__real@4f800000	006cccb8	34	
 __real@bf800000	006da6b8	1	
 __real@bfd0000000000000	006ccbf0	1	
 __real@c09f400000000000	006deb18	1	
@@ -2201,6 +2220,7 @@ _aENVIRONMENTDATA1	007443f0	13
 _aENVIRONMENTDATA2	00744480	11	
 _aENVIRONMENTDATA3	00744438	3	
 _aQuestAvailabilityPacket	007c0ea4	2	
+_aSetItemsStateList	006e90b8	1	
 _abort_action	0096de80	2	
 _bAspect	0072da7c	2	
 _bAutoMapRevealAll	007a51a0	2	
@@ -2335,7 +2355,7 @@ _g_bWhisperSquelched	008846e0	1
 _g_dwErrorState	0074f0c8	4	
 _g_dwProductId	00730190	2	
 _g_nBNetClientToken	008818c0	2	
-_g_nBNetConnectionState	008818e0	4	
+_g_nBNetConnectionState	008818e0	7	
 _g_nBNetServerToken	008818bc	6	
 _g_nBNetThreadInitFlag	00881c04	3	
 _g_nCharSelNavigationIndex	00779dc8	21	0070cc0c:1,00779c6c:1
@@ -2358,10 +2378,10 @@ _g_pBNetCDKeyHashData	008818dc	3
 _g_pBNetChannelListData	008818c8	6	
 _g_pBNetReadUserData	008818d8	3	
 _g_pBNetRealmList	00779988	10	
-_g_pBNetSocketData	00881bf0	14	
+_g_pBNetSocketData	00881bf0	21	
 _g_pD3DGroundTileVB	00971734	7	
 _g_pD3DSpriteQuadVB	00970f3c	9	
-_g_pDirectSound	00778f20	1	
+_g_pDirectSound	00778f20	3	
 _g_pLadderBoardTextBox	0077bd00	32	
 _g_pStormMpqCryptTable	00779048	5	
 _g_pUnicodeKamapTable	00882b28	3	
@@ -2497,14 +2517,14 @@ _gaUIFlagInitQuestScrollHandlers	006d61b0	2
 _gaUIFlagInitTable	006d6084	10	
 _gaUTF8ByteCountTable	006fcca0	1	
 _gaUnitSoundTable	00727ed8	2	
-_gaUnitSoundTableByClassId	0072a008	2	
+_gaUnitSoundTableByClassId	0072a008	3	
 _gaUnitTypeInteractSizes	006eb3dc	2	
 _gaUtf8DecodeTable	007309b8	4	
 _gaWaypointListEntries	007bf03c	2	
 _gaWaypointRowLayout	007224e4	1	
 _gaYBufferRowOffsets	007c97a8	3	
 _gaaBeltSlotHotkeyCommands	00722404	3	
-_gaaCelDrawFuncTable	006e3688	1	
+_gaaCelDrawFuncTable	006e3688	2	
 _gabBeltSlotHasItem	007befb0	5	
 _gabWardenEmbeddedModuleHash	006d8768	2	
 _gabWardenModuleRc4Key	006d8778	2	
@@ -2517,7 +2537,7 @@ _gbActInitExpansionFlag	007a060e	3
 _gbAsyncDataInitialized	0075af94	5	
 _gbAutomapPanelOpened	007a2864	2	
 _gbBNetConnectionProgressFlag	007799b8	2	
-_gbBNetSocketConnected	00881bf8	1	
+_gbBNetSocketConnected	00881bf8	3	
 _gbBinkVideoShouldStop	00989c1c	4	
 _gbBlackColorIsTransparent	008e9d3c	2	
 _gbBloodFlag	007a05fc	5	
@@ -2612,7 +2632,7 @@ _gbSpellSelMouseHandFlag	007c07fc	13
 _gbSpellSelSkillTreeBackground	007c0c38	1	
 _gbSpriteCacheConversionEnabled	0089db58	1	
 _gbSpriteCacheLruInitialized	0088cb14	2	
-_gbTermsOfServiceCancelled	0077932c	4	
+_gbTermsOfServiceCancelled	0077932c	6	
 _gbTextEventHandlersRegistered	007bf27c	12	
 _gbTextNpcMenuActive	007bf22c	3	
 _gbTextNpcMenuSelection	007bf23a	4	
@@ -2666,7 +2686,8 @@ _geCutsceneCurrentSoundId	007bc9d8	2
 _geDelayedSoundId	007c89f4	1	
 _geLastAmbientMusicLevelId	007c8a04	1	
 _geSoundSequenceSoundId	007c89e8	1	
-_ghAsyncIOEvent	00779054	2	
+_ghAsyncIOCompletionPort	00779050	2	
+_ghAsyncIOEvent	00779054	3	
 _ghAsyncIOThread	00779034	3	
 _ghBnetConnectHandle	007799b4	3	
 _ghCacheFileHandle	0072fb78	24	
@@ -2738,6 +2759,7 @@ _gnD2GSPacketsSentTotal	007a6b00	7
 _gnD3DBinkVideoXOffset	00989c0c	3	
 _gnD3DBinkVideoYOffset	00989c08	2	
 _gnDDrawDisplayModeIndex	00881258	3	
+_gnDDrawPaletteSize	00881298	3	
 _gnDDrawSurfaceWidth	00881254	3	
 _gnDbgSymInitRefcount	0075cfd4	4	
 _gnDefaultClientGameToken	00882d0c	2	
@@ -2787,8 +2809,8 @@ _gnInvInventoryGold	007bce30	9
 _gnInvLArmSlotImageOffsetX	007220f8	4	
 _gnInvLArmSlotImageOffsetY	007220fc	4	
 _gnInvMercWeaponSlot2ImageOffsetY	007220cc	1	
-_gnInvMouseX	007bca4c	16	
-_gnInvMouseY	007bcbd8	18	
+_gnInvMouseX	007bca4c	19	
+_gnInvMouseY	007bcbd8	22	
 _gnInvShopButton	007bcc40	4	
 _gnInvShopButton2	007bcc44	1	
 _gnInvShopPage	007bcc08	4	
@@ -2836,6 +2858,7 @@ _gnMouseButtonEventState	0070f2bc	8
 _gnMusicEnabled	00881798	5	
 _gnNpcMenuMercListCount	007c0dda	3	
 _gnNpcMenuShopTransactionCost	007c0ded	3	
+_gnOpenBNetMode	0077bda0	9	
 _gnPaletteColorDepth	008e9930	2	
 _gnPaletteGammaShiftState	007d5638	3	
 _gnPaletteIndexCounter	007d563c	1	
@@ -2860,8 +2883,9 @@ _gnRealmListCount	0077998c	8
 _gnRealmSelectionOffset	00779d88	2	
 _gnResolutionMode	007d55b8	5	
 _gnSFileAsyncBudgetBytesPerSec	0077904c	1	
-_gnSFileDirectAccessFlags	00779058	2	
+_gnSFileDirectAccessFlags	00779058	3	
 _gnSFileSearchHashOffset	0077905e	1	
+_gnSFileWaveStreamBufferSize	00779038	2	
 _gnSSCompDeflateFlags	006cfcb8	1	
 _gnScompTempBufferOwnerThreadId	00779210	4	
 _gnScrollingTextBoxTopY	007225fc	3	
@@ -3138,6 +3162,7 @@ _gpSFileOpenCallbackParam	00779064	1
 _gpSSystemThreadContextCallback	007790c0	7	
 _gpScompTempBuffer	0077920c	5	
 _gpSkillDescAttackFuncTable	0072d7f8	2	
+_gpSmackerImageBuffer	008816b0	8	
 _gpSoundChannelsArray	007c5460	3	
 _gpSoundHdrGlobal	007bc9b0	3	007bc9b4:1
 _gpSoundSampleList	00881808	3	
@@ -3159,11 +3184,11 @@ _gpUnicodeKamapToCodeTable	00882b24	3
 _gpUniqueCursorDC6	0087e844	1	
 _gpWardenResponseData	007bc988	6	007bc98c:1
 _gpWavFileCacheListHead	00881800	6	
-_gpaAutoMapRelated	0096c8d0	5	
+_gpaAutoMapRelated	0096c8d0	6	
 _gpaCharNameBuffers	0077934c	10	
 _gpaCharSelCharacterList	00779d94	9	
 _gpaCharSelectDisplay	00779b60	10	
-_gpaDrlgLvlSubPresetFiles	0096ca24	3	
+_gpaDrlgLvlSubPresetFiles	0096ca24	6	
 _gpaSoundEffectBuffers	008817dc	13	
 _gpfnChatDlgCallback	0077bda4	9	
 _gpfnFontGetCharWidth	00841da0	8	
@@ -3227,7 +3252,7 @@ _lpCaption_006cc848	006cc848	1
 _lpCriticalSection_0074c830	0074c830	2	
 _lpCriticalSection_0074d848	0074d848	2	
 _lpCriticalSection_0075cfbc	0075cfbc	5	
-_lpCriticalSection_00779068	00779068	71	
+_lpCriticalSection_00779068	00779068	77	
 _lpCriticalSection_00779080	00779080	4	
 _lpCriticalSection_007790cc	007790cc	4	
 _lpCriticalSection_00779214	00779214	8	
@@ -3257,7 +3282,7 @@ _nD2GFX_PerspectiveScaleY	007c9778	2
 _nD2PacketsClientBufferSize	007a5230	8	
 _nInventoryContextMode	00721e44	11	
 _nLoadedActNo	007a288c	4	
-_nMcpPacketSequence	00798f8c	9	
+_nMcpPacketSequence	00798f8c	11	
 _nPortalLevelCount	0096c9f8	4	
 _nSkillTreeActiveTab	00724bec	3	
 _nTokenBucketMask	0074c3e4	2	

@@ -7771,7 +7771,7 @@ start	end	name	tu	symbol	method	detail
 00544300	00544346	D2Game::Quests::QUESTS::QUEST_SetStateAndBroadcast	Source/D2Game/Quests/QUESTS	?QUEST_SetStateAndBroadcast@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@HPAUD2UnitStrc@@P6IHPAUSGAMEDATA@@1PAX@ZE@Z	sourcemap	sourcemap QUESTS.cpp.map
 00544350	005443a9	D2Game::Quests::QUESTS::QUEST_SetStateFlag	Source/D2Game/Quests/QUESTS	?QUEST_SetStateFlag@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@HPADI@Z	sourcemap	sourcemap QUESTS.cpp.map
 005443b0	0054440e	D2Game::Quests::QUESTS::QUEST_OnNpcGossip	Source/D2Game/Quests/QUESTS	?QUEST_OnNpcGossip@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@IG@Z	sourcemap	sourcemap QUESTS.cpp.map
-00544410	00544461	D2Game::Quests::QUESTS::QUEST_ResetQuestDataForReconnect	Source/D2Game/Quests/QUESTS	?QUEST_ResetQuestDataForReconnect@QUESTS@Quests@D2Game@@YAXIPAUSGAMEDATA@@@Z	sourcemap	sourcemap QUESTS.cpp.map
+00544410	00544461	D2Game::Quests::QUESTS::QUEST_ResetQuestDataForReconnect	Source/D2Game/Quests/QUESTS	?QUEST_ResetQuestDataForReconnect@QUESTS@Quests@D2Game@@YAXPAUSGAMEDATA@@I@Z	sourcemap	sourcemap QUESTS.cpp.map
 00544470	005444ae	D2Game::Quests::QUESTS::QUEST_GetQuestSpecificDataPtr	Source/D2Game/Quests/QUESTS	?QUEST_GetQuestSpecificDataPtr@QUESTS@Quests@D2Game@@YGHPAUSGAMEDATA@@@Z	sourcemap	sourcemap QUESTS.cpp.map
 005444b0	0054451b	D2Game::Quests::QUESTS::CheckIntroductionFlagByInternalQuestId	Source/D2Game/Quests/QUESTS	?CheckIntroductionFlagByInternalQuestId@QUESTS@Quests@D2Game@@YGIPAUSGAMEDATA@@I@Z	sourcemap	sourcemap QUESTS.cpp.map
 00544520	0054458c	D2Game::Quests::QUESTS::NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare	Source/D2Game/Quests/QUESTS	?NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@PAUD2ClientStrc@@@Z	sourcemap	sourcemap QUESTS.cpp.map
@@ -10790,7 +10790,7 @@ start	end	name	tu	symbol	method	detail
 005df530	005df676	D2Game::Monster::AI::WalkRandomOffsetAroundUnit	Source/D2Game/Monster/Ai/AiTactics	?WalkRandomOffsetAroundUnit@AI@Monster@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@1I@Z	sourcemap	sourcemap AiTactics.cpp.map
 005df680	005df7cf	D2Game::Monster::AI::BloodRaven::AI_BloodRaven_MoveRandomNearTarget	Source/D2Game/Monster/Ai/AiTactics	?AI_BloodRaven_MoveRandomNearTarget@BloodRaven@AI@Monster@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@1I@Z	sourcemap	sourcemap AiTactics.cpp.map
 005df7d0	005df842	D2Game::Monster::AI::SetCombatStateAndApproachTarget	Source/D2Game/Monster/Ai/AiTactics	?SetCombatStateAndApproachTarget@AI@Monster@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@1EH@Z	sourcemap	sourcemap AiTactics.cpp.map
-005df850	005df984	D2Game::Monster::AI::MONSTERAI_CastSkillAtRandomOffset	Source/D2Game/Monster/Ai/AiTactics	?MONSTERAI_CastSkillAtRandomOffset@AI@Monster@D2Game@@YIXPAUD2UnitStrc@@HID@Z	sourcemap	sourcemap AiTactics.cpp.map
+005df850	005df984	D2Game::Monster::AI::MONSTERAI_CastSkillAtRandomOffset	Source/D2Game/Monster/Ai/AiTactics	?MONSTERAI_CastSkillAtRandomOffset@AI@Monster@D2Game@@YIXPAUD2UnitStrc@@HIH@Z	sourcemap	sourcemap AiTactics.cpp.map
 005df990	005df9fd	D2Game::Monster::AI::MONSTERAI_CalculateTrapDamage	Source/D2Game/Monster/Ai/ObjEval	?MONSTERAI_CalculateTrapDamage@AI@Monster@D2Game@@YAIPAUD2UnitStrc@@0III@Z	sourcemap	sourcemap ObjEval.cpp.map
 005dfa00	005dfbe9	D2Game::Monster::AI::MONSTERAI_CalculateCounterAttackDamage	Source/D2Game/Monster/Ai/ObjEval	?MONSTERAI_CalculateCounterAttackDamage@AI@Monster@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1H@Z	sourcemap	sourcemap ObjEval.cpp.map
 005dfbf0	005dfd88	D2Game::Monster::AI::QUESTFX_KillMonstersAroundBoss	Source/D2Game/Monster/Ai/QuestsFX	?QUESTFX_KillMonstersAroundBoss@AI@Monster@D2Game@@YGXPAUSGAMEDATA@@PAUD2UnitStrc@@HHHH@Z	sourcemap	sourcemap QuestsFX.cpp.map
@@ -11945,9 +11945,12 @@ start	end	name	tu	symbol	method	detail
 00621360	006213cd	D2Common::Units::UNITS_GetBaseWalkVelocity	Source/D2Common/Units/Units	?UNITS_GetBaseWalkVelocity@Units@D2Common@@YAHIH@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 006213d0	0062141c	D2Common::Units::UNITS_GetAnimFrameTime	Source/D2Common/Units/Units	?UNITS_GetAnimFrameTime@Units@D2Common@@YAHIHH@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 00621420	00621445	D2Common::Units::UNITS_GetAnimTableEntry	Source/D2Common/Units/Units	?UNITS_GetAnimTableEntry@Units@D2Common@@YGPAEHH@Z	sourcemap	sourcemap Units.cpp.map (bare name)
+00621450	00621471	D2Common::Units::UNITS_IsKnockbackMode	Source/D2Common/Units/Units	?UNITS_IsKnockbackMode@Units@D2Common@@YAHIH@Z	exact	identical code, 14 insns
 006214a0	0062157f	D2Common::Units::UNITS_CanAnimModeUseVelocityModifier	Source/D2Common/Units/Units	?UNITS_CanAnimModeUseVelocityModifier@Units@D2Common@@YGHPAUD2UnitStrc@@HIH@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 00621580	0062162c	D2Common::Units::UNITS_CanAnimModeUseAttackRate	Source/D2Common/Units/Units	?UNITS_CanAnimModeUseAttackRate@Units@D2Common@@YIIHIPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 00621630	00621679	D2Common::Units::UNITS_IsAnimModeSpeedFixed	Source/D2Common/Units/Units	?UNITS_IsAnimModeSpeedFixed@Units@D2Common@@YGHHHI@Z	sourcemap	sourcemap Units.cpp.map (bare name)
+00621680	006216a1	D2Common::Units::UNITS_IsGetHitMode	Source/D2Common/Units/Units	?UNITS_IsGetHitMode@Units@D2Common@@YAHIH@Z	exact	identical code, 14 insns
+006216b0	006216d1	D2Common::Units::UNITS_IsBlockMode	Source/D2Common/Units/Units	?UNITS_IsBlockMode@Units@D2Common@@YAHIH@Z	exact	identical code, 14 insns
 006216e0	00621731	D2Common::Units::UNITS_IsAnimSpeedSetByCastRate	Source/D2Common/Units/Units	?UNITS_IsAnimSpeedSetByCastRate@Units@D2Common@@YAHPAUD2UnitStrc@@IH@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 00621740	0062177f	D2Common::Units::GetDiminishedStat	Source/D2Common/Units/Units	?GetDiminishedStat@Units@D2Common@@YAHPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 00621780	006217b4	D2Common::Units::SetAnimationSpeed	Source/D2Common/Units/Units	?SetAnimationSpeed@Units@D2Common@@YGXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Units.cpp.map (bare name)
@@ -13393,6 +13396,7 @@ start	end	name	tu	symbol	method	detail
 00665760	00665766	D2Common::Txt::Cube::TXT_GetCharTemplateTxtRecordCount	Source/D2Common/Txt/Cube	?TXT_GetCharTemplateTxtRecordCount@Cube@Txt@D2Common@@YGHXZ	sourcemap	sourcemap Cube.cpp.map
 00665770	006657ba	D2Common::DATATBLS::ArenaTbls::TXT_CharTemplate_GetLine	Source/D2Common/DataTbls/Arena	?TXT_CharTemplate_GetLine@ArenaTbls@DATATBLS@D2Common@@YIPAUD2CharTemplateTxt@@HH@Z	sourcemap	sourcemap Arena.cpp.map
 006657c0	0066580f	D2Common::DATATBLS::ArenaTbls::GetClassFromCharTemplateTxt	Source/D2Common/DataTbls/Arena	?GetClassFromCharTemplateTxt@ArenaTbls@DATATBLS@D2Common@@YIIHH@Z	sourcemap	sourcemap Arena.cpp.map
+00665810	00665854	D2Common::Drlg::Preset::DRLGPRESET_PadItemCode	Source/D2Common/Drlg/Preset	?DRLGPRESET_PadItemCode@Preset@Drlg@D2Common@@YAXPADPBD@Z	exact	identical code, 29 insns
 00665860	006658d2	D2Common::DRLGPRESET_GetObjectTableActCount	Source/D2Common/D2CommonRoot	?DRLGPRESET_GetObjectTableActCount@D2Common@@YGHE@Z	sourcemap	sourcemap D2CommonRoot.cpp.map
 006658e0	006658fb	D2Common::DRLGPRESET_GetObjectIdFromActTable	Source/D2Common/D2CommonRoot	?DRLGPRESET_GetObjectIdFromActTable@D2Common@@YGHEH@Z	sourcemap	sourcemap D2CommonRoot.cpp.map
 00665930	0066593c	D2Common::Drlg::Preset::PRESET_EnterCriticalSection_0096d610	Source/D2Common/Drlg/Preset	?PRESET_EnterCriticalSection_0096d610@Preset@Drlg@D2Common@@YAXXZ	sourcemap	sourcemap Preset.cpp.map
@@ -13443,9 +13447,10 @@ start	end	name	tu	symbol	method	detail
 00668300	006683c1	D2Common::Drlg::Preset::DRLGPRESET_ReleaseDrlgFile	Source/D2Common/Drlg/Preset	?DRLGPRESET_ReleaseDrlgFile@Preset@Drlg@D2Common@@YIXPAPAUD2DrlgFileStrc@@@Z	sourcemap	sourcemap Preset.cpp.map
 006683d0	00668509	D2Common::Drlg::Preset::DRLGPRESET_FreeDrlgMapList	Source/D2Common/Drlg/Preset	?DRLGPRESET_FreeDrlgMapList@Preset@Drlg@D2Common@@YIXPAUD2PoolManagerStrc@@PAUD2DrlgMapStrc@@@Z	sourcemap	sourcemap Preset.cpp.map
 00668510	0066855b	D2Common::Txt::Cube::CUBE_PadItemCodeString	Source/D2Common/Txt/Cube	?CUBE_PadItemCodeString@Cube@Txt@D2Common@@YAXPAD0@Z	sourcemap	sourcemap Cube.cpp.map
-006685c0	006685f8	D2Common::Txt::Cube::CUBE_TokenizeAndParseInt	Source/D2Common/Txt/Cube	?CUBE_TokenizeAndParseInt@Cube@Txt@D2Common@@YAHPADPAPAD@Z	sourcemap	sourcemap Cube.cpp.map
-00668600	00668a85	D2Common::Txt::Cube::CUBE_ParseInputItem	Source/D2Common/Txt/Cube	?CUBE_ParseInputItem@Cube@Txt@D2Common@@YGXPADPAUD2CubeInputStrc@@@Z	sourcemap	sourcemap Cube.cpp.map
-00668a90	00669076	D2Common::Txt::Cube::CUBE_ParseOutputItem	Source/D2Common/Txt/Cube	?CUBE_ParseOutputItem@Cube@Txt@D2Common@@YGXPAUD2CubeOutputStrc@@PAD@Z	sourcemap	sourcemap Cube.cpp.map
+00668590	006685ba	D2Common::Txt::Cube::CUBE_NextToken	Source/D2Common/Txt/Cube	?CUBE_NextToken@Cube@Txt@D2Common@@YAPADPAPADPBD@Z	exact	identical code, 19 insns
+006685c0	006685f8	D2Common::Txt::Cube::CUBE_TokenizeAndParseInt	Source/D2Common/Txt/Cube	?CUBE_TokenizeAndParseInt@Cube@Txt@D2Common@@YAHPAPADPAD@Z	sourcemap	sourcemap Cube.cpp.map
+00668600	00668a85	D2Common::Txt::Cube::CUBE_ParseInputItem	Source/D2Common/Txt/Cube	?CUBE_ParseInputItem@Cube@Txt@D2Common@@YGHPADPAUD2CubeInputStrc@@@Z	sourcemap	sourcemap Cube.cpp.map
+00668a90	00669076	D2Common::Txt::Cube::CUBE_ParseOutputItem	Source/D2Common/Txt/Cube	?CUBE_ParseOutputItem@Cube@Txt@D2Common@@YGHPAUD2CubeOutputStrc@@PAD@Z	sourcemap	sourcemap Cube.cpp.map
 00669080	006690a3	D2Common::Txt::Cube::CUBE_ParseInputItemField	Source/D2Common/Txt/Cube	?CUBE_ParseInputItemField@Cube@Txt@D2Common@@YIXPADPAUD2CubeMainTxt@@HIII@Z	sourcemap	sourcemap Cube.cpp.map
 006690b0	006690d6	D2Common::Txt::Cube::CUBE_ParseOutputItemField	Source/D2Common/Txt/Cube	?CUBE_ParseOutputItemField@Cube@Txt@D2Common@@YIXPADPAUD2CubeMainTxt@@HIII@Z	sourcemap	sourcemap Cube.cpp.map
 006690e0	0066912c	D2Common::Txt::Cube::DATATBLS_LinkerItemStatCost	Source/D2Common/Txt/Cube	?DATATBLS_LinkerItemStatCost@Cube@Txt@D2Common@@YIXPADPAHHHHH@Z	sourcemap	sourcemap Cube.cpp.map

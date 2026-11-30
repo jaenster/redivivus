@@ -3,8 +3,8 @@
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20chat-5865F2?logo=discord&logoColor=white)](https://discord.gg/MHK2Dg9)
 [![redivivus.app](https://img.shields.io/badge/redivivus.app-site-8f2b2b)](https://redivivus.app)
 
-[![Functions identical to 1.14d](https://img.shields.io/badge/functions%20identical-85.0%25-2e7d32?style=for-the-badge)](BYTE-MATCHING.md)
-[![Code bytes identical](https://img.shields.io/badge/code%20bytes%20identical-66.13%25-1565c0?style=for-the-badge)](BYTE-MATCHING.md)
+[![Functions identical to 1.14d](https://img.shields.io/badge/functions%20identical-85.4%25-2e7d32?style=for-the-badge)](BYTE-MATCHING.md)
+[![Code bytes identical](https://img.shields.io/badge/code%20bytes%20identical-68.24%25-1565c0?style=for-the-badge)](BYTE-MATCHING.md)
 [![Data bytes identical](https://img.shields.io/badge/data%20bytes%20identical-99.17%25-6a1b9a?style=for-the-badge)](BYTE-MATCHING.md)
 
 Diablo II: Lord of Destruction 1.14d, reverse-engineered into C++ that builds and runs.
@@ -13,9 +13,9 @@ At this commit (Ghidra database v2139):
 
 - Builds strict (`-std=c++17`, no `-fpermissive`) and links with no undefined symbol.
 - Single player works. A full playthrough has been completed on the Visual C++ 2005 build.
-- Functions whose machine code is identical to 1.14d, compiled with Visual C++ 2005 SP1: 12,671 of 14,900 (85.0%), of which 3,205 hand-written.
-- Code bytes identical: 1,727,806 of 2,612,801 (66.13%).
-- Initialised data identical (tables, globals, initialisers): 341,892 of 344,755 bytes (99.17%), 1,721 of 1,957 symbols.
+- Functions whose machine code is identical to 1.14d, compiled with Visual C++ 2005 SP1: 12,728 of 14,900 (85.4%), of which 3,205 hand-written.
+- Code bytes identical: 1,782,983 of 2,612,801 (68.24%).
+- Initialised data identical (tables, globals, initialisers): 342,236 of 345,098 bytes (99.17%), 1,716 of 1,951 symbols.
 - A 64-bit build links (mingw x86-64, strict); its dedicated server loads the game data and shuts down cleanly under Wine. 7 pointer-width casts left, from 7,955.
 
 What is compared, what is left out, and the chart: [BYTE-MATCHING.md](BYTE-MATCHING.md). The names, types
@@ -42,7 +42,7 @@ It can still crash, rarely. A crash writes a report with a stack trace next to t
 |Windows i686, mingw|`d2.exe`, the game|builds strict and runs|
 |Windows x86-64, mingw|pointer-width work|links, dedicated server runs under Wine|
 |Visual Studio 2022 / 2026|debugging in the IDE|builds, x86 and x64|
-|VC8 oracle (Visual C++ 2005 SP1)|byte-matching against `Game.exe`|85.0% of functions identical|
+|VC8 oracle (Visual C++ 2005 SP1)|byte-matching against `Game.exe`|85.4% of functions identical|
 |Original Mac i386 (clang 4.2.5)|instruction-matching the Mac-only code|compiles, does not link or run|
 |macOS arm64, `Diablo II.app`|running the game on a current Mac|reaches Act 1, SDL3, `-opengl` optional|
 
