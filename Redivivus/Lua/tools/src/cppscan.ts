@@ -20,6 +20,7 @@ export type FunctionHead = {
     isTemplate: boolean;
     qualified: boolean;      // the name carries a scope (a member defined out of its class)
     constQualified?: boolean;  // "const" after the parameter list (a const member function)
+    special?: "ctor" | "dtor";  // a constructor or destructor defined out of its class ("X::X", "X::~X"; ret is "")
     definition: boolean;     // a body follows (else a declaration)
     conditions: string[];    // the #if lines it sits under, outermost first
     line: number;
@@ -158,6 +159,8 @@ export function splitParam(text: string): Param {
 // not a function head.
 export function parseHead(head: string): Omit<FunctionHead, "namespace" | "conditions" | "line" | "definition"> | null {
     let h = head.replace(/\s+/g, " ").trim();
+    const special = parseSpecial(h);
+    if (special !== undefined) return special;
     const constQualified = /\)\s*const\b[^)]*$/.test(h);
     if (!h.endsWith(")")) {
         // trailing qualifiers after the parameter list
@@ -248,6 +251,40 @@ export function parseHead(head: string): Omit<FunctionHead, "namespace" | "condi
         }
     }
     return { name, ret: specs, conv, params, variadic, isStatic, isInline, forceInline, isTemplate, qualified: name.includes("::"), constQualified };
+}
+
+// A constructor or destructor defined out of its class: "Outer::X::X(params) : init(...)" or
+// "X::~X()". No return type; a constructor's member initialisers follow the parameter list.
+// undefined: not one (null: one that cannot be read).
+function parseSpecial(h: string): Omit<FunctionHead, "namespace" | "conditions" | "line" | "definition"> | null | undefined {
+    const m = /^((?:(?:inline|__\w+)\s+)*)((?:\w+::)*)(\w+)::(~?)(\w+)\s*\(/.exec(h);
+    if (!m || m[3] !== m[5]) return undefined;
+    let depth = 0;
+    let close = -1;
+    for (let i = m[0].length - 1; i < h.length; i++) {
+        if (h[i] === "(") depth++;
+        else if (h[i] === ")" && --depth === 0) {
+            close = i;
+            break;
+        }
+    }
+    if (close < 0) return null;
+    const rest = h.slice(close + 1).trim();
+    if (rest.length && !rest.startsWith(":") && !/^(noexcept|throw\s*\(\s*\))$/.test(rest)) return null;
+    const paramText = h.slice(m[0].length, close).trim();
+    const params: Param[] = [];
+    let variadic = false;
+    if (paramText.length && paramText !== "void") {
+        for (const p of splitTopLevel(paramText, ",")) {
+            if (p.trim() === "...") variadic = true;
+            else params.push(splitParam(p.trim()));
+        }
+    }
+    let conv: FunctionHead["conv"] = "";
+    for (const c of CONVS) if (new RegExp(`\\b${c}\\b`).test(m[1])) conv = c;
+    const isInline = /\binline\b/.test(m[1]);
+    return { name: `${m[2]}${m[3]}::${m[4]}${m[5]}`, ret: "", conv, params, variadic, isStatic: false, isInline, forceInline: false,
+        isTemplate: false, qualified: true, constQualified: false, special: m[4] ? "dtor" : "ctor" };
 }
 
 export function scan(src: string): ScanResult {

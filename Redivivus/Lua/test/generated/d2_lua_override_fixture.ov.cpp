@@ -97,7 +97,33 @@ namespace TestServer { constexpr auto d2lua_ov_28 = &Pick; }
 namespace TestClient { constexpr auto d2lua_ov_29 = &ClientOnly; }
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
-namespace TestShared { constexpr auto d2lua_ov_30 = &Inlined; }
+namespace TestShared { constexpr auto d2lua_ov_32 = static_cast<int (Shape::*)(int) const>(&Shape::Measure); }
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+namespace TestShared { constexpr auto d2lua_ov_33 = static_cast<int (__fastcall Shape::*)(int)>(&Shape::Grow); }
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+namespace TestShared { constexpr auto d2lua_ov_34 = static_cast<int (Shape::*)() const>(&Shape::Sides); }
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+namespace TestShared { constexpr auto d2lua_ov_36 = static_cast<int (Square::*)(int) const>(&Square::Measure); }
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+namespace TestShared { constexpr auto d2lua_ov_37 = &Inlined; }
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+struct D2LuaOvProbe_Redivivus_Lua_test_override_d2_lua_override_fixture_32 : D2LuaOv::ClassOf<decltype(::TestShared::d2lua_ov_32)> {
+    virtual void D2LuaOvKey();
+};
+void D2LuaOvProbe_Redivivus_Lua_test_override_d2_lua_override_fixture_32::D2LuaOvKey() {}
+extern const void* const d2lua_ovvt_32[] __asm__(D2LUA_OV_SYMBOL("_ZTV67D2LuaOvProbe_Redivivus_Lua_test_override_d2_lua_override_fixture_32"));
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+struct D2LuaOvProbe_Redivivus_Lua_test_override_d2_lua_override_fixture_36 : D2LuaOv::ClassOf<decltype(::TestShared::d2lua_ov_36)> {
+    virtual void D2LuaOvKey();
+};
+void D2LuaOvProbe_Redivivus_Lua_test_override_d2_lua_override_fixture_36::D2LuaOvKey() {}
+extern const void* const d2lua_ovvt_36[] __asm__(D2LUA_OV_SYMBOL("_ZTV67D2LuaOvProbe_Redivivus_Lua_test_override_d2_lua_override_fixture_36"));
 #endif
 
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
@@ -186,6 +212,18 @@ D2LUA_OV_CHECK("TestServer.Pick", ::TestServer::d2lua_ov_28, "wwwn");
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
 D2LUA_OV_CHECK("TestClient.ClientOnly", ::TestClient::d2lua_ov_29, "nn");
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+D2LUA_OV_CHECK("TestShared.Shape.Measure", ::TestShared::d2lua_ov_32, "npn");
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+D2LUA_OV_CHECK("TestShared.Shape.Grow", ::TestShared::d2lua_ov_33, "npn");
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+D2LUA_OV_CHECK("TestShared.Shape.Sides", ::TestShared::d2lua_ov_34, "np");
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+D2LUA_OV_CHECK("TestShared.Square.Measure", ::TestShared::d2lua_ov_36, "npn");
 #endif
 
 static const D2LuaOvEntry s_aEntries[] = {
@@ -280,7 +318,28 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(29, "TestClient.ClientOnly", ::TestClient::d2lua_ov_29, 4, "nn", ""),
 #endif
 #if D2_FEATURE_MODS && D2_LUA_HOST_TEST
-    D2LUA_OV_REFUSED(30, "TestShared.Inlined", D2LuaOv::EntryOfBytes(&::TestShared::d2lua_ov_30, sizeof(::TestShared::d2lua_ov_30), std::is_member_function_pointer<decltype(::TestShared::d2lua_ov_30)>::value), 6, "nn", 3),
+    D2LUA_OV_REFUSED(30, "TestShared.Shape.Constructor", nullptr, 6, "vpn", 9),
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+    D2LUA_OV_REFUSED(31, "TestShared.Shape.Destructor", nullptr, 6, "vp", 9),
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+    D2LUA_OV_V(32, "TestShared.Shape.Measure", ::TestShared::d2lua_ov_32, d2lua_ovvt_32, 6, "npn", "Shape"),
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+    D2LUA_OV_V(33, "TestShared.Shape.Grow", ::TestShared::d2lua_ov_33, d2lua_ovvt_32, 6, "npn", "Shape"),
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+    D2LUA_OV_V(34, "TestShared.Shape.Sides", ::TestShared::d2lua_ov_34, d2lua_ovvt_32, 6, "np", "Shape"),
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+    D2LUA_OV_REFUSED(35, "TestShared.Square.Constructor", nullptr, 6, "vpn", 9),
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+    D2LUA_OV_V(36, "TestShared.Square.Measure", ::TestShared::d2lua_ov_36, d2lua_ovvt_36, 6, "npn", "Square"),
+#endif
+#if D2_FEATURE_MODS && D2_LUA_HOST_TEST
+    D2LUA_OV_REFUSED(37, "TestShared.Inlined", D2LuaOv::EntryOfBytes(&::TestShared::d2lua_ov_37, sizeof(::TestShared::d2lua_ov_37), std::is_member_function_pointer<decltype(::TestShared::d2lua_ov_37)>::value), 6, "nn", 3),
 #endif
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };

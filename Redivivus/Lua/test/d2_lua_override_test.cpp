@@ -451,6 +451,51 @@ void MemberTests() {
     D2LuaRt_Destroy(pRt);
 }
 
+// A polymorphic class: virtual members overridden at their own bodies, reached through the vtable
+// and by a qualified call; a derived class's override apart; constructors and destructors refused.
+void VirtualTests() {
+    printf("--- overrides: virtual member functions\n");
+    const D2LuaOvEntry* e = D2LuaOv_Find("TestShared.Shape.Measure");
+    TestShared::Shape tProbe(3);
+    Check(e && strcmp(e->pszKinds, "npn") == 0 && e->pEntry != nullptr, "a virtual member is listed with self first, at an entry");
+    Check(e && e->pEntry == (*reinterpret_cast<void* const* const*>(&tProbe))[2],
+          "  its entry is the body the class's vtable holds (Measure follows the two destructor slots)");
+    e = D2LuaOv_Find("TestShared.Square.Measure");
+    Check(e && e->pEntry && e->pEntry != D2LuaOv_Find("TestShared.Shape.Measure")->pEntry, "  the derived class's override has its own entry");
+    e = D2LuaOv_Find("TestShared.Shape.Constructor");
+    Check(e && e->nRefused == D2LUA_OV_SPECIAL && strcmp(e->pszKinds, "vpn") == 0, "a constructor is listed, refused");
+    e = D2LuaOv_Find("TestShared.Shape.Destructor");
+    Check(e && e->nRefused == D2LUA_OV_SPECIAL, "  so is a destructor");
+    if (!D2LuaOv_CanPatch()) {
+        return;
+    }
+    ClearLog();
+    D2LuaRuntime* pRt = Make(D2LUA_SIDE_SERVER, { "ovvirtual" });
+    CheckLogged("[ovvirtual] special Constructor false true true", "  overriding a constructor raises, with the reason");
+    CheckLogged("[ovvirtual] special Destructor false true true", "  and a destructor");
+    {
+        Bound b(pRt, nullptr);
+        TestShared::Shape* pShape = new TestShared::Shape(3);
+        TestShared::Shape* pSquare = new TestShared::Square(5);
+        ClearLog();
+        Check(pShape->Measure(2) == 1006, "a call through the vtable runs the override");
+        CheckLogged("[ovvirtual] measure userdata 2", "  self arrives as an opaque value");
+        Check(pShape->TestShared::Shape::Measure(1) == 1003, "  so does a qualified (direct) call of the body");
+        Check(pSquare->Measure(1) == 52, "the derived class's own override: through the base's vtable slot, its own chain");
+        Check(pSquare->TestShared::Shape::Measure(1) == 1004, "  the base's body called on it: the base's chain");
+        Check(pShape->Grow(2) == 23 && pShape->nSides == 23, "a __fastcall virtual: next with a changed argument");
+        Check(pShape->Sides() == 123, "a member of a polymorphic class that is not virtual");
+        int nDestroyed = TestShared::g_nFixtureShapesDestroyed;
+        delete pShape;
+        delete pSquare;
+        Check(TestShared::g_nFixtureShapesDestroyed == nDestroyed + 2, "  the destructors run untouched");
+    }
+    D2LuaRt_Destroy(pRt);
+    TestShared::Shape tShape(3);
+    TestShared::Shape* p = &tShape;
+    Check(p->Measure(2) == 6 && p->Sides() == 3, "the state destroyed: the virtual bodies are restored");
+}
+
 // A hot override, through its patched entry, against the same body not overridden.
 void HotTests(bool bBench) {
     printf("--- overrides: a hot override runs compiled\n");
@@ -608,6 +653,7 @@ void RunOverrideTests(const char* pszRoot, bool bBench) {
     RawTests();
     RecordTests();
     MemberTests();
+    VirtualTests();
     HotTests(bBench);
     if (D2LuaOv_CanPatch()) {
         Check(D2LuaOv_PatchedCount() == 0, "overrides: every state gone, no entry is patched");
