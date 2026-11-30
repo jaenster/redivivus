@@ -504,12 +504,25 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
               return;
             }
 
+#if !defined(_WIN32) && D2_OS_LINUX
+            // The copy below reaches wszDst from the argument by their distance as an int, which
+            // on a 64-bit Linux stack and heap (2^47 apart) it is not: copied through a cursor.
+            {
+              uint16_t* pOut = wszDst;
+              do {
+                wChar = *pArgSave;
+                *pOut++ = wChar;
+                pArgSave++;
+              } while (wChar);
+            }
+#else
             nCopyLen = (int)((intptr_t)wszDst - (intptr_t)pArgSave);
             do {
               *(uint16_t*)(nCopyLen + (char*)pArgSave) = *pArgSave;
               wChar = *pArgSave;
               pArgSave++;
             } while (wChar);
+#endif
 
             wszDst += nDstOffset;
             nCharCount += nDstOffset;
