@@ -227,133 +227,117 @@ static D2RoomExStrc * __stdcall DRLGMAZE_PickRoomPreset(D2RoomExStrc * pRoomEx, 
     {}
 }; D2_STATIC_GUARD(gaMazePresetLookup, "D2Common::Drlg::Maze::DRLGMAZE_PickRoomPreset::gaMazePresetLookup");
 
-    BOOL _bIsSingleFile;
-    D2DrlgPresetRoomStrc* pDVar1;
-    bool bIsSingleFile;
-    D2DrlgOrthStrc* pOrth;
-    uint32_t nPresetIndex;
-    nPresetIndex = 0;
-    int nVariant;
-    nVariant = -1;
-    for (pOrth = pRoomEx->pOrth; pOrth; pOrth = pOrth->pNext) {
+    uint32_t nPresetIndex = 0;
+    int nVariant = -1;
+    for (D2DrlgOrthStrc* pOrth = pRoomEx->pOrth; pOrth; pOrth = pOrth->pNext) {
       switch (pOrth->neDrlgDirection) {
         case DIRECTION_SOUTHEAST:
           nPresetIndex |= 1;
-        break;
+          break;
         case DIRECTION_NORTHEAST:
           nPresetIndex |= 8;
-        break;
+          break;
         case DIRECTION_SOUTHWEST:
           nPresetIndex |= 2;
-        break;
+          break;
         case DIRECTION_NORTHWEST:
           nPresetIndex |= 4;
+          break;
       }
     }
 
-    D2DrlgLevelStrc* pMap;
-    pMap = pRoomEx->pLevel;
-    switch (pMap->nLevelType) {
+    D2DrlgLevelStrc* pLevel = pRoomEx->pLevel;
+    switch (pLevel->nLevelType) {
       case 3:
         nPresetIndex += 0x34;
-      break;
+        break;
       case 4:
         nPresetIndex += 0x6c;
-      break;
+        break;
       case 7:
         nPresetIndex += 0xa7;
-      break;
+        break;
       case 8:
         nPresetIndex += 0xcd;
-      break;
+        break;
       case 10:
         nPresetIndex += 0x101;
-      break;
+        break;
       case 0xd:
         nPresetIndex += 0x12d;
-      break;
+        break;
       case 0xe:
         nPresetIndex = gaMazePresetLookup[nPresetIndex][0];
-      break;
+        break;
       case 0xf:
         nPresetIndex = gaMazePresetLookup[nPresetIndex][1];
-      if (pMap->eD2LevelId == 0x34 && nPresetIndex == 0x169) {
-        nVariant = 2;
-      }
-      if (pMap->eD2LevelId == 0x36 && (nPresetIndex == 0x169 || nPresetIndex == 0x167)) {
-        nVariant = 3;
-      }
-
-      break;
+        if (pLevel->eD2LevelId == 0x34 && nPresetIndex == 0x169) {
+          nVariant = 2;
+        }
+        if (pLevel->eD2LevelId == 0x36 && (nPresetIndex == 0x169 || nPresetIndex == 0x167)) {
+          nVariant = 3;
+        }
+        break;
       case 0x11:
         nPresetIndex += 0x19d;
-      break;
+        break;
       case 0x12:
         nPresetIndex += 0x1e1;
-      break;
+        break;
       case 0x13:
         nPresetIndex += 0x1fd;
-      break;
+        break;
       case 0x16:
         nPresetIndex += 0x2f1;
-      break;
+        break;
       case 0x17:
         nPresetIndex = gaMazePresetLookup[nPresetIndex][2];
-      if (pMap->eD2LevelId == 0x54 && nPresetIndex == 0x296) {
-        nPresetIndex = 0x298;
-      }
-      if (pMap->eD2LevelId != 0x55 || nPresetIndex != 0x295) {
+        if (pLevel->eD2LevelId == 0x54 && nPresetIndex == 0x296) {
+          nPresetIndex = 0x298;
+        }
+        if (pLevel->eD2LevelId == 0x55 && nPresetIndex == 0x295) {
+          nPresetIndex = 0x297;
+        }
         break;
-      }
-
-      nPresetIndex = 0x297;
-      goto store_preset;
       case 0x18:
         nPresetIndex += 0x298;
-      break;
+        break;
       case 0x19:
         nPresetIndex += 0x2c0;
-      break;
+        break;
       case 0x1c:
         nPresetIndex += 0x344;
-      break;
+        break;
       case 0x21:
-        _bIsSingleFile = DRLGMAZE_IsPresetSingleFile(pMap);
-      if (!_bIsSingleFile) {
-        nPresetIndex += 0x3ea;
-      }
-
-      break;
+        if (!DRLGMAZE_IsPresetSingleFile(pLevel)) {
+          nPresetIndex += 0x3ea;
+        }
+        break;
       case 0x20:
         nPresetIndex = gaMazePresetLookupExt[nPresetIndex][0];
-      break;
+        break;
       case 0x22:
         nPresetIndex += 0x422;
-      break;
+        break;
       case 0x23:
         nPresetIndex = gaMazePresetLookupExt[nPresetIndex][1];
-      break;
+        break;
       default:
-        {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
-          exit(-1);
-        }
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
+        exit(-1);
     }
 
-    if (!nPresetIndex) {
-      return pRoomEx;
+    if (nPresetIndex) {
+      D2DrlgPresetRoomStrc* pPreset = pRoomEx->pRoomExData.pRoomExDataPreset;
+      pPreset->nLevelPrest = nPresetIndex;
+      pPreset->nPickedFile = nVariant;
+      if (dwParam2) {
+        pPreset->nFlags &= ~2;
+      } else {
+        pPreset->nFlags |= 2;
+      }
     }
 
-    store_preset:
-    pDVar1 = pRoomEx->pRoomExData.pRoomExDataPreset;
-    pDVar1->nLevelPrest = nPresetIndex;
-    pDVar1->nPickedFile = nVariant;
-    if (dwParam2) {
-      pDVar1->nFlags &= -3;
-      return pRoomEx;
-    }
-
-    pDVar1->nFlags |= 2;
     return pRoomEx;
 }
 
