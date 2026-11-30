@@ -3080,38 +3080,14 @@ static uint32_t UNITSND_GetGroundMaterialType(D2DrlgTileDataStrc * pUnit) {
 
 // Returns the ground material index (1–6) at the unit's current tile position, used to select footstep/ground sounds. Queries the sound environment table for a fallback material, resolves the unit's map coordinates from its path (static or dynamic), then samples tile data from the unit's room and adjacent rooms. Returns 0 if the room is unavailable, the fallback if no tile data is found in any room.
 int32_t __fastcall UNITSND_GetGroundMaterial(D2UnitStrc * pUnit) {
-    int nPosY;
-    int nPosX;
-    D2RoomStrc** ppAdjacentRooms;
-    int nAdjacentRoomCount;
-    uint32_t nSoundEnvIdx = Sound::SoundHdr::GetSoundEnv();
-    D2SoundEnvironTxt* pSoundEnvLine = Sound::SoundHdr::GetSoundEnvironLine(nSoundEnvIdx);
+    D2SoundEnvironTxt* pSoundEnvLine = Sound::SoundHdr::GetSoundEnvironLine(Sound::SoundHdr::GetSoundEnv());
     int nFallbackMaterial = 1;
-    if (pSoundEnvLine) {
-      nPosX = pSoundEnvLine->Material_1;
-      if (nPosX > 0 && nPosX < 7) {
-        nFallbackMaterial = nPosX;
-      }
+    if (pSoundEnvLine && pSoundEnvLine->Material_1 > 0 && pSoundEnvLine->Material_1 < 7) {
+      nFallbackMaterial = pSoundEnvLine->Material_1;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPosX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nPosX = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nPosY = 0;
-    }
-
+    int nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
       return 0;
@@ -3119,29 +3095,21 @@ int32_t __fastcall UNITSND_GetGroundMaterial(D2UnitStrc * pUnit) {
 
     D2DrlgTileDataStrc* pTileData = UNITSND_GetTileDataAtPosition(pRoom, nPosX, nPosY);
     if (!pTileData) {
-      int nAdjRoomIdx;
+      D2RoomStrc** ppAdjacentRooms;
+      int nAdjacentRoomCount;
       D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, &nAdjacentRoomCount);
-      nAdjRoomIdx = 0;
-      if (nAdjacentRoomCount <= 0) {
-        return nFallbackMaterial;
-      }
-
-      while (true) {
-        pTileData = UNITSND_GetTileDataAtPosition(ppAdjacentRooms[nAdjRoomIdx], nPosX, nPosY);
+      for (int i = 0; i < nAdjacentRoomCount; i++) {
+        pTileData = UNITSND_GetTileDataAtPosition(ppAdjacentRooms[i], nPosX, nPosY);
         if (pTileData) {
           break;
         }
-
-        nAdjRoomIdx++;
-        if (nAdjRoomIdx >= nAdjacentRoomCount) {
-          return nFallbackMaterial;
-        }
       }
     }
-
-    nSoundEnvIdx = UNITSND_GetGroundMaterialType(pTileData);
-    if (nSoundEnvIdx) {
-      return nSoundEnvIdx;
+    if (pTileData) {
+      int nMaterial = UNITSND_GetGroundMaterialType(pTileData);
+      if (nMaterial) {
+        return nMaterial;
+      }
     }
 
     return nFallbackMaterial;
