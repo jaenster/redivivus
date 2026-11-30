@@ -3612,7 +3612,7 @@ void __stdcall INV_SetMercInventoryMode() {
 }
 
 // 1.14d mac: 000b6a8c
-static void __stdcall INV_HandleShopAction(DWORD nAction, D2UnitStrc * pTarget, D2UnitStrc * pUnit, DWORD dwSell, DWORD dwParam2, DWORD bSkipConfirm, DWORD dwMode) {
+static inline void __stdcall INV_HandleShopAction(DWORD nAction, D2UnitStrc * pTarget, D2UnitStrc * pUnit, DWORD dwSell, DWORD dwParam2, DWORD bSkipConfirm, DWORD dwMode) {
     if (!pTarget) {
       return;
     }
@@ -8757,501 +8757,211 @@ placed:
 
 // 1.14d mac: 000bc548
 uint32_t __fastcall EQUIP_ItemRight(D2UnitStrc * pUnit, D2InventoryStrc * pInventory, uint32_t nBodySlot) {
-    BOOL BVar1;
-    eD2PlayerClassIDDWORD eVar2;
-    uint8_t nPacketId;
-    eD2PlayerClassIDDWORD eUnitClass;
-    int nItemGuid;
-    uint32_t bReturnValue;
-    bReturnValue = 0;
-    D2UnitStrc* pItem;
-    pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-    D2UnitStrc* pLeftArmItem;
-    pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-    D2UnitStrc* pRightArmItem;
-    pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-    int nResult;
-    nResult = Cursor::GetItemType();
-    if (nResult == 6) {
-      D2UnitStrc* pCursorItem_lcl;
-      pCursorItem_lcl = Cursor::GetCursorItem();
-      if (pCursorItem_lcl && pRightArmItem) {
-        BVar1 = UNIT::PlayerIsUnInterruptable(pRightArmItem);
-        if (!BVar1) {
-          nResult = INV_CheckActionThrottle();
-          if (nResult) {
-            GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x27, pRightArmItem->nUnitGUID, pCursorItem_lcl->nUnitGUID);
-            UNIT::ITEM_RemoveClientSide(pRightArmItem);
-            bReturnValue = 1;
-          }
-        }
+    uint32_t bResult = 0;
+    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+    D2UnitStrc* pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
+    D2UnitStrc* pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
+    if (Cursor::GetItemType() == 6) {
+      D2UnitStrc* pCursorItem = Cursor::GetCursorItem();
+      if (pCursorItem && pRightArmItem && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && INV_CheckActionThrottle()) {
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x27, D2Common::Units::GetGUIDInline(pRightArmItem), D2Common::Units::GetGUIDInline(pCursorItem));
+        UNIT::ITEM_RemoveClientSide(pRightArmItem);
+        bResult = 1;
       }
-    } else {
-      nResult = Cursor::GetItemType();
-      if (nResult == 8 && pRightArmItem) {
-        BVar1 = UNIT::PlayerIsUnInterruptable(pRightArmItem);
-        if (!BVar1) {
-          nResult = INV_CheckActionThrottle();
-          if (nResult) {
-            GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, pRightArmItem->nUnitGUID);
-            UNIT::ITEM_RemoveClientSide(pRightArmItem);
-            bReturnValue = 1;
-          }
-        }
+    } else if (Cursor::GetItemType() == 8) {
+      if (pRightArmItem && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && INV_CheckActionThrottle()) {
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, D2Common::Units::GetGUIDInline(pRightArmItem));
+        UNIT::ITEM_RemoveClientSide(pRightArmItem);
+        bResult = 1;
       }
     }
 
-    int32_t nEquipAction;
-    nEquipAction = D2Common::INVENTORY::Inventory::INVENTORY_GetEquipActionForBodySlot(pUnit, nBodySlot, pItem, 0);
-    switch (nEquipAction) {
+    switch (D2Common::INVENTORY::Inventory::INVENTORY_GetEquipActionForBodySlot(pUnit, nBodySlot, pItem, 0)) {
       case 0:
         if (pItem) {
-          nEquipAction = D2Common::INVENTORY::Inventory::INVENTORY_GetEquipActionForBodySlot(pUnit, nBodySlot, pItem, 1);
-          if (nEquipAction) {
-            eVar2 = D2Common::ITEMS::Items::TXT_ItemTypes_GetClass(pItem);
-            if (eVar2 == CLASS_COUNT) {
-              UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x14);
-              return 1;
-            }
-            if (!pUnit) {
-              eUnitClass = ~CLASS_AMAZON;
-            } else {
-              eUnitClass = pUnit->nClassId;
-            }
-            if (eVar2 == eUnitClass) {
+          if (D2Common::INVENTORY::Inventory::INVENTORY_GetEquipActionForBodySlot(pUnit, nBodySlot, pItem, 1)) {
+            const eD2PlayerClassIDDWORD eItemClass = D2Common::ITEMS::Items::TXT_ItemTypes_GetClass(pItem);
+            if (eItemClass == CLASS_COUNT || eItemClass == D2Common::Units::GetClassIdInline(pUnit)) {
               UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x14);
               return 1;
             }
           }
-
           UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x13);
         }
-      return 1;
+        return 1;
       case 1:
-        BVar1 = UNIT::PlayerIsUnInterruptable(pItem);
-      if (BVar1) {
-        return bReturnValue;
-      }
-
-      nResult = INV_CheckActionThrottle();
-      if (!nResult) {
-        return bReturnValue;
-      }
-      if (!pItem) {
-        nItemGuid = -1;
-        nResult = 4;
-        nPacketId = 0x1a;
-      } else {
-        nItemGuid = pItem->nUnitGUID;
-        nResult = 4;
-        nPacketId = 0x1a;
-      }
-
-      goto send_equip_packet;
+        if (!UNIT::PlayerIsUnInterruptable(pItem) && INV_CheckActionThrottle()) {
+          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1a, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
+          UNIT::ITEM_RemoveClientSide(pItem);
+          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          bResult = 1;
+        }
+        break;
       case 2:
-        BVar1 = UNIT::PlayerIsUnInterruptable(pItem);
-      if (!BVar1) {
-        BVar1 = UNIT::PlayerIsUnInterruptable(pLeftArmItem);
-        if (!BVar1) {
-          nResult = INV_CheckActionThrottle();
-          if (nResult) {
-            if (!pItem) {
-              nResult = -1;
-            } else {
-              /* Swap 2 handed weapon */ nResult = pItem->nUnitGUID;
-            }
-
-            GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1b, nResult, 4);
-            UNIT::ITEM_RemoveClientSide(pLeftArmItem);
-            UNIT::ITEM_RemoveClientSide(pItem);
-            Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
-            DrawShopRelated = 1;
-            return 1;
-          }
+        if (!UNIT::PlayerIsUnInterruptable(pItem) && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && INV_CheckActionThrottle()) {
+          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1b, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
+          UNIT::ITEM_RemoveClientSide(pLeftArmItem);
+          UNIT::ITEM_RemoveClientSide(pItem);
+          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          DrawShopRelated = 1;
+          bResult = 1;
         }
-      }
-
-      break;
+        break;
       case 3:
-        BVar1 = INV_IsInteractiveModeEx();
-      if (BVar1) {
-        BVar1 = UNIT::PlayerIsUnInterruptable(pRightArmItem);
-        if (BVar1) {
-          return bReturnValue;
-        }
-
-        nResult = INV_CheckActionThrottle();
-        if (!nResult) {
-          return bReturnValue;
-        }
-
-        GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('\x1c', 4);
-        UNIT::ITEM_RemoveClientSide(pRightArmItem);
-        DrawShopRelated = 1;
-        return 1;
-      }
-      if (g_nCurrentInventoryPage >= 0x13) {
-        return bReturnValue;
-      }
-
-      goto shop_action_on_item;
-      case 4:
-        pRightArmItem = pLeftArmItem;
-      if (g_nCurrentInventoryPage != 4) {
-        BVar1 = UNIT::PlayerIsUnInterruptable(pLeftArmItem);
-        if (BVar1) {
-          return bReturnValue;
-        }
-
-        nResult = INV_CheckActionThrottle();
-        if (!nResult) {
-          return bReturnValue;
-        }
-
-        GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('\x1c', 5);
-        UNIT::ITEM_RemoveClientSide(pRightArmItem);
-        DrawShopRelated = 1;
-        return 1;
-      }
-
-      shop_action_on_item:
-      if (pRightArmItem && (nResult = npcmenu::ShopAction(pUnit, pRightArmItem, 1, gnInvMouseX, gnInvMouseY, 0, 0, 0) , nResult != 0)) {
-        g_nCurrentInventoryPage = 5;
-        Cursor::ITEM_SetItemOnHand(nullptr);
-        return bReturnValue;
-      }
-      break;
-      case 5:
-        BVar1 = UNIT::PlayerIsUnInterruptable(pRightArmItem);
-      if (BVar1) {
-        return bReturnValue;
-      }
-
-      nResult = INV_CheckActionThrottle();
-      if (!nResult) {
-        return bReturnValue;
-      }
-      if (!pItem) {
-        nItemGuid = -1;
-        nResult = 4;
-        nPacketId = 0x1d;
-      } else {
-        nItemGuid = pItem->nUnitGUID;
-        nResult = 4;
-        nPacketId = 0x1d;
-      }
-
-      goto send_equip_packet;
-      case 7:
-        BVar1 = UNIT::PlayerIsUnInterruptable(pItem);
-      if (!BVar1) {
-        BVar1 = UNIT::PlayerIsUnInterruptable(pRightArmItem);
-        if (!BVar1) {
-          BVar1 = UNIT::PlayerIsUnInterruptable(pLeftArmItem);
-          if (!BVar1) {
-            nResult = INV_CheckActionThrottle();
-            if (nResult) {
-              if (!pItem) {
-                nResult = -1;
-              } else {
-                nResult = pItem->nUnitGUID;
-              }
-
-              GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1e, nResult, 4);
-              UNIT::ITEM_RemoveClientSide(pItem);
-              UNIT::ITEM_RemoveClientSide(pRightArmItem);
-              UNIT::ITEM_RemoveClientSide(pLeftArmItem);
-              return 1;
-            }
+        if (INV_IsInteractiveModeEx()) {
+          if (!UNIT::PlayerIsUnInterruptable(pRightArmItem) && INV_CheckActionThrottle()) {
+            GAME::Msg::NET_D2GS_CLIENT_Send_SHORT(0x1c, BODYLOC_R_ARM);
+            UNIT::ITEM_RemoveClientSide(pRightArmItem);
+            DrawShopRelated = 1;
+            bResult = 1;
           }
+        } else if (g_nCurrentInventoryPage < 0x13) {
+          INV_HandleShopAction(gnInvMouseY, pRightArmItem, pUnit, 1, gnInvMouseX, 0, 0);
         }
-      }
-
-      break;
+        break;
+      case 4:
+        if (g_nCurrentInventoryPage == 4) {
+          INV_HandleShopAction(gnInvMouseY, pLeftArmItem, pUnit, 1, gnInvMouseX, 0, 0);
+        } else if (!UNIT::PlayerIsUnInterruptable(pLeftArmItem) && INV_CheckActionThrottle()) {
+          GAME::Msg::NET_D2GS_CLIENT_Send_SHORT(0x1c, BODYLOC_L_ARM);
+          UNIT::ITEM_RemoveClientSide(pLeftArmItem);
+          DrawShopRelated = 1;
+          bResult = 1;
+        }
+        break;
+      case 5:
+        if (!UNIT::PlayerIsUnInterruptable(pRightArmItem) && INV_CheckActionThrottle()) {
+          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1d, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
+          UNIT::ITEM_RemoveClientSide(pItem);
+          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          bResult = 1;
+        }
+        break;
+      case 7:
+        if (!UNIT::PlayerIsUnInterruptable(pItem) && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && INV_CheckActionThrottle()) {
+          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1e, D2Common::Units::GetGUIDInline(pItem), BODYLOC_R_ARM);
+          UNIT::ITEM_RemoveClientSide(pItem);
+          UNIT::ITEM_RemoveClientSide(pRightArmItem);
+          UNIT::ITEM_RemoveClientSide(pLeftArmItem);
+          bResult = 1;
+        }
+        break;
       case 6:
-        BVar1 = UNIT::PlayerIsUnInterruptable(pItem);
-      if (BVar1) {
-        return bReturnValue;
-      }
-
-      nResult = INV_CheckActionThrottle();
-      if (!nResult) {
-        return bReturnValue;
-      }
-      if (g_nCurrentInventoryPage == 0xb) {
-        return bReturnValue;
-      }
-      if (!pRightArmItem) {
-        nResult = -1;
-      } else {
-        nResult = pRightArmItem->nUnitGUID;
-      }
-      if (!pItem) {
-        nItemGuid = -1;
-      } else {
-        nItemGuid = pItem->nUnitGUID;
-      }
-
-      nPacketId = 0x21;
-      send_equip_packet:
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(nPacketId, nItemGuid, nResult);
-      UNIT::ITEM_RemoveClientSide(pItem);
-      Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
-      bReturnValue = 1;
-      break;
+        if (!UNIT::PlayerIsUnInterruptable(pItem) && INV_CheckActionThrottle() && g_nCurrentInventoryPage != 0xb) {
+          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x21, D2Common::Units::GetGUIDInline(pItem), D2Common::Units::GetGUIDInline(pRightArmItem));
+          UNIT::ITEM_RemoveClientSide(pItem);
+          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          bResult = 1;
+        }
+        break;
     }
 
-    /* Remove body item */ return bReturnValue;
+    return bResult;
 }
 
 // Handles left-click equip action for inventory items. Checks equipment restrictions and sends network packets.
 // 1.14d mac: 000bca58
 uint32_t __fastcall EQUIP_ItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInventory, uint32_t nBodySlot) {
-    BOOL BVar1;
-    eD2PlayerClassIDDWORD eVar2;
-    uint8_t nPacketId;
-    eD2PlayerClassIDDWORD eUnitClass;
-    int nItemGuid;
-    uint32_t bReturnValue;
-    bReturnValue = 0;
-    D2UnitStrc* pItem;
-    pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-    D2UnitStrc* pLeftArmItem;
-    pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-    D2UnitStrc* pRightArmItem;
-    pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-    int nResult;
-    nResult = Cursor::GetItemType();
-    if (nResult == 6) {
-      D2UnitStrc* pCursorItem_lcl;
-      pCursorItem_lcl = Cursor::GetCursorItem();
-      if (pCursorItem_lcl && pLeftArmItem) {
-        BVar1 = UNIT::PlayerIsUnInterruptable(pLeftArmItem);
-        if (!BVar1) {
-          nResult = INV_CheckActionThrottle();
-          if (nResult) {
-            GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x27, pLeftArmItem->nUnitGUID, pCursorItem_lcl->nUnitGUID);
-            UNIT::ITEM_RemoveClientSide(pLeftArmItem);
-            bReturnValue = 1;
-          }
-        }
+    uint32_t bResult = 0;
+    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+    D2UnitStrc* pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
+    D2UnitStrc* pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
+    if (Cursor::GetItemType() == 6) {
+      D2UnitStrc* pCursorItem = Cursor::GetCursorItem();
+      if (pCursorItem && pLeftArmItem && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && INV_CheckActionThrottle()) {
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x27, D2Common::Units::GetGUIDInline(pLeftArmItem), D2Common::Units::GetGUIDInline(pCursorItem));
+        UNIT::ITEM_RemoveClientSide(pLeftArmItem);
+        bResult = 1;
       }
-    } else {
-      nResult = Cursor::GetItemType();
-      if (nResult == 8 && pLeftArmItem) {
-        BVar1 = UNIT::PlayerIsUnInterruptable(pLeftArmItem);
-        if (!BVar1) {
-          nResult = INV_CheckActionThrottle();
-          if (nResult) {
-            GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, pLeftArmItem->nUnitGUID);
-            UNIT::ITEM_RemoveClientSide(pLeftArmItem);
-            bReturnValue = 1;
-          }
-        }
+    } else if (Cursor::GetItemType() == 8) {
+      if (pLeftArmItem && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && INV_CheckActionThrottle()) {
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, D2Common::Units::GetGUIDInline(pLeftArmItem));
+        UNIT::ITEM_RemoveClientSide(pLeftArmItem);
+        bResult = 1;
       }
     }
 
-    int32_t nEquipAction;
-    nEquipAction = D2Common::INVENTORY::Inventory::INVENTORY_GetEquipActionForBodySlot(pUnit, nBodySlot, pItem, 0);
-    switch (nEquipAction) {
+    switch (D2Common::INVENTORY::Inventory::INVENTORY_GetEquipActionForBodySlot(pUnit, nBodySlot, pItem, 0)) {
       case 0:
         if (pItem) {
-          nEquipAction = D2Common::INVENTORY::Inventory::INVENTORY_GetEquipActionForBodySlot(pUnit, nBodySlot, pItem, 1);
-          if (nEquipAction) {
-            eVar2 = D2Common::ITEMS::Items::TXT_ItemTypes_GetClass(pItem);
-            if (eVar2 == CLASS_COUNT) {
-              UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x14);
-              return 1;
-            }
-            if (!pUnit) {
-              eUnitClass = ~CLASS_AMAZON;
-            } else {
-              eUnitClass = pUnit->nClassId;
-            }
-            if (eVar2 == eUnitClass) {
+          if (D2Common::INVENTORY::Inventory::INVENTORY_GetEquipActionForBodySlot(pUnit, nBodySlot, pItem, 1)) {
+            const eD2PlayerClassIDDWORD eItemClass = D2Common::ITEMS::Items::TXT_ItemTypes_GetClass(pItem);
+            if (eItemClass == CLASS_COUNT || eItemClass == D2Common::Units::GetClassIdInline(pUnit)) {
               UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x14);
               return 1;
             }
           }
-
           UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x13);
         }
-      return 1;
+        return 1;
       case 1:
-        BVar1 = UNIT::PlayerIsUnInterruptable(pItem);
-      if (BVar1) {
-        return bReturnValue;
-      }
-
-      nResult = INV_CheckActionThrottle();
-      if (!nResult) {
-        return bReturnValue;
-      }
-      if (!pItem) {
-        nItemGuid = -1;
-        nResult = 5;
-        nPacketId = 0x1a;
-      } else {
-        nItemGuid = pItem->nUnitGUID;
-        nResult = 5;
-        nPacketId = 0x1a;
-      }
-
-      goto send_equip_packet;
+        if (!UNIT::PlayerIsUnInterruptable(pItem) && INV_CheckActionThrottle()) {
+          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1a, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
+          UNIT::ITEM_RemoveClientSide(pItem);
+          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          bResult = 1;
+        }
+        break;
       case 2:
-        BVar1 = UNIT::PlayerIsUnInterruptable(pItem);
-      if (!BVar1) {
-        BVar1 = UNIT::PlayerIsUnInterruptable(pRightArmItem);
-        if (!BVar1) {
-          nResult = INV_CheckActionThrottle();
-          if (nResult) {
-            if (!pItem) {
-              nResult = -1;
-            } else {
-              nResult = pItem->nUnitGUID;
-            }
-
-            GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1b, nResult, 5);
-            UNIT::ITEM_RemoveClientSide(pRightArmItem);
-            UNIT::ITEM_RemoveClientSide(pItem);
-            Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
-            DrawShopRelated = 1;
-            return 1;
-          }
+        if (!UNIT::PlayerIsUnInterruptable(pItem) && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && INV_CheckActionThrottle()) {
+          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1b, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
+          UNIT::ITEM_RemoveClientSide(pRightArmItem);
+          UNIT::ITEM_RemoveClientSide(pItem);
+          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          DrawShopRelated = 1;
+          bResult = 1;
         }
-      }
-
-      break;
+        break;
       case 3:
-        BVar1 = INV_IsInteractiveModeEx();
-      if (BVar1) {
-        BVar1 = UNIT::PlayerIsUnInterruptable(pLeftArmItem);
-        if (BVar1) {
-          return bReturnValue;
-        }
-
-        nResult = INV_CheckActionThrottle();
-        if (!nResult) {
-          return bReturnValue;
-        }
-
-        GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('\x1c', 5);
-        UNIT::ITEM_RemoveClientSide(pLeftArmItem);
-        DrawShopRelated = 1;
-        return 1;
-      }
-      if (g_nCurrentInventoryPage >= 0x13) {
-        return bReturnValue;
-      }
-
-      goto shop_action_on_item;
-      case 4:
-        pLeftArmItem = pRightArmItem;
-      if (g_nCurrentInventoryPage != 4) {
-        BVar1 = UNIT::PlayerIsUnInterruptable(pRightArmItem);
-        if (BVar1) {
-          return bReturnValue;
-        }
-
-        nResult = INV_CheckActionThrottle();
-        if (!nResult) {
-          return bReturnValue;
-        }
-
-        GAME::Msg::NET_D2GS_CLIENT_Send_SHORT('\x1c', 4);
-        UNIT::ITEM_RemoveClientSide(pLeftArmItem);
-        DrawShopRelated = 1;
-        return 1;
-      }
-
-      shop_action_on_item:
-      if (pLeftArmItem && (nResult = npcmenu::ShopAction(pUnit, pLeftArmItem, 1, gnInvMouseX, gnInvMouseY, 0, 0, 0) , nResult != 0)) {
-        g_nCurrentInventoryPage = 5;
-        Cursor::ITEM_SetItemOnHand(nullptr);
-        return bReturnValue;
-      }
-      break;
-      case 5:
-        BVar1 = UNIT::PlayerIsUnInterruptable(pLeftArmItem);
-      if (BVar1) {
-        return bReturnValue;
-      }
-
-      nResult = INV_CheckActionThrottle();
-      if (!nResult) {
-        return bReturnValue;
-      }
-      if (!pItem) {
-        nItemGuid = -1;
-        nResult = 5;
-        nPacketId = 0x1d;
-      } else {
-        nItemGuid = pItem->nUnitGUID;
-        nResult = 5;
-        nPacketId = 0x1d;
-      }
-
-      goto send_equip_packet;
-      case 7:
-        BVar1 = UNIT::PlayerIsUnInterruptable(pItem);
-      if (!BVar1) {
-        BVar1 = UNIT::PlayerIsUnInterruptable(pRightArmItem);
-        if (!BVar1) {
-          BVar1 = UNIT::PlayerIsUnInterruptable(pLeftArmItem);
-          if (!BVar1) {
-            nResult = INV_CheckActionThrottle();
-            if (nResult) {
-              if (!pItem) {
-                nResult = -1;
-              } else {
-                nResult = pItem->nUnitGUID;
-              }
-
-              GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1e, nResult, 5);
-              UNIT::ITEM_RemoveClientSide(pItem);
-              UNIT::ITEM_RemoveClientSide(pRightArmItem);
-              UNIT::ITEM_RemoveClientSide(pLeftArmItem);
-              return 1;
-            }
+        if (INV_IsInteractiveModeEx()) {
+          if (!UNIT::PlayerIsUnInterruptable(pLeftArmItem) && INV_CheckActionThrottle()) {
+            GAME::Msg::NET_D2GS_CLIENT_Send_SHORT(0x1c, BODYLOC_L_ARM);
+            UNIT::ITEM_RemoveClientSide(pLeftArmItem);
+            DrawShopRelated = 1;
+            bResult = 1;
           }
+        } else if (g_nCurrentInventoryPage < 0x13) {
+          INV_HandleShopAction(gnInvMouseY, pLeftArmItem, pUnit, 1, gnInvMouseX, 0, 0);
         }
-      }
-
-      break;
+        break;
+      case 4:
+        if (g_nCurrentInventoryPage == 4) {
+          INV_HandleShopAction(gnInvMouseY, pRightArmItem, pUnit, 1, gnInvMouseX, 0, 0);
+        } else if (!UNIT::PlayerIsUnInterruptable(pRightArmItem) && INV_CheckActionThrottle()) {
+          GAME::Msg::NET_D2GS_CLIENT_Send_SHORT(0x1c, BODYLOC_R_ARM);
+          UNIT::ITEM_RemoveClientSide(pRightArmItem);
+          DrawShopRelated = 1;
+          bResult = 1;
+        }
+        break;
+      case 5:
+        if (!UNIT::PlayerIsUnInterruptable(pLeftArmItem) && INV_CheckActionThrottle()) {
+          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1d, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
+          UNIT::ITEM_RemoveClientSide(pItem);
+          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          bResult = 1;
+        }
+        break;
+      case 7:
+        if (!UNIT::PlayerIsUnInterruptable(pItem) && !UNIT::PlayerIsUnInterruptable(pRightArmItem) && !UNIT::PlayerIsUnInterruptable(pLeftArmItem) && INV_CheckActionThrottle()) {
+          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x1e, D2Common::Units::GetGUIDInline(pItem), BODYLOC_L_ARM);
+          UNIT::ITEM_RemoveClientSide(pItem);
+          UNIT::ITEM_RemoveClientSide(pRightArmItem);
+          UNIT::ITEM_RemoveClientSide(pLeftArmItem);
+          bResult = 1;
+        }
+        break;
       case 6:
-        BVar1 = UNIT::PlayerIsUnInterruptable(pItem);
-      if (BVar1) {
-        return bReturnValue;
-      }
-
-      nResult = INV_CheckActionThrottle();
-      if (!nResult) {
-        return bReturnValue;
-      }
-      if (g_nCurrentInventoryPage == 0xb) {
-        return bReturnValue;
-      }
-      if (!pLeftArmItem) {
-        nResult = -1;
-      } else {
-        nResult = pLeftArmItem->nUnitGUID;
-      }
-      if (!pItem) {
-        nItemGuid = -1;
-      } else {
-        nItemGuid = pItem->nUnitGUID;
-      }
-
-      nPacketId = 0x21;
-      send_equip_packet:
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(nPacketId, nItemGuid, nResult);
-      UNIT::ITEM_RemoveClientSide(pItem);
-      Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
-      bReturnValue = 1;
-      break;
+        if (!UNIT::PlayerIsUnInterruptable(pItem) && INV_CheckActionThrottle() && g_nCurrentInventoryPage != 0xb) {
+          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x21, D2Common::Units::GetGUIDInline(pItem), D2Common::Units::GetGUIDInline(pLeftArmItem));
+          UNIT::ITEM_RemoveClientSide(pItem);
+          Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
+          bResult = 1;
+        }
+        break;
     }
 
-    return bReturnValue;
+    return bResult;
 }
 
 // 1.14d mac: 000bc1d9

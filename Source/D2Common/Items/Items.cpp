@@ -2010,13 +2010,7 @@ int32_t __stdcall BARBARIAN_CheckItemData_b1or2Handed_isTrue(D2UnitStrc * pUnit,
 }
 
 static char ITEMS_ValidateItemQualityCode(int32_t nCode, uint32_t nQuality) {
-    if (nCode <= 0 || nCode >= 9 || (int32_t)nQuality < 0 || (int32_t)nQuality >= 0x15) {
-      return '\0';
-    }
-
-    uint8_t nPacked = nQuality & 0x1f;
-    nPacked += nCode << 5;
-    return (char)nPacked;
+    return ITEMS_ValidateItemQualityCodeInline(nCode, nQuality);
 }
 
 // 1.14d mac: 00175426
@@ -2742,233 +2736,64 @@ void __fastcall ITEMS_WriteClampedValueToBitBuffer(int32_t nBits, uint32_t nValu
 
 // Serializes the "simple"/header portion of an item unit into a D2BitBuffer for the item save/network format. The item arrives in EAX (0062af85 MOV ESI,EAX) and the bit buffer in EBX; both were modelled as locals, so the reconstruction serialised items through uninitialised pointers. Writes item version (10 bits, clamped 0x3ff), anim mode (3 bits), and position - full 16-bit world X/Y for dropped items, otherwise 4-bit grid X/Y plus a 3-bit body-loc/inv-page. Then for non-player-owned items the 32-bit type code, and for gold a 1-bit large flag plus a clamped amount; for ear items the file index (3 bits), ear level (7 bits) and 7-bit-per-char name.
 static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * pBitBuffer, D2StatListExStrc * pStatListEx) {
-    uint32_t nClassId;
-    eD2ItemFlag eVar2;
-    int nQuestDifficulty;
-    eD2ItemAnimMode eAnimModeClamp;
-    char* pcName;
-    char cNameChar;
-    eD2UnitType eUnitType;
-    int32_t nErrLine;
-    D2ItemStatCostTxt* pStatCostTxt;
-    if (!pItem) {
-      nClassId = -1;
-    } else {
-      nClassId = pItem->nClassId;
-    }
-
-    D2ItemsTxt* txtLine;
-    txtLine = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-    D2ItemsTxt* pItemsTxtLine;
-    pItemsTxtLine = txtLine;
-    if (!txtLine) {
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(!pItem ? -1 : pItem->nClassId);
+    if (!pItemsTxt) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4c);
       exit(-1);
     }
 
-    uint16_t wVersion;
-    wVersion = ITEM_GetItemData_wItemVersion(pItem);
-    uint32_t uVal;
-    uVal = wVersion ? (uint32_t)wVersion : 0;
-    if (uVal >= 0x3ff) {
-      uVal = 0x3ff;
-    }
-
-    Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, uVal, 10);
-    if (!pItem) {
-      eAnimModeClamp = Container;
+    ITEMS_WriteClampedValueToBitBufferInline(10, ITEM_GetItemData_wItemVersion(pItem), pBitBuffer);
+    ITEMS_WriteClampedValueToBitBufferInline(3, Units::GetAnimModeInline(pItem), pBitBuffer);
+    if (!ITEMS_IsOnGroundInline(pItem)) {
+      ITEMS_WriteClampedValueToBitBufferInline(4, GetBodyLocationInline(pItem), pBitBuffer);
+      ITEMS_WriteClampedValueToBitBufferInline(4, min(max((uint32_t)Units::GetXPosFromDynamicPathUnit(pItem), 0), 15), pBitBuffer);
+      ITEMS_WriteClampedValueToBitBufferInline(4, min(max((uint32_t)Units::GetYPosFromDynamicPathUnit(pItem), 0), 15), pBitBuffer);
+      ITEMS_WriteClampedValueToBitBufferInline(3, (char)(ITEM_GetContainingInventoryPageInline(pItem) + 1), pBitBuffer);
     } else {
-      eAnimModeClamp = pItem->eAnimMode.ePlayerMode;
+      ITEMS_WriteClampedValueToBitBufferInline(16, Units::GetXPosFromDynamicPathUnitInline(pItem), pBitBuffer);
+      ITEMS_WriteClampedValueToBitBufferInline(16, Units::GetYPosFromDynamicPathUnitInline(pItem), pBitBuffer);
     }
 
-    eD2ItemAnimMode nValue;
-    nValue = eAnimModeClamp != Container ? eAnimModeClamp : 0;
-    if (InItem < nValue) {
-      nValue = InItem | Equipment;
-    }
-
-    Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, nValue, 3);
-    if (pItem) {
-      if (pItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run && pItem->eAnimMode.ePlayerMode != TownNeutral) {
-        if (pItem->eUnitType != UNIT_ITEM || !pItem->pUnitData.pUnitDataItem) {
-          goto no_body_loc;
-        }
-
-        /* eD2BodyLoc */ uVal = (uint32_t)pItem->pUnitData.pUnitDataItem->eBodyLoc;
-        goto write_inv_position;
-      }
-
-      eUnitType = pItem->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        uVal = pItem->pPath.pStaticPath->nPosX;
-      } else if (pItem->pPath.pDynamicPath) {
-        uVal = PATH::DynamicPath::GetXPos(pItem->pPath.pDynamicPath);
-      } else {
-        uVal = 0;
-      }
-
-      uVal = uVal ? uVal : 0;
-      if (uVal >= 0xffff) {
-        uVal = 0xffff;
-      }
-
-      Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, uVal, 0x10);
-      eUnitType = pItem->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        uVal = pItem->pPath.pStaticPath->nPosY;
-      } else if (pItem->pPath.pDynamicPath) {
-        uVal = PATH::DynamicPath::GetYPos(pItem->pPath.pDynamicPath);
-      } else {
-        uVal = 0;
-      }
-
-      uVal = uVal ? uVal : 0;
-      if (uVal >= 0xffff) {
-        uVal = 0xffff;
-      }
-
-      nErrLine = 0x10;
-      Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, uVal, 0x10);
-    } else {
-      eInventoryPage eVar1;
-      no_body_loc:
-      uVal = 0;
-      write_inv_position:
-      uVal = uVal ? uVal : 0;
-      if (uVal >= 0xf) {
-        uVal = 0xf;
-      }
-
-      Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, uVal, 4);
-      nErrLine = Units::GetXPosFromDynamicPathUnit(pItem);
-      if ((uint32_t)nErrLine <= 0 || (uVal = Units::GetXPosFromDynamicPathUnit(pItem) , uVal < 0xf)) {
-        nErrLine = Units::GetXPosFromDynamicPathUnit(pItem);
-        if ((uint32_t)nErrLine > 0) {
-          uVal = Units::GetXPosFromDynamicPathUnit(pItem);
-        } else {
-          uVal = 0;
-        }
-      } else {
-        uVal = 0xf;
-      }
-
-      uVal = uVal ? uVal : 0;
-      if (uVal >= 0xf) {
-        uVal = 0xf;
-      }
-
-      Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, uVal, 4);
-      nErrLine = Units::GetYPosFromDynamicPathUnit(pItem);
-      if ((uint32_t)nErrLine <= 0 || (uVal = Units::GetYPosFromDynamicPathUnit(pItem) , uVal < 0xf)) {
-        nErrLine = Units::GetYPosFromDynamicPathUnit(pItem);
-        if ((uint32_t)nErrLine > 0) {
-          uVal = Units::GetYPosFromDynamicPathUnit(pItem);
-        } else {
-          uVal = 0;
-        }
-      } else {
-        uVal = 0xf;
-      }
-
-      uVal = uVal ? uVal : 0;
-      if (uVal >= 0xf) {
-        uVal = 0xf;
-      }
-
-      Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, uVal, 4);
-      if (!pItem || pItem->eUnitType != UNIT_ITEM || !pItem->pUnitData.pUnitDataItem) {
-        eVar1 = INVPAGE_None;
-      } else {
-        eVar1 = pItem->pUnitData.pUnitDataItem->ePage;
-      }
-
-      uVal = (int)(char)(eVar1 + INVPAGE_TRADEGRID1) ? (int)(char)(eVar1 + INVPAGE_TRADEGRID1) : 0;
-      if (uVal >= 7) {
-        uVal = 7;
-      }
-
-      nErrLine = 3;
-      Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, uVal, 3);
-    }
-    if (!pItem || pItem->eUnitType != UNIT_ITEM || !pItem->pUnitData.pUnitDataItem) {
-      eVar2 = ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD);
-    } else {
-      eVar2 = pItem->pUnitData.pUnitDataItem->dwItemFlags;
-    }
-    if ((eVar2 & ITEMFLAG_BODYPART) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
-      if (!pItem || pItem->eUnitType != UNIT_ITEM || !pItem->pUnitData.pUnitDataItem) {
-        pcName = 0;
-      } else {
-        pcName = pItem->pUnitData.pUnitDataItem->szPlayerName;
-      }
-
-      uVal = ITEM_GetItemData_nFileIndex(pItem);
-      uVal = uVal ? uVal : 0;
-      if (uVal >= 7) {
-        uVal = 7;
-      }
-
-      Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, uVal, 3);
-      if (!pItem || pItem->eUnitType != UNIT_ITEM || !pItem->pUnitData.pUnitDataItem) {
-        uVal = 1;
-      } else {
-        uVal = (uint32_t)pItem->pUnitData.pUnitDataItem->nEarLevel;
-      }
-
-      uVal = uVal ? uVal : 0;
-      if (uVal >= 0x7f) {
-        uVal = 0x7f;
-      }
-
-      Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, uVal, 7);
+    if (ITEM_GetItemData_eD2ItemFlagInline(pItem) & ITEMFLAG_BODYPART) {
+      char* szPlayerName = ITEM_GetItemData_szPlayerNameInline(pItem);
+      ITEMS_WriteClampedValueToBitBufferInline(3, ITEM_GetItemData_nFileIndex(pItem), pBitBuffer);
+      ITEMS_WriteClampedValueToBitBufferInline(7, ITEM_GetItemData_nEarLevelInline(pItem), pBitBuffer);
       do {
-        uVal = (int)*pcName ? (int)*pcName : 0;
-        if (uVal >= 0x7f) {
-          uVal = 0x7f;
-        }
-
-        Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, uVal, 7);
-        cNameChar = *pcName;
-        pcName++;
-        txtLine = pItemsTxtLine;
-      } while (cNameChar != '\0');
+        ITEMS_WriteClampedValueToBitBufferInline(7, *szPlayerName, pBitBuffer);
+      } while (*szPlayerName++);
     } else {
-      nClassId = ITEM_GetItemsTxt_szCode(pItem);
-      Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, nClassId, 0x20);
-      nClassId = ITEMS_IsA(pItem, ITEMTYPE_Gold);
-      if (nClassId) {
-        nClassId = Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_gold, 0);
-        Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, (uint32_t)((int)nClassId >= 0x1000), 1);
-        ITEMS_WriteClampedValueToBitBuffer((int)nClassId >= 0x1000 ? 0x20 : 0xc, nClassId, pBitBuffer);
-        txtLine = pItemsTxtLine;
+      ITEMS_WriteClampedValueToBitBufferInline(32, ITEM_GetItemsTxt_szCode(pItem), pBitBuffer);
+      if (ITEMS_IsA(pItem, ITEMTYPE_Gold)) {
+        int nGold = Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_gold, 0);
+        ITEMS_WriteClampedValueToBitBufferInline(1, nGold >= 0x1000, pBitBuffer);
+        ITEMS_WriteClampedValueToBitBuffer(nGold >= 0x1000 ? 32 : 12, nGold, pBitBuffer);
       }
     }
-    if (txtLine->bQuest != '\0' && txtLine->bQuestDiffCheck != '\0') {
-      if (sgptDataTable->nTxtItemStatCostSize <= 0x164 || (pStatCostTxt = sgptDataTable->pTxtItemStatCost , pStatCostTxt == (D2ItemStatCostTxt*)-115344)) {
+
+    if (pItemsTxt->bQuest && pItemsTxt->bQuestDiffCheck) {
+      D2ItemStatCostTxt* pStatCostTxt = TXT_ItemStatCost_GetLineInline(UNITSTAT_questitemdifficulty);
+      if (!pStatCostTxt) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c7a);
         exit(-1);
       }
 
-      nQuestDifficulty = Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_questitemdifficulty, 0);
-      ITEMS_WriteClampedValueToBitBuffer((uint32_t)pStatCostTxt[0x164].saveBits[0], (nQuestDifficulty >> D2_SHIFT_COUNT(pStatCostTxt[0x164].valshift)) + pStatCostTxt[0x164].saveAdd[0], pBitBuffer);
-    }
-    if (!pStatListEx) {
-      return;
+      int nQuestDifficulty = (Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_questitemdifficulty, 0) >> D2_SHIFT_COUNT(pStatCostTxt->valshift)) + pStatCostTxt->saveAdd[0];
+      ITEMS_WriteClampedValueToBitBuffer(pStatCostTxt->saveBits[0], nQuestDifficulty, pBitBuffer);
     }
 
-    int32_t nItemsTxtLine = 0x0;
-    int nStatListEx = 0x0;
-    ITEM_GetItemData_0x1Cand0x20(pItem, (int*)&nItemsTxtLine, &nStatListEx);
-    int32_t pSeedHigh = nStatListEx;
-    nErrLine = 1;
-    if (nStatListEx) {
-      Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, 1, 1);
-      Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, nItemsTxtLine, 0x20);
-      Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, pSeedHigh, 0x20);
-      nErrLine = 0x20;
+    if (pStatListEx) {
+      int nRealmData0 = 0;
+      int nRealmData1 = 0;
+      ITEM_GetItemData_0x1Cand0x20(pItem, &nRealmData0, &nRealmData1);
+      if (nRealmData1) {
+        ITEMS_WriteClampedValueToBitBufferInline(1, 1, pBitBuffer);
+        ITEMS_WriteClampedValueToBitBufferInline(32, nRealmData0, pBitBuffer);
+        ITEMS_WriteClampedValueToBitBufferInline(32, nRealmData1, pBitBuffer);
+        ITEMS_WriteClampedValueToBitBufferInline(32, 0, pBitBuffer);
+      } else {
+        ITEMS_WriteClampedValueToBitBufferInline(1, 0, pBitBuffer);
+      }
     }
-
-    Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, 0, nErrLine);
 }
 
 // 1.14d mac: 001795d5
@@ -3748,221 +3573,151 @@ eD2PlayerClassIDDWORD __stdcall TXT_ItemTypes_GetClass(D2UnitStrc * pUnit) {
 // Resolves the display/transform color (palette index) of an item and writes the raw transform-color code to *pColor. Priority order: (1) owner-unit states whose itemtype matches the item (states.txt itemtrans) override the color; otherwise by quality: magic/rare scan the item's prefix/suffix and automagic affixes for the first MagicAffix with a valid transformcolor; set uses SetItems.txt chrtransform/invtransform; unique uses UniqueItems.txt chrtransform/invtransform; normal socketed items derive color from the first socketed gem (Gems.txt). nTransType selects char (0) vs inventory (nonzero) palette via PALETTE_GetItemPalette, combining the item's bTransform/bInvTrans base. Returns the palette pointer/index, or 0 if no color applies. __stdcall.
 // 1.14d mac: 00174e30
 uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * pColor, int32_t nTransType) {
-    uint8_t cTransColor;
-    BOOL eUnitState;
-    uint32_t bIsType;
-    D2ItemsTxt* pItemsTxt;
-    eD2ItemQuality nQuality;
-    uint32_t nAffixIdx;
-    D2UniqueItemsTxt* pUniqueTxt;
-    char bValidColor;
-    D2SetItemsTxt* pSetItemTxt;
-    D2UnitStrc* pFirstSocket;
-    D2GemsTxt* pDVar2;
-    void* pPaletteData;
-    uint8_t* pPaletteResult;
     D2MagicAffixTxt* pAffix;
-    int nStateOrAffixIdx;
-    eD2States eStateId;
-    if (!pItem) {
-      return nullptr;
-    }
-    if (pUnit) {
-      D2StatesTxt* pDVar1;
-      nStateOrAffixIdx = 0;
-      if (sgptDataTable->nStatesItemTypesDataTblSize > 0) {
-        do {
-          eStateId = (eD2States)(short int)sgptDataTable->pStatesItemTypesDataTbl[nStateOrAffixIdx];
-          eUnitState = DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eStateId);
-          pDVar1 = eUnitState && (int)eStateId >= 0 && (int)eStateId < sgptDataTable->nTxtStatesSize ? sgptDataTable->pTxtStates + eStateId : nullptr;
-          if (pDVar1 && pDVar1->itemtrans < 0x15) {
-            bIsType = ITEMS_IsA(pItem, (int)pDVar1->itemtype);
-            if (bIsType) {
-              bIsType = Units::GetClassId(pItem);
-              pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(bIsType);
-              if (pItemsTxt) {
-                pPaletteResult = D2CMP::Pallete::PALETTE_GetItemPalette((uint32_t)pItemsTxt->bTransform, (uint32_t)pDVar1->itemtrans);
-                return pPaletteResult;
+    int nAffix;
+    if (pItem) {
+      if (pUnit) {
+        for (int nState = 0; nState < sgptDataTable->nStatesItemTypesDataTblSize; nState++) {
+          const short eState = sgptDataTable->pStatesItemTypesDataTbl[nState];
+          if (DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (eD2States)eState)) {
+            D2StatesTxt* pStatesTxt = DATATBLS::DataTbls::TXT_States_GetLineInline((eD2States)eState);
+            if (pStatesTxt && pStatesTxt->itemtrans < 0x15 && ITEMS_IsA(pItem, (int)pStatesTxt->itemtype)) {
+              if (D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassId(pItem))) {
+                return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bTransform, pStatesTxt->itemtrans);
               }
             }
           }
-
-          nStateOrAffixIdx++;
-        } while (nStateOrAffixIdx < sgptDataTable->nStatesItemTypesDataTblSize);
-      }
-    }
-    if (pItem->eUnitType == UNIT_ITEM && pItem->pUnitData.pUnitDataItem) {
-      nQuality = pItem->pUnitData.pUnitDataItem->eQuality;
-    } else {
-      nQuality = QUALITY_NORMAL;
-    }
-
-    switch (nQuality) {
-      case QUALITY_MAGIC:
-
-      case QUALITY_RARE:
-        nStateOrAffixIdx = 0x3e;
-      do {
-        if (pItem->eUnitType == UNIT_ITEM && pItem->pUnitData.pUnitDataItem) {
-          nAffixIdx = (uint32_t)*(uint16_t*)((char*)pItem->pUnitData.pUnitDataItem->wMagicPrefix + nStateOrAffixIdx - 0x38);
-        } else {
-          nAffixIdx = 0;
         }
+      }
 
-        pAffix = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(nAffixIdx);
-        if (pAffix && pAffix->transformcolor != 0xff) {
-          goto apply_affix_color;
+      switch (GetItemQualityInline(pItem)) {
+        case QUALITY_MAGIC:
+        case QUALITY_RARE:
+          nAffix = 0;
+          do {
+            pAffix = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetMagicSuffixInline(pItem, nAffix));
+            if (pAffix && pAffix->transformcolor != 0xff) {
+              D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
+              *pColor = ITEMS_ValidateItemQualityCodeInline(pItemsTxt->bTransform, pAffix->transformcolor);
+              if (nTransType) {
+                return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bInvTrans, pAffix->transformcolor);
+              }
+
+              return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bTransform, pAffix->transformcolor);
+            }
+
+            nAffix++;
+          } while (nAffix < 3);
+
+          nAffix = 0;
+          do {
+            pAffix = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine((uint16_t)GetMagicPrefixInline(pItem, nAffix));
+            if (pAffix && pAffix->transformcolor != 0xff) {
+              D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
+              *pColor = ITEMS_ValidateItemQualityCodeInline(pItemsTxt->bTransform, pAffix->transformcolor);
+              if (nTransType) {
+                return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bInvTrans, pAffix->transformcolor);
+              }
+
+              return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bTransform, pAffix->transformcolor);
+            }
+
+            nAffix++;
+          } while (nAffix < 3);
+          break;
+        case QUALITY_UNIQUE: {
+          D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
+          if (!pItemsTxt) {
+            return nullptr;
+          }
+          if (ITEM_GetItemData_nFileIndex(pItem) < 0) {
+            return nullptr;
+          }
+
+          D2UniqueItemsTxt* pUniqueTxt = DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(ITEM_GetItemData_nFileIndex(pItem));
+          if (!pUniqueTxt) {
+            return nullptr;
+          }
+          if (nTransType) {
+            if (pUniqueTxt->invtransform < 0) {
+              return nullptr;
+            }
+
+            *pColor = ITEMS_ValidateItemQualityCode(pItemsTxt->bTransform, pUniqueTxt->chrtransform);
+            return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bInvTrans, pUniqueTxt->invtransform);
+          }
+          if (pUniqueTxt->chrtransform < 0) {
+            return nullptr;
+          }
+
+          *pColor = ITEMS_ValidateItemQualityCode(pItemsTxt->bTransform, pUniqueTxt->chrtransform);
+          return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bTransform, pUniqueTxt->chrtransform);
         }
+        case QUALITY_SET: {
+          D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
+          if (!pItemsTxt) {
+            return nullptr;
+          }
 
-        nStateOrAffixIdx += 2;
-      } while (nStateOrAffixIdx < 0x44);
+          D2SetItemsTxt* pSetItemTxt = DATATBLS::ItemTbls::GetSetItemsLine(ITEM_GetItemData_nFileIndex(pItem));
+          if (!pSetItemTxt) {
+            return nullptr;
+          }
+          if (nTransType) {
+            if (pSetItemTxt->invtransform < 0) {
+              return nullptr;
+            }
 
-      nStateOrAffixIdx = 0x38;
-      do {
-        if (pItem->eUnitType == UNIT_ITEM && pItem->pUnitData.pUnitDataItem) {
-          nAffixIdx = (uint32_t)*(uint16_t*)((char*)pItem->pUnitData.pUnitDataItem->wMagicPrefix + nStateOrAffixIdx - 0x38);
-        } else {
-          nAffixIdx = 0;
+            *pColor = ITEMS_ValidateItemQualityCode(pItemsTxt->bTransform, pSetItemTxt->chrtransform);
+            return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bInvTrans, pSetItemTxt->invtransform);
+          }
+          if (pSetItemTxt->chrtransform < 0) {
+            return nullptr;
+          }
+
+          *pColor = ITEMS_ValidateItemQualityCode(pItemsTxt->bTransform, pSetItemTxt->chrtransform);
+          return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bTransform, pSetItemTxt->chrtransform);
         }
-
-        pAffix = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(nAffixIdx);
-        if (pAffix && pAffix->transformcolor != 0xff) {
-          goto apply_affix_color;
-        }
-
-        nStateOrAffixIdx += 2;
-      } while (nStateOrAffixIdx < 0x3e);
-
-      try_automagic_color:
-      if (pItem->eUnitType == UNIT_ITEM && pItem->pUnitData.pUnitDataItem) {
-        nAffixIdx = (uint32_t)(uint16_t)pItem->pUnitData.pUnitDataItem->wAutoMagic;
-        goto check_affix_color;
-      }
-      break;
-      case QUALITY_UNIQUE:
-        pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
-      if (!pItemsTxt) {
-        return nullptr;
-      }
-
-      nStateOrAffixIdx = ITEM_GetItemData_nFileIndex(pItem);
-      if (nStateOrAffixIdx < 0) {
-        return nullptr;
-      }
-
-      nStateOrAffixIdx = ITEM_GetItemData_nFileIndex(pItem);
-      pUniqueTxt = DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(nStateOrAffixIdx);
-      if (!pUniqueTxt) {
-        return nullptr;
-      }
-      if (nTransType) {
-        if (pUniqueTxt->invtransform < '\0') {
-          return nullptr;
-        }
-
-        bValidColor = ITEMS_ValidateItemQualityCode((uint32_t)pItemsTxt->bTransform, (int)pUniqueTxt->chrtransform);
-        *pColor = bValidColor;
-        pPaletteResult = D2CMP::Pallete::PALETTE_GetItemPalette((uint32_t)pItemsTxt->bInvTrans, (int)pUniqueTxt->invtransform);
-        return pPaletteResult;
-      }
-      if (pUniqueTxt->chrtransform < '\0') {
-        return nullptr;
-      }
-
-      bValidColor = ITEMS_ValidateItemQualityCode((uint32_t)pItemsTxt->bTransform, (int)pUniqueTxt->chrtransform);
-      *pColor = bValidColor;
-      pPaletteResult = D2CMP::Pallete::PALETTE_GetItemPalette((uint32_t)pItemsTxt->bTransform, (int)pUniqueTxt->chrtransform);
-      return pPaletteResult;
-      case QUALITY_SET:
-        pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
-      if (!pItemsTxt) {
-        return nullptr;
-      }
-
-      nStateOrAffixIdx = ITEM_GetItemData_nFileIndex(pItem);
-      pSetItemTxt = DATATBLS::ItemTbls::GetSetItemsLine(nStateOrAffixIdx);
-      if (!pSetItemTxt) {
-        return nullptr;
-      }
-      if (!nTransType) {
-        if (pSetItemTxt->chrtransform < '\0') {
-          return nullptr;
-        }
-
-        bValidColor = ITEMS_ValidateItemQualityCode((uint32_t)pItemsTxt->bTransform, (int)pSetItemTxt->chrtransform);
-        *pColor = bValidColor;
-        pPaletteResult = D2CMP::Pallete::PALETTE_GetItemPalette((uint32_t)pItemsTxt->bTransform, (int)pSetItemTxt->chrtransform);
-        return pPaletteResult;
-      }
-      if (pSetItemTxt->invtransform < '\0') {
-        return nullptr;
-      }
-
-      bValidColor = ITEMS_ValidateItemQualityCode((uint32_t)pItemsTxt->bTransform, (int)pSetItemTxt->chrtransform);
-      *pColor = bValidColor;
-      pPaletteResult = D2CMP::Pallete::PALETTE_GetItemPalette((uint32_t)pItemsTxt->bInvTrans, (int)pSetItemTxt->invtransform);
-      return pPaletteResult;
-      default:
-        if (pItem->eUnitType != UNIT_ITEM || (pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId) , !pItemsTxt) || !pItemsTxt->bHasInv || (cTransColor = ITEM_GetMaxSockCount(pItem) , cTransColor <= 0)) {
-          goto try_automagic_color;
-        }
-      if (pItem->eUnitType == UNIT_ITEM) {
-        if (pItem->pUnitData.pUnitDataItem && (pItem->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_SOCKETED) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
-          pFirstSocket = INVENTORY::Inventory::INVENTORY_GetFirstItem(pItem->pInventory);
-          if (pFirstSocket) {
-            pFirstSocket = INVENTORY::Inventory::GetCarriedItem(pFirstSocket);
-            if (pFirstSocket) {
-              bIsType = ITEMS_IsA(pFirstSocket, ITEMTYPE_Gem);
-              if (bIsType) {
-                pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pFirstSocket->nClassId);
-                if (!pItemsTxt) {
+        default:
+          if (ITEM_GetItemsTxt_bHasInvInline(pItem) && ITEM_GetMaxSockCount(pItem) > 0 && CheckItemFlagInline(pItem, ITEMFLAG_SOCKETED)) {
+            D2InventoryStrc* pInventory = pItem->pInventory;
+            D2UnitStrc* pSocketed = INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
+            if (pSocketed) {
+              pSocketed = INVENTORY::Inventory::GetCarriedItem(pSocketed);
+              if (pSocketed && ITEMS_IsA(pSocketed, ITEMTYPE_Gem)) {
+                D2ItemsTxt* pGemItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pSocketed));
+                if (!pGemItemsTxt) {
                   Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1271);
                   exit(-1);
                 }
 
-                pDVar2 = DATATBLS::ItemTbls::TXT_Gems_GetLine(pItemsTxt->dwGemOffset);
-                pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
-                bValidColor = ITEMS_ValidateItemQualityCode((uint32_t)pItemsTxt->bTransform, (uint32_t)(uint8_t)pDVar2->transform);
-                *pColor = bValidColor;
+                D2GemsTxt* pGemsTxt = DATATBLS::ItemTbls::TXT_Gems_GetLine(pGemItemsTxt->dwGemOffset);
+                D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
+                *pColor = ITEMS_ValidateItemQualityCode(pItemsTxt->bTransform, (uint8_t)pGemsTxt->transform);
                 if (nTransType) {
-                  pPaletteData = D2CMP::Pallete::PALETTE_GetItemPalette((uint32_t)pItemsTxt->bInvTrans, (uint32_t)(uint8_t)pDVar2->transform);
-                  return (uint8_t*)pPaletteData;
+                  return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bInvTrans, (uint8_t)pGemsTxt->transform);
                 }
 
-                pPaletteResult = D2CMP::Pallete::PALETTE_GetItemPalette((uint32_t)pItemsTxt->bTransform, (uint32_t)(uint8_t)pDVar2->transform);
-                return pPaletteResult;
+                return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bTransform, (uint8_t)pGemsTxt->transform);
               }
             }
           }
+          break;
+      }
+
+      pAffix = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(GetAutoMagicInline(pItem));
+      if (pAffix && pAffix->transformcolor != 0xff) {
+        D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
+        *pColor = ITEMS_ValidateItemQualityCodeInline(pItemsTxt->bTransform, pAffix->transformcolor);
+        if (nTransType) {
+          return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bInvTrans, pAffix->transformcolor);
         }
 
-        goto try_automagic_color;
+        return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bTransform, pAffix->transformcolor);
       }
     }
 
-    nAffixIdx = 0;
-    check_affix_color:
-    pAffix = DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(nAffixIdx);
-    if (!pAffix || pAffix->transformcolor == 0xff) {
-      return nullptr;
-    }
-
-    apply_affix_color:
-    pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
-    if ((uint32_t)(pItemsTxt->bTransform - 1) <= 7 && pAffix->transformcolor < 0x15) {
-      bValidColor = pItemsTxt->bTransform * ' ' + (pAffix->transformcolor & 0x1f);
-    } else {
-      bValidColor = '\0';
-    }
-
-    *pColor = bValidColor;
-    if (nTransType) {
-      pPaletteResult = D2CMP::Pallete::PALETTE_GetItemPalette((uint32_t)pItemsTxt->bInvTrans, (uint32_t)pAffix->transformcolor);
-      return pPaletteResult;
-    }
-
-    uint8_t* nPalette = D2CMP::Pallete::PALETTE_GetItemPalette((uint32_t)pItemsTxt->bTransform, (uint32_t)pAffix->transformcolor);
-    return nPalette;
+    return nullptr;
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
