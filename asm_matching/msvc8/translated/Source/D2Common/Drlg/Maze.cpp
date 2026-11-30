@@ -3355,21 +3355,14 @@ static void __stdcall DRLGMAZE_SelectRandomPresetFile(int nPresetFile, D2DrlgLev
 }
 
 static void __stdcall InitAllRoomsEx(D2RoomExStrc * pRoomEx, D2DrlgLevelStrc * pLevel) {
-    BOOL bSingleRoom;
-    D2DrlgOrthStrc* pDVar2;
-    D2DrlgPresetRoomStrc* pDVar1 = pRoomEx->pRoomExData.pRoomExDataPreset;
-    D2DrlgMapStrc* pDrlgLevelSub1B0 = Preset::DRLGPRESET_AllocDrlgMap(pLevel, pDVar1->nLevelPrest, (D2DrlgCoordStrc*)&pRoomEx->sCoords, &pLevel->sSeed);
-    DRLGMAZE_SelectRandomPresetFile(pDVar1->nPickedFile, pLevel, pDrlgLevelSub1B0);
-    if (pRoomEx->sCoords.WorldSize.x < 0xd && pRoomEx->sCoords.WorldSize.y < 0xd) {
-      bSingleRoom = 1;
-    } else {
-      bSingleRoom = 0;
-    }
-
-    D2RoomExStrc* pRoomEx_00 = Preset::BuildArea(pLevel, pDrlgLevelSub1B0, 0, bSingleRoom);
-    for (pDVar2 = pRoomEx->pOrth; pDVar2; pDVar2 = pDVar2->pNext) {
-      if (pDVar2->nType == 1) {
-        DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pRoomEx_00, pDVar2->pLink.pRoomEx, pDVar2->neDrlgDirection);
+    D2DrlgPresetRoomStrc* pPreset = pRoomEx->pRoomExData.pRoomExDataPreset;
+    D2DrlgCoordsStrc* pCoords = &pRoomEx->sCoords;
+    D2DrlgMapStrc* pDrlgMap = Preset::DRLGPRESET_AllocDrlgMap(pLevel, pPreset->nLevelPrest, (D2DrlgCoordStrc*)pCoords, &pLevel->sSeed);
+    DRLGMAZE_SelectRandomPresetFile(pPreset->nPickedFile, pLevel, pDrlgMap);
+    D2RoomExStrc* pBuiltRoomEx = Preset::BuildArea(pLevel, pDrlgMap, 0, pCoords->WorldSize.x <= 12 && pCoords->WorldSize.y <= 12);
+    for (D2DrlgOrthStrc* pOrth = pRoomEx->pOrth; pOrth; pOrth = pOrth->pNext) {
+      if (pOrth->nType == 1) {
+        DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pBuiltRoomEx, pOrth->pLink.pRoomEx, pOrth->neDrlgDirection);
       }
     }
 
@@ -3382,252 +3375,189 @@ void __fastcall DRLGMAZE_InitializeLevel(D2DrlgLevelStrc * pLevel) {
     DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel(pLevel->pDrlg, pLevel);
 }
 
+static inline void DRLGMAZE_SetRoomPreset(D2RoomExStrc * pRoomEx, int nLevelPrest, int nPickedFile) {
+    D2DrlgPresetRoomStrc* pPreset = pRoomEx->pRoomExData.pRoomExDataPreset;
+    pPreset->nFlags |= 2;
+    pPreset->nLevelPrest = nLevelPrest;
+    pPreset->nPickedFile = nPickedFile;
+}
+
+static D2_FORCEINLINE D2RoomExStrc * DRLGMAZE_ReplaceRoomPreset(D2DrlgLevelStrc * pLevel, int nLevelPrest, int nNewLevelPrest, int nPickedFile) {
+    for (D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
+      D2DrlgPresetRoomStrc* pPreset = pRoomEx->pRoomExData.pRoomExDataPreset;
+      if (~(pPreset->nFlags >> 1) & 1 && pPreset->nLevelPrest == nLevelPrest) {
+        DRLGMAZE_SetRoomPreset(pRoomEx, nNewLevelPrest, nPickedFile);
+        return pRoomEx;
+      }
+    }
+
+    return nullptr;
+}
+
 // Top-level DRLG maze-level generator: builds the room layout for a maze-type D2 level. Allocates the level's root RoomEx (size/position from the level's preset DRLG data, centered in the level world rect) and adds it, then dispatches on nLevelType (and sometimes eD2LevelId) to the act/area-specific generator chain - e.g. Act1 Caves/Crypt/Jail/Catacombs, Act2 Sewer/Lair/Arcane/Tombs, Act3 Kurast/Durance/Sewers, Act5 Temple/IceCaves/Worldstone, Baal chamber - typically calling DRLGMAZE_BuildRoomGrid + ActualLevelGeneration then a per-area Replace/Roll pass. Patches fixed special rooms (e.g. Act3 sewer entry rooms 0x2c5..0x2ca to 0x2df.., ice-cave Frozen River/Drifter Cavern/Icy Cellar variants) by id. Applies barracks/river-of-flames/coordinate adjustment, then InitAllRoomsEx over every room. Halts via Fog ErrorManager on missing expected rooms or unknown level type. Returns a BOOL.
 // 1.14d mac: 00151497
 void __fastcall DRLGMAZE_GenerateLevel(D2DrlgLevelStrc * pLevel) {
-    D2DrlgPresetRoomStrc* pDVar1;
-    uint32_t nVariant;
-    eD2LevelId eLevelId;
-    D2RoomExStrc* pRoomIter;
-    D2DrlgPresetRoomStrc* pDrifterCavernRoomData;
-    D2DrlgPresetRoomStrc* pFrozenRiverRoomData;
-    D2DrlgPresetRoomStrc* pIcyCellarRoomData;
-    D2RoomExStrc* pSearchRoom;
-    D2RoomExStrc* pRoomEx;
-    pRoomEx = DrlgRoom::DRLGROOMEX_AllocRoomEx(pLevel, 2);
-    D2LvlMazeTxt* pLvlMazeTxtLocal;
-    pLvlMazeTxtLocal = pRoomEx->pLevel->pDrlgLevelData.pTxtLvlMaze;
-    int nSizeX;
-    nSizeX = pLvlMazeTxtLocal->SizeX;
-    pRoomEx->sCoords.WorldSize.x = nSizeX;
-    pRoomEx->sCoords.WorldSize.y = pLvlMazeTxtLocal->SizeY;
-    pRoomEx->sCoords.WorldPosition.x = (pLevel->sCoordinatesAndSize.WorldSize.x - nSizeX) / 2 + pLevel->sCoordinatesAndSize.WorldPosition.x;
-    pRoomEx->sCoords.WorldPosition.y = (pLevel->sCoordinatesAndSize.WorldSize.y - pRoomEx->sCoords.WorldSize.y) / 2 + pLevel->sCoordinatesAndSize.WorldPosition.y;
+    D2RoomExStrc* pRoomEx = DrlgRoom::DRLGROOMEX_AllocRoomEx(pLevel, 2);
+    D2LvlMazeTxt* pLvlMazeTxt = pRoomEx->pLevel->pDrlgLevelData.pTxtLvlMaze;
+    pRoomEx->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
+    pRoomEx->sCoords.WorldSize.y = pLvlMazeTxt->SizeY;
+    pRoomEx->sCoords.WorldPosition.x = pLevel->sCoordinatesAndSize.WorldPosition.x + (pLevel->sCoordinatesAndSize.WorldSize.x - pRoomEx->sCoords.WorldSize.x) / 2;
+    pRoomEx->sCoords.WorldPosition.y = pLevel->sCoordinatesAndSize.WorldPosition.y + (pLevel->sCoordinatesAndSize.WorldSize.y - pRoomEx->sCoords.WorldSize.y) / 2;
     DrlgRoom::AddRoomExToLevel(pLevel, pRoomEx);
     switch (pLevel->nLevelType) {
       case 3:
-        /* Act 1 caves */ ActualLevelGeneration(pLevel);
-      Caves(pLevel);
-      break;
+        ActualLevelGeneration(pLevel);
+        Caves(pLevel);
+        break;
       case 4:
         ActualLevelGeneration(pLevel);
-      Crypt(pLevel);
-      break;
+        Crypt(pLevel);
+        break;
       case 7:
         DRLGMAZE_BuildRoomGrid(2, pLevel);
-      case 0x1c:
         ActualLevelGeneration(pLevel);
-      break;
+        break;
       case 8:
         DRLGMAZE_BuildRoomGrid(2, pLevel);
-      ActualLevelGeneration(pLevel);
-      RollRooms(pLevel);
-      break;
+        ActualLevelGeneration(pLevel);
+        RollRooms(pLevel);
+        break;
       case 10:
-        vc8_thiscall(DRLGMAZE_ExpandCatacombsLevel)(pLevel, (uint32_t)(pLevel->eD2LevelId == 0x22));
-      ActualLevelGeneration(pLevel);
-      DRLGMAZE_ReplaceCatacombsRooms(pLevel);
-      break;
-      case 0xd:
+        vc8_thiscall(DRLGMAZE_ExpandCatacombsLevel)(pLevel, pLevel->eD2LevelId == LEVEL_CatacombsLevel1);
+        ActualLevelGeneration(pLevel);
+        DRLGMAZE_ReplaceCatacombsRooms(pLevel);
+        break;
+      case 13:
         DRLGMAZE_BuildRoomGrid(2, pLevel);
-      ActualLevelGeneration(pLevel);
-      DRLGMAZE_GenerateSewerLevel(pLevel);
-      break;
-      case 0xe:
-
-      case 0xf:
-
-      case 0x17:
+        ActualLevelGeneration(pLevel);
+        DRLGMAZE_GenerateSewerLevel(pLevel);
+        break;
+      case 14:
+      case 15:
+      case 23:
         DRLGMAZE_BuildRoomGrid(2, pLevel);
-      break;
-      case 0x11:
-        /* Tombs */ if (pLevel->eD2LevelId == 0x3d) {
-          pDVar1 = pRoomEx->pRoomExData.pRoomExDataPreset;
-          pDVar1->nFlags |= 2;
-          pDVar1->nLevelPrest = 0x1e0;
-          pDVar1->nPickedFile = -1;
+        break;
+      case 17:
+        if (pLevel->eD2LevelId == LEVEL_ClawViperTempleLevel2) {
+          DRLGMAZE_SetRoomPreset(pRoomEx, 0x1e0, -1);
         } else {
           GenerateWolrdstoneAndTombs(pLevel);
           ActualLevelGeneration(pLevel);
           ReplaceAreas(pLevel);
         }
-      break;
-      case 0x12:
-        /* Lair */ DRLGMAZE_BuildRoomGrid(2, pLevel);
-      ActualLevelGeneration(pLevel);
-      Lair(pLevel);
-      break;
-      case 0x13:
-        /* Arcane */ RollArcaneTypePath(pLevel);
-      PickSummonerLocation(pLevel);
-      break;
-      case 0x16:
-        /* Kurast */ DRLGMAZE_BuildRoomGrid(2, pLevel);
-      ActualLevelGeneration(pLevel);
-      DRLGMAZE_ReplaceDuranceRooms(pLevel);
-      break;
-      case 0x18:
+        break;
+      case 18:
         DRLGMAZE_BuildRoomGrid(2, pLevel);
-      ActualLevelGeneration(pLevel);
-      DungeonRoll(pLevel);
-      break;
-      case 0x19:
-        /* Act 3 sewers */ if (pLevel->eD2LevelId != 0x5c) {
+        ActualLevelGeneration(pLevel);
+        Lair(pLevel);
+        break;
+      case 19:
+        RollArcaneTypePath(pLevel);
+        PickSummonerLocation(pLevel);
+        break;
+      case 22:
+        DRLGMAZE_BuildRoomGrid(2, pLevel);
+        ActualLevelGeneration(pLevel);
+        DRLGMAZE_ReplaceDuranceRooms(pLevel);
+        break;
+      case 24:
+        DRLGMAZE_BuildRoomGrid(2, pLevel);
+        ActualLevelGeneration(pLevel);
+        DungeonRoll(pLevel);
+        break;
+      case 25:
+        if (pLevel->eD2LevelId == LEVEL_A3SewersLevel1) {
+          DRLGMAZE_BuildRoomGrid(5, pLevel);
+          if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2c5, 0x2df, -1)) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x849);
+            exit(-1);
+          }
+
+          if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2c6, 0x2e0, -1)) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84a);
+            exit(-1);
+          }
+
+          if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2c9, 0x2e1, -1)) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84b);
+            exit(-1);
+          }
+
+          if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2ca, 0x2e2, -1)) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84c);
+            exit(-1);
+          }
+
+          ActualLevelGeneration(pLevel);
+          DRLGMAZE_ReplaceSewerRooms(pLevel);
+        } else {
           DRLGMAZE_BuildRoomGrid(2, pLevel);
           ActualLevelGeneration(pLevel);
           DRLGMAZE_ReplaceSewerRooms(pLevel);
-          break;
         }
-      DRLGMAZE_BuildRoomGrid(5, pLevel);
-      for (pRoomIter = pLevel->pRoomExFirst; pRoomIter; pRoomIter = pRoomIter->pRoomExNext) {
-        pDVar1 = pRoomIter->pRoomExData.pRoomExDataPreset;
-        if (~(pDVar1->nFlags >> 1) & 1 && pDVar1->nLevelPrest == 0x2c5) {
-          pDVar1->nFlags |= 2;
-          pDVar1->nLevelPrest = 0x2df;
-          pDVar1->nPickedFile = -1;
-          pSearchRoom = pLevel->pRoomExFirst;
-          while (true) {
-            if (!pSearchRoom) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84a);
-              exit(-1);
-            }
-
-            pDVar1 = pSearchRoom->pRoomExData.pRoomExDataPreset;
-            if (~(pDVar1->nFlags >> 1) & 1 && pDVar1->nLevelPrest == 0x2c6) {
-              break;
-            }
-
-            pSearchRoom = pSearchRoom->pRoomExNext;
-          }
-
-          pDVar1->nFlags |= 2;
-          pDVar1->nLevelPrest = 0x2e0;
-          pDVar1->nPickedFile = -1;
-          pSearchRoom = pLevel->pRoomExFirst;
-          while (true) {
-            if (!pSearchRoom) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84b);
-              exit(-1);
-            }
-
-            pDVar1 = pSearchRoom->pRoomExData.pRoomExDataPreset;
-            if (~(pDVar1->nFlags >> 1) & 1 && pDVar1->nLevelPrest == 0x2c9) {
-              break;
-            }
-
-            pSearchRoom = pSearchRoom->pRoomExNext;
-          }
-
-          pDVar1->nFlags |= 2;
-          pDVar1->nLevelPrest = 0x2e1;
-          pDVar1->nPickedFile = -1;
-          pSearchRoom = pLevel->pRoomExFirst;
-          while (true) {
-            if (!pSearchRoom) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84c);
-              exit(-1);
-            }
-
-            pDVar1 = pSearchRoom->pRoomExData.pRoomExDataPreset;
-            if (~(pDVar1->nFlags >> 1) & 1 && pDVar1->nLevelPrest == 0x2ca) {
-              break;
-            }
-
-            pSearchRoom = pSearchRoom->pRoomExNext;
-          }
-
-          pDVar1->nFlags |= 2;
-          pDVar1->nLevelPrest = 0x2e2;
-          pDVar1->nPickedFile = -1;
-          ActualLevelGeneration(pLevel);
-          DRLGMAZE_ReplaceSewerRooms(pLevel);
-          goto finish_level;
-        }
-      }
-
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x849);
-      exit(-1);
-      case 0x21:
-        /* Ice caves */ eLevelId = pLevel->eD2LevelId;
-      switch (eLevelId) {
-        case LEVEL_FrozenRiver:
-          {
+        break;
+      case 28:
+        ActualLevelGeneration(pLevel);
+        break;
+      case 33:
+        switch (pLevel->eD2LevelId) {
+          case LEVEL_FrozenRiver:
             if (!pLevel->pRoomExFirst) {
               Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x85e);
               exit(-1);
             }
 
-            nVariant = Seed::UNIT_GetModuloFromSeed(&pRoomEx->pLevel->sSeed, 2);
-            pFrozenRiverRoomData = pLevel->pRoomExFirst->pRoomExData.pRoomExDataPreset;
-            pFrozenRiverRoomData->nFlags |= 2;
-            pFrozenRiverRoomData->nLevelPrest = nVariant != 0 ? 0x40eU : 0x40fU;
-            pFrozenRiverRoomData->nPickedFile = -1;
+            DRLGMAZE_SetRoomPreset(pLevel->pRoomExFirst, Seed::UNIT_GetModuloFromSeed(&pRoomEx->pLevel->sSeed, 2) ? 0x40e : 0x40f, -1);
             break;
-          }
-        case LEVEL_DrifterCavern:
-          {
-            pDrifterCavernRoomData = pLevel->pRoomExFirst->pRoomExData.pRoomExDataPreset;
-            pDrifterCavernRoomData->nFlags |= 2;
-            pDrifterCavernRoomData->nLevelPrest = 0x410;
-            pDrifterCavernRoomData->nPickedFile = -1;
+          case LEVEL_DrifterCavern:
+            DRLGMAZE_SetRoomPreset(pLevel->pRoomExFirst, 0x410, -1);
             break;
-          }
-        case LEVEL_IcyCellar:
-          {
-            pIcyCellarRoomData = pLevel->pRoomExFirst->pRoomExData.pRoomExDataPreset;
-            pIcyCellarRoomData->nFlags |= 2;
-            pIcyCellarRoomData->nLevelPrest = 0x411;
-            pIcyCellarRoomData->nPickedFile = -1;
+          case LEVEL_IcyCellar:
+            DRLGMAZE_SetRoomPreset(pLevel->pRoomExFirst, 0x411, -1);
             break;
-          }
-        default:
-          {
+          default:
             DRLGMAZE_BuildRoomGrid(2, pLevel);
             ActualLevelGeneration(pLevel);
             DRLGMAZE_ReplaceIceCavesRooms(pLevel);
-          }
-      }
-
-      break;
-      case 0x20:
-        /* Temples picker */ DRLGMAZE_BuildRoomGrid(2, pLevel);
-      ReplaceRooms(pLevel);
-      break;
-      case 0x22:
-        /* Worldstone */ GenerateWolrdstoneAndTombs(pLevel);
-      ActualLevelGeneration(pLevel);
-      PutRedNextLevelAreasInPlace(pLevel);
-      break;
-      case 0x23:
-        DRLGMAZE_PlaceAct5LavaPresets(pLevel);
-      break;
-      default:
-        {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x883);
-          exit(-1);
+            break;
         }
+        break;
+      case 32:
+        DRLGMAZE_BuildRoomGrid(2, pLevel);
+        ReplaceRooms(pLevel);
+        break;
+      case 34:
+        GenerateWolrdstoneAndTombs(pLevel);
+        ActualLevelGeneration(pLevel);
+        PutRedNextLevelAreasInPlace(pLevel);
+        break;
+      case 35:
+        DRLGMAZE_PlaceAct5LavaPresets(pLevel);
+        break;
+      default:
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x883);
+        exit(-1);
     }
 
-    finish_level:
-    if (pLevel->eD2LevelId == 0x1c) {
-      DRLGMAZE_GenerateBarracksLayout(pLevel);
-    } else if (pLevel->eD2LevelId != 0x6b) {
-      DRLGLEVEL_AdjustRoomCoordinates(pLevel);
-    } else {
-      DRLGMAZE_GenerateRiverOfFlames(pLevel);
+    switch (pLevel->eD2LevelId) {
+      case LEVEL_Barracks:
+        DRLGMAZE_GenerateBarracksLayout(pLevel);
+        break;
+      case LEVEL_RiverOfFlame:
+        DRLGMAZE_GenerateRiverOfFlames(pLevel);
+        break;
+      default:
+        DRLGLEVEL_AdjustRoomCoordinates(pLevel);
+        break;
     }
+
     ForAllButDenOfEvil(pLevel);
-    pSearchRoom = pLevel->pRoomExFirst;
-    while (pSearchRoom) {
-      D2RoomExStrc* pNextRoom;
-      pNextRoom = pSearchRoom->pRoomExNext;
-      InitAllRoomsEx(pSearchRoom, pLevel);
-      pSearchRoom = pNextRoom;
+    D2RoomExStrc* pNextRoomEx = pLevel->pRoomExFirst;
+    while (pNextRoomEx) {
+      D2RoomExStrc* pCurrentRoomEx = pNextRoomEx;
+      pNextRoomEx = pNextRoomEx->pRoomExNext;
+      InitAllRoomsEx(pCurrentRoomEx, pLevel);
     }
-
-    return;
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x883);
-    exit(-1);
 }
 
 void __fastcall DRLGMAZE_ResetMazeRecord(D2DrlgLevelStrc * pLevel, BOOL bKeepRecord) {
