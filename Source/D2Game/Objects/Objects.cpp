@@ -390,10 +390,10 @@ D2UnitStrc * __fastcall MakeRandomSparklyChest(::SGAMEDATA * pGame, D2RoomStrc *
     const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     D2UnitStrc* pUnit = MakeRandomChest(pGame, pRoom, eLevelId == LEVEL_TowerCellarLevel5 ? 0x173 : nMonStatsId, nPosX, nPosY, bUseMonStats);
     if (pUnit) {
-      if (eLevelId >= LEVEL_MaggotLairLevel1 && eLevelId <= LEVEL_MaggotLairLevel1 + 0x2
+      if (eLevelId >= LEVEL_MaggotLairLevel1 && eLevelId <= LEVEL_MaggotLairLevel3
           && (int)((uint32_t)D2_SeedRoll(ObjectsRgn::GetObjectControlSeed(pGame, pRoom)) % 100) > 50) {
         pUnit->eUnitFlags |= UNITFLAG_OBJPREOPERATE;
-        D2Common::Units::ChangeAnimMode(pUnit, 0);
+        D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Neutral);
         return pUnit;
       }
 
@@ -403,7 +403,7 @@ D2UnitStrc * __fastcall MakeRandomSparklyChest(::SGAMEDATA * pGame, D2RoomStrc *
       }
 
       pUnit->eUnitFlags |= UNITFLAG_OBJPREOPERATE;
-      D2Common::Units::ChangeAnimMode(pUnit, 0);
+      D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Neutral);
     }
 
     return pUnit;
@@ -2084,10 +2084,7 @@ int32_t __fastcall OBJECT_PopulateGridObjects(::SGAMEDATA * pGame, D2RoomStrc * 
       if (nPosY < nYEnd) {
         sGridPos.nX = nPosX;
         do {
-          const uint64_t nSeed = (uint64_t)pCtrlSeed->nSeedLow * 0x6ac690c5 + pCtrlSeed->nSeedHigh;
-          pCtrlSeed->nSeedLow = (uint32_t)nSeed;
-          pCtrlSeed->nSeedHigh = (uint32_t)(nSeed >> 32);
-          if ((uint32_t)nSeed & 3) {
+          if (D2_SeedRoll(pCtrlSeed) & 3) {
             nObjClassId = 7;
           } else {
             nObjClassId = 0xb;
