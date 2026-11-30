@@ -43,7 +43,6 @@
 #include "Source/D2Client/UI/Panel.data.h"
 #include "Source/D2Client/UI/npcmenu.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -3005,6 +3004,10 @@ int __stdcall INV_IsCurrentInventoryPage1Or2() {
 }
 
 } // namespace D2Client::UI::ui
+
+// The shared unit getters, included beside their only users: the header's own note explains why
+// its unused statics stay out of the rest of the TU.
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 namespace D2Client::UI::Inv {
 
