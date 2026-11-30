@@ -469,9 +469,9 @@ public:
     }
     int AiDistance(D2UnitStrc* p, D2UnitStrc* pOther) override { return AI::GetDistance(p, pOther); }
     D2UnitStrc* AiFindTarget(D2UnitStrc* p, int& nDistance) override {
-        uint32_t n = 0;
+        int32_t n = 0;
         D2UnitStrc* t = AI::FindTargetAndDistance(pGame, p, &n, nullptr);
-        nDistance = (int)n;
+        nDistance = n;
         return t;
     }
     bool AiCanCast(D2UnitStrc* p, int nSkill, D2UnitStrc* pTarget, int nX, int nY) override {
