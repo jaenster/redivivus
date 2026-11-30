@@ -39527,7 +39527,7 @@ static void R1236() {
 }
 static d2_lua_ffi_dump::Add s_tR1236(&R1236);
 
-// DSBUFFERDESC: Source/D2Sound/Sound.h:36
+// DSBUFFERDESC: Source/D2Sound/DSoundInterfaces.h:15
 static void R1237() {
     using namespace d2_lua_ffi_dump;
     typedef ::DSBUFFERDESC T;
@@ -43197,7 +43197,7 @@ static void R1427() {
 static d2_lua_ffi_dump::Add s_tR1427(&R1427);
 #endif
 
-// WAVEFORMATEX: Source/D2Sound/Sound.h:47
+// WAVEFORMATEX: Source/D2Sound/Sound.h:50
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
 static void R1428() {
     using namespace d2_lua_ffi_dump;
