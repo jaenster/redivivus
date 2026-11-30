@@ -2608,10 +2608,10 @@ void __fastcall TXT_AllocTxt_MonEquip(D2PoolManagerStrc * pMemory) {
           sgtDataTable.pTxtMonStats[pMonEquipTxt->monster].nMonEquipId = (short int)nEquipRow;
         }
 
-        uint8_t* pLoc = pMonEquipTxt->loc;
+        signed char* pLoc = pMonEquipTxt->loc;
         int* pItemCode = pMonEquipTxt->item;
         for (int nSlot = 0; nSlot < 3; nSlot++) {
-          if ((char)*pLoc <= 0 || (char)*pLoc >= 11) {
+          if (*pLoc <= 0 || *pLoc >= 11) {
             *pLoc = 0;
           } else if (*pItemCode != 0x20202020 && Fog::Src::Excel::GetClassIdFromName(ITEMS::Items::sgptDataTable->sTxtItemsLink, *pItemCode, 1) < 0) {
             *pLoc = 0;

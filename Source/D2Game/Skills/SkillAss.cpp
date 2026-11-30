@@ -2033,15 +2033,15 @@ void __fastcall SKILLASS_EquipSummonItems(::SGAMEDATA * pGame, D2UnitStrc * pOwn
 
     for (; pEquipTableRow->monster == nMonStatsId; pEquipTableRow++) {
       int nSlots = 0;
-      while (nSlots < 3 && (char)pEquipTableRow->loc[nSlots] > 0 && (char)pEquipTableRow->loc[nSlots] < 11) {
+      while (nSlots < 3 && pEquipTableRow->loc[nSlots] > 0 && pEquipTableRow->loc[nSlots] < 11) {
         nSlots++;
       }
 
       if (nSlots > 0) {
         int nSlot = D2_SeedRollLimited(&pUnit->sSeed, nSlots);
-        int nBodyLoc = (char)pEquipTableRow->loc[nSlot];
+        int nBodyLoc = pEquipTableRow->loc[nSlot];
         if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, nBodyLoc)) {
-          int nQuality = (char)pEquipTableRow->mod[nSlot];
+          int nQuality = pEquipTableRow->mod[nSlot];
           if (nQuality < 0 || nQuality >= 8) {
             nQuality = 0;
           }

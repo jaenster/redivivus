@@ -337,7 +337,7 @@ struct D2AllStatesDataTbl {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AnimDataRecordStrc {
     /* 0x00 */ char szAnimDataName[8];
     /* 0x08 */ int nFrames;
-    /* 0x0C */ int nAnimSpeed;
+    /* 0x0C */ uint32_t nAnimSpeed;
     /* 0x10 */ uint8_t pFrameFlags[144];
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2AnimDataRecordStrc
@@ -6434,8 +6434,8 @@ struct D2MonEquipTxt {
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
     /* 0x08 */ int item[3];
-    /* 0x14 */ uint8_t loc[3];
-    /* 0x17 */ uint8_t mod[3];
+    /* 0x14 */ signed char loc[3];
+    /* 0x17 */ signed char mod[3];
     /* 0x1A */ uint8_t field_0x1a;
     /* 0x1B */ uint8_t field_0x1b;
 };

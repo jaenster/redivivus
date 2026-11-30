@@ -389,6 +389,34 @@ uint32_t __stdcall COMPOSIT_GetBodyPartTransform(eD2BodyLocDWORD nBodyIndex, uin
     exit(-1);
 }
 
+// A four-character COF token, read as one dword and written out character by character.
+union D2CofTokenStrc {
+    uint32_t dwToken;
+    char szToken[4];
+};
+
+// Blanks the padding spaces of the three tokens into szType, szMode and szWeapon and writes the
+// COF name (or, with bBuildFullPath, its path under szDir) into szOutCofPath.
+static D2_FORCEINLINE void COMPOSIT_WriteCofPath(LPSTR szOutCofPath, D2CofTokenStrc tType, D2CofTokenStrc tMode, const D2CofTokenStrc* pWeapon, const char* szDir, int32_t bBuildFullPath, char* szWeapon, char* szType, char* szMode) {
+    szWeapon[0] = pWeapon->szToken[0] == ' ' ? 0 : pWeapon->szToken[0];
+    szWeapon[1] = pWeapon->szToken[1] == ' ' ? 0 : pWeapon->szToken[1];
+    szWeapon[2] = pWeapon->szToken[2] == ' ' ? 0 : pWeapon->szToken[2];
+    szWeapon[3] = '\0';
+    szType[0] = tType.szToken[0] == ' ' ? 0 : tType.szToken[0];
+    szType[1] = tType.szToken[1] == ' ' ? 0 : tType.szToken[1];
+    szType[2] = tType.szToken[2] == ' ' ? 0 : tType.szToken[2];
+    szType[3] = '\0';
+    szMode[0] = tMode.szToken[0] == ' ' ? 0 : tMode.szToken[0];
+    szMode[1] = tMode.szToken[1] == ' ' ? 0 : tMode.szToken[1];
+    szMode[2] = tMode.szToken[2] == ' ' ? 0 : tMode.szToken[2];
+    szMode[3] = '\0';
+    if (bBuildFullPath) {
+      wsprintfA(szOutCofPath, "%s\\%s\\COF\\%s%s%s.COF", szDir, szType, szType, szMode, szWeapon);
+    } else {
+      wsprintfA(szOutCofPath, "%s%s%s", szType, szMode, szWeapon);
+    }
+}
+
 // Builds the .COF animation filename for a composite-rendered unit (player/monster/object) into szOutCofPath via wsprintfA. Selects the type token, mode token and weapon-class token based on nCompType: 0=player (plrtype/plrmode txt tokens, plus weapon-class resolution and player composite overrides), 1=monster (monstats Code + monmode token, compositeDeath flag handling, monster overrides), 2=object (objtype/objmode tokens). Each 4-char token is space-stripped (0x20 bytes blanked). Calls COMPOSIT_ResolveWeaponClass to fill *pOutWeaponClass (the hth/1hs/2hs etc. weapon-class code). bBuildFullPath selects a directory-prefixed format string vs a bare one. pInventory supplies equipped-weapon info for class resolution. Writes the path string; no return.
 // 1.14d mac: 00138fd4
 void __stdcall COMPOSIT_BuildCofPath(D2UnitStrc * pUnit, uint32_t nPlrClass, uint32_t nItemCode, uint32_t nCompType, D2InventoryStrc * pInventory, LPSTR szOutCofPath, int32_t * pOutWeaponClass, int32_t bBuildFullPath, uint32_t bSpecialHandling) {
@@ -412,191 +440,82 @@ void __stdcall COMPOSIT_BuildCofPath(D2UnitStrc * pUnit, uint32_t nPlrClass, uin
 }; D2_STATIC_GUARD(gaMonsterCompositeOverrideGfx, "D2Common::COMPOSIT::Composit::COMPOSIT_BuildCofPath::gaMonsterCompositeOverrideGfx");
     static uint32_t gnMonsterCompositeOverrideCount = 0x1; D2_STATIC_GUARD(gnMonsterCompositeOverrideCount, "D2Common::COMPOSIT::Composit::COMPOSIT_BuildCofPath::gnMonsterCompositeOverrideCount");
 
-    uint8_t byRawTokenChar2;
-    uint8_t byRawTokenChar1;
-    D2ObjTypeTxt* pObjModeLine;
-    D2MonModeTxt* pMonModeLine;
-    BOOL bHasCompositeDeath;
-    uint32_t nWeaponClass;
-    D2PlrTypeModeTxt* pPlrModeLine;
-    uint32_t i;
-    uint32_t* pszModeToken;
-    uint32_t* pszTypeToken;
-    uint32_t* pszWeaponToken;
-    uint32_t dwModeToken;
-    uint32_t nMonModeItemCode;
-    char byObjTypeToken0[4];
-    char szModeToken[4];
-    char szWeaponToken[4];
-    char szModeTokenObj[4];
-    char szWeaponTokenObj[4];
-    char szTypeToken[4];
-    char* nTypeToken;
-    uint8_t* pszDirToken;
-    uint32_t nPlrClassCopy;
-    uint32_t nMode2;
-    uint32_t nModeItemCode;
-    uint32_t nModeOrClass;
-    int nWeaponClassCode;
-    int32_t* pnWeaponClass;
-    uint32_t nResolvedClass = nItemCode;
-    uint32_t nItemCodeCopy = nPlrClass;
+    D2CofTokenStrc tType;
+    D2CofTokenStrc tMode;
+    char szObjWeapon[4];
+    char szObjType[4];
+    char szObjMode[4];
     switch (nCompType) {
-      case 0:
-        {
-          pPlrModeLine = DATATBLS::TokTbls::TxtGetPlrTypeModeLine(nPlrClass, 0);
-          nResolvedClass = nItemCode;
-          nModeItemCode = *(uint32_t*)pPlrModeLine->szToken;
-          pPlrModeLine = DATATBLS::TokTbls::TxtGetPlrTypeModeLine(nItemCode, 1);
-          pnWeaponClass = pOutWeaponClass;
-          nMonModeItemCode = *(uint32_t*)pPlrModeLine->szToken;
-          if (bSpecialHandling) {
-            if (!nResolvedClass || nResolvedClass == 0x11) {
-              *pOutWeaponClass = 0x20687468;
-            } else {
-              nWeaponClass = COMPOSIT_ResolveWeaponClass(pUnit, 0, nPlrClass, nResolvedClass, pInventory, (int32_t*)&pOutWeaponClass);
-              *pnWeaponClass = nWeaponClass;
-            }
-          }
-
-          for (i = 0; i < gnPlayerCompositeOverrideCount; i++) {
-            if (nResolvedClass == gaPlayerCompositeOverrideGfx[i].nMode) {
-              nMonModeItemCode = gaPlayerCompositeOverrideGfx[i].dwToken;
-            }
-          }
-
-          if (nResolvedClass == 0xb) {
-            nWeaponClassCode = *pnWeaponClass;
-            if (nWeaponClassCode != 0x20736831 && nWeaponClassCode != 0x20746831 && nWeaponClassCode != 0x20736a31 && nWeaponClassCode != 0x20746a31 && nWeaponClassCode != 0x20737331 && nWeaponClassCode != 0x20747331) {
-              *pnWeaponClass = 0x20687468;
-            }
-          }
-
-          szWeaponToken[3] = '\0';
-          szTypeToken[3] = '\0';
-          szModeToken[3] = '\0';
-          szWeaponToken[0] = (uint8_t)*pnWeaponClass == 0x20 ? 0 : (uint8_t)*pnWeaponClass;
-          szWeaponToken[1] = *(uint8_t*)((char*)pnWeaponClass + 1) == 0x20 ? 0 : *(uint8_t*)((char*)pnWeaponClass + 1);
-          szWeaponToken[2] = *(uint8_t*)((char*)pnWeaponClass + 2) == 0x20 ? 0 : *(uint8_t*)((char*)pnWeaponClass + 2);
-          szTypeToken[0] = (uint8_t)nModeItemCode == 0x20 ? 0 : (uint8_t)nModeItemCode;
-          byRawTokenChar1 = (uint8_t)((uint32_t)nModeItemCode >> 8);
-          szTypeToken[1] = byRawTokenChar1 == 0x20 ? 0 : byRawTokenChar1;
-          byRawTokenChar1 = (uint8_t)((uint32_t)nModeItemCode >> 0x10);
-          szTypeToken[2] = byRawTokenChar1 == 0x20 ? 0 : byRawTokenChar1;
-          szModeToken[0] = (uint8_t)nMonModeItemCode == 0x20 ? 0 : (uint8_t)nMonModeItemCode;
-          byRawTokenChar1 = (uint8_t)(nMonModeItemCode >> 8);
-          szModeToken[1] = byRawTokenChar1 == 0x20 ? 0 : byRawTokenChar1;
-          byRawTokenChar1 = (uint8_t)(nMonModeItemCode >> 0x10);
-          szModeToken[2] = byRawTokenChar1 == 0x20 ? 0 : byRawTokenChar1;
-          if (bBuildFullPath) {
-            pszWeaponToken = (uint32_t*)szWeaponToken;
-            pszModeToken = (uint32_t*)szModeToken;
-            pszTypeToken = (uint32_t*)szTypeToken;
-            nTypeToken = "DATA\\GLOBAL\\CHARS";
-            /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szOutCofPath, "%s\\%s\\COF\\%s%s%s.COF", nTypeToken, pszTypeToken, pszTypeToken, pszModeToken, pszWeaponToken);
-            return;
-          }
-
-          pszWeaponToken = (uint32_t*)szWeaponToken;
-          pszModeToken = (uint32_t*)szModeToken;
-          pszTypeToken = (uint32_t*)szTypeToken;
-          break;
-        }
-      case 1:
-        {
-          if ((int)nPlrClass < 0) {
-            return;
-          }
-          if ((int)nPlrClass >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-            return;
-          }
-          if (!(ITEMS::Items::sgptDataTable->pTxtMonStats + nPlrClass)) {
-            return;
-          }
-
-          nPlrClassCopy = *(uint32_t*)ITEMS::Items::sgptDataTable->pTxtMonStats[nPlrClass].Code;
-          pMonModeLine = DATATBLS::TokTbls::TxtGetMonModeLine(nItemCode, 1);
-          dwModeToken = *(uint32_t*)pMonModeLine->token;
-          if ((!nResolvedClass || nResolvedClass == 0xc) && (bHasCompositeDeath = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nItemCodeCopy, compositeDeath) , !bHasCompositeDeath)) {
-            *pOutWeaponClass = 0x20687468;
+      case UNIT_PLAYER: {
+        char szWeapon[4];
+        char szType[4];
+        char szMode[4];
+        tType.dwToken = *(uint32_t*)DATATBLS::TokTbls::TxtGetPlrTypeModeLine(nPlrClass, 0)->szToken;
+        tMode.dwToken = *(uint32_t*)DATATBLS::TokTbls::TxtGetPlrTypeModeLine(nItemCode, 1)->szToken;
+        if (bSpecialHandling) {
+          if (nItemCode != eD2PlayerAnimMode_ns::Death && nItemCode != eD2PlayerAnimMode_ns::Dead) {
+            int32_t nWeaponClassIndex;
+            *pOutWeaponClass = COMPOSIT_ResolveWeaponClass(pUnit, UNIT_PLAYER, nPlrClass, nItemCode, pInventory, &nWeaponClassIndex);
           } else {
-            nWeaponClass = COMPOSIT_ResolveWeaponClass(pUnit, 1, nItemCodeCopy, nResolvedClass, pInventory, (int32_t*)&pInventory);
-            *pOutWeaponClass = nWeaponClass;
+            *pOutWeaponClass = 0x20687468;
           }
-
-          for (i = 0; i < gnMonsterCompositeOverrideCount; i++) {
-            if (nResolvedClass == gaMonsterCompositeOverrideGfx[i].nMode) {
-              dwModeToken = gaMonsterCompositeOverrideGfx[i].dwToken;
-            }
-          }
-
-          nItemCode = (uint32_t)((uint32_t)(uint8_t)(*(uint8_t*)((char*)pOutWeaponClass + 2) == 0x20 ? 0 : *(uint8_t*)((char*)pOutWeaponClass + 2)) << 16 | (uint32_t)(uint16_t)((uint16_t)(uint8_t)(*(uint8_t*)((char*)pOutWeaponClass + 1) == 0x20 ? 0 : *(uint8_t*)((char*)pOutWeaponClass + 1)) << 8 | (uint16_t)(uint8_t)((uint8_t)*pOutWeaponClass == 0x20 ? 0 : (uint8_t)*pOutWeaponClass)));
-          byRawTokenChar1 = (uint8_t)((uint32_t)nPlrClassCopy >> 8);
-          byRawTokenChar2 = (uint8_t)((uint32_t)nPlrClassCopy >> 0x10);
-          nPlrClass = (uint32_t)((uint32_t)(uint8_t)(byRawTokenChar2 == 0x20 ? 0 : byRawTokenChar2) << 16 | (uint32_t)(uint16_t)((uint16_t)(uint8_t)(byRawTokenChar1 == 0x20 ? 0 : byRawTokenChar1) << 8 | (uint16_t)(uint8_t)((uint8_t)nPlrClassCopy == 0x20 ? 0 : (uint8_t)nPlrClassCopy)));
-          byRawTokenChar1 = (uint8_t)(dwModeToken >> 8);
-          byRawTokenChar2 = (uint8_t)(dwModeToken >> 0x10);
-          bSpecialHandling = (uint32_t)((uint32_t)(uint8_t)(byRawTokenChar2 == 0x20 ? 0 : byRawTokenChar2) << 16 | (uint32_t)(uint16_t)((uint16_t)(uint8_t)(byRawTokenChar1 == 0x20 ? 0 : byRawTokenChar1) << 8 | (uint16_t)(uint8_t)((uint8_t)dwModeToken == 0x20 ? 0 : (uint8_t)dwModeToken)));
-          if (bBuildFullPath) {
-            pszWeaponToken = &nItemCode;
-            pszModeToken = &bSpecialHandling;
-            pszTypeToken = &nPlrClass;
-            nTypeToken = "DATA\\GLOBAL\\MONSTERS";
-            /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szOutCofPath, "%s\\%s\\COF\\%s%s%s.COF", nTypeToken, pszTypeToken, pszTypeToken, pszModeToken, pszWeaponToken);
-            return;
-          }
-
-          pszWeaponToken = &nItemCode;
-          pszModeToken = &bSpecialHandling;
-          pszTypeToken = &nPlrClass;
-          break;
         }
-      default:
-        {
+
+        for (uint32_t i = 0; i < gnPlayerCompositeOverrideCount; i++) {
+          if (nItemCode == gaPlayerCompositeOverrideGfx[i].nMode) {
+            tMode.dwToken = gaPlayerCompositeOverrideGfx[i].dwToken;
+          }
+        }
+
+        if (nItemCode == eD2PlayerAnimMode_ns::Throw && *pOutWeaponClass != 0x20736831 && *pOutWeaponClass != 0x20746831 && *pOutWeaponClass != 0x20736a31 && *pOutWeaponClass != 0x20746a31 && *pOutWeaponClass != 0x20737331 && *pOutWeaponClass != 0x20747331) {
+          *pOutWeaponClass = 0x20687468;
+        }
+
+        COMPOSIT_WriteCofPath(szOutCofPath, tType, tMode, (const D2CofTokenStrc*)pOutWeaponClass, "DATA\\GLOBAL\\CHARS", bBuildFullPath, szWeapon, szType, szMode);
+        return;
+      }
+      case UNIT_MONSTER: {
+        char szWeapon[4];
+        char szType[4];
+        char szMode[4];
+        D2MonStatsTxt* pMonStatsTxt = DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nPlrClass);
+        if (!pMonStatsTxt) {
           return;
         }
-      case 2:
-        {
-          pObjModeLine = DATATBLS::TokTbls::TxtGetObjTypeModeLine(nPlrClass, 0);
-          nResolvedClass = nItemCode;
-          nModeOrClass = *(uint32_t*)pObjModeLine->token;
-          byObjTypeToken0[0] = (char)nModeOrClass;
-          pObjModeLine = DATATBLS::TokTbls::TxtGetObjTypeModeLine(nItemCode, 1);
-          nMode2 = *(uint32_t*)pObjModeLine->token;
-          szModeToken[0] = (char)nMode2;
-          szModeToken[1] = (char)((uint32_t)nMode2 >> 8);
-          szModeToken[2] = (char)((uint32_t)nMode2 >> 0x10);
-          szModeToken[3] = (char)((uint32_t)nMode2 >> 0x18);
-          nResolvedClass = COMPOSIT_ResolveWeaponClass(pUnit, 2, nItemCodeCopy, nResolvedClass, pInventory, (int32_t*)&pInventory);
-          *pOutWeaponClass = nResolvedClass;
-          szWeaponTokenObj[3] = '\0';
-          szModeTokenObj[3] = '\0';
-          szWeaponTokenObj[0] = (uint8_t)nResolvedClass == 0x20 ? 0 : (uint8_t)nResolvedClass;
-          szWeaponTokenObj[1] = *(uint8_t*)((char*)pOutWeaponClass + 1) == 0x20 ? 0 : *(uint8_t*)((char*)pOutWeaponClass + 1);
-          szWeaponTokenObj[2] = *(uint8_t*)((char*)pOutWeaponClass + 2) == 0x20 ? 0 : *(uint8_t*)((char*)pOutWeaponClass + 2);
-          byRawTokenChar1 = (uint8_t)((uint32_t)nModeOrClass >> 8);
-          byRawTokenChar2 = (uint8_t)((uint32_t)nModeOrClass >> 0x10);
-          nCompType = (uint32_t)((uint32_t)(uint8_t)(byRawTokenChar2 == 0x20 ? 0 : byRawTokenChar2) << 16 | (uint32_t)(uint16_t)((uint16_t)(uint8_t)(byRawTokenChar1 == 0x20 ? 0 : byRawTokenChar1) << 8 | (uint16_t)(uint8_t)(byObjTypeToken0[0] == ' ' ? 0 : byObjTypeToken0[0])));
-          szModeTokenObj[0] = szModeToken[0] == ' ' ? 0 : szModeToken[0];
-          szModeTokenObj[1] = szModeToken[1] == ' ' ? 0 : szModeToken[1];
-          szModeTokenObj[2] = szModeToken[2] == ' ' ? 0 : szModeToken[2];
-          if (bBuildFullPath) {
-            pszWeaponToken = (uint32_t*)szWeaponTokenObj;
-            pszModeToken = (uint32_t*)szModeTokenObj;
-            pszTypeToken = &nCompType;
-            nTypeToken = "DATA\\GLOBAL\\OBJECTS";
-            /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szOutCofPath, "%s\\%s\\COF\\%s%s%s.COF", nTypeToken, pszTypeToken, pszTypeToken, pszModeToken, pszWeaponToken);
-            return;
-          }
 
-          pszWeaponToken = (uint32_t*)szWeaponTokenObj;
-          pszModeToken = (uint32_t*)szModeTokenObj;
-          pszTypeToken = &nCompType;
-          break;
+        tType.dwToken = *(uint32_t*)pMonStatsTxt->Code;
+        tMode.dwToken = *(uint32_t*)DATATBLS::TokTbls::TxtGetMonModeLine(nItemCode, 1)->token;
+        if (nItemCode != eD2MonsterAnimMode_ns::Death && nItemCode != eD2MonsterAnimMode_ns::Dead) {
+          int32_t nWeaponClassIndex;
+          *pOutWeaponClass = COMPOSIT_ResolveWeaponClass(pUnit, UNIT_MONSTER, nPlrClass, nItemCode, pInventory, &nWeaponClassIndex);
+        } else if (DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nPlrClass, compositeDeath)) {
+          int32_t nWeaponClassIndex;
+          *pOutWeaponClass = COMPOSIT_ResolveWeaponClass(pUnit, UNIT_MONSTER, nPlrClass, nItemCode, pInventory, &nWeaponClassIndex);
+        } else {
+          *pOutWeaponClass = 0x20687468;
         }
+
+        for (uint32_t i = 0; i < gnMonsterCompositeOverrideCount; i++) {
+          if (nItemCode == gaMonsterCompositeOverrideGfx[i].nMode) {
+            tMode.dwToken = gaMonsterCompositeOverrideGfx[i].dwToken;
+          }
+        }
+
+        COMPOSIT_WriteCofPath(szOutCofPath, tType, tMode, (const D2CofTokenStrc*)pOutWeaponClass, "DATA\\GLOBAL\\MONSTERS", bBuildFullPath, szWeapon, szType, szMode);
+        return;
+      }
+      case UNIT_OBJECT: {
+        tType.dwToken = *(uint32_t*)DATATBLS::TokTbls::TxtGetObjTypeModeLine(nPlrClass, 0)->token;
+        tMode.dwToken = *(uint32_t*)DATATBLS::TokTbls::TxtGetObjTypeModeLine(nItemCode, 1)->token;
+        int32_t nWeaponClassIndex;
+        *pOutWeaponClass = COMPOSIT_ResolveWeaponClass(pUnit, UNIT_OBJECT, nPlrClass, nItemCode, pInventory, &nWeaponClassIndex);
+        break;
+      }
+      default:
+        return;
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szOutCofPath, "%s%s%s", pszTypeToken, pszModeToken, pszWeaponToken);
+    COMPOSIT_WriteCofPath(szOutCofPath, tType, tMode, (const D2CofTokenStrc*)pOutWeaponClass, "DATA\\GLOBAL\\OBJECTS", bBuildFullPath, szObjWeapon, szObjType, szObjMode);
 }
 
 // @sourcefile .\COMPOSIT\Composit.cpp
