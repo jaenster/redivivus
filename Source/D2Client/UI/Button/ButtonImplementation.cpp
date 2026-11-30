@@ -14,7 +14,7 @@
 #include "Source/Storm/Storm.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Headers/d2_platform.h"
-#include "Source/D2Client/UI/Button.h"
+#include "Source/D2Client/UI/UIWidgetClasses.h"
 #include "Source/D2Client/UI/Button/ButtonImplementation.data.h"
 #include "Source/D2Client/UI/UIWidget.h"
 
@@ -38,10 +38,13 @@ int __thiscall OnMouseMove_Unref_00446880(::ButtonImplementation * pThis, D2UIMo
     return 0;
 }
 
-void __thiscall Destructor(::ButtonImplementation * pThis) {
-    pThis->pVtable = (ButtonImplementationVtable*)(void*)ButtonImplementation::vftable;
-    UI::Destructor((::UIWidget*)pThis);
+} // namespace D2Client::UI::Button::ButtonImplementation
+
+ButtonImplementationClass::~ButtonImplementationClass() {
+    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Button::ButtonImplementation::vftable;
 }
+
+namespace D2Client::UI::Button::ButtonImplementation {
 
 BOOL __thiscall IsMouseInBounds(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
     uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
@@ -137,41 +140,37 @@ int __thiscall OnMouseWheel(::ButtonImplementation * pThis, D2UIMouseMsgStrc * p
     return 0;
 }
 
+} // namespace D2Client::UI::Button::ButtonImplementation
+
+static_assert(sizeof(void*) != 4 || sizeof(ButtonImplementationClass) == sizeof(::ButtonImplementation), "ButtonImplementationClass is ::ButtonImplementation");
+
 // 1.14d mac: 0009c410 D2Client::UI::Button::ButtonImplementation::Constructor
-::ButtonImplementation * __thiscall Constructor(::ButtonImplementation * pThis, int nPosX, int nPosY, int nButtonKind, fpButtonOnActivate pfnOnActivate) {
+ButtonImplementationClass::ButtonImplementationClass(int nPosX, int nPosY, int nButtonKind, int (*pfnOnActivate)()) {
     D2GfxDataStrc aGfxParams;
-    pfnEHHandlerRoutine pExcHandler = __GSHandlerCheck_EH_6ca0d8;
-    void* pExcList = ExceptionList;
-    ExceptionList = &pExcList;
-    pThis->pVtable = (ButtonImplementationVtable*)(void*)ButtonImplementation::vftable;
-    uint16_t wFrameIndex = gaButtonDescriptors[nButtonKind * 2];
-    pThis->nButtonKind = nButtonKind;
-    int32_t dwExcState = 0;
-    pThis->nFrameBase = wFrameIndex;
-    pThis->pfnOnActivate = pfnOnActivate;
-    pThis->bPressed = 0;
-    pThis->nActivationState = 0;
-    ::ButtonImplementation* pButtonSelf = pThis;
+    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Button::ButtonImplementation::vftable;
+    nFrameBase = ::gaButtonDescriptors[nButtonKind * 2];
+    this->pfnOnActivate = pfnOnActivate;
+    bPressed = 0;
+    this->nButtonKind = nButtonKind;
+    nActivationState = 0;
     memset(&aGfxParams, 0, sizeof(aGfxParams));
-    aGfxParams.pDC6 = ui::GetBuySellBtnDC6();
-    aGfxParams.nFrameNumber = (int)pThis->nFrameBase;
+    aGfxParams.pDC6 = D2Client::UI::ui::GetBuySellBtnDC6();
     aGfxParams.nDirection = 0;
+    aGfxParams.nFrameNumber = (int)nFrameBase;
     DC6Block* pDC6Block = D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData(&aGfxParams);
-    pThis->nPosX = nPosX;
-    pThis->nPosY = nPosY;
-    pThis->bAcceptEnterKey = 0;
-    int32_t nDimension = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
-    pThis->nHeight = nDimension;
-    nDimension = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
-    pThis->nWidth = nDimension;
-    ExceptionList = pExcList;
-    return pThis;
+    this->nPosX = nPosX;
+    this->nPosY = nPosY;
+    bAcceptEnterKey = 0;
+    nHeight = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
+    nWidth = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
 }
+
+namespace D2Client::UI::Button::ButtonImplementation {
 
 // 1.14d mac: 0009c4c4 D2Client::UI::Button::ButtonImplementation::ScalarDeletingDestructor
 ::ButtonImplementation * __thiscall ScalarDeletingDestructor(::ButtonImplementation * pThis, uint32_t nFlags) {
     pThis->pVtable = (ButtonImplementationVtable*)(void*)ButtonImplementation::vftable;
-    UI::Destructor((::UIWidget*)pThis);
+    ((UIWidgetBase*)pThis)->~UIWidgetBase();
     if (nFlags & 1) {
       Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
     }

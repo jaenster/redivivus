@@ -1192,7 +1192,7 @@
       ]
     },
     {
-      "name": "Constructor",
+      "name": "EditBoxImplementationClass",
       "address": "004bbbb0",
       "lines": [
         {
@@ -1200,7 +1200,7 @@
           "address": "004bbbb0"
         }
       ],
-      "namespace": "D2Client::UI::Editbox::EditBoxImplementation",
+      "namespace": "EditBoxImplementationClass",
       "calledFunctions": [
         "Constructor",
         "sprintf",
@@ -1292,7 +1292,7 @@
       ]
     },
     {
-      "name": "Constructor",
+      "name": "EditBoxWrapperClass",
       "address": "004bbd80",
       "lines": [
         {
@@ -1300,7 +1300,7 @@
           "address": "004bbd80"
         }
       ],
-      "namespace": "D2Client::UI::Editbox::EditBoxWrapper",
+      "namespace": "EditBoxWrapperClass",
       "calledFunctions": [
         "Constructor",
         "SMemAlloc"
@@ -1353,7 +1353,18 @@
       ]
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca138",
+      "name": "_ehhandler$?Destructor@EditBoxImplementation@Editbox@UI@D2Client@@YIXPAU1@H@Z",
+      "address": "006ca118",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca118"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?Destructor@EditBoxWrapper@Editbox@UI@D2Client@@YIXPAU1@H@Z",
       "address": "006ca138",
       "lines": [
         {
@@ -1361,7 +1372,7 @@
           "address": "006ca138"
         }
       ],
-      "namespace": "D2Client::UI::Editbox",
+      "namespace": "",
       "calledFunctions": [
         "__GSHandlerCheck_EH_6ca138"
       ],
@@ -1392,7 +1403,18 @@
       ]
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca158",
+      "name": "_unwindfunclet$??0EditBoxImplementationClass@@QAE@HHHHHGP6AHXZH@Z$0",
+      "address": "006ca150",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca150"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??0EditBoxImplementationClass@@QAE@HHHHHGP6AHXZH@Z",
       "address": "006ca158",
       "lines": [
         {
@@ -1400,7 +1422,7 @@
           "address": "006ca158"
         }
       ],
-      "namespace": "D2Client::UI::Editbox",
+      "namespace": "",
       "calledFunctions": [
         "__GSHandlerCheck_EH_6ca158"
       ],
@@ -1431,7 +1453,7 @@
       ]
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca183",
+      "name": "_ehhandler$??0EditBoxWrapperClass@@QAE@HHHHHGP6AHXZH@Z",
       "address": "006ca183",
       "lines": [
         {
@@ -1439,7 +1461,7 @@
           "address": "006ca183"
         }
       ],
-      "namespace": "D2Client::UI::Editbox",
+      "namespace": "",
       "calledFunctions": [
         "__GSHandlerCheck_EH_6ca183"
       ],

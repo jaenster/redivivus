@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "Destructor",
+      "name": "~UIWidgetBase",
       "address": "004be080",
       "lines": [
         {
@@ -36,7 +36,7 @@
           "address": "004be080"
         }
       ],
-      "namespace": "D2Client::UI::UIWidget",
+      "namespace": "UIWidgetBase",
       "calledFunctions": [
         "Destructor"
       ],
