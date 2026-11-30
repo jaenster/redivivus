@@ -732,11 +732,10 @@ void __fastcall SKILLASS_SetupMissilePath(D2UnitStrc * pUnit, intptr_t nInitSeed
 
 // Spawns a ring of missiles; skill-agnostic.
 void __fastcall SKILLASS_SpawnMissileRing(uint32_t dwUnused, int32_t pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pTarget, eMissilesId eMissileId, int32_t nTargetX, int32_t nTargetY, eD2Skills eSkill, int32_t nSkillLvl, int32_t nMissileStride) {
-    int32_t nRoyalStrikeParam;
+    D2SeedStrc sSeed;
+    D2Common::Seed::InitSeed_Param_666(&sSeed, pUnit);
+
     D2SkillArgStrc sSkillArg;
-    int anXYOffsetTable[128];
-    uint64_t qwSeedState;
-    D2Common::Seed::InitSeed_Param_666((D2SeedStrc*)&qwSeedState, pUnit);
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nX = nTargetX;
     sSkillArg.nY = nTargetY;
@@ -746,148 +745,27 @@ void __fastcall SKILLASS_SpawnMissileRing(uint32_t dwUnused, int32_t pUnit, ::SG
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nFlags = 3;
     sSkillArg.fpFunction = SKILLASS_SetupMissilePath;
-    anXYOffsetTable[0] = 0x1e;
-    anXYOffsetTable[1] = 0x1d;
-    anXYOffsetTable[2] = 0x1d;
-    anXYOffsetTable[3] = 0x1c;
-    anXYOffsetTable[4] = 0x1b;
-    anXYOffsetTable[5] = 0x1a;
-    anXYOffsetTable[6] = 0x18;
-    anXYOffsetTable[7] = 0x17;
-    anXYOffsetTable[8] = 0x15;
-    anXYOffsetTable[9] = 0x13;
-    anXYOffsetTable[10] = 0x10;
-    anXYOffsetTable[0xb] = 0xe;
-    anXYOffsetTable[0xc] = 0xb;
-    anXYOffsetTable[0xd] = 8;
-    anXYOffsetTable[0xe] = 5;
-    anXYOffsetTable[0xf] = 2;
-    anXYOffsetTable[0x10] = 0;
-    anXYOffsetTable[0x11] = -2;
-    anXYOffsetTable[0x12] = -5;
-    anXYOffsetTable[0x13] = -8;
-    anXYOffsetTable[0x14] = -11;
-    anXYOffsetTable[0x15] = -14;
-    anXYOffsetTable[0x16] = -16;
-    anXYOffsetTable[0x17] = -19;
-    anXYOffsetTable[0x18] = -21;
-    anXYOffsetTable[0x19] = -23;
-    anXYOffsetTable[0x1a] = -24;
-    anXYOffsetTable[0x1b] = -26;
-    anXYOffsetTable[0x1c] = -27;
-    anXYOffsetTable[0x1d] = -28;
-    anXYOffsetTable[0x1e] = -29;
-    anXYOffsetTable[0x1f] = -29;
-    anXYOffsetTable[0x20] = -30;
-    anXYOffsetTable[0x21] = -29;
-    anXYOffsetTable[0x22] = -29;
-    anXYOffsetTable[0x23] = -28;
-    anXYOffsetTable[0x24] = -27;
-    anXYOffsetTable[0x25] = -26;
-    anXYOffsetTable[0x26] = -24;
-    anXYOffsetTable[0x27] = -23;
-    anXYOffsetTable[0x28] = -21;
-    anXYOffsetTable[0x29] = -19;
-    anXYOffsetTable[0x2a] = -16;
-    anXYOffsetTable[0x2b] = -14;
-    anXYOffsetTable[0x2c] = -11;
-    anXYOffsetTable[0x2d] = -8;
-    anXYOffsetTable[0x2e] = -5;
-    anXYOffsetTable[0x2f] = -2;
-    anXYOffsetTable[0x30] = 0;
-    anXYOffsetTable[0x31] = 2;
-    anXYOffsetTable[0x6c] = -27;
-    anXYOffsetTable[0x74] = -27;
-    anXYOffsetTable[0x3e] = 0x1d;
-    anXYOffsetTable[0x3f] = 0x1d;
-    anXYOffsetTable[0x4e] = 0x1d;
-    anXYOffsetTable[0x4f] = 0x1d;
-    anXYOffsetTable[0x51] = 0x1d;
-    anXYOffsetTable[0x52] = 0x1d;
-    anXYOffsetTable[0x32] = 5;
-    anXYOffsetTable[0x33] = 8;
-    anXYOffsetTable[0x34] = 0xb;
-    anXYOffsetTable[0x35] = 0xe;
-    anXYOffsetTable[0x36] = 0x10;
-    anXYOffsetTable[0x37] = 0x13;
-    anXYOffsetTable[0x38] = 0x15;
-    anXYOffsetTable[0x39] = 0x17;
-    anXYOffsetTable[0x3a] = 0x18;
-    anXYOffsetTable[0x3b] = 0x1a;
-    anXYOffsetTable[0x3c] = 0x1b;
-    anXYOffsetTable[0x3d] = 0x1c;
-    anXYOffsetTable[0x40] = 0;
-    anXYOffsetTable[0x41] = 2;
-    anXYOffsetTable[0x42] = 5;
-    anXYOffsetTable[0x43] = 8;
-    anXYOffsetTable[0x44] = 0xb;
-    anXYOffsetTable[0x45] = 0xe;
-    anXYOffsetTable[0x46] = 0x10;
-    anXYOffsetTable[0x47] = 0x13;
-    anXYOffsetTable[0x48] = 0x15;
-    anXYOffsetTable[0x49] = 0x17;
-    anXYOffsetTable[0x4a] = 0x18;
-    anXYOffsetTable[0x4b] = 0x1a;
-    anXYOffsetTable[0x4c] = 0x1b;
-    anXYOffsetTable[0x4d] = 0x1c;
-    anXYOffsetTable[0x50] = 0x1e;
-    anXYOffsetTable[0x53] = 0x1c;
-    anXYOffsetTable[0x54] = 0x1b;
-    anXYOffsetTable[0x55] = 0x1a;
-    anXYOffsetTable[0x56] = 0x18;
-    anXYOffsetTable[0x57] = 0x17;
-    anXYOffsetTable[0x58] = 0x15;
-    anXYOffsetTable[0x59] = 0x13;
-    anXYOffsetTable[0x5a] = 0x10;
-    anXYOffsetTable[0x5b] = 0xe;
-    anXYOffsetTable[0x5c] = 0xb;
-    anXYOffsetTable[0x5d] = 8;
-    anXYOffsetTable[0x5e] = 5;
-    anXYOffsetTable[0x5f] = 2;
-    anXYOffsetTable[0x60] = 0;
-    anXYOffsetTable[0x61] = -2;
-    anXYOffsetTable[0x62] = -5;
-    anXYOffsetTable[99] = -8;
-    anXYOffsetTable[100] = -11;
-    anXYOffsetTable[0x65] = -14;
-    anXYOffsetTable[0x66] = -16;
-    anXYOffsetTable[0x67] = -19;
-    anXYOffsetTable[0x68] = -21;
-    anXYOffsetTable[0x69] = -23;
-    anXYOffsetTable[0x6a] = -24;
-    anXYOffsetTable[0x6b] = -26;
-    anXYOffsetTable[0x6d] = -28;
-    anXYOffsetTable[0x6e] = -29;
-    anXYOffsetTable[0x6f] = -29;
-    anXYOffsetTable[0x70] = -30;
-    anXYOffsetTable[0x71] = -29;
-    anXYOffsetTable[0x72] = -29;
-    anXYOffsetTable[0x73] = -28;
-    anXYOffsetTable[0x75] = -26;
-    anXYOffsetTable[0x76] = -24;
-    anXYOffsetTable[0x77] = -23;
-    anXYOffsetTable[0x78] = -21;
-    anXYOffsetTable[0x79] = -19;
-    anXYOffsetTable[0x7a] = -16;
-    anXYOffsetTable[0x7b] = -14;
-    anXYOffsetTable[0x7c] = -11;
-    anXYOffsetTable[0x7d] = -8;
-    anXYOffsetTable[0x7e] = -5;
-    anXYOffsetTable[0x7f] = -2;
-    const uint32_t nByteStride = (uint32_t)nMissileStride * 4;
-    int nByteOffset = 0;
-    do {
-      D2UnitStrc* pMissile;
-      sSkillArg.nUnitX = *(int*)((char*)anXYOffsetTable + nByteOffset);
-      sSkillArg.nUnitY = *(int*)((char*)anXYOffsetTable + (nByteOffset + 0x100));
-      qwSeedState = (qwSeedState & 0xffffffff) * 0x6ac690c5 + (qwSeedState >> 0x20);
-      sSkillArg.nFunctionParam = (intptr_t)qwSeedState;
-      pMissile = MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
-      nRoyalStrikeParam = D2Common::Skills::GetSkilParam1(SKILL_RoyalStrike);
-      nRoyalStrikeParam += 1;
-      D2Common::Units::Missile::SetTargetX(pMissile, nRoyalStrikeParam);
-      nByteOffset += nByteStride;
-    } while (nByteOffset < 0x100);
+
+    const int anXOffsets[64] = {
+      30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
+      0, -2, -5, -8, -11, -14, -16, -19, -21, -23, -24, -26, -27, -28, -29, -29,
+      -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2,
+      0, 2, 5, 8, 11, 14, 16, 19, 21, 23, 24, 26, 27, 28, 29, 29
+    };
+    const int anYOffsets[64] = {
+      0, 2, 5, 8, 11, 14, 16, 19, 21, 23, 24, 26, 27, 28, 29, 29,
+      30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
+      0, -2, -5, -8, -11, -14, -16, -19, -21, -23, -24, -26, -27, -28, -29, -29,
+      -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2
+    };
+
+    for (int i = 0; i < 64; i += nMissileStride) {
+      sSkillArg.nUnitX = anXOffsets[i];
+      sSkillArg.nUnitY = anYOffsets[i];
+      sSkillArg.nFunctionParam = D2_SeedRoll(&sSeed);
+      D2UnitStrc* pMissile = MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
+      D2Common::Units::Missile::SetTargetX(pMissile, D2Common::Skills::GetSkilParam1(SKILL_RoyalStrike) + 1);
+    }
 }
 
 // Builds the spiral flight path for an Assassin missile unit (e.g. trap/blade projectiles). Clamps total frames to 0x4D, seeds the unit's PRNG from nParam (high word 0x29a), sets path type 10, and steps a turning angle around the unit's facing direction: each frame advances the direction by a seed-derived angle step (turn direction flips every gnSpiralMissileBaseOffset frames), looks up per-direction X/Y deltas via gnSkillAssTableIndexBySkill/OffsetBySkill, and writes the accumulated position into the dynamic path's PathPoints. Sets the final point count. Mutates pUnit->sSeed.
@@ -971,11 +849,10 @@ void __fastcall SKILLASS_BuildSpiralMissilePath(D2UnitStrc * pUnit, intptr_t nSe
 
 // Spawns a spiral ring of missiles; skill-agnostic.
 void __fastcall SKILLASS_SpawnSpiralMissileRing(uint32_t dwParam, int32_t pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pTarget, eMissilesId eMissileId, int32_t nTargetX, int32_t nTargetY, eD2Skills eSkill, int32_t nSkillLvl, int32_t nMissileStride) {
-    int32_t nRoyalStrikeParam;
+    D2SeedStrc sSeed;
+    D2Common::Seed::InitSeed_Param_666(&sSeed, pUnit);
+
     D2SkillArgStrc sSkillArg;
-    int anXYOffsetTable[128];
-    uint64_t qwSeedState;
-    D2Common::Seed::InitSeed_Param_666((D2SeedStrc*)&qwSeedState, pUnit);
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nX = nTargetX;
     sSkillArg.nY = nTargetY;
@@ -985,151 +862,29 @@ void __fastcall SKILLASS_SpawnSpiralMissileRing(uint32_t dwParam, int32_t pUnit,
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nFlags = 3;
     sSkillArg.fpFunction = SKILLASS_BuildSpiralMissilePath;
-    anXYOffsetTable[0] = 0x1e;
-    anXYOffsetTable[1] = 0x1d;
-    anXYOffsetTable[2] = 0x1d;
-    anXYOffsetTable[3] = 0x1c;
-    anXYOffsetTable[4] = 0x1b;
-    anXYOffsetTable[5] = 0x1a;
-    anXYOffsetTable[6] = 0x18;
-    anXYOffsetTable[7] = 0x17;
-    anXYOffsetTable[8] = 0x15;
-    anXYOffsetTable[9] = 0x13;
-    anXYOffsetTable[10] = 0x10;
-    anXYOffsetTable[0xb] = 0xe;
-    anXYOffsetTable[0xc] = 0xb;
-    anXYOffsetTable[0xd] = 8;
-    anXYOffsetTable[0xe] = 5;
-    anXYOffsetTable[0xf] = 2;
-    anXYOffsetTable[0x10] = 0;
-    anXYOffsetTable[0x11] = -2;
-    anXYOffsetTable[0x12] = -5;
-    anXYOffsetTable[0x13] = -8;
-    anXYOffsetTable[0x14] = -11;
-    anXYOffsetTable[0x15] = -14;
-    anXYOffsetTable[0x16] = -16;
-    anXYOffsetTable[0x17] = -19;
-    anXYOffsetTable[0x18] = -21;
-    anXYOffsetTable[0x19] = -23;
-    anXYOffsetTable[0x1a] = -24;
-    anXYOffsetTable[0x1b] = -26;
-    anXYOffsetTable[0x1c] = -27;
-    anXYOffsetTable[0x1d] = -28;
-    anXYOffsetTable[0x1e] = -29;
-    anXYOffsetTable[0x1f] = -29;
-    anXYOffsetTable[0x20] = -30;
-    anXYOffsetTable[0x21] = -29;
-    anXYOffsetTable[0x22] = -29;
-    anXYOffsetTable[0x23] = -28;
-    anXYOffsetTable[0x24] = -27;
-    anXYOffsetTable[0x25] = -26;
-    anXYOffsetTable[0x26] = -24;
-    anXYOffsetTable[0x27] = -23;
-    anXYOffsetTable[0x28] = -21;
-    anXYOffsetTable[0x29] = -19;
-    anXYOffsetTable[0x2a] = -16;
-    anXYOffsetTable[0x2b] = -14;
-    anXYOffsetTable[0x2c] = -11;
-    anXYOffsetTable[0x2d] = -8;
-    anXYOffsetTable[0x2e] = -5;
-    anXYOffsetTable[0x2f] = -2;
-    anXYOffsetTable[0x30] = 0;
-    anXYOffsetTable[0x31] = 2;
-    anXYOffsetTable[0x6b] = -26;
-    anXYOffsetTable[0x75] = -26;
-    anXYOffsetTable[0x3e] = 0x1d;
-    anXYOffsetTable[0x3f] = 0x1d;
-    anXYOffsetTable[0x4e] = 0x1d;
-    anXYOffsetTable[0x4f] = 0x1d;
-    anXYOffsetTable[0x51] = 0x1d;
-    anXYOffsetTable[0x52] = 0x1d;
-    anXYOffsetTable[0x32] = 5;
-    anXYOffsetTable[0x33] = 8;
-    anXYOffsetTable[0x34] = 0xb;
-    anXYOffsetTable[0x35] = 0xe;
-    anXYOffsetTable[0x36] = 0x10;
-    anXYOffsetTable[0x37] = 0x13;
-    anXYOffsetTable[0x38] = 0x15;
-    anXYOffsetTable[0x39] = 0x17;
-    anXYOffsetTable[0x3a] = 0x18;
-    anXYOffsetTable[0x3b] = 0x1a;
-    anXYOffsetTable[0x3c] = 0x1b;
-    anXYOffsetTable[0x3d] = 0x1c;
-    anXYOffsetTable[0x40] = 0;
-    anXYOffsetTable[0x41] = 2;
-    anXYOffsetTable[0x42] = 5;
-    anXYOffsetTable[0x43] = 8;
-    anXYOffsetTable[0x44] = 0xb;
-    anXYOffsetTable[0x45] = 0xe;
-    anXYOffsetTable[0x46] = 0x10;
-    anXYOffsetTable[0x47] = 0x13;
-    anXYOffsetTable[0x48] = 0x15;
-    anXYOffsetTable[0x49] = 0x17;
-    anXYOffsetTable[0x4a] = 0x18;
-    anXYOffsetTable[0x4b] = 0x1a;
-    anXYOffsetTable[0x4c] = 0x1b;
-    anXYOffsetTable[0x4d] = 0x1c;
-    anXYOffsetTable[0x50] = 0x1e;
-    anXYOffsetTable[0x53] = 0x1c;
-    anXYOffsetTable[0x54] = 0x1b;
-    anXYOffsetTable[0x55] = 0x1a;
-    anXYOffsetTable[0x56] = 0x18;
-    anXYOffsetTable[0x57] = 0x17;
-    anXYOffsetTable[0x58] = 0x15;
-    anXYOffsetTable[0x59] = 0x13;
-    anXYOffsetTable[0x5a] = 0x10;
-    anXYOffsetTable[0x5b] = 0xe;
-    anXYOffsetTable[0x5c] = 0xb;
-    anXYOffsetTable[0x5d] = 8;
-    anXYOffsetTable[0x5e] = 5;
-    anXYOffsetTable[0x5f] = 2;
-    anXYOffsetTable[0x60] = 0;
-    anXYOffsetTable[0x61] = -2;
-    anXYOffsetTable[0x62] = -5;
-    anXYOffsetTable[99] = -8;
-    anXYOffsetTable[100] = -11;
-    anXYOffsetTable[0x65] = -14;
-    anXYOffsetTable[0x66] = -16;
-    anXYOffsetTable[0x67] = -19;
-    anXYOffsetTable[0x68] = -21;
-    anXYOffsetTable[0x69] = -23;
-    anXYOffsetTable[0x6a] = -24;
-    anXYOffsetTable[0x6c] = -27;
-    anXYOffsetTable[0x6d] = -28;
-    anXYOffsetTable[0x6e] = -29;
-    anXYOffsetTable[0x6f] = -29;
-    anXYOffsetTable[0x70] = -30;
-    anXYOffsetTable[0x71] = -29;
-    anXYOffsetTable[0x72] = -29;
-    anXYOffsetTable[0x73] = -28;
-    anXYOffsetTable[0x74] = -27;
-    anXYOffsetTable[0x76] = -24;
-    anXYOffsetTable[0x77] = -23;
-    anXYOffsetTable[0x78] = -21;
-    anXYOffsetTable[0x79] = -19;
-    anXYOffsetTable[0x7a] = -16;
-    anXYOffsetTable[0x7b] = -14;
-    anXYOffsetTable[0x7c] = -11;
-    anXYOffsetTable[0x7d] = -8;
-    anXYOffsetTable[0x7e] = -5;
-    anXYOffsetTable[0x7f] = -2;
-    const uint32_t nByteStride = (uint32_t)nMissileStride * 4;
-    int nByteOffset = 0;
-    do {
-      D2UnitStrc* pMissile;
-      sSkillArg.nUnitX = *(int*)((char*)anXYOffsetTable + nByteOffset);
-      sSkillArg.nUnitY = *(int*)((char*)anXYOffsetTable + (nByteOffset + 0x100));
-      qwSeedState = (qwSeedState & 0xffffffff) * 0x6ac690c5 + (qwSeedState >> 0x20);
-      sSkillArg.nFunctionParam = (intptr_t)qwSeedState;
-      pMissile = MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
-      if (pMissile && eMissileId == MISSILE_Royalstrikechainlightning) {
-        nRoyalStrikeParam = D2Common::Skills::GetSkilParam1(SKILL_RoyalStrike);
-        nRoyalStrikeParam += 1;
-        D2Common::Units::Missile::SetTargetX(pMissile, nRoyalStrikeParam);
-      }
 
-      nByteOffset += nByteStride;
-    } while (nByteOffset < 0x100);
+    const int anXOffsets[64] = {
+      30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
+      0, -2, -5, -8, -11, -14, -16, -19, -21, -23, -24, -26, -27, -28, -29, -29,
+      -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2,
+      0, 2, 5, 8, 11, 14, 16, 19, 21, 23, 24, 26, 27, 28, 29, 29
+    };
+    const int anYOffsets[64] = {
+      0, 2, 5, 8, 11, 14, 16, 19, 21, 23, 24, 26, 27, 28, 29, 29,
+      30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
+      0, -2, -5, -8, -11, -14, -16, -19, -21, -23, -24, -26, -27, -28, -29, -29,
+      -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2
+    };
+
+    for (int i = 0; i < 64; i += nMissileStride) {
+      sSkillArg.nUnitX = anXOffsets[i];
+      sSkillArg.nUnitY = anYOffsets[i];
+      sSkillArg.nFunctionParam = D2_SeedRoll(&sSeed);
+      D2UnitStrc* pMissile = MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
+      if (pMissile && eMissileId == MISSILE_Royalstrikechainlightning) {
+        D2Common::Units::Missile::SetTargetX(pMissile, D2Common::Skills::GetSkilParam1(SKILL_RoyalStrike) + 1);
+      }
+    }
 }
 
 // 1.14d mac: 00249dfe

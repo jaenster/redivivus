@@ -3861,280 +3861,186 @@ void __fastcall SERVER_MissleKilled(D2ObjectOperateFnArg * pKill) {
 // @sourcefile .\OBJECTS\ObjMode.cpp
 // 1.14d mac: 001f0c8c
 BOOL __fastcall OBJOP_OpenSparklyChest(D2ObjectOperateFnArg * pOperation) {
-    D2SeedStrc* pDVar1;
-    ::SGAMEDATA* pGame;
-    bool bMagicCheck5;
-    bool bMagicCheck0;
-    bool bMagicCheck1;
-    bool bMagicCheck2;
-    bool bMagicCheck7;
-    bool bMagicCheck8;
-    bool bMagicCheck3;
-    bool bMagicCheck4;
-    D2ClientStrc* pClient;
-    D2UnitStrc* pDroppedItem;
-    bool bMagicCheck6;
-    D2UnitStrc** pFallbackItemRoll;
-    D2UnitStrc* pRolledItem;
-    int iVar3;
-    int nAttempts;
-    uint32_t nRetryCount;
-    POINT ptPos;
-    eD2ItemQuality eDropTypeSpark;
-    int nCount;
-    D2ObjectsTxt* pTxtObjectsFinal;
-    uint32_t sNextSeed;
-    D2UnitStrc* pVictim;
-    pVictim = pOperation->sArg.pVictim;
-    if (pVictim && pVictim->eAnimMode.ePlayerMode != Death) {
+    if (GetAnimModeInline(pOperation->sArg.pVictim) != eD2ObjectAnimMode_ns::Neutral) {
       return 1;
     }
 
-    D2RoomStrc* pRoom;
-    pRoom = D2Common::Units::UNITS_GetRoom(pVictim);
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    D2ObjectsTxt* pTxtObjects;
-    pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
-    uint8_t byComponents0;
-    byComponents0 = pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId;
-    int nDropCount;
-    nDropCount = 0;
-    uint8_t byNecroFlag;
-    byNecroFlag = byComponents0 & 0x80;
-    if (byNecroFlag) {
-      BOOL nRollResult;
-      pVictim = pOperation->pAttacker;
-      if (!pVictim || pVictim->nClassId != 6) {
-        nRollResult = ITEMS::ItemMode::ITEMMODE_ConsumeKey(pOperation->sArg.pGame, pVictim);
-        if (!nRollResult) {
-          UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x16, pOperation->pAttacker);
-          return 1;
-        }
+    D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim));
+    D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
+    uint32_t nDropCount = 0;
+    const uint8_t nShrineId = pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId;
+    if (nShrineId & 0x80) {
+      BOOL bUnlocked = 1;
+      if (!pOperation->pAttacker || pOperation->pAttacker->nClassId != CLASS_ASSASSIN) {
+        bUnlocked = ITEMS::ItemMode::ITEMMODE_ConsumeKey(pOperation->sArg.pGame, pOperation->pAttacker);
+      }
+      if (!bUnlocked) {
+        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x16, pOperation->pAttacker);
+        return 1;
       }
 
       UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, UNITEVENTCALLBACK_DELAYEDPORTAL, pOperation->pAttacker);
-      pClient = UNIT::SUnit::SUNIT_GetClient(pOperation->pAttacker, ".\\OBJECTS\\ObjMode.cpp", 0x5d4);
-      UNIT::SUnitMsg::UNITMSG_SendSoundPacketToClient(pOperation->pAttacker, pClient);
+      UNIT::SUnitMsg::UNITMSG_SendSoundPacketToClient(pOperation->pAttacker, UNIT::SUnit::SUNIT_GetClient(pOperation->pAttacker, ".\\OBJECTS\\ObjMode.cpp", 0x5d4));
       nDropCount = 1;
     }
 
-    nDropCount++;
+    ++nDropCount;
+    POINT ptPos;
     D2Common::Units::GetCoords(pOperation->sArg.pVictim, &ptPos);
-    int nGoldDropped;
-    nGoldDropped = 0;
-    uint8_t bVar2;
-    bVar2 = UNIT::SUnit::GetSparklyChestFlag(pOperation->sArg.pVictim);
-    if (bVar2 & 1) {
-      pDVar1 = pOperation->pSeed;
-      sNextSeed = D2_SeedRoll(pDVar1);
-      nGoldDropped = 1;
-      eDropTypeSpark = (uint32_t)((int)(sNextSeed % 100) < 5) * 2 + QUALITY_MAGIC;
+    int32_t nItemCount = 0;
+    eD2ItemQuality eQuality;
+    if (UNIT::SUnit::GetSparklyChestFlag(pOperation->sArg.pVictim) & 1) {
+      eQuality = (int32_t)(D2_SeedRoll(pOperation->pSeed) % 100) < 5 ? QUALITY_RARE : QUALITY_MAGIC;
+      nItemCount = 1;
     } else {
-      eDropTypeSpark = QUALITY_INVALID;
+      eQuality = QUALITY_INVALID;
     }
 
-    eD2ItemQuality eDropType;
-    eDropType = eDropTypeSpark;
-    pVictim = pOperation->sArg.pVictim;
-    if (!pVictim || pVictim->nClassId != 0x18d) {
-      pDVar1 = pOperation->pSeed;
-      sNextSeed = D2_SeedRoll(pDVar1);
-      if ((int)(sNextSeed % 100) >= 0x19 || nGoldDropped || byNecroFlag) {
-        nCount = 0;
-        for (; (uint32_t)nDropCount > 0; nDropCount--) {
-          pRolledItem = (D2UnitStrc*)RollChestDrops(pOperation, eDropType);
-          if (pRolledItem) {
-            bMagicCheck0 = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pRolledItem);
-            if (bMagicCheck0) {
-              nCount++;
+    if (GetClassIdInline(pOperation->sArg.pVictim) == 397) {
+      int32_t nMagicCount = 0;
+      nItemCount = 0;
+      const int32_t nRoll = D2_SeedRoll(pOperation->pSeed) % 10000;
+      if (nRoll < 200) {
+        D2UnitStrc* pItem = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_UNIQUE);
+        if (!pItem) {
+          goto default_drops;
+        }
+        if (D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pItem)) {
+          goto finish;
+        }
+        pItem = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_UNIQUE);
+        if (pItem && D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pItem)) {
+          goto finish;
+        }
+      } else if (nRoll < 600) {
+        D2UnitStrc* pItem = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_SET);
+        if (!pItem) {
+          goto default_drops;
+        }
+        if (D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pItem)) {
+          goto finish;
+        }
+        pItem = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_SET);
+        if (pItem && D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pItem)) {
+          goto finish;
+        }
+      } else if (nRoll < 1200) {
+        D2UnitStrc* pItem = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_RARE);
+        if (!pItem) {
+          goto default_drops;
+        }
+        if (D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pItem)) {
+          goto finish;
+        }
+        pItem = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_RARE);
+        if (pItem && D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pItem)) {
+          goto finish;
+        }
+      } else if (nRoll < 3200) {
+        for (int32_t i = 0; i < 10; ++i) {
+          D2UnitStrc* pItem = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_MAGIC);
+          if (pItem) {
+            if (D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pItem)) {
+              ++nMagicCount;
             }
+            ++nItemCount;
+          }
+          if (nMagicCount >= 3) {
+            break;
           }
         }
-
-        nDropCount = 0;
-        if (nGoldDropped) {
-          nRetryCount = 0;
-          if (!nCount) {
-            do {
-              pVictim = (D2UnitStrc*)RollChestDrops(pOperation, eDropType);
-              if (pVictim) {
-                bMagicCheck0 = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pVictim);
-                if (bMagicCheck0) {
-                  break;
-                }
-              }
-
-              nRetryCount++;
-            } while (nRetryCount < 10);
-          }
+        if (!nItemCount) {
+          goto default_drops;
         }
-      }
-
-      goto finish_opening;
-    }
-
-    eDropTypeSpark = QUALITY_INVALID;
-    nGoldDropped = 0;
-    pDVar1 = pOperation->pSeed;
-    sNextSeed = D2_SeedRoll(pDVar1);
-    int nRoll;
-    nRoll = sNextSeed % 10000;
-    if (nRoll < 200) {
-      pVictim = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_UNIQUE);
-      if (pVictim) {
-        bMagicCheck0 = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pVictim);
-        if (bMagicCheck0) {
-          goto finish_opening;
-        }
-
-        eDropType = QUALITY_UNIQUE;
-        reroll_for_magic:
-        pVictim = (D2UnitStrc*)RollChestDrops(pOperation, eDropType);
-        if (pVictim) {
-          bMagicCheck3 = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pVictim);
-          check_roll_satisfied:
-          if (bMagicCheck3) {
-            goto finish_opening;
-          }
-        }
-      }
-    } else if (nRoll < 600) {
-      pVictim = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_SET);
-      if (pVictim) {
-        bMagicCheck0 = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pVictim);
-        if (bMagicCheck0) {
-          goto finish_opening;
-        }
-
-        eDropType = QUALITY_SET;
-        goto reroll_for_magic;
-      }
-    } else if (nRoll < 0x4b0) {
-      pVictim = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_RARE);
-      if (pVictim) {
-        bMagicCheck0 = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pVictim);
-        if (bMagicCheck0) {
-          goto finish_opening;
-        }
-
-        eDropType = QUALITY_RARE;
-        goto reroll_for_magic;
-      }
-    } else {
-      if (nRoll < 0xc80) {
-        iVar3 = 0;
-        nAttempts = 0;
-        do {
-          pDroppedItem = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_MAGIC);
-          if (pDroppedItem) {
-            bMagicCheck0 = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pDroppedItem);
-            if (bMagicCheck0) {
-              iVar3++;
-            }
-
-            nGoldDropped++;
-          }
-
-          bMagicCheck3 = nGoldDropped;
-        } while (iVar3 < 3 && (nAttempts++ , nAttempts < 10));
-
-        goto check_roll_satisfied;
-      }
-      if (nRoll < 0x1838) {
-        iVar3 = 0;
-        nAttempts = 0;
-        do {
-          pVictim = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_MAGIC);
-          if (pVictim) {
-            bMagicCheck0 = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pVictim);
-            if (bMagicCheck0) {
-              eDropTypeSpark += QUALITY_LOW;
+        goto finish;
+      } else if (nRoll < 6200) {
+        for (int32_t i = 0; i < 10; ++i) {
+          D2UnitStrc* pItem = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_MAGIC);
+          if (pItem) {
+            if (D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pItem)) {
+              ++nMagicCount;
             } else {
-              iVar3++;
+              ++nItemCount;
             }
           }
-        } while ((int)eDropTypeSpark < 2 && (nAttempts++ , nAttempts < 10));
-
-        if (!iVar3) {
-          pFallbackItemRoll = RollChestDrops(pOperation, QUALITY_INVALID);
-          if (pFallbackItemRoll) {
-            iVar3 = 1;
+          if (nMagicCount >= 2) {
+            break;
           }
-        } else if (iVar3 >= 7) {
-          goto finish_opening;
         }
-
-        iVar3 = 7 - iVar3;
-        if (iVar3 > 0) {
-          do {
-            SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_INVALID);
-            iVar3--;
-          } while (iVar3);
+        if (!nItemCount) {
+          if (RollChestDrops(pOperation, QUALITY_INVALID)) {
+            nItemCount = 1;
+          }
+        } else if (nItemCount >= 7) {
+          goto finish;
         }
-
-        goto finish_opening;
-      }
-    }
-
-    nAttempts = 0;
-    iVar3 = nGoldDropped;
-    do {
-      pVictim = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_MAGIC);
-      if (pVictim) {
-        bMagicCheck0 = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pVictim);
-        if (bMagicCheck0) {
-          break;
+        for (int32_t i = 0; i < 7 - nItemCount; ++i) {
+          SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_INVALID);
         }
-
-        iVar3++;
+        goto finish;
       }
 
-      nAttempts++;
-    } while (nAttempts < 10);
-
-    if (iVar3 < 4) {
-      iVar3 = 4 - iVar3;
-      if (iVar3 > 0) {
-        do {
+default_drops:
+      for (int32_t i = 0; i < 10; ++i) {
+        D2UnitStrc* pItem = (D2UnitStrc*)RollChestDrops(pOperation, QUALITY_MAGIC);
+        if (pItem) {
+          if (D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pItem)) {
+            break;
+          }
+          ++nItemCount;
+        }
+      }
+      if (nItemCount < 4) {
+        for (int32_t i = 0; i < 4 - nItemCount; ++i) {
           RollChestDrops(pOperation, QUALITY_INVALID);
-          iVar3--;
-        } while (iVar3);
+        }
+      }
+      for (int32_t i = 0; i < 5; ++i) {
+        SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_INVALID);
+      }
+      for (int32_t i = 0; i < 2; ++i) {
+        SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20337068, QUALITY_INVALID);
+      }
+      for (int32_t i = 0; i < 2; ++i) {
+        SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x2033706d, QUALITY_INVALID);
+      }
+    } else if ((int32_t)(D2_SeedRoll(pOperation->pSeed) % 100) >= 25 || nItemCount || nShrineId & 0x80) {
+      uint32_t nMagicCount = 0;
+      for (uint32_t i = 0; i < nDropCount; ++i) {
+        D2UnitStrc* pItem = (D2UnitStrc*)RollChestDrops(pOperation, eQuality);
+        if (pItem && D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pItem)) {
+          ++nMagicCount;
+        }
+      }
+      if (nItemCount && !nMagicCount) {
+        for (uint32_t i = 0; i < 10; ++i) {
+          D2UnitStrc* pItem = (D2UnitStrc*)RollChestDrops(pOperation, eQuality);
+          if (pItem && D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pItem)) {
+            break;
+          }
+        }
       }
     }
 
-    for (iVar3 = 0; iVar3 < 5; iVar3++) {
-      SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_INVALID);
-    }
-
-    for (iVar3 = 0; iVar3 < 2; iVar3++) {
-      SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20337068, QUALITY_INVALID);
-    }
-
-    for (iVar3 = 0; iVar3 < 2; iVar3++) {
-      SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x2033706d, QUALITY_INVALID);
-    }
-
-    finish_opening:
-    pTxtObjectsFinal = pTxtObjects;
+finish:
     if (pTxtObjects->Mode[1]) {
-      D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
-      pGame = pOperation->sArg.pGame;
-      GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pTxtObjectsFinal->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);
+      D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, Operating);
+      GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.pVictim, 1, (pTxtObjects->FrameCnt[1] >> 8) + pOperation->sArg.pGame->dwGameFrame + 1, 0, 0);
     } else {
-      D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
+      D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, Opened);
     }
 
-    pVictim = pOperation->sArg.pVictim;
-    if (pVictim) {
-      pVictim->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+    D2UnitStrc* pChest = pOperation->sArg.pVictim;
+    if (pChest) {
+      pChest->eUnitFlags &= ~UNITFLAG_TARGETABLE;
     }
 
-    pVictim = pOperation->sArg.pVictim;
-    if (pVictim->dwDropItemCode) {
-      ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pVictim, QUALITY_NORMAL, (int32_t*)&pTxtObjects, nullptr, -1, 1);
+    if (pOperation->sArg.pVictim->dwDropItemCode) {
+      int32_t nItemLevel;
+      ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nItemLevel, nullptr, -1, 1);
     }
 
-    OBJMODE_DispatchOperateCallback(pOperation, byComponents0 & 0x7f);
+    OBJMODE_DispatchOperateCallback(pOperation, nShrineId & 0x7f);
     return 1;
 }
 
