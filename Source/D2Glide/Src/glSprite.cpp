@@ -333,123 +333,91 @@ static void RENDERER_GLIDE_CalculateTextureSize(GlideTexInfoStrc * pTexInfo) {
     static int gnGlideCacheSizeB[4] = { 0x0, -0x1, -0x2, -0x3 }; D2_STATIC_GUARD(gnGlideCacheSizeB, "D2Glide::Renderer::Glide::RENDERER_GLIDE_CalculateTextureSize::gnGlideCacheSizeB");
     static int gnGlideCacheSizeA[4] = { 0x0, 0x1, 0x2, 0x3 }; D2_STATIC_GUARD(gnGlideCacheSizeA, "D2Glide::Renderer::Glide::RENDERER_GLIDE_CalculateTextureSize::gnGlideCacheSizeA");
 
-    int nTexHeightPow2;
     int nTexWidthPow2;
-    int nLodLevel = pTexInfo->nWidth;
-    if (nLodLevel > 0x80) {
+    if (pTexInfo->nWidth > 0x80) {
       nTexWidthPow2 = 0x100;
+    } else if (pTexInfo->nWidth > 0x40) {
+      nTexWidthPow2 = 0x80;
+    } else if (pTexInfo->nWidth > 0x20) {
+      nTexWidthPow2 = 0x40;
+    } else if (pTexInfo->nWidth > 0x10) {
+      nTexWidthPow2 = 0x20;
     } else {
-      if (nLodLevel > 0x40) {
-        nTexWidthPow2 = 0x80;
-      } else {
-        if (nLodLevel > 0x20) {
-          nTexWidthPow2 = 0x40;
-        } else {
-          if (nLodLevel > 0x10) {
-            nTexWidthPow2 = 0x20;
-          } else {
-            nTexWidthPow2 = nLodLevel > 8 ? 0x10U : 0x8U;
-          }
-        }
-      }
+      nTexWidthPow2 = pTexInfo->nWidth > 8 ? 0x10 : 8;
     }
 
-    nLodLevel = pTexInfo->nHeight;
     pTexInfo->nTexWidth = nTexWidthPow2;
-    if (nLodLevel > 0x80) {
+    int nTexHeightPow2;
+    if (pTexInfo->nHeight > 0x80) {
       nTexHeightPow2 = 0x100;
+    } else if (pTexInfo->nHeight > 0x40) {
+      nTexHeightPow2 = 0x80;
+    } else if (pTexInfo->nHeight > 0x20) {
+      nTexHeightPow2 = 0x40;
+    } else if (pTexInfo->nHeight > 0x10) {
+      nTexHeightPow2 = 0x20;
     } else {
-      if (nLodLevel > 0x40) {
-        nTexHeightPow2 = 0x80;
-      } else {
-        if (nLodLevel > 0x20) {
-          nTexHeightPow2 = 0x40;
-        } else {
-          if (nLodLevel > 0x10) {
-            nTexHeightPow2 = 0x20;
-          } else {
-            nTexHeightPow2 = nLodLevel > 8 ? 0x10U : 0x8U;
-          }
-        }
-      }
+      nTexHeightPow2 = pTexInfo->nHeight > 8 ? 0x10 : 8;
     }
 
     pTexInfo->nTexHeight = nTexHeightPow2;
-    uint32_t nMaxDimPow2 = nTexWidthPow2;
-    if ((uint32_t)nTexWidthPow2 <= (uint32_t)nTexHeightPow2) {
-      nMaxDimPow2 = nTexHeightPow2;
-    }
+    const int nMaxDimPow2 = nTexWidthPow2 > nTexHeightPow2 ? nTexWidthPow2 : nTexHeightPow2;
+    int nLodLevel;
     if (nMaxDimPow2 == 0x100) {
       nLodLevel = 8;
+    } else if (nMaxDimPow2 == 0x80) {
+      nLodLevel = 7;
+    } else if (nMaxDimPow2 == 0x40) {
+      nLodLevel = 6;
+    } else if (nMaxDimPow2 == 0x20) {
+      nLodLevel = 5;
     } else {
-      switch (nMaxDimPow2) {
-        case 0x80:
-          {
-            nLodLevel = 7;
-            break;
-          }
-        case 0x40:
-          {
-            nLodLevel = 6;
-            break;
-          }
-        case 0x20:
-          {
-            nLodLevel = 5;
-            break;
-          }
-        default:
-          {
-            nLodLevel = nMaxDimPow2 == 0x10 ? 4 : 3;
-          }
-      }
+      nLodLevel = nMaxDimPow2 == 0x10 ? 4 : 3;
     }
 
     pTexInfo->nLodLevel = nLodLevel;
     if (nTexWidthPow2 == nTexHeightPow2) {
       pTexInfo->nAspect = 0;
-    } else if ((uint32_t)nTexWidthPow2 < (uint32_t)nTexHeightPow2) {
-      nLodLevel = 0;
+    } else if (nTexWidthPow2 < nTexHeightPow2) {
+      int nAspectLog = 0;
       do {
         nTexWidthPow2 *= 2;
         if (nTexWidthPow2 > nTexHeightPow2) {
           break;
         }
 
-        nLodLevel++;
-      } while (nLodLevel < 3);
+        nAspectLog++;
+      } while (nAspectLog < 3);
 
-      pTexInfo->nTexWidth = nTexHeightPow2 >> (uint8_t)nLodLevel;
-      pTexInfo->nAspect = gnGlideCacheSizeB[nLodLevel];
+      pTexInfo->nTexWidth = nTexHeightPow2 >> nAspectLog;
+      pTexInfo->nAspect = gnGlideCacheSizeB[nAspectLog];
     } else {
-      nLodLevel = 0;
+      int nAspectLog = 0;
       do {
         nTexHeightPow2 *= 2;
         if (nTexHeightPow2 > nTexWidthPow2) {
           break;
         }
 
-        nLodLevel++;
-      } while (nLodLevel < 3);
+        nAspectLog++;
+      } while (nAspectLog < 3);
 
-      pTexInfo->nTexHeight = nTexWidthPow2 >> (uint8_t)nLodLevel;
-      pTexInfo->nAspect = gnGlideCacheSizeA[nLodLevel];
+      pTexInfo->nTexHeight = nTexWidthPow2 >> nAspectLog;
+      pTexInfo->nAspect = gnGlideCacheSizeA[nAspectLog];
     }
 
-    BOOL bPerspectiveEnabled = RENDERER_GLIDE_IsPerspectiveEnabled();
-    if (!bPerspectiveEnabled) {
+    if (!RENDERER_GLIDE_IsPerspectiveEnabled()) {
       pTexInfo->fScale0 = 0.0;
-      pTexInfo->nTexArea = pTexInfo->nTexHeight * pTexInfo->nTexWidth;
       pTexInfo->fTexS0 = (float)pTexInfo->nWidth / (float)pTexInfo->nTexWidth;
       pTexInfo->fTexT0 = 1.0 - (float)pTexInfo->nHeight / (float)pTexInfo->nTexHeight;
       pTexInfo->fTexS1 = 1.0;
-      return;
+    } else {
+      pTexInfo->fScale0 = 0.0;
+      pTexInfo->fTexS0 = 1.0;
+      pTexInfo->fTexS1 = 1.0;
+      pTexInfo->fTexT0 = 0.0;
     }
 
-    pTexInfo->fScale0 = 0.0;
-    pTexInfo->fTexS0 = 1.0;
-    pTexInfo->fTexS1 = 1.0;
-    pTexInfo->fTexT0 = 0.0;
     pTexInfo->nTexArea = pTexInfo->nTexHeight * pTexInfo->nTexWidth;
 }
 
