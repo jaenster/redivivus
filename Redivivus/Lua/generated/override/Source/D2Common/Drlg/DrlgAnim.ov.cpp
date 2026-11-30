@@ -4,30 +4,30 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::DrlgAnim { constexpr auto d2lua_ov_5249 = &DRLGROOMTILE_CountAnimTilesFromGrid; }
-namespace D2Common::Drlg::DrlgAnim { constexpr auto d2lua_ov_5250 = &AnimateTile; }
-namespace D2Common::Drlg::DrlgAnim { constexpr auto d2lua_ov_5251 = static_cast<void (__fastcall *)(D2RoomExStrc *)>(&AnimateTiles); }
-namespace D2Common::Drlg::DrlgAnim { constexpr auto d2lua_ov_5252 = &DRLGANIM_AllocAnimatedTiles; }
-namespace D2Common::Drlg::DrlgAnim { constexpr auto d2lua_ov_5253 = &DRLGROOMTILE_AllocAnimTiles; }
-namespace D2Common::Drlg::DrlgAnim { constexpr auto d2lua_ov_5254 = &DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0; }
-namespace D2Common::Drlg::DrlgAnim { constexpr auto d2lua_ov_5255 = &DRLGPRESET_MapTileType; }
+namespace D2Common::Drlg::DrlgAnim { constexpr auto d2lua_ov_5232 = &DRLGROOMTILE_CountAnimTilesFromGrid; }
+namespace D2Common::Drlg::DrlgAnim { constexpr auto d2lua_ov_5233 = &AnimateTile; }
+namespace D2Common::Drlg::DrlgAnim { constexpr auto d2lua_ov_5234 = static_cast<void (__fastcall *)(D2RoomExStrc *)>(&AnimateTiles); }
+namespace D2Common::Drlg::DrlgAnim { constexpr auto d2lua_ov_5235 = &DRLGANIM_AllocAnimatedTiles; }
+namespace D2Common::Drlg::DrlgAnim { constexpr auto d2lua_ov_5236 = &DRLGROOMTILE_AllocAnimTiles; }
+namespace D2Common::Drlg::DrlgAnim { constexpr auto d2lua_ov_5237 = &DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0; }
+namespace D2Common::Drlg::DrlgAnim { constexpr auto d2lua_ov_5238 = &DRLGPRESET_MapTileType; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgAnim.DRLGROOMTILE_CountAnimTilesFromGrid", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5249, "vpppnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgAnim.AnimateTile", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5250, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgAnim.AnimateTiles", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5251, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgAnim.DRLGANIM_AllocAnimatedTiles", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5252, "vppnpn");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgAnim.DRLGROOMTILE_AllocAnimTiles", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5253, "vpnpnpnp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgAnim.DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5254, "nn");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgAnim.DRLGPRESET_MapTileType", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5255, "nn");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgAnim.DRLGROOMTILE_CountAnimTilesFromGrid", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5232, "vpppnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgAnim.AnimateTile", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5233, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgAnim.AnimateTiles", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5234, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgAnim.DRLGANIM_AllocAnimatedTiles", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5235, "vppnpn");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgAnim.DRLGROOMTILE_AllocAnimTiles", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5236, "vpnpnpnp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgAnim.DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5237, "nn");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgAnim.DRLGPRESET_MapTileType", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5238, "nn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5249, "D2Common.Drlg.DrlgAnim.DRLGROOMTILE_CountAnimTilesFromGrid", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5249, 6, "vpppnnn", "D2RoomExStrc|D2DrlgGridStrc|D2DrlgGridStrc"),
-    D2LUA_OV(5250, "D2Common.Drlg.DrlgAnim.AnimateTile", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5250, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5251, "D2Common.Drlg.DrlgAnim.AnimateTiles", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5251, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5252, "D2Common.Drlg.DrlgAnim.DRLGANIM_AllocAnimatedTiles", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5252, 6, "vppnpn", "D2DrlgGridStrc|D2RoomExStrc|D2DrlgTileDataStrc"),
-    D2LUA_OV(5253, "D2Common.Drlg.DrlgAnim.DRLGROOMTILE_AllocAnimTiles", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5253, 6, "vpnpnpnp", "D2RoomExStrc|D2DrlgGridStrc|D2DrlgGridStrc|D2DrlgGridStrc"),
-    D2LUA_OV(5254, "D2Common.Drlg.DrlgAnim.DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5254, 6, "nn", ""),
-    D2LUA_OV(5255, "D2Common.Drlg.DrlgAnim.DRLGPRESET_MapTileType", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5255, 6, "nn", ""),
+    D2LUA_OV(5232, "D2Common.Drlg.DrlgAnim.DRLGROOMTILE_CountAnimTilesFromGrid", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5232, 6, "vpppnnn", "D2RoomExStrc|D2DrlgGridStrc|D2DrlgGridStrc"),
+    D2LUA_OV(5233, "D2Common.Drlg.DrlgAnim.AnimateTile", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5233, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5234, "D2Common.Drlg.DrlgAnim.AnimateTiles", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5234, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5235, "D2Common.Drlg.DrlgAnim.DRLGANIM_AllocAnimatedTiles", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5235, 6, "vppnpn", "D2DrlgGridStrc|D2RoomExStrc|D2DrlgTileDataStrc"),
+    D2LUA_OV(5236, "D2Common.Drlg.DrlgAnim.DRLGROOMTILE_AllocAnimTiles", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5236, 6, "vpnpnpnp", "D2RoomExStrc|D2DrlgGridStrc|D2DrlgGridStrc|D2DrlgGridStrc"),
+    D2LUA_OV(5237, "D2Common.Drlg.DrlgAnim.DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5237, 6, "nn", ""),
+    D2LUA_OV(5238, "D2Common.Drlg.DrlgAnim.DRLGPRESET_MapTileType", ::D2Common::Drlg::DrlgAnim::d2lua_ov_5238, 6, "nn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_DrlgAnim = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

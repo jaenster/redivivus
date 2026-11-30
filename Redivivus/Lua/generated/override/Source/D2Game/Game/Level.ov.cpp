@@ -4,54 +4,54 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7487 = &DispatchUnitUpdate; }
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7488 = &SendRoomUnitUpdates; }
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7489 = &SendAdjacentRoomUpdates; }
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7490 = &GAME_SendRemoveObjectsForAdjacentRooms; }
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7491 = &CLIENT_RevealRoomAndSendUnits; }
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7492 = &RoomClearForClientAndHideMap; }
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7493 = &CLIENT_RemoveFromAdjacentRooms; }
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7494 = &TellClientToLoadAct; }
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7495 = &InitDrlgAct; }
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7496 = &CLIENT_WarpToAct; }
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7497 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, eD2LevelId, int32_t)>(&InitLevel); }
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7498 = &EnsureDrlgActLoaded; }
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7499 = static_cast<void (__fastcall *)(::SGAMEDATA *)>(&FreeAllUnits); }
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7500 = &ProcessUnitUpdateFlags; }
-namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7501 = &LEVEL_CountRoomsInAct; }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7470 = &DispatchUnitUpdate; }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7471 = &SendRoomUnitUpdates; }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7472 = &SendAdjacentRoomUpdates; }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7473 = &GAME_SendRemoveObjectsForAdjacentRooms; }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7474 = &CLIENT_RevealRoomAndSendUnits; }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7475 = &RoomClearForClientAndHideMap; }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7476 = &CLIENT_RemoveFromAdjacentRooms; }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7477 = &TellClientToLoadAct; }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7478 = &InitDrlgAct; }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7479 = &CLIENT_WarpToAct; }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7480 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, eD2LevelId, int32_t)>(&InitLevel); }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7481 = &EnsureDrlgActLoaded; }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7482 = static_cast<void (__fastcall *)(::SGAMEDATA *)>(&FreeAllUnits); }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7483 = &ProcessUnitUpdateFlags; }
+namespace D2Game::GAME::Level { constexpr auto d2lua_ov_7484 = &LEVEL_CountRoomsInAct; }
 
-D2LUA_OV_CHECK("D2Game.GAME.Level.DispatchUnitUpdate", ::D2Game::GAME::Level::d2lua_ov_7487, "vppw");
-D2LUA_OV_CHECK("D2Game.GAME.Level.SendRoomUnitUpdates", ::D2Game::GAME::Level::d2lua_ov_7488, "vppp");
-D2LUA_OV_CHECK("D2Game.GAME.Level.SendAdjacentRoomUpdates", ::D2Game::GAME::Level::d2lua_ov_7489, "vppp");
-D2LUA_OV_CHECK("D2Game.GAME.Level.GAME_SendRemoveObjectsForAdjacentRooms", ::D2Game::GAME::Level::d2lua_ov_7490, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Level.CLIENT_RevealRoomAndSendUnits", ::D2Game::GAME::Level::d2lua_ov_7491, "vppp");
-D2LUA_OV_CHECK("D2Game.GAME.Level.RoomClearForClientAndHideMap", ::D2Game::GAME::Level::d2lua_ov_7492, "vppp");
-D2LUA_OV_CHECK("D2Game.GAME.Level.CLIENT_RemoveFromAdjacentRooms", ::D2Game::GAME::Level::d2lua_ov_7493, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Level.TellClientToLoadAct", ::D2Game::GAME::Level::d2lua_ov_7494, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Level.InitDrlgAct", ::D2Game::GAME::Level::d2lua_ov_7495, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Level.CLIENT_WarpToAct", ::D2Game::GAME::Level::d2lua_ov_7496, "vppnn");
-D2LUA_OV_CHECK("D2Game.GAME.Level.InitLevel", ::D2Game::GAME::Level::d2lua_ov_7497, "vpwnn");
-D2LUA_OV_CHECK("D2Game.GAME.Level.EnsureDrlgActLoaded", ::D2Game::GAME::Level::d2lua_ov_7498, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Level.FreeAllUnits", ::D2Game::GAME::Level::d2lua_ov_7499, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Level.ProcessUnitUpdateFlags", ::D2Game::GAME::Level::d2lua_ov_7500, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Level.LEVEL_CountRoomsInAct", ::D2Game::GAME::Level::d2lua_ov_7501, "npn");
+D2LUA_OV_CHECK("D2Game.GAME.Level.DispatchUnitUpdate", ::D2Game::GAME::Level::d2lua_ov_7470, "vppw");
+D2LUA_OV_CHECK("D2Game.GAME.Level.SendRoomUnitUpdates", ::D2Game::GAME::Level::d2lua_ov_7471, "vppp");
+D2LUA_OV_CHECK("D2Game.GAME.Level.SendAdjacentRoomUpdates", ::D2Game::GAME::Level::d2lua_ov_7472, "vppp");
+D2LUA_OV_CHECK("D2Game.GAME.Level.GAME_SendRemoveObjectsForAdjacentRooms", ::D2Game::GAME::Level::d2lua_ov_7473, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Level.CLIENT_RevealRoomAndSendUnits", ::D2Game::GAME::Level::d2lua_ov_7474, "vppp");
+D2LUA_OV_CHECK("D2Game.GAME.Level.RoomClearForClientAndHideMap", ::D2Game::GAME::Level::d2lua_ov_7475, "vppp");
+D2LUA_OV_CHECK("D2Game.GAME.Level.CLIENT_RemoveFromAdjacentRooms", ::D2Game::GAME::Level::d2lua_ov_7476, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Level.TellClientToLoadAct", ::D2Game::GAME::Level::d2lua_ov_7477, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Level.InitDrlgAct", ::D2Game::GAME::Level::d2lua_ov_7478, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Level.CLIENT_WarpToAct", ::D2Game::GAME::Level::d2lua_ov_7479, "vppnn");
+D2LUA_OV_CHECK("D2Game.GAME.Level.InitLevel", ::D2Game::GAME::Level::d2lua_ov_7480, "vpwnn");
+D2LUA_OV_CHECK("D2Game.GAME.Level.EnsureDrlgActLoaded", ::D2Game::GAME::Level::d2lua_ov_7481, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Level.FreeAllUnits", ::D2Game::GAME::Level::d2lua_ov_7482, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Level.ProcessUnitUpdateFlags", ::D2Game::GAME::Level::d2lua_ov_7483, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Level.LEVEL_CountRoomsInAct", ::D2Game::GAME::Level::d2lua_ov_7484, "npn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7487, "D2Game.GAME.Level.DispatchUnitUpdate", ::D2Game::GAME::Level::d2lua_ov_7487, 2, "vppw", "SGAMEDATA|D2ClientStrc|D2UnitStrc"),
-    D2LUA_OV(7488, "D2Game.GAME.Level.SendRoomUnitUpdates", ::D2Game::GAME::Level::d2lua_ov_7488, 2, "vppp", "SGAMEDATA|D2RoomStrc|D2ClientStrc"),
-    D2LUA_OV(7489, "D2Game.GAME.Level.SendAdjacentRoomUpdates", ::D2Game::GAME::Level::d2lua_ov_7489, 2, "vppp", "SGAMEDATA|D2RoomStrc|D2ClientStrc"),
-    D2LUA_OV(7490, "D2Game.GAME.Level.GAME_SendRemoveObjectsForAdjacentRooms", ::D2Game::GAME::Level::d2lua_ov_7490, 2, "vpp", "D2RoomStrc|D2ClientStrc"),
-    D2LUA_OV(7491, "D2Game.GAME.Level.CLIENT_RevealRoomAndSendUnits", ::D2Game::GAME::Level::d2lua_ov_7491, 2, "vppp", "SGAMEDATA|D2RoomStrc|D2ClientStrc"),
-    D2LUA_OV(7492, "D2Game.GAME.Level.RoomClearForClientAndHideMap", ::D2Game::GAME::Level::d2lua_ov_7492, 2, "vppp", "SGAMEDATA|D2RoomStrc|D2ClientStrc"),
-    D2LUA_OV(7493, "D2Game.GAME.Level.CLIENT_RemoveFromAdjacentRooms", ::D2Game::GAME::Level::d2lua_ov_7493, 2, "vpp", "D2RoomStrc|D2ClientStrc"),
-    D2LUA_OV(7494, "D2Game.GAME.Level.TellClientToLoadAct", ::D2Game::GAME::Level::d2lua_ov_7494, 2, "vpp", "SGAMEDATA|D2ClientStrc"),
-    D2LUA_OV(7495, "D2Game.GAME.Level.InitDrlgAct", ::D2Game::GAME::Level::d2lua_ov_7495, 2, "vpn", "SGAMEDATA"),
-    D2LUA_OV(7496, "D2Game.GAME.Level.CLIENT_WarpToAct", ::D2Game::GAME::Level::d2lua_ov_7496, 2, "vppnn", "SGAMEDATA|D2ClientStrc"),
-    D2LUA_OV(7497, "D2Game.GAME.Level.InitLevel", ::D2Game::GAME::Level::d2lua_ov_7497, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7498, "D2Game.GAME.Level.EnsureDrlgActLoaded", ::D2Game::GAME::Level::d2lua_ov_7498, 2, "vpn", "SGAMEDATA"),
-    D2LUA_OV(7499, "D2Game.GAME.Level.FreeAllUnits", ::D2Game::GAME::Level::d2lua_ov_7499, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(7500, "D2Game.GAME.Level.ProcessUnitUpdateFlags", ::D2Game::GAME::Level::d2lua_ov_7500, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(7501, "D2Game.GAME.Level.LEVEL_CountRoomsInAct", ::D2Game::GAME::Level::d2lua_ov_7501, 2, "npn", "SGAMEDATA"),
+    D2LUA_OV(7470, "D2Game.GAME.Level.DispatchUnitUpdate", ::D2Game::GAME::Level::d2lua_ov_7470, 2, "vppw", "SGAMEDATA|D2ClientStrc|D2UnitStrc"),
+    D2LUA_OV(7471, "D2Game.GAME.Level.SendRoomUnitUpdates", ::D2Game::GAME::Level::d2lua_ov_7471, 2, "vppp", "SGAMEDATA|D2RoomStrc|D2ClientStrc"),
+    D2LUA_OV(7472, "D2Game.GAME.Level.SendAdjacentRoomUpdates", ::D2Game::GAME::Level::d2lua_ov_7472, 2, "vppp", "SGAMEDATA|D2RoomStrc|D2ClientStrc"),
+    D2LUA_OV(7473, "D2Game.GAME.Level.GAME_SendRemoveObjectsForAdjacentRooms", ::D2Game::GAME::Level::d2lua_ov_7473, 2, "vpp", "D2RoomStrc|D2ClientStrc"),
+    D2LUA_OV(7474, "D2Game.GAME.Level.CLIENT_RevealRoomAndSendUnits", ::D2Game::GAME::Level::d2lua_ov_7474, 2, "vppp", "SGAMEDATA|D2RoomStrc|D2ClientStrc"),
+    D2LUA_OV(7475, "D2Game.GAME.Level.RoomClearForClientAndHideMap", ::D2Game::GAME::Level::d2lua_ov_7475, 2, "vppp", "SGAMEDATA|D2RoomStrc|D2ClientStrc"),
+    D2LUA_OV(7476, "D2Game.GAME.Level.CLIENT_RemoveFromAdjacentRooms", ::D2Game::GAME::Level::d2lua_ov_7476, 2, "vpp", "D2RoomStrc|D2ClientStrc"),
+    D2LUA_OV(7477, "D2Game.GAME.Level.TellClientToLoadAct", ::D2Game::GAME::Level::d2lua_ov_7477, 2, "vpp", "SGAMEDATA|D2ClientStrc"),
+    D2LUA_OV(7478, "D2Game.GAME.Level.InitDrlgAct", ::D2Game::GAME::Level::d2lua_ov_7478, 2, "vpn", "SGAMEDATA"),
+    D2LUA_OV(7479, "D2Game.GAME.Level.CLIENT_WarpToAct", ::D2Game::GAME::Level::d2lua_ov_7479, 2, "vppnn", "SGAMEDATA|D2ClientStrc"),
+    D2LUA_OV(7480, "D2Game.GAME.Level.InitLevel", ::D2Game::GAME::Level::d2lua_ov_7480, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7481, "D2Game.GAME.Level.EnsureDrlgActLoaded", ::D2Game::GAME::Level::d2lua_ov_7481, 2, "vpn", "SGAMEDATA"),
+    D2LUA_OV(7482, "D2Game.GAME.Level.FreeAllUnits", ::D2Game::GAME::Level::d2lua_ov_7482, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(7483, "D2Game.GAME.Level.ProcessUnitUpdateFlags", ::D2Game::GAME::Level::d2lua_ov_7483, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(7484, "D2Game.GAME.Level.LEVEL_CountRoomsInAct", ::D2Game::GAME::Level::d2lua_ov_7484, 2, "npn", "SGAMEDATA"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Game_Level = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "Destructor",
+      "name": "~ButtonImplementationClass",
       "address": "004babf0",
       "lines": [
         {
@@ -41,7 +41,7 @@
           "address": "004babf0"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementationClass",
       "calledFunctions": [
         "Destructor"
       ],
@@ -403,7 +403,7 @@
       ]
     },
     {
-      "name": "Constructor",
+      "name": "ButtonImplementationClass",
       "address": "004baf20",
       "lines": [
         {
@@ -411,7 +411,7 @@
           "address": "004baf20"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementationClass",
       "calledFunctions": [
         "Constructor",
         "memset",
@@ -520,6 +520,28 @@
           "ECX:4 (auto)"
         ]
       ]
+    },
+    {
+      "name": "_unwindfunclet$??0ButtonImplementationClass@@QAE@HHHP6AHXZ@Z$0",
+      "address": "006ca0d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca0d0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??0ButtonImplementationClass@@QAE@HHHP6AHXZ@Z",
+      "address": "006ca0d8",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca0d8"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }

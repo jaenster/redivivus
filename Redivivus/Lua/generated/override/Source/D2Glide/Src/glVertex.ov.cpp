@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11538 = &RENDERER_GLIDE_AllocLightingTable; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11539 = &RENDERER_GLIDE_FreeLightingTable; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11521 = &RENDERER_GLIDE_AllocLightingTable; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11522 = &RENDERER_GLIDE_FreeLightingTable; }
 
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11538, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_FreeLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11539, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11521, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_FreeLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11522, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11538, "D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11538, 4, "v", ""),
-    D2LUA_OV(11539, "D2Glide.Renderer.Glide.RENDERER_GLIDE_FreeLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11539, 4, "v", ""),
+    D2LUA_OV(11521, "D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11521, 4, "v", ""),
+    D2LUA_OV(11522, "D2Glide.Renderer.Glide.RENDERER_GLIDE_FreeLightingTable", ::D2Glide::Renderer::Glide::d2lua_ov_11522, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Glide_Src_glVertex = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

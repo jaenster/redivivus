@@ -117,8 +117,9 @@
 #include "Source/Storm/Storm.globals.h"
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Client/UI/UIWidgetClasses.h"
+#include <new>
 #include "Source/D2Client/UI/Dialog.h"
-#include "Source/D2Client/UI/Spinner.h"
 #include "Source/D2Client/UI/Spinner/SpinnerImplementation.h"
 #include "Source/D2Client/UI/UIWidget.h"
 #include "Source/Fog/Debug.h"
@@ -145,7 +146,7 @@ void __fastcall Destructor(::SpinnerWrapper * pThis, int) {
         pThis->pVtable = (SpinnerWrapperVtable*)(void*)SpinnerWrapper::vftable;
       }
       __forceinline ~EhState0() {
-        vc8_thiscall(UI::Destructor)((::UIWidget*)pThis);
+        ((UIWidgetBase*)pThis)->~UIWidgetBase();
       }
     };
     EhState0 eh0(pThis);
@@ -236,30 +237,22 @@ int __fastcall GetRepeatDelta(::SpinnerWrapper * pThis, int, int nUnused) {
     return nRepeatDelta;
 }
 
-// 1.14d mac: 000eea18 D2Client::UI::Spinner::SpinnerWrapper::Constructor
-::SpinnerWrapper * __fastcall Constructor(::SpinnerWrapper * pThis, int, int nPosX, int nPosY, BOOL bHorizontal, fpSpinnerRepeatAction pfnRepeatAction) {
-    pfnEHHandlerRoutine puExcHandler = SehHandler_6ca203; // steer-ok: generated form, kept as emitted
-    void* pExcList = ExceptionList;
-    uint32_t nExcState = 0;
-    ExceptionList = &pExcList;
-    pThis->pVtable = (SpinnerWrapperVtable*)(void*)SpinnerWrapper::vftable;
-    ::SpinnerImplementation* ppSpinner = (::SpinnerImplementation*)Storm::Source::SMem::SMemAlloc(sizeof(::SpinnerImplementation), "new", -1, 0);
-    nExcState = (uint32_t)((uint32_t)((uint32_t)nExcState >> 8 & 0xffffffu) << 8 | (uint32_t)(uint8_t)1);
-    if (ppSpinner) {
-      ppSpinner = vc8_thiscall(SpinnerImplementation::Constructor)(ppSpinner, nPosX, nPosY, bHorizontal, pfnRepeatAction);
-    } else {
-      ppSpinner = 0;
-    }
+}}}} // namespace D2Client::UI::Spinner::SpinnerWrapper
 
-    pThis->pImplementation = ppSpinner;
-    ExceptionList = pExcList;
-    return pThis;
+static_assert(sizeof(void*) != 4 || sizeof(SpinnerWrapperClass) == sizeof(::SpinnerWrapper), "SpinnerWrapperClass is ::SpinnerWrapper");
+
+// 1.14d mac: 000eea18 D2Client::UI::Spinner::SpinnerWrapper::Constructor
+SpinnerWrapperClass::SpinnerWrapperClass(int nPosX, int nPosY, BOOL bHorizontal, void (*pfnRepeatAction)()) {
+    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Spinner::SpinnerWrapper::vftable;
+    pImplementation = (::SpinnerImplementation*)new SpinnerImplementationClass(nPosX, nPosY, bHorizontal, pfnRepeatAction);
 }
+
+namespace D2Client { namespace UI { namespace Spinner { namespace SpinnerWrapper {
 
 #if !defined(_WIN32) && D2_OS_MAC
 // 1.14d mac: 000eea0e
 void SPINNER_ConstructWrapper(::SpinnerWrapper * pSpinner, int nPosX, int nPosY, BOOL bHorizontal, fpSpinnerRepeatAction pfnRepeatAction) {
-    vc8_thiscall(Constructor)(pSpinner, nPosX, nPosY, bHorizontal, pfnRepeatAction);
+    ::new (pSpinner) SpinnerWrapperClass(nPosX, nPosY, bHorizontal, pfnRepeatAction);
 }
 #endif
 

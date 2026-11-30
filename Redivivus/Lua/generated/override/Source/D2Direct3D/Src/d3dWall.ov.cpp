@@ -4,84 +4,84 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7228 = static_cast<void (__fastcall *)(POINT *, BYTE, BYTE)>(&DrawSolidSquare); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7229 = &ClearScreen; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7230 = &RENDERER_D3D_CalculateViewportRect; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7231 = &RENDERER_D3D_InitPerspectiveVertexBuffer; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7232 = &RENDERER_D3D_BuildShadowTileVertices; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7233 = &RENDERER_D3D_RenderShadowTileWithPerspective; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7234 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int, int, int, int)>(&DrawShadowTile); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7235 = &RENDERER_D3D_BuildWallTileVerticesNoPerspective; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7236 = &RENDERER_D3D_RenderWallTileWithPerspective; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7237 = &RENDERER_D3D_DrawTransparentWallTile; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7238 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int, int, D2GfxLightStrc *, int, BYTE)>(&DrawTransWallTile); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7239 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int, int, D2GfxLightStrc *, int)>(&DrawWallTile); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7240 = &RENDERER_D3D_InitGroundTileCache; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7241 = &RENDERER_D3D_ReleaseGroundTileCache; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7242 = static_cast<void (__fastcall *)(D2TileLibraryEntryStrc *, D2GfxLightExStrc *, int, int, int, int, uint32_t, int, void *)>(&DrawGroundTile); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7243 = &RENDERER_D3D_InitLightingTable; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7244 = &SetGlobalLight; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7245 = &RENDERER_D3D_ApplyShadowTextureCoords; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7246 = &RENDERER_D3D_SetTextureStageColor; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7247 = &RENDERER_D3D_InitPerspectiveTransformTable; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7248 = &RENDERER_D3D_IsPerspectiveEnabled; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7249 = static_cast<void (__fastcall *)(int, int)>(&SetPerspectiveScale); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7250 = static_cast<void (__fastcall *)(int, int, int, int *, int *)>(&AdjustPerspectivePosition); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7251 = static_cast<void (__fastcall *)(int, int, int, int *, int *, BOOL)>(&PerspectiveScalePosition); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7252 = &SetDefaultPerspectiveFactor; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7211 = static_cast<void (__fastcall *)(POINT *, BYTE, BYTE)>(&DrawSolidSquare); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7212 = &ClearScreen; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7213 = &RENDERER_D3D_CalculateViewportRect; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7214 = &RENDERER_D3D_InitPerspectiveVertexBuffer; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7215 = &RENDERER_D3D_BuildShadowTileVertices; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7216 = &RENDERER_D3D_RenderShadowTileWithPerspective; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7217 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int, int, int, int)>(&DrawShadowTile); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7218 = &RENDERER_D3D_BuildWallTileVerticesNoPerspective; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7219 = &RENDERER_D3D_RenderWallTileWithPerspective; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7220 = &RENDERER_D3D_DrawTransparentWallTile; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7221 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int, int, D2GfxLightStrc *, int, BYTE)>(&DrawTransWallTile); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7222 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int, int, D2GfxLightStrc *, int)>(&DrawWallTile); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7223 = &RENDERER_D3D_InitGroundTileCache; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7224 = &RENDERER_D3D_ReleaseGroundTileCache; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7225 = static_cast<void (__fastcall *)(D2TileLibraryEntryStrc *, D2GfxLightExStrc *, int, int, int, int, uint32_t, int, void *)>(&DrawGroundTile); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7226 = &RENDERER_D3D_InitLightingTable; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7227 = &SetGlobalLight; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7228 = &RENDERER_D3D_ApplyShadowTextureCoords; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7229 = &RENDERER_D3D_SetTextureStageColor; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7230 = &RENDERER_D3D_InitPerspectiveTransformTable; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7231 = &RENDERER_D3D_IsPerspectiveEnabled; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7232 = static_cast<void (__fastcall *)(int, int)>(&SetPerspectiveScale); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7233 = static_cast<void (__fastcall *)(int, int, int, int *, int *)>(&AdjustPerspectivePosition); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7234 = static_cast<void (__fastcall *)(int, int, int, int *, int *, BOOL)>(&PerspectiveScalePosition); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7235 = &SetDefaultPerspectiveFactor; }
 
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawSolidSquare", ::D2Direct3D::Renderer::d2lua_ov_7228, "vpnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.ClearScreen", ::D2Direct3D::Renderer::d2lua_ov_7229, "vn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_CalculateViewportRect", ::D2Direct3D::Renderer::d2lua_ov_7230, "vpnpn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitPerspectiveVertexBuffer", ::D2Direct3D::Renderer::d2lua_ov_7231, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_BuildShadowTileVertices", ::D2Direct3D::Renderer::d2lua_ov_7232, "npnnnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_RenderShadowTileWithPerspective", ::D2Direct3D::Renderer::d2lua_ov_7233, "npnnnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawShadowTile", ::D2Direct3D::Renderer::d2lua_ov_7234, "npnnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_BuildWallTileVerticesNoPerspective", ::D2Direct3D::Renderer::d2lua_ov_7235, "nnpnnpn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_RenderWallTileWithPerspective", ::D2Direct3D::Renderer::d2lua_ov_7236, "nnpnnpn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_DrawTransparentWallTile", ::D2Direct3D::Renderer::d2lua_ov_7237, "npnnnnp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawTransWallTile", ::D2Direct3D::Renderer::d2lua_ov_7238, "npnnpnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawWallTile", ::D2Direct3D::Renderer::d2lua_ov_7239, "npnnpn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitGroundTileCache", ::D2Direct3D::Renderer::d2lua_ov_7240, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ReleaseGroundTileCache", ::D2Direct3D::Renderer::d2lua_ov_7241, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawGroundTile", ::D2Direct3D::Renderer::d2lua_ov_7242, "vppnnnnnnp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitLightingTable", ::D2Direct3D::Renderer::d2lua_ov_7243, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.SetGlobalLight", ::D2Direct3D::Renderer::d2lua_ov_7244, "vnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ApplyShadowTextureCoords", ::D2Direct3D::Renderer::d2lua_ov_7245, "vpnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_SetTextureStageColor", ::D2Direct3D::Renderer::d2lua_ov_7246, "vpnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitPerspectiveTransformTable", ::D2Direct3D::Renderer::d2lua_ov_7247, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_IsPerspectiveEnabled", ::D2Direct3D::Renderer::d2lua_ov_7248, "n");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.SetPerspectiveScale", ::D2Direct3D::Renderer::d2lua_ov_7249, "vnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.AdjustPerspectivePosition", ::D2Direct3D::Renderer::d2lua_ov_7250, "vnnnpp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.PerspectiveScalePosition", ::D2Direct3D::Renderer::d2lua_ov_7251, "vnnnppn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.SetDefaultPerspectiveFactor", ::D2Direct3D::Renderer::d2lua_ov_7252, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawSolidSquare", ::D2Direct3D::Renderer::d2lua_ov_7211, "vpnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.ClearScreen", ::D2Direct3D::Renderer::d2lua_ov_7212, "vn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_CalculateViewportRect", ::D2Direct3D::Renderer::d2lua_ov_7213, "vpnpn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitPerspectiveVertexBuffer", ::D2Direct3D::Renderer::d2lua_ov_7214, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_BuildShadowTileVertices", ::D2Direct3D::Renderer::d2lua_ov_7215, "npnnnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_RenderShadowTileWithPerspective", ::D2Direct3D::Renderer::d2lua_ov_7216, "npnnnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawShadowTile", ::D2Direct3D::Renderer::d2lua_ov_7217, "npnnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_BuildWallTileVerticesNoPerspective", ::D2Direct3D::Renderer::d2lua_ov_7218, "nnpnnpn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_RenderWallTileWithPerspective", ::D2Direct3D::Renderer::d2lua_ov_7219, "nnpnnpn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_DrawTransparentWallTile", ::D2Direct3D::Renderer::d2lua_ov_7220, "npnnnnp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawTransWallTile", ::D2Direct3D::Renderer::d2lua_ov_7221, "npnnpnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawWallTile", ::D2Direct3D::Renderer::d2lua_ov_7222, "npnnpn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitGroundTileCache", ::D2Direct3D::Renderer::d2lua_ov_7223, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ReleaseGroundTileCache", ::D2Direct3D::Renderer::d2lua_ov_7224, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawGroundTile", ::D2Direct3D::Renderer::d2lua_ov_7225, "vppnnnnnnp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitLightingTable", ::D2Direct3D::Renderer::d2lua_ov_7226, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.SetGlobalLight", ::D2Direct3D::Renderer::d2lua_ov_7227, "vnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ApplyShadowTextureCoords", ::D2Direct3D::Renderer::d2lua_ov_7228, "vpnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_SetTextureStageColor", ::D2Direct3D::Renderer::d2lua_ov_7229, "vpnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitPerspectiveTransformTable", ::D2Direct3D::Renderer::d2lua_ov_7230, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_IsPerspectiveEnabled", ::D2Direct3D::Renderer::d2lua_ov_7231, "n");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.SetPerspectiveScale", ::D2Direct3D::Renderer::d2lua_ov_7232, "vnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.AdjustPerspectivePosition", ::D2Direct3D::Renderer::d2lua_ov_7233, "vnnnpp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.PerspectiveScalePosition", ::D2Direct3D::Renderer::d2lua_ov_7234, "vnnnppn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.SetDefaultPerspectiveFactor", ::D2Direct3D::Renderer::d2lua_ov_7235, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7228, "D2Direct3D.Renderer.DrawSolidSquare", ::D2Direct3D::Renderer::d2lua_ov_7228, 4, "vpnn", "POINT"),
-    D2LUA_OV(7229, "D2Direct3D.Renderer.ClearScreen", ::D2Direct3D::Renderer::d2lua_ov_7229, 4, "vn", ""),
-    D2LUA_OV(7230, "D2Direct3D.Renderer.RENDERER_D3D_CalculateViewportRect", ::D2Direct3D::Renderer::d2lua_ov_7230, 4, "vpnpn", "RECT|int"),
-    D2LUA_OV(7231, "D2Direct3D.Renderer.RENDERER_D3D_InitPerspectiveVertexBuffer", ::D2Direct3D::Renderer::d2lua_ov_7231, 4, "v", ""),
-    D2LUA_OV(7232, "D2Direct3D.Renderer.RENDERER_D3D_BuildShadowTileVertices", ::D2Direct3D::Renderer::d2lua_ov_7232, 4, "npnnnnn", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(7233, "D2Direct3D.Renderer.RENDERER_D3D_RenderShadowTileWithPerspective", ::D2Direct3D::Renderer::d2lua_ov_7233, 4, "npnnnnn", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(7234, "D2Direct3D.Renderer.DrawShadowTile", ::D2Direct3D::Renderer::d2lua_ov_7234, 4, "npnnnn", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(7235, "D2Direct3D.Renderer.RENDERER_D3D_BuildWallTileVerticesNoPerspective", ::D2Direct3D::Renderer::d2lua_ov_7235, 4, "nnpnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(7236, "D2Direct3D.Renderer.RENDERER_D3D_RenderWallTileWithPerspective", ::D2Direct3D::Renderer::d2lua_ov_7236, 4, "nnpnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(7237, "D2Direct3D.Renderer.RENDERER_D3D_DrawTransparentWallTile", ::D2Direct3D::Renderer::d2lua_ov_7237, 4, "npnnnnp", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(7238, "D2Direct3D.Renderer.DrawTransWallTile", ::D2Direct3D::Renderer::d2lua_ov_7238, 4, "npnnpnn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(7239, "D2Direct3D.Renderer.DrawWallTile", ::D2Direct3D::Renderer::d2lua_ov_7239, 4, "npnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(7240, "D2Direct3D.Renderer.RENDERER_D3D_InitGroundTileCache", ::D2Direct3D::Renderer::d2lua_ov_7240, 4, "v", ""),
-    D2LUA_OV(7241, "D2Direct3D.Renderer.RENDERER_D3D_ReleaseGroundTileCache", ::D2Direct3D::Renderer::d2lua_ov_7241, 4, "v", ""),
-    D2LUA_OV(7242, "D2Direct3D.Renderer.DrawGroundTile", ::D2Direct3D::Renderer::d2lua_ov_7242, 4, "vppnnnnnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc|void"),
-    D2LUA_OV(7243, "D2Direct3D.Renderer.RENDERER_D3D_InitLightingTable", ::D2Direct3D::Renderer::d2lua_ov_7243, 4, "v", ""),
-    D2LUA_OV(7244, "D2Direct3D.Renderer.SetGlobalLight", ::D2Direct3D::Renderer::d2lua_ov_7244, 4, "vnnn", ""),
-    D2LUA_OV(7245, "D2Direct3D.Renderer.RENDERER_D3D_ApplyShadowTextureCoords", ::D2Direct3D::Renderer::d2lua_ov_7245, 4, "vpnn", "D2D3DVertexStrc"),
-    D2LUA_OV(7246, "D2Direct3D.Renderer.RENDERER_D3D_SetTextureStageColor", ::D2Direct3D::Renderer::d2lua_ov_7246, 4, "vpnn", "D2D3DVertexStrc"),
-    D2LUA_OV(7247, "D2Direct3D.Renderer.RENDERER_D3D_InitPerspectiveTransformTable", ::D2Direct3D::Renderer::d2lua_ov_7247, 4, "v", ""),
-    D2LUA_OV(7248, "D2Direct3D.Renderer.RENDERER_D3D_IsPerspectiveEnabled", ::D2Direct3D::Renderer::d2lua_ov_7248, 4, "n", ""),
-    D2LUA_OV(7249, "D2Direct3D.Renderer.SetPerspectiveScale", ::D2Direct3D::Renderer::d2lua_ov_7249, 4, "vnn", ""),
-    D2LUA_OV(7250, "D2Direct3D.Renderer.AdjustPerspectivePosition", ::D2Direct3D::Renderer::d2lua_ov_7250, 4, "vnnnpp", "int|int"),
-    D2LUA_OV(7251, "D2Direct3D.Renderer.PerspectiveScalePosition", ::D2Direct3D::Renderer::d2lua_ov_7251, 4, "vnnnppn", "int|int"),
-    D2LUA_OV(7252, "D2Direct3D.Renderer.SetDefaultPerspectiveFactor", ::D2Direct3D::Renderer::d2lua_ov_7252, 4, "v", ""),
+    D2LUA_OV(7211, "D2Direct3D.Renderer.DrawSolidSquare", ::D2Direct3D::Renderer::d2lua_ov_7211, 4, "vpnn", "POINT"),
+    D2LUA_OV(7212, "D2Direct3D.Renderer.ClearScreen", ::D2Direct3D::Renderer::d2lua_ov_7212, 4, "vn", ""),
+    D2LUA_OV(7213, "D2Direct3D.Renderer.RENDERER_D3D_CalculateViewportRect", ::D2Direct3D::Renderer::d2lua_ov_7213, 4, "vpnpn", "RECT|int"),
+    D2LUA_OV(7214, "D2Direct3D.Renderer.RENDERER_D3D_InitPerspectiveVertexBuffer", ::D2Direct3D::Renderer::d2lua_ov_7214, 4, "v", ""),
+    D2LUA_OV(7215, "D2Direct3D.Renderer.RENDERER_D3D_BuildShadowTileVertices", ::D2Direct3D::Renderer::d2lua_ov_7215, 4, "npnnnnn", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(7216, "D2Direct3D.Renderer.RENDERER_D3D_RenderShadowTileWithPerspective", ::D2Direct3D::Renderer::d2lua_ov_7216, 4, "npnnnnn", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(7217, "D2Direct3D.Renderer.DrawShadowTile", ::D2Direct3D::Renderer::d2lua_ov_7217, 4, "npnnnn", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(7218, "D2Direct3D.Renderer.RENDERER_D3D_BuildWallTileVerticesNoPerspective", ::D2Direct3D::Renderer::d2lua_ov_7218, 4, "nnpnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(7219, "D2Direct3D.Renderer.RENDERER_D3D_RenderWallTileWithPerspective", ::D2Direct3D::Renderer::d2lua_ov_7219, 4, "nnpnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(7220, "D2Direct3D.Renderer.RENDERER_D3D_DrawTransparentWallTile", ::D2Direct3D::Renderer::d2lua_ov_7220, 4, "npnnnnp", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(7221, "D2Direct3D.Renderer.DrawTransWallTile", ::D2Direct3D::Renderer::d2lua_ov_7221, 4, "npnnpnn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(7222, "D2Direct3D.Renderer.DrawWallTile", ::D2Direct3D::Renderer::d2lua_ov_7222, 4, "npnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(7223, "D2Direct3D.Renderer.RENDERER_D3D_InitGroundTileCache", ::D2Direct3D::Renderer::d2lua_ov_7223, 4, "v", ""),
+    D2LUA_OV(7224, "D2Direct3D.Renderer.RENDERER_D3D_ReleaseGroundTileCache", ::D2Direct3D::Renderer::d2lua_ov_7224, 4, "v", ""),
+    D2LUA_OV(7225, "D2Direct3D.Renderer.DrawGroundTile", ::D2Direct3D::Renderer::d2lua_ov_7225, 4, "vppnnnnnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc|void"),
+    D2LUA_OV(7226, "D2Direct3D.Renderer.RENDERER_D3D_InitLightingTable", ::D2Direct3D::Renderer::d2lua_ov_7226, 4, "v", ""),
+    D2LUA_OV(7227, "D2Direct3D.Renderer.SetGlobalLight", ::D2Direct3D::Renderer::d2lua_ov_7227, 4, "vnnn", ""),
+    D2LUA_OV(7228, "D2Direct3D.Renderer.RENDERER_D3D_ApplyShadowTextureCoords", ::D2Direct3D::Renderer::d2lua_ov_7228, 4, "vpnn", "D2D3DVertexStrc"),
+    D2LUA_OV(7229, "D2Direct3D.Renderer.RENDERER_D3D_SetTextureStageColor", ::D2Direct3D::Renderer::d2lua_ov_7229, 4, "vpnn", "D2D3DVertexStrc"),
+    D2LUA_OV(7230, "D2Direct3D.Renderer.RENDERER_D3D_InitPerspectiveTransformTable", ::D2Direct3D::Renderer::d2lua_ov_7230, 4, "v", ""),
+    D2LUA_OV(7231, "D2Direct3D.Renderer.RENDERER_D3D_IsPerspectiveEnabled", ::D2Direct3D::Renderer::d2lua_ov_7231, 4, "n", ""),
+    D2LUA_OV(7232, "D2Direct3D.Renderer.SetPerspectiveScale", ::D2Direct3D::Renderer::d2lua_ov_7232, 4, "vnn", ""),
+    D2LUA_OV(7233, "D2Direct3D.Renderer.AdjustPerspectivePosition", ::D2Direct3D::Renderer::d2lua_ov_7233, 4, "vnnnpp", "int|int"),
+    D2LUA_OV(7234, "D2Direct3D.Renderer.PerspectiveScalePosition", ::D2Direct3D::Renderer::d2lua_ov_7234, 4, "vnnnppn", "int|int"),
+    D2LUA_OV(7235, "D2Direct3D.Renderer.SetDefaultPerspectiveFactor", ::D2Direct3D::Renderer::d2lua_ov_7235, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Direct3D_Src_d3dWall = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

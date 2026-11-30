@@ -432,7 +432,7 @@
       ]
     },
     {
-      "name": "Constructor",
+      "name": "SpinnerImplementationClass",
       "address": "004bc340",
       "lines": [
         {
@@ -440,7 +440,7 @@
           "address": "004bc340"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementationClass",
       "calledFunctions": [
         "Constructor",
         "sprintf",
@@ -512,6 +512,28 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "_ehhandler$?Destructor@SpinnerImplementation@Spinner@UI@D2Client@@YIXPAU1@H@Z",
+      "address": "006ca198",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca198"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??0SpinnerImplementationClass@@QAE@HHHP6AXXZ@Z",
+      "address": "006ca1d8",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca1d8"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }

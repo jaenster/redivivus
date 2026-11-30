@@ -57,7 +57,6 @@ int __thiscall OnLeftArrow(::EditBoxImplementation * pThis, struct D2UIMouseMsgS
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __thiscall Destructor(::EditBoxImplementation * pThis);
 void __thiscall SetCharFilter(::EditBoxImplementation * pThis, fpUIWidgetCharFilter pfnCharFilter);
-::EditBoxImplementation * __thiscall Constructor(::EditBoxImplementation * pThis, int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, fpEditBoxOnEnter pfnOnEnter, int nFont);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::UI::Editbox::EditBoxImplementation

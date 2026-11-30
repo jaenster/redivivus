@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11521 = &GLSUBTILE_Initialize; }
-namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11522 = &GLSUBTILE_AppendNodeToTail; }
-namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11523 = &GLSUBTILE_RemoveNodeFromHead; }
-namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11524 = &GLSUBTILE_RemoveNodeByIndex; }
-namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11525 = &GLSUBTILE_AllocateNode; }
-namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11526 = &GLSUBTILE_PromoteNodeToMRU; }
-namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11527 = &GLSUBTILE_InvalidateByIndex; }
-namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11528 = &GLSUBTILE_Destroy; }
-namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11529 = &GLSUBTILE_EnsureCapacity; }
+namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11504 = &GLSUBTILE_Initialize; }
+namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11505 = &GLSUBTILE_AppendNodeToTail; }
+namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11506 = &GLSUBTILE_RemoveNodeFromHead; }
+namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11507 = &GLSUBTILE_RemoveNodeByIndex; }
+namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11508 = &GLSUBTILE_AllocateNode; }
+namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11509 = &GLSUBTILE_PromoteNodeToMRU; }
+namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11510 = &GLSUBTILE_InvalidateByIndex; }
+namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11511 = &GLSUBTILE_Destroy; }
+namespace D2Glide::glSubtileCache { constexpr auto d2lua_ov_11512 = &GLSUBTILE_EnsureCapacity; }
 
-D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_Initialize", ::D2Glide::glSubtileCache::d2lua_ov_11521, "npnnn");
-D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_AppendNodeToTail", ::D2Glide::glSubtileCache::d2lua_ov_11522, "vpp");
-D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_RemoveNodeFromHead", ::D2Glide::glSubtileCache::d2lua_ov_11523, "ppp");
-D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_RemoveNodeByIndex", ::D2Glide::glSubtileCache::d2lua_ov_11524, "ppn");
-D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_AllocateNode", ::D2Glide::glSubtileCache::d2lua_ov_11525, "np");
-D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_PromoteNodeToMRU", ::D2Glide::glSubtileCache::d2lua_ov_11526, "vpn");
-D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_InvalidateByIndex", ::D2Glide::glSubtileCache::d2lua_ov_11527, "vpn");
-D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_Destroy", ::D2Glide::glSubtileCache::d2lua_ov_11528, "vpn");
-D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_EnsureCapacity", ::D2Glide::glSubtileCache::d2lua_ov_11529, "np");
+D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_Initialize", ::D2Glide::glSubtileCache::d2lua_ov_11504, "npnnn");
+D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_AppendNodeToTail", ::D2Glide::glSubtileCache::d2lua_ov_11505, "vpp");
+D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_RemoveNodeFromHead", ::D2Glide::glSubtileCache::d2lua_ov_11506, "ppp");
+D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_RemoveNodeByIndex", ::D2Glide::glSubtileCache::d2lua_ov_11507, "ppn");
+D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_AllocateNode", ::D2Glide::glSubtileCache::d2lua_ov_11508, "np");
+D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_PromoteNodeToMRU", ::D2Glide::glSubtileCache::d2lua_ov_11509, "vpn");
+D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_InvalidateByIndex", ::D2Glide::glSubtileCache::d2lua_ov_11510, "vpn");
+D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_Destroy", ::D2Glide::glSubtileCache::d2lua_ov_11511, "vpn");
+D2LUA_OV_CHECK("D2Glide.glSubtileCache.GLSUBTILE_EnsureCapacity", ::D2Glide::glSubtileCache::d2lua_ov_11512, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11521, "D2Glide.glSubtileCache.GLSUBTILE_Initialize", ::D2Glide::glSubtileCache::d2lua_ov_11521, 4, "npnnn", "GlSubtileCacheStrc"),
-    D2LUA_OV(11522, "D2Glide.glSubtileCache.GLSUBTILE_AppendNodeToTail", ::D2Glide::glSubtileCache::d2lua_ov_11522, 4, "vpp", "GlSubtileCacheStrc|GlSubtileCacheNodeStrc"),
-    D2LUA_OV(11523, "D2Glide.glSubtileCache.GLSUBTILE_RemoveNodeFromHead", ::D2Glide::glSubtileCache::d2lua_ov_11523, 4, "ppp", "GlSubtileCacheNodeStrc|GlSubtileCacheNodeStrc|GlSubtileCacheStrc"),
-    D2LUA_OV(11524, "D2Glide.glSubtileCache.GLSUBTILE_RemoveNodeByIndex", ::D2Glide::glSubtileCache::d2lua_ov_11524, 4, "ppn", "GlSubtileCacheNodeStrc|GlSubtileCacheStrc"),
-    D2LUA_OV(11525, "D2Glide.glSubtileCache.GLSUBTILE_AllocateNode", ::D2Glide::glSubtileCache::d2lua_ov_11525, 4, "np", "GlSubtileCacheStrc"),
-    D2LUA_OV(11526, "D2Glide.glSubtileCache.GLSUBTILE_PromoteNodeToMRU", ::D2Glide::glSubtileCache::d2lua_ov_11526, 4, "vpn", "GlSubtileCacheStrc"),
-    D2LUA_OV(11527, "D2Glide.glSubtileCache.GLSUBTILE_InvalidateByIndex", ::D2Glide::glSubtileCache::d2lua_ov_11527, 4, "vpn", "GlSubtileCacheStrc"),
-    D2LUA_OV(11528, "D2Glide.glSubtileCache.GLSUBTILE_Destroy", ::D2Glide::glSubtileCache::d2lua_ov_11528, 4, "vpn", "GlSubtileCacheStrc"),
-    D2LUA_OV(11529, "D2Glide.glSubtileCache.GLSUBTILE_EnsureCapacity", ::D2Glide::glSubtileCache::d2lua_ov_11529, 4, "np", "GlSubtileCacheStrc"),
+    D2LUA_OV(11504, "D2Glide.glSubtileCache.GLSUBTILE_Initialize", ::D2Glide::glSubtileCache::d2lua_ov_11504, 4, "npnnn", "GlSubtileCacheStrc"),
+    D2LUA_OV(11505, "D2Glide.glSubtileCache.GLSUBTILE_AppendNodeToTail", ::D2Glide::glSubtileCache::d2lua_ov_11505, 4, "vpp", "GlSubtileCacheStrc|GlSubtileCacheNodeStrc"),
+    D2LUA_OV(11506, "D2Glide.glSubtileCache.GLSUBTILE_RemoveNodeFromHead", ::D2Glide::glSubtileCache::d2lua_ov_11506, 4, "ppp", "GlSubtileCacheNodeStrc|GlSubtileCacheNodeStrc|GlSubtileCacheStrc"),
+    D2LUA_OV(11507, "D2Glide.glSubtileCache.GLSUBTILE_RemoveNodeByIndex", ::D2Glide::glSubtileCache::d2lua_ov_11507, 4, "ppn", "GlSubtileCacheNodeStrc|GlSubtileCacheStrc"),
+    D2LUA_OV(11508, "D2Glide.glSubtileCache.GLSUBTILE_AllocateNode", ::D2Glide::glSubtileCache::d2lua_ov_11508, 4, "np", "GlSubtileCacheStrc"),
+    D2LUA_OV(11509, "D2Glide.glSubtileCache.GLSUBTILE_PromoteNodeToMRU", ::D2Glide::glSubtileCache::d2lua_ov_11509, 4, "vpn", "GlSubtileCacheStrc"),
+    D2LUA_OV(11510, "D2Glide.glSubtileCache.GLSUBTILE_InvalidateByIndex", ::D2Glide::glSubtileCache::d2lua_ov_11510, 4, "vpn", "GlSubtileCacheStrc"),
+    D2LUA_OV(11511, "D2Glide.glSubtileCache.GLSUBTILE_Destroy", ::D2Glide::glSubtileCache::d2lua_ov_11511, 4, "vpn", "GlSubtileCacheStrc"),
+    D2LUA_OV(11512, "D2Glide.glSubtileCache.GLSUBTILE_EnsureCapacity", ::D2Glide::glSubtileCache::d2lua_ov_11512, 4, "np", "GlSubtileCacheStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Glide_Src_glSubtileCache = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -398,7 +398,7 @@
       ]
     },
     {
-      "name": "Constructor",
+      "name": "ButtonWrapperClass",
       "address": "004bb0f0",
       "lines": [
         {
@@ -406,7 +406,7 @@
           "address": "004bb0f0"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapperClass",
       "calledFunctions": [
         "Constructor",
         "SMemAlloc"
@@ -441,6 +441,28 @@
           "Stack[0x10]:4"
         ]
       ]
+    },
+    {
+      "name": "_ehhandler$?Destructor@ButtonWrapper@Button@UI@D2Client@@YIXPAU1@H@Z",
+      "address": "006ca0b8",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca0b8"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??0ButtonWrapperClass@@QAE@HHHP6AHXZ@Z",
+      "address": "006ca103",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca103"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }

@@ -301,7 +301,6 @@ void __fastcall SetNumericOnly(::EditBoxWrapper * pThis, int, BOOL bNumericOnly)
 // Wrapper destructor for EditBoxWrapper; resets vtable, destroys owned implementation, then falls back to ButtonWrapper base cleanup.
 void __fastcall Destructor(::EditBoxWrapper * pThis, int);
 void __fastcall SetCharFilter(::EditBoxWrapper * pThis, int, fpUIWidgetCharFilter pfnCharFilter);
-::EditBoxWrapper * __fastcall Constructor(::EditBoxWrapper * pThis, int, int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, fpEditBoxOnEnter pfnOnEnter, int nFont);
 #endif // D2_MODULE_D2Client
 
 }}}} // namespace D2Client::UI::Editbox::EditBoxWrapper

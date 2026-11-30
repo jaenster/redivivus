@@ -23,7 +23,6 @@ namespace D2Client::UI {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 ::UIWidget * __thiscall Constructor(::UIWidget * pThis);
-void __thiscall Destructor(::UIWidget * pThis);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::UI

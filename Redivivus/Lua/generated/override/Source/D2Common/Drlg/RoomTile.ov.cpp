@@ -4,135 +4,135 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5646 = &DRLGANIM_PropagateAnimationData; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5647 = &DRLG_FindHTile; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5648 = &CreatesPresets; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5649 = &DRLGROOMTILE_SetWallTileFlags; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5650 = &DRLGROOMTILE_WorldToTileScreenPos; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5651 = &DRLGROOMTILE_CreateWallTileData; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5652 = &DRLGROOMTILE_FillTileData; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5653 = &DRLGROOMTILE_CreateFloorTileData; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5654 = &DRLGROOMTILE_CreateShadowTileData; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5655 = &DRLGROOMTILE_CreateShadowTileFromGrid; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5656 = &DRLGROOMTILE_CompactTileDataArray; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5657 = &DRLGROOMTILE_GetWarpDirectionByte; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5658 = &DRLGROOMTILE_SetWarpTileDirection; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5659 = &DRLGROOMTILE_CreateExitWarp; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5660 = &DRLGROOMTILE_SetupWarpTile; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5661 = &DRLGROOMTILE_InitWarpCacheTiles; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5662 = &DRLGROOMTILE_FindTileAtPosition; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5663 = &DRLGROOMTILE_FindTileInNearRooms; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5664 = &DRLGROOMTILE_AllocTileLink; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5665 = &DRLGROOMTILE_AddTileData; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5666 = &DRLGROOMTILE_UpdateTileType; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5667 = &DRLGROOMTILE_UpdateOrAddTile; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5668 = &DRLGROOMTILE_ProcessTile; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5669 = &InitRoomTiles; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5670 = &DRLGROOMTILE_CountTilesFromGrid; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5671 = &DRLGROOMTILE_CountWallTilesFromGrid; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5672 = &InitGridCells; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5673 = &InitializorForDrlgType; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5674 = &DRLGROOMTILE_AllocRoomTileGrid; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5675 = &DRLGROOMTILE_AllocTileDataArrays; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5676 = &DRLGROOMTILE_GrowTileDataArray; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5677 = &Unreferenced_0066f030; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5678 = &DRLGROOMTILE_FreeTileArrays; }
-namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5679 = &DRLGROOMTILE_FreeRoomTilesAll; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5680 = &FreeRoomEx; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5681 = &DRLGROOMEX_InitTileData; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5682 = &DRLGOUTDOOR_GetSecondaryFloorGridFlags; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5683 = &DRLGOUTDOOR_CopyPresetUnitsFromSubTxt; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5684 = &DRLGOUTDOOR_ApplyLvlSubTileData; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5685 = &DRLGOUTDOOR_MatchSubTileTypes; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5686 = &CheckAll; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_5687 = &DoNotCheckAll; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5629 = &DRLGANIM_PropagateAnimationData; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5630 = &DRLG_FindHTile; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5631 = &CreatesPresets; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5632 = &DRLGROOMTILE_SetWallTileFlags; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5633 = &DRLGROOMTILE_WorldToTileScreenPos; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5634 = &DRLGROOMTILE_CreateWallTileData; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5635 = &DRLGROOMTILE_FillTileData; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5636 = &DRLGROOMTILE_CreateFloorTileData; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5637 = &DRLGROOMTILE_CreateShadowTileData; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5638 = &DRLGROOMTILE_CreateShadowTileFromGrid; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5639 = &DRLGROOMTILE_CompactTileDataArray; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5640 = &DRLGROOMTILE_GetWarpDirectionByte; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5641 = &DRLGROOMTILE_SetWarpTileDirection; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5642 = &DRLGROOMTILE_CreateExitWarp; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5643 = &DRLGROOMTILE_SetupWarpTile; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5644 = &DRLGROOMTILE_InitWarpCacheTiles; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5645 = &DRLGROOMTILE_FindTileAtPosition; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5646 = &DRLGROOMTILE_FindTileInNearRooms; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5647 = &DRLGROOMTILE_AllocTileLink; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5648 = &DRLGROOMTILE_AddTileData; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5649 = &DRLGROOMTILE_UpdateTileType; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5650 = &DRLGROOMTILE_UpdateOrAddTile; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5651 = &DRLGROOMTILE_ProcessTile; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5652 = &InitRoomTiles; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5653 = &DRLGROOMTILE_CountTilesFromGrid; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5654 = &DRLGROOMTILE_CountWallTilesFromGrid; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5655 = &InitGridCells; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5656 = &InitializorForDrlgType; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5657 = &DRLGROOMTILE_AllocRoomTileGrid; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5658 = &DRLGROOMTILE_AllocTileDataArrays; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5659 = &DRLGROOMTILE_GrowTileDataArray; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5660 = &Unreferenced_0066f030; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5661 = &DRLGROOMTILE_FreeTileArrays; }
+namespace D2Common::Drlg::RoomTile { constexpr auto d2lua_ov_5662 = &DRLGROOMTILE_FreeRoomTilesAll; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5663 = &FreeRoomEx; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5664 = &DRLGROOMEX_InitTileData; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5665 = &DRLGOUTDOOR_GetSecondaryFloorGridFlags; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5666 = &DRLGOUTDOOR_CopyPresetUnitsFromSubTxt; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5667 = &DRLGOUTDOOR_ApplyLvlSubTileData; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5668 = &DRLGOUTDOOR_MatchSubTileTypes; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5669 = &CheckAll; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_5670 = &DoNotCheckAll; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGANIM_PropagateAnimationData", ::D2Common::Drlg::d2lua_ov_5646, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLG_FindHTile", ::D2Common::Drlg::d2lua_ov_5647, "ppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.CreatesPresets", ::D2Common::Drlg::RoomTile::d2lua_ov_5648, "vpnnpnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_SetWallTileFlags", ::D2Common::Drlg::RoomTile::d2lua_ov_5649, "vpnpnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_WorldToTileScreenPos", ::D2Common::Drlg::RoomTile::d2lua_ov_5650, "vppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateWallTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5651, "pppnnnpn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_FillTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5652, "vppnnnp");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateFloorTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5653, "pppnnnp");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateShadowTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5654, "pppnnnp");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateShadowTileFromGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5655, "vpnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CompactTileDataArray", ::D2Common::Drlg::RoomTile::d2lua_ov_5656, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_GetWarpDirectionByte", ::D2Common::Drlg::RoomTile::d2lua_ov_5657, "nn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_SetWarpTileDirection", ::D2Common::Drlg::RoomTile::d2lua_ov_5658, "vpn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateExitWarp", ::D2Common::Drlg::RoomTile::d2lua_ov_5659, "npnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_SetupWarpTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5660, "vppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_InitWarpCacheTiles", ::D2Common::Drlg::RoomTile::d2lua_ov_5661, "vnpnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_FindTileAtPosition", ::D2Common::Drlg::RoomTile::d2lua_ov_5662, "pnpnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_FindTileInNearRooms", ::D2Common::Drlg::RoomTile::d2lua_ov_5663, "pnpnnnp");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_AllocTileLink", ::D2Common::Drlg::RoomTile::d2lua_ov_5664, "pppn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_AddTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5665, "ppnpnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_UpdateTileType", ::D2Common::Drlg::RoomTile::d2lua_ov_5666, "vppppnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_UpdateOrAddTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5667, "vnnppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_ProcessTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5668, "vnppnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.InitRoomTiles", ::D2Common::Drlg::RoomTile::d2lua_ov_5669, "vpppnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CountTilesFromGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5670, "vppnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CountWallTilesFromGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5671, "vpppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.InitGridCells", ::D2Common::Drlg::RoomTile::d2lua_ov_5672, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.InitializorForDrlgType", ::D2Common::Drlg::RoomTile::d2lua_ov_5673, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_AllocRoomTileGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5674, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_AllocTileDataArrays", ::D2Common::Drlg::RoomTile::d2lua_ov_5675, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_GrowTileDataArray", ::D2Common::Drlg::RoomTile::d2lua_ov_5676, "vppn");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.Unreferenced_0066f030", ::D2Common::Drlg::RoomTile::d2lua_ov_5677, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_FreeTileArrays", ::D2Common::Drlg::RoomTile::d2lua_ov_5678, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_FreeRoomTilesAll", ::D2Common::Drlg::RoomTile::d2lua_ov_5679, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.FreeRoomEx", ::D2Common::Drlg::d2lua_ov_5680, "vpn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGROOMEX_InitTileData", ::D2Common::Drlg::d2lua_ov_5681, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTDOOR_GetSecondaryFloorGridFlags", ::D2Common::Drlg::d2lua_ov_5682, "npnn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTDOOR_CopyPresetUnitsFromSubTxt", ::D2Common::Drlg::d2lua_ov_5683, "vnnpppp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTDOOR_ApplyLvlSubTileData", ::D2Common::Drlg::d2lua_ov_5684, "vpnnpppn");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTDOOR_MatchSubTileTypes", ::D2Common::Drlg::d2lua_ov_5685, "nnnppp");
-D2LUA_OV_CHECK("D2Common.Drlg.CheckAll", ::D2Common::Drlg::d2lua_ov_5686, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.DoNotCheckAll", ::D2Common::Drlg::d2lua_ov_5687, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGANIM_PropagateAnimationData", ::D2Common::Drlg::d2lua_ov_5629, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLG_FindHTile", ::D2Common::Drlg::d2lua_ov_5630, "ppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.CreatesPresets", ::D2Common::Drlg::RoomTile::d2lua_ov_5631, "vpnnpnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_SetWallTileFlags", ::D2Common::Drlg::RoomTile::d2lua_ov_5632, "vpnpnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_WorldToTileScreenPos", ::D2Common::Drlg::RoomTile::d2lua_ov_5633, "vppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateWallTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5634, "pppnnnpn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_FillTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5635, "vppnnnp");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateFloorTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5636, "pppnnnp");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateShadowTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5637, "pppnnnp");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateShadowTileFromGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5638, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CompactTileDataArray", ::D2Common::Drlg::RoomTile::d2lua_ov_5639, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_GetWarpDirectionByte", ::D2Common::Drlg::RoomTile::d2lua_ov_5640, "nn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_SetWarpTileDirection", ::D2Common::Drlg::RoomTile::d2lua_ov_5641, "vpn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateExitWarp", ::D2Common::Drlg::RoomTile::d2lua_ov_5642, "npnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_SetupWarpTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5643, "vppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_InitWarpCacheTiles", ::D2Common::Drlg::RoomTile::d2lua_ov_5644, "vnpnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_FindTileAtPosition", ::D2Common::Drlg::RoomTile::d2lua_ov_5645, "pnpnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_FindTileInNearRooms", ::D2Common::Drlg::RoomTile::d2lua_ov_5646, "pnpnnnp");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_AllocTileLink", ::D2Common::Drlg::RoomTile::d2lua_ov_5647, "pppn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_AddTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5648, "ppnpnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_UpdateTileType", ::D2Common::Drlg::RoomTile::d2lua_ov_5649, "vppppnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_UpdateOrAddTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5650, "vnnppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_ProcessTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5651, "vnppnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.InitRoomTiles", ::D2Common::Drlg::RoomTile::d2lua_ov_5652, "vpppnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CountTilesFromGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5653, "vppnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_CountWallTilesFromGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5654, "vpppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.InitGridCells", ::D2Common::Drlg::RoomTile::d2lua_ov_5655, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.InitializorForDrlgType", ::D2Common::Drlg::RoomTile::d2lua_ov_5656, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_AllocRoomTileGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5657, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_AllocTileDataArrays", ::D2Common::Drlg::RoomTile::d2lua_ov_5658, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_GrowTileDataArray", ::D2Common::Drlg::RoomTile::d2lua_ov_5659, "vppn");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.Unreferenced_0066f030", ::D2Common::Drlg::RoomTile::d2lua_ov_5660, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_FreeTileArrays", ::D2Common::Drlg::RoomTile::d2lua_ov_5661, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.RoomTile.DRLGROOMTILE_FreeRoomTilesAll", ::D2Common::Drlg::RoomTile::d2lua_ov_5662, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.FreeRoomEx", ::D2Common::Drlg::d2lua_ov_5663, "vpn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGROOMEX_InitTileData", ::D2Common::Drlg::d2lua_ov_5664, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTDOOR_GetSecondaryFloorGridFlags", ::D2Common::Drlg::d2lua_ov_5665, "npnn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTDOOR_CopyPresetUnitsFromSubTxt", ::D2Common::Drlg::d2lua_ov_5666, "vnnpppp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTDOOR_ApplyLvlSubTileData", ::D2Common::Drlg::d2lua_ov_5667, "vpnnpppn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTDOOR_MatchSubTileTypes", ::D2Common::Drlg::d2lua_ov_5668, "nnnppp");
+D2LUA_OV_CHECK("D2Common.Drlg.CheckAll", ::D2Common::Drlg::d2lua_ov_5669, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DoNotCheckAll", ::D2Common::Drlg::d2lua_ov_5670, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5646, "D2Common.Drlg.DRLGANIM_PropagateAnimationData", ::D2Common::Drlg::d2lua_ov_5646, 6, "vpp", "D2RoomExStrc|D2RoomExStrc"),
-    D2LUA_OV(5647, "D2Common.Drlg.DRLG_FindHTile", ::D2Common::Drlg::d2lua_ov_5647, 6, "ppnn", "D2TileLibraryEntryStrc|D2RoomExStrc"),
-    D2LUA_OV(5648, "D2Common.Drlg.RoomTile.CreatesPresets", ::D2Common::Drlg::RoomTile::d2lua_ov_5648, 6, "vpnnpnn", "D2RoomExStrc|D2DrlgTileDataStrc"),
-    D2LUA_OV(5649, "D2Common.Drlg.RoomTile.DRLGROOMTILE_SetWallTileFlags", ::D2Common::Drlg::RoomTile::d2lua_ov_5649, 6, "vpnpnnn", "D2DrlgTileDataStrc|D2RoomExStrc"),
-    D2LUA_OV(5650, "D2Common.Drlg.RoomTile.DRLGROOMTILE_WorldToTileScreenPos", ::D2Common::Drlg::RoomTile::d2lua_ov_5650, 6, "vppnn", "int|D2RoomExStrc"),
-    D2LUA_OV(5651, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateWallTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5651, 6, "pppnnnpn", "D2DrlgTileDataStrc|D2RoomExStrc|D2DrlgTileDataStrc|D2TileLibraryEntryStrc"),
-    D2LUA_OV(5652, "D2Common.Drlg.RoomTile.DRLGROOMTILE_FillTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5652, 6, "vppnnnp", "D2RoomExStrc|D2DrlgTileDataStrc|D2TileLibraryEntryStrc"),
-    D2LUA_OV(5653, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateFloorTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5653, 6, "pppnnnp", "D2DrlgTileDataStrc|D2RoomExStrc|D2DrlgTileDataStrc|D2TileLibraryEntryStrc"),
-    D2LUA_OV(5654, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateShadowTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5654, 6, "pppnnnp", "D2DrlgTileDataStrc|D2RoomExStrc|D2DrlgTileDataStrc|D2TileLibraryEntryStrc"),
-    D2LUA_OV(5655, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateShadowTileFromGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5655, 6, "vpnnn", "D2RoomExStrc"),
-    D2LUA_OV(5656, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CompactTileDataArray", ::D2Common::Drlg::RoomTile::d2lua_ov_5656, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5657, "D2Common.Drlg.RoomTile.DRLGROOMTILE_GetWarpDirectionByte", ::D2Common::Drlg::RoomTile::d2lua_ov_5657, 6, "nn", ""),
-    D2LUA_OV(5658, "D2Common.Drlg.RoomTile.DRLGROOMTILE_SetWarpTileDirection", ::D2Common::Drlg::RoomTile::d2lua_ov_5658, 6, "vpn", "D2DrlgRoomExRoomTileNodeStrc"),
-    D2LUA_OV(5659, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateExitWarp", ::D2Common::Drlg::RoomTile::d2lua_ov_5659, 6, "npnnnn", "D2RoomExStrc"),
-    D2LUA_OV(5660, "D2Common.Drlg.RoomTile.DRLGROOMTILE_SetupWarpTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5660, 6, "vppnn", "D2RoomExStrc|D2DrlgTileDataStrc"),
-    D2LUA_OV(5661, "D2Common.Drlg.RoomTile.DRLGROOMTILE_InitWarpCacheTiles", ::D2Common::Drlg::RoomTile::d2lua_ov_5661, 6, "vnpnnn", "D2RoomExStrc"),
-    D2LUA_OV(5662, "D2Common.Drlg.RoomTile.DRLGROOMTILE_FindTileAtPosition", ::D2Common::Drlg::RoomTile::d2lua_ov_5662, 6, "pnpnnn", "D2DrlgTileDataStrc|D2RoomExStrc"),
-    D2LUA_OV(5663, "D2Common.Drlg.RoomTile.DRLGROOMTILE_FindTileInNearRooms", ::D2Common::Drlg::RoomTile::d2lua_ov_5663, 6, "pnpnnnp", "D2DrlgTileDataStrc|D2RoomExStrc|D2RoomExStrc"),
-    D2LUA_OV(5664, "D2Common.Drlg.RoomTile.DRLGROOMTILE_AllocTileLink", ::D2Common::Drlg::RoomTile::d2lua_ov_5664, 6, "pppn", "D2DrlgTileLinkStrc|D2PoolManagerStrc|D2RoomExStrc"),
-    D2LUA_OV(5665, "D2Common.Drlg.RoomTile.DRLGROOMTILE_AddTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5665, 6, "ppnpnnn", "D2DrlgTileDataStrc|D2RoomExStrc|D2PoolManagerStrc"),
-    D2LUA_OV(5666, "D2Common.Drlg.RoomTile.DRLGROOMTILE_UpdateTileType", ::D2Common::Drlg::RoomTile::d2lua_ov_5666, 6, "vppppnnnn", "D2DrlgTileDataStrc|D2RoomExStrc|D2PoolManagerStrc|D2RoomExStrc"),
-    D2LUA_OV(5667, "D2Common.Drlg.RoomTile.DRLGROOMTILE_UpdateOrAddTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5667, 6, "vnnppnn", "D2PoolManagerStrc|D2RoomExStrc"),
-    D2LUA_OV(5668, "D2Common.Drlg.RoomTile.DRLGROOMTILE_ProcessTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5668, 6, "vnppnnnn", "D2RoomExStrc|D2PoolManagerStrc"),
-    D2LUA_OV(5669, "D2Common.Drlg.RoomTile.InitRoomTiles", ::D2Common::Drlg::RoomTile::d2lua_ov_5669, 6, "vpppnnn", "D2RoomExStrc|D2DrlgGridStrc|D2DrlgGridStrc"),
-    D2LUA_OV(5670, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CountTilesFromGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5670, 6, "vppnnn", "D2RoomExStrc|D2DrlgGridStrc"),
-    D2LUA_OV(5671, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CountWallTilesFromGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5671, 6, "vpppnn", "D2RoomExStrc|D2DrlgGridStrc|D2DrlgGridStrc"),
-    D2LUA_OV(5672, "D2Common.Drlg.RoomTile.InitGridCells", ::D2Common::Drlg::RoomTile::d2lua_ov_5672, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5673, "D2Common.Drlg.RoomTile.InitializorForDrlgType", ::D2Common::Drlg::RoomTile::d2lua_ov_5673, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5674, "D2Common.Drlg.RoomTile.DRLGROOMTILE_AllocRoomTileGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5674, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5675, "D2Common.Drlg.RoomTile.DRLGROOMTILE_AllocTileDataArrays", ::D2Common::Drlg::RoomTile::d2lua_ov_5675, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5676, "D2Common.Drlg.RoomTile.DRLGROOMTILE_GrowTileDataArray", ::D2Common::Drlg::RoomTile::d2lua_ov_5676, 6, "vppn", "D2PoolManagerStrc|D2DrlgTileGridStrc"),
-    D2LUA_OV(5677, "D2Common.Drlg.RoomTile.Unreferenced_0066f030", ::D2Common::Drlg::RoomTile::d2lua_ov_5677, 6, "np", "D2RoomStrc"),
-    D2LUA_OV(5678, "D2Common.Drlg.RoomTile.DRLGROOMTILE_FreeTileArrays", ::D2Common::Drlg::RoomTile::d2lua_ov_5678, 6, "vpp", "D2RoomExStrc|D2PoolManagerStrc"),
-    D2LUA_OV(5679, "D2Common.Drlg.RoomTile.DRLGROOMTILE_FreeRoomTilesAll", ::D2Common::Drlg::RoomTile::d2lua_ov_5679, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5680, "D2Common.Drlg.FreeRoomEx", ::D2Common::Drlg::d2lua_ov_5680, 6, "vpn", "D2RoomExStrc"),
-    D2LUA_OV(5681, "D2Common.Drlg.DRLGROOMEX_InitTileData", ::D2Common::Drlg::d2lua_ov_5681, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5682, "D2Common.Drlg.DRLGOUTDOOR_GetSecondaryFloorGridFlags", ::D2Common::Drlg::d2lua_ov_5682, 6, "npnn", "D2LvlSubTxt"),
-    D2LUA_OV(5683, "D2Common.Drlg.DRLGOUTDOOR_CopyPresetUnitsFromSubTxt", ::D2Common::Drlg::d2lua_ov_5683, 6, "vnnpppp", "D2DrlgWallLayerGridsStrc|D2PoolManagerStrc|D2LvlSubTxt|int"),
-    D2LUA_OV(5684, "D2Common.Drlg.DRLGOUTDOOR_ApplyLvlSubTileData", ::D2Common::Drlg::d2lua_ov_5684, 6, "vpnnpppn", "D2PoolManagerStrc|D2DrlgWallLayerGridsStrc|int|D2LvlSubTxt"),
-    D2LUA_OV(5685, "D2Common.Drlg.DRLGOUTDOOR_MatchSubTileTypes", ::D2Common::Drlg::d2lua_ov_5685, 6, "nnnppp", "D2DrlgWallLayerGridsStrc|D2LvlSubTxt|int"),
-    D2LUA_OV(5686, "D2Common.Drlg.CheckAll", ::D2Common::Drlg::d2lua_ov_5686, 6, "vpp", "D2DrlgWallLayerGridsStrc|D2LvlSubTxt"),
-    D2LUA_OV(5687, "D2Common.Drlg.DoNotCheckAll", ::D2Common::Drlg::d2lua_ov_5687, 6, "vpp", "D2DrlgWallLayerGridsStrc|D2LvlSubTxt"),
+    D2LUA_OV(5629, "D2Common.Drlg.DRLGANIM_PropagateAnimationData", ::D2Common::Drlg::d2lua_ov_5629, 6, "vpp", "D2RoomExStrc|D2RoomExStrc"),
+    D2LUA_OV(5630, "D2Common.Drlg.DRLG_FindHTile", ::D2Common::Drlg::d2lua_ov_5630, 6, "ppnn", "D2TileLibraryEntryStrc|D2RoomExStrc"),
+    D2LUA_OV(5631, "D2Common.Drlg.RoomTile.CreatesPresets", ::D2Common::Drlg::RoomTile::d2lua_ov_5631, 6, "vpnnpnn", "D2RoomExStrc|D2DrlgTileDataStrc"),
+    D2LUA_OV(5632, "D2Common.Drlg.RoomTile.DRLGROOMTILE_SetWallTileFlags", ::D2Common::Drlg::RoomTile::d2lua_ov_5632, 6, "vpnpnnn", "D2DrlgTileDataStrc|D2RoomExStrc"),
+    D2LUA_OV(5633, "D2Common.Drlg.RoomTile.DRLGROOMTILE_WorldToTileScreenPos", ::D2Common::Drlg::RoomTile::d2lua_ov_5633, 6, "vppnn", "int|D2RoomExStrc"),
+    D2LUA_OV(5634, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateWallTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5634, 6, "pppnnnpn", "D2DrlgTileDataStrc|D2RoomExStrc|D2DrlgTileDataStrc|D2TileLibraryEntryStrc"),
+    D2LUA_OV(5635, "D2Common.Drlg.RoomTile.DRLGROOMTILE_FillTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5635, 6, "vppnnnp", "D2RoomExStrc|D2DrlgTileDataStrc|D2TileLibraryEntryStrc"),
+    D2LUA_OV(5636, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateFloorTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5636, 6, "pppnnnp", "D2DrlgTileDataStrc|D2RoomExStrc|D2DrlgTileDataStrc|D2TileLibraryEntryStrc"),
+    D2LUA_OV(5637, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateShadowTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5637, 6, "pppnnnp", "D2DrlgTileDataStrc|D2RoomExStrc|D2DrlgTileDataStrc|D2TileLibraryEntryStrc"),
+    D2LUA_OV(5638, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateShadowTileFromGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5638, 6, "vpnnn", "D2RoomExStrc"),
+    D2LUA_OV(5639, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CompactTileDataArray", ::D2Common::Drlg::RoomTile::d2lua_ov_5639, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5640, "D2Common.Drlg.RoomTile.DRLGROOMTILE_GetWarpDirectionByte", ::D2Common::Drlg::RoomTile::d2lua_ov_5640, 6, "nn", ""),
+    D2LUA_OV(5641, "D2Common.Drlg.RoomTile.DRLGROOMTILE_SetWarpTileDirection", ::D2Common::Drlg::RoomTile::d2lua_ov_5641, 6, "vpn", "D2DrlgRoomExRoomTileNodeStrc"),
+    D2LUA_OV(5642, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CreateExitWarp", ::D2Common::Drlg::RoomTile::d2lua_ov_5642, 6, "npnnnn", "D2RoomExStrc"),
+    D2LUA_OV(5643, "D2Common.Drlg.RoomTile.DRLGROOMTILE_SetupWarpTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5643, 6, "vppnn", "D2RoomExStrc|D2DrlgTileDataStrc"),
+    D2LUA_OV(5644, "D2Common.Drlg.RoomTile.DRLGROOMTILE_InitWarpCacheTiles", ::D2Common::Drlg::RoomTile::d2lua_ov_5644, 6, "vnpnnn", "D2RoomExStrc"),
+    D2LUA_OV(5645, "D2Common.Drlg.RoomTile.DRLGROOMTILE_FindTileAtPosition", ::D2Common::Drlg::RoomTile::d2lua_ov_5645, 6, "pnpnnn", "D2DrlgTileDataStrc|D2RoomExStrc"),
+    D2LUA_OV(5646, "D2Common.Drlg.RoomTile.DRLGROOMTILE_FindTileInNearRooms", ::D2Common::Drlg::RoomTile::d2lua_ov_5646, 6, "pnpnnnp", "D2DrlgTileDataStrc|D2RoomExStrc|D2RoomExStrc"),
+    D2LUA_OV(5647, "D2Common.Drlg.RoomTile.DRLGROOMTILE_AllocTileLink", ::D2Common::Drlg::RoomTile::d2lua_ov_5647, 6, "pppn", "D2DrlgTileLinkStrc|D2PoolManagerStrc|D2RoomExStrc"),
+    D2LUA_OV(5648, "D2Common.Drlg.RoomTile.DRLGROOMTILE_AddTileData", ::D2Common::Drlg::RoomTile::d2lua_ov_5648, 6, "ppnpnnn", "D2DrlgTileDataStrc|D2RoomExStrc|D2PoolManagerStrc"),
+    D2LUA_OV(5649, "D2Common.Drlg.RoomTile.DRLGROOMTILE_UpdateTileType", ::D2Common::Drlg::RoomTile::d2lua_ov_5649, 6, "vppppnnnn", "D2DrlgTileDataStrc|D2RoomExStrc|D2PoolManagerStrc|D2RoomExStrc"),
+    D2LUA_OV(5650, "D2Common.Drlg.RoomTile.DRLGROOMTILE_UpdateOrAddTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5650, 6, "vnnppnn", "D2PoolManagerStrc|D2RoomExStrc"),
+    D2LUA_OV(5651, "D2Common.Drlg.RoomTile.DRLGROOMTILE_ProcessTile", ::D2Common::Drlg::RoomTile::d2lua_ov_5651, 6, "vnppnnnn", "D2RoomExStrc|D2PoolManagerStrc"),
+    D2LUA_OV(5652, "D2Common.Drlg.RoomTile.InitRoomTiles", ::D2Common::Drlg::RoomTile::d2lua_ov_5652, 6, "vpppnnn", "D2RoomExStrc|D2DrlgGridStrc|D2DrlgGridStrc"),
+    D2LUA_OV(5653, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CountTilesFromGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5653, 6, "vppnnn", "D2RoomExStrc|D2DrlgGridStrc"),
+    D2LUA_OV(5654, "D2Common.Drlg.RoomTile.DRLGROOMTILE_CountWallTilesFromGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5654, 6, "vpppnn", "D2RoomExStrc|D2DrlgGridStrc|D2DrlgGridStrc"),
+    D2LUA_OV(5655, "D2Common.Drlg.RoomTile.InitGridCells", ::D2Common::Drlg::RoomTile::d2lua_ov_5655, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5656, "D2Common.Drlg.RoomTile.InitializorForDrlgType", ::D2Common::Drlg::RoomTile::d2lua_ov_5656, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5657, "D2Common.Drlg.RoomTile.DRLGROOMTILE_AllocRoomTileGrid", ::D2Common::Drlg::RoomTile::d2lua_ov_5657, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5658, "D2Common.Drlg.RoomTile.DRLGROOMTILE_AllocTileDataArrays", ::D2Common::Drlg::RoomTile::d2lua_ov_5658, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5659, "D2Common.Drlg.RoomTile.DRLGROOMTILE_GrowTileDataArray", ::D2Common::Drlg::RoomTile::d2lua_ov_5659, 6, "vppn", "D2PoolManagerStrc|D2DrlgTileGridStrc"),
+    D2LUA_OV(5660, "D2Common.Drlg.RoomTile.Unreferenced_0066f030", ::D2Common::Drlg::RoomTile::d2lua_ov_5660, 6, "np", "D2RoomStrc"),
+    D2LUA_OV(5661, "D2Common.Drlg.RoomTile.DRLGROOMTILE_FreeTileArrays", ::D2Common::Drlg::RoomTile::d2lua_ov_5661, 6, "vpp", "D2RoomExStrc|D2PoolManagerStrc"),
+    D2LUA_OV(5662, "D2Common.Drlg.RoomTile.DRLGROOMTILE_FreeRoomTilesAll", ::D2Common::Drlg::RoomTile::d2lua_ov_5662, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5663, "D2Common.Drlg.FreeRoomEx", ::D2Common::Drlg::d2lua_ov_5663, 6, "vpn", "D2RoomExStrc"),
+    D2LUA_OV(5664, "D2Common.Drlg.DRLGROOMEX_InitTileData", ::D2Common::Drlg::d2lua_ov_5664, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5665, "D2Common.Drlg.DRLGOUTDOOR_GetSecondaryFloorGridFlags", ::D2Common::Drlg::d2lua_ov_5665, 6, "npnn", "D2LvlSubTxt"),
+    D2LUA_OV(5666, "D2Common.Drlg.DRLGOUTDOOR_CopyPresetUnitsFromSubTxt", ::D2Common::Drlg::d2lua_ov_5666, 6, "vnnpppp", "D2DrlgWallLayerGridsStrc|D2PoolManagerStrc|D2LvlSubTxt|int"),
+    D2LUA_OV(5667, "D2Common.Drlg.DRLGOUTDOOR_ApplyLvlSubTileData", ::D2Common::Drlg::d2lua_ov_5667, 6, "vpnnpppn", "D2PoolManagerStrc|D2DrlgWallLayerGridsStrc|int|D2LvlSubTxt"),
+    D2LUA_OV(5668, "D2Common.Drlg.DRLGOUTDOOR_MatchSubTileTypes", ::D2Common::Drlg::d2lua_ov_5668, 6, "nnnppp", "D2DrlgWallLayerGridsStrc|D2LvlSubTxt|int"),
+    D2LUA_OV(5669, "D2Common.Drlg.CheckAll", ::D2Common::Drlg::d2lua_ov_5669, 6, "vpp", "D2DrlgWallLayerGridsStrc|D2LvlSubTxt"),
+    D2LUA_OV(5670, "D2Common.Drlg.DoNotCheckAll", ::D2Common::Drlg::d2lua_ov_5670, 6, "vpp", "D2DrlgWallLayerGridsStrc|D2LvlSubTxt"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_RoomTile = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

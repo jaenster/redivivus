@@ -397,7 +397,7 @@
       ]
     },
     {
-      "name": "Constructor",
+      "name": "SpinnerWrapperClass",
       "address": "004bc480",
       "lines": [
         {
@@ -405,7 +405,7 @@
           "address": "004bc480"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapperClass",
       "calledFunctions": [
         "Constructor",
         "SMemAlloc"
@@ -439,6 +439,28 @@
           "Stack[0x10]:4"
         ]
       ]
+    },
+    {
+      "name": "_ehhandler$?Destructor@SpinnerWrapper@Spinner@UI@D2Client@@YIXPAU1@H@Z",
+      "address": "006ca1b8",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca1b8"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??0SpinnerWrapperClass@@QAE@HHHP6AXXZ@Z",
+      "address": "006ca203",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca203"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }

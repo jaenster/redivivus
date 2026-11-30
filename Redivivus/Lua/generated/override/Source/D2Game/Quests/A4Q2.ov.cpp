@@ -4,114 +4,114 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10053 = &Q26_NotifyIzualKilledToPlayers; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10054 = &Q26_CheckIzualProximity; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10055 = &Q26_CheckIzualNearPlayer; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10056 = &Q26_PlayIzualCompleteSoundToAll; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10057 = &Q27_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10058 = &Q27_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10059 = &Q27_PlayerUpdateTerrorsEndState; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10060 = &Q27_SpawnDiabloPortal; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10061 = &Q27_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10062 = &Q27_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10063 = &Q27_PartyMember_SetCannotComplete; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10064 = &Q27_PlayerCheckCompletionSendState; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10065 = &Q27_InitPandemoniumAndSendState; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10066 = &Q27_PlayerEnterGame; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10067 = &Q27_SpawnDiablo; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10068 = &QuitGameAfterDia; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10069 = &Q27_SetTerrorsEndCompleted; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10070 = &Q27_PartyMember_SetCompleted; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10071 = &Q27_PropagateCompletionToParty; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10072 = &Q27_PlayerNotifyCompleted; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10073 = &Q27_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10074 = &Q27_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10075 = &Q27_EnableHarrogathWaypoint; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10076 = &Q27_Callback14_PlayerJoinedGame; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10077 = &Q27_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10078 = &Q27_PlayerCheckNearDiablo; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10079 = &Q27_GetAllSealsActivated; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10080 = &Q27_ActivateAllSealsKillChaos; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10081 = &Q27_Callback_08_KillHandler; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10082 = &Q27_InitData; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10083 = &Objects_InitFn55_DiabloStartPoint; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10084 = &Objects_InitFn56_Seal; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10085 = &OBJOP_A4Q2_DiabloSealActivateKillChaos; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10086 = &Q27_IsDiabloSpawned; }
-namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10087 = &OBJOP_A4Q2_PandemoniumFortressGate; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10036 = &Q26_NotifyIzualKilledToPlayers; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10037 = &Q26_CheckIzualProximity; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10038 = &Q26_CheckIzualNearPlayer; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10039 = &Q26_PlayIzualCompleteSoundToAll; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10040 = &Q27_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10041 = &Q27_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10042 = &Q27_PlayerUpdateTerrorsEndState; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10043 = &Q27_SpawnDiabloPortal; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10044 = &Q27_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10045 = &Q27_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10046 = &Q27_PartyMember_SetCannotComplete; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10047 = &Q27_PlayerCheckCompletionSendState; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10048 = &Q27_InitPandemoniumAndSendState; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10049 = &Q27_PlayerEnterGame; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10050 = &Q27_SpawnDiablo; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10051 = &QuitGameAfterDia; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10052 = &Q27_SetTerrorsEndCompleted; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10053 = &Q27_PartyMember_SetCompleted; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10054 = &Q27_PropagateCompletionToParty; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10055 = &Q27_PlayerNotifyCompleted; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10056 = &Q27_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10057 = &Q27_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10058 = &Q27_EnableHarrogathWaypoint; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10059 = &Q27_Callback14_PlayerJoinedGame; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10060 = &Q27_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10061 = &Q27_PlayerCheckNearDiablo; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10062 = &Q27_GetAllSealsActivated; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10063 = &Q27_ActivateAllSealsKillChaos; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10064 = &Q27_Callback_08_KillHandler; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10065 = &Q27_InitData; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10066 = &Objects_InitFn55_DiabloStartPoint; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10067 = &Objects_InitFn56_Seal; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10068 = &OBJOP_A4Q2_DiabloSealActivateKillChaos; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10069 = &Q27_IsDiabloSpawned; }
+namespace D2Game::Quests::QUESTS::A4Q2 { constexpr auto d2lua_ov_10070 = &OBJOP_A4Q2_PandemoniumFortressGate; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q26_NotifyIzualKilledToPlayers", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10053, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q26_CheckIzualProximity", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10054, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q26_CheckIzualNearPlayer", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10055, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q26_PlayIzualCompleteSoundToAll", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10056, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_ActiveFilter", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10057, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_SequenceFilter", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10058, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PlayerUpdateTerrorsEndState", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10059, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_SpawnDiabloPortal", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10060, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10061, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10062, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PartyMember_SetCannotComplete", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10063, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PlayerCheckCompletionSendState", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10064, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_InitPandemoniumAndSendState", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10065, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PlayerEnterGame", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10066, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_SpawnDiablo", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10067, "wppnnp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.QuitGameAfterDia", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10068, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_SetTerrorsEndCompleted", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10069, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PartyMember_SetCompleted", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10070, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PropagateCompletionToParty", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10071, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10072, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10073, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10074, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_EnableHarrogathWaypoint", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10075, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10076, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10077, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PlayerCheckNearDiablo", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10078, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_GetAllSealsActivated", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10079, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_ActivateAllSealsKillChaos", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10080, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_Callback_08_KillHandler", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10081, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_InitData", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10082, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Objects_InitFn55_DiabloStartPoint", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10083, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Objects_InitFn56_Seal", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10084, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.OBJOP_A4Q2_DiabloSealActivateKillChaos", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10085, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_IsDiabloSpawned", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10086, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.OBJOP_A4Q2_PandemoniumFortressGate", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10087, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q26_NotifyIzualKilledToPlayers", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10036, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q26_CheckIzualProximity", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10037, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q26_CheckIzualNearPlayer", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10038, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q26_PlayIzualCompleteSoundToAll", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10039, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_ActiveFilter", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10040, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_SequenceFilter", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10041, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PlayerUpdateTerrorsEndState", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10042, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_SpawnDiabloPortal", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10043, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10044, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10045, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PartyMember_SetCannotComplete", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10046, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PlayerCheckCompletionSendState", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10047, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_InitPandemoniumAndSendState", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10048, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PlayerEnterGame", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10049, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_SpawnDiablo", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10050, "wppnnp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.QuitGameAfterDia", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10051, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_SetTerrorsEndCompleted", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10052, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PartyMember_SetCompleted", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10053, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PropagateCompletionToParty", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10054, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10055, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10056, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10057, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_EnableHarrogathWaypoint", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10058, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10059, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10060, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_PlayerCheckNearDiablo", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10061, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_GetAllSealsActivated", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10062, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_ActivateAllSealsKillChaos", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10063, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_Callback_08_KillHandler", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10064, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_InitData", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10065, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Objects_InitFn55_DiabloStartPoint", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10066, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Objects_InitFn56_Seal", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10067, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.OBJOP_A4Q2_DiabloSealActivateKillChaos", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10068, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.Q27_IsDiabloSpawned", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10069, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q2.OBJOP_A4Q2_PandemoniumFortressGate", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10070, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10053, "D2Game.Quests.QUESTS.A4Q2.Q26_NotifyIzualKilledToPlayers", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10053, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(10054, "D2Game.Quests.QUESTS.A4Q2.Q26_CheckIzualProximity", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10054, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2QuestDataA4Q1Strc"),
-    D2LUA_OV(10055, "D2Game.Quests.QUESTS.A4Q2.Q26_CheckIzualNearPlayer", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10055, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10056, "D2Game.Quests.QUESTS.A4Q2.Q26_PlayIzualCompleteSoundToAll", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10056, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(10057, "D2Game.Quests.QUESTS.A4Q2.Q27_ActiveFilter", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10057, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10058, "D2Game.Quests.QUESTS.A4Q2.Q27_SequenceFilter", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10058, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(10059, "D2Game.Quests.QUESTS.A4Q2.Q27_PlayerUpdateTerrorsEndState", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10059, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10060, "D2Game.Quests.QUESTS.A4Q2.Q27_SpawnDiabloPortal", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10060, 2, "vpp", "D2QuestArgStrc|D2QuestDataA4Q2Strc"),
-    D2LUA_OV(10061, "D2Game.Quests.QUESTS.A4Q2.Q27_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10061, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10062, "D2Game.Quests.QUESTS.A4Q2.Q27_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10062, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10063, "D2Game.Quests.QUESTS.A4Q2.Q27_PartyMember_SetCannotComplete", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10063, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10064, "D2Game.Quests.QUESTS.A4Q2.Q27_PlayerCheckCompletionSendState", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10064, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10065, "D2Game.Quests.QUESTS.A4Q2.Q27_InitPandemoniumAndSendState", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10065, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10066, "D2Game.Quests.QUESTS.A4Q2.Q27_PlayerEnterGame", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10066, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10067, "D2Game.Quests.QUESTS.A4Q2.Q27_SpawnDiablo", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10067, 2, "wppnnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc|D2QuestDataA4Q2Strc"),
-    D2LUA_OV(10068, "D2Game.Quests.QUESTS.A4Q2.QuitGameAfterDia", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10068, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(10069, "D2Game.Quests.QUESTS.A4Q2.Q27_SetTerrorsEndCompleted", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10069, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2BitBufferStrc"),
-    D2LUA_OV(10070, "D2Game.Quests.QUESTS.A4Q2.Q27_PartyMember_SetCompleted", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10070, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10071, "D2Game.Quests.QUESTS.A4Q2.Q27_PropagateCompletionToParty", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10071, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10072, "D2Game.Quests.QUESTS.A4Q2.Q27_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10072, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10073, "D2Game.Quests.QUESTS.A4Q2.Q27_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10073, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10074, "D2Game.Quests.QUESTS.A4Q2.Q27_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10074, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10075, "D2Game.Quests.QUESTS.A4Q2.Q27_EnableHarrogathWaypoint", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10075, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10076, "D2Game.Quests.QUESTS.A4Q2.Q27_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10076, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10077, "D2Game.Quests.QUESTS.A4Q2.Q27_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10077, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10078, "D2Game.Quests.QUESTS.A4Q2.Q27_PlayerCheckNearDiablo", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10078, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10079, "D2Game.Quests.QUESTS.A4Q2.Q27_GetAllSealsActivated", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10079, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(10080, "D2Game.Quests.QUESTS.A4Q2.Q27_ActivateAllSealsKillChaos", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10080, 2, "vpp", "D2QuestDataA4Q2Strc|SGAMEDATA"),
-    D2LUA_OV(10081, "D2Game.Quests.QUESTS.A4Q2.Q27_Callback_08_KillHandler", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10081, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10082, "D2Game.Quests.QUESTS.A4Q2.Q27_InitData", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10082, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(10083, "D2Game.Quests.QUESTS.A4Q2.Objects_InitFn55_DiabloStartPoint", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10083, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10084, "D2Game.Quests.QUESTS.A4Q2.Objects_InitFn56_Seal", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10084, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10085, "D2Game.Quests.QUESTS.A4Q2.OBJOP_A4Q2_DiabloSealActivateKillChaos", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10085, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10086, "D2Game.Quests.QUESTS.A4Q2.Q27_IsDiabloSpawned", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10086, 2, "np", "SGAMEDATA"),
-    D2LUA_OV(10087, "D2Game.Quests.QUESTS.A4Q2.OBJOP_A4Q2_PandemoniumFortressGate", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10087, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10036, "D2Game.Quests.QUESTS.A4Q2.Q26_NotifyIzualKilledToPlayers", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10036, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(10037, "D2Game.Quests.QUESTS.A4Q2.Q26_CheckIzualProximity", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10037, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2QuestDataA4Q1Strc"),
+    D2LUA_OV(10038, "D2Game.Quests.QUESTS.A4Q2.Q26_CheckIzualNearPlayer", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10038, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10039, "D2Game.Quests.QUESTS.A4Q2.Q26_PlayIzualCompleteSoundToAll", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10039, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(10040, "D2Game.Quests.QUESTS.A4Q2.Q27_ActiveFilter", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10040, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10041, "D2Game.Quests.QUESTS.A4Q2.Q27_SequenceFilter", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10041, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(10042, "D2Game.Quests.QUESTS.A4Q2.Q27_PlayerUpdateTerrorsEndState", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10042, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10043, "D2Game.Quests.QUESTS.A4Q2.Q27_SpawnDiabloPortal", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10043, 2, "vpp", "D2QuestArgStrc|D2QuestDataA4Q2Strc"),
+    D2LUA_OV(10044, "D2Game.Quests.QUESTS.A4Q2.Q27_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10044, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10045, "D2Game.Quests.QUESTS.A4Q2.Q27_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10045, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10046, "D2Game.Quests.QUESTS.A4Q2.Q27_PartyMember_SetCannotComplete", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10046, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10047, "D2Game.Quests.QUESTS.A4Q2.Q27_PlayerCheckCompletionSendState", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10047, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10048, "D2Game.Quests.QUESTS.A4Q2.Q27_InitPandemoniumAndSendState", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10048, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10049, "D2Game.Quests.QUESTS.A4Q2.Q27_PlayerEnterGame", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10049, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10050, "D2Game.Quests.QUESTS.A4Q2.Q27_SpawnDiablo", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10050, 2, "wppnnp", "D2UnitStrc|SGAMEDATA|D2RoomStrc|D2QuestDataA4Q2Strc"),
+    D2LUA_OV(10051, "D2Game.Quests.QUESTS.A4Q2.QuitGameAfterDia", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10051, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(10052, "D2Game.Quests.QUESTS.A4Q2.Q27_SetTerrorsEndCompleted", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10052, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2BitBufferStrc"),
+    D2LUA_OV(10053, "D2Game.Quests.QUESTS.A4Q2.Q27_PartyMember_SetCompleted", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10053, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10054, "D2Game.Quests.QUESTS.A4Q2.Q27_PropagateCompletionToParty", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10054, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10055, "D2Game.Quests.QUESTS.A4Q2.Q27_PlayerNotifyCompleted", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10055, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10056, "D2Game.Quests.QUESTS.A4Q2.Q27_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10056, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10057, "D2Game.Quests.QUESTS.A4Q2.Q27_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10057, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10058, "D2Game.Quests.QUESTS.A4Q2.Q27_EnableHarrogathWaypoint", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10058, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10059, "D2Game.Quests.QUESTS.A4Q2.Q27_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10059, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10060, "D2Game.Quests.QUESTS.A4Q2.Q27_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10060, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10061, "D2Game.Quests.QUESTS.A4Q2.Q27_PlayerCheckNearDiablo", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10061, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10062, "D2Game.Quests.QUESTS.A4Q2.Q27_GetAllSealsActivated", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10062, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(10063, "D2Game.Quests.QUESTS.A4Q2.Q27_ActivateAllSealsKillChaos", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10063, 2, "vpp", "D2QuestDataA4Q2Strc|SGAMEDATA"),
+    D2LUA_OV(10064, "D2Game.Quests.QUESTS.A4Q2.Q27_Callback_08_KillHandler", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10064, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10065, "D2Game.Quests.QUESTS.A4Q2.Q27_InitData", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10065, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10066, "D2Game.Quests.QUESTS.A4Q2.Objects_InitFn55_DiabloStartPoint", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10066, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10067, "D2Game.Quests.QUESTS.A4Q2.Objects_InitFn56_Seal", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10067, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10068, "D2Game.Quests.QUESTS.A4Q2.OBJOP_A4Q2_DiabloSealActivateKillChaos", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10068, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10069, "D2Game.Quests.QUESTS.A4Q2.Q27_IsDiabloSpawned", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10069, 2, "np", "SGAMEDATA"),
+    D2LUA_OV(10070, "D2Game.Quests.QUESTS.A4Q2.OBJOP_A4Q2_PandemoniumFortressGate", ::D2Game::Quests::QUESTS::A4Q2::d2lua_ov_10070, 2, "np", "D2ObjectOperateFnArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A4Q2 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

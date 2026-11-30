@@ -4,60 +4,60 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_12986 = &SetBitAtOffset; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_12987 = &CheckBitAtOffset; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_12988 = &UnsetBitAtOffset; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_12989 = &XorBitAtOffset; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_12990 = &BITBUF_AndBuffers; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_12991 = &BITBUF_OrBuffers; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_12992 = &BITBUF_NotBuffer; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_12993 = &BITBUF_XorBuffers; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_12994 = &InitBitBuffer; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_12995 = &GetNextPositon; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_12996 = &WriteValueToBitBuffer; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_12997 = &Read; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_12998 = &ReadUnsigned; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_12999 = &ReadSigned; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_13000 = &BitBufferEndCurrentByte; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_13001 = &BITBUFFER_WriteDwordPair; }
-namespace Fog::BitBuffer { constexpr auto d2lua_ov_13002 = &BITBUFFER_ReadHuffmanValue; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12969 = &SetBitAtOffset; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12970 = &CheckBitAtOffset; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12971 = &UnsetBitAtOffset; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12972 = &XorBitAtOffset; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12973 = &BITBUF_AndBuffers; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12974 = &BITBUF_OrBuffers; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12975 = &BITBUF_NotBuffer; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12976 = &BITBUF_XorBuffers; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12977 = &InitBitBuffer; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12978 = &GetNextPositon; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12979 = &WriteValueToBitBuffer; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12980 = &Read; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12981 = &ReadUnsigned; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12982 = &ReadSigned; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12983 = &BitBufferEndCurrentByte; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12984 = &BITBUFFER_WriteDwordPair; }
+namespace Fog::BitBuffer { constexpr auto d2lua_ov_12985 = &BITBUFFER_ReadHuffmanValue; }
 
-D2LUA_OV_CHECK("Fog.BitBuffer.SetBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12986, "vpn");
-D2LUA_OV_CHECK("Fog.BitBuffer.CheckBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12987, "npn");
-D2LUA_OV_CHECK("Fog.BitBuffer.UnsetBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12988, "vpn");
-D2LUA_OV_CHECK("Fog.BitBuffer.XorBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12989, "vpn");
-D2LUA_OV_CHECK("Fog.BitBuffer.BITBUF_AndBuffers", ::Fog::BitBuffer::d2lua_ov_12990, "vpppn");
-D2LUA_OV_CHECK("Fog.BitBuffer.BITBUF_OrBuffers", ::Fog::BitBuffer::d2lua_ov_12991, "vpppn");
-D2LUA_OV_CHECK("Fog.BitBuffer.BITBUF_NotBuffer", ::Fog::BitBuffer::d2lua_ov_12992, "vppn");
-D2LUA_OV_CHECK("Fog.BitBuffer.BITBUF_XorBuffers", ::Fog::BitBuffer::d2lua_ov_12993, "vpppn");
-D2LUA_OV_CHECK("Fog.BitBuffer.InitBitBuffer", ::Fog::BitBuffer::d2lua_ov_12994, "vppn");
-D2LUA_OV_CHECK("Fog.BitBuffer.GetNextPositon", ::Fog::BitBuffer::d2lua_ov_12995, "np");
-D2LUA_OV_CHECK("Fog.BitBuffer.WriteValueToBitBuffer", ::Fog::BitBuffer::d2lua_ov_12996, "vpnn");
-D2LUA_OV_CHECK("Fog.BitBuffer.Read", ::Fog::BitBuffer::d2lua_ov_12997, "npn");
-D2LUA_OV_CHECK("Fog.BitBuffer.ReadUnsigned", ::Fog::BitBuffer::d2lua_ov_12998, "npn");
-D2LUA_OV_CHECK("Fog.BitBuffer.ReadSigned", ::Fog::BitBuffer::d2lua_ov_12999, "npn");
-D2LUA_OV_CHECK("Fog.BitBuffer.BitBufferEndCurrentByte", ::Fog::BitBuffer::d2lua_ov_13000, "vp");
-D2LUA_OV_CHECK("Fog.BitBuffer.BITBUFFER_WriteDwordPair", ::Fog::BitBuffer::d2lua_ov_13001, "vppn");
-D2LUA_OV_CHECK("Fog.BitBuffer.BITBUFFER_ReadHuffmanValue", ::Fog::BitBuffer::d2lua_ov_13002, "npp");
+D2LUA_OV_CHECK("Fog.BitBuffer.SetBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12969, "vpn");
+D2LUA_OV_CHECK("Fog.BitBuffer.CheckBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12970, "npn");
+D2LUA_OV_CHECK("Fog.BitBuffer.UnsetBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12971, "vpn");
+D2LUA_OV_CHECK("Fog.BitBuffer.XorBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12972, "vpn");
+D2LUA_OV_CHECK("Fog.BitBuffer.BITBUF_AndBuffers", ::Fog::BitBuffer::d2lua_ov_12973, "vpppn");
+D2LUA_OV_CHECK("Fog.BitBuffer.BITBUF_OrBuffers", ::Fog::BitBuffer::d2lua_ov_12974, "vpppn");
+D2LUA_OV_CHECK("Fog.BitBuffer.BITBUF_NotBuffer", ::Fog::BitBuffer::d2lua_ov_12975, "vppn");
+D2LUA_OV_CHECK("Fog.BitBuffer.BITBUF_XorBuffers", ::Fog::BitBuffer::d2lua_ov_12976, "vpppn");
+D2LUA_OV_CHECK("Fog.BitBuffer.InitBitBuffer", ::Fog::BitBuffer::d2lua_ov_12977, "vppn");
+D2LUA_OV_CHECK("Fog.BitBuffer.GetNextPositon", ::Fog::BitBuffer::d2lua_ov_12978, "np");
+D2LUA_OV_CHECK("Fog.BitBuffer.WriteValueToBitBuffer", ::Fog::BitBuffer::d2lua_ov_12979, "vpnn");
+D2LUA_OV_CHECK("Fog.BitBuffer.Read", ::Fog::BitBuffer::d2lua_ov_12980, "npn");
+D2LUA_OV_CHECK("Fog.BitBuffer.ReadUnsigned", ::Fog::BitBuffer::d2lua_ov_12981, "npn");
+D2LUA_OV_CHECK("Fog.BitBuffer.ReadSigned", ::Fog::BitBuffer::d2lua_ov_12982, "npn");
+D2LUA_OV_CHECK("Fog.BitBuffer.BitBufferEndCurrentByte", ::Fog::BitBuffer::d2lua_ov_12983, "vp");
+D2LUA_OV_CHECK("Fog.BitBuffer.BITBUFFER_WriteDwordPair", ::Fog::BitBuffer::d2lua_ov_12984, "vppn");
+D2LUA_OV_CHECK("Fog.BitBuffer.BITBUFFER_ReadHuffmanValue", ::Fog::BitBuffer::d2lua_ov_12985, "npp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12986, "Fog.BitBuffer.SetBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12986, 6, "vpn", "char"),
-    D2LUA_OV(12987, "Fog.BitBuffer.CheckBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12987, 6, "npn", "char"),
-    D2LUA_OV(12988, "Fog.BitBuffer.UnsetBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12988, 6, "vpn", "char"),
-    D2LUA_OV(12989, "Fog.BitBuffer.XorBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12989, 6, "vpn", "char"),
-    D2LUA_OV(12990, "Fog.BitBuffer.BITBUF_AndBuffers", ::Fog::BitBuffer::d2lua_ov_12990, 6, "vpppn", "uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(12991, "Fog.BitBuffer.BITBUF_OrBuffers", ::Fog::BitBuffer::d2lua_ov_12991, 6, "vpppn", "uint8_t|uint32_t|uint8_t"),
-    D2LUA_OV(12992, "Fog.BitBuffer.BITBUF_NotBuffer", ::Fog::BitBuffer::d2lua_ov_12992, 6, "vppn", "uint8_t|uint32_t"),
-    D2LUA_OV(12993, "Fog.BitBuffer.BITBUF_XorBuffers", ::Fog::BitBuffer::d2lua_ov_12993, 6, "vpppn", "uint8_t|uint32_t|uint8_t"),
-    D2LUA_OV(12994, "Fog.BitBuffer.InitBitBuffer", ::Fog::BitBuffer::d2lua_ov_12994, 6, "vppn", "D2BitBufferStrc|uint8_t"),
-    D2LUA_OV(12995, "Fog.BitBuffer.GetNextPositon", ::Fog::BitBuffer::d2lua_ov_12995, 6, "np", "D2BitBufferStrc"),
-    D2LUA_OV(12996, "Fog.BitBuffer.WriteValueToBitBuffer", ::Fog::BitBuffer::d2lua_ov_12996, 6, "vpnn", "D2BitBufferStrc"),
-    D2LUA_OV(12997, "Fog.BitBuffer.Read", ::Fog::BitBuffer::d2lua_ov_12997, 6, "npn", "D2BitBufferStrc"),
-    D2LUA_OV(12998, "Fog.BitBuffer.ReadUnsigned", ::Fog::BitBuffer::d2lua_ov_12998, 6, "npn", "D2BitBufferStrc"),
-    D2LUA_OV(12999, "Fog.BitBuffer.ReadSigned", ::Fog::BitBuffer::d2lua_ov_12999, 6, "npn", "D2BitBufferStrc"),
-    D2LUA_OV(13000, "Fog.BitBuffer.BitBufferEndCurrentByte", ::Fog::BitBuffer::d2lua_ov_13000, 6, "vp", "D2BitBufferStrc"),
-    D2LUA_OV(13001, "Fog.BitBuffer.BITBUFFER_WriteDwordPair", ::Fog::BitBuffer::d2lua_ov_13001, 6, "vppn", "D2BitBufferStrc|int32_t"),
-    D2LUA_OV(13002, "Fog.BitBuffer.BITBUFFER_ReadHuffmanValue", ::Fog::BitBuffer::d2lua_ov_13002, 6, "npp", "D2BitBufferStrc|int32_t"),
+    D2LUA_OV(12969, "Fog.BitBuffer.SetBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12969, 6, "vpn", "char"),
+    D2LUA_OV(12970, "Fog.BitBuffer.CheckBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12970, 6, "npn", "char"),
+    D2LUA_OV(12971, "Fog.BitBuffer.UnsetBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12971, 6, "vpn", "char"),
+    D2LUA_OV(12972, "Fog.BitBuffer.XorBitAtOffset", ::Fog::BitBuffer::d2lua_ov_12972, 6, "vpn", "char"),
+    D2LUA_OV(12973, "Fog.BitBuffer.BITBUF_AndBuffers", ::Fog::BitBuffer::d2lua_ov_12973, 6, "vpppn", "uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(12974, "Fog.BitBuffer.BITBUF_OrBuffers", ::Fog::BitBuffer::d2lua_ov_12974, 6, "vpppn", "uint8_t|uint32_t|uint8_t"),
+    D2LUA_OV(12975, "Fog.BitBuffer.BITBUF_NotBuffer", ::Fog::BitBuffer::d2lua_ov_12975, 6, "vppn", "uint8_t|uint32_t"),
+    D2LUA_OV(12976, "Fog.BitBuffer.BITBUF_XorBuffers", ::Fog::BitBuffer::d2lua_ov_12976, 6, "vpppn", "uint8_t|uint32_t|uint8_t"),
+    D2LUA_OV(12977, "Fog.BitBuffer.InitBitBuffer", ::Fog::BitBuffer::d2lua_ov_12977, 6, "vppn", "D2BitBufferStrc|uint8_t"),
+    D2LUA_OV(12978, "Fog.BitBuffer.GetNextPositon", ::Fog::BitBuffer::d2lua_ov_12978, 6, "np", "D2BitBufferStrc"),
+    D2LUA_OV(12979, "Fog.BitBuffer.WriteValueToBitBuffer", ::Fog::BitBuffer::d2lua_ov_12979, 6, "vpnn", "D2BitBufferStrc"),
+    D2LUA_OV(12980, "Fog.BitBuffer.Read", ::Fog::BitBuffer::d2lua_ov_12980, 6, "npn", "D2BitBufferStrc"),
+    D2LUA_OV(12981, "Fog.BitBuffer.ReadUnsigned", ::Fog::BitBuffer::d2lua_ov_12981, 6, "npn", "D2BitBufferStrc"),
+    D2LUA_OV(12982, "Fog.BitBuffer.ReadSigned", ::Fog::BitBuffer::d2lua_ov_12982, 6, "npn", "D2BitBufferStrc"),
+    D2LUA_OV(12983, "Fog.BitBuffer.BitBufferEndCurrentByte", ::Fog::BitBuffer::d2lua_ov_12983, 6, "vp", "D2BitBufferStrc"),
+    D2LUA_OV(12984, "Fog.BitBuffer.BITBUFFER_WriteDwordPair", ::Fog::BitBuffer::d2lua_ov_12984, 6, "vppn", "D2BitBufferStrc|int32_t"),
+    D2LUA_OV(12985, "Fog.BitBuffer.BITBUFFER_ReadHuffmanValue", ::Fog::BitBuffer::d2lua_ov_12985, 6, "npp", "D2BitBufferStrc|int32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_BitBuffer = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -114,7 +114,6 @@ void __thiscall SetAccelerator(::ButtonWrapper * pThis, BOOL bEnable);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __thiscall Destructor(::ButtonWrapper * pThis);
-::ButtonWrapper * __thiscall Constructor(::ButtonWrapper * pThis, int nPosX, int nPosY, int nButtonKind, fpButtonOnActivate pfnOnActivate);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::UI::Button::ButtonWrapper

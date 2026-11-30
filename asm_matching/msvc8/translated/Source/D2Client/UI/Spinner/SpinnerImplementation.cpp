@@ -125,8 +125,8 @@
 #include "Source/Storm/Storm.globals.h"
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Client/UI/UIWidgetClasses.h"
 #include "Source/D2Client/UI/Dialog.h"
-#include "Source/D2Client/UI/Spinner.h"
 #include "Source/D2Client/UI/UIWidget.h"
 #include "Source/D2Launch/Src/MainMenus.h"
 #include "Source/Fog/Debug.h"
@@ -154,7 +154,7 @@ void __fastcall Destructor(::SpinnerImplementation * pThis, int) {
         pThis->pVtable = (SpinnerImplementationVtable*)(void*)SpinnerImplementation::vftable;
       }
       __forceinline ~EhState0() {
-        vc8_thiscall(UI::Destructor)((::UIWidget*)pThis);
+        ((UIWidgetBase*)pThis)->~UIWidgetBase();
       }
     };
     EhState0 eh0(pThis);
@@ -351,51 +351,47 @@ int __fastcall OnLeftArrow(::SpinnerImplementation * pThis, int, D2UIMouseMsgStr
     return 0;
 }
 
-// 1.14d mac: 000ee4d6 D2Client::UI::Spinner::SpinnerImplementation::Constructor
-::SpinnerImplementation * __fastcall Constructor(::SpinnerImplementation * pThis, int, int nPosX, int nPosY, BOOL bHorizontal, fpSpinnerRepeatAction pfnRepeatAction) {
-    char szPath[260];
-    D2GfxDataStrc celQueryBuf;
-    pfnEHHandlerRoutine puExcHandler = SehHandler_6ca1d8;
-    void* pExcList = ExceptionList;
-    uint32_t nExcState = 0;
-    ExceptionList = &pExcList;
-    pThis->pVtable = (SpinnerImplementationVtable*)(void*)SpinnerImplementation::vftable;
-    ::SpinnerImplementation* pDC6 = pThis;
-    sprintf(szPath, "%s\\ui\\menu\\spinner", "DATA\\GLOBAL");
-    pDC6 = (::SpinnerImplementation*)Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
-    pThis->nX = nPosX;
-    pThis->pDC6 = (DC6*)pDC6;
-    pThis->nY = nPosY;
-    pThis->pfnRepeatAction = pfnRepeatAction;
-    pThis->bHorizontal = bHorizontal;
-    pThis->bUpPressed = 0;
-    pThis->bDownPressed = 0;
-    pThis->bMouseCaptured = 0;
-    pThis->bInRepeatAction = 0;
-    pThis->nRepeatStep = 0;
-    memset(&celQueryBuf, 0, sizeof(celQueryBuf));
-    celQueryBuf.pDC6 = (DC6*)pDC6;
-    celQueryBuf.nDirection = 0;
-    celQueryBuf.nFrameNumber = 0;
-    DC6Block* pDC6Block = D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData(&celQueryBuf);
-    int32_t pDimVal = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
-    pThis->nButtonHeight = pDimVal;
-    pDimVal = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
-    pThis->nButtonWidth = pDimVal;
-    pThis->nUpButtonY = nPosY;
-    if (pThis->bHorizontal) {
-      pThis->nUpButtonX = nPosX + 1;
-      pThis->nDownButtonX = pDimVal + nPosX;
-      pThis->nDownButtonY = nPosY;
-    } else {
-      pThis->nUpButtonX = nPosX + 1;
-      pThis->nDownButtonX = nPosX + 1;
-      pThis->nDownButtonY = pThis->nButtonHeight + 1 + nPosY;
-    }
+}}}} // namespace D2Client::UI::Spinner::SpinnerImplementation
 
-    ExceptionList = pExcList;
-    return pThis;
+static_assert(sizeof(void*) != 4 || sizeof(SpinnerImplementationClass) == sizeof(::SpinnerImplementation), "SpinnerImplementationClass is ::SpinnerImplementation");
+
+// 1.14d mac: 000ee4d6 D2Client::UI::Spinner::SpinnerImplementation::Constructor
+SpinnerImplementationClass::SpinnerImplementationClass(int nPosX, int nPosY, BOOL bHorizontal, void (*pfnRepeatAction)()) {
+    char szPath[260];
+    D2GfxDataStrc sGfxData;
+    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Spinner::SpinnerImplementation::vftable;
+    sprintf(szPath, "%s\\ui\\menu\\spinner", "DATA\\GLOBAL");
+    DC6* pImage = D2Client::Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
+    nX = nPosX;
+    pDC6 = pImage;
+    nY = nPosY;
+    this->pfnRepeatAction = pfnRepeatAction;
+    this->bHorizontal = bHorizontal;
+    bUpPressed = 0;
+    bDownPressed = 0;
+    bMouseCaptured = 0;
+    bInRepeatAction = 0;
+    nRepeatStep = 0;
+    memset(&sGfxData, 0, sizeof(sGfxData));
+    sGfxData.pDC6 = pImage;
+    sGfxData.nDirection = 0;
+    sGfxData.nFrameNumber = 0;
+    DC6Block* pDC6Block = D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData(&sGfxData);
+    nButtonHeight = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
+    nButtonWidth = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
+    nUpButtonY = nPosY;
+    if (this->bHorizontal) {
+      nUpButtonX = nPosX + 1;
+      nDownButtonX = nButtonWidth + nPosX;
+      nDownButtonY = nPosY;
+    } else {
+      nUpButtonX = nPosX + 1;
+      nDownButtonX = nPosX + 1;
+      nDownButtonY = nButtonHeight + 1 + nPosY;
+    }
 }
+
+namespace D2Client { namespace UI { namespace Spinner { namespace SpinnerImplementation {
 
 // 1.14d mac: 000ee620 D2Client::UI::Spinner::SpinnerImplementation::ScalarDeletingDestructor
 ::SpinnerImplementation * __fastcall ScalarDeletingDestructor(::SpinnerImplementation * pThis, int, uint32_t nFlags) {

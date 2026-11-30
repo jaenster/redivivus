@@ -4,60 +4,60 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3437 = &WAYPOINT_GetActIndexFromMouse; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3438 = &WAYPOINT_GetWaypointIndexFromMouse; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3439 = &Unreferenced_0049c560; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3440 = &DRAW_UI_WaypointGFXLoad; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3441 = &FreeUiImages; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3442 = &InitializeWaypoints; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3443 = &WAYPOINT_SendClosePacket; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3444 = &WAYPOINT_Shutdown; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3445 = &Waypoint_SetWaypointArea; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3446 = &WAYPOINT_PopulateList; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3447 = &Unreferenced_0049c980; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3448 = &DRAW_UI_Waypoint; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3449 = &INPUT_WaypointTravel; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3450 = &WAYPOINT_SendOpenPacket; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3451 = &WAYPOINT_Init; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3452 = &INPUT_WaypointMouseUp; }
-namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3453 = &INPUT_WaypointMouseDown; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3425 = &WAYPOINT_GetActIndexFromMouse; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3426 = &WAYPOINT_GetWaypointIndexFromMouse; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3427 = &Unreferenced_0049c560; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3428 = &DRAW_UI_WaypointGFXLoad; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3429 = &FreeUiImages; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3430 = &InitializeWaypoints; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3431 = &WAYPOINT_SendClosePacket; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3432 = &WAYPOINT_Shutdown; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3433 = &Waypoint_SetWaypointArea; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3434 = &WAYPOINT_PopulateList; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3435 = &Unreferenced_0049c980; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3436 = &DRAW_UI_Waypoint; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3437 = &INPUT_WaypointTravel; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3438 = &WAYPOINT_SendOpenPacket; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3439 = &WAYPOINT_Init; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3440 = &INPUT_WaypointMouseUp; }
+namespace D2Client::UI::Waypoint { constexpr auto d2lua_ov_3441 = &INPUT_WaypointMouseDown; }
 
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.WAYPOINT_GetActIndexFromMouse", ::D2Client::UI::Waypoint::d2lua_ov_3437, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.WAYPOINT_GetWaypointIndexFromMouse", ::D2Client::UI::Waypoint::d2lua_ov_3438, "nnn");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.Unreferenced_0049c560", ::D2Client::UI::Waypoint::d2lua_ov_3439, "v");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.DRAW_UI_WaypointGFXLoad", ::D2Client::UI::Waypoint::d2lua_ov_3440, "v");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.FreeUiImages", ::D2Client::UI::Waypoint::d2lua_ov_3441, "v");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.InitializeWaypoints", ::D2Client::UI::Waypoint::d2lua_ov_3442, "v");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.WAYPOINT_SendClosePacket", ::D2Client::UI::Waypoint::d2lua_ov_3443, "v");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.WAYPOINT_Shutdown", ::D2Client::UI::Waypoint::d2lua_ov_3444, "v");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.Waypoint_SetWaypointArea", ::D2Client::UI::Waypoint::d2lua_ov_3445, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.WAYPOINT_PopulateList", ::D2Client::UI::Waypoint::d2lua_ov_3446, "v");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.Unreferenced_0049c980", ::D2Client::UI::Waypoint::d2lua_ov_3447, "v");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.DRAW_UI_Waypoint", ::D2Client::UI::Waypoint::d2lua_ov_3448, "v");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.INPUT_WaypointTravel", ::D2Client::UI::Waypoint::d2lua_ov_3449, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.WAYPOINT_SendOpenPacket", ::D2Client::UI::Waypoint::d2lua_ov_3450, "v");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.WAYPOINT_Init", ::D2Client::UI::Waypoint::d2lua_ov_3451, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.INPUT_WaypointMouseUp", ::D2Client::UI::Waypoint::d2lua_ov_3452, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Waypoint.INPUT_WaypointMouseDown", ::D2Client::UI::Waypoint::d2lua_ov_3453, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.WAYPOINT_GetActIndexFromMouse", ::D2Client::UI::Waypoint::d2lua_ov_3425, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.WAYPOINT_GetWaypointIndexFromMouse", ::D2Client::UI::Waypoint::d2lua_ov_3426, "nnn");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.Unreferenced_0049c560", ::D2Client::UI::Waypoint::d2lua_ov_3427, "v");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.DRAW_UI_WaypointGFXLoad", ::D2Client::UI::Waypoint::d2lua_ov_3428, "v");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.FreeUiImages", ::D2Client::UI::Waypoint::d2lua_ov_3429, "v");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.InitializeWaypoints", ::D2Client::UI::Waypoint::d2lua_ov_3430, "v");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.WAYPOINT_SendClosePacket", ::D2Client::UI::Waypoint::d2lua_ov_3431, "v");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.WAYPOINT_Shutdown", ::D2Client::UI::Waypoint::d2lua_ov_3432, "v");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.Waypoint_SetWaypointArea", ::D2Client::UI::Waypoint::d2lua_ov_3433, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.WAYPOINT_PopulateList", ::D2Client::UI::Waypoint::d2lua_ov_3434, "v");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.Unreferenced_0049c980", ::D2Client::UI::Waypoint::d2lua_ov_3435, "v");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.DRAW_UI_Waypoint", ::D2Client::UI::Waypoint::d2lua_ov_3436, "v");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.INPUT_WaypointTravel", ::D2Client::UI::Waypoint::d2lua_ov_3437, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.WAYPOINT_SendOpenPacket", ::D2Client::UI::Waypoint::d2lua_ov_3438, "v");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.WAYPOINT_Init", ::D2Client::UI::Waypoint::d2lua_ov_3439, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.INPUT_WaypointMouseUp", ::D2Client::UI::Waypoint::d2lua_ov_3440, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Waypoint.INPUT_WaypointMouseDown", ::D2Client::UI::Waypoint::d2lua_ov_3441, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3437, "D2Client.UI.Waypoint.WAYPOINT_GetActIndexFromMouse", ::D2Client::UI::Waypoint::d2lua_ov_3437, 4, "nnn", ""),
-    D2LUA_OV(3438, "D2Client.UI.Waypoint.WAYPOINT_GetWaypointIndexFromMouse", ::D2Client::UI::Waypoint::d2lua_ov_3438, 4, "nnn", ""),
-    D2LUA_OV(3439, "D2Client.UI.Waypoint.Unreferenced_0049c560", ::D2Client::UI::Waypoint::d2lua_ov_3439, 4, "v", ""),
-    D2LUA_OV(3440, "D2Client.UI.Waypoint.DRAW_UI_WaypointGFXLoad", ::D2Client::UI::Waypoint::d2lua_ov_3440, 4, "v", ""),
-    D2LUA_OV(3441, "D2Client.UI.Waypoint.FreeUiImages", ::D2Client::UI::Waypoint::d2lua_ov_3441, 4, "v", ""),
-    D2LUA_OV(3442, "D2Client.UI.Waypoint.InitializeWaypoints", ::D2Client::UI::Waypoint::d2lua_ov_3442, 4, "v", ""),
-    D2LUA_OV(3443, "D2Client.UI.Waypoint.WAYPOINT_SendClosePacket", ::D2Client::UI::Waypoint::d2lua_ov_3443, 4, "v", ""),
-    D2LUA_OV(3444, "D2Client.UI.Waypoint.WAYPOINT_Shutdown", ::D2Client::UI::Waypoint::d2lua_ov_3444, 4, "v", ""),
-    D2LUA_OV(3445, "D2Client.UI.Waypoint.Waypoint_SetWaypointArea", ::D2Client::UI::Waypoint::d2lua_ov_3445, 4, "vn", ""),
-    D2LUA_OV(3446, "D2Client.UI.Waypoint.WAYPOINT_PopulateList", ::D2Client::UI::Waypoint::d2lua_ov_3446, 4, "v", ""),
-    D2LUA_OV(3447, "D2Client.UI.Waypoint.Unreferenced_0049c980", ::D2Client::UI::Waypoint::d2lua_ov_3447, 4, "v", ""),
-    D2LUA_OV(3448, "D2Client.UI.Waypoint.DRAW_UI_Waypoint", ::D2Client::UI::Waypoint::d2lua_ov_3448, 4, "v", ""),
-    D2LUA_OV(3449, "D2Client.UI.Waypoint.INPUT_WaypointTravel", ::D2Client::UI::Waypoint::d2lua_ov_3449, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3450, "D2Client.UI.Waypoint.WAYPOINT_SendOpenPacket", ::D2Client::UI::Waypoint::d2lua_ov_3450, 4, "v", ""),
-    D2LUA_OV(3451, "D2Client.UI.Waypoint.WAYPOINT_Init", ::D2Client::UI::Waypoint::d2lua_ov_3451, 4, "vp", "uint8_t"),
-    D2LUA_OV(3452, "D2Client.UI.Waypoint.INPUT_WaypointMouseUp", ::D2Client::UI::Waypoint::d2lua_ov_3452, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(3453, "D2Client.UI.Waypoint.INPUT_WaypointMouseDown", ::D2Client::UI::Waypoint::d2lua_ov_3453, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3425, "D2Client.UI.Waypoint.WAYPOINT_GetActIndexFromMouse", ::D2Client::UI::Waypoint::d2lua_ov_3425, 4, "nnn", ""),
+    D2LUA_OV(3426, "D2Client.UI.Waypoint.WAYPOINT_GetWaypointIndexFromMouse", ::D2Client::UI::Waypoint::d2lua_ov_3426, 4, "nnn", ""),
+    D2LUA_OV(3427, "D2Client.UI.Waypoint.Unreferenced_0049c560", ::D2Client::UI::Waypoint::d2lua_ov_3427, 4, "v", ""),
+    D2LUA_OV(3428, "D2Client.UI.Waypoint.DRAW_UI_WaypointGFXLoad", ::D2Client::UI::Waypoint::d2lua_ov_3428, 4, "v", ""),
+    D2LUA_OV(3429, "D2Client.UI.Waypoint.FreeUiImages", ::D2Client::UI::Waypoint::d2lua_ov_3429, 4, "v", ""),
+    D2LUA_OV(3430, "D2Client.UI.Waypoint.InitializeWaypoints", ::D2Client::UI::Waypoint::d2lua_ov_3430, 4, "v", ""),
+    D2LUA_OV(3431, "D2Client.UI.Waypoint.WAYPOINT_SendClosePacket", ::D2Client::UI::Waypoint::d2lua_ov_3431, 4, "v", ""),
+    D2LUA_OV(3432, "D2Client.UI.Waypoint.WAYPOINT_Shutdown", ::D2Client::UI::Waypoint::d2lua_ov_3432, 4, "v", ""),
+    D2LUA_OV(3433, "D2Client.UI.Waypoint.Waypoint_SetWaypointArea", ::D2Client::UI::Waypoint::d2lua_ov_3433, 4, "vn", ""),
+    D2LUA_OV(3434, "D2Client.UI.Waypoint.WAYPOINT_PopulateList", ::D2Client::UI::Waypoint::d2lua_ov_3434, 4, "v", ""),
+    D2LUA_OV(3435, "D2Client.UI.Waypoint.Unreferenced_0049c980", ::D2Client::UI::Waypoint::d2lua_ov_3435, 4, "v", ""),
+    D2LUA_OV(3436, "D2Client.UI.Waypoint.DRAW_UI_Waypoint", ::D2Client::UI::Waypoint::d2lua_ov_3436, 4, "v", ""),
+    D2LUA_OV(3437, "D2Client.UI.Waypoint.INPUT_WaypointTravel", ::D2Client::UI::Waypoint::d2lua_ov_3437, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3438, "D2Client.UI.Waypoint.WAYPOINT_SendOpenPacket", ::D2Client::UI::Waypoint::d2lua_ov_3438, 4, "v", ""),
+    D2LUA_OV(3439, "D2Client.UI.Waypoint.WAYPOINT_Init", ::D2Client::UI::Waypoint::d2lua_ov_3439, 4, "vp", "uint8_t"),
+    D2LUA_OV(3440, "D2Client.UI.Waypoint.INPUT_WaypointMouseUp", ::D2Client::UI::Waypoint::d2lua_ov_3440, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(3441, "D2Client.UI.Waypoint.INPUT_WaypointMouseDown", ::D2Client::UI::Waypoint::d2lua_ov_3441, 4, "vp", "D2UIMouseMsgStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Waypoint = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

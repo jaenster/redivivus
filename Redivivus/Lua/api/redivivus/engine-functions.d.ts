@@ -2751,7 +2751,6 @@ export interface NS_D2Client_UI<T extends Tier> {
     readonly "npcmenu": NS_D2Client_UI_npcmenu<T>;
     readonly "ui": NS_D2Client_UI_ui<T>;
     readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "UIWidget"> | undefined) => P<T, "UIWidget"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "UIWidget"> | undefined) => void>;
 }
 export interface NS_D2Client_UI_Automap<T extends Tier> {
     readonly "AUTOMAP_AddCellByCoords": EngineFunction<(this: void, nCellNo: number, nPixelX: number, nPixelY: number, pAutomapCell1: P<T, "D2AutomapCellStrc"> | undefined, pAutomapCell2: P<T, "D2AutomapCellStrc"> | undefined) => void>;
@@ -2825,12 +2824,8 @@ export interface NS_D2Client_UI_Automap<T extends Tier> {
 export interface NS_D2Client_UI_Button<T extends Tier> {
     readonly "ButtonImplementation": NS_D2Client_UI_Button_ButtonImplementation<T>;
     readonly "ButtonWrapper": NS_D2Client_UI_Button_ButtonWrapper<T>;
-    readonly "__GSHandlerCheck_EH_6ca0d8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca103": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_D2Client_UI_Button_ButtonImplementation<T extends Tier> {
-    readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "ButtonImplementation"> | undefined, nPosX: number, nPosY: number, nButtonKind: number, pfnOnActivate: P<T, "fpButtonOnActivate"> | undefined) => P<T, "ButtonImplementation"> | undefined>;
-    readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "ButtonImplementation"> | undefined) => void>;
     readonly "Draw": EngineFunction<(this: void, pThis: P<T, "ButtonImplementation"> | undefined) => void>;
     readonly "GetValue": EngineFunction<(this: void, pThis: P<T, "ButtonImplementation"> | undefined) => number>;
     readonly "IsMouseInBounds": EngineFunction<(this: void, pThis: P<T, "ButtonImplementation"> | undefined, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => number>;
@@ -2848,7 +2843,6 @@ export interface NS_D2Client_UI_Button_ButtonImplementation<T extends Tier> {
     readonly "SetAccelerator": EngineFunction<(this: void, pThis: P<T, "ButtonImplementation"> | undefined, bEnable: number) => void>;
 }
 export interface NS_D2Client_UI_Button_ButtonWrapper<T extends Tier> {
-    readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "ButtonWrapper"> | undefined, nPosX: number, nPosY: number, nButtonKind: number, pfnOnActivate: P<T, "fpButtonOnActivate"> | undefined) => P<T, "ButtonWrapper"> | undefined>;
     readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "ButtonWrapper"> | undefined) => void>;
     readonly "Draw": EngineFunction<(this: void, pThis: P<T, "ButtonWrapper"> | undefined) => void>;
     readonly "GetValue": EngineFunction<(this: void, pThis: P<T, "ButtonWrapper"> | undefined) => number>;
@@ -2998,12 +2992,8 @@ export interface NS_D2Client_UI_Draw<T extends Tier> {
 export interface NS_D2Client_UI_Editbox<T extends Tier> {
     readonly "EditBoxImplementation": NS_D2Client_UI_Editbox_EditBoxImplementation<T>;
     readonly "EditBoxWrapper": NS_D2Client_UI_Editbox_EditBoxWrapper<T>;
-    readonly "__GSHandlerCheck_EH_6ca138": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca158": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6ca183": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_D2Client_UI_Editbox_EditBoxImplementation<T extends Tier> {
-    readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "EditBoxImplementation"> | undefined, nPosX: number, nPosY: number, nWidth: number, nMaxLines: number, nMaxValue: number, nMaxLength: number, pfnOnEnter: P<T, "fpEditBoxOnEnter"> | undefined, nFont: number) => P<T, "EditBoxImplementation"> | undefined>;
     readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "EditBoxImplementation"> | undefined) => void>;
     readonly "Draw": EngineFunction<(this: void, pThis: P<T, "EditBoxImplementation"> | undefined) => void>;
     readonly "GetRepeatDelta": EngineFunction<(this: void, pThis: P<T, "EditBoxImplementation"> | undefined) => number>;
@@ -3027,7 +3017,6 @@ export interface NS_D2Client_UI_Editbox_EditBoxImplementation<T extends Tier> {
     readonly "SetWidth": EngineFunction<(this: void, pThis: P<T, "EditBoxImplementation"> | undefined, nWidth: number) => void>;
 }
 export interface NS_D2Client_UI_Editbox_EditBoxWrapper<T extends Tier> {
-    readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "EditBoxWrapper"> | undefined, nPosX: number, nPosY: number, nWidth: number, nMaxLines: number, nMaxValue: number, nMaxLength: number, pfnOnEnter: P<T, "fpEditBoxOnEnter"> | undefined, nFont: number) => P<T, "EditBoxWrapper"> | undefined>;
     readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "EditBoxWrapper"> | undefined) => void>;
     readonly "Draw": EngineFunction<(this: void, pThis: P<T, "EditBoxWrapper"> | undefined) => void>;
     readonly "GetRepeatDelta": EngineFunction<(this: void, pThis: P<T, "EditBoxWrapper"> | undefined, nUnused: number) => number>;
@@ -3818,13 +3807,8 @@ export interface NS_D2Client_UI_SpellSel<T extends Tier> {
 export interface NS_D2Client_UI_Spinner<T extends Tier> {
     readonly "SpinnerImplementation": NS_D2Client_UI_Spinner_SpinnerImplementation<T>;
     readonly "SpinnerWrapper": NS_D2Client_UI_Spinner_SpinnerWrapper<T>;
-    readonly "SehHandler_6ca198": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "SehHandler_6ca1b8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "SehHandler_6ca1d8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "SehHandler_6ca203": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_D2Client_UI_Spinner_SpinnerImplementation<T extends Tier> {
-    readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "SpinnerImplementation"> | undefined, nPosX: number, nPosY: number, bHorizontal: number, pfnRepeatAction: P<T, "fpSpinnerRepeatAction"> | undefined) => P<T, "SpinnerImplementation"> | undefined>;
     readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "SpinnerImplementation"> | undefined) => void>;
     readonly "Draw": EngineFunction<(this: void, pThis: P<T, "SpinnerImplementation"> | undefined) => void>;
     readonly "GetRepeatDelta": EngineFunction<(this: void, pThis: P<T, "SpinnerImplementation"> | undefined) => number>;
@@ -3843,7 +3827,6 @@ export interface NS_D2Client_UI_Spinner_SpinnerImplementation<T extends Tier> {
     readonly "ScalarDeletingDestructor": EngineFunction<(this: void, pThis: P<T, "SpinnerImplementation"> | undefined, nFlags: number) => P<T, "SpinnerImplementation"> | undefined>;
 }
 export interface NS_D2Client_UI_Spinner_SpinnerWrapper<T extends Tier> {
-    readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "SpinnerWrapper"> | undefined, nPosX: number, nPosY: number, bHorizontal: number, pfnRepeatAction: P<T, "fpSpinnerRepeatAction"> | undefined) => P<T, "SpinnerWrapper"> | undefined>;
     readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "SpinnerWrapper"> | undefined) => void>;
     readonly "Draw": EngineFunction<(this: void, pThis: P<T, "SpinnerWrapper"> | undefined) => void>;
     readonly "GetRepeatDelta": EngineFunction<(this: void, pThis: P<T, "SpinnerWrapper"> | undefined, nUnused: number) => number>;

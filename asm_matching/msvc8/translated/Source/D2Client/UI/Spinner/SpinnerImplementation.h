@@ -43,7 +43,6 @@ int __fastcall OnLeftArrow(::SpinnerImplementation * pThis, int, struct D2UIMous
 void __fastcall Destructor(::SpinnerImplementation * pThis, int);
 BOOL __fastcall IsMouseOnUpButton(::SpinnerImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
 BOOL __fastcall IsMouseOnDownButton(::SpinnerImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-::SpinnerImplementation * __fastcall Constructor(::SpinnerImplementation * pThis, int, int nPosX, int nPosY, BOOL bHorizontal, fpSpinnerRepeatAction pfnRepeatAction);
 #endif // D2_MODULE_D2Client
 
 }}}} // namespace D2Client::UI::Spinner::SpinnerImplementation

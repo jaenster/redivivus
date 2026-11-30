@@ -284,8 +284,6 @@ set(D2_MODULE_D2Client_UNITS
     Source/D2Client/Skills/SkillsAma.cpp  # 004f4140, 1 run
     Source/D2Client/net_sid.cpp  # 00523ac0 (outside the module's runs), 2 runs
     Source/D2Client/Renderer/Direct3D.cpp  # 006b1d80 (outside the module's runs), 2 runs
-    Source/D2Client/UI/Button.cpp  # 006ca0d8 (outside the module's runs), 1 run
-    Source/D2Client/UI/Spinner.cpp  # 006ca198 (outside the module's runs), 1 run
     Source/D2Client/UI/ListBox.cpp  # 006ca263 (outside the module's runs), 1 run
 )
 

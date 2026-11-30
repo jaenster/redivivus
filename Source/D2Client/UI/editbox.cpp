@@ -126,6 +126,8 @@
 #include "Source/Storm/Storm.globals.h"
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Client/UI/UIWidgetClasses.h"
+#include <new>
 #include "Source/D2Client/UI/Dialog.h"
 #include "Source/D2Client/UI/Editbox.h"
 #include "Source/D2Client/UI/UIWidget.h"
@@ -174,7 +176,7 @@ void __thiscall Destructor(::EditBoxImplementation * pThis) {
         pThis->pVtable = (EditBoxImplementationVtable*)(void*)EditBoxImplementation::vftable;
       }
       __forceinline ~EhState0() {
-        UI::Destructor((::UIWidget*)pThis);
+        ((UIWidgetBase*)pThis)->~UIWidgetBase();
       }
     };
     EhState0 eh0{pThis};
@@ -606,7 +608,7 @@ void __thiscall Destructor(::EditBoxWrapper * pThis) {
         pThis->pVtable = (EditBoxWrapperVtable*)(void*)EditBoxWrapper::vftable;
       }
       __forceinline ~EhState0() {
-        UI::Destructor((::UIWidget*)pThis);
+        ((UIWidgetBase*)pThis)->~UIWidgetBase();
       }
     };
     EhState0 eh0{pThis};
@@ -718,64 +720,58 @@ void __thiscall SetNumericOnly(::EditBoxWrapper * pThis, BOOL bNumericOnly) {
 
 namespace D2Client::UI::Editbox::EditBoxImplementation {
 
-::EditBoxImplementation * __thiscall Constructor(::EditBoxImplementation * pThis, int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, fpEditBoxOnEnter pfnOnEnter, int nFont) {
+} // namespace D2Client::UI::Editbox::EditBoxImplementation
+
+static_assert(sizeof(void*) != 4 || sizeof(EditBoxImplementationClass) == sizeof(::EditBoxImplementation), "EditBoxImplementationClass is ::EditBoxImplementation");
+
+EditBoxImplementationClass::EditBoxImplementationClass(int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, int (*pfnOnEnter)(), int nFont) {
     char szPath[260];
-    uint16_t wszZeroBuf[12];
-    char szZeroBuf[12];
-    pfnEHHandlerRoutine pExcHandler = __GSHandlerCheck_EH_6ca158;
-    void* pPrevExceptionList = ExceptionList;
-    int32_t szExcStateBuf = 0;
-    ExceptionList = &pPrevExceptionList;
-    pThis->pVtable = (EditBoxImplementationVtable*)(void*)EditBoxImplementation::vftable;
-    ::EditBoxImplementation* ppEditBox = pThis;
+    uint16_t wszDigits[11];
+    char szDigits[11];
+    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Editbox::EditBoxImplementation::vftable;
     sprintf(szPath, "%s\\ui\\menu\\textslid", "DATA\\GLOBAL");
-    DC6* pDC6 = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
-    pThis->pDC6 = &pDC6->nVersion;
-    pThis->pfnOnEnter = pfnOnEnter;
+    pDC6 = &D2Client::Core::Archive::IMAGE_LoadDC6Ex(szPath, 0)->nVersion;
+    this->nPosX = nPosX;
+    this->nPosY = nPosY;
+    bHasFocus = 0;
+    this->pfnOnEnter = pfnOnEnter;
+    nBlinkTick = 0;
     size_t nAllocSize = (uint32_t)nMaxLength * 2 + 2;
-    pThis->nPosX = nPosX;
-    pThis->nPosY = nPosY;
-    pThis->bHasFocus = 0;
-    pThis->nBlinkTick = 0;
-    uint16_t* pAllocBuf = (uint16_t*)D2_ALLOC_AT(nAllocSize, ".\\UI\\editbox.cpp", 0x5d);
-    pThis->wszString = pAllocBuf;
-    pAllocBuf = (uint16_t*)D2_ALLOC_AT(nAllocSize, ".\\UI\\editbox.cpp", 0x5e);
-    pThis->wszScratch = pAllocBuf;
-    memset(pThis->wszString, 0, nAllocSize);
-    memset(pThis->wszScratch, 0, nAllocSize);
-    pThis->nMaxValue = nMaxValue;
-    pThis->nMaxLength = nMaxLength;
-    pThis->nTextY = nPosY;
-    pThis->nCursorPos = 0;
-    pThis->nTextLength = 0;
-    pThis->nFont = nFont;
-    pThis->nTextX = nPosX + 1;
-    pThis->bNumericOnly = 1;
-    pThis->bCursorVisible = 1;
-    memcpy(szZeroBuf, "0000000000", 0xb);
-    memset(wszZeroBuf, 0, 11 * sizeof(wszZeroBuf[0]));
+    wszString = (uint16_t*)D2_ALLOC_AT(nAllocSize, ".\\UI\\editbox.cpp", 0x5d);
+    wszScratch = (uint16_t*)D2_ALLOC_AT(nAllocSize, ".\\UI\\editbox.cpp", 0x5e);
+    memset(wszString, 0, nAllocSize);
+    memset(wszScratch, 0, nAllocSize);
+    this->nMaxValue = nMaxValue;
+    this->nMaxLength = nMaxLength;
+    nCursorPos = 0;
+    nTextLength = 0;
+    this->nFont = nFont;
+    nTextX = nPosX + 1;
+    nTextY = nPosY;
+    bNumericOnly = 1;
+    bCursorVisible = 1;
+    memcpy(szDigits, "0000000000", sizeof(szDigits));
+    memset(wszDigits, 0, sizeof(wszDigits));
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nFont);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszZeroBuf, szZeroBuf, 0xb);
+    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszDigits, szDigits, _countof(szDigits));
     if (nWidth <= 0) {
-      int32_t nTextWidth;
-      nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszZeroBuf);
-      pThis->nWidth = nTextWidth / 10 * (nMaxLength + 2);
+      this->nWidth = D2Win::Src::D2WinFont::DRAW_text0(wszDigits) / 10 * (nMaxLength + 2);
     } else {
-      pThis->nWidth = nWidth;
+      this->nWidth = nWidth;
     }
     if (nMaxLines <= 0) {
-      pThis->nMaxLines = 1;
-      pThis->bDrawFrame = 1;
+      this->nMaxLines = 1;
+      bDrawFrame = 1;
     } else {
-      pThis->nMaxLines = nMaxLines;
-      pThis->bDrawFrame = 0;
+      this->nMaxLines = nMaxLines;
+      bDrawFrame = 0;
     }
 
-    pThis->bAllowKeyRepeat = 0;
-    pThis->pfnCharFilter = 0;
-    ExceptionList = pPrevExceptionList;
-    return pThis;
+    bAllowKeyRepeat = 0;
+    pfnCharFilter = 0;
 }
+
+namespace D2Client::UI::Editbox::EditBoxImplementation {
 
 ::EditBoxImplementation * __thiscall ScalarDeletingDestructor(::EditBoxImplementation * pThis, uint32_t nFlags) {
     EditBoxImplementation::Destructor(pThis);
@@ -790,45 +786,19 @@ namespace D2Client::UI::Editbox::EditBoxImplementation {
 
 namespace D2Client::UI::Editbox::EditBoxWrapper {
 
-::EditBoxWrapper * __thiscall Constructor(::EditBoxWrapper * pThis, int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, fpEditBoxOnEnter pfnOnEnter, int nFont) {
-    pfnEHHandlerRoutine pExceptionHandler = __GSHandlerCheck_EH_6ca183; // steer-ok: generated form, kept as emitted
-    void* pSavedExceptionList = ExceptionList;
-    uint32_t dwSehState = 0;
-    ExceptionList = &pSavedExceptionList;
-    pThis->pVtable = (EditBoxWrapperVtable*)(void*)EditBoxWrapper::vftable;
-    ::EditBoxImplementation* ppEditBox = (::EditBoxImplementation*)Storm::Source::SMem::SMemAlloc(sizeof(::EditBoxImplementation), "new", -1, 0);
-    dwSehState = (uint32_t)((uint32_t)((uint32_t)dwSehState >> 8 & 0xffffffu) << 8 | (uint32_t)(uint8_t)1);
-    if (ppEditBox) {
-      ppEditBox = EditBoxImplementation::Constructor(ppEditBox, nPosX, nPosY, nWidth, nMaxLines, nMaxValue, nMaxLength, pfnOnEnter, nFont);
-    } else {
-      ppEditBox = 0;
-    }
+} // namespace D2Client::UI::Editbox::EditBoxWrapper
 
-    pThis->pImplementation = ppEditBox;
-    ExceptionList = pSavedExceptionList;
-    return pThis;
+static_assert(sizeof(void*) != 4 || sizeof(EditBoxWrapperClass) == sizeof(::EditBoxWrapper), "EditBoxWrapperClass is ::EditBoxWrapper");
+
+EditBoxWrapperClass::EditBoxWrapperClass(int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, int (*pfnOnEnter)(), int nFont) {
+    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Editbox::EditBoxWrapper::vftable;
+    pImplementation = (::EditBoxImplementation*)new EditBoxImplementationClass(nPosX, nPosY, nWidth, nMaxLines, nMaxValue, nMaxLength, pfnOnEnter, nFont);
 }
+
+namespace D2Client::UI::Editbox::EditBoxWrapper {
 
 } // namespace D2Client::UI::Editbox::EditBoxWrapper
 
-namespace D2Client::UI::Editbox {
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca138(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca158(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca183(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-} // namespace D2Client::UI::Editbox
 
 
 #if !defined(_WIN32) && D2_OS_MAC
@@ -836,7 +806,7 @@ namespace D2Client::UI::Editbox {
 
 // 1.14d mac: 000a59b6
 void EDITBOX_ConstructWrapper(::EditBoxWrapper * pEditBox, int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, fpEditBoxOnEnter pfnOnEnter, int nFont) {
-    EditBoxWrapper::Constructor(pEditBox, nPosX, nPosY, nWidth, nMaxLines, nMaxValue, nMaxLength, pfnOnEnter, nFont);
+    ::new (pEditBox) EditBoxWrapperClass(nPosX, nPosY, nWidth, nMaxLines, nMaxValue, nMaxLength, pfnOnEnter, nFont);
 }
 
 } // namespace D2Client::UI::Editbox

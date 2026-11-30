@@ -116,7 +116,8 @@
 #include "Source/Storm/Storm.globals.h"
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
-#include "Source/D2Client/UI/Button.h"
+#include "Source/D2Client/UI/UIWidgetClasses.h"
+#include <new>
 #include "Source/D2Client/UI/Dialog.h"
 #include "Source/D2Client/UI/UIWidget.h"
 #include "Source/Fog/Debug.h"
@@ -152,7 +153,7 @@ void __thiscall Destructor(::ButtonWrapper * pThis) {
         pThis->pVtable = (ButtonWrapperVtable*)(void*)ButtonWrapper::vftable;
       }
       __forceinline ~EhState0() {
-        UI::Destructor((::UIWidget*)pThis);
+        ((UIWidgetBase*)pThis)->~UIWidgetBase();
       }
     };
     EhState0 eh0{pThis};
@@ -242,25 +243,17 @@ void __thiscall SetAccelerator(::ButtonWrapper * pThis, BOOL bEnable) {
     pThis->pImplementation->pVtable->SetAccelerator(pThis->pImplementation, bEnable);
 }
 
-// 1.14d mac: 0009c7ae D2Client::UI::Button::ButtonWrapper::Constructor
-::ButtonWrapper * __thiscall Constructor(::ButtonWrapper * pThis, int nPosX, int nPosY, int nButtonKind, fpButtonOnActivate pfnOnActivate) {
-    pfnEHHandlerRoutine pExcHandler = __GSHandlerCheck_EH_6ca103; // steer-ok: generated form, kept as emitted
-    void* pPrevExceptionList = ExceptionList;
-    int32_t dwExcState = 0;
-    ExceptionList = &pPrevExceptionList;
-    pThis->pVtable = (ButtonWrapperVtable*)(void*)ButtonWrapper::vftable;
-    ::ButtonImplementation* pNewButtonImpl = (::ButtonImplementation*)Storm::Source::SMem::SMemAlloc(sizeof(::ButtonImplementation), "new", -1, 0);
-    dwExcState = (uint32_t)((uint32_t)((uint32_t)dwExcState >> 8 & 0xffffffu) << 8 | (uint32_t)(uint8_t)1);
-    if (pNewButtonImpl) {
-      pNewButtonImpl = ButtonImplementation::Constructor(pNewButtonImpl, nPosX, nPosY, nButtonKind, pfnOnActivate);
-    } else {
-      pNewButtonImpl = 0;
-    }
+} // namespace D2Client::UI::Button::ButtonWrapper
 
-    pThis->pImplementation = pNewButtonImpl;
-    ExceptionList = pPrevExceptionList;
-    return pThis;
+static_assert(sizeof(void*) != 4 || sizeof(ButtonWrapperClass) == sizeof(::ButtonWrapper), "ButtonWrapperClass is ::ButtonWrapper");
+
+// 1.14d mac: 0009c7ae D2Client::UI::Button::ButtonWrapper::Constructor
+ButtonWrapperClass::ButtonWrapperClass(int nPosX, int nPosY, int nButtonKind, int (*pfnOnActivate)()) {
+    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Button::ButtonWrapper::vftable;
+    pImplementation = (::ButtonImplementation*)new ButtonImplementationClass(nPosX, nPosY, nButtonKind, pfnOnActivate);
 }
+
+namespace D2Client::UI::Button::ButtonWrapper {
 
 } // namespace D2Client::UI::Button::ButtonWrapper
 
@@ -269,7 +262,7 @@ namespace D2Client::UI::Button::ButtonWrapper {
 
 // 1.14d mac: 0009c7a4
 void __stdcall BUTTON_ConstructWrapper(::ButtonWrapper * pButton, int nPosX, int nPosY, int nButtonKind, fpButtonOnActivate pfnOnActivate) {
-    Constructor(pButton, nPosX, nPosY, nButtonKind, pfnOnActivate);
+    ::new (pButton) ButtonWrapperClass(nPosX, nPosY, nButtonKind, pfnOnActivate);
 }
 
 } // namespace D2Client::UI::Button::ButtonWrapper

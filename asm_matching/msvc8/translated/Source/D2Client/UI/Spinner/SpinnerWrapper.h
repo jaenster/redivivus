@@ -230,7 +230,6 @@ int __fastcall GetRepeatDelta(::SpinnerWrapper * pThis, int, int nUnused);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __fastcall Destructor(::SpinnerWrapper * pThis, int);
-::SpinnerWrapper * __fastcall Constructor(::SpinnerWrapper * pThis, int, int nPosX, int nPosY, BOOL bHorizontal, fpSpinnerRepeatAction pfnRepeatAction);
 #endif // D2_MODULE_D2Client
 
 }}}} // namespace D2Client::UI::Spinner::SpinnerWrapper
