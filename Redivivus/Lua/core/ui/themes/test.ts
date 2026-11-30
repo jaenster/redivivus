@@ -110,6 +110,9 @@ class TestTheme implements Theme {
         if (variant === ButtonVariant.Cancel) return 60;
         return this.buttonRoom(this.fitButton(0));
     }
+    buttonText(label: string): string {
+        return label;
+    }
     fitButton(labelWidth: number): ButtonVariant {
         return labelWidth <= 100 ? ButtonVariant.Short : ButtonVariant.Narrow;
     }

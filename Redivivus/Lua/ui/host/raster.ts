@@ -279,7 +279,7 @@ export class Raster implements Backend {
         }
     }
 
-    drawText(f: FontHandle, text: string, x: number, y: number, colour: number): void {
+    drawText(f: FontHandle, text: string, x: number, y: number, colour: number, mode: BlendMode = BlendMode.Normal): void {
         const ft = this.font(f);
         if (ft === undefined) return;
         const remap = colour > 0 && colour < 13 ? this.src.palette.text[colour] : undefined;
@@ -297,7 +297,7 @@ export class Raster implements Backend {
                 const gy = bottom - fr.height + 1;
                 const ink = inkOf(fr);
                 const inside = gx + ink.x0 >= cut.x0 && gy + ink.y0 >= cut.y0 && gx + ink.x1 <= cut.x1 && gy + ink.y1 <= cut.y1;
-                if (ink.x0 < ink.x1 && (inside || remap === undefined)) this.blit(fr, gx, gy, BlendMode.Normal, remap, cut);
+                if (ink.x0 < ink.x1 && (inside || remap === undefined)) this.blit(fr, gx, gy, mode, remap, cut);
             }
             cx += ft.advance[c];
         }

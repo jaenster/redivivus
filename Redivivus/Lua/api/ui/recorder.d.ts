@@ -1,5 +1,6 @@
 // Generated from Redivivus/Lua/core/ui/recorder.ts by Redivivus/Lua/tools/src/gen.ts. Do not edit.
-import type { Backend, BlendMode, FontHandle, SpriteHandle } from "./backend";
+import { BlendMode } from "../redivivus/enums";
+import type { Backend, FontHandle, SpriteHandle } from "./backend";
 export declare class Recorder implements Backend {
     private readonly inner;
     lines: string[];
@@ -23,7 +24,7 @@ export declare class Recorder implements Backend {
     drawNineSlice(s: SpriteHandle, frames: number[], x: number, y: number, w: number, h: number, mode: BlendMode): void;
     fillRect(x: number, y: number, w: number, h: number, rgb: number, alpha: number): void;
     drawLine(x0: number, y0: number, x1: number, y1: number, rgb: number, alpha: number): void;
-    drawText(f: FontHandle, text: string, x: number, y: number, colour: number): void;
+    drawText(f: FontHandle, text: string, x: number, y: number, colour: number, mode?: BlendMode): void;
     pushScissor(x: number, y: number, w: number, h: number): void;
     popScissor(): void;
     text(): string;

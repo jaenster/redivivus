@@ -62,7 +62,7 @@ function backend(): Backend | undefined {
             n.drawNineSlice(s, frames, x, y, w, h, mode),
         fillRect: (x: number, y: number, w: number, h: number, rgb: number, alpha: number) => n.fillRect(x, y, w, h, rgb, alpha),
         drawLine: (x0: number, y0: number, x1: number, y1: number, rgb: number, alpha: number) => n.drawLine(x0, y0, x1, y1, rgb, alpha),
-        drawText: (f: number, text: string, x: number, y: number, colour: number) => n.drawText(f, text, x, y, colour),
+        drawText: (f: number, text: string, x: number, y: number, colour: number, mode?: number) => n.drawText(f, text, x, y, colour, mode),
         pushScissor: (x: number, y: number, w: number, h: number) => n.pushScissor(x, y, w, h),
         popScissor: () => n.popScissor(),
     };

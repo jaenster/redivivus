@@ -43,8 +43,9 @@ export interface Backend {
     /**
      * A run of text with its line top at (x, y), in one of the game's text colours (the index a
      * colour code names: 0 white, 1 red, 2 green, 3 blue, 4 gold, ...). No codes, no line breaks.
+     * `mode` blends the glyphs as drawSprite does (Normal when left out).
      */
-    drawText(font: FontHandle, text: string, x: number, y: number, colour: number): void;
+    drawText(font: FontHandle, text: string, x: number, y: number, colour: number, mode?: BlendMode): void;
     /** Narrows the drawable area to its intersection with this rectangle. */
     pushScissor(x: number, y: number, w: number, h: number): void;
     popScissor(): void;

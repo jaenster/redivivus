@@ -100,7 +100,7 @@ public:
     }
     void FillRect(int x, int y, int, int, uint32_t, int) override { aDraws.push_back({ "rect", "", x, y }); }
     void DrawLine(int x0, int y0, int, int, uint32_t, int) override { aDraws.push_back({ "line", "", x0, y0 }); }
-    void DrawText(int, const char* psz, size_t n, int x, int y, int) override { aDraws.push_back({ "text", std::string(psz, n), x, y }); }
+    void DrawText(int, const char* psz, size_t n, int x, int y, int, int) override { aDraws.push_back({ "text", std::string(psz, n), x, y }); }
     void PushScissor(int, int, int, int) override { nPushes++; }
     void PopScissor() override { nPops++; }
 
@@ -340,7 +340,7 @@ void RunMenuTests(const char* pszRoot) {
     Frame(pRt, tUi);
     Check(tUi.nFrames == 1 && tUi.Text("Menu Mod screen") != nullptr && tUi.nPushes == tUi.nPops,
           "  inside it the screen draws with the stock theme, every scissor popped");
-    const Draw* pClose = tUi.Text("Close");
+    const Draw* pClose = tUi.Text("CLOSE");  // the stock theme writes button labels in capitals
     if (pClose) {
         Click(pRt, pClose->nX + 2, pClose->nY + 2);
     }
@@ -386,7 +386,7 @@ void RunMenuTests(const char* pszRoot) {
     }
     Frame(pRt, tUi);
     Check(tUi.Text("1 pending change: restart to apply.") != nullptr, "  toggling a mod is a pending change");
-    const Draw* pApply = tUi.Text("Apply and restart");
+    const Draw* pApply = tUi.Text("APPLY AND RESTART");
     if (pApply) {
         Click(pRt, pApply->nX + 2, pApply->nY + 2);
     }

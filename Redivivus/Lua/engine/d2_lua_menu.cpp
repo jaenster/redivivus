@@ -460,7 +460,7 @@ public:
         int bx = (int)(x0 + t1 * dx + 0.5), by = (int)(y0 + t1 * dy + 0.5);
         Gfx::D2GFX_DrawLine(ax, ay, bx, by, Colour(nRgb), (DWORD)nAlpha);
     }
-    void DrawText(int nFont, const char* psz, size_t n, int x, int y, int nColour) override {
+    void DrawText(int nFont, const char* psz, size_t n, int x, int y, int nColour, int nMode) override {
         if (aClip.empty() || !ValidFont(nFont)) {
             return;
         }
@@ -469,6 +469,7 @@ public:
         DC6* pDc6 = D2LuaFont_Dc6();
         Rect c = Top();
         GLOBALPALLETE eColour = (GLOBALPALLETE)(nColour >= 0 && nColour < 13 ? nColour : 0);
+        DRAWMODE eMode = DrawMode(nMode);
         int cx = x;
         int nBottom = y + nAscent - 1;
         for (size_t i = 0; i < n; i++) {
@@ -487,10 +488,10 @@ public:
                 if (ink.Empty()) {
                     // A space: nothing to draw.
                 } else if (Inside(inkBox, c)) {
-                    Gfx::D2GFX_DrawShiftedImage(&fr.tGfx, cx, nBottom, -1, DRAW_SOLID, eColour);
+                    Gfx::D2GFX_DrawShiftedImage(&fr.tGfx, cx, nBottom, -1, eMode, eColour);
                 } else if (!vis.Empty() && eColour == 0) {
                     D2GfxTileRectStrc tClip = { vis.x0, vis.x1, vis.y0, vis.y1 };
-                    Gfx::D2GFX_DrawSprite6(&fr.tGfx, cx, nBottom, &tClip, DRAW_SOLID);
+                    Gfx::D2GFX_DrawSprite6(&fr.tGfx, cx, nBottom, &tClip, eMode);
                 }
             }
             cx += Advance(g);
@@ -852,8 +853,10 @@ void D2LuaMenu_MainMenu(D2ControlStrc** apList, int* pnCount) {
         }
         uint16_t wsz[32];
         size_t n = 0;
+        // In capitals, as the game's own button strings are (the stock theme's buttonText).
         for (; n < aLabels[i].size() && n < 31; n++) {
-            wsz[n] = (uint8_t)aLabels[i][n];
+            uint8_t c = (uint8_t)aLabels[i][n];
+            wsz[n] = c >= 'a' && c <= 'z' ? (uint16_t)(c - 0x20) : c;
         }
         wsz[n] = 0;
         D2Win::Src::D2WinButton::D2WINBUTTON_SetTextWithFont(pButton, 9, wsz, 0);

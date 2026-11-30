@@ -2,7 +2,8 @@
 // another backend (the built-in test metrics, or a real renderer). The draw list is what tests
 // compare between Node and LuaJIT, so numbers are printed as integers and names as loaded.
 
-import type { Backend, BlendMode, FontHandle, SpriteHandle } from "./backend";
+import { BlendMode } from "../redivivus/enums";
+import type { Backend, FontHandle, SpriteHandle } from "./backend";
 
 function hex(rgb: number): string {
     const digits = "0123456789abcdef";
@@ -85,9 +86,10 @@ export class Recorder implements Backend {
         this.lines.push(`line ${x0} ${y0} ${x1} ${y1} ${hex(rgb)} ${alpha}`);
         this.inner.drawLine(x0, y0, x1, y1, rgb, alpha);
     }
-    drawText(f: FontHandle, text: string, x: number, y: number, colour: number): void {
-        this.lines.push(`text ${this.font(f)} ${x} ${y} ${colour} ${text}`);
-        this.inner.drawText(f, text, x, y, colour);
+    drawText(f: FontHandle, text: string, x: number, y: number, colour: number, mode?: BlendMode): void {
+        const m = mode === undefined || mode === BlendMode.Normal ? "" : ` mode=${mode}`;
+        this.lines.push(`text ${this.font(f)} ${x} ${y} ${colour}${m} ${text}`);
+        this.inner.drawText(f, text, x, y, colour, mode);
     }
     pushScissor(x: number, y: number, w: number, h: number): void {
         this.lines.push(`clip ${x} ${y} ${w} ${h}`);
