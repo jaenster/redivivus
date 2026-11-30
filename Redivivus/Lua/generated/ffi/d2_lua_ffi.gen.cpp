@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1399 records, arm64: 1373 records; none on any other target.
+// i686: 1400 records, arm64: 1373 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -24783,6 +24783,38 @@ static const char kPart9[] =
     "struct D2PetDataStrc pPetData;\n"
     "struct D2PetStrc *pNext;\n"
     "};\n"
+    "struct __attribute__((packed)) D2PetTypeTxt {\n"
+    "uint32_t petType;\n"
+    "union {\n"
+    "struct {\n"
+    "uint8_t warp : 1;\n"
+    "uint8_t range : 1;\n"
+    "uint8_t partysend : 1;\n"
+    "uint8_t unsummon : 1;\n"
+    "uint8_t automap : 1;\n"
+    "uint8_t drawhp : 1;\n"
+    "uint8_t  : 2;\n"
+    "};\n"
+    "uint8_t aFlagBytes[1];\n"
+    "};\n"
+    "uint8_t field_0x5;\n"
+    "uint8_t field_0x6;\n"
+    "uint8_t field_0x7;\n"
+    "short group;\n"
+    "short basemax;\n"
+    "uint16_t name;\n"
+    "uint8_t icontype;\n"
+    "char baseicon[32];\n"
+    "char micon[4][32];\n"
+    "uint8_t field_0xaf;\n"
+    "uint8_t field_0xb0;\n"
+    "uint8_t field_0xb1;\n"
+    "short mclass[4];\n"
+    "uint8_t field_0xba;\n"
+    "uint8_t field_0xbb;\n"
+    "int nSkillIndexCounter;\n"
+    "short nSkillId[16];\n"
+    "};\n"
     "struct D2PickableStrc {\n"
     "eD2Quests eQuestId;\n"
     "uint8_t nQuestItemBit;\n"
@@ -25289,6 +25321,9 @@ static const char kPart9[] =
     "int nSize;\n"
     "struct D2QualityItemsTxt *pTable;\n"
     "};\n"
+    ""
+    ;
+static const char kPart10[] =
     "struct __attribute__((packed)) D2QualityItemsTxt {\n"
     "bool armor;\n"
     "bool weapon;\n"
@@ -25334,9 +25369,6 @@ static const char kPart9[] =
     "uint8_t field_0x6;\n"
     "uint8_t field_0x7;\n"
     "};\n"
-    ""
-    ;
-static const char kPart10[] =
     "struct D2QuestArgStrcUnion3 {\n"
     "int nOldLevel;\n"
     "int nNewLevel;\n"
@@ -27489,6 +27521,9 @@ static const char kPart10[] =
     "struct D2StatesDataTbls {\n"
     "uint32_t nStateBitmask[40];\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct __attribute__((packed)) D2StatesTxt {\n"
     "short state;\n"
     "short overlay[4];\n"
@@ -27570,9 +27605,6 @@ static const char kPart10[] =
     "short skill;\n"
     "short missile;\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct __attribute__((packed)) D2StaticFieldArgStrc {\n"
     "int32_t nCalc1;\n"
     "int32_t nDrainPct;\n"
@@ -29744,6 +29776,9 @@ static const char kPart11[] =
     "uint8_t **GetVertexBufferDesc;\n"
     "uint8_t **Optimize;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct IDirect3DViewport3Vtbl {\n"
     "void *QueryInterface;\n"
     "void *AddRef;\n"
@@ -29808,9 +29843,6 @@ static const char kPart11[] =
     "void *Initialize;\n"
     "void *SetEntries;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct IDirectDrawSurface1Vtbl {\n"
     "void *QueryInterface;\n"
     "void *AddRef;\n"
@@ -31136,7 +31168,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1399;
+static const int kRecords = 1400;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
