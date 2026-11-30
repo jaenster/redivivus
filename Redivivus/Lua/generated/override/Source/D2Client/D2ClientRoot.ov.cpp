@@ -105,8 +105,6 @@ namespace D2Client { constexpr auto d2lua_ov_903 = &WARDEN_DecryptModule; }
 namespace D2Client { constexpr auto d2lua_ov_904 = &WARDEN_RC4Init; }
 namespace D2Client { constexpr auto d2lua_ov_905 = &SKILLSSOR_StatExpireCallback_ClearState; }
 namespace D2Client { constexpr auto d2lua_ov_906 = &SKILLSASS_StatExpireCallback_ClearState; }
-namespace D2Client { constexpr auto d2lua_ov_907 = &SehHandler_6ca218; }
-namespace D2Client { constexpr auto d2lua_ov_908 = &SehHandler_6ca238; }
 
 D2LUA_OV_CHECK("D2Client.CMD_AutomapCenterOnPlayer_Unref_0040d530", ::D2Client::d2lua_ov_810, "v");
 D2LUA_OV_CHECK("D2Client.TriggerEndGameCongratsExit", ::D2Client::d2lua_ov_811, "v");
@@ -209,8 +207,6 @@ D2LUA_OV_CHECK("D2Client.WARDEN_DecryptModule", ::D2Client::d2lua_ov_903, "npnpn
 D2LUA_OV_CHECK("D2Client.WARDEN_RC4Init", ::D2Client::d2lua_ov_904, "vppn");
 D2LUA_OV_CHECK("D2Client.SKILLSSOR_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_905, "vwnp");
 D2LUA_OV_CHECK("D2Client.SKILLSASS_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_906, "vwnp");
-D2LUA_OV_CHECK("D2Client.SehHandler_6ca218", ::D2Client::d2lua_ov_907, "npppp");
-D2LUA_OV_CHECK("D2Client.SehHandler_6ca238", ::D2Client::d2lua_ov_908, "npppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(810, "D2Client.CMD_AutomapCenterOnPlayer_Unref_0040d530", ::D2Client::d2lua_ov_810, 4, "v", ""),
@@ -314,8 +310,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(904, "D2Client.WARDEN_RC4Init", ::D2Client::d2lua_ov_904, 4, "vppn", "D2RC4StateStrc|uint8_t"),
     D2LUA_OV(905, "D2Client.SKILLSSOR_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_905, 4, "vwnp", "D2UnitStrc|D2StatListExStrc"),
     D2LUA_OV(906, "D2Client.SKILLSASS_StatExpireCallback_ClearState", ::D2Client::d2lua_ov_906, 4, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(907, "D2Client.SehHandler_6ca218", ::D2Client::d2lua_ov_907, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(908, "D2Client.SehHandler_6ca238", ::D2Client::d2lua_ov_908, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_D2ClientRoot = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

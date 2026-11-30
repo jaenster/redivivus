@@ -4,33 +4,33 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5373 = &DRLGPATH_GetSimpleDistancePacked; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5374 = &DRLGPATH_GetDirectionDeltaTable; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5375 = &DRLGPATH_IsPositionInBounds; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5376 = &DRLGPATH_AdvanceNodeDirection; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5377 = &DRLGPATH_AdvancePathNodeChain; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5378 = &DRLGPATH_AStarExpandNode; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5379 = &DRLGPATH_ExtractPathFromResult; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5380 = &DRLGPATH_FindPathAStar; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5365 = &DRLGPATH_GetSimpleDistancePacked; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5366 = &DRLGPATH_GetDirectionDeltaTable; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5367 = &DRLGPATH_IsPositionInBounds; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5368 = &DRLGPATH_AdvanceNodeDirection; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5369 = &DRLGPATH_AdvancePathNodeChain; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5370 = &DRLGPATH_AStarExpandNode; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5371 = &DRLGPATH_ExtractPathFromResult; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5372 = &DRLGPATH_FindPathAStar; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetSimpleDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_5373, "nnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionDeltaTable", ::D2Common::Drlg::Path::d2lua_ov_5374, "pnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_IsPositionInBounds", ::D2Common::Drlg::Path::d2lua_ov_5375, "npn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_AdvanceNodeDirection", ::D2Common::Drlg::Path::d2lua_ov_5376, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_AdvancePathNodeChain", ::D2Common::Drlg::Path::d2lua_ov_5377, "ppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_AStarExpandNode", ::D2Common::Drlg::Path::d2lua_ov_5378, "pnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ExtractPathFromResult", ::D2Common::Drlg::Path::d2lua_ov_5379, "npp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_FindPathAStar", ::D2Common::Drlg::Path::d2lua_ov_5380, "npp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetSimpleDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_5365, "nnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionDeltaTable", ::D2Common::Drlg::Path::d2lua_ov_5366, "pnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_IsPositionInBounds", ::D2Common::Drlg::Path::d2lua_ov_5367, "npn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_AdvanceNodeDirection", ::D2Common::Drlg::Path::d2lua_ov_5368, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_AdvancePathNodeChain", ::D2Common::Drlg::Path::d2lua_ov_5369, "ppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_AStarExpandNode", ::D2Common::Drlg::Path::d2lua_ov_5370, "pnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ExtractPathFromResult", ::D2Common::Drlg::Path::d2lua_ov_5371, "npp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_FindPathAStar", ::D2Common::Drlg::Path::d2lua_ov_5372, "npp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5373, "D2Common.Drlg.Path.DRLGPATH_GetSimpleDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_5373, 6, "nnn", ""),
-    D2LUA_OV(5374, "D2Common.Drlg.Path.DRLGPATH_GetDirectionDeltaTable", ::D2Common::Drlg::Path::d2lua_ov_5374, 6, "pnn", "uint8_t"),
-    D2LUA_OV(5375, "D2Common.Drlg.Path.DRLGPATH_IsPositionInBounds", ::D2Common::Drlg::Path::d2lua_ov_5375, 6, "npn", "D2DrlgAStarContextStrc"),
-    D2LUA_OV(5376, "D2Common.Drlg.Path.DRLGPATH_AdvanceNodeDirection", ::D2Common::Drlg::Path::d2lua_ov_5376, 6, "vpp", "D2DrlgRoomAStarNodeStrc|D2DrlgAStarContextStrc"),
-    D2LUA_OV(5377, "D2Common.Drlg.Path.DRLGPATH_AdvancePathNodeChain", ::D2Common::Drlg::Path::d2lua_ov_5377, 6, "ppp", "D2DrlgRoomAStarNodeStrc|D2DrlgAStarContextStrc|D2DrlgRoomAStarNodeStrc"),
-    D2LUA_OV(5378, "D2Common.Drlg.Path.DRLGPATH_AStarExpandNode", ::D2Common::Drlg::Path::d2lua_ov_5378, 6, "pnpp", "D2DrlgRoomAStarNodeStrc|D2PathTypeArg|D2DrlgAStarContextStrc"),
-    D2LUA_OV(5379, "D2Common.Drlg.Path.DRLGPATH_ExtractPathFromResult", ::D2Common::Drlg::Path::d2lua_ov_5379, 6, "npp", "D2PathTypeArg|D2DrlgRoomAStarNodeStrc"),
-    D2LUA_OV(5380, "D2Common.Drlg.Path.DRLGPATH_FindPathAStar", ::D2Common::Drlg::Path::d2lua_ov_5380, 6, "npp", "D2DrlgRoomCoordsStrc|D2PathTypeArg"),
+    D2LUA_OV(5365, "D2Common.Drlg.Path.DRLGPATH_GetSimpleDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_5365, 6, "nnn", ""),
+    D2LUA_OV(5366, "D2Common.Drlg.Path.DRLGPATH_GetDirectionDeltaTable", ::D2Common::Drlg::Path::d2lua_ov_5366, 6, "pnn", "uint8_t"),
+    D2LUA_OV(5367, "D2Common.Drlg.Path.DRLGPATH_IsPositionInBounds", ::D2Common::Drlg::Path::d2lua_ov_5367, 6, "npn", "D2DrlgAStarContextStrc"),
+    D2LUA_OV(5368, "D2Common.Drlg.Path.DRLGPATH_AdvanceNodeDirection", ::D2Common::Drlg::Path::d2lua_ov_5368, 6, "vpp", "D2DrlgRoomAStarNodeStrc|D2DrlgAStarContextStrc"),
+    D2LUA_OV(5369, "D2Common.Drlg.Path.DRLGPATH_AdvancePathNodeChain", ::D2Common::Drlg::Path::d2lua_ov_5369, 6, "ppp", "D2DrlgRoomAStarNodeStrc|D2DrlgAStarContextStrc|D2DrlgRoomAStarNodeStrc"),
+    D2LUA_OV(5370, "D2Common.Drlg.Path.DRLGPATH_AStarExpandNode", ::D2Common::Drlg::Path::d2lua_ov_5370, 6, "pnpp", "D2DrlgRoomAStarNodeStrc|D2PathTypeArg|D2DrlgAStarContextStrc"),
+    D2LUA_OV(5371, "D2Common.Drlg.Path.DRLGPATH_ExtractPathFromResult", ::D2Common::Drlg::Path::d2lua_ov_5371, 6, "npp", "D2PathTypeArg|D2DrlgRoomAStarNodeStrc"),
+    D2LUA_OV(5372, "D2Common.Drlg.Path.DRLGPATH_FindPathAStar", ::D2Common::Drlg::Path::d2lua_ov_5372, 6, "npp", "D2DrlgRoomCoordsStrc|D2PathTypeArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_IDAstar = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

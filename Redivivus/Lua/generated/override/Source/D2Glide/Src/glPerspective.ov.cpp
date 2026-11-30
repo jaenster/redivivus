@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11473 = &RENDERER_GLIDE_AllocPerspectiveLUT; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11474 = &RENDERER_GLIDE_FreePerspectiveLUT; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11465 = &RENDERER_GLIDE_AllocPerspectiveLUT; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11466 = &RENDERER_GLIDE_FreePerspectiveLUT; }
 
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocPerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11473, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_FreePerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11474, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocPerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11465, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_FreePerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11466, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11473, "D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocPerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11473, 4, "v", ""),
-    D2LUA_OV(11474, "D2Glide.Renderer.Glide.RENDERER_GLIDE_FreePerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11474, 4, "v", ""),
+    D2LUA_OV(11465, "D2Glide.Renderer.Glide.RENDERER_GLIDE_AllocPerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11465, 4, "v", ""),
+    D2LUA_OV(11466, "D2Glide.Renderer.Glide.RENDERER_GLIDE_FreePerspectiveLUT", ::D2Glide::Renderer::Glide::d2lua_ov_11466, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Glide_Src_glPerspective = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

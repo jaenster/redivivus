@@ -828,7 +828,7 @@
       ]
     },
     {
-      "name": "Constructor",
+      "name": "ListBoxImplementationClass",
       "address": "004bf650",
       "lines": [
         {
@@ -836,7 +836,7 @@
           "address": "004bf650"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementationClass",
       "calledFunctions": [
         "Constructor",
         "CONTAINER_InitializeBuffer",
@@ -1095,6 +1095,28 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "_unwindfunclet$??0ListBoxImplementationClass@@QAE@HHHHHHHP6AXXZ_N@Z$0",
+      "address": "006ca230",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca230"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??0ListBoxImplementationClass@@QAE@HHHHHHHP6AXXZ_N@Z",
+      "address": "006ca238",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca238"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }

@@ -4,115 +4,115 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11612 = &STRING_ZeroOneWCHAR; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11613 = &STRING_CompareWideStrings; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11614 = &UNICODE_CompareWideStringsN; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11615 = &UNICODE_CompareWideStringsNoCase; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11616 = &UNICODE_CompareWideStringsNNoCase; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11617 = &UNICODE_FindWideChar; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11618 = &AppendToBuffer; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11619 = &UNICODE_AppendWideStringN; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11620 = &WSTRING_PutWideCharIntoBuffer; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11621 = &STRING_CopyWideString; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11622 = &STRING_GetWideStringLength; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11623 = &UNICODE_FindSubstringNoCase; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11624 = &UNICODE_FindSubstring; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11626 = &Unreferenced_00526d00; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11627 = &UNICODE_CheckLineBreakPosition; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11628 = &STRING_ConvertCharToWchar; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11629 = &STRING_CopyCharToWCharWithSetMaxSize; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11630 = &UNICODE_WideToMultiByte; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11631 = &UNICODE_CheckTrailingPunctuation; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11632 = &UNICODE_CheckLeadingPunctuation; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11633 = &UNICODE_FormatPossessiveName; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11634 = &UNICODE_FreeBuffer; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11635 = &UNICODE_AllocBuffer; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11636 = &UNICODE_ReadByteRange; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11637 = &UNICODE_CheckByteInRange; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11638 = &UNICODE_IsControlChar; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11639 = &UNICODE_FreeKamapTables; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11640 = &UNICODE_LoadKamapFile; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11641 = &UNICODE_MapCharacterToCode; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11642 = &UNICODE_CompareKamapEntry; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11643 = &UNICODE_BinarySearchKamap; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11644 = &UNICODE_ConvertMultiByteToWide; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11645 = &UNICODE_ConvertWideToMultiByte; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11646 = &UNICODE_GetMultiByteLength; }
-namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11647 = &UNICODE_GetWideCharCount; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11604 = &STRING_ZeroOneWCHAR; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11605 = &STRING_CompareWideStrings; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11606 = &UNICODE_CompareWideStringsN; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11607 = &UNICODE_CompareWideStringsNoCase; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11608 = &UNICODE_CompareWideStringsNNoCase; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11609 = &UNICODE_FindWideChar; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11610 = &AppendToBuffer; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11611 = &UNICODE_AppendWideStringN; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11612 = &WSTRING_PutWideCharIntoBuffer; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11613 = &STRING_CopyWideString; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11614 = &STRING_GetWideStringLength; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11615 = &UNICODE_FindSubstringNoCase; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11616 = &UNICODE_FindSubstring; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11618 = &Unreferenced_00526d00; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11619 = &UNICODE_CheckLineBreakPosition; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11620 = &STRING_ConvertCharToWchar; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11621 = &STRING_CopyCharToWCharWithSetMaxSize; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11622 = &UNICODE_WideToMultiByte; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11623 = &UNICODE_CheckTrailingPunctuation; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11624 = &UNICODE_CheckLeadingPunctuation; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11625 = &UNICODE_FormatPossessiveName; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11626 = &UNICODE_FreeBuffer; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11627 = &UNICODE_AllocBuffer; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11628 = &UNICODE_ReadByteRange; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11629 = &UNICODE_CheckByteInRange; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11630 = &UNICODE_IsControlChar; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11631 = &UNICODE_FreeKamapTables; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11632 = &UNICODE_LoadKamapFile; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11633 = &UNICODE_MapCharacterToCode; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11634 = &UNICODE_CompareKamapEntry; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11635 = &UNICODE_BinarySearchKamap; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11636 = &UNICODE_ConvertMultiByteToWide; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11637 = &UNICODE_ConvertWideToMultiByte; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11638 = &UNICODE_GetMultiByteLength; }
+namespace D2Lang::Unicode::UNISYS { constexpr auto d2lua_ov_11639 = &UNICODE_GetWideCharCount; }
 
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.STRING_ZeroOneWCHAR", ::D2Lang::Unicode::UNISYS::d2lua_ov_11612, "vp");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.STRING_CompareWideStrings", ::D2Lang::Unicode::UNISYS::d2lua_ov_11613, "npp");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsN", ::D2Lang::Unicode::UNISYS::d2lua_ov_11614, "nppn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11615, "npp");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsNNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11616, "nppn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_FindWideChar", ::D2Lang::Unicode::UNISYS::d2lua_ov_11617, "ppn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.AppendToBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11618, "ppp");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_AppendWideStringN", ::D2Lang::Unicode::UNISYS::d2lua_ov_11619, "pppn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.WSTRING_PutWideCharIntoBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11620, "pppn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.STRING_CopyWideString", ::D2Lang::Unicode::UNISYS::d2lua_ov_11621, "ppp");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.STRING_GetWideStringLength", ::D2Lang::Unicode::UNISYS::d2lua_ov_11622, "np");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_FindSubstringNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11623, "ppp");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_FindSubstring", ::D2Lang::Unicode::UNISYS::d2lua_ov_11624, "ppp");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.Unreferenced_00526d00", ::D2Lang::Unicode::UNISYS::d2lua_ov_11626, "np");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CheckLineBreakPosition", ::D2Lang::Unicode::UNISYS::d2lua_ov_11627, "npn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.STRING_ConvertCharToWchar", ::D2Lang::Unicode::UNISYS::d2lua_ov_11628, "pppn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.STRING_CopyCharToWCharWithSetMaxSize", ::D2Lang::Unicode::UNISYS::d2lua_ov_11629, "pppn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_WideToMultiByte", ::D2Lang::Unicode::UNISYS::d2lua_ov_11630, "pppn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CheckTrailingPunctuation", ::D2Lang::Unicode::UNISYS::d2lua_ov_11631, "bpp");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CheckLeadingPunctuation", ::D2Lang::Unicode::UNISYS::d2lua_ov_11632, "bpp");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_FormatPossessiveName", ::D2Lang::Unicode::UNISYS::d2lua_ov_11633, "vpppnn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_FreeBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11634, "vp");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_AllocBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11635, "vn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_ReadByteRange", ::D2Lang::Unicode::UNISYS::d2lua_ov_11636, "vpp");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CheckByteInRange", ::D2Lang::Unicode::UNISYS::d2lua_ov_11637, "npn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_IsControlChar", ::D2Lang::Unicode::UNISYS::d2lua_ov_11638, "nn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_FreeKamapTables", ::D2Lang::Unicode::UNISYS::d2lua_ov_11639, "v");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_LoadKamapFile", ::D2Lang::Unicode::UNISYS::d2lua_ov_11640, "npp");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_MapCharacterToCode", ::D2Lang::Unicode::UNISYS::d2lua_ov_11641, "nn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CompareKamapEntry", ::D2Lang::Unicode::UNISYS::d2lua_ov_11642, "npp");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_BinarySearchKamap", ::D2Lang::Unicode::UNISYS::d2lua_ov_11643, "nn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_ConvertMultiByteToWide", ::D2Lang::Unicode::UNISYS::d2lua_ov_11644, "pppn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_ConvertWideToMultiByte", ::D2Lang::Unicode::UNISYS::d2lua_ov_11645, "pppn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_GetMultiByteLength", ::D2Lang::Unicode::UNISYS::d2lua_ov_11646, "npn");
-D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_GetWideCharCount", ::D2Lang::Unicode::UNISYS::d2lua_ov_11647, "npn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.STRING_ZeroOneWCHAR", ::D2Lang::Unicode::UNISYS::d2lua_ov_11604, "vp");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.STRING_CompareWideStrings", ::D2Lang::Unicode::UNISYS::d2lua_ov_11605, "npp");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsN", ::D2Lang::Unicode::UNISYS::d2lua_ov_11606, "nppn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11607, "npp");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsNNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11608, "nppn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_FindWideChar", ::D2Lang::Unicode::UNISYS::d2lua_ov_11609, "ppn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.AppendToBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11610, "ppp");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_AppendWideStringN", ::D2Lang::Unicode::UNISYS::d2lua_ov_11611, "pppn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.WSTRING_PutWideCharIntoBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11612, "pppn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.STRING_CopyWideString", ::D2Lang::Unicode::UNISYS::d2lua_ov_11613, "ppp");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.STRING_GetWideStringLength", ::D2Lang::Unicode::UNISYS::d2lua_ov_11614, "np");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_FindSubstringNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11615, "ppp");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_FindSubstring", ::D2Lang::Unicode::UNISYS::d2lua_ov_11616, "ppp");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.Unreferenced_00526d00", ::D2Lang::Unicode::UNISYS::d2lua_ov_11618, "np");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CheckLineBreakPosition", ::D2Lang::Unicode::UNISYS::d2lua_ov_11619, "npn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.STRING_ConvertCharToWchar", ::D2Lang::Unicode::UNISYS::d2lua_ov_11620, "pppn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.STRING_CopyCharToWCharWithSetMaxSize", ::D2Lang::Unicode::UNISYS::d2lua_ov_11621, "pppn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_WideToMultiByte", ::D2Lang::Unicode::UNISYS::d2lua_ov_11622, "pppn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CheckTrailingPunctuation", ::D2Lang::Unicode::UNISYS::d2lua_ov_11623, "bpp");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CheckLeadingPunctuation", ::D2Lang::Unicode::UNISYS::d2lua_ov_11624, "bpp");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_FormatPossessiveName", ::D2Lang::Unicode::UNISYS::d2lua_ov_11625, "vpppnn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_FreeBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11626, "vp");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_AllocBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11627, "vn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_ReadByteRange", ::D2Lang::Unicode::UNISYS::d2lua_ov_11628, "vpp");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CheckByteInRange", ::D2Lang::Unicode::UNISYS::d2lua_ov_11629, "npn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_IsControlChar", ::D2Lang::Unicode::UNISYS::d2lua_ov_11630, "nn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_FreeKamapTables", ::D2Lang::Unicode::UNISYS::d2lua_ov_11631, "v");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_LoadKamapFile", ::D2Lang::Unicode::UNISYS::d2lua_ov_11632, "npp");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_MapCharacterToCode", ::D2Lang::Unicode::UNISYS::d2lua_ov_11633, "nn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_CompareKamapEntry", ::D2Lang::Unicode::UNISYS::d2lua_ov_11634, "npp");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_BinarySearchKamap", ::D2Lang::Unicode::UNISYS::d2lua_ov_11635, "nn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_ConvertMultiByteToWide", ::D2Lang::Unicode::UNISYS::d2lua_ov_11636, "pppn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_ConvertWideToMultiByte", ::D2Lang::Unicode::UNISYS::d2lua_ov_11637, "pppn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_GetMultiByteLength", ::D2Lang::Unicode::UNISYS::d2lua_ov_11638, "npn");
+D2LUA_OV_CHECK("D2Lang.Unicode.UNISYS.UNICODE_GetWideCharCount", ::D2Lang::Unicode::UNISYS::d2lua_ov_11639, "npn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11612, "D2Lang.Unicode.UNISYS.STRING_ZeroOneWCHAR", ::D2Lang::Unicode::UNISYS::d2lua_ov_11612, 6, "vp", "void"),
-    D2LUA_OV(11613, "D2Lang.Unicode.UNISYS.STRING_CompareWideStrings", ::D2Lang::Unicode::UNISYS::d2lua_ov_11613, 6, "npp", "uint16_t|uint16_t"),
-    D2LUA_OV(11614, "D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsN", ::D2Lang::Unicode::UNISYS::d2lua_ov_11614, 6, "nppn", "uint16_t|uint16_t"),
-    D2LUA_OV(11615, "D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11615, 6, "npp", "uint16_t|uint16_t"),
-    D2LUA_OV(11616, "D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsNNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11616, 6, "nppn", "uint16_t|uint16_t"),
-    D2LUA_OV(11617, "D2Lang.Unicode.UNISYS.UNICODE_FindWideChar", ::D2Lang::Unicode::UNISYS::d2lua_ov_11617, 6, "ppn", "uint16_t|uint16_t"),
-    D2LUA_OV(11618, "D2Lang.Unicode.UNISYS.AppendToBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11618, 6, "ppp", "uint16_t|uint16_t|uint16_t"),
-    D2LUA_OV(11619, "D2Lang.Unicode.UNISYS.UNICODE_AppendWideStringN", ::D2Lang::Unicode::UNISYS::d2lua_ov_11619, 6, "pppn", "uint16_t|uint16_t|uint16_t"),
-    D2LUA_OV(11620, "D2Lang.Unicode.UNISYS.WSTRING_PutWideCharIntoBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11620, 6, "pppn", "uint16_t|uint16_t|uint16_t"),
-    D2LUA_OV(11621, "D2Lang.Unicode.UNISYS.STRING_CopyWideString", ::D2Lang::Unicode::UNISYS::d2lua_ov_11621, 6, "ppp", "uint16_t|uint16_t|uint16_t"),
-    D2LUA_OV(11622, "D2Lang.Unicode.UNISYS.STRING_GetWideStringLength", ::D2Lang::Unicode::UNISYS::d2lua_ov_11622, 6, "np", "uint16_t"),
-    D2LUA_OV(11623, "D2Lang.Unicode.UNISYS.UNICODE_FindSubstringNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11623, 6, "ppp", "uint16_t|uint16_t|uint16_t"),
-    D2LUA_OV(11624, "D2Lang.Unicode.UNISYS.UNICODE_FindSubstring", ::D2Lang::Unicode::UNISYS::d2lua_ov_11624, 6, "ppp", "uint16_t|uint16_t|uint16_t"),
-    D2LUA_OV_REFUSED(11625, "D2Lang.Unicode.UNISYS.UNICODE_FormatWideString", nullptr, 6, "vnpp", 1),
-    D2LUA_OV(11626, "D2Lang.Unicode.UNISYS.Unreferenced_00526d00", ::D2Lang::Unicode::UNISYS::d2lua_ov_11626, 6, "np", "uint16_t"),
-    D2LUA_OV(11627, "D2Lang.Unicode.UNISYS.UNICODE_CheckLineBreakPosition", ::D2Lang::Unicode::UNISYS::d2lua_ov_11627, 6, "npn", "uint16_t"),
-    D2LUA_OV(11628, "D2Lang.Unicode.UNISYS.STRING_ConvertCharToWchar", ::D2Lang::Unicode::UNISYS::d2lua_ov_11628, 6, "pppn", "uint16_t|uint16_t|char"),
-    D2LUA_OV(11629, "D2Lang.Unicode.UNISYS.STRING_CopyCharToWCharWithSetMaxSize", ::D2Lang::Unicode::UNISYS::d2lua_ov_11629, 6, "pppn", "uint16_t|uint16_t|char"),
-    D2LUA_OV(11630, "D2Lang.Unicode.UNISYS.UNICODE_WideToMultiByte", ::D2Lang::Unicode::UNISYS::d2lua_ov_11630, 6, "pppn", "char|char|uint16_t"),
-    D2LUA_OV(11631, "D2Lang.Unicode.UNISYS.UNICODE_CheckTrailingPunctuation", ::D2Lang::Unicode::UNISYS::d2lua_ov_11631, 6, "bpp", "char|uint16_t"),
-    D2LUA_OV(11632, "D2Lang.Unicode.UNISYS.UNICODE_CheckLeadingPunctuation", ::D2Lang::Unicode::UNISYS::d2lua_ov_11632, 6, "bpp", "char|uint16_t"),
-    D2LUA_OV(11633, "D2Lang.Unicode.UNISYS.UNICODE_FormatPossessiveName", ::D2Lang::Unicode::UNISYS::d2lua_ov_11633, 6, "vpppnn", "uint16_t|uint16_t|uint16_t"),
-    D2LUA_OV(11634, "D2Lang.Unicode.UNISYS.UNICODE_FreeBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11634, 6, "vp", "void"),
-    D2LUA_OV(11635, "D2Lang.Unicode.UNISYS.UNICODE_AllocBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11635, 6, "vn", ""),
-    D2LUA_OV(11636, "D2Lang.Unicode.UNISYS.UNICODE_ReadByteRange", ::D2Lang::Unicode::UNISYS::d2lua_ov_11636, 6, "vpp", "void|uint8_t"),
-    D2LUA_OV(11637, "D2Lang.Unicode.UNISYS.UNICODE_CheckByteInRange", ::D2Lang::Unicode::UNISYS::d2lua_ov_11637, 6, "npn", "void"),
-    D2LUA_OV(11638, "D2Lang.Unicode.UNISYS.UNICODE_IsControlChar", ::D2Lang::Unicode::UNISYS::d2lua_ov_11638, 6, "nn", ""),
-    D2LUA_OV(11639, "D2Lang.Unicode.UNISYS.UNICODE_FreeKamapTables", ::D2Lang::Unicode::UNISYS::d2lua_ov_11639, 6, "v", ""),
-    D2LUA_OV(11640, "D2Lang.Unicode.UNISYS.UNICODE_LoadKamapFile", ::D2Lang::Unicode::UNISYS::d2lua_ov_11640, 6, "npp", "D2PoolManagerStrc|char"),
-    D2LUA_OV(11641, "D2Lang.Unicode.UNISYS.UNICODE_MapCharacterToCode", ::D2Lang::Unicode::UNISYS::d2lua_ov_11641, 6, "nn", ""),
-    D2LUA_OV(11642, "D2Lang.Unicode.UNISYS.UNICODE_CompareKamapEntry", ::D2Lang::Unicode::UNISYS::d2lua_ov_11642, 6, "npp", "LPCVOID|LPCVOID"),
-    D2LUA_OV(11643, "D2Lang.Unicode.UNISYS.UNICODE_BinarySearchKamap", ::D2Lang::Unicode::UNISYS::d2lua_ov_11643, 6, "nn", ""),
-    D2LUA_OV(11644, "D2Lang.Unicode.UNISYS.UNICODE_ConvertMultiByteToWide", ::D2Lang::Unicode::UNISYS::d2lua_ov_11644, 6, "pppn", "uint16_t|uint16_t|uint8_t"),
-    D2LUA_OV(11645, "D2Lang.Unicode.UNISYS.UNICODE_ConvertWideToMultiByte", ::D2Lang::Unicode::UNISYS::d2lua_ov_11645, 6, "pppn", "char|char|uint16_t"),
-    D2LUA_OV(11646, "D2Lang.Unicode.UNISYS.UNICODE_GetMultiByteLength", ::D2Lang::Unicode::UNISYS::d2lua_ov_11646, 6, "npn", "uint16_t"),
-    D2LUA_OV(11647, "D2Lang.Unicode.UNISYS.UNICODE_GetWideCharCount", ::D2Lang::Unicode::UNISYS::d2lua_ov_11647, 6, "npn", "char"),
+    D2LUA_OV(11604, "D2Lang.Unicode.UNISYS.STRING_ZeroOneWCHAR", ::D2Lang::Unicode::UNISYS::d2lua_ov_11604, 6, "vp", "void"),
+    D2LUA_OV(11605, "D2Lang.Unicode.UNISYS.STRING_CompareWideStrings", ::D2Lang::Unicode::UNISYS::d2lua_ov_11605, 6, "npp", "uint16_t|uint16_t"),
+    D2LUA_OV(11606, "D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsN", ::D2Lang::Unicode::UNISYS::d2lua_ov_11606, 6, "nppn", "uint16_t|uint16_t"),
+    D2LUA_OV(11607, "D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11607, 6, "npp", "uint16_t|uint16_t"),
+    D2LUA_OV(11608, "D2Lang.Unicode.UNISYS.UNICODE_CompareWideStringsNNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11608, 6, "nppn", "uint16_t|uint16_t"),
+    D2LUA_OV(11609, "D2Lang.Unicode.UNISYS.UNICODE_FindWideChar", ::D2Lang::Unicode::UNISYS::d2lua_ov_11609, 6, "ppn", "uint16_t|uint16_t"),
+    D2LUA_OV(11610, "D2Lang.Unicode.UNISYS.AppendToBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11610, 6, "ppp", "uint16_t|uint16_t|uint16_t"),
+    D2LUA_OV(11611, "D2Lang.Unicode.UNISYS.UNICODE_AppendWideStringN", ::D2Lang::Unicode::UNISYS::d2lua_ov_11611, 6, "pppn", "uint16_t|uint16_t|uint16_t"),
+    D2LUA_OV(11612, "D2Lang.Unicode.UNISYS.WSTRING_PutWideCharIntoBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11612, 6, "pppn", "uint16_t|uint16_t|uint16_t"),
+    D2LUA_OV(11613, "D2Lang.Unicode.UNISYS.STRING_CopyWideString", ::D2Lang::Unicode::UNISYS::d2lua_ov_11613, 6, "ppp", "uint16_t|uint16_t|uint16_t"),
+    D2LUA_OV(11614, "D2Lang.Unicode.UNISYS.STRING_GetWideStringLength", ::D2Lang::Unicode::UNISYS::d2lua_ov_11614, 6, "np", "uint16_t"),
+    D2LUA_OV(11615, "D2Lang.Unicode.UNISYS.UNICODE_FindSubstringNoCase", ::D2Lang::Unicode::UNISYS::d2lua_ov_11615, 6, "ppp", "uint16_t|uint16_t|uint16_t"),
+    D2LUA_OV(11616, "D2Lang.Unicode.UNISYS.UNICODE_FindSubstring", ::D2Lang::Unicode::UNISYS::d2lua_ov_11616, 6, "ppp", "uint16_t|uint16_t|uint16_t"),
+    D2LUA_OV_REFUSED(11617, "D2Lang.Unicode.UNISYS.UNICODE_FormatWideString", nullptr, 6, "vnpp", 1),
+    D2LUA_OV(11618, "D2Lang.Unicode.UNISYS.Unreferenced_00526d00", ::D2Lang::Unicode::UNISYS::d2lua_ov_11618, 6, "np", "uint16_t"),
+    D2LUA_OV(11619, "D2Lang.Unicode.UNISYS.UNICODE_CheckLineBreakPosition", ::D2Lang::Unicode::UNISYS::d2lua_ov_11619, 6, "npn", "uint16_t"),
+    D2LUA_OV(11620, "D2Lang.Unicode.UNISYS.STRING_ConvertCharToWchar", ::D2Lang::Unicode::UNISYS::d2lua_ov_11620, 6, "pppn", "uint16_t|uint16_t|char"),
+    D2LUA_OV(11621, "D2Lang.Unicode.UNISYS.STRING_CopyCharToWCharWithSetMaxSize", ::D2Lang::Unicode::UNISYS::d2lua_ov_11621, 6, "pppn", "uint16_t|uint16_t|char"),
+    D2LUA_OV(11622, "D2Lang.Unicode.UNISYS.UNICODE_WideToMultiByte", ::D2Lang::Unicode::UNISYS::d2lua_ov_11622, 6, "pppn", "char|char|uint16_t"),
+    D2LUA_OV(11623, "D2Lang.Unicode.UNISYS.UNICODE_CheckTrailingPunctuation", ::D2Lang::Unicode::UNISYS::d2lua_ov_11623, 6, "bpp", "char|uint16_t"),
+    D2LUA_OV(11624, "D2Lang.Unicode.UNISYS.UNICODE_CheckLeadingPunctuation", ::D2Lang::Unicode::UNISYS::d2lua_ov_11624, 6, "bpp", "char|uint16_t"),
+    D2LUA_OV(11625, "D2Lang.Unicode.UNISYS.UNICODE_FormatPossessiveName", ::D2Lang::Unicode::UNISYS::d2lua_ov_11625, 6, "vpppnn", "uint16_t|uint16_t|uint16_t"),
+    D2LUA_OV(11626, "D2Lang.Unicode.UNISYS.UNICODE_FreeBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11626, 6, "vp", "void"),
+    D2LUA_OV(11627, "D2Lang.Unicode.UNISYS.UNICODE_AllocBuffer", ::D2Lang::Unicode::UNISYS::d2lua_ov_11627, 6, "vn", ""),
+    D2LUA_OV(11628, "D2Lang.Unicode.UNISYS.UNICODE_ReadByteRange", ::D2Lang::Unicode::UNISYS::d2lua_ov_11628, 6, "vpp", "void|uint8_t"),
+    D2LUA_OV(11629, "D2Lang.Unicode.UNISYS.UNICODE_CheckByteInRange", ::D2Lang::Unicode::UNISYS::d2lua_ov_11629, 6, "npn", "void"),
+    D2LUA_OV(11630, "D2Lang.Unicode.UNISYS.UNICODE_IsControlChar", ::D2Lang::Unicode::UNISYS::d2lua_ov_11630, 6, "nn", ""),
+    D2LUA_OV(11631, "D2Lang.Unicode.UNISYS.UNICODE_FreeKamapTables", ::D2Lang::Unicode::UNISYS::d2lua_ov_11631, 6, "v", ""),
+    D2LUA_OV(11632, "D2Lang.Unicode.UNISYS.UNICODE_LoadKamapFile", ::D2Lang::Unicode::UNISYS::d2lua_ov_11632, 6, "npp", "D2PoolManagerStrc|char"),
+    D2LUA_OV(11633, "D2Lang.Unicode.UNISYS.UNICODE_MapCharacterToCode", ::D2Lang::Unicode::UNISYS::d2lua_ov_11633, 6, "nn", ""),
+    D2LUA_OV(11634, "D2Lang.Unicode.UNISYS.UNICODE_CompareKamapEntry", ::D2Lang::Unicode::UNISYS::d2lua_ov_11634, 6, "npp", "LPCVOID|LPCVOID"),
+    D2LUA_OV(11635, "D2Lang.Unicode.UNISYS.UNICODE_BinarySearchKamap", ::D2Lang::Unicode::UNISYS::d2lua_ov_11635, 6, "nn", ""),
+    D2LUA_OV(11636, "D2Lang.Unicode.UNISYS.UNICODE_ConvertMultiByteToWide", ::D2Lang::Unicode::UNISYS::d2lua_ov_11636, 6, "pppn", "uint16_t|uint16_t|uint8_t"),
+    D2LUA_OV(11637, "D2Lang.Unicode.UNISYS.UNICODE_ConvertWideToMultiByte", ::D2Lang::Unicode::UNISYS::d2lua_ov_11637, 6, "pppn", "char|char|uint16_t"),
+    D2LUA_OV(11638, "D2Lang.Unicode.UNISYS.UNICODE_GetMultiByteLength", ::D2Lang::Unicode::UNISYS::d2lua_ov_11638, 6, "npn", "uint16_t"),
+    D2LUA_OV(11639, "D2Lang.Unicode.UNISYS.UNICODE_GetWideCharCount", ::D2Lang::Unicode::UNISYS::d2lua_ov_11639, 6, "npn", "char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Lang_Unicode_UNISYS = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -1067,8 +1067,6 @@ export interface NS_D2Client<T extends Tier> {
     readonly "SKILL_SelectProc_IsSelectableCorpse2": EngineFunction<(this: void, pUnit: U<T> | undefined, pTargetUnit: U<T> | undefined) => number>;
     readonly "SOUND_ClearGlobalState": EngineFunction<(this: void) => void>;
     readonly "SOUND_LocalizeSoundPath": EngineFunction<(this: void, pszOutPath: P<T, "char"> | undefined, szFormat: P<T, "char"> | undefined, pTmp: P<T, "char"> | undefined) => void>;
-    readonly "SehHandler_6ca218": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "SehHandler_6ca238": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "SetCount_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"> | undefined, nCount: number) => void>;
     readonly "SetLinkOffset_Unreferenced": EngineFunction<(this: void, pThis: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined, nLinkOffset: number) => void>;
     readonly "TEXT_EmptyCallback": EngineFunction<(this: void) => number>;
@@ -3339,12 +3337,10 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
 export interface NS_D2Client_UI_ListBox<T extends Tier> {
     readonly "ListBoxImplementation": NS_D2Client_UI_ListBox_ListBoxImplementation<T>;
     readonly "ListBoxWrapper": NS_D2Client_UI_ListBox_ListBoxWrapper<T>;
-    readonly "SehHandler_6ca263": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_D2Client_UI_ListBox_ListBoxImplementation<T extends Tier> {
     readonly "AddItem": EngineFunction<(this: void, pThis: P<T, "ListBoxImplementation"> | undefined, wszLine0: P<T, "uint16_t"> | undefined, wszLine1: P<T, "uint16_t"> | undefined, wszLine2: P<T, "uint16_t"> | undefined, wszLine3: P<T, "uint16_t"> | undefined, wszLine4: P<T, "uint16_t"> | undefined, wszLine5: P<T, "uint16_t"> | undefined, dwItemData: number, nColor: number, bUseDefaultColor: number, nFont: number) => void>;
     readonly "Clear": EngineFunction<(this: void, pThis: P<T, "ListBoxImplementation"> | undefined) => void>;
-    readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "ListBoxImplementation"> | undefined, nPosX: number, nPosY: number, nWidth: number, nHeight: number, nItemSpacing: number, nDefaultColor: number, nDefaultFont: number, pfnOnItemActivated: P<T, "fpListBoxItemActivated"> | undefined, bTallRows: boolean) => P<T, "ListBoxImplementation"> | undefined>;
     readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "ListBoxImplementation"> | undefined) => void>;
     readonly "Draw": EngineFunction<(this: void, pThis: P<T, "ListBoxImplementation"> | undefined) => void>;
     readonly "DrawScrollbar": EngineFunction<(this: void, pThis: P<T, "ListBoxImplementation"> | undefined) => void>;
@@ -3380,7 +3376,6 @@ export interface NS_D2Client_UI_ListBox_ListBoxImplementation<T extends Tier> {
 export interface NS_D2Client_UI_ListBox_ListBoxWrapper<T extends Tier> {
     readonly "AddItem": EngineFunction<(this: void, pThis: P<T, "ListBoxWrapper"> | undefined, wszLine0: P<T, "uint16_t"> | undefined, wszLine1: P<T, "uint16_t"> | undefined, wszLine2: P<T, "uint16_t"> | undefined, wszLine3: P<T, "uint16_t"> | undefined, wszLine4: P<T, "uint16_t"> | undefined, wszLine5: P<T, "uint16_t"> | undefined, dwItemData: number, nColor: number, bUseDefaultColor: number, nFont: number) => void>;
     readonly "Clear": EngineFunction<(this: void, pThis: P<T, "ListBoxWrapper"> | undefined) => void>;
-    readonly "Constructor": EngineFunction<(this: void, pThis: P<T, "ListBoxWrapper"> | undefined, nPosX: number, nPosY: number, nWidth: number, nHeight: number, nItemSpacing: number, nDefaultColor: number, nDefaultFont: number, pfnOnItemActivated: P<T, "fpListBoxItemActivated"> | undefined, bTallRows: boolean) => P<T, "ListBoxWrapper"> | undefined>;
     readonly "Destructor": EngineFunction<(this: void, pThis: P<T, "ListBoxWrapper"> | undefined) => void>;
     readonly "Draw": EngineFunction<(this: void, pThis: P<T, "ListBoxWrapper"> | undefined) => void>;
     readonly "GetItemCount": EngineFunction<(this: void, pThis: P<T, "ListBoxWrapper"> | undefined) => number>;
@@ -3917,7 +3912,6 @@ export interface NS_D2Client_UI_Text<T extends Tier> {
     readonly "Unreferenced_0049dae0": EngineFunction<(this: void, pTextBox: P<T, "D2TextBoxStrc"> | undefined, pCoord: P<T, "D2CoordStrc"> | undefined) => number>;
     readonly "Unreferenced_0049e390": EngineFunction<(this: void) => number>;
     readonly "Unreferenced_0049e860": EngineFunction<(this: void) => void>;
-    readonly "__GSHandlerCheck_EH_6ca07b": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "thunk_TEXT_ClearChatMessages": EngineFunction<(this: void) => void>;
 }
 export interface NS_D2Client_UI_Trade<T extends Tier> {
@@ -4088,7 +4082,6 @@ export interface NS_D2Client_UI_npcmenu<T extends Tier> {
     readonly "UI_HandleNpcInteractionPacket": EngineFunction<(this: void, nUpdateType: number, nUnitGUID: number, pQuestBuffer: P<T, "char"> | undefined, nActionType: number) => void>;
     readonly "Unreferenced_004b1970": EngineFunction<(this: void) => void>;
     readonly "Unreferenced_004b3560": EngineFunction<(this: void, pData: P<T, "uint8_t"> | undefined) => P<T, "uint8_t"> | undefined>;
-    readonly "__GSHandlerCheck_EH_6ca09b": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "inline_NPC_IsInteractableSideNpc": EngineFunction<(this: void, nNpcClassId: number) => boolean>;
     readonly "thunk_SetInventoryNeedsRefresh": EngineFunction<(this: void) => void>;
 }
@@ -4313,7 +4306,6 @@ export interface NS_D2Client_UI_ui<T extends Tier> {
     readonly "Unreferenced_004549d0": EngineFunction<(this: void, pData: P<T, "uint32_t"> | undefined) => P<T, "uint32_t"> | undefined>;
     readonly "Unreferenced_004a4aa0": EngineFunction<(this: void, nIgnoredRegion: number) => number>;
     readonly "Unreferenced_004b8a00": EngineFunction<(this: void) => number>;
-    readonly "__GSHandlerCheck_EH_6ca05c": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "nullSub_CharonGameDraw": EngineFunction<(this: void, nArg1: number, nArg2: number) => void>;
     readonly "nullSub_CharonGameDraw_Unref_00463d70": EngineFunction<(this: void) => void>;
     readonly "thunk_NPCSHOP_IsRepairTabActive": EngineFunction<(this: void) => number>;
@@ -14833,7 +14825,6 @@ export interface NS_Fog_Src_Excel<T extends Tier> {
     readonly "TXT_ParseDataAndPutIntoStructure": EngineFunction<(this: void, pBinFieldExcel: P<T, "D2BinFieldExcelStrc"> | undefined, pBinFieldInput: P<T, "D2BinFieldInputStrc"> | undefined, pRecord: P<T, "char"> | undefined, nLinesCount: number, nEndOffset: number) => void>;
 }
 export interface NS_Fog_Src_LogManager<T extends Tier> {
-    readonly "AllocateAndInsertMessageNode": EngineFunction<(this: void, ppListHead: P<T, "intptr_t"> | undefined, nInsertMode: number, nPayloadSize: number, dwAllocFlags: number) => P<T, "D2LogRecordStrc"> | undefined>;
     readonly "Atomic64Load": EngineFunction<(this: void, pllResult: P<T, "int64_t"> | undefined, pllSource: P<T, "int64_t"> | undefined) => void>;
     readonly "Atomic64Store": EngineFunction<(this: void, pllTarget: P<T, "int64_t"> | undefined, pllValue: P<T, "int64_t"> | undefined) => void>;
     readonly "BenchmarkCpuSpeed": EngineFunction<(this: void) => number>;
@@ -14843,8 +14834,6 @@ export interface NS_Fog_Src_LogManager<T extends Tier> {
     readonly "DecodeCpuModelName": EngineFunction<(this: void, nModel: number, nBrandId: number, pOutName: P<T, "char"> | undefined, nVendor: number, nFamily: number, nType: number) => void>;
     readonly "DeleteOldLogFile": EngineFunction<(this: void, pRefFileTime: P<T, "FILETIME"> | undefined, szFileName: P<T, "char"> | undefined) => void>;
     readonly "DeleteOldLogFiles": EngineFunction<(this: void) => void>;
-    readonly "DestroyListNodeAndFree": EngineFunction<(this: void, pThis: P<T, "void"> | undefined, bFreeMemory: number) => P<T, "void"> | undefined>;
-    readonly "DestroyListWithHandler": EngineFunction<(this: void, pListHead: P<T, "intptr_t"> | undefined) => void>;
     readonly "DetectCpuVendor": EngineFunction<(this: void) => number>;
     readonly "DispatchCpuidCall": EngineFunction<(this: void, nLeaf: number) => number>;
     readonly "EnqueueFormattedLogMessage": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nPriority: number, bAppendNewline: number, szFormat: P<T, "char"> | undefined, vaArgs: P<T, "va_list"> | undefined) => void>;
@@ -14909,11 +14898,6 @@ export interface NS_Fog_Src_LogManager<T extends Tier> {
     readonly "WriteHexDumpLogEntry": EngineFunction<(this: void, pLogRecord: P<T, "D2LogRecordStrc"> | undefined) => void>;
     readonly "WriteLogFileHeader": EngineFunction<(this: void, pFile: P<T, "FILE"> | undefined, pTime: P<T, "SYSTEMTIME"> | undefined) => void>;
     readonly "WriteRealmStartupHeader": EngineFunction<(this: void, pFile: P<T, "FILE"> | undefined) => void>;
-    readonly "ZeroListNode": EngineFunction<(this: void, pNode: P<T, "uint32_t"> | undefined) => void>;
-    readonly "__GSHandlerCheck_EH_6c9d08": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6c9d98": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6c9e11": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6c9e38": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_Fog_Src_QServer<T extends Tier> {
     readonly "QServer98": NS_Fog_Src_QServer_QServer98<T>;

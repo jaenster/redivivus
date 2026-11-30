@@ -5120,45 +5120,6 @@
       ]
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca05c",
-      "address": "006ca05c",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006ca05c"
-        }
-      ],
-      "namespace": "D2Client::UI::ui",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca05c"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "c6ae1936",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
-    },
-    {
       "name": "StaticInit_6caa10",
       "address": "006caa10",
       "lines": [
@@ -5274,6 +5235,17 @@
         "StaticInit_gnUICtrlConfigScrollPosition"
       ],
       "dh": "bf08645d"
+    },
+    {
+      "name": "_ehhandler$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z",
+      "address": "006ca05c",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca05c"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }

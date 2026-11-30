@@ -3243,16 +3243,6 @@ void __fastcall SKILLSASS_StatExpireCallback_ClearState(D2UnitStrc * pUnit, eD2S
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION SehHandler_6ca218(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION SehHandler_6ca238(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
 static void * keep_00468b20 = (0 ? (CMD_SelectSkillHotkeySlot(*(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client

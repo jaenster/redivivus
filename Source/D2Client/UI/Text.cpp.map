@@ -2439,45 +2439,6 @@
       ]
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca07b",
-      "address": "006ca07b",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006ca07b"
-        }
-      ],
-      "namespace": "D2Client::UI::Text",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca07b"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "e09f8268",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
-    },
-    {
       "name": "StaticInit_gnTextBoxExclusionX",
       "address": "006cac10",
       "lines": [
@@ -2491,6 +2452,28 @@
         "StaticInit_gnTextBoxExclusionX"
       ],
       "dh": "c6a7b859"
+    },
+    {
+      "name": "_unwindfunclet$?TEXT_OpenMessageLogDialog@Text@UI@D2Client@@YGXXZ$0",
+      "address": "006ca070",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca070"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?TEXT_OpenMessageLogDialog@Text@UI@D2Client@@YGXXZ",
+      "address": "006ca07b",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca07b"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }
