@@ -404,114 +404,44 @@ int32_t __fastcall MONSTERAI_GetDistanceToCoords(D2UnitStrc * pUnit, int32_t nX,
 // Line-of-sight check for monster AI: returns BOOL (TRUE if pUnit has a clear shot at pTarget). Computes the tile distance via GetDistance and picks a perpendicular spread offset from a distance-indexed table (2 at dist<3, 3 mid, 4 far; default 3 beyond 0x18). Then runs three COLLISION_LOS collision tests via TestCollisionByCoordinates: the direct line to the target plus two offset rays (target +/- the perpendicular offset) so a target peeking past a wall corner still counts as hittable. Returns FALSE on null args (still wrapped through Fog::Debug::GuardStack). Read-only; no game-state mutation.
 // 1.14d mac: 001a5470
 BOOL __fastcall TestIfMonsterCanHitTarget(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    int nUnitCoord;
-    BOOL bHasLOS;
-    uint32_t nLOSOffset;
-    int nTargetX;
-    uint8_t aLOSOffsetByDist[25];
-    int nTargetY;
-    nTargetY = 0;
     if (!pUnit || !pTarget) {
       return 0;
     }
 
-    aLOSOffsetByDist[0] = 2;
-    aLOSOffsetByDist[1] = 2;
-    aLOSOffsetByDist[2] = 2;
-    aLOSOffsetByDist[3] = 3;
-    aLOSOffsetByDist[4] = 3;
-    aLOSOffsetByDist[5] = 3;
-    aLOSOffsetByDist[6] = 3;
-    aLOSOffsetByDist[7] = 3;
-    aLOSOffsetByDist[8] = 3;
-    aLOSOffsetByDist[9] = 3;
-    aLOSOffsetByDist[10] = 3;
-    aLOSOffsetByDist[0xb] = 4;
-    aLOSOffsetByDist[0xc] = 4;
-    aLOSOffsetByDist[0xd] = 4;
-    aLOSOffsetByDist[0xe] = 4;
-    aLOSOffsetByDist[0xf] = 4;
-    aLOSOffsetByDist[0x10] = 4;
-    aLOSOffsetByDist[0x11] = 4;
-    aLOSOffsetByDist[0x12] = 4;
-    aLOSOffsetByDist[0x13] = 4;
-    aLOSOffsetByDist[0x14] = 4;
-    aLOSOffsetByDist[0x15] = 4;
-    aLOSOffsetByDist[0x16] = 4;
-    aLOSOffsetByDist[0x17] = 4;
-    aLOSOffsetByDist[0x18] = 4;
-    int32_t nDistance;
-    nDistance = AI::GetDistance(pUnit, pTarget);
-    if (nDistance >= 0x19) {
+    uint8_t aLOSOffsetByDist[25] = { 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 };
+    const int32_t nDistance = AI::GetDistance(pUnit, pTarget);
+    int32_t nLOSOffset;
+    if (nDistance >= 25) {
       nLOSOffset = 3;
     } else {
-      nLOSOffset = (uint32_t)aLOSOffsetByDist[nDistance];
+      nLOSOffset = aLOSOffsetByDist[nDistance];
     }
 
-    eD2UnitType eUnitType;
-    eUnitType = pTarget->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTargetX = pTarget->pPath.pStaticPath->nPosX;
-    } else if (pTarget->pPath.pDynamicPath) {
-      nTargetX = D2Common::PATH::DynamicPath::GetXPos(pTarget->pPath.pDynamicPath);
-    } else {
-      nTargetX = 0;
+    const uint32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
+    const uint32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+    int32_t nOffsetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - nTargetX;
+    int32_t nOffsetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) - nTargetY;
+    if (nOffsetX < 0) {
+      nOffsetX = -nLOSOffset;
+    } else if (nOffsetX > 0) {
+      nOffsetX = nLOSOffset;
     }
 
-    eUnitType = pTarget->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTargetY = pTarget->pPath.pStaticPath->nPosY;
-    } else if (pTarget->pPath.pDynamicPath) {
-      nTargetY = D2Common::PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
+    if (nOffsetY < 0) {
+      nOffsetY = -nLOSOffset;
+    } else if (nOffsetY > 0) {
+      nOffsetY = nLOSOffset;
     }
 
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nUnitCoord = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitCoord = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitCoord = 0;
-    }
-
-    uint32_t nYOffset;
-    nYOffset = nUnitCoord - nTargetX;
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nUnitCoord = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitCoord = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitCoord = 0;
-    }
-
-    uint32_t nXOffset;
-    nXOffset = nUnitCoord - nTargetY;
-    if ((int)nYOffset < 0) {
-      nYOffset = -nLOSOffset;
-    } else if (0 < (int)nYOffset) {
-      nYOffset = nLOSOffset;
-    }
-    if ((int)nXOffset < 0) {
-      nLOSOffset = -nLOSOffset;
-    } else if ((int)nXOffset < 1) {
-      goto test_target_and_flanks;
-    }
-
-    nXOffset = nLOSOffset;
-    test_target_and_flanks:
-    bHasLOS = D2Common::Units::TestCollisionByCoordinates(pUnit, nTargetX, nTargetY, 0x805);
-    if (!bHasLOS) {
+    if (!D2Common::Units::TestCollisionByCoordinates(pUnit, nTargetX, nTargetY, 0x805)) {
       return 1;
     }
 
-    bHasLOS = D2Common::Units::TestCollisionByCoordinates(pUnit, nTargetX - nXOffset, nTargetY + nYOffset, 0x805);
-    if (!bHasLOS) {
+    if (!D2Common::Units::TestCollisionByCoordinates(pUnit, nTargetX - nOffsetY, nTargetY + nOffsetX, 0x805)) {
       return 1;
     }
 
-    bHasLOS = D2Common::Units::TestCollisionByCoordinates(pUnit, nTargetX + nXOffset, nTargetY - nYOffset, 0x805);
-    return (uint32_t)!bHasLOS;
+    return !D2Common::Units::TestCollisionByCoordinates(pUnit, nTargetX + nOffsetY, nTargetY - nOffsetX, 0x805);
 }
 
 int __fastcall Unreferenced_005dc840(D2UnitStrc * pUnit) {

@@ -1191,141 +1191,108 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_4(D2UnitStrc * p) {
 
 // Server-side: sends the full set of init packets describing one unit (pUnit) to a single client when the unit enters that client's view. Switches on unit type: players get 0x59 AssignPlayer; monsters get 0xAC AddMonster plus seeded pierce stat, optional 0x98 EvilHut, and 0x21 oskill grants for each SendSkills bit; objects get 0x51 WorldObject and, for portals, 0x60 state and 0x82 ownership; missiles get a missile packet; ground items get 0x9C add/refresh. A second switch then sends follow-up state: player attributes/items/corpse-assign/state-list/mode/hover-text, monster updates and item lists, item drop packets. Halts via Fog ErrorManager if a player corpse's cursor item owner can't be found.
 void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    ::SGAMEDATA* pGame_00;
-    bool bIsDead;
-    int nSkillLevel;
-    D2SkillStrc* pSkill;
-    int32_t nMiscVal;
-    uint32_t dwTargetGUID;
-    BOOL eDeathState;
+    const int32_t nClassId = !pUnit ? -1 : pUnit->nClassId;
     POINT ptCoords;
-    D2MonStatsTxt* pMonStatsTxt;
-    short int* pMonSkillEntry;
-    uint8_t bRemove;
-    uint16_t wSkillId;
-    int nClient;
-    int nMonSkillEntry;
-    D2ClientStrc* pClientSaved = pClient;
-    if (!pUnit) {
-      nMonSkillEntry = -1;
-    } else {
-      nMonSkillEntry = pUnit->nClassId;
-    }
-
-    ::SGAMEDATA* pGameSaved = pGame;
     D2Common::Units::GetCoords(pUnit, &ptCoords);
-    D2UnitStrc* pPlayerUnit_lcl = GAME::Clients::CLIENTS_GetControlUnit(pClient, 0);
-    uint16_t wPosX = (uint16_t)ptCoords.x;
-    uint16_t wPosY = (uint16_t)ptCoords.y;
+    D2UnitStrc* pPlayer = GAME::Clients::CLIENTS_GetControlUnit(pClient, 0);
     switch (pUnit->eUnitType) {
       case UNIT_PLAYER:
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x59_AssignPlayer(pClient, pUnit->nUnitGUID, (uint8_t)pUnit->nClassId, pUnit->pUnitData.pUnitDataPlayer->szCharName, wPosX, wPosY);
-      break;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x59_AssignPlayer(pClient, pUnit->nUnitGUID, pUnit->nClassId, pUnit->pUnitData.pUnitDataPlayer->szCharName, ptCoords.x, ptCoords.y);
+        break;
       case UNIT_ITEM:
         if (FlagBit_D2UnitStrc_eUnitFlags_4(pUnit)) {
-          if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run && (dwTargetGUID = D2Common::Units::CheckFlags(pUnit, UNITFLAG_SENDREFRESHMSG) , dwTargetGUID != 0)) {
-            GAME::SCmd::Send0x9CItemDroppedToGround(pClient, pPlayerUnit_lcl, pUnit, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
+          if (pUnit->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Ground && D2Common::Units::CheckFlags(pUnit, UNITFLAG_SENDREFRESHMSG)) {
+            GAME::SCmd::Send0x9CItemDroppedToGround(pClient, pPlayer, pUnit, 0);
           } else {
-            GAME::SCmd::Send0x9CItemAddToGround(pClient, pUnit, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
+            GAME::SCmd::Send0x9CItemAddToGround(pClient, pUnit, 0);
           }
         }
-      break;
+        break;
       case UNIT_OBJECT:
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x51_NEWOBJECT(pClient, 'Q', '\x02', pUnit->nUnitGUID, (uint16_t)pUnit->nClassId, wPosX, wPosY, *(uint8_t*)&pUnit->eAnimMode, pUnit->pUnitData.pUnitDataObject->nShrineId);
-      if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->SubClass & 4U) {
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x60_SETWARPDEST(pClient, pUnit);
-        pGame_00 = pGameSaved;
-        if ((short int)nMonSkillEntry == 0x3b) {
-          pPlayerUnit_lcl = SUnit::UNITS_FindPortalOwnerUnit(pGameSaved, pUnit);
-          dwTargetGUID = -1;
-          if (pPlayerUnit_lcl) {
-            dwTargetGUID = pPlayerUnit_lcl->nUnitGUID;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x51_NEWOBJECT(pClient, 0x51, UNIT_OBJECT, pUnit->nUnitGUID, pUnit->nClassId, ptCoords.x, ptCoords.y, pUnit->eAnimMode.eObjectMode, pUnit->pUnitData.pUnitDataObject->nShrineId);
+        if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->SubClass & 4) {
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x60_SETWARPDEST(pClient, pUnit);
+          if ((int16_t)nClassId == 0x3b) {
+            D2UnitStrc* pOwner = SUnit::UNITS_FindPortalOwnerUnit(pGame, pUnit);
+            int32_t nOwnerGUID = -1;
+            if (pOwner) {
+              nOwnerGUID = pOwner->nUnitGUID;
+            }
+
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x82_PortalOwnership(pGame, pClient, D2Common::Units::GetGUIDInline(pUnit), nOwnerGUID);
+          }
+        }
+        break;
+      case UNIT_MONSTER:
+        if (!SUnit::CheckForModeZeroDeath(pUnit) || !D2Common::DATATBLS::ItemStats::STATES_HasHideFlagState(pUnit)) {
+          GAME::SCmd::NET_D2GS_SERVER_Send_0xAC_AddMonster(pClient, pUnit);
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_pierce_idx, (uint16_t)(ptCoords.x + ptCoords.y), 0);
+          if (pUnit->nClassId == MonsterUnitHut) {
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x98_SETSPAWNERMONSTER(pClient, pUnit->nUnitGUID, Ai::AiGeneral::MONSTER_GetUnitData_AiGeneral_Offset0x3C(pUnit));
           }
 
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x82_PortalOwnership(pGame_00, pClient, pUnit->nUnitGUID, dwTargetGUID);
-        }
-      }
-
-      break;
-      case UNIT_MONSTER:
-        eDeathState = SUnit::CheckForModeZeroDeath(pUnit);
-      if (!eDeathState || (nSkillLevel = D2Common::DATATBLS::ItemStats::STATES_HasHideFlagState(pUnit) , !nSkillLevel)) {
-        GAME::SCmd::NET_D2GS_SERVER_Send_0xAC_AddMonster(pClient, pUnit);
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_pierce_idx, (uint16_t)(ptCoords.x + ptCoords.y), 0);
-        if (pUnit->nClassId == 0x210) {
-          nMiscVal = Ai::AiGeneral::MONSTER_GetUnitData_AiGeneral_Offset0x3C(pUnit);
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x98_SETSPAWNERMONSTER(pClient, pUnit->nUnitGUID, (uint16_t)nMiscVal);
-        }
-
-        pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId);
-        if (pMonStatsTxt) {
-          pMonSkillEntry = pMonStatsTxt->aSkill;
-          nClient = 0x0;
-          do {
-            if ((uint8_t)Fog::BitBuffer::gadwBitMasks[(uint32_t)nClient & 7] & pMonStatsTxt->SendSkills[nClient >> 3]) {
-              wSkillId = *pMonSkillEntry;
-              if ((short int)wSkillId >= 0 && (int)(short int)wSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-                pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, (int)(short int)wSkillId);
-                if (pSkill) {
-                  bRemove = 0;
-                  nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
-                  GAME::SCmd::NET_D2GS_SERVER_Send_0x21_SETSKILLLEVEL(pClientSaved, pUnit, (eD2Skills)wSkillId, (uint8_t)nSkillLevel, bRemove);
+          D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId);
+          if (pMonStatsTxt) {
+            int32_t i = 0;
+            short int* pSkillId = pMonStatsTxt->aSkill;
+            for (; i < 8; ++i, ++pSkillId) {
+              if (pMonStatsTxt->SendSkills[i >> 3] & Fog::BitBuffer::gadwBitMasks[i & 7]) {
+                const uint16_t nSkillId = *pSkillId;
+                if ((int16_t)nSkillId >= 0 && (int16_t)nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+                  D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, (int16_t)nSkillId);
+                  if (pSkill) {
+                    GAME::SCmd::NET_D2GS_SERVER_Send_0x21_SETSKILLLEVEL(pClient, pUnit, nSkillId, D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0), 0);
+                  }
                 }
               }
             }
+          }
 
-            pMonSkillEntry++;
-            nClient++;
-          } while (nClient < 8);
+          PLAYER_SendStateListToClient(pUnit, pClient);
+          SERVER_UnitQueuePacketSend(pUnit, pClient);
         }
-
-        PLAYER_SendStateListToClient(pUnit, pClientSaved);
-        SERVER_UnitQueuePacketSend(pUnit, pClientSaved);
-      }
-
-      break;
+        break;
       case UNIT_MISSILE:
-        nMiscVal = D2Common::PATH::DynamicPath::GetVelocity(pUnit->pPath.pDynamicPath);
-      MISSILES::Missiles::MISSILES_SendMissilePacket(pClient, pGameSaved, pUnit, nMiscVal);
-      break;
+        MISSILES::Missiles::MISSILES_SendMissilePacket(pClient, pGame, pUnit, D2Common::PATH::DynamicPath::GetVelocity(pUnit->pPath.pDynamicPath));
+        break;
       default:
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x09_NEWUNIT(pClient, '\t', (char)pUnit->eUnitType, pUnit->nUnitGUID, (uint8_t)pUnit->nClassId, wPosX, wPosY);
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x09_NEWUNIT(pClient, 0x09, pUnit->eUnitType, pUnit->nUnitGUID, pUnit->nClassId, ptCoords.x, ptCoords.y);
+        break;
     }
 
     switch (pUnit->eUnitType) {
       case UNIT_PLAYER:
-        PLAYER::PlayerMsg::SendInitUpdateAttributes(pUnit, pClientSaved);
-      eDeathState = SUnit::CheckForModeZeroDeath(pUnit);
-      if (!eDeathState || (eDeathState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody) , !eDeathState)) {
-        PLAYER::Player::PLAYER_SendAllItemsToClient(pUnit, pClientSaved);
-      } else {
-        dwTargetGUID = D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(pUnit->pInventory);
-        pPlayerUnit_lcl = SUnit::FindUnitFromTable(pGameSaved, UNIT_PLAYER, dwTargetGUID);
-        if (!pPlayerUnit_lcl) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb8);
-          exit(-1);
+        PLAYER::PlayerMsg::SendInitUpdateAttributes(pUnit, pClient);
+        if (SUnit::CheckForModeZeroDeath(pUnit) && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
+          D2UnitStrc* pOwner = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(pUnit->pInventory));
+          if (!pOwner) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb8);
+            exit(-1);
+          }
+
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x74_SYNCHDEADBODY(pClient, pOwner, pUnit, D2Common::Units::CheckFlagWithMask(pUnit, 0x1000));
+        } else {
+          PLAYER::Player::PLAYER_SendAllItemsToClient(pUnit, pClient);
         }
 
-        dwTargetGUID = D2Common::Units::CheckFlagWithMask(pUnit, 0x1000);
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x74_SYNCHDEADBODY(pClientSaved, pPlayerUnit_lcl, pUnit, (uint8_t)dwTargetGUID);
-      }
-
-      PLAYER_SendStateListToClient(pUnit, pClientSaved);
-      PLAYER::PlayerMsg::DispatchPlayerModeNetMsg(pGameSaved, pUnit, pClientSaved);
-      SERVER_UnitQueuePacketSend(pUnit, pClientSaved);
-      PLAYER_SendHoverTextToClient(pUnit, pClientSaved);
-      return;
+        PLAYER_SendStateListToClient(pUnit, pClient);
+        PLAYER::PlayerMsg::DispatchPlayerModeNetMsg(pGame, pUnit, pClient);
+        SERVER_UnitQueuePacketSend(pUnit, pClient);
+        PLAYER_SendHoverTextToClient(pUnit, pClient);
+        break;
       case UNIT_MONSTER:
-        D2Game::Monster::MonsterMsg::MONSTER_SendUpdateToClient(pGameSaved, pUnit, pClientSaved);
-      eDeathState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_valkyrie);
-      if (eDeathState || (nSkillLevel = pUnit->nClassId , nSkillLevel == 0x123) || nSkillLevel == 0x1a1 || nSkillLevel == 0x1a2) {
-        PLAYER::Player::PLAYER_SendAllItemsToClient(pUnit, pClientSaved);
-        return;
-      }
-
-      break;
+        D2Game::Monster::MonsterMsg::MONSTER_SendUpdateToClient(pGame, pUnit, pClient);
+        if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_valkyrie) || pUnit->nClassId == MonsterUnitIronGolem || pUnit->nClassId == MonsterUnitWarrior || pUnit->nClassId == MonsterUnitMaster) {
+          PLAYER::Player::PLAYER_SendAllItemsToClient(pUnit, pClient);
+        }
+        break;
       case UNIT_ITEM:
-        ITEMS::ItemMode::SendDropItemPacket(pUnit, pClientSaved);
+        ITEMS::ItemMode::SendDropItemPacket(pUnit, pClient);
+        break;
+      case UNIT_OBJECT:
+      case UNIT_MISSILE:
+      case UNIT_WARP:
+        return;
     }
 }
 
