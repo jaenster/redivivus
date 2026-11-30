@@ -941,8 +941,13 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5B_ChangeEmail(char * szText1, char * szTe
 
 #if !defined(_WIN32)
 // The Mac error manager keeps no crash dump file: its loader answers zero (ErrorManager.cpp, global
-// namespace; named by its symbol because this unit's namespace would hide it).
+// namespace; named by its symbol because this unit's namespace would hide it). Mach-O prefixes
+// C symbols with an underscore, ELF does not.
+#if defined(__APPLE__)
 int ERRORMANAGER_ReturnFalse(void* pOutBuffer, uint32_t* pnBufferSize) __asm__("__ZN3Fog3Src12ErrorManager24ERRORMANAGER_ReturnFalseEPvPj");
+#else
+int ERRORMANAGER_ReturnFalse(void* pOutBuffer, uint32_t* pnBufferSize) __asm__("_ZN3Fog3Src12ErrorManager24ERRORMANAGER_ReturnFalseEPvPj");
+#endif
 #endif
 
 // 1.14d mac: 00057bb3

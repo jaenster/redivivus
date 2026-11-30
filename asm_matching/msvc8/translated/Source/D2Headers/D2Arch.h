@@ -6,10 +6,12 @@
 // Operating system, exactly one defined, to 1:
 //   D2_OS_WIN     Windows (mingw, VC8)
 //   D2_OS_MAC     Mac OS X (Apple clang; 1.14d Mac shipped i386 built with clang-425)
+//   D2_OS_LINUX   Linux (clang; the native build, cmake/linux-modern.cmake). It takes the 1.14d
+//                 Windows game's behaviour where the Mac build differs, on the Win32Posix layer.
 //
 // The Mac's layer, beside D2_OS_MAC (Source/StormMac/README.md), from the toolchain:
 //   D2_MAC_CARBON     the 1.14d build's Carbon, Win32Mac and StormMac layer (cmake/mac.cmake)
-//   D2_BACKEND_POSIX  the Win32Posix layer
+//   D2_BACKEND_POSIX  the Win32Posix layer (the modern Mac and Linux builds)
 //
 // Architecture, exactly one defined, to 1:
 //   D2_ARCH_X86   32-bit x86: the 1.14d Game.exe target (mingw i686, VC8) and the
@@ -33,8 +35,10 @@
 #define D2_OS_WIN 1
 #elif defined(__APPLE__) && defined(__MACH__)
 #define D2_OS_MAC 1
+#elif defined(__linux__)
+#define D2_OS_LINUX 1
 #else
-#error "D2Arch.h: unsupported target operating system (expected Windows or Mac OS X)"
+#error "D2Arch.h: unsupported target operating system (expected Windows, Mac OS X or Linux)"
 #endif
 
 #if defined(_M_IX86) || defined(__i386__)
