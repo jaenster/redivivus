@@ -43287,7 +43287,7 @@ static void R1437() {
 }
 static d2_lua_ffi_dump::Add s_tR1437(&R1437);
 
-// UIWidgetBase: Source/D2Client/UI/UIWidgetClasses.h:26
+// UIWidgetBase: Source/D2Client/UI/UIWidgetClasses.h:27
 static void R1438() {
     using namespace d2_lua_ffi_dump;
     typedef ::UIWidgetBase T;
