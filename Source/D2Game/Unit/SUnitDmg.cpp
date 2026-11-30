@@ -488,13 +488,20 @@ static void __stdcall DAMAGE_ApplyFreeze(D2UnitStrc * pUnit, int32_t nFreezeFram
 // Computes the physical damage total in nParam throughout the body; the only caller (DAMAGE_CalculateOffensiveDamage) assigns the never-set local nPhysDmgResult straight from this call's result into pDmgStrc->dwPhysDamage, proving the value is meant to flow back. The final D2ApplyPercent(nParam,...) call (when bParam!=0x80) also drops its own int32_t return, which is this function's true final value.
 // 1.14d mac: 0027b6e8
 uint32_t __fastcall DAMAGE_CalculatePhysicalDamage(D2UnitStrc * pUnit, int32_t bUseWeaponStats, D2UnitStrc * pWeapon, int32_t nMinDmg, int32_t nMaxDmg, int32_t nBonusPercent, uint32_t nFlatDamage, uint8_t byScale) {
-    int nDamagePctTotal;
-    int nMinPctBoosted;
-    int nMaxDmgPct;
-    int nAttrBonus;
-    uint32_t nRandRoll;
     if (bUseWeaponStats) {
-      if (!pWeapon && (pWeapon = PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit) , !pWeapon)) {
+      if (!pWeapon) {
+        pWeapon = PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit);
+      }
+
+      if (pWeapon) {
+        if (D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pUnit->pInventory) == 2) {
+          nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
+          nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
+        } else {
+          nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
+          nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
+        }
+      } else {
         nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
         if (nMinDmg <= 0) {
           nMinDmg = 1;
@@ -504,23 +511,13 @@ uint32_t __fastcall DAMAGE_CalculatePhysicalDamage(D2UnitStrc * pUnit, int32_t b
         if (nMaxDmg <= 1) {
           nMaxDmg = 2;
         }
-      } else {
-        nDamagePctTotal = D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pUnit->pInventory);
-        if (nDamagePctTotal == 2) {
-          nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
-          nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
-        } else {
-          nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
-          nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
-        }
       }
 
       nMinDmg <<= 8;
       nMaxDmg <<= 8;
     }
 
-    int32_t nNormDmgBonus;
-    nNormDmgBonus = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_normaldamage, 0);
+    int32_t nNormDmgBonus = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_normaldamage, 0);
     nMaxDmg += nNormDmgBonus * 0x100;
     nMinDmg += nNormDmgBonus * 0x100;
     if (nMinDmg < 1) {
@@ -530,55 +527,44 @@ uint32_t __fastcall DAMAGE_CalculatePhysicalDamage(D2UnitStrc * pUnit, int32_t b
       nMaxDmg = nMinDmg + 0x100;
     }
 
-    nDamagePctTotal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
-    nDamagePctTotal = nBonusPercent + nDamagePctTotal;
-    nMinPctBoosted = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
-    nMaxDmgPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
+    nBonusPercent += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
+    int32_t nMinDamagePercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
+    int32_t nMaxDamagePercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
     if (pWeapon) {
-      int16_t nStatCoeff;
-      nStatCoeff = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wStrBonus(pWeapon);
-      if (nStatCoeff) {
-        nAttrBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0);
-        nDamagePctTotal += nAttrBonus * nStatCoeff / 100;
+      int32_t nStatBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wStrBonus(pWeapon);
+      if (nStatBonus) {
+        nBonusPercent += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0) * nStatBonus / 100;
       }
 
-      nStatCoeff = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wDexBonus(pWeapon);
-      if (nStatCoeff) {
-        nAttrBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
-        nDamagePctTotal += nAttrBonus * nStatCoeff / 100;
+      nStatBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wDexBonus(pWeapon);
+      if (nStatBonus) {
+        nBonusPercent += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0) * nStatBonus / 100;
       }
 
-      nAttrBonus = D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pWeapon, nullptr, 1);
-    } else {
-      if (!bUseWeaponStats) {
-        goto apply_percent_and_roll;
-      }
-
-      nAttrBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0);
+      nBonusPercent += D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pWeapon, nullptr, 1);
+    } else if (bUseWeaponStats) {
+      nBonusPercent += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0);
     }
 
-    nDamagePctTotal += nAttrBonus;
-    apply_percent_and_roll:
-    if (nDamagePctTotal <= -0x5a) {
-      nDamagePctTotal = -0x5a;
+    if (nBonusPercent <= -0x5a) {
+      nBonusPercent = -0x5a;
     }
+    int32_t nDamage = nFlatDamage;
     if (nMaxDmg > 0) {
-      nNormDmgBonus = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMinDmg, nMinPctBoosted + nDamagePctTotal, 100);
-      nMinPctBoosted = nNormDmgBonus + nMinDmg;
-      nNormDmgBonus = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxDmg, nMaxDmgPct + nDamagePctTotal, 100);
-      nFlatDamage = nMinPctBoosted + nFlatDamage;
-      if (nNormDmgBonus + nMaxDmg > nMinPctBoosted) {
-        nRandRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nNormDmgBonus + nMaxDmg - nMinPctBoosted);
-        nFlatDamage += nRandRoll;
+      int32_t nMinDamage = nMinDmg + D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMinDmg, nMinDamagePercent + nBonusPercent, 100);
+      int32_t nMaxDamage = nMaxDmg + D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxDmg, nMaxDamagePercent + nBonusPercent, 100);
+      nDamage = nMinDamage + nFlatDamage;
+      if (nMaxDamage > nMinDamage) {
+        nDamage += D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nMaxDamage - nMinDamage);
       }
     }
 
-    nRandRoll = (int)nFlatDamage < 0 ? 0 : nFlatDamage;
+    nDamage = nDamage < 0 ? 0 : nDamage;
     if (byScale != 0x80) {
-      nRandRoll = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nRandRoll, (uint32_t)byScale, 0x80);
+      nDamage = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nDamage, byScale, 0x80);
     }
 
-    return nRandRoll;
+    return nDamage;
 }
 
 static void __stdcall DAMAGE_ApplyDemonBonus(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2DamageStrc * pDamage) {
