@@ -1,0 +1,133 @@
+name: linux
+
+# The native Linux build (cmake/linux-clang.cmake, cmake/linux-modern.cmake): clang, SDL3, the
+# Win32Posix layer and D2OpenGL on libGL, for x86_64 and arm64. Each job builds the game with mods
+# (d2_modern), the native dedicated server (d2host) and the Lua host's test, runs that test and the
+# Win32Posix layer's tests headless, starts d2host, and packs a tarball. No MPQs, so neither the
+# game nor a server that listens is run here.
+on:
+  push:
+    paths:
+      - 'Source/**'
+      - 'Redivivus/**'
+      - '3rdparty/**'
+      - 'cmake/**'
+      - 'CMakeLists.txt'
+      - '.github/workflows/linux.yml'
+  pull_request:
+    paths:
+      - 'Source/**'
+      - 'Redivivus/**'
+      - '3rdparty/**'
+      - 'cmake/**'
+      - 'CMakeLists.txt'
+      - '.github/workflows/linux.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: linux-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Ubuntu 24.04 packages no SDL3: it is built from its release, once per version and runner.
+  SDL_VERSION: 3.4.12
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the toolchain and SDL3's dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            clang lld cmake ninja-build ccache pkg-config \
+            libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxfixes-dev libxtst-dev \
+            libwayland-dev libxkbcommon-dev wayland-protocols libegl-dev libgl-dev libglu1-mesa-dev \
+            libdrm-dev libgbm-dev libasound2-dev libpulse-dev libudev-dev libdbus-1-dev
+
+      - name: Restore SDL3
+        id: sdl3
+        uses: actions/cache@v4
+        with:
+          path: ~/sdl3
+          key: sdl3-${{ env.SDL_VERSION }}-${{ matrix.arch }}-${{ hashFiles('.github/workflows/linux.yml') }}
+
+      - name: Build SDL3
+        if: steps.sdl3.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL "https://github.com/libsdl-org/SDL/releases/download/release-${SDL_VERSION}/SDL3-${SDL_VERSION}.tar.gz" | tar xz -C "$RUNNER_TEMP"
+          cmake -G Ninja -S "$RUNNER_TEMP/SDL3-${SDL_VERSION}" -B "$RUNNER_TEMP/sdl-build" \
+            -DCMAKE_BUILD_TYPE=Release -DSDL_TESTS=OFF -DSDL_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX="$HOME/sdl3"
+          ninja -C "$RUNNER_TEMP/sdl-build" install
+
+      - name: Restore the compile cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-linux-${{ matrix.arch }}-${{ github.sha }}
+          restore-keys: ccache-linux-${{ matrix.arch }}-
+
+      - name: Configure
+        run: |
+          cmake -G Ninja -S . -B build-linux \
+            -DCMAKE_TOOLCHAIN_FILE=cmake/linux-clang.cmake -DCMAKE_PREFIX_PATH="$HOME/sdl3" \
+            -DREDIVIVUS_MODS=ON -DREDIVIVUS_SERVER=ON \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache
+
+      - name: Build the game, the server and the tests
+        run: |
+          export CCACHE_DIR=$HOME/.cache/ccache CCACHE_MAXSIZE=2G CCACHE_COMPRESS=true
+          ninja -C build-linux d2_modern d2host d2_lua_host_test \
+            d2_win32posix_test d2_win32posix_crt_test d2_sockets_test d2_smem_test d2_mpqdir_test
+
+      - name: The Lua host's test
+        run: build-linux/lua-host-test/d2_lua_host_test
+
+      - name: The Win32Posix layer's tests
+        env:
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
+        run: |
+          for t in d2_win32posix_test d2_win32posix_crt_test d2_sockets_test d2_smem_test d2_mpqdir_test; do
+            echo "== $t"; "build-linux/$t"
+          done
+
+      # Without the MPQs the server stops at its data load: what is checked is that it starts,
+      # reaches the load and leaves with its own message rather than a fault.
+      - name: d2host starts
+        run: |
+          mkdir -p "$RUNNER_TEMP/d2host-home"
+          set +e
+          XDG_DATA_HOME="$RUNNER_TEMP/d2host-home" timeout 60 build-linux/d2host -exitafter 5 > d2host.log 2>&1
+          status=$?
+          set -e
+          cat d2host.log
+          test "$status" = 1
+          grep -q "Redivivus dedicated server" d2host.log
+          grep -q "the data archives did not open" d2host.log
+
+      - name: Pack the release tarball
+        run: |
+          dir="redivivus-linux-${{ matrix.arch }}"
+          mkdir -p "$dir"
+          cp build-linux/diablo2 build-linux/d2host "$dir/"
+          cp -L "$HOME"/sdl3/lib/libSDL3.so.0 "$dir/"
+          strip --strip-debug "$dir/diablo2" "$dir/d2host"
+          cp cmake/linux-README.txt "$dir/README.txt"
+          tar czf "$dir.tar.gz" "$dir"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: redivivus-linux-${{ matrix.arch }}
+          path: redivivus-linux-${{ matrix.arch }}.tar.gz
+          retention-days: 30
