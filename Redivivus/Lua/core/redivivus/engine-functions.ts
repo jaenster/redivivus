@@ -3206,7 +3206,7 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "DRAW_UI_Inventory": EngineFunction<(this: void) => void>;
     readonly "DRAW_UI_InventoryContent": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "DRAW_UI_Inventory_DrawShop": EngineFunction<(this: void) => void>;
-    readonly "DrawItemSolidBackground": EngineFunction<(this: void, nItemHeight: number, nItemWidth: number, nCellX: number, nColorIndex: number, nCellY: number, pCoords: P<T, "D2GridScreenCoordinates"> | undefined) => void>;
+    readonly "DrawItemSolidBackground": EngineFunction<(this: void, pCoords: P<T, "D2GridScreenCoordinates"> | undefined, nCellX: number, nColorIndex: number, nItemWidth: number, nItemHeight: number, nCellY: number) => void>;
     readonly "DrawMercInventory": EngineFunction<(this: void) => void>;
     readonly "EQUIP_ItemDefault": EngineFunction<(this: void, pUnit: U<T> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined, bodyLocation: number) => number>;
     readonly "EQUIP_ItemLeft": EngineFunction<(this: void, pUnit: U<T> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined, nBodySlot: number) => number>;
@@ -3220,7 +3220,7 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "INPUT_StashLeftClick": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INPUT_TradeScreenLeftClick": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INPUT_WeaponSwap": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
-    readonly "INV_CalcGridCellFromMouse": EngineFunction<(this: void, pUnit: U<T> | undefined, nMouseX: number, nMouseY: number, pnCol: P<T, "uint32_t"> | undefined, pnRow: P<T, "uint32_t"> | undefined, pGridLayout: P<T, "D2InventoryLayout"> | undefined) => void>;
+    readonly "INV_CalcGridCellFromMouse": EngineFunction<(this: void, pUnit: U<T> | undefined, nMouseX: number, nMouseY: number, pnCol: P<T, "int32_t"> | undefined, pnRow: P<T, "int32_t"> | undefined, pGridLayout: P<T, "D2InventoryLayout"> | undefined) => void>;
     readonly "INV_CalcWeaponDamageRange": EngineFunction<(this: void, pUnit: U<T> | undefined, eMinDmgStat: number, eMaxDmgStat: number, pnOutMin: P<T, "int"> | undefined, pnOutMax: P<T, "int"> | undefined, pbOutModified: P<T, "int"> | undefined, pItem: U<T> | undefined) => void>;
     readonly "INV_CanHirelingEquipItem": EngineFunction<(this: void, pUnit: U<T> | undefined, pItem: U<T> | undefined, pbSlotMatch: P<T, "bool"> | undefined) => number>;
     readonly "INV_CanReturnToShop": EngineFunction<(this: void) => number>;

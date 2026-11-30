@@ -334,27 +334,16 @@ void __stdcall InitializeColors() {
 }
 
 // 1.14d mac: 000bf2a5
-static void __stdcall DrawItemSolidBackground(uint8_t nItemHeight, uint8_t nItemWidth, int32_t nCellX, int32_t nColorIndex, int32_t nCellY, D2GridScreenCoordinates * pCoords) {
-    int nStartX;
-    int nStartY;
-    int nEndRow = (uint32_t)nItemHeight + nCellY;
-    if (nCellY >= nEndRow) {
-      return;
-    }
-
-    int iCol = nCellX;
-    do {
-      for (; iCol < (int)((uint32_t)nItemWidth + nCellX); iCol++) {
-        nStartX = (uint32_t)pCoords->nCellWidth * iCol + pCoords->nPixelLeft;
-        nStartY = (uint32_t)pCoords->nCellHeight * nCellY + pCoords->nTop;
+static void __stdcall DrawItemSolidBackground(D2GridScreenCoordinates * pCoords, int32_t nCellX, int32_t nColorIndex, uint8_t nItemWidth, uint8_t nItemHeight, int32_t nCellY) {
+    for (int nRow = nCellY; nRow < nCellY + nItemHeight; ++nRow) {
+      for (int nColumn = nCellX; nColumn < nCellX + nItemWidth; ++nColumn) {
+        int nStartX = pCoords->nCellWidth * nColumn + pCoords->nPixelLeft;
+        int nStartY = pCoords->nCellHeight * nRow + pCoords->nTop;
         if (nStartX >= 0 && nStartX < SpellSel::WindowSizeX && nStartY >= 0 && nStartY < ui::WindowSizeY) {
-          Engine::Gfx::D2GFX_DrawSolidRectExBySize(nStartX, nStartY, (uint32_t)pCoords->nCellWidth, (uint32_t)pCoords->nCellHeight, (uint32_t)gaInvHighlightColors[nColorIndex], DRAW_VERYTRANSPARENT);
+          Engine::Gfx::D2GFX_DrawSolidRectExBySize(nStartX, nStartY, pCoords->nCellWidth, pCoords->nCellHeight, gaInvHighlightColors[nColorIndex], DRAW_VERYTRANSPARENT);
         }
       }
-
-      nCellY++;
-      iCol = nCellX;
-    } while (nCellY < nEndRow);
+    }
 }
 
 // 1.14d mac: 000ba247
@@ -482,13 +471,13 @@ static void __stdcall INV_DrawGridPlacementHighlight(D2InventoryStrc * pInventor
 
     BOOL BVar1 = D2Common::INVENTORY::Inventory::INVENTORY_CheckGridCollisions(pInventory, pUnit, gpInventoryContextUi, gaInventorySelectState, nGridIndex, &pCollidedItemOut, &nGridOut, nPage);
     if (BVar1) {
-      DrawItemSolidBackground(nItemHeight, nItemWidth, gpInventoryContextUi, 1, gaInventorySelectState, pGridCoords);
+      DrawItemSolidBackground(pGridCoords, gpInventoryContextUi, 1, nItemWidth, nItemHeight, gaInventorySelectState);
       return;
     }
 
     BVar1 = D2Common::INVENTORY::Inventory::INVENTORY_CheckGridOccupancy(pInventory, pUnit, gpInventoryContextUi, gaInventorySelectState, nGridIndex, &pCollidedItem, nPage, 1);
     if (!BVar1 && (!pCollidedItem || (pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pCollidedItem->nClassId) , pItemsTxt->dwCode != 0x20786f62))) {
-      DrawItemSolidBackground(nItemHeight, nItemWidth, gpInventoryContextUi, 0, gaInventorySelectState, pGridCoords);
+      DrawItemSolidBackground(pGridCoords, gpInventoryContextUi, 0, nItemWidth, nItemHeight, gaInventorySelectState);
       return;
     }
 
@@ -496,7 +485,7 @@ static void __stdcall INV_DrawGridPlacementHighlight(D2InventoryStrc * pInventor
     int32_t nColorIndex = 3;
     int32_t nGridCol = D2Common::Units::GetYPosFromDynamicPathUnit(pCollidedItem);
     int32_t nGridRow = D2Common::Units::GetXPosFromDynamicPathUnit(pCollidedItem);
-    DrawItemSolidBackground(*(uint8_t*)((char*)&pInventory + 3), nCollidedWidth, nGridRow, nColorIndex, nGridCol, pGridCoords);
+    DrawItemSolidBackground(pGridCoords, nGridRow, nColorIndex, nCollidedWidth, *(uint8_t*)((char*)&pInventory + 3), nGridCol);
 }
 
 BOOL __stdcall INV_IsPlayerInventoryMode() {
@@ -1150,7 +1139,7 @@ void __stdcall DRAW_UI_InventoryContent(D2UnitStrc * pUnit) {
                 nBgColor = 1;
               }
 
-              DrawItemSolidBackground(nItemHeight, nItemWidth, nX, nBgColor, nY, pCoords);
+              DrawItemSolidBackground(pCoords, nX, nBgColor, nItemWidth, nItemHeight, nY);
               Engine::Gfx::DrawItemGfx(pItem, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
               iVar1 = D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pItem);
               if (iVar1) {
@@ -1182,7 +1171,7 @@ void __stdcall DRAW_UI_InventoryContent(D2UnitStrc * pUnit) {
                 }
               }
 
-              DrawItemSolidBackground(nItemHeight, nItemWidth, nX, iVar1, nY, pCoords);
+              DrawItemSolidBackground(pCoords, nX, iVar1, nItemWidth, nItemHeight, nY);
               Engine::Gfx::DrawItemGfx(pItem, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
             }
           }
@@ -2913,48 +2902,47 @@ BOOL __stdcall INV_IsInteractiveModeEx() {
     return 0;
 }
 
-static void __stdcall INV_CalcGridCellFromMouse(D2UnitStrc * pUnit, int32_t nMouseX, int32_t nMouseY, uint32_t * pnCol, uint32_t * pnRow, D2InventoryLayout * pGridLayout) {
-    uint32_t nOverlayHeight;
-    uint32_t nOverlayWidth;
-    uint8_t byItemWidth;
-    uint8_t byItemHeight;
+static void __stdcall INV_CalcGridCellFromMouse(D2UnitStrc * pUnit, int32_t nMouseX, int32_t nMouseY, int32_t * pnCol, int32_t * pnRow, D2InventoryLayout * pGridLayout) {
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14e8);
       exit(-1);
     }
 
-    uint32_t nCol = (uint32_t)(nMouseX - (int)pGridLayout->left) / (uint32_t)pGridLayout->SlotPixelWidth;
-    uint32_t nRow = (uint32_t)(nMouseY - (int)pGridLayout->top) / (uint32_t)pGridLayout->SlotPixelHeigth;
-    D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit, (char*)&byItemWidth, (char*)&byItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
+    int nCol = (uint32_t)(nMouseX - pGridLayout->left) / pGridLayout->SlotPixelWidth;
+    int nRow = (uint32_t)(nMouseY - pGridLayout->top) / pGridLayout->SlotPixelHeigth;
+    uint8_t nItemWidth;
+    uint8_t nItemHeight;
+    D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
+    uint32_t nOverlayWidth;
+    uint32_t nOverlayHeight;
     Engine::GfxUtil::GFXUTIL_GetOverlayDimensions(pUnit, 0, 0, &nOverlayWidth, &nOverlayHeight);
-    bool bIsEvenSize = !(byItemWidth & 1);
-    if (bIsEvenSize) {
-      nCol = ((nOverlayWidth >> 2) - (int)pGridLayout->left + nMouseX) / (uint32_t)pGridLayout->SlotPixelWidth;
-    }
-    if (byItemWidth == pGridLayout->slotWidth) {
-      nCol = (uint32_t)(pGridLayout->slotWidth >> 1);
+    if (!(nItemWidth % 2)) {
+      nCol = (nOverlayWidth / 4 - pGridLayout->left + nMouseX) / pGridLayout->SlotPixelWidth;
     }
 
-    bIsEvenSize = !(byItemHeight & 1);
-    if (bIsEvenSize) {
-      nRow = ((nOverlayHeight >> 2) - (int)pGridLayout->top + nMouseY) / (uint32_t)pGridLayout->SlotPixelHeigth;
+    if (nItemWidth == pGridLayout->slotWidth) {
+      nCol = pGridLayout->slotWidth >> 1;
     }
-    if (byItemHeight == pGridLayout->slotHeight) {
-      nRow = (uint32_t)(pGridLayout->slotHeight >> 1);
+
+    if (!(nItemHeight % 2)) {
+      nRow = (nOverlayHeight / 4 - pGridLayout->top + nMouseY) / pGridLayout->SlotPixelHeigth;
+    }
+
+    if (nItemHeight == pGridLayout->slotHeight) {
+      nRow = pGridLayout->slotHeight >> 1;
     }
 
     *pnCol = nCol;
     *pnRow = nRow;
-    if (byItemWidth > 1) {
-      nRow = *pnCol - (uint32_t)(byItemWidth >> 1);
-      *pnCol = (int)nRow < 0 ? 0 : nRow;
-    }
-    if (byItemHeight <= 1) {
-      return;
+    if (nItemWidth > 1) {
+      nItemWidth >>= 1;
+      *pnCol = max(0, *pnCol - nItemWidth);
     }
 
-    nRow = *pnRow - (uint32_t)(byItemHeight >> 1);
-    *pnRow = (int)nRow < 0 ? 0 : nRow;
+    if (nItemHeight > 1) {
+      nItemHeight >>= 1;
+      *pnRow = max(0, *pnRow - nItemHeight);
+    }
 }
 
 // 1.14d mac: 000b3c98
@@ -8759,8 +8747,8 @@ placed:
           }
         }
 
-        uint32_t nCellX;
-        uint32_t nCellY;
+        int32_t nCellX;
+        int32_t nCellY;
         INV_CalcGridCellFromMouse(pHandItem, x, y, &nCellX, &nCellY, pInvLayout);
         D2UnitStrc* pExchangeItem;
         int nExchangeCount;
