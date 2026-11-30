@@ -3524,65 +3524,19 @@ int __stdcall SKILLDESC_CalcElemDamageRange(D2UnitStrc * pUnit, int * pnMinDamag
     }
 }; D2_STATIC_GUARD(gaSkillElemDamageStatTriples, "D2Client::UI::SkillDesc::SKILLDESC_CalcElemDamageRange::gaSkillElemDamageStatTriples");
 
-    uint32_t nElemMinDmg;
-    uint32_t nElemMaxDmg;
-    uint32_t nMasteryPct;
-    int nMasteryBonus;
-    int nPoisonLength;
-    int64_t nDivResult;
     int* pElemDmgTypeTable = gaSkillElemDamageTypeIds;
     int* pElemStatTable = &gaSkillElemDamageStatTriples[0].nMasteryStat;
     do {
-      nElemMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, ((D2ElemDmgStatTripleStrc*)(pElemStatTable - 2))->nMinDamageStat, 0);
-      nElemMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, pElemStatTable[-1], 0);
+      int nElemMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, ((D2ElemDmgStatTripleStrc*)(pElemStatTable - 2))->nMinDamageStat, 0);
+      int nElemMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, pElemStatTable[-1], 0);
       if (*pElemStatTable != ~UNITSTAT_strength) {
-        nMasteryPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, *pElemStatTable, 0);
+        int nMasteryPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, *pElemStatTable, 0);
         if (nMasteryPct) {
-          if ((int)nElemMinDmg > 0x100000) {
-            if ((int)(nElemMinDmg & -16) < 0x640) {
-              nDivResult = (int64_t)(int)nMasteryPct * (int64_t)(int)nElemMinDmg / 100;
-              nMasteryBonus = (int)nDivResult;
-            } else {
-              nMasteryBonus = (int)nElemMinDmg / 100 * nMasteryPct;
-            }
-          } else {
-            if ((int)nMasteryPct > 0x10000) {
-              if ((int)(nMasteryPct & -16) < 0x640) {
-                nDivResult = (int64_t)(int)nMasteryPct * (int64_t)(int)nElemMinDmg / 100;
-                nMasteryBonus = (int)nDivResult;
-              } else {
-                nMasteryBonus = (int)nMasteryPct / 100 * nElemMinDmg;
-              }
-            } else {
-              nMasteryBonus = (int)(nMasteryPct * nElemMinDmg) / 100;
-            }
-          }
-
-          nElemMinDmg += nMasteryBonus;
-          if ((int)nElemMaxDmg > 0x100000) {
-            if ((int)(nElemMaxDmg & -16) < 0x640) {
-              nDivResult = (int64_t)(int)nMasteryPct * (int64_t)(int)nElemMaxDmg / 100;
-              nMasteryBonus = (int)nDivResult;
-            } else {
-              nMasteryBonus = (int)nElemMaxDmg / 100 * nMasteryPct;
-            }
-          } else {
-            if ((int)nMasteryPct > 0x10000) {
-              if ((int)(nMasteryPct & -16) < 0x640) {
-                nDivResult = (int64_t)(int)nMasteryPct * (int64_t)(int)nElemMaxDmg / 100;
-                nMasteryBonus = (int)nDivResult;
-              } else {
-                nMasteryBonus = (int)nMasteryPct / 100 * nElemMaxDmg;
-              }
-            } else {
-              nMasteryBonus = (int)(nMasteryPct * nElemMaxDmg) / 100;
-            }
-          }
-
-          nElemMaxDmg += nMasteryBonus;
+          nElemMinDmg += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nElemMinDmg, nMasteryPct, 100);
+          nElemMaxDmg += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nElemMaxDmg, nMasteryPct, 100);
         }
       }
-      if ((int)nElemMinDmg >= (int)nElemMaxDmg) {
+      if (nElemMinDmg >= nElemMaxDmg) {
         nElemMinDmg = nElemMaxDmg;
       }
 
@@ -3596,83 +3550,42 @@ int __stdcall SKILLDESC_CalcElemDamageRange(D2UnitStrc * pUnit, int * pnMinDamag
       pElemDmgTypeTable++;
     } while ((intptr_t)pElemStatTable < (intptr_t)((char*)&gaSkillElemDamageStatTriples + sizeof(gaSkillElemDamageStatTriples) + 8));
 
-    nElemMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonmindam, 0);
-    nElemMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonmaxdam, 0);
-    if (nElemMaxDmg) {
-      nMasteryPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_pois_mastery, 0);
+    int nPoisonMin = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonmindam, 0);
+    int nPoisonMax = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonmaxdam, 0);
+    if (nPoisonMax) {
+      int nMasteryPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_pois_mastery, 0);
       if (nMasteryPct) {
-        if ((int)nElemMinDmg > 0x100000) {
-          if ((int)(nElemMinDmg & -16) < 0x640) {
-            nDivResult = (int64_t)(int)nMasteryPct * (int64_t)(int)nElemMinDmg / 100;
-            nMasteryBonus = (int)nDivResult;
-          } else {
-            nMasteryBonus = (int)nElemMinDmg / 100 * nMasteryPct;
-          }
-        } else {
-          if ((int)nMasteryPct > 0x10000) {
-            if ((int)(nMasteryPct & -16) < 0x640) {
-              nDivResult = (int64_t)(int)nMasteryPct * (int64_t)(int)nElemMinDmg / 100;
-              nMasteryBonus = (int)nDivResult;
-            } else {
-              nMasteryBonus = (int)nMasteryPct / 100 * nElemMinDmg;
-            }
-          } else {
-            nMasteryBonus = (int)(nMasteryPct * nElemMinDmg) / 100;
-          }
-        }
-
-        nElemMinDmg += nMasteryBonus;
-        if ((int)nElemMaxDmg > 0x100000) {
-          if ((int)(nElemMaxDmg & -16) < 0x640) {
-            nDivResult = (int64_t)(int)nMasteryPct * (int64_t)(int)nElemMaxDmg / 100;
-            nMasteryBonus = (int)nDivResult;
-          } else {
-            nMasteryBonus = (int)nElemMaxDmg / 100 * nMasteryPct;
-          }
-        } else {
-          if ((int)nMasteryPct > 0x10000) {
-            if ((int)(nMasteryPct & -16) < 0x640) {
-              nDivResult = (int64_t)(int)nMasteryPct * (int64_t)(int)nElemMaxDmg / 100;
-              nMasteryBonus = (int)nDivResult;
-            } else {
-              nMasteryBonus = (int)nMasteryPct / 100 * nElemMaxDmg;
-            }
-          } else {
-            nMasteryBonus = (int)(nMasteryPct * nElemMaxDmg) / 100;
-          }
-        }
-
-        nElemMaxDmg += nMasteryBonus;
+        nPoisonMin += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nPoisonMin, nMasteryPct, 100);
+        nPoisonMax += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nPoisonMax, nMasteryPct, 100);
       }
 
-      nMasteryBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_poison_override_length, 0);
-      if (nMasteryBonus <= 0) {
-        nPoisonLength = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
-        if (nPoisonLength <= 1) {
-          nPoisonLength = 1;
+      int nPoisonLength = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_poison_override_length, 0);
+      if (nPoisonLength <= 0) {
+        int nPoisonCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
+        if (nPoisonCount <= 1) {
+          nPoisonCount = 1;
         }
 
-        nMasteryBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonlength, 0);
-        nMasteryBonus /= nPoisonLength;
+        nPoisonLength = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonlength, 0) / nPoisonCount;
       }
 
       *pnColor = 2;
-      *pnMinDamage += (int)(nMasteryBonus * nElemMinDmg) >> 8;
-      *pnMaxDamage += (int)(nMasteryBonus * nElemMaxDmg) >> 8;
+      *pnMinDamage += nPoisonLength * nPoisonMin >> 8;
+      *pnMaxDamage += nPoisonLength * nPoisonMax >> 8;
     }
     if (*pnMaxDamage > 0) {
-      nMasteryBonus = *pnMinDamage;
-      if (nMasteryBonus < 1) {
-        nMasteryBonus = 1;
+      int nMinDamage = *pnMinDamage;
+      if (nMinDamage < 1) {
+        nMinDamage = 1;
       }
 
-      *pnMinDamage = nMasteryBonus;
-      nPoisonLength = nMasteryBonus + 1;
-      if (nMasteryBonus + 1 <= *pnMaxDamage) {
-        nPoisonLength = *pnMaxDamage;
+      *pnMinDamage = nMinDamage;
+      int nMaxDamage = nMinDamage + 1;
+      if (nMinDamage + 1 <= *pnMaxDamage) {
+        nMaxDamage = *pnMaxDamage;
       }
 
-      *pnMaxDamage = nPoisonLength;
+      *pnMaxDamage = nMaxDamage;
     }
     if (pSkill) {
       D2SkillsTxt* pSkillsTxt;

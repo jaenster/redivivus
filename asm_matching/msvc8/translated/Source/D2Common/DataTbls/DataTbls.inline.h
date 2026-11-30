@@ -62,6 +62,24 @@ __declspec(noinline) inline int32_t __fastcall D2ApplyPercent(int32_t nValue, in
 }
 #endif // D2_DEFINED_INLINE_00483360
 
+// D2ApplyPercent as the game expands it in place: no call to 00483360, one 64-bit divide per branch.
+// steer-ok: 005d54b0 and 004e89a0 expand the ratio in place (cmp 0x100000, and -16, cmp 0x640, __alldiv)
+static D2_FORCEINLINE int32_t D2ApplyPercentInline(int32_t nValue, int32_t nPercent, int32_t n100Percent) {
+    if (nValue > 0x100000) {
+      if (nValue >> 4 < n100Percent) {
+        return (int32_t)((int64_t)nPercent * (int64_t)nValue / n100Percent);
+      }
+      return nValue / n100Percent * nPercent;
+    }
+    if (nPercent > 0x10000) {
+      if (nPercent >> 4 < n100Percent) {
+        return (int32_t)((int64_t)nPercent * (int64_t)nValue / n100Percent);
+      }
+      return nPercent / n100Percent * nValue;
+    }
+    return nPercent * nValue / n100Percent;
+}
+
 __declspec(noinline) inline D2CharStatsTxt * __fastcall INV_GetCharStatsTxtLine(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtCharStatsSize) {
       return ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId;
