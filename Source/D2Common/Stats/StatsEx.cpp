@@ -7,6 +7,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/Stats/StatsEx.inline.h"
+#include "Source/D2Common/Stats/SkillDesc.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -2733,19 +2734,6 @@ BOOL __stdcall STATLIST_DeactivateItemStats(D2UnitStrc * pUnit, D2UnitStrc * pIt
 
           return 1;
         }
-      }
-    }
-
-    return 0;
-}
-
-BOOL __fastcall SKILLS_ValidateSkillDescIndex(int32_t nSkillId) {
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
-    if (pSkillsTxt) {
-      int nSkillDescIndex;
-      nSkillDescIndex = (int)pSkillsTxt->skilldesc;
-      if (nSkillDescIndex >= 0 && nSkillDescIndex < ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
-        return 1;
       }
     }
 

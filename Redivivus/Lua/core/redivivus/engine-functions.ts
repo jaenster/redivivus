@@ -6704,7 +6704,7 @@ export interface NS_D2Common_ITEMS_Items<T extends Tier> {
     readonly "ITEMS_CheckItemTypeEquivalence": EngineFunction<(this: void, eItemType1: number, eItemType2: number) => number>;
     readonly "ITEMS_CountContainerItems": EngineFunction<(this: void, pItem: U<T> | undefined) => number>;
     readonly "ITEMS_DeserializeItemHeader": EngineFunction<(this: void, bIsOnGround: number, nFileVersion: number, pItem: U<T> | undefined, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined) => number>;
-    readonly "ITEMS_DeserializeSingleStat": EngineFunction<(this: void, nFileVersion: number, eUnitStat: number, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined, pStatList: P<T, "D2StatListExStrc"> | undefined, pItemStatCost: P<T, "D2ItemStatCostTxt"> | undefined, nStatIndex: number) => void>;
+    readonly "ITEMS_DeserializeSingleStat": EngineFunction<(this: void, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined, pStatList: P<T, "D2StatListExStrc"> | undefined, pItemStatCost: P<T, "D2ItemStatCostTxt"> | undefined, eUnitStat: number, nFileVersion: number, nStatIndex: number) => void>;
     readonly "ITEMS_GetAmmoTypeFromItemType": EngineFunction<(this: void, nItemType: number) => number>;
     readonly "ITEMS_GetBonusLifeBasedOnClass": EngineFunction<(this: void, pPlayer: U<T> | undefined, nValue: number) => number>;
     readonly "ITEMS_GetBonusManaBasedOnClass": EngineFunction<(this: void, pPlayer: U<T> | undefined, nValue: number) => number>;

@@ -11,6 +11,7 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/D2UnitDataItemStrc.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/Fog/BitBuffer.h"
 
 // windef.h's min/max, which the non-Windows builds do not have.
 #ifndef min
@@ -175,6 +176,89 @@ static inline D2ItemStatCostTxt * TXT_ItemStatCost_GetLineInline(eD2UnitStat eUn
     }
 
     return nullptr;
+}
+
+// Two more stat-cost line getters that ITEM_DeserializeFromBitBuffer (0062cbe0) expands, each with
+// its own bounds-test order (the asm tells the three apart). The reader halts, so VC8 refuses a
+// plain inline there.
+static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetStatCostRecordInline(eD2UnitStat eUnitStat) {
+    if ((int)eUnitStat < sgptDataTable->nTxtItemStatCostSize && (int)eUnitStat >= 0) {
+      return sgptDataTable->pTxtItemStatCost + eUnitStat;
+    }
+
+    return nullptr;
+}
+
+static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetItemStatCostTxtInline(eD2UnitStat eUnitStat) {
+    if ((int)eUnitStat < 0 || (int)eUnitStat >= sgptDataTable->nTxtItemStatCostSize) {
+      return nullptr;
+    }
+
+    return sgptDataTable->pTxtItemStatCost + eUnitStat;
+}
+
+// The bit reader of the original's item code, a thin wrapper over Fog's.
+static inline uint32_t BITMANIP_ReadInline(D2BitBufferStrc * pBitBuffer, int32_t nBits) {
+    return Fog::BitBuffer::ReadUnsigned(pBitBuffer, nBits);
+}
+
+// The item-data setters as ITEM_DeserializeFromBitBuffer (0062cbe0) expands them.
+static inline void SetBodyLocInline(D2UnitStrc * pUnit, eD2BodyLoc eBodyLoc) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      pUnit->pUnitData.pUnitDataItem->eBodyLoc = eBodyLoc;
+    }
+}
+
+static inline void ITEM_SetItemData_ePageInline(D2UnitStrc * pUnit, eInventoryPage ePage) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      pUnit->pUnitData.pUnitDataItem->ePage = ePage;
+    }
+}
+
+static inline void ITEM_SetItemData_nItemLevelInline(D2UnitStrc * pUnit, int32_t nLevel) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      if (nLevel < 1) {
+        nLevel = 1;
+      }
+
+      pUnit->pUnitData.pUnitDataItem->nItemLevel = nLevel;
+    }
+}
+
+static inline void SetItemQualityInline(D2UnitStrc * pUnit, eD2ItemQuality eItemQuality) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      pUnit->pUnitData.pUnitDataItem->eQuality = eItemQuality;
+    }
+}
+
+static inline void ITEM_SetItemData_bVariantInline(D2UnitStrc * pUnit, BYTE bVariant) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      pUnit->pUnitData.pUnitDataItem->bVariant = bVariant;
+    }
+}
+
+static inline void SetAutoMagicInline(D2UnitStrc * pUnit, int16_t wAutoMagic) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      pUnit->pUnitData.pUnitDataItem->wAutoMagic = wAutoMagic;
+    }
+}
+
+static inline void SetMagixPrefixInline(D2UnitStrc * pUnit, int32_t wMagicPrefix, int32_t nIndex) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      pUnit->pUnitData.pUnitDataItem->wMagicPrefix[nIndex] = wMagicPrefix;
+    }
+}
+
+static inline void SetMagicSuffixInline(D2UnitStrc * pUnit, int32_t wMagicSuffix, int32_t nIndex) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      pUnit->pUnitData.pUnitDataItem->wMagicSuffix[nIndex] = wMagicSuffix;
+    }
+}
+
+static inline void ITEM_SetItemData_nEarLevelInline(D2UnitStrc * pUnit, uint8_t nEarLevel) {
+    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      pUnit->pUnitData.pUnitDataItem->nEarLevel = nEarLevel;
+    }
 }
 
 // Whether an item lies on the floor (on the ground or still dropping).
