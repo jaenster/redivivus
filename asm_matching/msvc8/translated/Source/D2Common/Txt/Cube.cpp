@@ -106,7 +106,7 @@ static void CUBE_PadItemCodeString(char * szText1, char * szText2) {
 
 // Tokenizes a comma-delimited string and parses the first token as an integer. Updates the input pointer to point past the parsed token. Used for parsing multi-value cube output fields.
 // 1.14d mac: 00142241
-static int32_t CUBE_TokenizeAndParseInt(char * szText, char * * ppszText) {
+static int32_t CUBE_TokenizeAndParseInt(char * * ppszText, char * szText) {
     long int nParsedValue;
     char* _Str = *ppszText;
     size_t nSpanLen = strcspn(_Str, szText);
@@ -443,7 +443,7 @@ static BOOL __stdcall CUBE_ParseOutputItem(D2CubeOutputStrc * pOutput, char * ps
           pOutput->wFlagsAndUpgrade |= 4;
         } else if (!strcmp(pszToken, "sock")) {
           pOutput->wFlagsAndUpgrade |= 2;
-          pOutput->nQuantity = CUBE_TokenizeAndParseInt(",", &pszNext);
+          pOutput->nQuantity = CUBE_TokenizeAndParseInt(&pszNext, ",");
         } else if (!strcmp(pszToken, "mod")) {
           pOutput->wFlagsAndUpgrade |= 1;
         } else if (!strcmp(pszToken, "uns")) {

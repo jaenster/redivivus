@@ -12159,7 +12159,7 @@ start	end	name	tu	symbol	method	detail
 00627910	00627999	D2Common::Stats::StatsEx::STATLIST_SetItemStatActive	Source/D2Common/Stats/StatsEx	?STATLIST_SetItemStatActive@StatsEx@Stats@D2Common@@YGXPAUD2UnitStrc@@0H@Z	sourcemap	sourcemap StatsEx.cpp.map
 006279a0	00627a34	D2Common::Stats::StatsEx::STATLIST_ToggleStateDisabled	Source/D2Common/Stats/StatsEx	?STATLIST_ToggleStateDisabled@StatsEx@Stats@D2Common@@YGHPAUD2UnitStrc@@IH@Z	sourcemap	sourcemap StatsEx.cpp.map
 00627a40	00627af0	D2Common::Stats::StatsEx::STATLIST_DeactivateItemStats	Source/D2Common/Stats/StatsEx	?STATLIST_DeactivateItemStats@StatsEx@Stats@D2Common@@YGHPAUD2UnitStrc@@0@Z	sourcemap	sourcemap StatsEx.cpp.map
-00627af0	00627b2e	D2Common::Stats::StatsEx::SKILLS_ValidateSkillDescIndex	Source/D2Common/Stats/StatsEx	?SKILLS_ValidateSkillDescIndex@StatsEx@Stats@D2Common@@YIHH@Z	sourcemap	sourcemap StatsEx.cpp.map
+00627af0	00627b2e	D2Common::Stats::StatsEx::SKILLS_ValidateSkillDescIndex	Source/D2Common/Items/Items	?SKILLS_ValidateSkillDescIndex@StatsEx@Stats@D2Common@@YIHH@Z	sourcemap	sourcemap StatsEx.cpp.map (the copy the link keeps, Source/D2Common/Items/Items)
 00627b30	00627b3c	D2Common::Stats::StatsEx::Unreferenced_00627b30	Source/D2Common/Stats/StatsEx	?Unreferenced_00627b30@StatsEx@Stats@D2Common@@YAHXZ	sourcemap	sourcemap StatsEx.cpp.map
 00627b40	00627b43	D2Common::Stats::StatsEx::nullsub	Source/D2Common/Stats/StatsEx	?nullsub@StatsEx@Stats@D2Common@@YIHHPAX@Z	sourcemap	sourcemap StatsEx.cpp.map
 00627b50	00627b5b	D2Common::Stats::StatsEx::MATH_Min	Source/D2Common/Stats/StatsEx	?MATH_Min@StatsEx@Stats@D2Common@@YIHHHIPAX@Z	sourcemap	sourcemap StatsEx.cpp.map
@@ -12297,7 +12297,7 @@ start	end	name	tu	symbol	method	detail
 0062a8d0	0062a8f8	D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal	Source/D2Common/Items/Items	?ITEM_GetItemData_eD2ItemFlag_IsEthereal@Items@ITEMS@D2Common@@YGIPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
 0062a900	0062a952	D2Common::ITEMS::Items::ITEMS_CountContainerItems	Source/D2Common/Items/Items	?ITEMS_CountContainerItems@Items@ITEMS@D2Common@@YAHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
 0062a970	0062ac7c	D2Common::ITEMS::Items::ITEMS_DeserializeItemHeader	Source/D2Common/Items/Items	?ITEMS_DeserializeItemHeader@Items@ITEMS@D2Common@@YGHHIPAUD2UnitStrc@@PAUD2BitBufferStrc@@@Z	sourcemap	sourcemap Items.cpp.map
-0062ac80	0062ae20	D2Common::ITEMS::Items::ITEMS_DeserializeSingleStat	Source/D2Common/Items/Items	?ITEMS_DeserializeSingleStat@Items@ITEMS@D2Common@@YGXIIPAUD2BitBufferStrc@@PAUD2StatListExStrc@@PAUD2ItemStatCostTxt@@H@Z	sourcemap	sourcemap Items.cpp.map
+0062ac80	0062ae20	D2Common::ITEMS::Items::ITEMS_DeserializeSingleStat	Source/D2Common/Items/Items	?ITEMS_DeserializeSingleStat@Items@ITEMS@D2Common@@YGXPAUD2BitBufferStrc@@PAUD2StatListExStrc@@PAUD2ItemStatCostTxt@@IIH@Z	sourcemap	sourcemap Items.cpp.map
 0062ae20	0062af42	D2Common::ITEMS::Items::ReadInfoFromStreamVersioned	Source/D2Common/Items/Items	?ReadInfoFromStreamVersioned@Items@ITEMS@D2Common@@YGHPAEIHPAUD2UnitDataItemDetailsStrc@@H@Z	sourcemap	sourcemap Items.cpp.map
 0062af50	0062af7f	D2Common::ITEMS::Items::ITEMS_WriteClampedValueToBitBuffer	Source/D2Common/Items/Items	?ITEMS_WriteClampedValueToBitBuffer@Items@ITEMS@D2Common@@YIXHIPAUD2BitBufferStrc@@@Z	sourcemap	sourcemap Items.cpp.map
 0062af80	0062b394	D2Common::ITEMS::Items::SerializeSimpleItem	Source/D2Common/Items/Items	?SerializeSimpleItem@Items@ITEMS@D2Common@@YGXPAUD2UnitStrc@@PAUD2BitBufferStrc@@PAUD2StatListExStrc@@@Z	sourcemap	sourcemap Items.cpp.map

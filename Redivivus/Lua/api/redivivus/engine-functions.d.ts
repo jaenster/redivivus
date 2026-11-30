@@ -6729,7 +6729,7 @@ export interface NS_D2Common_ITEMS_Items<T extends Tier> {
     readonly "ITEMS_CheckItemTypeEquivalence": EngineFunction<(this: void, eItemType1: number, eItemType2: number) => number>;
     readonly "ITEMS_CountContainerItems": EngineFunction<(this: void, pItem: U<T> | undefined) => number>;
     readonly "ITEMS_DeserializeItemHeader": EngineFunction<(this: void, bIsOnGround: number, nFileVersion: number, pItem: U<T> | undefined, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined) => number>;
-    readonly "ITEMS_DeserializeSingleStat": EngineFunction<(this: void, nFileVersion: number, eUnitStat: number, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined, pStatList: P<T, "D2StatListExStrc"> | undefined, pItemStatCost: P<T, "D2ItemStatCostTxt"> | undefined, nStatIndex: number) => void>;
+    readonly "ITEMS_DeserializeSingleStat": EngineFunction<(this: void, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined, pStatList: P<T, "D2StatListExStrc"> | undefined, pItemStatCost: P<T, "D2ItemStatCostTxt"> | undefined, eUnitStat: number, nFileVersion: number, nStatIndex: number) => void>;
     readonly "ITEMS_GetAmmoTypeFromItemType": EngineFunction<(this: void, nItemType: number) => number>;
     readonly "ITEMS_GetBonusLifeBasedOnClass": EngineFunction<(this: void, pPlayer: U<T> | undefined, nValue: number) => number>;
     readonly "ITEMS_GetBonusManaBasedOnClass": EngineFunction<(this: void, pPlayer: U<T> | undefined, nValue: number) => number>;
@@ -7551,7 +7551,7 @@ export interface NS_D2Common_Txt_Cube<T extends Tier> {
     readonly "CUBE_ParseInputItemField": EngineFunction<(this: void, pszField: P<T, "char"> | undefined, pLine: P<T, "D2CubeMainTxt"> | undefined, index: number, dwUnused1: number, dwUnused2: number, dwUnused3: number) => void>;
     readonly "CUBE_ParseOutputItem": EngineFunction<(this: void, pOutput: P<T, "D2CubeOutputStrc"> | undefined, pszField: P<T, "char"> | undefined) => number>;
     readonly "CUBE_ParseOutputItemField": EngineFunction<(this: void, pszField: P<T, "char"> | undefined, pLine: P<T, "D2CubeMainTxt"> | undefined, index: number, dwUnused1: number, dwUnused2: number, dwUnused3: number) => void>;
-    readonly "CUBE_TokenizeAndParseInt": EngineFunction<(this: void, szText: P<T, "char"> | undefined, ppszText: P<T, "char"> | undefined) => number>;
+    readonly "CUBE_TokenizeAndParseInt": EngineFunction<(this: void, ppszText: P<T, "char"> | undefined, szText: P<T, "char"> | undefined) => number>;
     readonly "DATATBLS_LinkerItemStatCost": EngineFunction<(this: void, pszStatName: P<T, "char"> | undefined, pnStatId: P<T, "int32_t"> | undefined, nParam3: number, nParam4: number, nParam5: number, nParam6: number) => void>;
     readonly "FIELDTBLS_AllocPlayerData_NoOp": EngineFunction<(this: void, dwUnused: U<T> | undefined) => void>;
     readonly "FIELDTBLS_AllocPlayerData_NoOp_Unref_00663740": EngineFunction<(this: void, dwUnused: U<T> | undefined) => void>;
