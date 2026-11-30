@@ -1014,40 +1014,29 @@ D2UnitStrc * __fastcall MONSTERAI_FindUnassignedImpInRange(::SGAMEDATA * pGame, 
     if (pCandidate->eUnitType != UNIT_MONSTER) {
       return nullptr;
     }
-
-    BOOL bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate);
-    if (bIsDead) {
+    if (D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate)) {
+      return nullptr;
+    }
+    if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pCandidate) != D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitImp1)) {
+      return nullptr;
+    }
+    if (!D2Common::PATH::Path::IsAllyOf(pUnit, pCandidate)) {
+      return nullptr;
+    }
+    if (D2Common::Stats::StatsEx::STATSEX_GetAlignment(pCandidate)) {
+      return nullptr;
+    }
+    if (UNIT::SUnit::GetOwnerUnit(pGame, pUnit)) {
+      return nullptr;
+    }
+    if (UNIT::Monster::GetAiGeneral(pCandidate)->dwArg0 != -1) {
+      return nullptr;
+    }
+    if (GetDistanceBetween(pUnit, pCandidate) > pBestDist->nMaxDistSq) {
       return nullptr;
     }
 
-    int nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
-    int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pCandidate);
-    if (nBaseId != (nMonStatsCount <= 0x1ec ? -1 : 0x1ec)) {
-      return nullptr;
-    }
-
-    bIsDead = D2Common::PATH::Path::IsAllyOf(pUnit, pCandidate);
-    if (!bIsDead) {
-      return nullptr;
-    }
-
-    nBaseId = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pCandidate);
-    if (nBaseId) {
-      return nullptr;
-    }
-
-    D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (pOwner) {
-      return nullptr;
-    }
-
-    D2AiGeneralStrc* pAiGeneral = UNIT::Monster::GetAiGeneral(pCandidate);
-    if (pAiGeneral->dwArg0 != -1) {
-      return nullptr;
-    }
-
-    nBaseId = GetDistanceBetween(pUnit, pCandidate);
-    return nBaseId > pBestDist->nMaxDistSq ? nullptr : pCandidate;
+    return pCandidate;
 }
 
 // 1.14d mac: 0029de61
@@ -5558,140 +5547,103 @@ BOOL __fastcall AI_IsTargetWithinBossRange(D2UnitStrc * pSource, D2UnitStrc * pT
 // Monster AI target selection: scans all candidate units to pick the highest-"risk" (threat) target for pUnit. Iterates the game's 8 player/unit node buckets (pGame->pUnitNodes), applying caller-supplied filter callback pUnit2 to each player candidate and scoring live (non-dead) candidates via CalculateRiskAncientsAndDiablo (Ancients/Diablo-aware weighting); tracks the best target and its risk. After the player buckets it also scans monster nodes in the same act, and if the best monster is very close (collision distance <5) but not in melee range, it path-tests toward it and may prefer it. Writes the winning risk score to *param_1_00 and a count to *param_2_00; returns the chosen D2UnitStrc* target. Halts (unrecoverable) if pUnit2 is null or a player node holds a non-player.
 // 1.14d mac: 002a7cf7
 D2UnitStrc * __fastcall SelectTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int * pBestRisk, int * pCandidateCount, D2MonsterAiCmdStrc * pAi, fpAiTargetPredicate pUnit2) {
-    uint32_t bTargetFilterOk;
-    int fRawRiskScore;
-    BOOL bIsInMeleeRange;
-    D2UnitStrc* pCandidateUnit;
-    D2UnitNodeStrc* nMonsterNodePtr;
-    int32_t nUnitPosX;
-    int32_t nUnitPosY;
-    int32_t nErrorLine;
-    D2DynamicPathStrc* pPath;
     if (!pUnit2) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37a);
       exit(-1);
     }
 
     D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    D2UnitStrc* pBestTarget = 0;
+    D2UnitStrc* pBestTarget = nullptr;
     int nCandidateCount = 0;
-    int fBestRisk = 0;
-    D2UnitNodeStrc* pNode = pGame->pUnitNodes[0];
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nUnitPosX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitPosX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitPosX = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nUnitPosY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitPosY = 0;
-    }
-
-    eAct neAct = pUnit->nAct;
-    int nNodeListIdx = 0;
-    D2UnitNodeStrc** ppDVar3 = pGame->pUnitNodes;
-    do {
-      D2UnitNodeStrc** ppDStack_1c;
-      ppDStack_1c = ppDVar3;
+    int nBestRisk = 0;
+    D2UnitNodeStrc** ppUnitNodes = pGame->pUnitNodes;
+    D2UnitNodeStrc* pNode = *ppUnitNodes;
+    const int32_t nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const eAct eUnitAct = pUnit->nAct;
+    for (int nNodeListIdx = 0; nNodeListIdx < 8; ++nNodeListIdx) {
       if (pNode) {
-        pCandidateUnit = pNode->pUnit;
-        if (!pCandidateUnit || pCandidateUnit->eUnitType != UNIT_PLAYER) {
+        if (!pNode->pUnit || pNode->pUnit->eUnitType != UNIT_PLAYER) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x395);
           exit(-1);
         }
 
-        bTargetFilterOk = (*pUnit2)(pUnit, (D2UnitStrc*)(D2MonsterAiCmdStrc*)pCandidateUnit);
-        if (bTargetFilterOk) {
-          if (!pCandidateUnit || pCandidateUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead || pCandidateUnit->eAnimMode.ePlayerMode == Death) {
-            fRawRiskScore = 0;
+        D2UnitStrc* pCandidate = pNode->pUnit;
+        if (pUnit2(pUnit, pCandidate)) {
+          int nRisk;
+          if (pCandidate && pCandidate->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && pCandidate->eAnimMode.ePlayerMode != Death) {
+            nRisk = CalculateRiskAncientsAndDiablo(pGame, pUnit, pCandidate, pAi);
           } else {
-            fRawRiskScore = CalculateRiskAncientsAndDiablo(pGame, pUnit, pCandidateUnit, pAi);
+            nRisk = 0;
           }
 
           while (true) {
-            if (fBestRisk < fRawRiskScore) {
-              pBestTarget = pCandidateUnit;
-              fBestRisk = fRawRiskScore;
+            if (nBestRisk < nRisk) {
+              nBestRisk = nRisk;
+              pBestTarget = pCandidate;
             }
 
             pNode = pNode->pPrev;
-            nCandidateCount++;
+            ++nCandidateCount;
             if (!pNode) {
               break;
             }
 
-            pCandidateUnit = pNode->pUnit;
-            fRawRiskScore = CalculateRiskAncientsAndDiablo(pGame, pUnit, pCandidateUnit, pAi);
+            pCandidate = pNode->pUnit;
+            nRisk = CalculateRiskAncientsAndDiablo(pGame, pUnit, pCandidate, pAi);
           }
         }
       }
 
-      pNode = ppDStack_1c[1];
-      nNodeListIdx++;
-      ppDVar3 = ppDStack_1c + 1;
-      if (nNodeListIdx >= 8) {
-        for (; pNode; pNode = pNode->pPrev) {
-          pCandidateUnit = pNode->pUnit;
-          if (neAct == pCandidateUnit->nAct) {
-            nErrorLine = CalculateRiskAncientsAndDiablo(pGame, pUnit, pCandidateUnit, pAi);
-            if (fBestRisk < nErrorLine) {
-              pBestTarget = pCandidateUnit;
-              fBestRisk = nErrorLine;
-            }
+      pNode = *++ppUnitNodes;
+    }
 
-            nCandidateCount++;
-          }
+    while (pNode) {
+      D2UnitStrc* pCandidate = pNode->pUnit;
+      if (eUnitAct == pCandidate->nAct) {
+        const int nRisk = CalculateRiskAncientsAndDiablo(pGame, pUnit, pCandidate, pAi);
+        if (nBestRisk < nRisk) {
+          nBestRisk = nRisk;
+          pBestTarget = pCandidate;
         }
-
-        nMonsterNodePtr = ppDStack_1c[2];
-        pUnit2 = 0;
-        int32_t nBestRiskSecond = 0;
-        if (nMonsterNodePtr) {
-          do {
-            pCandidateUnit = nMonsterNodePtr->pUnit;
-            if (neAct == pCandidateUnit->nAct) {
-              nErrorLine = CalculateRiskAncientsAndDiablo(pGame, pUnit, pCandidateUnit, pAi);
-              if (nBestRiskSecond < nErrorLine) {
-                pUnit2 = (fpAiTargetPredicate)pCandidateUnit;
-                nBestRiskSecond = nErrorLine;
-              }
-            }
-
-            nMonsterNodePtr = nMonsterNodePtr->pPrev;
-          } while (nMonsterNodePtr);
-
-          if (pUnit2) {
-            nErrorLine = GetCollisionDistanceFromXY((D2UnitStrc*)pUnit2, nUnitPosX, nUnitPosY);
-            if (nErrorLine < 5) {
-              bIsInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pBestTarget, 0);
-              if (!bIsInMeleeRange) {
-                pPath = pUnit->pPath.pDynamicPath;
-                D2Common::PATH::DynamicPath::SetTarget(pPath, pBestTarget);
-                D2Common::PATH::DynamicPath::PATH_SetPathType(pPath, 2);
-                D2Common::PATH::DynamicPath::PATH_CalculatePath(pPath, pUnit, 0);
-                nErrorLine = D2Common::PATH::DynamicPath::GetPathPointsSize(pPath);
-                if (!nErrorLine) {
-                  pBestTarget = (D2UnitStrc*)pUnit2;
-                  fBestRisk = nBestRiskSecond;
-                }
-              }
-            }
-          }
-        }
-
-        *pCandidateCount = nCandidateCount;
-        *pBestRisk = fBestRisk;
-        return pBestTarget;
+        ++nCandidateCount;
       }
-    } while (true);
+
+      pNode = pNode->pPrev;
+    }
+
+    pNode = ppUnitNodes[1];
+    D2UnitStrc* pSecondTarget = nullptr;
+    int nSecondRisk = 0;
+    if (pNode) {
+      do {
+        D2UnitStrc* pCandidate = pNode->pUnit;
+        if (eUnitAct == pCandidate->nAct) {
+          const int nRisk = CalculateRiskAncientsAndDiablo(pGame, pUnit, pCandidate, pAi);
+          if (nSecondRisk < nRisk) {
+            nSecondRisk = nRisk;
+            pSecondTarget = pCandidate;
+          }
+        }
+
+        pNode = pNode->pPrev;
+      } while (pNode);
+
+      if (pSecondTarget && GetCollisionDistanceFromXY(pSecondTarget, nUnitPosX, nUnitPosY) < 5 && !D2Common::Units::IsInMeleeRange(pUnit, pBestTarget, 0)) {
+        D2DynamicPathStrc* pPath = pUnit->pPath.pDynamicPath;
+        D2Common::PATH::DynamicPath::SetTarget(pPath, pBestTarget);
+        D2Common::PATH::DynamicPath::PATH_SetPathType(pPath, 2);
+        D2Common::PATH::DynamicPath::PATH_CalculatePath(pPath, pUnit, 0);
+        if (!D2Common::PATH::DynamicPath::GetPathPointsSize(pPath)) {
+          pBestTarget = pSecondTarget;
+          nBestRisk = nSecondRisk;
+        }
+      }
+    }
+
+    *pCandidateCount = nCandidateCount;
+    *pBestRisk = nBestRisk;
+    return pBestTarget;
 }
 
 // Per-tick AI think handler (Function1) for the Diablo boss. Ensures a "home position" command (CmdId 10, the boss spawn/leash point) exists, selects a target within boss range (SelectTarget + AI_IsTargetWithinBossRange), then asks AI_Diablo_DecideAction for an action code (1-0x10). A leading special case casts Skill8 ("Diablogeddon", only Diablo Clone actually has Skill8) when not already auraed. The switch maps action codes to: approach/walk to target (1), end-think variants via CalledOnEndAiFunction1 (2/3/4), cast Skill1-7 with aura/state gating (5,6,7,8,9,0xd,0xf), melee approach (0xc), walk back toward the home command coords with collision-retry offset (0xe), and a random short walk (0x10). Per-difficulty fallback. Side effects: casts skills (SERVER_UNIT_CastSkill), issues walk commands, sets aura states, resets AiGeneral->dwArg0.

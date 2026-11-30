@@ -869,64 +869,64 @@ void __fastcall UNITS_ClearAnimTimerEvents(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // Schedules animation-frame timer events for pUnit in pGame. Iterates over animation frames at the unit's current speed (or sequence speed if pAnimSeq is set), reads per-frame event types from the AnimData hash table (or via ANIM_GetEventFrame for sequences), and calls SetEvent for attack/sound/other (types 1/2/4/3). Sets nGfxCurrentFrame to the current game frame and always schedules a terminal event one frame past the last.
 // 1.14d mac: 0027a2a7
 void __fastcall UNITS_SetupAnimTimerEvents(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    uint32_t nEventType;
-    int nTotalFrameCount;
-    uint32_t nAnimSpeed;
-    uint32_t nNextEventFrame = pGame->dwGameFrame;
-    ::SGAMEDATA* pGameCopy = pGame;
-    uint32_t nWeaponAnimClass = D2Common::Units::UNITS_GetFrameBonus(pUnit);
+    int32_t nEventFrame = pGame->dwGameFrame;
+    const int32_t nFrameBonus = D2Common::Units::UNITS_GetFrameBonus(pUnit) << 8;
+    int32_t nAnimFrame = nFrameBonus;
+    int32_t nAnimSpeed;
+    int32_t nFrameCount;
     if (pUnit->pAnimSeq) {
       nAnimSpeed = pUnit->nSeqAnimSpeed;
-      nTotalFrameCount = pUnit->nSeqFrameCount;
+      nFrameCount = pUnit->nSeqFrameCount;
     } else {
-      nAnimSpeed = (uint32_t)pUnit->nAnimSpeed;
-      nTotalFrameCount = pUnit->nFrameCount;
+      nAnimSpeed = pUnit->nAnimSpeed;
+      nFrameCount = pUnit->nFrameCount;
     }
+
     if (!nAnimSpeed) {
-      GAME::Event::SetEvent(pGame, pUnit, 1, pGame->dwGameFrame + 1, 0, 0);
+      GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, pGame->dwGameFrame + 1, 0, 0);
       return;
     }
 
     D2AnimDataRecordStrc* pAnimData = pUnit->pAnimData;
-    int nAnimSpeedAccum = (nWeaponAnimClass << 8) + nAnimSpeed;
-    int nFrame = (int)(nWeaponAnimClass << 8) >> 8;
-    int pEventData = 0;
-    while (nAnimSpeedAccum < nTotalFrameCount) {
-      int nFrameIndex;
-      nFrameIndex = nAnimSpeedAccum >> 8;
-      nNextEventFrame++;
-      for (; nFrame <= nFrameIndex && nFrame < 0x90; nFrame++) {
+    int32_t nFrame = nFrameBonus >> 8;
+    int32_t nEventIndex = 0;
+    while (nAnimFrame + nAnimSpeed < nFrameCount) {
+      ++nEventFrame;
+      nAnimFrame += nAnimSpeed;
+      for (const int32_t nLastFrame = nAnimFrame >> 8; nFrame <= nLastFrame; ++nFrame) {
+        if (nFrame >= 144) {
+          break;
+        }
+
+        uint32_t nEventType;
         if (pUnit->pAnimSeq) {
           D2Common::Merc::ANIM_GetEventFrame(pUnit->pAnimSeq, nFrame << 8, &nEventType);
         } else {
-          nEventType = (uint32_t)pAnimData->pFrameFlags[nFrame];
+          nEventType = pAnimData->pFrameFlags[nFrame];
         }
+
         if (nEventType) {
           switch (nEventType) {
             case 1:
-
             case 2:
-
             case 4:
-              GAME::Event::SetEvent(pGameCopy, pUnit, 0, nNextEventFrame, nEventType, pEventData);
-            pEventData++;
-            break;
+              GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, nEventFrame, nEventType, nEventIndex);
+              ++nEventIndex;
+              break;
             case 3:
-              GAME::Event::SetEvent(pGameCopy, pUnit, 0, nNextEventFrame, nEventType, 0);
+              GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, nEventFrame, nEventType, 0);
+              break;
           }
         }
       }
-
-      nAnimSpeedAccum += nAnimSpeed;
     }
 
-    ::SGAMEDATA* pGameCopy2 = pGameCopy;
-    if (nNextEventFrame == pGameCopy->dwGameFrame) {
-      nNextEventFrame++;
+    if (nEventFrame == pGame->dwGameFrame) {
+      ++nEventFrame;
     }
 
-    GAME::Event::SetEvent(pGameCopy, pUnit, 1, nNextEventFrame + 1, 0, 0);
-    pUnit->nGfxCurrentFrame = pGameCopy2->dwGameFrame << 8;
+    GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, nEventFrame + 1, 0, 0);
+    pUnit->nGfxCurrentFrame = pGame->dwGameFrame << 8;
 }
 
 // Resets animation timer events for pUnit starting at nPercent% through the current animation cycle. Fires MODECHANGE and ENDANIM trigger callbacks first, resets nGfxCurrentFrame based on the percentage offset, then schedules per-frame anim events (attack/cast/special hits, type 1-4) into the game event queue for the remaining frames, and finally queues the ENDANIM event. Handles both normal and sequenced (merc) animations.

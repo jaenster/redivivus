@@ -4271,80 +4271,37 @@ void __fastcall AI_UberBoss_SpawnMinion(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
 // Scans all player unit slots (up to 8) for a valid random attack target for Baal. Filters by: same level ID as Baal, not dead (CheckForModeZeroDeath), and within collision distance 0x3FC. Among eligible players, applies a class-weight bias table (Amazon=0x23, Necromancer=0x28, Sorceress=0x1e, Paladin=0x14, Barbarian=0x19, Druid=10) and rolls Baal's internal LCG seed against the weight. Returns the last player that passes the weighted roll, or NULL if none qualify.
 D2UnitStrc * __fastcall AI_BAAL_FindRandomTargetPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitStrc* pUnit_00;
-    D2SeedStrc DVar1;
-    eD2LevelId eUnitLevel;
-    BOOL bIsDead;
-    uint32_t nDistToSelf;
-    int32_t nSelfX;
-    int32_t nSelfY;
-    int nClassWeight;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    D2UnitStrc* pFoundPlayer = nullptr;
     D2UnitNodeStrc** ppPlayerUnitNodes = pGame->pUnitNodes;
     D2UnitNodeStrc* pCurUnitNode = *ppPlayerUnitNodes;
-    D2UnitStrc* pFoundPlayer = 0;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nSelfX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nSelfX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nSelfX = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nSelfY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nSelfY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nSelfY = 0;
-    }
-
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eSelfLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    int nPlayerIdx = 0;
-    do {
-      int aClassWeightTable[8];
+    const int32_t nSelfX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nSelfY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const eD2LevelId eSelfLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit));
+    for (int32_t nPlayerIdx = 0; nPlayerIdx < 8; ++nPlayerIdx) {
       if (pCurUnitNode) {
-        pUnit_00 = pCurUnitNode->pUnit;
-        pRoom = D2Common::Units::UNITS_GetRoom(pUnit_00);
-        eUnitLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-        if (eUnitLevel == eSelfLevel) {
-          bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit_00);
-          if (!bIsDead) {
-            nDistToSelf = GetCollisionDistanceFromXY(pUnit_00, nSelfX, nSelfY);
-            if (nDistToSelf < 0x3fc) {
-              if (!pUnit_00 || pUnit_00->eUnitType != UNIT_PLAYER) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fd);
-                exit(-1);
-              }
+        D2UnitStrc* pPlayer = pCurUnitNode->pUnit;
+        if (D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pPlayer)) == eSelfLevel && !UNIT::SUnit::CheckForModeZeroDeath(pPlayer)) {
+          const uint32_t nDistToSelf = GetCollisionDistanceFromXY(pPlayer, nSelfX, nSelfY);
+          if (nDistToSelf < 1020) {
+            if (!pPlayer || pPlayer->eUnitType != UNIT_PLAYER) {
+              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fd);
+              exit(-1);
+            }
 
-              aClassWeightTable[7] = pUnit_00->nClassId;
-              aClassWeightTable[4] = 0;
-              DVar1 = D2_SEED_NEXT(pUnit->sSeed);
-              aClassWeightTable[0] = 0x23;
-              aClassWeightTable[1] = 0x28;
-              aClassWeightTable[2] = 0x1e;
-              aClassWeightTable[3] = 0x14;
-              aClassWeightTable[5] = 0x19;
-              aClassWeightTable[6] = 10;
-              nClassWeight = aClassWeightTable[pUnit_00->nClassId];
-              pUnit->sSeed = DVar1;
-              if ((int)(nClassWeight + (int)(DVar1.nSeedLow / 0x14) * -0x14 + DVar1.nSeedLow) > -1) {
-                pFoundPlayer = pUnit_00;
-              }
+            const int32_t aClassWeight[7] = { 35, 40, 30, 20, 0, 25, 10 };
+            const int32_t nClassId = pPlayer->nClassId;
+            const uint32_t nRoll = D2_SeedRoll(&pUnit->sSeed);
+            if (aClassWeight[nClassId] + (int32_t)(nRoll % 20) > -1) {
+              pFoundPlayer = pPlayer;
             }
           }
         }
       }
 
-      pCurUnitNode = ppPlayerUnitNodes[1];
-      ppPlayerUnitNodes++;
-      nPlayerIdx++;
-      if (nPlayerIdx >= 8) {
-        return pFoundPlayer;
-      }
-    } while (true);
+      pCurUnitNode = *++ppPlayerUnitNodes;
+    }
+
+    return pFoundPlayer;
 }
 
 // 1.14d mac: 00297759

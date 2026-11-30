@@ -1435,89 +1435,66 @@ BOOL __fastcall Skills_SrvDoFunc_043_ChargeRelease_ScatterMissiles(::SGAMEDATA *
 // Assassin summon-skill helper. Resolves the monster class id and pet type for the given skill/level, falls back to the caster's position if no explicit spawn coords are provided, walks up the owner chain if called from a monster context, then calls SKILL_CreateSummon and applies revive/buff logic (SKILLNEC_ReviveCorpseAsMinion + SKILLNEC_ApplySummonBuffs) and sets alignment before triggering lifecycle transition.
 // 1.14d mac: 0024b1d6
 D2UnitStrc * __fastcall SKILLASS_CreateSummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nX, uint32_t nSpawnY, D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLvl) {
-    BOOL _bHasPos;
-    bool bHasPos;
-    D2UnitStrc* pUnit_00;
-    uint32_t nAlignmentBits;
-    D2ModeChangeStrc sMonsterKill;
     eD2MonsterAnimMode eAnimMode;
-    eD2UnitType eUnitType;
-    uint32_t nY;
-    int32_t nSkillLvl_00;
-    nSkillLvl_00 = nSkillLvl;
-    int32_t nMonClassId;
-    nMonClassId = SkillsServer::SKILLS_GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, (int*)&eAnimMode, nullptr, nullptr);
-    if (!(nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    const int32_t nMonClassId = SkillsServer::SKILLS_GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, (int*)&eAnimMode, nullptr, nullptr);
+    if (nMonClassId < 0 || nMonClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       return nullptr;
     }
 
-    int nPetType;
-    nPetType = (int)pSkillsTxt->pettype;
+    int32_t nPetType = pSkillsTxt->pettype;
     if (nPetType < 0 || nPetType >= D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
       nPetType = 0;
     }
 
-    uint32_t nSkillCalcResult;
-    nSkillCalcResult = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->petmax, eSkill, nSkillLvl_00);
+    const uint32_t nPetMax = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->petmax, eSkill, nSkillLvl);
     if (!nX || !nSpawnY) {
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nX = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nX = 0;
-      }
-
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nSpawnY = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nSpawnY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nSpawnY = 0;
-      }
+      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+      nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     }
-    if (pUnit) {
-      do {
-        if (pUnit->eUnitType != UNIT_MONSTER) {
-          goto spawn_summon;
-        }
 
-        pUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-      } while (pUnit);
-    } else {
-      D2RoomStrc* pRoom;
-      spawn_summon:
-      if (nX && nSpawnY || (_bHasPos = SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nX, &nSpawnY) , _bHasPos != 0)) {
-        nY = nSpawnY;
-        pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY);
-        if (pRoom && (pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0] || (_bHasPos = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) , !_bHasPos))) {
-          D2MonsterCastPetHeadStrc sSummonArgs;
-          memset(&sSummonArgs, 0, sizeof(sSummonArgs));
-          sSummonArgs.nMode = eAnimMode;
-          sSummonArgs.nFunctionId = 0;
-          sSummonArgs.nX = nX;
-          sSummonArgs.nY2 = nSpawnY;
-          sSummonArgs.nFlags = 1;
-          sSummonArgs.nType = nPetType;
-          sSummonArgs.pPlayer = pUnit;
-          sSummonArgs.classId = nMonClassId;
-          sSummonArgs.nSkillCalc = nSkillCalcResult;
-          pUnit_00 = SkillsServer::SKILL_CreateSummon(pGame, (D2MonsterCastPetStrc*)&sSummonArgs);
-          if (pUnit_00) {
-            SkillNec::SKILLS_SetSummonBaseStats(pGame, pUnit, pUnit_00, 0, nSkillLvl);
-            SkillNec::SKILLNEC_ApplySummonBuffs(pGame, pUnit, pUnit_00, eSkill, nSkillLvl, 0);
-            UNIT::SUnit::SetAlignment(pUnit_00, '\x02', 1);
-            Monster::MonsterMode::MONMODE_InitModeChange(pUnit_00, eAnimMode, &sMonsterKill);
-            Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
-            return pUnit_00;
-          }
-        }
+    while (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+      pUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
+      if (!pUnit) {
+        return nullptr;
       }
     }
 
-    return nullptr;
+    if ((!nX || !nSpawnY) && !SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nX, &nSpawnY)) {
+      return nullptr;
+    }
+
+    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nX, nSpawnY);
+    if (!pRoom) {
+      return nullptr;
+    }
+
+    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+      return nullptr;
+    }
+
+    D2MonsterCastPetHeadStrc sSummonArgs;
+    memset(&sSummonArgs, 0, sizeof(sSummonArgs));
+    sSummonArgs.classId = nMonClassId;
+    sSummonArgs.nMode = eAnimMode;
+    sSummonArgs.nFunctionId = 0;
+    sSummonArgs.nFlags = 1;
+    sSummonArgs.pPlayer = pUnit;
+    sSummonArgs.nType = nPetType;
+    sSummonArgs.nX = nX;
+    sSummonArgs.nY2 = nSpawnY;
+    sSummonArgs.nSkillCalc = nPetMax;
+    D2UnitStrc* pSummon = SkillsServer::SKILL_CreateSummon(pGame, (D2MonsterCastPetStrc*)&sSummonArgs);
+    if (!pSummon) {
+      return nullptr;
+    }
+
+    SkillNec::SKILLS_SetSummonBaseStats(pGame, pUnit, pSummon, 0, nSkillLvl);
+    SkillNec::SKILLNEC_ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
+    UNIT::SUnit::SetAlignment(pSummon, '\x02', 1);
+    D2ModeChangeStrc sModeChange;
+    Monster::MonsterMode::MONMODE_InitModeChange(pSummon, eAnimMode, &sModeChange);
+    Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sModeChange, 1);
+    return pSummon;
 }
 
 // Server Do handler for Shadow Warrior (Assassin skill 44). Resolves the summon monster class via SKILLS_GetSummonMonsterClassId, finds/creates the cursor target position, spawns the shadow clone via SKILLASS_CreateSummon, sets its level to match the caster, relocates it to the caster's room, and queues an AI think event on the next frame. Returns TRUE on success.
