@@ -493,18 +493,13 @@ void __fastcall Sha1_Append(D2Sha1ContextStrc * pCtx, int, uint8_t * pData, uint
     }
 }
 
-// Stores a 64-bit value big-endian into pbOut[0..7]: pbOut[0..3] = dwValueHigh, pbOut[4..7] = dwValueLow. The 64-bit bit-length encoder that Sha1_Finalize / Sha1::Finalize emit inline; zero callers (MSVC out-of-line COMDAT copy).
+// Stores a 64-bit value big-endian into pbOut[0..7], low byte last, shifting the value right a byte per store. The 64-bit bit-length encoder that Sha1_Finalize / Sha1::Finalize emit inline; zero callers (MSVC out-of-line COMDAT copy).
 // Descriptive name; corroborated by the Mac PPC 1.10b Storm rlwimi/stb chain at 100a2b00.
-uint32_t __fastcall SSIG_StoreBigEndian64(uint8_t * pbOut, int, uint32_t dwValueLow, uint32_t dwValueHigh) {
-    pbOut[7] = (uint8_t)dwValueLow;
-    pbOut[6] = (uint8_t)(dwValueLow >> 8);
-    pbOut[5] = (uint8_t)(dwValueLow >> 0x10);
-    pbOut[4] = (uint8_t)(dwValueLow >> 0x18);
-    pbOut[3] = (uint8_t)dwValueHigh;
-    pbOut[2] = (uint8_t)(dwValueHigh >> 8);
-    pbOut[1] = (uint8_t)(dwValueHigh >> 0x10);
-    *pbOut = (uint8_t)(dwValueHigh >> 0x18);
-    return 0;
+void __fastcall SSIG_StoreBigEndian64(uint8_t * pbOut, int, uint64_t qwValue) {
+    for (int i = 7; i >= 0; i--) {
+      pbOut[i] = (uint8_t)qwValue;
+      qwValue >>= 8;
+    }
 }
 
 void __fastcall Unreferenced_00425ee0(int nValue, uint8_t * pBytes) {
@@ -649,33 +644,57 @@ void __fastcall CryptRSA_Prepare(BigData * * ppKey, int, void * pModulusBytes, u
     SBig::SBigFromBinary(ppKey[1], pExponentBytes, nExponentLen);
 }
 
+// A big number for the length of a scope (Mac SSignature.cpp's SBigScoped): SBigNew on construction,
+// SBigDel on destruction. Its members are inline; SSIG_InitBigNum, SSIG_FreeBigNum,
+// SSIGNATURE_RsaLoadComponent, SSIGNATURE_RsaPowMod and SSIGNATURE_RsaExportZeroPadded are the
+// original's out-of-line copies of them, and CryptRSA_Process's unwind funclets jump to the destructor's.
+struct SBigScoped {
+    BigData* pBig;
+
+    SBigScoped() {
+      SBig::SBigNew(&pBig);
+    }
+
+    ~SBigScoped() {
+      SBig::SBigDel(pBig);
+    }
+
+    void FromBinary(void * pBytes, uint32_t nByteCount) {
+      SBig::SBigFromBinary(pBig, pBytes, nByteCount);
+    }
+
+    SBigScoped& PowMod(SBigScoped& tBase, SBigScoped& tExponent, SBigScoped& tModulus) {
+      SBig::SBigPowMod(pBig, tBase.pBig, tExponent.pBig, tModulus.pBig);
+      return *this;
+    }
+
+    uint8_t* ToBinaryZeroPadded(uint8_t * pOutBuf, uint32_t nBufLen) {
+      uint32_t nWritten;
+      SBig::SBigToBinaryBuffer(pBig, pOutBuf, nBufLen, &nWritten);
+      if (nWritten < nBufLen) {
+        SMem::SMemZero(pOutBuf + nWritten, nBufLen - nWritten);
+      }
+
+      return pOutBuf;
+    }
+};
+
+// The RSA key's two numbers, side by side (Mac RsaKey): ppKey[0] the modulus, ppKey[1] the exponent.
+struct RsaKey {
+    SBigScoped tModulus;
+    SBigScoped tExponent;
+};
+
 // Crypt::RSA::Process: one RSA operation in place on nDataLen bytes at pData. Loads the bytes into a BigData, computes SBigPowMod(out, in, ppKey[1] exponent, ppKey[0] modulus), writes the result back with SBigToBinaryBuffer and zero-fills any shorter tail; used for both signing (SSignatureGenerate) and verifying (SSignatureVerifyStream_Finish).
 // Provenance: 1.14d asm 004260a0; PPC Storm 1.10b symbol Process__Q25Crypt3RSAFPUcUl with the same callee set.
 // 1.14d mac: 000098dc
 void __fastcall CryptRSA_Process(BigData * * ppKey, int, uint8_t * pData, uint32_t nDataLen) {
-    BigData* pPlainBn;
-    BigData* pCipherBn;
-    uint32_t local_8 = -1;
-    pfnEHHandlerRoutine sehHandler = SBig::__GSHandlerCheck_EH_6c9ff0;
-    void* sehRecord = ExceptionList;
-    ExceptionList = &sehRecord;
-    SBig::SBigNew(&pPlainBn);
-    uint32_t nDataLenSlot;
-    local_8 = 0;
-    SBig::SBigFromBinary(pPlainBn, pData, nDataLen);
-    SBig::SBigNew(&pCipherBn);
-    local_8 = (uint32_t)((uint32_t)((uint32_t)local_8 >> 8 & 0xffffffu) << 8 | (uint32_t)(uint8_t)1);
-    SBig::SBigPowMod(pCipherBn, pPlainBn, ppKey[1], *ppKey);
-    SBig::SBigToBinaryBuffer(pCipherBn, pData, nDataLen, &nDataLenSlot);
-    if (nDataLenSlot < nDataLen) {
-      SMem::SMemZero(pData + nDataLenSlot, nDataLen - nDataLenSlot);
-    }
-
-    local_8 &= -256;
-    SBig::SBigDel(pCipherBn);
-    local_8 = -1;
-    SBig::SBigDel(pPlainBn);
-    ExceptionList = sehRecord;
+    RsaKey* pKey = (RsaKey*)ppKey;
+    SBigScoped tInput;
+    tInput.FromBinary(pData, nDataLen);
+    SBigScoped tResult;
+    tResult.PowMod(tInput, pKey->tExponent, pKey->tModulus);
+    tResult.ToBinaryZeroPadded(pData, nDataLen);
 }
 
 void __fastcall SSIG_FreeBigNum_Unref_00518b80(uint32_t * pBigNum) {

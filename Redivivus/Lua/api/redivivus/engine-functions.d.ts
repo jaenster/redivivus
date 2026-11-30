@@ -15860,7 +15860,7 @@ export interface NS_Storm_Source_SSignature<T extends Tier> {
     readonly "SSIG_HashData": EngineFunction<(this: void, nDataLen: number, pData: P<T, "uint8_t"> | undefined, pDigestOut: P<T, "uint8_t"> | undefined) => void>;
     readonly "SSIG_InitBigNum": EngineFunction<(this: void, pBigNum: P<T, "BigData"> | undefined) => P<T, "BigData"> | undefined>;
     readonly "SSIG_InitRSAPair": EngineFunction<(this: void, pRSAPair: P<T, "BigData"> | undefined) => P<T, "BigData"> | undefined>;
-    readonly "SSIG_StoreBigEndian64": EngineFunction<(this: void, pbOut: P<T, "uint8_t"> | undefined, dwValueLow: number, dwValueHigh: number) => number>;
+    readonly "SSIG_StoreBigEndian64": EngineFunction<(this: void, pbOut: P<T, "uint8_t"> | undefined, qwValue: number) => void>;
     readonly "SSignatureGenerate": EngineFunction<(this: void, pData: P<T, "uint8_t"> | undefined, pnDataLen: P<T, "uint32_t"> | undefined, pModulusBytes: P<T, "void"> | undefined, nKeySize: number, pPrivateExponent: P<T, "void"> | undefined, nPrivateExponentLen: number, pPublicExponent: P<T, "void"> | undefined, nPublicExponentLen: number) => number>;
     readonly "SSignatureVerify": EngineFunction<(this: void, pData: P<T, "uint8_t"> | undefined, nDataLen: number, pModulusBytes: P<T, "void"> | undefined, nModulusLen: number, pExponentBytes: P<T, "void"> | undefined, nExponentLen: number) => number>;
     readonly "SSignatureVerifyStream_Begin": EngineFunction<(this: void, ppContext: P<T, "D2SsigContextStrc"> | undefined, nModulusLen: number, nExponentLen: number) => void>;
