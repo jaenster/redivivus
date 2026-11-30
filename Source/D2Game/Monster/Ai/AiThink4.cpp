@@ -3776,181 +3776,124 @@ void __fastcall AITHINK_Fn0_BloodRaven(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // Per-tick AI think handler for the Blood Raven boss (Burial Grounds, A1). Ensures a "home" AI command (cmd 10) exists at the unit's spawn position, then enforces a leash: if the target is too far (>0x2d) or the boss has strayed too far from home (>0x31/0x32) it runs back home and re-arms the AI-think timer. Within range it kites: randomly repositions near the target, and rolls (per-difficulty, gated by Skill1/combat state and dwArg counters) to cast Skill1 at an offset around the target (her bow/zombie-raise). Otherwise reacquires a target via FindTargetAndDistance, optionally casts Skill2 or melees, and runs away when cornered. Falls through to CalledOnEndAiFunction1 (mode 4). Uses pUnit->sSeed RNG throughout.
 // 1.14d mac: 002a3fe7
 void __fastcall AITHINK_Fn1_BloodRaven(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    D2SeedStrc* pSeed;
-    int32_t bMoveOk1;
-    uint32_t nRandRoll;
-    D2UnitStrc* pFindTarget;
-    BOOL BVar1;
-    int bIsAttacking;
-    D2AiCmdArgumentsStrc sHomeCmdArgs;
-    uint32_t nRandOffsetOrSeedHigh;
-    eD2UnitType eUnitType;
-    int64_t lSeedProduct;
-    D2SeedStrc sNewSeed;
     D2UnitStrc* pTarget = pAiParam->pTarget;
-    uint32_t nDistToTarget = pAiParam->nDistanceToTarget;
-    int bEngagedInCombat = pAiParam->bEngagedInCombat;
+    int32_t nDistanceToTarget = pAiParam->nDistanceToTarget;
+    const int32_t bEngagedInCombat = pAiParam->bEngagedInCombat;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     D2MonsterAiCmdStrc* pHomeCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pHomeCmd) {
-      eUnitType = pUnit->eUnitType;
+      D2AiCmdArgumentsStrc sHomeCmdArgs;
       sHomeCmdArgs.nCmdId = 10;
-      int nCmdArg1Value;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nCmdArg1Value = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nCmdArg1Value = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nCmdArg1Value = 0;
-      }
-
-      sHomeCmdArgs.nCmdArg1 = nCmdArg1Value;
-      eUnitType = pUnit->eUnitType;
-      int nCmdArg2Value;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nCmdArg2Value = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nCmdArg2Value = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nCmdArg2Value = 0;
-      }
-
-      sHomeCmdArgs.nCmdArg2 = nCmdArg2Value;
+      sHomeCmdArgs.nCmdArg1 = GetXPosFromDynamicPathUnitInline(pUnit);
+      sHomeCmdArgs.nCmdArg2 = GetYPosFromDynamicPathUnitInline(pUnit);
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &sHomeCmdArgs);
       pHomeCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     }
 
-    D2AiGeneralStrc* pMonsterAiGeneral = pAiParam->pMonsterAiGeneral;
-    uint32_t nWeightedDistToHome = 0;
+    int32_t nHomeDistance = 0;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     if (pHomeCmd) {
-      uint32_t nWeightedDistToUnit;
-      nWeightedDistToHome = AI_GetWeightedDistanceToPoint(pTarget, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2]);
-      if ((int)nDistToTarget > 0x2d) {
+      nHomeDistance = AI_GetWeightedDistanceToPoint(pTarget, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2]);
+      if (nDistanceToTarget > 45) {
         PlanNextAiMove(pGame, pUnit, 5);
         return;
       }
-      if ((int)nWeightedDistToHome >= 0x32 || (nWeightedDistToUnit = AI_GetWeightedDistanceToPoint(pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2]) , nWeightedDistToUnit > 0x32)) {
-        pMonsterAiGeneral->dwArg2 = 1;
-        AITACTICS_SetPathOverrides(pUnit, 7, 100, '\0');
-        bMoveOk1 = MONSTERAI_CommandMoveToCoords(pGame, pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2]);
-        if (bMoveOk1) {
+
+      if (nHomeDistance >= 50 || (uint32_t)AI_GetWeightedDistanceToPoint(pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2]) > 50) {
+        pAiGeneral->dwArg2 = 1;
+        AITACTICS_SetPathOverrides(pUnit, 7, 100, 0);
+        if (MONSTERAI_CommandMoveToCoords(pGame, pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2])) {
           return;
         }
 
         GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
       }
-      if (pMonsterAiGeneral->dwArg2) {
-        nWeightedDistToUnit = AI_GetWeightedDistanceToPoint(pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2]);
-        if (nWeightedDistToUnit > 5) {
-          AITACTICS_SetPathOverrides(pUnit, 7, 100, '\0');
-          bMoveOk1 = MONSTERAI_CommandMoveToCoords(pGame, pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2]);
-          if (bMoveOk1) {
-            return;
-          }
 
-          GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+      if (pAiGeneral->dwArg2 && (uint32_t)AI_GetWeightedDistanceToPoint(pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2]) > 5) {
+        AITACTICS_SetPathOverrides(pUnit, 7, 100, 0);
+        if (MONSTERAI_CommandMoveToCoords(pGame, pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2])) {
+          return;
         }
+
+        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
       }
 
-      pMonsterAiGeneral->dwArg2 = 0;
+      pAiGeneral->dwArg2 = 0;
     }
-    if ((int)nDistToTarget > 0x14 && (int)nWeightedDistToHome < 0x32) {
-      nDistToTarget = (int)nDistToTarget >> 1;
-      if ((int)nDistToTarget < 0xc) {
-        nDistToTarget = 0xc;
+
+    if (nDistanceToTarget > 20 && nHomeDistance < 50) {
+      nDistanceToTarget >>= 1;
+      if (nDistanceToTarget < 12) {
+        nDistanceToTarget = 12;
       }
 
-      AITACTICS_SetPathOverrides(pUnit, 7, 100, '\0');
-      bMoveOk1 = BloodRaven::AI_BloodRaven_MoveRandomNearTarget(pGame, pUnit, pTarget, nDistToTarget);
-      if (bMoveOk1) {
+      AITACTICS_SetPathOverrides(pUnit, 7, 100, 0);
+      if (BloodRaven::AI_BloodRaven_MoveRandomNearTarget(pGame, pUnit, pTarget, nDistanceToTarget)) {
         return;
       }
 
       GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     }
 
-    int nDifficulty = (int)pGame->nDifficulty;
-    pMonsterAiGeneral->dwArg0 += 3;
-    pSeed = &pUnit->sSeed;
-    if (pMonStats->aSkill[0] >= 0 && !bEngagedInCombat && pMonsterAiGeneral->dwArg1 < nDifficulty * 2 + 8) {
-      nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-      if ((int)nRandRoll < pMonsterAiGeneral->dwArg0) {
-        nDistToTarget = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 0xf);
-        nDistToTarget += 5;
-        nRandRoll = D2Common::Seed::RNG_GetRandomInRange(pSeed, 2);
-        if (nRandRoll) {
-          nWeightedDistToHome = nDistToTarget;
-          nDistToTarget = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nDistToTarget);
-        } else {
-          nWeightedDistToHome = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nDistToTarget);
-        }
-
-        nRandRoll = D2Common::Seed::RNG_GetRandomInRange(pSeed, 2);
-        if (nRandRoll) {
-          nWeightedDistToHome = -nWeightedDistToHome;
-        }
-
-        nRandRoll = D2Common::Seed::RNG_GetRandomInRange(pSeed, 2);
-        pFindTarget = pTarget;
-        if (nRandRoll) {
-          nDistToTarget = -nDistToTarget;
-        }
-
-        bIsAttacking = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-        bIsAttacking += nDistToTarget;
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], nullptr, D2Common::Units::GetXPosFromDynamicPathUnit(pFindTarget) + nWeightedDistToHome, bIsAttacking);
-        pMonsterAiGeneral->dwArg1++;
-        pMonsterAiGeneral->dwArg0 = 0;
-        return;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    const int32_t nMaxCasts = 2 * pGame->nDifficulty + 8;
+    pAiGeneral->dwArg0 += 3;
+    if (pMonStats->aSkill[0] >= 0 && !bEngagedInCombat && pAiGeneral->dwArg1 < nMaxCasts && (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pAiGeneral->dwArg0) {
+      nDistanceToTarget = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 15) + 5;
+      int32_t nOffsetX;
+      int32_t nOffsetY;
+      if (D2Common::Seed::RNG_GetRandomInRange(pSeed, 2)) {
+        nOffsetX = nDistanceToTarget;
+        nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nDistanceToTarget);
+      } else {
+        nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nDistanceToTarget);
+        nOffsetY = nDistanceToTarget;
       }
+
+      if (D2Common::Seed::RNG_GetRandomInRange(pSeed, 2)) {
+        nOffsetX = -nOffsetX;
+      }
+
+      if (D2Common::Seed::RNG_GetRandomInRange(pSeed, 2)) {
+        nOffsetY = -nOffsetY;
+      }
+
+      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], nullptr, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) + nOffsetX, D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) + nOffsetY);
+      ++pAiGeneral->dwArg1;
+      pAiGeneral->dwArg0 = 0;
+      return;
     }
-    if ((int)nDistToTarget > 5) {
-      lSeedProduct = (uint64_t)pSeed->nSeedLow * 0x6ac690c5;
-      nRandOffsetOrSeedHigh = (uint32_t)((uint64_t)lSeedProduct >> 0x20);
-      sNewSeed = (D2SeedStrc)(lSeedProduct + (uint64_t)pUnit->sSeed.nSeedHigh);
-      *pSeed = sNewSeed;
-      if ((int32_t)(sNewSeed.nSeedLow % 100) < 5 && (int)nWeightedDistToHome < 0x32) {
-        AITACTICS_SetPathOverrides(pUnit, 7, 100, '\0');
-        BloodRaven::AI_BloodRaven_MoveRandomNearTarget(pGame, pUnit, pTarget, 0xc);
+
+    if (nDistanceToTarget > 5) {
+      if ((int32_t)(D2_SeedRoll(pSeed) % 100) < 5 && nHomeDistance < 50) {
+        AITACTICS_SetPathOverrides(pUnit, 7, 100, 0);
+        BloodRaven::AI_BloodRaven_MoveRandomNearTarget(pGame, pUnit, pTarget, 12);
         return;
       }
 
-      pFindTarget = FindTargetAndDistance(pGame, pUnit, (int32_t*)&nRandOffsetOrSeedHigh, (BOOL*)&nWeightedDistToHome);
-      if (pFindTarget) {
-        BVar1 = MONSTERAI_IsMonsterAttacking(pUnit);
-        if (!BVar1) {
-          nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-          if ((int)nRandRoll < 0x50) {
-            bEngagedInCombat = (pGame->nDifficulty + 4) * 10;
-            if (pMonStats->aSkill[1] >= 0) {
-              nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
-              if ((int)nRandRoll < bEngagedInCombat) {
-                SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (int)pMonStats->aSkill[1], pFindTarget, 0, 0);
-                return;
-              }
-            }
-
-            AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pFindTarget);
-            return;
-          }
+      int32_t nNewDistance;
+      BOOL bNewCombat;
+      D2UnitStrc* pNewTarget = FindTargetAndDistance(pGame, pUnit, &nNewDistance, &bNewCombat);
+      if (pNewTarget && !MONSTERAI_IsMonsterAttacking(pUnit) && (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 80) {
+        const int32_t nSkillChance = 10 * (pGame->nDifficulty + 4);
+        if (pMonStats->aSkill[1] >= 0 && (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < nSkillChance) {
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], pMonStats->aSkill[1], pNewTarget, 0, 0);
+          return;
         }
+
+        AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pNewTarget);
+        return;
       }
 
-      AITACTICS_SetPathOverrides(pUnit, 0, 0x32, '\0');
-      bIsAttacking = SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 4, 1);
-      if (bIsAttacking) {
+      AITACTICS_SetPathOverrides(pUnit, 0, 50, 0);
+      if (SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 4, 1)) {
         return;
       }
     }
 
-    lSeedProduct = (uint64_t)pSeed->nSeedLow * 0x6ac690c5;
-    nRandOffsetOrSeedHigh = (uint32_t)((uint64_t)lSeedProduct >> 0x20);
-    sNewSeed = (D2SeedStrc)(lSeedProduct + (uint64_t)pUnit->sSeed.nSeedHigh);
-    *pSeed = sNewSeed;
-    if ((int32_t)(sNewSeed.nSeedLow % 100) < 0x1e && (int)nDistToTarget < 0xc) {
-      AITACTICS_SetPathOverrides(pUnit, 7, 100, '\0');
-      bMoveOk1 = MONSTERAI_CommandRunAwayFromUnit(pGame, pUnit, pTarget, 0xc - (char)nDistToTarget, 0);
-      if (bMoveOk1) {
+    if ((int32_t)(D2_SeedRoll(pSeed) % 100) < 30 && nDistanceToTarget < 12) {
+      AITACTICS_SetPathOverrides(pUnit, 7, 100, 0);
+      if (MONSTERAI_CommandRunAwayFromUnit(pGame, pUnit, pTarget, 12 - nDistanceToTarget, 0)) {
         return;
       }
 
