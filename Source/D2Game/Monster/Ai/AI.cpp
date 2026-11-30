@@ -4571,96 +4571,70 @@ void __fastcall AI_Fn1_Summoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
 // AI combat tick (Function1) for Izual (Act 4 unique). On first call sets dwArg0=1 and broadcasts the Q26 Izual-killed notification to all players. Respects a queued next-move in dwArg1. In melee range: rolls RNG vs MonStats to cast Skill1 (SERVER_UNIT_CastSkill) with cooldown tracked in dwArg2, or falls back to melee attack (CalledOnEndAiFunction1 mode 4). Out of melee: rolls for a charge/walk-close move or random walk. dwArg2 throttles skill reuse.
 // 1.14d mac: 002981ac
 void __fastcall AI_Fn1_Izual(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    uint32_t DVar1;
-    uint32_t nRandRoll;
-    int32_t nTargetX;
-    int32_t nTargetY;
-    D2AiGeneralStrc* pAiGeneral;
-    pAiGeneral = pAiParam->pMonsterAiGeneral;
-    D2MonStatsTxt* pMonStats;
-    pMonStats = pAiParam->pMonStats;
-    int nDistance;
-    nDistance = pAiParam->nDistanceToTarget;
-    D2UnitStrc* pAttacker;
-    pAttacker = pAiParam->pTarget;
-    int bEngagedInCombat;
-    bEngagedInCombat = pAiParam->bEngagedInCombat;
-    eD2UnitType eUnitType;
-    eUnitType = pAttacker->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTargetX = pAttacker->pPath.pStaticPath->nPosX;
-    } else if (pAttacker->pPath.pDynamicPath) {
-      nTargetX = D2Common::PATH::DynamicPath::GetXPos(pAttacker->pPath.pDynamicPath);
-    } else {
-      nTargetX = 0;
-    }
-
-    eUnitType = pAttacker->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTargetY = pAttacker->pPath.pStaticPath->nPosY;
-    } else if (pAttacker->pPath.pDynamicPath) {
-      nTargetY = D2Common::PATH::DynamicPath::GetYPos(pAttacker->pPath.pDynamicPath);
-    } else {
-      nTargetY = 0;
-    }
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    const int32_t nDistance = pAiParam->nDistanceToTarget;
+    const BOOL bEngagedInCombat = pAiParam->bEngagedInCombat;
+    D2UnitStrc* pAttacker = pAiParam->pTarget;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pAttacker);
+    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pAttacker);
     if (!pAiGeneral->dwArg0) {
       pAiGeneral->dwArg0 = 1;
       Quests::QUESTS::A4Q2::Q26_NotifyIzualKilledToPlayers(pGame);
     }
+
     if (pAiGeneral->dwArg1) {
       PlanNextAiMove(pGame, pUnit, pAiGeneral->dwArg1);
       pAiGeneral->dwArg1 = 0;
       return;
     }
-    if (bEngagedInCombat) {
-      if (pAiGeneral->dwArg2 <= 0) {
-        DVar1 = D2_SeedRoll(&pUnit->sSeed);
-        if ((int)(DVar1 % 100) >= (int)pMonStats->aip[0][pGame->nDifficulty]) {
-          pAiGeneral->dwArg2 = 0;
-          if (pMonStats->aSkill[0] < 0 || (nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) , (int)nRandRoll >= (int)pMonStats->aip[3][pGame->nDifficulty])) {
-            PlanNextAiMove(pGame, pUnit, (uint32_t)pMonStats->aidel[pGame->nDifficulty]);
-            return;
-          }
 
-          cast_skill0_with_cooldown:
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pAttacker, nTargetX, nTargetY);
-          pAiGeneral->dwArg1 = (int)pMonStats->aip[4][pGame->nDifficulty];
-          pAiGeneral->dwArg2 = (int)pMonStats->aip[5][pGame->nDifficulty];
+    if (!bEngagedInCombat) {
+      if (pMonStats->aSkill[0] >= 0 && nDistance < 10) {
+        if (pAiGeneral->dwArg2 > 0) {
+          MONSTERAI_CommandWalkToUnit(pGame, pUnit, pAttacker, 7);
+          return;
+        }
+
+        if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[2][pGame->nDifficulty]) {
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pAttacker, nTargetX, nTargetY);
+          pAiGeneral->dwArg1 = pMonStats->aip[4][pGame->nDifficulty];
+          pAiGeneral->dwArg2 = pMonStats->aip[5][pGame->nDifficulty];
           return;
         }
       }
-      if (pAiGeneral->dwArg2 > 0) {
-        pAiGeneral->dwArg2--;
-      }
 
-      AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pAttacker);
-      return;
-    }
-    if (pMonStats->aSkill[0] >= 0 && nDistance < 10) {
-      if (pAiGeneral->dwArg2 > 0) {
-        goto walk_to_target;
-      }
-
-      nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-      if ((int)nRandRoll < (int)pMonStats->aip[2][pGame->nDifficulty]) {
-        goto cast_skill0_with_cooldown;
-      }
-    }
-    if (pAiGeneral->dwArg2 <= 0) {
-      DVar1 = D2_SeedRoll(&pUnit->sSeed);
-      if ((int)(DVar1 % 100) >= (int)pMonStats->aip[1][pGame->nDifficulty]) {
-        if (nDistance > 0xa) {
+      if (pAiGeneral->dwArg2 <= 0 && (int32_t)(D2_SeedRoll(pSeed) % 100) >= pMonStats->aip[1][pGame->nDifficulty]) {
+        if (nDistance > 10) {
           MONSTERAI_CommandWalkToDistance(pGame, pUnit, pAttacker, 6, 9);
-          return;
+        } else {
+          PlanNextAiMove(pGame, pUnit, pMonStats->aidel[pGame->nDifficulty]);
         }
-
-        PlanNextAiMove(pGame, pUnit, (uint32_t)pMonStats->aidel[pGame->nDifficulty]);
         return;
       }
+
+      MONSTERAI_CommandWalkToUnit(pGame, pUnit, pAttacker, 7);
+      return;
     }
 
-    walk_to_target:
-    MONSTERAI_CommandWalkToUnit(pGame, pUnit, pAttacker, 7);
+    if (pAiGeneral->dwArg2 <= 0 && (int32_t)(D2_SeedRoll(pSeed) % 100) >= pMonStats->aip[0][pGame->nDifficulty]) {
+      pAiGeneral->dwArg2 = 0;
+      if (pMonStats->aSkill[0] < 0 || (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) >= pMonStats->aip[3][pGame->nDifficulty]) {
+        PlanNextAiMove(pGame, pUnit, pMonStats->aidel[pGame->nDifficulty]);
+      } else {
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pAttacker, nTargetX, nTargetY);
+        pAiGeneral->dwArg1 = pMonStats->aip[4][pGame->nDifficulty];
+        pAiGeneral->dwArg2 = pMonStats->aip[5][pGame->nDifficulty];
+      }
+      return;
+    }
+
+    if (pAiGeneral->dwArg2 > 0) {
+      --pAiGeneral->dwArg2;
+    }
+
+    AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pAttacker);
 }
 
 // AI Function1 handler for Uber Izual (Pandemonium Event). Enhanced Izual AI with additional skill rotations and aggression for the uber version.

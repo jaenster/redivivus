@@ -577,118 +577,63 @@ void __fastcall AI_Fn1_DesertTurret(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     0x7
 }; D2_STATIC_GUARD(gnMonsterAISpawnTimerInit, "D2Game::Monster::AI::AI_Fn1_DesertTurret::gnMonsterAISpawnTimerInit");
 
-    int nDirection;
-    uint32_t nGfxOffset;
-    uint32_t bIsValid;
-    int32_t nTargetY;
-    int nFireParam;
-    uint32_t nFireSeqIdx;
-    int nAimY;
-    int32_t nTargetPosX;
-    int32_t nTargetPosY;
-    uint8_t byGfxOffset;
-    uint8_t byDifficulty;
-    eD2UnitType eUnitType;
-    D2UnitStrc* pTargetUnit = pAiParam->pTarget;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    const int32_t nDistance = pAiParam->nDistanceToTarget;
+    D2UnitStrc* pTargetUnit = pAiParam->pTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     if (pMonStats->aSkill[0] >= 0 && !pAiGeneral->dwArg0) {
-      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], nullptr, 0, 0);
+      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], nullptr, 0, 0);
       pAiGeneral->dwArg2 = 0;
       pAiGeneral->dwArg0 = pGame->dwGameFrame;
       return;
     }
+
     if (pGame->dwGameFrame < pAiGeneral->dwArg0) {
       PlanNextAiMove(pGame, pUnit, 10);
       return;
     }
-    if (!(pAiParam->nDistanceToTarget <= (int)pMonStats->aip[3][pGame->nDifficulty])) {
+
+    if (nDistance > pMonStats->aip[3][pGame->nDifficulty]) {
       if (pAiGeneral->dwArg1 > 0) {
-        pAiGeneral->dwArg1--;
+        --pAiGeneral->dwArg1;
       }
 
-      PlanNextAiMove(pGame, pUnit, 0xf);
+      PlanNextAiMove(pGame, pUnit, 15);
       return;
     }
 
-    int nAimX;
-    eUnitType = pTargetUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTargetPosX = pTargetUnit->pPath.pStaticPath->nPosX;
-    } else if (pTargetUnit->pPath.pDynamicPath) {
-      nTargetPosX = D2Common::PATH::DynamicPath::GetXPos(pTargetUnit->pPath.pDynamicPath);
-    } else {
-      nTargetPosX = 0;
-    }
+    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
+    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
+    const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, nTargetX, nTargetY);
+    const int32_t nFireSeqIdx = pAiGeneral->dwArg2 % 8;
+    const int32_t nOctant = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(nDirection) % 8;
+    pAiGeneral->dwArg2 = gnMonsterAISpawnTimerInit[nFireSeqIdx + 8 * nOctant];
 
-    eUnitType = pTargetUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTargetPosY = pTargetUnit->pPath.pStaticPath->nPosY;
-    } else if (pTargetUnit->pPath.pDynamicPath) {
-      nTargetPosY = D2Common::PATH::DynamicPath::GetYPos(pTargetUnit->pPath.pDynamicPath);
-    } else {
-      nTargetPosY = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nAimX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nAimX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nAimX = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nAimY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nAimY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nAimY = 0;
-    }
-
-    nDirection = D2Common::Units::GetDirectionToCoords(pUnit, nTargetPosX, nTargetPosY);
-    nFireSeqIdx = pAiGeneral->dwArg2 & 0x80000007;
-    if ((int)nFireSeqIdx < 0) {
-      nFireSeqIdx = (nFireSeqIdx - 1 | -8) + 1;
-    }
-
-    byGfxOffset = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2((uint8_t)nDirection);
-    nGfxOffset = (int)byGfxOffset % 8;
-    nDirection = gnMonsterAISpawnTimerInit[nFireSeqIdx + nGfxOffset * 8];
-    pAiGeneral->dwArg2 = nDirection;
-    nFireParam = (int)pMonStats->aip[4][pGame->nDifficulty];
-    nAimX = gaTurretAimOffsets[nDirection * 2] * nFireParam + nAimX;
-    nAimY = gaTurretAimOffsets[nDirection * 2 + 1] * nFireParam + nAimY;
+    const int32_t nSpread = pMonStats->aip[4][pGame->nDifficulty];
+    const int32_t nAimX = nUnitX + nSpread * gaTurretAimOffsets[2 * pAiGeneral->dwArg2];
+    const int32_t nAimY = nUnitY + nSpread * gaTurretAimOffsets[2 * pAiGeneral->dwArg2 + 1];
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
-    if (pMonStats->aSkill[0] >= 0) {
-      bIsValid = AI_Monster_ValidateSkillAtPosition(pGame, pUnit, (int)pMonStats->aSkill[0], pTargetUnit, nAimX, nAimY);
-      if (bIsValid) {
-        nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
-        bIsValid = AI_Monster_ValidateSkillAtPosition(pGame, pUnit, (int)pMonStats->aSkill[0], pTargetUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), nTargetY);
-        if (bIsValid) {
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], nullptr, nAimX, nAimY);
-          D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, (int16_t)nAimX, (int16_t)nAimY);
-          pAiGeneral->dwArg1++;
-          byDifficulty = pGame->nDifficulty;
-          if (!(pAiGeneral->dwArg1 <= (int)pMonStats->aip[1][byDifficulty])) {
-            pAiGeneral->dwArg0 = (int)pMonStats->aip[2][byDifficulty] + pGame->dwGameFrame;
-            pAiGeneral->dwArg1 = 0;
-            return;
-          }
-
-          pAiGeneral->dwArg0 = (int)pMonStats->aip[0][byDifficulty] + pGame->dwGameFrame;
-          return;
-        }
+    if (pMonStats->aSkill[0] >= 0 && AI_Monster_ValidateSkillAtPosition(pGame, pUnit, pMonStats->aSkill[0], pTargetUnit, nAimX, nAimY)
+      && AI_Monster_ValidateSkillAtPosition(pGame, pUnit, pMonStats->aSkill[0], pTargetUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit))) {
+      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], nullptr, nAimX, nAimY);
+      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nAimX, nAimY);
+      ++pAiGeneral->dwArg1;
+      if (pAiGeneral->dwArg1 > pMonStats->aip[1][pGame->nDifficulty]) {
+        pAiGeneral->dwArg0 = pGame->dwGameFrame + pMonStats->aip[2][pGame->nDifficulty];
+        pAiGeneral->dwArg1 = 0;
+      } else {
+        pAiGeneral->dwArg0 = pGame->dwGameFrame + pMonStats->aip[0][pGame->nDifficulty];
       }
+      return;
     }
+
     if (pAiGeneral->dwArg1 > 0) {
-      pAiGeneral->dwArg1--;
+      --pAiGeneral->dwArg1;
     }
 
     PlanNextAiMove(pGame, pUnit, 10);
-    return;
 }
 
 // Server AI tick for the Megademon monster. Uses Skill1 from MonStats as a breath/inferno skill. If the target is in range and the inferno state is not active, rolls a difficulty-scaled RNG chance to cast the skill and set a cooldown timer (dwArg0). Once engaged in melee, uses a second RNG tier to either cast the skill, walk toward the target, or retreat. Clears the inferno state when target is out of range.
