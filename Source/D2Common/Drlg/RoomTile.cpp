@@ -311,6 +311,19 @@ static void __stdcall DRLGROOMTILE_SetWallTileFlags(D2DrlgTileDataStrc * pTileDa
     DRLGROOMTILE_SetWallTileFlagsInline(pTileData, nTileType, pRoomEx, nWorldX, nRawTileFlags, nWorldY);
 }
 
+// DRLGROOMTILE_WorldToTileScreenPos as its callers expanded it: DRLGROOMTILE_FillTileData 0066dde0,
+// DRLGROOMTILE_CreateShadowTileData 0066df40. Its output is the tile's screen and room-relative position.
+// The out-of-line copy below keeps its own body: forwarding to this one changes its frame.
+static inline void DRLGROOMTILE_WorldToTileScreenPosInline(D2DrlgTileDataStrc * pTileData, D2RoomExStrc * pRoomEx, int nWorldX, int nWorldY) {
+    pTileData->nPosX = nWorldX - pRoomEx->sCoords.WorldPosition.x;
+    pTileData->nPosY = nWorldY - pRoomEx->sCoords.WorldPosition.y;
+    nWorldY++;
+    Transform::CoordsMiniMapToScreen(&nWorldX, &nWorldY);
+    nWorldY += 0x28;
+    pTileData->nScreenX = nWorldX;
+    pTileData->nScreenY = nWorldY;
+}
+
 // Converts world tile coordinates to screen position and room-relative offsets. Output: [0]=screenX, [1]=screenY+40, [2]=relativeX (world-roomOrigin), [3]=relativeY. Calls CoordsMiniMapToScreen for isometric transform.
 static void __stdcall DRLGROOMTILE_WorldToTileScreenPos(int * pOutCoords, D2RoomExStrc * pRoomEx, int nWorldX, int nWorldY) {
     pOutCoords[2] = nWorldX - pRoomEx->sCoords.WorldPosition.x;
@@ -411,14 +424,7 @@ void __fastcall DRLGROOMTILE_FillTileData(D2RoomExStrc * pRoomEx, D2DrlgTileData
     pTileData->nAlphaEnd = 0xff;
     pTileData->nCurrentAlpha = 0xff;
     if (pRoomEx) {
-      int32_t nScreenX = nPosX;
-      pTileData->nPosX = nPosX - pRoomEx->sCoords.WorldPosition.x;
-      pTileData->nPosY = nPosY - pRoomEx->sCoords.WorldPosition.y;
-      int32_t nScreenY = nPosY + 1;
-      Transform::CoordsMiniMapToScreen(&nScreenX, &nScreenY);
-      nScreenY += 40;
-      pTileData->nScreenX = nScreenX;
-      pTileData->nScreenY = nScreenY;
+      DRLGROOMTILE_WorldToTileScreenPosInline(pTileData, pRoomEx, nPosX, nPosY);
     }
 
     DRLGROOMTILE_SetWallTileFlagsInline(pTileData, 0, pRoomEx, nPosX, nGridFlags, nPosY);
@@ -454,58 +460,15 @@ D2DrlgTileDataStrc * __fastcall DRLGROOMTILE_CreateShadowTileData(D2RoomExStrc *
     }
 
     pTileGrid->nShadows++;
-    int nScreenX = nPosX;
-    pTileData->nPosX = nPosX - pRoomEx->sCoords.WorldPosition.x;
-    pTileData->nPosY = nPosY - pRoomEx->sCoords.WorldPosition.y;
-    nPosX = nPosY + 1;
-    Transform::CoordsMiniMapToScreen(&nScreenX, &nPosX);
-    pTileData->nScreenY = nPosX + 0x28;
+    DRLGROOMTILE_WorldToTileScreenPosInline(pTileData, pRoomEx, nPosX, nPosY);
     pTileData->nAlphaStart = 0xff;
     pTileData->nAlphaEnd = 0xff;
     pTileData->nCurrentAlpha = 0xff;
-    pTileData->nScreenX = nScreenX;
     pTileData->pTileLibraryEntry = pTileLibEntry;
     pTileData->nTileType = 0xd;
     pTileData->nFlags = 0;
     pTileData->nTransitionFlags = 0;
-    if (nGridFlags & 0x80) {
-      pTileData->nFlags = 1;
-    }
-    if (nGridFlags & 0x10000000) {
-      pTileData->nFlags |= 0x102;
-    }
-    if (nGridFlags & 0x20000) {
-      pTileData->nFlags |= 0x40;
-    }
-    if (nGridFlags & 0x10000) {
-      pTileData->nFlags |= 0x80;
-    }
-    if (nGridFlags & 8) {
-      pTileData->nFlags |= 4;
-    }
-    if (nGridFlags & 0x80000000) {
-      pTileData->nFlags |= 8;
-    } else {
-      pTileData->nFlags &= -9;
-    }
-    if (nGridFlags & 0x4000000) {
-      pTileData->nFlags |= 0x20c;
-    }
-    if (nGridFlags & 0x20000000) {
-      pTileData->nFlags |= 0x800;
-    }
-    if (nGridFlags & 4) {
-      pTileData->nFlags |= 0x2000;
-    }
-
-    uint32_t nLibFlags = D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileCount(pTileLibEntry);
-    if (nLibFlags & 1) {
-      pTileData->nFlags |= 4;
-    }
-    if (nLibFlags & 4) {
-      pTileData->nFlags |= 0x800;
-    }
-
+    DRLGROOMTILE_SetWallTileFlagsInline(pTileData, 0xd, pRoomEx, nPosX, nGridFlags, nPosY);
     return pTileData;
 }
 
