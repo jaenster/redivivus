@@ -1921,7 +1921,7 @@ start	end	name	tu	symbol	method	detail
 0044ae60	0044ae76	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x18	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x18@McpConnect@D2MCPClient@@YIHPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
 0044ae80	0044ae96	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0B	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x0B@McpConnect@D2MCPClient@@YIHPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
 0044aea0	0044aeb6	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0C	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x0C@McpConnect@D2MCPClient@@YIHPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
-0044aec0	0044aeef	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0E	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x0E@McpConnect@D2MCPClient@@YI_NPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
+0044aec0	0044aeef	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0E	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x0E@McpConnect@D2MCPClient@@YIHPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
 0044aef0	0044af06	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0D	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x0D@McpConnect@D2MCPClient@@YIHPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
 0044af10	0044af26	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0F	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x0F@McpConnect@D2MCPClient@@YIHPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
 0044af30	0044afbb	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x10	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x10@McpConnect@D2MCPClient@@YIHPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
@@ -6711,7 +6711,7 @@ start	end	name	tu	symbol	method	detail
 0051dfc0	0051e0a7	Bnclient::BnSend::BNSEND_PrepareCDKeyHash	Source/Bnclient/BnSend	?BNSEND_PrepareCDKeyHash@BnSend@Bnclient@@YGHIPADIPAUD2CDKeyHashStrc@@@Z	sourcemap	sourcemap BnSend.cpp.map
 0051e0b0	0051e233	Bnclient::BnSend::NET_SID_CLIENT_Send_0x42_CDKey3	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x42_CDKey3@BnSend@Bnclient@@YGHXZ	sourcemap	sourcemap BnSend.cpp.map
 0051e240	0051e262	Bnclient::BnSend::Unreferenced_0051e240	Source/Bnclient/BnSend	?Unreferenced_0051e240@BnSend@Bnclient@@YAHXZ	sourcemap	sourcemap BnSend.cpp.map
-0051e270	0051e340	Bnclient::BnSend::BNNEWS_DecodeCDKeys	Source/Bnclient/BnSend	?BNNEWS_DecodeCDKeys@BnSend@Bnclient@@YGXXZ	sourcemap	sourcemap BnSend.cpp.map
+0051e270	0051e340	Bnclient::BnSend::BNNEWS_DecodeCDKeys	Source/Bnclient/BnSend	?BNNEWS_DecodeCDKeys@BnSend@Bnclient@@YGHXZ	sourcemap	sourcemap BnSend.cpp.map
 0051e340	0051e368	Bnclient::BnSend::BNSEND_HashCDKeyByType	Source/Bnclient/BnSend	?BNSEND_HashCDKeyByType@BnSend@Bnclient@@YIXPAUD2CDKeyHashStrc@@IH@Z	sourcemap	sourcemap BnSend.cpp.map
 0051e370	0051e3aa	Bnclient::BnSend::BNSEND_SendRawBytes	Source/Bnclient/BnSend	?BNSEND_SendRawBytes@BnSend@Bnclient@@YIHPAXI@Z	sourcemap	sourcemap BnSend.cpp.map
 0051e3b0	0051e3c6	Bnclient::BnSend::BNSEND_SendString	Source/Bnclient/BnSend	?BNSEND_SendString@BnSend@Bnclient@@YIHPAD@Z	sourcemap	sourcemap BnSend.cpp.map

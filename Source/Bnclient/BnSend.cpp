@@ -2491,47 +2491,39 @@ int Unreferenced_0051e240() {
     return BVar1;
 }
 
+// Decodes the CD key of one type into its product and public values. BNNEWS_DecodeCDKeys expands it
+// inline for the classic and the expansion key.
+static inline BOOL BNSEND_DecodeCDKeyOfType(int nCDKeyType, uint32_t * pOutProduct, uint32_t * pOutPublic, uint32_t * pOutPrivate, uint16_t * pOutHash) {
+    char* szCDKey = _net_sid::NET_SID_CLIENT_GetCdKeyByType(nCDKeyType);
+    uint32_t nKeyLength = Storm::Source::SSTR::SStrLen(szCDKey);
+    if (nKeyLength != 16) {
+      if (nKeyLength != 26) {
+        return FALSE;
+      }
+      if (!szCDKey) {
+        return FALSE;
+      }
+
+      _net_sid::NET_SID_CLIENT_TransformCdKeyToken(szCDKey, pOutProduct, pOutPublic, pOutHash);
+      return TRUE;
+    }
+
+    return BNSEND_DecodeCDKeyString(pOutProduct, pOutPublic, szCDKey, pOutPrivate);
+}
+
 // 1.14d mac: 00055d39
-void __stdcall BNNEWS_DecodeCDKeys() {
-    int bDecodeOk;
-    uint32_t nPrivate;
-    uint32_t nPublic;
+BOOL __stdcall BNNEWS_DecodeCDKeys() {
     uint32_t nProduct;
-    uint16_t aExtra26[6];
+    uint32_t nPublic;
+    uint32_t nPrivate;
+    uint16_t aHash[6];
     _net_sid::DecodeAndLoadKeys();
-    char* szCDKey;
-    szCDKey = _net_sid::NET_SID_CLIENT_GetCdKeyByType(0);
-    uint32_t pKeyLenPtr;
-    pKeyLenPtr = Storm::Source::SSTR::SStrLen(szCDKey);
-    if (pKeyLenPtr != 0x10) {
-      if (pKeyLenPtr != 0x1a || !szCDKey) {
-        goto cleanup;
-      }
-
-      _net_sid::NET_SID_CLIENT_TransformCdKeyToken(szCDKey, &nProduct, &nPublic, aExtra26);
-    } else {
-      bDecodeOk = BNSEND_DecodeCDKeyString(&nProduct, &nPublic, szCDKey, &nPrivate);
-      if (!bDecodeOk) {
-        goto cleanup;
-      }
+    BOOL bResult = BNSEND_DecodeCDKeyOfType(0, &nProduct, &nPublic, &nPrivate, aHash);
+    if (bResult && BnSend::D2CheckExpansionGame()) {
+      bResult = BNSEND_DecodeCDKeyOfType(1, &nProduct, &nPublic, &nPrivate, aHash);
     }
-
-    BOOL bIsExpansion;
-    bIsExpansion = BnSend::D2CheckExpansionGame();
-    if (bIsExpansion) {
-      szCDKey = _net_sid::NET_SID_CLIENT_GetCdKeyByType(1);
-      pKeyLenPtr = Storm::Source::SSTR::SStrLen(szCDKey);
-      if (pKeyLenPtr != 0x10) {
-        if (pKeyLenPtr == 0x1a && szCDKey) {
-          _net_sid::NET_SID_CLIENT_TransformCdKeyToken(szCDKey, &nProduct, &nPublic, aExtra26);
-        }
-      } else {
-        BNSEND_DecodeCDKeyString(&nProduct, &nPublic, szCDKey, &nPrivate);
-      }
-    }
-
-    cleanup:
     _net_sid::FreeKeys();
+    return bResult;
 }
 
 // High-level CD key hash helper. Gets server token, retrieves CD key by type (0=classic, 1=expansion), and prepares hash structure for SID_AUTH_CHECK.

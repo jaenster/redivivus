@@ -343,7 +343,7 @@ int __fastcall BNSEND_DecodeCDKeyString(uint32_t * pOutProduct, uint32_t * pOutP
 BOOL __fastcall BNNEWS_DecodeCDKey26Char(char * szCDKey, uint32_t * pOutValue1, uint32_t * pOutValue2, uint16_t * pOutValue3);
 BOOL __stdcall NET_SID_CLIENT_Send_0x42_CDKey3();
 int Unreferenced_0051e240();
-void __stdcall BNNEWS_DecodeCDKeys();
+BOOL __stdcall BNNEWS_DecodeCDKeys();
 // High-level CD key hash helper. Gets server token, retrieves CD key by type (0=classic, 1=expansion), and prepares hash structure for SID_AUTH_CHECK.
 void __fastcall BNSEND_HashCDKeyByType(struct D2CDKeyHashStrc * pOutHash, uint32_t nToken, int32_t nCDKeyType);
 int __fastcall BNSEND_SendRawBytes(void * pBytes, uint32_t nSize);
