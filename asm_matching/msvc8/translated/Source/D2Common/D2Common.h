@@ -337,7 +337,7 @@ struct D2AllStatesDataTbl {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2AnimDataRecordStrc {
     /* 0x00 */ char szAnimDataName[8];
     /* 0x08 */ int nFrames;
-    /* 0x0C */ int nAnimSpeed;
+    /* 0x0C */ uint32_t nAnimSpeed;
     /* 0x10 */ uint8_t pFrameFlags[144];
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2AnimDataRecordStrc

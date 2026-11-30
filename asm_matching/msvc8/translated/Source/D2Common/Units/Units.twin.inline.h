@@ -96,4 +96,11 @@ static inline uint32_t GetAnimModeInline(D2UnitStrc * pUnit) {
     return pUnit->eAnimMode.ePlayerMode;
 }
 
+// SetAnimationSpeed as the game inlines it at its call sites (UpdateAnimSpeed 00623f50). Forced:
+// VC8 at /Ob1 leaves it a call there, the original expanded it.
+static D2_FORCEINLINE void SetAnimationSpeedInline(D2UnitStrc * pUnit, int32_t nSpeed) {
+    uint32_t nClampedSpeed = nSpeed <= 0 ? 0 : nSpeed;
+    pUnit->nAnimSpeed = (int)nClampedSpeed < 0x7fff ? nClampedSpeed : 0x7fff;
+}
+
 }} // namespace D2Common::Units

@@ -1523,8 +1523,7 @@ static int32_t GetDiminishedStat(D2UnitStrc * pUnit, int32_t nIndex) {
 
 // 1.14d mac: 00190750
 void __stdcall SetAnimationSpeed(D2UnitStrc * pUnit, int32_t nSpeed) {
-    uint32_t nClampedSpeed = nSpeed <= 0 ? 0 : nSpeed;
-    pUnit->nAnimSpeed = (int)nClampedSpeed < 0x7fff ? nClampedSpeed : 0x7fff;
+    SetAnimationSpeedInline(pUnit, nSpeed);
 }
 
 // 1.14d mac: 00190773
@@ -3701,230 +3700,195 @@ void __stdcall AdvanceAnimFrame(D2UnitStrc * pUnit) {
     }
 }
 
+// The block, get-hit and knockback modes of a player or monster: the mode tests UpdateAnimSpeed
+// expands inline.
+static inline BOOL UNITS_IsBlockMode(eD2UnitType eUnitType, int32_t nAnimMode) {
+    switch (eUnitType) {
+      case UNIT_PLAYER:
+        if (nAnimMode == eD2PlayerAnimMode_ns::Block) {
+          return TRUE;
+        }
+        break;
+      case UNIT_MONSTER:
+        if (nAnimMode == eD2MonsterAnimMode_ns::Block) {
+          return TRUE;
+        }
+        break;
+    }
+    return FALSE;
+}
+
+static inline BOOL UNITS_IsGetHitMode(eD2UnitType eUnitType, int32_t nAnimMode) {
+    switch (eUnitType) {
+      case UNIT_PLAYER:
+        if (nAnimMode == eD2PlayerAnimMode_ns::GetHit) {
+          return TRUE;
+        }
+        break;
+      case UNIT_MONSTER:
+        if (nAnimMode == eD2MonsterAnimMode_ns::GetHit) {
+          return TRUE;
+        }
+        break;
+    }
+    return FALSE;
+}
+
+static inline BOOL UNITS_IsKnockbackMode(eD2UnitType eUnitType, int32_t nAnimMode) {
+    switch (eUnitType) {
+      case UNIT_PLAYER:
+        if (nAnimMode == eD2PlayerAnimMode_ns::KnockBack) {
+          return TRUE;
+        }
+        break;
+      case UNIT_MONSTER:
+        if (nAnimMode == eD2MonsterAnimMode_ns::Knockback) {
+          return TRUE;
+        }
+        break;
+    }
+    return FALSE;
+}
+
 // Recomputes a unit's animation speed (nAnimSpeed / nSeqAnimSpeed) and movement velocities for its current anim mode. Resolves the effective composite anim-mode/class via SKILLS_GetStateTransformGfx + SetAnimData, then branches per mode: sequence-transition uses FRW-diminished rate; Block/TownWalk applies FBR (+holy shield bonus); GetHit/Run apply FHR; KnockBack/Skill1 use fixed frame time + 0x1000 velocity; walk modes scale base walk velocity by velocitypercent and set dynamic-path velocities; attack modes combine attackrate, dual-wield averaging of both weapon attackrates, sequence penalty, and SKILL_CalcAttackFrames. All speeds clamped to [.. ,0x7FFF]. Pure recompute on pUnit fields; szFile/nLine are caller source-location for sub-calls. No-op if pUnit null or eUnitType>4 / ==missile.
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 0018f95b
 void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine) {
-    int32_t nFastStat;
-    uint32_t bAnimatesAtFrameEnd;
-    int nFrameTime;
-    int nLeftAtkRate;
-    uint32_t nVelocityPct;
-    int nBaseFrameTime;
-    bool bIsSpecialAnimMode;
-    D2UnitStrc* pLeftHandItem;
-    D2InventoryStrc* pInventory;
-    char* szFile_00;
-    D2UnitStrc* pUnit_00;
-    pUnit_00 = pUnit;
     if (!pUnit) {
       return;
     }
 
-    D2UnitStrc* pRightHandItem;
-    eD2UnitType eUnitType;
-    eUnitType = pUnit->eUnitType;
-    if ((int)eUnitType >= 5) {
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType >= UNIT_WARP) {
       return;
     }
     if (eUnitType == UNIT_ITEM) {
       return;
     }
 
-    int32_t nClassId;
-    nClassId = pUnit->nClassId;
-    eD2PlayerAnimMode nAnimMode;
-    nAnimMode = pUnit->eAnimMode.ePlayerMode;
-    Skills::SKILLS_GetStateTransformGfx(pUnit_00, &eUnitType, &nClassId, (int*)&nAnimMode, ".\\UNITS\\Units.cpp", 0xcb9);
-    SetAnimData(pUnit_00, (int32_t)eUnitType, nClassId, nAnimMode);
-    D2AnimDataRecordStrc* pDVar1;
-    pDVar1 = pUnit_00->pAnimData;
-    BOOL bCanDualWield;
-    bCanDualWield = UNITS_IsAnimSpeedSetByCastRate(pUnit_00, eUnitType, nAnimMode);
-    if (bCanDualWield) {
-      nFastStat = GetDiminishedStat(pUnit_00, 2);
-      nBaseFrameTime = nFastStat + 100;
-      if (nBaseFrameTime > 0xaf) {
-        nBaseFrameTime = 0xaf;
+    int32_t nClassId = pUnit->nClassId;
+    int32_t nAnimMode = pUnit->eAnimMode.ePlayerMode;
+    Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0xcb9);
+    SetAnimData(pUnit, eUnitType, nClassId, nAnimMode);
+    D2AnimDataRecordStrc* pAnimData = pUnit->pAnimData;
+    if (UNITS_IsAnimSpeedSetByCastRate(pUnit, eUnitType, nAnimMode)) {
+      int32_t nRate = GetDiminishedStat(pUnit, 2) + 100;
+      if (nRate > 0xaf) {
+        nRate = 0xaf;
       }
 
-      nVelocityPct = (uint32_t)(pDVar1->nAnimSpeed * nBaseFrameTime) / 100;
-      nVelocityPct = !nVelocityPct ? 0 : nVelocityPct;
-      if ((int32_t)nVelocityPct >= 0x7fff) {
-        nVelocityPct = 0x7fff;
-      }
-
-      pUnit_00->nAnimSpeed = (short int)nVelocityPct;
-      pUnit_00->nSeqAnimSpeed = (int)(short int)nVelocityPct;
+      SetAnimationSpeedInline(pUnit, nRate * pAnimData->nAnimSpeed / 100);
+      pUnit->nSeqAnimSpeed = pUnit->nAnimSpeed;
       return;
     }
-    if (eUnitType) {
-      int32_t nAnimFrameTime;
-      if (eUnitType == UNIT_MONSTER) {
-        bIsSpecialAnimMode = nAnimMode == TownWalk;
-        goto block_speed;
+
+    if (UNITS_IsBlockMode(eUnitType, nAnimMode)) {
+      int32_t nFasterBlockRate = GetDiminishedStat(pUnit, 3);
+      int32_t nBlockRate = 50;
+      if (DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_holyshield)) {
+        nBlockRate = 100;
       }
 
-      check_gethit_mode:
-      if (!eUnitType) {
-        bIsSpecialAnimMode = nAnimMode == eD2PlayerAnimMode_ns::GetHit;
-        gethit_speed:
-        if (!bIsSpecialAnimMode) {
-          goto check_knockback_mode;
-        }
-        nFastStat = GetDiminishedStat(pUnit_00, 1);
-        nBaseFrameTime = pDVar1->nAnimSpeed;
-        nFrameTime = nFastStat + 0x32;
-      } else {
-        if (eUnitType == UNIT_MONSTER) {
-          bIsSpecialAnimMode = nAnimMode == eD2PlayerAnimMode_ns::Run;
-          goto gethit_speed;
-        }
-
-        check_knockback_mode:
-        if (!eUnitType) {
-          bIsSpecialAnimMode = nAnimMode == KnockBack;
-          knockback_speed:
-          if (bIsSpecialAnimMode) {
-            nVelocityPct = UNITS_GetAnimFrameTime(eUnitType, nClassId, nAnimMode);
-            nVelocityPct = (int)nVelocityPct <= 0 ? 0 : nVelocityPct;
-            if ((int)nVelocityPct >= 0x7fff) {
-              nVelocityPct = 0x7fff;
-            }
-
-            pUnit_00->nAnimSpeed = (short int)nVelocityPct;
-            PATH::DynamicPath::SetVelocities(pUnit_00->pPath.pDynamicPath, 0x1000, ".\\UNITS\\Units.cpp", 0xce9);
-            return;
-          }
-        } else if (eUnitType == UNIT_MONSTER) {
-          bIsSpecialAnimMode = nAnimMode == eD2PlayerAnimMode_ns::Skill1;
-          goto knockback_speed;
-        }
-        bCanDualWield = UNITS_CanAnimModeUseVelocityModifier(pUnit_00, nClassId, eUnitType, nAnimMode);
-        if (bCanDualWield) {
-          if (!pUnit_00->pPath.pStaticPath) {
-            return;
-          }
-
-          nAnimFrameTime = GetDiminishedStat(pUnit_00, 4);
-          nBaseFrameTime = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_velocitypercent, 0);
-          nFastStat = nClassId;
-          nBaseFrameTime += nAnimFrameTime;
-          if (nBaseFrameTime < 0x19) {
-            nBaseFrameTime = 0x19;
-          }
-
-          nAnimFrameTime = UNITS_GetAnimFrameTime(eUnitType, nClassId, nAnimMode);
-          nVelocityPct = nAnimFrameTime * nBaseFrameTime / 100;
-          nVelocityPct = (int)nVelocityPct <= 0 ? 0 : nVelocityPct;
-          if ((int)nVelocityPct >= 0x7fff) {
-            nVelocityPct = 0x7fff;
-          }
-
-          nAnimFrameTime = 0xd0a;
-          pUnit_00->nAnimSpeed = (short int)nVelocityPct;
-          szFile_00 = ".\\UNITS\\Units.cpp";
-          PATH::DynamicPath::SetVelocities(pUnit_00->pPath.pDynamicPath, UNITS_GetBaseWalkVelocity(eUnitType, nFastStat) * nBaseFrameTime / 100, szFile_00, nAnimFrameTime);
-          return;
-        }
-
-        bAnimatesAtFrameEnd = UNITS_CanAnimModeUseAttackRate(nAnimMode, eUnitType, pUnit_00, nClassId);
-        if (bAnimatesAtFrameEnd) {
-          UpdateDualWieldStats(pUnit_00, 1);
-          nFastStat = GetDiminishedStat(pUnit_00, 0);
-          nBaseFrameTime = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_attackrate, 0);
-          nBaseFrameTime += nFastStat;
-          bCanDualWield = CanDualWield(pUnit_00);
-          if (bCanDualWield) {
-            pInventory = pUnit_00->pInventory;
-            pRightHandItem = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-            bCanDualWield = ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pRightHandItem);
-            if (!bCanDualWield) {
-              pRightHandItem = 0;
-            }
-
-            pLeftHandItem = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-            bCanDualWield = ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pLeftHandItem);
-            if (!bCanDualWield) {
-              pLeftHandItem = 0;
-            }
-
-            bAnimatesAtFrameEnd = ITEMS::Items::ITEMS_IsA(pRightHandItem, ITEMTYPE_Weapon);
-            if (bAnimatesAtFrameEnd) {
-              bAnimatesAtFrameEnd = ITEMS::Items::ITEMS_IsA(pLeftHandItem, ITEMTYPE_Weapon);
-              if (bAnimatesAtFrameEnd) {
-                nFrameTime = Stats::StatsEx::STATSEX_GetCurrentStat(pRightHandItem, UNITSTAT_attackrate, 0);
-                nLeftAtkRate = Stats::StatsEx::STATSEX_GetCurrentStat(pLeftHandItem, UNITSTAT_attackrate, 0);
-                nBaseFrameTime += (nLeftAtkRate + nFrameTime) / 2 - nFrameTime;
-              }
-            }
-          }
-          if (pUnit_00->eUnitType == UNIT_PLAYER && pUnit_00->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Sequence) {
-            nBaseFrameTime += -0x1e;
-          }
-          if (nBaseFrameTime < 0xf) {
-            nBaseFrameTime = 0xf;
-          } else if (nBaseFrameTime > 0xaf) {
-            nBaseFrameTime = 0xaf;
-          }
-
-          bCanDualWield = DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit_00, 0x26);
-          if (!bCanDualWield || (nFrameTime = Skills::SKILL_CalcAttackFrames(pUnit_00) , !nFrameTime)) {
-            nFrameTime = pDVar1->nAnimSpeed;
-          }
-
-          nVelocityPct = (uint32_t)(nFrameTime * nBaseFrameTime) / 100;
-          nVelocityPct = !nVelocityPct ? 0 : nVelocityPct;
-          if ((int32_t)nVelocityPct >= 0x7fff) {
-            nVelocityPct = 0x7fff;
-          }
-
-          pUnit_00->nSeqAnimSpeed = (int)(short int)nVelocityPct;
-          pUnit_00->nAnimSpeed = (short int)nVelocityPct;
-          return;
-        }
-
-        nBaseFrameTime = UNITS_IsAnimModeSpeedFixed(nAnimMode, nClassId, eUnitType);
-        if (nBaseFrameTime) {
-          nVelocityPct = pDVar1->nAnimSpeed <= 0 ? 0 : pDVar1->nAnimSpeed;
-          goto store_anim_speed;
-        }
-
-        nFrameTime = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_other_animrate, 0);
-        if (nFrameTime < 0xf) {
-          nFrameTime = 0xf;
-        } else if (nFrameTime > 0xaf) {
-          nFrameTime = 0xaf;
-        }
-
-        nBaseFrameTime = pDVar1->nAnimSpeed;
+      nBlockRate += nFasterBlockRate;
+      uint32_t nSpeed = (uint32_t)(pAnimData->nAnimSpeed * nBlockRate) / 100;
+      if (nSpeed < 1) {
+        nSpeed = 1;
       }
-      nVelocityPct = (uint32_t)(nBaseFrameTime * nFrameTime) / 100;
-    } else {
-      bIsSpecialAnimMode = nAnimMode == eD2PlayerAnimMode_ns::Block;
-      block_speed:
-      if (!bIsSpecialAnimMode) {
-        goto check_gethit_mode;
-      }
-      nFastStat = GetDiminishedStat(pUnit_00, 3);
-      nBaseFrameTime = 0x32;
-      bCanDualWield = DATATBLS::ItemStats::UNIT_GetUnitState(pUnit_00, STATE_holyshield);
-      if (bCanDualWield) {
-        nBaseFrameTime = 100;
-      }
-
-      nVelocityPct = (uint32_t)(pDVar1->nAnimSpeed * (nBaseFrameTime + nFastStat)) / 100;
-      if (nVelocityPct < 1) {
-        nVelocityPct = 1;
-      }
+      SetAnimationSpeedInline(pUnit, nSpeed);
+      return;
     }
 
-    nVelocityPct = !nVelocityPct ? 0 : nVelocityPct;
-    store_anim_speed:
-    if ((int)nVelocityPct >= 0x7fff) {
-      nVelocityPct = 0x7fff;
+    if (UNITS_IsGetHitMode(eUnitType, nAnimMode)) {
+      int32_t nRate = GetDiminishedStat(pUnit, 1) + 50;
+      SetAnimationSpeedInline(pUnit, nRate * pAnimData->nAnimSpeed / 100);
+      return;
     }
-    pUnit_00->nAnimSpeed = (short int)nVelocityPct;
+
+    if (UNITS_IsKnockbackMode(eUnitType, nAnimMode)) {
+      SetAnimationSpeedInline(pUnit, UNITS_GetAnimFrameTime(eUnitType, nClassId, nAnimMode));
+      PATH::DynamicPath::SetVelocities(pUnit->pPath.pDynamicPath, 0x1000, ".\\UNITS\\Units.cpp", 0xce9);
+      return;
+    }
+
+    if (UNITS_CanAnimModeUseVelocityModifier(pUnit, nClassId, eUnitType, nAnimMode)) {
+      if (pUnit->pPath.pDynamicPath) {
+        int32_t nFasterMove = GetDiminishedStat(pUnit, 4);
+        int32_t nVelocityPercent = nFasterMove + Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+        if (nVelocityPercent < 25) {
+          nVelocityPercent = 25;
+        }
+
+        SetAnimationSpeedInline(pUnit, nVelocityPercent * UNITS_GetAnimFrameTime(eUnitType, nClassId, nAnimMode) / 100);
+        PATH::DynamicPath::SetVelocities(pUnit->pPath.pDynamicPath, nVelocityPercent * UNITS_GetBaseWalkVelocity(eUnitType, nClassId) / 100, ".\\UNITS\\Units.cpp", 0xd0a);
+      }
+      return;
+    }
+
+    if (UNITS_CanAnimModeUseAttackRate(nAnimMode, eUnitType, pUnit, nClassId)) {
+      UpdateDualWieldStats(pUnit, 1);
+      int32_t nFasterAttackRate = GetDiminishedStat(pUnit, 0);
+      int32_t nRate = nFasterAttackRate + Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_attackrate, 0);
+      if (CanDualWield(pUnit)) {
+        D2InventoryStrc* pInventory = pUnit->pInventory;
+        D2UnitStrc* pRightHandItem = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
+        if (!ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pRightHandItem)) {
+          pRightHandItem = nullptr;
+        }
+
+        D2UnitStrc* pLeftHandItem = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
+        if (!ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pLeftHandItem)) {
+          pLeftHandItem = nullptr;
+        }
+
+        if (ITEMS::Items::ITEMS_IsA(pRightHandItem, ITEMTYPE_Weapon) && ITEMS::Items::ITEMS_IsA(pLeftHandItem, ITEMTYPE_Weapon)) {
+          int32_t nRightAttackRate = Stats::StatsEx::STATSEX_GetCurrentStat(pRightHandItem, UNITSTAT_attackrate, 0);
+          int32_t nLeftAttackRate = Stats::StatsEx::STATSEX_GetCurrentStat(pLeftHandItem, UNITSTAT_attackrate, 0);
+          nRate += (nRightAttackRate + nLeftAttackRate) / 2 - nRightAttackRate;
+        }
+      }
+
+      if (pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Sequence) {
+        nRate -= 30;
+      }
+
+      if (nRate < 15) {
+        nRate = 15;
+      } else if (nRate > 0xaf) {
+        nRate = 0xaf;
+      }
+
+      uint32_t nFrameTime = 0;
+      if (DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x26)) {
+        nFrameTime = Skills::SKILL_CalcAttackFrames(pUnit);
+      }
+      if (!nFrameTime) {
+        nFrameTime = pAnimData->nAnimSpeed;
+      }
+
+      int32_t nSpeed = nRate * nFrameTime / 100;
+      nSpeed = nSpeed > 0 ? nSpeed : 0;
+      if (nSpeed >= 0x7fff) {
+        nSpeed = 0x7fff;
+      }
+
+      pUnit->nSeqAnimSpeed = (short)nSpeed;
+      pUnit->nAnimSpeed = (short)nSpeed;
+      return;
+    }
+
+    if (UNITS_IsAnimModeSpeedFixed(nAnimMode, nClassId, eUnitType)) {
+      SetAnimationSpeedInline(pUnit, pAnimData->nAnimSpeed);
+      return;
+    }
+
+    int32_t nOtherAnimRate = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_other_animrate, 0);
+    if (nOtherAnimRate < 15) {
+      nOtherAnimRate = 15;
+    } else if (nOtherAnimRate > 0xaf) {
+      nOtherAnimRate = 0xaf;
+    }
+
+    SetAnimationSpeedInline(pUnit, nOtherAnimRate * pAnimData->nAnimSpeed / 100);
 }
 
 // Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (SKILLS_GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear pAnimSeq and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.

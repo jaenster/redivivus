@@ -26,7 +26,7 @@ struct D2UnitStrc;
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AnimDataRecordStrc {
     /* 0x00 */ char szAnimDataName[8];
     /* 0x08 */ int nFrames;
-    /* 0x0C */ int nAnimSpeed;
+    /* 0x0C */ uint32_t nAnimSpeed;
     /* 0x10 */ uint8_t pFrameFlags[144];
 }; D2_PACKED_END
 
