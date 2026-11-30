@@ -1,0 +1,168 @@
+# The game server as a library: redivivus_server, with the C API of
+# Redivivus/Server/include/redivivus/server.h and nothing else exported.
+#
+# Included by the server build of each platform (CMakeLists.txt for Windows, cmake/linux-server.cmake)
+# after it defined:
+#   D2_SERVER_LIB_PLATFORM_SOURCES  sources the platform adds to the library's own units
+#   D2_SERVER_LIB_GROUP             the module libraries, linked as one rescanned group
+#   D2_SERVER_LIB_SYSTEM_LIBS       what the platform links after them
+#   D2_SERVER_LIB_SETUP             a function that sets a target's compile options (optional)
+#   D2_SERVER_LIB_COMPILE_LIBS      libraries the units take compile settings from (optional)
+#
+# Targets:
+#   redivivus_server_objs     the library's own units (the API, the realm bridge, the server row)
+#   redivivus_server          the shared library (.so, .dll + import library)
+#   redivivus_server_static   libredivivus_server.a: the units as one object, then every module
+#                             archive's members, in one archive
+#   redivivus_server_test     the C test with a fake realm (Redivivus/Server/test)
+#   d2host                    the default host, linked against the static library
+#
+#   ninja redivivus_server redivivus_server_static d2host redivivus_server_test
+
+set(D2_SERVER_LIB_DIR "${CMAKE_SOURCE_DIR}/Redivivus/Server")
+set(D2_SERVER_LIB_SYMBOLS "${D2_SERVER_LIB_DIR}/redivivus_server.syms")
+
+file(GLOB _srvlib_sources CONFIGURE_DEPENDS LIST_DIRECTORIES false "${D2_SERVER_LIB_DIR}/*.cpp")
+list(SORT _srvlib_sources)
+if(REDIVIVUS_SERVER_HOST)
+    list(FILTER _srvlib_sources EXCLUDE REGEX "/Server/ServerHost\\.cpp$")
+    list(APPEND _srvlib_sources "${REDIVIVUS_SERVER_HOST}")
+endif()
+add_library(redivivus_server_objs OBJECT EXCLUDE_FROM_ALL ${_srvlib_sources} ${D2_SERVER_LIB_PLATFORM_SOURCES})
+if(D2_SERVER_LIB_SETUP)
+    cmake_language(CALL ${D2_SERVER_LIB_SETUP} redivivus_server_objs)
+endif()
+if(D2_SERVER_LIB_COMPILE_LIBS)
+    target_link_libraries(redivivus_server_objs PRIVATE ${D2_SERVER_LIB_COMPILE_LIBS})
+endif()
+set_target_properties(redivivus_server_objs PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_compile_definitions(redivivus_server_objs PRIVATE RD_SERVER_BUILD=1)
+target_include_directories(redivivus_server_objs PRIVATE "${CMAKE_SOURCE_DIR}")
+
+# The exported names, one per line, for the linkers' export lists.
+file(STRINGS "${D2_SERVER_LIB_SYMBOLS}" _srvlib_exports REGEX "^rd_")
+
+# ---- the shared library ----
+add_library(redivivus_server SHARED EXCLUDE_FROM_ALL $<TARGET_OBJECTS:redivivus_server_objs>)
+set_target_properties(redivivus_server PROPERTIES OUTPUT_NAME redivivus_server LINKER_LANGUAGE CXX
+    VERSION 1 SOVERSION 1)
+if(APPLE)
+    # ld64 searches every archive until nothing more resolves: no group needed.
+    target_link_libraries(redivivus_server PRIVATE ${D2_SERVER_LIB_GROUP} ${D2_SERVER_LIB_SYSTEM_LIBS})
+else()
+    string(JOIN "," _srvlib_group ${D2_SERVER_LIB_GROUP})
+    target_link_libraries(redivivus_server PRIVATE "$<LINK_GROUP:RESCAN,${_srvlib_group}>" ${D2_SERVER_LIB_SYSTEM_LIBS})
+endif()
+if(WIN32)
+    set(_srvlib_def "${CMAKE_CURRENT_BINARY_DIR}/redivivus_server.def")
+    string(JOIN "\n    " _srvlib_def_body ${_srvlib_exports})
+    file(WRITE "${_srvlib_def}" "LIBRARY redivivus_server\nEXPORTS\n    ${_srvlib_def_body}\n")
+    # Only the .def's names: the engine's own dllexport-free units export nothing anyway, and
+    # --exclude-all-symbols keeps the toolchain from exporting everything when none is marked.
+    target_link_options(redivivus_server PRIVATE "${_srvlib_def}" -Wl,--exclude-all-symbols
+        -static-libgcc -static-libstdc++)
+    set_target_properties(redivivus_server PROPERTIES PREFIX "" IMPORT_PREFIX "lib" IMPORT_SUFFIX ".dll.a")
+elseif(APPLE)
+    set(_srvlib_list "${CMAKE_CURRENT_BINARY_DIR}/redivivus_server.exported")
+    list(TRANSFORM _srvlib_exports PREPEND "_" OUTPUT_VARIABLE _srvlib_mach)
+    string(JOIN "\n" _srvlib_mach_body ${_srvlib_mach})
+    file(WRITE "${_srvlib_list}" "${_srvlib_mach_body}\n")
+    target_link_options(redivivus_server PRIVATE "LINKER:-exported_symbols_list,${_srvlib_list}")
+else()
+    set(_srvlib_map "${CMAKE_CURRENT_BINARY_DIR}/redivivus_server.map")
+    file(WRITE "${_srvlib_map}" "{\n  global:\n    rd_*;\n  local:\n    *;\n};\n")
+    target_link_options(redivivus_server PRIVATE "LINKER:--version-script=${_srvlib_map}" "LINKER:--no-undefined"
+        -static-libgcc -static-libstdc++)
+endif()
+
+# ---- the static library ----
+# libredivivus_server.a: the library's own units partially linked (-r) into one object, so a
+# host that references any rd_* function also gets every static initialiser they carry, then
+# every member of the module archives beside it. One archive, which the linkers rescan on their
+# own, so a host needs no link group. The engine's names stay global in it: only the shared
+# library limits its exports to the API.
+set(_srvlib_static_dir "${CMAKE_CURRENT_BINARY_DIR}/redivivus_server_static")
+set(_srvlib_core "${_srvlib_static_dir}/redivivus_server_core.o")
+set(_srvlib_archive "${CMAKE_CURRENT_BINARY_DIR}/libredivivus_server.a")
+set(_srvlib_group_files)
+foreach(_lib IN LISTS D2_SERVER_LIB_GROUP)
+    list(APPEND _srvlib_group_files "$<TARGET_FILE:${_lib}>")
+endforeach()
+if(APPLE)
+    set(_srvlib_combine libtool -static -o "${_srvlib_archive}" "${_srvlib_core}" ${_srvlib_group_files})
+else()
+    set(_srvlib_mri "${_srvlib_static_dir}/combine.mri")
+    set(_srvlib_mri_libs)
+    foreach(_lib IN LISTS D2_SERVER_LIB_GROUP)
+        string(APPEND _srvlib_mri_libs "ADDLIB $<TARGET_FILE:${_lib}>\n")
+    endforeach()
+    file(GENERATE OUTPUT "${_srvlib_mri}"
+        CONTENT "CREATE ${_srvlib_archive}\nADDMOD ${_srvlib_core}\n${_srvlib_mri_libs}SAVE\nEND\n")
+    set(_srvlib_combine "${CMAKE_AR}" -M < "${_srvlib_mri}")
+endif()
+add_custom_command(OUTPUT "${_srvlib_archive}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${_srvlib_static_dir}"
+    COMMAND "${CMAKE_CXX_COMPILER}" -r -nostdlib -o "${_srvlib_core}" "$<TARGET_OBJECTS:redivivus_server_objs>"
+    COMMAND "${CMAKE_COMMAND}" -E rm -f "${_srvlib_archive}"
+    COMMAND ${_srvlib_combine}
+    DEPENDS redivivus_server_objs ${D2_SERVER_LIB_GROUP}
+    COMMAND_EXPAND_LISTS
+    COMMENT "Linking the static server library")
+add_custom_target(redivivus_server_static DEPENDS "${_srvlib_archive}")
+
+# What a host links with the static library: the archive, then the system libraries.
+add_library(redivivus_server_a STATIC IMPORTED GLOBAL)
+set_target_properties(redivivus_server_a PROPERTIES IMPORTED_LOCATION "${_srvlib_archive}"
+    INTERFACE_INCLUDE_DIRECTORIES "${D2_SERVER_LIB_DIR}/include"
+    INTERFACE_COMPILE_DEFINITIONS RD_SERVER_STATIC=1)
+target_link_libraries(redivivus_server_a INTERFACE ${D2_SERVER_LIB_SYSTEM_LIBS})
+add_dependencies(redivivus_server_a redivivus_server_static)
+
+# ---- d2host, the default host ----
+add_executable(d2host EXCLUDE_FROM_ALL "${D2_SERVER_LIB_DIR}/d2host/d2host.c")
+set_target_properties(d2host PROPERTIES LINKER_LANGUAGE CXX)
+target_link_libraries(d2host PRIVATE redivivus_server_a)
+if(WIN32)
+    target_link_options(d2host PRIVATE -static -static-libgcc -static-libstdc++)
+elseif(NOT APPLE)
+    set_target_properties(d2host PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIGIN")
+endif()
+
+# ---- the test: the same C program against each library ----
+add_executable(redivivus_server_test EXCLUDE_FROM_ALL "${D2_SERVER_LIB_DIR}/test/server_test.c")
+set_target_properties(redivivus_server_test PROPERTIES LINKER_LANGUAGE CXX)
+target_link_libraries(redivivus_server_test PRIVATE redivivus_server_a)
+add_executable(redivivus_server_test_shared EXCLUDE_FROM_ALL "${D2_SERVER_LIB_DIR}/test/server_test.c")
+target_include_directories(redivivus_server_test_shared PRIVATE "${D2_SERVER_LIB_DIR}/include")
+target_link_libraries(redivivus_server_test_shared PRIVATE redivivus_server)
+if(NOT WIN32)
+    target_link_libraries(redivivus_server_test PRIVATE Threads::Threads)
+    target_link_libraries(redivivus_server_test_shared PRIVATE Threads::Threads)
+endif()
+if(WIN32)
+    target_link_libraries(redivivus_server_test PRIVATE ws2_32)
+    target_link_libraries(redivivus_server_test_shared PRIVATE ws2_32)
+    target_link_options(redivivus_server_test PRIVATE -static -static-libgcc -static-libstdc++)
+endif()
+
+# ---- what a release ships: include/, lib/, a pkg-config file ----
+set(D2_SERVER_LIB_PC "${CMAKE_CURRENT_BINARY_DIR}/redivivus_server.pc")
+set(_srvlib_pc_private "-lstdc++ -lm")
+if(NOT WIN32)
+    string(APPEND _srvlib_pc_private " -lpthread -ldl")
+endif()
+if(TARGET SDL3::SDL3)
+    string(APPEND _srvlib_pc_private " -lSDL3")
+endif()
+file(WRITE "${D2_SERVER_LIB_PC}"
+"prefix=\${pcfiledir}/../..
+includedir=\${prefix}/include
+libdir=\${prefix}/lib
+
+Name: redivivus_server
+Description: The Redivivus Diablo II 1.14d game server as a library (C API)
+Version: 1
+Cflags: -I\${includedir}
+Libs: -L\${libdir} -lredivivus_server
+Libs.private: ${_srvlib_pc_private}
+")

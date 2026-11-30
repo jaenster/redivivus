@@ -49,6 +49,8 @@ option(REDIVIVUS_OPENGL
 option(REDIVIVUS_MODS
     "Mods: the mod runtime (Redivivus/Lua, on LuaJIT from 3rdparty/luajit) in d2_modern, every game unit compiled with D2_FEATURE_MODS=1." OFF)
 option(REDIVIVUS_MODS_PATCHABLE "Mods: patchable function entries, which function overrides need." ON)
+option(REDIVIVUS_SERVER
+    "Also build the dedicated server: the server library (redivivus_server) and d2host, every unit of it compiled with D2_TARGET_SERVER=1 (cmake/mac-server.cmake)." OFF)
 
 set(D2_MODERN_MODULES
     D2Common D2CMP D2Lang D2Game D2Client Fog Storm D2Win D2gfx D2Sound D2Net D2Launch D2Hell
@@ -437,3 +439,7 @@ d2_win32posix_setup(d2_win32posix_crt_test)
 include("${CMAKE_SOURCE_DIR}/cmake/lua-layout-dump.cmake")
 d2_lua_layout_dump_target()
 d2_modern_game_setup(d2_lua_ffi_dump)
+
+if(REDIVIVUS_SERVER)
+    include("${CMAKE_SOURCE_DIR}/cmake/mac-server.cmake")
+endif()

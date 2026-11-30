@@ -1,0 +1,17 @@
+# The names redivivus_server exports: every function of include/redivivus/server.h. One per line;
+# the shared library's export list is made from it (cmake/server-library.cmake).
+rd_result_string
+rd_server_api_version
+rd_server_config_init
+rd_server_create
+rd_server_run
+rd_server_request_stop
+rd_server_post
+rd_server_destroy
+rd_game_create
+rd_game_close
+rd_game_list
+rd_game_get
+rd_character_deliver
+rd_character_refuse
+rd_player_kick
