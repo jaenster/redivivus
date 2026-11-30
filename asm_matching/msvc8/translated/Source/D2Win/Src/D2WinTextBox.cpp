@@ -675,204 +675,146 @@ static int32_t __stdcall D2WINTEXTBOX_TruncateStringToFitWidth(int32_t nMaxWidth
 
 // 1.14d mac: 0004d4b9 D2Win::Src::D2WinTextBox::Draw
 BOOL __fastcall Draw(::D2WinTextBox * pTextBox) {
-    int iVar2;
-    uint8_t bVar3;
-    int nUsableWidth2;
-    uint32_t uFontHeight;
-    int32_t nTextWidth;
-    int nLineStride;
-    int nTextPixelWidth;
-    D2WinTextBoxLineStrc* pCurLine;
-    uint16_t* pCellText;
-    uint16_t wszCellText[1024];
-    D2GfxDataStrc sGfxData;
-    int nRemainingHeight;
-    int nLineIndex;
-    int nColIndex;
-    int pColWidth;
-    int nCurY;
-    int32_t nColDrawX;
-    GLOBALPALLETE dwColor;
-    uint32_t dwState;
-    int nBaseX;
-    DC6* pBgDC6;
     if (!pTextBox) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3bc);
       exit(-1);
-    } else {
-      D2WinTextBoxLineStrc* pDVar1;
-      if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3bd);
-        exit(-1);
-      }
+    }
+    if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3bd);
+      exit(-1);
+    }
 
-      dwState = pTextBox->sControl.dwState;
-      if (!(Fog::BitBuffer::gadwBitMasks[2] & dwState) || !(Fog::BitBuffer::gadwBitMasks[0] & dwState)) {
-        return 0;
-      }
+    if (!(pTextBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pTextBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+      return 0;
+    }
 
-      bVar3 = D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x40, 0x40, 0x40);
-      pBgDC6 = pTextBox->sControl.pDC6;
-      if (pBgDC6) {
-        memset(&sGfxData, 0, sizeof(sGfxData));
-        sGfxData.pDC6 = pBgDC6;
-        sGfxData.nDirection = 0;
-        sGfxData.nFrameNumber = 0;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pTextBox->sControl.dwPosX, pTextBox->sControl.dwPosY - 1, -1, DRAW_SOLID, nullptr);
-      }
+    uint8_t nHighlightColor = D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x40, 0x40, 0x40);
+    DC6* pBgDC6 = pTextBox->sControl.pDC6;
+    if (pBgDC6) {
+      D2GfxDataStrc sGfxData;
+      memset(&sGfxData, 0, sizeof(sGfxData));
+      sGfxData.pDC6 = pBgDC6;
+      sGfxData.nDirection = 0;
+      sGfxData.nFrameNumber = 0;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pTextBox->sControl.dwPosX, pTextBox->sControl.dwPosY - 1, -1, DRAW_SOLID, nullptr);
+    }
 
-      D2WINTEXTBOX_ComputeLineSpacingForLanguage(pTextBox->nScrollWidth);
-      D2WinFont::SetAndReturnLastFont(pTextBox->nScrollWidth);
-      nUsableWidth2 = pTextBox->sControl.dwPosX + pTextBox->sListState.nTextOffsetX;
-      uFontHeight = D2WinFont::D2WINFONT_GetCurrentFontHeight();
-      nCurY = uFontHeight + (pTextBox->sControl.dwPosY - pTextBox->sControl.dwSizeY) + pTextBox->sListState.nTextOffsetY;
-      D2WINTEXTBOX_ComputeLineSpacingForLanguage(pTextBox->nScrollWidth);
-      uFontHeight = D2WinFont::D2WINFONT_GetCurrentFontHeight();
-      nTextPixelWidth = uFontHeight + pTextBox->pLineSpacingGlobal;
-      nRemainingHeight = pTextBox->sControl.dwSizeY + pTextBox->sListState.nTextOffsetY * -2;
-      uFontHeight = pTextBox->sControl.dwSizeX + pTextBox->sListState.nTextOffsetX * -2;
-      if (pTextBox->sListState.dwStyleFlags & 0x40) {
-        pDVar1 = pTextBox->sListState.pTopLine;
-        if (pDVar1) {
-          pTextBox->nExtraLineSpacingA += -2;
-          nTextWidth = D2WinFont::DRAW_text0(pDVar1->apwszCells[0]);
-          if (pTextBox->nExtraLineSpacingA < -nTextWidth) {
-            pTextBox->nExtraLineSpacingA = uFontHeight;
-          }
+    D2WINTEXTBOX_ComputeLineSpacingForLanguage(pTextBox->nScrollWidth);
+    D2WinFont::SetAndReturnLastFont(pTextBox->nScrollWidth);
+    int nTextX = pTextBox->sControl.dwPosX + pTextBox->sListState.nTextOffsetX;
+    int nCurY = D2WinFont::D2WINFONT_GetCurrentFontHeight() + (pTextBox->sControl.dwPosY - pTextBox->sControl.dwSizeY) + pTextBox->sListState.nTextOffsetY;
+    D2WINTEXTBOX_ComputeLineSpacingForLanguage(pTextBox->nScrollWidth);
+    int nLineHeight = D2WinFont::D2WINFONT_GetCurrentFontHeight() + pTextBox->pLineSpacingGlobal;
+    int nRemainingHeight = pTextBox->sControl.dwSizeY - 2 * pTextBox->sListState.nTextOffsetY;
+    int nTextWidth = pTextBox->sControl.dwSizeX - 2 * pTextBox->sListState.nTextOffsetX;
+
+    if (pTextBox->sListState.dwStyleFlags & 0x40) {
+      D2WinTextBoxLineStrc* pTopLine = pTextBox->sListState.pTopLine;
+      if (pTopLine) {
+        pTextBox->nExtraLineSpacingA -= 2;
+        if (pTextBox->nExtraLineSpacingA < -D2WinFont::DRAW_text0(pTopLine->apwszCells[0])) {
+          pTextBox->nExtraLineSpacingA = nTextWidth;
         }
       }
-      if (pTextBox->sListState.dwStyleFlags & 0x80) {
-        pDVar1 = pTextBox->sListState.pTopLine;
-        if (pDVar1) {
-          pTextBox->nExtraLineSpacingA += -2;
-          if (pTextBox->nExtraLineSpacingA < -nTextPixelWidth) {
-            pTextBox->nExtraLineSpacingA = 0;
-            pTextBox->sListState.pTopLine = pDVar1->pNext;
-          }
+    }
+    if (pTextBox->sListState.dwStyleFlags & 0x80) {
+      D2WinTextBoxLineStrc* pTopLine = pTextBox->sListState.pTopLine;
+      if (pTopLine) {
+        pTextBox->nExtraLineSpacingA -= 2;
+        if (pTextBox->nExtraLineSpacingA < -nLineHeight) {
+          pTextBox->nExtraLineSpacingA = 0;
+          pTextBox->sListState.pTopLine = pTopLine->pNext;
         }
       }
+    }
 
-      pCurLine = pTextBox->sListState.pTopLine;
-      nLineIndex = 0;
-      if (pCurLine) {
-        do {
-          for (nColIndex = 0; nColIndex < pTextBox->sListState.nColumnCount; nColIndex++) {
-            pCellText = pCurLine->apwszCells[nColIndex];
-            if (!pCellText) {
-              break;
-            }
-
-            nLineStride = pTextBox->sListState.nColumnCount;
-            nBaseX = pTextBox->sControl.dwSizeX;
-            pColWidth = nBaseX;
-            if (nColIndex < nLineStride - 1) {
-              pColWidth = pTextBox->sListState.anColumnX[nColIndex + 1];
-            }
-
-            iVar2 = pTextBox->sListState.anColumnX[nColIndex];
-            if (iVar2) {
-              nColDrawX = nUsableWidth2 + iVar2;
-              if (nColIndex + 1 < nLineStride) {
-                pColWidth = pTextBox->sListState.anColumnX[nColIndex + 1] - iVar2;
-              } else {
-                pColWidth = nBaseX - iVar2;
-              }
-
-              dwState = pTextBox->sListState.adwColumnFlags[nColIndex];
-              if (dwState & 2) {
-                nTextWidth = D2WinFont::DRAW_text0(pCellText);
-                nLineStride = (pColWidth - nTextWidth) / 2;
-                if (nLineStride < 0) {
-                  nLineStride = 0;
-                }
-
-                nColDrawX += nLineStride;
-              } else {
-                if (dwState & 0x10) {
-                  nLineStride = D2WinFont::DRAW_text0(pCellText);
-                  if (nLineStride < 0) {
-                    nLineStride = 0;
-                  }
-
-                  nColDrawX += pColWidth - nLineStride;
-                }
-              }
-            } else {
-              dwState = pTextBox->sListState.dwStyleFlags;
-              if (dwState & 2) {
-                nTextWidth = D2WinFont::DRAW_text0(pCurLine->apwszCells[0]);
-                nLineStride = (pTextBox->sControl.dwSizeX - nTextWidth) / 2;
-                if (nLineStride < 0) {
-                  nLineStride = 0;
-                }
-
-                nColDrawX = pTextBox->sControl.dwPosX + nLineStride;
-              } else {
-                nColDrawX = nUsableWidth2;
-                if (dwState & 0x10) {
-                  nLineStride = D2WinFont::DRAW_text0(pCurLine->apwszCells[0]);
-                  if (nLineStride < 0) {
-                    nLineStride = 0;
-                  }
-
-                  nColDrawX = pTextBox->sControl.dwPosX - nLineStride;
-                }
-              }
-            }
-
-            for (nLineStride = 0; nLineStride < (int)_countof(wszCellText); nLineStride++) {
-              wszCellText[nLineStride] = L'\0';
-            }
-
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszCellText, pCurLine->apwszCells[nColIndex]);
-            D2WINTEXTBOX_TruncateStringToFitWidth(pColWidth, wszCellText);
-            nLineStride = nCurY;
-            if (pTextBox->sListState.nSelectedLine == pTextBox->sListState.nTopLineIndex + nLineIndex && pTextBox->sListState.dwStyleFlags & 1) {
-              dwColor = pCurLine->nLineStyle != PALETTE_GOLD ? pCurLine->nLineStyle : 0;
-              if (!nColIndex) {
-                D2WinFont::D2WINFONT_DrawTextWithOffsetBackground(wszCellText, nColDrawX, nCurY, uFontHeight, (uint32_t)bVar3, DRAW_SOLID, dwColor);
-              } else {
-                D2WinFont::DRAW_text(wszCellText, nColDrawX, nLineStride, dwColor, 0);
-              }
-            } else {
-              dwState = pTextBox->sListState.dwStyleFlags;
-              if (dwState & 0x40) {
-                D2WinFont::D2WINFONT_DrawTickerText(pCurLine->apwszCells[nColIndex], nColDrawX, nCurY, pCurLine->nLineStyle, pTextBox->nExtraLineSpacingA, uFontHeight);
-              } else {
-                dwColor = pCurLine->nLineStyle;
-                if (dwState & 0x80) {
-                  nLineStride = pTextBox->nExtraLineSpacingA + nCurY;
-                }
-
-                D2WinFont::DRAW_text(wszCellText, nColDrawX, nLineStride, dwColor, 0);
-              }
-            }
-          }
-
-          if (!pCurLine->bIndent) {
-            nLineStride = pTextBox->nExtraLineSpacingC;
-          } else {
-            nLineStride = pTextBox->nExtraLineSpacingB;
-          }
-
-          nLineIndex++;
-          nCurY += nLineStride + nTextPixelWidth;
-          nRemainingHeight -= nLineStride + nTextPixelWidth;
-          pCurLine = pCurLine->pNext;
-          if (!pCurLine) {
+    D2WinTextBoxLineStrc* pCurLine = pTextBox->sListState.pTopLine;
+    int nLineIndex = 0;
+    if (pCurLine) {
+      do {
+        for (int nColIndex = 0; nColIndex < pTextBox->sListState.nColumnCount; nColIndex++) {
+          uint16_t* pCellText = pCurLine->apwszCells[nColIndex];
+          if (!pCellText) {
             break;
           }
-          if (!pCurLine->bIndent) {
-            nLineStride = pTextBox->nExtraLineSpacingC;
-          } else {
-            nLineStride = pTextBox->nExtraLineSpacingB;
-          }
-        } while (nRemainingHeight >= nLineStride + nTextPixelWidth);
-      }
 
-      D2WinFont::SetAndReturnLastFont(1);
-      return 1;
+          int nColWidth = pTextBox->sControl.dwSizeX;
+          if (nColIndex < pTextBox->sListState.nColumnCount - 1) {
+            nColWidth = pTextBox->sListState.anColumnX[nColIndex + 1];
+          }
+
+          int nColX = pTextBox->sListState.anColumnX[nColIndex];
+          int nDrawX;
+          if (nColX) {
+            nDrawX = nColX + nTextX;
+            if (nColIndex + 1 < pTextBox->sListState.nColumnCount) {
+              nColWidth = pTextBox->sListState.anColumnX[nColIndex + 1] - nColX;
+            } else {
+              nColWidth = pTextBox->sControl.dwSizeX - nColX;
+            }
+
+            if (pTextBox->sListState.adwColumnFlags[nColIndex] & 2) {
+              int nOffset = (nColWidth - D2WinFont::DRAW_text0(pCellText)) / 2;
+              if (nOffset < 0) {
+                nOffset = 0;
+              }
+              nDrawX += nOffset;
+            } else if (pTextBox->sListState.adwColumnFlags[nColIndex] & 0x10) {
+              int nCellWidth = D2WinFont::DRAW_text0(pCellText);
+              if (nCellWidth < 0) {
+                nCellWidth = 0;
+              }
+              nDrawX += nColWidth - nCellWidth;
+            }
+          } else if (pTextBox->sListState.dwStyleFlags & 2) {
+            int nOffset = (pTextBox->sControl.dwSizeX - D2WinFont::DRAW_text0(pCurLine->apwszCells[0])) / 2;
+            if (nOffset < 0) {
+              nOffset = 0;
+            }
+            nDrawX = pTextBox->sControl.dwPosX + nOffset;
+          } else if (pTextBox->sListState.dwStyleFlags & 0x10) {
+            int nCellWidth = D2WinFont::DRAW_text0(pCurLine->apwszCells[0]);
+            if (nCellWidth < 0) {
+              nCellWidth = 0;
+            }
+            nDrawX = pTextBox->sControl.dwPosX - nCellWidth;
+          } else {
+            nDrawX = nTextX;
+          }
+
+          uint16_t wszCellText[1024];
+          for (int i = 0; i < (int)_countof(wszCellText); i++) {
+            wszCellText[i] = L'\0';
+          }
+          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszCellText, pCurLine->apwszCells[nColIndex]);
+          D2WINTEXTBOX_TruncateStringToFitWidth(nColWidth, wszCellText);
+
+          if (pTextBox->sListState.nSelectedLine == pTextBox->sListState.nTopLineIndex + nLineIndex && (pTextBox->sListState.dwStyleFlags & 1)) {
+            GLOBALPALLETE nColor = pCurLine->nLineStyle != PALETTE_GOLD ? pCurLine->nLineStyle : 0;
+            if (!nColIndex) {
+              D2WinFont::D2WINFONT_DrawTextWithOffsetBackground(wszCellText, nDrawX, nCurY, nTextWidth, nHighlightColor, DRAW_SOLID, nColor);
+            } else {
+              D2WinFont::DRAW_text(wszCellText, nDrawX, nCurY, nColor, 0);
+            }
+          } else if (pTextBox->sListState.dwStyleFlags & 0x40) {
+            D2WinFont::D2WINFONT_DrawTickerText(pCurLine->apwszCells[nColIndex], nDrawX, nCurY, pCurLine->nLineStyle, pTextBox->nExtraLineSpacingA, nTextWidth);
+          } else if (pTextBox->sListState.dwStyleFlags & 0x80) {
+            D2WinFont::DRAW_text(wszCellText, nDrawX, nCurY + pTextBox->nExtraLineSpacingA, pCurLine->nLineStyle, 0);
+          } else {
+            D2WinFont::DRAW_text(wszCellText, nDrawX, nCurY, pCurLine->nLineStyle, 0);
+          }
+        }
+
+        int nLineStep = (!pCurLine->bIndent ? pTextBox->nExtraLineSpacingC : pTextBox->nExtraLineSpacingB) + nLineHeight;
+        nLineIndex++;
+        nCurY += nLineStep;
+        nRemainingHeight -= nLineStep;
+        pCurLine = pCurLine->pNext;
+      } while (pCurLine && nRemainingHeight >= (!pCurLine->bIndent ? pTextBox->nExtraLineSpacingC : pTextBox->nExtraLineSpacingB) + nLineHeight);
     }
+
+    D2WinFont::SetAndReturnLastFont(1);
+    return 1;
 }
 
 // 1.14d mac: 0004daf4 D2Win::Src::D2WinTextBox::Push

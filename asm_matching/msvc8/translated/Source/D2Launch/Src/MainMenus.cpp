@@ -7191,163 +7191,122 @@ void __stdcall UIMENU_MainMenu() {
 // @sourcefile .\Src\MainMenus.cpp
 // 1.14d mac: 002c5d5d
 BOOL __stdcall UIMENU_ShowTermsOfService() {
-    int32_t nLineWidth;
-    int nDstIndex;
-    int nSrcIndex;
-    char szLangAbbrev[124];
-    short int sStack554;
+    char szLangAbbrev[128];
     uint16_t wszLineBuffer[200];
     char szTosFileName[128];
-    DWORD nBytesRead;
-    int nCharCount;
-    char byCh;
-    uint16_t wch;
-    uint16_t* pwszText;
-    pwszText = 0;
     gbTermsOfServiceCancelled = 0;
     UIMENU_PleaseWaitWithWorkingCancelButton();
     D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation(szLangAbbrev, 2);
-    Storm::Source::SSTR::SStrCopy(szTosFileName, "tos-unicode_", 0x80);
-    Storm::Source::SSTR::SStrPack(szTosFileName, szLangAbbrev, 0x80);
-    Storm::Source::SSTR::SStrPack(szTosFileName, ".txt", 0x80);
-    int nLen;
-    nLen = (int)strlen(szTosFileName);
-    Launcher::gpBNetCallbacks->pfnInitiatePatchDownload((uint8_t*)szTosFileName, nLen);
+    Storm::Source::SSTR::SStrCopy(szTosFileName, "tos-unicode_", sizeof(szTosFileName));
+    Storm::Source::SSTR::SStrPack(szTosFileName, szLangAbbrev, sizeof(szTosFileName));
+    Storm::Source::SSTR::SStrPack(szTosFileName, ".txt", sizeof(szTosFileName));
+    Launcher::gpBNetCallbacks->pfnInitiatePatchDownload((uint8_t*)szTosFileName, strlen(szTosFileName));
     D2Win::Src::D2WinMain::MessagePump(MAINMENU_PollRevisionCheckPump);
     if (gbTermsOfServiceCancelled) {
       FORMS_DestroyList();
       return 0;
     }
 
-    BOOL bConnected;
-    bConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
-    if (!bConnected) {
-      pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
-      MAINMENU_ShowPopupDialog(pwszText, UIMENU_MainMenu, 1);
+    if (!Launcher::gpBNetCallbacks->pfnIsSocketConnected()) {
+      uint16_t* pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+      MAINMENU_ShowPopupDialog(pwszMessage, UIMENU_MainMenu, 1);
       return 0;
     }
 
     FORMS_DestroyList();
     UIMENU_BackgroundAndExpansionText();
     FORMS_CreateAnyFormFromListExEx(0x4d);
-    ::D2WinTextBox* pCtlTextBox;
-    pCtlTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListExEx(0x4e);
-    HANDLE hFile;
-    hFile = Fog::Source::SFile::thunk_CreateFileA(szTosFileName, 0x80000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
-    if (hFile == (HANDLE)-1) {
-      pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
-      MAINMENU_ShowPopupDialog(pwszText, UIMENU_MainMenu, 1);
+    ::D2WinTextBox* pCtlTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListExEx(0x4e);
+    HANDLE hFile = Fog::Source::SFile::thunk_CreateFileA(szTosFileName, 0x80000000, 0, nullptr, 3, 0x8000000, nullptr);
+    if (hFile == INVALID_HANDLE_VALUE) {
+      uint16_t* pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+      MAINMENU_ShowPopupDialog(pwszMessage, UIMENU_MainMenu, 1);
       return 0;
     }
 
-    DWORD nAllocSize;
-    nAllocSize = GetFileSize(hFile, (LPDWORD)0x0);
-    uint16_t* pFileBuffer;
-    pFileBuffer = (uint16_t*)D2_ALLOC_AT(nAllocSize, ".\\Src\\MainMenus.cpp", 0xc4d);
-    Fog::Source::SFile::thunk_ReadFile(hFile, pFileBuffer, nAllocSize, &nBytesRead, (LPOVERLAPPED)0x0);
+    DWORD nFileSize = GetFileSize(hFile, nullptr);
+    uint16_t* pFileBuffer = (uint16_t*)D2_ALLOC_AT(nFileSize, ".\\Src\\MainMenus.cpp", 0xc4d);
+    DWORD nBytesRead;
+    Fog::Source::SFile::thunk_ReadFile(hFile, pFileBuffer, nFileSize, &nBytesRead, nullptr);
     Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
     Fog::Source::SFile::thunk_DeleteFileA(szTosFileName);
-    uint16_t* pFileBufferSrc;
-    pFileBufferSrc = pFileBuffer;
-    if (nAllocSize == nBytesRead && nAllocSize > 2) {
-      if (*pFileBuffer == L'\xfeff') {
+    uint16_t* pwszText = 0;
+    int nCharCount;
+    if (nFileSize == nBytesRead && nFileSize > 2) {
+      if (*pFileBuffer == 0xfeff) {
         pwszText = pFileBuffer + 1;
-        nCharCount = nAllocSize - 2 >> 1;
-      } else if (*pFileBuffer == L'\xfffe') {
+        nCharCount = (nFileSize - 2) / 2;
+      } else if (*pFileBuffer == 0xfffe) {
         pwszText = pFileBuffer + 1;
-        nCharCount = nAllocSize - 2 >> 1;
+        nCharCount = (nFileSize - 2) / 2;
         CRYPTO_ByteSwap16Array(pwszText, nCharCount);
       } else {
-        pwszText = (uint16_t*)D2_ALLOC_AT(nAllocSize * sizeof(uint16_t) + 1, ".\\Src\\MainMenus.cpp", 0xc6b);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pwszText, (char*)pFileBufferSrc, nAllocSize);
-        D2_FREE_AT(pFileBufferSrc, ".\\Src\\MainMenus.cpp", 0xc6d);
+        pwszText = (uint16_t*)D2_ALLOC_AT(nFileSize * sizeof(uint16_t) + 1, ".\\Src\\MainMenus.cpp", 0xc6b);
+        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pwszText, (char*)pFileBuffer, nFileSize);
+        D2_FREE_AT(pFileBuffer, ".\\Src\\MainMenus.cpp", 0xc6d);
         pFileBuffer = pwszText;
-        nCharCount = nAllocSize;
+        nCharCount = nFileSize;
       }
     } else {
       nCharCount = 0;
     }
 
-    int nCharOffset;
-    nCharOffset = 0;
-    if (nCharCount <= 0) {
-      ::D2WinTextBox* pCtlAcceptBtn;
-      finish_tos_dialog:
-      D2_FREE_AT(pFileBuffer, ".\\Src\\MainMenus.cpp", 0xcb4);
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(pCtlTextBox, 0);
-      FORMS_CreateAnyFormFromListExEx(0x4f);
-      FORMS_CreateAnyFormFromListExEx(0x50);
-      pCtlAcceptBtn = (::D2WinTextBox*)FORMS_CreateAnyFormFromListExEx(0x51);
-      D2Win::Src::D2WinTextBox::SetText(pCtlAcceptBtn, D2Lang::StrTable::strtable::GetLocaleString(0x143c), 0, false, 0);
-      FORMS_CreateAnyFormFromListExEx(0x52);
-      FORMS_CreateAnyFormFromListExEx(0x53);
-      return 1;
-    }
-
-    while (true) {
-      nSrcIndex = nCharOffset;
+    int nLineStart = 0;
+    int nSrcIndex = 0;
+    while (nSrcIndex < nCharCount) {
       memset(wszLineBuffer, 0, sizeof(wszLineBuffer));
-      nDstIndex = 0;
+      int nDstIndex = 0;
       do {
         if (nSrcIndex >= nCharCount) {
           break;
         }
 
-        wch = pwszText[nSrcIndex];
+        uint16_t wch = pwszText[nSrcIndex];
         if (wch == L'\r' || wch == L'\n') {
           wszLineBuffer[nDstIndex] = L' ';
           nDstIndex = 200;
+          nSrcIndex++;
         } else if (wch != L'\t') {
-          wszLineBuffer[nDstIndex] = wch;
-          nDstIndex++;
+          wszLineBuffer[nDstIndex++] = wch;
+          nSrcIndex++;
         } else {
-          wszLineBuffer[nDstIndex] = L' ';
-          nDstIndex++;
+          nSrcIndex++;
+          wszLineBuffer[nDstIndex++] = L' ';
         }
 
-        nSrcIndex++;
-        nLineWidth = D2Win::Src::D2WinFont::DRAW_text0(wszLineBuffer);
-        if (nLineWidth > 0x21c) {
-          nLineWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLineBuffer);
-          if (nLineWidth <= 1) {
-            goto cut_line;
+        if (D2Win::Src::D2WinFont::DRAW_text0(wszLineBuffer) > 0x21c) {
+          int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLineBuffer);
+          while (nLength > 1 && !D2Lang::Unicode::UNISYS::UNICODE_CheckLineBreakPosition(pwszText + nLineStart, nLength)) {
+            nLength--;
           }
-
-          pFileBufferSrc = pwszText + nCharOffset;
-          goto find_break_point;
+          nSrcIndex = nLineStart + nLength;
+          wszLineBuffer[nLength] = L'\0';
+          if (nLength && wszLineBuffer[nLength - 1] == L' ') {
+            wszLineBuffer[nLength - 1] = L'\0';
+          }
+          break;
         }
       } while (nDstIndex < 200);
 
-      goto add_line;
-      while (--nLineWidth > 1) {
-        find_break_point:
-        bConnected = D2Lang::Unicode::UNISYS::UNICODE_CheckLineBreakPosition(pFileBufferSrc, nLineWidth);
-        if (bConnected) {
-          break;
-        }
-      }
-
-      cut_line:
-      nSrcIndex = nLineWidth + nCharOffset;
-      wszLineBuffer[nLineWidth] = L'\0';
-      if (nLineWidth && wszLineBuffer[nLineWidth - 1] == 0x20) {
-        wszLineBuffer[nLineWidth - 1] = 0;
-      }
-
-      add_line:
-      nLineWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLineBuffer);
-      for (nDstIndex = 0; nDstIndex < nLineWidth; nDstIndex++) {
-        if (wszLineBuffer[nDstIndex] != L' ') {
+      int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLineBuffer);
+      for (int i = 0; i < nLength; i++) {
+        if (wszLineBuffer[i] != L' ') {
           D2Win::Src::D2WinTextBox::SetText(pCtlTextBox, wszLineBuffer, 0, false, 0);
           break;
         }
       }
-
-      nCharOffset = nSrcIndex;
-      if (nSrcIndex >= nCharCount) {
-        goto finish_tos_dialog;
-      }
+      nLineStart = nSrcIndex;
     }
+
+    D2_FREE_AT(pFileBuffer, ".\\Src\\MainMenus.cpp", 0xcb4);
+    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(pCtlTextBox, 0);
+    FORMS_CreateAnyFormFromListExEx(0x4f);
+    FORMS_CreateAnyFormFromListExEx(0x50);
+    ::D2WinTextBox* pCtlAcceptBtn = (::D2WinTextBox*)FORMS_CreateAnyFormFromListExEx(0x51);
+    D2Win::Src::D2WinTextBox::SetText(pCtlAcceptBtn, D2Lang::StrTable::strtable::GetLocaleString(0x143c), 0, false, 0);
+    FORMS_CreateAnyFormFromListExEx(0x52);
+    FORMS_CreateAnyFormFromListExEx(0x53);
+    return 1;
 }
 
 // Edit-box change callback installed via D2WINEDITBOX_SetInputMode @004fdb00 into D2WinEditBox+0x26c (fpChangeCallback, fpD2WinEditBoxChange). Signature proven by RET 0x4 (1 stack arg, callee cleans) and MOV EAX,1.

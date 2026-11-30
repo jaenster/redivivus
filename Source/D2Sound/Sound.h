@@ -33,6 +33,8 @@ struct DSBCAPS {
 
 #endif // D2_MODULE_D2Sound
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Sound)
+#ifndef D2_DEFINED_DSBUFFERDESC
+#define D2_DEFINED_DSBUFFERDESC
 struct DSBUFFERDESC {
     /* 0x00 */ DWORD dwSize;
     /* 0x04 */ DWORD dwFlags;
@@ -40,6 +42,7 @@ struct DSBUFFERDESC {
     /* 0x0C */ DWORD dwReserved;
     /* 0x10 */ WAVEFORMATEX * lpwfxFormat;
 };
+#endif // D2_DEFINED_DSBUFFERDESC
 
 #endif // D2_MODULE_D2Sound
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)  // the Win32 SDK / CRT on Windows, Win32Mac.h on the Mac

@@ -28370,7 +28370,7 @@ export interface DSBCAPS {
     dwUnlockTransferRate: number;
     dwPlayCpuOverhead: number;
 }
-/** struct DSBUFFERDESC (Source/D2Sound/Sound.h). */
+/** struct DSBUFFERDESC (Source/D2Sound/DSoundInterfaces.h). */
 export interface DSBUFFERDESC {
     dwSize: number;
     dwFlags: number;

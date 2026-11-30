@@ -437,6 +437,24 @@ typedef tWAVEFORMATEX WAVEFORMATEX;
 typedef WAVEFORMATEX* LPWAVEFORMATEX;
 WIN32POSIX_SIZE(WAVEFORMATEX, 0x12, 0x12);
 
+// mmsystem.h: the 'fmt ' chunk of a PCM wave file, WAVEFORMAT plus the sample width (0x10 bytes).
+#pragma pack(push, 1)
+struct waveformat_tag {
+    WORD wFormatTag;
+    WORD nChannels;
+    DWORD nSamplesPerSec;
+    DWORD nAvgBytesPerSec;
+    WORD nBlockAlign;
+};
+typedef waveformat_tag WAVEFORMAT;
+struct pcmwaveformat_tag {
+    WAVEFORMAT wf;
+    WORD wBitsPerSample;
+};
+typedef pcmwaveformat_tag PCMWAVEFORMAT;
+#pragma pack(pop)
+WIN32POSIX_SIZE(PCMWAVEFORMAT, 0x10, 0x10);
+
 struct tagMSG {
     HWND hwnd;
     UINT message;

@@ -392,6 +392,24 @@ struct WAVEFORMATEX {
 #pragma pack(pop)
 WIN32MAC_LAYOUT(WAVEFORMATEX_size, sizeof(WAVEFORMATEX) == 0x12);
 
+// mmsystem.h: the 'fmt ' chunk of a PCM wave file, WAVEFORMAT plus the sample width (0x10 bytes).
+#pragma pack(push, 1)
+struct waveformat_tag {
+    WORD wFormatTag;
+    WORD nChannels;
+    DWORD nSamplesPerSec;
+    DWORD nAvgBytesPerSec;
+    WORD nBlockAlign;
+};
+typedef waveformat_tag WAVEFORMAT;
+struct pcmwaveformat_tag {
+    WAVEFORMAT wf;
+    WORD wBitsPerSample;
+};
+typedef pcmwaveformat_tag PCMWAVEFORMAT;
+#pragma pack(pop)
+WIN32MAC_LAYOUT(PCMWAVEFORMAT_size, sizeof(PCMWAVEFORMAT) == 0x10);
+
 struct _SYSTEM_INFO {
     DWORD dwOemId;                // 0x00
     DWORD dwPageSize;             // 0x04
