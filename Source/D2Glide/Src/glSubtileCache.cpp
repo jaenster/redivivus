@@ -309,41 +309,9 @@ void __fastcall GLSUBTILE_Destroy(GlSubtileCacheStrc * pCacheData, int pCache) {
 
 // Ensures cache has free capacity by allocating a node. If cache is full, evicts LRU entry first.
 int __fastcall GLSUBTILE_EnsureCapacity(GlSubtileCacheStrc * pCache) {
-    GlSubtileCacheNodeStrc* pEvictedNode;
-    GlSubtileCacheNodeStrc* pNextFree;
     int nNodeIndex = GLSUBTILE_AllocateNode(pCache);
     while (!nNodeIndex) {
-      if (pCache->nUsedCount) {
-        pEvictedNode = pCache->pActiveHead;
-        if (pEvictedNode) {
-          pNextFree = pEvictedNode->pNext;
-          pCache->pActiveHead = pNextFree;
-          if (pNextFree) {
-            pNextFree->pPrev = 0;
-          } else {
-            pCache->pActiveTail = 0;
-          }
-
-          GlSubtileCacheNodeStrc** ppLink = &pEvictedNode->pNext;
-          ppLink[0] = 0;
-          ppLink[1] = 0;
-          if (pEvictedNode->pSubTile) {
-            pEvictedNode->pSubTile->nTextureCacheIndex = 0;
-            pEvictedNode->pSubTile = 0;
-          }
-          if (!pCache->pFreeHead) {
-            pCache->pFreeHead = pEvictedNode;
-          } else {
-            pCache->pFreeTail->pNext = pEvictedNode;
-            pEvictedNode->pPrev = pCache->pFreeTail;
-          }
-
-          pCache->pFreeTail = pEvictedNode;
-        }
-
-        pCache->nUsedCount--;
-      }
-
+      GLSUBTILE_EvictLRUInline(pCache);
       nNodeIndex = GLSUBTILE_AllocateNode(pCache);
     }
 
