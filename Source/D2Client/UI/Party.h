@@ -41,7 +41,6 @@ BOOL __stdcall UI_CheckMouseInRectangle(int32_t nX, int32_t nY, int32_t nWidth, 
 int32_t __fastcall UI_CalculateCenteredTextXPosition(uint16_t nLocaleId, int32_t nCenterX);
 void __stdcall DRAW_UI_PartyWindow_II();
 void __stdcall UI_HandlePartyButtonTooltips();
-uint32_t ClickParty_II(int32_t eButtonType, struct D2RosterStrc * pRoster);
 void __stdcall INPUT_PartyScreenLeftClick(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall INPUT_PartyScreenMouseUp(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall LoadPartyDC6();

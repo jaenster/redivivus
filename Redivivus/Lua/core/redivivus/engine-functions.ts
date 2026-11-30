@@ -3173,7 +3173,7 @@ export interface NS_D2Client_UI_Hireables<T extends Tier> {
     readonly "HIREABLE_IsNotInMercPurchaseMode": EngineFunction<(this: void) => number>;
     readonly "HIRELING_DrawGenericPetIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, pnX: P<T, "int"> | undefined, pnYToggle: P<T, "int"> | undefined, nPetType: number, pnY: P<T, "int"> | undefined) => number>;
     readonly "HIRELING_DrawPetIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: P<T, "int"> | undefined, pnYToggle: P<T, "int"> | undefined, nPetType: number, nY: P<T, "int"> | undefined) => number>;
-    readonly "HIRELING_DrawPortraitIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, pnYToggle: P<T, "int"> | undefined, pnY: P<T, "int"> | undefined, pnX: P<T, "int"> | undefined) => number>;
+    readonly "HIRELING_DrawPortraitIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, pnYToggle: P<T, "int"> | undefined, pnX: P<T, "int"> | undefined, pnY: P<T, "int"> | undefined) => number>;
     readonly "HIRELING_DrawSummonIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, nY: P<T, "int32_t"> | undefined, pnYToggle: P<T, "int"> | undefined, nSkillId: number, nX: P<T, "int32_t"> | undefined) => number>;
     readonly "INPUT_HireableHireClick": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INPUT_HireableInteract": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
@@ -3184,7 +3184,7 @@ export interface NS_D2Client_UI_Hireables<T extends Tier> {
     readonly "UI_DrawHireableIcons": EngineFunction<(this: void) => void>;
     readonly "UI_DrawHirelingNameFromString": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nX: number, nY: number) => void>;
     readonly "UI_DrawHirelingNameFromUnit": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: number, nY: number) => void>;
-    readonly "UI_DrawPartyMembersHirelingIcons": EngineFunction<(this: void, pnY: P<T, "int"> | undefined, pnYOffset: P<T, "int"> | undefined, pnX: P<T, "int"> | undefined, pUnit: U<T> | undefined) => number>;
+    readonly "UI_DrawPartyMembersHirelingIcons": EngineFunction<(this: void, pnY: P<T, "int"> | undefined, pnYOffset: P<T, "int"> | undefined, pUnit: U<T> | undefined, pnX: P<T, "int"> | undefined) => number>;
     readonly "UI_DrawSummonCount": EngineFunction<(this: void, nSummonCount: number, nDrawPositionX: number) => void>;
     readonly "UI_HandleHirelingTooltipHoverTimer": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "UI_InitializeHirelingIconsUI": EngineFunction<(this: void) => void>;
@@ -3524,7 +3524,7 @@ export interface NS_D2Client_UI_Panel<T extends Tier> {
 }
 export interface NS_D2Client_UI_Party<T extends Tier> {
     readonly "AllocUiPartyFromRoster": EngineFunction<(this: void, pRoster: P<T, "D2RosterStrc"> | undefined, nPositionY: number) => void>;
-    readonly "ClickParty_II": EngineFunction<(this: void, eButtonType: number, pRoster: P<T, "D2RosterStrc"> | undefined) => number>;
+    readonly "ClickParty_II": EngineFunction<(this: void, pRoster: P<T, "D2RosterStrc"> | undefined, eButtonType: number) => number>;
     readonly "DRAW_UI_PartyWindow": EngineFunction<(this: void) => void>;
     readonly "DRAW_UI_PartyWindow_II": EngineFunction<(this: void) => void>;
     readonly "FreeAllUiParty": EngineFunction<(this: void) => void>;

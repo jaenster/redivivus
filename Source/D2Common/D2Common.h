@@ -6910,7 +6910,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2PetTypeTxt {
     /* 0x08 */ short group;
     /* 0x0A */ short basemax;
     /* 0x0C */ uint16_t name;
-    /* 0x0E */ char icontype;
+    /* 0x0E */ uint8_t icontype;
     /* 0x0F */ char baseicon[32];
     /* 0x2F */ char micon[4][32];
     /* 0xAF */ uint8_t field_0xaf;

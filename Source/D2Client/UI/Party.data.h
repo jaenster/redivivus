@@ -24,5 +24,4 @@ extern DC6 * pMenu_partybuttons;
 extern DC6 * pMenu_partyboxes;
 extern DC6 * pPanel_inv_goldbtn;
 extern DC6 * pMenu_partybar;
-extern uint8_t cRed;
 } // namespace D2Client::UI::Party

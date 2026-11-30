@@ -23739,34 +23739,6 @@ export interface D2PetStrc {
     pPetData: D2PetDataStrc;
     pNext: Pointer<"D2PetStrc">;
 }
-/** struct D2PetTypeTxt (Source/D2Common/D2Common.h). */
-export interface D2PetTypeTxt {
-    petType: number;
-    warp: number;
-    range: number;
-    partysend: number;
-    unsummon: number;
-    automap: number;
-    drawhp: number;
-    aFlagBytes: CArray<number>;
-    field_0x5: number;
-    field_0x6: number;
-    field_0x7: number;
-    group: number;
-    basemax: number;
-    name: number;
-    icontype: number;
-    baseicon: CArray<number>;
-    micon: CArray<CArray<number>>;
-    field_0xaf: number;
-    field_0xb0: number;
-    field_0xb1: number;
-    mclass: CArray<number>;
-    field_0xba: number;
-    field_0xbb: number;
-    nSkillIndexCounter: number;
-    nSkillId: CArray<number>;
-}
 /** struct D2PickableStrc (Source/globals/globals.h). */
 export interface D2PickableStrc {
     eQuestId: number;
@@ -30555,7 +30527,6 @@ export interface EngineRecords {
     D2PetDataStrc: D2PetDataStrc;
     D2PetListStrc: D2PetListStrc;
     D2PetStrc: D2PetStrc;
-    D2PetTypeTxt: D2PetTypeTxt;
     D2PickableStrc: D2PickableStrc;
     D2PlayerBasicsData: D2PlayerBasicsData;
     D2PlayerClassTxt: D2PlayerClassTxt;

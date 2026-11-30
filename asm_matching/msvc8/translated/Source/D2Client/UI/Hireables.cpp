@@ -650,91 +650,86 @@ static void __stdcall UI_DrawHirelingNameFromUnit(D2UnitStrc * pUnit, int32_t nX
     DrawHirelingName(nX, nY, 0, wszName);
 }
 
-static BOOL __stdcall UI_DrawPartyMembersHirelingIcons(int * pnY, int * pnYOffset, int * pnX, D2UnitStrc * pUnit) {
-    D2RosterStrc* pRoster;
-    uint32_t nRosterGUID;
-    int32_t nRosterCharClass;
-    DC6* pClassIcon;
-    int nX;
-    D2GfxDataStrc sGfxData;
-    uint32_t nPlayerGUID;
-    int nIconDrawX;
-    bool bDrewAny = false;
+static BOOL __stdcall UI_DrawPartyMembersHirelingIcons(int * pnY, int * pnYOffset, D2UnitStrc * pUnit, int * pnX) {
+    BOOL bDrewAny = 0;
     uint16_t nPartyId = UNIT::CUnit::GetPlayerUnitPartyId(pUnit);
+    uint32_t nPlayerGUID;
+    uint32_t nRosterGUID;
     if (!pUnit) {
       nPlayerGUID = -1;
     } else {
       nPlayerGUID = pUnit->nUnitGUID;
     }
+
     if (nPartyId != 0xffff && !gnHireDisplayMode) {
-      uint16_t nRosterPartyId;
-      pRoster = GAME::Roster::GetNextRosterPlayer(nullptr);
-      if (pRoster) {
-        for (; pRoster; pRoster = GAME::Roster::GetNextRosterPlayer(pRoster)) {
-          nRosterPartyId = GAME::Roster::GetRosterPartyId(pRoster);
-          if (nPartyId == nRosterPartyId) {
-            nRosterGUID = GAME::Roster::GetRosterGUID(pRoster);
-            if (nRosterGUID != nPlayerGUID) {
-              nRosterCharClass = GAME::Roster::GetRosterCharType(pRoster);
-              switch (nRosterCharClass) {
-                case 0:
-                  pClassIcon = ClassIcons[0];
-                break;
-                case 1:
-                  pClassIcon = ClassIcons[1];
-                break;
-                case 4:
-                  pClassIcon = ClassIcons[2];
-                break;
-                case 3:
-                  pClassIcon = ClassIcons[3];
-                break;
-                case 2:
-                  pClassIcon = ClassIcons[4];
-                break;
-                case 6:
-                  pClassIcon = ClassIcons[5];
-                break;
-                default:
-                  continue;
-                case 5:
-                  pClassIcon = ClassIcons[6];
-                break;
-              }
-
-              if (pClassIcon) {
-                DrawHealthBar(nRosterGUID, 0, *pnX);
-                nIconDrawX = *pnY;
-                nX = *pnX;
-                UI_DrawHirelingNameFromString(GAME::Roster::GetRosterName(pRoster), nX, nIconDrawX);
-                if (*pnYOffset) {
-                  *pnY -= *pnYOffset;
-                  *pnYOffset = 0;
-                } else {
-                  *pnYOffset = 10;
-                  *pnY += 10;
-                }
-
-                memset(&sGfxData, 0, sizeof(sGfxData));
-                sGfxData.pDC6 = pClassIcon;
-                D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnX, 0x3c, -1, DRAW_TRANSPARENT, nullptr);
-                *pnX += 0x38;
-                bDrewAny = true;
-              }
-            }
-          }
+      for (D2RosterStrc* pRoster = GAME::Roster::GetNextRosterPlayer(nullptr); pRoster; pRoster = GAME::Roster::GetNextRosterPlayer(pRoster)) {
+        if (nPartyId != GAME::Roster::GetRosterPartyId(pRoster)) {
+          continue;
         }
 
-        if (bDrewAny) {
-          return 1;
+        nRosterGUID = GAME::Roster::GetRosterGUID(pRoster);
+        if (nRosterGUID == nPlayerGUID) {
+          continue;
         }
+
+        DC6* pClassIcon;
+        switch (GAME::Roster::GetRosterCharType(pRoster)) {
+          case 0:
+            pClassIcon = ClassIcons[0];
+            break;
+          case 1:
+            pClassIcon = ClassIcons[1];
+            break;
+          case 4:
+            pClassIcon = ClassIcons[2];
+            break;
+          case 3:
+            pClassIcon = ClassIcons[3];
+            break;
+          case 2:
+            pClassIcon = ClassIcons[4];
+            break;
+          case 6:
+            pClassIcon = ClassIcons[5];
+            break;
+          case 5:
+            pClassIcon = ClassIcons[6];
+            break;
+          default:
+            continue;
+        }
+
+        if (!pClassIcon) {
+          continue;
+        }
+
+        DrawHealthBar(nRosterGUID, 0, *pnX);
+        UI_DrawHirelingNameFromString(GAME::Roster::GetRosterName(pRoster), *pnX, *pnY);
+        if (*pnYOffset) {
+          *pnY -= *pnYOffset;
+          *pnYOffset = 0;
+        } else {
+          *pnYOffset = 10;
+          *pnY += 10;
+        }
+
+        D2GfxDataStrc sGfxData;
+        memset(&sGfxData, 0, sizeof(sGfxData));
+        sGfxData.pDC6 = pClassIcon;
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnX, 0x3c, -1, DRAW_TRANSPARENT, nullptr);
+        *pnX += 0x38;
+        bDrewAny = 1;
+      }
+
+      if (bDrewAny) {
+        return 1;
       }
     }
 
     return 0;
 }
 
-static BOOL __stdcall HIRELING_DrawPortraitIcon(D2UnitStrc * pUnit, int * pnYToggle, int * pnY, int * pnX) {
+static BOOL __stdcall HIRELING_DrawPortraitIcon(D2UnitStrc * pUnit, int * pnYToggle, int * pnX, int * pnY) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     int32_t nRosterGUID;
@@ -755,23 +750,16 @@ static BOOL __stdcall HIRELING_DrawPortraitIcon(D2UnitStrc * pUnit, int * pnYTog
 
     gnHireIconDrawX = *pnX;
     gnHireIconDrawY = *pnY;
-    if (gnHireIconHoverY && gnHireIconHoverIndex) {
-      DWORD dwNow;
-      dwNow = GetTickCount();
-      if (dwNow - gnHireIconHoverIndex >= 700) {
-        gnHireIconHoverX = 1;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnX, 0x3c, -1, DRAW_LIGHTERSOLID, nullptr);
-        *pnX += 0x38;
-        return 1;
-      }
-    }
-    if (gnHireIconHoverX) {
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnX, 0x3c, -1, DRAW_LIGHTERSOLID, nullptr);
-      *pnX += 0x38;
-      return 1;
+    if (gnHireIconHoverY && gnHireIconHoverIndex && GetTickCount() - gnHireIconHoverIndex >= 700) {
+      gnHireIconHoverX = 1;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnX, 0x3c, -1, DRAW_TRANSPARENT, nullptr);
+    if (gnHireIconHoverX) {
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnX, 0x3c, -1, DRAW_LIGHTERSOLID, nullptr);
+    } else {
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnX, 0x3c, -1, DRAW_TRANSPARENT, nullptr);
+    }
+
     *pnX += 0x38;
     return 1;
 }
@@ -865,107 +853,62 @@ static BOOL __stdcall HIRELING_DrawGenericPetIcon(D2UnitStrc * pUnit, int * pnX,
 
 // 1.14d mac: 000a9070
 void __stdcall UI_DrawHireableIcons() {
-    BOOL bResult;
-    char* pPetTypeRow;
-    DWORD bMercInvFlagChanged;
-    uint16_t wszTooltip[256];
-    int nPetTypeTxtOffset;
-    int nCursorX;
-    int nYToggle;
-    int nCursorY;
-    BOOL bAnyDrawn;
-    uint8_t nPetIconKind;
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
-    nCursorX = 0x48;
-    nYToggle = 0;
-    nCursorY = 0xf;
-    D2UnitStrc* pPlayerSaved = pPlayer;
-    uint32_t nPetTypeIdx = Path::DRAW_GetTypeOfBorder();
-    if (nPetTypeIdx == 3 || nPetTypeIdx == 2 || (bResult = ui::GetUIFlag(UI_ESCMENU) , bResult != 0) || (bResult = ui::GetUIFlag(UI_CONFIG) , bResult || gnHireDisplayMode == 2)) {
+    int nY = 0x48;
+    int nYToggle = 0;
+    int nX = 0xf;
+    uint32_t nBorderType = Path::DRAW_GetTypeOfBorder();
+    if (nBorderType != 3 && nBorderType != 2 && !ui::GetUIFlag(UI_ESCMENU) && !ui::GetUIFlag(UI_CONFIG) && gnHireDisplayMode != 2) {
+      if (GAME::Game::CLIENT_CheckExpansion() && !ui::GetUIFlag(UI_HIREICONS) && gnHireDisplayMode != 2 && GAME::RosterPets::GetRosterPetGUID(pPlayer, 7, 0) != -1) {
+        ui::SetUIFlag(UI_HIREICONS, UI_SET, 0);
+      }
+
+      BOOL bAnyDrawn = UI_DrawPartyMembersHirelingIcons(&nY, &nYToggle, pPlayer, &nX);
+      bAnyDrawn |= HIRELING_DrawPortraitIcon(pPlayer, &nYToggle, &nX, &nY);
+      for (int nPetType = 0; nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize; ++nPetType) {
+        D2PetTypeTxt* pPetTypeTxt = nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nPetType] : nullptr;
+        if (!pPetTypeTxt) {
+          continue;
+        }
+
+        switch (pPetTypeTxt->icontype) {
+          case 1:
+            bAnyDrawn |= HIRELING_DrawPetIcon(pPlayer, &nX, &nYToggle, nPetType, &nY);
+            break;
+          case 2:
+            bAnyDrawn |= HIRELING_DrawSummonIcon(pPlayer, &nY, &nYToggle, nPetType, &nX);
+            break;
+          case 3:
+            bAnyDrawn |= HIRELING_DrawGenericPetIcon(pPlayer, &nX, &nYToggle, nPetType, &nY);
+            break;
+        }
+      }
+
+      if (!bAnyDrawn) {
+        ui::SetUIFlag(UI_HIREABLES, UI_RESET, 0);
+      }
+
+      if (gbHireIconsVisible && !ui::GetUIFlag(UI_MERCINV) && ui::SetUIFlag(UI_MERCINV, UI_SET, 0)) {
+        Storm::Source::SReg::SRegSaveValue("Diablo II", "PopupHireling", 0, 1);
+        gbHireIconsVisible = 0;
+      }
+
+      if (gnHireIconHoverY && gnHireIconHoverX) {
+        uint16_t wszTooltip[0x100];
+        Fog::File::CONTAINER_InitializeBuffer(wszTooltip, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        wszTooltip[0] = L'\0';
+        uint16_t* pwszSuffix = D2Lang::StrTable::strtable::GetLocaleString(0x58a2);
+        uint16_t* pwszFormat = D2Lang::StrTable::strtable::GetLocaleString(0x58a3);
+        uint16_t* pwszMiddle = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszTooltip, pwszFormat, CmdTbl::CMD_GetKeyDescForCommand(0x36, 1));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, pwszMiddle);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, pwszSuffix);
+        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, gnHireIconDrawX, gnHireIconDrawY + 0x24, 0, 0);
+      }
+    } else {
       gnHireIconHoverX = 0;
       gnHireIconHoverY = 0;
-      return;
     }
-
-    bResult = GAME::Game::CLIENT_CheckExpansion();
-    if (bResult) {
-      int32_t nMercGUID;
-      bResult = ui::GetUIFlag(UI_HIREICONS);
-      if (!bResult && gnHireDisplayMode != 2) {
-        nMercGUID = GAME::RosterPets::GetRosterPetGUID(pPlayer, 7, 0);
-        if (nMercGUID != -1) {
-          ui::SetUIFlag(UI_HIREICONS, UI_SET, 0);
-        }
-      }
-    }
-
-    uint32_t bAnyIconDrawn = UI_DrawPartyMembersHirelingIcons(&nCursorX, &nYToggle, &nCursorY, pPlayer);
-    bAnyDrawn = bAnyIconDrawn | HIRELING_DrawPortraitIcon(pPlayer, &nYToggle, &nCursorX, &nCursorY);
-    int nPetTypeCount = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
-    nPetTypeIdx = 0;
-    if (nPetTypeCount > 0) {
-      for (nPetTypeTxtOffset = 0; (int)nPetTypeIdx < nPetTypeCount; nPetTypeCount = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize , nPetTypeTxtOffset += 0xe0 , nPetTypeIdx++) {
-        if ((int)nPetTypeIdx >= 0 && (int)nPetTypeIdx < nPetTypeCount) {
-          pPetTypeRow = D2Common::ITEMS::Items::sgptDataTable->pTxtPetType->baseicon + nPetTypeTxtOffset - 0xf;
-          if (pPetTypeRow) {
-            nPetIconKind = (uint8_t)pPetTypeRow[0xe];
-            switch (nPetIconKind) {
-              case '\x01':
-                {
-                  bAnyIconDrawn = HIRELING_DrawPetIcon(pPlayerSaved, &nCursorY, &nYToggle, nPetTypeIdx, &nCursorX);
-                  break;
-                }
-              case '\x02':
-                {
-                  bAnyIconDrawn = HIRELING_DrawSummonIcon(pPlayerSaved, &nCursorX, &nYToggle, nPetTypeIdx, &nCursorY);
-                  break;
-                }
-              default:
-                {
-                  continue;
-                }
-              case '\x03':
-                {
-                  bAnyIconDrawn = HIRELING_DrawGenericPetIcon(pPlayerSaved, &nCursorY, &nYToggle, nPetTypeIdx, &nCursorX);
-                  break;
-                }
-            }
-
-            bAnyDrawn |= bAnyIconDrawn;
-          }
-        }
-      }
-    }
-    if (!bAnyDrawn) {
-      ui::SetUIFlag(UI_HIREABLES, UI_RESET, 0);
-    }
-    if (gbHireIconsVisible != '\0') {
-      bResult = ui::GetUIFlag(UI_MERCINV);
-      if (!bResult) {
-        bMercInvFlagChanged = ui::SetUIFlag(UI_MERCINV, UI_SET, 0);
-        if (bMercInvFlagChanged) {
-          Storm::Source::SReg::SRegSaveValue("Diablo II", "PopupHireling", 0, 1);
-          gbHireIconsVisible = '\0';
-        }
-      }
-    }
-    if (!gnHireIconHoverY) {
-      return;
-    }
-    if (!gnHireIconHoverX) {
-      return;
-    }
-
-    Fog::File::CONTAINER_InitializeBuffer(wszTooltip, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    wszTooltip[0] = L'\0';
-    uint16_t* pwszStr1 = D2Lang::StrTable::strtable::GetLocaleString(0x58a2);
-    uint16_t* pwszStr2 = D2Lang::StrTable::strtable::GetLocaleString(0x58a3);
-    uint16_t* pwszStr3 = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    uint16_t* pwszKeyDesc = CmdTbl::CMD_GetKeyDescForCommand(0x36, 1);
-    D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszTooltip, pwszStr2, pwszKeyDesc);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, pwszStr3);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, pwszStr1);
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, gnHireIconDrawX, gnHireIconDrawY + 0x24, 0, 0);
 }
 
 }}} // namespace D2Client::UI::Hireables
