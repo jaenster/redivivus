@@ -1129,7 +1129,7 @@ start	end	name	tu	symbol	method	detail
 00425850	00425d8b	Storm::Source::SSignature::Sha1_Pump	Source/Storm/Source/SSignature	?Sha1_Pump@SSignature@Source@Storm@@YIXPAIPAE@Z	sourcemap	sourcemap SSignature.cpp.map
 00425d90	00425dc1	Storm::Source::SSignature::Sha1_Initialize	Source/Storm/Source/SSignature	?Sha1_Initialize@SSignature@Source@Storm@@YIXPAUD2Sha1ContextStrc@@@Z	sourcemap	sourcemap SSignature.cpp.map
 00425dd0	00425e75	Storm::Source::SSignature::Sha1_Append	Source/Storm/Source/SSignature	?Sha1_Append@SSignature@Source@Storm@@YIXPAUD2Sha1ContextStrc@@HPAEI@Z	sourcemap	sourcemap SSignature.cpp.map
-00425e80	00425ed5	Storm::Source::SSignature::SSIG_StoreBigEndian64	Source/Storm/Source/SSignature	?SSIG_StoreBigEndian64@SSignature@Source@Storm@@YIIPAEHII@Z	sourcemap	sourcemap SSignature.cpp.map
+00425e80	00425ed5	Storm::Source::SSignature::SSIG_StoreBigEndian64	Source/Storm/Source/SSignature	?SSIG_StoreBigEndian64@SSignature@Source@Storm@@YIXPAEH_K@Z	sourcemap	sourcemap SSignature.cpp.map
 00425ee0	00425ef5	Storm::Source::SSignature::Unreferenced_00425ee0	Source/Storm/Source/SSignature	?Unreferenced_00425ee0@SSignature@Source@Storm@@YIXHPAE@Z	sourcemap	sourcemap SSignature.cpp.map
 00425f00	00425fd3	Storm::Source::SSignature::Sha1_Finalize	Source/Storm/Source/SSignature	?Sha1_Finalize@SSignature@Source@Storm@@YIHPAUD2Sha1ContextStrc@@HPAE@Z	sourcemap	sourcemap SSignature.cpp.map
 00425fe0	00426007	Storm::Source::SSignature::SSIGNATURE_RsaPowMod	Source/Storm/Source/SSignature	?SSIGNATURE_RsaPowMod@SSignature@Source@Storm@@YIPAPAUBigData@@PAPAU4@H000@Z	sourcemap	sourcemap SSignature.cpp.map

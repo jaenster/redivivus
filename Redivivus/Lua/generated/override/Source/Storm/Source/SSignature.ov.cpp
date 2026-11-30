@@ -55,7 +55,7 @@ D2LUA_OV_CHECK("Storm.Source.SSignature.SHA1_Round4", ::Storm::Source::SSignatur
 D2LUA_OV_CHECK("Storm.Source.SSignature.Unreferenced_00425830", ::Storm::Source::SSignature::d2lua_ov_14401, "npp");
 D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Pump", ::Storm::Source::SSignature::d2lua_ov_14402, "vpp");
 D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Append", ::Storm::Source::SSignature::d2lua_ov_14403, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_StoreBigEndian64", ::Storm::Source::SSignature::d2lua_ov_14404, "npnn");
+D2LUA_OV_CHECK("Storm.Source.SSignature.SSIG_StoreBigEndian64", ::Storm::Source::SSignature::d2lua_ov_14404, "vpn");
 D2LUA_OV_CHECK("Storm.Source.SSignature.Unreferenced_00425ee0", ::Storm::Source::SSignature::d2lua_ov_14405, "vnp");
 D2LUA_OV_CHECK("Storm.Source.SSignature.Sha1_Finalize", ::Storm::Source::SSignature::d2lua_ov_14406, "npp");
 D2LUA_OV_CHECK("Storm.Source.SSignature.SSIGNATURE_RsaPowMod", ::Storm::Source::SSignature::d2lua_ov_14407, "ppppp");
@@ -87,7 +87,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14401, "Storm.Source.SSignature.Unreferenced_00425830", ::Storm::Source::SSignature::d2lua_ov_14401, 6, "npp", "uint32_t|uint8_t"),
     D2LUA_OV(14402, "Storm.Source.SSignature.Sha1_Pump", ::Storm::Source::SSignature::d2lua_ov_14402, 6, "vpp", "uint32_t|uint8_t"),
     D2LUA_OV(14403, "Storm.Source.SSignature.Sha1_Append", ::Storm::Source::SSignature::d2lua_ov_14403, 6, "vppn", "D2Sha1ContextStrc|uint8_t"),
-    D2LUA_OV(14404, "Storm.Source.SSignature.SSIG_StoreBigEndian64", ::Storm::Source::SSignature::d2lua_ov_14404, 6, "npnn", "uint8_t"),
+    D2LUA_OV(14404, "Storm.Source.SSignature.SSIG_StoreBigEndian64", ::Storm::Source::SSignature::d2lua_ov_14404, 6, "vpn", "uint8_t"),
     D2LUA_OV(14405, "Storm.Source.SSignature.Unreferenced_00425ee0", ::Storm::Source::SSignature::d2lua_ov_14405, 6, "vnp", "uint8_t"),
     D2LUA_OV(14406, "Storm.Source.SSignature.Sha1_Finalize", ::Storm::Source::SSignature::d2lua_ov_14406, 6, "npp", "D2Sha1ContextStrc|uint8_t"),
     D2LUA_OV(14407, "Storm.Source.SSignature.SSIGNATURE_RsaPowMod", ::Storm::Source::SSignature::d2lua_ov_14407, 6, "ppppp", "BigData|BigData|BigData|BigData|BigData"),
