@@ -9,6 +9,7 @@
 #include "Source/D2Common/Skills/Skills.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
+#include "Source/D2Common/Items/ItemMods.inline.h"
 
 #ifndef RECON_FPTD_fpProperties
 #define RECON_FPTD_fpProperties
@@ -1805,12 +1806,7 @@ void __stdcall ITEMMOD_RollGemRuneType(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0016be52
 D2ItemsTxt * __fastcall Unreferenced_0065e9b0(D2UnitStrc * pUnit, D2UnitStrc * pFallback) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM) {
-      int nClassId = pUnit->nClassId;
-      return DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-    }
-
-    return DATATBLS::ItemTbls::TXT_Items_GetLine(!pFallback ? -1 : pFallback->nClassId);
+    return Unreferenced_0065e9b0Inline(pUnit, pFallback);
 }
 
 // Rolls a random integer in [nMin, nParam] using the item's seed (via GetItemSeed for UNIT_ITEM, pUnit->sSeed otherwise). If min==max returns min with no RNG call. Returns the rolled value in EAX.
@@ -1943,21 +1939,14 @@ uint32_t __fastcall ITEMPROP_AddStat_PreserveRolledValue(uint32_t nType, D2UnitS
 // Item property handler that adds minimum damage stats to an item. Rolls nParam12 if zero (via ITEMMOD_RollRandomValue). For weapons with both one-hand and two-hand entries, writes stat 0x15 (MinDamage) and 0x17 (2HandMinDamage) respectively, clamping so base+roll >= 1. For throwable weapons also writes stat 0x9F (MinMissileDamage). Returns the rolled value.
 // 1.14d mac: 0016c492
 uint32_t __fastcall ITEMPROP_AddMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
-    uint32_t nClassId;
-    uint8_t byBaseDam;
     if (!pProperty) {
       return 0;
     }
     if ((pUnit2 ? pUnit2->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
       return 0;
     }
-    if (!pUnit || pUnit->eUnitType != UNIT_ITEM) {
-      nClassId = pUnit2->nClassId;
-    } else {
-      nClassId = pUnit->nClassId;
-    }
 
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+    D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0Inline(pUnit, pUnit2);
     if (!pItemsTxt) {
       return 0;
     }
@@ -1965,46 +1954,37 @@ uint32_t __fastcall ITEMPROP_AddMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2
       nRolledValue = ITEMMOD_RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
     }
 
-    nClassId = Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon);
-    if (!nClassId || pItemsTxt->nMinDam != '\0' || pItemsTxt->n2HandMinDam == '\0') {
-      byBaseDam = pItemsTxt->nMinDam;
-      nClassId = nRolledValue;
-      if (byBaseDam > 0 && (int)(byBaseDam + nRolledValue) <= 0) {
-        nClassId = 1 - byBaseDam;
+    int32_t nValue;
+    if (!Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon) || pItemsTxt->nMinDam || !pItemsTxt->n2HandMinDam) {
+      nValue = nRolledValue;
+      if (pItemsTxt->nMinDam > 0 && (int)(pItemsTxt->nMinDam + nRolledValue) <= 0) {
+        nValue = 1 - pItemsTxt->nMinDam;
       }
-      if (nClassId) {
-        ITEMMOD_AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, 0x15, 0, nClassId, nState);
-      }
-    }
-
-    nClassId = Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon);
-    if (!nClassId || pItemsTxt->n2HandMinDam != '\0' || pItemsTxt->nMinDam == '\0') {
-      byBaseDam = pItemsTxt->n2HandMinDam;
-      nClassId = nRolledValue;
-      if (byBaseDam > 0 && (int)(byBaseDam + nRolledValue) <= 0) {
-        nClassId = 1 - byBaseDam;
-      }
-      if (nClassId) {
-        ITEMMOD_AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, 0x17, 0, nClassId, nState);
+      if (nValue) {
+        ITEMMOD_AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, UNITSTAT_mindamage, 0, nValue, nState);
       }
     }
 
-    nClassId = Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon);
-    if (nClassId) {
-      int32_t iVar1;
-      iVar1 = Items::ITEM_GetTxtItemTypes_throwable(pUnit2);
-      if (!iVar1) {
-        return nRolledValue;
+    if (!Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon) || pItemsTxt->n2HandMinDam || !pItemsTxt->nMinDam) {
+      nValue = nRolledValue;
+      if (pItemsTxt->n2HandMinDam > 0 && (int)(pItemsTxt->n2HandMinDam + nRolledValue) <= 0) {
+        nValue = 1 - pItemsTxt->n2HandMinDam;
+      }
+      if (nValue) {
+        ITEMMOD_AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, UNITSTAT_secondary_mindamage, 0, nValue, nState);
       }
     }
 
-    byBaseDam = pItemsTxt->nMinMisDam;
-    nClassId = nRolledValue;
-    if (byBaseDam > 0 && (int)(byBaseDam + nRolledValue) <= 0) {
-      nClassId = 1 - byBaseDam;
+    if (Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon) && !Items::ITEM_GetTxtItemTypes_throwable(pUnit2)) {
+      return nRolledValue;
     }
-    if (nClassId) {
-      ITEMMOD_AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, 0x9f, 0, nClassId, nState);
+
+    nValue = nRolledValue;
+    if (pItemsTxt->nMinMisDam > 0 && (int)(pItemsTxt->nMinMisDam + nRolledValue) <= 0) {
+      nValue = 1 - pItemsTxt->nMinMisDam;
+    }
+    if (nValue) {
+      ITEMMOD_AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, UNITSTAT_item_throw_mindamage, 0, nValue, nState);
     }
 
     return nRolledValue;
@@ -2013,21 +1993,14 @@ uint32_t __fastcall ITEMPROP_AddMinDamage(uint32_t nType, D2UnitStrc * pUnit, D2
 // Item property handler that adds maximum damage stats to an item. Mirror of ITEMPROP_AddMinDamage: rolls nParam12 if zero, writes stat 0x16 (MaxDamage) and 0x18 (2HandMaxDamage) for applicable weapon hands, clamping so base+roll >= 0. For throwable weapons also writes stat 0xA0 (MaxMissileDamage). Returns the rolled value.
 // 1.14d mac: 0016c672
 uint32_t __fastcall ITEMPROP_AddMaxDamage(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, D2UnitStrc * pContextUnit) {
-    uint32_t nClassId;
-    uint8_t byBaseDam;
     if (!pProperty) {
       return 0;
     }
     if ((pUnit2 ? pUnit2->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
       return 0;
     }
-    if (!pUnit || pUnit->eUnitType != UNIT_ITEM) {
-      nClassId = pUnit2->nClassId;
-    } else {
-      nClassId = pUnit->nClassId;
-    }
 
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+    D2ItemsTxt* pItemsTxt = Unreferenced_0065e9b0Inline(pUnit, pUnit2);
     if (!pItemsTxt) {
       return 0;
     }
@@ -2035,46 +2008,37 @@ uint32_t __fastcall ITEMPROP_AddMaxDamage(uint32_t nType, D2UnitStrc * pUnit, D2
       nRolledValue = ITEMMOD_RollRandomValue(pUnit2, pProperty->fmin, pProperty->fmax);
     }
 
-    nClassId = Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon);
-    if (!nClassId || pItemsTxt->nMaxDam != '\0' || pItemsTxt->n2HandMaxDam == '\0') {
-      byBaseDam = pItemsTxt->nMaxDam;
-      nClassId = nRolledValue;
-      if (byBaseDam > 0 && (int)(byBaseDam + nRolledValue) <= 0) {
-        nClassId = -(uint32_t)byBaseDam;
+    int32_t nValue;
+    if (!Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon) || pItemsTxt->nMaxDam || !pItemsTxt->n2HandMaxDam) {
+      nValue = nRolledValue;
+      if (pItemsTxt->nMaxDam > 0 && (int)(pItemsTxt->nMaxDam + nRolledValue) <= 0) {
+        nValue = -pItemsTxt->nMaxDam;
       }
-      if (nClassId) {
-        ITEMMOD_AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, 0x16, 0, nClassId, nState);
-      }
-    }
-
-    nClassId = Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon);
-    if (!nClassId || pItemsTxt->n2HandMaxDam != '\0' || pItemsTxt->nMaxDam == '\0') {
-      byBaseDam = pItemsTxt->n2HandMaxDam;
-      nClassId = nRolledValue;
-      if (byBaseDam > 0 && (int)(byBaseDam + nRolledValue) <= 0) {
-        nClassId = -(uint32_t)byBaseDam;
-      }
-      if (nClassId) {
-        ITEMMOD_AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, 0x18, 0, nClassId, nState);
+      if (nValue) {
+        ITEMMOD_AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, UNITSTAT_maxdamage, 0, nValue, nState);
       }
     }
 
-    nClassId = Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon);
-    if (nClassId) {
-      int32_t iVar1;
-      iVar1 = Items::ITEM_GetTxtItemTypes_throwable(pUnit2);
-      if (!iVar1) {
-        return nRolledValue;
+    if (!Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon) || pItemsTxt->n2HandMaxDam || !pItemsTxt->nMaxDam) {
+      nValue = nRolledValue;
+      if (pItemsTxt->n2HandMaxDam > 0 && (int)(pItemsTxt->n2HandMaxDam + nRolledValue) <= 0) {
+        nValue = -pItemsTxt->n2HandMaxDam;
+      }
+      if (nValue) {
+        ITEMMOD_AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, UNITSTAT_secondary_maxdamage, 0, nValue, nState);
       }
     }
 
-    byBaseDam = pItemsTxt->nMaxMisDam;
-    nClassId = nRolledValue;
-    if (byBaseDam > 0 && (int)(byBaseDam + nRolledValue) <= 0) {
-      nClassId = -(uint32_t)byBaseDam;
+    if (Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon) && !Items::ITEM_GetTxtItemTypes_throwable(pUnit2)) {
+      return nRolledValue;
     }
-    if (nClassId) {
-      ITEMMOD_AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, 0xa0, 0, nClassId, nState);
+
+    nValue = nRolledValue;
+    if (pItemsTxt->nMaxMisDam > 0 && (int)(pItemsTxt->nMaxMisDam + nRolledValue) <= 0) {
+      nValue = -pItemsTxt->nMaxMisDam;
+    }
+    if (nValue) {
+      ITEMMOD_AddStatToItem(pUnit2, dwFlags, pUnit, pProperty, nSet, UNITSTAT_item_throw_maxdamage, 0, nValue, nState);
     }
 
     return nRolledValue;

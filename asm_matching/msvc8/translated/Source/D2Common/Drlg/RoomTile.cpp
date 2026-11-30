@@ -250,8 +250,10 @@ static void __stdcall CreatesPresets(D2RoomExStrc * pRoomEx, int nWorldY, uint32
 }
 
 // Sets wall tile flags on the tile data based on the tile type (orientation, transparency, etc). Decodes raw DS1 tile flags bitfield into semantic nFlags bits. Register arguments: pTileData in EDI, nTileType in EBX, pRoomEx in ECX, nWorldX in EAX; nRawTileFlags and nWorldY on the stack.
-// All three call sites (0066dce9 in DRLGROOMTILE_CreateWallTileData, 0066e776 and 0066e92e in DRLGROOMTILE_UpdateTileType) do MOV ECX,ESI with ESI holding the room. nWorldX and nWorldY are forwarded to CreatesPresets.
-static void __stdcall DRLGROOMTILE_SetWallTileFlags(D2DrlgTileDataStrc * pTileData, int nTileType, D2RoomExStrc * pRoomEx, int nWorldX, uint32_t nRawTileFlags, int nWorldY) {
+// DRLGROOMTILE_SetWallTileFlags as its callers expanded it: DRLGROOMTILE_FillTileData 0066dde0
+// (the Mac build calls it there). It lives here because it calls this TU's static CreatesPresets.
+// Forced: VC8 at /Ob1 leaves it a call in the out-of-line copy below.
+static D2_FORCEINLINE void DRLGROOMTILE_SetWallTileFlagsInline(D2DrlgTileDataStrc * pTileData, int nTileType, D2RoomExStrc * pRoomEx, int nWorldX, uint32_t nRawTileFlags, int nWorldY) {
     if (pRoomEx && (nTileType == 9 || nTileType == 8)) {
       CreatesPresets(pRoomEx, nWorldY, nRawTileFlags, pTileData, nWorldX, 0);
     }
@@ -302,6 +304,24 @@ static void __stdcall DRLGROOMTILE_SetWallTileFlags(D2DrlgTileDataStrc * pTileDa
     }
 
     pTileData->nFlags |= 0x800;
+}
+
+// All three call sites (0066dce9 in DRLGROOMTILE_CreateWallTileData, 0066e776 and 0066e92e in DRLGROOMTILE_UpdateTileType) do MOV ECX,ESI with ESI holding the room. nWorldX and nWorldY are forwarded to CreatesPresets.
+static void __stdcall DRLGROOMTILE_SetWallTileFlags(D2DrlgTileDataStrc * pTileData, int nTileType, D2RoomExStrc * pRoomEx, int nWorldX, uint32_t nRawTileFlags, int nWorldY) {
+    DRLGROOMTILE_SetWallTileFlagsInline(pTileData, nTileType, pRoomEx, nWorldX, nRawTileFlags, nWorldY);
+}
+
+// DRLGROOMTILE_WorldToTileScreenPos as its callers expanded it: DRLGROOMTILE_FillTileData 0066dde0,
+// DRLGROOMTILE_CreateShadowTileData 0066df40. Its output is the tile's screen and room-relative position.
+// The out-of-line copy below keeps its own body: forwarding to this one changes its frame.
+static inline void DRLGROOMTILE_WorldToTileScreenPosInline(D2DrlgTileDataStrc * pTileData, D2RoomExStrc * pRoomEx, int nWorldX, int nWorldY) {
+    pTileData->nPosX = nWorldX - pRoomEx->sCoords.WorldPosition.x;
+    pTileData->nPosY = nWorldY - pRoomEx->sCoords.WorldPosition.y;
+    nWorldY++;
+    Transform::CoordsMiniMapToScreen(&nWorldX, &nWorldY);
+    nWorldY += 0x28;
+    pTileData->nScreenX = nWorldX;
+    pTileData->nScreenY = nWorldY;
 }
 
 // Converts world tile coordinates to screen position and room-relative offsets. Output: [0]=screenX, [1]=screenY+40, [2]=relativeX (world-roomOrigin), [3]=relativeY. Calls CoordsMiniMapToScreen for isometric transform.
@@ -396,7 +416,6 @@ D2DrlgTileDataStrc * __fastcall DRLGROOMTILE_CreateWallTileData(D2RoomExStrc * p
 // Initializes D2DrlgTileDataStrc: sets library entry, RGB to 0xFF, maps grid flags to tile flags.
 // 1.14d mac: 00161903
 void __fastcall DRLGROOMTILE_FillTileData(D2RoomExStrc * pRoomEx, D2DrlgTileDataStrc * pTileData, int nPosX, int nPosY, uint32_t nGridFlags, D2TileLibraryEntryStrc * pTileLibEntry) {
-    uint32_t nLibFlags;
     pTileData->pTileLibraryEntry = pTileLibEntry;
     pTileData->nTileType = 0;
     pTileData->nFlags = 0;
@@ -405,55 +424,10 @@ void __fastcall DRLGROOMTILE_FillTileData(D2RoomExStrc * pRoomEx, D2DrlgTileData
     pTileData->nAlphaEnd = 0xff;
     pTileData->nCurrentAlpha = 0xff;
     if (pRoomEx) {
-      int32_t nTileLibEntry;
-      pTileData->nPosX = nPosX - pRoomEx->sCoords.WorldPosition.x;
-      pTileData->nPosY = nPosY - pRoomEx->sCoords.WorldPosition.y;
-      nTileLibEntry = (int32_t)(nPosY + 1);
-      Transform::CoordsMiniMapToScreen(&nPosX, &nTileLibEntry);
-      pTileData->nScreenX = nPosX;
-      pTileData->nScreenY = nTileLibEntry + 40;
+      DRLGROOMTILE_WorldToTileScreenPosInline(pTileData, pRoomEx, nPosX, nPosY);
     }
 
-    pTileData->nFlags |= ((nGridFlags >> 0x12 & 3) << 0xe) + 0x4000;
-    if (nGridFlags & 0x80) {
-      pTileData->nFlags |= 1;
-    }
-    if (nGridFlags & 0x10000000) {
-      pTileData->nFlags |= 0x102;
-    }
-    if (nGridFlags & 0x20000) {
-      pTileData->nFlags |= 0x40;
-    }
-    if (nGridFlags & 0x10000) {
-      pTileData->nFlags |= 0x80;
-    }
-    if (nGridFlags & 8) {
-      pTileData->nFlags |= 4;
-    }
-    if (nGridFlags & 0x80000000) {
-      pTileData->nFlags |= 8;
-    } else {
-      pTileData->nFlags &= -9;
-    }
-    if (nGridFlags & 0x4000000) {
-      pTileData->nFlags |= 0x20c;
-    }
-    if (nGridFlags & 0x20000000) {
-      pTileData->nFlags |= 0x800;
-    }
-    if (nGridFlags & 4) {
-      pTileData->nFlags |= 0x2000;
-    }
-
-    nLibFlags = D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileCount(pTileData->pTileLibraryEntry);
-    if (nLibFlags & 1) {
-      pTileData->nFlags |= 4;
-    }
-    if (!(nLibFlags & 4)) {
-      return;
-    }
-
-    pTileData->nFlags |= 0x800;
+    DRLGROOMTILE_SetWallTileFlagsInline(pTileData, 0, pRoomEx, nPosX, nGridFlags, nPosY);
 }
 
 // Allocates from floor tile array, links into floor list, calls FillTileData.
@@ -486,58 +460,15 @@ D2DrlgTileDataStrc * __fastcall DRLGROOMTILE_CreateShadowTileData(D2RoomExStrc *
     }
 
     pTileGrid->nShadows++;
-    int nScreenX = nPosX;
-    pTileData->nPosX = nPosX - pRoomEx->sCoords.WorldPosition.x;
-    pTileData->nPosY = nPosY - pRoomEx->sCoords.WorldPosition.y;
-    nPosX = nPosY + 1;
-    Transform::CoordsMiniMapToScreen(&nScreenX, &nPosX);
-    pTileData->nScreenY = nPosX + 0x28;
+    DRLGROOMTILE_WorldToTileScreenPosInline(pTileData, pRoomEx, nPosX, nPosY);
     pTileData->nAlphaStart = 0xff;
     pTileData->nAlphaEnd = 0xff;
     pTileData->nCurrentAlpha = 0xff;
-    pTileData->nScreenX = nScreenX;
     pTileData->pTileLibraryEntry = pTileLibEntry;
     pTileData->nTileType = 0xd;
     pTileData->nFlags = 0;
     pTileData->nTransitionFlags = 0;
-    if (nGridFlags & 0x80) {
-      pTileData->nFlags = 1;
-    }
-    if (nGridFlags & 0x10000000) {
-      pTileData->nFlags |= 0x102;
-    }
-    if (nGridFlags & 0x20000) {
-      pTileData->nFlags |= 0x40;
-    }
-    if (nGridFlags & 0x10000) {
-      pTileData->nFlags |= 0x80;
-    }
-    if (nGridFlags & 8) {
-      pTileData->nFlags |= 4;
-    }
-    if (nGridFlags & 0x80000000) {
-      pTileData->nFlags |= 8;
-    } else {
-      pTileData->nFlags &= -9;
-    }
-    if (nGridFlags & 0x4000000) {
-      pTileData->nFlags |= 0x20c;
-    }
-    if (nGridFlags & 0x20000000) {
-      pTileData->nFlags |= 0x800;
-    }
-    if (nGridFlags & 4) {
-      pTileData->nFlags |= 0x2000;
-    }
-
-    uint32_t nLibFlags = D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileCount(pTileLibEntry);
-    if (nLibFlags & 1) {
-      pTileData->nFlags |= 4;
-    }
-    if (nLibFlags & 4) {
-      pTileData->nFlags |= 0x800;
-    }
-
+    DRLGROOMTILE_SetWallTileFlagsInline(pTileData, 0xd, pRoomEx, nPosX, nGridFlags, nPosY);
     return pTileData;
 }
 
