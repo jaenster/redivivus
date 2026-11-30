@@ -2414,25 +2414,16 @@ uint32_t __stdcall ITEM_GetItemData_eD2ItemFlag_IsEthereal(D2UnitStrc * pUnit) {
 
 static int32_t ITEMS_CountContainerItems(D2UnitStrc * pItem) {
     int nCount = 0;
-    if (!pItem) {
-      return 0;
-    }
-    if (pItem->eUnitType != UNIT_ITEM) {
+    if (!ITEM_GetItemsTxt_bHasInvInline(pItem)) {
       return 0;
     }
 
-    D2ItemsTxt* pItemTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
-    if (!pItemTxt) {
-      return 0;
-    }
-    if (!pItemTxt->bHasInv) {
-      return 0;
-    }
-    if (!pItem->pInventory) {
+    D2InventoryStrc* pInventory = pItem->pInventory;
+    if (!pInventory) {
       return 0;
     }
 
-    D2UnitStrc* pUnit = INVENTORY::Inventory::INVENTORY_GetFirstItem(pItem->pInventory);
+    D2UnitStrc* pUnit = INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
     if (!pUnit) {
       return 0;
     }

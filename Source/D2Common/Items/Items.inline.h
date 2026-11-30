@@ -63,4 +63,19 @@ static inline eD2ItemQuality GetItemQualityInline(D2UnitStrc * pUnit) {
     return QUALITY_NORMAL;
 }
 
+// ITEM_GetItemsTxt_bHasInv as the game inlines it: ITEMS_CountContainerItems 0062a900.
+static inline int32_t ITEM_GetItemsTxt_bHasInvInline(D2UnitStrc * pUnit) {
+    if (!(pUnit && pUnit->eUnitType == UNIT_ITEM)) {
+      return 0;
+    }
+
+    int nClassId = pUnit->nClassId;
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+    if (pItemsTxt) {
+      return pItemsTxt->bHasInv;
+    }
+
+    return 0;
+}
+
 } // namespace D2Common::ITEMS::Items
