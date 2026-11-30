@@ -8,23 +8,6 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-template<> uint32_t TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::CalcChunkSize(uint32_t nCount) {
-    if (nCount < 0x15) {
-      while (nCount & nCount - 1) {
-        nCount &= nCount - 1;
-      }
-
-      if (nCount < 1) {
-        return 1;
-      }
-    } else {
-      this->m_chunk = 0x15;
-      nCount = 0x15;
-    }
-
-    return nCount;
-}
-
 template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::RoundToMultiple(uint32_t nValue, uint32_t nMultiple) {
     if (nValue % nMultiple) {
       nValue += nMultiple - nValue % nMultiple;
@@ -161,26 +144,6 @@ template<> __declspec(noinline) inline void TSHashTable<StringEntryNode, HASHKEY
 template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Delete(::StringEntryNode * pNode) {
     this->Unlink(pNode);
     vc8_thiscall(this->pVtable->InternalDelete)(this, pNode);
-}
-
-// 1.14d mac: 00199d26 TSExplicitList<StringEntryNode, -572662307>::UnlinkAll
-template<> __declspec(noinline) inline void TSExplicitList<StringEntryNode, -572662307>::UnlinkAll() {
-    while (true) {
-      intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
-      if (!nNode) {
-        break;
-      }
-
-      TSLink<::StringEntryNode>* pLink = (TSLink<::StringEntryNode>*)(this->m_linkoffset + nNode);
-      TSLink<::StringEntryNode>* pPrevLink = pLink->m_prevlink;
-      if (pPrevLink) {
-        TSLink<::StringEntryNode>** ppNextBack = (TSLink<::StringEntryNode>**)D2_StormNextLink(pLink, -1);
-        *ppNextBack = pPrevLink;
-        pLink->m_prevlink->m_next = pLink->m_next;
-        pLink->m_prevlink = 0;
-        pLink->m_next = 0;
-      }
-    }
 }
 
 template<> TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::CopyConstructor(TSExplicitList<::StringEntryNode, -572662307>* pSource) {

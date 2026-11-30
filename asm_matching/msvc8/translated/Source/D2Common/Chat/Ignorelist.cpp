@@ -21,6 +21,80 @@ static_assert(sizeof(void*) != 4 || sizeof(StringEntryNode) == 0x18, "StringEntr
 typedef TSExplicitList<::StringEntryNode, -572662307> StringEntrySlotList;
 typedef TSExplicitList<::MappingEntryNode, -572662307> MappingEntrySlotList;
 
+template<> uint32_t TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::CalcChunkSize(uint32_t nCount) {
+    if (nCount < 0x15) {
+      while (nCount & nCount - 1) {
+        nCount &= nCount - 1;
+      }
+
+      if (nCount < 1) {
+        return 1;
+      }
+    } else {
+      this->m_chunk = 0x15;
+      nCount = 0x15;
+    }
+
+    return nCount;
+}
+
+template<> uint32_t TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::CalcChunkSize(uint32_t nCount) {
+    if (nCount < 0x15) {
+      while (nCount & nCount - 1) {
+        nCount &= nCount - 1;
+      }
+
+      if (nCount < 1) {
+        return 1;
+      }
+    } else {
+      this->m_chunk = 0x15;
+      nCount = 0x15;
+    }
+
+    return nCount;
+}
+
+// 1.14d mac: 00199d26 TSExplicitList<StringEntryNode, -572662307>::UnlinkAll
+template<> __declspec(noinline) inline void TSExplicitList<StringEntryNode, -572662307>::UnlinkAll() {
+    while (true) {
+      intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
+      if (!nNode) {
+        break;
+      }
+
+      TSLink<::StringEntryNode>* pLink = (TSLink<::StringEntryNode>*)(this->m_linkoffset + nNode);
+      TSLink<::StringEntryNode>* pPrevLink = pLink->m_prevlink;
+      if (pPrevLink) {
+        TSLink<::StringEntryNode>** ppNextBack = (TSLink<::StringEntryNode>**)D2_StormNextLink(pLink, -1);
+        *ppNextBack = pPrevLink;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+    }
+}
+
+// 1.14d mac: 001995f6 TSExplicitList<MappingEntryNode, -572662307>::UnlinkAll
+template<> __declspec(noinline) inline void TSExplicitList<MappingEntryNode, -572662307>::UnlinkAll() {
+    while (true) {
+      intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
+      if (!nNode) {
+        break;
+      }
+
+      TSLink<::MappingEntryNode>* pLink = (TSLink<::MappingEntryNode>*)(this->m_linkoffset + nNode);
+      TSLink<::MappingEntryNode>* pPrevLink = pLink->m_prevlink;
+      if (pPrevLink) {
+        TSLink<::MappingEntryNode>** ppNextBack = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pLink, -1);
+        *ppNextBack = pPrevLink;
+        pLink->m_prevlink->m_next = pLink->m_next;
+        pLink->m_prevlink = 0;
+        pLink->m_next = 0;
+      }
+    }
+}
+
 
 #ifndef RECON_FPTD_pfnEHHandlerRoutine
 #define RECON_FPTD_pfnEHHandlerRoutine
