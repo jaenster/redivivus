@@ -29,6 +29,7 @@
 #include "Source/D2Client/Unit/UnitSnd.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Game/D2Game.h"
 #include "Source/D2Lang/D2Lang.h"
 #include "Source/Fog/Fog.h"
@@ -3341,7 +3342,7 @@ struct D2NpcMenuOptions D2NpcMenuOptions[48] = {
     }
 }; D2_GLOBAL_GUARD(D2NpcMenuOptions, "D2Client::NPC::D2NpcMenuOptions");
 } // namespace D2Client::NPC
-static short gnNpcMenuQuestIdTable[256] = {
+static uint16_t gnNpcMenuQuestIdTable[256] = {
     0x0,
     0x1,
     0x2,
@@ -4229,9 +4230,7 @@ void __fastcall NPCMENU_ValidateNpcForShop(D2UnitStrc * pUnit) {
       return;
     }
 
-    int nClassId = pUnit->nClassId;
-    D2MonStatsTxt* pMonStatsTxt;
-    if (!((pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr) && pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(pUnit->nClassId), TxtMonStatsField0x0c_ns::npc)) {
       return;
     }
 
