@@ -213,6 +213,7 @@
 #include "Source/D2Client/Draw/dLightMap.h"
 #include "Source/D2Client/Game/Game.data.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
@@ -2397,83 +2398,65 @@ D2UnitStrc * __fastcall CreateObject(int32_t nUnitGUID, int32_t nClassId, int32_
 // Client-side monster unit creation from a network create-monster packet. 00466723 is MOV EAX,ESI immediately before the epilogue: it returns the unit it made, and 0045f40c stores that into ESI and tests it. Typed void, the created monster was thrown away and NET_D2GS_CLIENT_Incoming0xAC read an uninitialised pUnit. The SIXTH parameter is real: 00466429 is CMP dword ptr [EBP+0x14],EBX - a client-unit flag at Stack[0x10]. Omitting it made the reconstruction read it as an uninitialised local and take the wrong branch.
 // 1.14d mac: 000fd102
 D2UnitStrc * __fastcall UNIT_CreateMonster(D2CreateMonsterUnitStrc * pCreateData, uint8_t * pItemSeed, uint8_t * pMonUModList, uint32_t nNameSeed, int16_t nBossId, int32_t bClientUnit) {
-    uint8_t byDifficulty;
-    D2UnitStrc* pUnit;
-    uint8_t* pDstUModList;
-    uint32_t uMercType;
-    D2SuperUniquesTxt* pSuperUnique;
-    D2RosterPetSeedStrc* pMercSeed;
-    D2MercInitArgStrc sMercInit;
-    int32_t nSeedHigh;
-    int32_t nMonStatsByteOffset;
-    D2RoomStrc* pSpawnRoom;
-    int32_t nX;
-    int32_t nY;
-    D2SeedStrc* pDropSeed;
-    D2UnitDataMonsterStrc* pItemData;
-    uint32_t nSeedLow;
-    uint32_t nPalShiftIdx = pCreateData->nUnitGUID;
-    uint32_t nDifficulty = GAME::RosterPets::GetRosterPetGUID(pPlayerUnit, 7, 1);
-    if (nPalShiftIdx == nDifficulty) {
-      pUnit = FindUnit(ServerSideUnitHashTables[1], nPalShiftIdx & 0x7f, UNIT_MONSTER, nPalShiftIdx);
-      if (pUnit) {
-        Engine::Gfx::FreeGfxInfo(pUnit);
-        GAME::Wall2::WALL2_InitUnitGfx(pUnit);
-        D2Common::Units::ChangeAnimMode(pUnit, pCreateData->eUnitType);
-        return pUnit;
+    const uint32_t nUnitGUID = pCreateData->nUnitGUID;
+    if (nUnitGUID == GAME::RosterPets::GetRosterPetGUID(pPlayerUnit, 7, 1)) {
+      D2UnitStrc* pPet = FindUnit(ServerSideUnitHashTables[UNIT_MONSTER], nUnitGUID & 0x7f, UNIT_MONSTER, nUnitGUID);
+      if (pPet) {
+        Engine::Gfx::FreeGfxInfo(pPet);
+        GAME::Wall2::WALL2_InitUnitGfx(pPet);
+        D2Common::Units::ChangeAnimMode(pPet, pCreateData->eUnitType);
+        return pPet;
       }
     }
 
-    int iVar1 = pCreateData->nMonstatId;
-    if (!(iVar1 >= 0 && iVar1 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    const int nClassId = pCreateData->nMonstatId;
+    D2MonStatsTxt* pMonStatsTxt = nullptr;
+    D2MonStats2Txt* pMonStats2Txt = nullptr;
+    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      pMonStatsTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
+      const int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
+      pMonStats2Txt = nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx[nMonStats2Id] : nullptr;
+    }
+    if (!pMonStats2Txt) {
       return nullptr;
     }
 
-    D2MonStatsTxt* pDVar2 = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + iVar1;
-    int nMonStatsExId = (int)pDVar2->MonStatsEx;
-    if (!(nMonStatsExId >= 0 && nMonStatsExId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize)) {
+    if (!pMonStatsTxt) {
       return nullptr;
     }
 
-    D2MonStats2Txt* pMonStats2Diff = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx;
-    if (!(pMonStats2Diff + nMonStatsExId && pDVar2)) {
-      return nullptr;
-    }
-
-    pUnit = D2Common::Units::AllocUnit(nullptr, UNIT_MONSTER);
+    D2UnitStrc* pUnit = D2Common::Units::AllocUnit(nullptr, UNIT_MONSTER);
+    D2UnitStrc* pMonster = pUnit;
     if (bClientUnit && pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_ISCLIENTUNIT | UNITFLAG_ISASYNC;
     }
 
-    int32_t nMercSkillId = pCreateData->nX;
-    int32_t nY_00 = pCreateData->nY;
+    const int32_t nX = pCreateData->nX;
+    const int32_t nY = pCreateData->nY;
     pUnit->eUnitType = UNIT_MONSTER;
     pUnit->nClassId = pCreateData->nMonstatId;
     pUnit->nUnitGUID = pCreateData->nUnitGUID;
     pUnit->pMemory = 0;
     pUnit->dwTickCount = 0;
-    D2RoomStrc* pRoom = FindRoom(nMercSkillId, nY_00);
+    D2RoomStrc* pRoom = FindRoom(nX, nY);
     D2Common::Seed::SEED_InitDefault(&pUnit->sSeed);
     if (pRoom) {
-      nSeedLow = D2_SeedRoll(&pRoom->sSeed);
-      pUnit->nInitSeed = nSeedLow;
+      pUnit->nInitSeed = D2_SeedRoll(&pRoom->sSeed);
     }
 
     D2Common::Seed::InitSeed_Param_666(&pUnit->sSeed, pUnit->nInitSeed);
     Monster::MONSTER_SetMonStatsTxtAndType(pUnit, 0);
     MonUnique::SetUnsetMonsterType(pUnit, (uint16_t)pCreateData->eMonsterType, 1);
-    BOOL bResult = MonUnique::CheckMonTypeForMonster(pUnit, 2);
-    if (bResult) {
+    if (MonUnique::CheckMonTypeForMonster(pUnit, 2)) {
       MonUnique::SetBossId(pUnit, nBossId);
     }
 
     Monster::SetOwnerGUID(pUnit, pCreateData->nOwnerGUID);
-    uint16_t* pNameStr = D2Lang::StrTable::strtable::GetLocaleString(pDVar2->NameStr);
-    D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, pNameStr);
+    D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr));
     if (pMonUModList) {
       MonUnique::SetNameSeed(pUnit, (uint16_t)nNameSeed);
-      pDstUModList = MonUnique::GetMonUModList(pUnit);
-      *pDstUModList = *pMonUModList;
+      uint8_t* pDstUModList = MonUnique::GetMonUModList(pUnit);
+      pDstUModList[0] = pMonUModList[0];
       pDstUModList[1] = pMonUModList[1];
       pDstUModList[2] = pMonUModList[2];
       pDstUModList[3] = pMonUModList[3];
@@ -2483,82 +2466,65 @@ D2UnitStrc * __fastcall UNIT_CreateMonster(D2CreateMonsterUnitStrc * pCreateData
       pDstUModList[7] = pMonUModList[7];
       pDstUModList[8] = pMonUModList[8];
     }
+
     if (pItemSeed && pUnit->eUnitType == UNIT_MONSTER) {
-      pItemData = pUnit->pUnitData.pUnitDataMonster;
-      if (pItemData && pItemData->Components) {
-        memcpy(pItemData->Components, pItemSeed, sizeof(pItemData->Components));
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+      if (pMonsterData && pMonsterData->Components) {
+        memcpy(pMonsterData->Components, pItemSeed, sizeof(pMonsterData->Components));
       }
     }
 
-    Monster::MONSTER_InitMonsterUnit(pUnit, pRoom, nMercSkillId, nY_00, iVar1, pCreateData->eUnitType);
-    D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, pMonStats2Diff[nMonStatsExId].MeleeRng);
+    Monster::MONSTER_InitMonsterUnit(pUnit, pRoom, nX, nY, nClassId, pCreateData->eUnitType);
+    D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, pMonStats2Txt->MeleeRng);
     GAME::Wall2::WALL2_InitUnitGfx(pUnit);
-    CLIENT_PlaySkillVisualEffect(pUnit, iVar1);
-    nPalShiftIdx = 2;
-    if (pDVar2->TransLvl < 8) {
-      nPalShiftIdx = pDVar2->TransLvl + 2;
+    CLIENT_PlaySkillVisualEffect(pUnit, nClassId);
+    uint32_t nPalShiftIdx = 2;
+    if (pMonStatsTxt->TransLvl < 8) {
+      nPalShiftIdx = pMonStatsTxt->TransLvl + 2;
     }
 
-    bResult = Monster::IsMonsterUnique(pUnit);
-    if (bResult) {
-      bResult = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(iVar1, TXTMonStats2Field0x04DWORD_ns::noUniqueShift);
-      if (!bResult) {
-        nPalShiftIdx = GAME::PalShift::PALSHIFT_GenerateShiftDuration(pUnit, (uint16_t)nNameSeed);
-      }
+    if (Monster::IsMonsterUnique(pUnit) && !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nClassId, TXTMonStats2Field0x04DWORD_ns::noUniqueShift)) {
+      nPalShiftIdx = GAME::PalShift::PALSHIFT_GenerateShiftDuration(pUnit, (uint16_t)nNameSeed);
     }
-    if (iVar1 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      iVar1 = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[iVar1].MonStatsEx;
-      if (iVar1 >= 0 && iVar1 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
-        pMonStats2Diff = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + iVar1;
-        if (pMonStats2Diff) {
-          byDifficulty = GAME::Game::GetDificulity();
-          if (pMonStats2Diff->byUtrans[byDifficulty]) {
-            byDifficulty = GAME::Game::GetDificulity();
-            nPalShiftIdx = (uint32_t)pMonStats2Diff->byUtrans[byDifficulty];
-            if (nPalShiftIdx == 0xff) {
-              uMercType = GAME::RosterPets::ROSTER_IsUnitHostileToPlayer(pUnit);
-              nPalShiftIdx = (uint32_t)!uMercType;
-            }
-          }
-        }
+
+    D2MonStats2Txt* pUtransTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nClassId);
+    if (pUtransTxt && pUtransTxt->byUtrans[GAME::Game::GetDificulity()]) {
+      nPalShiftIdx = pUtransTxt->byUtrans[GAME::Game::GetDificulity()];
+      if (nPalShiftIdx == 0xff) {
+        nPalShiftIdx = !GAME::RosterPets::ROSTER_IsUnitHostileToPlayer(pUnit);
       }
     }
 
-    bResult = MonUnique::CheckMonTypeForMonster(pUnit, 2);
-    if (bResult) {
-      int16_t nBossIdLookup;
-      nBossIdLookup = MonUnique::GetBossId(pUnit);
-      pSuperUnique = D2Common::DATATBLS::MonsterTbls::TXT_SuperUniques_GetLine((int)nBossIdLookup);
-      byDifficulty = GAME::Game::GetDificulity();
-      if (pSuperUnique->Utrans[byDifficulty] != '\0') {
-        byDifficulty = GAME::Game::GetDificulity();
-        nPalShiftIdx = (uint32_t)(uint8_t)pSuperUnique->Utrans[byDifficulty];
+    if (MonUnique::CheckMonTypeForMonster(pUnit, 2)) {
+      D2SuperUniquesTxt* pSuperUnique = D2Common::DATATBLS::MonsterTbls::TXT_SuperUniques_GetLine(MonUnique::GetBossId(pUnit));
+      if (pSuperUnique->Utrans[GAME::Game::GetDificulity()]) {
+        nPalShiftIdx = (uint8_t)pSuperUnique->Utrans[GAME::Game::GetDificulity()];
       }
     }
+
     if ((int)nPalShiftIdx >= 0x1e) {
       nPalShiftIdx = 2;
     }
 
     Engine::Gfx::GFX_SetCofDataFlags(pUnit->pGfxInfo, nPalShiftIdx);
     Engine::Gfx::GFX_SetPalShiftIndex(pUnit->pGfxInfo, nPalShiftIdx);
-    D2UnitStrc* pFinalUnit = FinalizeCreation(pUnit);
-    nMercSkillId = GAME::RosterPets::GetSkillId(pFinalUnit->nUnitGUID);
-    if (nMercSkillId == 7) {
-      pMercSeed = GAME::RosterPets::GetSeed(pFinalUnit->nUnitGUID);
+    pUnit = FinalizeCreation(pUnit);
+    if (GAME::RosterPets::GetSkillId(pUnit->nUnitGUID) == 7) {
+      D2RosterPetSeedStrc* pMercSeed = GAME::RosterPets::GetSeed(pUnit->nUnitGUID);
       if (pMercSeed) {
+        D2MercInitArgStrc sMercInit;
         sMercInit.nSeed = pMercSeed->sSeed.nSeedLow;
         sMercInit.wInitSeed = (uint16_t)pMercSeed->sSeed.nSeedHigh;
-        Monster::MERC_InitializeFromPacket(pUnit, &sMercInit);
+        Monster::MERC_InitializeFromPacket(pMonster, &sMercInit);
       }
     }
 
-    uMercType = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit);
-    if (uMercType) {
-      D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(nullptr, pUnit);
+    if (D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pMonster)) {
+      D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(nullptr, pMonster);
     }
 
-    UnitSnd::PlayUnitInitSound(pUnit);
-    return pUnit;
+    UnitSnd::PlayUnitInitSound(pMonster);
+    return pMonster;
 }
 
 // 1.14d mac: 000fda3d

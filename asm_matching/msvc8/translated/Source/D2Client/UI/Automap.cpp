@@ -1969,31 +1969,13 @@ void __stdcall AUTOMAP_DrawMap() {
     static int nAutoMapScreenOffsetX; D2_STATIC_GUARD_BSS(nAutoMapScreenOffsetX, "D2Client::UI::Automap::AUTOMAP_DrawMap::nAutoMapScreenOffsetX");
     static int nAutoMapViewCenterY; D2_STATIC_GUARD_BSS(nAutoMapViewCenterY, "D2Client::UI::Automap::AUTOMAP_DrawMap::nAutoMapViewCenterY");
 
-    D2AutomapDrawCtxStrc pDC6;
     if (!sgpAutomapLayerEx) {
       return;
     }
 
     int nBorderOffsetX = 0;
-    uint32_t eBorderType = Path::DRAW_GetTypeOfBorder();
-    if (eBorderType != 1) {
-      if (eBorderType != 2) {
-        if (AutoMapLeft != AutoMapLeft2) {
-          AutoMapLeft = AutoMapLeft2;
-        }
-        if (AutoMapLeft != AutoMapLeft3) {
-          AutoMapLeft = AutoMapLeft3;
-        }
-      } else {
-        if (MiniMapType != 1) {
-          nBorderOffsetX = ui::ScreenSizeX / 4;
-        }
-        if (AutoMapLeft) {
-          AutoMapLeft2 = AutoMapLeft;
-          AutoMapLeft = 0;
-        }
-      }
-    } else {
+    switch (Path::DRAW_GetTypeOfBorder()) {
+    case 1:
       if (MiniMapType != 1) {
         nBorderOffsetX = -(ui::ScreenSizeX / 4);
       }
@@ -2001,143 +1983,144 @@ void __stdcall AUTOMAP_DrawMap() {
         AutoMapLeft2 = 0;
         AutoMapLeft = 1;
       }
+      break;
+    case 2:
+      if (MiniMapType != 1) {
+        nBorderOffsetX = ui::ScreenSizeX / 4;
+      }
+      if (AutoMapLeft) {
+        AutoMapLeft2 = AutoMapLeft;
+        AutoMapLeft = 0;
+      }
+      break;
+    default:
+      if (AutoMapLeft != AutoMapLeft2) {
+        AutoMapLeft = AutoMapLeft2;
+      }
+      if (AutoMapLeft != AutoMapLeft3) {
+        AutoMapLeft = AutoMapLeft3;
+      }
+      break;
     }
 
-    int nMouseOffset = Path::GetMouseXOffset();
-    nBorderOffsetX = nMouseOffset / nAutoMapZoomDivisor - SpellSel::WindowSizeX / 2 - nBorderOffsetX;
-    nMouseOffset = Path::GetMouseYOffset();
-    nAutoMapViewCenterY = nMouseOffset / nAutoMapZoomDivisor - ui::WindowSizeY / 2;
-    nAutoMapScrollX = AutoMapMoveX + 0x28 + nBorderOffsetX;
-    nAutoMapScrollY = AutoMapMoveY + 0xf + nAutoMapViewCenterY;
-    if (MiniMapType != 1) {
-      pDC6.nClipRight = SpellSel::WindowSizeX + 0x10;
-      pDC6.nClipBottom = ui::WindowSizeY + 0x20;
-      pDC6.nClipLeft = -0x10;
-      pDC6.nClipTop = -0x20;
-      pDC6.nOffsetX = 8;
-      pDC6.nOffsetY = 0x10;
-      nAutoMapZoomDivisor = 10;
-    } else {
+    const int nViewX = Path::GetMouseXOffset() / nAutoMapZoomDivisor - SpellSel::WindowSizeX / 2 - nBorderOffsetX;
+    const int nViewY = Path::GetMouseYOffset() / nAutoMapZoomDivisor - ui::WindowSizeY / 2;
+    nAutoMapScreenOffsetX = nViewX;
+    nAutoMapViewCenterY = nViewY;
+    nAutoMapScrollX = AutoMapMoveX + nViewX + 0x28;
+    nAutoMapScrollY = AutoMapMoveY + nViewY + 0xf;
+
+    D2AutomapDrawCtxStrc pDC6;
+    switch (MiniMapType) {
+    case 1:
+      pDC6.pDC6 = pAutoMapDC6[0];
       pDC6.nClipLeft = gnAutomapCenterX - 8;
       pDC6.nClipTop = nAutomapCenterY - 0x10;
-      pDC6.nClipRight = SpellSel::WindowSizeX / 3 + 8 + gnAutomapCenterX;
-      pDC6.nClipBottom = ui::WindowSizeY / 3 + 0x10 + nAutomapCenterY;
+      pDC6.nClipRight = gnAutomapCenterX + SpellSel::WindowSizeX / 3 + 8;
+      pDC6.nClipBottom = nAutomapCenterY + ui::WindowSizeY / 3 + 0x10;
       pDC6.nOffsetX = 4;
       pDC6.nOffsetY = 8;
       nAutoMapZoomDivisor = 0x14;
+      break;
+    default:
+      pDC6.pDC6 = pAutoMapDC6[0];
+      pDC6.nClipLeft = -0x10;
+      pDC6.nClipTop = -0x20;
+      pDC6.nClipRight = SpellSel::WindowSizeX + 0x10;
+      pDC6.nClipBottom = ui::WindowSizeY + 0x20;
+      pDC6.nOffsetX = 8;
+      pDC6.nOffsetY = 0x10;
+      nAutoMapZoomDivisor = 10;
+      break;
     }
-
-    pDC6.pDC6 = pAutoMapDC6[0];
-    nAutoMapScreenOffsetX = nBorderOffsetX;
     AUTOMAP_DrawCellTree(sgpAutomapLayerEx->pFloors, &pDC6);
     AUTOMAP_DrawCellTree(sgpAutomapLayerEx->pWalls, &pDC6);
     AUTOMAP_DrawCellTree(sgpAutomapLayerEx->pObjects, &pDC6);
+
     switch (MiniMapType) {
+    case 1:
+      switch (sgpAutomapLayerEx->fSaved) {
       case 1:
-        {
-          nBorderOffsetX = sgpAutomapLayerEx->fSaved;
-          switch (nBorderOffsetX) {
-            case 1:
-              {
-                pDC6.pDC6 = pAutoMapDC6[1];
-                pDC6.nClipLeft = gnAutomapCenterX - 0xa0;
-                pDC6.nClipTop = nAutomapCenterY - 100;
-                pDC6.nClipRight = SpellSel::WindowSizeX / 3 + 0xa0 + gnAutomapCenterX;
-                pDC6.nClipBottom = ui::WindowSizeY / 3 + 100 + nAutomapCenterY;
-                pDC6.nOffsetX = 0x50;
-                pDC6.nOffsetY = 0x32;
-                break;
-              }
-            case 2:
-              {
-                pDC6.pDC6 = pAutoMapDC6[2];
-                pDC6.nClipLeft = gnAutomapCenterX - 0x88;
-                pDC6.nClipTop = nAutomapCenterY - 0x5a;
-                pDC6.nClipRight = SpellSel::WindowSizeX / 3 + 0x88 + gnAutomapCenterX;
-                pDC6.nClipBottom = ui::WindowSizeY / 3 + 0x5a + nAutomapCenterY;
-                pDC6.nOffsetX = 0x44;
-                pDC6.nOffsetY = 0x2d;
-                break;
-              }
-            case 3:
-              {
-                pDC6.pDC6 = pAutoMapDC6[3];
-                pDC6.nClipLeft = gnAutomapCenterX - 0xb4;
-                pDC6.nClipTop = nAutomapCenterY - 0xaa;
-                pDC6.nClipRight = SpellSel::WindowSizeX / 3 + 0xb4 + gnAutomapCenterX;
-                pDC6.nClipBottom = ui::WindowSizeY / 3 + 0xaa + nAutomapCenterY;
-                pDC6.nOffsetX = 0x5a;
-                pDC6.nOffsetY = 0x55;
-                break;
-              }
-            default:
-              {
-                pDC6.pDC6 = pAutoMapDC6[0];
-                pDC6.nClipLeft = gnAutomapCenterX - 8;
-                pDC6.nClipTop = nAutomapCenterY - 0x10;
-                pDC6.nClipRight = SpellSel::WindowSizeX / 3 + 8 + gnAutomapCenterX;
-                pDC6.nClipBottom = ui::WindowSizeY / 3 + 0x10 + nAutomapCenterY;
-                pDC6.nOffsetX = 4;
-                pDC6.nOffsetY = 8;
-              }
-          }
-
-          nAutoMapZoomDivisor = 0x14;
-          break;
-        }
+          pDC6.pDC6 = pAutoMapDC6[1];
+          pDC6.nClipLeft = gnAutomapCenterX - 0xa0;
+          pDC6.nClipTop = nAutomapCenterY - 100;
+          pDC6.nClipRight = gnAutomapCenterX + SpellSel::WindowSizeX / 3 + 0xa0;
+          pDC6.nClipBottom = nAutomapCenterY + ui::WindowSizeY / 3 + 100;
+          pDC6.nOffsetX = 0x50;
+          pDC6.nOffsetY = 0x32;
+        break;
+      case 2:
+          pDC6.pDC6 = pAutoMapDC6[2];
+          pDC6.nClipLeft = gnAutomapCenterX - 0x88;
+          pDC6.nClipTop = nAutomapCenterY - 0x5a;
+          pDC6.nClipRight = gnAutomapCenterX + SpellSel::WindowSizeX / 3 + 0x88;
+          pDC6.nClipBottom = nAutomapCenterY + ui::WindowSizeY / 3 + 0x5a;
+          pDC6.nOffsetX = 0x44;
+          pDC6.nOffsetY = 0x2d;
+        break;
+      case 3:
+          pDC6.pDC6 = pAutoMapDC6[3];
+          pDC6.nClipLeft = gnAutomapCenterX - 0xb4;
+          pDC6.nClipTop = nAutomapCenterY - 0xaa;
+          pDC6.nClipRight = gnAutomapCenterX + SpellSel::WindowSizeX / 3 + 0xb4;
+          pDC6.nClipBottom = nAutomapCenterY + ui::WindowSizeY / 3 + 0xaa;
+          pDC6.nOffsetX = 0x5a;
+          pDC6.nOffsetY = 0x55;
+        break;
       default:
-        {
-          nBorderOffsetX = sgpAutomapLayerEx->fSaved;
-          switch (nBorderOffsetX) {
-            case 1:
-              {
-                pDC6.nClipRight = SpellSel::WindowSizeX + 0xa0;
-                pDC6.nClipLeft = -0xa0;
-                pDC6.nClipTop = -100;
-                pDC6.nClipBottom = ui::WindowSizeY + 100;
-                pDC6.nOffsetX = 0x50;
-                pDC6.nOffsetY = 0x32;
-                pDC6.pDC6 = pAutoMapDC6[1];
-                break;
-              }
-            case 2:
-              {
-                pDC6.nClipRight = SpellSel::WindowSizeX + 0x88;
-                pDC6.nClipLeft = -0x88;
-                pDC6.nClipTop = -0x5a;
-                pDC6.nClipBottom = ui::WindowSizeY + 0x5a;
-                pDC6.nOffsetX = 0x44;
-                pDC6.nOffsetY = 0x2d;
-                pDC6.pDC6 = pAutoMapDC6[2];
-                break;
-              }
-            case 3:
-              {
-                pDC6.nClipRight = SpellSel::WindowSizeX + 0xb4;
-                pDC6.nClipLeft = -0xb4;
-                pDC6.nClipTop = -0xaa;
-                pDC6.nClipBottom = ui::WindowSizeY + 0xaa;
-                pDC6.nOffsetX = 0x5a;
-                pDC6.nOffsetY = 0x55;
-                pDC6.pDC6 = pAutoMapDC6[3];
-                break;
-              }
-            default:
-              {
-                pDC6.nClipRight = SpellSel::WindowSizeX + 0x10;
-                pDC6.nClipLeft = -0x10;
-                pDC6.nClipTop = -0x20;
-                pDC6.nClipBottom = ui::WindowSizeY + 0x20;
-                pDC6.nOffsetX = 8;
-                pDC6.nOffsetY = 0x10;
-                pDC6.pDC6 = pAutoMapDC6[0];
-              }
-          }
-
-          nAutoMapZoomDivisor = 10;
-        }
+          pDC6.pDC6 = pAutoMapDC6[0];
+          pDC6.nClipLeft = gnAutomapCenterX - 8;
+          pDC6.nClipTop = nAutomapCenterY - 0x10;
+          pDC6.nClipRight = gnAutomapCenterX + SpellSel::WindowSizeX / 3 + 8;
+          pDC6.nClipBottom = nAutomapCenterY + ui::WindowSizeY / 3 + 0x10;
+          pDC6.nOffsetX = 4;
+          pDC6.nOffsetY = 8;
+        break;
+      }
+      nAutoMapZoomDivisor = 0x14;
+      break;
+    default:
+      switch (sgpAutomapLayerEx->fSaved) {
+      case 1:
+          pDC6.pDC6 = pAutoMapDC6[1];
+          pDC6.nClipLeft = -0xa0;
+          pDC6.nClipTop = -100;
+          pDC6.nClipRight = SpellSel::WindowSizeX + 0xa0;
+          pDC6.nClipBottom = ui::WindowSizeY + 100;
+          pDC6.nOffsetX = 0x50;
+          pDC6.nOffsetY = 0x32;
+        break;
+      case 2:
+          pDC6.pDC6 = pAutoMapDC6[2];
+          pDC6.nClipLeft = -0x88;
+          pDC6.nClipTop = -0x5a;
+          pDC6.nClipRight = SpellSel::WindowSizeX + 0x88;
+          pDC6.nClipBottom = ui::WindowSizeY + 0x5a;
+          pDC6.nOffsetX = 0x44;
+          pDC6.nOffsetY = 0x2d;
+        break;
+      case 3:
+          pDC6.pDC6 = pAutoMapDC6[3];
+          pDC6.nClipLeft = -0xb4;
+          pDC6.nClipTop = -0xaa;
+          pDC6.nClipRight = SpellSel::WindowSizeX + 0xb4;
+          pDC6.nClipBottom = ui::WindowSizeY + 0xaa;
+          pDC6.nOffsetX = 0x5a;
+          pDC6.nOffsetY = 0x55;
+        break;
+      default:
+          pDC6.pDC6 = pAutoMapDC6[0];
+          pDC6.nClipLeft = -0x10;
+          pDC6.nClipTop = -0x20;
+          pDC6.nClipRight = SpellSel::WindowSizeX + 0x10;
+          pDC6.nClipBottom = ui::WindowSizeY + 0x20;
+          pDC6.nOffsetX = 8;
+          pDC6.nOffsetY = 0x10;
+        break;
+      }
+      nAutoMapZoomDivisor = 10;
+      break;
     }
-
     AUTOMAP_DrawCellTree(sgpAutomapLayerEx->pExtras, &pDC6);
 }
 
