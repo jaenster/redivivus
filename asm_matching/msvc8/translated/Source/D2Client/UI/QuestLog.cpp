@@ -2812,7 +2812,7 @@ BOOL __fastcall QUESTLOG_IsQuestAvailableForInteraction(int32_t nQuestIconIndex)
 
         if (nQuestIconIndex == 1) {
           D2QuestLogEntryStrc sQuestEntry;
-          for (int k = 0; k < _countof(sQuestEntry.wszDescription); ++k) {
+          for (int k = 0; k < sizeof(sQuestEntry.wszDescription) / sizeof(sQuestEntry.wszDescription[0]); ++k) {
             sQuestEntry.wszDescription[k] = 0;
           }
 
