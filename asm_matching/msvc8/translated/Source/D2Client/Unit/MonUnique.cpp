@@ -22,6 +22,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Win/Src/D2WinFont.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 

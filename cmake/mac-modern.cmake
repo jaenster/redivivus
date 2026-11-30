@@ -416,6 +416,7 @@ d2_win32posix_setup(d2_mpqdir_test)
 add_executable(d2_smem_test EXCLUDE_FROM_ALL
     "${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/Tests/SMemTest.cpp"
     "${CMAKE_SOURCE_DIR}/Source/Storm/Source/SMem.cpp"
+    "${CMAKE_SOURCE_DIR}/Source/Storm/Source/SMemOps.cpp"
     $<TARGET_OBJECTS:d2_win32posix_kernel>)
 d2_win32posix_setup(d2_smem_test)
 target_include_directories(d2_smem_test PRIVATE ${D2_MODERN_INCLUDE_DIRS})
