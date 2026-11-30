@@ -518,104 +518,66 @@ void __fastcall MONSTERAI_CommandSkillInPlace(::SGAMEDATA * pGame, D2UnitStrc * 
 // Monster AI helper: approaches pTarget to within nYOffset tiles (capped by nXOffset step) then casts nSkillId. Computes target/self tile coords (static or dynamic path), distributes the move distance across X/Y, derives approach direction, builds a D2MonsterKillStrc with the stepped target tile, sets nSkillId as the unit's current skill, and dispatches via MONSTERAI_ExecuteLifecycleTransition. Returns the transition result.
 // 1.14d mac: 001a3bb5
 int __fastcall MONSTERAI_MoveToDistance(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, int32_t nAnimMode, int32_t nMaxStep, int32_t nDistance) {
-    D2ModeChangeStrc sKillInfo;
-    int32_t nTargetPosY;
-    int nTarget;
-    int nApproachDir = 1;
-    ::SGAMEDATA* pGameSaved = pGame;
-    D2UnitStrc* pUnitSaved = pUnit;
-    int32_t nDist = AI::GetDistance(pUnit, pTarget);
+    int32_t nApproachDir = 1;
+    const int32_t nDist = AI::GetDistance(pUnit, pTarget);
     if (nDist < nDistance) {
       nApproachDir = -1;
     }
 
-    int nMoveStep = nDist - nDistance;
-    if (nMoveStep < 0) {
-      nMoveStep = -nMoveStep;
-    }
+    const int32_t nDistDelta = nDist - nDistance;
+    int32_t nMoveStep = nDistDelta < 0 ? -nDistDelta : nDistDelta;
     if (nMoveStep > nMaxStep) {
       nMoveStep = nMaxStep;
     }
 
-    eD2UnitType eUnitType = pTarget->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nMaxStep = pTarget->pPath.pStaticPath->nPosX;
-    } else if (pTarget->pPath.pDynamicPath) {
-      nMaxStep = D2Common::PATH::DynamicPath::GetXPos(pTarget->pPath.pDynamicPath);
-    } else {
-      nMaxStep = 0;
-    }
-
-    eUnitType = pTarget->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTargetPosY = pTarget->pPath.pStaticPath->nPosY;
-    } else if (pTarget->pPath.pDynamicPath) {
-      nTargetPosY = D2Common::PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
-    } else {
-      nTargetPosY = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTarget = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nTarget = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nTarget = 0x0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nDistance = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nDistance = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nDistance = 0;
-    }
-
-    int nStepX = 0;
-    int nAbsDX = nMaxStep - nTarget;
-    int nStepY = 0;
+    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
+    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+    const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nStepX = 0;
+    int32_t nStepY = 0;
+    int32_t nAbsDX = nTargetX - nUnitX;
     if (nAbsDX < 0) {
       nAbsDX = -nAbsDX;
     }
 
-    int nAbsDY = nTargetPosY - nDistance;
-    if (nAbsDY < 0) {
-      nAbsDY = -nAbsDY;
-    }
-
-    int nDeltaSum = nAbsDY + nAbsDX;
-    if (nAbsDY + nAbsDX < nMoveStep) {
+    const int32_t nDeltaY = nTargetY - nUnitY;
+    const int32_t nAbsDY = nDeltaY < 0 ? -nDeltaY : nDeltaY;
+    int32_t nDeltaSum = nAbsDY + nAbsDX;
+    if (nDeltaSum < nMoveStep) {
       nDeltaSum = nMoveStep;
     }
+
     if (nDeltaSum > 0) {
-      nStepX = nAbsDX * nMoveStep / nDeltaSum;
-      nStepY = nAbsDY * nMoveStep / nDeltaSum;
-      nAbsDX = nStepY + nStepX;
-      while (nAbsDX < nMoveStep) {
-        nStepY++;
-        nStepX++;
-        nAbsDX = nStepY + nStepX;
+      nStepX = nMoveStep * nAbsDX / nDeltaSum;
+      nStepY = nMoveStep * nAbsDY / nDeltaSum;
+      while (nStepX + nStepY < nMoveStep) {
+        nStepX += 1;
+        nStepY += 1;
       }
     }
 
-    uint32_t nDirX = (uint32_t)(nTarget < nMaxStep);
-    if (nMaxStep < nTarget) {
+    int32_t nDirX = 0;
+    int32_t nDirY = 0;
+    if (nTargetX > nUnitX) {
+      nDirX = 1;
+    }
+    if (nTargetX < nUnitX) {
       nDirX = -1;
     }
-
-    uint32_t nDirY = (uint32_t)(nDistance < nTargetPosY);
-    if (nTargetPosY < nDistance) {
+    if (nTargetY > nUnitY) {
+      nDirY = 1;
+    }
+    if (nTargetY < nUnitY) {
       nDirY = -1;
     }
 
-    MonsterMode::MONMODE_InitModeChange(pUnitSaved, nAnimMode, &sKillInfo);
-    D2Common::PATH::DynamicPath::SetStepNum(pUnitSaved->pPath.pDynamicPath, 1);
-    sKillInfo.nTargetX = (int)(nTarget + (nDirX * nStepX * nApproachDir - 0x19) + 25);
-    sKillInfo.nTargetY = nDirY * nStepY * nApproachDir + nDistance;
-    nDist = MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameSaved, &sKillInfo, 1);
-    return nDist;
+    D2ModeChangeStrc sModeChange;
+    MonsterMode::MONMODE_InitModeChange(pUnit, nAnimMode, &sModeChange);
+    D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 1);
+    sModeChange.nTargetX = nUnitX + nDirX * nStepX * nApproachDir;
+    sModeChange.nTargetY = nUnitY + nDirY * nStepY * nApproachDir;
+    return MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sModeChange, 1);
 }
 
 // Thin wrapper: tail-calls MoveAndCastSkill (already fixed to return int) with a fixed distance mode and drops the result as a bare statement.

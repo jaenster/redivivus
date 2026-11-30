@@ -5275,85 +5275,24 @@ void __fastcall AI_Fn1_SandMaggotQueen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // Explicit GuardStack(1) on the successful-cast path, GuardStack(0) after exhausting all 8 directions.
 // 1.14d mac: 00299c9f
 BOOL __fastcall AI_Monster_CastDirectionalSkillAtTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, D2MonStatsTxt * pMonStats) {
-    int32_t nTargetYPos;
-    int32_t nTargetXPos;
-    int nUnitXOffset;
-    int nCanSpawn;
-    int nOffsetY;
-    int32_t nSpawnMonsterId;
-    int nOffsetX;
-    uint8_t abyDirOctant[4];
-    uint8_t aDirFrameOffsets[8];
-    eD2UnitType eUnitType2;
-    D2MonStatsTxt* pMonStatsTmp = pMonStats;
-    eD2UnitType eUnitTypeTmp2 = pTargetUnit->eUnitType;
-    ::SGAMEDATA* pGameCopy = pGame;
-    if (eUnitTypeTmp2 == UNIT_OBJECT || (int)eUnitTypeTmp2 > 3 && (int)eUnitTypeTmp2 <= 5) {
-      nTargetYPos = pTargetUnit->pPath.pStaticPath->nPosY;
-    } else if (pTargetUnit->pPath.pDynamicPath) {
-      nTargetYPos = D2Common::PATH::DynamicPath::GetYPos(pTargetUnit->pPath.pDynamicPath);
-    } else {
-      nTargetYPos = 0;
+    uint8_t nDirIndex = D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit));
+    nDirIndex = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(nDirIndex);
+    const uint8_t aDirFrameOffsets[8] = { 6, 4, 2, 2, 2, 0, 6, 6 };
+    for (int32_t i = 0; i < 8; ++i) {
+      nDirIndex = nDirIndex % 8;
+      int nOffsetX;
+      int nOffsetY;
+      D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(aDirFrameOffsets[nDirIndex], &nOffsetX, &nOffsetY);
+      const int32_t nSpawnX = 3 * nOffsetX + D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+      const int32_t nSpawnY = 3 * nOffsetY + D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      const int32_t nSpawnMonsterId = D2Common::DATATBLS::MonsterTbls::CheckMonStatId(MonsterUnitFleshSpawner1);
+      if (pMonStats->aSkill[0] >= 0 && MONSTERAI_CanSpawnMonsterAt(nSpawnMonsterId, D2Common::Units::UNITS_GetRoom(pUnit), nSpawnX, nSpawnY, 0)) {
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], nullptr, nSpawnX, nSpawnY);
+        return 1;
+      }
+
+      ++nDirIndex;
     }
-
-    eUnitTypeTmp2 = pTargetUnit->eUnitType;
-    if (eUnitTypeTmp2 == UNIT_OBJECT || (int)eUnitTypeTmp2 > 3 && (int)eUnitTypeTmp2 <= 5) {
-      nTargetXPos = pTargetUnit->pPath.pStaticPath->nPosX;
-    } else if (pTargetUnit->pPath.pDynamicPath) {
-      nTargetXPos = D2Common::PATH::DynamicPath::GetXPos(pTargetUnit->pPath.pDynamicPath);
-    } else {
-      nTargetXPos = 0;
-    }
-
-    int nTargetUnitType = D2Common::Units::GetDirectionToCoords(pUnit, nTargetXPos, nTargetYPos);
-    abyDirOctant[0] = (uint8_t)nTargetUnitType;
-    uint8_t bVar1 = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2((uint8_t)nTargetUnitType);
-    aDirFrameOffsets[0] = 6;
-    aDirFrameOffsets[1] = 4;
-    aDirFrameOffsets[2] = 2;
-    aDirFrameOffsets[3] = 2;
-    aDirFrameOffsets[4] = 2;
-    aDirFrameOffsets[5] = 0;
-    aDirFrameOffsets[6] = 6;
-    aDirFrameOffsets[7] = 6;
-    int nDirIter = 0;
-    do {
-      bVar1 &= 7;
-      abyDirOctant[0] = bVar1;
-      D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(aDirFrameOffsets[bVar1], &nOffsetX, &nOffsetY);
-      eUnitType2 = pUnit->eUnitType;
-      if (eUnitType2 == UNIT_OBJECT || (int)eUnitType2 > 3 && (int)eUnitType2 <= 5) {
-        nTargetUnitType = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nTargetUnitType = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nTargetUnitType = 0;
-      }
-
-      nTargetUnitType += nOffsetX * 3;
-      eUnitTypeTmp2 = pUnit->eUnitType;
-      if (eUnitTypeTmp2 == UNIT_OBJECT || (int)eUnitTypeTmp2 > 3 && (int)eUnitTypeTmp2 <= 5) {
-        nUnitXOffset = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nUnitXOffset = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nUnitXOffset = 0;
-      }
-
-      nUnitXOffset += nOffsetY * 3;
-      nSpawnMonsterId = D2Common::DATATBLS::MonsterTbls::CheckMonStatId(0x12a);
-      if (pMonStatsTmp->aSkill[0] >= 0) {
-        nCanSpawn = MONSTERAI_CanSpawnMonsterAt(nSpawnMonsterId, D2Common::Units::UNITS_GetRoom(pUnit), nTargetUnitType, nUnitXOffset, 0);
-        if (nCanSpawn) {
-          SERVER_UNIT_CastSkill(pGameCopy, pUnit, pMonStatsTmp->aSkMode[0], (int)pMonStatsTmp->aSkill[0], nullptr, nTargetUnitType, nUnitXOffset);
-          return 1;
-        }
-      }
-
-      bVar1 = abyDirOctant[0] + 1;
-      abyDirOctant[0] = bVar1;
-      nDirIter++;
-    } while (nDirIter < 8);
 
     return 0;
 }

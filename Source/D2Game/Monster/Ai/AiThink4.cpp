@@ -8512,92 +8512,45 @@ void __fastcall AITHINK_Fn1_DruidBear(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 // Monster AI Function1 for an owned pet/guardian (e.g. totem/valkyrie-style summon). Gets the owner unit (re-plans and returns if none). Looks for a nearby hostile target; with RNG chance gated by MonStats range columns (difficulty-indexed shorts near TreasureClass) it may attack-walk toward the target, or drop the target. Otherwise it keeps near the owner: if too far it relocates next to the owner (SUNIT_RelocateUnit), and follows the owner's movement mode (Walk/TownWalk/Run) via AI_Pet_ExecuteMovementBehavior, falling back to AI_Pet_EvaluateMovementPriority; re-plans the next think (PlanNextAiMove 0x19) when nothing else acts.
 // 1.14d mac: 002ade57
 void __fastcall AITHINK_Fn1_Totem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    uint32_t DVar1;
-    int32_t nWalkResult;
-    BOOL nRelocResult;
-    int targetFindOutParams[2];
-    int32_t nDistToOwner;
-    BOOL bEngaged;
-    eD2PlayerAnimMode eOwnerAnimMode;
-    eD2UnitType eOwnerUnitType;
-    D2UnitStrc* pTarget;
-    pTarget = Ai::AiGeneral::GetOwnerUnit(pUnit);
-    if (!pTarget) {
+    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    if (!pOwner) {
       PlanNextAiMove(pGame, pUnit, 10);
       return;
     }
 
-    D2MonStatsTxt* pMonStats;
-    pMonStats = pAiParam->pMonStats;
-    D2UnitStrc* pNearTarget;
-    pNearTarget = MONSTERAI_FindTargetInRange(pGame, pUnit, pAiParam->pMonsterAiGeneral, targetFindOutParams, &bEngaged, 0x18);
-    if (bEngaged && pNearTarget) {
-      DVar1 = D2_SeedRoll(&pUnit->sSeed);
-      if ((int)(DVar1 % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-        nWalkResult = WalkTowardsUnitOffset(pGame, pUnit, pNearTarget, '\x06', 1);
-        if (nWalkResult) {
-          return;
-        }
-      }
-    }
-
-    DVar1 = D2_SeedRoll(&pUnit->sSeed);
-    if ((int)(DVar1 % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
-      pNearTarget = 0;
-      bEngaged = 0;
-    }
-
-    nDistToOwner = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
-    if (nDistToOwner > pMonStats->aip[2][pGame->nDifficulty]) {
-      uint32_t nOwnerPosX;
-      eOwnerUnitType = pTarget->eUnitType;
-      if (eOwnerUnitType == UNIT_OBJECT || (int)eOwnerUnitType > 3 && (int)eOwnerUnitType <= 5) {
-        eOwnerAnimMode = pTarget->pPath.pStaticPath->nPosY;
-      } else if (pTarget->pPath.pDynamicPath) {
-        eOwnerAnimMode = D2Common::PATH::DynamicPath::GetYPos(pTarget->pPath.pDynamicPath);
-      } else {
-        eOwnerAnimMode = Death;
-      }
-
-      eOwnerUnitType = pTarget->eUnitType;
-      if (eOwnerUnitType == UNIT_OBJECT || (int)eOwnerUnitType > 3 && (int)eOwnerUnitType <= 5) {
-        nOwnerPosX = pTarget->pPath.pStaticPath->nPosX;
-      } else if (pTarget->pPath.pDynamicPath) {
-        nOwnerPosX = D2Common::PATH::DynamicPath::GetXPos(pTarget->pPath.pDynamicPath);
-      } else {
-        nOwnerPosX = 0;
-      }
-
-      nRelocResult = UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, D2Common::Units::UNITS_GetRoom(pTarget), nOwnerPosX, eOwnerAnimMode, 0, 0);
-      if (nRelocResult) {
-        goto idle;
-      }
-    }
-
-    eOwnerAnimMode = pTarget->eAnimMode.ePlayerMode;
-    if (nDistToOwner > pMonStats->aip[3][pGame->nDifficulty]) {
-      if (eOwnerAnimMode == Walk || eOwnerAnimMode == TownWalk) {
-        nWalkResult = AI_Pet_ExecuteMovementBehavior(pGame, pTarget, pUnit, 0, 0, 0, 0);
-        if (nWalkResult) {
-          return;
-        }
-      }
-      if (eOwnerAnimMode == eD2PlayerAnimMode_ns::Run) {
-        nWalkResult = AI_Pet_ExecuteMovementBehavior(pGame, pTarget, pUnit, 0, 0, 0x3c, 0);
-        if (nWalkResult) {
-          return;
-        }
-      }
-    }
-
-    int nPriorityResult;
-    nPriorityResult = AI_Pet_EvaluateMovementPriority(pGame, pUnit, pNearTarget, pTarget, bEngaged, pAiParam, 0, 6);
-    if (nPriorityResult) {
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    int nDistance;
+    BOOL bEngaged;
+    D2UnitStrc* pNearTarget = MONSTERAI_FindTargetInRange(pGame, pUnit, pAiGeneral, &nDistance, &bEngaged, 24);
+    if (bEngaged && pNearTarget && (int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty] && WalkTowardsUnitOffset(pGame, pUnit, pNearTarget, 6, 1)) {
       return;
     }
 
-    idle:
-    PlanNextAiMove(pGame, pUnit, 0x19);
+    if ((int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[1][pGame->nDifficulty]) {
+      pNearTarget = nullptr;
+      bEngaged = FALSE;
+    }
+
+    const int32_t nDistToOwner = D2Common::Collision::GetCollisionDistance(pUnit, pOwner);
+    if (nDistToOwner > pMonStats->aip[2][pGame->nDifficulty] && UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, D2Common::Units::UNITS_GetRoom(pOwner), D2Common::Units::GetXPosFromDynamicPathUnitInline(pOwner), D2Common::Units::GetYPosFromDynamicPathUnitInline(pOwner), 0, 0)) {
+      PlanNextAiMove(pGame, pUnit, 25);
+      return;
+    }
+
+    const eD2PlayerAnimMode eOwnerMode = pOwner->eAnimMode.ePlayerMode;
+    if (nDistToOwner > pMonStats->aip[3][pGame->nDifficulty]) {
+      if ((eOwnerMode == Walk || eOwnerMode == TownWalk) && AI_Pet_ExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 0, 0)
+        || eOwnerMode == eD2PlayerAnimMode_ns::Run && AI_Pet_ExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 60, 0)) {
+        return;
+      }
+    }
+
+    if (AI_Pet_EvaluateMovementPriority(pGame, pUnit, pNearTarget, pOwner, bEngaged, pAiParam, 0, 6)) {
+      return;
+    }
+
+    PlanNextAiMove(pGame, pUnit, 25);
 }
 
 void __fastcall AI_SetStoredPosition(D2AiParamStrc * pAiParam, intptr_t nParam, int32_t nX, int32_t nY) {
