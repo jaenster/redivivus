@@ -7044,6 +7044,47 @@
       ]
     },
     {
+      "name": "AI_Baal_IsPortalInRange",
+      "address": "005ef5e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ef5e0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI::Baal",
+      "calledFunctions": [
+        "AI_Baal_IsPortalInRange",
+        "GetCollisionDistance"
+      ],
+      "usedTypes": [
+        "D2MonsterAiParameterStruct",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "720e443c",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "portal",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
       "name": "AITHINK_Fn1_BaalToStairs",
       "address": "005ef620",
       "lines": [
