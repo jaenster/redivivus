@@ -590,36 +590,29 @@ int32_t __fastcall SFILE_JulianDayNumber(int32_t nYear, int32_t nMonth, int32_t 
 }
 
 void __fastcall SFILE_GregorianCalendarFromJulian(int32_t nJulianDay, int * pYear, int * pMonth, int * pDay) {
-    int nYearsSinceEpoch;
-    int fpTmp;
-    int fpTmp2;
-    int fpTmp3;
-    int fpTmp4;
-    int uVar2;
-    int nTmp2;
+    int nAdjustedDay = nJulianDay;
     if (nJulianDay >= 0x8fc1d) {
-      nYearsSinceEpoch = (int)(((double)(nJulianDay - 0x1c7dd0) - 0.25) / 36524.25);
-      nJulianDay = nYearsSinceEpoch - (int)((double)nYearsSinceEpoch * 0.25) + 1 + nJulianDay;
+      int nCenturies = (int)(((double)(nJulianDay - 1867216) - 0.25) / 36524.25);
+      nAdjustedDay = nJulianDay + 1 + nCenturies - (int)(0.25 * nCenturies);
     }
 
-    nYearsSinceEpoch = (int)(((double)(nJulianDay - 0x2534ca) - 122.1) / 365.25 + 6680.0);
-    int nDaysBeforeYear = (int)((double)(nYearsSinceEpoch * 0x16d) + (double)nYearsSinceEpoch * 0.25);
-    int nMonth = (int)((double)(nJulianDay + 0x5f4 - nDaysBeforeYear) / 30.6001);
-    *pDay = nJulianDay + 0x5f4 - (int)((double)nMonth * 30.6001) - nDaysBeforeYear;
-    *pMonth = nMonth - 1;
-    if (nMonth - 1 > 0xc) {
-      *pMonth = nMonth - 0xd;
+    int nShiftedDay = nAdjustedDay + 1524;
+    int nYearCount = (int)(6680.0 + ((double)(nShiftedDay - 2439870) - 122.1) / 365.25);
+    int nDaysBeforeYear = (int)(365 * nYearCount + (0.25 * nYearCount));
+    int nMonthIndex = (int)((nShiftedDay - nDaysBeforeYear) / 30.6001);
+    *pDay = nShiftedDay - nDaysBeforeYear - (int)(30.6001 * nMonthIndex);
+    *pMonth = nMonthIndex - 1;
+    if (*pMonth > 12) {
+      *pMonth -= 12;
     }
 
-    *pYear = nYearsSinceEpoch - 0x126b;
+    *pYear = nYearCount - 4715;
     if (*pMonth > 2) {
-      *pYear = nYearsSinceEpoch - 0x126c;
+      --*pYear;
     }
-    if (*pYear > 0) {
-      return;
+    if (*pYear <= 0) {
+      --*pYear;
     }
-
-    (*pYear)--;
 }
 
 void __fastcall SFILE_DeleteOldLogFiles(char * szLogPrefix) {
