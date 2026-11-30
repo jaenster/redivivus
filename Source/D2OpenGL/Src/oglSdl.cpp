@@ -29,6 +29,17 @@
 // as the renderer's own texture filters leave it. Either way the rectangle follows the window
 // when it is resized or goes full screen.
 //
+// The renderer textures through the fixed-function pipeline (GL_TEXTURE_2D or
+// GL_TEXTURE_RECTANGLE, GL_MODULATE, the alpha test). Some GLs cannot: virgl, the virtio GPU
+// of a Linux guest under Parallels on Apple silicon, drops every draw whose shader takes a
+// texture coordinate through the fixed-function varyings (gl_TexCoord), which is every
+// fixed-function textured draw, so the frame stays black; a shader with its own varyings
+// draws. Under such a GL a GLSL 1.20 program stands in for that pipeline: it takes the same
+// vertex, colour and texture coordinate, and does what the renderer asks of it - the
+// projection, the texture of the target enabled modulated by the colour, the alpha test.
+// The renderer's glEnable, glDisable and glAlphaFunc (MacSdkOnWin32.h) keep it in step. It
+// is used on virgl, or as D2_OPENGL_SHADER asks (1 always, 0 never).
+//
 // Win32Posix build only.
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 
@@ -313,6 +324,284 @@ void sSdlGlPresentScene() {
     f.pfnBindFramebuffer(kGlFramebuffer, 0);
 }
 
+// The GL names of the fixed-function state the stand-in follows (gl.h, ARB_texture_rectangle)
+// and of the shader entry points it uses (GL 2.0).
+enum : GLenum {
+    kGlTexture2d = 0x0DE1,
+    kGlTextureRectangle = 0x84F5,
+    kGlAlphaTest = 0x0BC0,
+    kGlNever = 0x0200,
+    kGlAlways = 0x0207,
+    kGlVertexShader = 0x8B31,
+    kGlFragmentShader = 0x8B30,
+    kGlCompileStatus = 0x8B81,
+    kGlLinkStatus = 0x8B82,
+};
+
+struct SdlGlShader {
+    GLuint (*pfnCreateShader)(GLenum);
+    void (*pfnShaderSource)(GLuint, GLsizei, const char * const *, const GLint *);
+    void (*pfnCompileShader)(GLuint);
+    void (*pfnGetShaderiv)(GLuint, GLenum, GLint *);
+    void (*pfnGetShaderInfoLog)(GLuint, GLsizei, GLsizei *, char *);
+    void (*pfnDeleteShader)(GLuint);
+    GLuint (*pfnCreateProgram)();
+    void (*pfnAttachShader)(GLuint, GLuint);
+    void (*pfnLinkProgram)(GLuint);
+    void (*pfnGetProgramiv)(GLuint, GLenum, GLint *);
+    void (*pfnGetProgramInfoLog)(GLuint, GLsizei, GLsizei *, char *);
+    void (*pfnDeleteProgram)(GLuint);
+    void (*pfnUseProgram)(GLuint);
+    GLint (*pfnGetUniformLocation)(GLuint, const char *);
+    void (*pfnUniform1i)(GLint, GLint);
+    void (*pfnUniform1f)(GLint, GLfloat);
+    bool bActive;          // the stand-in is in use on this context
+};
+
+// One program per texture target: none, 2D, rectangle (made when first wanted).
+enum { kSdlGlUntextured, kSdlGlTextured2d, kSdlGlTexturedRect, kSdlGlPrograms };
+
+struct SdlGlProgram {
+    GLuint hProgram;       // 0 until made
+    bool bFailed;          // made and failed: that target draws fixed-function
+    GLint nAlphaFunc, nAlphaRef;
+    // The uniforms as last set, so that only a change is sent.
+    GLint nSetFunc;
+    GLfloat fSetRef;
+};
+
+// The fixed-function state as the renderer set it on this context (GL's defaults at first).
+struct SdlGlFixed {
+    bool bTexture2d, bTextureRect, bAlphaTest;
+    GLenum eAlphaFunc;
+    GLfloat fAlphaRef;
+};
+
+SdlGlShader gtSdlGlShader;
+SdlGlProgram gaSdlGlProgram[kSdlGlPrograms];
+SdlGlFixed gtSdlGlFixed = {false, false, false, kGlAlways, 0.0f};
+int gnSdlGlBound = -1;     // the program in use, -1 none
+
+const char kszSdlGlVertex[] =
+    "#version 120\n"
+    "varying vec4 vColor;\n"
+    "varying vec2 vTexCoord;\n"
+    "void main() {\n"
+    "    vColor = gl_Color;\n"
+    "    vTexCoord = gl_MultiTexCoord0.xy;\n"
+    "    gl_Position = gl_ModelViewProjectionMatrix * gl_Vertex;\n"
+    "}\n";
+
+// The texel (when a target is enabled) modulated by the colour, then the alpha test: the
+// function as GL numbers it from GL_NEVER, 8 when the test is off.
+const char * const kaszSdlGlFragmentHead[kSdlGlPrograms] = {
+    "#version 120\n"
+    "vec4 sTexel(vec2 vAt) { return vec4(1.0); }\n",
+    "#version 120\n"
+    "uniform sampler2D uTexture;\n"
+    "vec4 sTexel(vec2 vAt) { return texture2D(uTexture, vAt); }\n",
+    "#version 120\n"
+    "#extension GL_ARB_texture_rectangle : require\n"
+    "uniform sampler2DRect uTexture;\n"
+    "vec4 sTexel(vec2 vAt) { return texture2DRect(uTexture, vAt); }\n",
+};
+
+const char kszSdlGlFragmentBody[] =
+    "varying vec4 vColor;\n"
+    "varying vec2 vTexCoord;\n"
+    "uniform int uAlphaFunc;\n"
+    "uniform float uAlphaRef;\n"
+    "void main() {\n"
+    "    vec4 vOut = sTexel(vTexCoord) * vColor;\n"
+    "    float a = vOut.a;\n"
+    "    bool bPass = uAlphaFunc == 8 || uAlphaFunc == 7 ||\n"
+    "        (uAlphaFunc == 1 && a < uAlphaRef) || (uAlphaFunc == 2 && a == uAlphaRef) ||\n"
+    "        (uAlphaFunc == 3 && a <= uAlphaRef) || (uAlphaFunc == 4 && a > uAlphaRef) ||\n"
+    "        (uAlphaFunc == 5 && a != uAlphaRef) || (uAlphaFunc == 6 && a >= uAlphaRef);\n"
+    "    if (!bPass) discard;\n"
+    "    gl_FragColor = vOut;\n"
+    "}\n";
+
+// The entry points; false when the GL has no GLSL.
+bool sSdlGlLoadShader() {
+    SdlGlShader & s = gtSdlGlShader;
+    sSdlGlProc(&s.pfnCreateShader, "glCreateShader", "glCreateShaderObjectARB");
+    sSdlGlProc(&s.pfnShaderSource, "glShaderSource", "glShaderSourceARB");
+    sSdlGlProc(&s.pfnCompileShader, "glCompileShader", "glCompileShaderARB");
+    sSdlGlProc(&s.pfnGetShaderiv, "glGetShaderiv", "glGetObjectParameterivARB");
+    sSdlGlProc(&s.pfnGetShaderInfoLog, "glGetShaderInfoLog", "glGetInfoLogARB");
+    sSdlGlProc(&s.pfnDeleteShader, "glDeleteShader", "glDeleteObjectARB");
+    sSdlGlProc(&s.pfnCreateProgram, "glCreateProgram", "glCreateProgramObjectARB");
+    sSdlGlProc(&s.pfnAttachShader, "glAttachShader", "glAttachObjectARB");
+    sSdlGlProc(&s.pfnLinkProgram, "glLinkProgram", "glLinkProgramARB");
+    sSdlGlProc(&s.pfnGetProgramiv, "glGetProgramiv", "glGetObjectParameterivARB");
+    sSdlGlProc(&s.pfnGetProgramInfoLog, "glGetProgramInfoLog", "glGetInfoLogARB");
+    sSdlGlProc(&s.pfnDeleteProgram, "glDeleteProgram", "glDeleteObjectARB");
+    sSdlGlProc(&s.pfnUseProgram, "glUseProgram", "glUseProgramObjectARB");
+    sSdlGlProc(&s.pfnGetUniformLocation, "glGetUniformLocation", "glGetUniformLocationARB");
+    sSdlGlProc(&s.pfnUniform1i, "glUniform1i", "glUniform1iARB");
+    sSdlGlProc(&s.pfnUniform1f, "glUniform1f", "glUniform1fARB");
+    return s.pfnCreateShader && s.pfnShaderSource && s.pfnCompileShader && s.pfnGetShaderiv &&
+           s.pfnGetShaderInfoLog && s.pfnDeleteShader && s.pfnCreateProgram && s.pfnAttachShader &&
+           s.pfnLinkProgram && s.pfnGetProgramiv && s.pfnGetProgramInfoLog && s.pfnDeleteProgram &&
+           s.pfnUseProgram && s.pfnGetUniformLocation && s.pfnUniform1i && s.pfnUniform1f;
+}
+
+GLuint sSdlGlCompile(GLenum eType, const char * const * aszSource, GLsizei nSources) {
+    const SdlGlShader & s = gtSdlGlShader;
+    GLuint hShader = s.pfnCreateShader(eType);
+    s.pfnShaderSource(hShader, nSources, aszSource, nullptr);
+    s.pfnCompileShader(hShader);
+    GLint bOk = 0;
+    s.pfnGetShaderiv(hShader, kGlCompileStatus, &bOk);
+    if (!bOk) {
+        char szLog[512] = "";
+        s.pfnGetShaderInfoLog(hShader, sizeof(szLog), nullptr, szLog);
+        LOGFILE_WriteStringToFile((char *)"OpenGLSDL: *** a fixed-function stand-in shader did not compile. (%s)", szLog);
+        s.pfnDeleteShader(hShader);
+        return 0;
+    }
+    return hShader;
+}
+
+// The program for one texture target, made when first wanted; false when it would not make.
+bool sSdlGlMakeProgram(int nProgram) {
+    const SdlGlShader & s = gtSdlGlShader;
+    SdlGlProgram & p = gaSdlGlProgram[nProgram];
+    if (p.hProgram || p.bFailed) {
+        return p.hProgram != 0;
+    }
+    p.bFailed = true;
+    const char * const aszVertex[] = {kszSdlGlVertex};
+    const char * const aszFragment[] = {kaszSdlGlFragmentHead[nProgram], kszSdlGlFragmentBody};
+    GLuint hVertex = sSdlGlCompile(kGlVertexShader, aszVertex, 1);
+    GLuint hFragment = hVertex ? sSdlGlCompile(kGlFragmentShader, aszFragment, 2) : 0;
+    if (!hFragment) {
+        if (hVertex) {
+            s.pfnDeleteShader(hVertex);
+        }
+        return false;
+    }
+    GLuint hProgram = s.pfnCreateProgram();
+    s.pfnAttachShader(hProgram, hVertex);
+    s.pfnAttachShader(hProgram, hFragment);
+    s.pfnLinkProgram(hProgram);
+    s.pfnDeleteShader(hVertex);
+    s.pfnDeleteShader(hFragment);
+    GLint bOk = 0;
+    s.pfnGetProgramiv(hProgram, kGlLinkStatus, &bOk);
+    if (!bOk) {
+        char szLog[512] = "";
+        s.pfnGetProgramInfoLog(hProgram, sizeof(szLog), nullptr, szLog);
+        LOGFILE_WriteStringToFile((char *)"OpenGLSDL: *** a fixed-function stand-in program did not link. (%s)", szLog);
+        s.pfnDeleteProgram(hProgram);
+        return false;
+    }
+    s.pfnUseProgram(hProgram);
+    GLint nTexture = s.pfnGetUniformLocation(hProgram, "uTexture");
+    if (nTexture >= 0) {
+        s.pfnUniform1i(nTexture, 0);
+    }
+    p.hProgram = hProgram;
+    p.bFailed = false;
+    p.nAlphaFunc = s.pfnGetUniformLocation(hProgram, "uAlphaFunc");
+    p.nAlphaRef = s.pfnGetUniformLocation(hProgram, "uAlphaRef");
+    p.nSetFunc = -1;
+    p.fSetRef = -1.0f;
+    gnSdlGlBound = nProgram;
+    return true;
+}
+
+// Puts the program for the state the renderer set in use, its uniforms in step.
+void sSdlGlSyncShader() {
+    if (!gtSdlGlShader.bActive) {
+        return;
+    }
+    const SdlGlFixed & t = gtSdlGlFixed;
+    // GL's target precedence: a rectangle texture over a 2D one.
+    int nProgram = t.bTextureRect ? kSdlGlTexturedRect : t.bTexture2d ? kSdlGlTextured2d : kSdlGlUntextured;
+    if (!sSdlGlMakeProgram(nProgram)) {
+        if (gnSdlGlBound != -1) {
+            gtSdlGlShader.pfnUseProgram(0);
+            gnSdlGlBound = -1;
+        }
+        return;
+    }
+    SdlGlProgram & p = gaSdlGlProgram[nProgram];
+    if (gnSdlGlBound != nProgram) {
+        gtSdlGlShader.pfnUseProgram(p.hProgram);
+        gnSdlGlBound = nProgram;
+    }
+    GLint nFunc = t.bAlphaTest ? (GLint)(t.eAlphaFunc - kGlNever) : 8;
+    if (nFunc < 0 || nFunc > 8) {
+        nFunc = 8;
+    }
+    if (p.nSetFunc != nFunc) {
+        gtSdlGlShader.pfnUniform1i(p.nAlphaFunc, nFunc);
+        p.nSetFunc = nFunc;
+    }
+    if (p.fSetRef != t.fAlphaRef) {
+        gtSdlGlShader.pfnUniform1f(p.nAlphaRef, t.fAlphaRef);
+        p.fSetRef = t.fAlphaRef;
+    }
+}
+
+// A context was made: GL's defaults again, and the stand-in in use when this GL needs it.
+void sSdlGlStartShader() {
+    memset(gaSdlGlProgram, 0, sizeof(gaSdlGlProgram));
+    gtSdlGlFixed = {false, false, false, kGlAlways, 0.0f};
+    gnSdlGlBound = -1;
+    memset(&gtSdlGlShader, 0, sizeof(gtSdlGlShader));
+
+    const char * szRenderer = (const char *)::glGetString(GL_RENDERER);
+    const char * szWant = SDL_getenv("D2_OPENGL_SHADER");
+    bool bWant = szWant && *szWant ? *szWant != '0' : szRenderer && strstr(szRenderer, "virgl") != nullptr;
+    if (!bWant) {
+        return;
+    }
+    if (!sSdlGlLoadShader()) {
+        LOGFILE_WriteStringToFile((char *)"OpenGLSDL: *** no GLSL: textures are drawn fixed-function.");
+        memset(&gtSdlGlShader, 0, sizeof(gtSdlGlShader));
+        return;
+    }
+    gtSdlGlShader.bActive = true;
+    sSdlGlSyncShader();
+    LOGFILE_WriteStringToFile((char *)"OpenGLSDL: textures are drawn with a shader in place of the fixed-function pipeline (%s).",
+                              szRenderer ? szRenderer : "?");
+}
+
+void sSdlGlStopShader() {
+    if (gtSdlGlShader.bActive) {
+        gtSdlGlShader.pfnUseProgram(0);
+        for (SdlGlProgram & p : gaSdlGlProgram) {
+            if (p.hProgram) {
+                gtSdlGlShader.pfnDeleteProgram(p.hProgram);
+            }
+        }
+    }
+    memset(gaSdlGlProgram, 0, sizeof(gaSdlGlProgram));
+    memset(&gtSdlGlShader, 0, sizeof(gtSdlGlShader));
+    gnSdlGlBound = -1;
+}
+
+// Records one capability the stand-in follows; false for any other.
+bool sSdlGlSetFixed(GLenum eCap, bool bOn) {
+    SdlGlFixed & t = gtSdlGlFixed;
+    switch (eCap) {
+    case kGlTexture2d:
+        t.bTexture2d = bOn;
+        return true;
+    case kGlTextureRectangle:
+        t.bTextureRect = bOn;
+        return true;
+    case kGlAlphaTest:
+        t.bAlphaTest = bOn;
+        return true;
+    default:
+        return false;
+    }
+}
+
 // Full screen: the resolution (0 640x480, otherwise 800x600) as the reported display mode.
 // Win32Posix records it and never switches the hardware; the game's popup of that size then
 // covers the reported screen and is shown desktop-fullscreen.
@@ -396,6 +685,7 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     }
     gpSdlGlWindow = pWindow;
     ghSdlGlContext = hContext;
+    sSdlGlStartShader();
     if (!sSdlGlLoadFbo()) {
         LOGFILE_WriteStringToFile((char *)"OpenGLSDLOpenWindow: no framebuffer objects, drawing into the window.");
     }
@@ -425,6 +715,7 @@ void OGL_MacCloseWindow() {
         return;
     }
     if (SDL_GL_GetCurrentContext() == ghSdlGlContext) {
+        sSdlGlStopShader();
         if (gtSdlGlFbo.bReady) {
             gtSdlGlFbo.pfnBindFramebuffer(kGlFramebuffer, 0);
             sSdlGlFreeTarget(gtSdlGlPrescaled);
@@ -435,6 +726,9 @@ void OGL_MacCloseWindow() {
     memset(&gtSdlGlScene, 0, sizeof(gtSdlGlScene));
     memset(&gtSdlGlPrescaled, 0, sizeof(gtSdlGlPrescaled));
     memset(&gtSdlGlFbo, 0, sizeof(gtSdlGlFbo));
+    memset(gaSdlGlProgram, 0, sizeof(gaSdlGlProgram));
+    memset(&gtSdlGlShader, 0, sizeof(gtSdlGlShader));
+    gnSdlGlBound = -1;
     SDL_GL_DestroyContext(ghSdlGlContext);
     ghSdlGlContext = nullptr;
     gpSdlGlWindow = nullptr;
@@ -454,5 +748,30 @@ void OGL_MacSwapBuffers() {
 }
 
 }  // namespace D2OpenGL::oglMac
+
+namespace D2OpenGL {
+
+void glEnable(GLenum eCap) {
+    ::glEnable(eCap);
+    if (oglMac::sSdlGlSetFixed(eCap, true)) {
+        oglMac::sSdlGlSyncShader();
+    }
+}
+
+void glDisable(GLenum eCap) {
+    ::glDisable(eCap);
+    if (oglMac::sSdlGlSetFixed(eCap, false)) {
+        oglMac::sSdlGlSyncShader();
+    }
+}
+
+void glAlphaFunc(GLenum eFunc, GLclampf fRef) {
+    ::glAlphaFunc(eFunc, fRef);
+    oglMac::gtSdlGlFixed.eAlphaFunc = eFunc;
+    oglMac::gtSdlGlFixed.fAlphaRef = fRef < 0.0f ? 0.0f : fRef > 1.0f ? 1.0f : fRef;
+    oglMac::sSdlGlSyncShader();
+}
+
+}  // namespace D2OpenGL
 
 #endif  // !defined(_WIN32) && D2_BACKEND_POSIX
