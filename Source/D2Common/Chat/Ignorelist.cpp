@@ -76,7 +76,7 @@ template<> __attribute__((noinline)) inline void TSExplicitList<StringEntryNode,
 }
 
 // 1.14d mac: 001995f6 TSExplicitList<MappingEntryNode, -572662307>::UnlinkAll
-template<> __attribute__((noinline)) inline void TSExplicitList<MappingEntryNode, -572662307>::UnlinkAll() {
+template<> inline void TSExplicitList<MappingEntryNode, -572662307>::UnlinkAll() {
     while (true) {
       intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
       if (!nNode) {
