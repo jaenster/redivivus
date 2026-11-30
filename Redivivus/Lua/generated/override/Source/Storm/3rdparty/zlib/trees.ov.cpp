@@ -4,90 +4,90 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13583 = &tr_static_init_Unref_00421040; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13584 = &tr_static_init_Unref_00421060; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13585 = &tr_static_init_Unref_00421070; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13586 = &tr_static_init_Unref_00421080; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13587 = &tr_static_init_Unref_004212b0; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13588 = &tr_static_init; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13589 = &init_block; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13590 = &pqdownheap; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13591 = &gen_bitlen; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13592 = &scan_tree; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13593 = &send_tree; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13594 = &send_all_trees; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13595 = &_tr_tally; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13596 = &compress_block; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13597 = &detect_data_type; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13598 = &bi_reverse; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13599 = &bi_flush; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13600 = &bi_windup; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13601 = &copy_block; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13602 = &_tr_init; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13603 = &gen_codes; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13604 = &build_tree; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13605 = &build_bl_tree; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13606 = &_tr_stored_block; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13607 = &_tr_flush_bits; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13608 = &_tr_align; }
-namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13609 = &_tr_flush_block; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13558 = &tr_static_init_Unref_00421040; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13559 = &tr_static_init_Unref_00421060; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13560 = &tr_static_init_Unref_00421070; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13561 = &tr_static_init_Unref_00421080; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13562 = &tr_static_init_Unref_004212b0; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13563 = &tr_static_init; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13564 = &init_block; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13565 = &pqdownheap; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13566 = &gen_bitlen; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13567 = &scan_tree; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13568 = &send_tree; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13569 = &send_all_trees; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13570 = &_tr_tally; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13571 = &compress_block; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13572 = &detect_data_type; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13573 = &bi_reverse; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13574 = &bi_flush; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13575 = &bi_windup; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13576 = &copy_block; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13577 = &_tr_init; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13578 = &gen_codes; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13579 = &build_tree; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13580 = &build_bl_tree; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13581 = &_tr_stored_block; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13582 = &_tr_flush_bits; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13583 = &_tr_align; }
+namespace Storm::_3rdparty::zlib::trees { constexpr auto d2lua_ov_13584 = &_tr_flush_block; }
 
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421040", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13583, "v");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421060", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13584, "v");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421070", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13585, "v");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421080", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13586, "v");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.tr_static_init_Unref_004212b0", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13587, "v");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.tr_static_init", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13588, "v");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.init_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13589, "vp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.pqdownheap", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13590, "vnpp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.gen_bitlen", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13591, "vpp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.scan_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13592, "vnpp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.send_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13593, "vppn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.send_all_trees", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13594, "vnnnp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees._tr_tally", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13595, "npnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.compress_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13596, "vppp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.detect_data_type", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13597, "np");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.bi_reverse", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13598, "nnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.bi_flush", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13599, "vp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.bi_windup", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13600, "vp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.copy_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13601, "vppnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees._tr_init", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13602, "vp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.gen_codes", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13603, "vpnp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.build_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13604, "vpp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.build_bl_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13605, "np");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees._tr_stored_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13606, "vppnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees._tr_flush_bits", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13607, "vp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees._tr_align", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13608, "vp");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees._tr_flush_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13609, "vppnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421040", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13558, "v");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421060", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13559, "v");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421070", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13560, "v");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421080", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13561, "v");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.tr_static_init_Unref_004212b0", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13562, "v");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.tr_static_init", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13563, "v");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.init_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13564, "vp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.pqdownheap", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13565, "vnpp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.gen_bitlen", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13566, "vpp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.scan_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13567, "vnpp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.send_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13568, "vppn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.send_all_trees", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13569, "vnnnp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees._tr_tally", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13570, "npnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.compress_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13571, "vppp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.detect_data_type", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13572, "np");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.bi_reverse", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13573, "nnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.bi_flush", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13574, "vp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.bi_windup", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13575, "vp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.copy_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13576, "vppnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees._tr_init", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13577, "vp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.gen_codes", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13578, "vpnp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.build_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13579, "vpp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees.build_bl_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13580, "np");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees._tr_stored_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13581, "vppnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees._tr_flush_bits", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13582, "vp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees._tr_align", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13583, "vp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.trees._tr_flush_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13584, "vppnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13583, "Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421040", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13583, 6, "v", ""),
-    D2LUA_OV(13584, "Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421060", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13584, 6, "v", ""),
-    D2LUA_OV(13585, "Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421070", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13585, 6, "v", ""),
-    D2LUA_OV(13586, "Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421080", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13586, 6, "v", ""),
-    D2LUA_OV(13587, "Storm._3rdparty.zlib.trees.tr_static_init_Unref_004212b0", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13587, 6, "v", ""),
-    D2LUA_OV(13588, "Storm._3rdparty.zlib.trees.tr_static_init", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13588, 6, "v", ""),
-    D2LUA_OV(13589, "Storm._3rdparty.zlib.trees.init_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13589, 6, "vp", "deflate_state"),
-    D2LUA_OV(13590, "Storm._3rdparty.zlib.trees.pqdownheap", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13590, 6, "vnpp", "deflate_state|ct_data"),
-    D2LUA_OV(13591, "Storm._3rdparty.zlib.trees.gen_bitlen", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13591, 6, "vpp", "tree_desc|deflate_state"),
-    D2LUA_OV(13592, "Storm._3rdparty.zlib.trees.scan_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13592, 6, "vnpp", "deflate_state|ct_data"),
-    D2LUA_OV(13593, "Storm._3rdparty.zlib.trees.send_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13593, 6, "vppn", "deflate_state|ct_data"),
-    D2LUA_OV(13594, "Storm._3rdparty.zlib.trees.send_all_trees", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13594, 6, "vnnnp", "deflate_state"),
-    D2LUA_OV(13595, "Storm._3rdparty.zlib.trees._tr_tally", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13595, 6, "npnn", "deflate_state"),
-    D2LUA_OV(13596, "Storm._3rdparty.zlib.trees.compress_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13596, 6, "vppp", "ct_data|ct_data|deflate_state"),
-    D2LUA_OV(13597, "Storm._3rdparty.zlib.trees.detect_data_type", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13597, 6, "np", "deflate_state"),
-    D2LUA_OV(13598, "Storm._3rdparty.zlib.trees.bi_reverse", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13598, 6, "nnn", ""),
-    D2LUA_OV(13599, "Storm._3rdparty.zlib.trees.bi_flush", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13599, 6, "vp", "deflate_state"),
-    D2LUA_OV(13600, "Storm._3rdparty.zlib.trees.bi_windup", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13600, 6, "vp", "deflate_state"),
-    D2LUA_OV(13601, "Storm._3rdparty.zlib.trees.copy_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13601, 6, "vppnn", "deflate_state|uint8_t"),
-    D2LUA_OV(13602, "Storm._3rdparty.zlib.trees._tr_init", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13602, 6, "vp", "deflate_state"),
-    D2LUA_OV(13603, "Storm._3rdparty.zlib.trees.gen_codes", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13603, 6, "vpnp", "ct_data|uint16_t"),
-    D2LUA_OV(13604, "Storm._3rdparty.zlib.trees.build_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13604, 6, "vpp", "tree_desc|deflate_state"),
-    D2LUA_OV(13605, "Storm._3rdparty.zlib.trees.build_bl_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13605, 6, "np", "deflate_state"),
-    D2LUA_OV(13606, "Storm._3rdparty.zlib.trees._tr_stored_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13606, 6, "vppnn", "deflate_state|char"),
-    D2LUA_OV(13607, "Storm._3rdparty.zlib.trees._tr_flush_bits", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13607, 6, "vp", "deflate_state"),
-    D2LUA_OV(13608, "Storm._3rdparty.zlib.trees._tr_align", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13608, 6, "vp", "deflate_state"),
-    D2LUA_OV(13609, "Storm._3rdparty.zlib.trees._tr_flush_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13609, 6, "vppnn", "deflate_state|char"),
+    D2LUA_OV(13558, "Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421040", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13558, 6, "v", ""),
+    D2LUA_OV(13559, "Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421060", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13559, 6, "v", ""),
+    D2LUA_OV(13560, "Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421070", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13560, 6, "v", ""),
+    D2LUA_OV(13561, "Storm._3rdparty.zlib.trees.tr_static_init_Unref_00421080", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13561, 6, "v", ""),
+    D2LUA_OV(13562, "Storm._3rdparty.zlib.trees.tr_static_init_Unref_004212b0", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13562, 6, "v", ""),
+    D2LUA_OV(13563, "Storm._3rdparty.zlib.trees.tr_static_init", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13563, 6, "v", ""),
+    D2LUA_OV(13564, "Storm._3rdparty.zlib.trees.init_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13564, 6, "vp", "deflate_state"),
+    D2LUA_OV(13565, "Storm._3rdparty.zlib.trees.pqdownheap", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13565, 6, "vnpp", "deflate_state|ct_data"),
+    D2LUA_OV(13566, "Storm._3rdparty.zlib.trees.gen_bitlen", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13566, 6, "vpp", "tree_desc|deflate_state"),
+    D2LUA_OV(13567, "Storm._3rdparty.zlib.trees.scan_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13567, 6, "vnpp", "deflate_state|ct_data"),
+    D2LUA_OV(13568, "Storm._3rdparty.zlib.trees.send_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13568, 6, "vppn", "deflate_state|ct_data"),
+    D2LUA_OV(13569, "Storm._3rdparty.zlib.trees.send_all_trees", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13569, 6, "vnnnp", "deflate_state"),
+    D2LUA_OV(13570, "Storm._3rdparty.zlib.trees._tr_tally", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13570, 6, "npnn", "deflate_state"),
+    D2LUA_OV(13571, "Storm._3rdparty.zlib.trees.compress_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13571, 6, "vppp", "ct_data|ct_data|deflate_state"),
+    D2LUA_OV(13572, "Storm._3rdparty.zlib.trees.detect_data_type", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13572, 6, "np", "deflate_state"),
+    D2LUA_OV(13573, "Storm._3rdparty.zlib.trees.bi_reverse", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13573, 6, "nnn", ""),
+    D2LUA_OV(13574, "Storm._3rdparty.zlib.trees.bi_flush", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13574, 6, "vp", "deflate_state"),
+    D2LUA_OV(13575, "Storm._3rdparty.zlib.trees.bi_windup", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13575, 6, "vp", "deflate_state"),
+    D2LUA_OV(13576, "Storm._3rdparty.zlib.trees.copy_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13576, 6, "vppnn", "deflate_state|uint8_t"),
+    D2LUA_OV(13577, "Storm._3rdparty.zlib.trees._tr_init", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13577, 6, "vp", "deflate_state"),
+    D2LUA_OV(13578, "Storm._3rdparty.zlib.trees.gen_codes", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13578, 6, "vpnp", "ct_data|uint16_t"),
+    D2LUA_OV(13579, "Storm._3rdparty.zlib.trees.build_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13579, 6, "vpp", "tree_desc|deflate_state"),
+    D2LUA_OV(13580, "Storm._3rdparty.zlib.trees.build_bl_tree", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13580, 6, "np", "deflate_state"),
+    D2LUA_OV(13581, "Storm._3rdparty.zlib.trees._tr_stored_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13581, 6, "vppnn", "deflate_state|char"),
+    D2LUA_OV(13582, "Storm._3rdparty.zlib.trees._tr_flush_bits", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13582, 6, "vp", "deflate_state"),
+    D2LUA_OV(13583, "Storm._3rdparty.zlib.trees._tr_align", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13583, 6, "vp", "deflate_state"),
+    D2LUA_OV(13584, "Storm._3rdparty.zlib.trees._tr_flush_block", ::Storm::_3rdparty::zlib::trees::d2lua_ov_13584, 6, "vppnn", "deflate_state|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_3rdparty_zlib_trees = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

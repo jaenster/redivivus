@@ -4,27 +4,27 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11444 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int32_t, BYTE, int32_t)>(&DrawSolidRectEx); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11445 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int32_t, DWORD, BYTE)>(&DrawSolidRectAlpha); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11446 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int32_t, BYTE, BYTE)>(&DrawLine); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11447 = static_cast<void (__fastcall *)(RECT *, DWORD)>(&DrawRect); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11448 = static_cast<void (__fastcall *)(RECT *, DWORD)>(&DrawRectEx); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11449 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawSolidRect); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11419 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int32_t, BYTE, int32_t)>(&DrawSolidRectEx); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11420 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int32_t, DWORD, BYTE)>(&DrawSolidRectAlpha); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11421 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int32_t, BYTE, BYTE)>(&DrawLine); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11422 = static_cast<void (__fastcall *)(RECT *, DWORD)>(&DrawRect); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11423 = static_cast<void (__fastcall *)(RECT *, DWORD)>(&DrawRectEx); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11424 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawSolidRect); }
 
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawSolidRectEx", ::D2Glide::Renderer::Glide::d2lua_ov_11444, "vnnnnnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawSolidRectAlpha", ::D2Glide::Renderer::Glide::d2lua_ov_11445, "vnnnnnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawLine", ::D2Glide::Renderer::Glide::d2lua_ov_11446, "vnnnnnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawRect", ::D2Glide::Renderer::Glide::d2lua_ov_11447, "vpn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawRectEx", ::D2Glide::Renderer::Glide::d2lua_ov_11448, "vpn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawSolidRect", ::D2Glide::Renderer::Glide::d2lua_ov_11449, "vpn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawSolidRectEx", ::D2Glide::Renderer::Glide::d2lua_ov_11419, "vnnnnnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawSolidRectAlpha", ::D2Glide::Renderer::Glide::d2lua_ov_11420, "vnnnnnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawLine", ::D2Glide::Renderer::Glide::d2lua_ov_11421, "vnnnnnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawRect", ::D2Glide::Renderer::Glide::d2lua_ov_11422, "vpn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawRectEx", ::D2Glide::Renderer::Glide::d2lua_ov_11423, "vpn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawSolidRect", ::D2Glide::Renderer::Glide::d2lua_ov_11424, "vpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11444, "D2Glide.Renderer.Glide.DrawSolidRectEx", ::D2Glide::Renderer::Glide::d2lua_ov_11444, 4, "vnnnnnn", ""),
-    D2LUA_OV(11445, "D2Glide.Renderer.Glide.DrawSolidRectAlpha", ::D2Glide::Renderer::Glide::d2lua_ov_11445, 4, "vnnnnnn", ""),
-    D2LUA_OV(11446, "D2Glide.Renderer.Glide.DrawLine", ::D2Glide::Renderer::Glide::d2lua_ov_11446, 4, "vnnnnnn", ""),
-    D2LUA_OV(11447, "D2Glide.Renderer.Glide.DrawRect", ::D2Glide::Renderer::Glide::d2lua_ov_11447, 4, "vpn", "RECT"),
-    D2LUA_OV(11448, "D2Glide.Renderer.Glide.DrawRectEx", ::D2Glide::Renderer::Glide::d2lua_ov_11448, 4, "vpn", "RECT"),
-    D2LUA_OV(11449, "D2Glide.Renderer.Glide.DrawSolidRect", ::D2Glide::Renderer::Glide::d2lua_ov_11449, 4, "vpn", "RECT"),
+    D2LUA_OV(11419, "D2Glide.Renderer.Glide.DrawSolidRectEx", ::D2Glide::Renderer::Glide::d2lua_ov_11419, 4, "vnnnnnn", ""),
+    D2LUA_OV(11420, "D2Glide.Renderer.Glide.DrawSolidRectAlpha", ::D2Glide::Renderer::Glide::d2lua_ov_11420, 4, "vnnnnnn", ""),
+    D2LUA_OV(11421, "D2Glide.Renderer.Glide.DrawLine", ::D2Glide::Renderer::Glide::d2lua_ov_11421, 4, "vnnnnnn", ""),
+    D2LUA_OV(11422, "D2Glide.Renderer.Glide.DrawRect", ::D2Glide::Renderer::Glide::d2lua_ov_11422, 4, "vpn", "RECT"),
+    D2LUA_OV(11423, "D2Glide.Renderer.Glide.DrawRectEx", ::D2Glide::Renderer::Glide::d2lua_ov_11423, 4, "vpn", "RECT"),
+    D2LUA_OV(11424, "D2Glide.Renderer.Glide.DrawSolidRect", ::D2Glide::Renderer::Glide::d2lua_ov_11424, 4, "vpn", "RECT"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Glide_Src_glEngine = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

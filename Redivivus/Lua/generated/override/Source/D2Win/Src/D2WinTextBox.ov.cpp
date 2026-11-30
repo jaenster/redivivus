@@ -4,135 +4,135 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12782 = &D2WINTEXTBOX_ComputeLineSpacingForLanguage; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12783 = &D2WINTEXTBOX_ClearAllLines; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12784 = &D2WINTEXTBOX_SetLinePadding; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12785 = &D2WINTEXTBOX_SetLineCellTextW; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12786 = &D2WINTEXTBOX_ClearLineRow; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12787 = &D2WINTEXTBOX_GetLineCount; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12788 = &D2WINTEXTBOX_GetScrollPosition; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12789 = &D2WINTEXTBOX_GetSelectedLine; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12790 = &D2WINTEXTBOX_SetSelectedLine; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12791 = &D2WINTEXTBOX_ScrollToLine; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12792 = &D2WINTEXTBOX_GetVisibleLineCount; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12793 = &D2WINTEXTBOX_GetSelectedLineText; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12794 = &D2WINTEXTBOX_GetLineCellValue; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12795 = &D2WINTEXTBOX_SetColumnCount; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12796 = &D2WINTEXTBOX_SetColumnWidth; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12797 = &D2WINTEXTBOX_SetColumnAlignment; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12798 = &D2WINTEXTBOX_GetLastLineIndex; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12799 = &D2WINTEXTBOX_SetActive; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12800 = &D2WINTEXTBOX_Unused_HaltLine814; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12801 = &D2WINTEXTBOX_SetLineColor; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12802 = &D2WINTEXTBOX_GetVisibleLinesFromScroll; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12803 = &D2WINTEXTBOX_TruncateStringToFitWidth; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12804 = static_cast<BOOL (__fastcall *)(::D2WinTextBox *)>(&Draw); }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12805 = &Push; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12806 = &Key; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12807 = &D2WINTEXTBOX_GetScrollbarMaxValue; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12808 = &D2WINTEXTBOX_SetScrollbarMaxRange; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12809 = &D2WINTEXTBOX_RefreshScrollbar; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12810 = &D2WINTEXTBOX_SetScrollbarPosition; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12811 = &D2WINTEXTBOX_SetScrollbarLinkedTextBox; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12812 = &D2WINTEXTBOX_SetScrollbarCallbackB; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12813 = &D2WINTEXTBOX_SetScrollbarStyle; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12814 = &D2WINTEXTBOX_GetScrollbarStyle; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12815 = &D2WinTextBox; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12816 = &FORMS_DestroyD2WinTextBox; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12817 = static_cast<BOOL (__fastcall *)(::D2WinTextBox *, uint16_t *, int32_t, bool, int)>(&SetText); }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12818 = &D2WINTEXTBOX_AddLines; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12819 = &D2WINTEXTBOX_SetLineCellTextA; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12820 = &D2WINTEXTBOX_SetLineCellTextWDirect; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12821 = &D2WINTEXTBOX_WordWrapAndSetText; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12822 = &D2WINTEXTBOX_SetTextFromAnsiSimple; }
-namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12823 = &D2WINTEXTBOX_SetTextFromAnsi; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12757 = &D2WINTEXTBOX_ComputeLineSpacingForLanguage; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12758 = &D2WINTEXTBOX_ClearAllLines; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12759 = &D2WINTEXTBOX_SetLinePadding; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12760 = &D2WINTEXTBOX_SetLineCellTextW; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12761 = &D2WINTEXTBOX_ClearLineRow; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12762 = &D2WINTEXTBOX_GetLineCount; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12763 = &D2WINTEXTBOX_GetScrollPosition; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12764 = &D2WINTEXTBOX_GetSelectedLine; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12765 = &D2WINTEXTBOX_SetSelectedLine; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12766 = &D2WINTEXTBOX_ScrollToLine; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12767 = &D2WINTEXTBOX_GetVisibleLineCount; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12768 = &D2WINTEXTBOX_GetSelectedLineText; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12769 = &D2WINTEXTBOX_GetLineCellValue; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12770 = &D2WINTEXTBOX_SetColumnCount; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12771 = &D2WINTEXTBOX_SetColumnWidth; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12772 = &D2WINTEXTBOX_SetColumnAlignment; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12773 = &D2WINTEXTBOX_GetLastLineIndex; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12774 = &D2WINTEXTBOX_SetActive; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12775 = &D2WINTEXTBOX_Unused_HaltLine814; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12776 = &D2WINTEXTBOX_SetLineColor; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12777 = &D2WINTEXTBOX_GetVisibleLinesFromScroll; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12778 = &D2WINTEXTBOX_TruncateStringToFitWidth; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12779 = static_cast<BOOL (__fastcall *)(::D2WinTextBox *)>(&Draw); }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12780 = &Push; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12781 = &Key; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12782 = &D2WINTEXTBOX_GetScrollbarMaxValue; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12783 = &D2WINTEXTBOX_SetScrollbarMaxRange; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12784 = &D2WINTEXTBOX_RefreshScrollbar; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12785 = &D2WINTEXTBOX_SetScrollbarPosition; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12786 = &D2WINTEXTBOX_SetScrollbarLinkedTextBox; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12787 = &D2WINTEXTBOX_SetScrollbarCallbackB; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12788 = &D2WINTEXTBOX_SetScrollbarStyle; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12789 = &D2WINTEXTBOX_GetScrollbarStyle; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12790 = &D2WinTextBox; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12791 = &FORMS_DestroyD2WinTextBox; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12792 = static_cast<BOOL (__fastcall *)(::D2WinTextBox *, uint16_t *, int32_t, bool, int)>(&SetText); }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12793 = &D2WINTEXTBOX_AddLines; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12794 = &D2WINTEXTBOX_SetLineCellTextA; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12795 = &D2WINTEXTBOX_SetLineCellTextWDirect; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12796 = &D2WINTEXTBOX_WordWrapAndSetText; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12797 = &D2WINTEXTBOX_SetTextFromAnsiSimple; }
+namespace D2Win::Src::D2WinTextBox { constexpr auto d2lua_ov_12798 = &D2WINTEXTBOX_SetTextFromAnsi; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ComputeLineSpacingForLanguage", ::D2Win::Src::D2WinTextBox::d2lua_ov_12782, "vn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ClearAllLines", ::D2Win::Src::D2WinTextBox::d2lua_ov_12783, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLinePadding", ::D2Win::Src::D2WinTextBox::d2lua_ov_12784, "npnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineCellTextW", ::D2Win::Src::D2WinTextBox::d2lua_ov_12785, "nppnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ClearLineRow", ::D2Win::Src::D2WinTextBox::d2lua_ov_12786, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetLineCount", ::D2Win::Src::D2WinTextBox::d2lua_ov_12787, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetScrollPosition", ::D2Win::Src::D2WinTextBox::d2lua_ov_12788, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetSelectedLine", ::D2Win::Src::D2WinTextBox::d2lua_ov_12789, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetSelectedLine", ::D2Win::Src::D2WinTextBox::d2lua_ov_12790, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ScrollToLine", ::D2Win::Src::D2WinTextBox::d2lua_ov_12791, "npn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetVisibleLineCount", ::D2Win::Src::D2WinTextBox::d2lua_ov_12792, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetSelectedLineText", ::D2Win::Src::D2WinTextBox::d2lua_ov_12793, "pp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetLineCellValue", ::D2Win::Src::D2WinTextBox::d2lua_ov_12794, "ppnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetColumnCount", ::D2Win::Src::D2WinTextBox::d2lua_ov_12795, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetColumnWidth", ::D2Win::Src::D2WinTextBox::d2lua_ov_12796, "vpnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetColumnAlignment", ::D2Win::Src::D2WinTextBox::d2lua_ov_12797, "vpnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetLastLineIndex", ::D2Win::Src::D2WinTextBox::d2lua_ov_12798, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetActive", ::D2Win::Src::D2WinTextBox::d2lua_ov_12799, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_Unused_HaltLine814", ::D2Win::Src::D2WinTextBox::d2lua_ov_12800, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineColor", ::D2Win::Src::D2WinTextBox::d2lua_ov_12801, "npnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetVisibleLinesFromScroll", ::D2Win::Src::D2WinTextBox::d2lua_ov_12802, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_TruncateStringToFitWidth", ::D2Win::Src::D2WinTextBox::d2lua_ov_12803, "nnp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.Draw", ::D2Win::Src::D2WinTextBox::d2lua_ov_12804, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.Push", ::D2Win::Src::D2WinTextBox::d2lua_ov_12805, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.Key", ::D2Win::Src::D2WinTextBox::d2lua_ov_12806, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetScrollbarMaxValue", ::D2Win::Src::D2WinTextBox::d2lua_ov_12807, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarMaxRange", ::D2Win::Src::D2WinTextBox::d2lua_ov_12808, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_RefreshScrollbar", ::D2Win::Src::D2WinTextBox::d2lua_ov_12809, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarPosition", ::D2Win::Src::D2WinTextBox::d2lua_ov_12810, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarLinkedTextBox", ::D2Win::Src::D2WinTextBox::d2lua_ov_12811, "vpp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarCallbackB", ::D2Win::Src::D2WinTextBox::d2lua_ov_12812, "vpp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarStyle", ::D2Win::Src::D2WinTextBox::d2lua_ov_12813, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetScrollbarStyle", ::D2Win::Src::D2WinTextBox::d2lua_ov_12814, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WinTextBox", ::D2Win::Src::D2WinTextBox::d2lua_ov_12815, "pnnnnnnppnpp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.FORMS_DestroyD2WinTextBox", ::D2Win::Src::D2WinTextBox::d2lua_ov_12816, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.SetText", ::D2Win::Src::D2WinTextBox::d2lua_ov_12817, "nppnbn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_AddLines", ::D2Win::Src::D2WinTextBox::d2lua_ov_12818, "nppnnb");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineCellTextA", ::D2Win::Src::D2WinTextBox::d2lua_ov_12819, "vppnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineCellTextWDirect", ::D2Win::Src::D2WinTextBox::d2lua_ov_12820, "vppnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_WordWrapAndSetText", ::D2Win::Src::D2WinTextBox::d2lua_ov_12821, "nppnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetTextFromAnsiSimple", ::D2Win::Src::D2WinTextBox::d2lua_ov_12822, "vpp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetTextFromAnsi", ::D2Win::Src::D2WinTextBox::d2lua_ov_12823, "vppn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ComputeLineSpacingForLanguage", ::D2Win::Src::D2WinTextBox::d2lua_ov_12757, "vn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ClearAllLines", ::D2Win::Src::D2WinTextBox::d2lua_ov_12758, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLinePadding", ::D2Win::Src::D2WinTextBox::d2lua_ov_12759, "npnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineCellTextW", ::D2Win::Src::D2WinTextBox::d2lua_ov_12760, "nppnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ClearLineRow", ::D2Win::Src::D2WinTextBox::d2lua_ov_12761, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetLineCount", ::D2Win::Src::D2WinTextBox::d2lua_ov_12762, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetScrollPosition", ::D2Win::Src::D2WinTextBox::d2lua_ov_12763, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetSelectedLine", ::D2Win::Src::D2WinTextBox::d2lua_ov_12764, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetSelectedLine", ::D2Win::Src::D2WinTextBox::d2lua_ov_12765, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ScrollToLine", ::D2Win::Src::D2WinTextBox::d2lua_ov_12766, "npn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetVisibleLineCount", ::D2Win::Src::D2WinTextBox::d2lua_ov_12767, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetSelectedLineText", ::D2Win::Src::D2WinTextBox::d2lua_ov_12768, "pp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetLineCellValue", ::D2Win::Src::D2WinTextBox::d2lua_ov_12769, "ppnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetColumnCount", ::D2Win::Src::D2WinTextBox::d2lua_ov_12770, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetColumnWidth", ::D2Win::Src::D2WinTextBox::d2lua_ov_12771, "vpnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetColumnAlignment", ::D2Win::Src::D2WinTextBox::d2lua_ov_12772, "vpnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetLastLineIndex", ::D2Win::Src::D2WinTextBox::d2lua_ov_12773, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetActive", ::D2Win::Src::D2WinTextBox::d2lua_ov_12774, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_Unused_HaltLine814", ::D2Win::Src::D2WinTextBox::d2lua_ov_12775, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineColor", ::D2Win::Src::D2WinTextBox::d2lua_ov_12776, "npnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetVisibleLinesFromScroll", ::D2Win::Src::D2WinTextBox::d2lua_ov_12777, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_TruncateStringToFitWidth", ::D2Win::Src::D2WinTextBox::d2lua_ov_12778, "nnp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.Draw", ::D2Win::Src::D2WinTextBox::d2lua_ov_12779, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.Push", ::D2Win::Src::D2WinTextBox::d2lua_ov_12780, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.Key", ::D2Win::Src::D2WinTextBox::d2lua_ov_12781, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetScrollbarMaxValue", ::D2Win::Src::D2WinTextBox::d2lua_ov_12782, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarMaxRange", ::D2Win::Src::D2WinTextBox::d2lua_ov_12783, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_RefreshScrollbar", ::D2Win::Src::D2WinTextBox::d2lua_ov_12784, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarPosition", ::D2Win::Src::D2WinTextBox::d2lua_ov_12785, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarLinkedTextBox", ::D2Win::Src::D2WinTextBox::d2lua_ov_12786, "vpp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarCallbackB", ::D2Win::Src::D2WinTextBox::d2lua_ov_12787, "vpp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarStyle", ::D2Win::Src::D2WinTextBox::d2lua_ov_12788, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetScrollbarStyle", ::D2Win::Src::D2WinTextBox::d2lua_ov_12789, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WinTextBox", ::D2Win::Src::D2WinTextBox::d2lua_ov_12790, "pnnnnnnppnpp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.FORMS_DestroyD2WinTextBox", ::D2Win::Src::D2WinTextBox::d2lua_ov_12791, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.SetText", ::D2Win::Src::D2WinTextBox::d2lua_ov_12792, "nppnbn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_AddLines", ::D2Win::Src::D2WinTextBox::d2lua_ov_12793, "nppnnb");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineCellTextA", ::D2Win::Src::D2WinTextBox::d2lua_ov_12794, "vppnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineCellTextWDirect", ::D2Win::Src::D2WinTextBox::d2lua_ov_12795, "vppnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_WordWrapAndSetText", ::D2Win::Src::D2WinTextBox::d2lua_ov_12796, "nppnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetTextFromAnsiSimple", ::D2Win::Src::D2WinTextBox::d2lua_ov_12797, "vpp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetTextFromAnsi", ::D2Win::Src::D2WinTextBox::d2lua_ov_12798, "vppn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12782, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ComputeLineSpacingForLanguage", ::D2Win::Src::D2WinTextBox::d2lua_ov_12782, 4, "vn", ""),
-    D2LUA_OV(12783, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ClearAllLines", ::D2Win::Src::D2WinTextBox::d2lua_ov_12783, 4, "np", "D2WinTextBox"),
-    D2LUA_OV(12784, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLinePadding", ::D2Win::Src::D2WinTextBox::d2lua_ov_12784, 4, "npnn", "D2WinTextBox"),
-    D2LUA_OV(12785, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineCellTextW", ::D2Win::Src::D2WinTextBox::d2lua_ov_12785, 4, "nppnn", "D2WinTextBox|uint16_t"),
-    D2LUA_OV(12786, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ClearLineRow", ::D2Win::Src::D2WinTextBox::d2lua_ov_12786, 4, "vpn", "D2WinTextBox"),
-    D2LUA_OV(12787, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetLineCount", ::D2Win::Src::D2WinTextBox::d2lua_ov_12787, 4, "np", "D2WinTextBox"),
-    D2LUA_OV(12788, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetScrollPosition", ::D2Win::Src::D2WinTextBox::d2lua_ov_12788, 4, "np", "D2WinTextBox"),
-    D2LUA_OV(12789, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetSelectedLine", ::D2Win::Src::D2WinTextBox::d2lua_ov_12789, 4, "np", "D2WinTextBox"),
-    D2LUA_OV(12790, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetSelectedLine", ::D2Win::Src::D2WinTextBox::d2lua_ov_12790, 4, "vpn", "D2WinTextBox"),
-    D2LUA_OV(12791, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ScrollToLine", ::D2Win::Src::D2WinTextBox::d2lua_ov_12791, 4, "npn", "D2WinTextBox"),
-    D2LUA_OV(12792, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetVisibleLineCount", ::D2Win::Src::D2WinTextBox::d2lua_ov_12792, 4, "np", "D2WinTextBox"),
-    D2LUA_OV(12793, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetSelectedLineText", ::D2Win::Src::D2WinTextBox::d2lua_ov_12793, 4, "pp", "uint16_t|D2WinTextBox"),
-    D2LUA_OV(12794, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetLineCellValue", ::D2Win::Src::D2WinTextBox::d2lua_ov_12794, 4, "ppnn", "uint16_t|D2WinTextBox"),
-    D2LUA_OV(12795, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetColumnCount", ::D2Win::Src::D2WinTextBox::d2lua_ov_12795, 4, "vpn", "D2WinTextBox"),
-    D2LUA_OV(12796, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetColumnWidth", ::D2Win::Src::D2WinTextBox::d2lua_ov_12796, 4, "vpnn", "D2WinTextBox"),
-    D2LUA_OV(12797, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetColumnAlignment", ::D2Win::Src::D2WinTextBox::d2lua_ov_12797, 4, "vpnn", "D2WinTextBox"),
-    D2LUA_OV(12798, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetLastLineIndex", ::D2Win::Src::D2WinTextBox::d2lua_ov_12798, 4, "np", "D2WinTextBox"),
-    D2LUA_OV(12799, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetActive", ::D2Win::Src::D2WinTextBox::d2lua_ov_12799, 4, "vpn", "D2WinTextBox"),
-    D2LUA_OV(12800, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_Unused_HaltLine814", ::D2Win::Src::D2WinTextBox::d2lua_ov_12800, 4, "v", ""),
-    D2LUA_OV(12801, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineColor", ::D2Win::Src::D2WinTextBox::d2lua_ov_12801, 4, "npnn", "D2WinTextBox"),
-    D2LUA_OV(12802, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetVisibleLinesFromScroll", ::D2Win::Src::D2WinTextBox::d2lua_ov_12802, 4, "np", "D2WinTextBox"),
-    D2LUA_OV(12803, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_TruncateStringToFitWidth", ::D2Win::Src::D2WinTextBox::d2lua_ov_12803, 4, "nnp", "uint16_t"),
-    D2LUA_OV(12804, "D2Win.Src.D2WinTextBox.Draw", ::D2Win::Src::D2WinTextBox::d2lua_ov_12804, 4, "np", "D2WinTextBox"),
-    D2LUA_OV(12805, "D2Win.Src.D2WinTextBox.Push", ::D2Win::Src::D2WinTextBox::d2lua_ov_12805, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12806, "D2Win.Src.D2WinTextBox.Key", ::D2Win::Src::D2WinTextBox::d2lua_ov_12806, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12807, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetScrollbarMaxValue", ::D2Win::Src::D2WinTextBox::d2lua_ov_12807, 4, "np", "D2WinTextBox"),
-    D2LUA_OV(12808, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarMaxRange", ::D2Win::Src::D2WinTextBox::d2lua_ov_12808, 4, "vpn", "D2WinTextBox"),
-    D2LUA_OV(12809, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_RefreshScrollbar", ::D2Win::Src::D2WinTextBox::d2lua_ov_12809, 4, "np", "D2WinTextBox"),
-    D2LUA_OV(12810, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarPosition", ::D2Win::Src::D2WinTextBox::d2lua_ov_12810, 4, "vpn", "D2WinTextBox"),
-    D2LUA_OV(12811, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarLinkedTextBox", ::D2Win::Src::D2WinTextBox::d2lua_ov_12811, 4, "vpp", "D2WinTextBox|D2WinTextBox"),
-    D2LUA_OV(12812, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarCallbackB", ::D2Win::Src::D2WinTextBox::d2lua_ov_12812, 4, "vpp", "D2WinTextBox|fpD2WinScrollbarOnChange"),
-    D2LUA_OV(12813, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarStyle", ::D2Win::Src::D2WinTextBox::d2lua_ov_12813, 4, "vpn", "D2WinTextBox"),
-    D2LUA_OV(12814, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetScrollbarStyle", ::D2Win::Src::D2WinTextBox::d2lua_ov_12814, 4, "np", "D2WinTextBox"),
-    D2LUA_OV(12815, "D2Win.Src.D2WinTextBox.D2WinTextBox", ::D2Win::Src::D2WinTextBox::d2lua_ov_12815, 4, "pnnnnnnppnpp", "D2WinTextBox|DC6|OnPress|int|int"),
-    D2LUA_OV(12816, "D2Win.Src.D2WinTextBox.FORMS_DestroyD2WinTextBox", ::D2Win::Src::D2WinTextBox::d2lua_ov_12816, 4, "vp", "D2WinTextBox"),
-    D2LUA_OV(12817, "D2Win.Src.D2WinTextBox.SetText", ::D2Win::Src::D2WinTextBox::d2lua_ov_12817, 4, "nppnbn", "D2WinTextBox|uint16_t"),
-    D2LUA_OV(12818, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_AddLines", ::D2Win::Src::D2WinTextBox::d2lua_ov_12818, 4, "nppnnb", "D2WinTextBox|uint16_t"),
-    D2LUA_OV(12819, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineCellTextA", ::D2Win::Src::D2WinTextBox::d2lua_ov_12819, 4, "vppnn", "D2WinTextBox|char"),
-    D2LUA_OV(12820, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineCellTextWDirect", ::D2Win::Src::D2WinTextBox::d2lua_ov_12820, 4, "vppnn", "D2WinTextBox|uint16_t"),
-    D2LUA_OV(12821, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_WordWrapAndSetText", ::D2Win::Src::D2WinTextBox::d2lua_ov_12821, 4, "nppnn", "D2WinTextBox|uint16_t"),
-    D2LUA_OV(12822, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetTextFromAnsiSimple", ::D2Win::Src::D2WinTextBox::d2lua_ov_12822, 4, "vpp", "D2WinTextBox|char"),
-    D2LUA_OV(12823, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetTextFromAnsi", ::D2Win::Src::D2WinTextBox::d2lua_ov_12823, 4, "vppn", "D2WinTextBox|char"),
+    D2LUA_OV(12757, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ComputeLineSpacingForLanguage", ::D2Win::Src::D2WinTextBox::d2lua_ov_12757, 4, "vn", ""),
+    D2LUA_OV(12758, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ClearAllLines", ::D2Win::Src::D2WinTextBox::d2lua_ov_12758, 4, "np", "D2WinTextBox"),
+    D2LUA_OV(12759, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLinePadding", ::D2Win::Src::D2WinTextBox::d2lua_ov_12759, 4, "npnn", "D2WinTextBox"),
+    D2LUA_OV(12760, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineCellTextW", ::D2Win::Src::D2WinTextBox::d2lua_ov_12760, 4, "nppnn", "D2WinTextBox|uint16_t"),
+    D2LUA_OV(12761, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ClearLineRow", ::D2Win::Src::D2WinTextBox::d2lua_ov_12761, 4, "vpn", "D2WinTextBox"),
+    D2LUA_OV(12762, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetLineCount", ::D2Win::Src::D2WinTextBox::d2lua_ov_12762, 4, "np", "D2WinTextBox"),
+    D2LUA_OV(12763, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetScrollPosition", ::D2Win::Src::D2WinTextBox::d2lua_ov_12763, 4, "np", "D2WinTextBox"),
+    D2LUA_OV(12764, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetSelectedLine", ::D2Win::Src::D2WinTextBox::d2lua_ov_12764, 4, "np", "D2WinTextBox"),
+    D2LUA_OV(12765, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetSelectedLine", ::D2Win::Src::D2WinTextBox::d2lua_ov_12765, 4, "vpn", "D2WinTextBox"),
+    D2LUA_OV(12766, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_ScrollToLine", ::D2Win::Src::D2WinTextBox::d2lua_ov_12766, 4, "npn", "D2WinTextBox"),
+    D2LUA_OV(12767, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetVisibleLineCount", ::D2Win::Src::D2WinTextBox::d2lua_ov_12767, 4, "np", "D2WinTextBox"),
+    D2LUA_OV(12768, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetSelectedLineText", ::D2Win::Src::D2WinTextBox::d2lua_ov_12768, 4, "pp", "uint16_t|D2WinTextBox"),
+    D2LUA_OV(12769, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetLineCellValue", ::D2Win::Src::D2WinTextBox::d2lua_ov_12769, 4, "ppnn", "uint16_t|D2WinTextBox"),
+    D2LUA_OV(12770, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetColumnCount", ::D2Win::Src::D2WinTextBox::d2lua_ov_12770, 4, "vpn", "D2WinTextBox"),
+    D2LUA_OV(12771, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetColumnWidth", ::D2Win::Src::D2WinTextBox::d2lua_ov_12771, 4, "vpnn", "D2WinTextBox"),
+    D2LUA_OV(12772, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetColumnAlignment", ::D2Win::Src::D2WinTextBox::d2lua_ov_12772, 4, "vpnn", "D2WinTextBox"),
+    D2LUA_OV(12773, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetLastLineIndex", ::D2Win::Src::D2WinTextBox::d2lua_ov_12773, 4, "np", "D2WinTextBox"),
+    D2LUA_OV(12774, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetActive", ::D2Win::Src::D2WinTextBox::d2lua_ov_12774, 4, "vpn", "D2WinTextBox"),
+    D2LUA_OV(12775, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_Unused_HaltLine814", ::D2Win::Src::D2WinTextBox::d2lua_ov_12775, 4, "v", ""),
+    D2LUA_OV(12776, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineColor", ::D2Win::Src::D2WinTextBox::d2lua_ov_12776, 4, "npnn", "D2WinTextBox"),
+    D2LUA_OV(12777, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetVisibleLinesFromScroll", ::D2Win::Src::D2WinTextBox::d2lua_ov_12777, 4, "np", "D2WinTextBox"),
+    D2LUA_OV(12778, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_TruncateStringToFitWidth", ::D2Win::Src::D2WinTextBox::d2lua_ov_12778, 4, "nnp", "uint16_t"),
+    D2LUA_OV(12779, "D2Win.Src.D2WinTextBox.Draw", ::D2Win::Src::D2WinTextBox::d2lua_ov_12779, 4, "np", "D2WinTextBox"),
+    D2LUA_OV(12780, "D2Win.Src.D2WinTextBox.Push", ::D2Win::Src::D2WinTextBox::d2lua_ov_12780, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12781, "D2Win.Src.D2WinTextBox.Key", ::D2Win::Src::D2WinTextBox::d2lua_ov_12781, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12782, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetScrollbarMaxValue", ::D2Win::Src::D2WinTextBox::d2lua_ov_12782, 4, "np", "D2WinTextBox"),
+    D2LUA_OV(12783, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarMaxRange", ::D2Win::Src::D2WinTextBox::d2lua_ov_12783, 4, "vpn", "D2WinTextBox"),
+    D2LUA_OV(12784, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_RefreshScrollbar", ::D2Win::Src::D2WinTextBox::d2lua_ov_12784, 4, "np", "D2WinTextBox"),
+    D2LUA_OV(12785, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarPosition", ::D2Win::Src::D2WinTextBox::d2lua_ov_12785, 4, "vpn", "D2WinTextBox"),
+    D2LUA_OV(12786, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarLinkedTextBox", ::D2Win::Src::D2WinTextBox::d2lua_ov_12786, 4, "vpp", "D2WinTextBox|D2WinTextBox"),
+    D2LUA_OV(12787, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarCallbackB", ::D2Win::Src::D2WinTextBox::d2lua_ov_12787, 4, "vpp", "D2WinTextBox|fpD2WinScrollbarOnChange"),
+    D2LUA_OV(12788, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetScrollbarStyle", ::D2Win::Src::D2WinTextBox::d2lua_ov_12788, 4, "vpn", "D2WinTextBox"),
+    D2LUA_OV(12789, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_GetScrollbarStyle", ::D2Win::Src::D2WinTextBox::d2lua_ov_12789, 4, "np", "D2WinTextBox"),
+    D2LUA_OV(12790, "D2Win.Src.D2WinTextBox.D2WinTextBox", ::D2Win::Src::D2WinTextBox::d2lua_ov_12790, 4, "pnnnnnnppnpp", "D2WinTextBox|DC6|OnPress|int|int"),
+    D2LUA_OV(12791, "D2Win.Src.D2WinTextBox.FORMS_DestroyD2WinTextBox", ::D2Win::Src::D2WinTextBox::d2lua_ov_12791, 4, "vp", "D2WinTextBox"),
+    D2LUA_OV(12792, "D2Win.Src.D2WinTextBox.SetText", ::D2Win::Src::D2WinTextBox::d2lua_ov_12792, 4, "nppnbn", "D2WinTextBox|uint16_t"),
+    D2LUA_OV(12793, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_AddLines", ::D2Win::Src::D2WinTextBox::d2lua_ov_12793, 4, "nppnnb", "D2WinTextBox|uint16_t"),
+    D2LUA_OV(12794, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineCellTextA", ::D2Win::Src::D2WinTextBox::d2lua_ov_12794, 4, "vppnn", "D2WinTextBox|char"),
+    D2LUA_OV(12795, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetLineCellTextWDirect", ::D2Win::Src::D2WinTextBox::d2lua_ov_12795, 4, "vppnn", "D2WinTextBox|uint16_t"),
+    D2LUA_OV(12796, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_WordWrapAndSetText", ::D2Win::Src::D2WinTextBox::d2lua_ov_12796, 4, "nppnn", "D2WinTextBox|uint16_t"),
+    D2LUA_OV(12797, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetTextFromAnsiSimple", ::D2Win::Src::D2WinTextBox::d2lua_ov_12797, 4, "vpp", "D2WinTextBox|char"),
+    D2LUA_OV(12798, "D2Win.Src.D2WinTextBox.D2WINTEXTBOX_SetTextFromAnsi", ::D2Win::Src::D2WinTextBox::d2lua_ov_12798, 4, "vppn", "D2WinTextBox|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinTextBox = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

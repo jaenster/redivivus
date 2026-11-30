@@ -4,138 +4,138 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12429 = &SOUNDSMP_WriteToBuffer; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12430 = &SOUNDSMP_ClearBuffer; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12404 = &SOUNDSMP_WriteToBuffer; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12405 = &SOUNDSMP_ClearBuffer; }
 #if !defined(_WIN32) && D2_MAC_CARBON
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12431 = &SOUNDSMP_CreateSoundBuffer; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12406 = &SOUNDSMP_CreateSoundBuffer; }
 #endif
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12432 = &CallSounds; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12433 = &SOUNDSMP_LoadWavDataIntoBuffer; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12434 = &SOUNDSMP_Play; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12435 = &SOUNDSMP_IsPlaying; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12436 = &SOUNDSMP_GetStatus; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12437 = &SOUNDSMP_SetVolume; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12438 = &SOUNDSMP_GetVolume; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12439 = &SOUNDSMP_SetPan; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12440 = &SOUNDSMP_Set3DPosition; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12441 = &SOUNDSMP_GetStreamProgress; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12442 = &SOUNDSMP_SetFrequency; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12443 = &SOUNDSMP_SetMinDistance; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12444 = &SOUNDSMP_SetEaxObstruction; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12445 = &SOUNDSMP_SetEaxRoomLevel; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12446 = &SOUNDSMP_IsStreaming; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12447 = &SOUNDSMP_StartFade; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12448 = &SOUNDSMP_SetGlobalVolume; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12449 = &SOUNDSMP_GetEffectiveVolume; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12450 = &SOUNDSMP_OpenAndStreamFile; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12451 = &SOUNDSMP_CancelStream; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12452 = &SOUNDSMP_Stop; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12453 = &CleanupSoundBuffer; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12454 = &SOUNDSMP_CheckBufferLost; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12455 = &SOUNDSMP_ReleaseInterfaces; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12456 = &SOUNDSMP_Destroy; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12457 = &SOUNDSMP_Reset; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12458 = &D2SOUNDSMP_SoundUpdateThreadProc; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12459 = &SOUNDSMP_CreateSoundThread; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12460 = &SOUNDSMP_LogVolumeToLinear; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12461 = &SOUNDSMP_LinearToLogVolume; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12462 = &SOUNDSMP_LogToLinearNoParam; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12463 = &SOUNDSMP_LinearToLogNoParam; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12464 = &SOUNDSMP_ClampVolume; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12465 = &SOUNDSMP_ClampAttenuation; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12466 = &SOUNDSMP_FindWavChunk; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12467 = &SOUNDSMP_InitWaveFormat; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12468 = &SOUNDSMP_ParseWavHeader; }
-namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12469 = &SOUNDSMP_CalculateVolumeAndPan; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12407 = &CallSounds; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12408 = &SOUNDSMP_LoadWavDataIntoBuffer; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12409 = &SOUNDSMP_Play; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12410 = &SOUNDSMP_IsPlaying; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12411 = &SOUNDSMP_GetStatus; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12412 = &SOUNDSMP_SetVolume; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12413 = &SOUNDSMP_GetVolume; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12414 = &SOUNDSMP_SetPan; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12415 = &SOUNDSMP_Set3DPosition; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12416 = &SOUNDSMP_GetStreamProgress; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12417 = &SOUNDSMP_SetFrequency; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12418 = &SOUNDSMP_SetMinDistance; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12419 = &SOUNDSMP_SetEaxObstruction; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12420 = &SOUNDSMP_SetEaxRoomLevel; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12421 = &SOUNDSMP_IsStreaming; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12422 = &SOUNDSMP_StartFade; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12423 = &SOUNDSMP_SetGlobalVolume; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12424 = &SOUNDSMP_GetEffectiveVolume; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12425 = &SOUNDSMP_OpenAndStreamFile; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12426 = &SOUNDSMP_CancelStream; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12427 = &SOUNDSMP_Stop; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12428 = &CleanupSoundBuffer; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12429 = &SOUNDSMP_CheckBufferLost; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12430 = &SOUNDSMP_ReleaseInterfaces; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12431 = &SOUNDSMP_Destroy; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12432 = &SOUNDSMP_Reset; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12433 = &D2SOUNDSMP_SoundUpdateThreadProc; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12434 = &SOUNDSMP_CreateSoundThread; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12435 = &SOUNDSMP_LogVolumeToLinear; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12436 = &SOUNDSMP_LinearToLogVolume; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12437 = &SOUNDSMP_LogToLinearNoParam; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12438 = &SOUNDSMP_LinearToLogNoParam; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12439 = &SOUNDSMP_ClampVolume; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12440 = &SOUNDSMP_ClampAttenuation; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12441 = &SOUNDSMP_FindWavChunk; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12442 = &SOUNDSMP_InitWaveFormat; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12443 = &SOUNDSMP_ParseWavHeader; }
+namespace D2Sound::Src::D2SoundSmp { constexpr auto d2lua_ov_12444 = &SOUNDSMP_CalculateVolumeAndPan; }
 
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_WriteToBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12429, "vpnnn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_ClearBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12430, "npnn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_WriteToBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12404, "vpnnn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_ClearBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12405, "npnn");
 #if !defined(_WIN32) && D2_MAC_CARBON
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_CreateSoundBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12431, "nnp");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_CreateSoundBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12406, "nnp");
 #endif
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.CallSounds", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12432, "pnn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_LoadWavDataIntoBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12433, "nppn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_Play", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12434, "np");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_IsPlaying", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12435, "np");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_GetStatus", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12436, "np");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_SetVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12437, "vpn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_GetVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12438, "np");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_SetPan", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12439, "vpn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_Set3DPosition", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12440, "vpnnn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_GetStreamProgress", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12441, "np");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_SetFrequency", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12442, "vpn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_SetMinDistance", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12443, "vpn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_SetEaxObstruction", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12444, "vpn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_SetEaxRoomLevel", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12445, "vpn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_IsStreaming", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12446, "np");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_StartFade", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12447, "vpnn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_SetGlobalVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12448, "vn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_GetEffectiveVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12449, "n");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_OpenAndStreamFile", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12450, "nppnn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_CancelStream", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12451, "vp");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_Stop", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12452, "vp");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.CleanupSoundBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12453, "vn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_CheckBufferLost", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12454, "np");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_ReleaseInterfaces", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12455, "vp");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_Destroy", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12456, "vp");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_Reset", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12457, "vp");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.D2SOUNDSMP_SoundUpdateThreadProc", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12458, "np");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_CreateSoundThread", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12459, "v");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_LogVolumeToLinear", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12460, "nn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_LinearToLogVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12461, "nnn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_LogToLinearNoParam", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12462, "nn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_LinearToLogNoParam", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12463, "nnn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_ClampVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12464, "nnnn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_ClampAttenuation", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12465, "nn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_FindWavChunk", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12466, "pppnp");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_InitWaveFormat", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12467, "vpn");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_ParseWavHeader", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12468, "pppp");
-D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_CalculateVolumeAndPan", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12469, "vppnnn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.CallSounds", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12407, "pnn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_LoadWavDataIntoBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12408, "nppn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_Play", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12409, "np");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_IsPlaying", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12410, "np");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_GetStatus", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12411, "np");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_SetVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12412, "vpn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_GetVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12413, "np");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_SetPan", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12414, "vpn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_Set3DPosition", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12415, "vpnnn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_GetStreamProgress", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12416, "np");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_SetFrequency", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12417, "vpn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_SetMinDistance", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12418, "vpn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_SetEaxObstruction", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12419, "vpn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_SetEaxRoomLevel", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12420, "vpn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_IsStreaming", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12421, "np");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_StartFade", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12422, "vpnn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_SetGlobalVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12423, "vn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_GetEffectiveVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12424, "n");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_OpenAndStreamFile", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12425, "nppnn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_CancelStream", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12426, "vp");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_Stop", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12427, "vp");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.CleanupSoundBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12428, "vn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_CheckBufferLost", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12429, "np");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_ReleaseInterfaces", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12430, "vp");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_Destroy", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12431, "vp");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_Reset", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12432, "vp");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.D2SOUNDSMP_SoundUpdateThreadProc", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12433, "np");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_CreateSoundThread", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12434, "v");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_LogVolumeToLinear", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12435, "nn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_LinearToLogVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12436, "nnn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_LogToLinearNoParam", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12437, "nn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_LinearToLogNoParam", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12438, "nnn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_ClampVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12439, "nnnn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_ClampAttenuation", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12440, "nn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_FindWavChunk", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12441, "pppnp");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_InitWaveFormat", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12442, "vpn");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_ParseWavHeader", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12443, "pppp");
+D2LUA_OV_CHECK("D2Sound.Src.D2SoundSmp.SOUNDSMP_CalculateVolumeAndPan", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12444, "vppnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12429, "D2Sound.Src.D2SoundSmp.SOUNDSMP_WriteToBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12429, 4, "vpnnn", "D2SoundSmpStrc"),
-    D2LUA_OV(12430, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ClearBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12430, 4, "npnn", "IDirectSoundBuffer"),
+    D2LUA_OV(12404, "D2Sound.Src.D2SoundSmp.SOUNDSMP_WriteToBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12404, 4, "vpnnn", "D2SoundSmpStrc"),
+    D2LUA_OV(12405, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ClearBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12405, 4, "npnn", "IDirectSoundBuffer"),
 #if !defined(_WIN32) && D2_MAC_CARBON
-    D2LUA_OV(12431, "D2Sound.Src.D2SoundSmp.SOUNDSMP_CreateSoundBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12431, 4, "nnp", "D2SoundSmpStrc"),
+    D2LUA_OV(12406, "D2Sound.Src.D2SoundSmp.SOUNDSMP_CreateSoundBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12406, 4, "nnp", "D2SoundSmpStrc"),
 #endif
-    D2LUA_OV(12432, "D2Sound.Src.D2SoundSmp.CallSounds", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12432, 4, "pnn", "D2SoundSmpStrc"),
-    D2LUA_OV(12433, "D2Sound.Src.D2SoundSmp.SOUNDSMP_LoadWavDataIntoBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12433, 4, "nppn", "D2SoundSmpStrc|int"),
-    D2LUA_OV(12434, "D2Sound.Src.D2SoundSmp.SOUNDSMP_Play", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12434, 4, "np", "D2SoundSmpStrc"),
-    D2LUA_OV(12435, "D2Sound.Src.D2SoundSmp.SOUNDSMP_IsPlaying", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12435, 4, "np", "D2SoundSmpStrc"),
-    D2LUA_OV(12436, "D2Sound.Src.D2SoundSmp.SOUNDSMP_GetStatus", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12436, 4, "np", "D2SoundSmpStrc"),
-    D2LUA_OV(12437, "D2Sound.Src.D2SoundSmp.SOUNDSMP_SetVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12437, 4, "vpn", "D2SoundSmpStrc"),
-    D2LUA_OV(12438, "D2Sound.Src.D2SoundSmp.SOUNDSMP_GetVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12438, 4, "np", "D2SoundSmpStrc"),
-    D2LUA_OV(12439, "D2Sound.Src.D2SoundSmp.SOUNDSMP_SetPan", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12439, 4, "vpn", "D2SoundSmpStrc"),
-    D2LUA_OV(12440, "D2Sound.Src.D2SoundSmp.SOUNDSMP_Set3DPosition", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12440, 4, "vpnnn", "D2SoundSmpStrc"),
-    D2LUA_OV(12441, "D2Sound.Src.D2SoundSmp.SOUNDSMP_GetStreamProgress", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12441, 4, "np", "D2SoundSmpStrc"),
-    D2LUA_OV(12442, "D2Sound.Src.D2SoundSmp.SOUNDSMP_SetFrequency", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12442, 4, "vpn", "D2SoundSmpStrc"),
-    D2LUA_OV(12443, "D2Sound.Src.D2SoundSmp.SOUNDSMP_SetMinDistance", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12443, 4, "vpn", "D2SoundSmpStrc"),
-    D2LUA_OV(12444, "D2Sound.Src.D2SoundSmp.SOUNDSMP_SetEaxObstruction", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12444, 4, "vpn", "D2SoundSmpStrc"),
-    D2LUA_OV(12445, "D2Sound.Src.D2SoundSmp.SOUNDSMP_SetEaxRoomLevel", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12445, 4, "vpn", "D2SoundSmpStrc"),
-    D2LUA_OV(12446, "D2Sound.Src.D2SoundSmp.SOUNDSMP_IsStreaming", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12446, 4, "np", "D2SoundSmpStrc"),
-    D2LUA_OV(12447, "D2Sound.Src.D2SoundSmp.SOUNDSMP_StartFade", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12447, 4, "vpnn", "D2SoundSmpStrc"),
-    D2LUA_OV(12448, "D2Sound.Src.D2SoundSmp.SOUNDSMP_SetGlobalVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12448, 4, "vn", ""),
-    D2LUA_OV(12449, "D2Sound.Src.D2SoundSmp.SOUNDSMP_GetEffectiveVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12449, 4, "n", ""),
-    D2LUA_OV(12450, "D2Sound.Src.D2SoundSmp.SOUNDSMP_OpenAndStreamFile", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12450, 4, "nppnn", "D2SoundSmpStrc|char"),
-    D2LUA_OV(12451, "D2Sound.Src.D2SoundSmp.SOUNDSMP_CancelStream", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12451, 4, "vp", "D2SoundSmpStrc"),
-    D2LUA_OV(12452, "D2Sound.Src.D2SoundSmp.SOUNDSMP_Stop", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12452, 4, "vp", "D2SoundSmpStrc"),
-    D2LUA_OV(12453, "D2Sound.Src.D2SoundSmp.CleanupSoundBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12453, 4, "vn", ""),
-    D2LUA_OV(12454, "D2Sound.Src.D2SoundSmp.SOUNDSMP_CheckBufferLost", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12454, 4, "np", "D2SoundSmpStrc"),
-    D2LUA_OV(12455, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ReleaseInterfaces", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12455, 4, "vp", "D2SoundSmpStrc"),
-    D2LUA_OV(12456, "D2Sound.Src.D2SoundSmp.SOUNDSMP_Destroy", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12456, 4, "vp", "D2SoundSmpStrc"),
-    D2LUA_OV(12457, "D2Sound.Src.D2SoundSmp.SOUNDSMP_Reset", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12457, 4, "vp", "D2SoundSmpStrc"),
-    D2LUA_OV(12458, "D2Sound.Src.D2SoundSmp.D2SOUNDSMP_SoundUpdateThreadProc", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12458, 4, "np", "void"),
-    D2LUA_OV(12459, "D2Sound.Src.D2SoundSmp.SOUNDSMP_CreateSoundThread", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12459, 4, "v", ""),
-    D2LUA_OV(12460, "D2Sound.Src.D2SoundSmp.SOUNDSMP_LogVolumeToLinear", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12460, 4, "nn", ""),
-    D2LUA_OV(12461, "D2Sound.Src.D2SoundSmp.SOUNDSMP_LinearToLogVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12461, 4, "nnn", ""),
-    D2LUA_OV(12462, "D2Sound.Src.D2SoundSmp.SOUNDSMP_LogToLinearNoParam", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12462, 4, "nn", ""),
-    D2LUA_OV(12463, "D2Sound.Src.D2SoundSmp.SOUNDSMP_LinearToLogNoParam", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12463, 4, "nnn", ""),
-    D2LUA_OV(12464, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ClampVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12464, 4, "nnnn", ""),
-    D2LUA_OV(12465, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ClampAttenuation", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12465, 4, "nn", ""),
-    D2LUA_OV(12466, "D2Sound.Src.D2SoundSmp.SOUNDSMP_FindWavChunk", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12466, 4, "pppnp", "int|uint32_t|uint32_t|int"),
-    D2LUA_OV(12467, "D2Sound.Src.D2SoundSmp.SOUNDSMP_InitWaveFormat", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12467, 4, "vpn", "WAVEFORMATEX"),
-    D2LUA_OV(12468, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ParseWavHeader", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12468, 4, "pppp", "int|int|uint32_t|WAVEFORMATEX"),
-    D2LUA_OV(12469, "D2Sound.Src.D2SoundSmp.SOUNDSMP_CalculateVolumeAndPan", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12469, 4, "vppnnn", "uint32_t|uint32_t"),
+    D2LUA_OV(12407, "D2Sound.Src.D2SoundSmp.CallSounds", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12407, 4, "pnn", "D2SoundSmpStrc"),
+    D2LUA_OV(12408, "D2Sound.Src.D2SoundSmp.SOUNDSMP_LoadWavDataIntoBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12408, 4, "nppn", "D2SoundSmpStrc|int"),
+    D2LUA_OV(12409, "D2Sound.Src.D2SoundSmp.SOUNDSMP_Play", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12409, 4, "np", "D2SoundSmpStrc"),
+    D2LUA_OV(12410, "D2Sound.Src.D2SoundSmp.SOUNDSMP_IsPlaying", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12410, 4, "np", "D2SoundSmpStrc"),
+    D2LUA_OV(12411, "D2Sound.Src.D2SoundSmp.SOUNDSMP_GetStatus", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12411, 4, "np", "D2SoundSmpStrc"),
+    D2LUA_OV(12412, "D2Sound.Src.D2SoundSmp.SOUNDSMP_SetVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12412, 4, "vpn", "D2SoundSmpStrc"),
+    D2LUA_OV(12413, "D2Sound.Src.D2SoundSmp.SOUNDSMP_GetVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12413, 4, "np", "D2SoundSmpStrc"),
+    D2LUA_OV(12414, "D2Sound.Src.D2SoundSmp.SOUNDSMP_SetPan", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12414, 4, "vpn", "D2SoundSmpStrc"),
+    D2LUA_OV(12415, "D2Sound.Src.D2SoundSmp.SOUNDSMP_Set3DPosition", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12415, 4, "vpnnn", "D2SoundSmpStrc"),
+    D2LUA_OV(12416, "D2Sound.Src.D2SoundSmp.SOUNDSMP_GetStreamProgress", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12416, 4, "np", "D2SoundSmpStrc"),
+    D2LUA_OV(12417, "D2Sound.Src.D2SoundSmp.SOUNDSMP_SetFrequency", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12417, 4, "vpn", "D2SoundSmpStrc"),
+    D2LUA_OV(12418, "D2Sound.Src.D2SoundSmp.SOUNDSMP_SetMinDistance", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12418, 4, "vpn", "D2SoundSmpStrc"),
+    D2LUA_OV(12419, "D2Sound.Src.D2SoundSmp.SOUNDSMP_SetEaxObstruction", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12419, 4, "vpn", "D2SoundSmpStrc"),
+    D2LUA_OV(12420, "D2Sound.Src.D2SoundSmp.SOUNDSMP_SetEaxRoomLevel", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12420, 4, "vpn", "D2SoundSmpStrc"),
+    D2LUA_OV(12421, "D2Sound.Src.D2SoundSmp.SOUNDSMP_IsStreaming", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12421, 4, "np", "D2SoundSmpStrc"),
+    D2LUA_OV(12422, "D2Sound.Src.D2SoundSmp.SOUNDSMP_StartFade", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12422, 4, "vpnn", "D2SoundSmpStrc"),
+    D2LUA_OV(12423, "D2Sound.Src.D2SoundSmp.SOUNDSMP_SetGlobalVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12423, 4, "vn", ""),
+    D2LUA_OV(12424, "D2Sound.Src.D2SoundSmp.SOUNDSMP_GetEffectiveVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12424, 4, "n", ""),
+    D2LUA_OV(12425, "D2Sound.Src.D2SoundSmp.SOUNDSMP_OpenAndStreamFile", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12425, 4, "nppnn", "D2SoundSmpStrc|char"),
+    D2LUA_OV(12426, "D2Sound.Src.D2SoundSmp.SOUNDSMP_CancelStream", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12426, 4, "vp", "D2SoundSmpStrc"),
+    D2LUA_OV(12427, "D2Sound.Src.D2SoundSmp.SOUNDSMP_Stop", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12427, 4, "vp", "D2SoundSmpStrc"),
+    D2LUA_OV(12428, "D2Sound.Src.D2SoundSmp.CleanupSoundBuffer", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12428, 4, "vn", ""),
+    D2LUA_OV(12429, "D2Sound.Src.D2SoundSmp.SOUNDSMP_CheckBufferLost", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12429, 4, "np", "D2SoundSmpStrc"),
+    D2LUA_OV(12430, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ReleaseInterfaces", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12430, 4, "vp", "D2SoundSmpStrc"),
+    D2LUA_OV(12431, "D2Sound.Src.D2SoundSmp.SOUNDSMP_Destroy", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12431, 4, "vp", "D2SoundSmpStrc"),
+    D2LUA_OV(12432, "D2Sound.Src.D2SoundSmp.SOUNDSMP_Reset", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12432, 4, "vp", "D2SoundSmpStrc"),
+    D2LUA_OV(12433, "D2Sound.Src.D2SoundSmp.D2SOUNDSMP_SoundUpdateThreadProc", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12433, 4, "np", "void"),
+    D2LUA_OV(12434, "D2Sound.Src.D2SoundSmp.SOUNDSMP_CreateSoundThread", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12434, 4, "v", ""),
+    D2LUA_OV(12435, "D2Sound.Src.D2SoundSmp.SOUNDSMP_LogVolumeToLinear", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12435, 4, "nn", ""),
+    D2LUA_OV(12436, "D2Sound.Src.D2SoundSmp.SOUNDSMP_LinearToLogVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12436, 4, "nnn", ""),
+    D2LUA_OV(12437, "D2Sound.Src.D2SoundSmp.SOUNDSMP_LogToLinearNoParam", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12437, 4, "nn", ""),
+    D2LUA_OV(12438, "D2Sound.Src.D2SoundSmp.SOUNDSMP_LinearToLogNoParam", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12438, 4, "nnn", ""),
+    D2LUA_OV(12439, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ClampVolume", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12439, 4, "nnnn", ""),
+    D2LUA_OV(12440, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ClampAttenuation", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12440, 4, "nn", ""),
+    D2LUA_OV(12441, "D2Sound.Src.D2SoundSmp.SOUNDSMP_FindWavChunk", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12441, 4, "pppnp", "int|uint32_t|uint32_t|int"),
+    D2LUA_OV(12442, "D2Sound.Src.D2SoundSmp.SOUNDSMP_InitWaveFormat", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12442, 4, "vpn", "WAVEFORMATEX"),
+    D2LUA_OV(12443, "D2Sound.Src.D2SoundSmp.SOUNDSMP_ParseWavHeader", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12443, 4, "pppp", "int|int|uint32_t|WAVEFORMATEX"),
+    D2LUA_OV(12444, "D2Sound.Src.D2SoundSmp.SOUNDSMP_CalculateVolumeAndPan", ::D2Sound::Src::D2SoundSmp::d2lua_ov_12444, 4, "vppnnn", "uint32_t|uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Sound_Src_D2SoundSmp = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

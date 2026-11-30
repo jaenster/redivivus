@@ -141,6 +141,14 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct BREAKCMD {
 class CCritSect {
 public:
     /* 0x00 */ CRITICAL_SECTION m_critsect;
+
+    CCritSect() {
+      InitializeCriticalSection(&m_critsect);
+    }
+
+    ~CCritSect() {
+      DeleteCriticalSection(&m_critsect);
+    }
 };
 #endif // D2_DEFINED_CCritSect
 #ifndef D2_DEFINED_CMDPARAMSVALUE

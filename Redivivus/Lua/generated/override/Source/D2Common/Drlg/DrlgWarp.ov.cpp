@@ -4,30 +4,30 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::DrlgRoom { constexpr auto d2lua_ov_5356 = &DRLGACTMISC_GetWarpsIdIfExists; }
-namespace D2Common::Drlg::DrlgWarp { constexpr auto d2lua_ov_5357 = &DRLGWARP_GetWarpDestinationFromArray; }
-namespace D2Common::Drlg::DrlgRoom { constexpr auto d2lua_ov_5358 = &DRLGLEVEL_GetWarpsIdIfExistsAndSetup; }
-namespace D2Common::Drlg::DrlgRoom { constexpr auto d2lua_ov_5359 = &DRLGROOM_GetLvlWarpTxtForWarpUnit; }
-namespace D2Common::Drlg::DrlgRoom { constexpr auto d2lua_ov_5360 = &DRLGWARP_FindNthVisEntryForLevel; }
-namespace D2Common::Drlg::DrlgRoom { constexpr auto d2lua_ov_5361 = &Unreferenced_0066b010; }
-namespace D2Common::Drlg::DrlgRoom { constexpr auto d2lua_ov_5362 = &DRLGWARP_InitWarpConnectionsBetweenLevels; }
+namespace D2Common::Drlg::DrlgRoom { constexpr auto d2lua_ov_5331 = &DRLGACTMISC_GetWarpsIdIfExists; }
+namespace D2Common::Drlg::DrlgWarp { constexpr auto d2lua_ov_5332 = &DRLGWARP_GetWarpDestinationFromArray; }
+namespace D2Common::Drlg::DrlgRoom { constexpr auto d2lua_ov_5333 = &DRLGLEVEL_GetWarpsIdIfExistsAndSetup; }
+namespace D2Common::Drlg::DrlgRoom { constexpr auto d2lua_ov_5334 = &DRLGROOM_GetLvlWarpTxtForWarpUnit; }
+namespace D2Common::Drlg::DrlgRoom { constexpr auto d2lua_ov_5335 = &DRLGWARP_FindNthVisEntryForLevel; }
+namespace D2Common::Drlg::DrlgRoom { constexpr auto d2lua_ov_5336 = &Unreferenced_0066b010; }
+namespace D2Common::Drlg::DrlgRoom { constexpr auto d2lua_ov_5337 = &DRLGWARP_InitWarpConnectionsBetweenLevels; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgRoom.DRLGACTMISC_GetWarpsIdIfExists", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5356, "ppn");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgWarp.DRLGWARP_GetWarpDestinationFromArray", ::D2Common::Drlg::DrlgWarp::d2lua_ov_5357, "npn");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgRoom.DRLGLEVEL_GetWarpsIdIfExistsAndSetup", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5358, "ppnn");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgRoom.DRLGROOM_GetLvlWarpTxtForWarpUnit", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5359, "ppw");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgRoom.DRLGWARP_FindNthVisEntryForLevel", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5360, "npnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgRoom.Unreferenced_0066b010", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5361, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.DrlgRoom.DRLGWARP_InitWarpConnectionsBetweenLevels", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5362, "vpnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgRoom.DRLGACTMISC_GetWarpsIdIfExists", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5331, "ppn");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgWarp.DRLGWARP_GetWarpDestinationFromArray", ::D2Common::Drlg::DrlgWarp::d2lua_ov_5332, "npn");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgRoom.DRLGLEVEL_GetWarpsIdIfExistsAndSetup", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5333, "ppnn");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgRoom.DRLGROOM_GetLvlWarpTxtForWarpUnit", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5334, "ppw");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgRoom.DRLGWARP_FindNthVisEntryForLevel", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5335, "npnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgRoom.Unreferenced_0066b010", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5336, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.DrlgRoom.DRLGWARP_InitWarpConnectionsBetweenLevels", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5337, "vpnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5356, "D2Common.Drlg.DrlgRoom.DRLGACTMISC_GetWarpsIdIfExists", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5356, 6, "ppn", "int|D2DrlgStrc"),
-    D2LUA_OV(5357, "D2Common.Drlg.DrlgWarp.DRLGWARP_GetWarpDestinationFromArray", ::D2Common::Drlg::DrlgWarp::d2lua_ov_5357, 6, "npn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5358, "D2Common.Drlg.DrlgRoom.DRLGLEVEL_GetWarpsIdIfExistsAndSetup", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5358, 6, "ppnn", "D2LvlWarpTxt|D2DrlgLevelStrc"),
-    D2LUA_OV(5359, "D2Common.Drlg.DrlgRoom.DRLGROOM_GetLvlWarpTxtForWarpUnit", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5359, 6, "ppw", "D2LvlWarpTxt|D2RoomExStrc|D2UnitStrc"),
-    D2LUA_OV(5360, "D2Common.Drlg.DrlgRoom.DRLGWARP_FindNthVisEntryForLevel", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5360, 6, "npnnn", "D2DrlgStrc"),
-    D2LUA_OV(5361, "D2Common.Drlg.DrlgRoom.Unreferenced_0066b010", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5361, 6, "vp", "D2RoomExStrc"),
-    D2LUA_OV(5362, "D2Common.Drlg.DrlgRoom.DRLGWARP_InitWarpConnectionsBetweenLevels", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5362, 6, "vpnnn", "D2DrlgStrc"),
+    D2LUA_OV(5331, "D2Common.Drlg.DrlgRoom.DRLGACTMISC_GetWarpsIdIfExists", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5331, 6, "ppn", "int|D2DrlgStrc"),
+    D2LUA_OV(5332, "D2Common.Drlg.DrlgWarp.DRLGWARP_GetWarpDestinationFromArray", ::D2Common::Drlg::DrlgWarp::d2lua_ov_5332, 6, "npn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5333, "D2Common.Drlg.DrlgRoom.DRLGLEVEL_GetWarpsIdIfExistsAndSetup", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5333, 6, "ppnn", "D2LvlWarpTxt|D2DrlgLevelStrc"),
+    D2LUA_OV(5334, "D2Common.Drlg.DrlgRoom.DRLGROOM_GetLvlWarpTxtForWarpUnit", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5334, 6, "ppw", "D2LvlWarpTxt|D2RoomExStrc|D2UnitStrc"),
+    D2LUA_OV(5335, "D2Common.Drlg.DrlgRoom.DRLGWARP_FindNthVisEntryForLevel", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5335, 6, "npnnn", "D2DrlgStrc"),
+    D2LUA_OV(5336, "D2Common.Drlg.DrlgRoom.Unreferenced_0066b010", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5336, 6, "vp", "D2RoomExStrc"),
+    D2LUA_OV(5337, "D2Common.Drlg.DrlgRoom.DRLGWARP_InitWarpConnectionsBetweenLevels", ::D2Common::Drlg::DrlgRoom::d2lua_ov_5337, 6, "vpnnn", "D2DrlgStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_DrlgWarp = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

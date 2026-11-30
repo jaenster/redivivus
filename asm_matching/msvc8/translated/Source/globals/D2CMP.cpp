@@ -393,8 +393,6 @@ char s___AUTCELENTRY___00741f14[16] = {
     '\x00'
 }; D2_GLOBAL_GUARD(s___AUTCELENTRY___00741f14, "D2CMP::SRC::CelCmp::s___AUTCELENTRY___00741f14");
 
-TSExportTableSync<::CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0> gCelCmpCacheHandler; D2_GLOBAL_GUARD(gCelCmpCacheHandler, "D2CMP::SRC::CelCmp::gCelCmpCacheHandler");
-
 _RTL_CRITICAL_SECTION lpCriticalSection_008f03cc = {0}; D2_GLOBAL_GUARD(lpCriticalSection_008f03cc, "D2CMP::SRC::CelCmp::lpCriticalSection_008f03cc");
 
 }}} // namespace D2CMP::SRC::CelCmp

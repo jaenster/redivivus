@@ -4,60 +4,60 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1473 = &AllocGameRecord; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1474 = &AddGameEntry; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1475 = &HandleWinProcMsg; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1476 = &SaveGameRecordToFile; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1477 = &LoadGameRecordFromFile; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1478 = &FreeGameRecord; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1479 = &GAME_ReplayRecordedWindowMessage; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1480 = &SetupRecording; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1481 = &IsNotRecording; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1482 = &CallCloseRecordingFunction; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1483 = &SetCleanupFunction; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1484 = &RECORD_GetSettedUp; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1485 = &RECORD_SetPlaybackActive; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1486 = &IsRecording; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1487 = &IsPlaybackActive; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1488 = &StopRecordingSetFlags; }
-namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1489 = &RecordCurrentStep; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1458 = &AllocGameRecord; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1459 = &AddGameEntry; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1460 = &HandleWinProcMsg; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1461 = &SaveGameRecordToFile; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1462 = &LoadGameRecordFromFile; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1463 = &FreeGameRecord; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1464 = &GAME_ReplayRecordedWindowMessage; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1465 = &SetupRecording; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1466 = &IsNotRecording; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1467 = &CallCloseRecordingFunction; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1468 = &SetCleanupFunction; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1469 = &RECORD_GetSettedUp; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1470 = &RECORD_SetPlaybackActive; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1471 = &IsRecording; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1472 = &IsPlaybackActive; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1473 = &StopRecordingSetFlags; }
+namespace D2Client::GAME::Record { constexpr auto d2lua_ov_1474 = &RecordCurrentStep; }
 
-D2LUA_OV_CHECK("D2Client.GAME.Record.AllocGameRecord", ::D2Client::GAME::Record::d2lua_ov_1473, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Record.AddGameEntry", ::D2Client::GAME::Record::d2lua_ov_1474, "vnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Record.HandleWinProcMsg", ::D2Client::GAME::Record::d2lua_ov_1475, "vnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Record.SaveGameRecordToFile", ::D2Client::GAME::Record::d2lua_ov_1476, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Record.LoadGameRecordFromFile", ::D2Client::GAME::Record::d2lua_ov_1477, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Record.FreeGameRecord", ::D2Client::GAME::Record::d2lua_ov_1478, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Record.GAME_ReplayRecordedWindowMessage", ::D2Client::GAME::Record::d2lua_ov_1479, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Record.SetupRecording", ::D2Client::GAME::Record::d2lua_ov_1480, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Record.IsNotRecording", ::D2Client::GAME::Record::d2lua_ov_1481, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Record.CallCloseRecordingFunction", ::D2Client::GAME::Record::d2lua_ov_1482, "vpnp");
-D2LUA_OV_CHECK("D2Client.GAME.Record.SetCleanupFunction", ::D2Client::GAME::Record::d2lua_ov_1483, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Record.RECORD_GetSettedUp", ::D2Client::GAME::Record::d2lua_ov_1484, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Record.RECORD_SetPlaybackActive", ::D2Client::GAME::Record::d2lua_ov_1485, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Record.IsRecording", ::D2Client::GAME::Record::d2lua_ov_1486, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Record.IsPlaybackActive", ::D2Client::GAME::Record::d2lua_ov_1487, "n");
-D2LUA_OV_CHECK("D2Client.GAME.Record.StopRecordingSetFlags", ::D2Client::GAME::Record::d2lua_ov_1488, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Record.RecordCurrentStep", ::D2Client::GAME::Record::d2lua_ov_1489, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Record.AllocGameRecord", ::D2Client::GAME::Record::d2lua_ov_1458, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Record.AddGameEntry", ::D2Client::GAME::Record::d2lua_ov_1459, "vnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Record.HandleWinProcMsg", ::D2Client::GAME::Record::d2lua_ov_1460, "vnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Record.SaveGameRecordToFile", ::D2Client::GAME::Record::d2lua_ov_1461, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Record.LoadGameRecordFromFile", ::D2Client::GAME::Record::d2lua_ov_1462, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Record.FreeGameRecord", ::D2Client::GAME::Record::d2lua_ov_1463, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Record.GAME_ReplayRecordedWindowMessage", ::D2Client::GAME::Record::d2lua_ov_1464, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Record.SetupRecording", ::D2Client::GAME::Record::d2lua_ov_1465, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Record.IsNotRecording", ::D2Client::GAME::Record::d2lua_ov_1466, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Record.CallCloseRecordingFunction", ::D2Client::GAME::Record::d2lua_ov_1467, "vpnp");
+D2LUA_OV_CHECK("D2Client.GAME.Record.SetCleanupFunction", ::D2Client::GAME::Record::d2lua_ov_1468, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Record.RECORD_GetSettedUp", ::D2Client::GAME::Record::d2lua_ov_1469, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Record.RECORD_SetPlaybackActive", ::D2Client::GAME::Record::d2lua_ov_1470, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Record.IsRecording", ::D2Client::GAME::Record::d2lua_ov_1471, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Record.IsPlaybackActive", ::D2Client::GAME::Record::d2lua_ov_1472, "n");
+D2LUA_OV_CHECK("D2Client.GAME.Record.StopRecordingSetFlags", ::D2Client::GAME::Record::d2lua_ov_1473, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Record.RecordCurrentStep", ::D2Client::GAME::Record::d2lua_ov_1474, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1473, "D2Client.GAME.Record.AllocGameRecord", ::D2Client::GAME::Record::d2lua_ov_1473, 4, "v", ""),
-    D2LUA_OV(1474, "D2Client.GAME.Record.AddGameEntry", ::D2Client::GAME::Record::d2lua_ov_1474, 4, "vnnn", ""),
-    D2LUA_OV(1475, "D2Client.GAME.Record.HandleWinProcMsg", ::D2Client::GAME::Record::d2lua_ov_1475, 4, "vnnn", ""),
-    D2LUA_OV(1476, "D2Client.GAME.Record.SaveGameRecordToFile", ::D2Client::GAME::Record::d2lua_ov_1476, 4, "v", ""),
-    D2LUA_OV(1477, "D2Client.GAME.Record.LoadGameRecordFromFile", ::D2Client::GAME::Record::d2lua_ov_1477, 4, "v", ""),
-    D2LUA_OV(1478, "D2Client.GAME.Record.FreeGameRecord", ::D2Client::GAME::Record::d2lua_ov_1478, 4, "v", ""),
-    D2LUA_OV(1479, "D2Client.GAME.Record.GAME_ReplayRecordedWindowMessage", ::D2Client::GAME::Record::d2lua_ov_1479, 4, "vp", "D2GameRecordEntryStrc"),
-    D2LUA_OV(1480, "D2Client.GAME.Record.SetupRecording", ::D2Client::GAME::Record::d2lua_ov_1480, 4, "v", ""),
-    D2LUA_OV(1481, "D2Client.GAME.Record.IsNotRecording", ::D2Client::GAME::Record::d2lua_ov_1481, 4, "n", ""),
-    D2LUA_OV(1482, "D2Client.GAME.Record.CallCloseRecordingFunction", ::D2Client::GAME::Record::d2lua_ov_1482, 4, "vpnp", "LPCSTR|LPCSTR"),
-    D2LUA_OV(1483, "D2Client.GAME.Record.SetCleanupFunction", ::D2Client::GAME::Record::d2lua_ov_1483, 4, "v", ""),
-    D2LUA_OV(1484, "D2Client.GAME.Record.RECORD_GetSettedUp", ::D2Client::GAME::Record::d2lua_ov_1484, 4, "n", ""),
-    D2LUA_OV(1485, "D2Client.GAME.Record.RECORD_SetPlaybackActive", ::D2Client::GAME::Record::d2lua_ov_1485, 4, "v", ""),
-    D2LUA_OV(1486, "D2Client.GAME.Record.IsRecording", ::D2Client::GAME::Record::d2lua_ov_1486, 4, "n", ""),
-    D2LUA_OV(1487, "D2Client.GAME.Record.IsPlaybackActive", ::D2Client::GAME::Record::d2lua_ov_1487, 4, "n", ""),
-    D2LUA_OV(1488, "D2Client.GAME.Record.StopRecordingSetFlags", ::D2Client::GAME::Record::d2lua_ov_1488, 4, "v", ""),
-    D2LUA_OV(1489, "D2Client.GAME.Record.RecordCurrentStep", ::D2Client::GAME::Record::d2lua_ov_1489, 4, "v", ""),
+    D2LUA_OV(1458, "D2Client.GAME.Record.AllocGameRecord", ::D2Client::GAME::Record::d2lua_ov_1458, 4, "v", ""),
+    D2LUA_OV(1459, "D2Client.GAME.Record.AddGameEntry", ::D2Client::GAME::Record::d2lua_ov_1459, 4, "vnnn", ""),
+    D2LUA_OV(1460, "D2Client.GAME.Record.HandleWinProcMsg", ::D2Client::GAME::Record::d2lua_ov_1460, 4, "vnnn", ""),
+    D2LUA_OV(1461, "D2Client.GAME.Record.SaveGameRecordToFile", ::D2Client::GAME::Record::d2lua_ov_1461, 4, "v", ""),
+    D2LUA_OV(1462, "D2Client.GAME.Record.LoadGameRecordFromFile", ::D2Client::GAME::Record::d2lua_ov_1462, 4, "v", ""),
+    D2LUA_OV(1463, "D2Client.GAME.Record.FreeGameRecord", ::D2Client::GAME::Record::d2lua_ov_1463, 4, "v", ""),
+    D2LUA_OV(1464, "D2Client.GAME.Record.GAME_ReplayRecordedWindowMessage", ::D2Client::GAME::Record::d2lua_ov_1464, 4, "vp", "D2GameRecordEntryStrc"),
+    D2LUA_OV(1465, "D2Client.GAME.Record.SetupRecording", ::D2Client::GAME::Record::d2lua_ov_1465, 4, "v", ""),
+    D2LUA_OV(1466, "D2Client.GAME.Record.IsNotRecording", ::D2Client::GAME::Record::d2lua_ov_1466, 4, "n", ""),
+    D2LUA_OV(1467, "D2Client.GAME.Record.CallCloseRecordingFunction", ::D2Client::GAME::Record::d2lua_ov_1467, 4, "vpnp", "LPCSTR|LPCSTR"),
+    D2LUA_OV(1468, "D2Client.GAME.Record.SetCleanupFunction", ::D2Client::GAME::Record::d2lua_ov_1468, 4, "v", ""),
+    D2LUA_OV(1469, "D2Client.GAME.Record.RECORD_GetSettedUp", ::D2Client::GAME::Record::d2lua_ov_1469, 4, "n", ""),
+    D2LUA_OV(1470, "D2Client.GAME.Record.RECORD_SetPlaybackActive", ::D2Client::GAME::Record::d2lua_ov_1470, 4, "v", ""),
+    D2LUA_OV(1471, "D2Client.GAME.Record.IsRecording", ::D2Client::GAME::Record::d2lua_ov_1471, 4, "n", ""),
+    D2LUA_OV(1472, "D2Client.GAME.Record.IsPlaybackActive", ::D2Client::GAME::Record::d2lua_ov_1472, 4, "n", ""),
+    D2LUA_OV(1473, "D2Client.GAME.Record.StopRecordingSetFlags", ::D2Client::GAME::Record::d2lua_ov_1473, 4, "v", ""),
+    D2LUA_OV(1474, "D2Client.GAME.Record.RecordCurrentStep", ::D2Client::GAME::Record::d2lua_ov_1474, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_Record = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

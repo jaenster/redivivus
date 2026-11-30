@@ -21,25 +21,12 @@ class IgnoreList;
 
 
 // Data types
-// The ignore list's hash tables: Storm's TSHashTable, whose constructor and destructor IgnoreList's
-// own run for each member, so VC8 gives IgnoreList's constructor and destructor their EH frames.
-template<class T>
-struct IgnoreHashTable : TSHashTable<T, HASHKEY_STRI> {
-    IgnoreHashTable() {
-      this->Constructor();
-    }
-
-    ~IgnoreHashTable() {
-      this->Destructor();
-    }
-};
-
 // IgnoreList: the game's ignore list (RTTI .?AVIgnoreList@@, vftable 006e62dc), .\Chat\Ignorelist.cpp.
 class IgnoreList : public ChatIgnoreList {
 public:
-    /* 0x004 */ IgnoreHashTable<StringEntryNode> tIgnoredPatterns;
-    /* 0x02C */ IgnoreHashTable<StringEntryNode> tIgnoredAccounts;
-    /* 0x054 */ IgnoreHashTable<MappingEntryNode> tAccountMappings;
+    /* 0x004 */ TSHashTable<StringEntryNode, HASHKEY_STRI> tIgnoredPatterns;
+    /* 0x02C */ TSHashTable<StringEntryNode, HASHKEY_STRI> tIgnoredAccounts;
+    /* 0x054 */ TSHashTable<MappingEntryNode, HASHKEY_STRI> tAccountMappings;
     /* 0x07C */ FILE * pAppendFile;
     /* 0x080 */ char szIgnoreFilePath[260]; // MAX_PATH ignore-list file path; ctor memsets 0x104 then STRING_CopyStringWithSetLength(exe dir + filename, 0x104)
     /* 0x184 */ int32_t nPersistentIgnore; // "Persistent Ignore" registry value; returned by GetPersistentSetting 0060ddf0 and written by SavePersistentSetting 0060de00

@@ -36261,7 +36261,7 @@ static void R1062() {
 }
 static d2_lua_ffi_dump::Add s_tR1062(&R1062);
 
-// D2StormAsyncCompletionStrc: Source/Storm/Storm.h:429
+// D2StormAsyncCompletionStrc: Source/Storm/Storm.h:437
 static void R1063() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAsyncCompletionStrc T;
@@ -36272,7 +36272,7 @@ static void R1063() {
 }
 static d2_lua_ffi_dump::Add s_tR1063(&R1063);
 
-// D2StormAsyncOpStrc: Source/Storm/Storm.h:435
+// D2StormAsyncOpStrc: Source/Storm/Storm.h:443
 static void R1064() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAsyncOpStrc T;
@@ -40301,7 +40301,7 @@ static void R1266() {
 }
 static d2_lua_ffi_dump::Add s_tR1266(&R1266);
 
-// HASHKEY_NONE: Source/Storm/H/stpl.h:51
+// HASHKEY_NONE: Source/Storm/H/stpl.h:52
 static void R1267() {
     using namespace d2_lua_ffi_dump;
     typedef ::HASHKEY_NONE T;
@@ -40312,7 +40312,7 @@ static void R1267() {
 }
 static d2_lua_ffi_dump::Add s_tR1267(&R1267);
 
-// HASHKEY_STRI: Source/Storm/H/stpl.h:56
+// HASHKEY_STRI: Source/Storm/H/stpl.h:57
 static void R1268() {
     using namespace d2_lua_ffi_dump;
     typedef ::HASHKEY_STRI T;
@@ -42811,7 +42811,7 @@ static void R1404() {
 }
 static d2_lua_ffi_dump::Add s_tR1404(&R1404);
 
-// StormLinkedListStrc: Source/Storm/Storm.h:693
+// StormLinkedListStrc: Source/Storm/Storm.h:701
 static void R1405() {
     using namespace d2_lua_ffi_dump;
     typedef ::StormLinkedListStrc T;

@@ -13,99 +13,99 @@ template <> struct D2LuaOv::Record<::POINT> {
     template <class V> static void Each(::POINT& r, V&& v) { v("x", r.x); v("y", r.y); }
 };
 
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6377 = &DRLGPATH_UpdateUnitRoom; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6378 = &DRLGPATH_SetPathPosition; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6379 = &DRLGPATH_ClearPathPosition; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6380 = &DRLGPATH_CalcDirectionVector; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6381 = &DRLGPATH_CalcPathDirection; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6382 = &DRLGPATH_GetDirectionFromCoords; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6383 = &PATH_ComputeDirectionFromPreciseCoords; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6384 = &DRLGPATH_AdvanceAlongPathPoints; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6385 = &PATH_CheckCollisionOnStep; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6386 = &PATH_ComputeDirectMovementVector; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6387 = &PATH_TraceCollisionPath; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6388 = &PATH_UpdateVelocityWithAcceleration; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6389 = &PATH_RecalculatePath; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6390 = &PATH_CheckIfTargetReached; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6391 = &PATH_CheckPathCollision; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6392 = &PATH_HasReachedTarget; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6393 = &PATH_SnapPositionToTile; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6394 = &Get8FlagsFromDynamicPath; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6395 = &PATH_MoveUnitToUnitPosition; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6396 = &PATH_ComputeMovementStep; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6397 = &PATH_ResetPathState; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6398 = &Unreferenced_00650800; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6399 = &PATH_AdvanceUnitAlongPath; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6400 = &PATH_MoveUnitToPosition; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6401 = &PATH_MoveObjectToPosition; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6402 = &PATH_GetCollisionMaskAt; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6403 = &PATH_GetCollisionTypeAt; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6404 = &PATH_MoveUnitToRoomPosition; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6405 = &PATH_TestLineOfSight; }
-namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6406 = &IsAllyOf; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6352 = &DRLGPATH_UpdateUnitRoom; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6353 = &DRLGPATH_SetPathPosition; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6354 = &DRLGPATH_ClearPathPosition; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6355 = &DRLGPATH_CalcDirectionVector; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6356 = &DRLGPATH_CalcPathDirection; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6357 = &DRLGPATH_GetDirectionFromCoords; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6358 = &PATH_ComputeDirectionFromPreciseCoords; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6359 = &DRLGPATH_AdvanceAlongPathPoints; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6360 = &PATH_CheckCollisionOnStep; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6361 = &PATH_ComputeDirectMovementVector; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6362 = &PATH_TraceCollisionPath; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6363 = &PATH_UpdateVelocityWithAcceleration; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6364 = &PATH_RecalculatePath; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6365 = &PATH_CheckIfTargetReached; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6366 = &PATH_CheckPathCollision; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6367 = &PATH_HasReachedTarget; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6368 = &PATH_SnapPositionToTile; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6369 = &Get8FlagsFromDynamicPath; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6370 = &PATH_MoveUnitToUnitPosition; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6371 = &PATH_ComputeMovementStep; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6372 = &PATH_ResetPathState; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6373 = &Unreferenced_00650800; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6374 = &PATH_AdvanceUnitAlongPath; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6375 = &PATH_MoveUnitToPosition; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6376 = &PATH_MoveObjectToPosition; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6377 = &PATH_GetCollisionMaskAt; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6378 = &PATH_GetCollisionTypeAt; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6379 = &PATH_MoveUnitToRoomPosition; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6380 = &PATH_TestLineOfSight; }
+namespace D2Common::PATH::Path { constexpr auto d2lua_ov_6381 = &IsAllyOf; }
 
-D2LUA_OV_CHECK("D2Common.PATH.Path.DRLGPATH_UpdateUnitRoom", ::D2Common::PATH::Path::d2lua_ov_6377, "vpp");
-D2LUA_OV_CHECK("D2Common.PATH.Path.DRLGPATH_SetPathPosition", ::D2Common::PATH::Path::d2lua_ov_6378, "vcpp");
-D2LUA_OV_CHECK("D2Common.PATH.Path.DRLGPATH_ClearPathPosition", ::D2Common::PATH::Path::d2lua_ov_6379, "vp");
-D2LUA_OV_CHECK("D2Common.PATH.Path.DRLGPATH_CalcDirectionVector", ::D2Common::PATH::Path::d2lua_ov_6380, "nppnnnn");
-D2LUA_OV_CHECK("D2Common.PATH.Path.DRLGPATH_CalcPathDirection", ::D2Common::PATH::Path::d2lua_ov_6381, "vppnn");
-D2LUA_OV_CHECK("D2Common.PATH.Path.DRLGPATH_GetDirectionFromCoords", ::D2Common::PATH::Path::d2lua_ov_6382, "nnnnn");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_ComputeDirectionFromPreciseCoords", ::D2Common::PATH::Path::d2lua_ov_6383, "nnnnn");
-D2LUA_OV_CHECK("D2Common.PATH.Path.DRLGPATH_AdvanceAlongPathPoints", ::D2Common::PATH::Path::d2lua_ov_6384, "npnn");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_CheckCollisionOnStep", ::D2Common::PATH::Path::d2lua_ov_6385, "nccp");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_ComputeDirectMovementVector", ::D2Common::PATH::Path::d2lua_ov_6386, "npp");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_TraceCollisionPath", ::D2Common::PATH::Path::d2lua_ov_6387, "nnnppp");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_UpdateVelocityWithAcceleration", ::D2Common::PATH::Path::d2lua_ov_6388, "vnp");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_RecalculatePath", ::D2Common::PATH::Path::d2lua_ov_6389, "nwn");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_CheckIfTargetReached", ::D2Common::PATH::Path::d2lua_ov_6390, "np");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_CheckPathCollision", ::D2Common::PATH::Path::d2lua_ov_6391, "nwp");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_HasReachedTarget", ::D2Common::PATH::Path::d2lua_ov_6392, "nw");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_SnapPositionToTile", ::D2Common::PATH::Path::d2lua_ov_6393, "vp");
-D2LUA_OV_CHECK("D2Common.PATH.Path.Get8FlagsFromDynamicPath", ::D2Common::PATH::Path::d2lua_ov_6394, "np");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_MoveUnitToUnitPosition", ::D2Common::PATH::Path::d2lua_ov_6395, "vww");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_ComputeMovementStep", ::D2Common::PATH::Path::d2lua_ov_6396, "nppp");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_ResetPathState", ::D2Common::PATH::Path::d2lua_ov_6397, "vp");
-D2LUA_OV_CHECK("D2Common.PATH.Path.Unreferenced_00650800", ::D2Common::PATH::Path::d2lua_ov_6398, "pw");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_AdvanceUnitAlongPath", ::D2Common::PATH::Path::d2lua_ov_6399, "nwn");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_MoveUnitToPosition", ::D2Common::PATH::Path::d2lua_ov_6400, "npcp");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_MoveObjectToPosition", ::D2Common::PATH::Path::d2lua_ov_6401, "npcp");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_GetCollisionMaskAt", ::D2Common::PATH::Path::d2lua_ov_6402, "npwpnn");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_GetCollisionTypeAt", ::D2Common::PATH::Path::d2lua_ov_6403, "npwpnn");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_MoveUnitToRoomPosition", ::D2Common::PATH::Path::d2lua_ov_6404, "npwpnn");
-D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_TestLineOfSight", ::D2Common::PATH::Path::d2lua_ov_6405, "npwpnn");
-D2LUA_OV_CHECK("D2Common.PATH.Path.IsAllyOf", ::D2Common::PATH::Path::d2lua_ov_6406, "nww");
+D2LUA_OV_CHECK("D2Common.PATH.Path.DRLGPATH_UpdateUnitRoom", ::D2Common::PATH::Path::d2lua_ov_6352, "vpp");
+D2LUA_OV_CHECK("D2Common.PATH.Path.DRLGPATH_SetPathPosition", ::D2Common::PATH::Path::d2lua_ov_6353, "vcpp");
+D2LUA_OV_CHECK("D2Common.PATH.Path.DRLGPATH_ClearPathPosition", ::D2Common::PATH::Path::d2lua_ov_6354, "vp");
+D2LUA_OV_CHECK("D2Common.PATH.Path.DRLGPATH_CalcDirectionVector", ::D2Common::PATH::Path::d2lua_ov_6355, "nppnnnn");
+D2LUA_OV_CHECK("D2Common.PATH.Path.DRLGPATH_CalcPathDirection", ::D2Common::PATH::Path::d2lua_ov_6356, "vppnn");
+D2LUA_OV_CHECK("D2Common.PATH.Path.DRLGPATH_GetDirectionFromCoords", ::D2Common::PATH::Path::d2lua_ov_6357, "nnnnn");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_ComputeDirectionFromPreciseCoords", ::D2Common::PATH::Path::d2lua_ov_6358, "nnnnn");
+D2LUA_OV_CHECK("D2Common.PATH.Path.DRLGPATH_AdvanceAlongPathPoints", ::D2Common::PATH::Path::d2lua_ov_6359, "npnn");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_CheckCollisionOnStep", ::D2Common::PATH::Path::d2lua_ov_6360, "nccp");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_ComputeDirectMovementVector", ::D2Common::PATH::Path::d2lua_ov_6361, "npp");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_TraceCollisionPath", ::D2Common::PATH::Path::d2lua_ov_6362, "nnnppp");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_UpdateVelocityWithAcceleration", ::D2Common::PATH::Path::d2lua_ov_6363, "vnp");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_RecalculatePath", ::D2Common::PATH::Path::d2lua_ov_6364, "nwn");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_CheckIfTargetReached", ::D2Common::PATH::Path::d2lua_ov_6365, "np");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_CheckPathCollision", ::D2Common::PATH::Path::d2lua_ov_6366, "nwp");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_HasReachedTarget", ::D2Common::PATH::Path::d2lua_ov_6367, "nw");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_SnapPositionToTile", ::D2Common::PATH::Path::d2lua_ov_6368, "vp");
+D2LUA_OV_CHECK("D2Common.PATH.Path.Get8FlagsFromDynamicPath", ::D2Common::PATH::Path::d2lua_ov_6369, "np");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_MoveUnitToUnitPosition", ::D2Common::PATH::Path::d2lua_ov_6370, "vww");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_ComputeMovementStep", ::D2Common::PATH::Path::d2lua_ov_6371, "nppp");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_ResetPathState", ::D2Common::PATH::Path::d2lua_ov_6372, "vp");
+D2LUA_OV_CHECK("D2Common.PATH.Path.Unreferenced_00650800", ::D2Common::PATH::Path::d2lua_ov_6373, "pw");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_AdvanceUnitAlongPath", ::D2Common::PATH::Path::d2lua_ov_6374, "nwn");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_MoveUnitToPosition", ::D2Common::PATH::Path::d2lua_ov_6375, "npcp");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_MoveObjectToPosition", ::D2Common::PATH::Path::d2lua_ov_6376, "npcp");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_GetCollisionMaskAt", ::D2Common::PATH::Path::d2lua_ov_6377, "npwpnn");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_GetCollisionTypeAt", ::D2Common::PATH::Path::d2lua_ov_6378, "npwpnn");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_MoveUnitToRoomPosition", ::D2Common::PATH::Path::d2lua_ov_6379, "npwpnn");
+D2LUA_OV_CHECK("D2Common.PATH.Path.PATH_TestLineOfSight", ::D2Common::PATH::Path::d2lua_ov_6380, "npwpnn");
+D2LUA_OV_CHECK("D2Common.PATH.Path.IsAllyOf", ::D2Common::PATH::Path::d2lua_ov_6381, "nww");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6377, "D2Common.PATH.Path.DRLGPATH_UpdateUnitRoom", ::D2Common::PATH::Path::d2lua_ov_6377, 6, "vpp", "D2RoomStrc|D2DynamicPathStrc"),
-    D2LUA_OV(6378, "D2Common.PATH.Path.DRLGPATH_SetPathPosition", ::D2Common::PATH::Path::d2lua_ov_6378, 6, "vcpp", "D2RoomStrc|D2DynamicPathStrc"),
-    D2LUA_OV(6379, "D2Common.PATH.Path.DRLGPATH_ClearPathPosition", ::D2Common::PATH::Path::d2lua_ov_6379, 6, "vp", "D2DynamicPathStrc"),
-    D2LUA_OV(6380, "D2Common.PATH.Path.DRLGPATH_CalcDirectionVector", ::D2Common::PATH::Path::d2lua_ov_6380, 6, "nppnnnn", "POINT|uint32_t"),
-    D2LUA_OV(6381, "D2Common.PATH.Path.DRLGPATH_CalcPathDirection", ::D2Common::PATH::Path::d2lua_ov_6381, 6, "vppnn", "POINT|uint32_t"),
-    D2LUA_OV(6382, "D2Common.PATH.Path.DRLGPATH_GetDirectionFromCoords", ::D2Common::PATH::Path::d2lua_ov_6382, 6, "nnnnn", ""),
-    D2LUA_OV(6383, "D2Common.PATH.Path.PATH_ComputeDirectionFromPreciseCoords", ::D2Common::PATH::Path::d2lua_ov_6383, 6, "nnnnn", ""),
-    D2LUA_OV(6384, "D2Common.PATH.Path.DRLGPATH_AdvanceAlongPathPoints", ::D2Common::PATH::Path::d2lua_ov_6384, 6, "npnn", "D2DynamicPathStrc"),
-    D2LUA_OV(6385, "D2Common.PATH.Path.PATH_CheckCollisionOnStep", ::D2Common::PATH::Path::d2lua_ov_6385, 6, "nccp", "D2DynamicPathStrc"),
-    D2LUA_OV(6386, "D2Common.PATH.Path.PATH_ComputeDirectMovementVector", ::D2Common::PATH::Path::d2lua_ov_6386, 6, "npp", "int|D2DynamicPathStrc"),
-    D2LUA_OV(6387, "D2Common.PATH.Path.PATH_TraceCollisionPath", ::D2Common::PATH::Path::d2lua_ov_6387, 6, "nnnppp", "uint32_t|uint32_t|D2DynamicPathStrc"),
-    D2LUA_OV(6388, "D2Common.PATH.Path.PATH_UpdateVelocityWithAcceleration", ::D2Common::PATH::Path::d2lua_ov_6388, 6, "vnp", "D2DynamicPathStrc"),
-    D2LUA_OV(6389, "D2Common.PATH.Path.PATH_RecalculatePath", ::D2Common::PATH::Path::d2lua_ov_6389, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6390, "D2Common.PATH.Path.PATH_CheckIfTargetReached", ::D2Common::PATH::Path::d2lua_ov_6390, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6391, "D2Common.PATH.Path.PATH_CheckPathCollision", ::D2Common::PATH::Path::d2lua_ov_6391, 6, "nwp", "D2UnitStrc|D2DynamicPathStrc"),
-    D2LUA_OV(6392, "D2Common.PATH.Path.PATH_HasReachedTarget", ::D2Common::PATH::Path::d2lua_ov_6392, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6393, "D2Common.PATH.Path.PATH_SnapPositionToTile", ::D2Common::PATH::Path::d2lua_ov_6393, 6, "vp", "D2DynamicPathStrc"),
-    D2LUA_OV(6394, "D2Common.PATH.Path.Get8FlagsFromDynamicPath", ::D2Common::PATH::Path::d2lua_ov_6394, 6, "np", "D2DynamicPathStrc"),
-    D2LUA_OV(6395, "D2Common.PATH.Path.PATH_MoveUnitToUnitPosition", ::D2Common::PATH::Path::d2lua_ov_6395, 6, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6396, "D2Common.PATH.Path.PATH_ComputeMovementStep", ::D2Common::PATH::Path::d2lua_ov_6396, 6, "nppp", "uint32_t|uint32_t|D2DynamicPathStrc"),
-    D2LUA_OV(6397, "D2Common.PATH.Path.PATH_ResetPathState", ::D2Common::PATH::Path::d2lua_ov_6397, 6, "vp", "D2DynamicPathStrc"),
-    D2LUA_OV(6398, "D2Common.PATH.Path.Unreferenced_00650800", ::D2Common::PATH::Path::d2lua_ov_6398, 6, "pw", "D2DynamicPathStrc|D2UnitStrc"),
-    D2LUA_OV(6399, "D2Common.PATH.Path.PATH_AdvanceUnitAlongPath", ::D2Common::PATH::Path::d2lua_ov_6399, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6400, "D2Common.PATH.Path.PATH_MoveUnitToPosition", ::D2Common::PATH::Path::d2lua_ov_6400, 6, "npcp", "D2RoomStrc|D2DynamicPathStrc"),
-    D2LUA_OV(6401, "D2Common.PATH.Path.PATH_MoveObjectToPosition", ::D2Common::PATH::Path::d2lua_ov_6401, 6, "npcp", "D2RoomStrc|D2DynamicPathStrc"),
-    D2LUA_OV(6402, "D2Common.PATH.Path.PATH_GetCollisionMaskAt", ::D2Common::PATH::Path::d2lua_ov_6402, 6, "npwpnn", "D2DynamicPathStrc|D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(6403, "D2Common.PATH.Path.PATH_GetCollisionTypeAt", ::D2Common::PATH::Path::d2lua_ov_6403, 6, "npwpnn", "D2DynamicPathStrc|D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(6404, "D2Common.PATH.Path.PATH_MoveUnitToRoomPosition", ::D2Common::PATH::Path::d2lua_ov_6404, 6, "npwpnn", "D2DynamicPathStrc|D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(6405, "D2Common.PATH.Path.PATH_TestLineOfSight", ::D2Common::PATH::Path::d2lua_ov_6405, 6, "npwpnn", "D2DynamicPathStrc|D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(6406, "D2Common.PATH.Path.IsAllyOf", ::D2Common::PATH::Path::d2lua_ov_6406, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6352, "D2Common.PATH.Path.DRLGPATH_UpdateUnitRoom", ::D2Common::PATH::Path::d2lua_ov_6352, 6, "vpp", "D2RoomStrc|D2DynamicPathStrc"),
+    D2LUA_OV(6353, "D2Common.PATH.Path.DRLGPATH_SetPathPosition", ::D2Common::PATH::Path::d2lua_ov_6353, 6, "vcpp", "D2RoomStrc|D2DynamicPathStrc"),
+    D2LUA_OV(6354, "D2Common.PATH.Path.DRLGPATH_ClearPathPosition", ::D2Common::PATH::Path::d2lua_ov_6354, 6, "vp", "D2DynamicPathStrc"),
+    D2LUA_OV(6355, "D2Common.PATH.Path.DRLGPATH_CalcDirectionVector", ::D2Common::PATH::Path::d2lua_ov_6355, 6, "nppnnnn", "POINT|uint32_t"),
+    D2LUA_OV(6356, "D2Common.PATH.Path.DRLGPATH_CalcPathDirection", ::D2Common::PATH::Path::d2lua_ov_6356, 6, "vppnn", "POINT|uint32_t"),
+    D2LUA_OV(6357, "D2Common.PATH.Path.DRLGPATH_GetDirectionFromCoords", ::D2Common::PATH::Path::d2lua_ov_6357, 6, "nnnnn", ""),
+    D2LUA_OV(6358, "D2Common.PATH.Path.PATH_ComputeDirectionFromPreciseCoords", ::D2Common::PATH::Path::d2lua_ov_6358, 6, "nnnnn", ""),
+    D2LUA_OV(6359, "D2Common.PATH.Path.DRLGPATH_AdvanceAlongPathPoints", ::D2Common::PATH::Path::d2lua_ov_6359, 6, "npnn", "D2DynamicPathStrc"),
+    D2LUA_OV(6360, "D2Common.PATH.Path.PATH_CheckCollisionOnStep", ::D2Common::PATH::Path::d2lua_ov_6360, 6, "nccp", "D2DynamicPathStrc"),
+    D2LUA_OV(6361, "D2Common.PATH.Path.PATH_ComputeDirectMovementVector", ::D2Common::PATH::Path::d2lua_ov_6361, 6, "npp", "int|D2DynamicPathStrc"),
+    D2LUA_OV(6362, "D2Common.PATH.Path.PATH_TraceCollisionPath", ::D2Common::PATH::Path::d2lua_ov_6362, 6, "nnnppp", "uint32_t|uint32_t|D2DynamicPathStrc"),
+    D2LUA_OV(6363, "D2Common.PATH.Path.PATH_UpdateVelocityWithAcceleration", ::D2Common::PATH::Path::d2lua_ov_6363, 6, "vnp", "D2DynamicPathStrc"),
+    D2LUA_OV(6364, "D2Common.PATH.Path.PATH_RecalculatePath", ::D2Common::PATH::Path::d2lua_ov_6364, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6365, "D2Common.PATH.Path.PATH_CheckIfTargetReached", ::D2Common::PATH::Path::d2lua_ov_6365, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6366, "D2Common.PATH.Path.PATH_CheckPathCollision", ::D2Common::PATH::Path::d2lua_ov_6366, 6, "nwp", "D2UnitStrc|D2DynamicPathStrc"),
+    D2LUA_OV(6367, "D2Common.PATH.Path.PATH_HasReachedTarget", ::D2Common::PATH::Path::d2lua_ov_6367, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6368, "D2Common.PATH.Path.PATH_SnapPositionToTile", ::D2Common::PATH::Path::d2lua_ov_6368, 6, "vp", "D2DynamicPathStrc"),
+    D2LUA_OV(6369, "D2Common.PATH.Path.Get8FlagsFromDynamicPath", ::D2Common::PATH::Path::d2lua_ov_6369, 6, "np", "D2DynamicPathStrc"),
+    D2LUA_OV(6370, "D2Common.PATH.Path.PATH_MoveUnitToUnitPosition", ::D2Common::PATH::Path::d2lua_ov_6370, 6, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6371, "D2Common.PATH.Path.PATH_ComputeMovementStep", ::D2Common::PATH::Path::d2lua_ov_6371, 6, "nppp", "uint32_t|uint32_t|D2DynamicPathStrc"),
+    D2LUA_OV(6372, "D2Common.PATH.Path.PATH_ResetPathState", ::D2Common::PATH::Path::d2lua_ov_6372, 6, "vp", "D2DynamicPathStrc"),
+    D2LUA_OV(6373, "D2Common.PATH.Path.Unreferenced_00650800", ::D2Common::PATH::Path::d2lua_ov_6373, 6, "pw", "D2DynamicPathStrc|D2UnitStrc"),
+    D2LUA_OV(6374, "D2Common.PATH.Path.PATH_AdvanceUnitAlongPath", ::D2Common::PATH::Path::d2lua_ov_6374, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6375, "D2Common.PATH.Path.PATH_MoveUnitToPosition", ::D2Common::PATH::Path::d2lua_ov_6375, 6, "npcp", "D2RoomStrc|D2DynamicPathStrc"),
+    D2LUA_OV(6376, "D2Common.PATH.Path.PATH_MoveObjectToPosition", ::D2Common::PATH::Path::d2lua_ov_6376, 6, "npcp", "D2RoomStrc|D2DynamicPathStrc"),
+    D2LUA_OV(6377, "D2Common.PATH.Path.PATH_GetCollisionMaskAt", ::D2Common::PATH::Path::d2lua_ov_6377, 6, "npwpnn", "D2DynamicPathStrc|D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(6378, "D2Common.PATH.Path.PATH_GetCollisionTypeAt", ::D2Common::PATH::Path::d2lua_ov_6378, 6, "npwpnn", "D2DynamicPathStrc|D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(6379, "D2Common.PATH.Path.PATH_MoveUnitToRoomPosition", ::D2Common::PATH::Path::d2lua_ov_6379, 6, "npwpnn", "D2DynamicPathStrc|D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(6380, "D2Common.PATH.Path.PATH_TestLineOfSight", ::D2Common::PATH::Path::d2lua_ov_6380, 6, "npwpnn", "D2DynamicPathStrc|D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(6381, "D2Common.PATH.Path.IsAllyOf", ::D2Common::PATH::Path::d2lua_ov_6381, 6, "nww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Path_Step = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

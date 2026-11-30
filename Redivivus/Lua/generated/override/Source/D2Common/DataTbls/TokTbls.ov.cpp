@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5087 = &TXT_AllocTxt_plrmode_plrtype; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5088 = &TXT_AllocTxt_monmode; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5089 = &TXT_AllocTxt_objtype_objmode; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5090 = &TXT_AllocTxt_composit; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5091 = &TXT_AllocTxt_armtype; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5092 = &FreeTokenTables; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5093 = &TxtGetPlrTypeModeLine; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5094 = &TxtGetMonModeLine; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5095 = &TxtGetObjTypeModeLine; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5096 = &TxtCompositGetLine; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5097 = &TxtGetArmTypeLine; }
-namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5098 = &TOKTBLS_GetTokenIndex; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5062 = &TXT_AllocTxt_plrmode_plrtype; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5063 = &TXT_AllocTxt_monmode; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5064 = &TXT_AllocTxt_objtype_objmode; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5065 = &TXT_AllocTxt_composit; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5066 = &TXT_AllocTxt_armtype; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5067 = &FreeTokenTables; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5068 = &TxtGetPlrTypeModeLine; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5069 = &TxtGetMonModeLine; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5070 = &TxtGetObjTypeModeLine; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5071 = &TxtCompositGetLine; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5072 = &TxtGetArmTypeLine; }
+namespace D2Common::DATATBLS::TokTbls { constexpr auto d2lua_ov_5073 = &TOKTBLS_GetTokenIndex; }
 
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TXT_AllocTxt_plrmode_plrtype", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5087, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TXT_AllocTxt_monmode", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5088, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TXT_AllocTxt_objtype_objmode", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5089, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TXT_AllocTxt_composit", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5090, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TXT_AllocTxt_armtype", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5091, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.FreeTokenTables", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5092, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TxtGetPlrTypeModeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5093, "pnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TxtGetMonModeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5094, "pnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TxtGetObjTypeModeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5095, "pnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TxtCompositGetLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5096, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TxtGetArmTypeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5097, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TOKTBLS_GetTokenIndex", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5098, "nnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TXT_AllocTxt_plrmode_plrtype", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5062, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TXT_AllocTxt_monmode", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5063, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TXT_AllocTxt_objtype_objmode", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5064, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TXT_AllocTxt_composit", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5065, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TXT_AllocTxt_armtype", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5066, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.FreeTokenTables", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5067, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TxtGetPlrTypeModeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5068, "pnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TxtGetMonModeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5069, "pnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TxtGetObjTypeModeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5070, "pnn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TxtCompositGetLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5071, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TxtGetArmTypeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5072, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.TokTbls.TOKTBLS_GetTokenIndex", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5073, "nnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5087, "D2Common.DATATBLS.TokTbls.TXT_AllocTxt_plrmode_plrtype", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5087, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5088, "D2Common.DATATBLS.TokTbls.TXT_AllocTxt_monmode", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5088, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5089, "D2Common.DATATBLS.TokTbls.TXT_AllocTxt_objtype_objmode", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5089, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5090, "D2Common.DATATBLS.TokTbls.TXT_AllocTxt_composit", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5090, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5091, "D2Common.DATATBLS.TokTbls.TXT_AllocTxt_armtype", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5091, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5092, "D2Common.DATATBLS.TokTbls.FreeTokenTables", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5092, 6, "v", ""),
-    D2LUA_OV(5093, "D2Common.DATATBLS.TokTbls.TxtGetPlrTypeModeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5093, 6, "pnn", "D2PlrTypeModeTxt"),
-    D2LUA_OV(5094, "D2Common.DATATBLS.TokTbls.TxtGetMonModeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5094, 6, "pnn", "D2MonModeTxt"),
-    D2LUA_OV(5095, "D2Common.DATATBLS.TokTbls.TxtGetObjTypeModeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5095, 6, "pnn", "D2ObjTypeTxt"),
-    D2LUA_OV(5096, "D2Common.DATATBLS.TokTbls.TxtCompositGetLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5096, 6, "pn", "D2CompositTxt"),
-    D2LUA_OV(5097, "D2Common.DATATBLS.TokTbls.TxtGetArmTypeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5097, 6, "pn", "D2ArmTypeTxt"),
-    D2LUA_OV(5098, "D2Common.DATATBLS.TokTbls.TOKTBLS_GetTokenIndex", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5098, 6, "nnn", ""),
+    D2LUA_OV(5062, "D2Common.DATATBLS.TokTbls.TXT_AllocTxt_plrmode_plrtype", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5062, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5063, "D2Common.DATATBLS.TokTbls.TXT_AllocTxt_monmode", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5063, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5064, "D2Common.DATATBLS.TokTbls.TXT_AllocTxt_objtype_objmode", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5064, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5065, "D2Common.DATATBLS.TokTbls.TXT_AllocTxt_composit", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5065, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5066, "D2Common.DATATBLS.TokTbls.TXT_AllocTxt_armtype", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5066, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5067, "D2Common.DATATBLS.TokTbls.FreeTokenTables", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5067, 6, "v", ""),
+    D2LUA_OV(5068, "D2Common.DATATBLS.TokTbls.TxtGetPlrTypeModeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5068, 6, "pnn", "D2PlrTypeModeTxt"),
+    D2LUA_OV(5069, "D2Common.DATATBLS.TokTbls.TxtGetMonModeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5069, 6, "pnn", "D2MonModeTxt"),
+    D2LUA_OV(5070, "D2Common.DATATBLS.TokTbls.TxtGetObjTypeModeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5070, 6, "pnn", "D2ObjTypeTxt"),
+    D2LUA_OV(5071, "D2Common.DATATBLS.TokTbls.TxtCompositGetLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5071, 6, "pn", "D2CompositTxt"),
+    D2LUA_OV(5072, "D2Common.DATATBLS.TokTbls.TxtGetArmTypeLine", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5072, 6, "pn", "D2ArmTypeTxt"),
+    D2LUA_OV(5073, "D2Common.DATATBLS.TokTbls.TOKTBLS_GetTokenIndex", ::D2Common::DATATBLS::TokTbls::d2lua_ov_5073, 6, "nnn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_TokTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

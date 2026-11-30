@@ -4,84 +4,84 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2060 = &Skills_CltDoFunc_EMon_PerpendicularMissile; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2061 = &Skills_CltDoFunc_EMon_FallingMissileWithZ; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2062 = &Skills_CltDoFunc_EMon_MissileAtOwnerWithZ; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2063 = &Skills_CltStFunc_CastBaalTauntMissile; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2064 = &Skills_CltStFunc_CastMissileWithPositionOffset; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2065 = &Skills_CltStFunc_SpawnCltMissileAtSelf; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2066 = &Skills_CltDoFunc_EMon_CastAttackMissileB; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2067 = &Skills_CltDoFunc_EMon_OffsetParticleMissile; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2068 = &SKILLSEMON_CltSetReviveGfx; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2069 = &SKILLSEMON_CltCreateMissileAtUnit; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2070 = &Skills_CltStFunc_SetSrvDoFlagAndReviveGfx; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2071 = &Skills_CltDoFunc_EMon_ScreenShake; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2072 = &Skills_CltDoFunc_EMon_DelayedLineMissileChain; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2073 = &Skills_CltStFunc_SetTimedDurationAndInfernoState; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2074 = &Skills_CltDoFunc_EMon_InfernoWithZ; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2075 = &Skills_CltStFunc_SetParamsFromTargetPositionEMon; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2076 = &Skills_CltDoFunc_EMon_MissileAtParam; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2077 = &Skills_CltStFunc_CheckReviveCorpseSetParams; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2078 = &Skills_CltDoFunc_EMon_MissileAtParamSP1; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2079 = &Skills_CltDoFunc_EMon_HomingToOwner; }
-namespace D2Client { constexpr auto d2lua_ov_2080 = &SKILLSCLT_CheckSkillIsValid; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2081 = &Skills_CltDoFunc_EMon_VineAttack; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2082 = &Skills_CltDoFunc_EMon_BloodAndMissileB; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2083 = &Skills_CltDoFunc_EMon_WallMissileRow; }
-namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2084 = &Skills_CltDoFunc_EMon_PerpendicularMissile2; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2041 = &Skills_CltDoFunc_EMon_PerpendicularMissile; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2042 = &Skills_CltDoFunc_EMon_FallingMissileWithZ; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2043 = &Skills_CltDoFunc_EMon_MissileAtOwnerWithZ; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2044 = &Skills_CltStFunc_CastBaalTauntMissile; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2045 = &Skills_CltStFunc_CastMissileWithPositionOffset; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2046 = &Skills_CltStFunc_SpawnCltMissileAtSelf; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2047 = &Skills_CltDoFunc_EMon_CastAttackMissileB; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2048 = &Skills_CltDoFunc_EMon_OffsetParticleMissile; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2049 = &SKILLSEMON_CltSetReviveGfx; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2050 = &SKILLSEMON_CltCreateMissileAtUnit; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2051 = &Skills_CltStFunc_SetSrvDoFlagAndReviveGfx; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2052 = &Skills_CltDoFunc_EMon_ScreenShake; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2053 = &Skills_CltDoFunc_EMon_DelayedLineMissileChain; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2054 = &Skills_CltStFunc_SetTimedDurationAndInfernoState; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2055 = &Skills_CltDoFunc_EMon_InfernoWithZ; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2056 = &Skills_CltStFunc_SetParamsFromTargetPositionEMon; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2057 = &Skills_CltDoFunc_EMon_MissileAtParam; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2058 = &Skills_CltStFunc_CheckReviveCorpseSetParams; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2059 = &Skills_CltDoFunc_EMon_MissileAtParamSP1; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2060 = &Skills_CltDoFunc_EMon_HomingToOwner; }
+namespace D2Client { constexpr auto d2lua_ov_2061 = &SKILLSCLT_CheckSkillIsValid; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2062 = &Skills_CltDoFunc_EMon_VineAttack; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2063 = &Skills_CltDoFunc_EMon_BloodAndMissileB; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2064 = &Skills_CltDoFunc_EMon_WallMissileRow; }
+namespace D2Client::SKILLS::SkillsEMon { constexpr auto d2lua_ov_2065 = &Skills_CltDoFunc_EMon_PerpendicularMissile2; }
 
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_PerpendicularMissile", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2060, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_FallingMissileWithZ", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2061, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_MissileAtOwnerWithZ", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2062, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_CastBaalTauntMissile", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2063, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_CastMissileWithPositionOffset", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2064, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SpawnCltMissileAtSelf", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2065, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_CastAttackMissileB", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2066, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_OffsetParticleMissile", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2067, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.SKILLSEMON_CltSetReviveGfx", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2068, "nnnnwn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.SKILLSEMON_CltCreateMissileAtUnit", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2069, "nnnnnw");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SetSrvDoFlagAndReviveGfx", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2070, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_ScreenShake", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2071, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_DelayedLineMissileChain", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2072, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SetTimedDurationAndInfernoState", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2073, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_InfernoWithZ", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2074, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SetParamsFromTargetPositionEMon", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2075, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_MissileAtParam", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2076, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_CheckReviveCorpseSetParams", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2077, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_MissileAtParamSP1", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2078, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_HomingToOwner", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2079, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLSCLT_CheckSkillIsValid", ::D2Client::d2lua_ov_2080, "nwp");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_VineAttack", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2081, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_BloodAndMissileB", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2082, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_WallMissileRow", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2083, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_PerpendicularMissile2", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2084, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_PerpendicularMissile", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2041, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_FallingMissileWithZ", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2042, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_MissileAtOwnerWithZ", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2043, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_CastBaalTauntMissile", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2044, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_CastMissileWithPositionOffset", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2045, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SpawnCltMissileAtSelf", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2046, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_CastAttackMissileB", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2047, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_OffsetParticleMissile", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2048, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.SKILLSEMON_CltSetReviveGfx", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2049, "nnnnwn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.SKILLSEMON_CltCreateMissileAtUnit", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2050, "nnnnnw");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SetSrvDoFlagAndReviveGfx", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2051, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_ScreenShake", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2052, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_DelayedLineMissileChain", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2053, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SetTimedDurationAndInfernoState", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2054, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_InfernoWithZ", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2055, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SetParamsFromTargetPositionEMon", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2056, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_MissileAtParam", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2057, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_CheckReviveCorpseSetParams", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2058, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_MissileAtParamSP1", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2059, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_HomingToOwner", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2060, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLSCLT_CheckSkillIsValid", ::D2Client::d2lua_ov_2061, "nwp");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_VineAttack", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2062, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_BloodAndMissileB", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2063, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_WallMissileRow", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2064, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_PerpendicularMissile2", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2065, "nwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2060, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_PerpendicularMissile", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2060, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2061, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_FallingMissileWithZ", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2061, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2062, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_MissileAtOwnerWithZ", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2062, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2063, "D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_CastBaalTauntMissile", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2063, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2064, "D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_CastMissileWithPositionOffset", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2064, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2065, "D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SpawnCltMissileAtSelf", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2065, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2066, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_CastAttackMissileB", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2066, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2067, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_OffsetParticleMissile", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2067, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2068, "D2Client.SKILLS.SkillsEMon.SKILLSEMON_CltSetReviveGfx", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2068, 4, "nnnnwn", "D2UnitStrc"),
-    D2LUA_OV(2069, "D2Client.SKILLS.SkillsEMon.SKILLSEMON_CltCreateMissileAtUnit", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2069, 4, "nnnnnw", "D2UnitStrc"),
-    D2LUA_OV(2070, "D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SetSrvDoFlagAndReviveGfx", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2070, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2071, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_ScreenShake", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2071, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2072, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_DelayedLineMissileChain", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2072, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2073, "D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SetTimedDurationAndInfernoState", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2073, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2074, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_InfernoWithZ", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2074, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2075, "D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SetParamsFromTargetPositionEMon", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2075, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2076, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_MissileAtParam", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2076, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2077, "D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_CheckReviveCorpseSetParams", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2077, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2078, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_MissileAtParamSP1", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2078, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2079, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_HomingToOwner", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2079, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2080, "D2Client.SKILLSCLT_CheckSkillIsValid", ::D2Client::d2lua_ov_2080, 4, "nwp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(2081, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_VineAttack", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2081, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2082, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_BloodAndMissileB", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2082, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2083, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_WallMissileRow", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2083, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2084, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_PerpendicularMissile2", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2084, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2041, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_PerpendicularMissile", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2041, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2042, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_FallingMissileWithZ", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2042, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2043, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_MissileAtOwnerWithZ", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2043, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2044, "D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_CastBaalTauntMissile", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2044, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2045, "D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_CastMissileWithPositionOffset", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2045, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2046, "D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SpawnCltMissileAtSelf", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2046, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2047, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_CastAttackMissileB", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2047, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2048, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_OffsetParticleMissile", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2048, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2049, "D2Client.SKILLS.SkillsEMon.SKILLSEMON_CltSetReviveGfx", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2049, 4, "nnnnwn", "D2UnitStrc"),
+    D2LUA_OV(2050, "D2Client.SKILLS.SkillsEMon.SKILLSEMON_CltCreateMissileAtUnit", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2050, 4, "nnnnnw", "D2UnitStrc"),
+    D2LUA_OV(2051, "D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SetSrvDoFlagAndReviveGfx", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2051, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2052, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_ScreenShake", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2052, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2053, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_DelayedLineMissileChain", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2053, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2054, "D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SetTimedDurationAndInfernoState", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2054, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2055, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_InfernoWithZ", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2055, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2056, "D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_SetParamsFromTargetPositionEMon", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2056, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2057, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_MissileAtParam", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2057, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2058, "D2Client.SKILLS.SkillsEMon.Skills_CltStFunc_CheckReviveCorpseSetParams", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2058, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2059, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_MissileAtParamSP1", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2059, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2060, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_HomingToOwner", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2060, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2061, "D2Client.SKILLSCLT_CheckSkillIsValid", ::D2Client::d2lua_ov_2061, 4, "nwp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(2062, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_VineAttack", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2062, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2063, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_BloodAndMissileB", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2063, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2064, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_WallMissileRow", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2064, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(2065, "D2Client.SKILLS.SkillsEMon.Skills_CltDoFunc_EMon_PerpendicularMissile2", ::D2Client::SKILLS::SkillsEMon::d2lua_ov_2065, 4, "nwnn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Skills_SkillsEMon = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

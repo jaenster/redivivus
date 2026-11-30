@@ -4,222 +4,222 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13840 = &LINKEDLIST_NodeDestructor_Unref_0041c3d0; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13841 = &LINKEDLIST_Unlink; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13842 = &Unreferenced_0041d8a0; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13843 = &BITBUFFER_PeekBits; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13844 = &LINKEDLIST_Clear; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13845 = &LINKEDLIST_InsertAfter; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13846 = &BITBUFFER_GetRemainingBits; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13847 = &BITSTREAM_WriteBits; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13848 = &BITSTREAM_Flush; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13849 = &BITSTREAM_WriteLiteralByte; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13850 = &SCOMP_SelectADPCMParams; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13851 = &SCOMP_ADPCMEncode; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13852 = &SCOMP_ADPCMDecode; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13853 = &SCOMP_PkwareBufferRead; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13854 = &SCOMP_PkwareBufferWrite; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13855 = &SCOMP_PkwareCompress; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13856 = &SCOMP_PkwareDecompress; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13857 = &SCOMP_ArenaAlloc; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13858 = &SCOMP_ArenaFree; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13859 = &SCOMP_ZlibCompress; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13860 = &SCOMP_ZlibCompressWithLevel; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13861 = &SCOMP_InflateZlibStackArena; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13862 = &SCOMP_Bzip2Decompress; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13863 = &SCOMP_AdpcmMonoCompress; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13864 = &SCOMP_AdpcmMonoDecompress; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13865 = &SCOMP_AdpcmStereoCompress; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13866 = &SCOMP_AdpcmStereoDecompress; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13867 = &SCOMP_s_AllocDecompressBuffer; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13868 = &SCOMP_ReleaseTempBuffer; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13869 = &SCompCompress; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13870 = &SCompDecompress; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13871 = &SCOMP_CleanupTempBuffer; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13872 = &HUFFMAN_GetDecodedOffset; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13873 = &Unreferenced_0041e930; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13874 = &Unreferenced_0041e940; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13875 = &LINKEDLIST_NodeDestructor_Unref_0041e970; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13876 = &Unreferenced_0041e9b0; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13877 = &Unreferenced_0041e9d0; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13878 = &BITBUFFER_ReadBits; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13879 = &SCOMP_DecompressSimple; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13880 = &Unreferenced_0041ea40; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13881 = &Unreferenced_0041ea50; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13882 = &Unreferenced_0041ea60; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13883 = &LINKEDLIST_UnlinkSelf_Unref_0041ea70; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13884 = &LINKEDLIST_NodeDestructor_Unref_0041eae0; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13885 = &HUFFMAN_GetNextNodeOrDefault; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13886 = &LINKEDLIST_UnlinkNode; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13887 = &Unreferenced_0041ebb0; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13888 = &HUFFMAN_DecodeSymbol; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13889 = &LINKEDLIST_NodeDestructor_Unref_0041ed30; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13890 = &Unreferenced_0041ed70; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13891 = &LINKEDLIST_MoveNode; }
-constexpr auto d2lua_ov_13892 = static_cast<void (TSList<HUFFNODE, TSGetLink<HUFFNODE>>::*)()>(&TSList<HUFFNODE, TSGetLink<HUFFNODE>>::UnlinkAll);
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13893 = &LINKEDLIST_LinkBefore; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13894 = &LINKEDLIST_NodeDestructor; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13895 = &HUFFMAN_AllocateNode; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13896 = &COMPRESS_InitEncoderContext; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13897 = &COMPRESS_UpdateFrequencies; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13898 = &COMPRESS_FlushEncoderState; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13899 = &HUFFMAN_InitContext; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13900 = &COMPRESS_EncodeSymbol; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13901 = &COMPRESS_DestroyEncoderContext; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13902 = &HUFFMAN_DecompressBlock; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13903 = &COMPRESS_EncodeBuffer; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13904 = &HUFFMAN_Constructor; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13905 = &HUFFMAN_ConstructorWithTable; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13906 = &SCOMP_HuffmanCompress; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13907 = &SCOMP_HuffmanDecompress; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13908 = &LINKEDLIST_NodeDestructor_Unref_00420430; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13909 = &StaticInit_CriticalSection_00779214; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13910 = &StaticFini_CriticalSection_00779214; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13815 = &LINKEDLIST_NodeDestructor_Unref_0041c3d0; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13816 = &LINKEDLIST_Unlink; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13817 = &Unreferenced_0041d8a0; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13818 = &BITBUFFER_PeekBits; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13819 = &LINKEDLIST_Clear; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13820 = &LINKEDLIST_InsertAfter; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13821 = &BITBUFFER_GetRemainingBits; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13822 = &BITSTREAM_WriteBits; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13823 = &BITSTREAM_Flush; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13824 = &BITSTREAM_WriteLiteralByte; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13825 = &SCOMP_SelectADPCMParams; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13826 = &SCOMP_ADPCMEncode; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13827 = &SCOMP_ADPCMDecode; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13828 = &SCOMP_PkwareBufferRead; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13829 = &SCOMP_PkwareBufferWrite; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13830 = &SCOMP_PkwareCompress; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13831 = &SCOMP_PkwareDecompress; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13832 = &SCOMP_ArenaAlloc; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13833 = &SCOMP_ArenaFree; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13834 = &SCOMP_ZlibCompress; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13835 = &SCOMP_ZlibCompressWithLevel; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13836 = &SCOMP_InflateZlibStackArena; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13837 = &SCOMP_Bzip2Decompress; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13838 = &SCOMP_AdpcmMonoCompress; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13839 = &SCOMP_AdpcmMonoDecompress; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13840 = &SCOMP_AdpcmStereoCompress; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13841 = &SCOMP_AdpcmStereoDecompress; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13842 = &SCOMP_s_AllocDecompressBuffer; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13843 = &SCOMP_ReleaseTempBuffer; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13844 = &SCompCompress; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13845 = &SCompDecompress; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13846 = &SCOMP_CleanupTempBuffer; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13847 = &HUFFMAN_GetDecodedOffset; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13848 = &Unreferenced_0041e930; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13849 = &Unreferenced_0041e940; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13850 = &LINKEDLIST_NodeDestructor_Unref_0041e970; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13851 = &Unreferenced_0041e9b0; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13852 = &Unreferenced_0041e9d0; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13853 = &BITBUFFER_ReadBits; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13854 = &SCOMP_DecompressSimple; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13855 = &Unreferenced_0041ea40; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13856 = &Unreferenced_0041ea50; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13857 = &Unreferenced_0041ea60; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13858 = &LINKEDLIST_UnlinkSelf_Unref_0041ea70; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13859 = &LINKEDLIST_NodeDestructor_Unref_0041eae0; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13860 = &HUFFMAN_GetNextNodeOrDefault; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13861 = &LINKEDLIST_UnlinkNode; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13862 = &Unreferenced_0041ebb0; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13863 = &HUFFMAN_DecodeSymbol; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13864 = &LINKEDLIST_NodeDestructor_Unref_0041ed30; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13865 = &Unreferenced_0041ed70; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13866 = &LINKEDLIST_MoveNode; }
+constexpr auto d2lua_ov_13867 = static_cast<void (TSList<HUFFNODE, TSGetLink<HUFFNODE>>::*)()>(&TSList<HUFFNODE, TSGetLink<HUFFNODE>>::UnlinkAll);
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13868 = &LINKEDLIST_LinkBefore; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13869 = &LINKEDLIST_NodeDestructor; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13870 = &HUFFMAN_AllocateNode; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13871 = &COMPRESS_InitEncoderContext; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13872 = &COMPRESS_UpdateFrequencies; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13873 = &COMPRESS_FlushEncoderState; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13874 = &HUFFMAN_InitContext; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13875 = &COMPRESS_EncodeSymbol; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13876 = &COMPRESS_DestroyEncoderContext; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13877 = &HUFFMAN_DecompressBlock; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13878 = &COMPRESS_EncodeBuffer; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13879 = &HUFFMAN_Constructor; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13880 = &HUFFMAN_ConstructorWithTable; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13881 = &SCOMP_HuffmanCompress; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13882 = &SCOMP_HuffmanDecompress; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13883 = &LINKEDLIST_NodeDestructor_Unref_00420430; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13884 = &StaticInit_CriticalSection_00779214; }
+namespace Storm::Source::SComp { constexpr auto d2lua_ov_13885 = &StaticFini_CriticalSection_00779214; }
 
-D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041c3d0", ::Storm::Source::SComp::d2lua_ov_13840, "vp");
-D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_Unlink", ::Storm::Source::SComp::d2lua_ov_13841, "ppp");
-D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041d8a0", ::Storm::Source::SComp::d2lua_ov_13842, "np");
-D2LUA_OV_CHECK("Storm.Source.SComp.BITBUFFER_PeekBits", ::Storm::Source::SComp::d2lua_ov_13843, "npnn");
-D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_Clear", ::Storm::Source::SComp::d2lua_ov_13844, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_InsertAfter", ::Storm::Source::SComp::d2lua_ov_13845, "pppn");
-D2LUA_OV_CHECK("Storm.Source.SComp.BITBUFFER_GetRemainingBits", ::Storm::Source::SComp::d2lua_ov_13846, "np");
-D2LUA_OV_CHECK("Storm.Source.SComp.BITSTREAM_WriteBits", ::Storm::Source::SComp::d2lua_ov_13847, "vpnn");
-D2LUA_OV_CHECK("Storm.Source.SComp.BITSTREAM_Flush", ::Storm::Source::SComp::d2lua_ov_13848, "vp");
-D2LUA_OV_CHECK("Storm.Source.SComp.BITSTREAM_WriteLiteralByte", ::Storm::Source::SComp::d2lua_ov_13849, "vppn");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_SelectADPCMParams", ::Storm::Source::SComp::d2lua_ov_13850, "vnpp");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_ADPCMEncode", ::Storm::Source::SComp::d2lua_ov_13851, "nnpnnnp");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_ADPCMDecode", ::Storm::Source::SComp::d2lua_ov_13852, "npnpnn");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_PkwareBufferRead", ::Storm::Source::SComp::d2lua_ov_13853, "nppp");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_PkwareBufferWrite", ::Storm::Source::SComp::d2lua_ov_13854, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_PkwareCompress", ::Storm::Source::SComp::d2lua_ov_13855, "vpppnpn");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_PkwareDecompress", ::Storm::Source::SComp::d2lua_ov_13856, "vpppnp");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_ArenaAlloc", ::Storm::Source::SComp::d2lua_ov_13857, "ppnn");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_ArenaFree", ::Storm::Source::SComp::d2lua_ov_13858, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_ZlibCompress", ::Storm::Source::SComp::d2lua_ov_13859, "npppnn");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_ZlibCompressWithLevel", ::Storm::Source::SComp::d2lua_ov_13860, "vpppnpn");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_InflateZlibStackArena", ::Storm::Source::SComp::d2lua_ov_13861, "nppnp");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_Bzip2Decompress", ::Storm::Source::SComp::d2lua_ov_13862, "vpppnp");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_AdpcmMonoCompress", ::Storm::Source::SComp::d2lua_ov_13863, "vpppnpn");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_AdpcmMonoDecompress", ::Storm::Source::SComp::d2lua_ov_13864, "vpppnp");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_AdpcmStereoCompress", ::Storm::Source::SComp::d2lua_ov_13865, "vpppnpn");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_AdpcmStereoDecompress", ::Storm::Source::SComp::d2lua_ov_13866, "vpppnp");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_s_AllocDecompressBuffer", ::Storm::Source::SComp::d2lua_ov_13867, "pnp");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_ReleaseTempBuffer", ::Storm::Source::SComp::d2lua_ov_13868, "vnp");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCompCompress", ::Storm::Source::SComp::d2lua_ov_13869, "npppnnnn");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCompDecompress", ::Storm::Source::SComp::d2lua_ov_13870, "npppnp");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_CleanupTempBuffer", ::Storm::Source::SComp::d2lua_ov_13871, "n");
-D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_GetDecodedOffset", ::Storm::Source::SComp::d2lua_ov_13872, "ppn");
-D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041e930", ::Storm::Source::SComp::d2lua_ov_13873, "np");
-D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041e940", ::Storm::Source::SComp::d2lua_ov_13874, "np");
-D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041e970", ::Storm::Source::SComp::d2lua_ov_13875, "vp");
-D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041e9b0", ::Storm::Source::SComp::d2lua_ov_13876, "vp");
-D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041e9d0", ::Storm::Source::SComp::d2lua_ov_13877, "npp");
-D2LUA_OV_CHECK("Storm.Source.SComp.BITBUFFER_ReadBits", ::Storm::Source::SComp::d2lua_ov_13878, "npnn");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_DecompressSimple", ::Storm::Source::SComp::d2lua_ov_13879, "vpppn");
-D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041ea40", ::Storm::Source::SComp::d2lua_ov_13880, "np");
-D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041ea50", ::Storm::Source::SComp::d2lua_ov_13881, "np");
-D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041ea60", ::Storm::Source::SComp::d2lua_ov_13882, "pp");
-D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_UnlinkSelf_Unref_0041ea70", ::Storm::Source::SComp::d2lua_ov_13883, "vp");
-D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041eae0", ::Storm::Source::SComp::d2lua_ov_13884, "vp");
-D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_GetNextNodeOrDefault", ::Storm::Source::SComp::d2lua_ov_13885, "nnn");
-D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_UnlinkNode", ::Storm::Source::SComp::d2lua_ov_13886, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041ebb0", ::Storm::Source::SComp::d2lua_ov_13887, "pp");
-D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_DecodeSymbol", ::Storm::Source::SComp::d2lua_ov_13888, "npp");
-D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041ed30", ::Storm::Source::SComp::d2lua_ov_13889, "vp");
-D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041ed70", ::Storm::Source::SComp::d2lua_ov_13890, "pp");
-D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_MoveNode", ::Storm::Source::SComp::d2lua_ov_13891, "vppnp");
-D2LUA_OV_CHECK("Storm.TSList_HUFFNODE_TSGetLink_HUFFNODE.UnlinkAll", ::d2lua_ov_13892, "vp");
-D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_LinkBefore", ::Storm::Source::SComp::d2lua_ov_13893, "pp");
-D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_NodeDestructor", ::Storm::Source::SComp::d2lua_ov_13894, "vp");
-D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_AllocateNode", ::Storm::Source::SComp::d2lua_ov_13895, "ppn");
-D2LUA_OV_CHECK("Storm.Source.SComp.COMPRESS_InitEncoderContext", ::Storm::Source::SComp::d2lua_ov_13896, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SComp.COMPRESS_UpdateFrequencies", ::Storm::Source::SComp::d2lua_ov_13897, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SComp.COMPRESS_FlushEncoderState", ::Storm::Source::SComp::d2lua_ov_13898, "vp");
-D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_InitContext", ::Storm::Source::SComp::d2lua_ov_13899, "pp");
-D2LUA_OV_CHECK("Storm.Source.SComp.COMPRESS_EncodeSymbol", ::Storm::Source::SComp::d2lua_ov_13900, "vpn");
-D2LUA_OV_CHECK("Storm.Source.SComp.COMPRESS_DestroyEncoderContext", ::Storm::Source::SComp::d2lua_ov_13901, "vp");
-D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_DecompressBlock", ::Storm::Source::SComp::d2lua_ov_13902, "nppnp");
-D2LUA_OV_CHECK("Storm.Source.SComp.COMPRESS_EncodeBuffer", ::Storm::Source::SComp::d2lua_ov_13903, "npppnn");
-D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_Constructor", ::Storm::Source::SComp::d2lua_ov_13904, "pp");
-D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_ConstructorWithTable", ::Storm::Source::SComp::d2lua_ov_13905, "pp");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_HuffmanCompress", ::Storm::Source::SComp::d2lua_ov_13906, "vpppnpn");
-D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_HuffmanDecompress", ::Storm::Source::SComp::d2lua_ov_13907, "vpppnp");
-D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_00420430", ::Storm::Source::SComp::d2lua_ov_13908, "vp");
-D2LUA_OV_CHECK("Storm.Source.SComp.StaticInit_CriticalSection_00779214", ::Storm::Source::SComp::d2lua_ov_13909, "v");
-D2LUA_OV_CHECK("Storm.Source.SComp.StaticFini_CriticalSection_00779214", ::Storm::Source::SComp::d2lua_ov_13910, "v");
+D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041c3d0", ::Storm::Source::SComp::d2lua_ov_13815, "vp");
+D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_Unlink", ::Storm::Source::SComp::d2lua_ov_13816, "ppp");
+D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041d8a0", ::Storm::Source::SComp::d2lua_ov_13817, "np");
+D2LUA_OV_CHECK("Storm.Source.SComp.BITBUFFER_PeekBits", ::Storm::Source::SComp::d2lua_ov_13818, "npnn");
+D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_Clear", ::Storm::Source::SComp::d2lua_ov_13819, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_InsertAfter", ::Storm::Source::SComp::d2lua_ov_13820, "pppn");
+D2LUA_OV_CHECK("Storm.Source.SComp.BITBUFFER_GetRemainingBits", ::Storm::Source::SComp::d2lua_ov_13821, "np");
+D2LUA_OV_CHECK("Storm.Source.SComp.BITSTREAM_WriteBits", ::Storm::Source::SComp::d2lua_ov_13822, "vpnn");
+D2LUA_OV_CHECK("Storm.Source.SComp.BITSTREAM_Flush", ::Storm::Source::SComp::d2lua_ov_13823, "vp");
+D2LUA_OV_CHECK("Storm.Source.SComp.BITSTREAM_WriteLiteralByte", ::Storm::Source::SComp::d2lua_ov_13824, "vppn");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_SelectADPCMParams", ::Storm::Source::SComp::d2lua_ov_13825, "vnpp");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_ADPCMEncode", ::Storm::Source::SComp::d2lua_ov_13826, "nnpnnnp");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_ADPCMDecode", ::Storm::Source::SComp::d2lua_ov_13827, "npnpnn");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_PkwareBufferRead", ::Storm::Source::SComp::d2lua_ov_13828, "nppp");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_PkwareBufferWrite", ::Storm::Source::SComp::d2lua_ov_13829, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_PkwareCompress", ::Storm::Source::SComp::d2lua_ov_13830, "vpppnpn");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_PkwareDecompress", ::Storm::Source::SComp::d2lua_ov_13831, "vpppnp");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_ArenaAlloc", ::Storm::Source::SComp::d2lua_ov_13832, "ppnn");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_ArenaFree", ::Storm::Source::SComp::d2lua_ov_13833, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_ZlibCompress", ::Storm::Source::SComp::d2lua_ov_13834, "npppnn");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_ZlibCompressWithLevel", ::Storm::Source::SComp::d2lua_ov_13835, "vpppnpn");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_InflateZlibStackArena", ::Storm::Source::SComp::d2lua_ov_13836, "nppnp");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_Bzip2Decompress", ::Storm::Source::SComp::d2lua_ov_13837, "vpppnp");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_AdpcmMonoCompress", ::Storm::Source::SComp::d2lua_ov_13838, "vpppnpn");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_AdpcmMonoDecompress", ::Storm::Source::SComp::d2lua_ov_13839, "vpppnp");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_AdpcmStereoCompress", ::Storm::Source::SComp::d2lua_ov_13840, "vpppnpn");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_AdpcmStereoDecompress", ::Storm::Source::SComp::d2lua_ov_13841, "vpppnp");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_s_AllocDecompressBuffer", ::Storm::Source::SComp::d2lua_ov_13842, "pnp");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_ReleaseTempBuffer", ::Storm::Source::SComp::d2lua_ov_13843, "vnp");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCompCompress", ::Storm::Source::SComp::d2lua_ov_13844, "npppnnnn");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCompDecompress", ::Storm::Source::SComp::d2lua_ov_13845, "npppnp");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_CleanupTempBuffer", ::Storm::Source::SComp::d2lua_ov_13846, "n");
+D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_GetDecodedOffset", ::Storm::Source::SComp::d2lua_ov_13847, "ppn");
+D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041e930", ::Storm::Source::SComp::d2lua_ov_13848, "np");
+D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041e940", ::Storm::Source::SComp::d2lua_ov_13849, "np");
+D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041e970", ::Storm::Source::SComp::d2lua_ov_13850, "vp");
+D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041e9b0", ::Storm::Source::SComp::d2lua_ov_13851, "vp");
+D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041e9d0", ::Storm::Source::SComp::d2lua_ov_13852, "npp");
+D2LUA_OV_CHECK("Storm.Source.SComp.BITBUFFER_ReadBits", ::Storm::Source::SComp::d2lua_ov_13853, "npnn");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_DecompressSimple", ::Storm::Source::SComp::d2lua_ov_13854, "vpppn");
+D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041ea40", ::Storm::Source::SComp::d2lua_ov_13855, "np");
+D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041ea50", ::Storm::Source::SComp::d2lua_ov_13856, "np");
+D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041ea60", ::Storm::Source::SComp::d2lua_ov_13857, "pp");
+D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_UnlinkSelf_Unref_0041ea70", ::Storm::Source::SComp::d2lua_ov_13858, "vp");
+D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041eae0", ::Storm::Source::SComp::d2lua_ov_13859, "vp");
+D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_GetNextNodeOrDefault", ::Storm::Source::SComp::d2lua_ov_13860, "nnn");
+D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_UnlinkNode", ::Storm::Source::SComp::d2lua_ov_13861, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041ebb0", ::Storm::Source::SComp::d2lua_ov_13862, "pp");
+D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_DecodeSymbol", ::Storm::Source::SComp::d2lua_ov_13863, "npp");
+D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041ed30", ::Storm::Source::SComp::d2lua_ov_13864, "vp");
+D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041ed70", ::Storm::Source::SComp::d2lua_ov_13865, "pp");
+D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_MoveNode", ::Storm::Source::SComp::d2lua_ov_13866, "vppnp");
+D2LUA_OV_CHECK("Storm.TSList_HUFFNODE_TSGetLink_HUFFNODE.UnlinkAll", ::d2lua_ov_13867, "vp");
+D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_LinkBefore", ::Storm::Source::SComp::d2lua_ov_13868, "pp");
+D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_NodeDestructor", ::Storm::Source::SComp::d2lua_ov_13869, "vp");
+D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_AllocateNode", ::Storm::Source::SComp::d2lua_ov_13870, "ppn");
+D2LUA_OV_CHECK("Storm.Source.SComp.COMPRESS_InitEncoderContext", ::Storm::Source::SComp::d2lua_ov_13871, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SComp.COMPRESS_UpdateFrequencies", ::Storm::Source::SComp::d2lua_ov_13872, "vpp");
+D2LUA_OV_CHECK("Storm.Source.SComp.COMPRESS_FlushEncoderState", ::Storm::Source::SComp::d2lua_ov_13873, "vp");
+D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_InitContext", ::Storm::Source::SComp::d2lua_ov_13874, "pp");
+D2LUA_OV_CHECK("Storm.Source.SComp.COMPRESS_EncodeSymbol", ::Storm::Source::SComp::d2lua_ov_13875, "vpn");
+D2LUA_OV_CHECK("Storm.Source.SComp.COMPRESS_DestroyEncoderContext", ::Storm::Source::SComp::d2lua_ov_13876, "vp");
+D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_DecompressBlock", ::Storm::Source::SComp::d2lua_ov_13877, "nppnp");
+D2LUA_OV_CHECK("Storm.Source.SComp.COMPRESS_EncodeBuffer", ::Storm::Source::SComp::d2lua_ov_13878, "npppnn");
+D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_Constructor", ::Storm::Source::SComp::d2lua_ov_13879, "pp");
+D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_ConstructorWithTable", ::Storm::Source::SComp::d2lua_ov_13880, "pp");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_HuffmanCompress", ::Storm::Source::SComp::d2lua_ov_13881, "vpppnpn");
+D2LUA_OV_CHECK("Storm.Source.SComp.SCOMP_HuffmanDecompress", ::Storm::Source::SComp::d2lua_ov_13882, "vpppnp");
+D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_00420430", ::Storm::Source::SComp::d2lua_ov_13883, "vp");
+D2LUA_OV_CHECK("Storm.Source.SComp.StaticInit_CriticalSection_00779214", ::Storm::Source::SComp::d2lua_ov_13884, "v");
+D2LUA_OV_CHECK("Storm.Source.SComp.StaticFini_CriticalSection_00779214", ::Storm::Source::SComp::d2lua_ov_13885, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13840, "Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041c3d0", ::Storm::Source::SComp::d2lua_ov_13840, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(13841, "Storm.Source.SComp.LINKEDLIST_Unlink", ::Storm::Source::SComp::d2lua_ov_13841, 6, "ppp", "D2BitStreamReaderStrc|D2BitStreamReaderStrc|uint32_t"),
-    D2LUA_OV(13842, "Storm.Source.SComp.Unreferenced_0041d8a0", ::Storm::Source::SComp::d2lua_ov_13842, 6, "np", "D2BitStreamReader32Strc"),
-    D2LUA_OV(13843, "Storm.Source.SComp.BITBUFFER_PeekBits", ::Storm::Source::SComp::d2lua_ov_13843, 6, "npnn", "D2BitStreamReaderStrc"),
-    D2LUA_OV(13844, "Storm.Source.SComp.LINKEDLIST_Clear", ::Storm::Source::SComp::d2lua_ov_13844, 6, "vpn", "uint8_t"),
-    D2LUA_OV(13845, "Storm.Source.SComp.LINKEDLIST_InsertAfter", ::Storm::Source::SComp::d2lua_ov_13845, 6, "pppn", "D2BitStreamWriterStrc|D2BitStreamWriterStrc|uint8_t"),
-    D2LUA_OV(13846, "Storm.Source.SComp.BITBUFFER_GetRemainingBits", ::Storm::Source::SComp::d2lua_ov_13846, 6, "np", "int"),
-    D2LUA_OV(13847, "Storm.Source.SComp.BITSTREAM_WriteBits", ::Storm::Source::SComp::d2lua_ov_13847, 6, "vpnn", "D2BitStreamWriterStrc"),
-    D2LUA_OV(13848, "Storm.Source.SComp.BITSTREAM_Flush", ::Storm::Source::SComp::d2lua_ov_13848, 6, "vp", "D2BitStreamWriterStrc"),
-    D2LUA_OV(13849, "Storm.Source.SComp.BITSTREAM_WriteLiteralByte", ::Storm::Source::SComp::d2lua_ov_13849, 6, "vppn", "D2CompressEncoderStrc|D2BitStreamWriterStrc"),
-    D2LUA_OV(13850, "Storm.Source.SComp.SCOMP_SelectADPCMParams", ::Storm::Source::SComp::d2lua_ov_13850, 6, "vnpp", "uint8_t|uint32_t"),
-    D2LUA_OV(13851, "Storm.Source.SComp.SCOMP_ADPCMEncode", ::Storm::Source::SComp::d2lua_ov_13851, 6, "nnpnnnp", "short|short"),
-    D2LUA_OV(13852, "Storm.Source.SComp.SCOMP_ADPCMDecode", ::Storm::Source::SComp::d2lua_ov_13852, 6, "npnpnn", "short|uint8_t"),
-    D2LUA_OV(13853, "Storm.Source.SComp.SCOMP_PkwareBufferRead", ::Storm::Source::SComp::d2lua_ov_13853, 6, "nppp", "void|uint32_t|PKWARE_STREAM"),
-    D2LUA_OV(13854, "Storm.Source.SComp.SCOMP_PkwareBufferWrite", ::Storm::Source::SComp::d2lua_ov_13854, 6, "vppp", "void|uint32_t|PKWARE_STREAM"),
-    D2LUA_OV(13855, "Storm.Source.SComp.SCOMP_PkwareCompress", ::Storm::Source::SComp::d2lua_ov_13855, 6, "vpppnpn", "void|uint32_t|void|int"),
-    D2LUA_OV(13856, "Storm.Source.SComp.SCOMP_PkwareDecompress", ::Storm::Source::SComp::d2lua_ov_13856, 6, "vpppnp", "void|uint32_t|void|void"),
-    D2LUA_OV(13857, "Storm.Source.SComp.SCOMP_ArenaAlloc", ::Storm::Source::SComp::d2lua_ov_13857, 6, "ppnn", "void|D2ScompArenaStrc"),
-    D2LUA_OV(13858, "Storm.Source.SComp.SCOMP_ArenaFree", ::Storm::Source::SComp::d2lua_ov_13858, 6, "vpp", "D2ScompArenaStrc|void"),
-    D2LUA_OV(13859, "Storm.Source.SComp.SCOMP_ZlibCompress", ::Storm::Source::SComp::d2lua_ov_13859, 6, "npppnn", "uint8_t|uint32_t|uint8_t"),
-    D2LUA_OV(13860, "Storm.Source.SComp.SCOMP_ZlibCompressWithLevel", ::Storm::Source::SComp::d2lua_ov_13860, 6, "vpppnpn", "uint8_t|uint32_t|uint8_t|uint32_t"),
-    D2LUA_OV(13861, "Storm.Source.SComp.SCOMP_InflateZlibStackArena", ::Storm::Source::SComp::d2lua_ov_13861, 6, "nppnp", "uint32_t|uint8_t|uint8_t"),
-    D2LUA_OV(13862, "Storm.Source.SComp.SCOMP_Bzip2Decompress", ::Storm::Source::SComp::d2lua_ov_13862, 6, "vpppnp", "uint8_t|uint32_t|uint8_t|void"),
-    D2LUA_OV(13863, "Storm.Source.SComp.SCOMP_AdpcmMonoCompress", ::Storm::Source::SComp::d2lua_ov_13863, 6, "vpppnpn", "short|uint32_t|short|uint32_t"),
-    D2LUA_OV(13864, "Storm.Source.SComp.SCOMP_AdpcmMonoDecompress", ::Storm::Source::SComp::d2lua_ov_13864, 6, "vpppnp", "short|uint32_t|uint8_t|void"),
-    D2LUA_OV(13865, "Storm.Source.SComp.SCOMP_AdpcmStereoCompress", ::Storm::Source::SComp::d2lua_ov_13865, 6, "vpppnpn", "short|uint32_t|short|uint32_t"),
-    D2LUA_OV(13866, "Storm.Source.SComp.SCOMP_AdpcmStereoDecompress", ::Storm::Source::SComp::d2lua_ov_13866, 6, "vpppnp", "short|uint32_t|uint8_t|void"),
-    D2LUA_OV(13867, "Storm.Source.SComp.SCOMP_s_AllocDecompressBuffer", ::Storm::Source::SComp::d2lua_ov_13867, 6, "pnp", "uint32_t|int32_t"),
-    D2LUA_OV(13868, "Storm.Source.SComp.SCOMP_ReleaseTempBuffer", ::Storm::Source::SComp::d2lua_ov_13868, 6, "vnp", "void"),
-    D2LUA_OV(13869, "Storm.Source.SComp.SCompCompress", ::Storm::Source::SComp::d2lua_ov_13869, 6, "npppnnnn", "uint8_t|uint32_t|uint32_t"),
-    D2LUA_OV(13870, "Storm.Source.SComp.SCompDecompress", ::Storm::Source::SComp::d2lua_ov_13870, 6, "npppnp", "uint32_t|uint32_t|uint32_t|void"),
-    D2LUA_OV(13871, "Storm.Source.SComp.SCOMP_CleanupTempBuffer", ::Storm::Source::SComp::d2lua_ov_13871, 6, "n", ""),
-    D2LUA_OV(13872, "Storm.Source.SComp.HUFFMAN_GetDecodedOffset", ::Storm::Source::SComp::d2lua_ov_13872, 6, "ppn", "StormLinkStrc|StormLinkStrc"),
-    D2LUA_OV(13873, "Storm.Source.SComp.Unreferenced_0041e930", ::Storm::Source::SComp::d2lua_ov_13873, 6, "np", "StormLinkStrc"),
-    D2LUA_OV(13874, "Storm.Source.SComp.Unreferenced_0041e940", ::Storm::Source::SComp::d2lua_ov_13874, 6, "np", "void"),
-    D2LUA_OV(13875, "Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041e970", ::Storm::Source::SComp::d2lua_ov_13875, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(13876, "Storm.Source.SComp.Unreferenced_0041e9b0", ::Storm::Source::SComp::d2lua_ov_13876, 6, "vp", "StormLinkedListStrc"),
-    D2LUA_OV(13877, "Storm.Source.SComp.Unreferenced_0041e9d0", ::Storm::Source::SComp::d2lua_ov_13877, 6, "npp", "int|int"),
-    D2LUA_OV(13878, "Storm.Source.SComp.BITBUFFER_ReadBits", ::Storm::Source::SComp::d2lua_ov_13878, 6, "npnn", "D2BitStreamReaderStrc"),
-    D2LUA_OV(13879, "Storm.Source.SComp.SCOMP_DecompressSimple", ::Storm::Source::SComp::d2lua_ov_13879, 6, "vpppn", "uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(13880, "Storm.Source.SComp.Unreferenced_0041ea40", ::Storm::Source::SComp::d2lua_ov_13880, 6, "np", "StormLinkStrc"),
-    D2LUA_OV(13881, "Storm.Source.SComp.Unreferenced_0041ea50", ::Storm::Source::SComp::d2lua_ov_13881, 6, "np", "StormLinkStrc"),
-    D2LUA_OV(13882, "Storm.Source.SComp.Unreferenced_0041ea60", ::Storm::Source::SComp::d2lua_ov_13882, 6, "pp", "StormLinkStrc|StormLinkStrc"),
-    D2LUA_OV(13883, "Storm.Source.SComp.LINKEDLIST_UnlinkSelf_Unref_0041ea70", ::Storm::Source::SComp::d2lua_ov_13883, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(13884, "Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041eae0", ::Storm::Source::SComp::d2lua_ov_13884, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(13885, "Storm.Source.SComp.HUFFMAN_GetNextNodeOrDefault", ::Storm::Source::SComp::d2lua_ov_13885, 6, "nnn", ""),
-    D2LUA_OV(13886, "Storm.Source.SComp.LINKEDLIST_UnlinkNode", ::Storm::Source::SComp::d2lua_ov_13886, 6, "vpp", "StormLinkedListStrc|int"),
-    D2LUA_OV(13887, "Storm.Source.SComp.Unreferenced_0041ebb0", ::Storm::Source::SComp::d2lua_ov_13887, 6, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(13888, "Storm.Source.SComp.HUFFMAN_DecodeSymbol", ::Storm::Source::SComp::d2lua_ov_13888, 6, "npp", "D2HuffmanContextStrc|D2BitStreamReaderStrc"),
-    D2LUA_OV(13889, "Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041ed30", ::Storm::Source::SComp::d2lua_ov_13889, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(13890, "Storm.Source.SComp.Unreferenced_0041ed70", ::Storm::Source::SComp::d2lua_ov_13890, 6, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
-    D2LUA_OV(13891, "Storm.Source.SComp.LINKEDLIST_MoveNode", ::Storm::Source::SComp::d2lua_ov_13891, 6, "vppnp", "int|int|int"),
-    D2LUA_OV(13892, "Storm.TSList_HUFFNODE_TSGetLink_HUFFNODE.UnlinkAll", ::d2lua_ov_13892, 6, "vp", "TSList_HUFFNODE_TSGetLink_HUFFNODE"),
-    D2LUA_OV(13893, "Storm.Source.SComp.LINKEDLIST_LinkBefore", ::Storm::Source::SComp::d2lua_ov_13893, 6, "pp", "void|void"),
-    D2LUA_OV(13894, "Storm.Source.SComp.LINKEDLIST_NodeDestructor", ::Storm::Source::SComp::d2lua_ov_13894, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(13895, "Storm.Source.SComp.HUFFMAN_AllocateNode", ::Storm::Source::SComp::d2lua_ov_13895, 6, "ppn", "D2CompressHuffNodeStrc|D2HuffmanContextStrc"),
-    D2LUA_OV(13896, "Storm.Source.SComp.COMPRESS_InitEncoderContext", ::Storm::Source::SComp::d2lua_ov_13896, 6, "vpn", "D2CompressEncoderStrc"),
-    D2LUA_OV(13897, "Storm.Source.SComp.COMPRESS_UpdateFrequencies", ::Storm::Source::SComp::d2lua_ov_13897, 6, "vpp", "D2CompressEncoderStrc|D2CompressHuffNodeStrc"),
-    D2LUA_OV(13898, "Storm.Source.SComp.COMPRESS_FlushEncoderState", ::Storm::Source::SComp::d2lua_ov_13898, 6, "vp", "StormLinkedListStrc"),
-    D2LUA_OV(13899, "Storm.Source.SComp.HUFFMAN_InitContext", ::Storm::Source::SComp::d2lua_ov_13899, 6, "pp", "D2CompressEncoderStrc|D2CompressEncoderStrc"),
-    D2LUA_OV(13900, "Storm.Source.SComp.COMPRESS_EncodeSymbol", ::Storm::Source::SComp::d2lua_ov_13900, 6, "vpn", "D2CompressEncoderStrc"),
-    D2LUA_OV(13901, "Storm.Source.SComp.COMPRESS_DestroyEncoderContext", ::Storm::Source::SComp::d2lua_ov_13901, 6, "vp", "D2CompressEncoderStrc"),
-    D2LUA_OV(13902, "Storm.Source.SComp.HUFFMAN_DecompressBlock", ::Storm::Source::SComp::d2lua_ov_13902, 6, "nppnp", "D2HuffmanContextStrc|uint8_t|D2BitStreamReaderStrc"),
-    D2LUA_OV(13903, "Storm.Source.SComp.COMPRESS_EncodeBuffer", ::Storm::Source::SComp::d2lua_ov_13903, 6, "npppnn", "D2CompressEncoderStrc|D2BitStreamWriterStrc|uint8_t"),
-    D2LUA_OV(13904, "Storm.Source.SComp.HUFFMAN_Constructor", ::Storm::Source::SComp::d2lua_ov_13904, 6, "pp", "D2CompressEncoderStrc|D2CompressEncoderStrc"),
-    D2LUA_OV(13905, "Storm.Source.SComp.HUFFMAN_ConstructorWithTable", ::Storm::Source::SComp::d2lua_ov_13905, 6, "pp", "D2HuffmanContextStrc|D2HuffmanContextStrc"),
-    D2LUA_OV(13906, "Storm.Source.SComp.SCOMP_HuffmanCompress", ::Storm::Source::SComp::d2lua_ov_13906, 6, "vpppnpn", "uint8_t|uint32_t|uint8_t|uint8_t"),
-    D2LUA_OV(13907, "Storm.Source.SComp.SCOMP_HuffmanDecompress", ::Storm::Source::SComp::d2lua_ov_13907, 6, "vpppnp", "uint8_t|int|uint32_t|void"),
-    D2LUA_OV(13908, "Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_00420430", ::Storm::Source::SComp::d2lua_ov_13908, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(13909, "Storm.Source.SComp.StaticInit_CriticalSection_00779214", ::Storm::Source::SComp::d2lua_ov_13909, 6, "v", ""),
-    D2LUA_OV(13910, "Storm.Source.SComp.StaticFini_CriticalSection_00779214", ::Storm::Source::SComp::d2lua_ov_13910, 6, "v", ""),
+    D2LUA_OV(13815, "Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041c3d0", ::Storm::Source::SComp::d2lua_ov_13815, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13816, "Storm.Source.SComp.LINKEDLIST_Unlink", ::Storm::Source::SComp::d2lua_ov_13816, 6, "ppp", "D2BitStreamReaderStrc|D2BitStreamReaderStrc|uint32_t"),
+    D2LUA_OV(13817, "Storm.Source.SComp.Unreferenced_0041d8a0", ::Storm::Source::SComp::d2lua_ov_13817, 6, "np", "D2BitStreamReader32Strc"),
+    D2LUA_OV(13818, "Storm.Source.SComp.BITBUFFER_PeekBits", ::Storm::Source::SComp::d2lua_ov_13818, 6, "npnn", "D2BitStreamReaderStrc"),
+    D2LUA_OV(13819, "Storm.Source.SComp.LINKEDLIST_Clear", ::Storm::Source::SComp::d2lua_ov_13819, 6, "vpn", "uint8_t"),
+    D2LUA_OV(13820, "Storm.Source.SComp.LINKEDLIST_InsertAfter", ::Storm::Source::SComp::d2lua_ov_13820, 6, "pppn", "D2BitStreamWriterStrc|D2BitStreamWriterStrc|uint8_t"),
+    D2LUA_OV(13821, "Storm.Source.SComp.BITBUFFER_GetRemainingBits", ::Storm::Source::SComp::d2lua_ov_13821, 6, "np", "int"),
+    D2LUA_OV(13822, "Storm.Source.SComp.BITSTREAM_WriteBits", ::Storm::Source::SComp::d2lua_ov_13822, 6, "vpnn", "D2BitStreamWriterStrc"),
+    D2LUA_OV(13823, "Storm.Source.SComp.BITSTREAM_Flush", ::Storm::Source::SComp::d2lua_ov_13823, 6, "vp", "D2BitStreamWriterStrc"),
+    D2LUA_OV(13824, "Storm.Source.SComp.BITSTREAM_WriteLiteralByte", ::Storm::Source::SComp::d2lua_ov_13824, 6, "vppn", "D2CompressEncoderStrc|D2BitStreamWriterStrc"),
+    D2LUA_OV(13825, "Storm.Source.SComp.SCOMP_SelectADPCMParams", ::Storm::Source::SComp::d2lua_ov_13825, 6, "vnpp", "uint8_t|uint32_t"),
+    D2LUA_OV(13826, "Storm.Source.SComp.SCOMP_ADPCMEncode", ::Storm::Source::SComp::d2lua_ov_13826, 6, "nnpnnnp", "short|short"),
+    D2LUA_OV(13827, "Storm.Source.SComp.SCOMP_ADPCMDecode", ::Storm::Source::SComp::d2lua_ov_13827, 6, "npnpnn", "short|uint8_t"),
+    D2LUA_OV(13828, "Storm.Source.SComp.SCOMP_PkwareBufferRead", ::Storm::Source::SComp::d2lua_ov_13828, 6, "nppp", "void|uint32_t|PKWARE_STREAM"),
+    D2LUA_OV(13829, "Storm.Source.SComp.SCOMP_PkwareBufferWrite", ::Storm::Source::SComp::d2lua_ov_13829, 6, "vppp", "void|uint32_t|PKWARE_STREAM"),
+    D2LUA_OV(13830, "Storm.Source.SComp.SCOMP_PkwareCompress", ::Storm::Source::SComp::d2lua_ov_13830, 6, "vpppnpn", "void|uint32_t|void|int"),
+    D2LUA_OV(13831, "Storm.Source.SComp.SCOMP_PkwareDecompress", ::Storm::Source::SComp::d2lua_ov_13831, 6, "vpppnp", "void|uint32_t|void|void"),
+    D2LUA_OV(13832, "Storm.Source.SComp.SCOMP_ArenaAlloc", ::Storm::Source::SComp::d2lua_ov_13832, 6, "ppnn", "void|D2ScompArenaStrc"),
+    D2LUA_OV(13833, "Storm.Source.SComp.SCOMP_ArenaFree", ::Storm::Source::SComp::d2lua_ov_13833, 6, "vpp", "D2ScompArenaStrc|void"),
+    D2LUA_OV(13834, "Storm.Source.SComp.SCOMP_ZlibCompress", ::Storm::Source::SComp::d2lua_ov_13834, 6, "npppnn", "uint8_t|uint32_t|uint8_t"),
+    D2LUA_OV(13835, "Storm.Source.SComp.SCOMP_ZlibCompressWithLevel", ::Storm::Source::SComp::d2lua_ov_13835, 6, "vpppnpn", "uint8_t|uint32_t|uint8_t|uint32_t"),
+    D2LUA_OV(13836, "Storm.Source.SComp.SCOMP_InflateZlibStackArena", ::Storm::Source::SComp::d2lua_ov_13836, 6, "nppnp", "uint32_t|uint8_t|uint8_t"),
+    D2LUA_OV(13837, "Storm.Source.SComp.SCOMP_Bzip2Decompress", ::Storm::Source::SComp::d2lua_ov_13837, 6, "vpppnp", "uint8_t|uint32_t|uint8_t|void"),
+    D2LUA_OV(13838, "Storm.Source.SComp.SCOMP_AdpcmMonoCompress", ::Storm::Source::SComp::d2lua_ov_13838, 6, "vpppnpn", "short|uint32_t|short|uint32_t"),
+    D2LUA_OV(13839, "Storm.Source.SComp.SCOMP_AdpcmMonoDecompress", ::Storm::Source::SComp::d2lua_ov_13839, 6, "vpppnp", "short|uint32_t|uint8_t|void"),
+    D2LUA_OV(13840, "Storm.Source.SComp.SCOMP_AdpcmStereoCompress", ::Storm::Source::SComp::d2lua_ov_13840, 6, "vpppnpn", "short|uint32_t|short|uint32_t"),
+    D2LUA_OV(13841, "Storm.Source.SComp.SCOMP_AdpcmStereoDecompress", ::Storm::Source::SComp::d2lua_ov_13841, 6, "vpppnp", "short|uint32_t|uint8_t|void"),
+    D2LUA_OV(13842, "Storm.Source.SComp.SCOMP_s_AllocDecompressBuffer", ::Storm::Source::SComp::d2lua_ov_13842, 6, "pnp", "uint32_t|int32_t"),
+    D2LUA_OV(13843, "Storm.Source.SComp.SCOMP_ReleaseTempBuffer", ::Storm::Source::SComp::d2lua_ov_13843, 6, "vnp", "void"),
+    D2LUA_OV(13844, "Storm.Source.SComp.SCompCompress", ::Storm::Source::SComp::d2lua_ov_13844, 6, "npppnnnn", "uint8_t|uint32_t|uint32_t"),
+    D2LUA_OV(13845, "Storm.Source.SComp.SCompDecompress", ::Storm::Source::SComp::d2lua_ov_13845, 6, "npppnp", "uint32_t|uint32_t|uint32_t|void"),
+    D2LUA_OV(13846, "Storm.Source.SComp.SCOMP_CleanupTempBuffer", ::Storm::Source::SComp::d2lua_ov_13846, 6, "n", ""),
+    D2LUA_OV(13847, "Storm.Source.SComp.HUFFMAN_GetDecodedOffset", ::Storm::Source::SComp::d2lua_ov_13847, 6, "ppn", "StormLinkStrc|StormLinkStrc"),
+    D2LUA_OV(13848, "Storm.Source.SComp.Unreferenced_0041e930", ::Storm::Source::SComp::d2lua_ov_13848, 6, "np", "StormLinkStrc"),
+    D2LUA_OV(13849, "Storm.Source.SComp.Unreferenced_0041e940", ::Storm::Source::SComp::d2lua_ov_13849, 6, "np", "void"),
+    D2LUA_OV(13850, "Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041e970", ::Storm::Source::SComp::d2lua_ov_13850, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13851, "Storm.Source.SComp.Unreferenced_0041e9b0", ::Storm::Source::SComp::d2lua_ov_13851, 6, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(13852, "Storm.Source.SComp.Unreferenced_0041e9d0", ::Storm::Source::SComp::d2lua_ov_13852, 6, "npp", "int|int"),
+    D2LUA_OV(13853, "Storm.Source.SComp.BITBUFFER_ReadBits", ::Storm::Source::SComp::d2lua_ov_13853, 6, "npnn", "D2BitStreamReaderStrc"),
+    D2LUA_OV(13854, "Storm.Source.SComp.SCOMP_DecompressSimple", ::Storm::Source::SComp::d2lua_ov_13854, 6, "vpppn", "uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(13855, "Storm.Source.SComp.Unreferenced_0041ea40", ::Storm::Source::SComp::d2lua_ov_13855, 6, "np", "StormLinkStrc"),
+    D2LUA_OV(13856, "Storm.Source.SComp.Unreferenced_0041ea50", ::Storm::Source::SComp::d2lua_ov_13856, 6, "np", "StormLinkStrc"),
+    D2LUA_OV(13857, "Storm.Source.SComp.Unreferenced_0041ea60", ::Storm::Source::SComp::d2lua_ov_13857, 6, "pp", "StormLinkStrc|StormLinkStrc"),
+    D2LUA_OV(13858, "Storm.Source.SComp.LINKEDLIST_UnlinkSelf_Unref_0041ea70", ::Storm::Source::SComp::d2lua_ov_13858, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13859, "Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041eae0", ::Storm::Source::SComp::d2lua_ov_13859, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13860, "Storm.Source.SComp.HUFFMAN_GetNextNodeOrDefault", ::Storm::Source::SComp::d2lua_ov_13860, 6, "nnn", ""),
+    D2LUA_OV(13861, "Storm.Source.SComp.LINKEDLIST_UnlinkNode", ::Storm::Source::SComp::d2lua_ov_13861, 6, "vpp", "StormLinkedListStrc|int"),
+    D2LUA_OV(13862, "Storm.Source.SComp.Unreferenced_0041ebb0", ::Storm::Source::SComp::d2lua_ov_13862, 6, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(13863, "Storm.Source.SComp.HUFFMAN_DecodeSymbol", ::Storm::Source::SComp::d2lua_ov_13863, 6, "npp", "D2HuffmanContextStrc|D2BitStreamReaderStrc"),
+    D2LUA_OV(13864, "Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041ed30", ::Storm::Source::SComp::d2lua_ov_13864, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13865, "Storm.Source.SComp.Unreferenced_0041ed70", ::Storm::Source::SComp::d2lua_ov_13865, 6, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
+    D2LUA_OV(13866, "Storm.Source.SComp.LINKEDLIST_MoveNode", ::Storm::Source::SComp::d2lua_ov_13866, 6, "vppnp", "int|int|int"),
+    D2LUA_OV(13867, "Storm.TSList_HUFFNODE_TSGetLink_HUFFNODE.UnlinkAll", ::d2lua_ov_13867, 6, "vp", "TSList_HUFFNODE_TSGetLink_HUFFNODE"),
+    D2LUA_OV(13868, "Storm.Source.SComp.LINKEDLIST_LinkBefore", ::Storm::Source::SComp::d2lua_ov_13868, 6, "pp", "void|void"),
+    D2LUA_OV(13869, "Storm.Source.SComp.LINKEDLIST_NodeDestructor", ::Storm::Source::SComp::d2lua_ov_13869, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13870, "Storm.Source.SComp.HUFFMAN_AllocateNode", ::Storm::Source::SComp::d2lua_ov_13870, 6, "ppn", "D2CompressHuffNodeStrc|D2HuffmanContextStrc"),
+    D2LUA_OV(13871, "Storm.Source.SComp.COMPRESS_InitEncoderContext", ::Storm::Source::SComp::d2lua_ov_13871, 6, "vpn", "D2CompressEncoderStrc"),
+    D2LUA_OV(13872, "Storm.Source.SComp.COMPRESS_UpdateFrequencies", ::Storm::Source::SComp::d2lua_ov_13872, 6, "vpp", "D2CompressEncoderStrc|D2CompressHuffNodeStrc"),
+    D2LUA_OV(13873, "Storm.Source.SComp.COMPRESS_FlushEncoderState", ::Storm::Source::SComp::d2lua_ov_13873, 6, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(13874, "Storm.Source.SComp.HUFFMAN_InitContext", ::Storm::Source::SComp::d2lua_ov_13874, 6, "pp", "D2CompressEncoderStrc|D2CompressEncoderStrc"),
+    D2LUA_OV(13875, "Storm.Source.SComp.COMPRESS_EncodeSymbol", ::Storm::Source::SComp::d2lua_ov_13875, 6, "vpn", "D2CompressEncoderStrc"),
+    D2LUA_OV(13876, "Storm.Source.SComp.COMPRESS_DestroyEncoderContext", ::Storm::Source::SComp::d2lua_ov_13876, 6, "vp", "D2CompressEncoderStrc"),
+    D2LUA_OV(13877, "Storm.Source.SComp.HUFFMAN_DecompressBlock", ::Storm::Source::SComp::d2lua_ov_13877, 6, "nppnp", "D2HuffmanContextStrc|uint8_t|D2BitStreamReaderStrc"),
+    D2LUA_OV(13878, "Storm.Source.SComp.COMPRESS_EncodeBuffer", ::Storm::Source::SComp::d2lua_ov_13878, 6, "npppnn", "D2CompressEncoderStrc|D2BitStreamWriterStrc|uint8_t"),
+    D2LUA_OV(13879, "Storm.Source.SComp.HUFFMAN_Constructor", ::Storm::Source::SComp::d2lua_ov_13879, 6, "pp", "D2CompressEncoderStrc|D2CompressEncoderStrc"),
+    D2LUA_OV(13880, "Storm.Source.SComp.HUFFMAN_ConstructorWithTable", ::Storm::Source::SComp::d2lua_ov_13880, 6, "pp", "D2HuffmanContextStrc|D2HuffmanContextStrc"),
+    D2LUA_OV(13881, "Storm.Source.SComp.SCOMP_HuffmanCompress", ::Storm::Source::SComp::d2lua_ov_13881, 6, "vpppnpn", "uint8_t|uint32_t|uint8_t|uint8_t"),
+    D2LUA_OV(13882, "Storm.Source.SComp.SCOMP_HuffmanDecompress", ::Storm::Source::SComp::d2lua_ov_13882, 6, "vpppnp", "uint8_t|int|uint32_t|void"),
+    D2LUA_OV(13883, "Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_00420430", ::Storm::Source::SComp::d2lua_ov_13883, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV(13884, "Storm.Source.SComp.StaticInit_CriticalSection_00779214", ::Storm::Source::SComp::d2lua_ov_13884, 6, "v", ""),
+    D2LUA_OV(13885, "Storm.Source.SComp.StaticFini_CriticalSection_00779214", ::Storm::Source::SComp::d2lua_ov_13885, 6, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SComp = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

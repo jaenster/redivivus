@@ -4,204 +4,204 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6985 = &DrawImageFast_Unref_0045f7a0; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6986 = &PerspectiveScalePosition_Unref_005043d0; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6987 = &Initialize; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6988 = &ClearCaches; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6989 = &CheckCutScene; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6990 = &GetScreenSize; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6991 = &SetPalette; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6992 = &SetPaletteTable; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6993 = static_cast<void (__fastcall *)(int32_t)>(&UpdateScaleFactor); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6994 = static_cast<BOOL (__fastcall *)(int32_t)>(&SetGamma); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6995 = &CheckGamma; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6996 = &SetGlobalLight; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6997 = static_cast<void (__fastcall *)(int32_t, int32_t)>(&SetPerspectiveScale); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6998 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int *, int *)>(&AdjustPerspectivePosition); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6999 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int *, int *, BOOL)>(&PerspectiveScalePosition); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7000 = &SetDefaultPerspectiveFactor; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7001 = &GetRenderStatistics; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7002 = &ActivateWindow; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7003 = static_cast<BOOL (__fastcall *)(int32_t, intptr_t)>(&SetOption); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7004 = &DirectDrawErrorHandler; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7005 = &InternalOpenWindow; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7006 = &InternalCutsceneWindow; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7007 = static_cast<BOOL (__fastcall *)(HWND, int32_t)>(&CreateWindow); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7008 = static_cast<void (__fastcall *)(char *, int32_t, void *)>(&PlayCutScene); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7009 = &BeginScene; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7010 = &EndScene1; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7011 = &EndScene2; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7012 = &GetBackBuffer; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7013 = &InternalReleaseWindow; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7014 = &BeginCutScene; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7015 = &RENDERER_DDRAW_DestroyWindow; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7016 = &ResizeWindow; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7017 = &Release; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7018 = static_cast<void (__fastcall *)(HWND, int32_t, int32_t)>(&EndCutScene); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7019 = &thunk_Release; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7020 = &InitPerspective; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7021 = &D2ddDebugFont_Alloc; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7022 = &D2ddDebugFont_Free; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7023 = &RENDERER_DDRAW_DrawDebugFontChar; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7024 = static_cast<void (__fastcall *)(int32_t, int32_t, char *, va_list)>(&DrawString); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7025 = static_cast<void (__fastcall *)(DWORD *, DWORD *, int32_t, int32_t)>(&DrawLight); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7026 = &RENDERER_DDRAW_AreBlendedShadowsEnabled; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7027 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int32_t, BYTE, int32_t)>(&DrawSolidRectEx); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7028 = static_cast<void (__fastcall *)(int, int, int, int, DWORD, BYTE)>(&DrawSolidRectAlpha); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7029 = &RENDERER_DDRAW_DrawPixel; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7030 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int32_t, BYTE, BYTE)>(&DrawLine); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7031 = &RENDERER_DDRAW_DrawLine; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7032 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawRect); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7033 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawRectEx); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7034 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawSolidRect); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7035 = static_cast<void (__fastcall *)(POINT *, BYTE, BYTE)>(&DrawSolidSquare); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7036 = &ClearScreen; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7037 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int32_t, int32_t, int32_t, int32_t)>(&DrawShadowTile); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7038 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int32_t, int32_t, D2GfxLightStrc *, int32_t, int32_t)>(&DrawTransWallTile); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7039 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int32_t, int32_t, D2GfxLightStrc *, int32_t)>(&DrawWallTile); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7040 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, D2GfxLightExStrc *, int32_t, int32_t, int32_t, int32_t, BYTE, int32_t, void *)>(&DrawGroundTile); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7041 = &CloseSmacker; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7042 = &RENDERER_DDRAW_BlitSmackerFrame; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7043 = static_cast<void (__fastcall *)(char *, D2SmackerContextStrc *, int32_t)>(&DecodeSmacker); }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7044 = &PlayerSmacker; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7045 = &BINK_RenderVideoFrame; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7046 = &BINK_PlayVideoFile; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7047 = &ActivateWindow_Unref_00513b80; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7048 = &SetDefaultPerspectiveFactor_Unref_00514040; }
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7049 = &SetDefaultPerspectiveFactor_Unref_00514050; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6960 = &DrawImageFast_Unref_0045f7a0; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6961 = &PerspectiveScalePosition_Unref_005043d0; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6962 = &Initialize; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6963 = &ClearCaches; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6964 = &CheckCutScene; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6965 = &GetScreenSize; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6966 = &SetPalette; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6967 = &SetPaletteTable; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6968 = static_cast<void (__fastcall *)(int32_t)>(&UpdateScaleFactor); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6969 = static_cast<BOOL (__fastcall *)(int32_t)>(&SetGamma); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6970 = &CheckGamma; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6971 = &SetGlobalLight; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6972 = static_cast<void (__fastcall *)(int32_t, int32_t)>(&SetPerspectiveScale); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6973 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int *, int *)>(&AdjustPerspectivePosition); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6974 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int *, int *, BOOL)>(&PerspectiveScalePosition); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6975 = &SetDefaultPerspectiveFactor; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6976 = &GetRenderStatistics; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6977 = &ActivateWindow; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6978 = static_cast<BOOL (__fastcall *)(int32_t, intptr_t)>(&SetOption); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6979 = &DirectDrawErrorHandler; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6980 = &InternalOpenWindow; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6981 = &InternalCutsceneWindow; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6982 = static_cast<BOOL (__fastcall *)(HWND, int32_t)>(&CreateWindow); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6983 = static_cast<void (__fastcall *)(char *, int32_t, void *)>(&PlayCutScene); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6984 = &BeginScene; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6985 = &EndScene1; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6986 = &EndScene2; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6987 = &GetBackBuffer; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6988 = &InternalReleaseWindow; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6989 = &BeginCutScene; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6990 = &RENDERER_DDRAW_DestroyWindow; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6991 = &ResizeWindow; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6992 = &Release; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6993 = static_cast<void (__fastcall *)(HWND, int32_t, int32_t)>(&EndCutScene); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6994 = &thunk_Release; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6995 = &InitPerspective; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6996 = &D2ddDebugFont_Alloc; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6997 = &D2ddDebugFont_Free; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6998 = &RENDERER_DDRAW_DrawDebugFontChar; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_6999 = static_cast<void (__fastcall *)(int32_t, int32_t, char *, va_list)>(&DrawString); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7000 = static_cast<void (__fastcall *)(DWORD *, DWORD *, int32_t, int32_t)>(&DrawLight); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7001 = &RENDERER_DDRAW_AreBlendedShadowsEnabled; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7002 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int32_t, BYTE, int32_t)>(&DrawSolidRectEx); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7003 = static_cast<void (__fastcall *)(int, int, int, int, DWORD, BYTE)>(&DrawSolidRectAlpha); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7004 = &RENDERER_DDRAW_DrawPixel; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7005 = static_cast<void (__fastcall *)(int32_t, int32_t, int32_t, int32_t, BYTE, BYTE)>(&DrawLine); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7006 = &RENDERER_DDRAW_DrawLine; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7007 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawRect); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7008 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawRectEx); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7009 = static_cast<void (__fastcall *)(RECT *, BYTE)>(&DrawSolidRect); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7010 = static_cast<void (__fastcall *)(POINT *, BYTE, BYTE)>(&DrawSolidSquare); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7011 = &ClearScreen; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7012 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int32_t, int32_t, int32_t, int32_t)>(&DrawShadowTile); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7013 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int32_t, int32_t, D2GfxLightStrc *, int32_t, int32_t)>(&DrawTransWallTile); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7014 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int32_t, int32_t, D2GfxLightStrc *, int32_t)>(&DrawWallTile); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7015 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, D2GfxLightExStrc *, int32_t, int32_t, int32_t, int32_t, BYTE, int32_t, void *)>(&DrawGroundTile); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7016 = &CloseSmacker; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7017 = &RENDERER_DDRAW_BlitSmackerFrame; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7018 = static_cast<void (__fastcall *)(char *, D2SmackerContextStrc *, int32_t)>(&DecodeSmacker); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7019 = &PlayerSmacker; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7020 = &BINK_RenderVideoFrame; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7021 = &BINK_PlayVideoFile; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7022 = &ActivateWindow_Unref_00513b80; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7023 = &SetDefaultPerspectiveFactor_Unref_00514040; }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7024 = &SetDefaultPerspectiveFactor_Unref_00514050; }
 
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawImageFast_Unref_0045f7a0", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6985, "vpnnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.PerspectiveScalePosition_Unref_005043d0", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6986, "vnnnppn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.Initialize", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6987, "np");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.ClearCaches", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6988, "v");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.CheckCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6989, "n");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.GetScreenSize", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6990, "npp");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetPalette", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6991, "np");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetPaletteTable", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6992, "vp");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.UpdateScaleFactor", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6993, "vn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetGamma", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6994, "nn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.CheckGamma", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6995, "n");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetGlobalLight", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6996, "vnnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetPerspectiveScale", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6997, "vnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.AdjustPerspectivePosition", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6998, "vnnnpp");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.PerspectiveScalePosition", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6999, "vnnnppn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetDefaultPerspectiveFactor", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7000, "v");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.GetRenderStatistics", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7001, "p");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.ActivateWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7002, "n");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetOption", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7003, "nnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DirectDrawErrorHandler", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7004, "vpn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.InternalOpenWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7005, "nn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.InternalCutsceneWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7006, "n");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.CreateWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7007, "npn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.PlayCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7008, "vpnp");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.BeginScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7009, "nnnnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.EndScene1", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7010, "n");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.EndScene2", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7011, "n");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.GetBackBuffer", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7012, "np");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.InternalReleaseWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7013, "v");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.BeginCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7014, "n");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DestroyWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7015, "n");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.ResizeWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7016, "npn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.Release", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7017, "n");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.EndCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7018, "vpnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.thunk_Release", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7019, "n");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.InitPerspective", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7020, "npp");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Alloc", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7021, "v");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Free", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7022, "v");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawDebugFontChar", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7023, "nnnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawString", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7024, "vnnpp");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawLight", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7025, "vppnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_AreBlendedShadowsEnabled", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7026, "n");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7027, "vnnnnnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidRectAlpha", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7028, "vnnnnnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawPixel", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7029, "vnnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7030, "vnnnnnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7031, "vppn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7032, "vpn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7033, "vpn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7034, "vpn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidSquare", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7035, "vpnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.ClearScreen", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7036, "vn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawShadowTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7037, "npnnnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawTransWallTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7038, "npnnpnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawWallTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7039, "npnnpn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawGroundTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7040, "nppnnnnnnp");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.CloseSmacker", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7041, "vp");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_BlitSmackerFrame", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7042, "vpnn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DecodeSmacker", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7043, "vppn");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.PlayerSmacker", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7044, "vp");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.BINK_RenderVideoFrame", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7045, "v");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.BINK_PlayVideoFile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7046, "vpnp");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.ActivateWindow_Unref_00513b80", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7047, "n");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetDefaultPerspectiveFactor_Unref_00514040", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7048, "v");
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetDefaultPerspectiveFactor_Unref_00514050", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7049, "v");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawImageFast_Unref_0045f7a0", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6960, "vpnnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.PerspectiveScalePosition_Unref_005043d0", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6961, "vnnnppn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.Initialize", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6962, "np");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.ClearCaches", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6963, "v");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.CheckCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6964, "n");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.GetScreenSize", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6965, "npp");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetPalette", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6966, "np");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetPaletteTable", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6967, "vp");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.UpdateScaleFactor", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6968, "vn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetGamma", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6969, "nn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.CheckGamma", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6970, "n");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetGlobalLight", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6971, "vnnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetPerspectiveScale", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6972, "vnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.AdjustPerspectivePosition", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6973, "vnnnpp");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.PerspectiveScalePosition", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6974, "vnnnppn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetDefaultPerspectiveFactor", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6975, "v");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.GetRenderStatistics", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6976, "p");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.ActivateWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6977, "n");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetOption", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6978, "nnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DirectDrawErrorHandler", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6979, "vpn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.InternalOpenWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6980, "nn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.InternalCutsceneWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6981, "n");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.CreateWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6982, "npn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.PlayCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6983, "vpnp");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.BeginScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6984, "nnnnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.EndScene1", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6985, "n");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.EndScene2", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6986, "n");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.GetBackBuffer", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6987, "np");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.InternalReleaseWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6988, "v");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.BeginCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6989, "n");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DestroyWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6990, "n");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.ResizeWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6991, "npn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.Release", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6992, "n");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.EndCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6993, "vpnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.thunk_Release", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6994, "n");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.InitPerspective", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6995, "npp");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Alloc", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6996, "v");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Free", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6997, "v");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawDebugFontChar", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6998, "nnnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawString", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6999, "vnnpp");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawLight", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7000, "vppnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_AreBlendedShadowsEnabled", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7001, "n");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7002, "vnnnnnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidRectAlpha", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7003, "vnnnnnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawPixel", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7004, "vnnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7005, "vnnnnnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7006, "vppn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7007, "vpn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7008, "vpn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7009, "vpn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawSolidSquare", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7010, "vpnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.ClearScreen", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7011, "vn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawShadowTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7012, "npnnnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawTransWallTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7013, "npnnpnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawWallTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7014, "npnnpn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DrawGroundTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7015, "nppnnnnnnp");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.CloseSmacker", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7016, "vp");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_BlitSmackerFrame", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7017, "vpnn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.DecodeSmacker", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7018, "vppn");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.PlayerSmacker", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7019, "vp");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.BINK_RenderVideoFrame", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7020, "v");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.BINK_PlayVideoFile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7021, "vpnp");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.ActivateWindow_Unref_00513b80", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7022, "n");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetDefaultPerspectiveFactor_Unref_00514040", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7023, "v");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.SetDefaultPerspectiveFactor_Unref_00514050", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7024, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6985, "D2DDraw.Renderer.DirectDraw.DrawImageFast_Unref_0045f7a0", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6985, 4, "vpnnn", "D2GfxDataStrc"),
-    D2LUA_OV(6986, "D2DDraw.Renderer.DirectDraw.PerspectiveScalePosition_Unref_005043d0", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6986, 4, "vnnnppn", "int|int"),
-    D2LUA_OV(6987, "D2DDraw.Renderer.DirectDraw.Initialize", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6987, 4, "np", "HINSTANCE"),
-    D2LUA_OV(6988, "D2DDraw.Renderer.DirectDraw.ClearCaches", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6988, 4, "v", ""),
-    D2LUA_OV(6989, "D2DDraw.Renderer.DirectDraw.CheckCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6989, 4, "n", ""),
-    D2LUA_OV(6990, "D2DDraw.Renderer.DirectDraw.GetScreenSize", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6990, 4, "npp", "int|int"),
-    D2LUA_OV(6991, "D2DDraw.Renderer.DirectDraw.SetPalette", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6991, 4, "np", "LPPALETTEENTRY"),
-    D2LUA_OV(6992, "D2DDraw.Renderer.DirectDraw.SetPaletteTable", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6992, 4, "vp", "BYTE"),
-    D2LUA_OV(6993, "D2DDraw.Renderer.DirectDraw.UpdateScaleFactor", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6993, 4, "vn", ""),
-    D2LUA_OV(6994, "D2DDraw.Renderer.DirectDraw.SetGamma", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6994, 4, "nn", ""),
-    D2LUA_OV(6995, "D2DDraw.Renderer.DirectDraw.CheckGamma", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6995, 4, "n", ""),
-    D2LUA_OV(6996, "D2DDraw.Renderer.DirectDraw.SetGlobalLight", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6996, 4, "vnnn", ""),
-    D2LUA_OV(6997, "D2DDraw.Renderer.DirectDraw.SetPerspectiveScale", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6997, 4, "vnn", ""),
-    D2LUA_OV(6998, "D2DDraw.Renderer.DirectDraw.AdjustPerspectivePosition", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6998, 4, "vnnnpp", "int|int"),
-    D2LUA_OV(6999, "D2DDraw.Renderer.DirectDraw.PerspectiveScalePosition", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6999, 4, "vnnnppn", "int|int"),
-    D2LUA_OV(7000, "D2DDraw.Renderer.DirectDraw.SetDefaultPerspectiveFactor", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7000, 4, "v", ""),
-    D2LUA_OV(7001, "D2DDraw.Renderer.DirectDraw.GetRenderStatistics", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7001, 4, "p", "int"),
-    D2LUA_OV(7002, "D2DDraw.Renderer.DirectDraw.ActivateWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7002, 4, "n", ""),
-    D2LUA_OV(7003, "D2DDraw.Renderer.DirectDraw.SetOption", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7003, 4, "nnn", ""),
-    D2LUA_OV(7004, "D2DDraw.Renderer.DirectDraw.DirectDrawErrorHandler", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7004, 4, "vpn", "char"),
-    D2LUA_OV(7005, "D2DDraw.Renderer.DirectDraw.InternalOpenWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7005, 4, "nn", ""),
-    D2LUA_OV(7006, "D2DDraw.Renderer.DirectDraw.InternalCutsceneWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7006, 4, "n", ""),
-    D2LUA_OV(7007, "D2DDraw.Renderer.DirectDraw.CreateWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7007, 4, "npn", "HWND"),
-    D2LUA_OV(7008, "D2DDraw.Renderer.DirectDraw.PlayCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7008, 4, "vpnp", "char|void"),
-    D2LUA_OV(7009, "D2DDraw.Renderer.DirectDraw.BeginScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7009, 4, "nnnnn", ""),
-    D2LUA_OV(7010, "D2DDraw.Renderer.DirectDraw.EndScene1", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7010, 4, "n", ""),
-    D2LUA_OV(7011, "D2DDraw.Renderer.DirectDraw.EndScene2", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7011, 4, "n", ""),
-    D2LUA_OV(7012, "D2DDraw.Renderer.DirectDraw.GetBackBuffer", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7012, 4, "np", "BYTE"),
-    D2LUA_OV(7013, "D2DDraw.Renderer.DirectDraw.InternalReleaseWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7013, 4, "v", ""),
-    D2LUA_OV(7014, "D2DDraw.Renderer.DirectDraw.BeginCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7014, 4, "n", ""),
-    D2LUA_OV(7015, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DestroyWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7015, 4, "n", ""),
-    D2LUA_OV(7016, "D2DDraw.Renderer.DirectDraw.ResizeWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7016, 4, "npn", "HWND"),
-    D2LUA_OV(7017, "D2DDraw.Renderer.DirectDraw.Release", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7017, 4, "n", ""),
-    D2LUA_OV(7018, "D2DDraw.Renderer.DirectDraw.EndCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7018, 4, "vpnn", "HWND"),
-    D2LUA_OV(7019, "D2DDraw.Renderer.DirectDraw.thunk_Release", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7019, 4, "n", ""),
-    D2LUA_OV(7020, "D2DDraw.Renderer.DirectDraw.InitPerspective", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7020, 4, "npp", "D2GfxSettingsStrc|D2GfxHelperStrc"),
-    D2LUA_OV(7021, "D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Alloc", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7021, 4, "v", ""),
-    D2LUA_OV(7022, "D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Free", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7022, 4, "v", ""),
-    D2LUA_OV(7023, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawDebugFontChar", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7023, 4, "nnnn", ""),
-    D2LUA_OV(7024, "D2DDraw.Renderer.DirectDraw.DrawString", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7024, 4, "vnnpp", "char|va_list"),
-    D2LUA_OV(7025, "D2DDraw.Renderer.DirectDraw.DrawLight", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7025, 4, "vppnn", "DWORD|DWORD"),
-    D2LUA_OV(7026, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_AreBlendedShadowsEnabled", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7026, 4, "n", ""),
-    D2LUA_OV(7027, "D2DDraw.Renderer.DirectDraw.DrawSolidRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7027, 4, "vnnnnnn", ""),
-    D2LUA_OV(7028, "D2DDraw.Renderer.DirectDraw.DrawSolidRectAlpha", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7028, 4, "vnnnnnn", ""),
-    D2LUA_OV(7029, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawPixel", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7029, 4, "vnnn", ""),
-    D2LUA_OV(7030, "D2DDraw.Renderer.DirectDraw.DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7030, 4, "vnnnnnn", ""),
-    D2LUA_OV(7031, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7031, 4, "vppn", "POINT|POINT"),
-    D2LUA_OV(7032, "D2DDraw.Renderer.DirectDraw.DrawRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7032, 4, "vpn", "RECT"),
-    D2LUA_OV(7033, "D2DDraw.Renderer.DirectDraw.DrawRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7033, 4, "vpn", "RECT"),
-    D2LUA_OV(7034, "D2DDraw.Renderer.DirectDraw.DrawSolidRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7034, 4, "vpn", "RECT"),
-    D2LUA_OV(7035, "D2DDraw.Renderer.DirectDraw.DrawSolidSquare", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7035, 4, "vpnn", "POINT"),
-    D2LUA_OV(7036, "D2DDraw.Renderer.DirectDraw.ClearScreen", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7036, 4, "vn", ""),
-    D2LUA_OV(7037, "D2DDraw.Renderer.DirectDraw.DrawShadowTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7037, 4, "npnnnn", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(7038, "D2DDraw.Renderer.DirectDraw.DrawTransWallTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7038, 4, "npnnpnn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(7039, "D2DDraw.Renderer.DirectDraw.DrawWallTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7039, 4, "npnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(7040, "D2DDraw.Renderer.DirectDraw.DrawGroundTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7040, 4, "nppnnnnnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc|void"),
-    D2LUA_OV(7041, "D2DDraw.Renderer.DirectDraw.CloseSmacker", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7041, 4, "vp", "D2SmackerContextStrc"),
-    D2LUA_OV(7042, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_BlitSmackerFrame", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7042, 4, "vpnn", "D2SmackerContextStrc"),
-    D2LUA_OV(7043, "D2DDraw.Renderer.DirectDraw.DecodeSmacker", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7043, 4, "vppn", "char|D2SmackerContextStrc"),
-    D2LUA_OV(7044, "D2DDraw.Renderer.DirectDraw.PlayerSmacker", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7044, 4, "vp", "D2SmackerContextStrc"),
-    D2LUA_OV(7045, "D2DDraw.Renderer.DirectDraw.BINK_RenderVideoFrame", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7045, 4, "v", ""),
-    D2LUA_OV(7046, "D2DDraw.Renderer.DirectDraw.BINK_PlayVideoFile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7046, 4, "vpnp", "char|fnBinkFrameCallback"),
-    D2LUA_OV(7047, "D2DDraw.Renderer.DirectDraw.ActivateWindow_Unref_00513b80", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7047, 4, "n", ""),
-    D2LUA_OV(7048, "D2DDraw.Renderer.DirectDraw.SetDefaultPerspectiveFactor_Unref_00514040", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7048, 4, "v", ""),
-    D2LUA_OV(7049, "D2DDraw.Renderer.DirectDraw.SetDefaultPerspectiveFactor_Unref_00514050", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7049, 4, "v", ""),
+    D2LUA_OV(6960, "D2DDraw.Renderer.DirectDraw.DrawImageFast_Unref_0045f7a0", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6960, 4, "vpnnn", "D2GfxDataStrc"),
+    D2LUA_OV(6961, "D2DDraw.Renderer.DirectDraw.PerspectiveScalePosition_Unref_005043d0", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6961, 4, "vnnnppn", "int|int"),
+    D2LUA_OV(6962, "D2DDraw.Renderer.DirectDraw.Initialize", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6962, 4, "np", "HINSTANCE"),
+    D2LUA_OV(6963, "D2DDraw.Renderer.DirectDraw.ClearCaches", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6963, 4, "v", ""),
+    D2LUA_OV(6964, "D2DDraw.Renderer.DirectDraw.CheckCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6964, 4, "n", ""),
+    D2LUA_OV(6965, "D2DDraw.Renderer.DirectDraw.GetScreenSize", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6965, 4, "npp", "int|int"),
+    D2LUA_OV(6966, "D2DDraw.Renderer.DirectDraw.SetPalette", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6966, 4, "np", "LPPALETTEENTRY"),
+    D2LUA_OV(6967, "D2DDraw.Renderer.DirectDraw.SetPaletteTable", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6967, 4, "vp", "BYTE"),
+    D2LUA_OV(6968, "D2DDraw.Renderer.DirectDraw.UpdateScaleFactor", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6968, 4, "vn", ""),
+    D2LUA_OV(6969, "D2DDraw.Renderer.DirectDraw.SetGamma", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6969, 4, "nn", ""),
+    D2LUA_OV(6970, "D2DDraw.Renderer.DirectDraw.CheckGamma", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6970, 4, "n", ""),
+    D2LUA_OV(6971, "D2DDraw.Renderer.DirectDraw.SetGlobalLight", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6971, 4, "vnnn", ""),
+    D2LUA_OV(6972, "D2DDraw.Renderer.DirectDraw.SetPerspectiveScale", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6972, 4, "vnn", ""),
+    D2LUA_OV(6973, "D2DDraw.Renderer.DirectDraw.AdjustPerspectivePosition", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6973, 4, "vnnnpp", "int|int"),
+    D2LUA_OV(6974, "D2DDraw.Renderer.DirectDraw.PerspectiveScalePosition", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6974, 4, "vnnnppn", "int|int"),
+    D2LUA_OV(6975, "D2DDraw.Renderer.DirectDraw.SetDefaultPerspectiveFactor", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6975, 4, "v", ""),
+    D2LUA_OV(6976, "D2DDraw.Renderer.DirectDraw.GetRenderStatistics", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6976, 4, "p", "int"),
+    D2LUA_OV(6977, "D2DDraw.Renderer.DirectDraw.ActivateWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6977, 4, "n", ""),
+    D2LUA_OV(6978, "D2DDraw.Renderer.DirectDraw.SetOption", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6978, 4, "nnn", ""),
+    D2LUA_OV(6979, "D2DDraw.Renderer.DirectDraw.DirectDrawErrorHandler", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6979, 4, "vpn", "char"),
+    D2LUA_OV(6980, "D2DDraw.Renderer.DirectDraw.InternalOpenWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6980, 4, "nn", ""),
+    D2LUA_OV(6981, "D2DDraw.Renderer.DirectDraw.InternalCutsceneWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6981, 4, "n", ""),
+    D2LUA_OV(6982, "D2DDraw.Renderer.DirectDraw.CreateWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6982, 4, "npn", "HWND"),
+    D2LUA_OV(6983, "D2DDraw.Renderer.DirectDraw.PlayCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6983, 4, "vpnp", "char|void"),
+    D2LUA_OV(6984, "D2DDraw.Renderer.DirectDraw.BeginScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6984, 4, "nnnnn", ""),
+    D2LUA_OV(6985, "D2DDraw.Renderer.DirectDraw.EndScene1", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6985, 4, "n", ""),
+    D2LUA_OV(6986, "D2DDraw.Renderer.DirectDraw.EndScene2", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6986, 4, "n", ""),
+    D2LUA_OV(6987, "D2DDraw.Renderer.DirectDraw.GetBackBuffer", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6987, 4, "np", "BYTE"),
+    D2LUA_OV(6988, "D2DDraw.Renderer.DirectDraw.InternalReleaseWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6988, 4, "v", ""),
+    D2LUA_OV(6989, "D2DDraw.Renderer.DirectDraw.BeginCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6989, 4, "n", ""),
+    D2LUA_OV(6990, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DestroyWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6990, 4, "n", ""),
+    D2LUA_OV(6991, "D2DDraw.Renderer.DirectDraw.ResizeWindow", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6991, 4, "npn", "HWND"),
+    D2LUA_OV(6992, "D2DDraw.Renderer.DirectDraw.Release", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6992, 4, "n", ""),
+    D2LUA_OV(6993, "D2DDraw.Renderer.DirectDraw.EndCutScene", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6993, 4, "vpnn", "HWND"),
+    D2LUA_OV(6994, "D2DDraw.Renderer.DirectDraw.thunk_Release", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6994, 4, "n", ""),
+    D2LUA_OV(6995, "D2DDraw.Renderer.DirectDraw.InitPerspective", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6995, 4, "npp", "D2GfxSettingsStrc|D2GfxHelperStrc"),
+    D2LUA_OV(6996, "D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Alloc", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6996, 4, "v", ""),
+    D2LUA_OV(6997, "D2DDraw.Renderer.DirectDraw.D2ddDebugFont_Free", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6997, 4, "v", ""),
+    D2LUA_OV(6998, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawDebugFontChar", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6998, 4, "nnnn", ""),
+    D2LUA_OV(6999, "D2DDraw.Renderer.DirectDraw.DrawString", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_6999, 4, "vnnpp", "char|va_list"),
+    D2LUA_OV(7000, "D2DDraw.Renderer.DirectDraw.DrawLight", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7000, 4, "vppnn", "DWORD|DWORD"),
+    D2LUA_OV(7001, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_AreBlendedShadowsEnabled", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7001, 4, "n", ""),
+    D2LUA_OV(7002, "D2DDraw.Renderer.DirectDraw.DrawSolidRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7002, 4, "vnnnnnn", ""),
+    D2LUA_OV(7003, "D2DDraw.Renderer.DirectDraw.DrawSolidRectAlpha", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7003, 4, "vnnnnnn", ""),
+    D2LUA_OV(7004, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawPixel", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7004, 4, "vnnn", ""),
+    D2LUA_OV(7005, "D2DDraw.Renderer.DirectDraw.DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7005, 4, "vnnnnnn", ""),
+    D2LUA_OV(7006, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_DrawLine", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7006, 4, "vppn", "POINT|POINT"),
+    D2LUA_OV(7007, "D2DDraw.Renderer.DirectDraw.DrawRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7007, 4, "vpn", "RECT"),
+    D2LUA_OV(7008, "D2DDraw.Renderer.DirectDraw.DrawRectEx", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7008, 4, "vpn", "RECT"),
+    D2LUA_OV(7009, "D2DDraw.Renderer.DirectDraw.DrawSolidRect", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7009, 4, "vpn", "RECT"),
+    D2LUA_OV(7010, "D2DDraw.Renderer.DirectDraw.DrawSolidSquare", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7010, 4, "vpnn", "POINT"),
+    D2LUA_OV(7011, "D2DDraw.Renderer.DirectDraw.ClearScreen", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7011, 4, "vn", ""),
+    D2LUA_OV(7012, "D2DDraw.Renderer.DirectDraw.DrawShadowTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7012, 4, "npnnnn", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(7013, "D2DDraw.Renderer.DirectDraw.DrawTransWallTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7013, 4, "npnnpnn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(7014, "D2DDraw.Renderer.DirectDraw.DrawWallTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7014, 4, "npnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(7015, "D2DDraw.Renderer.DirectDraw.DrawGroundTile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7015, 4, "nppnnnnnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc|void"),
+    D2LUA_OV(7016, "D2DDraw.Renderer.DirectDraw.CloseSmacker", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7016, 4, "vp", "D2SmackerContextStrc"),
+    D2LUA_OV(7017, "D2DDraw.Renderer.DirectDraw.RENDERER_DDRAW_BlitSmackerFrame", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7017, 4, "vpnn", "D2SmackerContextStrc"),
+    D2LUA_OV(7018, "D2DDraw.Renderer.DirectDraw.DecodeSmacker", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7018, 4, "vppn", "char|D2SmackerContextStrc"),
+    D2LUA_OV(7019, "D2DDraw.Renderer.DirectDraw.PlayerSmacker", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7019, 4, "vp", "D2SmackerContextStrc"),
+    D2LUA_OV(7020, "D2DDraw.Renderer.DirectDraw.BINK_RenderVideoFrame", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7020, 4, "v", ""),
+    D2LUA_OV(7021, "D2DDraw.Renderer.DirectDraw.BINK_PlayVideoFile", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7021, 4, "vpnp", "char|fnBinkFrameCallback"),
+    D2LUA_OV(7022, "D2DDraw.Renderer.DirectDraw.ActivateWindow_Unref_00513b80", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7022, 4, "n", ""),
+    D2LUA_OV(7023, "D2DDraw.Renderer.DirectDraw.SetDefaultPerspectiveFactor_Unref_00514040", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7023, 4, "v", ""),
+    D2LUA_OV(7024, "D2DDraw.Renderer.DirectDraw.SetDefaultPerspectiveFactor_Unref_00514050", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7024, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2DDraw_Renderer_DirectDraw = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

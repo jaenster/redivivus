@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_2005 = &Skills_CltStFunc_CheckThrowableAmmo; }
-namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_2006 = &Skills_CltStFunc_SetParam1Zero; }
-namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_2007 = &Skills_CltStFunc_CheckAmmoFindClosestTarget; }
-namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_2008 = &Skills_CltStFunc_FindClosestMeleeTargetSetParams; }
-namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_2009 = &Skills_CltStFunc_FindMeleeTargetSetCalcParam; }
-namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_2010 = &Skills_CltDoFunc_Ama_PlayDoSound; }
-namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_2011 = &Skills_CltDoFunc_Ama_MultiShotArrows; }
-namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_2012 = &Skills_CltDoFunc_Ama_GuidedArrow; }
-namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_2013 = &Skills_CltDoFunc_Ama_LinearMissileSpray; }
-namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_2014 = &Skills_CltDoFunc_Ama_Strafe; }
-namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_2015 = &Skills_CltDoFunc_Ama_Fend; }
-namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_2016 = &Skills_CltDoFunc_Ama_PiercingShot; }
+namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_1986 = &Skills_CltStFunc_CheckThrowableAmmo; }
+namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_1987 = &Skills_CltStFunc_SetParam1Zero; }
+namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_1988 = &Skills_CltStFunc_CheckAmmoFindClosestTarget; }
+namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_1989 = &Skills_CltStFunc_FindClosestMeleeTargetSetParams; }
+namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_1990 = &Skills_CltStFunc_FindMeleeTargetSetCalcParam; }
+namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_1991 = &Skills_CltDoFunc_Ama_PlayDoSound; }
+namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_1992 = &Skills_CltDoFunc_Ama_MultiShotArrows; }
+namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_1993 = &Skills_CltDoFunc_Ama_GuidedArrow; }
+namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_1994 = &Skills_CltDoFunc_Ama_LinearMissileSpray; }
+namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_1995 = &Skills_CltDoFunc_Ama_Strafe; }
+namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_1996 = &Skills_CltDoFunc_Ama_Fend; }
+namespace D2Client::SKILLS::SkillsAma { constexpr auto d2lua_ov_1997 = &Skills_CltDoFunc_Ama_PiercingShot; }
 
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltStFunc_CheckThrowableAmmo", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2005, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltStFunc_SetParam1Zero", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2006, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltStFunc_CheckAmmoFindClosestTarget", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2007, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltStFunc_FindClosestMeleeTargetSetParams", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2008, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltStFunc_FindMeleeTargetSetCalcParam", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2009, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_PlayDoSound", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2010, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_MultiShotArrows", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2011, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_GuidedArrow", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2012, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_LinearMissileSpray", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2013, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_Strafe", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2014, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_Fend", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2015, "nwnn");
-D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_PiercingShot", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2016, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltStFunc_CheckThrowableAmmo", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1986, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltStFunc_SetParam1Zero", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1987, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltStFunc_CheckAmmoFindClosestTarget", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1988, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltStFunc_FindClosestMeleeTargetSetParams", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1989, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltStFunc_FindMeleeTargetSetCalcParam", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1990, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_PlayDoSound", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1991, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_MultiShotArrows", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1992, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_GuidedArrow", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1993, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_LinearMissileSpray", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1994, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_Strafe", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1995, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_Fend", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1996, "nwnn");
+D2LUA_OV_CHECK("D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_PiercingShot", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1997, "nwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2005, "D2Client.SKILLS.SkillsAma.Skills_CltStFunc_CheckThrowableAmmo", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2005, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2006, "D2Client.SKILLS.SkillsAma.Skills_CltStFunc_SetParam1Zero", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2006, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2007, "D2Client.SKILLS.SkillsAma.Skills_CltStFunc_CheckAmmoFindClosestTarget", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2007, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2008, "D2Client.SKILLS.SkillsAma.Skills_CltStFunc_FindClosestMeleeTargetSetParams", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2008, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2009, "D2Client.SKILLS.SkillsAma.Skills_CltStFunc_FindMeleeTargetSetCalcParam", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2009, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2010, "D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_PlayDoSound", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2010, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2011, "D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_MultiShotArrows", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2011, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2012, "D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_GuidedArrow", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2012, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2013, "D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_LinearMissileSpray", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2013, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2014, "D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_Strafe", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2014, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2015, "D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_Fend", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2015, 4, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(2016, "D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_PiercingShot", ::D2Client::SKILLS::SkillsAma::d2lua_ov_2016, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1986, "D2Client.SKILLS.SkillsAma.Skills_CltStFunc_CheckThrowableAmmo", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1986, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1987, "D2Client.SKILLS.SkillsAma.Skills_CltStFunc_SetParam1Zero", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1987, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1988, "D2Client.SKILLS.SkillsAma.Skills_CltStFunc_CheckAmmoFindClosestTarget", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1988, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1989, "D2Client.SKILLS.SkillsAma.Skills_CltStFunc_FindClosestMeleeTargetSetParams", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1989, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1990, "D2Client.SKILLS.SkillsAma.Skills_CltStFunc_FindMeleeTargetSetCalcParam", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1990, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1991, "D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_PlayDoSound", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1991, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1992, "D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_MultiShotArrows", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1992, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1993, "D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_GuidedArrow", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1993, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1994, "D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_LinearMissileSpray", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1994, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1995, "D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_Strafe", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1995, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1996, "D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_Fend", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1996, 4, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(1997, "D2Client.SKILLS.SkillsAma.Skills_CltDoFunc_Ama_PiercingShot", ::D2Client::SKILLS::SkillsAma::d2lua_ov_1997, 4, "nwnn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Skills_SkillsAma = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

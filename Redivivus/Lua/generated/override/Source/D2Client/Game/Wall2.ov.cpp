@@ -4,90 +4,90 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1847 = &WALL2_InitUnitGfx; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1848 = &WALL2_DrawDebugUnitDiamond; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1849 = &DRAW_WORLD_IsUnitInLineOfSight; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1850 = &DRAW_WORLD_Unit; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1851 = &WALL2_ResetAmbientSound; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1852 = &WALL2_UpdateAmbientMusic; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1853 = &WALL2_ScheduleSoundSequence; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1854 = &WALL2_UpdateScheduledSound; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1855 = &WALL2_AllocDrawList; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1856 = &ResetWall2Data; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1857 = &FreeWall2; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1858 = &WALL2_IsInDrawGrid; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1859 = &WALL2_InsertUnitDrawBelow; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1860 = &WALL2_IsTileOccludingPlayer; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1861 = &WALL2_AddWallTile; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1862 = &WALL2_AddLowerWallTile; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1863 = &WALL2_AddRoofTile; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1864 = &WALL2_AddShadowPassTile; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1865 = &WALL2_InsertUnitDraw; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1866 = &WALL2_InsertUnitShadowDraw; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1867 = &WALL2_CollectRoomTilesAndUnits; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1868 = &WALL2_BuildSceneDrawList; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1869 = &Unreferenced_004dddd0; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1870 = &WALL2_OnAllocGameView_NoOp_Unref_004ddde0; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1871 = &WALL2_OnAllocGameView_NoOp; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1872 = &WALL2_OnAllocGameView_NoOp_Unref_004df920; }
-namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1873 = &WALL2_OnAllocGameView_NoOp_Unref_004df930; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1832 = &WALL2_InitUnitGfx; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1833 = &WALL2_DrawDebugUnitDiamond; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1834 = &DRAW_WORLD_IsUnitInLineOfSight; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1835 = &DRAW_WORLD_Unit; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1836 = &WALL2_ResetAmbientSound; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1837 = &WALL2_UpdateAmbientMusic; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1838 = &WALL2_ScheduleSoundSequence; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1839 = &WALL2_UpdateScheduledSound; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1840 = &WALL2_AllocDrawList; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1841 = &ResetWall2Data; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1842 = &FreeWall2; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1843 = &WALL2_IsInDrawGrid; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1844 = &WALL2_InsertUnitDrawBelow; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1845 = &WALL2_IsTileOccludingPlayer; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1846 = &WALL2_AddWallTile; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1847 = &WALL2_AddLowerWallTile; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1848 = &WALL2_AddRoofTile; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1849 = &WALL2_AddShadowPassTile; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1850 = &WALL2_InsertUnitDraw; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1851 = &WALL2_InsertUnitShadowDraw; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1852 = &WALL2_CollectRoomTilesAndUnits; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1853 = &WALL2_BuildSceneDrawList; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1854 = &Unreferenced_004dddd0; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1855 = &WALL2_OnAllocGameView_NoOp_Unref_004ddde0; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1856 = &WALL2_OnAllocGameView_NoOp; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1857 = &WALL2_OnAllocGameView_NoOp_Unref_004df920; }
+namespace D2Client::GAME::Wall2 { constexpr auto d2lua_ov_1858 = &WALL2_OnAllocGameView_NoOp_Unref_004df930; }
 
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_InitUnitGfx", ::D2Client::GAME::Wall2::d2lua_ov_1847, "vw");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_DrawDebugUnitDiamond", ::D2Client::GAME::Wall2::d2lua_ov_1848, "vw");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.DRAW_WORLD_IsUnitInLineOfSight", ::D2Client::GAME::Wall2::d2lua_ov_1849, "nw");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.DRAW_WORLD_Unit", ::D2Client::GAME::Wall2::d2lua_ov_1850, "vwnn");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_ResetAmbientSound", ::D2Client::GAME::Wall2::d2lua_ov_1851, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_UpdateAmbientMusic", ::D2Client::GAME::Wall2::d2lua_ov_1852, "vn");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_ScheduleSoundSequence", ::D2Client::GAME::Wall2::d2lua_ov_1853, "vnnnnnnn");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_UpdateScheduledSound", ::D2Client::GAME::Wall2::d2lua_ov_1854, "vnn");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_AllocDrawList", ::D2Client::GAME::Wall2::d2lua_ov_1855, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.ResetWall2Data", ::D2Client::GAME::Wall2::d2lua_ov_1856, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.FreeWall2", ::D2Client::GAME::Wall2::d2lua_ov_1857, "vp");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_IsInDrawGrid", ::D2Client::GAME::Wall2::d2lua_ov_1858, "nnnp");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_InsertUnitDrawBelow", ::D2Client::GAME::Wall2::d2lua_ov_1859, "vpwp");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_IsTileOccludingPlayer", ::D2Client::GAME::Wall2::d2lua_ov_1860, "npp");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_AddWallTile", ::D2Client::GAME::Wall2::d2lua_ov_1861, "vpppp");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_AddLowerWallTile", ::D2Client::GAME::Wall2::d2lua_ov_1862, "vpppp");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_AddRoofTile", ::D2Client::GAME::Wall2::d2lua_ov_1863, "vpppp");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_AddShadowPassTile", ::D2Client::GAME::Wall2::d2lua_ov_1864, "vpppp");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_InsertUnitDraw", ::D2Client::GAME::Wall2::d2lua_ov_1865, "vpwp");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_InsertUnitShadowDraw", ::D2Client::GAME::Wall2::d2lua_ov_1866, "vpwp");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_CollectRoomTilesAndUnits", ::D2Client::GAME::Wall2::d2lua_ov_1867, "npp");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_BuildSceneDrawList", ::D2Client::GAME::Wall2::d2lua_ov_1868, "vpn");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.Unreferenced_004dddd0", ::D2Client::GAME::Wall2::d2lua_ov_1869, "nn");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp_Unref_004ddde0", ::D2Client::GAME::Wall2::d2lua_ov_1870, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp", ::D2Client::GAME::Wall2::d2lua_ov_1871, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp_Unref_004df920", ::D2Client::GAME::Wall2::d2lua_ov_1872, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp_Unref_004df930", ::D2Client::GAME::Wall2::d2lua_ov_1873, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_InitUnitGfx", ::D2Client::GAME::Wall2::d2lua_ov_1832, "vw");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_DrawDebugUnitDiamond", ::D2Client::GAME::Wall2::d2lua_ov_1833, "vw");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.DRAW_WORLD_IsUnitInLineOfSight", ::D2Client::GAME::Wall2::d2lua_ov_1834, "nw");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.DRAW_WORLD_Unit", ::D2Client::GAME::Wall2::d2lua_ov_1835, "vwnn");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_ResetAmbientSound", ::D2Client::GAME::Wall2::d2lua_ov_1836, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_UpdateAmbientMusic", ::D2Client::GAME::Wall2::d2lua_ov_1837, "vn");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_ScheduleSoundSequence", ::D2Client::GAME::Wall2::d2lua_ov_1838, "vnnnnnnn");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_UpdateScheduledSound", ::D2Client::GAME::Wall2::d2lua_ov_1839, "vnn");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_AllocDrawList", ::D2Client::GAME::Wall2::d2lua_ov_1840, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.ResetWall2Data", ::D2Client::GAME::Wall2::d2lua_ov_1841, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.FreeWall2", ::D2Client::GAME::Wall2::d2lua_ov_1842, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_IsInDrawGrid", ::D2Client::GAME::Wall2::d2lua_ov_1843, "nnnp");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_InsertUnitDrawBelow", ::D2Client::GAME::Wall2::d2lua_ov_1844, "vpwp");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_IsTileOccludingPlayer", ::D2Client::GAME::Wall2::d2lua_ov_1845, "npp");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_AddWallTile", ::D2Client::GAME::Wall2::d2lua_ov_1846, "vpppp");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_AddLowerWallTile", ::D2Client::GAME::Wall2::d2lua_ov_1847, "vpppp");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_AddRoofTile", ::D2Client::GAME::Wall2::d2lua_ov_1848, "vpppp");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_AddShadowPassTile", ::D2Client::GAME::Wall2::d2lua_ov_1849, "vpppp");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_InsertUnitDraw", ::D2Client::GAME::Wall2::d2lua_ov_1850, "vpwp");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_InsertUnitShadowDraw", ::D2Client::GAME::Wall2::d2lua_ov_1851, "vpwp");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_CollectRoomTilesAndUnits", ::D2Client::GAME::Wall2::d2lua_ov_1852, "npp");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_BuildSceneDrawList", ::D2Client::GAME::Wall2::d2lua_ov_1853, "vpn");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.Unreferenced_004dddd0", ::D2Client::GAME::Wall2::d2lua_ov_1854, "nn");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp_Unref_004ddde0", ::D2Client::GAME::Wall2::d2lua_ov_1855, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp", ::D2Client::GAME::Wall2::d2lua_ov_1856, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp_Unref_004df920", ::D2Client::GAME::Wall2::d2lua_ov_1857, "v");
+D2LUA_OV_CHECK("D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp_Unref_004df930", ::D2Client::GAME::Wall2::d2lua_ov_1858, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(1847, "D2Client.GAME.Wall2.WALL2_InitUnitGfx", ::D2Client::GAME::Wall2::d2lua_ov_1847, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(1848, "D2Client.GAME.Wall2.WALL2_DrawDebugUnitDiamond", ::D2Client::GAME::Wall2::d2lua_ov_1848, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(1849, "D2Client.GAME.Wall2.DRAW_WORLD_IsUnitInLineOfSight", ::D2Client::GAME::Wall2::d2lua_ov_1849, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(1850, "D2Client.GAME.Wall2.DRAW_WORLD_Unit", ::D2Client::GAME::Wall2::d2lua_ov_1850, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(1851, "D2Client.GAME.Wall2.WALL2_ResetAmbientSound", ::D2Client::GAME::Wall2::d2lua_ov_1851, 4, "v", ""),
-    D2LUA_OV(1852, "D2Client.GAME.Wall2.WALL2_UpdateAmbientMusic", ::D2Client::GAME::Wall2::d2lua_ov_1852, 4, "vn", ""),
-    D2LUA_OV(1853, "D2Client.GAME.Wall2.WALL2_ScheduleSoundSequence", ::D2Client::GAME::Wall2::d2lua_ov_1853, 4, "vnnnnnnn", ""),
-    D2LUA_OV(1854, "D2Client.GAME.Wall2.WALL2_UpdateScheduledSound", ::D2Client::GAME::Wall2::d2lua_ov_1854, 4, "vnn", ""),
-    D2LUA_OV(1855, "D2Client.GAME.Wall2.WALL2_AllocDrawList", ::D2Client::GAME::Wall2::d2lua_ov_1855, 4, "vp", "D2GameViewStrc"),
-    D2LUA_OV(1856, "D2Client.GAME.Wall2.ResetWall2Data", ::D2Client::GAME::Wall2::d2lua_ov_1856, 4, "vp", "D2GameViewStrc"),
-    D2LUA_OV(1857, "D2Client.GAME.Wall2.FreeWall2", ::D2Client::GAME::Wall2::d2lua_ov_1857, 4, "vp", "D2GameViewStrc"),
-    D2LUA_OV(1858, "D2Client.GAME.Wall2.WALL2_IsInDrawGrid", ::D2Client::GAME::Wall2::d2lua_ov_1858, 4, "nnnp", "D2Wall2DrawListStrc"),
-    D2LUA_OV(1859, "D2Client.GAME.Wall2.WALL2_InsertUnitDrawBelow", ::D2Client::GAME::Wall2::d2lua_ov_1859, 4, "vpwp", "D2Wall2DrawListStrc|D2UnitStrc|D2Wall2CellStrc"),
-    D2LUA_OV(1860, "D2Client.GAME.Wall2.WALL2_IsTileOccludingPlayer", ::D2Client::GAME::Wall2::d2lua_ov_1860, 4, "npp", "D2DrlgTileDataStrc|D2RoomStrc"),
-    D2LUA_OV(1861, "D2Client.GAME.Wall2.WALL2_AddWallTile", ::D2Client::GAME::Wall2::d2lua_ov_1861, 4, "vpppp", "D2Wall2DrawListStrc|D2Wall2CellStrc|D2RoomStrc|D2DrlgTileDataStrc"),
-    D2LUA_OV(1862, "D2Client.GAME.Wall2.WALL2_AddLowerWallTile", ::D2Client::GAME::Wall2::d2lua_ov_1862, 4, "vpppp", "D2Wall2DrawListStrc|D2Wall2CellStrc|D2RoomStrc|D2DrlgTileDataStrc"),
-    D2LUA_OV(1863, "D2Client.GAME.Wall2.WALL2_AddRoofTile", ::D2Client::GAME::Wall2::d2lua_ov_1863, 4, "vpppp", "D2Wall2DrawListStrc|D2Wall2CellStrc|D2RoomStrc|D2DrlgTileDataStrc"),
-    D2LUA_OV(1864, "D2Client.GAME.Wall2.WALL2_AddShadowPassTile", ::D2Client::GAME::Wall2::d2lua_ov_1864, 4, "vpppp", "D2Wall2CellStrc|D2RoomStrc|D2DrlgTileDataStrc|D2Wall2DrawListStrc"),
-    D2LUA_OV(1865, "D2Client.GAME.Wall2.WALL2_InsertUnitDraw", ::D2Client::GAME::Wall2::d2lua_ov_1865, 4, "vpwp", "D2Wall2CellStrc|D2UnitStrc|D2Wall2DrawListStrc"),
-    D2LUA_OV(1866, "D2Client.GAME.Wall2.WALL2_InsertUnitShadowDraw", ::D2Client::GAME::Wall2::d2lua_ov_1866, 4, "vpwp", "D2Wall2CellStrc|D2UnitStrc|D2Wall2DrawListStrc"),
-    D2LUA_OV(1867, "D2Client.GAME.Wall2.WALL2_CollectRoomTilesAndUnits", ::D2Client::GAME::Wall2::d2lua_ov_1867, 4, "npp", "D2RoomStrc|D2Wall2DrawContextStrc"),
-    D2LUA_OV(1868, "D2Client.GAME.Wall2.WALL2_BuildSceneDrawList", ::D2Client::GAME::Wall2::d2lua_ov_1868, 4, "vpn", "D2GameViewStrc"),
-    D2LUA_OV(1869, "D2Client.GAME.Wall2.Unreferenced_004dddd0", ::D2Client::GAME::Wall2::d2lua_ov_1869, 4, "nn", ""),
-    D2LUA_OV(1870, "D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp_Unref_004ddde0", ::D2Client::GAME::Wall2::d2lua_ov_1870, 4, "v", ""),
-    D2LUA_OV(1871, "D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp", ::D2Client::GAME::Wall2::d2lua_ov_1871, 4, "v", ""),
-    D2LUA_OV(1872, "D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp_Unref_004df920", ::D2Client::GAME::Wall2::d2lua_ov_1872, 4, "v", ""),
-    D2LUA_OV(1873, "D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp_Unref_004df930", ::D2Client::GAME::Wall2::d2lua_ov_1873, 4, "v", ""),
+    D2LUA_OV(1832, "D2Client.GAME.Wall2.WALL2_InitUnitGfx", ::D2Client::GAME::Wall2::d2lua_ov_1832, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(1833, "D2Client.GAME.Wall2.WALL2_DrawDebugUnitDiamond", ::D2Client::GAME::Wall2::d2lua_ov_1833, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(1834, "D2Client.GAME.Wall2.DRAW_WORLD_IsUnitInLineOfSight", ::D2Client::GAME::Wall2::d2lua_ov_1834, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(1835, "D2Client.GAME.Wall2.DRAW_WORLD_Unit", ::D2Client::GAME::Wall2::d2lua_ov_1835, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(1836, "D2Client.GAME.Wall2.WALL2_ResetAmbientSound", ::D2Client::GAME::Wall2::d2lua_ov_1836, 4, "v", ""),
+    D2LUA_OV(1837, "D2Client.GAME.Wall2.WALL2_UpdateAmbientMusic", ::D2Client::GAME::Wall2::d2lua_ov_1837, 4, "vn", ""),
+    D2LUA_OV(1838, "D2Client.GAME.Wall2.WALL2_ScheduleSoundSequence", ::D2Client::GAME::Wall2::d2lua_ov_1838, 4, "vnnnnnnn", ""),
+    D2LUA_OV(1839, "D2Client.GAME.Wall2.WALL2_UpdateScheduledSound", ::D2Client::GAME::Wall2::d2lua_ov_1839, 4, "vnn", ""),
+    D2LUA_OV(1840, "D2Client.GAME.Wall2.WALL2_AllocDrawList", ::D2Client::GAME::Wall2::d2lua_ov_1840, 4, "vp", "D2GameViewStrc"),
+    D2LUA_OV(1841, "D2Client.GAME.Wall2.ResetWall2Data", ::D2Client::GAME::Wall2::d2lua_ov_1841, 4, "vp", "D2GameViewStrc"),
+    D2LUA_OV(1842, "D2Client.GAME.Wall2.FreeWall2", ::D2Client::GAME::Wall2::d2lua_ov_1842, 4, "vp", "D2GameViewStrc"),
+    D2LUA_OV(1843, "D2Client.GAME.Wall2.WALL2_IsInDrawGrid", ::D2Client::GAME::Wall2::d2lua_ov_1843, 4, "nnnp", "D2Wall2DrawListStrc"),
+    D2LUA_OV(1844, "D2Client.GAME.Wall2.WALL2_InsertUnitDrawBelow", ::D2Client::GAME::Wall2::d2lua_ov_1844, 4, "vpwp", "D2Wall2DrawListStrc|D2UnitStrc|D2Wall2CellStrc"),
+    D2LUA_OV(1845, "D2Client.GAME.Wall2.WALL2_IsTileOccludingPlayer", ::D2Client::GAME::Wall2::d2lua_ov_1845, 4, "npp", "D2DrlgTileDataStrc|D2RoomStrc"),
+    D2LUA_OV(1846, "D2Client.GAME.Wall2.WALL2_AddWallTile", ::D2Client::GAME::Wall2::d2lua_ov_1846, 4, "vpppp", "D2Wall2DrawListStrc|D2Wall2CellStrc|D2RoomStrc|D2DrlgTileDataStrc"),
+    D2LUA_OV(1847, "D2Client.GAME.Wall2.WALL2_AddLowerWallTile", ::D2Client::GAME::Wall2::d2lua_ov_1847, 4, "vpppp", "D2Wall2DrawListStrc|D2Wall2CellStrc|D2RoomStrc|D2DrlgTileDataStrc"),
+    D2LUA_OV(1848, "D2Client.GAME.Wall2.WALL2_AddRoofTile", ::D2Client::GAME::Wall2::d2lua_ov_1848, 4, "vpppp", "D2Wall2DrawListStrc|D2Wall2CellStrc|D2RoomStrc|D2DrlgTileDataStrc"),
+    D2LUA_OV(1849, "D2Client.GAME.Wall2.WALL2_AddShadowPassTile", ::D2Client::GAME::Wall2::d2lua_ov_1849, 4, "vpppp", "D2Wall2CellStrc|D2RoomStrc|D2DrlgTileDataStrc|D2Wall2DrawListStrc"),
+    D2LUA_OV(1850, "D2Client.GAME.Wall2.WALL2_InsertUnitDraw", ::D2Client::GAME::Wall2::d2lua_ov_1850, 4, "vpwp", "D2Wall2CellStrc|D2UnitStrc|D2Wall2DrawListStrc"),
+    D2LUA_OV(1851, "D2Client.GAME.Wall2.WALL2_InsertUnitShadowDraw", ::D2Client::GAME::Wall2::d2lua_ov_1851, 4, "vpwp", "D2Wall2CellStrc|D2UnitStrc|D2Wall2DrawListStrc"),
+    D2LUA_OV(1852, "D2Client.GAME.Wall2.WALL2_CollectRoomTilesAndUnits", ::D2Client::GAME::Wall2::d2lua_ov_1852, 4, "npp", "D2RoomStrc|D2Wall2DrawContextStrc"),
+    D2LUA_OV(1853, "D2Client.GAME.Wall2.WALL2_BuildSceneDrawList", ::D2Client::GAME::Wall2::d2lua_ov_1853, 4, "vpn", "D2GameViewStrc"),
+    D2LUA_OV(1854, "D2Client.GAME.Wall2.Unreferenced_004dddd0", ::D2Client::GAME::Wall2::d2lua_ov_1854, 4, "nn", ""),
+    D2LUA_OV(1855, "D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp_Unref_004ddde0", ::D2Client::GAME::Wall2::d2lua_ov_1855, 4, "v", ""),
+    D2LUA_OV(1856, "D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp", ::D2Client::GAME::Wall2::d2lua_ov_1856, 4, "v", ""),
+    D2LUA_OV(1857, "D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp_Unref_004df920", ::D2Client::GAME::Wall2::d2lua_ov_1857, 4, "v", ""),
+    D2LUA_OV(1858, "D2Client.GAME.Wall2.WALL2_OnAllocGameView_NoOp_Unref_004df930", ::D2Client::GAME::Wall2::d2lua_ov_1858, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_Wall2 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

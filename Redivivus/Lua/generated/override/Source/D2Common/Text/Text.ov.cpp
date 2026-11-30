@@ -4,51 +4,51 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Text { constexpr auto d2lua_ov_6695 = &STRUCT_AllocTxtMessageForPacket0x27; }
-namespace D2Common::Text { constexpr auto d2lua_ov_6696 = &TEXT_FreeAllMessages; }
-namespace D2Common::Text { constexpr auto d2lua_ov_6697 = &STRUCT_FreeTxtMessageForPacket0x27; }
-namespace D2Common::Text { constexpr auto d2lua_ov_6698 = &AddNewGossipText; }
-namespace D2Common::Text { constexpr auto d2lua_ov_6699 = &TEXT_RemoveMessageById; }
-namespace D2Common::Text { constexpr auto d2lua_ov_6700 = &TEXT_CountMessagesOfType2; }
-namespace D2Common::Text { constexpr auto d2lua_ov_6701 = &TEXT_GetMessageByIndex; }
-namespace D2Common::Text { constexpr auto d2lua_ov_6702 = &OVERHEAD_GetMessageType0; }
-namespace D2Common::Text { constexpr auto d2lua_ov_6703 = &OVERHEAD_GetMessageType1; }
-namespace D2Common::Text { constexpr auto d2lua_ov_6704 = &BuildPacket0x27Messages; }
-namespace D2Common::Text { constexpr auto d2lua_ov_6705 = &StoreMessages; }
-namespace D2Common::Text { constexpr auto d2lua_ov_6706 = &TEXT_CompareMessagesByCode; }
-namespace D2Common::Text { constexpr auto d2lua_ov_6707 = &TEXT_SortMessages; }
-namespace D2Common::Text { constexpr auto d2lua_ov_6708 = &TEXT_SortMessageList; }
+namespace D2Common::Text { constexpr auto d2lua_ov_6670 = &STRUCT_AllocTxtMessageForPacket0x27; }
+namespace D2Common::Text { constexpr auto d2lua_ov_6671 = &TEXT_FreeAllMessages; }
+namespace D2Common::Text { constexpr auto d2lua_ov_6672 = &STRUCT_FreeTxtMessageForPacket0x27; }
+namespace D2Common::Text { constexpr auto d2lua_ov_6673 = &AddNewGossipText; }
+namespace D2Common::Text { constexpr auto d2lua_ov_6674 = &TEXT_RemoveMessageById; }
+namespace D2Common::Text { constexpr auto d2lua_ov_6675 = &TEXT_CountMessagesOfType2; }
+namespace D2Common::Text { constexpr auto d2lua_ov_6676 = &TEXT_GetMessageByIndex; }
+namespace D2Common::Text { constexpr auto d2lua_ov_6677 = &OVERHEAD_GetMessageType0; }
+namespace D2Common::Text { constexpr auto d2lua_ov_6678 = &OVERHEAD_GetMessageType1; }
+namespace D2Common::Text { constexpr auto d2lua_ov_6679 = &BuildPacket0x27Messages; }
+namespace D2Common::Text { constexpr auto d2lua_ov_6680 = &StoreMessages; }
+namespace D2Common::Text { constexpr auto d2lua_ov_6681 = &TEXT_CompareMessagesByCode; }
+namespace D2Common::Text { constexpr auto d2lua_ov_6682 = &TEXT_SortMessages; }
+namespace D2Common::Text { constexpr auto d2lua_ov_6683 = &TEXT_SortMessageList; }
 
-D2LUA_OV_CHECK("D2Common.Text.STRUCT_AllocTxtMessageForPacket0x27", ::D2Common::Text::d2lua_ov_6695, "pp");
-D2LUA_OV_CHECK("D2Common.Text.TEXT_FreeAllMessages", ::D2Common::Text::d2lua_ov_6696, "vp");
-D2LUA_OV_CHECK("D2Common.Text.STRUCT_FreeTxtMessageForPacket0x27", ::D2Common::Text::d2lua_ov_6697, "vp");
-D2LUA_OV_CHECK("D2Common.Text.AddNewGossipText", ::D2Common::Text::d2lua_ov_6698, "vpnn");
-D2LUA_OV_CHECK("D2Common.Text.TEXT_RemoveMessageById", ::D2Common::Text::d2lua_ov_6699, "vpn");
-D2LUA_OV_CHECK("D2Common.Text.TEXT_CountMessagesOfType2", ::D2Common::Text::d2lua_ov_6700, "np");
-D2LUA_OV_CHECK("D2Common.Text.TEXT_GetMessageByIndex", ::D2Common::Text::d2lua_ov_6701, "npn");
-D2LUA_OV_CHECK("D2Common.Text.OVERHEAD_GetMessageType0", ::D2Common::Text::d2lua_ov_6702, "npn");
-D2LUA_OV_CHECK("D2Common.Text.OVERHEAD_GetMessageType1", ::D2Common::Text::d2lua_ov_6703, "npn");
-D2LUA_OV_CHECK("D2Common.Text.BuildPacket0x27Messages", ::D2Common::Text::d2lua_ov_6704, "vpp");
-D2LUA_OV_CHECK("D2Common.Text.StoreMessages", ::D2Common::Text::d2lua_ov_6705, "vpp");
-D2LUA_OV_CHECK("D2Common.Text.TEXT_CompareMessagesByCode", ::D2Common::Text::d2lua_ov_6706, "npp");
-D2LUA_OV_CHECK("D2Common.Text.TEXT_SortMessages", ::D2Common::Text::d2lua_ov_6707, "vnpp");
-D2LUA_OV_CHECK("D2Common.Text.TEXT_SortMessageList", ::D2Common::Text::d2lua_ov_6708, "vp");
+D2LUA_OV_CHECK("D2Common.Text.STRUCT_AllocTxtMessageForPacket0x27", ::D2Common::Text::d2lua_ov_6670, "pp");
+D2LUA_OV_CHECK("D2Common.Text.TEXT_FreeAllMessages", ::D2Common::Text::d2lua_ov_6671, "vp");
+D2LUA_OV_CHECK("D2Common.Text.STRUCT_FreeTxtMessageForPacket0x27", ::D2Common::Text::d2lua_ov_6672, "vp");
+D2LUA_OV_CHECK("D2Common.Text.AddNewGossipText", ::D2Common::Text::d2lua_ov_6673, "vpnn");
+D2LUA_OV_CHECK("D2Common.Text.TEXT_RemoveMessageById", ::D2Common::Text::d2lua_ov_6674, "vpn");
+D2LUA_OV_CHECK("D2Common.Text.TEXT_CountMessagesOfType2", ::D2Common::Text::d2lua_ov_6675, "np");
+D2LUA_OV_CHECK("D2Common.Text.TEXT_GetMessageByIndex", ::D2Common::Text::d2lua_ov_6676, "npn");
+D2LUA_OV_CHECK("D2Common.Text.OVERHEAD_GetMessageType0", ::D2Common::Text::d2lua_ov_6677, "npn");
+D2LUA_OV_CHECK("D2Common.Text.OVERHEAD_GetMessageType1", ::D2Common::Text::d2lua_ov_6678, "npn");
+D2LUA_OV_CHECK("D2Common.Text.BuildPacket0x27Messages", ::D2Common::Text::d2lua_ov_6679, "vpp");
+D2LUA_OV_CHECK("D2Common.Text.StoreMessages", ::D2Common::Text::d2lua_ov_6680, "vpp");
+D2LUA_OV_CHECK("D2Common.Text.TEXT_CompareMessagesByCode", ::D2Common::Text::d2lua_ov_6681, "npp");
+D2LUA_OV_CHECK("D2Common.Text.TEXT_SortMessages", ::D2Common::Text::d2lua_ov_6682, "vnpp");
+D2LUA_OV_CHECK("D2Common.Text.TEXT_SortMessageList", ::D2Common::Text::d2lua_ov_6683, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6695, "D2Common.Text.STRUCT_AllocTxtMessageForPacket0x27", ::D2Common::Text::d2lua_ov_6695, 6, "pp", "D2GSPacketSrv0x27_TextStrc|D2PoolManagerStrc"),
-    D2LUA_OV(6696, "D2Common.Text.TEXT_FreeAllMessages", ::D2Common::Text::d2lua_ov_6696, 6, "vp", "D2GSPacketSrv0x27_TextStrc"),
-    D2LUA_OV(6697, "D2Common.Text.STRUCT_FreeTxtMessageForPacket0x27", ::D2Common::Text::d2lua_ov_6697, 6, "vp", "D2GSPacketSrv0x27_TextStrc"),
-    D2LUA_OV(6698, "D2Common.Text.AddNewGossipText", ::D2Common::Text::d2lua_ov_6698, 6, "vpnn", "D2GSPacketSrv0x27_TextStrc"),
-    D2LUA_OV(6699, "D2Common.Text.TEXT_RemoveMessageById", ::D2Common::Text::d2lua_ov_6699, 6, "vpn", "D2GSPacketSrv0x27_TextStrc"),
-    D2LUA_OV(6700, "D2Common.Text.TEXT_CountMessagesOfType2", ::D2Common::Text::d2lua_ov_6700, 6, "np", "D2GSPacketSrv0x27_TextStrc"),
-    D2LUA_OV(6701, "D2Common.Text.TEXT_GetMessageByIndex", ::D2Common::Text::d2lua_ov_6701, 6, "npn", "D2GSPacketSrv0x27_TextStrc"),
-    D2LUA_OV(6702, "D2Common.Text.OVERHEAD_GetMessageType0", ::D2Common::Text::d2lua_ov_6702, 6, "npn", "D2GSPacketSrv0x27_TextStrc"),
-    D2LUA_OV(6703, "D2Common.Text.OVERHEAD_GetMessageType1", ::D2Common::Text::d2lua_ov_6703, 6, "npn", "D2GSPacketSrv0x27_TextStrc"),
-    D2LUA_OV(6704, "D2Common.Text.BuildPacket0x27Messages", ::D2Common::Text::d2lua_ov_6704, 6, "vpp", "D2GSPacketSrv0x27_TextStrc|uint8_t"),
-    D2LUA_OV(6705, "D2Common.Text.StoreMessages", ::D2Common::Text::d2lua_ov_6705, 6, "vpp", "D2GSPacketSrv0x27_TextStrc|uint8_t"),
-    D2LUA_OV(6706, "D2Common.Text.TEXT_CompareMessagesByCode", ::D2Common::Text::d2lua_ov_6706, 6, "npp", "uint16_t|uint16_t"),
-    D2LUA_OV(6707, "D2Common.Text.TEXT_SortMessages", ::D2Common::Text::d2lua_ov_6707, 6, "vnpp", "uint16_t|pfnTextMessageCompare"),
-    D2LUA_OV(6708, "D2Common.Text.TEXT_SortMessageList", ::D2Common::Text::d2lua_ov_6708, 6, "vp", "D2GSPacketSrv0x27_TextStrc"),
+    D2LUA_OV(6670, "D2Common.Text.STRUCT_AllocTxtMessageForPacket0x27", ::D2Common::Text::d2lua_ov_6670, 6, "pp", "D2GSPacketSrv0x27_TextStrc|D2PoolManagerStrc"),
+    D2LUA_OV(6671, "D2Common.Text.TEXT_FreeAllMessages", ::D2Common::Text::d2lua_ov_6671, 6, "vp", "D2GSPacketSrv0x27_TextStrc"),
+    D2LUA_OV(6672, "D2Common.Text.STRUCT_FreeTxtMessageForPacket0x27", ::D2Common::Text::d2lua_ov_6672, 6, "vp", "D2GSPacketSrv0x27_TextStrc"),
+    D2LUA_OV(6673, "D2Common.Text.AddNewGossipText", ::D2Common::Text::d2lua_ov_6673, 6, "vpnn", "D2GSPacketSrv0x27_TextStrc"),
+    D2LUA_OV(6674, "D2Common.Text.TEXT_RemoveMessageById", ::D2Common::Text::d2lua_ov_6674, 6, "vpn", "D2GSPacketSrv0x27_TextStrc"),
+    D2LUA_OV(6675, "D2Common.Text.TEXT_CountMessagesOfType2", ::D2Common::Text::d2lua_ov_6675, 6, "np", "D2GSPacketSrv0x27_TextStrc"),
+    D2LUA_OV(6676, "D2Common.Text.TEXT_GetMessageByIndex", ::D2Common::Text::d2lua_ov_6676, 6, "npn", "D2GSPacketSrv0x27_TextStrc"),
+    D2LUA_OV(6677, "D2Common.Text.OVERHEAD_GetMessageType0", ::D2Common::Text::d2lua_ov_6677, 6, "npn", "D2GSPacketSrv0x27_TextStrc"),
+    D2LUA_OV(6678, "D2Common.Text.OVERHEAD_GetMessageType1", ::D2Common::Text::d2lua_ov_6678, 6, "npn", "D2GSPacketSrv0x27_TextStrc"),
+    D2LUA_OV(6679, "D2Common.Text.BuildPacket0x27Messages", ::D2Common::Text::d2lua_ov_6679, 6, "vpp", "D2GSPacketSrv0x27_TextStrc|uint8_t"),
+    D2LUA_OV(6680, "D2Common.Text.StoreMessages", ::D2Common::Text::d2lua_ov_6680, 6, "vpp", "D2GSPacketSrv0x27_TextStrc|uint8_t"),
+    D2LUA_OV(6681, "D2Common.Text.TEXT_CompareMessagesByCode", ::D2Common::Text::d2lua_ov_6681, 6, "npp", "uint16_t|uint16_t"),
+    D2LUA_OV(6682, "D2Common.Text.TEXT_SortMessages", ::D2Common::Text::d2lua_ov_6682, 6, "vnpp", "uint16_t|pfnTextMessageCompare"),
+    D2LUA_OV(6683, "D2Common.Text.TEXT_SortMessageList", ::D2Common::Text::d2lua_ov_6683, 6, "vp", "D2GSPacketSrv0x27_TextStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Text_Text = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,63 +4,63 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7161 = &RENDERER_D3D_ReleaseTexturePools; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7162 = &D3D_PixelDataFreeCallback_ClearCacheNodes; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7163 = &RENDERER_D3D_ExtractSpriteInfo; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7164 = &RENDERER_D3D_CalculateTextureSize; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7165 = &RENDERER_DIRECT3D_UploadTextureToCache; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7166 = &RENDERER_D3D_DrawShadowQuad; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7167 = &RENDERER_DIRECT3D_DrawPalettedQuad; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7168 = &SetDrawModeAndGetAlpha; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7169 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, int, BYTE *)>(&DrawPerspectiveImage); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7170 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, BYTE *)>(&DrawImage); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7171 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, int)>(&DrawShiftedImage); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7172 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, int, int, int)>(&DrawVerticalCropImage); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7173 = &RENDERER_D3D_ClipSpriteToRect; }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7174 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, void *, int)>(&DrawClippedImage); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7175 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int)>(&DrawShadow); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7176 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, BYTE)>(&DrawImageFast); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7177 = static_cast<void (__fastcall *)(int, int)>(&DebugFillBackBuffer); }
-namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7178 = &RENDERER_D3D_InitializeTexturePools; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7136 = &RENDERER_D3D_ReleaseTexturePools; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7137 = &D3D_PixelDataFreeCallback_ClearCacheNodes; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7138 = &RENDERER_D3D_ExtractSpriteInfo; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7139 = &RENDERER_D3D_CalculateTextureSize; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7140 = &RENDERER_DIRECT3D_UploadTextureToCache; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7141 = &RENDERER_D3D_DrawShadowQuad; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7142 = &RENDERER_DIRECT3D_DrawPalettedQuad; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7143 = &SetDrawModeAndGetAlpha; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7144 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, int, BYTE *)>(&DrawPerspectiveImage); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7145 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, BYTE *)>(&DrawImage); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7146 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, int)>(&DrawShiftedImage); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7147 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, int, int, int)>(&DrawVerticalCropImage); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7148 = &RENDERER_D3D_ClipSpriteToRect; }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7149 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, void *, int)>(&DrawClippedImage); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7150 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int)>(&DrawShadow); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7151 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, BYTE)>(&DrawImageFast); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7152 = static_cast<void (__fastcall *)(int, int)>(&DebugFillBackBuffer); }
+namespace D2Direct3D::Renderer { constexpr auto d2lua_ov_7153 = &RENDERER_D3D_InitializeTexturePools; }
 
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ReleaseTexturePools", ::D2Direct3D::Renderer::d2lua_ov_7161, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.D3D_PixelDataFreeCallback_ClearCacheNodes", ::D2Direct3D::Renderer::d2lua_ov_7162, "vp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ExtractSpriteInfo", ::D2Direct3D::Renderer::d2lua_ov_7163, "npp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_CalculateTextureSize", ::D2Direct3D::Renderer::d2lua_ov_7164, "vp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_DIRECT3D_UploadTextureToCache", ::D2Direct3D::Renderer::d2lua_ov_7165, "nppnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_DrawShadowQuad", ::D2Direct3D::Renderer::d2lua_ov_7166, "vpnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_DIRECT3D_DrawPalettedQuad", ::D2Direct3D::Renderer::d2lua_ov_7167, "vpnnnnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.SetDrawModeAndGetAlpha", ::D2Direct3D::Renderer::d2lua_ov_7168, "nn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawPerspectiveImage", ::D2Direct3D::Renderer::d2lua_ov_7169, "vpnnnnnp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawImage", ::D2Direct3D::Renderer::d2lua_ov_7170, "npnnnnp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawShiftedImage", ::D2Direct3D::Renderer::d2lua_ov_7171, "npnnnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawVerticalCropImage", ::D2Direct3D::Renderer::d2lua_ov_7172, "vpnnnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ClipSpriteToRect", ::D2Direct3D::Renderer::d2lua_ov_7173, "nppnnp");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawClippedImage", ::D2Direct3D::Renderer::d2lua_ov_7174, "vpnnpn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawShadow", ::D2Direct3D::Renderer::d2lua_ov_7175, "vpnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawImageFast", ::D2Direct3D::Renderer::d2lua_ov_7176, "vpnnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.DebugFillBackBuffer", ::D2Direct3D::Renderer::d2lua_ov_7177, "vnn");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitializeTexturePools", ::D2Direct3D::Renderer::d2lua_ov_7178, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ReleaseTexturePools", ::D2Direct3D::Renderer::d2lua_ov_7136, "v");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.D3D_PixelDataFreeCallback_ClearCacheNodes", ::D2Direct3D::Renderer::d2lua_ov_7137, "vp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ExtractSpriteInfo", ::D2Direct3D::Renderer::d2lua_ov_7138, "npp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_CalculateTextureSize", ::D2Direct3D::Renderer::d2lua_ov_7139, "vp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_DIRECT3D_UploadTextureToCache", ::D2Direct3D::Renderer::d2lua_ov_7140, "nppnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_DrawShadowQuad", ::D2Direct3D::Renderer::d2lua_ov_7141, "vpnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_DIRECT3D_DrawPalettedQuad", ::D2Direct3D::Renderer::d2lua_ov_7142, "vpnnnnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.SetDrawModeAndGetAlpha", ::D2Direct3D::Renderer::d2lua_ov_7143, "nn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawPerspectiveImage", ::D2Direct3D::Renderer::d2lua_ov_7144, "vpnnnnnp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawImage", ::D2Direct3D::Renderer::d2lua_ov_7145, "npnnnnp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawShiftedImage", ::D2Direct3D::Renderer::d2lua_ov_7146, "npnnnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawVerticalCropImage", ::D2Direct3D::Renderer::d2lua_ov_7147, "vpnnnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ClipSpriteToRect", ::D2Direct3D::Renderer::d2lua_ov_7148, "nppnnp");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawClippedImage", ::D2Direct3D::Renderer::d2lua_ov_7149, "vpnnpn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawShadow", ::D2Direct3D::Renderer::d2lua_ov_7150, "vpnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DrawImageFast", ::D2Direct3D::Renderer::d2lua_ov_7151, "vpnnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.DebugFillBackBuffer", ::D2Direct3D::Renderer::d2lua_ov_7152, "vnn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_InitializeTexturePools", ::D2Direct3D::Renderer::d2lua_ov_7153, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7161, "D2Direct3D.Renderer.RENDERER_D3D_ReleaseTexturePools", ::D2Direct3D::Renderer::d2lua_ov_7161, 4, "v", ""),
-    D2LUA_OV(7162, "D2Direct3D.Renderer.D3D_PixelDataFreeCallback_ClearCacheNodes", ::D2Direct3D::Renderer::d2lua_ov_7162, 4, "vp", "int"),
-    D2LUA_OV(7163, "D2Direct3D.Renderer.RENDERER_D3D_ExtractSpriteInfo", ::D2Direct3D::Renderer::d2lua_ov_7163, 4, "npp", "D2GfxDataStrc|D2D3DSpriteInfoStrc"),
-    D2LUA_OV(7164, "D2Direct3D.Renderer.RENDERER_D3D_CalculateTextureSize", ::D2Direct3D::Renderer::d2lua_ov_7164, 4, "vp", "D2D3DSpriteInfoStrc"),
-    D2LUA_OV(7165, "D2Direct3D.Renderer.RENDERER_DIRECT3D_UploadTextureToCache", ::D2Direct3D::Renderer::d2lua_ov_7165, 4, "nppnn", "D2D3DSpriteInfoStrc|BYTE"),
-    D2LUA_OV(7166, "D2Direct3D.Renderer.RENDERER_D3D_DrawShadowQuad", ::D2Direct3D::Renderer::d2lua_ov_7166, 4, "vpnnn", "D2D3DSpriteInfoStrc"),
-    D2LUA_OV(7167, "D2Direct3D.Renderer.RENDERER_DIRECT3D_DrawPalettedQuad", ::D2Direct3D::Renderer::d2lua_ov_7167, 4, "vpnnnnnn", "D2D3DSpriteInfoStrc"),
-    D2LUA_OV(7168, "D2Direct3D.Renderer.SetDrawModeAndGetAlpha", ::D2Direct3D::Renderer::d2lua_ov_7168, 4, "nn", ""),
-    D2LUA_OV(7169, "D2Direct3D.Renderer.DrawPerspectiveImage", ::D2Direct3D::Renderer::d2lua_ov_7169, 4, "vpnnnnnp", "D2GfxDataStrc|BYTE"),
-    D2LUA_OV(7170, "D2Direct3D.Renderer.DrawImage", ::D2Direct3D::Renderer::d2lua_ov_7170, 4, "npnnnnp", "D2GfxDataStrc|BYTE"),
-    D2LUA_OV(7171, "D2Direct3D.Renderer.DrawShiftedImage", ::D2Direct3D::Renderer::d2lua_ov_7171, 4, "npnnnnn", "D2GfxDataStrc"),
-    D2LUA_OV(7172, "D2Direct3D.Renderer.DrawVerticalCropImage", ::D2Direct3D::Renderer::d2lua_ov_7172, 4, "vpnnnnn", "D2GfxDataStrc"),
-    D2LUA_OV(7173, "D2Direct3D.Renderer.RENDERER_D3D_ClipSpriteToRect", ::D2Direct3D::Renderer::d2lua_ov_7173, 4, "nppnnp", "D2RenderClipOutStrc|int|uint32_t"),
-    D2LUA_OV(7174, "D2Direct3D.Renderer.DrawClippedImage", ::D2Direct3D::Renderer::d2lua_ov_7174, 4, "vpnnpn", "D2GfxDataStrc|void"),
-    D2LUA_OV(7175, "D2Direct3D.Renderer.DrawShadow", ::D2Direct3D::Renderer::d2lua_ov_7175, 4, "vpnn", "D2GfxDataStrc"),
-    D2LUA_OV(7176, "D2Direct3D.Renderer.DrawImageFast", ::D2Direct3D::Renderer::d2lua_ov_7176, 4, "vpnnn", "D2GfxDataStrc"),
-    D2LUA_OV(7177, "D2Direct3D.Renderer.DebugFillBackBuffer", ::D2Direct3D::Renderer::d2lua_ov_7177, 4, "vnn", ""),
-    D2LUA_OV(7178, "D2Direct3D.Renderer.RENDERER_D3D_InitializeTexturePools", ::D2Direct3D::Renderer::d2lua_ov_7178, 4, "v", ""),
+    D2LUA_OV(7136, "D2Direct3D.Renderer.RENDERER_D3D_ReleaseTexturePools", ::D2Direct3D::Renderer::d2lua_ov_7136, 4, "v", ""),
+    D2LUA_OV(7137, "D2Direct3D.Renderer.D3D_PixelDataFreeCallback_ClearCacheNodes", ::D2Direct3D::Renderer::d2lua_ov_7137, 4, "vp", "int"),
+    D2LUA_OV(7138, "D2Direct3D.Renderer.RENDERER_D3D_ExtractSpriteInfo", ::D2Direct3D::Renderer::d2lua_ov_7138, 4, "npp", "D2GfxDataStrc|D2D3DSpriteInfoStrc"),
+    D2LUA_OV(7139, "D2Direct3D.Renderer.RENDERER_D3D_CalculateTextureSize", ::D2Direct3D::Renderer::d2lua_ov_7139, 4, "vp", "D2D3DSpriteInfoStrc"),
+    D2LUA_OV(7140, "D2Direct3D.Renderer.RENDERER_DIRECT3D_UploadTextureToCache", ::D2Direct3D::Renderer::d2lua_ov_7140, 4, "nppnn", "D2D3DSpriteInfoStrc|BYTE"),
+    D2LUA_OV(7141, "D2Direct3D.Renderer.RENDERER_D3D_DrawShadowQuad", ::D2Direct3D::Renderer::d2lua_ov_7141, 4, "vpnnn", "D2D3DSpriteInfoStrc"),
+    D2LUA_OV(7142, "D2Direct3D.Renderer.RENDERER_DIRECT3D_DrawPalettedQuad", ::D2Direct3D::Renderer::d2lua_ov_7142, 4, "vpnnnnnn", "D2D3DSpriteInfoStrc"),
+    D2LUA_OV(7143, "D2Direct3D.Renderer.SetDrawModeAndGetAlpha", ::D2Direct3D::Renderer::d2lua_ov_7143, 4, "nn", ""),
+    D2LUA_OV(7144, "D2Direct3D.Renderer.DrawPerspectiveImage", ::D2Direct3D::Renderer::d2lua_ov_7144, 4, "vpnnnnnp", "D2GfxDataStrc|BYTE"),
+    D2LUA_OV(7145, "D2Direct3D.Renderer.DrawImage", ::D2Direct3D::Renderer::d2lua_ov_7145, 4, "npnnnnp", "D2GfxDataStrc|BYTE"),
+    D2LUA_OV(7146, "D2Direct3D.Renderer.DrawShiftedImage", ::D2Direct3D::Renderer::d2lua_ov_7146, 4, "npnnnnn", "D2GfxDataStrc"),
+    D2LUA_OV(7147, "D2Direct3D.Renderer.DrawVerticalCropImage", ::D2Direct3D::Renderer::d2lua_ov_7147, 4, "vpnnnnn", "D2GfxDataStrc"),
+    D2LUA_OV(7148, "D2Direct3D.Renderer.RENDERER_D3D_ClipSpriteToRect", ::D2Direct3D::Renderer::d2lua_ov_7148, 4, "nppnnp", "D2RenderClipOutStrc|int|uint32_t"),
+    D2LUA_OV(7149, "D2Direct3D.Renderer.DrawClippedImage", ::D2Direct3D::Renderer::d2lua_ov_7149, 4, "vpnnpn", "D2GfxDataStrc|void"),
+    D2LUA_OV(7150, "D2Direct3D.Renderer.DrawShadow", ::D2Direct3D::Renderer::d2lua_ov_7150, 4, "vpnn", "D2GfxDataStrc"),
+    D2LUA_OV(7151, "D2Direct3D.Renderer.DrawImageFast", ::D2Direct3D::Renderer::d2lua_ov_7151, 4, "vpnnn", "D2GfxDataStrc"),
+    D2LUA_OV(7152, "D2Direct3D.Renderer.DebugFillBackBuffer", ::D2Direct3D::Renderer::d2lua_ov_7152, 4, "vnn", ""),
+    D2LUA_OV(7153, "D2Direct3D.Renderer.RENDERER_D3D_InitializeTexturePools", ::D2Direct3D::Renderer::d2lua_ov_7153, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Direct3D_Src_d3dSprite = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

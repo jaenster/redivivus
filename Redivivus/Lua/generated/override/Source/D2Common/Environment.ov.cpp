@@ -4,72 +4,72 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Environment { constexpr auto d2lua_ov_5804 = &DRLGENV_UpdateLightIntensity; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5805 = &DRLGENV_UpdateLightColor; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5806 = &DRLGENV_InitEnvironmentCycle; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5807 = &DRLGENV_AllocEnvironment; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5808 = &DRLGENV_FreeEnvironment; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5809 = &DRLGENV_UpdateEnvironmentCycle; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5810 = &DRLGENV_UpdatePeriodOfDay; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5811 = &DRLGENV_UpdateCycleIndex; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5812 = &DRLGENV_GetLightColorFromAct; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5813 = &DRLGENV_GetIntensityFromAct; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5814 = &DRLGENV_GetPeriodOfDayFromAct; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5815 = &DRLGENV_GetUnusedMember; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5816 = &DRLGENV_NextEnvCycle; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5817 = &DRLGENV_GetCycleIndexFromAct; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5818 = &DRLGENV_InitializeEnvironment; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5819 = &DRLGENV_GetCycleIndex_Ticks_EclipseFromAct; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5820 = &DRLGENV_GetStatistics; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5821 = &DRLGENV_GetTimeRateFromAct; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5822 = &DRLGENV_SetNextTimeRate; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5823 = &DRLGENV_TaintedSunBegin; }
-namespace D2Common::Environment { constexpr auto d2lua_ov_5824 = &DRLGENV_TaintedSunEnd; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5779 = &DRLGENV_UpdateLightIntensity; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5780 = &DRLGENV_UpdateLightColor; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5781 = &DRLGENV_InitEnvironmentCycle; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5782 = &DRLGENV_AllocEnvironment; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5783 = &DRLGENV_FreeEnvironment; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5784 = &DRLGENV_UpdateEnvironmentCycle; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5785 = &DRLGENV_UpdatePeriodOfDay; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5786 = &DRLGENV_UpdateCycleIndex; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5787 = &DRLGENV_GetLightColorFromAct; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5788 = &DRLGENV_GetIntensityFromAct; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5789 = &DRLGENV_GetPeriodOfDayFromAct; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5790 = &DRLGENV_GetUnusedMember; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5791 = &DRLGENV_NextEnvCycle; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5792 = &DRLGENV_GetCycleIndexFromAct; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5793 = &DRLGENV_InitializeEnvironment; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5794 = &DRLGENV_GetCycleIndex_Ticks_EclipseFromAct; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5795 = &DRLGENV_GetStatistics; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5796 = &DRLGENV_GetTimeRateFromAct; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5797 = &DRLGENV_SetNextTimeRate; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5798 = &DRLGENV_TaintedSunBegin; }
+namespace D2Common::Environment { constexpr auto d2lua_ov_5799 = &DRLGENV_TaintedSunEnd; }
 
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_UpdateLightIntensity", ::D2Common::Environment::d2lua_ov_5804, "vpnn");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_UpdateLightColor", ::D2Common::Environment::d2lua_ov_5805, "vnp");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_InitEnvironmentCycle", ::D2Common::Environment::d2lua_ov_5806, "vp");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_AllocEnvironment", ::D2Common::Environment::d2lua_ov_5807, "pp");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_FreeEnvironment", ::D2Common::Environment::d2lua_ov_5808, "vpp");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_UpdateEnvironmentCycle", ::D2Common::Environment::d2lua_ov_5809, "ppn");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_UpdatePeriodOfDay", ::D2Common::Environment::d2lua_ov_5810, "npp");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_UpdateCycleIndex", ::D2Common::Environment::d2lua_ov_5811, "npn");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetLightColorFromAct", ::D2Common::Environment::d2lua_ov_5812, "vpppp");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetIntensityFromAct", ::D2Common::Environment::d2lua_ov_5813, "np");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetPeriodOfDayFromAct", ::D2Common::Environment::d2lua_ov_5814, "npp");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetUnusedMember", ::D2Common::Environment::d2lua_ov_5815, "np");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_NextEnvCycle", ::D2Common::Environment::d2lua_ov_5816, "vpp");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetCycleIndexFromAct", ::D2Common::Environment::d2lua_ov_5817, "np");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_InitializeEnvironment", ::D2Common::Environment::d2lua_ov_5818, "vppnnn");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetCycleIndex_Ticks_EclipseFromAct", ::D2Common::Environment::d2lua_ov_5819, "vpppp");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetStatistics", ::D2Common::Environment::d2lua_ov_5820, "vppppp");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetTimeRateFromAct", ::D2Common::Environment::d2lua_ov_5821, "np");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_SetNextTimeRate", ::D2Common::Environment::d2lua_ov_5822, "vpp");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_TaintedSunBegin", ::D2Common::Environment::d2lua_ov_5823, "vp");
-D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_TaintedSunEnd", ::D2Common::Environment::d2lua_ov_5824, "vp");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_UpdateLightIntensity", ::D2Common::Environment::d2lua_ov_5779, "vpnn");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_UpdateLightColor", ::D2Common::Environment::d2lua_ov_5780, "vnp");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_InitEnvironmentCycle", ::D2Common::Environment::d2lua_ov_5781, "vp");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_AllocEnvironment", ::D2Common::Environment::d2lua_ov_5782, "pp");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_FreeEnvironment", ::D2Common::Environment::d2lua_ov_5783, "vpp");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_UpdateEnvironmentCycle", ::D2Common::Environment::d2lua_ov_5784, "ppn");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_UpdatePeriodOfDay", ::D2Common::Environment::d2lua_ov_5785, "npp");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_UpdateCycleIndex", ::D2Common::Environment::d2lua_ov_5786, "npn");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetLightColorFromAct", ::D2Common::Environment::d2lua_ov_5787, "vpppp");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetIntensityFromAct", ::D2Common::Environment::d2lua_ov_5788, "np");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetPeriodOfDayFromAct", ::D2Common::Environment::d2lua_ov_5789, "npp");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetUnusedMember", ::D2Common::Environment::d2lua_ov_5790, "np");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_NextEnvCycle", ::D2Common::Environment::d2lua_ov_5791, "vpp");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetCycleIndexFromAct", ::D2Common::Environment::d2lua_ov_5792, "np");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_InitializeEnvironment", ::D2Common::Environment::d2lua_ov_5793, "vppnnn");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetCycleIndex_Ticks_EclipseFromAct", ::D2Common::Environment::d2lua_ov_5794, "vpppp");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetStatistics", ::D2Common::Environment::d2lua_ov_5795, "vppppp");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_GetTimeRateFromAct", ::D2Common::Environment::d2lua_ov_5796, "np");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_SetNextTimeRate", ::D2Common::Environment::d2lua_ov_5797, "vpp");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_TaintedSunBegin", ::D2Common::Environment::d2lua_ov_5798, "vp");
+D2LUA_OV_CHECK("D2Common.Environment.DRLGENV_TaintedSunEnd", ::D2Common::Environment::d2lua_ov_5799, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5804, "D2Common.Environment.DRLGENV_UpdateLightIntensity", ::D2Common::Environment::d2lua_ov_5804, 6, "vpnn", "D2DrlgEnvironmentStrc"),
-    D2LUA_OV(5805, "D2Common.Environment.DRLGENV_UpdateLightColor", ::D2Common::Environment::d2lua_ov_5805, 6, "vnp", "D2DrlgEnvironmentStrc"),
-    D2LUA_OV(5806, "D2Common.Environment.DRLGENV_InitEnvironmentCycle", ::D2Common::Environment::d2lua_ov_5806, 6, "vp", "D2DrlgEnvironmentStrc"),
-    D2LUA_OV(5807, "D2Common.Environment.DRLGENV_AllocEnvironment", ::D2Common::Environment::d2lua_ov_5807, 6, "pp", "D2DrlgEnvironmentStrc|D2PoolManagerStrc"),
-    D2LUA_OV(5808, "D2Common.Environment.DRLGENV_FreeEnvironment", ::D2Common::Environment::d2lua_ov_5808, 6, "vpp", "D2PoolManagerStrc|D2DrlgEnvironmentStrc"),
-    D2LUA_OV(5809, "D2Common.Environment.DRLGENV_UpdateEnvironmentCycle", ::D2Common::Environment::d2lua_ov_5809, 6, "ppn", "D2DrlgEnvironmentStrc|D2DrlgEnvironmentStrc"),
-    D2LUA_OV(5810, "D2Common.Environment.DRLGENV_UpdatePeriodOfDay", ::D2Common::Environment::d2lua_ov_5810, 6, "npp", "D2DrlgActStrc|D2RoomStrc"),
-    D2LUA_OV(5811, "D2Common.Environment.DRLGENV_UpdateCycleIndex", ::D2Common::Environment::d2lua_ov_5811, 6, "npn", "D2DrlgActStrc"),
-    D2LUA_OV(5812, "D2Common.Environment.DRLGENV_GetLightColorFromAct", ::D2Common::Environment::d2lua_ov_5812, 6, "vpppp", "D2DrlgActStrc|uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(5813, "D2Common.Environment.DRLGENV_GetIntensityFromAct", ::D2Common::Environment::d2lua_ov_5813, 6, "np", "D2DrlgActStrc"),
-    D2LUA_OV(5814, "D2Common.Environment.DRLGENV_GetPeriodOfDayFromAct", ::D2Common::Environment::d2lua_ov_5814, 6, "npp", "D2DrlgActStrc|int32_t"),
-    D2LUA_OV(5815, "D2Common.Environment.DRLGENV_GetUnusedMember", ::D2Common::Environment::d2lua_ov_5815, 6, "np", "D2DrlgActStrc"),
-    D2LUA_OV(5816, "D2Common.Environment.DRLGENV_NextEnvCycle", ::D2Common::Environment::d2lua_ov_5816, 6, "vpp", "D2DrlgActStrc|D2RoomStrc"),
-    D2LUA_OV(5817, "D2Common.Environment.DRLGENV_GetCycleIndexFromAct", ::D2Common::Environment::d2lua_ov_5817, 6, "np", "D2DrlgActStrc"),
-    D2LUA_OV(5818, "D2Common.Environment.DRLGENV_InitializeEnvironment", ::D2Common::Environment::d2lua_ov_5818, 6, "vppnnn", "D2DrlgActStrc|D2RoomStrc"),
-    D2LUA_OV(5819, "D2Common.Environment.DRLGENV_GetCycleIndex_Ticks_EclipseFromAct", ::D2Common::Environment::d2lua_ov_5819, 6, "vpppp", "D2DrlgActStrc|int|int|BOOL"),
-    D2LUA_OV(5820, "D2Common.Environment.DRLGENV_GetStatistics", ::D2Common::Environment::d2lua_ov_5820, 6, "vppppp", "D2DrlgActStrc|float|float|float|int"),
-    D2LUA_OV(5821, "D2Common.Environment.DRLGENV_GetTimeRateFromAct", ::D2Common::Environment::d2lua_ov_5821, 6, "np", "D2DrlgActStrc"),
-    D2LUA_OV(5822, "D2Common.Environment.DRLGENV_SetNextTimeRate", ::D2Common::Environment::d2lua_ov_5822, 6, "vpp", "D2DrlgActStrc|D2RoomStrc"),
-    D2LUA_OV(5823, "D2Common.Environment.DRLGENV_TaintedSunBegin", ::D2Common::Environment::d2lua_ov_5823, 6, "vp", "D2DrlgActStrc"),
-    D2LUA_OV(5824, "D2Common.Environment.DRLGENV_TaintedSunEnd", ::D2Common::Environment::d2lua_ov_5824, 6, "vp", "D2DrlgActStrc"),
+    D2LUA_OV(5779, "D2Common.Environment.DRLGENV_UpdateLightIntensity", ::D2Common::Environment::d2lua_ov_5779, 6, "vpnn", "D2DrlgEnvironmentStrc"),
+    D2LUA_OV(5780, "D2Common.Environment.DRLGENV_UpdateLightColor", ::D2Common::Environment::d2lua_ov_5780, 6, "vnp", "D2DrlgEnvironmentStrc"),
+    D2LUA_OV(5781, "D2Common.Environment.DRLGENV_InitEnvironmentCycle", ::D2Common::Environment::d2lua_ov_5781, 6, "vp", "D2DrlgEnvironmentStrc"),
+    D2LUA_OV(5782, "D2Common.Environment.DRLGENV_AllocEnvironment", ::D2Common::Environment::d2lua_ov_5782, 6, "pp", "D2DrlgEnvironmentStrc|D2PoolManagerStrc"),
+    D2LUA_OV(5783, "D2Common.Environment.DRLGENV_FreeEnvironment", ::D2Common::Environment::d2lua_ov_5783, 6, "vpp", "D2PoolManagerStrc|D2DrlgEnvironmentStrc"),
+    D2LUA_OV(5784, "D2Common.Environment.DRLGENV_UpdateEnvironmentCycle", ::D2Common::Environment::d2lua_ov_5784, 6, "ppn", "D2DrlgEnvironmentStrc|D2DrlgEnvironmentStrc"),
+    D2LUA_OV(5785, "D2Common.Environment.DRLGENV_UpdatePeriodOfDay", ::D2Common::Environment::d2lua_ov_5785, 6, "npp", "D2DrlgActStrc|D2RoomStrc"),
+    D2LUA_OV(5786, "D2Common.Environment.DRLGENV_UpdateCycleIndex", ::D2Common::Environment::d2lua_ov_5786, 6, "npn", "D2DrlgActStrc"),
+    D2LUA_OV(5787, "D2Common.Environment.DRLGENV_GetLightColorFromAct", ::D2Common::Environment::d2lua_ov_5787, 6, "vpppp", "D2DrlgActStrc|uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(5788, "D2Common.Environment.DRLGENV_GetIntensityFromAct", ::D2Common::Environment::d2lua_ov_5788, 6, "np", "D2DrlgActStrc"),
+    D2LUA_OV(5789, "D2Common.Environment.DRLGENV_GetPeriodOfDayFromAct", ::D2Common::Environment::d2lua_ov_5789, 6, "npp", "D2DrlgActStrc|int32_t"),
+    D2LUA_OV(5790, "D2Common.Environment.DRLGENV_GetUnusedMember", ::D2Common::Environment::d2lua_ov_5790, 6, "np", "D2DrlgActStrc"),
+    D2LUA_OV(5791, "D2Common.Environment.DRLGENV_NextEnvCycle", ::D2Common::Environment::d2lua_ov_5791, 6, "vpp", "D2DrlgActStrc|D2RoomStrc"),
+    D2LUA_OV(5792, "D2Common.Environment.DRLGENV_GetCycleIndexFromAct", ::D2Common::Environment::d2lua_ov_5792, 6, "np", "D2DrlgActStrc"),
+    D2LUA_OV(5793, "D2Common.Environment.DRLGENV_InitializeEnvironment", ::D2Common::Environment::d2lua_ov_5793, 6, "vppnnn", "D2DrlgActStrc|D2RoomStrc"),
+    D2LUA_OV(5794, "D2Common.Environment.DRLGENV_GetCycleIndex_Ticks_EclipseFromAct", ::D2Common::Environment::d2lua_ov_5794, 6, "vpppp", "D2DrlgActStrc|int|int|BOOL"),
+    D2LUA_OV(5795, "D2Common.Environment.DRLGENV_GetStatistics", ::D2Common::Environment::d2lua_ov_5795, 6, "vppppp", "D2DrlgActStrc|float|float|float|int"),
+    D2LUA_OV(5796, "D2Common.Environment.DRLGENV_GetTimeRateFromAct", ::D2Common::Environment::d2lua_ov_5796, 6, "np", "D2DrlgActStrc"),
+    D2LUA_OV(5797, "D2Common.Environment.DRLGENV_SetNextTimeRate", ::D2Common::Environment::d2lua_ov_5797, 6, "vpp", "D2DrlgActStrc|D2RoomStrc"),
+    D2LUA_OV(5798, "D2Common.Environment.DRLGENV_TaintedSunBegin", ::D2Common::Environment::d2lua_ov_5798, 6, "vp", "D2DrlgActStrc"),
+    D2LUA_OV(5799, "D2Common.Environment.DRLGENV_TaintedSunEnd", ::D2Common::Environment::d2lua_ov_5799, 6, "vp", "D2DrlgActStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Environment = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,162 +4,176 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-constexpr auto d2lua_ov_702 = static_cast<void (TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::*)(int32_t *, int32_t)>(&TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::SyncEnterLock);
-constexpr auto d2lua_ov_703 = static_cast<TSLink<::CELLIST>* (TSLink<CELLIST>::*)(intptr_t)>(&TSLink<CELLIST>::NextLink);
-constexpr auto d2lua_ov_704 = static_cast<TSLink<::CELLIST>* (__thiscall *)(TSLink<::CELLIST>*, intptr_t)>(&NextLink_Unreferenced);
-constexpr auto d2lua_ov_705 = &TSLink<CELLIST>::LINKEDLIST_UnlinkSelf_Unref_00601c70;
-constexpr auto d2lua_ov_706 = static_cast<int32_t (TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::*)(int32_t)>(&TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::IsForWriting);
-constexpr auto d2lua_ov_707 = static_cast<TSExplicitList<::CELLIST, -572662307>* (TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::OperatorIndex);
-constexpr auto d2lua_ov_708 = static_cast<TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * (TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Unreferenced_00601cf0);
-constexpr auto d2lua_ov_709 = static_cast<uint32_t (TSHashTable<CELLIST, HASHKEY_NONE>::*)(uint32_t)>(&TSHashTable<CELLIST, HASHKEY_NONE>::ComputeSlot);
-constexpr auto d2lua_ov_710 = &NextLink_Unreferenced2;
-constexpr auto d2lua_ov_711 = static_cast<uint32_t (TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::CalcChunkSize);
-constexpr auto d2lua_ov_712 = static_cast<void (TSExplicitList<CELLIST, -572662307>::*)(TSExplicitList<::CELLIST, -572662307>*)>(&TSExplicitList<CELLIST, -572662307>::Assign);
-constexpr auto d2lua_ov_713 = static_cast<void (TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::*)(int32_t)>(&TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::Unlock);
-constexpr auto d2lua_ov_714 = static_cast<TSLink<::CELLIST>* (TSExplicitList<CELLIST, -572662307>::*)(::CELLIST *)>(&TSExplicitList<CELLIST, -572662307>::Link);
-constexpr auto d2lua_ov_715 = &TSExplicitList<CELLIST, -572662307>::LINKEDLIST_UnlinkSelf_Unref_00602140;
-constexpr auto d2lua_ov_716 = static_cast<void (TSHashTable<CELLIST, HASHKEY_NONE>::*)(::CELLIST *)>(&TSHashTable<CELLIST, HASHKEY_NONE>::Unlink);
-constexpr auto d2lua_ov_717 = static_cast<::CELLIST * (TSExplicitList<CELLIST, -572662307>::*)(::CELLIST *)>(&TSExplicitList<CELLIST, -572662307>::RawNext);
-constexpr auto d2lua_ov_718 = static_cast<TSLink<::CELLIST>* (__thiscall *)(TSExplicitList<::CELLIST, -572662307>*, ::CELLIST *)>(&Link_Unreferenced);
-constexpr auto d2lua_ov_719 = static_cast<void (TSExplicitList<CELLIST, -572662307>::*)(::CELLIST *)>(&TSExplicitList<CELLIST, -572662307>::UnlinkNode);
-constexpr auto d2lua_ov_720 = static_cast<void (TSExplicitList<CELLIST, -572662307>::*)(int32_t)>(&TSExplicitList<CELLIST, -572662307>::SetLinkOffset);
-constexpr auto d2lua_ov_721 = static_cast<::CELLIST * (TSExplicitList<CELLIST, -572662307>::*)(::CELLIST *)>(&TSExplicitList<CELLIST, -572662307>::Next);
-constexpr auto d2lua_ov_722 = static_cast<void (__thiscall *)(TSExplicitList<::CELLIST, -572662307>*, int32_t)>(&SetLinkOffset_Unreferenced);
-constexpr auto d2lua_ov_723 = static_cast<TSExplicitList<::CELLIST, -572662307>* (TSExplicitList<CELLIST, -572662307>::*)(TSExplicitList<::CELLIST, -572662307>*)>(&TSExplicitList<CELLIST, -572662307>::CopyConstructor);
-constexpr auto d2lua_ov_724 = static_cast<void (TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::*)(int32_t)>(&TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::SyncLeaveLock);
-constexpr auto d2lua_ov_725 = static_cast<void (TSHashObject<CELLIST, HASHKEY_NONE>::*)()>(&TSHashObject<CELLIST, HASHKEY_NONE>::Destructor);
-constexpr auto d2lua_ov_726 = static_cast<void (TSExplicitList<CELLIST, -572662307>::*)(::CELLIST *, uint32_t, ::CELLIST *)>(&TSExplicitList<CELLIST, -572662307>::LinkNode);
-constexpr auto d2lua_ov_727 = static_cast<void (__thiscall *)(TSExplicitList<::CELLIST, -572662307>*, ::CELLIST *)>(&UnlinkNode_Unreferenced);
-constexpr auto d2lua_ov_728 = static_cast<void (TSHashTable<CELLIST, HASHKEY_NONE>::*)(::CELLIST *)>(&TSHashTable<CELLIST, HASHKEY_NONE>::Delete);
-constexpr auto d2lua_ov_729 = static_cast<void (TSExplicitList<CELLIST, -572662307>::*)()>(&TSExplicitList<CELLIST, -572662307>::UnlinkAll);
-constexpr auto d2lua_ov_730 = static_cast<void (TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::*)()>(&TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::UnlinkAll);
-constexpr auto d2lua_ov_731 = static_cast<void (TSExplicitList<CELLIST, -572662307>::*)(int32_t)>(&TSExplicitList<CELLIST, -572662307>::ChangeLinkOffset);
-constexpr auto d2lua_ov_732 = &TSExplicitList<CELLIST, -572662307>::Unreferenced_00602730;
-constexpr auto d2lua_ov_733 = &TSExplicitList<CELLIST, -572662307>::Unreferenced_00602750;
-constexpr auto d2lua_ov_734 = &TSExplicitList<CELLIST, -572662307>::LINKEDLIST_UnlinkSelf_Unref_00602760;
-constexpr auto d2lua_ov_735 = static_cast<void (TSExportTableSimple<CELLIST, HCELLIST__*, 0>::*)(::CELLIST *)>(&TSExportTableSimple<CELLIST, HCELLIST__*, 0>::Delete);
-constexpr auto d2lua_ov_736 = static_cast<void (TSHashTable<CELLIST, HASHKEY_NONE>::*)(int32_t)>(&TSHashTable<CELLIST, HASHKEY_NONE>::InternalClear);
-constexpr auto d2lua_ov_737 = static_cast<void (__thiscall *)(TSExplicitList<::CELLIST, -572662307>*)>(&Destructor_Unreferenced);
-constexpr auto d2lua_ov_738 = static_cast<void (TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::*)()>(&TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Destructor);
-constexpr auto d2lua_ov_739 = static_cast<TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* (TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::*)()>(&TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Constructor);
-constexpr auto d2lua_ov_740 = static_cast<void (TSExplicitList<CELLIST, -572662307>::*)()>(&TSExplicitList<CELLIST, -572662307>::Unreferenced_00602950);
-constexpr auto d2lua_ov_741 = static_cast<void (TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::*)(::CELLIST *, int32_t)>(&TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::DeleteUnlock);
-constexpr auto d2lua_ov_742 = static_cast<void (TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::*)()>(&TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Clear);
-constexpr auto d2lua_ov_743 = static_cast<TSHashTable<::CELLIST, HASHKEY_NONE>* (TSHashTable<CELLIST, HASHKEY_NONE>::*)()>(&TSHashTable<CELLIST, HASHKEY_NONE>::Constructor);
-constexpr auto d2lua_ov_744 = static_cast<void (TSHashTable<CELLIST, HASHKEY_NONE>::*)()>(&TSHashTable<CELLIST, HASHKEY_NONE>::GrowListArray);
-constexpr auto d2lua_ov_745 = static_cast<void (TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::*)()>(&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDestroy);
-constexpr auto d2lua_ov_746 = static_cast<TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* (TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::*)()>(&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Constructor);
-constexpr auto d2lua_ov_747 = static_cast<uint8_t (TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::*)()>(&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Unreferenced_00603ed0);
-constexpr auto d2lua_ov_748 = static_cast<uint32_t (TSGrowableArray<CELLIST>::*)(uint32_t)>(&TSGrowableArray<CELLIST>::CalcChunkSize);
-constexpr auto d2lua_ov_749 = static_cast<void (TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::*)(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>*)>(&TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Assign);
-constexpr auto d2lua_ov_750 = &TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Unreferenced_00603f70;
-constexpr auto d2lua_ov_751 = static_cast<TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* (TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::*)(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>*)>(&TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::CopyConstructor);
-constexpr auto d2lua_ov_752 = static_cast<void (TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::*)(TSHashObjectChunk<::CELLIST, HASHKEY_NONE>*, uint32_t, TSHashObjectChunk<::CELLIST, HASHKEY_NONE>*)>(&TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::LinkNode);
+constexpr auto d2lua_ov_691 = static_cast<void (TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::*)(int32_t *, int32_t)>(&TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::SyncEnterLock);
+constexpr auto d2lua_ov_692 = static_cast<TSLink<::CELLIST>* (TSLink<CELLIST>::*)(intptr_t)>(&TSLink<CELLIST>::NextLink);
+constexpr auto d2lua_ov_693 = static_cast<TSLink<::CELLIST>* (__thiscall *)(TSLink<::CELLIST>*, intptr_t)>(&NextLink_Unreferenced);
+constexpr auto d2lua_ov_694 = &TSLink<CELLIST>::LINKEDLIST_UnlinkSelf_Unref_00601c70;
+constexpr auto d2lua_ov_695 = static_cast<int32_t (TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::*)(int32_t)>(&TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::IsForWriting);
+constexpr auto d2lua_ov_696 = static_cast<TSExplicitList<::CELLIST, -572662307>* (TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::OperatorIndex);
+constexpr auto d2lua_ov_697 = static_cast<TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * (TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Unreferenced_00601cf0);
+constexpr auto d2lua_ov_698 = static_cast<uint32_t (TSHashTable<CELLIST, HASHKEY_NONE>::*)(uint32_t)>(&TSHashTable<CELLIST, HASHKEY_NONE>::ComputeSlot);
+constexpr auto d2lua_ov_699 = &NextLink_Unreferenced2;
+constexpr auto d2lua_ov_700 = static_cast<uint32_t (TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::CalcChunkSize);
+constexpr auto d2lua_ov_701 = static_cast<void (TSExplicitList<CELLIST, -572662307>::*)(TSExplicitList<::CELLIST, -572662307>*)>(&TSExplicitList<CELLIST, -572662307>::Assign);
+constexpr auto d2lua_ov_702 = static_cast<void (TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::*)(int32_t)>(&TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::Unlock);
+constexpr auto d2lua_ov_703 = static_cast<TSLink<::CELLIST>* (TSExplicitList<CELLIST, -572662307>::*)(::CELLIST *)>(&TSExplicitList<CELLIST, -572662307>::Link);
+constexpr auto d2lua_ov_704 = &TSExplicitList<CELLIST, -572662307>::LINKEDLIST_UnlinkSelf_Unref_00602140;
+constexpr auto d2lua_ov_705 = static_cast<void (TSHashTable<CELLIST, HASHKEY_NONE>::*)(::CELLIST *)>(&TSHashTable<CELLIST, HASHKEY_NONE>::Unlink);
+constexpr auto d2lua_ov_706 = static_cast<::CELLIST * (TSExplicitList<CELLIST, -572662307>::*)(::CELLIST *)>(&TSExplicitList<CELLIST, -572662307>::RawNext);
+constexpr auto d2lua_ov_707 = static_cast<TSLink<::CELLIST>* (__thiscall *)(TSExplicitList<::CELLIST, -572662307>*, ::CELLIST *)>(&Link_Unreferenced);
+constexpr auto d2lua_ov_708 = static_cast<void (TSExplicitList<CELLIST, -572662307>::*)(::CELLIST *)>(&TSExplicitList<CELLIST, -572662307>::UnlinkNode);
+constexpr auto d2lua_ov_709 = static_cast<void (TSExplicitList<CELLIST, -572662307>::*)(int32_t)>(&TSExplicitList<CELLIST, -572662307>::SetLinkOffset);
+constexpr auto d2lua_ov_710 = static_cast<::CELLIST * (TSExplicitList<CELLIST, -572662307>::*)(::CELLIST *)>(&TSExplicitList<CELLIST, -572662307>::Next);
+constexpr auto d2lua_ov_711 = static_cast<void (__thiscall *)(TSExplicitList<::CELLIST, -572662307>*, int32_t)>(&SetLinkOffset_Unreferenced);
+constexpr auto d2lua_ov_712 = static_cast<TSExplicitList<::CELLIST, -572662307>* (TSExplicitList<CELLIST, -572662307>::*)(TSExplicitList<::CELLIST, -572662307>*)>(&TSExplicitList<CELLIST, -572662307>::CopyConstructor);
+constexpr auto d2lua_ov_713 = static_cast<void (TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::*)(int32_t)>(&TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::SyncLeaveLock);
+constexpr auto d2lua_ov_714 = static_cast<void (TSHashObject<CELLIST, HASHKEY_NONE>::*)()>(&TSHashObject<CELLIST, HASHKEY_NONE>::Destructor);
+constexpr auto d2lua_ov_715 = static_cast<void (TSExplicitList<CELLIST, -572662307>::*)(::CELLIST *, uint32_t, ::CELLIST *)>(&TSExplicitList<CELLIST, -572662307>::LinkNode);
+constexpr auto d2lua_ov_716 = static_cast<void (__thiscall *)(TSExplicitList<::CELLIST, -572662307>*, ::CELLIST *)>(&UnlinkNode_Unreferenced);
+constexpr auto d2lua_ov_717 = static_cast<void (TSHashTable<CELLIST, HASHKEY_NONE>::*)(::CELLIST *)>(&TSHashTable<CELLIST, HASHKEY_NONE>::Delete);
+constexpr auto d2lua_ov_718 = static_cast<void (TSExplicitList<CELLIST, -572662307>::*)()>(&TSExplicitList<CELLIST, -572662307>::UnlinkAll);
+constexpr auto d2lua_ov_719 = static_cast<void (TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::*)()>(&TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::UnlinkAll);
+constexpr auto d2lua_ov_720 = static_cast<void (TSExplicitList<CELLIST, -572662307>::*)(int32_t)>(&TSExplicitList<CELLIST, -572662307>::ChangeLinkOffset);
+constexpr auto d2lua_ov_721 = &TSExplicitList<CELLIST, -572662307>::Unreferenced_00602730;
+constexpr auto d2lua_ov_722 = &TSExplicitList<CELLIST, -572662307>::Unreferenced_00602750;
+constexpr auto d2lua_ov_723 = &TSExplicitList<CELLIST, -572662307>::LINKEDLIST_UnlinkSelf_Unref_00602760;
+constexpr auto d2lua_ov_724 = static_cast<void (TSExportTableSimple<CELLIST, HCELLIST__*, 0>::*)(::CELLIST *)>(&TSExportTableSimple<CELLIST, HCELLIST__*, 0>::Delete);
+constexpr auto d2lua_ov_725 = static_cast<void (TSHashTable<CELLIST, HASHKEY_NONE>::*)(int32_t)>(&TSHashTable<CELLIST, HASHKEY_NONE>::InternalClear);
+constexpr auto d2lua_ov_726 = static_cast<void (__thiscall *)(TSExplicitList<::CELLIST, -572662307>*)>(&Destructor_Unreferenced);
+constexpr auto d2lua_ov_727 = static_cast<void (TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::*)()>(&TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Destructor);
+constexpr auto d2lua_ov_728 = static_cast<TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* (TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::*)()>(&TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Constructor);
+constexpr auto d2lua_ov_729 = static_cast<void (TSExplicitList<CELLIST, -572662307>::*)()>(&TSExplicitList<CELLIST, -572662307>::Unreferenced_00602950);
+constexpr auto d2lua_ov_730 = static_cast<void (TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::*)(::CELLIST *, int32_t)>(&TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::DeleteUnlock);
+constexpr auto d2lua_ov_731 = static_cast<void (TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::*)()>(&TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Clear);
+constexpr auto d2lua_ov_732 = static_cast<void (TSHashTable<CELLIST, HASHKEY_NONE>::*)()>(&TSHashTable<CELLIST, HASHKEY_NONE>::GrowListArray);
+constexpr auto d2lua_ov_733 = static_cast<void (TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::*)()>(&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDestroy);
+constexpr auto d2lua_ov_734 = static_cast<uint8_t (TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::*)()>(&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Unreferenced_00603ed0);
+constexpr auto d2lua_ov_735 = static_cast<uint32_t (TSGrowableArray<CELLIST>::*)(uint32_t)>(&TSGrowableArray<CELLIST>::CalcChunkSize);
+constexpr auto d2lua_ov_736 = static_cast<void (TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::*)(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>*)>(&TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Assign);
+constexpr auto d2lua_ov_737 = &TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Unreferenced_00603f70;
+constexpr auto d2lua_ov_738 = static_cast<TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* (TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::*)(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>*)>(&TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::CopyConstructor);
+constexpr auto d2lua_ov_739 = static_cast<void (TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::*)(TSHashObjectChunk<::CELLIST, HASHKEY_NONE>*, uint32_t, TSHashObjectChunk<::CELLIST, HASHKEY_NONE>*)>(&TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::LinkNode);
+struct D2LuaOvProbe_D2CMP_Src_stpl_CELLIST_691 : D2LuaOv::ClassOf<decltype(::d2lua_ov_691)> {
+    virtual void D2LuaOvKey();
+};
+void D2LuaOvProbe_D2CMP_Src_stpl_CELLIST_691::D2LuaOvKey() {}
+extern const void* const d2lua_ovvt_691[] __asm__(D2LUA_OV_SYMBOL("_ZTV39D2LuaOvProbe_D2CMP_Src_stpl_CELLIST_691"));
+struct D2LuaOvProbe_D2CMP_Src_stpl_CELLIST_698 : D2LuaOv::ClassOf<decltype(::d2lua_ov_698)> {
+    virtual void D2LuaOvKey();
+};
+void D2LuaOvProbe_D2CMP_Src_stpl_CELLIST_698::D2LuaOvKey() {}
+extern const void* const d2lua_ovvt_698[] __asm__(D2LUA_OV_SYMBOL("_ZTV39D2LuaOvProbe_D2CMP_Src_stpl_CELLIST_698"));
+struct D2LuaOvProbe_D2CMP_Src_stpl_CELLIST_724 : D2LuaOv::ClassOf<decltype(::d2lua_ov_724)> {
+    virtual void D2LuaOvKey();
+};
+void D2LuaOvProbe_D2CMP_Src_stpl_CELLIST_724::D2LuaOvKey() {}
+extern const void* const d2lua_ovvt_724[] __asm__(D2LUA_OV_SYMBOL("_ZTV39D2LuaOvProbe_D2CMP_Src_stpl_CELLIST_724"));
+struct D2LuaOvProbe_D2CMP_Src_stpl_CELLIST_733 : D2LuaOv::ClassOf<decltype(::d2lua_ov_733)> {
+    virtual void D2LuaOvKey();
+};
+void D2LuaOvProbe_D2CMP_Src_stpl_CELLIST_733::D2LuaOvKey() {}
+extern const void* const d2lua_ovvt_733[] __asm__(D2LUA_OV_SYMBOL("_ZTV39D2LuaOvProbe_D2CMP_Src_stpl_CELLIST_733"));
 
-D2LUA_OV_CHECK("D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.SyncEnterLock", ::d2lua_ov_702, "vppn");
-D2LUA_OV_CHECK("D2CMP.TSLink_CELLIST.NextLink", ::d2lua_ov_703, "ppn");
-D2LUA_OV_CHECK("D2CMP.NextLink_Unreferenced", ::d2lua_ov_704, "ppn");
-D2LUA_OV_CHECK("D2CMP.TSLink_CELLIST.LINKEDLIST_UnlinkSelf_Unref_00601c70", ::d2lua_ov_705, "vp");
-D2LUA_OV_CHECK("D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.IsForWriting", ::d2lua_ov_706, "npn");
-D2LUA_OV_CHECK("D2CMP.TSGrowableArray_TSExplicitList_CELLIST_572662307.OperatorIndex", ::d2lua_ov_707, "ppn");
-D2LUA_OV_CHECK("D2CMP.TSGrowableArray_TSExplicitList_CELLIST_572662307.Unreferenced_00601cf0", ::d2lua_ov_708, "pp");
-D2LUA_OV_CHECK("D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.ComputeSlot", ::d2lua_ov_709, "npn");
-D2LUA_OV_CHECK("D2CMP.NextLink_Unreferenced2", ::d2lua_ov_710, "ppn");
-D2LUA_OV_CHECK("D2CMP.TSGrowableArray_TSExplicitList_CELLIST_572662307.CalcChunkSize", ::d2lua_ov_711, "npn");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.Assign", ::d2lua_ov_712, "vpp");
-D2LUA_OV_CHECK("D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.Unlock", ::d2lua_ov_713, "vpn");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.Link", ::d2lua_ov_714, "ppp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.LINKEDLIST_UnlinkSelf_Unref_00602140", ::d2lua_ov_715, "vp");
-D2LUA_OV_CHECK("D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.Unlink", ::d2lua_ov_716, "vpp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.RawNext", ::d2lua_ov_717, "ppp");
-D2LUA_OV_CHECK("D2CMP.Link_Unreferenced", ::d2lua_ov_718, "ppp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.UnlinkNode", ::d2lua_ov_719, "vpp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.SetLinkOffset", ::d2lua_ov_720, "vpn");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.Next", ::d2lua_ov_721, "ppp");
-D2LUA_OV_CHECK("D2CMP.SetLinkOffset_Unreferenced", ::d2lua_ov_722, "vpn");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.CopyConstructor", ::d2lua_ov_723, "ppp");
-D2LUA_OV_CHECK("D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.SyncLeaveLock", ::d2lua_ov_724, "vpn");
-D2LUA_OV_CHECK("D2CMP.TSHashObject_CELLIST_HASHKEY_NONE.Destructor", ::d2lua_ov_725, "vp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.LinkNode", ::d2lua_ov_726, "vppnp");
-D2LUA_OV_CHECK("D2CMP.UnlinkNode_Unreferenced", ::d2lua_ov_727, "vpp");
-D2LUA_OV_CHECK("D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.Delete", ::d2lua_ov_728, "vpp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.UnlinkAll", ::d2lua_ov_729, "vp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.UnlinkAll", ::d2lua_ov_730, "vp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.ChangeLinkOffset", ::d2lua_ov_731, "vpn");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.Unreferenced_00602730", ::d2lua_ov_732, "pp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.Unreferenced_00602750", ::d2lua_ov_733, "pp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.LINKEDLIST_UnlinkSelf_Unref_00602760", ::d2lua_ov_734, "vp");
-D2LUA_OV_CHECK("D2CMP.TSExportTableSimple_CELLIST_HCELLIST___0.Delete", ::d2lua_ov_735, "vpp");
-D2LUA_OV_CHECK("D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.InternalClear", ::d2lua_ov_736, "vpn");
-D2LUA_OV_CHECK("D2CMP.Destructor_Unreferenced_00602890", ::d2lua_ov_737, "vp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Destructor", ::d2lua_ov_738, "vp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Constructor", ::d2lua_ov_739, "pp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.Unreferenced_00602950", ::d2lua_ov_740, "vp");
-D2LUA_OV_CHECK("D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.DeleteUnlock", ::d2lua_ov_741, "vppn");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Clear", ::d2lua_ov_742, "vp");
-D2LUA_OV_CHECK("D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.Constructor", ::d2lua_ov_743, "pp");
-D2LUA_OV_CHECK("D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.GrowListArray", ::d2lua_ov_744, "vp");
-D2LUA_OV_CHECK("D2CMP.TSHashTableReuse_CELLIST_HASHKEY_NONE_0.InternalDestroy", ::d2lua_ov_745, "vp");
-D2LUA_OV_CHECK("D2CMP.TSHashTableReuse_CELLIST_HASHKEY_NONE_0.Constructor", ::d2lua_ov_746, "pp");
-D2LUA_OV_CHECK("D2CMP.TSHashTableReuse_CELLIST_HASHKEY_NONE_0.Unreferenced_00603ed0", ::d2lua_ov_747, "np");
-D2LUA_OV_CHECK("D2CMP.TSGrowableArray_CELLIST.CalcChunkSize", ::d2lua_ov_748, "npn");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Assign", ::d2lua_ov_749, "vpp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Unreferenced_00603f70", ::d2lua_ov_750, "ppnn");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.CopyConstructor", ::d2lua_ov_751, "ppp");
-D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.LinkNode", ::d2lua_ov_752, "vppnp");
+D2LUA_OV_CHECK("D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.SyncEnterLock", ::d2lua_ov_691, "vppn");
+D2LUA_OV_CHECK("D2CMP.TSLink_CELLIST.NextLink", ::d2lua_ov_692, "ppn");
+D2LUA_OV_CHECK("D2CMP.NextLink_Unreferenced", ::d2lua_ov_693, "ppn");
+D2LUA_OV_CHECK("D2CMP.TSLink_CELLIST.LINKEDLIST_UnlinkSelf_Unref_00601c70", ::d2lua_ov_694, "vp");
+D2LUA_OV_CHECK("D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.IsForWriting", ::d2lua_ov_695, "npn");
+D2LUA_OV_CHECK("D2CMP.TSGrowableArray_TSExplicitList_CELLIST_572662307.OperatorIndex", ::d2lua_ov_696, "ppn");
+D2LUA_OV_CHECK("D2CMP.TSGrowableArray_TSExplicitList_CELLIST_572662307.Unreferenced_00601cf0", ::d2lua_ov_697, "pp");
+D2LUA_OV_CHECK("D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.ComputeSlot", ::d2lua_ov_698, "npn");
+D2LUA_OV_CHECK("D2CMP.NextLink_Unreferenced2", ::d2lua_ov_699, "ppn");
+D2LUA_OV_CHECK("D2CMP.TSGrowableArray_TSExplicitList_CELLIST_572662307.CalcChunkSize", ::d2lua_ov_700, "npn");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.Assign", ::d2lua_ov_701, "vpp");
+D2LUA_OV_CHECK("D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.Unlock", ::d2lua_ov_702, "vpn");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.Link", ::d2lua_ov_703, "ppp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.LINKEDLIST_UnlinkSelf_Unref_00602140", ::d2lua_ov_704, "vp");
+D2LUA_OV_CHECK("D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.Unlink", ::d2lua_ov_705, "vpp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.RawNext", ::d2lua_ov_706, "ppp");
+D2LUA_OV_CHECK("D2CMP.Link_Unreferenced", ::d2lua_ov_707, "ppp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.UnlinkNode", ::d2lua_ov_708, "vpp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.SetLinkOffset", ::d2lua_ov_709, "vpn");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.Next", ::d2lua_ov_710, "ppp");
+D2LUA_OV_CHECK("D2CMP.SetLinkOffset_Unreferenced", ::d2lua_ov_711, "vpn");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.CopyConstructor", ::d2lua_ov_712, "ppp");
+D2LUA_OV_CHECK("D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.SyncLeaveLock", ::d2lua_ov_713, "vpn");
+D2LUA_OV_CHECK("D2CMP.TSHashObject_CELLIST_HASHKEY_NONE.Destructor", ::d2lua_ov_714, "vp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.LinkNode", ::d2lua_ov_715, "vppnp");
+D2LUA_OV_CHECK("D2CMP.UnlinkNode_Unreferenced", ::d2lua_ov_716, "vpp");
+D2LUA_OV_CHECK("D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.Delete", ::d2lua_ov_717, "vpp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.UnlinkAll", ::d2lua_ov_718, "vp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.UnlinkAll", ::d2lua_ov_719, "vp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.ChangeLinkOffset", ::d2lua_ov_720, "vpn");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.Unreferenced_00602730", ::d2lua_ov_721, "pp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.Unreferenced_00602750", ::d2lua_ov_722, "pp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.LINKEDLIST_UnlinkSelf_Unref_00602760", ::d2lua_ov_723, "vp");
+D2LUA_OV_CHECK("D2CMP.TSExportTableSimple_CELLIST_HCELLIST___0.Delete", ::d2lua_ov_724, "vpp");
+D2LUA_OV_CHECK("D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.InternalClear", ::d2lua_ov_725, "vpn");
+D2LUA_OV_CHECK("D2CMP.Destructor_Unreferenced_00602890", ::d2lua_ov_726, "vp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Destructor", ::d2lua_ov_727, "vp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Constructor", ::d2lua_ov_728, "pp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_CELLIST_572662307.Unreferenced_00602950", ::d2lua_ov_729, "vp");
+D2LUA_OV_CHECK("D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.DeleteUnlock", ::d2lua_ov_730, "vppn");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Clear", ::d2lua_ov_731, "vp");
+D2LUA_OV_CHECK("D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.GrowListArray", ::d2lua_ov_732, "vp");
+D2LUA_OV_CHECK("D2CMP.TSHashTableReuse_CELLIST_HASHKEY_NONE_0.InternalDestroy", ::d2lua_ov_733, "vp");
+D2LUA_OV_CHECK("D2CMP.TSHashTableReuse_CELLIST_HASHKEY_NONE_0.Unreferenced_00603ed0", ::d2lua_ov_734, "np");
+D2LUA_OV_CHECK("D2CMP.TSGrowableArray_CELLIST.CalcChunkSize", ::d2lua_ov_735, "npn");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Assign", ::d2lua_ov_736, "vpp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Unreferenced_00603f70", ::d2lua_ov_737, "ppnn");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.CopyConstructor", ::d2lua_ov_738, "ppp");
+D2LUA_OV_CHECK("D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.LinkNode", ::d2lua_ov_739, "vppnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(702, "D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.SyncEnterLock", ::d2lua_ov_702, 6, "vppn", "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0|int32_t"),
-    D2LUA_OV(703, "D2CMP.TSLink_CELLIST.NextLink", ::d2lua_ov_703, 6, "ppn", "TSLink_CELLIST|TSLink_CELLIST"),
-    D2LUA_OV(704, "D2CMP.NextLink_Unreferenced", ::d2lua_ov_704, 6, "ppn", "TSLink_CELLIST|TSLink_CELLIST"),
-    D2LUA_OV(705, "D2CMP.TSLink_CELLIST.LINKEDLIST_UnlinkSelf_Unref_00601c70", ::d2lua_ov_705, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(706, "D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.IsForWriting", ::d2lua_ov_706, 6, "npn", "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"),
-    D2LUA_OV(707, "D2CMP.TSGrowableArray_TSExplicitList_CELLIST_572662307.OperatorIndex", ::d2lua_ov_707, 6, "ppn", "TSExplicitList_CELLIST_572662307|TSGrowableArray_TSExplicitList_CELLIST_572662307"),
-    D2LUA_OV(708, "D2CMP.TSGrowableArray_TSExplicitList_CELLIST_572662307.Unreferenced_00601cf0", ::d2lua_ov_708, 6, "pp", "TSGrowableArray_TSExplicitList_CELLIST_572662307|TSGrowableArray_TSExplicitList_CELLIST_572662307"),
-    D2LUA_OV(709, "D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.ComputeSlot", ::d2lua_ov_709, 6, "npn", "TSHashTable_CELLIST_HASHKEY_NONE"),
-    D2LUA_OV(710, "D2CMP.NextLink_Unreferenced2", ::d2lua_ov_710, 6, "ppn", "TSLink_CELLIST|TSLink_CELLIST"),
-    D2LUA_OV(711, "D2CMP.TSGrowableArray_TSExplicitList_CELLIST_572662307.CalcChunkSize", ::d2lua_ov_711, 6, "npn", "TSGrowableArray_TSExplicitList_CELLIST_572662307"),
-    D2LUA_OV(712, "D2CMP.TSExplicitList_CELLIST_572662307.Assign", ::d2lua_ov_712, 6, "vpp", "TSExplicitList_CELLIST_572662307|TSExplicitList_CELLIST_572662307"),
-    D2LUA_OV(713, "D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.Unlock", ::d2lua_ov_713, 6, "vpn", "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"),
-    D2LUA_OV(714, "D2CMP.TSExplicitList_CELLIST_572662307.Link", ::d2lua_ov_714, 6, "ppp", "TSLink_CELLIST|TSExplicitList_CELLIST_572662307|CELLIST"),
-    D2LUA_OV(715, "D2CMP.TSExplicitList_CELLIST_572662307.LINKEDLIST_UnlinkSelf_Unref_00602140", ::d2lua_ov_715, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(716, "D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.Unlink", ::d2lua_ov_716, 6, "vpp", "TSHashTable_CELLIST_HASHKEY_NONE|CELLIST"),
-    D2LUA_OV(717, "D2CMP.TSExplicitList_CELLIST_572662307.RawNext", ::d2lua_ov_717, 6, "ppp", "CELLIST|TSExplicitList_CELLIST_572662307|CELLIST"),
-    D2LUA_OV(718, "D2CMP.Link_Unreferenced", ::d2lua_ov_718, 6, "ppp", "TSLink_CELLIST|TSExplicitList_CELLIST_572662307|CELLIST"),
-    D2LUA_OV(719, "D2CMP.TSExplicitList_CELLIST_572662307.UnlinkNode", ::d2lua_ov_719, 6, "vpp", "TSExplicitList_CELLIST_572662307|CELLIST"),
-    D2LUA_OV(720, "D2CMP.TSExplicitList_CELLIST_572662307.SetLinkOffset", ::d2lua_ov_720, 6, "vpn", "TSExplicitList_CELLIST_572662307"),
-    D2LUA_OV(721, "D2CMP.TSExplicitList_CELLIST_572662307.Next", ::d2lua_ov_721, 6, "ppp", "CELLIST|TSExplicitList_CELLIST_572662307|CELLIST"),
-    D2LUA_OV(722, "D2CMP.SetLinkOffset_Unreferenced", ::d2lua_ov_722, 6, "vpn", "TSExplicitList_CELLIST_572662307"),
-    D2LUA_OV(723, "D2CMP.TSExplicitList_CELLIST_572662307.CopyConstructor", ::d2lua_ov_723, 6, "ppp", "TSExplicitList_CELLIST_572662307|TSExplicitList_CELLIST_572662307|TSExplicitList_CELLIST_572662307"),
-    D2LUA_OV(724, "D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.SyncLeaveLock", ::d2lua_ov_724, 6, "vpn", "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"),
-    D2LUA_OV(725, "D2CMP.TSHashObject_CELLIST_HASHKEY_NONE.Destructor", ::d2lua_ov_725, 6, "vp", "TSHashObject_CELLIST_HASHKEY_NONE"),
-    D2LUA_OV(726, "D2CMP.TSExplicitList_CELLIST_572662307.LinkNode", ::d2lua_ov_726, 6, "vppnp", "TSExplicitList_CELLIST_572662307|CELLIST|CELLIST"),
-    D2LUA_OV(727, "D2CMP.UnlinkNode_Unreferenced", ::d2lua_ov_727, 6, "vpp", "TSExplicitList_CELLIST_572662307|CELLIST"),
-    D2LUA_OV(728, "D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.Delete", ::d2lua_ov_728, 6, "vpp", "TSHashTable_CELLIST_HASHKEY_NONE|CELLIST"),
-    D2LUA_OV(729, "D2CMP.TSExplicitList_CELLIST_572662307.UnlinkAll", ::d2lua_ov_729, 6, "vp", "TSExplicitList_CELLIST_572662307"),
-    D2LUA_OV(730, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.UnlinkAll", ::d2lua_ov_730, 6, "vp", "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"),
-    D2LUA_OV(731, "D2CMP.TSExplicitList_CELLIST_572662307.ChangeLinkOffset", ::d2lua_ov_731, 6, "vpn", "TSExplicitList_CELLIST_572662307"),
-    D2LUA_OV(732, "D2CMP.TSExplicitList_CELLIST_572662307.Unreferenced_00602730", ::d2lua_ov_732, 6, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
-    D2LUA_OV(733, "D2CMP.TSExplicitList_CELLIST_572662307.Unreferenced_00602750", ::d2lua_ov_733, 6, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(734, "D2CMP.TSExplicitList_CELLIST_572662307.LINKEDLIST_UnlinkSelf_Unref_00602760", ::d2lua_ov_734, 6, "vp", "StormLinkStrc"),
-    D2LUA_OV(735, "D2CMP.TSExportTableSimple_CELLIST_HCELLIST___0.Delete", ::d2lua_ov_735, 6, "vpp", "TSExportTableSimple_CELLIST_HCELLIST___0|CELLIST"),
-    D2LUA_OV(736, "D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.InternalClear", ::d2lua_ov_736, 6, "vpn", "TSHashTable_CELLIST_HASHKEY_NONE"),
-    D2LUA_OV(737, "D2CMP.Destructor_Unreferenced_00602890", ::d2lua_ov_737, 6, "vp", "TSExplicitList_CELLIST_572662307"),
-    D2LUA_OV(738, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Destructor", ::d2lua_ov_738, 6, "vp", "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"),
-    D2LUA_OV(739, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Constructor", ::d2lua_ov_739, 6, "pp", "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16|TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"),
-    D2LUA_OV(740, "D2CMP.TSExplicitList_CELLIST_572662307.Unreferenced_00602950", ::d2lua_ov_740, 6, "vp", "TSExplicitList_CELLIST_572662307"),
-    D2LUA_OV(741, "D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.DeleteUnlock", ::d2lua_ov_741, 6, "vppn", "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0|CELLIST"),
-    D2LUA_OV(742, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Clear", ::d2lua_ov_742, 6, "vp", "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"),
-    D2LUA_OV(743, "D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.Constructor", ::d2lua_ov_743, 6, "pp", "TSHashTable_CELLIST_HASHKEY_NONE|TSHashTable_CELLIST_HASHKEY_NONE"),
-    D2LUA_OV(744, "D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.GrowListArray", ::d2lua_ov_744, 6, "vp", "TSHashTable_CELLIST_HASHKEY_NONE"),
-    D2LUA_OV(745, "D2CMP.TSHashTableReuse_CELLIST_HASHKEY_NONE_0.InternalDestroy", ::d2lua_ov_745, 6, "vp", "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"),
-    D2LUA_OV(746, "D2CMP.TSHashTableReuse_CELLIST_HASHKEY_NONE_0.Constructor", ::d2lua_ov_746, 6, "pp", "TSHashTableReuse_CELLIST_HASHKEY_NONE_0|TSHashTableReuse_CELLIST_HASHKEY_NONE_0"),
-    D2LUA_OV(747, "D2CMP.TSHashTableReuse_CELLIST_HASHKEY_NONE_0.Unreferenced_00603ed0", ::d2lua_ov_747, 6, "np", "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"),
-    D2LUA_OV(748, "D2CMP.TSGrowableArray_CELLIST.CalcChunkSize", ::d2lua_ov_748, 6, "npn", "TSGrowableArray_CELLIST"),
-    D2LUA_OV(749, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Assign", ::d2lua_ov_749, 6, "vpp", "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16|TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"),
-    D2LUA_OV(750, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Unreferenced_00603f70", ::d2lua_ov_750, 6, "ppnn", "void|void"),
-    D2LUA_OV(751, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.CopyConstructor", ::d2lua_ov_751, 6, "ppp", "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16|TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16|TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"),
-    D2LUA_OV(752, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.LinkNode", ::d2lua_ov_752, 6, "vppnp", "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16|TSHashObjectChunk_CELLIST_HASHKEY_NONE|TSHashObjectChunk_CELLIST_HASHKEY_NONE"),
+    D2LUA_OV_V(691, "D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.SyncEnterLock", ::d2lua_ov_691, d2lua_ovvt_691, 6, "vppn", "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0|int32_t"),
+    D2LUA_OV(692, "D2CMP.TSLink_CELLIST.NextLink", ::d2lua_ov_692, 6, "ppn", "TSLink_CELLIST|TSLink_CELLIST"),
+    D2LUA_OV(693, "D2CMP.NextLink_Unreferenced", ::d2lua_ov_693, 6, "ppn", "TSLink_CELLIST|TSLink_CELLIST"),
+    D2LUA_OV(694, "D2CMP.TSLink_CELLIST.LINKEDLIST_UnlinkSelf_Unref_00601c70", ::d2lua_ov_694, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV_V(695, "D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.IsForWriting", ::d2lua_ov_695, d2lua_ovvt_691, 6, "npn", "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"),
+    D2LUA_OV(696, "D2CMP.TSGrowableArray_TSExplicitList_CELLIST_572662307.OperatorIndex", ::d2lua_ov_696, 6, "ppn", "TSExplicitList_CELLIST_572662307|TSGrowableArray_TSExplicitList_CELLIST_572662307"),
+    D2LUA_OV(697, "D2CMP.TSGrowableArray_TSExplicitList_CELLIST_572662307.Unreferenced_00601cf0", ::d2lua_ov_697, 6, "pp", "TSGrowableArray_TSExplicitList_CELLIST_572662307|TSGrowableArray_TSExplicitList_CELLIST_572662307"),
+    D2LUA_OV_V(698, "D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.ComputeSlot", ::d2lua_ov_698, d2lua_ovvt_698, 6, "npn", "TSHashTable_CELLIST_HASHKEY_NONE"),
+    D2LUA_OV(699, "D2CMP.NextLink_Unreferenced2", ::d2lua_ov_699, 6, "ppn", "TSLink_CELLIST|TSLink_CELLIST"),
+    D2LUA_OV(700, "D2CMP.TSGrowableArray_TSExplicitList_CELLIST_572662307.CalcChunkSize", ::d2lua_ov_700, 6, "npn", "TSGrowableArray_TSExplicitList_CELLIST_572662307"),
+    D2LUA_OV(701, "D2CMP.TSExplicitList_CELLIST_572662307.Assign", ::d2lua_ov_701, 6, "vpp", "TSExplicitList_CELLIST_572662307|TSExplicitList_CELLIST_572662307"),
+    D2LUA_OV_V(702, "D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.Unlock", ::d2lua_ov_702, d2lua_ovvt_691, 6, "vpn", "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"),
+    D2LUA_OV(703, "D2CMP.TSExplicitList_CELLIST_572662307.Link", ::d2lua_ov_703, 6, "ppp", "TSLink_CELLIST|TSExplicitList_CELLIST_572662307|CELLIST"),
+    D2LUA_OV(704, "D2CMP.TSExplicitList_CELLIST_572662307.LINKEDLIST_UnlinkSelf_Unref_00602140", ::d2lua_ov_704, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV_V(705, "D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.Unlink", ::d2lua_ov_705, d2lua_ovvt_698, 6, "vpp", "TSHashTable_CELLIST_HASHKEY_NONE|CELLIST"),
+    D2LUA_OV(706, "D2CMP.TSExplicitList_CELLIST_572662307.RawNext", ::d2lua_ov_706, 6, "ppp", "CELLIST|TSExplicitList_CELLIST_572662307|CELLIST"),
+    D2LUA_OV(707, "D2CMP.Link_Unreferenced", ::d2lua_ov_707, 6, "ppp", "TSLink_CELLIST|TSExplicitList_CELLIST_572662307|CELLIST"),
+    D2LUA_OV(708, "D2CMP.TSExplicitList_CELLIST_572662307.UnlinkNode", ::d2lua_ov_708, 6, "vpp", "TSExplicitList_CELLIST_572662307|CELLIST"),
+    D2LUA_OV(709, "D2CMP.TSExplicitList_CELLIST_572662307.SetLinkOffset", ::d2lua_ov_709, 6, "vpn", "TSExplicitList_CELLIST_572662307"),
+    D2LUA_OV(710, "D2CMP.TSExplicitList_CELLIST_572662307.Next", ::d2lua_ov_710, 6, "ppp", "CELLIST|TSExplicitList_CELLIST_572662307|CELLIST"),
+    D2LUA_OV(711, "D2CMP.SetLinkOffset_Unreferenced", ::d2lua_ov_711, 6, "vpn", "TSExplicitList_CELLIST_572662307"),
+    D2LUA_OV(712, "D2CMP.TSExplicitList_CELLIST_572662307.CopyConstructor", ::d2lua_ov_712, 6, "ppp", "TSExplicitList_CELLIST_572662307|TSExplicitList_CELLIST_572662307|TSExplicitList_CELLIST_572662307"),
+    D2LUA_OV_V(713, "D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.SyncLeaveLock", ::d2lua_ov_713, d2lua_ovvt_691, 6, "vpn", "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0"),
+    D2LUA_OV(714, "D2CMP.TSHashObject_CELLIST_HASHKEY_NONE.Destructor", ::d2lua_ov_714, 6, "vp", "TSHashObject_CELLIST_HASHKEY_NONE"),
+    D2LUA_OV(715, "D2CMP.TSExplicitList_CELLIST_572662307.LinkNode", ::d2lua_ov_715, 6, "vppnp", "TSExplicitList_CELLIST_572662307|CELLIST|CELLIST"),
+    D2LUA_OV(716, "D2CMP.UnlinkNode_Unreferenced", ::d2lua_ov_716, 6, "vpp", "TSExplicitList_CELLIST_572662307|CELLIST"),
+    D2LUA_OV_V(717, "D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.Delete", ::d2lua_ov_717, d2lua_ovvt_698, 6, "vpp", "TSHashTable_CELLIST_HASHKEY_NONE|CELLIST"),
+    D2LUA_OV(718, "D2CMP.TSExplicitList_CELLIST_572662307.UnlinkAll", ::d2lua_ov_718, 6, "vp", "TSExplicitList_CELLIST_572662307"),
+    D2LUA_OV(719, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.UnlinkAll", ::d2lua_ov_719, 6, "vp", "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"),
+    D2LUA_OV(720, "D2CMP.TSExplicitList_CELLIST_572662307.ChangeLinkOffset", ::d2lua_ov_720, 6, "vpn", "TSExplicitList_CELLIST_572662307"),
+    D2LUA_OV(721, "D2CMP.TSExplicitList_CELLIST_572662307.Unreferenced_00602730", ::d2lua_ov_721, 6, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
+    D2LUA_OV(722, "D2CMP.TSExplicitList_CELLIST_572662307.Unreferenced_00602750", ::d2lua_ov_722, 6, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(723, "D2CMP.TSExplicitList_CELLIST_572662307.LINKEDLIST_UnlinkSelf_Unref_00602760", ::d2lua_ov_723, 6, "vp", "StormLinkStrc"),
+    D2LUA_OV_V(724, "D2CMP.TSExportTableSimple_CELLIST_HCELLIST___0.Delete", ::d2lua_ov_724, d2lua_ovvt_724, 6, "vpp", "TSExportTableSimple_CELLIST_HCELLIST___0|CELLIST"),
+    D2LUA_OV_V(725, "D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.InternalClear", ::d2lua_ov_725, d2lua_ovvt_698, 6, "vpn", "TSHashTable_CELLIST_HASHKEY_NONE"),
+    D2LUA_OV(726, "D2CMP.Destructor_Unreferenced_00602890", ::d2lua_ov_726, 6, "vp", "TSExplicitList_CELLIST_572662307"),
+    D2LUA_OV(727, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Destructor", ::d2lua_ov_727, 6, "vp", "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"),
+    D2LUA_OV(728, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Constructor", ::d2lua_ov_728, 6, "pp", "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16|TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"),
+    D2LUA_OV(729, "D2CMP.TSExplicitList_CELLIST_572662307.Unreferenced_00602950", ::d2lua_ov_729, 6, "vp", "TSExplicitList_CELLIST_572662307"),
+    D2LUA_OV_V(730, "D2CMP.TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0.DeleteUnlock", ::d2lua_ov_730, d2lua_ovvt_691, 6, "vppn", "TSExportTableSync_CELLIST_HCELLIST___HLOCKEDCELLIST___CCritSect_0|CELLIST"),
+    D2LUA_OV(731, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Clear", ::d2lua_ov_731, 6, "vp", "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"),
+    D2LUA_OV_V(732, "D2CMP.TSHashTable_CELLIST_HASHKEY_NONE.GrowListArray", ::d2lua_ov_732, d2lua_ovvt_698, 6, "vp", "TSHashTable_CELLIST_HASHKEY_NONE"),
+    D2LUA_OV_V(733, "D2CMP.TSHashTableReuse_CELLIST_HASHKEY_NONE_0.InternalDestroy", ::d2lua_ov_733, d2lua_ovvt_733, 6, "vp", "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"),
+    D2LUA_OV_V(734, "D2CMP.TSHashTableReuse_CELLIST_HASHKEY_NONE_0.Unreferenced_00603ed0", ::d2lua_ov_734, d2lua_ovvt_733, 6, "np", "TSHashTableReuse_CELLIST_HASHKEY_NONE_0"),
+    D2LUA_OV(735, "D2CMP.TSGrowableArray_CELLIST.CalcChunkSize", ::d2lua_ov_735, 6, "npn", "TSGrowableArray_CELLIST"),
+    D2LUA_OV(736, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Assign", ::d2lua_ov_736, 6, "vpp", "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16|TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"),
+    D2LUA_OV(737, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.Unreferenced_00603f70", ::d2lua_ov_737, 6, "ppnn", "void|void"),
+    D2LUA_OV(738, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.CopyConstructor", ::d2lua_ov_738, 6, "ppp", "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16|TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16|TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16"),
+    D2LUA_OV(739, "D2CMP.TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16.LinkNode", ::d2lua_ov_739, 6, "vppnp", "TSExplicitList_TSHashObjectChunk_CELLIST_HASHKEY_NONE_16|TSHashObjectChunk_CELLIST_HASHKEY_NONE|TSHashObjectChunk_CELLIST_HASHKEY_NONE"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_stpl_CELLIST = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

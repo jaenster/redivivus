@@ -4,78 +4,78 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9626 = &Objects_InitFn47_CountessChest; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9627 = &Q06_NotifyQuestStateToPlayer; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9628 = &Q06_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9629 = &Q06_SyncQuestStepToPlayer; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9630 = &Q06_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9631 = &Q06_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9632 = &Q06_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9633 = &Q06_PlayCompletionSound; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9634 = &Q06_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9635 = &Q06_SetQuestCompletedAndReward; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9636 = &Q06_OnPlayerEnterCatacombsL4; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9637 = &Q06_RegisterActIPlayerForCompletion; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9638 = &Q06_SetCannotCompleteInGame; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9639 = &Q06_PropagateRewardToParty; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9640 = &Q06_SpawnReturnPortal; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9641 = &Q06_TimerSpawnPortalAndNotify; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9642 = &Q06_QuestUpdate; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9643 = &Q06_Callback08_MonsterKilled; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9644 = &Q06_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9645 = &Q06_GetQuestSpecificFlag; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9646 = &Q06_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9647 = &Q06_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9648 = &Q06_InitData; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9601 = &Objects_InitFn47_CountessChest; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9602 = &Q06_NotifyQuestStateToPlayer; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9603 = &Q06_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9604 = &Q06_SyncQuestStepToPlayer; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9605 = &Q06_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9606 = &Q06_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9607 = &Q06_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9608 = &Q06_PlayCompletionSound; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9609 = &Q06_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9610 = &Q06_SetQuestCompletedAndReward; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9611 = &Q06_OnPlayerEnterCatacombsL4; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9612 = &Q06_RegisterActIPlayerForCompletion; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9613 = &Q06_SetCannotCompleteInGame; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9614 = &Q06_PropagateRewardToParty; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9615 = &Q06_SpawnReturnPortal; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9616 = &Q06_TimerSpawnPortalAndNotify; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9617 = &Q06_QuestUpdate; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9618 = &Q06_Callback08_MonsterKilled; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9619 = &Q06_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9620 = &Q06_GetQuestSpecificFlag; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9621 = &Q06_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9622 = &Q06_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A1Q6 { constexpr auto d2lua_ov_9623 = &Q06_InitData; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Objects_InitFn47_CountessChest", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9626, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_NotifyQuestStateToPlayer", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9627, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9628, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_SyncQuestStepToPlayer", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9629, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9630, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9631, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9632, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_PlayCompletionSound", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9633, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9634, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_SetQuestCompletedAndReward", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9635, "vppw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_OnPlayerEnterCatacombsL4", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9636, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_RegisterActIPlayerForCompletion", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9637, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_SetCannotCompleteInGame", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9638, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_PropagateRewardToParty", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9639, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_SpawnReturnPortal", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9640, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_TimerSpawnPortalAndNotify", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9641, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_QuestUpdate", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9642, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9643, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9644, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_GetQuestSpecificFlag", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9645, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_SequenceFilter", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9646, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9647, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_InitData", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9648, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Objects_InitFn47_CountessChest", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9601, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_NotifyQuestStateToPlayer", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9602, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9603, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_SyncQuestStepToPlayer", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9604, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9605, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9606, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9607, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_PlayCompletionSound", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9608, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9609, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_SetQuestCompletedAndReward", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9610, "vppw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_OnPlayerEnterCatacombsL4", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9611, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_RegisterActIPlayerForCompletion", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9612, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_SetCannotCompleteInGame", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9613, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_PropagateRewardToParty", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9614, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_SpawnReturnPortal", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9615, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_TimerSpawnPortalAndNotify", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9616, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_QuestUpdate", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9617, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9618, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9619, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_GetQuestSpecificFlag", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9620, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_SequenceFilter", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9621, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9622, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A1Q6.Q06_InitData", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9623, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9626, "D2Game.Quests.QUESTS.A1Q6.Objects_InitFn47_CountessChest", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9626, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(9627, "D2Game.Quests.QUESTS.A1Q6.Q06_NotifyQuestStateToPlayer", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9627, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9628, "D2Game.Quests.QUESTS.A1Q6.Q06_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9628, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9629, "D2Game.Quests.QUESTS.A1Q6.Q06_SyncQuestStepToPlayer", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9629, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9630, "D2Game.Quests.QUESTS.A1Q6.Q06_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9630, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9631, "D2Game.Quests.QUESTS.A1Q6.Q06_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9631, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9632, "D2Game.Quests.QUESTS.A1Q6.Q06_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9632, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9633, "D2Game.Quests.QUESTS.A1Q6.Q06_PlayCompletionSound", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9633, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9634, "D2Game.Quests.QUESTS.A1Q6.Q06_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9634, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9635, "D2Game.Quests.QUESTS.A1Q6.Q06_SetQuestCompletedAndReward", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9635, 2, "vppw", "D2BitBufferStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9636, "D2Game.Quests.QUESTS.A1Q6.Q06_OnPlayerEnterCatacombsL4", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9636, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9637, "D2Game.Quests.QUESTS.A1Q6.Q06_RegisterActIPlayerForCompletion", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9637, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9638, "D2Game.Quests.QUESTS.A1Q6.Q06_SetCannotCompleteInGame", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9638, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9639, "D2Game.Quests.QUESTS.A1Q6.Q06_PropagateRewardToParty", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9639, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9640, "D2Game.Quests.QUESTS.A1Q6.Q06_SpawnReturnPortal", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9640, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9641, "D2Game.Quests.QUESTS.A1Q6.Q06_TimerSpawnPortalAndNotify", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9641, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(9642, "D2Game.Quests.QUESTS.A1Q6.Q06_QuestUpdate", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9642, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(9643, "D2Game.Quests.QUESTS.A1Q6.Q06_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9643, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9644, "D2Game.Quests.QUESTS.A1Q6.Q06_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9644, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(9645, "D2Game.Quests.QUESTS.A1Q6.Q06_GetQuestSpecificFlag", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9645, 2, "np", "D2QuestDataStrc"),
-    D2LUA_OV(9646, "D2Game.Quests.QUESTS.A1Q6.Q06_SequenceFilter", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9646, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(9647, "D2Game.Quests.QUESTS.A1Q6.Q06_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9647, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9648, "D2Game.Quests.QUESTS.A1Q6.Q06_InitData", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9648, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(9601, "D2Game.Quests.QUESTS.A1Q6.Objects_InitFn47_CountessChest", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9601, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9602, "D2Game.Quests.QUESTS.A1Q6.Q06_NotifyQuestStateToPlayer", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9602, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9603, "D2Game.Quests.QUESTS.A1Q6.Q06_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9603, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9604, "D2Game.Quests.QUESTS.A1Q6.Q06_SyncQuestStepToPlayer", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9604, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9605, "D2Game.Quests.QUESTS.A1Q6.Q06_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9605, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9606, "D2Game.Quests.QUESTS.A1Q6.Q06_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9606, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9607, "D2Game.Quests.QUESTS.A1Q6.Q06_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9607, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9608, "D2Game.Quests.QUESTS.A1Q6.Q06_PlayCompletionSound", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9608, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9609, "D2Game.Quests.QUESTS.A1Q6.Q06_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9609, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9610, "D2Game.Quests.QUESTS.A1Q6.Q06_SetQuestCompletedAndReward", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9610, 2, "vppw", "D2BitBufferStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9611, "D2Game.Quests.QUESTS.A1Q6.Q06_OnPlayerEnterCatacombsL4", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9611, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9612, "D2Game.Quests.QUESTS.A1Q6.Q06_RegisterActIPlayerForCompletion", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9612, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9613, "D2Game.Quests.QUESTS.A1Q6.Q06_SetCannotCompleteInGame", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9613, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9614, "D2Game.Quests.QUESTS.A1Q6.Q06_PropagateRewardToParty", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9614, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9615, "D2Game.Quests.QUESTS.A1Q6.Q06_SpawnReturnPortal", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9615, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9616, "D2Game.Quests.QUESTS.A1Q6.Q06_TimerSpawnPortalAndNotify", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9616, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(9617, "D2Game.Quests.QUESTS.A1Q6.Q06_QuestUpdate", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9617, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(9618, "D2Game.Quests.QUESTS.A1Q6.Q06_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9618, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9619, "D2Game.Quests.QUESTS.A1Q6.Q06_ActiveFilter", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9619, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(9620, "D2Game.Quests.QUESTS.A1Q6.Q06_GetQuestSpecificFlag", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9620, 2, "np", "D2QuestDataStrc"),
+    D2LUA_OV(9621, "D2Game.Quests.QUESTS.A1Q6.Q06_SequenceFilter", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9621, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(9622, "D2Game.Quests.QUESTS.A1Q6.Q06_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9622, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9623, "D2Game.Quests.QUESTS.A1Q6.Q06_InitData", ::D2Game::Quests::QUESTS::A1Q6::d2lua_ov_9623, 2, "vp", "D2QuestDataStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A1Q6 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

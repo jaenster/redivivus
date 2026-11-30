@@ -4,93 +4,93 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_949 = &WEATHER_ApproximateDistanceCustomCC; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_950 = &LIGHTMAP_ToggleColorEnabled; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_951 = &AllocLightMap; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_952 = &SetRadiusY; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_953 = &LIGHTMAP_SetRadius; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_954 = &GetRadiusX; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_955 = &Unreferenced_00474380; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_956 = &SetRGB; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_957 = static_cast<void (__fastcall *)(D2LightMapStrc *)>(&FreeLightMap); }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_958 = &LIGHTMAP_ValidateAndReset; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_959 = &LIGHTMAP_FillGridRect; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_960 = &ROOM_GetAmbientLightColor; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_961 = &LIGHTMAP_InitFromPlayerAndRooms; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_962 = &LIGHTMAP_ClearToBlack; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_963 = &LIGHTMAP_AddLightToCell; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_964 = &LIGHTMAP_ApplyPointLight; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_965 = &LIGHTMAP_SampleGridToBuffer; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_966 = &LIGHTMAP_ComputeInterpolationDir; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_967 = &LIGHTMAP_InterpolateCell; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_968 = &LIGHTMAP_ApplyStaticLightWithShadow; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_969 = &LIGHTMAP_ApplyCollisionOccludedLight; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_970 = &LIGHTMAP_ApplyLightWithPixelMap; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_971 = &LIGHTMAP_UpdateSingleLight; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_972 = &LIGHTMAP_BuildCollisionFlags; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_973 = &LIGHTMAP_GetQualityLevel; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_974 = &dLightMapUpdate; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_975 = &LIGHTMAP_FreeAll; }
-namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_976 = &ACTCALLBACKFN; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_934 = &WEATHER_ApproximateDistanceCustomCC; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_935 = &LIGHTMAP_ToggleColorEnabled; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_936 = &AllocLightMap; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_937 = &SetRadiusY; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_938 = &LIGHTMAP_SetRadius; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_939 = &GetRadiusX; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_940 = &Unreferenced_00474380; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_941 = &SetRGB; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_942 = static_cast<void (__fastcall *)(D2LightMapStrc *)>(&FreeLightMap); }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_943 = &LIGHTMAP_ValidateAndReset; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_944 = &LIGHTMAP_FillGridRect; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_945 = &ROOM_GetAmbientLightColor; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_946 = &LIGHTMAP_InitFromPlayerAndRooms; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_947 = &LIGHTMAP_ClearToBlack; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_948 = &LIGHTMAP_AddLightToCell; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_949 = &LIGHTMAP_ApplyPointLight; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_950 = &LIGHTMAP_SampleGridToBuffer; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_951 = &LIGHTMAP_ComputeInterpolationDir; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_952 = &LIGHTMAP_InterpolateCell; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_953 = &LIGHTMAP_ApplyStaticLightWithShadow; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_954 = &LIGHTMAP_ApplyCollisionOccludedLight; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_955 = &LIGHTMAP_ApplyLightWithPixelMap; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_956 = &LIGHTMAP_UpdateSingleLight; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_957 = &LIGHTMAP_BuildCollisionFlags; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_958 = &LIGHTMAP_GetQualityLevel; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_959 = &dLightMapUpdate; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_960 = &LIGHTMAP_FreeAll; }
+namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_961 = &ACTCALLBACKFN; }
 
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.WEATHER_ApproximateDistanceCustomCC", ::D2Client::Draw::LightMap::d2lua_ov_949, "nnn");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ToggleColorEnabled", ::D2Client::Draw::LightMap::d2lua_ov_950, "v");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.AllocLightMap", ::D2Client::Draw::LightMap::d2lua_ov_951, "pwnnnnnn");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.SetRadiusY", ::D2Client::Draw::LightMap::d2lua_ov_952, "vpn");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_SetRadius", ::D2Client::Draw::LightMap::d2lua_ov_953, "vpn");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.GetRadiusX", ::D2Client::Draw::LightMap::d2lua_ov_954, "np");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.Unreferenced_00474380", ::D2Client::Draw::LightMap::d2lua_ov_955, "n");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.SetRGB", ::D2Client::Draw::LightMap::d2lua_ov_956, "vpnnn");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.FreeLightMap", ::D2Client::Draw::LightMap::d2lua_ov_957, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ValidateAndReset", ::D2Client::Draw::LightMap::d2lua_ov_958, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_FillGridRect", ::D2Client::Draw::LightMap::d2lua_ov_959, "vnnnnn");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.ROOM_GetAmbientLightColor", ::D2Client::Draw::LightMap::d2lua_ov_960, "vpppppn");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_InitFromPlayerAndRooms", ::D2Client::Draw::LightMap::d2lua_ov_961, "vn");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ClearToBlack", ::D2Client::Draw::LightMap::d2lua_ov_962, "v");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_AddLightToCell", ::D2Client::Draw::LightMap::d2lua_ov_963, "vnnnnnn");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ApplyPointLight", ::D2Client::Draw::LightMap::d2lua_ov_964, "vnp");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_SampleGridToBuffer", ::D2Client::Draw::LightMap::d2lua_ov_965, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ComputeInterpolationDir", ::D2Client::Draw::LightMap::d2lua_ov_966, "vnnp");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_InterpolateCell", ::D2Client::Draw::LightMap::d2lua_ov_967, "vnn");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ApplyStaticLightWithShadow", ::D2Client::Draw::LightMap::d2lua_ov_968, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ApplyCollisionOccludedLight", ::D2Client::Draw::LightMap::d2lua_ov_969, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ApplyLightWithPixelMap", ::D2Client::Draw::LightMap::d2lua_ov_970, "vp");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_UpdateSingleLight", ::D2Client::Draw::LightMap::d2lua_ov_971, "vnp");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_BuildCollisionFlags", ::D2Client::Draw::LightMap::d2lua_ov_972, "v");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_GetQualityLevel", ::D2Client::Draw::LightMap::d2lua_ov_973, "n");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.dLightMapUpdate", ::D2Client::Draw::LightMap::d2lua_ov_974, "v");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_FreeAll", ::D2Client::Draw::LightMap::d2lua_ov_975, "v");
-D2LUA_OV_CHECK("D2Client.Draw.LightMap.ACTCALLBACKFN", ::D2Client::Draw::LightMap::d2lua_ov_976, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.WEATHER_ApproximateDistanceCustomCC", ::D2Client::Draw::LightMap::d2lua_ov_934, "nnn");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ToggleColorEnabled", ::D2Client::Draw::LightMap::d2lua_ov_935, "v");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.AllocLightMap", ::D2Client::Draw::LightMap::d2lua_ov_936, "pwnnnnnn");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.SetRadiusY", ::D2Client::Draw::LightMap::d2lua_ov_937, "vpn");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_SetRadius", ::D2Client::Draw::LightMap::d2lua_ov_938, "vpn");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.GetRadiusX", ::D2Client::Draw::LightMap::d2lua_ov_939, "np");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.Unreferenced_00474380", ::D2Client::Draw::LightMap::d2lua_ov_940, "n");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.SetRGB", ::D2Client::Draw::LightMap::d2lua_ov_941, "vpnnn");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.FreeLightMap", ::D2Client::Draw::LightMap::d2lua_ov_942, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ValidateAndReset", ::D2Client::Draw::LightMap::d2lua_ov_943, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_FillGridRect", ::D2Client::Draw::LightMap::d2lua_ov_944, "vnnnnn");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.ROOM_GetAmbientLightColor", ::D2Client::Draw::LightMap::d2lua_ov_945, "vpppppn");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_InitFromPlayerAndRooms", ::D2Client::Draw::LightMap::d2lua_ov_946, "vn");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ClearToBlack", ::D2Client::Draw::LightMap::d2lua_ov_947, "v");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_AddLightToCell", ::D2Client::Draw::LightMap::d2lua_ov_948, "vnnnnnn");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ApplyPointLight", ::D2Client::Draw::LightMap::d2lua_ov_949, "vnp");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_SampleGridToBuffer", ::D2Client::Draw::LightMap::d2lua_ov_950, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ComputeInterpolationDir", ::D2Client::Draw::LightMap::d2lua_ov_951, "vnnp");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_InterpolateCell", ::D2Client::Draw::LightMap::d2lua_ov_952, "vnn");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ApplyStaticLightWithShadow", ::D2Client::Draw::LightMap::d2lua_ov_953, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ApplyCollisionOccludedLight", ::D2Client::Draw::LightMap::d2lua_ov_954, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_ApplyLightWithPixelMap", ::D2Client::Draw::LightMap::d2lua_ov_955, "vp");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_UpdateSingleLight", ::D2Client::Draw::LightMap::d2lua_ov_956, "vnp");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_BuildCollisionFlags", ::D2Client::Draw::LightMap::d2lua_ov_957, "v");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_GetQualityLevel", ::D2Client::Draw::LightMap::d2lua_ov_958, "n");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.dLightMapUpdate", ::D2Client::Draw::LightMap::d2lua_ov_959, "v");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_FreeAll", ::D2Client::Draw::LightMap::d2lua_ov_960, "v");
+D2LUA_OV_CHECK("D2Client.Draw.LightMap.ACTCALLBACKFN", ::D2Client::Draw::LightMap::d2lua_ov_961, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(949, "D2Client.Draw.LightMap.WEATHER_ApproximateDistanceCustomCC", ::D2Client::Draw::LightMap::d2lua_ov_949, 4, "nnn", ""),
-    D2LUA_OV(950, "D2Client.Draw.LightMap.LIGHTMAP_ToggleColorEnabled", ::D2Client::Draw::LightMap::d2lua_ov_950, 4, "v", ""),
-    D2LUA_OV(951, "D2Client.Draw.LightMap.AllocLightMap", ::D2Client::Draw::LightMap::d2lua_ov_951, 4, "pwnnnnnn", "D2LightMapStrc|D2UnitStrc"),
-    D2LUA_OV(952, "D2Client.Draw.LightMap.SetRadiusY", ::D2Client::Draw::LightMap::d2lua_ov_952, 4, "vpn", "D2LightMapStrc"),
-    D2LUA_OV(953, "D2Client.Draw.LightMap.LIGHTMAP_SetRadius", ::D2Client::Draw::LightMap::d2lua_ov_953, 4, "vpn", "D2LightMapStrc"),
-    D2LUA_OV(954, "D2Client.Draw.LightMap.GetRadiusX", ::D2Client::Draw::LightMap::d2lua_ov_954, 4, "np", "D2LightMapStrc"),
-    D2LUA_OV(955, "D2Client.Draw.LightMap.Unreferenced_00474380", ::D2Client::Draw::LightMap::d2lua_ov_955, 4, "n", ""),
-    D2LUA_OV(956, "D2Client.Draw.LightMap.SetRGB", ::D2Client::Draw::LightMap::d2lua_ov_956, 4, "vpnnn", "D2LightMapStrc"),
-    D2LUA_OV(957, "D2Client.Draw.LightMap.FreeLightMap", ::D2Client::Draw::LightMap::d2lua_ov_957, 4, "vp", "D2LightMapStrc"),
-    D2LUA_OV(958, "D2Client.Draw.LightMap.LIGHTMAP_ValidateAndReset", ::D2Client::Draw::LightMap::d2lua_ov_958, 4, "vp", "D2LightMapStrc"),
-    D2LUA_OV(959, "D2Client.Draw.LightMap.LIGHTMAP_FillGridRect", ::D2Client::Draw::LightMap::d2lua_ov_959, 4, "vnnnnn", ""),
-    D2LUA_OV(960, "D2Client.Draw.LightMap.ROOM_GetAmbientLightColor", ::D2Client::Draw::LightMap::d2lua_ov_960, 4, "vpppppn", "D2RoomStrc|uint32_t|char|char|char"),
-    D2LUA_OV(961, "D2Client.Draw.LightMap.LIGHTMAP_InitFromPlayerAndRooms", ::D2Client::Draw::LightMap::d2lua_ov_961, 4, "vn", ""),
-    D2LUA_OV(962, "D2Client.Draw.LightMap.LIGHTMAP_ClearToBlack", ::D2Client::Draw::LightMap::d2lua_ov_962, 4, "v", ""),
-    D2LUA_OV(963, "D2Client.Draw.LightMap.LIGHTMAP_AddLightToCell", ::D2Client::Draw::LightMap::d2lua_ov_963, 4, "vnnnnnn", ""),
-    D2LUA_OV(964, "D2Client.Draw.LightMap.LIGHTMAP_ApplyPointLight", ::D2Client::Draw::LightMap::d2lua_ov_964, 4, "vnp", "D2LightMapStrc"),
-    D2LUA_OV(965, "D2Client.Draw.LightMap.LIGHTMAP_SampleGridToBuffer", ::D2Client::Draw::LightMap::d2lua_ov_965, 4, "vp", "D2LightMapStrc"),
-    D2LUA_OV(966, "D2Client.Draw.LightMap.LIGHTMAP_ComputeInterpolationDir", ::D2Client::Draw::LightMap::d2lua_ov_966, 4, "vnnp", "D2LightMapStrc"),
-    D2LUA_OV(967, "D2Client.Draw.LightMap.LIGHTMAP_InterpolateCell", ::D2Client::Draw::LightMap::d2lua_ov_967, 4, "vnn", ""),
-    D2LUA_OV(968, "D2Client.Draw.LightMap.LIGHTMAP_ApplyStaticLightWithShadow", ::D2Client::Draw::LightMap::d2lua_ov_968, 4, "vp", "D2LightMapStrc"),
-    D2LUA_OV(969, "D2Client.Draw.LightMap.LIGHTMAP_ApplyCollisionOccludedLight", ::D2Client::Draw::LightMap::d2lua_ov_969, 4, "vp", "D2LightMapStrc"),
-    D2LUA_OV(970, "D2Client.Draw.LightMap.LIGHTMAP_ApplyLightWithPixelMap", ::D2Client::Draw::LightMap::d2lua_ov_970, 4, "vp", "D2LightMapStrc"),
-    D2LUA_OV(971, "D2Client.Draw.LightMap.LIGHTMAP_UpdateSingleLight", ::D2Client::Draw::LightMap::d2lua_ov_971, 4, "vnp", "D2LightMapStrc"),
-    D2LUA_OV(972, "D2Client.Draw.LightMap.LIGHTMAP_BuildCollisionFlags", ::D2Client::Draw::LightMap::d2lua_ov_972, 4, "v", ""),
-    D2LUA_OV(973, "D2Client.Draw.LightMap.LIGHTMAP_GetQualityLevel", ::D2Client::Draw::LightMap::d2lua_ov_973, 4, "n", ""),
-    D2LUA_OV(974, "D2Client.Draw.LightMap.dLightMapUpdate", ::D2Client::Draw::LightMap::d2lua_ov_974, 4, "v", ""),
-    D2LUA_OV(975, "D2Client.Draw.LightMap.LIGHTMAP_FreeAll", ::D2Client::Draw::LightMap::d2lua_ov_975, 4, "v", ""),
-    D2LUA_OV(976, "D2Client.Draw.LightMap.ACTCALLBACKFN", ::D2Client::Draw::LightMap::d2lua_ov_976, 4, "vp", "D2RoomStrc"),
+    D2LUA_OV(934, "D2Client.Draw.LightMap.WEATHER_ApproximateDistanceCustomCC", ::D2Client::Draw::LightMap::d2lua_ov_934, 4, "nnn", ""),
+    D2LUA_OV(935, "D2Client.Draw.LightMap.LIGHTMAP_ToggleColorEnabled", ::D2Client::Draw::LightMap::d2lua_ov_935, 4, "v", ""),
+    D2LUA_OV(936, "D2Client.Draw.LightMap.AllocLightMap", ::D2Client::Draw::LightMap::d2lua_ov_936, 4, "pwnnnnnn", "D2LightMapStrc|D2UnitStrc"),
+    D2LUA_OV(937, "D2Client.Draw.LightMap.SetRadiusY", ::D2Client::Draw::LightMap::d2lua_ov_937, 4, "vpn", "D2LightMapStrc"),
+    D2LUA_OV(938, "D2Client.Draw.LightMap.LIGHTMAP_SetRadius", ::D2Client::Draw::LightMap::d2lua_ov_938, 4, "vpn", "D2LightMapStrc"),
+    D2LUA_OV(939, "D2Client.Draw.LightMap.GetRadiusX", ::D2Client::Draw::LightMap::d2lua_ov_939, 4, "np", "D2LightMapStrc"),
+    D2LUA_OV(940, "D2Client.Draw.LightMap.Unreferenced_00474380", ::D2Client::Draw::LightMap::d2lua_ov_940, 4, "n", ""),
+    D2LUA_OV(941, "D2Client.Draw.LightMap.SetRGB", ::D2Client::Draw::LightMap::d2lua_ov_941, 4, "vpnnn", "D2LightMapStrc"),
+    D2LUA_OV(942, "D2Client.Draw.LightMap.FreeLightMap", ::D2Client::Draw::LightMap::d2lua_ov_942, 4, "vp", "D2LightMapStrc"),
+    D2LUA_OV(943, "D2Client.Draw.LightMap.LIGHTMAP_ValidateAndReset", ::D2Client::Draw::LightMap::d2lua_ov_943, 4, "vp", "D2LightMapStrc"),
+    D2LUA_OV(944, "D2Client.Draw.LightMap.LIGHTMAP_FillGridRect", ::D2Client::Draw::LightMap::d2lua_ov_944, 4, "vnnnnn", ""),
+    D2LUA_OV(945, "D2Client.Draw.LightMap.ROOM_GetAmbientLightColor", ::D2Client::Draw::LightMap::d2lua_ov_945, 4, "vpppppn", "D2RoomStrc|uint32_t|char|char|char"),
+    D2LUA_OV(946, "D2Client.Draw.LightMap.LIGHTMAP_InitFromPlayerAndRooms", ::D2Client::Draw::LightMap::d2lua_ov_946, 4, "vn", ""),
+    D2LUA_OV(947, "D2Client.Draw.LightMap.LIGHTMAP_ClearToBlack", ::D2Client::Draw::LightMap::d2lua_ov_947, 4, "v", ""),
+    D2LUA_OV(948, "D2Client.Draw.LightMap.LIGHTMAP_AddLightToCell", ::D2Client::Draw::LightMap::d2lua_ov_948, 4, "vnnnnnn", ""),
+    D2LUA_OV(949, "D2Client.Draw.LightMap.LIGHTMAP_ApplyPointLight", ::D2Client::Draw::LightMap::d2lua_ov_949, 4, "vnp", "D2LightMapStrc"),
+    D2LUA_OV(950, "D2Client.Draw.LightMap.LIGHTMAP_SampleGridToBuffer", ::D2Client::Draw::LightMap::d2lua_ov_950, 4, "vp", "D2LightMapStrc"),
+    D2LUA_OV(951, "D2Client.Draw.LightMap.LIGHTMAP_ComputeInterpolationDir", ::D2Client::Draw::LightMap::d2lua_ov_951, 4, "vnnp", "D2LightMapStrc"),
+    D2LUA_OV(952, "D2Client.Draw.LightMap.LIGHTMAP_InterpolateCell", ::D2Client::Draw::LightMap::d2lua_ov_952, 4, "vnn", ""),
+    D2LUA_OV(953, "D2Client.Draw.LightMap.LIGHTMAP_ApplyStaticLightWithShadow", ::D2Client::Draw::LightMap::d2lua_ov_953, 4, "vp", "D2LightMapStrc"),
+    D2LUA_OV(954, "D2Client.Draw.LightMap.LIGHTMAP_ApplyCollisionOccludedLight", ::D2Client::Draw::LightMap::d2lua_ov_954, 4, "vp", "D2LightMapStrc"),
+    D2LUA_OV(955, "D2Client.Draw.LightMap.LIGHTMAP_ApplyLightWithPixelMap", ::D2Client::Draw::LightMap::d2lua_ov_955, 4, "vp", "D2LightMapStrc"),
+    D2LUA_OV(956, "D2Client.Draw.LightMap.LIGHTMAP_UpdateSingleLight", ::D2Client::Draw::LightMap::d2lua_ov_956, 4, "vnp", "D2LightMapStrc"),
+    D2LUA_OV(957, "D2Client.Draw.LightMap.LIGHTMAP_BuildCollisionFlags", ::D2Client::Draw::LightMap::d2lua_ov_957, 4, "v", ""),
+    D2LUA_OV(958, "D2Client.Draw.LightMap.LIGHTMAP_GetQualityLevel", ::D2Client::Draw::LightMap::d2lua_ov_958, 4, "n", ""),
+    D2LUA_OV(959, "D2Client.Draw.LightMap.dLightMapUpdate", ::D2Client::Draw::LightMap::d2lua_ov_959, 4, "v", ""),
+    D2LUA_OV(960, "D2Client.Draw.LightMap.LIGHTMAP_FreeAll", ::D2Client::Draw::LightMap::d2lua_ov_960, 4, "v", ""),
+    D2LUA_OV(961, "D2Client.Draw.LightMap.ACTCALLBACKFN", ::D2Client::Draw::LightMap::d2lua_ov_961, 4, "vp", "D2RoomStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Draw_dLightMap = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

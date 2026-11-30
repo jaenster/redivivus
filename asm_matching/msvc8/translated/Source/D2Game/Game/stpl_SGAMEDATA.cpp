@@ -67,18 +67,18 @@ template<> void TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, C
 
 template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Delete(::SGAMEDATA * pNode) {
     this->Unlink(pNode);
-    vc8_thiscall(this->pVtable->InternalDelete)(this, pNode);
+    this->InternalDelete(pNode);
 }
 
 template<> void TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Delete(::SGAMEDATA * pNode) {
     this->Unlink(pNode);
-    vc8_thiscall(this->pVtable->InternalDelete)(this, pNode);
+    this->InternalDelete(pNode);
 }
 
 // 1.14d mac: 001af08a
 template<> void TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::DeleteUnlock(::SGAMEDATA * pNode, int32_t nLockedHandle) {
     this->Unlink(pNode);
-    vc8_thiscall(this->pVtable->InternalDelete)(this, pNode);
+    this->InternalDelete(pNode);
     if (!nLockedHandle) {
       return;
     }
@@ -331,7 +331,7 @@ template<> __declspec(noinline) inline ::SGAMEDATA * TSHashTable<SGAMEDATA, HASH
     }
 
     TSExplicitList<::SGAMEDATA, -572662307>* pSlotList = this->tSlotListArray.m_data + nIdInBucket; // steer-ok: the original computes the slot list argument before loading nExtraBytes and dwFlags (TSHashTable::New argument order)
-    ::SGAMEDATA* pGame = vc8_thiscall(this->pVtable->InternalNew)(this, pSlotList, nExtraBytes, dwFlags);
+    ::SGAMEDATA* pGame = this->InternalNew(pSlotList, nExtraBytes, dwFlags);
     if (pGame) {
 #if D2_ARCH_X86
       ppActiveListLink = (TSLink<::SGAMEDATA>*)(pGame->szGameName + (this->tFullList.m_linkoffset - 0x2a)); // steer-ok: the other store is in the other D2_ARCH arm

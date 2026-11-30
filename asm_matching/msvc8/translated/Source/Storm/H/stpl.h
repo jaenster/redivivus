@@ -15,6 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 #include "Source/Storm/H/CCritSect.h"
+#include "Source/Storm/Source/SMem.h"
 
 // Class templates
 template<class T> class TSLink;
@@ -218,27 +219,26 @@ public:
 template<class T, class TKey>
 class TSHashTable {
 public:
-    struct Vtable {
-        /* 0x00 */ void (__fastcall *InternalDelete)(TSHashTable<T, TKey>*, int, T*);
-        /* 0x04 */ T* (__fastcall *InternalNew)(TSHashTable<T, TKey>*, int, TSExplicitList<T, -572662307>*, uint32_t, uint32_t);
-        /* 0x08 */ TSHashTable<T, TKey>* (__fastcall *ScalarDeletingDestructor)(TSHashTable<T, TKey>*, int, uint32_t);
-        /* 0x0C */ void (__fastcall *Destroy)(TSHashTable<T, TKey>*, int);
-    };
-
-    /* 0x00 */ Vtable* pVtable;
     /* 0x04 */ TSExplicitList<T, -572662307> tFullList;
     /* 0x10 */ uint32_t nFullnessIndicator;
     /* 0x14 */ TSGrowableArray<TSExplicitList<T, -572662307>> tSlotListArray;
     /* 0x24 */ uint32_t nSlotMask;
 
-    static void * vftable[4];
+    TSHashTable();
+    virtual void InternalDelete(T* pNode);
+    virtual T* InternalNew(TSExplicitList<T, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
+    virtual ~TSHashTable();
+    virtual void Destroy();
+
+    // Storm's operator delete, expanded in the scalar deleting destructors: SMemFree with the
+    // "delete" tag.
+    static void operator delete(void* pMemory) {
+      if (pMemory) {
+        Storm::Source::SMem::SMemFree(pMemory, "delete", -1, 0);
+      }
+    }
+
     void InternalClear(int32_t bUnlinkOnly);
-    void Destructor();
-    static void __fastcall InternalDelete(TSHashTable<T, TKey>* pThis, int, T* pNode);
-    static T* __fastcall InternalNew(TSHashTable<T, TKey>* pThis, int, TSExplicitList<T, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
-    static void __fastcall Destroy(TSHashTable<T, TKey>* pThis, int);
-    static TSHashTable<T, TKey>* __fastcall ScalarDeletingDestructor(TSHashTable<T, TKey>* pThis, int, uint32_t dwFlags);
-    TSHashTable<T, TKey>* Constructor();
     void Clear();
     void Unlink(T* pNode);
     void Delete(T* pNode);
@@ -257,25 +257,16 @@ public:
 template<class T, class TKey, int N>
 class TSHashTableReuse : public TSHashTable<T, TKey> {
 public:
-    struct Vtable {
-        /* 0x00 */ void (__fastcall *InternalDelete)(TSHashTableReuse<T, TKey, N>*, int, T*);
-        /* 0x04 */ T* (__fastcall *InternalNew)(TSHashTableReuse<T, TKey, N>*, int, TSExplicitList<T, -572662307>*, uint32_t, uint32_t);
-        /* 0x08 */ TSHashTableReuse<T, TKey, N>* (__fastcall *ScalarDeletingDestructor)(TSHashTableReuse<T, TKey, N>*, int, uint32_t);
-        /* 0x0C */ void (__fastcall *Destroy)(TSHashTableReuse<T, TKey, N>*, int);
-    };
-
     /* 0x28 */ TSExplicitList<T, -572662307> tReuseList;
     /* 0x34 */ uint32_t nChunkSize;
     /* 0x38 */ TSExplicitList<TSHashObjectChunk<T, TKey>, 16> tChunkList;
 
-    static void * vftable[4];
+    TSHashTableReuse();
+    virtual void InternalDelete(T* pNode);
+    virtual T* InternalNew(TSExplicitList<T, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
+    virtual ~TSHashTableReuse();
+    virtual void Destroy();
     void InternalDestroy();
-    void Destructor();
-    static void __fastcall InternalDelete(TSHashTableReuse<T, TKey, N>* pThis, int, T* pNode);
-    static T* __fastcall InternalNew(TSHashTableReuse<T, TKey, N>* pThis, int, TSExplicitList<T, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
-    static void __fastcall Destroy(TSHashTableReuse<T, TKey, N>* pThis, int);
-    static TSHashTableReuse<T, TKey, N>* __fastcall ScalarDeletingDestructor(TSHashTableReuse<T, TKey, N>* pThis, int, uint32_t dwFlags);
-    TSHashTableReuse<T, TKey, N>* Constructor();
     void Unreferenced_00451160();
     uint8_t Unreferenced_00603ed0();
 };
@@ -283,20 +274,15 @@ public:
 template<class T, class THandle, int N>
 class TSExportTableSimple : public TSHashTableReuse<T, HASHKEY_NONE, N> {
 public:
-    struct Vtable {
-        /* 0x00 */ void (__fastcall *InternalDelete)(TSExportTableSimple<T, THandle, N>*, int, T*);
-        /* 0x04 */ T* (__fastcall *InternalNew)(TSExportTableSimple<T, THandle, N>*, int, TSExplicitList<T, -572662307>*, uint32_t, uint32_t);
-        /* 0x08 */ TSExportTableSimple<T, THandle, N>* (__fastcall *ScalarDeletingDestructor)(TSExportTableSimple<T, THandle, N>*, int, uint32_t);
-        /* 0x0C */ void (__fastcall *Destroy)(TSExportTableSimple<T, THandle, N>*, int);
-    };
-
     /* 0x44 */ HASHKEY_NONE tKey;
     /* 0x48 */ uint32_t nSequence;
     /* 0x4C */ int32_t bWrapped;
 
-    static void * vftable[4];
-    TSExportTableSimple<T, THandle, N>* Constructor();
-    static TSExportTableSimple<T, THandle, N>* __fastcall ScalarDeletingDestructor(TSExportTableSimple<T, THandle, N>* pThis, int, uint32_t dwFlags);
+    TSExportTableSimple() {
+      nSequence = ~(uint32_t)(uintptr_t)this & 0xfffffff;
+      bWrapped = 0;
+    }
+
     void Delete(T* pNode);
     T* Ptr(uint32_t nHandle);
     uint32_t GenerateUniqueHandle();
@@ -306,19 +292,8 @@ public:
 template<class T, class THandle, class TLockedHandle, class TSync, int N>
 class TSExportTableSync : public TSExportTableSimple<T, THandle, N> {
 public:
-    struct Vtable {
-        /* 0x00 */ void (__fastcall *InternalDelete)(TSExportTableSync<T, THandle, TLockedHandle, TSync, N>*, int, T*);
-        /* 0x04 */ T* (__fastcall *InternalNew)(TSExportTableSync<T, THandle, TLockedHandle, TSync, N>*, int, TSExplicitList<T, -572662307>*, uint32_t, uint32_t);
-        /* 0x08 */ TSExportTableSync<T, THandle, TLockedHandle, TSync, N>* (__fastcall *ScalarDeletingDestructor)(TSExportTableSync<T, THandle, TLockedHandle, TSync, N>*, int, uint32_t);
-        /* 0x0C */ void (__fastcall *Destroy)(TSExportTableSync<T, THandle, TLockedHandle, TSync, N>*, int);
-    };
-
     /* 0x50 */ TSync tSync;
 
-    static void * vftable[4];
-    void Destructor();
-    TSExportTableSync<T, THandle, TLockedHandle, TSync, N>* Constructor();
-    static TSExportTableSync<T, THandle, TLockedHandle, TSync, N>* __fastcall ScalarDeletingDestructor(TSExportTableSync<T, THandle, TLockedHandle, TSync, N>* pThis, int, uint32_t dwFlags);
     void SyncLeaveLock(int32_t nLockedHandle);
     void Unlock(int32_t nLockedHandle);
     void DeleteUnlock(T* pNode, int32_t nLockedHandle);
@@ -463,23 +438,13 @@ template<> void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::
 template<> TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags);
 
 // TSExportTableSimple<CELLIST, HCELLIST__*, 0>
-// const TSExportTableSimple<struct CELLIST,struct HCELLIST__ *,0>::vftable
-
 template<> void TSExportTableSimple<CELLIST, HCELLIST__*, 0>::Delete(::CELLIST * pNode);
 template<> ::CELLIST * TSExportTableSimple<CELLIST, HCELLIST__*, 0>::Ptr(uint32_t nHandle);
 template<> __declspec(noinline) inline uint32_t TSExportTableSimple<CELLIST, HCELLIST__*, 0>::GenerateUniqueHandle();
-template<> TSExportTableSimple<::CELLIST, HCELLIST__*, 0>* TSExportTableSimple<CELLIST, HCELLIST__*, 0>::Constructor();
 // Allocate the next available hash key from the CEL hash table and insert the new CEL list entry
 template<> ::CELLIST * TSExportTableSimple<CELLIST, HCELLIST__*, 0>::New(uint32_t * pHandle);
-// @blizzard TSExportTableSimple<CELLIST,HCELLIST__*,0> scalar deleting destructor (STORM.H)
-template<> TSExportTableSimple<::CELLIST, HCELLIST__*, 0>* __fastcall TSExportTableSimple<CELLIST, HCELLIST__*, 0>::ScalarDeletingDestructor(TSExportTableSimple<::CELLIST, HCELLIST__*, 0>* pThis, int, uint32_t dwFlags);
 
 // TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>
-// const TSExportTableSimple<struct SGAMEDATA,struct HSGAMEDATA__ *,0>::vftable
-
-template<> TSExportTableSimple<::SGAMEDATA, HSGAMEDATA__*, 0>* TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Constructor();
-// @blizzard TSExportTableSimple<SGAMEDATA,HSGAMEDATA__*,0> scalar deleting destructor (STORM.H)
-template<> TSExportTableSimple<::SGAMEDATA, HSGAMEDATA__*, 0>* __fastcall TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::ScalarDeletingDestructor(TSExportTableSimple<::SGAMEDATA, HSGAMEDATA__*, 0>* pThis, int, uint32_t dwFlags);
 template<> void TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Delete(::SGAMEDATA * pNode);
 // Looks up a game by 32-bit token in the hash-map without acquiring locks. Calls QSERVER_HashMapLookup with token as both key and unused parameter. Returns SGAMEDATA pointer if found, otherwise NULL. Caller must hold appropriate critical section.
 template<> ::SGAMEDATA * TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Ptr(uint32_t nHandle);
@@ -488,28 +453,16 @@ template<> __declspec(noinline) inline uint32_t TSExportTableSimple<SGAMEDATA, H
 template<> ::SGAMEDATA * TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::New(uint32_t * pHandle);
 
 // TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>
-// const TSExportTableSync<struct CELLIST,struct HCELLIST__ *,struct HLOCKEDCELLIST__ *,class CCritSect,0>::vftable
-
 template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::SyncEnterLock(int32_t * pLockedHandle, int32_t bForWriting);
 template<> int32_t TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::IsForWriting(int32_t nLockedHandle);
 template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::Unlock(int32_t nLockedHandle);
 template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::SyncLeaveLock(int32_t nLockedHandle);
 template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::DeleteUnlock(::CELLIST * pNode, int32_t nLockedHandle);
 template<> ::CELLIST * TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::Lock(uint32_t nHandle, int32_t * pLockedHandle, int32_t bForWriting);
-template<> TSExportTableSync<::CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>* TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::Constructor();
-template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::Destructor();
 // Tail-calls TSHASH_InsertCelListEntry and returns straight through; that callee computes pNewEntry via a vtable factory call and leaves it in EAX at its own RET, so this wrapper's real EAX at exit is the new cel-list entry pointer.
 template<> ::CELLIST * TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::NewLock(uint32_t * pHandle, int32_t * pLockedHandle);
-// @blizzard TSExportTableSync<CELLIST,HCELLIST__*,HLOCKEDCELLIST__*,CCritSect,0> scalar deleting destructor (STORM.H)
-template<> TSExportTableSync<::CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>* __fastcall TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::ScalarDeletingDestructor(TSExportTableSync<::CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>* pThis, int, uint32_t dwFlags);
 
 // TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>
-// const TSExportTableSync<struct SGAMEDATA,struct HSGAMEDATA__ *,struct HSGAMEDATALOCK__ *,class CCritSect,0>::vftable
-
-template<> void TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::Destructor();
-template<> TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::Constructor();
-// @blizzard TSExportTableSync<SGAMEDATA,HSGAMEDATA__*,HSGAMEDATALOCK__*,CCritSect,0> scalar deleting destructor (STORM.H)
-template<> inline TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* __fastcall TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::ScalarDeletingDestructor(TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pThis, int, uint32_t dwFlags);
 template<> void TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::SyncLeaveLock(int32_t nLockedHandle);
 template<> void TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::Unlock(int32_t nLockedHandle);
 template<> void TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::DeleteUnlock(::SGAMEDATA * pNode, int32_t nLockedHandle);
@@ -612,23 +565,19 @@ template<> __declspec(noinline) inline void TSHashObject<SGAMEDATA, HASHKEY_NONE
 template<> void TSHashObject<StringEntryNode, HASHKEY_STRI>::Destructor();
 
 // TSHashTable<CELLIST, HASHKEY_NONE>
-// const TSHashTable<struct CELLIST,class HASHKEY_NONE>::vftable
-
 template<> uint32_t TSHashTable<CELLIST, HASHKEY_NONE>::ComputeSlot(uint32_t dwHashVal);
 template<> __declspec(noinline) inline void TSHashTable<CELLIST, HASHKEY_NONE>::Unlink(::CELLIST * pNode);
 template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Delete(::CELLIST * pNode);
 template<> void TSHashTable<CELLIST, HASHKEY_NONE>::InternalClear(int32_t bUnlinkOnly);
 template<> __declspec(noinline) inline ::CELLIST * TSHashTable<CELLIST, HASHKEY_NONE>::Ptr(uint32_t dwHashVal, HASHKEY_NONE * pKey);
-template<> __declspec(noinline) inline void TSHashTable<CELLIST, HASHKEY_NONE>::Destructor();
+template<> __declspec(noinline) inline TSHashTable<CELLIST, HASHKEY_NONE>::~TSHashTable();
 // @blizzard TSHashTable<CELLIST,HASHKEY_NONE>::InternalNew (STORM.H)
-template<> ::CELLIST * __fastcall TSHashTable<CELLIST, HASHKEY_NONE>::InternalNew(TSHashTable<::CELLIST, HASHKEY_NONE>* pThis, int, TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
+template<> ::CELLIST * TSHashTable<CELLIST, HASHKEY_NONE>::InternalNew(TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
 // @blizzard TSHashTable<CELLIST,HASHKEY_NONE>::InternalDelete (STORM.H)
-template<> void __fastcall TSHashTable<CELLIST, HASHKEY_NONE>::InternalDelete(TSHashTable<::CELLIST, HASHKEY_NONE>* pThis, int, ::CELLIST * pNode);
+template<> void TSHashTable<CELLIST, HASHKEY_NONE>::InternalDelete(::CELLIST * pNode);
 // @blizzard TSHashTable<CELLIST,HASHKEY_NONE>::Destroy (STORM.H)
-template<> void __fastcall TSHashTable<CELLIST, HASHKEY_NONE>::Destroy(TSHashTable<::CELLIST, HASHKEY_NONE>* pThis, int);
-// @blizzard TSHashTable<CELLIST,HASHKEY_NONE> scalar deleting destructor (STORM.H)
-template<> TSHashTable<::CELLIST, HASHKEY_NONE>* __fastcall TSHashTable<CELLIST, HASHKEY_NONE>::ScalarDeletingDestructor(TSHashTable<::CELLIST, HASHKEY_NONE>* pThis, int, uint32_t dwFlags);
-template<> __declspec(noinline) inline TSHashTable<::CELLIST, HASHKEY_NONE>* TSHashTable<CELLIST, HASHKEY_NONE>::Constructor();
+template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Destroy();
+template<> __declspec(noinline) inline TSHashTable<CELLIST, HASHKEY_NONE>::TSHashTable();
 // Rehash all CelList entries into a doubled bucket array
 template<> void TSHashTable<CELLIST, HASHKEY_NONE>::GrowListArray();
 // Check load factor; if chain too long trigger a rehash of the CelList hash table
@@ -637,8 +586,6 @@ template<> __declspec(noinline) inline int32_t TSHashTable<CELLIST, HASHKEY_NONE
 template<> __declspec(noinline) inline ::CELLIST * TSHashTable<CELLIST, HASHKEY_NONE>::New(uint32_t dwHashVal, HASHKEY_NONE * pKey, uint32_t nExtraBytes, uint32_t dwFlags);
 
 // TSHashTable<MappingEntryNode, HASHKEY_STRI>
-// const TSHashTable<struct MappingEntryNode,class HASHKEY_STRI>::vftable
-
 template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear_Unref_00604070();
 // Test a flag bit in nBucketMask field of the hash table (variant 2)
 template<> uint32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::ComputeSlot(uint32_t dwHashVal);
@@ -647,37 +594,31 @@ template<> __declspec(noinline) inline void TSHashTable<MappingEntryNode, HASHKE
 template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear();
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey);
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(char * szKey);
-template<> __declspec(noinline) inline void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Destructor();
+template<> __declspec(noinline) inline TSHashTable<MappingEntryNode, HASHKEY_STRI>::~TSHashTable();
 // @sourcefile .\Chat\Ignorelist.cpp
 // @blizzard TSHashTable<MappingEntryNode,HASHKEY_STRI>::InternalDelete (STORM.H)
-template<> void __fastcall TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalDelete(TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* pThis, int, ::MappingEntryNode * pNode);
+template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalDelete(::MappingEntryNode * pNode);
 // @blizzard TSHashTable<MappingEntryNode,HASHKEY_STRI>::InternalNew (STORM.H)
-template<> ::MappingEntryNode * __fastcall TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalNew(TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* pThis, int, TSExplicitList<::MappingEntryNode, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
+template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalNew(TSExplicitList<::MappingEntryNode, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
 // @blizzard TSHashTable<MappingEntryNode,HASHKEY_STRI>::Destroy (STORM.H)
-template<> void __fastcall TSHashTable<MappingEntryNode, HASHKEY_STRI>::Destroy(TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* pThis, int);
-// @blizzard TSHashTable<MappingEntryNode,HASHKEY_STRI> scalar deleting destructor (STORM.H)
-template<> TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* __fastcall TSHashTable<MappingEntryNode, HASHKEY_STRI>::ScalarDeletingDestructor(TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* pThis, int, uint32_t dwFlags);
+template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Destroy();
 template<> __declspec(noinline) inline void TSHashTable<MappingEntryNode, HASHKEY_STRI>::GrowListArray();
-template<> TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* TSHashTable<MappingEntryNode, HASHKEY_STRI>::Constructor();
+template<> TSHashTable<MappingEntryNode, HASHKEY_STRI>::TSHashTable();
 // Check load factor and rehash the mapping entry hash table if chain length exceeds threshold
 template<> __declspec(noinline) inline int32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot);
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New(uint32_t dwHashVal, ::HASHKEY_STRI * pKey, uint32_t nExtraBytes, uint32_t dwFlags);
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags);
 
 // TSHashTable<SGAMEDATA, HASHKEY_NONE>
-// const TSHashTable<struct SGAMEDATA,class HASHKEY_NONE>::vftable
-
 template<> __declspec(noinline) inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::InternalClear(int32_t bUnlinkOnly);
-template<> __declspec(noinline) inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Destructor();
+template<> __declspec(noinline) inline TSHashTable<SGAMEDATA, HASHKEY_NONE>::~TSHashTable();
 // @blizzard TSHashTable<SGAMEDATA,HASHKEY_NONE>::InternalDelete (STORM.H)
-template<> inline void __fastcall TSHashTable<SGAMEDATA, HASHKEY_NONE>::InternalDelete(TSHashTable<::SGAMEDATA, HASHKEY_NONE>* pThis, int, ::SGAMEDATA * pNode);
+template<> inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::InternalDelete(::SGAMEDATA * pNode);
 // @blizzard TSHashTable<SGAMEDATA,HASHKEY_NONE>::InternalNew (STORM.H)
-template<> inline ::SGAMEDATA * __fastcall TSHashTable<SGAMEDATA, HASHKEY_NONE>::InternalNew(TSHashTable<::SGAMEDATA, HASHKEY_NONE>* pThis, int, TSExplicitList<::SGAMEDATA, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
+template<> inline ::SGAMEDATA * TSHashTable<SGAMEDATA, HASHKEY_NONE>::InternalNew(TSExplicitList<::SGAMEDATA, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
 // @blizzard TSHashTable<SGAMEDATA,HASHKEY_NONE>::Destroy (STORM.H)
-template<> inline void __fastcall TSHashTable<SGAMEDATA, HASHKEY_NONE>::Destroy(TSHashTable<::SGAMEDATA, HASHKEY_NONE>* pThis, int);
-// @blizzard TSHashTable<SGAMEDATA,HASHKEY_NONE> scalar deleting destructor (STORM.H)
-template<> inline TSHashTable<::SGAMEDATA, HASHKEY_NONE>* __fastcall TSHashTable<SGAMEDATA, HASHKEY_NONE>::ScalarDeletingDestructor(TSHashTable<::SGAMEDATA, HASHKEY_NONE>* pThis, int, uint32_t dwFlags);
-template<> inline TSHashTable<::SGAMEDATA, HASHKEY_NONE>* TSHashTable<SGAMEDATA, HASHKEY_NONE>::Constructor();
+template<> inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Destroy();
+template<> inline TSHashTable<SGAMEDATA, HASHKEY_NONE>::TSHashTable();
 template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Clear();
 // Unlinks a SGAMEDATA from up to two intrusive hash-table chains (pHashLink1/pHashLink2 with their corresponding nHashLinkOffset fields). For each non-null link, computes the back-pointer using the stored offset, patches the predecessor's next pointer to skip this node, then zeroes the game's own link field and offset. Called during game teardown to remove the game from name/token lookup tables before freeing memory.
 template<> __declspec(noinline) inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Unlink(::SGAMEDATA * pNode);
@@ -691,8 +632,6 @@ template<> __declspec(noinline) inline int32_t TSHashTable<SGAMEDATA, HASHKEY_NO
 template<> __declspec(noinline) inline ::SGAMEDATA * TSHashTable<SGAMEDATA, HASHKEY_NONE>::New(uint32_t dwHashVal, HASHKEY_NONE * pKey, uint32_t nExtraBytes, uint32_t dwFlags);
 
 // TSHashTable<StringEntryNode, HASHKEY_STRI>
-// const TSHashTable<struct StringEntryNode,class HASHKEY_STRI>::vftable
-
 // Test a flag bit in nBucketMask field of the hash table
 template<> uint32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::ComputeSlot(uint32_t dwHashVal);
 template<> __declspec(noinline) inline void TSHashTable<StringEntryNode, HASHKEY_STRI>::Unlink(::StringEntryNode * pNode);
@@ -703,55 +642,45 @@ template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Clear();
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::DeleteNode(::StringEntryNode * pNode);
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey);
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(char * szKey);
-template<> __declspec(noinline) inline void TSHashTable<StringEntryNode, HASHKEY_STRI>::Destructor();
+template<> __declspec(noinline) inline TSHashTable<StringEntryNode, HASHKEY_STRI>::~TSHashTable();
 // @blizzard TSHashTable<StringEntryNode,HASHKEY_STRI>::InternalNew (STORM.H)
-template<> ::StringEntryNode * __fastcall TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalNew(TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* pThis, int, TSExplicitList<::StringEntryNode, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
+template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalNew(TSExplicitList<::StringEntryNode, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
 // @blizzard TSHashTable<StringEntryNode,HASHKEY_STRI>::InternalDelete (STORM.H)
-template<> void __fastcall TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalDelete(TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* pThis, int, ::StringEntryNode * pNode);
+template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalDelete(::StringEntryNode * pNode);
 // @blizzard TSHashTable<StringEntryNode,HASHKEY_STRI>::Destroy (STORM.H)
-template<> void __fastcall TSHashTable<StringEntryNode, HASHKEY_STRI>::Destroy(TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* pThis, int);
-// @blizzard TSHashTable<StringEntryNode,HASHKEY_STRI> scalar deleting destructor (STORM.H)
-template<> TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* __fastcall TSHashTable<StringEntryNode, HASHKEY_STRI>::ScalarDeletingDestructor(TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* pThis, int, uint32_t dwFlags);
+template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Destroy();
 template<> __declspec(noinline) inline void TSHashTable<StringEntryNode, HASHKEY_STRI>::GrowListArray();
-template<> TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* TSHashTable<StringEntryNode, HASHKEY_STRI>::Constructor();
+template<> TSHashTable<StringEntryNode, HASHKEY_STRI>::TSHashTable();
 // Check load factor and rehash the string entry hash table if chain length exceeds threshold
 template<> __declspec(noinline) inline int32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot);
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(uint32_t dwHashVal, ::HASHKEY_STRI * pKey, uint32_t nExtraBytes, uint32_t dwFlags);
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags);
 
 // TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>
-// const TSHashTableReuse<struct CELLIST,class HASHKEY_NONE,0>::vftable
-
 template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDestroy();
-template<> TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Constructor();
+template<> TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::TSHashTableReuse();
 template<> uint8_t TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Unreferenced_00603ed0();
 // Free a pool node: flush its active CelList, unlink from free list, unlink both entries, then SMemFree
 // @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::InternalDelete (STORM.H)
-template<> void __fastcall TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDelete(TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* pThis, int, ::CELLIST * pNode);
+template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDelete(::CELLIST * pNode);
 // @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::InternalNew (STORM.H)
-template<> ::CELLIST * __fastcall TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalNew(TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* pThis, int, TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
+template<> ::CELLIST * TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalNew(TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
 // Destructor: free all chunk lists and pool nodes, unlink free lists, call base hash table dtor
-template<> __declspec(noinline) inline void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Destructor();
+template<> __declspec(noinline) inline TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::~TSHashTableReuse();
 // Clear all bucket chains and free all CelList chunk pools
 // @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::Destroy (STORM.H)
-template<> void __fastcall TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Destroy(TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* pThis, int);
-// @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0> scalar deleting destructor (STORM.H)
-template<> TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* __fastcall TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::ScalarDeletingDestructor(TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* pThis, int, uint32_t dwFlags);
+template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Destroy();
 
 // TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>
-// const TSHashTableReuse<struct SGAMEDATA,class HASHKEY_NONE,0>::vftable
-
 template<> void TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalDestroy();
-template<> inline void TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Destructor();
+template<> inline TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::~TSHashTableReuse();
 // @blizzard TSHashTableReuse<SGAMEDATA,HASHKEY_NONE,0>::InternalDelete (STORM.H)
-template<> inline void __fastcall TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalDelete(TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>* pThis, int, ::SGAMEDATA * pNode);
+template<> inline void TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalDelete(::SGAMEDATA * pNode);
 // @blizzard TSHashTableReuse<SGAMEDATA,HASHKEY_NONE,0>::InternalNew (STORM.H)
-template<> inline ::SGAMEDATA * __fastcall TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalNew(TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>* pThis, int, TSExplicitList<::SGAMEDATA, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
+template<> inline ::SGAMEDATA * TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalNew(TSExplicitList<::SGAMEDATA, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
 // @blizzard TSHashTableReuse<SGAMEDATA,HASHKEY_NONE,0>::Destroy (STORM.H)
-template<> inline void __fastcall TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Destroy(TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>* pThis, int);
-// @blizzard TSHashTableReuse<SGAMEDATA,HASHKEY_NONE,0> scalar deleting destructor (STORM.H)
-template<> inline TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>* __fastcall TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::ScalarDeletingDestructor(TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>* pThis, int, uint32_t dwFlags);
-template<> __declspec(noinline) inline TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>* TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Constructor();
+template<> inline void TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Destroy();
+template<> __declspec(noinline) inline TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::TSHashTableReuse();
 template<> void TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Unreferenced_00451160();
 
 // TSLink<CELLIST>

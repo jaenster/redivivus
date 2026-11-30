@@ -50,8 +50,6 @@ namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_477 = &GFX_InitGlobalCrit
 namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_478 = &GFX_DestroyGlobalCriticalSection; }
 namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_479 = &CELCMP_ApplyColorKeyToAllPixels; }
 namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_480 = &__GSHandlerCheck_EH_6ca286; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_481 = &StaticInit_gCelCmpCacheHandler; }
-namespace D2CMP::SRC::CelCmp { constexpr auto d2lua_ov_482 = &StaticFini_gCelCmpCacheHandler; }
 
 D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetDirectionFrameTableIndex", ::D2CMP::SRC::CelCmp::d2lua_ov_435, "nnn");
 D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetPaletteShiftValue", ::D2CMP::SRC::CelCmp::d2lua_ov_436, "nnnnn");
@@ -99,8 +97,6 @@ D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GFX_InitGlobalCriticalSection", ::D2CMP::SRC::C
 D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.GFX_DestroyGlobalCriticalSection", ::D2CMP::SRC::CelCmp::d2lua_ov_478, "v");
 D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_ApplyColorKeyToAllPixels", ::D2CMP::SRC::CelCmp::d2lua_ov_479, "vppn");
 D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.__GSHandlerCheck_EH_6ca286", ::D2CMP::SRC::CelCmp::d2lua_ov_480, "npppp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.StaticInit_gCelCmpCacheHandler", ::D2CMP::SRC::CelCmp::d2lua_ov_481, "v");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.StaticFini_gCelCmpCacheHandler", ::D2CMP::SRC::CelCmp::d2lua_ov_482, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(435, "D2CMP.SRC.CelCmp.CELCMP_GetDirectionFrameTableIndex", ::D2CMP::SRC::CelCmp::d2lua_ov_435, 6, "nnn", ""),
@@ -149,8 +145,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(478, "D2CMP.SRC.CelCmp.GFX_DestroyGlobalCriticalSection", ::D2CMP::SRC::CelCmp::d2lua_ov_478, 6, "v", ""),
     D2LUA_OV(479, "D2CMP.SRC.CelCmp.CELCMP_ApplyColorKeyToAllPixels", ::D2CMP::SRC::CelCmp::d2lua_ov_479, 6, "vppn", "void|pfnTilecmpPixelCallback"),
     D2LUA_OV(480, "D2CMP.SRC.CelCmp.__GSHandlerCheck_EH_6ca286", ::D2CMP::SRC::CelCmp::d2lua_ov_480, 6, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(481, "D2CMP.SRC.CelCmp.StaticInit_gCelCmpCacheHandler", ::D2CMP::SRC::CelCmp::d2lua_ov_481, 6, "v", ""),
-    D2LUA_OV(482, "D2CMP.SRC.CelCmp.StaticFini_gCelCmpCacheHandler", ::D2CMP::SRC::CelCmp::d2lua_ov_482, 6, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_CelCmp = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
