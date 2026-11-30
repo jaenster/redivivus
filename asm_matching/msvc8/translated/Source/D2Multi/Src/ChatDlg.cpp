@@ -3764,7 +3764,7 @@ uint32_t __fastcall OOGMENU_CreateGame(mcp0x03data * pMcpData, char * szServerIp
 
 // Battle.net game creation and joining functions - handle both realm and open bnet modes
 // 1.14d mac: 002d20b0
-void __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp) {
+BOOL __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp) {
     void* nAddress;
     int32_t nHasPeer;
     uint16_t* pwszError;
@@ -3805,13 +3805,13 @@ void __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPa
         D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x04_JoinGame(szGameName, szPassword, CreateJoinGameRequestId);
         OOGUtilities::LastGameRequestId = CreateJoinGameRequestId;
         D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(&pGameListCache->sControl, 1);
-        return;
+        return TRUE;
       }
 
       OOGUtilities::gpChatFormList = 0;
       pwszError = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
       UIMENU_DrawSpecificJoinGameError(pwszError, OOGUtilities::OOG_DisableControlCallback);
-      return;
+      return FALSE;
     }
 
     OOGUtilities::D2IniData_multiplayer->nGAMETYPE = GAMETYPE_OBNET_JOIN;
@@ -3826,6 +3826,7 @@ void __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPa
     gnOpenBNetMode = 1;
     D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(nullptr);
     D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    return TRUE;
 }
 
 // Change callback of gpCtlChannelNameEditBox: calls CHATDLG_UpdateChannelOkButtonState and returns 1.
