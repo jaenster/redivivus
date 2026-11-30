@@ -729,9 +729,7 @@ void __stdcall WEATHER_UpdateParticles(D2SeedStrc * pSeed) {
 
     int nIndex;
     int nXDrift;
-    float fVar1;
     float fDepthFactor;
-    float fSinOffset;
     float fScaledSpeed;
     if (nWeatherParticleCountAct5) {
       fDepthFactor = Fog::MATH_sinTable_f32_LookupOffset(gnWeatherParticleOffsetYModulo);
@@ -747,10 +745,8 @@ void __stdcall WEATHER_UpdateParticles(D2SeedStrc * pSeed) {
     for (nIndex = 0; nIndex <= pEnvironmentParticles->nHighestUsedIndex; nIndex++) {
       if (pParticleData->nFlags) {
         fScaledSpeed = (float)(int)((float)pParticleData->nSpeed * fDepthFactor);
-        fVar1 = Fog::MATH_sinTable_f32_LookupOffset(gnWeatherParticleOffsetYModulo);
-        nXDrift = (int)(fVar1 * fScaledSpeed);
-        fVar1 = Fog::MATH_sinTable_f32_Lookup(gnWeatherParticleOffsetYModulo);
-        pParticleData->nPosY += (int)(fVar1 * fScaledSpeed) - gnCameraWorldDeltaY;
+        nXDrift = (int)(Fog::MATH_sinTable_f32_LookupOffset(gnWeatherParticleOffsetYModulo) * fScaledSpeed);
+        pParticleData->nPosY += (int)(Fog::MATH_sinTable_f32_Lookup(gnWeatherParticleOffsetYModulo) * fScaledSpeed) - gnCameraWorldDeltaY;
         if (pParticleData->nPosY > pParticleData->nMaxY) {
           pParticleData->nDying = 1;
         }
@@ -761,15 +757,14 @@ void __stdcall WEATHER_UpdateParticles(D2SeedStrc * pSeed) {
               WEATHER_SpawnParticle(pSeed);
             }
           } else {
-            nXDrift = 0;
             pParticleData->nSpeed = 0;
+            nXDrift = 0;
             pParticleData->nFadeCountdown--;
           }
         }
         if (pParticleData->nFlags) {
           if (nWeatherParticleCountAct5 && !pParticleData->nDying) {
-            fSinOffset = Fog::MATH_sinTable_f32_Lookup((uint32_t)(gnWeatherParticleSinPhase << 9) / 0x19 + pParticleData->nSinPhaseOffset & 0x1ff);
-            nXDrift += (int)(fSinOffset + fSinOffset);
+            nXDrift += (int)(Fog::MATH_sinTable_f32_Lookup((uint32_t)(gnWeatherParticleSinPhase << 9) / 0x19 + pParticleData->nSinPhaseOffset & 0x1ff) * 2);
           }
 
           pParticleData->nPosX += nXDrift - gnCameraWorldDeltaX;

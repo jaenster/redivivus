@@ -34,8 +34,8 @@ extern BOOL D2CLIENT_ExitVar3;
 extern BOOL gLevelLoadInProgress;
 extern uint32_t ExitingGame;
 extern uint32_t EnteringGame;
-extern uint32_t gnCameraWorldDeltaX;
-extern uint32_t gnCameraWorldDeltaY;
+extern int gnCameraWorldDeltaX;
+extern int gnCameraWorldDeltaY;
 
 namespace D2Game { namespace Save {
 // lpBuffer parameter of GetUserNameA
