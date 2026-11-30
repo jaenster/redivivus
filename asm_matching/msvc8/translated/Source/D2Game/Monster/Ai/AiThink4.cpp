@@ -7938,129 +7938,116 @@ void __fastcall AITHINK_Fn1_Raven(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
 // Per-tick AI think handler for a ranged hireling/pet (e.g. Rogue Scout mercenary). Resolves the owner unit; if none, optionally casts the configured owner-buff skill at the owner's position and restarts AI think, else plans next move. Caches owner GUID. In town it just follows the owner (AI_Pet_EvaluateMovementPriority). In combat it finds a target in range (MONSTERAI_FindTargetInRange / FindBestTarget), validates line-of-sight (TestIfMonsterCanHitTarget), computes a velocity percentage from MonStats speed columns and the owner-distance. If too far from owner it buffs the owner; otherwise it executes pet movement/follow behavior keyed on owner anim-mode, then either approaches/melees the target, casts a skill at a distance offset, or wanders. Operates on a D2AiGeneralStrc table passed as ppAiGeneralTable; many per-difficulty params indexed by pGame->nDifficulty.
 // 1.14d mac: 002acd36
 void __fastcall AITHINK_Fn1_DruidWolf_SpiritWolf(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    int32_t nTargetOrSkillPosY;
-    int nMoveOrFollowResult;
-    int32_t aiCtx;
-    BOOL nCollisionDist;
-    int32_t pOwnerUnit;
-    int nVelocity;
-    int32_t pBestTarget;
-    AI_Hireling_ThinkRangedCombat_Slotm10 uSlot10;
-    D2MonStatsTxt* pAiGeneral;
-    pAiGeneral = pAiParam->pMonStats;
-    uSlot10.pAiGeneral = pAiParam->pMonsterAiGeneral;
-    D2UnitStrc* pOwner;
-    pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (!pOwner) {
-      pOwner = uSlot10.pAiGeneral->nOwnerGUIDEx ? UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, (uint32_t)uSlot10.pAiGeneral->nOwnerGUIDEx) : 0;
-      if (!pOwner) {
-        PlanNextAiMove(pGame, pUnit, 10);
-        return;
-      }
-      if (pAiGeneral->aSkill[0] < 0) {
-        PlanNextAiMove(pGame, pUnit, 10);
-        return;
-      }
-
-      nTargetOrSkillPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pOwner);
-      SERVER_UNIT_CastSkill(pGame, pUnit, pAiGeneral->aSkMode[0], (int)pAiGeneral->aSkill[0], nullptr, D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), nTargetOrSkillPosY);
-      GAME::Event::SetEvent(pGame, pUnit, 0, pGame->dwGameFrame + 6, 0, 0);
-      RestartAiThink(pGame, pUnit, 8);
-      return;
-    }
-
-    uSlot10.pAiGeneral->nOwnerGUIDEx = pOwner->nUnitGUID;
-    D2RoomStrc* pRoom;
-    pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    BOOL bInTown;
-    bInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (bInTown) {
-      nMoveOrFollowResult = AI_Pet_EvaluateMovementPriority(pGame, pUnit, nullptr, pOwner, 0, pAiParam, 0, 6);
-      if (nMoveOrFollowResult) {
-        return;
-      }
-
-      PlanNextAiMove(pGame, pUnit, 0x21);
-      return;
-    }
-
-    int bEngaged;
-    bEngaged = (int)pAiGeneral->aip[3][pGame->nDifficulty];
-    D2UnitStrc* aiParamStrc;
-    aiParamStrc = MONSTERAI_FindTargetInRange(pGame, pUnit, uSlot10.pAiGeneral, &pOwnerUnit, &pBestTarget, bEngaged);
-    uSlot10.pLife0 = MONSTERAI_FindBestTarget(pGame, pOwner, uSlot10.pAiGeneral, &aiCtx, &nCollisionDist);
-    if (aiParamStrc) {
-      bInTown = TestIfMonsterCanHitTarget(pUnit, aiParamStrc);
-      if (bInTown) {
-        goto follow_owner_or_engage;
-      }
-
-      aiParamStrc = 0;
-    }
-    if (uSlot10.pLife0) {
-      pOwnerUnit = AI::GetDistance(pUnit, uSlot10.pLife0);
-      if (pOwnerUnit < bEngaged) {
-        bInTown = TestIfMonsterCanHitTarget(pUnit, uSlot10.pLife0);
-        if (!bInTown) {
-          aiParamStrc = uSlot10.pLife0;
+      if (pAiGeneral->dwArg2) {
+        D2UnitStrc* pPlayer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pAiGeneral->dwArg2);
+        if (pPlayer && pMonStats->aSkill[0] >= 0) {
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], nullptr, D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer), D2Common::Units::GetYPosFromDynamicPathUnit(pPlayer));
+          GAME::Event::SetEvent(pGame, pUnit, 0, pGame->dwGameFrame + 6, 0, 0);
+          RestartAiThink(pGame, pUnit, 8);
+          return;
         }
       }
+
+      PlanNextAiMove(pGame, pUnit, 10);
+      return;
     }
 
-    follow_owner_or_engage:
-    if (pAiGeneral->Velocity <= 0 || (nVelocity = pAiGeneral->Run * 100 / (int)pAiGeneral->Velocity - 100 , nVelocity >= 100)) {
-      nVelocity = 100;
+    pAiGeneral->dwArg2 = D2Common::Units::GetGUIDInline(pOwner);
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+      if (!AI_Pet_EvaluateMovementPriority(pGame, pUnit, nullptr, pOwner, 0, pAiParam, 0, 6)) {
+        PlanNextAiMove(pGame, pUnit, 33);
+      }
+      return;
     }
-    int32_t pRangeTarget = D2Common::Collision::GetCollisionDistance(pOwner, pUnit);
-    if (pAiGeneral->aSkill[0] >= 0 && pRangeTarget > 0x32) {
-      nTargetOrSkillPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pOwner);
-      SERVER_UNIT_CastSkill(pGame, pUnit, pAiGeneral->aSkMode[0], (int)pAiGeneral->aSkill[0], nullptr, D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), nTargetOrSkillPosY);
+
+    const int32_t nRange = pMonStats->aip[3][pGame->nDifficulty];
+    int nDistance;
+    int bEngaged;
+    D2UnitStrc* pTarget = MONSTERAI_FindTargetInRange(pGame, pUnit, pAiGeneral, &nDistance, &bEngaged, nRange);
+    int32_t nOwnerTargetDistance;
+    BOOL bOwnerCombat;
+    D2UnitStrc* pOwnerTarget = MONSTERAI_FindBestTarget(pGame, pOwner, pAiGeneral, &nOwnerTargetDistance, &bOwnerCombat);
+    if (pTarget && !TestIfMonsterCanHitTarget(pUnit, pTarget)) {
+      pTarget = nullptr;
+    }
+
+    if (!pTarget && pOwnerTarget) {
+      nDistance = AI::GetDistance(pUnit, pOwnerTarget);
+      if (nDistance < nRange && !TestIfMonsterCanHitTarget(pUnit, pOwnerTarget)) {
+        pTarget = pOwnerTarget;
+      }
+    }
+
+    int32_t nRunBonus;
+    if (pMonStats->Velocity <= 0 || (nRunBonus = pMonStats->Run * 100 / pMonStats->Velocity - 100) >= 100) {
+      nRunBonus = 100;
+    }
+
+    const int32_t nOwnerDistance = D2Common::Collision::GetCollisionDistance(pOwner, pUnit);
+    if (pMonStats->aSkill[0] >= 0 && nOwnerDistance > 50) {
+      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], nullptr, D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), D2Common::Units::GetYPosFromDynamicPathUnit(pOwner));
       GAME::Event::SetEvent(pGame, pUnit, 0, pGame->dwGameFrame + 4, 0, 0);
       RestartAiThink(pGame, pUnit, 10);
       return;
     }
-    if (!(pRangeTarget <= pAiGeneral->aip[4][pGame->nDifficulty] || (nTargetOrSkillPosY = AI_Pet_ExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 1, 100, 0) , !nTargetOrSkillPosY))) {
+
+    if (nOwnerDistance > pMonStats->aip[4][pGame->nDifficulty]) {
+      if (AI_Pet_ExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 1, 100, 0)) {
+        return;
+      }
+    }
+
+    const eD2PlayerAnimMode eOwnerMode = pOwner->eAnimMode.ePlayerMode;
+    if (nOwnerDistance > pMonStats->aip[2][pGame->nDifficulty]) {
+      if (eOwnerMode == Walk || eOwnerMode == TownWalk) {
+        if (AI_Pet_ExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 0, 0)) {
+          return;
+        }
+      }
+
+      if (eOwnerMode == eD2PlayerAnimMode_ns::Run) {
+        if (AI_Pet_ExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 1, 100, 0)) {
+          return;
+        }
+      }
+    }
+
+    if (AI_Pet_EvaluateMovementPriority(pGame, pUnit, pTarget, pOwner, bEngaged, pAiParam, 1, 6)) {
       return;
     }
 
-    uSlot10.eOwnerMode = *(eD2PlayerAnimMode*)&pOwner->eAnimMode;
-    if (!(pRangeTarget <= pAiGeneral->aip[2][pGame->nDifficulty] || (uSlot10.eOwnerMode != Walk && uSlot10.eOwnerMode != TownWalk || (nTargetOrSkillPosY = AI_Pet_ExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 0, 0) , !nTargetOrSkillPosY)) && (uSlot10.eOwnerMode != eD2PlayerAnimMode_ns::Run || (nTargetOrSkillPosY = AI_Pet_ExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 1, 100, 0) , !nTargetOrSkillPosY)))) {
-      return;
-    }
-
-    nMoveOrFollowResult = AI_Pet_EvaluateMovementPriority(pGame, pUnit, aiParamStrc, pOwner, pBestTarget, pAiParam, 1, 6);
-    if (nMoveOrFollowResult) {
-      return;
-    }
-    if (aiParamStrc) {
-      if (pBestTarget) {
-        AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, aiParamStrc);
-        RestartAiThink(pGame, pUnit, (int)pAiGeneral->aip[0][pGame->nDifficulty]);
+    if (pTarget) {
+      if (bEngaged) {
+        AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
+        RestartAiThink(pGame, pUnit, pMonStats->aip[0][pGame->nDifficulty]);
         return;
       }
 
-      nTargetOrSkillPosY = D2Common::Collision::GetCollisionDistance(pOwner, aiParamStrc);
-      if (nTargetOrSkillPosY < bEngaged) {
-        AITACTICS_SetPathOverrides(pUnit, 0, nVelocity, '\0');
-        MONSTERAI_CommandRunToUnitDirect(pGame, pUnit, aiParamStrc);
+      if (D2Common::Collision::GetCollisionDistance(pOwner, pTarget) < nRange) {
+        AITACTICS_SetPathOverrides(pUnit, 0, nRunBonus, 0);
+        MONSTERAI_CommandRunToUnitDirect(pGame, pUnit, pTarget);
         return;
       }
-      if (pRangeTarget > 10) {
+
+      if (nOwnerDistance > 10) {
         MONSTERAI_CommandWalkToDistance(pGame, pUnit, pOwner, 8, 6);
         return;
       }
 
-      PlanNextAiMove(pGame, pUnit, 0xf);
+      PlanNextAiMove(pGame, pUnit, 15);
       return;
     }
 
-    uint32_t nRandRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-    if ((int)nRandRoll < (int)pAiGeneral->aip[1][pGame->nDifficulty]) {
+    if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[1][pGame->nDifficulty]) {
       WalkRandomOffset(pGame, pUnit, 10);
       return;
     }
 
-    PlanNextAiMove(pGame, pUnit, 0xf);
+    PlanNextAiMove(pGame, pUnit, 15);
 }
 
 // Per-think server AI for a melee hireling/pet (__fastcall: pGame, pUnit, ppAiGeneralTable). Resolves the owner unit (re-finding the player from a cached GUID if needed). If the owner is in town, defers to AI_Pet_EvaluateMovementPriority/PlanNextAiMove (follow behavior). Otherwise finds a target in range (MONSTERAI_FindTargetInRange) and the best reachable target (MONSTERAI_FindBestTarget), discarding ones that cannot be hit or are beyond range. Computes a run-speed-derived combat-speed pct. If the owner is too far (>distance threshold) casts the owner-recall/teleport skill or runs/walks back via AI_Pet_ExecuteMovementBehavior matching the owner's anim mode (Run/Walk/TownWalk). May seek and revive a nearby corpse (SKILLEMONST_FindNearbyCorpse) by casting its corpse skill in melee range. Otherwise engages the chosen target (CalledOnEndAiFunction1), runs toward it, or wanders, then schedules the next think. Reads difficulty-indexed ranges/chances from the AiGeneral table.

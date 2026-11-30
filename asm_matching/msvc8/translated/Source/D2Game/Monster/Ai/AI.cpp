@@ -1741,97 +1741,72 @@ D2UnitStrc * __fastcall MONSTERAI_FindMonsterToResurrect(::SGAMEDATA * dwUnused,
 // Passes MONSTERAI_FindMonsterToResurrect by address.
 // 1.14d mac: 00290b96
 void __fastcall AITHINK_Fn1_GreaterMummy(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    D2AiResurrectScanStrc DStack_44;
-    uint32_t nSeedHighScratch2;
-    uint32_t nSeedHighScratch;
-    uint32_t sNewSeed;
     int32_t nDistToTarget = pAiParam->nDistanceToTarget;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
-    if (pAiParam->bEngagedInCombat) {
-      sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-      if ((int)(sNewSeed % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-        AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
-        return;
-      }
-    }
-    if ((int)nDistToTarget < 5) {
-      sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-      if ((int)(sNewSeed % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-        AI_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
-        return;
-      }
+    if (pAiParam->bEngagedInCombat && (int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty]) {
+      AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
+      return;
     }
 
-    DStack_44.pResurrectTarget = 0;
-    DStack_44.pDamagedAlly = 0;
-    DStack_44.nMatchCount = 0;
-    DStack_44.nInRangeCount = 0;
-    int nMonClassId = (int)pMonStats->aip[4][pGame->nDifficulty];
-    DStack_44.nMaxScanRadius = nMonClassId * nMonClassId;
-    DStack_44.bUndeadOnly = 0;
-    DStack_44.bAllowType8 = 0;
-    if (!pUnit) {
-      nMonClassId = -1;
-    } else {
-      nMonClassId = pUnit->nClassId;
+    if (nDistToTarget < 5 && (int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty]) {
+      AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack2, pTarget);
+      return;
     }
-    if (nMonClassId == (D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0xe5 ? -1 : 0xe5)) {
+
+    D2AiResurrectScanStrc sScan;
+    sScan.pResurrectTarget = nullptr;
+    sScan.pDamagedAlly = nullptr;
+    sScan.nMatchCount = 0;
+    sScan.nInRangeCount = 0;
+    const int32_t nScanRadius = pMonStats->aip[4][pGame->nDifficulty];
+    sScan.nMaxScanRadius = nScanRadius * nScanRadius;
+    sScan.bUndeadOnly = 0;
+    sScan.bAllowType8 = 0;
+    if (D2Common::Units::GetClassIdInline(pUnit) == D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitRadament)) {
       Quests::QUESTS::A2Q2::Q09_AICallback_GreaterMummy(pGame, pUnit);
-      nMonClassId = pMonStats->aip[4][pGame->nDifficulty] + 10;
-      DStack_44.nMaxScanRadius = nMonClassId * nMonClassId;
-      DStack_44.bUndeadOnly = 1;
+      sScan.nMaxScanRadius = (pMonStats->aip[4][pGame->nDifficulty] + 10) * (pMonStats->aip[4][pGame->nDifficulty] + 10);
+      sScan.bUndeadOnly = 1;
       if (!pGame->nDifficulty) {
-        DStack_44.bAllowType8 = 1;
+        sScan.bAllowType8 = 1;
       }
     }
 
-    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&DStack_44, (fpMonsterAiForEach)MONSTERAI_FindMonsterToResurrect, 1);
-    D2UnitStrc* pDamagedAlly = DStack_44.pDamagedAlly;
-    D2UnitStrc* pReviveTarget = DStack_44.pResurrectTarget;
-    if (pMonStats->aSkill[1] >= 0 && DStack_44.pDamagedAlly) {
-      sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-      if ((int)(sNewSeed % 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
-        D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, DStack_44.pDamagedAlly);
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (int)pMonStats->aSkill[1], pDamagedAlly, 0, 0);
+    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sScan, (fpMonsterAiForEach)MONSTERAI_FindMonsterToResurrect, 1);
+    D2UnitStrc* pActionTarget = sScan.pDamagedAlly;
+    if (pMonStats->aSkill[1] >= 0 && pActionTarget && (int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[2][pGame->nDifficulty]) {
+      D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, sScan.pDamagedAlly);
+      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], pMonStats->aSkill[1], pActionTarget, 0, 0);
+      return;
+    }
+
+    pActionTarget = sScan.pResurrectTarget;
+    if (pActionTarget && (int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[1][pGame->nDifficulty]
+      && AI_Monster_ValidateSkillAtPosition(pGame, pUnit, pMonStats->aSkill[0], sScan.pResurrectTarget, 0, 0)) {
+      D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pActionTarget);
+      MONSTERAI_CommandSkillSequence(pGame, pUnit, pMonStats->aSkill[0], pActionTarget, 0, 0);
+      return;
+    }
+
+    if (pMonStats->aSkill[2] >= 0 && (int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[3][pGame->nDifficulty]) {
+      pActionTarget = FindTargetAndDistance(pGame, pUnit, &nDistToTarget, nullptr);
+      if (pActionTarget) {
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[2], pMonStats->aSkill[2], pActionTarget, 0, 0);
         return;
       }
     }
-    if (DStack_44.pResurrectTarget) {
-      sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-      if ((int)(sNewSeed % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
-        uint32_t nBestTargetDist = AI_Monster_ValidateSkillAtPosition(pGame, pUnit, (int)pMonStats->aSkill[0], DStack_44.pResurrectTarget, 0, 0);
-        if (nBestTargetDist) {
-          D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pReviveTarget);
-          MONSTERAI_CommandSkillSequence(pGame, pUnit, (int)pMonStats->aSkill[0], pReviveTarget, 0, 0);
-          return;
-        }
-      }
-    }
-    if (pMonStats->aSkill[2] >= 0) {
-      sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-      if ((int)(sNewSeed % 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
-        pReviveTarget = FindTargetAndDistance(pGame, pUnit, &nDistToTarget, nullptr);
-        if (pReviveTarget) {
-          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[2], (int)pMonStats->aSkill[2], pReviveTarget, 0, 0);
-          return;
-        }
-      }
-    }
-    if ((int)DStack_44.nInRangeCount <= 0) {
-      AITACTICS_SetPathOverrides(pUnit, 0, 0x32, '\0');
+
+    if (sScan.nInRangeCount <= 0) {
+      AITACTICS_SetPathOverrides(pUnit, 0, 50, 0);
       MONSTERAI_CommandWalkToUnitMinStep(pGame, pUnit, pTarget, 3);
       return;
     }
 
-    sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-    if ((int)(sNewSeed % 100) < 0x32) {
+    if ((int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < 50) {
       SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 3, 0);
-      return;
+    } else {
+      PlanNextAiMove(pGame, pUnit, 6);
     }
-
-    PlanNextAiMove(pGame, pUnit, 6);
-    return;
 }
 
 // Strips the unit's targetable/attackable flags, removes both COLLIDE_UNIT_RELATED and COLLIDE_MONSTER collision entries from its room at the current position, sets path width to 5, clears the collision pattern on the dynamic path, then calls RestartAiThink with delay 0xC. Used to fully reset a monster's spatial presence before repositioning.
