@@ -49,17 +49,17 @@ typedef void (__stdcall *fnD2InitUIFlagFunction)(D2UIMouseMsgStrc * param_1);
 #define D2_DEFINED_D2ClientLightPulseStrc
 struct D2ClientLightPulseStrc {
     /* 0x00 */ BOOL bRoomLightPulseActive;
-    /* 0x04 */ uint32_t nLightPulseIntensity;
+    /* 0x04 */ int32_t nLightPulseIntensity;
     /* 0x08 */ uint8_t nLightRoomRed;
     /* 0x09 */ uint8_t nLightRoomGreen;
     /* 0x0A */ uint8_t nLightRoomBlue;
     /* 0x0B */ uint8_t _pad0b;
-    /* 0x0C */ uint32_t nFadeInDuration;
-    /* 0x10 */ uint32_t nFadeOutDuration;
-    /* 0x14 */ uint32_t nHoldDuration;
-    /* 0x18 */ uint32_t nTotalDuration;
-    /* 0x1C */ uint32_t nCurrentTick;
-    /* 0x20 */ uint32_t nSinOffset;
+    /* 0x0C */ int32_t nFadeInDuration;
+    /* 0x10 */ int32_t nFadeOutDuration;
+    /* 0x14 */ int32_t nHoldDuration;
+    /* 0x18 */ int32_t nTotalDuration;
+    /* 0x1C */ int32_t nCurrentTick;
+    /* 0x20 */ int32_t nSinOffset;
     /* 0x24 */ int32_t eLevelId;
     /* 0x28 */ uint32_t bApplied;
 };

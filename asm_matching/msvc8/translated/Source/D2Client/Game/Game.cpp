@@ -211,8 +211,8 @@ static int gClickModifierDown = 0; D2_STATIC_GUARD(gClickModifierDown, "gClickMo
 static uint32_t gnQueuedPrimaryClickX = 0; D2_STATIC_GUARD(gnQueuedPrimaryClickX, "gnQueuedPrimaryClickX");
 static uint32_t gnQueuedSecondaryClickX = 0; D2_STATIC_GUARD(gnQueuedSecondaryClickX, "gnQueuedSecondaryClickX");
 static BOOL D2CLIENT_ExitVar2 = 0; D2_STATIC_GUARD(D2CLIENT_ExitVar2, "D2CLIENT_ExitVar2");
-uint32_t gnCameraWorldDeltaX = 0; D2_GLOBAL_GUARD(gnCameraWorldDeltaX, "gnCameraWorldDeltaX");
-uint32_t gnCameraWorldDeltaY = 0; D2_GLOBAL_GUARD(gnCameraWorldDeltaY, "gnCameraWorldDeltaY");
+int gnCameraWorldDeltaX = 0; D2_GLOBAL_GUARD(gnCameraWorldDeltaX, "gnCameraWorldDeltaX");
+int gnCameraWorldDeltaY = 0; D2_GLOBAL_GUARD(gnCameraWorldDeltaY, "gnCameraWorldDeltaY");
 static uint32_t gbMinimapClickValid = 0; D2_STATIC_GUARD(gbMinimapClickValid, "gbMinimapClickValid");
 static D2ClientTimerStrc gLoadTimerDurationMs = {0}; D2_STATIC_GUARD(gLoadTimerDurationMs, "gLoadTimerDurationMs");
 

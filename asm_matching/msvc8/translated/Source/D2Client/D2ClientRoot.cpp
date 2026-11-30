@@ -765,30 +765,23 @@ void __stdcall CMD_ReleaseHoldAltAndClearSelection() {
 
 // Update room light pulse using light map + sin table; reset when level changes or timer ends.
 void __stdcall ClientLight_UpdateRoomLightPulse() {
-    int nFadeOutBase;
-    float fVar1;
-    float fAmbientColorF;
     uint32_t nAmbientArg = 0;
     uint8_t* pBlue = &gRoomLightPulse.nLightRoomBlue;
     uint8_t* pGreen = &gRoomLightPulse.nLightRoomGreen;
     uint8_t* pRed = &gRoomLightPulse.nLightRoomRed;
     uint32_t nAmbientColor = 0;
     Draw::LightMap::ROOM_GetAmbientLightColor(UNIT::CUnit::GetCurrentRoom(), &nAmbientColor, (char*)pRed, (char*)pGreen, (char*)pBlue, nAmbientArg);
-    if ((int)gRoomLightPulse.nCurrentTick < (int)gRoomLightPulse.nFadeInDuration) {
-      fVar1 = Fog::MATH_sinTable_f32_LookupOffset(gRoomLightPulse.nSinOffset);
-      fAmbientColorF = (float)nAmbientColor;
-      gRoomLightPulse.nLightPulseIntensity = (uint32_t)(fAmbientColorF * fVar1);
-      gRoomLightPulse.nSinOffset = (int)(gRoomLightPulse.nCurrentTick << 7) / (int)gRoomLightPulse.nFadeInDuration;
-    } else if (!((int)gRoomLightPulse.nCurrentTick < (int)(gRoomLightPulse.nTotalDuration - gRoomLightPulse.nFadeOutDuration))) {
-      fVar1 = Fog::MATH_sinTable_f32_LookupOffset(gRoomLightPulse.nSinOffset);
-      fAmbientColorF = (float)nAmbientColor;
-      gRoomLightPulse.nLightPulseIntensity = (uint32_t)(fAmbientColorF * fVar1);
-      nFadeOutBase = gRoomLightPulse.nFadeOutDuration - gRoomLightPulse.nTotalDuration;
+    if (gRoomLightPulse.nCurrentTick < gRoomLightPulse.nFadeInDuration) {
+      gRoomLightPulse.nLightPulseIntensity = (int)(Fog::MATH_sinTable_f32_LookupOffset(gRoomLightPulse.nSinOffset) * (float)nAmbientColor);
+      gRoomLightPulse.nSinOffset = (gRoomLightPulse.nCurrentTick << 7) / gRoomLightPulse.nFadeInDuration;
+    } else if (gRoomLightPulse.nCurrentTick >= gRoomLightPulse.nTotalDuration - gRoomLightPulse.nFadeOutDuration) {
+      gRoomLightPulse.nLightPulseIntensity = (int)(Fog::MATH_sinTable_f32_LookupOffset(gRoomLightPulse.nSinOffset) * (float)nAmbientColor);
+      int nFadeOutTick = gRoomLightPulse.nFadeOutDuration - gRoomLightPulse.nTotalDuration + gRoomLightPulse.nCurrentTick;
       if (!gRoomLightPulse.nFadeOutDuration) {
         gRoomLightPulse.nFadeOutDuration = 0x19;
       }
 
-      gRoomLightPulse.nSinOffset = 0x80 - (int)(nFadeOutBase + gRoomLightPulse.nCurrentTick << 7) / (int)gRoomLightPulse.nFadeOutDuration;
+      gRoomLightPulse.nSinOffset = 0x80 - (nFadeOutTick << 7) / gRoomLightPulse.nFadeOutDuration;
     } else {
       gRoomLightPulse.nLightPulseIntensity = 0;
     }
@@ -799,11 +792,9 @@ void __stdcall ClientLight_UpdateRoomLightPulse() {
     if (pRoom) {
       eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     }
-    if (!((int)gRoomLightPulse.nCurrentTick > (int)gRoomLightPulse.nTotalDuration || eLevelId != gRoomLightPulse.eLevelId)) {
-      return;
+    if (gRoomLightPulse.nCurrentTick > gRoomLightPulse.nTotalDuration || eLevelId != gRoomLightPulse.eLevelId) {
+      memset(&gRoomLightPulse, 0, sizeof(gRoomLightPulse));
     }
-
-    memset(&gRoomLightPulse, 0, sizeof(gRoomLightPulse));
 }
 
 int32_t __fastcall RNG_GetRandomInRangeWithMin(uint32_t * pSeed, int32_t nMin, int32_t nRange) {
