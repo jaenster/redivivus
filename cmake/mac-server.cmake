@@ -9,8 +9,8 @@
 #
 # The modules a game server runs are compiled again with D2_TARGET_SERVER=1 in place of
 # D2_TARGET_CLIENT, one static library per module, as on Linux. D2_OS_MAC stays: the server
-# keeps the Mac build's behaviour where the tree has one. The layer comes whole, its AppKit
-# units included (other units of it call them), though a server never opens a window.
+# keeps the Mac build's behaviour where the tree has one. The layer is headless: no SDL3 and no
+# AppKit, so the library and d2host need only the system's libraries.
 
 set(D2_MAC_SERVER_MODULES Fog Game Storm D2Hell D2Lang D2Net D2Game D2CMP D2Common)
 
@@ -41,18 +41,26 @@ foreach(m IN LISTS D2_MAC_SERVER_MODULES)
     list(APPEND D2_MAC_SERVER_LIBRARIES d2srv_${m})
 endforeach()
 
+# The layer headless, as on Linux (cmake/linux-server.cmake): UserHeadless.cpp in place of the
+# SDL3 units and the AppKit menu bar. No SDL and no AppKit at build or run time.
+set(D2_SERVER_POSIX_SDL_UNITS UserWindow UserMessages UserKeys UserMouse UserDisplay UserScript
+    UserClipboard UserGDI UserString UserMac GameData DirectSound)
 set(_srv_posix ${_posix_kernel} ${_posix_rest})
+foreach(_unit IN LISTS D2_SERVER_POSIX_SDL_UNITS)
+    list(FILTER _srv_posix EXCLUDE REGEX "/Win32Posix/${_unit}\\.cpp$")
+endforeach()
+list(FILTER _srv_posix EXCLUDE REGEX "/Win32Posix/[^/]*\\.mm$")
 # crashy's POSIX stand-in reads the system's headers, not the Win32 surface: it goes with the layer.
 add_library(d2srv_win32posix STATIC EXCLUDE_FROM_ALL ${_srv_posix}
     "${CMAKE_SOURCE_DIR}/3rdparty/modernstubs/crashy_posix.cpp")
 d2_win32posix_setup(d2srv_win32posix)
 set_target_properties(d2srv_win32posix PROPERTIES POSITION_INDEPENDENT_CODE ON)
-target_link_libraries(d2srv_win32posix PRIVATE SDL3::SDL3)
+target_compile_definitions(d2srv_win32posix PRIVATE D2_WIN32POSIX_HEADLESS=1)
 
 find_package(Threads REQUIRED)
 set(D2_SERVER_LIB_PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/Source/globals/globals.cpp")
 set(D2_SERVER_LIB_GROUP ${D2_MAC_SERVER_LIBRARIES} d2srv_win32posix)
-set(D2_SERVER_LIB_SYSTEM_LIBS SDL3::SDL3 Threads::Threads ${_posix_frameworks})
+set(D2_SERVER_LIB_SYSTEM_LIBS Threads::Threads)
 set(D2_SERVER_LIB_SETUP d2_mac_server_setup)
 include("${CMAKE_SOURCE_DIR}/cmake/server-library.cmake")
 # The records' unaligned pointers (see d2_modern): no chained fixups.
