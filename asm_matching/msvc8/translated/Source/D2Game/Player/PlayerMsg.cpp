@@ -3044,7 +3044,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x27_UseItemOnItem(::SGAMEDATA * pGame, 
     }
 
     nSize = eVar1;
-    BOOL nResult = ITEMS::ItemMode::ITEMMODE_UseItemOnItem(pGame, pUnit, dwTargetItemGUID, dwScrollGUID, (bool*)&nSize);
+    BOOL nResult = ITEMS::ItemMode::ITEMMODE_UseItemOnItem(pGame, pUnit, dwTargetItemGUID, dwScrollGUID, (BOOL*)&nSize);
     if (!nResult && nSize) {
       return SERVERSTATUS_BAD_PARAMS;
     }
@@ -4483,7 +4483,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x60_WeaponSwap(::SGAMEDATA * pGame, D2U
 
     nSize = 0;
 
-    BOOL bSwapFailed = ITEMS::ItemMode::ITEMMODE_WeaponSwap(pGame, pUnit, (bool*)&nSize);
+    BOOL bSwapFailed = ITEMS::ItemMode::ITEMMODE_WeaponSwap(pGame, pUnit, (BOOL*)&nSize);
     if (!(!bSwapFailed && nSize)) {
       return SERVERSTATUS_OK;
     }
@@ -4632,25 +4632,25 @@ static eD2ServerIncomingStatus __stdcall EquipOrUnequipMercItem(D2UnitStrc * pUn
 
 // Server check (PlrMsg) for whether a mercenary can take/use the item the player is offering, and performs the resulting action. Expansion-only (returns 3 in classic). Rejects unidentified or broken items. Potions (healing/thawing/antidote) are cast on the merc via SKILLITEM_DispatchItemSpell then moved to cursor (return 1). Otherwise checks the item type against the merc's class id: armor/helm allowed for all; Rogue(0x167) sword(1H)/shield; Desert(0x152) spear/polearm; Iron Wolf(0x10f) bow; Barbarian(0x230) 1H axe/helm; (0x231) 1H sword. If type allowed and ITEM_CheckEquipRequirements passes, swaps it onto the merc (MERC_SwapEquippedItem) firing sound event 0x57 (return 1) or 0x56 on swap failure (return 0); disallowed type fires sound 0x55 (return 0).
 // @sourcefile .\PLAYER\PlrMsg.cpp
-static void __stdcall MERC_CanEquipItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pUnit1, D2UnitStrc * pUnit2) {
+static int32_t __stdcall MERC_CanEquipItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pUnit1, D2UnitStrc * pUnit2) {
     bool bTwoHandedAllowed;
     uint32_t nMercClassId;
     eD2ItemTypes eItemType;
     D2InventoryStrc* pPlayerInv;
     pPlayerInv = pUnit1->pInventory;
     if (!pGame->bExpansion) {
-      return;
+      return 3;
     }
 
     BOOL bFlagCheck;
     bFlagCheck = D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_IDENTIFIED, 0x1728, ".\\PLAYER\\PlrMsg.cpp");
     if (!bFlagCheck) {
-      return;
+      return 0;
     }
 
     bFlagCheck = D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_BROKEN, 0x172b, ".\\PLAYER\\PlrMsg.cpp");
     if (bFlagCheck) {
-      return;
+      return 0;
     }
 
     uint32_t bTypeCheck;
@@ -4659,7 +4659,7 @@ static void __stdcall MERC_CanEquipItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGame,
       SKILLS::SkillItem::SKILLITEM_DispatchItemSpell(pGame, pUnit, pUnit2, pUnit2, 0, 0);
       ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit1, pUnit2);
       D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pPlayerInv, nullptr);
-      return;
+      return 1;
     }
 
     bool bTypeAllowed;
@@ -4730,15 +4730,16 @@ static void __stdcall MERC_CanEquipItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGame,
       bFlagCheck = MERC_SwapEquippedItem(pUnit1, pUnit2, pGame, pUnit);
       if (bFlagCheck) {
         UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x57, pUnit1);
-        return;
+        return 1;
       }
 
       UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x56, pUnit1);
-      return;
+      return 0;
     }
 
     reject_item:
     UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x55, pUnit1);
+    return 0;
 }
 
 // C->S 0x61 Merc Equip Item (3 bytes, Expansion only)

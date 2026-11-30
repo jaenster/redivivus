@@ -47,9 +47,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CharStatsTxt {
     /* 0x40 */ uint8_t WalkVelocity;
     /* 0x41 */ uint8_t RunVelocity;
     /* 0x42 */ uint8_t RunDrain;
-    /* 0x43 */ char LifePerLevel;
-    /* 0x44 */ char StaminaPerLevel;
-    /* 0x45 */ char ManaPerLevel;
+    /* 0x43 */ uint8_t LifePerLevel;
+    /* 0x44 */ uint8_t StaminaPerLevel;
+    /* 0x45 */ uint8_t ManaPerLevel;
     /* 0x46 */ uint8_t LifePerVitality;
     /* 0x47 */ uint8_t StaminaPerVitality;
     /* 0x48 */ uint8_t ManaPerMagic;

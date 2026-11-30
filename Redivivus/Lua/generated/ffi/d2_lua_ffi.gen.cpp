@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1426 records, arm64: 1378 records; none on any other target.
+// i686: 1425 records, arm64: 1377 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -2809,46 +2809,6 @@ static const char kPart1[] =
     "uint32_t ftLastWriteTimeHigh;\n"
     "uint32_t dwRealmParam;\n"
     "struct D2CharSelStrc *pNext;\n"
-    "};\n"
-    "struct __attribute__((packed)) D2CharStatsTxt {\n"
-    "uint16_t wszClass[16];\n"
-    "char szClass[16];\n"
-    "uint8_t str;\n"
-    "uint8_t dex;\n"
-    "uint8_t _int;\n"
-    "uint8_t vit;\n"
-    "char stamina;\n"
-    "uint8_t hpadd;\n"
-    "char PercentStr;\n"
-    "char PercentInt;\n"
-    "char PercentDex;\n"
-    "char PercentVit;\n"
-    "uint8_t ManaRegen;\n"
-    "uint8_t pad0x3B;\n"
-    "int ToHitFactor;\n"
-    "uint8_t WalkVelocity;\n"
-    "uint8_t RunVelocity;\n"
-    "uint8_t RunDrain;\n"
-    "char LifePerLevel;\n"
-    "char StaminaPerLevel;\n"
-    "char ManaPerLevel;\n"
-    "uint8_t LifePerVitality;\n"
-    "uint8_t StaminaPerVitality;\n"
-    "uint8_t ManaPerMagic;\n"
-    "uint8_t BlockFactor;\n"
-    "uint16_t pad0x4A;\n"
-    "char basewclass[4];\n"
-    "char StatPerLevel;\n"
-    "uint8_t pad0x51;\n"
-    "uint16_t StrAllSkills;\n"
-    "uint16_t StrSkillTab1;\n"
-    "uint16_t StrSkillTab2;\n"
-    "uint16_t StrSkillTab3;\n"
-    "uint16_t StrClassOnly;\n"
-    "struct D2CharItemStrc sItem[10];\n"
-    "short StartSkill;\n"
-    "short Skill[10];\n"
-    "uint16_t pad0xC2;\n"
     "};\n"
     "struct __attribute__((packed)) D2CharTemplateTxt {\n"
     "char Name[29];\n"
@@ -31319,7 +31279,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1426;
+static const int kRecords = 1425;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -34077,46 +34037,6 @@ static const char kPart1[] =
     "uint32_t dwRealmParam;\n"
     "struct D2CharSelStrc *pNext;\n"
     "};\n"
-    "struct __attribute__((packed)) D2CharStatsTxt {\n"
-    "uint16_t wszClass[16];\n"
-    "char szClass[16];\n"
-    "uint8_t str;\n"
-    "uint8_t dex;\n"
-    "uint8_t _int;\n"
-    "uint8_t vit;\n"
-    "char stamina;\n"
-    "uint8_t hpadd;\n"
-    "char PercentStr;\n"
-    "char PercentInt;\n"
-    "char PercentDex;\n"
-    "char PercentVit;\n"
-    "uint8_t ManaRegen;\n"
-    "uint8_t pad0x3B;\n"
-    "int ToHitFactor;\n"
-    "uint8_t WalkVelocity;\n"
-    "uint8_t RunVelocity;\n"
-    "uint8_t RunDrain;\n"
-    "char LifePerLevel;\n"
-    "char StaminaPerLevel;\n"
-    "char ManaPerLevel;\n"
-    "uint8_t LifePerVitality;\n"
-    "uint8_t StaminaPerVitality;\n"
-    "uint8_t ManaPerMagic;\n"
-    "uint8_t BlockFactor;\n"
-    "uint16_t pad0x4A;\n"
-    "char basewclass[4];\n"
-    "char StatPerLevel;\n"
-    "uint8_t pad0x51;\n"
-    "uint16_t StrAllSkills;\n"
-    "uint16_t StrSkillTab1;\n"
-    "uint16_t StrSkillTab2;\n"
-    "uint16_t StrSkillTab3;\n"
-    "uint16_t StrClassOnly;\n"
-    "struct D2CharItemStrc sItem[10];\n"
-    "short StartSkill;\n"
-    "short Skill[10];\n"
-    "uint16_t pad0xC2;\n"
-    "};\n"
     "struct __attribute__((packed)) D2CharTemplateTxt {\n"
     "char Name[29];\n"
     "uint8_t field_0x1d;\n"
@@ -34860,9 +34780,6 @@ static const char kPart1[] =
     "struct D2ParsedDifficultyTreasureClassStrc {\n"
     "struct D2ParsedActTreasureClassStrc Difficulty[3];\n"
     "};\n"
-    ""
-    ;
-static const char kPart2[] =
     "struct __attribute__((packed)) D2DataTableTxtStrc {\n"
     "struct D2PlayerClassTxt *pTxtPlayerClass;\n"
     "struct D2TxtLinkStrc *pTxtPlayerClassLink;\n"
@@ -35070,6 +34987,9 @@ static const char kPart2[] =
     "uint32_t dwTimeStamp;\n"
     "uint32_t dwBuild;\n"
     "};\n"
+    ""
+    ;
+static const char kPart2[] =
     "struct __attribute__((packed)) D2DialogStringData {\n"
     "uint16_t szString[120];\n"
     "int32_t nYPos;\n"
@@ -61751,7 +61671,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1378;
+static const int kRecords = 1377;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

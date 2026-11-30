@@ -1383,47 +1383,6 @@ export interface D2CharSelStrc {
     dwRealmParam: number;
     pNext: Pointer<"D2CharSelStrc">;
 }
-/** struct D2CharStatsTxt (Source/D2Common/D2CharStatsTxt.h). */
-export interface D2CharStatsTxt {
-    wszClass: CArray<number>;
-    szClass: CArray<number>;
-    str: number;
-    dex: number;
-    _int: number;
-    vit: number;
-    stamina: number;
-    hpadd: number;
-    PercentStr: number;
-    PercentInt: number;
-    PercentDex: number;
-    PercentVit: number;
-    ManaRegen: number;
-    pad0x3B: number;
-    ToHitFactor: number;
-    WalkVelocity: number;
-    RunVelocity: number;
-    RunDrain: number;
-    LifePerLevel: number;
-    StaminaPerLevel: number;
-    ManaPerLevel: number;
-    LifePerVitality: number;
-    StaminaPerVitality: number;
-    ManaPerMagic: number;
-    BlockFactor: number;
-    pad0x4A: number;
-    basewclass: CArray<number>;
-    StatPerLevel: number;
-    pad0x51: number;
-    StrAllSkills: number;
-    StrSkillTab1: number;
-    StrSkillTab2: number;
-    StrSkillTab3: number;
-    StrClassOnly: number;
-    sItem: CArray<D2CharItemStrc>;
-    StartSkill: number;
-    Skill: CArray<number>;
-    pad0xC2: number;
-}
 /** struct D2CharTemplateTxt (Source/D2Common/DataTbls/ArenaTbls.h). */
 export interface D2CharTemplateTxt {
     Name: CArray<number>;
@@ -30025,7 +29984,6 @@ export interface EngineRecords {
     D2CharSelLineBufStrc: D2CharSelLineBufStrc;
     D2CharSelSaveDataStrc: D2CharSelSaveDataStrc;
     D2CharSelStrc: D2CharSelStrc;
-    D2CharStatsTxt: D2CharStatsTxt;
     D2CharTemplateTxt: D2CharTemplateTxt;
     D2ChatBroadcastCtx: D2ChatBroadcastCtx;
     D2ChatCommandStrc: D2ChatCommandStrc;

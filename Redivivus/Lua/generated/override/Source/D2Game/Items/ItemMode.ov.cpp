@@ -205,7 +205,7 @@ D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RemoveEquippedItemsAndStats", ::D
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.UpdatePlayerItemState", ::D2Game::ITEMS::ItemMode::d2lua_ov_7967, "vpwn");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_SetItemIdentified", ::D2Game::ITEMS::ItemMode::d2lua_ov_7968, "vpww");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ApplyItemStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_7969, "vpww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RechargeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7970, "vpww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_RechargeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7970, "npww");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ValidateInventorySlot", ::D2Game::ITEMS::ItemMode::d2lua_ov_7971, "nwpw");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_CheckInventorySpace", ::D2Game::ITEMS::ItemMode::d2lua_ov_7972, "npww");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_PlaceItemInInventoryPage", ::D2Game::ITEMS::ItemMode::d2lua_ov_7973, "npnnwwpn");
@@ -326,7 +326,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7967, "D2Game.ITEMS.ItemMode.UpdatePlayerItemState", ::D2Game::ITEMS::ItemMode::d2lua_ov_7967, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(7968, "D2Game.ITEMS.ItemMode.ITEMMODE_SetItemIdentified", ::D2Game::ITEMS::ItemMode::d2lua_ov_7968, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7969, "D2Game.ITEMS.ItemMode.ITEMMODE_ApplyItemStats", ::D2Game::ITEMS::ItemMode::d2lua_ov_7969, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7970, "D2Game.ITEMS.ItemMode.ITEMMODE_RechargeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7970, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7970, "D2Game.ITEMS.ItemMode.ITEMMODE_RechargeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7970, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7971, "D2Game.ITEMS.ItemMode.ITEMMODE_ValidateInventorySlot", ::D2Game::ITEMS::ItemMode::d2lua_ov_7971, 2, "nwpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(7972, "D2Game.ITEMS.ItemMode.ITEMMODE_CheckInventorySpace", ::D2Game::ITEMS::ItemMode::d2lua_ov_7972, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7973, "D2Game.ITEMS.ItemMode.ITEMMODE_PlaceItemInInventoryPage", ::D2Game::ITEMS::ItemMode::d2lua_ov_7973, 2, "npnnwwpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|char"),
@@ -337,10 +337,10 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7978, "D2Game.ITEMS.ItemMode.ITEMMODE_TakeItemFromBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7978, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
     D2LUA_OV(7979, "D2Game.ITEMS.ItemMode.SERVER_Swap2HandItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7979, 2, "npwnnnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
     D2LUA_OV(7980, "D2Game.ITEMS.ItemMode.ITEMMODE_EquipItemToBodyLoc", ::D2Game::ITEMS::ItemMode::d2lua_ov_7980, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|int"),
-    D2LUA_OV(7981, "D2Game.ITEMS.ItemMode.ITEMMODE_WeaponSwap", ::D2Game::ITEMS::ItemMode::d2lua_ov_7981, 2, "npwp", "SGAMEDATA|D2UnitStrc|bool"),
+    D2LUA_OV(7981, "D2Game.ITEMS.ItemMode.ITEMMODE_WeaponSwap", ::D2Game::ITEMS::ItemMode::d2lua_ov_7981, 2, "npwp", "SGAMEDATA|D2UnitStrc|BOOL"),
     D2LUA_OV(7982, "D2Game.ITEMS.ItemMode.ITEMMODE_ExchangeInventoryItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7982, 2, "npwnnnnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
     D2LUA_OV(7983, "D2Game.ITEMS.ItemMode.ITEMMODE_ConsumeItemAndRemove", ::D2Game::ITEMS::ItemMode::d2lua_ov_7983, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7984, "D2Game.ITEMS.ItemMode.ITEMMODE_UseItemOnItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7984, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|bool"),
+    D2LUA_OV(7984, "D2Game.ITEMS.ItemMode.ITEMMODE_UseItemOnItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7984, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|BOOL"),
     D2LUA_OV(7985, "D2Game.ITEMS.ItemMode.SERVER_BeltTakeItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7985, 2, "npwnp", "SGAMEDATA|D2UnitStrc|uint32_t"),
     D2LUA_OV(7986, "D2Game.ITEMS.ItemMode.SERVER_UseItemAtCoords", ::D2Game::ITEMS::ItemMode::d2lua_ov_7986, 2, "npwnnnpn", "SGAMEDATA|D2UnitStrc|int32_t"),
     D2LUA_OV(7987, "D2Game.ITEMS.ItemMode.ITEMMODE_IdentifyItem", ::D2Game::ITEMS::ItemMode::d2lua_ov_7987, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),

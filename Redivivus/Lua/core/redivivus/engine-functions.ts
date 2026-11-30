@@ -8418,7 +8418,7 @@ export interface NS_D2Game_GAME_SCmd<T extends Tier> {
     readonly "NET_D2GS_SERVER_Send_0x42_DESTROYHANDITEM": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "NET_D2GS_SERVER_Send_0x47_ITEMUPDATEMODIFIERS": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "NET_D2GS_SERVER_Send_0x48_ITEMUPDATEREQUIREMENTSMET": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, pUnit: U<T> | undefined, byActionByte: number) => void>;
-    readonly "NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkill_XY": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, nUnitType: number, dwAttackerGUID: number, byAttackerType2: number, dwSkillID: number, wUnused: number, wSkillLevel: number, bUseXY: number, nPacketIdModifier: number) => void>;
+    readonly "NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkill_XY": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, nUnitType: number, dwAttackerGUID: number, nTargetType: number, dwTargetGUID: number, wSkillId: number, wUnused: number, nSkillLevel: number, nPacketIdModifier: number) => void>;
     readonly "NET_D2GS_SERVER_Send_0x4D_SKILL_XY": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, attackerType: number, attackerGUID: number, targetX: number, targetY: number, skillID: number, unused: number, skillLevel: number, packetIdModifier: number) => void>;
     readonly "NET_D2GS_SERVER_Send_0x4E_ADDTOMERCENARYLIST": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, pPacket: P<T, "D2GSPacketSrv0x4E"> | undefined) => void>;
     readonly "NET_D2GS_SERVER_Send_0x50_QuestSpecial": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, pPacket: P<T, "D2GSPacketSrv0x50"> | undefined) => void>;
@@ -8819,7 +8819,7 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
     readonly "ITEMMODE_PutItemOnCursor": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pItem: U<T> | undefined) => number>;
     readonly "ITEMMODE_RebuildBookScrollSkillQuantities": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "ITEMMODE_RecalcAllEquippedStats": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
-    readonly "ITEMMODE_RechargeItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pItem: U<T> | undefined) => void>;
+    readonly "ITEMMODE_RechargeItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pItem: U<T> | undefined) => number>;
     readonly "ITEMMODE_RemoveEquippedItemsAndStats": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "ITEMMODE_RemoveExpiredStatLists": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "ITEMMODE_RemoveInventoryItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pOwnerUnit: U<T> | undefined, pItem: U<T> | undefined) => void>;
@@ -8843,11 +8843,11 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
     readonly "ITEMMODE_UnequipItemStats": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pItem: U<T> | undefined, pUnit: U<T> | undefined, nEquipState: number, bUpdateResourceStats: number) => void>;
     readonly "ITEMMODE_UpdateBookSkillQuantity": EngineFunction<(this: void, nQuantityDelta: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
     readonly "ITEMMODE_UpdateItemSkill": EngineFunction<(this: void, bAddCharges: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
-    readonly "ITEMMODE_UseItemOnItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nItemGUID: number, nScrollGUID: number, bResult: P<T, "bool"> | undefined) => number>;
+    readonly "ITEMMODE_UseItemOnItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nItemGUID: number, nScrollGUID: number, bResult: P<T, "BOOL"> | undefined) => number>;
     readonly "ITEMMODE_ValidateInventorySlot": EngineFunction<(this: void, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pScrollItem: U<T> | undefined) => number>;
     readonly "ITEMMODE_ValidateItemForPlayer": EngineFunction<(this: void, pUnit: U<T> | undefined, pnSnapshot: P<T, "int"> | undefined) => void>;
     readonly "ITEMMODE_ValidateWeaponSkills": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
-    readonly "ITEMMODE_WeaponSwap": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pbSwapDone: P<T, "bool"> | undefined) => number>;
+    readonly "ITEMMODE_WeaponSwap": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pbSwapDone: P<T, "BOOL"> | undefined) => number>;
     readonly "ITEMS_RecalcAndRefreshInventory": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwUnused: number, bSendPacket: number) => void>;
     readonly "ITEMS_RecalcEquippedItemStates": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, bSendPacket: number) => void>;
     readonly "ITEM_InsertScrollIntoBook": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nScrollGUID: number, nBookGUID: number, pbBadParams: P<T, "BOOL"> | undefined) => number>;
@@ -9411,7 +9411,7 @@ export interface NS_D2Game_Monster_AI<T extends Tier> {
     readonly "DiabloAi_ResetInfernoAndReattach": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAiParam: P<T, "D2AiParamStrc"> | undefined) => void>;
     readonly "DistanceAndCollisionChecks": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAiParam: P<T, "D2AiParamStrc"> | undefined) => number>;
     readonly "FetishShamanAi_ClearInfernoState": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAiParam: P<T, "D2AiParamStrc"> | undefined) => void>;
-    readonly "FindTargetAndDistance": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pDistance: P<T, "uint32_t"> | undefined, pInMelee: P<T, "BOOL"> | undefined) => U<T> | undefined>;
+    readonly "FindTargetAndDistance": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pDistance: P<T, "int32_t"> | undefined, pInMelee: P<T, "BOOL"> | undefined) => U<T> | undefined>;
     readonly "ForEach": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pParams: P<T, "D2MonsterAiParameterStruct"> | undefined, pBackupFunc: P<T, "fpMonsterAiForEach"> | undefined, nParamValue: number) => U<T> | undefined>;
     readonly "ForEachCallOther": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pParams: P<T, "D2MonsterAiParameterStruct"> | undefined, pFunc: P<T, "fpMonsterAiForEach"> | undefined, pUnit: U<T> | undefined) => U<T> | undefined>;
     readonly "ForEachCallType1": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAiParam: P<T, "D2MonsterAiParameterStruct"> | undefined, pfnAiForEach: P<T, "fpMonsterAiForEach"> | undefined) => U<T> | undefined>;
@@ -10150,7 +10150,7 @@ export interface NS_D2Game_PLAYER_PlayerMsg<T extends Tier> {
     readonly "ItemBelongsToUnit": EngineFunction<(this: void, pThis: P<T, "SGAMEDATA"> | undefined, pOwner: U<T> | undefined, nItemGid: number) => number>;
     readonly "ItemIsOfPlayerAndNotOnCursor": EngineFunction<(this: void, nItemGid: number, pPlayer: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
     readonly "LoadAreaOrSpawnPortal": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eLevel: number, nMasks: number) => void>;
-    readonly "MERC_CanEquipItem": EngineFunction<(this: void, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pUnit1: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
+    readonly "MERC_CanEquipItem": EngineFunction<(this: void, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pUnit1: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "MERC_SwapEquippedItem": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit1: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "MONSTER_FindNearbyAllyUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, bCheckRange: number, ppUnit: P<T, "D2UnitStrc"> | undefined, pUnit: U<T> | undefined, nUnitId: number) => number>;
     readonly "NET_D2GS_SERVER_HandleIncomingPacketAfterClientCheck": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
@@ -12500,7 +12500,7 @@ export interface NS_D2Game_UNIT_sunitproxy<T extends Tier> {
     readonly "SUNITPROXY_OnClientRemoved": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined) => void>;
     readonly "SUNITPROXY_ProcessNpcItemQueue": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "SUNITPROXY_QueueTradeAction": EngineFunction<(this: void, pNpcUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwTradeParam: number, nTradeAction: number) => void>;
-    readonly "SUNITPROXY_RefreshGambleForAllNpcs": EngineFunction<(this: void, pThis: P<T, "SGAMEDATA"> | undefined, dwGameTick: number) => void>;
+    readonly "SUNITPROXY_RefreshGambleForAllNpcs": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nPlayerLevel: number) => void>;
     readonly "SUNITPROXY_RemovePlayerFromNpc": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, pNpcUnit: U<T> | undefined) => void>;
     readonly "SUNITPROXY_RemovePlayerProxyInventory": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pProxyUnit: U<T> | undefined, pPlayerUnit: U<T> | undefined) => void>;
     readonly "SUNITPROXY_ResetNpcProxy": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pNpcProxy: P<T, "D2GameNpcStrc"> | undefined, pUnit: U<T> | undefined) => void>;

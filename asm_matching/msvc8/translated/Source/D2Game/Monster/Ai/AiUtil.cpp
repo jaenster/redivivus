@@ -1760,10 +1760,10 @@ D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc
 
 // Finds the nearest valid target unit and computes distance. Returns the target unit pointer and writes distance and melee-range flag to output parameters.
 // 1.14d mac: 001a6811
-D2UnitStrc * __fastcall FindTargetAndDistance(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t * pDistance, BOOL * pInMelee) {
+D2UnitStrc * __fastcall FindTargetAndDistance(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t * pDistance, BOOL * pInMelee) {
     D2UnitStrc* pTargetTmp;
-    uint32_t nDistanceTmp;
-    BOOL bInMeleeRange = MONSTERAI_FindSwitchAiTarget(0, 1, &pTargetTmp, (int*)&nDistanceTmp, pGame, pUnit);
+    int32_t nDistanceTmp;
+    BOOL bInMeleeRange = MONSTERAI_FindSwitchAiTarget(0, 1, &pTargetTmp, &nDistanceTmp, pGame, pUnit);
     D2UnitStrc* pTarget;
     if (!bInMeleeRange) {
       D2MonsterAiParameterStruct sAiParams;

@@ -871,7 +871,7 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
       return nullptr;
     }
 
-    uint8_t bPlaceInRoom = 1;
+    int32_t bPlaceInRoom = 1;
     if (!(nSpawnFlags & 1)) {
       if (nSpawnFlags & 0x20) {
         bPlaceInRoom = 3;
