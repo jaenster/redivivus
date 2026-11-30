@@ -6,6 +6,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
+#include "Source/D2Common/Stats/StatsEx.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -581,14 +582,7 @@ int __stdcall STATLIST_GetStatBonusFromList(D2StatListExStrc * pStatList, eD2Uni
 
 // 1.14d mac: 00196534
 int32_t __stdcall STATLIST_GetStatBonusFromLists(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint32_t nLayer) {
-    D2StatListExStrc* pStatsEx = pUnit->pStatsEx;
-    if (!pStatsEx) {
-      return 0;
-    }
-
-    int32_t nMinShifted = STATLIST_GetStatValueByIdAndLayer(pStatsEx, eUnitStat, (uint16_t)nLayer);
-    nMinShifted -= STATLIST_GetStatFromBaseArray(pStatsEx, eUnitStat, (uint16_t)nLayer);
-    return nMinShifted;
+    return STATLIST_GetStatBonusFromListInline(pUnit->pStatsEx, eUnitStat, nLayer);
 }
 
 int32_t __stdcall STATLIST_CalcStatWithPercentBonus(D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, eD2UnitStat eStat, int32_t bIncludeBonus) {
