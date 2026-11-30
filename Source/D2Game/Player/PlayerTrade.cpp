@@ -1962,39 +1962,30 @@ BOOL __fastcall IsInteractingWithPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // @sourcefile .\PLAYER\PlrTrade.cpp
 // 1.14d mac: 0020f7d9
 void __fastcall RemoveTradeItemMabye(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused) {
-    int32_t nSelfGUID;
-    uint8_t byPacketArg;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    if (!pPlayerData->pTradeCopyInventory) {
+    if (!D2Common::Units::GetPlayerData(pUnit)->pTradeCopyInventory) {
       return;
     }
-    if (!pUnit) {
-      nSelfGUID = -1;
-    } else {
-      nSelfGUID = pUnit->nUnitGUID;
-    }
 
-    GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x84f), 0x92, 0, nSelfGUID);
+    GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x84f), 0x92, 0, D2Common::Units::GetGUIDInline(pUnit));
     UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SendRemoveItemDisplayPacket0x92, pUnit);
-    D2UnitStrc* pItemNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory);
-    while (pItemNode) {
-      D2UnitStrc* pCarriedItem;
-      pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItemNode);
-      pItemNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItemNode);
-      if (pCarriedItem && pCarriedItem->eUnitType == UNIT_ITEM) {
-        if (pCarriedItem->eAnimMode.ePlayerMode == Death) {
-          ITEMS::ItemMode::ITEMMODE_ResetBookScrollSkillQuantity(pUnit, pCarriedItem);
+    D2UnitStrc* pNext;
+    for (D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory); pNode; pNode = pNext) {
+      D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
+      pNext = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode);
+      if (pItem && pItem->eUnitType == UNIT_ITEM) {
+        if (pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Container) {
+          ITEMS::ItemMode::ITEMMODE_ResetBookScrollSkillQuantity(pUnit, pItem);
         }
 
-        D2Common::INVENTORY::Inventory::UpsertToUpdateList(pUnit->pInventory, pCarriedItem);
-        D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pCarriedItem, ITEMCMD_DELETE, 1);
+        D2Common::INVENTORY::Inventory::UpsertToUpdateList(pUnit->pInventory, pItem);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pItem, ITEMCMD_DELETE, 1);
       }
     }
 
-    pItemNode = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory);
-    if (pItemNode && pItemNode->eUnitType == UNIT_ITEM) {
-      D2Common::INVENTORY::Inventory::UpsertToUpdateList(pUnit->pInventory, pItemNode);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pItemNode, ITEMCMD_DELETE, 1);
+    D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory);
+    if (pCursorItem && pCursorItem->eUnitType == UNIT_ITEM) {
+      D2Common::INVENTORY::Inventory::UpsertToUpdateList(pUnit->pInventory, pCursorItem);
+      D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pCursorItem, ITEMCMD_DELETE, 1);
     }
 
     ITEMS::ItemMode::ITEMMODE_RemoveEquippedItemsAndStats(pGame, pUnit);
