@@ -2449,94 +2449,48 @@ void __fastcall thunk_PLRTRADE_AbortTrade(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // @sourcefile .\PLAYER\PlrTrade.cpp
 // 1.14d mac: 00211eca
 void __fastcall PLRTRADE_AddItemToTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
-    BOOL _bHasInteract;
-    bool bHasInteract;
-    D2ClientStrc* pClient;
-    int nCloneGUID;
-    D2UnitDataPlayerStrc* pPlayerData;
-    D2UnitDataPlayerStrc* pPartnerData;
-    uint32_t nUIDOther;
-    uint32_t nInteractGUID;
     eD2UnitType eInteractType;
-    int32_t nClonePosX;
-    int32_t nClonePosY;
-    D2UnitStrc* pSelf = pUnit;
-    _bHasInteract = UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, &nInteractGUID);
-    if (_bHasInteract && eInteractType != UNIT_PLAYER) {
-      pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xc99);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(pClient, 0xc);
+    uint32_t nInteractGUID;
+    if (UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, &nInteractGUID) && eInteractType != UNIT_PLAYER) {
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xc99), 0xc);
       return;
     }
 
     D2UnitStrc* pTradePartner = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nInteractGUID);
     if (!pTradePartner) {
-      pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xca1);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(pClient, 0xc);
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xca1), 0xc);
       return;
     }
 
     D2UnitStrc* pClonedItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pItem, nullptr, 0);
-    eD2UnitType eUnitType = pItem->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nClonePosX = pItem->pPath.pStaticPath->nPosX;
-    } else if (pItem->pPath.pDynamicPath) {
-      nClonePosX = D2Common::PATH::DynamicPath::GetXPos(pItem->pPath.pDynamicPath);
-    } else {
-      nClonePosX = 0;
-    }
-
-    eUnitType = pItem->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nClonePosY = pItem->pPath.pStaticPath->nPosY;
-    } else if (pItem->pPath.pDynamicPath) {
-      nClonePosY = D2Common::PATH::DynamicPath::GetYPos(pItem->pPath.pDynamicPath);
-    } else {
-      nClonePosY = 0;
-    }
-
+    const int32_t nClonePosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem);
+    const int32_t nClonePosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pItem);
     D2Common::Units::ChangeAnimMode(pClonedItem, 4);
     D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pClonedItem, INVPAGE_TRADEGRID1);
-    if (!pClonedItem) {
-      nCloneGUID = -1;
-    } else {
-      nCloneGUID = pClonedItem->nUnitGUID;
-    }
 
-    int nPlaceResult = ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0xcad, pGame, pTradePartner, nCloneGUID, nClonePosX, nClonePosY, 0, 1, nullptr);
-    if (!nPlaceResult) {
+    if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0xcad, pGame, pTradePartner, D2Common::Units::GetGUIDInline(pClonedItem), nClonePosX, nClonePosY, 0, 1, nullptr)) {
       ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pClonedItem);
-      pPlayerData = D2Common::Units::GetPlayerData(pSelf);
-      pPartnerData = D2Common::Units::GetPlayerData(pTradePartner);
-      PLRTRADE_CancelTradeAndCleanup(pGame, pSelf, pTradePartner, pPlayerData, pPartnerData, 9);
+      D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+      D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::GetPlayerData(pTradePartner);
+      PLRTRADE_CancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
       return;
     }
 
-    D2UnitStrc* pUnit_00;
-    _bHasInteract = ITEMS::ItemMode::ITEMMODE_HasSocketedItems(pItem, ".\\PLAYER\\PlrTrade.cpp", 0xcb9);
-    if (_bHasInteract) {
+    if (ITEMS::ItemMode::ITEMMODE_HasSocketedItems(pItem, ".\\PLAYER\\PlrTrade.cpp", 0xcb9)) {
       ITEMS::ItemMode::ITEMMODE_ProcessCorpsePickup(pGame, pTradePartner, pItem, pClonedItem, 1);
     }
 
-    pUnit_00 = pSelf;
-    if (!pClonedItem) {
-      nUIDOther = -1;
-    } else {
-      nUIDOther = pClonedItem->nUnitGUID;
+    const int32_t nCloneGUID = D2Common::Units::GetGUIDInline(pClonedItem);
+    CreateStructure0xc(pGame, D2Common::Units::GetGUIDInline(pItem), nCloneGUID, pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::GetPlayerData(pTradePartner);
+    if (pPlayerData->dwTradeState == 4 || pPartnerData->dwTradeState == 4) {
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x79_TRADEGOLD(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcc7), 0, '\0');
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x79_TRADEGOLD(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcc8), 0, '\x01');
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x79_TRADEGOLD(UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xcc9), 0, '\0');
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x79_TRADEGOLD(UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xcca), 0, '\x01');
+      TRADE_SendTradeCompleteToPlayers(pUnit, pTradePartner, pPlayerData, pPartnerData);
     }
-
-    CreateStructure0xc(pGame, pItem->nUnitGUID, nUIDOther, pSelf);
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit_00);
-    pPartnerData = D2Common::Units::GetPlayerData(pTradePartner);
-    if (!(pPlayerData->dwTradeState == 4 || pPartnerData->dwTradeState == 4)) {
-      return;
-    }
-
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x79_TRADEGOLD(UNIT::SUnit::SUNIT_GetClient(pUnit_00, ".\\PLAYER\\PlrTrade.cpp", 0xcc7), 0, '\0');
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x79_TRADEGOLD(UNIT::SUnit::SUNIT_GetClient(pUnit_00, ".\\PLAYER\\PlrTrade.cpp", 0xcc8), 0, '\x01');
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x79_TRADEGOLD(UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xcc9), 0, '\0');
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x79_TRADEGOLD(UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xcca), 0, '\x01');
-    TRADE_SendTradeCompleteToPlayers(pUnit_00, pTradePartner, pPlayerData, pPartnerData);
-    return;
 }
 
 // @sourcefile .\PLAYER\PlrTrade.cpp

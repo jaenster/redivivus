@@ -4528,18 +4528,13 @@ void __fastcall AI_Fn1_Towner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
 // Server AI tick for the JarJar NPC (Act II Summoner-area attendant). Initializes home position on first call. Before the Sanctuary quest (A2Q4) is complete, walks the unit toward the Summoner's coordinates and interacts with nearby players. After quest completion, wanders near its home position and reacts to close players with random idle movement or NPC interaction dialogue.
 // 1.14d mac: 002a5967
 void __fastcall AITHINK_Fn1_JarJar(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    uint32_t nRandRoll2;
-    int32_t nDistToNearest;
-    uint32_t nRoll;
-    D2CoordStrc sSummonerCoord;
-    bool bVar1 = AI_Monster_InitializeHomePosition(pGame, pUnit, pAiParam);
-    if (bVar1) {
+    if (AI_Monster_InitializeHomePosition(pGame, pUnit, pAiParam)) {
       return;
     }
 
     D2MonsterAiCmdStrc* pHomeCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
-    BOOL bSummonerFound = Quests::QUESTS::A2Q4::Q12_IsSanctuaryComplete(pGame);
-    if (!bSummonerFound) {
+    if (!Quests::QUESTS::A2Q4::Q12_IsSanctuaryComplete(pGame)) {
+      D2CoordStrc sSummonerCoord;
       sSummonerCoord.nX = pHomeCmd->nCmdArg[1];
       sSummonerCoord.nY = pHomeCmd->nCmdArg[2];
       BOOL bFree = TRUE;
@@ -4548,11 +4543,11 @@ void __fastcall AITHINK_Fn1_JarJar(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
       }
 
       if (pHomeCmd->nCmdArg[4] < pGame->dwGameFrame && pGame->dwGameFrame - pHomeCmd->nCmdArg[4] < 200) {
-        PlanNextAiMove(pGame, pUnit, 0x14);
+        PlanNextAiMove(pGame, pUnit, 20);
         return;
       }
 
-      if (MONSTERAI_GetDistanceToCoords(pUnit, sSummonerCoord.nX, sSummonerCoord.nY) > 1) {
+      if ((uint32_t)MONSTERAI_GetDistanceToCoords(pUnit, sSummonerCoord.nX, sSummonerCoord.nY) > 1) {
         WalkToCoords(pGame, pUnit, sSummonerCoord.nX, sSummonerCoord.nY);
         pHomeCmd->nCmdArg[4] = pGame->dwGameFrame;
         return;
@@ -4562,47 +4557,49 @@ void __fastcall AITHINK_Fn1_JarJar(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
         if (_PlayerNpcInteraction(pGame, pUnit, pAiParam)) {
           pHomeCmd->nCmdArg[4] = pGame->dwGameFrame;
         } else {
-          PlanNextAiMove(pGame, pUnit, 0x14);
+          PlanNextAiMove(pGame, pUnit, 20);
         }
       } else {
-        PlanNextAiMove(pGame, pUnit, 0x14);
+        PlanNextAiMove(pGame, pUnit, 20);
       }
       return;
     }
+
     if (pHomeCmd) {
-      D2UnitStrc* pUnit2;
-      pUnit2 = MONSTERAI_FindNearestUnit(pGame, pUnit, &sSummonerCoord.nY);
-      nDistToNearest = AI::GetDistance(pUnit, pUnit2);
-      bSummonerFound = Quests::QUESTS::A2Q4::Q12_CheckJournalState(pGame);
-      if (bSummonerFound && (nRandRoll2 = MONSTERAI_GetDistanceToCoords(pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2] - 3) , nRandRoll2 > 2) || (nRandRoll2 = MONSTERAI_GetDistanceToCoords(pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2] - 3) , nRandRoll2 > 7)) {
+      BOOL bIsClose;
+      D2UnitStrc* pNearest = MONSTERAI_FindNearestUnit(pGame, pUnit, &bIsClose);
+      const int32_t nDistToNearest = AI::GetDistance(pUnit, pNearest);
+      if (Quests::QUESTS::A2Q4::Q12_CheckJournalState(pGame) && (uint32_t)MONSTERAI_GetDistanceToCoords(pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2] - 3) > 2) {
         WalkToCoords(pGame, pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2] - 3);
         return;
       }
 
-      bVar1 = _PlayerNpcInteraction(pGame, pUnit, pAiParam);
-      if (!bVar1 && pUnit2 && pUnit2 != pUnit) {
-        if (pUnit2->eUnitType == UNIT_PLAYER) {
-          if (nDistToNearest < 0xc) {
-            nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 1000);
-            if ((int)nRoll < 100) {
-              WalkRandomOffsetAroundUnit(pGame, pUnit, pUnit2, 2);
+      if ((uint32_t)MONSTERAI_GetDistanceToCoords(pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2] - 3) > 7) {
+        WalkToCoords(pGame, pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2] - 3);
+        return;
+      }
+
+      if (!_PlayerNpcInteraction(pGame, pUnit, pAiParam) && pNearest && pNearest != pUnit) {
+        if (pNearest->eUnitType == UNIT_PLAYER) {
+          if (nDistToNearest < 12) {
+            if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 1000) < 100) {
+              WalkRandomOffsetAroundUnit(pGame, pUnit, pNearest, 2);
             }
 
             PlanNextAiMove(pGame, pUnit, 200);
             return;
           }
 
-          PlanNextAiMove(pGame, pUnit, 0x14);
+          PlanNextAiMove(pGame, pUnit, 20);
         }
 
-        nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 1000);
-        if ((int)nRoll < 0x32) {
+        if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 1000) < 50) {
           WalkRandomOffset(pGame, pUnit, 3);
         }
       }
     }
 
-    PlanNextAiMove(pGame, pUnit, 0x78);
+    PlanNextAiMove(pGame, pUnit, 120);
 }
 
 // 1.14d mac: 002a5bfb
