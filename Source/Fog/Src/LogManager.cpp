@@ -10,6 +10,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Fog/Src/ErrorManager.data.h"
 #include "Source/Fog/Src/LogManager.data.h"
+#include <new>
 
 // The hex-dump fields EnqueueLogMessage packs between the two strings of a type-2 record.
 struct D2LogDumpHeaderStrc {
@@ -1317,14 +1318,30 @@ struct LogLink {
 };
 
 // TSLinkedNode<Message>: the base every queued message derives from; it unlinks itself and then its link does.
+template<class T>
 struct LogNode {
     LogLink m_link;
 
-    LogNode();
+    LogNode() {
+    }
+
     ~LogNode();
+
+    // Storm's operator delete, expanded where a node is deleted: SMemFree with the "delete" tag.
+    static void operator delete(void* pMem) {
+      if (pMem) {
+        Storm::Source::SMem::SMemFree(pMem, "delete", -1, 0);
+      }
+    }
 };
 
-struct LogMessage : LogNode {
+// LogManager::Message: a queued record. The fields are D2LogRecordStrc's after its link.
+struct LogMessage : LogNode<LogMessage> {
+    uint32_t nSize;
+    int32_t nType;
+    BOOL bTimestamp;
+    SYSTEMTIME tTime;
+
     ~LogMessage() {
     }
 };
@@ -1340,9 +1357,15 @@ struct LogList {
     ~LogList();
     void UnlinkAll();
     void Clear();
+    T* NewNode(int32_t nLocation, int32_t nExtraBytes, uint32_t dwFlags);
+
+    T* Head() {
+      return m_terminator.m_next > 0 ? (T*)m_terminator.m_next : 0;
+    }
 };
 
-LogNode::~LogNode() {
+template<class T>
+LogNode<T>::~LogNode() {
     m_link.Unlink();
 }
 
@@ -1412,9 +1435,6 @@ void __thiscall RemoveListNode(StormLinkedListStrc * pListHead, StormLinkStrc * 
     pNode->pNext = 0;
 }
 
-LogNode::LogNode() {
-}
-
 // 1.14d mac: 002f10de
 template<class T>
 void LogList<T>::UnlinkAll() {
@@ -1428,39 +1448,10 @@ void LogList<T>::UnlinkAll() {
     }
 }
 
-void __fastcall DestroyListWithHandler(intptr_t * pListHead) {
-    pfnEHHandlerRoutine pfnSEHHandler = __GSHandlerCheck_EH_6c9d08;
-    void* pPrevExceptionList = ExceptionList;
-    ExceptionList = &pPrevExceptionList;
-    uint32_t dwSEHTryLevel = -1;
-    ((LogNode*)pListHead)->~LogNode();
-    ExceptionList = pPrevExceptionList;
-}
-
 // 1.14d mac: 002f0f4a
 template<class T>
 LogList<T>::~LogList() {
     UnlinkAll();
-}
-
-void __fastcall ZeroListNode(uint32_t * pNode) {
-    *pNode = 0;
-    pNode[1] = 0;
-}
-
-// Scalar deleting destructor: MOV ESI,ECX takes this; TEST byte [EBP+8],1 is the free flag; RET 4; returns this in EAX. Parameters were listed in STORAGE order (bFreeMemory first), which is the argument-swap shape that crashed IGNORELIST_DtorScalar; a vtable caller passes (this, bFreeMemory).
-void * __thiscall DestroyListNodeAndFree(void * pThis, uint8_t bFreeMemory) {
-    pfnEHHandlerRoutine pfnSEHHandler = __GSHandlerCheck_EH_6c9d98;
-    void* pPrevExceptionList = ExceptionList;
-    ExceptionList = &pPrevExceptionList;
-    uint32_t dwSEHTryLevel = -1;
-    ((LogNode*)pThis)->~LogNode();
-    if (bFreeMemory & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    ExceptionList = pPrevExceptionList;
-    return pThis;
 }
 
 // 1.14d mac: 002f0f6c
@@ -1477,27 +1468,13 @@ void LogList<T>::Clear() {
     }
 }
 
-D2LogRecordStrc * __thiscall AllocateAndInsertMessageNode(intptr_t * * ppListHead, int32_t nInsertMode, int32_t nPayloadSize, uint32_t dwAllocFlags) {
-    uint32_t dwSEHTryLevel = -1;
-    pfnEHHandlerRoutine pfnSEHHandler = __GSHandlerCheck_EH_6c9e11;
-    void* pPrevExceptionList = ExceptionList;
-    ExceptionList = &pPrevExceptionList;
-    D2LogRecordStrc* pNodeNew = (D2LogRecordStrc*)Storm::Source::SMem::SMemAlloc(nPayloadSize + (int32_t)sizeof(D2LogRecordStrc), s___AUMessage_LogManager___00708124, -2, dwAllocFlags | 8);
-    D2LogRecordStrc* pNode;
-    if (pNodeNew) {
-      pNodeNew->tLink.pPrevLink = 0;
-      pNodeNew->tLink.pNext = 0;
-      pNode = pNodeNew;
-    } else {
-      pNode = 0;
+template<class T>
+T* LogList<T>::NewNode(int32_t nLocation, int32_t nExtraBytes, uint32_t dwFlags) {
+    T* pNode = ::new (Storm::Source::SMem::SMemAlloc(sizeof(T) + nExtraBytes, s___AUMessage_LogManager___00708124, -2, dwFlags | 8)) T;
+    if (nLocation) {
+      InsertListNode((intptr_t**)this, (intptr_t**)pNode, nLocation, nullptr);
     }
 
-    dwSEHTryLevel = -1;
-    if (nInsertMode) {
-      InsertListNode(ppListHead, (intptr_t**)pNode, nInsertMode, nullptr);
-    }
-
-    ExceptionList = pPrevExceptionList;
     return pNode;
 }
 
@@ -1538,7 +1515,7 @@ void EnqueueLogMessage(char * szText1, char * szText2, void * pData, uint32_t nD
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLogMessageQueueCS);
-    D2LogRecordStrc* pNode = AllocateAndInsertMessageNode((intptr_t**)&gLogMessageQueueHead, 0, nPayloadSize, 0);
+    D2LogRecordStrc* pNode = (D2LogRecordStrc*)((LogList<LogMessage>*)&gLogMessageQueueHead)->NewNode(0, nPayloadSize, 0);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gLogMessageQueueCS);
     /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ pNode->nSize = nPayloadSize + (int32_t)sizeof(D2LogRecordStrc);
     pNode->nType = 2;
@@ -1582,42 +1559,15 @@ void EnqueueLogMessage(char * szText1, char * szText2, void * pData, uint32_t nD
 // 1.14d mac: 002efb88
 DWORD __stdcall LOGMANAGER_LogWriterThreadProc(void * lpThreadParam) {
     DWORD dwSleepMs;
-    intptr_t* pPrevLink;
-    intptr_t nOffset;
-    intptr_t pNext;
-    uintptr_t* pNodeNextLink;
-    uint32_t dwSEHTryLevel = -1;
-    pfnEHHandlerRoutine pfnSEHHandler = __GSHandlerCheck_EH_6c9e38;
-    void* pPrevExceptionList = ExceptionList;
-    ExceptionList = &pPrevExceptionList;
     DWORD dwStopStartTick = 0;
     do {
-      D2LogRecordStrc* pNode;
+      LogMessage* pNode;
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLogMessageQueueCS);
-      pNode = (D2LogRecordStrc*)gLogMessageQueueHead.head.pNext;
-      if (gLogMessageQueueHead.head.pNext > 0) {
-        if (gLogMessageQueueHead.head.pNext) {
-          pNext = *(intptr_t*)gLogMessageQueueHead.head.pNext;
-          if (pNext) {
-            nOffset = *(intptr_t*)(gLogMessageQueueHead.head.pNext + sizeof(intptr_t));
-            pNodeNextLink = (uintptr_t*)(gLogMessageQueueHead.head.pNext + sizeof(intptr_t));
-            if (nOffset < 0) {
-              pPrevLink = (intptr_t*)~nOffset;
-            } else {
-              pPrevLink = (intptr_t*)(nOffset + (gLogMessageQueueHead.head.pNext - *(intptr_t*)(pNext + sizeof(intptr_t))));
-            }
-
-            *pPrevLink = pNext;
-            *(uintptr_t*)(*(intptr_t*)pNode + sizeof(intptr_t)) = *pNodeNextLink;
-            *(uintptr_t*)pNode = 0;
-            *pNodeNextLink = 0;
-          }
-
-          gLogMessageQueueCount--;
-          gLogMessageQueueTotalBytes -= pNode->nSize;
-        }
-      } else {
-        pNode = 0;
+      pNode = ((LogList<LogMessage>*)&gLogMessageQueueHead)->Head();
+      if (pNode) {
+        pNode->m_link.Unlink();
+        gLogMessageQueueCount--;
+        gLogMessageQueueTotalBytes -= pNode->nSize;
       }
 
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gLogMessageQueueCS);
@@ -1626,13 +1576,11 @@ DWORD __stdcall LOGMANAGER_LogWriterThreadProc(void * lpThreadParam) {
           dwStopStartTick = GetTickCount();
         }
         if (!pNode) {
-          ExceptionList = pPrevExceptionList;
           return 1;
         }
 
         dwSleepMs = GetTickCount();
         if (dwSleepMs - dwStopStartTick >= 15000) {
-          ExceptionList = pPrevExceptionList;
           return 1;
         }
       }
@@ -1645,20 +1593,18 @@ DWORD __stdcall LOGMANAGER_LogWriterThreadProc(void * lpThreadParam) {
         switch (pNode->nType) {
           case 1:
             {
-              LogToFile(pNode);
+              LogToFile((D2LogRecordStrc*)pNode);
               break;
             }
           case 2:
             {
-              WriteHexDumpLogEntry(pNode);
+              WriteHexDumpLogEntry((D2LogRecordStrc*)pNode);
               break;
             }
         }
 
         /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gLogFileCS);
-        dwSEHTryLevel = -1;
-        ((LogNode*)pNode)->~LogNode();
-        Storm::Source::SMem::SMemFree(pNode, "delete", -1, 0);
+        delete pNode;
       }
       if (!gLogWriterThreadStopFlag) {
         /* DWORD dwMilliseconds for Sleep */ Sleep(dwSleepMs);
@@ -1708,7 +1654,7 @@ void __fastcall EnqueueFormattedLogMessage(char * szText, int32_t nPriority, int
       nTotalLen = Storm::Source::SSTR::SStrLen(szFormatted);
       nPayloadSize = nTextLen + 2 + nTotalLen;
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLogMessageQueueCS);
-      pNode = AllocateAndInsertMessageNode((intptr_t**)&gLogMessageQueueHead, 0, nPayloadSize, 0);
+      pNode = (D2LogRecordStrc*)((LogList<LogMessage>*)&gLogMessageQueueHead)->NewNode(0, nPayloadSize, 0);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gLogMessageQueueCS);
       pNode->nSize = nPayloadSize + (int32_t)sizeof(D2LogRecordStrc);
       pNode->nType = 1;
@@ -2031,26 +1977,6 @@ void __stdcall LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760() {
 }
 
 // compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9d08(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9d98(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9e11(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9e38(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
 int SehHandler_6c9e6a(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
     return ExceptionContinueSearch;
 }
@@ -2065,6 +1991,7 @@ void StaticInit_gLogFileCS() {
     atexit(StaticFini_gLogFileCS);
 }
 
+template struct LogNode<LogMessage>;
 template struct LogList<LogMessage>;
 
 void __stdcall LOGMGR_InitMessageQueue() {
