@@ -487,8 +487,8 @@ static void __stdcall SMSG_InternalUnregister(uint32_t nEventId, uint32_t dwKey,
 }
 
 int Unreferenced_00420ae0() {
-    while (gpWndTrackingListHead.head.pNext > 0) {
-      SMSG_DeleteWindow(*(HWND*)(gpWndTrackingListHead.head.pNext + 8));
+    while (StormWndRecStrc* pRecord = (StormWndRecStrc*)STORMLIST_Head(&gpWndTrackingListHead)) {
+      SMSG_DeleteWindow(pRecord->hWnd);
     }
 
     return 1;

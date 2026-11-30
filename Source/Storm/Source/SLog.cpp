@@ -164,42 +164,36 @@ void __stdcall SLogClose(uint32_t nHandle) {
 }
 
 // @blizzard SLogCreate (SLOG.CPP)
-void __stdcall SLogCreate(LPCSTR szFileName, uint32_t dwUnused, int * pnHandleOut) {
+BOOL __stdcall SLogCreate(LPCSTR szFileName, uint32_t dwUnused, int * pnHandleOut) {
     // Static local variables (originally global data)
     static uint32_t gnSLogSequence; D2_STATIC_GUARD_BSS(gnSLogSequence, "Storm::Source::SLog::SLogCreate::gnSLogSequence");
 
-    D2SLogStrc* pContext;
-    uint32_t nNewHandle;
-    int32_t nFileName;
-    int* pnHandleSaved = pnHandleOut;
-    char cFirstChar = (char)*szFileName;
-    if (pnHandleOut) {
-      HANDLE hFile;
-      *pnHandleOut = 0;
-      if (cFirstChar != '\0' && szFileName) {
-        /* HANDLE hTemplateFile for CreateFileA */ /* DWORD dwFlagsAndAttributes for CreateFileA */ /* DWORD dwCreationDisposition for CreateFileA */ /* LPSECURITY_ATTRIBUTES lpSecurityAttributes for CreateFileA */ /* DWORD dwShareMode for CreateFileA */ /* DWORD dwDesiredAccess for CreateFileA */ /* LPCSTR lpFileName for CreateFileA */ hFile = CreateFileA(szFileName, 0x40000000, 3, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
-        if (hFile == (HANDLE)-1) {
-          return;
-        }
-
-        nNewHandle = gnSLogSequence + 1;
-        gnSLogSequence = nNewHandle;
-        *pnHandleSaved = nNewHandle;
-        pContext = SLOG_LockLog((uint32_t*)&nFileName, 1, nNewHandle);
-        if (!pContext) {
-          *pnHandleSaved = 0;
-          return;
-        }
-
-        pContext->hFile = hFile;
-        pContext->bTimestamps = 1;
-        pContext->nIndent = 0;
-        SLOG_UnlockLog(nFileName);
-        return;
-      }
+    D2_CHECKS_BEGIN;
+    D2_CHECK(szFileName);
+    D2_CHECKS_ASSUME_(szFileName);
+    D2_CHECK(*szFileName != '\0');
+    D2_CHECKS_ASSUME_(*szFileName != '\0');
+    D2_CHECK_BLANK(pnHandleOut, *pnHandleOut = 0);
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    HANDLE hFile = CreateFileA(szFileName, 0x40000000, 3, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
+    if (hFile == (HANDLE)-1) {
+      return 0;
     }
 
-    SErr::SErrSetLastError(0x57);
+    uint32_t nNewHandle = ++gnSLogSequence;
+    *pnHandleOut = nNewHandle;
+    int32_t nLockToken;
+    D2SLogStrc* pContext = SLOG_LockLog((uint32_t*)&nLockToken, 1, nNewHandle);
+    if (!pContext) {
+      *pnHandleOut = 0;
+      return 0;
+    }
+
+    pContext->hFile = hFile;
+    pContext->bTimestamps = 1;
+    pContext->nIndent = 0;
+    SLOG_UnlockLog(nLockToken);
+    return 1;
 }
 
 // @blizzard SLogDump (SLOG.CPP)

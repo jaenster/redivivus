@@ -30,7 +30,7 @@ D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_OutputTime", ::Storm::Source::SLog::d2lua
 D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_UnlockDeleteLog", ::Storm::Source::SLog::d2lua_ov_14262, "vpn");
 D2LUA_OV_CHECK("Storm.Source.SLog.SLOG_UnlockLog", ::Storm::Source::SLog::d2lua_ov_14263, "vn");
 D2LUA_OV_CHECK("Storm.Source.SLog.SLogClose", ::Storm::Source::SLog::d2lua_ov_14264, "vn");
-D2LUA_OV_CHECK("Storm.Source.SLog.SLogCreate", ::Storm::Source::SLog::d2lua_ov_14265, "vpnp");
+D2LUA_OV_CHECK("Storm.Source.SLog.SLogCreate", ::Storm::Source::SLog::d2lua_ov_14265, "npnp");
 D2LUA_OV_CHECK("Storm.Source.SLog.SLogDump", ::Storm::Source::SLog::d2lua_ov_14266, "vnpn");
 D2LUA_OV_CHECK("Storm.Source.SLog.SLogFlush", ::Storm::Source::SLog::d2lua_ov_14267, "vn");
 D2LUA_OV_CHECK("Storm.Source.SLog.SLogFlushAll", ::Storm::Source::SLog::d2lua_ov_14268, "v");
@@ -49,7 +49,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14262, "Storm.Source.SLog.SLOG_UnlockDeleteLog", ::Storm::Source::SLog::d2lua_ov_14262, 6, "vpn", "LPVOID"),
     D2LUA_OV(14263, "Storm.Source.SLog.SLOG_UnlockLog", ::Storm::Source::SLog::d2lua_ov_14263, 6, "vn", ""),
     D2LUA_OV(14264, "Storm.Source.SLog.SLogClose", ::Storm::Source::SLog::d2lua_ov_14264, 6, "vn", ""),
-    D2LUA_OV(14265, "Storm.Source.SLog.SLogCreate", ::Storm::Source::SLog::d2lua_ov_14265, 6, "vpnp", "LPCSTR|int"),
+    D2LUA_OV(14265, "Storm.Source.SLog.SLogCreate", ::Storm::Source::SLog::d2lua_ov_14265, 6, "npnp", "LPCSTR|int"),
     D2LUA_OV(14266, "Storm.Source.SLog.SLogDump", ::Storm::Source::SLog::d2lua_ov_14266, 6, "vnpn", "uint8_t"),
     D2LUA_OV(14267, "Storm.Source.SLog.SLogFlush", ::Storm::Source::SLog::d2lua_ov_14267, 6, "vn", ""),
     D2LUA_OV(14268, "Storm.Source.SLog.SLogFlushAll", ::Storm::Source::SLog::d2lua_ov_14268, 6, "v", ""),

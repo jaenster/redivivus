@@ -15670,7 +15670,7 @@ export interface NS_Storm_Source_SLog<T extends Tier> {
     readonly "SLOG_UnlockDeleteLog": EngineFunction<(this: void, pTarget: P<T, "LPVOID"> | undefined, nSlot: number) => void>;
     readonly "SLOG_UnlockLog": EngineFunction<(this: void, nSlot: number) => void>;
     readonly "SLogClose": EngineFunction<(this: void, nHandle: number) => void>;
-    readonly "SLogCreate": EngineFunction<(this: void, szFileName: P<T, "LPCSTR"> | undefined, dwUnused: number, pnHandleOut: P<T, "int"> | undefined) => void>;
+    readonly "SLogCreate": EngineFunction<(this: void, szFileName: P<T, "LPCSTR"> | undefined, dwUnused: number, pnHandleOut: P<T, "int"> | undefined) => number>;
     readonly "SLogDestroy": EngineFunction<(this: void) => void>;
     readonly "SLogDump": EngineFunction<(this: void, nHandle: number, pData: P<T, "uint8_t"> | undefined, nLength: number) => void>;
     readonly "SLogFlush": EngineFunction<(this: void, nHandle: number) => void>;
@@ -15837,7 +15837,7 @@ export interface NS_Storm_Source_SSystem<T extends Tier> {
     readonly "SSYSTEM_Initialize": EngineFunction<(this: void) => void>;
     readonly "SSYSTEM_InitializeAndReturn": EngineFunction<(this: void, nFlags: number) => number>;
     readonly "SSYSTEM_SetShutdownFlag": EngineFunction<(this: void, bShutdown: number) => void>;
-    readonly "SSYSTEM_SetSystemOption": EngineFunction<(this: void, nOptionId: number, pValue: P<T, "uint32_t"> | undefined, nValueSize: number) => void>;
+    readonly "SSYSTEM_SetSystemOption": EngineFunction<(this: void, nOptionId: number, pValue: P<T, "uint32_t"> | undefined, nValueSize: number) => number>;
     readonly "SSYSTEM_Shutdown": EngineFunction<(this: void, nShutdownCode: number) => number>;
     readonly "StaticInit_6ca890": EngineFunction<(this: void) => void>;
     readonly "StormGetInstance": EngineFunction<(this: void) => P<T, "HMODULE"> | undefined>;

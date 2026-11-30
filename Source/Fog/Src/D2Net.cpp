@@ -60,55 +60,40 @@ void __fastcall NET_D2GS_SERVER_LogSentPacket(char * pBytes, uint32_t nSize) {
 
 // 1.14d mac: 002ececd
 uint32_t __fastcall NET_D2GS_SERVER_CompressPacket(char * pBuffer, uint32_t nBufferSize, char * pBytes, uint32_t nBytesSize) {
-    uint32_t nNumBits;
-    uint8_t* pOutCur;
-    uint8_t byPending = 0;
+    char* pStart = pBuffer;
     int nBitsFree = 8;
-    uint8_t* pOut = (uint8_t*)pBuffer;
-    uint32_t nBufferLeft = nBufferSize;
-    if (!nBytesSize) {
-      return (uint32_t)((intptr_t)pOut - (intptr_t)pBuffer);
-    }
-
-    do {
-      uint8_t bVar1;
-      bVar1 = *pBytes;
+    uint8_t byPending = 0;
+    while (nBytesSize) {
+      uint8_t bySymbol = *pBytes++;
       nBytesSize--;
-      pBytes++;
-      nNumBits = (uint32_t)Source::SSComp::gabHuffmanCodeLengths[bVar1];
-      bVar1 = Source::SSComp::gabHuffmanNextTable[bVar1];
-      pOutCur = pOut;
-      if ((int)nNumBits >= nBitsFree) {
-        do {
-          nNumBits -= nBitsFree;
-          if (!nBufferLeft) {
-            return 0;
-          }
+      int nNumBits = Source::SSComp::gabHuffmanCodeLengths[bySymbol];
+      uint32_t nCode = Source::SSComp::gabHuffmanNextTable[bySymbol];
+      while (nNumBits >= nBitsFree) {
+        nNumBits -= nBitsFree;
+        if (!nBufferSize--) {
+          return 0;
+        }
 
-          nBitsFree = 8;
-          pOut = pOutCur + 1;
-          *pOutCur = bVar1 >> D2_SHIFT_COUNT(nNumBits) | byPending;
-          byPending = 0;
-          pOutCur = pOut;
-          nBufferLeft = nBufferLeft - 1;
-        } while (7 < (int)nNumBits);
+        *pBuffer++ = nCode >> D2_SHIFT_COUNT(nNumBits) | byPending;
+        nBitsFree = 8;
+        byPending = 0;
       }
+
       if (nNumBits) {
         nBitsFree -= nNumBits;
-        byPending |= bVar1 << D2_SHIFT_COUNT(nBitsFree);
+        byPending |= nCode << D2_SHIFT_COUNT(nBitsFree);
       }
-    } while (nBytesSize);
-
-    if (nBitsFree >= 8) {
-      return (uint32_t)((intptr_t)pOut - (intptr_t)pBuffer);
-    }
-    if (!nBufferLeft) {
-      return 0;
     }
 
-    *pOut = byPending;
-    pOut++;
-    return (uint32_t)((intptr_t)pOut - (intptr_t)pBuffer);
+    if (nBitsFree < 8) {
+      if (!nBufferSize) {
+        return 0;
+      }
+
+      *pBuffer++ = byPending;
+    }
+
+    return pBuffer - pStart;
 }
 
 int32_t __fastcall NET_D2GS_CLIENT_DecompressPacket(char * pBuffer, uint32_t nBufferSize, char * pBytes, uint32_t nBytesSize) {
@@ -132,38 +117,32 @@ int32_t __fastcall NET_D2GS_CLIENT_DecompressPacket(char * pBuffer, uint32_t nBu
     0x7fff
 }; D2_STATIC_GUARD(gadwHuffmanBitMasks, "Fog::Src::D2Net::NET_D2GS_CLIENT_DecompressPacket::gadwHuffmanBitMasks");
 
-    uint8_t byEntryLen;
+    char* pStart = pBuffer;
     uint32_t uBitBuffer = 0;
     int nBitsAvail = 0x20;
-    uint8_t* pOut = (uint8_t*)pBuffer;
-    uint32_t nBufferLeft = nBufferSize;
     while (true) {
-      uint8_t byCodeLen;
-      for (; nBitsAvail >= 8 && nBytesSize > 0; nBytesSize--) {
-        byEntryLen = *pBytes;
-        nBitsAvail += -8;
-        pBytes++;
-        uBitBuffer |= (uint32_t)byEntryLen << D2_SHIFT_COUNT(nBitsAvail);
+      while (nBitsAvail >= 8 && nBytesSize > 0) {
+        nBitsAvail -= 8;
+        nBytesSize--;
+        uBitBuffer |= (uint32_t)(uint8_t)*pBytes++ << D2_SHIFT_COUNT(nBitsAvail);
       }
 
-      byEntryLen = *Source::SSComp::gaHuffmanFastDecodeTable[uBitBuffer >> 0x18];
+      uint8_t byEntryLen = *Source::SSComp::gaHuffmanFastDecodeTable[uBitBuffer >> 0x18];
       byEntryLen = Source::SSComp::gaHuffmanFastDecodeTable[uBitBuffer >> 0x18][(uBitBuffer >> D2_SHIFT_COUNT(0x18 - byEntryLen) & gadwHuffmanBitMasks[byEntryLen]) + 1];
-      byCodeLen = Source::SSComp::gabHuffmanCodeLengths[byEntryLen];
-      nBitsAvail += (uint32_t)byCodeLen;
+      uint8_t byCodeLen = Source::SSComp::gabHuffmanCodeLengths[byEntryLen];
+      nBitsAvail += byCodeLen;
       if (nBitsAvail > 0x20) {
         break;
       }
-      if (!nBufferLeft) {
+      if (!nBufferSize--) {
         return 0;
       }
 
-      *pOut = byEntryLen;
-      pOut++;
+      *pBuffer++ = byEntryLen;
       uBitBuffer <<= D2_SHIFT_COUNT(byCodeLen);
-      nBufferLeft--;
     }
 
-    return (int32_t)((intptr_t)pOut - (intptr_t)pBuffer);
+    return pBuffer - pStart;
 }
 
 } // namespace Fog::Src::D2Net
