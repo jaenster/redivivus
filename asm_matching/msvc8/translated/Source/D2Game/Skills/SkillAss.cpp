@@ -1753,96 +1753,59 @@ uint32_t __fastcall SKILL_ApplyTimedStateWithCurseExpiry(D2SkillCallbackContextS
 // @sourcefile .\SKILLS\SkillAss.cpp
 // 1.14d mac: 0024bc9a
 BOOL __fastcall Skills_SrvDoFunc_047_CloakOfShadows(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    int32_t nCalcVal;
-    D2SkillCurseArgStrc sCurseArgs;
-    D2StateExArgStrc sStateExpiryArgs;
-    Skills_SrvDoFunc_047_CloakOfShadows_Slotm14 uSlot14;
-    D2UnitStrc* pAuraTarget;
-    int32_t* pSkill;
-    eD2Skills eSkillOrig = eSkill;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pSkillTxt) {
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillTxt || pSkillTxt->aurastate < 0 || pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize || D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, pSkillTxt->aurastate)) {
       return 0;
     }
 
-    short int eAuraState = pSkillTxt->aurastate;
-    if (!(eAuraState >= 0 && (int)eAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
-      return 0;
-    }
-
-    ::SGAMEDATA* pGameSaved = pGame;
-    D2UnitStrc* pUnitSaved = pUnit;
-    sStateExpiryArgs.nDurationInFrames = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)eAuraState);
-    if (sStateExpiryArgs.nDurationInFrames) {
-      return 0;
-    }
-
-    sStateExpiryArgs.pUnit = pUnit;
-    sStateExpiryArgs.pTarget = pUnit;
-    sStateExpiryArgs.eStat = sStateExpiryArgs.nDurationInFrames;
-    sStateExpiryArgs.nSkillCalc = sStateExpiryArgs.nDurationInFrames;
-    sStateExpiryArgs.eAuraState = sStateExpiryArgs.nDurationInFrames;
-    sStateExpiryArgs.pFunction = (PFN_StatExpireCallback)sStateExpiryArgs.nDurationInFrames;
-    sStateExpiryArgs.eSkill = eSkill;
-    sStateExpiryArgs.nSkillLvl = nSkillLvl;
-    sStateExpiryArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnitSaved, pSkillTxt->auralencalc, eSkill, nSkillLvl);
-    sStateExpiryArgs.eStat = (eD2UnitStat)pSkillTxt->passivestat[0];
-    sStateExpiryArgs.nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnitSaved, pSkillTxt->passivecalc[0], eSkill, nSkillLvl);
-    sStateExpiryArgs.eAuraState = (eD2States)pSkillTxt->aurastate;
-    sStateExpiryArgs.pFunction = SkillsServer::DefaultExpireFunction;
-    D2StatListExStrc* pStatsEx = SkillsServer::SetStateWithExpiryTime(&sStateExpiryArgs);
+    D2StateExArgStrc sStateArgs;
+    memset(&sStateArgs, 0, sizeof(sStateArgs));
+    sStateArgs.pUnit = pUnit;
+    sStateArgs.pTarget = pUnit;
+    sStateArgs.eSkill = eSkill;
+    sStateArgs.nSkillLvl = nSkillLvl;
+    sStateArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLvl);
+    sStateArgs.eStat = pSkillTxt->passivestat[0];
+    sStateArgs.nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->passivecalc[0], eSkill, nSkillLvl);
+    sStateArgs.eAuraState = pSkillTxt->aurastate;
+    sStateArgs.pFunction = SkillsServer::DefaultExpireFunction;
+    D2StatListExStrc* pStatsEx = SkillsServer::SetStateWithExpiryTime(&sStateArgs);
     if (!pStatsEx) {
       return 0;
     }
 
-    short int* pSkill2 = (short int*)pSkillTxt->passivestat;
-    int* pCalcPtr = pSkillTxt->passivecalc + 1;
-    uSlot14.nPassiveStatsLeft = 4;
-    do {
-      pSkill2 += 1;
-      if (*pSkill2 >= 0) {
-        nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnitSaved, *pCalcPtr, eSkillOrig, nSkillLvl);
-        if (nCalcVal) {
-          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, (int)*pSkill2, nCalcVal, 0);
+    for (int32_t i = 1; i < 5; ++i) {
+      if (pSkillTxt->passivestat[i] >= 0) {
+        const int32_t nValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->passivecalc[i], eSkill, nSkillLvl);
+        if (nValue) {
+          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, pSkillTxt->passivestat[i], nValue, 0);
         }
       }
-
-      pCalcPtr++;
-      uSlot14.nPassiveStatsLeft--;
-    } while (uSlot14.nPassiveStatsLeft);
-
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_skill, eSkillOrig, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_level, nSkillLvl, 0);
-    D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnitSaved, (int)pSkillTxt->aurastate, 1);
-    if (pSkillTxt->auratargetstate >= 0 && (int)pSkillTxt->auratargetstate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      int nAuraStatIdx;
-      sCurseArgs.nSkillLvl = nSkillLvl;
-      sCurseArgs.nDurationFrames = sStateExpiryArgs.nDurationInFrames;
-      sCurseArgs.eSkill = eSkillOrig;
-      sCurseArgs.eTargetState = (eD2States)pSkillTxt->auratargetstate;
-      pSkill = (int32_t*)pSkillTxt->aurastatcalc;
-      uSlot14.pAuraStat = pSkillTxt->aurastat;
-      nAuraStatIdx = 0;
-      do {
-        sCurseArgs.anStatIds[nAuraStatIdx] = (int)*uSlot14.pAuraStat;
-        sCurseArgs.anStatValues[nAuraStatIdx] = 0;
-        if (*uSlot14.pAuraStat >= 0) {
-          nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnitSaved, *pSkill, eSkillOrig, nSkillLvl);
-          sCurseArgs.anStatValues[nAuraStatIdx] = nCalcVal;
-        }
-
-        pAuraTarget = pUnitSaved;
-        pSkill = (int32_t*)((char*)pSkill + SKILL_LeftHandThrow);
-        nAuraStatIdx++;
-        uSlot14.pAuraStat++;
-      } while (nAuraStatIdx < 6);
-
-      nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnitSaved, pSkillTxt->aurarangecalc, eSkillOrig, nSkillLvl);
-      SkillsServer::SKILLS_ApplyAreaEffect(pGameSaved, pAuraTarget, 0, 0, nCalcVal, pSkillTxt->aurafilter, SKILL_ApplyTimedStateWithCurseExpiry, &sCurseArgs, 1, ".\\SKILLS\\SkillAss.cpp", 0x874);
-      return 1;
     }
 
-    return 0;
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_skill, eSkill, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_level, nSkillLvl, 0);
+    D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, pSkillTxt->aurastate, 1);
+    if (pSkillTxt->auratargetstate < 0 || pSkillTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      return 0;
+    }
+
+    D2SkillCurseArgStrc sCurseArgs;
+    sCurseArgs.eSkill = eSkill;
+    sCurseArgs.nSkillLvl = nSkillLvl;
+    sCurseArgs.nDurationFrames = sStateArgs.nDurationInFrames;
+    sCurseArgs.eTargetState = pSkillTxt->auratargetstate;
+    for (int32_t i = 0; i < 6; ++i) {
+      sCurseArgs.anStatIds[i] = pSkillTxt->aurastat[i];
+      sCurseArgs.anStatValues[i] = 0;
+      if (pSkillTxt->aurastat[i] >= 0) {
+        sCurseArgs.anStatValues[i] = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurastatcalc[i], eSkill, nSkillLvl);
+      }
+    }
+
+    const int32_t nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
+    SkillsServer::SKILLS_ApplyAreaEffect(pGame, pUnit, 0, 0, nAuraRange, pSkillTxt->aurafilter, SKILL_ApplyTimedStateWithCurseExpiry, &sCurseArgs, 1, ".\\SKILLS\\SkillAss.cpp", 0x874);
+    return 1;
 }
 
 // Server Do handler for Blade Sentinel (Assassin skill 48). Each call fires a charge-up missile toward the cursor if the per-charge cooldown (SKILL param1 frame counter) has elapsed, then advances the cooldown by the charge calc value. If the unit has STATE_inferno active, triggers an anim-timer event afterward. Returns TRUE only when a missile was actually created.
