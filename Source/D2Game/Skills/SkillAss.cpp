@@ -27,6 +27,7 @@
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Skills/SkillsServer.data.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
+#include "Source/D2Common/DataTbls/DataTbls.inline.h"
 
 static_assert(sizeof(void*) != 4 || sizeof(D2DamageStrc) == 0x70, "D2DamageStrc is copied as 0x70 bytes");
 
@@ -51,24 +52,6 @@ typedef void (__fastcall *PFN_StatExpireCallback)(D2UnitStrc * pUnit, eD2States 
 #endif
 
 namespace D2Game::SKILLS::SkillAss {
-
-// D2ApplyPercent as SKILLASS_FillKickDamage expanded it: forced inline where the original computed the ratio in place.
-// steer-ok: 005d54b0 has four in-place expansions (cmp 0x100000, and -16, cmp 0x640, one __alldiv each) and no call to 00483360
-static D2_FORCEINLINE int32_t D2ApplyPercentInline(int32_t nValue, int32_t nPercent, int32_t n100Percent) {
-    if (nValue > 0x100000) {
-      if (nValue >> 4 < n100Percent) {
-        return (int32_t)((int64_t)nPercent * (int64_t)nValue / n100Percent);
-      }
-      return nValue / n100Percent * nPercent;
-    }
-    if (nPercent > 0x10000) {
-      if (nPercent >> 4 < n100Percent) {
-        return (int32_t)((int64_t)nPercent * (int64_t)nValue / n100Percent);
-      }
-      return nPercent / n100Percent * nValue;
-    }
-    return nPercent * nValue / n100Percent;
-}
 
 D2MonEquipTxt * __fastcall SKILLBAR_GetVelocityAndSpreadForMissile(int32_t nMonStatsId) {
     D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
@@ -1421,16 +1404,16 @@ static void __stdcall SKILLASS_FillKickDamage(::SGAMEDATA * pGame, D2DamageStrc 
     int nMinDmg = D2Common::Skills::SKILL_CalcMinDamage(pUnit2, eSkill, pUnit1, 0);
     int nMaxDmg = D2Common::Skills::SKILL_CalcMaxDamage(pUnit2, eSkill, pUnit1, 0);
     int nEnhDmgPct = pDamage->dwEnDmgPct;
-    nMinDmg += D2ApplyPercentInline(nMinDmg, nEnhDmgPct, 100);
-    nMaxDmg += D2ApplyPercentInline(nMaxDmg, nEnhDmgPct, 100);
+    nMinDmg += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nMinDmg, nEnhDmgPct, 100);
+    nMaxDmg += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nMaxDmg, nEnhDmgPct, 100);
     int nMinDmgKick = 0;
     int nMaxDmgKick = 0;
     int nKickDmgPct = nEnhDmgPct;
     D2Common::Skills::SKILL_CalcKickDamage(pUnit2, &nMinDmgKick, &nMaxDmgKick, &nKickDmgPct);
     nMinDmgKick <<= 8;
     nMaxDmgKick <<= 8;
-    nMinDmgKick += D2ApplyPercentInline(nMinDmgKick, nKickDmgPct, 100);
-    nMaxDmgKick += D2ApplyPercentInline(nMaxDmgKick, nKickDmgPct, 100);
+    nMinDmgKick += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nMinDmgKick, nKickDmgPct, 100);
+    nMaxDmgKick += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nMaxDmgKick, nKickDmgPct, 100);
     nMinDmgKick += nMinDmg;
     nMaxDmgKick += nMaxDmg;
     pDamage->dwPhysDamage += D2_SeedRollLimited(&pUnit2->sSeed, nMaxDmgKick - nMinDmgKick) + nMinDmgKick;
