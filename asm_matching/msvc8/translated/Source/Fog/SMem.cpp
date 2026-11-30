@@ -596,7 +596,6 @@ DWORD __stdcall GetTickCount() {
 
 // 1.14d mac: 002f712a
 uint16_t __stdcall HashForName(char * szText) {
-    // Static local variables (originally global data)
     static uint16_t gwSMemAllocDebugFlags[256] = {
     0x0,
     0x1021,
@@ -856,18 +855,10 @@ uint16_t __stdcall HashForName(char * szText) {
     0x1ef0
 }; D2_STATIC_GUARD(gwSMemAllocDebugFlags, "Fog::SMem::HashForName::gwSMemAllocDebugFlags");
 
-    uint32_t uHashAccum = 0xffff;
     uint16_t wHash = 0xffff;
-    uint32_t uLowered = tolower((uint32_t)(uint8_t)*szText);
-    char cCurChar = (char)uLowered;
-    while (cCurChar != '\0') {
-      uint8_t* pbNextChar;
-      wHash = (uint16_t)(uHashAccum >> 2) ^ gwSMemAllocDebugFlags[(uLowered ^ uHashAccum) & 0xff];
-      pbNextChar = (uint8_t*)(szText + 1);
-      szText++;
-      uHashAccum = (uint32_t)wHash;
-      uLowered = tolower((uint32_t)*pbNextChar);
-      cCurChar = (char)uLowered;
+    char cChar;
+    while ((cChar = (char)tolower((uint8_t)*szText++)) != '\0') {
+      wHash = (wHash >> 2) ^ gwSMemAllocDebugFlags[(cChar ^ wHash) & 0xff];
     }
 
     return wHash;
