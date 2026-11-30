@@ -489,28 +489,27 @@ void __fastcall StubHook2_Unref_00408080(int32_t nReserved) {
 
 // Returns the caller's return address, i.e. the instruction pointer of the call site. Body is MOV EAX,[ESP]; RET - it reads the return address off the stack and returns it. Takes NO arguments: the RET (not RET 4) leaves the caller's stack untouched, and the DWORD after the call is the __LINE__ value the caller pushed for the assert/halt call that follows. Fog ordinal #10265 @ RVA 0x8090.
 // [override: replace]
-#if defined(_MSC_VER) && defined(_M_IX86)
+//
 // Hand-written asm in the original: MOV EAX,[ESP]; RET has no frame, which a C body cannot give
 // under /Oy-. Being opaque, the call also stays where the caller wrote it instead of moving past
 // the next call in this TU (ERRORMANAGER_InitErrorManager reads it before Safesock::WSACleanup).
-__declspec(naked) void * __stdcall GetInstructionPointer() {
+// Elsewhere it is noinline: inlined, __builtin_return_address(0) would be the CALLER's return
+// address instead.
+#if defined(_MSC_VER) && defined(_M_IX86)
+__declspec(naked)
+#else
+__attribute__((noinline))
+#endif
+void * __stdcall GetInstructionPointer() {
+#if defined(_MSC_VER) && defined(_M_IX86)
     __asm {
       mov eax, [esp]
       ret
     }
-}
 #else
-__attribute__((noinline)) void * __stdcall GetInstructionPointer() {
-    // Hand-supplied body. Ghidra address 00408090.
-    //
-    //   00408090  MOV EAX,[ESP]   ; this call's return address
-    //   00408093  RET
-    //
-    // The address of the instruction after the call in the caller. Declared noinline: inlined,
-    // __builtin_return_address(0) would be the CALLER's return address instead.
     return __builtin_return_address(0);
-}
 #endif
+}
 
 // Formats debug output with optional timestamp and outputs to debugger/log. Supports flags: 0x04=prepend timestamp (HH:MM:SS.mmm format via GetLocalTime), 0x02=skip OutputDebugStringA, 0x01=write to LOG category via LogManager, 0x18=check CapsLock state. Uses a 4096-byte buffer for vsnprintf formatting with varargs, appending formatted text after timestamp if present.
 static void __stdcall FormatDebugOutput(int bFlags, char * szText, va_list vaArgs) {
