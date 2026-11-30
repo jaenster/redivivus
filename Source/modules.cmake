@@ -274,6 +274,7 @@ set(D2_MODULE_D2Client_UNITS
     Source/D2Client/Skills/SkillsMon.cpp  # 004e0a30, 1 run
     Source/D2Client/Skills/SkillsSor.cpp  # 004e2f40, 2 runs
     Source/D2Client/Utils.cpp  # 004e4020, 3 runs
+    Source/D2Client/UI/mods.cpp  # 004e4640, 1 run
     Source/D2Client/Skills/SkillsEMon.cpp  # 004efcf0, 2 runs
     Source/D2Client/SKILLS.cpp  # 004f1430, 4 runs
     Source/D2Client/Skills/SkillsDru.cpp  # 004f1640, 1 run
@@ -803,7 +804,8 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/Logging/ProfCore.cpp  # 00611600, 4 runs
     Source/D2Common/Inventory/Inventory.cpp  # 00611610, 11 runs
     Source/D2Common/DataTbls/DataTbls.cpp  # 00611760, 2 runs
-    Source/D2Common/Dungeon/Dungeon.cpp  # 006194a0, 3 runs
+    Source/D2Common/Dungeon/Dungeon.cpp  # 006194a0, 2 runs
+    Source/D2Common/Drlg/Activate.cpp  # 0061b190, 1 run
     Source/D2Common/D2CommonRoot.cpp  # 0061bb50, 5 runs
     Source/D2Common/Environment.cpp  # 0061bb80, 1 run
     Source/D2Common/DataTbls/LvlTbls.cpp  # 0061c540, 1 run
