@@ -27,6 +27,8 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -917,43 +919,39 @@ static int32_t __stdcall SKILLAMZ_CreatePlagueJavelinClouds(::SGAMEDATA * pGame,
     return iVar1;
 }
 
+using ::D2Common::Skills::TXT_Skills_GetLineInline;
+
 // Cleans up a transport/charge-type skill on the caster: clears skill flags, removes the uninterruptable state, broadcasts packet 0xA5 (skill end), removes the temporary collision footprint at (nCollideX, nCollideY), and resets the dynamic path's collision type and pattern to the normal player/monster defaults. Also removes and frees any aura stat-list associated with the skill's aurastate.
 // 1.14d mac: 00250b0a
-void __fastcall SKILL_DeactivateAndRestoreCollision(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, D2SkillStrc * pSkill, eD2Skills eSkill, int32_t nCollideX, int32_t nCollideY) {
+BOOL __fastcall SKILL_DeactivateAndRestoreCollision(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, D2SkillStrc * pSkill, eD2Skills eSkill, int32_t nCollideX, int32_t nCollideY) {
     D2Common::Skills::SKILL_SetFlags(pSkill, 0);
     UNIT::SUnit::SetUninterruptableState(pUnit, 0);
     UNIT::SUnitMsg::UnitQueuePacket0xA5(pUnit, eSkill);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
-      return;
+      return 0;
     }
 
-    bool bIsPlayerUnit = pUnit->eUnitType == UNIT_PLAYER;
-    int eCollisionFlag = bIsPlayerUnit ? 0x80 : 0x100;
+    int bIsPlayerUnit = D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER;
+    int nCollisionFlag = bIsPlayerUnit ? 0x80 : 0x100;
+    int nMoveTestMask = bIsPlayerUnit ? 0x1c09 : 0x3c01;
     if (nCollideX && nCollideY) {
-      D2Common::Collision::RemoveCollision_Type(D2Common::Units::UNITS_GetRoom(pUnit), nCollideX, nCollideY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), eCollisionFlag);
+      D2Common::Collision::RemoveCollision_Type(D2Common::Units::UNITS_GetRoom(pUnit), nCollideX, nCollideY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), nCollisionFlag);
     }
 
-    D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pDynamicPath, eCollisionFlag);
-    D2Common::PATH::DynamicPath::PATH_SetMoveTestCollisionMask(pDynamicPath, bIsPlayerUnit ? 0x1c09 : 0x3c01);
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pSkillsTxt) {
-      return;
+    D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pDynamicPath, nCollisionFlag);
+    D2Common::PATH::DynamicPath::PATH_SetMoveTestCollisionMask(pDynamicPath, nMoveTestMask);
+    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
+    if (pSkillsTxt && pSkillsTxt->aurastate >= 0 && pSkillsTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, pSkillsTxt->aurastate, 0);
+      D2StatListExStrc* pAuraStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, pSkillsTxt->aurastate);
+      if (pAuraStatList) {
+        D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pAuraStatList);
+        D2Common::Stats::StatsEx::FreeStatList(&pAuraStatList->sStatList);
+      }
     }
 
-    short int eAuraState = pSkillsTxt->aurastate;
-    if (!(eAuraState >= 0 && (int)eAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
-      return;
-    }
-
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, (int)eAuraState, 0);
-    D2StatListExStrc* pAuraStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillsTxt->aurastate);
-    if (!pAuraStatList) {
-      return;
-    }
-
-    D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pAuraStatList);
-    D2Common::Stats::StatsEx::FreeStatList(&pAuraStatList->sStatList);
+    return 1;
 }
 
 // Server-side skill DoFunc 76 (Barbarian Leap Attack): runs on the landing frame. Reads the active skill's param1/param2 (leap destination); if either is zero, or the skill's done/landed flags are set, it deactivates the leap and restores the unit's collision. Otherwise, after a death/anim-mode check it sets up the player's landing animation and applies an area melee hit at the landing spot via SKILLS_FindNextUnitInAreaByGUID, looping over each affected target: rolls to-hit (DAMAGE_CalculateHitCheck), builds a D2DamageStrc from the SkillsTxt result/hit flags and calc[0] damage, applies damage, and processes the combat queue. Returns BOOL (1 if leap handled, 0 on missing skill row). __fastcall.
@@ -1259,18 +1257,8 @@ static BOOL __stdcall SKILLBAR_CanTargetPosition(D2UnitStrc * pUnit, int32_t nX,
     return 1;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetGUIDInline;
 // Server-side skill StFunc 40: start/setup handler for a charge-leap movement skill (e.g. Leap/Charge). Validates the skill id and the unit's current skill. For player units it resolves the target/cursor position and validates it (SKILLBAR_CanTargetPosition / SKILLBAR_FindValidLeapTarget). For monster units it derives a leap-past destination from the target's position (or cursor) and finds free collision coordinates. It then reserves the destination room, adds a COLLIDE_PLAYER collision marker at the landing point, sets the unit uninterruptible + STATE_skill_move, and stores the destination X/Y (and target type/GUID for monsters) into the skill params with flag 0x80. Returns TRUE on success, FALSE if validation fails (clearing the current skill).
 // 1.14d mac: 00251552
 BOOL __fastcall SKILLBAR_SrvStFn40_Leap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {

@@ -22,6 +22,7 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -134,18 +135,8 @@ BOOL __fastcall Skills_CltDoFunc_Pal_BlessedHammer(D2UnitStrc * pUnit, eD2Skills
     return 0;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 00091172
 BOOL __fastcall Skills_CltDoFunc_Pal_FistOfHeavens(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;

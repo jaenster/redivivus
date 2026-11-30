@@ -11,6 +11,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A2Q6.h"
 
@@ -227,13 +228,7 @@ static void __stdcall Q35_ResetAncientsArena(::SGAMEDATA * pGame, D2QuestDataStr
     D2Common::Units::ChangeAnimMode(pStatue, 0);
 }
 
-// GetGUID as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 
 // A5Q5 (Rite of Passage) timer that summons the three Ancients one per call. Maps statue classId to super-unique and slot: 0x1da→Madawc (superunique 0x2d, slot 1), 0x1db→Talic (0x2b, slot 0), 0x1dc→Korlic (0x2c, slot 2). If a player is already on the summit, resets the arena. On spawn failure reschedules the event 10 frames later. Tracks spawned GUIDs and increments alive/spawned counters; sets bFightActive on first spawn.
 // 1.14d mac: 00240a75

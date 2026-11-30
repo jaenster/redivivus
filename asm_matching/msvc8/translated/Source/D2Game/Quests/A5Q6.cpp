@@ -15,6 +15,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -922,36 +923,45 @@ BOOL __fastcall OBJOP_A5Q6_TyraelPortalToEnd(D2ObjectOperateFnArg * pOperation) 
     return 0;
 }
 
+using ::D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline;
+
 // A5Q6 Eve of Destruction object-init fn 79. One-time (guarded by init flag): rolls up to 10 times for a random MonStats id with zoo!=0 and stores it in the quest-specific struct as the quest's random monster seed; on failure falls back to id 0. After latching the init flag, broadcasts the quest-special packet to all players via Q36_SendQuestSpecialPacketCallback.
 // 1.14d mac: 00243ed9
 void __fastcall Objects_InitFn79_Zoo(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_EveOfDestruction);
-    D2QuestDataA5Q6Strc* pQuestSpecificA1Q4 = pQuestData->pQuestSpecificData.pA5Q6;
-    if (pQuestSpecificA1Q4->field_0xA0 != '\0') {
+    D2QuestDataA5Q6Strc* pA5Q6Data = pQuestData->pQuestSpecificData.pA5Q6;
+    if (pA5Q6Data->field_0xA0) {
       return;
     }
 
-    int nMonStatsSize = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
     int nAttempt = 0;
-    while (pQuestSpecificA1Q4->field_0xA0 == '\0' && nAttempt < 10) {
-      int32_t nRolledMonId = Seed::SEED_RollRange(GetQuestControlSeed(pQuestData->pGame), 1, nMonStatsSize);
-      nAttempt++;
-      pQuestSpecificA1Q4->nQuestFlags = nRolledMonId;
-      D2MonStatsTxt* pMonStatsTxt;
-      if ((pMonStatsTxt = nRolledMonId >= 0 && nRolledMonId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nRolledMonId : nullptr) && pMonStatsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[6]) {
-        pQuestSpecificA1Q4->field_0xA0 = '\x01';
+    int nMonStatsSize = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    while (!pA5Q6Data->field_0xA0) {
+      if (nAttempt >= 10) {
+        break;
+      }
+
+      pA5Q6Data->nQuestFlags = Seed::SEED_RollRange(GetQuestControlSeed(pQuestData->pGame), 1, nMonStatsSize);
+      ++nAttempt;
+      D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(pA5Q6Data->nQuestFlags);
+      int bZoo = 0;
+      if (pMonStatsTxt) {
+        bZoo = pMonStatsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[6];
+      }
+
+      if (bZoo) {
+        pA5Q6Data->field_0xA0 = 1;
       }
     }
 
-    if (pQuestSpecificA1Q4->field_0xA0 == '\0') {
-      pQuestSpecificA1Q4->field_0xA0 = '\x01';
-      pQuestSpecificA1Q4->nQuestFlags = 0;
-      if (pQuestSpecificA1Q4->field_0xA0 == '\0') {
-        return;
-      }
+    if (!pA5Q6Data->field_0xA0) {
+      pA5Q6Data->field_0xA0 = 1;
+      pA5Q6Data->nQuestFlags = 0;
     }
 
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pInitArg->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q36_SendQuestSpecialPacketCallback);
+    if (pA5Q6Data->field_0xA0) {
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pInitArg->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q36_SendQuestSpecialPacketCallback);
+    }
 }
 
 // A5Q6 Eve of Destruction. Spawns Tyrael (monster class 0x209... note: 0x209 here is the spawned NPC) as a Neutral monster ~5 tiles from the given unit in the Worldstone Chamber. Tyrael appears after Baal's death to open the portal home.

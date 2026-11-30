@@ -60,7 +60,7 @@ D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_StateCallback_Whirlwind", ::D2Ga
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn38_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10595, "npwnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLAMZ_GetPlagueJavelinCloudCount", ::D2Game::SKILLS::SkillBar::d2lua_ov_10596, "nw");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLAMZ_CreatePlagueJavelinClouds", ::D2Game::SKILLS::SkillBar::d2lua_ov_10597, "nppw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILL_DeactivateAndRestoreCollision", ::D2Game::SKILLS::SkillBar::d2lua_ov_10598, "vpwpnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILL_DeactivateAndRestoreCollision", ::D2Game::SKILLS::SkillBar::d2lua_ov_10598, "npwpnnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_076_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10599, "npwnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn39_Berserk", ::D2Game::SKILLS::SkillBar::d2lua_ov_10600, "npwnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillBar.SKILLBAR_FindValidLeapTarget", ::D2Game::SKILLS::SkillBar::d2lua_ov_10601, "nwnppn");
@@ -97,7 +97,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(10595, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn38_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10595, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(10596, "D2Game.SKILLS.SkillBar.SKILLAMZ_GetPlagueJavelinCloudCount", ::D2Game::SKILLS::SkillBar::d2lua_ov_10596, 2, "nw", "D2UnitStrc"),
     D2LUA_OV(10597, "D2Game.SKILLS.SkillBar.SKILLAMZ_CreatePlagueJavelinClouds", ::D2Game::SKILLS::SkillBar::d2lua_ov_10597, 2, "nppw", "SGAMEDATA|D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(10598, "D2Game.SKILLS.SkillBar.SKILL_DeactivateAndRestoreCollision", ::D2Game::SKILLS::SkillBar::d2lua_ov_10598, 2, "vpwpnnn", "SGAMEDATA|D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(10598, "D2Game.SKILLS.SkillBar.SKILL_DeactivateAndRestoreCollision", ::D2Game::SKILLS::SkillBar::d2lua_ov_10598, 2, "npwpnnn", "SGAMEDATA|D2UnitStrc|D2SkillStrc"),
     D2LUA_OV(10599, "D2Game.SKILLS.SkillBar.Skills_SrvDoFunc_076_Whirlwind", ::D2Game::SKILLS::SkillBar::d2lua_ov_10599, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(10600, "D2Game.SKILLS.SkillBar.SKILLBAR_SrvStFn39_Berserk", ::D2Game::SKILLS::SkillBar::d2lua_ov_10600, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(10601, "D2Game.SKILLS.SkillBar.SKILLBAR_FindValidLeapTarget", ::D2Game::SKILLS::SkillBar::d2lua_ov_10601, 2, "nwnppn", "D2UnitStrc|int|int"),

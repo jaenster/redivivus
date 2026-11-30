@@ -131,21 +131,20 @@ static bool __stdcall Q34_SpawnNihlathakPortal(D2QuestDataStrc * pQuestData, D2U
 // A5Q4 (Betrayal of Harrogath) quest-state-2 NPC callback. Fires when the target is Nihlathak (classId 0x200). If group0 prisoners are freed: clears eFlags, calls QUEST_SetStateAndBroadcast to state 1 via Q34_NotifyQuestState, clears group0 flag. If group1 freed but group2 not: inlines Q34_SpawnNihlathakPortal — spawns a portal to LEVEL_NihlathaksTemple (objectClass 0x3c) near Nihlathak's position (+10x, +5y), and advances group1->group2 on success.
 // 1.14d mac: 0024029f
 void __fastcall Q34_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0x200)) {
+    if ((uint16_t)(pQuestArgs->pTarget ? pQuestArgs->pTarget->nClassId : -1) != 0x200) {
       return;
     }
 
-    D2QuestDataA5Q4Strc* pQuestA5Q2Data = pQuestData->pQuestSpecificData.pA5Q4;
-    if (pQuestA5Q2Data->bAcceptedQuest == 1) {
+    D2QuestDataA5Q4Strc* pQuestA5Q4Data = pQuestData->pQuestSpecificData.pA5Q4;
+    if (pQuestA5Q4Data->bAcceptedQuest == 1) {
       pQuestData->nQuestPacketFlags = '\0';
       QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q34_NotifyQuestState, 1);
-      pQuestA5Q2Data->bAcceptedQuest = 0;
-    }
-    if (!(pQuestA5Q2Data->bNotifiedCompletion && !pQuestA5Q2Data->bPortalSpawned)) {
-      return;
+      pQuestA5Q4Data->bAcceptedQuest = 0;
     }
 
-    Q34_SpawnNihlathakPortal(pQuestData, pQuestArgs->pTarget);
+    if (pQuestA5Q4Data->bNotifiedCompletion && !pQuestA5Q4Data->bPortalSpawned) {
+      Q34_SpawnNihlathakPortal(pQuestData, pQuestArgs->pTarget);
+    }
 }
 
 // A5Q4 (Betrayal of Harrogath) per-player iterator callback. Requires Prison of Ice completed or reward-pending as a prerequisite. If Betrayal is not yet completed/rewarded, mirrors the shared in-memory nStateFlag (2→Step0x02, 3→Step0x03) into each player's QuestRecord so their quest log tracks the current step.

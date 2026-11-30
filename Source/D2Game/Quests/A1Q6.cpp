@@ -34,44 +34,28 @@ namespace D2Game::Quests::QUESTS::A1Q6 {
 // A1Q6 object init-fn 47. Registers this object's GUID into the A1Q6 quest-specific GUID list (dedup, max 8 entries), bumps the count, runs A1Q5 Countess death-effect, then fires game event 7 (delayed +10 frames) if the recorded flags warrant it. List/event bookkeeping; no GetQuestState/SetQuestState.
 // 1.14d mac: 0021f2ac
 void __fastcall Objects_InitFn47_CountessChest(D2ObjectInitFnArg * pInitArg) {
-    int nObjectGUID;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_ForgottenTower);
     if (!pQuestData) {
       return;
     }
 
     D2QuestDataA1Q5Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA1Q5;
-    if (!pInitArg->pObject) {
-      nObjectGUID = -1;
-    } else {
-      nObjectGUID = pInitArg->pObject->nUnitGUID;
+    int nObjectGUID = !pInitArg->pObject ? -1 : pInitArg->pObject->nUnitGUID;
+    for (int i = 0; i < pQuestSpecific->nCountessChestCount; ++i) {
+      if (pQuestSpecific->nCountessChestGUID_0[i] == nObjectGUID) {
+        return;
+      }
     }
 
-    uint16_t nChestCount = pQuestSpecific->nCountessChestCount;
-    int i = 0;
-    if (nChestCount) {
-      int32_t* pListEntry;
-      pListEntry = pQuestSpecific->nCountessChestGUID_0;
-      do {
-        if (*pListEntry == nObjectGUID) {
-          return;
-        }
-
-        i++;
-        pListEntry++;
-      } while (i < (int)(uint32_t)pQuestSpecific->nCountessChestCount);
-    }
-    if (nChestCount < 8) {
-      pQuestSpecific->nCountessChestGUID_0[nChestCount] = nObjectGUID;
-      pQuestSpecific->nCountessChestCount++;
+    if (pQuestSpecific->nCountessChestCount < 8) {
+      pQuestSpecific->nCountessChestGUID_0[pQuestSpecific->nCountessChestCount] = nObjectGUID;
+      ++pQuestSpecific->nCountessChestCount;
     }
 
     A1Q5::Q05_SpawnCountessDeathEffect(pQuestData, pQuestSpecific);
-    if (!(pQuestSpecific->bRewardDistributed && !pQuestSpecific->bDeathEffectPlayed)) {
-      return;
+    if (pQuestSpecific->bRewardDistributed && !pQuestSpecific->bDeathEffectPlayed) {
+      GAME::Event::SetEvent(pQuestData->pGame, pInitArg->pObject, 7, pQuestData->pGame->dwGameFrame + 10, 0, 0);
     }
-
-    GAME::Event::SetEvent(pQuestData->pGame, pInitArg->pObject, 7, pQuestData->pGame->dwGameFrame + 10, 0, 0);
 }
 
 // A1Q6 per-player notifier (IteratePlayerOrMonsterUnits callback). Reads the player's quest record: if quest is Completed-or-FinishedInPreviousGame AND not JustCompleted AND not CannotComplete, sends quest-update packet (quest idx 6) to that player; otherwise no-op. Pure read of quest-state flags to gate the client update.

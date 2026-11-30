@@ -157,7 +157,7 @@ D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_GetElementalDamageFiel
 D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_ClearDamageStruct", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8094, "vpwp");
 D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_AddElementalDamageBonus", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8095, "vpwwpn");
 D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SpawnRadialPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8096, "npwwnnnnnn");
-D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_CheckCollisionAtOffset", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8097, "nnpnnnn");
+D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILESMODE_CheckCollisionAtOffset", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8097, "nnnnpnn");
 D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SpawnAreaPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8098, "vpwnnn");
 D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SpawnSubMissileAlongPath", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8099, "vpwnnn");
 D2LUA_OV_CHECK("D2Game.MISSILES.MissilesMode.MISSILES_SpawnPeriodicRandom", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8100, "wpnnnnw");
@@ -301,7 +301,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(8094, "D2Game.MISSILES.MissilesMode.MISSILES_ClearDamageStruct", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8094, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2DamageStrc"),
     D2LUA_OV(8095, "D2Game.MISSILES.MissilesMode.MISSILES_AddElementalDamageBonus", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8095, 2, "vpwwpn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
     D2LUA_OV(8096, "D2Game.MISSILES.MissilesMode.MISSILES_SpawnRadialPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8096, 2, "npwwnnnnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8097, "D2Game.MISSILES.MissilesMode.MISSILESMODE_CheckCollisionAtOffset", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8097, 2, "nnpnnnn", "D2RoomStrc"),
+    D2LUA_OV(8097, "D2Game.MISSILES.MissilesMode.MISSILESMODE_CheckCollisionAtOffset", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8097, 2, "nnnnpnn", "D2RoomStrc"),
     D2LUA_OV(8098, "D2Game.MISSILES.MissilesMode.MISSILES_SpawnAreaPattern", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8098, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(8099, "D2Game.MISSILES.MissilesMode.MISSILES_SpawnSubMissileAlongPath", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8099, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(8100, "D2Game.MISSILES.MissilesMode.MISSILES_SpawnPeriodicRandom", ::D2Game::MISSILES::MissilesMode::d2lua_ov_8100, 2, "wpnnnnw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),

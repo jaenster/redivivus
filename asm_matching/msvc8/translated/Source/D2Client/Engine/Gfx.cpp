@@ -189,6 +189,7 @@
 #include "Source/D2Common/Path/DynamicPath.h"
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Win/Src/D2WinFont.h"
 
@@ -1040,21 +1041,9 @@ static uint8_t * __stdcall GFX_LoadCompositCof(uint8_t * * pnOutCofData, uint32_
     return pGfxCofData;
 }
 
-// GetType and GetClassId as their callers inlined them.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = UNIT_COUNT;
-    if (pUnit) {
-        eUnitType = pUnit->eUnitType;
-    }
-    return eUnitType;
-}
+using ::D2Common::Units::GetTypeInline;
 
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (!pUnit) {
-        return -1;
-    }
-    return pUnit->nClassId;
-}
+using ::D2Common::Units::GetClassIdInline;
 
 // Loads a unit's composite COF for one mode and marks that component loaded.
 static inline BOOL GFX_LoadCompositeModeCof(D2UnitStrc * pUnit, int32_t nMode) {

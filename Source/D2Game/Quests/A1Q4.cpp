@@ -14,7 +14,10 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+
+using ::D2Common::Units::GetClassIdInline;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -451,13 +454,7 @@ void __fastcall Q04_SendQuestStatePacket(D2UnitStrc * pUnit) {
     GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &abyPacketBuf);
 }
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // A1Q4 — Q04_DespawnRogueGuards (per-monster iterate callback).
 // For each Rogue guard monster (classId 0x92) escorting/blocking near Tristram:
@@ -492,12 +489,7 @@ BOOL __fastcall Q04_RemoveCainFromTristram(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return 1;
 }
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 // A1Q4 — Q04_SpawnDeckardCainNpc: spawns the rescued Deckard Cain NPC unit
 // (monster classId 0x109) at/near a given room tile. Validates the requested tile
 // is inside the room, then retries FindSpawnableLocation + SpawnMonster up to ~0x14
@@ -1145,56 +1137,41 @@ BOOL __fastcall OBJOP_A1Q4_OpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
 // A1Q4 (Search for Cain) object init/refresh callback for the Cairn-Stones portal object (classId 0x11). If the quest is active and the portal object has not yet been armed, stores the object GUID and schedules Q04_SpawnTristramPortal via AddQuestTimer. Calls SetupUpdateFlag on the object unit to trigger a rendering update. Guards against re-entry via flag bytes on the quest-specific data struct.
 // 1.14d mac: 0021ae79
 void __fastcall Objects_InitFn06_CairnStone(D2ObjectInitFnArg * pInitArg) {
-    uint32_t nPortalSpawned;
-    D2QuestDataA1Q4Strc* pObject;
-    char cFlagByte;
-    D2UnitStrc* pObjectUnit;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheSearchForCain);
     if (pQuestData) {
-      int32_t nClassId;
-      pObjectUnit = pInitArg->pObject;
-      if (!pObjectUnit) {
-        nClassId = -1;
-      } else {
-        nClassId = pObjectUnit->nClassId;
-      }
-
-      pObject = pQuestData->pQuestSpecificData.pA1Q4;
-      if (pQuestData->bIsNotIntroduction == '\0' || pObject->sSub.bStonesRestorePending) {
-        cFlagByte = *(char*)((intptr_t)&pObject->sSub.nStoneAttemptCount + 1);
-        pObject->sSub.bStonesRestorePending = 0;
-        if (cFlagByte == '\0' && nClassId == 0x11) {
-          if (!pInitArg->pObject) {
-            nPortalSpawned = -1;
-          } else {
-            nPortalSpawned = pInitArg->pObject->nUnitGUID;
-          }
-
-          pObject->sSub.nPortalGUID = nPortalSpawned;
-          if ((char)pObject->sSub.nStoneAttemptCount == '\0') {
-            *(uint8_t*)&pObject->sSub.nStoneAttemptCount = 1;
-            AddQuestTimer(pQuestData, Q04_SpawnTristramPortal, 1);
+      int32_t nClassId = GetClassIdInline(pInitArg->pObject);
+      D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
+      if (pQuestData->bIsNotIntroduction && !pA1Q4Data->sSub.bStonesRestorePending) {
+        if (pA1Q4Data->sSub.bStonesSolved) {
+          D2Common::Units::ChangeAnimMode(pInitArg->pObject, Opened);
+        } else if (pA1Q4Data->sSub.bQuestObjectsActivated) {
+          D2Common::Units::ChangeAnimMode(pInitArg->pObject, Opened);
+        } else {
+          int nStoneIdx = nClassId - 0x11;
+          if (pA1Q4Data->sSub.bPortalSpawnPending[nStoneIdx] == 1) {
+            pA1Q4Data->sSub.bPortalSpawnPending[nStoneIdx] = 0;
+            D2Common::Units::ChangeAnimMode(pInitArg->pObject, eD2ObjectAnimMode_ns::Neutral);
           }
         }
-
-        D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
         return;
       }
-      if (!pObject->sSub.bStonesSolved && pObject->sSub.bQuestObjectsActivated == '\0') {
-        if (pObject->sSub.bPortalSpawnPending[nClassId - 0x11] == 1) {
-          pObject->sSub.bPortalSpawnPending[nClassId - 0x11] = 0;
-          D2Common::Units::ChangeAnimMode(pInitArg->pObject, 0);
-          return;
+
+      pA1Q4Data->sSub.bStonesRestorePending = 0;
+      if (!*((uint8_t*)&pA1Q4Data->sSub.nStoneAttemptCount + 1) && nClassId == 0x11) {
+        pA1Q4Data->sSub.nPortalGUID = GetGUIDInline(pInitArg->pObject);
+        if (!*(uint8_t*)&pA1Q4Data->sSub.nStoneAttemptCount) {
+          *(uint8_t*)&pA1Q4Data->sSub.nStoneAttemptCount = 1;
+          AddQuestTimer(pQuestData, Q04_SpawnTristramPortal, 1);
         }
-      } else {
-        D2Common::Units::ChangeAnimMode(pObjectUnit, 2);
       }
+
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, Opened);
     } else {
-      pObjectUnit = pInitArg->pObject;
-      if (!pObjectUnit || pObjectUnit->eAnimMode.eObjectMode != 2) {
-        D2Common::Units::ChangeAnimMode(pObjectUnit, 2);
+      if (pInitArg->pObject && pInitArg->pObject->eAnimMode.eObjectMode == Opened) {
         return;
       }
+
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, Opened);
     }
 }
 

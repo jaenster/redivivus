@@ -587,13 +587,7 @@ int __fastcall SKILL_SelectProc_IsCorpseConsumableBasic(D2UnitStrc * pUnit, D2Un
     return bConsumable;
 }
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // SelectProc=3 handler: target must be a consumable corpse that can be converted and is not monsterId 0x4e (Bone Golem/special). Used for Raise Skeleton-type skills. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe8c2
@@ -963,12 +957,7 @@ int __fastcall IsActive(D2UnitStrc * pUnit) {
     return 0;
 }
 
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 
 // Returns true if the unit is in a "dead/dying" animation state, per unit type: player=Dead anim, monster=Kick anim (unless unflatDead flag set), object=DrawUnder flags or Walk+flag, missile=UNITFLAG_ISDEAD, item=Run anim. Returns false for null unit or no match.
 // 1.14d mac: 000ffe13
@@ -1317,12 +1306,7 @@ void __fastcall UnitDoOverlay(D2UnitStrc * pUnit, eOverlayId eOverlay, uint32_t 
     }
 }
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 
 // @sourcefile .\UNIT\CUnit.cpp
 // 1.14d mac: 000ff2f2

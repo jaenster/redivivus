@@ -59,6 +59,7 @@
 #include "Source/D2Common/DataTbls/ItemTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #ifndef RECON_FPTD_pfnSkillCalcOp
 #define RECON_FPTD_pfnSkillCalcOp
@@ -437,13 +438,7 @@ int32_t __stdcall ITEM_GetItemData_nItemLevel(D2UnitStrc * pUnit) {
     return 1;
 }
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 0016fc73
 void __stdcall ITEM_SetItemData_nItemLevel(D2UnitStrc * pUnit, int32_t nLevel) {
@@ -962,13 +957,7 @@ BOOL __stdcall ITEM_CheckIfBothItemsAreSameTypeOfPotions(D2UnitStrc * pUnit, D2U
     return 0;
 }
 
-// GetClassId as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 
 // 1.14d mac: 00171932
 BOOL __stdcall INVENTORY_CheckIfItemCanBeAutoBelted(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {

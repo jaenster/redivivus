@@ -29,6 +29,15 @@ __attribute__((noinline)) inline D2StatesTxt * __fastcall TXT_States_GetLine(eD2
 }
 #endif // D2_DEFINED_INLINE_00452040
 
+// TXT_States_GetLine as the game inlines it at its call sites.
+static inline D2StatesTxt * TXT_States_GetLineInline(eD2States eState) {
+    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      return ITEMS::Items::sgptDataTable->pTxtStates + eState;
+    }
+
+    return nullptr;
+}
+
 #ifndef D2_DEFINED_INLINE_00483360
 #define D2_DEFINED_INLINE_00483360
 __attribute__((noinline)) inline int32_t __fastcall D2ApplyPercent(int32_t nValue, int32_t nPercent, int32_t n100Percent) {
@@ -54,6 +63,15 @@ __attribute__((noinline)) inline int32_t __fastcall D2ApplyPercent(int32_t nValu
 #endif // D2_DEFINED_INLINE_00483360
 
 __attribute__((noinline)) inline D2CharStatsTxt * __fastcall INV_GetCharStatsTxtLine(int32_t nClassId) {
+    if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtCharStatsSize) {
+      return ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId;
+    }
+
+    return nullptr;
+}
+
+// INV_GetCharStatsTxtLine as the game inlines it at its call sites.
+static inline D2CharStatsTxt * INV_GetCharStatsTxtLineInline(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtCharStatsSize) {
       return ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId;
     }

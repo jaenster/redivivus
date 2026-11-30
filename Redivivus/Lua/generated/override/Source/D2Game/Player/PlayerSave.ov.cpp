@@ -137,7 +137,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9402, "D2Game.PLAYER.PlayerSave._oldSaveGameLoadingPart9", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9402, 2, "nwpnp", "D2UnitStrc|uint8_t|int"),
     D2LUA_OV(9403, "D2Game.PLAYER.PlayerSave.SEVER_loadFrom_Old_Savegame", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9403, 2, "npppnppnn", "SGAMEDATA|D2ClientStrc|D2SaveFileHeaderStrc|D2UnitStrc|D2RoomStrc"),
     D2LUA_OV(9404, "D2Game.PLAYER.PlayerSave.SERVER_LoadPlayerFromSaveFile", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9404, 2, "npppnppnn", "SGAMEDATA|D2ClientStrc|D2SaveFileHeaderStrc|D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(9405, "D2Game.PLAYER.PlayerSave.CLIENT_ReadAndLoadSaveFile", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9405, 2, "npppppnn", "D2ClientStrc|D2RoomStrc|D2UnitStrc|SGAMEDATA|char"),
+    D2LUA_OV(9405, "D2Game.PLAYER.PlayerSave.CLIENT_ReadAndLoadSaveFile", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9405, 2, "npppppnn", "SGAMEDATA|D2ClientStrc|char|D2UnitStrc|D2RoomStrc"),
     D2LUA_OV(9406, "D2Game.PLAYER.PlayerSave.CLIENT_LoadPlayerFromDisk", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9406, 2, "npppppnn", "SGAMEDATA|char|D2ClientStrc|D2UnitStrc|D2RoomStrc"),
     D2LUA_OV(9407, "D2Game.PLAYER.PlayerSave.CLIENT_LoadPlayerFromNetworkSave", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9407, 2, "nppppnn", "SGAMEDATA|D2ClientStrc|D2UnitStrc|D2RoomStrc"),
     D2LUA_OV(9408, "D2Game.PLAYER.PlayerSave.CLIENT_LoadOrCreatePlayerUnit", ::D2Game::PLAYER::PlayerSave::d2lua_ov_9408, 2, "npppnppnn", "SGAMEDATA|D2ClientStrc|char|D2UnitStrc|D2RoomStrc"),

@@ -459,12 +459,7 @@ D2UnitStrc * __fastcall SUNITNPC_GenerateNpcItems(D2UnitStrc * pUnit, uint32_t d
     }
 }
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 00285bc9
 void __fastcall SUNITNPC_RefreshNpcItem(D2UnitStrc * pPlayerUnit, D2UnitStrc * pUnit, D2UnitStrc * pItem, ::SGAMEDATA * pGame, int32_t nParam2) {
     D2UnitStrc* pItemSlot;
@@ -607,22 +602,21 @@ int32_t __fastcall SUNITNPC_GetActCappedLevel(::SGAMEDATA * pGame, D2UnitStrc * 
 // Rolls the quality of a store item: advances pSeed, takes roll = seed % 100, and returns QUALITY_LOW (1) for item level < 5 and roll > 90, QUALITY_SUPERIOR (3) for level 5..9 and roll > 85 or level >= 10 and roll > 74, else QUALITY_NORMAL (2).
 // U2 2026-10-21: asm 00576900; was SUNITNPC_CalculateRepairCost (kept as label), its one caller FillNpcStore passes the result to GenerateNpcItems as the quality.
 eD2ItemQuality __fastcall SUNITNPC_RollStoreItemQuality(D2SeedStrc * pSeed, int, int32_t nItemLevel) {
-    uint64_t nNewRandSeed = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + (uint64_t)pSeed->nSeedHigh;
-    *pSeed = (D2SeedStrc)nNewRandSeed;
-    uint32_t nRollPercent = (int)((uint32_t)nNewRandSeed % 100);
+    eD2ItemQuality eQuality = QUALITY_NORMAL;
+    uint32_t nRoll = D2_SeedRoll(pSeed) % 100;
     if (nItemLevel < 5) {
-      if (nRollPercent > 0x5a) {
-        return QUALITY_LOW;
+      if (nRoll > 90) {
+        eQuality = QUALITY_LOW;
       }
     } else if (nItemLevel < 10) {
-      if (nRollPercent > 0x55) {
-        return QUALITY_SUPERIOR;
+      if (nRoll > 85) {
+        eQuality = QUALITY_SUPERIOR;
       }
-    } else if (nRollPercent >= 0x4b) {
-      return QUALITY_SUPERIOR;
+    } else if (nRoll >= 75) {
+      eQuality = QUALITY_SUPERIOR;
     }
 
-    return QUALITY_NORMAL;
+    return eQuality;
 }
 
 // Server-side NPC trade-item restock/generation. Given a vendor NPC unit and its trade state (pTradeState, D2NpcTradeStateStrc), rolls and generates the NPC's purchasable inventory: walks tradeList1 entries, for each in-range item rolls a count via the NPC's seeded RNG (SUNITNPC_GetActCappedLevel caps player level+5 by act in Normal) and spawns items through SUNITNPC_GenerateNpcItems; also restocks stackable ammo/scrolls and tradeList2 entries, setting quantity on gold-priced ('qcv'/'acv') items. Aborts a batch after 0x20 consecutive spawn failures. Side effect: stamps the refresh tick (dwLastTradeTick). Halts on missing GameNpc.
@@ -2599,12 +2593,7 @@ void __fastcall SUNITNPC_HandleTradeAction(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // Handle NPC sell transaction - transfer item from NPC to player inventory with cost calculation
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00286953
-static inline eD2PlayerAnimMode GetAnimModeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eAnimMode.ePlayerMode;
-    }
-    return (eD2PlayerAnimMode)0;
-}
+using ::D2Common::Units::GetAnimModeInline;
 
 eD2ServerIncomingStatus __fastcall SUNITNPC_SellItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t nNpcGUID, int32_t nItemGUID, uint16_t nMode, int32_t nPrice) {
     if (!pGame) {

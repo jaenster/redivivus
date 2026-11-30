@@ -8884,7 +8884,7 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
     readonly "ITEMMODE_TakeItemFromBodyLoc": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eBodyLoc: number, bRemoveItem: number, pbBadParams: P<T, "uint32_t"> | undefined) => number>;
     readonly "ITEMMODE_UnequipItemStats": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pItem: U<T> | undefined, pUnit: U<T> | undefined, nEquipState: number, bUpdateResourceStats: number) => void>;
     readonly "ITEMMODE_UpdateBookSkillQuantity": EngineFunction<(this: void, nQuantityDelta: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
-    readonly "ITEMMODE_UpdateItemSkill": EngineFunction<(this: void, bAddCharges: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
+    readonly "ITEMMODE_UpdateItemSkill": EngineFunction<(this: void, bAddCharges: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "ITEMMODE_UseItemOnItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nItemGUID: number, nScrollGUID: number, bResult: P<T, "bool"> | undefined) => number>;
     readonly "ITEMMODE_ValidateInventorySlot": EngineFunction<(this: void, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pScrollItem: U<T> | undefined) => number>;
     readonly "ITEMMODE_ValidateItemForPlayer": EngineFunction<(this: void, pUnit: U<T> | undefined, pnSnapshot: P<T, "int"> | undefined) => void>;
@@ -8893,7 +8893,7 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
     readonly "ITEMS_RecalcAndRefreshInventory": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwUnused: number, bSendPacket: number) => void>;
     readonly "ITEMS_RecalcEquippedItemStates": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, bSendPacket: number) => void>;
     readonly "ITEM_InsertScrollIntoBook": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nScrollGUID: number, nBookGUID: number, pbBadParams: P<T, "BOOL"> | undefined) => number>;
-    readonly "ITEM_RemoveItemFromCurrentLocation": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, pRuneword: U<T> | undefined) => void>;
+    readonly "ITEM_RemoveItemFromCurrentLocation": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, pItem: U<T> | undefined) => void>;
     readonly "ITEM_TryPlaceInBelt": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nItemGUID: number, nBeltSlot: number, bAutoPlace: number, pbBadParams: P<T, "BOOL"> | undefined) => number>;
     readonly "PacketUpdateForClient": EngineFunction<(this: void, pUnit: U<T> | undefined, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
     readonly "PickingGold": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
@@ -9017,7 +9017,7 @@ export interface NS_D2Game_MISSILES_MissilesMode<T extends Tier> {
     readonly "SrvDoFunc": NS_D2Game_MISSILES_MissilesMode_SrvDoFunc<T>;
     readonly "Hits": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pTarget: U<T> | undefined, bForceHit: number) => number>;
     readonly "MISSILEEVENT_DefaultCallback": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nIndex: number) => void>;
-    readonly "MISSILESMODE_CheckCollisionAtOffset": EngineFunction<(this: void, nDistance: number, pRoom: P<T, "D2RoomStrc"> | undefined, nMaxDistSquared: number, nFromX: number, nFromY: number, nOffsetY: number) => number>;
+    readonly "MISSILESMODE_CheckCollisionAtOffset": EngineFunction<(this: void, nMaxDistSquared: number, nFromX: number, nFromY: number, pRoom: P<T, "D2RoomStrc"> | undefined, nOffsetX: number, nOffsetY: number) => number>;
     readonly "MISSILESMODE_GetElementalDamageField": EngineFunction<(this: void, nUnused1: number, pMissile: U<T> | undefined, nUnused2: number, pDamageStruct: P<T, "D2DamageStrc"> | undefined, nUnused3: number) => number>;
     readonly "MISSILESMODE_SetElementalDamageField": EngineFunction<(this: void, nMissileUnit: number, pMissile: U<T> | undefined, nUnused: number, pDamageStruct: P<T, "D2DamageStrc"> | undefined, nDamage: number) => void>;
     readonly "MISSILESMODE_SrvDoFn13_BoneWallMaker": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => number>;
@@ -9925,7 +9925,7 @@ export interface NS_D2Game_Objects_ObjectsMode<T extends Tier> {
     readonly "OBJMODE_ApplyCounterAttackToNearbyUnits": EngineFunction<(this: void, ppGame: P<T, "D2ObjectOperateFnArg"> | undefined) => number>;
     readonly "OBJMODE_ApplyWellHealing": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pTxtObjects: P<T, "D2ObjectsTxt"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "OBJMODE_CheckInventoryHasItemType": EngineFunction<(this: void, eItemType: number, pUnit: U<T> | undefined) => number>;
-    readonly "OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction": EngineFunction<(this: void, nMonClassId: number, pRoom: P<T, "D2RoomStrc"> | undefined) => number>;
+    readonly "OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, nMonClassId: number) => number>;
     readonly "OBJMODE_ClearObjectUnitLink": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pObject: U<T> | undefined) => void>;
     readonly "OBJMODE_CreateRedPortal": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "OBJMODE_DeactivateShrine": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
@@ -10363,7 +10363,7 @@ export interface NS_D2Game_PLAYER_PlayerSave<T extends Tier> {
     readonly "CLIENT_LoadOrCreatePlayerUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined, pClientCharName: P<T, "char"> | undefined, bLoadFromSave: number, ppUnitOut: P<T, "D2UnitStrc"> | undefined, pRoomOrNull: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number) => number>;
     readonly "CLIENT_LoadPlayerFromDisk": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, szText: P<T, "char"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined, pOutUnitHolder: P<T, "D2UnitStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number) => number>;
     readonly "CLIENT_LoadPlayerFromNetworkSave": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined, ppUnit: P<T, "D2UnitStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, nSpawnX: number, nSpawnY: number) => number>;
-    readonly "CLIENT_ReadAndLoadSaveFile": EngineFunction<(this: void, pClient: P<T, "D2ClientStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, ppUnit: P<T, "D2UnitStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, charName: P<T, "char"> | undefined, nX: number, nY: number) => number>;
+    readonly "CLIENT_ReadAndLoadSaveFile": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined, charName: P<T, "char"> | undefined, ppUnit: P<T, "D2UnitStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number) => number>;
     readonly "GetCarriedItemsCount": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined) => number>;
     readonly "GetCopyInventory": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pBuffer: P<T, "uint16_t"> | undefined, nBufSize: number, bParam1: number, bParam2: number, bParam3: number) => number>;
     readonly "PLAYERSAVE_ByteArrayToHexString": EngineFunction<(this: void, szOut: P<T, "char"> | undefined, pbyData: P<T, "uint8_t"> | undefined, nLength: number) => P<T, "char"> | undefined>;
@@ -10607,7 +10607,7 @@ export interface NS_D2Game_Quests_QUESTS<T extends Tier> {
     readonly "QUEST_DispatchBroadcast": EngineFunction<(this: void, bFlag1: boolean, bFlag2: number, pQuestArg: P<T, "D2QuestArgStrc"> | undefined) => void>;
     readonly "QUEST_DispatchMonsterCreateToA2Q4": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, nX: number, nY: number, nMonsterClassId: number) => void>;
     readonly "QUEST_DispatchPresetObjectLoad": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pMapAI: P<T, "D2MapAIStrc"> | undefined) => void>;
-    readonly "QUEST_DispatchToUnit": EngineFunction<(this: void, bForce: number, pCall: P<T, "D2QuestArgStrc"> | undefined) => void>;
+    readonly "QUEST_DispatchToUnit": EngineFunction<(this: void, bForce: boolean, pCall: P<T, "D2QuestArgStrc"> | undefined) => void>;
     readonly "QUEST_GetQuestLogDisplayState": EngineFunction<(this: void, pQuestData: P<T, "D2QuestDataStrc"> | undefined, pQuestData2: P<T, "uint8_t"> | undefined, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined) => void>;
     readonly "QUEST_GetQuestRecordState": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, eQuestId: number, nUnused: number) => number>;
     readonly "QUEST_GetQuestSpecificDataPtr": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
@@ -11745,7 +11745,7 @@ export interface NS_D2Game_SKILLS_SkillBar<T extends Tier> {
     readonly "SKILLBAR_StateCallback_Whirlwind": EngineFunction<(this: void, pUnit: U<T> | undefined, eState: number, dwParam: P<T, "D2StatListExStrc"> | undefined) => void>;
     readonly "SKILLBAR_UpdateLeap": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "SKILLBAR_WhirlwindHitCycle": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, eSkill: number, nSkillLvl: number, pUnit: U<T> | undefined) => number>;
-    readonly "SKILL_DeactivateAndRestoreCollision": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined, eSkill: number, nCollideX: number, nCollideY: number) => void>;
+    readonly "SKILL_DeactivateAndRestoreCollision": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined, eSkill: number, nCollideX: number, nCollideY: number) => number>;
     readonly "SKILL_InitTransportPath": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined) => number>;
     readonly "Skills_SrvDoFunc_009_FrenzyMeleeHit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number, nSkillLvl: number) => number>;
     readonly "Skills_SrvDoFunc_068_WarCry": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number, nSkillLvl: number) => number>;
@@ -11963,7 +11963,7 @@ export interface NS_D2Game_SKILLS_SkillNec<T extends Tier> {
     readonly "SKILLNEC_IsReviveOrRaiseSkeleton": EngineFunction<(this: void, eSkill: number) => number>;
     readonly "SKILLNEC_OnConvertExpire": EngineFunction<(this: void, pUnit: U<T> | undefined, eState: number, dwArg1: P<T, "D2StatListExStrc"> | undefined) => void>;
     readonly "SKILLNEC_OnCurseExpire": EngineFunction<(this: void, pUnit: U<T> | undefined, eState: number, dwParam: P<T, "D2StatListExStrc"> | undefined) => void>;
-    readonly "SKILLNEC_ReviveCorpse": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
+    readonly "SKILLNEC_ReviveCorpse": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "SKILLNEC_RollSkeletonMastery": EngineFunction<(this: void, pUnit: U<T> | undefined, pSummon: P<T, "int"> | undefined, nSkillLvl: number, eSkillMastery: number) => void>;
     readonly "SKILLNEC_SetSkeletonComponentsByMasteryLvl": EngineFunction<(this: void, bHasShield: number, bRollComponents: number, pSeedUnit: U<T> | undefined, pSkeletonUnit: U<T> | undefined, nMasteryLvl: number) => void>;
     readonly "SKILLNEC_SpawnSkeletonsForRevive": EngineFunction<(this: void, pSummon: P<T, "int"> | undefined, pUnit: U<T> | undefined) => void>;
@@ -12054,7 +12054,7 @@ export interface NS_D2Game_SKILLS_SkillSor<T extends Tier> {
 }
 export interface NS_D2Game_SKILLS_SkillsServer<T extends Tier> {
     readonly "BowDecreaseQuantity": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pItem: U<T> | undefined) => number>;
-    readonly "CalculateManaUse": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number, nSkillLevel: number) => void>;
+    readonly "CalculateManaUse": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number, nSkillLevel: number) => number>;
     readonly "ClearNecroPet": EngineFunction<(this: void, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "ClearSkills": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "CreatingAMissile": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nSrvMissle: number, pUnit: U<T> | undefined, eSkill: number, nSkillLvl: number, nOffsetX: number, nOffsetY: number, nTargetX: number, nTargetY: number, bConsumeAmmo: number) => U<T> | undefined>;
@@ -12126,7 +12126,7 @@ export interface NS_D2Game_SKILLS_SkillsServer<T extends Tier> {
     readonly "SKILLS_PeriodicSkillSpawnAndTimer": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "SKILLS_PeriodicSkillsCallback": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nSkillId: number, nArg2: number) => void>;
     readonly "SKILLS_PeriodicStatsCallback": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nOwnerGUID: number, nSkillId: number) => void>;
-    readonly "SKILLS_SetPeriodicSkillTimer": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number, nSkillLevel: number, bReset: number) => void>;
+    readonly "SKILLS_SetPeriodicSkillTimer": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number, nSkillLevel: number, bReset: number) => number>;
     readonly "SKILLS_SetPeriodicStatOrSkillTimer": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nStatId: number, eSkill: number, nSkillLvl: number, bPeriodicSkill: number) => number>;
     readonly "SKILLS_SetSkillDataByEType": EngineFunction<(this: void, pUnitStrc: U<T> | undefined, nUnitLow: P<T, "D2DamageStrc"> | undefined, dwValue: number, nSkillId: number) => void>;
     readonly "SKILLS_SetSrvDoFuncAndAttackTarget": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwUnused: number) => number>;
@@ -12143,7 +12143,7 @@ export interface NS_D2Game_SKILLS_SkillsServer<T extends Tier> {
     readonly "SKILLS_UnitFindTestCallback": EngineFunction<(this: void, pUnit: U<T> | undefined, pSkillParam: P<T, "D2UnitFindArgStrc"> | undefined) => number>;
     readonly "SKILLS_UpdatePassivesAndPets": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "SKILLS_UpdatePetMax": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nSkillId: number) => void>;
-    readonly "SKILLS_UseChargedSkillCharge": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined, pUnit: U<T> | undefined, nWeaponUnitId: number) => void>;
+    readonly "SKILLS_UseChargedSkillCharge": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined, pUnit: U<T> | undefined, nWeaponUnitId: number) => number>;
     readonly "SKILLS_ValidateSkillTarget": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number) => number>;
     readonly "SKILL_AllocSkillPoint": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number) => number>;
     readonly "SKILL_ApplyStunState": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pAttacker: U<T> | undefined, pUnit: U<T> | undefined, eState: number) => void>;
@@ -12399,7 +12399,7 @@ export interface NS_D2Game_UNIT_SUnitDmg<T extends Tier> {
     readonly "DAMAGE_AddDamageListEntry": EngineFunction<(this: void, nGamePtr: P<T, "SGAMEDATA"> | undefined, pDamage: P<T, "D2DamageStrc"> | undefined, pAttacker: U<T> | undefined, pDefender: U<T> | undefined) => void>;
     readonly "DAMAGE_AddSkillBonusDamage": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number, nSkillLevel: number, pDamage: P<T, "D2DamageStrc"> | undefined) => void>;
     readonly "DAMAGE_ApplyAreaOfEffectDamage": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nCenterX: number, nCenterY: number, nRadius: number, pDamage: P<T, "D2DamageStrc"> | undefined, bHitOwner: number, bHitOwnerOwner: number, pfnProc: P<T, "pfnAoEDamageFilter"> | undefined, nUnitFlags: number) => void>;
-    readonly "DAMAGE_ApplyBurning": EngineFunction<(this: void, pUnit: U<T> | undefined, nBurnRate: number, nBurnFrames: number, pUnit2: U<T> | undefined) => void>;
+    readonly "DAMAGE_ApplyBurning": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nBurnRate: number, nBurnFrames: number) => void>;
     readonly "DAMAGE_ApplyCold": EngineFunction<(this: void, pUnit: U<T> | undefined, nColdLength: number, pUnit2: U<T> | undefined) => void>;
     readonly "DAMAGE_ApplyDamageToUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pVictim: U<T> | undefined, bApplyDefenseReduction: number, pDamage: P<T, "D2DamageStrc"> | undefined) => void>;
     readonly "DAMAGE_ApplyDefensiveReduction": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit2: U<T> | undefined, pUnit: U<T> | undefined, pBypassFlags: P<T, "D2DamageStrc"> | undefined) => void>;
@@ -12411,7 +12411,7 @@ export interface NS_D2Game_UNIT_SUnitDmg<T extends Tier> {
     readonly "DAMAGE_ApplyLifeAndManaLeech": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pDefender: U<T> | undefined, pAttacker: U<T> | undefined, pDmgStrc: P<T, "D2DamageStrc"> | undefined) => void>;
     readonly "DAMAGE_ApplyManaToUnit": EngineFunction<(this: void, nManaAmount: number, pUnit: U<T> | undefined) => number>;
     readonly "DAMAGE_ApplyMonsterTypeBonusDamage": EngineFunction<(this: void, pUnit: U<T> | undefined, pDamage: P<T, "D2DamageStrc"> | undefined, pTarget: U<T> | undefined) => void>;
-    readonly "DAMAGE_ApplyPoison": EngineFunction<(this: void, pUnit: U<T> | undefined, nPoisonRate: number, nPoisonFrames: number, pUnit2: U<T> | undefined) => void>;
+    readonly "DAMAGE_ApplyPoison": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nPoisonRate: number, nPoisonFrames: number) => void>;
     readonly "DAMAGE_ApplyStun": EngineFunction<(this: void, pUnit: U<T> | undefined, nStunFrames: number, pUnit2: U<T> | undefined) => void>;
     readonly "DAMAGE_ApplyUndeadBonusDamage": EngineFunction<(this: void, pDamage: P<T, "D2DamageStrc"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
     readonly "DAMAGE_AwardKillExperience": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nXpGain: number) => void>;
@@ -12445,15 +12445,15 @@ export interface NS_D2Game_UNIT_SUnitDmg<T extends Tier> {
     readonly "DAMAGE_SafeShiftMultiply": EngineFunction<(this: void, nMultiplicand: number, nMultiplier: number, nShiftBits: number) => number>;
     readonly "DAMAGE_SetUnitToLevel": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nTargetLevel: number) => void>;
     readonly "DAMAGE_ShouldSkipHitRecovery": EngineFunction<(this: void, pUnit: U<T> | undefined, pDamage: P<T, "D2DamageStrc"> | undefined, nHitClass: number) => number>;
-    readonly "EXPERIENCE_ApplyLevelDiffPenaulty": EngineFunction<(this: void, nExperience: number, nDefenderLevel: number, nAttackerLevel: number) => number>;
+    readonly "EXPERIENCE_ApplyLevelDiffPenaulty": EngineFunction<(this: void, nDefenderLevel: number, nExperience: number, nAttackerLevel: number) => number>;
     readonly "ExperienceLoopOverPlayers": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pPartyExp: P<T, "D2PartyExperienceStrc"> | undefined) => number>;
     readonly "FreeCombat": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
-    readonly "SERVER_CalculateExperienceForUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nKillerLevel: number, baseExperience: number, pUnit: U<T> | undefined, nPlayerLevel: number) => number>;
+    readonly "SERVER_CalculateExperienceForUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nPlayerLevel: number, pUnit: U<T> | undefined, nKillerLevel: number, baseExperience: number) => number>;
     readonly "SERVER_GetHitCalculation": EngineFunction<(this: void, pGameIn: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pVictim: U<T> | undefined, pDamage: P<T, "D2DamageStrc"> | undefined) => void>;
     readonly "SERVER_GetOwnerFromMonsterUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pVictim: U<T> | undefined, pAttacker: U<T> | undefined) => U<T> | undefined>;
     readonly "SERVER_KillExperience": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pVictim: U<T> | undefined) => void>;
     readonly "SERVER_KillMonster": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pAttacker: U<T> | undefined, bRemoveFromOwner: number) => void>;
-    readonly "SERVER_PartyShareExperience": EngineFunction<(this: void, nBaseExperience: number, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pVictim: U<T> | undefined, nAttackerLevel: number, nVictimLevel: number) => void>;
+    readonly "SERVER_PartyShareExperience": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pVictim: U<T> | undefined, nAttackerLevel: number, nVictimLevel: number, nBaseExperience: number) => void>;
     readonly "SERVER_PlayerUpdateExperience": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nPrevLevel: number, nXpGain: number, pUnit: U<T> | undefined) => void>;
     readonly "SERVER_SEND_MercExperience": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nMercLevel: number, nExperience: number) => void>;
     readonly "SKILL_CalculateDamageForEvent": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pTarget: U<T> | undefined, eSkill: number, nSkillLevel: number, pDamage: P<T, "D2DamageStrc"> | undefined) => void>;

@@ -28,6 +28,7 @@
 #include "Source/D2Game/Unit/sunitproxy.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -126,13 +127,7 @@ void __fastcall STRUCT_FillPlayerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
     UNIT::SUnit::SetAlignment(pUnit, '\x02', 1);
 }
 
-// GetGUID as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 
 static void PLAYER_FreeAllCorpseUnits(D2UnitStrc * pPlayer, ::SGAMEDATA * pGame) {
     D2CorpseStrc* pRoomCorpse;
@@ -681,57 +676,49 @@ void __fastcall PLAYER_DestroyPortalPair(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // Validates and executes a gold-drop request: confirms the requester matches the acting player, checks the requested amount against current gold and inventory gold limit, spawns gold pile units via DROP_SpawnGoldPiles, marks them owned by the player, and deducts each pile's value from the player's UNITSTAT_gold.
 // 1.14d mac: 001f7fe5
-BOOL __fastcall GOLD_DropGoldFromInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD dwRequesterId, uint32_t nGoldAmount) {
-    eD2UnitType eUnitType;
-    int nPlayerGold;
-    D2UnitStrc* pGoldPiles[32];
-    POINT ptCoords;
-    D2UnitStrc* pRequester = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, dwRequesterId);
-    if (pRequester != pUnit) {
+BOOL __fastcall GOLD_DropGoldFromInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD dwRequesterId, int32_t nGoldAmount) {
+    if (UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, dwRequesterId) != pUnit) {
       return 0;
     }
 
-    int i = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-    uint32_t nClampedGold = nGoldAmount;
-    if (!((int)nGoldAmount <= i && (int)nGoldAmount >= 0)) {
+    if (nGoldAmount > D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0)) {
       return 0;
     }
 
-    uint32_t nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
-    if ((int)nClampedGold > (int)nGoldLimit) {
+    if (nGoldAmount < 0) {
       return 0;
     }
-    if (nClampedGold <= 0) {
-      return 1;
+
+    if (nGoldAmount > (int)D2Common::Units::GetInventoryGoldLimit(pUnit)) {
+      return 0;
     }
 
-    D2Common::Units::GetCoords(pUnit, &ptCoords);
-    if (nClampedGold > 2000000000) {
-      nClampedGold = 2000000000;
-    }
-
-    i = 0;
-    dwRequesterId = 0;
-    ITEMS::Items::Drop::DROP_SpawnGoldPiles(pGame, pUnit, nClampedGold, pGoldPiles, (int*)&dwRequesterId, 0x20);
-    if (!(dwRequesterId && (int)dwRequesterId > 0)) {
-      return 1;
-    }
-
-    do {
-      int nItemGold;
-      pRequester = pGoldPiles[i];
-      if (pUnit) {
-        eUnitType = D2Common::Units::GetType(pUnit);
-        if (eUnitType == UNIT_PLAYER) {
-          D2Common::Units::StoreOwner(pRequester, pUnit);
-        }
+    // The original holds the amount unsigned (the test at 00535565 is JBE), keeps the clamped
+    // drop value apart from it (0053557b-0053557f), and tests the pile count before the loop.
+    const uint32_t nAmount = nGoldAmount;
+    if (nAmount > 0) {
+      POINT ptCoords;
+      D2Common::Units::GetCoords(pUnit, &ptCoords);
+      uint32_t nGoldValue = nAmount;
+      if (nAmount > 2000000000) {
+        nGoldValue = 2000000000;
       }
 
-      nItemGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pRequester, UNITSTAT_gold, 0);
-      nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-      GAME::Server::SetStat(pUnit, UNITSTAT_gold, nPlayerGold - nItemGold);
-      i++;
-    } while (i < (int)dwRequesterId);
+      D2UnitStrc* pGoldPiles[32];
+      int nCount = 0;
+      ITEMS::Items::Drop::DROP_SpawnGoldPiles(pGame, pUnit, nGoldValue, pGoldPiles, &nCount, 0x20);
+      if (nCount) {
+        for (int i = 0; i < nCount; ++i) {
+          D2UnitStrc* pGoldPile = pGoldPiles[i];
+          if (pUnit && D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
+            D2Common::Units::StoreOwner(pGoldPile, pUnit);
+          }
+
+          const int nPileGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pGoldPile, UNITSTAT_gold, 0);
+          GAME::Server::SetStat(pUnit, UNITSTAT_gold, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0) - nPileGold);
+        }
+      }
+    }
 
     return 1;
 }

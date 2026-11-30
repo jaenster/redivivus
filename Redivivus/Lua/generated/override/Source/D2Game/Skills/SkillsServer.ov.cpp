@@ -130,8 +130,8 @@ D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ApplyAreaHitAtPos", ::D2Game::
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_AreaEffect_TrackBestUnitByUnitId", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10904, "npw");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_FindNextUnitInAreaByGUID", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10905, "wpwnnnnnp");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_UpdatePetMax", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10906, "vpwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_UseChargedSkillCharge", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10907, "vppwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.CalculateManaUse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10908, "vpwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_UseChargedSkillCharge", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10907, "nppwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.CalculateManaUse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10908, "npwnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_DeductManaCost", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10909, "nwn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILL_CheckManaForCast", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10910, "nw");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_FindUnitsInRange", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10911, "ppwnnn");
@@ -154,7 +154,7 @@ D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SrvStFn03_Unsummon", ::D2Game:
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_004_RemovePetBySkillParam", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10928, "npwnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_ValidateSkillTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10929, "npwn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_CalcPerDelayInterval", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10930, "npwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetPeriodicSkillTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10931, "vpwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetPeriodicSkillTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10931, "npwnnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SKILLS_SetPeriodicStatOrSkillTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10932, "npwnnnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.LinkPortal", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10933, "wpwwnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.SkillsServer.SERVER_SpawnPortal", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10934, "npwpnnnpnn");
@@ -242,8 +242,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(10904, "D2Game.SKILLS.SkillsServer.SKILLS_AreaEffect_TrackBestUnitByUnitId", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10904, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
     D2LUA_OV(10905, "D2Game.SKILLS.SkillsServer.SKILLS_FindNextUnitInAreaByGUID", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10905, 2, "wpwnnnnnp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|int"),
     D2LUA_OV(10906, "D2Game.SKILLS.SkillsServer.SKILLS_UpdatePetMax", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10906, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10907, "D2Game.SKILLS.SkillsServer.SKILLS_UseChargedSkillCharge", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10907, 2, "vppwn", "SGAMEDATA|D2SkillStrc|D2UnitStrc"),
-    D2LUA_OV(10908, "D2Game.SKILLS.SkillsServer.CalculateManaUse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10908, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10907, "D2Game.SKILLS.SkillsServer.SKILLS_UseChargedSkillCharge", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10907, 2, "nppwn", "SGAMEDATA|D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(10908, "D2Game.SKILLS.SkillsServer.CalculateManaUse", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10908, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(10909, "D2Game.SKILLS.SkillsServer.SKILLS_DeductManaCost", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10909, 2, "nwn", "D2UnitStrc"),
     D2LUA_OV(10910, "D2Game.SKILLS.SkillsServer.SKILL_CheckManaForCast", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10910, 2, "nw", "D2UnitStrc"),
     D2LUA_OV(10911, "D2Game.SKILLS.SkillsServer.SKILLS_FindUnitsInRange", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10911, 2, "ppwnnn", "D2UnitFindDataStrc|SGAMEDATA|D2UnitStrc"),
@@ -266,7 +266,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(10928, "D2Game.SKILLS.SkillsServer.Skills_SrvDoFunc_004_RemovePetBySkillParam", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10928, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(10929, "D2Game.SKILLS.SkillsServer.SKILLS_ValidateSkillTarget", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10929, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(10930, "D2Game.SKILLS.SkillsServer.SKILLS_CalcPerDelayInterval", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10930, 2, "npwpnn", "SGAMEDATA|D2UnitStrc|D2SkillsTxt"),
-    D2LUA_OV(10931, "D2Game.SKILLS.SkillsServer.SKILLS_SetPeriodicSkillTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10931, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10931, "D2Game.SKILLS.SkillsServer.SKILLS_SetPeriodicSkillTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10931, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(10932, "D2Game.SKILLS.SkillsServer.SKILLS_SetPeriodicStatOrSkillTimer", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10932, 2, "npwnnnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(10933, "D2Game.SKILLS.SkillsServer.LinkPortal", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10933, 2, "wpwwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(10934, "D2Game.SKILLS.SkillsServer.SERVER_SpawnPortal", ::D2Game::SKILLS::SkillsServer::d2lua_ov_10934, 2, "npwpnnnpnn", "SGAMEDATA|D2UnitStrc|D2RoomStrc|D2UnitStrc"),

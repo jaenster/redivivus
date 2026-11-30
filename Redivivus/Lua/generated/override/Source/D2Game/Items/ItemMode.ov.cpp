@@ -135,7 +135,7 @@ D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.SERVER_ITEM_SendStackableUsagePackets", ::
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.Unreferenced_0055bfe0", ::D2Game::ITEMS::ItemMode::d2lua_ov_7897, "vw");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_GetItemSkillId", ::D2Game::ITEMS::ItemMode::d2lua_ov_7898, "nw");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_UpdateBookSkillQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_7899, "vnww");
-D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_UpdateItemSkill", ::D2Game::ITEMS::ItemMode::d2lua_ov_7900, "vnww");
+D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_UpdateItemSkill", ::D2Game::ITEMS::ItemMode::d2lua_ov_7900, "nnww");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_ApplyItemToOwner", ::D2Game::ITEMS::ItemMode::d2lua_ov_7901, "vww");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_AddStatsList", ::D2Game::ITEMS::ItemMode::d2lua_ov_7902, "vpwwn");
 D2LUA_OV_CHECK("D2Game.ITEMS.ItemMode.ITEMMODE_AddStatsList_ForMercSwap", ::D2Game::ITEMS::ItemMode::d2lua_ov_7903, "vpwwn");
@@ -256,7 +256,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7897, "D2Game.ITEMS.ItemMode.Unreferenced_0055bfe0", ::D2Game::ITEMS::ItemMode::d2lua_ov_7897, 2, "vw", "D2UnitStrc"),
     D2LUA_OV(7898, "D2Game.ITEMS.ItemMode.ITEMMODE_GetItemSkillId", ::D2Game::ITEMS::ItemMode::d2lua_ov_7898, 2, "nw", "D2UnitStrc"),
     D2LUA_OV(7899, "D2Game.ITEMS.ItemMode.ITEMMODE_UpdateBookSkillQuantity", ::D2Game::ITEMS::ItemMode::d2lua_ov_7899, 2, "vnww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7900, "D2Game.ITEMS.ItemMode.ITEMMODE_UpdateItemSkill", ::D2Game::ITEMS::ItemMode::d2lua_ov_7900, 2, "vnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7900, "D2Game.ITEMS.ItemMode.ITEMMODE_UpdateItemSkill", ::D2Game::ITEMS::ItemMode::d2lua_ov_7900, 2, "nnww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7901, "D2Game.ITEMS.ItemMode.ITEMMODE_ApplyItemToOwner", ::D2Game::ITEMS::ItemMode::d2lua_ov_7901, 2, "vww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7902, "D2Game.ITEMS.ItemMode.ITEMMODE_AddStatsList", ::D2Game::ITEMS::ItemMode::d2lua_ov_7902, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(7903, "D2Game.ITEMS.ItemMode.ITEMMODE_AddStatsList_ForMercSwap", ::D2Game::ITEMS::ItemMode::d2lua_ov_7903, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),

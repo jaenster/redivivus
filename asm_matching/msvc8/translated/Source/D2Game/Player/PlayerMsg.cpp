@@ -159,6 +159,9 @@
 #include "Source/D2Game/Player/PlayerMsg.data.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Skills/SkillAss.h"
+#include "Source/D2Common/DataTbls/DataTbls.inline.h"
+
+using ::D2Common::Units::GetGUIDInline;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -698,7 +701,7 @@ D2WaypointStrc * __fastcall GetWaypointsForCurrentDifficulty(::SGAMEDATA * pGame
     return pPlayerData->pWaypoint[pGame->nDifficulty];
 }
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 001fed6c
 void __fastcall UpgradeLifeAndHitClass(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     uint32_t wPosY;
@@ -726,21 +729,9 @@ void __fastcall UpgradeLifeAndHitClass(D2UnitStrc * pUnit, D2ClientStrc * pClien
     GAME::SCmd::NET_D2GS_SERVER_Send_0x0D_UNITCHANGE_XY(pClient, '\r', '\0', GetGUIDInline(pUnit), '\x13', (uint16_t)wPosX, (uint16_t)wPosY, (uint8_t)dwLastHitClass, (uint8_t)nPlayerLife);
 }
 
-// GetGUID as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 001fee3d
 void __fastcall SendReassignPlayer(D2UnitStrc * pUnitStrc, D2ClientStrc * pClient, uint8_t bWarpFade) {
@@ -798,64 +789,21 @@ void __fastcall SendUnitCast0x4d(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Clie
 
 // Sends the appropriate movement packet to pClient for pUnit's current move-mode (index nModeIndex into gaPlayerModeNetMsgTable). If pUnit has a target entity visible to the client, sends 0x10 (CharToObj); otherwise sends 0x0F (PlayerMove) with the unit's current tile position and path sub-step target coordinates. Skips self-movement (pUnit == client's own player).
 void __fastcall SendPlayerMoveOrObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ClientStrc * pClient, int32_t nModeIndex) {
-    uint16_t wPosY;
-    uint32_t dwUnitGUID;
-    uint32_t dwTargetGUID;
-    eD2UnitType eUnitType;
-    int32_t nPos;
-    int32_t wPosX;
-    D2UnitStrc* pSelfUnit = GAME::Clients::CLIENTS_GetControlUnit(pClient, 0);
-    if (pUnit == pSelfUnit) {
-      return;
-    }
-
-    pSelfUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (pSelfUnit) {
-      BOOL bIsNearClient;
-      bIsNearClient = GAME::Clients::IsUnitNearClient(pSelfUnit, pClient);
-      if (bIsNearClient) {
-        dwTargetGUID = pSelfUnit->nUnitGUID;
-        eUnitType = pSelfUnit->eUnitType;
-        if (!pUnit) {
-          dwUnitGUID = -1;
-        } else {
-          dwUnitGUID = pUnit->nUnitGUID;
-        }
-
-        nPos = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        wPosY = (uint16_t)nPos;
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x10_UNITCHANGE_IDPOS(pClient, '\x10', '\0', dwUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nObjModeByte, (uint8_t)eUnitType, dwTargetGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), wPosY);
-        return;
+    if (pUnit != GAME::Clients::CLIENTS_GetControlUnit(pClient, 0)) {
+      D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+      if (pTarget && GAME::Clients::IsUnitNearClient(pTarget, pClient)) {
+        int nTargetGUID = pTarget->nUnitGUID;
+        eD2UnitType eTargetType = pTarget->eUnitType;
+        int nUnitGUID = GetGUIDInline(pUnit);
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x10_UNITCHANGE_IDPOS(pClient, '\x10', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nObjModeByte, (uint8_t)eTargetType, nTargetGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+      } else {
+        D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
+        int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+        int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+        int nUnitGUID = pUnit->nUnitGUID;
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x0F_UNITCHANGE_XYPOS(pClient, '\x0f', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nMoveModeByte, (uint16_t)D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath), (uint16_t)D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath), 0, nX, nY);
       }
     }
-
-    eUnitType = pUnit->eUnitType;
-    D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      wPosY = pDynamicPath->nTargetX;
-    } else if (pDynamicPath) {
-      nPos = D2Common::PATH::DynamicPath::GetYPos(pDynamicPath);
-      wPosY = (uint16_t)nPos;
-    } else {
-      wPosY = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      wPosX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPos = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      wPosX = nPos;
-    } else {
-      wPosX = 0;
-    }
-
-    dwTargetGUID = pUnit->nUnitGUID;
-    uint8_t byReserved = '\0';
-    uint32_t dwTargetYRaw = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
-    uint16_t wTargetY = (uint16_t)dwTargetYRaw;
-    uint32_t dwTargetY = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x0F_UNITCHANGE_XYPOS(pClient, '\x0f', '\0', dwTargetGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nMoveModeByte, (uint16_t)dwTargetY, wTargetY, byReserved, wPosX, wPosY);
 }
 
 // 1.14d mac: 0020697d
@@ -957,46 +905,34 @@ static uint8_t GetHPRegen(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// Computes projected mana percentage after applying active mana-pot regen. Factors in the CharStats base ManaRegen rate (scaled by 25), UNITSTAT_manarecovery, UNITSTAT_manarecoverybonus, elapsed game frames since the mana pot was applied (from StatList pointer arithmetic), and current/max mana. Returns 0–100 (clamped), or 0 if no mana-pot state active, zero max mana, or invalid class ID.
+using ::D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLineInline;
+
 static uint8_t GetMPRegen(D2UnitStrc * pUnit) {
-    int nManaRecoveryBonus;
-    ::SGAMEDATA* pGame;
-    int pManaPotStatList;
-    int nManaRegenBase;
-    int nManaRegenDivisor;
     int nMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-    int32_t nMaxMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
+    int nMaxMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
     D2StatListExStrc* pStatListMana = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_manapot);
-    uint8_t byPct;
-    D2CharStatsTxt* pCharStatsTxt = 0;
-    if (pStatListMana && nMaxMana && pUnit) {
-      nManaRegenBase = pUnit->nClassId;
-      pCharStatsTxt = !(nManaRegenBase < 0 || nManaRegenBase >= D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize) ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nManaRegenBase : nullptr;
+    if (!pStatListMana || !nMaxMana) {
+      return 0;
     }
+
+    D2CharStatsTxt* pCharStatsTxt = INV_GetCharStatsTxtLineInline(pUnit ? pUnit->nClassId : -1);
     if (!pCharStatsTxt) {
       return 0;
     }
 
-    nManaRegenBase = (uint32_t)pCharStatsTxt->ManaRegen * 0x19;
-    if (!nManaRegenBase) {
-      nManaRegenBase = 0x1d4c;
+    int nManaRegen = 25 * pCharStatsTxt->ManaRegen;
+    if (!nManaRegen) {
+      nManaRegen = 7500;
     }
 
-    nManaRegenDivisor = 1;
-    if (nMaxMana / nManaRegenBase >= 1) {
-      nManaRegenDivisor = nMaxMana / nManaRegenBase;
-    }
-
-    nManaRegenBase = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_manarecoverybonus, 0);
-    nManaRecoveryBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_manarecovery, 0);
-    pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    pManaPotStatList = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pStatListMana);
-    byPct = (uint8_t)(((pManaPotStatList - pGame->dwGameFrame) * (nManaRecoveryBonus + (nManaRegenBase + 100) * nManaRegenDivisor / 100) + nMana) * 100 / nMaxMana);
-    if (byPct > 100) {
-      return 100;
-    }
-
-    return byPct;
+    int nQuotient = nMaxMana / nManaRegen;
+    int nManaMultiplier = nQuotient < 1 ? 1 : nQuotient;
+    int nRecoveryBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_manarecoverybonus, 0);
+    int nRecovery = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_manarecovery, 0);
+    int nFrameMultiplier = nManaMultiplier * (nRecoveryBonus + 100) / 100 + nRecovery;
+    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
+    uint8_t nPercent = (uint8_t)(100 * (nMana + nFrameMultiplier * (D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pStatListMana) - pGame->dwGameFrame)) / nMaxMana);
+    return nPercent > 100 ? 100 : nPercent;
 }
 
 // Server-side per-tick player vitals/position delta sync. For player pUnit observed by pUnit2's client, reads HP/mana/stamina/gold/exp stats and current XY (plus velocity from dynamic path), then sends the cheapest matching update packet vs the cached D2PlayerBasicsData: 0x18 PlayerHPMP if regen changed, else 0x95 LifeManaUpdate if HP/mana changed, else 0x96 WalkVerify for position; suppresses tiny HP changes (<10% delta) unless bForceUpdate; also fires 0x19 gold and 0x1A/1B/1C experience packets on change. Updates the cached basics and SkipTick throttle. Returns 1 if anything updated, 0 if skipped/invalid.
@@ -1181,14 +1117,17 @@ static eD2ServerIncomingStatus __stdcall IsOtherAct(D2UnitStrc * pUnit, D2UnitSt
                          SERVERSTATUS_BAD_DATA. */ return eActThis != eActOther ? 2 : 0;
 }
 
+static inline int GetActMismatchInline(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+    eAct eActUnit = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit)));
+    if (eActUnit == D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit2)))) {
+      return 0;
+    }
+
+    return 2;
+}
+
 uint32_t __fastcall PLAYER_AreInDifferentActs(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct eActUnit = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
-    pRoom = D2Common::Units::UNITS_GetRoom(pUnit2);
-    eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct eActUnit2 = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
-    return (uint32_t)((eActUnit != eActUnit2 ? 2U : 0) != 0);
+    return GetActMismatchInline(pUnit, pUnit2) != 0;
 }
 
 // Server-side interact/pickup dispatcher: given a source player pUnit, a target eUnitType and its uuid, resolves the target via FindUnitFromTable and acts based on type and distance. PLAYER: pickup corpse if dead+not-trading else open trade (or walk if >8). MONSTER: trigger NPC AI think/interact if interact+npc, begin NPC interaction when close, else walk. OBJECT: validate range/LOS then Interact(mode 2) or walk. ITEM: SERVER_PickToCursor/SERVER_PickToInventory (per bSetting) when adjacent and unobstructed, else walk. WARP: TakeStairs when adjacent. Beyond ~0x33 tiles it bails. Returns eD2ServerIncomingStatus (OK / BAD_PARAMS / BAD_TARGET).
@@ -2852,29 +2791,32 @@ eD2ServerIncomingStatus __fastcall SCMD_0x1A_EquipItem(::SGAMEDATA * pGame, D2Un
 // [op:1][itemGUID:u32][bodyLoc:u8][pad:3]
 // Body location to cursor. Weapon swap logic, socket handling, sound events.
 // 1.14d mac: 002014e7
+static inline BOOL IsBodyLocValidInline(int nBodyLoc) {
+    return nBodyLoc >= BODYLOC_HEAD && nBodyLoc <= BODYLOC_GLOVES;
+}
+
 eD2ServerIncomingStatus __fastcall SCMD_0x1B_EquipToSwapSlot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2GSPacketClt0x1B_UnequipItem * pPacket, uint32_t nSize) {
     if (nSize != 9) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
     DWORD dwItemGUID = pPacket->dwItemGUID;
-    nSize = (uint32_t)(uint8_t)pPacket->dwBodyLoc;
-    eD2ServerIncomingStatus eVar1 = vc8_thiscall(SERVER_IsItemOnCursor)(pGame, pUnit, dwItemGUID);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    uint8_t nBodyLoc = (uint8_t)pPacket->dwBodyLoc;
+    eD2ServerIncomingStatus eStatus = vc8_thiscall(SERVER_IsItemOnCursor)(pGame, pUnit, dwItemGUID);
+    if (eStatus) {
+      return eStatus;
     }
-    if ((nSize & 0xff) - 1 > 9) {
+
+    if (!IsBodyLocValidInline(nBodyLoc)) {
       return SERVERSTATUS_BAD_DATA;
     }
 
-    BOOL bBadParams;
-    BOOL nSwapOk = ITEMS::ItemMode::ITEMMODE_EquipItemToSwapBodyLoc(pGame, pUnit, dwItemGUID, (eD2BodyLoc)nSize, 0, &bBadParams);
-    if (!nSwapOk && bBadParams) {
-      return SERVERSTATUS_BAD_PARAMS;
+    BOOL bBadParams = FALSE;
+    if (ITEMS::ItemMode::ITEMMODE_EquipItemToSwapBodyLoc(pGame, pUnit, dwItemGUID, (eD2BodyLoc)nBodyLoc, 0, &bBadParams) || !bBadParams) {
+      return SERVERSTATUS_OK;
     }
 
-    eVar1 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eVar1;
+    return SERVERSTATUS_BAD_PARAMS;
 }
 
 // C->S 0x1C Unequip to Inventory (3 bytes)
@@ -3529,9 +3471,13 @@ eD2ServerIncomingStatus __fastcall SCMD_0x32_NpcBuyConfirm(::SGAMEDATA * pGame, 
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    uint32_t nFlags = pPacket->dwFlags & 0x7fffffff;
-    BOOL eResult = UNIT::SUNITNPC::SUNITNPC_HandleBuyConfirmation(pGame, pUnit, pPacket->dwNpcGUID, pPacket->dwItemGUID, nFlags >> 0x10, (uint16_t)nFlags, pPacket->dwCost, pPacket->dwFlags & 0x80000000);
-    return (eD2ServerIncomingStatus)eResult;
+    uint32_t nFlags = pPacket->dwFlags;
+    int32_t nNpcGUID = pPacket->dwNpcGUID;
+    int32_t nItemGUID = pPacket->dwItemGUID;
+    int32_t nCost = pPacket->dwCost;
+    uint32_t bMultiBuy = nFlags & 0x80000000;
+    nFlags &= 0x7fffffff;
+    return (eD2ServerIncomingStatus)UNIT::SUNITNPC::SUNITNPC_HandleBuyConfirmation(pGame, pUnit, nNpcGUID, nItemGUID, nFlags >> 0x10, (uint16_t)nFlags, nCost, bMultiBuy);
 }
 
 // C->S 0x33 handler for NPC sell transaction packet; validates packet length and forwards GUIDs/mode/param to SUNITNPC_SellItem.
@@ -3723,20 +3669,28 @@ eD2ServerIncomingStatus __fastcall SCMD_0x3C_SelectSkill(::SGAMEDATA * pGame, D2
       return SERVERSTATUS_BAD_PARAMS;
     }
 
+    uint32_t dwSkillIdWithHand = pPacket->dwSkillIdWithHand;
     uint32_t dwSkillOwnerId = pPacket->dwOwnerId;
-    int nHand = -((int)pPacket->dwSkillIdWithHand >> 0x1f);
-    eD2Skills eSkill = pPacket->dwSkillIdWithHand & 0x7fffffff;
-    if (!(true && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
+    int nHand = dwSkillIdWithHand >> 0x1f;
+    int nSkillId = dwSkillIdWithHand & 0x7fffffff;
+    if (nSkillId < 0) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, dwSkillOwnerId);
-    int nSkillLevel = pSkill ? D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) : 0;
-    if (!nSkillLevel) {
+    if (nSkillId >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    SKILLS::SkillsServer::Server_SelectSkill(pUnit, nHand, eSkill, dwSkillOwnerId);
+    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)nSkillId, dwSkillOwnerId);
+    if (!pSkill) {
+      return SERVERSTATUS_BAD_PARAMS;
+    }
+
+    if (!D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1)) {
+      return SERVERSTATUS_BAD_PARAMS;
+    }
+
+    SKILLS::SkillsServer::Server_SelectSkill(pUnit, nHand, (eD2Skills)nSkillId, dwSkillOwnerId);
     if (nHand) {
       D2Common::Units::InitLeftSkill(pUnit);
     } else {

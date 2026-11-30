@@ -10,6 +10,10 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A3Q4.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
+
+using ::D2Common::Units::GetGUIDInline;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -541,70 +545,45 @@ void __fastcall Q22_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q5.cpp
 // 1.14d mac: 002311ac
 void __fastcall Q22_TrackCouncilKill(::SGAMEDATA * pGame, D2UnitStrc * pKillerUnit) {
-    int _nBroadcastState;
-    uint8_t nBroadcastState;
-    int nKillerCount;
-    int32_t nNewStateFlag;
-    int nLoopIdx;
-    uint32_t dwSrcLine;
-    D2QuestDataStrc* pQuestData;
-    pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheBlackenedTemple);
-    if (!pQuestData) {
-      return;
-    }
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheBlackenedTemple);
+    if (!pQuestData || !pQuestData->bIsNotIntroduction) {
       return;
     }
 
-    D2QuestDataA3Q5Strc* pQuestSpecificData;
-    pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q5;
-    _nBroadcastState = pQuestSpecificData->nCouncilKillCount;
+    D2QuestDataA3Q5Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q5;
     pQuestSpecificData->bCouncilTrackingActive = true;
-    if (5 < _nBroadcastState) {
+    if (pQuestSpecificData->nCouncilKillCount >= 6) {
       return;
     }
-    if (!pKillerUnit) {
-      nLoopIdx = -1;
-    } else {
-      nLoopIdx = pKillerUnit->nUnitGUID;
-    }
 
-    for (nKillerCount = 0; nKillerCount < _nBroadcastState; nKillerCount++) {
-      if (pQuestSpecificData->anCouncilKillerGUIDs[nKillerCount] == nLoopIdx) {
+    int nKillerGUID = GetGUIDInline(pKillerUnit);
+    for (int i = 0; i < pQuestSpecificData->nCouncilKillCount; ++i) {
+      if (pQuestSpecificData->anCouncilKillerGUIDs[i] == nKillerGUID) {
         return;
       }
     }
 
-    pQuestSpecificData->anCouncilKillerGUIDs[_nBroadcastState] = nLoopIdx;
-    pQuestSpecificData->nCouncilKillCount++;
+    pQuestSpecificData->anCouncilKillerGUIDs[pQuestSpecificData->nCouncilKillCount] = nKillerGUID;
+    ++pQuestSpecificData->nCouncilKillCount;
     pQuestSpecificData->nCouncilKillsRemaining = pQuestSpecificData->nCouncilKillCount;
     if (pQuestData->nStateFlag <= 1) {
-      if (pQuestData->nStateFlagPrev == 1) {
-        goto set_state_by_lam_esen;
+      if (pQuestData->nStateFlagPrev != 1) {
+        pQuestData->nQuestPacketFlags = '\0';
+        QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q22_PlayerNotifyCompleted, 1);
       }
-
-      _nBroadcastState = 1;
     } else {
-      _nBroadcastState = 3;
-      if (pQuestData->nStateFlagPrev == 3) {
-        goto set_state_by_lam_esen;
+      if (pQuestData->nStateFlagPrev != 3) {
+        pQuestData->nQuestPacketFlags = '\0';
+        QUEST_SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)Q22_PlayerNotifyCompleted, 1);
       }
     }
 
-    pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, _nBroadcastState, nullptr, (::fpExecuteOnUnitFunction)Q22_PlayerNotifyCompleted, 1);
-    set_state_by_lam_esen:
-    /* GetQuestRecordState(Lam Esen's Tome=0x11, JustCompleted=0xd): pick nStateFlag
-                         4 (Lam Esen done) vs 5 + dialog string */ _nBroadcastState = QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_LamEsensTome, 0xd);
-    if (_nBroadcastState == 1) {
-      dwSrcLine = 0x276;
-      nNewStateFlag = 4;
+    if (QUEST_GetQuestRecordState(pQuestData->pGame, QUEST_LamEsensTome, 0xd) == 1) {
+      QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q5.cpp", 0x276);
     } else {
-      dwSrcLine = 0x27a;
-      nNewStateFlag = 5;
+      QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q5.cpp", 0x27a);
     }
 
-    QUEST_SetStateFlag(pQuestData, nNewStateFlag, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q5.cpp", dwSrcLine);
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q22_PlayerUpdateBlackenedTempleState);
 }
 

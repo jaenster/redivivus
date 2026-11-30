@@ -26,6 +26,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Skills/SkillsServer.data.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
 
 static_assert(sizeof(void*) != 4 || sizeof(D2DamageStrc) == 0x70, "D2DamageStrc is copied as 0x70 bytes");
 
@@ -83,13 +84,7 @@ D2MonEquipTxt * __fastcall SKILLBAR_GetVelocityAndSpreadForMissile(int32_t nMonS
     return D2Common::ITEMS::Items::sgptDataTable->pTxtMonEquip + nMonEquipId;
 }
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 00248596
 BOOL __fastcall SKILLASS_SrvStFn22_PsychicHammer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -2444,35 +2439,46 @@ BOOL __fastcall Skills_SrvDoFunc_049_SummonShadowClone(::SGAMEDATA * pGame, D2Un
     return 1;
 }
 
+using ::D2Common::Skills::TXT_Skills_GetLineInline;
+
+
+static inline int GetSkillParam4Inline(eD2Skills eSkill) {
+    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
+    if (pSkillsTxt) {
+      return pSkillsTxt->Param[3];
+    }
+
+    return 0;
+}
+
 // 1.14d mac: 0024cc82
 BOOL __fastcall SKILLASS_SrvStFn27_DragonTail(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2DamageStrc sDamage;
-    D2SkillsTxt* pDVar1 = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pDVar1) {
+    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillsTxt) {
       return 0;
     }
 
-    SkillsServer::SKILLS_ApplyAttackRateBuff(pUnit, pDVar1->Param[3]);
+    SkillsServer::SKILLS_ApplyAttackRateBuff(pUnit, GetSkillParam4Inline(eSkill));
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (!pTarget) {
       return 0;
     }
 
-    uint32_t nToHit = D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl);
-    int nProgToHit = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_progressive_tohit, 0);
+    int nToHit = D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl) + D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_progressive_tohit, 0);
+    D2DamageStrc sDamage;
     memset(&sDamage, 0, sizeof(sDamage));
-    sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, nToHit + nProgToHit, 0);
-    if (!(sDamage.wResultFlags & 1U)) {
+    sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, nToHit, 0);
+    if (!(sDamage.wResultFlags & 1)) {
       return 0;
     }
 
     SKILLASS_FillKickDamage(pGame, &sDamage, pTarget, eSkill, nSkillLvl, pUnit);
-    *(uint8_t*)(char*)&nSkillLvl = pDVar1->SrcDam;
-    if (!(uint8_t)nSkillLvl) {
-      *(uint8_t*)(char*)&nSkillLvl = 0x80;
+    uint8_t nSrcDam = pSkillsTxt->SrcDam;
+    if (!nSrcDam) {
+      nSrcDam = 0x80;
     }
 
-    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, (uint8_t)nSkillLvl);
+    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, nSrcDam);
     return 1;
 }
 
@@ -2544,45 +2550,26 @@ static uint32_t __stdcall SKILLASS_RollMindBlastConversion(D2UnitStrc * pCaster,
 // State-expire callback for the Assassin conversion (Mind Blast convert) effect. Resets the unit's alignment to hostile, clears the conversion state, frees monster target nodes, then restores pre-conversion level/HP from the STATE_conversion_save stat list (scaling current HP proportionally). Removes all flag-8 stat lists (the conversion buff layers).
 // 1.14d mac: 0024d64a
 void __fastcall SKILLASS_OnConversionExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * dwParam) {
-    int nConvMaxHp;
-    int32_t nHpShifted;
-    int32_t nHpResult;
-    int32_t nMaxHpShifted;
-    UNIT::SUnit::SetAlignment(pUnit, '\0', 1);
+    UNIT::SUnit::SetAlignment(pUnit, 0, 1);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
-    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    GAME::Targets::MONSTER_FreeUnitNodes(pGame, pUnit);
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_conversion_save);
-    if (pStatList) {
-      int nConvLevel;
-      nConvLevel = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_conversion_level, 0);
-      nConvMaxHp = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_conversion_maxhp, 0);
-      nMaxHpShifted = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
-      nMaxHpShifted >>= 8;
-      nHpShifted = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nConvMaxHp, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8, nMaxHpShifted);
-      nHpResult = nHpShifted;
-      if (nHpShifted <= 1) {
-        nHpResult = 1;
-      }
-      if (nHpResult < nMaxHpShifted) {
-        nMaxHpShifted = nHpShifted;
-        if (nHpShifted <= 1) {
-          nMaxHpShifted = 1;
-        }
-      }
-
+    GAME::Targets::MONSTER_FreeUnitNodes(UNIT::SUnit::GetGamePointer(pUnit), pUnit);
+    dwParam = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_conversion_save);
+    if (dwParam) {
+      int nConvLevel = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(dwParam, UNITSTAT_conversion_level, 0);
+      int nConvMaxHp = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(dwParam, UNITSTAT_conversion_maxhp, 0);
+      int nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
+      int nHp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nConvMaxHp, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8, nMaxHp);
+      nHp = min(max(nHp, 1), nMaxHp); // steer-ok: windef.h min/max macros
       D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_level, nConvLevel, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nMaxHpShifted << 8, 0);
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nHp << 8, 0);
       D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxhp, nConvMaxHp << 8, 0);
-      D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
-      D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
+      D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, dwParam);
+      D2Common::Stats::StatsEx::FreeStatList(&dwParam->sStatList);
     }
 
-    pStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 8);
-    while (pStatList) {
+    for (D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 8); pStatList; pStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 8)) {
       D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
-      pStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 8);
     }
 }
 

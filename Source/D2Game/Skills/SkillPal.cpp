@@ -22,6 +22,8 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -512,12 +514,7 @@ uint32_t __fastcall SKILLPAL_AuraCallback_OffensiveAura(D2SkillCallbackContextSt
     return 1;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 // Server skill handler for Conviction - reduces enemy resistances in area of effect
 // 1.14d mac: 00273424
 BOOL __fastcall Skills_SrvDoFunc_066_Conviction(::SGAMEDATA * pGame, D2UnitStrc * pCaster, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -626,7 +623,7 @@ BOOL __fastcall Skills_SrvDoFunc_066_Conviction(::SGAMEDATA * pGame, D2UnitStrc 
     return 0;
 }
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetGUIDInline;
 // Server start-func 31 for a Paladin charge-style movement skill. Validates the skill row and the unit's current skill/static path. If a target is in melee range it just force-attacks (players) or switches the monster into its attack anim and dispatches a monster AI lifecycle transition. Otherwise it stores the target's unit type/GUID into skill Param1/Param2 (or 6/0 when none), computes a charge velocity from the unit's RunVelocity (CharStats) or monster Run (MonStats) scaled by the velocity-percent stat and the skill's mana-cost multiplier, writes it onto the dynamic path, calculates the path, sets skill flags 0x1001 and applies STATE_skill_move. Returns TRUE.
 // 1.14d mac: 00273930
 BOOL __fastcall SKILPAL_SrvStFn31_Charge(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -864,14 +861,8 @@ BOOL __fastcall Skills_SrvDoFunc_067_Charge(::SGAMEDATA * pGame, D2UnitStrc * pU
 static int32_t SKILLPAL_RollRandomDamage(D2UnitStrc * pUnit) {
     int nMinDmg;
     int nMaxDmg;
-    uint32_t nRange;
-    uint64_t nSeedHigh;
-    uint32_t nSeedLowOld;
-    D2SeedStrc newSeed;
-    D2UnitStrc* pActiveWeapon = PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit);
-    if (pActiveWeapon) {
-      nMinDmg = D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pUnit->pInventory);
-      if (nMinDmg == 2) {
+    if (PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit)) {
+      if (D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pUnit->pInventory) == 2) {
         nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
         nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
       } else {
@@ -890,32 +881,17 @@ static int32_t SKILLPAL_RollRandomDamage(D2UnitStrc * pUnit) {
       }
     }
 
-    nMinDmg *= 0x100;
-    nMaxDmg *= 0x100;
+    nMinDmg <<= 8;
+    nMaxDmg <<= 8;
     if (nMinDmg < 1) {
       nMinDmg = 0x100;
     }
+
     if (nMaxDmg <= nMinDmg) {
       nMaxDmg = nMinDmg + 0x100;
     }
 
-    nRange = nMaxDmg - nMinDmg;
-    if ((int)nRange <= 0) {
-      return nMinDmg;
-    }
-
-    nSeedLowOld = pUnit->sSeed.nSeedLow;
-    nSeedHigh = (uint64_t)pUnit->sSeed.nSeedHigh;
-    if (nRange & nRange - 1) {
-      newSeed = (D2SeedStrc)((uint64_t)nSeedLowOld * 0x6ac690c5 + nSeedHigh);
-      pUnit->sSeed.nSeedHigh = newSeed.nSeedHigh;
-      pUnit->sSeed.nSeedLow = newSeed.nSeedLow;
-      return (int)(newSeed.nSeedLow % nRange) + nMinDmg;
-    }
-
-    newSeed = (D2SeedStrc)((uint64_t)nSeedLowOld * 0x6ac690c5 + nSeedHigh);
-    pUnit->sSeed = newSeed;
-    return (nRange - 1 & newSeed.nSeedLow) + nMinDmg;
+    return D2_SeedRollLimited(&pUnit->sSeed, nMaxDmg - nMinDmg) + nMinDmg;
 }
 
 // Server strike function for Paladin skill index 35 (Zeal-tier elemental strike). Performs a to-hit check against the current skill target, then calculates fire, cold, and lightning damage from skill calc[0..2], applies passive elemental mastery bonuses to each element, cycles the hit-class through three states (0x20/0x30/0x40) via SKILL_GetParam1/SetParam1, and calls DAMAGE_CalculateAndApplyDamage.
@@ -1263,12 +1239,7 @@ BOOL __fastcall Skills_SrvDoFunc_079_Conversion(::SGAMEDATA * pGame, D2UnitStrc 
     return 1;
 }
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 // Server do-function for skill 80 (Smite). Gets the current attack target, spawns the Smite missile via CreatingMissile aimed at the target's position, sets the missile's target unit type/GUID, and applies the skill's srvoverlay to the target unit. Returns 1 on success, 0 on invalid skill, no missile ID, or no target.
 // 1.14d mac: 00275706
 BOOL __fastcall Skills_SrvDoFunc_080_FistOfTheHeavens(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -1461,50 +1432,45 @@ BOOL __fastcall Skills_SrvDoFunc_081_HolyFreeze(::SGAMEDATA * pGame, D2UnitStrc 
     return 0;
 }
 
+using ::D2Common::Skills::TXT_Skills_GetLineInline;
+
 // Redemption effect on one corpse. Checks pCorpse is a selectable corpse, optionally rolls a chance check against calc[0], then heals pUnit by calc[1] life and calc[2] mana (both capped to txt max), sets STATE_redeemed on the corpse, and clears its CANBEATTACKED/TARGETABLE flags. Returns 1 if redemption was applied.
 // Called from MISSMODE_RedemptionHitNoMana/WithMana and SKILLPAL_AuraCallback_Redemption.
-BOOL __fastcall SKILLPAL_ApplyRedemptionEffect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCorpse, eD2Skills eSkill, int32_t nSkillLvl, int32_t bSkipChanceRoll) {
-    int32_t nCalcVal;
-    D2SkillsTxt* pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!(pSkillRecord && pCorpse)) {
+inline BOOL __fastcall SKILLPAL_ApplyRedemptionEffect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCorpse, eD2Skills eSkill, int32_t nSkillLvl, int32_t bSkipChanceRoll) {
+    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillsTxt) {
       return 0;
     }
 
-    int nStatVal = D2Common::Skills::SKILLS_IsSelectableCorpse3(pCorpse);
-    if (!nStatVal) {
+    if (!pCorpse || !D2Common::Skills::SKILLS_IsSelectableCorpse3(pCorpse)) {
       return 0;
     }
+
     if (!bSkipChanceRoll) {
-      uint32_t uRandPct;
-      nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->calc[0], eSkill, nSkillLvl);
-      uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-      if ((int)uRandPct >= nCalcVal) {
+      int nChance = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
+      if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) >= nChance) {
         return 0;
       }
     }
 
-    nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->calc[1], eSkill, nSkillLvl);
-    int32_t nLifeGain = nCalcVal * 0x100;
-    int32_t nMaxVal = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
-    nStatVal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    nStatVal += nLifeGain;
-    if (nMaxVal < nStatVal) {
-      nStatVal = nMaxVal;
+    int nLifeBonus = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl) << 8;
+    int nMaxLife = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+    int nNewHp = nLifeBonus + D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    if (nMaxLife < nNewHp) {
+      nNewHp = nMaxLife;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nStatVal, 0);
-    nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->calc[2], eSkill, nSkillLvl);
-    int32_t nManaGain = nCalcVal * 0x100;
-    nMaxVal = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
-    nStatVal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-    nStatVal += nManaGain;
-    if (nMaxVal < nStatVal) {
-      nStatVal = nMaxVal;
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nNewHp, 0);
+    int nManaBonus = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[2], eSkill, nSkillLvl) << 8;
+    int nMaxMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
+    int nNewMana = nManaBonus + D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    if (nMaxMana < nNewMana) {
+      nNewMana = nMaxMana;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nStatVal, 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nNewMana, 0);
     D2Common::DATATBLS::ItemStats::SetState(pCorpse, STATE_redeemed, 1);
-    pCorpse->eUnitFlags &= ~(UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
+    pCorpse->eUnitFlags &= ~(UNITFLAG_TARGETABLE | UNITFLAG_CANBEATTACKED);
     return 1;
 }
 
@@ -1512,58 +1478,16 @@ BOOL __fastcall SKILLPAL_ApplyRedemptionEffect(::SGAMEDATA * pGame, D2UnitStrc *
 // Only reference: pushed in Skills_SrvDoFunc_082_Redemption (0x005d100e).
 // 1.14d mac: 00276341
 uint32_t __fastcall SKILLPAL_AuraCallback_Redemption(D2SkillCallbackContextStrc * pContext, D2UnitStrc * pUnit) {
-    eD2Skills* pSkillCallbackArgs = (eD2Skills*)pContext->pCallbackArg;
-    eD2Skills eSkill = *pSkillCallbackArgs;
+    D2SkillHitCountArgStrc* pArgs = (D2SkillHitCountArgStrc*)pContext->pCallbackArg;
     D2UnitStrc* pCasterUnit = pContext->pUnit;
-    int32_t nSkillLvl = pSkillCallbackArgs[1];
-    if ((int)eSkill < 0) {
-      return 0;
-    }
-    if (!((int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
-      return 0;
-    }
-
-    D2SkillsTxt* pSkillRecord = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
-    if (!pSkillRecord) {
-      return 0;
-    }
-    if (!pUnit) {
-      return 0;
+    int32_t nSkillLvl = pArgs->nSkillLvl;
+    eD2Skills eSkill = pArgs->eSkill;
+    BOOL bResult = SKILLPAL_ApplyRedemptionEffect(pContext->pGame, pCasterUnit, pUnit, eSkill, nSkillLvl, 0);
+    if (bResult) {
+      ++pArgs->nHitCount;
     }
 
-    int nStatVal = D2Common::Skills::SKILLS_IsSelectableCorpse3(pUnit);
-    if (!nStatVal) {
-      return 0;
-    }
-
-    int32_t nCalcVal = D2Common::Skills::D2GetSkillCalc(pCasterUnit, pSkillRecord->calc[0], eSkill, nSkillLvl);
-    uint32_t uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pCasterUnit->sSeed, 100);
-    if ((int)uRandPct >= nCalcVal) {
-      return 0;
-    }
-
-    nCalcVal = D2Common::Skills::D2GetSkillCalc(pCasterUnit, pSkillRecord->calc[1], eSkill, nSkillLvl);
-    int32_t nMaxVal = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pCasterUnit);
-    nStatVal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCasterUnit, UNITSTAT_hitpoints, 0);
-    nStatVal += nCalcVal * 0x100;
-    if (nMaxVal < nStatVal) {
-      nStatVal = nMaxVal;
-    }
-
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pCasterUnit, UNITSTAT_hitpoints, nStatVal, 0);
-    nCalcVal = D2Common::Skills::D2GetSkillCalc(pCasterUnit, pSkillRecord->calc[2], eSkill, nSkillLvl);
-    nMaxVal = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pCasterUnit);
-    nStatVal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCasterUnit, UNITSTAT_mana, 0);
-    nStatVal += nCalcVal * 0x100;
-    if (nMaxVal < nStatVal) {
-      nStatVal = nMaxVal;
-    }
-
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pCasterUnit, UNITSTAT_mana, nStatVal, 0);
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_redeemed, 1);
-    pUnit->eUnitFlags &= ~(UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
-    pSkillCallbackArgs[2] += SKILL_Kick;
-    return 1;
+    return bResult;
 }
 
 // Server-side do-function for Paladin skill Holy Shock (skill 82). Validates the skill record's aurastate, calculates mana cost and delay interval, iterates passivestat/passivecalc pairs to build self-buff arrays, then broadcasts SKILLPAL_ApplyAuraStateToTarget to all units in range via SKILLS_InvokeCallbackNoTarget. Outside town, applies lightning damage to enemies in the aura radius via SKILLS_ApplyAreaEffect. Deducts mana from player casters and manages the nomanaregen state.

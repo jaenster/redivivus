@@ -602,18 +602,8 @@ eD2Skills __stdcall GetSkillId(D2SkillStrc * pSkill, char * szName, int32_t nLin
     return (int)pSkill->pRecord->skill;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetClassIdInline;
 // 1.14d mac: 00187343
 uint32_t __fastcall GetSequenceId(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     if (!pUnit || !pSkill) {

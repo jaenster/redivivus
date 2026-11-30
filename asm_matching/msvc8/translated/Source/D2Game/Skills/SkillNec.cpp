@@ -29,6 +29,11 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
+
+using ::D2Common::Units::GetTypeInline;
+
+using ::D2Common::Units::GetGUIDInline;
 
 static_assert(sizeof(void*) != 4 || sizeof(D2DamageStrc) == 0x70, "D2DamageStrc is copied as 0x70 bytes");
 
@@ -251,7 +256,7 @@ BOOL __fastcall Skills_SrvStFunc_21_IsRevivableCorpse(::SGAMEDATA * pGame, D2Uni
     return BVar1;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 00262b10
 void __fastcall SKILLNEC_OnCurseExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * dwParam) {
@@ -443,7 +448,8 @@ int32_t __fastcall SKILLNEC_ApplyCurseToUnit(D2UnitStrc * pUnit, D2NecroSkillArg
       return 0;
     }
 
-    D2StateExArgStrc sStateExArg = {0};
+    D2StateExArgStrc sStateExArg;
+    memset(&sStateExArg, 0, sizeof(sStateExArg));
     sStateExArg.pUnit = pNecroSkillArg->pUnit;
     sStateExArg.pTarget = pUnit;
     sStateExArg.eSkill = pNecroSkillArg->eSkill;
@@ -1431,72 +1437,34 @@ BOOL __fastcall Skills_SrvDoFunc_057_IronGolem(::SGAMEDATA * pGame, D2UnitStrc *
     return 1;
 }
 
+using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
+
+using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
+
 // Necromancer Revive skill server handler. Removes the corpse's collision footprint, finds a free spawn coordinate near the corpse via GetFreeCoordinates_WithNeighboorRooms, sets UNITFLAG_TARGETABLE/CANBEATTACKED/etc, triggers mage-think AI, transitions the unit through a Death lifecycle event, frees its minions and clears its right skill, then relocates the unit to the new position — effectively converting a corpse into a living Revived monster.
-static void __stdcall SKILLNEC_ReviveCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int32_t nPosY;
-    int32_t nX;
-    D2SkillStrc* pSkill;
-    D2ModeChangeStrc sKillStrc;
+static BOOL __stdcall SKILLNEC_ReviveCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    D2Common::Collision::RemoveCollision_Type(D2Common::Units::UNITS_GetRoom(pUnit), GetXPosFromDynamicPathUnitInline(pUnit), GetYPosFromDynamicPathUnitInline(pUnit), D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x8000);
     POINT ptRevivePos;
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nPosY = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nX = 0;
-    }
-
-    D2Common::Collision::RemoveCollision_Type(D2Common::Units::UNITS_GetRoom(pUnit), nX, nPosY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x8000);
-    eUnitType = pUnit->eUnitType;
-    long xValue;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      xValue = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      xValue = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      xValue = 0;
-    }
-
-    ptRevivePos.x = xValue;
-    eUnitType = pUnit->eUnitType;
-    long yValue;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      yValue = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      yValue = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      yValue = 0;
-    }
-
-    ptRevivePos.y = yValue;
+    ptRevivePos.x = GetXPosFromDynamicPathUnitInline(pUnit);
+    ptRevivePos.y = GetYPosFromDynamicPathUnitInline(pUnit);
     D2RoomStrc* pRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(D2Common::Units::UNITS_GetRoom(pUnit), &ptRevivePos, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 1);
     if (!pRoom) {
-      return;
+      return 0;
     }
 
     pUnit->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
     Monster::MONSTERAI_RescheduleThink(pGame, pUnit);
-    memset(&sKillStrc, 0, sizeof(sKillStrc));
-    Monster::MonsterMode::MONMODE_InitModeChange(pUnit, eD2MonsterAnimMode_ns::Neutral, &sKillStrc);
-    Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sKillStrc, 1);
+    D2ModeChangeStrc sModeChange;
+    memset(&sModeChange, 0, sizeof(sModeChange));
+    Monster::MonsterMode::MONMODE_InitModeChange(pUnit, eD2MonsterAnimMode_ns::Neutral, &sModeChange);
+    Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sModeChange, 1);
     SkillsServer::SKILLS_FreeMonsterMinions(pUnit);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, 0);
-    pSkill = D2Common::Units::GetRightSkill(pUnit);
-    if (pSkill) {
+    if (D2Common::Units::GetRightSkill(pUnit)) {
       D2Common::Skills::SelectSkillRight(pUnit, 0, -1);
     }
 
-    UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, pRoom, ptRevivePos.x, ptRevivePos.y, 0, 0);
+    return UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, pRoom, ptRevivePos.x, ptRevivePos.y, 0, 0);
 }
 
 static void __stdcall SKILLNEC_ApplyReviveToCorpse(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl, ::SGAMEDATA * pGame, D2UnitStrc * pUnit2) {
@@ -1756,66 +1724,32 @@ BOOL __fastcall Skills_SrvDoFunc_062_BonePrison(::SGAMEDATA * pGame, D2UnitStrc 
     -0x3
 }; D2_STATIC_GUARD(gnSkillMissileSubCount_BoneStructure, "D2Game::SKILLS::SkillNec::Skills_SrvDoFunc_062_BonePrison::gnSkillMissileSubCount_BoneStructure");
 
-    eD2UnitType eOwnerType;
-    int nY;
-    uint32_t nDir;
-    D2UnitStrc* pUnit_01;
     uint32_t nCursorX;
     uint32_t nCursorY;
-    D2UnitStrc* pPrevFirstMinion;
-    D2UnitStrc* pOwnerUnit = pUnit;
-    BOOL nPosY = SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nCursorX, &nCursorY);
-    if (!nPosY) {
+    if (!SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nCursorX, &nCursorY)) {
       return 0;
     }
+
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    D2UnitStrc* pFirstMinion = 0;
-    int nOffsetIdx = 0;
-    do {
-      D2UnitStrc* pUnit_00;
-      pUnit_00 = SKILLNEC_CreateSummonAtPosition(pGame, gaMissileOffsets_BoneStructure[nOffsetIdx] + nCursorX, gnSkillMissileSubCount_BoneStructure[nOffsetIdx] + nCursorY, nSkillLvl, eSkill, pUnit);
-      pUnit_01 = pOwnerUnit;
-      pPrevFirstMinion = pFirstMinion;
-      if (pUnit_00) {
+    D2UnitStrc* pFirstMinion = nullptr;
+    for (int i = 0; i < (int)_countof(gaMissileOffsets_BoneStructure); ++i) {
+      D2UnitStrc* pMinion = SKILLNEC_CreateSummonAtPosition(pGame, nCursorX + gaMissileOffsets_BoneStructure[i], nCursorY + gnSkillMissileSubCount_BoneStructure[i], nSkillLvl, eSkill, pUnit);
+      if (pMinion) {
         if (!pFirstMinion) {
-          nPosY = 1;
-          pFirstMinion = pUnit_00;
-          Ai::AiGeneral::AssignMinionOwner(pGame, pUnit_00, D2Common::Units::GetGUID(pUnit_01), D2Common::Units::GetType(pOwnerUnit), 0, nPosY);
+          pFirstMinion = pMinion;
+          Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, D2Common::Units::GetGUID(pUnit), D2Common::Units::GetType(pUnit), 0, 1);
         } else {
-          Ai::AiGeneral::AssignMinionOwner(pGame, pUnit_00, pFirstMinion->nUnitGUID, pFirstMinion->eUnitType, 0, 0);
-          Ai::AiGeneral::AddMinionToList(pGame, pPrevFirstMinion, pUnit_00);
-          pUnit_01 = pOwnerUnit;
+          Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, GetGUIDInline(pFirstMinion), GetTypeInline(pFirstMinion), 0, 0);
+          Ai::AiGeneral::AddMinionToList(pGame, pFirstMinion, pMinion);
         }
 
-        D2Common::Units::StoreOwner(pUnit_00, pUnit_01);
-        eOwnerType = pUnit_00->eUnitType;
-        if (eOwnerType == UNIT_OBJECT || (int)eOwnerType > 3 && (int)eOwnerType <= 5) {
-          nY = pUnit_00->pPath.pStaticPath->nPosY;
-        } else if (pUnit_00->pPath.pDynamicPath) {
-          nY = D2Common::PATH::DynamicPath::GetYPos(pUnit_00->pPath.pDynamicPath);
-        } else {
-          nY = 0;
-        }
-
-        eOwnerType = pUnit_00->eUnitType;
-        if (eOwnerType == UNIT_OBJECT || (int)eOwnerType > 3 && (int)eOwnerType <= 5) {
-          nDir = pUnit_00->pPath.pStaticPath->nPosX;
-        } else if (pUnit_00->pPath.pDynamicPath) {
-          nDir = D2Common::PATH::DynamicPath::GetXPos(pUnit_00->pPath.pDynamicPath);
-        } else {
-          nDir = 0;
-        }
-
-        nDir = D2Common::PATH::Path::DRLGPATH_GetDirectionFromCoords(nDir, nY, nCursorX, nCursorY);
-        D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit_00->pPath.pDynamicPath, (uint8_t)nDir);
+        D2Common::Units::StoreOwner(pMinion, pUnit);
+        D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pMinion->pPath.pDynamicPath, (uint8_t)D2Common::PATH::Path::DRLGPATH_GetDirectionFromCoords(GetXPosFromDynamicPathUnitInline(pMinion), GetYPosFromDynamicPathUnitInline(pMinion), nCursorX, nCursorY));
       }
-
-      nOffsetIdx++;
-      pUnit = pOwnerUnit;
-    } while (nOffsetIdx < 12);
+    }
 
     return 1;
 }
@@ -2220,12 +2154,7 @@ BOOL __fastcall ITEMEVENT_BloodGolemLifeSteal(::SGAMEDATA * pGame, uint32_t nUni
     return 1;
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 // Item-event callback that drains life from a revived necromancer minion back to its owner. Fires when pUnit is a monster with pParam->offset_0x4c damage dealt. Looks up the owner via GetOwnerUnit, checks owner is alive and above 0xFF HP, reads the monster's Skill1 leech rate from MonStats.txt via GetSkillParam4, subtracts a percentage of the dealt damage from owner HP (floor 0x100), and reduces the tracked damage value in pParam.
 // 1.14d mac: 002676d5
 BOOL __fastcall ITEMEVENT_BloodGolemShareDamage(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int32_t nSkillLvl) {

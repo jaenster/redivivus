@@ -144,9 +144,12 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Redivivus/Lua/d2_lua_hooks.h"
+
+using ::D2Common::Units::GetTypeInline;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1290,62 +1293,41 @@ BOOL __fastcall CheckForModeZeroDeath(D2UnitStrc * pUnit) {
 // Determines whether pAttacker may attack pUnit, resolving owner chains for monsters and reflected missiles. If both resolved units are players, delegates to PLAYERLIST_GetFlagsMasked with the hostile flag (bit 3). Otherwise calls Path::IsAllyOf; returns 0 if allied, 1 if hostile. Returns 0 for self-attack.
 // 1.14d mac: 0027aebe
 uint32_t __fastcall UNITS_CheckIfCanAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    D2UnitStrc* pOwnerUnit;
     if (pUnit) {
+      D2UnitStrc* pOwnerUnit = nullptr;
       if (pUnit->eUnitType == UNIT_MONSTER) {
         pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-      } else {
-        if (pUnit->eUnitType != UNIT_MISSILE || !FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit)) {
-          goto resolve_attacker_and_check_hostility;
-        }
-
+      } else if (pUnit->eUnitType == UNIT_MISSILE && FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit)) {
         pOwnerUnit = FindUnitFromTable(pGame, pUnit->eOwnerType, pUnit->nOwnerGUID);
       }
+
       if (pOwnerUnit) {
         pUnit = pOwnerUnit;
       }
     }
 
-    resolve_attacker_and_check_hostility:
-    do {
-      pOwnerUnit = pTarget;
-      if (!pOwnerUnit) {
-        break;
-      }
-      if (pOwnerUnit->eUnitType != UNIT_MONSTER) {
+    while (GetTypeInline(pTarget) == UNIT_MONSTER) {
+      D2UnitStrc* pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pTarget);
+      if (!pOwnerUnit || pOwnerUnit == pTarget) {
         break;
       }
 
-      pTarget = Ai::AiGeneral::GetOwnerUnit(pOwnerUnit);
-      if (!pTarget) {
-        break;
-      }
-    } while (pTarget != pOwnerUnit);
-    if (pUnit == pOwnerUnit) {
+      pTarget = pOwnerUnit;
+    }
+
+    if (pUnit == pTarget) {
       return 0;
     }
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pOwnerUnit && pOwnerUnit->eUnitType == UNIT_PLAYER) {
-      uint32_t nPvpFlags;
-      nPvpFlags = PlayerList::PLAYERLIST_GetFlagsMasked(pUnit, pOwnerUnit, 8);
-      return nPvpFlags;
+
+    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pTarget && pTarget->eUnitType == UNIT_PLAYER) {
+      return PlayerList::PLAYERLIST_GetFlagsMasked(pUnit, pTarget, 8);
     }
 
-    BOOL bIsAlly = D2Common::PATH::Path::IsAllyOf(pUnit, pOwnerUnit);
-    return (uint32_t)!bIsAlly;
+    return !D2Common::PATH::Path::IsAllyOf(pUnit, pTarget);
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 0027af78
 BOOL __fastcall UNITS_CheckSkillTargetAlignment(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, D2UnitStrc * pTarget, eD2Skills eSkill) {
     if (pUnit && pTarget && (GetTypeInline(pUnit) == UNIT_PLAYER || GetTypeInline(pTarget) == UNIT_MONSTER)) {
@@ -2310,38 +2292,27 @@ D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int3
 }
 
 static void ClearInteractOnFreePlayer(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
-    D2MonsterAiStrc* pMonsterAi;
-    if (!pUnit->uSideData.pServerSide.bInteracting) {
-      return;
-    }
+    int32_t nInteractGUID = pUnit->uSideData.pServerSide.dwInteractGUID;
+    eD2UnitType eInteractType = pUnit->uSideData.pServerSide.dwInteractType;
+    if (pUnit->uSideData.pServerSide.bInteracting) {
+      D2UnitStrc* pInteractedUnit = FindUnitFromTable(pGame, eInteractType, nInteractGUID);
+      if (pInteractedUnit) {
+        switch (pInteractedUnit->eUnitType) {
+          case UNIT_MONSTER:
+            D2Game::Monster::MonsterAI::FreeSpecificAiForUnit(pGame, pUnit, !pInteractedUnit->pUnitData.pUnitDataMonster ? nullptr : pInteractedUnit->pUnitData.pUnitDataMonster->pMonsterAi);
+            sunitproxy::SUNITPROXY_RemovePlayerFromNpc(pGame, pUnit, pInteractedUnit);
+            break;
 
-    D2UnitStrc* pInteractedUnit = FindUnitFromTable(pGame, pUnit->uSideData.pServerSide.dwInteractType, pUnit->uSideData.pServerSide.dwInteractGUID);
-    if (!pInteractedUnit) {
-      return;
-    }
-
-    switch (pInteractedUnit->eUnitType) {
-      case UNIT_MONSTER:
-        {
-          pMonsterAi = pInteractedUnit->pUnitData.pUnitDataMonster ? pInteractedUnit->pUnitData.pUnitDataMonster->pMonsterAi : 0;
-
-          D2Game::Monster::MonsterAI::FreeSpecificAiForUnit(pGame, pUnit, pMonsterAi);
-          sunitproxy::SUNITPROXY_RemovePlayerFromNpc(pGame, pUnit, pInteractedUnit);
-          break;
+          case UNIT_OBJECT:
+            Objects::ObjectsMode::OBJMODE_OnWaypointFinish(pGame, pInteractedUnit);
+            break;
         }
-      case UNIT_OBJECT:
-        {
-          Objects::ObjectsMode::OBJMODE_OnWaypointFinish(pGame, pInteractedUnit);
-          pUnit->uSideData.pServerSide.bInteracting = 0;
-          pUnit->uSideData.pServerSide.dwInteractType = UNIT_COUNT;
-          pUnit->uSideData.pServerSide.dwInteractGUID = -1;
-          return;
-        }
-    }
 
-    pUnit->uSideData.pServerSide.bInteracting = 0;
-    pUnit->uSideData.pServerSide.dwInteractType = UNIT_COUNT;
-    pUnit->uSideData.pServerSide.dwInteractGUID = -1;
+        pUnit->uSideData.pServerSide.dwInteractGUID = -1;
+        pUnit->uSideData.pServerSide.dwInteractType = UNIT_COUNT;
+        pUnit->uSideData.pServerSide.bInteracting = 0;
+      }
+    }
 }
 
 // 1.14d mac: 00277c20

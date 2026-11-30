@@ -9,19 +9,15 @@
 #include "Source/D2Game/Quests/QUESTS.h"
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
 namespace D2Game::Quests::QUESTS::A4Q4 {
 
-// GetClassId as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 
 // Q30_Callback_00 — gossip handler for Tyrael (MonStats 0x198) in Act 4 Pandemonium Fortress.
 // This file is the internal Q30 "Spoke to Malachai" pseudo-quest (nQuestIdReal=QUEST_SpokeToMalachai),

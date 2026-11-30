@@ -4,6 +4,8 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -37,13 +39,7 @@ void __fastcall Q17_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_SpokeToHratli, QUESTSTATE_JustCompleted);
 }
 
-// GetClassId as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 
 // A3Q0 handler [0x00] — on-interact gossip. If target is Hratli (0xfd) and this player has NOT yet completed SpokeToHratli, queue a gossip line on him: variant 1 for Amazon (nClassId==1), variant 0 otherwise. Pure flavor; no state change.
 // 1.14d mac: 0022bf99

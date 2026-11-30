@@ -12,6 +12,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A2Q5.h"
 
@@ -1084,12 +1085,7 @@ uint32_t __fastcall A2Q6_GetNextFalseTombPortalClassIdForGame(::SGAMEDATA * pGam
     return 0x133;
 }
 
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 // A2Q7 (The Tainted Sun) timer callback that creates the two warp portals after the Horadric Staff is placed. If the pending-create flag (offset +0xd) is set: waits for the orifice object to reach Death/open anim and fires its open event; spawns the red town-portal object (class 100) in a nearby room and toggles HasPortal flags on both rooms. On success sets portal-created flag (+0xb=1) and clears the pending flag. No quest-record state change.
 // 1.14d mac: 00229bff
 uint8_t __fastcall Q14_TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
@@ -1181,35 +1177,23 @@ uint32_t __fastcall Q14_OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg)
 // Q14 object InitFn (Objects_InitFn37): on spawn of a Q14 quest object, records its GUID into A2Q6 data (field_0x28) and marks it present (field_0x6=1). Sets the object's client visibility/update mode: hidden(2) if quest not introduced or already-portal-created flag set, else visible(0). No quest-record state change.
 // 1.14d mac: 00229a5b
 void __fastcall Objects_InitFn37(D2ObjectInitFnArg * pInitArg) {
-    D2QuestDataA2Q6Strc* pA2Q6Data;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheSevenTombs);
     if (pQuestData) {
-      int nObjectGUID;
-      pA2Q6Data = pQuestData->pQuestSpecificData.pA2Q6;
+      D2QuestDataA2Q6Strc* pA2Q6Data = pQuestData->pQuestSpecificData.pA2Q6;
       pA2Q6Data->bChamberObjectPresent = 1;
-      if (!pInitArg->pObject) {
-        nObjectGUID = -1;
-      } else {
-        nObjectGUID = pInitArg->pObject->nUnitGUID;
-      }
-
-      pA2Q6Data->nChamberObjectGUID = nObjectGUID;
-      if (pQuestData->bIsNotIntroduction == '\0') {
+      pA2Q6Data->nChamberObjectGUID = !pInitArg->pObject ? -1 : pInitArg->pObject->nUnitGUID;
+      if (!pQuestData->bIsNotIntroduction) {
         D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
-        return;
-      }
-      if (pA2Q6Data->bPortalCreated != 1) {
-        if (pA2Q6Data->field_0xD == 1) {
-          D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
-          return;
-        }
-
+      } else if (pA2Q6Data->bPortalCreated == 1) {
+        D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      } else if (pA2Q6Data->field_0xD == 1) {
+        D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      } else {
         D2Common::Units::ChangeAnimMode(pInitArg->pObject, 0);
-        return;
       }
+    } else {
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
     }
-
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
 }
 
 // Q14 object InitFn (Objects_InitFn38): records this object's GUID into A2Q6 data and sets bAllPlayersLeft. Update mode = hidden(2) if quest not introduced, else field_0x18. No quest-record state change.

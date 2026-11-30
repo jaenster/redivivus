@@ -137,6 +137,7 @@
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
@@ -223,13 +224,7 @@ BOOL PLRMODES_CanInterruptCurrentMode_Extern(uint32_t nNewMode, ::SGAMEDATA * pG
     return ::D2Game::PLAYER::PlayerModes::PLRMODES_CanInterruptCurrentMode(nNewMode, pGame, pUnit);
 }
 
-// GetAnimMode as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2PlayerAnimMode GetAnimModeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eAnimMode.ePlayerMode;
-    }
-    return (eD2PlayerAnimMode)0;
-}
+using ::D2Common::Units::GetAnimModeInline;
 
 // Attempts to cancel current player mode and initiate movement to a target location. Validates unit state, checks for blocking modes, and dispatches path-finding for the move.
 // @sourcefile .\PLAYER\PlrModes.cpp
@@ -400,13 +395,7 @@ void __fastcall PLRMODES_SetMoveTargetPosition(::SGAMEDATA * pGame, D2UnitStrc *
     PLRMODES_StartPathAndChangeMode(pGame, eMode, pUnit);
 }
 
-// GetClassId as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 
 // Drains stamina for one run-tick. Returns 1 immediately if player is in town (no drain). Computes base drain from CharStats.RunDrain*2, multiplies by armor speed factor (torso item Speed/10+1), then adjusts by UNITSTAT_item_staminadrainpct. Subtracts the result from stamina; if stamina reaches 0, clamps it to 0 and returns 0 (caller should switch to walk). Returns 1 while stamina remains.
 static BOOL PLRMODES_DrainStamina(D2UnitStrc * pUnit) {
@@ -561,12 +550,7 @@ static void PLRMODES_ClearCursorAndDeleteItem(D2UnitStrc * pUnit, D2UnitStrc * p
     D2Common::Units::RefreshInventory(pUnit, 1);
 }
 
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 // Drops all equipped items (body locations -1 through 12) and all carried gold from pUnit onto the ground, typically called on player death. Cursor item (body loc -1) is cleared from inventory and deleted before dropping. Each body-loc item is unequipped via PLRMODES_UnequipAndPrepareItemForDrop, cloned from serialised data, and placed at the nearest free ground spot via FindBestSpotToSpawnItem/DropItem. After equipment, drains UNITSTAT_gold to 0 and calls GOLD_DropGoldFromInventory.
 // @sourcefile .\PLAYER\PlrModes.cpp
 static void __stdcall PLRMODES_DropAllEquipmentAndGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
@@ -2046,18 +2030,12 @@ void __fastcall PLRMODES_ProcessPlayerMode(::SGAMEDATA * pGame, D2UnitStrc * pUn
     &D2Game::PLAYER::PlayerModes::PLRMODES_ModeCallback_WalkRunBlock
 }; D2_STATIC_GUARD(gaPlayerModeCallbacks, "D2Game::PLAYER::PlayerModes::PLRMODES_ProcessPlayerMode::gaPlayerModeCallbacks");
 
-    int nCallbackResult;
-    int nAnimMode = !pUnit ? 0 : pUnit->eAnimMode.ePlayerMode;
-    if (!gaPlayerModeCallbacks[nAnimMode]) {
-      return;
+    int nAnimMode = GetAnimModeInline(pUnit);
+    if (gaPlayerModeCallbacks[GetAnimModeInline(pUnit)]) {
+      if (gaPlayerModeCallbacks[nAnimMode](pGame, pUnit, nArg1, nArg2) == 2) {
+        PLRMODES_OnModeComplete(pGame, pUnit, nArg1, nArg2);
+      }
     }
-
-    int32_t nModeResult = (*gaPlayerModeCallbacks[nAnimMode])(pGame, pUnit, nArg1, nArg2);
-    if (nModeResult != 2) {
-      return;
-    }
-
-    PLRMODES_OnModeComplete(pGame, pUnit, nArg1, nArg2);
 }
 
 // 1.14d mac: 001fe6d0

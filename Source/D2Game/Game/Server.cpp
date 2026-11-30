@@ -34,10 +34,15 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Game/Objects/Objects.data.h"
 #include "Redivivus/Lua/d2_lua_hooks.h"
+
+using ::D2Common::Units::GetTypeInline;
+
+using ::D2Common::Units::GetGUIDInline;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1681,40 +1686,32 @@ void __stdcall SetupStartingAct(int nAct) {
 
 // 1.14d mac: 001aed4e
 void __fastcall RemoveObject(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    D2RoomStrc** pAdjacentRooms;
-    uint32_t nAdjacentCount;
     if (!pUnit) {
       return;
     }
 
     D2RoomStrc* pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!pClient->pRoom) {
+    D2RoomStrc* pClientRoom = pClient->pRoom;
+    if (!pClientRoom) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15be);
       exit(-1);
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pClient->pRoom, &pAdjacentRooms, (int*)&nAdjacentCount);
-    uint32_t nAdjacentIdx = 0;
-    if (nAdjacentCount <= 0) {
-      return;
-    }
-
-    while (true) {
-      if (!pAdjacentRooms[nAdjacentIdx]) {
+    D2RoomStrc** pAdjacentRooms;
+    uint32_t nAdjacentCount;
+    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pClientRoom, &pAdjacentRooms, (int*)&nAdjacentCount);
+    for (uint32_t i = 0; i < nAdjacentCount; ++i) {
+      D2RoomStrc* pRoom = pAdjacentRooms[i];
+      if (!pRoom) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15c3);
         exit(-1);
       }
-      if (pUnitRoom == pAdjacentRooms[nAdjacentIdx]) {
-        break;
-      }
 
-      nAdjacentIdx++;
-      if (nAdjacentIdx >= nAdjacentCount) {
+      if (pUnitRoom == pRoom) {
+        SCmd::NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT(pClient, 10, GetTypeInline(pUnit), GetGUIDInline(pUnit));
         return;
       }
     }
-
-    SCmd::NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT(pClient, 10, pUnit->eUnitType, pUnit->nUnitGUID);
 }
 
 // 1.14d mac: 001aed11

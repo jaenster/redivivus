@@ -34,6 +34,8 @@
 #include "Source/D2Common/Drlg/Drlg.data.h"
 #include "Source/D2Common/Drlg/OutPlace.data.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -283,12 +285,7 @@ static uint8_t gaOutRoomPathDirectionDelta[24] = {
 
 namespace D2Common { namespace Drlg {
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 void __fastcall PLAYER_SetSkillHitFlagAndStoreTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nUnitType, int32_t nUid) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {

@@ -147,9 +147,12 @@
 #include "Source/D2Client/UI/Automap.h"
 #include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
+
+using ::D2Common::Units::GetGUIDInline;
 
 static_assert(sizeof(void*) != 4 || sizeof(D2Packet0x5aEventStructure) == 0x28, "the 0x5A system message packet is 0x28 bytes");
 
@@ -980,12 +983,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x96_PLAYERCOMMONSTATCHANGE_SMALL(D2ClientS
     SCMD_QueuePacketForClient(pClient, pktBuf, nSize);
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b1972
 void __fastcall NET_D2GS_SERVER_Send_0x21_SETSKILLLEVEL(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint16_t eSkill, uint8_t nBaseAmount, uint8_t bRemove)
@@ -1049,13 +1047,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x23_SetSkill(D2ClientStrc * pClient, uint8
     SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 0xd);
 }
 
-// GetGUID as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 
 // Sends opcode 0x94 skills-list packet to pClient for pUnit. Walks the unit's skill list twice: first to count skills, then to serialise each entry as 3 bytes (skill ID + level) into a game-pool-allocated buffer. Halts if pUnit/skills null or skill count >= 256.
 // @sourcefile .\GAME\SCmd.cpp
@@ -1348,67 +1340,50 @@ static BOOL __stdcall SCMD_ShouldSendPetLifeUpdate(D2UnitStrc * pRecipient, D2Un
 // Ensures a D2PartyDataStrc entry exists in pUnit2's player-data party list for the unit identified by pUnit, then checks whether the position/life snapshot has changed enough to warrant a network update. Both units must share the same party ID. Allocates a new node from the server memory pool if one is not found. Returns 1 if a state update should be broadcast (area changed, or life delta &gt;8 accumulated 6+ times), 0 otherwise.
 // @sourcefile .\GAME\SCmd.cpp
 static BOOL __stdcall SCMD_ShouldSendPartyLifeUpdate(D2UnitStrc * pTarget, int32_t nLifePercent, eD2LevelId eLevel, D2UnitStrc * pRecipient) {
-    int nUnitGUID;
-    ::SGAMEDATA* pGame;
-    pGame = UNIT::SUnit::GetGamePointer(pRecipient);
+    ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pRecipient);
     if (!pGame) {
       return 0;
     }
 
-    int16_t nPartyId2;
-    nPartyId2 = UNIT::Party::GetPartyIdFromUnit(pGame, pRecipient);
-    if (nPartyId2 == -1) {
+    uint16_t nPartyId = UNIT::Party::GetPartyIdFromUnit(pGame, pRecipient);
+    if (nPartyId == 0xffff || nPartyId != (uint16_t)UNIT::Party::GetPartyIdFromUnit(pGame, pTarget)) {
       return 0;
     }
 
-    int16_t nPartyId1;
-    nPartyId1 = UNIT::Party::GetPartyIdFromUnit(pGame, pTarget);
-    if (nPartyId2 != nPartyId1) {
-      return 0;
-    }
-
-    D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pRecipient);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pRecipient);
     if (!pPlayerData) {
       return 0;
     }
 
-    D2PartyDataStrc* pPartyData;
-    pPartyData = pPlayerData->pPartyData;
-    if (!pTarget) {
-      nUnitGUID = -1;
-    } else {
-      nUnitGUID = pTarget->nUnitGUID;
-    }
+    D2PartyDataStrc* pPartyData = pPlayerData->pPartyData;
+    int nUnitGUID = GetGUIDInline(pTarget);
+    BOOL bFound = FALSE;
+    while (!bFound) {
+      if (!pPartyData) {
+        pPartyData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2PartyDataStrc, ".\\GAME\\SCmd.cpp", 0x6fa);
+        if (!pPartyData) {
+          return 0;
+        }
 
-    for (; pPartyData; pPartyData = pPartyData->pPrev) {
-      if (nUnitGUID == pPartyData->nUnitGUID) {
-        goto check_update_needed;
+        memset(pPartyData, 0, sizeof(*pPartyData));
+        pPartyData->pPrev = pPlayerData->pPartyData;
+        pPlayerData->pPartyData = pPartyData;
+        pPartyData->nUnitGUID = nUnitGUID;
+        bFound = TRUE;
+      } else if (nUnitGUID == pPartyData->nUnitGUID) {
+        bFound = TRUE;
+      } else {
+        pPartyData = pPartyData->pPrev;
       }
     }
 
-    pPartyData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2PartyDataStrc, ".\\GAME\\SCmd.cpp", 0x6fa);
-    if (pPartyData) {
-      BOOL BVar1;
-      pPartyData->nUnitGUID = 0;
-      pPartyData->nLifePercent = 0;
-      pPartyData->eLevelId = LEVEL_None;
-      *(uint32_t*)&pPartyData->nSkippedUpdates = 0;
-      pPartyData->pPrev = 0;
-      pPartyData->pPrev = pPlayerData->pPartyData;
-      pPlayerData->pPartyData = pPartyData;
-      pPartyData->nUnitGUID = nUnitGUID;
-      check_update_needed:
-      if (pPartyData->eLevelId != eLevel) {
-        pPartyData->nLifePercent = nLifePercent;
-        pPartyData->eLevelId = eLevel;
-        return 1;
-      }
-      BVar1 = SCMD_ShouldSendLifeUpdate(pPartyData, nLifePercent);
-      return BVar1;
+    if (pPartyData->eLevelId != eLevel) {
+      pPartyData->nLifePercent = nLifePercent;
+      pPartyData->eLevelId = eLevel;
+      return 1;
     }
 
-    return 0;
+    return SCMD_ShouldSendLifeUpdate(pPartyData, nLifePercent);
 }
 
 static BOOL __stdcall SCMD_DispatchUnitPartyData(D2UnitStrc * pUnit, int32_t nUnitLife, eD2LevelId eLevel, D2UnitStrc * pUnit2) {

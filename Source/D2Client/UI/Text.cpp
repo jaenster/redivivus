@@ -41,6 +41,8 @@
 #include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2Client/UI/Party.data.h"
 #include "Source/D2Client/UI/Text.data.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #if !defined(_WIN32) && D2_MAC_CARBON
 #include "Source/MacSpecific/Source/MacShell/MacShell.h"
 #endif
@@ -6359,7 +6361,7 @@ void __stdcall TEXT_ClearChatMessages() {
     }
 }
 
-static inline int GetClassIdInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetClassIdInline;
 // 1.14d mac: 000f391e
 void __fastcall TEXT_SetUnitOverheadFromSoundTable(D2UnitStrc * pUnitAnim, uint32_t nSoundId) {
     // Static local variables (originally global data)
@@ -7260,12 +7262,7 @@ void __fastcall TEXT_ShowStaticTextPopup(uint16_t wStringId) {
     gaTextStaticPopupRect[0] = 0x140 - (uint32_t)(gpStaticTextPopup->nWidth >> 1);
 }
 
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 void __fastcall TEXT_HandleOverheadTextPacket(D2GSPacketSrv0x27 * pPacket) {
     D2UnitStrc* pUnit;
     char szMsgBuffer[20];

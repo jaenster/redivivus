@@ -27,6 +27,8 @@
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Client/Engine.data.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #if !defined(_WIN32) && D2_MAC_CARBON
 #include <Carbon/Carbon.h>
 // 1.14d mac: 00035351
@@ -587,13 +589,7 @@ int __fastcall Unreferenced_00460810(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 00121391
 void __stdcall CLIENT_PreloadMonsterCofsInAdjacentRooms() {

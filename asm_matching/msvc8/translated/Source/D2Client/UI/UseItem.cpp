@@ -25,6 +25,8 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Client/UI/UseItem.data.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -125,12 +127,7 @@ void __fastcall TEXT_HandleItemUse(int32_t nMouseX, int32_t nMouseY) {
     }
 }
 
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 // @sourcefile .\UI\UseItem.cpp
 // 1.14d mac: 000fa813
 void __stdcall INPUT_UseItemClick(D2UIMouseMsgStrc * pMsg) {

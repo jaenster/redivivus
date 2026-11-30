@@ -238,21 +238,9 @@ BOOL __fastcall SKILLAMA_SrvStFn08_Strafe(::SGAMEDATA * pGame, D2UnitStrc * pUni
     return 1;
 }
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
-// GetGUID as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetGUIDInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nUnitGUID;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetGUIDInline;
 
 // Amazon melee area-hit strike-step. Computes melee range, tries the explicit target first; if none, sweeps an area for victims via SKILLS_FindNextUnitInAreaByGUID. Stores hit-count in skill param1 and the primary target's type/GUID in param2/param3 for subsequent do-func processing. Returns 1 if skill struct is valid.
 // 1.14d mac: 00246563
@@ -382,17 +370,17 @@ BOOL __fastcall SKILLAMA_SrvStFn10_LightningStrike(::SGAMEDATA * pGame, D2UnitSt
 
 // 1.14d mac: 00246bfe
 uint32_t __fastcall SKILLAMZ_AuraCallback_InnerSight_SlowMissiles(D2SkillCallbackContextStrc * pContext, D2UnitStrc * pTargetUnit) {
+    eD2Skills* pSkillParamArr = (eD2Skills*)pContext->pCallbackArg;
     D2StateExArgStrc sStateArg;
     memset(&sStateArg, 0, sizeof(sStateArg));
     sStateArg.pUnit = pContext->pUnit;
-    eD2Skills* pSkillParamArr = (eD2Skills*)pContext->pCallbackArg;
-    sStateArg.eSkill = *pSkillParamArr;
+    sStateArg.pTarget = pTargetUnit;
+    sStateArg.eSkill = pSkillParamArr[0];
     sStateArg.nSkillLvl = pSkillParamArr[1];
     sStateArg.nDurationInFrames = pSkillParamArr[2];
     sStateArg.eStat = pSkillParamArr[4];
     sStateArg.nSkillCalc = pSkillParamArr[5];
     sStateArg.eAuraState = pSkillParamArr[3];
-    sStateArg.pTarget = pTargetUnit;
     SkillsServer::SetStateWithExpiryTime(&sStateArg);
     return 1;
 }

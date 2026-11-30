@@ -133,6 +133,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Game/Event/Dispatch/Monster.h"
 #include "Source/D2Game/Quests/Quests/Quest40.h"
 #include "Redivivus/Lua/d2_lua_hooks.h"
@@ -180,7 +181,7 @@ static void __stdcall MONSTERMODE_ConsumeStoredPosition(int * pX, int * pY, char
     pMonData->nStepsOverride = '\0';
 }
 
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit);
+using ::D2Common::Units::GetTypeInline;
 // 1.14d mac: 001da750
 void __fastcall ResetEngagedCombatAndStats(D2UnitStrc * pUnit) {
     D2MonsterPathParamStrc* pAiParam = GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam : nullptr;
@@ -877,13 +878,7 @@ BOOL __fastcall MONMODE_RemoveModeChangeTimer(::SGAMEDATA * pGame, D2UnitStrc * 
     return 1;
 }
 
-// GetType as its callers inlined it: two returns, the value in a register of its own.
-static inline eD2UnitType GetTypeInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->eUnitType;
-    }
-    return (eD2UnitType)6;
-}
+using ::D2Common::Units::GetTypeInline;
 
 // Damages each live player within distance 2 of the dying monster pUnit (after a collision test) for 1/32 of that player's hit points, through DAMAGE_ApplyDamageToUnit. Called once from MONSTER_OnDeathDispatch (0x005a70d8).
 static void MONSTERMODE_ApplyDeathAreaDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {

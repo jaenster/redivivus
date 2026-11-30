@@ -7,8 +7,8 @@
 namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4777 = &TXT_States_GetLine; }
 namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4778 = &D2ApplyPercent; }
 namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4779 = &INV_GetCharStatsTxtLine; }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4780 = static_cast<int32_t (__fastcall *)(eD2Skills)>(&GetSkillParam4); }
-namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4781 = &DATATBLS_NormalizeCodeTo4Chars; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4780 = &DATATBLS_NormalizeCodeTo4Chars; }
+namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4781 = static_cast<int32_t (__fastcall *)(eD2Skills)>(&GetSkillParam4); }
 namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4782 = &DATATBLS_LookupStringId; }
 namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4783 = &DATATBLS_GetCompCodeByIndex; }
 namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4784 = &TXT_Experience_GetLineLevel; }
@@ -60,8 +60,8 @@ namespace D2Common::DATATBLS::DataTbls { constexpr auto d2lua_ov_4828 = &LOGGING
 D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_States_GetLine", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4777, "pn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.D2ApplyPercent", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4778, "nnnn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.INV_GetCharStatsTxtLine", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4779, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetSkillParam4", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4780, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_NormalizeCodeTo4Chars", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4781, "vpp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_NormalizeCodeTo4Chars", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4780, "vpp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.GetSkillParam4", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4781, "nn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_LookupStringId", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4782, "np");
 D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.DATATBLS_GetCompCodeByIndex", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4783, "nn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.DataTbls.TXT_Experience_GetLineLevel", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4784, "nnn");
@@ -114,8 +114,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(4777, "D2Common.DATATBLS.DataTbls.TXT_States_GetLine", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4777, 6, "pn", "D2StatesTxt"),
     D2LUA_OV(4778, "D2Common.DATATBLS.DataTbls.D2ApplyPercent", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4778, 6, "nnnn", ""),
     D2LUA_OV(4779, "D2Common.DATATBLS.DataTbls.INV_GetCharStatsTxtLine", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4779, 6, "pn", "D2CharStatsTxt"),
-    D2LUA_OV(4780, "D2Common.DATATBLS.DataTbls.GetSkillParam4", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4780, 6, "nn", ""),
-    D2LUA_OV(4781, "D2Common.DATATBLS.DataTbls.DATATBLS_NormalizeCodeTo4Chars", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4781, 6, "vpp", "char|char"),
+    D2LUA_OV(4780, "D2Common.DATATBLS.DataTbls.DATATBLS_NormalizeCodeTo4Chars", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4780, 6, "vpp", "char|char"),
+    D2LUA_OV(4781, "D2Common.DATATBLS.DataTbls.GetSkillParam4", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4781, 6, "nn", ""),
     D2LUA_OV(4782, "D2Common.DATATBLS.DataTbls.DATATBLS_LookupStringId", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4782, 6, "np", "char"),
     D2LUA_OV(4783, "D2Common.DATATBLS.DataTbls.DATATBLS_GetCompCodeByIndex", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4783, 6, "nn", ""),
     D2LUA_OV(4784, "D2Common.DATATBLS.DataTbls.TXT_Experience_GetLineLevel", ::D2Common::DATATBLS::DataTbls::d2lua_ov_4784, 6, "nnn", ""),

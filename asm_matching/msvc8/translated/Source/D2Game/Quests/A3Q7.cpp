@@ -68,20 +68,26 @@ void __fastcall Objects_InitFn52_NatalyaStart(D2ObjectInitFnArg * pInitArg) {
 
 // A3Q7 / slot QUESTINT_TheGuardian (Mephisto). Q23_NotifyGuardianStateToPlayers(pGame, cParam): drives/broadcasts the quest's state-flag machine. While quest is active (bIsNotIntroduction) and nStateFlag<6: if cParam==0 it saves the current prev-flag and advances state to 6 (or 7 in multiplayer); else it restores the saved prev-flag. Calls QUEST_SetStateAndBroadcast with A3Q6::Q23_PlayerNotifyCompleted as the per-player notify cb. No GetQuestState/SetQuestState calls here (uses the broadcast helper instead).
 void __fastcall Q23_NotifyGuardianStateToPlayers(::SGAMEDATA * pGame, char bRestorePrevState) {
-    uint8_t nBroadcastState;
-    int32_t nPrevStateFlag;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheGuardian);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag < 6)) {
+    if (!pQuestData || !pQuestData->bIsNotIntroduction || pQuestData->nStateFlag >= 6) {
       return;
     }
-    if (bRestorePrevState != '\0') {
-      nPrevStateFlag = pQuestData->pQuestSpecificData.pA3Q6->nPrevStateFlagPrev;
+
+    D2QuestDataA3Q6Strc* pA3Q6Data = pQuestData->pQuestSpecificData.pA3Q6;
+    int32_t nPrevStateFlag;
+    if (bRestorePrevState) {
+      nPrevStateFlag = pA3Q6Data->nPrevStateFlagPrev;
     } else {
-      pQuestData->pQuestSpecificData.pA3Q6->nPrevStateFlagPrev = (uint32_t)pQuestData->nStateFlagPrev;
+      pA3Q6Data->nPrevStateFlagPrev = (uint32_t)pQuestData->nStateFlagPrev;
       nPrevStateFlag = pQuestData->pGame->nGameType != SGAMETYPE_SINGLEPLAYER ? 7 : 6;
     }
 
-    QUEST_SetStateAndBroadcast(pQuestData, nPrevStateFlag, nullptr, (::fpExecuteOnUnitFunction)A3Q6::Q23_PlayerNotifyCompleted, pQuestData->nStateFlag > 0);
+    bool bBroadcast = false;
+    if (pQuestData->nStateFlag > 0) {
+      bBroadcast = true;
+    }
+
+    QUEST_SetStateAndBroadcast(pQuestData, nPrevStateFlag, nullptr, (::fpExecuteOnUnitFunction)A3Q6::Q23_PlayerNotifyCompleted, bBroadcast);
 }
 
 // A3Q7 / slot QUESTINT_TheGuardian. Q24_HandleKhalimsWillCompletion(pGame): on the Guardian quest data, force Khalim's-Eye and Khalim's-Flail counts to 2 (mark Khalim's Will assembled), then if the orb unit exists flag it for client update (SetupUpdateFlag 1, and mode-2 update for the secondary orb ref). Cross-quest helper: pokes the Khalim's-Will item bookkeeping that gates the Mephisto fight. No quest-state transitions.
@@ -308,43 +314,31 @@ uint8_t __fastcall Q24_TimerCallback_SpawnPortals(::SGAMEDATA * pGame, D2QuestDa
     0x3
 }; D2_STATIC_GUARD(gnA3Q7ArchonState2, "D2Game::Quests::QUESTS::A3Q7::Q24_TimerCallback_SpawnPortals::gnA3Q7ArchonState2");
 
-    D2SeedStrc* pSeed;
-    D2RoomStrc* pRoom;
-    D2UnitStrc* pDVar5;
-    uint32_t uVar2;
-    POINT ptUnitPos;
-    POINT ptPortalPos;
-    ::SGAMEDATA* pGameSaved;
     D2QuestDataA3Q7Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q7;
-    if (pQuestSpecificData->bPortalsSpawned) {
-      return '\x01';
-    }
-
-    ::SGAMEDATA* pSpawnRoom = pGame;
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q24_PartyMember_SetAbleGoToAct4);
-    pQuestSpecificData->bPortalsSpawned = true;
-    pQuestSpecificData->bTimerStarted = false;
-    D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pQuestSpecificData->nDarkWandererGUID);
-    if (pUnit) {
-      uint32_t DVar1;
-      pSeed = GetQuestControlSeed(pGame);
-      DVar1 = D2_SeedRoll(pSeed);
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      D2Common::Units::GetCoords(pUnit, &ptUnitPos);
-      pGameSaved = pSpawnRoom;
-      for (uVar2 = DVar1 & 1; uVar2 < 8; uVar2++) {
-        ptPortalPos.y = ptUnitPos.y + gnA3Q7ArchonState2[uVar2 * 2 + 1];
-        ptPortalPos.x = gnA3Q7ArchonState2[uVar2 * 2] + ptUnitPos.x;
-        FindSpawnableLocation(pRoom, &ptPortalPos, 3, 0x3f11, (D2RoomStrc**)&pSpawnRoom, 0xb, 100);
-        if (pSpawnRoom) {
-          UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x83, ptPortalPos.x, ptPortalPos.y, pGameSaved, (D2RoomStrc*)pSpawnRoom, 1, 0, 0);
+    if (!pQuestSpecificData->bPortalsSpawned) {
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q24_PartyMember_SetAbleGoToAct4);
+      pQuestSpecificData->bPortalsSpawned = true;
+      pQuestSpecificData->bTimerStarted = false;
+      D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pQuestSpecificData->nDarkWandererGUID);
+      if (pUnit) {
+        uint32_t nRand = D2_SeedRoll(GetQuestControlSeed(pGame));
+        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        POINT ptUnitPos;
+        D2Common::Units::GetCoords(pUnit, &ptUnitPos);
+        for (uint32_t i = nRand & 1; i < 8; ++i) {
+          POINT ptPortalPos = ptUnitPos;
+          ptPortalPos.x += gnA3Q7ArchonState2[i * 2];
+          ptPortalPos.y += gnA3Q7ArchonState2[i * 2 + 1];
+          D2RoomStrc* pSpawnRoom;
+          FindSpawnableLocation(pRoom, &ptPortalPos, 3, 0x3f11, &pSpawnRoom, 0xb, 100);
+          if (pSpawnRoom) {
+            UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x83, ptPortalPos.x, ptPortalPos.y, pGame, pSpawnRoom, 1, 0, 0);
+          }
         }
       }
-
-      return '\x01';
     }
 
-    return '\x01';
+    return 1;
 }
 
 // Arms the portal-spawn timer once, using the A3Q7 data of quest slot

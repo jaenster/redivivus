@@ -3005,6 +3005,10 @@ int __stdcall INV_IsCurrentInventoryPage1Or2() {
 
 } // namespace D2Client::UI::ui
 
+// The shared unit getters, included beside their only users: the header's own note explains why
+// its unused statics stay out of the rest of the TU.
+#include "Source/D2Common/Units/Units.twin.inline.h"
+
 namespace D2Client::UI::Inv {
 
 // 1.14d mac: 000b43b7
@@ -3394,13 +3398,7 @@ void __stdcall INV_HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
     CurrentInventoryPage = bySavedPage;
 }
 
-// GetClassId as its callers inlined it: two returns, the value in a register of its own.
-static inline int GetClassIdInline(D2UnitStrc * pUnit) {
-    if (pUnit) {
-        return pUnit->nClassId;
-    }
-    return (int)(-1);
-}
+using ::D2Common::Units::GetClassIdInline;
 
 // 1.14d mac: 000b5ded
 static int32_t __stdcall ClickItemRight(int32_t nMouseX, int32_t nMouseY, uint8_t nPage, D2UnitStrc * pPlayer, D2InventoryStrc * pInventory) {

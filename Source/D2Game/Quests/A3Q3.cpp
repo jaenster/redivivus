@@ -9,6 +9,10 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
+
+using ::D2Common::Units::GetTypeInline;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -855,42 +859,36 @@ void __fastcall Q20_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     pA3Q3Data->bCanDropBlade = false;
 }
 
+static inline bool CanSpawnSerpentInline(D2QuestDataA3Q3Strc * pQuestSpecific) {
+    return pQuestSpecific->bSerpentLocationValid == 1 && pQuestSpecific->bSerpentArrived && !pQuestSpecific->bCanDropBlade;
+}
+
 // A3Q3 \"Khalim's Will\" — quest timer tick (installed as timer slot 7 by OBJOP_A3Q5_NihlathakPortalTrigger). When the serpent spawn is armed (bSerpentLocationValid + bSerpentArrived set, bCanDropBlade clear) and Act III exists, locates the recorded spawn room and scans adjacent rooms for any player unit; once a player is nearby, calls Q20_SpawnUniqueSerpent and installs Q20_Callback_08 as the death-drop handler. Implements lazy boss spawn on player proximity.
 // 1.14d mac: 0022fb83
 uint8_t __fastcall Q20_QuestUpdate(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
-    D2RoomStrc** pAdjacentRooms;
-    uint32_t nAdjacentCount;
-    D2UnitStrc* pRoom;
     D2QuestDataA3Q3Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA3Q3;
     pQuestSpecific->field_0x5 = 0;
-    if (!(pQuestSpecific->bSerpentLocationValid == 1 && pQuestSpecific->bSerpentArrived && !pQuestSpecific->bCanDropBlade && pGame->pAct[2])) {
-      return '\x01';
-    }
-
-    D2RoomStrc* pSpawnRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[2], pQuestSpecific->nGidbinnX, pQuestSpecific->nGidbinnY);
-    if (!pSpawnRoom) {
-      return '\x01';
-    }
-
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pSpawnRoom, &pAdjacentRooms, (int*)&nAdjacentCount);
-    uint32_t nRoomIdx = 0;
-    if (nAdjacentCount <= 0) {
-      return '\x01';
-    }
-
-    do {
-      for (pRoom = pAdjacentRooms[nRoomIdx]->pUnitList; pRoom; pRoom = pRoom->pRoomNext) {
-        if (pRoom->eUnitType == UNIT_PLAYER) {
-          Q20_SpawnUniqueSerpent(pGame, pSpawnRoom, pQuestSpecific);
-          pQuestData->sStateFunctions.fpQuestStateHandler[8] = Q20_Callback08_MonsterKilled;
-          return '\x01';
+    if (CanSpawnSerpentInline(pQuestSpecific)) {
+      if (pGame->pAct[2]) {
+        D2RoomStrc* pSpawnRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[2], pQuestSpecific->nGidbinnX, pQuestSpecific->nGidbinnY);
+        if (pSpawnRoom) {
+          D2RoomStrc** ppAdjacentRooms;
+          uint32_t nAdjacentCount;
+          D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pSpawnRoom, &ppAdjacentRooms, (int*)&nAdjacentCount);
+          for (uint32_t nRoomIdx = 0; nRoomIdx < nAdjacentCount; ++nRoomIdx) {
+            for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIdx]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
+              if (GetTypeInline(pIterUnit) == UNIT_PLAYER) {
+                Q20_SpawnUniqueSerpent(pGame, pSpawnRoom, pQuestSpecific);
+                pQuestData->sStateFunctions.fpQuestStateHandler[8] = Q20_Callback08_MonsterKilled;
+                return 1;
+              }
+            }
+          }
         }
       }
+    }
 
-      nRoomIdx++;
-    } while (nRoomIdx < nAdjacentCount);
-
-    return '\x01';
+    return 1;
 }
 
 // A3Q3 "Khalim's Will" — object init fn (#25) for the quest's interactive object. If no quest data

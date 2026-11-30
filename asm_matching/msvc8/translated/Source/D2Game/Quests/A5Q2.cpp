@@ -8,6 +8,12 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
+
+using ::D2Common::Units::GetGUIDInline;
+
+using ::D2Common::Units::GetAnimModeInline;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -391,7 +397,7 @@ BOOL __fastcall Q32_SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 int32_t __fastcall Q32_FindBarricadeGroup(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     int32_t* pPrisonerGUIDSlot;
     D2QuestDataA5Q2Strc* pA5Q2 = pQuestData->pQuestSpecificData.pA5Q2;
-    int nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    int nUnitGUID = GetGUIDInline(pUnit);
     int nBarricadeGroupIdx = 0;
     int32_t* pGroupGUIDRow = pA5Q2->anBarricadeGUIDs;
     do {
@@ -527,55 +533,57 @@ void __fastcall Q32_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q2.cpp
 // 1.14d mac: 0023b47e
 void __fastcall Q32_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel - 0x6fU <= 1 && pQuestData->bIsNotIntroduction != '\0' && pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters < 5) {
-      bool bStateFlagAdvanced;
-      bStateFlagAdvanced = false;
-      if (pQuestData->nStateFlag == 1 || pQuestData->nStateFlag == 2) {
-        QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x278);
-        bStateFlagAdvanced = true;
-      }
-      if (!pQuestData->nStateFlagPrev) {
-        pQuestData->nQuestPacketFlags = '\0';
-        QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
-        pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
-      } else if (!bStateFlagAdvanced) {
+    int32_t nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
+    switch (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel) {
+      case 0x6f:
+      case 0x70:
+        {
+          if (!pQuestData->bIsNotIntroduction || pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters >= 5) {
+            break;
+          }
+
+          bool bStateFlagAdvanced = false;
+          if (pQuestData->nStateFlag == 1 || pQuestData->nStateFlag == 2) {
+            QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x278);
+            bStateFlagAdvanced = true;
+          }
+
+          if (!pQuestData->nStateFlagPrev) {
+            pQuestData->nQuestPacketFlags = '\0';
+            QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
+            pQuestData->sStateFunctions.fpQuestStateHandler[2] = nullptr;
+          } else if (!bStateFlagAdvanced) {
+            return;
+          }
+
+          UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q32_UpdateQuestStep);
+          return;
+        }
+    }
+
+    if (nOldLevel == 0x6d) {
+      QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
+      if (pQuestData->nStateFlag != 2) {
         return;
       }
 
+      D2UnitStrc* pPlayer = pQuestArgs->pPlayer;
+      ::SGAMEDATA* pGame = pQuestArgs->pGame;
+      D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pPlayer)->pQuestRecord[pGame->nDifficulty];
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed) == 1 || D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits) == 1) {
+        return;
+      }
+
+      QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x294);
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q32_UpdateQuestStep);
-      return;
-    }
-    if (pQuestArgs->sQuestArgs.sLevelChange.nOldLevel != 0x6d) {
-      return;
-    }
+      if (pQuestData->nStateFlagPrev || !pQuestData->bIsNotIntroduction || pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters >= 5) {
+        return;
+      }
 
-    QUESTGUID_RemovePlayerFromQuest(pQuestData, pQuestArgs);
-    if (pQuestData->nStateFlag != 2) {
-      return;
+      pQuestData->nQuestPacketFlags = '\0';
+      QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
+      pQuestData->sStateFunctions.fpQuestStateHandler[2] = nullptr;
     }
-
-    ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    if (bQuestState == 1) {
-      return;
-    }
-
-    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
-    if (bQuestState == 1) {
-      return;
-    }
-
-    QUEST_SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x294);
-    UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q32_UpdateQuestStep);
-    if (!(!pQuestData->nStateFlagPrev && pQuestData->bIsNotIntroduction != '\0' && pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters < 5)) {
-      return;
-    }
-
-    pQuestData->nQuestPacketFlags = '\0';
-    QUEST_SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)Q32_NotifyQuestState, 1);
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
 }
 
 // Q32_ActiveFilter (A5Q2 Rescue on Mount Arreat) -- fpActiveFilter: should this unit be quest-active for the player?
@@ -735,26 +743,21 @@ void __fastcall Q32_InitData(D2QuestDataStrc * pQuestData) {
 // 1.14d mac: 0023bf24
 int32_t __fastcall Q32_SpawnBarricadePrisoners(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * nBarricadeObjPtr, int32_t nBarricadeGroupIdx) {
     int32_t nSpawned = 0;
-    if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0')) {
-      return nSpawned;
-    }
-
-    int nAttempt = 0;
-    do {
-      D2UnitStrc* pUnit;
-      pUnit = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, nBarricadeObjPtr->pRoom, nBarricadeObjPtr->nX, nBarricadeObjPtr->nY, 0x216, eD2MonsterAnimMode_ns::Neutral, 5, 0);
-      if (pUnit) {
-        pUnit->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
-        pQuestData->pQuestSpecificData.pA5Q2->anBarricadeGUIDs[nBarricadeGroupIdx * 5 + nSpawned] = pUnit->nUnitGUID;
-        nSpawned++;
-        QUEST_AttachToUnitByQuestId(pQuestData->pGame, pUnit, QUESTINT_RescueOnMountArreat);
-        if (nSpawned >= 5) {
-          return nSpawned;
+    if (pQuestData && pQuestData->bIsNotIntroduction) {
+      for (int nAttempt = 0; nAttempt < 0x19; ++nAttempt) {
+        D2UnitStrc* pUnit = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, nBarricadeObjPtr->pRoom, nBarricadeObjPtr->nX, nBarricadeObjPtr->nY, 0x216, eD2MonsterAnimMode_ns::Neutral, 5, 0);
+        if (pUnit) {
+          pUnit->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
+          D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
+          pA5Q2Data->anBarricadeGUIDs[nBarricadeGroupIdx * 5 + nSpawned] = GetGUIDInline(pUnit);
+          ++nSpawned;
+          QUEST_AttachToUnitByQuestId(pQuestData->pGame, pUnit, QUESTINT_RescueOnMountArreat);
+          if (nSpawned >= 5) {
+            break;
+          }
         }
       }
-
-      nAttempt++;
-    } while (nAttempt < 0x19);
+    }
 
     return nSpawned;
 }
@@ -1089,69 +1092,37 @@ int32_t __fastcall Q32_GetRemainingPrisonersCount(D2QuestDataStrc * pQuestData) 
 // (SetEvent +0x19 frames) until the prisoner reaches the portal. No QuestRecord access.
 // 1.14d mac: 0023ca14
 void __fastcall Q32_PrisonerTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
-    eD2MonsterAnimMode eAnimMode;
-    int nUnitGUID;
-    int32_t nNewAnimMode;
-    if (!pUnit) {
-      nUnitGUID = -1;
-    } else {
-      nUnitGUID = pUnit->nUnitGUID;
-    }
-
-    D2QuestDataA5Q2Strc* pA5Q2Data;
-    pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
-    int nPrisonerGroupIdx;
-    nPrisonerGroupIdx = 0;
-    for (; nPrisonerGroupIdx < (int)(sizeof(pA5Q2Data->anBarricadePortalGUID) / sizeof(pA5Q2Data->anBarricadePortalGUID[0])); nPrisonerGroupIdx++) {
+    int nUnitGUID = GetGUIDInline(pUnit);
+    int nPrisonerGroupIdx = 0;
+    D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
+    for (; nPrisonerGroupIdx < 3; ++nPrisonerGroupIdx) {
       if (nUnitGUID == pA5Q2Data->anBarricadePortalGUID[nPrisonerGroupIdx]) {
-        break;
+        switch (GetAnimModeInline(pUnit)) {
+          case eD2MonsterAnimMode_ns::Neutral:
+            D2Common::Units::ChangeAnimMode(pUnit, Walk);
+            break;
+          case Walk:
+            if (pA5Q2Data->abGroupWussiesKilled[nPrisonerGroupIdx] == 1) {
+              pA5Q2Data->anPrisonerTimerCount[nPrisonerGroupIdx]++;
+            }
+
+            if (pA5Q2Data->anPrisonerTimerCount[nPrisonerGroupIdx] > 5) {
+              pA5Q2Data->abPrisonerArrivedAtPortal[nPrisonerGroupIdx] = 1;
+            }
+
+            if (pA5Q2Data->abPrisonerArrivedAtPortal[nPrisonerGroupIdx]) {
+              D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::GetHit);
+            }
+            break;
+          case eD2MonsterAnimMode_ns::GetHit:
+            D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::Attack1);
+            break;
+        }
+
+        GAME::Event::SetEvent(pQuestData->pGame, pUnit, 7, pQuestData->pGame->dwGameFrame + 0x19, 0, 0);
+        return;
       }
     }
-    if (nPrisonerGroupIdx >= 3) {
-      return;
-    }
-
-    if (!pUnit) {
-      eAnimMode = Death;
-    } else {
-      eAnimMode = pUnit->eAnimMode.ePlayerMode;
-    }
-
-    switch (eAnimMode) {
-      case eD2MonsterAnimMode_ns::Neutral:
-        {
-          nNewAnimMode = 2;
-          break;
-        }
-      case Walk:
-        {
-          if (pA5Q2Data->abGroupWussiesKilled[nPrisonerGroupIdx] == 1) {
-            pA5Q2Data->anPrisonerTimerCount[nPrisonerGroupIdx]++;
-          }
-          if (pA5Q2Data->anPrisonerTimerCount[nPrisonerGroupIdx] > 5) {
-            pA5Q2Data->abPrisonerArrivedAtPortal[nPrisonerGroupIdx] = 1;
-          }
-          if (!pA5Q2Data->abPrisonerArrivedAtPortal[nPrisonerGroupIdx]) {
-            goto rearm_timer;
-          }
-
-          nNewAnimMode = 3;
-          break;
-        }
-      default:
-        {
-          goto rearm_timer;
-        }
-      case eD2MonsterAnimMode_ns::GetHit:
-        {
-          nNewAnimMode = 4;
-          break;
-        }
-    }
-
-    D2Common::Units::ChangeAnimMode(pUnit, nNewAnimMode);
-    rearm_timer:
-    GAME::Event::SetEvent(pQuestData->pGame, pUnit, 7, pQuestData->pGame->dwGameFrame + 0x19, 0, 0);
 }
 
 // Q32_FindBarricadePortal (A5Q2 Rescue on Mount Arreat) -- lookup, no quest-state.
