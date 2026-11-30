@@ -408,7 +408,7 @@
       ]
     },
     {
-      "name": "Destructor",
+      "name": "~TSHashTable<>",
       "address": "00450210",
       "lines": [
         {
@@ -698,7 +698,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "00450550",
       "lines": [
         {
@@ -803,7 +803,7 @@
       "dh": "7afee936"
     },
     {
-      "name": "Constructor",
+      "name": "TSHashTable<>",
       "address": "004506b0",
       "lines": [
         {
@@ -826,7 +826,7 @@
       "dh": "78bc022f"
     },
     {
-      "name": "Destructor",
+      "name": "~TSHashTableReuse<>",
       "address": "00450760",
       "lines": [
         {

@@ -143,7 +143,7 @@ template<> __attribute__((noinline)) inline void TSHashTable<StringEntryNode, HA
 
 template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Delete(::StringEntryNode * pNode) {
     this->Unlink(pNode);
-    this->pVtable->InternalDelete(this, pNode);
+    this->InternalDelete(pNode);
 }
 
 template<> TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::CopyConstructor(TSExplicitList<::StringEntryNode, -572662307>* pSource) {
@@ -226,7 +226,7 @@ template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalClear(int32_
             pLink->m_next = 0;
           }
         } else {
-          this->pVtable->InternalDelete(this, pNode);
+          this->InternalDelete(pNode);
         }
       }
     }

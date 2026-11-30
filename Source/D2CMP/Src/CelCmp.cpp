@@ -2574,7 +2574,7 @@ void __stdcall CELCMP_FreeCachedCelFrame(uint32_t dwHashVal) {
 
     pHashEntry->m_frames.Clear();
     gCelCmpCacheHandler.Unlink(pHashEntry);
-    gCelCmpCacheHandler.pVtable->InternalDelete(&gCelCmpCacheHandler, pHashEntry);
+    gCelCmpCacheHandler.InternalDelete(pHashEntry);
     if (!bLockAcquired) {
       return;
     }
@@ -2695,19 +2695,7 @@ _EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca286(EHExceptionRecord * pException
     return ExceptionContinueSearch;
 }
 
-void StaticInit_gCelCmpCacheHandler() {
-    gCelCmpCacheHandler.TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>::Constructor();
-    gCelCmpCacheHandler.nSequence = ~(uint32_t)(uintptr_t)&gCelCmpCacheHandler & 0xfffffff;
-    gCelCmpCacheHandler.bWrapped = 0;
-    gCelCmpCacheHandler.pVtable = (TSHashTable<::CELLIST, HASHKEY_NONE>::Vtable*)(void*)TSExportTableSync<::CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::vftable;
-    InitializeCriticalSection(&gCelCmpCacheHandler.tSync.m_critsect);
-    atexit(StaticFini_gCelCmpCacheHandler);
-}
-
-void StaticFini_gCelCmpCacheHandler() {
-    DeleteCriticalSection(&gCelCmpCacheHandler.tSync.m_critsect);
-    gCelCmpCacheHandler.TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>::Destructor();
-}
+TSExportTableSync<::CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0> gCelCmpCacheHandler; D2_GLOBAL_GUARD(gCelCmpCacheHandler, "D2CMP::SRC::CelCmp::gCelCmpCacheHandler");
 
 static void * keep_0060b140 = (0 ? (BITSTREAM_InitWriter(*(uint32_t * *)0, *(int32_t *)0, *(D2CodecBitStateStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0060b160 = (0 ? (BITSTREAM_CopyState(*(D2CodecBitStateStrc * *)0, *(D2CodecBitStateStrc * *)0), (void *)0) : (void *)0);

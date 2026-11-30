@@ -38,4 +38,3 @@ template<> uint32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::ComputeSlot(uint
 
 // Static data members
 
-template<> void * TSHashTable<StringEntryNode, HASHKEY_STRI>::vftable[4] = { (void*)&TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalDelete, (void*)&TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalNew, (void*)&TSHashTable<StringEntryNode, HASHKEY_STRI>::ScalarDeletingDestructor, (void*)&TSHashTable<StringEntryNode, HASHKEY_STRI>::Destroy };

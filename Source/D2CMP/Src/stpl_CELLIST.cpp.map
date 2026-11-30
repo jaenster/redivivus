@@ -1054,7 +1054,7 @@
       "dh": "2353b50b"
     },
     {
-      "name": "Constructor",
+      "name": "TSHashTable<>",
       "address": "00603bd0",
       "lines": [
         {
@@ -1121,7 +1121,7 @@
       "dh": "1faaedd7"
     },
     {
-      "name": "Constructor",
+      "name": "TSHashTableReuse<>",
       "address": "00603e70",
       "lines": [
         {

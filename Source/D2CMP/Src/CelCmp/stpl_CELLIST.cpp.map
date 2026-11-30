@@ -491,7 +491,7 @@
       ]
     },
     {
-      "name": "Destructor",
+      "name": "~TSHashTable<>",
       "address": "00603460",
       "lines": [
         {
@@ -699,7 +699,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "006037b0",
       "lines": [
         {
@@ -1064,7 +1064,7 @@
       ]
     },
     {
-      "name": "Destructor",
+      "name": "~TSHashTableReuse<>",
       "address": "00604640",
       "lines": [
         {
@@ -1115,7 +1115,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "00604700",
       "lines": [
         {
@@ -1146,7 +1146,7 @@
       ]
     },
     {
-      "name": "Constructor",
+      "name": "TSExportTableSimple<>",
       "address": "00604730",
       "lines": [
         {
@@ -1226,7 +1226,7 @@
       "dh": "9ca3208a"
     },
     {
-      "name": "Constructor",
+      "name": "TSExportTableSync<>",
       "address": "00604810",
       "lines": [
         {
@@ -1271,7 +1271,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "00604870",
       "lines": [
         {
@@ -1302,7 +1302,7 @@
       ]
     },
     {
-      "name": "Destructor",
+      "name": "~TSExportTableSync<>",
       "address": "006048a0",
       "lines": [
         {
@@ -1353,7 +1353,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "00604900",
       "lines": [
         {

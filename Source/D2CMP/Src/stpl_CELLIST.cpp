@@ -338,7 +338,7 @@ void __thiscall UnlinkNode_Unreferenced(TSExplicitList<::CELLIST, -572662307>* p
 
 template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Delete(::CELLIST * pNode) {
     this->Unlink(pNode);
-    this->pVtable->InternalDelete(this, pNode);
+    this->InternalDelete(pNode);
 }
 
 template<> __attribute__((noinline)) inline void TSExplicitList<CELLIST, -572662307>::UnlinkAll() {
@@ -423,7 +423,7 @@ template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LINKEDLIST_Unlin
 
 template<> void TSExportTableSimple<CELLIST, HCELLIST__*, 0>::Delete(::CELLIST * pNode) {
     this->Unlink(pNode);
-    this->pVtable->InternalDelete(this, pNode);
+    this->InternalDelete(pNode);
 }
 
 // 1.14d mac: 0012c3fc TSHashTable<CELLIST, HASHKEY_NONE>::InternalClear
@@ -448,7 +448,7 @@ template<> void TSHashTable<CELLIST, HASHKEY_NONE>::InternalClear(int32_t bUnlin
             pLink->m_next = 0;
           }
         } else {
-          this->pVtable->InternalDelete(this, pNode);
+          this->InternalDelete(pNode);
         }
       }
     }
@@ -512,7 +512,7 @@ template<> void TSExplicitList<CELLIST, -572662307>::Unreferenced_00602950() {
 
 template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::DeleteUnlock(::CELLIST * pNode, int32_t nLockedHandle) {
     this->Unlink(pNode);
-    this->pVtable->InternalDelete(this, pNode);
+    this->InternalDelete(pNode);
     if (!nLockedHandle) {
       return;
     }
@@ -547,18 +547,9 @@ template<> __attribute__((noinline)) inline void TSExplicitList<TSHashObjectChun
     }
 }
 
-template<> __attribute__((noinline)) inline TSHashTable<::CELLIST, HASHKEY_NONE>* TSHashTable<CELLIST, HASHKEY_NONE>::Constructor() {
-    this->pVtable = (TSHashTable<::CELLIST, HASHKEY_NONE>::Vtable*)(void*)TSHashTable<::CELLIST, HASHKEY_NONE>::vftable;
+template<> __attribute__((noinline)) inline TSHashTable<CELLIST, HASHKEY_NONE>::TSHashTable() {
     TSExplicitList<::CELLIST, -572662307>* pBucketSlot = &this->tFullList;
-    this->tFullList.m_terminator.m_next = 0;
-    TSLink<::CELLIST>* pvSentinel = &this->tFullList.m_terminator;
-    pvSentinel->m_prevlink = pvSentinel;
-    pBucketSlot->m_linkoffset = -0x22222223;
-    this->tFullList.m_terminator.m_next = ~(uintptr_t)pvSentinel;
-    this->tSlotListArray.m_alloc = 0;
-    this->tSlotListArray.m_count = 0;
-    this->tSlotListArray.m_data = 0;
-    this->tSlotListArray.m_chunk = 0;
+    TSLink<::CELLIST>* pvSentinel;
     this->nFullnessIndicator = 0;
     if (pBucketSlot->m_linkoffset != offsetof(::CELLIST, m_linktofull)) {
       pBucketSlot->UnlinkAll();
@@ -583,8 +574,6 @@ template<> __attribute__((noinline)) inline TSHashTable<::CELLIST, HASHKEY_NONE>
 
       nBucketIdx++;
     } while (nBucketIdx <= this->nSlotMask);
-
-    return this;
 }
 
 // Rehash all CelList entries into a doubled bucket array
@@ -712,20 +701,9 @@ template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDestroy() {
     this->tReuseList.Clear();
 }
 
-template<> TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Constructor() {
-    this->TSHashTable<::CELLIST, HASHKEY_NONE>::Constructor();
-    this->pVtable = (TSHashTable<::CELLIST, HASHKEY_NONE>::Vtable*)(void*)TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>::vftable;
+template<> TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::TSHashTableReuse() {
     TSExplicitList<::CELLIST, -572662307>* this_00 = &this->tReuseList;
-    this->tReuseList.m_terminator.m_next = 0;
-    TSLink<::CELLIST>* pTVar1 = &this->tReuseList.m_terminator;
-    pTVar1->m_prevlink = pTVar1;
-    this->tReuseList.m_terminator.m_next = ~(uintptr_t)pTVar1;
-    this_00->m_linkoffset = -0x22222223;
-    this->tChunkList.m_terminator.m_next = 0;
-    TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar2 = &this->tChunkList.m_terminator;
-    pTVar2->m_prevlink = pTVar2;
-    this->tChunkList.m_linkoffset = offsetof(CELLISTCHUNK, m_link);
-    this->tChunkList.m_terminator.m_next = ~(uintptr_t)pTVar2;
+    TSLink<::CELLIST>* pTVar1;
     this->nChunkSize = 0x10;
     if (this_00->m_linkoffset != offsetof(::CELLIST, m_linktoslot)) {
       this_00->UnlinkAll();
@@ -734,8 +712,6 @@ template<> TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* TSHashTableReuse<CELLIS
       this_00->m_linkoffset = offsetof(::CELLIST, m_linktoslot);
       this->tReuseList.m_terminator.m_next = ~(uintptr_t)pTVar1;
     }
-
-    return this;
 }
 
 template<> uint8_t TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Unreferenced_00603ed0() {
@@ -836,12 +812,4 @@ template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Li
     }
 }
 
-// Static data members
 
-template<> void * TSHashTable<CELLIST, HASHKEY_NONE>::vftable[4] = { (void*)&TSHashTable<CELLIST, HASHKEY_NONE>::InternalDelete, (void*)&TSHashTable<CELLIST, HASHKEY_NONE>::InternalNew, (void*)&TSHashTable<CELLIST, HASHKEY_NONE>::ScalarDeletingDestructor, (void*)&TSHashTable<CELLIST, HASHKEY_NONE>::Destroy };
-
-template<> void * TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::vftable[4] = { (void*)&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDelete, (void*)&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalNew, (void*)&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::ScalarDeletingDestructor, (void*)&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Destroy };
-
-template<> void * TSExportTableSimple<CELLIST, HCELLIST__*, 0>::vftable[4] = { (void*)&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDelete, (void*)&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalNew, (void*)&TSExportTableSimple<CELLIST, HCELLIST__*, 0>::ScalarDeletingDestructor, (void*)&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Destroy };
-
-template<> void * TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::vftable[4] = { (void*)&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDelete, (void*)&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalNew, (void*)&TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::ScalarDeletingDestructor, (void*)&TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Destroy };

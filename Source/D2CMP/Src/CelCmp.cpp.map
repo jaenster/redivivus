@@ -1552,7 +1552,7 @@
       ]
     },
     {
-      "name": "StaticInit_gCelCmpCacheHandler",
+      "name": "operator?",
       "address": "006cafc0",
       "lines": [
         {
@@ -1560,7 +1560,7 @@
           "address": "006cafc0"
         }
       ],
-      "namespace": "D2CMP::SRC::CelCmp",
+      "namespace": "D2CMP::SRC::CelCmp::__EgCelCmpCacheHandler",
       "calledFunctions": [
         "StaticInit_gCelCmpCacheHandler",
         "Constructor",
@@ -1569,7 +1569,7 @@
       "dh": "f4d779bf"
     },
     {
-      "name": "StaticFini_gCelCmpCacheHandler",
+      "name": "operator?",
       "address": "006cb4c0",
       "lines": [
         {
@@ -1577,7 +1577,7 @@
           "address": "006cb4c0"
         }
       ],
-      "namespace": "D2CMP::SRC::CelCmp",
+      "namespace": "D2CMP::SRC::CelCmp::__FgCelCmpCacheHandler",
       "calledFunctions": [
         "StaticFini_gCelCmpCacheHandler",
         "Destructor"
