@@ -53,7 +53,13 @@ lib/pkgconfig/redivivus_server.pc
 ```
 
 The shared library exports the `rd_*` functions and nothing else; libstdc++ is linked into it.
-On Linux and macOS it needs SDL3 (the Win32 layer links it; the server never opens a window).
+The server is headless on every platform: no SDL, no display, input or audio library, at build
+or run time. On Linux the library needs libc, libm and libgcc_s, and d2host libc, libm,
+libstdc++ and libgcc_s, as Ubuntu 24.04 or Debian 13 has them, so it runs in a slim container
+(`debian:trixie-slim`, `gcr.io/distroless/cc-debian13`) with the MPQs mounted and `D2_MPQ_DIR`
+pointing at them. On macOS it needs only the system's libc++ and libSystem; on Windows the DLL
+and d2host.exe have the C and C++ runtimes linked in.
+
 The static library is the library's units as one object plus every module of the engine, in
 one archive; the engine's names stay global in it, so prefer the shared library when the
 host has names of its own that could collide. Link the static one with the C++ runtime:
