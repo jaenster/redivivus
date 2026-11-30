@@ -689,7 +689,7 @@ set(D2_MODULE_D2Game_UNITS
     Source/D2Game/Game/Event/Dispatch/Monster.cpp  # 005a7ef0, 1 run
     Source/D2Game/Missiles/MissilesMode/SrvDoFunc.cpp  # 005a8730, 1 run
     Source/D2Game/Missiles/MissilesMode.cpp  # 005a88e0, 3 runs
-    Source/D2Game/Monster/Ai/AI.cpp  # 005b0bd0, 11 runs
+    Source/D2Game/Monster/Ai/AiThink.cpp  # 005b0bd0, 1 run
     Source/D2Game/Game/Targets.cpp  # 005b1880, 1 run
     Source/D2Game/Monster/Create.cpp  # 005b1bc0, 2 runs
     Source/D2Game/Quests/Quests/A4Q0.cpp  # 005b36a0, 1 run
@@ -718,8 +718,16 @@ set(D2_MODULE_D2Game_UNITS
     Source/D2Game/Skills/SkillAss.cpp  # 005d30a0, 2 runs
     Source/D2Game/Skills/SkillBar.cpp  # 005d7ea0, 1 run
     Source/D2Game/Skills/SkillAma.cpp  # 005da8b0, 1 run
+    Source/D2Game/Monster/Ai/AiUtil.cpp  # 005dc380, 1 run
+    Source/D2Game/Monster/Ai/AiTactics.cpp  # 005dde50, 1 run
     Source/D2Game/Monster/Ai/BloodRaven.cpp  # 005df680, 1 run
+    Source/D2Game/Monster/Ai/ObjEval.cpp  # 005df990, 1 run
+    Source/D2Game/Monster/Ai/QuestsFX.cpp  # 005dfbf0, 1 run
+    Source/D2Game/Monster/Ai/AiThink4.cpp  # 005e0160, 1 run
     Source/D2Game/Monster/Ai/Baal.cpp  # 005ef5e0, 2 runs
+    Source/D2Game/Monster/Ai/AI.cpp  # 005efb80, 1 run
+    Source/D2Game/Monster/Ai/AiTailA.cpp  # 005fd350, 1 run
+    Source/D2Game/Monster/Ai/AiTailB.cpp  # 005fd850, 1 run
     Source/D2Game/Seed.cpp  # no function
 )
 

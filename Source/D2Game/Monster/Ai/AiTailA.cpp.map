@@ -1,0 +1,149 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/D2Game/Monster/Ai/AiTailA.cpp",
+  "functions": [
+    {
+      "name": "MONSTERAI_CanSpawnMonsterAt",
+      "address": "005fd350",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005fd350"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CanSpawnMonsterAt",
+        "DRLGROOM_FindBetterNearbyRoom",
+        "CheckCollision_BlockAll_Width"
+      ],
+      "usedTypes": [
+        "D2RoomStrc",
+        "eCollisionFlags",
+        "int32_t"
+      ],
+      "dh": "cedf774f",
+      "paramStorage": [
+        [
+          "nMonsterClassId",
+          "ECX:4"
+        ],
+        [
+          "pRoom",
+          "EDX:4"
+        ],
+        [
+          "nX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nY",
+          "Stack[0x8]:4"
+        ],
+        [
+          "bAllowSpecialCase",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_ValidateSkillAtPosition",
+      "address": "005fd470",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005fd470"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_ValidateSkillAtPosition",
+        "CheckIfMonsterIsDead",
+        "GetXPosFromDynamicPathUnit",
+        "GetYPosFromDynamicPathUnit",
+        "GetUnitSizeX",
+        "UNITS_GetRoom",
+        "GetFreeCoordinates_WithNeighboorRooms",
+        "DRLGROOM_IsRoomInTown",
+        "PATH_GetUnitCollisionPattern",
+        "CheckCollision_BlockPlayer_Type",
+        "SKILLS_HasLineOfSight",
+        "MONSTER_SpawnPredefinedAtUnit",
+        "DRLGROOM_FindBetterNearbyRoom"
+      ],
+      "usedTypes": [
+        "D2RoomStrc",
+        "D2SkillsTxt",
+        "D2UnitStrc",
+        "POINT",
+        "SGAMEDATA",
+        "eD2CollisionShapeType",
+        "int32_t",
+        "uint16_t",
+        "uint32_t"
+      ],
+      "dh": "c2439525",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nSkillId",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pTargetUnit",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nCastX",
+          "Stack[0xc]:4"
+        ],
+        [
+          "nCastY",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_GetResurrectMode",
+      "address": "005fd7b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005fd7b0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_GetResurrectMode",
+        "SKILLS_GetSkillByEnum",
+        "SetCurrentSkill"
+      ],
+      "usedTypes": [
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "int32_t",
+        "uint16_t",
+        "uint32_t"
+      ],
+      "dh": "b376baad",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "bUseResurrectConfig",
+          "EDX:4"
+        ]
+      ]
+    }
+  ]
+}

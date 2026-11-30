@@ -1,0 +1,7313 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/D2Game/Monster/Ai/AiThink4.cpp",
+  "functions": [
+    {
+      "name": "AI_Fn1_InvisoSpawner",
+      "address": "005e0160",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e0160"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_InvisoSpawner",
+        "MONSTERAI_CommandSkillAtPosition",
+        "UNITS_GetRoom",
+        "GetMonsterBaseId",
+        "SPAWN_FindRandomPositionForMonster",
+        "SpawnMonsterAtRoomPos",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "38fb280a",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_MosquitoNest",
+      "address": "005e0260",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e0260"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "PlanNextAiMove",
+        "AI_Fn1_MosquitoNest",
+        "MONSTERAI_CommandSkillAtPosition",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "UNITS_GetRoom",
+        "MONSTERAI_CanSpawnMonsterAt",
+        "SERVER_UNIT_CastSkill"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "5baec543",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn0_BoneWall",
+      "address": "005e0390",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e0390"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn0_BoneWall"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "9e1f0351",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_BoneWall",
+      "address": "005e0400",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e0400"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_BoneWall",
+        "MONSTERAI_CommandSkillAtPosition",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "0d06ce43",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_FindAlliedMonsterToHeal",
+      "address": "005e0430",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e0430"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_FindAlliedMonsterToHeal",
+        "CheckIfMonsterIsDead",
+        "IsAllyOf",
+        "STATSEX_GetAlignment",
+        "GetDistanceBetween",
+        "GetCurrentLifePercentage"
+      ],
+      "usedTypes": [
+        "D2AiAllyHealScanStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "266deaee",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pMonsterCandidate",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pScan",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_HighPriest",
+      "address": "005e0490",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e0490"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_HighPriest",
+        "WalkTowardsUnitOffset",
+        "AI_ChangeModeAndTargetUnit",
+        "UNIT_GetModuloFromSeed",
+        "ForEach",
+        "SERVER_UNIT_CastSkill",
+        "RNG_GetRandomInRange",
+        "GetXPosFromDynamicPathUnit",
+        "GetYPosFromDynamicPathUnit",
+        "GetMissleById",
+        "SetCombatStateAndApproachTarget",
+        "MONSTERAI_CommandWalkToUnitMinStep",
+        "PlanNextAiMove",
+        "WalkRandomOffset",
+        "MONSTERAI_CommandWalkToUnit"
+      ],
+      "usedTypes": [
+        "D2AiAllyHealScanStrc",
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MissilesTxt",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "4ca4f4b6",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_DesertTurret",
+      "address": "005e0980",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e0980"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_DesertTurret",
+        "SERVER_UNIT_CastSkill",
+        "PlanNextAiMove",
+        "GetXPos",
+        "GetYPos",
+        "GetDirectionToCoords",
+        "MONSTERS_GetGfxOffsetTable2",
+        "SetTargetUnitForDynamicUnit",
+        "AI_Monster_ValidateSkillAtPosition",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "SetSP1"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "e32878b5",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_Megademon",
+      "address": "005e0c80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e0c80"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_Megademon",
+        "GetSkillByIdAndOwner",
+        "GetSkillLevel",
+        "UNIT_GetUnitState",
+        "UNIT_GetModuloFromSeed",
+        "SERVER_UNIT_CastSkill",
+        "SetState",
+        "PlanNextAiMove",
+        "SetCombatStateAndApproachTarget",
+        "AI_ChangeModeAndTargetUnit",
+        "MONSTERAI_CommandWalkToUnit"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "b2879085",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_ArcaneTower",
+      "address": "005e0f60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e0f60"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_ArcaneTower",
+        "PlanNextAiMove",
+        "SERVER_UNIT_CastSkill",
+        "AI_ChangeModeAndTargetUnit"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "9468fefa",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_PantherJavelin",
+      "address": "005e1080",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e1080"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_PantherJavelin",
+        "FindTargetAndDistance",
+        "WalkTowardsUnitOffset",
+        "WalkRandomOffsetAroundUnit",
+        "ForEach",
+        "MONSTERAI_CommandWalkToUnit",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2MonsterAiParameterStruct",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "55df6564",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_FetishBlowgun",
+      "address": "005e1250",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e1250"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_FetishBlowgun",
+        "GetAiCmd",
+        "FindUnitFromTable",
+        "AI_ChangeModeAndTargetUnit",
+        "FreeAi",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_CommandWalkToUnit",
+        "WalkRandomOffsetAroundUnit",
+        "FindTargetAndDistance",
+        "SetCombatStateAndApproachTarget",
+        "PlanNextAiMove",
+        "WalkTowardsUnitOffset",
+        "UNIT_GetModuloFromSeed"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "32219897",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_ReanimatedHorde",
+      "address": "005e1540",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e1540"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_ReanimatedHorde",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove",
+        "TestIfMonsterCanHitTarget",
+        "UNIT_GetModuloFromSeed",
+        "SERVER_UNIT_CastSkill",
+        "MONSTERAI_CommandWalkToUnit",
+        "MONSTERAI_CommandWalkToDistance"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "55e573ab",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_FindUnassignedImpInRange",
+      "address": "005e1720",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e1720"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_FindUnassignedImpInRange",
+        "CheckIfMonsterIsDead",
+        "TXT_MonStats_GetBaseId",
+        "IsAllyOf",
+        "STATSEX_GetAlignment",
+        "GetOwnerUnit",
+        "GetAiGeneral",
+        "GetDistanceBetween"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "779691dd",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pCandidate",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pBestDist",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_UpdateClosestTarget",
+      "address": "005e17e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e17e0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_UpdateClosestTarget",
+        "GetGamePointer",
+        "FindUnitFromTable",
+        "GetDistanceBetween"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "d1ad599e",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "pCandidate",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_SiegeTower",
+      "address": "005e1860",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e1860"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_SiegeTower",
+        "GetOwnerUnit",
+        "CheckForModeZeroDeath",
+        "ForEach",
+        "MONSTERAI_UpdateClosestTarget",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2MonsterAiParameterStruct",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "20d0f74f",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_SiegeBeast",
+      "address": "005e1900",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e1900"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_SiegeBeast",
+        "GetOwnerUnit",
+        "CheckIfMonsterIsDead",
+        "STATSEX_GetAlignment",
+        "ForEach",
+        "MONSTERAI_UpdateClosestTarget",
+        "SERVER_UNIT_CastSkill",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove",
+        "GetSkillParam4",
+        "UNIT_GetModuloFromSeed",
+        "TestIfMonsterCanHitTarget",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_CommandWalkToDistance"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2MonsterAiParameterStruct",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "5541f516",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_Minion",
+      "address": "005e1b60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e1b60"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_Minion",
+        "GetAiCmd",
+        "FindUnitFromTable",
+        "CheckForModeZeroDeath",
+        "GetCollisionDistance",
+        "IsInMeleeRange",
+        "FreeAi",
+        "PlanNextAiMove",
+        "MONSTERAI_CommandWalkToUnit",
+        "AI_ChangeModeAndTargetUnit"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2MonsterAiCmdStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "d3b073ed",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_SuicideMinion",
+      "address": "005e1d30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e1d30"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_SuicideMinion",
+        "MONSTERAI_CommandWalkToUnit",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "ff9b0f34",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_Succubus",
+      "address": "005e1e00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e1e00"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_Succubus",
+        "GetStatsByFlags",
+        "GetCurrentLifePercentage",
+        "SERVER_UNIT_CastSkill",
+        "STATLIST_GetMaxLifeFromUnit",
+        "STATLIST_GetMaxManaFromUnit",
+        "PlanNextAiMove",
+        "AI_ChangeModeAndTargetUnit",
+        "FindTargetAndDistance",
+        "UNIT_GetModuloFromSeed",
+        "MONSTERAI_CommandWalkToUnit"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2StatListExStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "0708d49a",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_SuccubusWitch",
+      "address": "005e2120",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e2120"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_SuccubusWitch",
+        "GetStatsByFlags",
+        "GetCurrentLifePercentage",
+        "SERVER_UNIT_CastSkill",
+        "STATLIST_GetMaxLifeFromUnit",
+        "STATLIST_GetMaxManaFromUnit",
+        "FindTargetAndDistance",
+        "UNIT_GetModuloFromSeed",
+        "WalkTowardsUnitOffset",
+        "AI_ChangeModeAndTargetUnit",
+        "MONSTERAI_CommandWalkToUnit",
+        "SetCombatStateAndApproachTarget",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2StatListExStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "323789ea",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "HirelingRandomMoveCheck",
+      "address": "005e2610",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e2610"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "HirelingRandomMoveCheck",
+        "MONSTERAI_CommandWalkToUnit",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "3ead825f",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Overseer_FindMinionCallback",
+      "address": "005e26d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e26d0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Overseer_FindMinionCallback",
+        "TXT_MonStats_GetBaseId",
+        "CheckIfMonsterIsDead",
+        "UNITS_CheckIfCanAttackTarget",
+        "UNIT_GetUnitState",
+        "GetDistanceBetween",
+        "GetCurrentLifePercentage",
+        "CheckMonsterType"
+      ],
+      "usedTypes": [
+        "D2AiMinionHealScanStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "f8e4fd09",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pCandidate",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pScan",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_Overseer",
+      "address": "005e27a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e27a0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "Q31_OnOverseerDeath",
+        "AI_Fn1_Overseer",
+        "MONSTERAI_GetAliveKillerUnit",
+        "MONSTERAI_IsMonsterAttacking",
+        "MONSTERAI_HasSkillInSlots",
+        "SERVER_UNIT_CastSkill",
+        "AI_ChangeModeAndTargetUnit",
+        "ForEach",
+        "STATSEX_GetAlignment",
+        "WalkTowardsUnitOffset",
+        "UNIT_GetModuloFromSeed",
+        "SetCombatStateAndApproachTarget",
+        "PlanNextAiMove",
+        "MONSTERAI_CommandWalkToUnit"
+      ],
+      "usedTypes": [
+        "D2AiMinionHealScanStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "74abe96c",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_MinionSpawner_CountMinionsCallback",
+      "address": "005e2b70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e2b70"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_MinionSpawner_CountMinionsCallback",
+        "CheckIfMonsterIsDead",
+        "TXT_MonStats_GetBaseId",
+        "STATSEX_GetAlignment"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "b0ee20c4",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pMonsterCandidate",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pCounter",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_MinionSpawner",
+      "address": "005e2bd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e2bd0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_MinionSpawner",
+        "PlanNextAiMove",
+        "ForEach",
+        "SERVER_UNIT_CastSkill"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2MonsterAiParameterStruct",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint8_t"
+      ],
+      "dh": "f132b7e2",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn0_SpecialMounting",
+      "address": "005e2cd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e2cd0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn0_SpecialMounting",
+        "GetSkillByIdAndOwner"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2SeedStrc",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "9fca2771",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_SpecialMounting",
+      "address": "005e2d80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e2d80"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_SpecialMounting",
+        "GetOwnerUnit",
+        "UNIT_GetUnitState",
+        "AttachCorrectAiFunctionToMonster",
+        "PlanNextAiMove",
+        "MONSTERAI_CastSkillAtRandomOffset",
+        "CheckForModeZeroDeath",
+        "STATSEX_GetAlignment",
+        "UNIT_GetModuloFromSeed",
+        "GetXPosFromDynamicPathUnit",
+        "GetYPosFromDynamicPathUnit",
+        "SERVER_UNIT_CastSkill",
+        "AI_ChangeModeAndTargetUnit"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "c1eec9fe",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn0_Imp",
+      "address": "005e2fd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e2fd0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn0_Imp"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "56839705",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Imp",
+      "address": "005e2ff0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e2ff0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Imp",
+        "STATSEX_GetAlignment",
+        "FindUnitFromTable",
+        "CheckForModeZeroDeath",
+        "GetOwnerUnit",
+        "GetDistanceBetween",
+        "MONSTERAI_CommandWalkToUnit",
+        "SERVER_UNIT_CastSkill",
+        "thunk_GetCurrentLifePercentage",
+        "MONSTERAI_CastSkillAtRandomOffset",
+        "WalkTowardsUnitOffset",
+        "FindTargetAndDistance",
+        "UNIT_GetModuloFromSeed",
+        "MONSTERAI_CommandWalkToUnitMinStep",
+        "PlanNextAiMove",
+        "WalkRandomOffset"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "76739597",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Catapult",
+      "address": "005e34c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e34c0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Catapult",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "f9aadb89",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_FrozenHorror",
+      "address": "005e3530",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e3530"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_FrozenHorror",
+        "SKILLS_GetSkillByEnum",
+        "GetSkillLevel",
+        "UNIT_GetUnitState",
+        "SERVER_UNIT_CastSkill",
+        "SetState",
+        "MONSTERAI_WalkToUnit",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "5bfe02d3",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_BloodLord",
+      "address": "005e36f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e36f0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_BloodLord",
+        "MONSTERAI_WalkToUnit",
+        "PlanNextAiMove",
+        "SERVER_UNIT_CastSkill",
+        "AI_ChangeModeAndTargetUnit"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "ffc2c0b5",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Spirit",
+      "address": "005e3840",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e3840"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Spirit",
+        "PlanNextAiMove",
+        "AI_ChangeModeAndTargetUnit"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "e389d406",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Smith",
+      "address": "005e3890",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e3890"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Smith",
+        "AI_ChangeModeAndTargetUnit",
+        "GetCurrentLifePercentage",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_CommandWalkToUnit"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "f2a3b818",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CheckAdjacentUnit",
+      "address": "005e3900",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e3900"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CheckAdjacentUnit",
+        "GetDistance"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "D2UnitStrc *",
+        "int32_t"
+      ],
+      "dh": "a048ebd5",
+      "paramStorage": [
+        [
+          "pUnit",
+          "Stack[0x4]:4"
+        ],
+        [
+          "ppUnit",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "HirelingFollowOwnerAction",
+      "address": "005e3930",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e3930"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "HirelingFollowOwnerAction",
+        "GetPlayerData",
+        "GetXSP3",
+        "GetYSP3",
+        "GetDirectionToCoords",
+        "MONSTERS_GetGfxOffsetTable2",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "UNITS_GetRoom",
+        "GetGridIndex",
+        "MONSTERS_GetCompositeDimensions",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_CommandWalkToCoords",
+        "EVENT_RemoveUnitTimersByType",
+        "MONSTERAI_CommandWalkRandomOffset",
+        "UNIT_GetModuloFromSeed",
+        "GetAiParamFromUnit",
+        "MONSTERAI_GetDistanceToCoords",
+        "MONSTERAI_CommandMoveToCoords",
+        "MONSTERMODE_SetPathOverrides",
+        "GetDistance",
+        "PlanNextAiMove",
+        "DRLGROOM_GetCoordListFromSubtilePos",
+        "SPAWN_FindRandomPositionForMonster",
+        "DRLGROOM_FindBetterNearbyRoom",
+        "SUNIT_RelocateUnit",
+        "ROOM_LinkUnitToUpdateList",
+        "PetsForEach",
+        "WalkTowardsUnitOffset",
+        "WalkRandomOffsetAroundUnit",
+        "WalkToCoords"
+      ],
+      "usedTypes": [
+        "D2AdjacentUnitCheckArgStrc",
+        "D2DynamicPathStrc",
+        "D2RoomStrc",
+        "D2UnitDataPlayerStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2PlayerAnimMode",
+        "int32_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "e10fb29a",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pOwner",
+          "EDX:4"
+        ],
+        [
+          "pMerc",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nAction",
+          "Stack[0x8]:4"
+        ],
+        [
+          "bRun",
+          "Stack[0xc]:4"
+        ],
+        [
+          "nVelocity",
+          "Stack[0x10]:4"
+        ],
+        [
+          "nWalkRadius",
+          "Stack[0x14]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Pet_ExecuteMovementBehavior",
+      "address": "005e3ea0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e3ea0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Pet_ExecuteMovementBehavior",
+        "GetPlayerData",
+        "GetXSP3",
+        "GetYSP3",
+        "GetXPos",
+        "GetYPos",
+        "GetDirectionToCoords",
+        "MONSTERS_GetGfxOffsetTable2",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "UNITS_GetRoom",
+        "GetGridIndex",
+        "MONSTERS_GetCompositeDimensions",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_CommandWalkToCoords",
+        "MONSTERAI_CommandMoveToCoordsRetry",
+        "EVENT_RemoveUnitTimersByType",
+        "MONSTERAI_CommandWalkRandomOffset",
+        "WalkToCoords",
+        "UNIT_GetModuloFromSeed",
+        "GetAiParamFromUnit",
+        "MONSTERAI_GetDistanceToCoords",
+        "MONSTERAI_CommandMoveToCoords",
+        "MONSTERMODE_SetPathOverrides",
+        "GetDistance",
+        "DRLGROOM_GetCoordListFromSubtilePos",
+        "SPAWN_FindRandomPositionForMonster",
+        "DRLGROOM_FindBetterNearbyRoom",
+        "SUNIT_RelocateUnit",
+        "ROOM_LinkUnitToUpdateList",
+        "PlanNextAiMove",
+        "PetsForEach",
+        "WalkTowardsUnitOffset",
+        "WalkRandomOffsetAroundUnit"
+      ],
+      "usedTypes": [
+        "D2AdjacentUnitCheckArgStrc",
+        "D2DynamicPathStrc",
+        "D2RoomCoordListStrc",
+        "D2RoomStrc",
+        "D2UnitDataPlayerStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2PlayerAnimMode",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "681f4718",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pOwner",
+          "EDX:4"
+        ],
+        [
+          "pPet",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nBehaviorMode",
+          "Stack[0x8]:4"
+        ],
+        [
+          "bRun",
+          "Stack[0xc]:4"
+        ],
+        [
+          "nVelocity",
+          "Stack[0x10]:4"
+        ],
+        [
+          "nWalkRadius",
+          "Stack[0x14]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Pet_EvaluateMovementPriority",
+      "address": "005e45d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e45d0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Pet_EvaluateMovementPriority",
+        "GetDistance",
+        "GetPlayerData",
+        "PETS_GetTotalPetCount",
+        "AI_Pet_ExecuteMovementBehavior",
+        "UNITS_GetRoom",
+        "DRLGROOM_IsRoomInTown",
+        "GetYPos",
+        "GetXPos",
+        "GetGridIndex",
+        "GetXSP1",
+        "GetYSP1",
+        "GetXSP3",
+        "GetYSP3",
+        "MONSTERAI_GetDistanceToCoords"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2DynamicPathStrc",
+        "D2RoomStrc",
+        "D2UnitDataPlayerStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2PlayerAnimMode",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "cbfcf0c4",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "bHasTeleported",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pOwner",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nParam1",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x10]:4"
+        ],
+        [
+          "nParam2",
+          "Stack[0x14]:4"
+        ],
+        [
+          "pUnitDataPlayerInteractedNPC",
+          "Stack[0x18]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Pet_ThinkCombatAndFollow",
+      "address": "005e4830",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e4830"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "GetOwnerUnit",
+        "AI_Pet_ThinkCombatAndFollow",
+        "FindUnitFromTable",
+        "AI_Pet_ExecuteMovementBehavior",
+        "PlanNextAiMove",
+        "GetDistance",
+        "MONSTERAI_FindBestTarget",
+        "MONSTERAI_FindTargetInRange",
+        "TestIfMonsterCanHitTarget",
+        "AI_Pet_EvaluateMovementPriority",
+        "UNITS_GetRoom",
+        "DRLGROOM_IsRoomInTown",
+        "UNIT_GetModuloFromSeed",
+        "AI_ChangeModeAndTargetUnit",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_CommandWalkToUnitPathType13",
+        "MONSTERAI_CommandWalkRandomOffset"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2RoomStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "aaa252e8",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK4_PetThinkCastSkillAndFollow",
+      "address": "005e4ac0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e4ac0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK4_PetThinkCastSkillAndFollow",
+        "GetOwnerUnit",
+        "FindUnitFromTable",
+        "AI_Pet_ExecuteMovementBehavior",
+        "PlanNextAiMove",
+        "GetDistance",
+        "MONSTERAI_FindBestTarget",
+        "FindTargetAndDistance",
+        "TestCollisionWithUnit",
+        "AI_Pet_EvaluateMovementPriority",
+        "UNITS_GetRoom",
+        "DRLGROOM_IsRoomInTown",
+        "UNIT_GetModuloFromSeed",
+        "SetCombatStateAndApproachTarget",
+        "SERVER_UNIT_CastSkill",
+        "MONSTERAI_CommandWalkRandomOffset"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2RoomStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "a5c72bed",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_NecroPet",
+      "address": "005e4cf0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e4cf0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_NecroPet",
+        "EVENT_RemoveUnitTimersByType",
+        "AITHINK4_PetThinkCastSkillAndFollow",
+        "AI_Pet_ThinkCombatAndFollow"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "59034aa3",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Hireling_SelectAndCastSkill",
+      "address": "005e4d30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e4d30"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "GetHirelingText",
+        "SERVER_UNIT_CastSkill",
+        "AI_Hireling_SelectAndCastSkill",
+        "STATSEX_GetCurrentStat",
+        "GetSkillByIdAndOwner",
+        "GetSkillLevel",
+        "UNIT_GetUnitState",
+        "GetCollisionDistance",
+        "Server_SelectSkill",
+        "IsInMeleeRange",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2HirelingTxt",
+        "D2MonStatsTxt",
+        "D2SkillStrc",
+        "D2SkillsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t",
+        "int64_t",
+        "uint32_t",
+        "uint64_t"
+      ],
+      "dh": "ad8090f9",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nMonStatIdx",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nHirelingType",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pUnit2",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pSeed",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "HirelingCombatThink",
+      "address": "005e5050",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e5050"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "HirelingCombatThink",
+        "STATSEX_GetCurrentStat",
+        "GetDistance",
+        "GetPlayersPetData",
+        "WalkRandomOffsetAroundUnit",
+        "EVENT_RemoveUnitTimersByType",
+        "WalkTowardsUnitOffset",
+        "AI_Hireling_SelectAndCastSkill",
+        "IsInMeleeRange",
+        "SetStepNum",
+        "MONSTERAI_CommandRunToUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2PetDataStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "int64_t",
+        "uint32_t",
+        "uint64_t"
+      ],
+      "dh": "d22abf23",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pMerc",
+          "EDX:4"
+        ],
+        [
+          "nClassId",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pOwner",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pSeed",
+          "Stack[0x10]:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x14]:4"
+        ]
+      ]
+    },
+    {
+      "name": "NihlathakMercAi_ClearInfernoState",
+      "address": "005e5280",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e5280"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "NihlathakMercAi_ClearInfernoState",
+        "UNIT_GetUnitState",
+        "SetState",
+        "AttachCorrectAiFunctionToMonster",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "aeca5ad1",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Hireable",
+      "address": "005e52d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e52d0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Hireable",
+        "GetOwnerUnit",
+        "AttachCorrectAiFunctionToMonster",
+        "PlanNextAiMove",
+        "UNIT_GetUnitState",
+        "SetState",
+        "GetAiCmd",
+        "GetDistance",
+        "HirelingFollowOwnerAction",
+        "PATH_GetUnitCollisionPattern",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "UNITS_GetRoom",
+        "CheckCollision_BlockPlayer_Type",
+        "RNG_GetRandomInRange",
+        "DRLGROOM_IsRoomInTown",
+        "FindTargetAndDistance",
+        "HirelingCombatThink",
+        "WalkRandomOffset",
+        "GetGridIndex",
+        "GetPlayerData",
+        "GetXSP3",
+        "GetYSP3",
+        "AITACTICS_SetPathOverrides",
+        "WalkRandomOffsetAroundUnit",
+        "EVENT_RemoveUnitTimersByType",
+        "WalkTowardsUnitOffset",
+        "WalkToCoords",
+        "UNIT_GetModuloFromSeed"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2DynamicPathStrc",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2CollisionShapeType",
+        "eD2MonsterAnimMode",
+        "eD2PlayerAnimMode",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "0d1ce63d",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Function0_AttachedCasterInit",
+      "address": "005e5730",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e5730"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Function0_AttachedCasterInit",
+        "GetOwnerUnit",
+        "GetXPos",
+        "GetYPos",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t"
+      ],
+      "dh": "a30cf79a",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Function1_SummonMaster",
+      "address": "005e5870",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e5870"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Function1_SummonMaster",
+        "GetAiCmd",
+        "CallForEachMinion",
+        "MONSTERAI_IsMonsterAttacking",
+        "GetOwnerUnit",
+        "FreeAi",
+        "WalkToCoords",
+        "PlanNextAiMove",
+        "GetXPosFromDynamicPathUnit",
+        "GetYPosFromDynamicPathUnit",
+        "UNIT_GetModuloFromSeed",
+        "RNG_GetRandomInRange",
+        "MONSTERAI_CommandWalkToCoords",
+        "CreateMinion",
+        "FreeAiOfMinions",
+        "AttachCorrectAiFunctionToMonster"
+      ],
+      "usedTypes": [
+        "D2AiCmdArgumentsStrc",
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonsterAiCmdStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "e76b3a1a",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Griswold",
+      "address": "005e5ac0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e5ac0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Griswold",
+        "MONSTERAI_CommandWalkToUnit",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "7e16781b",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_TryCastRateLimitedSkill",
+      "address": "005e5b70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e5b70"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_TryCastRateLimitedSkill",
+        "SERVER_UNIT_CastSkill"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills"
+      ],
+      "dh": "eeabebbc",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_SpecialCountess",
+      "address": "005e5c50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e5c50"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_SpecialCountess",
+        "UNITS_GetRoom",
+        "FindMonsterAiCmd",
+        "GetXPosFromDynamicPathUnit",
+        "GetYPosFromDynamicPathUnit",
+        "CreateAiCmdAndFill",
+        "GetXPos",
+        "GetYPos",
+        "GetGridIndex",
+        "MONSTERMODE_SetPathOverrides",
+        "MONSTERAI_CommandMoveToCoords",
+        "EVENT_RemoveUnitTimersByType",
+        "AI_Monster_TryCastRateLimitedSkill",
+        "PlanNextAiMove",
+        "MONSTERAI_GetDistanceToCoords",
+        "UNIT_GetModuloFromSeed",
+        "AI_ChangeModeAndTargetUnit",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_CommandRunToUnitDirect"
+      ],
+      "usedTypes": [
+        "D2AiCmdArgumentsStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2MonsterAiCmdStrc",
+        "D2MonsterPathParamStrc",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "6e835e5b",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_GetRandomMonsterClassForLevel",
+      "address": "005e6020",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e6020"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_GetRandomMonsterClassForLevel",
+        "GetMonsterArea",
+        "ReturnMonsterRegionEntryForLevel"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2MonsterRegionFieldStrc",
+        "D2MonsterRegionStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2LevelId",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "2482c875",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiGeneral",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn0_GenericSpawner",
+      "address": "005e6190",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e6190"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn0_GenericSpawner",
+        "AITHINK_Fn0_SpawnTimerInit"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "90a2619e",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_GenericSpawner",
+      "address": "005e61b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e61b0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_GenericSpawner",
+        "AI_GetRandomMonsterClassForLevel",
+        "MONSTERAI_CommandSkillAtPosition",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "UNITS_GetRoom",
+        "MONSTERAI_CanSpawnMonsterAt",
+        "MONSTERAI_CommandSkillSequence",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "02288547",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn0_BloodRaven",
+      "address": "005e6300",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e6300"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn0_BloodRaven"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "8420677d",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_BloodRaven",
+      "address": "005e6320",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e6320"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_BloodRaven",
+        "FindMonsterAiCmd",
+        "GetXPos",
+        "GetYPos",
+        "CreateAiCmdAndFill",
+        "AI_GetWeightedDistanceToPoint",
+        "PlanNextAiMove",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_CommandMoveToCoords",
+        "EVENT_RemoveUnitTimersByType",
+        "AI_BloodRaven_MoveRandomNearTarget",
+        "UNIT_GetModuloFromSeed",
+        "RNG_GetRandomInRange",
+        "RANDOM_RandomNumberSelector",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "SERVER_UNIT_CastSkill",
+        "FindTargetAndDistance",
+        "MONSTERAI_IsMonsterAttacking",
+        "AI_ChangeModeAndTargetUnit",
+        "SetCombatStateAndApproachTarget",
+        "MONSTERAI_CommandRunAwayFromUnit"
+      ],
+      "usedTypes": [
+        "D2AiCmdArgumentsStrc",
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2MonsterAiCmdStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "421cca0d",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_InitializeHomePosition",
+      "address": "005e6800",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e6800"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_InitializeHomePosition",
+        "AI_CreateCmdIfNotExists",
+        "GetXPosFromDynamicPathUnit",
+        "GetYPosFromDynamicPathUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonsterAiCmdStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "d7d3d711",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_CheckReturnToHome",
+      "address": "005e6860",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e6860"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_CheckReturnToHome",
+        "FindMonsterAiCmd",
+        "AI_Monster_InitializeHomePosition",
+        "MONSTERAI_GetDistanceToCoords",
+        "AI_CreateCmdIfNotExists",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonsterAiCmdStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "551c445e",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nReturnThreshold",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "_PlayerNpcInteraction",
+      "address": "005e68f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e68f0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "_PlayerNpcInteraction",
+        "MONSTERAI_FindNearestUnit",
+        "GetDistance",
+        "HasUnitInSubAi",
+        "GetPlayerTradeTickOrBusy",
+        "HasAiSub",
+        "ZeroPathPointsSize",
+        "SetupUpdateEvent_AttachEventSound",
+        "PlanNextAiMove",
+        "AI_Monster_CheckReturnToHome",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_CommandWalkToDistance",
+        "MONSTERAI_GetDistanceToCoords",
+        "WalkToCoords"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonsterAiStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "2866aa5e",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_ExecuteAiCommands",
+      "address": "005e6ae0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e6ae0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_ExecuteAiCommands",
+        "FindMonsterAiCmd",
+        "MONSTERAI_GetDistanceToCoords",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_CommandWalkToCoordsImmediate",
+        "PlanNextAiMove",
+        "WalkRandomOffset",
+        "PATH_SetNewDirection",
+        "UNIT_GetModuloFromSeed",
+        "AI_ChangeModeAndTargetUnit"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonsterAiCmdStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2MonsterAnimMode",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "885ff5d3",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_WalkToStoredPosition",
+      "address": "005e6de0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e6de0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_WalkToStoredPosition",
+        "MONSTERAI_GetDistanceToCoords",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_CommandWalkToCoordsImmediate",
+        "AI_CreateCmdIfNotExists"
+      ],
+      "usedTypes": [
+        "D2MonsterAiCmdStrc",
+        "D2PathPosStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "5591e5dd",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pPathPos",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_WalkToStoredPositionSlow",
+      "address": "005e6e80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e6e80"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_WalkToStoredPositionSlow",
+        "AI_Monster_WalkToStoredPosition",
+        "AI_CreateCmdIfNotExists"
+      ],
+      "usedTypes": [
+        "D2MonsterAiCmdStrc",
+        "D2PathPosStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "3cf0d590",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pPathPos",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK4_MapAiHandler3_WalkToStoredPosition",
+      "address": "005e6ef0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e6ef0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK4_MapAiHandler3_WalkToStoredPosition",
+        "AI_Monster_WalkToStoredPosition"
+      ],
+      "usedTypes": [
+        "D2PathPosStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "f8f33d2b",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pPathPos",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_WalkToPositionAndFace",
+      "address": "005e6f00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e6f00"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_WalkToPositionAndFace",
+        "AI_Monster_WalkToStoredPosition",
+        "AI_CreateCmdIfNotExists",
+        "GetSomeMonsterStatFlag"
+      ],
+      "usedTypes": [
+        "D2MonsterAiCmdStrc",
+        "D2PathPosStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "0775a958",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pPathPos",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK4_WalkToPositionAndFace_MonStatFlag9",
+      "address": "005e6fc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e6fc0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK4_WalkToPositionAndFace_MonStatFlag9",
+        "AI_Monster_WalkToStoredPosition",
+        "AI_CreateCmdIfNotExists",
+        "GetSomeMonsterStatFlag"
+      ],
+      "usedTypes": [
+        "D2MonsterAiCmdStrc",
+        "D2PathPosStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "24e54806",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pPathPos",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_ExecuteMapAiBehavior",
+      "address": "005e7080",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e7080"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_ExecuteMapAiBehavior",
+        "RANDOM_RandomNumberSelector"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MapAIStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "dcd8da88",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_Npc",
+      "address": "005e7130",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e7130"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "PlanNextAiMove",
+        "AI_Fn1_Npc",
+        "AI_Monster_InitializeHomePosition",
+        "Q04_GetCainPortalCoordinates",
+        "MONSTERAI_GetDistanceToCoords",
+        "WalkToCoords",
+        "Q04_SetTristramActiveFlag",
+        "Q34_NpcSpawnPortalInAct5",
+        "Q20_GetSerpentLocation",
+        "MONSTERAI_CommandSkillAtPosition",
+        "Q20_ActivateSerpentObject",
+        "QUEST_ShouldBlockJerhyn",
+        "QUEST_JerhynNpcAILogic",
+        "Q12_CheckJerhynGateOpen",
+        "AI_CreateCmdIfNotExists",
+        "GetXPosFromDynamicPathUnit",
+        "GetYPosFromDynamicPathUnit",
+        "Q22_IsGoldenBirdQuestActive",
+        "Q21_ClearGoldenBirdQuestFlag",
+        "_PlayerNpcInteraction",
+        "AI_Monster_ExecuteAiCommands",
+        "AI_Monster_ExecuteMapAiBehavior"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2CoordStrc",
+        "D2MonsterAiCmdStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "f9ca257e",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_TryDefaultIdleIfNoSub",
+      "address": "005e7350",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e7350"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_TryDefaultIdleIfNoSub",
+        "HasAiSub",
+        "MONSTERAI_CommandSkillAtPosition"
+      ],
+      "usedTypes": [
+        "D2MonsterAiStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "2d7aaf70",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_NpcStationary",
+      "address": "005e73a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e73a0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_NpcStationary",
+        "MONSTERAI_FindNearestUnit",
+        "Q14_IsNpcStationary",
+        "AI_Monster_TryDefaultIdleIfNoSub",
+        "MONSTERAI_CommandSkillAtPosition",
+        "Q14_PlayCompletionSoundAll",
+        "Q26_CheckIzualNearPlayer",
+        "Q26_PlayIzualCompleteSoundToAll",
+        "GetDistance",
+        "GetPlayerTradeTickOrBusy",
+        "HasAiSub",
+        "PlanNextAiMove",
+        "SetupUpdateEvent_AttachEventSound"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonsterAiStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "6a88849a",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_Towner",
+      "address": "005e7540",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e7540"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn1_Towner",
+        "AI_Monster_InitializeHomePosition",
+        "AI_Monster_ExecuteAiCommands",
+        "AI_Monster_ExecuteMapAiBehavior",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "a3c17381",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_JarJar",
+      "address": "005e7590",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e7590"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_JarJar",
+        "AI_Monster_InitializeHomePosition",
+        "FindMonsterAiCmd",
+        "Q12_IsSanctuaryComplete",
+        "Q12_GetSummonerCoords",
+        "MONSTERAI_GetDistanceToCoords",
+        "WalkToCoords",
+        "PlanNextAiMove",
+        "_PlayerNpcInteraction",
+        "MONSTERAI_FindNearestUnit",
+        "GetDistance",
+        "Q12_CheckJournalState",
+        "UNIT_GetModuloFromSeed",
+        "WalkRandomOffsetAroundUnit",
+        "WalkRandomOffset"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2CoordStrc",
+        "D2MonsterAiCmdStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "006bd837",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_QuestNpc_InitializeQuestPhase",
+      "address": "005e77a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e77a0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_QuestNpc_InitializeQuestPhase",
+        "AI_CreateCmdIfNotExists",
+        "GetXPosFromDynamicPathUnit",
+        "GetYPosFromDynamicPathUnit",
+        "STATLIST_SetUnitStat",
+        "MONSTERAI_CommandSkillAtPosition",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonsterAiCmdStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "fpGameMechanicQuest",
+        "fpQuestNpcPhaseFn",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "906c422b",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_NpcOutOfTown",
+      "address": "005e7880",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e7880"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_NpcOutOfTown",
+        "AI_QuestNpc_InitializeQuestPhase",
+        "Q33_OnNpcNotifyPlayers",
+        "HasAiSub",
+        "PlanNextAiMove",
+        "FindMonsterAiCmd",
+        "_PlayerNpcInteraction",
+        "MONSTERAI_GetDistanceToCoords",
+        "Q33_IsFrozenAnyaAlive",
+        "WalkToCoords",
+        "STATLIST_SetUnitStat",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "MONSTERAI_CommandSkillAtPosition"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonsterAiCmdStrc",
+        "D2UnitStrc",
+        "POINT",
+        "SGAMEDATA",
+        "fpQuestNpcGetPosFn",
+        "fpQuestNpcPhaseFn",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "da6f437d",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_GoodNpcRanged",
+      "address": "005e7ac0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e7ac0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_GoodNpcRanged",
+        "PlanNextAiMove",
+        "UNITS_GetRoom",
+        "DRLGROOM_IsRoomInTown",
+        "FindTargetAndDistance",
+        "UNIT_GetModuloFromSeed",
+        "SERVER_UNIT_CastSkill",
+        "AI_ChangeModeAndTargetUnit",
+        "SetCombatStateAndApproachTarget",
+        "WalkRandomOffset"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2RoomStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "d12f6d39",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_SpecialHireNoOwner",
+      "address": "005e7c10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e7c10"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_SpecialHireNoOwner",
+        "PlanNextAiMove",
+        "UNITS_GetRoom",
+        "DRLGROOM_IsRoomInTown",
+        "MONSTERAI_FindBestTarget",
+        "UNIT_GetModuloFromSeed",
+        "MONSTERAI_CommandWalkToUnit",
+        "AI_ChangeModeAndTargetUnit",
+        "WalkRandomOffset"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2RoomStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "14ba4af8",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unreferenced_005e7d30",
+      "address": "005e7d30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e7d30"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "Unreferenced_005e7d30",
+        "UNITS_GetRoom",
+        "DRLGROOM_IsRoomInTown"
+      ],
+      "usedTypes": [
+        "D2UnitStrc"
+      ],
+      "dh": "e2a1fb49",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_TownRogue",
+      "address": "005e7d60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e7d60"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_TownRogue",
+        "FindTargetAndDistance",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "43d94e06",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_SpecialTownRogue",
+      "address": "005e7dc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e7dc0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_SpecialTownRogue",
+        "FindTargetAndDistance",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "ce4aa425",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Navi",
+      "address": "005e7e20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e7e20"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "PlanNextAiMove",
+        "AITHINK_Fn1_Navi",
+        "HasAiSub",
+        "MONSTERAI_FindNearestUnit",
+        "GetPlayerTradeTickOrBusy",
+        "UNIT_GetModuloFromSeed",
+        "SetupUpdateEvent_AttachEventSound",
+        "FindTargetAndDistance",
+        "AI_ChangeModeAndTargetUnit"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonsterAiStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "6621933c",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Buffy",
+      "address": "005e7f50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e7f50"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Buffy",
+        "UNITS_GetRoom",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "e7181218",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_MinionReset",
+      "address": "005e7f80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e7f80"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_MinionReset",
+        "GetAiCmd",
+        "CallForEachMinion",
+        "MONSTERAI_IsMonsterAttacking",
+        "CreateMinion",
+        "FreeAiOfMinions",
+        "AttachCorrectAiFunctionToMonster",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiCmdArgumentsStrc",
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonsterAiCmdStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "2380cffb",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_SpecialDimVision",
+      "address": "005e8020",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e8020"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_SpecialDimVision",
+        "GetSomeMonsterStatFlag",
+        "AI_ChangeModeAndTargetUnit",
+        "WalkRandomOffset",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "0dd7a54c",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn0_SpecialTerror",
+      "address": "005e80e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e80e0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Fn0_SpecialTerror",
+        "GetTargetEx",
+        "AI_SetSwitchAiTargetParams"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType"
+      ],
+      "dh": "b63b24d3",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_SpecialTerror",
+      "address": "005e8140",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e8140"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_SpecialTerror",
+        "UNIT_GetUnitState",
+        "AttachCorrectAiFunctionToMonster",
+        "EVENT_RemoveUnitTimersByType",
+        "SetEvent",
+        "PlanNextAiMove",
+        "AI_ClearSwitchAiTargetParams",
+        "AITACTICS_SetPathOverrides",
+        "GetSomeMonsterStatFlag",
+        "MONSTERAI_CommandRunAwayFromUnit",
+        "WalkTowardsUnitOffset",
+        "TXT_MonStats_GetFlagsByBitOffset",
+        "AI_ChangeModeAndTargetUnit",
+        "WalkRandomOffset"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "f6e94acd",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_SpecialTaunt",
+      "address": "005e8340",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e8340"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_SpecialTaunt",
+        "GetTargetEx",
+        "UNITS_GetRoom",
+        "DRLGROOM_IsRoomInTown",
+        "MONSTERAI_CommandWalkToUnitPathType13",
+        "IsInMeleeRange",
+        "AI_ChangeModeAndTargetUnit",
+        "MONSTERAI_GetTarget_WithWander",
+        "SetTargetUnitForDynamicUnit",
+        "AttachCorrectAiFunctionToMonster",
+        "EVENT_RemoveUnitTimersByType",
+        "SetEvent"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "6f4a9b8e",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DiabloAi_ResetInfernoAndReattach",
+      "address": "005e8480",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e8480"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "DiabloAi_ResetInfernoAndReattach",
+        "FindMonsterAiCmd",
+        "UNIT_GetUnitState",
+        "SetState",
+        "AttachCorrectAiFunctionToMonster",
+        "CreateAiCmdAndFill",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiCmdArgumentsStrc",
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonsterAiCmdStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "b662f9fe",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CalculateRiskAncientsAndDiablo",
+      "address": "005e8530",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e8530"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "CalculateRiskAncientsAndDiablo",
+        "IsInMeleeRange",
+        "AI_GetWeightedDistanceToPoint",
+        "STATSEX_GetCurrentStat",
+        "UNIT_GetUnitState",
+        "GetCurrentLifePercentage",
+        "GetLeftSkill",
+        "GetSkillLevel",
+        "GetSkillId",
+        "GetRightSkill",
+        "CollisionWithWall"
+      ],
+      "usedTypes": [
+        "D2MonsterAiCmdStrc",
+        "D2SkillStrc",
+        "D2SkillsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "a5e26201",
+      "paramStorage": [
+        [
+          "pGameStrc",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pMonsterAi",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Diablo_DecideAction",
+      "address": "005e8810",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e8810"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Diablo_DecideAction",
+        "GetYPos",
+        "GetXPos",
+        "UNITS_GetRoom",
+        "CheckCollision_BlockPlayer_Type",
+        "GetGamePointer",
+        "GetPlayerUniqueId",
+        "FindUnitFromTable",
+        "DRLGROOM_GetLevelIdFromRoom",
+        "GetDistanceToXY",
+        "GetLeftSkill",
+        "GetSkillId",
+        "GetSkillLevel",
+        "GetRightSkill",
+        "AI_GetWeightedDistanceToPoint",
+        "IsInMeleeRange",
+        "CollisionWithWall",
+        "STATSEX_GetCurrentStat",
+        "GetCurrentLifePercentage",
+        "UNIT_GetUnitState",
+        "GetDistance",
+        "MONSTER_InitLevelDifficultyScaling",
+        "AI_Monster_ValidateSkillAtPosition"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2MonsterAiCmdStrc",
+        "D2MonsterLevelDataStrc",
+        "D2RoomStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2CollisionShapeType",
+        "eD2LevelId",
+        "eD2Skills",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "def02005",
+      "paramStorage": [
+        [
+          "pDiabloAiCtx",
+          "ECX:4"
+        ],
+        [
+          "pDiabloUnit",
+          "EDX:4"
+        ],
+        [
+          "pTargetEnemyUnit",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nTargetDistance",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nChaosArenaRadius",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pChaosArenaData",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_IsTargetWithinBossRange",
+      "address": "005e8eb0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e8eb0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_IsTargetWithinBossRange",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "GetCollisionDistanceFromXY",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "1c3bf072",
+      "paramStorage": [
+        [
+          "pSource",
+          "ECX:4"
+        ],
+        [
+          "pTarget",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "SelectTarget",
+      "address": "005e8f20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e8f20"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "CalculateRiskAncientsAndDiablo",
+        "SelectTarget",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit",
+        "UNITS_GetRoom",
+        "GetXPos",
+        "GetYPos",
+        "GetCollisionDistanceFromXY",
+        "IsInMeleeRange",
+        "SetTarget",
+        "PATH_SetPathType",
+        "PATH_CalculatePath",
+        "GetPathPointsSize"
+      ],
+      "usedTypes": [
+        "D2DynamicPathStrc",
+        "D2MonsterAiCmdStrc",
+        "D2UnitNodeStrc",
+        "D2UnitNodeStrc *",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eAct",
+        "eD2UnitType",
+        "fpAiTargetPredicate",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "f88c8978",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pBestRisk",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pCandidateCount",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pAi",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pUnit2",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Diablo",
+      "address": "005e9170",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e9170"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Diablo",
+        "FindMonsterAiCmd",
+        "GetXPos",
+        "GetYPos",
+        "CreateAiCmdAndFill",
+        "SelectTarget",
+        "AI_Diablo_DecideAction",
+        "UNIT_GetUnitState",
+        "SERVER_UNIT_CastSkill",
+        "AITACTICS_SetPathOverrides",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "WalkToCoords",
+        "AI_ChangeModeAndTargetUnit",
+        "SetState",
+        "SetCombatStateAndApproachTarget",
+        "MONSTERAI_CommandWalkToCoords",
+        "EVENT_RemoveUnitTimersByType",
+        "MONSTERAI_GetDistanceToCoords",
+        "GetPlayerUniqueId",
+        "FindUnitFromTable",
+        "WalkRandomOffset",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiCmdArgumentsStrc",
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2MonsterAiCmdStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "4fbfdce3",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_BAAL_ChooseCombatAction",
+      "address": "005e9750",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e9750"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_BAAL_ChooseCombatAction",
+        "GetYPos",
+        "GetXPos",
+        "UNITS_GetRoom",
+        "CheckCollision_BlockPlayer_Type",
+        "GetGamePointer",
+        "GetPlayerUniqueId",
+        "FindUnitFromTable",
+        "DRLGROOM_GetLevelIdFromRoom",
+        "GetDistanceToXY",
+        "GetLeftSkill",
+        "GetSkillId",
+        "GetSkillLevel",
+        "GetRightSkill",
+        "GetDistance",
+        "IsInMeleeRange",
+        "CollisionWithWall",
+        "STATSEX_GetCurrentStat",
+        "GetCurrentLifePercentage",
+        "UNIT_GetUnitState",
+        "MONSTER_InitLevelDifficultyScaling",
+        "AI_Monster_ValidateSkillAtPosition"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2MonsterAiCmdStrc",
+        "D2MonsterLevelDataStrc",
+        "D2RoomStrc",
+        "D2SeedStrc",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2CollisionShapeType",
+        "eD2LevelId",
+        "eD2Skills",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t",
+        "uint64_t"
+      ],
+      "dh": "01af256d",
+      "paramStorage": [
+        [
+          "nAiContext",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTargetUnit",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nDistanceMetric",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nDifficultyContext",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pAiCommand",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_SpawnSpecificMinions",
+      "address": "005e9dd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e9dd0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_SpawnSpecificMinions",
+        "SpawnMonsterAtUnit"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "9efb0c7d",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_UberDiablo",
+      "address": "005e9df0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e9df0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_UberDiablo"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "feb66da2",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Vendor",
+      "address": "005e9e00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e9e00"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Vendor",
+        "MONSTERAI_CommandSkillAtPosition",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "9ddc297c",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Hydra",
+      "address": "005e9e60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e9e60"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Hydra",
+        "MONSTERAI_CommandSkillAtPosition",
+        "SERVER_UNIT_CastSkill",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "f3fc70d3",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_TrappedSoul",
+      "address": "005e9f10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005e9f10"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_TrappedSoul",
+        "GetCoords",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "POINT",
+        "SGAMEDATA"
+      ],
+      "dh": "1a11c989",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_7TIllusion",
+      "address": "005ea080",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ea080"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_7TIllusion",
+        "MONSTERAI_CommandSkillAtPosition",
+        "GetYPos",
+        "GetXPos"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType"
+      ],
+      "dh": "82c9e829",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_DarkWanderer",
+      "address": "005ea130",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ea130"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_DarkWanderer",
+        "Q24_GetDarkWandererSpawnCoords",
+        "WalkToCoords",
+        "MONSTERAI_GetDistanceToCoords",
+        "MONSTERAI_CommandSkillAtPosition",
+        "Q24_StartDarkWandererPortalTimer",
+        "AITACTICS_SetPathOverrides",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2CoordStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "3ea0a7e3",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn0_SentryTimerInit",
+      "address": "005ea290",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ea290"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn0_SentryTimerInit"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "f57fdb9d",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Summon_CheckSkillCooldownTimer",
+      "address": "005ea2b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ea2b0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Summon_CheckSkillCooldownTimer",
+        "GetOwnerUnit",
+        "UNITS_GetRoom",
+        "DRLGROOM_IsRoomInTown",
+        "MONSTERAI_CommandSkillAtPosition",
+        "SKILLS_GetSkillByEnum",
+        "GetSkillLevel",
+        "D2GetSkillCalc"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2RoomStrc",
+        "D2SkillStrc",
+        "D2SkillsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t"
+      ],
+      "dh": "69ce35c3",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pSkillCooldownTable",
+          "Stack[0x4]:4"
+        ],
+        [
+          "bDecrement",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_AssassinSentry",
+      "address": "005ea3d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ea3d0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Summon_CheckSkillCooldownTimer",
+        "AITHINK_Fn1_AssassinSentry",
+        "SKILLS_GetSkillByEnum",
+        "MONSTERAI_CommandSkillAtPosition",
+        "UNIT_GetUnitState",
+        "SetState",
+        "FindTargetAndDistance",
+        "PlanNextAiMove",
+        "UNIT_GetModuloFromSeed",
+        "EVENT_RemoveUnitTimersByType",
+        "SKILL_GetMode",
+        "SERVER_UNIT_CastSkill"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "79b0a2ae",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn0_BladeCreeper",
+      "address": "005ea510",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ea510"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn0_BladeCreeper"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "e9b226a5",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_BladeCreeper",
+      "address": "005ea540",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ea540"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_BladeCreeper",
+        "SKILLS_GetSkillByEnum",
+        "MONSTERAI_CommandSkillAtPosition",
+        "GetSkillLevel",
+        "D2GetSkillCalc",
+        "GetOwnerUnit",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "SKILLS_CreateMissileAtTarget",
+        "StoreOwner",
+        "GetAttackRate",
+        "STATLIST_AddUnitStat",
+        "STATSEX_GetCurrentStat",
+        "PLAYER_GetActiveWeaponForSkill",
+        "SKILLS_GetItemBonusDamage",
+        "GetAiCmd",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_CommandWalkToCoords",
+        "WalkRandomOffsetAroundUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2SkillStrc",
+        "D2SkillsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "b37a4e61",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_InvisoPet",
+      "address": "005ea7a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ea7a0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_InvisoPet",
+        "GetOwnerUnit",
+        "MONSTERAI_IsMonsterAttacking",
+        "PlanNextAiMove",
+        "GetXPos",
+        "GetYPos",
+        "SERVER_UNIT_CastSkill"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2PlayerAnimMode",
+        "eD2UnitType",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "44a83e26",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_DeathSentry",
+      "address": "005ea980",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ea980"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_DeathSentry",
+        "AI_Summon_CheckSkillCooldownTimer",
+        "SKILLS_GetSkillByEnum",
+        "GetSkillLevel",
+        "FindTargetAndDistance",
+        "PlanNextAiMove",
+        "SKILLS_FindNearbyCorpse",
+        "MISSILE_GetBoltSpeed",
+        "GetCollisionDistance",
+        "SERVER_UNIT_CastSkill",
+        "UNIT_GetModuloFromSeed"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "7d980629",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CanSummonPetType",
+      "address": "005eab20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eab20"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CanSummonPetType",
+        "GetOwnersPetType"
+      ],
+      "usedTypes": [
+        "D2SkillsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "2e3e1df9",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pOwner",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nSkillId",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_ValidateSkillConditions",
+      "address": "005eabf0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eabf0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_ValidateSkillConditions",
+        "MONSTERAI_CanSummonPetType",
+        "UNIT_GetUnitState",
+        "GetStatsByState",
+        "STATLIST_GetBaseStatValue"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2SkillsTxt",
+        "D2StatListExStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2States",
+        "int32_t"
+      ],
+      "dh": "eae74dcf",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTargetUnit",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nSkillId",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_ShouldCastSkill",
+      "address": "005ead50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ead50"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_ShouldCastSkill",
+        "SKILLS_GetCharClassFromSkillId",
+        "MONSTERAI_ValidateSkillConditions",
+        "GetSkillLevel",
+        "SKILLS_CalculateManaCostShifted",
+        "UNIT_GetModuloFromSeed"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2SeedStrc",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "5826db54",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pSkill",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nSkillId",
+          "Stack[0xc]:4"
+        ],
+        [
+          "dwParam",
+          "Stack[0x10]:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x14]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CalculateSkillAuraRange",
+      "address": "005eaf00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eaf00"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CalculateSkillAuraRange",
+        "GetSkillLevel"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "int32_t"
+      ],
+      "dh": "6ffcdd5c",
+      "paramStorage": [
+        [
+          "pUnitStrc",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pSkill",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pAiStateBlock",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn0_ShadowWarrior",
+      "address": "005eaf50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eaf50"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn0_ShadowWarrior",
+        "GetOwnerUnit",
+        "SKILLS_GetSkillByEnum",
+        "GetSkillLevel"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "4828e3d5",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_ShadowWarrior",
+      "address": "005eafa0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eafa0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_ShadowWarrior",
+        "EVENT_RemoveUnitTimersByType",
+        "GetOwnerUnit",
+        "PlanNextAiMove",
+        "GetCollisionDistance",
+        "AI_Pet_EvaluateMovementPriority",
+        "GetRightSkill",
+        "GetLeftSkill",
+        "GetSkillId",
+        "MONSTERAI_CalculateSkillAuraRange",
+        "AddSkill",
+        "GetSkillByIdAndOwner",
+        "UNIT_GetModuloFromSeed",
+        "MONSTERAI_ShouldCastSkill",
+        "SKILLS_GetSkillWeaponClass",
+        "SKILL_GetMode",
+        "SERVER_UNIT_CastSkill",
+        "TXT_Skills_GetLine",
+        "GetSkillLevel",
+        "D2GetSkillCalc",
+        "MONSTERAI_CommandRunToUnitDirect"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SkillStrc",
+        "D2SkillsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "8b4f2a09",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CalcEffectiveSkillLevel",
+      "address": "005eb420",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eb420"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CalcEffectiveSkillLevel",
+        "GetSkillByIdAndOwner",
+        "GetSkillLevel"
+      ],
+      "usedTypes": [
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t"
+      ],
+      "dh": "b8923bfc",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pAiUnit",
+          "EDX:4"
+        ],
+        [
+          "pUnit",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nBaseSkillLevel",
+          "Stack[0x8]:4"
+        ],
+        [
+          "eSkill",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn0_ShadowMaster",
+      "address": "005eb490",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eb490"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn0_ShadowMaster",
+        "GetOwnerUnit",
+        "SKILLS_GetSkillByEnum",
+        "GetSkillLevel",
+        "GetSkillByIdAndOwner",
+        "AddSkill",
+        "SelectSkillLeft",
+        "SelectSkillRight",
+        "GetClassId",
+        "AmountOfSkillsByClassId",
+        "SKILLS_GetClassSkillByIndex",
+        "MONSTERAI_CanSummonPetType",
+        "MONSTERAI_CalcEffectiveSkillLevel"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "17bcd1e2",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn0_ShadowMasterNoInit",
+      "address": "005eb5c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eb5c0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn0_ShadowMasterNoInit",
+        "GetOwnerUnit",
+        "SKILLS_GetSkillByEnum",
+        "GetSkillLevel",
+        "GetSkillByIdAndOwner",
+        "AddSkill",
+        "SelectSkillLeft",
+        "SelectSkillRight"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "227a12f4",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_IsValidResurrectionTarget",
+      "address": "005eb650",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eb650"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_IsValidResurrectionTarget",
+        "CheckForModeZeroDeath",
+        "TXT_MonStats_GetLine",
+        "UnitIsMarkedBoss",
+        "MONSTERS_CheckMonStatFlag0xc_Bit7",
+        "CheckMonsterType"
+      ],
+      "usedTypes": [
+        "D2MonStatsTxt",
+        "D2UnitStrc",
+        "uint32_t"
+      ],
+      "dh": "6bc66f0b",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "pUnit2",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_ShadowMaster_ScanCallback",
+      "address": "005eb6d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eb6d0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_ShadowMaster_ScanCallback",
+        "CheckForModeZeroDeath",
+        "IsAllyOf",
+        "TXT_MonStats_GetBaseId",
+        "UNITS_CheckIfCanAttackTarget",
+        "GetDistanceBetween",
+        "MONSTERAI_IsValidResurrectionTarget"
+      ],
+      "usedTypes": [
+        "D2AiShadowMasterScanStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2MonsterClassId",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "73474732",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pOtherUnit",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pScan",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_HasConflictingStateInGroup",
+      "address": "005eb7f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eb7f0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_HasConflictingStateInGroup",
+        "UNIT_GetUnitState"
+      ],
+      "usedTypes": [
+        "D2DataTableTxtStrc",
+        "D2UnitStrc",
+        "eD2States",
+        "uint8_t"
+      ],
+      "dh": "d5129fc7",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "eState",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_CastSkillOnTarget",
+      "address": "005eb8b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eb8b0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_CastSkillOnTarget",
+        "GetSkillByIdAndOwner",
+        "SKILLS_GetSkillWeaponClass",
+        "MONSTERAI_CommandRunToUnit",
+        "SKILL_GetMode",
+        "SERVER_UNIT_CastSkill",
+        "UNITS_GetRoom",
+        "DRLGROOM_IsRoomInTown"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2RoomStrc",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t"
+      ],
+      "dh": "84e978b9",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "eSkill",
+          "Stack[0x8]:4"
+        ],
+        [
+          "bInMeleeRange",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pSkillTarget",
+          "Stack[0x10]:4"
+        ],
+        [
+          "nTargetX",
+          "Stack[0x14]:4"
+        ],
+        [
+          "nTargetY",
+          "Stack[0x18]:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x1c]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_ShadowMaster",
+      "address": "005eb970",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eb970"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_ShadowMaster",
+        "PlanNextAiMove",
+        "GetOwnerUnit",
+        "EVENT_RemoveUnitTimersByType",
+        "GetDistanceBetween",
+        "AI_Pet_EvaluateMovementPriority",
+        "GetTargetEx",
+        "AI_Monster_CastSkillOnTarget",
+        "GetFirstSkill",
+        "GetNext",
+        "GetSkillId",
+        "UNIT_GetUnitState",
+        "MONSTERAI_HasConflictingStateInGroup",
+        "UNIT_GetModuloFromSeed",
+        "GetSkillByIdAndOwner",
+        "SKILLS_GetSkillWeaponClass",
+        "MONSTERAI_CommandRunToUnit",
+        "SKILL_GetMode",
+        "SERVER_UNIT_CastSkill",
+        "GetLeftSkill",
+        "SelectSkillLeft",
+        "CheckForModeZeroDeath",
+        "UNITS_CheckIfCanAttackTarget",
+        "ForEach",
+        "MONSTERAI_IsValidResurrectionTarget",
+        "GetCurrentLifePercentage",
+        "STATES_HasPgsvFlagState",
+        "TestCollisionWithUnit",
+        "MONSTERAI_CommandRunToUnitDirect",
+        "MONSTERAI_CommandRunAwayFromUnit",
+        "GetSkillLevel",
+        "STATSEX_GetCurrentStat",
+        "GetStatsByState",
+        "STATLIST_GetBaseStatValue",
+        "GetMissleById",
+        "GetXPosFromDynamicPathUnit",
+        "GetYPosFromDynamicPathUnit",
+        "GetType",
+        "GetMonsterData",
+        "IsInMeleeRange",
+        "TXT_Skills_GetLine"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2AiShadowMasterScanStrc",
+        "D2AiSkillCandidateStrc",
+        "D2MissilesTxt",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2SkillStrc",
+        "D2SkillsTxt",
+        "D2StatListExStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "eD2UnitStat",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "2d03a9d1",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn0_VineInit",
+      "address": "005ec6a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ec6a0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn0_VineInit"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "82de4a46",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Vines",
+      "address": "005ec6c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ec6c0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Vines",
+        "GetOwnerUnit",
+        "PlanNextAiMove",
+        "GetCollisionDistance",
+        "AI_Pet_ExecuteMovementBehavior",
+        "UNITS_GetRoom",
+        "DRLGROOM_IsRoomInTown",
+        "FindTargetAndDistance",
+        "AI_Pet_EvaluateMovementPriority",
+        "UNIT_GetUnitState",
+        "STATSEX_GetCurrentStat",
+        "WalkTowardsUnitOffset",
+        "MONSTERAI_CommandWalkToUnit",
+        "SERVER_UNIT_CastSkill"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "5a8901ce",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_CycleOfLife",
+      "address": "005ec8c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ec8c0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_CycleOfLife",
+        "GetOwnerUnit",
+        "GetCollisionDistance",
+        "AI_Pet_ExecuteMovementBehavior",
+        "CheckForModeZeroDeath",
+        "SKILLS_GetSkillByEnum",
+        "GetSkillLevel",
+        "D2GetSkillCalc",
+        "SKILLEMONST_FindNearbyCorpse",
+        "IsInMeleeRange",
+        "AI_Pet_EvaluateMovementPriority",
+        "STATSEX_GetCurrentStat",
+        "STATLIST_GetMaxLifeFromUnit",
+        "STATLIST_GetMaxManaFromUnit",
+        "SERVER_UNIT_CastSkill",
+        "UNIT_GetModuloFromSeed",
+        "WalkTowardsUnitOffset",
+        "PlanNextAiMove",
+        "MONSTERAI_CommandWalkToUnit"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SkillStrc",
+        "D2SkillsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "24558774",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn0_Raven",
+      "address": "005ecb70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ecb70"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn0_Raven"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "af12ed2b",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandWalkToUnitWithCombat",
+      "address": "005ecbc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ecbc0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_ExecuteLifecycleTransition",
+        "MONSTERAI_CommandWalkToUnitWithCombat",
+        "AITACTICS_SetPathOverrides",
+        "MONMODE_InitModeChange",
+        "SetStepNum"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint8_t"
+      ],
+      "dh": "cd5829d4",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pWalkTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nSteps",
+          "Stack[0x8]:1"
+        ],
+        [
+          "nPathType",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Raven",
+      "address": "005ecc10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ecc10"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Raven",
+        "GetOwnerUnit",
+        "PlanNextAiMove",
+        "SKILLS_GetSkillByEnum",
+        "GetSkillLevel",
+        "GetSkillParam4",
+        "SERVER_KillMonster",
+        "GetDistance",
+        "AI_Pet_ExecuteMovementBehavior",
+        "MONSTERAI_FindBestTarget",
+        "GetCollisionDistance",
+        "UNIT_GetModuloFromSeed",
+        "AI_ChangeModeAndTargetUnit",
+        "MONSTERAI_CommandWalkToUnit",
+        "MONSTERAI_CommandWalkToUnitWithCombat",
+        "MONSTERAI_WalkPartialTowardTarget"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "9114bef9",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_DruidWolf_SpiritWolf",
+      "address": "005ecee0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ecee0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_DruidWolf_SpiritWolf",
+        "GetOwnerUnit",
+        "FindUnitFromTable",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "SERVER_UNIT_CastSkill",
+        "SetEvent",
+        "RestartAiThink",
+        "PlanNextAiMove",
+        "UNITS_GetRoom",
+        "DRLGROOM_IsRoomInTown",
+        "AI_Pet_EvaluateMovementPriority",
+        "MONSTERAI_FindTargetInRange",
+        "MONSTERAI_FindBestTarget",
+        "TestIfMonsterCanHitTarget",
+        "GetDistance",
+        "GetCollisionDistance",
+        "AI_Pet_ExecuteMovementBehavior",
+        "AI_ChangeModeAndTargetUnit",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_CommandRunToUnitDirect",
+        "MONSTERAI_CommandWalkToDistance",
+        "UNIT_GetModuloFromSeed",
+        "WalkRandomOffset"
+      ],
+      "usedTypes": [
+        "AI_Hireling_ThinkRangedCombat_Slotm",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "e2d87d1f",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_DruidWolf_Fenris",
+      "address": "005ed2a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ed2a0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "PlanNextAiMove",
+        "AITHINK_Fn1_DruidWolf_Fenris",
+        "GetOwnerUnit",
+        "FindUnitFromTable",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "SERVER_UNIT_CastSkill",
+        "SetEvent",
+        "RestartAiThink",
+        "UNITS_GetRoom",
+        "DRLGROOM_IsRoomInTown",
+        "AI_Pet_EvaluateMovementPriority",
+        "MONSTERAI_FindTargetInRange",
+        "MONSTERAI_FindBestTarget",
+        "TestIfMonsterCanHitTarget",
+        "GetCollisionDistance",
+        "AI_Pet_ExecuteMovementBehavior",
+        "UNIT_GetUnitState",
+        "UNIT_GetModuloFromSeed",
+        "SKILLEMONST_FindNearbyCorpse",
+        "IsInMeleeRange",
+        "MONSTERAI_CommandRunToUnitDirect",
+        "AITACTICS_SetPathOverrides",
+        "WalkRandomOffset",
+        "AI_ChangeModeAndTargetUnit"
+      ],
+      "usedTypes": [
+        "AI_Hireling_ThinkMeleeCombat_Slotm",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2PlayerAnimMode",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "02c26738",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_DruidWolf",
+      "address": "005ed710",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ed710"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_DruidWolf",
+        "AITHINK_Fn1_DruidWolf_SpiritWolf",
+        "AITHINK_Fn1_DruidWolf_Fenris"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "422451e2",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_DruidBear",
+      "address": "005ed730",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ed730"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "GetOwnerUnit",
+        "AITHINK_Fn1_DruidBear",
+        "FindUnitFromTable",
+        "AI_Pet_ExecuteMovementBehavior",
+        "PlanNextAiMove",
+        "GetDistance",
+        "MONSTERAI_FindBestTarget",
+        "MONSTERAI_FindTargetInRange",
+        "TestIfMonsterCanHitTarget",
+        "UNIT_GetModuloFromSeed",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_WalkToUnit",
+        "MONSTERAI_CommandSkillSequence",
+        "AI_ChangeModeAndTargetUnit",
+        "RestartAiThink"
+      ],
+      "usedTypes": [
+        "AITHINK_Fn1_DruidBear_Slotmc",
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "dcf5cae7",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Totem",
+      "address": "005ed9e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ed9e0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Totem",
+        "GetOwnerUnit",
+        "PlanNextAiMove",
+        "MONSTERAI_FindTargetInRange",
+        "WalkTowardsUnitOffset",
+        "GetCollisionDistance",
+        "GetYPos",
+        "GetXPos",
+        "UNITS_GetRoom",
+        "SUNIT_RelocateUnit",
+        "AI_Pet_ExecuteMovementBehavior",
+        "AI_Pet_EvaluateMovementPriority"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2PlayerAnimMode",
+        "eD2UnitType",
+        "int32_t",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "40a6fa92",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_SetStoredPosition",
+      "address": "005edc00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005edc00"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_SetStoredPosition",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "int32_t"
+      ],
+      "dh": "0c26438d",
+      "paramStorage": [
+        [
+          "pAiParam",
+          "ECX:4"
+        ],
+        [
+          "nParam",
+          "EDX:4"
+        ],
+        [
+          "nX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nY",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn0_NpcBarb",
+      "address": "005edc40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005edc40"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn0_NpcBarb"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "f9981615",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_NpcBarb",
+      "address": "005edc50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005edc50"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_NpcBarb",
+        "AddNodeToTable",
+        "AI_ChangeModeAndTargetUnit",
+        "RestartAiThink",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_CommandRunToUnitDirect",
+        "GetXPos",
+        "GetYPos",
+        "MONSTERAI_CommandWalkToCoords",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t",
+        "uint64_t"
+      ],
+      "dh": "28b86764",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Monster_FindDeadMonsterNearby",
+      "address": "005edf70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005edf70"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_Monster_FindDeadMonsterNearby",
+        "UNITS_GetRoom",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit",
+        "DRLGROOM_GetRoomCoordinates",
+        "MONSTERS_GetUpgradeSkillsAndCount",
+        "SUNITINACTIVE_CheckDeadMonsterAtCoords"
+      ],
+      "usedTypes": [
+        "D2DrlgRoomCoordsStrc",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "46e10826",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_CatapultSpotter",
+      "address": "005ee040",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ee040"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "GetFreeCoordinates_WithIncrementValue",
+        "AITHINK_Fn1_CatapultSpotter",
+        "AI_Monster_FindDeadMonsterNearby",
+        "AI_ChangeModeAndTargetUnit",
+        "UNIT_GetModuloFromSeed",
+        "GetXPosFromDynamicPathUnit",
+        "GetYPosFromDynamicPathUnit",
+        "UNITS_GetRoom",
+        "PlanNextAiMove",
+        "SERVER_UNIT_CastSkill"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2RoomStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "POINT",
+        "SGAMEDATA",
+        "int32_t",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "87d2cc2f",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_DeathMauler",
+      "address": "005ee260",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ee260"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_DeathMauler",
+        "SERVER_UNIT_CastSkill",
+        "MONSTERAI_CommandWalkToUnit",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "672adf07",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Wussie",
+      "address": "005ee3c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ee3c0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "PlanNextAiMove",
+        "AITHINK_Fn1_Wussie",
+        "Q32_FindBarricadePortal",
+        "MONSTERAI_FindNearestUnit",
+        "Q32_CheckNearbyPrisoners",
+        "Q32_OnWussieAllPrisonersFreed",
+        "UNIT_GetModuloFromSeed",
+        "SUNIT_GetClient",
+        "NET_D2GS_SERVER_Send_0x8A_NpcWantsInteract",
+        "Q32_OnBarricadeDestroyed",
+        "AddNodeToTable",
+        "Q32_CheckWussieBarricade",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "MONSTERAI_GetDistanceToCoords",
+        "MONSTERAI_CommandWalkToUnit",
+        "WalkRandomOffset",
+        "Q32_IncrementWussieKillCount",
+        "ZeroPathPointsSize",
+        "EVENT_RemoveUnitTimersByType",
+        "UNITS_GetRoom",
+        "AllocDrlgDelete",
+        "RemoveCollision_Vector",
+        "RemoveUnitFromRoom",
+        "FreeServerUnit"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2ClientStrc",
+        "D2GSPacketSrv0x8A",
+        "D2RoomStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "int64_t",
+        "uint16_t",
+        "uint32_t"
+      ],
+      "dh": "134d521e",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn0_Nihlathak",
+      "address": "005ee5c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ee5c0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn0_Nihlathak"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "76907e54",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Nihlathak",
+      "address": "005ee5d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ee5d0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Nihlathak",
+        "Q34_OnNihlathakAI",
+        "UNIT_GetUnitState",
+        "SetState",
+        "SKILLS_GetSkillByEnum",
+        "MONSTERAI_IsMonsterAttacking",
+        "SKILL_GetMode",
+        "GetSkillId",
+        "MONSTERAI_CastSkillAtRandomOffset",
+        "PlanNextAiMove",
+        "WalkTowardsUnitOffset",
+        "GetSkillLevel",
+        "SKILLS_FindNearbyCorpse",
+        "SERVER_UNIT_CastSkill",
+        "MONSTERAI_HasSkillInSlots",
+        "ForEach",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "UNITS_GetRoom",
+        "MONSTERAI_CanSpawnMonsterAt",
+        "GetMonsterBaseId",
+        "WalkRandomOffset",
+        "MONSTERAI_WalkToUnit"
+      ],
+      "usedTypes": [
+        "D2AiMinionHealScanStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2RoomStrc",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "72f01551",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_AncientStatue",
+      "address": "005eeaa0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eeaa0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_AncientStatue",
+        "Q35_IsAncientsActive",
+        "Q35_GetAncientsState",
+        "UNIT_GetUnitState",
+        "UNITS_GetRoom",
+        "ToggleHasPortalFlagRoom",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "SERVER_UNIT_CastSkill",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "e637f7ac",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_SelectTarget_SameLevelFilter",
+      "address": "005eeb10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eeb10"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_SelectTarget_SameLevelFilter",
+        "UNITS_GetRoom",
+        "DRLGROOM_GetLevelIdFromRoom",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit"
+      ],
+      "usedTypes": [
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "eD2LevelId"
+      ],
+      "dh": "19a994b2",
+      "paramStorage": [
+        [
+          "pSelf",
+          "ECX:4"
+        ],
+        [
+          "pTarget",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_AncientKoric",
+      "address": "005eeb70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eeb70"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_AncientKoric",
+        "GetQuestDataAncients",
+        "UNIT_GetUnitState",
+        "SelectTarget",
+        "IsInMeleeRange",
+        "GetCollisionDistance",
+        "MONSTERAI_HasSkillInSlots",
+        "UNIT_GetModuloFromSeed",
+        "GetXPosFromDynamicPathUnit",
+        "GetYPosFromDynamicPathUnit",
+        "GetDistanceToXY",
+        "MONMODE_InitModeChange",
+        "SKILLS_GetSkillByEnum",
+        "SetCurrentSkill",
+        "SetStepNum",
+        "MONSTERAI_ExecuteLifecycleTransition",
+        "MONSTERAI_WalkToUnit",
+        "RestartAiThink",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2ModeChangeStrc",
+        "D2MonStatsTxt",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "944701e7",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_AncientTalic",
+      "address": "005eeda0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005eeda0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "PlanNextAiMove",
+        "AITHINK_AncientTalic",
+        "GetQuestDataAncients",
+        "SelectTarget",
+        "IsInMeleeRange",
+        "GetCollisionDistance",
+        "WalkTowardsUnitOffset",
+        "RestartAiThink",
+        "UNIT_GetUnitState",
+        "SERVER_UNIT_CastSkill",
+        "AI_ChangeModeAndTargetUnit",
+        "MONSTERAI_CommandWalkToUnitMinStep"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2SkillsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t"
+      ],
+      "dh": "a4361a9d",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_AncientMadawc",
+      "address": "005ef010",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ef010"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_AncientMadawc",
+        "GetQuestDataAncients",
+        "PlanNextAiMove",
+        "SelectTarget",
+        "IsInMeleeRange",
+        "GetCollisionDistance",
+        "UNIT_GetModuloFromSeed",
+        "MONSTERAI_HasSkillInSlots",
+        "MONSTERAI_CommandSkillSequence",
+        "MONSTERAI_WalkToUnit",
+        "RestartAiThink",
+        "AI_ChangeModeAndTargetUnit"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "30fc43d7",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_Ancient",
+      "address": "005ef1a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ef1a0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_Ancient",
+        "AITHINK_AncientKoric",
+        "AITHINK_AncientTalic",
+        "AITHINK_AncientMadawc"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "000f2df2",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unreferenced_005ef1e0",
+      "address": "005ef1e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ef1e0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "Unreferenced_005ef1e0"
+      ],
+      "usedTypes": [
+        "uint8_t *"
+      ],
+      "dh": "1aa48273",
+      "paramStorage": [
+        [
+          "ppData",
+          "ECX:4"
+        ],
+        [
+          "nMask",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_SetClearFlags",
+      "address": "005ef1f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ef1f0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_SetClearFlags"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "60d64a2c",
+      "paramStorage": [
+        [
+          "pAiParam",
+          "ECX:4"
+        ],
+        [
+          "nFlags",
+          "EDX:4"
+        ],
+        [
+          "bSet",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "BaalThroneClearFunc",
+      "address": "005ef210",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ef210"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "BaalThroneClearFunc",
+        "AddSkill",
+        "SKILLS_GetSkillByEnum",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit",
+        "SKILL_SetParam1",
+        "GetGamePointer",
+        "GetYPos",
+        "GetXPos",
+        "SERVER_UNIT_CastSkill"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t"
+      ],
+      "dh": "b3beb659",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "nMonsterPresetId",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn0_BaalThrone",
+      "address": "005ef310",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ef310"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn0_BaalThrone"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "9d80bd0f",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_Fn1_BaalThrone",
+      "address": "005ef320",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ef320"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "ForEach",
+        "AI_Fn1_BaalThrone",
+        "PlanNextAiMove",
+        "MONSTER_TransformMonsterClass",
+        "GetAiGeneral",
+        "AttachCorrectAiFunctionToMonster",
+        "SetState",
+        "AllocStatList",
+        "STATLIST_AttachStatListToUnit",
+        "D2AddStatToStatsListEx",
+        "TXT_SuperUniquesHardcoded_GetSuperUniqueIndex",
+        "MONSTERTBLS_MapSuperUniqueId",
+        "BaalThroneClearFunc",
+        "TXT_SuperUniques_GetLine",
+        "SERVER_UnitQueuePacket0xA4",
+        "SERVER_UNIT_CastSkill",
+        "SetupUpdateEvent_AttachEventSound",
+        "TXT_Skills_GetLine",
+        "UNIT_GetUnitState",
+        "UNIT_GetModuloFromSeed"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiNearbyAllyScanStrc",
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SkillsTxt",
+        "D2StatListExStrc",
+        "D2SuperUniquesTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int16_t",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "92404585",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_BaalToStairs",
+      "address": "005ef620",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ef620"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_BaalToStairs",
+        "ForEach",
+        "PlanNextAiMove",
+        "GetCollisionDistance",
+        "SetFlagToOpenedStairs",
+        "SetState",
+        "ZeroPathPointsSize",
+        "EVENT_RemoveUnitTimersByType",
+        "UNITS_GetRoom",
+        "AllocDrlgDelete",
+        "RemoveCollision_Vector",
+        "RemoveUnitFromRoom",
+        "FreeServerUnit",
+        "AITACTICS_SetPathOverrides",
+        "MONSTERAI_WalkToUnit"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2MonsterAiParameterStruct",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t"
+      ],
+      "dh": "da6ec213",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_BaalTaunt",
+      "address": "005ef710",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ef710"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "PlanNextAiMove",
+        "AITHINK_Fn1_BaalTaunt",
+        "SERVER_UNIT_CastSkill",
+        "GetYPosFromDynamicPathUnit",
+        "GetXPosFromDynamicPathUnit",
+        "UNITS_GetRoom",
+        "SUNIT_RelocateUnit",
+        "MONSTERAI_WalkToUnit"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "29080241",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_BaalTentacle",
+      "address": "005ef820",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ef820"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_BaalTentacle",
+        "GetOwnerUnit",
+        "CheckForModeZeroDeath",
+        "UNIT_GetModuloFromSeed",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove",
+        "SERVER_KillMonster"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "a3c85f13",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_BaalMinion",
+      "address": "005ef910",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ef910"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_BaalMinion",
+        "MONSTERAI_WalkToUnit",
+        "UNIT_GetModuloFromSeed",
+        "SERVER_UNIT_CastSkill",
+        "AI_ChangeModeAndTargetUnit",
+        "PlanNextAiMove",
+        "RestartAiThink"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "9fc06067",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_PutridDefiler_FindHostCallback",
+      "address": "005efa50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005efa50"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_PutridDefiler_FindHostCallback",
+        "SKILLMONST_CanImpregnateTarget",
+        "GetDistance"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "f31a3fb9",
+      "paramStorage": [
+        [
+          "dwUnused",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pCandidate",
+          "Stack[0x4]:4"
+        ],
+        [
+          "dwUnused2",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITHINK_Fn1_PutridDefiler",
+      "address": "005efa90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005efa90"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITHINK_Fn1_PutridDefiler",
+        "AI_ChangeModeAndTargetUnit",
+        "ForEach",
+        "WalkTowardsUnitOffset",
+        "PlanNextAiMove",
+        "IsInMeleeRange",
+        "SERVER_UNIT_CastSkill",
+        "MONSTERAI_WalkToUnit"
+      ],
+      "usedTypes": [
+        "D2AiParamStrc",
+        "D2MonStatsTxt",
+        "D2MonsterAiParameterStruct",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "bc32eedc",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    }
+  ]
+}

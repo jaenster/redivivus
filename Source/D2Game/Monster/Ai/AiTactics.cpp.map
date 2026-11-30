@@ -1,0 +1,1865 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/D2Game/Monster/Ai/AiTactics.cpp",
+  "functions": [
+    {
+      "name": "MONSTERAI_FindTargetInRange",
+      "address": "005dde50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005dde50"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_FindTargetInRange",
+        "MONSTERAI_FindBestTarget"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "100d5e90",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiGeneral",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pDistanceOut",
+          "Stack[0x8]:4"
+        ],
+        [
+          "bResult",
+          "Stack[0xc]:4"
+        ],
+        [
+          "nMaxDistance",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_TargetCallback_FindNearbyPlayer",
+      "address": "005dde80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005dde80"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_TargetCallback_FindNearbyPlayer",
+        "GetDistance",
+        "QUEST_NpcWantsInteract"
+      ],
+      "usedTypes": [
+        "D2MonsterAiParameterStruct",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "4e98bd30",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pPlayerCandidate",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pSearchData",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_FindNearestUnit",
+      "address": "005ddf20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ddf20"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_FindNearestUnit",
+        "UNITS_GetRoom",
+        "ForEach"
+      ],
+      "usedTypes": [
+        "D2MonsterAiParameterStruct",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "a586d665",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pbIsClose",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AI_ChangeModeAndTargetUnit",
+      "address": "005ddf90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ddf90"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AI_ChangeModeAndTargetUnit",
+        "MONMODE_InitModeChange",
+        "MONSTERAI_ExecuteLifecycleTransition"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "6840f208",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nAnimMode",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandSkillAtPosition",
+      "address": "005ddfc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ddfc0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CommandSkillAtPosition",
+        "MONMODE_InitModeChange",
+        "MONSTERAI_ExecuteLifecycleTransition"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "8f12d3dc",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nAnimMode",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nX",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nY",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandSkillSequence",
+      "address": "005de000",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de000"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CommandSkillSequence",
+        "MONMODE_InitModeChange",
+        "GetSkillByIdAndOwner",
+        "SetCurrentSkill",
+        "SetStepNum",
+        "MONSTERAI_ExecuteLifecycleTransition"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t"
+      ],
+      "dh": "ac081c6e",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "eSkill",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nX",
+          "Stack[0xc]:4"
+        ],
+        [
+          "nY",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "PlanNextAiMove",
+      "address": "005de080",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de080"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "PlanNextAiMove",
+        "MONMODE_InitModeChange",
+        "MONSTERAI_ExecuteLifecycleTransition",
+        "EVENT_RemoveUnitTimersByType",
+        "SetEvent"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "70e524c9",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nFrames",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "RestartAiThink",
+      "address": "005de0f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de0f0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "RestartAiThink",
+        "EVENT_RemoveUnitTimersByType",
+        "SetEvent"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "b9f6b386",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nFrames",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "ScheduleAiThink",
+      "address": "005de130",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de130"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "ScheduleAiThink",
+        "EVENT_GetTimerFrame",
+        "EVENT_RemoveUnitTimersByType",
+        "SetEvent"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "bbe51a19",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nDelayFrames",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "AITACTICS_SetPathOverrides",
+      "address": "005de190",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de190"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "AITACTICS_SetPathOverrides",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit",
+        "MONSTERMODE_SetPathOverrides"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "int32_t",
+        "uint8_t"
+      ],
+      "dh": "cc4ef192",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "nPathType",
+          "EDX:4"
+        ],
+        [
+          "nVelocity",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nSteps",
+          "Stack[0x8]:1"
+        ]
+      ]
+    },
+    {
+      "name": "WalkRandomOffset",
+      "address": "005de200",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de200"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "StartMonsterMove",
+        "WalkRandomOffset",
+        "GetXPos",
+        "GetYPos",
+        "RANDOM_RandomNumberSelector"
+      ],
+      "usedTypes": [
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "bc0a35c5",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nRadius",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SendNpcMessageOrHoverText",
+      "address": "005de330",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de330"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "SendNpcMessageOrHoverText",
+        "SUNIT_GetClient",
+        "NET_D2GS_SERVER_Send_0x27_NpcInfo",
+        "__security_check_cookie",
+        "sprintf",
+        "Free",
+        "Alloc",
+        "ROOM_LinkUnitToUpdateList",
+        "GetExpireFrame",
+        "SetEvent"
+      ],
+      "usedTypes": [
+        "D2ClientStrc",
+        "D2GSPacketSrv0x",
+        "D2HoverTextStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "df2598f1",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pNpc",
+          "EDX:4"
+        ],
+        [
+          "pPlayer",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nMessageId",
+          "Stack[0x8]:4"
+        ],
+        [
+          "bSendPacket",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandMoveToPosition",
+      "address": "005de440",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de440"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CommandMoveToPosition",
+        "MONMODE_InitModeChange",
+        "SetStepNum",
+        "MONSTERAI_ExecuteLifecycleTransition"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "11ffe7ad",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nTargetX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nTargetY",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nUnitMode",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandSkillInPlace",
+      "address": "005de490",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de490"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CommandSkillInPlace",
+        "MONMODE_InitModeChange",
+        "SetStepNum",
+        "MONSTERAI_ExecuteLifecycleTransition"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "c187b672",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nTargetX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nTargetY",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nUnitMode",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_MoveToDistance",
+      "address": "005de4e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de4e0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_MoveToDistance",
+        "GetDistance",
+        "GetXPos",
+        "GetYPos",
+        "MONMODE_InitModeChange",
+        "SetStepNum",
+        "MONSTERAI_ExecuteLifecycleTransition"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "14c4a94a",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nAnimMode",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nMaxStep",
+          "Stack[0xc]:4"
+        ],
+        [
+          "nDistance",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandWalkToDistance",
+      "address": "005de6d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de6d0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CommandWalkToDistance",
+        "MONSTERAI_MoveToDistance"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "6afe8b49",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nMaxStep",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nDistance",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_WalkPartialTowardTarget",
+      "address": "005de6f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de6f0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_WalkPartialTowardTarget",
+        "GetCollisionDistance",
+        "GetXPos",
+        "GetYPos",
+        "MONMODE_InitModeChange",
+        "MONSTERAI_ExecuteLifecycleTransition"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t"
+      ],
+      "dh": "f66a7b23",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pAiGeneral",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nDistanceFromTarget",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_GetAliveKillerUnit",
+      "address": "005de830",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de830"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_GetAliveKillerUnit",
+        "GetKillerUnit",
+        "UNITS_CheckIfCanAttackTarget"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint32_t"
+      ],
+      "dh": "e853f003",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_GetTarget_WithWander",
+      "address": "005de890",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de890"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_GetTarget_WithWander",
+        "MONSTERAI_FindBestTarget",
+        "MONSTERAI_IsMonsterAttacking",
+        "GetSomeMonsterStatFlag",
+        "WalkRandomOffset",
+        "PATH_GetUnitCollisionPattern",
+        "GetYPos",
+        "GetXPos",
+        "UNITS_GetRoom",
+        "CheckCollision_BlockPlayer_Type",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "94e20141",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pMonsterAiGeneral",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pnDistanceToTarget",
+          "Stack[0x8]:4"
+        ],
+        [
+          "bEngagedInCombat",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_GetTarget_Hidden",
+      "address": "005de9d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005de9d0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_GetTarget_Hidden",
+        "MONSTERAI_FindBestTarget",
+        "PATH_GetUnitCollisionPattern",
+        "GetYPos",
+        "GetXPos",
+        "UNITS_GetRoom",
+        "CheckCollision_BlockPlayer_Type",
+        "GetSomeMonsterStatFlag",
+        "WalkRandomOffset",
+        "EVENT_RemoveUnitTimersByType",
+        "SetEvent"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2AiParamStrc",
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2CollisionShapeType",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "b329affd",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pMonsterAiGeneral",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nDistanceToTarget",
+          "Stack[0x8]:4"
+        ],
+        [
+          "bEngagedInCombat",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SERVER_UNIT_CastSkill",
+      "address": "005dead0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005dead0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "SERVER_UNIT_CastSkill",
+        "MONMODE_InitModeChange",
+        "GetSkillByIdAndOwner",
+        "SetCurrentSkill",
+        "SetStepNum",
+        "MONSTERAI_ExecuteLifecycleTransition",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2SkillStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "int32_t",
+        "uint8_t"
+      ],
+      "dh": "c5b9fda4",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nSkillMode",
+          "Stack[0x4]:1"
+        ],
+        [
+          "eSkill",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0xc]:4"
+        ],
+        [
+          "nTargetX",
+          "Stack[0x10]:4"
+        ],
+        [
+          "nTargetY",
+          "Stack[0x14]:4"
+        ]
+      ]
+    },
+    {
+      "name": "StartMonsterMove",
+      "address": "005deb60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005deb60"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "StartMonsterMove",
+        "UNIT_GetUnitState",
+        "ResetEngagedCombatAndStats",
+        "SetStepNum",
+        "MONMODE_InitModeChange",
+        "MONSTERAI_ExecuteLifecycleTransition",
+        "EVENT_RemoveUnitTimersByType",
+        "SetUnsetAiFlag",
+        "WalkRandomOffset",
+        "PlanNextAiMove"
+      ],
+      "usedTypes": [
+        "D2AiGeneralStrc",
+        "D2ModeChangeStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2MonsterAnimMode",
+        "int32_t",
+        "uint8_t"
+      ],
+      "dh": "bbfea421",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nAnimMode",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nX",
+          "Stack[0xc]:4"
+        ],
+        [
+          "nY",
+          "Stack[0x10]:4"
+        ],
+        [
+          "nSteps",
+          "Stack[0x14]:1"
+        ],
+        [
+          "nFlags",
+          "Stack[0x18]:1"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandWalkToUnit",
+      "address": "005dec80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005dec80"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "StartMonsterMove",
+        "MONSTERAI_CommandWalkToUnit"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint8_t"
+      ],
+      "dh": "93786296",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nFlags",
+          "Stack[0x8]:1"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_WalkToUnit",
+      "address": "005deca0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005deca0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_WalkToUnit",
+        "SetStepNum",
+        "MONMODE_InitModeChange",
+        "MONSTERAI_ExecuteLifecycleTransition"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "de369a15",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandRunToUnit",
+      "address": "005ded00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ded00"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CommandRunToUnit",
+        "StartMonsterMove"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint8_t"
+      ],
+      "dh": "0f03ffda",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nFlags",
+          "Stack[0x8]:1"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandRunToUnitDirect",
+      "address": "005ded20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ded20"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CommandRunToUnitDirect",
+        "StartMonsterMove"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA"
+      ],
+      "dh": "444f713d",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandWalkToUnitPathType13",
+      "address": "005ded40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ded40"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "StartMonsterMove",
+        "MONSTERAI_CommandWalkToUnitPathType13",
+        "MONSTERMODE_SetPathOverrides"
+      ],
+      "usedTypes": [
+        "D2MonsterPathParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint8_t"
+      ],
+      "dh": "1d6218ec",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nFlags",
+          "Stack[0x8]:1"
+        ]
+      ]
+    },
+    {
+      "name": "WalkToCoords",
+      "address": "005ded90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005ded90"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_ExecuteLifecycleTransition",
+        "WalkToCoords",
+        "SetStepNum",
+        "MONMODE_InitModeChange"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "332dd3d1",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nY",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandMoveToCoords",
+      "address": "005dede0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005dede0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_ExecuteLifecycleTransition",
+        "MONSTERAI_CommandMoveToCoords",
+        "UNIT_GetUnitState",
+        "ResetEngagedCombatAndStats",
+        "SetStepNum",
+        "MONMODE_InitModeChange"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2MonsterAnimMode",
+        "eD2States",
+        "int32_t"
+      ],
+      "dh": "6313a065",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nY",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandWalkToCoords",
+      "address": "005dee50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005dee50"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CommandWalkToCoords",
+        "SetStepNum",
+        "MONMODE_InitModeChange",
+        "MONSTERAI_ExecuteLifecycleTransition",
+        "EVENT_RemoveUnitTimersByType"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "f00f8647",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nY",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandMoveToCoordsRetry",
+      "address": "005deeb0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005deeb0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CommandMoveToCoordsRetry",
+        "UNIT_GetUnitState",
+        "ResetEngagedCombatAndStats",
+        "SetStepNum",
+        "MONMODE_InitModeChange",
+        "MONSTERAI_ExecuteLifecycleTransition",
+        "EVENT_RemoveUnitTimersByType"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2MonsterAnimMode",
+        "eD2States",
+        "int32_t"
+      ],
+      "dh": "0916daf3",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nY",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandWalkToCoordsImmediate",
+      "address": "005def30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005def30"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_ExecuteLifecycleTransition",
+        "MONSTERAI_CommandWalkToCoordsImmediate",
+        "SetStepNum",
+        "MONMODE_InitModeChange"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "9de35555",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nY",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandWalkToUnitMinStep",
+      "address": "005def80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005def80"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "StartMonsterMove",
+        "MONSTERAI_CommandWalkToUnitMinStep"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint8_t"
+      ],
+      "dh": "4afb00ff",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nMinStep",
+          "Stack[0x8]:1"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandRunToUnitMinStep",
+      "address": "005defb0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005defb0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CommandRunToUnitMinStep",
+        "StartMonsterMove"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint8_t"
+      ],
+      "dh": "7bf923f0",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nMinStep",
+          "Stack[0x8]:1"
+        ]
+      ]
+    },
+    {
+      "name": "WalkTowardsUnitOffset",
+      "address": "005defe0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005defe0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "StartMonsterMove",
+        "WalkTowardsUnitOffset",
+        "GetXPos",
+        "GetYPos",
+        "AITACTICS_SetPathOverrides"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "uint8_t"
+      ],
+      "dh": "45aab0a0",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nOffset",
+          "Stack[0x8]:1"
+        ],
+        [
+          "bForce",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandRunAwayFromUnit",
+      "address": "005df140",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005df140"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "StartMonsterMove",
+        "MONSTERAI_CommandRunAwayFromUnit",
+        "GetXPos",
+        "GetYPos",
+        "MONSTERMODE_SetPathOverrides"
+      ],
+      "usedTypes": [
+        "D2MonsterPathParamStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "dad4c738",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pFleeTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nFleeDistance",
+          "Stack[0x8]:1"
+        ],
+        [
+          "nParam",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandWalkAwayFromUnit",
+      "address": "005df2a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005df2a0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CommandWalkAwayFromUnit",
+        "GetXPos",
+        "GetYPos",
+        "UpdateDirection",
+        "SetStepNum",
+        "MONMODE_InitModeChange",
+        "MONSTERAI_ExecuteLifecycleTransition"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "1d79c760",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pFleeTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nFleeDistance",
+          "Stack[0x8]:1"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CommandWalkRandomOffset",
+      "address": "005df400",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005df400"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_ExecuteLifecycleTransition",
+        "MONSTERAI_CommandWalkRandomOffset",
+        "GetXPos",
+        "GetYPos",
+        "RANDOM_RandomNumberSelector",
+        "SetStepNum",
+        "MONMODE_InitModeChange"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "2a781b11",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pCenterUnit",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nRadius",
+          "Stack[0x8]:1"
+        ]
+      ]
+    },
+    {
+      "name": "WalkRandomOffsetAroundUnit",
+      "address": "005df530",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005df530"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "WalkRandomOffsetAroundUnit",
+        "GetXPos",
+        "GetYPos",
+        "RANDOM_RandomNumberSelector",
+        "SetStepNum",
+        "MONMODE_InitModeChange",
+        "MONSTERAI_ExecuteLifecycleTransition",
+        "WalkRandomOffset"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "8682b712",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pOther",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nRadius",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SetCombatStateAndApproachTarget",
+      "address": "005df7d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005df7d0"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "SetCombatStateAndApproachTarget",
+        "AITACTICS_SetPathOverrides",
+        "StartMonsterMove"
+      ],
+      "usedTypes": [
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint8_t"
+      ],
+      "dh": "3597a4d7",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pTarget",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nState",
+          "Stack[0x8]:1"
+        ],
+        [
+          "directionFlags",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTERAI_CastSkillAtRandomOffset",
+      "address": "005df850",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005df850"
+        }
+      ],
+      "namespace": "D2Game::Monster::AI",
+      "calledFunctions": [
+        "MONSTERAI_CastSkillAtRandomOffset",
+        "GetXPos",
+        "GetYPos",
+        "GetGamePointer",
+        "SERVER_UNIT_CastSkill"
+      ],
+      "usedTypes": [
+        "D2SeedStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2Skills",
+        "eD2UnitType",
+        "int32_t",
+        "int64_t",
+        "uint32_t"
+      ],
+      "dh": "62e5bc4a",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "nRange",
+          "EDX:4"
+        ],
+        [
+          "eSkill",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nSkillMode",
+          "Stack[0x8]:1"
+        ]
+      ]
+    }
+  ]
+}
