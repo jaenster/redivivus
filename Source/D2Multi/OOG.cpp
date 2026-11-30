@@ -7,19 +7,3 @@
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
-
-namespace D2Multi::OOG {
-
-int __stdcall OOGUTIL_PrintCallback_SetFlag(D2ControlMsg * pControlMsg) {
-    gnMCPConnectionRestoreResult = 1;
-    return 1;
-}
-
-// 1.14d mac: 002cfbac
-int __stdcall OOGUTIL_DrawCallback_SetModeAndClearMsgLoop(D2ControlMsg * pControlMsg) {
-    gnOpenBNetMode = 4;
-    D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
-    return 1;
-}
-
-} // namespace D2Multi::OOG

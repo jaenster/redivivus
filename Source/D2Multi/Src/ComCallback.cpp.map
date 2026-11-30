@@ -4,28 +4,6 @@
   "file": "Source/D2Multi/Src/ComCallback.cpp",
   "functions": [
     {
-      "name": "EDITBOX_Cb_COMCALLBACK_ClearChannelUserList",
-      "address": "0043db90",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0043db90"
-        }
-      ],
-      "namespace": "D2Multi::ComCallback",
-      "calledFunctions": [
-        "EDITBOX_Cb_COMCALLBACK_ClearChannelUserList",
-        "COMCALLBACK_ClearChannelUserList"
-      ],
-      "dh": "17fdd0ab",
-      "paramStorage": [
-        [
-          "pUnused",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "COMCALLBACK_HandleBannerAdFile",
       "address": "00446b70",
       "lines": [

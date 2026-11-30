@@ -26,6 +26,7 @@ extern D2GameListEntryStrc gbLanGameListEntryNamePadding2[1000];
 // Former interior labels: gaLanGameListEntryName=+0x1 gChatBufferData3=+0x2 gChatBufferData2=+0x3 gwLanGameListEntryPortPrev=+0x31 gnLanGameListEntryPort=+0x33 gnLanGameIPAddr=+0x37 gChatBufferData1=+0x3c gSaveFileBuffer=+0xbd2c gbSaveKeyBindingsFlag=+0xc12b gbOOGUnusedFlag_797261=+0xce21 gbUnusedOOGDataFlag=+0xd029 gbOOGUnusedFlag_79746c=+0xd02c
 extern D2GameListEntryStrc gbLanGameListEntryNamePadding[1000];
 extern char gszOOGRequestedGameName[256];
+extern uint16_t gwLastGameInfoRequestId;
 extern ::D2WinTextBox * gpOOGGameListTextBox;
 extern ::D2WinTextBox * gpOogGameListDetailsPanelControl;
 extern D2ControlStrc * gpOOGJoinGameButton;
