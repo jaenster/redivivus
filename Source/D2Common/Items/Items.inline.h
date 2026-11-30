@@ -105,7 +105,7 @@ static D2_FORCEINLINE uint16_t GetMagicSuffixInline(D2UnitStrc * pUnit, int nInd
     return 0;
 }
 
-static D2_FORCEINLINE int16_t GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex) {
+static D2_FORCEINLINE uint16_t GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->wMagicPrefix[nIndex];
     }

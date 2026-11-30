@@ -255,7 +255,7 @@ void __stdcall SetItemQuality(D2UnitStrc * pUnit, eD2ItemQuality eItemQuality) {
 }
 
 // 1.14d mac: 0016fa3d
-int16_t __stdcall GetMagicPrefix(D2UnitStrc * pUnit, int32_t nIndex) {
+uint16_t __stdcall GetMagicPrefix(D2UnitStrc * pUnit, int32_t nIndex) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->wMagicPrefix[nIndex];
     }
@@ -299,7 +299,7 @@ void __stdcall SetMagicSuffix(D2UnitStrc * pUnit, int16_t wMagicSuffix, int32_t 
 }
 
 // 1.14d mac: 0016fb10
-int16_t __stdcall GetRarePrefix(D2UnitStrc * pUnit) {
+uint16_t __stdcall GetRarePrefix(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->wRarePrefix;
     }
@@ -316,7 +316,7 @@ void __stdcall SetRarePrefix(D2UnitStrc * pUnit, int16_t wRarePrefix) {
 }
 
 // 1.14d mac: 0016fb51
-int16_t __stdcall GetRareSuffix(D2UnitStrc * pUnit) {
+uint16_t __stdcall GetRareSuffix(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->wRareSuffix;
     }

@@ -120,12 +120,12 @@ struct D2UnitDataItemStrc {
     /* 0x24 */ int nActionStamp; // Action timestamp
     /* 0x28 */ int nFileIndex; // File/record index
     /* 0x2C */ int nItemLevel; // Item level (ilvl)
-    /* 0x30 */ int16_t wItemVersion; // Item version
-    /* 0x32 */ int16_t wRarePrefix; // Rare name prefix index
-    /* 0x34 */ int16_t wRareSuffix; // Rare name suffix index
-    /* 0x36 */ int16_t wAutoMagic; // Automagic affix index
-    /* 0x38 */ short wMagicPrefix[3]; // Magic prefix indices (up to 3)
-    /* 0x3E */ short wMagicSuffix[3]; // Magic suffix indices (up to 3)
+    /* 0x30 */ uint16_t wItemVersion; // Item version
+    /* 0x32 */ uint16_t wRarePrefix; // Rare name prefix index
+    /* 0x34 */ uint16_t wRareSuffix; // Rare name suffix index
+    /* 0x36 */ uint16_t wAutoMagic; // Automagic affix index
+    /* 0x38 */ uint16_t wMagicPrefix[3]; // Magic prefix indices (up to 3)
+    /* 0x3E */ uint16_t wMagicSuffix[3]; // Magic suffix indices (up to 3)
     /* 0x44 */ eD2BodyLoc eBodyLoc; // Body location when equipped
     /* 0x45 */ eInventoryPage ePage; // Current inventory page
     /* 0x46 */ uint8_t eExchangePage; // Exchange/trade page

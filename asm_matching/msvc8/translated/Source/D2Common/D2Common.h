@@ -7982,12 +7982,12 @@ struct D2UnitDataItemStrc {
     /* 0x24 */ int nActionStamp; // Action timestamp
     /* 0x28 */ int nFileIndex; // File/record index
     /* 0x2C */ int nItemLevel; // Item level (ilvl)
-    /* 0x30 */ int16_t wItemVersion; // Item version
-    /* 0x32 */ int16_t wRarePrefix; // Rare name prefix index
-    /* 0x34 */ int16_t wRareSuffix; // Rare name suffix index
-    /* 0x36 */ int16_t wAutoMagic; // Automagic affix index
-    /* 0x38 */ short wMagicPrefix[3]; // Magic prefix indices (up to 3)
-    /* 0x3E */ short wMagicSuffix[3]; // Magic suffix indices (up to 3)
+    /* 0x30 */ uint16_t wItemVersion; // Item version
+    /* 0x32 */ uint16_t wRarePrefix; // Rare name prefix index
+    /* 0x34 */ uint16_t wRareSuffix; // Rare name suffix index
+    /* 0x36 */ uint16_t wAutoMagic; // Automagic affix index
+    /* 0x38 */ uint16_t wMagicPrefix[3]; // Magic prefix indices (up to 3)
+    /* 0x3E */ uint16_t wMagicSuffix[3]; // Magic suffix indices (up to 3)
     /* 0x44 */ eD2BodyLoc eBodyLoc; // Body location when equipped
     /* 0x45 */ eInventoryPage ePage; // Current inventory page
     /* 0x46 */ uint8_t eExchangePage; // Exchange/trade page
@@ -8707,7 +8707,7 @@ void __stdcall SetModSeed(struct D2UnitStrc * pUnit, int32_t nModSeed);
 // Returns nQuality from D2UnitDataItemStrc. Returns 2 (NORMAL) if unit is null, not an item, or has no item data. Thirty-seven bytes reading the unit from [EBP+8] and touching EAX only, so it preserves ECX; CalculateTransactionCost_Impl carries a magic-or-better flag there across this call.
 int __stdcall GetItemQuality(struct D2UnitStrc * pUnit);
 void __stdcall SetItemQuality(struct D2UnitStrc * pUnit, eD2ItemQuality eItemQuality);
-int16_t __stdcall GetMagicPrefix(struct D2UnitStrc * pUnit, int32_t nIndex);
+uint16_t __stdcall GetMagicPrefix(struct D2UnitStrc * pUnit, int32_t nIndex);
 void __stdcall SetMagixPrefix(struct D2UnitStrc * pUnit, int16_t wMagicPrefix, int32_t nIndex);
 // Returns nAutoMagic (offset 0x36) from D2UnitDataItemStrc. Returns 0 if unit is null, not an item, or has no item data.
 uint16_t __stdcall GetAutoMagic(struct D2UnitStrc * pUnit);
@@ -8715,9 +8715,9 @@ void __stdcall SetAutoMagic(struct D2UnitStrc * pUnit, int16_t wAutoMagic);
 // Returns magic suffix ID at nIndex (offset 0x3E + nIndex*2) from D2UnitDataItemStrc. Returns 0 if unit is null, not an item, or has no item data.
 uint16_t __stdcall GetMagicSuffix(struct D2UnitStrc * pUnit, int nIndex);
 void __stdcall SetMagicSuffix(struct D2UnitStrc * pUnit, int16_t wMagicSuffix, int32_t nIndex);
-int16_t __stdcall GetRarePrefix(struct D2UnitStrc * pUnit);
+uint16_t __stdcall GetRarePrefix(struct D2UnitStrc * pUnit);
 void __stdcall SetRarePrefix(struct D2UnitStrc * pUnit, int16_t wRarePrefix);
-int16_t __stdcall GetRareSuffix(struct D2UnitStrc * pUnit);
+uint16_t __stdcall GetRareSuffix(struct D2UnitStrc * pUnit);
 void __stdcall SetRareSuffix(struct D2UnitStrc * pUnit, int16_t wRareSuffix);
 BOOL __stdcall CheckItemFlag(struct D2UnitStrc * pUnit, eD2ItemFlag neD2ItemFlag, int32_t nLine, char * szText);
 void __stdcall ITEM_EditItemData_eItemFlag(struct D2UnitStrc * pUnit, eD2ItemFlag eItemFlag, BOOL bSet);
