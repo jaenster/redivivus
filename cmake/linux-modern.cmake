@@ -15,6 +15,7 @@
 #   d2_modern              the game executable ("diablo2"), outside `all` like the Mac one.
 #   d2_modern_objs, d2_modern_opengl_objs, d2_uni_objs, d2_win32posix(_kernel)   as on the Mac.
 #   d2_lua_host_test       with REDIVIVUS_MODS: the Lua host's test program.
+#   d2host                 with REDIVIVUS_SERVER: the dedicated server, native (cmake/linux-server.cmake).
 #   the layer's unit tests (d2_win32posix_test, d2_sockets_test, d2_smem_test, ...).
 
 option(REDIVIVUS_OPENGL
@@ -22,6 +23,8 @@ option(REDIVIVUS_OPENGL
 option(REDIVIVUS_MODS
     "Mods: the mod runtime (Redivivus/Lua, on LuaJIT from 3rdparty/luajit) in d2_modern, every game unit compiled with D2_FEATURE_MODS=1." OFF)
 option(REDIVIVUS_MODS_PATCHABLE "Mods: patchable function entries, which function overrides need." ON)
+option(REDIVIVUS_SERVER
+    "Also build the dedicated server (d2host) from the server modules, every unit of it compiled with D2_TARGET_SERVER=1." OFF)
 
 # char is signed, as on Windows, macOS and x86 Linux: arm64 Linux makes it unsigned, and the
 # decompiled code reads signed counts and offsets through char (the RLE blitters' runs, ...).
@@ -320,3 +323,7 @@ target_link_libraries(d2_win32posix_crt_test PRIVATE Threads::Threads ${CMAKE_DL
 include("${CMAKE_SOURCE_DIR}/cmake/lua-layout-dump.cmake")
 d2_lua_layout_dump_target()
 d2_modern_game_setup(d2_lua_ffi_dump)
+
+if(REDIVIVUS_SERVER)
+    include("${CMAKE_SOURCE_DIR}/cmake/linux-server.cmake")
+endif()

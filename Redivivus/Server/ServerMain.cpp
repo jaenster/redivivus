@@ -9,7 +9,9 @@
 // What is left here is what a console program needs and Game.exe never had: the console
 // entry point and the command line in WinMain's form. Ctrl-C and the console's close
 // button reach the host through its console handler (ServerHost.cpp).
+#if defined(_WIN32)
 #include <windows.h>
+#endif
 
 #include <cstdlib>
 #include <cstring>
@@ -17,8 +19,15 @@
 
 #include "Redivivus/Server/ServerLog.h"
 
+#if defined(_WIN32)
 extern "C" int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int32_t nShowCmd);
+#else
+// The POSIX build has no WinMain: the game's process entry is PreInitApplication, given the
+// command line as one string after the program name (Game/Main.cpp's POSIX main does the same).
+namespace Game::Main { void __fastcall PreInitApplication(int32_t argc, char * * argv); }
+#endif
 
+#if defined(_WIN32)
 namespace Redivivus::Server {
 namespace {
 
@@ -46,7 +55,9 @@ std::string ServerCommandLine() {
 
 }  // namespace
 }  // namespace Redivivus::Server
+#endif
 
+#if defined(_WIN32)
 int main(int, char **) {
     std::string sCmdLine = Redivivus::Server::ServerCommandLine();
     Redivivus::Server::ServerLog("Redivivus dedicated server, command line:%s", sCmdLine.c_str());
@@ -54,3 +65,18 @@ int main(int, char **) {
     Redivivus::Server::ServerLog("stopped");
     return nResult;
 }
+#else
+int main(int argc, char ** argv) {
+    std::string sCmdLine;
+    for (int i = 1; i < argc; i++) {
+        sCmdLine += " ";
+        sCmdLine += argv[i];
+    }
+    sCmdLine += " -server";
+    Redivivus::Server::ServerLog("Redivivus dedicated server, command line:%s", sCmdLine.c_str());
+    char * aszArgv[2] = { argv[0], &sCmdLine[0] };
+    Game::Main::PreInitApplication(2, aszArgv);
+    Redivivus::Server::ServerLog("stopped");
+    return 0;
+}
+#endif
