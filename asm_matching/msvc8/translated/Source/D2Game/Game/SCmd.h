@@ -147,7 +147,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x58 {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 struct D2GSPacketSrv0x5E {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ bool nAvailableQuest[37];
+    /* 0x01 */ uint8_t nAvailableQuest[37];
 };
 
 #endif // D2_MODULE_D2Game
