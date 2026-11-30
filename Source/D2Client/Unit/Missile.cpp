@@ -7714,173 +7714,86 @@ void __fastcall MISSILE_CltDoFn31_HoradricStaff(D2UnitStrc * pUnit) {
     }
 }; D2_STATIC_GUARD(gaMissile031SpreadRangeData, "D2Client::UNIT::Missile::MISSILE_CltDoFn31_HoradricStaff::gaMissile031SpreadRangeData");
 
-    int32_t nLevel;
-    eD2Skills eSkillId;
-    D2UnitStrc* pNewMissile;
-    uint32_t nSpreadMod;
-    int nRandSeedOffsetX;
-    int nPosYTmp;
-    D2UnitStrc* pLightningMissile;
-    int nCurPosY;
-    bool bIsEvenFrame;
     D2SkillArgStrc sSkillArg;
-    int nSpreadPosY;
-    int nSpreadPosX;
-    eD2UnitType eUnitType;
-    D2DynamicPathStrc* pDynamicPath;
-    uint64_t uRandSeed;
-    uint32_t nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
+    D2UnitStrc* pNewMissile;
+    const int nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
     D2UnitStrc* pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
     if (nCurrentFrame == 0x96) {
       GAME::View::SetShake(0x19, 0, 4000, 0);
     }
 
-    uint8_t* pSpreadEntry = (uint8_t*)&gaMissile031SpreadRangeData[0].nDirection;
-    uint32_t nSpreadThreshold = 0x145;
-    do {
-      if ((int)nCurrentFrame > (int)nSpreadThreshold) {
+    for (int i = 0; i < 7; i++) {
+      const D2Missile031SpreadStrc* pSpread = &gaMissile031SpreadRangeData[i];
+      const int nSpreadFrame = 0x145 - 0x19 * i;
+      if (nCurrentFrame > nSpreadFrame) {
         break;
       }
-      if (nCurrentFrame == nSpreadThreshold) {
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nSpreadPosY = pUnit->pPath.pStaticPath->nPosY;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nSpreadPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nSpreadPosY = 0;
-        }
 
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nSpreadPosX = pUnit->pPath.pStaticPath->nPosX;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nSpreadPosX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nSpreadPosX = 0;
-        }
-
-        nLevel = D2Common::Units::Missile::GetLevel(pUnit);
-        eSkillId = D2Common::Units::Missile::GetSkillId(pUnit);
+      if (nCurrentFrame == nSpreadFrame) {
+        const int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+        const int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+        const int nLevel = D2Common::Units::Missile::GetLevel(pUnit);
+        const eD2Skills eSkillId = D2Common::Units::Missile::GetSkillId(pUnit);
         if (pOwner) {
           memset(&sSkillArg, 0, sizeof(sSkillArg));
-          sSkillArg.nX = *(int*)(pSpreadEntry - 8) + nSpreadPosX;
-          sSkillArg.nY = *(int*)(pSpreadEntry - 4) + nSpreadPosY;
           sSkillArg.nFlags = 1;
-          sSkillArg.nMissileTxtNo = MISSILE_Horadriclight;
           sSkillArg.pOwner = pOwner;
+          sSkillArg.nX = pSpread->nOffsetX + nX;
+          sSkillArg.nY = pSpread->nOffsetY + nY;
           sSkillArg.eSkillNo = eSkillId;
           sSkillArg.nSkillLevel = nLevel;
+          sSkillArg.nMissileTxtNo = MISSILE_Horadriclight;
           pNewMissile = Missile::MakeMissile(&sSkillArg);
           if (pNewMissile) {
-            D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pNewMissile->pPath.pDynamicPath, *pSpreadEntry);
+            D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pNewMissile->pPath.pDynamicPath, pSpread->nDirection);
             D2Common::Units::Missile::SetTotalFrames(pNewMissile, nCurrentFrame);
             D2Common::Units::Missile::SetCurrentFrame(pNewMissile, nCurrentFrame);
           }
         }
       }
-
-      pSpreadEntry += 0xc;
-      nSpreadThreshold -= 0x19;
-    } while ((intptr_t)pSpreadEntry < (intptr_t)((char*)&gaMissile031SpreadRangeData + sizeof(gaMissile031SpreadRangeData) + 8));
-
-    if ((int)nCurrentFrame < 0xa5) {
-      bIsEvenFrame = !((int)nCurrentFrame % 2);
-      if (bIsEvenFrame) {
-        memset(&sSkillArg, 0, sizeof(sSkillArg));
-        eUnitType = pUnit->eUnitType;
-        sSkillArg.nFlags = 0x21;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          sSkillArg.nX = pUnit->pPath.pStaticPath->nPosX;
-          sSkillArg.pOwner = pOwner;
-        } else if (pUnit->pPath.pDynamicPath) {
-          sSkillArg.pOwner = pOwner;
-          sSkillArg.nX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-        } else {
-          sSkillArg.nX = 0;
-          sSkillArg.pOwner = pOwner;
-        }
-
-        eUnitType = pUnit->eUnitType;
-        int nYValue;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nYValue = pUnit->pPath.pStaticPath->nPosY;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nYValue = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nYValue = 0;
-        }
-
-        sSkillArg.nY = nYValue;
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nRandSeedOffsetX = pUnit->pPath.pStaticPath->nPosX;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nRandSeedOffsetX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nRandSeedOffsetX = 0;
-        }
-
-        sSkillArg.nUnitX = nRandSeedOffsetX - 0xd;
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nPosYTmp = pUnit->pPath.pStaticPath->nPosY;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nPosYTmp = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-        } else {
-          nPosYTmp = 0;
-        }
-
-        sSkillArg.nUnitY = nPosYTmp + 3;
-        sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
-        sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-        sSkillArg.nMissileTxtNo = MISSILE_Horadriclightning;
-        pLightningMissile = Missile::MakeMissile(&sSkillArg);
-        if (pLightningMissile) {
-          Engine::Particle::SetPosVectorShifted(pLightningMissile, 0, 0, 0x46);
-          Engine::Particle::SetOffsetVector(pLightningMissile, 0, 0, -1, 1);
-          pDynamicPath = pLightningMissile->pPath.pDynamicPath;
-          D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pDynamicPath, 0x15);
-          D2Common::PATH::DynamicPath::SetUnsetFlags0x40(pDynamicPath, 0);
-        }
-      }
     }
-    if ((int)nCurrentFrame < 0x96) {
-      D2SeedStrc DVar1;
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nPosYTmp = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nPosYTmp = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nPosYTmp = 0;
-      }
 
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nCurPosY = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nCurPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nCurPosY = 0;
-      }
-
+    if (nCurrentFrame < 0xa5 && !(nCurrentFrame % 2)) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
-      uRandSeed = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-      sSkillArg.nUnitX = (int)((uint32_t)uRandSeed % 5) + 1 + nPosYTmp - 0xd;
-      DVar1 = D2_SEED_NEXT_VAL(uRandSeed);
-      pUnit->sSeed = DVar1;
-      sSkillArg.nUnitY = DVar1.nSeedLow % 10 - 5 + nCurPosY + 3;
       sSkillArg.nFlags = 0x21;
       sSkillArg.pOwner = pOwner;
-      sSkillArg.nX = nPosYTmp - 0xd;
-      sSkillArg.nY = nCurPosY + 3;
+      sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+      sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - 0xd;
+      sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) + 3;
+      sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
+      sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
+      sSkillArg.nMissileTxtNo = MISSILE_Horadriclightning;
+      pNewMissile = Missile::MakeMissile(&sSkillArg);
+      if (pNewMissile) {
+        Engine::Particle::SetPosVectorShifted(pNewMissile, 0, 0, 0x46);
+        Engine::Particle::SetOffsetVector(pNewMissile, 0, 0, -1, 1);
+        D2DynamicPathStrc* pDynamicPath = pNewMissile->pPath.pDynamicPath;
+        D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pDynamicPath, 0x15);
+        D2Common::PATH::DynamicPath::SetUnsetFlags0x40(pDynamicPath, 0);
+      }
+    }
+
+    if (nCurrentFrame < 0x96) {
+      const int nDustX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - 0xd;
+      const int nDustY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) + 3;
+      memset(&sSkillArg, 0, sizeof(sSkillArg));
+      sSkillArg.nFlags = 0x21;
+      sSkillArg.pOwner = pOwner;
+      sSkillArg.nX = nDustX;
+      sSkillArg.nY = nDustY;
+      const uint64_t lFirstRoll = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
+      sSkillArg.nUnitX = nDustX + (int)((uint32_t)lFirstRoll % 5) + 1;
+      const uint64_t lSecondRoll = (uint64_t)(uint32_t)lFirstRoll * 0x6ac690c5 + (lFirstRoll >> 32);
+      pUnit->sSeed.nSeedHigh = (uint32_t)(lSecondRoll >> 32);
+      pUnit->sSeed.nSeedLow = (uint32_t)lSecondRoll;
+      sSkillArg.nUnitY = nDustY + (int)((uint32_t)lSecondRoll % 10) - 5;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       sSkillArg.nMissileTxtNo = MISSILE_Dust;
-      pLightningMissile = Missile::MakeMissile(&sSkillArg);
-      if (pLightningMissile) {
-        D2Common::Units::SetAnimationSpeed(pLightningMissile, 0x40);
+      pNewMissile = Missile::MakeMissile(&sSkillArg);
+      if (pNewMissile) {
+        D2Common::Units::SetAnimationSpeed(pNewMissile, 0x40);
       }
     }
 

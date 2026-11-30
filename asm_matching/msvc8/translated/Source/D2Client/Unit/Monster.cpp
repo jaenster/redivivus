@@ -777,188 +777,134 @@ void __fastcall FreeMonster(D2UnitStrc * pUnit) {
 // Morphs an existing unit into a different monster type (nClassId), used by polymorph/transform effects. Validates nClassId against MonStats/MonStats2 tables, then tears down the old unit's gfx, inventory, lightmap and AI param block, assigns the new classId, and rebuilds it: sets velocities/collision, recreates inventory if the new monster is interactive, allocates a fresh stat list and applies base stats (attackrate/velocity/animrate=100, per-difficulty resistances from MonStats, maxhp/hitpoints=0x8000), reseeds the gfx start frame, updates targetable/shadow/attackable unit flags from MonStats2, recreates the skill list adding the 8 MonStats skills, randomizes facing for non-NPCs, reinits gfx (WALL2_InitUnitGfx) and computes a palette-shift index from TransLvl with special-case overrides for certain classIds/difficulties. Returns early without effect if the unit has no dynamic path.
 // 1.14d mac: 00118d91
 void __fastcall MONSTER_TransformToClassId(D2UnitStrc * pUnit, int32_t nClassId) {
-    D2InventoryStrc* pInventory;
-    eD2UnitFlags eUpdatedFlags;
-    D2SkillListStrc* pSkillsList;
-    uint32_t nDifficultyForPal;
-    DWORD nPalShiftIdx;
-    short int* pSkillIdPtr;
-    D2UnitDataMonsterStrc* pMonData;
-    D2MonStatsTxt* pMonStatsTxtNew;
-    pMonStatsTxtNew = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
-    if (!pMonStatsTxtNew) {
+    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
+    if (!pMonStatsTxt) {
       return;
     }
 
-    int nMonStats2Idx;
-    nMonStats2Idx = (int)pMonStatsTxtNew->MonStatsEx;
-    D2MonStats2Txt* pMonStats2;
-    pMonStats2 = nMonStats2Idx >= 0 && nMonStats2Idx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Idx : nullptr;
-    if (!pMonStats2) {
+    D2MonStats2Txt* pMonStats2Txt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nClassId);
+    if (!pMonStats2Txt) {
       return;
     }
 
     Engine::Gfx::FreeGfxInfo(pUnit);
     CUnit::CleanupInventory(pUnit, 0);
     D2Common::INVENTORY::Inventory::STRUCT_FreeInventory(pUnit->pInventory);
-    pUnit->pInventory = 0;
+    pUnit->pInventory = nullptr;
     CUnit::FreeLightMap(pUnit);
-    D2LightMapStrc* pLightMap;
-    pLightMap = D2Common::Skills::SwapLightMap(pUnit, nullptr);
+    D2LightMapStrc* pLightMap = D2Common::Skills::SwapLightMap(pUnit, nullptr);
     if (pLightMap) {
       Draw::LightMap::FreeLightMap(pLightMap);
     }
-    if (pUnit->eUnitType == UNIT_MONSTER) {
-      pMonData = pUnit->pUnitData.pUnitDataMonster;
+
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+      D2UnitDataMonsterStrc* pMonData = pUnit->pUnitData.pUnitDataMonster;
       if (pMonData && pMonData->pPathParamOrName.wszMonsterName) {
         D2_FREE_AT(pMonData->pPathParamOrName.wszMonsterName, ".\\UNIT\\Monster.cpp", 0x66);
         pMonData->pPathParamOrName.wszMonsterName = 0;
       }
     }
 
-    D2DynamicPathStrc* pDynamicPath;
-    pDynamicPath = pUnit->pPath.pDynamicPath;
     pUnit->uSideData.pClientSide.nPaletteIndex = 0;
     pUnit->nClassId = nClassId;
+    D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
       return;
     }
 
-    D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, (int)pMonStatsTxtNew->Velocity << 8, ".\\UNIT\\Monster.cpp", 0x2b8);
+    D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, pMonStatsTxt->Velocity << 8, ".\\UNIT\\Monster.cpp", 0x2b8);
     D2Common::PATH::DynamicPath::PATH_RestoreMonsterCollision(pUnit, 0);
-    if (pMonStatsTxtNew->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1] && !pUnit->pInventory) {
-      pInventory = D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(nullptr, pUnit);
-      pUnit->pInventory = pInventory;
+    if ((pMonStatsTxt->aFlagBytes[TxtMonStatsField0x0c_ns::interact >> 3] & Fog::BitBuffer::gadwBitMasks[TxtMonStatsField0x0c_ns::interact & 7]) && !pUnit->pInventory) {
+      pUnit->pInventory = D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(nullptr, pUnit);
     }
 
     D2Common::Stats::StatsEx::AllocStatListEx(pUnit, 0, nullptr, nullptr);
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_attackrate, 100, 0);
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_velocitypercent, 100, 0);
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_other_animrate, 100, 0);
-    uint8_t bVar2;
-    bVar2 = GAME::Game::GetDificulity();
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_damageresist, (int)pMonStatsTxtNew->aResDm[bVar2], 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_magicresist, (int)pMonStatsTxtNew->aResMa[bVar2], 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, (int)pMonStatsTxtNew->aResFi[bVar2], 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, (int)pMonStatsTxtNew->aResLi[bVar2], 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, (int)pMonStatsTxtNew->aResCo[bVar2], 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_poisonresist, (int)pMonStatsTxtNew->aResPo[bVar2], 0);
+    const int nDifficulty = GAME::Game::GetDificulity();
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_damageresist, pMonStatsTxt->aResDm[nDifficulty], 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_magicresist, pMonStatsTxt->aResMa[nDifficulty], 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, pMonStatsTxt->aResFi[nDifficulty], 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, pMonStatsTxt->aResLi[nDifficulty], 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, pMonStatsTxt->aResCo[nDifficulty], 0);
+    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_poisonresist, pMonStatsTxt->aResPo[nDifficulty], 0);
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxhp, 0x8000, 0);
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, 0x8000, 0);
     D2Common::Units::ChangeAnimMode(pUnit, 1);
-    uint32_t nRandStartFrame;
-    nRandStartFrame = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, pUnit->nFrameCount);
-    pUnit->nGfxCurrentFrame = nRandStartFrame;
-    if (pMonStats2->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
+    pUnit->nGfxCurrentFrame = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, pUnit->nFrameCount);
+
+    if (pMonStats2Txt->aFlagBytes[TXTMonStats2Field0x04DWORD_ns::isSel >> 3] & Fog::BitBuffer::gadwBitMasks[TXTMonStats2Field0x04DWORD_ns::isSel & 7]) {
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
     } else {
       pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
     }
 
     pUnit->eUnitFlagsEx &= ~UNITFLAGEX_NODRAW;
-    if (!(pMonStats2->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6])) {
+    if (!(pMonStats2Txt->aFlagBytes[TXTMonStats2Field0x04DWORD_ns::shadow >> 3] & Fog::BitBuffer::gadwBitMasks[TXTMonStats2Field0x04DWORD_ns::shadow & 7])) {
       pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW;
     } else {
       pUnit->eUnitFlags &= ~UNITFLAG_DRAWSHADOW;
     }
 
     pUnit->eUnitFlags |= UNITFLAG_ISVALIDTARGET;
-    if (pMonStats2->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
-      eUpdatedFlags = pUnit->eUnitFlags | UNITFLAG_CANBEATTACKED;
+    if (pMonStats2Txt->aFlagBytes[TXTMonStats2Field0x04DWORD_ns::isAtt >> 3] & Fog::BitBuffer::gadwBitMasks[TXTMonStats2Field0x04DWORD_ns::isAtt & 7]) {
+      pUnit->eUnitFlags |= UNITFLAG_CANBEATTACKED;
     } else {
-      eUpdatedFlags = pUnit->eUnitFlags & ~UNITFLAG_CANBEATTACKED;
+      pUnit->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
     }
 
-    pUnit->eUnitFlags = eUpdatedFlags;
     MONSTER_SetMonStatsTxtAndType(pUnit, 0);
     MONSTER_InitSpecialMonster(pUnit, nClassId);
     MONSTER_InitLightMap(pUnit);
     MonUnique::MONUNIQUE_ApplyModifierEffects(pUnit);
-    pSkillsList = D2Common::Skills::STRUCT_CreateSkillsList(nullptr);
-    pUnit->pSkillsList = pSkillsList;
-    pSkillIdPtr = pMonStatsTxtNew->aSkill;
-    nMonStats2Idx = 0;
-    do {
-      if (*pSkillIdPtr >= 0) {
-        D2Common::Skills::AddSkill(pUnit, (int)*pSkillIdPtr, (int)pMonStatsTxtNew->aSkLvl[nMonStats2Idx], 0, ".\\UNIT\\Monster.cpp", 0x2ea);
+    pUnit->pSkillsList = D2Common::Skills::STRUCT_CreateSkillsList(nullptr);
+    for (int nSkill = 0; nSkill < 8; nSkill++) {
+      if (pMonStatsTxt->aSkill[nSkill] >= 0) {
+        D2Common::Skills::AddSkill(pUnit, pMonStatsTxt->aSkill[nSkill], pMonStatsTxt->aSkLvl[nSkill], 0, ".\\UNIT\\Monster.cpp", 0x2ea);
       }
+    }
 
-      pSkillIdPtr++;
-      nMonStats2Idx++;
-    } while (nMonStats2Idx < 8);
-
-    if (!(pMonStatsTxtNew->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-      uint32_t DVar1;
-      DVar1 = D2_SeedRoll(&pUnit->sSeed);
-      D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pDynamicPath, (uint8_t)DVar1 & 0x3f);
+    if (!(pMonStatsTxt->aFlagBytes[TxtMonStatsField0x0c_ns::npc >> 3] & Fog::BitBuffer::gadwBitMasks[TxtMonStatsField0x0c_ns::npc & 7])) {
+      D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pDynamicPath, D2_SeedRoll(&pUnit->sSeed) & 0x3f);
     }
 
     GAME::Wall2::WALL2_InitUnitGfx(pUnit);
-    nPalShiftIdx = 2;
-    if (pMonStatsTxtNew->TransLvl < 8) {
-      nPalShiftIdx = pMonStatsTxtNew->TransLvl + 2;
+    int nPalShiftIdx = 2;
+    if (pMonStatsTxt->TransLvl < 8) {
+      nPalShiftIdx = pMonStatsTxt->TransLvl + 2;
     }
 
-    nMonStats2Idx = pUnit->nClassId;
-    if (nMonStats2Idx < 0 || nMonStats2Idx >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      nMonStats2Idx = -1;
-      check_andariel_duriel:
-      if (nMonStats2Idx != 0x9c && nMonStats2Idx != 0xd3) {
-        goto clamp_pal_shift;
-      }
-      pick_difficulty_palette:
-      *(uint8_t*)(char*)&nDifficultyForPal = GAME::Game::GetDificulity();
-      nDifficultyForPal = (uint32_t)(uint8_t)nDifficultyForPal;
-      switch (nDifficultyForPal) {
-        case 1:
-          {
+    const int nValidClassId = pUnit->nClassId >= 0 && pUnit->nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? pUnit->nClassId : -1;
+    switch (nValidClassId) {
+      case 0x9c:
+      case 0xd3:
+      case 0xf2:
+      case 0xf3:
+        switch (GAME::Game::GetDificulity()) {
+          case 0:
+            nPalShiftIdx = 2;
+            break;
+          case 1:
             nPalShiftIdx = 3;
-            goto apply_pal_shift;
-          }
-        case 2:
-          {
+            break;
+          case 2:
             nPalShiftIdx = 4;
-            goto apply_pal_shift;
-          }
-        default:
-          {
-            goto clamp_pal_shift;
-          }
-        case 0:
-          {
             break;
-          }
-      }
-    } else {
-      if (nMonStats2Idx <= 0xf3) {
-        if (nMonStats2Idx < 0xf2) {
-          goto check_andariel_duriel;
         }
-
-        goto pick_difficulty_palette;
-      }
-
-      switch (nMonStats2Idx) {
-        case 0x14d:
-          {
-            nPalShiftIdx = 5;
-            goto apply_pal_shift;
-          }
-        case 0x20f:
-          {
-            Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_catapult_death_e, 5, 0, 0, 0, 0, 0);
-            break;
-          }
-      }
-
-      clamp_pal_shift:
-      if ((int32_t)nPalShiftIdx < 8) {
-        goto apply_pal_shift;
-      }
+        break;
+      case 0x14d:
+        nPalShiftIdx = 5;
+        break;
+      case 0x20f:
+        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_catapult_death_e, 5, 0, 0, 0, 0, 0);
+        break;
     }
 
-    nPalShiftIdx = 2;
-    apply_pal_shift:
+    if (nPalShiftIdx >= 8) {
+      nPalShiftIdx = 2;
+    }
+
     CUnit::SetGfxSequenceData(pUnit, nPalShiftIdx);
     CUnit::SetPalShiftIndex(pUnit, nPalShiftIdx);
 }
