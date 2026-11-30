@@ -1099,7 +1099,7 @@ namespace Storm::Source::SLog {
 // @blizzard SLogClose (SLOG.CPP)
 void __stdcall SLogClose(uint32_t nHandle);
 // @blizzard SLogCreate (SLOG.CPP)
-void __stdcall SLogCreate(LPCSTR szFileName, uint32_t dwUnused, int * pnHandleOut);
+BOOL __stdcall SLogCreate(LPCSTR szFileName, uint32_t dwUnused, int * pnHandleOut);
 // Adds nDelta to the log's indent (D2SLogStrc.nIndent) and returns the previous indent; 0 if nHandle has no log.
 // Provenance: 1.14d asm 00420120 (SLOG_LockLog, [ctx+0x14] += delta); caller BNET_LogIndent.
 int32_t __stdcall SLogSetIndent(uint32_t nHandle, int32_t nDelta);

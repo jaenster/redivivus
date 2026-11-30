@@ -94,8 +94,8 @@ BOOL __stdcall SSYSTEM_GetSystemOption(uint32_t nOptionId, uint32_t * pOutValue,
 BOOL __stdcall SSYSTEM_SetSystemOption(uint32_t nOptionId, uint32_t * pValue, int32_t nValueSize) {
     D2_CHECKS_BEGIN;
     D2_CHECK(pValue);
-    D2_CHECKS_END(SErr::SErrSetLastError(ERROR_INVALID_PARAMETER), 0);
-    SErr::SErrSetLastError(ERROR_INVALID_PARAMETER);
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    SErr::SErrSetLastError(0x57);
     switch (nOptionId) {
       case 1:
         if (nValueSize != 4) {

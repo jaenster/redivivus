@@ -29,7 +29,7 @@ D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_Initialize", ::Storm::Source::SSyst
 #endif
 D2LUA_OV_CHECK("Storm.Source.SSystem.StormGetInstance", ::Storm::Source::SSystem::d2lua_ov_14432, "p");
 D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_GetSystemOption", ::Storm::Source::SSystem::d2lua_ov_14433, "nnpp");
-D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_SetSystemOption", ::Storm::Source::SSystem::d2lua_ov_14434, "vnpn");
+D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_SetSystemOption", ::Storm::Source::SSystem::d2lua_ov_14434, "nnpn");
 #if !D2_MAC_CARBON
 D2LUA_OV_CHECK("Storm.Source.SSystem.SSYSTEM_InitializeAndReturn", ::Storm::Source::SSystem::d2lua_ov_14435, "nn");
 #endif
@@ -49,7 +49,7 @@ static const D2LuaOvEntry s_aEntries[] = {
 #endif
     D2LUA_OV(14432, "Storm.Source.SSystem.StormGetInstance", ::Storm::Source::SSystem::d2lua_ov_14432, 6, "p", "HMODULE"),
     D2LUA_OV(14433, "Storm.Source.SSystem.SSYSTEM_GetSystemOption", ::Storm::Source::SSystem::d2lua_ov_14433, 6, "nnpp", "uint32_t|uint32_t"),
-    D2LUA_OV(14434, "Storm.Source.SSystem.SSYSTEM_SetSystemOption", ::Storm::Source::SSystem::d2lua_ov_14434, 6, "vnpn", "uint32_t"),
+    D2LUA_OV(14434, "Storm.Source.SSystem.SSYSTEM_SetSystemOption", ::Storm::Source::SSystem::d2lua_ov_14434, 6, "nnpn", "uint32_t"),
 #if !D2_MAC_CARBON
     D2LUA_OV(14435, "Storm.Source.SSystem.SSYSTEM_InitializeAndReturn", ::Storm::Source::SSystem::d2lua_ov_14435, 6, "nn", ""),
 #endif

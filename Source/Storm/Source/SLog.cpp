@@ -174,9 +174,9 @@ BOOL __stdcall SLogCreate(LPCSTR szFileName, uint32_t dwUnused, int * pnHandleOu
     D2_CHECK(*szFileName != '\0');
     D2_CHECKS_ASSUME_(*szFileName != '\0');
     D2_CHECK_BLANK(pnHandleOut, *pnHandleOut = 0);
-    D2_CHECKS_END(SErr::SErrSetLastError(ERROR_INVALID_PARAMETER), 0);
-    HANDLE hFile = CreateFileA(szFileName, GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-    if (hFile == INVALID_HANDLE_VALUE) {
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    HANDLE hFile = CreateFileA(szFileName, 0x40000000, 3, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
+    if (hFile == (HANDLE)-1) {
       return 0;
     }
 
