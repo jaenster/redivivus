@@ -253,7 +253,7 @@ void __fastcall PLAYERSTATS_LevelUp(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_stamina, nCurrentStat, 0);
     D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, pCharStats->StatPerLevel * nLevelDelta, 0);
     D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_newskills, nLevelDelta, 0);
-    sunitproxy::SUNITPROXY_RefreshGambleForAllNpcs(pGame, nNewLevel);
+    sunitproxy::SUNITPROXY_RefreshGambleForAllNpcs(pGame, pUnit, nNewLevel);
     SUnit::SetupUpdateEvent_AttachEventSound(pUnit, UNITEVENTCALLBACK_AITHINK, pUnit);
     SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo, pUnit);
     ITEMS::ItemMode::ITEMMODE_RecalcAllEquippedStats(pGame, pUnit);
