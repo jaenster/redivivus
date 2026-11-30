@@ -4577,121 +4577,108 @@ int UI_ButtonCallback_CloseDialog() {
 // @sourcefile .\UI\ui.cpp
 // 1.14d mac: 000f9167
 void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
-    int nGoldInventory;
     uint16_t* pwszPrompt;
     D2TextLineStrc* pWordWrapLine;
     uint16_t wPromptLocaleId;
     uint16_t wszPromptText[256];
     int nWordWrapLineCount;
     int pnCurrentGold;
-    eD2UnitStat eGoldStat;
-    eD2UnitStat eGoldStatType;
-    uint16_t nStatLayer;
     D2TextLineStrc* pNextWordWrapLine;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
-    if (pPlayer) {
-      int nGoldBank;
-      pPlayer = UNIT::Player::GetPlayerUnit_UI();
-      pPlayer = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pPlayer->pInventory);
-      if (!pPlayer) {
-        if (!Dialog::gpDialog) {
-          if (!gbKeyConfigModeActiveInDialog) {
-            CmdTbl::CMD_ToggleKeyConfigMode(0, 1);
-            gbKeyConfigModeActiveInDialog = 1;
-          }
-
-          gnGoldDialogTransactionMode = 0;
-          switch (nTransactionType) {
-            case 0:
-              UI_SetGoldStashMode();
-            wPromptLocaleId = 0xfc1;
-            eGoldStat = UNITSTAT_gold;
-            break;
-            case 1:
-              wPromptLocaleId = 0xfc1;
-            Inv::INV_StashOpenedWithGold(1);
-            eGoldStat = UNITSTAT_gold;
-            break;
-            case 2:
-              wPromptLocaleId = 0xfce;
-            Inv::INV_StashOpenedWithGold(2);
-            eGoldStat = UNITSTAT_gold;
-            break;
-            case 3:
-              wPromptLocaleId = 0xfd1;
-            Inv::INV_StashOpenedWithGold(3);
-            eGoldStat = UNITSTAT_gold;
-            break;
-            case 4:
-              wPromptLocaleId = 0xfd2;
-            Inv::INV_StashOpenedWithGold(4);
-            eGoldStat = UNITSTAT_goldbank;
-            break;
-            default:
-              UI_CloseCurrentDialog();
-            return;
-          }
-
-          nStatLayer = 0;
-          pPlayer = UNIT::Player::GetPlayerUnit_UI();
-          pnCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, eGoldStat, nStatLayer);
-          gnGoldDialogTransactionType = nTransactionType;
-          Dialog::gpDialog = Dialog::AllocDialogStrcWithBackground(215, 140, UI_DialogCloseCallback, nullptr, 0, 1);
-          Dialog::DIALOG_SetHighlightStyle(Dialog::gpDialog, 1);
-          D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-          Fog::File::CONTAINER_InitializeBuffer(wszPromptText, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-          memset(wszPromptText, 0, 0x200);
-          if (nTransactionType == 5) {
-            nStatLayer = 0;
-            eGoldStatType = UNITSTAT_goldbank;
-            nGoldBank = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), eGoldStatType, nStatLayer);
-            nStatLayer = 0;
-            eGoldStatType = UNITSTAT_gold;
-            nGoldInventory = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), eGoldStatType, nStatLayer);
-            nGoldBank += nGoldInventory;
-            D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszPromptText, D2Lang::StrTable::strtable::GetLocaleString(wPromptLocaleId), nGoldBank);
-          } else {
-            pwszPrompt = D2Lang::StrTable::strtable::GetLocaleString(wPromptLocaleId);
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszPromptText, pwszPrompt);
-          }
-
-          pWordWrapLine = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wszPromptText, &nWordWrapLineCount, 200);
-          while (pWordWrapLine) {
-            Dialog::AddStringData(Dialog::gpDialog, pWordWrapLine->wszLine, 0x18, 0, 4, 1, nullptr, 0);
-            pNextWordWrapLine = pWordWrapLine->pNext;
-            D2_FREE_AT(pWordWrapLine->wszLine, ".\\UI\\ui.cpp", 0x1827);
-            D2_FREE_AT(pWordWrapLine, ".\\UI\\ui.cpp", 0x1828);
-            pWordWrapLine = pNextWordWrapLine;
-          }
-
-          gpCurrentDialog = (::SpinnerWrapper*)new SpinnerWrapperClass(0xdf, 0xdb, 0, (fpSpinnerRepeatAction)UI_GoldDialogScrollCallback);
-          Dialog::AllocDialogSub(Dialog::gpDialog, gpCurrentDialog, 0, 0);
-          gpDialogDefaultActionCallback = (::EditBoxWrapper*)new EditBoxWrapperClass(0x102, 0xe4, 100, 1, pnCurrentGold, 10, UI_GoldInputCallback_ReturnZero, 1);
-          Dialog::AllocDialogSub(Dialog::gpDialog, gpDialogDefaultActionCallback, 0, 0);
-          if (gpDialogDefaultActionCallback) {
-            gpDialogDefaultActionCallback->pVtable->SetKeyRepeat(gpDialogDefaultActionCallback, 1);
-          }
-
-          gpUiGoldTransactionDialog = (::ButtonWrapper*)new ButtonWrapperClass(0xfa, 0x11f, 0, UI_GoldDialogConfirmCallback);
-          Dialog::AllocDialogSub(Dialog::gpDialog, gpUiGoldTransactionDialog, 0, 0);
-          gpUiGoldTransactionDialog->pVtable->SetAccelerator(gpUiGoldTransactionDialog, 1);
-          gpUiGoldDialogCancelButton = (::ButtonWrapper*)new ButtonWrapperClass(0x163, 0x11f, 1, UI_ButtonCallback_CloseDialog);
-          Dialog::AllocDialogSub(Dialog::gpDialog, gpUiGoldDialogCancelButton, 0, 0);
-          if (nTransactionType == 2) {
-            Trade::CancelTrade();
-            return;
-          }
-          if ((nTransactionType == 3 || nTransactionType == 7 || nTransactionType == 6) && gpDialogDefaultActionCallback) {
-            gpDialogDefaultActionCallback->pVtable->SetNumber(gpDialogDefaultActionCallback, pnCurrentGold);
-            return;
-          }
-        }
-
-        return;
-      }
+    if (!UNIT::Player::GetPlayerUnit_UI()) {
+      UI_CloseCurrentDialog();
+      return;
     }
 
-    UI_CloseCurrentDialog();
+    if (D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(UNIT::Player::GetPlayerUnit_UI()->pInventory)) {
+      UI_CloseCurrentDialog();
+      return;
+    }
+
+    if (Dialog::gpDialog) {
+      return;
+    }
+
+    if (!gbKeyConfigModeActiveInDialog) {
+      CmdTbl::CMD_ToggleKeyConfigMode(0, 1);
+      gbKeyConfigModeActiveInDialog = 1;
+    }
+
+    gnGoldDialogTransactionMode = 0;
+    switch (nTransactionType) {
+      case 0:
+        UI_SetGoldStashMode();
+        wPromptLocaleId = 0xfc1;
+        pnCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
+        break;
+      case 1:
+        wPromptLocaleId = 0xfc1;
+        Inv::INV_StashOpenedWithGold(1);
+        pnCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
+        break;
+      case 2:
+        wPromptLocaleId = 0xfce;
+        Inv::INV_StashOpenedWithGold(2);
+        pnCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
+        break;
+      case 3:
+        wPromptLocaleId = 0xfd1;
+        Inv::INV_StashOpenedWithGold(3);
+        pnCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
+        break;
+      case 4:
+        wPromptLocaleId = 0xfd2;
+        Inv::INV_StashOpenedWithGold(4);
+        pnCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0);
+        break;
+      default:
+        UI_CloseCurrentDialog();
+        return;
+    }
+
+    gnGoldDialogTransactionType = nTransactionType;
+    Dialog::gpDialog = Dialog::AllocDialogStrcWithBackground(215, 140, UI_DialogCloseCallback, nullptr, 0, 1);
+    Dialog::DIALOG_SetHighlightStyle(Dialog::gpDialog, 1);
+    D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
+    Fog::File::CONTAINER_InitializeBuffer(wszPromptText, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+    memset(wszPromptText, 0, 0x200);
+    if (nTransactionType == 5) {
+        int nGoldBank = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0);
+        nGoldBank += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszPromptText, D2Lang::StrTable::strtable::GetLocaleString(wPromptLocaleId), nGoldBank);
+    } else {
+        pwszPrompt = D2Lang::StrTable::strtable::GetLocaleString(wPromptLocaleId);
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszPromptText, pwszPrompt);
+    }
+
+    pWordWrapLine = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wszPromptText, &nWordWrapLineCount, 200);
+    while (pWordWrapLine) {
+        Dialog::AddStringData(Dialog::gpDialog, pWordWrapLine->wszLine, 0x18, 0, 4, 1, nullptr, 0);
+        pNextWordWrapLine = pWordWrapLine->pNext;
+        D2_FREE_AT(pWordWrapLine->wszLine, ".\\UI\\ui.cpp", 0x1827);
+        D2_FREE_AT(pWordWrapLine, ".\\UI\\ui.cpp", 0x1828);
+        pWordWrapLine = pNextWordWrapLine;
+    }
+
+    gpCurrentDialog = (::SpinnerWrapper*)new SpinnerWrapperClass(0xdf, 0xdb, 0, (fpSpinnerRepeatAction)UI_GoldDialogScrollCallback);
+    Dialog::AllocDialogSub(Dialog::gpDialog, gpCurrentDialog, 0, 0);
+    gpDialogDefaultActionCallback = (::EditBoxWrapper*)new EditBoxWrapperClass(0x102, 0xe4, 100, 1, pnCurrentGold, 10, UI_GoldInputCallback_ReturnZero, 1);
+    Dialog::AllocDialogSub(Dialog::gpDialog, gpDialogDefaultActionCallback, 0, 0);
+    if (gpDialogDefaultActionCallback) {
+        gpDialogDefaultActionCallback->pVtable->SetKeyRepeat(gpDialogDefaultActionCallback, 1);
+    }
+
+    gpUiGoldTransactionDialog = (::ButtonWrapper*)new ButtonWrapperClass(0xfa, 0x11f, 0, UI_GoldDialogConfirmCallback);
+    Dialog::AllocDialogSub(Dialog::gpDialog, gpUiGoldTransactionDialog, 0, 0);
+    gpUiGoldTransactionDialog->pVtable->SetAccelerator(gpUiGoldTransactionDialog, 1);
+    gpUiGoldDialogCancelButton = (::ButtonWrapper*)new ButtonWrapperClass(0x163, 0x11f, 1, UI_ButtonCallback_CloseDialog);
+    Dialog::AllocDialogSub(Dialog::gpDialog, gpUiGoldDialogCancelButton, 0, 0);
+    if (nTransactionType == 2) {
+        Trade::CancelTrade();
+        return;
+    }
+    if ((nTransactionType == 3 || nTransactionType == 7 || nTransactionType == 6) && gpDialogDefaultActionCallback) {
+        gpDialogDefaultActionCallback->pVtable->SetNumber(gpDialogDefaultActionCallback, pnCurrentGold);
+    }
 }
 
 int Unreferenced_00454570() {

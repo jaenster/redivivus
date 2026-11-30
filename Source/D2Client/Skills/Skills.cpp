@@ -193,6 +193,7 @@
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/DataTbls/DataTbls.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -2181,43 +2182,34 @@ void __fastcall SKILLS_CreateMissileSpiralGrid(int32_t nSkillLevel, D2SkillArgSt
 // Client-side tick: iterates all states flagged in pAllStatesDataTblFlag0x05, and for each that is active on pUnit and has a valid cltactivefunc, dispatches the corresponding SKILLCLTDOFUNCS handler. Reads the state's stat list to pass the originating skill ID and level to the handler. Called each client frame to sustain aura/state visual/missile effects.
 // 1.14d mac: 00083a8e
 void __fastcall SKILL_ProcessActiveStateEffects(D2UnitStrc * pUnit) {
-    D2StatListExStrc* pStateStatList;
-    int nSkillLevel;
-    eD2Skills eD2Skill;
-    short int nActiveFuncIdx;
-    D2StatesTxt* pStatesTxt;
-    BOOL bHasDmgState = D2Common::DATATBLS::ItemStats::STATES_HasActiveFlagState(pUnit);
-    if (!bHasDmgState) {
+    if (!D2Common::DATATBLS::ItemStats::STATES_HasActiveFlagState(pUnit)) {
       return;
     }
 
-    int nStateListIdx = 0;
-    if (D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x05Size <= 0) {
-      return;
-    }
-
-    do {
-      eD2States eState;
-      eState = (eD2States)(short int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x05[nStateListIdx];
-      bHasDmgState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState);
-      pStatesTxt = bHasDmgState && (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
-      if (pStatesTxt) {
-        nActiveFuncIdx = pStatesTxt->cltactivefunc;
-        if (nActiveFuncIdx >= 0 && nActiveFuncIdx < SKILLCLTDOFUNCS_SIZE && SKILLCLTDOFUNCS[nActiveFuncIdx]) {
-          eD2Skill = SKILL_Attack;
-          nSkillLevel = 1;
-          pStateStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
-          if (pStateStatList) {
-            eD2Skill = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStateStatList, UNITSTAT_modifierlist_skill, 0);
-            nSkillLevel = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStateStatList, UNITSTAT_modifierlist_level, 0);
-          }
-
-          (*SKILLCLTDOFUNCS[pStatesTxt->cltactivefunc])(pUnit, eD2Skill, nSkillLevel);
-        }
+    for (int nStateListIdx = 0; nStateListIdx < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x05Size; nStateListIdx++) {
+      short nState = D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x05[nStateListIdx];
+      if (!D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (eD2States)nState)) {
+        continue;
       }
 
-      nStateListIdx++;
-    } while (nStateListIdx < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x05Size);
+      D2StatesTxt* pStatesTxt = D2Common::DATATBLS::DataTbls::TXT_States_GetLineInline((eD2States)nState);
+      if (!pStatesTxt) {
+        continue;
+      }
+
+      short nActiveFuncIdx = pStatesTxt->cltactivefunc;
+      if (nActiveFuncIdx >= 0 && nActiveFuncIdx < SKILLCLTDOFUNCS_SIZE && SKILLCLTDOFUNCS[nActiveFuncIdx]) {
+        eD2Skills eSkill = SKILL_Attack;
+        int nSkillLevel = 1;
+        D2StatListExStrc* pStateStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)nState);
+        if (pStateStatList) {
+          eSkill = (eD2Skills)D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStateStatList, UNITSTAT_modifierlist_skill, 0);
+          nSkillLevel = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStateStatList, UNITSTAT_modifierlist_level, 0);
+        }
+
+        SKILLCLTDOFUNCS[pStatesTxt->cltactivefunc](pUnit, eSkill, nSkillLevel);
+      }
+    }
 }
 
 void __fastcall SKILL_CreateMissileAtCoords(D2UnitStrc * pUnit, eMissilesId pMissileId, eD2Skills eSkill, int32_t nToHit, uint32_t nX, uint32_t nY) {

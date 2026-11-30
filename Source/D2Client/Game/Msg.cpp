@@ -116,19 +116,9 @@ void __stdcall NET_D2GS_CLIENT_Send_0x6D_PING() {
     // Static local variables (originally global data)
     static unsigned int gdwLastPingSentTick; D2_STATIC_GUARD_BSS(gdwLastPingSentTick, "D2Client::GAME::Msg::NET_D2GS_CLIENT_Send_0x6D_PING::gdwLastPingSentTick");
 
-    HANDLE hProcess;
-    BOOL bReadOk;
     uint32_t nWardenChecksum;
-    LPCVOID pvVar1;
     D2GSPacketClt0x6D packet;
     char szModuleName[9];
-    uint16_t wReadWord1[2];
-    uint16_t wReadWord2[2];
-    uint8_t* pReadAddr;
-    SIZE_T nBytesToRead;
-    LPCVOID pBaseAddr;
-    SIZE_T* pBytesRead;
-    uint16_t* pReadBuffer;
     *(uint32_t*)(char*)&szModuleName = Game::gClientGameData.gnWardenChecksumModuleName * 0x470e31c1;
     *(uint32_t*)&szModuleName[4] = Game::gClientGameData.gnWardenChecksumAddr2 * 0x470e31c1;
     int nModuleOffset = Game::gClientGameData.gnWardenChecksumModuleOffset * 0x470e31c1;
@@ -137,28 +127,16 @@ void __stdcall NET_D2GS_CLIENT_Send_0x6D_PING() {
     // The Mac build reads no module image: a named module only selects the constant (00072fa9).
     nWardenChecksum = (char)*(uint32_t*)(char*)&szModuleName != '\0';
 #else
-    if ((char)*(uint32_t*)(char*)&szModuleName != '\0') {
-      HMODULE hModule;
-      /* LPCSTR lpModuleName for GetModuleHandleA */ nWardenChecksum = 0xcccccccc;
-      hModule = GetModuleHandleA(szModuleName);
+    if (szModuleName[0] != '\0') {
+      nWardenChecksum = 0xcccccccc;
+      HMODULE hModule = GetModuleHandleA(szModuleName);
       if (hModule) {
-        /* SIZE_T * lpNumberOfBytesRead for ReadProcessMemory */ pBytesRead = 0;
-        pvVar1 = (LPCVOID)(nModuleOffset + (char*)hModule);
-        /* SIZE_T nSize for ReadProcessMemory */ nBytesToRead = 2;
-        pReadBuffer = wReadWord1;
-        pBaseAddr = pvVar1;
-        /* LPVOID lpBuffer for ReadProcessMemory */ /* LPCVOID lpBaseAddress for ReadProcessMemory */ hProcess = GetCurrentProcess();
-        /* HANDLE hProcess for ReadProcessMemory */ bReadOk = ReadProcessMemory(hProcess, pBaseAddr, pReadBuffer, nBytesToRead, pBytesRead);
-        if (bReadOk) {
-          /* SIZE_T * lpNumberOfBytesRead for ReadProcessMemory */ pBytesRead = 0;
-          /* SIZE_T nSize for ReadProcessMemory */ nBytesToRead = 2;
-          pReadBuffer = wReadWord2;
-          /* LPVOID lpBuffer for ReadProcessMemory */ pReadAddr = (uint8_t*)((char*)pvVar1 + 0x20);
-          /* LPCVOID lpBaseAddress for ReadProcessMemory */ hProcess = GetCurrentProcess();
-          /* HANDLE hProcess for ReadProcessMemory */ bReadOk = ReadProcessMemory(hProcess, pReadAddr, pReadBuffer, nBytesToRead, pBytesRead);
-          if (bReadOk) {
-            nWardenChecksum = (((uint32_t)(wReadWord2[0] >> 8) << 8 | (uint8_t)wReadWord2[0]) << 8 | (uint32_t)(wReadWord1[0] >> 8)) << 8 | (uint8_t)wReadWord1[0];
-          }
+        const char* pCheckAddr = (const char*)hModule + nModuleOffset;
+        BYTE abFirst[2];
+        BYTE abSecond[2];
+        if (ReadProcessMemory(GetCurrentProcess(), pCheckAddr, abFirst, sizeof(abFirst), 0)
+            && ReadProcessMemory(GetCurrentProcess(), pCheckAddr + 0x20, abSecond, sizeof(abSecond), 0)) {
+          nWardenChecksum = ((abSecond[1] << 8 | abSecond[0]) << 8 | abFirst[1]) << 8 | abFirst[0];
         }
       }
     } else {
@@ -167,15 +145,14 @@ void __stdcall NET_D2GS_CLIENT_Send_0x6D_PING() {
 #endif
 
     DWORD dwTick = GetTickCount();
-    if (!(dwTick - gdwLastPingSentTick >= 5000)) {
+    if (dwTick - gdwLastPingSentTick < 5000) {
       return;
     }
 
     gdwLastPingSentTick = dwTick;
     packet.nId = 0x6d;
     packet.nTickCount = GetTickCount();
-    uint32_t nGameDataDelay = Game::GAME_GetAveragePing() >> 1;
-    packet.nDelay = nGameDataDelay;
+    packet.nDelay = Game::GAME_GetAveragePing() >> 1;
 #if !defined(_WIN32)
     packet.nWardenOrZero = nWardenChecksum ? 0xd498e7cc : 0;
 #else

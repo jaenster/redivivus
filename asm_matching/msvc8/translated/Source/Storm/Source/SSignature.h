@@ -111,7 +111,7 @@ int __fastcall Unreferenced_00425830(uint32_t * pValue, uint8_t * pBytes);
 void __fastcall Sha1_Pump(uint32_t * pHashState, uint8_t * pBuffer);
 // Stores a 64-bit value big-endian into pbOut[0..7]: pbOut[0..3] = dwValueHigh, pbOut[4..7] = dwValueLow. The 64-bit bit-length encoder that Sha1_Finalize / Sha1::Finalize emit inline; zero callers (MSVC out-of-line COMDAT copy).
 // Descriptive name; corroborated by the Mac PPC 1.10b Storm rlwimi/stb chain at 100a2b00.
-uint32_t __fastcall SSIG_StoreBigEndian64(uint8_t * pbOut, int, uint32_t dwValueLow, uint32_t dwValueHigh);
+void __fastcall SSIG_StoreBigEndian64(uint8_t * pbOut, int, uint64_t qwValue);
 void __fastcall Unreferenced_00425ee0(int nValue, uint8_t * pBytes);
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_RSA_ModPowWrapper. DESCRIPTIVE, not an oracle name. Body = SBigPowMod(*p4, *p1, *p2, *p3) and nothing else - the middle of Crypt::RSA::Process, which the PPC emits inline. Zero callers: MSVC out-of-line COMDAT copy. Moved from SBig to SSignature.
