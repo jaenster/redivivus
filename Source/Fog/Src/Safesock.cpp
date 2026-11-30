@@ -228,36 +228,31 @@ int32_t __fastcall WSASocket2_Read(D2NetDataStrc * pNetData, char * pBuffer, uin
 
 // 1.14d mac: 002f2d52
 int32_t __fastcall WSASocket2_Send(D2NetDataStrc * pNetData, char * pBytes, uint32_t nSize) {
-    int nWSAError;
-    CRITICAL_SECTION* lpCriticalSection;
-    if (pNetData && !pNetData->bBlocked) {
-      int nBytesSent;
-      lpCriticalSection = &pNetData->pSync;
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-      /* int flags for send */ /* int len for send */ /* char * buf for send */ /* SOCKET s for send */ nBytesSent = send(pNetData->hSocket, pBytes, nSize, 0);
-      if (nBytesSent == nSize) {
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
-        return nBytesSent;
-      }
-      if (nBytesSent == -1) {
-        nWSAError = WSAGetLastError();
-        pNetData->nWSALastError = nWSAError;
-        if (nWSAError != 0x2733) {
-          pNetData->nError = 4;
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
-          return -1;
-        }
-      } else {
-        nWSAError = WSAGetLastError();
-        pNetData->nWSALastError = nWSAError;
-        pNetData->nError = 4;
-      }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
+    if (!pNetData || pNetData->bBlocked) {
       return 0;
     }
 
-    return 0;
+    EnterCriticalSection(&pNetData->pSync);
+    int nResult;
+    int nBytesSent = send(pNetData->hSocket, pBytes, nSize, 0);
+    if (nBytesSent == nSize) {
+      nResult = nBytesSent;
+    } else if (nBytesSent == SOCKET_ERROR) {
+      pNetData->nWSALastError = WSAGetLastError();
+      if (pNetData->nWSALastError == WSAEWOULDBLOCK) {
+        nResult = 0;
+      } else {
+        pNetData->nError = 4;
+        nResult = -1;
+      }
+    } else {
+      pNetData->nWSALastError = WSAGetLastError();
+      pNetData->nError = 4;
+      nResult = 0;
+    }
+
+    LeaveCriticalSection(&pNetData->pSync);
+    return nResult;
 }
 
 // 1.14d mac: 002f2de1
