@@ -34498,7 +34498,7 @@ static void R978() {
 }
 static d2_lua_ffi_dump::Add s_tR978(&R978);
 
-// D2SaveFileWaypointsStrc: Source/D2Game/Player/PlayerSave.h:106
+// D2SaveFileWaypointsStrc: Source/D2Game/Player/PlayerSave.h:111
 static void R979() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveFileWaypointsStrc T;
@@ -34571,21 +34571,22 @@ static void R982() {
 }
 static d2_lua_ffi_dump::Add s_tR982(&R982);
 
-// D2SaveWaypointListEntryStrc: Source/D2Game/Player/PlayerSave.h:92
+// D2SaveWaypointListEntryStrc: Source/D2Game/Player/PlayerSave.h:95
 static void R983() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveWaypointListEntryStrc T;
     const char* const N = "D2SaveWaypointListEntryStrc";
     const int V = 0;
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
-    D2FFI_F(pWaypoints);
+    D2FFI_F(nSignature);
+    D2FFI_F(dwWaypointBits);
+    D2FFI_F(wWaypointBitsTail);
     D2FFI_F(field1_0x10);
     D2FFI_F(field2_0x14);
-    D2FFI_S(D2WaypointStrc);
 }
 static d2_lua_ffi_dump::Add s_tR983(&R983);
 
-// D2SaveWaypointListStrc: Source/D2Game/Player/PlayerSave.h:100
+// D2SaveWaypointListStrc: Source/D2Game/Player/PlayerSave.h:105
 static void R984() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveWaypointListStrc T;

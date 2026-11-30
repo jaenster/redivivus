@@ -25965,13 +25965,6 @@ export interface D2SaveFileQuestsStrc {
     nSize: number;
     pActQuests: CArray<CArray<number>>;
 }
-/** struct D2SaveFileWaypointsStrc (Source/D2Game/Player/PlayerSave.h). */
-export interface D2SaveFileWaypointsStrc {
-    szMagic: number;
-    nVersion: number;
-    nSize: number;
-    pActWaypoints: D2SaveWaypointListStrc;
-}
 /** struct D2SaveHandSkillStrc (Source/Fog/Fog.h). */
 export interface D2SaveHandSkillStrc {
     nSkillId: number;
@@ -26008,16 +26001,6 @@ export interface D2SaveHeaderStrc {
 export interface D2SaveHotKeyStrc {
     nSkillIdAndHand: number;
     nItemIndex: number;
-}
-/** struct D2SaveWaypointListEntryStrc (Source/D2Game/Player/PlayerSave.h). */
-export interface D2SaveWaypointListEntryStrc {
-    pWaypoints: D2WaypointStrc;
-    field1_0x10: number;
-    field2_0x14: number;
-}
-/** struct D2SaveWaypointListStrc (Source/D2Game/Player/PlayerSave.h). */
-export interface D2SaveWaypointListStrc {
-    pWaypoints: CArray<D2SaveWaypointListEntryStrc>;
 }
 /** struct D2ScompArenaStrc (Source/Storm/Source/SComp.h). */
 export interface D2ScompArenaStrc {
@@ -30803,12 +30786,9 @@ export interface EngineRecords {
     D2SaveFileHeaderStrc: D2SaveFileHeaderStrc;
     D2SaveFileNpcStrc: D2SaveFileNpcStrc;
     D2SaveFileQuestsStrc: D2SaveFileQuestsStrc;
-    D2SaveFileWaypointsStrc: D2SaveFileWaypointsStrc;
     D2SaveHandSkillStrc: D2SaveHandSkillStrc;
     D2SaveHeaderStrc: D2SaveHeaderStrc;
     D2SaveHotKeyStrc: D2SaveHotKeyStrc;
-    D2SaveWaypointListEntryStrc: D2SaveWaypointListEntryStrc;
-    D2SaveWaypointListStrc: D2SaveWaypointListStrc;
     D2ScompArenaStrc: D2ScompArenaStrc;
     D2ScreenMessageListStrc: D2ScreenMessageListStrc;
     D2SeedStrc: D2SeedStrc;

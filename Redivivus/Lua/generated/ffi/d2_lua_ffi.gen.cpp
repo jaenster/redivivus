@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1425 records, arm64: 1377 records; none on any other target.
+// i686: 1422 records, arm64: 1374 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -26836,20 +26836,6 @@ static const char kPart10[] =
     "short nSize;\n"
     "char pActQuests[3][96];\n"
     "};\n"
-    "struct __attribute__((packed)) D2SaveWaypointListEntryStrc {\n"
-    "struct D2WaypointStrc pWaypoints;\n"
-    "uint32_t field1_0x10;\n"
-    "uint32_t field2_0x14;\n"
-    "};\n"
-    "struct D2SaveWaypointListStrc {\n"
-    "struct D2SaveWaypointListEntryStrc pWaypoints[3];\n"
-    "};\n"
-    "struct __attribute__((packed)) D2SaveFileWaypointsStrc {\n"
-    "short szMagic;\n"
-    "int nVersion;\n"
-    "short nSize;\n"
-    "struct D2SaveWaypointListStrc pActWaypoints;\n"
-    "};\n"
     "struct __attribute__((packed)) D2SaveHeaderStrc {\n"
     "uint32_t dwMagic;\n"
     "uint32_t dwVersion;\n"
@@ -31279,7 +31265,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1425;
+static const int kRecords = 1422;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -58017,20 +58003,6 @@ static const char kPart10[] =
     "short nSize;\n"
     "char pActQuests[3][96];\n"
     "};\n"
-    "struct __attribute__((packed)) D2SaveWaypointListEntryStrc {\n"
-    "struct D2WaypointStrc pWaypoints;\n"
-    "uint32_t field1_0x10;\n"
-    "uint32_t field2_0x14;\n"
-    "};\n"
-    "struct D2SaveWaypointListStrc {\n"
-    "struct D2SaveWaypointListEntryStrc pWaypoints[3];\n"
-    "};\n"
-    "struct __attribute__((packed)) D2SaveFileWaypointsStrc {\n"
-    "short szMagic;\n"
-    "int nVersion;\n"
-    "short nSize;\n"
-    "struct D2SaveWaypointListStrc pActWaypoints;\n"
-    "};\n"
     "struct __attribute__((packed)) D2SaveHeaderStrc {\n"
     "uint32_t dwMagic;\n"
     "uint32_t dwVersion;\n"
@@ -58636,9 +58608,6 @@ static const char kPart10[] =
     "uint32_t dwSeed;\n"
     "int32_t nRand;\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct D2SrpServerSessionStrc {\n"
     "uint8_t aSalt_s[32];\n"
     "uint8_t aVerifier_v[32];\n"
@@ -58650,6 +58619,9 @@ static const char kPart11[] =
     "uint8_t aClientProof_M1[20];\n"
     "uint8_t aServerProof_M2[20];\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct __attribute__((packed)) D2SsigContextStrc {\n"
     "uint32_t nModulusLen;\n"
     "uint32_t nExponentLen;\n"
@@ -60902,14 +60874,14 @@ static const char kPart11[] =
     "uint8_t aClientPublicKeyA[32];\n"
     "char szUsername[256];\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SID_C2S_AuthAccountUpgradeProof {\n"
     "DWORD dwClientToken;\n"
     "struct D2XSHA1Strc shaPasswordProof;\n"
     "struct D2SrpSaltVerifierStrc sSaltVerifier;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct SID_C2S_AuthInfo {\n"
     "uint32_t dwProtocolId;\n"
     "char szPlatform[4];\n"
@@ -61671,7 +61643,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1377;
+static const int kRecords = 1374;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
