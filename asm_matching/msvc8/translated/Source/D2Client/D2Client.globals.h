@@ -136,7 +136,6 @@ extern D2WaypointStrc * pWaypoint;
 }} // namespace D2Client::Waypoint
 
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-extern uint16_t gnNpcMenuScrollCompleteMode;
 namespace D2Client {
 extern char s___AV__TSExplicitList_USGAMEDATA__0070f584[48];
 // D2ClientLightPulseStrc (44 bytes, 0x007a742c..0x007a7457). CMD_InitKeyConfigUI (0046ae50) opens with memset(&gRoomLightPulse, 0, 0x2c) then writes bRoomLightPulseActive / nFadeInDuration / nFadeOutDuration / nHoldDuration / nTotalDuration / eLevelId - so the 44-byte clear and the field writes are one object.
@@ -146,9 +145,6 @@ extern uint32_t gnTradeAcceptedFlags;
 extern BOOL bReceivedQuestAvailabilityPacket;
 extern int gnNpcShopSecondActiveTab;
 } // namespace D2Client
-namespace D2Client { namespace _Interaction {
-extern int nCurrentInteractedNpcGUID;
-}} // namespace D2Client::_Interaction
 namespace D2Client { namespace _Message {
 extern uint32_t gnLastMouseButtonEventType;
 }} // namespace D2Client::_Message
@@ -259,7 +255,6 @@ extern uint16_t gwszChatInputText[257];
 }}} // namespace D2Client::UI::Chat
 namespace D2Client { namespace UI { namespace Dialog {
 extern D2DialogStrc * gpDialog;
-extern D2DialogStrc * gpNpcTradeErrorDialog;
 extern D2DialogStrc * gpDialogActual;
 extern int32_t gnDialogStructAllocCount;
 extern uint32_t gnDialogCounter_b;
@@ -303,8 +298,6 @@ namespace D2Client { namespace UI { namespace npcmenu {
 extern uint32_t gnMonsterSpecialType;
 extern uint32_t gnNpcMenuMercHireCost1;
 extern uint32_t gnNpcMenuMercHireCost2;
-extern uint32_t gnNpcMenuTransactionType;
-extern D2BitBufferStrc * gpNpcMenuBitBuffer;
 extern uint8_t gbNpcMenuTransactionPending;
 extern uint32_t gnNpcMenuTransactionItemGUID;
 }}} // namespace D2Client::UI::npcmenu

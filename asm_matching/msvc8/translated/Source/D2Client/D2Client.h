@@ -3990,9 +3990,6 @@ extern D2SoundsTxt * pTxtSounds;
 namespace D2Client { namespace GAME { namespace Game {
 extern char s___AUSGAMEDATA___0070f56c[16];
 }}} // namespace D2Client::GAME::Game
-namespace D2Client { namespace Merc {
-extern struct D2MercForHire D2MercForHire[10];
-}} // namespace D2Client::Merc
 namespace D2Client { namespace NPC {
 extern struct D2NpcMenuOptions D2NpcMenuOptions[48];
 }} // namespace D2Client::NPC

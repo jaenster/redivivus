@@ -251,7 +251,7 @@ D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableWarrivGoEastOption", ::D2Clien
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableMeshifSailEastOption", ::D2Client::UI::npcmenu::d2lua_ov_3648, "n");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableQualKehkHireOption", ::D2Client::UI::npcmenu::d2lua_ov_3649, "n");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EnableTyraelTravelToHarrogathOption", ::D2Client::UI::npcmenu::d2lua_ov_3650, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleMenuSelection", ::D2Client::UI::npcmenu::d2lua_ov_3651, "vnw");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_HandleMenuSelection", ::D2Client::UI::npcmenu::d2lua_ov_3651, "vwn");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.SetPlayersMercInfo", ::D2Client::UI::npcmenu::d2lua_ov_3652, "vnn");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_RefreshMenuDialog", ::D2Client::UI::npcmenu::d2lua_ov_3653, "v");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_OnScrollComplete", ::D2Client::UI::npcmenu::d2lua_ov_3654, "npnn");
@@ -381,7 +381,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3648, "D2Client.UI.npcmenu.NPCMENU_EnableMeshifSailEastOption", ::D2Client::UI::npcmenu::d2lua_ov_3648, 4, "n", ""),
     D2LUA_OV(3649, "D2Client.UI.npcmenu.NPCMENU_EnableQualKehkHireOption", ::D2Client::UI::npcmenu::d2lua_ov_3649, 4, "n", ""),
     D2LUA_OV(3650, "D2Client.UI.npcmenu.NPCMENU_EnableTyraelTravelToHarrogathOption", ::D2Client::UI::npcmenu::d2lua_ov_3650, 4, "n", ""),
-    D2LUA_OV(3651, "D2Client.UI.npcmenu.NPCMENU_HandleMenuSelection", ::D2Client::UI::npcmenu::d2lua_ov_3651, 4, "vnw", "D2UnitStrc"),
+    D2LUA_OV(3651, "D2Client.UI.npcmenu.NPCMENU_HandleMenuSelection", ::D2Client::UI::npcmenu::d2lua_ov_3651, 4, "vwn", "D2UnitStrc"),
     D2LUA_OV(3652, "D2Client.UI.npcmenu.SetPlayersMercInfo", ::D2Client::UI::npcmenu::d2lua_ov_3652, 4, "vnn", ""),
     D2LUA_OV(3653, "D2Client.UI.npcmenu.NPCMENU_RefreshMenuDialog", ::D2Client::UI::npcmenu::d2lua_ov_3653, 4, "v", ""),
     D2LUA_OV(3654, "D2Client.UI.npcmenu.NPCMENU_OnScrollComplete", ::D2Client::UI::npcmenu::d2lua_ov_3654, 4, "npnn", "void"),

@@ -37,6 +37,7 @@
 #include "Source/D2Common/Items/Items.h"
 #include "Source/D2Common/Inventory/Inventory.h"
 #include "Source/D2Client/UI/npcmenu.h"
+#include "Source/D2Client/UI/npcmenu.data.h"
 #include "Source/D2Client/Game/Msg.h"
 #include "Source/D2Common/Units/Units.h"
 #include "Source/D2Common/D2UnitStrc.h"
@@ -2691,10 +2692,10 @@ extern "C" void D2CONTROL_Pump(void) {
     }
     if (InterlockedExchange(&g_reqShopList, 0)) {
         int u = wsprintfA(g_shopList, "{\"npc\":%d,\"items\":[",
-                          (int)D2Client::_Interaction::nCurrentInteractedNpcGUID);
+                          (int)D2Client::UI::npcmenu::gNpcMenuState.nCurrentInteractedNpcGUID);
         int n = 0;
         D2UnitStrc* pNpc = D2Client::UNIT::CUnit::UNITS_FindClientSideUnit(
-            D2Client::_Interaction::nCurrentInteractedNpcGUID, UNIT_MONSTER);
+            D2Client::UI::npcmenu::gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
         D2InventoryStrc* pInv = pNpc ? pNpc->pInventory : nullptr;
         if (pInv) {
             for (D2UnitStrc* pIt = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInv);
@@ -2742,7 +2743,7 @@ extern "C" void D2CONTROL_Pump(void) {
         // Exactly what the shop panel's click handler would set before calling the game's
         // own transaction function. The purchase itself is entirely the game's code: it
         // sends 0x32 NpcBuyConfirm and the server moves the item and the gold.
-        D2Client::UI::npcmenu::gnNpcMenuTransactionType = (uint32_t)g_reqTxType;   // 1 buy, 2 sell, 3 gamble
+        D2Client::UI::npcmenu::gNpcMenuState.nTransactionType = (uint32_t)g_reqTxType;   // 1 buy, 2 sell, 3 gamble
         D2Client::UI::npcmenu::gnNpcMenuTransactionItemGUID = (uint32_t)nBuy;
         D2Client::UI::npcmenu::gbNpcMenuTransactionPending = 1;
         D2Client::UI::npcmenu::NPCMENU_ExecuteShopTransaction(0, 0);
