@@ -709,220 +709,159 @@ static void __stdcall SUNITINACTIVE_DeactivateMonster(::SGAMEDATA * pGame, D2Uni
 // Server-side re-activation of stored ("inactive") monsters when a room is loaded/entered. Finds the inactive-unit list for the room's act and DRLG coordinates, then iterates each saved D2InactiveMonsterRecordStrc and respawns the monster: chooses spawn flags (flying/initial), picks the right spawn path (plain SpawnMonster with fallback to random/spiral free positions, SERVER_SpawnMonster for boss/superunique, or MONSTER_SpawnWithUniqueModifiers), then restores its alignment, minion list, experience/maxhp/hitpoints stats (decayed if offline > ~0x1d4c frames), AI function, saved state, unique mods, and unit flags. Handles Chaos Sanctuary seal-Diablo special case (corpse/skip), relocation of already-existing units, node-table registration, and monster-region update. Frees each record after processing. Pure side-effects on game world; no return.
 // @sourcefile .\UNIT\SUnitInactive.cpp
 static void __stdcall SUNITINACTIVE_RoomInitMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
-    bool bFreePosFound;
-    BOOL nHitpoints;
-    D2MonStatsTxt* pMonStatsTxt;
-    D2AiGeneralStrc* pAiGeneral;
-    uint32_t dwAlignmentPrev;
-    uint32_t dwAlignmentNew;
-    uint32_t dwAlignmentCur;
-    D2UnitStrc* pSpawnedMonster;
-    char nSpawnType;
     D2DrlgRoomCoordsStrc sRoomCoords;
-    POINT sSpawnPos;
-    D2RoomStrc* pSpawnRoom;
-    int32_t nFreeSpawnX;
-    int32_t nFreeSpawnY;
-    eD2LevelId eInactiveFlags;
-    D2InactiveMonsterRecordStrc* pNextInactiveRec;
-    eD2MonsterAnimMode eSpawnAnimMode;
-    int nAlignmentVal;
-    SUNITINACTIVE_RoomInitMonsters_Slotmc uSlotC;
-    uint32_t nSpawnFlags;
-    int32_t nNodeTableIdx;
-    uint32_t dwInactiveFlags;
-    int nHpToSet;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-    eD2LevelId eLevelId;
-    eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct eActNo;
-    eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
-    D2InactiveUnitListStrc* pFoundList;
-    pFoundList = SUNITINACTIVE_AllocOrFindInactiveList(pGame, (uint32_t)eActNo, sRoomCoords.dwYStart, 0, sRoomCoords.dwXStart);
-    if (!pFoundList) {
+    const int32_t nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+    D2InactiveUnitListStrc* pList = SUNITINACTIVE_AllocOrFindInactiveList(pGame, nAct, sRoomCoords.dwYStart, 0, sRoomCoords.dwXStart);
+    if (!pList) {
       return;
     }
 
-    D2InactiveMonsterRecordStrc* pInactiveMonRec;
-    pInactiveMonRec = pFoundList->pInactiveMonsters;
-    BOOL bDiabloSealsAllActive;
-    bDiabloSealsAllActive = 0;
-    eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    if (eLevelId == LEVEL_ChaosSanctuary) {
-      nHitpoints = Quests::QUESTS::A4Q2::Q27_GetAllSealsActivated(pGame);
-      if (nHitpoints) {
-        bDiabloSealsAllActive = 1;
+    D2InactiveMonsterRecordStrc* pNext = pList->pInactiveMonsters;
+    BOOL bSealsActivated = 0;
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom) == LEVEL_ChaosSanctuary && Quests::QUESTS::A4Q2::Q27_GetAllSealsActivated(pGame)) {
+      bSealsActivated = 1;
+    }
+
+    while (pNext) {
+      D2InactiveMonsterRecordStrc* pRecord = pNext;
+      pNext = pRecord->pNext;
+      const int32_t nClassId = pRecord->nClassId;
+      const int32_t nX = pRecord->nPosX;
+      const int32_t nY = pRecord->nPosY;
+      eD2MonsterAnimMode eMode = eD2MonsterAnimMode_ns::Neutral;
+      const uint32_t nTypeFlags = pRecord->nTypeFlags;
+      if (nTypeFlags & 4) {
+        eMode = eD2MonsterAnimMode_ns::Dead;
+      } else if (bSealsActivated && nClassId != MonsterUnitDiablo) {
+        goto free_record;
       }
-    }
-    if (!pInactiveMonRec) {
-      return;
-    }
 
-    do {
-      SUNITINACTIVE_RoomInitMonsters_Slotm18 uSlot18;
-      pNextInactiveRec = pInactiveMonRec->pNext;
-      uSlotC.nPosX = pInactiveMonRec->nPosX;
-      uSlot18.nClassId = pInactiveMonRec->nClassId;
-      nAlignmentVal = pInactiveMonRec->nPosY;
-      eInactiveFlags = pInactiveMonRec->nTypeFlags;
-      eSpawnAnimMode = eD2MonsterAnimMode_ns::Neutral;
-      if ((eInactiveFlags & LEVEL_StonyField) == LEVEL_None) {
-        if (!bDiabloSealsAllActive || uSlot18.nClassId == 0xf3) {
-          goto restore_monster;
+      {
+        D2UnitStrc* pMonster = nullptr;
+        if (pRecord->eUnitFlagsEx & 0x100) {
+          pMonster = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pRecord->nUnitGUID);
+          if (pMonster) {
+            SUnit::UNITS_RelocateUnitToRoom(pGame, pMonster, pRoom, nX, nY);
+          }
+          Ai::AiGeneral::ClearMinionList(pGame, pRecord->pMinionList);
+          goto free_record;
         }
-      } else {
-        eSpawnAnimMode = eD2MonsterAnimMode_ns::Dead;
-        restore_monster:
-        pSpawnedMonster = 0;
-        if (pInactiveMonRec->eUnitFlagsEx & 0x100U) {
-          pSpawnedMonster = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pInactiveMonRec->nUnitGUID);
-          if (pSpawnedMonster) {
-            SUnit::UNITS_RelocateUnitToRoom(pGame, pSpawnedMonster, pRoom, uSlotC.nPosX, nAlignmentVal);
+
+        uint32_t nSpawnFlags = 0x62;
+        if (nTypeFlags & 0x40) {
+          nSpawnFlags = 0x6a;
+        }
+        if (nTypeFlags & 0x400 && (nTypeFlags & 0x100 || nTypeFlags & 0x80)) {
+          goto free_record;
+        }
+        if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId)->aFlagBytes[TxtMonStatsField0x0c_ns::flying >> 3] & Fog::BitBuffer::gadwBitMasks[TxtMonStatsField0x0c_ns::flying & 7]) {
+          nSpawnFlags |= 0x80;
+        }
+
+        int32_t nSpawnType = 0;
+        if (nTypeFlags & 1) {
+          nSpawnType = 1;
+        }
+        if (nTypeFlags & 0x20) {
+          nSpawnType = 2;
+        }
+
+        switch (nSpawnType) {
+          case 2:
+            pMonster = Monsters::MONSTER_SpawnWithUniqueModifiers(pGame, pRoom, nX, nY, nClassId, pRecord->nUnitGUID, pRecord->nMonUMods);
+            break;
+          case 1:
+            pMonster = Monsters::SERVER_SpawnMonster(pGame, pRoom, nX, nY, nClassId, pRecord->nUnitGUID, pRecord->nNameSeed, pRecord->nTypeFlags & 2, pRecord->nTypeFlags & 0x800, pRecord->nBossNo, (char*)pRecord->nMonUMods);
+            break;
+          case 0:
+            pMonster = D2Game::Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nX, nY, nClassId, eMode, pRecord->nUnitGUID, -1, (int16_t)nSpawnFlags);
+            if (!pMonster) {
+              pMonster = D2Game::Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nX, nY, nClassId, eMode, pRecord->nUnitGUID, 5, (int16_t)nSpawnFlags);
+              if (!pMonster) {
+                int nFreeX;
+                int nFreeY;
+                if (!Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, pRoom, nullptr, nClassId, &nFreeX, &nFreeY, 0)
+                    || (pMonster = D2Game::Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nFreeX, nFreeY, nClassId, eMode, pRecord->nUnitGUID, -1, (int16_t)nSpawnFlags)) == nullptr) {
+                  POINT sSpawnPos;
+                  sSpawnPos.x = nX;
+                  sSpawnPos.y = nY;
+                  D2RoomStrc* pSpawnRoom;
+                  D2Common::Collision::COLLISION_FindFreeCoordSpiral(pRoom, &sSpawnPos, 1, 0x3c01, &pSpawnRoom);
+                  if (pSpawnRoom) {
+                    pMonster = D2Game::Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pSpawnRoom, sSpawnPos.x, sSpawnPos.y, nClassId, eMode, pRecord->nUnitGUID, -1, (int16_t)nSpawnFlags);
+                  }
+                }
+              }
+            }
+            break;
+        }
+
+        int32_t nAlignment = 0;
+        if (pRecord->nTypeFlags & 0x100) {
+          nAlignment = 2;
+        }
+        if (pRecord->nTypeFlags & 0x80) {
+          nAlignment = 1;
+        }
+
+        if (pMonster) {
+          Ai::AiGeneral::ReplaceMinionList(pGame, pMonster, pRecord->nOwnerId, UNIT_MONSTER, pRecord->nTypeFlags & 8, pRecord->nTypeFlags & 0x10, pRecord->pMinionList);
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMonster, UNITSTAT_experience, pRecord->nExperience, 0);
+          if ((uint32_t)(pGame->dwGameFrame - pRecord->nGameFrame) >= 7500) {
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMonster, UNITSTAT_maxhp, pRecord->nMaxHp, 0);
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMonster, UNITSTAT_hitpoints, pRecord->nMaxHp, 0);
+          } else {
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMonster, UNITSTAT_maxhp, pRecord->nMaxHp, 0);
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMonster, UNITSTAT_hitpoints, pRecord->nHitpoints, 0);
           }
 
-          Ai::AiGeneral::ClearMinionList(pGame, pInactiveMonRec->pMinionList);
+          D2Game::Monster::AI::AttachCorrectAiFunctionToMonster(pGame, pMonster, GetAiGeneralInline(pMonster), pRecord->nAiCmdType);
+          SUNITINACTIVE_RestoreMonsterStateFromInactive(pGame, pRecord, pMonster);
+          if (pRecord->nTypeFlags & 0x400) {
+            if (nAlignment == 2) {
+              GAME::Targets::AddNodeToTable(pGame, pMonster, nullptr, 8);
+            } else {
+              if (nAlignment != 1) {
+                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x691);
+                exit(-1);
+              }
+              GAME::Targets::AddNodeToTable(pGame, pMonster, nullptr, 9);
+            }
+          }
+
+          uint8_t* pSavedUMod = pRecord->nMonUMods;
+          uint8_t* pUMod = Monsters::GetMonUModList(pMonster);
+          if (pUMod) {
+            for (int32_t i = 0; i < 9; ++i) {
+              if (*pUMod != *pSavedUMod) {
+                Monsters::InitUmods(pGame, pMonster, *pSavedUMod, 0);
+              }
+              ++pSavedUMod;
+              ++pUMod;
+            }
+          }
+
+          SUnit::SetAlignment(pMonster, (uint8_t)nAlignment, 1);
+          if (pRecord->eUnitFlagsEx & 0x200) {
+            pMonster->eUnitFlagsEx |= 0x200;
+          }
+          pMonster->eUnitFlags |= pRecord->eUnitFlags & UNITFLAG_NOTC | (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT);
         } else {
-          nSpawnFlags = 0x62;
-          if ((eInactiveFlags & LEVEL_MaggotLairLevel3) != LEVEL_None) {
-            nSpawnFlags = 0x6a;
-          }
-          if ((eInactiveFlags & 0x400) == LEVEL_None || (eInactiveFlags & 0x100) == LEVEL_None && !(eInactiveFlags & 0x80)) {
-            if (uSlot18.nClassId < 0 || uSlot18.nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-              pMonStatsTxt = 0;
-            } else {
-              pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + uSlot18.nClassId;
-            }
-            if (pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) {
-              nSpawnFlags |= 0x80;
-            }
-
-            nSpawnType = (eInactiveFlags & LEVEL_RogueEncampment) != LEVEL_None;
-            if ((eInactiveFlags & LEVEL_InnerCloister) != LEVEL_None) {
-              nSpawnType = '\x02';
-            }
-
-            switch (nSpawnType) {
-              case '\0':
-                {
-                  pSpawnedMonster = D2Game::Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, uSlotC.nPosX, nAlignmentVal, uSlot18.nClassId, eSpawnAnimMode, pInactiveMonRec->nUnitGUID, -1, (int16_t)nSpawnFlags);
-                  if (!pSpawnedMonster) {
-                    pSpawnedMonster = D2Game::Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, uSlotC.nPosX, nAlignmentVal, uSlot18.nClassId, eSpawnAnimMode, pInactiveMonRec->nUnitGUID, 5, (int16_t)nSpawnFlags);
-                    if (!pSpawnedMonster) {
-                      nHitpoints = Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, pRoom, nullptr, uSlot18.nClassId, &nFreeSpawnX, &nFreeSpawnY, 0);
-                      if (!nHitpoints || (pSpawnedMonster = D2Game::Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pRoom, nFreeSpawnX, nFreeSpawnY, uSlot18.nClassId, eSpawnAnimMode, pInactiveMonRec->nUnitGUID, -1, (int16_t)nSpawnFlags) , !pSpawnedMonster)) {
-                        sSpawnPos.x = uSlotC.nPosX;
-                        sSpawnPos.y = nAlignmentVal;
-                        D2Common::Collision::COLLISION_FindFreeCoordSpiral(pRoom, &sSpawnPos, 1, 0x3c01, &pSpawnRoom);
-                        if (pSpawnRoom) {
-                          pSpawnedMonster = D2Game::Monster::Create::SpawnMonsterAtRoomPosGuid(pGame, pSpawnRoom, sSpawnPos.x, sSpawnPos.y, uSlot18.nClassId, eSpawnAnimMode, pInactiveMonRec->nUnitGUID, -1, (int16_t)nSpawnFlags);
-                        }
-                      }
-                    }
-                  }
-
-                  break;
-                }
-              case '\x01':
-                {
-                  pSpawnedMonster = Monsters::SERVER_SpawnMonster(pGame, pRoom, uSlotC.nPosX, nAlignmentVal, uSlot18.nClassId, pInactiveMonRec->nUnitGUID, pInactiveMonRec->nNameSeed, pInactiveMonRec->nTypeFlags & 2, pInactiveMonRec->nTypeFlags & 0x800, pInactiveMonRec->nBossNo, (char*)pInactiveMonRec->nMonUMods);
-                  break;
-                }
-              case '\x02':
-                {
-                  pSpawnedMonster = Monsters::MONSTER_SpawnWithUniqueModifiers(pGame, pRoom, uSlotC.nPosX, nAlignmentVal, uSlot18.nClassId, pInactiveMonRec->nUnitGUID, pInactiveMonRec->nMonUMods);
-                  break;
-                }
-            }
-
-            dwInactiveFlags = pInactiveMonRec->nTypeFlags;
-            nAlignmentVal = 0;
-            if (dwInactiveFlags & 0x100) {
-              nAlignmentVal = 2;
-            }
-            if (dwInactiveFlags & 0x80) {
-              nAlignmentVal = 1;
-            }
-            if (pSpawnedMonster) {
-              Ai::AiGeneral::ReplaceMinionList(pGame, pSpawnedMonster, pInactiveMonRec->nOwnerId, UNIT_MONSTER, dwInactiveFlags & 8, dwInactiveFlags & 0x10, pInactiveMonRec->pMinionList);
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pSpawnedMonster, UNITSTAT_experience, pInactiveMonRec->nExperience, 0);
-              if ((uint32_t)(pGame->dwGameFrame - pInactiveMonRec->nGameFrame) >= 0x1d4c) {
-                D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pSpawnedMonster, UNITSTAT_maxhp, pInactiveMonRec->nMaxHp, 0);
-                nHpToSet = pInactiveMonRec->nMaxHp;
-              } else {
-                D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pSpawnedMonster, UNITSTAT_maxhp, pInactiveMonRec->nMaxHp, 0);
-                nHpToSet = pInactiveMonRec->nHitpoints;
-              }
-
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pSpawnedMonster, UNITSTAT_hitpoints, nHpToSet, 0);
-              if (pSpawnedMonster->eUnitType == UNIT_MONSTER && pSpawnedMonster->pUnitData.pUnitDataMonster) {
-                pAiGeneral = pSpawnedMonster->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-              } else {
-                pAiGeneral = 0;
-              }
-
-              D2Game::Monster::AI::AttachCorrectAiFunctionToMonster(pGame, pSpawnedMonster, pAiGeneral, pInactiveMonRec->nAiCmdType);
-              SUNITINACTIVE_RestoreMonsterStateFromInactive(pGame, pInactiveMonRec, pSpawnedMonster);
-              if (pInactiveMonRec->nTypeFlags & 0x400) {
-                switch (nAlignmentVal) {
-                  case 2:
-                    {
-                      nNodeTableIdx = 8;
-                      break;
-                    }
-                  default:
-                    {
-                      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x691);
-                      exit(-1);
-                    }
-                  case 1:
-                    {
-                      nNodeTableIdx = 9;
-                      break;
-                    }
-                }
-
-                GAME::Targets::AddNodeToTable(pGame, pSpawnedMonster, nullptr, nNodeTableIdx);
-              }
-
-              uSlot18.pbyUMod = pInactiveMonRec->nMonUMods;
-              uSlotC.pbyCurUMod = Monsters::GetMonUModList(pSpawnedMonster);
-              if (uSlotC.pbyCurUMod) {
-                for (nSpawnFlags = 0; nSpawnFlags < 9; nSpawnFlags++) {
-                  if (*uSlotC.pbyCurUMod != *uSlot18.pbyUMod) {
-                    Monsters::InitUmods(pGame, pSpawnedMonster, (uint32_t)*uSlot18.pbyUMod, 0);
-                  }
-
-                  uSlot18.pbyUMod++;
-                  uSlotC.pbyCurUMod++;
-                }
-              }
-
-              SUnit::SetAlignment(pSpawnedMonster, (uint8_t)nAlignmentVal, 1);
-              if (pInactiveMonRec->eUnitFlagsEx & 0x200U) {
-                pSpawnedMonster->eUnitFlagsEx |= 0x200;
-              }
-
-              pSpawnedMonster->eUnitFlags = pSpawnedMonster->eUnitFlags | pInactiveMonRec->eUnitFlags & UNITFLAG_NOTC | (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT);
-            } else {
-              Ai::AiGeneral::ClearMinionList(pGame, pInactiveMonRec->pMinionList);
-            }
-
-            eInactiveFlags = pInactiveMonRec->eLevelId;
-            eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-            D2Game::Monster::MonsterRegion::UpdateMonsterRegion(pGame->pMonsterRegion, eInactiveFlags, eLevelId, nAlignmentVal, (uint32_t)(eSpawnAnimMode == eD2MonsterAnimMode_ns::Dead), pInactiveMonRec->nTypeFlags & 0x40, pSpawnedMonster);
-          }
+          Ai::AiGeneral::ClearMinionList(pGame, pRecord->pMinionList);
         }
-      }
-      if (pInactiveMonRec->pMapAi) {
-        D2Common::Drlg::Preset::DRLGPRESET_FreeSpawnPointList(pGame->pMemoryPool, pInactiveMonRec->pMapAi);
+
+        const eD2LevelId eRecordLevel = (eD2LevelId)pRecord->eLevelId;
+        const eD2LevelId eRoomLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+        D2Game::Monster::MonsterRegion::UpdateMonsterRegion(pGame->pMonsterRegion, eRecordLevel, eRoomLevel, nAlignment, eMode == eD2MonsterAnimMode_ns::Dead, pRecord->nTypeFlags & 0x40, pMonster);
       }
 
-      D2_FREE_POOL_AT(pGame->pMemoryPool, pInactiveMonRec, ".\\UNIT\\SUnitInactive.cpp", 0x8c);
-      pInactiveMonRec = pNextInactiveRec;
-      if (!pNextInactiveRec) {
-        return;
+free_record:
+      if (pRecord->pMapAi) {
+        D2Common::Drlg::Preset::DRLGPRESET_FreeSpawnPointList(pGame->pMemoryPool, pRecord->pMapAi);
       }
-    } while (true);
+      D2_FREE_POOL_AT(pGame->pMemoryPool, pRecord, ".\\UNIT\\SUnitInactive.cpp", 0x8c);
+    }
 }
 
 // Returns 1 if a monster of class nParam is dead at the given subtile coordinates. First searches live units in the best nearby room for mode-0/death state; then searches the inactive monster record list (flag bit 2 = dead) for the coordinate bucket. Returns 0 if not found. Halts on null pGame/pRoom or zero coordinates.
