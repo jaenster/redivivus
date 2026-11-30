@@ -28,6 +28,9 @@ HRESULT SHGetFolderPathA(HWND hwnd, int nFolder, HANDLE hToken, DWORD dwFlags, L
 // The system version as the Mac's Gestalt 'sysv' decimal reads (macOS 15.1 is 15.1f), or 0
 // when the kernel does not say.
 float POSIX_GetSystemVersion(void);
+// The kernel's release as uname reports it ("6.8.0-45-generic" on Linux, "24.1.0" on macOS),
+// or "unknown".
+const char* POSIX_GetSystemRelease(void);
 
 // ---- the crash path ----
 // The fatal signals (SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT) call pfnCrash once, on an

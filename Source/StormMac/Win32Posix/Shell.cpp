@@ -17,9 +17,8 @@
 #include <sys/stat.h>
 #if defined(__APPLE__)
 #include <sys/sysctl.h>
-#else
-#include <sys/utsname.h>
 #endif
+#include <sys/utsname.h>
 #include <sys/ucontext.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -278,6 +277,15 @@ float POSIX_GetSystemVersion(void) {
     int nMajor = 0, nMinor = 0;
     sscanf(szVersion, "%d.%d", &nMajor, &nMinor);
     return (float)nMajor + (float)nMinor / (nMinor >= 10 ? 100.0f : 10.0f);
+}
+
+const char* POSIX_GetSystemRelease(void) {
+    static char s_szRelease[sizeof(((struct utsname*)nullptr)->release)] = "";
+    if (!s_szRelease[0]) {
+        struct utsname tName;
+        snprintf(s_szRelease, sizeof(s_szRelease), "%s", uname(&tName) == 0 ? tName.release : "unknown");
+    }
+    return s_szRelease;
 }
 
 void POSIX_SetCrashHandler(POSIX_CRASHPROC pfnCrash) {
