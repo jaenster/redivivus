@@ -2702,46 +2702,42 @@ int __fastcall SFILE_GetFileBlockEntry(D2ArchiveStrc * pArchive, D2MPQBlockEntry
     return 0;
 }
 
+// TSList<T>::Head(): the first node, or NULL when the next link is the terminator.
+static inline void* STORMLIST_Head(const StormLinkedListStrc* pList) {
+    return pList->head.pNext > 0 ? (void*)pList->head.pNext : nullptr;
+}
+
 // 1.14d mac: 000132d6
 BOOL __stdcall SFileDdaGetPos(D2MPQFileStrc * pFile, uint32_t * pdwCurrentPos, uint32_t * pdwEndPos) {
-    uint32_t nPosition;
-    nPosition = 0;
-    BOOL nResult;
-    nResult = 0;
-    uint32_t nSize;
-    nSize = 0;
+    BOOL nResult = 0;
+    uint32_t nPosition = 0;
+    uint32_t nSize = 0;
     EnterCriticalSection(&lpCriticalSection_00779068);
-    int pRecord;
-    pRecord = SFILE_CheckFileHandle(pFile, &pFile);
-    if (pRecord) {
+    if (SFILE_CheckFileHandle(pFile, &pFile)) {
       D2StormAudioStreamRec* pStream;
-      pStream = (D2StormAudioStreamRec*)gSFileStreamRecordList.head.pNext;
-      if (gSFileStreamRecordList.head.pNext > 0) {
-        do {
-          if (pStream->pMpqFile == pFile) {
-            nSize = pStream->nDataChunkSize;
-            pRecord = pStream->nStreamType;
-            if (pRecord == 4) {
-              SErr::SErrSetLastError(0x85100072);
-            } else {
-              nResult = 1;
-              if (pRecord && pRecord != 1) {
-                SFILE_GetStreamPosition(pStream);
-                nPosition = pStream->nCurrentPos;
-              }
-            }
-
-            goto report_position;
-          }
-
-          pStream = pStream->pNext;
-        } while ((intptr_t)pStream > 0 && pStream);
+      for (pStream = (D2StormAudioStreamRec*)STORMLIST_Head(&gSFileStreamRecordList); pStream; pStream = (intptr_t)pStream->pNext > 0 ? pStream->pNext : nullptr) {
+        if (pStream->pMpqFile == pFile) {
+          break;
+        }
       }
 
-      SErr::SErrSetLastError(0x85100072);
+      if (!pStream) {
+        SErr::SErrSetLastError(0x85100072);
+      } else {
+        nSize = pStream->nDataChunkSize;
+        int nStreamType = pStream->nStreamType;
+        if (nStreamType == 4) {
+          SErr::SErrSetLastError(0x85100072);
+        } else {
+          nResult = 1;
+          if (nStreamType && nStreamType != 1) {
+            SFILE_GetStreamPosition(pStream);
+            nPosition = pStream->nCurrentPos;
+          }
+        }
+      }
     }
 
-    report_position:
     if (pdwCurrentPos) {
       *pdwCurrentPos = nPosition;
     }
@@ -2749,7 +2745,7 @@ BOOL __stdcall SFileDdaGetPos(D2MPQFileStrc * pFile, uint32_t * pdwCurrentPos, u
       *pdwEndPos = nSize;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&lpCriticalSection_00779068);
     return nResult;
 }
 
@@ -4829,11 +4825,6 @@ int __fastcall Unreferenced_0041a8d0(DWORD * pThreadId, HANDLE * pThreadHandle) 
     *pThreadId = lpThreadId_00779040;
     *pThreadHandle = pvVar1;
     return DVar2;
-}
-
-// TSList<T>::Head(): the first node, or NULL when the next link is the terminator.
-static inline void* STORMLIST_Head(const StormLinkedListStrc* pList) {
-    return pList->head.pNext > 0 ? (void*)pList->head.pNext : nullptr;
 }
 
 // Under the SFile lock, sets the urgent flag (+0x1c) of every queued Storm read request whose buffer base (+0x24, SFILE_IssueRequest) is pReadBuffer. No-op if pReadBuffer is NULL. SFILE_CheckRequests caps an urgent request's deadline at 1000 ms (0041a51a).

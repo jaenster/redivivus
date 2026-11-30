@@ -91,52 +91,57 @@ BOOL __stdcall SSYSTEM_GetSystemOption(uint32_t nOptionId, uint32_t * pOutValue,
 }
 
 // 1.14d mac: 0000973c
-void __stdcall SSYSTEM_SetSystemOption(uint32_t nOptionId, uint32_t * pValue, int32_t nValueSize) {
+BOOL __stdcall SSYSTEM_SetSystemOption(uint32_t nOptionId, uint32_t * pValue, int32_t nValueSize) {
     D2_CHECKS_BEGIN;
     D2_CHECK(pValue);
-    D2_CHECKS_END_VOID(SErr::SErrSetLastError(0x57));
-    uint32_t nNewValue;
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
     SErr::SErrSetLastError(0x57);
     switch (nOptionId) {
       case 1:
-        if (nValueSize == 4) {
-          gnSSystemOption1 = *pValue;
-          SErr::SErrSetLastError(0);
-          return;
+        if (nValueSize != 4) {
+          return 0;
         }
-      break;
-      case 2:
-        if (nValueSize == 4 && (nNewValue = *pValue , nNewValue != 0) && (nNewValue - 1 ^ nNewValue) == nNewValue * 2 - 1) {
-          gnSSystemWaveBufferSize = nNewValue;
-          SErr::SErrSetLastError(0);
-          return;
+
+        gnSSystemOption1 = *pValue;
+        break;
+      case 2: {
+        if (nValueSize != 4) {
+          return 0;
         }
-      break;
+
+        uint32_t nNewValue = *pValue;
+        if (!nNewValue || ((nNewValue - 1) ^ nNewValue) != nNewValue * 2 - 1) {
+          return 0;
+        }
+
+        gnSSystemWaveBufferSize = nNewValue;
+        break;
+      }
       case 3:
-        if (nValueSize == 4) {
-          gnSSystemOption3 = *pValue;
-          SErr::SErrSetLastError(0);
-          return;
+        if (nValueSize != 4) {
+          return 0;
         }
-      break;
+
+        gnSSystemOption3 = *pValue;
+        break;
       case 4:
-        if (nValueSize == 4) {
-          gnSSystemAsyncReadSize = *pValue;
-          SErr::SErrSetLastError(0);
-          return;
+        if (nValueSize != 4) {
+          return 0;
         }
-      break;
+
+        gnSSystemAsyncReadSize = *pValue;
+        break;
       case 5:
-        if (nValueSize == 4) {
-          gbCompressionDebugOutput = *pValue;
-          SErr::SErrSetLastError(0);
-          return;
+        if (nValueSize != 4) {
+          return 0;
         }
-      break;
-      default:
-        SErr::SErrSetLastError(0);
-      return;
+
+        gbCompressionDebugOutput = *pValue;
+        break;
     }
+
+    SErr::SErrSetLastError(0);
+    return 1;
 }
 
 #if !D2_MAC_CARBON

@@ -20,7 +20,7 @@ struct StormLinkStrc;
 namespace Storm { namespace Source { namespace SSystem {
 
 // Function declarations
-void __stdcall SSYSTEM_SetSystemOption(uint32_t nOptionId, uint32_t * pValue, int32_t nValueSize);
+BOOL __stdcall SSYSTEM_SetSystemOption(uint32_t nOptionId, uint32_t * pValue, int32_t nValueSize);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 int __stdcall SSYSTEM_Shutdown(uint32_t nShutdownCode);
