@@ -628,14 +628,14 @@ void __stdcall OnWheel(void* pData) {
     D2UIMouseMsgStrc* pMsg = (D2UIMouseMsgStrc*)pData;
     int nNotches = (short)HIWORD(pMsg->nWParam) / WHEEL_DELTA;
     if (nNotches) {
-        Input("wheel", WinMain::nPosX, WinMain::nPosY, 0, -nNotches * 3, 0, "");
+        Input("wheel", WinMain::gptMouse.x, WinMain::gptMouse.y, 0, -nNotches * 3, 0, "");
     }
     Storm::SMsgBreakHandlerChain(pData);
 }
 
 void __stdcall OnKeyDown(void* pData) {
     D2UIMouseMsgStrc* pMsg = (D2UIMouseMsgStrc*)pData;
-    Input("keydown", WinMain::nPosX, WinMain::nPosY, 0, 0, (int)(pMsg->nWParam & 0xff), "");
+    Input("keydown", WinMain::gptMouse.x, WinMain::gptMouse.y, 0, 0, (int)(pMsg->nWParam & 0xff), "");
     Storm::SMsgBreakHandlerChain(pData);
 }
 
@@ -696,9 +696,9 @@ BOOL __fastcall ScreenTick(D2ControlStrc* pControl) {
     if (!s_pClient || s_pScreen != pControl) {
         return 1;
     }
-    if (WinMain::nPosX != s_nMouseX || WinMain::nPosY != s_nMouseY) {
-        s_nMouseX = WinMain::nPosX;
-        s_nMouseY = WinMain::nPosY;
+    if (WinMain::gptMouse.x != s_nMouseX || WinMain::gptMouse.y != s_nMouseY) {
+        s_nMouseX = WinMain::gptMouse.x;
+        s_nMouseY = WinMain::gptMouse.y;
         Input("mousemove", s_nMouseX, s_nMouseY, 0, 0, 0, "");
     }
     if (s_bRestart || ScreenState() != 1) {
@@ -712,12 +712,12 @@ int ButtonOf(D2ControlMsg* pMsg) {
 }
 
 BOOL __stdcall ScreenPush(D2ControlMsg* pMsg) {
-    Input("mousedown", WinMain::nPosX, WinMain::nPosY, ButtonOf(pMsg), 0, 0, "");
+    Input("mousedown", WinMain::gptMouse.x, WinMain::gptMouse.y, ButtonOf(pMsg), 0, 0, "");
     return 1;
 }
 
 BOOL __stdcall ScreenMouse(D2ControlMsg* pMsg) {
-    Input("mouseup", WinMain::nPosX, WinMain::nPosY, ButtonOf(pMsg), 0, 0, "");
+    Input("mouseup", WinMain::gptMouse.x, WinMain::gptMouse.y, ButtonOf(pMsg), 0, 0, "");
     return 1;
 }
 
