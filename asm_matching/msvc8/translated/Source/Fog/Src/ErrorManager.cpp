@@ -489,15 +489,26 @@ void __fastcall StubHook2_Unref_00408080(int32_t nReserved) {
 
 // Returns the caller's return address, i.e. the instruction pointer of the call site. Body is MOV EAX,[ESP]; RET - it reads the return address off the stack and returns it. Takes NO arguments: the RET (not RET 4) leaves the caller's stack untouched, and the DWORD after the call is the __LINE__ value the caller pushed for the assert/halt call that follows. Fog ordinal #10265 @ RVA 0x8090.
 // [override: replace]
-__declspec(noinline) void * __stdcall GetInstructionPointer() {
-    // Hand-supplied body. Ghidra address 00408090.
-    //
-    //   00408090  MOV EAX,[ESP]   ; this call's return address
-    //   00408093  RET
-    //
-    // The address of the instruction after the call in the caller. Declared noinline: inlined,
-    // __builtin_return_address(0) would be the CALLER's return address instead.
+//
+// Hand-written asm in the original: MOV EAX,[ESP]; RET has no frame, which a C body cannot give
+// under /Oy-. Being opaque, the call also stays where the caller wrote it instead of moving past
+// the next call in this TU (ERRORMANAGER_InitErrorManager reads it before Safesock::WSACleanup).
+// Elsewhere it is noinline: inlined, __builtin_return_address(0) would be the CALLER's return
+// address instead.
+#if defined(_MSC_VER) && defined(_M_IX86)
+__declspec(naked)
+#else
+__declspec(noinline)
+#endif
+void * __stdcall GetInstructionPointer() {
+#if defined(_MSC_VER) && defined(_M_IX86)
+    __asm {
+      mov eax, [esp]
+      ret
+    }
+#else
     return __builtin_return_address(0);
+#endif
 }
 
 // Formats debug output with optional timestamp and outputs to debugger/log. Supports flags: 0x04=prepend timestamp (HH:MM:SS.mmm format via GetLocalTime), 0x02=skip OutputDebugStringA, 0x01=write to LOG category via LogManager, 0x18=check CapsLock state. Uses a 4096-byte buffer for vsnprintf formatting with varargs, appending formatted text after timestamp if present.
@@ -1067,54 +1078,36 @@ void ERROR_UnrecoverableInternalError_Any(eFOG_ErrorType eErrorType, uint32_t dw
 // Displays an unrecoverable error message box and logs to file. Formats the error message via vsnprintf with varargs, optionally prepends file/line info if provided, constructs a "Diablo II Error" title, and shows MessageBoxA with MB_ICONEXCLAMATION. Logs the full error message to the error log before displaying. Uses three buffers: 4096 bytes for vsnprintf formatting, 4096 bytes for final message (with file/line), and 256 bytes for the title string.
 // EDI is not an argument: saved at 00408b40 PUSH EDI, then loaded from [EBP+0xc].
 void __fastcall ShowUnrecoverableErrorDialog(int32_t eErrorType, char * szText, int nLine, char * szSourceFile, va_list vaArgs) {
-    char* szRelativePath2;
-    char* pScan;
     char szMessageBoxBuffer[4096];
     char szFinalErrorMessage[4096];
     char szFormattedMessageBuffer[4096];
     char szTitleBuffer[256];
-    int nCopyIdx;
     if (szText) {
-      nCopyIdx = nLine;
-      Storm::Source::SSTR::SStrPrintf(szFormattedMessageBuffer, 0x1000, "--------  FILE: %s    LINE: %d  --------\n\n", StripPathPrefixToRelative(szText), nCopyIdx);
+      Storm::Source::SSTR::SStrPrintf(szFormattedMessageBuffer, sizeof(szFormattedMessageBuffer), "--------  FILE: %s    LINE: %d  --------\n\n", StripPathPrefixToRelative(szText), nLine);
       LogManager::LogWithCategory("", "%s", szFormattedMessageBuffer);
     }
     if (!szSourceFile) {
-      void* pszRelative3;
-      pszRelative3 = GetInstructionPointer();
+      void* pAddress = GetInstructionPointer();
       Safesock::WSACleanup();
-      FOG_ErrorHandler(ERROR_Halt, "", 0x8de, "Unrecoverable internal error %08x", pszRelative3);
+      FOG_ErrorHandler(ERROR_Halt, "", 0x8de, "Unrecoverable internal error %08x", pAddress);
       LogManager::ExitOrCrashCleanUpJmp();
       exit(-1);
     }
 
-    vsnprintf(szFormattedMessageBuffer, 0x1000, szSourceFile, vaArgs);
-    szFormattedMessageBuffer[0xfff] = '\0';
+    vsnprintf(szFormattedMessageBuffer, sizeof(szFormattedMessageBuffer), szSourceFile, vaArgs);
+    szFormattedMessageBuffer[sizeof(szFormattedMessageBuffer) - 1] = '\0';
     if (szText) {
-      pScan = szFormattedMessageBuffer;
-      szRelativePath2 = StripPathPrefixToRelative(szText);
-      Storm::Source::SSTR::SStrPrintf(szFinalErrorMessage, 0x1000, "%s\nLocation : %s, line #%d\nExpression : %s", gaErrorTypeNames[eErrorType], szRelativePath2, nLine, pScan);
+      Storm::Source::SSTR::SStrPrintf(szFinalErrorMessage, sizeof(szFinalErrorMessage), "%s\nLocation : %s, line #%d\nExpression : %s", gaErrorTypeNames[eErrorType], StripPathPrefixToRelative(szText), nLine, szFormattedMessageBuffer);
     } else {
-      nCopyIdx = 0;
-      do {
-        pScan = szFormattedMessageBuffer + nCopyIdx;
-        szFinalErrorMessage[nCopyIdx] = *pScan;
-        nCopyIdx++;
-      } while (*pScan != '\0');
+      strcpy(szFinalErrorMessage, szFormattedMessageBuffer);
     }
 
-    Storm::Source::SSTR::SStrPrintf(szTitleBuffer, 0x100, "%s Error", "Diablo II");
-    nCopyIdx = 0;
-    do {
-      pScan = szFinalErrorMessage + nCopyIdx;
-      szMessageBoxBuffer[nCopyIdx] = *pScan;
-      nCopyIdx++;
-    } while (*pScan != '\0');
-
+    Storm::Source::SSTR::SStrPrintf(szTitleBuffer, sizeof(szTitleBuffer), "%s Error", "Diablo II");
+    strcpy(szMessageBoxBuffer, szFinalErrorMessage);
     strcat(szFinalErrorMessage, "\n");
     LogManager::LogWithCategoryVarArgs("", "%s", szFinalErrorMessage);
     LogManager::ExitOrCrashCleanUpJmp();
-    /* UINT uType for MessageBoxA */ /* LPCSTR lpCaption for MessageBoxA */ /* LPCSTR lpText for MessageBoxA */ /* HWND hWnd for MessageBoxA */ MessageBoxA((HWND)0x0, szMessageBoxBuffer, szTitleBuffer, 0x30);
+    MessageBoxA(NULL, szMessageBoxBuffer, szTitleBuffer, 0x30);
 }
 
 #if defined(_WIN32)

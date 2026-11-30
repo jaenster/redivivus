@@ -311,53 +311,27 @@ int32_t __stdcall GetClassIdFromName(D2TxtLinkStrc * pTxtLink, uint32_t pItemsTx
 }
 
 BOOL __stdcall FOG_GetTxtLinkRecord(D2TxtLinkStrc * pTxtLink, int nRecordId, char * pResult) {
-    int nSearchIdx;
-    char cCode;
     D2TxtLinkSub0x08Strc* pSubRecord = pTxtLink->pTxtLinkSub0x08;
     if (!pSubRecord) {
-      return 0;
+      return FALSE;
     }
-    if (nRecordId < 0) {
-      return 0;
-    }
-
-    int nRecordCount = pTxtLink->nRecords;
-    if (nRecordId >= nRecordCount) {
-      return 0;
+    if (nRecordId < 0 || nRecordId >= pTxtLink->nRecords) {
+      return FALSE;
     }
 
-    for (nSearchIdx = 0; nSearchIdx < nRecordCount; nSearchIdx++) {
+    for (int nSearchIdx = 0; nSearchIdx < pTxtLink->nRecords; nSearchIdx++) {
       if (nRecordId == pSubRecord[nSearchIdx].nRecords) {
-        cCode = pSubRecord[nSearchIdx].szItemCode[0];
-        if (cCode == ' ') {
-          cCode = '\0';
-        }
-
-        *pResult = cCode;
-        cCode = pSubRecord[nSearchIdx].szItemCode[1];
-        if (cCode == ' ') {
-          cCode = '\0';
-        }
-
-        pResult[1] = cCode;
-        cCode = pSubRecord[nSearchIdx].szItemCode[2];
-        if (cCode == ' ') {
-          cCode = '\0';
-        }
-
-        pResult[2] = cCode;
-        if (pSubRecord[nSearchIdx].szItemCode[3] == ' ') {
-          pResult[3] = '\0';
-        } else {
-          pResult[3] = pSubRecord[nSearchIdx].szItemCode[3];
-        }
-
+        char* szCode = pSubRecord[nSearchIdx].szItemCode;
+        pResult[0] = szCode[0] != ' ' ? szCode[0] : 0;
+        pResult[1] = szCode[1] != ' ' ? szCode[1] : 0;
+        pResult[2] = szCode[2] != ' ' ? szCode[2] : 0;
+        pResult[3] = szCode[3] != ' ' ? szCode[3] : 0;
         pResult[4] = '\0';
-        return 1;
+        return TRUE;
       }
     }
 
-    return 0;
+    return FALSE;
 }
 
 // 1.14d mac: 002f225c
