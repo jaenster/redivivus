@@ -1502,7 +1502,7 @@ void __fastcall ITEM_HandleUnsocketItems(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0010136e
-static void __stdcall ITEM_DropItemToGroundWithMode(int32_t nAnimMode, int32_t bFindRoom, eInventoryPage eInvPage, uint16_t nX, D2UnitStrc * pUnit, uint16_t nY) {
+static inline void __stdcall ITEM_DropItemToGroundWithMode(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, int32_t nAnimMode, int32_t bFindRoom, eInventoryPage eInvPage) {
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac);
       exit(-1);
@@ -1569,51 +1569,33 @@ void __fastcall HandleItemPickedFromGround(uint8_t * pBytes) {
 // Client-side handler for a server packet indicating an item was dropped to the ground. Extracts item details from the packet; if the item already exists client-side and is the cursor item, clears the cursor. For ITEMFLAG_RELOAD items, removes the old unit and recreates it via ITEM_CreateItemFromGroundPacket. Places the resulting item unit in the world at the packet-specified tile coordinates via ITEM_SetAnimModeAndPlace.
 // 1.14d mac: 0010122e
 void __fastcall HandleItemDroppedToGround(uint8_t * pBytes) {
-    uint32_t _byInvPage;
-    D2RoomStrc* pRoom;
     D2UnitDataItemDetailsStrc stItemDetails;
-    uint8_t byInvPage;
-    uint32_t uStack_7;
-    D2InventoryStrc* pInventory;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 8, pBytes[2] - 8, 0, &stItemDetails);
-    D2UnitStrc* pPlayerUnit_lcl;
-    pPlayerUnit_lcl = Player::GetPlayerUnit_UI();
-    D2UnitStrc* pUnit;
-    pUnit = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytes + 4), UNIT_ITEM);
-    if (pUnit) {
-      uint32_t bIsReload;
-      pInventory = pPlayerUnit_lcl->pInventory;
-      pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-      if (pPlayerUnit_lcl && pPlayerUnit_lcl == pUnit) {
+    D2UnitStrc* pPlayer = Player::GetPlayerUnit_UI();
+    D2UnitStrc* pItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytes + 4), UNIT_ITEM);
+    if (pItem) {
+      D2InventoryStrc* pInventory = pPlayer->pInventory;
+      D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+      if (pCursorItem && pCursorItem == pItem) {
         D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, nullptr);
-        pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-        Cursor::ITEM_SetItemOnHand(pPlayerUnit_lcl);
+        Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory));
       }
 
-      bIsReload = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD);
-      if (!bIsReload) {
-        goto place_on_ground;
+      if (D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD)) {
+        CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytes + 4), UNIT_ITEM);
+        pItem = ITEM_CreateItemFromGroundPacket(stItemDetails.x, stItemDetails.y, 0, pBytes, &stItemDetails);
       }
-
-      CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytes + 4), UNIT_ITEM);
+    } else {
+      pItem = ITEM_CreateItemFromGroundPacket(stItemDetails.x, stItemDetails.y, 0, pBytes, &stItemDetails);
     }
 
-    pUnit = ITEM_CreateItemFromGroundPacket(stItemDetails.x, stItemDetails.y, 0, pBytes, &stItemDetails);
-    place_on_ground:
-    if (pUnit) {
-      ITEM_RemoveUninterruptableState(pUnit);
-      _byInvPage = (uint32_t)((uint32_t)((uint32_t)uStack_7 & 0xffffffu) << 8 | (uint32_t)(uint8_t)stItemDetails.nInvPage);
-      pRoom = 0;
-      if (stItemDetails.x || stItemDetails.y) {
-        pRoom = CUnit::FindRoom((uint32_t)stItemDetails.x, (uint32_t)stItemDetails.y);
-      }
-
-      ITEM_SetAnimModeAndPlace(pUnit, pRoom, (uint32_t)stItemDetails.x, (uint32_t)stItemDetails.y, 5, 0);
-      D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pUnit, (eInventoryPage)_byInvPage);
-      return;
+    if (!pItem) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3cf);
+      exit(-1);
     }
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3cf);
-    exit(-1);
+
+    ITEM_RemoveUninterruptableState(pItem);
+    ITEM_DropItemToGroundWithMode(pItem, stItemDetails.x, stItemDetails.y, eD2ItemAnimMode_ns::Dropped, 1, stItemDetails.nInvPage);
 }
 
 // Client-side handler that drops an item to the ground from a packet. Extracts item details from the packet body via ExtractItemDetails, then locates the existing item unit. If the item was equipped on the local player it is unequipped: swaps the primary weapon, clears GFX mode flags for its body location, and runs the full equip-requirement recalc loop over the 11 body slots (disable items failing requirements, re-equip qualifying ones up to 100 passes, re-apply set-item bonuses), reloading the unit mode COF. Removes the old item from the server object table, then creates the ground item from the packet (ITEM_CreateItemFromGroundPacket) and clears its uninterruptable state. Halts via Fog ErrorManager on inconsistent state.
@@ -1785,7 +1767,6 @@ void __fastcall HandleItemPutInContainer(uint8_t * pBytes) {
     D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnit_UI();
     D2UnitStrc* pItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytes + 4), UNIT_ITEM);
     if (pItem) {
-      uint8_t ePage;
       nFlagResult = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(sItemDetails.flags, ITEMFLAG_RELOAD);
       if (nFlagResult) {
         pBelongsResult = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pPlayerUnit_lcl->pInventory, pItem);
@@ -1812,9 +1793,7 @@ void __fastcall HandleItemPutInContainer(uint8_t * pBytes) {
           return;
         }
       } else {
-        ePage = sItemDetails.nInvPage;
-        ITEM_SetAnimModeAndPlace(pItem, nullptr, (uint32_t)sItemDetails.x, (uint32_t)sItemDetails.y, (uint32_t)sItemDetails.nAnimMode, 0);
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, ePage);
+        ITEM_DropItemToGroundWithMode(pItem, sItemDetails.x, sItemDetails.y, sItemDetails.nAnimMode, 0, sItemDetails.nInvPage);
         D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD, 0);
         D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, sItemDetails.flags, 1);
       }
@@ -1917,7 +1896,7 @@ void __fastcall HandleItemRemoveFromContainer(uint8_t * pBytes) {
               exit(-1);
             }
           } else {
-            ITEM_DropItemToGroundWithMode((uint32_t)stItemDetails.nAnimMode, 0, stItemDetails.nInvPage, stItemDetails.x, pItem, stItemDetails.x);
+            ITEM_DropItemToGroundWithMode(pItem, stItemDetails.x, stItemDetails.x, (uint32_t)stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
             pOwnerUnit = pOwnerUnitSaved;
           }
 
@@ -1950,16 +1929,10 @@ void __fastcall HandleItemRemoveFromContainer(uint8_t * pBytes) {
 // Client-side handler for the server item-on-body packet (pBytes): extracts item details, finds/creates the item and its owner unit, places it into the body/inventory grid at the given bodyloc, sets it in the body location, and reloads the unit's gfx COF. If the owner is a player it then re-evaluates all equipped items: disables items whose equip requirements fail, re-enables ones now satisfied (iterated up to 100 passes over the 11 body slots), reapplies socketable/set/charm equip stats, updates the primary weapon, restores skill selections, and refreshes the NpcMenu. Pure client-side gfx/inventory sync; no server authority.
 // 1.14d mac: 0010225c
 void __fastcall HandleItemEquip(uint8_t * pBytes) {
-    // The values VC8 kept in pInventoryTmp's one frame slot, one member each: a frame object reaches the slot.
-    union pInventoryTmp_u {
-      D2InventoryStrc* pInventory2;
-      eInventoryPage nInventoryTmp;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(pInventoryTmp_u) == 4, "pInventoryTmp_u must stay one 4-byte frame slot");
     D2UnitStrc* pCursorItem_lcl;
     bool bNeedsGfxReload;
     D2UnitDataItemDetailsStrc stItemDetails;
-    pInventoryTmp_u pInventoryTmp;
+    D2InventoryStrc* pOwnerInventory;
     uint32_t bIsLocalPlayer;
     D2InventoryStrc* pInventory;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 0xd, pBytes[2] - 0xd, 0, &stItemDetails);
@@ -1981,9 +1954,7 @@ void __fastcall HandleItemEquip(uint8_t * pBytes) {
       uint32_t nFlagOrComponent;
       nFlagOrComponent = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD);
       if (!nFlagOrComponent) {
-        pInventoryTmp.nInventoryTmp = (eInventoryPage)(uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&pInventoryTmp.pInventory2 + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)stItemDetails.nInvPage);
-        ITEM_SetAnimModeAndPlace(pItem, nullptr, 0, 0, (uint32_t)stItemDetails.nAnimMode, 0);
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, pInventoryTmp.nInventoryTmp);
+        ITEM_DropItemToGroundWithMode(pItem, 0, 0, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
         goto equip_on_body;
       }
 
@@ -1998,8 +1969,8 @@ void __fastcall HandleItemEquip(uint8_t * pBytes) {
     if (pItem) {
       D2Common::ITEMS::Items::SetBodyLoc(pItem, stItemDetails.nBodyLoc);
     }
-    pInventoryTmp.pInventory2 = pOwnerUnit->pInventory;
-    if (!pInventoryTmp.pInventory2) {
+    pOwnerInventory = pOwnerUnit->pInventory;
+    if (!pOwnerInventory) {
       return;
     }
 
@@ -2008,19 +1979,19 @@ void __fastcall HandleItemEquip(uint8_t * pBytes) {
       nInvSlot = 4;
     }
 
-    int bPlacedInInv = D2Common::INVENTORY::Inventory::PutItemInInventory(pInventoryTmp.pInventory2, pItem, nInvSlot);
+    int bPlacedInInv = D2Common::INVENTORY::Inventory::PutItemInInventory(pOwnerInventory, pItem, nInvSlot);
     if (!bPlacedInInv) {
       return;
     }
 
-    uint32_t bResult = ITEM_SetItemInBodyLocation(pInventoryTmp.pInventory2, pItem, *(uint32_t*)((char*)&stItemDetails + 17) & 0xff);
+    uint32_t bResult = ITEM_SetItemInBodyLocation(pOwnerInventory, pItem, *(uint32_t*)((char*)&stItemDetails + 17) & 0xff);
     if (!bResult) {
       return;
     }
 
     Units::IfPlayer(pOwnerUnit);
     if (nInvSlot == 3) {
-      D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pInventoryTmp.pInventory2, pItem);
+      D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pOwnerInventory, pItem);
     }
 
     Engine::Gfx::GFX_SetAllGfxInfoFlags(pOwnerUnit, '\0');
@@ -2037,9 +2008,9 @@ void __fastcall HandleItemEquip(uint8_t * pBytes) {
     if (pOwnerUnit == pLocalPlayer) {
       ITEM_SaveWeaponHandClassId(pItem, stItemDetails.nBodyLoc);
       bResult = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_IGNORE);
-      pInventory = pInventoryTmp.pInventory2;
+      pInventory = pOwnerInventory;
       if (!bResult) {
-        D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventoryTmp.pInventory2, nullptr);
+        D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pOwnerInventory, nullptr);
         pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
         Cursor::ITEM_SetItemOnHand(pCursorItem_lcl);
       }
@@ -2064,12 +2035,6 @@ void __fastcall HandleItemEquip(uint8_t * pBytes) {
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00102582
 void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
-    // The values VC8 kept in pLocalPlayer's one frame slot, one member each: a frame object reaches the slot.
-    union pLocalPlayer_u {
-      D2UnitStrc* pUnit2;
-      eInventoryPage nLocalPlayer;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(pLocalPlayer_u) == 4, "pLocalPlayer_u must stay one 4-byte frame slot");
     eD2BodyLoc iBodyLoc;
     int iBodyLocSaved;
     uint32_t nItemComponent;
@@ -2079,13 +2044,13 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
     uint32_t nSwappedBodyLoc;
     bool bNeedsGfxReload;
     D2UnitDataItemDetailsStrc stItemDetails;
-    pLocalPlayer_u pLocalPlayer;
+    D2UnitStrc* pLocalPlayer;
     D2UnitStrc* pRemovedItem;
     uint8_t byWeaponHand;
     uint8_t* pBytesPacket;
     uint8_t* pBytesSaved = pBytes;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 0xd, pBytes[2] - 0xd, 0, &stItemDetails);
-    pLocalPlayer.pUnit2 = Player::GetPlayerUnit_UI();
+    pLocalPlayer = Player::GetPlayerUnit_UI();
     D2UnitStrc* pCharmItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytes + 9), (eD2UnitType)pBytes[8]);
     if (!pCharmItem) {
       return;
@@ -2147,23 +2112,15 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
 
       D2Common::INVENTORY::Inventory::NullSub_2Arg(pInvTmp, nSwappedBodyLoc);
       Engine::Gfx::GFX_LoadUnitModeCof(pCharmItem, 0);
-      if (pCharmItem == pLocalPlayer.pUnit2) {
+      if (pCharmItem == pLocalPlayer) {
         UI::Inv::INV_ResetHoverAndContextState();
-        pNewItem = pSwappedOutItem;
         if (stItemDetails.nBodyLoc == BODYLOC_R_ARM) {
           gnWeaponHandClassId_Right = 0;
         } else if (stItemDetails.nBodyLoc == BODYLOC_L_ARM) {
           gnWeaponHandClassId_Left = 0;
         }
 
-        pLocalPlayer.nLocalPlayer = (eInventoryPage)(uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&pLocalPlayer.pUnit2 + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)stItemDetails.nInvPage);
-        if (!pSwappedOutItem) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xac);
-          exit(-1);
-        }
-
-        ITEM_SetAnimModeAndPlace(pSwappedOutItem, nullptr, 0, 0, 4, 0);
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pNewItem, pLocalPlayer.nLocalPlayer);
+        ITEM_DropItemToGroundWithMode(pSwappedOutItem, 0, 0, eD2ItemAnimMode_ns::Cursor, 0, stItemDetails.nInvPage);
         D2Common::ITEMS::Items::SetBodyLoc(pSwappedOutItem, BODYLOC_NONE);
         D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInvTmp, pSwappedOutItem);
         pNewItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInvTmp);
@@ -2183,7 +2140,7 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
             exit(-1);
           }
         } else {
-          ITEM_DropItemToGroundWithMode((uint32_t)stItemDetails.nAnimMode, 0, stItemDetails.nInvPage, 0, pNewItem, 0);
+          ITEM_DropItemToGroundWithMode(pNewItem, 0, 0, (uint32_t)stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
           pCharmItem = pOwnerUnit;
         }
       } else {
@@ -2309,7 +2266,7 @@ void __fastcall HandleItemUnequip(uint8_t * pBytes) {
           exit(-1);
         }
       } else {
-        ITEM_DropItemToGroundWithMode((uint32_t)stItemDetails.nAnimMode, 0, stItemDetails.nInvPage, 0, pUnequippedItem, 0);
+        ITEM_DropItemToGroundWithMode(pUnequippedItem, 0, 0, (uint32_t)stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
         pOwnerUnit = pOwnerUnitSaved2;
         pInventory = pInventory2;
       }
@@ -2343,7 +2300,6 @@ void __stdcall ITEM_HandleSwapBodyEquipItem(uint8_t * pPacket, D2UnitDataItemDet
     int bPlaced;
     uint32_t bPlacedInBodyLoc;
     bool bNeedsGfxReload;
-    eInventoryPage eDropPage;
     D2InventoryStrc* pInventory;
     D2UnitStrc* pOwnerUnit = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pPacket + 9), (eD2UnitType)pPacket[8]);
     if (!pOwnerUnit) {
@@ -2366,14 +2322,7 @@ void __stdcall ITEM_HandleSwapBodyEquipItem(uint8_t * pPacket, D2UnitDataItemDet
           exit(-1);
         }
       } else {
-        eDropPage = pItemDetails->nInvPage;
-        if (!pItem) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xac);
-          exit(-1);
-        }
-
-        ITEM_SetAnimModeAndPlace(pItem, nullptr, 0, 0, (uint32_t)pItemDetails->nAnimMode, 0);
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, eDropPage);
+        ITEM_DropItemToGroundWithMode(pItem, 0, 0, pItemDetails->nAnimMode, 0, pItemDetails->nInvPage);
       }
 
       D2Common::ITEMS::Items::SetBodyLoc(pItem, pItemDetails->nBodyLoc);
@@ -2458,7 +2407,7 @@ static void __stdcall ITEM_HandleSwapBodyUnequipItem(uint8_t * pPacketData, D2Un
         }
       }
     } else {
-      ITEM_DropItemToGroundWithMode((uint32_t)pUnitDataItemDetails->nAnimMode, 0, pUnitDataItemDetails->nInvPage, 0, pBodyItem, 0);
+      ITEM_DropItemToGroundWithMode(pBodyItem, 0, 0, (uint32_t)pUnitDataItemDetails->nAnimMode, 0, pUnitDataItemDetails->nInvPage);
     }
     if (pOwnerUnit != Player::GetPlayerUnit_UI()) {
       return;
@@ -2767,14 +2716,7 @@ static void ITEM_HandleSwapContainerNewItem(uint8_t * pPacketData, D2UnitDataIte
           exit(-1);
         }
       } else {
-        eInvPage = pUnitDataItemDetails->nInvPage;
-        if (!pItem) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac);
-          exit(-1);
-        }
-
-        ITEM_SetAnimModeAndPlace(pItem, nullptr, 0, 0, (uint32_t)pUnitDataItemDetails->nAnimMode, 0);
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, eInvPage);
+        ITEM_DropItemToGroundWithMode(pItem, 0, 0, pUnitDataItemDetails->nAnimMode, 0, pUnitDataItemDetails->nInvPage);
       }
 
       pInventory = pPlayerUnit_lcl->pInventory;
@@ -2865,7 +2807,7 @@ static void __stdcall ITEM_HandleSwapContainerOldItem(uint8_t * pPacketData, D2U
         exit(-1);
       }
     } else {
-      ITEM_DropItemToGroundWithMode((uint32_t)pUnitDataItemDetails->nAnimMode, 0, pUnitDataItemDetails->nInvPage, 0, pItem, 0);
+      ITEM_DropItemToGroundWithMode(pItem, 0, 0, (uint32_t)pUnitDataItemDetails->nAnimMode, 0, pUnitDataItemDetails->nInvPage);
     }
 
     D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, pItem);
@@ -2895,13 +2837,10 @@ void __fastcall HandleItemSwapInContainer(uint8_t * pPacket) {
 // Client packet handler that places an item into the player's belt inventory. Extracts item details from the raw packet buffer, locates or creates the item unit, sets its anim/page, positions it in the inventory grid via PutItemInInventory, validates belt slot placement, applies charm stats if active, marks the item as sorted, refreshes the cursor item, sets the belt-slot hover flag, and notifies the NPC-menu system.
 // 1.14d mac: 00103c81
 void __fastcall HandleItemPutInBelt(uint8_t * pPacket) {
-    uint32_t _nInvPageByte;
     BOOL bPlacedInInv;
     uint32_t nXBeltSlot;
     uint32_t nIndex;
     D2UnitDataItemDetailsStrc stItemDetails;
-    uint8_t nInvPageByte;
-    uint32_t uStack_7;
     eD2UnitType eUnitType;
     D2InventoryStrc* pInventory;
     D2Common::ITEMS::Items::ExtractItemDetails(pPacket + 8, pPacket[2] - 8, 0, &stItemDetails);
@@ -2913,9 +2852,7 @@ void __fastcall HandleItemPutInBelt(uint8_t * pPacket) {
       D2UnitStrc* pUnit;
       pUnit = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pPacket + 4), UNIT_ITEM);
       if (pUnit) {
-        _nInvPageByte = (uint32_t)((uint32_t)((uint32_t)uStack_7 & 0xffffffu) << 8 | (uint32_t)(uint8_t)stItemDetails.nInvPage);
-        ITEM_SetAnimModeAndPlace(pUnit, nullptr, 0, 0, (uint32_t)stItemDetails.nAnimMode, 0);
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pUnit, (eInventoryPage)_nInvPageByte);
+        ITEM_DropItemToGroundWithMode(pUnit, 0, 0, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
       } else {
         pUnit = ITEM_CreateItemFromGroundPacket(0, 0, 1, pPacket, &stItemDetails);
       }
@@ -3011,7 +2948,7 @@ void __fastcall HandleItemRemoveFromBelt(uint8_t * pPacket) {
 
       bIsRemoved = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_REMOVED);
       if (!bIsRemoved) {
-        ITEM_DropItemToGroundWithMode((uint32_t)stItemDetails.nAnimMode, 0, stItemDetails.nInvPage, 0, pUnit, 0);
+        ITEM_DropItemToGroundWithMode(pUnit, 0, 0, (uint32_t)stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
         pInventory = pInventorySaved;
         D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventorySaved, pUnit);
         pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
@@ -3039,9 +2976,7 @@ static void __stdcall ITEM_HandleSwapBeltNewItem(uint8_t * pPacket, D2UnitDataIt
       return;
     }
 
-    eInventoryPage ePage = pItemDetails->nInvPage;
-    ITEM_SetAnimModeAndPlace(pItem, nullptr, 0, 0, (uint32_t)pItemDetails->nAnimMode, 0);
-    D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, ePage);
+    ITEM_DropItemToGroundWithMode(pItem, 0, 0, pItemDetails->nAnimMode, 0, pItemDetails->nInvPage);
     D2InventoryStrc* pInventory = pUnit->pInventory;
     if (!pInventory) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x963);
@@ -3108,7 +3043,7 @@ void __stdcall ITEM_HandleSwapBeltOldItem(uint8_t * pBytes, D2UnitDataItemDetail
         }
 
         D2Common::INVENTORY::Inventory::INVENTORY_OnBeltChanged_NoOp(pInventory, (uint32_t)itemDetails->x);
-        ITEM_DropItemToGroundWithMode((uint32_t)itemDetails->nAnimMode, 0, itemDetails->nInvPage, 0, pUnit, 0);
+        ITEM_DropItemToGroundWithMode(pUnit, 0, 0, (uint32_t)itemDetails->nAnimMode, 0, itemDetails->nInvPage);
         D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, pUnit);
         pPlayer = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
         Cursor::ITEM_SetItemOnHand(pPlayer);
@@ -3258,7 +3193,7 @@ void __fastcall HandleItemAutoUnequip(uint8_t * pPacketData) {
               }
             }
           } else {
-            ITEM_DropItemToGroundWithMode((uint32_t)sItemDetails.nAnimMode, 0, sItemDetails.nInvPage, 0, pBodyItem, 0);
+            ITEM_DropItemToGroundWithMode(pBodyItem, 0, 0, (uint32_t)sItemDetails.nAnimMode, 0, sItemDetails.nInvPage);
           }
 
           pItem = Player::GetPlayerUnit_UI();
@@ -3300,12 +3235,7 @@ void __fastcall HandleItemAutoUnequip(uint8_t * pPacketData) {
 // Client handler for a packet placing a socketable item into an owner unit's socket. Extracts item details, finds the owner unit (any type) and socket item by GUID; creates the socket item if it doesn't exist. Sets the item's position/page, inserts it into the owner's inventory, applies socketable+equip stats via ITEM_ApplySocketableAndEquipStats. If not ITEMFLAG_IGNORE, refreshes the local player's cursor. Halts on missing inventory.
 // 1.14d mac: 00104e87
 void __fastcall HandleItemInSocket(uint8_t * pPacket) {
-    uint32_t _nInvPageByte;
-    D2UnitStrc* pLocalPlayer;
     D2UnitDataItemDetailsStrc stItemDetails;
-    uint8_t nInvPageByte;
-    uint32_t uStack_7;
-    D2InventoryStrc* pInventory;
     D2Common::ITEMS::Items::ExtractItemDetails(pPacket + 0xd, pPacket[2] - 0xd, 0, &stItemDetails);
     D2UnitStrc* pOwner = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pPacket + 9), (eD2UnitType)pPacket[8]);
     if (!pOwner) {
@@ -3314,9 +3244,7 @@ void __fastcall HandleItemInSocket(uint8_t * pPacket) {
 
     D2UnitStrc* pSocketItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pPacket + 4), UNIT_ITEM);
     if (pSocketItem) {
-      _nInvPageByte = (uint32_t)((uint32_t)((uint32_t)uStack_7 & 0xffffffu) << 8 | (uint32_t)(uint8_t)stItemDetails.nInvPage);
-      ITEM_SetAnimModeAndPlace(pSocketItem, nullptr, (uint32_t)stItemDetails.x, (uint32_t)stItemDetails.y, (uint32_t)stItemDetails.nAnimMode, 0);
-      D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pSocketItem, (eInventoryPage)_nInvPageByte);
+      ITEM_DropItemToGroundWithMode(pSocketItem, stItemDetails.x, stItemDetails.y, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
     } else {
       pSocketItem = ITEM_CreateItemFromBodyPacket(0, 0, 0, pPacket, &stItemDetails);
     }
@@ -3325,21 +3253,17 @@ void __fastcall HandleItemInSocket(uint8_t * pPacket) {
       exit(-1);
     }
 
-    BOOL bPlacedInInv = D2Common::INVENTORY::Inventory::PutItemInInventory(pOwner->pInventory, pSocketItem, 1);
-    if (bPlacedInInv) {
-      uint32_t bIgnoreFlag;
-      bIgnoreFlag = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_IGNORE);
-      if (!bIgnoreFlag) {
-        pLocalPlayer = Player::GetPlayerUnit_UI();
-        pInventory = pLocalPlayer->pInventory;
+    if (D2Common::INVENTORY::Inventory::PutItemInInventory(pOwner->pInventory, pSocketItem, 1)) {
+      if (!D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_IGNORE)) {
+        D2UnitStrc* pLocalPlayer = Player::GetPlayerUnit_UI();
+        D2InventoryStrc* pInventory = pLocalPlayer->pInventory;
         if (!pInventory) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb3a);
           exit(-1);
         }
 
         D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, nullptr);
-        pLocalPlayer = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-        Cursor::ITEM_SetItemOnHand(pLocalPlayer);
+        Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory));
       }
 
       ITEM_ApplySocketableAndEquipStats(0, pOwner, pSocketItem);
@@ -3352,20 +3276,14 @@ void __fastcall HandleItemInSocket(uint8_t * pPacket) {
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00104fff
 void __fastcall ITEM_HandleItemMoveToBodyLoc(uint8_t * pPacket) {
-    // The values VC8 kept in pPlayerUnit_lcl's one frame slot, one member each: a frame object reaches the slot.
-    union pPlayerUnit_lcl_u {
-      D2UnitStrc* pUnit2;
-      eInventoryPage nPlayerUnit_lcl;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(pPlayerUnit_lcl_u) == 4, "pPlayerUnit_lcl_u must stay one 4-byte frame slot");
     eD2InventoryGridType eInvGridType;
     BOOL bAnyItemChanged;
     D2UnitDataItemDetailsStrc stItemDetails;
-    pPlayerUnit_lcl_u pPlayerUnit_lcl;
+    D2UnitStrc* pPlayerUnit_lcl;
     eD2PlayerAnimMode eItemAnimMode;
     int32_t nLine;
     D2Common::ITEMS::Items::ExtractItemDetails(pPacket + 0xd, pPacket[2] - 0xd, 0, &stItemDetails);
-    pPlayerUnit_lcl.pUnit2 = Player::GetPlayerUnit_UI();
+    pPlayerUnit_lcl = Player::GetPlayerUnit_UI();
     D2UnitStrc* pUnit = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pPacket + 9), (eD2UnitType)pPacket[8]);
     if (!pUnit) {
       return;
@@ -3378,7 +3296,7 @@ void __fastcall ITEM_HandleItemMoveToBodyLoc(uint8_t * pPacket) {
     }
 
     D2UnitStrc* pItem = 0;
-    if (pUnit == pPlayerUnit_lcl.pUnit2) {
+    if (pUnit == pPlayerUnit_lcl) {
       D2UnitStrc* pOwnerCheck;
       pItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pPacket + 4), UNIT_ITEM);
       if (!pItem) {
@@ -3414,9 +3332,7 @@ void __fastcall ITEM_HandleItemMoveToBodyLoc(uint8_t * pPacket) {
           exit(-1);
         }
       } else {
-        pPlayerUnit_lcl.nPlayerUnit_lcl = (eInventoryPage)(uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&pPlayerUnit_lcl.pUnit2 + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)stItemDetails.nInvPage);
-        ITEM_SetAnimModeAndPlace(pItem, nullptr, 0, 0, (uint32_t)stItemDetails.nAnimMode, 0);
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, pPlayerUnit_lcl.nPlayerUnit_lcl);
+        ITEM_DropItemToGroundWithMode(pItem, 0, 0, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
       }
     }
 
