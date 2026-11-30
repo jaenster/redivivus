@@ -18,6 +18,7 @@
 #include "Redivivus/Lua/d2_lua_runtime.h"
 #include "Redivivus/Lua/test/d2_lua_test_util.h"
 #include "Redivivus/Lua/test/override/d2_lua_override_fixture.h"
+#include "Redivivus/Lua/test/generated/d2_lua_ffi_fixture.gen.h"
 #include "lua.hpp"
 
 typedef std::chrono::steady_clock Clock;
@@ -466,6 +467,27 @@ void VirtualTests() {
     Check(e && e->nRefused == D2LUA_OV_SPECIAL && strcmp(e->pszKinds, "vpn") == 0, "a constructor is listed, refused");
     e = D2LuaOv_Find("TestShared.Shape.Destructor");
     Check(e && e->nRefused == D2LUA_OV_SPECIAL, "  so is a destructor");
+    // The records generator's declarations of the polymorphic classes against the compiler's layout.
+    {
+        lua_State* L = luaL_newstate();
+        luaL_openlibs(L);
+        lua_pushstring(L, kD2LuaFfiFixtureCdef);
+        lua_setglobal(L, "cdef");
+        const char* pszLayout =
+            "local ffi = require('ffi'); ffi.cdef(cdef)\n"
+            "return ffi.sizeof('struct Shape'), ffi.offsetof('struct Shape', 'nSides'), ffi.sizeof('struct Square'),\n"
+            "    ffi.offsetof('struct Square', 'nSides'), ffi.offsetof('struct Square', 'nEdge'), ffi.offsetof('struct Square', '__vptr')";
+        bool bRan = luaL_dostring(L, pszLayout) == 0;
+        TestShared::Square tSquare(2);
+        const char* p = reinterpret_cast<const char*>(&tSquare);
+        auto at = [&](int i) { return (long)lua_tointeger(L, i); };
+        Check(bRan && at(1) == (long)sizeof(TestShared::Shape) && at(2) == (long)((const char*)&tProbe.nSides - (const char*)&tProbe),
+              "the raw tier declares a polymorphic class with the compiler's layout (the vtable pointer first)");
+        Check(bRan && at(3) == (long)sizeof(TestShared::Square) && at(4) == (long)((const char*)&tSquare.nSides - p)
+                  && at(5) == (long)((const char*)&tSquare.nEdge - p) && at(6) == 0,
+              "  a derived class: the base's members first, its own after the base's data");
+        lua_close(L);
+    }
     if (!D2LuaOv_CanPatch()) {
         return;
     }
@@ -489,6 +511,16 @@ void VirtualTests() {
         delete pShape;
         delete pSquare;
         Check(TestShared::g_nFixtureShapesDestroyed == nDestroyed + 2, "  the destructors run untouched");
+    }
+    D2LuaRt_Destroy(pRt);
+    ClearLog();
+    pRt = Make(D2LUA_SIDE_SERVER, { "ovvirtraw" }, { "ovvirtraw" });
+    {
+        Bound b(pRt, nullptr);
+        TestShared::Square tSquare(6);
+        ClearLog();
+        Check(tSquare.Grow(1) == 15 && tSquare.nSides == 15, "the raw tier: a derived object's base members written through self");
+        CheckLogged("[ovvirtraw] raw self cdata 4", "  read through the declared record");
     }
     D2LuaRt_Destroy(pRt);
     TestShared::Shape tShape(3);

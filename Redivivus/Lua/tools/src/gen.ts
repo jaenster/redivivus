@@ -25,6 +25,8 @@
 //                                       the raw tier's record layouts: the tree's records as LuaJIT
 //                                       declarations, those generated/ffi/verified-<arch>.tsv holds
 //                                       as verified (ffi.ts; ffi-verify.ts writes the lists)
+//   test/generated/d2_lua_ffi_fixture.gen.h
+//                                       the host test fixture's polymorphic classes, declared the same way
 // The C++ is committed, so a build needs no Node; the build runs --check when Node is there.
 
 import * as fs from "node:fs";
@@ -36,7 +38,7 @@ import { LUARC, luals, lualsPath, reference } from "./docs.ts";
 import { EnumError, engineEnums } from "./enums.ts";
 import { emitCpp, GenError, loadSet, type SetConfig } from "./glue.ts";
 import { luaEnvTypings } from "./luaenv.ts";
-import { FfiError, ffiOutputs, summaryText as ffiSummary } from "./ffi.ts";
+import { FfiError, ffiOutputs, fixtureFfiOutputs, summaryText as ffiSummary } from "./ffi.ts";
 import { fixtureOutputs, OverrideError, overrideOutputs, summary as overrideSummary } from "./overrides.ts";
 import { RecordError } from "./records.ts";
 
@@ -123,6 +125,7 @@ function main(): number {
             else outputs.set(file, text);
         }
         for (const [file, text] of fixtureOutputs(ROOT, LUA)) outputs.set(file, text);
+        for (const [file, text] of fixtureFfiOutputs(ROOT, LUA)) outputs.set(file, text);
         const ffi = ffiOutputs(ROOT, LUA);
         console.log(`gen: ${ffiSummary(ffi.summary)}`);
         for (const [file, text] of ffi.outputs) {
