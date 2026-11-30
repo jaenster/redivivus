@@ -121,7 +121,7 @@ D2LUA_OV_CHECK("D2Client.UNIT.PlayerIsUnInterruptable", ::D2Client::UNIT::d2lua_
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleItemRepairBreak", ::D2Client::UNIT::d2lua_ov_3972, "vp");
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleItemCopyToCursor", ::D2Client::UNIT::d2lua_ov_3973, "vp");
 D2LUA_OV_CHECK("D2Client.UNIT.ITEM_HandleUnsocketItems", ::D2Client::UNIT::d2lua_ov_3974, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.ITEM_DropItemToGroundWithMode", ::D2Client::UNIT::d2lua_ov_3975, "vnnnnwn");
+D2LUA_OV_CHECK("D2Client.UNIT.ITEM_DropItemToGroundWithMode", ::D2Client::UNIT::d2lua_ov_3975, "vwnnnnn");
 D2LUA_OV_CHECK("D2Client.UNIT.HandleItemAddToGround", ::D2Client::UNIT::d2lua_ov_3976, "vp");
 D2LUA_OV_CHECK("D2Client.UNIT.HandleItemPickedFromGround", ::D2Client::UNIT::d2lua_ov_3977, "vp");
 D2LUA_OV_CHECK("D2Client.UNIT.HandleItemDroppedToGround", ::D2Client::UNIT::d2lua_ov_3978, "vp");
@@ -197,7 +197,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3972, "D2Client.UNIT.ITEM_HandleItemRepairBreak", ::D2Client::UNIT::d2lua_ov_3972, 4, "vp", "D2GSPacketSrv0x7D"),
     D2LUA_OV(3973, "D2Client.UNIT.ITEM_HandleItemCopyToCursor", ::D2Client::UNIT::d2lua_ov_3973, 4, "vp", "uint8_t"),
     D2LUA_OV(3974, "D2Client.UNIT.ITEM_HandleUnsocketItems", ::D2Client::UNIT::d2lua_ov_3974, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(3975, "D2Client.UNIT.ITEM_DropItemToGroundWithMode", ::D2Client::UNIT::d2lua_ov_3975, 4, "vnnnnwn", "D2UnitStrc"),
+    D2LUA_OV(3975, "D2Client.UNIT.ITEM_DropItemToGroundWithMode", ::D2Client::UNIT::d2lua_ov_3975, 4, "vwnnnnn", "D2UnitStrc"),
     D2LUA_OV(3976, "D2Client.UNIT.HandleItemAddToGround", ::D2Client::UNIT::d2lua_ov_3976, 4, "vp", "uint8_t"),
     D2LUA_OV(3977, "D2Client.UNIT.HandleItemPickedFromGround", ::D2Client::UNIT::d2lua_ov_3977, 4, "vp", "uint8_t"),
     D2LUA_OV(3978, "D2Client.UNIT.HandleItemDroppedToGround", ::D2Client::UNIT::d2lua_ov_3978, 4, "vp", "uint8_t"),
