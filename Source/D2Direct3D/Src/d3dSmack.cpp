@@ -141,25 +141,25 @@ void __stdcall RENDERER_D3D_ReleaseSmackerSurfaces() {
       IDirect3DTexture2* pSmackerSystemTexture;
       pSmackerSystemTexture = gpD3DSmackerSystemTexture0[nByteOffset];
       if (pSmackerSystemTexture) {
-        pSmackerSystemTexture->lpVtbl->Release(pSmackerSystemTexture);
+        pSmackerSystemTexture->Release();
         gpD3DSmackerSystemTexture0[nByteOffset] = 0;
       }
 
       pSmackerSystemSurface = gpD3DSmackerSystemSurface0[nByteOffset];
       if (pSmackerSystemSurface) {
-        pSmackerSystemSurface->lpVtbl->Release(pSmackerSystemSurface);
+        pSmackerSystemSurface->Release();
         gpD3DSmackerSystemSurface0[nByteOffset] = 0;
       }
 
       pSmackerVideoTexture = gpD3DSmackerVideoTexture0[nByteOffset];
       if (pSmackerVideoTexture) {
-        pSmackerVideoTexture->lpVtbl->Release(pSmackerVideoTexture);
+        pSmackerVideoTexture->Release();
         gpD3DSmackerVideoTexture0[nByteOffset] = 0;
       }
 
       pSmackerVideoSurface = gpD3DSmackerVideoSurface0[nByteOffset];
       if (pSmackerVideoSurface) {
-        pSmackerVideoSurface->lpVtbl->Release(pSmackerVideoSurface);
+        pSmackerVideoSurface->Release();
         gpD3DSmackerVideoSurface0[nByteOffset] = 0;
       }
 
@@ -186,8 +186,8 @@ void __stdcall RENDERER_D3D_ResetSmackerSurfaces() {
       return;
     }
 
-    gpD3DSmackerVideoTexture0[0]->lpVtbl->Load(gpD3DSmackerVideoTexture0[0], gpD3DSmackerSystemTexture0[0]);
-    gpD3DSmackerVideoTexture0[1]->lpVtbl->Load(gpD3DSmackerVideoTexture0[1], gpD3DSmackerSystemTexture0[1]);
+    gpD3DSmackerVideoTexture0[0]->Load(gpD3DSmackerSystemTexture0[0]);
+    gpD3DSmackerVideoTexture0[1]->Load(gpD3DSmackerSystemTexture0[1]);
 }
 
 // Blits decoded Smacker video frame to screen. Renders two textured quads: top 256x256 section uses first texture pair (gpD3DSmackerVideoTexture0), bottom section (256 to nHeight) uses second pair (gpD3DSmackerVideoTexture1). Texture V coordinate for bottom quad calculated as (nHeight-256)/256 for proper scaling. Sets blend mode 1, enables lighting and texture stage 0 before rendering.
@@ -223,8 +223,8 @@ static void __thiscall RENDERER_D3D_BlitSmackerFrame(int nHeight, D2SmackerConte
     gaD3DSmackerVertices[2].fY = fVertexBottomY;
     gaD3DSmackerVertices[3].fX = gaD3DSmackerVertices[2].fX;
     gaD3DSmackerVertices[3].fY = fVertexTopY;
-    g_pD3DDevice->lpVtbl->SetTexture(g_pD3DDevice, 0, gpD3DSmackerVideoTexture0[0]);
-    g_pD3DDevice->lpVtbl->DrawPrimitive(g_pD3DDevice, 6, 0x1c4, gaD3DSmackerVertices, 4, 0x1c);
+    g_pD3DDevice->SetTexture(0, gpD3DSmackerVideoTexture0[0]);
+    g_pD3DDevice->DrawPrimitive(6, 0x1c4, gaD3DSmackerVertices, 4, 0x1c);
     gaD3DSmackerVertices[2].fU = (float)(nHeight - 0x100) * 0.00390625;
     gaD3DSmackerVertices[0].fX = (float)(nSurfaceX + 0x100);
     gaD3DSmackerVertices[0].fZ = 0.5;
@@ -249,8 +249,8 @@ static void __thiscall RENDERER_D3D_BlitSmackerFrame(int nHeight, D2SmackerConte
     gaD3DSmackerVertices[3].fX = gaD3DSmackerVertices[2].fX;
     gaD3DSmackerVertices[3].fY = fVertexTopY;
     gaD3DSmackerVertices[3].fU = gaD3DSmackerVertices[2].fU;
-    g_pD3DDevice->lpVtbl->SetTexture(g_pD3DDevice, 0, gpD3DSmackerVideoTexture0[1]);
-    g_pD3DDevice->lpVtbl->DrawPrimitive(g_pD3DDevice, 6, 0x1c4, gaD3DSmackerVertices, 4, 0x1c);
+    g_pD3DDevice->SetTexture(0, gpD3DSmackerVideoTexture0[1]);
+    g_pD3DDevice->DrawPrimitive(6, 0x1c4, gaD3DSmackerVertices, 4, 0x1c);
 }
 
 static void __thiscall RENDERER_D3D_CopySmackerRowWithAlpha(uint16_t * pSrc, uint8_t * pDest, int nPitch) {
@@ -274,13 +274,13 @@ void __stdcall RENDERER_D3D_PresentSmackerFrame() {
       return;
     }
 
-    DWORD dwHResult = gpD3DSmackerSystemSurface0[0]->lpVtbl->Lock(gpD3DSmackerSystemSurface0[0], nullptr, &dwSurfDescSize, 0x21, nullptr);
+    DWORD dwHResult = gpD3DSmackerSystemSurface0[0]->Lock(nullptr, &dwSurfDescSize, 0x21, nullptr);
     if (dwHResult) {
       DIRECTD3D_LogError("Failed to lock memory surface", dwHResult);
     }
 
     RENDERER_D3D_CopySmackerRowWithAlpha((uint16_t*)pSmackerDecodeBuffer, (uint8_t*)dwSurfDescSize.lpSurface, dwSurfDescSize.lPitch);
-    dwHResult = gpD3DSmackerSystemSurface0[0]->lpVtbl->Unlock(gpD3DSmackerSystemSurface0[0], nullptr);
+    dwHResult = gpD3DSmackerSystemSurface0[0]->Unlock(nullptr);
     if (dwHResult) {
       DIRECTD3D_LogError("Failed to unlock memory surface", dwHResult);
     }
@@ -289,13 +289,13 @@ void __stdcall RENDERER_D3D_PresentSmackerFrame() {
       exit(-1);
     }
 
-    dwHResult = gpD3DSmackerSystemSurface0[1]->lpVtbl->Lock(gpD3DSmackerSystemSurface0[1], nullptr, &dwSurfDescSize, 0x21, nullptr);
+    dwHResult = gpD3DSmackerSystemSurface0[1]->Lock(nullptr, &dwSurfDescSize, 0x21, nullptr);
     if (dwHResult) {
       DIRECTD3D_LogError("Failed to lock memory surface", dwHResult);
     }
 
     RENDERER_D3D_CopySmackerRowWithAlpha((uint16_t*)(pSmackerDecodeBuffer + 0x200), (uint8_t*)dwSurfDescSize.lpSurface, dwSurfDescSize.lPitch);
-    dwHResult = gpD3DSmackerSystemSurface0[1]->lpVtbl->Unlock(gpD3DSmackerSystemSurface0[1], nullptr);
+    dwHResult = gpD3DSmackerSystemSurface0[1]->Unlock(nullptr);
     if (!dwHResult) {
       return;
     }

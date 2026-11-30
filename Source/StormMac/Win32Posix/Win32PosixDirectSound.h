@@ -1,8 +1,7 @@
 // Win32Posix: DirectSound. The shared code (D2Sound) carries the COM interfaces it calls
-// through, IDirectSound and IDirectSoundBuffer with their vtables (Source/D2Sound/D2Sound.h);
-// this layer declares DirectSoundCreate (d2_platform.h does on Windows) and will implement
-// them, a vtable per interface, so the shared code's `p->lpVtbl->Play(p, ...)` calls stay as
-// Windows makes them.
+// through, IDirectSound and IDirectSoundBuffer as interface classes (Source/D2Sound/D2Sound.h);
+// this layer declares DirectSoundCreate (d2_platform.h does on Windows) and implements them, a
+// vtable per interface, so the shared code's `p->Play(...)` calls stay as Windows makes them.
 // Read through Win32Posix.h.
 #pragma once
 

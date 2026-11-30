@@ -182,9 +182,9 @@ int __fastcall CheckGamma() {
 
 BOOL __fastcall EndScene2() {
     if (pD2GFXRenderedDataStrc->bVSync) {
-      (*g_pD3DSurfaceBackbuffer->lpVtbl->Flip)(g_pD3DSurfaceBackbuffer, nullptr, 1);
+      g_pD3DSurfaceBackbuffer->Flip(nullptr, 1);
     } else {
-      (*g_pD3DSurfaceBackbuffer->lpVtbl->Flip)(g_pD3DSurfaceBackbuffer, nullptr, 9);
+      g_pD3DSurfaceBackbuffer->Flip(nullptr, 9);
     }
 
     return 1;
@@ -299,14 +299,14 @@ void __fastcall RENDERER_D3D_SetBlendMode(int nBlendMode) {
 
     switch (nBlendMode) {
       case 1:
-        g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 1, 4);
-        g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 4, 4);
-        g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0xf, 1);
+        g_pD3DDevice->SetTextureStageState(0, 1, 4);
+        g_pD3DDevice->SetTextureStageState(0, 4, 4);
+        g_pD3DDevice->SetRenderState(0xf, 1);
         break;
       case 2:
-        g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 1, 3);
-        g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 4, 3);
-        g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0xf, 0);
+        g_pD3DDevice->SetTextureStageState(0, 1, 3);
+        g_pD3DDevice->SetTextureStageState(0, 4, 3);
+        g_pD3DDevice->SetRenderState(0xf, 0);
         break;
     }
 
@@ -321,24 +321,24 @@ void __fastcall SetBlendMode(int nBlendMode) {
 
     switch (nBlendMode) {
       case 1:
-        g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x1b, 0);
-        g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x13, 2);
-        g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x14, 1);
+        g_pD3DDevice->SetRenderState(0x1b, 0);
+        g_pD3DDevice->SetRenderState(0x13, 2);
+        g_pD3DDevice->SetRenderState(0x14, 1);
         break;
       case 2:
-        g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x1b, 1);
-        g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x13, 2);
-        g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x14, 2);
+        g_pD3DDevice->SetRenderState(0x1b, 1);
+        g_pD3DDevice->SetRenderState(0x13, 2);
+        g_pD3DDevice->SetRenderState(0x14, 2);
         break;
       case 3:
-        g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x1b, 1);
-        g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x13, 1);
-        g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x14, 3);
+        g_pD3DDevice->SetRenderState(0x1b, 1);
+        g_pD3DDevice->SetRenderState(0x13, 1);
+        g_pD3DDevice->SetRenderState(0x14, 3);
         break;
       case 4:
-        g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x1b, 1);
-        g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x13, 5);
-        g_pD3DDevice->lpVtbl->SetRenderState(g_pD3DDevice, 0x14, 6);
+        g_pD3DDevice->SetRenderState(0x1b, 1);
+        g_pD3DDevice->SetRenderState(0x13, 5);
+        g_pD3DDevice->SetRenderState(0x14, 6);
         break;
     }
 
@@ -352,12 +352,12 @@ void __fastcall RENDERER_D3D_SetTextureFilterMode(int nFilterMode) {
 
     switch (nFilterMode) {
       case 1:
-        g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 0x10, 1);
-        g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 0x11, 1);
+        g_pD3DDevice->SetTextureStageState(0, 0x10, 1);
+        g_pD3DDevice->SetTextureStageState(0, 0x11, 1);
         break;
       case 2:
-        g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 0x10, 2);
-        g_pD3DDevice->lpVtbl->SetTextureStageState(g_pD3DDevice, 0, 0x11, 2);
+        g_pD3DDevice->SetTextureStageState(0, 0x10, 2);
+        g_pD3DDevice->SetTextureStageState(0, 0x11, 2);
         break;
     }
 
@@ -635,33 +635,33 @@ void __stdcall RENDERER_D3D_ReleaseDevice() {
     d3dFloorCache::D3D_FreeSystemMemoryTexturesForTiles();
     RENDERER_D3D_FreeTextureCaches();
     if (g_pD3DViewport) {
-      g_pD3DViewport->lpVtbl->Release(g_pD3DViewport);
+      g_pD3DViewport->Release();
       g_pD3DViewport = 0;
     }
     if (g_pD3DDevice) {
-      g_pD3DDevice->lpVtbl->Release(g_pD3DDevice);
+      g_pD3DDevice->Release();
       g_pD3DDevice = 0;
     }
     if (g_pDDGammaControl) {
       DWORD nResult;
-      nResult = g_pDDGammaControl->lpVtbl->SetGammaRamp(g_pDDGammaControl, 0, g_OriginalGammaRamp);
+      nResult = g_pDDGammaControl->SetGammaRamp(0, g_OriginalGammaRamp);
       if (nResult && nResult != 0x887601c2) {
         DIRECTD3D_LogError("Failed to restore original gamma ramp", nResult);
       }
 
-      g_pDDGammaControl->lpVtbl->Release(g_pDDGammaControl);
+      g_pDDGammaControl->Release();
       g_pDDGammaControl = 0;
     }
     if (g_pD3DSurfacePrimary) {
-      g_pD3DSurfacePrimary->lpVtbl->Release(g_pD3DSurfacePrimary);
+      g_pD3DSurfacePrimary->Release();
       g_pD3DSurfacePrimary = 0;
     }
     if (D3DSurfaceSecondary) {
-      D3DSurfaceSecondary->lpVtbl->Release(D3DSurfaceSecondary);
+      D3DSurfaceSecondary->Release();
       D3DSurfaceSecondary = 0;
     }
     if (g_pD3DSurfaceBackbuffer) {
-      g_pD3DSurfaceBackbuffer->lpVtbl->Release(g_pD3DSurfaceBackbuffer);
+      g_pD3DSurfaceBackbuffer->Release();
       g_pD3DSurfaceBackbuffer = 0;
     }
 
@@ -694,7 +694,7 @@ BOOL __stdcall RENDERER_D3D_InitializeCutsceneMode() {
       }
     }
 
-    DWORD nSetDisplayModeResult = g_pDirectDraw7->lpVtbl->SetDisplayMode(g_pDirectDraw7, 0x280, 0x1e0, nBitsPerPixel, 0, 0);
+    DWORD nSetDisplayModeResult = g_pDirectDraw7->SetDisplayMode(0x280, 0x1e0, nBitsPerPixel, 0, 0);
     if (nSetDisplayModeResult) {
       szErrorMessage = "SetDisplayMode failed!";
     } else {
@@ -702,7 +702,7 @@ BOOL __stdcall RENDERER_D3D_InitializeCutsceneMode() {
       memset(&dwDDSurfDescSize.dwFlags, 0, sizeof(dwDDSurfDescSize) - sizeof(dwDDSurfDescSize.dwSize));
       dwDDSurfDescSize.dwFlags = 1;
       dwDDSurfDescSize.dwCaps = 0x4200;
-      nSetDisplayModeResult = g_pDirectDraw7->lpVtbl->CreateSurface(g_pDirectDraw7, &dwDDSurfDescSize, (void**)&g_pD3DSurfaceBackbuffer, nullptr);
+      nSetDisplayModeResult = g_pDirectDraw7->CreateSurface(&dwDDSurfDescSize, (void**)&g_pD3DSurfaceBackbuffer, nullptr);
       if (!nSetDisplayModeResult) {
         g_bDeviceInitialized = 1;
         g_bCutsceneModeActive = 1;
@@ -744,7 +744,7 @@ void __fastcall SetGamma(int nGamma) {
       return;
     }
 
-    DWORD nResult = g_pDDGammaControl->lpVtbl->SetGammaRamp(g_pDDGammaControl, 0, aGammaRamp);
+    DWORD nResult = g_pDDGammaControl->SetGammaRamp(0, aGammaRamp);
     if (!nResult) {
       return;
     }
@@ -766,7 +766,7 @@ BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
       return 0;
     }
 
-    DWORD DVar1 = D3DSurfaceSecondary->lpVtbl->Lock(D3DSurfaceSecondary, nullptr, &ddSurfDescSize, 0x11, nullptr);
+    DWORD DVar1 = D3DSurfaceSecondary->Lock(nullptr, &ddSurfDescSize, 0x11, nullptr);
     if (DVar1) {
       DIRECTD3D_LogError("Lock failed!", DVar1);
       return 0;
@@ -799,7 +799,7 @@ BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
       } while (nRow < RENDERER_nWindowHeight);
     }
 
-    DVar1 = D3DSurfaceSecondary->lpVtbl->Unlock(D3DSurfaceSecondary, nullptr);
+    DVar1 = D3DSurfaceSecondary->Unlock(nullptr);
     if (DVar1) {
       DIRECTD3D_LogError("Unlock failed!", DVar1);
       return 0;
@@ -820,16 +820,16 @@ int32_t __fastcall RENDERER_D3D_CreateSystemMemoryTexture(IDirectDrawSurface7 * 
     memcpy(pDstPixelFormat, pSrcTemplate, sizeof(ddSurfaceDesc.ddpfPixelFormat));
     ddSurfaceDesc.dwWidth = nWidth;
     ddSurfaceDesc.dwHeight = nHeight;
-    DWORD dwResult = g_pDirectDraw7->lpVtbl->CreateSurface(g_pDirectDraw7, &ddSurfaceDesc, (void**)ppSurface, nullptr);
+    DWORD dwResult = g_pDirectDraw7->CreateSurface(&ddSurfaceDesc, (void**)ppSurface, nullptr);
     if (dwResult) {
       DIRECTD3D_LogError("CreateSurface (memory surface)", dwResult);
       return 0;
     }
 
-    dwResult = (*ppSurface)->lpVtbl->QueryInterface(*ppSurface, (GUID*)&gIID_IDirect3DSurface, (void**)ppTexture);
+    dwResult = (*ppSurface)->QueryInterface((GUID*)&gIID_IDirect3DSurface, (void**)ppTexture);
     if (dwResult) {
       DIRECTD3D_LogError("Failed to get texture interface for memory surface", dwResult);
-      (*ppSurface)->lpVtbl->Release(*ppSurface);
+      (*ppSurface)->Release();
       return 0;
     }
 
@@ -845,7 +845,7 @@ void __stdcall RENDERER_D3D_ClearBackbuffer() {
 
     ddSurfDescSize.dwSize = sizeof(ddSurfDescSize);
     memset(&ddSurfDescSize.dwFlags, 0, sizeof(ddSurfDescSize) - sizeof(ddSurfDescSize.dwSize));
-    DWORD nResult = pTargetSurface->lpVtbl->Lock(pTargetSurface, nullptr, &ddSurfDescSize, 0x21, nullptr);
+    DWORD nResult = pTargetSurface->Lock(nullptr, &ddSurfDescSize, 0x21, nullptr);
     int nRowsLeft = RENDERER_nWindowHeight;
     if (nResult) {
       DIRECTD3D_LogError("Failed to lock render surface for clear", nResult);
@@ -857,7 +857,7 @@ void __stdcall RENDERER_D3D_ClearBackbuffer() {
       ddSurfDescSize.lpSurface = (void*)((char*)ddSurfDescSize.lpSurface + ddSurfDescSize.lPitch);
     }
 
-    pTargetSurface->lpVtbl->Unlock(pTargetSurface, nullptr);
+    pTargetSurface->Unlock(nullptr);
 }
 
 void __fastcall RENDERER_D3D_CopySurfacePixels(IDirectDrawSurface7 * pSrcSurface, IDirectDrawSurface7 * pDestSurface, int nHeight) {
@@ -867,14 +867,14 @@ void __fastcall RENDERER_D3D_CopySurfacePixels(IDirectDrawSurface7 * pSrcSurface
     uint8_t* pDestRowCopy;
     ddDestDescSize.dwSize = sizeof(ddDestDescSize);
     memset(&ddDestDescSize.dwFlags, 0, sizeof(ddDestDescSize) - sizeof(ddDestDescSize.dwSize));
-    DWORD nLockResult = pDestSurface->lpVtbl->Lock(pDestSurface, nullptr, &ddDestDescSize, 0x21, nullptr);
+    DWORD nLockResult = pDestSurface->Lock(nullptr, &ddDestDescSize, 0x21, nullptr);
     if (nLockResult) {
       DIRECTD3D_LogError("Failed to lock source surface", nLockResult);
     } else {
       DDSURFACEDESC2 ddSrcDescSize;
       ddSrcDescSize.dwSize = sizeof(ddSrcDescSize);
       memset(&ddSrcDescSize.dwFlags, 0, sizeof(ddSrcDescSize) - sizeof(ddSrcDescSize.dwSize));
-      nLockResult = pSrcSurface->lpVtbl->Lock(pSrcSurface, nullptr, &ddSrcDescSize, 0x21, nullptr);
+      nLockResult = pSrcSurface->Lock(nullptr, &ddSrcDescSize, 0x21, nullptr);
       if (nLockResult) {
         DIRECTD3D_LogError("Failed to lock dest surface", nLockResult);
       } else {
@@ -893,8 +893,8 @@ void __fastcall RENDERER_D3D_CopySurfacePixels(IDirectDrawSurface7 * pSrcSurface
       }
     }
 
-    pDestSurface->lpVtbl->Unlock(pDestSurface, nullptr);
-    pSrcSurface->lpVtbl->Unlock(pSrcSurface, nullptr);
+    pDestSurface->Unlock(nullptr);
+    pSrcSurface->Unlock(nullptr);
 }
 
 void __fastcall RENDERER_DIRECT3D_ErrorLog(char * szText, DWORD dwHResult) {
@@ -1113,7 +1113,7 @@ HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, D
     if (pModeList->nModeCount >= 0x20) {
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** Exceeded Maximum Display Mode Count (%d >= %d)", pModeList->nModeCount, 0x20);
       if (__frame0.pTestDevice) {
-        __frame0.pTestDevice->lpVtbl->Release(__frame0.pTestDevice);
+        __frame0.pTestDevice->Release();
         __frame0.pTestDevice = 0;
       }
       if (__frame0.pEnumBackbuffer) {
@@ -1123,7 +1123,7 @@ HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, D
         return 0;
       }
 
-      __frame0.pTestSurface->lpVtbl->Release(__frame0.pTestSurface);
+      __frame0.pTestSurface->Release();
       return 0;
     }
 
@@ -1148,10 +1148,10 @@ HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, D
     }
 
     HRESULT nDDResult;
-    nDDResult = g_pDirectDraw7->lpVtbl->SetCooperativeLevel(g_pDirectDraw7, ghD3DEnumWindowHandle, 0x11);
+    nDDResult = g_pDirectDraw7->SetCooperativeLevel(ghD3DEnumWindowHandle, 0x11);
     if (!nDDResult || nDDResult == -0x7789fdbb) {
       D2D3DDisplayModeStrc* pDVar1;
-      nDDCallResult = g_pDirectDraw7->lpVtbl->SetDisplayMode(g_pDirectDraw7, pDisplayModeDesc[3], pDisplayModeDesc[2], pDisplayModeDesc[0x15], pDisplayModeDesc[6], 0);
+      nDDCallResult = g_pDirectDraw7->SetDisplayMode(pDisplayModeDesc[3], pDisplayModeDesc[2], pDisplayModeDesc[0x15], pDisplayModeDesc[6], 0);
       if (nDDCallResult) {
         DIRECTD3D_LogError("SetDisplayMode (mode enumeration) failed!", nDDCallResult);
       } else {
@@ -1160,7 +1160,7 @@ HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, D
           memset(&nDDSurfDescSize.dwFlags, 0, sizeof(nDDSurfDescSize) - sizeof(nDDSurfDescSize.dwSize));
           nDDSurfDescSize.dwFlags = 1;
           nDDSurfDescSize.dwCaps = 0x4200;
-          nDDCallResult = g_pDirectDraw7->lpVtbl->CreateSurface(g_pDirectDraw7, &nDDSurfDescSize, (void**)&__frame0.pTestSurface, nullptr);
+          nDDCallResult = g_pDirectDraw7->CreateSurface(&nDDSurfDescSize, (void**)&__frame0.pTestSurface, nullptr);
           if (nDDCallResult) {
             DIRECTD3D_LogError("Failed to create primary surface for cutscenes", nDDCallResult);
             goto release_test_objects;
@@ -1171,7 +1171,7 @@ HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, D
           nDDSurfDescSize.dwFlags = 0x21;
           nDDSurfDescSize.dwCaps = 0x6218;
           nDDSurfDescSize.dwBackBufferCount = 1;
-          nDDCallResult = g_pDirectDraw7->lpVtbl->CreateSurface(g_pDirectDraw7, &nDDSurfDescSize, (void**)&__frame0.pTestSurface, nullptr);
+          nDDCallResult = g_pDirectDraw7->CreateSurface(&nDDSurfDescSize, (void**)&__frame0.pTestSurface, nullptr);
           if (nDDCallResult) {
             DIRECTD3D_LogError("CreateSurface (primary, mode enumeration) failed!", nDDCallResult);
             goto release_test_objects;
@@ -1180,13 +1180,13 @@ HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, D
           DDSCAPS2 ddscaps2Caps;
           memset(&ddscaps2Caps, 0, sizeof(ddscaps2Caps));
           ddscaps2Caps.dwCaps = 4;
-          nDDCallResult = __frame0.pTestSurface->lpVtbl->GetAttachedSurface(__frame0.pTestSurface, &ddscaps2Caps, (void**)&__frame0.pEnumBackbuffer);
+          nDDCallResult = __frame0.pTestSurface->GetAttachedSurface(&ddscaps2Caps, (void**)&__frame0.pEnumBackbuffer);
           if (nDDCallResult) {
             DIRECTD3D_LogError("GetAttachedSurface (mode enumeration) failed!", nDDCallResult);
             goto release_test_objects;
           }
 
-          g_pDirect3D7->lpVtbl->CreateDevice(g_pDirect3D7, &IID_IDirect3DHALDevice, __frame0.pEnumBackbuffer, &__frame0.pTestDevice, nullptr);
+          g_pDirect3D7->CreateDevice(&IID_IDirect3DHALDevice, __frame0.pEnumBackbuffer, &__frame0.pTestDevice, nullptr);
           if (!__frame0.pTestDevice) {
             RENDERER_DIRECT3D_ErrorLog("Create 3D HAL Device (mode enumeration) failed!", 0);
             goto release_test_objects;
@@ -1207,14 +1207,14 @@ HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, D
 
     release_test_objects:
     if (__frame0.pTestDevice) {
-      __frame0.pTestDevice->lpVtbl->Release(__frame0.pTestDevice);
+      __frame0.pTestDevice->Release();
       __frame0.pTestDevice = 0;
     }
     if (__frame0.pEnumBackbuffer) {
       __frame0.pEnumBackbuffer = 0;
     }
     if (__frame0.pTestSurface) {
-      __frame0.pTestSurface->lpVtbl->Release(__frame0.pTestSurface);
+      __frame0.pTestSurface->Release();
     }
 
     return 1;
@@ -1253,16 +1253,16 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
             DIRECTD3D_LogError("Enumeration DirectDrawCreate failed", hResult);
             goto Cleanup;
         }
-        hResult = pDirectDraw1->lpVtbl->QueryInterface((IDirectDraw*)pDirectDraw1, (IID*)&IID_IDirectDraw7, (LPVOID*)&g_pDirectDraw7);
+        hResult = pDirectDraw1->QueryInterface((IID*)&IID_IDirectDraw7, (LPVOID*)&g_pDirectDraw7);
         if (hResult) {
             DIRECTD3D_LogError("Enumeration failed to get DirectDraw4 interface", hResult);
             goto Cleanup;
         }
-        pDirectDraw1->lpVtbl->Release((IDirectDraw*)pDirectDraw1);
+        pDirectDraw1->Release();
         pDirectDraw1 = 0;
 
         DDDEVICEIDENTIFIER2 sDeviceIdentifier;
-        hResult = g_pDirectDraw7->lpVtbl->GetDeviceIdentifier(g_pDirectDraw7, &sDeviceIdentifier, 0);
+        hResult = g_pDirectDraw7->GetDeviceIdentifier(&sDeviceIdentifier, 0);
         if (!hResult) {
             strncpy(pDevice->szName, sDeviceIdentifier.szDescription, 0x100);
         } else {
@@ -1275,17 +1275,17 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
             Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tVendorID = 0x%08x, DeviceID = 0x%08x", pDevice->dwVendorId, pDevice->dwDeviceId);
         }
 
-        hResult = g_pDirectDraw7->lpVtbl->QueryInterface(g_pDirectDraw7, (IID*)&D3DGuid, (LPVOID*)&g_pDirect3D7);
+        hResult = g_pDirectDraw7->QueryInterface((IID*)&D3DGuid, (LPVOID*)&g_pDirect3D7);
         if (hResult) {
             DIRECTD3D_LogError("Failed to get D3D interface", hResult);
             goto Cleanup;
         }
-        hResult = g_pDirectDraw7->lpVtbl->SetCooperativeLevel(g_pDirectDraw7, ghD3DEnumWindowHandle, 0x11);
+        hResult = g_pDirectDraw7->SetCooperativeLevel(ghD3DEnumWindowHandle, 0x11);
         if (hResult) {
             DIRECTD3D_LogError("SetCooperativeLevel failed", hResult);
             goto Cleanup;
         }
-        hResult = g_pDirectDraw7->lpVtbl->EnumDisplayModes(g_pDirectDraw7, 0, nullptr, pDevice, (void*)RENDERER_D3D_EnumDisplayModeCallback);
+        hResult = g_pDirectDraw7->EnumDisplayModes(0, nullptr, pDevice, (void*)RENDERER_D3D_EnumDisplayModeCallback);
         if (hResult) {
             DIRECTD3D_LogError("IDirectDraw_EnumDisplayModes", hResult);
             goto Cleanup;
@@ -1335,7 +1335,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
         }
 
         D2D3DDisplayModeStrc* pMode = &pDevice->aModes[pDevice->nModeCount - 1];
-        hResult = g_pDirectDraw7->lpVtbl->SetDisplayMode(g_pDirectDraw7, pMode->dwWidth, pMode->dwHeight, pMode->dwBitsPerPixel, pMode->dwRefreshRate, 0);
+        hResult = g_pDirectDraw7->SetDisplayMode(pMode->dwWidth, pMode->dwHeight, pMode->dwBitsPerPixel, pMode->dwRefreshRate, 0);
         if (hResult) {
             DIRECTD3D_LogError("IDirectDraw4_SetDisplayMode", hResult);
             goto Cleanup;
@@ -1345,7 +1345,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
         sSurfaceDesc.dwFlags = 0x21;
         sSurfaceDesc.dwCaps = 0x6218;
         sSurfaceDesc.dwBackBufferCount = 1;
-        hResult = g_pDirectDraw7->lpVtbl->CreateSurface(g_pDirectDraw7, &sSurfaceDesc, (void**)&pPrimarySurface, nullptr);
+        hResult = g_pDirectDraw7->CreateSurface(&sSurfaceDesc, (void**)&pPrimarySurface, nullptr);
         if (hResult) {
             DIRECTD3D_LogError("Failed to create primary surface", hResult);
             goto Cleanup;
@@ -1354,12 +1354,12 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
         DDSCAPS2 sAttachCaps;
         memset(&sAttachCaps, 0, sizeof(sAttachCaps));
         sAttachCaps.dwCaps = 4;
-        hResult = pPrimarySurface->lpVtbl->GetAttachedSurface(pPrimarySurface, &sAttachCaps, (void**)&pBackBufferSurface);
+        hResult = pPrimarySurface->GetAttachedSurface(&sAttachCaps, (void**)&pBackBufferSurface);
         if (hResult) {
             DIRECTD3D_LogError("Failed to get backbuffer surface", hResult);
             goto Cleanup;
         }
-        hResult = g_pDirectDraw7->lpVtbl->GetCaps(g_pDirectDraw7, &sDDCaps, nullptr);
+        hResult = g_pDirectDraw7->GetCaps(&sDDCaps, nullptr);
         if (hResult) {
             DIRECTD3D_LogError("Failed to get DD4 Caps", hResult);
             goto Cleanup;
@@ -1378,7 +1378,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
             Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports gamma calibration.");
         }
 
-        g_pDirect3D7->lpVtbl->CreateDevice(g_pDirect3D7, &IID_IDirect3DHALDevice, pBackBufferSurface, &pEnumDevice, nullptr);
+        g_pDirect3D7->CreateDevice(&IID_IDirect3DHALDevice, pBackBufferSurface, &pEnumDevice, nullptr);
         if (!pEnumDevice) {
             Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t appear to have hardware 3D support");
             goto Cleanup;
@@ -1388,7 +1388,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
         D3DDEVICEDESC sHelDesc;
         sHalDesc.dwSize = sizeof(sHalDesc);
         sHelDesc.dwSize = sizeof(sHelDesc);
-        hResult = pEnumDevice->lpVtbl->GetCaps(pEnumDevice, &sHalDesc, &sHelDesc);
+        hResult = pEnumDevice->GetCaps(&sHalDesc, &sHelDesc);
         if (hResult) {
             RENDERER_DIRECT3D_ErrorLog("Failed to get D3D device caps", hResult);
             goto Cleanup;
@@ -1422,7 +1422,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
             DDSCAPS2 sMemCaps;
             memset(&sMemCaps, 0, sizeof(sMemCaps));
             sMemCaps.dwCaps = 0x5000;
-            hResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &sMemCaps, (DWORD*)&pDevice->dwTextureMemTotal, (DWORD*)&pDevice->dwTextureMemFree);
+            hResult = g_pDirectDraw7->GetAvailableVidMem(&sMemCaps, (DWORD*)&pDevice->dwTextureMemTotal, (DWORD*)&pDevice->dwTextureMemFree);
             if (hResult) {
                 DIRECTD3D_LogError("Failed to get available texture memory", hResult);
                 goto Cleanup;
@@ -1431,7 +1431,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
 
             memset(&sMemCaps, 0, sizeof(sMemCaps));
             sMemCaps.dwCaps = 0x10005000;
-            hResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &sMemCaps, (DWORD*)&pDevice->dwLocalMemTotal, (DWORD*)&pDevice->dwLocalMemFree);
+            hResult = g_pDirectDraw7->GetAvailableVidMem(&sMemCaps, (DWORD*)&pDevice->dwLocalMemTotal, (DWORD*)&pDevice->dwLocalMemFree);
             if (hResult) {
                 DIRECTD3D_LogError("Failed to get available local texture memory", hResult);
                 goto Cleanup;
@@ -1442,7 +1442,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
                 pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[1];
                 memset(&sMemCaps, 0, sizeof(sMemCaps));
                 sMemCaps.dwCaps = 0x20005000;
-                hResult = g_pDirectDraw7->lpVtbl->GetAvailableVidMem(g_pDirectDraw7, &sMemCaps, (DWORD*)&pDevice->dwAgpMemTotal, (DWORD*)&pDevice->dwAgpMemFree);
+                hResult = g_pDirectDraw7->GetAvailableVidMem(&sMemCaps, (DWORD*)&pDevice->dwAgpMemTotal, (DWORD*)&pDevice->dwAgpMemFree);
                 if (hResult) {
                     DIRECTD3D_LogError("Failed to get available AGP texture memory", hResult);
                 } else {
@@ -1452,7 +1452,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
                 Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\t\tDoes not support texturing from AGP memory.");
             }
 
-            hResult = pEnumDevice->lpVtbl->EnumTextureFormats(pEnumDevice, D3D_EnumTextureFormatsCallback, (DWORD*)&pDevice->dwFlags);
+            hResult = pEnumDevice->EnumTextureFormats(D3D_EnumTextureFormatsCallback, (DWORD*)&pDevice->dwFlags);
             if (hResult) {
                 RENDERER_DIRECT3D_ErrorLog("EnumTextureFormats() failed", hResult);
                 goto Cleanup;
@@ -1502,22 +1502,22 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
 Cleanup:
     try {
         if (pEnumDevice) {
-            pEnumDevice->lpVtbl->Release(pEnumDevice);
+            pEnumDevice->Release();
             pEnumDevice = 0;
         }
         if (pBackBufferSurface) {
             pBackBufferSurface = 0;
         }
         if (pPrimarySurface) {
-            pPrimarySurface->lpVtbl->Release(pPrimarySurface);
+            pPrimarySurface->Release();
             pPrimarySurface = 0;
         }
         if (g_pDirect3D7) {
-            g_pDirect3D7->lpVtbl->Release(g_pDirect3D7);
+            g_pDirect3D7->Release();
             g_pDirect3D7 = 0;
         }
         if (g_pDirectDraw7) {
-            g_pDirectDraw7->lpVtbl->Release(g_pDirectDraw7);
+            g_pDirectDraw7->Release();
             g_pDirectDraw7 = 0;
         }
     } catch (...) {
@@ -1676,13 +1676,13 @@ void __stdcall RENDERER_D3D_ReleaseFontTextures() {
       IDirectDrawSurface7* pFontSurface;
       pFontHandle = (IDirectDrawSurface7*)g_pFontTextureHandle[nByteOffset];
       if (pFontHandle) {
-        pFontHandle->lpVtbl->Release(pFontHandle);
+        pFontHandle->Release();
         g_pFontTextureHandle[nByteOffset] = 0;
       }
 
       pFontSurface = (IDirectDrawSurface7*)g_pFontTextureSurface[nByteOffset];
       if (pFontSurface) {
-        pFontSurface->lpVtbl->Release(pFontSurface);
+        pFontSurface->Release();
         g_pFontTextureSurface[nByteOffset] = 0;
       }
 
