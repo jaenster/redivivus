@@ -4,255 +4,255 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5949 = &TXT_magixaffixes_GetModEntry; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5950 = &TXT_UniqueItems_GetModEntry; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5951 = &ITEMMOD_GetMaxLevelAtIndex; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5952 = &ITEMMOD_GetPropertyFromAffix; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5953 = &ITEMMODS_UnpackSkillAndLevel; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5954 = &ITEMMODS_UnpackChargedSkill; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5955 = &ITEMMOD_FindChargedSkill; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5956 = &ITEMMOD_SetChargedSkillCharges; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5957 = &ITEMMODS_GetByTimeAdjustment; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5958 = &ITEMMODS_PackSkillAndLevel; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5959 = &ITEMMODS_UnpackSkillLevelChance; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5960 = &ITEMMODS_PackSkillLevelChance; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5961 = &ITEMMODS_UnpackSkillTab; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5962 = &ITEMMODS_GetQualityField3; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5963 = &ITEMMOD_GetOrCreateStatList; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5964 = &Unreferenced_0065cca0; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5965 = &ITEMMOD_MaximizeStatForEnhanced; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5966 = &ITEMMOD_ScaleValueForStatType; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5967 = &ITEMMOD_ApplyRandomStatValue; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5968 = &PropertyFunc_SimpleStat; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5969 = &PropertyFunc_SimpleStatWithContext; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5970 = &ITEMMODS_PropFunc_ApplyRolledStat; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5971 = &PropertyFunc_SimpleStatThunk1; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5972 = &ITEMMOD_ApplySocketCount; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5973 = &ITEMMOD_ApplyIndestructible; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5974 = &ITEMMODS_PropFunc_ApplyRolledStatAndMaximize; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5975 = &PropertyFunc_SimpleStatThunk2; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5976 = &PropertyFunc_AllResistances; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5977 = &PropertyFunc_AllMaxResistances; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5978 = &PropertyFunc_MinDamage; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5979 = &PropertyFunc_MaxDamage; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5980 = &PropertyFunc_EnhancedDamage; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5981 = &PropertyFunc_AllSkills; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5982 = &PropertyFunc_Charges; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5983 = &PropertyFunc_PackedStat; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5984 = &PropertyFunc_MinMaxDamagePair; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5985 = &ITEMMOD_ApplyTripleStat; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5986 = &PropertyFunc_SingleSkillBonus; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5987 = &PropertyFunc_ElemSkillBonus; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5988 = &PropertyFunc_ClassSkillsBonus; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5989 = &PropertyFunc_ReturnTrue; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5990 = &PropertyFunc_SimpleStatWithRoll; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5991 = &ITEMMOD_ApplyEtherealBonus; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5992 = &Unreferenced_0065e610; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5993 = &ITEMMOD_CanApplyAutomod; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5994 = &ITEMMOD_CanApplyAffix; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5995 = &ITEMMOD_MatchesRepairType; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5996 = &ITEMMOD_RollGemRuneType; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5997 = &Unreferenced_0065e9b0; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5998 = &ITEMMOD_RollRandomValue; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5999 = &ITEMMOD_AddStatToItem; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6000 = &ITEMPROP_AddStat_EnhancedIfItem; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6001 = &ITEMPROP_AddStat_EnhancedAlways; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6002 = &ITEMPROP_AddStat_PreserveRolledValue_EnhancedIfItem; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6003 = &ITEMPROP_AddStat_PreserveRolledValue; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6004 = &ITEMPROP_AddMinDamage; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6005 = &ITEMPROP_AddMaxDamage; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6006 = &ITEMPROP_AddEnhancedDamage; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6007 = &ITEMPROP_AddStat_Simple; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6008 = &ITEMPROP_AddSkillBonus; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6009 = &ITEMPROP_AddStat_WithLayerFromParam4; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6010 = &ITEMPROP_AddSkillTabBonus; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6011 = &ITEMPROP_AddSkillOnEvent; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6012 = &ITEMPROP_SetSockets; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6013 = &ITEMPROP_AddSkillCharges; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6014 = &ITEMPROP_AddTimedStat; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6015 = &ITEMPROP_SetFixedMinDamage; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6016 = &ITEMPROP_SetFixedMaxDamage; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6017 = &ITEMPROP_AddStat_FixedOrRolledMaxDamageAware; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6018 = &ITEMPROP_SetIndestructible; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6019 = &ITEMPROP_AddStat_WithLayerFromParam7; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6020 = &ITEMPROP_AddStat_LayerFromRoll_ValueFromParam7; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6021 = &ITEMPROP_AddStat_LayerFromParam4Lo; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6022 = &ITEMPROP_AddStat_RandLevelAsLayer; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6023 = &ITEMPROP_AddStat_WithMaxDurabilityReset; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6024 = &ITEMPROP_ApplyEthereal; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6025 = &ITEMMOD_ApplyPropertyToUnitStatsExpansion; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6026 = &ITEMMOD_ApplyPropertyToUnitStats; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6027 = &ApplyRuneAndGemStats; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6028 = &RollRunewordMostlikely; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6029 = &ITEMMOD_ApplySetBonuses; }
-namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6030 = &ITEMMOD_ApplyRunewordProperties; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5945 = &TXT_magixaffixes_GetModEntry; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5946 = &TXT_UniqueItems_GetModEntry; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5947 = &ITEMMOD_GetMaxLevelAtIndex; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5948 = &ITEMMOD_GetPropertyFromAffix; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5949 = &ITEMMODS_UnpackSkillAndLevel; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5950 = &ITEMMODS_UnpackChargedSkill; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5951 = &ITEMMOD_FindChargedSkill; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5952 = &ITEMMOD_SetChargedSkillCharges; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5953 = &ITEMMODS_GetByTimeAdjustment; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5954 = &ITEMMODS_PackSkillAndLevel; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5955 = &ITEMMODS_UnpackSkillLevelChance; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5956 = &ITEMMODS_PackSkillLevelChance; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5957 = &ITEMMODS_UnpackSkillTab; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5958 = &ITEMMODS_GetQualityField3; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5959 = &ITEMMOD_GetOrCreateStatList; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5960 = &Unreferenced_0065cca0; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5961 = &ITEMMOD_MaximizeStatForEnhanced; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5962 = &ITEMMOD_ScaleValueForStatType; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5963 = &ITEMMOD_ApplyRandomStatValue; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5964 = &PropertyFunc_SimpleStat; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5965 = &PropertyFunc_SimpleStatWithContext; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5966 = &ITEMMODS_PropFunc_ApplyRolledStat; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5967 = &PropertyFunc_SimpleStatThunk1; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5968 = &ITEMMOD_ApplySocketCount; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5969 = &ITEMMOD_ApplyIndestructible; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5970 = &ITEMMODS_PropFunc_ApplyRolledStatAndMaximize; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5971 = &PropertyFunc_SimpleStatThunk2; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5972 = &PropertyFunc_AllResistances; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5973 = &PropertyFunc_AllMaxResistances; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5974 = &PropertyFunc_MinDamage; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5975 = &PropertyFunc_MaxDamage; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5976 = &PropertyFunc_EnhancedDamage; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5977 = &PropertyFunc_AllSkills; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5978 = &PropertyFunc_Charges; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5979 = &PropertyFunc_PackedStat; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5980 = &PropertyFunc_MinMaxDamagePair; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5981 = &ITEMMOD_ApplyTripleStat; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5982 = &PropertyFunc_SingleSkillBonus; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5983 = &PropertyFunc_ElemSkillBonus; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5984 = &PropertyFunc_ClassSkillsBonus; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5985 = &PropertyFunc_ReturnTrue; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5986 = &PropertyFunc_SimpleStatWithRoll; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5987 = &ITEMMOD_ApplyEtherealBonus; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5988 = &Unreferenced_0065e610; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5989 = &ITEMMOD_CanApplyAutomod; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5990 = &ITEMMOD_CanApplyAffix; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5991 = &ITEMMOD_MatchesRepairType; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5992 = &ITEMMOD_RollGemRuneType; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5993 = &Unreferenced_0065e9b0; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5994 = &ITEMMOD_RollRandomValue; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5995 = &ITEMMOD_AddStatToItem; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5996 = &ITEMPROP_AddStat_EnhancedIfItem; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5997 = &ITEMPROP_AddStat_EnhancedAlways; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5998 = &ITEMPROP_AddStat_PreserveRolledValue_EnhancedIfItem; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_5999 = &ITEMPROP_AddStat_PreserveRolledValue; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6000 = &ITEMPROP_AddMinDamage; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6001 = &ITEMPROP_AddMaxDamage; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6002 = &ITEMPROP_AddEnhancedDamage; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6003 = &ITEMPROP_AddStat_Simple; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6004 = &ITEMPROP_AddSkillBonus; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6005 = &ITEMPROP_AddStat_WithLayerFromParam4; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6006 = &ITEMPROP_AddSkillTabBonus; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6007 = &ITEMPROP_AddSkillOnEvent; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6008 = &ITEMPROP_SetSockets; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6009 = &ITEMPROP_AddSkillCharges; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6010 = &ITEMPROP_AddTimedStat; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6011 = &ITEMPROP_SetFixedMinDamage; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6012 = &ITEMPROP_SetFixedMaxDamage; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6013 = &ITEMPROP_AddStat_FixedOrRolledMaxDamageAware; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6014 = &ITEMPROP_SetIndestructible; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6015 = &ITEMPROP_AddStat_WithLayerFromParam7; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6016 = &ITEMPROP_AddStat_LayerFromRoll_ValueFromParam7; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6017 = &ITEMPROP_AddStat_LayerFromParam4Lo; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6018 = &ITEMPROP_AddStat_RandLevelAsLayer; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6019 = &ITEMPROP_AddStat_WithMaxDurabilityReset; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6020 = &ITEMPROP_ApplyEthereal; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6021 = &ITEMMOD_ApplyPropertyToUnitStatsExpansion; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6022 = &ITEMMOD_ApplyPropertyToUnitStats; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6023 = &ApplyRuneAndGemStats; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6024 = &RollRunewordMostlikely; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6025 = &ITEMMOD_ApplySetBonuses; }
+namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_6026 = &ITEMMOD_ApplyRunewordProperties; }
 
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.TXT_magixaffixes_GetModEntry", ::D2Common::ITEMS::ItemMods::d2lua_ov_5949, "ppn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.TXT_UniqueItems_GetModEntry", ::D2Common::ITEMS::ItemMods::d2lua_ov_5950, "ppn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_GetMaxLevelAtIndex", ::D2Common::ITEMS::ItemMods::d2lua_ov_5951, "ppnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_GetPropertyFromAffix", ::D2Common::ITEMS::ItemMods::d2lua_ov_5952, "npnnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillAndLevel", ::D2Common::ITEMS::ItemMods::d2lua_ov_5953, "vnpp");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_UnpackChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_5954, "vnpppp");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_FindChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_5955, "nwnnpp");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_SetChargedSkillCharges", ::D2Common::ITEMS::ItemMods::d2lua_ov_5956, "nwnnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_GetByTimeAdjustment", ::D2Common::ITEMS::ItemMods::d2lua_ov_5957, "nnnnppp");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_PackSkillAndLevel", ::D2Common::ITEMS::ItemMods::d2lua_ov_5958, "nnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillLevelChance", ::D2Common::ITEMS::ItemMods::d2lua_ov_5959, "vnppp");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_PackSkillLevelChance", ::D2Common::ITEMS::ItemMods::d2lua_ov_5960, "nnnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillTab", ::D2Common::ITEMS::ItemMods::d2lua_ov_5961, "vnppp");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_GetQualityField3", ::D2Common::ITEMS::ItemMods::d2lua_ov_5962, "nnnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_GetOrCreateStatList", ::D2Common::ITEMS::ItemMods::d2lua_ov_5963, "pwnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.Unreferenced_0065cca0", ::D2Common::ITEMS::ItemMods::d2lua_ov_5964, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_MaximizeStatForEnhanced", ::D2Common::ITEMS::ItemMods::d2lua_ov_5965, "vnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ScaleValueForStatType", ::D2Common::ITEMS::ItemMods::d2lua_ov_5966, "vpn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyRandomStatValue", ::D2Common::ITEMS::ItemMods::d2lua_ov_5967, "nwnwnnnnnp");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5968, "nnwnnnnwnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatWithContext", ::D2Common::ITEMS::ItemMods::d2lua_ov_5969, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_PropFunc_ApplyRolledStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5970, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatThunk1", ::D2Common::ITEMS::ItemMods::d2lua_ov_5971, "vnnnwnnwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplySocketCount", ::D2Common::ITEMS::ItemMods::d2lua_ov_5972, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyIndestructible", ::D2Common::ITEMS::ItemMods::d2lua_ov_5973, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_PropFunc_ApplyRolledStatAndMaximize", ::D2Common::ITEMS::ItemMods::d2lua_ov_5974, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatThunk2", ::D2Common::ITEMS::ItemMods::d2lua_ov_5975, "vnnnwnnwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_AllResistances", ::D2Common::ITEMS::ItemMods::d2lua_ov_5976, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_AllMaxResistances", ::D2Common::ITEMS::ItemMods::d2lua_ov_5977, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_MinDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_5978, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_MaxDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_5979, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_EnhancedDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_5980, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_AllSkills", ::D2Common::ITEMS::ItemMods::d2lua_ov_5981, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_Charges", ::D2Common::ITEMS::ItemMods::d2lua_ov_5982, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_PackedStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5983, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_MinMaxDamagePair", ::D2Common::ITEMS::ItemMods::d2lua_ov_5984, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyTripleStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5985, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_SingleSkillBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5986, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_ElemSkillBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5987, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_ClassSkillsBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5988, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_ReturnTrue", ::D2Common::ITEMS::ItemMods::d2lua_ov_5989, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatWithRoll", ::D2Common::ITEMS::ItemMods::d2lua_ov_5990, "nnwwpnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyEtherealBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5991, "vw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.Unreferenced_0065e610", ::D2Common::ITEMS::ItemMods::d2lua_ov_5992, "vnnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_CanApplyAutomod", ::D2Common::ITEMS::ItemMods::d2lua_ov_5993, "nwp");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_CanApplyAffix", ::D2Common::ITEMS::ItemMods::d2lua_ov_5994, "nwp");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_MatchesRepairType", ::D2Common::ITEMS::ItemMods::d2lua_ov_5995, "nwp");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_RollGemRuneType", ::D2Common::ITEMS::ItemMods::d2lua_ov_5996, "vw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.Unreferenced_0065e9b0", ::D2Common::ITEMS::ItemMods::d2lua_ov_5997, "pww");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_RollRandomValue", ::D2Common::ITEMS::ItemMods::d2lua_ov_5998, "nwnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_AddStatToItem", ::D2Common::ITEMS::ItemMods::d2lua_ov_5999, "nwnwpnnnnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_EnhancedIfItem", ::D2Common::ITEMS::ItemMods::d2lua_ov_6000, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_EnhancedAlways", ::D2Common::ITEMS::ItemMods::d2lua_ov_6001, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_PreserveRolledValue_EnhancedIfItem", ::D2Common::ITEMS::ItemMods::d2lua_ov_6002, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_PreserveRolledValue", ::D2Common::ITEMS::ItemMods::d2lua_ov_6003, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddMinDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6004, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddMaxDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6005, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddEnhancedDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6006, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_Simple", ::D2Common::ITEMS::ItemMods::d2lua_ov_6007, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_6008, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_WithLayerFromParam4", ::D2Common::ITEMS::ItemMods::d2lua_ov_6009, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillTabBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_6010, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillOnEvent", ::D2Common::ITEMS::ItemMods::d2lua_ov_6011, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_SetSockets", ::D2Common::ITEMS::ItemMods::d2lua_ov_6012, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillCharges", ::D2Common::ITEMS::ItemMods::d2lua_ov_6013, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddTimedStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_6014, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_SetFixedMinDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6015, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_SetFixedMaxDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6016, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_FixedOrRolledMaxDamageAware", ::D2Common::ITEMS::ItemMods::d2lua_ov_6017, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_SetIndestructible", ::D2Common::ITEMS::ItemMods::d2lua_ov_6018, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_WithLayerFromParam7", ::D2Common::ITEMS::ItemMods::d2lua_ov_6019, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_LayerFromRoll_ValueFromParam7", ::D2Common::ITEMS::ItemMods::d2lua_ov_6020, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_LayerFromParam4Lo", ::D2Common::ITEMS::ItemMods::d2lua_ov_6021, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_RandLevelAsLayer", ::D2Common::ITEMS::ItemMods::d2lua_ov_6022, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_WithMaxDurabilityReset", ::D2Common::ITEMS::ItemMods::d2lua_ov_6023, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_ApplyEthereal", ::D2Common::ITEMS::ItemMods::d2lua_ov_6024, "nnwwpnnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyPropertyToUnitStatsExpansion", ::D2Common::ITEMS::ItemMods::d2lua_ov_6025, "vnwwpnnpnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyPropertyToUnitStats", ::D2Common::ITEMS::ItemMods::d2lua_ov_6026, "vnwpwpnnnnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ApplyRuneAndGemStats", ::D2Common::ITEMS::ItemMods::d2lua_ov_6027, "vnwwpnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.RollRunewordMostlikely", ::D2Common::ITEMS::ItemMods::d2lua_ov_6028, "nwwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplySetBonuses", ::D2Common::ITEMS::ItemMods::d2lua_ov_6029, "vwwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyRunewordProperties", ::D2Common::ITEMS::ItemMods::d2lua_ov_6030, "vwpn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.TXT_magixaffixes_GetModEntry", ::D2Common::ITEMS::ItemMods::d2lua_ov_5945, "ppn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.TXT_UniqueItems_GetModEntry", ::D2Common::ITEMS::ItemMods::d2lua_ov_5946, "ppn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_GetMaxLevelAtIndex", ::D2Common::ITEMS::ItemMods::d2lua_ov_5947, "ppnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_GetPropertyFromAffix", ::D2Common::ITEMS::ItemMods::d2lua_ov_5948, "npnnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillAndLevel", ::D2Common::ITEMS::ItemMods::d2lua_ov_5949, "vnpp");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_UnpackChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_5950, "vnpppp");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_FindChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_5951, "nwnnpp");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_SetChargedSkillCharges", ::D2Common::ITEMS::ItemMods::d2lua_ov_5952, "nwnnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_GetByTimeAdjustment", ::D2Common::ITEMS::ItemMods::d2lua_ov_5953, "nnnnppp");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_PackSkillAndLevel", ::D2Common::ITEMS::ItemMods::d2lua_ov_5954, "nnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillLevelChance", ::D2Common::ITEMS::ItemMods::d2lua_ov_5955, "vnppp");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_PackSkillLevelChance", ::D2Common::ITEMS::ItemMods::d2lua_ov_5956, "nnnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillTab", ::D2Common::ITEMS::ItemMods::d2lua_ov_5957, "vnppp");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_GetQualityField3", ::D2Common::ITEMS::ItemMods::d2lua_ov_5958, "nnnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_GetOrCreateStatList", ::D2Common::ITEMS::ItemMods::d2lua_ov_5959, "pwnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.Unreferenced_0065cca0", ::D2Common::ITEMS::ItemMods::d2lua_ov_5960, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_MaximizeStatForEnhanced", ::D2Common::ITEMS::ItemMods::d2lua_ov_5961, "vnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ScaleValueForStatType", ::D2Common::ITEMS::ItemMods::d2lua_ov_5962, "vpn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyRandomStatValue", ::D2Common::ITEMS::ItemMods::d2lua_ov_5963, "nwnwnnnnnp");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5964, "nnwnnnnwnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatWithContext", ::D2Common::ITEMS::ItemMods::d2lua_ov_5965, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_PropFunc_ApplyRolledStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5966, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatThunk1", ::D2Common::ITEMS::ItemMods::d2lua_ov_5967, "vnnnwnnwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplySocketCount", ::D2Common::ITEMS::ItemMods::d2lua_ov_5968, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyIndestructible", ::D2Common::ITEMS::ItemMods::d2lua_ov_5969, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_PropFunc_ApplyRolledStatAndMaximize", ::D2Common::ITEMS::ItemMods::d2lua_ov_5970, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatThunk2", ::D2Common::ITEMS::ItemMods::d2lua_ov_5971, "vnnnwnnwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_AllResistances", ::D2Common::ITEMS::ItemMods::d2lua_ov_5972, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_AllMaxResistances", ::D2Common::ITEMS::ItemMods::d2lua_ov_5973, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_MinDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_5974, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_MaxDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_5975, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_EnhancedDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_5976, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_AllSkills", ::D2Common::ITEMS::ItemMods::d2lua_ov_5977, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_Charges", ::D2Common::ITEMS::ItemMods::d2lua_ov_5978, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_PackedStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5979, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_MinMaxDamagePair", ::D2Common::ITEMS::ItemMods::d2lua_ov_5980, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyTripleStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5981, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_SingleSkillBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5982, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_ElemSkillBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5983, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_ClassSkillsBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5984, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_ReturnTrue", ::D2Common::ITEMS::ItemMods::d2lua_ov_5985, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatWithRoll", ::D2Common::ITEMS::ItemMods::d2lua_ov_5986, "nnwwpnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyEtherealBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5987, "vw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.Unreferenced_0065e610", ::D2Common::ITEMS::ItemMods::d2lua_ov_5988, "vnnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_CanApplyAutomod", ::D2Common::ITEMS::ItemMods::d2lua_ov_5989, "nwp");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_CanApplyAffix", ::D2Common::ITEMS::ItemMods::d2lua_ov_5990, "nwp");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_MatchesRepairType", ::D2Common::ITEMS::ItemMods::d2lua_ov_5991, "nwp");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_RollGemRuneType", ::D2Common::ITEMS::ItemMods::d2lua_ov_5992, "vw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.Unreferenced_0065e9b0", ::D2Common::ITEMS::ItemMods::d2lua_ov_5993, "pww");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_RollRandomValue", ::D2Common::ITEMS::ItemMods::d2lua_ov_5994, "nwnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_AddStatToItem", ::D2Common::ITEMS::ItemMods::d2lua_ov_5995, "nwnwpnnnnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_EnhancedIfItem", ::D2Common::ITEMS::ItemMods::d2lua_ov_5996, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_EnhancedAlways", ::D2Common::ITEMS::ItemMods::d2lua_ov_5997, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_PreserveRolledValue_EnhancedIfItem", ::D2Common::ITEMS::ItemMods::d2lua_ov_5998, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_PreserveRolledValue", ::D2Common::ITEMS::ItemMods::d2lua_ov_5999, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddMinDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6000, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddMaxDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6001, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddEnhancedDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6002, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_Simple", ::D2Common::ITEMS::ItemMods::d2lua_ov_6003, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_6004, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_WithLayerFromParam4", ::D2Common::ITEMS::ItemMods::d2lua_ov_6005, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillTabBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_6006, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillOnEvent", ::D2Common::ITEMS::ItemMods::d2lua_ov_6007, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_SetSockets", ::D2Common::ITEMS::ItemMods::d2lua_ov_6008, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillCharges", ::D2Common::ITEMS::ItemMods::d2lua_ov_6009, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddTimedStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_6010, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_SetFixedMinDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6011, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_SetFixedMaxDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6012, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_FixedOrRolledMaxDamageAware", ::D2Common::ITEMS::ItemMods::d2lua_ov_6013, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_SetIndestructible", ::D2Common::ITEMS::ItemMods::d2lua_ov_6014, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_WithLayerFromParam7", ::D2Common::ITEMS::ItemMods::d2lua_ov_6015, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_LayerFromRoll_ValueFromParam7", ::D2Common::ITEMS::ItemMods::d2lua_ov_6016, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_LayerFromParam4Lo", ::D2Common::ITEMS::ItemMods::d2lua_ov_6017, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_RandLevelAsLayer", ::D2Common::ITEMS::ItemMods::d2lua_ov_6018, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_WithMaxDurabilityReset", ::D2Common::ITEMS::ItemMods::d2lua_ov_6019, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_ApplyEthereal", ::D2Common::ITEMS::ItemMods::d2lua_ov_6020, "nnwwpnnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyPropertyToUnitStatsExpansion", ::D2Common::ITEMS::ItemMods::d2lua_ov_6021, "vnwwpnnpnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyPropertyToUnitStats", ::D2Common::ITEMS::ItemMods::d2lua_ov_6022, "vnwpwpnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ApplyRuneAndGemStats", ::D2Common::ITEMS::ItemMods::d2lua_ov_6023, "vnwwpnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.RollRunewordMostlikely", ::D2Common::ITEMS::ItemMods::d2lua_ov_6024, "nwwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplySetBonuses", ::D2Common::ITEMS::ItemMods::d2lua_ov_6025, "vwwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyRunewordProperties", ::D2Common::ITEMS::ItemMods::d2lua_ov_6026, "vwpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5949, "D2Common.ITEMS.ItemMods.TXT_magixaffixes_GetModEntry", ::D2Common::ITEMS::ItemMods::d2lua_ov_5949, 6, "ppn", "D2MagixAffixModStrc|D2MagicAffixTxt"),
-    D2LUA_OV(5950, "D2Common.ITEMS.ItemMods.TXT_UniqueItems_GetModEntry", ::D2Common::ITEMS::ItemMods::d2lua_ov_5950, 6, "ppn", "void|void"),
-    D2LUA_OV(5951, "D2Common.ITEMS.ItemMods.ITEMMOD_GetMaxLevelAtIndex", ::D2Common::ITEMS::ItemMods::d2lua_ov_5951, 6, "ppnn", "D2MagixAffixModStrc|D2GemsTxt"),
-    D2LUA_OV(5952, "D2Common.ITEMS.ItemMods.ITEMMOD_GetPropertyFromAffix", ::D2Common::ITEMS::ItemMods::d2lua_ov_5952, 6, "npnnn", "D2MagicAffixTxt"),
-    D2LUA_OV(5953, "D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillAndLevel", ::D2Common::ITEMS::ItemMods::d2lua_ov_5953, 6, "vnpp", "uint32_t|uint32_t"),
-    D2LUA_OV(5954, "D2Common.ITEMS.ItemMods.ITEMMODS_UnpackChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_5954, 6, "vnpppp", "uint32_t|uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(5955, "D2Common.ITEMS.ItemMods.ITEMMOD_FindChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_5955, 6, "nwnnpp", "D2UnitStrc|uint32_t|D2StatListExStrc"),
-    D2LUA_OV(5956, "D2Common.ITEMS.ItemMods.ITEMMOD_SetChargedSkillCharges", ::D2Common::ITEMS::ItemMods::d2lua_ov_5956, 6, "nwnnn", "D2UnitStrc"),
-    D2LUA_OV(5957, "D2Common.ITEMS.ItemMods.ITEMMODS_GetByTimeAdjustment", ::D2Common::ITEMS::ItemMods::d2lua_ov_5957, 6, "nnnnppp", "uint32_t|int|int"),
-    D2LUA_OV(5958, "D2Common.ITEMS.ItemMods.ITEMMODS_PackSkillAndLevel", ::D2Common::ITEMS::ItemMods::d2lua_ov_5958, 6, "nnn", ""),
-    D2LUA_OV(5959, "D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillLevelChance", ::D2Common::ITEMS::ItemMods::d2lua_ov_5959, 6, "vnppp", "uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(5960, "D2Common.ITEMS.ItemMods.ITEMMODS_PackSkillLevelChance", ::D2Common::ITEMS::ItemMods::d2lua_ov_5960, 6, "nnnn", ""),
-    D2LUA_OV(5961, "D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillTab", ::D2Common::ITEMS::ItemMods::d2lua_ov_5961, 6, "vnppp", "uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(5962, "D2Common.ITEMS.ItemMods.ITEMMODS_GetQualityField3", ::D2Common::ITEMS::ItemMods::d2lua_ov_5962, 6, "nnnn", ""),
-    D2LUA_OV(5963, "D2Common.ITEMS.ItemMods.ITEMMOD_GetOrCreateStatList", ::D2Common::ITEMS::ItemMods::d2lua_ov_5963, 6, "pwnnw", "D2StatListExStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(5964, "D2Common.ITEMS.ItemMods.Unreferenced_0065cca0", ::D2Common::ITEMS::ItemMods::d2lua_ov_5964, 6, "nn", ""),
-    D2LUA_OV(5965, "D2Common.ITEMS.ItemMods.ITEMMOD_MaximizeStatForEnhanced", ::D2Common::ITEMS::ItemMods::d2lua_ov_5965, 6, "vnw", "D2UnitStrc"),
-    D2LUA_OV(5966, "D2Common.ITEMS.ItemMods.ITEMMOD_ScaleValueForStatType", ::D2Common::ITEMS::ItemMods::d2lua_ov_5966, 6, "vpn", "int"),
-    D2LUA_OV(5967, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyRandomStatValue", ::D2Common::ITEMS::ItemMods::d2lua_ov_5967, 6, "nwnwnnnnnp", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc"),
-    D2LUA_OV(5968, "D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5968, 6, "nnwnnnnwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(5969, "D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatWithContext", ::D2Common::ITEMS::ItemMods::d2lua_ov_5969, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5970, "D2Common.ITEMS.ItemMods.ITEMMODS_PropFunc_ApplyRolledStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5970, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5971, "D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatThunk1", ::D2Common::ITEMS::ItemMods::d2lua_ov_5971, 6, "vnnnwnnwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(5972, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplySocketCount", ::D2Common::ITEMS::ItemMods::d2lua_ov_5972, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5973, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyIndestructible", ::D2Common::ITEMS::ItemMods::d2lua_ov_5973, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5974, "D2Common.ITEMS.ItemMods.ITEMMODS_PropFunc_ApplyRolledStatAndMaximize", ::D2Common::ITEMS::ItemMods::d2lua_ov_5974, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5975, "D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatThunk2", ::D2Common::ITEMS::ItemMods::d2lua_ov_5975, 6, "vnnnwnnwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(5976, "D2Common.ITEMS.ItemMods.PropertyFunc_AllResistances", ::D2Common::ITEMS::ItemMods::d2lua_ov_5976, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5977, "D2Common.ITEMS.ItemMods.PropertyFunc_AllMaxResistances", ::D2Common::ITEMS::ItemMods::d2lua_ov_5977, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5978, "D2Common.ITEMS.ItemMods.PropertyFunc_MinDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_5978, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5979, "D2Common.ITEMS.ItemMods.PropertyFunc_MaxDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_5979, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5980, "D2Common.ITEMS.ItemMods.PropertyFunc_EnhancedDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_5980, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5981, "D2Common.ITEMS.ItemMods.PropertyFunc_AllSkills", ::D2Common::ITEMS::ItemMods::d2lua_ov_5981, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5982, "D2Common.ITEMS.ItemMods.PropertyFunc_Charges", ::D2Common::ITEMS::ItemMods::d2lua_ov_5982, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5983, "D2Common.ITEMS.ItemMods.PropertyFunc_PackedStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5983, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5984, "D2Common.ITEMS.ItemMods.PropertyFunc_MinMaxDamagePair", ::D2Common::ITEMS::ItemMods::d2lua_ov_5984, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5985, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyTripleStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5985, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5986, "D2Common.ITEMS.ItemMods.PropertyFunc_SingleSkillBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5986, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5987, "D2Common.ITEMS.ItemMods.PropertyFunc_ElemSkillBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5987, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5988, "D2Common.ITEMS.ItemMods.PropertyFunc_ClassSkillsBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5988, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5989, "D2Common.ITEMS.ItemMods.PropertyFunc_ReturnTrue", ::D2Common::ITEMS::ItemMods::d2lua_ov_5989, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5990, "D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatWithRoll", ::D2Common::ITEMS::ItemMods::d2lua_ov_5990, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(5991, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyEtherealBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5991, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(5992, "D2Common.ITEMS.ItemMods.Unreferenced_0065e610", ::D2Common::ITEMS::ItemMods::d2lua_ov_5992, 6, "vnnn", ""),
-    D2LUA_OV(5993, "D2Common.ITEMS.ItemMods.ITEMMOD_CanApplyAutomod", ::D2Common::ITEMS::ItemMods::d2lua_ov_5993, 6, "nwp", "D2UnitStrc|D2MagicAffixTxt"),
-    D2LUA_OV(5994, "D2Common.ITEMS.ItemMods.ITEMMOD_CanApplyAffix", ::D2Common::ITEMS::ItemMods::d2lua_ov_5994, 6, "nwp", "D2UnitStrc|D2RareAffixTxt"),
-    D2LUA_OV(5995, "D2Common.ITEMS.ItemMods.ITEMMOD_MatchesRepairType", ::D2Common::ITEMS::ItemMods::d2lua_ov_5995, 6, "nwp", "D2UnitStrc|char"),
-    D2LUA_OV(5996, "D2Common.ITEMS.ItemMods.ITEMMOD_RollGemRuneType", ::D2Common::ITEMS::ItemMods::d2lua_ov_5996, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(5997, "D2Common.ITEMS.ItemMods.Unreferenced_0065e9b0", ::D2Common::ITEMS::ItemMods::d2lua_ov_5997, 6, "pww", "D2ItemsTxt|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(5998, "D2Common.ITEMS.ItemMods.ITEMMOD_RollRandomValue", ::D2Common::ITEMS::ItemMods::d2lua_ov_5998, 6, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(5999, "D2Common.ITEMS.ItemMods.ITEMMOD_AddStatToItem", ::D2Common::ITEMS::ItemMods::d2lua_ov_5999, 6, "nwnwpnnnnn", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc"),
-    D2LUA_OV(6000, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_EnhancedIfItem", ::D2Common::ITEMS::ItemMods::d2lua_ov_6000, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6001, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_EnhancedAlways", ::D2Common::ITEMS::ItemMods::d2lua_ov_6001, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6002, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_PreserveRolledValue_EnhancedIfItem", ::D2Common::ITEMS::ItemMods::d2lua_ov_6002, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6003, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_PreserveRolledValue", ::D2Common::ITEMS::ItemMods::d2lua_ov_6003, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6004, "D2Common.ITEMS.ItemMods.ITEMPROP_AddMinDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6004, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6005, "D2Common.ITEMS.ItemMods.ITEMPROP_AddMaxDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6005, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6006, "D2Common.ITEMS.ItemMods.ITEMPROP_AddEnhancedDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6006, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6007, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_Simple", ::D2Common::ITEMS::ItemMods::d2lua_ov_6007, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6008, "D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_6008, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6009, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_WithLayerFromParam4", ::D2Common::ITEMS::ItemMods::d2lua_ov_6009, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6010, "D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillTabBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_6010, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6011, "D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillOnEvent", ::D2Common::ITEMS::ItemMods::d2lua_ov_6011, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6012, "D2Common.ITEMS.ItemMods.ITEMPROP_SetSockets", ::D2Common::ITEMS::ItemMods::d2lua_ov_6012, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6013, "D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillCharges", ::D2Common::ITEMS::ItemMods::d2lua_ov_6013, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6014, "D2Common.ITEMS.ItemMods.ITEMPROP_AddTimedStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_6014, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6015, "D2Common.ITEMS.ItemMods.ITEMPROP_SetFixedMinDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6015, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6016, "D2Common.ITEMS.ItemMods.ITEMPROP_SetFixedMaxDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6016, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6017, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_FixedOrRolledMaxDamageAware", ::D2Common::ITEMS::ItemMods::d2lua_ov_6017, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6018, "D2Common.ITEMS.ItemMods.ITEMPROP_SetIndestructible", ::D2Common::ITEMS::ItemMods::d2lua_ov_6018, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6019, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_WithLayerFromParam7", ::D2Common::ITEMS::ItemMods::d2lua_ov_6019, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6020, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_LayerFromRoll_ValueFromParam7", ::D2Common::ITEMS::ItemMods::d2lua_ov_6020, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6021, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_LayerFromParam4Lo", ::D2Common::ITEMS::ItemMods::d2lua_ov_6021, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6022, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_RandLevelAsLayer", ::D2Common::ITEMS::ItemMods::d2lua_ov_6022, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6023, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_WithMaxDurabilityReset", ::D2Common::ITEMS::ItemMods::d2lua_ov_6023, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6024, "D2Common.ITEMS.ItemMods.ITEMPROP_ApplyEthereal", ::D2Common::ITEMS::ItemMods::d2lua_ov_6024, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6025, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyPropertyToUnitStatsExpansion", ::D2Common::ITEMS::ItemMods::d2lua_ov_6025, 6, "vnwwpnnpnnw", "D2UnitStrc|D2UnitStrc|void|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(6026, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyPropertyToUnitStats", ::D2Common::ITEMS::ItemMods::d2lua_ov_6026, 6, "vnwpwpnnnnnw", "D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc|void|D2UnitStrc"),
-    D2LUA_OV(6027, "D2Common.ITEMS.ItemMods.ApplyRuneAndGemStats", ::D2Common::ITEMS::ItemMods::d2lua_ov_6027, 6, "vnwwpnn", "D2UnitStrc|D2UnitStrc|D2MagicAffixTxt"),
-    D2LUA_OV(6028, "D2Common.ITEMS.ItemMods.RollRunewordMostlikely", ::D2Common::ITEMS::ItemMods::d2lua_ov_6028, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6029, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplySetBonuses", ::D2Common::ITEMS::ItemMods::d2lua_ov_6029, 6, "vwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6030, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyRunewordProperties", ::D2Common::ITEMS::ItemMods::d2lua_ov_6030, 6, "vwpn", "D2UnitStrc|D2SetsTxtFStrc"),
+    D2LUA_OV(5945, "D2Common.ITEMS.ItemMods.TXT_magixaffixes_GetModEntry", ::D2Common::ITEMS::ItemMods::d2lua_ov_5945, 6, "ppn", "D2MagixAffixModStrc|D2MagicAffixTxt"),
+    D2LUA_OV(5946, "D2Common.ITEMS.ItemMods.TXT_UniqueItems_GetModEntry", ::D2Common::ITEMS::ItemMods::d2lua_ov_5946, 6, "ppn", "void|void"),
+    D2LUA_OV(5947, "D2Common.ITEMS.ItemMods.ITEMMOD_GetMaxLevelAtIndex", ::D2Common::ITEMS::ItemMods::d2lua_ov_5947, 6, "ppnn", "D2MagixAffixModStrc|D2GemsTxt"),
+    D2LUA_OV(5948, "D2Common.ITEMS.ItemMods.ITEMMOD_GetPropertyFromAffix", ::D2Common::ITEMS::ItemMods::d2lua_ov_5948, 6, "npnnn", "D2MagicAffixTxt"),
+    D2LUA_OV(5949, "D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillAndLevel", ::D2Common::ITEMS::ItemMods::d2lua_ov_5949, 6, "vnpp", "uint32_t|uint32_t"),
+    D2LUA_OV(5950, "D2Common.ITEMS.ItemMods.ITEMMODS_UnpackChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_5950, 6, "vnpppp", "uint32_t|uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(5951, "D2Common.ITEMS.ItemMods.ITEMMOD_FindChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_5951, 6, "nwnnpp", "D2UnitStrc|uint32_t|D2StatListExStrc"),
+    D2LUA_OV(5952, "D2Common.ITEMS.ItemMods.ITEMMOD_SetChargedSkillCharges", ::D2Common::ITEMS::ItemMods::d2lua_ov_5952, 6, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(5953, "D2Common.ITEMS.ItemMods.ITEMMODS_GetByTimeAdjustment", ::D2Common::ITEMS::ItemMods::d2lua_ov_5953, 6, "nnnnppp", "uint32_t|int|int"),
+    D2LUA_OV(5954, "D2Common.ITEMS.ItemMods.ITEMMODS_PackSkillAndLevel", ::D2Common::ITEMS::ItemMods::d2lua_ov_5954, 6, "nnn", ""),
+    D2LUA_OV(5955, "D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillLevelChance", ::D2Common::ITEMS::ItemMods::d2lua_ov_5955, 6, "vnppp", "uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(5956, "D2Common.ITEMS.ItemMods.ITEMMODS_PackSkillLevelChance", ::D2Common::ITEMS::ItemMods::d2lua_ov_5956, 6, "nnnn", ""),
+    D2LUA_OV(5957, "D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillTab", ::D2Common::ITEMS::ItemMods::d2lua_ov_5957, 6, "vnppp", "uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(5958, "D2Common.ITEMS.ItemMods.ITEMMODS_GetQualityField3", ::D2Common::ITEMS::ItemMods::d2lua_ov_5958, 6, "nnnn", ""),
+    D2LUA_OV(5959, "D2Common.ITEMS.ItemMods.ITEMMOD_GetOrCreateStatList", ::D2Common::ITEMS::ItemMods::d2lua_ov_5959, 6, "pwnnw", "D2StatListExStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(5960, "D2Common.ITEMS.ItemMods.Unreferenced_0065cca0", ::D2Common::ITEMS::ItemMods::d2lua_ov_5960, 6, "nn", ""),
+    D2LUA_OV(5961, "D2Common.ITEMS.ItemMods.ITEMMOD_MaximizeStatForEnhanced", ::D2Common::ITEMS::ItemMods::d2lua_ov_5961, 6, "vnw", "D2UnitStrc"),
+    D2LUA_OV(5962, "D2Common.ITEMS.ItemMods.ITEMMOD_ScaleValueForStatType", ::D2Common::ITEMS::ItemMods::d2lua_ov_5962, 6, "vpn", "int"),
+    D2LUA_OV(5963, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyRandomStatValue", ::D2Common::ITEMS::ItemMods::d2lua_ov_5963, 6, "nwnwnnnnnp", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc"),
+    D2LUA_OV(5964, "D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5964, 6, "nnwnnnnwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(5965, "D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatWithContext", ::D2Common::ITEMS::ItemMods::d2lua_ov_5965, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5966, "D2Common.ITEMS.ItemMods.ITEMMODS_PropFunc_ApplyRolledStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5966, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5967, "D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatThunk1", ::D2Common::ITEMS::ItemMods::d2lua_ov_5967, 6, "vnnnwnnwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(5968, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplySocketCount", ::D2Common::ITEMS::ItemMods::d2lua_ov_5968, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5969, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyIndestructible", ::D2Common::ITEMS::ItemMods::d2lua_ov_5969, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5970, "D2Common.ITEMS.ItemMods.ITEMMODS_PropFunc_ApplyRolledStatAndMaximize", ::D2Common::ITEMS::ItemMods::d2lua_ov_5970, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5971, "D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatThunk2", ::D2Common::ITEMS::ItemMods::d2lua_ov_5971, 6, "vnnnwnnwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(5972, "D2Common.ITEMS.ItemMods.PropertyFunc_AllResistances", ::D2Common::ITEMS::ItemMods::d2lua_ov_5972, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5973, "D2Common.ITEMS.ItemMods.PropertyFunc_AllMaxResistances", ::D2Common::ITEMS::ItemMods::d2lua_ov_5973, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5974, "D2Common.ITEMS.ItemMods.PropertyFunc_MinDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_5974, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5975, "D2Common.ITEMS.ItemMods.PropertyFunc_MaxDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_5975, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5976, "D2Common.ITEMS.ItemMods.PropertyFunc_EnhancedDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_5976, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5977, "D2Common.ITEMS.ItemMods.PropertyFunc_AllSkills", ::D2Common::ITEMS::ItemMods::d2lua_ov_5977, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5978, "D2Common.ITEMS.ItemMods.PropertyFunc_Charges", ::D2Common::ITEMS::ItemMods::d2lua_ov_5978, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5979, "D2Common.ITEMS.ItemMods.PropertyFunc_PackedStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5979, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5980, "D2Common.ITEMS.ItemMods.PropertyFunc_MinMaxDamagePair", ::D2Common::ITEMS::ItemMods::d2lua_ov_5980, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5981, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyTripleStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_5981, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5982, "D2Common.ITEMS.ItemMods.PropertyFunc_SingleSkillBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5982, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5983, "D2Common.ITEMS.ItemMods.PropertyFunc_ElemSkillBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5983, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5984, "D2Common.ITEMS.ItemMods.PropertyFunc_ClassSkillsBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5984, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5985, "D2Common.ITEMS.ItemMods.PropertyFunc_ReturnTrue", ::D2Common::ITEMS::ItemMods::d2lua_ov_5985, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5986, "D2Common.ITEMS.ItemMods.PropertyFunc_SimpleStatWithRoll", ::D2Common::ITEMS::ItemMods::d2lua_ov_5986, 6, "nnwwpnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5987, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyEtherealBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_5987, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(5988, "D2Common.ITEMS.ItemMods.Unreferenced_0065e610", ::D2Common::ITEMS::ItemMods::d2lua_ov_5988, 6, "vnnn", ""),
+    D2LUA_OV(5989, "D2Common.ITEMS.ItemMods.ITEMMOD_CanApplyAutomod", ::D2Common::ITEMS::ItemMods::d2lua_ov_5989, 6, "nwp", "D2UnitStrc|D2MagicAffixTxt"),
+    D2LUA_OV(5990, "D2Common.ITEMS.ItemMods.ITEMMOD_CanApplyAffix", ::D2Common::ITEMS::ItemMods::d2lua_ov_5990, 6, "nwp", "D2UnitStrc|D2RareAffixTxt"),
+    D2LUA_OV(5991, "D2Common.ITEMS.ItemMods.ITEMMOD_MatchesRepairType", ::D2Common::ITEMS::ItemMods::d2lua_ov_5991, 6, "nwp", "D2UnitStrc|char"),
+    D2LUA_OV(5992, "D2Common.ITEMS.ItemMods.ITEMMOD_RollGemRuneType", ::D2Common::ITEMS::ItemMods::d2lua_ov_5992, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(5993, "D2Common.ITEMS.ItemMods.Unreferenced_0065e9b0", ::D2Common::ITEMS::ItemMods::d2lua_ov_5993, 6, "pww", "D2ItemsTxt|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(5994, "D2Common.ITEMS.ItemMods.ITEMMOD_RollRandomValue", ::D2Common::ITEMS::ItemMods::d2lua_ov_5994, 6, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(5995, "D2Common.ITEMS.ItemMods.ITEMMOD_AddStatToItem", ::D2Common::ITEMS::ItemMods::d2lua_ov_5995, 6, "nwnwpnnnnn", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc"),
+    D2LUA_OV(5996, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_EnhancedIfItem", ::D2Common::ITEMS::ItemMods::d2lua_ov_5996, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5997, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_EnhancedAlways", ::D2Common::ITEMS::ItemMods::d2lua_ov_5997, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5998, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_PreserveRolledValue_EnhancedIfItem", ::D2Common::ITEMS::ItemMods::d2lua_ov_5998, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(5999, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_PreserveRolledValue", ::D2Common::ITEMS::ItemMods::d2lua_ov_5999, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6000, "D2Common.ITEMS.ItemMods.ITEMPROP_AddMinDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6000, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6001, "D2Common.ITEMS.ItemMods.ITEMPROP_AddMaxDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6001, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6002, "D2Common.ITEMS.ItemMods.ITEMPROP_AddEnhancedDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6002, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6003, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_Simple", ::D2Common::ITEMS::ItemMods::d2lua_ov_6003, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6004, "D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_6004, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6005, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_WithLayerFromParam4", ::D2Common::ITEMS::ItemMods::d2lua_ov_6005, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6006, "D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillTabBonus", ::D2Common::ITEMS::ItemMods::d2lua_ov_6006, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6007, "D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillOnEvent", ::D2Common::ITEMS::ItemMods::d2lua_ov_6007, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6008, "D2Common.ITEMS.ItemMods.ITEMPROP_SetSockets", ::D2Common::ITEMS::ItemMods::d2lua_ov_6008, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6009, "D2Common.ITEMS.ItemMods.ITEMPROP_AddSkillCharges", ::D2Common::ITEMS::ItemMods::d2lua_ov_6009, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6010, "D2Common.ITEMS.ItemMods.ITEMPROP_AddTimedStat", ::D2Common::ITEMS::ItemMods::d2lua_ov_6010, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6011, "D2Common.ITEMS.ItemMods.ITEMPROP_SetFixedMinDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6011, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6012, "D2Common.ITEMS.ItemMods.ITEMPROP_SetFixedMaxDamage", ::D2Common::ITEMS::ItemMods::d2lua_ov_6012, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6013, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_FixedOrRolledMaxDamageAware", ::D2Common::ITEMS::ItemMods::d2lua_ov_6013, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6014, "D2Common.ITEMS.ItemMods.ITEMPROP_SetIndestructible", ::D2Common::ITEMS::ItemMods::d2lua_ov_6014, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6015, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_WithLayerFromParam7", ::D2Common::ITEMS::ItemMods::d2lua_ov_6015, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6016, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_LayerFromRoll_ValueFromParam7", ::D2Common::ITEMS::ItemMods::d2lua_ov_6016, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6017, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_LayerFromParam4Lo", ::D2Common::ITEMS::ItemMods::d2lua_ov_6017, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6018, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_RandLevelAsLayer", ::D2Common::ITEMS::ItemMods::d2lua_ov_6018, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6019, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_WithMaxDurabilityReset", ::D2Common::ITEMS::ItemMods::d2lua_ov_6019, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6020, "D2Common.ITEMS.ItemMods.ITEMPROP_ApplyEthereal", ::D2Common::ITEMS::ItemMods::d2lua_ov_6020, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6021, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyPropertyToUnitStatsExpansion", ::D2Common::ITEMS::ItemMods::d2lua_ov_6021, 6, "vnwwpnnpnnw", "D2UnitStrc|D2UnitStrc|void|D2SetsTxtFStrc|D2UnitStrc"),
+    D2LUA_OV(6022, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyPropertyToUnitStats", ::D2Common::ITEMS::ItemMods::d2lua_ov_6022, 6, "vnwpwpnnnnnw", "D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc|void|D2UnitStrc"),
+    D2LUA_OV(6023, "D2Common.ITEMS.ItemMods.ApplyRuneAndGemStats", ::D2Common::ITEMS::ItemMods::d2lua_ov_6023, 6, "vnwwpnn", "D2UnitStrc|D2UnitStrc|D2MagicAffixTxt"),
+    D2LUA_OV(6024, "D2Common.ITEMS.ItemMods.RollRunewordMostlikely", ::D2Common::ITEMS::ItemMods::d2lua_ov_6024, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6025, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplySetBonuses", ::D2Common::ITEMS::ItemMods::d2lua_ov_6025, 6, "vwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6026, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyRunewordProperties", ::D2Common::ITEMS::ItemMods::d2lua_ov_6026, 6, "vwpn", "D2UnitStrc|D2SetsTxtFStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Items_ItemMods = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

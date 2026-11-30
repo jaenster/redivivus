@@ -4,96 +4,96 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10830 = &GetTxtTableParam6; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10831 = &SKILLSOR_OnInfernoExpire; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10832 = &INFERNO_CastInfernoTick; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10833 = &INFERNO_BeginOrContinueChannel; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10834 = &SKILLSOR_SrvStFn11_InfernoChannel; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10835 = &SKILLSOR_SrvStFn12_TargetInAuraRange; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10836 = &SKILLSOR_SrvStFn13_ThunderStorm; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10837 = &SKILLSOR_SrvStFn14_Hydra; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10838 = &SKILL_InitChargedBoltPath; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10839 = &Skills_SrvDoFunc_017_ChargedBolt; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10840 = &SetFrozenArmorState; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10841 = &Skills_SrvDoFunc_018_Armor; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10842 = &Skills_SrvDoFunc_019_Inferno; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10843 = &SKILLSOR_ApplyStaticFieldToUnit; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10844 = &Skills_SrvDoFunc_020_Static; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10845 = &Skills_SrvDoFunc_021_Telekenis; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10846 = &Skills_SrvDoFunc_022_Nova_FrostNova; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10847 = &Skills_SrvDoFunc_023_Blaze_EnergyShield; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10848 = &BlazePath; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10849 = &Skills_SrvDoFunc_024_FireWall; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10850 = &Skills_SrvDoFunc_025_Enchant; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10851 = &Skills_SrvDoFunc_026_ChainLighting; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10852 = &Skills_SrvDoFunc_151_FireDirectionalMissile; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10853 = &Skills_SrvDoFunc_027_Teleport; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10854 = &Skills_SrvDoFunc_028_Meteor_Blizzard; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10855 = &SKILLSOR_CreateMissileAtTarget; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10856 = &Skills_SrvDoFunc_029_ThunderStorm; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10857 = &ITEMEVENT_SorAuraManaAbsorb; }
-namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10858 = &Skills_SrvDoFunc_144_Hydra; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10826 = &GetTxtTableParam6; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10827 = &SKILLSOR_OnInfernoExpire; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10828 = &INFERNO_CastInfernoTick; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10829 = &INFERNO_BeginOrContinueChannel; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10830 = &SKILLSOR_SrvStFn11_InfernoChannel; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10831 = &SKILLSOR_SrvStFn12_TargetInAuraRange; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10832 = &SKILLSOR_SrvStFn13_ThunderStorm; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10833 = &SKILLSOR_SrvStFn14_Hydra; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10834 = &SKILL_InitChargedBoltPath; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10835 = &Skills_SrvDoFunc_017_ChargedBolt; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10836 = &SetFrozenArmorState; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10837 = &Skills_SrvDoFunc_018_Armor; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10838 = &Skills_SrvDoFunc_019_Inferno; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10839 = &SKILLSOR_ApplyStaticFieldToUnit; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10840 = &Skills_SrvDoFunc_020_Static; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10841 = &Skills_SrvDoFunc_021_Telekenis; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10842 = &Skills_SrvDoFunc_022_Nova_FrostNova; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10843 = &Skills_SrvDoFunc_023_Blaze_EnergyShield; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10844 = &BlazePath; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10845 = &Skills_SrvDoFunc_024_FireWall; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10846 = &Skills_SrvDoFunc_025_Enchant; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10847 = &Skills_SrvDoFunc_026_ChainLighting; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10848 = &Skills_SrvDoFunc_151_FireDirectionalMissile; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10849 = &Skills_SrvDoFunc_027_Teleport; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10850 = &Skills_SrvDoFunc_028_Meteor_Blizzard; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10851 = &SKILLSOR_CreateMissileAtTarget; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10852 = &Skills_SrvDoFunc_029_ThunderStorm; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10853 = &ITEMEVENT_SorAuraManaAbsorb; }
+namespace D2Game::SKILLS::SkillSor { constexpr auto d2lua_ov_10854 = &Skills_SrvDoFunc_144_Hydra; }
 
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.GetTxtTableParam6", ::D2Game::SKILLS::SkillSor::d2lua_ov_10830, "nn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_OnInfernoExpire", ::D2Game::SKILLS::SkillSor::d2lua_ov_10831, "vwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.INFERNO_CastInfernoTick", ::D2Game::SKILLS::SkillSor::d2lua_ov_10832, "npwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.INFERNO_BeginOrContinueChannel", ::D2Game::SKILLS::SkillSor::d2lua_ov_10833, "npwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn11_InfernoChannel", ::D2Game::SKILLS::SkillSor::d2lua_ov_10834, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn12_TargetInAuraRange", ::D2Game::SKILLS::SkillSor::d2lua_ov_10835, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn13_ThunderStorm", ::D2Game::SKILLS::SkillSor::d2lua_ov_10836, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn14_Hydra", ::D2Game::SKILLS::SkillSor::d2lua_ov_10837, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILL_InitChargedBoltPath", ::D2Game::SKILLS::SkillSor::d2lua_ov_10838, "vwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_017_ChargedBolt", ::D2Game::SKILLS::SkillSor::d2lua_ov_10839, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SetFrozenArmorState", ::D2Game::SKILLS::SkillSor::d2lua_ov_10840, "vwnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_018_Armor", ::D2Game::SKILLS::SkillSor::d2lua_ov_10841, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_019_Inferno", ::D2Game::SKILLS::SkillSor::d2lua_ov_10842, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_ApplyStaticFieldToUnit", ::D2Game::SKILLS::SkillSor::d2lua_ov_10843, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_020_Static", ::D2Game::SKILLS::SkillSor::d2lua_ov_10844, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_021_Telekenis", ::D2Game::SKILLS::SkillSor::d2lua_ov_10845, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_022_Nova_FrostNova", ::D2Game::SKILLS::SkillSor::d2lua_ov_10846, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_023_Blaze_EnergyShield", ::D2Game::SKILLS::SkillSor::d2lua_ov_10847, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.BlazePath", ::D2Game::SKILLS::SkillSor::d2lua_ov_10848, "vpw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_024_FireWall", ::D2Game::SKILLS::SkillSor::d2lua_ov_10849, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_025_Enchant", ::D2Game::SKILLS::SkillSor::d2lua_ov_10850, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_026_ChainLighting", ::D2Game::SKILLS::SkillSor::d2lua_ov_10851, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_151_FireDirectionalMissile", ::D2Game::SKILLS::SkillSor::d2lua_ov_10852, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_027_Teleport", ::D2Game::SKILLS::SkillSor::d2lua_ov_10853, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_028_Meteor_Blizzard", ::D2Game::SKILLS::SkillSor::d2lua_ov_10854, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_CreateMissileAtTarget", ::D2Game::SKILLS::SkillSor::d2lua_ov_10855, "wpnnnww");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_029_ThunderStorm", ::D2Game::SKILLS::SkillSor::d2lua_ov_10856, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.ITEMEVENT_SorAuraManaAbsorb", ::D2Game::SKILLS::SkillSor::d2lua_ov_10857, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_144_Hydra", ::D2Game::SKILLS::SkillSor::d2lua_ov_10858, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.GetTxtTableParam6", ::D2Game::SKILLS::SkillSor::d2lua_ov_10826, "nn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_OnInfernoExpire", ::D2Game::SKILLS::SkillSor::d2lua_ov_10827, "vwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.INFERNO_CastInfernoTick", ::D2Game::SKILLS::SkillSor::d2lua_ov_10828, "npwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.INFERNO_BeginOrContinueChannel", ::D2Game::SKILLS::SkillSor::d2lua_ov_10829, "npwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn11_InfernoChannel", ::D2Game::SKILLS::SkillSor::d2lua_ov_10830, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn12_TargetInAuraRange", ::D2Game::SKILLS::SkillSor::d2lua_ov_10831, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn13_ThunderStorm", ::D2Game::SKILLS::SkillSor::d2lua_ov_10832, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn14_Hydra", ::D2Game::SKILLS::SkillSor::d2lua_ov_10833, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILL_InitChargedBoltPath", ::D2Game::SKILLS::SkillSor::d2lua_ov_10834, "vwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_017_ChargedBolt", ::D2Game::SKILLS::SkillSor::d2lua_ov_10835, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SetFrozenArmorState", ::D2Game::SKILLS::SkillSor::d2lua_ov_10836, "vwnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_018_Armor", ::D2Game::SKILLS::SkillSor::d2lua_ov_10837, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_019_Inferno", ::D2Game::SKILLS::SkillSor::d2lua_ov_10838, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_ApplyStaticFieldToUnit", ::D2Game::SKILLS::SkillSor::d2lua_ov_10839, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_020_Static", ::D2Game::SKILLS::SkillSor::d2lua_ov_10840, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_021_Telekenis", ::D2Game::SKILLS::SkillSor::d2lua_ov_10841, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_022_Nova_FrostNova", ::D2Game::SKILLS::SkillSor::d2lua_ov_10842, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_023_Blaze_EnergyShield", ::D2Game::SKILLS::SkillSor::d2lua_ov_10843, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.BlazePath", ::D2Game::SKILLS::SkillSor::d2lua_ov_10844, "vpw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_024_FireWall", ::D2Game::SKILLS::SkillSor::d2lua_ov_10845, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_025_Enchant", ::D2Game::SKILLS::SkillSor::d2lua_ov_10846, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_026_ChainLighting", ::D2Game::SKILLS::SkillSor::d2lua_ov_10847, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_151_FireDirectionalMissile", ::D2Game::SKILLS::SkillSor::d2lua_ov_10848, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_027_Teleport", ::D2Game::SKILLS::SkillSor::d2lua_ov_10849, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_028_Meteor_Blizzard", ::D2Game::SKILLS::SkillSor::d2lua_ov_10850, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.SKILLSOR_CreateMissileAtTarget", ::D2Game::SKILLS::SkillSor::d2lua_ov_10851, "wpnnnww");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_029_ThunderStorm", ::D2Game::SKILLS::SkillSor::d2lua_ov_10852, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.ITEMEVENT_SorAuraManaAbsorb", ::D2Game::SKILLS::SkillSor::d2lua_ov_10853, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_144_Hydra", ::D2Game::SKILLS::SkillSor::d2lua_ov_10854, "npwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10830, "D2Game.SKILLS.SkillSor.GetTxtTableParam6", ::D2Game::SKILLS::SkillSor::d2lua_ov_10830, 2, "nn", ""),
-    D2LUA_OV(10831, "D2Game.SKILLS.SkillSor.SKILLSOR_OnInfernoExpire", ::D2Game::SKILLS::SkillSor::d2lua_ov_10831, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(10832, "D2Game.SKILLS.SkillSor.INFERNO_CastInfernoTick", ::D2Game::SKILLS::SkillSor::d2lua_ov_10832, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10833, "D2Game.SKILLS.SkillSor.INFERNO_BeginOrContinueChannel", ::D2Game::SKILLS::SkillSor::d2lua_ov_10833, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10834, "D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn11_InfernoChannel", ::D2Game::SKILLS::SkillSor::d2lua_ov_10834, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10835, "D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn12_TargetInAuraRange", ::D2Game::SKILLS::SkillSor::d2lua_ov_10835, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10836, "D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn13_ThunderStorm", ::D2Game::SKILLS::SkillSor::d2lua_ov_10836, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10837, "D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn14_Hydra", ::D2Game::SKILLS::SkillSor::d2lua_ov_10837, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10838, "D2Game.SKILLS.SkillSor.SKILL_InitChargedBoltPath", ::D2Game::SKILLS::SkillSor::d2lua_ov_10838, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(10839, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_017_ChargedBolt", ::D2Game::SKILLS::SkillSor::d2lua_ov_10839, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10840, "D2Game.SKILLS.SkillSor.SetFrozenArmorState", ::D2Game::SKILLS::SkillSor::d2lua_ov_10840, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(10841, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_018_Armor", ::D2Game::SKILLS::SkillSor::d2lua_ov_10841, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10842, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_019_Inferno", ::D2Game::SKILLS::SkillSor::d2lua_ov_10842, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10843, "D2Game.SKILLS.SkillSor.SKILLSOR_ApplyStaticFieldToUnit", ::D2Game::SKILLS::SkillSor::d2lua_ov_10843, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(10844, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_020_Static", ::D2Game::SKILLS::SkillSor::d2lua_ov_10844, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10845, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_021_Telekenis", ::D2Game::SKILLS::SkillSor::d2lua_ov_10845, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10846, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_022_Nova_FrostNova", ::D2Game::SKILLS::SkillSor::d2lua_ov_10846, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10847, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_023_Blaze_EnergyShield", ::D2Game::SKILLS::SkillSor::d2lua_ov_10847, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10848, "D2Game.SKILLS.SkillSor.BlazePath", ::D2Game::SKILLS::SkillSor::d2lua_ov_10848, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10849, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_024_FireWall", ::D2Game::SKILLS::SkillSor::d2lua_ov_10849, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10850, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_025_Enchant", ::D2Game::SKILLS::SkillSor::d2lua_ov_10850, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10851, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_026_ChainLighting", ::D2Game::SKILLS::SkillSor::d2lua_ov_10851, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10852, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_151_FireDirectionalMissile", ::D2Game::SKILLS::SkillSor::d2lua_ov_10852, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10853, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_027_Teleport", ::D2Game::SKILLS::SkillSor::d2lua_ov_10853, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10854, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_028_Meteor_Blizzard", ::D2Game::SKILLS::SkillSor::d2lua_ov_10854, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10855, "D2Game.SKILLS.SkillSor.SKILLSOR_CreateMissileAtTarget", ::D2Game::SKILLS::SkillSor::d2lua_ov_10855, 2, "wpnnnww", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10856, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_029_ThunderStorm", ::D2Game::SKILLS::SkillSor::d2lua_ov_10856, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10857, "D2Game.SKILLS.SkillSor.ITEMEVENT_SorAuraManaAbsorb", ::D2Game::SKILLS::SkillSor::d2lua_ov_10857, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10858, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_144_Hydra", ::D2Game::SKILLS::SkillSor::d2lua_ov_10858, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10826, "D2Game.SKILLS.SkillSor.GetTxtTableParam6", ::D2Game::SKILLS::SkillSor::d2lua_ov_10826, 2, "nn", ""),
+    D2LUA_OV(10827, "D2Game.SKILLS.SkillSor.SKILLSOR_OnInfernoExpire", ::D2Game::SKILLS::SkillSor::d2lua_ov_10827, 2, "vwp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(10828, "D2Game.SKILLS.SkillSor.INFERNO_CastInfernoTick", ::D2Game::SKILLS::SkillSor::d2lua_ov_10828, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10829, "D2Game.SKILLS.SkillSor.INFERNO_BeginOrContinueChannel", ::D2Game::SKILLS::SkillSor::d2lua_ov_10829, 2, "npwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10830, "D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn11_InfernoChannel", ::D2Game::SKILLS::SkillSor::d2lua_ov_10830, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10831, "D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn12_TargetInAuraRange", ::D2Game::SKILLS::SkillSor::d2lua_ov_10831, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10832, "D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn13_ThunderStorm", ::D2Game::SKILLS::SkillSor::d2lua_ov_10832, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10833, "D2Game.SKILLS.SkillSor.SKILLSOR_SrvStFn14_Hydra", ::D2Game::SKILLS::SkillSor::d2lua_ov_10833, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10834, "D2Game.SKILLS.SkillSor.SKILL_InitChargedBoltPath", ::D2Game::SKILLS::SkillSor::d2lua_ov_10834, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(10835, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_017_ChargedBolt", ::D2Game::SKILLS::SkillSor::d2lua_ov_10835, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10836, "D2Game.SKILLS.SkillSor.SetFrozenArmorState", ::D2Game::SKILLS::SkillSor::d2lua_ov_10836, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(10837, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_018_Armor", ::D2Game::SKILLS::SkillSor::d2lua_ov_10837, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10838, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_019_Inferno", ::D2Game::SKILLS::SkillSor::d2lua_ov_10838, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10839, "D2Game.SKILLS.SkillSor.SKILLSOR_ApplyStaticFieldToUnit", ::D2Game::SKILLS::SkillSor::d2lua_ov_10839, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(10840, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_020_Static", ::D2Game::SKILLS::SkillSor::d2lua_ov_10840, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10841, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_021_Telekenis", ::D2Game::SKILLS::SkillSor::d2lua_ov_10841, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10842, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_022_Nova_FrostNova", ::D2Game::SKILLS::SkillSor::d2lua_ov_10842, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10843, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_023_Blaze_EnergyShield", ::D2Game::SKILLS::SkillSor::d2lua_ov_10843, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10844, "D2Game.SKILLS.SkillSor.BlazePath", ::D2Game::SKILLS::SkillSor::d2lua_ov_10844, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10845, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_024_FireWall", ::D2Game::SKILLS::SkillSor::d2lua_ov_10845, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10846, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_025_Enchant", ::D2Game::SKILLS::SkillSor::d2lua_ov_10846, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10847, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_026_ChainLighting", ::D2Game::SKILLS::SkillSor::d2lua_ov_10847, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10848, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_151_FireDirectionalMissile", ::D2Game::SKILLS::SkillSor::d2lua_ov_10848, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10849, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_027_Teleport", ::D2Game::SKILLS::SkillSor::d2lua_ov_10849, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10850, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_028_Meteor_Blizzard", ::D2Game::SKILLS::SkillSor::d2lua_ov_10850, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10851, "D2Game.SKILLS.SkillSor.SKILLSOR_CreateMissileAtTarget", ::D2Game::SKILLS::SkillSor::d2lua_ov_10851, 2, "wpnnnww", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10852, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_029_ThunderStorm", ::D2Game::SKILLS::SkillSor::d2lua_ov_10852, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10853, "D2Game.SKILLS.SkillSor.ITEMEVENT_SorAuraManaAbsorb", ::D2Game::SKILLS::SkillSor::d2lua_ov_10853, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10854, "D2Game.SKILLS.SkillSor.Skills_SrvDoFunc_144_Hydra", ::D2Game::SKILLS::SkillSor::d2lua_ov_10854, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Skills_SkillSor = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

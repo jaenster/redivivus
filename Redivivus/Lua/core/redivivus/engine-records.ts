@@ -288,25 +288,6 @@ export interface ChatCommandProcessor_Slotm990_At30c {
     _pad0: CArray<number>;
     szCommandParam: CArray<number>;
 }
-/** struct ChatIgnoreList (Source/D2Common/Chat/Ignorelist/ChatIgnoreList.h). */
-export interface ChatIgnoreList {
-    _vfptr: Pointer<"ChatIgnoreListVtable">;
-}
-/** struct ChatIgnoreListVtable (Source/D2Common/Chat/Ignorelist/ChatIgnoreList.h). */
-export interface ChatIgnoreListVtable {
-    AddByPattern: Pointer<"void">;
-    RemoveByPattern: Pointer<"void">;
-    CheckIgnored: Pointer<"void">;
-    AddByAccountName: Pointer<"void">;
-    RemoveByAccountName: Pointer<"void">;
-    CheckAccountNameIgnored: Pointer<"void">;
-    AddAccountMapping: Pointer<"void">;
-    GetMappedValue: Pointer<"void">;
-    GetPersistentSetting: Pointer<"void">;
-    SavePersistentSetting: Pointer<"void">;
-    ClearAccountMappings: Pointer<"void">;
-    ScalarDeletingDestructor: Pointer<"void">;
-}
 /** union CreateItemIronGolemItem_Slotm10 (Source/D2Game/Player/PlayerSave2.h). */
 export interface CreateItemIronGolemItem_Slotm10 {
     pCreatedItem: Pointer<"D2UnitStrc">;
@@ -28701,21 +28682,6 @@ export interface ITEM_BuildSetItemTooltip_Slotm8 {
     nAdjReqDexValue: number;
     ppSetItemsTxtEntry: Pointer<"void">;
 }
-/** struct IgnoreListVtable (Source/D2Common/Chat/Ignorelist/IgnoreList.h). */
-export interface IgnoreListVtable {
-    AddByPattern: Pointer<"void">;
-    RemoveByPattern: Pointer<"void">;
-    CheckIgnored: Pointer<"void">;
-    AddByAccountName: Pointer<"void">;
-    RemoveByAccountName: Pointer<"void">;
-    CheckAccountNameIgnored: Pointer<"void">;
-    AddAccountMapping: Pointer<"void">;
-    GetMappedValue: Pointer<"void">;
-    GetPersistentSetting: Pointer<"void">;
-    SavePersistentSetting: Pointer<"void">;
-    ClearAccountMappings: Pointer<"void">;
-    ScalarDeletingDestructor: Pointer<"void">;
-}
 /** struct Item (Source/D2Client/D2Client.h). */
 export interface Item {
 }
@@ -29789,8 +29755,6 @@ export interface EngineRecords {
     ChatCommandProcessor_Slotm990: ChatCommandProcessor_Slotm990;
     ChatCommandProcessor_Slotm990_At208: ChatCommandProcessor_Slotm990_At208;
     ChatCommandProcessor_Slotm990_At30c: ChatCommandProcessor_Slotm990_At30c;
-    ChatIgnoreList: ChatIgnoreList;
-    ChatIgnoreListVtable: ChatIgnoreListVtable;
     CreateItemIronGolemItem_Slotm10: CreateItemIronGolemItem_Slotm10;
     D2Act5SpecialPresetStrc: D2Act5SpecialPresetStrc;
     D2AdjacentUnitCheckArgStrc: D2AdjacentUnitCheckArgStrc;
@@ -30962,7 +30926,6 @@ export interface EngineRecords {
     INPUT_InventoryLeftClick_Slotm8: INPUT_InventoryLeftClick_Slotm8;
     INV_DrawHirelingStats_Slotm10: INV_DrawHirelingStats_Slotm10;
     ITEM_BuildSetItemTooltip_Slotm8: ITEM_BuildSetItemTooltip_Slotm8;
-    IgnoreListVtable: IgnoreListVtable;
     Item: Item;
     JPEG_CORE_PROPERTIES: JPEG_CORE_PROPERTIES;
     LIGHTMAP_ApplyStaticLightWithShadow_Slotm24: LIGHTMAP_ApplyStaticLightWithShadow_Slotm24;

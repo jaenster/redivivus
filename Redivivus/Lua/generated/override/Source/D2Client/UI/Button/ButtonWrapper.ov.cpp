@@ -49,7 +49,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2442, "D2Client.UI.Button.ButtonWrapper.OnLeftArrow", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2442, 4, "npp", "ButtonWrapper|D2UIMouseMsgStrc"),
     D2LUA_OV(2443, "D2Client.UI.Button.ButtonWrapper.GetValue", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2443, 4, "np", "ButtonWrapper"),
     D2LUA_OV(2444, "D2Client.UI.Button.ButtonWrapper.SetAccelerator", ::D2Client::UI::Button::ButtonWrapper::d2lua_ov_2444, 4, "vpn", "ButtonWrapper"),
-    D2LUA_OV_REFUSED(14491, "D2Client.ButtonWrapperClass.Constructor", nullptr, 4, "vpnnnp", 9),
+    D2LUA_OV_REFUSED(14487, "D2Client.ButtonWrapperClass.Constructor", nullptr, 4, "vpnnnp", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Button_ButtonWrapper = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

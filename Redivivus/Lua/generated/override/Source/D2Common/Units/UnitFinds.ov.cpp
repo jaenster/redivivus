@@ -4,42 +4,42 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6800 = &AreUnitsInNeighboredRooms; }
-namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6801 = &FindUnitInNeighboredRooms; }
-namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6802 = &CheckRoomIfNotInRange; }
-namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6803 = &CheckRoomIfInRange; }
-namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6804 = &GetTestedUnitsFromRoom; }
-namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6805 = &GetNearestTestedUnit; }
-namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6806 = &ExpandUnitFinds; }
-namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6807 = &InitializeUnitFindData; }
-namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6808 = &FreeUnitFindData; }
-namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6809 = &TestUnit; }
-namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6810 = &UNITFINDS_FindCullRange; }
+namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6796 = &AreUnitsInNeighboredRooms; }
+namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6797 = &FindUnitInNeighboredRooms; }
+namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6798 = &CheckRoomIfNotInRange; }
+namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6799 = &CheckRoomIfInRange; }
+namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6800 = &GetTestedUnitsFromRoom; }
+namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6801 = &GetNearestTestedUnit; }
+namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6802 = &ExpandUnitFinds; }
+namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6803 = &InitializeUnitFindData; }
+namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6804 = &FreeUnitFindData; }
+namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6805 = &TestUnit; }
+namespace D2Common::Units::UnitFinds { constexpr auto d2lua_ov_6806 = &UNITFINDS_FindCullRange; }
 
-D2LUA_OV_CHECK("D2Common.Units.UnitFinds.AreUnitsInNeighboredRooms", ::D2Common::Units::UnitFinds::d2lua_ov_6800, "nww");
-D2LUA_OV_CHECK("D2Common.Units.UnitFinds.FindUnitInNeighboredRooms", ::D2Common::Units::UnitFinds::d2lua_ov_6801, "wpnn");
-D2LUA_OV_CHECK("D2Common.Units.UnitFinds.CheckRoomIfNotInRange", ::D2Common::Units::UnitFinds::d2lua_ov_6802, "npnnn");
-D2LUA_OV_CHECK("D2Common.Units.UnitFinds.CheckRoomIfInRange", ::D2Common::Units::UnitFinds::d2lua_ov_6803, "npnnn");
-D2LUA_OV_CHECK("D2Common.Units.UnitFinds.GetTestedUnitsFromRoom", ::D2Common::Units::UnitFinds::d2lua_ov_6804, "npppp");
-D2LUA_OV_CHECK("D2Common.Units.UnitFinds.GetNearestTestedUnit", ::D2Common::Units::UnitFinds::d2lua_ov_6805, "wwnnnp");
-D2LUA_OV_CHECK("D2Common.Units.UnitFinds.ExpandUnitFinds", ::D2Common::Units::UnitFinds::d2lua_ov_6806, "vpw");
-D2LUA_OV_CHECK("D2Common.Units.UnitFinds.InitializeUnitFindData", ::D2Common::Units::UnitFinds::d2lua_ov_6807, "vpppnnnpp");
-D2LUA_OV_CHECK("D2Common.Units.UnitFinds.FreeUnitFindData", ::D2Common::Units::UnitFinds::d2lua_ov_6808, "vp");
-D2LUA_OV_CHECK("D2Common.Units.UnitFinds.TestUnit", ::D2Common::Units::UnitFinds::d2lua_ov_6809, "nwp");
-D2LUA_OV_CHECK("D2Common.Units.UnitFinds.UNITFINDS_FindCullRange", ::D2Common::Units::UnitFinds::d2lua_ov_6810, "np");
+D2LUA_OV_CHECK("D2Common.Units.UnitFinds.AreUnitsInNeighboredRooms", ::D2Common::Units::UnitFinds::d2lua_ov_6796, "nww");
+D2LUA_OV_CHECK("D2Common.Units.UnitFinds.FindUnitInNeighboredRooms", ::D2Common::Units::UnitFinds::d2lua_ov_6797, "wpnn");
+D2LUA_OV_CHECK("D2Common.Units.UnitFinds.CheckRoomIfNotInRange", ::D2Common::Units::UnitFinds::d2lua_ov_6798, "npnnn");
+D2LUA_OV_CHECK("D2Common.Units.UnitFinds.CheckRoomIfInRange", ::D2Common::Units::UnitFinds::d2lua_ov_6799, "npnnn");
+D2LUA_OV_CHECK("D2Common.Units.UnitFinds.GetTestedUnitsFromRoom", ::D2Common::Units::UnitFinds::d2lua_ov_6800, "npppp");
+D2LUA_OV_CHECK("D2Common.Units.UnitFinds.GetNearestTestedUnit", ::D2Common::Units::UnitFinds::d2lua_ov_6801, "wwnnnp");
+D2LUA_OV_CHECK("D2Common.Units.UnitFinds.ExpandUnitFinds", ::D2Common::Units::UnitFinds::d2lua_ov_6802, "vpw");
+D2LUA_OV_CHECK("D2Common.Units.UnitFinds.InitializeUnitFindData", ::D2Common::Units::UnitFinds::d2lua_ov_6803, "vpppnnnpp");
+D2LUA_OV_CHECK("D2Common.Units.UnitFinds.FreeUnitFindData", ::D2Common::Units::UnitFinds::d2lua_ov_6804, "vp");
+D2LUA_OV_CHECK("D2Common.Units.UnitFinds.TestUnit", ::D2Common::Units::UnitFinds::d2lua_ov_6805, "nwp");
+D2LUA_OV_CHECK("D2Common.Units.UnitFinds.UNITFINDS_FindCullRange", ::D2Common::Units::UnitFinds::d2lua_ov_6806, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6800, "D2Common.Units.UnitFinds.AreUnitsInNeighboredRooms", ::D2Common::Units::UnitFinds::d2lua_ov_6800, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6801, "D2Common.Units.UnitFinds.FindUnitInNeighboredRooms", ::D2Common::Units::UnitFinds::d2lua_ov_6801, 6, "wpnn", "D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(6802, "D2Common.Units.UnitFinds.CheckRoomIfNotInRange", ::D2Common::Units::UnitFinds::d2lua_ov_6802, 6, "npnnn", "D2RoomStrc"),
-    D2LUA_OV(6803, "D2Common.Units.UnitFinds.CheckRoomIfInRange", ::D2Common::Units::UnitFinds::d2lua_ov_6803, 6, "npnnn", "D2RoomStrc"),
-    D2LUA_OV(6804, "D2Common.Units.UnitFinds.GetTestedUnitsFromRoom", ::D2Common::Units::UnitFinds::d2lua_ov_6804, 6, "npppp", "D2RoomStrc|D2UnitStrc|UNITFINDTEST|D2UnitFindArgStrc"),
-    D2LUA_OV(6805, "D2Common.Units.UnitFinds.GetNearestTestedUnit", ::D2Common::Units::UnitFinds::d2lua_ov_6805, 6, "wwnnnp", "D2UnitStrc|D2UnitStrc|fpUnitTest"),
-    D2LUA_OV(6806, "D2Common.Units.UnitFinds.ExpandUnitFinds", ::D2Common::Units::UnitFinds::d2lua_ov_6806, 6, "vpw", "D2UnitFindDataStrc|D2UnitStrc"),
-    D2LUA_OV(6807, "D2Common.Units.UnitFinds.InitializeUnitFindData", ::D2Common::Units::UnitFinds::d2lua_ov_6807, 6, "vpppnnnpp", "D2PoolManagerStrc|D2UnitFindDataStrc|D2RoomStrc|UNITFINDTEST|D2UnitFindArgStrc"),
-    D2LUA_OV(6808, "D2Common.Units.UnitFinds.FreeUnitFindData", ::D2Common::Units::UnitFinds::d2lua_ov_6808, 6, "vp", "D2UnitFindDataStrc"),
-    D2LUA_OV(6809, "D2Common.Units.UnitFinds.TestUnit", ::D2Common::Units::UnitFinds::d2lua_ov_6809, 6, "nwp", "D2UnitStrc|D2UnitFindArgStrc"),
-    D2LUA_OV(6810, "D2Common.Units.UnitFinds.UNITFINDS_FindCullRange", ::D2Common::Units::UnitFinds::d2lua_ov_6810, 6, "np", "D2UnitFindDataStrc"),
+    D2LUA_OV(6796, "D2Common.Units.UnitFinds.AreUnitsInNeighboredRooms", ::D2Common::Units::UnitFinds::d2lua_ov_6796, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6797, "D2Common.Units.UnitFinds.FindUnitInNeighboredRooms", ::D2Common::Units::UnitFinds::d2lua_ov_6797, 6, "wpnn", "D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(6798, "D2Common.Units.UnitFinds.CheckRoomIfNotInRange", ::D2Common::Units::UnitFinds::d2lua_ov_6798, 6, "npnnn", "D2RoomStrc"),
+    D2LUA_OV(6799, "D2Common.Units.UnitFinds.CheckRoomIfInRange", ::D2Common::Units::UnitFinds::d2lua_ov_6799, 6, "npnnn", "D2RoomStrc"),
+    D2LUA_OV(6800, "D2Common.Units.UnitFinds.GetTestedUnitsFromRoom", ::D2Common::Units::UnitFinds::d2lua_ov_6800, 6, "npppp", "D2RoomStrc|D2UnitStrc|UNITFINDTEST|D2UnitFindArgStrc"),
+    D2LUA_OV(6801, "D2Common.Units.UnitFinds.GetNearestTestedUnit", ::D2Common::Units::UnitFinds::d2lua_ov_6801, 6, "wwnnnp", "D2UnitStrc|D2UnitStrc|fpUnitTest"),
+    D2LUA_OV(6802, "D2Common.Units.UnitFinds.ExpandUnitFinds", ::D2Common::Units::UnitFinds::d2lua_ov_6802, 6, "vpw", "D2UnitFindDataStrc|D2UnitStrc"),
+    D2LUA_OV(6803, "D2Common.Units.UnitFinds.InitializeUnitFindData", ::D2Common::Units::UnitFinds::d2lua_ov_6803, 6, "vpppnnnpp", "D2PoolManagerStrc|D2UnitFindDataStrc|D2RoomStrc|UNITFINDTEST|D2UnitFindArgStrc"),
+    D2LUA_OV(6804, "D2Common.Units.UnitFinds.FreeUnitFindData", ::D2Common::Units::UnitFinds::d2lua_ov_6804, 6, "vp", "D2UnitFindDataStrc"),
+    D2LUA_OV(6805, "D2Common.Units.UnitFinds.TestUnit", ::D2Common::Units::UnitFinds::d2lua_ov_6805, 6, "nwp", "D2UnitStrc|D2UnitFindArgStrc"),
+    D2LUA_OV(6806, "D2Common.Units.UnitFinds.UNITFINDS_FindCullRange", ::D2Common::Units::UnitFinds::d2lua_ov_6806, 6, "np", "D2UnitFindDataStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Units_UnitFinds = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -62,10 +62,7 @@ void __stdcall IGNORELIST_Initialize_Unref_0060ac50() {
 
 // 1.14d mac: 00197904
 void __stdcall IGNORELIST_Shutdown() {
-    if (gpIgnoreList) {
-      vc8_thiscall(gpIgnoreList->_vfptr->ScalarDeletingDestructor)(gpIgnoreList, 1);
-    }
-
+    delete gpIgnoreList;
     gpIgnoreList = 0;
 }
 
@@ -523,14 +520,12 @@ template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<Strin
 }
 
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
 
 // 1.14d mac: 00198a88
-void __fastcall ClearAccountMappings(::IgnoreList * pThis, int) {
-    pThis->tAccountMappings.InternalClear(0);
+void IgnoreList::ClearAccountMappings() {
+    this->tAccountMappings.InternalClear(0);
 }
 
-}}}} // namespace D2Common::Chat::Ignorelist::IgnoreList
 
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(char * szKey) {
     char* pszText = szKey;
@@ -720,11 +715,10 @@ template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<Mappi
 }
 
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
 
 // 1.14d mac: 00198aaa
-int32_t __fastcall GetMappedValue(::IgnoreList * pThis, int, char * szKey, char * szOut, int32_t nOutSize) {
-    ::MappingEntryNode* pEntry = pThis->tAccountMappings.Ptr(szKey);
+int32_t IgnoreList::GetMappedValue(char * szKey, char * szOut, int32_t nOutSize) {
+    ::MappingEntryNode* pEntry = this->tAccountMappings.Ptr(szKey);
     if (pEntry) {
       Storm::Source::SSTR::SStrCopy(szOut, pEntry->szMappedValue, nOutSize);
       return 1;
@@ -733,7 +727,6 @@ int32_t __fastcall GetMappedValue(::IgnoreList * pThis, int, char * szKey, char 
     return 0;
 }
 
-}}}} // namespace D2Common::Chat::Ignorelist::IgnoreList
 
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(char * szKey) {
     char* pszText = szKey;
@@ -871,23 +864,22 @@ template<> void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::R
 }
 
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
 
 // 1.14d mac: 00198250
-int32_t __fastcall RemoveByPattern(::IgnoreList * pThis, int, char * szPattern) {
+int32_t IgnoreList::RemoveByPattern(char * szPattern) {
     int _bIsEnabled;
     bool bIsEnabled;
     if (szPattern && *szPattern != '\0') {
       ::StringEntryNode* pEntry;
-      _bIsEnabled = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+      _bIsEnabled = this->GetPersistentSetting();
       if (_bIsEnabled) {
         char szParsed[256] = "";
-        vc8_thiscall(IGNORELIST_ParsePattern)(pThis, szPattern, szParsed, 0x100);
+        vc8_thiscall(D2Common::Chat::Ignorelist::IGNORELIST_ParsePattern)(this, szPattern, szParsed, 0x100);
         if (szParsed[0] != '\0') {
-          pEntry = pThis->tIgnoredPatterns.Ptr(szParsed);
+          pEntry = this->tIgnoredPatterns.Ptr(szParsed);
           if (pEntry) {
-            pThis->tIgnoredPatterns.Unlink(pEntry);
-            vc8_thiscall(IgnoreList::SaveToFile)(pThis);
+            this->tIgnoredPatterns.Unlink(pEntry);
+            vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::SaveToFile)(this);
             return 1;
           }
         }
@@ -897,21 +889,22 @@ int32_t __fastcall RemoveByPattern(::IgnoreList * pThis, int, char * szPattern) 
     return 0;
 }
 
+
 // 1.14d mac: 001988d2
-int32_t __fastcall RemoveByAccountName(::IgnoreList * pThis, int, char * szAccountName) {
+int32_t IgnoreList::RemoveByAccountName(char * szAccountName) {
     int _bIsEnabled;
     bool bIsEnabled;
     if (!(szAccountName && *szAccountName != '\0')) {
       return 0;
     }
 
-    _bIsEnabled = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+    _bIsEnabled = this->GetPersistentSetting();
     if (_bIsEnabled) {
       ::StringEntryNode* pEntry;
-      pEntry = pThis->tIgnoredAccounts.Ptr(szAccountName);
+      pEntry = this->tIgnoredAccounts.Ptr(szAccountName);
       if (pEntry) {
-        pThis->tIgnoredAccounts.Unlink(pEntry);
-        vc8_thiscall(IgnoreList::SaveToFile)(pThis);
+        this->tIgnoredAccounts.Unlink(pEntry);
+        vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::SaveToFile)(this);
         return 1;
       }
 
@@ -921,9 +914,10 @@ int32_t __fastcall RemoveByAccountName(::IgnoreList * pThis, int, char * szAccou
     return 0;
 }
 
+
 // Returns whether the account name is on the ignore list. It tail-calls Fog::Debug::GuardStack, which returns its argument, so the result is already in EAX; typed void the reconstruction dropped every return value and callers tested an unassigned local.
 // 1.14d mac: 0019892c
-int32_t __fastcall CheckAccountNameIgnored(::IgnoreList * pThis, int, char * szAccountName) {
+int32_t IgnoreList::CheckAccountNameIgnored(char * szAccountName) {
     int _bIsEnabled;
     bool bIsEnabled;
     ::StringEntryNode* pCurEntry;
@@ -932,13 +926,13 @@ int32_t __fastcall CheckAccountNameIgnored(::IgnoreList * pThis, int, char * szA
     intptr_t nFirstLink;
     if (szAccountName && *szAccountName != '\0') {
       char* pcMatch;
-      _bIsEnabled = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+      _bIsEnabled = this->GetPersistentSetting();
       if (_bIsEnabled) {
-        pCurEntry = pThis->tIgnoredAccounts.Ptr(szAccountName);
+        pCurEntry = this->tIgnoredAccounts.Ptr(szAccountName);
         if (!pCurEntry) {
           Storm::Source::SSTR::SStrCopy(szAccountLower, szAccountName, 0x7fffffff);
           Storm::Source::SSTR::SStrLower(szAccountLower);
-          nFirstLink = pThis->tIgnoredAccounts.tFullList.m_terminator.m_next;
+          nFirstLink = this->tIgnoredAccounts.tFullList.m_terminator.m_next;
           pCurEntry = (::StringEntryNode*)(nFirstLink <= 0 ? 0 : nFirstLink);
           while (true) {
             if ((intptr_t)pCurEntry <= 0) {
@@ -952,7 +946,7 @@ int32_t __fastcall CheckAccountNameIgnored(::IgnoreList * pThis, int, char * szA
               break;
             }
 
-            pCurEntry = pThis->tIgnoredAccounts.Next(pCurEntry);
+            pCurEntry = this->tIgnoredAccounts.Next(pCurEntry);
           }
         }
 
@@ -963,6 +957,9 @@ int32_t __fastcall CheckAccountNameIgnored(::IgnoreList * pThis, int, char * szA
     return 0;
 }
 
+namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
+
+
 int32_t __fastcall CheckCharNameIgnored(::IgnoreList * pThis, int, char * szCharName) {
     int _bIsEnabled;
     bool bIsEnabled;
@@ -970,7 +967,7 @@ int32_t __fastcall CheckCharNameIgnored(::IgnoreList * pThis, int, char * szChar
       return 0;
     }
 
-    _bIsEnabled = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+    _bIsEnabled = pThis->GetPersistentSetting();
     if (_bIsEnabled) {
       ::StringEntryNode* pEntry;
       pEntry = pThis->tIgnoredPatterns.Ptr(szCharName);
@@ -1296,35 +1293,34 @@ template<> __declspec(noinline) inline void TSHashTable<StringEntryNode, HASHKEY
 }
 
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
 
 // Returns whether the player name is on the ignore list. Tail-calls Fog::Debug::GuardStack, which returns its argument, so the result is already in EAX; typed void the reconstruction dropped it.
 // 1.14d mac: 001984e8
-int32_t __fastcall CheckIgnored(::IgnoreList * pThis, int, char * szPlayerName) {
+int32_t IgnoreList::CheckIgnored(char * szPlayerName) {
     int32_t _bIsEnabled;
     bool bIsEnabled;
     bool bFound;
     if (!(!szPlayerName || *szPlayerName == '\0')) {
-      _bIsEnabled = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+      _bIsEnabled = this->GetPersistentSetting();
       if (_bIsEnabled) {
         char szSuffix[256] = "";
         char szPrefix[256] = "";
-        vc8_thiscall(IGNORELIST_ExtractPrefix)(pThis, szPlayerName, szPrefix, 0x100);
-        vc8_thiscall(pThis->_vfptr->GetMappedValue)(pThis, szPrefix, szSuffix, 0x100);
+        vc8_thiscall(D2Common::Chat::Ignorelist::IGNORELIST_ExtractPrefix)(this, szPlayerName, szPrefix, 0x100);
+        this->GetMappedValue(szPrefix, szSuffix, 0x100);
         if (szSuffix[0] == '\0') {
-          vc8_thiscall(IGNORELIST_ExtractSuffix)(pThis, szPlayerName, szSuffix, 0x100);
+          vc8_thiscall(D2Common::Chat::Ignorelist::IGNORELIST_ExtractSuffix)(this, szPlayerName, szSuffix, 0x100);
           if (szSuffix[0] != '\0') {
             goto check_alternate_name;
           }
         } else {
           check_alternate_name:
-          _bIsEnabled = vc8_thiscall(CheckCharNameIgnored)(pThis, szSuffix);
+          _bIsEnabled = vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::CheckCharNameIgnored)(this, szSuffix);
           if (_bIsEnabled) {
             return 1;
           }
         }
         if (szPrefix[0] != '\0') {
-          _bIsEnabled = vc8_thiscall(CheckCharNameIgnored)(pThis, szPrefix);
+          _bIsEnabled = vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::CheckCharNameIgnored)(this, szPrefix);
           if (_bIsEnabled) {
             return 1;
           }
@@ -1335,7 +1331,6 @@ int32_t __fastcall CheckIgnored(::IgnoreList * pThis, int, char * szPlayerName) 
     return 0;
 }
 
-}}}} // namespace D2Common::Chat::Ignorelist::IgnoreList
 
 template<> TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* TSHashTable<StringEntryNode, HASHKEY_STRI>::Constructor() {
     this->pVtable = (TSHashTable<::StringEntryNode, ::HASHKEY_STRI>::Vtable*)(void*)TSHashTable<::StringEntryNode, ::HASHKEY_STRI>::vftable;
@@ -1682,50 +1677,7 @@ template<> __declspec(noinline) inline void TSHashTable<MappingEntryNode, HASHKE
 }
 
 
-// IgnoreList as the class it is: ChatIgnoreList's interface, then three TSHashTable members with
-// real constructors and destructors. The members are destroyed after the body and in reverse, so VC8
-// gives the constructor and destructor the C++ EH frames the original has. The interface is a
-// vtable pointer the derived constructor hands its base, so it is stored before the members are
-// built, as the compiler stores a real vfptr. Same layout as ::IgnoreList, which the rest of the
-// game uses.
-template<class T>
-struct IgnoreHashTable : TSHashTable<T, HASHKEY_STRI> {
-    IgnoreHashTable() {
-      this->Constructor();
-    }
-
-    ~IgnoreHashTable() {
-      this->Destructor();
-    }
-};
-
-struct ChatIgnoreListBase {
-    IgnoreListVtable* _vfptr;
-
-    explicit ChatIgnoreListBase(void** ppVtable) {
-      _vfptr = (IgnoreListVtable*)(void*)ppVtable;
-    }
-
-    ~ChatIgnoreListBase() {
-      _vfptr = (IgnoreListVtable*)(void*)D2Common::Chat::Ignorelist::ChatIgnoreList::vftable;
-    }
-};
-
-struct IgnoreListImpl : ChatIgnoreListBase {
-    IgnoreHashTable<::StringEntryNode> tIgnoredPatterns;
-    IgnoreHashTable<::StringEntryNode> tIgnoredAccounts;
-    IgnoreHashTable<::MappingEntryNode> tAccountMappings;
-    FILE* pAppendFile;
-    char szIgnoreFilePath[260];
-    int32_t nPersistentIgnore;
-
-    IgnoreListImpl();
-    ~IgnoreListImpl();
-};
-static_assert(sizeof(void*) != 4 || sizeof(IgnoreListImpl) == sizeof(::IgnoreList), "IgnoreListImpl is ::IgnoreList");
-
-IgnoreListImpl::~IgnoreListImpl() {
-    _vfptr = (IgnoreListVtable*)(void*)D2Common::Chat::Ignorelist::IgnoreList::vftable;
+IgnoreList::~IgnoreList() {
     tIgnoredPatterns.InternalClear(0);
     tAccountMappings.InternalClear(0);
 }
@@ -1854,18 +1806,6 @@ template<> __declspec(noinline) inline int32_t TSHashTable<MappingEntryNode, HAS
 }
 
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
-
-::IgnoreList * __fastcall ScalarDeletingDestructor(::IgnoreList * pThis, int, uint32_t nFlags) {
-    ((IgnoreListImpl*)pThis)->~IgnoreListImpl();
-    if (nFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
-}
-
-}}}} // namespace D2Common::Chat::Ignorelist::IgnoreList
 
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags) {
     char* pszText = szKey;
@@ -1933,23 +1873,22 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New
 }
 
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
 
 // Adds a name pattern to the ignore list and returns the result. Tail-calls Fog::Debug::GuardStack, which returns its argument, so the value is already in EAX; typed void the reconstruction dropped it.
 // 1.14d mac: 00197ebc
-int32_t __fastcall AddByPattern(::IgnoreList * pThis, int, char * szPattern) {
+int32_t IgnoreList::AddByPattern(char * szPattern) {
     ::StringEntryNode* pExistingEntry;
     if (szPattern && *szPattern != '\0') {
       int32_t bCanAdd;
-      bCanAdd = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+      bCanAdd = this->GetPersistentSetting();
       if (bCanAdd) {
         char szParsedPattern[256] = "";
-        vc8_thiscall(IGNORELIST_ParsePattern)(pThis, szPattern, szParsedPattern, 0x100);
+        vc8_thiscall(D2Common::Chat::Ignorelist::IGNORELIST_ParsePattern)(this, szPattern, szParsedPattern, 0x100);
         if (szParsedPattern[0] != '\0') {
-          pExistingEntry = pThis->tIgnoredPatterns.Ptr(szParsedPattern);
+          pExistingEntry = this->tIgnoredPatterns.Ptr(szParsedPattern);
           if (!pExistingEntry) {
-            pThis->tIgnoredPatterns.New(szParsedPattern, 0, 0);
-            vc8_thiscall(AppendLineToFile)(pThis, szParsedPattern);
+            this->tIgnoredPatterns.New(szParsedPattern, 0, 0);
+            vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::AppendLineToFile)(this, szParsedPattern);
           }
 
           return 1;
@@ -1960,22 +1899,23 @@ int32_t __fastcall AddByPattern(::IgnoreList * pThis, int, char * szPattern) {
     return 0;
 }
 
+
 // Adds an account name to the ignore list and returns the result. Tail-calls Fog::Debug::GuardStack, which returns its argument, so the value is already in EAX; typed void the reconstruction dropped it.
 // 1.14d mac: 00198768
-int32_t __fastcall AddByAccountName(::IgnoreList * pThis, int, char * szAccountName) {
+int32_t IgnoreList::AddByAccountName(char * szAccountName) {
     ::StringEntryNode* pExistingEntry;
     char cIgnorePrefix[256];
     if (szAccountName && *szAccountName != '\0') {
       int32_t bCanAdd;
-      bCanAdd = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+      bCanAdd = this->GetPersistentSetting();
       if (bCanAdd && *szAccountName != '\0') {
-        pExistingEntry = pThis->tIgnoredAccounts.Ptr(szAccountName);
+        pExistingEntry = this->tIgnoredAccounts.Ptr(szAccountName);
         if (!pExistingEntry) {
-          pThis->tIgnoredAccounts.New(szAccountName, 0, 0);
+          this->tIgnoredAccounts.New(szAccountName, 0, 0);
           memset(cIgnorePrefix + 1, 0, sizeof(cIgnorePrefix) - sizeof(cIgnorePrefix[0]));
           cIgnorePrefix[0] = '!';
           Storm::Source::SSTR::SStrPack(cIgnorePrefix, szAccountName, 0x100);
-          vc8_thiscall(AppendLineToFile)(pThis, cIgnorePrefix);
+          vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::AppendLineToFile)(this, cIgnorePrefix);
         }
 
         return 1;
@@ -1984,6 +1924,9 @@ int32_t __fastcall AddByAccountName(::IgnoreList * pThis, int, char * szAccountN
 
     return 0;
 }
+
+namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
+
 
 // 1.14d mac: 00197bdc
 void __fastcall LoadFromFile(::IgnoreList * pThis, int) {
@@ -2050,7 +1993,7 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New
 }
 
 
-IgnoreListImpl::IgnoreListImpl() : ChatIgnoreListBase(D2Common::Chat::Ignorelist::IgnoreList::vftable) {
+IgnoreList::IgnoreList() {
     char szExePath[260];
     pAppendFile = 0;
     nPersistentIgnore = 1;
@@ -2066,14 +2009,13 @@ IgnoreListImpl::IgnoreListImpl() : ChatIgnoreListBase(D2Common::Chat::Ignorelist
     int32_t nPersistent = 1;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Persistent Ignore", 0, &nPersistent);
     nPersistentIgnore = nPersistent;
-    vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::LoadFromFile)((::IgnoreList*)this);
+    vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::LoadFromFile)(this);
 }
 
-namespace D2Common { namespace Chat { namespace Ignorelist {
 
 // @sourcefile .\Chat\Ignorelist.cpp
 // 1.14d mac: 00198af0
-BOOL __fastcall AddAccountMapping(::IgnoreList * pThis, int, char * szRaw, int32_t nRawLen) {
+BOOL IgnoreList::AddAccountMapping(char * szRaw, int32_t nRawLen) {
     int32_t bIsOnline;
     ::MappingEntryNode* pNameEntry;
     char* pszPatternDup;
@@ -2083,7 +2025,7 @@ BOOL __fastcall AddAccountMapping(::IgnoreList * pThis, int, char * szRaw, int32
     char szCharName[256];
     char szAccountName[256];
     if (szRaw && *szRaw != '\0') {
-      bIsOnline = vc8_thiscall(pThis->_vfptr->GetPersistentSetting)(pThis);
+      bIsOnline = this->GetPersistentSetting();
       if (bIsOnline) {
         Storm::Source::SMem::SMemZero(szCharName, sizeof(szCharName));
         Storm::Source::SMem::SMemZero(szAccountName, sizeof(szAccountName));
@@ -2101,9 +2043,9 @@ BOOL __fastcall AddAccountMapping(::IgnoreList * pThis, int, char * szRaw, int32
           }
         }
         if (szAccountName[0] != '\0' && szCharName[0] != '\0') {
-          pNameEntry = pThis->tAccountMappings.Ptr(szAccountName);
+          pNameEntry = this->tAccountMappings.Ptr(szAccountName);
           if (!pNameEntry) {
-            pNameEntry = pThis->tAccountMappings.New(szAccountName, 0, 0);
+            pNameEntry = this->tAccountMappings.New(szAccountName, 0, 0);
           }
           if (pNameEntry->szMappedValue) {
             Storm::Source::SMem::SMemFree(pNameEntry->szMappedValue, ".\\Chat\\Ignorelist.cpp", 0x142, 0);
@@ -2123,6 +2065,9 @@ BOOL __fastcall AddAccountMapping(::IgnoreList * pThis, int, char * szRaw, int32
     return FALSE;
 }
 
+namespace D2Common { namespace Chat { namespace Ignorelist {
+
+
 
 
 
@@ -2133,7 +2078,7 @@ BOOL __fastcall AddAccountMapping(::IgnoreList * pThis, int, char * szRaw, int32
 // @sourcefile .\Chat\Ignorelist.cpp
 // 1.14d mac: 0019784c
 void __stdcall MISC_InitIgnorelist() {
-    gpIgnoreList = (::IgnoreList*)new (Storm::Source::SMem::SMemAlloc(sizeof(IgnoreListImpl), ".\\Chat\\Ignorelist.cpp", 0x41, 0)) IgnoreListImpl;
+    gpIgnoreList = ::new (Storm::Source::SMem::SMemAlloc(sizeof(::IgnoreList), ".\\Chat\\Ignorelist.cpp", 0x41, 0)) ::IgnoreList;
 }
 
 // Lazy accessor - returns ppIgnoreListVTable, and only when that global is null
@@ -2145,7 +2090,7 @@ void __stdcall MISC_InitIgnorelist() {
 // 1.14d mac: 001978a3
 ::IgnoreList * __stdcall MISC_GetIgnorelist() {
     if (!gpIgnoreList) {
-      gpIgnoreList = (::IgnoreList*)new (Storm::Source::SMem::SMemAlloc(sizeof(IgnoreListImpl), ".\\Chat\\Ignorelist.cpp", 0x48, 0)) IgnoreListImpl;
+      gpIgnoreList = ::new (Storm::Source::SMem::SMemAlloc(sizeof(::IgnoreList), ".\\Chat\\Ignorelist.cpp", 0x48, 0)) ::IgnoreList;
     }
 
     return gpIgnoreList;

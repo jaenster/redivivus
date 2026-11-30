@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1400 records, arm64: 1373 records; none on any other target.
+// i686: 1397 records, arm64: 1370 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -1817,23 +1817,6 @@ static const char kPart1[] =
     "struct ChatCommandProcessor_Slotm990_At208 sMsgBuffer2;\n"
     "struct ChatCommandProcessor_Slotm990_At30c sCommandParam;\n"
     "};\n"
-    "struct ChatIgnoreList {\n"
-    "struct ChatIgnoreListVtable *_vfptr;\n"
-    "};\n"
-    "struct ChatIgnoreListVtable {\n"
-    "void *AddByPattern;\n"
-    "void *RemoveByPattern;\n"
-    "void *CheckIgnored;\n"
-    "void *AddByAccountName;\n"
-    "void *RemoveByAccountName;\n"
-    "void *CheckAccountNameIgnored;\n"
-    "void *AddAccountMapping;\n"
-    "void *GetMappedValue;\n"
-    "void *GetPersistentSetting;\n"
-    "void *SavePersistentSetting;\n"
-    "void *ClearAccountMappings;\n"
-    "void *ScalarDeletingDestructor;\n"
-    "};\n"
     "union CreateItemIronGolemItem_Slotm10 {\n"
     "struct D2UnitStrc *pCreatedItem;\n"
     "int nSocketIdx;\n"
@@ -3593,9 +3576,6 @@ static const char kPart1[] =
     "struct D2ParsedDifficultyTreasureClassStrc {\n"
     "struct D2ParsedActTreasureClassStrc Difficulty[3];\n"
     "};\n"
-    ""
-    ;
-static const char kPart2[] =
     "struct __attribute__((packed)) D2DataTableTxtStrc {\n"
     "struct D2PlayerClassTxt *pTxtPlayerClass;\n"
     "struct D2TxtLinkStrc *pTxtPlayerClassLink;\n"
@@ -3788,6 +3768,9 @@ static const char kPart2[] =
     "uint32_t nTag;\n"
     "uint32_t nFinalDc6Size;\n"
     "};\n"
+    ""
+    ;
+static const char kPart2[] =
     "struct D2DebugModuleInfo {\n"
     "uint32_t pBase;\n"
     "uint32_t dwField04;\n"
@@ -30089,20 +30072,6 @@ static const char kPart12[] =
     "int32_t nAdjReqDexValue;\n"
     "struct D2SetItemsTxt **ppSetItemsTxtEntry;\n"
     "};\n"
-    "struct IgnoreListVtable {\n"
-    "void *AddByPattern;\n"
-    "void *RemoveByPattern;\n"
-    "void *CheckIgnored;\n"
-    "void *AddByAccountName;\n"
-    "void *RemoveByAccountName;\n"
-    "void *CheckAccountNameIgnored;\n"
-    "void *AddAccountMapping;\n"
-    "void *GetMappedValue;\n"
-    "void *GetPersistentSetting;\n"
-    "void *SavePersistentSetting;\n"
-    "void *ClearAccountMappings;\n"
-    "void *ScalarDeletingDestructor;\n"
-    "};\n"
     "struct Item {\n"
     "uint8_t __empty;\n"
     "};\n"
@@ -31168,7 +31137,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1400;
+static const int kRecords = 1397;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -32929,23 +32898,6 @@ static const char kPart1[] =
     "uint16_t wszMsgBuffer1[520];\n"
     "struct ChatCommandProcessor_Slotm990_At208 sMsgBuffer2;\n"
     "struct ChatCommandProcessor_Slotm990_At30c sCommandParam;\n"
-    "};\n"
-    "struct ChatIgnoreList {\n"
-    "struct ChatIgnoreListVtable *_vfptr;\n"
-    "};\n"
-    "struct ChatIgnoreListVtable {\n"
-    "void *AddByPattern;\n"
-    "void *RemoveByPattern;\n"
-    "void *CheckIgnored;\n"
-    "void *AddByAccountName;\n"
-    "void *RemoveByAccountName;\n"
-    "void *CheckAccountNameIgnored;\n"
-    "void *AddAccountMapping;\n"
-    "void *GetMappedValue;\n"
-    "void *GetPersistentSetting;\n"
-    "void *SavePersistentSetting;\n"
-    "void *ClearAccountMappings;\n"
-    "void *ScalarDeletingDestructor;\n"
     "};\n"
     "union CreateItemIronGolemItem_Slotm10 {\n"
     "struct D2UnitStrc *pCreatedItem;\n"
@@ -34715,9 +34667,6 @@ static const char kPart1[] =
     "struct D2ParsedDifficultyTreasureClassStrc {\n"
     "struct D2ParsedActTreasureClassStrc Difficulty[3];\n"
     "};\n"
-    ""
-    ;
-static const char kPart2[] =
     "struct __attribute__((packed)) D2DataTableTxtStrc {\n"
     "struct D2PlayerClassTxt *pTxtPlayerClass;\n"
     "struct D2TxtLinkStrc *pTxtPlayerClassLink;\n"
@@ -34902,6 +34851,9 @@ static const char kPart2[] =
     "int nRoomDataFreeGenerationA;\n"
     "int nRoomDataGenerationA;\n"
     "};\n"
+    ""
+    ;
+static const char kPart2[] =
     "struct __attribute__((packed)) D2DccFileHeaderStrc {\n"
     "char nSignature;\n"
     "uint8_t nVersion;\n"
@@ -60568,20 +60520,6 @@ static const char kPart11[] =
     "int32_t nAdjReqDexValue;\n"
     "struct D2SetItemsTxt **ppSetItemsTxtEntry;\n"
     "};\n"
-    "struct IgnoreListVtable {\n"
-    "void *AddByPattern;\n"
-    "void *RemoveByPattern;\n"
-    "void *CheckIgnored;\n"
-    "void *AddByAccountName;\n"
-    "void *RemoveByAccountName;\n"
-    "void *CheckAccountNameIgnored;\n"
-    "void *AddAccountMapping;\n"
-    "void *GetMappedValue;\n"
-    "void *GetPersistentSetting;\n"
-    "void *SavePersistentSetting;\n"
-    "void *ClearAccountMappings;\n"
-    "void *ScalarDeletingDestructor;\n"
-    "};\n"
     "struct Item {\n"
     "uint8_t __empty;\n"
     "};\n"
@@ -60844,9 +60782,6 @@ static const char kPart11[] =
     "int32_t nTraceFlags;\n"
     "DWORD dwThreadId;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "union SFILE_CheckAudioStreams_Slotmc {\n"
     "void *pChunkBuffer;\n"
     "int32_t nRequestOrdinal;\n"
@@ -60859,6 +60794,9 @@ static const char kPart12[] =
     "DWORD nBufferedBytes;\n"
     "char *pszArchivePath;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct __attribute__((packed)) SID_C2S_AuthAccountChangeProof {\n"
     "uint8_t aClientProofM1[20];\n"
     "struct D2SrpSaltVerifierStrc sNewSaltVerifier;\n"
@@ -61626,7 +61564,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1373;
+static const int kRecords = 1370;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

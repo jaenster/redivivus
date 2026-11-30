@@ -112,14 +112,6 @@ extern int gpsPresetObjectTable[750];
 namespace D2Common { namespace Chat { namespace Ignorelist {
 extern char s___AV__TSExplicitList_UMappingEnt_007436ac[56];
 }}} // namespace D2Common::Chat::Ignorelist
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace ChatIgnoreList {
-// const ChatIgnoreList::vftable
-extern void * vftable[12];
-}}}} // namespace D2Common::Chat::Ignorelist::ChatIgnoreList
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
-// const IgnoreList::vftable
-extern void * vftable[12];
-}}}} // namespace D2Common::Chat::Ignorelist::IgnoreList
 namespace D2Common { namespace Chat { namespace Ignorelist { namespace MappingEntryNode {
 extern char s___AUMappingEntryNode___0074362c[24];
 }}}} // namespace D2Common::Chat::Ignorelist::MappingEntryNode

@@ -561,7 +561,7 @@ uint32_t __fastcall thunk_NET_SID_CLIENT_Send(uint8_t nPacketId, char * szText) 
 // 1.14d mac: 00056dc6
 int __stdcall NET_SID_CLIENT_Send_0x1F_LeaveGame() {
     ::IgnoreList* ppIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-    vc8_thiscall(ppIgnoreList->_vfptr->ClearAccountMappings)(ppIgnoreList);
+    ppIgnoreList->ClearAccountMappings();
     NET_SID_CLIENT_Send(0x1f, nullptr, 0);
     return 1;
 }
