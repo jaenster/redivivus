@@ -6609,11 +6609,11 @@ start	end	name	tu	symbol	method	detail
 0051abf0	0051ac16	Bnclient::BnSend::NET_SID_CLIENT_Send_0x40_QueryRealms2	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x40_QueryRealms2@BnSend@Bnclient@@YGPAXXZ	sourcemap	sourcemap BnSend.cpp.map
 0051ac20	0051ac46	Bnclient::BnSend::BNSEND_FreeChannelListData	Source/Bnclient/BnSend	?BNSEND_FreeChannelListData@BnSend@Bnclient@@YGXXZ	sourcemap	sourcemap BnSend.cpp.map
 0051ac50	0051ac93	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0B_GetChannelList	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x0B_GetChannelList@BnSend@Bnclient@@YIPADH@Z	sourcemap	sourcemap BnSend.cpp.map
-0051aca0	0051ad66	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0C_JoinChannel	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x0C_JoinChannel@BnSend@Bnclient@@YIXPADHH@Z	sourcemap	sourcemap BnSend.cpp.map
+0051aca0	0051ad66	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0C_JoinChannel	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x0C_JoinChannel@BnSend@Bnclient@@YIHPADHH@Z	sourcemap	sourcemap BnSend.cpp.map
 0051ad70	0051ae05	Bnclient::BnSend::BNSEND_EncodePacketEscape	Source/Bnclient/BnSend	?BNSEND_EncodePacketEscape@BnSend@Bnclient@@YIHPADI@Z	sourcemap	sourcemap BnSend.cpp.map
 0051ae10	0051af1d	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0B_GetChannelList_0x0A_EnterChat	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x0B_GetChannelList_0x0A_EnterChat@BnSend@Bnclient@@YIHPAD00@Z	sourcemap	sourcemap BnSend.cpp.map
 0051af20	0051af35	Bnclient::BnSend::NET_SID_CLIENT_Send_0x10_LeaveChat	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x10_LeaveChat@BnSend@Bnclient@@YIIXZ	sourcemap	sourcemap BnSend.cpp.map
-0051af40	0051b008	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0E_ChatCommand	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x0E_ChatCommand@BnSend@Bnclient@@YIXPAE@Z	sourcemap	sourcemap BnSend.cpp.map
+0051af40	0051b008	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0E_ChatCommand	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x0E_ChatCommand@BnSend@Bnclient@@YIHPAE@Z	sourcemap	sourcemap BnSend.cpp.map
 0051b010	0051b05d	Bnclient::BnSend::NET_SID_CLIENT_Send_0x15_CheckAd	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x15_CheckAd@BnSend@Bnclient@@YGHXZ	sourcemap	sourcemap BnSend.cpp.map
 0051b060	0051b0d1	Bnclient::BnSend::NET_SID_CLIENT_Send_0x21_DisplayAd	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x21_DisplayAd@BnSend@Bnclient@@YIHPADPAX@Z	sourcemap	sourcemap BnSend.cpp.map
 0051b0e0	0051b1ae	Bnclient::BnSend::NET_SID_CLIENT_Send_0x1C_StartAdVex3	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x1C_StartAdVex3@BnSend@Bnclient@@YIHPAD00H@Z	sourcemap	sourcemap BnSend.cpp.map

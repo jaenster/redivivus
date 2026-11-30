@@ -368,35 +368,29 @@ char * __fastcall NET_SID_CLIENT_Send_0x0B_GetChannelList(int32_t bIsExpansionCh
     return g_pBNetChannelListData;
 }
 
-// 1.14d mac: 000568b4
-void __fastcall NET_SID_CLIENT_Send_0x0C_JoinChannel(char * szText, int32_t bForceJoin, int32_t nJoinType) {
-    // Frame -268..-8 is ONE object: a call writes 260 literal bytes starting at &dwJoinFlags.
-    // Separate locals let the compiler reorder them, and the write would run off the frame.
-    struct __frame0_t {
-      uint32_t dwJoinFlags;
-      char szChannelBuf[256];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 260, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    BOOL bIsExpansion;
-    char cChannelCh;
-    memset(&__frame0.dwJoinFlags, 0, 0x104);
-    if (!szText || *szText == '\0') {
-      __frame0.dwJoinFlags = 1;
-      bIsExpansion = BnSend::D2CheckExpansionGame();
-      if (bIsExpansion && !nJoinType) {
-        __frame0.dwJoinFlags |= 4;
-      }
+// SID_JOINCHANNEL (0x0C): the join flags, then the channel name.
+struct D2SidJoinChannelPacketStrc {
+    uint32_t dwJoinFlags;
+    char szChannel[256];
+};
 
-      szText = "Diablo II";
+// 1.14d mac: 000568b4
+BOOL __fastcall NET_SID_CLIENT_Send_0x0C_JoinChannel(char * szText, int32_t bForceJoin, int32_t nJoinType) {
+    D2SidJoinChannelPacketStrc sPacket;
+    memset(&sPacket, 0, sizeof(sPacket));
+    if (szText && *szText) {
+      sPacket.dwJoinFlags = bForceJoin ? 2 : 0;
+      Storm::Source::SSTR::SStrCopy(sPacket.szChannel, szText, sizeof(sPacket.szChannel));
     } else {
-      __frame0.dwJoinFlags = bForceJoin ? 2 : 0;
+      sPacket.dwJoinFlags = 1;
+      if (BnSend::D2CheckExpansionGame() && !nJoinType) {
+        sPacket.dwJoinFlags |= 4;
+      }
+      Storm::Source::SSTR::SStrCopy(sPacket.szChannel, "Diablo II", sizeof(sPacket.szChannel));
     }
 
-    Storm::Source::SSTR::SStrCopy(__frame0.szChannelBuf, szText, 0x100);
-    char* pszChannelCursor = __frame0.szChannelBuf;
-    pszChannelCursor = pszChannelCursor + strlen(pszChannelCursor) + 1;
-    NET_SID_CLIENT_Send(0xc, (char*)&__frame0.dwJoinFlags, (uint32_t)(uintptr_t)(pszChannelCursor + (5 - (intptr_t)(__frame0.szChannelBuf + 1))));
+    NET_SID_CLIENT_Send(0xc, (char*)&sPacket, strlen(sPacket.szChannel) + 5);
+    return TRUE;
 }
 
 BOOL __fastcall BNSEND_EncodePacketEscape(char * szText, uint32_t nByteCount) {
@@ -447,29 +441,25 @@ uint32_t __fastcall NET_SID_CLIENT_Send_0x10_LeaveChat() {
 }
 
 // 1.14d mac: 00056aa7
-void __fastcall NET_SID_CLIENT_Send_0x0E_ChatCommand(uint8_t * szChatText) {
-    uint8_t* pbScan;
-    int nUtf8Result;
-    uint32_t nUnicodeLen;
+BOOL __fastcall NET_SID_CLIENT_Send_0x0E_ChatCommand(uint8_t * szChatText) {
     uint16_t wUnicodeBuf[512];
     uint8_t szUtf8Buf[512];
-    uint8_t bCur;
-    if (szChatText) {
-      pbScan = szChatText;
-      pbScan = pbScan + strlen((char*)pbScan) + 1;
-      if (pbScan != szChatText + 1) {
-        nUnicodeLen = Storm::Source::SSTR::TRANSTBL_Latin1ToUnicode(wUnicodeBuf, szChatText, 0x1ff);
-        if (nUnicodeLen) {
-          wUnicodeBuf[nUnicodeLen] = 0;
-          nUtf8Result = Storm::Source::SSTR::SUniConvertUTF16to8(szUtf8Buf, 0x1ff, wUnicodeBuf, 0x1ff, (int*)&nUnicodeLen, nullptr);
-          if (!nUtf8Result) {
-            szUtf8Buf[nUnicodeLen] = 0;
-            NET_SID_CLIENT_Send(0xe, (char*)szUtf8Buf, nUnicodeLen);
-            return;
-          }
-        }
-      }
+    if (!szChatText || !strlen((char*)szChatText)) {
+      return FALSE;
     }
+
+    uint32_t nLength = Storm::Source::SSTR::TRANSTBL_Latin1ToUnicode(wUnicodeBuf, szChatText, 0x1ff);
+    if (!nLength) {
+      return FALSE;
+    }
+
+    wUnicodeBuf[nLength] = 0;
+    if (Storm::Source::SSTR::SUniConvertUTF16to8(szUtf8Buf, 0x1ff, wUnicodeBuf, 0x1ff, (int*)&nLength, nullptr)) {
+      return FALSE;
+    }
+
+    szUtf8Buf[nLength] = 0;
+    return NET_SID_CLIENT_Send(0xe, (char*)szUtf8Buf, nLength) >= 0;
 }
 
 // 1.14d mac: 00056b83
