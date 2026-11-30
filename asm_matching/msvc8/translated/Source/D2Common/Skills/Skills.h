@@ -325,8 +325,8 @@ struct D2MonEquipTxt {
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
     /* 0x08 */ int item[3];
-    /* 0x14 */ uint8_t loc[3];
-    /* 0x17 */ uint8_t mod[3];
+    /* 0x14 */ signed char loc[3];
+    /* 0x17 */ signed char mod[3];
     /* 0x1A */ uint8_t field_0x1a;
     /* 0x1B */ uint8_t field_0x1b;
 };

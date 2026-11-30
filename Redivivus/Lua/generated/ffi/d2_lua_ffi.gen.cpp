@@ -23428,8 +23428,8 @@ static const char kPart9[] =
     "uint8_t field_0x6;\n"
     "uint8_t field_0x7;\n"
     "int item[3];\n"
-    "uint8_t loc[3];\n"
-    "uint8_t mod[3];\n"
+    "signed char loc[3];\n"
+    "signed char mod[3];\n"
     "uint8_t field_0x1a;\n"
     "uint8_t field_0x1b;\n"
     "};\n"
@@ -25333,6 +25333,9 @@ static const char kPart9[] =
     "int nSize;\n"
     "struct D2QualityItemsTxt *pTable;\n"
     "};\n"
+    ""
+    ;
+static const char kPart10[] =
     "struct __attribute__((packed)) D2QualityItemsTxt {\n"
     "bool armor;\n"
     "bool weapon;\n"
@@ -25354,9 +25357,6 @@ static const char kPart9[] =
     "uint8_t field_0x6e;\n"
     "uint8_t field_0x6f;\n"
     "};\n"
-    ""
-    ;
-static const char kPart10[] =
     "struct D2Quest33RewardEntryStrc {\n"
     "char *szPriceList;\n"
     "int nPriceCount;\n"
@@ -54510,8 +54510,8 @@ static const char kPart9[] =
     "uint8_t field_0x6;\n"
     "uint8_t field_0x7;\n"
     "int item[3];\n"
-    "uint8_t loc[3];\n"
-    "uint8_t mod[3];\n"
+    "signed char loc[3];\n"
+    "signed char mod[3];\n"
     "uint8_t field_0x1a;\n"
     "uint8_t field_0x1b;\n"
     "};\n"
