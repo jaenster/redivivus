@@ -651,83 +651,78 @@ static void __stdcall UI_DrawHirelingNameFromUnit(D2UnitStrc * pUnit, int32_t nX
 }
 
 static BOOL __stdcall UI_DrawPartyMembersHirelingIcons(int * pnY, int * pnYOffset, int * pnX, D2UnitStrc * pUnit) {
-    D2RosterStrc* pRoster;
-    uint32_t nRosterGUID;
-    int32_t nRosterCharClass;
-    DC6* pClassIcon;
-    int nX;
-    D2GfxDataStrc sGfxData;
-    uint32_t nPlayerGUID;
-    int nIconDrawX;
-    bool bDrewAny = false;
+    BOOL bDrewAny = 0;
     uint16_t nPartyId = UNIT::CUnit::GetPlayerUnitPartyId(pUnit);
+    uint32_t nPlayerGUID;
+    uint32_t nRosterGUID;
     if (!pUnit) {
       nPlayerGUID = -1;
     } else {
       nPlayerGUID = pUnit->nUnitGUID;
     }
+
     if (nPartyId != 0xffff && !gnHireDisplayMode) {
-      uint16_t nRosterPartyId;
-      pRoster = GAME::Roster::GetNextRosterPlayer(nullptr);
-      if (pRoster) {
-        for (; pRoster; pRoster = GAME::Roster::GetNextRosterPlayer(pRoster)) {
-          nRosterPartyId = GAME::Roster::GetRosterPartyId(pRoster);
-          if (nPartyId == nRosterPartyId) {
-            nRosterGUID = GAME::Roster::GetRosterGUID(pRoster);
-            if (nRosterGUID != nPlayerGUID) {
-              nRosterCharClass = GAME::Roster::GetRosterCharType(pRoster);
-              switch (nRosterCharClass) {
-                case 0:
-                  pClassIcon = ClassIcons[0];
-                break;
-                case 1:
-                  pClassIcon = ClassIcons[1];
-                break;
-                case 4:
-                  pClassIcon = ClassIcons[2];
-                break;
-                case 3:
-                  pClassIcon = ClassIcons[3];
-                break;
-                case 2:
-                  pClassIcon = ClassIcons[4];
-                break;
-                case 6:
-                  pClassIcon = ClassIcons[5];
-                break;
-                default:
-                  continue;
-                case 5:
-                  pClassIcon = ClassIcons[6];
-                break;
-              }
-
-              if (pClassIcon) {
-                DrawHealthBar(nRosterGUID, 0, *pnX);
-                nIconDrawX = *pnY;
-                nX = *pnX;
-                UI_DrawHirelingNameFromString(GAME::Roster::GetRosterName(pRoster), nX, nIconDrawX);
-                if (*pnYOffset) {
-                  *pnY -= *pnYOffset;
-                  *pnYOffset = 0;
-                } else {
-                  *pnYOffset = 10;
-                  *pnY += 10;
-                }
-
-                memset(&sGfxData, 0, sizeof(sGfxData));
-                sGfxData.pDC6 = pClassIcon;
-                D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnX, 0x3c, -1, DRAW_TRANSPARENT, nullptr);
-                *pnX += 0x38;
-                bDrewAny = true;
-              }
-            }
-          }
+      for (D2RosterStrc* pRoster = GAME::Roster::GetNextRosterPlayer(nullptr); pRoster; pRoster = GAME::Roster::GetNextRosterPlayer(pRoster)) {
+        if (nPartyId != GAME::Roster::GetRosterPartyId(pRoster)) {
+          continue;
         }
 
-        if (bDrewAny) {
-          return 1;
+        nRosterGUID = GAME::Roster::GetRosterGUID(pRoster);
+        if (nRosterGUID == nPlayerGUID) {
+          continue;
         }
+
+        DC6* pClassIcon;
+        switch (GAME::Roster::GetRosterCharType(pRoster)) {
+          case 0:
+            pClassIcon = ClassIcons[0];
+            break;
+          case 1:
+            pClassIcon = ClassIcons[1];
+            break;
+          case 4:
+            pClassIcon = ClassIcons[2];
+            break;
+          case 3:
+            pClassIcon = ClassIcons[3];
+            break;
+          case 2:
+            pClassIcon = ClassIcons[4];
+            break;
+          case 6:
+            pClassIcon = ClassIcons[5];
+            break;
+          case 5:
+            pClassIcon = ClassIcons[6];
+            break;
+          default:
+            continue;
+        }
+
+        if (!pClassIcon) {
+          continue;
+        }
+
+        DrawHealthBar(nRosterGUID, 0, *pnX);
+        UI_DrawHirelingNameFromString(GAME::Roster::GetRosterName(pRoster), *pnX, *pnY);
+        if (*pnYOffset) {
+          *pnY -= *pnYOffset;
+          *pnYOffset = 0;
+        } else {
+          *pnYOffset = 10;
+          *pnY += 10;
+        }
+
+        D2GfxDataStrc sGfxData;
+        memset(&sGfxData, 0, sizeof(sGfxData));
+        sGfxData.pDC6 = pClassIcon;
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnX, 0x3c, -1, DRAW_TRANSPARENT, nullptr);
+        *pnX += 0x38;
+        bDrewAny = 1;
+      }
+
+      if (bDrewAny) {
+        return 1;
       }
     }
 
@@ -755,23 +750,16 @@ static BOOL __stdcall HIRELING_DrawPortraitIcon(D2UnitStrc * pUnit, int * pnYTog
 
     gnHireIconDrawX = *pnX;
     gnHireIconDrawY = *pnY;
-    if (gnHireIconHoverY && gnHireIconHoverIndex) {
-      DWORD dwNow;
-      dwNow = GetTickCount();
-      if (dwNow - gnHireIconHoverIndex >= 700) {
-        gnHireIconHoverX = 1;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnX, 0x3c, -1, DRAW_LIGHTERSOLID, nullptr);
-        *pnX += 0x38;
-        return 1;
-      }
-    }
-    if (gnHireIconHoverX) {
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnX, 0x3c, -1, DRAW_LIGHTERSOLID, nullptr);
-      *pnX += 0x38;
-      return 1;
+    if (gnHireIconHoverY && gnHireIconHoverIndex && GetTickCount() - gnHireIconHoverIndex >= 700) {
+      gnHireIconHoverX = 1;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnX, 0x3c, -1, DRAW_TRANSPARENT, nullptr);
+    if (gnHireIconHoverX) {
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnX, 0x3c, -1, DRAW_LIGHTERSOLID, nullptr);
+    } else {
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnX, 0x3c, -1, DRAW_TRANSPARENT, nullptr);
+    }
+
     *pnX += 0x38;
     return 1;
 }
