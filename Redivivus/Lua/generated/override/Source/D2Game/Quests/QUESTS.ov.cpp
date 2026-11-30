@@ -140,7 +140,7 @@ D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_SendQuestUpdateToPlayer_HaltTail", ::
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_SetStateAndBroadcast", ::D2Game::Quests::QUESTS::d2lua_ov_10317, "vpnwpn");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_SetStateFlag", ::D2Game::Quests::QUESTS::d2lua_ov_10318, "vpnpn");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_OnNpcGossip", ::D2Game::Quests::QUESTS::d2lua_ov_10319, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_ResetQuestDataForReconnect", ::D2Game::Quests::QUESTS::d2lua_ov_10320, "vnp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_ResetQuestDataForReconnect", ::D2Game::Quests::QUESTS::d2lua_ov_10320, "vpn");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.QUEST_GetQuestSpecificDataPtr", ::D2Game::Quests::QUESTS::d2lua_ov_10321, "np");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.CheckIntroductionFlagByInternalQuestId", ::D2Game::Quests::QUESTS::d2lua_ov_10322, "npn");
 D2LUA_OV_CHECK("D2Game.Quests.QUESTS.NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare", ::D2Game::Quests::QUESTS::d2lua_ov_10323, "vpp");
@@ -244,7 +244,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(10317, "D2Game.Quests.QUESTS.QUEST_SetStateAndBroadcast", ::D2Game::Quests::QUESTS::d2lua_ov_10317, 2, "vpnwpn", "D2QuestDataStrc|D2UnitStrc|fpExecuteOnUnitFunction"),
     D2LUA_OV(10318, "D2Game.Quests.QUESTS.QUEST_SetStateFlag", ::D2Game::Quests::QUESTS::d2lua_ov_10318, 2, "vpnpn", "D2QuestDataStrc|char"),
     D2LUA_OV(10319, "D2Game.Quests.QUESTS.QUEST_OnNpcGossip", ::D2Game::Quests::QUESTS::d2lua_ov_10319, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10320, "D2Game.Quests.QUESTS.QUEST_ResetQuestDataForReconnect", ::D2Game::Quests::QUESTS::d2lua_ov_10320, 2, "vnp", "SGAMEDATA"),
+    D2LUA_OV(10320, "D2Game.Quests.QUESTS.QUEST_ResetQuestDataForReconnect", ::D2Game::Quests::QUESTS::d2lua_ov_10320, 2, "vpn", "SGAMEDATA"),
     D2LUA_OV(10321, "D2Game.Quests.QUESTS.QUEST_GetQuestSpecificDataPtr", ::D2Game::Quests::QUESTS::d2lua_ov_10321, 2, "np", "SGAMEDATA"),
     D2LUA_OV(10322, "D2Game.Quests.QUESTS.CheckIntroductionFlagByInternalQuestId", ::D2Game::Quests::QUESTS::d2lua_ov_10322, 2, "npn", "SGAMEDATA"),
     D2LUA_OV(10323, "D2Game.Quests.QUESTS.NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare", ::D2Game::Quests::QUESTS::d2lua_ov_10323, 2, "vpp", "SGAMEDATA|D2ClientStrc"),

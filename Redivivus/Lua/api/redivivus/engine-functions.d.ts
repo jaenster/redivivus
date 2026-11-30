@@ -10609,7 +10609,7 @@ export interface NS_D2Game_Quests_QUESTS<T extends Tier> {
     readonly "QUEST_ProcessQuestTimers": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "QUEST_RemoveItemFromInventory": EngineFunction<(this: void, pInventory: P<T, "D2InventoryStrc"> | undefined, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pItem: U<T> | undefined) => void>;
     readonly "QUEST_RemoveQuestItemFromPlayer": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwItemCode: number) => void>;
-    readonly "QUEST_ResetQuestDataForReconnect": EngineFunction<(this: void, nQuestNoInternal: number, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "QUEST_ResetQuestDataForReconnect": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nQuestNoInternal: number) => void>;
     readonly "QUEST_SendNpcGossipPacket": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pTarget: U<T> | undefined) => void>;
     readonly "QUEST_SendNpcInfoPacket": EngineFunction<(this: void, pUnit: U<T> | undefined, pNpcUnit: U<T> | undefined, wNpcClassId: number) => void>;
     readonly "QUEST_SendQuestInfoToUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;

@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1407 records, arm64: 1370 records; none on any other target.
+// i686: 1404 records, arm64: 1367 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -1954,14 +1954,6 @@ static const char kPart1[] =
     "int32_t nTotalCount;\n"
     "int32_t nUnused20;\n"
     "int32_t nUnused24;\n"
-    "};\n"
-    "struct D2AiMinionHealScanStrc {\n"
-    "int32_t nHealRange;\n"
-    "int32_t nBuffRange;\n"
-    "int32_t nLifePctThreshold;\n"
-    "struct D2UnitStrc *pHealTarget;\n"
-    "struct D2UnitStrc *pBuffTarget;\n"
-    "int32_t nCandidateCount;\n"
     "};\n"
     "struct D2AiNearbyAllyScanStrc {\n"
     "struct D2UnitStrc *pNearestAlly;\n"
@@ -8531,10 +8523,6 @@ static const char kPart4[] =
     "uint8_t nAlertFlags;\n"
     "uint8_t nFilterStatus;\n"
     "uint16_t nExtra;\n"
-    "};\n"
-    "struct D2GSPacketSrv0x5E {\n"
-    "uint8_t nPacketId;\n"
-    "bool nAvailableQuest[37];\n"
     "};\n"
     "struct __attribute__((packed)) D2GSPacketSrv0x5F {\n"
     "uint8_t nPacketId;\n"
@@ -26199,14 +26187,6 @@ static const char kPart10[] =
     "int nClickAreaX;\n"
     "int nClickAreaY;\n"
     "};\n"
-    "struct __attribute__((packed)) D2QuestInitDataExtended {\n"
-    "void *fpQuestInit;\n"
-    "int nAct;\n"
-    "int field2_0x8;\n"
-    "int field3_0xc;\n"
-    "eD2QuestsInternal nQuestNoInternal;\n"
-    "eD2Quests nQuestIdReal;\n"
-    "};\n"
     "struct D2QuestInitDataSimple {\n"
     "void *fpQuestData;\n"
     "int nAct;\n"
@@ -31220,7 +31200,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1407;
+static const int kRecords = 1404;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -33118,14 +33098,6 @@ static const char kPart1[] =
     "int32_t nUnused20;\n"
     "int32_t nUnused24;\n"
     "};\n"
-    "struct D2AiMinionHealScanStrc {\n"
-    "int32_t nHealRange;\n"
-    "int32_t nBuffRange;\n"
-    "int32_t nLifePctThreshold;\n"
-    "struct D2UnitStrc *pHealTarget;\n"
-    "struct D2UnitStrc *pBuffTarget;\n"
-    "int32_t nCandidateCount;\n"
-    "};\n"
     "struct D2AiNearbyAllyScanStrc {\n"
     "struct D2UnitStrc *pNearestAlly;\n"
     "int32_t nNearestDistance;\n"
@@ -34928,9 +34900,6 @@ static const char kPart1[] =
     "uint32_t dwTimeStamp;\n"
     "uint32_t dwBuild;\n"
     "};\n"
-    ""
-    ;
-static const char kPart2[] =
     "struct __attribute__((packed)) D2DialogStringData {\n"
     "uint16_t szString[120];\n"
     "int32_t nYPos;\n"
@@ -34942,6 +34911,9 @@ static const char kPart2[] =
     "void *fpOnClick;\n"
     "int32_t nCallbackParam;\n"
     "};\n"
+    ""
+    ;
+static const char kPart2[] =
     "struct __attribute__((packed)) D2DialogStrc {\n"
     "int32_t nTickcount;\n"
     "int32_t field_0x04_padding;\n"
@@ -39655,10 +39627,6 @@ static const char kPart4[] =
     "uint8_t nAlertFlags;\n"
     "uint8_t nFilterStatus;\n"
     "uint16_t nExtra;\n"
-    "};\n"
-    "struct D2GSPacketSrv0x5E {\n"
-    "uint8_t nPacketId;\n"
-    "bool nAvailableQuest[37];\n"
     "};\n"
     "struct __attribute__((packed)) D2GSPacketSrv0x5F {\n"
     "uint8_t nPacketId;\n"
@@ -57330,14 +57298,6 @@ static const char kPart10[] =
     "int nClickAreaX;\n"
     "int nClickAreaY;\n"
     "};\n"
-    "struct __attribute__((packed)) D2QuestInitDataExtended {\n"
-    "void *fpQuestInit;\n"
-    "int nAct;\n"
-    "int field2_0x8;\n"
-    "int field3_0xc;\n"
-    "eD2QuestsInternal nQuestNoInternal;\n"
-    "eD2Quests nQuestIdReal;\n"
-    "};\n"
     "struct D2QuestInitDataSimple {\n"
     "void *fpQuestData;\n"
     "int nAct;\n"
@@ -58574,9 +58534,6 @@ static const char kPart10[] =
     "uint8_t aClientProof_M1[20];\n"
     "uint8_t aServerProof_M2[20];\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct __attribute__((packed)) D2SsigContextStrc {\n"
     "uint32_t nModulusLen;\n"
     "uint32_t nExponentLen;\n"
@@ -58589,6 +58546,9 @@ static const char kPart11[] =
     "uint8_t field_0x17;\n"
     "struct D2Sha1ContextStrc sSha1;\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct __attribute__((packed)) D2StatDescRowStrc {\n"
     "int nX1;\n"
     "int nY;\n"
@@ -60845,9 +60805,6 @@ static const char kPart11[] =
     "uint32_t dwAdId;\n"
     "uint32_t dwRequestType;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SID_C2S_ClientId2 {\n"
     "uint32_t dwServerVersion;\n"
     "uint32_t dwRegVersion;\n"
@@ -60864,6 +60821,9 @@ static const char kPart12[] =
     "char szFilename[1];\n"
     "char szUrl[1279];\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct SID_C2S_ExtraWork {\n"
     "uint16_t wGameType;\n"
     "uint16_t wLength;\n"
@@ -61586,7 +61546,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1370;
+static const int kRecords = 1367;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

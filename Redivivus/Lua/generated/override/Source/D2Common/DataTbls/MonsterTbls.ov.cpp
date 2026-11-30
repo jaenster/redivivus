@@ -12,8 +12,8 @@ namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_4981 = &TXT_
 namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_4982 = &MONSTERTBLS_AllocateTransformArrays; }
 namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_4983 = &TXT_MonStats_MonStats2_GetFlagsByBitOffset; }
 namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_4984 = &ValidateClassId; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_4985 = &GetSomeMonsterStatFlag; }
-namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_4986 = &MONSTERTBLS_FreeTransformArrays; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_4985 = &MONSTERTBLS_FreeTransformArrays; }
+namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_4986 = &GetSomeMonsterStatFlag; }
 namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_4987 = &CheckMonStatId; }
 namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_4988 = &MONSTERTBLS_GetUpgradeDataByMonStatsId; }
 namespace D2Common::DATATBLS::MonsterTbls { constexpr auto d2lua_ov_4989 = &MONSTERTBLS_ParseMonStatsField; }
@@ -101,8 +101,8 @@ D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_MonStats_GetBaseId", ::D2Commo
 D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_AllocateTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4982, "vn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.TXT_MonStats_MonStats2_GetFlagsByBitOffset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4983, "nnn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.ValidateClassId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4984, "nn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetSomeMonsterStatFlag", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4985, "nnn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4986, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4985, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.GetSomeMonsterStatFlag", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4986, "nnn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.CheckMonStatId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4987, "nn");
 D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetUpgradeDataByMonStatsId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4988, "nnpp");
 D2LUA_OV_CHECK("D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_ParseMonStatsField", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4989, "vppnnnn");
@@ -191,8 +191,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(4982, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_AllocateTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4982, 6, "vn", ""),
     D2LUA_OV(4983, "D2Common.DATATBLS.MonsterTbls.TXT_MonStats_MonStats2_GetFlagsByBitOffset", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4983, 6, "nnn", ""),
     D2LUA_OV(4984, "D2Common.DATATBLS.MonsterTbls.ValidateClassId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4984, 6, "nn", ""),
-    D2LUA_OV(4985, "D2Common.DATATBLS.MonsterTbls.GetSomeMonsterStatFlag", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4985, 6, "nnn", ""),
-    D2LUA_OV(4986, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4986, 6, "v", ""),
+    D2LUA_OV(4985, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_FreeTransformArrays", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4985, 6, "v", ""),
+    D2LUA_OV(4986, "D2Common.DATATBLS.MonsterTbls.GetSomeMonsterStatFlag", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4986, 6, "nnn", ""),
     D2LUA_OV(4987, "D2Common.DATATBLS.MonsterTbls.CheckMonStatId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4987, 6, "nn", ""),
     D2LUA_OV(4988, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_GetUpgradeDataByMonStatsId", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4988, 6, "nnpp", "uint32_t|int32_t"),
     D2LUA_OV(4989, "D2Common.DATATBLS.MonsterTbls.MONSTERTBLS_ParseMonStatsField", ::D2Common::DATATBLS::MonsterTbls::d2lua_ov_4989, 6, "vppnnnn", "char|char"),

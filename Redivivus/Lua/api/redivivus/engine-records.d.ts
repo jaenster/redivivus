@@ -450,15 +450,6 @@ export interface D2AiMephistoScanStrc {
     nUnused20: number;
     nUnused24: number;
 }
-/** struct D2AiMinionHealScanStrc (Source/D2Game/Monster/Ai/AI.h). */
-export interface D2AiMinionHealScanStrc {
-    nHealRange: number;
-    nBuffRange: number;
-    nLifePctThreshold: number;
-    pHealTarget: Pointer<"D2UnitStrc">;
-    pBuffTarget: Pointer<"D2UnitStrc">;
-    nCandidateCount: number;
-}
 /** struct D2AiNearbyAllyScanStrc (Source/D2Game/Monster/Ai/AI.h). */
 export interface D2AiNearbyAllyScanStrc {
     pNearestAlly: Pointer<"D2UnitStrc">;
@@ -7288,11 +7279,6 @@ export interface D2GSPacketSrv0x5D {
     nAlertFlags: number;
     nFilterStatus: number;
     nExtra: number;
-}
-/** struct D2GSPacketSrv0x5E (Source/D2Game/Game/SCmd.h). */
-export interface D2GSPacketSrv0x5E {
-    nPacketId: number;
-    nAvailableQuest: CArray<boolean>;
 }
 /** struct D2GSPacketSrv0x5F (Source/D2Client/D2Client.h). */
 export interface D2GSPacketSrv0x5F {
@@ -25233,15 +25219,6 @@ export interface D2QuestIconsPositionningStrc {
     nClickAreaX: number;
     nClickAreaY: number;
 }
-/** struct D2QuestInitDataExtended (Source/D2Game/D2Game.h). */
-export interface D2QuestInitDataExtended {
-    fpQuestInit: Pointer<"void">;
-    nAct: number;
-    field2_0x8: number;
-    field3_0xc: number;
-    nQuestNoInternal: number;
-    nQuestIdReal: number;
-}
 /** struct D2QuestInitDataSimple (Source/globals/globals.h). */
 export interface D2QuestInitDataSimple {
     fpQuestData: Pointer<"void">;
@@ -29871,7 +29848,6 @@ export interface EngineRecords {
     D2AiListStrc: D2AiListStrc;
     D2AiLowLifeScanStrc: D2AiLowLifeScanStrc;
     D2AiMephistoScanStrc: D2AiMephistoScanStrc;
-    D2AiMinionHealScanStrc: D2AiMinionHealScanStrc;
     D2AiNearbyAllyScanStrc: D2AiNearbyAllyScanStrc;
     D2AiNearestUnitScanStrc: D2AiNearestUnitScanStrc;
     D2AiParamStrc: D2AiParamStrc;
@@ -30287,7 +30263,6 @@ export interface EngineRecords {
     D2GSPacketSrv0x5B: D2GSPacketSrv0x5B;
     D2GSPacketSrv0x5C: D2GSPacketSrv0x5C;
     D2GSPacketSrv0x5D: D2GSPacketSrv0x5D;
-    D2GSPacketSrv0x5E: D2GSPacketSrv0x5E;
     D2GSPacketSrv0x5F: D2GSPacketSrv0x5F;
     D2GSPacketSrv0x60: D2GSPacketSrv0x60;
     D2GSPacketSrv0x61: D2GSPacketSrv0x61;
@@ -30713,7 +30688,6 @@ export interface EngineRecords {
     D2QuestDataStrc: D2QuestDataStrc;
     D2QuestGUIDStrc: D2QuestGUIDStrc;
     D2QuestIconsPositionningStrc: D2QuestIconsPositionningStrc;
-    D2QuestInitDataExtended: D2QuestInitDataExtended;
     D2QuestInitDataSimple: D2QuestInitDataSimple;
     D2QuestJoinFrameSlotUnion: D2QuestJoinFrameSlotUnion;
     D2QuestLogEntryStrc: D2QuestLogEntryStrc;
