@@ -919,7 +919,7 @@ template<> __attribute__((noinline)) inline int32_t TSHashTable<CELLIST, HASHKEY
 }
 
 // Destructor: free all chunk lists and pool nodes, unlink free lists, call base hash table dtor
-template<> __attribute__((noinline)) inline TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::~TSHashTableReuse() {
+template<> __attribute__((noinline)) TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::~TSHashTableReuse() {
     TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>** pBackLink;
     this->tChunkList.Clear();
     this->tReuseList.Clear();

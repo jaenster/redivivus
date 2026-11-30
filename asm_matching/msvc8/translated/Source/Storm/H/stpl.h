@@ -666,7 +666,7 @@ template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDelete(::CEL
 // @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::InternalNew (STORM.H)
 template<> ::CELLIST * TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalNew(TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
 // Destructor: free all chunk lists and pool nodes, unlink free lists, call base hash table dtor
-template<> __declspec(noinline) inline TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::~TSHashTableReuse();
+template<> __declspec(noinline) TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::~TSHashTableReuse();
 // Clear all bucket chains and free all CelList chunk pools
 // @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::Destroy (STORM.H)
 template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Destroy();
