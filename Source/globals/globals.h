@@ -360,7 +360,6 @@ struct SMemHeapStatsStrc;
 struct ScreenMessage_t;
 struct StormLinkedListStrc;
 struct WardenClient;
-struct WardenClientVtable;
 struct ct_data;
 struct deflate_state;
 struct static_tree_desc;

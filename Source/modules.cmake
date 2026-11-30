@@ -226,7 +226,6 @@ set(D2_MODULE_D2Client_UNITS
     Source/D2Client/Sound/Sound.cpp  # 0047ce30, 8 runs
     Source/D2Client/UI/MiniPanel.cpp  # 0047e720, 3 runs
     Source/D2Client/Warden/WardenClient.cpp  # 0047f8c0, 5 runs
-    Source/D2Client/Warden/NWardenClient/Library.cpp  # 0047fc30, 1 run
     Source/D2Client/Unit/Path.cpp  # 00480420, 1 run
     Source/D2Client/Unit/UnitMode.cpp  # 00480930, 1 run
     Source/D2Client/Sound/SoundHdr.cpp  # 00481720, 2 runs

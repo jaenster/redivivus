@@ -16,68 +16,15 @@
 
 // Forward declarations
 struct Library;
-#ifndef RECON_FPTD_NWardenClient_Library_AllocateMemory
-#define RECON_FPTD_NWardenClient_Library_AllocateMemory
-typedef void * (__thiscall *NWardenClient_Library_AllocateMemory)(::Library * pThis, uint32_t nSize);
-#endif
-#ifndef RECON_FPTD_NWardenClient_Library_CheckModule
-#define RECON_FPTD_NWardenClient_Library_CheckModule
-typedef int8_t (__thiscall *NWardenClient_Library_CheckModule)(::Library * pThis, uint8_t * pModuleHash, void * pRc4Key);
-#endif
-#ifndef RECON_FPTD_NWardenClient_Library_FreeMemory
-#define RECON_FPTD_NWardenClient_Library_FreeMemory
-typedef void (__thiscall *NWardenClient_Library_FreeMemory)(::Library * pThis, void * pMem);
-#endif
-#ifndef RECON_FPTD_NWardenClient_Library_GetRC4Data
-#define RECON_FPTD_NWardenClient_Library_GetRC4Data
-typedef int8_t (__thiscall *NWardenClient_Library_GetRC4Data)(::Library * pThis, void * pDest, uint32_t * pnSize);
-#endif
-#ifndef RECON_FPTD_NWardenClient_Library_LoadModule
-#define RECON_FPTD_NWardenClient_Library_LoadModule
-typedef void (__thiscall *NWardenClient_Library_LoadModule)(::Library * pThis, uint8_t * pModuleHash, void * pData, uint32_t nSize);
-#endif
-#ifndef RECON_FPTD_NWardenClient_Library_SendPacket
-#define RECON_FPTD_NWardenClient_Library_SendPacket
-typedef void (__thiscall *NWardenClient_Library_SendPacket)(::Library * pThis, void * pData, uint32_t nLen);
-#endif
-#ifndef RECON_FPTD_NWardenClient_Library_SetRC4Data
-#define RECON_FPTD_NWardenClient_Library_SetRC4Data
-typedef void (__thiscall *NWardenClient_Library_SetRC4Data)(::Library * pThis, void * pData, uint32_t nSize);
-#endif
 
-struct LibraryVtable;
 
 // Data types
-#ifndef D2_DEFINED_Library
-#define D2_DEFINED_Library
-struct Library {
-    /* 0x00 */ struct LibraryVtable * _vfptr;
-};
-
-#endif // D2_DEFINED_Library
-#ifndef D2_DEFINED_LibraryVtable
-#define D2_DEFINED_LibraryVtable
-struct LibraryVtable {
-    /* 0x00 */ void (__thiscall *SendPacket)(::Library *, void *, uint32_t);
-    /* 0x04 */ int8_t (__thiscall *CheckModule)(::Library *, uint8_t *, void *);
-    /* 0x08 */ void (__thiscall *LoadModule)(::Library *, uint8_t *, void *, uint32_t);
-    /* 0x0C */ void * (__thiscall *AllocateMemory)(::Library *, uint32_t);
-    /* 0x10 */ void (__thiscall *FreeMemory)(::Library *, void *);
-    /* 0x14 */ void (__thiscall *SetRC4Data)(::Library *, void *, uint32_t);
-    /* 0x18 */ int8_t (__thiscall *GetRC4Data)(::Library *, void *, uint32_t *);
-    /* 0x1C */ uint8_t field_0x1c;
-    /* 0x1D */ uint8_t field_0x1d;
-    /* 0x1E */ uint8_t field_0x1e;
-    /* 0x1F */ uint8_t field_0x1f;
-};
-
-#endif // D2_DEFINED_LibraryVtable
+#include "Source/D2Client/Warden/WardenClasses.h"
 namespace D2Client::Warden::NWardenClient {
 
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-::Library * __thiscall Constructor(::Library * pThis);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::Warden::NWardenClient
