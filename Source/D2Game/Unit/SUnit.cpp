@@ -898,7 +898,7 @@ void __fastcall UNITS_SetupAnimTimerEvents(::SGAMEDATA * pGame, D2UnitStrc * pUn
           break;
         }
 
-        uint32_t nEventType;
+        int32_t nEventType;
         if (pUnit->pAnimSeq) {
           D2Common::Merc::ANIM_GetEventFrame(pUnit->pAnimSeq, nFrame << 8, &nEventType);
         } else {
@@ -932,169 +932,175 @@ void __fastcall UNITS_SetupAnimTimerEvents(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // Resets animation timer events for pUnit starting at nPercent% through the current animation cycle. Fires MODECHANGE and ENDANIM trigger callbacks first, resets nGfxCurrentFrame based on the percentage offset, then schedules per-frame anim events (attack/cast/special hits, type 1-4) into the game event queue for the remaining frames, and finally queues the ENDANIM event. Handles both normal and sequenced (merc) animations.
 // 1.14d mac: 0027a4a4
 void __fastcall UNITS_SetupAnimTimerEventsFromPercent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nPercent) {
-    int nAnimSpeedAccum;
-    uint32_t nAnimSpeed;
-    uint32_t nEventType;
-    uint32_t pCurEventFrame;
-    int nTotalFrameCount;
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, 0);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
-    uint32_t nNextEventFrame = pGame->dwGameFrame;
-    int nFrameOffset = (int)((nNextEventFrame - (pUnit->nGfxCurrentFrame >> 8)) * (100 - nPercent)) / 100;
-    pUnit->nGfxCurrentFrame = nNextEventFrame - nFrameOffset << 8;
+    int32_t nEventFrame = pGame->dwGameFrame;
+    const int32_t nElapsed = (100 - nPercent) * (nEventFrame - (pUnit->nGfxCurrentFrame >> 8)) / 100;
+    pUnit->nGfxCurrentFrame = (nEventFrame - nElapsed) << 8;
+    int32_t nAnimSpeed;
+    int32_t nFrameCount;
     if (pUnit->pAnimSeq) {
       nAnimSpeed = pUnit->nSeqAnimSpeed;
-      nTotalFrameCount = pUnit->nSeqFrameCount;
+      nFrameCount = pUnit->nSeqFrameCount;
     } else {
-      nAnimSpeed = (uint32_t)pUnit->nAnimSpeed;
-      nTotalFrameCount = pUnit->nFrameCount;
+      nAnimSpeed = pUnit->nAnimSpeed;
+      nFrameCount = pUnit->nFrameCount;
     }
+
     if (!nAnimSpeed) {
-      GAME::Event::SetEvent(pGame, pUnit, 1, pGame->dwGameFrame + 1, 0, 0);
+      GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, pGame->dwGameFrame + 1, 0, 0);
       return;
     }
 
     D2AnimDataRecordStrc* pAnimData = pUnit->pAnimData;
-    int nFrameIdx = nFrameOffset - 1;
-    nFrameOffset *= 0x100;
-    nAnimSpeedAccum = nFrameOffset + nAnimSpeed;
-    while (nAnimSpeedAccum < nTotalFrameCount) {
-      nNextEventFrame++;
-      nFrameOffset += nAnimSpeed;
-      nAnimSpeedAccum += nAnimSpeed;
-      for (; pCurEventFrame = nNextEventFrame , nFrameIdx <= nFrameOffset >> 8; nFrameIdx++) {
+    int32_t nFrame = nElapsed - 1;
+    int32_t nAnimFrame = nElapsed << 8;
+    while (nAnimFrame + nAnimSpeed < nFrameCount) {
+      ++nEventFrame;
+      nAnimFrame += nAnimSpeed;
+      while (nFrame <= nAnimFrame >> 8) {
+        int32_t nEventType;
         if (pUnit->pAnimSeq) {
-          D2Common::Merc::ANIM_GetEventFrame(pUnit->pAnimSeq, nFrameIdx << 8, &nEventType);
+          D2Common::Merc::ANIM_GetEventFrame(pUnit->pAnimSeq, nFrame << 8, &nEventType);
         } else {
-          nEventType = (uint32_t)pAnimData->pFrameFlags[nFrameIdx];
-        }
-        if ((int)nEventType > 0 && (int)nEventType <= 4) {
-          GAME::Event::SetEvent(pGame, pUnit, 0, pCurEventFrame, nEventType, 0);
+          nEventType = pAnimData->pFrameFlags[nFrame];
         }
 
-        nNextEventFrame = pCurEventFrame;
+        switch (nEventType) {
+          case 1:
+          case 2:
+          case 3:
+          case 4:
+            GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, nEventFrame, nEventType, 0);
+            break;
+        }
+
+        ++nFrame;
       }
     }
 
-    if (nNextEventFrame == pGame->dwGameFrame) {
-      nNextEventFrame++;
+    if (nEventFrame == pGame->dwGameFrame) {
+      ++nEventFrame;
     }
 
-    GAME::Event::SetEvent(pGame, pUnit, 1, nNextEventFrame + 1, 0, 0);
+    GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, nEventFrame + 1, 0, 0);
 }
 
 // Rebuilds animation timer events for pUnit starting nDelay frames in the past relative to the current game frame. Flushes existing MODECHANGE and ENDANIM triggers, resyncs nGfxCurrentFrame, then iterates the animation hash table (or sequence via ANIM_GetEventFrame) to re-schedule event types 1-4 at their correct future frames, and sets the end-of-anim event.
 // 1.14d mac: 0027a66b
 void __fastcall UNITS_SetupAnimTimerEventsWithDelay(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nDelay) {
-    int nAnimSpeedAccum;
-    uint32_t nAnimSpeed;
-    uint32_t nEventType;
-    uint32_t pCurEventFrame;
-    int nTotalFrameCount;
     if (nDelay <= 0) {
       return;
     }
 
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, 0);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
-    uint32_t nNextEventFrame = pGame->dwGameFrame;
-    int nFrameOffsetAccum = nNextEventFrame - (pUnit->nGfxCurrentFrame >> 8) - nDelay;
-    pUnit->nGfxCurrentFrame = nNextEventFrame - nFrameOffsetAccum << 8;
+    int32_t nEventFrame = pGame->dwGameFrame;
+    const int32_t nElapsed = nEventFrame - (pUnit->nGfxCurrentFrame >> 8) - nDelay;
+    pUnit->nGfxCurrentFrame = (nEventFrame - nElapsed) << 8;
+    int32_t nAnimSpeed;
+    int32_t nFrameCount;
     if (pUnit->pAnimSeq) {
       nAnimSpeed = pUnit->nSeqAnimSpeed;
-      nTotalFrameCount = pUnit->nSeqFrameCount;
+      nFrameCount = pUnit->nSeqFrameCount;
     } else {
-      nAnimSpeed = (uint32_t)pUnit->nAnimSpeed;
-      nTotalFrameCount = pUnit->nFrameCount;
+      nAnimSpeed = pUnit->nAnimSpeed;
+      nFrameCount = pUnit->nFrameCount;
     }
+
     if (!nAnimSpeed) {
-      GAME::Event::SetEvent(pGame, pUnit, 1, pGame->dwGameFrame + 1, 0, 0);
+      GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, pGame->dwGameFrame + 1, 0, 0);
       return;
     }
 
     D2AnimDataRecordStrc* pAnimData = pUnit->pAnimData;
-    int nFrameIdx = nFrameOffsetAccum - 1;
-    nFrameOffsetAccum *= 0x100;
-    nAnimSpeedAccum = nFrameOffsetAccum + nAnimSpeed;
-    while (nAnimSpeedAccum < nTotalFrameCount) {
-      int nFrameIndexShifted;
-      nNextEventFrame++;
-      nFrameOffsetAccum += nAnimSpeed;
-      nAnimSpeedAccum += nAnimSpeed;
-      nFrameIndexShifted = nFrameOffsetAccum >> 8;
-      for (; pCurEventFrame = nNextEventFrame , nFrameIdx <= nFrameIndexShifted; nFrameIdx++) {
+    int32_t nFrame = nElapsed - 1;
+    int32_t nAnimFrame = nElapsed << 8;
+    while (nAnimFrame + nAnimSpeed < nFrameCount) {
+      ++nEventFrame;
+      nAnimFrame += nAnimSpeed;
+      while (nFrame <= nAnimFrame >> 8) {
+        int32_t nEventType;
         if (pUnit->pAnimSeq) {
-          D2Common::Merc::ANIM_GetEventFrame(pUnit->pAnimSeq, nFrameIdx << 8, &nEventType);
+          D2Common::Merc::ANIM_GetEventFrame(pUnit->pAnimSeq, nFrame << 8, &nEventType);
         } else {
-          nEventType = (uint32_t)pAnimData->pFrameFlags[nFrameIdx];
-        }
-        if ((int)nEventType > 0 && (int)nEventType <= 4) {
-          GAME::Event::SetEvent(pGame, pUnit, 0, pCurEventFrame, nEventType, 0);
+          nEventType = pAnimData->pFrameFlags[nFrame];
         }
 
-        nNextEventFrame = pCurEventFrame;
+        switch (nEventType) {
+          case 1:
+          case 2:
+          case 3:
+          case 4:
+            GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, nEventFrame, nEventType, 0);
+            break;
+        }
+
+        ++nFrame;
       }
     }
 
-    if (nNextEventFrame == pGame->dwGameFrame) {
-      nNextEventFrame++;
+    if (nEventFrame == pGame->dwGameFrame) {
+      ++nEventFrame;
     }
 
-    GAME::Event::SetEvent(pGame, pUnit, 1, nNextEventFrame + 1, 0, 0);
+    GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, nEventFrame + 1, 0, 0);
 }
 
 // Identical to UNITS_SetupAnimTimerEventsFromPercent but takes a raw frame index (nFrame) instead of a percentage. Resets nGfxCurrentFrame to (currentGameFrame - nFrame)*256, then schedules remaining per-frame anim events and the terminal ENDANIM event. Used when the exact starting frame is known rather than a proportional position.
 // 1.14d mac: 0027a821
 void __fastcall UNITS_SetupAnimTimerEventsFromFrame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nFrame) {
-    uint32_t nAnimSpeed;
-    uint32_t nEventType;
-    uint32_t pCurEventFrame;
-    int nTotalFrameCount;
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, 0);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
-    uint32_t nNextEventFrame = pGame->dwGameFrame;
-    pUnit->nGfxCurrentFrame = nNextEventFrame - nFrame << 8;
+    int32_t nEventFrame = pGame->dwGameFrame;
+    pUnit->nGfxCurrentFrame = (nEventFrame - nFrame) << 8;
+    int32_t nAnimSpeed;
+    int32_t nFrameCount;
     if (pUnit->pAnimSeq) {
       nAnimSpeed = pUnit->nSeqAnimSpeed;
-      nTotalFrameCount = pUnit->nSeqFrameCount;
+      nFrameCount = pUnit->nSeqFrameCount;
     } else {
-      nAnimSpeed = (uint32_t)pUnit->nAnimSpeed;
-      nTotalFrameCount = pUnit->nFrameCount;
+      nAnimSpeed = pUnit->nAnimSpeed;
+      nFrameCount = pUnit->nFrameCount;
     }
+
     if (!nAnimSpeed) {
-      GAME::Event::SetEvent(pGame, pUnit, 1, pGame->dwGameFrame + 1, 0, 0);
+      GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, pGame->dwGameFrame + 1, 0, 0);
       return;
     }
 
     D2AnimDataRecordStrc* pAnimData = pUnit->pAnimData;
-    int nFrameIdx = nFrame - 1;
-    int nFrameOffsetAccum = nFrame * 0x100;
-    int nAnimSpeedAccum = nFrameOffsetAccum + nAnimSpeed;
-    while (nAnimSpeedAccum < nTotalFrameCount) {
-      int nFrameIndexShifted;
-      nNextEventFrame++;
-      nFrameOffsetAccum += nAnimSpeed;
-      nAnimSpeedAccum += nAnimSpeed;
-      nFrameIndexShifted = nFrameOffsetAccum >> 8;
-      for (; pCurEventFrame = nNextEventFrame , nFrameIdx <= nFrameIndexShifted; nFrameIdx++) {
+    int32_t nIndex = nFrame - 1;
+    int32_t nAnimFrame = nFrame << 8;
+    while (nAnimFrame + nAnimSpeed < nFrameCount) {
+      ++nEventFrame;
+      nAnimFrame += nAnimSpeed;
+      while (nIndex <= nAnimFrame >> 8) {
+        int32_t nEventType;
         if (pUnit->pAnimSeq) {
-          D2Common::Merc::ANIM_GetEventFrame(pUnit->pAnimSeq, nFrameIdx << 8, &nEventType);
+          D2Common::Merc::ANIM_GetEventFrame(pUnit->pAnimSeq, nIndex << 8, &nEventType);
         } else {
-          nEventType = (uint32_t)pAnimData->pFrameFlags[nFrameIdx];
-        }
-        if ((int)nEventType > 0 && (int)nEventType <= 4) {
-          GAME::Event::SetEvent(pGame, pUnit, 0, pCurEventFrame, nEventType, 0);
+          nEventType = pAnimData->pFrameFlags[nIndex];
         }
 
-        nNextEventFrame = pCurEventFrame;
+        switch (nEventType) {
+          case 1:
+          case 2:
+          case 3:
+          case 4:
+            GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, nEventFrame, nEventType, 0);
+            break;
+        }
+
+        ++nIndex;
       }
     }
 
-    if (nNextEventFrame == pGame->dwGameFrame) {
-      nNextEventFrame++;
+    if (nEventFrame == pGame->dwGameFrame) {
+      ++nEventFrame;
     }
 
-    GAME::Event::SetEvent(pGame, pUnit, 1, nNextEventFrame + 1, 0, 0);
+    GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, nEventFrame + 1, 0, 0);
 }
 
 // 1.14d mac: 0027a9c1
