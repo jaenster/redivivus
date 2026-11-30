@@ -58,6 +58,7 @@
 #include "Source/D2Common/DataTbls/ItemStats.inline.h"
 #include "Source/D2Common/DataTbls/ItemTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/Items/Items.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 
@@ -361,20 +362,7 @@ BOOL __stdcall CheckItemFlag(D2UnitStrc * pUnit, eD2ItemFlag neD2ItemFlag, int32
 
 // 1.14d mac: 0016fbb2
 void __stdcall ITEM_EditItemData_eItemFlag(D2UnitStrc * pUnit, eD2ItemFlag eItemFlag, BOOL bSet) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_ITEM)) {
-      return;
-    }
-
-    D2UnitDataItemStrc* pItemDataPtr = pUnit->pUnitData.pUnitDataItem;
-    if (!pItemDataPtr) {
-      return;
-    }
-    if (bSet) {
-      pItemDataPtr->dwItemFlags |= eItemFlag;
-      return;
-    }
-
-    pItemDataPtr->dwItemFlags &= ~eItemFlag;
+    ITEM_EditItemData_eItemFlagInline(pUnit, eItemFlag, bSet);
 }
 
 // 1.14d mac: 0016fbde
@@ -697,18 +685,7 @@ uint8_t __stdcall ITEM_GetItemsTxt_bComponent(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00170782
 void __stdcall ITEM_GetItemsTxt_nWidthAndHeight(D2UnitStrc * pUnit, char * pWidth, char * pHeight, char * szSourceFile, int32_t dwUnused2) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_ITEM)) {
-      return;
-    }
-
-    int nClassId = pUnit->nClassId;
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
-    if (!pItemsTxt) {
-      return;
-    }
-
-    *pWidth = pItemsTxt->bInvWidth;
-    *pHeight = pItemsTxt->bInvHeight;
+    ITEM_GetItemsTxt_nWidthAndHeightInline(pUnit, (uint8_t*)pWidth, (uint8_t*)pHeight);
 }
 
 // 1.14d mac: 00170829
@@ -3613,43 +3590,33 @@ void __stdcall ITEM_RollSocketCount(D2UnitStrc * pUnit, int nMaxSocksRandom) {
 // Sets the socket count on an item, clamping to [1, min(6, itemArea, ITEM_GetMaxSockCount)]. Only acts on UNIT_ITEM with nonzero grid area (width*height). Sets ITEMFLAG_SOCKETED on item flags and writes UNITSTAT_item_numsockets via STATLIST_SetUnitStat.
 // 1.14d mac: 001743fc
 void __stdcall ITEM_SetSocketCount(D2UnitStrc * pUnit, int nSockCount) {
-    D2UnitStrc* pUnit_00 = pUnit;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_ITEM) {
+    if (GetTypeInline(pUnit) != UNIT_ITEM) {
       return;
     }
 
-    uint8_t bDim = 0;
-    uint32_t nUnit = 0x0;
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit_00->nClassId);
-    if (pItemsTxt) {
-      bDim = pItemsTxt->bInvWidth;
-      nUnit = (uint32_t)((uint32_t)(uint8_t)pItemsTxt->bInvHeight << 0x18);
+    int nMaxSockets = 6;
+    uint8_t nWidth = 0;
+    uint8_t nHeight = 0;
+    ITEM_GetItemsTxt_nWidthAndHeightInline(pUnit, &nWidth, &nHeight);
+    int nArea = nWidth * nHeight;
+    if (nArea <= 6) {
+      nMaxSockets = nArea;
     }
-
-    uint32_t nSocketArea = (nUnit >> 0x18) * (uint32_t)bDim;
-    uint32_t nMaxAllowed = 6;
-    if (!((int32_t)nSocketArea > 6 || (nMaxAllowed = nSocketArea , nSocketArea != 0))) {
+    if (nMaxSockets <= 0) {
       return;
     }
-
-    bDim = ITEM_GetMaxSockCount(pUnit_00);
-    if ((int32_t)nMaxAllowed >= bDim) {
-      bDim = ITEM_GetMaxSockCount(pUnit_00);
-      nMaxAllowed = (uint32_t)bDim;
+    if (nMaxSockets >= ITEM_GetMaxSockCount(pUnit)) {
+      nMaxSockets = ITEM_GetMaxSockCount(pUnit);
     }
     if (nSockCount <= 1) {
       nSockCount = 1;
     }
-    if (nSockCount >= (int)nMaxAllowed) {
-      nSockCount = nMaxAllowed;
-    }
-    if (pUnit_00->eUnitType == UNIT_ITEM && pUnit_00->pUnitData.pUnitDataItem) {
-      eD2ItemFlag* pItemFlagsField;
-      pItemFlagsField = &pUnit_00->pUnitData.pUnitDataItem->dwItemFlags;
-      *pItemFlagsField |= ITEMFLAG_SOCKETED;
+    if (nSockCount >= nMaxSockets) {
+      nSockCount = nMaxSockets;
     }
 
-    Stats::StatsEx::STATLIST_SetUnitStat(pUnit_00, UNITSTAT_item_numsockets, nSockCount, 0);
+    ITEM_EditItemData_eItemFlagInline(pUnit, ITEMFLAG_SOCKETED, TRUE);
+    Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_item_numsockets, nSockCount, 0);
 }
 
 // 1.14d mac: 00174572
