@@ -12,7 +12,7 @@
           "address": "0060ddf0"
         }
       ],
-      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
+      "namespace": "IgnoreList",
       "calledFunctions": [
         "GetPersistentSetting"
       ],
@@ -37,7 +37,7 @@
           "address": "0060de00"
         }
       ],
-      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
+      "namespace": "IgnoreList",
       "calledFunctions": [
         "SavePersistentSetting",
         "SRegSaveValue"

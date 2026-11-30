@@ -119,6 +119,60 @@
       "dh": "710160fb"
     },
     {
+      "name": "~ChatIgnoreList",
+      "address": "0060dd50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060dd50"
+        }
+      ],
+      "namespace": "ChatIgnoreList",
+      "calledFunctions": [
+        "Destructor"
+      ],
+      "usedTypes": [
+        "ChatIgnoreList"
+      ],
+      "dh": "62007599",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "`scalar deleting dtor`",
+      "address": "0060dd60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060dd60"
+        }
+      ],
+      "namespace": "ChatIgnoreList",
+      "calledFunctions": [
+        "ScalarDeletingDestructor",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "ChatIgnoreList",
+        "uint32_t"
+      ],
+      "dh": "43981e08",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "nFlags",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "IGNORELIST_Shutdown",
       "address": "0060ddb0",
       "lines": [
@@ -132,6 +186,30 @@
         "IGNORELIST_Shutdown"
       ],
       "dh": "1e859ae5"
+    },
+    {
+      "name": "ChatIgnoreList",
+      "address": "0060ddd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060ddd0"
+        }
+      ],
+      "namespace": "ChatIgnoreList",
+      "calledFunctions": [
+        "Constructor"
+      ],
+      "usedTypes": [
+        "ChatIgnoreList"
+      ],
+      "dh": "c7b1f6bd",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
     },
     {
       "name": "CloseAppendFile",
@@ -791,7 +869,7 @@
           "address": "0060f500"
         }
       ],
-      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
+      "namespace": "IgnoreList",
       "calledFunctions": [
         "ClearAccountMappings",
         "InternalClear"
@@ -997,7 +1075,7 @@
           "address": "0060f870"
         }
       ],
-      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
+      "namespace": "IgnoreList",
       "calledFunctions": [
         "GetMappedValue",
         "Ptr",
@@ -1172,7 +1250,7 @@
           "address": "0060fb20"
         }
       ],
-      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
+      "namespace": "IgnoreList",
       "calledFunctions": [
         "RemoveByPattern",
         "memset",
@@ -1208,7 +1286,7 @@
           "address": "0060fbe0"
         }
       ],
-      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
+      "namespace": "IgnoreList",
       "calledFunctions": [
         "RemoveByAccountName",
         "Ptr",
@@ -1241,7 +1319,7 @@
           "address": "0060fc40"
         }
       ],
-      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
+      "namespace": "IgnoreList",
       "calledFunctions": [
         "CheckAccountNameIgnored",
         "Ptr",
@@ -1650,7 +1728,7 @@
           "address": "00610380"
         }
       ],
-      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
+      "namespace": "IgnoreList",
       "calledFunctions": [
         "CheckIgnored",
         "memset",
@@ -2019,7 +2097,7 @@
       "dh": "4686aac7"
     },
     {
-      "name": "~IgnoreListImpl",
+      "name": "~IgnoreList",
       "address": "00610aa0",
       "lines": [
         {
@@ -2027,7 +2105,7 @@
           "address": "00610aa0"
         }
       ],
-      "namespace": "IgnoreListImpl",
+      "namespace": "IgnoreList",
       "calledFunctions": [
         "Destructor",
         "InternalClear"
@@ -2140,7 +2218,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "00610d30",
       "lines": [
         {
@@ -2148,7 +2226,7 @@
           "address": "00610d30"
         }
       ],
-      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
+      "namespace": "IgnoreList",
       "calledFunctions": [
         "ScalarDeletingDestructor",
         "Destructor",
@@ -2263,7 +2341,7 @@
           "address": "00610eb0"
         }
       ],
-      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
+      "namespace": "IgnoreList",
       "calledFunctions": [
         "AddByPattern",
         "memset",
@@ -2299,7 +2377,7 @@
           "address": "00610f90"
         }
       ],
-      "namespace": "D2Common::Chat::Ignorelist::IgnoreList",
+      "namespace": "IgnoreList",
       "calledFunctions": [
         "AddByAccountName",
         "Ptr",
@@ -2399,7 +2477,7 @@
       ]
     },
     {
-      "name": "IgnoreListImpl",
+      "name": "IgnoreList",
       "address": "00611200",
       "lines": [
         {
@@ -2407,7 +2485,7 @@
           "address": "00611200"
         }
       ],
-      "namespace": "IgnoreListImpl",
+      "namespace": "IgnoreList",
       "calledFunctions": [
         "Constructor",
         "SFILE_GetExecutableDirectory",
@@ -2442,7 +2520,7 @@
           "address": "00611320"
         }
       ],
-      "namespace": "D2Common::Chat::Ignorelist",
+      "namespace": "IgnoreList",
       "calledFunctions": [
         "AddAccountMapping",
         "SMemZero",
@@ -2565,7 +2643,7 @@
       "dh": "a12b40ca"
     },
     {
-      "name": "_ehhandler$??1IgnoreListImpl@@QAE@XZ",
+      "name": "_ehhandler$??1IgnoreList@@UAE@XZ",
       "address": "006ca3b9",
       "lines": [
         {
@@ -2605,7 +2683,7 @@
       ]
     },
     {
-      "name": "_ehhandler$??0IgnoreListImpl@@QAE@XZ",
+      "name": "_ehhandler$??0IgnoreList@@QAE@XZ",
       "address": "006ca475",
       "lines": [
         {
@@ -2696,7 +2774,7 @@
       ]
     },
     {
-      "name": "_unwindfunclet$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAUIgnoreList@@XZ$0",
+      "name": "_unwindfunclet$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAVIgnoreList@@XZ$0",
       "address": "006ca4d0",
       "lines": [
         {
@@ -2707,7 +2785,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAUIgnoreList@@XZ",
+      "name": "_ehhandler$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAVIgnoreList@@XZ",
       "address": "006ca4e1",
       "lines": [
         {

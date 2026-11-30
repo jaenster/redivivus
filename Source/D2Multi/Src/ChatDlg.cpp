@@ -5272,7 +5272,6 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
     char szArgBuffer[260];
     uint16_t wszNameWide[34];
     char szChannelName[32];
-    IgnoreListVtable* pIgnoreVtbl;
     char* szPattern;
     CHATDLG_AppendChatToHistory(szText);
     uint32_t nHandled;
@@ -5295,14 +5294,10 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
     int32_t nCmdMatch;
     nCmdMatch = someStrCompare(szText, "/ignorepersist");
     if (!nCmdMatch) {
-      ::IgnoreList* ppIgnoreListB;
       ppIgnoreListThis = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      ppIgnoreListB = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      pIgnoreVtbl = ppIgnoreListB->_vfptr;
-      nCmdMatch = ppIgnoreListThis->_vfptr->GetPersistentSetting(ppIgnoreListThis);
-      pIgnoreVtbl->SavePersistentSetting(ppIgnoreListB, (uint32_t)!nCmdMatch);
+      D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->SavePersistentSetting(!ppIgnoreListThis->GetPersistentSetting());
       ppIgnoreListThis = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      nCmdMatch = ppIgnoreListThis->_vfptr->GetPersistentSetting(ppIgnoreListThis);
+      nCmdMatch = ppIgnoreListThis->GetPersistentSetting();
       if (nCmdMatch) {
         pwszMsg = D2Lang::StrTable::strtable::GetLocaleString(0x2ba1);
         CHATDLG_AppendTextToTextBox(pwszMsg, 3);
@@ -5328,7 +5323,7 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
 
       D2Lang::UTF8_ConvertToWideChar(wszNameWide, szPattern, 0x22);
       ppIgnoreListThis = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      nCmdMatch = ppIgnoreListThis->_vfptr->AddByPattern(ppIgnoreListThis, szPattern);
+      nCmdMatch = ppIgnoreListThis->AddByPattern(szPattern);
       if (nCmdMatch) {
         pwszMsg = wszNameWide;
         pwszFmtTemplate = D2Lang::StrTable::strtable::GetLocaleString(0x2ba3);
@@ -5345,7 +5340,7 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
           if (!nCmdMatch) {
             CHATDLG_ParseCommandArgument(0x104, szText, szArgBuffer);
             ppIgnoreListThis = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-            nCmdMatch = ppIgnoreListThis->_vfptr->AddByAccountName(ppIgnoreListThis, szArgBuffer);
+            nCmdMatch = ppIgnoreListThis->AddByAccountName(szArgBuffer);
             if (nCmdMatch) {
               pwszMsg = D2Lang::StrTable::strtable::GetLocaleString(0x2ba7);
               CHATDLG_AppendTextToTextBox(pwszMsg, 3);
@@ -5361,7 +5356,7 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
           if (!nCmdMatch) {
             CHATDLG_ParseCommandArgument(0x104, szText, szArgBuffer);
             ppIgnoreListThis = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-            nCmdMatch = ppIgnoreListThis->_vfptr->RemoveByAccountName(ppIgnoreListThis, szArgBuffer);
+            nCmdMatch = ppIgnoreListThis->RemoveByAccountName(szArgBuffer);
             if (nCmdMatch) {
               pwszMsg = D2Lang::StrTable::strtable::GetLocaleString(0x2ba9);
               CHATDLG_AppendTextToTextBox(pwszMsg, 3);
@@ -5413,7 +5408,7 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
       CHATDLG_ParseCommandArgument(0x11, szText, szPattern);
       D2Lang::UTF8_ConvertToWideChar(wszNameWide, szPattern, 0x22);
       ppIgnoreListThis = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      nCmdMatch = ppIgnoreListThis->_vfptr->RemoveByPattern(ppIgnoreListThis, szPattern);
+      nCmdMatch = ppIgnoreListThis->RemoveByPattern(szPattern);
       if (nCmdMatch) {
         pwszMsg = wszNameWide;
         pwszFmtTemplate = D2Lang::StrTable::strtable::GetLocaleString(0x2ba5);

@@ -788,12 +788,12 @@ void __fastcall ROSTER_ToggleMuteAndSend(D2RosterStrc * pRoster) {
     bMuteFlag = UNIT::PlayerList::GetFlag(nPlayerGUID, pRoster->nRosterGUID, 4);
     if (bMuteFlag) {
       pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      pIgnoreList->_vfptr->AddByPattern(pIgnoreList, pRoster->pRosterName);
+      pIgnoreList->AddByPattern(pRoster->pRosterName);
       return;
     }
 
     pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-    pIgnoreList->_vfptr->RemoveByPattern(pIgnoreList, pRoster->pRosterName);
+    pIgnoreList->RemoveByPattern(pRoster->pRosterName);
 }
 
 // Handles a UI party-button click for a roster entry. Transitions bInParty state: 0→4 sends invite (NET 0x5E action 6), 4→0 cancels invite (action 7), 2/3 send accept/decline actions (8/9). State 1 (pending) is an internal error that halts. Always calls ROSTER_RebuildPlayerParty and ResetPartyUi after any state change.

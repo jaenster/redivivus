@@ -350,7 +350,7 @@ struct IDirectDrawSurface7;
 struct IDirectSound3DBuffer;
 struct IDirectSound;
 struct IDirectSoundBuffer;
-struct IgnoreList;
+class IgnoreList;
 struct ListBoxWrapper;
 struct SCompCodecEntryStrc;
 struct SCompEncodeCodecEntryStrc;

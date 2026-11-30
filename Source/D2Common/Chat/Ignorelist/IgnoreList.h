@@ -14,107 +14,53 @@
 #include <cstdarg>
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/H/stpl.h"
+#include "Source/D2Common/Chat/Ignorelist/ChatIgnoreList.h"
 
 // Forward declarations
-struct IgnoreList;
-#ifndef RECON_FPTD_IgnoreList_AddAccountMapping
-#define RECON_FPTD_IgnoreList_AddAccountMapping
-typedef void (__thiscall *IgnoreList_AddAccountMapping)(::IgnoreList * pThis, char * szRaw, int32_t nRawLen);
-#endif
-#ifndef RECON_FPTD_IgnoreList_AddByAccountName
-#define RECON_FPTD_IgnoreList_AddByAccountName
-typedef int32_t (__thiscall *IgnoreList_AddByAccountName)(::IgnoreList * pThis, char * szAccountName);
-#endif
-#ifndef RECON_FPTD_IgnoreList_AddByPattern
-#define RECON_FPTD_IgnoreList_AddByPattern
-typedef int32_t (__thiscall *IgnoreList_AddByPattern)(::IgnoreList * pThis, char * szPattern);
-#endif
-#ifndef RECON_FPTD_IgnoreList_CheckAccountNameIgnored
-#define RECON_FPTD_IgnoreList_CheckAccountNameIgnored
-typedef int32_t (__thiscall *IgnoreList_CheckAccountNameIgnored)(::IgnoreList * pThis, char * szAccountName);
-#endif
-#ifndef RECON_FPTD_IgnoreList_CheckIgnored
-#define RECON_FPTD_IgnoreList_CheckIgnored
-typedef int32_t (__thiscall *IgnoreList_CheckIgnored)(::IgnoreList * pThis, char * szPlayerName);
-#endif
-#ifndef RECON_FPTD_IgnoreList_ClearAccountMappings
-#define RECON_FPTD_IgnoreList_ClearAccountMappings
-typedef void (__thiscall *IgnoreList_ClearAccountMappings)(::IgnoreList * pThis);
-#endif
-#ifndef RECON_FPTD_IgnoreList_GetMappedValue
-#define RECON_FPTD_IgnoreList_GetMappedValue
-typedef int32_t (__thiscall *IgnoreList_GetMappedValue)(::IgnoreList * pThis, char * szKey, char * szOut, int32_t nOutSize);
-#endif
-#ifndef RECON_FPTD_IgnoreList_GetPersistentSetting
-#define RECON_FPTD_IgnoreList_GetPersistentSetting
-typedef int32_t (__thiscall *IgnoreList_GetPersistentSetting)(::IgnoreList * pThis);
-#endif
-#ifndef RECON_FPTD_IgnoreList_RemoveByAccountName
-#define RECON_FPTD_IgnoreList_RemoveByAccountName
-typedef int32_t (__thiscall *IgnoreList_RemoveByAccountName)(::IgnoreList * pThis, char * szAccountName);
-#endif
-#ifndef RECON_FPTD_IgnoreList_RemoveByPattern
-#define RECON_FPTD_IgnoreList_RemoveByPattern
-typedef int32_t (__thiscall *IgnoreList_RemoveByPattern)(::IgnoreList * pThis, char * szPattern);
-#endif
-#ifndef RECON_FPTD_IgnoreList_SavePersistentSetting
-#define RECON_FPTD_IgnoreList_SavePersistentSetting
-typedef void (__thiscall *IgnoreList_SavePersistentSetting)(::IgnoreList * pThis, int32_t nPersistent);
-#endif
-#ifndef RECON_FPTD_IgnoreList_ScalarDeletingDestructor
-#define RECON_FPTD_IgnoreList_ScalarDeletingDestructor
-typedef ::IgnoreList * (__thiscall *IgnoreList_ScalarDeletingDestructor)(::IgnoreList * pThis, uint32_t nFlags);
-#endif
+class IgnoreList;
 
-struct IgnoreListVtable;
 
 // Data types
-D2_PACKED_BEGIN struct __attribute__((packed)) IgnoreList {
-    /* 0x000 */ struct IgnoreListVtable * _vfptr;
-    /* 0x004 */ TSHashTable<StringEntryNode, HASHKEY_STRI> tIgnoredPatterns;
-    /* 0x02C */ TSHashTable<StringEntryNode, HASHKEY_STRI> tIgnoredAccounts;
-    /* 0x054 */ TSHashTable<MappingEntryNode, HASHKEY_STRI> tAccountMappings;
-    /* 0x07C */ FILE * pAppendFile;
-    /* 0x080 */ char szIgnoreFilePath[260]; // MAX_PATH ignore-list file path; ctor memsets 0x104 then STRING_CopyStringWithSetLength(exe dir + filename, 0x104)
-    /* 0x184 */ int32_t nPersistentIgnore; // "Persistent Ignore" registry value; returned by ChatIgnoreList_GetPersistentSetting 0060ddf0 (pThis[0x61]) and written by IGNORELIST_SavePersistentSetting 0060de00
-}; D2_PACKED_END
+// The ignore list's hash tables: Storm's TSHashTable, whose constructor and destructor IgnoreList's
+// own run for each member, so VC8 gives IgnoreList's constructor and destructor their EH frames.
+template<class T>
+struct IgnoreHashTable : TSHashTable<T, HASHKEY_STRI> {
+    IgnoreHashTable() {
+      this->Constructor();
+    }
 
-#ifndef D2_DEFINED_IgnoreListVtable
-#define D2_DEFINED_IgnoreListVtable
-struct IgnoreListVtable {
-    /* 0x00 */ int32_t (__thiscall *AddByPattern)(::IgnoreList *, char *);
-    /* 0x04 */ int32_t (__thiscall *RemoveByPattern)(::IgnoreList *, char *);
-    /* 0x08 */ int32_t (__thiscall *CheckIgnored)(::IgnoreList *, char *);
-    /* 0x0C */ int32_t (__thiscall *AddByAccountName)(::IgnoreList *, char *);
-    /* 0x10 */ int32_t (__thiscall *RemoveByAccountName)(::IgnoreList *, char *);
-    /* 0x14 */ int32_t (__thiscall *CheckAccountNameIgnored)(::IgnoreList *, char *);
-    /* 0x18 */ void (__thiscall *AddAccountMapping)(::IgnoreList *, char *, int32_t);
-    /* 0x1C */ int32_t (__thiscall *GetMappedValue)(::IgnoreList *, char *, char *, int32_t);
-    /* 0x20 */ int32_t (__thiscall *GetPersistentSetting)(::IgnoreList *);
-    /* 0x24 */ void (__thiscall *SavePersistentSetting)(::IgnoreList *, int32_t);
-    /* 0x28 */ void (__thiscall *ClearAccountMappings)(::IgnoreList *);
-    /* 0x2C */ ::IgnoreList * (__thiscall *ScalarDeletingDestructor)(::IgnoreList *, uint32_t);
+    ~IgnoreHashTable() {
+      this->Destructor();
+    }
 };
 
-#endif // D2_DEFINED_IgnoreListVtable
+// IgnoreList: the game's ignore list (RTTI .?AVIgnoreList@@, vftable 006e62dc), .\Chat\Ignorelist.cpp.
+class IgnoreList : public ChatIgnoreList {
+public:
+    /* 0x004 */ IgnoreHashTable<StringEntryNode> tIgnoredPatterns;
+    /* 0x02C */ IgnoreHashTable<StringEntryNode> tIgnoredAccounts;
+    /* 0x054 */ IgnoreHashTable<MappingEntryNode> tAccountMappings;
+    /* 0x07C */ FILE * pAppendFile;
+    /* 0x080 */ char szIgnoreFilePath[260]; // MAX_PATH ignore-list file path; ctor memsets 0x104 then STRING_CopyStringWithSetLength(exe dir + filename, 0x104)
+    /* 0x184 */ int32_t nPersistentIgnore; // "Persistent Ignore" registry value; returned by GetPersistentSetting 0060ddf0 and written by SavePersistentSetting 0060de00
+
+    IgnoreList();
+    virtual int32_t AddByPattern(char * szPattern);
+    virtual int32_t RemoveByPattern(char * szPattern);
+    virtual int32_t CheckIgnored(char * szPlayerName);
+    virtual int32_t AddByAccountName(char * szAccountName);
+    virtual int32_t RemoveByAccountName(char * szAccountName);
+    virtual int32_t CheckAccountNameIgnored(char * szAccountName);
+    virtual BOOL AddAccountMapping(char * szRaw, int32_t nRawLen);
+    virtual int32_t GetMappedValue(char * szKey, char * szOut, int32_t nOutSize);
+    virtual int32_t GetPersistentSetting();
+    virtual void SavePersistentSetting(int32_t nPersistent);
+    virtual void ClearAccountMappings();
+    virtual ~IgnoreList();
+};
 namespace D2Common::Chat::Ignorelist::IgnoreList {
 
 // Function declarations
-int32_t __thiscall GetPersistentSetting(::IgnoreList * pThis);
-void __thiscall SavePersistentSetting(::IgnoreList * pThis, int32_t nPersistent);
-void __thiscall ClearAccountMappings(::IgnoreList * pThis);
-int32_t __thiscall GetMappedValue(::IgnoreList * pThis, char * szKey, char * szOut, int32_t nOutSize);
-int32_t __thiscall RemoveByPattern(::IgnoreList * pThis, char * szPattern);
-int32_t __thiscall RemoveByAccountName(::IgnoreList * pThis, char * szAccountName);
-// Returns whether the account name is on the ignore list. It tail-calls Fog::Debug::GuardStack, which returns its argument, so the result is already in EAX; typed void the reconstruction dropped every return value and callers tested an unassigned local.
-int32_t __thiscall CheckAccountNameIgnored(::IgnoreList * pThis, char * szAccountName);
-// Returns whether the player name is on the ignore list. Tail-calls Fog::Debug::GuardStack, which returns its argument, so the result is already in EAX; typed void the reconstruction dropped it.
-int32_t __thiscall CheckIgnored(::IgnoreList * pThis, char * szPlayerName);
-::IgnoreList * __thiscall ScalarDeletingDestructor(::IgnoreList * pThis, uint32_t nFlags);
-// Adds a name pattern to the ignore list and returns the result. Tail-calls Fog::Debug::GuardStack, which returns its argument, so the value is already in EAX; typed void the reconstruction dropped it.
-int32_t __thiscall AddByPattern(::IgnoreList * pThis, char * szPattern);
-// Adds an account name to the ignore list and returns the result. Tail-calls Fog::Debug::GuardStack, which returns its argument, so the value is already in EAX; typed void the reconstruction dropped it.
-int32_t __thiscall AddByAccountName(::IgnoreList * pThis, char * szAccountName);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 void __thiscall CloseAppendFile(::IgnoreList * pThis);

@@ -19,18 +19,21 @@
 typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
 
-namespace D2Common::Chat::Ignorelist::IgnoreList {
 
 // 1.14d mac: 00197e6c
-int32_t __thiscall GetPersistentSetting(::IgnoreList * pThis) {
-    return pThis->nPersistentIgnore;
+int32_t IgnoreList::GetPersistentSetting() {
+    return this->nPersistentIgnore;
 }
 
+
 // 1.14d mac: 00197e7a
-void __thiscall SavePersistentSetting(::IgnoreList * pThis, int32_t nPersistent) {
-    pThis->nPersistentIgnore = nPersistent;
+void IgnoreList::SavePersistentSetting(int32_t nPersistent) {
+    this->nPersistentIgnore = nPersistent;
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Persistent Ignore", 0, nPersistent);
 }
+
+namespace D2Common::Chat::Ignorelist::IgnoreList {
+
 
 // 1.14d mac: 0019814a
 int32_t __thiscall AppendLineToFile(::IgnoreList * pThis, char * szLine) {
@@ -40,7 +43,7 @@ int32_t __thiscall AppendLineToFile(::IgnoreList * pThis, char * szLine) {
     uint32_t bSuccess;
     char szPath[256];
     if (szLine && *szLine != '\0') {
-      bIsEnabled = pThis->_vfptr->GetPersistentSetting(pThis);
+      bIsEnabled = pThis->GetPersistentSetting();
       if (bIsEnabled) {
         bSuccess = 0;
         Storm::Source::SSTR::SStrCopy(szPath, szLine, 0x100);
