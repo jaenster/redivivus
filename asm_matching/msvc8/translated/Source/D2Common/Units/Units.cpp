@@ -2403,67 +2403,57 @@ int32_t __stdcall GetMeleeRange(D2UnitStrc * pUnit) {
 
 // Tests whether the line segment from unit (x,y) with radius size to target (x2,y2) with radius size2 is blocked by room collision. Clamps both radii to 2, computes Manhattan-distance proximity rejection, then adjusts endpoints by the respective radii along the dominant axis before delegating to Collision::TestCollision with the supplied eCollisionFlag. Returns TRUE if a collision is detected.
 // 1.14d mac: 0019203b D2Common::Units::Units::TestCollision
-static BOOL __stdcall TestCollision(int32_t nX1, int32_t nSize2, int32_t nX2, int32_t nY1, int32_t nSize1, int32_t nY2, D2RoomStrc * pRoom, int32_t eCollisionFlag) {
-    POINT ptTarget;
+static BOOL __stdcall TestCollision(int32_t nX1, int32_t nY1, int32_t nSize1, int32_t nX2, int32_t nY2, int32_t nSize2, D2RoomStrc * pRoom, int32_t eCollisionFlag) {
     POINT ptUnit;
-    int nOffsetY2;
+    ptUnit.x = nX1;
+    ptUnit.y = nY1;
+    POINT ptTarget;
+    ptTarget.x = nX2;
     ptTarget.y = nY2;
-    int32_t nOrigY;
-    nOrigY = nY1;
-    nY2 = nSize1;
-    if (nSize1 >= 3) {
-      nY2 = 2;
-    }
-    if (nSize2 >= 3) {
-      nSize2 = 2;
-    }
-
-    int nDeltaX;
-    nDeltaX = nX2 - nX1;
+    int nDeltaX = nX2 - nX1;
     if (nDeltaX < 0) {
       nDeltaX = -nDeltaX;
     }
 
-    int nDeltaY;
-    nDeltaY = ptTarget.y - nY1;
+    int nDeltaY = nY2 - nY1;
     if (nDeltaY < 0) {
       nDeltaY = -nDeltaY;
     }
-    if (nDeltaY + nDeltaX < nY2 + nSize2) {
+
+    if (nSize1 > 2) {
+      nSize1 = 2;
+    }
+    if (nSize2 > 2) {
+      nSize2 = 2;
+    }
+
+    if (nDeltaY + nDeltaX < nSize1 + nSize2) {
       return 0;
     }
-    if (nY2 || nSize2) {
-      int nOffsetY1;
+
+    if (nSize1 || nSize2) {
       if (nDeltaY <= nDeltaX) {
         if (nX2 > nX1) {
-          nOffsetY2 = -nSize2;
-          nOffsetY1 = nY2;
+          ptUnit.x += nSize1;
+          ptTarget.x -= nSize2;
         } else {
-          nOffsetY1 = -nY2;
-          nOffsetY2 = nSize2;
-        }
-
-        nX1 += nOffsetY1;
-        nX2 += nOffsetY2;
-        if (nDeltaY < nDeltaX) {
-          goto test_line;
+          ptUnit.x -= nSize1;
+          ptTarget.x += nSize2;
         }
       }
-      if (ptTarget.y > nY1) {
-        nY1 += nY2;
-        ptTarget.y -= nSize2;
-      } else {
-        nY1 -= nY2;
-        ptTarget.y += nSize2;
+
+      if (nDeltaY >= nDeltaX) {
+        if (nY2 > nY1) {
+          ptUnit.y += nSize1;
+          ptTarget.y -= nSize2;
+        } else {
+          ptUnit.y -= nSize1;
+          ptTarget.y += nSize2;
+        }
       }
     }
 
-    test_line:
-    ptTarget.x = nX2;
-    ptUnit.x = nX1;
-    ptUnit.y = nY1;
-    BOOL bCollides = Collision::TestCollision(pRoom, &ptUnit, &ptTarget, eCollisionFlag);
-    return bCollides;
+    return Collision::TestCollision(pRoom, &ptUnit, &ptTarget, eCollisionFlag);
 }
 
 // 1.14d mac: 00191f80
@@ -2498,7 +2488,7 @@ BOOL __stdcall TestCollisionByCoordinates(D2UnitStrc * pUnit, int32_t nX, int32_
     }
 
     int32_t size2 = GetUnitSizeX(pUnit);
-    BOOL bCollides = D2Common::Units::TestCollision(x, 2, nX, y, size2, nY, pRoom, eCollisionFlag);
+    BOOL bCollides = D2Common::Units::TestCollision(x, y, size2, nX, nY, 2, pRoom, eCollisionFlag);
     return bCollides;
 }
 
@@ -2528,11 +2518,11 @@ BOOL __stdcall TestCollisionWithUnit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, in
 
       nX = GetXPosFromDynamicPathUnit(pUnit);
       nY = GetYPosFromDynamicPathUnit(pUnit);
-      nSize2 = GetUnitSizeX(pUnit);
+      nSize = GetUnitSizeX(pUnit);
       nX2 = GetXPosFromDynamicPathUnit(pUnit2);
       nY2 = GetYPosFromDynamicPathUnit(pUnit2);
-      nSize = GetUnitSizeX(pUnit2);
-      bCollides = D2Common::Units::TestCollision(nX, nSize, nX2, nY, nSize2, nY2, pRoom, eCollisionFlag);
+      nSize2 = GetUnitSizeX(pUnit2);
+      bCollides = D2Common::Units::TestCollision(nX, nY, nSize, nX2, nY2, nSize2, pRoom, eCollisionFlag);
       return bCollides;
     }
 }
@@ -2540,55 +2530,39 @@ BOOL __stdcall TestCollisionWithUnit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, in
 // Tests whether two units collide, temporarily suppressing each unit's own collision contribution if its collision type matches the provided eCollisionFlag. Fetches dynamic-path positions for both units, calls PATH_RemoveUnitCollision on each flagged unit, invokes TestCollision with their sizes, then restores collision via PATH_AddUnitCollision. Returns FALSE if either unit is null or has no room.
 // 1.14d mac: 0019228f
 BOOL __stdcall TestCollisionBetweenInteractingUnits(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t eCollisionFlag) {
-    int32_t nY;
-    int32_t nX2;
-    int32_t nY2;
-    uint16_t wUnitBCollisionHi;
-    uint16_t wUnitACollisionHi;
-    int32_t nSize1;
-    int32_t nSize2;
-    BOOL bCollides;
-    BOOL nUnit;
-    BOOL nUnit2;
-    D2UnitStrc* pUnitA = pUnit2;
-    D2UnitStrc* pUnitB = pUnit;
-    if (!(pUnit && pUnit2)) {
+    if (!pUnit || !pUnit2) {
       return 0;
     }
 
     D2RoomStrc* pRoom = UNITS_GetRoom(pUnit);
-    if (pRoom) {
-      int32_t nX1;
-      nX1 = GetXPosFromDynamicPathUnit(pUnit);
-      nY = GetYPosFromDynamicPathUnit(pUnit);
-      nX2 = GetXPosFromDynamicPathUnit(pUnit2);
-      nY2 = GetYPosFromDynamicPathUnit(pUnit2);
-      nUnit = 0x0;
-      nUnit2 = 0x0;
-      wUnitBCollisionHi = D2Common::Units::GetCollisionType(pUnitB);
-      if (eCollisionFlag & wUnitBCollisionHi) {
-        nUnit = PATH::DynamicPath::PATH_RemoveUnitCollision(pUnitB, 0);
-      }
-
-      wUnitACollisionHi = D2Common::Units::GetCollisionType(pUnitA);
-      if (eCollisionFlag & wUnitACollisionHi) {
-        nUnit2 = PATH::DynamicPath::PATH_RemoveUnitCollision(pUnitA, 0);
-      }
-
-      nSize1 = GetUnitSizeX(pUnitA);
-      nSize2 = GetUnitSizeX(pUnitB);
-      bCollides = D2Common::Units::TestCollision(nX1, nSize1, nX2, nY, nSize2, nY2, pRoom, eCollisionFlag);
-      if (nUnit) {
-        PATH::DynamicPath::PATH_AddUnitCollision(pUnitB);
-      }
-      if (nUnit2) {
-        PATH::DynamicPath::PATH_AddUnitCollision(pUnitA);
-      }
-
-      return bCollides;
+    if (!pRoom) {
+      return 0;
     }
 
-    return 0;
+    int32_t nX1 = GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nY1 = GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nX2 = GetXPosFromDynamicPathUnit(pUnit2);
+    int32_t nY2 = GetYPosFromDynamicPathUnit(pUnit2);
+    BOOL bUnitCollisionRemoved = FALSE;
+    BOOL bUnit2CollisionRemoved = FALSE;
+    if (eCollisionFlag & D2Common::Units::GetCollisionType(pUnit)) {
+      bUnitCollisionRemoved = PATH::DynamicPath::PATH_RemoveUnitCollision(pUnit, 0);
+    }
+
+    if (eCollisionFlag & D2Common::Units::GetCollisionType(pUnit2)) {
+      bUnit2CollisionRemoved = PATH::DynamicPath::PATH_RemoveUnitCollision(pUnit2, 0);
+    }
+
+    BOOL bCollides = D2Common::Units::TestCollision(nX1, nY1, GetUnitSizeX(pUnit), nX2, nY2, GetUnitSizeX(pUnit2), pRoom, eCollisionFlag);
+    if (bUnitCollisionRemoved) {
+      PATH::DynamicPath::PATH_AddUnitCollision(pUnit);
+    }
+
+    if (bUnit2CollisionRemoved) {
+      PATH::DynamicPath::PATH_AddUnitCollision(pUnit2);
+    }
+
+    return bCollides;
 }
 
 
