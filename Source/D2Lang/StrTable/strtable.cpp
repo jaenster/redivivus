@@ -959,56 +959,42 @@ void __stdcall STRTABLE_FormatNumber(uint16_t * wszText, uint32_t nValue, int32_
 }
 
 #if !D2_MAC_CARBON
-void __stdcall STRTABLE_FormatInt64(uint16_t * wszText, int32_t nValueLo, int32_t nValueHi, int32_t nMaxLen) {
-    int nOutPos2;
-    bool bNeedNeg;
+void __stdcall STRTABLE_FormatInt64(uint16_t * wszText, int64_t nValue, int32_t nMaxLen) {
     uint16_t wszFallback[2];
     char szDigitBuf[64];
-    char cChar;
-    int nDigitBufIdx;
     int nCommaCounter = 0;
     if (nMaxLen <= 2) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x519);
       exit(-1);
     }
-    if (nValueHi <= 0 && (nValueHi < 0 || false)) {
-      *wszText = L'-';
-      wszText++;
+    if (nValue < 0) {
+      *wszText++ = L'-';
       nMaxLen--;
-      bNeedNeg = nValueLo != 0;
-      nValueLo = -nValueLo;
-      nValueHi = -(nValueHi + (uint32_t)bNeedNeg);
+      nValue = -nValue;
     }
 
-    _i64toa((uint64_t)((uint64_t)(uint32_t)nValueHi << 32 | (uint64_t)(uint32_t)nValueLo), szDigitBuf, 10);
+    _i64toa(nValue, szDigitBuf, 10);
     int nDigitCount = (int)strlen(szDigitBuf);
     if (nDigitCount) {
-      int nOutPos;
-      nOutPos = (nDigitCount - 1) / 3 + nDigitCount;
+      int nOutPos = (nDigitCount - 1) / 3 + nDigitCount;
       if (nOutPos >= 1 && nOutPos < nMaxLen - 1) {
         wszText[nOutPos] = L'\0';
-        while (nOutPos) {
-          nDigitBufIdx = nDigitCount + 3;
-          nDigitCount--;
-          nOutPos2 = nOutPos - 1;
-          nCommaCounter++;
-          wszText[nOutPos2] = (short int)szDigitBuf[nDigitBufIdx - 4];
-          if (nCommaCounter >= 3) {
+        while (nDigitCount) {
+          if (!nOutPos) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x533);
+            exit(-1);
+          }
+
+          wszText[--nOutPos] = szDigitBuf[--nDigitCount];
+          if (++nCommaCounter >= 3) {
             nCommaCounter = 0;
-            if (nOutPos2 > 0) {
-              nOutPos2 = nOutPos - 2;
-              wszText[nOutPos2] = L',';
+            if (nOutPos > 0) {
+              wszText[--nOutPos] = L',';
             }
           }
-          if (!nDigitCount) {
-            return;
-          }
-
-          nOutPos = nOutPos2;
         }
 
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x533);
-        exit(-1);
+        return;
       }
     }
 
