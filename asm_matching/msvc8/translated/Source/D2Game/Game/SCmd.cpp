@@ -447,59 +447,30 @@ void __fastcall NET_D2GS_SERVER_Send_0x67_UNITCHANGE_MONSTERXYPATH(D2ClientStrc 
 // Sends S→C packet 0x68 (NPC move-to-entity, extended form) to one client. Looks up the monster unit by GUID, reads its current X/Y position (dynamic path for monsters/players, static path for objects/missiles), reads path type (remapping 0x08→0x0B) and clamped velocity-percent stat. Packs all fields into a 0x15-byte stack buffer and delivers via NET_D2GS_SERVER_SendPacket_Helper. No-ops silently if the unit is not found.
 // 1.14d mac: 001b0a35
 void __fastcall NET_D2GS_SERVER_Send_0x68_UNITCHANGE_MONSTERIDPATH_Ex(D2ClientStrc * pClient, uint8_t nPacketId, uint32_t nMonsterGUID, uint8_t nMode, uint8_t nTargetUnitType, uint32_t dwTargetGUID, uint8_t nDistance, uint8_t nHpPercent, uint8_t nHitClass) {
-    int32_t nUnitCoord;
     D2GSPacketSrv0x68 sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
-    sPacket.nMode = nMode;
-    sPacket.dwTargetGUID = dwTargetGUID;
-    d2_store24((char*)&sPacket.dwMonsterGUID, (uint32_t)nMonsterGUID & 0xffffffu);
     sPacket.nPacketId = nPacketId;
-    *(uint8_t*)((char*)&sPacket.dwMonsterGUID + 3) = (uint8_t)(nMonsterGUID >> 0x18);
+    sPacket.dwMonsterGUID = nMonsterGUID;
+    sPacket.nMode = nMode;
     sPacket.nTargetType = nTargetUnitType;
+    sPacket.dwTargetGUID = dwTargetGUID;
     D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(Clients::CLIENT_GetGame(pClient), UNIT_MONSTER, nMonsterGUID);
     if (!pUnit) {
       return;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      sPacket.wX = (uint16_t)pDynamicPath->ScreenPos.y;
-    } else if (pDynamicPath) {
-      nUnitCoord = D2Common::PATH::DynamicPath::GetXPos(pDynamicPath);
-      sPacket.wX = (uint16_t)nUnitCoord;
-    } else {
-      sPacket.wX = 0;
-    }
-
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      sPacket.wY = (uint16_t)pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitCoord = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      sPacket.wY = (uint16_t)nUnitCoord;
-    } else {
-      sPacket.wY = 0;
-    }
-
+    sPacket.wX = (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    sPacket.wY = (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     sPacket.nParam1 = nDistance;
     sPacket.nReserved = nHitClass;
-    int nVelocityPct = D2Common::PATH::DynamicPath::GetPathType(pDynamicPath);
-    sPacket.nPathType = (uint8_t)nVelocityPct;
-    if ((uint8_t)nVelocityPct == '\b') {
-      sPacket.nPathType = '\v';
+    sPacket.nPathType = (uint8_t)D2Common::PATH::DynamicPath::GetPathType(pDynamicPath);
+    if (sPacket.nPathType == PATHTYPE_KNOCKBACK_SERVER) {
+      sPacket.nPathType = PATHTYPE_KNOCKBACK_CLIENT;
     }
 
-    sPacket.nReserved = sPacket.nReserved;
-    sPacket.nPathType = sPacket.nPathType;
-    nVelocityPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
-    if (nVelocityPct > -0x8000) {
-      if (nVelocityPct >= 0x7fff) {
-        nVelocityPct = 0x7fff;
-      }
-    } else {
-      nVelocityPct = -0x8000;
-    }
+    int nVelocityPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+    nVelocityPct = min(max(nVelocityPct, -0x8000), 0x7fff);
 
     sPacket.wVelocityPct = (uint16_t)nVelocityPct;
     sPacket.nParam3 = nHpPercent;
