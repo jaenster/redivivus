@@ -1139,19 +1139,18 @@ BOOL __fastcall OBJOP_A1Q4_OpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
 void __fastcall Objects_InitFn06_CairnStone(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheSearchForCain);
     if (pQuestData) {
-      D2UnitStrc* pObjectUnit = pInitArg->pObject;
-      int32_t nClassId = GetClassIdInline(pObjectUnit);
+      int32_t nClassId = GetClassIdInline(pInitArg->pObject);
       D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
       if (pQuestData->bIsNotIntroduction && !pA1Q4Data->sSub.bStonesRestorePending) {
         if (pA1Q4Data->sSub.bStonesSolved) {
-          D2Common::Units::ChangeAnimMode(pObjectUnit, 2);
+          D2Common::Units::ChangeAnimMode(pInitArg->pObject, Opened);
         } else if (pA1Q4Data->sSub.bQuestObjectsActivated) {
-          D2Common::Units::ChangeAnimMode(pObjectUnit, 2);
+          D2Common::Units::ChangeAnimMode(pInitArg->pObject, Opened);
         } else {
           int nStoneIdx = nClassId - 0x11;
           if (pA1Q4Data->sSub.bPortalSpawnPending[nStoneIdx] == 1) {
             pA1Q4Data->sSub.bPortalSpawnPending[nStoneIdx] = 0;
-            D2Common::Units::ChangeAnimMode(pInitArg->pObject, 0);
+            D2Common::Units::ChangeAnimMode(pInitArg->pObject, eD2ObjectAnimMode_ns::Neutral);
           }
         }
         return;
@@ -1159,20 +1158,20 @@ void __fastcall Objects_InitFn06_CairnStone(D2ObjectInitFnArg * pInitArg) {
 
       pA1Q4Data->sSub.bStonesRestorePending = 0;
       if (!*((uint8_t*)&pA1Q4Data->sSub.nStoneAttemptCount + 1) && nClassId == 0x11) {
-        pA1Q4Data->sSub.nPortalGUID = !pInitArg->pObject ? -1 : pInitArg->pObject->nUnitGUID;
+        pA1Q4Data->sSub.nPortalGUID = GetGUIDInline(pInitArg->pObject);
         if (!*(uint8_t*)&pA1Q4Data->sSub.nStoneAttemptCount) {
           *(uint8_t*)&pA1Q4Data->sSub.nStoneAttemptCount = 1;
           AddQuestTimer(pQuestData, Q04_SpawnTristramPortal, 1);
         }
       }
 
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, Opened);
     } else {
-      if (pInitArg->pObject && pInitArg->pObject->eAnimMode.eObjectMode == 2) {
+      if (pInitArg->pObject && pInitArg->pObject->eAnimMode.eObjectMode == Opened) {
         return;
       }
 
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, Opened);
     }
 }
 

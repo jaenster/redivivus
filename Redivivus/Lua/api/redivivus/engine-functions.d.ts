@@ -12143,7 +12143,7 @@ export interface NS_D2Game_SKILLS_SkillsServer<T extends Tier> {
     readonly "SKILLS_UnitFindTestCallback": EngineFunction<(this: void, pUnit: U<T> | undefined, pSkillParam: P<T, "D2UnitFindArgStrc"> | undefined) => number>;
     readonly "SKILLS_UpdatePassivesAndPets": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "SKILLS_UpdatePetMax": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nSkillId: number) => void>;
-    readonly "SKILLS_UseChargedSkillCharge": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined, nWeaponUnitId: number, pUnit: U<T> | undefined) => number>;
+    readonly "SKILLS_UseChargedSkillCharge": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pSkill: P<T, "D2SkillStrc"> | undefined, pUnit: U<T> | undefined, nWeaponUnitId: number) => number>;
     readonly "SKILLS_ValidateSkillTarget": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, eSkill: number) => number>;
     readonly "SKILL_AllocSkillPoint": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number) => number>;
     readonly "SKILL_ApplyStunState": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pAttacker: U<T> | undefined, pUnit: U<T> | undefined, eState: number) => void>;

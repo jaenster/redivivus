@@ -759,7 +759,7 @@ bool __fastcall Q18_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUni
       if (pQuestData->nStateFlag <= 3) {
         *pbyStatusCode = 1;
         if (pLamEsenData->bNotifiedPlayers == 1 && !pLamEsenData->nPlayersInArea) {
-          *pbyStatusCode = (pQuestData->pGame->nGameType != SGAMETYPE_SINGLEPLAYER) + 8;
+          *pbyStatusCode = pQuestData->pGame->nGameType != SGAMETYPE_SINGLEPLAYER ? 9 : 8;
           return true;
         }
       } else {

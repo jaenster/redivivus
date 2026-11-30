@@ -857,24 +857,6 @@ BOOL __fastcall Skills_SrvDoFunc_067_Charge(::SGAMEDATA * pGame, D2UnitStrc * pU
     return 1;
 }
 
-static inline uint32_t RollSeedInline(D2SeedStrc * pSeed, int nRange) {
-    if (nRange <= 0) {
-      return 0;
-    }
-
-    if (nRange & (nRange - 1)) {
-      uint64_t nSeed = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + pSeed->nSeedHigh;
-      pSeed->nSeedHigh = (uint32_t)(nSeed >> 32);
-      pSeed->nSeedLow = (uint32_t)nSeed;
-      return (uint32_t)nSeed % nRange;
-    }
-
-    uint64_t nSeed = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + pSeed->nSeedHigh;
-    pSeed->nSeedLow = (uint32_t)nSeed;
-    pSeed->nSeedHigh = (uint32_t)(nSeed >> 32);
-    return (uint32_t)nSeed & (nRange - 1);
-}
-
 // Rolls a random physical damage value for pUnit scaled by 256. Reads min/max damage stats from the active weapon (main-hand or off-hand via INVENTORY_GetWeaponHandedness, or bare-hand stats if no weapon). Uses the unit's seed for the RNG roll. Returns the resulting damage value (fixed-point *256).
 static int32_t SKILLPAL_RollRandomDamage(D2UnitStrc * pUnit) {
     int nMinDmg;
@@ -909,7 +891,7 @@ static int32_t SKILLPAL_RollRandomDamage(D2UnitStrc * pUnit) {
       nMaxDmg = nMinDmg + 0x100;
     }
 
-    return RollSeedInline(&pUnit->sSeed, nMaxDmg - nMinDmg) + nMinDmg;
+    return D2_SeedRollLimited(&pUnit->sSeed, nMaxDmg - nMinDmg) + nMinDmg;
 }
 
 // Server strike function for Paladin skill index 35 (Zeal-tier elemental strike). Performs a to-hit check against the current skill target, then calculates fire, cold, and lightning damage from skill calc[0..2], applies passive elemental mastery bonuses to each element, cycles the hit-class through three states (0x20/0x30/0x40) via SKILL_GetParam1/SetParam1, and calls DAMAGE_CalculateAndApplyDamage.
@@ -1450,67 +1432,17 @@ BOOL __fastcall Skills_SrvDoFunc_081_HolyFreeze(::SGAMEDATA * pGame, D2UnitStrc 
     return 0;
 }
 
-// Redemption effect on one corpse. Checks pCorpse is a selectable corpse, optionally rolls a chance check against calc[0], then heals pUnit by calc[1] life and calc[2] mana (both capped to txt max), sets STATE_redeemed on the corpse, and clears its CANBEATTACKED/TARGETABLE flags. Returns 1 if redemption was applied.
-// Called from MISSMODE_RedemptionHitNoMana/WithMana and SKILLPAL_AuraCallback_Redemption.
-BOOL __fastcall SKILLPAL_ApplyRedemptionEffect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCorpse, eD2Skills eSkill, int32_t nSkillLvl, int32_t bSkipChanceRoll) {
-    int32_t nCalcVal;
-    D2SkillsTxt* pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!(pSkillRecord && pCorpse)) {
-      return 0;
-    }
-
-    int nStatVal = D2Common::Skills::SKILLS_IsSelectableCorpse3(pCorpse);
-    if (!nStatVal) {
-      return 0;
-    }
-    if (!bSkipChanceRoll) {
-      uint32_t uRandPct;
-      nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->calc[0], eSkill, nSkillLvl);
-      uRandPct = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-      if ((int)uRandPct >= nCalcVal) {
-        return 0;
-      }
-    }
-
-    nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->calc[1], eSkill, nSkillLvl);
-    int32_t nLifeGain = nCalcVal * 0x100;
-    int32_t nMaxVal = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
-    nStatVal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    nStatVal += nLifeGain;
-    if (nMaxVal < nStatVal) {
-      nStatVal = nMaxVal;
-    }
-
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nStatVal, 0);
-    nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->calc[2], eSkill, nSkillLvl);
-    int32_t nManaGain = nCalcVal * 0x100;
-    nMaxVal = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
-    nStatVal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-    nStatVal += nManaGain;
-    if (nMaxVal < nStatVal) {
-      nStatVal = nMaxVal;
-    }
-
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nStatVal, 0);
-    D2Common::DATATBLS::ItemStats::SetState(pCorpse, STATE_redeemed, 1);
-    pCorpse->eUnitFlags &= ~(UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
-    return 1;
-}
-
 using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
-
-static inline BOOL ApplyRedemptionInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCorpse, eD2Skills eSkill, int32_t nSkillLvl, BOOL bSkipChanceRoll) {
+// Redemption effect on one corpse. Checks pCorpse is a selectable corpse, optionally rolls a chance check against calc[0], then heals pUnit by calc[1] life and calc[2] mana (both capped to txt max), sets STATE_redeemed on the corpse, and clears its CANBEATTACKED/TARGETABLE flags. Returns 1 if redemption was applied.
+// Called from MISSMODE_RedemptionHitNoMana/WithMana and SKILLPAL_AuraCallback_Redemption.
+inline BOOL __fastcall SKILLPAL_ApplyRedemptionEffect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCorpse, eD2Skills eSkill, int32_t nSkillLvl, int32_t bSkipChanceRoll) {
     D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
 
-    if (!pCorpse) {
-      return 0;
-    }
-
-    if (!D2Common::Skills::SKILLS_IsSelectableCorpse3(pCorpse)) {
+    if (!pCorpse || !D2Common::Skills::SKILLS_IsSelectableCorpse3(pCorpse)) {
       return 0;
     }
 
@@ -1550,7 +1482,7 @@ uint32_t __fastcall SKILLPAL_AuraCallback_Redemption(D2SkillCallbackContextStrc 
     D2UnitStrc* pCasterUnit = pContext->pUnit;
     int32_t nSkillLvl = pArgs->nSkillLvl;
     eD2Skills eSkill = pArgs->eSkill;
-    BOOL bResult = ApplyRedemptionInline(pContext->pGame, pCasterUnit, pUnit, eSkill, nSkillLvl, 0);
+    BOOL bResult = SKILLPAL_ApplyRedemptionEffect(pContext->pGame, pCasterUnit, pUnit, eSkill, nSkillLvl, 0);
     if (bResult) {
       ++pArgs->nHitCount;
     }
