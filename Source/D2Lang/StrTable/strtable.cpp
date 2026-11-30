@@ -9,6 +9,7 @@
 #include "Source/D2Lang/D2Lang.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Lang/StrTable/strtable.data.h"
+#include "Source/D2Lang/StrTable/strtable.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1109,51 +1110,31 @@ void __stdcall STRTABLE_FormatUInt64WithAbbrev(uint16_t * wszText, uint32_t dwVa
 }
 
 static void STRTABLE_LoadAbbreviationSymbols() {
-    uint16_t* pwsAbbrevStr;
-    char* pszScanPtr;
     char szAbbrevBuf[8];
-    char cCurChar;
-    if (gpStringTableBase) {
-      pwsAbbrevStr = STRTABLE_GetStringByIndex(gpStringTableBase, gpStringIndexBase, 0x14d0);
-      Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, (uint16_t*)pwsAbbrevStr, 5);
-      if ((uint32_t)(int)strlen(szAbbrevBuf) > 1) {
-        gcAbbrevKilSymbol = 0x4b;
-      } else {
-        gcAbbrevKilSymbol = (short int)szAbbrevBuf[0];
-      }
-      if (gpStringTableBase) {
-        pwsAbbrevStr = STRTABLE_GetStringByIndex(gpStringTableBase, gpStringIndexBase, 0x14d1);
-        Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, (uint16_t*)pwsAbbrevStr, 5);
-        if ((uint32_t)(int)strlen(szAbbrevBuf) > 1) {
-          gcAbbrevMilSymbol = 0x4d;
-        } else {
-          gcAbbrevMilSymbol = (short int)szAbbrevBuf[0];
-        }
-        if (gpStringTableBase) {
-          pwsAbbrevStr = STRTABLE_GetStringByIndex(gpStringTableBase, gpStringIndexBase, 0x14d2);
-          Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, (uint16_t*)pwsAbbrevStr, 5);
-          if ((uint32_t)(int)strlen(szAbbrevBuf) > 1) {
-            gcAbbrevBilSymbol = 0x42;
-          } else {
-            gcAbbrevBilSymbol = (short int)szAbbrevBuf[0];
-          }
-          if (gpStringTableBase) {
-            pwsAbbrevStr = STRTABLE_GetStringByIndex(gpStringTableBase, gpStringIndexBase, 0x14d3);
-            Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, (uint16_t*)pwsAbbrevStr, 5);
-            if ((uint32_t)(int)strlen(szAbbrevBuf) > 1) {
-              gcAbbrevTrilSymbol = 0x54;
-              return;
-            }
-
-            gcAbbrevTrilSymbol = (short int)szAbbrevBuf[0];
-            return;
-          }
-        }
-      }
+    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleStringInline(0x14d0), 5);
+    if (strlen(szAbbrevBuf) > 1) {
+      gcAbbrevKilSymbol = 'K';
+    } else {
+      gcAbbrevKilSymbol = szAbbrevBuf[0];
     }
-
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x246);
-    exit(-1);
+    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleStringInline(0x14d1), 5);
+    if (strlen(szAbbrevBuf) > 1) {
+      gcAbbrevMilSymbol = 'M';
+    } else {
+      gcAbbrevMilSymbol = szAbbrevBuf[0];
+    }
+    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleStringInline(0x14d2), 5);
+    if (strlen(szAbbrevBuf) > 1) {
+      gcAbbrevBilSymbol = 'B';
+    } else {
+      gcAbbrevBilSymbol = szAbbrevBuf[0];
+    }
+    Unicode::UNISYS::UNICODE_WideToMultiByte(szAbbrevBuf, GetLocaleStringInline(0x14d3), 5);
+    if (strlen(szAbbrevBuf) > 1) {
+      gcAbbrevTrilSymbol = 'T';
+    } else {
+      gcAbbrevTrilSymbol = szAbbrevBuf[0];
+    }
 }
 
 // Loads and validates a .tbl string table. Takes ONE argument, the filename, in EDX - all three callers (00525b33, 00525cc5, 00525e54) set EDX only and never touch ECX. The PUSH ECX at 00525923 is MSVC's local-allocation idiom, not a parameter; read as one, it produced a phantom ECX argument that callers passed uninitialised, and that phantom is the local the CRC is computed into and compared against the file's stored CRC.
