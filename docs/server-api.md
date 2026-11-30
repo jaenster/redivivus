@@ -119,9 +119,11 @@ pub fn main() !void {
 }
 ```
 
-Build it against the release with `zig build-exe host.zig -I include -L lib -lredivivus_server
--lc` (and `-rpath lib`), or use `linkSystemLibrary("redivivus_server")` with
-`PKG_CONFIG_PATH=lib/pkgconfig`. Games are created from `on_tick` or a posted function:
+`@cImport` is Zig 0.16's (what d2-dedicated-server builds with). Zig 0.17 dropped it: there,
+`zig translate-c -lc include/redivivus/server.h > rd.zig` (or `b.addTranslateC` in build.zig)
+and `@import("rd.zig")`; this example compiles that way, linked with `-L lib
+-lredivivus_server -lc`. In build.zig, `linkSystemLibrary("redivivus_server")` with
+`PKG_CONFIG_PATH=lib/pkgconfig` finds the release's library. Games are created from `on_tick` or a posted function:
 
 ```zig
 fn createGame(user: ?*anyopaque) callconv(.c) void {
