@@ -120,6 +120,7 @@ WIN32POSIX_SIZE(fd_set, 0x104, 0x208);
 #define INADDR_NONE 0xffffffff
 #define INVALID_SOCKET ((SOCKET)(~0))
 #define SOCKET_ERROR (-1)
+#define WSAEWOULDBLOCK 10035
 
 // WSAGetLastError and WSACleanup are d2_platform.h's.
 int WSAStartup(WORD wVersionRequested, LPWSADATA lpWSAData);
