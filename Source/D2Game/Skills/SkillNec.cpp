@@ -1735,7 +1735,7 @@ BOOL __fastcall Skills_SrvDoFunc_062_BonePrison(::SGAMEDATA * pGame, D2UnitStrc 
     }
 
     D2UnitStrc* pFirstMinion = nullptr;
-    for (int i = 0; i < 12; ++i) {
+    for (int i = 0; i < (int)_countof(gaMissileOffsets_BoneStructure); ++i) {
       D2UnitStrc* pMinion = SKILLNEC_CreateSummonAtPosition(pGame, nCursorX + gaMissileOffsets_BoneStructure[i], nCursorY + gnSkillMissileSubCount_BoneStructure[i], nSkillLvl, eSkill, pUnit);
       if (pMinion) {
         if (!pFirstMinion) {

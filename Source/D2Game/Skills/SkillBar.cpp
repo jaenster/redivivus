@@ -932,12 +932,7 @@ BOOL __fastcall SKILL_DeactivateAndRestoreCollision(::SGAMEDATA * pGameStrc, D2U
       return 0;
     }
 
-    int nUnitType = UNIT_COUNT;
-    if (pUnit) {
-      nUnitType = pUnit->eUnitType;
-    }
-
-    int bIsPlayerUnit = nUnitType == UNIT_PLAYER;
+    int bIsPlayerUnit = D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER;
     int nCollisionFlag = bIsPlayerUnit ? 0x80 : 0x100;
     int nMoveTestMask = bIsPlayerUnit ? 0x1c09 : 0x3c01;
     if (nCollideX && nCollideY) {
