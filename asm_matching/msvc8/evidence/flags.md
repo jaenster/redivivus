@@ -397,6 +397,24 @@ experiment   gained   lost   TUs that gain
   `strlen`/`strcmp`/`memcmp` never (always expanded); `/O2`'s intrinsics
   already reproduce that.
 
+## /EHa for Fog - DONE, adopted for Fog
+
+The sweep above found nothing for `/EHa` because the tree then spelled every C++ EH frame by hand
+(`ExceptionList`, a try-level local, a `__GSHandlerCheck_EH_*` stub), and a hand-written frame is
+the same under either model. Once LogManager's message queue was written as the classes it is (TSList,
+TSLinkedNode and TSLink with real constructors and destructors), the frames told the models apart:
+
+* `~TSLinkedNode` (0040faa0), `TSList()` (0040fb50) and `TSLinkedNode()` (0040fcb0) contain no call
+  that can throw, yet the original gives each a FuncInfo frame with a state for the members built so
+  far. Under `/EHsc` VC8 proves no exception can arise and drops the frame; under `/EHa` (any
+  instruction may fault) it keeps it, byte for byte.
+* `TSList::Clear` (0040fed0) inlines `~Message`, whose body is empty: the original still spills `this`
+  to the frame and sets state -1 before the base destructor call. Only `/EHa` does that.
+
+Measured with the row on `Source/Fog/`: all 24 Fog TUs rebuilt and checked, those five functions and
+`~TSList` (0040fd90) MATCH, no function of the module loses its MATCH. The other modules keep `/EHsc`
+until a class there is modelled and measured the same way.
+
 ## /GL (LTCG) for Fog/Debug - measured, not adoptable by the oracle yet
 
 The Rich header counts 12 `Utc1400_LTCG_CPP` objects. Fog/Debug's symbol

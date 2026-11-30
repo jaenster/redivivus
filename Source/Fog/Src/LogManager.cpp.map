@@ -1000,7 +1000,7 @@
       "dh": "bac50674"
     },
     {
-      "name": "UnlinkListNodeDouble",
+      "name": "~LogNode",
       "address": "0040faa0",
       "lines": [
         {
@@ -1008,7 +1008,7 @@
           "address": "0040faa0"
         }
       ],
-      "namespace": "Fog::Src::LogManager",
+      "namespace": "Fog::Src::LogManager::LogNode",
       "calledFunctions": [
         "UnlinkListNodeDouble"
       ],
@@ -1024,7 +1024,7 @@
       ]
     },
     {
-      "name": "InitListHead",
+      "name": "LogList<>",
       "address": "0040fb50",
       "lines": [
         {
@@ -1032,7 +1032,7 @@
           "address": "0040fb50"
         }
       ],
-      "namespace": "Fog::Src::LogManager",
+      "namespace": "Fog::Src::LogManager::LogList<>",
       "calledFunctions": [
         "InitListHead"
       ],
@@ -1115,7 +1115,7 @@
       ]
     },
     {
-      "name": "ClearListNode",
+      "name": "LogNode",
       "address": "0040fcb0",
       "lines": [
         {
@@ -1123,7 +1123,7 @@
           "address": "0040fcb0"
         }
       ],
-      "namespace": "Fog::Src::LogManager",
+      "namespace": "Fog::Src::LogManager::LogNode",
       "calledFunctions": [
         "ClearListNode"
       ],
@@ -1136,7 +1136,7 @@
       ]
     },
     {
-      "name": "RemoveAllListNodes",
+      "name": "UnlinkAll",
       "address": "0040fd00",
       "lines": [
         {
@@ -1144,7 +1144,7 @@
           "address": "0040fd00"
         }
       ],
-      "namespace": "Fog::Src::LogManager",
+      "namespace": "Fog::Src::LogManager::LogList<>",
       "calledFunctions": [
         "RemoveAllListNodes"
       ],
@@ -1186,7 +1186,7 @@
       ]
     },
     {
-      "name": "TeardownListFull",
+      "name": "~LogList<>",
       "address": "0040fd90",
       "lines": [
         {
@@ -1194,7 +1194,7 @@
           "address": "0040fd90"
         }
       ],
-      "namespace": "Fog::Src::LogManager",
+      "namespace": "Fog::Src::LogManager::LogList<>",
       "calledFunctions": [
         "TeardownListFull",
         "RemoveAllListNodes"
@@ -1266,7 +1266,7 @@
       ]
     },
     {
-      "name": "DestroyAllListNodes",
+      "name": "Clear",
       "address": "0040fed0",
       "lines": [
         {
@@ -1274,7 +1274,7 @@
           "address": "0040fed0"
         }
       ],
-      "namespace": "Fog::Src::LogManager",
+      "namespace": "Fog::Src::LogManager::LogList<>",
       "calledFunctions": [
         "DestroyAllListNodes",
         "UnlinkListNodeDouble",
@@ -1914,46 +1914,6 @@
       ]
     },
     {
-      "name": "__GSHandlerCheck_EH_6c9d3b",
-      "address": "006c9d3b",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006c9d3b"
-        }
-      ],
-      "namespace": "Fog::Src::LogManager",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6c9d3b",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "2fff6432",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
-    },
-    {
       "name": "__GSHandlerCheck_EH_6c9d98",
       "address": "006c9d98",
       "lines": [
@@ -1974,46 +1934,6 @@
         "_EXCEPTION_DISPOSITION"
       ],
       "dh": "83a00ae3",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
-    },
-    {
-      "name": "__GSHandlerCheck_EH_6c9dc8",
-      "address": "006c9dc8",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006c9dc8"
-        }
-      ],
-      "namespace": "Fog::Src::LogManager",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6c9dc8",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "c140479b",
       "paramStorage": [
         [
           "pExceptionRecord",

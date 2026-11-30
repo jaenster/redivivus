@@ -14905,14 +14905,12 @@ export interface NS_Fog_Src_LogManager<T extends Tier> {
     readonly "Atomic64Load": EngineFunction<(this: void, pllResult: P<T, "int64_t"> | undefined, pllSource: P<T, "int64_t"> | undefined) => void>;
     readonly "Atomic64Store": EngineFunction<(this: void, pllTarget: P<T, "int64_t"> | undefined, pllValue: P<T, "int64_t"> | undefined) => void>;
     readonly "BenchmarkCpuSpeed": EngineFunction<(this: void) => number>;
-    readonly "ClearListNode": EngineFunction<(this: void, pNode: P<T, "uint32_t"> | undefined) => void>;
     readonly "CloseLogFileByName": EngineFunction<(this: void, szFileName: P<T, "uint8_t"> | undefined) => void>;
     readonly "CloseStaleLogFileHandles": EngineFunction<(this: void) => void>;
     readonly "ComputeAbsoluteFromRelative": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined, pBase: number) => P<T, "StormLinkStrc"> | undefined>;
     readonly "DecodeCpuModelName": EngineFunction<(this: void, nModel: number, nBrandId: number, pOutName: P<T, "char"> | undefined, nVendor: number, nFamily: number, nType: number) => void>;
     readonly "DeleteOldLogFile": EngineFunction<(this: void, pRefFileTime: P<T, "FILETIME"> | undefined, szFileName: P<T, "char"> | undefined) => void>;
     readonly "DeleteOldLogFiles": EngineFunction<(this: void) => void>;
-    readonly "DestroyAllListNodes": EngineFunction<(this: void, pListHead: P<T, "StormLinkedListStrc"> | undefined) => void>;
     readonly "DestroyListNodeAndFree": EngineFunction<(this: void, pThis: P<T, "void"> | undefined, bFreeMemory: number) => P<T, "void"> | undefined>;
     readonly "DestroyListWithHandler": EngineFunction<(this: void, pListHead: P<T, "intptr_t"> | undefined) => void>;
     readonly "DetectCpuVendor": EngineFunction<(this: void) => number>;
@@ -14933,7 +14931,6 @@ export interface NS_Fog_Src_LogManager<T extends Tier> {
     readonly "GetTimestamp": EngineFunction<(this: void) => number>;
     readonly "InitCriticalSection": EngineFunction<(this: void, pElement: P<T, "void"> | undefined) => P<T, "void"> | undefined>;
     readonly "InitHighResTimer": EngineFunction<(this: void) => void>;
-    readonly "InitListHead": EngineFunction<(this: void, pListHead: P<T, "StormLinkedListStrc"> | undefined) => void>;
     readonly "InitLogFilePathPointers": EngineFunction<(this: void, pPathPtrArray: P<T, "uint8_t"> | undefined, nCount: number) => void>;
     readonly "InsertListNode": EngineFunction<(this: void, ppListHead: P<T, "intptr_t"> | undefined, pNode: P<T, "intptr_t"> | undefined, bInsertAtHead: number, ppTarget: P<T, "intptr_t"> | undefined) => void>;
     readonly "IsWindowsNT": EngineFunction<(this: void) => number>;
@@ -14962,7 +14959,6 @@ export interface NS_Fog_Src_LogManager<T extends Tier> {
     readonly "NormalizeListNodePointer": EngineFunction<(this: void, pThis: number, pNodePtr: number) => number>;
     readonly "OpenLogFileWithTimestamp": EngineFunction<(this: void, szFilePrefix: P<T, "char"> | undefined, pSystemTime: P<T, "LPSYSTEMTIME"> | undefined, szOpenMode: P<T, "char"> | undefined, pbIsNewFile: P<T, "int"> | undefined, szOutPath: P<T, "char"> | undefined, nOutPathLen: number) => P<T, "FILE"> | undefined>;
     readonly "ReadLogFileRange": EngineFunction<(this: void, szFileName: P<T, "uint8_t"> | undefined, nStartOffset: number, nEndOffset: number) => P<T, "char"> | undefined>;
-    readonly "RemoveAllListNodes": EngineFunction<(this: void, pListHead: P<T, "StormLinkedListStrc"> | undefined) => void>;
     readonly "RemoveListNode": EngineFunction<(this: void, pListHead: P<T, "StormLinkedListStrc"> | undefined, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
     readonly "ReturnParam2_Stub": EngineFunction<(this: void, dwParam1: number, dwParam2: number) => number>;
     readonly "SehHandler_6c9e6a": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
@@ -14973,9 +14969,7 @@ export interface NS_Fog_Src_LogManager<T extends Tier> {
     readonly "StaticInit_gLogFileCS": EngineFunction<(this: void) => void>;
     readonly "StaticInit_gLogMessageQueueCS": EngineFunction<(this: void) => void>;
     readonly "StopLogWriterThread": EngineFunction<(this: void) => void>;
-    readonly "TeardownListFull": EngineFunction<(this: void, pListHead: P<T, "StormLinkedListStrc"> | undefined) => void>;
     readonly "UnlinkListNode": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
-    readonly "UnlinkListNodeDouble": EngineFunction<(this: void, pNode: P<T, "intptr_t"> | undefined) => void>;
     readonly "Unreferenced_0040eb40": EngineFunction<(this: void, param_1: number) => number>;
     readonly "Unreferenced_0040f520": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined) => P<T, "void"> | undefined>;
     readonly "Unreferenced_0040f580": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => number>;
@@ -14985,9 +14979,7 @@ export interface NS_Fog_Src_LogManager<T extends Tier> {
     readonly "WriteRealmStartupHeader": EngineFunction<(this: void, pFile: P<T, "FILE"> | undefined) => void>;
     readonly "ZeroListNode": EngineFunction<(this: void, pNode: P<T, "uint32_t"> | undefined) => void>;
     readonly "__GSHandlerCheck_EH_6c9d08": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6c9d3b": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "__GSHandlerCheck_EH_6c9d98": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6c9dc8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "__GSHandlerCheck_EH_6c9e11": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
     readonly "__GSHandlerCheck_EH_6c9e38": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
@@ -15925,7 +15917,6 @@ export interface NS_Storm_Source_SSignature<T extends Tier> {
     readonly "Unreferenced_00425830": EngineFunction<(this: void, pValue: P<T, "uint32_t"> | undefined, pBytes: P<T, "uint8_t"> | undefined) => number>;
     readonly "Unreferenced_00425ee0": EngineFunction<(this: void, nValue: number, pBytes: P<T, "uint8_t"> | undefined) => void>;
     readonly "__GSHandlerCheck_EH_6c9ef8": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
-    readonly "__GSHandlerCheck_EH_6c9f28": EngineFunction<(this: void, pExceptionRecord: P<T, "EHExceptionRecord"> | undefined, pRegistrationNode: P<T, "EHRegistrationNode"> | undefined, pContext: P<T, "_CONTEXT"> | undefined, pDispatcherContext: P<T, "void"> | undefined) => number>;
 }
 export interface NS_Storm_Source_SSystem<T extends Tier> {
     readonly "ILT_strpbrk": EngineFunction<(this: void, _Str: P<T, "char"> | undefined, _Control: P<T, "char"> | undefined) => P<T, "char"> | undefined>;

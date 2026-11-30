@@ -131,7 +131,6 @@ void __fastcall CryptRSA_Prepare(struct BigData * * ppKey, int, void * pModulusB
 void __fastcall CryptRSA_Process(struct BigData * * ppKey, int, uint8_t * pData, uint32_t nDataLen);
 void __fastcall SSIG_FreeBigNum_Unref_00518b80(uint32_t * pBigNum);
 _EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9ef8(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9f28(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
 #endif // D2_MODULE_Storm
 // 2 internal functions (defined in .cpp)
 
