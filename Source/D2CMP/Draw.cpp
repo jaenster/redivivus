@@ -449,7 +449,6 @@ void __stdcall DRAW_SetPaletteMask(uint8_t * pMaskData) {
 }
 
 void __stdcall DRAW_BuildAlphaBlendTables(LPPALETTEENTRY pPalette) {
-    uint8_t* pTables = (uint8_t*)pPalette;
     uint32_t nAlphaLevel = 0;
     if (3 > nAlphaLevel) {
       do {
@@ -472,10 +471,10 @@ void __stdcall DRAW_BuildAlphaBlendTables(LPPALETTEENTRY pPalette) {
         const int iAlphaFactor = 0xff - nAlphaValue;
         while (nOuter < 0x100) {
           for (int nInner = 0; 0x100 > nInner; nInner++) {
-            pTables[0x3500 + (nAlphaLevel << 16) + nInner * 0x100 + nOuter] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100,
-              (uint8_t)((uint32_t)(pTables[nInner * 4 + 0] * iAlphaFactor + pTables[nOuter * 4 + 0] * nAlphaValue) / 0xff),
-              (uint8_t)((uint32_t)(pTables[nInner * 4 + 1] * iAlphaFactor + pTables[nOuter * 4 + 1] * nAlphaValue) / 0xff),
-              (uint8_t)((uint32_t)(pTables[nInner * 4 + 2] * iAlphaFactor + pTables[nOuter * 4 + 2] * nAlphaValue) / 0xff));
+            ((uint8_t*)pPalette)[0x3500 + (nAlphaLevel << 16) + nInner * 0x100 + nOuter] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100,
+              (uint8_t)((uint32_t)(pPalette[nInner].peRed * iAlphaFactor + pPalette[nOuter].peRed * nAlphaValue) / 0xff),
+              (uint8_t)((uint32_t)(pPalette[nInner].peGreen * iAlphaFactor + pPalette[nOuter].peGreen * nAlphaValue) / 0xff),
+              (uint8_t)((uint32_t)(pPalette[nInner].peBlue * iAlphaFactor + pPalette[nOuter].peBlue * nAlphaValue) / 0xff));
           }
 
           nOuter++;
