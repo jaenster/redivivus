@@ -60,55 +60,40 @@ void __fastcall NET_D2GS_SERVER_LogSentPacket(char * pBytes, uint32_t nSize) {
 
 // 1.14d mac: 002ececd
 uint32_t __fastcall NET_D2GS_SERVER_CompressPacket(char * pBuffer, uint32_t nBufferSize, char * pBytes, uint32_t nBytesSize) {
-    uint32_t nNumBits;
-    uint8_t* pOutCur;
-    uint8_t byPending = 0;
+    char* pStart = pBuffer;
     int nBitsFree = 8;
-    uint8_t* pOut = (uint8_t*)pBuffer;
-    uint32_t nBufferLeft = nBufferSize;
-    if (!nBytesSize) {
-      return (uint32_t)((intptr_t)pOut - (intptr_t)pBuffer);
-    }
-
-    do {
-      uint8_t bVar1;
-      bVar1 = *pBytes;
+    uint8_t byPending = 0;
+    while (nBytesSize) {
+      uint8_t bySymbol = *pBytes++;
       nBytesSize--;
-      pBytes++;
-      nNumBits = (uint32_t)Source::SSComp::gabHuffmanCodeLengths[bVar1];
-      bVar1 = Source::SSComp::gabHuffmanNextTable[bVar1];
-      pOutCur = pOut;
-      if ((int)nNumBits >= nBitsFree) {
-        do {
-          nNumBits -= nBitsFree;
-          if (!nBufferLeft) {
-            return 0;
-          }
+      int nNumBits = Source::SSComp::gabHuffmanCodeLengths[bySymbol];
+      uint32_t nCode = Source::SSComp::gabHuffmanNextTable[bySymbol];
+      while (nNumBits >= nBitsFree) {
+        nNumBits -= nBitsFree;
+        if (!nBufferSize--) {
+          return 0;
+        }
 
-          nBitsFree = 8;
-          pOut = pOutCur + 1;
-          *pOutCur = bVar1 >> D2_SHIFT_COUNT(nNumBits) | byPending;
-          byPending = 0;
-          pOutCur = pOut;
-          nBufferLeft = nBufferLeft - 1;
-        } while (7 < (int)nNumBits);
+        *pBuffer++ = nCode >> D2_SHIFT_COUNT(nNumBits) | byPending;
+        nBitsFree = 8;
+        byPending = 0;
       }
+
       if (nNumBits) {
         nBitsFree -= nNumBits;
-        byPending |= bVar1 << D2_SHIFT_COUNT(nBitsFree);
+        byPending |= nCode << D2_SHIFT_COUNT(nBitsFree);
       }
-    } while (nBytesSize);
-
-    if (nBitsFree >= 8) {
-      return (uint32_t)((intptr_t)pOut - (intptr_t)pBuffer);
-    }
-    if (!nBufferLeft) {
-      return 0;
     }
 
-    *pOut = byPending;
-    pOut++;
-    return (uint32_t)((intptr_t)pOut - (intptr_t)pBuffer);
+    if (nBitsFree < 8) {
+      if (!nBufferSize) {
+        return 0;
+      }
+
+      *pBuffer++ = byPending;
+    }
+
+    return pBuffer - pStart;
 }
 
 int32_t __fastcall NET_D2GS_CLIENT_DecompressPacket(char * pBuffer, uint32_t nBufferSize, char * pBytes, uint32_t nBytesSize) {
