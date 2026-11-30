@@ -10,6 +10,12 @@
 static_assert(sizeof(D2PcxHeaderStrc) == 0x80, "D2PcxHeaderStrc: the PCX file header is the 0x80 bytes on disk");
 static_assert(sizeof(PcxPaletteTrailer) == 0x301, "PcxPaletteTrailer: the PCX palette trailer is the 0x301 bytes on disk");
 
+// The screen blend takes the brightest channel with the Windows SDK max macro, as windef.h
+// defines it for VC8.
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
@@ -509,66 +515,32 @@ void __stdcall DRAW_BuildMultiplicativeBlendTable(LPPALETTEENTRY pPalette) {
 }
 
 void __stdcall DRAW_BuildScreenBlendAndDesatTable(LPPALETTEENTRY pPalette) {
-    uint8_t bRed;
-    int iScreenFactor;
-    uint8_t bGreen;
-    uint8_t* pbColorInner;
-    int nInnerLoop;
-    LPPALETTEENTRY pDest;
-    uint8_t nBlueComponent;
-    uint32_t nScreenWeight = 0;
-    uint8_t* pbColorOuter = &pPalette->peBlue;
-    do {
-      bRed = ((tagPALETTEENTRY*)(pbColorOuter - 2))->peRed;
-      nBlueComponent = *pbColorOuter;
-      bGreen = pbColorOuter[-1];
-      if (bRed > 0) {
-        bRed += (char)((int)(uint32_t)bRed / -3);
+    uint8_t* pTables = (uint8_t*)pPalette;
+    for (uint32_t nColorIndex = 0; nColorIndex < 0x100; nColorIndex++) {
+      uint8_t nRed = pTables[nColorIndex * 4 + 0];
+      uint8_t nGreen = pTables[nColorIndex * 4 + 1];
+      uint8_t nBlue = pTables[nColorIndex * 4 + 2];
+      if (nRed > 0) {
+        nRed += nRed / -3;
       }
-      if (nBlueComponent > 0) {
-        nBlueComponent += (char)((int)(uint32_t)nBlueComponent / -3);
+      if (nBlue > 0) {
+        nBlue += nBlue / -3;
       }
-      if (bGreen > 0) {
-        bGreen += (char)((int)(uint32_t)bGreen / -3);
+      if (nGreen > 0) {
+        nGreen += nGreen / -3;
       }
+      pTables[0x6b500 + nColorIndex] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, nRed, nGreen, nBlue);
+    }
 
-      bRed = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, (uint32_t)bRed, (uint32_t)bGreen, (uint32_t)nBlueComponent);
-      (&pPalette[0x1ad40].peRed)[nScreenWeight] = bRed;
-      nScreenWeight++;
-      pbColorOuter += 4;
-    } while (nScreenWeight < 0x100);
-
-    pbColorOuter = &pPalette->peGreen;
-    LPPALETTEENTRY pDestTable = pPalette + 0x16d40;
-    for (int nOuterLoop = 0; nOuterLoop < 0x100; nOuterLoop++) {
-      uint8_t bMaxComponent;
-      bRed = ((tagPALETTEENTRY*)(pbColorOuter - 1))->peRed;
-      bGreen = bRed;
-      if (bRed <= *pbColorOuter) {
-        bGreen = *pbColorOuter;
+    for (uint32_t nOuter = 0; nOuter < 0x100; nOuter++) {
+      const uint32_t nScreenWeight = max(max(pTables[nOuter * 4 + 0], pTables[nOuter * 4 + 1]), pTables[nOuter * 4 + 2]);
+      const uint32_t nInverseWeight = 0xff - nScreenWeight;
+      for (uint32_t nInner = 0; nInner < 0x100; nInner++) {
+        pTables[0x5b500 + nInner * 0x100 + nOuter] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100,
+          (uint8_t)((pTables[nOuter * 4 + 0] * nScreenWeight + pTables[nInner * 4 + 0] * nInverseWeight) / 0xff),
+          (uint8_t)((pTables[nOuter * 4 + 1] * nScreenWeight + pTables[nInner * 4 + 1] * nInverseWeight) / 0xff),
+          (uint8_t)((pTables[nOuter * 4 + 2] * nScreenWeight + pTables[nInner * 4 + 2] * nInverseWeight) / 0xff));
       }
-
-      bMaxComponent = pbColorOuter[1];
-      if (bGreen > pbColorOuter[1]) {
-        bMaxComponent = *pbColorOuter;
-        if (bRed > *pbColorOuter) {
-          bMaxComponent = bRed;
-        }
-      }
-
-      nScreenWeight = (uint32_t)bMaxComponent;
-      iScreenFactor = 0xff - nScreenWeight;
-      pbColorInner = &pPalette->peGreen;
-      pDest = pDestTable;
-      for (nInnerLoop = 0; nInnerLoop < 0x100; nInnerLoop++) {
-        bRed = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, (uint8_t)(((uint32_t)((tagPALETTEENTRY*)(pbColorInner - 1))->peRed * iScreenFactor + ((tagPALETTEENTRY*)(pbColorOuter - 1))->peRed * nScreenWeight) / 0xff), (uint8_t)(((uint32_t)*pbColorInner * iScreenFactor + *pbColorOuter * nScreenWeight) / 0xff), (uint8_t)(((uint32_t)pbColorInner[1] * iScreenFactor + pbColorOuter[1] * nScreenWeight) / 0xff));
-        pDest->peRed = bRed;
-        pDest += 0x40;
-        pbColorInner += 4;
-      }
-
-      pbColorOuter += 4;
-      pDestTable = (LPPALETTEENTRY)&pDestTable->peGreen;
     }
 }
 
