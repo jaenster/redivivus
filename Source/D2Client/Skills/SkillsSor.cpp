@@ -14,7 +14,9 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Client/Skills/SkillsMon.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -192,66 +194,36 @@ BOOL __fastcall Skills_CltDoFunc_Sor_Inferno(D2UnitStrc * pUnit, eD2Skills eSkil
 
 // Client-side StFunc that checks whether the caster's confirmed target unit falls within the aura's range. Computes squared distance between caster and target (handling static/dynamic paths), compares against (aurarangecalc)^2, and additionally verifies neither unit is in town and that CanInteractWith returns true for non-monster targets. Returns TRUE if in range.
 // 1.14d mac: 00092659
-BOOL __fastcall Skills_CltStFunc_CheckTargetInAuraRange(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nTargetY) {
-    int nCasterY;
-    int32_t nDistSq;
-    D2RoomStrc* pRoom;
-    BOOL bIsInTown;
-    uint32_t bCanInteractWith;
-    int32_t nTargetX;
-    eD2UnitType eUnitType;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+BOOL __fastcall Skills_CltStFunc_CheckTargetInAuraRange(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
     D2UnitStrc* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (pTargetUnit) {
-      int32_t nAuraRange;
-      nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nTargetY);
-      eUnitType = pTargetUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nTargetY = pTargetUnit->pPath.pStaticPath->nPosY;
-      } else if (pTargetUnit->pPath.pDynamicPath) {
-        nTargetY = D2Common::PATH::DynamicPath::GetYPos(pTargetUnit->pPath.pDynamicPath);
-      } else {
-        nTargetY = 0;
+    if (!pTargetUnit) {
+      return 0;
+    }
+
+    int32_t nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
+    nAuraRange *= nAuraRange;
+    if (D2Common::PATH::DynamicPath::GetDistanceSquaredXY(D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit)) > nAuraRange) {
+      return 0;
+    }
+
+    if (D2Common::Units::GetTypeInline(pTargetUnit) <= UNIT_MONSTER) {
+      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+        return 0;
       }
 
-      eUnitType = pTargetUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nTargetX = pTargetUnit->pPath.pStaticPath->nPosX;
-      } else if (pTargetUnit->pPath.pDynamicPath) {
-        nTargetX = D2Common::PATH::DynamicPath::GetXPos(pTargetUnit->pPath.pDynamicPath);
-      } else {
-        nTargetX = 0;
-      }
-
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nCasterY = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nCasterY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nCasterY = 0;
-      }
-
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nDistSq = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nDistSq = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nDistSq = 0;
-      }
-
-      nDistSq = D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nDistSq, nCasterY, nTargetX, nTargetY);
-      if (nDistSq <= nAuraRange * nAuraRange && (pTargetUnit->eUnitType > UNIT_MONSTER || (pRoom = D2Common::Units::UNITS_GetRoom(pUnit) , pRoom && (bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) , !bIsInTown)) && (pRoom = D2Common::Units::UNITS_GetRoom(pTargetUnit) , pRoom != 0) && (bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) , !bIsInTown && (bCanInteractWith = UNIT::CUnit::CanInteractWith(pUnit, pTargetUnit) , bCanInteractWith != 0)))) {
-        return 1;
+      pRoom = D2Common::Units::UNITS_GetRoom(pTargetUnit);
+      if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) || !UNIT::CUnit::CanInteractWith(pUnit, pTargetUnit)) {
+        return 0;
       }
     }
 
-    return 0;
+    return 1;
 }
 
 // 1.14d mac: 00092808
