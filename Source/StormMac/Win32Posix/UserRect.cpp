@@ -1,6 +1,7 @@
 // Win32Posix: rectangles (Win32Mac: Win32_Rect.cpp). Empty means right <= left or
 // bottom <= top; the right and bottom edges are outside, as on Windows.
-#include "Source/StormMac/Win32Posix/UserInternal.h"
+// Plain arithmetic on the SDK's records, which d2_platform.h (forced ahead of the unit) declares:
+// no window state, so the headless layer (UserHeadless.cpp) links it too.
 
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 

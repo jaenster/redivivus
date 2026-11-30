@@ -4,7 +4,9 @@
 // Mach exception server).
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 
+#if !D2_WIN32POSIX_HEADLESS
 #include <SDL3/SDL_misc.h>
+#endif
 #include <ctype.h>
 #include <dlfcn.h>
 #include <errno.h>
@@ -92,7 +94,12 @@ HINSTANCE ShellExecuteA(HWND hwnd, LPCSTR lpOperation, LPCSTR lpFile, LPCSTR lpP
         return (HINSTANCE)SE_ERR_FNF_VALUE;
     }
     if (IsUrl(lpFile)) {
+#if D2_WIN32POSIX_HEADLESS
+        // No desktop and no browser: a headless process opens no URL.
+        return (HINSTANCE)SE_ERR_NOASSOC_VALUE;
+#else
         return (HINSTANCE)(SDL_OpenURL(lpFile) ? SHELL_SUCCESS_VALUE : SE_ERR_NOASSOC_VALUE);
+#endif
     }
     std::string sDir = lpDirectory && *lpDirectory ? Path_ToPosix(lpDirectory) : std::string();
     std::string sPath = Path_ToPosix(lpFile);
@@ -127,7 +134,12 @@ HINSTANCE ShellExecuteA(HWND hwnd, LPCSTR lpOperation, LPCSTR lpFile, LPCSTR lpP
 }
 
 int STORM_LaunchURL(char* szURL) {
+#if D2_WIN32POSIX_HEADLESS
+    (void)szURL;
+    return 0;
+#else
     return szURL && *szURL && SDL_OpenURL(szURL);
+#endif
 }
 
 HRESULT SHGetFolderPathA(HWND hwnd, int nFolder, HANDLE hToken, DWORD dwFlags, LPSTR pszPath) {
