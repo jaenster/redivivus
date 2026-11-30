@@ -8792,7 +8792,7 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
     readonly "ITEMMODE_CheckDuplicateQuestItem": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, pOtherItemsTxt: P<T, "D2ItemsTxt"> | undefined) => number>;
     readonly "ITEMMODE_CheckInventorySpace": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "ITEMMODE_CheckItemRequirements": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
-    readonly "ITEMMODE_CheckItemTypeConflict": EngineFunction<(this: void, pnExistingTypeFlags: P<T, "int"> | undefined, pnNewTypeFlags: P<T, "int"> | undefined) => number>;
+    readonly "ITEMMODE_CheckItemTypeConflict": EngineFunction<(this: void, pnNewTypeFlags: P<T, "int"> | undefined, pnExistingTypeFlags: P<T, "int"> | undefined) => number>;
     readonly "ITEMMODE_CheckQuestItemCodePair": EngineFunction<(this: void, pItemsTxt1: P<T, "D2ItemsTxt"> | undefined, pItemsTxt2: P<T, "D2ItemsTxt"> | undefined, nCode1: number, nCode2: number) => number>;
     readonly "ITEMMODE_ConsumeItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
     readonly "ITEMMODE_ConsumeItemAndRemove": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pItem: U<T> | undefined) => void>;
@@ -8813,7 +8813,7 @@ export interface NS_D2Game_ITEMS_ItemMode<T extends Tier> {
     readonly "ITEMMODE_GetItemGoldValue": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
     readonly "ITEMMODE_GetItemPageForUnit": EngineFunction<(this: void, nUpdateType: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
     readonly "ITEMMODE_GetItemSkillId": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
-    readonly "ITEMMODE_GetItemTypeFlags": EngineFunction<(this: void, pOwner: U<T> | undefined, pnTypeFlags: P<T, "int32_t"> | undefined, pUnit: U<T> | undefined) => void>;
+    readonly "ITEMMODE_GetItemTypeFlags": EngineFunction<(this: void, pUnit: U<T> | undefined, pnTypeFlags: P<T, "int32_t"> | undefined, pOwner: U<T> | undefined) => void>;
     readonly "ITEMMODE_GetSocketCount": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "ITEMMODE_HandleItemDurability": EngineFunction<(this: void, dwParam: number, pUnit: U<T> | undefined, pScroll: U<T> | undefined, bDryRun: number) => U<T> | undefined>;
     readonly "ITEMMODE_HandleItemPickup": EngineFunction<(this: void, nParam: P<T, "SGAMEDATA"> | undefined, pItemCodeTable: P<T, "uint8_t"> | undefined, pUnit: U<T> | undefined, bPreferGood: number) => number>;

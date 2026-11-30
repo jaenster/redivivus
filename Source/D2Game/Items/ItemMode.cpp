@@ -1656,7 +1656,7 @@ using ::D2Common::Units::GetTypeInline;
 
 // Fills a 10-element flag array (pdwParam[0..9]) describing the weapon/item type of pUnit for use by item-mode evaluation. Flags: [0]=Bow, [1]=Crossbow, [2]=BowQuiver, [3]=CrossbowQuiver, [4]=AnyShield, [5]=Weapon, [6]=TwoHanded, [7]=Assassin-HTH or Druid special, [8]=Throwable, [9]=Ring. pnParam supplies the player unit for class checks; halts with error if either pointer is NULL.
 // 1.14d mac: 001b7b07
-static void ITEMMODE_GetItemTypeFlags(D2UnitStrc * pOwner, int32_t * pnTypeFlags, D2UnitStrc * pUnit) {
+static void ITEMMODE_GetItemTypeFlags(D2UnitStrc * pUnit, int32_t * pnTypeFlags, D2UnitStrc * pOwner) {
     uint32_t bIsOfType;
     int32_t nLine;
     if (!pUnit) {
@@ -1734,7 +1734,7 @@ static void ITEMMODE_GetItemTypeFlags(D2UnitStrc * pOwner, int32_t * pnTypeFlags
 }
 
 // 1.14d mac: 001b7cd0
-static BOOL ITEMMODE_CheckItemTypeConflict(int * pnExistingTypeFlags, int * pnNewTypeFlags) {
+static BOOL ITEMMODE_CheckItemTypeConflict(int * pnNewTypeFlags, int * pnExistingTypeFlags) {
     if (*pnNewTypeFlags && pnExistingTypeFlags[2] || pnNewTypeFlags[2] && *pnExistingTypeFlags) {
       return 1;
     }
@@ -1751,133 +1751,101 @@ static BOOL ITEMMODE_CheckItemTypeConflict(int * pnExistingTypeFlags, int * pnNe
 // Determines the body-location slot into which an item should be equipped on a unit, writing the chosen eD2BodyLoc to *pnBodyLoc. When bAutoEquip is clear it first verifies the item passes full equip requirements; otherwise only checks the required body type. Validates the item is identified, not broken/disabled, not a throwing potion. Handles quiver/ammo matching against the weapon already in the R/L arm, reads the item's two candidate body locations from ItemTypes.txt, and resolves conflicts between the new item and items already in those slots via ITEMMODE_GetItemTypeFlags/CheckItemTypeConflict. Returns 1 (with slot written) if a placement was found, 0 otherwise; halts via ErrorManager on null unit/item.
 // @sourcefile .\ITEMS\ItemMode.cpp
 BOOL __fastcall ITEMMODE_FindBestBodyLocForItem(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_t * pnBodyLoc, uint32_t bAutoEquip) {
-    BOOL bItemFlag;
+    BOOL bShootsMatch;
     eD2ItemTypes eItemType;
     D2UnitStrc* pRightArmItem;
     D2UnitStrc* pSecondBodyLocItem;
     int32_t aNewItemTypeFlags[10];
-    int aExistingItemTypeFlags[10];
+    int32_t aExistingItemTypeFlags[10];
     D2UnitStrc* pLeftArmItem;
+    eD2BodyLoc eFirstBodyLoc;
     eD2BodyLoc eSecondBodyLoc;
-    int32_t nErrorLine;
+    BOOL bIsQuiver;
     D2InventoryStrc* pInventory;
-    D2UnitStrc* pUnitSaved;
-    pUnitSaved = pUnit;
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dc);
       exit(-1);
+    }
+    if (!pUnit2) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dd);
+      exit(-1);
+    }
+    if (bAutoEquip) {
+      if (!D2Common::ITEMS::Items::ITEMS_GetRequiredBodyType(pUnit2)
+          || !D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_IDENTIFIED, 0x6e2, ".\\ITEMS\\ItemMode.cpp")
+          || !D2Common::ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pUnit2)
+          || D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2) == ITEMTYPE_MissilePotion) {
+        return 0;
+      }
     } else {
-      uint32_t nRequiredBodyType;
-      if (!pUnit2) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dd);
-        exit(-1);
+      if (!D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pUnit2, pUnit, 0, nullptr, nullptr, nullptr)
+          || !D2Common::ITEMS::Items::ITEMS_GetRequiredBodyType(pUnit2)
+          || !D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_IDENTIFIED, 0x6eb, ".\\ITEMS\\ItemMode.cpp")
+          || !D2Common::ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pUnit2)
+          || D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2) == ITEMTYPE_MissilePotion) {
+        return 0;
       }
-      if (bAutoEquip) {
-        nRequiredBodyType = D2Common::ITEMS::Items::ITEMS_GetRequiredBodyType(pUnit2);
-        if (!nRequiredBodyType) {
-          return 0;
-        }
+    }
 
-        bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_IDENTIFIED, 0x6e2, ".\\ITEMS\\ItemMode.cpp");
-        if (!bItemFlag) {
-          return 0;
+    pInventory = pUnit->pInventory;
+    pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
+    pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
+    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2);
+    bIsQuiver = D2Common::ITEMS::Items::ITEMTYPE_IsQuiver(eItemType);
+    if (bIsQuiver) {
+      if (pRightArmItem) {
+        eItemType = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pRightArmItem);
+        bShootsMatch = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, eItemType);
+        if (bShootsMatch) {
+          goto choose_body_loc;
         }
-
-        bItemFlag = D2Common::ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pUnit2);
-        if (!bItemFlag) {
-          return 0;
-        }
-
-        eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2);
-      } else {
-        bItemFlag = D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pUnit2, pUnit, 0, nullptr, nullptr, nullptr);
-        if (!bItemFlag) {
-          return 0;
-        }
-
-        nRequiredBodyType = D2Common::ITEMS::Items::ITEMS_GetRequiredBodyType(pUnit2);
-        if (!nRequiredBodyType) {
-          return 0;
-        }
-
-        bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_IDENTIFIED, 0x6eb, ".\\ITEMS\\ItemMode.cpp");
-        if (!bItemFlag) {
-          return 0;
-        }
-
-        bItemFlag = D2Common::ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pUnit2);
-        if (!bItemFlag) {
-          return 0;
-        }
-
-        eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2);
       }
-      if (eItemType == ITEMTYPE_MissilePotion) {
+      if (!pLeftArmItem) {
         return 0;
       }
 
-      pInventory = pUnit->pInventory;
-      pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
-      pLeftArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
-      eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2);
-      nErrorLine = D2Common::ITEMS::Items::ITEMTYPE_IsQuiver(eItemType);
-      if (nErrorLine) {
-        if (pRightArmItem) {
-          eItemType = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pRightArmItem);
-          nRequiredBodyType = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, eItemType);
-          if (nRequiredBodyType) {
-            goto choose_body_loc;
-          }
-        }
-        if (!pLeftArmItem) {
-          return 0;
-        }
-
-        eItemType = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pLeftArmItem);
-        nRequiredBodyType = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, eItemType);
-        if (!nRequiredBodyType) {
-          return 0;
-        }
+      eItemType = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pLeftArmItem);
+      bShootsMatch = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, eItemType);
+      if (!bShootsMatch) {
+        return 0;
       }
+    }
 
-      choose_body_loc:
-      D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2(pUnit2, (eD2BodyLoc*)((intptr_t)&bAutoEquip + 3), &eSecondBodyLoc);
-      if (*(uint8_t*)((char*)&bAutoEquip + 3) == eSecondBodyLoc) {
-        pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, (uint32_t)*(uint8_t*)((char*)&bAutoEquip + 3));
-        if (!pRightArmItem) {
-          *pnBodyLoc = bAutoEquip >> 0x18;
+    choose_body_loc:
+    D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2(pUnit2, &eFirstBodyLoc, &eSecondBodyLoc);
+    if (eFirstBodyLoc == eSecondBodyLoc) {
+      pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, eFirstBodyLoc);
+      if (!pRightArmItem) {
+        *pnBodyLoc = eFirstBodyLoc;
+        return 1;
+      }
+    } else {
+      ITEMMODE_GetItemTypeFlags(pUnit2, aNewItemTypeFlags, pUnit);
+      pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, eFirstBodyLoc);
+      pSecondBodyLocItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, eSecondBodyLoc);
+      if (pRightArmItem && pSecondBodyLocItem) {
+        return 0;
+      }
+      if (!pRightArmItem && !pSecondBodyLocItem) {
+        *pnBodyLoc = eFirstBodyLoc;
+        return 1;
+      }
+      if (pRightArmItem) {
+        ITEMMODE_GetItemTypeFlags(pRightArmItem, aExistingItemTypeFlags, pUnit);
+        if (ITEMMODE_CheckItemTypeConflict(aNewItemTypeFlags, aExistingItemTypeFlags)) {
+          *pnBodyLoc = eSecondBodyLoc;
           return 1;
         }
       } else {
-        ITEMMODE_GetItemTypeFlags(pUnitSaved, aNewItemTypeFlags, pUnit2);
-        pRightArmItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, bAutoEquip >> 0x18);
-        pSecondBodyLocItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, (uint32_t)eSecondBodyLoc);
-        if (pRightArmItem) {
-          if (!pSecondBodyLocItem) {
-            ITEMMODE_GetItemTypeFlags(pUnitSaved, aExistingItemTypeFlags, pRightArmItem);
-            bItemFlag = ITEMMODE_CheckItemTypeConflict(aExistingItemTypeFlags, aNewItemTypeFlags);
-            if (bItemFlag) {
-              *pnBodyLoc = (uint32_t)eSecondBodyLoc;
-              return 1;
-            }
-          }
-        } else {
-          if (!pSecondBodyLocItem) {
-            *pnBodyLoc = bAutoEquip >> 0x18;
-            return 1;
-          }
-
-          ITEMMODE_GetItemTypeFlags(pUnitSaved, aExistingItemTypeFlags, pSecondBodyLocItem);
-          bItemFlag = ITEMMODE_CheckItemTypeConflict(aExistingItemTypeFlags, aNewItemTypeFlags);
-          if (bItemFlag) {
-            *pnBodyLoc = bAutoEquip >> 0x18;
-            return 1;
-          }
+        ITEMMODE_GetItemTypeFlags(pSecondBodyLocItem, aExistingItemTypeFlags, pUnit);
+        if (ITEMMODE_CheckItemTypeConflict(aNewItemTypeFlags, aExistingItemTypeFlags)) {
+          *pnBodyLoc = eFirstBodyLoc;
+          return 1;
         }
       }
-
-      return 0;
     }
+
+    return 0;
 }
 
 void __fastcall ITEMMODE_NullSub_Unref_0055d920(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
