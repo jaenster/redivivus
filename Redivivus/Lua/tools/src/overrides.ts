@@ -38,7 +38,7 @@ export function sideOfModule(module: string): number {
 }
 
 export const REFUSAL = {
-    OK: 0, VARIADIC: 1, BY_VALUE: 2, INLINED: 3, HEADER_STATIC: 4, MEMBER: 5, NO_ENTRY: 6, TOO_MANY: 7,
+    OK: 0, VARIADIC: 1, BY_VALUE: 2, INLINED: 3, HEADER_STATIC: 4, MEMBER: 5, NO_ENTRY: 6, TOO_MANY: 7, SPECIAL: 9,
 } as const;
 export const REFUSAL_TEXT: Record<number, string> = {
     1: "it takes a variable argument list (...), which a thunk cannot pass on",
@@ -47,6 +47,7 @@ export const REFUSAL_TEXT: Record<number, string> = {
     4: "it is static in a header: every unit that includes it has its own copy",
     5: "it is a member function the build has no plain address of (virtual)",
     7: "it has more parameters than an override frame holds",
+    9: "it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call",
 };
 const MAX_ARGS = 24;
 
@@ -204,17 +205,21 @@ export type Entry = {
     address: string;
     inHeader: string | undefined;  // the header defining it (inline functions)
     extraConditions?: string[];    // conditions its table entry adds (inheritedConditions)
-    member?: { cls: string; isConst: boolean };  // a non-static member function: self comes first
+    // A non-static member function: self comes first. vtable: a member of a polymorphic class, whose
+    // entry (a virtual one's body) is found through the vtable of a class derived from it (probe).
+    member?: { cls: string; isConst: boolean; vtable?: boolean };
     records?: Map<number, { name: string; cpp: string; fields: Field[] }>;  // kinds position -> the plain record copied there
 };
 
 // The class bodies of the headers: for each class (template or not) the names of its static member
-// functions, and which names are classes at all.
-type ClassIndex = Map<string, Set<string>>;
+// functions, which names are classes at all, the names of its virtual functions (declared virtual,
+// override or final), the classes it derives from, and whether it is final.
+type ClassInfo = { statics: Set<string>; virtuals: Set<string>; bases: string[]; final: boolean };
+type ClassIndex = Map<string, ClassInfo>;
 
 function readClasses(text: string, out: ClassIndex): void {
     const t = blank(text);
-    const re = /\b(?:class|struct)\s+(\w+)\s*(?::[^{;]*)?\{/g;
+    const re = /\b(?:class|struct)\s+(\w+)\s*(final\s*)?(?::([^{;]*))?\{/g;
     let m: RegExpExecArray | null;
     while ((m = re.exec(t))) {
         let depth = 1;
@@ -226,22 +231,41 @@ function readClasses(text: string, out: ClassIndex): void {
             i++;
         }
         const body = t.slice(start, i - 1);
-        const statics = out.get(m[1]) ?? new Set<string>();
+        const info = out.get(m[1]) ?? { statics: new Set<string>(), virtuals: new Set<string>(), bases: [], final: false };
+        if (m[2]) info.final = true;
+        for (const b of (m[3] ?? "").replace(/<[^<>]*>/g, "").split(",")) {
+            const name = b.replace(/\b(public|private|protected|virtual)\b/g, " ").trim().split("::").pop()!.trim();
+            if (/^\w+$/.test(name) && !info.bases.includes(name)) info.bases.push(name);
+        }
         // member declarations at the class's own level only
+        const isVirtual = (st: string) => {
+            const vm = /\bvirtual\b[^;(]*?(~?\w+)\s*\(/.exec(st) ?? /(~?\w+)\s*\([^;]*\)\s*(?:const\s*)?(?:noexcept\s*)?(?:override|final)\b/.exec(st);
+            if (vm) info.virtuals.add(vm[1]);
+        };
         let d = 0;
         let stmt = "";
         for (const ch of body) {
-            if (ch === "{") d++;
-            else if (ch === "}") { d--; stmt = ""; continue; }
+            if (ch === "{") {
+                if (d === 0) isVirtual(stmt);
+                d++;
+            } else if (ch === "}") { d--; stmt = ""; continue; }
             if (d > 0) continue;
             if (ch === ";") {
                 const sm = /\bstatic\b[^;]*?\b(\w+)\s*\(/.exec(stmt);
-                if (sm) statics.add(sm[1]);
+                if (sm) info.statics.add(sm[1]);
+                isVirtual(stmt);
                 stmt = "";
             } else stmt += ch;
         }
-        out.set(m[1], statics);
+        out.set(m[1], info);
     }
+}
+
+// Whether a class has a vtable: virtual functions of its own or a base the index knows to have one.
+function polymorphic(classes: ClassIndex | undefined, name: string, depth = 0): boolean {
+    const c = classes?.get(name);
+    if (!c || depth > 16) return false;
+    return c.virtuals.size > 0 || c.bases.some((b) => polymorphic(classes, b, depth + 1));
 }
 
 function classBase(cls: string): string {
@@ -250,6 +274,12 @@ function classBase(cls: string): string {
 
 function normClass(cls: string): string {
     return cls.replace(/\s+/g, "").replace(/(^|[<,(])::/g, "$1");
+}
+
+// Whether a definition's class (as its head qualifies it) is the one a source map names: the same,
+// or the map's namespace ends in it (a class the decompiler's namespace of that name became).
+function classMatches(cls: string, want: string): boolean {
+    return cls === want || want.endsWith(`::${cls}`);
 }
 
 function walk(dir: string, root: string, out: string[]): void {
@@ -351,9 +381,12 @@ export function readTree(root: string): Registry {
         for (const f of s.functions) {
             if (!f.definition) continue;
             const key = f.qualified ? splitScope(f.name).pop()! : f.name;
-            const a = defs.get(key) ?? [];
-            a.push(f);
-            defs.set(key, a);
+            // a constructor or destructor also by the name the decompiler gives one
+            for (const k of f.special ? [key, f.special === "ctor" ? "Constructor" : "Destructor"] : [key]) {
+                const a = defs.get(k) ?? [];
+                a.push(f);
+                defs.set(k, a);
+            }
         }
         // Same-unit definitions by name, for the conditions a function's body inherits from what it calls.
         const unitDefs = new Map<string, FunctionHead[]>();
@@ -372,7 +405,7 @@ export function readTree(root: string): Registry {
             // A member: the definitions of its own class (the map names the class as the namespace).
             if (mf.namespace && candidates.some((h) => h.qualified)) {
                 const want = normClass(mf.namespace);
-                const own = candidates.filter((h) => h.qualified && normClass(splitScope(h.name).slice(0, -1).join("::")) === want);
+                const own = candidates.filter((h) => h.qualified && classMatches(classOf(h), want));
                 candidates = own;
             }
             let inHeader: string | undefined;
@@ -410,7 +443,7 @@ export function readTree(root: string): Registry {
         const found: { ctx: UnitCtx; head: FunctionHead }[] = [];
         for (const ctx of contexts) {
             for (const h of ctx.defs.get(mf.name) ?? []) {
-                if (ctx.used.has(h) || (h.qualified && mf.namespace && classOf(h) !== normClass(mf.namespace))) continue;
+                if (ctx.used.has(h) || (h.qualified && mf.namespace && !classMatches(classOf(h), normClass(mf.namespace)))) continue;
                 found.push({ ctx, head: h });
             }
         }
@@ -419,7 +452,7 @@ export function readTree(root: string): Registry {
             // The binary's second copy of a function the tree defines once (a template member both
             // the client and the game instantiated): the one definition's entry is its override.
             const one = found.length === 0 && contexts.some((ctx) => (ctx.defs.get(mf.name) ?? []).some((h) => ctx.used.has(h)
-                && (!h.qualified || !mf.namespace || classOf(h) === normClass(mf.namespace))));
+                && (!h.qualified || !mf.namespace || classMatches(classOf(h), normClass(mf.namespace)))));
             (one ? sharedCopies : unmatched).push(name);
             continue;
         }
@@ -442,7 +475,10 @@ export function readTree(root: string): Registry {
     }
     // A path that is also a namespace prefix of another (a function named like a namespace) keeps
     // its name: lookup tries the function first.
-    entries.sort((a, b) => (a.unit < b.unit ? -1 : a.unit > b.unit ? 1 : a.head.line - b.head.line));
+    // Constructors and destructors (no entry of their own to patch) after every function, so the ids
+    // of the others stay what they were before the tree had any.
+    const special = (e: Entry) => (e.head.special ? 1 : 0);
+    entries.sort((a, b) => special(a) - special(b) || (a.unit < b.unit ? -1 : a.unit > b.unit ? 1 : a.head.line - b.head.line));
     entries.forEach((e, i) => (e.id = i));
     return { entries, units, index, unmatched, declared, sharedCopies };
 }
@@ -484,17 +520,30 @@ function makeEntry(unit: string, module: string, head: FunctionHead, mf: MapFunc
     const ns = head.namespace;
     const qualifiedParts = head.qualified ? splitScope(head.name) : [head.name];
     const fname = qualifiedParts.pop()!;
-    const nsParts = [...ns, ...qualifiedParts.map(sanitize)];
+    let nsParts = [...ns, ...qualifiedParts.map(sanitize)];
     const pathParts = nsParts[0] === module ? nsParts.slice(1) : nsParts;
     // A qualified head of a class's member (not a namespace's function): self comes first unless
     // the class declares it static.
     let member: Entry["member"];
     if (head.qualified && qualifiedParts.length) {
         const cls = qualifiedParts.join("::");
-        const statics = classes?.get(classBase(qualifiedParts[qualifiedParts.length - 1]));
-        if (statics && !statics.has(fname) && !head.isStatic) member = { cls, isConst: head.constQualified === true };
+        const clsName = classBase(qualifiedParts[qualifiedParts.length - 1]);
+        const info = classes?.get(clsName);
+        if (head.special) member = { cls, isConst: false };
+        else if (info && !info.statics.has(fname) && !head.isStatic) member = { cls, isConst: head.constQualified === true };
+        // a final class has no class derived from it to find its vtable through: a virtual member of
+        // one has no entry (refused when the registry is built)
+        if (member && !head.special && !info?.final && polymorphic(classes, clsName)) member.vtable = true;
     }
-    const types = [head.ret, ...(member ? [""] : []), ...head.params.map((p) => p.type)];
+    // A member the source map places in a namespace that ends in its class (a function of the
+    // decompiler's namespace made a member of the class of that name): the map's namespace names it,
+    // so its engine path stays what it was.
+    if (member && mf.namespace && qualifiedParts.length) {
+        const want = normClass(mf.namespace);
+        const cls = normClass(qualifiedParts.join("::"));
+        if (want !== normClass([...ns, ...qualifiedParts].join("::")) && want.endsWith(`::${cls}`)) nsParts = splitScope(mf.namespace).map(sanitize);
+    }
+    const types = [head.special ? "void" : head.ret, ...(member ? [""] : []), ...head.params.map((p) => p.type)];
     const records = new Map<number, { name: string; cpp: string; fields: Field[] }>();
     const kinds = types.map((t, i) => {
         if (member && i === 1) return "p";
@@ -504,14 +553,15 @@ function makeEntry(unit: string, module: string, head: FunctionHead, mf: MapFunc
         return rec ? "c" : k;
     }).join("");
     let refused: number = REFUSAL.OK;
-    if (head.variadic) refused = REFUSAL.VARIADIC;
+    if (head.special) refused = REFUSAL.SPECIAL;
+    else if (head.variadic) refused = REFUSAL.VARIADIC;
     else if (head.forceInline) refused = REFUSAL.INLINED;
     else if (inHeader && head.isStatic) refused = REFUSAL.HEADER_STATIC;
     else if (head.params.length + (member ? 1 : 0) > MAX_ARGS) refused = REFUSAL.TOO_MANY;
     else if (kinds.slice(1).includes("v") || kinds.includes("x")) refused = REFUSAL.BY_VALUE;
     return {
         id: -1,
-        path: [module, ...pathParts, fname].join("."),
+        path: [module, ...pathParts, head.special === "ctor" ? "Constructor" : head.special === "dtor" ? "Destructor" : fname].join("."),
         unit,
         module,
         side: sideOfModule(module),
@@ -595,14 +645,35 @@ export function unitCpp(unit: string, entries: Entry[], declared: Map<string, nu
     // One constant per function, in the function's own namespace, so its name and its parameter types
     // resolve as they do in the unit.
     const ref = (e: Entry) => `${e.cppNamespace.length ? `::${e.cppNamespace.join("::")}::` : "::"}d2lua_ov_${e.id}`;
+    const noAddress = (e: Entry) => e.refused === REFUSAL.VARIADIC || e.refused === REFUSAL.HEADER_STATIC || e.refused === REFUSAL.SPECIAL;
     for (const e of entries) {
-        if (e.refused === REFUSAL.VARIADIC || e.refused === REFUSAL.HEADER_STATIC) continue;
+        if (noAddress(e)) continue;
         const conds = entryConditions(e);
         const k = `${e.cppNamespace.join("::")}::${e.head.name}|${conds.join("&")}`;
         const decl = `constexpr auto d2lua_ov_${e.id} = ${addressExpr(e, (count.get(k) ?? 0) > 1 || (declared.get(e.head.name) ?? 0) > 1)};`;
         const body = e.cppNamespace.length ? [`namespace ${e.cppNamespace.join("::")} { ${decl} }`] : [decl];
         out.push(...wrapConds(conds, body));
     }
+    // A polymorphic class's members: a class derived from it (the probe) whose vtable this unit
+    // emits (its key function is defined here) holds, in its slots, the bodies of the class's own
+    // virtual functions, which a member function pointer cannot name. One probe per class, its base
+    // the class a member's pointer is of; the vtable named by its mangled name (Itanium C++ ABI).
+    const probes = new Map<string, string>();  // class (namespace-qualified) -> the vtable's constant
+    const probeOf = (e: Entry) => `${e.cppNamespace.join("::")}::${e.member!.cls}|${entryConditions(e).join("&")}`;
+    for (const e of entries) {
+        if (!e.member?.vtable || noAddress(e) || probes.has(probeOf(e))) continue;
+        const name = `D2LuaOvProbe_${sym}_${e.id}`;
+        const vt = `d2lua_ovvt_${e.id}`;
+        probes.set(probeOf(e), vt);
+        out.push(...wrapConds(entryConditions(e), [
+            `struct ${name} : D2LuaOv::ClassOf<decltype(${ref(e)})> {`,
+            "    virtual void D2LuaOvKey();",
+            "};",
+            `void ${name}::D2LuaOvKey() {}`,
+            `extern const void* const ${vt}[] __asm__(D2LUA_OV_SYMBOL("_ZTV${name.length}${name}"));`,
+        ]));
+    }
+    const vtOf = (e: Entry) => (e.member?.vtable ? probes.get(probeOf(e)) : undefined);
     out.push("");
     // The kinds, checked.
     for (const e of entries) {
@@ -618,11 +689,14 @@ export function unitCpp(unit: string, entries: Entry[], declared: Map<string, nu
         const conds = entryConditions(e);
         const side = e.side;
         let line: string;
-        if (e.refused === REFUSAL.OK) {
+        const vt = vtOf(e);
+        if (e.refused === REFUSAL.OK && vt) {
+            line = `    D2LUA_OV_V(${e.id}, ${cString(e.path)}, ${ref(e)}, ${vt}, ${side}, ${cString(e.kinds)}, ${cString(pointees(e))}),`;
+        } else if (e.refused === REFUSAL.OK) {
             line = `    D2LUA_OV(${e.id}, ${cString(e.path)}, ${ref(e)}, ${side}, ${cString(e.kinds)}, ${cString(pointees(e))}),`;
         } else {
-            const addr = e.refused === REFUSAL.VARIADIC || e.refused === REFUSAL.HEADER_STATIC
-                ? "nullptr" : `D2LuaOv::EntryOfBytes(&${ref(e)}, sizeof(${ref(e)}), std::is_member_function_pointer<decltype(${ref(e)})>::value)`;
+            const addr = noAddress(e) ? "nullptr" : vt ? `D2LuaOv::EntryOfVirtual(&${ref(e)}, sizeof(${ref(e)}), ${vt})`
+                : `D2LuaOv::EntryOfBytes(&${ref(e)}, sizeof(${ref(e)}), std::is_member_function_pointer<decltype(${ref(e)})>::value)`;
             line = `    D2LUA_OV_REFUSED(${e.id}, ${cString(e.path)}, ${addr}, ${side}, ${cString(e.kinds)}, ${e.refused}),`;
         }
         out.push(...wrapConds(conds, [line]));

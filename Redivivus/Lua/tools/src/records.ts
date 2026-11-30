@@ -2,8 +2,12 @@
 // class with its data members (types, arrays of any rank, bitfields, nested and anonymous members),
 // the packing around it (#pragma pack(push, n)/pop, __attribute__((packed))), the preprocessor
 // conditions it sits under, and the typedefs and enums beside them. Methods, operators, static
-// members and access specifiers are ignored. What it does not take (a template, a class with bases
-// or virtual functions, a member it cannot read) is kept with the reason, never guessed.
+// members and access specifiers are ignored. A class with virtual functions gets its vtable pointer
+// as a first member (__vptr, opaque: where the Itanium C++ ABI the game's builds use puts it), and a
+// class with one base that has one gets the base's members first (Itanium lays a derived class's
+// own members out after the base's data, in the base's tail padding too, as one flat record does).
+// What it does not take (a template, a class with other bases, a member it cannot read) is kept with
+// the reason, never guessed.
 //
 // Like cppscan.ts it relies on the shape the tree's generator writes (one member per line, plain
 // declarators), not on being a C++ parser. ffi.ts turns the records into LuaJIT declarations; the
@@ -28,7 +32,7 @@ export type TypeRef = {
 };
 
 export type Member =
-    | { kind: "field"; name: string; type: TypeRef; bits?: number; line: number; conds?: string[] }
+    | { kind: "field"; name: string; type: TypeRef; bits?: number; line: number; conds?: string[]; vptr?: boolean }
     | { kind: "anon"; record: RecordDef; line: number; conds?: string[] };  // an anonymous struct/union member
 // conds: the #if lines a member sits under beyond its record's (the layout differs by configuration;
 // the compiler's dump says which members a target has).
@@ -47,6 +51,8 @@ export type RecordDef = {
     conditions: string[];
     members: Member[];
     skip?: string;       // why it cannot be declared to LuaJIT
+    polymorphic?: boolean;  // it has a vtable (virtual functions of its own or a base's); members[0] is the __vptr
+    bases?: { name: string; virtual: boolean; template: boolean }[];  // the classes it derives from, as written
     text: string;        // the members as read, normalised (to tell two definitions of one name apart)
     variants?: RecordDef[];  // definitions of the name under different #if conditions, this one first
 };
@@ -438,10 +444,11 @@ class Parser {
     }
 
     // After struct/class/union: attributes, the name, `final`, bases. Stops at '{' (or returns null).
-    recordHead(): { name: string; packed: boolean; bases: boolean; qualified: boolean } | null {
+    recordHead(): { name: string; packed: boolean; bases: boolean; qualified: boolean; baseList: { name: string; virtual: boolean; template: boolean }[] } | null {
         let packed = false;
         let name = "";
         let bases = false;
+        const baseList: { name: string; virtual: boolean; template: boolean }[] = [];
         let qualified = false;
         for (;;) {
             const t = this.peek();
@@ -479,10 +486,23 @@ class Parser {
         if (this.peek() === "final") this.i++;
         if (this.peek() === ":") {
             bases = true;
+            this.i++;
+            let cur = { name: "", virtual: false, template: false };
             while (!this.eof() && this.peek() !== "{" && this.peek() !== ";") {
-                if (this.peek() === "<") this.skipAngles();
-                else this.i++;
+                const t = this.peek();
+                if (t === "<") {
+                    cur.template = true;
+                    this.skipAngles();
+                    continue;
+                }
+                this.i++;
+                if (t === ",") {
+                    baseList.push(cur);
+                    cur = { name: "", virtual: false, template: false };
+                } else if (t === "virtual") cur.virtual = true;
+                else if (t !== "public" && t !== "private" && t !== "protected") cur.name += t;
             }
+            baseList.push(cur);
         }
         if (this.peek() === "__attribute__") {
             this.i++;
@@ -490,12 +510,12 @@ class Parser {
             this.skipGroup();
             if (this.toks.slice(s, this.i).some((x) => x.t === "packed" || x.t === "__packed__")) packed = true;
         }
-        return { name, packed, bases, qualified };
+        return { name, packed, bases, qualified, baseList };
     }
 
     // At '{' of a record. Parses the body and the closing '}' and attributes after it; leaves the
     // declarators.
-    parseRecordBody(kind: "struct" | "union", name: string, head: { packed: boolean; bases: boolean; qualified: boolean }, start: Tok,
+    parseRecordBody(kind: "struct" | "union", name: string, head: { packed: boolean; bases: boolean; qualified: boolean; baseList?: RecordDef["bases"] }, start: Tok,
         nestedIn?: RecordDef, typedefName?: string): RecordDef {
         const outer = nestedIn ? [...this.ctx.outer] : [];
         const cname = nestedIn ? (name ? `${nestedIn.cname}_${name}` : "") : (name || typedefName || "");
@@ -505,7 +525,10 @@ class Parser {
             kind, namespace: [...this.ctx.ns], file: this.ctx.file, files: [this.ctx.file], line: start.line,
             pack: start.pack, packed: head.packed, conditions: start.conds, members: [], text: "",
         };
-        if (head.bases) rec.skip = "it has base classes";
+        if (head.bases) {
+            rec.skip = "it has base classes";
+            rec.bases = head.baseList;
+        }
         if (head.qualified) rec.skip = "it is defined out of its enclosing class";
         this.expect("{");
         const savedOuter = this.ctx.outer;
@@ -516,6 +539,11 @@ class Parser {
             if (this.i === s) this.i++;  // never stall
         }
         this.ctx.outer = savedOuter;
+        if (rec.polymorphic) {
+            // the vtable pointer first; a class with nothing else is left out, as an interface has no data to read
+            if (!rec.members.length) rec.skip ??= "it has virtual functions";
+            else if (!head.bases) rec.members.unshift(vptrMember(start.line));
+        }
         this.expect("}");
         while (this.peek() === "__attribute__") {
             this.i++;
@@ -565,7 +593,7 @@ class Parser {
             return;
         }
         if (t === "virtual") {
-            rec.skip ??= "it has virtual functions";
+            rec.polymorphic = true;
             this.skipMemberStatement();
             return;
         }
@@ -615,7 +643,8 @@ class Parser {
         }
         const end = this.toks[k]?.t;
         if (hasParen && !this.isFunctionPointer(s, k)) {
-            // a method, constructor or operator: skip it with its body
+            // a method, constructor or operator: skip it with its body (one that overrides is virtual)
+            if (this.toks.slice(s, k).some((x) => x.t === "override" || x.t === "final")) rec.polymorphic = true;
             this.i = k;
             if (end === "{") {
                 this.skipGroup();
@@ -1200,10 +1229,37 @@ export function readRecordsOf(root: string, headers: string[]): RecordDb {
         }
         db.records.set(name, { ...distinct[0], variants: distinct });
     }
+    resolveBases(db);
     db.allTypedefs = allTypedefs;
     for (const t of allTypedefs) if (!db.typedefs.has(t.name)) db.typedefs.set(t.name, t);
     for (const e of allEnums) if (e.name && !db.enums.has(e.name)) db.enums.set(e.name, e);
     return db;
+}
+
+function vptrMember(line: number): Member {
+    return { kind: "field", name: "__vptr", type: { tag: "", name: "void", ptr: 1, dims: [], fnptr: false, template: false }, line, vptr: true };
+}
+
+// A polymorphic class with one base (not virtual, not a template) that is a polymorphic record of
+// the tree: the base's members (its __vptr first) then its own, as the Itanium C++ ABI lays them out.
+// A class whose base has no vtable keeps "it has base classes": the vtable pointer would come before
+// the base, whose size (tail padding included) the flat record cannot hold.
+function resolveBases(db: RecordDb): void {
+    const done = new Set<RecordDef>();
+    const resolve = (r: RecordDef, depth: number): void => {
+        if (done.has(r) || depth > 16) return;
+        done.add(r);
+        const b = r.bases;
+        if (!b || r.skip !== "it has base classes" || r.variants || b.length !== 1 || b[0].virtual || b[0].template) return;
+        const base = db.records.get(lastName(b[0].name));
+        if (!base || base === r) return;
+        resolve(base, depth + 1);
+        if (base.skip || base.variants || !base.polymorphic) return;
+        const own = r.members.filter((m) => !(m.kind === "field" && m.vptr));
+        db.records.set(r.cname, { ...r, skip: undefined, polymorphic: true, members: [...base.members, ...own],
+            text: membersText({ ...r, members: [...base.members, ...own] }) });
+    };
+    for (const r of [...db.records.values()]) if (r.bases) resolve(db.records.get(r.cname)!, 0);
 }
 
 /** Read every record of the tree's headers. */
@@ -1231,6 +1287,7 @@ export function scalarFields(db: RecordDb, name: string, depth = 0): ScalarField
                 walkRec(m.record, prefix, d);
                 continue;
             }
+            if (m.vptr) continue;
             const p = prefix + m.name;
             const t = m.type;
             if (t.ptr === 0 && !t.fnptr && t.inline) {

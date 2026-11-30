@@ -18,6 +18,7 @@
 #include "Redivivus/Lua/d2_lua_runtime.h"
 #include "Redivivus/Lua/test/d2_lua_test_util.h"
 #include "Redivivus/Lua/test/override/d2_lua_override_fixture.h"
+#include "Redivivus/Lua/test/generated/d2_lua_ffi_fixture.gen.h"
 #include "lua.hpp"
 
 typedef std::chrono::steady_clock Clock;
@@ -451,6 +452,82 @@ void MemberTests() {
     D2LuaRt_Destroy(pRt);
 }
 
+// A polymorphic class: virtual members overridden at their own bodies, reached through the vtable
+// and by a qualified call; a derived class's override apart; constructors and destructors refused.
+void VirtualTests() {
+    printf("--- overrides: virtual member functions\n");
+    const D2LuaOvEntry* e = D2LuaOv_Find("TestShared.Shape.Measure");
+    TestShared::Shape tProbe(3);
+    Check(e && strcmp(e->pszKinds, "npn") == 0 && e->pEntry != nullptr, "a virtual member is listed with self first, at an entry");
+    Check(e && e->pEntry == (*reinterpret_cast<void* const* const*>(&tProbe))[2],
+          "  its entry is the body the class's vtable holds (Measure follows the two destructor slots)");
+    e = D2LuaOv_Find("TestShared.Square.Measure");
+    Check(e && e->pEntry && e->pEntry != D2LuaOv_Find("TestShared.Shape.Measure")->pEntry, "  the derived class's override has its own entry");
+    e = D2LuaOv_Find("TestShared.Shape.Constructor");
+    Check(e && e->nRefused == D2LUA_OV_SPECIAL && strcmp(e->pszKinds, "vpn") == 0, "a constructor is listed, refused");
+    e = D2LuaOv_Find("TestShared.Shape.Destructor");
+    Check(e && e->nRefused == D2LUA_OV_SPECIAL, "  so is a destructor");
+    // The records generator's declarations of the polymorphic classes against the compiler's layout.
+    {
+        lua_State* L = luaL_newstate();
+        luaL_openlibs(L);
+        lua_pushstring(L, kD2LuaFfiFixtureCdef);
+        lua_setglobal(L, "cdef");
+        const char* pszLayout =
+            "local ffi = require('ffi'); ffi.cdef(cdef)\n"
+            "return ffi.sizeof('struct Shape'), ffi.offsetof('struct Shape', 'nSides'), ffi.sizeof('struct Square'),\n"
+            "    ffi.offsetof('struct Square', 'nSides'), ffi.offsetof('struct Square', 'nEdge'), ffi.offsetof('struct Square', '__vptr')";
+        bool bRan = luaL_dostring(L, pszLayout) == 0;
+        TestShared::Square tSquare(2);
+        const char* p = reinterpret_cast<const char*>(&tSquare);
+        auto at = [&](int i) { return (long)lua_tointeger(L, i); };
+        Check(bRan && at(1) == (long)sizeof(TestShared::Shape) && at(2) == (long)((const char*)&tProbe.nSides - (const char*)&tProbe),
+              "the raw tier declares a polymorphic class with the compiler's layout (the vtable pointer first)");
+        Check(bRan && at(3) == (long)sizeof(TestShared::Square) && at(4) == (long)((const char*)&tSquare.nSides - p)
+                  && at(5) == (long)((const char*)&tSquare.nEdge - p) && at(6) == 0,
+              "  a derived class: the base's members first, its own after the base's data");
+        lua_close(L);
+    }
+    if (!D2LuaOv_CanPatch()) {
+        return;
+    }
+    ClearLog();
+    D2LuaRuntime* pRt = Make(D2LUA_SIDE_SERVER, { "ovvirtual" });
+    CheckLogged("[ovvirtual] special Constructor false true true", "  overriding a constructor raises, with the reason");
+    CheckLogged("[ovvirtual] special Destructor false true true", "  and a destructor");
+    {
+        Bound b(pRt, nullptr);
+        TestShared::Shape* pShape = new TestShared::Shape(3);
+        TestShared::Shape* pSquare = new TestShared::Square(5);
+        ClearLog();
+        Check(pShape->Measure(2) == 1006, "a call through the vtable runs the override");
+        CheckLogged("[ovvirtual] measure userdata 2", "  self arrives as an opaque value");
+        Check(pShape->TestShared::Shape::Measure(1) == 1003, "  so does a qualified (direct) call of the body");
+        Check(pSquare->Measure(1) == 52, "the derived class's own override: through the base's vtable slot, its own chain");
+        Check(pSquare->TestShared::Shape::Measure(1) == 1004, "  the base's body called on it: the base's chain");
+        Check(pShape->Grow(2) == 23 && pShape->nSides == 23, "a __fastcall virtual: next with a changed argument");
+        Check(pShape->Sides() == 123, "a member of a polymorphic class that is not virtual");
+        int nDestroyed = TestShared::g_nFixtureShapesDestroyed;
+        delete pShape;
+        delete pSquare;
+        Check(TestShared::g_nFixtureShapesDestroyed == nDestroyed + 2, "  the destructors run untouched");
+    }
+    D2LuaRt_Destroy(pRt);
+    ClearLog();
+    pRt = Make(D2LUA_SIDE_SERVER, { "ovvirtraw" }, { "ovvirtraw" });
+    {
+        Bound b(pRt, nullptr);
+        TestShared::Square tSquare(6);
+        ClearLog();
+        Check(tSquare.Grow(1) == 15 && tSquare.nSides == 15, "the raw tier: a derived object's base members written through self");
+        CheckLogged("[ovvirtraw] raw self cdata 4", "  read through the declared record");
+    }
+    D2LuaRt_Destroy(pRt);
+    TestShared::Shape tShape(3);
+    TestShared::Shape* p = &tShape;
+    Check(p->Measure(2) == 6 && p->Sides() == 3, "the state destroyed: the virtual bodies are restored");
+}
+
 // A hot override, through its patched entry, against the same body not overridden.
 void HotTests(bool bBench) {
     printf("--- overrides: a hot override runs compiled\n");
@@ -608,6 +685,7 @@ void RunOverrideTests(const char* pszRoot, bool bBench) {
     RawTests();
     RecordTests();
     MemberTests();
+    VirtualTests();
     HotTests(bBench);
     if (D2LuaOv_CanPatch()) {
         Check(D2LuaOv_PatchedCount() == 0, "overrides: every state gone, no entry is patched");

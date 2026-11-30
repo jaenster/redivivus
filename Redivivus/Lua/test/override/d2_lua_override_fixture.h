@@ -76,6 +76,24 @@ public:
     int Peek(int k) const;
     static int __stdcall Twice(int a);
 };
+// A polymorphic class: virtual members (one a derived class overrides too), a member that is not
+// virtual, and a constructor and destructor, all defined out of the class.
+class Shape {
+public:
+    int nSides;
+    explicit Shape(int n);
+    virtual ~Shape();
+    virtual int Measure(int k) const;
+    virtual int __fastcall Grow(int n);
+    int Sides() const;
+};
+class Square : public Shape {
+public:
+    int nEdge;
+    explicit Square(int e);
+    int Measure(int k) const override;
+};
+extern int g_nFixtureShapesDestroyed;
 // The engine's records through the raw tier's declared layouts (d2_lua_ffi_test.cpp).
 int __fastcall Records(D2SkillStrc* pSkill, D2DynamicPathStrc* pPath, D2RoomStrc* pRoom, D2StatListStrc* pList);
 }  // namespace TestShared

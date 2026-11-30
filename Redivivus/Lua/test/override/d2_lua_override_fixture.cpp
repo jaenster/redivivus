@@ -149,4 +149,37 @@ int __fastcall ClientOnly(int a) {
 }
 
 }  // namespace TestClient
+
+namespace TestShared {
+
+int g_nFixtureShapesDestroyed = 0;
+
+Shape::Shape(int n) : nSides(n) {
+}
+
+Shape::~Shape() {
+    g_nFixtureShapesDestroyed++;
+}
+
+int Shape::Measure(int k) const {
+    return nSides * k;
+}
+
+int __fastcall Shape::Grow(int n) {
+    nSides += n;
+    return nSides;
+}
+
+int Shape::Sides() const {
+    return nSides;
+}
+
+Square::Square(int e) : Shape(4), nEdge(e) {
+}
+
+int Square::Measure(int k) const {
+    return nEdge * nEdge + k;
+}
+
+}  // namespace TestShared
 #endif

@@ -1371,6 +1371,8 @@ const char* D2LuaOv_RefusalText(int nRefused) {
         return "it has more parameters than an override frame holds";
     case D2LUA_OV_ABSENT:
         return "it is not compiled on this target";
+    case D2LUA_OV_SPECIAL:
+        return "it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call";
     }
     return "it cannot be overridden";
 }
@@ -1571,16 +1573,16 @@ std::string D2LuaOv_NoEntryList(int nMax) {
 
 std::string D2LuaOv_Summary(void) {
     Registry& r = Reg();
-    int aWhy[9] = {};
+    int aWhy[10] = {};
     for (uint8_t n : r.aRefused) {
-        aWhy[n < 9 ? n : 0]++;
+        aWhy[n < 10 ? n : 0]++;
     }
     char sz[512];
     snprintf(sz, sizeof(sz),
              "[mods] overrides: %d functions, %d overridable; refused: %d variadic, %d by-value records, %d inlined, %d static in a header, "
-             "%d members, %d without a patch area, %d with too many parameters",
+             "%d members, %d without a patch area, %d with too many parameters, %d constructors and destructors",
              (int)r.aById.size() - aWhy[D2LUA_OV_ABSENT], r.nOverridable, aWhy[D2LUA_OV_VARIADIC], aWhy[D2LUA_OV_BY_VALUE], aWhy[D2LUA_OV_INLINED],
-             aWhy[D2LUA_OV_HEADER_STATIC], aWhy[D2LUA_OV_MEMBER], aWhy[D2LUA_OV_NO_ENTRY], aWhy[D2LUA_OV_TOO_MANY]);
+             aWhy[D2LUA_OV_HEADER_STATIC], aWhy[D2LUA_OV_MEMBER], aWhy[D2LUA_OV_NO_ENTRY], aWhy[D2LUA_OV_TOO_MANY], aWhy[D2LUA_OV_SPECIAL]);
     return sz;
 }
 

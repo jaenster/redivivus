@@ -108,8 +108,10 @@ overridable. Refused, and listed with the reason (`engine.X.Y.refused`, and `ove
 34 that take `...`, and 5 that take a record by value that is not plain (a platform's `in_addr`).
 Each target holds the functions it compiles (an `#if` around a definition leaves it out): the native
 macOS arm64 build 13907, 13869 of them overridable (33 variadic, 5 by value). An override that the
-build cannot honour (an entry without its patch area, a virtual member function) is refused at run
-time the same way. The tree's sources list 14 more functions the registry cannot place (an
+build cannot honour (an entry without its patch area) is refused at run time the same way.
+Constructors and destructors are listed (`Class.Constructor`, `Class.Destructor`) and refused: the
+compiler emits several copies of each (complete, base, deleting) and inlines them, so no one entry
+catches every call. The tree's sources list 14 more functions the registry cannot place (an
 `operator=`, an address-named handler, 12 template members the tree does not define), and 11
 second copies of template members that the tree defines once: overriding that one definition
 covers both.
@@ -141,7 +143,14 @@ engine.D2Common.Skills.SKILLS_GetManaCostMultiplier.override((next, skill) => ne
   refused like any pointer the call was not given) and a typed cdata pointer in the raw tier. A
   static member has no `self`. Every convention a member is declared with works (on i686 a default
   member is `__thiscall`, `__fastcall` and `__stdcall` ones pass their object as their first
-  argument); a virtual one has no single entry and is refused.
+  argument). A virtual one is overridden at its own body (`engine.X.Shape.Measure` is
+  `Shape::Measure`, not a derived class's override, which has its own path): calls through the
+  vtable and direct calls of that body both reach the chain, and `next` runs that body. Its entry
+  comes from the vtable of a class the generated table derives from the member's class (a probe);
+  a member of a `final` class has none and is refused at run time.
+- A member that the source map places in a namespace ending in its class (a function of the
+  decompiler's `...::IgnoreList` namespace that became a member of `class IgnoreList`) keeps that
+  namespace's path, so converting the tree's emulated vtables into classes keeps the paths mods use.
 - A plain record by value (data members that are all numbers or booleans: the tree's point, coordinate
   and colour records, `POINT`, `RECT`, `SIZE`, `FILETIME`, `LARGE_INTEGER`'s `QuadPart`) arrives as a
   table of its fields, a copy, in both tiers; `next` takes a table back and a record result is
@@ -179,6 +188,11 @@ MSVC) declares none. The
 TypeScript types (`redivivus:mod`'s `Pointer<"D2UnitStrc">`, `core/redivivus/engine-records.ts`)
 type the fields of the 1347 records verified on both.
 
+- A class with virtual functions is declared with an opaque `__vptr` first (where the Itanium C++
+  ABI of every build that runs mods puts it); a class with one polymorphic base gets the base's
+  members before its own (Itanium places a derived class's members in the base's tail padding, as
+  one flat record does). The vtable's slots are never declared, and the TypeScript types leave the
+  `__vptr` out. An interface with no data members, and a class with other bases, are left out.
 - A mod must not `ffi.cdef` these names again: LuaJIT refuses to define a name twice, and the
   mod's patch fails. A record or typedef of its own under another name is fine.
 - Every record and member is checked, not assumed: `generated/ffi/d2_lua_ffi_dump.gen.cpp`,

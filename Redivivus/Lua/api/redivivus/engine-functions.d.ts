@@ -953,14 +953,20 @@ export interface NS_D2CMP_TSList_TCELENTRY_TSGetLink_TCELENTRY<T extends Tier> {
 export interface NS_D2Client<T extends Tier> {
     readonly "Archive": NS_D2Client_Archive<T>;
     readonly "BNGatewayAccess": NS_D2Client_BNGatewayAccess<T>;
+    readonly "ButtonImplementationClass": NS_D2Client_ButtonImplementationClass<T>;
+    readonly "ButtonWrapperClass": NS_D2Client_ButtonWrapperClass<T>;
     readonly "ClientModeInGame": NS_D2Client_ClientModeInGame<T>;
     readonly "ComCallback": NS_D2Client_ComCallback<T>;
     readonly "Core": NS_D2Client_Core<T>;
     readonly "Cursor": NS_D2Client_Cursor<T>;
     readonly "DataTbls": NS_D2Client_DataTbls<T>;
     readonly "Draw": NS_D2Client_Draw<T>;
+    readonly "EditBoxImplementationClass": NS_D2Client_EditBoxImplementationClass<T>;
+    readonly "EditBoxWrapperClass": NS_D2Client_EditBoxWrapperClass<T>;
     readonly "Engine": NS_D2Client_Engine<T>;
     readonly "GAME": NS_D2Client_GAME<T>;
+    readonly "ListBoxImplementationClass": NS_D2Client_ListBoxImplementationClass<T>;
+    readonly "ListBoxWrapperClass": NS_D2Client_ListBoxWrapperClass<T>;
     readonly "Lng": NS_D2Client_Lng<T>;
     readonly "McpConnect": NS_D2Client_McpConnect<T>;
     readonly "Renderer": NS_D2Client_Renderer<T>;
@@ -968,6 +974,8 @@ export interface NS_D2Client<T extends Tier> {
     readonly "SRC": NS_D2Client_SRC<T>;
     readonly "Sound": NS_D2Client_Sound<T>;
     readonly "Source": NS_D2Client_Source<T>;
+    readonly "SpinnerImplementationClass": NS_D2Client_SpinnerImplementationClass<T>;
+    readonly "SpinnerWrapperClass": NS_D2Client_SpinnerWrapperClass<T>;
     readonly "TSExplicitList_SGAMEDATA_572662307": NS_D2Client_TSExplicitList_SGAMEDATA_572662307<T>;
     readonly "TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16": NS_D2Client_TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16<T>;
     readonly "TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0": NS_D2Client_TSExportTableSimple_SGAMEDATA_HSGAMEDATA___0<T>;
@@ -979,6 +987,7 @@ export interface NS_D2Client<T extends Tier> {
     readonly "TSHashTable_SGAMEDATA_HASHKEY_NONE": NS_D2Client_TSHashTable_SGAMEDATA_HASHKEY_NONE<T>;
     readonly "TSLink_SGAMEDATA": NS_D2Client_TSLink_SGAMEDATA<T>;
     readonly "UI": NS_D2Client_UI<T>;
+    readonly "UIWidgetBase": NS_D2Client_UIWidgetBase<T>;
     readonly "UNIT": NS_D2Client_UNIT<T>;
     readonly "Units": NS_D2Client_Units<T>;
     readonly "Warden": NS_D2Client_Warden<T>;
@@ -1144,6 +1153,16 @@ export interface NS_D2Client_BNGatewayAccess<T extends Tier> {
     readonly "CurGateway": EngineFunction<(this: void, pGatewayAccess: P<T, "D2BNetGatewayAccessStr"> | undefined) => number>;
     readonly "NumGateways": EngineFunction<(this: void, pGatewayAccess: P<T, "D2BNetGatewayAccessStr"> | undefined) => number>;
 }
+export interface NS_D2Client_ButtonImplementationClass<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Constructor": RefusedFunction;
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Destructor": RefusedFunction;
+}
+export interface NS_D2Client_ButtonWrapperClass<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Constructor": RefusedFunction;
+}
 export interface NS_D2Client_ClientModeInGame<T extends Tier> {
     readonly "AppModeClientInit": EngineFunction<(this: void, hModule: P<T, "HMODULE"> | undefined) => P<T, "fnAppModeRun"> | undefined>;
     readonly "AppModeClientShutdown": EngineFunction<(this: void) => void>;
@@ -1307,6 +1326,14 @@ export interface NS_D2Client_Draw_Weather<T extends Tier> {
     readonly "WEATHER_UpdateStateAct5": EngineFunction<(this: void, bForceDisable: number) => number>;
     readonly "WEATHER_UpdateTransition": EngineFunction<(this: void, pSeed: P<T, "D2SeedStrc"> | undefined) => void>;
     readonly "WeatherEffects": EngineFunction<(this: void) => void>;
+}
+export interface NS_D2Client_EditBoxImplementationClass<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Constructor": RefusedFunction;
+}
+export interface NS_D2Client_EditBoxWrapperClass<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Constructor": RefusedFunction;
 }
 export interface NS_D2Client_Engine<T extends Tier> {
     readonly "Gfx": NS_D2Client_Engine_Gfx<T>;
@@ -2177,6 +2204,14 @@ export interface NS_D2Client_GAME_Wall2<T extends Tier> {
     readonly "WALL2_UpdateAmbientMusic": EngineFunction<(this: void, nTickCount: number) => void>;
     readonly "WALL2_UpdateScheduledSound": EngineFunction<(this: void, nDelayedSoundOffset: number, bPlayDelayed: number) => void>;
 }
+export interface NS_D2Client_ListBoxImplementationClass<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Constructor": RefusedFunction;
+}
+export interface NS_D2Client_ListBoxWrapperClass<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Constructor": RefusedFunction;
+}
 export interface NS_D2Client_Lng<T extends Tier> {
     readonly "CLIENT_LoadLNG": EngineFunction<(this: void) => number>;
     readonly "LNG_FormatErrorMessageWithFallback": EngineFunction<(this: void, dwErrorCode: number, szBuffer: P<T, "char"> | undefined, dwBufferSize: number) => number>;
@@ -2648,6 +2683,14 @@ export interface NS_D2Client_Source_ClientEngine<T extends Tier> {
     readonly "WARDEN_FreeModuleLibraries_Thunk_Unref_0047f940": EngineFunction<(this: void, pWardenModule: P<T, "D2WardenModuleStrc"> | undefined) => void>;
     readonly "WARDEN_FreeModuleLibraries_Thunk_Unref_0047fbe0": EngineFunction<(this: void, pWardenModule: P<T, "D2WardenModuleStrc"> | undefined) => void>;
     readonly "thunk_DRAW_Overlay_SecondsLeftToGame": EngineFunction<(this: void) => void>;
+}
+export interface NS_D2Client_SpinnerImplementationClass<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Constructor": RefusedFunction;
+}
+export interface NS_D2Client_SpinnerWrapperClass<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Constructor": RefusedFunction;
 }
 export interface NS_D2Client_TSExplicitList_SGAMEDATA_572662307<T extends Tier> {
     readonly "Assign": EngineFunction<(this: void, self: P<T, "TSExplicitList_SGAMEDATA_572662307">, pSource: P<T, "TSExplicitList_SGAMEDATA_572662307"> | undefined) => void>;
@@ -4323,6 +4366,10 @@ export interface NS_D2Client_UI_ui<T extends Tier> {
     readonly "nullSub_CharonGameDraw_Unref_00463d70": EngineFunction<(this: void) => void>;
     readonly "thunk_NPCSHOP_IsRepairTabActive": EngineFunction<(this: void) => number>;
 }
+export interface NS_D2Client_UIWidgetBase<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Destructor": RefusedFunction;
+}
 export interface NS_D2Client_UNIT<T extends Tier> {
     readonly "CUnit": NS_D2Client_UNIT_CUnit<T>;
     readonly "CUnitEvent": NS_D2Client_UNIT_CUnitEvent<T>;
@@ -5076,6 +5123,7 @@ export interface NS_D2Common<T extends Tier> {
     readonly "HASHKEY_STRI": NS_D2Common_HASHKEY_STRI<T>;
     readonly "INVENTORY": NS_D2Common_INVENTORY<T>;
     readonly "ITEMS": NS_D2Common_ITEMS<T>;
+    readonly "IgnoreListImpl": NS_D2Common_IgnoreListImpl<T>;
     readonly "Logging": NS_D2Common_Logging<T>;
     readonly "Merc": NS_D2Common_Merc<T>;
     readonly "Monsters": NS_D2Common_Monsters<T>;
@@ -6885,6 +6933,12 @@ export interface NS_D2Common_ITEMS_Items<T extends Tier> {
     readonly "TXT_Items_GetType": EngineFunction<(this: void, nItemClassId: number) => number>;
     readonly "TXT_Items_Getb2Handed": EngineFunction<(this: void, nClassId: number) => number>;
     readonly "TXT_Items_IsNotQuestOrHammerType": EngineFunction<(this: void, nItemClassId: number) => number>;
+}
+export interface NS_D2Common_IgnoreListImpl<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Constructor": RefusedFunction;
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Destructor": RefusedFunction;
 }
 export interface NS_D2Common_Logging<T extends Tier> {
     readonly "ProfCore": NS_D2Common_Logging_ProfCore<T>;
@@ -15036,6 +15090,8 @@ export interface NS_Game_Main<T extends Tier> {
     readonly "main": EngineFunction<(this: void, dwNumServicesArgs: number, lpServiceArgVectors: P<T, "LPSTR"> | undefined) => void>;
 }
 export interface NS_Storm<T extends Tier> {
+    readonly "AUDIOSTREAM": NS_Storm_AUDIOSTREAM<T>;
+    readonly "REQUEST": NS_Storm_REQUEST<T>;
     readonly "Source": NS_Storm_Source<T>;
     readonly "TSLink_CMDDEF": NS_Storm_TSLink_CMDDEF<T>;
     readonly "TSList_ARCHIVEREC_TSGetLink_ARCHIVEREC": NS_Storm_TSList_ARCHIVEREC_TSGetLink_ARCHIVEREC<T>;
@@ -15051,6 +15107,14 @@ export interface NS_Storm<T extends Tier> {
     readonly "WindowHandle": NS_Storm_WindowHandle<T>;
     readonly "_3rdparty": NS_Storm__3rdparty<T>;
     readonly "SMsgBreakHandlerChain": EngineFunction<(this: void, pUnderMouse: P<T, "void"> | undefined) => number>;
+}
+export interface NS_Storm_AUDIOSTREAM<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Destructor": RefusedFunction;
+}
+export interface NS_Storm_REQUEST<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Destructor": RefusedFunction;
 }
 export interface NS_Storm_Source<T extends Tier> {
     readonly "SBMP": NS_Storm_Source_SBMP<T>;
