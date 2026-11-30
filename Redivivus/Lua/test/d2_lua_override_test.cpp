@@ -41,7 +41,22 @@ P Via(P pDirect, const char* pszPath) {
 
 bool EntryIs(const char* pszPath, const uint8_t* pExpect, size_t n, int nOffset) {
     const D2LuaOvEntry* e = D2LuaOv_Find(pszPath);
-    return e && memcmp((const uint8_t*)e->pEntry + nOffset, pExpect, n) == 0;
+    if (!e) {
+        return false;
+    }
+    const uint8_t* p = (const uint8_t*)e->pEntry + nOffset;
+    if (memcmp(p, pExpect, n) == 0) {
+        return true;
+    }
+#if !defined(__aarch64__)
+    // clang pads an x86 entry with one five-byte nop where GCC writes five one-byte ones: the
+    // same patch area (d2_lua_override.cpp HasPatchArea).
+    static const uint8_t kOneByteNops[5] = { 0x90, 0x90, 0x90, 0x90, 0x90 };
+    static const uint8_t kLongNop[4] = { 0x0F, 0x1F, 0x44, 0x00 };  // and its disp8
+    return n == 5 && memcmp(pExpect, kOneByteNops, 5) == 0 && memcmp(p, kLongNop, 4) == 0;
+#else
+    return false;
+#endif
 }
 
 // The patch area of this target: five nops (x86) or one (arm64, d503201f little-endian), and the

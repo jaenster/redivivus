@@ -11,7 +11,9 @@
 //
 // Same priority as the game's list: after Redivivus/d2_trace.cpp at 150, so a fault in
 // one of these still logs.
+#if defined(_WIN32)
 #include <windows.h>
+#endif
 
 #include "Source/globals/globals.h"
 #include "Redivivus/d2_trace.h"

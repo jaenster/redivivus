@@ -127,6 +127,7 @@ DWORD FormatMessageA(DWORD dwFlags, LPCVOID lpSource, DWORD dwMessageId, DWORD d
 // ---- locale ----
 int GetLocaleInfoA(LCID Locale, LCTYPE LCType, LPSTR lpLCData, int cchData);
 LCID GetUserDefaultLCID(void);
+LCID GetSystemDefaultLCID(void);
 LANGID GetUserDefaultLangID(void);
 LANGID GetSystemDefaultLangID(void);
 

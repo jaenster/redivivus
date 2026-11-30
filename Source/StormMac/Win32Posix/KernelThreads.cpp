@@ -3,8 +3,10 @@
 //
 // A thread is a pthread behind a waitable object that is signaled when the thread ends; the
 // thread holds its own reference, so its handle may be closed while it runs. The thread id is
-// the pthread's Mach port name: 32 bits, nonzero and unique while the thread lives, as a
-// Windows thread id is. A critical section is re-entrant, as on Windows and in Win32Mac: a
+// the pthread's Mach port name on macOS: 32 bits, nonzero and unique while the thread lives, as a
+// Windows thread id is. Elsewhere it is the layer's own number, handed out once per thread (a
+// thread the layer starts gets its number before it runs, any other on its first ask), so
+// CreateThread can return it without waiting for the thread. A critical section is re-entrant, as on Windows and in Win32Mac: a
 // recursive pthread mutex, which the SDK record holds in LockSemaphore. A section the game
 // zero-initialises and enters without InitializeCriticalSection gets its mutex on first use.
 #if !defined(_WIN32) && D2_BACKEND_POSIX
@@ -38,6 +40,16 @@ struct ThreadObject : Object {
 thread_local ThreadObject* tl_pThread = nullptr;
 thread_local int tl_nPriority = 0;  // a thread the layer did not start (the main one)
 
+#if !defined(__APPLE__)
+// Multiples of four from 0x1000, as Windows hands them out.
+std::atomic<DWORD> g_nNextThreadId{0x1000};
+thread_local DWORD tl_dwThreadId = 0;
+
+DWORD NewThreadId() {
+    return g_nNextThreadId.fetch_add(4, std::memory_order_relaxed);
+}
+#endif
+
 void FinishThread(ThreadObject* pThread, DWORD dwExitCode) {
     {
         std::lock_guard<std::mutex> tGuard(DispatcherLock());
@@ -55,6 +67,9 @@ void* ThreadEntry(void* pArg) {
     std::shared_ptr<ThreadObject> pThread = std::move(pStart->pThread);
     delete pStart;
     tl_pThread = pThread.get();
+#if !defined(__APPLE__)
+    tl_dwThreadId = pThread->dwThreadId;
+#endif
     DWORD dwExitCode = pThread->pfnStart ? pThread->pfnStart(pThread->pParameter)
                                          : (DWORD)pThread->pfnStartEx(pThread->pParameter);
     FinishThread(pThread.get(), dwExitCode);
@@ -74,6 +89,9 @@ HANDLE StartThread(std::shared_ptr<ThreadObject> pThread, size_t nStackSize, LPD
     // threads; a pthread's 512 KB default is too small for the game's deep frames.
     size_t nStack = nStackSize < 0x100000 ? 0x100000 : (nStackSize + 0xFFFF) & ~(size_t)0xFFFF;
     pthread_attr_setstacksize(&tAttr, nStack);
+#if !defined(__APPLE__)
+    pThread->dwThreadId = NewThreadId();
+#endif
     StartBlock* pStart = new StartBlock{pThread};
     pthread_t tThread;
     int nError = pthread_create(&tThread, &tAttr, ThreadEntry, pStart);
@@ -84,7 +102,9 @@ HANDLE StartThread(std::shared_ptr<ThreadObject> pThread, size_t nStackSize, LPD
         SetError(ErrorFromErrno(nError));
         return 0;
     }
+#if defined(__APPLE__)
     pThread->dwThreadId = pthread_mach_thread_np(tThread);
+#endif
     if (pdwThreadId) {
         *pdwThreadId = pThread->dwThreadId;
     }
@@ -128,7 +148,14 @@ void ExitThread(DWORD dwExitCode) {
 }
 
 extern "C" DWORD GetCurrentThreadId() {
+#if defined(__APPLE__)
     return pthread_mach_thread_np(pthread_self());
+#else
+    if (!tl_dwThreadId) {
+        tl_dwThreadId = NewThreadId();
+    }
+    return tl_dwThreadId;
+#endif
 }
 
 HANDLE GetCurrentThread(void) {

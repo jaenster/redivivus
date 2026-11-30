@@ -44,6 +44,12 @@
 #include <pthread.h>
 #define D2LUA_OV_ARM64_MACH 1
 #endif
+#if defined(__linux__) && defined(__aarch64__)
+#define D2LUA_OV_ARM64_LINUX 1
+#endif
+#if D2LUA_OV_ARM64_MACH || D2LUA_OV_ARM64_LINUX
+#define D2LUA_OV_ARM64 1
+#endif
 
 #include "Redivivus/Lua/d2_lua_api.h"
 #include "Redivivus/Lua/d2_lua_internal.h"
@@ -62,13 +68,13 @@ struct Registry {
     int nOverridable = 0;
 };
 
-#if defined(__i386__) || defined(__x86_64__) || D2LUA_OV_ARM64_MACH
+#if defined(__i386__) || defined(__x86_64__) || D2LUA_OV_ARM64
 const bool kCanPatch = true;
 #else
 const bool kCanPatch = false;
 #endif
 
-#if D2LUA_OV_ARM64_MACH
+#if D2LUA_OV_ARM64
 // arm64: the one nop of -fpatchable-function-entry=1,0, or the B an earlier patch left.
 const uint32_t kArmNop = 0xd503201fu;
 inline bool IsArmBranch(uint32_t n) {
@@ -85,13 +91,16 @@ bool HasPatchArea(const void* pEntry) {
     if (!kCanPatch || !pEntry) {
         return false;
     }
-#if D2LUA_OV_ARM64_MACH
+#if D2LUA_OV_ARM64
     uint32_t n;
     memcpy(&n, pEntry, sizeof(n));
     return n == kArmNop || IsArmBranch(n);
 #else
     const uint8_t* p = (const uint8_t*)pEntry;
-    return (p[0] == 0x90 && p[1] == 0x90 && p[2] == 0x90 && p[3] == 0x90 && p[4] == 0x90) || p[0] == 0xE9;
+    // Five one-byte nops (GCC; RestoreEntry's on Windows), one five-byte nop (clang's, and
+    // RestoreEntry's elsewhere: nopl disp8(%rax,%rax,1), 0f 1f 44 00 disp8), or the jump.
+    return (p[0] == 0x90 && p[1] == 0x90 && p[2] == 0x90 && p[3] == 0x90 && p[4] == 0x90) ||
+           (p[0] == 0x0F && p[1] == 0x1F && p[2] == 0x44 && p[3] == 0x00) || p[0] == 0xE9;
 #endif
 }
 
@@ -201,7 +210,8 @@ bool Store8(uint8_t* p, uint64_t nOld, uint64_t nNew) {
 // the five bytes past their first (a thread there would resume in the middle of the jump). A thread
 // on the first byte runs the jump; one past the bytes is not affected. Nothing here allocates or
 // takes a lock while threads are suspended (one of them may hold the heap's). Elsewhere than
-// Windows the store is made as it is: the host test runs no other thread through the entry then.
+// Windows the store is made as it is: the entry there holds one instruction before and after it
+// (clang's five-byte nop, which RestoreEntry also writes, or the jump), so no thread stands inside.
 bool StoreQuiesced(uint8_t* pEntry, uint64_t nOld, uint64_t nNew, int* pnRetries) {
 #if defined(_WIN32)
     const DWORD nSelf = GetCurrentThreadId();
@@ -354,7 +364,28 @@ bool ArmStoreQuiesced(uint32_t* pAt, uint32_t nOld, uint32_t nNew) {
     pthread_sigmask(SIG_SETMASK, &tWas, nullptr);
     return nResult == 0;
 }
+#endif
 
+#if D2LUA_OV_ARM64_LINUX
+// --- arm64 Linux ------------------------------------------------------------------------------------
+//
+// The same single aligned store as on macOS, nop to B and back. Linux maps the text page writable
+// and executable at once, so no other thread is stopped: one running code on the page meanwhile
+// still executes it and meets the old instruction or the new one. The cache is cleaned for the word
+// when the page is made read-and-execute again (RestoreProtection).
+bool ArmStoreQuiesced(uint32_t* pAt, uint32_t nOld, uint32_t nNew) {
+    unsigned long nProtect = 0;
+    if (!MakeWritable(pAt, sizeof(*pAt), &nProtect)) {
+        return false;
+    }
+    uint32_t nExpect = nOld;
+    bool bOk = __atomic_compare_exchange_n(pAt, &nExpect, nNew, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
+    RestoreProtection(pAt, sizeof(*pAt), nProtect);
+    return bOk;
+}
+#endif
+
+#if D2LUA_OV_ARM64
 // B to the thunk: a signed 26-bit word offset (128 MB either way, which one executable spans).
 bool ArmBranch(const void* pFrom, const void* pTo, uint32_t* pnOut) {
     intptr_t nDelta = (intptr_t)pTo - (intptr_t)pFrom;
@@ -374,7 +405,7 @@ int g_nQuiesceRetries = 0;
 
 bool PatchEntry(int nId, const D2LuaOvEntry* e) {
     (void)nId;
-#if D2LUA_OV_ARM64_MACH
+#if D2LUA_OV_ARM64
     uint32_t* pAt = (uint32_t*)e->pEntry;
     uint32_t nBranch;
     if (*pAt != kArmNop || !ArmBranch(pAt, e->pThunk, &nBranch) || !ArmStoreQuiesced(pAt, kArmNop, nBranch)) {
@@ -414,7 +445,7 @@ bool PatchEntry(int nId, const D2LuaOvEntry* e) {
 // one inside the jump does not exist (a jump is one instruction), one past it is in the thunk, which
 // stays.
 void RestoreEntry(const D2LuaOvEntry* e) {
-#if D2LUA_OV_ARM64_MACH
+#if D2LUA_OV_ARM64
     uint32_t* pAt = (uint32_t*)e->pEntry;
     uint32_t nWas = *pAt;
     if (IsArmBranch(nWas)) {
@@ -432,7 +463,15 @@ void RestoreEntry(const D2LuaOvEntry* e) {
     uint64_t nOld = Load8(pEntry);
     uint8_t aNew[8];
     memcpy(aNew, &nOld, sizeof(nOld));
+#if defined(_WIN32)
     memset(aNew, 0x90, kPatchBytes);
+#else
+    // One five-byte nop (nopl 0(%rax,%rax,1)), not five one-byte ones: elsewhere than Windows no
+    // thread is stopped for the next patch (StoreQuiesced), and a thread that ran into the first
+    // of five nops could stand inside the jump that patch writes. One instruction has no inside.
+    static const uint8_t kLongNop[5] = { 0x0F, 0x1F, 0x44, 0x00, 0x00 };
+    memcpy(aNew, kLongNop, kPatchBytes);
+#endif
     uint64_t nNew;
     memcpy(&nNew, aNew, sizeof(nNew));
     Store8(pEntry, nOld, nNew);

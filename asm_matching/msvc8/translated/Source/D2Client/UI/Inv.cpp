@@ -6628,6 +6628,27 @@ void wsprintf(uint16_t * wszDest, uint16_t * wszFormat, ...) {
     int nTotalArgs;
     nTotalArgs = 0;
     nArgIdxA = nTotalArgs;
+#if !defined(_WIN32) && D2_OS_LINUX
+    // The walk below reads the variable arguments as the array of pointers a va_list points at on
+    // Windows and the Mac. Linux's va_list (arm64, x86-64) is a record, not a pointer to them: they
+    // are read out into such an array first, up to the null that ends them (ten fit awszArgs).
+    uint16_t* apVarArgs[11] = {0};
+    for (int i = 0; i < 10 && (apVarArgs[i] = va_arg(__va, uint16_t*)) != nullptr; i++) {
+    }
+    if (*apVarArgs) {
+      ppwVarArgCursor = apVarArgs;
+      pwArgDest = awszArgs;
+      pwArgSrc = *apVarArgs;
+      do {
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(pwArgDest, pwArgSrc);
+        pwArgSrc = ppwVarArgCursor[1];
+        ppwVarArgCursor++;
+        nArgIdxN++;
+        pwArgDest += 200;
+        nArgIdxA = nArgIdxN;
+      } while (pwArgSrc);
+    }
+#else
     if (*(uint16_t**)__va) {
       ppwVarArgCursor = (uint16_t**)__va;
       pwArgDest = awszArgs;
@@ -6641,6 +6662,7 @@ void wsprintf(uint16_t * wszDest, uint16_t * wszFormat, ...) {
         nArgIdxA = nArgIdxN;
       } while (pwArgSrc);
     }
+#endif
 
     nTotalArgs = nArgIdxA;
     pwArgDest = vc8_thiscall(D2Lang::Unicode::UNISYS::UNICODE_FindWideChar)(wszFormat, L':');

@@ -15,7 +15,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#if defined(__APPLE__)
 #include <sys/sysctl.h>
+#else
+#include <sys/utsname.h>
+#endif
 #include <sys/ucontext.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -176,6 +180,10 @@ void* FaultPc(void* pContext) {
     return pContext ? (void*)((ucontext_t*)pContext)->uc_mcontext->__ss.__pc : nullptr;
 #elif defined(__APPLE__) && defined(__x86_64__)
     return pContext ? (void*)((ucontext_t*)pContext)->uc_mcontext->__ss.__rip : nullptr;
+#elif defined(__linux__) && defined(__aarch64__)
+    return pContext ? (void*)((ucontext_t*)pContext)->uc_mcontext.pc : nullptr;
+#elif defined(__linux__) && defined(__x86_64__)
+    return pContext ? (void*)((ucontext_t*)pContext)->uc_mcontext.gregs[REG_RIP] : nullptr;
 #else
     (void)pContext;
     return nullptr;
@@ -253,11 +261,20 @@ void OnFatalSignal(int nSignal, siginfo_t* pInfo, void* pContext) {
 }  // namespace
 
 float POSIX_GetSystemVersion(void) {
+#if defined(__APPLE__)
     char szVersion[32] = "";
     size_t nSize = sizeof(szVersion);
     if (sysctlbyname("kern.osproductversion", szVersion, &nSize, nullptr, 0) != 0) {
         return 0.0f;
     }
+#else
+    // Linux: the kernel's release ("6.8.0-45-generic").
+    struct utsname tName;
+    if (uname(&tName) != 0) {
+        return 0.0f;
+    }
+    const char* szVersion = tName.release;
+#endif
     int nMajor = 0, nMinor = 0;
     sscanf(szVersion, "%d.%d", &nMajor, &nMinor);
     return (float)nMajor + (float)nMinor / (nMinor >= 10 ? 100.0f : 10.0f);

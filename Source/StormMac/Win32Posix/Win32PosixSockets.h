@@ -140,6 +140,17 @@ int getsockname(SOCKET s, sockaddr* name, int* namelen);
 int getpeername(SOCKET s, sockaddr* name, int* namelen);
 hostent* gethostbyname(const char* name);
 int gethostname(char* name, int namelen);
+#if defined(__linux__) && !defined(_NETINET_IN_H)
+// The byte-order calls: macOS's <sys/types.h> brings them to every unit, glibc only its
+// <netinet/in.h>, which a game unit does not read (its sockaddr_in is not Winsock's). The C
+// library's own functions, declared as glibc declares them.
+extern "C" {
+uint32_t htonl(uint32_t) noexcept;
+uint16_t htons(uint16_t) noexcept;
+uint32_t ntohl(uint32_t) noexcept;
+uint16_t ntohs(uint16_t) noexcept;
+}
+#endif
 // u_long, Winsock's 32 bits: the address the callers store in an in_addr.
 u_long inet_addr(const char* cp);
 char* inet_ntoa(in_addr in);

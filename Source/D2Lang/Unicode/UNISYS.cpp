@@ -387,12 +387,35 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
     uint16_t wszNumBuf[16];
     uint16_t wChar;
     uint16_t wFmtChar;
+#if !defined(_WIN32) && D2_OS_LINUX
+    // The walk below reads the variable arguments as the array of pointer-sized slots a va_list
+    // points at on Windows and the Mac. Linux's va_list (arm64, x86-64) is a record, not a pointer
+    // to them: they are read out into such an array first, one per % of the format (and one more).
+    uint16_t* apVarArgs[33] = {};
+    if (wszFmt) {
+      int nVarArgs = 1;
+      for (uint16_t* p = wszFmt; *p != L'\0' && nVarArgs < 32; p++) {
+        nVarArgs += *p == L'%';
+      }
+      for (int i = 0; i < nVarArgs; i++) {
+        apVarArgs[i] = va_arg(__va, uint16_t*);
+      }
+    }
+#endif
     if (wszFmt) {
       *wszDst = L'\0';
+#if !defined(_WIN32) && D2_OS_LINUX
+      pArgSave = *apVarArgs;
+#else
       pArgSave = *(uint16_t**)__va;
+#endif
       pFmtSpecPos = 0;
       if (*wszFmt != L'\0') {
+#if !defined(_WIN32) && D2_OS_LINUX
+        ppArgCur = apVarArgs;
+#else
         ppArgCur = (uint16_t**)__va;
+#endif
         wszFmtBuf[0] = L'%';
         wszFmtBuf[1] = 0;
         nCharCount = 0;
@@ -481,12 +504,25 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
               return;
             }
 
+#if !defined(_WIN32) && D2_OS_LINUX
+            // The copy below reaches wszDst from the argument by their distance as an int, which
+            // on a 64-bit Linux stack and heap (2^47 apart) it is not: copied through a cursor.
+            {
+              uint16_t* pOut = wszDst;
+              do {
+                wChar = *pArgSave;
+                *pOut++ = wChar;
+                pArgSave++;
+              } while (wChar);
+            }
+#else
             nCopyLen = (int)((intptr_t)wszDst - (intptr_t)pArgSave);
             do {
               *(uint16_t*)(nCopyLen + (char*)pArgSave) = *pArgSave;
               wChar = *pArgSave;
               pArgSave++;
             } while (wChar);
+#endif
 
             wszDst += nDstOffset;
             nCharCount += nDstOffset;

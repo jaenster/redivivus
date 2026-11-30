@@ -7,7 +7,9 @@
 // The data MPQs are opened with D2Hell's archive functions directly, as Blizzard's 1.00
 // D2Server did (Source/D2Server/Core/CharServ.cpp, LoadMPQArchives). ApplicationMain
 // skips D2Win's MPQ_LoadAllDataMpqFiles for APPMODE_server, and D2Win is not linked here.
+#if defined(_WIN32)
 #include <windows.h>
+#endif
 
 #include "Source/globals/globals.h"
 #include "Source/D2Client/D2IniConfigStrc.h"    // D2IniConfigStrc's layout; the type lives under D2Client

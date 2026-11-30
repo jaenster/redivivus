@@ -1,7 +1,9 @@
 // Win32Posix: the registry, over an .ini file (Win32Mac's SRegMac keeps Storm's registry in the
 // Mac preferences; this is the Win32 registry API itself, for the shared code's Windows path).
 //
-// The file is ~/Library/Application Support/Diablo II/Registry.ini (D2_REGISTRY names another):
+// The file is Registry.ini in the player's data folder, ~/Library/Application Support/Diablo II on
+// macOS and $XDG_DATA_HOME/Diablo II (default ~/.local/share/Diablo II) on Linux (D2_REGISTRY
+// names another):
 // one section per key, by its full path ("HKEY_CURRENT_USER\Software\Blizzard Entertainment\
 // Diablo II"), one line per value, typed: name=sz:text, name=dword:0000002a, name=hex:2a 00 ...
 // for every other type (with its number, hex(3):...). The default value is named @. A key
@@ -48,8 +50,7 @@ Registry& Reg() {
         if (szEnv && *szEnv) {
             p->sPath = szEnv;
         } else {
-            const char* szHome = getenv("HOME");
-            p->sPath = std::string(szHome ? szHome : "/tmp") + "/Library/Application Support/Diablo II/Registry.ini";
+            p->sPath = AppSupportDir() + "/Diablo II/Registry.ini";
         }
         for (size_t i = 1; i < p->sPath.size(); ++i) {
             if (p->sPath[i] == '/') {

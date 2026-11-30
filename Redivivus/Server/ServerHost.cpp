@@ -9,8 +9,16 @@
 // The bring-up is NET_QServer_StartServer's host branch (0044bc30) minus the local
 // player's connection, with SetupAsBnetServer (0052c0e0) ahead of it - the same order the
 // d2gs host uses. The tick loop is QSERVER_CooperativeThreadMain's (0044cf20).
+#if defined(_WIN32)
 #include <windows.h>
 #include <mmsystem.h>  // timeBeginPeriod, timeEndPeriod (winmm)
+#else
+// The Win32 surface is Win32Posix's (d2_platform.h, read ahead of the unit); the stop signals
+// are the system's.
+#include <signal.h>
+
+#include <initializer_list>
+#endif
 
 #include <cstdarg>
 #include <cstdlib>
@@ -121,6 +129,7 @@ void DestroyGameTable() {
 // ---------------------------------------------------------------------------
 volatile LONG gbQuitRequested = 0;
 
+#if defined(_WIN32)
 BOOL WINAPI ConsoleCtrlHandler(DWORD dwCtrlType) {
     switch (dwCtrlType) {
         case CTRL_C_EVENT:
@@ -134,6 +143,24 @@ BOOL WINAPI ConsoleCtrlHandler(DWORD dwCtrlType) {
             return FALSE;
     }
 }
+#endif
+
+#if !defined(_WIN32)
+// POSIX: SIGINT, SIGTERM and SIGHUP ask the same, as the console's events do on Windows.
+extern "C" void OnStopSignal(int) {
+    gbQuitRequested = 1;
+}
+
+void SetStopSignals(bool bOn) {
+    struct sigaction tAction;
+    memset(&tAction, 0, sizeof(tAction));
+    tAction.sa_handler = bOn ? &OnStopSignal : SIG_DFL;
+    sigemptyset(&tAction.sa_mask);
+    for (int nSignal : {SIGINT, SIGTERM, SIGHUP}) {
+        sigaction(nSignal, &tAction, nullptr);
+    }
+}
+#endif
 
 DWORD ExitAfterMilliseconds() {
     const char * szCmdLine = GetCommandLineA();
@@ -174,7 +201,9 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
     // backlog, so while the passes take longer than 40 ms a game advances one frame per pass and
     // falls below 25 frames a second. A 1 ms timer period while the loop runs keeps each sleep
     // close to what it asks for.
+#if defined(_WIN32)
     const bool bTimerPeriod = timeBeginPeriod(1) == TIMERR_NOERROR;
+#endif
     while (!gbQuitRequested) {
         D2Game::GAME::Server::NET_D2GS_SERVER_HandleAnyIncomingPacket();
         const int32_t bHasActiveGames = D2Game::GAME::Server::SrvProcessAllGames(1);
@@ -195,9 +224,11 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
             break;
         }
     }
+#if defined(_WIN32)
     if (bTimerPeriod) {
         timeEndPeriod(1);
     }
+#endif
     ServerLog("stopping after %lu passes (%lu with games)", nTicks, nBusyTicks);
 
     D2Game::GAME::Server::QSERVER_ShutdownAllGames();
@@ -213,13 +244,21 @@ fnAppModeRun gpfnServerHostRun = &RunServerHost;
 }  // namespace
 
 fnAppModeRun * (__fastcall ServerHost_Init)(HMODULE) {
+#if defined(_WIN32)
     SetConsoleCtrlHandler(&ConsoleCtrlHandler, TRUE);
+#else
+    SetStopSignals(true);
+#endif
     return &gpfnServerHostRun;
 }
 
 void __stdcall ServerHost_Shutdown() {
     DestroyGameTable();
+#if defined(_WIN32)
     SetConsoleCtrlHandler(&ConsoleCtrlHandler, FALSE);
+#else
+    SetStopSignals(false);
+#endif
 }
 
 }  // namespace Redivivus::Server

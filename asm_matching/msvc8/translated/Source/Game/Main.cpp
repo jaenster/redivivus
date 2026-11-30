@@ -1167,25 +1167,20 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
         eD2ApplicationModeAndRenderer = (pD2IniData->bD3D ? 3 : 0) + RENDERED_DirectDraw;
       }
     }
-#elif D2_OS_MAC
-#if D2_BACKEND_POSIX
-    // The modern Mac: the software renderer (D2Uni on SDL3, mode 2), or OpenGL once it is
-    // linked in (D2_RENDERER_OPENGL) and asked for.
+#elif D2_BACKEND_POSIX
+    // The Win32Posix builds (the modern Mac, Linux): the software renderer (D2Uni on SDL3, mode
+    // 2), or OpenGL once it is linked in (D2_RENDERER_OPENGL) and asked for.
 #if D2_RENDERER_OPENGL
     if (pD2IniData->bOPENGL) {
       eD2ApplicationModeAndRenderer = RENDERED_Unused5;
     } else
 #endif
     eD2ApplicationModeAndRenderer = RENDERER_Unused2;
-#else
+#elif D2_OS_MAC
     // The Mac 1.14d (0019ebbe) has only the OpenGL row and always asks for it.
     eD2ApplicationModeAndRenderer = RENDERED_Unused5;
-#endif
-#elif D2_OS_LINUX
-    // OpenGL is the only Linux row (D2_RENDERER_OPENGL).
-    eD2ApplicationModeAndRenderer = RENDERED_Unused5;
 #else
-#error "Main.cpp: define one of D2_OS_WIN, D2_OS_MAC or D2_OS_LINUX"
+#error "Main.cpp: define one of D2_OS_WIN, D2_OS_MAC or D2_BACKEND_POSIX"
 #endif
 
     int bExpansionMode = *(int*)pD2IniData->bD2ExpMpqExistsOrLanugageCode;
@@ -1952,8 +1947,8 @@ extern "C" int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstanc
 }
 #endif
 
-#if !defined(_WIN32) && D2_BACKEND_POSIX
-// The POSIX process entry: WinMain's client path. Windows hands WinMain the command line as one
+#if !defined(_WIN32) && D2_BACKEND_POSIX && D2_TARGET_CLIENT
+// The POSIX process entry: WinMain's client path (the server's is Redivivus/Server/ServerMain.cpp). Windows hands WinMain the command line as one
 // string, and PreInitApplication reads it as its last argument, so the arguments are joined.
 int main(int argc, char** argv) {
     static char szCommandLine[0x400];

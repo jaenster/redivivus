@@ -84,9 +84,29 @@ typedef std::chrono::steady_clock Clock;
 
 const int kMaxOwners = 256;
 
+// LuaJIT's 64-bit GC needs every GC object below 2^47. glibc on arm64 Linux maps its thread arenas
+// and its large blocks near the top of a 48-bit address space, so there the state's memory comes
+// from LuaJIT's own allocator, which places its mappings low, by way of a carrier state that owns
+// the arena (created first, closed last); the counting below stays the host's.
+#if defined(__linux__) && defined(__aarch64__)
+#define D2LUA_LOW_HEAP 1
+#else
+#define D2LUA_LOW_HEAP 0
+#endif
+
 struct HostContext {
     D2LuaLogFn pfnLog = nullptr;
     lua_State* L = nullptr;
+#if D2LUA_LOW_HEAP
+    lua_State* pCarrier = nullptr;
+    lua_Alloc pfnBase = nullptr;
+    void* pBase = nullptr;
+    ~HostContext() {
+        if (pCarrier) {
+            lua_close(pCarrier);
+        }
+    }
+#endif
 
     // Memory, touched on the Lua thread (bMemOver is read by the watchdog too).
     size_t nUsed = 0;
@@ -158,7 +178,11 @@ static void* Lua_Alloc(void* pUser, void* pBlock, size_t nOld, size_t nNew) {
         nOld = 0;
     }
     if (nNew == 0) {
+#if D2LUA_LOW_HEAP
+        pContext->pfnBase(pContext->pBase, pBlock, nOld, 0);
+#else
         free(pBlock);
+#endif
         pContext->nUsed -= nOld;
         return nullptr;
     }
@@ -179,7 +203,11 @@ static void* Lua_Alloc(void* pUser, void* pBlock, size_t nOld, size_t nNew) {
             pContext->tWake.notify_one();
         }
     }
+#if D2LUA_LOW_HEAP
+    void* pNew = pContext->pfnBase(pContext->pBase, pBlock, nOld, nNew);
+#else
     void* pNew = realloc(pBlock, nNew);
+#endif
     if (!pNew) {
         // Lua requires a shrink to succeed; the old block is still valid and big enough.
         return nNew <= nOld ? pBlock : nullptr;
@@ -818,7 +846,15 @@ lua_State* D2LuaHost_Create(D2LuaLogFn pfnLog, const D2LuaLimits* pLimits) {
     pContext->nLimit = pLimits && pLimits->nMemoryBytes ? pLimits->nMemoryBytes : kDefaultMemoryBytes;
     pContext->nHard = pContext->nLimit + (pContext->nLimit / 4 > (size_t)16 * 1024 * 1024 ? pContext->nLimit / 4 : (size_t)16 * 1024 * 1024);
 
+#if D2LUA_LOW_HEAP
+    pContext->pCarrier = luaL_newstate();
+    if (pContext->pCarrier) {
+        pContext->pfnBase = lua_getallocf(pContext->pCarrier, &pContext->pBase);
+    }
+    lua_State* L = pContext->pCarrier ? lua_newstate(Lua_Alloc, pContext) : nullptr;
+#else
     lua_State* L = lua_newstate(Lua_Alloc, pContext);
+#endif
     if (!L) {
         if (pfnLog) {
             pfnLog("[lua] cannot create a Lua state (lua_newstate failed)");

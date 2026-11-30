@@ -11,7 +11,9 @@
 // the resource calls find nothing.
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 
+#if defined(__APPLE__)
 #include <crt_externs.h>
+#endif
 #include <ctype.h>
 #include <dlfcn.h>
 #include <pwd.h>
@@ -23,6 +25,8 @@
 #if defined(__APPLE__)
 #include <sys/sysctl.h>
 #include <mach/mach.h>
+#else
+#include <sys/sysinfo.h>
 #endif
 
 #include "Source/StormMac/Win32Posix/Win32PosixKernelPriv.h"
@@ -280,8 +284,27 @@ BOOL GetExitCodeProcess(HANDLE hProcess, LPDWORD lpExitCode) {
 LPSTR GetCommandLineA(void) {
     static std::string sLine = [] {
         std::string s = "\"" + Path_ToWindows(InstallDir() + "/Game.exe") + "\"";
+#if defined(__APPLE__)
         int nArgs = *_NSGetArgc();
         char** aszArgs = *_NSGetArgv();
+#else
+        // The command line as the kernel keeps it, NUL-separated (kept for the process's life).
+        static std::string sCmdline;
+        static std::vector<char*> aArgv;
+        if (FILE* f = fopen("/proc/self/cmdline", "rb")) {
+            char aBuf[4096];
+            size_t n;
+            while ((n = fread(aBuf, 1, sizeof(aBuf), f)) > 0) {
+                sCmdline.append(aBuf, n);
+            }
+            fclose(f);
+        }
+        for (size_t i = 0; i < sCmdline.size(); i += strlen(&sCmdline[i]) + 1) {
+            aArgv.push_back(&sCmdline[i]);
+        }
+        int nArgs = (int)aArgv.size();
+        char** aszArgs = aArgv.data();
+#endif
         for (int i = 1; i < nArgs; ++i) {
             bool bQuote = strchr(aszArgs[i], ' ') != nullptr || strchr(aszArgs[i], '\t') != nullptr;
             s += bQuote ? std::string(" \"") + aszArgs[i] + "\"" : std::string(" ") + aszArgs[i];
@@ -370,6 +393,25 @@ void GetSystemInfo(struct _SYSTEM_INFO* lpSystemInfo) {
 void GlobalMemoryStatus(LPMEMORYSTATUS lpBuffer) {
     memset(lpBuffer, 0, sizeof(*lpBuffer));
     lpBuffer->dwLength = sizeof(*lpBuffer);
+#if !defined(__APPLE__)
+    // Linux: the kernel's sysinfo; the available memory is the free and the buffer memory.
+    struct sysinfo tInfo;
+    if (sysinfo(&tInfo) == 0) {
+        uint64_t nUnit = tInfo.mem_unit ? tInfo.mem_unit : 1;
+        uint64_t nTotal = (uint64_t)tInfo.totalram * nUnit;
+        uint64_t nAvail = ((uint64_t)tInfo.freeram + tInfo.bufferram) * nUnit;
+        if (nAvail > nTotal) {
+            nAvail = nTotal;
+        }
+        lpBuffer->dwMemoryLoad = nTotal ? (DWORD)((nTotal - nAvail) * 100 / nTotal) : 0;
+        lpBuffer->dwTotalPhys = (SIZE_T)nTotal;
+        lpBuffer->dwAvailPhys = (SIZE_T)nAvail;
+        lpBuffer->dwTotalPageFile = (SIZE_T)(nTotal + (uint64_t)tInfo.totalswap * nUnit);
+        lpBuffer->dwAvailPageFile = (SIZE_T)(nAvail + (uint64_t)tInfo.freeswap * nUnit);
+    }
+    lpBuffer->dwTotalVirtual = (SIZE_T)(0x7FFFFFFEFFFFULL - 0x10000);
+    lpBuffer->dwAvailVirtual = lpBuffer->dwTotalVirtual;
+#else
     uint64_t nTotal = 0;
     size_t nSize = sizeof(nTotal);
     if (sysctlbyname("hw.memsize", &nTotal, &nSize, nullptr, 0) != 0) {
@@ -396,6 +438,7 @@ void GlobalMemoryStatus(LPMEMORYSTATUS lpBuffer) {
     lpBuffer->dwAvailPageFile = (SIZE_T)(nAvail + tSwap.xsu_avail);
     lpBuffer->dwTotalVirtual = (SIZE_T)(0x7FFFFFFEFFFFULL - 0x10000);
     lpBuffer->dwAvailVirtual = lpBuffer->dwTotalVirtual;
+#endif
 }
 
 // ---- messages and resources ----
@@ -599,6 +642,11 @@ int GetLocaleInfoA(LCID Locale, LCTYPE LCType, LPSTR lpLCData, int cchData) {
 }
 
 LCID GetUserDefaultLCID(void) {
+    return UserLocale().lcid;
+}
+
+// The system's locale is the user's: one user, one locale.
+LCID GetSystemDefaultLCID(void) {
     return UserLocale().lcid;
 }
 
