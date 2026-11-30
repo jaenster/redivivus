@@ -86,8 +86,17 @@ bool HasGameData(const std::string& sDir);
 // Makes sDir the MPQ directory, now and on the next launch (MpqDir in Win32Posix.ini); false
 // when the .ini could not be written (the directory is used for this run all the same).
 bool MpqDir_Store(const std::string& sDir);
-// The POSIX path of a Windows one, matched without case where its own spelling is missing; a
-// component nothing matches (a file about to be created) keeps the spelling given.
+// Points the game's InstallPath (HKEY_CURRENT_USER\Software\Blizzard Entertainment\Diablo II,
+// the folder Fog's SFILE_GetInstallPath hands every archive lookup) at the MPQ directory, where
+// the game data was found; the install directory keeps the saves and the settings. False when
+// the registry could not be written.
+bool InstallPath_Record();
+// The POSIX path of a Windows one, as Wine maps it on a case-sensitive file system: each
+// component that does not exist as spelled is matched without case against its directory's
+// entries (an exact spelling always wins; of several case-blind matches, the first in byte
+// order); a component nothing matches (a file about to be created) keeps the spelling given, so a
+// create reuses an existing file's spelling and otherwise makes the name as asked. On a
+// case-insensitive volume the spelling given exists and no directory is read.
 std::string Path_ToPosix(const char* szWinPath);
 // The POSIX path of a Windows one for a read: as Path_ToPosix, and an .mpq file the install
 // directory does not hold is looked for in the MPQ directory.

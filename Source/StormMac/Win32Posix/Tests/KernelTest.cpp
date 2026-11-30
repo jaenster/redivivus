@@ -9,10 +9,12 @@
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 
 #include <dlfcn.h>
+#include <fcntl.h>
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <unistd.h>
 
 #include "Source/StormMac/Win32Posix/Win32PosixHost.h"
@@ -31,7 +33,8 @@ void Check(bool bOk, const char* szWhat, int nLine) {
 }
 #define CHECK(x) Check((x), #x, __LINE__)
 
-std::string g_sDir;  // the install directory, Windows-spelled, with the separator
+std::string g_sDir;       // the install directory, Windows-spelled, with the separator
+std::string g_sPosixDir;  // the same, as the POSIX path without the separator
 
 std::string WinPath(const char* szLeaf) {
     return g_sDir + szLeaf;
@@ -102,6 +105,112 @@ void TestFiles() {
     UINT uUnique = GetTempFileNameA(g_sDir.c_str(), "BNetAd", 0, szTempFile);
     CHECK(uUnique != 0 && strstr(szTempFile, "BNe") && GetFileAttributesA(szTempFile) == 0x20);
     DeleteFileA(szTempFile);
+}
+
+// Makes a file under the install directory by its POSIX name, as spelled, past the layer.
+void MakeExact(const std::string& sRelative, const char* szData) {
+    int fd = open((g_sPosixDir + "/" + sRelative).c_str(), O_CREAT | O_TRUNC | O_WRONLY, 0644);
+    CHECK(fd >= 0);
+    if (fd >= 0) {
+        CHECK(write(fd, szData, strlen(szData)) == (ssize_t)strlen(szData));
+        close(fd);
+    }
+}
+
+// The leaf names a directory holds, by the system's own listing.
+std::vector<std::string> ListExact(const std::string& sRelative) {
+    std::vector<std::string> aNames;
+    WIN32_FIND_DATAA tData;
+    HANDLE hFind = FindFirstFileA((g_sDir + sRelative + "\\*").c_str(), &tData);
+    if (hFind != INVALID_HANDLE_VALUE) {
+        do {
+            if (strcmp(tData.cFileName, ".") && strcmp(tData.cFileName, "..")) {
+                aNames.push_back(tData.cFileName);
+            }
+        } while (FindNextFileA(hFind, &tData));
+        FindClose(hFind);
+    }
+    return aNames;
+}
+
+std::string ReadWhole(const std::string& sWinPath) {
+    std::string s;
+    HANDLE h = CreateFileA(sWinPath.c_str(), 0x80000000, 1, nullptr, 3, 0, nullptr);
+    if (h != INVALID_HANDLE_VALUE) {
+        char aBuffer[64];
+        DWORD n = 0;
+        if (ReadFile(h, aBuffer, sizeof(aBuffer), &n, nullptr)) {
+            s.assign(aBuffer, n);
+        }
+        CloseHandle(h);
+    }
+    return s;
+}
+
+// A Windows install's names on a case-sensitive file system: the game asks for "d2Xmusic.mpq"
+// where the disc wrote D2XMUSIC.MPQ, so each path component is matched without case when its
+// own spelling is missing (Wine's rule), for reads, existence checks, finds and creates alike.
+void TestCaseBlindPaths() {
+    CHECK(mkdir((g_sPosixDir + "/Diablo II").c_str(), 0755) == 0);
+    CHECK(mkdir((g_sPosixDir + "/Diablo II/DATA").c_str(), 0755) == 0);
+    MakeExact("Diablo II/D2XMUSIC.MPQ", "xmusic");
+    MakeExact("Diablo II/D2XVIDEO.MPQ", "xvideo");
+    MakeExact("Diablo II/Patch_D2.mpq", "patch");
+    MakeExact("Diablo II/d2xtalk.mpq", "xtalk");
+    MakeExact("Diablo II/DATA/Global.txt", "global");
+
+    // the spellings the game uses
+    CHECK(GetFileAttributesA(WinPath("diablo ii\\d2Xmusic.mpq").c_str()) == 0x20);
+    CHECK(GetFileAttributesA(WinPath("Diablo II\\d2Xvideo.mpq").c_str()) == 0x20);
+    CHECK(GetFileAttributesA(WinPath("Diablo II\\patch_d2.mpq").c_str()) == 0x20);
+    CHECK(GetFileAttributesA(WinPath("DIABLO II\\D2XTALK.MPQ").c_str()) == 0x20);
+    CHECK(GetFileAttributesA(WinPath("diablo ii\\data").c_str()) == 0x10);
+    CHECK(ReadWhole(WinPath("Diablo II\\d2Xmusic.mpq")) == "xmusic");
+    CHECK(ReadWhole(WinPath("diablo ii\\Data\\GLOBAL.TXT")) == "global");
+    CHECK(GetFileAttributesA(WinPath("Diablo II\\d2Xnothing.mpq").c_str()) == 0xFFFFFFFF && GetLastError() == 2);
+    CHECK(GetFileAttributesA(WinPath("Diablo II\\Nodir\\x.mpq").c_str()) == 0xFFFFFFFF);
+    // a find whose directory is spelled otherwise
+    WIN32_FIND_DATAA tData;
+    HANDLE hFind = FindFirstFileA(WinPath("DIABLO II\\d2x*.mpq").c_str(), &tData);
+    int nFound = 0;
+    if (hFind != INVALID_HANDLE_VALUE) {
+        do {
+            ++nFound;
+        } while (FindNextFileA(hFind, &tData));
+        FindClose(hFind);
+    }
+    CHECK(nFound == 3);
+
+    // a create or rewrite of an existing file keeps its spelling: no second file appears
+    HANDLE h = CreateFileA(WinPath("diablo ii\\PATCH_d2.MPQ").c_str(), 0x40000000, 0, nullptr, 2 /* CREATE_ALWAYS */, 0x80, nullptr);
+    CHECK(h != INVALID_HANDLE_VALUE);
+    DWORD n = 0;
+    CHECK(WriteFile(h, "PATCH", 5, &n, nullptr) && n == 5);
+    CloseHandle(h);
+    CHECK(ReadWhole(WinPath("Diablo II\\Patch_D2.mpq")) == "PATCH");
+    // a new file is made as it is spelled
+    h = CreateFileA(WinPath("DIABLO II\\New Save.D2S").c_str(), 0x40000000, 0, nullptr, 1 /* CREATE_NEW */, 0x80, nullptr);
+    CHECK(h != INVALID_HANDLE_VALUE);
+    CloseHandle(h);
+    std::vector<std::string> aNames = ListExact("Diablo II");
+    CHECK(aNames.size() == 6);
+    bool bNew = false;
+    for (const std::string& sName : aNames) {
+        bNew |= sName == "New Save.D2S";
+    }
+    CHECK(bNew);
+
+    // only on a case-sensitive volume can two spellings sit side by side: the exact one wins,
+    // and a spelling of neither takes the first in byte order
+    struct stat tStat;
+    bool bCaseSensitive = stat((g_sPosixDir + "/diablo ii/d2xmusic.mpq").c_str(), &tStat) != 0;
+    if (bCaseSensitive) {
+        MakeExact("Diablo II/d2xmusic.mpq", "lower");
+        CHECK(ReadWhole(WinPath("Diablo II\\D2XMUSIC.MPQ")) == "xmusic");
+        CHECK(ReadWhole(WinPath("Diablo II\\d2xmusic.mpq")) == "lower");
+        CHECK(ReadWhole(WinPath("Diablo II\\d2Xmusic.mpq")) == "xmusic");  // "D2X..." < "d2x..."
+    }
+    printf("win32posix kernel: case-blind paths on a case-%s volume\n", bCaseSensitive ? "sensitive" : "insensitive");
 }
 
 void TestFind() {
@@ -536,6 +645,7 @@ int main() {
     realpath(szDir, szReal);
     setenv("D2_INSTALL_DIR", szReal, 1);
     setenv("D2_REGISTRY", (std::string(szReal) + "/Registry.ini").c_str(), 1);
+    g_sPosixDir = szReal;
     g_sDir = "C:" + std::string(szReal) + "/";
     for (char& c : g_sDir) {
         if (c == '/') {
@@ -544,6 +654,7 @@ int main() {
     }
     TestFiles();
     TestFind();
+    TestCaseBlindPaths();
     TestEvents();
     TestThreads();
     TestClocks();
