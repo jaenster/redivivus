@@ -1098,7 +1098,7 @@ void __fastcall Q32_PrisonerTimerCallback(D2QuestDataStrc * pQuestData, D2UnitSt
         D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
         switch (GetAnimModeInline(pUnit)) {
           case eD2MonsterAnimMode_ns::Neutral:
-            D2Common::Units::ChangeAnimMode(pUnit, 2);
+            D2Common::Units::ChangeAnimMode(pUnit, Walk);
             break;
           case Walk:
             if (pA5Q2Data->abGroupWussiesKilled[nPrisonerGroupIdx] == 1) {
@@ -1110,11 +1110,11 @@ void __fastcall Q32_PrisonerTimerCallback(D2QuestDataStrc * pQuestData, D2UnitSt
             }
 
             if (pA5Q2Data->abPrisonerArrivedAtPortal[nPrisonerGroupIdx]) {
-              D2Common::Units::ChangeAnimMode(pUnit, 3);
+              D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::GetHit);
             }
             break;
           case eD2MonsterAnimMode_ns::GetHit:
-            D2Common::Units::ChangeAnimMode(pUnit, 4);
+            D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::Attack1);
             break;
         }
 
