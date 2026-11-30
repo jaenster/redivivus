@@ -986,13 +986,13 @@ static void __stdcall PickingGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
         nGoldOverflow = UNIT::Party::PARTY_SplitGoldToPartyMembers(pGame, pUnit2, nItemGold);
       } else {
         if (pUnit2) {
-          nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0);
-          if (nPlayerGold + nGoldToAdd < 0) {
+          int nNewGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0) + nGoldToAdd;
+          if (nNewGold < 0) {
             D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
           } else {
             if (pUnit2->eUnitType == UNIT_PLAYER) {
               nGoldCap = D2Common::Units::GetInventoryGoldLimit(pUnit2);
-              if (nPlayerGold + nGoldToAdd > (int)nGoldCap) {
+              if (nNewGold > (int)nGoldCap) {
                 D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
                 goto delete_gold_pile;
               }
@@ -1007,9 +1007,9 @@ static void __stdcall PickingGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
     }
 
     delete_gold_pile:
-    nPlayerGold = !pUnit ? -1 : pUnit->nUnitGUID;
+    int32_t nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
     eUnitType = !pUnit ? UNIT_COUNT : pUnit->eUnitType;
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), eUnitType, nPlayerGold);
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), eUnitType, nUnitGUID);
     D2Common::Units::RemoveCollision_Vector(pUnit);
     D2Common::Unit::RemoveUnitFromRoom(pUnit);
     if (pUnit) {
