@@ -512,7 +512,7 @@
       ]
     },
     {
-      "name": "Constructor",
+      "name": "ListBoxWrapperClass",
       "address": "004bf8f0",
       "lines": [
         {
@@ -520,7 +520,7 @@
           "address": "004bf8f0"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxWrapper",
+      "namespace": "ListBoxWrapperClass",
       "calledFunctions": [
         "Constructor",
         "SMemAlloc"
@@ -574,6 +574,28 @@
           "Stack[0x24]:1"
         ]
       ]
+    },
+    {
+      "name": "_ehhandler$?Destructor@ListBoxWrapper@ListBox@UI@D2Client@@YIXPAU1@H@Z",
+      "address": "006ca218",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca218"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??0ListBoxWrapperClass@@QAE@HHHHHHHP6AXXZ_N@Z",
+      "address": "006ca263",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca263"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }

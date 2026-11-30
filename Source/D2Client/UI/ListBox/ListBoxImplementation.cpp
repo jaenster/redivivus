@@ -15,6 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Client/UI/Help.data.h"
+#include "Source/D2Client/UI/UIWidgetClasses.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -26,10 +27,6 @@ typedef int (__thiscall *ListBoxImplementation_OnUpArrow)(::ListBoxImplementatio
 #ifndef RECON_FPTD_fpListBoxItemActivated
 #define RECON_FPTD_fpListBoxItemActivated
 typedef void (*fpListBoxItemActivated)();
-#endif
-#ifndef RECON_FPTD_pfnEHHandlerRoutine
-#define RECON_FPTD_pfnEHHandlerRoutine
-typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
 
 namespace D2Client::UI::ListBox::ListBoxImplementation {
@@ -793,14 +790,14 @@ int __thiscall OnMouseUp(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMs
     return 0;
 }
 
+} // namespace D2Client::UI::ListBox::ListBoxImplementation
+
+static_assert(sizeof(void*) != 4 || sizeof(ListBoxImplementationClass) == sizeof(::ListBoxImplementation), "ListBoxImplementationClass is ::ListBoxImplementation");
+
 // 1.14d mac: 000c0352 D2Client::UI::ListBox::ListBoxImplementation::Constructor
-::ListBoxImplementation * __thiscall Constructor(::ListBoxImplementation * pThis, int nPosX, int nPosY, int nWidth, int nHeight, int nItemSpacing, int nDefaultColor, int nDefaultFont, fpListBoxItemActivated pfnOnItemActivated, bool bTallRows) {
-    pfnEHHandlerRoutine pfnExceptHandler = SehHandler_6ca238;
-    void* pPrevExceptionList = ExceptionList;
-    uint32_t nTryLevel = 0;
-    ExceptionList = &pPrevExceptionList;
-    pThis->pVtable = (ListBoxImplementationVtable*)(void*)ListBoxImplementation::vftable;
-    D2ListBoxItemStrc* pBuffer = pThis->aItems;
+ListBoxImplementationClass::ListBoxImplementationClass(int nPosX, int nPosY, int nWidth, int nHeight, int nItemSpacing, int nDefaultColor, int nDefaultFont, void (*pfnOnItemActivated)(), bool bTallRows) {
+    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::ListBox::ListBoxImplementation::vftable;
+    D2ListBoxItemStrc* pBuffer = aItems;
     int nInitRow = 0x7f;
     do {
       Fog::File::CONTAINER_InitializeBuffer(pBuffer, 2, 0x400, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
@@ -813,22 +810,22 @@ int __thiscall OnMouseUp(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMs
       nInitRow--;
     } while (nInitRow >= 0);
 
-    pThis->nPosY = nPosY;
-    pThis->nWidth = nWidth;
-    pThis->nPressedItemIndex = -1;
-    pThis->nSelectedIndex = -1;
-    pThis->nPosX = nPosX;
-    pThis->nDefaultTextColor = nDefaultColor;
-    pThis->nDefaultFont = nDefaultFont;
-    pThis->nHeight = nHeight;
-    pThis->bMouseDown = 0;
-    pThis->bScrollTrackPressed = 0;
-    pThis->bScrollUpPressed = 0;
-    pThis->bScrollDownPressed = 0;
-    pThis->nDrawCount = 0;
-    pThis->nFirstVisibleIndex = 0;
-    pThis->nItemCount = 0;
-    uint16_t (*pRowPtr)[1024] = pThis->aItems[0].wszText + 1;
+    this->nPosX = nPosX;
+    this->nPosY = nPosY;
+    this->nWidth = nWidth;
+    this->nHeight = nHeight;
+    nPressedItemIndex = -1;
+    nSelectedIndex = -1;
+    nDefaultTextColor = nDefaultColor;
+    this->nDefaultFont = nDefaultFont;
+    bMouseDown = 0;
+    bScrollTrackPressed = 0;
+    bScrollUpPressed = 0;
+    bScrollDownPressed = 0;
+    nDrawCount = 0;
+    nFirstVisibleIndex = 0;
+    nItemCount = 0;
+    uint16_t (*pRowPtr)[1024] = aItems[0].wszText + 1;
     int nItemIdx = 0x80;
     do {
       ((D2ListBoxItemStrc*)(pRowPtr - 1))->wszText[0][0] = L'\0';
@@ -845,28 +842,27 @@ int __thiscall OnMouseUp(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMs
       nItemIdx--;
     } while (nItemIdx);
 
-    pThis->pfnOnItemActivated = pfnOnItemActivated;
-    pThis->nItemSpacing = nItemSpacing;
-    pThis->nScrollBarX = pThis->nPosX - 0x12 + pThis->nWidth;
-    pThis->nScrollBarY = pThis->nPosY + 0x10;
-    pThis->nLineHeight = 0xe;
-    if (pThis->nHeight < 0x20) {
-      pThis->nScrollBarTileCount = 1;
+    this->pfnOnItemActivated = pfnOnItemActivated;
+    this->nItemSpacing = nItemSpacing;
+    nScrollBarX = this->nPosX - 0x12 + this->nWidth;
+    nScrollBarY = this->nPosY + 0x10;
+    nLineHeight = 0xe;
+    if (this->nHeight < 0x20) {
+      nScrollBarTileCount = 1;
     } else {
-      pThis->nScrollBarTileCount = (pThis->nHeight - 0x10) / 0xc - 1;
+      nScrollBarTileCount = (this->nHeight - 0x10) / 0xc - 1;
     }
 
-    pThis->nVisibleRows = 1;
+    nVisibleRows = 1;
     DWORD dwResMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
     if (dwResMode == 2) {
-      pThis->nScrollTrackSegments = bTallRows ? 0x1c : 0x12;
+      nScrollTrackSegments = bTallRows ? 0x1c : 0x12;
     } else {
-      pThis->nScrollTrackSegments = 0x12;
+      nScrollTrackSegments = 0x12;
     }
-
-    ExceptionList = pPrevExceptionList;
-    return pThis;
 }
+
+namespace D2Client::UI::ListBox::ListBoxImplementation {
 
 ::ListBoxImplementation * __thiscall ScalarDeletingDestructor(::ListBoxImplementation * pThis, uint32_t nFlags) {
     pThis->pVtable = (ListBoxImplementationVtable*)(void*)UI::vftable;
