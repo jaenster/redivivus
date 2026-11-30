@@ -17,6 +17,7 @@ At this commit (Ghidra database v2139):
 - Code bytes identical: 1,782,983 of 2,612,801 (68.24%).
 - Initialised data identical (tables, globals, initialisers): 342,236 of 345,098 bytes (99.17%), 1,716 of 1,951 symbols.
 - A 64-bit build links (mingw x86-64, strict); its dedicated server loads the game data and shuts down cleanly under Wine. 7 pointer-width casts left, from 7,955.
+- The game server is also a library with a C API (`redivivus_server`, [docs/server-api.md](docs/server-api.md)): a host brings its own realm through callbacks. Built for Linux, macOS and Windows (mingw); the Linux tarball ships the header, the libraries and a pkg-config file.
 
 What is compared, what is left out, and the chart: [BYTE-MATCHING.md](BYTE-MATCHING.md). The names, types
 and structure layouts are reconstructions from the Ghidra databases; the function bodies are maintained in

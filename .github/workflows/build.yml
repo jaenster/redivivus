@@ -109,11 +109,37 @@ jobs:
             -DREDIVIVUS_SERVER=ON -DREDIVIVUS_MODULE_LIBRARIES=ON -DREDIVIVUS_OPENGL=OFF \
             -DREDIVIVUS_PERMISSIVE=OFF -DREDIVIVUS_FFMPEG_INCLUDE="$inc"
 
-      - name: Link d2host
+      - name: Link d2host and the server library
         run: |
           export CCACHE_DIR=$HOME/.cache/ccache CCACHE_MAXSIZE=2G CCACHE_COMPRESS=true
-          ninja -C build64 d2host
+          ninja -C build64 d2host redivivus_server redivivus_server_static redivivus_server_test redivivus_server_test_shared
           x86_64-w64-mingw32-objdump -f build64/d2host.exe | grep -q 'pei-x86-64'
+
+      # The DLL exports the API and nothing else. The test is a Windows program; it is built
+      # here, not run.
+      - name: The server library exports
+        run: |
+          x86_64-w64-mingw32-objdump -p build64/redivivus_server.dll \
+            | sed -n '/\[Ordinal\/Name Pointer\] Table/,/^$/p' | awk '/rd_|\+base/ {print $NF}' | sort > exports.txt
+          grep '^rd_' Redivivus/Server/redivivus_server.syms | sort > expected.txt
+          diff -u expected.txt exports.txt
+
+      - name: Pack the server library
+        run: |
+          dir=redivivus-server-windows-x86_64
+          mkdir -p "$dir/include/redivivus" "$dir/lib/pkgconfig" "$dir/bin"
+          cp Redivivus/Server/include/redivivus/server.h "$dir/include/redivivus/"
+          cp build64/redivivus_server.dll build64/d2host.exe "$dir/bin/"
+          cp build64/libredivivus_server.dll.a build64/libredivivus_server.a "$dir/lib/"
+          cp build64/redivivus_server.pc "$dir/lib/pkgconfig/"
+          cp docs/server-api.md "$dir/SERVER-API.md"
+          zip -qr "$dir.zip" "$dir"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: redivivus-server-windows-x86_64
+          path: redivivus-server-windows-x86_64.zip
+          retention-days: 30
 
   # The modern macOS build (cmake/mac-appleclang.cmake, cmake/mac-modern.cmake): Apple clang from
   # the runner's Xcode, arm64, SDL3 from Homebrew, D2OpenGL linked in. It builds the game, the

@@ -10,6 +10,9 @@ the game on SDL3 and the Win32Posix layer, and the dedicated server.
                   software rendering, -opengl for OpenGL without falling back. -w runs
                   in a window.
   d2host          the dedicated game server (no window, no sound).
+  include/, lib/  the game server as a library with a C API (redivivus/server.h,
+                  libredivivus_server.so and .a, lib/pkgconfig): a host brings its own realm.
+                  See SERVER-API.md.
   libSDL3.so.0    SDL3, found beside the programs before the system's.
 
 The game data is not included: it needs the .mpq files of your own Diablo II 1.14d install

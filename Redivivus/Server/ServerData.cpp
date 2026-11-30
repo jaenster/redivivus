@@ -18,7 +18,7 @@
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Hell/D2Hell.h"
 #include "Redivivus/Server/ServerData.h"
-#include "Redivivus/Server/ServerLog.h"
+#include "Redivivus/Server/ServerInternal.h"
 
 // Game.exe keeps the handles of the archives it opened in D2Win (MPQ_LoadAllDataMpqFiles,
 // 004fab90), and code outside D2Win reads them to learn which archives are open:
@@ -56,7 +56,7 @@ bool OpenDataArchives() {
     const BOOL bDirect = Fog::Source::SFile::GetUseDirectCommand();
     for (ServerArchive & a : gaServerArchives) {
         a.pArchive = D2Hell::ARCHIVE_LoadMPQ((char *)a.szName, 0, nullptr, a.nPriority);
-        ServerLog("archive %s: %s", a.szName, a.pArchive ? "open" : "not found");
+        LogInfo("archive %s: %s", a.szName, a.pArchive ? "open" : "not found");
         if (!a.pArchive && a.bRequired && !bDirect) {
             return false;
         }
@@ -64,7 +64,7 @@ bool OpenDataArchives() {
     // D2CheckExpansionGame reads the expansion flag Fog took from the install; an expansion
     // install without d2exp.mpq cannot load its tables (the same test as 004fab90).
     if (!bDirect && Fog::D2CheckExpansionGame() && !gaServerArchives[1].pArchive) {
-        ServerLog("expansion install, but d2exp.mpq is missing");
+        LogInfo("expansion install, but d2exp.mpq is missing");
         return false;
     }
     D2Win::Src::D2WinArchive::MPQ_d2data = gaServerArchives[0].pArchive;
@@ -99,7 +99,7 @@ void LoadDataForServer(D2IniConfigStrc * pIni) {
 
 bool ServerData_Load(D2IniConfigStrc * pIni) {
     if (!OpenDataArchives()) {
-        ServerLog("the data archives did not open; run from the game directory or pass -direct");
+        LogInfo("the data archives did not open; run from the game directory or pass -direct");
         CloseDataArchives();
         return false;
     }
@@ -112,7 +112,7 @@ bool ServerData_Load(D2IniConfigStrc * pIni) {
     LoadDataForServer(pIni);
     const BOOL bExpansion = Fog::D2CheckExpansionGame();
     if (!D2Lang::StrTable::strtable::TABLES_LoadStrings(nullptr, nullptr, bExpansion)) {
-        ServerLog("the string tables did not load");
+        LogInfo("the string tables did not load");
         CloseDataArchives();
         return false;
     }
@@ -120,7 +120,7 @@ bool ServerData_Load(D2IniConfigStrc * pIni) {
     // an open Battle.net host; a dedicated server always is one (d2gs passes 1 as well).
     D2Common::DATATBLS::DataTbls::TXT_InitTxtFiles(nullptr, 0, 1);
     gbTablesLoaded = true;
-    ServerLog("data loaded (%s): %d levels, %d monster types", bExpansion ? "expansion" : "classic",
+    LogInfo("data loaded (%s): %d levels, %d monster types", bExpansion ? "expansion" : "classic",
         D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize,
         D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize);
     return true;

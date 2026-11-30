@@ -3,8 +3,10 @@ name: linux
 # The native Linux build (cmake/linux-clang.cmake, cmake/linux-modern.cmake): clang, SDL3, the
 # Win32Posix layer and D2OpenGL on libGL, for x86_64 and arm64. Each job builds the game with mods
 # (d2_modern), the native dedicated server (d2host) and the Lua host's test, runs that test and the
-# Win32Posix layer's tests headless, starts d2host, and packs a tarball. No MPQs, so neither the
-# game nor a server that listens is run here.
+# Win32Posix layer's tests headless, builds the server library (redivivus_server, shared and
+# static) and runs its C test, starts d2host, and packs a tarball. No MPQs, so neither the game
+# nor a server that listens is run here: the library's test checks its API contract and skips
+# the part that needs the data.
 on:
   push:
     paths:
@@ -88,7 +90,8 @@ jobs:
         run: |
           export CCACHE_DIR=$HOME/.cache/ccache CCACHE_MAXSIZE=2G CCACHE_COMPRESS=true
           ninja -C build-linux d2_modern d2host d2_lua_host_test \
-            d2_win32posix_test d2_win32posix_crt_test d2_sockets_test d2_smem_test d2_mpqdir_test
+            d2_win32posix_test d2_win32posix_crt_test d2_sockets_test d2_smem_test d2_mpqdir_test \
+            redivivus_server redivivus_server_static redivivus_server_test redivivus_server_test_shared
 
       - name: The Lua host's test
         run: build-linux/lua-host-test/d2_lua_host_test
@@ -100,6 +103,22 @@ jobs:
         run: |
           for t in d2_win32posix_test d2_win32posix_crt_test d2_sockets_test d2_smem_test d2_mpqdir_test; do
             echo "== $t"; "build-linux/$t"
+          done
+
+      # The library exports its API and nothing else; its test runs against the static and the
+      # shared build. Without MPQs it checks the contract and says what it skipped.
+      - name: The server library and its test
+        env:
+          SDL_VIDEODRIVER: dummy
+        run: |
+          nm -D --defined-only build-linux/libredivivus_server.so | awk '{print $3}' | grep -vx '_init\|_fini' | sort > exports.txt
+          grep '^rd_' Redivivus/Server/redivivus_server.syms | sort > expected.txt
+          diff -u expected.txt exports.txt
+          mkdir -p "$RUNNER_TEMP/rdtest-home"
+          for t in redivivus_server_test redivivus_server_test_shared; do
+            echo "== $t"
+            XDG_DATA_HOME="$RUNNER_TEMP/rdtest-home" timeout 120 "build-linux/$t" | tee rdtest.log
+            grep -q '^PASS' rdtest.log
           done
 
       # Without the MPQs the server stops at its data load: what is checked is that it starts,
@@ -123,6 +142,13 @@ jobs:
           cp build-linux/diablo2 build-linux/d2host "$dir/"
           cp -L "$HOME"/sdl3/lib/libSDL3.so.0 "$dir/"
           strip --strip-debug "$dir/diablo2" "$dir/d2host"
+          # The server library: the header, the shared and static libraries, pkg-config.
+          mkdir -p "$dir/include/redivivus" "$dir/lib/pkgconfig"
+          cp Redivivus/Server/include/redivivus/server.h "$dir/include/redivivus/"
+          cp -P build-linux/libredivivus_server.so* build-linux/libredivivus_server.a "$dir/lib/"
+          strip --strip-debug "$dir/lib/libredivivus_server.a" "$dir"/lib/libredivivus_server.so.1
+          cp build-linux/redivivus_server.pc "$dir/lib/pkgconfig/"
+          cp docs/server-api.md "$dir/SERVER-API.md"
           cp cmake/linux-README.txt "$dir/README.txt"
           tar czf "$dir.tar.gz" "$dir"
 

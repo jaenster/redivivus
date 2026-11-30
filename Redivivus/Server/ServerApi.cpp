@@ -1,0 +1,682 @@
+// Redivivus' own code, not recovered from any Blizzard binary.
+//
+// The server library's public functions (include/redivivus/server.h): the process's one
+// server, its lifecycle, the work queues other threads feed, and the game calls.
+//
+// rd_server_run starts the engine the way d2host always has: the game's own entry
+// (WinMain on Windows, PreInitApplication elsewhere) with "-server" last on its command
+// line, which reaches the APPMODE_server row; that row (ServerHost.cpp) loads the data and
+// runs the loop, and calls back here once per pass.
+#if defined(_WIN32)
+#include <windows.h>
+#else
+#include <cstdlib>  // setenv
+#endif
+
+// No <string>, <vector> or <mutex> here: on macOS their system headers collide with the Win32
+// surface every unit of the tree is compiled against. Plain C memory and the surface's own
+// critical sections do instead.
+#include <cstdarg>
+#include <cstddef>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <ctime>
+
+#include "Source/globals/globals.h"
+#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/Game/Game/SGAMEDATA.h"
+#include "Source/D2Game/Game/Server.h"
+#include "Redivivus/Server/ServerInternal.h"
+
+#if defined(_WIN32)
+extern "C" int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int32_t nShowCmd);
+#else
+namespace Game::Main { void __fastcall PreInitApplication(int32_t argc, char * * argv); }
+#endif
+
+struct rd_server {
+    int nUnused;
+};
+
+namespace Redivivus::Server {
+namespace {
+
+namespace GS = D2Game::GAME::Server;
+
+enum Stage : LONG { kStageNone, kStageCreated, kStageRunning, kStageStopped, kStageDestroyed };
+
+// The queues other threads feed: singly linked, appended at the tail, taken whole.
+struct PostedWork {
+    PostedWork * pNext;
+    void (RD_CALL * fn)(void *);
+    void * pUser;
+};
+
+struct Delivery {
+    Delivery * pNext;
+    rd_request_id nRequestId;
+    bool bRefuse;
+    uint32_t nSize;
+    uint8_t aData[1];  // nSize bytes
+};
+
+template <typename T>
+struct Queue {
+    T * pHead = nullptr;
+    T * pTail = nullptr;
+
+    void Push(T * p) {
+        p->pNext = nullptr;
+        if (pTail) {
+            pTail->pNext = p;
+        } else {
+            pHead = p;
+        }
+        pTail = p;
+    }
+
+    T * TakeAll() {
+        T * p = pHead;
+        pHead = pTail = nullptr;
+        return p;
+    }
+
+    static void FreeList(T * p) {
+        while (p) {
+            T * pNext = p->pNext;
+            free(p);
+            p = pNext;
+        }
+    }
+};
+
+char * CopyString(const char * sz) {
+    const size_t n = sz ? strlen(sz) : 0;
+    char * p = (char *)malloc(n + 1);
+    if (p) {
+        if (n) {
+            memcpy(p, sz, n);
+        }
+        p[n] = '\0';
+    }
+    return p;
+}
+
+struct GameEntry {
+    rd_game_id nGameId;
+    uint32_t nHashToken;
+};
+
+struct ServerState {
+    rd_server tHandle = {};
+    volatile LONG eStage = kStageNone;
+    volatile LONG bStop = 0;
+    DWORD dwServerThread = 0;
+
+    // The config's strings, owned here.
+    char * szDataDir = nullptr;
+    char * szEngineArgs = nullptr;
+    char * szCommandLine = nullptr;
+    uint32_t nMaxGames = RD_ENGINE_MAX_GAMES;
+    rd_log_fn pfnLog = nullptr;
+    void * pLogUser = nullptr;
+    rd_realm_callbacks tRealm = {};
+
+    Lock tQueueLock;                  // guards aPosted and aDeliveries
+    Queue<PostedWork> tPosted;
+    Queue<Delivery> tDeliveries;
+
+    GameEntry aGames[RD_ENGINE_MAX_GAMES];  // server thread only
+    uint32_t nGames = 0;
+    rd_result nRunResult = RD_ERR_ENGINE;
+};
+
+// Never destroyed: the engine is not restartable, and a post or a log arriving during
+// process exit must still find valid state.
+ServerState & State() {
+    static ServerState * pState = new ServerState();
+    return *pState;
+}
+
+LONG GetStage() {
+    return InterlockedCompareExchange(&State().eStage, 0, 0);
+}
+
+void SetStage(LONG eStage) {
+    InterlockedExchange(&State().eStage, eStage);
+}
+
+// Moves the stage from eFrom to eTo; false when it was not eFrom.
+bool MoveStage(LONG eFrom, LONG eTo) {
+    return InterlockedCompareExchange(&State().eStage, eTo, eFrom) == eFrom;
+}
+
+bool IsServer(rd_server * pServer) {
+    return pServer && pServer == &State().tHandle && GetStage() != kStageDestroyed;
+}
+
+// The default log: one timestamped line on stdout, flushed at once.
+void StdoutLog(int32_t nLevel, const char * szMessage) {
+    char szTime[32];
+    const time_t tNow = time(nullptr);
+    const struct tm * pNow = localtime(&tNow);
+    if (!pNow || !strftime(szTime, sizeof(szTime), "%Y-%m-%d %H:%M:%S", pNow)) {
+        szTime[0] = '\0';
+    }
+    static const char * const kLevels[] = {"error", "warn", "info", "debug"};
+    printf("%s rd_server %s: %s\n", szTime, (nLevel >= 0 && nLevel <= 3) ? kLevels[nLevel] : "?", szMessage);
+    fflush(stdout);
+}
+
+void CopyField(char * szOut, size_t nSize, const char * szIn) {
+    size_t n = 0;
+    if (szIn) {
+        for (; n + 1 < nSize && szIn[n]; n++) {
+            szOut[n] = szIn[n];
+        }
+    }
+    memset(szOut + n, 0, nSize - n);
+}
+
+void FillGameInfo(const D2QServerGameStatsStrc & tStats, rd_game_info * pOut) {
+    memset(pOut, 0, sizeof(*pOut));
+    pOut->game_id = (rd_game_id)(uint16_t)tStats.nServerToken;
+    CopyField(pOut->name, sizeof(pOut->name), tStats.szGameName);
+    CopyField(pOut->password, sizeof(pOut->password), tStats.szPassword);
+    CopyField(pOut->description, sizeof(pOut->description), tStats.szDescription);
+    const uint32_t nFlags = (uint32_t)tStats.eArenaFlags;
+    pOut->difficulty = (nFlags >> 12) & 7;
+    pOut->expansion = (nFlags & ARENAFLAG_Expansion) ? 1 : 0;
+    pOut->hardcore = (nFlags & 0x800) ? 1 : 0;
+    pOut->ladder = tStats.nLadder ? 1 : 0;
+    pOut->players = tStats.nClientCount > 0 ? (uint32_t)tStats.nClientCount : 0;
+    pOut->game_seconds = tStats.nGameFrameDiv100 > 0 ? (uint32_t)tStats.nGameFrameDiv100 * 4 : 0;
+}
+
+}  // namespace
+
+// ---------------------------------------------------------------------------------------
+// Shared with the server row and the realm table (ServerInternal.h).
+// ---------------------------------------------------------------------------------------
+void Lock::Enter() {
+    if (InterlockedCompareExchange(&m_nInit, 1, 0) == 0) {
+        CRITICAL_SECTION * pSection = new CRITICAL_SECTION;
+        InitializeCriticalSection(pSection);
+        m_pSection = pSection;
+        InterlockedExchange(&m_nInit, 2);
+    }
+    while (InterlockedCompareExchange(&m_nInit, 2, 2) != 2) {
+        Sleep(0);
+    }
+    EnterCriticalSection((CRITICAL_SECTION *)m_pSection);
+}
+
+void Lock::Leave() {
+    LeaveCriticalSection((CRITICAL_SECTION *)m_pSection);
+}
+
+void NowFileTime(uint32_t aFileTime[2]) {
+    // 100 ns intervals from 1601-01-01 to 1970-01-01, then the seconds since.
+    const uint64_t n = ((uint64_t)time(nullptr) + 11644473600ull) * 10000000ull;
+    aFileTime[0] = (uint32_t)n;
+    aFileTime[1] = (uint32_t)(n >> 32);
+}
+
+rd_server * Handle() {
+    return &State().tHandle;
+}
+
+const rd_realm_callbacks & Realm() {
+    return State().tRealm;
+}
+
+bool OnServerThread() {
+    return GetStage() == kStageRunning && GetCurrentThreadId() == State().dwServerThread;
+}
+
+const char * EngineCommandLine() {
+    return State().szCommandLine ? State().szCommandLine : "";
+}
+
+bool StopRequested() {
+    return InterlockedCompareExchange(&State().bStop, 0, 0) != 0;
+}
+
+void SetRunResult(rd_result nResult) {
+    State().nRunResult = nResult;
+}
+
+void RunPendingWork() {
+    ServerState & s = State();
+    PostedWork * pPosted;
+    Delivery * pDeliveries;
+    {
+        LockGuard tLock(s.tQueueLock);
+        pPosted = s.tPosted.TakeAll();
+        pDeliveries = s.tDeliveries.TakeAll();
+    }
+    for (PostedWork * w = pPosted; w; w = w->pNext) {
+        w->fn(w->pUser);
+    }
+    for (Delivery * d = pDeliveries; d; d = d->pNext) {
+        DeliverCharacter(d->nRequestId, d->aData, d->nSize, d->bRefuse);
+    }
+    Queue<PostedWork>::FreeList(pPosted);
+    Queue<Delivery>::FreeList(pDeliveries);
+}
+
+bool HostTick() {
+    const rd_realm_callbacks & r = Realm();
+    if (r.on_tick && r.on_tick(r.user)) {
+        InterlockedExchange(&State().bStop, 1);
+    }
+    return StopRequested();
+}
+
+void RegisterGame(rd_game_id nGameId, uint32_t nHashToken) {
+    ForgetGame(nGameId);
+    ServerState & s = State();
+    if (s.nGames < RD_ENGINE_MAX_GAMES) {
+        s.aGames[s.nGames].nGameId = nGameId;
+        s.aGames[s.nGames].nHashToken = nHashToken;
+        s.nGames++;
+    }
+}
+
+void ForgetGame(rd_game_id nGameId) {
+    ServerState & s = State();
+    for (uint32_t i = 0; i < s.nGames; i++) {
+        if (s.aGames[i].nGameId == nGameId) {
+            s.aGames[i] = s.aGames[--s.nGames];
+            return;
+        }
+    }
+}
+
+void ForgetAllGames() {
+    State().nGames = 0;
+}
+
+void LogV(int32_t nLevel, const char * szFormat, va_list args) {
+    char szLine[1024];
+    vsnprintf(szLine, sizeof(szLine), szFormat, args);
+    ServerState & s = State();
+    if (s.pfnLog) {
+        s.pfnLog(s.pLogUser, nLevel, szLine);
+    } else {
+        StdoutLog(nLevel, szLine);
+    }
+}
+
+void Log(int32_t nLevel, const char * szFormat, ...) {
+    va_list args;
+    va_start(args, szFormat);
+    LogV(nLevel, szFormat, args);
+    va_end(args);
+}
+
+void LogInfo(const char * szFormat, ...) {
+    va_list args;
+    va_start(args, szFormat);
+    LogV(RD_LOG_INFO, szFormat, args);
+    va_end(args);
+}
+
+}  // namespace Redivivus::Server
+
+// ---------------------------------------------------------------------------------------
+// The public API.
+// ---------------------------------------------------------------------------------------
+using namespace Redivivus::Server;
+
+extern "C" {
+
+RD_SERVER_API const char * RD_CALL rd_result_string(rd_result nResult) {
+    switch (nResult) {
+        case RD_OK: return "ok";
+        case RD_ERR_INVALID_ARGUMENT: return "invalid argument";
+        case RD_ERR_VERSION: return "API version mismatch";
+        case RD_ERR_STATE: return "wrong server state";
+        case RD_ERR_WRONG_THREAD: return "not on the server thread";
+        case RD_ERR_DATA: return "the game data did not load";
+        case RD_ERR_FULL: return "the server is full";
+        case RD_ERR_NAME_TAKEN: return "a game of that name runs";
+        case RD_ERR_NOT_FOUND: return "not found";
+        case RD_ERR_ENGINE: return "the engine refused";
+        case RD_ERR_NO_MEMORY: return "out of memory";
+        case RD_ERR_UNSUPPORTED: return "not supported by this build";
+        default: return "unknown result";
+    }
+}
+
+RD_SERVER_API uint32_t RD_CALL rd_server_api_version(void) {
+    return RD_SERVER_API_VERSION;
+}
+
+RD_SERVER_API void RD_CALL rd_server_config_init(rd_server_config * pConfig) {
+    if (!pConfig) {
+        return;
+    }
+    memset(pConfig, 0, sizeof(*pConfig));
+    pConfig->api_version = RD_SERVER_API_VERSION;
+    pConfig->struct_size = (uint32_t)sizeof(*pConfig);
+}
+
+RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfig, const rd_realm_callbacks * pRealm,
+                                                 rd_server ** ppOut) {
+    if (!pConfig || !ppOut) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    *ppOut = nullptr;
+    if (pConfig->api_version != RD_SERVER_API_VERSION) {
+        return RD_ERR_VERSION;
+    }
+    if (pConfig->struct_size < sizeof(rd_server_config)) {
+        return RD_ERR_VERSION;
+    }
+    if ((pConfig->listen_address && *pConfig->listen_address && strcmp(pConfig->listen_address, "0.0.0.0") != 0) ||
+        (pConfig->listen_port != 0 && pConfig->listen_port != 4000)) {
+        return RD_ERR_UNSUPPORTED;
+    }
+    ServerState & s = State();
+    if (!MoveStage(kStageNone, kStageCreated)) {
+        return RD_ERR_STATE;
+    }
+    s.szDataDir = CopyString(pConfig->data_dir);
+    s.szEngineArgs = CopyString(pConfig->engine_args);
+    s.nMaxGames = (pConfig->max_games == 0 || pConfig->max_games > RD_ENGINE_MAX_GAMES)
+        ? RD_ENGINE_MAX_GAMES : pConfig->max_games;
+    s.pfnLog = pConfig->log;
+    s.pLogUser = pConfig->log_user;
+    if (pRealm) {
+        s.tRealm = *pRealm;
+    } else {
+        memset(&s.tRealm, 0, sizeof(s.tRealm));
+    }
+    *ppOut = &s.tHandle;
+    return RD_OK;
+}
+
+RD_SERVER_API rd_result RD_CALL rd_server_run(rd_server * pServer) {
+    if (!IsServer(pServer)) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    ServerState & s = State();
+    s.dwServerThread = GetCurrentThreadId();
+    if (!MoveStage(kStageCreated, kStageRunning)) {
+        return RD_ERR_STATE;
+    }
+
+    if (s.szDataDir && *s.szDataDir) {
+#if defined(_WIN32)
+        // The engine opens the archives by bare name first (FindMpqFromDiskOrCd), so the
+        // data folder has to be the current one.
+        if (!SetCurrentDirectoryA(s.szDataDir)) {
+            Log(RD_LOG_ERROR, "data_dir %s cannot be made the current directory", s.szDataDir);
+        }
+#else
+        // Win32Posix's MPQ folder: D2_MPQ_DIR first, read once at the first archive opened.
+        setenv("D2_MPQ_DIR", s.szDataDir, 1);
+#endif
+    }
+
+    // The game picks its app mode from the command line, the last one winning, and the
+    // server has only the server mode: -server goes last.
+    {
+        const char * szArgs = s.szEngineArgs ? s.szEngineArgs : "";
+        const size_t nSize = strlen(szArgs) + sizeof(" ") + sizeof(" -server");
+        s.szCommandLine = (char *)malloc(nSize);
+        if (!s.szCommandLine) {
+            SetStage(kStageStopped);
+            return RD_ERR_NO_MEMORY;
+        }
+        snprintf(s.szCommandLine, nSize, " %s -server", szArgs);
+    }
+    s.nRunResult = RD_ERR_ENGINE;
+#if defined(_WIN32)
+    // The engine may write into the line it parses: it gets a copy.
+    char * szCmdLine = CopyString(s.szCommandLine);
+    WinMain(GetModuleHandleA(nullptr), nullptr, szCmdLine, SW_SHOWDEFAULT);
+    free(szCmdLine);
+#else
+    // The engine may write into the line it parses: it gets a copy.
+    char * szCmdLine = CopyString(s.szCommandLine);
+    char szProgram[] = "d2server";
+    char * aszArgv[2] = {szProgram, szCmdLine};
+    Game::Main::PreInitApplication(2, aszArgv);
+    free(szCmdLine);
+#endif
+    SetStage(kStageStopped);
+    ForgetAllGames();
+    ResetRealmState();
+    {
+        LockGuard tLock(s.tQueueLock);
+        Queue<PostedWork>::FreeList(s.tPosted.TakeAll());
+        Queue<Delivery>::FreeList(s.tDeliveries.TakeAll());
+    }
+    return s.nRunResult;
+}
+
+RD_SERVER_API void RD_CALL rd_server_request_stop(rd_server * pServer) {
+    if (pServer == &State().tHandle) {
+        InterlockedExchange(&State().bStop, 1);
+    }
+}
+
+RD_SERVER_API rd_result RD_CALL rd_server_post(rd_server * pServer, void (RD_CALL * fn)(void *), void * pUser) {
+    if (!IsServer(pServer) || !fn) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    ServerState & s = State();
+    LockGuard tLock(s.tQueueLock);
+    const LONG eStage = GetStage();
+    if (eStage != kStageCreated && eStage != kStageRunning) {
+        return RD_ERR_STATE;
+    }
+    PostedWork * w = (PostedWork *)malloc(sizeof(PostedWork));
+    if (!w) {
+        return RD_ERR_NO_MEMORY;
+    }
+    w->fn = fn;
+    w->pUser = pUser;
+    s.tPosted.Push(w);
+    return RD_OK;
+}
+
+RD_SERVER_API void RD_CALL rd_server_destroy(rd_server * pServer) {
+    if (!IsServer(pServer)) {
+        return;
+    }
+    ServerState & s = State();
+    if (GetStage() == kStageRunning) {
+        // Destroying a running server is a host bug; stopping it is the safe reading.
+        InterlockedExchange(&s.bStop, 1);
+        return;
+    }
+    LockGuard tLock(s.tQueueLock);
+    Queue<PostedWork>::FreeList(s.tPosted.TakeAll());
+    Queue<Delivery>::FreeList(s.tDeliveries.TakeAll());
+    SetStage(kStageDestroyed);
+}
+
+RD_SERVER_API rd_result RD_CALL rd_game_create(rd_server * pServer, const rd_game_params * pParams, rd_game_id * pOutGameId) {
+    if (!IsServer(pServer) || !pParams || !pOutGameId || !pParams->name || !*pParams->name) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    *pOutGameId = 0;
+    if (!OnServerThread()) {
+        return RD_ERR_WRONG_THREAD;
+    }
+    if (strlen(pParams->name) >= RD_GAME_NAME_MAX || pParams->difficulty > 2 ||
+        (pParams->password && strlen(pParams->password) >= RD_GAME_PASSWORD_MAX) ||
+        (pParams->description && strlen(pParams->description) >= RD_GAME_DESC_MAX)) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    ServerState & s = State();
+    if (s.nGames >= s.nMaxGames) {
+        return RD_ERR_FULL;
+    }
+    char szName[RD_GAME_NAME_MAX];
+    char szPassword[RD_GAME_PASSWORD_MAX];
+    char szDescription[RD_GAME_DESC_MAX];
+    CopyField(szName, sizeof(szName), pParams->name);
+    CopyField(szPassword, sizeof(szPassword), pParams->password);
+    CopyField(szDescription, sizeof(szDescription), pParams->description);
+    // A taken name is refused here: the engine's own de-duplication (SetGameName) formats
+    // the name pointer into a fixed buffer, and a host wants to know anyway.
+    if (!GS::GAME_CheckIfGameNameExistsSafely(szName)) {
+        return RD_ERR_NAME_TAKEN;
+    }
+    // The game's flags: difficulty in bits 12-14, bit 2 (client updates, without which the
+    // first update of the game halts), hardcore, expansion, and bit 21, the ladder bit the
+    // engine checks every joining character against. Ladder also goes in as its own
+    // argument, which only lands in pGame->nLadder.
+    uint32_t nFlags = (pParams->difficulty << 12) | 0x04;
+    if (pParams->expansion) {
+        nFlags |= ARENAFLAG_Expansion;
+    }
+    if (pParams->hardcore) {
+        nFlags |= 0x800;
+    }
+    if (pParams->ladder) {
+        nFlags |= 0x200000;
+    }
+    uint16_t nServerToken = 0;
+    const uint32_t bCreated = GS::GAME_CreateBattleNetGame(szName, szPassword, szDescription, (eD2ArenaFlags)nFlags,
+        0, 0, pParams->ladder ? 1 : 0, &nServerToken);
+    if (!bCreated || !nServerToken) {
+        Log(RD_LOG_WARN, "game %s: the engine did not create it", szName);
+        return RD_ERR_ENGINE;
+    }
+    const uint32_t nHashToken = GS::QSERVER_FindGameTokenByName(szName);
+    RegisterGame(nServerToken, nHashToken);
+    *pOutGameId = nServerToken;
+    Log(RD_LOG_INFO, "game %s created: id %u, flags 0x%x", szName, (unsigned)nServerToken, (unsigned)nFlags);
+    return RD_OK;
+}
+
+RD_SERVER_API rd_result RD_CALL rd_game_close(rd_server * pServer, rd_game_id nGameId) {
+    if (!IsServer(pServer)) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    if (!OnServerThread()) {
+        return RD_ERR_WRONG_THREAD;
+    }
+    uint32_t nHashToken = 0;
+    for (uint32_t i = 0; i < State().nGames; i++) {
+        if (State().aGames[i].nGameId == nGameId) {
+            nHashToken = State().aGames[i].nHashToken;
+        }
+    }
+    ::SGAMEDATA * pGame = nHashToken ? GS::QSERVER_FindAndLockGame(nHashToken) : nullptr;
+    if (!pGame) {
+        return RD_ERR_NOT_FOUND;
+    }
+    if (pGame->nServerToken != (uint16_t)nGameId) {
+        GS::Unlock(pGame);
+        return RD_ERR_NOT_FOUND;
+    }
+    // Each player leaves as a dropped connection does (SERVER_DisconnectClient: the leave
+    // event to the others, the save, the realm's leave, the connection closed); then the
+    // empty game goes the way the engine's own idle cleanup sends it.
+    D2ClientStrc * pClient = pGame->pClient;
+    while (pClient) {
+        D2ClientStrc * pNext = pClient->pNext;
+        GS::SERVER_DisconnectClient(pGame, pClient, 0);
+        pClient = pNext;
+    }
+    GS::Unlock(pGame);
+    GS::QSERVER_DestroyGameByToken(nHashToken);
+    ForgetGame(nGameId);
+    return RD_OK;
+}
+
+RD_SERVER_API uint32_t RD_CALL rd_game_list(rd_server * pServer, rd_game_info * pOut, uint32_t nCapacity) {
+    if (!IsServer(pServer) || !OnServerThread() || (!pOut && nCapacity)) {
+        return 0;
+    }
+    uint16_t aIds[1024];
+    const int32_t nIds = GS::QSERVER_FillServerTokenArray(aIds, 1024);
+    if (!pOut) {
+        return nIds > 0 ? (uint32_t)nIds : 0;
+    }
+    uint32_t nWritten = 0;
+    for (int32_t i = 0; i < nIds && nWritten < nCapacity; i++) {
+        D2QServerGameStatsStrc tStats;
+        memset(&tStats, 0, sizeof(tStats));
+        if (GS::QSERVER_ExportGameStats(aIds[i], &tStats)) {
+            FillGameInfo(tStats, &pOut[nWritten++]);
+        }
+    }
+    return nWritten;
+}
+
+RD_SERVER_API rd_result RD_CALL rd_game_get(rd_server * pServer, rd_game_id nGameId, rd_game_info * pOut) {
+    if (!IsServer(pServer) || !pOut || nGameId == 0 || nGameId > 0xffff) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    if (!OnServerThread()) {
+        return RD_ERR_WRONG_THREAD;
+    }
+    D2QServerGameStatsStrc tStats;
+    memset(&tStats, 0, sizeof(tStats));
+    if (!GS::QSERVER_ExportGameStats((uint16_t)nGameId, &tStats) || (uint16_t)tStats.nServerToken != (uint16_t)nGameId) {
+        return RD_ERR_NOT_FOUND;
+    }
+    FillGameInfo(tStats, pOut);
+    return RD_OK;
+}
+
+static rd_result QueueDelivery(rd_server * pServer, rd_request_id nRequestId, const uint8_t * pData, uint32_t nSize, bool bRefuse) {
+    if (!IsServer(pServer)) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    if (!bRefuse && (!pData || nSize == 0 || nSize > RD_CHARACTER_SAVE_MAX)) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    if (!IsRequestPending(nRequestId)) {
+        return RD_ERR_NOT_FOUND;
+    }
+    ServerState & s = State();
+    Delivery * d = (Delivery *)malloc(offsetof(Delivery, aData) + (bRefuse ? 1 : nSize));
+    if (!d) {
+        return RD_ERR_NO_MEMORY;
+    }
+    d->nRequestId = nRequestId;
+    d->bRefuse = bRefuse;
+    d->nSize = bRefuse ? 0 : nSize;
+    if (!bRefuse) {
+        memcpy(d->aData, pData, nSize);
+    }
+    LockGuard tLock(s.tQueueLock);
+    if (GetStage() != kStageRunning) {
+        free(d);
+        return RD_ERR_STATE;
+    }
+    s.tDeliveries.Push(d);
+    return RD_OK;
+}
+
+RD_SERVER_API rd_result RD_CALL rd_character_deliver(rd_server * pServer, rd_request_id nRequestId,
+                                                     const uint8_t * pData, uint32_t nSize) {
+    return QueueDelivery(pServer, nRequestId, pData, nSize, false);
+}
+
+RD_SERVER_API rd_result RD_CALL rd_character_refuse(rd_server * pServer, rd_request_id nRequestId) {
+    return QueueDelivery(pServer, nRequestId, nullptr, 0, true);
+}
+
+RD_SERVER_API rd_result RD_CALL rd_player_kick(rd_server * pServer, const char * szCharName) {
+    if (!IsServer(pServer) || !szCharName || !*szCharName || strlen(szCharName) >= RD_CHAR_NAME_MAX) {
+        return RD_ERR_INVALID_ARGUMENT;
+    }
+    if (!OnServerThread()) {
+        return RD_ERR_WRONG_THREAD;
+    }
+    char szName[RD_CHAR_NAME_MAX];
+    CopyField(szName, sizeof(szName), szCharName);
+    return GS::QSERVER_DisconnectClientByName(szName, 0) ? RD_OK : RD_ERR_NOT_FOUND;
+}
+
+}  // extern "C"

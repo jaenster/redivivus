@@ -8,14 +8,18 @@
 # The modules a game server runs (the Windows build's D2_SERVER_MODULES, crashy as the POSIX
 # stand-in 3rdparty/modernstubs/crashy_posix.cpp) are compiled again here, every unit with
 # D2_TARGET_SERVER=1 in place of D2_TARGET_CLIENT, one static library per module, and linked as
-# one rescanned group: only what the server reaches is pulled in, as on Windows. The host is
-# Redivivus/Server; the Win32 surface is the whole Win32Posix layer (SDL3 is linked for its
-# window half but never started). No mods: the Lua runtime is the game's here.
+# one rescanned group: only what the server reaches is pulled in, as on Windows. The server
+# itself is a library with a C API (Redivivus/Server/include/redivivus/server.h, built by
+# cmake/server-library.cmake); d2host is the default host on it. The Win32 surface is the
+# Win32Posix layer, compiled again as position-independent code for the shared library and
+# linked as an archive, so only what the server reaches comes along. No mods: the Lua runtime
+# is the game's here.
 
 set(D2_LINUX_SERVER_MODULES Fog Game Storm D2Hell D2Lang D2Net D2Game D2CMP D2Common)
 
 function(d2_linux_server_setup _target)
-    set_target_properties(${_target} PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS ON)
+    set_target_properties(${_target} PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS ON
+        POSITION_INDEPENDENT_CODE ON)
     target_include_directories(${_target} PRIVATE ${D2_MODERN_INCLUDE_DIRS})
     target_compile_definitions(${_target} PRIVATE ${D2_LINUX_DEFS} D2_TARGET_SERVER=1)
     target_compile_options(${_target} PRIVATE
@@ -39,16 +43,19 @@ foreach(m IN LISTS D2_LINUX_SERVER_MODULES)
     list(APPEND D2_LINUX_SERVER_LIBRARIES d2srv_${m})
 endforeach()
 
-file(GLOB _srv_host_sources CONFIGURE_DEPENDS LIST_DIRECTORIES false
-    "${CMAKE_SOURCE_DIR}/Redivivus/Server/*.cpp")
-list(SORT _srv_host_sources)
-add_executable(d2host EXCLUDE_FROM_ALL
-    ${_srv_host_sources}
+# The Win32Posix layer for the server library: the same units as the game's, as an archive of
+# position-independent objects.
+add_library(d2srv_win32posix STATIC EXCLUDE_FROM_ALL ${_posix_kernel} ${_posix_rest})
+d2_win32posix_setup(d2srv_win32posix)
+set_target_properties(d2srv_win32posix PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(d2srv_win32posix PRIVATE SDL3::SDL3)
+
+set(D2_SERVER_LIB_PLATFORM_SOURCES
     "${CMAKE_SOURCE_DIR}/Source/globals/globals.cpp"
-    "${CMAKE_SOURCE_DIR}/3rdparty/modernstubs/crashy_posix.cpp"
-    $<TARGET_OBJECTS:d2_win32posix_kernel> ${_posix_rest_objs})
-d2_linux_server_setup(d2host)
-string(JOIN "," _srv_group ${D2_LINUX_SERVER_LIBRARIES})
-target_link_libraries(d2host PRIVATE "$<LINK_GROUP:RESCAN,${_srv_group}>"
-    SDL3::SDL3 Threads::Threads ${CMAKE_DL_LIBS} m)
-set_target_properties(d2host PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIGIN" ENABLE_EXPORTS ON)
+    "${CMAKE_SOURCE_DIR}/3rdparty/modernstubs/crashy_posix.cpp")
+set(D2_SERVER_LIB_GROUP ${D2_LINUX_SERVER_LIBRARIES} d2srv_win32posix)
+set(D2_SERVER_LIB_SYSTEM_LIBS SDL3::SDL3 Threads::Threads ${CMAKE_DL_LIBS} m)
+set(D2_SERVER_LIB_SETUP d2_linux_server_setup)
+include("${CMAKE_SOURCE_DIR}/cmake/server-library.cmake")
+# As before the library: d2host exports its symbols, so a crash report can name them.
+set_target_properties(d2host PROPERTIES ENABLE_EXPORTS ON)

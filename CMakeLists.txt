@@ -633,14 +633,16 @@ elseif(NOT D2_ARCH_X64 AND EXISTS "${D2_IMPLIB_DEFS}")
 endif()
 
 # ---------------------------------------------------------------------------
-# The dedicated server: d2host.exe, built from the modules a game server runs and the
-# host in Redivivus/Server (ServerHost.h is the seam; exactly one host is linked). Every
+# The dedicated server: the server library (redivivus_server, a C API in
+# Redivivus/Server/include/redivivus/server.h; cmake/server-library.cmake) built from the
+# modules a game server runs and Redivivus/Server, and d2host.exe, the default host on it
+# (ServerHost.h is the seam to the engine; exactly one server row is linked). Every
 # unit of the build directory gets D2_TARGET_SERVER=1, so code can tell the two targets
 # apart with a positive test; the game executable built beside it would carry that too,
 # so it leaves the default target here (it can still be built by name).
 #   cmake -S . -B build-server -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DREDIVIVUS_SERVER=ON
-#   cmake --build build-server --target d2host
-# -DREDIVIVUS_SERVER_HOST=<file.cpp> links that host in place of Server/ServerHost.cpp.
+#   cmake --build build-server --target d2host redivivus_server redivivus_server_static
+# -DREDIVIVUS_SERVER_HOST=<file.cpp> links that row in place of Server/ServerHost.cpp.
 # The libraries link as an ordinary rescanned group, not whole: only what the server
 # reaches is pulled in, so client code the server never calls stays out.
 # ---------------------------------------------------------------------------
@@ -686,46 +688,51 @@ if(REDIVIVUS_SERVER)
     if(NOT REDIVIVUS_DEV)
         list(FILTER D2_SERVER_SUPPORT_SOURCES EXCLUDE REGEX "/Redivivus/d2_trace\\.cpp$")
     endif()
-    file(GLOB D2_SERVER_HOST_SOURCES CONFIGURE_DEPENDS LIST_DIRECTORIES false
-        "${D2_SUPPORT}/Server/*.cpp")
-    list(SORT D2_SERVER_HOST_SOURCES)
     # A host kept outside the tree (a test host that serves players, say) takes the place
-    # of the default one; it implements ServerHost.h like ServerHost.cpp does.
+    # of the default server row; it implements ServerHost.h like ServerHost.cpp does.
     set(REDIVIVUS_SERVER_HOST "" CACHE FILEPATH
-        "Host source linked into d2host in place of Redivivus/Server/ServerHost.cpp (empty: the default host)")
-    if(REDIVIVUS_SERVER_HOST)
-        list(FILTER D2_SERVER_HOST_SOURCES EXCLUDE REGEX "/Server/ServerHost\\.cpp$")
-        list(APPEND D2_SERVER_HOST_SOURCES "${REDIVIVUS_SERVER_HOST}")
-    endif()
-
-    add_executable(d2host ${D2_SERVER_HOST_SOURCES} ${D2_SERVER_SUPPORT_SOURCES})
+        "Source linked in place of Redivivus/Server/ServerHost.cpp (empty: the default server row)")
+    set(D2_SERVER_WIN32_LIBS
+        kernel32 user32 gdi32 advapi32 shell32 ole32 oleaut32
+        winmm ws2_32 version comctl32 imm32 uuid wintrust crypt32)
     if(D2_ARCH_X64)
         # The x86 link takes _Wrappers::CRT_ExceptionFilter1 from d2_link_support.s;
         # on x64 it is d2_crt_x64.cpp, the one piece of d2_x64deps the server needs.
-        target_sources(d2host PRIVATE "${D2_SUPPORT}/x64/d2_crt_x64.cpp")
-        target_include_directories(d2host PRIVATE "${D2_ROOT}/Source/D2Headers")
+        list(APPEND D2_SERVER_SUPPORT_SOURCES "${D2_SUPPORT}/x64/d2_crt_x64.cpp")
     endif()
-    target_link_libraries(d2host PRIVATE d2_flags)
-    target_compile_definitions(d2host PRIVATE ${D2_ALL_MODULE_DEFS})
+    function(d2_server_lib_setup _target)
+        target_link_libraries(${_target} PRIVATE d2_flags)
+        target_compile_definitions(${_target} PRIVATE ${D2_ALL_MODULE_DEFS})
+        if(D2_ARCH_X64)
+            target_include_directories(${_target} PRIVATE "${D2_ROOT}/Source/D2Headers")
+        endif()
+    endfunction()
+
     if(MSVC)
-        # link.exe searches every library until nothing more resolves: no group needed.
-        target_link_libraries(d2host PRIVATE ${D2_SERVER_LIBRARIES} dbghelp)
+        # link.exe has no partial link: d2host links the library's units and the modules
+        # directly, and the library itself is a GNU-toolchain product.
+        file(GLOB D2_SERVER_LIB_UNITS CONFIGURE_DEPENDS LIST_DIRECTORIES false "${D2_SUPPORT}/Server/*.cpp")
+        add_executable(d2host ${D2_SERVER_LIB_UNITS} ${D2_SERVER_SUPPORT_SOURCES} "${D2_SUPPORT}/Server/d2host/d2host.c")
+        d2_server_lib_setup(d2host)
+        target_compile_definitions(d2host PRIVATE RD_SERVER_STATIC=1)
+        target_include_directories(d2host PRIVATE "${D2_SUPPORT}/Server/include")
+        target_link_libraries(d2host PRIVATE ${D2_SERVER_LIBRARIES} dbghelp ${D2_SERVER_WIN32_LIBS})
         target_link_options(d2host PRIVATE ${D2_MSVC_LINK_OPTIONS})
+        if(REDIVIVUS_MODS)
+            target_link_libraries(d2host PRIVATE luajit)
+        endif()
     else()
-        string(JOIN "," D2_SERVER_LINK_GROUP ${D2_SERVER_LIBRARIES} libbacktrace)
-        target_link_libraries(d2host PRIVATE "$<LINK_GROUP:RESCAN,${D2_SERVER_LINK_GROUP}>")
-        target_link_options(d2host PRIVATE -static -static-libgcc -static-libstdc++)
-    endif()
-    if(REDIVIVUS_X64_LOWMEM_SMOKE)
-        target_link_options(d2host PRIVATE ${D2_X64_LOWMEM_LINK})
-        if(NOT MSVC)
+        set(D2_SERVER_LIB_PLATFORM_SOURCES ${D2_SERVER_SUPPORT_SOURCES})
+        set(D2_SERVER_LIB_GROUP ${D2_SERVER_LIBRARIES} libbacktrace)
+        if(REDIVIVUS_MODS)
+            list(APPEND D2_SERVER_LIB_GROUP luajit)
+        endif()
+        set(D2_SERVER_LIB_SYSTEM_LIBS ${D2_SERVER_WIN32_LIBS})
+        set(D2_SERVER_LIB_SETUP d2_server_lib_setup)
+        include("${D2_ROOT}/cmake/server-library.cmake")
+        if(REDIVIVUS_X64_LOWMEM_SMOKE)
+            target_link_options(d2host PRIVATE ${D2_X64_LOWMEM_LINK})
             add_custom_command(TARGET d2host POST_BUILD COMMAND ${D2_X64_LOWMEM_POST} "$<TARGET_FILE:d2host>")
         endif()
     endif()
-    if(REDIVIVUS_MODS)
-        target_link_libraries(d2host PRIVATE luajit)
-    endif()
-    target_link_libraries(d2host PRIVATE
-        kernel32 user32 gdi32 advapi32 shell32 ole32 oleaut32
-        winmm ws2_32 version comctl32 imm32 uuid wintrust crypt32)
 endif()
