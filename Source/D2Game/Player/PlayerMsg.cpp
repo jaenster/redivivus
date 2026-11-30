@@ -3044,7 +3044,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x27_UseItemOnItem(::SGAMEDATA * pGame, 
     }
 
     nSize = eVar1;
-    BOOL nResult = ITEMS::ItemMode::ITEMMODE_UseItemOnItem(pGame, pUnit, dwTargetItemGUID, dwScrollGUID, (bool*)&nSize);
+    BOOL nResult = ITEMS::ItemMode::ITEMMODE_UseItemOnItem(pGame, pUnit, dwTargetItemGUID, dwScrollGUID, (BOOL*)&nSize);
     if (!nResult && nSize) {
       return SERVERSTATUS_BAD_PARAMS;
     }
@@ -4483,7 +4483,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x60_WeaponSwap(::SGAMEDATA * pGame, D2U
 
     nSize = 0;
 
-    BOOL bSwapFailed = ITEMS::ItemMode::ITEMMODE_WeaponSwap(pGame, pUnit, (bool*)&nSize);
+    BOOL bSwapFailed = ITEMS::ItemMode::ITEMMODE_WeaponSwap(pGame, pUnit, (BOOL*)&nSize);
     if (!(!bSwapFailed && nSize)) {
       return SERVERSTATUS_OK;
     }

@@ -398,7 +398,7 @@ void __fastcall AITHINK_Fn1_Bighead(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
         return;
       }
 
-      if (nAiParam < 0xf && FindTargetAndDistance(pGame, pUnit, (uint32_t*)&nAiParam, &bInBurrowRange) && (int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
+      if (nAiParam < 0xf && FindTargetAndDistance(pGame, pUnit, &nAiParam, &bInBurrowRange) && (int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[2][pGame->nDifficulty]) {
         AI_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
         return;
       }
@@ -416,7 +416,7 @@ void __fastcall AITHINK_Fn1_Bighead(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
           return;
         }
 
-        if (FindTargetAndDistance(pGame, pUnit, (uint32_t*)&nAiParam, &bInBurrowRange) && (int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
+        if (FindTargetAndDistance(pGame, pUnit, &nAiParam, &bInBurrowRange) && (int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
           AI_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
           return;
         }
@@ -1051,7 +1051,7 @@ void __fastcall AITHINK_Fn1_FallenShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     uint32_t sNewSeed;
     D2MonStatsTxt* pMonStats;
     pMonStats = pAiParam->pMonStats;
-    uint32_t nDistanceToTarget;
+    int32_t nDistanceToTarget;
     nDistanceToTarget = pAiParam->nDistanceToTarget;
     D2UnitStrc* pTarget;
     pTarget = pAiParam->pTarget;
@@ -1148,7 +1148,7 @@ void __fastcall AITHINK_Fn1_SandMaggot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     D2UnitStrc* pAttacker = pAiParam->pTarget;
     D2AiGeneralStrc* pMonsterAiGeneral = pAiParam->pMonsterAiGeneral;
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    uint32_t nNearTargetDistance;
+    int32_t nNearTargetDistance;
     D2UnitStrc* pNearTarget = FindTargetAndDistance(pGame, pUnit, &nNearTargetDistance, nullptr);
     if (pMonsterAiGeneral->dwArg0 < 3 && !pAttacker && (!pNearTarget || (int)nNearTargetDistance > 10) && pGame->dwGameFrame > pMonsterAiGeneral->dwArg1 && pMonStats->aSkill[1] >= 0) {
       SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (int)pMonStats->aSkill[1], nullptr, 0, 0);
@@ -1745,7 +1745,7 @@ void __fastcall AITHINK_Fn1_GreaterMummy(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     uint32_t nSeedHighScratch2;
     uint32_t nSeedHighScratch;
     uint32_t sNewSeed;
-    uint32_t nDistToTarget = pAiParam->nDistanceToTarget;
+    int32_t nDistToTarget = pAiParam->nDistanceToTarget;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     if (pAiParam->bEngagedInCombat) {
@@ -2664,7 +2664,7 @@ void __fastcall AITHINK_Fn1_Vampire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
       --pAiGeneral->dwArg2;
     }
 
-    uint32_t nNearDistance;
+    int32_t nNearDistance;
     D2UnitStrc* pNearTarget = FindTargetAndDistance(pGame, pUnit, &nNearDistance, nullptr);
     if (MONSTERAI_IsMonsterAttacking(pUnit)) {
       if (!pAiGeneral->dwArg0) {
@@ -3170,7 +3170,7 @@ void __fastcall AndarielAi_DecideSkillCast(::SGAMEDATA * pGame, D2UnitStrc * pUn
 void __fastcall AITHINK_Fn1_CorruptArcher(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     uint32_t DVar2;
     BOOL bEngagedInCombat;
-    uint32_t nDistance = pAiParam->nDistanceToTarget;
+    int32_t nDistance = pAiParam->nDistanceToTarget;
     int iVar1 = pAiParam->bEngagedInCombat;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -3331,14 +3331,14 @@ void __fastcall AITHINK_Fn1_SkeletonBow(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     D2MonStatsTxt* pMonStatsTxt = pAiParam->pMonStats;
     BOOL bWasAttacking = MONSTERAI_IsMonsterAttacking(pUnit);
     if (bWasAttacking) {
-      pNearestTarget = FindTargetAndDistance(pGame, pUnit, (uint32_t*)&nAiParam, nullptr);
+      pNearestTarget = FindTargetAndDistance(pGame, pUnit, &nAiParam, nullptr);
       if (pNearestTarget) {
         AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pNearestTarget);
         return;
       }
     }
 
-    pNearestTarget = FindTargetAndDistance(pGame, pUnit, (uint32_t*)&nAiParam, nullptr);
+    pNearestTarget = FindTargetAndDistance(pGame, pUnit, &nAiParam, nullptr);
     if (!pNearestTarget || nAiParam >= 0x14) {
       sNextSeed = D2_SEED_NEXT(pUnit->sSeed);
       pUnit->sSeed = sNextSeed;
@@ -4564,7 +4564,7 @@ void __fastcall AI_Fn1_Summoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
         }
       }
 
-      pSecondaryGame = (::SGAMEDATA*)FindTargetAndDistance(pSecondaryGame, pUnit, nRandRollAndSeedHigh, nullptr);
+      pSecondaryGame = (::SGAMEDATA*)FindTargetAndDistance(pSecondaryGame, pUnit, (int32_t*)nRandRollAndSeedHigh, nullptr);
       sNewSeed = D2_SEED_NEXT(pUnit->sSeed);
       pUnit->sSeed = sNewSeed;
       nDifficulty = (int)pGameCopy->nDifficulty;
@@ -4858,7 +4858,7 @@ void __fastcall AI_Fn1_TentacleHead(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     int32_t nRestartDelay;
     int bInCombat;
     bInCombat = pAiParam->bEngagedInCombat;
-    uint32_t nDistance;
+    int32_t nDistance;
     nDistance = pAiParam->nDistanceToTarget;
     D2MonStatsTxt* pMonStats;
     pMonStats = pAiParam->pMonStats;
@@ -5096,7 +5096,7 @@ void __fastcall AI_Fn1_SkeletonMage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     int nAiParam = pAiParam->nDistanceToTarget;
     D2UnitStrc* pFallbackTarget = pAiParam->pTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
-    D2UnitStrc* pFoundTarget = FindTargetAndDistance(pGame, pUnit, (uint32_t*)&nAiParam, nullptr);
+    D2UnitStrc* pFoundTarget = FindTargetAndDistance(pGame, pUnit, &nAiParam, nullptr);
     if (pFoundTarget) {
       int32_t bWalkToTarget;
       if (nAiParam > (int)pMonStats->aip[1][pGame->nDifficulty]) {
@@ -5951,7 +5951,7 @@ void __fastcall AI_Fn1_OblivionKnight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     int32_t bWalkedToTarget;
     uint32_t uRandResult;
     D2AiBloodLordScanStrc sBloodLordScan;
-    uint32_t nFoundDistance;
+    int32_t nFoundDistance;
     uint8_t bySkillMode;
     short int nSkillId;
     uint32_t sNewSeed;
