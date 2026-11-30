@@ -122,9 +122,7 @@ int32_t __thiscall AppendLineToFile(::IgnoreList * pThis, char * szLine);
 // Writes the ignore list to its file: one ignored name pattern per line, then each ignored account prefixed with '!'.
 int32_t __thiscall SaveToFile(::IgnoreList * pThis);
 int32_t __thiscall CheckCharNameIgnored(::IgnoreList * pThis, char * szCharName);
-void __thiscall Destructor(::IgnoreList * pThis);
 void __thiscall LoadFromFile(::IgnoreList * pThis);
-::IgnoreList * __thiscall Constructor(::IgnoreList * pThis);
 #endif // D2_MODULE_D2Common
 
 } // namespace D2Common::Chat::Ignorelist::IgnoreList
