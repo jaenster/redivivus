@@ -4,102 +4,102 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9711 = &Q09_AICallback_GreaterMummy; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9712 = &Q10_IsRadamentCompleted; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9713 = &Q10_CheckHoradricStaffState; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9714 = &Q10_NotifyHoradricStaffActive; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9715 = &Q10_CheckQuestItemsForDialog; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9716 = &Q10_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9717 = &Q10_CountPlayersNeedingScroll; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9718 = &Q10_CountPlayersNeedingStaff; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9719 = &Q10_CountPlayersNeedingCube; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9720 = &Q10_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9721 = &Q10_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9722 = &Q10_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9723 = &Q10_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9724 = &Q10_Callback08_MonsterKilled; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9725 = &Q10_Callback04_ItemPickedUp; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9726 = &Q10_Callback05_ItemDropped; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9727 = &Q10_AdjustStaffPieceCount; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9728 = &Unreferenced_00599bf0; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9729 = &OBJOP_A2Q2_OpenHoradricScrollChest; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9730 = &OBJOP_A2Q2_OpenStaffOfKingsChest; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9731 = &OBJOP_A2Q2_OpenHoradricCubeChest; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9732 = &Objects_InitFn31; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9733 = &Objects_InitFn33; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9734 = &Objects_InitFn32_HoradricScrollChest; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9735 = &Q10_GetQuestInfo; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9736 = &Q10_OnStaffAssembledViaCube; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9737 = &Q10_StatusFilter; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9738 = &Q10_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9739 = &Q10_Callback14_PlayerJoinedGame; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9740 = &Q10_Callback09_PlayerDroppedWithQuestItem; }
-namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9741 = &Q10_InitData; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9705 = &Q09_AICallback_GreaterMummy; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9706 = &Q10_IsRadamentCompleted; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9707 = &Q10_CheckHoradricStaffState; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9708 = &Q10_NotifyHoradricStaffActive; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9709 = &Q10_CheckQuestItemsForDialog; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9710 = &Q10_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9711 = &Q10_CountPlayersNeedingScroll; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9712 = &Q10_CountPlayersNeedingStaff; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9713 = &Q10_CountPlayersNeedingCube; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9714 = &Q10_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9715 = &Q10_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9716 = &Q10_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9717 = &Q10_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9718 = &Q10_Callback08_MonsterKilled; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9719 = &Q10_Callback04_ItemPickedUp; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9720 = &Q10_Callback05_ItemDropped; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9721 = &Q10_AdjustStaffPieceCount; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9722 = &Unreferenced_00599bf0; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9723 = &OBJOP_A2Q2_OpenHoradricScrollChest; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9724 = &OBJOP_A2Q2_OpenStaffOfKingsChest; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9725 = &OBJOP_A2Q2_OpenHoradricCubeChest; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9726 = &Objects_InitFn31; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9727 = &Objects_InitFn33; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9728 = &Objects_InitFn32_HoradricScrollChest; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9729 = &Q10_GetQuestInfo; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9730 = &Q10_OnStaffAssembledViaCube; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9731 = &Q10_StatusFilter; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9732 = &Q10_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9733 = &Q10_Callback14_PlayerJoinedGame; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9734 = &Q10_Callback09_PlayerDroppedWithQuestItem; }
+namespace D2Game::Quests::QUESTS::A2Q2 { constexpr auto d2lua_ov_9735 = &Q10_InitData; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q09_AICallback_GreaterMummy", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9711, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_IsRadamentCompleted", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9712, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_CheckHoradricStaffState", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9713, "nwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_NotifyHoradricStaffActive", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9714, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_CheckQuestItemsForDialog", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9715, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9716, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_CountPlayersNeedingScroll", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9717, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_CountPlayersNeedingStaff", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9718, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_CountPlayersNeedingCube", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9719, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9720, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9721, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9722, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9723, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9724, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9725, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback05_ItemDropped", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9726, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_AdjustStaffPieceCount", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9727, "vpn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Unreferenced_00599bf0", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9728, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.OBJOP_A2Q2_OpenHoradricScrollChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9729, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.OBJOP_A2Q2_OpenStaffOfKingsChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9730, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.OBJOP_A2Q2_OpenHoradricCubeChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9731, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Objects_InitFn31", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9732, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Objects_InitFn33", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9733, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Objects_InitFn32_HoradricScrollChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9734, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_GetQuestInfo", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9735, "vppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_OnStaffAssembledViaCube", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9736, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_StatusFilter", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9737, "bpwppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9738, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9739, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9740, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_InitData", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9741, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q09_AICallback_GreaterMummy", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9705, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_IsRadamentCompleted", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9706, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_CheckHoradricStaffState", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9707, "nwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_NotifyHoradricStaffActive", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9708, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_CheckQuestItemsForDialog", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9709, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9710, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_CountPlayersNeedingScroll", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9711, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_CountPlayersNeedingStaff", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9712, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_CountPlayersNeedingCube", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9713, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9714, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9715, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9716, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9717, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9718, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9719, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback05_ItemDropped", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9720, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_AdjustStaffPieceCount", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9721, "vpn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Unreferenced_00599bf0", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9722, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.OBJOP_A2Q2_OpenHoradricScrollChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9723, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.OBJOP_A2Q2_OpenStaffOfKingsChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9724, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.OBJOP_A2Q2_OpenHoradricCubeChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9725, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Objects_InitFn31", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9726, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Objects_InitFn33", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9727, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Objects_InitFn32_HoradricScrollChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9728, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_GetQuestInfo", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9729, "vppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_OnStaffAssembledViaCube", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9730, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_StatusFilter", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9731, "bpwppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9732, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9733, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9734, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A2Q2.Q10_InitData", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9735, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9711, "D2Game.Quests.QUESTS.A2Q2.Q09_AICallback_GreaterMummy", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9711, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9712, "D2Game.Quests.QUESTS.A2Q2.Q10_IsRadamentCompleted", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9712, 2, "bp", "SGAMEDATA"),
-    D2LUA_OV(9713, "D2Game.Quests.QUESTS.A2Q2.Q10_CheckHoradricStaffState", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9713, 2, "nwp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(9714, "D2Game.Quests.QUESTS.A2Q2.Q10_NotifyHoradricStaffActive", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9714, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9715, "D2Game.Quests.QUESTS.A2Q2.Q10_CheckQuestItemsForDialog", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9715, 2, "npwp", "D2QuestDataStrc|D2UnitStrc|uint8_t"),
-    D2LUA_OV(9716, "D2Game.Quests.QUESTS.A2Q2.Q10_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9716, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(9717, "D2Game.Quests.QUESTS.A2Q2.Q10_CountPlayersNeedingScroll", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9717, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9718, "D2Game.Quests.QUESTS.A2Q2.Q10_CountPlayersNeedingStaff", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9718, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9719, "D2Game.Quests.QUESTS.A2Q2.Q10_CountPlayersNeedingCube", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9719, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(9720, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9720, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9721, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9721, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9722, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9722, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9723, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9723, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9724, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9724, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9725, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9725, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9726, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback05_ItemDropped", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9726, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9727, "D2Game.Quests.QUESTS.A2Q2.Q10_AdjustStaffPieceCount", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9727, 2, "vpn", "D2QuestDataStrc"),
-    D2LUA_OV(9728, "D2Game.Quests.QUESTS.A2Q2.Unreferenced_00599bf0", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9728, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9729, "D2Game.Quests.QUESTS.A2Q2.OBJOP_A2Q2_OpenHoradricScrollChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9729, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9730, "D2Game.Quests.QUESTS.A2Q2.OBJOP_A2Q2_OpenStaffOfKingsChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9730, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9731, "D2Game.Quests.QUESTS.A2Q2.OBJOP_A2Q2_OpenHoradricCubeChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9731, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9732, "D2Game.Quests.QUESTS.A2Q2.Objects_InitFn31", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9732, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(9733, "D2Game.Quests.QUESTS.A2Q2.Objects_InitFn33", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9733, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(9734, "D2Game.Quests.QUESTS.A2Q2.Objects_InitFn32_HoradricScrollChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9734, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(9735, "D2Game.Quests.QUESTS.A2Q2.Q10_GetQuestInfo", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9735, 2, "vppp", "SGAMEDATA|uint32_t|bool"),
-    D2LUA_OV(9736, "D2Game.Quests.QUESTS.A2Q2.Q10_OnStaffAssembledViaCube", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9736, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9737, "D2Game.Quests.QUESTS.A2Q2.Q10_StatusFilter", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9737, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
-    D2LUA_OV(9738, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9738, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9739, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9739, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9740, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9740, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(9741, "D2Game.Quests.QUESTS.A2Q2.Q10_InitData", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9741, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(9705, "D2Game.Quests.QUESTS.A2Q2.Q09_AICallback_GreaterMummy", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9705, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9706, "D2Game.Quests.QUESTS.A2Q2.Q10_IsRadamentCompleted", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9706, 2, "bp", "SGAMEDATA"),
+    D2LUA_OV(9707, "D2Game.Quests.QUESTS.A2Q2.Q10_CheckHoradricStaffState", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9707, 2, "nwp", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(9708, "D2Game.Quests.QUESTS.A2Q2.Q10_NotifyHoradricStaffActive", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9708, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9709, "D2Game.Quests.QUESTS.A2Q2.Q10_CheckQuestItemsForDialog", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9709, 2, "npwp", "D2QuestDataStrc|D2UnitStrc|uint8_t"),
+    D2LUA_OV(9710, "D2Game.Quests.QUESTS.A2Q2.Q10_ActiveFilter", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9710, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(9711, "D2Game.Quests.QUESTS.A2Q2.Q10_CountPlayersNeedingScroll", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9711, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9712, "D2Game.Quests.QUESTS.A2Q2.Q10_CountPlayersNeedingStaff", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9712, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9713, "D2Game.Quests.QUESTS.A2Q2.Q10_CountPlayersNeedingCube", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9713, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(9714, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9714, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9715, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9715, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9716, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9716, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9717, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9717, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9718, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9718, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9719, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback04_ItemPickedUp", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9719, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9720, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback05_ItemDropped", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9720, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9721, "D2Game.Quests.QUESTS.A2Q2.Q10_AdjustStaffPieceCount", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9721, 2, "vpn", "D2QuestDataStrc"),
+    D2LUA_OV(9722, "D2Game.Quests.QUESTS.A2Q2.Unreferenced_00599bf0", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9722, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9723, "D2Game.Quests.QUESTS.A2Q2.OBJOP_A2Q2_OpenHoradricScrollChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9723, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9724, "D2Game.Quests.QUESTS.A2Q2.OBJOP_A2Q2_OpenStaffOfKingsChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9724, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9725, "D2Game.Quests.QUESTS.A2Q2.OBJOP_A2Q2_OpenHoradricCubeChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9725, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9726, "D2Game.Quests.QUESTS.A2Q2.Objects_InitFn31", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9726, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9727, "D2Game.Quests.QUESTS.A2Q2.Objects_InitFn33", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9727, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9728, "D2Game.Quests.QUESTS.A2Q2.Objects_InitFn32_HoradricScrollChest", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9728, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(9729, "D2Game.Quests.QUESTS.A2Q2.Q10_GetQuestInfo", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9729, 2, "vppp", "SGAMEDATA|uint32_t|bool"),
+    D2LUA_OV(9730, "D2Game.Quests.QUESTS.A2Q2.Q10_OnStaffAssembledViaCube", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9730, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9731, "D2Game.Quests.QUESTS.A2Q2.Q10_StatusFilter", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9731, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
+    D2LUA_OV(9732, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9732, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9733, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9733, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9734, "D2Game.Quests.QUESTS.A2Q2.Q10_Callback09_PlayerDroppedWithQuestItem", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9734, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(9735, "D2Game.Quests.QUESTS.A2Q2.Q10_InitData", ::D2Game::Quests::QUESTS::A2Q2::d2lua_ov_9735, 2, "vp", "D2QuestDataStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A2Q2 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

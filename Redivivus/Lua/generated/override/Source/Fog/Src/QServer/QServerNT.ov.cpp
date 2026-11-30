@@ -4,54 +4,54 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13491 = &AwaitAndClose; }
-namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13492 = &BeginAsyncReadForClient; }
-namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13493 = &NET_QServerClientPacket_CreateStructAndCopyBytesThere; }
-namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13494 = &AcceptConnection; }
-namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13495 = &BeginAsyncWriteForClient; }
-namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13496 = &PopAndFreeCompletedSendPacket; }
-namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13497 = &AcceptThreadMain; }
-namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13498 = &SendToClientLocal; }
+namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13485 = &AwaitAndClose; }
+namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13486 = &BeginAsyncReadForClient; }
+namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13487 = &NET_QServerClientPacket_CreateStructAndCopyBytesThere; }
+namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13488 = &AcceptConnection; }
+namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13489 = &BeginAsyncWriteForClient; }
+namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13490 = &PopAndFreeCompletedSendPacket; }
+namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13491 = &AcceptThreadMain; }
+namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13492 = &SendToClientLocal; }
 #if !defined(_WIN32) && D2_MAC_CARBON
-namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13499 = &PumpIoCompletionQueueForWorker; }
+namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13493 = &PumpIoCompletionQueueForWorker; }
 #endif
-namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13500 = &IoWorkerThreadMain; }
-namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13501 = &PumpIoCompletionQueues; }
-namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13502 = &StartListening; }
-namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13503 = &CreateSocketLocal; }
+namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13494 = &IoWorkerThreadMain; }
+namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13495 = &PumpIoCompletionQueues; }
+namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13496 = &StartListening; }
+namespace Fog::Src::QServer::QServerNT { constexpr auto d2lua_ov_13497 = &CreateSocketLocal; }
 
-D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.AwaitAndClose", ::Fog::Src::QServer::QServerNT::d2lua_ov_13491, "vp");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.BeginAsyncReadForClient", ::Fog::Src::QServer::QServerNT::d2lua_ov_13492, "npp");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.NET_QServerClientPacket_CreateStructAndCopyBytesThere", ::Fog::Src::QServer::QServerNT::d2lua_ov_13493, "pppn");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.AcceptConnection", ::Fog::Src::QServer::QServerNT::d2lua_ov_13494, "nppnp");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.BeginAsyncWriteForClient", ::Fog::Src::QServer::QServerNT::d2lua_ov_13495, "npp");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.PopAndFreeCompletedSendPacket", ::Fog::Src::QServer::QServerNT::d2lua_ov_13496, "np");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.AcceptThreadMain", ::Fog::Src::QServer::QServerNT::d2lua_ov_13497, "np");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.SendToClientLocal", ::Fog::Src::QServer::QServerNT::d2lua_ov_13498, "npppn");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.AwaitAndClose", ::Fog::Src::QServer::QServerNT::d2lua_ov_13485, "vp");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.BeginAsyncReadForClient", ::Fog::Src::QServer::QServerNT::d2lua_ov_13486, "npp");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.NET_QServerClientPacket_CreateStructAndCopyBytesThere", ::Fog::Src::QServer::QServerNT::d2lua_ov_13487, "pppn");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.AcceptConnection", ::Fog::Src::QServer::QServerNT::d2lua_ov_13488, "nppnp");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.BeginAsyncWriteForClient", ::Fog::Src::QServer::QServerNT::d2lua_ov_13489, "npp");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.PopAndFreeCompletedSendPacket", ::Fog::Src::QServer::QServerNT::d2lua_ov_13490, "np");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.AcceptThreadMain", ::Fog::Src::QServer::QServerNT::d2lua_ov_13491, "np");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.SendToClientLocal", ::Fog::Src::QServer::QServerNT::d2lua_ov_13492, "npppn");
 #if !defined(_WIN32) && D2_MAC_CARBON
-D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.PumpIoCompletionQueueForWorker", ::Fog::Src::QServer::QServerNT::d2lua_ov_13499, "npnn");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.PumpIoCompletionQueueForWorker", ::Fog::Src::QServer::QServerNT::d2lua_ov_13493, "npnn");
 #endif
-D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.IoWorkerThreadMain", ::Fog::Src::QServer::QServerNT::d2lua_ov_13500, "np");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.PumpIoCompletionQueues", ::Fog::Src::QServer::QServerNT::d2lua_ov_13501, "npn");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.StartListening", ::Fog::Src::QServer::QServerNT::d2lua_ov_13502, "npn");
-D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.CreateSocketLocal", ::Fog::Src::QServer::QServerNT::d2lua_ov_13503, "npn");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.IoWorkerThreadMain", ::Fog::Src::QServer::QServerNT::d2lua_ov_13494, "np");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.PumpIoCompletionQueues", ::Fog::Src::QServer::QServerNT::d2lua_ov_13495, "npn");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.StartListening", ::Fog::Src::QServer::QServerNT::d2lua_ov_13496, "npn");
+D2LUA_OV_CHECK("Fog.Src.QServer.QServerNT.CreateSocketLocal", ::Fog::Src::QServer::QServerNT::d2lua_ov_13497, "npn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13491, "Fog.Src.QServer.QServerNT.AwaitAndClose", ::Fog::Src::QServer::QServerNT::d2lua_ov_13491, 6, "vp", "D2QServerStrc"),
-    D2LUA_OV(13492, "Fog.Src.QServer.QServerNT.BeginAsyncReadForClient", ::Fog::Src::QServer::QServerNT::d2lua_ov_13492, 6, "npp", "D2QServerStrc|D2QServerClientConnectionStrc"),
-    D2LUA_OV(13493, "Fog.Src.QServer.QServerNT.NET_QServerClientPacket_CreateStructAndCopyBytesThere", ::Fog::Src::QServer::QServerNT::d2lua_ov_13493, 6, "pppn", "D2QServerClientPacketStrc|D2QServerClientConnectionStrc|char"),
-    D2LUA_OV(13494, "Fog.Src.QServer.QServerNT.AcceptConnection", ::Fog::Src::QServer::QServerNT::d2lua_ov_13494, 6, "nppnp", "D2QServerStrc|sockaddr|int"),
-    D2LUA_OV(13495, "Fog.Src.QServer.QServerNT.BeginAsyncWriteForClient", ::Fog::Src::QServer::QServerNT::d2lua_ov_13495, 6, "npp", "D2QServerStrc|D2QServerClientConnectionStrc"),
-    D2LUA_OV(13496, "Fog.Src.QServer.QServerNT.PopAndFreeCompletedSendPacket", ::Fog::Src::QServer::QServerNT::d2lua_ov_13496, 6, "np", "D2QServerClientConnectionStrc"),
-    D2LUA_OV(13497, "Fog.Src.QServer.QServerNT.AcceptThreadMain", ::Fog::Src::QServer::QServerNT::d2lua_ov_13497, 6, "np", "D2QServerWorkerThreadContextStrc"),
-    D2LUA_OV(13498, "Fog.Src.QServer.QServerNT.SendToClientLocal", ::Fog::Src::QServer::QServerNT::d2lua_ov_13498, 6, "npppn", "D2QServerStrc|D2QServerClientConnectionStrc|char"),
+    D2LUA_OV(13485, "Fog.Src.QServer.QServerNT.AwaitAndClose", ::Fog::Src::QServer::QServerNT::d2lua_ov_13485, 6, "vp", "D2QServerStrc"),
+    D2LUA_OV(13486, "Fog.Src.QServer.QServerNT.BeginAsyncReadForClient", ::Fog::Src::QServer::QServerNT::d2lua_ov_13486, 6, "npp", "D2QServerStrc|D2QServerClientConnectionStrc"),
+    D2LUA_OV(13487, "Fog.Src.QServer.QServerNT.NET_QServerClientPacket_CreateStructAndCopyBytesThere", ::Fog::Src::QServer::QServerNT::d2lua_ov_13487, 6, "pppn", "D2QServerClientPacketStrc|D2QServerClientConnectionStrc|char"),
+    D2LUA_OV(13488, "Fog.Src.QServer.QServerNT.AcceptConnection", ::Fog::Src::QServer::QServerNT::d2lua_ov_13488, 6, "nppnp", "D2QServerStrc|sockaddr|int"),
+    D2LUA_OV(13489, "Fog.Src.QServer.QServerNT.BeginAsyncWriteForClient", ::Fog::Src::QServer::QServerNT::d2lua_ov_13489, 6, "npp", "D2QServerStrc|D2QServerClientConnectionStrc"),
+    D2LUA_OV(13490, "Fog.Src.QServer.QServerNT.PopAndFreeCompletedSendPacket", ::Fog::Src::QServer::QServerNT::d2lua_ov_13490, 6, "np", "D2QServerClientConnectionStrc"),
+    D2LUA_OV(13491, "Fog.Src.QServer.QServerNT.AcceptThreadMain", ::Fog::Src::QServer::QServerNT::d2lua_ov_13491, 6, "np", "D2QServerWorkerThreadContextStrc"),
+    D2LUA_OV(13492, "Fog.Src.QServer.QServerNT.SendToClientLocal", ::Fog::Src::QServer::QServerNT::d2lua_ov_13492, 6, "npppn", "D2QServerStrc|D2QServerClientConnectionStrc|char"),
 #if !defined(_WIN32) && D2_MAC_CARBON
-    D2LUA_OV(13499, "Fog.Src.QServer.QServerNT.PumpIoCompletionQueueForWorker", ::Fog::Src::QServer::QServerNT::d2lua_ov_13499, 6, "npnn", "D2QServerStrc"),
+    D2LUA_OV(13493, "Fog.Src.QServer.QServerNT.PumpIoCompletionQueueForWorker", ::Fog::Src::QServer::QServerNT::d2lua_ov_13493, 6, "npnn", "D2QServerStrc"),
 #endif
-    D2LUA_OV(13500, "Fog.Src.QServer.QServerNT.IoWorkerThreadMain", ::Fog::Src::QServer::QServerNT::d2lua_ov_13500, 6, "np", "D2QServerWorkerThreadContextStrc"),
-    D2LUA_OV(13501, "Fog.Src.QServer.QServerNT.PumpIoCompletionQueues", ::Fog::Src::QServer::QServerNT::d2lua_ov_13501, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13502, "Fog.Src.QServer.QServerNT.StartListening", ::Fog::Src::QServer::QServerNT::d2lua_ov_13502, 6, "npn", "D2QServerStrc"),
-    D2LUA_OV(13503, "Fog.Src.QServer.QServerNT.CreateSocketLocal", ::Fog::Src::QServer::QServerNT::d2lua_ov_13503, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13494, "Fog.Src.QServer.QServerNT.IoWorkerThreadMain", ::Fog::Src::QServer::QServerNT::d2lua_ov_13494, 6, "np", "D2QServerWorkerThreadContextStrc"),
+    D2LUA_OV(13495, "Fog.Src.QServer.QServerNT.PumpIoCompletionQueues", ::Fog::Src::QServer::QServerNT::d2lua_ov_13495, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13496, "Fog.Src.QServer.QServerNT.StartListening", ::Fog::Src::QServer::QServerNT::d2lua_ov_13496, 6, "npn", "D2QServerStrc"),
+    D2LUA_OV(13497, "Fog.Src.QServer.QServerNT.CreateSocketLocal", ::Fog::Src::QServer::QServerNT::d2lua_ov_13497, 6, "npn", "D2QServerStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_QServer_QServerNT = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

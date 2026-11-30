@@ -4,180 +4,180 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10780 = &SKILLNEC_ApplyBloodCost; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10781 = &Skills_SrvStFunc_15_IsConsumableCorpseOutsideTown; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10782 = &Skills_SrvStFunc_16_ApplyHitAndDamage; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10783 = &Skills_SrvStFunc_17_IsSelectableCorpseOutsideTown; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10784 = &SKILLNEC_ValidateCorpseTarget; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10785 = &Skills_SrvStFunc_18_AlwaysAllow; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10786 = &Skills_SrvStFunc_19_IsTargetOutsideTown; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10787 = &Skills_SrvStFunc_20_IsGroundItemForIronGolem; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10788 = &CorpseConsumedCheck; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10789 = &Skills_SrvStFunc_21_IsRevivableCorpse; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10790 = &SKILLNEC_OnCurseExpire; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10791 = &Unreferenced_005c33d0; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10792 = &SKILLNEC_IsReviveOrRaiseSkeleton; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10793 = &SKILLNEC_ValidateAttackableTarget; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10794 = &SKILLNEC_AssignCurseAiBehavior; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10795 = &SKILLNEC_ClampResistPenalty; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10796 = &SKILLNEC_ApplyCurseToUnit; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10797 = &SKILLNEC_ApplyCurseDifficultyDivisor; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10798 = &Skills_SrvDoFunc_030_CastCurseAoE; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10799 = &SKILLNEC_ApplyDimVision; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10800 = &SKILLS_NecroShredAlignmentCallback; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10801 = &SKILLNEC_CorpseTarget_ValidateAndScheduleEvent; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10802 = &Skills_SrvDoFunc_059_CastCorpseSkill; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10803 = &SKILLNEC_ValidateReviveTarget; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10804 = &SKILLNEC_OnConvertExpire; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10805 = &SKILLNEC_ApplyConvertToUnit; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10806 = &Skills_SrvDoFunc_061_CastConvertAoE; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10807 = &SKILLNEC_ApplySummonResistPassive; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10808 = &SKILLNEC_SetSkeletonComponentsByMasteryLvl; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10809 = &SKILLNEC_RollSkeletonMastery; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10810 = &SKILLNEC_SpawnSkeletonsForRevive; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10811 = &SKILLNEC_DispatchSummonMastery; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10812 = &SKILLNEC_ApplySummonBuffs; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10813 = &SKILLS_SetSummonBaseStats; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10814 = &Skills_SrvDoFunc_031_RaiseSkeletonFromCorpse; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10815 = &Skills_SrvDoFunc_032_ApplyDirectDamage; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10816 = &SKILLNEC_ApplyCorpseExplosionToUnit; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10817 = &Skills_SrvDoFunc_055_CorpseExplosion; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10818 = &SKILLNEC_CorpseExplosionDispatch; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10819 = &SKILLNEC_InitializeSummon; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10820 = &Skills_SrvDoFunc_056_SummonGolem; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10821 = &Skills_SrvDoFunc_057_IronGolem; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10822 = &SKILLNEC_ReviveCorpse; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10823 = &SKILLNEC_ApplyReviveToCorpse; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10824 = &Skills_SrvDoFunc_058_ReviveCorpseCheck; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10825 = &Skills_SrvDoFunc_060_SummonBoneWall; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10826 = &SKILLNEC_CreateSummonAtPosition; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10827 = &Skills_SrvDoFunc_062_BonePrison; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10828 = &Skills_SrvDoFunc_063_PoisonExplosion; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10829 = &SKILLNEC_AddHitpoints; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10830 = &ITEMEVENT_AuraThornsWithLifeSteal; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10831 = &ITEMEVENT_AuraHealTarget; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10832 = &ITEMEVENT_BoneArmorAbsorb; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10833 = &ITEMEVENT_BloodGolemLifeSteal; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10834 = &ITEMEVENT_BloodGolemShareDamage; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10835 = &ITEMEVENT_ItemSlowTarget; }
-namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10836 = &BloodGolemLifeLeech; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10774 = &SKILLNEC_ApplyBloodCost; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10775 = &Skills_SrvStFunc_15_IsConsumableCorpseOutsideTown; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10776 = &Skills_SrvStFunc_16_ApplyHitAndDamage; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10777 = &Skills_SrvStFunc_17_IsSelectableCorpseOutsideTown; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10778 = &SKILLNEC_ValidateCorpseTarget; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10779 = &Skills_SrvStFunc_18_AlwaysAllow; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10780 = &Skills_SrvStFunc_19_IsTargetOutsideTown; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10781 = &Skills_SrvStFunc_20_IsGroundItemForIronGolem; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10782 = &CorpseConsumedCheck; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10783 = &Skills_SrvStFunc_21_IsRevivableCorpse; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10784 = &SKILLNEC_OnCurseExpire; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10785 = &Unreferenced_005c33d0; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10786 = &SKILLNEC_IsReviveOrRaiseSkeleton; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10787 = &SKILLNEC_ValidateAttackableTarget; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10788 = &SKILLNEC_AssignCurseAiBehavior; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10789 = &SKILLNEC_ClampResistPenalty; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10790 = &SKILLNEC_ApplyCurseToUnit; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10791 = &SKILLNEC_ApplyCurseDifficultyDivisor; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10792 = &Skills_SrvDoFunc_030_CastCurseAoE; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10793 = &SKILLNEC_ApplyDimVision; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10794 = &SKILLS_NecroShredAlignmentCallback; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10795 = &SKILLNEC_CorpseTarget_ValidateAndScheduleEvent; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10796 = &Skills_SrvDoFunc_059_CastCorpseSkill; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10797 = &SKILLNEC_ValidateReviveTarget; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10798 = &SKILLNEC_OnConvertExpire; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10799 = &SKILLNEC_ApplyConvertToUnit; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10800 = &Skills_SrvDoFunc_061_CastConvertAoE; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10801 = &SKILLNEC_ApplySummonResistPassive; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10802 = &SKILLNEC_SetSkeletonComponentsByMasteryLvl; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10803 = &SKILLNEC_RollSkeletonMastery; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10804 = &SKILLNEC_SpawnSkeletonsForRevive; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10805 = &SKILLNEC_DispatchSummonMastery; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10806 = &SKILLNEC_ApplySummonBuffs; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10807 = &SKILLS_SetSummonBaseStats; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10808 = &Skills_SrvDoFunc_031_RaiseSkeletonFromCorpse; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10809 = &Skills_SrvDoFunc_032_ApplyDirectDamage; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10810 = &SKILLNEC_ApplyCorpseExplosionToUnit; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10811 = &Skills_SrvDoFunc_055_CorpseExplosion; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10812 = &SKILLNEC_CorpseExplosionDispatch; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10813 = &SKILLNEC_InitializeSummon; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10814 = &Skills_SrvDoFunc_056_SummonGolem; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10815 = &Skills_SrvDoFunc_057_IronGolem; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10816 = &SKILLNEC_ReviveCorpse; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10817 = &SKILLNEC_ApplyReviveToCorpse; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10818 = &Skills_SrvDoFunc_058_ReviveCorpseCheck; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10819 = &Skills_SrvDoFunc_060_SummonBoneWall; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10820 = &SKILLNEC_CreateSummonAtPosition; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10821 = &Skills_SrvDoFunc_062_BonePrison; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10822 = &Skills_SrvDoFunc_063_PoisonExplosion; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10823 = &SKILLNEC_AddHitpoints; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10824 = &ITEMEVENT_AuraThornsWithLifeSteal; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10825 = &ITEMEVENT_AuraHealTarget; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10826 = &ITEMEVENT_BoneArmorAbsorb; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10827 = &ITEMEVENT_BloodGolemLifeSteal; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10828 = &ITEMEVENT_BloodGolemShareDamage; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10829 = &ITEMEVENT_ItemSlowTarget; }
+namespace D2Game::SKILLS::SkillNec { constexpr auto d2lua_ov_10830 = &BloodGolemLifeLeech; }
 
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplyBloodCost", ::D2Game::SKILLS::SkillNec::d2lua_ov_10780, "vpwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvStFunc_15_IsConsumableCorpseOutsideTown", ::D2Game::SKILLS::SkillNec::d2lua_ov_10781, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvStFunc_16_ApplyHitAndDamage", ::D2Game::SKILLS::SkillNec::d2lua_ov_10782, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvStFunc_17_IsSelectableCorpseOutsideTown", ::D2Game::SKILLS::SkillNec::d2lua_ov_10783, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ValidateCorpseTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10784, "npww");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvStFunc_18_AlwaysAllow", ::D2Game::SKILLS::SkillNec::d2lua_ov_10785, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvStFunc_19_IsTargetOutsideTown", ::D2Game::SKILLS::SkillNec::d2lua_ov_10786, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvStFunc_20_IsGroundItemForIronGolem", ::D2Game::SKILLS::SkillNec::d2lua_ov_10787, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.CorpseConsumedCheck", ::D2Game::SKILLS::SkillNec::d2lua_ov_10788, "nw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvStFunc_21_IsRevivableCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10789, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_OnCurseExpire", ::D2Game::SKILLS::SkillNec::d2lua_ov_10790, "vwnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Unreferenced_005c33d0", ::D2Game::SKILLS::SkillNec::d2lua_ov_10791, "nn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_IsReviveOrRaiseSkeleton", ::D2Game::SKILLS::SkillNec::d2lua_ov_10792, "nn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ValidateAttackableTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10793, "npww");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_AssignCurseAiBehavior", ::D2Game::SKILLS::SkillNec::d2lua_ov_10794, "vpwwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ClampResistPenalty", ::D2Game::SKILLS::SkillNec::d2lua_ov_10795, "nwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplyCurseToUnit", ::D2Game::SKILLS::SkillNec::d2lua_ov_10796, "nwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplyCurseDifficultyDivisor", ::D2Game::SKILLS::SkillNec::d2lua_ov_10797, "nnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_030_CastCurseAoE", ::D2Game::SKILLS::SkillNec::d2lua_ov_10798, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplyDimVision", ::D2Game::SKILLS::SkillNec::d2lua_ov_10799, "vpwwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLS_NecroShredAlignmentCallback", ::D2Game::SKILLS::SkillNec::d2lua_ov_10800, "vwnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_CorpseTarget_ValidateAndScheduleEvent", ::D2Game::SKILLS::SkillNec::d2lua_ov_10801, "nwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_059_CastCorpseSkill", ::D2Game::SKILLS::SkillNec::d2lua_ov_10802, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ValidateReviveTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10803, "npww");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_OnConvertExpire", ::D2Game::SKILLS::SkillNec::d2lua_ov_10804, "vwnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplyConvertToUnit", ::D2Game::SKILLS::SkillNec::d2lua_ov_10805, "nwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_061_CastConvertAoE", ::D2Game::SKILLS::SkillNec::d2lua_ov_10806, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplySummonResistPassive", ::D2Game::SKILLS::SkillNec::d2lua_ov_10807, "vww");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_SetSkeletonComponentsByMasteryLvl", ::D2Game::SKILLS::SkillNec::d2lua_ov_10808, "vnnwwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_RollSkeletonMastery", ::D2Game::SKILLS::SkillNec::d2lua_ov_10809, "vwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_SpawnSkeletonsForRevive", ::D2Game::SKILLS::SkillNec::d2lua_ov_10810, "vpw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_DispatchSummonMastery", ::D2Game::SKILLS::SkillNec::d2lua_ov_10811, "vwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplySummonBuffs", ::D2Game::SKILLS::SkillNec::d2lua_ov_10812, "npwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLS_SetSummonBaseStats", ::D2Game::SKILLS::SkillNec::d2lua_ov_10813, "npwwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_031_RaiseSkeletonFromCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10814, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_032_ApplyDirectDamage", ::D2Game::SKILLS::SkillNec::d2lua_ov_10815, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplyCorpseExplosionToUnit", ::D2Game::SKILLS::SkillNec::d2lua_ov_10816, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_055_CorpseExplosion", ::D2Game::SKILLS::SkillNec::d2lua_ov_10817, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_CorpseExplosionDispatch", ::D2Game::SKILLS::SkillNec::d2lua_ov_10818, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_InitializeSummon", ::D2Game::SKILLS::SkillNec::d2lua_ov_10819, "vpwwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_056_SummonGolem", ::D2Game::SKILLS::SkillNec::d2lua_ov_10820, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_057_IronGolem", ::D2Game::SKILLS::SkillNec::d2lua_ov_10821, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ReviveCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10822, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplyReviveToCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10823, "vwnnpw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_058_ReviveCorpseCheck", ::D2Game::SKILLS::SkillNec::d2lua_ov_10824, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_060_SummonBoneWall", ::D2Game::SKILLS::SkillNec::d2lua_ov_10825, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_CreateSummonAtPosition", ::D2Game::SKILLS::SkillNec::d2lua_ov_10826, "wpnnnnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_062_BonePrison", ::D2Game::SKILLS::SkillNec::d2lua_ov_10827, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_063_PoisonExplosion", ::D2Game::SKILLS::SkillNec::d2lua_ov_10828, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_AddHitpoints", ::D2Game::SKILLS::SkillNec::d2lua_ov_10829, "nwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.ITEMEVENT_AuraThornsWithLifeSteal", ::D2Game::SKILLS::SkillNec::d2lua_ov_10830, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.ITEMEVENT_AuraHealTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10831, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.ITEMEVENT_BoneArmorAbsorb", ::D2Game::SKILLS::SkillNec::d2lua_ov_10832, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.ITEMEVENT_BloodGolemLifeSteal", ::D2Game::SKILLS::SkillNec::d2lua_ov_10833, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.ITEMEVENT_BloodGolemShareDamage", ::D2Game::SKILLS::SkillNec::d2lua_ov_10834, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.ITEMEVENT_ItemSlowTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10835, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.BloodGolemLifeLeech", ::D2Game::SKILLS::SkillNec::d2lua_ov_10836, "npwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplyBloodCost", ::D2Game::SKILLS::SkillNec::d2lua_ov_10774, "vpwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvStFunc_15_IsConsumableCorpseOutsideTown", ::D2Game::SKILLS::SkillNec::d2lua_ov_10775, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvStFunc_16_ApplyHitAndDamage", ::D2Game::SKILLS::SkillNec::d2lua_ov_10776, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvStFunc_17_IsSelectableCorpseOutsideTown", ::D2Game::SKILLS::SkillNec::d2lua_ov_10777, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ValidateCorpseTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10778, "npww");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvStFunc_18_AlwaysAllow", ::D2Game::SKILLS::SkillNec::d2lua_ov_10779, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvStFunc_19_IsTargetOutsideTown", ::D2Game::SKILLS::SkillNec::d2lua_ov_10780, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvStFunc_20_IsGroundItemForIronGolem", ::D2Game::SKILLS::SkillNec::d2lua_ov_10781, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.CorpseConsumedCheck", ::D2Game::SKILLS::SkillNec::d2lua_ov_10782, "nw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvStFunc_21_IsRevivableCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10783, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_OnCurseExpire", ::D2Game::SKILLS::SkillNec::d2lua_ov_10784, "vwnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Unreferenced_005c33d0", ::D2Game::SKILLS::SkillNec::d2lua_ov_10785, "nn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_IsReviveOrRaiseSkeleton", ::D2Game::SKILLS::SkillNec::d2lua_ov_10786, "nn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ValidateAttackableTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10787, "npww");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_AssignCurseAiBehavior", ::D2Game::SKILLS::SkillNec::d2lua_ov_10788, "vpwwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ClampResistPenalty", ::D2Game::SKILLS::SkillNec::d2lua_ov_10789, "nwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplyCurseToUnit", ::D2Game::SKILLS::SkillNec::d2lua_ov_10790, "nwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplyCurseDifficultyDivisor", ::D2Game::SKILLS::SkillNec::d2lua_ov_10791, "nnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_030_CastCurseAoE", ::D2Game::SKILLS::SkillNec::d2lua_ov_10792, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplyDimVision", ::D2Game::SKILLS::SkillNec::d2lua_ov_10793, "vpwwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLS_NecroShredAlignmentCallback", ::D2Game::SKILLS::SkillNec::d2lua_ov_10794, "vwnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_CorpseTarget_ValidateAndScheduleEvent", ::D2Game::SKILLS::SkillNec::d2lua_ov_10795, "nwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_059_CastCorpseSkill", ::D2Game::SKILLS::SkillNec::d2lua_ov_10796, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ValidateReviveTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10797, "npww");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_OnConvertExpire", ::D2Game::SKILLS::SkillNec::d2lua_ov_10798, "vwnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplyConvertToUnit", ::D2Game::SKILLS::SkillNec::d2lua_ov_10799, "nwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_061_CastConvertAoE", ::D2Game::SKILLS::SkillNec::d2lua_ov_10800, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplySummonResistPassive", ::D2Game::SKILLS::SkillNec::d2lua_ov_10801, "vww");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_SetSkeletonComponentsByMasteryLvl", ::D2Game::SKILLS::SkillNec::d2lua_ov_10802, "vnnwwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_RollSkeletonMastery", ::D2Game::SKILLS::SkillNec::d2lua_ov_10803, "vwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_SpawnSkeletonsForRevive", ::D2Game::SKILLS::SkillNec::d2lua_ov_10804, "vpw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_DispatchSummonMastery", ::D2Game::SKILLS::SkillNec::d2lua_ov_10805, "vwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplySummonBuffs", ::D2Game::SKILLS::SkillNec::d2lua_ov_10806, "npwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLS_SetSummonBaseStats", ::D2Game::SKILLS::SkillNec::d2lua_ov_10807, "npwwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_031_RaiseSkeletonFromCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10808, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_032_ApplyDirectDamage", ::D2Game::SKILLS::SkillNec::d2lua_ov_10809, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplyCorpseExplosionToUnit", ::D2Game::SKILLS::SkillNec::d2lua_ov_10810, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_055_CorpseExplosion", ::D2Game::SKILLS::SkillNec::d2lua_ov_10811, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_CorpseExplosionDispatch", ::D2Game::SKILLS::SkillNec::d2lua_ov_10812, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_InitializeSummon", ::D2Game::SKILLS::SkillNec::d2lua_ov_10813, "vpwwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_056_SummonGolem", ::D2Game::SKILLS::SkillNec::d2lua_ov_10814, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_057_IronGolem", ::D2Game::SKILLS::SkillNec::d2lua_ov_10815, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ReviveCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10816, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_ApplyReviveToCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10817, "vwnnpw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_058_ReviveCorpseCheck", ::D2Game::SKILLS::SkillNec::d2lua_ov_10818, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_060_SummonBoneWall", ::D2Game::SKILLS::SkillNec::d2lua_ov_10819, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_CreateSummonAtPosition", ::D2Game::SKILLS::SkillNec::d2lua_ov_10820, "wpnnnnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_062_BonePrison", ::D2Game::SKILLS::SkillNec::d2lua_ov_10821, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_063_PoisonExplosion", ::D2Game::SKILLS::SkillNec::d2lua_ov_10822, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.SKILLNEC_AddHitpoints", ::D2Game::SKILLS::SkillNec::d2lua_ov_10823, "nwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.ITEMEVENT_AuraThornsWithLifeSteal", ::D2Game::SKILLS::SkillNec::d2lua_ov_10824, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.ITEMEVENT_AuraHealTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10825, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.ITEMEVENT_BoneArmorAbsorb", ::D2Game::SKILLS::SkillNec::d2lua_ov_10826, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.ITEMEVENT_BloodGolemLifeSteal", ::D2Game::SKILLS::SkillNec::d2lua_ov_10827, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.ITEMEVENT_BloodGolemShareDamage", ::D2Game::SKILLS::SkillNec::d2lua_ov_10828, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.ITEMEVENT_ItemSlowTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10829, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillNec.BloodGolemLifeLeech", ::D2Game::SKILLS::SkillNec::d2lua_ov_10830, "npwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10780, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplyBloodCost", ::D2Game::SKILLS::SkillNec::d2lua_ov_10780, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10781, "D2Game.SKILLS.SkillNec.Skills_SrvStFunc_15_IsConsumableCorpseOutsideTown", ::D2Game::SKILLS::SkillNec::d2lua_ov_10781, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10782, "D2Game.SKILLS.SkillNec.Skills_SrvStFunc_16_ApplyHitAndDamage", ::D2Game::SKILLS::SkillNec::d2lua_ov_10782, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10783, "D2Game.SKILLS.SkillNec.Skills_SrvStFunc_17_IsSelectableCorpseOutsideTown", ::D2Game::SKILLS::SkillNec::d2lua_ov_10783, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10784, "D2Game.SKILLS.SkillNec.SKILLNEC_ValidateCorpseTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10784, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10785, "D2Game.SKILLS.SkillNec.Skills_SrvStFunc_18_AlwaysAllow", ::D2Game::SKILLS::SkillNec::d2lua_ov_10785, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10786, "D2Game.SKILLS.SkillNec.Skills_SrvStFunc_19_IsTargetOutsideTown", ::D2Game::SKILLS::SkillNec::d2lua_ov_10786, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10787, "D2Game.SKILLS.SkillNec.Skills_SrvStFunc_20_IsGroundItemForIronGolem", ::D2Game::SKILLS::SkillNec::d2lua_ov_10787, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10788, "D2Game.SKILLS.SkillNec.CorpseConsumedCheck", ::D2Game::SKILLS::SkillNec::d2lua_ov_10788, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(10789, "D2Game.SKILLS.SkillNec.Skills_SrvStFunc_21_IsRevivableCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10789, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10790, "D2Game.SKILLS.SkillNec.SKILLNEC_OnCurseExpire", ::D2Game::SKILLS::SkillNec::d2lua_ov_10790, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(10791, "D2Game.SKILLS.SkillNec.Unreferenced_005c33d0", ::D2Game::SKILLS::SkillNec::d2lua_ov_10791, 2, "nn", ""),
-    D2LUA_OV(10792, "D2Game.SKILLS.SkillNec.SKILLNEC_IsReviveOrRaiseSkeleton", ::D2Game::SKILLS::SkillNec::d2lua_ov_10792, 2, "nn", ""),
-    D2LUA_OV(10793, "D2Game.SKILLS.SkillNec.SKILLNEC_ValidateAttackableTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10793, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10794, "D2Game.SKILLS.SkillNec.SKILLNEC_AssignCurseAiBehavior", ::D2Game::SKILLS::SkillNec::d2lua_ov_10794, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10795, "D2Game.SKILLS.SkillNec.SKILLNEC_ClampResistPenalty", ::D2Game::SKILLS::SkillNec::d2lua_ov_10795, 2, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(10796, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplyCurseToUnit", ::D2Game::SKILLS::SkillNec::d2lua_ov_10796, 2, "nwp", "D2UnitStrc|D2NecroSkillArgStrc"),
-    D2LUA_OV(10797, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplyCurseDifficultyDivisor", ::D2Game::SKILLS::SkillNec::d2lua_ov_10797, 2, "nnn", ""),
-    D2LUA_OV(10798, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_030_CastCurseAoE", ::D2Game::SKILLS::SkillNec::d2lua_ov_10798, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10799, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplyDimVision", ::D2Game::SKILLS::SkillNec::d2lua_ov_10799, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10800, "D2Game.SKILLS.SkillNec.SKILLS_NecroShredAlignmentCallback", ::D2Game::SKILLS::SkillNec::d2lua_ov_10800, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(10801, "D2Game.SKILLS.SkillNec.SKILLNEC_CorpseTarget_ValidateAndScheduleEvent", ::D2Game::SKILLS::SkillNec::d2lua_ov_10801, 2, "nwp", "D2UnitStrc|D2CorpseSkillEventArgStrc"),
-    D2LUA_OV(10802, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_059_CastCorpseSkill", ::D2Game::SKILLS::SkillNec::d2lua_ov_10802, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10803, "D2Game.SKILLS.SkillNec.SKILLNEC_ValidateReviveTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10803, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10804, "D2Game.SKILLS.SkillNec.SKILLNEC_OnConvertExpire", ::D2Game::SKILLS::SkillNec::d2lua_ov_10804, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(10805, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplyConvertToUnit", ::D2Game::SKILLS::SkillNec::d2lua_ov_10805, 2, "nwp", "D2UnitStrc|D2SkillAuraCtxStrc"),
-    D2LUA_OV(10806, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_061_CastConvertAoE", ::D2Game::SKILLS::SkillNec::d2lua_ov_10806, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10807, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplySummonResistPassive", ::D2Game::SKILLS::SkillNec::d2lua_ov_10807, 2, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10808, "D2Game.SKILLS.SkillNec.SKILLNEC_SetSkeletonComponentsByMasteryLvl", ::D2Game::SKILLS::SkillNec::d2lua_ov_10808, 2, "vnnwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10809, "D2Game.SKILLS.SkillNec.SKILLNEC_RollSkeletonMastery", ::D2Game::SKILLS::SkillNec::d2lua_ov_10809, 2, "vwpnn", "D2UnitStrc|int"),
-    D2LUA_OV(10810, "D2Game.SKILLS.SkillNec.SKILLNEC_SpawnSkeletonsForRevive", ::D2Game::SKILLS::SkillNec::d2lua_ov_10810, 2, "vpw", "int|D2UnitStrc"),
-    D2LUA_OV(10811, "D2Game.SKILLS.SkillNec.SKILLNEC_DispatchSummonMastery", ::D2Game::SKILLS::SkillNec::d2lua_ov_10811, 2, "vwpnn", "D2UnitStrc|int"),
-    D2LUA_OV(10812, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplySummonBuffs", ::D2Game::SKILLS::SkillNec::d2lua_ov_10812, 2, "npwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10813, "D2Game.SKILLS.SkillNec.SKILLS_SetSummonBaseStats", ::D2Game::SKILLS::SkillNec::d2lua_ov_10813, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10814, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_031_RaiseSkeletonFromCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10814, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10815, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_032_ApplyDirectDamage", ::D2Game::SKILLS::SkillNec::d2lua_ov_10815, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10816, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplyCorpseExplosionToUnit", ::D2Game::SKILLS::SkillNec::d2lua_ov_10816, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(10817, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_055_CorpseExplosion", ::D2Game::SKILLS::SkillNec::d2lua_ov_10817, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10818, "D2Game.SKILLS.SkillNec.SKILLNEC_CorpseExplosionDispatch", ::D2Game::SKILLS::SkillNec::d2lua_ov_10818, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10819, "D2Game.SKILLS.SkillNec.SKILLNEC_InitializeSummon", ::D2Game::SKILLS::SkillNec::d2lua_ov_10819, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10820, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_056_SummonGolem", ::D2Game::SKILLS::SkillNec::d2lua_ov_10820, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10821, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_057_IronGolem", ::D2Game::SKILLS::SkillNec::d2lua_ov_10821, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10822, "D2Game.SKILLS.SkillNec.SKILLNEC_ReviveCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10822, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10823, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplyReviveToCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10823, 2, "vwnnpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10824, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_058_ReviveCorpseCheck", ::D2Game::SKILLS::SkillNec::d2lua_ov_10824, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10825, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_060_SummonBoneWall", ::D2Game::SKILLS::SkillNec::d2lua_ov_10825, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10826, "D2Game.SKILLS.SkillNec.SKILLNEC_CreateSummonAtPosition", ::D2Game::SKILLS::SkillNec::d2lua_ov_10826, 2, "wpnnnnw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10827, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_062_BonePrison", ::D2Game::SKILLS::SkillNec::d2lua_ov_10827, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10828, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_063_PoisonExplosion", ::D2Game::SKILLS::SkillNec::d2lua_ov_10828, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10829, "D2Game.SKILLS.SkillNec.SKILLNEC_AddHitpoints", ::D2Game::SKILLS::SkillNec::d2lua_ov_10829, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(10830, "D2Game.SKILLS.SkillNec.ITEMEVENT_AuraThornsWithLifeSteal", ::D2Game::SKILLS::SkillNec::d2lua_ov_10830, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10831, "D2Game.SKILLS.SkillNec.ITEMEVENT_AuraHealTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10831, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10832, "D2Game.SKILLS.SkillNec.ITEMEVENT_BoneArmorAbsorb", ::D2Game::SKILLS::SkillNec::d2lua_ov_10832, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10833, "D2Game.SKILLS.SkillNec.ITEMEVENT_BloodGolemLifeSteal", ::D2Game::SKILLS::SkillNec::d2lua_ov_10833, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10834, "D2Game.SKILLS.SkillNec.ITEMEVENT_BloodGolemShareDamage", ::D2Game::SKILLS::SkillNec::d2lua_ov_10834, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10835, "D2Game.SKILLS.SkillNec.ITEMEVENT_ItemSlowTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10835, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10836, "D2Game.SKILLS.SkillNec.BloodGolemLifeLeech", ::D2Game::SKILLS::SkillNec::d2lua_ov_10836, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10774, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplyBloodCost", ::D2Game::SKILLS::SkillNec::d2lua_ov_10774, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10775, "D2Game.SKILLS.SkillNec.Skills_SrvStFunc_15_IsConsumableCorpseOutsideTown", ::D2Game::SKILLS::SkillNec::d2lua_ov_10775, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10776, "D2Game.SKILLS.SkillNec.Skills_SrvStFunc_16_ApplyHitAndDamage", ::D2Game::SKILLS::SkillNec::d2lua_ov_10776, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10777, "D2Game.SKILLS.SkillNec.Skills_SrvStFunc_17_IsSelectableCorpseOutsideTown", ::D2Game::SKILLS::SkillNec::d2lua_ov_10777, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10778, "D2Game.SKILLS.SkillNec.SKILLNEC_ValidateCorpseTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10778, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10779, "D2Game.SKILLS.SkillNec.Skills_SrvStFunc_18_AlwaysAllow", ::D2Game::SKILLS::SkillNec::d2lua_ov_10779, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10780, "D2Game.SKILLS.SkillNec.Skills_SrvStFunc_19_IsTargetOutsideTown", ::D2Game::SKILLS::SkillNec::d2lua_ov_10780, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10781, "D2Game.SKILLS.SkillNec.Skills_SrvStFunc_20_IsGroundItemForIronGolem", ::D2Game::SKILLS::SkillNec::d2lua_ov_10781, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10782, "D2Game.SKILLS.SkillNec.CorpseConsumedCheck", ::D2Game::SKILLS::SkillNec::d2lua_ov_10782, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(10783, "D2Game.SKILLS.SkillNec.Skills_SrvStFunc_21_IsRevivableCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10783, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10784, "D2Game.SKILLS.SkillNec.SKILLNEC_OnCurseExpire", ::D2Game::SKILLS::SkillNec::d2lua_ov_10784, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(10785, "D2Game.SKILLS.SkillNec.Unreferenced_005c33d0", ::D2Game::SKILLS::SkillNec::d2lua_ov_10785, 2, "nn", ""),
+    D2LUA_OV(10786, "D2Game.SKILLS.SkillNec.SKILLNEC_IsReviveOrRaiseSkeleton", ::D2Game::SKILLS::SkillNec::d2lua_ov_10786, 2, "nn", ""),
+    D2LUA_OV(10787, "D2Game.SKILLS.SkillNec.SKILLNEC_ValidateAttackableTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10787, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10788, "D2Game.SKILLS.SkillNec.SKILLNEC_AssignCurseAiBehavior", ::D2Game::SKILLS::SkillNec::d2lua_ov_10788, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10789, "D2Game.SKILLS.SkillNec.SKILLNEC_ClampResistPenalty", ::D2Game::SKILLS::SkillNec::d2lua_ov_10789, 2, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(10790, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplyCurseToUnit", ::D2Game::SKILLS::SkillNec::d2lua_ov_10790, 2, "nwp", "D2UnitStrc|D2NecroSkillArgStrc"),
+    D2LUA_OV(10791, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplyCurseDifficultyDivisor", ::D2Game::SKILLS::SkillNec::d2lua_ov_10791, 2, "nnn", ""),
+    D2LUA_OV(10792, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_030_CastCurseAoE", ::D2Game::SKILLS::SkillNec::d2lua_ov_10792, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10793, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplyDimVision", ::D2Game::SKILLS::SkillNec::d2lua_ov_10793, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10794, "D2Game.SKILLS.SkillNec.SKILLS_NecroShredAlignmentCallback", ::D2Game::SKILLS::SkillNec::d2lua_ov_10794, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(10795, "D2Game.SKILLS.SkillNec.SKILLNEC_CorpseTarget_ValidateAndScheduleEvent", ::D2Game::SKILLS::SkillNec::d2lua_ov_10795, 2, "nwp", "D2UnitStrc|D2CorpseSkillEventArgStrc"),
+    D2LUA_OV(10796, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_059_CastCorpseSkill", ::D2Game::SKILLS::SkillNec::d2lua_ov_10796, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10797, "D2Game.SKILLS.SkillNec.SKILLNEC_ValidateReviveTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10797, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10798, "D2Game.SKILLS.SkillNec.SKILLNEC_OnConvertExpire", ::D2Game::SKILLS::SkillNec::d2lua_ov_10798, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(10799, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplyConvertToUnit", ::D2Game::SKILLS::SkillNec::d2lua_ov_10799, 2, "nwp", "D2UnitStrc|D2SkillAuraCtxStrc"),
+    D2LUA_OV(10800, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_061_CastConvertAoE", ::D2Game::SKILLS::SkillNec::d2lua_ov_10800, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10801, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplySummonResistPassive", ::D2Game::SKILLS::SkillNec::d2lua_ov_10801, 2, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10802, "D2Game.SKILLS.SkillNec.SKILLNEC_SetSkeletonComponentsByMasteryLvl", ::D2Game::SKILLS::SkillNec::d2lua_ov_10802, 2, "vnnwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10803, "D2Game.SKILLS.SkillNec.SKILLNEC_RollSkeletonMastery", ::D2Game::SKILLS::SkillNec::d2lua_ov_10803, 2, "vwpnn", "D2UnitStrc|int"),
+    D2LUA_OV(10804, "D2Game.SKILLS.SkillNec.SKILLNEC_SpawnSkeletonsForRevive", ::D2Game::SKILLS::SkillNec::d2lua_ov_10804, 2, "vpw", "int|D2UnitStrc"),
+    D2LUA_OV(10805, "D2Game.SKILLS.SkillNec.SKILLNEC_DispatchSummonMastery", ::D2Game::SKILLS::SkillNec::d2lua_ov_10805, 2, "vwpnn", "D2UnitStrc|int"),
+    D2LUA_OV(10806, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplySummonBuffs", ::D2Game::SKILLS::SkillNec::d2lua_ov_10806, 2, "npwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10807, "D2Game.SKILLS.SkillNec.SKILLS_SetSummonBaseStats", ::D2Game::SKILLS::SkillNec::d2lua_ov_10807, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10808, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_031_RaiseSkeletonFromCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10808, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10809, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_032_ApplyDirectDamage", ::D2Game::SKILLS::SkillNec::d2lua_ov_10809, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10810, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplyCorpseExplosionToUnit", ::D2Game::SKILLS::SkillNec::d2lua_ov_10810, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(10811, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_055_CorpseExplosion", ::D2Game::SKILLS::SkillNec::d2lua_ov_10811, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10812, "D2Game.SKILLS.SkillNec.SKILLNEC_CorpseExplosionDispatch", ::D2Game::SKILLS::SkillNec::d2lua_ov_10812, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10813, "D2Game.SKILLS.SkillNec.SKILLNEC_InitializeSummon", ::D2Game::SKILLS::SkillNec::d2lua_ov_10813, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10814, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_056_SummonGolem", ::D2Game::SKILLS::SkillNec::d2lua_ov_10814, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10815, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_057_IronGolem", ::D2Game::SKILLS::SkillNec::d2lua_ov_10815, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10816, "D2Game.SKILLS.SkillNec.SKILLNEC_ReviveCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10816, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10817, "D2Game.SKILLS.SkillNec.SKILLNEC_ApplyReviveToCorpse", ::D2Game::SKILLS::SkillNec::d2lua_ov_10817, 2, "vwnnpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10818, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_058_ReviveCorpseCheck", ::D2Game::SKILLS::SkillNec::d2lua_ov_10818, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10819, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_060_SummonBoneWall", ::D2Game::SKILLS::SkillNec::d2lua_ov_10819, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10820, "D2Game.SKILLS.SkillNec.SKILLNEC_CreateSummonAtPosition", ::D2Game::SKILLS::SkillNec::d2lua_ov_10820, 2, "wpnnnnw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10821, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_062_BonePrison", ::D2Game::SKILLS::SkillNec::d2lua_ov_10821, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10822, "D2Game.SKILLS.SkillNec.Skills_SrvDoFunc_063_PoisonExplosion", ::D2Game::SKILLS::SkillNec::d2lua_ov_10822, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10823, "D2Game.SKILLS.SkillNec.SKILLNEC_AddHitpoints", ::D2Game::SKILLS::SkillNec::d2lua_ov_10823, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(10824, "D2Game.SKILLS.SkillNec.ITEMEVENT_AuraThornsWithLifeSteal", ::D2Game::SKILLS::SkillNec::d2lua_ov_10824, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10825, "D2Game.SKILLS.SkillNec.ITEMEVENT_AuraHealTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10825, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10826, "D2Game.SKILLS.SkillNec.ITEMEVENT_BoneArmorAbsorb", ::D2Game::SKILLS::SkillNec::d2lua_ov_10826, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10827, "D2Game.SKILLS.SkillNec.ITEMEVENT_BloodGolemLifeSteal", ::D2Game::SKILLS::SkillNec::d2lua_ov_10827, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10828, "D2Game.SKILLS.SkillNec.ITEMEVENT_BloodGolemShareDamage", ::D2Game::SKILLS::SkillNec::d2lua_ov_10828, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10829, "D2Game.SKILLS.SkillNec.ITEMEVENT_ItemSlowTarget", ::D2Game::SKILLS::SkillNec::d2lua_ov_10829, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10830, "D2Game.SKILLS.SkillNec.BloodGolemLifeLeech", ::D2Game::SKILLS::SkillNec::d2lua_ov_10830, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Skills_SkillNec = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

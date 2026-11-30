@@ -616,8 +616,6 @@ struct D2ArchiveStrc * __fastcall SFILE_FreeArchiveRecord1(struct D2ArchiveStrc 
 uint32_t __stdcall SFILE_BuildDefaultOpenFlags();
 void __stdcall SFILE_CloseArchiveByName(char * szText);
 void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418ba0(struct D2ArchiveStrc * pArchive);
-void __fastcall SFILE_CloseAllOpenFiles1(struct D2ArchiveStrc * pArchive);
-void __fastcall SFILE_CloseAllOpenFiles2(struct D2ArchiveStrc * pArchive);
 void __fastcall SFILE_CloseStream1(struct StormLinkedListStrc * pListHead);
 void __fastcall SFILE_CloseStream2(struct StormLinkedListStrc * pListHead);
 void __fastcall SFILE_CloseStream3(struct StormLinkedListStrc * pListHead);
@@ -648,7 +646,6 @@ struct D2MPQFileStrc * * __fastcall SFILE_AllocFileRecord4(int * * ppArchive, in
 // Provenance: 004199ca..00419a34 field accesses on the 0x50-byte stream record.
 // Deleting destructor of the AUDIOSTREAM record.
 // Name from the PowerPC 1.13c Storm traceback table (AUDIOSTREAM::~AUDIOSTREAM @1001d280).
-void __fastcall AUDIOSTREAM_Destructor(struct D2StormAudioStreamRec * pAudioStream);
 // Scalar deleting destructor of the audio-stream record: SFILE_DestroyAudioStream, then frees it when bit0 of the flag is set; returns the record.
 // Provenance: CALL 004199a0, TEST [EBP+8],1, RET 4.
 struct D2StormAudioStreamRec * __fastcall SFILE_DeleteAudioStream(struct D2StormAudioStreamRec * pAudioStream, int, uint8_t bDelete);
@@ -659,8 +656,7 @@ struct D2StormAudioStreamRec * __fastcall SFILE_AudioStreamListDeleteNode(struct
 // Name from the PowerPC 1.13c Storm traceback table (static CheckAudioStreams @1001fdd0).
 void __stdcall SFILE_CheckAudioStreams();
 // Takes a D2StormAsyncOpStrc: drops the request's references to its file record (+0xc) and parent audio stream (+0x30), freeing either at zero, then unlinks the request from its list. Provenance: 1.14d asm 0041a04a/0041a077.
-void __fastcall SFILE_ReleaseAsyncRequest(struct D2StormAsyncOpStrc * pAsyncOp);
-// Deleting destructor of an async request (D2StormAsyncOpStrc): SFILE_ReleaseAsyncRequest, then SMemFree when bit 0 of bParam is set. Provenance: 1.14d asm 0041a0e0; the record is allocated with the REQUEST tag.
+// Deleting destructor of an async request (D2StormAsyncOpStrc): ~REQUEST, then SMemFree when bit 0 of bParam is set. Provenance: 1.14d asm 0041a0e0; the record is allocated with the REQUEST tag.
 struct D2StormAsyncOpStrc * __fastcall SFILE_DeleteAsyncRequest(struct D2StormAsyncOpStrc * pAsyncOp, int, uint8_t byFlags);
 // Destroys SFile subsystem. Shuts down async I/O (sets gbAsyncIOWorkerShutdown, signals ghAsyncIOEvent, waits 1s for worker thread), frees gpCurrentAsyncIORequest and all linked lists (gSFileAsyncReqQueue.pNext, gSFileStreamRecordList.pNext pending requests, gSFileOpenFileList.pNext file records, g_pMpqArchiveListHead archives), and deallocates global buffers (g_pStormMpqCryptTable, gpSFileExplodeWorkBuffer, ghAsyncIOCompletionPort). Logs memory leaks via SSYSTEM_DebugMemoryHandleError.
 // @sourcefile .\SOURCE\SFILE.CPP
@@ -706,8 +702,6 @@ void __stdcall SFileOpenFileAsArchive(struct D2ArchiveStrc * nParentArchive, cha
 // CRC-32 over a buffer, chained through a running value.
 // Name from the PowerPC 1.13c Storm traceback table (CrcBuffer @100a2330).
 void __fastcall CrcBuffer(uint8_t * pbData, int32_t nLength, uint32_t * pdwCrc, uint8_t byFlags);
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9e98(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6c9ec8(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
 void StaticInit_gMpqArchiveList();
 void StaticInit_gSFileAsyncReqQueue();
 void StaticInit_CriticalSection_00779068();

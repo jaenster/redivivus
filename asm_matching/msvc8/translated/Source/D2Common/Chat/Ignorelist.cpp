@@ -12,6 +12,7 @@
 #include "Source/D2Common/Chat/Ignorelist/StringEntryNode.h"
 #include "Source/D2Common/D2Common.globals.h"
 #include "Source/D2Common/Chat/Ignorelist/ChatIgnoreList.h"
+#include <new>
 static_assert(sizeof(void*) != 4 || sizeof(StringEntryNode) == 0x18, "StringEntryNode is 0x18 bytes on x86");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -1681,27 +1682,53 @@ template<> __declspec(noinline) inline void TSHashTable<MappingEntryNode, HASHKE
 }
 
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
+// IgnoreList as the class it is: ChatIgnoreList's interface, then three TSHashTable members with
+// real constructors and destructors. The members are destroyed after the body and in reverse, so VC8
+// gives the constructor and destructor the C++ EH frames the original has. The interface is a
+// vtable pointer the derived constructor hands its base, so it is stored before the members are
+// built, as the compiler stores a real vfptr. Same layout as ::IgnoreList, which the rest of the
+// game uses.
+template<class T>
+struct IgnoreHashTable : TSHashTable<T, HASHKEY_STRI> {
+    IgnoreHashTable() {
+      this->Constructor();
+    }
 
-void __fastcall Destructor(::IgnoreList * pThis, int) {
-    pfnEHHandlerRoutine pExHandler = __GSHandlerCheck_EH_6ca3b9;
-    void* pExSave = ExceptionList;
-    ExceptionList = &pExSave;
-    pThis->_vfptr = (IgnoreListVtable*)(void*)IgnoreList::vftable;
-    int nSehState = 3;
-    pThis->tIgnoredPatterns.InternalClear(0);
-    pThis->tAccountMappings.InternalClear(0);
-    nSehState = (int)((uint32_t)nSehState & 0xffffff00u | 2u);
-    pThis->tAccountMappings.Destructor();
-    nSehState = (int)((uint32_t)nSehState & 0xffffff00u | 1u);
-    pThis->tIgnoredAccounts.Destructor();
-    nSehState = (uint32_t)(uint32_t)((uint32_t)nSehState >> 8 & 0xffffffu) << 8;
-    pThis->tIgnoredPatterns.Destructor();
-    pThis->_vfptr = (IgnoreListVtable*)(void*)ChatIgnoreList::vftable;
-    ExceptionList = pExSave;
+    ~IgnoreHashTable() {
+      this->Destructor();
+    }
+};
+
+struct ChatIgnoreListBase {
+    IgnoreListVtable* _vfptr;
+
+    explicit ChatIgnoreListBase(void** ppVtable) {
+      _vfptr = (IgnoreListVtable*)(void*)ppVtable;
+    }
+
+    ~ChatIgnoreListBase() {
+      _vfptr = (IgnoreListVtable*)(void*)D2Common::Chat::Ignorelist::ChatIgnoreList::vftable;
+    }
+};
+
+struct IgnoreListImpl : ChatIgnoreListBase {
+    IgnoreHashTable<::StringEntryNode> tIgnoredPatterns;
+    IgnoreHashTable<::StringEntryNode> tIgnoredAccounts;
+    IgnoreHashTable<::MappingEntryNode> tAccountMappings;
+    FILE* pAppendFile;
+    char szIgnoreFilePath[260];
+    int32_t nPersistentIgnore;
+
+    IgnoreListImpl();
+    ~IgnoreListImpl();
+};
+static_assert(sizeof(void*) != 4 || sizeof(IgnoreListImpl) == sizeof(::IgnoreList), "IgnoreListImpl is ::IgnoreList");
+
+IgnoreListImpl::~IgnoreListImpl() {
+    _vfptr = (IgnoreListVtable*)(void*)D2Common::Chat::Ignorelist::IgnoreList::vftable;
+    tIgnoredPatterns.InternalClear(0);
+    tAccountMappings.InternalClear(0);
 }
-
-}}}} // namespace D2Common::Chat::Ignorelist::IgnoreList
 
 template<> TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* TSHashTable<MappingEntryNode, HASHKEY_STRI>::Constructor() {
     this->pVtable = (TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>::Vtable*)(void*)TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>::vftable;
@@ -1830,7 +1857,7 @@ template<> __declspec(noinline) inline int32_t TSHashTable<MappingEntryNode, HAS
 namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
 
 ::IgnoreList * __fastcall ScalarDeletingDestructor(::IgnoreList * pThis, int, uint32_t nFlags) {
-    vc8_thiscall(IgnoreList::Destructor)(pThis);
+    ((IgnoreListImpl*)pThis)->~IgnoreListImpl();
     if (nFlags & 1 && pThis) {
       Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
     }
@@ -2023,48 +2050,24 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New
 }
 
 
-namespace D2Common { namespace Chat { namespace Ignorelist { namespace IgnoreList {
-
-::IgnoreList * __fastcall Constructor(::IgnoreList * pThis, int) {
-    // Frame slots -284..-12 are ONE object: &nPersistentIgnore is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int32_t nPersistentIgnore;
-      char szExePath[260];
-      uint32_t local_14;
-      void* pPrevExceptionList;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 272, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    pfnEHHandlerRoutine pExceptionLabel = __GSHandlerCheck_EH_6ca475;
-    __frame0.pPrevExceptionList = ExceptionList;
-    ExceptionList = &__frame0.pPrevExceptionList;
-    uint32_t nSehState = 0;
-    pThis->_vfptr = (IgnoreListVtable*)(void*)IgnoreList::vftable;
-    pThis->tIgnoredPatterns.Constructor();
-    pThis->tIgnoredAccounts.Constructor();
-    pThis->tAccountMappings.Constructor();
-    nSehState = (uint32_t)((uint32_t)((uint32_t)nSehState >> 8 & 0xffffffu) << 8 | (uint32_t)(uint8_t)3);
-    pThis->pAppendFile = 0;
-    pThis->nPersistentIgnore = 1;
-    Fog::Source::SFile::SFILE_GetExecutableDirectory(__frame0.szExePath, 0x104);
-    Storm::Source::SMem::SMemZero(pThis->szIgnoreFilePath, sizeof(pThis->szIgnoreFilePath));
-    char* pszLastBackslash = Storm::Source::SSTR::SStrChrR(__frame0.szExePath, '\\');
+IgnoreListImpl::IgnoreListImpl() : ChatIgnoreListBase(D2Common::Chat::Ignorelist::IgnoreList::vftable) {
+    char szExePath[260];
+    pAppendFile = 0;
+    nPersistentIgnore = 1;
+    Fog::Source::SFile::SFILE_GetExecutableDirectory(szExePath, sizeof(szExePath));
+    Storm::Source::SMem::SMemZero(szIgnoreFilePath, sizeof(szIgnoreFilePath));
+    char* pszLastBackslash = Storm::Source::SSTR::SStrChrR(szExePath, '\\');
     if (pszLastBackslash) {
       pszLastBackslash[1] = '\0';
     }
 
-    Storm::Source::SSTR::SStrPack(__frame0.szExePath, "ignorelist", 0x104);
-    Storm::Source::SSTR::SStrCopy(pThis->szIgnoreFilePath, __frame0.szExePath, 0x104);
-    __frame0.nPersistentIgnore = 1;
-    Storm::Source::SReg::SRegLoadValue("Diablo II", "Persistent Ignore", 0, &__frame0.nPersistentIgnore);
-    pThis->nPersistentIgnore = __frame0.nPersistentIgnore;
-    vc8_thiscall(LoadFromFile)(pThis);
-    ExceptionList = __frame0.pPrevExceptionList;
-    return pThis;
+    Storm::Source::SSTR::SStrPack(szExePath, "ignorelist", sizeof(szExePath));
+    Storm::Source::SSTR::SStrCopy(szIgnoreFilePath, szExePath, sizeof(szExePath));
+    int32_t nPersistent = 1;
+    Storm::Source::SReg::SRegLoadValue("Diablo II", "Persistent Ignore", 0, &nPersistent);
+    nPersistentIgnore = nPersistent;
+    vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::LoadFromFile)((::IgnoreList*)this);
 }
-
-}}}} // namespace D2Common::Chat::Ignorelist::IgnoreList
 
 namespace D2Common { namespace Chat { namespace Ignorelist {
 
@@ -2130,14 +2133,7 @@ BOOL __fastcall AddAccountMapping(::IgnoreList * pThis, int, char * szRaw, int32
 // @sourcefile .\Chat\Ignorelist.cpp
 // 1.14d mac: 0019784c
 void __stdcall MISC_InitIgnorelist() {
-    uint32_t nSehState = -1; // steer-ok: generated form, kept as emitted
-    pfnEHHandlerRoutine pExceptionLabel = __GSHandlerCheck_EH_6ca4b1; // steer-ok: generated form, kept as emitted
-    void* pPrevExceptionList = ExceptionList;
-    ExceptionList = &pPrevExceptionList;
-    ::IgnoreList* ppIgnoreListVTable = (::IgnoreList*)Storm::Source::SMem::SMemAlloc(sizeof(::IgnoreList), ".\\Chat\\Ignorelist.cpp", 0x41, 0);
-    nSehState = 0;
-    gpIgnoreList = ppIgnoreListVTable ? vc8_thiscall(IgnoreList::Constructor)(ppIgnoreListVTable) : 0;
-    ExceptionList = pPrevExceptionList;
+    gpIgnoreList = (::IgnoreList*)new (Storm::Source::SMem::SMemAlloc(sizeof(IgnoreListImpl), ".\\Chat\\Ignorelist.cpp", 0x41, 0)) IgnoreListImpl;
 }
 
 // Lazy accessor - returns ppIgnoreListVTable, and only when that global is null
@@ -2148,26 +2144,10 @@ void __stdcall MISC_InitIgnorelist() {
 // @sourcefile .\Chat\Ignorelist.cpp
 // 1.14d mac: 001978a3
 ::IgnoreList * __stdcall MISC_GetIgnorelist() {
-    ::IgnoreList* pNewIgnoreList;
-    uint32_t nSehState = -1; // steer-ok: generated form, kept as emitted
-    pfnEHHandlerRoutine pExceptionLabel = __GSHandlerCheck_EH_6ca4e1; // steer-ok: generated form, kept as emitted
-    void* pPrevExceptionList = ExceptionList;
-    ExceptionList = &pPrevExceptionList;
     if (!gpIgnoreList) {
-      ::IgnoreList* pRawAlloc;
-      pRawAlloc = (::IgnoreList*)Storm::Source::SMem::SMemAlloc(sizeof(::IgnoreList), ".\\Chat\\Ignorelist.cpp", 0x48, 0);
-      nSehState = 0;
-      if (pRawAlloc) {
-        pNewIgnoreList = vc8_thiscall(IgnoreList::Constructor)(pRawAlloc);
-        gpIgnoreList = pNewIgnoreList;
-        ExceptionList = pPrevExceptionList;
-        return pNewIgnoreList;
-      }
-
-      gpIgnoreList = 0;
+      gpIgnoreList = (::IgnoreList*)new (Storm::Source::SMem::SMemAlloc(sizeof(IgnoreListImpl), ".\\Chat\\Ignorelist.cpp", 0x48, 0)) IgnoreListImpl;
     }
 
-    ExceptionList = pPrevExceptionList;
     return gpIgnoreList;
 }
 
