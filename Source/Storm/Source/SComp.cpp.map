@@ -1724,7 +1724,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkAll",
+      "name": "UnlinkAll",
       "address": "0041ee40",
       "lines": [
         {
@@ -1732,23 +1732,17 @@
           "address": "0041ee40"
         }
       ],
-      "namespace": "Storm::Source::SComp",
+      "namespace": "TSList<HUFFNODE, TSGetLink<HUFFNODE>>",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkAll"
+        "UnlinkAll"
       ],
       "usedTypes": [
-        "StormLinkStrc",
-        "StormLinkStrc *",
-        "StormLinkedListStrc",
+        "TSLink<HUFFNODE>",
+        "TSLink<HUFFNODE> *",
+        "TSList<HUFFNODE, TSGetLink<HUFFNODE>>",
         "uint32_t"
       ],
-      "dh": "42ca7904",
-      "paramStorage": [
-        [
-          "pList",
-          "ECX:4"
-        ]
-      ]
+      "dh": "42ca7904"
     },
     {
       "name": "LINKEDLIST_LinkBefore",
@@ -1901,7 +1895,7 @@
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
         "COMPRESS_FlushEncoderState",
-        "LINKEDLIST_UnlinkAll"
+        "UnlinkAll"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1985,7 +1979,7 @@
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
         "COMPRESS_DestroyEncoderContext",
-        "LINKEDLIST_UnlinkAll"
+        "UnlinkAll"
       ],
       "usedTypes": [
         "D2CompressEncoderStrc",

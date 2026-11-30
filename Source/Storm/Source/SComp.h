@@ -218,7 +218,6 @@ int32_t __thiscall HUFFMAN_DecodeSymbol(struct D2HuffmanContextStrc * pThis, str
 void __fastcall LINKEDLIST_NodeDestructor_Unref_0041ed30(struct StormLinkStrc * pNode);
 struct StormLinkedListStrc * __fastcall Unreferenced_0041ed70(struct StormLinkedListStrc * pList);
 void __thiscall LINKEDLIST_MoveNode(int * * pListHead, int * * pNode, int32_t nInsertAtHead, int * * pInsertRef);
-void __fastcall LINKEDLIST_UnlinkAll(struct StormLinkedListStrc * pList);
 void * __fastcall LINKEDLIST_LinkBefore(void * pNode);
 void __fastcall LINKEDLIST_NodeDestructor(struct StormLinkStrc * pNode);
 struct D2CompressHuffNodeStrc * __thiscall HUFFMAN_AllocateNode(struct D2HuffmanContextStrc * pThis, int32_t nInsertMode);

@@ -3146,30 +3146,30 @@ template<> __attribute__((noinline)) inline void TSList<ARCHIVEREC, TSGetLink<AR
     }
 }
 
-namespace Storm::Source::SFile {
+struct REQUEST;
 
-void __fastcall SFILE_CloseStreamHandle2(StormLinkedListStrc * pThis) {
-    StormLinkStrc** ppPrevSlot;
-    StormLinkStrc* pNode;
+// TSList<REQUEST>::UnlinkAll on the async request queue. T from the 1997 SFILE.CPP list
+// LIST(REQUEST) s_cdreqlist and the 1.14d delete tag .?AUREQUEST@@.
+template<> __attribute__((noinline)) inline void TSList<REQUEST, TSGetLink<REQUEST>>::UnlinkAll() {
+    TSLink<::REQUEST>** ppPrevSlot;
+    TSLink<::REQUEST>* pNode;
     while (true) {
-      StormLinkStrc* pNextNode;
-      pNode = (intptr_t)(StormLinkStrc*)pThis->head.pNext > 0 ? (StormLinkStrc*)pThis->head.pNext : 0;
+      TSLink<::REQUEST>* pNextNode;
+      pNode = (intptr_t)(TSLink<::REQUEST>*)this->m_terminator.m_next > 0 ? (TSLink<::REQUEST>*)this->m_terminator.m_next : 0;
       if (!pNode) {
         break;
       }
 
-      pNextNode = pNode->pPrevLink;
+      pNextNode = pNode->m_prevlink;
       if (pNextNode) {
-        ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+        ppPrevSlot = (TSLink<::REQUEST>**)D2_StormNextLink(pNode, -1);
         *ppPrevSlot = pNextNode;
-        pNode->pPrevLink->pNext = pNode->pNext;
-        pNode->pPrevLink = 0;
-        pNode->pNext = 0;
+        pNode->m_prevlink->m_next = pNode->m_next;
+        pNode->m_prevlink = 0;
+        pNode->m_next = 0;
       }
     }
 }
-
-} // namespace Storm::Source::SFile
 
 template<> __attribute__((noinline)) inline void TSList<FILEREC, TSGetLink<FILEREC>>::UnlinkAll() {
     TSLink<::FILEREC>** ppPrevSlot;
@@ -3217,28 +3217,32 @@ template<> __attribute__((noinline)) inline void TSList<EVENTREC, TSGetLink<EVEN
     }
 }
 
-namespace Storm::Source::SFile {
+struct AUDIOSTREAM;
 
-void __fastcall SFILE_CloseStreamHandle5(StormLinkedListStrc * pThis) {
-    StormLinkStrc** ppPrevSlot;
-    StormLinkStrc* pNode;
+// TSList<AUDIOSTREAM>::UnlinkAll on the audio stream list. T from the 1997 SFILE.CPP list
+// LIST(AUDIOSTREAM) s_streamlist and the 1.14d delete tag .?AUAUDIOSTREAM@@.
+template<> __attribute__((noinline)) inline void TSList<AUDIOSTREAM, TSGetLink<AUDIOSTREAM>>::UnlinkAll() {
+    TSLink<::AUDIOSTREAM>** ppPrevSlot;
+    TSLink<::AUDIOSTREAM>* pNode;
     while (true) {
-      StormLinkStrc* pNextNode;
-      pNode = (intptr_t)(StormLinkStrc*)pThis->head.pNext > 0 ? (StormLinkStrc*)pThis->head.pNext : 0;
+      TSLink<::AUDIOSTREAM>* pNextNode;
+      pNode = (intptr_t)(TSLink<::AUDIOSTREAM>*)this->m_terminator.m_next > 0 ? (TSLink<::AUDIOSTREAM>*)this->m_terminator.m_next : 0;
       if (!pNode) {
         break;
       }
 
-      pNextNode = pNode->pPrevLink;
+      pNextNode = pNode->m_prevlink;
       if (pNextNode) {
-        ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+        ppPrevSlot = (TSLink<::AUDIOSTREAM>**)D2_StormNextLink(pNode, -1);
         *ppPrevSlot = pNextNode;
-        pNode->pPrevLink->pNext = pNode->pNext;
-        pNode->pPrevLink = 0;
-        pNode->pNext = 0;
+        pNode->m_prevlink->m_next = pNode->m_next;
+        pNode->m_prevlink = 0;
+        pNode->m_next = 0;
       }
     }
 }
+
+namespace Storm::Source::SFile {
 
 StormLinkStrc * __fastcall Unreferenced_00418a40(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
@@ -3378,7 +3382,7 @@ void __fastcall SFILE_CloseStream1(StormLinkedListStrc * pListHead) {
 
 void __fastcall SFILE_CloseStream2(StormLinkedListStrc * pListHead) {
     StormLinkStrc** ppPrevSlot;
-    SFILE_CloseStreamHandle2(pListHead);
+    ((TSList<::REQUEST, TSGetLink<::REQUEST>>*)pListHead)->UnlinkAll();
     StormLinkStrc* pSVar1 = &pListHead->head;
     StormLinkStrc* pNextNode = pSVar1->pPrevLink;
     if (!pNextNode) {
@@ -3434,7 +3438,7 @@ StormLinkedListStrc * __fastcall Unreferenced_00418d80(StormLinkedListStrc * pLi
 
 void __fastcall SFILE_CloseStream5(StormLinkedListStrc * pListHead) {
     StormLinkStrc** ppPrevSlot;
-    SFILE_CloseStreamHandle5(pListHead);
+    ((TSList<::AUDIOSTREAM, TSGetLink<::AUDIOSTREAM>>*)pListHead)->UnlinkAll();
     StormLinkStrc* pSVar1 = &pListHead->head;
     StormLinkStrc* pNextNode = pSVar1->pPrevLink;
     if (!pNextNode) {
@@ -3900,24 +3904,21 @@ D2MPQFileStrc * * __thiscall SFILE_AllocFileRecord3(int * * ppArchive, int32_t n
 
 // 1.14d mac: 00017546
 StormEventRecStrc * __thiscall SFILE_RemoveAsyncRequestFromQueue(void * pListContext, StormEventRecStrc * pNode) {
-    StormEventRecStrc* pSVar1 = pNode;
-    if (!pNode) {
-      pSVar1 = (StormEventRecStrc*)&((StormLinkedListStrc*)pListContext)->head;
-    }
+    StormEventRecStrc* pLinkRec = pNode ? pNode : (StormEventRecStrc*)&((StormLinkedListStrc*)pListContext)->head;
 
-    intptr_t nRefCount = pSVar1->link.pNext;
-    StormLinkStrc* pNext = pNode->link.pPrevLink;
-    if (pNext) {
+    StormEventRecStrc* pNextRec = (StormEventRecStrc*)(pLinkRec->link.pNext <= 0 ? 0 : pLinkRec->link.pNext);
+    StormLinkStrc* pPrev = pNode->link.pPrevLink;
+    if (pPrev) {
       StormLinkStrc** pPrevSlot;
       pPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-      *pPrevSlot = pNext;
+      *pPrevSlot = pPrev;
       pNode->link.pPrevLink->pNext = pNode->link.pNext;
       pNode->link.pPrevLink = 0;
       pNode->link.pNext = 0;
     }
 
     SMem::SMemFree(pNode, sRTTI_EVENTREC_AllocTag, -2, 0);
-    return (StormEventRecStrc*)(nRefCount <= 0 ? 0 : nRefCount);
+    return pNextRec;
 }
 
 D2MPQFileStrc * * __thiscall SFILE_AllocFileRecord4(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags) {
@@ -6164,7 +6165,7 @@ void StaticFini_gMpqArchiveList() {
 // Runs at exit: removes every element from the async file request queue gSFileAsyncReqQueue, then unlinks the list head itself.
 void StaticFini_gSFileAsyncReqQueue() {
     StormLinkStrc** pNextLink;
-    SFILE_CloseStreamHandle2(&gSFileAsyncReqQueue);
+    ((TSList<::REQUEST, TSGetLink<::REQUEST>>*)&gSFileAsyncReqQueue)->UnlinkAll();
     if (!gSFileAsyncReqQueue.head.pPrevLink) {
       return;
     }
@@ -6209,7 +6210,7 @@ void StaticFini_gSFileAudioStreamList() {
 // Runs at exit: removes every element from the stream record list gSFileStreamRecordList, then unlinks the list head itself.
 void StaticFini_gSFileStreamRecordList() {
     StormLinkStrc** pNextLink;
-    SFILE_CloseStreamHandle5(&gSFileStreamRecordList);
+    ((TSList<::AUDIOSTREAM, TSGetLink<::AUDIOSTREAM>>*)&gSFileStreamRecordList)->UnlinkAll();
     if (!gSFileStreamRecordList.head.pPrevLink) {
       return;
     }

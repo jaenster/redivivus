@@ -609,8 +609,6 @@ void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418800(struct D2ArchiveStrc * p
 void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418840(struct D2ArchiveStrc * pArchive);
 void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418880(struct D2ArchiveStrc * pArchive);
 void __fastcall SFILE_CloseAllOpenFiles1_Unref_004188c0(struct D2ArchiveStrc * pArchive);
-void __fastcall SFILE_CloseStreamHandle2(struct StormLinkedListStrc * pThis);
-void __fastcall SFILE_CloseStreamHandle5(struct StormLinkedListStrc * pThis);
 struct StormLinkStrc * __fastcall Unreferenced_00418a40(struct StormLinkStrc * pLink);
 // @sourcefile .\SOURCE\SFILE.CPP
 void __fastcall SFILE_FreeArchiveRecord(struct D2ArchiveStrc * pArchive);

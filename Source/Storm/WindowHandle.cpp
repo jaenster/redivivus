@@ -408,24 +408,21 @@ void __stdcall SMSG_AddWindow(HWND hWnd) {
 }
 
 uintptr_t __thiscall WND_RemoveAndFreeRecord(StormLinkedListStrc * pListHead, StormWndRecStrc * pRecord) {
-    StormWndRecStrc* pSVar1 = pRecord;
-    if (!pRecord) {
-      pSVar1 = (StormWndRecStrc*)&pListHead->head;
-    }
+    StormWndRecStrc* pLinkRec = pRecord ? pRecord : (StormWndRecStrc*)&pListHead->head;
 
-    uintptr_t nResult = pSVar1->link.pNext;
-    StormLinkStrc* nNext = pRecord->link.pPrevLink;
-    if (nNext) {
+    uintptr_t nNextRec = (intptr_t)pLinkRec->link.pNext <= 0 ? 0 : pLinkRec->link.pNext;
+    StormLinkStrc* pPrev = pRecord->link.pPrevLink;
+    if (pPrev) {
       StormLinkStrc** pBacklink;
       pBacklink = (StormLinkStrc**)D2_StormNextLink(pRecord, -1);
-      *pBacklink = nNext;
+      *pBacklink = pPrev;
       pRecord->link.pPrevLink->pNext = pRecord->link.pNext;
       pRecord->link.pPrevLink = 0;
       pRecord->link.pNext = 0;
     }
 
     Source::SMem::SMemFree(pRecord, s___AUWNDREC___00708850, -2, 0);
-    return (intptr_t)nResult <= 0 ? 0 : nResult;
+    return nNextRec;
 }
 
 // TSList<T>::Head(): the first node, or NULL when the next link is the terminator.

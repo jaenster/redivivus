@@ -922,24 +922,21 @@ int __stdcall SEvtBreakHandlerChain(void * pUnderMouse) {
 // Unlinks a node from the list, frees its memory, and returns the masked count value. Combines unlinking logic with memory cleanup and count extraction. Always deallocates via SMemFree after unlinking.
 // 1.14d mac: 00011dc6
 BREAKCMD * __fastcall LINKEDLIST_UnlinkFreeAndGetCount(StormLinkedListStrc * pListHead, int, StormLinkStrc * pNode) {
-    StormLinkStrc* nNextNode = pNode;
-    if (!pNode) {
-      nNextNode = &pListHead->head;
-    }
+    StormLinkStrc* pLink = pNode ? pNode : &pListHead->head;
 
-    intptr_t uCount = nNextNode->pNext;
-    nNextNode = pNode->pPrevLink;
-    if (nNextNode) {
+    BREAKCMD* pNextCmd = (BREAKCMD*)(pLink->pNext <= 0 ? 0 : pLink->pNext);
+    StormLinkStrc* pPrev = pNode->pPrevLink;
+    if (pPrev) {
       StormLinkStrc** pLinkSlot;
       pLinkSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-      *pLinkSlot = nNextNode;
+      *pLinkSlot = pPrev;
       pNode->pPrevLink->pNext = pNode->pNext;
       pNode->pPrevLink = 0;
       pNode->pNext = 0;
     }
 
     SMem::SMemFree(pNode, s___AUBREAKCMD___007088d8, -2, 0);
-    return (BREAKCMD*)(uCount <= 0 ? 0 : uCount);
+    return pNextCmd;
 }
 
 // TSList<T>::Head(): the first node, or NULL when the next link is the terminator.

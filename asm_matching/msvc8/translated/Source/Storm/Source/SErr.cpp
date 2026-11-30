@@ -587,23 +587,20 @@ void __fastcall TSList_HANDLER_Clear(StormLinkedListStrc * pList) {
 
 ::HANDLER * __fastcall SSYSTEM_ListRemoveAndFree(StormLinkedListStrc * pList, int, StormLinkStrc * pNode) {
     StormLinkStrc** pPrevLink;
-    StormLinkStrc* pNext = pNode;
-    if (!pNode) {
-      pNext = &pList->head;
-    }
+    StormLinkStrc* pLink = pNode ? pNode : &pList->head;
 
-    intptr_t nResultOffset = pNext->pNext;
-    pNext = pNode->pPrevLink;
-    if (pNext) {
+    ::HANDLER* pNextHandler = (::HANDLER*)(pLink->pNext <= 0 ? 0 : pLink->pNext);
+    StormLinkStrc* pPrev = pNode->pPrevLink;
+    if (pPrev) {
       pPrevLink = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-      *pPrevLink = pNext;
+      *pPrevLink = pPrev;
       pNode->pPrevLink->pNext = pNode->pNext;
       pNode->pPrevLink = 0;
       pNode->pNext = 0;
     }
 
     SMem::SMemFree(pNode, gszSSystemListAllocTag, -2, 0);
-    return (::HANDLER*)(nResultOffset <= 0 ? 0 : nResultOffset);
+    return pNextHandler;
 }
 
 // Displays an error dialog with optional stack trace and custom message. Formats error information, logs to debugger, and either shows MessageBox or calls registered error handler callback.

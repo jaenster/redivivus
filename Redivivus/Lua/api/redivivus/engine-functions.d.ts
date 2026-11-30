@@ -15083,11 +15083,14 @@ export interface NS_Storm<T extends Tier> {
     readonly "Source": NS_Storm_Source<T>;
     readonly "TSLink_CMDDEF": NS_Storm_TSLink_CMDDEF<T>;
     readonly "TSList_ARCHIVEREC_TSGetLink_ARCHIVEREC": NS_Storm_TSList_ARCHIVEREC_TSGetLink_ARCHIVEREC<T>;
+    readonly "TSList_AUDIOSTREAM_TSGetLink_AUDIOSTREAM": NS_Storm_TSList_AUDIOSTREAM_TSGetLink_AUDIOSTREAM<T>;
     readonly "TSList_BREAKCMD_TSGetLink_BREAKCMD": NS_Storm_TSList_BREAKCMD_TSGetLink_BREAKCMD<T>;
     readonly "TSList_CMDDEF_TSGetLink_CMDDEF": NS_Storm_TSList_CMDDEF_TSGetLink_CMDDEF<T>;
     readonly "TSList_EVENTREC_TSGetLink_EVENTREC": NS_Storm_TSList_EVENTREC_TSGetLink_EVENTREC<T>;
     readonly "TSList_FILEREC_TSGetLink_FILEREC": NS_Storm_TSList_FILEREC_TSGetLink_FILEREC<T>;
     readonly "TSList_HANDLER_TSGetLink_HANDLER": NS_Storm_TSList_HANDLER_TSGetLink_HANDLER<T>;
+    readonly "TSList_HUFFNODE_TSGetLink_HUFFNODE": NS_Storm_TSList_HUFFNODE_TSGetLink_HUFFNODE<T>;
+    readonly "TSList_REQUEST_TSGetLink_REQUEST": NS_Storm_TSList_REQUEST_TSGetLink_REQUEST<T>;
     readonly "TSList_WNDREC_TSGetLink_WNDREC": NS_Storm_TSList_WNDREC_TSGetLink_WNDREC<T>;
     readonly "WindowHandle": NS_Storm_WindowHandle<T>;
     readonly "_3rdparty": NS_Storm__3rdparty<T>;
@@ -15367,7 +15370,6 @@ export interface NS_Storm_Source_SComp<T extends Tier> {
     readonly "LINKEDLIST_NodeDestructor_Unref_0041ed30": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
     readonly "LINKEDLIST_NodeDestructor_Unref_00420430": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
     readonly "LINKEDLIST_Unlink": EngineFunction<(this: void, pList: P<T, "D2BitStreamReaderStrc"> | undefined, pNode: P<T, "uint32_t"> | undefined) => P<T, "D2BitStreamReaderStrc"> | undefined>;
-    readonly "LINKEDLIST_UnlinkAll": EngineFunction<(this: void, pList: P<T, "StormLinkedListStrc"> | undefined) => void>;
     readonly "LINKEDLIST_UnlinkNode": EngineFunction<(this: void, pThis: P<T, "StormLinkedListStrc"> | undefined, pNode: P<T, "int"> | undefined) => void>;
     readonly "LINKEDLIST_UnlinkSelf_Unref_0041ea70": EngineFunction<(this: void, pNode: P<T, "StormLinkStrc"> | undefined) => void>;
     readonly "SCOMP_ADPCMDecode": EngineFunction<(this: void, pOut: P<T, "short"> | undefined, nOutSize: number, pIn: P<T, "uint8_t"> | undefined, nInSize: number, nChannels: number) => number>;
@@ -15579,8 +15581,6 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFILE_CloseStream3": EngineFunction<(this: void, pListHead: P<T, "StormLinkedListStrc"> | undefined) => void>;
     readonly "SFILE_CloseStream4": EngineFunction<(this: void, pListHead: P<T, "StormLinkedListStrc"> | undefined) => void>;
     readonly "SFILE_CloseStream5": EngineFunction<(this: void, pListHead: P<T, "StormLinkedListStrc"> | undefined) => void>;
-    readonly "SFILE_CloseStreamHandle2": EngineFunction<(this: void, pThis: P<T, "StormLinkedListStrc"> | undefined) => void>;
-    readonly "SFILE_CloseStreamHandle5": EngineFunction<(this: void, pThis: P<T, "StormLinkedListStrc"> | undefined) => void>;
     readonly "SFILE_CompareFileName": EngineFunction<(this: void, pLink: P<T, "StormLinkStrc"> | undefined, pLeft: number) => number>;
     readonly "SFILE_CompareFileRecord1": EngineFunction<(this: void, pThis: P<T, "StormLinkedListStrc"> | undefined, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
     readonly "SFILE_CompareFileRecord2": EngineFunction<(this: void, pThis: P<T, "StormLinkedListStrc"> | undefined, pLink: P<T, "StormLinkStrc"> | undefined) => number>;
@@ -15947,6 +15947,9 @@ export interface NS_Storm_TSLink_CMDDEF<T extends Tier> {
 export interface NS_Storm_TSList_ARCHIVEREC_TSGetLink_ARCHIVEREC<T extends Tier> {
     readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_ARCHIVEREC_TSGetLink_ARCHIVEREC">) => void>;
 }
+export interface NS_Storm_TSList_AUDIOSTREAM_TSGetLink_AUDIOSTREAM<T extends Tier> {
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_AUDIOSTREAM_TSGetLink_AUDIOSTREAM">) => void>;
+}
 export interface NS_Storm_TSList_BREAKCMD_TSGetLink_BREAKCMD<T extends Tier> {
     readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_BREAKCMD_TSGetLink_BREAKCMD">) => void>;
 }
@@ -15970,6 +15973,12 @@ export interface NS_Storm_TSList_FILEREC_TSGetLink_FILEREC<T extends Tier> {
 }
 export interface NS_Storm_TSList_HANDLER_TSGetLink_HANDLER<T extends Tier> {
     readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_HANDLER_TSGetLink_HANDLER">) => void>;
+}
+export interface NS_Storm_TSList_HUFFNODE_TSGetLink_HUFFNODE<T extends Tier> {
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_HUFFNODE_TSGetLink_HUFFNODE">) => void>;
+}
+export interface NS_Storm_TSList_REQUEST_TSGetLink_REQUEST<T extends Tier> {
+    readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_REQUEST_TSGetLink_REQUEST">) => void>;
 }
 export interface NS_Storm_TSList_WNDREC_TSGetLink_WNDREC<T extends Tier> {
     readonly "UnlinkAll": EngineFunction<(this: void, self: P<T, "TSList_WNDREC_TSGetLink_WNDREC">) => void>;
