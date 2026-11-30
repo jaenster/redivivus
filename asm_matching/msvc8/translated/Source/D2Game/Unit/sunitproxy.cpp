@@ -795,10 +795,10 @@ void __fastcall SUNITPROXY_CountPlayerInLevel(::SGAMEDATA * pGame, D2UnitStrc * 
 
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028c71f
-void __fastcall SUNITPROXY_RefreshGambleForAllNpcs(::SGAMEDATA * pThis, int, int32_t dwGameTick) {
+void __fastcall SUNITPROXY_RefreshGambleForAllNpcs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nPlayerLevel) {
     D2SUnitProxyStrc_Line0x85* pNewQueueEntry;
     int nNpcIdx = 0;
-    D2GameNpcControlStrc* pNpcCtrl = pThis->pNpcControl;
+    D2GameNpcControlStrc* pNpcCtrl = pGame->pNpcControl;
     D2GameNpcStrc* pNpc = pNpcCtrl->pNpc->pNpc;
     GetTickCount();
     if (pNpcCtrl->nNpcCount <= 0) {
@@ -807,10 +807,10 @@ void __fastcall SUNITPROXY_RefreshGambleForAllNpcs(::SGAMEDATA * pThis, int, int
 
     do {
       if (pNpc->sTrade.bHasStore == 1 && pNpc->sTrade.bStoreFilled == 1 && pNpc->bTrading == 1) {
-        pNewQueueEntry = (D2SUnitProxyStrc_Line0x85*)D2_ALLOC_POOL_AT(pThis->pMemoryPool, sizeof(D2SUnitProxyStrc_Line0x85), ".\\UNIT\\sunitproxy.cpp", 0x263);
+        pNewQueueEntry = (D2SUnitProxyStrc_Line0x85*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, sizeof(D2SUnitProxyStrc_Line0x85), ".\\UNIT\\sunitproxy.cpp", 0x263);
         pNewQueueEntry->pNext = pNpc->pProxyQueue;
         pNewQueueEntry->nEntryType = 0;
-        pNewQueueEntry->pUnit = (D2UnitStrc*)(intptr_t)dwGameTick;
+        pNewQueueEntry->pUnit = (D2UnitStrc*)(intptr_t)nPlayerLevel;
         pNewQueueEntry->dwTradeParam = 1;
         pNewQueueEntry->nAction = 4;
         pNpc->pProxyQueue = pNewQueueEntry;

@@ -3623,7 +3623,7 @@ void __fastcall ITEMMODE_ApplyItemStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // Recharges all charged-skill stats (stat 0xCC) on an item that are below their maximum charge count. For each under-charged skill, calls ITEMMOD_SetChargedSkillCharges and sends a 0x3E UpdateItemStats packet to the owning player's client. Returns 1 if any charge was restored, 0 otherwise.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bef3f
-void __fastcall ITEMMODE_RechargeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
+BOOL __fastcall ITEMMODE_RechargeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
     uint32_t nMaxCharges;
     int nLevel;
     uint32_t nSkillId;
@@ -3631,7 +3631,7 @@ void __fastcall ITEMMODE_RechargeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     int32_t bRechargedAny;
     int nChargedStatIdx;
     if (!(pGame && pItem && pItem->eUnitType == UNIT_ITEM)) {
-      return;
+      return 0;
     }
 
     D2ClientStrc* pClient = 0;
@@ -3640,6 +3640,7 @@ void __fastcall ITEMMODE_RechargeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     }
 
     int32_t nStatCount = D2Common::Stats::StatsEx::STATLIST_GetItemStatBonusValues(pItem, 0xcc, aStatBonusData, 0x40);
+    bRechargedAny = 0;
     for (nChargedStatIdx = 0; nChargedStatIdx < nStatCount; nChargedStatIdx++) {
       uint32_t uVar1;
       uVar1 = (uint32_t)(uint16_t)aStatBonusData[nChargedStatIdx].uKey.sKey.wSubIndex;
@@ -3648,11 +3649,14 @@ void __fastcall ITEMMODE_RechargeItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       nLevel = (int)uVar1 >> D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits);
       if ((int)(aStatBonusData[nChargedStatIdx].nStatValue & 0xffU) < (int)nMaxCharges) {
         D2Common::ITEMS::ItemMods::ITEMMOD_SetChargedSkillCharges(pItem, nLevel, nSkillId, nMaxCharges);
+        bRechargedAny = 1;
         if (pClient) {
           GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(pClient, pItem, '\x01', 0xcc, (uint8_t)nMaxCharges + (nMaxCharges << 8), (short int)(nLevel << D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits)) + ((uint16_t)D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask & (uint16_t)nSkillId));
         }
       }
     }
+
+    return bRechargedAny;
 }
 
 static BOOL ITEMMODE_ValidateInventorySlot(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pScrollItem) {
@@ -4717,7 +4721,7 @@ BOOL __fastcall ITEMMODE_EquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // Server-side weapon-swap (W key / weapon switch) for a player unit. Saves and resets the active left/right switch-skill ids+owners, collects items in the swapped weapon body locations, unequips their stats, removes them from the current weapon slots and equips the alternate-set items into the R_ARM/L_ARM (etc.) body locations, updating primary weapon, sockets, item flags (RELOAD/ADDED/TAKEN/DISABLED) and update lists. Recalculates equipped item states, toggles the client's weapon-swap flag, sends the 0x97 WeaponSwitch and 0x23 skill-select packets to re-select usable left/right skills. Writes a 4-byte pbSwapDone status block. Returns 1 on success, 0 on failure (item placement/ownership errors set pbSwapDone[0]); halts on null game/unit/client.
 // @sourcefile .\ITEMS\ItemMode.cpp
-BOOL __fastcall ITEMMODE_WeaponSwap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, bool * pbSwapDone) {
+BOOL __fastcall ITEMMODE_WeaponSwap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL * pbSwapDone) {
     BOOL bIsDisabled;
     uint8_t bCurrentSwapState;
     D2UnitStrc* pCurItem;
@@ -4752,10 +4756,7 @@ BOOL __fastcall ITEMMODE_WeaponSwap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, boo
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1f);
       exit(-1);
     } else {
-      pbSwapDone[0] = false;
-      pbSwapDone[1] = false;
-      pbSwapDone[2] = false;
-      pbSwapDone[3] = false;
+      *pbSwapDone = 0;
       SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xe24);
       pInventory = pUnit->pInventory;
       pInventorySaved = pInventory;
@@ -4796,10 +4797,7 @@ BOOL __fastcall ITEMMODE_WeaponSwap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, boo
 
           pCurItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventorySaved, pSwapSlot->pItem);
           if (!pCurItem || pCurItem != pSwapSlot->pItem) {
-            pbSwapDone[0] = true;
-            pbSwapDone[1] = false;
-            pbSwapDone[2] = false;
-            pbSwapDone[3] = false;
+            *pbSwapDone = 1;
             return 0;
           }
 
@@ -4826,20 +4824,14 @@ BOOL __fastcall ITEMMODE_WeaponSwap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, boo
         if (pCurItem) {
           nPutResult = D2Common::INVENTORY::Inventory::INVENTORY_GetItemAtBodyLoc(pInventorySaved, pCurItem, pSwapSlot->eTargetBodyLoc);
           if (!nPutResult) {
-            pbSwapDone[0] = true;
-            pbSwapDone[1] = false;
-            pbSwapDone[2] = false;
-            pbSwapDone[3] = false;
+            *pbSwapDone = 1;
             return 0;
           }
 
           nPutItemResult = D2Common::INVENTORY::Inventory::PutItemInInventory(pInventorySaved, pCurItem, pSwapSlot->nPutItemParam);
           if (!nPutItemResult) {
             reject_bad_params:
-            pbSwapDone[0] = true;
-            pbSwapDone[1] = false;
-            pbSwapDone[2] = false;
-            pbSwapDone[3] = false;
+            *pbSwapDone = 1;
             return 0;
           }
 
@@ -5056,7 +5048,7 @@ void __fastcall ITEMMODE_ConsumeItemAndRemove(::SGAMEDATA * pGame, D2UnitStrc * 
 // Server-side handler implementing 'use one item on another' (e.g. scroll/book on a target item). Resolves both items by GUID via FindUnitFromTable, validates the scroll/book is a Scroll type and the player isn't trading, then dispatches the item's spell via SKILLITEM_DispatchItemSpell against the target. On success consumes/decrements the consumable (quantity stat for books, ConsumeItemAndRemove for scrolls), sends 0x3E item-stat updates and 0x7C remove packets, and emits stackable-usage packets. Writes a 4-byte bResult flag array (offset 0 = 'no-op/abort'). Returns 1 if a spell was cast, 0 otherwise.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bcc07
-BOOL __fastcall ITEMMODE_UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nItemGUID, int32_t nScrollGUID, bool * bResult) {
+BOOL __fastcall ITEMMODE_UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nItemGUID, int32_t nScrollGUID, BOOL * bResult) {
     uint32_t _bIsScrollType;
     BOOL bIsScrollType;
     eD2ItemTypes eItemType;
@@ -5083,16 +5075,10 @@ BOOL __fastcall ITEMMODE_UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     pTargetItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
     D2UnitStrc* pScrollItem;
     pScrollItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nScrollGUID);
-    bResult[0] = false;
-    bResult[1] = false;
-    bResult[2] = false;
-    bResult[3] = false;
+    *bResult = 0;
     if (!pScrollItem) {
       reject_bad_params:
-      bResult[0] = true;
-      bResult[1] = false;
-      bResult[2] = false;
-      bResult[3] = false;
+      *bResult = 1;
       return 0;
     }
     if (!pTargetItem || pTargetItem == pScrollItem) {
@@ -5104,20 +5090,14 @@ BOOL __fastcall ITEMMODE_UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       _bIsScrollType = D2Common::ITEMS::Items::ITEMS_IsA(pScrollItem, ITEMTYPE_Scroll);
       if (!_bIsScrollType) {
         reject_bad_scroll:
-        bResult[0] = true;
-        bResult[1] = false;
-        bResult[2] = false;
-        bResult[3] = false;
+        *bResult = 1;
         return 0;
       }
     }
 
     BOOL nResult = PLAYER::PlayerTrade::IsInteractingWithPlayer(pGame, pUnit, 1);
     if (nResult) {
-      bResult[0] = false;
-      bResult[1] = false;
-      bResult[2] = false;
-      bResult[3] = false;
+      *bResult = 0;
       return 0;
     }
     if (pTargetItem->eUnitType != UNIT_ITEM) {

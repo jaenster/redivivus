@@ -547,7 +547,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x4D_SKILL_XY(struct D2ClientStrc * pClient
 // - 0x4D (17 bytes): target unit not in adjacent rooms or cast at XY (sends coordinates)
 // Smart optimization: avoids sending GUID for units client might not know about yet.
 // Sent for all skill casts: player, monster, missile triggers.
-void __fastcall NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkill_XY(struct D2ClientStrc * pClient, uint8_t nUnitType, uint32_t dwAttackerGUID, uint8_t byAttackerType2, uint32_t dwSkillID, uint16_t wUnused, uint16_t wSkillLevel, uint8_t bUseXY, int32_t nPacketIdModifier);
+void __fastcall NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkill_XY(struct D2ClientStrc * pClient, uint8_t nUnitType, uint32_t dwAttackerGUID, uint8_t nTargetType, uint32_t dwTargetGUID, uint16_t wSkillId, uint16_t wUnused, uint8_t nSkillLevel, int32_t nPacketIdModifier);
 void __fastcall NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo(struct D2ClientStrc * pClient, uint8_t nPacketId, uint8_t nUpdateType, uint32_t nUnitGUID, struct D2BitBufferStrc * pBitBuffer, uint8_t nActionType);
 void __fastcall NET_D2GS_SERVER_Send_0x62_INTERACTION_STOP(struct D2ClientStrc * pClient, uint8_t nPacketId, char eUnitType, int32_t nMonsterGUID, uint32_t dwParam5);
 void __fastcall NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD(struct D2ClientStrc * pClient, uint8_t * pPacket);

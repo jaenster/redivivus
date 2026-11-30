@@ -789,7 +789,7 @@ void __fastcall AI_Fn1_PantherJavelin(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     int nAiParam = pAiParam->nDistanceToTarget;
     D2UnitStrc* pPrimaryTarget = pAiParam->pTarget;
-    D2UnitStrc* pClosestTarget = FindTargetAndDistance(pGame, pUnit, (uint32_t*)&nAiParam, nullptr);
+    D2UnitStrc* pClosestTarget = FindTargetAndDistance(pGame, pUnit, &nAiParam, nullptr);
     if (nAiParam < 8 && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[3][pGame->nDifficulty]) {
       WalkTowardsUnitOffset(pGame, pUnit, pPrimaryTarget, '\x10', 1);
       return;
@@ -828,7 +828,7 @@ void __fastcall AI_Fn1_FetishBlowgun(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     uint32_t DVar1;
     uint32_t uRandPct;
     int32_t bWalkedToTarget;
-    uint32_t nFoundDist;
+    int32_t nFoundDist;
     int64_t nSeedProduct;
     D2AiGeneralStrc* pAiGeneral;
     pAiGeneral = pAiParam->pMonsterAiGeneral;
@@ -1277,7 +1277,7 @@ void __fastcall AI_Fn1_Succubus(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     int32_t nMaxMana;
     D2UnitStrc* pAttacker;
     uint32_t uRandPct;
-    uint32_t nDistToTargetU = pAiParam->nDistanceToTarget;
+    int32_t nDistToTargetU = pAiParam->nDistanceToTarget;
     int bEngagedInCombat = pAiParam->bEngagedInCombat;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -1351,7 +1351,7 @@ void __fastcall AI_Fn1_Succubus(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
 // Per-tick AI #1 for the Succubus/Witch (Vile Temptress) caster family (server-side). Spell-selection block (gated by distance, a seed roll vs MonStats.TreasureClass AI words, and the target not already carrying a stat flag 0x20, i.e. not already seduced): picks among Skill1..Skill4 by target life percentage and mana-vs-life / player checks (e.g. blood-star, seduce/mind-blast, attract reserved for players) and casts via SERVER_UNIT_CastSkill. If no cast and not yet engaged, may cast the ranged Skill5 on a found target, retreat-walk away from the target (WalkTowardsUnitOffset with negative offset), end the attack, or approach/replan. The engaged branch handles fleeing/kiting and re-engagement. Heavily seed-driven (per-difficulty probability words). No return.
 // 1.14d mac: 0029e971
 void __fastcall AI_Fn1_SuccubusWitch(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    uint32_t nDistanceToTarget = pAiParam->nDistanceToTarget;
+    int32_t nDistanceToTarget = pAiParam->nDistanceToTarget;
     int bEngagedInCombat = pAiParam->bEngagedInCombat;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
@@ -1786,7 +1786,7 @@ void __fastcall AITHINK_Fn1_Imp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     D2MonStatsTxt* pMonStats1;
     D2MonStatsTxt* pMonStats0;
     D2SeedStrc sNewSeed;
-    uint32_t nDistToTarget = pAiParam->nDistanceToTarget;
+    int32_t nDistToTarget = pAiParam->nDistanceToTarget;
     int bEngagedInCombat = pAiParam->bEngagedInCombat;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2AiGeneralStrc* pAiGeneralParam = pAiParam->pMonsterAiGeneral;
@@ -2709,7 +2709,7 @@ void __fastcall AITHINK4_PetThinkCastSkillAndFollow(::SGAMEDATA * pGame, D2UnitS
     int32_t nRandThreshold;
     BOOL bFoundBestTarget;
     int32_t bHasLOS;
-    uint32_t nDistToTarget;
+    int32_t nDistToTarget;
     int32_t pInteractData;
     D2MonStatsTxt* pAiParamRaw = pAiParam->pMonStats;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
@@ -3132,7 +3132,7 @@ void __fastcall AITHINK_Fn1_Hireable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       nWalkOffset = (int)nMinFollowDist >> 1;
     }
 
-    uint32_t nDistToOwner = AI::GetDistance(pUnit, pUnit_00);
+    int32_t nDistToOwner = AI::GetDistance(pUnit, pUnit_00);
     eD2MonsterAnimMode eAnimModeTmp = pUnit_00->eAnimMode.eMonsterMode;
     if (nDistToOwner > 100) {
       HirelingFollowOwnerAction(pGame, pUnit_00, pUnit, 3, 0, 0, 0);
@@ -3915,7 +3915,7 @@ void __fastcall AITHINK_Fn1_BloodRaven(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         return;
       }
 
-      pFindTarget = FindTargetAndDistance(pGame, pUnit, &nRandOffsetOrSeedHigh, (BOOL*)&nWeightedDistToHome);
+      pFindTarget = FindTargetAndDistance(pGame, pUnit, (int32_t*)&nRandOffsetOrSeedHigh, (BOOL*)&nWeightedDistToHome);
       if (pFindTarget) {
         BVar1 = MONSTERAI_IsMonsterAttacking(pUnit);
         if (!BVar1) {
@@ -4853,7 +4853,7 @@ void __fastcall AITHINK_Fn1_GoodNpcRanged(::SGAMEDATA * pGame, D2UnitStrc * pUni
     {
       D2SeedStrc* pSeed = &pUnit->sSeed;
       if (!D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
-        uint32_t nDistToAttacker;
+        int32_t nDistToAttacker;
         BOOL bTargetInCombat;
         D2UnitStrc* pAttacker = FindTargetAndDistance(pGame, pUnit, &nDistToAttacker, &bTargetInCombat);
         if (pAttacker && (int)nDistToAttacker < 0x14) {
@@ -4957,7 +4957,7 @@ int __fastcall Unreferenced_005e7d30(D2UnitStrc * pUnit) {
 void __fastcall AITHINK_Fn1_TownRogue(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int nAiParam = pAiParam->nDistanceToTarget;
     int nDistToTarget = pAiParam->bEngagedInCombat;
-    D2UnitStrc* pTarget = FindTargetAndDistance(pGame, pUnit, (uint32_t*)&nAiParam, (BOOL*)&nDistToTarget);
+    D2UnitStrc* pTarget = FindTargetAndDistance(pGame, pUnit, &nAiParam, (BOOL*)&nDistToTarget);
     if (pTarget && nAiParam < 0x19) {
       AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
       return;
@@ -4970,7 +4970,7 @@ void __fastcall AITHINK_Fn1_TownRogue(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 void __fastcall AITHINK_Fn1_SpecialTownRogue(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int nAiParam = pAiParam->nDistanceToTarget;
     int nDistToTarget = pAiParam->bEngagedInCombat;
-    D2UnitStrc* pTarget = FindTargetAndDistance(pGame, pUnit, (uint32_t*)&nAiParam, (BOOL*)&nDistToTarget);
+    D2UnitStrc* pTarget = FindTargetAndDistance(pGame, pUnit, &nAiParam, (BOOL*)&nDistToTarget);
     if (pTarget && nAiParam < 0x19) {
       AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
       return;
@@ -4985,7 +4985,7 @@ void __fastcall AITHINK_Fn1_Navi(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
     D2MonsterAiStrc* pMonsterAi;
     uint32_t nRandRoll;
     BOOL bInRangeFlag;
-    uint32_t nDistToEnemy;
+    int32_t nDistToEnemy;
     int nNearestGuid;
     D2AiGeneralStrc* pMonsterAiGeneral;
     if (!pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster) {
@@ -6539,7 +6539,7 @@ BOOL __fastcall AI_Summon_CheckSkillCooldownTimer(::SGAMEDATA * pGame, D2UnitStr
 // 1.14d mac: 002a8dfe
 void __fastcall AITHINK_Fn1_AssassinSentry(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     BOOL bTargetInRange;
-    uint32_t nTargetDist;
+    int32_t nTargetDist;
     D2MonStatsTxt* pDVar1 = pAiParam->pMonStats;
     uint32_t nAttackRangeDist = (uint32_t)pDVar1->aip[3][pGame->nDifficulty];
     eD2Skills eSkill1 = (eD2Skills)pDVar1->aSkill[0];
@@ -6728,7 +6728,7 @@ void __fastcall AITHINK_Fn1_InvisoPet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 // 1.14d mac: 002a9545
 void __fastcall AITHINK_Fn1_DeathSentry(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     BOOL bTargetInRange;
-    uint32_t nTargetDist;
+    int32_t nTargetDist;
     BOOL bCooldownReady = AI_Summon_CheckSkillCooldownTimer(pGame, pUnit, pAiParam, 0);
     if (bCooldownReady) {
       return;
@@ -7966,7 +7966,7 @@ void __fastcall AITHINK_Fn1_Vines(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     int32_t bEngaged = 0;
-    uint32_t nTargetDist = 0;
+    int32_t nTargetDist = 0;
     if (!pOwner) {
       PlanNextAiMove(pGame, pUnit, 0x19);
       return;
