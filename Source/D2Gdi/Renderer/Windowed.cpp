@@ -449,7 +449,7 @@ void __fastcall RENDERER_WINDOWED_UpdateScaleFactor(int nParam) {
 }
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-static BOOL __stdcall RENDERER_WINDOWED_ValidateDC6Visibility(DC6Block * pDC6Block, int nScreenX, int nScreenY, int bShadow) {
+static inline BOOL __stdcall RENDERER_WINDOWED_ValidateDC6Visibility(DC6Block * pDC6Block, int nScreenX, int nScreenY, int bShadow) {
     int32_t nDC6Width = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
     int32_t nHeight = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
     if (bShadow) {
@@ -527,16 +527,7 @@ BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwG
       return 0;
     }
 
-    DC6Block* pDC6Block = pData->pDC6Block;
-    int32_t nDC6Width = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
-    int32_t nDC6Height = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
-    int32_t nDC6OffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(pDC6Block);
-    if (!(nDC6OffsetX + nPosX < RENDERER_nWindowWidth && nDC6Width + (nDC6OffsetX + nPosX) >= 0)) {
-      return 0;
-    }
-
-    int32_t nDC6OffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(pDC6Block);
-    if (!(nDC6OffsetY + nPosY >= 0 && nDC6OffsetY + nPosY - nDC6Height < RENDERER_nWindowHeight)) {
+    if (RENDERER_WINDOWED_ValidateDC6Visibility(pData->pDC6Block, nPosX, nPosY, 0)) {
       return 0;
     }
 
@@ -560,24 +551,17 @@ BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DW
       return 0;
     }
 
-    DC6Block* pDC6Block = pData->pDC6Block;
-    int32_t nSpriteWidth = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
-    int32_t nSpriteHeight = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
-    int32_t nOffsetXY = D2CMP::SRC::CelCmp::GetDC6OffsetX(pDC6Block);
-    if (!(nOffsetXY + nPosX < RENDERER_nWindowWidth && nSpriteWidth + (nOffsetXY + nPosX) >= 0)) {
+    if (RENDERER_WINDOWED_ValidateDC6Visibility(pData->pDC6Block, nPosX, nPosY, 0)) {
       return 0;
     }
 
-    nOffsetXY = D2CMP::SRC::CelCmp::GetDC6OffsetY(pDC6Block);
-    if (!(nOffsetXY + nPosY >= 0 && nOffsetXY + nPosY - nSpriteHeight < RENDERER_nWindowHeight)) {
-      return 0;
-    }
-
+    uint32_t nBlendMode;
     uint8_t* pRenderArg1 = 0;
     uint8_t* pPalette = 0;
-    uint8_t* pRenderArg2 = RENDERER_WINDOWED_GetPalettePointer(nDrawMode, (uint32_t*)&nSpriteHeight);
-    if ((dwGamma & 0xff) != 0xff) {
-      pRenderArg1 = gpPaletteTable[((int)(dwGamma & 0xff) >> 3) + 3];
+    uint8_t* pRenderArg2 = RENDERER_WINDOWED_GetPalettePointer(nDrawMode, &nBlendMode);
+    uint32_t nGammaIndex = dwGamma & 0xff;
+    if (nGammaIndex != 0xff) {
+      pRenderArg1 = gpPaletteTable[((int)nGammaIndex >> 3) + 3];
     }
     if (nDrawMode == 7) {
       pRenderArg1 = gpPaletteTable[0x46];
@@ -596,24 +580,13 @@ void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int nPosX, int nPos
       return;
     }
 
-    DC6Block* pDC6Block = pData->pDC6Block;
-    int32_t nDC6Width = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
-    int32_t nDC6Height = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
-    int32_t nDC6OffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(pDC6Block);
-    if (!(nDC6OffsetX + nPosX < RENDERER_nWindowWidth && nDC6Width + (nDC6OffsetX + nPosX) >= 0)) {
+    if (RENDERER_WINDOWED_ValidateDC6Visibility(pData->pDC6Block, nPosX, nPosY, 0)) {
       return;
     }
 
-    int32_t nDC6OffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(pDC6Block);
-    int nViewportHeight = RENDERER_nWindowHeight; // steer-ok: generated form, kept as emitted
-    if (!(nDC6OffsetY + nPosY >= 0 && nDC6OffsetY + nPosY - nDC6Height < RENDERER_nWindowHeight)) {
-      return;
-    }
-
-    uint8_t* pLookupTable2 = nullptr;
-    int nDrawLinesSlot;
-    uint8_t* pBlendTable = RENDERER_WINDOWED_GetPalettePointer(nDrawMode, (uint32_t*)&nDrawLinesSlot);
-    D2CMP::SRC::CelCmp::CELCMP_DrawCelFrameFromGfxData(pData, nPosX, nPosY, RENDERER_WINDOWED_nScaleOffsetY, RENDERER_WINDOWED_nScaleWidth, gpRenderBackBufferBits, nViewportHeight, RENDERER_nWindowWidth, 0, pBlendTable, nSkipLines, nDrawLines, pLookupTable2);
+    uint32_t nBlendMode;
+    uint8_t* pBlendTable = RENDERER_WINDOWED_GetPalettePointer(nDrawMode, &nBlendMode);
+    D2CMP::SRC::CelCmp::CELCMP_DrawCelFrameFromGfxData(pData, nPosX, nPosY, RENDERER_WINDOWED_nScaleOffsetY, RENDERER_WINDOWED_nScaleWidth, gpRenderBackBufferBits, RENDERER_nWindowHeight, RENDERER_nWindowWidth, 0, pBlendTable, nSkipLines, nDrawLines, nullptr);
 }
 
 void __fastcall DrawClippedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, void * pCropRect, int32_t nDrawMode) {
@@ -652,17 +625,7 @@ void __fastcall DrawShadow(D2GfxDataStrc * pData, int nPosX, int nPosY) {
       return;
     }
 
-    DC6Block* pDC6Block = pData->pDC6Block;
-    int32_t nDC6Width = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
-    int32_t nSpriteHeight = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
-    int32_t nSpriteOffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(pDC6Block);
-    int nDrawX = nPosX - nSpriteHeight + nSpriteOffsetX;
-    if (!(nDrawX < RENDERER_nWindowWidth && nDC6Width + nSpriteHeight + nDrawX >= 0)) {
-      return;
-    }
-
-    int32_t nDC6OffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(pDC6Block);
-    if (!(nDC6OffsetY + nPosY >= 0 && nDC6OffsetY + nPosY - (nSpriteHeight >> 1) < RENDERER_nWindowHeight)) {
+    if (RENDERER_WINDOWED_ValidateDC6Visibility(pData->pDC6Block, nPosX, nPosY, 1)) {
       return;
     }
 

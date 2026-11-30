@@ -6366,7 +6366,7 @@ start	end	name	tu	symbol	method	detail
 00511c20	00511cc9	D2DDraw::Renderer::DirectDraw::EndCutScene	Source/D2DDraw/Renderer/DirectDraw	?EndCutScene@DirectDraw@Renderer@D2DDraw@@YIXPAUHWND__@@HH@Z	sourcemap	sourcemap DirectDraw.cpp.map
 00511cd0	00511cd5	D2DDraw::Renderer::DirectDraw::thunk_Release	Source/D2DDraw/Renderer/DirectDraw	?thunk_Release@DirectDraw@Renderer@D2DDraw@@YAHXZ	sourcemap	sourcemap DirectDraw.cpp.map
 00511ce0	00511d65	D2DDraw::Renderer::DirectDraw::InitPerspective	Source/D2DDraw/Renderer/DirectDraw	?InitPerspective@DirectDraw@Renderer@D2DDraw@@YIHPAUD2GfxSettingsStrc@@PAUD2GfxHelperStrc@@@Z	sourcemap	sourcemap DirectDraw.cpp.map
-00511d70	00511de8	D2DDraw::Renderer::DirectDraw::RENDERER_DIRECTDRAW_GetPalettePointer	Source/D2DDraw/Renderer/DirectDraw	?RENDERER_DIRECTDRAW_GetPalettePointer@DirectDraw@Renderer@D2DDraw@@YIPAEHPAI@Z	sourcemap	sourcemap DirectDraw.cpp.map
+00511d70	00511de8	D2DDraw::Renderer::DirectDraw::RENDERER_DIRECTDRAW_GetPalettePointer	Source/D2DDraw/Src/ddSprite	?RENDERER_DIRECTDRAW_GetPalettePointer@DirectDraw@Renderer@D2DDraw@@YIPAEHPAI@Z	sourcemap	sourcemap ddSprite.cpp.map
 00511df0	00511e10	D2DDraw::ddSprite::RENDERER_DDRAW_SetHorizontalBounds	Source/D2DDraw/Src/ddSprite	?RENDERER_DDRAW_SetHorizontalBounds@ddSprite@D2DDraw@@YIXH@Z	sourcemap	sourcemap ddSprite.cpp.map
 00511e10	00511e73	D2DDraw::ddSprite::RENDERER_DDRAW_IsDC6OffScreen	Source/D2DDraw/Src/ddSprite	?RENDERER_DDRAW_IsDC6OffScreen@ddSprite@D2DDraw@@YGIHHHPAUDC6Block@@@Z	sourcemap	sourcemap ddSprite.cpp.map
 00511e80	00511fad	D2DDraw::ddSprite::RENDERER_DDRAW_ComputeDC6ClipRect	Source/D2DDraw/Src/ddSprite	?RENDERER_DDRAW_ComputeDC6ClipRect@ddSprite@D2DDraw@@YGHPAUDC6Block@@HHPAI1@Z	sourcemap	sourcemap ddSprite.cpp.map
