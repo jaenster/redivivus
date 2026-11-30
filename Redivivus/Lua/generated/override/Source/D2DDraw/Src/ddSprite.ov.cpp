@@ -4,6 +4,7 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7056 = &RENDERER_DIRECTDRAW_GetPalettePointer; }
 namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7057 = &RENDERER_DDRAW_SetHorizontalBounds; }
 namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7058 = &RENDERER_DDRAW_IsDC6OffScreen; }
 namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7059 = &RENDERER_DDRAW_ComputeDC6ClipRect; }
@@ -16,6 +17,7 @@ namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7065 = static_cast<void (_
 namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7066 = static_cast<void (__fastcall *)(int32_t, int32_t)>(&DebugFillBackBuffer); }
 namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7067 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, DWORD, int32_t, int32_t, BYTE *)>(&DrawPerspectiveImage); }
 
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DIRECTDRAW_GetPalettePointer", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7056, "pnp");
 D2LUA_OV_CHECK("D2DDraw.ddSprite.RENDERER_DDRAW_SetHorizontalBounds", ::D2DDraw::ddSprite::d2lua_ov_7057, "vn");
 D2LUA_OV_CHECK("D2DDraw.ddSprite.RENDERER_DDRAW_IsDC6OffScreen", ::D2DDraw::ddSprite::d2lua_ov_7058, "nnnnp");
 D2LUA_OV_CHECK("D2DDraw.ddSprite.RENDERER_DDRAW_ComputeDC6ClipRect", ::D2DDraw::ddSprite::d2lua_ov_7059, "npnnpp");
@@ -29,6 +31,7 @@ D2LUA_OV_CHECK("D2DDraw.ddSprite.DebugFillBackBuffer", ::D2DDraw::ddSprite::d2lu
 D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawPerspectiveImage", ::D2DDraw::ddSprite::d2lua_ov_7067, "vpnnnnnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
+    D2LUA_OV(7056, "D2DDraw.Renderer.DirectDraw.RENDERER_DIRECTDRAW_GetPalettePointer", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7056, 4, "pnp", "BYTE|uint32_t"),
     D2LUA_OV(7057, "D2DDraw.ddSprite.RENDERER_DDRAW_SetHorizontalBounds", ::D2DDraw::ddSprite::d2lua_ov_7057, 4, "vn", ""),
     D2LUA_OV(7058, "D2DDraw.ddSprite.RENDERER_DDRAW_IsDC6OffScreen", ::D2DDraw::ddSprite::d2lua_ov_7058, 4, "nnnnp", "DC6Block"),
     D2LUA_OV(7059, "D2DDraw.ddSprite.RENDERER_DDRAW_ComputeDC6ClipRect", ::D2DDraw::ddSprite::d2lua_ov_7059, 4, "npnnpp", "DC6Block|uint32_t|uint32_t"),
