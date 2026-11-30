@@ -1104,40 +1104,6 @@ static void D2WINEDITBOX_HandleDelete(::D2WinEditBox * pEditBox) {
 
 // 1.14d mac: 000450db
 BOOL __fastcall D2WINEDITBOX_HandleKeyPress(::D2WinEditBox * pEditBox, signed char byKeyChar) {
-    // Frame -2980..-4 is ONE object: an address is computed ACROSS these slots, folded against the frame pointer.
-    // Separate locals let the compiler reorder them, so the arithmetic needs one struct.
-    struct __frame0_t {
-      uint16_t awszPreSelText[256];
-      uint16_t awszPostSelText[256];
-      uint16_t awszPasteText[256];
-      uint16_t awszEditBuffer[512];
-      uint8_t szFilteredClipText[144];
-      char szConvertBuffer[256];
-      uint8_t __pad2960[8];
-      union {
-        uint16_t awKeyStr[2];
-        uint8_t* pbClipBuf;
-      } uKey;
-      uint8_t abKeyBuffer[4];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 2976, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint32_t nPasteLen;
-    int nHasText2;
-    uint8_t* pbClipSrc;
-    uint8_t* pbClipEnd;
-    uint8_t* pbClipScan;
-    int nFilterResult;
-    BOOL bHasCopySelection;
-    BOOL bHasCutSelection;
-    int32_t nCallbackResult;
-    int32_t nCutStart;
-    int32_t nSelStart;
-    int32_t nSelEnd;
-    int nCurSel;
-    int nSelCursor;
-    uint8_t byCurChar;
-    __frame0.abKeyBuffer[0] = byKeyChar;
     if (!pEditBox) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f6);
       exit(-1);
@@ -1147,211 +1113,159 @@ BOOL __fastcall D2WINEDITBOX_HandleKeyPress(::D2WinEditBox * pEditBox, signed ch
       exit(-1);
     }
 
-    uint32_t dwFlags = pEditBox->sControl.dwState;
-    if (!(Fog::BitBuffer::gadwBitMasks[2] & dwFlags) || !(Fog::BitBuffer::gadwBitMasks[0] & dwFlags)) {
+    if (!(pEditBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pEditBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
       return 0;
     }
-    if (byKeyChar == 9 && pEditBox->nFlags & 4) {
-      if (!pEditBox->fpFilterCallback) {
-        return 0;
+    if (byKeyChar == 9 && (pEditBox->nFlags & 4)) {
+      if (pEditBox->fpFilterCallback) {
+        D2WinButton::gnFormControlCount++;
+        pEditBox->fpFilterCallback(pEditBox, pEditBox->nCursorIndex, (char*)&byKeyChar);
+        D2WinButton::gnFormControlCount--;
       }
-
-      D2WinButton::gnFormControlCount++;
-      pEditBox->fpFilterCallback(pEditBox, pEditBox->nCursorIndex, (char*)__frame0.abKeyBuffer);
-      D2WinButton::gnFormControlCount--;
       return 0;
     }
-
-    __frame0.uKey.awKeyStr[0] = byKeyChar;
-    BOOL bFontCharValid = D2WinFont::D2WINFONT_IsFontCharacterValid(byKeyChar);
-    if (!bFontCharValid) {
-      dwFlags = pEditBox->nFlags;
-      if ((!(dwFlags & 0x20) || (nPasteLen = D2WINEDITBOX_GetTextLength(__frame0.uKey.awKeyStr) , !nPasteLen)) && (!(dwFlags & 8) || __frame0.abKeyBuffer[0] != 0xd) && (!(dwFlags & 0x10) || __frame0.abKeyBuffer[0] != 0xe) && __frame0.abKeyBuffer[0] != 0x16 && __frame0.abKeyBuffer[0] != 3 && __frame0.abKeyBuffer[0] != 0x18 && __frame0.abKeyBuffer[0] != 1) {
-        return 0;
+    {
+      uint16_t wszKey[1];
+      wszKey[0] = (uint8_t)byKeyChar;
+      if (!D2WinFont::D2WINFONT_IsFontCharacterValid(byKeyChar)) {
+        uint32_t dwEditFlags = pEditBox->nFlags;
+        if (!((dwEditFlags & 0x20) && D2WINEDITBOX_GetTextLength(wszKey))
+          && !((dwEditFlags & 8) && byKeyChar == '\r')
+          && !((dwEditFlags & 0x10) && byKeyChar == 0xe)
+          && byKeyChar != 0x16 && byKeyChar != 3 && byKeyChar != 0x18 && byKeyChar != 1) {
+          return 0;
+        }
       }
     }
-    if (pEditBox->fpFilterCallback) {
-      nHasText2 = pEditBox->fpFilterCallback(pEditBox, pEditBox->nCursorIndex, (char*)__frame0.abKeyBuffer);
-      if (!nHasText2 && __frame0.abKeyBuffer[0] != 0x16 && __frame0.abKeyBuffer[0] != 3 && __frame0.abKeyBuffer[0] != 0x18 && __frame0.abKeyBuffer[0] != 1) {
-        return 0;
-      }
+    if (pEditBox->fpFilterCallback && !pEditBox->fpFilterCallback(pEditBox, pEditBox->nCursorIndex, (char*)&byKeyChar)
+      && byKeyChar != 0x16 && byKeyChar != 3 && byKeyChar != 0x18 && byKeyChar != 1) {
+      return 0;
     }
-
-    BOOL bHasSelection = D2WINEDITBOX_HasSelection(pEditBox);
-    if (bHasSelection && __frame0.abKeyBuffer[0] != 3 && __frame0.abKeyBuffer[0] != 0x18 && __frame0.abKeyBuffer[0] != 1) {
+    if (D2WINEDITBOX_HasSelection(pEditBox) && byKeyChar != 3 && byKeyChar != 0x18 && byKeyChar != 1) {
       D2WINEDITBOX_HandleDelete(pEditBox);
     }
 
-    uint16_t* wszString = pEditBox->wszText;
-    nCallbackResult = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszString);
-    Fog::File::CONTAINER_InitializeBuffer(__frame0.awszEditBuffer, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(__frame0.awszEditBuffer, wszString);
-    nHasText2 = pEditBox->nCursorIndex;
-    uint16_t* pwszCursor = __frame0.awszEditBuffer + nHasText2;
-    switch (__frame0.abKeyBuffer[0]) {
-      case 0x16:
-        pbClipSrc = (uint8_t*)D2WINEDITBOX_GetClipboardText();
-      pbClipEnd = pbClipSrc;
-      pbClipEnd = pbClipEnd + strlen((char*)pbClipEnd) + 1;
-      if ((int)(pbClipEnd - (pbClipSrc + 1) + nCallbackResult) > (pEditBox->nMaxLength - 1)) {
-        return 0;
-      }
-
-      __frame0.uKey.pbClipBuf = pbClipSrc;
-      if (pEditBox->fpFilterCallback) {
-        pbClipEnd = pbClipSrc + 1;
-        pbClipScan = pbClipSrc;
-        pbClipScan = pbClipScan + strlen((char*)pbClipScan) + 1;
-        nHasText2 = 0;
-        if ((intptr_t)pbClipScan - (intptr_t)pbClipEnd > 0) {
-          do {
-            bFontCharValid = D2WinFont::D2WINFONT_IsFontCharacterValid(*pbClipSrc);
-            if (!bFontCharValid) {
-              return 0;
-            }
-
-            nFilterResult = pEditBox->fpFilterCallback(pEditBox, pEditBox->nCursorIndex, (char*)pbClipSrc);
-            if (!nFilterResult) {
-              return 0;
-            }
-
-            nHasText2++;
-            pbClipSrc++;
-          } while (nHasText2 < (intptr_t)pbClipScan - (intptr_t)pbClipEnd);
-        }
-      }
-
-      Fog::File::CONTAINER_InitializeBuffer(__frame0.awszPreSelText, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(__frame0.awszPasteText, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(__frame0.awszPostSelText, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      nSelEnd = pEditBox->nSelAnchor;
-      if (nSelEnd == -1) {
-        nSelStart = pEditBox->nCursorIndex;
-        nSelEnd = pEditBox->nCursorIndex;
-      } else {
-        nSelCursor = pEditBox->nSelCursor;
-        nSelStart = nSelEnd;
-        if (nSelEnd < nSelCursor || (nSelStart = nSelCursor , nSelEnd <= nSelCursor)) {
-          nSelEnd = nSelCursor;
-        }
-      }
-
-      pbClipEnd = __frame0.szFilteredClipText;
-      if (!(pEditBox->nFlags & 8)) {
-        byCurChar = *__frame0.uKey.pbClipBuf;
-        pbClipSrc = __frame0.uKey.pbClipBuf;
-        while (byCurChar) {
-          byCurChar = *pbClipSrc;
-          if (byCurChar != 0xd && byCurChar != 10) {
-            *pbClipEnd = byCurChar;
-            pbClipEnd++;
-          }
-
-          pbClipSrc++;
-          byCurChar = *pbClipSrc;
-        }
-
-        *pbClipEnd = 0;
-      } else {
-        strcpy((char*)__frame0.szFilteredClipText, (char*)__frame0.uKey.pbClipBuf);
-      }
-
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(__frame0.awszPreSelText, __frame0.awszEditBuffer, nSelStart);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(__frame0.awszPostSelText, __frame0.awszEditBuffer + nSelEnd);
-      pbClipEnd = __frame0.szFilteredClipText;
-      pbClipEnd = pbClipEnd + strlen((char*)pbClipEnd) + 1;
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(__frame0.awszPasteText, (char*)__frame0.szFilteredClipText, (int32_t)(pbClipEnd - (__frame0.szFilteredClipText + 1) + 1));
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(__frame0.awszEditBuffer, __frame0.awszPreSelText);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(__frame0.awszEditBuffer, __frame0.awszPasteText);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(__frame0.awszEditBuffer, __frame0.awszPostSelText);
-      D2WINEDITBOX_ClearSelection(pEditBox);
-      pbClipEnd = __frame0.szFilteredClipText;
-      pbClipEnd = pbClipEnd + strlen((char*)pbClipEnd) + 1;
-      pwszCursor = (uint16_t*)((intptr_t)pbClipEnd * 2 - 0x25e + nSelStart * 2 - (intptr_t)((uint8_t*)&__frame0 + 2980));
-      break;
-      case 3:
-        bHasCopySelection = D2WINEDITBOX_HasSelection(pEditBox);
-      if (bHasCopySelection) {
-        nHasText2 = pEditBox->nSelAnchor;
-        nCurSel = pEditBox->nSelCursor;
-        nFilterResult = nHasText2;
-        if (nHasText2 < nCurSel || (nFilterResult = nCurSel , nHasText2 <= nCurSel)) {
-          nHasText2 = nCurSel;
-        }
-
-        nCallbackResult = nHasText2 - nFilterResult + 1;
-        if (nCallbackResult <= 2) {
-          nCallbackResult = 2;
-        }
-
-        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(__frame0.szConvertBuffer, (uint16_t*)(__frame0.awszEditBuffer + nFilterResult), nCallbackResult);
-        D2WINEDITBOX_SetClipboardText(__frame0.szConvertBuffer);
-      }
-
-      break;
-      case 0x18:
-        bHasCutSelection = D2WINEDITBOX_HasSelection(pEditBox);
-      if (bHasCutSelection) {
-        nHasText2 = pEditBox->nSelAnchor;
-        nFilterResult = pEditBox->nSelCursor;
-        nCutStart = nHasText2;
-        if (nHasText2 < nFilterResult || (nCutStart = nFilterResult , nHasText2 <= nFilterResult)) {
-          nHasText2 = nFilterResult;
-        }
-
-        nCallbackResult = nHasText2 - nCutStart + 1;
-        if (nCallbackResult <= 2) {
-          nCallbackResult = 2;
-        }
-
-        pwszCursor = __frame0.awszEditBuffer + nCutStart;
-        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(__frame0.szConvertBuffer, (uint16_t*)pwszCursor, nCallbackResult);
-        D2WINEDITBOX_SetClipboardText(__frame0.szConvertBuffer);
-        D2WINEDITBOX_HandleDelete(pEditBox);
-        D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszString);
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(__frame0.awszEditBuffer, wszString);
-      }
-
-      break;
-      case 1:
-        D2WINEDITBOX_SelectAll(pEditBox);
-      break;
-      default:
-        if (nCallbackResult >= (pEditBox->nMaxLength - 1)) {
+    int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pEditBox->wszText);
+    uint16_t wszEditBuffer[512];
+    Fog::File::CONTAINER_InitializeBuffer(wszEditBuffer, 2, 512, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszEditBuffer, pEditBox->wszText);
+    uint16_t* pwszCursor = &wszEditBuffer[pEditBox->nCursorIndex];
+    switch (byKeyChar) {
+      case 0x16: {
+        char* szClip = D2WINEDITBOX_GetClipboardText();
+        if ((int)strlen(szClip) + nLength > pEditBox->nMaxLength - 1) {
           return 0;
         }
-      if (nCallbackResult < 0xff) {
-        if (__frame0.abKeyBuffer[0] == 0xd) {
-          D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(__frame0.szConvertBuffer + 2, (uint16_t*)pwszCursor, 0x100);
-          __frame0.szConvertBuffer[0] = '\r';
-          __frame0.szConvertBuffer[1] = '\n';
-          D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pwszCursor, __frame0.szConvertBuffer, 0x100);
-          pwszCursor = __frame0.awszEditBuffer + 2;
-        } else {
-          D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(__frame0.szConvertBuffer + 1, (uint16_t*)pwszCursor, 0x100);
-          __frame0.szConvertBuffer[0] = __frame0.abKeyBuffer[0];
-          D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pwszCursor, __frame0.szConvertBuffer, 0x100);
-          pwszCursor = __frame0.awszEditBuffer + 1;
+        if (pEditBox->fpFilterCallback) {
+          int nClipLength = strlen(szClip);
+          int nCursor = pEditBox->nCursorIndex;
+          for (int i = 0; i < nClipLength; i++) {
+            if (!D2WinFont::D2WINFONT_IsFontCharacterValid(szClip[i])) {
+              return 0;
+            }
+            if (!pEditBox->fpFilterCallback(pEditBox, nCursor + i, &szClip[i])) {
+              return 0;
+            }
+          }
         }
 
-        pwszCursor += nHasText2;
+        uint16_t wszPreSelText[256];
+        uint16_t wszPasteText[256];
+        uint16_t wszPostSelText[256];
+        Fog::File::CONTAINER_InitializeBuffer(wszPreSelText, 2, 256, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszPasteText, 2, 256, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszPostSelText, 2, 256, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        int nSelStart;
+        int nSelEnd;
+        if (pEditBox->nSelAnchor == -1) {
+          nSelStart = pEditBox->nCursorIndex;
+          nSelEnd = nSelStart;
+        } else {
+          nSelStart = pEditBox->nSelAnchor < pEditBox->nSelCursor ? pEditBox->nSelAnchor : pEditBox->nSelCursor;
+          nSelEnd = pEditBox->nSelAnchor > pEditBox->nSelCursor ? pEditBox->nSelAnchor : pEditBox->nSelCursor;
+        }
+
+        char szPaste[400];
+        if (pEditBox->nFlags & 8) {
+          strcpy(szPaste, szClip);
+        } else {
+          char* pDst = szPaste;
+          for (char* pSrc = szClip; *pSrc; pSrc++) {
+            if (*pSrc != '\r' && *pSrc != '\n') {
+              *pDst++ = *pSrc;
+            }
+          }
+          *pDst = '\0';
+        }
+
+        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszPreSelText, wszEditBuffer, nSelStart);
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszPostSelText, &wszEditBuffer[nSelEnd]);
+        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszPasteText, szPaste, strlen(szPaste) + 1);
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszEditBuffer, wszPreSelText);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszEditBuffer, wszPasteText);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszEditBuffer, wszPostSelText);
         D2WINEDITBOX_ClearSelection(pEditBox);
+        pwszCursor = &wszEditBuffer[nSelStart + strlen(szPaste)];
+        break;
       }
-
-      break;
+      case 3:
+        if (D2WINEDITBOX_HasSelection(pEditBox)) {
+          int nSelStart = pEditBox->nSelAnchor < pEditBox->nSelCursor ? pEditBox->nSelAnchor : pEditBox->nSelCursor;
+          int nSelEnd = pEditBox->nSelAnchor > pEditBox->nSelCursor ? pEditBox->nSelAnchor : pEditBox->nSelCursor;
+          char szCopy[256];
+          D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szCopy, &wszEditBuffer[nSelStart], nSelEnd - nSelStart + 1 > 2 ? nSelEnd - nSelStart + 1 : 2);
+          D2WINEDITBOX_SetClipboardText(szCopy);
+        }
+        break;
+      case 0x18:
+        if (D2WINEDITBOX_HasSelection(pEditBox)) {
+          int nSelStart = pEditBox->nSelAnchor < pEditBox->nSelCursor ? pEditBox->nSelAnchor : pEditBox->nSelCursor;
+          int nSelEnd = pEditBox->nSelAnchor > pEditBox->nSelCursor ? pEditBox->nSelAnchor : pEditBox->nSelCursor;
+          char szCut[256];
+          D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szCut, &wszEditBuffer[nSelStart], nSelEnd - nSelStart + 1 > 2 ? nSelEnd - nSelStart + 1 : 2);
+          pwszCursor = &wszEditBuffer[nSelStart];
+          D2WINEDITBOX_SetClipboardText(szCut);
+          D2WINEDITBOX_HandleDelete(pEditBox);
+          nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pEditBox->wszText);
+          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszEditBuffer, pEditBox->wszText);
+        }
+        break;
+      case 1:
+        D2WINEDITBOX_SelectAll(pEditBox);
+        break;
+      default:
+        if (nLength >= pEditBox->nMaxLength - 1) {
+          return 0;
+        }
+        if (nLength < 0xff) {
+          char szKey[256];
+          if (byKeyChar == '\r') {
+            D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(&szKey[2], pwszCursor, 256);
+            szKey[0] = '\r';
+            szKey[1] = '\n';
+            D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pwszCursor, szKey, 256);
+            pwszCursor += 2;
+          } else {
+            D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(&szKey[1], pwszCursor, 256);
+            szKey[0] = byKeyChar;
+            D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pwszCursor, szKey, 256);
+            pwszCursor++;
+          }
+          D2WINEDITBOX_ClearSelection(pEditBox);
+        }
+        break;
     }
 
-    nHasText2 = pEditBox->nInsetY;
-    int nSizeY = pEditBox->sControl.dwSizeY;
-    if (!(pEditBox->nFlags & 8) || (nCallbackResult = D2WINEDITBOX_GetTextHeight(pEditBox, (short*)__frame0.awszEditBuffer) , nCallbackResult < nSizeY + nHasText2 * -2)) {
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pEditBox->wszText, __frame0.awszEditBuffer);
-      pEditBox->nCursorIndex = (int32_t)(pwszCursor - __frame0.awszEditBuffer);
-      D2WINEDITBOX_UpdateCursorPosition(pEditBox);
-      if (pEditBox->fpChangeCallback) {
-        pEditBox->fpChangeCallback(nullptr);
-      }
+    int nMaxHeight = pEditBox->sControl.dwSizeY - 2 * pEditBox->nInsetY;
+    if ((pEditBox->nFlags & 8) && D2WINEDITBOX_GetTextHeight(pEditBox, (short*)wszEditBuffer) >= nMaxHeight) {
+      return 1;
     }
-
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(pEditBox->wszText, wszEditBuffer);
+    pEditBox->nCursorIndex = pwszCursor - wszEditBuffer;
+    D2WINEDITBOX_UpdateCursorPosition(pEditBox);
+    if (pEditBox->fpChangeCallback) {
+      pEditBox->fpChangeCallback(nullptr);
+    }
     return 1;
 }
 

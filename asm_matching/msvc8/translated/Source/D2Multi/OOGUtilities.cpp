@@ -1944,154 +1944,120 @@ int __stdcall OOGUTILITIES_EditBoxInput_RefreshGameList_ForLevelRestriction(void
 
 // Prepares and sends MCP game creation packet (0x02). Validates game name input, reads difficulty/max players/level restrictions from UI controls, converts wide strings to multibyte, applies title casing, and constructs the 71-byte mcp0x03data packet. For Battle.net connections, saves registry settings and displays "Please Wait" message. For TCP/IP, creates the game directly via OOGMENU_CreateGame with local IP.
 BOOL __stdcall NET_MCP_CLIENT_PrepareGameCreatePacket(D2ControlStrc * pControl) {
-    uint16_t* pwszDescription;
-    int32_t bHasPeerName;
-    uint16_t* pwszLevelRestriction;
-    long int nParsedValue;
-    mcp0x03data* pPacketScan;
-    uint32_t nFlags;
-    char szDifficultyAndDescription[512];
-    char szGameNameBuffer[256];
+    char szGameName[256];
     mcp0x03data sGameCreatePacket;
     char szNumberBuffer[8];
-    char szTempBuffer[8];
-    char cScanChar;
-    eD2PlayerStatus ePlayerStatus;
-    BOOL bCallResult = D2Win::Src::D2WinMain::D2WINMAIN_GetControlVisible(gUIGameListCreateButton);
-    if (!bCallResult) {
+    char szDifficultyAndDescription[512];
+    if (!D2Win::Src::D2WinMain::D2WINMAIN_GetControlVisible(gUIGameListCreateButton)) {
       return 0;
     }
 
     uint16_t* pwszGameName = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpOogGameNameEditControl->sControl);
-    if (!pwszGameName) {
-      return 1;
-    }
+    if (pwszGameName) {
+      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szGameName, pwszGameName, 0xff);
+      if (strlen(szGameName) < 1) {
+        return 0;
+      }
 
-    D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szGameNameBuffer, (uint16_t*)pwszGameName, 0xff);
-    char* pcScan;
-    if (strlen(szGameNameBuffer) >= 1) {
-      uint16_t* pwszPassword;
-      pwszPassword = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUIGameListGameNameEditBox->sControl);
-      pwszDescription = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUIGameListGamePasswordEditBox->sControl);
-      bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
-      if (bHasPeerName) {
-        *(uint16_t**)(char*)&szTempBuffer = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUIGameListMaxPlayersEditBox->sControl); // the 8-byte buffer holds the text pointer
-        *(uint8_t*)((char*)&sGameCreatePacket + 68) = 1;
-        bCallResult = D2Win::Src::D2WinButton::D2WINBUTTON_IsPressed(gUIGameListLevelRestrictionCheckbox);
-        if (bCallResult) {
-          pwszLevelRestriction = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUILevelRestrictionEditBox->sControl);
-          D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szNumberBuffer, (uint16_t*)pwszLevelRestriction, 3);
-          nParsedValue = atoi(szNumberBuffer);
-          sGameCreatePacket.nDifference = (char)nParsedValue;
+      uint16_t* pwszPassword = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUIGameListGameNameEditBox->sControl);
+      uint16_t* pwszDescription = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUIGameListGamePasswordEditBox->sControl);
+      if (D2MCPClient::McpConnect::HasPeerName()) {
+        uint16_t* pwszMaxPlayers = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUIGameListMaxPlayersEditBox->sControl);
+        sGameCreatePacket.field_0x44 = 1;
+        if (D2Win::Src::D2WinButton::D2WINBUTTON_IsPressed(gUIGameListLevelRestrictionCheckbox)) {
+          uint16_t* pwszLevelRestriction = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUILevelRestrictionEditBox->sControl);
+          D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szNumberBuffer, pwszLevelRestriction, 3);
+          sGameCreatePacket.nDifference = atoi(szNumberBuffer);
         } else {
           sGameCreatePacket.nDifference = -1;
         }
-
-        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szNumberBuffer, *(uint16_t**)(char*)&szTempBuffer, 3);
-        nParsedValue = atoi(szNumberBuffer);
-        sGameCreatePacket.nMaxPlayers = (char)nParsedValue;
+        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szNumberBuffer, pwszMaxPlayers, 3);
+        sGameCreatePacket.nMaxPlayers = atoi(szNumberBuffer);
       }
 
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(sGameCreatePacket.szGameName, (uint16_t*)pwszGameName, 0x10);
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(sGameCreatePacket.szGamePassword, (uint16_t*)pwszPassword, 0x10);
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(sGameCreatePacket.szGameDescription, (uint16_t*)pwszDescription, 0x20);
+      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(sGameCreatePacket.szGameName, pwszGameName, 0x10);
+      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(sGameCreatePacket.szGamePassword, pwszPassword, 0x10);
+      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(sGameCreatePacket.szGameDescription, pwszDescription, 0x20);
       sGameCreatePacket.nGameFlags = 0;
       Fog::Src::String::FogString::SMEM_TitleCaseString(sGameCreatePacket.szGameName);
       Fog::Src::String::FogString::SMEM_TitleCaseString(sGameCreatePacket.szGamePassword);
-      pPacketScan = &sGameCreatePacket;
       sGameCreatePacket.nGameFlags = sGameCreatePacket.nGameFlags & 0xffff8fffU | CreateGameDifflevel << 0xc;
-      do {
-        pcScan = pPacketScan->szGameName;
-        pPacketScan = (mcp0x03data*)(pPacketScan->szGameName + 1);
-      } while (*pcScan != '\0');
+      if (strlen(sGameCreatePacket.szGameName) < 1) {
+        return 0;
+      }
 
-      if (pPacketScan != (mcp0x03data*)(sGameCreatePacket.szGameName + 1)) {
-        bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
-        if (!bHasPeerName) {
-          ePlayerStatus = D2IniData_multiplayer->eCTEMP_eD2PlayerStatus;
-          if (ePlayerStatus & PLAYERSTATUS_Hardcore) {
-            D2IniData_multiplayer->eArenaFlags |= ARENAFLAG_Hardcore;
-          }
-          if (ePlayerStatus & PLAYERSTATUS_Expansion) {
-            D2IniData_multiplayer->eArenaFlags |= ARENAFLAG_Expansion;
-          }
-
-          szDifficultyAndDescription[0] = (ePlayerStatus & PLAYERSTATUS_Hardcore ? 3U : 0) + (char)CreateGameDifflevel + '1';
-          Storm::Source::SSTR::SStrCopy(szDifficultyAndDescription + 1, sGameCreatePacket.szGameDescription, 0x7fffffff);
-          nFlags = 0;
-          if (D2IniData_multiplayer->nDifficulty == 1) {
-            nFlags = 1;
-          }
-          if (D2IniData_multiplayer->nDifficulty == 2) {
-            nFlags = 2;
-          }
-          if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
-            nFlags |= 4;
-          }
-          if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
-            nFlags |= 8;
-          }
-
-          pNetworkUnknown->pfnSendStartAdvEx3(sGameCreatePacket.szGameName, sGameCreatePacket.szGamePassword, szDifficultyAndDescription, nFlags);
-          /* Please Wait */ pwszGameName = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
-          ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(pwszGameName, nullptr);
-          D2Win::Src::D2WinMain::MessagePump(OOGUTIL_EnterChatPumpCallback);
-          ChatDlg::FORMS_DestroyListEx();
-          pNetworkUnknown->pfnGetEnterChatResponseFlags((uint32_t*)szTempBuffer);
-          if (!*(uint32_t*)(char*)&szTempBuffer) {
-            /* A Game Already Exists With That Name */ pwszGameName = D2Lang::StrTable::strtable::GetLocaleString(0x1412);
-            ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(pwszGameName, nullptr);
-            return 1;
-          }
-        } else {
-          pwszGameName = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUIGameListMaxPlayersEditBox->sControl);
-          D2Lang::WideCharToUTF8(szTempBuffer, pwszGameName, 5);
-          nParsedValue = atoi(szTempBuffer);
-          Storm::Source::SReg::SRegSaveValue("Diablo II", "MAX_PLAYER", 0, nParsedValue);
-          Storm::Source::SReg::SRegSaveValue("Diablo II", "DIFF_LEVEL", 0, CreateGameDifflevel);
-          bCallResult = D2Win::Src::D2WinButton::D2WINBUTTON_IsPressed(gUIGameListLevelRestrictionCheckbox);
-          if (!bCallResult) {
-            nParsedValue = 0x29a;
-          } else {
-            pwszGameName = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUILevelRestrictionEditBox->sControl);
-            D2Lang::WideCharToUTF8(szTempBuffer, pwszGameName, 5);
-            nParsedValue = atoi(szTempBuffer);
-          }
-
-          Storm::Source::SReg::SRegSaveValue("Diablo II", "LVL_REST", 0, nParsedValue);
+      if (!D2MCPClient::McpConnect::HasPeerName()) {
+        BOOL bHardcore = D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore;
+        BOOL bExpansion = D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion;
+        if (bHardcore) {
+          D2IniData_multiplayer->eArenaFlags |= ARENAFLAG_Hardcore;
+        }
+        if (bExpansion) {
+          D2IniData_multiplayer->eArenaFlags |= ARENAFLAG_Expansion;
         }
 
-        pcScan = Fog::Src::Safesock::NET_GetLocalIp();
-        ChatDlg::OOGMENU_CreateGame(&sGameCreatePacket, pcScan);
-        bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
-        if (!bHasPeerName) {
-          pwszGameName = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
-          ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(pwszGameName, nullptr);
-          OOGUTIL_UpdateGameListFilter();
-          return 1;
+        szDifficultyAndDescription[0] = (bHardcore ? 3 : 0) + CreateGameDifflevel + '1';
+        Storm::Source::SSTR::SStrCopy(szDifficultyAndDescription + 1, sGameCreatePacket.szGameDescription, 0x7fffffff);
+        int nFlags = 0;
+        if (D2IniData_multiplayer->nDifficulty == 1) {
+          nFlags = 1;
+        }
+        if (D2IniData_multiplayer->nDifficulty == 2) {
+          nFlags |= 2;
+        }
+        if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
+          nFlags |= 4;
+        }
+        if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+          nFlags |= 8;
         }
 
-        gnMCPCreateGamePendingFlag = 0;
-        pwszGameName = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
-        ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(pwszGameName, (ChatDlgCallback)UIMENU_TitleClickCallback);
-        D2Win::Src::D2WinMain::MessagePump(OOG_PollMCPJoinD2GSPump);
+        pNetworkUnknown->pfnSendStartAdvEx3(sGameCreatePacket.szGameName, sGameCreatePacket.szGamePassword, szDifficultyAndDescription, nFlags);
+        /* Please Wait */ ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x147b), nullptr);
+        D2Win::Src::D2WinMain::MessagePump(OOGUTIL_EnterChatPumpCallback);
         ChatDlg::FORMS_DestroyListEx();
-        if (gnMCPCreateGamePendingFlag) {
-          ChatDlg::CHATDLG_CancelGameCreate();
-        }
-
-        OOGUTIL_UpdateGameListFilter();
-        bCallResult = D2MCPClient::McpConnect::getIsMPCJoinSuccesfull();
-        if (bCallResult) {
-          UIMENU_WaitInLine();
+        uint32_t dwResponseFlags;
+        pNetworkUnknown->pfnGetEnterChatResponseFlags(&dwResponseFlags);
+        if (!dwResponseFlags) {
+          /* A Game Already Exists With That Name */ ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x1412), nullptr);
           return 1;
         }
+      } else {
+        char szValue[5];
+        uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUIGameListMaxPlayersEditBox->sControl);
+        D2Lang::WideCharToUTF8(szValue, pwszValue, 5);
+        Storm::Source::SReg::SRegSaveValue("Diablo II", "MAX_PLAYER", 0, atoi(szValue));
+        Storm::Source::SReg::SRegSaveValue("Diablo II", "DIFF_LEVEL", 0, CreateGameDifflevel);
+        if (!D2Win::Src::D2WinButton::D2WINBUTTON_IsPressed(gUIGameListLevelRestrictionCheckbox)) {
+          Storm::Source::SReg::SRegSaveValue("Diablo II", "LVL_REST", 0, 0x29a);
+        } else {
+          pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUILevelRestrictionEditBox->sControl);
+          D2Lang::WideCharToUTF8(szValue, pwszValue, 5);
+          Storm::Source::SReg::SRegSaveValue("Diablo II", "LVL_REST", 0, atoi(szValue));
+        }
+      }
 
+      ChatDlg::OOGMENU_CreateGame(&sGameCreatePacket, Fog::Src::Safesock::NET_GetLocalIp());
+      if (!D2MCPClient::McpConnect::HasPeerName()) {
+        ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x147b), nullptr);
+        OOGUTIL_UpdateGameListFilter();
         return 1;
+      }
+
+      gnMCPCreateGamePendingFlag = 0;
+      ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x147b), (ChatDlgCallback)UIMENU_TitleClickCallback);
+      D2Win::Src::D2WinMain::MessagePump(OOG_PollMCPJoinD2GSPump);
+      ChatDlg::FORMS_DestroyListEx();
+      if (gnMCPCreateGamePendingFlag) {
+        ChatDlg::CHATDLG_CancelGameCreate();
+      }
+      OOGUTIL_UpdateGameListFilter();
+      if (D2MCPClient::McpConnect::getIsMPCJoinSuccesfull()) {
+        UIMENU_WaitInLine();
       }
     }
 
-    return 0;
+    return 1;
 }
 
 // Opens the editable profile dialog for the logged-in account (D2IniData_multiplayer->szLastBnetAccount). CHATDLG_ReadUserProfile reads the current sex, location and description; on success the edit forms are created (gnProfileDialogMode = 2) with edit limits 8, 40 and 200, focus goes to the sex box (all empty) or the description box, and OOGUTIL_SetProfileUser records szCharacterName and the hardcore/expansion flags. OOGUTIL_OnPressProfileOK writes the edits back.

@@ -1614,6 +1614,7 @@ void __fastcall D2GFX_DrawTileSimple(uint8_t * pbSrcBase, uint8_t * pbDstBase, u
 void __fastcall D2GFX_DrawTileAdvanced(uint8_t * pbSrcBase, uint8_t * pbDstBase, int32_t nLightAccumX, int32_t nLightStepX, int32_t nLightAccumY, int32_t nLightStepY) {
     int nDstRowOffset;
     uint8_t* pbLightBufPixel;
+    uint8_t* pbDstRow = pbDstBase;
     int iRowOffset = 0;
     do {
       uint8_t* pbSrcPixel;
@@ -1622,48 +1623,48 @@ void __fastcall D2GFX_DrawTileAdvanced(uint8_t * pbSrcBase, uint8_t * pbDstBase,
       pbSrcPixel = pbSrcBase + gaGroundTileSrcPointers[iRowOffset];
       switch ((uint32_t)gaGroundTileRowWidths[iRowOffset]) {
         case 0x20:
-          pbDstBase[nDstRowOffset + 0x1f] = gaPaletteColorLUT[pbLightBufPixel[0x1f]][pbSrcPixel[0x1f]];
-        pbDstBase[nDstRowOffset + 0x1e] = gaPaletteColorLUT[pbLightBufPixel[0x1e]][pbSrcPixel[0x1e]];
-        pbDstBase[nDstRowOffset + 0x1d] = gaPaletteColorLUT[pbLightBufPixel[0x1d]][pbSrcPixel[0x1d]];
-        pbDstBase[nDstRowOffset + 0x1c] = gaPaletteColorLUT[pbLightBufPixel[0x1c]][pbSrcPixel[0x1c]];
+          pbDstRow[nDstRowOffset + 0x1f] = gaPaletteColorLUT[pbLightBufPixel[0x1f]][pbSrcPixel[0x1f]];
+        pbDstRow[nDstRowOffset + 0x1e] = gaPaletteColorLUT[pbLightBufPixel[0x1e]][pbSrcPixel[0x1e]];
+        pbDstRow[nDstRowOffset + 0x1d] = gaPaletteColorLUT[pbLightBufPixel[0x1d]][pbSrcPixel[0x1d]];
+        pbDstRow[nDstRowOffset + 0x1c] = gaPaletteColorLUT[pbLightBufPixel[0x1c]][pbSrcPixel[0x1c]];
         case 0x1c:
-          pbDstBase[nDstRowOffset + 0x1b] = gaPaletteColorLUT[pbLightBufPixel[0x1b]][pbSrcPixel[0x1b]];
-        pbDstBase[nDstRowOffset + 0x1a] = gaPaletteColorLUT[pbLightBufPixel[0x1a]][pbSrcPixel[0x1a]];
-        pbDstBase[nDstRowOffset + 0x19] = gaPaletteColorLUT[pbLightBufPixel[0x19]][pbSrcPixel[0x19]];
-        pbDstBase[nDstRowOffset + 0x18] = gaPaletteColorLUT[pbLightBufPixel[0x18]][pbSrcPixel[0x18]];
+          pbDstRow[nDstRowOffset + 0x1b] = gaPaletteColorLUT[pbLightBufPixel[0x1b]][pbSrcPixel[0x1b]];
+        pbDstRow[nDstRowOffset + 0x1a] = gaPaletteColorLUT[pbLightBufPixel[0x1a]][pbSrcPixel[0x1a]];
+        pbDstRow[nDstRowOffset + 0x19] = gaPaletteColorLUT[pbLightBufPixel[0x19]][pbSrcPixel[0x19]];
+        pbDstRow[nDstRowOffset + 0x18] = gaPaletteColorLUT[pbLightBufPixel[0x18]][pbSrcPixel[0x18]];
         case 0x18:
-          pbDstBase[nDstRowOffset + 0x17] = gaPaletteColorLUT[pbLightBufPixel[0x17]][pbSrcPixel[0x17]];
-        pbDstBase[nDstRowOffset + 0x16] = gaPaletteColorLUT[pbLightBufPixel[0x16]][pbSrcPixel[0x16]];
-        pbDstBase[nDstRowOffset + 0x15] = gaPaletteColorLUT[pbLightBufPixel[0x15]][pbSrcPixel[0x15]];
-        pbDstBase[nDstRowOffset + 0x14] = gaPaletteColorLUT[pbLightBufPixel[0x14]][pbSrcPixel[0x14]];
+          pbDstRow[nDstRowOffset + 0x17] = gaPaletteColorLUT[pbLightBufPixel[0x17]][pbSrcPixel[0x17]];
+        pbDstRow[nDstRowOffset + 0x16] = gaPaletteColorLUT[pbLightBufPixel[0x16]][pbSrcPixel[0x16]];
+        pbDstRow[nDstRowOffset + 0x15] = gaPaletteColorLUT[pbLightBufPixel[0x15]][pbSrcPixel[0x15]];
+        pbDstRow[nDstRowOffset + 0x14] = gaPaletteColorLUT[pbLightBufPixel[0x14]][pbSrcPixel[0x14]];
         case 0x14:
-          pbDstBase[nDstRowOffset + 0x13] = gaPaletteColorLUT[pbLightBufPixel[0x13]][pbSrcPixel[0x13]];
-        pbDstBase[nDstRowOffset + 0x12] = gaPaletteColorLUT[pbLightBufPixel[0x12]][pbSrcPixel[0x12]];
-        pbDstBase[nDstRowOffset + 0x11] = gaPaletteColorLUT[pbLightBufPixel[0x11]][pbSrcPixel[0x11]];
-        pbDstBase[nDstRowOffset + 0x10] = gaPaletteColorLUT[pbLightBufPixel[0x10]][pbSrcPixel[0x10]];
+          pbDstRow[nDstRowOffset + 0x13] = gaPaletteColorLUT[pbLightBufPixel[0x13]][pbSrcPixel[0x13]];
+        pbDstRow[nDstRowOffset + 0x12] = gaPaletteColorLUT[pbLightBufPixel[0x12]][pbSrcPixel[0x12]];
+        pbDstRow[nDstRowOffset + 0x11] = gaPaletteColorLUT[pbLightBufPixel[0x11]][pbSrcPixel[0x11]];
+        pbDstRow[nDstRowOffset + 0x10] = gaPaletteColorLUT[pbLightBufPixel[0x10]][pbSrcPixel[0x10]];
         case 0x10:
-          pbDstBase[nDstRowOffset + 0xf] = gaPaletteColorLUT[pbLightBufPixel[0xf]][pbSrcPixel[0xf]];
-        pbDstBase[nDstRowOffset + 0xe] = gaPaletteColorLUT[pbLightBufPixel[0xe]][pbSrcPixel[0xe]];
-        pbDstBase[nDstRowOffset + 0xd] = gaPaletteColorLUT[pbLightBufPixel[0xd]][pbSrcPixel[0xd]];
-        pbDstBase[nDstRowOffset + 0xc] = gaPaletteColorLUT[pbLightBufPixel[0xc]][pbSrcPixel[0xc]];
+          pbDstRow[nDstRowOffset + 0xf] = gaPaletteColorLUT[pbLightBufPixel[0xf]][pbSrcPixel[0xf]];
+        pbDstRow[nDstRowOffset + 0xe] = gaPaletteColorLUT[pbLightBufPixel[0xe]][pbSrcPixel[0xe]];
+        pbDstRow[nDstRowOffset + 0xd] = gaPaletteColorLUT[pbLightBufPixel[0xd]][pbSrcPixel[0xd]];
+        pbDstRow[nDstRowOffset + 0xc] = gaPaletteColorLUT[pbLightBufPixel[0xc]][pbSrcPixel[0xc]];
         case 0xc:
-          pbDstBase[nDstRowOffset + 0xb] = gaPaletteColorLUT[pbLightBufPixel[0xb]][pbSrcPixel[0xb]];
-        pbDstBase[nDstRowOffset + 10] = gaPaletteColorLUT[pbLightBufPixel[10]][pbSrcPixel[10]];
-        pbDstBase[nDstRowOffset + 9] = gaPaletteColorLUT[pbLightBufPixel[9]][pbSrcPixel[9]];
-        pbDstBase[nDstRowOffset + 8] = gaPaletteColorLUT[pbLightBufPixel[8]][pbSrcPixel[8]];
+          pbDstRow[nDstRowOffset + 0xb] = gaPaletteColorLUT[pbLightBufPixel[0xb]][pbSrcPixel[0xb]];
+        pbDstRow[nDstRowOffset + 10] = gaPaletteColorLUT[pbLightBufPixel[10]][pbSrcPixel[10]];
+        pbDstRow[nDstRowOffset + 9] = gaPaletteColorLUT[pbLightBufPixel[9]][pbSrcPixel[9]];
+        pbDstRow[nDstRowOffset + 8] = gaPaletteColorLUT[pbLightBufPixel[8]][pbSrcPixel[8]];
         case 8:
-          pbDstBase[nDstRowOffset + 7] = gaPaletteColorLUT[pbLightBufPixel[7]][pbSrcPixel[7]];
-        pbDstBase[nDstRowOffset + 6] = gaPaletteColorLUT[pbLightBufPixel[6]][pbSrcPixel[6]];
-        pbDstBase[nDstRowOffset + 5] = gaPaletteColorLUT[pbLightBufPixel[5]][pbSrcPixel[5]];
-        pbDstBase[nDstRowOffset + 4] = gaPaletteColorLUT[pbLightBufPixel[4]][pbSrcPixel[4]];
+          pbDstRow[nDstRowOffset + 7] = gaPaletteColorLUT[pbLightBufPixel[7]][pbSrcPixel[7]];
+        pbDstRow[nDstRowOffset + 6] = gaPaletteColorLUT[pbLightBufPixel[6]][pbSrcPixel[6]];
+        pbDstRow[nDstRowOffset + 5] = gaPaletteColorLUT[pbLightBufPixel[5]][pbSrcPixel[5]];
+        pbDstRow[nDstRowOffset + 4] = gaPaletteColorLUT[pbLightBufPixel[4]][pbSrcPixel[4]];
         case 4:
-          pbDstBase[nDstRowOffset + 3] = gaPaletteColorLUT[pbLightBufPixel[3]][pbSrcPixel[3]];
-        pbDstBase[nDstRowOffset + 2] = gaPaletteColorLUT[pbLightBufPixel[2]][pbSrcPixel[2]];
-        pbDstBase[nDstRowOffset + 1] = gaPaletteColorLUT[pbLightBufPixel[1]][pbSrcPixel[1]];
-        pbDstBase[nDstRowOffset] = gaPaletteColorLUT[*pbLightBufPixel][*pbSrcPixel];
+          pbDstRow[nDstRowOffset + 3] = gaPaletteColorLUT[pbLightBufPixel[3]][pbSrcPixel[3]];
+        pbDstRow[nDstRowOffset + 2] = gaPaletteColorLUT[pbLightBufPixel[2]][pbSrcPixel[2]];
+        pbDstRow[nDstRowOffset + 1] = gaPaletteColorLUT[pbLightBufPixel[1]][pbSrcPixel[1]];
+        pbDstRow[nDstRowOffset] = gaPaletteColorLUT[*pbLightBufPixel][*pbSrcPixel];
       }
 
-      pbDstBase += gRenderBufferPitch;
+      pbDstRow += gRenderBufferPitch;
       nLightAccumX += nLightStepX;
       nLightAccumY += nLightStepY;
       iRowOffset++;

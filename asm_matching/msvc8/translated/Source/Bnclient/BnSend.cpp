@@ -1621,20 +1621,27 @@ char __stdcall BNCLIENT_GetProtocolVersionChar() {
     return 'G';
 }
 
-// 1.14d mac: 00050692
-BOOL __stdcall BNCLIENT_IsSocketConnected() {
+// Bnclient was built against winsock.h, whose FD_SET appends while the set has room. The
+// winsock2.h macro scans for a duplicate first, which the original never does.
+#define BNCLIENT_FD_SET(fd, set) do { if (((fd_set*)(set))->fd_count < FD_SETSIZE) ((fd_set*)(set))->fd_array[((fd_set*)(set))->fd_count++] = (fd); } while (0)
+
+// The original expands this in NET_SID_CLIENT_LogonSequence; the export calls it too.
+static inline BOOL BNCLIENT_IsSocketConnectedInline() {
     intptr_t nSIDState[2];
     _net_sid::SID_GetState(nSIDState);
     BOOL nReadyFlag = _net_sid::SID_GetReadyFlag();
     if (!nReadyFlag && !nSIDState[0]) {
-      D2NetDataStrc* pSocketData;
-      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ pSocketData = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0); // steer-ok: winbase.h InterlockedCompareExchangePointer
+      D2NetDataStrc* pSocketData = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0); // steer-ok: winbase.h InterlockedCompareExchangePointer
       if (pSocketData) {
         return 1;
       }
     }
-
     return 0;
+}
+
+// 1.14d mac: 00050692
+BOOL __stdcall BNCLIENT_IsSocketConnected() {
+    return BNCLIENT_IsSocketConnectedInline();
 }
 
 // 1.14d mac: 000512d4
@@ -1705,8 +1712,8 @@ BOOL __stdcall NET_SID_CLIENT_LogonSequence(char * szServerList) {
         for (int i = 0; i < nCandidateCount; ++i) {
           if (aCandidates[i].pNetData) {
             SOCKET hSocket = aCandidates[i].pNetData->hSocket;
-            FD_SET(hSocket, &fdWriteSet);
-            FD_SET(hSocket, &fdExceptSet);
+            BNCLIENT_FD_SET(hSocket, &fdWriteSet);
+            BNCLIENT_FD_SET(hSocket, &fdExceptSet);
             ++nActive;
           }
         }
@@ -1765,7 +1772,7 @@ BOOL __stdcall NET_SID_CLIENT_LogonSequence(char * szServerList) {
     }
 
     gbBNetSocketConnected = 1;
-    if (!BNCLIENT_IsSocketConnected()) {
+    if (!BNCLIENT_IsSocketConnectedInline()) {
       Debug::DEBUG_Trace("  Error, not connected.");
       return 0;
     }
@@ -1789,7 +1796,7 @@ BOOL __stdcall NET_SID_CLIENT_LogonSequence(char * szServerList) {
 
     _net_sid::NET_SID_CLIENT_ResetRequireResponse(0x50);
     _net_sid::NET_SID_CLIENT_Send_0x50_AuthInfo();
-    if (!_net_sid::NET_SID_CLIENT_WaitForPacketId(0x50) && !BNCLIENT_IsSocketConnected()) {
+    if (!_net_sid::NET_SID_CLIENT_WaitForPacketId(0x50) && !BNCLIENT_IsSocketConnectedInline()) {
       Fog::Src::Safesock::Free(pWinner);
       InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, pWinner); // steer-ok: winbase.h InterlockedCompareExchangePointer
       return 0;
