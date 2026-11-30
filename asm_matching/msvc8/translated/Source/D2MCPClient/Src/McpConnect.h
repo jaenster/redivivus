@@ -188,7 +188,7 @@ BOOL __fastcall NET_MCP_CLIENT_Incoming0x18(char * pBytes, uint32_t nSize);
 BOOL __fastcall NET_MCP_CLIENT_Incoming0x0B(char * pBytes, uint32_t nSize);
 BOOL __fastcall NET_MCP_CLIENT_Incoming0x0C(char * pBytes, uint32_t nSize);
 // Handles incoming MCP packet 0x0E. Parses the null-terminated string starting at offset 1 of the packet data and forwards it with its computed length.
-bool __fastcall NET_MCP_CLIENT_Incoming0x0E(char * pBytes, uint32_t nSize);
+BOOL __fastcall NET_MCP_CLIENT_Incoming0x0E(char * pBytes, uint32_t nSize);
 BOOL __fastcall NET_MCP_CLIENT_Incoming0x0D(char * pBytes, uint32_t nSize);
 BOOL __fastcall NET_MCP_CLIENT_Incoming0x0F(char * pBytes, uint32_t nSize);
 BOOL __fastcall NET_MCP_CLIENT_Incoming0x10(char * pBytes, uint32_t nSize);

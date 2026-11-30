@@ -20,16 +20,8 @@ namespace Fog::Src::D2Net {
 
 // 1.14d mac: 002ecd97
 void __stdcall NET_SERVER_SentPacketLog_Clear() {
-    int nCopyCount;
     gaServerSentPacketByteCounts[0] = 0;
-    uint32_t* pSrc = (uint32_t*)gaServerSentPacketByteCounts;
-    uint32_t* pDst = (uint32_t*)(gaServerSentPacketByteCounts + 1);
-    for (nCopyCount = 0x1fe; nCopyCount; nCopyCount--) {
-      *pDst = *pSrc;
-      pSrc++;
-      pDst++;
-    }
-
+    memcpy(&gaServerSentPacketByteCounts[1], &gaServerSentPacketByteCounts[0], sizeof(gaServerSentPacketByteCounts) - sizeof(gaServerSentPacketByteCounts[0]));
     gnSentPacketRawBytes = 0;
     gnSentPacketWireBytes = 0;
     gnSentPacketHeaderBytes = 0;

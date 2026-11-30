@@ -1662,8 +1662,8 @@ int __stdcall CHARSEL_CreateCharEntry(uint16_t * wszCharName, uint16_t * wszComm
     return 1;
 }
 
-// 1.14d mac: 002c0bdd
-void __stdcall CHARSEL_AddCreateNewEntry() {
+// CHARSEL_ParseRealmCharList expands both entry builders inline.
+static inline void CHARSEL_AddCreateNewEntryInline() {
     uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x1419);
     uint16_t wCommandStrId = 0x141b;
     if (MainMenus::OogCurrentCharSelectionMode != CHAR_SELECTION_BNET) {
@@ -1675,12 +1675,21 @@ void __stdcall CHARSEL_AddCreateNewEntry() {
     CHARSEL_CreateCharEntry(pwszTitle, pwszCommandString, 1, '\f');
 }
 
-void __stdcall CHARSEL_AddRetrievingEntry() {
+static inline void CHARSEL_AddRetrievingEntryInline() {
     uint16_t wszEmptyCommand[2];
     uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x2b3b);
     wszEmptyCommand[0] = 0;
     gnCharSelLoadingEntryIndex = TotalCurrentChars;
     CHARSEL_CreateCharEntry(pwszTitle, wszEmptyCommand, 2, '\x12');
+}
+
+// 1.14d mac: 002c0bdd
+void __stdcall CHARSEL_AddCreateNewEntry() {
+    CHARSEL_AddCreateNewEntryInline();
+}
+
+void __stdcall CHARSEL_AddRetrievingEntry() {
+    CHARSEL_AddRetrievingEntryInline();
 }
 
 // @sourcefile .\Src\CharSel.cpp
@@ -1840,68 +1849,49 @@ BOOL __stdcall CHARSEL_HandleCharListClick(D2ControlMsg * pControlMsg) {
 
 // 1.14d mac: 002c0a8a
 void __stdcall CHARSEL_ParseRealmCharList(char * szRealmName, char * szText, int32_t bShouldCache) {
-    char cVar1;
-    uint16_t* pwszHeader;
-    char* pSaveDataCursor;
-    uint32_t dwCharFlags;
-    uint32_t* szCharacterName;
-    uint32_t dwScanByte;
-    char* pRecordHeader = szText;
-    uint32_t nCharCount = (uint32_t)*(uint16_t*)(szText + 7);
     char byRecordType = *szText;
-    char* aSaveData = szText + 9;
-    BOOL bIsExpansion = Fog::D2CheckExpansionGame();
-    if (!bIsExpansion) {
-      uint16_t* pwszSubHeader;
-      pwszHeader = D2Lang::StrTable::strtable::GetLocaleString(0x1419);
-      pwszSubHeader = D2Lang::StrTable::strtable::GetLocaleString(MainMenus::OogCurrentCharSelectionMode != CHAR_SELECTION_BNET ? 0x141a : 0x141b);
-      gnCharSelLoadMoreEntryIndex = TotalCurrentChars;
-      CHARSEL_CreateCharEntry(pwszHeader, pwszSubHeader, 1, '\f');
+    char* pCursor = szText + 9;
+    uint32_t nCharCount = *(uint16_t*)(szText + 7);
+    if (!Fog::D2CheckExpansionGame()) {
+      CHARSEL_AddCreateNewEntryInline();
     }
 
-    uint32_t nRemaining = (uint32_t)*(uint16_t*)(pRecordHeader + 3);
-    if (nCharCount < *(uint16_t*)(pRecordHeader + 3)) {
-      nRemaining = nCharCount;
+    uint32_t nEntryCount = *(uint16_t*)(szText + 3);
+    if (nCharCount < nEntryCount) {
+      nEntryCount = nCharCount;
     }
 
-    for (; nRemaining > 0; nRemaining--) {
-      dwCharFlags = 0;
-      szCharacterName = (uint32_t*)aSaveData;
+    for (uint32_t i = 0; i < nEntryCount; i++) {
+      uint32_t dwCharFlags = 0;
       if (byRecordType == '\x19') {
-        dwCharFlags = *(uint32_t*)aSaveData;
-        aSaveData += 4;
-        szCharacterName = (uint32_t*)aSaveData;
+        dwCharFlags = *(uint32_t*)pCursor;
+        pCursor += 4;
       }
 
-      do {
-        dwScanByte = *(uint32_t*)aSaveData;
-        aSaveData++;
-        pSaveDataCursor = aSaveData;
-      } while ((char)dwScanByte != '\0');
-
-      pSaveDataCursor = pSaveDataCursor + strlen(pSaveDataCursor) + 1;
-      bIsExpansion = SAVEFILE_ParseSaveData(szRealmName, (char*)szCharacterName, aSaveData, dwCharFlags, d2_bits_as<FILETIME>(0x0));
-      if (!bIsExpansion) {
+      char* szCharacterName = pCursor;
+      pCursor += strlen(pCursor) + 1;
+      char* aSaveData = pCursor;
+      pCursor += strlen(pCursor) + 1;
+      FILETIME ftLastWriteTime;
+      ftLastWriteTime.dwLowDateTime = 0;
+      ftLastWriteTime.dwHighDateTime = 0;
+      if (!SAVEFILE_ParseSaveData(szRealmName, szCharacterName, aSaveData, dwCharFlags, ftLastWriteTime)) {
         nCharCount--;
         CHARSEL_FreeCachedRealmData();
         bShouldCache = 0;
       }
-
-      aSaveData = pSaveDataCursor;
-      pRecordHeader = szText;
     }
 
     if (bShouldCache) {
-      CHARSEL_CacheRealmData(szRealmName, pRecordHeader, (uint32_t)((intptr_t)aSaveData - (intptr_t)pRecordHeader));
+      CHARSEL_CacheRealmData(szRealmName, szText, (uint32_t)(pCursor - szText));
     }
-    if (nCharCount >= *(uint16_t*)(pRecordHeader + 1)) {
+
+    if (nCharCount >= *(uint16_t*)(szText + 1)) {
       gnCharSelLoadedCharCount = 1;
     }
-    if (*(uint16_t*)(pRecordHeader + 3) > *(uint16_t*)(pRecordHeader + 7)) {
-      pwszHeader = D2Lang::StrTable::strtable::GetLocaleString(0x2b3b);
-      szText = (char*)((uintptr_t)szText & -65536);
-      gnCharSelLoadingEntryIndex = TotalCurrentChars;
-      CHARSEL_CreateCharEntry(pwszHeader, (uint16_t*)&szText, 2, '\x12');
+
+    if (*(uint16_t*)(szText + 3) > *(uint16_t*)(szText + 7)) {
+      CHARSEL_AddRetrievingEntryInline();
     }
 
     CHARSEL_UpdateSelectedCharDisplay();

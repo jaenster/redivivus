@@ -144,7 +144,7 @@ export interface NS_Bnclient_BnSend<T extends Tier> {
     readonly "BNNEWS_AllocateNewsEntry": EngineFunction<(this: void, pNewsTable: P<T, "uint32_t"> | undefined) => number>;
     readonly "BNNEWS_ClearNewsTable": EngineFunction<(this: void, pNewsTable: P<T, "D2BnNewsTableStrc"> | undefined) => void>;
     readonly "BNNEWS_DecodeCDKey26Char": EngineFunction<(this: void, szCDKey: P<T, "char"> | undefined, pOutValue1: P<T, "uint32_t"> | undefined, pOutValue2: P<T, "uint32_t"> | undefined, pOutValue3: P<T, "uint16_t"> | undefined) => number>;
-    readonly "BNNEWS_DecodeCDKeys": EngineFunction<(this: void) => void>;
+    readonly "BNNEWS_DecodeCDKeys": EngineFunction<(this: void) => number>;
     readonly "BNNEWS_DestroyNewsTable": EngineFunction<(this: void, pNewsTable: P<T, "D2BnNewsTableStrc"> | undefined, bFreeMemory: number) => P<T, "void"> | undefined>;
     readonly "BNNEWS_EnsureCapacity": EngineFunction<(this: void, pNewsTable: P<T, "D2BnNewsTableStrc"> | undefined, dwAdditionalCount: number) => void>;
     readonly "BNNEWS_EnsureCapacityWithGrowth": EngineFunction<(this: void, pNewsTable: P<T, "uint32_t"> | undefined, dwAdditionalCount: number, bGrow: number) => void>;
@@ -13132,7 +13132,7 @@ export interface NS_D2Launch_MainMenus<T extends Tier> {
     readonly "MAINMENU_FreeRealmList": EngineFunction<(this: void) => number>;
     readonly "MAINMENU_GetFlagBits8To12": EngineFunction<(this: void, dwFlags: number) => number>;
     readonly "MAINMENU_GetGlobalValue2": EngineFunction<(this: void) => number>;
-    readonly "MAINMENU_GetLocalizedFilePath": EngineFunction<(this: void, szPathFormat: P<T, "char"> | undefined, szOutPath: P<T, "char"> | undefined, szResolution: P<T, "char"> | undefined) => void>;
+    readonly "MAINMENU_GetLocalizedFilePath": EngineFunction<(this: void, szOutPath: P<T, "char"> | undefined, szPathFormat: P<T, "char"> | undefined, szResolution: P<T, "char"> | undefined) => void>;
     readonly "MAINMENU_GetMainMenuUIActive": EngineFunction<(this: void) => number>;
     readonly "MAINMENU_GetRealmCount": EngineFunction<(this: void) => number>;
     readonly "MAINMENU_GetRealmDescription": EngineFunction<(this: void, nIndex: number) => P<T, "char"> | undefined>;
@@ -13362,7 +13362,7 @@ export interface NS_D2MCPClient_McpConnect<T extends Tier> {
     readonly "NET_MCP_CLIENT_Incoming0x0B": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "NET_MCP_CLIENT_Incoming0x0C": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "NET_MCP_CLIENT_Incoming0x0D": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
-    readonly "NET_MCP_CLIENT_Incoming0x0E": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => boolean>;
+    readonly "NET_MCP_CLIENT_Incoming0x0E": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "NET_MCP_CLIENT_Incoming0x0F": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "NET_MCP_CLIENT_Incoming0x10": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "NET_MCP_CLIENT_Incoming0x11": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;

@@ -5160,50 +5160,36 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
 // @sourcefile .\SOURCE\SFILE.CPP
 // 1.14d mac: 00013c35
 uint32_t __stdcall SFileLoadFileEx2(D2ArchiveStrc * pArchive, char * pFileHandle, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nExtraPadBytes, uint32_t nSearchScope, LPOVERLAPPED nReadCtx, int nReadFlags) {
-    uint8_t* pAllocBuffer;
-    int nOpenFileResult;
-    uint32_t nPadBytes;
-    char* pFileName = pFileHandle;
-    if (ppOutBuffer) {
-      DWORD nFileSize;
-      *ppOutBuffer = 0;
-      if (pFileHandle) {
-        if (pdwOutSize) {
-          *pdwOutSize = 0;
-        }
-
-        pFileHandle = 0;
-        nOpenFileResult = SFileOpenFileEx(pArchive, pFileName, nSearchScope, (void**)&pFileHandle);
-        if (nOpenFileResult) {
-          nFileSize = SFileGetFileSize((D2MPQFileStrc*)pFileHandle, (LPDWORD)0x0);
-          nPadBytes = nExtraPadBytes;
-          pAllocBuffer = (uint8_t*)SMem::SMemAlloc(nFileSize + nExtraPadBytes, ".\\SOURCE\\SFILE.CPP", 0xfea, 0);
-          nOpenFileResult = SFileReadFileEx2((D2MPQFileStrc*)pFileHandle, pAllocBuffer, nFileSize, nullptr, nReadCtx, nReadFlags, nullptr);
-          if (nOpenFileResult) {
-            if (nPadBytes) {
-              SMem::SMemZero(pAllocBuffer + nFileSize, nPadBytes);
-            }
-
-            *ppOutBuffer = pAllocBuffer;
-            if (pdwOutSize) {
-              *pdwOutSize = nFileSize;
-            }
-          } else {
-            if (pAllocBuffer) {
-              SMem::SMemFree(pAllocBuffer, ".\\SOURCE\\SFILE.CPP", 0x1000, 0);
-            }
-          }
-        }
-        if (pFileHandle) {
-          SFileCloseFile((D2MPQFileStrc*)pFileHandle);
-        }
-
-        return (uint32_t)(*ppOutBuffer != 0);
-      }
+    D2_CHECKS_BEGIN;
+    D2_CHECK(pFileHandle);
+    D2_CHECK_BLANK(ppOutBuffer, *ppOutBuffer = 0);
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    if (pdwOutSize) {
+      *pdwOutSize = 0;
     }
 
-    SErr::SErrSetLastError(0x57);
-    return 0;
+    uint8_t* pAllocBuffer = 0;
+    void* hFile = 0;
+    if (SFileOpenFileEx(pArchive, pFileHandle, nSearchScope, &hFile)) {
+      DWORD nFileSize = SFileGetFileSize((D2MPQFileStrc*)hFile, nullptr);
+      pAllocBuffer = (uint8_t*)SMem::SMemAlloc(nFileSize + nExtraPadBytes, ".\\SOURCE\\SFILE.CPP", 0xfea, 0);
+      if (SFileReadFileEx2((D2MPQFileStrc*)hFile, pAllocBuffer, nFileSize, nullptr, nReadCtx, nReadFlags, nullptr)) {
+        if (nExtraPadBytes) {
+          SMem::SMemZero(pAllocBuffer + nFileSize, nExtraPadBytes);
+        }
+        *ppOutBuffer = pAllocBuffer;
+        if (pdwOutSize) {
+          *pdwOutSize = nFileSize;
+        }
+      } else if (pAllocBuffer) {
+        SMem::SMemFree(pAllocBuffer, ".\\SOURCE\\SFILE.CPP", 0x1000, 0);
+      }
+    }
+    if (hFile) {
+      SFileCloseFile((D2MPQFileStrc*)hFile);
+    }
+
+    return *ppOutBuffer != 0;
 }
 
 // @blizzard SFileReadFile (SFILE.CPP)
@@ -5335,6 +5321,15 @@ static uint32_t SFILE_FindChunk(int32_t nChunkId, D2MPQFileStrc * pMPQFile, int 
 // Open wave file as audio stream from MPQ archive. Parses RIFF/WAVE headers, allocates audio buffer, initializes DirectSound stream with frequency/channels settings. Starts async IO thread. Returns 1 on success, 0 on failure.
 // @sourcefile .\SOURCE\SFILE.CPP
 // 1.14d mac: 00012465
+// The start of a RIFF WAVE file; SFileDdaBeginEx reads only the RIFF part.
+struct SFileWaveRiffHeader {
+    uint32_t dwRiffTag;
+    uint32_t dwRiffSize;
+    uint32_t dwWaveTag;
+    uint32_t dwChunkTag;
+    uint32_t dwChunkSize;
+};
+
 BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, uint32_t dwFlags, uint32_t dwInitialPos, int32_t lVolume, int32_t lPan, IDirectSoundBuffer * lpDSB) {
     D2_CHECKS_BEGIN;
     D2_CHECK(dwBufferBytes);
@@ -5382,8 +5377,8 @@ BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, ui
     }
 
     SFileSetFilePointer(hFile, 0, nullptr, 0);
-    uint32_t aRiffHeader[3];
-    if (SFileReadFileEx2(hFile, aRiffHeader, sizeof(aRiffHeader), nullptr, nullptr, 0, nullptr) && aRiffHeader[0] == 0x46464952 && aRiffHeader[2] == 0x45564157) {
+    SFileWaveRiffHeader sRiffHeader;
+    if (SFileReadFileEx2(hFile, &sRiffHeader, offsetof(SFileWaveRiffHeader, dwChunkTag), nullptr, nullptr, 0, nullptr) && sRiffHeader.dwRiffTag == 0x46464952 && sRiffHeader.dwWaveTag == 0x45564157) {
       int anChunkInfo[2] = {0, 0};
       if (SFILE_FindChunk(0x20746d66, hFile, anChunkInfo) && (uint32_t)anChunkInfo[0] >= sizeof(PCMWAVEFORMAT)) {
         WAVEFORMATEX sWaveFormat;
@@ -5402,65 +5397,67 @@ BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, ui
           sWaveFormat.nBlockAlign = sFmtChunk.wf.nBlockAlign;
           sWaveFormat.wBitsPerSample = sFmtChunk.wBitsPerSample;
           sWaveFormat.cbSize = 0;
+          if (!SFILE_FindChunk(0x61746164, hFile, anChunkInfo)) {
+            SErr::SErrSetLastError(0xd);
+            return 0;
+          }
         }
         {
-          if (SFILE_FindChunk(0x61746164, hFile, anChunkInfo)) {
-            if (dwInitialPos) {
-              dwInitialPos %= anChunkInfo[0];
-            }
-            uint32_t nStartPos = dwInitialPos;
-            BOOL bAllocatedStream = !lpDSB;
-            if (bAllocatedStream) {
-              DSBUFFERDESC sBufferDesc;
-              SMem::SMemZero(&sBufferDesc, sizeof(sBufferDesc));
-              sBufferDesc.dwSize = sizeof(sBufferDesc);
-              sBufferDesc.dwFlags = 0x80;
-              if (dwFlags & 0x20) {
-                sBufferDesc.dwFlags = 0xa0;
-              }
-              if (dwFlags & 0x40) {
-                sBufferDesc.dwFlags |= 0x40;
-              }
-              sBufferDesc.dwBufferBytes = dwBufferBytes;
-              sBufferDesc.lpwfxFormat = &sWaveFormat;
-              g_pDirectSound->CreateSoundBuffer(&sBufferDesc, (void**)&lpDSB, nullptr);
-              if (!lpDSB) {
-                return 0;
-              }
-            }
-            if (lVolume && lVolume != 0x7fffffff) {
-              lpDSB->SetVolume(lVolume);
-            }
-            if (lPan && lPan != 0x7fffffff) {
-              lpDSB->SetPan(lPan);
-            }
-
-            EnterCriticalSection(&lpCriticalSection_00779068);
-            D2StormAudioStreamRec* pAudioStreamRec = (D2StormAudioStreamRec*)SFILE_AllocFileRecord4((int**)&gSFileStreamRecordList, 2, 0, 0);
-            pAudioStreamRec->pMpqFile = pValidatedFile;
-            pAudioStreamRec->nBufferSize = dwBufferBytes;
-            pAudioStreamRec->dwAvgBytesPerSec = sWaveFormat.nAvgBytesPerSec;
-            pAudioStreamRec->nNoCleanupFlag = dwFlags >> 18 & 1;
-            pAudioStreamRec->nDataChunkOffset = anChunkInfo[1];
-            pAudioStreamRec->nDataChunkSize = anChunkInfo[0];
-            pAudioStreamRec->lVolume = lVolume;
-            pAudioStreamRec->lPan = lPan;
-            pAudioStreamRec->nStreamType = 0;
-            pAudioStreamRec->nInitialPos = nStartPos;
-            pAudioStreamRec->nCurrentPos = nStartPos;
-            pAudioStreamRec->nBytePos = nStartPos;
-            pAudioStreamRec->pStream = lpDSB;
-            pAudioStreamRec->bAllocatedStream = bAllocatedStream;
-            pAudioStreamRec->bIs16Bit = sWaveFormat.wBitsPerSample == 8 ? 0x80 : 0;
-            pAudioStreamRec->nRefCount = 1;
-            pValidatedFile->nRefCount++;
-            lpDSB->SetCurrentPosition(0);
-            pValidatedFile->bStreamActive = 1;
-            LeaveCriticalSection(&lpCriticalSection_00779068);
-            SFILE_CreateCdThread();
-            SetEvent(ghAsyncIOEvent);
-            return 1;
+          if (dwInitialPos) {
+            dwInitialPos %= anChunkInfo[0];
           }
+          uint32_t nStartPos = dwInitialPos;
+          BOOL bAllocatedStream = !lpDSB;
+          if (bAllocatedStream) {
+            DSBUFFERDESC sBufferDesc;
+            SMem::SMemZero(&sBufferDesc, sizeof(sBufferDesc));
+            sBufferDesc.dwSize = sizeof(sBufferDesc);
+            sBufferDesc.dwFlags = 0x80;
+            if (dwFlags & 0x20) {
+              sBufferDesc.dwFlags = 0xa0;
+            }
+            if (dwFlags & 0x40) {
+              sBufferDesc.dwFlags |= 0x40;
+            }
+            sBufferDesc.dwBufferBytes = dwBufferBytes;
+            sBufferDesc.lpwfxFormat = &sWaveFormat;
+            g_pDirectSound->CreateSoundBuffer(&sBufferDesc, (void**)&lpDSB, nullptr);
+            if (!lpDSB) {
+              return 0;
+            }
+          }
+          if (lVolume && lVolume != 0x7fffffff) {
+            lpDSB->SetVolume(lVolume);
+          }
+          if (lPan && lPan != 0x7fffffff) {
+            lpDSB->SetPan(lPan);
+          }
+
+          EnterCriticalSection(&lpCriticalSection_00779068);
+          D2StormAudioStreamRec* pAudioStreamRec = (D2StormAudioStreamRec*)SFILE_AllocFileRecord4((int**)&gSFileStreamRecordList, 2, 0, 0);
+          pAudioStreamRec->pMpqFile = pValidatedFile;
+          pAudioStreamRec->nBufferSize = dwBufferBytes;
+          pAudioStreamRec->dwAvgBytesPerSec = sWaveFormat.nAvgBytesPerSec;
+          pAudioStreamRec->nNoCleanupFlag = dwFlags >> 18 & 1;
+          pAudioStreamRec->nDataChunkOffset = anChunkInfo[1];
+          pAudioStreamRec->nDataChunkSize = anChunkInfo[0];
+          pAudioStreamRec->lVolume = lVolume;
+          pAudioStreamRec->lPan = lPan;
+          pAudioStreamRec->nStreamType = 0;
+          pAudioStreamRec->nInitialPos = nStartPos;
+          pAudioStreamRec->nCurrentPos = nStartPos;
+          pAudioStreamRec->nBytePos = nStartPos;
+          pAudioStreamRec->pStream = lpDSB;
+          pAudioStreamRec->bAllocatedStream = bAllocatedStream;
+          pAudioStreamRec->bIs16Bit = sWaveFormat.wBitsPerSample == 8 ? 0x80 : 0;
+          pAudioStreamRec->nRefCount = 1;
+          pValidatedFile->nRefCount++;
+          lpDSB->SetCurrentPosition(0);
+          pValidatedFile->bStreamActive = 1;
+          LeaveCriticalSection(&lpCriticalSection_00779068);
+          SFILE_CreateCdThread();
+          SetEvent(ghAsyncIOEvent);
+          return 1;
         }
       }
     }

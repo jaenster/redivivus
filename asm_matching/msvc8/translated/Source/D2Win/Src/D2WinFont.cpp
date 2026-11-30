@@ -813,25 +813,27 @@ void __fastcall D2WINFONT_DrawTextWithBackgroundRect(uint16_t * wszText, uint32_
 // Draws text with simple background rect (no padding). Clamps to screen bounds, draws solid rect exactly text width, renders text. Simpler variant of DrawTextWithBackgroundRect.
 // 1.14d mac: 0004876f
 void __fastcall D2WINFONT_DrawTextWithSimpleBackground(uint16_t * wszText, int32_t nX, int32_t nY, DWORD dwBackgroundColor, DRAWMODE eDrawMode, GLOBALPALLETE eGlobalPalette) {
-    int nScreenHeight[2];
     int nScreenWidth;
+    int nScreenHeight;
     int32_t nTextWidth = TEXT_CalculateTextWidth(wszText);
-    uint32_t nFontHeight = (uint32_t)gaFontCache[gnLastUsedFontId].pFontTableHeader->nLineHeight;
-    D2gfx::D2GFX::D2GFX_GetScreenSize(&nScreenWidth, nScreenHeight);
-    if (nTextWidth + nX > nScreenWidth) {
-      nX = nScreenWidth - nTextWidth;
+    uint32_t nFontHeight = gaFontCache[gnLastUsedFontId].pFontTableHeader->nLineHeight;
+    int nLeft = nX;
+    int nTop = nY + 2;
+    D2gfx::D2GFX::D2GFX_GetScreenSize(&nScreenWidth, &nScreenHeight);
+    if (nLeft + nTextWidth > nScreenWidth) {
+      nLeft = nScreenWidth - nTextWidth;
     }
 
-    int nYEnd = nY + 2;
-    if (nY + 2 > nScreenHeight[0] - 0x1f) {
-      nYEnd = nScreenHeight[0] - 0x1f;
-    }
-    if ((int)(nYEnd - nFontHeight) < 0) {
-      nYEnd *= 2;
+    if (nTop > nScreenHeight - 31) {
+      nTop = nScreenHeight - 31;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nX, nYEnd - nFontHeight, nX + nTextWidth, nYEnd, dwBackgroundColor, eDrawMode);
-    D2WINFONT_DrawWideString(wszText, nX, nYEnd - 2, nTextWidth, eGlobalPalette, 1);
+    if ((int)(nTop - nFontHeight) < 0) {
+      nTop *= 2;
+    }
+
+    D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nLeft, nTop - nFontHeight, nLeft + nTextWidth, nTop, dwBackgroundColor, eDrawMode);
+    D2WINFONT_DrawWideString(wszText, nLeft, nTop - 2, nTextWidth, eGlobalPalette, 1);
 }
 
 // 1.14d mac: 00048836
