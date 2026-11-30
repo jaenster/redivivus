@@ -458,6 +458,20 @@ static D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomExAndPickPreset(D2RoomExStrc *
     return pNewRoom;
 }
 
+// DRLGMAZE_AllocRoomAndPickPreset (00670e70) as its callers expand it; the original never calls 00670e70.
+static inline D2RoomExStrc * DRLGMAZE_AllocRoomAndPickPresetInline(eDrlgDirection eDirection, D2RoomExStrc * pSourceRoom, int bPickPresets) {
+    D2RoomExStrc* pNewRoom = AllocateRoomExInline(pSourceRoom, eDirection, bPickPresets);
+    if (pNewRoom) {
+      if (bPickPresets) {
+        DRLGMAZE_PickRoomPreset(pSourceRoom, 1);
+      }
+
+      DRLGMAZE_PickRoomPreset(pNewRoom, 1);
+    }
+
+    return pNewRoom;
+}
+
 // DRLGMAZE_AllocRoomAndPickPreset - Maze.cpp
 // Allocates a new RoomEx adjacent to the given room in the specified
 // direction by calling AllocateRoomEx. If allocation succeeds:
@@ -766,232 +780,70 @@ static void DRLGMAZE_PlaceAct5LavaPresets(D2DrlgLevelStrc * pLevel) {
 
 // DRLG maze generator for an Act 1 Catacombs level: subdivides the level's initial room into preset sub-rooms. With the stack flag bIsCatacombsLevel4 set it always carves 4 sub-rooms (final layout tag 0x122); otherwise it advances the level seed and uses its parity to pick a 2-room layout variant (tag 0x121 or 0x120). For each new room it allocates a D2RoomExStrc, copies SizeX/SizeY from pDrlgLevelData, calls ReplaceRoomWithNewRoom, and on success allocates shared nodes, picks room presets, and adds the room to the level (freeing it on failure). Marks the start room's RoomExData with the chosen layout tag and flags. Takes pLevel in ECX.
 void __thiscall DRLGMAZE_ExpandCatacombsLevel(D2DrlgLevelStrc * pLevel, int32_t bIsCatacombsLevel1) {
-    D2DrlgPresetRoomStrc* pDVar1;
-    D2RoomExStrc* pNewRoom;
-    int bReplaced;
-    D2DrlgPresetRoomStrc* pRoomData;
-    D2LvlMazeTxt* pLvlMazeTxt;
-    D2LvlMazeTxt* pRoomSizeData;
     D2RoomExStrc* pStartRoom = pLevel->pRoomExFirst;
+    D2DrlgPresetRoomStrc* pPreset;
     if (bIsCatacombsLevel1) {
-      int fReplaceResult;
-      pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pStartRoom->pLevel, 2);
-      pLvlMazeTxt = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-      pNewRoom->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
-      pNewRoom->sCoords.WorldSize.y = pLvlMazeTxt->SizeY;
-      fReplaceResult = DRLGMAZE_PlaceRoomAdjacent(1, pNewRoom, pStartRoom);
-      if (!fReplaceResult) {
-        DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
-      } else {
-        DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pStartRoom, pNewRoom, 1);
-        DRLGMAZE_PickRoomPresets(pNewRoom);
-        DrlgRoom::AddRoomExToLevel(pStartRoom->pLevel, pNewRoom);
-        DRLGMAZE_PickRoomPreset(pStartRoom, 1);
-        DRLGMAZE_PickRoomPreset(pNewRoom, 1);
-      }
-
-      pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pStartRoom->pLevel, 2);
-      pRoomSizeData = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-      pNewRoom->sCoords.WorldSize.x = pRoomSizeData->SizeX;
-      pNewRoom->sCoords.WorldSize.y = pRoomSizeData->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(2, pNewRoom, pStartRoom);
-      if (!bReplaced) {
-        DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
-      } else {
-        DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pStartRoom, pNewRoom, 2);
-        DRLGMAZE_PickRoomPresets(pNewRoom);
-        DrlgRoom::AddRoomExToLevel(pStartRoom->pLevel, pNewRoom);
-        DRLGMAZE_PickRoomPreset(pStartRoom, 1);
-        DRLGMAZE_PickRoomPreset(pNewRoom, 1);
-      }
-
-      pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pStartRoom->pLevel, 2);
-      pRoomSizeData = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-      pNewRoom->sCoords.WorldSize.x = pRoomSizeData->SizeX;
-      pNewRoom->sCoords.WorldSize.y = pRoomSizeData->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(3, pNewRoom, pStartRoom);
-      if (!bReplaced) {
-        DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
-      } else {
-        DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pStartRoom, pNewRoom, 3);
-        DRLGMAZE_PickRoomPresets(pNewRoom);
-        DrlgRoom::AddRoomExToLevel(pStartRoom->pLevel, pNewRoom);
-        DRLGMAZE_PickRoomPreset(pStartRoom, 1);
-        DRLGMAZE_PickRoomPreset(pNewRoom, 1);
-      }
-
-      pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pStartRoom->pLevel, 2);
-      pRoomSizeData = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-      pNewRoom->sCoords.WorldSize.x = pRoomSizeData->SizeX;
-      pNewRoom->sCoords.WorldSize.y = pRoomSizeData->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(0, pNewRoom, pStartRoom);
-      if (!bReplaced) {
-        DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
-        pDVar1 = pStartRoom->pRoomExData.pRoomExDataPreset;
-        pDVar1->nLevelPrest = 0x122;
-        pDVar1->nFlags |= 2;
-        pDVar1->nPickedFile = -1;
-        return;
-      }
-
-      DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pStartRoom, pNewRoom, 0);
-      DRLGMAZE_PickRoomPresets(pNewRoom);
-      DrlgRoom::AddRoomExToLevel(pStartRoom->pLevel, pNewRoom);
-      DRLGMAZE_PickRoomPreset(pStartRoom, 1);
-      DRLGMAZE_PickRoomPreset(pNewRoom, 1);
-      pDVar1 = pStartRoom->pRoomExData.pRoomExDataPreset;
-      pDVar1->nLevelPrest = 0x122;
-      pDVar1->nFlags |= 2;
-      pDVar1->nPickedFile = -1;
+      DRLGMAZE_AllocRoomAndPickPresetInline(1, pStartRoom, TRUE);
+      DRLGMAZE_AllocRoomAndPickPresetInline(2, pStartRoom, TRUE);
+      DRLGMAZE_AllocRoomAndPickPresetInline(3, pStartRoom, TRUE);
+      DRLGMAZE_AllocRoomAndPickPresetInline(0, pStartRoom, TRUE);
+      pPreset = pStartRoom->pRoomExData.pRoomExDataPreset;
+      pPreset->nLevelPrest = 0x122;
+      pPreset->nPickedFile = -1;
+      pPreset->nFlags |= 2;
       return;
     }
 
-    uint32_t sNewSeed = D2_SeedRoll(&pLevel->sSeed);
-    if (sNewSeed & 1) {
-      pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pStartRoom->pLevel, 2);
-      pRoomSizeData = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-      pNewRoom->sCoords.WorldSize.x = pRoomSizeData->SizeX;
-      pNewRoom->sCoords.WorldSize.y = pRoomSizeData->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(0, pNewRoom, pStartRoom);
-      if (!bReplaced) {
-        DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
-      } else {
-        DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pStartRoom, pNewRoom, 0);
-        DRLGMAZE_PickRoomPresets(pNewRoom);
-        DrlgRoom::AddRoomExToLevel(pStartRoom->pLevel, pNewRoom);
-        DRLGMAZE_PickRoomPreset(pStartRoom, 1);
-        DRLGMAZE_PickRoomPreset(pNewRoom, 1);
-      }
-
-      pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pStartRoom->pLevel, 2);
-      pRoomSizeData = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-      pNewRoom->sCoords.WorldSize.x = pRoomSizeData->SizeX;
-      pNewRoom->sCoords.WorldSize.y = pRoomSizeData->SizeY;
-      bReplaced = DRLGMAZE_PlaceRoomAdjacent(2, pNewRoom, pStartRoom);
-      if (!bReplaced) {
-        DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
-        pDVar1 = pStartRoom->pRoomExData.pRoomExDataPreset;
-        pDVar1->nLevelPrest = 0x120;
-        pDVar1->nFlags |= 2;
-        pDVar1->nPickedFile = -1;
-        return;
-      }
-
-      DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pStartRoom, pNewRoom, 2);
-      DRLGMAZE_PickRoomPresets(pNewRoom);
-      DrlgRoom::AddRoomExToLevel(pStartRoom->pLevel, pNewRoom);
-      DRLGMAZE_PickRoomPreset(pStartRoom, 1);
-      DRLGMAZE_PickRoomPreset(pNewRoom, 1);
-      pDVar1 = pStartRoom->pRoomExData.pRoomExDataPreset;
-      pDVar1->nLevelPrest = 0x120;
-      pDVar1->nFlags |= 2;
-      pDVar1->nPickedFile = -1;
+    if (D2_SeedRoll(&pLevel->sSeed) & 1) {
+      DRLGMAZE_AllocRoomAndPickPresetInline(0, pStartRoom, TRUE);
+      DRLGMAZE_AllocRoomAndPickPresetInline(2, pStartRoom, TRUE);
+      pPreset = pStartRoom->pRoomExData.pRoomExDataPreset;
+      pPreset->nLevelPrest = 0x120;
+      pPreset->nPickedFile = -1;
+      pPreset->nFlags |= 2;
       return;
     }
 
-    pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pStartRoom->pLevel, 2);
-    pRoomSizeData = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-    pNewRoom->sCoords.WorldSize.x = pRoomSizeData->SizeX;
-    pNewRoom->sCoords.WorldSize.y = pRoomSizeData->SizeY;
-    bReplaced = DRLGMAZE_PlaceRoomAdjacent(1, pNewRoom, pStartRoom);
-    if (!bReplaced) {
-      DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
-    } else {
-      DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pStartRoom, pNewRoom, 1);
-      DRLGMAZE_PickRoomPresets(pNewRoom);
-      DrlgRoom::AddRoomExToLevel(pStartRoom->pLevel, pNewRoom);
-      DRLGMAZE_PickRoomPreset(pStartRoom, 1);
-      DRLGMAZE_PickRoomPreset(pNewRoom, 1);
-    }
-
-    pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pStartRoom->pLevel, 2);
-    pRoomSizeData = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-    pNewRoom->sCoords.WorldSize.x = pRoomSizeData->SizeX;
-    pNewRoom->sCoords.WorldSize.y = pRoomSizeData->SizeY;
-    bReplaced = DRLGMAZE_PlaceRoomAdjacent(3, pNewRoom, pStartRoom);
-    if (!bReplaced) {
-      DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
-    } else {
-      DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pStartRoom, pNewRoom, 3);
-      DRLGMAZE_PickRoomPresets(pNewRoom);
-      DrlgRoom::AddRoomExToLevel(pStartRoom->pLevel, pNewRoom);
-      DRLGMAZE_PickRoomPreset(pStartRoom, 1);
-      DRLGMAZE_PickRoomPreset(pNewRoom, 1);
-    }
-
-    pRoomData = pStartRoom->pRoomExData.pRoomExDataPreset;
-    pRoomData->nLevelPrest = 0x121;
-    pRoomData->nFlags |= 2;
-    pRoomData->nPickedFile = -1;
-    return;
+    DRLGMAZE_AllocRoomAndPickPresetInline(1, pStartRoom, TRUE);
+    DRLGMAZE_AllocRoomAndPickPresetInline(3, pStartRoom, TRUE);
+    pPreset = pStartRoom->pRoomExData.pRoomExDataPreset;
+    pPreset->nLevelPrest = 0x121;
+    pPreset->nPickedFile = -1;
+    pPreset->nFlags |= 2;
 }
 
 // Generates the Worldstone Keep or Tal Rasha's Tombs special rooms within a maze-type DRLG level. Iterates 3 times, allocating a new RoomEx per iteration and attempting to splice it into the level via ReplaceRoomWithNewRoom at a seed-derived roll position (0-3). Successful placements get nodes allocated and presets picked; failed allocations are freed. For level types 0x11 and 0x22, additionally patches the first room's data fields to mark a specific room variant and clear its predecessor link.
 // 1.14d mac: 0015323e
 void __stdcall GenerateWolrdstoneAndTombs(D2DrlgLevelStrc * pLevel) {
-    // Static local variables (originally global data)
-    static D2CoordStrc gnMazeRoomCountX[4] = {
-    D2CoordStrc(
-        /* .nX = */ 0x1bf,
-        /* .nY = */ 0x433
-    ),
-    D2CoordStrc(
-        /* .nX = */ 0x1bc,
-        /* .nY = */ 0x435
-    ),
-    D2CoordStrc(
-        /* .nX = */ 0x1be,
-        /* .nY = */ 0x434
-    ),
-    D2CoordStrc(
-        /* .nX = */ 0x1bd,
-        /* .nY = */ 0x432
-    )
-}; D2_STATIC_GUARD(gnMazeRoomCountX, "D2Common::Drlg::Maze::GenerateWolrdstoneAndTombs::gnMazeRoomCountX");
+    // Preset id of the start room per roll: column 0 for level type 0x11, column 1 for 0x22 (.rdata in the original).
+    static const int32_t gnMazeRoomCountX[4][2] = {
+      { 0x1bf, 0x433 },
+      { 0x1bc, 0x435 },
+      { 0x1be, 0x434 },
+      { 0x1bd, 0x432 },
+    }; D2_STATIC_GUARD(gnMazeRoomCountX, "D2Common::Drlg::Maze::GenerateWolrdstoneAndTombs::gnMazeRoomCountX");
 
-    D2DrlgPresetRoomStrc* pDVar1;
-    int bReplaceResult;
-    D2LvlMazeTxt* pLvlMazeTxt;
     D2RoomExStrc* pRoomExStrc = pLevel->pRoomExFirst;
-    uint32_t sNextSeed = D2_SeedRoll(&pLevel->sSeed);
-    uint32_t nRollValue = sNextSeed & 3;
+    uint32_t nRollValue = D2_SeedRoll(&pLevel->sSeed) & 3;
     for (int nLoopCount = 0; nLoopCount < 3; nLoopCount++) {
-      D2RoomExStrc* pNew;
-      pNew = DrlgRoom::DRLGROOMEX_AllocRoomEx(pRoomExStrc->pLevel, 2);
-      pLvlMazeTxt = pNew->pLevel->pDrlgLevelData.pTxtLvlMaze;
-      pNew->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
-      pNew->sCoords.WorldSize.y = pLvlMazeTxt->SizeY;
-      bReplaceResult = DRLGMAZE_PlaceRoomAdjacent(nRollValue, pNew, pRoomExStrc);
-      if (!bReplaceResult) {
-        DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNew);
-      } else {
-        DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pRoomExStrc, pNew, nRollValue);
-        DRLGMAZE_PickRoomPresets(pNew);
-        DrlgRoom::AddRoomExToLevel(pRoomExStrc->pLevel, pNew);
-        DRLGMAZE_PickRoomPreset(pRoomExStrc, 1);
-        DRLGMAZE_PickRoomPreset(pNew, 1);
-      }
-
+      DRLGMAZE_AllocRoomAndPickPresetInline(nRollValue, pRoomExStrc, TRUE);
       nRollValue = (int)(nRollValue + 1) % 4;
     }
 
+    D2DrlgPresetRoomStrc* pPreset;
     switch (pLevel->nLevelType) {
       case 0x11:
-        {
-          pDVar1 = pRoomExStrc->pRoomExData.pRoomExDataPreset;
-          pDVar1->nLevelPrest = gnMazeRoomCountX[nRollValue].nX;
-          pDVar1->nFlags |= 2;
-          pDVar1->nPickedFile = -1;
-          break;
-        }
+        pPreset = pRoomExStrc->pRoomExData.pRoomExDataPreset;
+        pPreset->nLevelPrest = gnMazeRoomCountX[nRollValue][0];
+        pPreset->nPickedFile = -1;
+        pPreset->nFlags |= 2;
+        break;
       case 0x22:
-        {
-          pDVar1 = pRoomExStrc->pRoomExData.pRoomExDataPreset;
-          pDVar1->nLevelPrest = gnMazeRoomCountX[nRollValue].nY;
-          pDVar1->nFlags |= 2;
-          pDVar1->nPickedFile = -1;
-          return;
-        }
+        pPreset = pRoomExStrc->pRoomExData.pRoomExDataPreset;
+        pPreset->nLevelPrest = gnMazeRoomCountX[nRollValue][1];
+        pPreset->nPickedFile = -1;
+        pPreset->nFlags |= 2;
+        break;
     }
 }
 
