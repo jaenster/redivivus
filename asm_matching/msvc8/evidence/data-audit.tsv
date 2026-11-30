@@ -97,10 +97,10 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006ccc00	8	8	.rdata	Fog	gdFogJulianEpochOffset	__real@413a42a300000000	Source/Fog/Source/SFile	literal	datamap	double	MATCH		-1	0	8	
 006ccc08	8	8	.rdata	Fog	gdFogJulianDaysPerYear	__real@4076d40000000000	Source/Fog/Source/SFile	literal	datamap	double	MATCH		-1	0	8	
 006ccc10	8	8	.rdata	Fog	gdFogJulianDaysPerMonth	__real@403e99a027525461	Source/Fog/Source/SFile	literal	datamap	double	MATCH		-1	0	8	
-006ccc18	8	8	.rdata	Fog	gdFogJulianMonthBias		Source/Fog/Source/SFile	const	tu-literal	double	MATCH		-1	0	8	double 6680.0 read by Source/Fog/Source/SFile
-006ccc20	8	8	.rdata	Fog	gdFogGregorianMonthOffset		Source/Fog/Source/SFile	const	tu-literal	double	MATCH		-1	0	8	double 122.1 read by Source/Fog/Source/SFile
-006ccc28	8	8	.rdata	Fog	gdFogGregorianDaysPerCentury		Source/Fog/Source/SFile	const	tu-literal	double	MATCH		-1	0	8	double 36524.25 read by Source/Fog/Source/SFile
-006ccc30	8	8	.rdata	Fog	gdConst0_25		Source/Fog/Source/SFile	const	tu-literal	double	MATCH		-1	0	8	double 0.25 read by Source/Fog/Source/SFile
+006ccc18	8	8	.rdata	Fog	gdFogJulianMonthBias	__real@40ba180000000000	Source/Fog/Source/SFile	literal	datamap	double	MATCH		-1	0	8	
+006ccc20	8	8	.rdata	Fog	gdFogGregorianMonthOffset	__real@405e866666666666	Source/Fog/Source/SFile	literal	datamap	double	MATCH		-1	0	8	
+006ccc28	8	8	.rdata	Fog	gdFogGregorianDaysPerCentury	__real@40e1d58800000000	Source/Fog/Source/SFile	literal	datamap	double	MATCH		-1	0	8	
+006ccc30	8	8	.rdata	D2Direct3D	gdConst0_25	__real@3fd0000000000000	Source/D2Direct3D/Src/d3dWall	literal	datamap	double	MATCH		-1	0	8	
 006ccc38	21	21	.rdata	Fog	s__s_s_02d_02d_02d_txt_006ccc38			strlit	use	TerminatedCString	MATCH		-1	0	21	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
 006ccc50	18	18	.rdata	Fog	s_Computer_name___s_006ccc50			strlit	use	string	MATCH		-1	0	18	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006ccc64	13	13	.rdata	Fog	s_Local_IP___s_006ccc64			strlit	use	string	MATCH		-1	0	13	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
@@ -148,7 +148,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006cd004	25	25	.rdata	Fog	s__Inspector_ProjectId__d__006cd004			strlit	use	string	MATCH		-1	0	25	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006cd020	17	17	.rdata	Fog	s__Application__s__006cd020			strlit	use	string	MATCH		-1	0	17	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006cd038	8	8	.rdata	D2Client	gfFloatGammaCorrectionInit	__real@4059000000000000	Source/D2Client/Game/Rendering	literal	datamap	double	MATCH		-1	0	8	
-006cd040	8	8	.rdata	D2Direct3D	gdblConstantTen	__real@4024000000000000	Source/D2Direct3D/Renderer/Direct3D	literal	datamap	double	MATCH		-1	0	8	
+006cd040	8	8	.rdata	D2Direct3D	gdblConstantTen	__real@4024000000000000	Source/D2Direct3D/Src/d3dWall	literal	datamap	double	MATCH		-1	0	8	
 006cd04b	26	0	.rdata	?	s__Fog_Src_ErrorManager_cpp_006cd04b			strlit	none	string	UNUSED		-1	0	0	untyped string, 0 code and 0 data uses in the original
 006cd068	23	23	.rdata	Fog	s___Src_ErrorManager_cpp_006cd068			strlit	use	string	MATCH		-1	0	23	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
 006cd080	4	4	.rdata	Fog	gszErrorMgrTagLog			strlit	use	char[4]	MATCH		-1	0	4	typed string, 1 code and 0 data uses in the original; 1 of 1 uses agree
@@ -1334,11 +1334,11 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006da760	17	17	.rdata	D2Client	s___UI_editbox_cpp_006da760			strlit	use	TerminatedCString	MATCH		-1	0	17	untyped string, 8 code and 0 data uses in the original; 8 of 8 uses agree
 006da77c	76	76	.rdata	D2Client	vftable	?vftable@EditBoxImplementation@Editbox@UI@D2Client@@3PAPAXA	Source/globals/D2Client	data	name	pointer[19]	MATCH		-1	0	76	
 006da7cc	76	76	.rdata	D2Client	vftable	?vftable@EditBoxWrapper@Editbox@UI@D2Client@@3PAPAXA	Source/globals/D2Client	data	name	pointer[19]	MATCH		-1	0	76	
-006da818	11	11	.rdata	D2Client	s_0000000000_006da818			strlit	use	TerminatedCString	MATCH		-1	0	11	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
-006da824	20	20	.rdata	D2Client	s__s_ui_menu_textslid_006da824			strlit	use	TerminatedCString	MATCH		-1	0	20	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
+006da818	11	11	.rdata	EditBoxImplementationClass	s_0000000000_006da818			strlit	use	TerminatedCString	MATCH		-1	0	11	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
+006da824	20	20	.rdata	EditBoxImplementationClass	s__s_ui_menu_textslid_006da824			strlit	use	TerminatedCString	MATCH		-1	0	20	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
 006da83c	52	52	.rdata	D2Client	vftable	?vftable@SpinnerImplementation@Spinner@UI@D2Client@@3PAPAXA	Source/globals/D2Client	data	name	pointer[13]	MATCH		-1	0	52	
 006da874	52	52	.rdata	D2Client	vftable	?vftable@SpinnerWrapper@Spinner@UI@D2Client@@3PAPAXA	Source/globals/D2Client	data	name	pointer[13]	MATCH		-1	0	52	
-006da8a8	19	19	.rdata	D2Client	s__s_ui_menu_spinner_006da8a8			strlit	use	string	MATCH		-1	0	19	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
+006da8a8	19	19	.rdata	SpinnerImplementationClass	s__s_ui_menu_spinner_006da8a8			strlit	use	string	MATCH		-1	0	19	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006da8c0	460	460	.rdata	D2Client	aShrineDispatchTable	?aShrineDispatchTable@Object@UNIT@D2Client@@3PAUD2ShrineDispatchEntryStrc@@A	Source/D2Client/Unit/Object	data	name	D2ShrineDispatchEntryStrc[23]	MATCH		-1	0	460	
 006daa8c	18	20	.rdata	D2Client	cObjectDataPeriod	_cObjectDataPeriod	Source/D2Client/Unit/Object	data	name	char[18]	MATCH		-1	0	18	
 006daaa4	64	64	.rdata	D2Client	vftable	?vftable@ListBoxWrapper@ListBox@UI@D2Client@@3PAPAXA	Source/globals/D2Client	data	name	pointer[16]	MATCH		-1	0	64	
@@ -1414,9 +1414,9 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006dbb68	256	256	.rdata	D2Client	gnSkillDoFuncSpreadTableX	?gnSkillDoFuncSpreadTableX@?1??Skills_CltDoFunc_Mon_RadialMissileExplosion@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAHA	Source/D2Client/Skills/SkillsMon	data	name	int[64]	MATCH		-1	0	256	
 006dbc68	256	256	.rdata	D2Client	gnSkillDoFuncSpreadTableY	?gnSkillDoFuncSpreadTableY@?1??Skills_CltDoFunc_Mon_RadialMissileExplosion@SkillsMon@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4PAHA	Source/D2Client/Skills/SkillsMon	data	name	int[64]	MATCH		-1	0	256	
 006dbd68	8	8	.rdata	D2CMP	gdConst255	__real@406fe00000000000	Source/D2CMP/Draw	literal	datamap	double	MATCH		-1	0	8	
-006dbd70	24	24	.rdata	D2Client	gaeSetBonusStates	_gaeSetBonusStates	Source/D2Client/UI/SkillDesc	data	name	eD2States[6]	MATCH		-1	0	24	
-006dbd88	8	8	.rdata	D2Client	gaMonsterBoss_Flags_Lo	?gaMonsterBoss_Flags_Lo@?1??ItemStatCost_DescFunc_DGrpFunc@SkillDesc@UI@D2Client@@YGHPAUD2UnitStrc@@PAUD2StatListExStrc@@HHHPAG@Z@4PAGA	Source/D2Client/UI/SkillDesc	data	name	ushort[4]	MATCH		-1	0	8	
-006dbd90	256	256	.rdata	D2Client	gnPopCountBitTable	_gnPopCountBitTable	Source/D2Client/UI/SkillDesc	data	name	int[64]	MATCH		-1	0	256	
+006dbd70	24	24	.rdata	D2Client	gaeSetBonusStates	_gaeSetBonusStates	Source/D2Client/UI/mods	data	name	eD2States[6]	MATCH		-1	0	24	
+006dbd88	8	8	.rdata	D2Client	gaMonsterBoss_Flags_Lo	?gaMonsterBoss_Flags_Lo@?1??ItemStatCost_DescFunc_DGrpFunc@SkillDesc@UI@D2Client@@YGHPAUD2UnitStrc@@PAUD2StatListExStrc@@HHHPAG@Z@4PAGA	Source/D2Client/UI/mods	data	name	ushort[4]	MATCH		-1	0	8	
+006dbd90	256	256	.rdata	D2Client	gnPopCountBitTable	_gnPopCountBitTable	Source/D2Client/UI/mods	data	name	int[64]	MATCH		-1	0	256	
 006dbe90	4	8	.rdata	D2Client	gnMonsterGroupSizeThreshold	_gnMonsterGroupSizeThreshold	Source/D2Client/UI/SkillDesc	data	name	char[4]	MATCH		-1	0	4	
 006dbe94	6	6	.rdata	D2Client	s__d__d_006dbe94			strlit	use	string	MATCH		-1	0	6	untyped string, 3 code and 0 data uses in the original; 3 of 3 uses agree
 006dbe9c	7	7	.rdata	D2Client	s___d__d_006dbe9c			strlit	use	string	MATCH		-1	0	7	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
@@ -5111,7 +5111,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006ef6d8	128	128	.rdata	D2Common	gaMazePresetLookupExt	?gaMazePresetLookupExt@?1??DRLGMAZE_PickRoomPreset@Maze@Drlg@D2Common@@YGPAUD2RoomExStrc@@PAU5@H@Z@4PAY01HA	Source/D2Common/Drlg/Maze	data	name	int[16][2]	MATCH		-1	0	128	
 006ef758	192	192	.rdata	D2Common	gaMazePresetLookup	?gaMazePresetLookup@?1??DRLGMAZE_PickRoomPreset@Maze@Drlg@D2Common@@YGPAUD2RoomExStrc@@PAU5@H@Z@4PAY02HA	Source/D2Common/Drlg/Maze	data	name	int[16][3]	MATCH		-1	0	192	
 006ef818	16	16	.rdata	D2Common	s___DRLG_Maze_cpp_006ef818			strlit	use	string	MATCH		-1	0	16	untyped string, 3 code and 0 data uses in the original; 3 of 3 uses agree
-006ef888	32	32	.rdata	D2Common	gnMazeRoomCountX	?gnMazeRoomCountX@?1??GenerateWolrdstoneAndTombs@Maze@Drlg@D2Common@@YGXPAUD2DrlgLevelStrc@@@Z@4PAUD2CoordStrc@@A	Source/D2Common/Drlg/Maze	data	name	D2CoordStrc[4]	ZERO	ZERO,VALUE	0	16	16	16 bytes differ; dynamic initialisation: our code builds it at run time; referenced by our code
+006ef888	32	32	.rdata	D2Common	gnMazeRoomCountX	?gnMazeRoomCountX@?1??GenerateWolrdstoneAndTombs@Maze@Drlg@D2Common@@YGXPAUD2DrlgLevelStrc@@@Z@4QAY01$$CBHA	Source/D2Common/Drlg/Maze	data	name	D2CoordStrc[4]	MATCH		-1	0	32	
 006ef8a8	64	64	.rdata	D2Common	gaDrlgCavesReplacements_A	?gaDrlgCavesReplacements_A@?1??Caves@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z@4PAUD2DrlgReplaceRoomStrc@@A	Source/D2Common/Drlg/Maze	data	name	D2DrlgReplaceRoomStrc[4]	MATCH		-1	0	64	
 006ef8e8	64	64	.rdata	D2Common	gaDrlgCavesReplacements_B	?gaDrlgCavesReplacements_B@?1??Caves@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z@4PAUD2DrlgReplaceRoomStrc@@A	Source/D2Common/Drlg/Maze	data	name	D2DrlgReplaceRoomStrc[4]	MATCH		-1	0	64	
 006ef928	64	64	.rdata	D2Common	gaDrlgCavesReplacements_C	?gaDrlgCavesReplacements_C@?1??Caves@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z@4PAUD2DrlgReplaceRoomStrc@@A	Source/D2Common/Drlg/Maze	data	name	D2DrlgReplaceRoomStrc[4]	MATCH		-1	0	64	
@@ -5189,10 +5189,10 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006f1500	20	20	.rdata	D2Common	s___DRLG_OutPlace_cpp_006f1500			strlit	use	TerminatedCString	MATCH		-1	0	20	untyped string, 9 code and 0 data uses in the original; 9 of 9 uses agree
 006f1518	304	304	.rdata	D2Common	gPathDirectionTable	_gPathDirectionTable	Source/D2Common/Drlg/Path	data	name	int[76]	MATCH		-1	0	304	
 006f1648	80	80	.rdata	D2Common	gaDrlgPathDirectionTable	_gaDrlgPathDirectionTable	Source/D2Common/Drlg/Path	data	name	byte[80]	MATCH		-1	0	80	
-006f1698	256	256	.rdata	D2Common	gaPathWeightTable	?gaPathWeightTable@?1??DRLGPATH_GetWeightedDistancePacked@Path@Drlg@D2Common@@YGHII@Z@4PAHA	Source/D2Common/Dungeon/Dungeon	data	name	int[64]	MATCH		-1	0	256	
-006f1798	64	64	.rdata	D2Common	gPathDirectionOffsetsX	_gPathDirectionOffsetsX	Source/D2Common/Dungeon/Dungeon	data	name	int[16]	MATCH		-1	0	64	
-006f17d8	256	256	.rdata	D2Common	gnDrlgLevelSeed	_gnDrlgLevelSeed	Source/D2Common/Dungeon/Dungeon	data	name	int[64]	MATCH		-1	0	256	
-006f18d8	192	192	.rdata	D2Common	gnDrlgMemoryMax	_gnDrlgMemoryMax	Source/D2Common/Dungeon/Dungeon	data	name	int[48]	MATCH		-1	0	192	
+006f1698	256	256	.rdata	D2Common	gaPathWeightTable	?gaPathWeightTable@?1??DRLGPATH_GetWeightedDistancePacked@Path@Drlg@D2Common@@YGHII@Z@4PAHA	Source/D2Common/Drlg/PathMisc	data	name	int[64]	MATCH		-1	0	256	
+006f1798	64	64	.rdata	D2Common	gPathDirectionOffsetsX	_gPathDirectionOffsetsX	Source/D2Common/Drlg/PathMisc	data	name	int[16]	MATCH		-1	0	64	
+006f17d8	256	256	.rdata	D2Common	gnDrlgLevelSeed	_gnDrlgLevelSeed	Source/D2Common/Drlg/IDAstar	data	name	int[64]	MATCH		-1	0	256	
+006f18d8	192	192	.rdata	D2Common	gnDrlgMemoryMax	_gnDrlgMemoryMax	Source/D2Common/Drlg/IDAstar	data	name	int[48]	MATCH		-1	0	192	
 006f1998	512	512	.rdata	D2Common	gnPathSearchMax	_gnPathSearchMax	Source/D2Common/Drlg/Path	data	name	int[128]	MATCH		-1	0	512	
 006f1b98	512	512	.rdata	D2Common	gnPathNodeMax	_gnPathNodeMax	Source/D2Common/Drlg/Path	data	name	int[128]	MATCH		-1	0	512	
 006f1d98	128	128	.rdata	D2Common	gnPathDirectionTripletXOffsets	?gnPathDirectionTripletXOffsets@?1??DRLGPATH_TryStepWithFallbackDirections@Path@Drlg@D2Common@@YAHPAUD2PathTypeArg@@PAUD2DrlgPathScannerStrc@@@Z@4PAHA	Source/D2Common/Path/PathWF	data	name	int[32]	MATCH		-1	0	128	
@@ -6422,7 +6422,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0070ead0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070ead0	?FORMS_PredefinedFormStrc_0070ead0@?1??UIMENU_WaitInLine@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
 0070eb30	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070eb30	?FORMS_PredefinedFormStrc_0070eb30@?1??UIMENU_WaitInLine@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
 0070eb60	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070eb60	?FORMS_PredefinedFormStrc_0070eb60@?1??UIMENU_WaitInLine@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070eb90	4	4	.data	D2Multi	gaOOGUtilChannelListLangNames	?gaOOGUtilChannelListLangNames@?1??OOGUTIL_HandleChannelListDoubleClick@OOGUtilities@D2Multi@@YGHPAUD2ControlMsg@@@Z@4HA	Source/D2Multi/OOGUtilities	data	name	int32_t	MATCH		-1	0	4	
+0070eb90	4	4	.data	D2Multi	gaOOGUtilChannelListLangNames	?gaOOGUtilChannelListLangNames@?1??OOGUTIL_HandleChannelListDoubleClick@OOGUtilities@D2Multi@@YGHPAUD2ControlMsg@@@Z@4HA	Source/D2Multi/Src/ChatDlg	data	name	int32_t	MATCH		-1	0	4	
 0070ebd0	4	4	.data	D2Multi	gszOogLevelRestrictionText	_gszOogLevelRestrictionText	Source/D2Multi/OOGUtilities	data	name	char[4]	MATCH		-1	0	4	
 0070ebd4	4	4	.data	D2Multi	gszOogMaxPlayersText	_gszOogMaxPlayersText	Source/D2Multi/OOGUtilities	data	name	char[4]	MATCH		-1	0	4	
 0070ebd8	4	4	.data	D2Multi	gnPendingGameInfoCharIndex	_gnPendingGameInfoCharIndex	Source/D2Multi/OOGUtilities	data	name	int32_t	MATCH		-1	0	4	
@@ -6694,8 +6694,8 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00724ce0	4	4	.data	D2Client	gnSkillTreeHighlightIndex	_gnSkillTreeHighlightIndex	Source/D2Client/UI/SpellSel	data	name	int	MATCH		-1	0	4	
 00724ce4	84	84	.data	D2Client	gaSpellSelTabHighlightX	?gaSpellSelTabHighlightX@?1??SKILLTREE_DrawBackground@SpellSel@UI@D2Client@@YGXXZ@4PAHA	Source/D2Client/UI/SpellSel	data	name	int[21]	MATCH		-1	0	84	
 00724d78	176	176	.data	D2Client	gapMonUniqueModInitFuncs	?gapMonUniqueModInitFuncs@?1??MONUNIQUE_ApplyModifierEffects@MonUnique@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z@4PAP6IX0HH@ZA	Source/D2Client/Unit/MonUnique	data	name	pfnMonUniqueModInit *[44]	MATCH		-1	0	176	
-00724e28	864	864	.data	D2Client	gapMonUniqueModDispatchTable	?gapMonUniqueModDispatchTable@?1??MONUNIQUE_DispatchModifierByIndex@Monster@UNIT@D2Client@@YGXPAUD2UnitStrc@@0H@Z@4PAP6IX0HH@ZA	Source/D2Client/Unit/Monster	data	name	fnMonUniqueModCallback *[216]	MATCH		-1	0	864	
-00725188	88	88	.data	D2Client	gwMonsterSoundTableSize	?gwMonsterSoundTableSize@?1??MONSTER_BuildUniqueName@Monster@UNIT@D2Client@@YIXPAUD2UnitStrc@@PAGHG@Z@4PAGA	Source/D2Client/Unit/Monster	data	name	ushort[44]	MATCH		-1	0	88	
+00724e28	864	864	.data	D2Client	gapMonUniqueModDispatchTable	?gapMonUniqueModDispatchTable@?1??MONUNIQUE_DispatchModifierByIndex@Monster@UNIT@D2Client@@YGXPAUD2UnitStrc@@0H@Z@4PAP6IX0HH@ZA	Source/D2Client/Unit/MonUnique	data	name	fnMonUniqueModCallback *[216]	MATCH		-1	0	864	
+00725188	88	88	.data	D2Client	gwMonsterSoundTableSize	?gwMonsterSoundTableSize@?1??MONSTER_BuildUniqueName@Monster@UNIT@D2Client@@YIXPAUD2UnitStrc@@PAGHG@Z@4PAGA	Source/D2Client/Unit/MonUnique	data	name	ushort[44]	MATCH		-1	0	88	
 007251e0	60	64	.data	D2Client	gaLanguageNames_007251e0	?gaLanguageNames_007251e0@@3PAPADA	Source/D2Client/Unit/Monster	data	name	char *[15]	MATCH		-1	0	60	
 00725220	192	192	.data	D2Client	gMonsterAnimModeDataGap	?gMonsterAnimModeDataGap@?1??MONSTER_GetAnimModeDataEntry@Monster@UNIT@D2Client@@YAPAUD2ClientMonAnimModeEntryStrc@@PAUD2UnitStrc@@@Z@4PAU5@A	Source/D2Client/Unit/Monster	data	name	D2ClientMonAnimModeEntryStrc[16]	MATCH		-1	0	192	
 007252e0	192	192	.data	D2Client	gaMonsterAnimModeData	?gaMonsterAnimModeData@?1??MONSTER_GetAnimModeDataEntry@Monster@UNIT@D2Client@@YAPAUD2ClientMonAnimModeEntryStrc@@PAUD2UnitStrc@@@Z@4PAU5@A	Source/D2Client/Unit/Monster	data	name	D2ClientMonAnimModeEntryStrc[16]	MATCH		-1	0	192	
@@ -6907,10 +6907,10 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0072ae24	4	4	.data	D2Client	gnDialogDataInitialized	?gnDialogDataInitialized@@3IA	Source/D2Client/Game/Sound	data	name	undefined4	MATCH		-1	0	4	
 0072ae28	696	696	.data	D2Client	gaNpcGreetingSounds	?gaNpcGreetingSounds@?1??SOUND_GetNpcGreetingSounds@Sound@GAME@D2Client@@YGPAUD2NpcGreetingSoundsStrc@@PAUD2UnitStrc@@@Z@4PAU5@A	Source/D2Client/Game/Sound	data	name	D2NpcGreetingSoundsStrc[29]	MATCH		-1	0	696	
 0072b0e0	6920	6920	.data	D2Client	gnUIDialogLineCountA	?gnUIDialogLineCountA@?1??UI_GetDialogLineCount@D2Client@@YIHF@Z@4PAIA	Source/D2Client/D2ClientRoot	data	name	uint32_t[1730]	MATCH		-1	0	6920	
-0072cdcc	4	4	.data	D2Client	gnSkillStatListDescCount	?gnSkillStatListDescCount@?1??SKILLDESC_BuildStatListDesc@SkillDesc@UI@D2Client@@YGXPAUD2UnitStrc@@PAUD2StatListExStrc@@PAH@Z@4HA	Source/D2Client/UI/SkillDesc	data	name	int	MATCH		-1	0	4	
-0072cdd0	2288	2288	.data	D2Client	gnSkillDescLayoutA	?gnSkillDescLayoutA@?1??SKILLDESC_BuildStatListDesc@SkillDesc@UI@D2Client@@YGXPAUD2UnitStrc@@PAUD2StatListExStrc@@PAH@Z@4PAIA	Source/D2Client/UI/SkillDesc	data	name	eD2UnitStat[572]	MATCH		-1	0	2288	
-0072d6c0	96	96	.data	D2Client	gaSkillChargeDescTable	_gaSkillChargeDescTable	Source/D2Client/UI/SkillDesc	data	name	D2SkillChargeDescStrc[6]	MATCH		-1	0	96	
-0072d720	4	4	.data	D2Client	gnSkillChargeDescCount	?gnSkillChargeDescCount@?1??SKILLDESC_BuildChargeSkillDesc@SkillDesc@UI@D2Client@@YGXPAUD2UnitStrc@@PAGPAUD2SkillChargeDescStrc@@@Z@4IA	Source/D2Client/UI/SkillDesc	data	name	undefined4	MATCH		-1	0	4	
+0072cdcc	4	4	.data	D2Client	gnSkillStatListDescCount	?gnSkillStatListDescCount@?1??SKILLDESC_BuildStatListDesc@SkillDesc@UI@D2Client@@YGXPAUD2UnitStrc@@PAUD2StatListExStrc@@PAH@Z@4HA	Source/D2Client/UI/mods	data	name	int	MATCH		-1	0	4	
+0072cdd0	2288	2288	.data	D2Client	gnSkillDescLayoutA	?gnSkillDescLayoutA@?1??SKILLDESC_BuildStatListDesc@SkillDesc@UI@D2Client@@YGXPAUD2UnitStrc@@PAUD2StatListExStrc@@PAH@Z@4PAIA	Source/D2Client/UI/mods	data	name	eD2UnitStat[572]	MATCH		-1	0	2288	
+0072d6c0	96	96	.data	D2Client	gaSkillChargeDescTable	_gaSkillChargeDescTable	Source/D2Client/UI/mods	data	name	D2SkillChargeDescStrc[6]	MATCH		-1	0	96	
+0072d720	4	4	.data	D2Client	gnSkillChargeDescCount	?gnSkillChargeDescCount@?1??SKILLDESC_BuildChargeSkillDesc@SkillDesc@UI@D2Client@@YGXPAUD2UnitStrc@@PAGPAUD2SkillChargeDescStrc@@@Z@4IA	Source/D2Client/UI/mods	data	name	undefined4	MATCH		-1	0	4	
 0072d768	144	144	.data	D2Client	gapSkillDamageDescFuncTable	?gapSkillDamageDescFuncTable@@3PAP6IXPAUD2UnitStrc@@PAUD2SkillStrc@@PAUD2SkillsTxt@@HHHH@ZA	Source/D2Client/UI/SkillDesc	data	name	D2SkillDescDamageFunc *[36]	MATCH		-1	0	144	
 0072d7f8	72	72	.data	D2Client	gpSkillDescAttackFuncTable	_gpSkillDescAttackFuncTable	Source/D2Client/UI/SkillDesc	data	name	D2SkillDescAttackFunc *[18]	MATCH		-1	0	72	
 0072d840	144	144	.data	D2Client	gaSkillDescLayoutPositions	_gaSkillDescLayoutPositions	Source/D2Client/UI/SkillDesc	data	name	int32_t[36]	MATCH		-1	0	144	
@@ -6989,7 +6989,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0072f7b8	16	16	.data	D2DDraw	gdwDirectDrawSurfaceWidths	?gdwDirectDrawSurfaceWidths@?1??InternalOpenWindow@DirectDraw@Renderer@D2DDraw@@YAHH@Z@4PAIA	Source/D2DDraw/Renderer/DirectDraw	data	name	uint[4]	MATCH		-1	0	16	
 0072f7c8	4	4	.data	D2DDraw	gnDirectDrawPaletteSize	?gnDirectDrawPaletteSize@@3HA	Source/D2DDraw/Renderer/DirectDraw	data	name	int	MATCH		-1	0	4	
 0072f7cc	4	4	.data	D2DDraw	gnDirectDrawGamma	?gnDirectDrawGamma@@3IA	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
-0072f7d0	32	32	.data	D2DDraw	gdwDirectDrawSurfaceHeights	?gdwDirectDrawSurfaceHeights@?1??RENDERER_DIRECTDRAW_GetPalettePointer@DirectDraw@Renderer@D2DDraw@@YIPAEHPAI@Z@4PAIA	Source/D2DDraw/Renderer/DirectDraw	data	name	uint[8]	MATCH		-1	0	32	
+0072f7d0	32	32	.data	D2DDraw	gdwDirectDrawSurfaceHeights	?gdwDirectDrawSurfaceHeights@?1??RENDERER_DIRECTDRAW_GetPalettePointer@DirectDraw@Renderer@D2DDraw@@YIPAEHPAI@Z@4PAIA	Source/D2DDraw/Src/ddSprite	data	name	uint[8]	MATCH		-1	0	32	
 0072f7f0	4	4	.data	D2DDraw	gnD2ddDebugFontTextColor	?gnD2ddDebugFontTextColor@?1??D2ddDebugFont_Alloc@DirectDraw@Renderer@D2DDraw@@YGXXZ@4IA	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
 0072f830	4	4	.data	D2Sound	gnSoundHardwareAcceleration	_gnSoundHardwareAcceleration	Source/D2Sound/D2SoundRoot	data	name	undefined4	MATCH		-1	0	4	
 0072f878	64	64	.data	D2Sound	gAmbientSoundTable	?gAmbientSoundTable@D2SoundFast@Src@D2Sound@@3PAUD2AmbientSoundEntryStrc@123@A	Source/D2Sound/Src/D2SoundFast	data	name	int[16]	MATCH		-1	0	64	
@@ -7246,8 +7246,8 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00744304	4	4	.data	D2Common	sgptDataTable	?sgptDataTable@Items@ITEMS@D2Common@@3PAUD2DataTableTxtStrc@@A	Source/D2Common/Logging/ProfCore	data	name	D2DataTableTxtStrc *	MATCH		-1	0	4	
 00744308	4	4	.data	D2Common	gpaMiscTxtTables	?gbTxtAllocCountHeader@@3HA	Source/D2Common/Logging/ProfCore	data	datamap	int	MATCH		-1	0	4	
 0074430c	60	60	.data	D2Common	gaLanguageNames_0074430c	?gaLanguageNames_0074430c@@3PAPADA	Source/D2Common/Logging/ProfCore	data	name	char *[15]	MATCH		-1	0	60	
-00744384	16	16	.data	D2Common	gaRoomExActivationHandlers	_gaRoomExActivationHandlers	Source/D2Common/Dungeon/Dungeon	data	name	pfnRoomExActivationHandler *[4]	MATCH		-1	0	16	
-00744394	16	16	.data	D2Common	gaRoomExDeactivationHandlers	_gaRoomExDeactivationHandlers	Source/D2Common/Dungeon/Dungeon	data	name	pfnRoomExDeactivationHandler *[4]	MATCH		-1	0	16	
+00744384	16	16	.data	D2Common	gaRoomExActivationHandlers	_gaRoomExActivationHandlers	Source/D2Common/Drlg/Activate	data	name	pfnRoomExActivationHandler *[4]	MATCH		-1	0	16	
+00744394	16	16	.data	D2Common	gaRoomExDeactivationHandlers	_gaRoomExDeactivationHandlers	Source/D2Common/Drlg/Activate	data	name	pfnRoomExDeactivationHandler *[4]	MATCH		-1	0	16	
 007443a8	60	60	.data	D2Common	gaLanguageNames_007443a8	?gaLanguageNames_007443a8@Dungeon@DUNGEON@D2Common@@3PAPADA	Source/globals/D2Common	data	name	char *[15]	MATCH		-1	0	60	
 007443e4	12	12	.data	D2Common	gnTimeRates	?gnTimeRates@Environment@D2Common@@3PAIA	Source/globals/D2Common	data	name	uint[3]	MATCH		-1	0	12	
 007443f0	72	72	.data	D2Common	aENVIRONMENTDATA1	_aENVIRONMENTDATA1	Source/D2Common/Environment	data	name	uint[18]	MATCH		-1	0	72	
@@ -7410,9 +7410,9 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0074c044	24	24	.data	Global	?s_Enumeration_Class_0074c044@@3PADA	?s_Enumeration_Class_0074c044@@3PADA	Source/globals/globals	noitem	name-address-noitem		VALUE	VALUE	20	4	20	4 bytes differ; referenced by our code
 0074c058	24	24	.data	Global	?s_Direct3D_Enumeration_0074c058@@3PADA	?s_Direct3D_Enumeration_0074c058@@3PADA	Source/globals/globals	noitem	name-address-noitem		MATCH		-1	0	24	
 0074c0cc	4	4	.data	D2Direct3D	gnD3DFontTextColor	?gnD3DFontTextColor@?1??RENDERER_D3D_CreateFontTextures@Renderer@D2Direct3D@@YGXXZ@4IA	Source/D2Direct3D/Src/d3dEngine	data	name	undefined4	MATCH		-1	0	4	
-0074c0d0	44	44	.data	D2Direct3D	gaD3DPerspectiveStripIndices	_gaD3DPerspectiveStripIndices	Source/D2Direct3D/Renderer/Direct3D	data	name	uint16_t[22]	MATCH		-1	0	44	
-0074c100	720	720	.data	D2Direct3D	gaD3DWallCornerTable	_gaD3DWallCornerTable	Source/D2Direct3D/Renderer/Direct3D	data	name	D2D3DTileCornerStrc[60]	MATCH		-1	0	720	
-0074c3d0	8	8	.data	D2Direct3D	gdwRendererMode	?gdwRendererMode@?1??DrawGroundTile@Renderer@D2Direct3D@@YIXPAUD2TileLibraryEntryStrc@@PAUD2GfxLightExStrc@@HHHHIHPAX@Z@4PAGA	Source/D2Direct3D/Renderer/Direct3D	data	name	ushort[4]	MATCH		-1	0	8	
+0074c0d0	44	48	.data	D2Direct3D	gaD3DPerspectiveStripIndices	_gaD3DPerspectiveStripIndices	Source/D2Direct3D/Src/d3dWall	data	name	uint16_t[22]	MATCH		-1	0	44	
+0074c100	720	720	.data	D2Direct3D	gaD3DWallCornerTable	_gaD3DWallCornerTable	Source/D2Direct3D/Src/d3dWall	data	name	D2D3DTileCornerStrc[60]	MATCH		-1	0	720	
+0074c3d0	8	8	.data	D2Direct3D	gdwRendererMode	?gdwRendererMode@?1??DrawGroundTile@Renderer@D2Direct3D@@YIXPAUD2TileLibraryEntryStrc@@PAUD2GfxLightExStrc@@HHHHIHPAX@Z@4PAGA	Source/D2Direct3D/Src/d3dWall	data	name	ushort[4]	MATCH		-1	0	8	
 0074c3d8	4	4	.data	Fog	gnExcelRecordFieldNotFound	_gnExcelRecordFieldNotFound	Source/Fog/Src/Excel/Excel	data	name	char *	MATCH		-1	0	4	
 0074c3e0	4	4	.data	Fog	TokenHashMapBucketSize	_TokenHashMapBucketSize	Source/Fog/Src/QServer/QServer	data	name	int	MATCH		-1	0	4	
 0074c3e4	4	4	.data	Fog	nTokenBucketMask	_nTokenBucketMask	Source/Fog/Src/QServer/QServer	data	name	undefined4	MATCH		-1	0	4	
@@ -7423,7 +7423,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0074c48c	12	12	.data	Storm	gStormCmdListHeadBackslash	?gStormCmdListHeadBackslash@@3UStormLinkedListStrc@@A	Source/Storm/Source/SCMD	data	name	StormLinkedListStrc	MATCH		-1	0	12	
 0074c498	12	12	.data	Storm	gStormCmdListHeadSlash	?gStormCmdListHeadSlash@@3UStormLinkedListStrc@@A	Source/Storm/Source/SCMD	data	name	StormLinkedListStrc	MATCH		-1	0	12	
 0074c4a8	216	216	.data	D2Gdi	WindowedFunctionTable	?WindowedFunctionTable@Windowed@Renderer@D2Gdi@@3UD2RendererFunctionsStrc@@A	Source/globals/D2Gdi	data	name	D2RendererFunctionsStrc	MATCH		-1	0	216	
-0074c5a0	32	32	.data	D2Gdi	gdwWindowedRendererState	?gdwWindowedRendererState@?1??RENDERER_WINDOWED_GetPalettePointer@Windowed@Renderer@D2Gdi@@YIPAEHPAI@Z@4PAIA	Source/D2Gdi/Renderer/Windowed	data	name	uint[8]	MATCH		-1	0	32	
+0074c5a0	32	32	.data	D2Gdi	gdwWindowedRendererState	?gdwWindowedRendererState@?1??RENDERER_WINDOWED_GetPalettePointer@Windowed@Renderer@D2Gdi@@YIPAEHPAI@Z@4PAIA	Source/D2Gdi/Src/gdiSprite	data	name	uint[8]	MATCH		-1	0	32	
 0074c5c0	4	4	.data	D2Gdi	gGlideDebugCharGfxHandle	?gGlideDebugCharGfxHandle@?1??DrawString@Windowed@Renderer@D2Gdi@@YIXHHPAD0@Z@4IA	Source/D2Gdi/Renderer/Windowed	data	name	undefined4	MATCH		-1	0	4	
 0074c5c8	256	256	.data	D2Hell	gaCharTypeFlags	?gaCharTypeFlags@?1??FOG_ParseFieldValue@D2Hell@@YIIPADPAPADPAH@Z@4PAEA	Source/D2Hell/D2HellRoot	data	name	uint8_t[256]	MATCH		-1	0	256	
 0074c6f0	4	4	.data	Fog	ghCurrentProcessHandle	_ghCurrentProcessHandle	Source/Fog/Debug	data	name	HANDLE	MATCH		-1	0	4	
@@ -7583,7 +7583,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0077920c	4	4	.bss	Storm	gpScompTempBuffer	_gpScompTempBuffer	Source/Storm/Source/SComp	data	name	void *	MATCH		-1	0	4	
 00779210	4	4	.bss	Storm	gnScompTempBufferOwnerThreadId	_gnScompTempBufferOwnerThreadId	Source/Storm/Source/SComp	data	name	undefined4	MATCH		-1	0	4	
 00779214	24	24	.bss	Storm	lpCriticalSection_00779214	_lpCriticalSection_00779214	Source/Storm/Source/SComp	data	name	_RTL_CRITICAL_SECTION	MATCH		-1	0	24	
-00779230	4	4	.bss	Storm	gnSLogSequence	?gnSLogSequence@?1??SLogCreate@SLog@Source@Storm@@YGXPBDIPAH@Z@4IA	Source/Storm/Source/SLog	data	name	undefined4	MATCH		-1	0	4	
+00779230	4	4	.bss	Storm	gnSLogSequence	?gnSLogSequence@?1??SLogCreate@SLog@Source@Storm@@YGHPBDIPAH@Z@4IA	Source/Storm/Source/SLog	data	name	undefined4	MATCH		-1	0	4	
 00779238	96	96	.bss	Storm	gaSLogCritSect	_gaSLogCritSect	Source/Storm/Source/SLog	data	name	CRITICAL_SECTION[4]	MATCH		-1	0	96	
 00779298	16	16	.bss	Storm	gaSLogHead	_gaSLogHead	Source/Storm/Source/SLog	data	name	D2SLogStrc *[4]	MATCH		-1	0	16	
 007792a8	4	4	.bss	Storm	gnSLogTimeStrLen	?gnSLogTimeStrLen@?1??SLOG_OutputTime@SLog@Source@Storm@@YGXHPAUD2SLogStrc@@@Z@4IA	Source/Storm/Source/SLog	data	name	uint32_t	MATCH		-1	0	4	
@@ -7831,7 +7831,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0077b2d8	2304	2560	.bss	D2Multi	gaChatDlgHistoryBuffer_1__0_	_gaChatDlgHistoryBuffer_1__0_	Source/D2Multi/Src/ChatDlg	interior	name	char[10][256]	SPLIT	SPLIT	-1	0	0	interior label of gaChatDlgHistoryBuffer +256, emitted as an object of its own; nothing of ours references it
 0077bbd8	4	4	.bss	D2Multi	D2IniData_multiplayer	?D2IniData_multiplayer@OOGUtilities@D2Multi@@3PAUD2IniConfigStrc@@A	Source/globals/D2Multi	data	name	D2IniConfigStrc *	MATCH		-1	0	4	
 0077bbdc	2	4	.bss	D2Multi	LastGameRequestId	?LastGameRequestId@OOGUtilities@D2Multi@@3GA	Source/globals/D2Multi	data	name	undefined2	MATCH		-1	0	2	
-0077bbe0	2	8	.bss	D2Multi	gwLastGameInfoRequestId	_gwLastGameInfoRequestId	Source/D2Multi/OOGUtilities	data	name	undefined2	MATCH		-1	0	2	
+0077bbe0	2	8	.bss	D2Multi	gwLastGameInfoRequestId	?gwLastGameInfoRequestId@OOGUtilities@D2Multi@@3GA	Source/D2Multi/OOGUtilities	data	name	undefined2	MATCH		-1	0	2	
 0077bbe4	4	4	.bss	D2Multi	gpChatFormList	?gpChatFormList@OOGUtilities@D2Multi@@3HA	Source/globals/D2Multi	data	name	void *	MATCH		-1	0	4	
 0077bbe8	4	4	.bss	D2Multi	FORMS_nListExCount	_FORMS_nListExCount	Source/D2Multi/Src/ChatDlg	data	name	int	MATCH		-1	0	4	
 0077bbec	4	4	.bss	D2Multi	gbLadderNewsExpanded	_gbLadderNewsExpanded	Source/D2Multi/Src/ChatDlg	data	name	undefined4	MATCH		-1	0	4	
@@ -7930,13 +7930,13 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0077bd9c	4	4	.bss	D2Multi	gpControlJoinGameError	?gpControlJoinGameError@@3PAUD2WinTextBox@@A	Source/D2Multi/Src/ChatDlg	data	name	D2WinTextBox *	MATCH		-1	0	4	
 0077bda0	4	4	.bss	D2Multi	gnOpenBNetMode	?gnOpenBNetMode@@3IA	Source/D2Multi/Src/ChatDlg	data	name	undefined4	MATCH		-1	0	4	
 0077bda4	4	4	.bss	D2Multi	gpfnChatDlgCallback	_gpfnChatDlgCallback	Source/D2Multi/Src/ChatDlg	data	name	ChatDlgCallback *	MATCH		-1	0	4	
-0077bda8	4	4	.bss	D2Multi	gdwLastChannelListClickTick	?gdwLastChannelListClickTick@?1??OOGUTIL_HandleChannelListDoubleClick@OOGUtilities@D2Multi@@YGHPAUD2ControlMsg@@@Z@4IA	Source/D2Multi/OOGUtilities	data	name	uint	MATCH		-1	0	4	
+0077bda8	4	4	.bss	D2Multi	gdwLastChannelListClickTick	?gdwLastChannelListClickTick@?1??OOGUTIL_HandleChannelListDoubleClick@OOGUtilities@D2Multi@@YGHPAUD2ControlMsg@@@Z@4IA	Source/D2Multi/Src/ChatDlg	data	name	uint	MATCH		-1	0	4	
 0077bdac	4	4	.bss	D2Multi	gpChatMessageQueueHead	?gpChatMessageQueueHead@@3PAUD2ChatDlgUnknown_0x10@@A	Source/D2Multi/Src/ChatDlg	data	name	D2ChatDlgUnknown_0x10 *	MATCH		-1	0	4	
 0077bdb0	4	4	.bss	D2Multi	gpChatMessageQueueTail	_gpChatMessageQueueTail	Source/D2Multi/Src/ChatDlg	data	name	D2ChatDlgUnknown_0x10 *	MATCH		-1	0	4	
 0077bdb4	4	4	.bss	D2Multi	gpChatPlayerNameListHead	_gpChatPlayerNameListHead	Source/D2Multi/Src/ChatDlg	data	name	D2ChatPlayerNameNodeStrc *	MATCH		-1	0	4	
-0077bdb8	4	4	.bss	D2Multi	gdwLastGameInfoPollTick	?gdwLastGameInfoPollTick@?1??JoinOrCreateGame@OOGUtilities@D2Multi@@YGHK@Z@4IA	Source/D2Multi/OOGUtilities	data	name	uint	MATCH		-1	0	4	
-0077bdbc	4	4	.bss	D2Multi	gdwOOGLobbyGameListRefreshTick	?gdwOOGLobbyGameListRefreshTick@?1??JoinOrCreateGame@OOGUtilities@D2Multi@@YGHK@Z@4IA	Source/D2Multi/OOGUtilities	data	name	uint	MATCH		-1	0	4	
-0077bdc0	4	4	.bss	D2Multi	gdwLastNetworkHeartbeatTick	?gdwLastNetworkHeartbeatTick@?1??JoinOrCreateGame@OOGUtilities@D2Multi@@YGHK@Z@4IA	Source/D2Multi/OOGUtilities	data	name	uint32_t	MATCH		-1	0	4	
+0077bdb8	4	4	.bss	D2Multi	gdwLastGameInfoPollTick	?gdwLastGameInfoPollTick@?1??JoinOrCreateGame@OOGUtilities@D2Multi@@YGHK@Z@4IA	Source/D2Multi/Src/ChatDlg	data	name	uint	MATCH		-1	0	4	
+0077bdbc	4	4	.bss	D2Multi	gdwOOGLobbyGameListRefreshTick	?gdwOOGLobbyGameListRefreshTick@?1??JoinOrCreateGame@OOGUtilities@D2Multi@@YGHK@Z@4IA	Source/D2Multi/Src/ChatDlg	data	name	uint	MATCH		-1	0	4	
+0077bdc0	4	4	.bss	D2Multi	gdwLastNetworkHeartbeatTick	?gdwLastNetworkHeartbeatTick@?1??JoinOrCreateGame@OOGUtilities@D2Multi@@YGHK@Z@4IA	Source/D2Multi/Src/ChatDlg	data	name	uint32_t	MATCH		-1	0	4	
 0077bdc8	59000	59000	.bss	D2Multi	gbLanGameListEntryNamePadding2	?gbLanGameListEntryNamePadding2@OOGUtilities@D2Multi@@3PAUD2GameListEntryStrc@@A	Source/D2Multi/OOGUtilities	data	name	D2GameListEntryStrc[1000]	MATCH		-1	0	59000	
 0078a440	59000	59000	.bss	D2Multi	gbLanGameListEntryNamePadding	?gbLanGameListEntryNamePadding@OOGUtilities@D2Multi@@3PAUD2GameListEntryStrc@@A	Source/D2Multi/OOGUtilities	data	name	D2GameListEntryStrc[1000]	MATCH		-1	0	59000	
 00798ab8	256	256	.bss	D2Multi	gszOOGRequestedGameName	?gszOOGRequestedGameName@OOGUtilities@D2Multi@@3PADA	Source/D2Multi/OOGUtilities	data	name	char[256]	MATCH		-1	0	256	
@@ -9684,7 +9684,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00970e8c	4	4	.bss	D2Direct3D	g_bPerspectiveMode	?g_bPerspectiveMode@@3IA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint	MATCH		-1	0	4	
 00970eb8	4	4	.bss	D2Direct3D	gpD3DDevice8	?gpD3DDevice8@?1??Initialize@Renderer@D2Direct3D@@YIHPAUHINSTANCE__@@@Z@4IA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint	MATCH		-1	0	4	
 00970ebc	4	4	.bss	D2Direct3D	gnD3DAdapterIndex	?gnD3DAdapterIndex@?1??Initialize@Renderer@D2Direct3D@@YIHPAUHINSTANCE__@@@Z@4IA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint	MATCH		-1	0	4	
-00970ec8	108	108	.bss	D2Direct3D	gD3DGenericTextureCache	?gD3DGenericTextureCache@@3UD3DTextureCacheSetStrc@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	D3DTextureCacheSetStrc	MATCH		-1	0	108	
+00970ec8	108	112	.bss	D2Direct3D	gD3DGenericTextureCache	?gD3DGenericTextureCache@@3UD3DTextureCacheSetStrc@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	D3DTextureCacheSetStrc	MATCH		-1	0	108	
 00970f34	4	4	.bss	D2Direct3D	gpD3DTextureSpritePoolMemory0	_gpD3DTextureSpritePoolMemory0	Source/D2Direct3D/Src/d3dSprite	data	name	uint8_t *	MATCH		-1	0	4	
 00970f38	4	4	.bss	D2Direct3D	gpD3DTextureSpritePoolMemory1	_gpD3DTextureSpritePoolMemory1	Source/D2Direct3D/Src/d3dSprite	data	name	void *	MATCH		-1	0	4	
 00970f3c	4	4	.bss	D2Direct3D	g_pD3DSpriteQuadVB	_g_pD3DSpriteQuadVB	Source/D2Direct3D/Src/d3dSprite	data	name	IDirect3DVertexBuffer *	MATCH		-1	0	4	
@@ -9694,16 +9694,16 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00971148	4	4	.bss	D2Direct3D	gnD3DFontBkColor	?gnD3DFontBkColor@?1??RENDERER_D3D_CreateFontTextures@Renderer@D2Direct3D@@YGXXZ@4KA	Source/D2Direct3D/Src/d3dEngine	data	name	COLORREF	MATCH		-1	0	4	
 00971150	384	384	.bss	D2Direct3D	g_pFontTextureSurface	?g_pFontTextureSurface@@3PAPAXA	Source/D2Direct3D/Renderer/Direct3D	data	name	void *[96]	MATCH		-1	0	384	
 009712d0	384	384	.bss	D2Direct3D	g_pFontTextureHandle	?g_pFontTextureHandle@@3PAPAXA	Source/D2Direct3D/Renderer/Direct3D	data	name	void *[96]	MATCH		-1	0	384	
-00971450	480	480	.bss	D2Direct3D	gaD3DPerspectiveStripVertices	_gaD3DPerspectiveStripVertices	Source/D2Direct3D/Renderer/Direct3D	data	name	D2D3DVertexStrc[15]	MATCH		-1	0	480	
-00971630	128	128	.bss	D2Direct3D	gaD3DPerspectiveVertices	_gaD3DPerspectiveVertices	Source/D2Direct3D/Renderer/Direct3D	data	name	D2D3DVertexStrc[4]	MATCH		-1	0	128	
-009716b0	130	136	.bss	D2Direct3D	gpD3DGroundTileVertexBuffer	_gpD3DGroundTileVertexBuffer	Source/D2Direct3D/Renderer/Direct3D	data	name	ushort[65]	MATCH		-1	0	130	
-00971734	4	4	.bss	D2Direct3D	g_pD3DGroundTileVB	_g_pD3DGroundTileVB	Source/D2Direct3D/Renderer/Direct3D	data	name	IDirect3DVertexBuffer *	MATCH		-1	0	4	
-00971738	1	1	.bss	D2Direct3D	GlobalGreen	_GlobalGreen	Source/D2Direct3D/Renderer/Direct3D	data	name	byte	MATCH		-1	0	1	
-00971739	1	1	.bss	D2Direct3D	GlobalBlue	_GlobalBlue	Source/D2Direct3D/Renderer/Direct3D	data	name	byte	MATCH		-1	0	1	
-0097173a	1	2	.bss	D2Direct3D	GlobalRed	_GlobalRed	Source/D2Direct3D/Renderer/Direct3D	data	name	byte	MATCH		-1	0	1	
+00971450	480	480	.bss	D2Direct3D	gaD3DPerspectiveStripVertices	_gaD3DPerspectiveStripVertices	Source/D2Direct3D/Src/d3dWall	data	name	D2D3DVertexStrc[15]	MATCH		-1	0	480	
+00971630	128	128	.bss	D2Direct3D	gaD3DPerspectiveVertices	_gaD3DPerspectiveVertices	Source/D2Direct3D/Src/d3dWall	data	name	D2D3DVertexStrc[4]	MATCH		-1	0	128	
+009716b0	130	130	.bss	D2Direct3D	gpD3DGroundTileVertexBuffer	_gpD3DGroundTileVertexBuffer	Source/D2Direct3D/Src/d3dWall	data	name	ushort[65]	MATCH		-1	0	130	
+00971734	4	4	.bss	D2Direct3D	g_pD3DGroundTileVB	_g_pD3DGroundTileVB	Source/D2Direct3D/Src/d3dWall	data	name	IDirect3DVertexBuffer *	MATCH		-1	0	4	
+00971738	1	1	.bss	D2Direct3D	GlobalGreen	_GlobalGreen	Source/D2Direct3D/Src/d3dWall	data	name	byte	MATCH		-1	0	1	
+00971739	1	1	.bss	D2Direct3D	GlobalBlue	_GlobalBlue	Source/D2Direct3D/Src/d3dWall	data	name	byte	MATCH		-1	0	1	
+0097173a	1	1	.bss	D2Direct3D	GlobalRed	_GlobalRed	Source/D2Direct3D/Src/d3dWall	data	name	byte	MATCH		-1	0	1	
 00971740	65536	65536	.bss	D2Direct3D	g_aLightingTable	?g_aLightingTable@@3PAEA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint8_t[65536]	MATCH		-1	0	65536	
-00981740	4	4	.bss	D2Direct3D	gnPerspectiveScaleY	_gnPerspectiveScaleY	Source/D2Direct3D/Renderer/Direct3D	data	name	int	MATCH		-1	0	4	
-00981744	4	4	.bss	D2Direct3D	gnPerspectiveScaleZ	_gnPerspectiveScaleZ	Source/D2Direct3D/Renderer/Direct3D	data	name	int	MATCH		-1	0	4	
+00981740	4	4	.bss	D2Direct3D	gnPerspectiveScaleY	_gnPerspectiveScaleY	Source/D2Direct3D/Src/d3dWall	data	name	int	MATCH		-1	0	4	
+00981744	4	4	.bss	D2Direct3D	gnPerspectiveScaleZ	_gnPerspectiveScaleZ	Source/D2Direct3D/Src/d3dWall	data	name	int	MATCH		-1	0	4	
 00981748	32768	32768	.bss	D2Direct3D	g_aPerspectiveZDivisionTable	?g_aPerspectiveZDivisionTable@@3PAIA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint[8192]	MATCH		-1	0	32768	
 00989748	4	4	.bss	D2Direct3D	g_aSmackerSurfaceArray	?g_aSmackerSurfaceArray@@3HA	Source/D2Direct3D/Renderer/Direct3D	data	name	undefined4	MATCH		-1	0	4	
 00989750	128	128	.bss	D2Direct3D	gaD3DSmackerVertices	_gaD3DSmackerVertices	Source/D2Direct3D/Src/d3dSmack	data	name	D2D3DVertexStrc[4]	MATCH		-1	0	128	
@@ -9731,8 +9731,8 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0098a040	288	288	.bss	D2Gdi	gpGlidePaletteTableData	_gpGlidePaletteTableData	Source/D2Gdi/Renderer/Windowed	data	name	BYTE *[72]	MATCH		-1	0	288	
 0098a160	4	4	.bss	D2Gdi	RENDERER_WINDOWED_hPalette	?RENDERER_WINDOWED_hPalette@@3PAUHPALETTE__@@A	Source/D2Gdi/Renderer/Windowed	data	name	HPALETTE	MATCH		-1	0	4	
 0098a164	4	4	.bss	D2Gdi	RENDERER_WINDOWED_hDIBitmap	_RENDERER_WINDOWED_hDIBitmap	Source/D2Gdi/Renderer/Windowed	data	name	HBITMAP	MATCH		-1	0	4	
-0098a168	4	4	.bss	D2Gdi	RENDERER_WINDOWED_nScaleOffsetY	_RENDERER_WINDOWED_nScaleOffsetY	Source/D2Gdi/Renderer/Windowed	data	name	undefined4	MATCH		-1	0	4	
-0098a16c	4	4	.bss	D2Gdi	RENDERER_WINDOWED_nScaleWidth	_RENDERER_WINDOWED_nScaleWidth	Source/D2Gdi/Renderer/Windowed	data	name	undefined4	MATCH		-1	0	4	
+0098a168	4	4	.bss	D2Gdi	RENDERER_WINDOWED_nScaleOffsetY	_RENDERER_WINDOWED_nScaleOffsetY	Source/D2Gdi/Src/gdiSprite	data	name	undefined4	MATCH		-1	0	4	
+0098a16c	4	4	.bss	D2Gdi	RENDERER_WINDOWED_nScaleWidth	_RENDERER_WINDOWED_nScaleWidth	Source/D2Gdi/Src/gdiSprite	data	name	undefined4	MATCH		-1	0	4	
 0098a170	4	4	.bss	D2Gdi	RENDERER_WINDOWED_hDebugFont	_RENDERER_WINDOWED_hDebugFont	Source/D2Gdi/Renderer/Windowed	data	name	HFONT	MATCH		-1	0	4	
 0098a174	4	4	.bss	D2Gdi	gnSmackerGlideXOffset	?gnSmackerGlideXOffset@?1??DrawString@Windowed@Renderer@D2Gdi@@YIXHHPAD0@Z@4IA	Source/D2Gdi/Renderer/Windowed	data	name	undefined4	MATCH		-1	0	4	
 0098a178	260	260	.bss	D2Gdi	gnSmackerGlideYOffset	_gnSmackerGlideYOffset	Source/D2Gdi/Renderer/Windowed	data	name	D2SmackerGlideBufferStrc	MATCH		-1	0	260	
