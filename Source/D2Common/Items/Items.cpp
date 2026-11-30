@@ -1578,17 +1578,17 @@ uint32_t __stdcall ITEM_CheckIfItemHasDurability(D2UnitStrc * pUnit) {
     return 0;
 }
 
-bool __stdcall TXT_Items_GetGemSockets(uint32_t nItemClassId) {
+uint8_t __stdcall TXT_Items_GetGemSockets(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
     if (!pItemsTxt) {
-      return false;
+      return 0;
     }
 
     return pItemsTxt->bGemSockets;
 }
 
 // 1.14d mac: 00174230
-int32_t __stdcall ITEM_GetSocketsCount(D2UnitStrc * pUnit) {
+uint8_t __stdcall ITEM_GetSocketsCount(D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xea6);
       exit(-1);
@@ -1600,7 +1600,7 @@ int32_t __stdcall ITEM_GetSocketsCount(D2UnitStrc * pUnit) {
       }
 
       nSocketCount = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_numsockets, 0);
-      return nSocketCount;
+      return (uint8_t)nSocketCount;
     }
 }
 
@@ -3705,7 +3705,6 @@ D2RuneTableStrc * __stdcall CalculateRunewordByItem(D2UnitStrc * pItem) {
     uint32_t nFilledSocketCount;
     nFilledSocketCount = nSocketedItemCount;
     _nSocketCount = ITEM_GetSocketsCount(pItem);
-    _nSocketCount &= 0xff;
     if (_nSocketCount != nSocketedItemCount) {
       return nullptr;
     }

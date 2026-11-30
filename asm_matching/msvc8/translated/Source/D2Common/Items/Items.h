@@ -485,7 +485,7 @@ int16_t __stdcall ITEM_GetItemsTxt_wDexBonus(struct D2UnitStrc * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 int32_t __stdcall ITEM_GetItemsTxt_bHasInv(struct D2UnitStrc * pUnit);
 uint32_t __stdcall ITEM_CheckIfItemHasDurability(struct D2UnitStrc * pUnit);
-int32_t __stdcall ITEM_GetSocketsCount(struct D2UnitStrc * pUnit);
+uint8_t __stdcall ITEM_GetSocketsCount(struct D2UnitStrc * pUnit);
 // Returns the full 32-bit gem/rune apply type: 00629a79 tail-calls 00629a00 and returns its EAX unchanged. Typed bool, the decompiler split EAX into a byte plus a phantom upper-24-bit local, and callers composed the index from an unassigned value.
 uint32_t __stdcall ITEM_GetItemsTxt_bGemApplyType(struct D2UnitStrc * pUnit);
 uint32_t __stdcall TXT_ItemTypes_CheckEquivalence(uint32_t nItemClassId, eD2ItemTypes eItemType);
@@ -612,7 +612,7 @@ int32_t __stdcall TXT_Items_GetMinStack(uint32_t nItemClassId);
 uint32_t __stdcall TXT_Items_GetBitFieldAnd0x08(struct D2UnitStrc * pUnit);
 bool __stdcall ITEM_GetItemsTxt_bDurWarning(struct D2UnitStrc * pUnit);
 BOOL __stdcall TXT_Items_GetHavInv(uint32_t nItemClassId);
-bool __stdcall TXT_Items_GetGemSockets(uint32_t nItemClassId);
+uint8_t __stdcall TXT_Items_GetGemSockets(uint32_t nItemClassId);
 uint32_t __stdcall TXT_Items_GetGemApplyType(uint32_t nItemClassId);
 uint32_t __stdcall TXT_Items_GetBitFieldAnd0x04(uint32_t nItemClassId);
 uint32_t __stdcall TXT_Items_IsNotQuestOrHammerType(uint32_t nItemClassId);
