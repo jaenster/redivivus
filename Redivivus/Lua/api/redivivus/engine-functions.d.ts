@@ -2463,7 +2463,7 @@ export interface NS_D2Client_SKILLS_SkillsSor<T extends Tier> {
     readonly "Skills_CltDoFunc_Sor_ThunderStormBolt": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number, nSkillLvl: number) => number>;
     readonly "Skills_CltStFunc_ApplyInfernoState": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number, nSkillLvl: number) => number>;
     readonly "Skills_CltStFunc_CheckCasterHasRoomNotInTown": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number, nSkillLvl: number) => number>;
-    readonly "Skills_CltStFunc_CheckTargetInAuraRange": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number, nTargetY: number) => number>;
+    readonly "Skills_CltStFunc_CheckTargetInAuraRange": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number, nSkillLvl: number) => number>;
 }
 export interface NS_D2Client_SRC<T extends Tier> {
     readonly "CelCmp": NS_D2Client_SRC_CelCmp<T>;

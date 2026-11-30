@@ -21,6 +21,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/Unit/UnitSnd.data.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -2534,9 +2535,8 @@ static eD2UnitType GetSndUnitType(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0012962f
 static int32_t GetSndUnitMode(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = pUnit ? pUnit->eUnitType : UNIT_COUNT;
-    int nClassId = !pUnit ? -1 : pUnit->nClassId;
-
+    eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    int nClassId = D2Common::Units::GetClassIdInline(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     if (eUnitType == UNIT_PLAYER) {
       D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\UnitSnd.cpp", 0xb19);

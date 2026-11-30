@@ -183,7 +183,14 @@ static int gObjModeTokens[8] = {}; D2_STATIC_GUARD(gObjModeTokens, "gObjModeToke
 static int gMonModeTokens[16] = {}; D2_STATIC_GUARD(gMonModeTokens, "gMonModeTokens");
 static int gArmTypeTokens[3] = {}; D2_STATIC_GUARD(gArmTypeTokens, "gArmTypeTokens");
 
+// The shared unit getters, included beside their only users: the header's own note explains why
+// its unused statics stay out of the rest of the TU.
+#include "Source/D2Common/Units/Units.twin.inline.h"
+
 namespace D2Client::Engine::GfxUtil {
+
+using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetTypeInline;
 
 static void GFXUTIL_PadTokenString(char * szText1, char * szText2) {
     const char cInput0 = szText1[0];
@@ -656,14 +663,8 @@ BOOL __fastcall GFXUTIL_UnitHasAnimMode(D2UnitStrc * pUnit, uint32_t nMode) {
       return 0;
     }
 
-    eD2UnitType eType = UNIT_COUNT;
-    if (pUnit) {
-      eType = pUnit->eUnitType;
-      nClassId = pUnit->nClassId;
-    } else {
-      nClassId = -1;
-    }
-
+    eD2UnitType eType = GetTypeInline(pUnit);
+    nClassId = GetClassIdInline(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eType, &nClassId, &nAnimMode, ".\\ENGINE\\GfxUtil.cpp", 0x25b);
     switch (eType) {
@@ -689,7 +690,7 @@ BOOL __fastcall GFXUTIL_UnitHasAnimMode(D2UnitStrc * pUnit, uint32_t nMode) {
       break;
       case UNIT_MONSTER:
         pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
-      if (pMonStats2 && (uint8_t)Fog::BitBuffer::gadwBitMasks[nMode & 7] & pMonStats2->HD[(int)nMode >> 3]) {
+      if (pMonStats2 && pMonStats2->HD[(int)nMode >> 3] & Fog::BitBuffer::gadwBitMasks[nMode & 7]) {
         return 1;
       }
 
@@ -874,11 +875,8 @@ static void __stdcall GFXUTIL_UpdateDirectionForMode(uint32_t nDirection, int32_
       return;
     }
 
-    eD2UnitType eType = UNIT_COUNT;
-    if (pUnit) {
-      eType = pUnit->eUnitType;
-    }
-    nClassId = !pUnit ? -1 : pUnit->nClassId;
+    eD2UnitType eType = GetTypeInline(pUnit);
+    nClassId = GetClassIdInline(pUnit);
 
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eType, &nClassId, &nAnimMode, ".\\ENGINE\\GfxUtil.cpp", 0x53c);
