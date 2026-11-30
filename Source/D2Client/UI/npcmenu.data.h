@@ -12,6 +12,8 @@
 #endif
 
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Client/D2GSPacketSrv0x2A.h"
+#include "Source/D2Game/D2Game.h"
 
 // Forward declarations
 struct D2BitBufferStrc;
@@ -56,45 +58,67 @@ extern D2SpeechBankStrc D2SpeechBankStrc_ARRAY_00726600[16];
 extern D2SpeechBankStrc D2SpeechBankStrc_ARRAY_007266f0[12];
 extern D2SpeechBankStrc D2SpeechBankStrc_ARRAY_007267a8[11];
 extern D2NPCSpeechStrc D2NPCSpeech[46];
-extern D2BitBufferStrc * gpGameQuestRecord;
-extern ::ListBoxWrapper * gpNpcMenuMercListBox;
 extern DC6 * gpNpcMenuShopInventoryDC6;
+
+// The NPC-menu state, 0x007c0c68 .. 0x007c0dc7 (0x160 bytes), one packed object: its members sit
+// at odd addresses (geNpcUiState 007c0c6b, gnNpcMenuRepairCostGold 007c0c77), the Mac build lays
+// it out at the same offsets (0044f17d), NPCMENU_Initialize clears it with one
+// memset(0x007c0c68, 0, 0x160), and its 16-bit members are read with word loads and
+// incremented in memory (add word ptr [007c0dae], 1), which VC8 emits for a struct member and
+// not for a lone global.
+D2_PACKED_BEGIN struct __attribute__((packed)) D2NpcMenuStateStrc {
+    /* 0x000 */ uint8_t bInitialized;
+    /* 0x001 */ uint8_t nActiveMode;
+    /* 0x002 */ uint8_t bRandomDialogSeed;
+    /* 0x003 */ eD2NpcUiState eNpcUiState;
+    /* 0x007 */ uint32_t dwUnk0x07;
+    /* 0x00B */ int nPlayerGold;
+    /* 0x00F */ uint16_t nRepairCostGold;
+    /* 0x011 */ uint16_t nTradeActionGold;
+    /* 0x013 */ uint16_t nScrollCompleteMode;
+    /* 0x015 */ D2NPCSpeechStrc * pCurrentSpeech;
+    /* 0x019 */ uint32_t nCainIdentifyGUID;
+    /* 0x01D */ D2MercForHire aMercForHire[10];
+    /* 0x0BD */ int nCurrentInteractedNpcGUID;
+    /* 0x0C1 */ BOOL bInteractingWithNpc;
+    /* 0x0C5 */ int nCurrentInteractedNpcClassId;
+    /* 0x0C9 */ uint32_t nTransactionType;
+    /* 0x0CD */ uint32_t dwUnk0xCD;
+    /* 0x0D1 */ BOOL bTransactionMode1;
+    /* 0x0D5 */ short bTransactionMode2;
+    /* 0x0D7 */ uint32_t nPreviousGold;
+    /* 0x0DB */ D2BitBufferStrc * pBitBuffer;
+    /* 0x0DF */ D2BitBufferStrc * pGameQuestRecord;
+    /* 0x0E3 */ int nPendingUnk;
+    /* 0x0E7 */ int nPendingItemCost;
+    /* 0x0EB */ uint32_t nCurrentNpcClassId;
+    /* 0x0EF */ uint32_t nCurrentNpcGUID;
+    /* 0x0F3 */ uint32_t nLastTransactionGold;
+    /* 0x0F7 */ D2DialogStrc * pTransactionConfirmDialog;
+    /* 0x0FB */ D2DialogStrc * pTradeErrorDialog;
+    /* 0x0FF */ D2DialogStrc * pTransactionWaitDialog;
+    /* 0x103 */ D2DialogStrc * pInteractionDialog;
+    /* 0x107 */ D2DialogStrc * pGossipDialog;
+    /* 0x10B */ D2DialogStrc * pActionConfirmDialog;
+    /* 0x10F */ D2DialogStrc * pMercListDialog;
+    /* 0x113 */ D2DialogStrc * pMainMenuDialog;
+    /* 0x117 */ uint32_t nTransactionCost;
+    /* 0x11B */ ::ListBoxWrapper * pMercListBox;
+    /* 0x11F */ D2GSPacketSrv0x2A tTradePacket;
+    /* 0x12E */ uint32_t nActiveContainer;
+    /* 0x132 */ short aHandledMessageIds[9];
+    /* 0x144 */ uint16_t wUnk0x144;
+    /* 0x146 */ uint16_t nScrollMessageHead;
+    /* 0x148 */ uint32_t nShopMode;
+    /* 0x14C */ uint32_t nNpcSoundIndex;
+    /* 0x150 */ uint32_t nNpcClassId;
+    /* 0x154 */ uint32_t nDialogX;
+    /* 0x158 */ uint32_t nDialogY;
+    /* 0x15C */ uint32_t nDialogWidth;
+}; D2_PACKED_END
+static_assert(sizeof(D2NpcMenuStateStrc) == 0x160, "D2NpcMenuStateStrc is 0x160 bytes");
 
 namespace D2Client::UI::npcmenu {
 extern short nMercNameId;
-// NPC-menu state region: 0x007c0c68 .. 0x007c0dc7 (0x160 bytes).
-// NPCMENU_Initialize @004b23e0 zeroes this whole run with one memset(0x007c0c68, 0, 0x160);
-// the run holds 45 individually named globals and ends exactly on the next symbol
-// (gpNpcMenuShopInventoryDC6 @007c0dc8, which the same function assigns right after).
-// 339 of the 352 bytes are defined data; the 13 remaining are unnamed filler
-// (007c0c6f-72, 007c0d35-38, 007c0d3a-3c, 007c0dac-ad).
-// The memset is legitimate here: this is one contiguous .data region in the original.
-// It must NOT be collapsed into a struct - the members carry their own xrefs
-// (nUnknownUiRelatedMaybe 76, nCurrentInteractedNpcGUID 103, bInteractingWithNpc 53, ...).
-// The defect is in the emitted C++ layout, not in this program: the generator emits
-// memset(&gbNpcMenuInitialized, 0, 0x160) through a 1-byte global whose neighbours the
-// linker may place anywhere. The emitter must either lay this address run out contiguously
-// or expand the memset into per-global stores.
-extern uint8_t gbNpcMenuInitialized;
-extern uint8_t gnNpcMenuActiveMode;
+extern D2NpcMenuStateStrc gNpcMenuState;
 } // namespace D2Client::UI::npcmenu
-
-namespace D2Client::_Interaction {
-extern eD2NpcUiState geNpcUiState;
-extern BOOL bInteractingWithNpc;
-extern int nCurrentInteractedNpcClassId;
-} // namespace D2Client::_Interaction
-
-namespace D2Client::Merc {
-extern struct D2MercForHire D2MercForHire[10];
-} // namespace D2Client::Merc
-
-namespace D2Client::UI::Dialog {
-extern D2DialogStrc * gpNpcTransactionConfirmDialog;
-extern D2DialogStrc * gpNpcTransactionWaitDialog;
-extern D2DialogStrc * gpNpcInteractionDialog;
-extern D2DialogStrc * gpNpcGossipDialog;
-extern D2DialogStrc * gpNpcActionConfirmDialog;
-extern D2DialogStrc * gpNpcMercListDialog;
-extern D2DialogStrc * gpNpcMainMenuDialog;
-} // namespace D2Client::UI::Dialog
