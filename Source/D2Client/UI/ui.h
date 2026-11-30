@@ -92,6 +92,15 @@ union DRAW_UI_StatWindow_I_Slotm10 {
 };
 
 #endif // D2_MODULE_D2Client
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
+union UI_ShowGoldTransactionDialog_Slotm14 {
+    operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
+
+    /* 0x00 */ int32_t nTransactionTypeSaved;
+    /* 0x00 */ void * pAllocCtx;
+};
+
+#endif // D2_MODULE_D2Client
 namespace D2Client::UI::ui {
 
 // Function declarations
@@ -284,6 +293,7 @@ BOOL __stdcall thunk_NPCSHOP_IsRepairTabActive();
 void __stdcall INPUT_GambleRepairClick(struct D2UIMouseMsgStrc * pMsg);
 void __fastcall UI_HandleHoradricCubePacket(uint8_t * pPacket);
 void __fastcall UI_OpenHoradricCubeWithNpcInteraction(int nNpcShopTab);
+_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca05c(struct EHExceptionRecord * pExceptionRecord, struct EHRegistrationNode * pRegistrationNode, struct _CONTEXT * pContext, void * pDispatcherContext);
 void StaticInit_6caa10();
 void StaticInit_gU16ImmunityStringBuffer1();
 void StaticInit_gU16ImmunityStringBuffer2();

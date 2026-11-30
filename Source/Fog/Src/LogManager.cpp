@@ -1306,6 +1306,11 @@ struct LogLink {
       Unlink();
     }
 
+    // The element after this link, or null at the list's end.
+    void* Next() {
+      return m_next > 0 ? (void*)m_next : 0;
+    }
+
     void Unlink() {
       LogLink* pPrev = m_prevlink;
       if (pPrev) {
@@ -1358,10 +1363,6 @@ struct LogList {
     void UnlinkAll();
     void Clear();
     T* NewNode(int32_t nLocation, int32_t nExtraBytes, uint32_t dwFlags);
-
-    T* Head() {
-      return m_terminator.m_next > 0 ? (T*)m_terminator.m_next : 0;
-    }
 };
 
 template<class T>
@@ -1563,7 +1564,7 @@ DWORD __stdcall LOGMANAGER_LogWriterThreadProc(void * lpThreadParam) {
     do {
       LogMessage* pNode;
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLogMessageQueueCS);
-      pNode = ((LogList<LogMessage>*)&gLogMessageQueueHead)->Head();
+      pNode = (LogMessage*)((LogList<LogMessage>*)&gLogMessageQueueHead)->m_terminator.Next();
       if (pNode) {
         pNode->m_link.Unlink();
         gLogMessageQueueCount--;
