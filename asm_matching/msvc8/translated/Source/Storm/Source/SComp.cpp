@@ -5,6 +5,7 @@
 #include "Source/Storm/3rdparty/PKWARE/implode.h"
 #include "Source/Storm/3rdparty/zlib/deflate.h"
 #include "Source/Storm/3rdparty/zlib/inflate.h"
+#include "Source/Storm/H/stpl.h"
 #include "Source/Storm/Source/SErr.h"
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/StormRoot.h"
@@ -1421,26 +1422,36 @@ void __fastcall LINKEDLIST_MoveNode(int * * pListHead, int, int * * pNode, int32
     }
 }
 
-void __fastcall LINKEDLIST_UnlinkAll(StormLinkedListStrc * pList) {
-    StormLinkStrc** pPrevLink;
-    StormLinkStrc* pNode;
+}}} // namespace Storm::Source::SComp
+
+struct HUFFNODE;
+
+// TSList<HUFFNODE>::UnlinkAll on the encoder's node lists. HUFFNODE is SComp.cpp's own node type
+// (PowerPC symbol TSList<?%...Scomp.cpp...::HUFFNODE, 0>::UnlinkAll). The original declares it in an
+// anonymous namespace; it is global here because the anonymous namespace's mangled name depends
+// on the compile path, which would make the symbol differ between checkouts.
+template<> __declspec(noinline) inline void TSList<HUFFNODE, TSGetLink<HUFFNODE>>::UnlinkAll() {
+    TSLink<HUFFNODE>** ppPrevSlot;
+    TSLink<HUFFNODE>* pNode;
     while (true) {
-      StormLinkStrc* pNext;
-      pNode = (intptr_t)(StormLinkStrc*)pList->head.pNext > 0 ? (StormLinkStrc*)pList->head.pNext : 0;
+      TSLink<HUFFNODE>* pNextNode;
+      pNode = (intptr_t)(TSLink<HUFFNODE>*)this->m_terminator.m_next > 0 ? (TSLink<HUFFNODE>*)this->m_terminator.m_next : 0;
       if (!pNode) {
         break;
       }
 
-      pNext = pNode->pPrevLink;
-      if (pNext) {
-        pPrevLink = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-        *pPrevLink = pNext;
-        pNode->pPrevLink->pNext = pNode->pNext;
-        pNode->pPrevLink = 0;
-        pNode->pNext = 0;
+      pNextNode = pNode->m_prevlink;
+      if (pNextNode) {
+        ppPrevSlot = (TSLink<HUFFNODE>**)D2_StormNextLink(pNode, -1);
+        *ppPrevSlot = pNextNode;
+        pNode->m_prevlink->m_next = pNode->m_next;
+        pNode->m_prevlink = 0;
+        pNode->m_next = 0;
       }
     }
 }
+
+namespace Storm { namespace Source { namespace SComp {
 
 void * __fastcall LINKEDLIST_LinkBefore(void * pNode) {
     ((D2CompressHuffNodeStrc*)pNode)->pNext = 0;
@@ -4181,7 +4192,7 @@ void __fastcall COMPRESS_UpdateFrequencies(D2CompressEncoderStrc * pEncoder, int
 
 void __fastcall COMPRESS_FlushEncoderState(StormLinkedListStrc * pEncoder) {
     StormLinkStrc** pPrevLink;
-    LINKEDLIST_UnlinkAll(pEncoder);
+    ((TSList<HUFFNODE, TSGetLink<HUFFNODE>>*)pEncoder)->UnlinkAll();
     StormLinkStrc* pSVar1 = &pEncoder->head;
     StormLinkStrc* pNode = pSVar1->pPrevLink;
     if (!pNode) {
@@ -4320,31 +4331,32 @@ void __fastcall COMPRESS_EncodeSymbol(D2CompressEncoderStrc * pEncoder, int, int
 }
 
 void __fastcall COMPRESS_DestroyEncoderContext(D2CompressEncoderStrc * pEncoder) {
-    D2CompressHuffNodeStrc** pPrevLink;
-    D2CompressHuffNodeStrc** pPrevLink2;
-    LINKEDLIST_UnlinkAll((StormLinkedListStrc*)&pEncoder->nFreeListLinkOff);
-    D2CompressHuffNodeStrc** ppDVar1 = &pEncoder->pSortedListRoot;
-    D2CompressHuffNodeStrc* pNode = *ppDVar1;
+    StormLinkStrc** pPrevLink;
+    StormLinkedListStrc* pSortedList = (StormLinkedListStrc*)&pEncoder->nFreeListLinkOff;
+    ((TSList<HUFFNODE, TSGetLink<HUFFNODE>>*)pSortedList)->UnlinkAll();
+    StormLinkStrc* pTerminator = &pSortedList->head;
+    StormLinkStrc* pNode = pTerminator->pPrevLink;
     if (pNode) {
-      pPrevLink = (D2CompressHuffNodeStrc**)D2_StormNextLink(ppDVar1, -1);
+      pPrevLink = (StormLinkStrc**)D2_StormNextLink(pTerminator, -1);
       *pPrevLink = pNode;
-      (*ppDVar1)->nPrevOffset = pEncoder->pWeightedListHead;
-      *ppDVar1 = 0;
-      pEncoder->pWeightedListHead = 0;
+      pTerminator->pPrevLink->pNext = pTerminator->pNext;
+      pTerminator->pPrevLink = 0;
+      pTerminator->pNext = 0;
     }
 
-    LINKEDLIST_UnlinkAll((StormLinkedListStrc*)&pEncoder->nFreeListBack);
-    ppDVar1 = &pEncoder->pFreeListSentinel;
-    pNode = *ppDVar1;
+    StormLinkedListStrc* pFreeList = (StormLinkedListStrc*)&pEncoder->nFreeListBack;
+    ((TSList<HUFFNODE, TSGetLink<HUFFNODE>>*)pFreeList)->UnlinkAll();
+    pTerminator = &pFreeList->head;
+    pNode = pTerminator->pPrevLink;
     if (pNode) {
-      pPrevLink2 = (D2CompressHuffNodeStrc**)D2_StormNextLink(ppDVar1, -1);
-      *pPrevLink2 = pNode;
-      (*ppDVar1)->nPrevOffset = (D2CompressHuffNodeStrc*)pEncoder->ppFreeListTailLink;
-      *ppDVar1 = 0;
-      pEncoder->ppFreeListTailLink = 0;
+      pPrevLink = (StormLinkStrc**)D2_StormNextLink(pTerminator, -1);
+      *pPrevLink = pNode;
+      pTerminator->pPrevLink->pNext = pTerminator->pNext;
+      pTerminator->pPrevLink = 0;
+      pTerminator->pNext = 0;
     }
 
-    _eh_vector_destructor_iterator_(pEncoder->aNodePool, sizeof(D2CompressHuffNodeStrc), 0x203, (void (__fastcall *)(void*))LINKEDLIST_NodeDestructor);
+    _eh_vector_destructor_iterator_(pEncoder->aNodePool, sizeof(D2CompressHuffNodeStrc), sizeof(pEncoder->aNodePool) / sizeof(pEncoder->aNodePool[0]), (void (__fastcall *)(void*))LINKEDLIST_NodeDestructor);
 }
 
 int __fastcall HUFFMAN_DecompressBlock(D2HuffmanContextStrc * pDecoderCtx, int, uint8_t * pDst, int32_t nDstMax, D2BitStreamReaderStrc * pBitBuf) {

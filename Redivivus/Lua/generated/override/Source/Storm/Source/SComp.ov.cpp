@@ -56,7 +56,7 @@ namespace Storm::Source::SComp { constexpr auto d2lua_ov_13943 = &HUFFMAN_Decode
 namespace Storm::Source::SComp { constexpr auto d2lua_ov_13944 = &LINKEDLIST_NodeDestructor_Unref_0041ed30; }
 namespace Storm::Source::SComp { constexpr auto d2lua_ov_13945 = &Unreferenced_0041ed70; }
 namespace Storm::Source::SComp { constexpr auto d2lua_ov_13946 = &LINKEDLIST_MoveNode; }
-namespace Storm::Source::SComp { constexpr auto d2lua_ov_13947 = &LINKEDLIST_UnlinkAll; }
+constexpr auto d2lua_ov_13947 = static_cast<void (TSList<HUFFNODE, TSGetLink<HUFFNODE>>::*)()>(&TSList<HUFFNODE, TSGetLink<HUFFNODE>>::UnlinkAll);
 namespace Storm::Source::SComp { constexpr auto d2lua_ov_13948 = &LINKEDLIST_LinkBefore; }
 namespace Storm::Source::SComp { constexpr auto d2lua_ov_13949 = &LINKEDLIST_NodeDestructor; }
 namespace Storm::Source::SComp { constexpr auto d2lua_ov_13950 = &HUFFMAN_AllocateNode; }
@@ -128,7 +128,7 @@ D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_DecodeSymbol", ::Storm::Source::SComp
 D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041ed30", ::Storm::Source::SComp::d2lua_ov_13944, "vp");
 D2LUA_OV_CHECK("Storm.Source.SComp.Unreferenced_0041ed70", ::Storm::Source::SComp::d2lua_ov_13945, "pp");
 D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_MoveNode", ::Storm::Source::SComp::d2lua_ov_13946, "vppnp");
-D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_UnlinkAll", ::Storm::Source::SComp::d2lua_ov_13947, "vp");
+D2LUA_OV_CHECK("Storm.TSList_HUFFNODE_TSGetLink_HUFFNODE.UnlinkAll", ::d2lua_ov_13947, "vp");
 D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_LinkBefore", ::Storm::Source::SComp::d2lua_ov_13948, "pp");
 D2LUA_OV_CHECK("Storm.Source.SComp.LINKEDLIST_NodeDestructor", ::Storm::Source::SComp::d2lua_ov_13949, "vp");
 D2LUA_OV_CHECK("Storm.Source.SComp.HUFFMAN_AllocateNode", ::Storm::Source::SComp::d2lua_ov_13950, "ppn");
@@ -201,7 +201,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13944, "Storm.Source.SComp.LINKEDLIST_NodeDestructor_Unref_0041ed30", ::Storm::Source::SComp::d2lua_ov_13944, 6, "vp", "StormLinkStrc"),
     D2LUA_OV(13945, "Storm.Source.SComp.Unreferenced_0041ed70", ::Storm::Source::SComp::d2lua_ov_13945, 6, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
     D2LUA_OV(13946, "Storm.Source.SComp.LINKEDLIST_MoveNode", ::Storm::Source::SComp::d2lua_ov_13946, 6, "vppnp", "int|int|int"),
-    D2LUA_OV(13947, "Storm.Source.SComp.LINKEDLIST_UnlinkAll", ::Storm::Source::SComp::d2lua_ov_13947, 6, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(13947, "Storm.TSList_HUFFNODE_TSGetLink_HUFFNODE.UnlinkAll", ::d2lua_ov_13947, 6, "vp", "TSList_HUFFNODE_TSGetLink_HUFFNODE"),
     D2LUA_OV(13948, "Storm.Source.SComp.LINKEDLIST_LinkBefore", ::Storm::Source::SComp::d2lua_ov_13948, 6, "pp", "void|void"),
     D2LUA_OV(13949, "Storm.Source.SComp.LINKEDLIST_NodeDestructor", ::Storm::Source::SComp::d2lua_ov_13949, 6, "vp", "StormLinkStrc"),
     D2LUA_OV(13950, "Storm.Source.SComp.HUFFMAN_AllocateNode", ::Storm::Source::SComp::d2lua_ov_13950, 6, "ppn", "D2CompressHuffNodeStrc|D2HuffmanContextStrc"),

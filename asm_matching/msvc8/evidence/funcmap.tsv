@@ -657,10 +657,10 @@ start	end	name	tu	symbol	method	detail
 00418880	004188b2	Storm::Source::SFile::SFILE_CloseAllOpenFiles1_Unref_00418880	Source/Storm/Source/SFile	?SFILE_CloseAllOpenFiles1_Unref_00418880@SFile@Source@Storm@@YIXPAUD2ArchiveStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 004188c0	004188f2	Storm::Source::SFile::SFILE_CloseAllOpenFiles1_Unref_004188c0	Source/Storm/Source/SFile	?SFILE_CloseAllOpenFiles1_Unref_004188c0@SFile@Source@Storm@@YIXPAUD2ArchiveStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00418900	0041893d	TSList<>::UnlinkAll	Source/Storm/Source/SFile	?UnlinkAll@?$TSList@UARCHIVEREC@@V?$TSGetLink@UARCHIVEREC@@@@@@QAEXXZ	sourcemap	sourcemap SFile.cpp.map (the copy the link keeps, Source/Storm/Source/SFile)
-00418940	0041897d	Storm::Source::SFile::SFILE_CloseStreamHandle2	Source/Storm/Source/SFile	?SFILE_CloseStreamHandle2@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+00418940	0041897d	TSList<>::UnlinkAll	Source/Storm/Source/SFile	?UnlinkAll@?$TSList@UREQUEST@@V?$TSGetLink@UREQUEST@@@@@@QAEXXZ	sourcemap	sourcemap SFile.cpp.map (the copy the link keeps, Source/Storm/Source/SFile)
 00418980	004189bd	TSList<>::UnlinkAll	Source/Storm/Source/SFile	?UnlinkAll@?$TSList@UFILEREC@@V?$TSGetLink@UFILEREC@@@@@@QAEXXZ	sourcemap	sourcemap SFile.cpp.map (the copy the link keeps, Source/Storm/Source/SFile)
 004189c0	004189fd	TSList<>::UnlinkAll	Source/Storm/Source/SFile	?UnlinkAll@?$TSList@UEVENTREC@@V?$TSGetLink@UEVENTREC@@@@@@QAEXXZ	sourcemap	sourcemap SFile.cpp.map (the copy the link keeps, Source/Storm/Source/SFile)
-00418a00	00418a3d	Storm::Source::SFile::SFILE_CloseStreamHandle5	Source/Storm/Source/SFile	?SFILE_CloseStreamHandle5@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+00418a00	00418a3d	TSList<>::UnlinkAll	Source/Storm/Source/SFile	?UnlinkAll@?$TSList@UAUDIOSTREAM@@V?$TSGetLink@UAUDIOSTREAM@@@@@@QAEXXZ	sourcemap	sourcemap SFile.cpp.map (the copy the link keeps, Source/Storm/Source/SFile)
 00418a40	00418a50	Storm::Source::SFile::Unreferenced_00418a40	Source/Storm/Source/SFile	?Unreferenced_00418a40@SFile@Source@Storm@@YIPAUStormLinkStrc@@PAU4@@Z	sourcemap	sourcemap SFile.cpp.map
 00418a50	00418b20	Storm::Source::SFile::SFILE_FreeArchiveRecord	Source/Storm/Source/SFile	?SFILE_FreeArchiveRecord@SFile@Source@Storm@@YIXPAUD2ArchiveStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00418b20	00418b4b	Storm::Source::SFile::SFILE_FreeArchiveRecord1	Source/Storm/Source/SFile	?SFILE_FreeArchiveRecord1@SFile@Source@Storm@@YIPAUD2ArchiveStrc@@PAU4@HE@Z	sourcemap	sourcemap SFile.cpp.map
@@ -861,7 +861,7 @@ start	end	name	tu	symbol	method	detail
 0041ed30	0041ed62	Storm::Source::SComp::LINKEDLIST_NodeDestructor_Unref_0041ed30	Source/Storm/Source/SComp	?LINKEDLIST_NodeDestructor_Unref_0041ed30@SComp@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SComp.cpp.map
 0041ed70	0041ed90	Storm::Source::SComp::Unreferenced_0041ed70	Source/Storm/Source/SComp	?Unreferenced_0041ed70@SComp@Source@Storm@@YIPAUStormLinkedListStrc@@PAU4@@Z	sourcemap	sourcemap SComp.cpp.map
 0041ed90	0041ee31	Storm::Source::SComp::LINKEDLIST_MoveNode	Source/Storm/Source/SComp	?LINKEDLIST_MoveNode@SComp@Source@Storm@@YIXPAPAHH0H0@Z	sourcemap	sourcemap SComp.cpp.map
-0041ee40	0041ee7d	Storm::Source::SComp::LINKEDLIST_UnlinkAll	Source/Storm/Source/SComp	?LINKEDLIST_UnlinkAll@SComp@Source@Storm@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SComp.cpp.map
+0041ee40	0041ee7d	TSList<>::UnlinkAll	Source/Storm/Source/SComp	?UnlinkAll@?$TSList@UHUFFNODE@@V?$TSGetLink@UHUFFNODE@@@@@@QAEXXZ	sourcemap	sourcemap SComp.cpp.map (the copy the link keeps, Source/Storm/Source/SComp)
 0041ee80	0041ee90	Storm::Source::SComp::LINKEDLIST_LinkBefore	Source/Storm/Source/SComp	?LINKEDLIST_LinkBefore@SComp@Source@Storm@@YIPAXPAX@Z	sourcemap	sourcemap SComp.cpp.map
 0041ee90	0041eec2	Storm::Source::SComp::LINKEDLIST_NodeDestructor	Source/Storm/Source/SComp	?LINKEDLIST_NodeDestructor@SComp@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SComp.cpp.map
 0041eed0	0041ef1d	Storm::Source::SComp::HUFFMAN_AllocateNode	Source/Storm/Source/SComp	?HUFFMAN_AllocateNode@SComp@Source@Storm@@YIPAUD2CompressHuffNodeStrc@@PAUD2HuffmanContextStrc@@HH@Z	sourcemap	sourcemap SComp.cpp.map

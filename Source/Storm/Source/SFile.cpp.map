@@ -3930,7 +3930,7 @@
       "dh": "973d809f"
     },
     {
-      "name": "SFILE_CloseStreamHandle2",
+      "name": "UnlinkAll",
       "address": "00418940",
       "lines": [
         {
@@ -3938,23 +3938,17 @@
           "address": "00418940"
         }
       ],
-      "namespace": "Storm::Source::SFile",
+      "namespace": "TSList<REQUEST, TSGetLink<REQUEST>>",
       "calledFunctions": [
-        "SFILE_CloseStreamHandle2"
+        "UnlinkAll"
       ],
       "usedTypes": [
-        "StormLinkStrc",
-        "StormLinkStrc *",
-        "StormLinkedListStrc",
+        "TSLink<REQUEST>",
+        "TSLink<REQUEST> *",
+        "TSList<REQUEST, TSGetLink<REQUEST>>",
         "uint32_t"
       ],
-      "dh": "d9fcf168",
-      "paramStorage": [
-        [
-          "pThis",
-          "ECX:4"
-        ]
-      ]
+      "dh": "d9fcf168"
     },
     {
       "name": "UnlinkAll",
@@ -3999,7 +3993,7 @@
       "dh": "4f7e8d3a"
     },
     {
-      "name": "SFILE_CloseStreamHandle5",
+      "name": "UnlinkAll",
       "address": "00418a00",
       "lines": [
         {
@@ -4007,23 +4001,17 @@
           "address": "00418a00"
         }
       ],
-      "namespace": "Storm::Source::SFile",
+      "namespace": "TSList<AUDIOSTREAM, TSGetLink<AUDIOSTREAM>>",
       "calledFunctions": [
-        "SFILE_CloseStreamHandle5"
+        "UnlinkAll"
       ],
       "usedTypes": [
-        "StormLinkStrc",
-        "StormLinkStrc *",
-        "StormLinkedListStrc",
+        "TSLink<AUDIOSTREAM>",
+        "TSLink<AUDIOSTREAM> *",
+        "TSList<AUDIOSTREAM, TSGetLink<AUDIOSTREAM>>",
         "uint32_t"
       ],
-      "dh": "286b0e61",
-      "paramStorage": [
-        [
-          "pThis",
-          "ECX:4"
-        ]
-      ]
+      "dh": "286b0e61"
     },
     {
       "name": "Unreferenced_00418a40",
@@ -4265,7 +4253,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFILE_CloseStream2",
-        "SFILE_CloseStreamHandle2"
+        "UnlinkAll"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -4373,7 +4361,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFILE_CloseStream5",
-        "SFILE_CloseStreamHandle5"
+        "UnlinkAll"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -6734,7 +6722,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "StaticFini_gSFileAsyncReqQueue",
-        "SFILE_CloseStreamHandle2"
+        "UnlinkAll"
       ],
       "dh": "7f2ae61d"
     },
@@ -6782,7 +6770,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "StaticFini_gSFileStreamRecordList",
-        "SFILE_CloseStreamHandle5"
+        "UnlinkAll"
       ],
       "dh": "3ebe5197"
     }

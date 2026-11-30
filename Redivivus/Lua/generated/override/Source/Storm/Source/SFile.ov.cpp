@@ -139,10 +139,10 @@ namespace Storm::Source::SFile { constexpr auto d2lua_ov_14215 = &SFILE_CloseAll
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14216 = &SFILE_CloseAllOpenFiles1_Unref_00418880; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14217 = &SFILE_CloseAllOpenFiles1_Unref_004188c0; }
 constexpr auto d2lua_ov_14218 = static_cast<void (TSList<ARCHIVEREC, TSGetLink<ARCHIVEREC>>::*)()>(&TSList<ARCHIVEREC, TSGetLink<ARCHIVEREC>>::UnlinkAll);
-namespace Storm::Source::SFile { constexpr auto d2lua_ov_14219 = &SFILE_CloseStreamHandle2; }
+constexpr auto d2lua_ov_14219 = static_cast<void (TSList<REQUEST, TSGetLink<REQUEST>>::*)()>(&TSList<REQUEST, TSGetLink<REQUEST>>::UnlinkAll);
 constexpr auto d2lua_ov_14220 = static_cast<void (TSList<FILEREC, TSGetLink<FILEREC>>::*)()>(&TSList<FILEREC, TSGetLink<FILEREC>>::UnlinkAll);
 constexpr auto d2lua_ov_14221 = static_cast<void (TSList<EVENTREC, TSGetLink<EVENTREC>>::*)()>(&TSList<EVENTREC, TSGetLink<EVENTREC>>::UnlinkAll);
-namespace Storm::Source::SFile { constexpr auto d2lua_ov_14222 = &SFILE_CloseStreamHandle5; }
+constexpr auto d2lua_ov_14222 = static_cast<void (TSList<AUDIOSTREAM, TSGetLink<AUDIOSTREAM>>::*)()>(&TSList<AUDIOSTREAM, TSGetLink<AUDIOSTREAM>>::UnlinkAll);
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14223 = &Unreferenced_00418a40; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14224 = &SFILE_FreeArchiveRecord; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_14225 = &SFILE_FreeArchiveRecord1; }
@@ -367,10 +367,10 @@ D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CloseAllOpenFiles1_Unref_00418840", ::S
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CloseAllOpenFiles1_Unref_00418880", ::Storm::Source::SFile::d2lua_ov_14216, "vp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CloseAllOpenFiles1_Unref_004188c0", ::Storm::Source::SFile::d2lua_ov_14217, "vp");
 D2LUA_OV_CHECK("Storm.TSList_ARCHIVEREC_TSGetLink_ARCHIVEREC.UnlinkAll", ::d2lua_ov_14218, "vp");
-D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CloseStreamHandle2", ::Storm::Source::SFile::d2lua_ov_14219, "vp");
+D2LUA_OV_CHECK("Storm.TSList_REQUEST_TSGetLink_REQUEST.UnlinkAll", ::d2lua_ov_14219, "vp");
 D2LUA_OV_CHECK("Storm.TSList_FILEREC_TSGetLink_FILEREC.UnlinkAll", ::d2lua_ov_14220, "vp");
 D2LUA_OV_CHECK("Storm.TSList_EVENTREC_TSGetLink_EVENTREC.UnlinkAll", ::d2lua_ov_14221, "vp");
-D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CloseStreamHandle5", ::Storm::Source::SFile::d2lua_ov_14222, "vp");
+D2LUA_OV_CHECK("Storm.TSList_AUDIOSTREAM_TSGetLink_AUDIOSTREAM.UnlinkAll", ::d2lua_ov_14222, "vp");
 D2LUA_OV_CHECK("Storm.Source.SFile.Unreferenced_00418a40", ::Storm::Source::SFile::d2lua_ov_14223, "pp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_FreeArchiveRecord", ::Storm::Source::SFile::d2lua_ov_14224, "vp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_FreeArchiveRecord1", ::Storm::Source::SFile::d2lua_ov_14225, "ppn");
@@ -596,10 +596,10 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14216, "Storm.Source.SFile.SFILE_CloseAllOpenFiles1_Unref_00418880", ::Storm::Source::SFile::d2lua_ov_14216, 6, "vp", "D2ArchiveStrc"),
     D2LUA_OV(14217, "Storm.Source.SFile.SFILE_CloseAllOpenFiles1_Unref_004188c0", ::Storm::Source::SFile::d2lua_ov_14217, 6, "vp", "D2ArchiveStrc"),
     D2LUA_OV(14218, "Storm.TSList_ARCHIVEREC_TSGetLink_ARCHIVEREC.UnlinkAll", ::d2lua_ov_14218, 6, "vp", "TSList_ARCHIVEREC_TSGetLink_ARCHIVEREC"),
-    D2LUA_OV(14219, "Storm.Source.SFile.SFILE_CloseStreamHandle2", ::Storm::Source::SFile::d2lua_ov_14219, 6, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(14219, "Storm.TSList_REQUEST_TSGetLink_REQUEST.UnlinkAll", ::d2lua_ov_14219, 6, "vp", "TSList_REQUEST_TSGetLink_REQUEST"),
     D2LUA_OV(14220, "Storm.TSList_FILEREC_TSGetLink_FILEREC.UnlinkAll", ::d2lua_ov_14220, 6, "vp", "TSList_FILEREC_TSGetLink_FILEREC"),
     D2LUA_OV(14221, "Storm.TSList_EVENTREC_TSGetLink_EVENTREC.UnlinkAll", ::d2lua_ov_14221, 6, "vp", "TSList_EVENTREC_TSGetLink_EVENTREC"),
-    D2LUA_OV(14222, "Storm.Source.SFile.SFILE_CloseStreamHandle5", ::Storm::Source::SFile::d2lua_ov_14222, 6, "vp", "StormLinkedListStrc"),
+    D2LUA_OV(14222, "Storm.TSList_AUDIOSTREAM_TSGetLink_AUDIOSTREAM.UnlinkAll", ::d2lua_ov_14222, 6, "vp", "TSList_AUDIOSTREAM_TSGetLink_AUDIOSTREAM"),
     D2LUA_OV(14223, "Storm.Source.SFile.Unreferenced_00418a40", ::Storm::Source::SFile::d2lua_ov_14223, 6, "pp", "StormLinkStrc|StormLinkStrc"),
     D2LUA_OV(14224, "Storm.Source.SFile.SFILE_FreeArchiveRecord", ::Storm::Source::SFile::d2lua_ov_14224, 6, "vp", "D2ArchiveStrc"),
     D2LUA_OV(14225, "Storm.Source.SFile.SFILE_FreeArchiveRecord1", ::Storm::Source::SFile::d2lua_ov_14225, 6, "ppn", "D2ArchiveStrc|D2ArchiveStrc"),
