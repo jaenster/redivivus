@@ -4350,7 +4350,7 @@ export interface NS_D2Client_UNIT<T extends Tier> {
     readonly "ITEM_CltRecalcAllEquippedItems2": EngineFunction<(this: void, pBytes: P<T, "D2GSPacketSrv0x48"> | undefined) => void>;
     readonly "ITEM_CreateItemFromBodyPacket": EngineFunction<(this: void, nItemX: number, nItemY: number, bSendIdentRequest: number, pPacketData: P<T, "uint8_t"> | undefined, pUnitDataItemDetails: P<T, "D2UnitDataItemDetailsStrc"> | undefined) => U<T> | undefined>;
     readonly "ITEM_CreateItemFromGroundPacket": EngineFunction<(this: void, nItemX: number, nItemY: number, bSendIdentRequest: number, pPacketData: P<T, "uint8_t"> | undefined, pUnitDataItemDetails: P<T, "D2UnitDataItemDetailsStrc"> | undefined) => U<T> | undefined>;
-    readonly "ITEM_DropItemToGroundWithMode": EngineFunction<(this: void, nAnimMode: number, bFindRoom: number, eInvPage: number, nX: number, pUnit: U<T> | undefined, nY: number) => void>;
+    readonly "ITEM_DropItemToGroundWithMode": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: number, nY: number, nAnimMode: number, bFindRoom: number, eInvPage: number) => void>;
     readonly "ITEM_FreeItemUnit": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "ITEM_GetItemDropSound": EngineFunction<(this: void, pnDropSfxFrame: P<T, "uint32_t"> | undefined, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_GetItemUseSound": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
