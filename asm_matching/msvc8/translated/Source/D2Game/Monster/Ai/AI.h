@@ -208,6 +208,10 @@ struct D2AiMinionHealScanStrc {
     /* 0x0C */ struct D2UnitStrc * pHealTarget;
     /* 0x10 */ struct D2UnitStrc * pBuffTarget;
     /* 0x14 */ int32_t nCandidateCount;
+    /* 0x18 */ int32_t nUnused18; // not used by the callback; the callers reserve 40 bytes
+    /* 0x1C */ int32_t nUnused1C;
+    /* 0x20 */ int32_t nUnused20;
+    /* 0x24 */ int32_t nUnused24;
 };
 
 #endif // D2_MODULE_D2Game
@@ -578,7 +582,7 @@ int32_t __fastcall MONSTERAI_CommandWalkRandomOffset(::SGAMEDATA * pGame, struct
 int32_t __fastcall WalkRandomOffsetAroundUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pOther, uint32_t nRadius);
 int __fastcall SetCombatStateAndApproachTarget(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint8_t nState, int32_t directionFlags);
 // Makes a monster cast eSkill at a randomly-offset world position within nRange tiles of its current position. Uses the unit's own seed (LCG step) to pick independent X and Y offsets in [-nRange, +nRange], then calls SERVER_UNIT_CastSkill with targetGUID=0 (ground-targeted). Handles static-path objects and dynamic-path units for position resolution.
-void __fastcall MONSTERAI_CastSkillAtRandomOffset(struct D2UnitStrc * pUnit, int32_t nRange, eD2Skills eSkill, char nSkillMode);
+void __fastcall MONSTERAI_CastSkillAtRandomOffset(struct D2UnitStrc * pUnit, int32_t nRange, eD2Skills eSkill, int32_t nSkillMode);
 // Computes and applies a retaliatory/trap-style damage hit from pUnit against pVictim. No-ops in town or when a wall/door blocks the line. Derives min/max damage from victim hitpoints (>>3 and >>5), rolls a to-hit/chance value from victim level/dexterity/AC and the unit RNG seed; on a hit rolls trap damage via MONSTERAI_CalculateTrapDamage and fills a D2DamageStrc whose element (fire/lightning/cold) is selected by nDmgType (1/2/3). Sets uninterruptable-aware result flags, applies defensive reduction and damage to the victim.
 void __fastcall MONSTERAI_CalculateCounterAttackDamage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pVictim, int32_t nDmgType);
 void __fastcall QUESTFX_BloodRavenDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);

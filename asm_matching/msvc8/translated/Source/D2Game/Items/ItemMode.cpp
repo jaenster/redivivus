@@ -2268,174 +2268,135 @@ static void __stdcall ITEMMODE_DecrementBookSkillQuantity(eD2Skills eSkill, D2Un
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bd2df
 BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nUnitGUID, int32_t nX, int32_t nY, BOOL * bResult) {
-    D2UnitStrc* pCursor;
-    int32_t iVar1;
-    eD2ItemTypes eItemType;
-    eD2Skills eCastSkill;
-    int iVar2;
-    D2ClientStrc* pClient;
-    D2SkillStrc* pSkill;
-    D2SkillStrc* pCurRightSkill;
-    D2ItemsTxt* pItemTxtLine;
-    D2BitBufferStrc* pBitBuffer;
-    BOOL bQuestState;
-    int32_t nSkillQuantity;
-    int32_t nNewSkillQuantity;
-    int32_t bSpellDispatched;
-    int dwItemCode;
-    int nQuantity;
-    int nItemGUID;
-    int32_t nOwnerGUID;
-    eD2UnitType eUnitType;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x105a);
       exit(-1);
-    } else {
-      D2UnitStrc* pItem;
-      if (!pUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x105b);
-        exit(-1);
-      }
+    }
 
-      *bResult = 0;
-      SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1060);
-      pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nUnitGUID);
-      if (!pItem) {
-        *bResult = 1;
-        return 0;
-      }
-      if (pItem->eUnitType != UNIT_ITEM) {
-        return 0;
-      }
+    if (!pUnit) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x105b);
+      exit(-1);
+    }
 
-      pCursor = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory);
-      if (pCursor) {
-        return 0;
-      }
-      if (pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Container) {
-        iVar1 = D2Common::ITEMS::Items::IsUseable(pItem);
-        if (iVar1) {
-          eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem);
-          if (eItemType == ITEMTYPE_Book) {
-            nQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0);
-            if (nQuantity <= 0) {
-              return 0;
-            }
-          }
-
-          bQuestState = PLAYER::PlayerTrade::IsInteractingWithPlayer(pGame, pUnit, 1);
-          if (bQuestState) {
-            return 0;
-          }
-
-          bSpellDispatched = SKILLS::SkillItem::SKILLITEM_DispatchItemSpell(pGame, pUnit, pItem, pItem, nX, nY);
-          if (bSpellDispatched) {
-            eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem);
-            if (eItemType == ITEMTYPE_Book) {
-              eCastSkill = ITEMMODE_GetItemCastSkill(pItem);
-              if (eCastSkill != ~SKILL_Attack) {
-                iVar2 = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0);
-                if (iVar2 > 0) {
-                  D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pItem, UNITSTAT_quantity, -1, 0);
-                  GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10b2), pItem, '\x01', 0x46, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0), 0);
-                  nItemGUID = pItem->nUnitGUID;
-                  eUnitType = pItem->eUnitType;
-                  GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10b3), 0x7c, eUnitType, nItemGUID);
-                  ITEMMODE_DecrementBookSkillQuantity(eCastSkill, pUnit);
-                  return 1;
-                }
-              }
-            } else {
-              eCastSkill = ITEMMODE_GetItemCastSkill(pItem);
-              if (eCastSkill != ~SKILL_Attack) {
-                pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eCastSkill, -1);
-                if (pSkill) {
-                  nNewSkillQuantity = D2Common::Skills::SKILL_GetQuantity(pSkill);
-                  nNewSkillQuantity -= 1;
-                  if (nNewSkillQuantity <= 0) {
-                    pCurRightSkill = D2Common::Units::GetRightSkill(pUnit);
-                    if (pCurRightSkill == pSkill) {
-                      SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, SKILL_Attack, -1);
-                    }
-
-                    nNewSkillQuantity = 0;
-                  }
-
-                  D2Common::Skills::SKILL_SetQuantity(pSkill, nNewSkillQuantity);
-                  nOwnerGUID = pUnit->nUnitGUID;
-                  eUnitType = pUnit->eUnitType;
-                  pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10c6);
-                  *(uint8_t*)(char*)&bResult = (uint8_t)eUnitType;
-                  GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(pClient, (uint8_t)(uintptr_t)bResult, nOwnerGUID, eCastSkill, (uint8_t)nNewSkillQuantity);
-                }
-              }
-
-              SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10c9);
-              ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
-            }
-
-            return 1;
-          }
-
-          pItemTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
-          pBitBuffer = Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit);
-          dwItemCode = pItemTxtLine->dwCode;
-          if (dwItemCode == 0x20737361) {
-            SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10d5);
-            bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Step0x05);
-            if (bQuestState) {
-              D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Step0x05);
-              D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_newskills, 1, 0);
-              Quests::QUESTS::SendQuestState(pUnit, 8);
-              ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
-              return 1;
-            }
-          } else if (dwItemCode == 0x207a7978) {
-            SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10e5);
-            bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Step0x05);
-            if (bQuestState) {
-              D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Step0x05);
-              D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_maxhp, 0x1400, 0);
-              Quests::QUESTS::SendQuestState(pUnit, 0x12);
-              ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
-              return 1;
-            }
-          } else {
-            if (dwItemCode != 0x20327274) {
-              if (dwItemCode != 0x20616f74) {
-                return 0;
-              }
-
-              SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x110d);
-              SKILLS::SkillsServer::ClearSkills(pGame, pUnit);
-              UNIT::SUnitMsg::ClearStats(pGame, pUnit);
-              ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
-              UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, UNITEVENTCALLBACK_AITHINK, pUnit);
-              return 1;
-            }
-
-            SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10f8);
-            bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Step0x08);
-            if (bQuestState) {
-              bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Step0x07);
-              if (!bQuestState) {
-                D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Step0x07);
-                Quests::QUESTS::A5Q3::CalculateBonusResistances(pGame, pUnit);
-                Quests::QUESTS::SendQuestState(pUnit, 0x21);
-                ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
-                return 1;
-              }
-            }
-          }
-
-          UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x13, pUnit);
-          return 1;
-        }
-      }
-
+    *bResult = 0;
+    SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1060);
+    D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nUnitGUID);
+    if (!pItem) {
       *bResult = 1;
       return 0;
     }
+
+    if (pItem->eUnitType != UNIT_ITEM || D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory)) {
+      return 0;
+    }
+
+    if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container || !D2Common::ITEMS::Items::IsUseable(pItem)) {
+      *bResult = 1;
+      return 0;
+    }
+
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem) == ITEMTYPE_Book && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0) <= 0) {
+      return 0;
+    }
+
+    if (PLAYER::PlayerTrade::IsInteractingWithPlayer(pGame, pUnit, 1)) {
+      return 0;
+    }
+
+    if (SKILLS::SkillItem::SKILLITEM_DispatchItemSpell(pGame, pUnit, pItem, pItem, nX, nY)) {
+      if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem) == ITEMTYPE_Book) {
+        eD2Skills eCastSkill = ITEMMODE_GetItemCastSkill(pItem);
+        if (eCastSkill != ~SKILL_Attack && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0) > 0) {
+          D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pItem, UNITSTAT_quantity, -1, 0);
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10b2), pItem, 1, UNITSTAT_quantity, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0), 0);
+          int nItemGUID = pItem->nUnitGUID;
+          eD2UnitType eItemUnitType = pItem->eUnitType;
+          GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10b3), 0x7c, eItemUnitType, nItemGUID);
+          ITEMMODE_DecrementBookSkillQuantity(eCastSkill, pUnit);
+          return 1;
+        }
+      } else {
+        eD2Skills eCastSkill = ITEMMODE_GetItemCastSkill(pItem);
+        if (eCastSkill != ~SKILL_Attack) {
+          D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eCastSkill, -1);
+          if (pSkill) {
+            int32_t nQuantity = D2Common::Skills::SKILL_GetQuantity(pSkill) - 1;
+            if (nQuantity <= 0) {
+              if (D2Common::Units::GetRightSkill(pUnit) == pSkill) {
+                SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, SKILL_Attack, -1);
+              }
+
+              nQuantity = 0;
+            }
+
+            D2Common::Skills::SKILL_SetQuantity(pSkill, nQuantity);
+            int32_t nOwnerGUID = pUnit->nUnitGUID;
+            eD2UnitType eOwnerUnitType = pUnit->eUnitType;
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10c6), eOwnerUnitType, nOwnerGUID, eCastSkill, nQuantity);
+          }
+        }
+
+        SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10c9);
+        ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+      }
+
+      return 1;
+    }
+
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
+    D2BitBufferStrc* pQuestRecord = Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit);
+    if (pItemTxt->dwCode == 0x20737361) {
+      SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10d5);
+      if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RadamentsLair, QUESTSTATE_Step0x05)) {
+        D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_RadamentsLair, QUESTSTATE_Step0x05);
+        D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_newskills, 1, 0);
+        Quests::QUESTS::SendQuestState(pUnit, 8);
+        ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+        return 1;
+      }
+
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x13, pUnit);
+      return 1;
+    }
+
+    if (pItemTxt->dwCode == 0x207a7978) {
+      SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10e5);
+      if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheGoldenBird, QUESTSTATE_Step0x05)) {
+        D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_TheGoldenBird, QUESTSTATE_Step0x05);
+        D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_maxhp, 0x1400, 0);
+        Quests::QUESTS::SendQuestState(pUnit, 0x12);
+        ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+        return 1;
+      }
+
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x13, pUnit);
+      return 1;
+    }
+
+    if (pItemTxt->dwCode == 0x20327274) {
+      SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10f8);
+      if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x08) && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x07)) {
+        D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x07);
+        Quests::QUESTS::A5Q3::CalculateBonusResistances(pGame, pUnit);
+        Quests::QUESTS::SendQuestState(pUnit, 0x21);
+        ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+        return 1;
+      }
+
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x13, pUnit);
+      return 1;
+    }
+
+    if (pItemTxt->dwCode == 0x20616f74) {
+      SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x110d);
+      SKILLS::SkillsServer::ClearSkills(pGame, pUnit);
+      UNIT::SUnitMsg::ClearStats(pGame, pUnit);
+      ITEMMODE_ConsumeItem(pGame, pItem, pUnit);
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, UNITEVENTCALLBACK_AITHINK, pUnit);
+      return 1;
+    }
+
+    return 0;
 }
 
 // Merges one stackable item (pUnit, source) into another (pUnit1, destination) for owner pUnit2. Requires the items be socketable/combinable; reads both UNITSTAT_quantity values. If combined quantity exceeds max stack, fills the destination to max and leaves the remainder in the source; otherwise sums into the destination, transfers durability if applicable, and deletes/frees the source item. Books additionally update skill quantity. Sends 0x3E stat-update and 0x42 clear-cursor packets to the owner's client. Halts via Fog ErrorManager on negative/invalid quantities.

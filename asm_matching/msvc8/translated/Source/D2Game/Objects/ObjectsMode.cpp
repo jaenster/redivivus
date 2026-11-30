@@ -2687,260 +2687,137 @@ void __fastcall OBJMODE_ClearObjectUnitLink(::SGAMEDATA * pGame, D2UnitStrc * pU
 // @sourcefile .\OBJECTS\ObjMode.cpp
 // 1.14d mac: 001f18a3
 BOOL __fastcall Objects_OperateFn15_Portal(D2ObjectOperateFnArg * pOperation) {
-    // Frame slots -16..-4 are ONE object: &nSpawnPosY is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint32_t nSpawnPosY;
-      union {
-        D2BitBufferStrc* pQuestRecord;
-        int32_t nSpawnPosX;
-      };
-      D2UnitStrc* pPortalOwnerObj;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 12, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    BOOL bResult;
-    uint32_t nVictimOwnerGUID;
-    int16_t nAttackerPartyId;
-    uint16_t nPortalOwnerPartyId;
-    int16_t nOwnerPartyId;
-    D2UnitStrc* pPortalOwner;
-    D2LevelDefsTxt* pTxtLevelDefs;
-    uint32_t nCollisionFlagsArg;
-    int32_t nPortalObjGUID;
-    uint32_t nPortalOwnerObjGUID;
-    eD2LevelId eLevelId;
-    eD2LevelId eEnteredLevelId;
-    eD2LevelId ePreviousLevelId;
-    D2ObjectsTxt* pTxtObjects;
-    D2StatListExStrc* pStatsEx;
-    uint32_t nVictimClassId;
-    eD2UnitType eAttackerUnitType;
-    uint32_t nEventFrame;
-    int32_t nPortalVictimGUID;
-    POINT ptDest;
-    D2ClientStrc* pClient;
-    uint32_t* pnSpawnX;
-    eCollisionFlags eCollisionFlag;
-    uint32_t* pnSpawnY;
-    eD2Quests eQuestId;
-    int32_t nAttackerUID;
-    nAttackerUID = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->pAttacker);
-    if (nAttackerUID) {
+    if (PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->pAttacker)) {
       return 0;
     }
 
-    BOOL dwHostileDelay;
-    dwHostileDelay = PLAYER::Player::PLAYER_HasHostilePlayer(pOperation->sArg.pGame, pOperation->pAttacker);
-    if (dwHostileDelay) {
-      if (!pOperation->pAttacker) {
-        nPortalVictimGUID = -1;
-      } else {
-        nPortalVictimGUID = pOperation->pAttacker->nUnitGUID;
+    if (PLAYER::Player::PLAYER_HasHostilePlayer(pOperation->sArg.pGame, pOperation->pAttacker) && GetGUIDInline(pOperation->pAttacker) != GetUnitGUIDFromUnitTimerArg(pOperation->sArg.pVictim)) {
+      return 0;
+    }
+
+    if (UNIT::PlayerList::GetHostileDelay(pOperation->pAttacker, nullptr) + 5000 > GetTickCount()) {
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+      return 0;
+    }
+
+    int32_t nPortalOwnerGUID = GetUnitGUIDFromUnitTimerArg(pOperation->sArg.pVictim);
+    D2UnitStrc* pPlayer = pOperation->pAttacker;
+    if (nPortalOwnerGUID != -1 && nPortalOwnerGUID != GetGUIDInline(pPlayer)) {
+      if (UNIT::SUnit::GetPartyId(pPlayer) == 0xffff) {
+        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+        return 0;
       }
 
-      nAttackerUID = GetUnitGUIDFromUnitTimerArg(pOperation->sArg.pVictim);
-      if (nPortalVictimGUID != nAttackerUID) {
+      D2UnitStrc* pPortalOwner = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_PLAYER, nPortalOwnerGUID);
+      if (pPortalOwner && UNIT::SUnit::GetPartyId(pPlayer) != UNIT::SUnit::GetPartyId(pPortalOwner)) {
+        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
         return 0;
       }
     }
 
-    DWORD DVar1;
-    DVar1 = UNIT::PlayerList::GetHostileDelay(pOperation->pAttacker, nullptr);
-    uint32_t dwTickCount;
-    dwTickCount = GetTickCount();
-    if (DVar1 + 5000 > dwTickCount) {
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
-      return 0;
-    }
-
-    uint32_t nPortalOwnerGUID;
-    nPortalOwnerGUID = GetUnitGUIDFromUnitTimerArg(pOperation->sArg.pVictim);
-    D2UnitStrc* pUnit;
-    pUnit = pOperation->pAttacker;
-    if (nPortalOwnerGUID != -1) {
-      if (!pUnit) {
-        nVictimOwnerGUID = -1;
-      } else {
-        nVictimOwnerGUID = pUnit->nUnitGUID;
-      }
-      if (nPortalOwnerGUID != nVictimOwnerGUID) {
-        nAttackerPartyId = UNIT::SUnit::GetPartyId(pUnit);
-        if (nAttackerPartyId == -1) {
-          goto refuse_portal;
-        }
-
-        pPortalOwner = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_PLAYER, nPortalOwnerGUID);
-        if (pPortalOwner) {
-          nPortalOwnerPartyId = UNIT::SUnit::GetPartyId(pPortalOwner);
-          nOwnerPartyId = UNIT::SUnit::GetPartyId(pUnit);
-          if ((uint16_t)nOwnerPartyId != nPortalOwnerPartyId) {
-            goto refuse_portal;
-          }
-        }
-      }
-    }
-    if (!pOperation->pAttacker || pOperation->pAttacker->eUnitType != UNIT_PLAYER) {
+    if (GetTypeInline(pOperation->pAttacker) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xed8);
       exit(-1);
     }
 
-    __frame0.pPortalOwnerObj = UNIT::SUnit::UNITS_FindPortalOwnerUnit(pOperation->sArg.pGame, pOperation->sArg.pVictim);
-    if (__frame0.pPortalOwnerObj && __frame0.pPortalOwnerObj->eUnitType != UNIT_OBJECT) {
-      __frame0.pPortalOwnerObj = 0;
+    D2UnitStrc* pPairedPortal = UNIT::SUnit::UNITS_FindPortalOwnerUnit(pOperation->sArg.pGame, pOperation->sArg.pVictim);
+    if (pPairedPortal && pPairedPortal->eUnitType != UNIT_OBJECT) {
+      pPairedPortal = nullptr;
     }
 
-    pUnit = __frame0.pPortalOwnerObj;
-    D2RoomStrc* pRoom;
-    pRoom = D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim);
-    if (!pRoom) {
-      goto dest_from_paired_portal;
-    }
-
-    ::SGAMEDATA* pGame;
-    pGame = pOperation->sArg.pGame;
-    D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pOperation->pAttacker);
-    __frame0.pQuestRecord = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    if (!__frame0.pQuestRecord || (pTxtLevelDefs = D2Common::DATATBLS::LvlTbls::TXT_LevelDefs_GetLine((eD2LevelId)pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId) , !pTxtLevelDefs)) {
-      refuse_portal:
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
-      return 0;
-    }
-    /* blue portal */ if (pOperation->nObjectClassId == 0x3b) {
-      nCollisionFlagsArg = PLAYER::Player::GetPlayerUniqueId(pOperation->pAttacker);
-      pUnit = pOperation->sArg.pVictim;
-      if (!pUnit) {
-        nPortalObjGUID = -1;
-      } else {
-        nPortalObjGUID = pUnit->nUnitGUID;
+    if (D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim)) {
+      D2BitBufferStrc* pQuestRecord = Quests::QUESTS::GetQuestBitBufferInline(pOperation->sArg.pGame, pOperation->pAttacker);
+      if (!pQuestRecord) {
+        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+        return 0;
       }
 
-      pUnit = __frame0.pPortalOwnerObj;
-      if (nCollisionFlagsArg == nPortalObjGUID) {
-        goto dest_from_paired_portal;
+      D2LevelDefsTxt* pTxtLevelDefs = D2Common::DATATBLS::LvlTbls::TXT_LevelDefs_GetLine((eD2LevelId)pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId);
+      if (!pTxtLevelDefs) {
+        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+        return 0;
       }
-      if (__frame0.pPortalOwnerObj) {
-        nPortalOwnerObjGUID = D2Common::Units::GetGUID(__frame0.pPortalOwnerObj);
-        pUnit = __frame0.pPortalOwnerObj;
-        if (nCollisionFlagsArg != nPortalOwnerObjGUID) {
+
+      if (pOperation->nObjectClassId == 0x3b) {
+        int32_t nPlayerPortalGUID = PLAYER::Player::GetPlayerUniqueId(pOperation->pAttacker);
+        if (nPlayerPortalGUID != GetGUIDInline(pOperation->sArg.pVictim) && pPairedPortal && nPlayerPortalGUID != D2Common::Units::GetGUID(pPairedPortal)) {
           if (pOperation->sArg.pGame->bExpansion) {
-            eQuestId = pTxtLevelDefs->QuestFlagEx;
-          } else {
-            eQuestId = pTxtLevelDefs->QuestFlag;
-          }
-          if ((int)eQuestId > 0) {
-            dwHostileDelay = D2Common::QuestRecord::GetQuestState(__frame0.pQuestRecord, eQuestId, QUESTSTATE_Completed);
-            pUnit = __frame0.pPortalOwnerObj;
-            if (!dwHostileDelay) {
-              goto refuse_portal;
+            if (pTxtLevelDefs->QuestFlagEx > 0 && !D2Common::QuestRecord::GetQuestState(pQuestRecord, (eD2Quests)pTxtLevelDefs->QuestFlagEx, QUESTSTATE_Completed)) {
+              UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+              return 0;
             }
+          } else if (pTxtLevelDefs->QuestFlag > 0 && !D2Common::QuestRecord::GetQuestState(pQuestRecord, (eD2Quests)pTxtLevelDefs->QuestFlag, QUESTSTATE_Completed)) {
+            UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+            return 0;
           }
         }
-
-        goto dest_from_paired_portal;
       }
-
-      dest_from_level_spawn:
-      eLevelId = (eD2LevelId)pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId;
-      nCollisionFlagsArg = 3;
-      pnSpawnY = &__frame0.nSpawnPosY;
-      pnSpawnX = (uint32_t*)&__frame0.pQuestRecord;
-      pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pOperation->sArg.pGame->pAct[D2Common::Drlg::GetActNoFromLevelNumber(eLevelId)], eLevelId, 0, (int*)pnSpawnX, (int*)pnSpawnY, nCollisionFlagsArg);
-      ptDest.x = __frame0.nSpawnPosX;
-      ptDest.y = __frame0.nSpawnPosY;
-    } else {
-      dest_from_paired_portal:
-      if (!pUnit) {
-        goto dest_from_level_spawn;
-      }
-      ptDest.x = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      ptDest.y = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     }
 
-    uint8_t byPortalFlags = D2Common::Units::GetObjectPortalFlags(pOperation->sArg.pVictim);
-    D2Common::Units::SetObjectPortalFlags(pOperation->sArg.pVictim, byPortalFlags | 5);
-    D2RoomStrc* pAttackerRoom = D2Common::Units::UNITS_GetRoom(pOperation->pAttacker);
-    dwHostileDelay = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pAttackerRoom);
-    if (dwHostileDelay) {
-      pUnit = pOperation->pAttacker;
-      eEnteredLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-      pAttackerRoom = D2Common::Units::UNITS_GetRoom(pOperation->pAttacker);
-      ePreviousLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pAttackerRoom);
-      Quests::QUESTS::QUEST_OnPlayerEnteredArea(pOperation->sArg.pGame, ePreviousLevelId, eEnteredLevelId, pUnit);
+    D2RoomStrc* pRoom;
+    POINT ptDest;
+    if (!pPairedPortal) {
+      eD2LevelId eLevelId = (eD2LevelId)pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId;
+      int nSpawnX;
+      int nSpawnY;
+      pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pOperation->sArg.pGame->pAct[D2Common::Drlg::GetActNoFromLevelNumber(eLevelId)], eLevelId, 0, &nSpawnX, &nSpawnY, 3);
+      ptDest.x = nSpawnX;
+      ptDest.y = nSpawnY;
+    } else {
+      ptDest.x = D2Common::Units::GetXPosFromDynamicPathUnit(pPairedPortal);
+      ptDest.y = D2Common::Units::GetYPosFromDynamicPathUnit(pPairedPortal);
+      pRoom = D2Common::Units::UNITS_GetRoom(pPairedPortal);
+    }
+
+    uint8_t nPortalFlags = D2Common::Units::GetObjectPortalFlags(pOperation->sArg.pVictim) | 5;
+    D2Common::Units::SetObjectPortalFlags(pOperation->sArg.pVictim, nPortalFlags);
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pOperation->pAttacker))) {
+      Quests::QUESTS::QUEST_OnPlayerEnteredArea(pOperation->sArg.pGame, D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pOperation->pAttacker)), D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom), pOperation->pAttacker);
     }
 
     pRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &ptDest, D2Common::Units::GetUnitSizeX(pOperation->pAttacker), 0x1c09, 0);
-    LONG nDestY = ptDest.y;
+    if (!pRoom) {
+      return 0;
+    }
+
     LONG nDestX = ptDest.x;
-    if (pRoom) {
-      int32_t byAttackerUnitType;
-      dwHostileDelay = UNIT::SUnit::SUNIT_RelocateUnit(pOperation->sArg.pGame, pOperation->pAttacker, pRoom, ptDest.x, ptDest.y, 0, 0);
-      if (!dwHostileDelay) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf52);
-        exit(-1);
-      }
+    LONG nDestY = ptDest.y;
+    if (!UNIT::SUnit::SUNIT_RelocateUnit(pOperation->sArg.pGame, pOperation->pAttacker, pRoom, nDestX, nDestY, 0, 0)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf52);
+      exit(-1);
+    }
 
-      pClient = UNIT::SUnit::SUNIT_GetClient(pOperation->pAttacker, ".\\OBJECTS\\ObjMode.cpp", 0xf54);
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, UNITEVENTCALLBACK_PERIODICSKILLS, nullptr);
-      PLAYER::PlayerModes::PLRMODES_MoveToLocation(pOperation->sArg.pGame, pOperation->pAttacker, nullptr, 2, (int32_t)((int)(nDestX + 4) + 1), nDestY + 5, 0);
-      pUnit = pOperation->pAttacker;
-      nCollisionFlagsArg = !pUnit ? -1 : pUnit->nUnitGUID;
-      byAttackerUnitType = !pUnit ? '\x06' : pUnit->eUnitType;
-
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x0D_UNITCHANGE_XY(pClient, '\r', byAttackerUnitType, nCollisionFlagsArg, '\x01', (short int)nDestX + 5, (short int)nDestY + 5, '\0', '\0');
-      pPortalOwner = __frame0.pPortalOwnerObj;
-      pUnit = pOperation->sArg.pVictim;
-      if (!pUnit) {
-        nVictimClassId = -1;
-      } else {
-        nVictimClassId = pUnit->nClassId;
+    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pOperation->pAttacker, ".\\OBJECTS\\ObjMode.cpp", 0xf54);
+    UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, UNITEVENTCALLBACK_PERIODICSKILLS, nullptr);
+    PLAYER::PlayerModes::PLRMODES_MoveToLocation(pOperation->sArg.pGame, pOperation->pAttacker, nullptr, 2, nDestX + 5, nDestY + 5, 0);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x0D_UNITCHANGE_XY(pClient, 0x0d, GetTypeInline(pOperation->pAttacker), GetGUIDInline(pOperation->pAttacker), 1, (short int)(nDestX + 5), (short int)(nDestY + 5), 0, 0);
+    int32_t nPortalClassId = GetClassIdInline(pOperation->sArg.pVictim);
+    if (pPairedPortal && (uint16_t)nPortalClassId != 0x3c) {
+      if (PLAYER::Player::GetPlayerUniqueId(pOperation->pAttacker) == pPairedPortal->nUnitGUID) {
+        D2UnitStrc* pPortal = pOperation->sArg.pVictim;
+        pRoom = D2Common::Units::UNITS_GetRoom(pPortal);
+        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, GetGUIDInline(pOperation->sArg.pVictim));
+        UNIT::SUnit::FreeServerUnit(pOperation->sArg.pGame, pOperation->sArg.pVictim);
+        D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
+        Quests::QUESTS::A5Q5::QUEST_OnPlayerLeaveArreatSummit(pOperation->sArg.pGame, pPairedPortal);
+        pRoom = D2Common::Units::UNITS_GetRoom(pPairedPortal);
+        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, pPairedPortal->nUnitGUID);
+        UNIT::SUnit::FreeServerUnit(pOperation->sArg.pGame, pPairedPortal);
+        D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
       }
-      /* Red portal */ if (!__frame0.pPortalOwnerObj || (short int)nVictimClassId == 0x3c) {
-        if (pUnit && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral) {
-          pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine((uint16_t)nVictimClassId);
-          pGame = pOperation->sArg.pGame;
-          GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pTxtObjects->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);
-        }
-      } else {
-        nCollisionFlagsArg = PLAYER::Player::GetPlayerUniqueId(pOperation->pAttacker);
-        if (nCollisionFlagsArg == pPortalOwner->nUnitGUID) {
-          pRoom = D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim);
-          pUnit = pOperation->sArg.pVictim;
-          if (!pUnit) {
-            nAttackerUID = -1;
-          } else {
-            nAttackerUID = pUnit->nUnitGUID;
-          }
+    } else if (pOperation->sArg.pVictim && pOperation->sArg.pVictim->eAnimMode.eObjectMode == Operating) {
+      D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine((uint16_t)nPortalClassId);
+      GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.pVictim, 1, (pTxtObjects->FrameCnt[1] >> 8) + pOperation->sArg.pGame->dwGameFrame + 1, 0, 0);
+    }
 
-          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, nAttackerUID);
-          UNIT::SUnit::FreeServerUnit(pOperation->sArg.pGame, pOperation->sArg.pVictim);
-          D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
-          Quests::QUESTS::A5Q5::QUEST_OnPlayerLeaveArreatSummit(pOperation->sArg.pGame, pPortalOwner);
-          pRoom = D2Common::Units::UNITS_GetRoom(pPortalOwner);
-          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, pPortalOwner->nUnitGUID);
-          UNIT::SUnit::FreeServerUnit(pOperation->sArg.pGame, pPortalOwner);
-          D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
-        }
-      }
-
-      pGame = pOperation->sArg.pGame;
-      nEventFrame = pGame->dwGameFrame + 0x4b;
-      if (!pOperation->pAttacker) {
-        eAttackerUnitType = UNIT_COUNT;
-      } else {
-        eAttackerUnitType = pOperation->pAttacker->eUnitType;
-      }
-
-      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEventFrame, UNIT_PLAYER, eAttackerUnitType);
-      if (pStatsEx) {
-        GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->pAttacker, 0xc, nEventFrame, 0, 0);
-        D2Common::DATATBLS::ItemStats::SetState(pOperation->pAttacker, STATE_just_portaled, 1);
-        D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_just_portaled);
-        D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pStatsEx, SKILLS::SkillsServer::DefaultExpireFunction);
-        D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pOperation->pAttacker, pStatsEx, 1);
-      }
+    uint32_t nEventFrame = pOperation->sArg.pGame->dwGameFrame + 75;
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pOperation->sArg.pGame->pMemoryPool, 2, nEventFrame, UNIT_PLAYER, GetTypeInline(pOperation->pAttacker));
+    if (pStatsEx) {
+      GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->pAttacker, 0xc, nEventFrame, 0, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pOperation->pAttacker, STATE_just_portaled, 1);
+      D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_just_portaled);
+      D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pStatsEx, SKILLS::SkillsServer::DefaultExpireFunction);
+      D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pOperation->pAttacker, pStatsEx, 1);
     }
 
     return 0;
