@@ -260,6 +260,9 @@ if(SDL3_FOUND AND TARGET OpenGL::GL AND TARGET OpenGL::GLU)
     # 4-byte boundaries; ELF relative relocations take them as they are (no -no_fixup_chains).
     # The executable finds an SDL3 shipped beside it (the release tarball) before the system's.
     set_target_properties(d2_modern PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIGIN")
+    # GetProcAddress on the program's own module is dlsym on it (Win32Posix/KernelProcess.cpp),
+    # which finds what a Mach-O executable exports by default and an ELF one only with -rdynamic.
+    set_target_properties(d2_modern PROPERTIES ENABLE_EXPORTS ON)
 
     add_executable(d2_directsound_test EXCLUDE_FROM_ALL
         "${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/Tests/DirectSoundTest.cpp"
@@ -295,6 +298,7 @@ add_executable(d2_win32posix_test EXCLUDE_FROM_ALL
     "${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/Tests/KernelTest.cpp"
     $<TARGET_OBJECTS:d2_win32posix_kernel>)
 d2_win32posix_setup(d2_win32posix_test)
+set_target_properties(d2_win32posix_test PROPERTIES ENABLE_EXPORTS ON)
 target_link_libraries(d2_win32posix_test PRIVATE Threads::Threads ${CMAKE_DL_LIBS})
 
 add_executable(d2_mpqdir_test EXCLUDE_FROM_ALL

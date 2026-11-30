@@ -9,7 +9,9 @@
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 
 #include <limits.h>
+#if defined(__APPLE__)
 #include <mach-o/dyld.h>
+#endif
 #include <spawn.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -128,10 +130,19 @@ int main(int argc, char** argv) {
         mkdir(s.c_str(), 0755);
     }
     char szSelf[PATH_MAX];
+#if defined(__APPLE__)
     uint32_t nSelf = sizeof(szSelf);
     if (_NSGetExecutablePath(szSelf, &nSelf) != 0) {
         return 2;
     }
+#else
+    // Linux: the layer reads a bundle's layout the same way there, so the case runs as it is.
+    ssize_t nSelf = readlink("/proc/self/exe", szSelf, sizeof(szSelf) - 1);
+    if (nSelf <= 0) {
+        return 2;
+    }
+    szSelf[nSelf] = '\0';
+#endif
     g_sApp = sBeside + "/Diablo II.app/Contents/MacOS/Diablo II";
     std::string sCopy = "cp '" + std::string(szSelf) + "' '" + g_sApp + "'";
     if (system(sCopy.c_str()) != 0) {

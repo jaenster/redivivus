@@ -51,4 +51,4 @@ d2_linux_server_setup(d2host)
 string(JOIN "," _srv_group ${D2_LINUX_SERVER_LIBRARIES})
 target_link_libraries(d2host PRIVATE "$<LINK_GROUP:RESCAN,${_srv_group}>"
     SDL3::SDL3 Threads::Threads ${CMAKE_DL_LIBS} m)
-set_target_properties(d2host PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIGIN")
+set_target_properties(d2host PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIGIN" ENABLE_EXPORTS ON)

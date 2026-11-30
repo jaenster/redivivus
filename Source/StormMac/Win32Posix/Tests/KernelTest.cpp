@@ -8,6 +8,7 @@
 // (D2_REGISTRY), and exits nonzero when a check fails.
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 
+#include <dlfcn.h>
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -467,7 +468,14 @@ void TestProcess() {
     CHECK(GetProcAddress(hMain, "GetTickCount") == (FARPROC)&GetTickCount);
     CHECK(LoadLibraryA("advapi32.dll") == nullptr && GetLastError() == 126);
     CHECK(LoadLibraryA("NoSuch.dll") == nullptr);
+#if defined(__APPLE__)
     HMODULE hSystem = LoadLibraryA("/usr/lib/libSystem.B.dylib");
+#else
+    // The C library by the absolute path it was loaded from (a bare name is the install
+    // directory's to the layer, as on Windows).
+    Dl_info tLibc;
+    HMODULE hSystem = dladdr((void*)&getpid, &tLibc) ? LoadLibraryA(tLibc.dli_fname) : nullptr;
+#endif
     CHECK(hSystem && GetProcAddress(hSystem, "getpid") != nullptr && GetProcAddress(hSystem, "NoSuchCall") == nullptr);
     CHECK(FreeLibrary(hSystem));
     char szName[64];
