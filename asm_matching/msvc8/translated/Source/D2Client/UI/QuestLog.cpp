@@ -2624,86 +2624,62 @@ void __stdcall DRAW_UI_Quest() {
 // QuestLog.cpp - Main mouse down handler for quest screen: act tabs, quest icons, buttons
 // QUESTLOG_HitTestCloseButton returns a bool; only AL is tested after the call (004a3f9d).
 void __stdcall QUESTLOG_OnMouseDown(D2UIMouseMsgStrc * pMsg) {
-    int nClickThresholdY;
-    int32_t nActTab;
-    BOOL bIsExpansion;
-    int nQuestCountCopy;
-    uint8_t* pQuestEntry;
-    uint32_t uVar2;
-    uVar2 = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseYRaw;
-    nMouseYRaw = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    uint8_t bItemDescDirty;
-    bItemDescDirty = INV_GetItemDescDirtyFlag();
-    if (bItemDescDirty != '\0') {
-      return;
-    }
-    if ((int)uVar2 > ui::ScreenSizeX / 2) {
+    int nX = pMsg->uLParam.sMousePos.nMouseX;
+    int nY = pMsg->uLParam.sMousePos.nMouseY;
+    if (INV_GetItemDescDirtyFlag()) {
       return;
     }
 
-    DWORD dwResolutionMode;
-    dwResolutionMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
-    if (dwResolutionMode == 2) {
-      if (nMouseYRaw > Inv::ScreenSizeY - 0x2f) {
+    if (nX > ui::ScreenSizeX / 2) {
+      return;
+    }
+
+    if (D2gfx::D2GFX::D2GFX_GetResolutionMode() == 2) {
+      if (nY > Inv::ScreenSizeY - 0x2f) {
         return;
       }
-    } else if (nMouseYRaw > Inv::ScreenSizeY - 0x31) {
+    } else if (nY > Inv::ScreenSizeY - 0x31) {
       return;
     }
 
-    uint32_t nPanelRelX;
-    nPanelRelX = uVar2 - Inv::gnPanelOffsetX;
-    uint32_t nPanelRelY;
-    nPanelRelY = nMouseYRaw + Inv::gnPanelOffsetY;
-    if (gQuestLog.bQuestLogButtonDown == '\0') {
-      bool bVar1;
-      nActTab = QUESTLOG_HitTestActTab(nPanelRelY, nPanelRelX);
+    nX -= Inv::gnPanelOffsetX;
+    nY += Inv::gnPanelOffsetY;
+    if (!gQuestLog.bQuestLogButtonDown) {
+      int nActTab = QUESTLOG_HitTestActTab(nY, nX);
       if (nActTab != -1) {
-        if (nActTab < 5 && nActTab != gQuestLog.nQuestLogActiveAct_b && ((bIsExpansion = Fog::D2CheckExpansionGame() , bIsExpansion && (bIsExpansion = GAME::Game::CLIENT_CheckExpansion() , bIsExpansion != 0)) || nActTab != 4)) {
+        if (nActTab < 5 && nActTab != gQuestLog.nQuestLogActiveAct_b && ((Fog::D2CheckExpansionGame() && GAME::Game::CLIENT_CheckExpansion()) || nActTab != 4)) {
           QUESTLOG_AcknowledgeNewQuests(gQuestLog.nQuestLogActiveAct_b);
           QUESTLOG_SetActiveAct(nActTab);
           QUESTLOG_LoadQuestIconsForAct(gQuestLog.nQuestLogActiveAct_b, 1);
           QUESTLOG_ResetState();
         }
       } else {
-        uVar2 = QUESTLOG_HitTestQuestIcon(nPanelRelX, nPanelRelY);
-        if (uVar2 == -1 || (int)uVar2 >= gQuestLog.nQuestLogQuestCount) {
-          bVar1 = QUESTLOG_HitTestOpenButton(nPanelRelX, nPanelRelY);
-          if (bVar1) {
-            gQuestLog.bQuestLogOpenBtnPressed = 1;
-          } else {
-            bVar1 = QUESTLOG_HitTestCloseButton(nPanelRelX, nPanelRelY);
-            if (!bVar1) {
-              goto consume_click;
+        int nIconIndex = QUESTLOG_HitTestQuestIcon(nX, nY);
+        if (nIconIndex != -1 && nIconIndex < gQuestLog.nQuestLogQuestCount) {
+          for (int i = 0; i < gQuestLog.nQuestLogQuestCount; ++i) {
+            if (nIconIndex == gQuestLog.aQuestLogEntries[i].nQuestTableIndex && gQuestLog.aQuestLogEntries[i].bHasDescription) {
+              gQuestLog.bQuestLogIconPressed = 1;
+              gQuestLog.nQuestLogSelectedIcon = nIconIndex;
+              Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
             }
-
-            gQuestLog.bQuestLogCloseBtnPressed = 1;
           }
 
+          pMsg->bHandled = 1;
+          pMsg->dwResult = 0;
+          Storm::SMsgBreakHandlerChain(pMsg);
+          return;
+        }
+
+        if (QUESTLOG_HitTestOpenButton(nX, nY)) {
+          gQuestLog.bQuestLogOpenBtnPressed = 1;
           Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-        } else {
-          nClickThresholdY = 0;
-          if (gQuestLog.nQuestLogQuestCount > 0) {
-            pQuestEntry = &gQuestLog.aQuestLogEntries[0].bHasDescription;
-            nQuestCountCopy = gQuestLog.nQuestLogQuestCount;
-            do {
-              if (uVar2 == pQuestEntry[-3] && *pQuestEntry != '\0') {
-                gQuestLog.bQuestLogIconPressed = 1;
-                gQuestLog.nQuestLogSelectedIcon = uVar2;
-                Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-                nQuestCountCopy = gQuestLog.nQuestLogQuestCount;
-              }
-
-              nClickThresholdY++;
-              pQuestEntry += 0x26a;
-            } while (nClickThresholdY < nQuestCountCopy);
-          }
+        } else if (QUESTLOG_HitTestCloseButton(nX, nY)) {
+          gQuestLog.bQuestLogCloseBtnPressed = 1;
+          Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         }
       }
     }
 
-    consume_click:
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
