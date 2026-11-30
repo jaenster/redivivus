@@ -1,7 +1,8 @@
 // The MPQ directory's lookup order (Win32PosixKernelPriv.h, MpqDir): D2_MPQ_DIR, the directory
 // holding the .app, the install directory, the folder kept in Win32Posix.ini, and the fallback
 // to the install directory; and MpqDir_Store, the folder picker's choice kept for the next
-// launch. MpqDir is worked out once per process, so each case is a child process: this test's
+// launch; and InstallPath_Record, the game's InstallPath pointed at the MPQ directory while the
+// saves stay in the install directory. MpqDir is worked out once per process, so each case is a child process: this test's
 // own executable, copied into a scratch Diablo II.app and started with the case's environment.
 // No window, no SDL.
 //
@@ -69,7 +70,7 @@ std::string ReadAll(const std::string& sPath) {
 std::string RunCase(const std::string& sInstall, const std::string& sMpqEnv, const std::string& sStore = "") {
     unlink(g_sResult.c_str());
     std::vector<std::string> aEnv = {"D2_INSTALL_DIR=" + sInstall, "D2_MPQDIR_TEST_OUT=" + g_sResult,
-                                     "HOME=" + g_sRoot};
+                                     "HOME=" + g_sRoot, "D2_REGISTRY=" + g_sRoot + "/Registry.ini"};
     if (!sMpqEnv.empty()) {
         aEnv.push_back("D2_MPQ_DIR=" + sMpqEnv);
     }
@@ -103,7 +104,39 @@ int Child() {
     }
     fputs(Win32Posix::MpqDir().c_str(), pFile);
     fclose(pFile);
+    // The game's view: InstallPath as Storm's SRegLoadString reads it, and the module whose
+    // folder Fog's save path is made from.
+    if (!Win32Posix::InstallPath_Record()) {
+        return 1;
+    }
+    char szInstallPath[MAX_PATH] = "";
+    DWORD cbInstallPath = sizeof(szInstallPath);
+    HKEY hKey = nullptr;
+    if (RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\Blizzard Entertainment\\Diablo II", 0, 0x20019, &hKey) != 0 ||
+        RegQueryValueExA(hKey, "InstallPath", nullptr, nullptr, (LPBYTE)szInstallPath, &cbInstallPath) != 0) {
+        return 1;
+    }
+    RegCloseKey(hKey);
+    char szModule[MAX_PATH] = "";
+    GetModuleFileNameA(nullptr, szModule, sizeof(szModule));
+    pFile = fopen((std::string(getenv("D2_MPQDIR_TEST_OUT")) + ".game").c_str(), "wb");
+    if (!pFile) {
+        return 1;
+    }
+    fprintf(pFile, "%s|%s", szInstallPath, szModule);
+    fclose(pFile);
     return 0;
+}
+
+// The Windows spelling of a POSIX directory, with the separator.
+std::string WinDir(const std::string& sPosix) {
+    std::string s = "C:" + sPosix + "\\";
+    for (char& c : s) {
+        if (c == '/') {
+            c = '\\';
+        }
+    }
+    return s;
 }
 
 }  // namespace
@@ -167,6 +200,13 @@ int main(int argc, char** argv) {
     CHECK(RunCase(sInstall, "") == sBeside);
     // And D2_MPQ_DIR before that.
     CHECK(RunCase(sInstall, sEnv) == sEnv);
+    // InstallPath follows the data, written over an earlier run's value; the module, and with it
+    // the save folder, stays in the install directory.
+    const std::string sGame = WinDir(sEnv) + "|" + WinDir(sInstall) + "Game.exe";
+    CHECK(ReadAll(g_sResult + ".game") == sGame);
+    CHECK(RunCase(sInstall, "") == sBeside);
+    CHECK(ReadAll(g_sResult + ".game") == WinDir(sBeside) + "|" + WinDir(sInstall) + "Game.exe");
+    CHECK(ReadAll(g_sRoot + "/Registry.ini").find("InstallPath=sz:" + WinDir(sBeside)) != std::string::npos);
 
     printf("mpqdir: %d checks, %d failed (%s)\n", g_nChecks, g_nFailures, g_sRoot.c_str());
     if (g_nFailures == 0) {

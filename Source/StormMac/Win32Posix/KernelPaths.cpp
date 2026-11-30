@@ -67,17 +67,20 @@ bool Exists(const std::string& sPath) {
     return lstat(sPath.c_str(), &tStat) == 0;
 }
 
-// The entry of the directory whose name matches without case; empty when none does.
+// The entry of the directory whose name matches without case; empty when none does. Of several
+// (a case-sensitive volume can hold D2XMUSIC.MPQ and d2xmusic.mpq side by side), the first in
+// byte order, so the answer does not hang on the order readdir lists them in.
 std::string FindNoCase(const std::string& sDir, const std::string& sName) {
     DIR* pDir = opendir(sDir.empty() ? "/" : sDir.c_str());
     if (!pDir) {
         return std::string();
     }
     std::string sFound;
+    bool bFound = false;
     while (struct dirent* pEntry = readdir(pDir)) {
-        if (strcasecmp(pEntry->d_name, sName.c_str()) == 0) {
+        if (strcasecmp(pEntry->d_name, sName.c_str()) == 0 && (!bFound || strcmp(pEntry->d_name, sFound.c_str()) < 0)) {
             sFound = pEntry->d_name;
-            break;
+            bFound = true;
         }
     }
     closedir(pDir);
@@ -257,6 +260,25 @@ const std::string& MpqDir() {
 bool MpqDir_Store(const std::string& sDir) {
     MpqDirSlot() = RealDir(sDir);
     return WritePrivateProfileStringA("Paths", "MpqDir", MpqDirSlot().c_str(), POSIX_SettingsFile()) != 0;
+}
+
+bool InstallPath_Record() {
+    const std::string sValue = Path_ToWindows(MpqDir()) + "\\";
+    HKEY hKey = nullptr;
+    if (RegCreateKeyExA(HKEY_CURRENT_USER, "Software\\Blizzard Entertainment\\Diablo II", 0, nullptr, 0, 0x20006,
+                        nullptr, &hKey, nullptr) != 0) {
+        return false;
+    }
+    char szOld[MAX_PATH] = "";
+    DWORD dwType = 0;
+    DWORD cbOld = sizeof(szOld) - 1;
+    bool bOk = true;
+    if (RegQueryValueExA(hKey, "InstallPath", nullptr, &dwType, (LPBYTE)szOld, &cbOld) != 0 || dwType != 1 /* REG_SZ */ ||
+        strcmp(szOld, sValue.c_str()) != 0) {
+        bOk = RegSetValueExA(hKey, "InstallPath", 0, 1, (const BYTE*)sValue.c_str(), (DWORD)sValue.size() + 1) == 0;
+    }
+    RegCloseKey(hKey);
+    return bOk;
 }
 
 // ---- the picture's scaling (Win32PosixUser.h) ----

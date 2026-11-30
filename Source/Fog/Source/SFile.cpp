@@ -674,7 +674,13 @@ void __stdcall LOGFILE_StoreGameStartupInfo() {
         break;
     }
 
+#if !defined(_WIN32) && D2_OS_LINUX
+    // The POSIX error manager fills the Mac's record (type 9); on Linux the line names the
+    // system and the kernel's release instead.
+    Src::LogManager::LOGFILE_WriteStringToFile("%s running under %s (Kernel %s)", "Diablo II", "Linux", POSIX_GetSystemRelease());
+#else
     Src::LogManager::LOGFILE_WriteStringToFile("%s running under %s (Version %.3f)", "Diablo II", szOsName, (double)gSystemInfo.fOSVersion);
+#endif
 #if defined(_WIN32)
     Src::LogManager::LogCpuInfo();
 #endif

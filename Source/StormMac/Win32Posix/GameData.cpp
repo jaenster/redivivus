@@ -2,7 +2,8 @@
 // The game ships without its MPQs: they come from the player's own Diablo II install. The
 // kernel looks in D2_MPQ_DIR, beside the .app, in the install directory and in the folder picked
 // on an earlier run (Win32PosixKernelPriv.h, MpqDir); when none holds d2data.mpq, the player is
-// asked for the folder once, and the choice is kept in Win32Posix.ini for the next launch.
+// asked for the folder once, and the choice is kept in Win32Posix.ini for the next launch. The
+// folder found is the game's InstallPath (InstallPath_Record), as the install folder is on Windows.
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 
 #include <SDL3/SDL.h>
@@ -59,6 +60,9 @@ FolderChoice AskForFolder() {
 
 int POSIX_LocateGameData(void) {
     if (HasGameData(MpqDir())) {
+        if (!InstallPath_Record()) {
+            fprintf(stderr, "Win32Posix: could not keep InstallPath in the registry\n");
+        }
         return 1;
     }
     fprintf(stderr, "Win32Posix: no d2data.mpq in %s; asking for the game folder\n", MpqDir().c_str());
@@ -99,6 +103,9 @@ int POSIX_LocateGameData(void) {
             fprintf(stderr, "Win32Posix: could not keep the game folder in Win32Posix.ini\n");
         }
         fprintf(stderr, "Win32Posix: game data in %s\n", MpqDir().c_str());
+        if (!InstallPath_Record()) {
+            fprintf(stderr, "Win32Posix: could not keep InstallPath in the registry\n");
+        }
         return 1;
     }
 }
