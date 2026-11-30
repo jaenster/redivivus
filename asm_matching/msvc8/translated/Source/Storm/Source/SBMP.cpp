@@ -658,7 +658,7 @@ int __fastcall SBMP_EncodePcx256File(int nWidth, int nHeight, HANDLE hFile, uint
 }
 
 // @blizzard UncompressPcxImage (SBMP.CPP)
-static void __fastcall SBMP_UncompressPcxImage(int dstSize, uint8_t * dst, int srcSize, uint8_t * src, uint32_t width, uint32_t stride, int bytesPerPixel) {
+static void __fastcall SBMP_UncompressPcxImage(int dstSize, uint8_t * dst, int srcSize, uint8_t * src, uint32_t width, uint32_t stride, int nPlanes) {
     uint32_t nColIdx;
     int nDstOff;
     int nRowBytes;
@@ -669,9 +669,9 @@ static void __fastcall SBMP_UncompressPcxImage(int dstSize, uint8_t * dst, int s
     unsigned char* pSrc;
     uint8_t* pDstEnd = dst + dstSize;
     uint8_t* pSrcPos = src + srcSize;
-    int nDstOffEnd = width * bytesPerPixel;
+    int nDstOffEnd = width * nPlanes;
     uint32_t nRunLen = 0;
-    int nPlaneIdx = bytesPerPixel - 1;
+    int nPlaneIdx = nPlanes - 1;
     uint8_t* pDstRow = src;
     uint8_t* pSrcEnd = dst;
     do {
@@ -705,7 +705,7 @@ static void __fastcall SBMP_UncompressPcxImage(int dstSize, uint8_t * dst, int s
               if (nPlaneIdx < 0) {
                 dst += nDstOffEnd;
                 nDstRemaining += -nDstOffEnd;
-                nPlaneIdx = bytesPerPixel - 1;
+                nPlaneIdx = nPlanes - 1;
               }
             }
 
@@ -720,7 +720,7 @@ static void __fastcall SBMP_UncompressPcxImage(int dstSize, uint8_t * dst, int s
             _Size = width - nRunLen;
           }
 
-          switch (bytesPerPixel) {
+          switch (nPlanes) {
             case 1:
               {
                 memset(dst + nRunLen, (uint32_t)byRunValue, _Size);
@@ -743,14 +743,14 @@ static void __fastcall SBMP_UncompressPcxImage(int dstSize, uint8_t * dst, int s
               }
             default:
               {
-                nDstOff = nRunLen * bytesPerPixel + nPlaneIdx;
-                nRowBytes = _Size * bytesPerPixel;
-                if (nDstRemaining < (int)(_Size * bytesPerPixel)) {
+                nDstOff = nRunLen * nPlanes + nPlaneIdx;
+                nRowBytes = _Size * nPlanes;
+                if (nDstRemaining < (int)(_Size * nPlanes)) {
                   nRowBytes = nDstRemaining;
                 }
 
                 nRowBytes += nDstOff;
-                for (; nDstOff < nRowBytes; nDstOff += bytesPerPixel) {
+                for (; nDstOff < nRowBytes; nDstOff += nPlanes) {
                   dst[nDstOff] = byRunValue;
                 }
               }
@@ -763,7 +763,7 @@ static void __fastcall SBMP_UncompressPcxImage(int dstSize, uint8_t * dst, int s
             if (nPlaneIdx < 0) {
               dst += nDstOffEnd;
               nDstRemaining += -nDstOffEnd;
-              nPlaneIdx = bytesPerPixel - 1;
+              nPlaneIdx = nPlanes - 1;
             }
           }
 
@@ -771,7 +771,7 @@ static void __fastcall SBMP_UncompressPcxImage(int dstSize, uint8_t * dst, int s
         } while (nRLECount);
       } else {
         if (nRunLen < width) {
-          switch (bytesPerPixel) {
+          switch (nPlanes) {
             case 1:
               {
                 dst[nRunLen] = byVal;
@@ -787,8 +787,8 @@ static void __fastcall SBMP_UncompressPcxImage(int dstSize, uint8_t * dst, int s
               }
             default:
               {
-                if (dst + (nRunLen * bytesPerPixel + nPlaneIdx) < pDstEnd) {
-                  dst[nRunLen * bytesPerPixel + nPlaneIdx] = byVal;
+                if (dst + (nRunLen * nPlanes + nPlaneIdx) < pDstEnd) {
+                  dst[nRunLen * nPlanes + nPlaneIdx] = byVal;
                 }
               }
           }
@@ -800,7 +800,7 @@ static void __fastcall SBMP_UncompressPcxImage(int dstSize, uint8_t * dst, int s
           nPlaneIdx--;
           if (nPlaneIdx < 0) {
             dst += nDstOffEnd;
-            nPlaneIdx = bytesPerPixel - 1;
+            nPlaneIdx = nPlanes - 1;
           }
         }
       }
@@ -1254,7 +1254,8 @@ static int __fastcall SBMP_DecodePcxMem(uint32_t * pWidth, int, D2PcxHeaderStrc 
 // @oracle-source Storm export vector SBmpDecodeImage @100cbc64 -> code 10004d00 = the traceback-named function .SBmpDecodeImage, in Mac PPC 1.10b Storm
 // @rename-basis Behaviour. The only SBmp entry point that touches no file at all: it takes a source pointer and a byte count instead of a path, and it is the only one with an explicit format-selector argument. SBmpAllocLoadImage 006c6e70 calls it twice - once with a NULL destination to probe the dimensions, once to decode - which is what a decode-from-memory primitive is for.
 // @former-name SBMP_LoadImageFromMemory
-int __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, void * pPalette, uint8_t * pbPixels, int nPixelBufSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp) {
+// Returns BOOL. Selectors 1, 2 and 3 dispatch to the BMP, PCX and TGA memory decoders. The selector-2 branch calls SBMP_DecodePcxMem at 006c6990.
+BOOL __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, void * pPalette, uint8_t * pbPixels, int nPixelBufSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp) {
     uint32_t uValidMask;
     if (pnWidth) {
       *pnWidth = 0;
@@ -1305,11 +1306,11 @@ int __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, voi
 // @oracle-source Storm export vector SBmpLoadImage @100cbc6c -> code 10004ae0 = the traceback-named function .SBmpLoadImage, in Mac PPC 1.10b Storm
 // @rename-basis Behaviour plus a cross-architecture body match. .SBmpLoadImage @10004ae0 reads r3..r9, i.e. exactly seven arguments, and this is the only SBmp entry point that takes a filename and writes into a caller-supplied bounded buffer. Discriminated from SBmpAllocLoadImage 006c6e70 (allocates the destination) and from SBmpDecodeImage 006c6a80 (takes a memory buffer plus length and an explicit format selector).
 // @former-name SBMP_LoadImageFromFile
-uint32_t __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, int nFlags, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp) {
+BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, int nPixelBufferSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp) {
     int nDetectedFormat;
     uint32_t uValidMask;
     int nFormat;
-    int iReadResult = nFlags;
+    int iReadResult = nPixelBufferSize;
     if (pnWidth) {
       *pnWidth = 0;
     }
@@ -1319,7 +1320,7 @@ uint32_t __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels
     if (pnBpp) {
       *pnBpp = 0;
     }
-    if (!nFlags && pPixels) {
+    if (!nPixelBufferSize && pPixels) {
       uValidMask = 0;
     } else {
       uValidMask = -1;
@@ -1331,10 +1332,10 @@ uint32_t __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels
       iOpenResult = SFile::SFileOpenFile(pszPath, (D2MPQFileStrc**)&pszPath);
       if (iOpenResult) {
         nFormat = 0;
-        nDetectedFormat = SFile::SFileReadFile((D2MPQFileStrc*)pszPath, &nFlags, 2, nullptr, (LPOVERLAPPED)0x0);
+        nDetectedFormat = SFile::SFileReadFile((D2MPQFileStrc*)pszPath, &nPixelBufferSize, 2, nullptr, (LPOVERLAPPED)0x0);
         if (nDetectedFormat) {
           SFile::SFileSetFilePointer((D2MPQFileStrc*)pszPath, -2, nullptr, 1);
-          nFormat = SBMP_DetermineImageType((uint16_t)nFlags);
+          nFormat = SBMP_DetermineImageType((uint16_t)nPixelBufferSize);
         }
 
         nDetectedFormat = 0;
@@ -1428,14 +1429,15 @@ void __stdcall SBmpSaveImageEx(LPCSTR szText, uint8_t * nPalette, uint8_t * pbPi
 // @oracle-source Storm export vector SBmpAllocLoadImage @100cbc5c -> code 10004ee0 in Mac PPC 1.10b Storm
 // @rename-basis Behaviour plus a cross-architecture body match. 10004ee0 reads r3..r10, i.e. exactly eight arguments, and its first act is to test r5 (the third argument) for NULL - the same ppBuffer NULL check that opens this function before SetLastError(0x57). This is the only SBmp entry that allocates the destination rather than being handed one, and the only one taking an allocator callback.
 // @former-name SBMP_LoadImageAllocated
+// Returns BOOL after the probe, depth check and pixel allocation. Zero depth selects the probe depth. A nonzero depth must match. The second SBmpDecodeImage call runs for its side effects and its result is discarded.
 // @sourcefile .\SOURCE\SBMP.CPP
-uint32_t __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOutputBuf, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp, uint32_t nBppOverride, pfnSBmpAllocCallback pfnAlloc) {
+BOOL __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOutputBuf, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp, uint32_t nExpectedBpp, pfnSBmpAllocCallback pfnAlloc) {
     DWORD nSize;
     void* pOutputBuffer;
     int iProbeResult;
     void* pvAllocResult;
     uint32_t nSize_00;
-    int bSuccess;
+    BOOL bSuccess;
     uint32_t nHeight;
     uint32_t nWidth;
     uint32_t nBpp;
@@ -1471,13 +1473,13 @@ uint32_t __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * p
       bSuccess = 0;
       iProbeResult = SBmpDecodeImage(0, pOutputBuffer, nSize, nullptr, nullptr, 0, &nWidth, &nHeight, &nBpp);
       if (iProbeResult) {
-        if (!nBppOverride) {
-          nBppOverride = nBpp;
-        } else if (nBppOverride != nBpp) {
+        if (!nExpectedBpp) {
+          nExpectedBpp = nBpp;
+        } else if (nExpectedBpp != nBpp) {
           goto cleanup;
         }
 
-        iProbeResult = nWidth * nHeight * nBppOverride;
+        iProbeResult = nWidth * nHeight * nExpectedBpp;
         nSize_00 = iProbeResult / 8;
         if (pfnAlloc) {
           pvAllocResult = (*pfnAlloc)(nSize_00);
@@ -1495,7 +1497,7 @@ uint32_t __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * p
             *pnHeight = nHeight;
           }
           if (pnBpp) {
-            *pnBpp = nBppOverride;
+            *pnBpp = nExpectedBpp;
           }
 
           bSuccess = 1;

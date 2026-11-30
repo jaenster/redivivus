@@ -22,8 +22,8 @@ typedef uint32_t HSHEAP; // a Storm heap handle: the heap record's 32-bit hash (
 // A free-list link of the Storm heap on a 64-bit target: the next free block's
 // byte offset from its heap descriptor, so it fits the header's 32-bit link slot
 // wherever the heap is mapped, and the header keeps its 8-byte layout
-// (SMEM_LinkFromBlock in SMem.cpp). The x86 build spells it void *, the block's
-// address, as the original did.
+// (SMEM_LinkFromBlock in SMem.cpp). The x86 build spells it D2FogHeapBlockHdrStrc *,
+// the block's address, as the original did.
 typedef uint32_t D2SMemLink;
 #endif // D2_DEFINED_D2SMemLink
 
@@ -70,7 +70,7 @@ struct D2FogHeapDescStrc {
 #if defined(_WIN64) || defined(__LP64__)
     /* 0x38 */ D2SMemLink aFreeBins[9];
 #else
-    /* 0x38 */ void * aFreeBins[9];
+    /* 0x38 */ struct D2FogHeapBlockHdrStrc * aFreeBins[9];
 #endif // free-list bin heads; bin = min(blockSize>>5, 8)
     /* 0x5C */ int nSourceLine; // source line passed to SMemCreateHeapMetadata
     /* 0x60 */ char szName[64]; // heap name string (variable length, 64 is minimum alloc)

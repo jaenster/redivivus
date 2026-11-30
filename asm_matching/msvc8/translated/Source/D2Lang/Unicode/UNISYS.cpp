@@ -615,7 +615,7 @@ uint16_t * __fastcall STRING_ConvertCharToWchar(uint16_t * pwszBuffer, char * ps
     char* pszCur;
     int nStrLen;
     nStrLen = (int)strlen(pszBuffer);
-    int nCharsCopied = Storm::Source::SSTR::UTF8_ToUTF16((short*)wszBuffer, 0x3ff, (uint8_t*)pszBuffer, (int)(nStrLen + 1), &nWideLen, nullptr);
+    int nCharsCopied = Storm::Source::SSTR::UTF8_ToUTF16((WCHAR*)wszBuffer, 0x3ff, (uint8_t*)pszBuffer, (int)(nStrLen + 1), &nWideLen, nullptr);
     if (nCharsCopied) {
       nWideLen = 0;
     }
