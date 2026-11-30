@@ -2557,338 +2557,305 @@ void __stdcall SKILL_CalcKickDamage(D2UnitStrc * pUnit, int * pnMinDamage, int *
 // Evaluates one skill-description calc code (bParam selects which, 0..0x48) for skill eSkill at level/param nParam, optionally for unit pUnit; returns the computed value. Dispatches a large switch over the calc selector to skill range, mana cost (and shifted variants), to-hit, min/max/synergy damage (>>8 for display scaling), per-element min/max damage and length from the skill's descmissile entries, missile range, unit level/skill-level, aura/passive radii, and the raw skills.txt calc-column fields (auralencalc, calc[0..3], aurarangecalc, aurastatcalc[0..5], passivecalc[0..4], petmax, skpoints). For the raw-field cases it then runs the value through SKILLS_CompileSkillFormula against the skills calc-code blob. Bounds-checks eSkill; returns 0 on invalid skill/missile or out-of-range selector.
 // 1.14d mac: 00184f13
 uint32_t __stdcall SKILLDESC_EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCalcType, eD2Skills eSkill, int nSkillLevel) {
-    int32_t nRawDamage;
-    D2SkillStrc* pSkillInst;
-    D2SkillDescTxt* pSkillDescTxt;
-    D2MissilesTxt* pMissileTxt;
-    uint32_t uResult;
-    uint32_t nCalcOffset;
-    D2SkillCalcContextStrc sCalcCtx;
-    int32_t bApplyMastery;
-    short int nMissileId;
-    short int sMissileId;
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    uint32_t nCalcIndex = (uint32_t)byCalcType;
+    D2SkillDescTxt* pSkillDescTxt = nullptr;
+    int nIndex;
+    int nMissileId;
+    uint32_t nResult;
+    uint32_t nCalcIndex = byCalcType;
     switch (nCalcIndex) {
-      case 0:
-        uResult = TXT_Skills_GetSkillRange(eSkill, nSkillLevel);
-      return uResult;
-      case 1:
-        uResult = SKILLS_GetParam01WithDiminishing(nSkillLevel, eSkill);
-      return uResult;
-      case 2:
-        uResult = MISSILE_GetBoltSpeed(eSkill, nSkillLevel);
-      return uResult;
-      case 3:
-        uResult = SKILLS_GetParam23WithDiminishing(nSkillLevel, eSkill);
-      return uResult;
-      case 4:
-        uResult = D2Common::Skills::GetSkillParam4(eSkill, nSkillLevel);
-      return uResult;
-      case 5:
-        uResult = SKILLS_GetParam45WithDiminishing(nSkillLevel, eSkill);
-      return uResult;
-      case 6:
-        uResult = SKILLS_CalcSkillParam(eSkill, nSkillLevel);
-      return uResult;
-      case 7:
-        uResult = SKILLS_CalcDiminishingReturns(nSkillLevel, pSkillTxt->Param[6], pSkillTxt->Param[7]);
-      return uResult;
-      case 8:
-        uResult = SKILLS_GetManaCostMultiplier(eSkill);
-      return uResult;
-      case 9:
-        uResult = GetSkilParam1(eSkill);
-      return uResult;
-      case 10:
-        uResult = GetSkilParam2(eSkill);
-      return uResult;
+      case 0x0:
+        nResult = TXT_Skills_GetSkillRange(eSkill, nSkillLevel);
+        break;
+      case 0x1:
+        nResult = SKILLS_GetParam01WithDiminishing(nSkillLevel, eSkill);
+        break;
+      case 0x2:
+        nResult = MISSILE_GetBoltSpeed(eSkill, nSkillLevel);
+        break;
+      case 0x3:
+        nResult = SKILLS_GetParam23WithDiminishing(nSkillLevel, eSkill);
+        break;
+      case 0x4:
+        nResult = D2Common::Skills::GetSkillParam4(eSkill, nSkillLevel);
+        break;
+      case 0x5:
+        nResult = SKILLS_GetParam45WithDiminishing(nSkillLevel, eSkill);
+        break;
+      case 0x6:
+        nResult = SKILLS_CalcSkillParam(eSkill, nSkillLevel);
+        break;
+      case 0x7:
+        nResult = SKILLS_CalcDiminishingReturns(nSkillLevel, pSkillTxt->Param[6], pSkillTxt->Param[7]);
+        break;
+      case 0x8:
+        nResult = SKILLS_GetManaCostMultiplier(eSkill);
+        break;
+      case 0x9:
+        nResult = GetSkilParam1(eSkill);
+        break;
+      case 0xa:
+        nResult = GetSkilParam2(eSkill);
+        break;
       case 0xb:
-        uResult = GetSkilParam3(eSkill);
-      return uResult;
+        nResult = GetSkilParam3(eSkill);
+        break;
       case 0xc:
-        uResult = DATATBLS::DataTbls::GetSkillParam4(eSkill);
-      return uResult;
+        nResult = DATATBLS::DataTbls::GetSkillParam4(eSkill);
+        break;
       case 0xd:
-        uResult = GetTxtSkillParam5(eSkill);
-      return uResult;
+        nResult = GetTxtSkillParam5(eSkill);
+        break;
       case 0xe:
-        return pSkillTxt->Param[6];
+        nResult = pSkillTxt->Param[6];
+        break;
       case 0xf:
-        return pSkillTxt->Param[7];
+        nResult = pSkillTxt->Param[7];
+        break;
       case 0x10:
-        return nSkillLevel;
+        nResult = nSkillLevel;
+        break;
       case 0x11:
-        nRawDamage = SERVER_MinDamage(pUnit, eSkill, nSkillLevel, 0);
-      return nRawDamage >> 8;
+        nResult = SERVER_MinDamage(pUnit, eSkill, nSkillLevel, 0) >> 8;
+        break;
       case 0x12:
-        bApplyMastery = 0;
-      nRawDamage = SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, bApplyMastery);
-      return nRawDamage >> 8;
+        nResult = SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, 0) >> 8;
+        break;
       case 0x13:
-        uResult = SKILLS_GetElementalLength(pUnit, eSkill, nSkillLevel, 0);
-      return uResult;
+        nResult = SKILLS_GetElementalLength(pUnit, eSkill, nSkillLevel, 0);
+        break;
       case 0x14:
-        uResult = SKILLS_CalcToHit(pUnit, eSkill, nSkillLevel);
-      return uResult;
+        nResult = SKILLS_CalcToHit(pUnit, eSkill, nSkillLevel);
+        break;
       case 0x15:
-        if (nSkillLevel <= 0) {
-          return 0;
+        if (nSkillLevel > 0) {
+          nResult = (pSkillTxt->mana + (nSkillLevel - 1) * pSkillTxt->lvlmana) << D2_SHIFT_COUNT(pSkillTxt->manashift) >> 8;
+          break;
         }
-      return (int)pSkillTxt->lvlmana * (nSkillLevel - 1) + (int)pSkillTxt->mana << D2_SHIFT_COUNT(pSkillTxt->manashift) >> 8;
+        nResult = 0;
+        break;
       case 0x16:
-        if (nSkillLevel <= 0) {
-          return 0;
+        if (nSkillLevel > 0) {
+          nResult = (25 * (pSkillTxt->mana + (nSkillLevel - 1) * pSkillTxt->lvlmana) / 2) << D2_SHIFT_COUNT(pSkillTxt->manashift) >> 8;
+          break;
         }
-      return ((int)pSkillTxt->lvlmana * (nSkillLevel - 1) + (int)pSkillTxt->mana) * 0x19 / 2 << D2_SHIFT_COUNT(pSkillTxt->manashift) >> 8;
+        nResult = 0;
+        break;
       case 0x17:
-        uResult = SKILL_GetPassiveElementCalc(pUnit, eSkill, nSkillLevel, 0);
-      return uResult;
+        nResult = SKILL_GetPassiveElementCalc(pUnit, eSkill, nSkillLevel, 0);
+        break;
       case 0x18:
-        uResult = SKILL_GetPassiveElementCalc(pUnit, eSkill, nSkillLevel, 1);
-      return uResult;
+        nResult = SKILL_GetPassiveElementCalc(pUnit, eSkill, nSkillLevel, 1);
+        break;
       case 0x19:
-        uResult = SKILL_GetPassiveElementCalc(pUnit, eSkill, nSkillLevel, 2);
-      return uResult;
+        nResult = SKILL_GetPassiveElementCalc(pUnit, eSkill, nSkillLevel, 2);
+        break;
       case 0x1a:
-
       case 0x1d:
-
       case 0x20:
-        if (nSkillLevel <= 0) {
-          return 0;
+        if (nSkillLevel > 0) {
+          nIndex = (int)(nCalcIndex - 0x1a) / 3;
+          pSkillDescTxt = GetSkillDescription(eSkill);
         }
-      pSkillDescTxt = GetSkillDescription(eSkill);
-      if (!pSkillDescTxt) {
-        return 0;
-      }
-
-      sMissileId = pSkillDescTxt->descmissile[(int)(nCalcIndex - 0x1a) / 3];
-      pMissileTxt = DATATBLS::MissileTbls::GetMissleById((int)sMissileId);
-      if (!pMissileTxt) {
-        return 0;
-      }
-
-      nRawDamage = Units::Missile::GetMinElemDamage(nullptr, pUnit, (int)sMissileId, nSkillLevel);
-      return nRawDamage >> 8;
+        if (pSkillDescTxt) {
+          nMissileId = pSkillDescTxt->descmissile[nIndex];
+          if (DATATBLS::MissileTbls::GetMissleById(nMissileId)) {
+            nResult = Units::Missile::GetMinElemDamage(nullptr, pUnit, nMissileId, nSkillLevel) >> 8;
+            break;
+          }
+        }
+        nResult = 0;
+        break;
       case 0x1b:
-
       case 0x1e:
-
       case 0x21:
-        if (nSkillLevel <= 0) {
-          return 0;
+        if (nSkillLevel > 0) {
+          nIndex = (int)(nCalcIndex - 0x1b) / 3;
+          pSkillDescTxt = GetSkillDescription(eSkill);
         }
-      pSkillDescTxt = GetSkillDescription(eSkill);
-      if (!pSkillDescTxt) {
-        return 0;
-      }
-
-      sMissileId = pSkillDescTxt->descmissile[(int)(nCalcIndex - 0x1b) / 3];
-      pMissileTxt = DATATBLS::MissileTbls::GetMissleById((int)sMissileId);
-      if (!pMissileTxt) {
-        return 0;
-      }
-
-      nRawDamage = Units::Missile::GetMaxElemDamage(nullptr, pUnit, (int)sMissileId, nSkillLevel);
-      return nRawDamage >> 8;
+        if (pSkillDescTxt) {
+          nMissileId = pSkillDescTxt->descmissile[nIndex];
+          if (DATATBLS::MissileTbls::GetMissleById(nMissileId)) {
+            nResult = Units::Missile::GetMaxElemDamage(nullptr, pUnit, nMissileId, nSkillLevel) >> 8;
+            break;
+          }
+        }
+        nResult = 0;
+        break;
       case 0x1c:
-
       case 0x1f:
-
       case 0x22:
-        if (nSkillLevel <= 0) {
-          return 0;
+        if (nSkillLevel > 0) {
+          nIndex = (int)(nCalcIndex - 0x1c) / 3;
+          pSkillDescTxt = GetSkillDescription(eSkill);
         }
-      pSkillDescTxt = GetSkillDescription(eSkill);
-      if (!pSkillDescTxt) {
-        return 0;
-      }
-
-      sMissileId = pSkillDescTxt->descmissile[(int)(nCalcIndex - 0x1c) / 3];
-      pMissileTxt = DATATBLS::MissileTbls::GetMissleById((int)sMissileId);
-      if (!pMissileTxt) {
-        return 0;
-      }
-
-      uResult = Units::Missile::GetElementalLength(nullptr, pUnit, (int)sMissileId, nSkillLevel);
-      return uResult;
+        if (pSkillDescTxt) {
+          nMissileId = pSkillDescTxt->descmissile[nIndex];
+          if (DATATBLS::MissileTbls::GetMissleById(nMissileId)) {
+            nResult = Units::Missile::GetElementalLength(nullptr, pUnit, nMissileId, nSkillLevel);
+            break;
+          }
+        }
+        nResult = 0;
+        break;
       case 0x23:
-
       case 0x24:
-
-      case 0x25:
+      case 0x25: {
         pSkillDescTxt = GetSkillDescription(eSkill);
-      if (!pSkillDescTxt) {
-        return 0;
+        if (pSkillDescTxt) {
+          D2MissilesTxt* pMissileTxt = DATATBLS::MissileTbls::GetMissleById(pSkillDescTxt->descmissile[nCalcIndex - 0x23]);
+          if (pMissileTxt) {
+            nResult = pMissileTxt->Range + nSkillLevel * pMissileTxt->LevRange;
+            break;
+          }
+        }
+        nResult = 0;
+        break;
       }
-
-      pMissileTxt = DATATBLS::MissileTbls::GetMissleById((int)*(short int*)(pSkillDescTxt->dmelem + (nCalcIndex * 2 - 0x2a)));
-      if (!pMissileTxt) {
-        return 0;
-      }
-
-      return pMissileTxt->LevRange * nSkillLevel + (int)pMissileTxt->Range;
       case 0x26:
-        uResult = SERVER_MinDamage(pUnit, eSkill, nSkillLevel, 0);
-      return uResult;
+        nResult = SERVER_MinDamage(pUnit, eSkill, nSkillLevel, 0);
+        break;
       case 0x27:
-        uResult = SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, 0);
-      return uResult;
+        nResult = SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, 0);
+        break;
       case 0x28:
-        if (!pUnit) {
-          return 0;
+        if (pUnit) {
+          nResult = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+          break;
         }
-      uResult = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-      return uResult;
+        nResult = 0;
+        break;
       case 0x29:
-        if (!pUnit) {
-          return 0;
+        if (pUnit) {
+          D2SkillStrc* pSkill = GetSkill(pUnit, eSkill);
+          if (pSkill) {
+            nResult = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
+            break;
+          }
         }
-      pSkillInst = GetSkill(pUnit, eSkill);
-      if (!pSkillInst) {
-        return 0;
-      }
-
-      uResult = D2Common::Skills::GetSkillLevel(pUnit, pSkillInst, 0);
-      return uResult;
+        nResult = 0;
+        break;
       case 0x2a:
-        if (nSkillLevel <= 0) {
-          return 0;
+        if (nSkillLevel > 0) {
+          nResult = (pSkillTxt->mana + (nSkillLevel - 1) * pSkillTxt->lvlmana) << D2_SHIFT_COUNT(pSkillTxt->manashift);
+          break;
         }
-      return (int)pSkillTxt->lvlmana * (nSkillLevel - 1) + (int)pSkillTxt->mana << D2_SHIFT_COUNT(pSkillTxt->manashift);
+        nResult = 0;
+        break;
       case 0x2b:
-
       case 0x2d:
-
       case 0x2f:
-        if (nSkillLevel <= 0) {
-          return 0;
+        if (nSkillLevel > 0) {
+          nIndex = (int)(nCalcIndex - 0x2b) / 3;
+          pSkillDescTxt = GetSkillDescription(eSkill);
         }
-      pSkillDescTxt = GetSkillDescription(eSkill);
-      if (!pSkillDescTxt) {
-        return 0;
-      }
-
-      sMissileId = pSkillDescTxt->descmissile[(int)(nCalcIndex - 0x2b) / 3];
-      pMissileTxt = DATATBLS::MissileTbls::GetMissleById((int)sMissileId);
-      if (!pMissileTxt) {
-        return 0;
-      }
-
-      uResult = Units::Missile::GetMinElemDamage(nullptr, pUnit, (int)sMissileId, nSkillLevel);
-      return uResult;
+        if (pSkillDescTxt) {
+          nMissileId = pSkillDescTxt->descmissile[nIndex];
+          if (DATATBLS::MissileTbls::GetMissleById(nMissileId)) {
+            nResult = Units::Missile::GetMinElemDamage(nullptr, pUnit, nMissileId, nSkillLevel);
+            break;
+          }
+        }
+        nResult = 0;
+        break;
       case 0x2c:
-
       case 0x2e:
-
       case 0x30:
-        if (nSkillLevel <= 0) {
-          return 0;
+        if (nSkillLevel > 0) {
+          nIndex = (int)(nCalcIndex - 0x2c) / 3;
+          pSkillDescTxt = GetSkillDescription(eSkill);
         }
-      pSkillDescTxt = GetSkillDescription(eSkill);
-      if (!pSkillDescTxt) {
-        return 0;
-      }
-
-      nMissileId = pSkillDescTxt->descmissile[(int)(nCalcIndex - 0x2c) / 3];
-      pMissileTxt = DATATBLS::MissileTbls::GetMissleById((int)nMissileId);
-      if (!pMissileTxt) {
-        return 0;
-      }
-
-      uResult = Units::Missile::GetMaxElemDamage(nullptr, pUnit, (int)nMissileId, nSkillLevel);
-      return uResult;
+        if (pSkillDescTxt) {
+          nMissileId = pSkillDescTxt->descmissile[nIndex];
+          if (DATATBLS::MissileTbls::GetMissleById(nMissileId)) {
+            nResult = Units::Missile::GetMaxElemDamage(nullptr, pUnit, nMissileId, nSkillLevel);
+            break;
+          }
+        }
+        nResult = 0;
+        break;
       case 0x31:
-        nRawDamage = SERVER_MinDamage(pUnit, eSkill, nSkillLevel, 1);
-      return nRawDamage >> 8;
+        nResult = SERVER_MinDamage(pUnit, eSkill, nSkillLevel, 1) >> 8;
+        break;
       case 0x32:
-        bApplyMastery = 1;
-      nRawDamage = SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, bApplyMastery);
-      return nRawDamage >> 8;
+        nResult = SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, 1) >> 8;
+        break;
       case 0x33:
-        uResult = SKILLS_GetElementalLength(pUnit, eSkill, nSkillLevel, 1);
-      return uResult;
+        nResult = SKILLS_GetElementalLength(pUnit, eSkill, nSkillLevel, 1);
+        break;
       case 0x34:
-        uResult = SERVER_MinDamage(pUnit, eSkill, nSkillLevel, 1);
-      return uResult;
+        nResult = SERVER_MinDamage(pUnit, eSkill, nSkillLevel, 1);
+        break;
       case 0x35:
-        uResult = SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, 1);
-      return uResult;
+        nResult = SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, 1);
+        break;
       case 0x36:
-        nCalcOffset = pSkillTxt->auralencalc;
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLevel);
+        break;
       case 0x37:
-        nCalcOffset = pSkillTxt->calc[0];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[0], eSkill, nSkillLevel);
+        break;
       case 0x38:
-        nCalcOffset = pSkillTxt->calc[1];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[1], eSkill, nSkillLevel);
+        break;
       case 0x39:
-        nCalcOffset = pSkillTxt->calc[2];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[2], eSkill, nSkillLevel);
+        break;
       case 0x3a:
-        nCalcOffset = pSkillTxt->calc[3];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[3], eSkill, nSkillLevel);
+        break;
       case 0x3b:
-        nCalcOffset = pSkillTxt->aurarangecalc;
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
+        break;
       case 0x3c:
-        nCalcOffset = pSkillTxt->aurastatcalc[0];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[0], eSkill, nSkillLevel);
+        break;
       case 0x3d:
-        nCalcOffset = pSkillTxt->aurastatcalc[1];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[1], eSkill, nSkillLevel);
+        break;
       case 0x3e:
-        nCalcOffset = pSkillTxt->aurastatcalc[2];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[2], eSkill, nSkillLevel);
+        break;
       case 0x3f:
-        nCalcOffset = pSkillTxt->aurastatcalc[3];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[3], eSkill, nSkillLevel);
+        break;
       case 0x40:
-        nCalcOffset = pSkillTxt->aurastatcalc[4];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[4], eSkill, nSkillLevel);
+        break;
       case 0x41:
-        nCalcOffset = pSkillTxt->aurastatcalc[5];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[5], eSkill, nSkillLevel);
+        break;
       case 0x42:
-        nCalcOffset = pSkillTxt->passivecalc[0];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[0], eSkill, nSkillLevel);
+        break;
       case 0x43:
-        nCalcOffset = pSkillTxt->passivecalc[1];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[1], eSkill, nSkillLevel);
+        break;
       case 0x44:
-        nCalcOffset = pSkillTxt->passivecalc[2];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[2], eSkill, nSkillLevel);
+        break;
       case 0x45:
-        nCalcOffset = pSkillTxt->passivecalc[3];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[3], eSkill, nSkillLevel);
+        break;
       case 0x46:
-        nCalcOffset = pSkillTxt->passivecalc[4];
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[4], eSkill, nSkillLevel);
+        break;
       case 0x47:
-        nCalcOffset = pSkillTxt->petmax;
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->petmax, eSkill, nSkillLevel);
+        break;
       case 0x48:
-        nCalcOffset = pSkillTxt->skpoints;
-      break;
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->skpoints, eSkill, nSkillLevel);
+        break;
       default:
-        return 0;
+        nResult = 0;
+        break;
     }
 
-    if (!(ITEMS::Items::sgptDataTable->pSkillsCode && nCalcOffset < (uint32_t)ITEMS::Items::sgptDataTable->nSkillsCodeSize)) {
-      return 0;
-    }
-
-    sCalcCtx.nSkillId = eSkill;
-    sCalcCtx.pUnit = pUnit;
-    sCalcCtx.nSkillLevel = nSkillLevel;
-    nCalcOffset = Fog::Skills::FOG_EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + nCalcOffset), ITEMS::Items::sgptDataTable->nSkillsCodeSize - nCalcOffset, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
-    return nCalcOffset;
+    return nResult;
 }
 
 // 1.14d mac: 00186167

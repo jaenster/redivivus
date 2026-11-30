@@ -10,6 +10,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/D2CommonRoot.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
+#include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 
@@ -1096,295 +1097,243 @@ int32_t __stdcall MISSILE_EvalMissileCalc(D2UnitStrc * pMissile, D2UnitStrc * pO
 // Computes the full damage profile for a missile into a D2MissileDamageDataStrc (zeroed first, 0x7c bytes). Resolves base/elemental damage either from missiles.txt fields (SrcDamage/SrcMissDmg, EType, GetMin/MaxDamage, mastery bonus) or, when the missile carries a skill, from that skill's calc functions (SKILL_CalcMin/MaxDamage, SERVER_Min/MaxDamage, synergy). When SrcDamage applies, folds in the owner's weapon-derived physical damage (mindamage/maxdamage scaled by SrcDamage%, two-handed halving, str/dex item bonuses, throwing/secondary/two-hand weapon-damage stats, blunt-vs-undead bonus) plus damage%, item min/max-damage%, demon/undead/targetAC% and skill bypass-undead/demon/beast flags. When SrcMissDmg applies instead, pulls those stats from pUnit2. Routes elemental min/max/length into the matching fire/light/magic/cold/poison/drain/stun/burning fields, then calls AddStatsToDamage + CalculateFinalDamage. Core server missile-damage calc; no output if the missile/owner is invalid.
 // 1.14d mac: 0018b52f
 void __stdcall EvaluateMissileFormula(D2MissileDamageDataStrc * pMissileDamageData, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2UnitStrc * pMissile, int32_t nLevel) {
-    BOOL _bHasBonusStats;
-    int pDVar1;
-    bool bHasBonusStats;
-    int32_t nElemMinDmg;
-    int32_t nMasteryElemMin;
-    int32_t nMasteryElemMax;
-    D2SkillsTxt* pSkillTxt;
-    int32_t nFinalElemMinDmg;
-    int nStatVal;
-    uint32_t nMercType;
-    uint32_t nMercTypeCheck;
-    int nCalcMaxDmg;
-    int nCalcMinDmg;
-    eD2ElementalDamageTypeDWORD nElemType;
-    uint32_t nSrcMissDmgPct;
-    int32_t nElemLength;
-    uint32_t nSourceDamage;
-    int32_t nSkillId;
-    int nElemMaxDmg;
-    eD2UnitStat eUnitStat;
-    D2UnitStrc* pOwner = pUnit;
     memset(pMissileDamageData, 0, sizeof(D2MissileDamageDataStrc));
-    if (!(pUnit && pMissile && pMissile->eUnitType == UNIT_MISSILE)) {
+    if (!pUnit) {
+      return;
+    }
+    if (!pMissile) {
+      return;
+    }
+    if (pMissile->eUnitType != UNIT_MISSILE) {
       return;
     }
 
     int nMissileId = pMissile->nClassId;
-    D2MissilesTxt* pMissileTxt = nMissileId >= 0 && nMissileId < ITEMS::Items::sgptDataTable->nTxtMissilesSize ? ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId : nullptr;
+    D2MissilesTxt* pMissileTxt = DATATBLS::MissileTbls::GetMissleByIdInline(nMissileId);
     if (!pMissileTxt) {
       return;
     }
 
-    short int nMissileSkillId = pMissileTxt->Skill;
-    if (nMissileSkillId <= 0 && !(pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7])) {
-      nSourceDamage = (uint32_t)pMissileTxt->SrcDamage;
-      nSrcMissDmgPct = (uint32_t)pMissileTxt->SrcMissDmg;
+    int nSourceDamage;
+    int nSrcMissDmg;
+    eD2ElementalDamageTypeDWORD nElemType;
+    int nCalcMinDmg;
+    int nCalcMaxDmg;
+    int nElemMinDmg;
+    int nElemMaxDmg;
+    int nElemLength;
+    if (pMissileTxt->Skill <= 0 && !(pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7])) {
+      nSourceDamage = pMissileTxt->SrcDamage;
+      nSrcMissDmg = pMissileTxt->SrcMissDmg;
       nCalcMinDmg = GetMinDamage(pMissile, pUnit, nMissileId, nLevel);
       nCalcMaxDmg = GetMaxDamage(pMissile, pUnit, nMissileId, nLevel);
-      nElemType = (eD2ElementalDamageTypeDWORD)(uint8_t)pMissileTxt->EType;
+      nElemType = (uint8_t)pMissileTxt->EType;
       nElemMinDmg = GetMinElemDamage(pMissile, pUnit, nMissileId, nLevel);
       nElemMaxDmg = GetMaxElemDamage(pMissile, pUnit, nMissileId, nLevel);
       nElemLength = GetElementalLength(pMissile, pUnit, nMissileId, nLevel);
-      pDVar1 = nElemMinDmg;
       if (pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-        nMasteryElemMin = CalculateMasteryBonus(pUnit, nElemType, nElemMinDmg);
-        nMasteryElemMax = CalculateMasteryBonus(pUnit, nElemType, nElemMaxDmg);
-        nElemMaxDmg += nMasteryElemMax;
-        pDVar1 = nElemMinDmg + nMasteryElemMin;
+        nElemMinDmg += CalculateMasteryBonus(pUnit, nElemType, nElemMinDmg);
+        nElemMaxDmg += CalculateMasteryBonus(pUnit, nElemType, nElemMaxDmg);
       }
     } else {
-      nSkillId = (int)nMissileSkillId;
+      int nSkillId = pMissileTxt->Skill;
       if (pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) {
         nSkillId = Missile::GetSkillId(pMissile);
         if (nSkillId <= 0) {
-          nSkillId = (int)nMissileSkillId;
+          nSkillId = pMissileTxt->Skill;
         }
       }
 
-      pSkillTxt = Skills::TXT_Skills_GetLine(nSkillId);
+      D2SkillsTxt* pSkillTxt = Skills::TXT_Skills_GetLine(nSkillId);
       if (!pSkillTxt) {
         return;
       }
 
-      nSourceDamage = (uint32_t)pSkillTxt->SrcDam;
-      nSrcMissDmgPct = 0;
+      nSrcMissDmg = 0;
+      nSourceDamage = pSkillTxt->SrcDam;
       if (pMissileTxt->SrcDamage == 0xff) {
         nSourceDamage = 0;
       }
 
       nCalcMinDmg = Skills::SKILL_CalcMinDamage(pUnit, nSkillId, nLevel, 0);
       nCalcMaxDmg = Skills::SKILL_CalcMaxDamage(pUnit, nSkillId, nLevel, 0);
-      nElemType = (eD2ElementalDamageTypeDWORD)pSkillTxt->EType;
-      nFinalElemMinDmg = Skills::SERVER_MinDamage(pUnit, nSkillId, nLevel, 1);
+      nElemType = pSkillTxt->EType;
+      nElemMinDmg = Skills::SERVER_MinDamage(pUnit, nSkillId, nLevel, 1);
       nElemMaxDmg = Skills::SERVER_MaxDamage(pUnit, nSkillId, nLevel, 1);
       nElemLength = Skills::SKILLS_GetElementalLength(pUnit, nSkillId, nLevel, 1);
-      pDVar1 = nFinalElemMinDmg;
     }
 
-    int nUnit = pDVar1;
-    if (pMissileTxt->Holy & 1U) {
+    if (pMissileTxt->Holy & 1) {
       pMissileDamageData->nFlags |= 0x100;
     }
-    if (pMissileTxt->Holy & 2U) {
+    if (pMissileTxt->Holy & 2) {
       pMissileDamageData->nFlags |= 0x200;
     }
-    if (pMissileTxt->Holy & 4U) {
+    if (pMissileTxt->Holy & 4) {
       pMissileDamageData->nFlags |= 0x400;
     }
 
-    nMissileId = 0;
-    nLevel = 0;
-    int nDmgPercentBonus = 0;
-    int nItemMinDmgBonus = 0;
+    int nSourceMin = 0;
+    int nSourceMax = 0;
+    int nDamagePercent = 0;
+    int nItemMinDmgPercent = 0;
     int nItemMaxDmgPercent = 0;
-    D2UnitStrc* pUnit3 = 0;
+    D2UnitStrc* pWeapon = nullptr;
     if (nSourceDamage) {
-      int16_t nStrBonus;
       pMissileDamageData->nFlags |= 1;
-      if (pOwner->eUnitType == UNIT_PLAYER) {
-        pUnit3 = GetWeaponBySkill(pOwner, 1);
-      } else if (pOwner->eUnitType == UNIT_MONSTER && pOwner->pInventory) {
-        pUnit3 = GetEquippedWeapon(pOwner);
+      if (pUnit->eUnitType == UNIT_PLAYER) {
+        pWeapon = GetWeaponBySkill(pUnit, 1);
+      } else if (pUnit->eUnitType == UNIT_MONSTER && pUnit->pInventory) {
+        pWeapon = GetEquippedWeapon(pUnit);
       }
 
-      _bHasBonusStats = HasBonusStats(pUnit3, pOwner);
-      if (_bHasBonusStats) {
+      if (HasBonusStats(pWeapon, pUnit)) {
         pMissileDamageData->nFlags |= 2;
       }
 
-      nItemMinDmgBonus = 0;
-      if (!pUnit3 || *(int*)pUnit3 != 4) {
-        if (pOwner->eUnitType == UNIT_MONSTER) {
-          nMercTypeCheck = Monsters::MONSTERS::MONSTER_GetMercType(pOwner);
-          if (nMercTypeCheck) {
-            nDmgPercentBonus = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_dexterity, 0);
-          }
+      int nWeaponBonus = 0;
+      if (pWeapon && pWeapon->eUnitType == UNIT_ITEM) {
+        if ((pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) && ITEMS::Items::IsTwoHanded(pWeapon)) {
+          nSourceDamage /= 2;
         }
 
-        nMissileId = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_mindamage, 0);
-        nMissileId <<= 8;
-        nStatVal = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_maxdamage, 0);
-        nLevel = nStatVal << 8;
-      } else {
-        if (pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) {
-          _bHasBonusStats = ITEMS::Items::IsTwoHanded(pUnit3);
-          if (_bHasBonusStats) {
-            nSourceDamage /= 2;
-          }
-        }
-
-        nItemMinDmgBonus = Skills::SKILLS_GetItemBonusDamage(pOwner, pUnit3, nullptr, 1);
-        nStrBonus = ITEMS::Items::ITEM_GetItemsTxt_wStrBonus(pUnit3);
+        nWeaponBonus = Skills::SKILLS_GetItemBonusDamage(pUnit, pWeapon, nullptr, 1);
+        int nStrBonus = ITEMS::Items::ITEM_GetItemsTxt_wStrBonus(pWeapon);
         if (nStrBonus) {
-          nMissileId = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_strength, 0);
-          nItemMinDmgBonus += nMissileId * nStrBonus / 100;
+          nWeaponBonus += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0) * nStrBonus / 100;
         }
 
-        nStrBonus = ITEMS::Items::ITEM_GetItemsTxt_wDexBonus(pUnit3);
-        if (nStrBonus) {
-          nMissileId = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_dexterity, 0);
-          nItemMinDmgBonus += nMissileId * nStrBonus / 100;
+        int nDexBonus = ITEMS::Items::ITEM_GetItemsTxt_wDexBonus(pWeapon);
+        if (nDexBonus) {
+          nWeaponBonus += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0) * nDexBonus / 100;
         }
 
-        nMasteryElemMin = ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pUnit3);
-        if (nMasteryElemMin) {
-          nMissileId = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_item_throw_mindamage, 0);
-          eUnitStat = UNITSTAT_item_throw_maxdamage;
+        if (ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pWeapon)) {
+          nSourceMin = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_throw_mindamage, 0) << 8;
+          nSourceMax = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_throw_maxdamage, 0) << 8;
+        } else if (pUnit->pInventory && INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pUnit->pInventory) == 2) {
+          nSourceMin = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0) << 8;
+          nSourceMax = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0) << 8;
         } else {
-          if (!pOwner->pInventory || (nMissileId = INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pOwner, pOwner->pInventory) , nMissileId != 2)) {
-            nMissileId = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_mindamage, 0);
-            eUnitStat = UNITSTAT_maxdamage;
-          } else {
-            nMissileId = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_secondary_mindamage, 0);
-            eUnitStat = UNITSTAT_secondary_maxdamage;
-          }
+          nSourceMin = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0) << 8;
+          nSourceMax = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0) << 8;
         }
 
-        nMissileId <<= 8;
-        nStatVal = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, eUnitStat, 0);
-        nLevel = nStatVal << 8;
-        nMercType = ITEMS::Items::ITEMS_IsA(pUnit3, ITEMTYPE_Blunt);
-        if (nMercType) {
-          pMissileDamageData->nUndeadDamagePercent += 0x32;
+        if (ITEMS::Items::ITEMS_IsA(pWeapon, ITEMTYPE_Blunt)) {
+          pMissileDamageData->nUndeadDamagePercent += 50;
         }
+      } else {
+        if (pUnit->eUnitType == UNIT_MONSTER && Monsters::MONSTERS::MONSTER_GetMercType(pUnit)) {
+          nDamagePercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
+        }
+
+        nSourceMin = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0) << 8;
+        nSourceMax = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0) << 8;
       }
 
-      nLevel = (int)(nLevel * nSourceDamage) / 128;
-      nMissileId = (int)(nMissileId * nSourceDamage) / 128;
-      nStatVal = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_damagepercent, 0);
-      nDmgPercentBonus += nStatVal + nItemMinDmgBonus;
-      nItemMinDmgBonus = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_item_mindamage_percent, 0);
-      nItemMaxDmgPercent = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_item_maxdamage_percent, 0);
-      nStatVal = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_item_demondamage_percent, 0);
-      pMissileDamageData->nDemonDamagePercent += nStatVal;
-      nStatVal = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_item_undeaddamage_percent, 0);
-      pMissileDamageData->nUndeadDamagePercent += nStatVal;
-      nStatVal = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_item_damagetargetac, 0);
-      pMissileDamageData->nDamageTargetAC += nStatVal;
-      nStatVal = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_skill_bypass_undead, 0);
-      if (nStatVal) {
+      nSourceMin = nSourceMin * nSourceDamage / 128;
+      nSourceMax = nSourceMax * nSourceDamage / 128;
+      nDamagePercent += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0) + nWeaponBonus;
+      nItemMinDmgPercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
+      nItemMaxDmgPercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
+      pMissileDamageData->nDemonDamagePercent += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_demondamage_percent, 0);
+      pMissileDamageData->nUndeadDamagePercent += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_undeaddamage_percent, 0);
+      pMissileDamageData->nDamageTargetAC += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_damagetargetac, 0);
+      if (Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_bypass_undead, 0)) {
         pMissileDamageData->nFlags |= 0x100;
       }
-
-      nStatVal = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_skill_bypass_demons, 0);
-      if (nStatVal) {
+      if (Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_bypass_demons, 0)) {
         pMissileDamageData->nFlags |= 0x200;
       }
-
-      nStatVal = Stats::StatsEx::STATSEX_GetCurrentStat(pOwner, UNITSTAT_skill_bypass_beasts, 0);
-      if (nStatVal) {
+      if (Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_bypass_beasts, 0)) {
         pMissileDamageData->nFlags |= 0x400;
       }
-    } else {
-      if (nSrcMissDmgPct && pUnit2) {
-        _bHasBonusStats = HasBonusStats(nullptr, pUnit2);
-        if (_bHasBonusStats) {
-          pMissileDamageData->nFlags |= 2;
-        }
-
-        nMissileId = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_mindamage, 0);
-        nMissileId = (int)(nMissileId * nSrcMissDmgPct) / 128;
-        nStatVal = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_maxdamage, 0);
-        nLevel = (int)(nStatVal * nSrcMissDmgPct) / 128;
-        nDmgPercentBonus = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_damagepercent, 0);
-        nItemMinDmgBonus = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_mindamage_percent, 0);
-        nItemMaxDmgPercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_maxdamage_percent, 0);
-        nStatVal = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_demondamage_percent, 0);
-        pMissileDamageData->nDemonDamagePercent += nStatVal;
-        nStatVal = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_undeaddamage_percent, 0);
-        pMissileDamageData->nUndeadDamagePercent += nStatVal;
-        nStatVal = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_damagetargetac, 0);
-        pMissileDamageData->nDamageTargetAC += nStatVal;
+    } else if (nSrcMissDmg && pUnit2) {
+      if (HasBonusStats(nullptr, pUnit2)) {
+        pMissileDamageData->nFlags |= 2;
       }
+
+      nSourceMin = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_mindamage, 0) * nSrcMissDmg / 128;
+      nSourceMax = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_maxdamage, 0) * nSrcMissDmg / 128;
+      nDamagePercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_damagepercent, 0);
+      nItemMinDmgPercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_mindamage_percent, 0);
+      nItemMaxDmgPercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_maxdamage_percent, 0);
+      pMissileDamageData->nDemonDamagePercent += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_demondamage_percent, 0);
+      pMissileDamageData->nUndeadDamagePercent += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_undeaddamage_percent, 0);
+      pMissileDamageData->nDamageTargetAC += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_damagetargetac, 0);
     }
 
-    nStatVal = Stats::StatsEx::STATSEX_GetCurrentStat(pMissile, UNITSTAT_damagepercent, 0);
-    if (nItemMinDmgBonus > nItemMaxDmgPercent) {
-      nItemMaxDmgPercent = nItemMinDmgBonus;
+    nDamagePercent += Stats::StatsEx::STATSEX_GetCurrentStat(pMissile, UNITSTAT_damagepercent, 0);
+    if (nItemMinDmgPercent > nItemMaxDmgPercent) {
+      nDamagePercent += nItemMinDmgPercent;
+    } else {
+      nDamagePercent += nItemMaxDmgPercent;
+    }
+    if (nDamagePercent <= -90) {
+      nDamagePercent = -90;
     }
 
-    int nTotalDmgPercent = nDmgPercentBonus + nStatVal + nItemMaxDmgPercent;
-    if (nTotalDmgPercent <= -0x5a) {
-      nTotalDmgPercent = -0x5a;
-    }
-
-    pMissileDamageData->nDamagePercent = nTotalDmgPercent;
-    pMissileDamageData->nMinDamage = nMissileId + nCalcMinDmg;
-    pMissileDamageData->nMaxDamage = nLevel + nCalcMaxDmg;
-    if (nElemType != ELEMENTAL_NONE && true) {
+    pMissileDamageData->nDamagePercent = nDamagePercent;
+    pMissileDamageData->nMinDamage = nSourceMin + nCalcMinDmg;
+    pMissileDamageData->nMaxDamage = nSourceMax + nCalcMaxDmg;
+    if (nElemType != ELEMENTAL_NONE) {
       switch (nElemType) {
         case ELEMENTAL_FIRE:
-          pMissileDamageData->nFireMinDamage = nUnit;
-        pMissileDamageData->nFireMaxDamage = nElemMaxDmg;
-        pMissileDamageData->nFireLength = nElemLength;
-        break;
+          pMissileDamageData->nFireMinDamage = nElemMinDmg;
+          pMissileDamageData->nFireMaxDamage = nElemMaxDmg;
+          pMissileDamageData->nFireLength = nElemLength;
+          break;
         case ELEMENTAL_LIGHTNING:
-          pMissileDamageData->nLightMinDamage = nUnit;
-        pMissileDamageData->nLightMaxDamage = nElemMaxDmg;
-        break;
+          pMissileDamageData->nLightMinDamage = nElemMinDmg;
+          pMissileDamageData->nLightMaxDamage = nElemMaxDmg;
+          break;
         case ELEMENTAL_MAGIC:
-          pMissileDamageData->nMagicMinDamage = nUnit;
-        pMissileDamageData->nMagicMaxDamage = nElemMaxDmg;
-        break;
+          pMissileDamageData->nMagicMinDamage = nElemMinDmg;
+          pMissileDamageData->nMagicMaxDamage = nElemMaxDmg;
+          break;
         case ELEMENTAL_COLD:
-
         case ELEMENTAL_FREEZE:
-          pMissileDamageData->nColdMinDamage = nUnit;
-        pMissileDamageData->nColdMaxDamage = nElemMaxDmg;
-        pMissileDamageData->nColdLength = nElemLength;
-        break;
+          pMissileDamageData->nColdMinDamage = nElemMinDmg;
+          pMissileDamageData->nColdMaxDamage = nElemMaxDmg;
+          pMissileDamageData->nColdLength = nElemLength;
+          break;
         case ELEMENTAL_POISON:
-          pMissileDamageData->nPoisonMinDamage = nUnit;
-        pMissileDamageData->nPoisonMaxDamage = nElemMaxDmg;
-        pMissileDamageData->nPoisonLength = nElemLength;
-        break;
+          pMissileDamageData->nPoisonMinDamage = nElemMinDmg;
+          pMissileDamageData->nPoisonMaxDamage = nElemMaxDmg;
+          pMissileDamageData->nPoisonLength = nElemLength;
+          break;
         case ELEMENTAL_LIFEDRAIN:
-          pMissileDamageData->nLifeDrainMinDamage = nUnit;
-        pMissileDamageData->nLifeDrainMaxDamage = nElemMaxDmg;
-        break;
+          pMissileDamageData->nLifeDrainMinDamage = nElemMinDmg;
+          pMissileDamageData->nLifeDrainMaxDamage = nElemMaxDmg;
+          break;
         case ELEMENTAL_MANADRAIN:
-          pMissileDamageData->nManaDrainMinDamage = nUnit;
-        pMissileDamageData->nManaDrainMaxDamage = nElemMaxDmg;
-        break;
+          pMissileDamageData->nManaDrainMinDamage = nElemMinDmg;
+          pMissileDamageData->nManaDrainMaxDamage = nElemMaxDmg;
+          break;
         case ELEMENTAL_STAMDRAIN:
-          pMissileDamageData->nStaminaDrainMinDamage = nUnit;
-        pMissileDamageData->nStaminaDrainMaxDamage = nElemMaxDmg;
-        break;
+          pMissileDamageData->nStaminaDrainMinDamage = nElemMinDmg;
+          pMissileDamageData->nStaminaDrainMaxDamage = nElemMaxDmg;
+          break;
         case ELEMENTAL_STUN:
           pMissileDamageData->nStunLength = nElemLength;
-        break;
+          break;
         case ELEMENTAL_BURNING:
-          pMissileDamageData->nBurningMin = nUnit;
-        pMissileDamageData->nBurningMax = nElemMaxDmg;
-        pMissileDamageData->nBurnLength = nElemLength;
+          pMissileDamageData->nBurningMin = nElemMinDmg;
+          pMissileDamageData->nBurningMax = nElemMaxDmg;
+          pMissileDamageData->nBurnLength = nElemLength;
+          break;
       }
     }
-    if (nSourceDamage) {
-      UpdateDualWieldStats(pOwner, 1);
-      AddStatsToDamage(pMissileDamageData, pOwner, 8);
-      CalculateFinalDamage(pMissileDamageData, nSourceDamage);
-      D2Common::Units::Return(pOwner, 1);
-      return;
-    }
-    if (!(nSrcMissDmgPct && pUnit2)) {
-      return;
-    }
 
-    AddStatsToDamage(pMissileDamageData, pUnit2, 0);
-    CalculateFinalDamage(pMissileDamageData, nSrcMissDmgPct);
+    if (nSourceDamage) {
+      UpdateDualWieldStats(pUnit, 1);
+      AddStatsToDamage(pMissileDamageData, pUnit, 8);
+      CalculateFinalDamage(pMissileDamageData, nSourceDamage);
+      D2Common::Units::Return(pUnit, 1);
+    } else if (nSrcMissDmg && pUnit2) {
+      AddStatsToDamage(pMissileDamageData, pUnit2, 0);
+      CalculateFinalDamage(pMissileDamageData, nSrcMissDmg);
+    }
 }
 
 } // namespace D2Common::Units::Missile
