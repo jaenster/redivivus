@@ -3871,7 +3871,7 @@ BOOL __fastcall OBJOP_OpenSparklyChest(D2ObjectOperateFnArg * pOperation) {
     const uint8_t nShrineId = pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId;
     if (nShrineId & 0x80) {
       BOOL bUnlocked = 1;
-      if (!pOperation->pAttacker || pOperation->pAttacker->nClassId != 6) {
+      if (!pOperation->pAttacker || pOperation->pAttacker->nClassId != CLASS_ASSASSIN) {
         bUnlocked = ITEMS::ItemMode::ITEMMODE_ConsumeKey(pOperation->sArg.pGame, pOperation->pAttacker);
       }
       if (!bUnlocked) {
