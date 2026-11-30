@@ -12,6 +12,14 @@
 #include "Source/D2Common/D2UnitDataItemStrc.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 
+// windef.h's min/max, which the non-Windows builds do not have.
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+
 // The item helpers of the original's D2Common/CmnItems.h that it expands at their call sites.
 // VC8 at /Ob1 expands only functions marked inline, so the exported copies call these and the
 // callers that the original expanded them in use them directly. They live in their own header,
