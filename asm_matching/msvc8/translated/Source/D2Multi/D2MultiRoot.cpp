@@ -14,43 +14,6 @@
 
 namespace D2Multi {
 
-// 1.14d mac: 002cdc4c
-BOOL __stdcall CHATDLG_DestroyFormsAndShowLadder(D2ControlMsg * pControlMsg) {
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
-    ChatDlg::CHATDLG_DestroyAllForms();
-    ChatDlg::CHATDLG_OpenLadderTypeMenu();
-    return 1;
-}
-
-// 1.14d mac: 002ce3b0
-BOOL __stdcall CHATDLG_OnPressDestroyAllForms(D2ControlMsg * pControlMsg) {
-    ChatDlg::CHATDLG_DestroyAllForms();
-    return 1;
-}
-
-// 1.14d mac: 002cdcb0
-BOOL __stdcall CHATDLG_ShowGatewaySelectTitle(D2ControlMsg * pControlMsg) {
-    uint16_t* wszText = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
-    ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(wszText, nullptr);
-    gnOpenBNetMode = 4;
-    D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
-    return 1;
-}
-
-// OnPress of the chat-lobby CHANNEL button gpCtlLobbyChannelButton (gaPredefinedForms_b[7], string 0x14c2): releases the JOIN, LADDER and CREATE buttons, destroys the lobby side forms and opens the Create/Join Channels dialog (OOGUTIL_OpenChannelDialog); returns 1.
-// Provenance: asm 00442370; fpOnPressCallback of record 0070cfa0.
-// 1.14d mac: 002cd9a0
-BOOL __stdcall CHATDLG_DestroyFormsAndOpenChannelDialog(D2ControlMsg * pControlMsg) {
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
-    ChatDlg::CHATDLG_DestroyAllForms();
-    OOGUtilities::OOGUTIL_OpenChannelDialog();
-    return 1;
-}
-
 // 1.14d mac: 002daa52
 BOOL __stdcall CHATDLG_DestroyFormsAndJoinGame(D2ControlMsg * pControlMsg) {
     ChatDlg::CHATDLG_DestroyAllForms();

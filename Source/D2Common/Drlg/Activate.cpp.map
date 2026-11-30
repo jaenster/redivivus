@@ -1,0 +1,999 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/D2Common/Drlg/Activate.cpp",
+  "functions": [
+    {
+      "name": "DRLGROOMEX_InitRoomExData",
+      "address": "0061b190",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b190"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_InitRoomExData",
+        "DRLGROOMEX_InitNearRoomsAndVisTiles",
+        "InitGridCells",
+        "InitializorForDrlgType",
+        "RollSeed"
+      ],
+      "usedTypes": [
+        "D2DrlgStrc",
+        "D2PoolManagerStrc",
+        "D2RoomExStrc"
+      ],
+      "dh": "3657e5e1",
+      "paramStorage": [
+        [
+          "pMemory",
+          "ECX:4"
+        ],
+        [
+          "pRoomEx",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_MoveToActivationList",
+      "address": "0061b210",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b210"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_MoveToActivationList"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc",
+        "uint8_t"
+      ],
+      "dh": "36a305f6",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "EAX:4"
+        ],
+        [
+          "nNewStatus",
+          "BL:1"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_SetPriority0",
+      "address": "0061b290",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b290"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_MoveToActivationList",
+        "DRLGROOMEX_SetPriority0"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "dh": "23db4d7d",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_SetPriority1",
+      "address": "0061b2a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b2a0"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_MoveToActivationList",
+        "DRLGROOMEX_SetPriority1"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "dh": "637824e5",
+      "paramStorage": [
+        [
+          "pRoom",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_SetPriority3",
+      "address": "0061b2b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b2b0"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_MoveToActivationList",
+        "DRLGROOMEX_SetPriority3"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "dh": "a28cf4b7",
+      "paramStorage": [
+        [
+          "pRoomExStrc",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DUNGEON_ActivationHandler0_SetRoomExPriority0",
+      "address": "0061b2c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b2c0"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_MoveToActivationList",
+        "DUNGEON_ActivationHandler0_SetRoomExPriority0"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "dh": "68c30466",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_ActivateRoomEx",
+      "address": "0061b2d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b2d0"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_ActivateRoomEx",
+        "DRLGROOMEX_InitRoomExData",
+        "DRLGACTMISC_CheckFlag0x1",
+        "DRLGROOMEX_MoveToActivationList"
+      ],
+      "usedTypes": [
+        "D2DrlgStrc",
+        "D2RoomExStrc"
+      ],
+      "dh": "4ada1167",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_InitTileDataAndPresets",
+      "address": "0061b320",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b320"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_InitTileDataAndPresets",
+        "DRLGROOMEX_InitTileData",
+        "DRLGPRESET_CreateMonsterPresets",
+        "DRLGROOMEX_MoveToActivationList"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "dh": "9ac3c3ed",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "InitNearRooms",
+      "address": "0061b390",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b390"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "InitNearRooms",
+        "DRLGROOMEX_InitNearRoomsAndVisTiles"
+      ],
+      "usedTypes": [
+        "D2PoolManagerStrc",
+        "D2RoomExStrc",
+        "uint16_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "9646c8d5",
+      "paramStorage": [
+        [
+          "pMemory",
+          "ECX:4"
+        ],
+        [
+          "pRoomEx",
+          "EDX:4"
+        ],
+        [
+          "nRecursion",
+          "Stack[0x4]:1"
+        ]
+      ]
+    },
+    {
+      "name": "AddRoomDataActual",
+      "address": "0061b490",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b490"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "AddRoomDataActual",
+        "InitNearRooms"
+      ],
+      "usedTypes": [
+        "D2DrlgStrc",
+        "D2RoomExStrc",
+        "uint16_t",
+        "uint8_t"
+      ],
+      "dh": "c546aebb",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "EDI:4"
+        ],
+        [
+          "nInitDepth",
+          "BL:1"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_RecalcPriority",
+      "address": "0061b4f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b4f0"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_RecalcPriority",
+        "DRLGROOMEX_MoveToActivationList"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "9c7c44f2",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_RecalcPriority_Case4",
+      "address": "0061b530",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b530"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_RecalcPriority_Case4",
+        "DRLGROOMEX_RecalcPriority"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "dh": "6472b5cc",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_RecalcPriority_Case5",
+      "address": "0061b540",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b540"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_RecalcPriority_Case5",
+        "DRLGROOMEX_RecalcPriority"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "dh": "2ab1630c",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_RecalcPriority_Case6",
+      "address": "0061b550",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b550"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_RecalcPriority_Case6",
+        "DRLGROOMEX_RecalcPriority"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "dh": "511b43c0",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "ClearRoomExIfFlag0x01",
+      "address": "0061b560",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b560"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "ClearRoomExIfFlag0x01",
+        "DRLGROOMEX_RecalcPriority",
+        "DRLGACTMISC_CheckFlag0x1",
+        "FreeRoomEx"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "dh": "3c0f6f3d",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_PropagateDecRefCount",
+      "address": "0061b5b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b5b0"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_PropagateDecRefCount"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc",
+        "uint8_t"
+      ],
+      "dh": "3315ab56",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ],
+        [
+          "nPriority",
+          "DL:1"
+        ]
+      ]
+    },
+    {
+      "name": "AddRoomDataPrepare",
+      "address": "0061b640",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b640"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "AddRoomDataPrepare",
+        "GetLevelAndAlloc",
+        "GetRoomOfCoords",
+        "AddRoomDataActual"
+      ],
+      "usedTypes": [
+        "D2DrlgLevelStrc",
+        "D2DrlgStrc",
+        "D2RoomExStrc",
+        "int32_t"
+      ],
+      "dh": "442085a1",
+      "paramStorage": [
+        [
+          "pDrlg",
+          "ECX:4"
+        ],
+        [
+          "eLevelId",
+          "EDX:4"
+        ],
+        [
+          "nX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nY",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pRoomExCache",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_RemoveRoomDataPrepare",
+      "address": "0061b690",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b690"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_RemoveRoomDataPrepare",
+        "GetLevelAndAlloc",
+        "GetRoomOfCoords",
+        "DRLGROOMEX_PropagateDecRefCount"
+      ],
+      "usedTypes": [
+        "D2DrlgLevelStrc",
+        "D2DrlgStrc",
+        "D2RoomExStrc",
+        "eD2LevelId",
+        "int32_t"
+      ],
+      "dh": "fb51e07a",
+      "paramStorage": [
+        [
+          "pDrlg",
+          "ECX:4"
+        ],
+        [
+          "eLevelId",
+          "EDX:4"
+        ],
+        [
+          "nX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nY",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pRoomEx",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_SwapActiveRoomEx",
+      "address": "0061b6f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b6f0"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_SwapActiveRoomEx",
+        "AddRoomDataActual",
+        "DRLGROOMEX_PropagateDecRefCount"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "dh": "403dfe8e",
+      "paramStorage": [
+        [
+          "pRoomExNew",
+          "ECX:4"
+        ],
+        [
+          "pRoomExOld",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "InitRoomEx",
+      "address": "0061b730",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b730"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "InitRoomEx",
+        "DRLGROOMEX_InitTileData",
+        "DRLGPRESET_CreateMonsterPresets",
+        "DRLGROOMEX_InitNearRoomsAndVisTiles",
+        "InitGridCells",
+        "InitializorForDrlgType",
+        "RollSeed"
+      ],
+      "usedTypes": [
+        "D2DrlgStrc",
+        "D2RoomExStrc",
+        "D2RoomStrc"
+      ],
+      "dh": "f33ea5fd",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_GetRoomByCoords",
+      "address": "0061b7b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b7b0"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_GetRoomByCoords",
+        "GetRoomOfCoords",
+        "InitRoomEx"
+      ],
+      "usedTypes": [
+        "D2DrlgStrc",
+        "D2RoomExStrc",
+        "D2RoomStrc",
+        "int32_t"
+      ],
+      "dh": "19539889",
+      "paramStorage": [
+        [
+          "pDrlg",
+          "ECX:4"
+        ],
+        [
+          "nX",
+          "EDX:4"
+        ],
+        [
+          "nY",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGACTMISC_InitializeSubA0",
+      "address": "0061b7e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b7e0"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGACTMISC_InitializeSubA0"
+      ],
+      "usedTypes": [
+        "D2DrlgStrc",
+        "D2RoomExStrc",
+        "uint32_t"
+      ],
+      "dh": "c85c2022",
+      "paramStorage": [
+        [
+          "pDrlg",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_GetCurrentSubA0",
+      "address": "0061b840",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b840"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_GetCurrentSubA0"
+      ],
+      "usedTypes": [
+        "D2DrlgStrc",
+        "D2RoomExStrc",
+        "D2RoomStrc"
+      ],
+      "dh": "f1a5cbc6",
+      "paramStorage": [
+        [
+          "pDrlg",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_GetSubA0ForRoom",
+      "address": "0061b870",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b870"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_GetSubA0ForRoom"
+      ],
+      "usedTypes": [
+        "D2DrlgStrc",
+        "D2RoomExStrc",
+        "D2RoomStrc"
+      ],
+      "dh": "708203be",
+      "paramStorage": [
+        [
+          "pDrlg",
+          "ECX:4"
+        ],
+        [
+          "pRoomEx",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOM_GetActMiscCacheInfo",
+      "address": "0061b8f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b8f0"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOM_GetActMiscCacheInfo"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "a2970245",
+      "paramStorage": [
+        [
+          "pnCacheA",
+          "ECX:4"
+        ],
+        [
+          "pnCacheB",
+          "EDX:4"
+        ],
+        [
+          "pnCacheC",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pnCacheD",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_UpdateClientRoomExActivation",
+      "address": "0061b920",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061b920"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_UpdateClientRoomExActivation",
+        "DRLGACTMISC_CheckFlag0x1",
+        "DRLGROOMEX_InitRoomExData"
+      ],
+      "usedTypes": [
+        "D2DrlgStrc",
+        "D2RoomExStrc",
+        "uint8_t"
+      ],
+      "dh": "7797d9f7",
+      "paramStorage": [
+        [
+          "pDrlg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "LEVEL_IsNotTownAndNotArreatSummit",
+      "address": "0061ba10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061ba10"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "LEVEL_CheckIfLevelIsTown",
+        "LEVEL_IsNotTownAndNotArreatSummit"
+      ],
+      "usedTypes": [
+        "eD2LevelId"
+      ],
+      "dh": "56a6623f",
+      "paramStorage": [
+        [
+          "eLevel",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_TestCanUntile",
+      "address": "0061ba30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061ba30"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_TestCanUntile",
+        "GetDrlgFromRoomEx",
+        "DRLGACTMISC_CheckFlag0x1",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit",
+        "LEVEL_CheckIfLevelIsTown"
+      ],
+      "usedTypes": [
+        "D2DrlgStrc",
+        "D2RoomExStrc",
+        "eD2LevelId",
+        "int32_t"
+      ],
+      "dh": "8db444ca",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "ToggleHasPortalFlag",
+      "address": "0061bac0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061bac0"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "ToggleHasPortalFlag"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "dh": "042dc7e4",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ],
+        [
+          "bReset",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Get0x44FromRoomEx",
+      "address": "0061bae0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061bae0"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "Get0x44FromRoomEx"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "dh": "8788295c",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_DemoteAndActivate",
+      "address": "0061baf0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061baf0"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_DemoteAndActivate",
+        "DRLGROOMEX_MoveToActivationList",
+        "DRLGROOMEX_ActivateRoomEx"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "dh": "a7f34813",
+      "paramStorage": [
+        [
+          "pRoomExStrc",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOMEX_DemoteIfReady",
+      "address": "0061bb10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061bb10"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_DemoteIfReady",
+        "DRLGROOMEX_MoveToActivationList",
+        "DRLGROOMEX_ActivateRoomEx"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "dh": "f4d1ac98",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "thunk_DRLGROOMEX_ActivateRoomEx",
+      "address": "0061bb44",
+      "lines": [],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOMEX_ActivateRoomEx"
+      ],
+      "usedTypes": [
+        "D2RoomExStrc"
+      ],
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGROOM_SetArreatSummitColors",
+      "address": "0061bb60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061bb60"
+        }
+      ],
+      "namespace": "D2Common::DUNGEON::Dungeon",
+      "calledFunctions": [
+        "DRLGROOM_SetArreatSummitColors"
+      ],
+      "usedTypes": [
+        "D2DrlgEnvironmentStrc",
+        "eD2LevelId"
+      ],
+      "dh": "88d71adc",
+      "paramStorage": [
+        [
+          "pAmbientColorBytes",
+          "EAX:4"
+        ],
+        [
+          "nLevelId",
+          "Stack[0x4]:4"
+        ]
+      ]
+    }
+  ]
+}

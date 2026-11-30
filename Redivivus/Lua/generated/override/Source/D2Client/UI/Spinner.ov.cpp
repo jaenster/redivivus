@@ -4,21 +4,21 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Spinner { constexpr auto d2lua_ov_3308 = &SehHandler_6ca198; }
-namespace D2Client::UI::Spinner { constexpr auto d2lua_ov_3309 = &SehHandler_6ca1b8; }
-namespace D2Client::UI::Spinner { constexpr auto d2lua_ov_3310 = &SehHandler_6ca1d8; }
-namespace D2Client::UI::Spinner { constexpr auto d2lua_ov_3311 = &SehHandler_6ca203; }
+namespace D2Client::UI::Spinner { constexpr auto d2lua_ov_3291 = &SehHandler_6ca198; }
+namespace D2Client::UI::Spinner { constexpr auto d2lua_ov_3292 = &SehHandler_6ca1b8; }
+namespace D2Client::UI::Spinner { constexpr auto d2lua_ov_3293 = &SehHandler_6ca1d8; }
+namespace D2Client::UI::Spinner { constexpr auto d2lua_ov_3294 = &SehHandler_6ca203; }
 
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SehHandler_6ca198", ::D2Client::UI::Spinner::d2lua_ov_3308, "npppp");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SehHandler_6ca1b8", ::D2Client::UI::Spinner::d2lua_ov_3309, "npppp");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SehHandler_6ca1d8", ::D2Client::UI::Spinner::d2lua_ov_3310, "npppp");
-D2LUA_OV_CHECK("D2Client.UI.Spinner.SehHandler_6ca203", ::D2Client::UI::Spinner::d2lua_ov_3311, "npppp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SehHandler_6ca198", ::D2Client::UI::Spinner::d2lua_ov_3291, "npppp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SehHandler_6ca1b8", ::D2Client::UI::Spinner::d2lua_ov_3292, "npppp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SehHandler_6ca1d8", ::D2Client::UI::Spinner::d2lua_ov_3293, "npppp");
+D2LUA_OV_CHECK("D2Client.UI.Spinner.SehHandler_6ca203", ::D2Client::UI::Spinner::d2lua_ov_3294, "npppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(3308, "D2Client.UI.Spinner.SehHandler_6ca198", ::D2Client::UI::Spinner::d2lua_ov_3308, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(3309, "D2Client.UI.Spinner.SehHandler_6ca1b8", ::D2Client::UI::Spinner::d2lua_ov_3309, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(3310, "D2Client.UI.Spinner.SehHandler_6ca1d8", ::D2Client::UI::Spinner::d2lua_ov_3310, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
-    D2LUA_OV(3311, "D2Client.UI.Spinner.SehHandler_6ca203", ::D2Client::UI::Spinner::d2lua_ov_3311, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(3291, "D2Client.UI.Spinner.SehHandler_6ca198", ::D2Client::UI::Spinner::d2lua_ov_3291, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(3292, "D2Client.UI.Spinner.SehHandler_6ca1b8", ::D2Client::UI::Spinner::d2lua_ov_3292, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(3293, "D2Client.UI.Spinner.SehHandler_6ca1d8", ::D2Client::UI::Spinner::d2lua_ov_3293, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(3294, "D2Client.UI.Spinner.SehHandler_6ca203", ::D2Client::UI::Spinner::d2lua_ov_3294, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Spinner = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

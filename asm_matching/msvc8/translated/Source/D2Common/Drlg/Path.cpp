@@ -441,6 +441,7 @@ int32_t gaPathDirectionLookupTable[9] = {
     5, 4, 3
 }; D2_STATIC_GUARD(gaPathDirectionLookupTable, "gaPathDirectionLookupTable");
 
+
 namespace D2Common { namespace Drlg { namespace Path {
 
 // Computes an approximate isometric distance between two points (x1,y1) and (x2,y2).

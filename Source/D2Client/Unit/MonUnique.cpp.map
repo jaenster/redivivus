@@ -969,6 +969,219 @@
       ]
     },
     {
+      "name": "MONUNIQUE_DispatchModifierByIndex",
+      "address": "004add90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004add90"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Monster",
+      "calledFunctions": [
+        "MONUNIQUE_DispatchModifierByIndex"
+      ],
+      "usedTypes": [
+        "D2UnitDataMonsterStrc",
+        "D2UnitStrc",
+        "int32_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "6a7e62e0",
+      "paramStorage": [
+        [
+          "pUnit",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pUnit2",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nIndex",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONUNIQUE_DispatchModIdle",
+      "address": "004ade40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004ade40"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Monster",
+      "calledFunctions": [
+        "MONUNIQUE_DispatchModIdle",
+        "MONUNIQUE_DispatchModifierByIndex"
+      ],
+      "usedTypes": [
+        "D2UnitStrc"
+      ],
+      "dh": "895caa5f",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONUNIQUE_DispatchModWalk",
+      "address": "004ade50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004ade50"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Monster",
+      "calledFunctions": [
+        "MONUNIQUE_DispatchModWalk",
+        "MONUNIQUE_DispatchModifierByIndex"
+      ],
+      "usedTypes": [
+        "D2UnitStrc"
+      ],
+      "dh": "ecf37c4b",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONUNIQUE_DispatchModGetHit",
+      "address": "004ade60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004ade60"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Monster",
+      "calledFunctions": [
+        "MONUNIQUE_DispatchModGetHit",
+        "MONUNIQUE_DispatchModifierByIndex"
+      ],
+      "usedTypes": [
+        "D2UnitStrc"
+      ],
+      "dh": "b18cf347",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONUNIQUE_DispatchModDeath",
+      "address": "004ade70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004ade70"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Monster",
+      "calledFunctions": [
+        "MONUNIQUE_DispatchModDeath",
+        "MONUNIQUE_DispatchModifierByIndex"
+      ],
+      "usedTypes": [
+        "D2UnitStrc"
+      ],
+      "dh": "c54d2f50",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONUNIQUE_DispatchModAttack",
+      "address": "004ade80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004ade80"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Monster",
+      "calledFunctions": [
+        "MONUNIQUE_DispatchModAttack",
+        "MONUNIQUE_DispatchModifierByIndex"
+      ],
+      "usedTypes": [
+        "D2UnitStrc"
+      ],
+      "dh": "8f6e8b0d",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "pUnit2",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "MONSTER_BuildUniqueName",
+      "address": "004adea0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004adea0"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Monster",
+      "calledFunctions": [
+        "MONSTER_BuildUniqueName",
+        "IsMonsterMinion",
+        "GetLocaleString",
+        "STRING_CopyWideString",
+        "AppendToBuffer",
+        "SetAndReturnLastFont",
+        "STRING_GetWideStringLength",
+        "DRAW_text0"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "WCHAR",
+        "int32_t",
+        "uint16_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "9bb5f429",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "wszText",
+          "EDX:4"
+        ],
+        [
+          "nPrefixId",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nSuffixId",
+          "Stack[0x8]:2"
+        ]
+      ]
+    },
+    {
       "name": "SetNameSeed_Unref_005a0160",
       "address": "005a0160",
       "lines": [

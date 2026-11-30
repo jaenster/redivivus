@@ -1,0 +1,271 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/D2Common/Drlg/IDAstar.cpp",
+  "functions": [
+    {
+      "name": "DRLGPATH_GetSimpleDistancePacked",
+      "address": "0067a550",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0067a550"
+        }
+      ],
+      "namespace": "D2Common::Drlg::Path",
+      "calledFunctions": [
+        "DRLGPATH_GetSimpleDistancePacked"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "fb80e18d",
+      "paramStorage": [
+        [
+          "nPackedPosA",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nPackedPosB",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGPATH_GetDirectionDeltaTable",
+      "address": "0067a5d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0067a5d0"
+        }
+      ],
+      "namespace": "D2Common::Drlg::Path",
+      "calledFunctions": [
+        "DRLGPATH_GetDirectionDeltaTable"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "970186c2",
+      "paramStorage": [
+        [
+          "nDirFrom",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nDirTo",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGPATH_IsPositionInBounds",
+      "address": "0067a5f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0067a5f0"
+        }
+      ],
+      "namespace": "D2Common::Drlg::Path",
+      "calledFunctions": [
+        "DRLGPATH_IsPositionInBounds"
+      ],
+      "usedTypes": [
+        "D2DrlgAStarContextStrc",
+        "uint16_t",
+        "uint32_t"
+      ],
+      "dh": "bd65e053",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ],
+        [
+          "nPackedPos",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGPATH_AdvanceNodeDirection",
+      "address": "0067a630",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0067a630"
+        }
+      ],
+      "namespace": "D2Common::Drlg::Path",
+      "calledFunctions": [
+        "DRLGPATH_AdvanceNodeDirection"
+      ],
+      "usedTypes": [
+        "D2DrlgAStarContextStrc",
+        "D2DrlgRoomAStarNodeStrc",
+        "D2SeedStrc"
+      ],
+      "dh": "e89d190e",
+      "paramStorage": [
+        [
+          "pNode",
+          "ESI:4"
+        ],
+        [
+          "pAStarCtx",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGPATH_AdvancePathNodeChain",
+      "address": "0067a690",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0067a690"
+        }
+      ],
+      "namespace": "D2Common::Drlg::Path",
+      "calledFunctions": [
+        "DRLGPATH_AdvancePathNodeChain",
+        "DRLGPATH_AdvanceNodeDirection"
+      ],
+      "usedTypes": [
+        "D2DrlgAStarContextStrc",
+        "D2DrlgRoomAStarNodeStrc",
+        "D2SeedStrc"
+      ],
+      "dh": "8295cd62",
+      "paramStorage": [
+        [
+          "pAStarCtx",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pNode",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGPATH_AStarExpandNode",
+      "address": "0067a740",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0067a740"
+        }
+      ],
+      "namespace": "D2Common::Drlg::Path",
+      "calledFunctions": [
+        "DRLGPATH_AStarExpandNode",
+        "CheckCollision_BlockPlayer_Type",
+        "DRLGPATH_AdvancePathNodeChain",
+        "DRLGPATH_GetPathDirectionPacked"
+      ],
+      "usedTypes": [
+        "D2DrlgAStarContextStrc",
+        "D2DrlgRoomAStarNodeStrc",
+        "D2PathPointStrc",
+        "D2PathTypeArg",
+        "int32_t",
+        "int64_t",
+        "uint16_t",
+        "uint32_t"
+      ],
+      "dh": "e4feaea1",
+      "paramStorage": [
+        [
+          "nMaxCost",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pPathTypeArg",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pAStarCtx",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGPATH_ExtractPathFromResult",
+      "address": "0067a9f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0067a9f0"
+        }
+      ],
+      "namespace": "D2Common::Drlg::Path",
+      "calledFunctions": [
+        "DRLGPATH_ExtractPathFromResult",
+        "memcpy"
+      ],
+      "usedTypes": [
+        "D2DrlgRoomAStarNodeStrc",
+        "D2PathPointStrc",
+        "D2PathTypeArg",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "02aa2fec",
+      "paramStorage": [
+        [
+          "nPathCtx",
+          "ECX:4"
+        ],
+        [
+          "nCurNode",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGPATH_FindPathAStar",
+      "address": "0067aaa0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0067aaa0"
+        }
+      ],
+      "namespace": "D2Common::Drlg::Path",
+      "calledFunctions": [
+        "DRLGPATH_FindPathAStar",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit",
+        "memset",
+        "DRLGPATH_GetPathDirectionPacked",
+        "DRLGPATH_AStarExpandNode",
+        "DRLGPATH_ExtractPathFromResult"
+      ],
+      "usedTypes": [
+        "D2DrlgAStarContextStrc",
+        "D2DrlgRoomAStarNodeStrc",
+        "D2DrlgRoomCoordsStrc",
+        "D2PathTypeArg",
+        "int32_t",
+        "uint16_t",
+        "uint32_t"
+      ],
+      "dh": "33be2c1b",
+      "paramStorage": [
+        [
+          "pRoomCoords",
+          "ECX:4"
+        ],
+        [
+          "pPathTypeArg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    }
+  ]
+}

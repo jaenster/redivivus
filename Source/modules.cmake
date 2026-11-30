@@ -131,6 +131,7 @@ set(D2_MODULE_Storm_UNITS
     Source/Storm/Source/SErr.cpp  # 0041c0e0, 9 runs
     Source/Storm/WindowHandle.cpp  # 0041c2a0, 8 runs
     Source/Storm/Source/SComp.cpp  # 0041c3d0, 10 runs
+    Source/Storm/Source/SMemOps.cpp  # 0041d200, 1 run
     Source/Storm/Source/SSignature.cpp  # 0041d320, 4 runs
     Source/Storm/Source/SLog.cpp  # 0041fa40, 1 run
     Source/Storm/StormRoot.cpp  # 00420290, 1 run
@@ -274,6 +275,7 @@ set(D2_MODULE_D2Client_UNITS
     Source/D2Client/Skills/SkillsMon.cpp  # 004e0a30, 1 run
     Source/D2Client/Skills/SkillsSor.cpp  # 004e2f40, 2 runs
     Source/D2Client/Utils.cpp  # 004e4020, 3 runs
+    Source/D2Client/UI/mods.cpp  # 004e4640, 1 run
     Source/D2Client/Skills/SkillsEMon.cpp  # 004efcf0, 2 runs
     Source/D2Client/SKILLS.cpp  # 004f1430, 4 runs
     Source/D2Client/Skills/SkillsDru.cpp  # 004f1640, 1 run
@@ -336,10 +338,8 @@ set(D2_MODULE_D2Multi_DATA "Source/globals/D2Multi.cpp")
 set(D2_MODULE_D2Multi_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Multi_UNITS
     Source/D2Multi/Src/ChatDlg.cpp  # 0043cc30, 16 runs
-    Source/D2Multi/OOG.cpp  # 0043d9a0, 2 runs
     Source/D2Multi/OOGUtilities.cpp  # 0043da50, 10 runs
     Source/D2Multi/Src/ComCallback.cpp  # 0043db90, 5 runs
-    Source/D2Multi/OOG/ChatDlg.cpp  # 0043ed50, 2 runs
     Source/D2Multi/D2MultiRoot.cpp  # 0043f970, 6 runs
 )
 
@@ -803,7 +803,8 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/Logging/ProfCore.cpp  # 00611600, 4 runs
     Source/D2Common/Inventory/Inventory.cpp  # 00611610, 11 runs
     Source/D2Common/DataTbls/DataTbls.cpp  # 00611760, 2 runs
-    Source/D2Common/Dungeon/Dungeon.cpp  # 006194a0, 3 runs
+    Source/D2Common/Dungeon/Dungeon.cpp  # 006194a0, 2 runs
+    Source/D2Common/Drlg/Activate.cpp  # 0061b190, 1 run
     Source/D2Common/D2CommonRoot.cpp  # 0061bb50, 5 runs
     Source/D2Common/Environment.cpp  # 0061bb80, 1 run
     Source/D2Common/DataTbls/LvlTbls.cpp  # 0061c540, 1 run
@@ -855,7 +856,9 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/Drlg/TileSub.cpp  # 0066f990, 3 runs
     Source/D2Common/Drlg/Maze.cpp  # 00670880, 1 run
     Source/D2Common/Drlg/OutPlace.cpp  # 006755c0, 4 runs
-    Source/D2Common/Drlg/Path.cpp  # 00678b10, 1 run
+    Source/D2Common/Drlg/Path.cpp  # 00678b10, 2 runs
+    Source/D2Common/Drlg/PathMisc.cpp  # 00678f70, 1 run
+    Source/D2Common/Drlg/IDAstar.cpp  # 0067a550, 1 run
     Source/D2Common/Path/PathWF.cpp  # 0067bbf0, 1 run
     Source/D2Common/Drlg/DrlgVer.cpp  # 0067cdd0, 1 run
     Source/D2Common/Drlg/OutRoom.cpp  # 0067d610, 1 run
@@ -886,6 +889,7 @@ set(D2_MODULE_D2Direct3D_UNITS
     Source/D2Direct3D/Src/d3dCore.cpp  # 006b4fd0, 1 run
     Source/D2Direct3D/Src/d3dSprite.cpp  # 006b5b10, 1 run
     Source/D2Direct3D/Src/d3dEngine.cpp  # 006b72a0, 1 run
+    Source/D2Direct3D/Src/d3dWall.cpp  # 006b7f20, 1 run
     Source/D2Direct3D/Src/d3dSmack.cpp  # 006b9a10, 1 run
     Source/D2Direct3D/Src/d3dTextureCache.cpp  # 006ba420, 1 run
     Source/D2Direct3D/Src/d3dSubtileCache.cpp  # 006ba9a0, 1 run

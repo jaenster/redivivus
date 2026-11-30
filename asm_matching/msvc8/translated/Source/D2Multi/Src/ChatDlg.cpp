@@ -26,6 +26,7 @@
 #include "Source/D2Win/D2WinImageEx.h"
 #include "Source/D2Win/D2WinScrollbar.h"
 #include "Source/D2Win/D2WinTimer.h"
+#include "Source/D2Launch/Src/MainMenus.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -2071,6 +2072,19 @@ void __stdcall LAUNCHER_RestoreFocusToControl() {
     D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(&gpChatDlgInputEditBox->sControl);
 }
 
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi { namespace OOG {
+
+int __stdcall OOGUTIL_PrintCallback_SetFlag(D2ControlMsg * pControlMsg) {
+    gnMCPConnectionRestoreResult = 1;
+    return 1;
+}
+
+}} // namespace D2Multi::OOG
+
+namespace D2Multi { namespace ChatDlg {
+
 BOOL __stdcall LAUNCHER_GenerateJoinGameRequestId(D2ControlMsg * pControlMsg) {
     do {
       CreateJoinGameRequestId++;
@@ -2112,6 +2126,37 @@ BOOL __stdcall CHATDLG_OnPressUserListNextLine(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi { namespace OOGUtilities {
+
+// Not in the 1.14d Mac binary: it has no registry.
+#if defined(_WIN32)
+static uint32_t __stdcall LAUNCHER_ReadRegistryValue(LPCSTR szSubKey, LPCSTR szValueName, LPBYTE pbData, DWORD dwDataSize, LPDWORD pdwDataSize) {
+    DWORD dwValueType;
+    HKEY hKey;
+    /* PHKEY phkResult for RegOpenKeyExA */ /* REGSAM samDesired for RegOpenKeyExA */ /* DWORD ulOptions for RegOpenKeyExA */ /* LPCSTR lpSubKey for RegOpenKeyExA */ /* HKEY hKey for RegOpenKeyExA */ *pdwDataSize = 0;
+    LSTATUS lStatus = RegOpenKeyExA(HKEY_LOCAL_MACHINE, szSubKey, 0, 0x20019, &hKey);
+    if (lStatus) {
+      return 0;
+    }
+
+    /* LPDWORD lpcbData for RegQueryValueExA */ /* LPBYTE lpData for RegQueryValueExA */ /* LPDWORD lpType for RegQueryValueExA */ *pdwDataSize = dwDataSize;
+    /* LPDWORD lpReserved for RegQueryValueExA */ /* LPCSTR lpValueName for RegQueryValueExA */ /* HKEY hKey for RegQueryValueExA */ lStatus = RegQueryValueExA(hKey, szValueName, (LPDWORD)0x0, &dwValueType, pbData, pdwDataSize);
+    if (lStatus) {
+      /* HKEY hKey for RegCloseKey */ RegCloseKey(hKey);
+      return 0;
+    }
+
+    /* HKEY hKey for RegCloseKey */ lStatus = RegCloseKey(hKey);
+    return (uint32_t)!lStatus;
+}
+#endif
+
+}} // namespace D2Multi::OOGUtilities
+
+namespace D2Multi { namespace ChatDlg {
+
 // Sets the active state of the game-list cache control pGameListCache via D2WINMAIN_SetControlActive. Returns TRUE (MOV EAX,1 at 0043dadd); the caller ignores it.
 // Provenance: asm 0043dad0; one caller, UIMENU_WaitInLine.
 // 1.14d mac: 002cfab8
@@ -2119,6 +2164,19 @@ BOOL __fastcall LAUNCHER_SetGameListCacheActive(BOOL bActive) {
     D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(&pGameListCache->sControl, bActive);
     return 1;
 }
+
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi { namespace OOGUtilities {
+
+int __stdcall OOG_DisableControlCallback(D2ControlMsg * pControlMsg) {
+    D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(&pGameListCache->sControl, 1);
+    return 1;
+}
+
+}} // namespace D2Multi::OOGUtilities
+
+namespace D2Multi { namespace ChatDlg {
 
 // 1.14d mac: 002cfae3
 BOOL __stdcall CHATDLG_IsLobbyInitialized() {
@@ -2141,6 +2199,69 @@ void __stdcall LAUNCHER_DestroyLauncherForms() {
 
     D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(&gpChatDlgInputEditBox->sControl);
 }
+
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi { namespace ComCallback {
+
+// 1.14d mac: 002d0e2d
+int __stdcall EDITBOX_Cb_COMCALLBACK_ClearChannelUserList(void * pUnused) {
+    COMCALLBACK_ClearChannelUserList();
+    return 1;
+}
+
+}} // namespace D2Multi::ComCallback
+
+namespace D2Multi { namespace ChatDlg {
+
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi { namespace OOGUtilities {
+
+// Edit-box key filter installed via D2WINEDITBOX_SetMaxLength @004fdad0 (set site 00441087) into D2WinEditBox+0x268 (fpFilterCallback). Clears the TCP/IP game-list selection then returns 1. Signature proven by RET 0xc (3 stack args, callee cleans).
+// 1.14d mac: 002d471f
+int __stdcall EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar) {
+    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetSelectedLine(gpCtlChannelList, -1);
+    return 1;
+}
+
+int __stdcall OOG_WaitMCPThreadDonePump(int nFrameIndex) {
+    DWORD DVar1 = 0;
+    DVar1 = WaitForSingleObject(D2MCPClient::McpConnect::GetMCPThread(), DVar1);
+    if (!DVar1 || gnMCPConnectionRestoreResult) {
+      D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    }
+
+    return 1;
+}
+
+// 1.14d mac: 002d098a
+int __stdcall OOG_PollMCPCharLogonPump(int nFrameIndex) {
+    D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket();
+    BOOL bCharLogonSuccess = D2MCPClient::McpConnect::MCPSTATE_GetCharLogonSuccess();
+#if !defined(_WIN32) && D2_OS_MAC
+    // The Mac build tests only bit 0 of the restore result.
+    if (!bCharLogonSuccess && D2MCPClient::McpConnect::HasPeerName() && !(gnMCPConnectionRestoreResult & 1)) {
+      return 1;
+    }
+#else
+    if (!bCharLogonSuccess) {
+      int32_t bHasPeerName;
+      bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
+      if (bHasPeerName && !gnMCPConnectionRestoreResult) {
+        return 1;
+      }
+    }
+#endif
+
+    D2MCPClient::McpConnect::MCPSTATE_SetCharLogonSuccess(0);
+    D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    return 1;
+}
+
+}} // namespace D2Multi::OOGUtilities
+
+namespace D2Multi { namespace ChatDlg {
 
 // 1.14d mac: 002d0bc6
 int __stdcall isServerDown() {
@@ -2646,6 +2767,21 @@ void __stdcall CHATDLG_UpdateChannelOkButtonState() {
     D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(gpCtlChannelOkButton, bHasText);
 }
 
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi { namespace OOG {
+
+// 1.14d mac: 002cfbac
+int __stdcall OOGUTIL_DrawCallback_SetModeAndClearMsgLoop(D2ControlMsg * pControlMsg) {
+    gnOpenBNetMode = 4;
+    D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    return 1;
+}
+
+}} // namespace D2Multi::OOG
+
+namespace D2Multi { namespace ChatDlg {
+
 // 1.14d mac: 002d4558
 static int32_t __stdcall someStrCompare(char * szText1, char * szText2) {
     int nUpper1;
@@ -2929,6 +3065,19 @@ BOOL __stdcall CHATDLG_OnPressLadderPageDown(D2ControlMsg * pControlMsg) {
     gnLadderBoardSelectedRank = nRank;
     return 1;
 }
+
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi { namespace OOG { namespace ChatDlg {
+
+// 1.14d mac: 002d3b58
+void __stdcall CHATDLG_GameListCallback_Noop() {
+
+}
+
+}}} // namespace D2Multi::OOG::ChatDlg
+
+namespace D2Multi { namespace ChatDlg {
 
 void __stdcall UIMENU_LadderBoard_PrintClassButtonLabels() {
     uint16_t awszCharNames[112];
@@ -3216,6 +3365,20 @@ void __fastcall CHATDLG_SetControlParent(D2ControlStrc * pControl) {
     D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(pControl, 0);
 }
 
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi { namespace OOG { namespace ChatDlg {
+
+// 1.14d mac: 002d4013
+int __stdcall CHATDLG_PrintCallback_SetFlag(uint32_t dwParam) {
+    gbChatOptionButtonState = 1;
+    return 1;
+}
+
+}}} // namespace D2Multi::OOG::ChatDlg
+
+namespace D2Multi { namespace ChatDlg {
+
 // Message-pump callback for CHATDLG_ReadUserProfile: asks pfnGetStoredReadUserData for the 3 profile keys of 1 account into gapszProfileReadBuffers with buffer sizes {8, 40, 200}, and ends the message loop once the reply is stored or the wait was cancelled. Always returns 1.
 // Provenance: asm 0043f5a4..0043f5d7.
 // 1.14d mac: 002d3ef5
@@ -3404,6 +3567,24 @@ BOOL __stdcall CHATDLG_SetDestroyCallback(uint32_t dwUnused, ChatDlgCallback pfn
     gpfnChatDlgCallback = pfnCallback;
     return 1;
 }
+
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi {
+
+// 1.14d mac: 002cdc4c
+BOOL __stdcall CHATDLG_DestroyFormsAndShowLadder(D2ControlMsg * pControlMsg) {
+    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
+    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
+    ChatDlg::CHATDLG_DestroyAllForms();
+    ChatDlg::CHATDLG_OpenLadderTypeMenu();
+    return 1;
+}
+
+} // namespace D2Multi
+
+namespace D2Multi { namespace ChatDlg {
 
 // 1.14d mac: 002d0c53
 int __stdcall CHATDLG_HandleTabCompletion(uint32_t nKeyCode, size_t nSize, char * szText) {
@@ -3762,6 +3943,20 @@ BOOL __stdcall CHATDLG_OnTimerRequestLadderData(D2ControlMsg * pControlMsg) {
 
     return 1;
 }
+
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi {
+
+// 1.14d mac: 002ce3b0
+BOOL __stdcall CHATDLG_OnPressDestroyAllForms(D2ControlMsg * pControlMsg) {
+    ChatDlg::CHATDLG_DestroyAllForms();
+    return 1;
+}
+
+} // namespace D2Multi
+
+namespace D2Multi { namespace ChatDlg {
 
 // Updates ladder board display after player click - renders rank cells with class colors and experience
 void __fastcall CHATDLG_HandleChatListClick(int32_t nStartRank, int32_t nRankCount, int32_t nEntryIndex, char nFilterMode, uint8_t * nLadderData) {
@@ -4137,6 +4332,590 @@ void __fastcall CHATDLG_StorePlayerName(uint32_t nPlayerId, uint32_t nDataLength
     CHATDLG_RefreshGameNameDisplay();
 }
 
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi {
+
+// 1.14d mac: 002cdcb0
+BOOL __stdcall CHATDLG_ShowGatewaySelectTitle(D2ControlMsg * pControlMsg) {
+    uint16_t* wszText = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
+    ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(wszText, nullptr);
+    gnOpenBNetMode = 4;
+    D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    return 1;
+}
+
+} // namespace D2Multi
+
+namespace D2Multi { namespace ChatDlg {
+
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi { namespace OOGUtilities {
+
+// Opens a URL in the default system browser by querying registry for .html file association. Reads "SOFTWARE\\Classes\\.html" to get file type, then reads "SOFTWARE\\Classes\\{type}\\shell\\open\\command" to get the command line. Appends the URL to the command string, creates a process via CreateProcessA with NORMAL_PRIORITY_CLASS flag, and closes process handles. Shows error dialog (locale 5340) if registry lookup fails. Uses 1024-byte buffers for registry paths and 1025-byte buffer for final command line construction.
+#if !defined(_WIN32)  // STORM_LaunchURL: Win32MacUser.h or Win32PosixShell.h
+// 1.14d mac: 002cdd63
+int __stdcall OOGUTIL_OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
+    char* pszUrl;
+    pszUrl = pNetworkUnknown->pfnSendQueryAdURL(ghBannerAdProcess);
+    if (!pszUrl || !*pszUrl) {
+      return 1;
+    }
+
+    if (::STORM_LaunchURL(pszUrl)) {
+      pNetworkUnknown->pfnSendClickAd(ghBannerAdProcess, 1);
+      ChatDlg::UIMENU_DrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14dc), nullptr);
+      return 0;
+    }
+
+    pNetworkUnknown->pfnSendClickAd(ghBannerAdProcess, 0);
+    return 1;
+}
+#else
+int __stdcall OOGUTIL_OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
+    char szFileType[2048];
+    char szRegistryCommandPath[1024];
+    char szRegistryKeyPath[1024];
+    char szCommandLine[1024];
+    _STARTUPINFOA sStartupInfo;
+    _PROCESS_INFORMATION sProcessInfo;
+    DWORD dwBytesRead;
+    char* pszUrl;
+    pszUrl = pNetworkUnknown->pfnSendQueryAdURL(ghBannerAdProcess);
+    if (!pszUrl) {
+      return 1;
+    }
+
+    szFileType[0] = '\0';
+    memset(szFileType + 1, 0, sizeof(szFileType) - 1);
+    int bLaunched;
+    bLaunched = 0;
+    SetForegroundWindow(GetDesktopWindow());
+    sprintf(szRegistryKeyPath, "%s\\.html", "SOFTWARE\\Classes");
+    if (LAUNCHER_ReadRegistryValue(szRegistryKeyPath, (LPCSTR)0x0, (LPBYTE)szFileType, 0x400, &dwBytesRead)) {
+      sprintf(szRegistryCommandPath, "%s\\%s\\shell\\open\\command", "SOFTWARE\\Classes", szFileType);
+      szCommandLine[0] = '\0';
+      memset(szCommandLine + 1, 0, sizeof(szCommandLine) - 1);
+      if (LAUNCHER_ReadRegistryValue(szRegistryCommandPath, (LPCSTR)0x0, (LPBYTE)szCommandLine, 0x400, &dwBytesRead)) {
+        strcat(szCommandLine, " ");
+        strcat(szCommandLine, pszUrl);
+        Storm::Source::SMem::SMemZero(&sStartupInfo, sizeof(_STARTUPINFOA));
+        sStartupInfo.cb = sizeof(sStartupInfo);
+        if (CreateProcessA((LPCSTR)0x0, szCommandLine, (LPSECURITY_ATTRIBUTES)0x0, (LPSECURITY_ATTRIBUTES)0x0, 0, 0x20, (LPVOID)0x0, (LPCSTR)0x0, &sStartupInfo, &sProcessInfo)) {
+          CloseHandle(sProcessInfo.hThread);
+          CloseHandle(sProcessInfo.hProcess);
+          bLaunched = 1;
+        }
+      }
+    }
+
+    if (!bLaunched) {
+      ChatDlg::UIMENU_DrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14dc), nullptr);
+    }
+    pNetworkUnknown->pfnSendClickAd(ghBannerAdProcess, (uint32_t)!bLaunched);
+    return 1;
+}
+#endif
+
+// Opens the Create/Join Channels dialog: title 0x148d "Create/Join Channels", labels 0x148e "Channel Name" and 0x148f "Channels", the channel-name edit box gpCtlChannelNameEditBox (submit OOGUTIL_JoinChannelFromInput) prefilled with gszCurrentChannelName, the OK button gpCtlChannelOkButton and the channel list gpCtlChannelList filled with the two channel names saved in the multiplayer ini data, then the names returned by pfnSendGetChannelList.
+// Provenance: asm 00440fc0; forms gaPredefinedForms_b[0x38..0x3f]; called from CHATDLG_DestroyFormsAndOpenChannelDialog, the OnPress of the lobby CHANNEL button.
+void __stdcall OOGUTIL_OpenChannelDialog() {
+    int nCmpResult;
+    char* szChannelName;
+    uint8_t* pbCmpB;
+    gpCtlChannelDlgBackground = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x38);
+    gpCtlChannelDlgTitle = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x39);
+    uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x148d);
+    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpCtlChannelDlgTitle, pwszLabel);
+    gpCtlChannelNameLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x3a);
+    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x148e);
+    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpCtlChannelNameLabel, pwszLabel);
+    gpCtlChannelListLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x3b);
+    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x148f);
+    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpCtlChannelListLabel, pwszLabel);
+    gpCtlChannelOkButton = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x3f);
+    gpCtlChannelDlgCancelButton = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 100);
+    D2Win::Src::D2WinMain::CONTROL_SetEscapeButton(gpCtlChannelDlgCancelButton);
+    gpCtlChannelNameEditBox = (::D2WinEditBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x3c);
+    D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetMaxLength(gpCtlChannelNameEditBox, 0x20);
+    D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetFilterCallback(gpCtlChannelNameEditBox, EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine);
+    D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetChangeCallback(gpCtlChannelNameEditBox, ChatDlg::EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState);
+    gpCtlChannelList = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x3e);
+    uint8_t* pbChannelList = (uint8_t*)pNetworkUnknown->pfnSendGetChannelList((uint8_t)(char)D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & 0x20);
+    if (D2IniData_multiplayer->padding_0x35F[0x22]) {
+      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpCtlChannelList, (char*)(D2IniData_multiplayer->padding_0x35F + 0x22));
+    }
+    if (D2IniData_multiplayer->padding_0x35F[2]) {
+      nCmpResult = strcmp((char*)(D2IniData_multiplayer->padding_0x35F + 0x22), (char*)(D2IniData_multiplayer->padding_0x35F + 2));
+      if (nCmpResult) {
+        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpCtlChannelList, (char*)(D2IniData_multiplayer->padding_0x35F + 2));
+      }
+    }
+
+    uint8_t byCur = *pbChannelList;
+    do {
+      uint8_t* pbCmpA;
+      if (!byCur) {
+        szChannelName = ComCallback::COMCALLBACK_GetCurrentChannelName();
+        D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextFromAnsi(gpCtlChannelNameEditBox, szChannelName);
+        D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(&gpCtlChannelNameEditBox->sControl);
+        D2Win::Src::D2WinEditBox::D2WINEDITBOX_SelectAll(gpCtlChannelNameEditBox);
+        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpCtlChannelList, 0);
+        ChatDlg::CHATDLG_UpdateChannelOkButtonState();
+        return;
+      }
+
+      pbCmpA = D2IniData_multiplayer->padding_0x35F + 2;
+      pbCmpB = pbChannelList;
+      if (!*pbCmpA || (nCmpResult = strcmp((char*)pbCmpB, (char*)pbCmpA) , nCmpResult != 0)) {
+        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpCtlChannelList, (char*)pbChannelList);
+      }
+
+      byCur = *pbChannelList;
+      while (byCur) {
+        pbChannelList++;
+        byCur = *pbChannelList;
+      }
+
+      pbChannelList++;
+      byCur = *pbChannelList;
+    } while (true);
+}
+
+// 1.14d mac: 002cffdc
+void __fastcall OOGUTIL_JoinChannelAndDestroyForms(char * szChannelName) {
+    pNetworkUnknown->pfnSendJoinChannel(szChannelName, 0, 0);
+    ChatDlg::CHATDLG_DestroyAllForms();
+    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
+    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
+    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
+    gpChatFormList = 0;
+}
+
+// 1.14d mac: 002ce1d4
+int __stdcall OOGUTIL_JoinChannelFromInput(D2ControlStrc * dwUnused) {
+    BOOL bVisible = D2Win::Src::D2WinMain::D2WINMAIN_GetControlVisible(gpCtlChannelOkButton);
+    if (!bVisible) {
+      return 0;
+    }
+
+    uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlChannelNameEditBox->sControl);
+    if (pwszInput) {
+      char szChannel[256];
+      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szChannel, (uint16_t*)pwszInput, 0x100);
+      OOGUTIL_JoinChannelAndDestroyForms(szChannel);
+    }
+
+    return 1;
+}
+
+// 1.14d mac: 002cddf2
+int __stdcall OOGUTIL_JoinDefaultChannel(D2ControlMsg * pControlMsg) {
+    char szDefaultChannel[32];
+    BOOL nIsConnected = pNetworkUnknown->pfnIsSocketConnected();
+    if (!nIsConnected) {
+      uint16_t* wszTitle;
+      wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
+      ChatDlg::UIMENU_DrawTitleOnCenterSmaller(wszTitle, OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
+    } else {
+      pNetworkUnknown->pfnNewsShutdown();
+      ChatDlg::CHATDLG_EnqueueClearMessage();
+      ChatDlg::CHATDLG_CreateAllForms();
+      int32_t bRegLoaded = Storm::Source::SReg::SRegLoadString("Diablo II", "Default Channel", 0, szDefaultChannel, 0x20);
+      char* szChannelName;
+      if (bRegLoaded) {
+        szChannelName = szDefaultChannel;
+      } else {
+        szChannelName = "";
+      }
+
+      OOGUTIL_JoinChannelAndDestroyForms(szChannelName);
+    }
+
+    return 1;
+}
+
+// 1.14d mac: 002ce27c
+int __stdcall OOGUTIL_HandleChannelListDoubleClick(D2ControlMsg * pControlMsg) {
+    // Static local variables (originally global data)
+    static int32_t gaOOGUtilChannelListLangNames = -0x2; D2_STATIC_GUARD(gaOOGUtilChannelListLangNames, "D2Multi::OOGUtilities::OOGUTIL_HandleChannelListDoubleClick::gaOOGUtilChannelListLangNames");
+    static unsigned int gdwLastChannelListClickTick; D2_STATIC_GUARD_BSS(gdwLastChannelListClickTick, "D2Multi::OOGUtilities::OOGUTIL_HandleChannelListDoubleClick::gdwLastChannelListClickTick");
+
+    uint16_t* pwszEditInput;
+    int32_t pCurSelectedLine = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLine(gpCtlChannelList);
+    if (pCurSelectedLine == -1) {
+      return 0;
+    }
+
+    int32_t pLastSelectedLine = gaOOGUtilChannelListLangNames;
+    uint32_t dwTickNow = gdwLastChannelListClickTick;
+    if (pControlMsg->uMsg == 0x201 && (dwTickNow = GetTickCount() , pLastSelectedLine = pCurSelectedLine , pCurSelectedLine == gaOOGUtilChannelListLangNames) && dwTickNow - gdwLastChannelListClickTick <= 0x1f4) {
+      char szValue[256];
+      pwszEditInput = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlChannelNameEditBox->sControl);
+      if (pwszEditInput) {
+        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szValue, (uint16_t*)pwszEditInput, 0x100);
+        OOGUTIL_JoinChannelAndDestroyForms(szValue);
+        return 0;
+      }
+    } else {
+      gaOOGUtilChannelListLangNames = pLastSelectedLine;
+      gdwLastChannelListClickTick = dwTickNow;
+      pwszEditInput = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLineText(gpCtlChannelList);
+      if (pwszEditInput) {
+        D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpCtlChannelNameEditBox, pwszEditInput);
+        D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(nullptr);
+      }
+    }
+
+    return 0;
+}
+
+// 1.14d mac: 002d0828
+void __stdcall AbleToJoinGameOrBanned(int32_t bBanned) {
+    uint16_t* pwszMessage;
+    if (bBanned) {
+      int32_t bHasPeer;
+      bHasPeer = D2MCPClient::McpConnect::HasPeerName();
+      if (!bHasPeer) {
+        /*  Lost Connection to battle.net. */ pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
+        ChatDlg::UIMENU_DrawTitleOnCenterSmaller(pwszMessage, OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
+        return;
+      }
+
+      gpChatFormList = 0;
+      /* No new games can be created right now, Please Join a game or try later. */ pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x2b0c);
+      ChatDlg::UIMENU_DrawSpecificJoinGameError(pwszMessage, OOG_DisableControlCallback);
+      if (pGameListCache) {
+        D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(&pGameListCache->sControl, 0);
+        return;
+      }
+    } else {
+      if (!gpChatFormList && gpControlJoinGameError) {
+        ChatDlg::CHATDLG_DestroyAllForms();
+      }
+      if (!(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Died) || !(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore)) {
+        D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyCreateButton->sControl, 1);
+        D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyJoinButton->sControl, 1);
+      }
+
+      D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyLadderButton->sControl, (uint32_t)!gbIsChannelScreen);
+      if (pGameListCache) {
+        D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(&pGameListCache->sControl, 1);
+      }
+    }
+}
+
+void Unreferenced_004414c0() {
+    if (!(!(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Died) || !(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore))) {
+      return;
+    }
+
+    int32_t bBanned = 0;
+    if (D2IniData_multiplayer->szCharacterRealm[0] != '\0') {
+      int32_t iVar1;
+      iVar1 = D2MCPClient::McpConnect::HasPeerName();
+      if (!iVar1) {
+        bBanned = 1;
+      }
+    }
+
+    AbleToJoinGameOrBanned(bBanned);
+}
+
+// 1.14d mac: 002d0056
+int __stdcall JoinOrCreateGame(DWORD dwUnused) {
+    // Static local variables (originally global data)
+    static unsigned int gdwLastGameInfoPollTick; D2_STATIC_GUARD_BSS(gdwLastGameInfoPollTick, "D2Multi::OOGUtilities::JoinOrCreateGame::gdwLastGameInfoPollTick");
+    static unsigned int gdwOOGLobbyGameListRefreshTick; D2_STATIC_GUARD_BSS(gdwOOGLobbyGameListRefreshTick, "D2Multi::OOGUtilities::JoinOrCreateGame::gdwOOGLobbyGameListRefreshTick");
+    static uint32_t gdwLastNetworkHeartbeatTick; D2_STATIC_GUARD_BSS(gdwLastNetworkHeartbeatTick, "D2Multi::OOGUtilities::JoinOrCreateGame::gdwLastNetworkHeartbeatTick");
+
+    tagRECT rcCursor;
+    SetRect(&rcCursor, 0x91, 0xb, 0x28f, 0x47);
+    if (D2Win::Src::D2WinMain::D2WINMAIN_TestMouseInRect(&rcCursor)) {
+      D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(gpDC6CursorLRotate);
+    } else {
+      D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(gpDC6CursorOpenHand);
+    }
+
+    if (gpChatFormList == 2 && gdwGameJoinRequestTick > 0) {
+      if (GetTickCount() - gdwGameJoinRequestTick > 30000) {
+        gpChatFormList = 0;
+        /* Join Failed */
+        ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1415), nullptr);
+        gdwGameJoinRequestTick = 0;
+      }
+    }
+
+    uint32_t nLoopActivity;
+    do {
+      nLoopActivity = ComCallback::COMCALLBACK_ValidateGameJoinability() | D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket();
+
+      switch (gpChatFormList) {
+        case 3:
+          if (D2MCPClient::McpConnect::HasPeerName()) {
+            D2McpGameInfoStrc* pMcpCharBuf = D2MCPClient::McpConnect::MCPCONNECT_GetCharSelectBuffer();
+            const uint16_t nGSRequestId = pMcpCharBuf->wRequestId;
+            if (nGSRequestId) {
+              if (nGSRequestId == LastGameRequestId) {
+                const int32_t nResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
+                if (nResult == 0x33) {
+                  OOGMENU_RefreshGameListDisplay();
+                  D2MCPClient::McpConnect::MCPCONNECT_ClearCharSelectBuffer();
+                } else if (nResult == 0x32) {
+                  UIMENU_DestroyLobbyAndJoinGameForms();
+                  AbleToJoinGameOrBanned(1);
+                  D2MCPClient::McpConnect::MCPCONNECT_ClearCharSelectBuffer();
+                } else if (pMcpCharBuf->nHasMoreData) {
+                  OOGMENU_RefreshGameListDisplay();
+                  D2MCPClient::McpConnect::MCPCONNECT_ClearCharSelectBuffer();
+                } else {
+                  OOGMENU_AddGameToCache(pMcpCharBuf);
+                  D2MCPClient::McpConnect::MCPCONNECT_ClearCharSelectBuffer();
+                }
+              } else {
+                if (nGSRequestId == gwLastGameInfoRequestId) {
+                  OOGMENU_DisplayGameDetails(pMcpCharBuf);
+                }
+                D2MCPClient::McpConnect::MCPCONNECT_ClearCharSelectBuffer();
+              }
+            }
+          }
+          break;
+
+        case 2:
+          if (D2MCPClient::McpConnect::HasPeerName()) {
+            const int nGSRequestId = (uint16_t)D2MCPClient::McpConnect::GetD2GSRequestId();
+            if (nGSRequestId && nGSRequestId == LastGameRequestId) {
+              switch (D2MCPClient::McpConnect::GetD2GSJoinResult()) {
+                case 0: {
+                  D2IniData_multiplayer->nGAMETYPE = GAMETYPE_BNET;
+                  D2IniData_multiplayer->nJOINID = (short int)D2MCPClient::McpConnect::GetD2GSGameToken();
+                  D2IniData_multiplayer->nCOMINT = D2MCPClient::McpConnect::MCPCONNECT_GetD2GSGameHash();
+                  const char* pszGsIp = D2MCPClient::McpConnect::GetD2GSConnectIp();
+                  char* pszServerIpDst = D2IniData_multiplayer->szSERVERIP;
+                  char cIpChar;
+                  do {
+                    cIpChar = *pszGsIp;
+                    *pszServerIpDst = cIpChar;
+                    pszGsIp++;
+                    pszServerIpDst++;
+                  } while (cIpChar != '\0');
+
+                  gnOpenBNetMode = 1;
+                  pNetworkUnknown->pfnSendNotifyJoin(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword);
+                  D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(nullptr);
+                  D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+                  return 1;
+                }
+                case 0x2a:
+                  gpChatFormList = 0;
+                  /* Game does not exist. */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1427), OOG_DisableControlCallback);
+                  break;
+                case 0x29:
+                  gpChatFormList = 0;
+                  /* Game name and password don't match. */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1428), OOG_DisableControlCallback);
+                  break;
+                case 0x2b:
+                  gpChatFormList = 0;
+                  /* Game is Full. */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1429), OOG_DisableControlCallback);
+                  break;
+                case 0x2c:
+                  gpChatFormList = 0;
+                  /* You do not meet the level restrictions for this game. */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x142a), OOG_DisableControlCallback);
+                  break;
+                case 0x73:
+                  gpChatFormList = 0;
+                  if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+                    /* Your character must kill Baal to play in a Nightmare game. */
+                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x5522), OOG_DisableControlCallback);
+                  } else {
+                    /* Your character must kill Diablo to play in a Nightmare game. */
+                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x14f4), OOG_DisableControlCallback);
+                  }
+                  break;
+                case 0x74:
+                  gpChatFormList = 0;
+                  if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
+                    /* Your character must kill Baal in Nightmare difficulty to play in a Hell game. */
+                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x5521), OOG_DisableControlCallback);
+                  } else {
+                    /* Your character must kill Diablo in Nightmare difficulty to play in a Hell game. */
+                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x14f3), OOG_DisableControlCallback);
+                  }
+                  break;
+                case 0x7d:
+                  gpChatFormList = 0;
+                  if (D2IniData_multiplayer->isLadder) {
+                    /* A Non-Ladder character cannot join a game created by a Ladder character. */
+                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2ab1), OOG_DisableControlCallback);
+                  } else {
+                    /* A Ladder character cannot join a game created by a Non-Ladder character. */
+                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2ab2), OOG_DisableControlCallback);
+                  }
+                  break;
+                case 0x71:
+                  gpChatFormList = 0;
+                  /* Hardcore and Normal Characters may not be in the same game. */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1426), OOG_DisableControlCallback);
+                  break;
+                case 0x78:
+                  gpChatFormList = 0;
+                  /* A Diablo II character cannot join a game created by a Diablo II Expansion character. */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2775), OOG_DisableControlCallback);
+                  break;
+                case 0x79:
+                  gpChatFormList = 0;
+                  /* A Diablo II Expansion character cannot join a game created by a Diablo II character. */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2776), OOG_DisableControlCallback);
+                  break;
+                default:
+                  gpChatFormList = 0;
+                  /* Join Failed */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1415), OOG_DisableControlCallback);
+                  break;
+              }
+            }
+          }
+          break;
+
+        case 1:
+          if (D2MCPClient::McpConnect::HasPeerName()) {
+            const int nGSRequestId = (uint16_t)D2MCPClient::McpConnect::GetD2GSRequestId();
+            if (nGSRequestId && nGSRequestId == LastGameRequestId) {
+              switch (D2MCPClient::McpConnect::GetD2GSJoinResult()) {
+                case 0:
+                  gpChatFormList = 0x2;
+                  do {
+                    CreateJoinGameRequestId++;
+                  } while (!CreateJoinGameRequestId);
+
+                  D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x04_JoinGame(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, CreateJoinGameRequestId);
+                  LastGameRequestId = CreateJoinGameRequestId;
+                  pNetworkUnknown->pfnSendStartAdvEx3(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, "", 0);
+                  break;
+                case 0x1e:
+                  gpChatFormList = 0;
+                  /* Invalid Game Name */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1411), OOG_DisableControlCallback);
+                  break;
+                case 0x1f:
+                  gpChatFormList = 0;
+                  /* A Game Already Exists With That Name */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1412), OOG_DisableControlCallback);
+                  break;
+                case 0x20:
+                  gpChatFormList = 0;
+                  /* Server Down */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1413), OOG_DisableControlCallback);
+                  break;
+                default:
+                  gpChatFormList = 0;
+                  /* Error Creating Game */
+                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1414), OOG_DisableControlCallback);
+                  break;
+              }
+            }
+          }
+          break;
+      }
+
+      int bPolled = 0;
+      DWORD dwElapsed = GetTickCount() - gdwLastNetworkHeartbeatTick;
+      if (dwElapsed >= 15000) {
+        gdwLastNetworkHeartbeatTick += dwElapsed;
+        bPolled = 1;
+        pNetworkUnknown->pfnSendCheckAd();
+        const uint16_t nPlayerStatus = D2IniData_multiplayer->eCTEMP_eD2PlayerStatus;
+        if (!(nPlayerStatus & PLAYERSTATUS_Died) || !(nPlayerStatus & PLAYERSTATUS_Hardcore)) {
+          int bCanJoin = 0;
+          if (D2IniData_multiplayer->szCharacterRealm[0] != '\0' && !D2MCPClient::McpConnect::HasPeerName()) {
+            bCanJoin = 1;
+          }
+          AbleToJoinGameOrBanned(bCanJoin);
+        }
+      }
+      if (gpChatFormList == 3) {
+        dwElapsed = GetTickCount() - gdwOOGLobbyGameListRefreshTick;
+        if (dwElapsed >= 15000) {
+          gdwOOGLobbyGameListRefreshTick += dwElapsed;
+          bPolled = 1;
+          OOGMENU_RequestGameList();
+        }
+      }
+      dwElapsed = GetTickCount() - gdwLastGameInfoPollTick;
+      if (dwElapsed >= 1000) {
+        gdwLastGameInfoPollTick += dwElapsed;
+        bPolled = 1;
+        OOGMENU_RequestGameInfo();
+      }
+
+      ChatDlg::CHATDLG_ProcessPendingMessages();
+      if (!bPolled) {
+        return 0;
+      }
+    } while (nLoopActivity);
+    return 1;
+}
+
+// Attempts to restore MCP connection: displays connection message, creates thread if peer data exists, sends CharLogon packet. Returns 1 on success, 0 on failure.
+// 1.14d mac: 002d09d1
+uint32_t __stdcall OOGMENU_RestoreMCPConnection() {
+    if (D2IniData_multiplayer->szCharacterRealm[0] == '\0') {
+      return 1;
+    }
+    if (!pNetworkUnknown) {
+      return 0;
+    }
+
+    BOOL bConnected = pNetworkUnknown->pfnIsSocketConnected();
+    if (!bConnected) {
+      return 0;
+    }
+
+    int32_t nResult = D2MCPClient::McpConnect::HasPeerName();
+    if (nResult) {
+      return 1;
+    }
+
+    gnMCPConnectionRestoreResult = nResult;
+    uint16_t* pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
+    ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(pwszMessage, OOG::OOGUTIL_PrintCallback_SetFlag);
+    uint32_t* pPeerData = (uint32_t*)pNetworkUnknown->pfnSendLogonRealmEx(D2IniData_multiplayer->szCharacterRealm, "password");
+    if (!(pPeerData && *pPeerData > 8)) {
+      return 0;
+    }
+
+    D2MCPClient::McpConnect::MCPCONNECT_CreateThread(pPeerData + 1);
+    D2Win::Src::D2WinMain::MessagePump(OOG_WaitMCPThreadDonePump);
+    ChatDlg::FORMS_DestroyListEx();
+    if (!gnMCPConnectionRestoreResult) {
+      nResult = D2MCPClient::McpConnect::HasPeerName();
+      if (nResult) {
+        nResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
+        if (!nResult) {
+          D2MCPClient::McpConnect::thunk_NET_MCP_CLIENT_Send_0x07_CharLogon(D2IniData_multiplayer->szNAME);
+          D2Win::Src::D2WinMain::MessagePump(OOG_PollMCPCharLogonPump);
+          ChatDlg::FORMS_DestroyListEx();
+          nResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
+          return (uint32_t)!nResult;
+        }
+      }
+    }
+
+    ChatDlg::FORMS_DestroyListEx();
+    return 0;
+}
+
+}} // namespace D2Multi::OOGUtilities
+
+namespace D2Multi { namespace ChatDlg {
+
 // 1.14d mac: 002d0e42
 int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     // Static local variables (originally global data)
@@ -4363,6 +5142,24 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     return 1;
 }
 
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi { namespace OOGUtilities {
+
+// 1.14d mac: 002d21fe
+int32_t __fastcall fAPPMODE_multiplayer_ReturnAppMode_Caller(D2IniConfigStrc * pD2IniConfig) {
+    D2IniData_multiplayer = pD2IniConfig;
+    D2Win::D2GFX::UI_Init();
+    D2Win::D2GFX::D2GFX_SetVideoMode(1);
+    ChatDlg::CHATDLG_RunChatLobbyScreen(pD2IniConfig);
+    D2Win::Src::D2WinMain::FreeInGameGFX();
+    return gnOpenBNetMode;
+}
+
+}} // namespace D2Multi::OOGUtilities
+
+namespace D2Multi { namespace ChatDlg {
+
 // Handles the /reply command for out-of-game chat. Parses the reply target from gszOogReplyCommandBuffer, validates token count is exactly 2 (command + message), and formats a whisper message ("/w *target message") to send via the network interface. Shows error messages if no reply target exists or if command syntax is incorrect.
 // 1.14d mac: 002d42cf
 static uint32_t OOGUTIL_HandleReplyCommand(char * szText1, char * szText2) {
@@ -4442,6 +5239,26 @@ BOOL __stdcall CHATDLG_OnPressLadderClassicHardcore(D2ControlMsg * pControlMsg) 
     gnLadderBoardSelectedRank = 0;
     return 1;
 }
+
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi {
+
+// OnPress of the chat-lobby CHANNEL button gpCtlLobbyChannelButton (gaPredefinedForms_b[7], string 0x14c2): releases the JOIN, LADDER and CREATE buttons, destroys the lobby side forms and opens the Create/Join Channels dialog (OOGUTIL_OpenChannelDialog); returns 1.
+// Provenance: asm 00442370; fpOnPressCallback of record 0070cfa0.
+// 1.14d mac: 002cd9a0
+BOOL __stdcall CHATDLG_DestroyFormsAndOpenChannelDialog(D2ControlMsg * pControlMsg) {
+    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
+    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
+    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
+    ChatDlg::CHATDLG_DestroyAllForms();
+    OOGUtilities::OOGUTIL_OpenChannelDialog();
+    return 1;
+}
+
+} // namespace D2Multi
+
+namespace D2Multi { namespace ChatDlg {
 
 // The Mac build inlines this into CHAT_SendOutOfGameMessage (1.14d mac: 002d269b).
 void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
@@ -4613,6 +5430,51 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszFormatBuffer);
     CHATDLG_AppendTextToTextBox(wszOutputBuffer, 3);
 }
+
+}} // namespace D2Multi::ChatDlg
+
+namespace D2Multi { namespace OOGUtilities {
+
+// 1.14d mac: 002d269b
+int __stdcall CHAT_SendOutOfGameMessage() {
+    uint16_t* wszTitle;
+    if (gszOogChatInputBuffer[0] == '/') {
+      ChatDlg::OOGUTIL_HandleChatCommands(gszOogChatInputBuffer);
+    } else {
+      BOOL bConnected;
+      bConnected = pNetworkUnknown->pfnIsSocketConnected();
+      if (!bConnected) {
+        wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
+        ChatDlg::UIMENU_DrawTitleOnCenterSmaller(wszTitle, OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
+        return 1;
+      }
+
+      pNetworkUnknown->pfnSendChatCommand((uint8_t*)gszOogChatInputBuffer);
+      ComCallback::COMCALLBACK_BroadcastChatMessage(gszOogChatInputBuffer);
+    }
+
+    D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpChatDlgInputEditBox, nullptr);
+    int32_t nVisibleLines = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetVisibleLineCount(gpChatMessagesTextBox);
+    int32_t nTotalLines = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetLineCount(gpChatMessagesTextBox);
+    if (nTotalLines > nVisibleLines) {
+      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpChatMessagesTextBox, nTotalLines - nVisibleLines);
+    }
+
+    return 1;
+}
+
+// OnPress of the OK button (form 0x27, record 0070d5a0, string 0x13ee) of the chat password/CD-key warning popup that OOGUTIL_SendChatMessage opens: calls CHAT_SendOutOfGameMessage (the caller already emptied gszOogChatInputBuffer) and closes the popup (FORMS_DestroyListEx); returns 1.
+// Provenance: asm 004428b0..004428bf (RET 4); popup built by UIMENU_DrawTitleAndSubtitleOnCenterScreen, called only from OOGUTIL_SendChatMessage.
+// 1.14d mac: 002ce1ba
+BOOL __stdcall OOGUTIL_OnPressChatWarningOk(D2ControlMsg * pControlMsg) {
+    CHAT_SendOutOfGameMessage();
+    ChatDlg::FORMS_DestroyListEx();
+    return 1;
+}
+
+}} // namespace D2Multi::OOGUtilities
+
+namespace D2Multi { namespace ChatDlg {
 
 // 1.14d mac: 002d22e1
 int __fastcall OOGUTIL_SendChatMessage(char * szText, int32_t bUseChannelPrefix) {

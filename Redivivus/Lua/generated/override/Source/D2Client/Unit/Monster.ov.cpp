@@ -4,13 +4,6 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4232 = &MONUNIQUE_DispatchModifierByIndex; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4233 = &MONUNIQUE_DispatchModIdle; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4234 = &MONUNIQUE_DispatchModWalk; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4235 = &MONUNIQUE_DispatchModGetHit; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4236 = &MONUNIQUE_DispatchModDeath; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4237 = &MONUNIQUE_DispatchModAttack; }
-namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4238 = &MONSTER_BuildUniqueName; }
 namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4239 = &MONSTER_GetNameModifierStringId; }
 namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4240 = &MONSTER_SetMonStatsTxtAndType; }
 namespace D2Client { constexpr auto d2lua_ov_4241 = &MONSTER_FreeMonsterPath; }
@@ -53,13 +46,6 @@ namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4277 = &CLIENT_Updat
 namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4278 = &CLIENT_UpdateUnitNameplate; }
 namespace D2Client::UNIT::Monster { constexpr auto d2lua_ov_4279 = &StaticInit_gnMonsterUniqueNameBuffer; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONUNIQUE_DispatchModifierByIndex", ::D2Client::UNIT::Monster::d2lua_ov_4232, "vwwn");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONUNIQUE_DispatchModIdle", ::D2Client::UNIT::Monster::d2lua_ov_4233, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONUNIQUE_DispatchModWalk", ::D2Client::UNIT::Monster::d2lua_ov_4234, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONUNIQUE_DispatchModGetHit", ::D2Client::UNIT::Monster::d2lua_ov_4235, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONUNIQUE_DispatchModDeath", ::D2Client::UNIT::Monster::d2lua_ov_4236, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONUNIQUE_DispatchModAttack", ::D2Client::UNIT::Monster::d2lua_ov_4237, "vww");
-D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_BuildUniqueName", ::D2Client::UNIT::Monster::d2lua_ov_4238, "vwpnn");
 D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_GetNameModifierStringId", ::D2Client::UNIT::Monster::d2lua_ov_4239, "nwn");
 D2LUA_OV_CHECK("D2Client.UNIT.Monster.MONSTER_SetMonStatsTxtAndType", ::D2Client::UNIT::Monster::d2lua_ov_4240, "vwn");
 D2LUA_OV_CHECK("D2Client.MONSTER_FreeMonsterPath", ::D2Client::d2lua_ov_4241, "vw");
@@ -103,13 +89,6 @@ D2LUA_OV_CHECK("D2Client.UNIT.Monster.CLIENT_UpdateUnitNameplate", ::D2Client::U
 D2LUA_OV_CHECK("D2Client.UNIT.Monster.StaticInit_gnMonsterUniqueNameBuffer", ::D2Client::UNIT::Monster::d2lua_ov_4279, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4232, "D2Client.UNIT.Monster.MONUNIQUE_DispatchModifierByIndex", ::D2Client::UNIT::Monster::d2lua_ov_4232, 4, "vwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4233, "D2Client.UNIT.Monster.MONUNIQUE_DispatchModIdle", ::D2Client::UNIT::Monster::d2lua_ov_4233, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4234, "D2Client.UNIT.Monster.MONUNIQUE_DispatchModWalk", ::D2Client::UNIT::Monster::d2lua_ov_4234, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4235, "D2Client.UNIT.Monster.MONUNIQUE_DispatchModGetHit", ::D2Client::UNIT::Monster::d2lua_ov_4235, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4236, "D2Client.UNIT.Monster.MONUNIQUE_DispatchModDeath", ::D2Client::UNIT::Monster::d2lua_ov_4236, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4237, "D2Client.UNIT.Monster.MONUNIQUE_DispatchModAttack", ::D2Client::UNIT::Monster::d2lua_ov_4237, 4, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(4238, "D2Client.UNIT.Monster.MONSTER_BuildUniqueName", ::D2Client::UNIT::Monster::d2lua_ov_4238, 4, "vwpnn", "D2UnitStrc|uint16_t"),
     D2LUA_OV(4239, "D2Client.UNIT.Monster.MONSTER_GetNameModifierStringId", ::D2Client::UNIT::Monster::d2lua_ov_4239, 4, "nwn", "D2UnitStrc"),
     D2LUA_OV(4240, "D2Client.UNIT.Monster.MONSTER_SetMonStatsTxtAndType", ::D2Client::UNIT::Monster::d2lua_ov_4240, 4, "vwn", "D2UnitStrc"),
     D2LUA_OV(4241, "D2Client.MONSTER_FreeMonsterPath", ::D2Client::d2lua_ov_4241, 4, "vw", "D2UnitStrc"),
