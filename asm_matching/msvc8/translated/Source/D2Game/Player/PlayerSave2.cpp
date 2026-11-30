@@ -381,7 +381,7 @@ int32_t __fastcall SaveWaypoints(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_
     D2SaveWaypointListEntryStrc* pEntry = pSaveWaypoints.pActWaypoints.pWaypoints;
     D2WaypointStrc** ppWaypoint = pPlayerData->pWaypoint;
     for (int i = 0; i < 3; i++) {
-      D2Common::Waypoints::CopyWaypoint(*ppWaypoint, &pEntry->pWaypoints);
+      D2Common::Waypoints::CopyWaypoint(*ppWaypoint, (D2WaypointStrc*)pEntry);
       ppWaypoint++;
       pEntry++;
     }
