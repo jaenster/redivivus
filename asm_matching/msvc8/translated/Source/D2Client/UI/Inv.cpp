@@ -994,11 +994,10 @@ void __stdcall INV_DrawSocketedItems(D2UnitStrc * pUnit, D2GridScreenCoordinates
 
     D2UnitStrc* pSocketedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory);
     D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-    uint32_t nSocketCount = D2Common::ITEMS::Items::ITEM_GetSocketsCount(pUnit);
-    int iVar1 = nItemHeight - 0xd + ((uint32_t)nItemWidth + (uint32_t)(uint8_t)nSocketCount * 2) * 4;
+    uint8_t nSocketCount = D2Common::ITEMS::Items::ITEM_GetSocketsCount(pUnit);
+    int iVar1 = nItemHeight - 0xd + ((uint32_t)nItemWidth + nSocketCount * 2) * 4;
     uint32_t nSocketIndex = 0;
-    int32_t nSocketCountSigned = D2Common::ITEMS::Items::ITEM_GetSocketsCount(pUnit);
-    if ((uint8_t)(char)nSocketCountSigned <= '\0') {
+    if (D2Common::ITEMS::Items::ITEM_GetSocketsCount(pUnit) == 0) {
       return;
     }
 
@@ -1019,7 +1018,7 @@ void __stdcall INV_DrawSocketedItems(D2UnitStrc * pUnit, D2GridScreenCoordinates
 
       nSocketIndex++;
       nSocketCount = D2Common::ITEMS::Items::ITEM_GetSocketsCount(pUnit);
-    } while (nSocketIndex < (uint8_t)nSocketCount);
+    } while (nSocketIndex < nSocketCount);
 }
 
 static BOOL INV_IsQuestItemConsumable(D2ItemsTxt * pUnit) {

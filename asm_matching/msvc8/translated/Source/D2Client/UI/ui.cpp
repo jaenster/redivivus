@@ -2794,70 +2794,19 @@ static D2UIConfigTabEntryStrc g_UIConfigTabTable[3] = {
         /* .nLabelStringId = */ 0xf86,
         /* .pfnAction = */ &D2Client::UI::ui::CONTROLCONFIG_RevertAndClose,
         /* .nTabId = */ 0x1,
-        /* .aBounds = */ {
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00'
-        }
+        /* .aBounds = */ { 0, 0, 0, 0 }
     },
     {
         /* .nLabelStringId = */ 0xf84,
         /* .pfnAction = */ (pfnUIConfigTabAction)&D2Client::UI::ui::UIAction_ResetKeyBindingsToDefaults,
         /* .nTabId = */ 0x3,
-        /* .aBounds = */ {
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00'
-        }
+        /* .aBounds = */ { 0, 0, 0, 0 }
     },
     {
         /* .nLabelStringId = */ 0xf85,
         /* .pfnAction = */ &D2Client::UI::ui::CONTROLCONFIG_SaveAndCancel,
         /* .nTabId = */ 0x2,
-        /* .aBounds = */ {
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00',
-            '\x00'
-        }
+        /* .aBounds = */ { 0, 0, 0, 0 }
     }
 }; D2_STATIC_GUARD(g_UIConfigTabTable, "g_UIConfigTabTable");
 static uint32_t gnConfigBindingFirstClick = 0x1; D2_STATIC_GUARD(gnConfigBindingFirstClick, "gnConfigBindingFirstClick");
@@ -6810,7 +6759,7 @@ uint32_t __stdcall UI_IsMouseInRightColumn(int32_t nMouseX) {
 static int32_t UI_GetControlConfigTabIndex(int32_t nMouseX, int32_t nMouseY) {
     int nMatchedTabIndex = 0;
     uint32_t nTabByteOffset = 0;
-    while (nMouseX < *(int*)(g_UIConfigTabTable[0].aBounds + nTabByteOffset) || nMouseX > *(int*)(g_UIConfigTabTable[0].aBounds + nTabByteOffset + 4) || nMouseY < *(int*)(g_UIConfigTabTable[0].aBounds + nTabByteOffset + 8) || nMouseY > *(int*)(g_UIConfigTabTable[0].aBounds + nTabByteOffset + 0xc)) {
+    while (nMouseX < *(int*)((char*)g_UIConfigTabTable[0].aBounds + nTabByteOffset) || nMouseX > *(int*)((char*)g_UIConfigTabTable[0].aBounds + nTabByteOffset + 4) || nMouseY < *(int*)((char*)g_UIConfigTabTable[0].aBounds + nTabByteOffset + 8) || nMouseY > *(int*)((char*)g_UIConfigTabTable[0].aBounds + nTabByteOffset + 0xc)) {
       nTabByteOffset += sizeof(D2UIConfigTabEntryStrc);
       nMatchedTabIndex++;
       if (nTabByteOffset >= sizeof(g_UIConfigTabTable)) {
@@ -7230,12 +7179,12 @@ void __stdcall CONTROLCONFIG_CalculateColumnBounds() {
       nLeftEdge = (ScreenSizeX - 0x26c) / 2;
       nColumnWidth = (uint32_t)(ScreenSizeX + nLeftEdge * -2) / 3;
       nColumnCenterX = nColumnWidth * nColumnIndex + nLeftEdge + nColumnWidth / 2;
-      *(int*)&g_UIConfigTabTable[nColumnByteOffset].aBounds[4] = nTextWidth / 2 + 10 + nColumnCenterX;
+      g_UIConfigTabTable[nColumnByteOffset].aBounds[1] = nTextWidth / 2 + 10 + nColumnCenterX;
       nLeftEdge = WindowSizeY - 0x1a4;
-      *(int*)&g_UIConfigTabTable[nColumnByteOffset].aBounds[0] = nColumnCenterX - nTextWidth / 2 - 10;
+      g_UIConfigTabTable[nColumnByteOffset].aBounds[0] = nColumnCenterX - nTextWidth / 2 - 10;
       nLeftEdge /= 2;
-      *(int*)&g_UIConfigTabTable[nColumnByteOffset].aBounds[8] = nLeftEdge + 0x149;
-      *(int*)&g_UIConfigTabTable[nColumnByteOffset].aBounds[12] = nLeftEdge + 0x16f;
+      g_UIConfigTabTable[nColumnByteOffset].aBounds[2] = nLeftEdge + 0x149;
+      g_UIConfigTabTable[nColumnByteOffset].aBounds[3] = nLeftEdge + 0x16f;
       nColumnByteOffset++;
       nColumnIndex++;
     } while (nColumnByteOffset < 3);
@@ -7406,7 +7355,7 @@ void __stdcall DRAW_ConfigControlsMenu() {
         nColor = 4;
       }
 
-      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(g_UIConfigTabTable[nButton].nLabelStringId), *(int*)g_UIConfigTabTable[nButton].aBounds + 10, UI_CONFIG_PANEL_TOP + UI_CONFIG_PANEL_HEIGHT - 0x12, nColor, 0);
+      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(g_UIConfigTabTable[nButton].nLabelStringId), g_UIConfigTabTable[nButton].aBounds[0] + 10, UI_CONFIG_PANEL_TOP + UI_CONFIG_PANEL_HEIGHT - 0x12, nColor, 0);
     }
 
     if (GetTickCount() < gdwUICtrlConfigKeyBindTimestamp + 2000) {

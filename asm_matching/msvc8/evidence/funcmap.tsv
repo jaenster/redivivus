@@ -12249,8 +12249,8 @@ start	end	name	tu	symbol	method	detail
 006298e0	006298ff	D2Common::ITEMS::Items::TXT_Items_GetHavInv	Source/D2Common/Items/Items	?TXT_Items_GetHavInv@Items@ITEMS@D2Common@@YGHI@Z	sourcemap	sourcemap Items.cpp.map
 00629900	0062992d	D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv	Source/D2Common/Items/Items	?ITEM_GetItemsTxt_bHasInv@Items@ITEMS@D2Common@@YGHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
 00629930	0062998b	D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability	Source/D2Common/Items/Items	?ITEM_CheckIfItemHasDurability@Items@ITEMS@D2Common@@YGIPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
-00629990	006299b0	D2Common::ITEMS::Items::TXT_Items_GetGemSockets	Source/D2Common/Items/Items	?TXT_Items_GetGemSockets@Items@ITEMS@D2Common@@YG_NI@Z	sourcemap	sourcemap Items.cpp.map
-006299b0	006299f6	D2Common::ITEMS::Items::ITEM_GetSocketsCount	Source/D2Common/Items/Items	?ITEM_GetSocketsCount@Items@ITEMS@D2Common@@YGHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
+00629990	006299b0	D2Common::ITEMS::Items::TXT_Items_GetGemSockets	Source/D2Common/Items/Items	?TXT_Items_GetGemSockets@Items@ITEMS@D2Common@@YGEI@Z	sourcemap	sourcemap Items.cpp.map
+006299b0	006299f6	D2Common::ITEMS::Items::ITEM_GetSocketsCount	Source/D2Common/Items/Items	?ITEM_GetSocketsCount@Items@ITEMS@D2Common@@YGEPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
 00629a00	00629a3a	D2Common::ITEMS::Items::TXT_Items_GetGemApplyType	Source/D2Common/Items/Items	?TXT_Items_GetGemApplyType@Items@ITEMS@D2Common@@YGII@Z	sourcemap	sourcemap Items.cpp.map
 00629a40	00629a82	D2Common::ITEMS::Items::ITEM_GetItemsTxt_bGemApplyType	Source/D2Common/Items/Items	?ITEM_GetItemsTxt_bGemApplyType@Items@ITEMS@D2Common@@YGIPAUD2UnitStrc@@@Z	sourcemap	sourcemap Items.cpp.map
 00629a90	00629b4c	D2Common::ITEMS::Items::TXT_ItemTypes_CheckEquivalence	Source/D2Common/Items/Items	?TXT_ItemTypes_CheckEquivalence@Items@ITEMS@D2Common@@YGIII@Z	sourcemap	sourcemap Items.cpp.map

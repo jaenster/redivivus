@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1427 records, arm64: 1379 records; none on any other target.
+// i686: 1426 records, arm64: 1378 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -28077,12 +28077,6 @@ static const char kPart11[] =
     "char szItemCode[4];\n"
     "uint32_t nRecords;\n"
     "};\n"
-    "struct __attribute__((packed)) D2UIConfigTabEntryStrc {\n"
-    "uint16_t nLabelStringId;\n"
-    "void *pfnAction;\n"
-    "int nTabId;\n"
-    "uint8_t aBounds[16];\n"
-    "};\n"
     "struct D2UIFlagDescStrc {\n"
     "uint32_t anDismissMode[38];\n"
     "};\n"
@@ -29847,9 +29841,6 @@ static const char kPart11[] =
     "struct IDirect3DTexture2 {\n"
     "struct IDirect3DTexture2Vtbl *lpVtbl;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct IDirect3DTexture2Vtbl {\n"
     "void *QueryInterface;\n"
     "void *AddRef;\n"
@@ -29858,6 +29849,9 @@ static const char kPart12[] =
     "void *PaletteChanged;\n"
     "void *Load;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct IDirect3DVertexBuffer {\n"
     "struct IDirect3DVertexBufferVtbl *lpVtbl;\n"
     "};\n"
@@ -31325,7 +31319,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1427;
+static const int kRecords = 1426;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -59304,12 +59298,6 @@ static const char kPart11[] =
     "char szItemCode[4];\n"
     "uint32_t nRecords;\n"
     "};\n"
-    "struct __attribute__((packed)) D2UIConfigTabEntryStrc {\n"
-    "uint16_t nLabelStringId;\n"
-    "void *pfnAction;\n"
-    "int nTabId;\n"
-    "uint8_t aBounds[16];\n"
-    "};\n"
     "struct D2UIFlagDescStrc {\n"
     "uint32_t anDismissMode[38];\n"
     "};\n"
@@ -60990,13 +60978,13 @@ static const char kPart11[] =
     "uint8_t aVerifier[32];\n"
     "char szUsername[256];\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SID_C2S_AuthAccountLogon {\n"
     "uint8_t aClientPublicKeyA[32];\n"
     "char szUsername[256];\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct SID_C2S_AuthAccountUpgradeProof {\n"
     "DWORD dwClientToken;\n"
     "struct D2XSHA1Strc shaPasswordProof;\n"
@@ -61763,7 +61751,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1379;
+static const int kRecords = 1378;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

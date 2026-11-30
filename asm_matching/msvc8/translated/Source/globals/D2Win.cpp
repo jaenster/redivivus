@@ -607,8 +607,7 @@ namespace D2Win { namespace Src { namespace D2WinMain {
 // Initialized scalars
 // =============================================================================
 
-int nPosX = 0; D2_GLOBAL_GUARD(nPosX, "D2Win::Src::D2WinMain::nPosX");
-int nPosY = 0; D2_GLOBAL_GUARD(nPosY, "D2Win::Src::D2WinMain::nPosY");
+POINT gptMouse = { 0, 0 }; D2_GLOBAL_GUARD(gptMouse, "D2Win::Src::D2WinMain::gptMouse");
 D2ControlStrc * pFormsList = 0; D2_GLOBAL_GUARD(pFormsList, "D2Win::Src::D2WinMain::pFormsList");
 D2ControlStrc * pFormUnknown = 0; D2_GLOBAL_GUARD(pFormUnknown, "D2Win::Src::D2WinMain::pFormUnknown");
 D2ControlStrc * pFormSecond = 0; D2_GLOBAL_GUARD(pFormSecond, "D2Win::Src::D2WinMain::pFormSecond");

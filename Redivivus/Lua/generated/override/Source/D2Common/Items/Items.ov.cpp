@@ -285,7 +285,7 @@ D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_wDexBonus", ::D2Common::IT
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetHavInv", ::D2Common::ITEMS::Items::d2lua_ov_6149, "nn");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bHasInv", ::D2Common::ITEMS::Items::d2lua_ov_6150, "nw");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckIfItemHasDurability", ::D2Common::ITEMS::Items::d2lua_ov_6151, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetGemSockets", ::D2Common::ITEMS::Items::d2lua_ov_6152, "bn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetGemSockets", ::D2Common::ITEMS::Items::d2lua_ov_6152, "nn");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetSocketsCount", ::D2Common::ITEMS::Items::d2lua_ov_6153, "nw");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetGemApplyType", ::D2Common::ITEMS::Items::d2lua_ov_6154, "nn");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bGemApplyType", ::D2Common::ITEMS::Items::d2lua_ov_6155, "nw");
@@ -479,7 +479,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(6149, "D2Common.ITEMS.Items.TXT_Items_GetHavInv", ::D2Common::ITEMS::Items::d2lua_ov_6149, 6, "nn", ""),
     D2LUA_OV(6150, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bHasInv", ::D2Common::ITEMS::Items::d2lua_ov_6150, 6, "nw", "D2UnitStrc"),
     D2LUA_OV(6151, "D2Common.ITEMS.Items.ITEM_CheckIfItemHasDurability", ::D2Common::ITEMS::Items::d2lua_ov_6151, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6152, "D2Common.ITEMS.Items.TXT_Items_GetGemSockets", ::D2Common::ITEMS::Items::d2lua_ov_6152, 6, "bn", ""),
+    D2LUA_OV(6152, "D2Common.ITEMS.Items.TXT_Items_GetGemSockets", ::D2Common::ITEMS::Items::d2lua_ov_6152, 6, "nn", ""),
     D2LUA_OV(6153, "D2Common.ITEMS.Items.ITEM_GetSocketsCount", ::D2Common::ITEMS::Items::d2lua_ov_6153, 6, "nw", "D2UnitStrc"),
     D2LUA_OV(6154, "D2Common.ITEMS.Items.TXT_Items_GetGemApplyType", ::D2Common::ITEMS::Items::d2lua_ov_6154, 6, "nn", ""),
     D2LUA_OV(6155, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bGemApplyType", ::D2Common::ITEMS::Items::d2lua_ov_6155, 6, "nw", "D2UnitStrc"),

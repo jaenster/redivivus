@@ -6883,7 +6883,7 @@ export interface NS_D2Common_ITEMS_Items<T extends Tier> {
     readonly "TXT_Items_GetBitFieldAnd0x04": EngineFunction<(this: void, nItemClassId: number) => number>;
     readonly "TXT_Items_GetBitFieldAnd0x08": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "TXT_Items_GetGemApplyType": EngineFunction<(this: void, nItemClassId: number) => number>;
-    readonly "TXT_Items_GetGemSockets": EngineFunction<(this: void, nItemClassId: number) => boolean>;
+    readonly "TXT_Items_GetGemSockets": EngineFunction<(this: void, nItemClassId: number) => number>;
     readonly "TXT_Items_GetHavInv": EngineFunction<(this: void, nItemClassId: number) => number>;
     readonly "TXT_Items_GetMaxStack": EngineFunction<(this: void, nItemClassId: number) => number>;
     readonly "TXT_Items_GetMinStack": EngineFunction<(this: void, nItemClassId: number) => number>;

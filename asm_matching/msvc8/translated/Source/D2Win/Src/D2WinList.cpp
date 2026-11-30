@@ -281,8 +281,8 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
       exit(-1);
     }
 
-    int nMouseX = D2WinMain::nPosX;
-    int nMouseY = D2WinMain::nPosY;
+    int nMouseX = D2WinMain::gptMouse.x;
+    int nMouseY = D2WinMain::gptMouse.y;
     DWORD dwTickCount = GetTickCount();
     for (pEntry = pList->sEntriesControl.pFirstEntry; pEntry; pEntry = pEntry->pNext) {
       if (nMouseX > pEntry->nLeft && nMouseX < pEntry->nRight && nMouseY > pEntry->nTop && nMouseY < pEntry->nBottom) {

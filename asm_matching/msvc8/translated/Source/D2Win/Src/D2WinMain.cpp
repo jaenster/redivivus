@@ -581,14 +581,10 @@ BOOL __fastcall D2WINMAIN_IsControlActive(D2ControlStrc * pControl) {
     return pControl->dwState & Fog::BitBuffer::gadwBitMasks[2];
 }
 
-// Tests if current mouse position (D2Client::Mouse::nPosX/Y) is inside the specified RECT using PtInRect
+// Tests if the current mouse position (gptMouse) is inside the specified RECT using PtInRect
 // 1.14d mac: 0004b07c
 BOOL __stdcall D2WINMAIN_TestMouseInRect(RECT * pRect) {
-    POINT pt;
-    pt.y = nPosY;
-    pt.x = nPosX;
-    BOOL BVar1 = PtInRect(pRect, pt);
-    return BVar1;
+    return PtInRect(pRect, gptMouse);
 }
 
 uint32_t __stdcall FORMS_GetFormTextAndEditBox_Unref_004f97d0() {
@@ -606,13 +602,13 @@ void __stdcall DrawCursorOOG() {
       return;
     }
 
-    gnCursorDrawPosX = nPosX;
-    gnCursorDrawPosY = nPosY;
+    gnCursorDrawPosX = gptMouse.x;
+    gnCursorDrawPosY = gptMouse.y;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nFrameNumber = D2GFX::gnCursorDC6FrameNumber;
     sGfxData.pDC6 = pDVar1;
     sGfxData.nDirection = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPosX <= 0 ? 0 : nPosX, (nPosY <= 0 ? 0 : nPosY) - 1, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gptMouse.x <= 0 ? 0 : gptMouse.x, (gptMouse.y <= 0 ? 0 : gptMouse.y) - 1, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall DRAW_UI_Sprites() {
@@ -1100,37 +1096,37 @@ D2ControlStrc * __stdcall D2WIN_FindClosestControlToMouse(D2ControlStrc * pContr
     }
 
     int nDistX1 = pControl1->dwPosX;
-    if (nPosX < nDistX1) {
-      nDistX1 = nPosX - nDistX1;
-    } else if (nPosX > pControl1->dwSizeX + nDistX1) {
-      nDistX1 = nPosX - pControl1->dwSizeX - nDistX1;
+    if (gptMouse.x < nDistX1) {
+      nDistX1 = gptMouse.x - nDistX1;
+    } else if (gptMouse.x > pControl1->dwSizeX + nDistX1) {
+      nDistX1 = gptMouse.x - pControl1->dwSizeX - nDistX1;
     } else {
       nDistX1 = 0;
     }
 
     int nDistY1 = pControl1->dwPosY;
-    if (nPosY < nDistY1 - pControl1->dwSizeY) {
-      nDistY1 = pControl1->dwSizeY - nDistY1 + nPosY;
-    } else if (nPosY > nDistY1) {
-      nDistY1 = nPosY - nDistY1;
+    if (gptMouse.y < nDistY1 - pControl1->dwSizeY) {
+      nDistY1 = pControl1->dwSizeY - nDistY1 + gptMouse.y;
+    } else if (gptMouse.y > nDistY1) {
+      nDistY1 = gptMouse.y - nDistY1;
     } else {
       nDistY1 = 0;
     }
 
     int nDistX2 = pControl2->dwPosX;
-    if (nPosX < nDistX2) {
-      nDistX2 = nPosX - nDistX2;
-    } else if (nPosX > pControl2->dwSizeX + nDistX2) {
-      nDistX2 = nPosX - pControl2->dwSizeX - nDistX2;
+    if (gptMouse.x < nDistX2) {
+      nDistX2 = gptMouse.x - nDistX2;
+    } else if (gptMouse.x > pControl2->dwSizeX + nDistX2) {
+      nDistX2 = gptMouse.x - pControl2->dwSizeX - nDistX2;
     } else {
       nDistX2 = 0;
     }
 
     int nDistY2 = pControl2->dwPosY;
-    if (nPosY < nDistY2 - pControl2->dwSizeY) {
-      nDistY2 = pControl2->dwSizeY - nDistY2 + nPosY;
-    } else if (nPosY > nDistY2) {
-      nDistY2 = nPosY - nDistY2;
+    if (gptMouse.y < nDistY2 - pControl2->dwSizeY) {
+      nDistY2 = pControl2->dwSizeY - nDistY2 + gptMouse.y;
+    } else if (gptMouse.y > nDistY2) {
+      nDistY2 = gptMouse.y - nDistY2;
     } else {
       nDistY2 = 0;
     }
@@ -1436,8 +1432,8 @@ void __stdcall MOUSE_CaptureMousePosition(D2UIMouseMsgStrc * phWnd) {
       }
     }
 
-    nPosY = nMouseY;
-    nPosX = nMouseX;
+    gptMouse.y = nMouseY;
+    gptMouse.x = nMouseX;
 }
 
 void __stdcall INPUT_FormEscapeKey(D2UIMouseMsgStrc * pMsg) {
@@ -1523,7 +1519,7 @@ void __stdcall INPUT_FormMouseHandler(D2UIMouseMsgStrc * pMsg) {
         } else {
           int nLeft = pControl->dwPosX;
           int nBottom = pControl->dwPosY;
-          bHit = nPosX >= nLeft && nPosY >= nBottom - pControl->dwSizeY && nPosX < pControl->dwSizeX + nLeft && nPosY < nBottom;
+          bHit = gptMouse.x >= nLeft && gptMouse.y >= nBottom - pControl->dwSizeY && gptMouse.x < pControl->dwSizeX + nLeft && gptMouse.y < nBottom;
         }
         if (bHit) {
           pMsg->hWnd = (HWND)pControl;

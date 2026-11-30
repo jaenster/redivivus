@@ -898,7 +898,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
         return 0;
       }
       if (pTextBox->sListState.dwStyleFlags & 1) {
-        nMouseYOffset = pTextBox->sControl.dwSizeY - pTextBox->sControl.dwPosY + D2WinMain::nPosY;
+        nMouseYOffset = pTextBox->sControl.dwSizeY - pTextBox->sControl.dwPosY + D2WinMain::gptMouse.y;
         D2WinFont::SetAndReturnLastFont(pTextBox->nScrollWidth);
         D2WINTEXTBOX_ComputeLineSpacingForLanguage(pTextBox->nScrollWidth);
         pTextBox->sListState.nSelectedLine = (nMouseYOffset - pTextBox->sListState.nTextOffsetY) / (int)(D2WinFont::D2WINFONT_GetCurrentFontHeight() + pTextBox->pLineSpacingGlobal) + pTextBox->sListState.nTopLineIndex;

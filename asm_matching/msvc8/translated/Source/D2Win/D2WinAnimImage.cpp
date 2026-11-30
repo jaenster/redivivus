@@ -90,8 +90,8 @@ BOOL __fastcall D2WINANIMIMAGE_HitTest(::D2WinAnimImage * pAnimImage) {
       exit(-1);
     }
 
-    int nMouseY = Src::D2WinMain::nPosY;
-    int nMouseX = Src::D2WinMain::nPosX;
+    int nMouseY = Src::D2WinMain::gptMouse.y;
+    int nMouseX = Src::D2WinMain::gptMouse.x;
     DC6** pFrameEntry = pAnimImage->pAnimFrames[pAnimImage->nAnimState].ppBaseImage;
     DC6* pDC6 = 0;
     if (pFrameEntry) {

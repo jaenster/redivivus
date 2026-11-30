@@ -302,7 +302,7 @@ BOOL __fastcall Draw(::D2WinButton * pButton) {
         if (pButton->nButtonFlags & 3) {
           pButton->bPressedInside = 1;
         } else {
-          bIsPointInside = D2WINBUTTON_IsPointInside(pButton, D2WinMain::nPosX, D2WinMain::nPosY);
+          bIsPointInside = D2WINBUTTON_IsPointInside(pButton, D2WinMain::gptMouse.x, D2WinMain::gptMouse.y);
           nFrameOffset = pButton->bPressed;
           dwState = pButton->sControl.dwState;
           pButton->bPressedInside = bIsPointInside;
@@ -396,7 +396,7 @@ BOOL __fastcall Draw(::D2WinButton * pButton) {
       } else {
         nFrameOffset = pButton->sControl.dwPosX;
         nPosY = pButton->sControl.dwPosY;
-        if (D2WinMain::nPosX < nFrameOffset || D2WinMain::nPosY < nPosY - pButton->sControl.dwSizeY || D2WinMain::nPosX >= pButton->sControl.dwSizeX + nFrameOffset || D2WinMain::nPosY >= nPosY) {
+        if (D2WinMain::gptMouse.x < nFrameOffset || D2WinMain::gptMouse.y < nPosY - pButton->sControl.dwSizeY || D2WinMain::gptMouse.x >= pButton->sControl.dwSizeX + nFrameOffset || D2WinMain::gptMouse.y >= nPosY) {
           nFrameOffset = 0;
         } else {
           nFrameOffset = 1;

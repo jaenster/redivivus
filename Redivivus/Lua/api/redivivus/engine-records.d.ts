@@ -27345,13 +27345,6 @@ export interface D2TxtLinkSub0x08Strc {
     szItemCode: CArray<number>;
     nRecords: number;
 }
-/** struct D2UIConfigTabEntryStrc (Source/globals/globals.h). */
-export interface D2UIConfigTabEntryStrc {
-    nLabelStringId: number;
-    pfnAction: Pointer<"void">;
-    nTabId: number;
-    aBounds: CArray<number>;
-}
 /** struct D2UIFlagDescStrc (Source/D2Client/D2Client.globals.h). */
 export interface D2UIFlagDescStrc {
     anDismissMode: CArray<number>;
@@ -30980,7 +30973,6 @@ export interface EngineRecords {
     D2TxtLinkNodeStrc: D2TxtLinkNodeStrc;
     D2TxtLinkStrc: D2TxtLinkStrc;
     D2TxtLinkSub0x08Strc: D2TxtLinkSub0x08Strc;
-    D2UIConfigTabEntryStrc: D2UIConfigTabEntryStrc;
     D2UIFlagDescStrc: D2UIFlagDescStrc;
     D2UIFlagInitStrc: D2UIFlagInitStrc;
     D2UIFlagStrc: D2UIFlagStrc;
