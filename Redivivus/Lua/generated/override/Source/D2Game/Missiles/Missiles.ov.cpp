@@ -4,30 +4,30 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::MISSILES::Missiles { constexpr auto d2lua_ov_8074 = &ITEMS_RemoveAll; }
-namespace D2Game::MISSILES::Missiles { constexpr auto d2lua_ov_8075 = &STRUCT_FillDataMissile; }
-namespace D2Game::MISSILES::Missiles { constexpr auto d2lua_ov_8076 = &ClearMissileUnitData; }
-namespace D2Game::MISSILES::Missiles { constexpr auto d2lua_ov_8077 = &MISSILES_EvalDamageAndSetStats; }
-namespace D2Game::MISSILES::Missiles { constexpr auto d2lua_ov_8078 = &CalculatePierce; }
-namespace D2Game::MISSILES::Missiles { constexpr auto d2lua_ov_8079 = &CreatingMissile; }
-namespace D2Game::MISSILES::Missiles { constexpr auto d2lua_ov_8080 = &MISSILES_SendMissilePacket; }
+namespace D2Game::MISSILES::Missiles { constexpr auto d2lua_ov_8057 = &ITEMS_RemoveAll; }
+namespace D2Game::MISSILES::Missiles { constexpr auto d2lua_ov_8058 = &STRUCT_FillDataMissile; }
+namespace D2Game::MISSILES::Missiles { constexpr auto d2lua_ov_8059 = &ClearMissileUnitData; }
+namespace D2Game::MISSILES::Missiles { constexpr auto d2lua_ov_8060 = &MISSILES_EvalDamageAndSetStats; }
+namespace D2Game::MISSILES::Missiles { constexpr auto d2lua_ov_8061 = &CalculatePierce; }
+namespace D2Game::MISSILES::Missiles { constexpr auto d2lua_ov_8062 = &CreatingMissile; }
+namespace D2Game::MISSILES::Missiles { constexpr auto d2lua_ov_8063 = &MISSILES_SendMissilePacket; }
 
-D2LUA_OV_CHECK("D2Game.MISSILES.Missiles.ITEMS_RemoveAll", ::D2Game::MISSILES::Missiles::d2lua_ov_8074, "vp");
-D2LUA_OV_CHECK("D2Game.MISSILES.Missiles.STRUCT_FillDataMissile", ::D2Game::MISSILES::Missiles::d2lua_ov_8075, "vpwn");
-D2LUA_OV_CHECK("D2Game.MISSILES.Missiles.ClearMissileUnitData", ::D2Game::MISSILES::Missiles::d2lua_ov_8076, "vpw");
-D2LUA_OV_CHECK("D2Game.MISSILES.Missiles.MISSILES_EvalDamageAndSetStats", ::D2Game::MISSILES::Missiles::d2lua_ov_8077, "vwwwn");
-D2LUA_OV_CHECK("D2Game.MISSILES.Missiles.CalculatePierce", ::D2Game::MISSILES::Missiles::d2lua_ov_8078, "vww");
-D2LUA_OV_CHECK("D2Game.MISSILES.Missiles.CreatingMissile", ::D2Game::MISSILES::Missiles::d2lua_ov_8079, "wpp");
-D2LUA_OV_CHECK("D2Game.MISSILES.Missiles.MISSILES_SendMissilePacket", ::D2Game::MISSILES::Missiles::d2lua_ov_8080, "vppwn");
+D2LUA_OV_CHECK("D2Game.MISSILES.Missiles.ITEMS_RemoveAll", ::D2Game::MISSILES::Missiles::d2lua_ov_8057, "vp");
+D2LUA_OV_CHECK("D2Game.MISSILES.Missiles.STRUCT_FillDataMissile", ::D2Game::MISSILES::Missiles::d2lua_ov_8058, "vpwn");
+D2LUA_OV_CHECK("D2Game.MISSILES.Missiles.ClearMissileUnitData", ::D2Game::MISSILES::Missiles::d2lua_ov_8059, "vpw");
+D2LUA_OV_CHECK("D2Game.MISSILES.Missiles.MISSILES_EvalDamageAndSetStats", ::D2Game::MISSILES::Missiles::d2lua_ov_8060, "vwwwn");
+D2LUA_OV_CHECK("D2Game.MISSILES.Missiles.CalculatePierce", ::D2Game::MISSILES::Missiles::d2lua_ov_8061, "vww");
+D2LUA_OV_CHECK("D2Game.MISSILES.Missiles.CreatingMissile", ::D2Game::MISSILES::Missiles::d2lua_ov_8062, "wpp");
+D2LUA_OV_CHECK("D2Game.MISSILES.Missiles.MISSILES_SendMissilePacket", ::D2Game::MISSILES::Missiles::d2lua_ov_8063, "vppwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8074, "D2Game.MISSILES.Missiles.ITEMS_RemoveAll", ::D2Game::MISSILES::Missiles::d2lua_ov_8074, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(8075, "D2Game.MISSILES.Missiles.STRUCT_FillDataMissile", ::D2Game::MISSILES::Missiles::d2lua_ov_8075, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8076, "D2Game.MISSILES.Missiles.ClearMissileUnitData", ::D2Game::MISSILES::Missiles::d2lua_ov_8076, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8077, "D2Game.MISSILES.Missiles.MISSILES_EvalDamageAndSetStats", ::D2Game::MISSILES::Missiles::d2lua_ov_8077, 2, "vwwwn", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8078, "D2Game.MISSILES.Missiles.CalculatePierce", ::D2Game::MISSILES::Missiles::d2lua_ov_8078, 2, "vww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8079, "D2Game.MISSILES.Missiles.CreatingMissile", ::D2Game::MISSILES::Missiles::d2lua_ov_8079, 2, "wpp", "D2UnitStrc|SGAMEDATA|D2SkillArgStrc"),
-    D2LUA_OV(8080, "D2Game.MISSILES.Missiles.MISSILES_SendMissilePacket", ::D2Game::MISSILES::Missiles::d2lua_ov_8080, 2, "vppwn", "D2ClientStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8057, "D2Game.MISSILES.Missiles.ITEMS_RemoveAll", ::D2Game::MISSILES::Missiles::d2lua_ov_8057, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(8058, "D2Game.MISSILES.Missiles.STRUCT_FillDataMissile", ::D2Game::MISSILES::Missiles::d2lua_ov_8058, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8059, "D2Game.MISSILES.Missiles.ClearMissileUnitData", ::D2Game::MISSILES::Missiles::d2lua_ov_8059, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8060, "D2Game.MISSILES.Missiles.MISSILES_EvalDamageAndSetStats", ::D2Game::MISSILES::Missiles::d2lua_ov_8060, 2, "vwwwn", "D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8061, "D2Game.MISSILES.Missiles.CalculatePierce", ::D2Game::MISSILES::Missiles::d2lua_ov_8061, 2, "vww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8062, "D2Game.MISSILES.Missiles.CreatingMissile", ::D2Game::MISSILES::Missiles::d2lua_ov_8062, 2, "wpp", "D2UnitStrc|SGAMEDATA|D2SkillArgStrc"),
+    D2LUA_OV(8063, "D2Game.MISSILES.Missiles.MISSILES_SendMissilePacket", ::D2Game::MISSILES::Missiles::d2lua_ov_8063, 2, "vppwn", "D2ClientStrc|SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Missiles_Missiles = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

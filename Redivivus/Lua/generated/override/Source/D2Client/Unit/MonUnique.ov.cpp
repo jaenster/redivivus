@@ -4,93 +4,93 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4204 = &GetMonUModList; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4205 = &Unreferenced_004ac760; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4206 = &SetNameSeed; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4207 = &SetBossId; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4208 = &GetBossId; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4209 = &CheckMonTypeForMonster; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4210 = &SetUnsetMonsterType; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4211 = &MONSTER_SetUniqueMonsterFlag0x100; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4212 = &DefineSuperMonster; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4213 = &MONUNIQUE_ApplyModifierBishbosh; }
-namespace D2Client { constexpr auto d2lua_ov_4214 = &MONUNIQUE_Clt_ClearMonsterOverride; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4215 = &MONUNIQUE_ApplyModifierBloodRaven; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4216 = &SetResistances; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4217 = &MONUNIQUE_ApplyModifierEffects; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4218 = &MakeFireExposionAttack; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4219 = &MakeMonsterCorpseExplodeAttack; }
-namespace D2Client { constexpr auto d2lua_ov_4220 = &MONUNIQUE_DispatchDeathEffect; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4221 = &MONUNIQUE_SpawnDeathMissile; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4222 = &MONUNIQUE_DurielDeathAndSpawn; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4223 = &MONUNIQUE_SpawnDirectionalMissiles; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4224 = &MONUNIQUE_ApplyModifierGriswold; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4225 = &MONUNIQUE_ApplyModifierTheSmith; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4226 = &MONUNIQUE_SpawnBugLightning; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4227 = &MONUNIQUE_ApplyModifierNihlathak; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4228 = &MONUNIQUE_SpawnExplodingArrowDeath; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4229 = &MONUNIQUE_SpawnSuicideExplosion; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4230 = &MONUNIQUE_PregnantCorpseBurst; }
-namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4231 = &SetNameSeed_Unref_005a0160; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4187 = &GetMonUModList; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4188 = &Unreferenced_004ac760; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4189 = &SetNameSeed; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4190 = &SetBossId; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4191 = &GetBossId; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4192 = &CheckMonTypeForMonster; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4193 = &SetUnsetMonsterType; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4194 = &MONSTER_SetUniqueMonsterFlag0x100; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4195 = &DefineSuperMonster; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4196 = &MONUNIQUE_ApplyModifierBishbosh; }
+namespace D2Client { constexpr auto d2lua_ov_4197 = &MONUNIQUE_Clt_ClearMonsterOverride; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4198 = &MONUNIQUE_ApplyModifierBloodRaven; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4199 = &SetResistances; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4200 = &MONUNIQUE_ApplyModifierEffects; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4201 = &MakeFireExposionAttack; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4202 = &MakeMonsterCorpseExplodeAttack; }
+namespace D2Client { constexpr auto d2lua_ov_4203 = &MONUNIQUE_DispatchDeathEffect; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4204 = &MONUNIQUE_SpawnDeathMissile; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4205 = &MONUNIQUE_DurielDeathAndSpawn; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4206 = &MONUNIQUE_SpawnDirectionalMissiles; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4207 = &MONUNIQUE_ApplyModifierGriswold; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4208 = &MONUNIQUE_ApplyModifierTheSmith; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4209 = &MONUNIQUE_SpawnBugLightning; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4210 = &MONUNIQUE_ApplyModifierNihlathak; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4211 = &MONUNIQUE_SpawnExplodingArrowDeath; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4212 = &MONUNIQUE_SpawnSuicideExplosion; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4213 = &MONUNIQUE_PregnantCorpseBurst; }
+namespace D2Client::UNIT::MonUnique { constexpr auto d2lua_ov_4214 = &SetNameSeed_Unref_005a0160; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.GetMonUModList", ::D2Client::UNIT::MonUnique::d2lua_ov_4204, "pw");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.Unreferenced_004ac760", ::D2Client::UNIT::MonUnique::d2lua_ov_4205, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.SetNameSeed", ::D2Client::UNIT::MonUnique::d2lua_ov_4206, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.SetBossId", ::D2Client::UNIT::MonUnique::d2lua_ov_4207, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.GetBossId", ::D2Client::UNIT::MonUnique::d2lua_ov_4208, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.CheckMonTypeForMonster", ::D2Client::UNIT::MonUnique::d2lua_ov_4209, "nwn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.SetUnsetMonsterType", ::D2Client::UNIT::MonUnique::d2lua_ov_4210, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONSTER_SetUniqueMonsterFlag0x100", ::D2Client::UNIT::MonUnique::d2lua_ov_4211, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.DefineSuperMonster", ::D2Client::UNIT::MonUnique::d2lua_ov_4212, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierBishbosh", ::D2Client::UNIT::MonUnique::d2lua_ov_4213, "vwnn");
-D2LUA_OV_CHECK("D2Client.MONUNIQUE_Clt_ClearMonsterOverride", ::D2Client::d2lua_ov_4214, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierBloodRaven", ::D2Client::UNIT::MonUnique::d2lua_ov_4215, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.SetResistances", ::D2Client::UNIT::MonUnique::d2lua_ov_4216, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierEffects", ::D2Client::UNIT::MonUnique::d2lua_ov_4217, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MakeFireExposionAttack", ::D2Client::UNIT::MonUnique::d2lua_ov_4218, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MakeMonsterCorpseExplodeAttack", ::D2Client::UNIT::MonUnique::d2lua_ov_4219, "vwnn");
-D2LUA_OV_CHECK("D2Client.MONUNIQUE_DispatchDeathEffect", ::D2Client::d2lua_ov_4220, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_SpawnDeathMissile", ::D2Client::UNIT::MonUnique::d2lua_ov_4221, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_DurielDeathAndSpawn", ::D2Client::UNIT::MonUnique::d2lua_ov_4222, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_SpawnDirectionalMissiles", ::D2Client::UNIT::MonUnique::d2lua_ov_4223, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierGriswold", ::D2Client::UNIT::MonUnique::d2lua_ov_4224, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierTheSmith", ::D2Client::UNIT::MonUnique::d2lua_ov_4225, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_SpawnBugLightning", ::D2Client::UNIT::MonUnique::d2lua_ov_4226, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierNihlathak", ::D2Client::UNIT::MonUnique::d2lua_ov_4227, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_SpawnExplodingArrowDeath", ::D2Client::UNIT::MonUnique::d2lua_ov_4228, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_SpawnSuicideExplosion", ::D2Client::UNIT::MonUnique::d2lua_ov_4229, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_PregnantCorpseBurst", ::D2Client::UNIT::MonUnique::d2lua_ov_4230, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.SetNameSeed_Unref_005a0160", ::D2Client::UNIT::MonUnique::d2lua_ov_4231, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.GetMonUModList", ::D2Client::UNIT::MonUnique::d2lua_ov_4187, "pw");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.Unreferenced_004ac760", ::D2Client::UNIT::MonUnique::d2lua_ov_4188, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.SetNameSeed", ::D2Client::UNIT::MonUnique::d2lua_ov_4189, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.SetBossId", ::D2Client::UNIT::MonUnique::d2lua_ov_4190, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.GetBossId", ::D2Client::UNIT::MonUnique::d2lua_ov_4191, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.CheckMonTypeForMonster", ::D2Client::UNIT::MonUnique::d2lua_ov_4192, "nwn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.SetUnsetMonsterType", ::D2Client::UNIT::MonUnique::d2lua_ov_4193, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONSTER_SetUniqueMonsterFlag0x100", ::D2Client::UNIT::MonUnique::d2lua_ov_4194, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.DefineSuperMonster", ::D2Client::UNIT::MonUnique::d2lua_ov_4195, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierBishbosh", ::D2Client::UNIT::MonUnique::d2lua_ov_4196, "vwnn");
+D2LUA_OV_CHECK("D2Client.MONUNIQUE_Clt_ClearMonsterOverride", ::D2Client::d2lua_ov_4197, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierBloodRaven", ::D2Client::UNIT::MonUnique::d2lua_ov_4198, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.SetResistances", ::D2Client::UNIT::MonUnique::d2lua_ov_4199, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierEffects", ::D2Client::UNIT::MonUnique::d2lua_ov_4200, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MakeFireExposionAttack", ::D2Client::UNIT::MonUnique::d2lua_ov_4201, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MakeMonsterCorpseExplodeAttack", ::D2Client::UNIT::MonUnique::d2lua_ov_4202, "vwnn");
+D2LUA_OV_CHECK("D2Client.MONUNIQUE_DispatchDeathEffect", ::D2Client::d2lua_ov_4203, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_SpawnDeathMissile", ::D2Client::UNIT::MonUnique::d2lua_ov_4204, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_DurielDeathAndSpawn", ::D2Client::UNIT::MonUnique::d2lua_ov_4205, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_SpawnDirectionalMissiles", ::D2Client::UNIT::MonUnique::d2lua_ov_4206, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierGriswold", ::D2Client::UNIT::MonUnique::d2lua_ov_4207, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierTheSmith", ::D2Client::UNIT::MonUnique::d2lua_ov_4208, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_SpawnBugLightning", ::D2Client::UNIT::MonUnique::d2lua_ov_4209, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierNihlathak", ::D2Client::UNIT::MonUnique::d2lua_ov_4210, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_SpawnExplodingArrowDeath", ::D2Client::UNIT::MonUnique::d2lua_ov_4211, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_SpawnSuicideExplosion", ::D2Client::UNIT::MonUnique::d2lua_ov_4212, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.MONUNIQUE_PregnantCorpseBurst", ::D2Client::UNIT::MonUnique::d2lua_ov_4213, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.MonUnique.SetNameSeed_Unref_005a0160", ::D2Client::UNIT::MonUnique::d2lua_ov_4214, "vwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4204, "D2Client.UNIT.MonUnique.GetMonUModList", ::D2Client::UNIT::MonUnique::d2lua_ov_4204, 4, "pw", "uint8_t|D2UnitStrc"),
-    D2LUA_OV(4205, "D2Client.UNIT.MonUnique.Unreferenced_004ac760", ::D2Client::UNIT::MonUnique::d2lua_ov_4205, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4206, "D2Client.UNIT.MonUnique.SetNameSeed", ::D2Client::UNIT::MonUnique::d2lua_ov_4206, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4207, "D2Client.UNIT.MonUnique.SetBossId", ::D2Client::UNIT::MonUnique::d2lua_ov_4207, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4208, "D2Client.UNIT.MonUnique.GetBossId", ::D2Client::UNIT::MonUnique::d2lua_ov_4208, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4209, "D2Client.UNIT.MonUnique.CheckMonTypeForMonster", ::D2Client::UNIT::MonUnique::d2lua_ov_4209, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(4210, "D2Client.UNIT.MonUnique.SetUnsetMonsterType", ::D2Client::UNIT::MonUnique::d2lua_ov_4210, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4211, "D2Client.UNIT.MonUnique.MONSTER_SetUniqueMonsterFlag0x100", ::D2Client::UNIT::MonUnique::d2lua_ov_4211, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4212, "D2Client.UNIT.MonUnique.DefineSuperMonster", ::D2Client::UNIT::MonUnique::d2lua_ov_4212, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4213, "D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierBishbosh", ::D2Client::UNIT::MonUnique::d2lua_ov_4213, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4214, "D2Client.MONUNIQUE_Clt_ClearMonsterOverride", ::D2Client::d2lua_ov_4214, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4215, "D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierBloodRaven", ::D2Client::UNIT::MonUnique::d2lua_ov_4215, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4216, "D2Client.UNIT.MonUnique.SetResistances", ::D2Client::UNIT::MonUnique::d2lua_ov_4216, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4217, "D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierEffects", ::D2Client::UNIT::MonUnique::d2lua_ov_4217, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4218, "D2Client.UNIT.MonUnique.MakeFireExposionAttack", ::D2Client::UNIT::MonUnique::d2lua_ov_4218, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4219, "D2Client.UNIT.MonUnique.MakeMonsterCorpseExplodeAttack", ::D2Client::UNIT::MonUnique::d2lua_ov_4219, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4220, "D2Client.MONUNIQUE_DispatchDeathEffect", ::D2Client::d2lua_ov_4220, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4221, "D2Client.UNIT.MonUnique.MONUNIQUE_SpawnDeathMissile", ::D2Client::UNIT::MonUnique::d2lua_ov_4221, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4222, "D2Client.UNIT.MonUnique.MONUNIQUE_DurielDeathAndSpawn", ::D2Client::UNIT::MonUnique::d2lua_ov_4222, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4223, "D2Client.UNIT.MonUnique.MONUNIQUE_SpawnDirectionalMissiles", ::D2Client::UNIT::MonUnique::d2lua_ov_4223, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4224, "D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierGriswold", ::D2Client::UNIT::MonUnique::d2lua_ov_4224, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4225, "D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierTheSmith", ::D2Client::UNIT::MonUnique::d2lua_ov_4225, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4226, "D2Client.UNIT.MonUnique.MONUNIQUE_SpawnBugLightning", ::D2Client::UNIT::MonUnique::d2lua_ov_4226, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4227, "D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierNihlathak", ::D2Client::UNIT::MonUnique::d2lua_ov_4227, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4228, "D2Client.UNIT.MonUnique.MONUNIQUE_SpawnExplodingArrowDeath", ::D2Client::UNIT::MonUnique::d2lua_ov_4228, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4229, "D2Client.UNIT.MonUnique.MONUNIQUE_SpawnSuicideExplosion", ::D2Client::UNIT::MonUnique::d2lua_ov_4229, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4230, "D2Client.UNIT.MonUnique.MONUNIQUE_PregnantCorpseBurst", ::D2Client::UNIT::MonUnique::d2lua_ov_4230, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4231, "D2Client.UNIT.MonUnique.SetNameSeed_Unref_005a0160", ::D2Client::UNIT::MonUnique::d2lua_ov_4231, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4187, "D2Client.UNIT.MonUnique.GetMonUModList", ::D2Client::UNIT::MonUnique::d2lua_ov_4187, 4, "pw", "uint8_t|D2UnitStrc"),
+    D2LUA_OV(4188, "D2Client.UNIT.MonUnique.Unreferenced_004ac760", ::D2Client::UNIT::MonUnique::d2lua_ov_4188, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4189, "D2Client.UNIT.MonUnique.SetNameSeed", ::D2Client::UNIT::MonUnique::d2lua_ov_4189, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4190, "D2Client.UNIT.MonUnique.SetBossId", ::D2Client::UNIT::MonUnique::d2lua_ov_4190, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4191, "D2Client.UNIT.MonUnique.GetBossId", ::D2Client::UNIT::MonUnique::d2lua_ov_4191, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4192, "D2Client.UNIT.MonUnique.CheckMonTypeForMonster", ::D2Client::UNIT::MonUnique::d2lua_ov_4192, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(4193, "D2Client.UNIT.MonUnique.SetUnsetMonsterType", ::D2Client::UNIT::MonUnique::d2lua_ov_4193, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4194, "D2Client.UNIT.MonUnique.MONSTER_SetUniqueMonsterFlag0x100", ::D2Client::UNIT::MonUnique::d2lua_ov_4194, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4195, "D2Client.UNIT.MonUnique.DefineSuperMonster", ::D2Client::UNIT::MonUnique::d2lua_ov_4195, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4196, "D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierBishbosh", ::D2Client::UNIT::MonUnique::d2lua_ov_4196, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4197, "D2Client.MONUNIQUE_Clt_ClearMonsterOverride", ::D2Client::d2lua_ov_4197, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4198, "D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierBloodRaven", ::D2Client::UNIT::MonUnique::d2lua_ov_4198, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4199, "D2Client.UNIT.MonUnique.SetResistances", ::D2Client::UNIT::MonUnique::d2lua_ov_4199, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4200, "D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierEffects", ::D2Client::UNIT::MonUnique::d2lua_ov_4200, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4201, "D2Client.UNIT.MonUnique.MakeFireExposionAttack", ::D2Client::UNIT::MonUnique::d2lua_ov_4201, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4202, "D2Client.UNIT.MonUnique.MakeMonsterCorpseExplodeAttack", ::D2Client::UNIT::MonUnique::d2lua_ov_4202, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4203, "D2Client.MONUNIQUE_DispatchDeathEffect", ::D2Client::d2lua_ov_4203, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4204, "D2Client.UNIT.MonUnique.MONUNIQUE_SpawnDeathMissile", ::D2Client::UNIT::MonUnique::d2lua_ov_4204, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4205, "D2Client.UNIT.MonUnique.MONUNIQUE_DurielDeathAndSpawn", ::D2Client::UNIT::MonUnique::d2lua_ov_4205, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4206, "D2Client.UNIT.MonUnique.MONUNIQUE_SpawnDirectionalMissiles", ::D2Client::UNIT::MonUnique::d2lua_ov_4206, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4207, "D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierGriswold", ::D2Client::UNIT::MonUnique::d2lua_ov_4207, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4208, "D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierTheSmith", ::D2Client::UNIT::MonUnique::d2lua_ov_4208, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4209, "D2Client.UNIT.MonUnique.MONUNIQUE_SpawnBugLightning", ::D2Client::UNIT::MonUnique::d2lua_ov_4209, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4210, "D2Client.UNIT.MonUnique.MONUNIQUE_ApplyModifierNihlathak", ::D2Client::UNIT::MonUnique::d2lua_ov_4210, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4211, "D2Client.UNIT.MonUnique.MONUNIQUE_SpawnExplodingArrowDeath", ::D2Client::UNIT::MonUnique::d2lua_ov_4211, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4212, "D2Client.UNIT.MonUnique.MONUNIQUE_SpawnSuicideExplosion", ::D2Client::UNIT::MonUnique::d2lua_ov_4212, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4213, "D2Client.UNIT.MonUnique.MONUNIQUE_PregnantCorpseBurst", ::D2Client::UNIT::MonUnique::d2lua_ov_4213, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4214, "D2Client.UNIT.MonUnique.SetNameSeed_Unref_005a0160", ::D2Client::UNIT::MonUnique::d2lua_ov_4214, 4, "vwn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Unit_MonUnique = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

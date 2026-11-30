@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::ListBox { constexpr auto d2lua_ov_2877 = &SehHandler_6ca263; }
+namespace D2Client::UI::ListBox { constexpr auto d2lua_ov_2872 = &SehHandler_6ca263; }
 
-D2LUA_OV_CHECK("D2Client.UI.ListBox.SehHandler_6ca263", ::D2Client::UI::ListBox::d2lua_ov_2877, "npppp");
+D2LUA_OV_CHECK("D2Client.UI.ListBox.SehHandler_6ca263", ::D2Client::UI::ListBox::d2lua_ov_2872, "npppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2877, "D2Client.UI.ListBox.SehHandler_6ca263", ::D2Client::UI::ListBox::d2lua_ov_2877, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
+    D2LUA_OV(2872, "D2Client.UI.ListBox.SehHandler_6ca263", ::D2Client::UI::ListBox::d2lua_ov_2872, 4, "npppp", "EHExceptionRecord|EHRegistrationNode|_CONTEXT|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_ListBox = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

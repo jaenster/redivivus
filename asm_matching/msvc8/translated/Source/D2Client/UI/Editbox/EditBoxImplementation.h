@@ -57,7 +57,6 @@ int __fastcall OnLeftArrow(::EditBoxImplementation * pThis, int, struct D2UIMous
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __fastcall Destructor(::EditBoxImplementation * pThis, int);
 void __fastcall SetCharFilter(::EditBoxImplementation * pThis, int, fpUIWidgetCharFilter pfnCharFilter);
-::EditBoxImplementation * __fastcall Constructor(::EditBoxImplementation * pThis, int, int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, fpEditBoxOnEnter pfnOnEnter, int nFont);
 #endif // D2_MODULE_D2Client
 
 }}}} // namespace D2Client::UI::Editbox::EditBoxImplementation

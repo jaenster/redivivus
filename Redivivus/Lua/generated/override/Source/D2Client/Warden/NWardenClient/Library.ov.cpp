@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Warden::NWardenClient { constexpr auto d2lua_ov_4515 = static_cast<::Library * (__thiscall *)(::Library *)>(&Constructor); }
+namespace D2Client::Warden::NWardenClient { constexpr auto d2lua_ov_4498 = static_cast<::Library * (__thiscall *)(::Library *)>(&Constructor); }
 
-D2LUA_OV_CHECK("D2Client.Warden.NWardenClient.Constructor", ::D2Client::Warden::NWardenClient::d2lua_ov_4515, "pp");
+D2LUA_OV_CHECK("D2Client.Warden.NWardenClient.Constructor", ::D2Client::Warden::NWardenClient::d2lua_ov_4498, "pp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4515, "D2Client.Warden.NWardenClient.Constructor", ::D2Client::Warden::NWardenClient::d2lua_ov_4515, 4, "pp", "Library|Library"),
+    D2LUA_OV(4498, "D2Client.Warden.NWardenClient.Constructor", ::D2Client::Warden::NWardenClient::d2lua_ov_4498, 4, "pp", "Library|Library"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Warden_NWardenClient_Library = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
