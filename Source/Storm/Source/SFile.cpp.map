@@ -4164,7 +4164,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseAllOpenFiles1",
+      "name": "~TSLinkedNode<AUDIOSTREAM>",
       "address": "00418be0",
       "lines": [
         {
@@ -4172,7 +4172,7 @@
           "address": "00418be0"
         }
       ],
-      "namespace": "Storm::Source::SFile",
+      "namespace": "TSLinkedNode<AUDIOSTREAM>",
       "calledFunctions": [
         "SFILE_CloseAllOpenFiles1"
       ],
@@ -4189,7 +4189,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseAllOpenFiles2",
+      "name": "~TSLinkedNode<REQUEST>",
       "address": "00418c20",
       "lines": [
         {
@@ -4197,7 +4197,7 @@
           "address": "00418c20"
         }
       ],
-      "namespace": "Storm::Source::SFile",
+      "namespace": "TSLinkedNode<REQUEST>",
       "calledFunctions": [
         "SFILE_CloseAllOpenFiles2"
       ],
@@ -5167,7 +5167,7 @@
       ]
     },
     {
-      "name": "AUDIOSTREAM_Destructor",
+      "name": "~AUDIOSTREAM",
       "address": "004199a0",
       "lines": [
         {
@@ -5175,7 +5175,7 @@
           "address": "004199a0"
         }
       ],
-      "namespace": "Storm::Source::SFile",
+      "namespace": "AUDIOSTREAM",
       "calledFunctions": [
         "AUDIOSTREAM_Destructor",
         "SFILE_FreeFileRecord",
@@ -5362,7 +5362,7 @@
       "dh": "c88c9601"
     },
     {
-      "name": "SFILE_ReleaseAsyncRequest",
+      "name": "~REQUEST",
       "address": "0041a020",
       "lines": [
         {
@@ -5370,7 +5370,7 @@
           "address": "0041a020"
         }
       ],
-      "namespace": "Storm::Source::SFile",
+      "namespace": "REQUEST",
       "calledFunctions": [
         "SFILE_ReleaseAsyncRequest",
         "SFILE_FreeFileRecord",
@@ -6473,7 +6473,18 @@
       ]
     },
     {
-      "name": "__GSHandlerCheck_EH_6c9e98",
+      "name": "_unwindfunclet$??1AUDIOSTREAM@@QAE@XZ$0",
+      "address": "006c9e90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9e90"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??1AUDIOSTREAM@@QAE@XZ",
       "address": "006c9e98",
       "lines": [
         {
@@ -6481,9 +6492,9 @@
           "address": "006c9e98"
         }
       ],
-      "namespace": "Storm::Source::SFile",
+      "namespace": "",
       "calledFunctions": [
-        "__GSHandlerCheck_EH_6c9e98",
+        "_ehhandler$??1AUDIOSTREAM@@QAE@XZ",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -6513,7 +6524,18 @@
       ]
     },
     {
-      "name": "__GSHandlerCheck_EH_6c9ec8",
+      "name": "_unwindfunclet$??1REQUEST@@QAE@XZ$0",
+      "address": "006c9ec0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9ec0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??1REQUEST@@QAE@XZ",
       "address": "006c9ec8",
       "lines": [
         {
@@ -6521,9 +6543,9 @@
           "address": "006c9ec8"
         }
       ],
-      "namespace": "Storm::Source::SFile",
+      "namespace": "",
       "calledFunctions": [
-        "__GSHandlerCheck_EH_6c9ec8",
+        "_ehhandler$??1REQUEST@@QAE@XZ",
         "__security_check_cookie"
       ],
       "usedTypes": [
