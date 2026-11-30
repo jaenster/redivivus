@@ -284,18 +284,10 @@ BOOL __stdcall SKILLPAL_ReducePoisonAndCurseDuration(::SGAMEDATA * pGame, D2Unit
 // Provenance: asm 005cedc0..; callers SKILL_HitTargetApplyDamageAndShatter, SKILLPAL_HandleFistOfHeavensLightningBolt and the aura area callbacks.
 // 1.14d mac: 00272dbd
 int __fastcall SKILLPAL_ApplyAuraStateToTarget(D2SkillCallbackContextStrc * pContext, D2UnitStrc * pUnit) {
-    BOOL nValue;
-    int32_t nValue_00;
-    int nStatResult;
-    ::SGAMEDATA* pGame;
-    int32_t nDiffResistPenalty;
-    int nStatMaxCap;
-    int nCurStatValue;
-    D2ItemStatCostTxt* pItemStatCostTxt;
-    eD2UnitStat eUnitStat;
-    D2SkillAuraArgStrc* pAuraArgs = (D2SkillAuraArgStrc*)pContext->pCallbackArg;
     D2StateExArgStrc sAuraArg;
     memset(&sAuraArg, 0, sizeof(sAuraArg));
+    D2SkillAuraArgStrc* pAuraArgs = (D2SkillAuraArgStrc*)pContext->pCallbackArg;
+    sAuraArg.pTarget = pUnit;
     sAuraArg.pUnit = pContext->pUnit;
     sAuraArg.eSkill = pAuraArgs->eSkill;
     sAuraArg.nSkillLvl = pAuraArgs->nSkillLvl;
@@ -303,106 +295,97 @@ int __fastcall SKILLPAL_ApplyAuraStateToTarget(D2SkillCallbackContextStrc * pCon
     sAuraArg.eStat = ~UNITSTAT_strength;
     sAuraArg.nSkillCalc = 0;
     sAuraArg.eAuraState = pAuraArgs->nAuraState;
-    PFN_StatExpireCallback pOnExpire = (PFN_StatExpireCallback)pAuraArgs->pExtra;
-    if (!pAuraArgs->pExtra) {
-      pOnExpire = sAuraArg.pFunction;
-      if (sAuraArg.pUnit == pUnit) {
-        sAuraArg.pFunction = SKILLPAL_OnAuraExpire;
-        pOnExpire = sAuraArg.pFunction;
-      }
+    if (pAuraArgs->pExtra) {
+      sAuraArg.pFunction = (PFN_StatExpireCallback)pAuraArgs->pExtra;
+    } else if (pContext->pUnit == pUnit) {
+      sAuraArg.pFunction = SKILLPAL_OnAuraExpire;
     }
 
-    sAuraArg.pFunction = pOnExpire;
-    sAuraArg.pTarget = pUnit;
-    D2SkillCallbackContextStrc* pContextSaved = pContext;
-    D2SkillAuraArgStrc* pAuraArgsSaved = pAuraArgs;
-    D2StatListExStrc* pNewStatList = SkillsServer::SetStateWithExpiryTime(&sAuraArg);
-    if (!pNewStatList) {
+    D2StatListExStrc* pStatList = SkillsServer::SetStateWithExpiryTime(&sAuraArg);
+    if (!pStatList) {
       return 0;
     }
 
-    int32_t* pAuraStatEntry = pAuraArgs->anStats;
-    pAuraArgs->pStatList = pNewStatList;
-    for (int nStatCount = 0; nStatCount < 6; nStatCount++) {
-      int32_t nStatValue;
-      nStatValue = pAuraStatEntry[6];
-      if (nStatValue) {
-        eUnitStat = *pAuraStatEntry;
-        if ((int)eUnitStat > 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-          if (eUnitStat == UNITSTAT_item_poisonlengthresist) {
-            nValue = SKILLPAL_ReducePoisonAndCurseDuration(pContextSaved->pGame, pUnit, nStatValue);
-            if (nValue) {
-              pAuraArgs->nAppliedCount++;
-            }
-          } else {
-            nValue_00 = SkillNec::SKILLNEC_ClampResistPenalty(pUnit, eUnitStat, nStatValue);
-            pAuraArgs = pAuraArgsSaved;
-            if (nValue_00) {
-              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eUnitStat);
-              pAuraArgs = pAuraArgsSaved;
-              if (pItemStatCostTxt) {
-                if (!((char)pItemStatCostTxt->dwItemStatFlags & (uint8_t)Fog::BitBuffer::gadwBitMasks[4])) {
-                  nStatResult = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pNewStatList, eUnitStat, 0);
-                  if (nStatResult != nValue_00) {
-                    D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, sAuraArg.eAuraState, 1);
-                  }
-                  if ((int)eUnitStat >= 0x43 && (int)eUnitStat <= 0x44) {
-                    pGame = UNIT::SUnit::GetGamePointer(pUnit);
-                    nDiffResistPenalty = UNIT::SUnitDmg::DAMAGE_GetMonsterColdEffect(pGame, pUnit);
-                    if (nValue_00 < nDiffResistPenalty) {
-                      nValue_00 = nDiffResistPenalty;
-                    }
-                  }
-
-                  D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pNewStatList, eUnitStat, nValue_00, 0);
-                  if (eUnitStat == UNITSTAT_attackrate) {
-                    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pNewStatList, UNITSTAT_other_animrate, nValue_00, 0);
-                  }
-
-                  pAuraArgsSaved->nAppliedCount++;
-                  pAuraArgs = pAuraArgsSaved;
-                } else {
-                  nCurStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, eUnitStat, 0);
-                  nStatResult = nValue_00 + nCurStatValue;
-                  if ((int)(uint32_t)pItemStatCostTxt->maxstat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-                    nStatMaxCap = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, (eD2UnitStat)pItemStatCostTxt->maxstat, 0);
-                    if (nStatResult >= nStatMaxCap) {
-                      nStatResult = nStatMaxCap;
-                    }
-                  }
-
-                  pAuraArgs = pAuraArgsSaved;
-                  if (nStatResult != nCurStatValue) {
-                    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, eUnitStat, nStatResult, 0);
-                    pAuraArgsSaved->nAppliedCount++;
-                    pAuraArgs = pAuraArgsSaved;
-                  }
-                }
-              }
-            }
-          }
-        }
+    pAuraArgs->pStatList = pStatList;
+    int32_t* pAuraStat = pAuraArgs->anStats;
+    for (int32_t i = 0; i < 6; ++i, ++pAuraStat) {
+      if (!pAuraStat[6]) {
+        continue;
       }
 
-      pAuraStatEntry++;
+      const int32_t nStat = *pAuraStat;
+      if (nStat <= 0 || nStat >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+        continue;
+      }
+
+      if (nStat == UNITSTAT_item_poisonlengthresist) {
+        if (SKILLPAL_ReducePoisonAndCurseDuration(pContext->pGame, pUnit, pAuraStat[6])) {
+          ++pAuraArgs->nAppliedCount;
+        }
+        continue;
+      }
+
+      int32_t nValue = SkillNec::SKILLNEC_ClampResistPenalty(pUnit, nStat, pAuraStat[6]);
+      if (!nValue) {
+        continue;
+      }
+
+      D2ItemStatCostTxt* pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(nStat);
+      if (!pItemStatCostTxt) {
+        continue;
+      }
+
+      if (!((uint8_t)pItemStatCostTxt->dwItemStatFlags & Fog::BitBuffer::gadwBitMasks[4])) {
+        if (D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, nStat, 0) != nValue) {
+          D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, sAuraArg.eAuraState, 1);
+        }
+
+        switch (nStat) {
+          case UNITSTAT_velocitypercent:
+          case UNITSTAT_attackrate: {
+            const int32_t nColdEffect = UNIT::SUnitDmg::DAMAGE_GetMonsterColdEffect(UNIT::SUnit::GetGamePointer(pUnit), pUnit);
+            if (nValue < nColdEffect) {
+              nValue = nColdEffect;
+            }
+            break;
+          }
+        }
+
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, nStat, nValue, 0);
+        if (nStat == UNITSTAT_attackrate) {
+          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_other_animrate, nValue, 0);
+        }
+        ++pAuraArgs->nAppliedCount;
+      } else {
+        const int32_t nOldValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, nStat, 0);
+        nValue += nOldValue;
+        const int32_t nMaxStat = pItemStatCostTxt->maxstat;
+        if (nMaxStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+          const int32_t nMax = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, (eD2UnitStat)nMaxStat, 0);
+          if (nValue >= nMax) {
+            nValue = nMax;
+          }
+        }
+
+        if (nValue != nOldValue) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, nStat, nValue, 0);
+          ++pAuraArgs->nAppliedCount;
+        }
+      }
     }
 
-    D2Common::Units::UpdateAnimSpeed(pUnit, ".\\SKILLS\\SkilPal.cpp", 0x19d);
-    D2StatListExStrc* pCasterStatList = pNewStatList;
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pNewStatList, UNITSTAT_modifierlist_skill, pAuraArgs->eSkill, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pCasterStatList, UNITSTAT_modifierlist_level, pAuraArgs->nSkillLvl, 0);
-    if (pAuraArgs->nFlag <= 0) {
-      return 1;
+    D2Common::Units::UpdateAnimSpeed(pUnit, ".\\SKILLS\\SkilPal.cpp", 413);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_modifierlist_skill, pAuraArgs->eSkill, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_modifierlist_level, pAuraArgs->nSkillLvl, 0);
+    if (pAuraArgs->nFlag > 0) {
+      D2StatListExStrc* pPassive = D2Common::Stats::StatsEx::GetStatsByState(pUnit, pAuraArgs->nFlag);
+      if (pPassive) {
+        D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pPassive);
+        D2Common::Stats::StatsEx::FreeStatList(&pPassive->sStatList);
+        D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, pAuraArgs->nFlag, 1);
+      }
     }
 
-    pCasterStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, pAuraArgs->nFlag);
-    if (!pCasterStatList) {
-      return 1;
-    }
-
-    D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pCasterStatList);
-    D2Common::Stats::StatsEx::FreeStatList(&pCasterStatList->sStatList);
-    D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, pAuraArgs->nFlag, 1);
     return 1;
 }
 
