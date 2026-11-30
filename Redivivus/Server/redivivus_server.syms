@@ -3,6 +3,7 @@
 rd_result_string
 rd_server_api_version
 rd_server_config_init
+rd_server_config_size
 rd_server_create
 rd_server_run
 rd_server_request_stop

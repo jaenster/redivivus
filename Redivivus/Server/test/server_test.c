@@ -258,9 +258,17 @@ static void * PostFromThread(void * pArg) {
 #endif
 
 #if defined(RD_TEST_CLIENT)
+static uint8_t gaGreeting[2];
+static int gnGreetingBytes = 0;
+
 static void Drain(void) {
     uint8_t aBuf[4096];
-    while (gSocket >= 0 && recv(gSocket, aBuf, sizeof(aBuf), 0) > 0) {
+    ssize_t n;
+    while (gSocket >= 0 && (n = recv(gSocket, aBuf, sizeof(aBuf), 0)) > 0) {
+        ssize_t i;
+        for (i = 0; i < n && gnGreetingBytes < 2; i++) {
+            gaGreeting[gnGreetingBytes++] = aBuf[i];
+        }
     }
 }
 
@@ -376,6 +384,11 @@ static int32_t RD_CALL OnTick(void * pUser) {
         case STEP_WAIT_ENTER:
             if (r->nEnter) {
                 CHECK(strcmp(r->szEnterAccount, TEST_ACCOUNT) == 0);
+                /* The config was a first-release one: raw_stream past its struct_size is not
+                 * read, so the stream is the compressed one. */
+                CHECK_EQ(gnGreetingBytes, 2);
+                CHECK_EQ(gaGreeting[0], 0xaf);
+                CHECK_EQ(gaGreeting[1], 0x01);
                 {
                     rd_game_info tInfo;
                     CHECK_EQ(rd_game_get(r->pServer, gnGame, &tInfo), RD_OK);
@@ -441,6 +454,629 @@ static int ReadSave(const char * szPath) {
     return 1;
 }
 
+/* ---------------------------------------------------------------------------------------
+ * The scenarios: several games and clients at once, each in a process of its own (the engine
+ * runs once per process), forked before this process creates its server. POSIX only.
+ *
+ *   limit  the engine's default of one connection per address: a second client from the same
+ *          address is closed before its game logon is asked about
+ *   two    2 games, 4 clients from one address (connections_per_ip -1), every account with a
+ *          character in each game; then every client hops to the other game, while its
+ *          account's other character is still in a game. Port 4000, the compressed stream.
+ *   seven  7 games (an 8th is refused), 14 clients, the same hop, on listen_port 4123 (nothing
+ *          on 4000) with raw_stream: the 0xAF00 greeting and the packets unframed.
+ * ------------------------------------------------------------------------------------- */
+#if defined(RD_TEST_CLIENT)
+#include <signal.h>
+#include <sys/wait.h>
+
+#define SCN_MAX_CLIENTS 14
+#define SCN_MAX_GAMES RD_ENGINE_MAX_GAMES
+
+enum ClientState {
+    CS_WAIT, CS_LOGON, CS_WAIT_LOAD, CS_WAIT_CHAR, CS_WAIT_ENTER, CS_IN, CS_WAIT_LEAVE, CS_DONE, CS_REFUSED
+};
+
+typedef struct TestClient {
+    char szName[RD_CHAR_NAME_MAX];
+    char szAccount[RD_ACCOUNT_NAME_MAX];
+    uint8_t aSave[RD_CHARACTER_SAVE_MAX];
+    uint32_t nSaveSize;
+    int nSocket;
+    enum ClientState eState;
+    int nTicks;          /* in this state */
+    int nDelay;          /* ticks to wait in CS_WAIT */
+    int nHold;           /* ticks in CS_IN since everyone entered this round */
+    int nRound;
+    int nGameIndex;      /* the game of this round */
+    int bAuthorised;     /* the realm issued the join for nGameIndex */
+    /* what the realm saw for it */
+    int nValidate, nLoad, nEnter, nLeave, nSave;
+    int nLoadsSeen;
+    /* the stream of the current connection */
+    uint8_t aIn[8192];
+    size_t nIn;
+    int nGreeting;       /* the greeting's second byte, -1 before it came */
+    int nFirstPacket;    /* the first packet's id after the greeting, -1 before it came */
+    int bDropped;        /* the server closed the connection while the client was playing */
+} TestClient;
+
+typedef struct Scenario {
+    const char * szName;
+    int nGames;
+    int nClients;
+    int nRounds;
+    uint16_t nPort;          /* the config's listen_port; 0: 4000 */
+    int32_t nPerIp;          /* the config's connections_per_ip */
+    uint32_t bRaw;           /* the config's raw_stream */
+    int bLimitProbe;         /* the limit scenario */
+} Scenario;
+
+static const Scenario * gpScn;
+static rd_server * gpScnServer;
+static TestClient gaClients[SCN_MAX_CLIENTS];
+static rd_game_id gaScnGames[SCN_MAX_GAMES];
+static int gnScnGamesClosed = 0;
+static int gnScnReleases = 0;
+static int gnScnStrangers = 0;  /* callbacks naming a character no client plays */
+static int gnScnTicks = 0;
+static int gnScnPhase = 0;      /* 0 create, 1 play, 2 close */
+
+/* The game stream's Huffman code: Fog's table of code lengths, codes assigned longest first. */
+static const uint8_t kHuffLengths[256] = {
+    1, 4, 6, 7, 7, 6, 7, 7, 7, 8, 7, 8, 8, 7, 9, 8, 8, 8, 7, 6, 6, 7, 8, 8, 8, 9, 9, 10, 10, 8, 7, 8,
+    8, 10, 10, 10, 10, 9, 10, 10, 9, 10, 10, 10, 10, 10, 10, 11, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 9, 10, 10, 10, 10,
+    9, 10, 10, 9, 10, 9, 10, 10, 10, 10, 10, 10, 9, 9, 10, 11, 9, 8, 9, 10, 11, 9, 9, 10, 9, 10, 10, 10, 11, 10, 10, 10,
+    10, 10, 9, 9, 9, 10, 10, 7, 7, 7, 10, 9, 8, 7, 10, 10, 10, 11, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 10, 10, 10, 10,
+    7, 10, 10, 10, 11, 11, 11, 11, 11, 10, 10, 11, 11, 11, 11, 10, 9, 11, 11, 10, 11, 9, 9, 9, 10, 11, 11, 11, 11, 11, 11, 11,
+    10, 11, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 10, 11, 11, 11, 11, 11, 11, 11, 10, 11, 11, 11, 11, 11, 11, 11,
+    10, 11, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+    10, 11, 10, 11, 11, 11, 11, 11, 10, 11, 11, 11, 11, 11, 11, 11, 10, 11, 11, 11, 11, 11, 11, 11, 10, 11, 11, 11, 11, 11, 11, 6,
+};
+static uint8_t gaHuffSym[2048];
+static uint8_t gaHuffLen[2048];
+
+static void BuildHuffman(void) {
+    uint8_t aOrder[256];
+    uint16_t aCodes[256];
+    int n = 0, l, s, i;
+    for (l = 11; l >= 1; l--) {
+        for (s = 0; s < 256; s++) {
+            if (kHuffLengths[s] == l) {
+                aOrder[n++] = (uint8_t)s;
+            }
+        }
+    }
+    aCodes[aOrder[0]] = 0;
+    for (i = 0; i < 255; i++) {
+        aCodes[aOrder[i + 1]] = (uint16_t)((aCodes[aOrder[i]] + 1) >> (kHuffLengths[aOrder[i]] - kHuffLengths[aOrder[i + 1]]));
+    }
+    for (s = 0; s < 256; s++) {
+        int nShift = 11 - kHuffLengths[s];
+        int nFirst = aCodes[s] << nShift;
+        for (i = nFirst; i < nFirst + (1 << nShift); i++) {
+            gaHuffSym[i] = (uint8_t)s;
+            gaHuffLen[i] = kHuffLengths[s];
+        }
+    }
+}
+
+/* The first byte a compressed frame body decodes to, or -1. */
+static int HuffFirstByte(const uint8_t * p, size_t n) {
+    uint32_t nWindow = 0;
+    size_t k;
+    for (k = 0; k < 3; k++) {
+        nWindow = (nWindow << 8) | (k < n ? p[k] : 0);
+    }
+    if (n == 0 || gaHuffLen[(nWindow >> 13) & 0x7ff] > n * 8) {
+        return -1;
+    }
+    return gaHuffSym[(nWindow >> 13) & 0x7ff];
+}
+
+/* The .d2s checksum: each byte added to the sum rotated left by one, the field itself zero. */
+static void FixChecksum(uint8_t * p, uint32_t n) {
+    uint32_t nSum = 0, i;
+    memset(p + 0x0c, 0, 4);
+    for (i = 0; i < n; i++) {
+        nSum = ((nSum << 1) | (nSum >> 31)) + p[i];
+    }
+    p[0x0c] = (uint8_t)nSum; p[0x0d] = (uint8_t)(nSum >> 8);
+    p[0x0e] = (uint8_t)(nSum >> 16); p[0x0f] = (uint8_t)(nSum >> 24);
+}
+
+static TestClient * ClientByName(const char * szName) {
+    int i;
+    for (i = 0; gpScn && i < gpScn->nClients; i++) {
+        if (szName && strcmp(gaClients[i].szName, szName) == 0) {
+            return &gaClients[i];
+        }
+    }
+    gnScnStrangers++;
+    return NULL;
+}
+
+static rd_game_id ClientGame(const TestClient * c) {
+    return gaScnGames[c->nGameIndex];
+}
+
+static int32_t RD_CALL ScnValidate(void * pUser, const rd_join_request * r, rd_join_grant * g) {
+    TestClient * c = ClientByName(r->char_name);
+    (void)pUser;
+    if (!c) {
+        return 0;
+    }
+    c->nValidate++;
+    if (!c->bAuthorised || r->game_id != ClientGame(c) || r->game_hash != TEST_GAME_HASH) {
+        fprintf(stderr, "FAIL [%s] join of %s to game %u was not issued\n", gpScn->szName, c->szName, (unsigned)r->game_id);
+        gnFailures++;
+        return 0;
+    }
+    c->bAuthorised = 0;
+    CopyName(g->account_name, sizeof(g->account_name), c->szAccount);
+    return 1;
+}
+
+typedef struct DeliverArg {
+    rd_request_id nRequest;
+    TestClient * c;
+} DeliverArg;
+
+static void * ScnDeliverLater(void * pArg) {
+    DeliverArg * a = (DeliverArg *)pArg;
+    usleep(20 * 1000);
+    if (rd_character_deliver(gpScnServer, a->nRequest, a->c->aSave, a->c->nSaveSize) != RD_OK) {
+        fprintf(stderr, "FAIL [%s] rd_character_deliver for %s\n", gpScn->szName, a->c->szName);
+        gnFailures++;
+    }
+    free(a);
+    return NULL;
+}
+
+static void RD_CALL ScnLoad(void * pUser, const rd_character_request * r) {
+    TestClient * c = ClientByName(r->char_name);
+    pthread_t tThread;
+    DeliverArg * a;
+    (void)pUser;
+    if (!c) {
+        rd_character_refuse(gpScnServer, r->request_id);
+        return;
+    }
+    c->nLoad++;
+    CHECK(strcmp(r->account_name, c->szAccount) == 0);
+    CHECK_EQ(r->game_id, ClientGame(c));
+    a = (DeliverArg *)malloc(sizeof(*a));
+    a->nRequest = r->request_id;
+    a->c = c;
+    CHECK(pthread_create(&tThread, NULL, ScnDeliverLater, a) == 0);
+    pthread_detach(tThread);
+}
+
+static void RD_CALL ScnSave(void * pUser, const rd_character_save * s) {
+    TestClient * c = ClientByName(s->char_name);
+    (void)pUser;
+    if (!c) {
+        return;
+    }
+    c->nSave++;
+    CHECK(strcmp(s->account_name, c->szAccount) == 0);
+    CHECK(s->size >= 0x14 + 16 && s->size <= RD_CHARACTER_SAVE_MAX);
+    if (s->size >= 0x14 + 16 && s->size <= RD_CHARACTER_SAVE_MAX) {
+        CHECK(strncmp((const char *)s->data + 0x14, c->szName, 16) == 0);
+        memcpy(c->aSave, s->data, s->size);
+        c->nSaveSize = s->size;
+    }
+}
+
+static void RD_CALL ScnRelease(void * pUser, rd_game_id nGame, const char * szChar, const char * szAccount) {
+    (void)pUser;
+    (void)szAccount;
+    gnScnReleases++;
+    fprintf(stderr, "FAIL [%s] %s released from game %u\n", gpScn->szName, szChar, (unsigned)nGame);
+    gnFailures++;
+}
+
+static void RD_CALL ScnEnter(void * pUser, const rd_player_info * p) {
+    TestClient * c = ClientByName(p->char_name);
+    (void)pUser;
+    if (!c) {
+        return;
+    }
+    c->nEnter++;
+    CHECK_EQ(p->game_id, ClientGame(c));
+    CHECK(strcmp(p->account_name, c->szAccount) == 0);
+}
+
+static void RD_CALL ScnLeave(void * pUser, const rd_player_info * p) {
+    TestClient * c = ClientByName(p->char_name);
+    (void)pUser;
+    if (!c) {
+        return;
+    }
+    c->nLeave++;
+    CHECK_EQ(p->game_id, ClientGame(c));
+    CHECK(strcmp(p->account_name, c->szAccount) == 0);
+}
+
+static void RD_CALL ScnGameClose(void * pUser, const rd_game_closed * g) {
+    (void)pUser;
+    (void)g;
+    gnScnGamesClosed++;
+}
+
+static int ScnConnect(uint16_t nPort) {
+    struct sockaddr_in tAddr;
+    int nOne = 1;
+    int s = socket(AF_INET, SOCK_STREAM, 0);
+    if (s < 0) {
+        return -1;
+    }
+    memset(&tAddr, 0, sizeof(tAddr));
+    tAddr.sin_family = AF_INET;
+    tAddr.sin_port = htons(nPort);
+    tAddr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    if (connect(s, (struct sockaddr *)&tAddr, sizeof(tAddr)) != 0) {
+        close(s);
+        return -1;
+    }
+    setsockopt(s, IPPROTO_TCP, TCP_NODELAY, &nOne, sizeof(nOne));
+    fcntl(s, F_SETFL, fcntl(s, F_GETFL) | O_NONBLOCK);
+    return s;
+}
+
+static void ScnSend(TestClient * c, const uint8_t * p, size_t n) {
+    if (send(c->nSocket, p, n, 0) != (ssize_t)n) {
+        fprintf(stderr, "FAIL [%s] send to the server for %s: %s\n", gpScn->szName, c->szName, strerror(errno));
+        gnFailures++;
+    }
+}
+
+static void ScnSendLogon(TestClient * c) {
+    uint8_t a[37];
+    const rd_game_id nGame = ClientGame(c);
+    memset(a, 0, sizeof(a));
+    a[0] = 0x68;
+    a[1] = (uint8_t)TEST_GAME_HASH; a[2] = (uint8_t)(TEST_GAME_HASH >> 8);
+    a[3] = (uint8_t)(TEST_GAME_HASH >> 16); a[4] = (uint8_t)(TEST_GAME_HASH >> 24);
+    a[5] = (uint8_t)nGame; a[6] = (uint8_t)(nGame >> 8);
+    a[7] = gRealm.nCharClass;
+    a[8] = 0x0e;
+    memcpy(a + 0x15, c->szName, strlen(c->szName));
+    ScnSend(c, a, sizeof(a));
+}
+
+/* Reads what the server sent: the greeting, then the first packet (from its frame when the
+ * stream is compressed). Returns 0 when the server closed the connection. */
+static int ScnRead(TestClient * c) {
+    for (;;) {
+        ssize_t n;
+        if (c->nIn == sizeof(c->aIn)) {
+            c->nIn = 0;  /* past what is checked: keep reading, keep nothing */
+        }
+        n = recv(c->nSocket, c->aIn + c->nIn, sizeof(c->aIn) - c->nIn, 0);
+        if (n == 0) {
+            return 0;
+        }
+        if (n < 0) {
+            return errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR ? 1 : 0;
+        }
+        c->nIn += (size_t)n;
+        if (c->nGreeting < 0 && c->nIn >= 2) {
+            CHECK_EQ(c->aIn[0], 0xaf);
+            c->nGreeting = c->aIn[1];
+        }
+        if (c->nGreeting >= 0 && c->nFirstPacket < 0 && c->nIn >= 3) {
+            if (c->nGreeting == 0) {
+                c->nFirstPacket = c->aIn[2];
+            } else {
+                /* a frame: its length, one byte below 0xF0 or two, then the compressed body */
+                const size_t nHeader = c->aIn[2] < 0xf0 ? 1 : 2;
+                const size_t nTotal = nHeader == 1 ? c->aIn[2] : (c->nIn >= 4 ? (((size_t)c->aIn[2] & 0x0f) << 8) | c->aIn[3] : 0);
+                if (nTotal && c->nIn >= 2 + nTotal) {
+                    c->nFirstPacket = HuffFirstByte(c->aIn + 2 + nHeader, nTotal - nHeader);
+                }
+            }
+        }
+    }
+}
+
+static int ScnAllInRound(int nRound) {
+    int i;
+    for (i = 0; i < gpScn->nClients; i++) {
+        if (gaClients[i].nEnter < nRound + 1) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+static void ScnStartRound(TestClient * c, int nIndex) {
+    c->nGameIndex = (nIndex + c->nRound) % gpScn->nGames;
+    c->eState = CS_WAIT;
+    c->nTicks = 0;
+    c->nDelay = c->nRound == 0 ? nIndex * 2 : (nIndex % 4) * 3;
+    c->nHold = 0;
+    c->nIn = 0;
+    c->nGreeting = -1;
+    c->nFirstPacket = -1;
+}
+
+static void ScnStepClient(TestClient * c, int nIndex) {
+    const uint16_t nPort = gpScn->nPort ? gpScn->nPort : 4000;
+    c->nTicks++;
+    if (c->nSocket >= 0 && !ScnRead(c)) {
+        close(c->nSocket);
+        c->nSocket = -1;
+        if (c->eState != CS_WAIT_LEAVE) {
+            c->bDropped = 1;
+            if (gpScn->bLimitProbe) {
+                /* what is checked is what the engine did; RunScenario says it */
+                c->eState = nIndex == 1 ? CS_REFUSED : CS_DONE;
+                return;
+            }
+            fprintf(stderr, "FAIL [%s] %s (round %d, game %u) dropped in state %d\n", gpScn->szName, c->szName,
+                c->nRound, (unsigned)ClientGame(c), (int)c->eState);
+            gnFailures++;
+            c->eState = CS_DONE;
+            return;
+        }
+    }
+    switch (c->eState) {
+        case CS_WAIT:
+            if (gpScn->bLimitProbe && nIndex == 1 && gaClients[0].eState != CS_IN) {
+                return;  /* the second client comes when the first one plays */
+            }
+            if (c->nTicks >= c->nDelay) {
+                c->nSocket = ScnConnect(nPort);
+                if (c->nSocket < 0) {
+                    fprintf(stderr, "FAIL [%s] connect to %u: %s\n", gpScn->szName, (unsigned)nPort, strerror(errno));
+                    gnFailures++;
+                    c->eState = CS_DONE;
+                    return;
+                }
+                c->eState = CS_LOGON;
+                c->nTicks = 0;
+            }
+            return;
+        case CS_LOGON:
+            if (c->nTicks == 3) {
+                c->bAuthorised = 1;
+                c->nLoadsSeen = c->nLoad;
+                ScnSendLogon(c);
+                c->eState = CS_WAIT_LOAD;
+                c->nTicks = 0;
+            }
+            return;
+        case CS_WAIT_LOAD:
+            if (c->nLoad > c->nLoadsSeen) {
+                c->eState = CS_WAIT_CHAR;
+                c->nTicks = 0;
+            }
+            return;
+        case CS_WAIT_CHAR:
+            if (c->nTicks >= 25) {
+                const uint8_t aJoin[1] = {0x6b};
+                ScnSend(c, aJoin, 1);
+                c->eState = CS_WAIT_ENTER;
+                c->nTicks = 0;
+            }
+            return;
+        case CS_WAIT_ENTER:
+            if (c->nEnter > c->nRound) {
+                c->eState = CS_IN;
+                c->nTicks = 0;
+            }
+            return;
+        case CS_IN:
+            if (gpScn->bLimitProbe) {
+                if (gaClients[1].eState == CS_REFUSED && c->nTicks > 25) {
+                    const uint8_t aLeave[1] = {0x69};
+                    ScnSend(c, aLeave, 1);
+                    c->eState = CS_WAIT_LEAVE;
+                    c->nTicks = 0;
+                }
+                return;
+            }
+            /* Everyone plays this round at once before anyone leaves; then the odd clients stay
+             * a while, so their account's other character joins the next game while they play. */
+            if (ScnAllInRound(c->nRound)) {
+                c->nHold++;
+            }
+            if (c->nTicks > 25 && c->nHold > 25 + (c->nRound == 0 && (nIndex & 1) ? 150 : 0)) {
+                const uint8_t aLeave[1] = {0x69};
+                /* the stream as the config asked for it */
+                CHECK_EQ(c->nGreeting, gpScn->bRaw ? 0 : 1);
+                CHECK_EQ(c->nFirstPacket, 0x01);
+                ScnSend(c, aLeave, 1);
+                c->eState = CS_WAIT_LEAVE;
+                c->nTicks = 0;
+            }
+            return;
+        case CS_WAIT_LEAVE:
+            if (c->nLeave > c->nRound) {
+                if (c->nSocket >= 0) {
+                    close(c->nSocket);
+                    c->nSocket = -1;
+                }
+                c->nRound++;
+                if (c->nRound < gpScn->nRounds) {
+                    ScnStartRound(c, nIndex);
+                } else {
+                    c->eState = CS_DONE;
+                }
+            }
+            return;
+        default:
+            return;
+    }
+}
+
+static int32_t RD_CALL ScnTick(void * pUser) {
+    int i, bDone = 1;
+    (void)pUser;
+    gnScnTicks++;
+    if (gnScnTicks > 25 * 240) {
+        fprintf(stderr, "FAIL [%s] the run took too long\n", gpScn->szName);
+        for (i = 0; i < gpScn->nClients; i++) {
+            fprintf(stderr, "  %s: state %d round %d game %d, %d validate %d load %d enter %d leave\n", gaClients[i].szName,
+                (int)gaClients[i].eState, gaClients[i].nRound, gaClients[i].nGameIndex, gaClients[i].nValidate,
+                gaClients[i].nLoad, gaClients[i].nEnter, gaClients[i].nLeave);
+        }
+        gnFailures++;
+        return 1;
+    }
+    if (gnScnPhase == 0) {
+        rd_game_params p;
+        char szName[16];
+        rd_game_id nExtra = 0;
+        memset(&p, 0, sizeof(p));
+        p.expansion = (gRealm.nCharStatus & RD_STATUS_EXPANSION) ? 1 : 0;
+        p.hardcore = (gRealm.nCharStatus & RD_STATUS_HARDCORE) ? 1 : 0;
+        p.ladder = (gRealm.nCharStatus & RD_STATUS_LADDER) ? 1 : 0;
+        p.name = szName;
+        for (i = 0; i < gpScn->nGames; i++) {
+            snprintf(szName, sizeof(szName), "scn%d", i);
+            CHECK_EQ(rd_game_create(gpScnServer, &p, &gaScnGames[i]), RD_OK);
+        }
+        if (gpScn->nGames == RD_ENGINE_MAX_GAMES) {
+            p.name = "scnfull";
+            CHECK_EQ(rd_game_create(gpScnServer, &p, &nExtra), RD_ERR_FULL);
+        }
+        CHECK_EQ(rd_game_list(gpScnServer, NULL, 0), gpScn->nGames);
+        if (gpScn->nPort && gpScn->nPort != 4000) {
+            /* the listener moved: nothing answers on the default port */
+            int s = ScnConnect(4000);
+            CHECK(s < 0);
+            if (s >= 0) {
+                close(s);
+            }
+        }
+        gnScnPhase = 1;
+        return 0;
+    }
+    for (i = 0; i < gpScn->nClients; i++) {
+        ScnStepClient(&gaClients[i], i);
+        if (gaClients[i].eState != CS_DONE && gaClients[i].eState != CS_REFUSED) {
+            bDone = 0;
+        }
+    }
+    if (!bDone) {
+        return 0;
+    }
+    for (i = 0; i < gpScn->nGames; i++) {
+        CHECK_EQ(rd_game_close(gpScnServer, gaScnGames[i]), RD_OK);
+    }
+    return 1;
+}
+
+static int RunScenario(const Scenario * pScn) {
+    rd_server_config tConfig;
+    rd_realm_callbacks tRealm;
+    rd_result nResult;
+    int i, nEntered = 0;
+    gpScn = pScn;
+    BuildHuffman();
+    for (i = 0; i < pScn->nClients; i++) {
+        TestClient * c = &gaClients[i];
+        memset(c, 0, sizeof(*c));
+        /* Each client its own character: the tester's save, renamed. Two characters per account. */
+        snprintf(c->szName, sizeof(c->szName), "Rdtest%c", 'a' + i);
+        snprintf(c->szAccount, sizeof(c->szAccount), "account%d", i / 2);
+        memcpy(c->aSave, gRealm.aSave, gRealm.nSaveSize);
+        c->nSaveSize = gRealm.nSaveSize;
+        memset(c->aSave + 0x14, 0, 16);
+        memcpy(c->aSave + 0x14, c->szName, strlen(c->szName));
+        FixChecksum(c->aSave, c->nSaveSize);
+        c->nSocket = -1;
+        ScnStartRound(c, i);
+    }
+    rd_server_config_init(&tConfig);
+    tConfig.data_dir = getenv("RD_TEST_DATA_DIR");
+    tConfig.log = QuietLog;
+    tConfig.listen_port = pScn->nPort;
+    tConfig.connections_per_ip = pScn->nPerIp;
+    tConfig.raw_stream = pScn->bRaw;
+    memset(&tRealm, 0, sizeof(tRealm));
+    tRealm.validate_join = ScnValidate;
+    tRealm.load_character = ScnLoad;
+    tRealm.save_character = ScnSave;
+    tRealm.release_character = ScnRelease;
+    tRealm.on_player_enter = ScnEnter;
+    tRealm.on_player_leave = ScnLeave;
+    tRealm.on_game_close = ScnGameClose;
+    tRealm.on_tick = ScnTick;
+    CHECK_EQ(rd_server_create(&tConfig, &tRealm, &gpScnServer), RD_OK);
+    nResult = rd_server_run(gpScnServer);
+    CHECK_EQ(nResult, RD_OK);
+    rd_server_destroy(gpScnServer);
+    CHECK_EQ(gnScnStrangers, 0);
+    CHECK_EQ(gnScnGamesClosed, pScn->nGames);
+    if (pScn->bLimitProbe) {
+        /* The second connection from the address was closed before its logon was asked about. */
+        CHECK_EQ(gaClients[1].eState, CS_REFUSED);
+        CHECK_EQ(gaClients[1].nValidate, 0);
+        CHECK_EQ(gaClients[0].nEnter, 1);
+        printf("[%s] the second connection from one address was refused; the first %s\n", pScn->szName,
+            gaClients[0].bDropped ? "was dropped with it" : "stayed");
+    } else {
+        for (i = 0; i < pScn->nClients; i++) {
+            const TestClient * c = &gaClients[i];
+            CHECK_EQ(c->eState, CS_DONE);
+            CHECK_EQ(c->bDropped, 0);
+            CHECK_EQ(c->nValidate, pScn->nRounds);
+            CHECK_EQ(c->nEnter, pScn->nRounds);
+            CHECK_EQ(c->nLeave, pScn->nRounds);
+            CHECK(c->nSave >= 1);
+            nEntered += c->nEnter;
+        }
+        printf("[%s] %d games, %d clients: %d of %d joins entered (port %u, %s stream)\n", pScn->szName, pScn->nGames,
+            pScn->nClients, nEntered, pScn->nClients * pScn->nRounds, (unsigned)(pScn->nPort ? pScn->nPort : 4000),
+            pScn->bRaw ? "raw" : "compressed");
+    }
+    return gnFailures ? 1 : 0;
+}
+
+/* Runs a scenario in a child process; its failures are counted here. */
+static void RunScenarioChild(const Scenario * pScn) {
+    pid_t nPid;
+    int nStatus = 0;
+    fflush(stdout);
+    fflush(stderr);
+    nPid = fork();
+    if (nPid < 0) {
+        fprintf(stderr, "FAIL [%s] fork: %s\n", pScn->szName, strerror(errno));
+        gnFailures++;
+        return;
+    }
+    if (nPid == 0) {
+        gnFailures = 0;  /* the parent's are counted there */
+        alarm(300);
+        exit(RunScenario(pScn));
+    }
+    if (waitpid(nPid, &nStatus, 0) != nPid) {
+        fprintf(stderr, "FAIL [%s] waitpid: %s\n", pScn->szName, strerror(errno));
+        gnFailures++;
+    } else if (WIFSIGNALED(nStatus)) {
+        fprintf(stderr, "FAIL [%s] the server process died of signal %d\n", pScn->szName, WTERMSIG(nStatus));
+        gnFailures++;
+    } else if (!WIFEXITED(nStatus) || WEXITSTATUS(nStatus) != 0) {
+        fprintf(stderr, "FAIL [%s] the scenario failed (exit %d)\n", pScn->szName, WEXITSTATUS(nStatus));
+        gnFailures++;
+    } else {
+        printf("PASS [%s]\n", pScn->szName);
+    }
+}
+
+static void RunScenarios(void) {
+    static const Scenario kLimit = {"limit", 1, 2, 1, 0, 0, 0, 1};
+    static const Scenario kTwo = {"two", 2, 4, 2, 0, -1, 0, 0};
+    static const Scenario kSeven = {"seven", 7, 14, 2, 4123, -1, 1, 0};
+    RunScenarioChild(&kLimit);
+    RunScenarioChild(&kTwo);
+    RunScenarioChild(&kSeven);
+}
+#endif
+
 int main(void) {
     rd_server_config tConfig;
     rd_realm_callbacks tRealm;
@@ -467,15 +1103,34 @@ int main(void) {
     tConfig.api_version = RD_SERVER_API_VERSION + 1;
     CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_VERSION);
     CHECK(pServer == NULL);
+    CHECK_EQ(rd_server_config_size(), sizeof(tConfig));
     rd_server_config_init(&tConfig);
-    tConfig.listen_port = 4001;
-    CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_UNSUPPORTED);
+    tConfig.struct_size = (uint32_t)RD_SERVER_CONFIG_SIZE_V1 - 1;
+    CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_VERSION);
+    rd_server_config_init(&tConfig);
     tConfig.listen_port = 4000;
     tConfig.listen_address = "127.0.0.1";
     CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_UNSUPPORTED);
-    CHECK_EQ(rd_server_create(NULL, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
-
     rd_server_config_init(&tConfig);
+    tConfig.raw_stream = 2;
+    CHECK_EQ(rd_server_create(&tConfig, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
+    CHECK_EQ(rd_server_create(NULL, NULL, &pServer), RD_ERR_INVALID_ARGUMENT);
+    CHECK(pServer == NULL);
+
+#if defined(RD_TEST_CLIENT)
+    /* Several games and clients, each scenario a server process of its own, before this
+     * process creates its server. */
+    if (gRealm.nSaveSize && ((szData && *szData) || getenv("D2_MPQ_DIR"))) {
+        RunScenarios();
+    }
+#endif
+
+    /* This run is a host built against the first release of the header: its config ends at
+     * log_user, and what lies past that is not read (here: values that would change it). */
+    rd_server_config_init(&tConfig);
+    tConfig.struct_size = (uint32_t)RD_SERVER_CONFIG_SIZE_V1;
+    tConfig.connections_per_ip = 5;
+    tConfig.raw_stream = 7;
     tConfig.data_dir = szData && *szData ? szData : NULL;
     tConfig.log = QuietLog;
     memset(&tRealm, 0, sizeof(tRealm));

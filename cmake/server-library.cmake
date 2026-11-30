@@ -46,6 +46,10 @@ file(STRINGS "${D2_SERVER_LIB_SYMBOLS}" _srvlib_exports REGEX "^rd_")
 add_library(redivivus_server SHARED EXCLUDE_FROM_ALL $<TARGET_OBJECTS:redivivus_server_objs>)
 set_target_properties(redivivus_server PROPERTIES OUTPUT_NAME redivivus_server LINKER_LANGUAGE CXX
     VERSION 1 SOVERSION 1)
+# A name added to the list re-runs the configure, which writes the export lists from it, and
+# relinks the library with them.
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${D2_SERVER_LIB_SYMBOLS}")
+set_property(TARGET redivivus_server APPEND PROPERTY LINK_DEPENDS "${D2_SERVER_LIB_SYMBOLS}")
 if(APPLE)
     # ld64 searches every archive until nothing more resolves: no group needed.
     target_link_libraries(redivivus_server PRIVATE ${D2_SERVER_LIB_GROUP} ${D2_SERVER_LIB_SYSTEM_LIBS})

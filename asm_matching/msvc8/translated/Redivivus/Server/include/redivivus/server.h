@@ -275,11 +275,11 @@ typedef struct rd_server_config {
      * Windows the library makes it the process's current directory for the data load. */
     const char * data_dir;
 
-    /* Where game clients connect. The engine's listener binds every interface on TCP port
-     * 4000, the port the client expects, and this version cannot move it: listen_address
-     * must be NULL or "0.0.0.0" and listen_port 0 or 4000, anything else is
-     * RD_ERR_UNSUPPORTED. A host that needs another port maps it (a container port, a
-     * forward). The fields are here so a later version can honour them unchanged. */
+    /* Where game clients connect. The engine's listener binds every interface, on TCP
+     * listen_port; 0 is 4000, the port the client expects. listen_address must be NULL or
+     * "0.0.0.0" (the engine binds no single address), anything else is RD_ERR_UNSUPPORTED.
+     * A port already taken shows as no client ever connecting: the engine logs it, the
+     * library cannot tell. */
     const char * listen_address;
     uint16_t listen_port;
 
@@ -294,11 +294,42 @@ typedef struct rd_server_config {
     /* Where the library and the engine report. NULL: lines on stdout. */
     rd_log_fn log;
     void * log_user;
+
+    /* The fields below came after the first release of this version. A host built against
+     * an earlier header passes a smaller struct_size (RD_SERVER_CONFIG_SIZE_V1 at least),
+     * and the library takes the default for every field past it. A library older than the
+     * header ignores them: a host that depends on one checks rd_server_config_size(). */
+
+    /* Connections the engine accepts from one IP address at once (Fog's per-address limit,
+     * which the engine's host sets through D2Net's NET_SetPlayersCount). 0: the engine's own
+     * default for a game server, 1. A positive number: that many. Negative: no limit.
+     * Over the limit the engine closes the new connection without a word, and drops the
+     * client already connected from that address with it; it also bans an address that
+     * reconnects more than 2 * limit + 3 times in 15 seconds (not at all with no limit).
+     * A host whose clients reach it through one address (a proxy, a NAT, a realm edge,
+     * clients on the same machine) sets it negative, or every second client is dropped. */
+    int32_t connections_per_ip;
+
+    /* 1: send the game stream raw: the client is greeted with 0xAF00 instead of 0xAF01, and
+     * every packet goes out as it is, without the Huffman compression and the length
+     * prefix. A stock client reads it (0xAF00 is what puts it in its unframed receive path,
+     * as on a single-player connection). For a realm edge that greets the client itself and
+     * passes the stream through unframed. 0: the Battle.net stream, compressed. */
+    uint32_t raw_stream;
 } rd_server_config;
+
+/* The size of rd_server_config as the first release of RD_SERVER_API_VERSION 1 had it,
+ * through log_user: the smallest struct_size the library accepts. */
+#define RD_SERVER_CONFIG_SIZE_V1 (offsetof(rd_server_config, connections_per_ip))
 
 /* Fills *config with the defaults for this header's version (api_version and struct_size
  * set, everything else zero or NULL). [any thread] */
 RD_SERVER_API void RD_CALL rd_server_config_init(rd_server_config * config);
+
+/* Returns sizeof(rd_server_config) as the library was built: every field that ends at or
+ * before it is honoured. A host built against a newer header compares it with the end of a
+ * field it needs (offsetof + sizeof) before relying on it. [any thread] */
+RD_SERVER_API uint32_t RD_CALL rd_server_config_size(void);
 
 /* Creates the process's server. Copies *config and *realm (strings included); neither
  * needs to outlive the call. Nothing is loaded or opened yet. Fails with RD_ERR_STATE when
