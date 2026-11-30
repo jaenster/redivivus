@@ -37,6 +37,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Client/UI/npcmenu.data.h"
+#include "Source/D2Client/UI/UIWidgetClasses.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -55,10 +56,6 @@ typedef void (__fastcall *pfnItemTransactionCb)(::SGAMEDATA * pGame, D2UnitStrc 
 #ifndef RECON_FPTD_pfnTextScrollComplete
 #define RECON_FPTD_pfnTextScrollComplete
 typedef int (__fastcall *pfnTextScrollComplete)(void * pUserParam, uint32_t nReason, int bDismissed);
-#endif
-#ifndef RECON_FPTD_pfnEHHandlerRoutine
-#define RECON_FPTD_pfnEHHandlerRoutine
-typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
 #ifndef RECON_FPTD_fpListBoxItemActivated
 #define RECON_FPTD_fpListBoxItemActivated
@@ -6791,13 +6788,7 @@ int __stdcall NPCMENU_BuildMercHireMenu() {
     ListBoxWrapperVtable* pListBoxVtbl;
     D2MercForHire* pMercForHire;
     uint16_t* pNullSentinel;
-    void** ppvVar2 = &ExceptionList;
-    int32_t nEHState = -1; // steer-ok: generated form, kept as emitted
-    pfnEHHandlerRoutine pSehHandler = __GSHandlerCheck_EH_6ca09b; // steer-ok: generated form, kept as emitted
-    void* pSehFrame = ExceptionList;
-    ExceptionList = &pSehFrame;
     if (gNpcMenuState.pInteractionDialog) {
-      ExceptionList = &pSehFrame;
       Dialog::FreeDialogStrc(gNpcMenuState.pInteractionDialog);
       gNpcMenuState.pInteractionDialog = 0;
     }
@@ -6810,7 +6801,6 @@ int __stdcall NPCMENU_BuildMercHireMenu() {
       gNpcMenuState.pMercListBox = 0;
       gNpcMenuState.pMercListDialog = 0;
       NPCMENU_OpenInteractionDialog();
-      ExceptionList = pSehFrame;
       return 0;
     }
 
@@ -6831,18 +6821,9 @@ int __stdcall NPCMENU_BuildMercHireMenu() {
     int32_t nMercSeed = 1;
     fpDialogFunc pfnCloseCallback = NPCMENU_MercListDrawCallback;
     Dialog::AddStringData(gNpcMenuState.pMercListDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd48), 0x13b, 0, 0, 1, pfnCloseCallback, nMercSeed);
-    ::ListBoxWrapper* ppListBox = (::ListBoxWrapper*)Storm::Source::SMem::SMemAlloc(sizeof(::ListBoxWrapper), "new", -1, 0);
-    nEHState = 0;
-    if (ppListBox) {
-      gNpcMenuState.pMercListBox = ListBox::ListBoxWrapper::Constructor(ppListBox, (ui::ScreenSizeX - 0x1ea) / 2, ui::WindowSizeY / 2 - 0xa0, 0x1ea, 0x118, 6, 0, 1, (fpListBoxItemActivated)Merc::NPCMENU_ShowMercResurrectDialog, false);
-    } else {
-      gNpcMenuState.pMercListBox = 0;
-    }
-
-    nEHState = -1;
+    gNpcMenuState.pMercListBox = (::ListBoxWrapper*)new ListBoxWrapperClass((ui::ScreenSizeX - 0x1ea) / 2, ui::WindowSizeY / 2 - 0xa0, 0x1ea, 0x118, 6, 0, 1, (fpListBoxItemActivated)Merc::NPCMENU_ShowMercResurrectDialog, false);
     if (!gNpcMenuState.pMercListBox) {
       NPCMENU_MercListDrawCallback();
-      ExceptionList = pSehFrame;
       return 0;
     }
 
@@ -6865,7 +6846,6 @@ int __stdcall NPCMENU_BuildMercHireMenu() {
         nMercSeed = mercHireData.nHp;
         nMercActRolled = mercHireData.nLevel;
         if (!bIsExpansion) {
-          *ppvVar2 = pSehFrame;
           return 0;
         }
 
@@ -6993,7 +6973,6 @@ int __stdcall NPCMENU_BuildMercHireMenu() {
     }
 
     Dialog::DIALOG_SetSelectedLine(gNpcMenuState.pMercListDialog, -1);
-    *ppvVar2 = pSehFrame;
     return 1;
 }
 
@@ -7693,11 +7672,6 @@ void __fastcall UI_HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnit
     ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
     gNpcMenuState.nShopMode = 0;
     return;
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca09b(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
 }
 
 void StaticInit_gNpcMenuConfirmDialogStrings() {

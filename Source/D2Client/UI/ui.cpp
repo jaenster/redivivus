@@ -228,7 +228,6 @@
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/UI/UIWidgetClasses.h"
-#include <new>
 #include "Source/D2Client/Engine.data.h"
 #include "Source/D2Client/Game/Game.data.h"
 #include "Source/D2Client/UI/Button/ButtonWrapper.h"
@@ -261,10 +260,6 @@
 #ifndef RECON_FPTD_fnUnitIterCallback
 #define RECON_FPTD_fnUnitIterCallback
 typedef void (__fastcall *fnUnitIterCallback)(void * pUnit);
-#endif
-#ifndef RECON_FPTD_pfnEHHandlerRoutine
-#define RECON_FPTD_pfnEHHandlerRoutine
-typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
 #ifndef RECON_FPTD_fpSpinnerRepeatAction
 #define RECON_FPTD_fpSpinnerRepeatAction
@@ -4589,16 +4584,10 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
     uint16_t wszPromptText[256];
     int nWordWrapLineCount;
     int pnCurrentGold;
-    UI_ShowGoldTransactionDialog_Slotm14 uSlot14;
     eD2UnitStat eGoldStat;
     eD2UnitStat eGoldStatType;
     uint16_t nStatLayer;
     D2TextLineStrc* pNextWordWrapLine;
-    uint32_t nCleanupStage = -1;
-    pfnEHHandlerRoutine pfnEHHandler = __GSHandlerCheck_EH_6ca05c;
-    void* pPrevExceptionList = ExceptionList;
-    ExceptionList = &pPrevExceptionList;
-    uSlot14.nTransactionTypeSaved = nTransactionType;
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (pPlayer) {
       int nGoldBank;
@@ -4640,7 +4629,6 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
             break;
             default:
               UI_CloseCurrentDialog();
-            ExceptionList = pPrevExceptionList;
             return;
           }
 
@@ -4662,7 +4650,6 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
             nGoldInventory = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), eGoldStatType, nStatLayer);
             nGoldBank += nGoldInventory;
             D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszPromptText, D2Lang::StrTable::strtable::GetLocaleString(wPromptLocaleId), nGoldBank);
-            nTransactionType = uSlot14.nTransactionTypeSaved;
           } else {
             pwszPrompt = D2Lang::StrTable::strtable::GetLocaleString(wPromptLocaleId);
             D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszPromptText, pwszPrompt);
@@ -4674,74 +4661,37 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
             pNextWordWrapLine = pWordWrapLine->pNext;
             D2_FREE_AT(pWordWrapLine->wszLine, ".\\UI\\ui.cpp", 0x1827);
             D2_FREE_AT(pWordWrapLine, ".\\UI\\ui.cpp", 0x1828);
-            nTransactionType = uSlot14.nTransactionTypeSaved;
             pWordWrapLine = pNextWordWrapLine;
           }
 
-          uSlot14.pAllocCtx = Storm::Source::SMem::SMemAlloc(0xc, "new", -1, 0);
-          nCleanupStage = 0;
-          if (uSlot14.pAllocCtx) {
-            gpCurrentDialog = (::SpinnerWrapper*)::new (uSlot14.pAllocCtx) SpinnerWrapperClass(0xdf, 0xdb, 0, (fpSpinnerRepeatAction)UI_GoldDialogScrollCallback);
-          } else {
-            gpCurrentDialog = 0;
-          }
-
-          nCleanupStage = -1;
+          gpCurrentDialog = (::SpinnerWrapper*)new SpinnerWrapperClass(0xdf, 0xdb, 0, (fpSpinnerRepeatAction)UI_GoldDialogScrollCallback);
           Dialog::AllocDialogSub(Dialog::gpDialog, gpCurrentDialog, 0, 0);
-          uSlot14.pAllocCtx = Storm::Source::SMem::SMemAlloc(0xc, "new", -1, 0);
-          nCleanupStage = 1;
-          if (uSlot14.pAllocCtx) {
-            gpDialogDefaultActionCallback = (::EditBoxWrapper*)::new (uSlot14.pAllocCtx) EditBoxWrapperClass(0x102, 0xe4, 100, 1, pnCurrentGold, 10, UI_GoldInputCallback_ReturnZero, 1);
-          } else {
-            gpDialogDefaultActionCallback = 0;
-          }
-
-          nCleanupStage = -1;
+          gpDialogDefaultActionCallback = (::EditBoxWrapper*)new EditBoxWrapperClass(0x102, 0xe4, 100, 1, pnCurrentGold, 10, UI_GoldInputCallback_ReturnZero, 1);
           Dialog::AllocDialogSub(Dialog::gpDialog, gpDialogDefaultActionCallback, 0, 0);
           if (gpDialogDefaultActionCallback) {
             gpDialogDefaultActionCallback->pVtable->SetKeyRepeat(gpDialogDefaultActionCallback, 1);
           }
 
-          uSlot14.pAllocCtx = Storm::Source::SMem::SMemAlloc(0xc, "new", -1, 0);
-          nCleanupStage = 2;
-          if (uSlot14.pAllocCtx) {
-            gpUiGoldTransactionDialog = (::ButtonWrapper*)::new (uSlot14.pAllocCtx) ButtonWrapperClass(0xfa, 0x11f, 0, UI_GoldDialogConfirmCallback);
-          } else {
-            gpUiGoldTransactionDialog = 0;
-          }
-
-          nCleanupStage = -1;
+          gpUiGoldTransactionDialog = (::ButtonWrapper*)new ButtonWrapperClass(0xfa, 0x11f, 0, UI_GoldDialogConfirmCallback);
           Dialog::AllocDialogSub(Dialog::gpDialog, gpUiGoldTransactionDialog, 0, 0);
           gpUiGoldTransactionDialog->pVtable->SetAccelerator(gpUiGoldTransactionDialog, 1);
-          uSlot14.pAllocCtx = Storm::Source::SMem::SMemAlloc(0xc, "new", -1, 0);
-          nCleanupStage = 3;
-          if (uSlot14.pAllocCtx) {
-            gpUiGoldDialogCancelButton = (::ButtonWrapper*)::new (uSlot14.pAllocCtx) ButtonWrapperClass(0x163, 0x11f, 1, UI_ButtonCallback_CloseDialog);
-          } else {
-            gpUiGoldDialogCancelButton = 0;
-          }
-
-          nCleanupStage = -1;
+          gpUiGoldDialogCancelButton = (::ButtonWrapper*)new ButtonWrapperClass(0x163, 0x11f, 1, UI_ButtonCallback_CloseDialog);
           Dialog::AllocDialogSub(Dialog::gpDialog, gpUiGoldDialogCancelButton, 0, 0);
           if (nTransactionType == 2) {
             Trade::CancelTrade();
-            ExceptionList = pPrevExceptionList;
             return;
           }
           if ((nTransactionType == 3 || nTransactionType == 7 || nTransactionType == 6) && gpDialogDefaultActionCallback) {
             gpDialogDefaultActionCallback->pVtable->SetNumber(gpDialogDefaultActionCallback, pnCurrentGold);
-            ExceptionList = pPrevExceptionList;
             return;
           }
         }
 
-        ExceptionList = pPrevExceptionList;
         return;
       }
     }
 
     UI_CloseCurrentDialog();
-    ExceptionList = pPrevExceptionList;
 }
 
 int Unreferenced_00454570() {
@@ -8839,11 +8789,6 @@ void __fastcall UI_OpenHoradricCubeWithNpcInteraction(int nNpcShopTab) {
     UseItem::nHoradricCubeUIState = 1;
     gnNpcShopSecondActiveTab = nNpcShopTab;
     UI_ShowHoradricCubeTransmuteDialog();
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca05c(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
 }
 
 void StaticInit_6caa10() {

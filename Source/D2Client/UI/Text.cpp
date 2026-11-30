@@ -46,6 +46,7 @@
 #if !defined(_WIN32) && D2_MAC_CARBON
 #include "Source/MacSpecific/Source/MacShell/MacShell.h"
 #endif
+#include "Source/D2Client/UI/UIWidgetClasses.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -75,10 +76,6 @@ typedef int (__fastcall *pfnTextScrollComplete)(void * pUserParam, uint32_t nRea
 #ifndef RECON_FPTD_fpDialogFunc
 #define RECON_FPTD_fpDialogFunc
 typedef int (__stdcall *fpDialogFunc)();
-#endif
-#ifndef RECON_FPTD_pfnEHHandlerRoutine
-#define RECON_FPTD_pfnEHHandlerRoutine
-typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
 #ifndef RECON_FPTD_fnUnitIterCallback
 #define RECON_FPTD_fnUnitIterCallback
@@ -6307,37 +6304,18 @@ int __stdcall TEXT_CloseMessageLogDialog() {
 
 // 1.14d mac: 000f36c3
 void __stdcall TEXT_OpenMessageLogDialog() {
-    fpDialogFunc pfnCloseCallback;
-    int32_t nEntryIdx;
-    uint32_t nSehTryLevel = -1; // steer-ok: generated form, kept as emitted
-    pfnEHHandlerRoutine puStack12 = __GSHandlerCheck_EH_6ca07b; // steer-ok: generated form, kept as emitted
-    void* pSavedExceptionList = ExceptionList;
     if (!Dialog::DialogHandle) {
-      ::ListBoxWrapper* pLogListAlloc;
-      ExceptionList = &pSavedExceptionList;
       Dialog::DialogHandle = Dialog::AllocDialogStrc(5, 0x1e, TEXT_CloseMessageLogDialog, nullptr, 0, 0, 0, ui::ScreenSizeX - 0x14, Inv::ScreenSizeY - 0x82, 0, 0);
       Dialog::DIALOG_SetHighlightStyle(Dialog::DialogHandle, 1);
       Dialog::AddStringData(Dialog::DialogHandle, D2Lang::StrTable::strtable::GetLocaleString(0xfc3), 0x15, 0, 4, 1, 0, 0);
-      nEntryIdx = 1;
-      pfnCloseCallback = TEXT_CloseMessageLogDialog;
-      Dialog::AddStringData(Dialog::DialogHandle, D2Lang::StrTable::strtable::GetLocaleString(0x1030), Inv::ScreenSizeY - 0xa5, 0, 0, 1, pfnCloseCallback, nEntryIdx);
-      pLogListAlloc = (::ListBoxWrapper*)Storm::Source::SMem::SMemAlloc(sizeof(::ListBoxWrapper), "new", -1, 0);
-      nSehTryLevel = 0;
-      if (pLogListAlloc) {
-        gpTextMessageLogHead = ListBox::ListBoxWrapper::Constructor(pLogListAlloc, 5, 0x41, ui::ScreenSizeX - 0x14, Inv::ScreenSizeY - 200, 2, 0, 0xd, nullptr, true);
-      } else {
-        gpTextMessageLogHead = 0;
-      }
-
-      nSehTryLevel = -1;
+      Dialog::AddStringData(Dialog::DialogHandle, D2Lang::StrTable::strtable::GetLocaleString(0x1030), Inv::ScreenSizeY - 0xa5, 0, 0, 1, TEXT_CloseMessageLogDialog, 1);
+      gpTextMessageLogHead = (::ListBoxWrapper*)new ListBoxWrapperClass(5, 0x41, ui::ScreenSizeX - 0x14, Inv::ScreenSizeY - 200, 2, 0, 0xd, nullptr, true);
       if (gpTextMessageLogHead) {
         Dialog::AllocDialogSub(Dialog::DialogHandle, gpTextMessageLogHead, 0x19, 0x1e);
         TEXT_DrawAllMessageLog();
         Dialog::DIALOG_SetSelectedLine(Dialog::DialogHandle, -1);
       }
     }
-
-    ExceptionList = pSavedExceptionList;
 }
 
 void __stdcall TEXT_DestroyMessageLogDialog() {
@@ -7407,11 +7385,6 @@ void __stdcall INPUT_TextKeyFilter(D2UIMouseMsgStrc * pMsg) {
     }
 
     INPUT_TextKeyHandler(pMsg);
-}
-
-// compiler-generated C++ EH handler; its frame is never registered with the OS
-_EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca07b(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext) {
-    return ExceptionContinueSearch;
 }
 
 void StaticInit_gnTextBoxExclusionX() {
