@@ -9,6 +9,18 @@
 
 #include "Source/D2Headers/d2_platform.h"
 
+// dsound.h's buffer description, for the callers outside D2Sound (Storm's SFileDdaBeginEx).
+#ifndef D2_DEFINED_DSBUFFERDESC
+#define D2_DEFINED_DSBUFFERDESC
+struct DSBUFFERDESC {
+    /* 0x00 */ DWORD dwSize;
+    /* 0x04 */ DWORD dwFlags;
+    /* 0x08 */ DWORD dwBufferBytes;
+    /* 0x0C */ DWORD dwReserved;
+    /* 0x10 */ WAVEFORMATEX * lpwfxFormat;
+};
+#endif // D2_DEFINED_DSBUFFERDESC
+
 #ifndef D2_DEFINED_IDirectSound
 #define D2_DEFINED_IDirectSound
 #define D2_DEFINED_IDirectSoundVtbl

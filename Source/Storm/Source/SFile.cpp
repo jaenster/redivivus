@@ -3,7 +3,6 @@
 #include "Source/D2Sound/DSoundInterfaces.h"
 #include "Source/Storm/Source/SFile.h"
 #include "Source/D2Sound/Src/D2SoundSmp.h"
-#include "Source/D2Sound/Sound.h"
 #include "Source/Storm/3rdparty/PKWARE/explode.h"
 #include "Source/Storm/D2ArchiveStrc.h"
 #include "Source/Storm/D2MPQFileStrc.h"

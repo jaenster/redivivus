@@ -7217,7 +7217,7 @@ BOOL __stdcall UIMENU_ShowTermsOfService() {
     UIMENU_BackgroundAndExpansionText();
     FORMS_CreateAnyFormFromListExEx(0x4d);
     ::D2WinTextBox* pCtlTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListExEx(0x4e);
-    HANDLE hFile = Fog::Source::SFile::thunk_CreateFileA(szTosFileName, GENERIC_READ, 0, nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+    HANDLE hFile = Fog::Source::SFile::thunk_CreateFileA(szTosFileName, 0x80000000, 0, nullptr, 3, 0x8000000, nullptr);
     if (hFile == INVALID_HANDLE_VALUE) {
       uint16_t* pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
       MAINMENU_ShowPopupDialog(pwszMessage, UIMENU_MainMenu, 1);
