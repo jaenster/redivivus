@@ -116,7 +116,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2NpcMenuStateStrc {
     /* 0x158 */ uint32_t nDialogY;
     /* 0x15C */ uint32_t nDialogWidth;
 }; D2_PACKED_END
-static_assert(sizeof(D2NpcMenuStateStrc) == 0x160, "D2NpcMenuStateStrc is 0x160 bytes");
+static_assert(sizeof(void*) != 4 || sizeof(D2NpcMenuStateStrc) == 0x160, "D2NpcMenuStateStrc is 0x160 bytes in the 32-bit build");
 
 namespace D2Client::UI::npcmenu {
 extern short nMercNameId;
