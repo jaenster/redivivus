@@ -22,8 +22,9 @@
 // The blocks come from Storm: its header's inline operator new allocates with the "new" tag. The
 // widgets get it as a class member here, so `new` of a widget allocates the same way in every build;
 // the operator delete that frees the block when a constructor throws stays the global one, which in
-// the original is Storm's (004053f0).
-struct UIWidgetBase {
+// the original is Storm's (004053f0). Packed like the packed widgets that derive from it, so GCC
+// does not round their size up to the base's alignment.
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct UIWidgetBase {
     UIWidgetVtable* pVtable;
     int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);
 
@@ -32,7 +33,7 @@ struct UIWidgetBase {
     static void* operator new(size_t nSize) {
       return Storm::Source::SMem::SMemAlloc(nSize, "new", -1, 0);
     }
-};
+}; __pragma(pack(pop)) D2_PACKED_END
 
 // ButtonImplementation: same layout as ::ButtonImplementation.
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct ButtonImplementationClass : UIWidgetBase {
