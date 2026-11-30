@@ -1086,7 +1086,7 @@ int __fastcall LoadPlayerIntro(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, shor
 
 // Deserializes the long-form stat bitstream from a character save buffer into a unit's stat list. Expects a 0x6667 magic header at *ppReadPos. Reads 9-bit stat IDs followed by optional sub-index (csvparam bits) and value (csvbits wide, signed or unsigned per ITEMSTATCOSTFLAG_CSVSIGNED) until stat ID >= 0x1FE (terminator). Applies each stat via STATLIST_SetUnitStat. Advances *ppReadPos past the stream on success; returns 0 on success, 0x12 on bad header or invalid stat.
 // 1.14d mac: 0020c65c
-static int __fastcall ReadStatsLong(D2UnitStrc * pUnit, short * * ppReadPos, short * pEndBuf, uint32_t nFileVersion) {
+int __fastcall ReadStatsLong(::SGAMEDATA * pGame, D2UnitStrc * pUnit, short * * ppReadPos, short * pEndBuf, uint32_t nFileVersion) {
     int32_t nSubIndexRaw;
     int32_t nBitStreamLen;
     uint32_t nStatSubIndex;
@@ -1152,7 +1152,7 @@ int __fastcall ReadStats(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, short * * 
     int32_t nValue;
     if (nFormat > 0x5e) {
       int nResult;
-      nResult = ReadStatsLong(pUnit, ppReadPos, pEndBuf, nFormat);
+      nResult = ReadStatsLong(pGameStrc, pUnit, ppReadPos, pEndBuf, nFormat);
       return nResult;
     }
 
