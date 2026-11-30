@@ -1470,7 +1470,7 @@ int __fastcall SetCombatStateAndApproachTarget(::SGAMEDATA * pGame, D2UnitStrc *
 
 // Makes a monster cast eSkill at a randomly-offset world position within nRange tiles of its current position. Uses the unit's own seed (LCG step) to pick independent X and Y offsets in [-nRange, +nRange], then calls SERVER_UNIT_CastSkill with targetGUID=0 (ground-targeted). Handles static-path objects and dynamic-path units for position resolution.
 // 1.14d mac: 001a3f77
-void __fastcall MONSTERAI_CastSkillAtRandomOffset(D2UnitStrc * pUnit, int32_t nRange, eD2Skills eSkill, char nSkillMode) {
+void __fastcall MONSTERAI_CastSkillAtRandomOffset(D2UnitStrc * pUnit, int32_t nRange, eD2Skills eSkill, int32_t nSkillMode) {
     uint32_t nRandom;
     int nPos;
     eD2UnitType eUnitType = pUnit->eUnitType;
