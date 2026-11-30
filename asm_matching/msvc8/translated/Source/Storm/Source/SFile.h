@@ -141,7 +141,6 @@ typedef int (__stdcall *pfnSFileReadError)(void * pnBytesRead, uint32_t dwLastEr
 #endif
 
 struct IDirectSoundBuffer;
-struct IDirectSoundBufferVtbl;
 
 // Data types
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
@@ -223,37 +222,29 @@ struct D2StormCryptApiStrc {
 #ifndef D2_DEFINED_IDirectSoundBuffer
 #define D2_DEFINED_IDirectSoundBuffer
 struct IDirectSoundBuffer {
-    /* 0x00 */ struct IDirectSoundBufferVtbl * lpVtbl;
+    /* 0x00 */ virtual HRESULT __stdcall QueryInterface(GUID *, void * *) = 0;
+    /* 0x04 */ virtual ULONG __stdcall AddRef() = 0;
+    /* 0x08 */ virtual ULONG __stdcall Release() = 0;
+    /* 0x0C */ virtual HRESULT __stdcall GetCaps(void *) = 0;
+    /* 0x10 */ virtual HRESULT __stdcall GetCurrentPosition(DWORD *, DWORD *) = 0;
+    /* 0x14 */ virtual HRESULT __stdcall GetFormat() = 0; // signature not recovered
+    /* 0x18 */ virtual HRESULT __stdcall GetVolume(LONG *) = 0;
+    /* 0x1C */ virtual HRESULT __stdcall GetPan(LONG *) = 0;
+    /* 0x20 */ virtual HRESULT __stdcall GetFrequency() = 0; // signature not recovered
+    /* 0x24 */ virtual HRESULT __stdcall GetStatus(DWORD *) = 0;
+    /* 0x28 */ virtual HRESULT __stdcall Initialize() = 0; // signature not recovered
+    /* 0x2C */ virtual HRESULT __stdcall Lock(DWORD, DWORD, void * *, DWORD *, void * *, DWORD *, DWORD) = 0;
+    /* 0x30 */ virtual HRESULT __stdcall Play(DWORD, DWORD, DWORD) = 0;
+    /* 0x34 */ virtual HRESULT __stdcall SetCurrentPosition(DWORD) = 0;
+    /* 0x38 */ virtual HRESULT __stdcall SetFormat(void *) = 0;
+    /* 0x3C */ virtual HRESULT __stdcall SetVolume(LONG) = 0;
+    /* 0x40 */ virtual HRESULT __stdcall SetPan(LONG) = 0;
+    /* 0x44 */ virtual HRESULT __stdcall SetFrequency() = 0; // signature not recovered
+    /* 0x48 */ virtual HRESULT __stdcall Stop() = 0;
+    /* 0x4C */ virtual HRESULT __stdcall Unlock(void *, DWORD, void *, DWORD) = 0;
+    /* 0x50 */ virtual HRESULT __stdcall Restore() = 0;
 };
-
 #endif // D2_DEFINED_IDirectSoundBuffer
-#ifndef D2_DEFINED_IDirectSoundBufferVtbl
-#define D2_DEFINED_IDirectSoundBufferVtbl
-struct IDirectSoundBufferVtbl {
-    /* 0x00 */ HRESULT (__stdcall *QueryInterface)(void *, GUID *, void * *);
-    /* 0x04 */ ULONG (__stdcall *AddRef)(void *);
-    /* 0x08 */ ULONG (__stdcall *Release)(void *);
-    /* 0x0C */ HRESULT (__stdcall *GetCaps)(void *, void *);
-    /* 0x10 */ HRESULT (__stdcall *GetCurrentPosition)(void *, DWORD *, DWORD *);
-    /* 0x14 */ void * GetFormat;
-    /* 0x18 */ HRESULT (__stdcall *GetVolume)(void *, LONG *);
-    /* 0x1C */ HRESULT (__stdcall *GetPan)(void *, LONG *);
-    /* 0x20 */ void * GetFrequency;
-    /* 0x24 */ HRESULT (__stdcall *GetStatus)(void *, DWORD *);
-    /* 0x28 */ void * Initialize;
-    /* 0x2C */ HRESULT (__stdcall *Lock)(void *, DWORD, DWORD, void * *, DWORD *, void * *, DWORD *, DWORD);
-    /* 0x30 */ HRESULT (__stdcall *Play)(void *, DWORD, DWORD, DWORD);
-    /* 0x34 */ HRESULT (__stdcall *SetCurrentPosition)(void *, DWORD);
-    /* 0x38 */ HRESULT (__stdcall *SetFormat)(void *, void *);
-    /* 0x3C */ HRESULT (__stdcall *SetVolume)(void *, LONG);
-    /* 0x40 */ HRESULT (__stdcall *SetPan)(void *, LONG);
-    /* 0x44 */ void * SetFrequency;
-    /* 0x48 */ HRESULT (__stdcall *Stop)(void *);
-    /* 0x4C */ HRESULT (__stdcall *Unlock)(void *, void *, DWORD, void *, DWORD);
-    /* 0x50 */ HRESULT (__stdcall *Restore)(void *);
-};
-
-#endif // D2_DEFINED_IDirectSoundBufferVtbl
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 union SFILE_CheckAudioStreams_Slotmc {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }

@@ -393,7 +393,7 @@ static BOOL InternalOpenWindow(int32_t nResolutionMode) {
       ddSprite::RENDERER_DDRAW_SetHorizontalBounds(nResolutionMode);
       gnDDrawDisplayModeIndex = gdwDirectDrawPaletteSizes[nResolutionMode];
       gnDDrawSurfaceWidth = gdwDirectDrawSurfaceWidths[nResolutionMode];
-      HVar1 = pWindowHandleBuffer->lpVtbl->SetCooperativeLevel(pWindowHandleBuffer, gnGlideWindowHandle, 0x11);
+      HVar1 = pWindowHandleBuffer->SetCooperativeLevel(gnGlideWindowHandle, 0x11);
       if (HVar1 && HVar1 != -0x7789fdbb) {
         DirectDrawErrorHandler("SetCooperativeLevel failed!", HVar1);
         return 0;
@@ -403,7 +403,7 @@ static BOOL InternalOpenWindow(int32_t nResolutionMode) {
         exit(-1);
       }
 
-      nLine = pWindowHandleBuffer->lpVtbl->SetDisplayMode(pWindowHandleBuffer, gnDDrawDisplayModeIndex, gnDDrawSurfaceWidth, 8);
+      nLine = pWindowHandleBuffer->SetDisplayMode(gnDDrawDisplayModeIndex, gnDDrawSurfaceWidth, 8);
       if (nLine) {
         szErrorMsg = "SetDisplayMode failed!";
         goto report_ddraw_failure;
@@ -414,19 +414,19 @@ static BOOL InternalOpenWindow(int32_t nResolutionMode) {
       ddSurfDesc.dwFlags = 0x21;
       ddSurfDesc.ddsCaps = 0x4218;
       gnDDrawFlipState = ddSurfDesc.dwBackBufferCount = 2;
-      if (pWindowHandleBuffer->lpVtbl->CreateSurface(pWindowHandleBuffer, &ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr)) {
+      if (pWindowHandleBuffer->CreateSurface(&ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr)) {
         memset(&ddSurfDesc, 0, sizeof(ddSurfDesc));
         ddSurfDesc.dwSize = sizeof(ddSurfDesc);
         ddSurfDesc.dwFlags = 0x21;
         ddSurfDesc.ddsCaps = 0x4218;
         gnDDrawFlipState = ddSurfDesc.dwBackBufferCount = 1;
-        if (pWindowHandleBuffer->lpVtbl->CreateSurface(pWindowHandleBuffer, &ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr)) {
+        if (pWindowHandleBuffer->CreateSurface(&ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr)) {
           memset(&ddSurfDesc, 0, sizeof(ddSurfDesc));
           ddSurfDesc.dwSize = sizeof(ddSurfDesc);
           ddSurfDesc.dwFlags = 1;
           ddSurfDesc.ddsCaps = 0x4200;
           gnDDrawFlipState = 0;
-          nLine = pWindowHandleBuffer->lpVtbl->CreateSurface(pWindowHandleBuffer, &ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr);
+          nLine = pWindowHandleBuffer->CreateSurface(&ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr);
           if (nLine) {
             szErrorMsg = "CreateSurface (primary single buffered) failed!";
             goto report_ddraw_failure;
@@ -436,7 +436,7 @@ static BOOL InternalOpenWindow(int32_t nResolutionMode) {
 
       if (gnDDrawFlipState) {
         dwDDSCapsBackBuffer = 4;
-        nLine = gpDDrawPrimarySurface->lpVtbl->GetAttachedSurface(gpDDrawPrimarySurface, (DDSCAPS*)&dwDDSCapsBackBuffer, &gpDDrawBackBuffer);
+        nLine = gpDDrawPrimarySurface->GetAttachedSurface((DDSCAPS*)&dwDDSCapsBackBuffer, &gpDDrawBackBuffer);
         if (nLine) {
           szErrorMsg = "GetAttachedSurface (backbuffer) failed!";
           goto report_ddraw_failure;
@@ -445,7 +445,7 @@ static BOOL InternalOpenWindow(int32_t nResolutionMode) {
 
       memset(&ddSurfDesc, 0, sizeof(ddSurfDesc));
       ddSurfDesc.dwSize = sizeof(ddSurfDesc);
-      nLine = gpDDrawPrimarySurface->lpVtbl->GetSurfaceDesc(gpDDrawPrimarySurface, &ddSurfDesc);
+      nLine = gpDDrawPrimarySurface->GetSurfaceDesc(&ddSurfDesc);
       if (nLine) {
         szErrorMsg = "GetSurfaceDesc (primary) failed!";
         goto report_ddraw_failure;
@@ -453,13 +453,13 @@ static BOOL InternalOpenWindow(int32_t nResolutionMode) {
 
       ddSurfDesc.dwFlags = 7;
       ddSurfDesc.ddsCaps = 0x840;
-      nLine = pWindowHandleBuffer->lpVtbl->CreateSurface(pWindowHandleBuffer, &ddSurfDesc, (void**)&pDirectDrawSurface, nullptr);
+      nLine = pWindowHandleBuffer->CreateSurface(&ddSurfDesc, (void**)&pDirectDrawSurface, nullptr);
       if (nLine) {
         szErrorMsg = "CreateSurface (render) failed!";
         goto report_ddraw_failure;
       }
 
-      nLine = gpDDrawPrimarySurface->lpVtbl->SetPalette(gpDDrawPrimarySurface, pDirectDrawPalette);
+      nLine = gpDDrawPrimarySurface->SetPalette(pDirectDrawPalette);
       if (nLine) {
         szErrorMsg = "SetPalette failed!";
         goto report_ddraw_failure;
@@ -497,7 +497,7 @@ BOOL __stdcall InternalCutsceneWindow() {
       }
     }
 
-    nLine = pWindowHandleBuffer->lpVtbl->SetDisplayMode(pWindowHandleBuffer, 0x280, 0x1e0, nBitDepth);
+    nLine = pWindowHandleBuffer->SetDisplayMode(0x280, 0x1e0, nBitDepth);
     if (nLine) {
       szErrorMsg = "SetDisplayMode failed!";
       goto fail;
@@ -507,7 +507,7 @@ BOOL __stdcall InternalCutsceneWindow() {
       DDSURFACEDESC ddSurfDesc = { sizeof(DDSURFACEDESC) };
       ddSurfDesc.dwFlags = 1;
       ddSurfDesc.ddsCaps = 0x4200;
-      nLine = pWindowHandleBuffer->lpVtbl->CreateSurface(pWindowHandleBuffer, &ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr);
+      nLine = pWindowHandleBuffer->CreateSurface(&ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr);
     }
 
     if (nLine) {
@@ -525,14 +525,14 @@ fail:
 
 BOOL __fastcall CreateWindow(HWND hWnd, int32_t nResolutionMode) {
     gnGlideWindowHandle = hWnd;
-    HRESULT nHResult = pWindowHandleBuffer->lpVtbl->SetCooperativeLevel(pWindowHandleBuffer, hWnd, 0x11);
+    HRESULT nHResult = pWindowHandleBuffer->SetCooperativeLevel(hWnd, 0x11);
     if (nHResult) {
       DirectDrawErrorHandler("SetCooperativeLevel failed!", nHResult);
       return 0;
     }
 
     memset(gaDirectDrawDitherPaletteRemap, 0, sizeof(gaDirectDrawDitherPaletteRemap));
-    nHResult = pWindowHandleBuffer->lpVtbl->CreatePalette(pWindowHandleBuffer, 4, (PALETTEENTRY*)gaDirectDrawDitherPaletteRemap, &pDirectDrawPalette, nullptr);
+    nHResult = pWindowHandleBuffer->CreatePalette(4, (PALETTEENTRY*)gaDirectDrawDitherPaletteRemap, &pDirectDrawPalette, nullptr);
     if (nHResult) {
       DirectDrawErrorHandler("CreatePalette failed!", nHResult);
       return 0;
@@ -557,7 +557,7 @@ void __fastcall PlayCutScene(char * szFile, int32_t nResolutionMode, void * fpFr
       exit(-1);
     }
 
-    HRESULT nErrorCode = gpDDrawPrimarySurface->lpVtbl->Blt(gpDDrawPrimarySurface, nullptr, nullptr, nullptr, 0x400, &ddBltFx);
+    HRESULT nErrorCode = gpDDrawPrimarySurface->Blt(nullptr, nullptr, nullptr, 0x400, &ddBltFx);
     if (nErrorCode) {
       DirectDrawErrorHandler("Cutscene clearing blit failed!", nErrorCode);
       return;
@@ -581,7 +581,7 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
     DirectDraw::ClearScreen(1);
     ddSurfDescSize.dwSize = sizeof(ddSurfDescSize);
     memset(&ddSurfDescSize.dwFlags, 0, sizeof(ddSurfDescSize) - sizeof(ddSurfDescSize.dwSize));
-    HRESULT nErrorCode = pDirectDrawSurface->lpVtbl->Lock(pDirectDrawSurface, nullptr, &ddSurfDescSize, 0x21, (HANDLE)0x0);
+    HRESULT nErrorCode = pDirectDrawSurface->Lock(nullptr, &ddSurfDescSize, 0x21, (HANDLE)0x0);
     if (nErrorCode) {
       DirectDrawErrorHandler("Lock failed!", nErrorCode);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&RENDERER_SelectedRendererCore->sLock);
@@ -595,7 +595,7 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
 }
 
 BOOL __fastcall EndScene1() {
-    HRESULT nHResult = pDirectDrawSurface->lpVtbl->Unlock(pDirectDrawSurface, (LPVOID)0x0);
+    HRESULT nHResult = pDirectDrawSurface->Unlock((LPVOID)0x0);
     if (nHResult) {
       DirectDrawErrorHandler("Unlock failed!", nHResult);
       return 0;
@@ -620,21 +620,21 @@ BOOL __fastcall EndScene2() {
         rcSrc.top = 0;
         rcSrc.right = RENDERER_nWindowWidth;
         rcSrc.bottom = RENDERER_nWindowHeight;
-        const int32_t nHResult = gpDDrawBackBuffer->lpVtbl->BltFast(gpDDrawBackBuffer, 0, 0, pDirectDrawSurface, &rcSrc, 0x10);
+        const int32_t nHResult = gpDDrawBackBuffer->BltFast(0, 0, pDirectDrawSurface, &rcSrc, 0x10);
         if (nHResult) {
           DirectDrawErrorHandler("BltFast failed!", nHResult);
           return 0;
         }
       }
 
-      gpDDrawPrimarySurface->lpVtbl->Flip(gpDDrawPrimarySurface, nullptr, 1);
+      gpDDrawPrimarySurface->Flip(nullptr, 1);
     } else if (pDirectDrawSurface) {
       RECT rcSrc;
       rcSrc.left = 0;
       rcSrc.top = 0;
       rcSrc.right = RENDERER_nWindowWidth;
       rcSrc.bottom = RENDERER_nWindowHeight;
-      const int32_t nHResult = gpDDrawPrimarySurface->lpVtbl->BltFast(gpDDrawPrimarySurface, 0, 0, pDirectDrawSurface, &rcSrc, 0x10);
+      const int32_t nHResult = gpDDrawPrimarySurface->BltFast(0, 0, pDirectDrawSurface, &rcSrc, 0x10);
       if (nHResult) {
         DirectDrawErrorHandler("BltFast failed!", nHResult);
         return 0;
@@ -643,7 +643,7 @@ BOOL __fastcall EndScene2() {
 
     if (gnDDrawPaletteSize && pDirectDrawPalette) {
       gnDDrawPaletteSize = 0;
-      const HRESULT nErrorCode = pDirectDrawPalette->lpVtbl->SetEntries(pDirectDrawPalette, 0, 1, 0xff, (PALETTEENTRY*)((char*)&gaDirectDrawDitherPaletteRemap + 4));
+      const HRESULT nErrorCode = pDirectDrawPalette->SetEntries(0, 1, 0xff, (PALETTEENTRY*)((char*)&gaDirectDrawDitherPaletteRemap + 4));
       if (nErrorCode) {
         DirectDrawErrorHandler("SetEntries failed!", nErrorCode);
         return 0;
@@ -661,7 +661,7 @@ BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
       return 0;
     }
 
-    HRESULT nHResult = gpDDrawBackBuffer->lpVtbl->Lock(gpDDrawBackBuffer, nullptr, &ddSurfDescSize, 0x11, (HANDLE)0x0);
+    HRESULT nHResult = gpDDrawBackBuffer->Lock(nullptr, &ddSurfDescSize, 0x11, (HANDLE)0x0);
     if (nHResult) {
       DirectDrawErrorHandler("Lock failed!", nHResult);
       return 0;
@@ -683,7 +683,7 @@ BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
       pSrcRow += ddSurfDescSize.lPitch;
     }
 
-    nHResult = gpDDrawBackBuffer->lpVtbl->Unlock(gpDDrawBackBuffer, (LPVOID)0x0);
+    nHResult = gpDDrawBackBuffer->Unlock((LPVOID)0x0);
     if (nHResult) {
       DirectDrawErrorHandler("Unlock failed!", nHResult);
       return 0;
@@ -705,15 +705,15 @@ void __stdcall InternalReleaseWindow() {
     } while (nFlushCount);
 
     if (pDirectDrawSurface) {
-      pDirectDrawSurface->lpVtbl->Release(pDirectDrawSurface);
+      pDirectDrawSurface->Release();
       pDirectDrawSurface = 0;
     }
     if (gpDDrawBackBuffer) {
-      gpDDrawBackBuffer->lpVtbl->Release(gpDDrawBackBuffer);
+      gpDDrawBackBuffer->Release();
       gpDDrawBackBuffer = 0;
     }
     if (gpDDrawPrimarySurface) {
-      gpDDrawPrimarySurface->lpVtbl->Release(gpDDrawPrimarySurface);
+      gpDDrawPrimarySurface->Release();
       gpDDrawPrimarySurface = 0;
     }
 
@@ -735,7 +735,7 @@ BOOL __stdcall BeginCutScene() {
 BOOL __stdcall RENDERER_DDRAW_DestroyWindow() {
     InternalReleaseWindow();
     if (pDirectDrawPalette) {
-      pDirectDrawPalette->lpVtbl->Release(pDirectDrawPalette);
+      pDirectDrawPalette->Release();
       pDirectDrawPalette = 0;
     }
 
@@ -762,7 +762,7 @@ BOOL Release() {
     if (gnDDrawSurfaceHeight) {
       InternalReleaseWindow();
       if (pDirectDrawPalette) {
-        pDirectDrawPalette->lpVtbl->Release(pDirectDrawPalette);
+        pDirectDrawPalette->Release();
         pDirectDrawPalette = 0;
       }
 
@@ -772,7 +772,7 @@ BOOL Release() {
         gpDDrawComObject = 0;
       }
       if (pWindowHandleBuffer) {
-        pWindowHandleBuffer->lpVtbl->Release((IDirectDraw*)pWindowHandleBuffer);
+        pWindowHandleBuffer->Release();
         pWindowHandleBuffer = 0;
       }
       if (RENDERER_SelectedRendererCore) {
@@ -799,7 +799,7 @@ void __fastcall EndCutScene(HWND hWnd, int32_t nResolutionMode, int32_t nWindowS
       gnRenderState = 1;
       InternalReleaseWindow();
       if (pDirectDrawPalette) {
-        pDirectDrawPalette->lpVtbl->Release(pDirectDrawPalette);
+        pDirectDrawPalette->Release();
         pDirectDrawPalette = 0;
       }
       gnGlideWindowHandle = (HWND)0x0;
@@ -1329,7 +1329,7 @@ void __fastcall ClearScreen(BOOL bPartial) {
       return;
     }
 
-    HRESULT nDDrawResult = pDirectDrawSurface->lpVtbl->Blt(pDirectDrawSurface, nullptr, nullptr, nullptr, 0x400, &ddBltFx);
+    HRESULT nDDrawResult = pDirectDrawSurface->Blt(nullptr, nullptr, nullptr, 0x400, &ddBltFx);
     if (!nDDrawResult) {
       return;
     }
@@ -1634,10 +1634,10 @@ void __stdcall BINK_RenderVideoFrame() {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     nDDSurfDescSize.dwSize = sizeof(nDDSurfDescSize);
     memset(&nDDSurfDescSize.dwFlags, 0, sizeof(nDDSurfDescSize) - sizeof(nDDSurfDescSize.dwSize));
-    HRESULT hLockResult = gpDDrawPrimarySurface->lpVtbl->Lock(gpDDrawPrimarySurface, nullptr, &nDDSurfDescSize, 0x21, (HANDLE)0x0);
+    HRESULT hLockResult = gpDDrawPrimarySurface->Lock(nullptr, &nDDSurfDescSize, 0x21, (HANDLE)0x0);
     if (!hLockResult) {
       BinkCopyToBuffer(gpBinkVideoDirectDraw, nDDSurfDescSize.lpSurface, nDDSurfDescSize.lPitch, gpBinkVideoDirectDraw->Height, gnBinkDDrawXOffset, gnBinkDDrawYOffset, gnBinkDDrawSurfaceType);
-      gpDDrawPrimarySurface->lpVtbl->Unlock(gpDDrawPrimarySurface, (LPVOID)0x0);
+      gpDDrawPrimarySurface->Unlock((LPVOID)0x0);
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&RENDERER_SelectedRendererCore->sLock);
