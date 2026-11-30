@@ -418,6 +418,7 @@
 #include "Source/D2Game/Monster/D2MonsterRegionStrc.h"
 #include "Source/D2Game/Monster/Monster.h"
 #include "Source/D2Game/Monster/MonsterAI.h"
+#include "Source/D2Game/Monster/MonsterAI.inline.h"
 #include "Source/D2Game/Monster/MonsterMode.h"
 #include "Source/D2Game/Monster/MonsterMsg.h"
 #include "Source/D2Game/Monster/MonsterRegion.h"

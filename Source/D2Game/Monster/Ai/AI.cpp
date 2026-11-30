@@ -4786,62 +4786,49 @@ void __fastcall AI_Fn1_Tentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
 // Combat AI tick for the Tentacle Head monster (Act 3). Manages a 3-phase attack cycle via dwArg1/dwArg2: phase 0 casts Skill1 (tentacle strike) immediately then enters cooldown; phase 1 waits for cooldown then casts Skill2 (self-buff/anchor) if target is in range or combat engaged; phase 2 re-casts Skill1 after a longer cooldown when target is out of range or a random retreat roll fires. Falls through to CalledOnEndAiFunction1/PlanNextAiMove when neither skill applies.
 // 1.14d mac: 00298ce0
 void __fastcall AI_Fn1_TentacleHead(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    int32_t nRestartDelay;
-    int bInCombat;
-    bInCombat = pAiParam->bEngagedInCombat;
-    int32_t nDistance;
-    nDistance = pAiParam->nDistanceToTarget;
-    D2MonStatsTxt* pMonStats;
-    pMonStats = pAiParam->pMonStats;
-    D2UnitStrc* pFoundTarget;
-    pFoundTarget = pAiParam->pTarget;
-    D2AiGeneralStrc* pAiGeneral;
-    pAiGeneral = pAiParam->pMonsterAiGeneral;
-    short int nSkill1Id;
-    nSkill1Id = pMonStats->aSkill[0];
-    if (nSkill1Id >= 0) {
-      uint32_t uRandResult;
-      if (!pAiGeneral->dwArg2) {
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)nSkill1Id, pFoundTarget, 0, 0);
-        nRestartDelay = 8;
-        arm_second_skill_timer:
-        RestartAiThink(pGame, pUnit, nRestartDelay);
-        pAiGeneral->dwArg1 = pMonStats->aip[2][pGame->nDifficulty] * 0x19 + pGame->dwGameFrame;
+    int32_t nDistance = pAiParam->nDistanceToTarget;
+    const BOOL bInCombat = pAiParam->bEngagedInCombat;
+    D2UnitStrc* pTarget = pAiParam->pTarget;
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    if (pMonStats->aSkill[0] >= 0 && !pAiGeneral->dwArg2) {
+      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pTarget, 0, 0);
+      RestartAiThink(pGame, pUnit, 8);
+      pAiGeneral->dwArg1 = pGame->dwGameFrame + 25 * pMonStats->aip[2][pGame->nDifficulty];
+      pAiGeneral->dwArg2 = 1;
+      return;
+    }
+
+    if (pMonStats->aSkill[0] >= 0 && pAiGeneral->dwArg2 == 2 && pGame->dwGameFrame > pAiGeneral->dwArg1) {
+      if (nDistance > pMonStats->aip[5][pGame->nDifficulty] || !bInCombat && (int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[1][pGame->nDifficulty]) {
+        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pTarget, 0, 0);
+        RestartAiThink(pGame, pUnit, 20);
+        pAiGeneral->dwArg1 = pGame->dwGameFrame + 25 * pMonStats->aip[2][pGame->nDifficulty];
         pAiGeneral->dwArg2 = 1;
         return;
       }
-      if (nSkill1Id >= 0 && pAiGeneral->dwArg2 == 2 && pGame->dwGameFrame > pAiGeneral->dwArg1 && ((int)nDistance > (int)pMonStats->aip[5][pGame->nDifficulty] || !bInCombat && (uRandResult = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) , (int)uRandResult < (int)pMonStats->aip[1][pGame->nDifficulty]))) {
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pFoundTarget, 0, 0);
-        nRestartDelay = 0x14;
-        goto arm_second_skill_timer;
-      }
     }
-    if (pMonStats->aSkill[1] >= 0) {
-      if (pAiGeneral->dwArg2 != 1) {
-        goto retarget_attack_or_idle;
-      }
-      if (pGame->dwGameFrame > pAiGeneral->dwArg1 && (bInCombat || (int)nDistance < (int)pMonStats->aip[5][pGame->nDifficulty])) {
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (int)pMonStats->aSkill[1], pUnit, 0, 0);
-        pAiGeneral->dwArg1 = pMonStats->aip[3][pGame->nDifficulty] * 0x19 + pGame->dwGameFrame;
-        pAiGeneral->dwArg2 = 2;
-        return;
-      }
+
+    if (pMonStats->aSkill[1] >= 0 && pAiGeneral->dwArg2 == 1 && pGame->dwGameFrame > pAiGeneral->dwArg1 && (bInCombat || nDistance < pMonStats->aip[5][pGame->nDifficulty])) {
+      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], pMonStats->aSkill[1], pUnit, 0, 0);
+      pAiGeneral->dwArg1 = pGame->dwGameFrame + 25 * pMonStats->aip[3][pGame->nDifficulty];
+      pAiGeneral->dwArg2 = 2;
+      return;
     }
+
     if (pAiGeneral->dwArg2 == 1) {
-      RestartAiThink(pGame, pUnit, (int)pMonStats->aip[4][pGame->nDifficulty]);
+      RestartAiThink(pGame, pUnit, pMonStats->aip[4][pGame->nDifficulty]);
       return;
     }
 
-    retarget_attack_or_idle:
-    pFoundTarget = FindTargetAndDistance(pGame, pUnit, &nDistance, nullptr);
-    uint32_t DVar1 = D2_SeedRoll(&pUnit->sSeed);
-    if (!((int)(DVar1 % 100) >= (int)pMonStats->aip[0][pGame->nDifficulty])) {
-      AI_ChangeModeAndTargetUnit(pGame, pUnit, 4, pFoundTarget);
+    D2UnitStrc* pNewTarget = FindTargetAndDistance(pGame, pUnit, &nDistance, nullptr);
+    if ((int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty]) {
+      AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pNewTarget);
       return;
     }
 
-    PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[4][pGame->nDifficulty]);
-    return;
+    PlanNextAiMove(pGame, pUnit, pMonStats->aip[4][pGame->nDifficulty]);
 }
 
 // Monster AI Function1 for a stationary gargoyle-trap monster. If a cooldown is pending (dwArg0>0) it just re-plans for that many frames and clears the cooldown. Otherwise it targets pAiParam->pTarget, computes target vs self tile coords, picks the dominant axis, and faces the target by mapping the direction through the gaGargoyleTrapDirToOctant/gaGargoyleTrapDirRemap lookup tables (SetDirectionAndNewDirection). If the target is within range (not both deltas >5) and within the MonStats range column, and an RNG roll passes, it casts Skill1 (Sk1mode) at the target and sets the next cooldown from the difficulty-indexed MonStats shorts; otherwise re-plans the next think.
