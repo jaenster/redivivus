@@ -167,7 +167,6 @@
 #include "Source/D2Client/UI/Help.h"
 #include "Source/D2Client/UI/Hireables.h"
 #include "Source/D2Client/UI/Inv.h"
-#include "Source/D2Client/UI/ListBox.h"
 #include "Source/D2Client/UI/ListBox/ListBoxImplementation.h"
 #include "Source/D2Client/UI/ListBox/ListBoxWrapper.h"
 #include "Source/D2Client/UI/MiniPanel.h"

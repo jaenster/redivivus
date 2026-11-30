@@ -4,180 +4,180 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12507 = &D2COMP_PadStringTo4Chars; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12508 = &D2COMP_AssertNotNull; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12509 = &D2COMP_LoadAndValidateCOFFile; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12510 = &D2COMP_ValidateCOFLayerData; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12511 = &D2COMP_FindOrAllocCOFCacheEntry; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12512 = &D2COMP_ReleaseCOFCacheEntry; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12513 = &D2COMP_BuildCOFFilePath; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12514 = &D2COMP_FindCOFEntryByModeAndWeapon; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12515 = &D2COMP_GetOrLoadCOF; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12516 = &D2COMP_PopulateComponentFromCOF; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12517 = &D2COMP_InitComponentEntry; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12518 = &D2COMP_GetPaletteTransformTable; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12519 = &D2COMP_ValidateComponentType; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12520 = &D2COMP_LoadLayerSpritesAndCalcHeight; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12521 = &D2COMP_DrawUnitShadow; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12522 = &D2COMP_DrawCompositeUnit; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12523 = &D2COMP_TruncateStringToFitWidth; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12524 = &D2COMP_AddTextLineToLayout; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12525 = &D2COMP_ZeroBuffer512; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12526 = &D2COMP_ValidateAndLoadCOFForUnit; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12527 = &D2COMP_UnlinkCompositeUnit; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12528 = &D2COMP_AllocSmallClientBlock; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12529 = &D2COMP_DestroyCompositeUnit; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12530 = &D2COMP_SetUnitDisplayStrings; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12531 = &D2COMP_SetAnimationMode; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12532 = &D2COMP_GetWeaponClassCodeIndex; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12533 = &D2COMP_FreeServerMemory; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12534 = &D2COMP_LoadExcelTxtFile; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12535 = &LoadTxt; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12536 = &D2COMP_AllocTxt_Items; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12537 = &D2COMP_LoadItemTypesTxt; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12538 = &Unreferenced_005049d0; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12539 = &D2COMP_IsItemTypeDescendant; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12540 = &D2COMP_ResolveWeaponClass; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12541 = &D2COMP_SetSelectionAndAuraImages; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12542 = &D2COMP_ValidateEquippedItemForClass; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12543 = &D2COMP_CreateCompositeUnit; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12544 = &D2COMP_FreeAllCompositeUnits; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12545 = &D2COMP_GetCompositeUnitListHead; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12546 = &D2COMP_GetNextCompositeUnit; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12547 = &D2COMP_SetAnimationSpeed; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12548 = &D2COMP_GetNumDirections; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12549 = &D2COMP_GetNumFrames; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12550 = &D2COMP_SetCurrentFrame; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12551 = &D2COMP_SetScreenX; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12552 = &D2COMP_SetScreenY; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12553 = &D2COMP_GetFlags; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12554 = &D2COMP_SetFlags; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12555 = &D2COMP_LoadGuildEmblemIcon; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12556 = &D2COMP_LoadItemPaletteFile; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12557 = &D2COMP_LoadAllItemPalettes; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12558 = &D2COMP_InitEmblemColorTables; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12559 = &D2COMP_GetTitlePrefix; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12560 = &D2COMP_DrawUnitNameAndTitle; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12561 = &DRAW_OOG_ChannelPlayers; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12562 = &D2COMP_AllocTxt_EverythingItems; }
-namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12563 = &AllocCharSelectComponent; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12499 = &D2COMP_PadStringTo4Chars; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12500 = &D2COMP_AssertNotNull; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12501 = &D2COMP_LoadAndValidateCOFFile; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12502 = &D2COMP_ValidateCOFLayerData; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12503 = &D2COMP_FindOrAllocCOFCacheEntry; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12504 = &D2COMP_ReleaseCOFCacheEntry; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12505 = &D2COMP_BuildCOFFilePath; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12506 = &D2COMP_FindCOFEntryByModeAndWeapon; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12507 = &D2COMP_GetOrLoadCOF; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12508 = &D2COMP_PopulateComponentFromCOF; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12509 = &D2COMP_InitComponentEntry; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12510 = &D2COMP_GetPaletteTransformTable; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12511 = &D2COMP_ValidateComponentType; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12512 = &D2COMP_LoadLayerSpritesAndCalcHeight; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12513 = &D2COMP_DrawUnitShadow; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12514 = &D2COMP_DrawCompositeUnit; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12515 = &D2COMP_TruncateStringToFitWidth; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12516 = &D2COMP_AddTextLineToLayout; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12517 = &D2COMP_ZeroBuffer512; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12518 = &D2COMP_ValidateAndLoadCOFForUnit; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12519 = &D2COMP_UnlinkCompositeUnit; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12520 = &D2COMP_AllocSmallClientBlock; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12521 = &D2COMP_DestroyCompositeUnit; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12522 = &D2COMP_SetUnitDisplayStrings; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12523 = &D2COMP_SetAnimationMode; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12524 = &D2COMP_GetWeaponClassCodeIndex; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12525 = &D2COMP_FreeServerMemory; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12526 = &D2COMP_LoadExcelTxtFile; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12527 = &LoadTxt; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12528 = &D2COMP_AllocTxt_Items; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12529 = &D2COMP_LoadItemTypesTxt; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12530 = &Unreferenced_005049d0; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12531 = &D2COMP_IsItemTypeDescendant; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12532 = &D2COMP_ResolveWeaponClass; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12533 = &D2COMP_SetSelectionAndAuraImages; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12534 = &D2COMP_ValidateEquippedItemForClass; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12535 = &D2COMP_CreateCompositeUnit; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12536 = &D2COMP_FreeAllCompositeUnits; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12537 = &D2COMP_GetCompositeUnitListHead; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12538 = &D2COMP_GetNextCompositeUnit; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12539 = &D2COMP_SetAnimationSpeed; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12540 = &D2COMP_GetNumDirections; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12541 = &D2COMP_GetNumFrames; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12542 = &D2COMP_SetCurrentFrame; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12543 = &D2COMP_SetScreenX; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12544 = &D2COMP_SetScreenY; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12545 = &D2COMP_GetFlags; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12546 = &D2COMP_SetFlags; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12547 = &D2COMP_LoadGuildEmblemIcon; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12548 = &D2COMP_LoadItemPaletteFile; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12549 = &D2COMP_LoadAllItemPalettes; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12550 = &D2COMP_InitEmblemColorTables; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12551 = &D2COMP_GetTitlePrefix; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12552 = &D2COMP_DrawUnitNameAndTitle; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12553 = &DRAW_OOG_ChannelPlayers; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12554 = &D2COMP_AllocTxt_EverythingItems; }
+namespace D2Win::Src::D2Comp { constexpr auto d2lua_ov_12555 = &AllocCharSelectComponent; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_PadStringTo4Chars", ::D2Win::Src::D2Comp::d2lua_ov_12507, "vpp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_AssertNotNull", ::D2Win::Src::D2Comp::d2lua_ov_12508, "pp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadAndValidateCOFFile", ::D2Win::Src::D2Comp::d2lua_ov_12509, "ppp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ValidateCOFLayerData", ::D2Win::Src::D2Comp::d2lua_ov_12510, "pnnp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_FindOrAllocCOFCacheEntry", ::D2Win::Src::D2Comp::d2lua_ov_12511, "pnnnp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ReleaseCOFCacheEntry", ::D2Win::Src::D2Comp::d2lua_ov_12512, "vnp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_BuildCOFFilePath", ::D2Win::Src::D2Comp::d2lua_ov_12513, "vnnnp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_FindCOFEntryByModeAndWeapon", ::D2Win::Src::D2Comp::d2lua_ov_12514, "ppnn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetOrLoadCOF", ::D2Win::Src::D2Comp::d2lua_ov_12515, "ppnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_PopulateComponentFromCOF", ::D2Win::Src::D2Comp::d2lua_ov_12516, "vpp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_InitComponentEntry", ::D2Win::Src::D2Comp::d2lua_ov_12517, "vnnpnpp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetPaletteTransformTable", ::D2Win::Src::D2Comp::d2lua_ov_12518, "pn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ValidateComponentType", ::D2Win::Src::D2Comp::d2lua_ov_12519, "nnn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadLayerSpritesAndCalcHeight", ::D2Win::Src::D2Comp::d2lua_ov_12520, "npppnnp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_DrawUnitShadow", ::D2Win::Src::D2Comp::d2lua_ov_12521, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_DrawCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12522, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_TruncateStringToFitWidth", ::D2Win::Src::D2Comp::d2lua_ov_12523, "npn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_AddTextLineToLayout", ::D2Win::Src::D2Comp::d2lua_ov_12524, "vppppp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ZeroBuffer512", ::D2Win::Src::D2Comp::d2lua_ov_12525, "pp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ValidateAndLoadCOFForUnit", ::D2Win::Src::D2Comp::d2lua_ov_12526, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_UnlinkCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12527, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_AllocSmallClientBlock", ::D2Win::Src::D2Comp::d2lua_ov_12528, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_DestroyCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12529, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetUnitDisplayStrings", ::D2Win::Src::D2Comp::d2lua_ov_12530, "vpppppnn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetAnimationMode", ::D2Win::Src::D2Comp::d2lua_ov_12531, "npn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetWeaponClassCodeIndex", ::D2Win::Src::D2Comp::d2lua_ov_12532, "nn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_FreeServerMemory", ::D2Win::Src::D2Comp::d2lua_ov_12533, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadExcelTxtFile", ::D2Win::Src::D2Comp::d2lua_ov_12534, "ppppp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.LoadTxt", ::D2Win::Src::D2Comp::d2lua_ov_12535, "pppppn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_AllocTxt_Items", ::D2Win::Src::D2Comp::d2lua_ov_12536, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadItemTypesTxt", ::D2Win::Src::D2Comp::d2lua_ov_12537, "vp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.Unreferenced_005049d0", ::D2Win::Src::D2Comp::d2lua_ov_12538, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_IsItemTypeDescendant", ::D2Win::Src::D2Comp::d2lua_ov_12539, "nnn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ResolveWeaponClass", ::D2Win::Src::D2Comp::d2lua_ov_12540, "nnp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetSelectionAndAuraImages", ::D2Win::Src::D2Comp::d2lua_ov_12541, "vpp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ValidateEquippedItemForClass", ::D2Win::Src::D2Comp::d2lua_ov_12542, "vnp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_CreateCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12543, "vpnnpp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_FreeAllCompositeUnits", ::D2Win::Src::D2Comp::d2lua_ov_12544, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetCompositeUnitListHead", ::D2Win::Src::D2Comp::d2lua_ov_12545, "p");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetNextCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12546, "pp");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetAnimationSpeed", ::D2Win::Src::D2Comp::d2lua_ov_12547, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetNumDirections", ::D2Win::Src::D2Comp::d2lua_ov_12548, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetNumFrames", ::D2Win::Src::D2Comp::d2lua_ov_12549, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetCurrentFrame", ::D2Win::Src::D2Comp::d2lua_ov_12550, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetScreenX", ::D2Win::Src::D2Comp::d2lua_ov_12551, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetScreenY", ::D2Win::Src::D2Comp::d2lua_ov_12552, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetFlags", ::D2Win::Src::D2Comp::d2lua_ov_12553, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetFlags", ::D2Win::Src::D2Comp::d2lua_ov_12554, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadGuildEmblemIcon", ::D2Win::Src::D2Comp::d2lua_ov_12555, "vpnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadItemPaletteFile", ::D2Win::Src::D2Comp::d2lua_ov_12556, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadAllItemPalettes", ::D2Win::Src::D2Comp::d2lua_ov_12557, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_InitEmblemColorTables", ::D2Win::Src::D2Comp::d2lua_ov_12558, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetTitlePrefix", ::D2Win::Src::D2Comp::d2lua_ov_12559, "pnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_DrawUnitNameAndTitle", ::D2Win::Src::D2Comp::d2lua_ov_12560, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.DRAW_OOG_ChannelPlayers", ::D2Win::Src::D2Comp::d2lua_ov_12561, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_AllocTxt_EverythingItems", ::D2Win::Src::D2Comp::d2lua_ov_12562, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2Comp.AllocCharSelectComponent", ::D2Win::Src::D2Comp::d2lua_ov_12563, "pnnpp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_PadStringTo4Chars", ::D2Win::Src::D2Comp::d2lua_ov_12499, "vpp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_AssertNotNull", ::D2Win::Src::D2Comp::d2lua_ov_12500, "pp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadAndValidateCOFFile", ::D2Win::Src::D2Comp::d2lua_ov_12501, "ppp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ValidateCOFLayerData", ::D2Win::Src::D2Comp::d2lua_ov_12502, "pnnp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_FindOrAllocCOFCacheEntry", ::D2Win::Src::D2Comp::d2lua_ov_12503, "pnnnp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ReleaseCOFCacheEntry", ::D2Win::Src::D2Comp::d2lua_ov_12504, "vnp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_BuildCOFFilePath", ::D2Win::Src::D2Comp::d2lua_ov_12505, "vnnnp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_FindCOFEntryByModeAndWeapon", ::D2Win::Src::D2Comp::d2lua_ov_12506, "ppnn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetOrLoadCOF", ::D2Win::Src::D2Comp::d2lua_ov_12507, "ppnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_PopulateComponentFromCOF", ::D2Win::Src::D2Comp::d2lua_ov_12508, "vpp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_InitComponentEntry", ::D2Win::Src::D2Comp::d2lua_ov_12509, "vnnpnpp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetPaletteTransformTable", ::D2Win::Src::D2Comp::d2lua_ov_12510, "pn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ValidateComponentType", ::D2Win::Src::D2Comp::d2lua_ov_12511, "nnn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadLayerSpritesAndCalcHeight", ::D2Win::Src::D2Comp::d2lua_ov_12512, "npppnnp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_DrawUnitShadow", ::D2Win::Src::D2Comp::d2lua_ov_12513, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_DrawCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12514, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_TruncateStringToFitWidth", ::D2Win::Src::D2Comp::d2lua_ov_12515, "npn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_AddTextLineToLayout", ::D2Win::Src::D2Comp::d2lua_ov_12516, "vppppp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ZeroBuffer512", ::D2Win::Src::D2Comp::d2lua_ov_12517, "pp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ValidateAndLoadCOFForUnit", ::D2Win::Src::D2Comp::d2lua_ov_12518, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_UnlinkCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12519, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_AllocSmallClientBlock", ::D2Win::Src::D2Comp::d2lua_ov_12520, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_DestroyCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12521, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetUnitDisplayStrings", ::D2Win::Src::D2Comp::d2lua_ov_12522, "vpppppnn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetAnimationMode", ::D2Win::Src::D2Comp::d2lua_ov_12523, "npn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetWeaponClassCodeIndex", ::D2Win::Src::D2Comp::d2lua_ov_12524, "nn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_FreeServerMemory", ::D2Win::Src::D2Comp::d2lua_ov_12525, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadExcelTxtFile", ::D2Win::Src::D2Comp::d2lua_ov_12526, "ppppp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.LoadTxt", ::D2Win::Src::D2Comp::d2lua_ov_12527, "pppppn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_AllocTxt_Items", ::D2Win::Src::D2Comp::d2lua_ov_12528, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadItemTypesTxt", ::D2Win::Src::D2Comp::d2lua_ov_12529, "vp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.Unreferenced_005049d0", ::D2Win::Src::D2Comp::d2lua_ov_12530, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_IsItemTypeDescendant", ::D2Win::Src::D2Comp::d2lua_ov_12531, "nnn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ResolveWeaponClass", ::D2Win::Src::D2Comp::d2lua_ov_12532, "nnp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetSelectionAndAuraImages", ::D2Win::Src::D2Comp::d2lua_ov_12533, "vpp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_ValidateEquippedItemForClass", ::D2Win::Src::D2Comp::d2lua_ov_12534, "vnp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_CreateCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12535, "vpnnpp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_FreeAllCompositeUnits", ::D2Win::Src::D2Comp::d2lua_ov_12536, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetCompositeUnitListHead", ::D2Win::Src::D2Comp::d2lua_ov_12537, "p");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetNextCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12538, "pp");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetAnimationSpeed", ::D2Win::Src::D2Comp::d2lua_ov_12539, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetNumDirections", ::D2Win::Src::D2Comp::d2lua_ov_12540, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetNumFrames", ::D2Win::Src::D2Comp::d2lua_ov_12541, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetCurrentFrame", ::D2Win::Src::D2Comp::d2lua_ov_12542, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetScreenX", ::D2Win::Src::D2Comp::d2lua_ov_12543, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetScreenY", ::D2Win::Src::D2Comp::d2lua_ov_12544, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetFlags", ::D2Win::Src::D2Comp::d2lua_ov_12545, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_SetFlags", ::D2Win::Src::D2Comp::d2lua_ov_12546, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadGuildEmblemIcon", ::D2Win::Src::D2Comp::d2lua_ov_12547, "vpnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadItemPaletteFile", ::D2Win::Src::D2Comp::d2lua_ov_12548, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_LoadAllItemPalettes", ::D2Win::Src::D2Comp::d2lua_ov_12549, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_InitEmblemColorTables", ::D2Win::Src::D2Comp::d2lua_ov_12550, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_GetTitlePrefix", ::D2Win::Src::D2Comp::d2lua_ov_12551, "pnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_DrawUnitNameAndTitle", ::D2Win::Src::D2Comp::d2lua_ov_12552, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.DRAW_OOG_ChannelPlayers", ::D2Win::Src::D2Comp::d2lua_ov_12553, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.D2COMP_AllocTxt_EverythingItems", ::D2Win::Src::D2Comp::d2lua_ov_12554, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2Comp.AllocCharSelectComponent", ::D2Win::Src::D2Comp::d2lua_ov_12555, "pnnpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12507, "D2Win.Src.D2Comp.D2COMP_PadStringTo4Chars", ::D2Win::Src::D2Comp::d2lua_ov_12507, 4, "vpp", "char|char"),
-    D2LUA_OV(12508, "D2Win.Src.D2Comp.D2COMP_AssertNotNull", ::D2Win::Src::D2Comp::d2lua_ov_12508, 4, "pp", "void|void"),
-    D2LUA_OV(12509, "D2Win.Src.D2Comp.D2COMP_LoadAndValidateCOFFile", ::D2Win::Src::D2Comp::d2lua_ov_12509, 4, "ppp", "uint8_t|char|uint32_t"),
-    D2LUA_OV(12510, "D2Win.Src.D2Comp.D2COMP_ValidateCOFLayerData", ::D2Win::Src::D2Comp::d2lua_ov_12510, 4, "pnnp", "uint8_t|uint8_t"),
-    D2LUA_OV(12511, "D2Win.Src.D2Comp.D2COMP_FindOrAllocCOFCacheEntry", ::D2Win::Src::D2Comp::d2lua_ov_12511, 4, "pnnnp", "D2CompCofCacheEntryStrc|char"),
-    D2LUA_OV(12512, "D2Win.Src.D2Comp.D2COMP_ReleaseCOFCacheEntry", ::D2Win::Src::D2Comp::d2lua_ov_12512, 4, "vnp", "D2CompCofCacheEntryStrc"),
-    D2LUA_OV(12513, "D2Win.Src.D2Comp.D2COMP_BuildCOFFilePath", ::D2Win::Src::D2Comp::d2lua_ov_12513, 4, "vnnnp", "char"),
-    D2LUA_OV(12514, "D2Win.Src.D2Comp.D2COMP_FindCOFEntryByModeAndWeapon", ::D2Win::Src::D2Comp::d2lua_ov_12514, 4, "ppnn", "D2CompCofListNodeStrc|D2CompCofListNodeStrc"),
-    D2LUA_OV(12515, "D2Win.Src.D2Comp.D2COMP_GetOrLoadCOF", ::D2Win::Src::D2Comp::d2lua_ov_12515, 4, "ppnnn", "uint8_t|D2CompCofListNodeStrc"),
-    D2LUA_OV(12516, "D2Win.Src.D2Comp.D2COMP_PopulateComponentFromCOF", ::D2Win::Src::D2Comp::d2lua_ov_12516, 4, "vpp", "D2CharSelCompStrc|D2GfxDataStrc"),
-    D2LUA_OV(12517, "D2Win.Src.D2Comp.D2COMP_InitComponentEntry", ::D2Win::Src::D2Comp::d2lua_ov_12517, 4, "vnnpnpp", "D2CharSelCompStrc|DC6|D2GfxDataStrc"),
-    D2LUA_OV(12518, "D2Win.Src.D2Comp.D2COMP_GetPaletteTransformTable", ::D2Win::Src::D2Comp::d2lua_ov_12518, 4, "pn", "uint8_t"),
-    D2LUA_OV(12519, "D2Win.Src.D2Comp.D2COMP_ValidateComponentType", ::D2Win::Src::D2Comp::d2lua_ov_12519, 4, "nnn", ""),
-    D2LUA_OV(12520, "D2Win.Src.D2Comp.D2COMP_LoadLayerSpritesAndCalcHeight", ::D2Win::Src::D2Comp::d2lua_ov_12520, 4, "npppnnp", "uint8_t|uint8_t|int|D2CharSelCompStrc"),
-    D2LUA_OV(12521, "D2Win.Src.D2Comp.D2COMP_DrawUnitShadow", ::D2Win::Src::D2Comp::d2lua_ov_12521, 4, "vp", "D2CharSelCompStrc"),
-    D2LUA_OV(12522, "D2Win.Src.D2Comp.D2COMP_DrawCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12522, 4, "vpn", "D2CharSelCompStrc"),
-    D2LUA_OV(12523, "D2Win.Src.D2Comp.D2COMP_TruncateStringToFitWidth", ::D2Win::Src::D2Comp::d2lua_ov_12523, 4, "npn", "uint16_t"),
-    D2LUA_OV(12524, "D2Win.Src.D2Comp.D2COMP_AddTextLineToLayout", ::D2Win::Src::D2Comp::d2lua_ov_12524, 4, "vppppp", "uint16_t|uint8_t|int|int|int"),
-    D2LUA_OV(12525, "D2Win.Src.D2Comp.D2COMP_ZeroBuffer512", ::D2Win::Src::D2Comp::d2lua_ov_12525, 4, "pp", "void|void"),
-    D2LUA_OV(12526, "D2Win.Src.D2Comp.D2COMP_ValidateAndLoadCOFForUnit", ::D2Win::Src::D2Comp::d2lua_ov_12526, 4, "np", "D2CharSelCompStrc"),
-    D2LUA_OV(12527, "D2Win.Src.D2Comp.D2COMP_UnlinkCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12527, 4, "vp", "D2CharSelStrc"),
-    D2LUA_OV(12528, "D2Win.Src.D2Comp.D2COMP_AllocSmallClientBlock", ::D2Win::Src::D2Comp::d2lua_ov_12528, 4, "v", ""),
-    D2LUA_OV(12529, "D2Win.Src.D2Comp.D2COMP_DestroyCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12529, 4, "vpn", "D2CharSelCompStrc"),
-    D2LUA_OV(12530, "D2Win.Src.D2Comp.D2COMP_SetUnitDisplayStrings", ::D2Win::Src::D2Comp::d2lua_ov_12530, 4, "vpppppnn", "D2CharSelCompStrc|uint16_t|uint16_t|uint16_t|uint16_t"),
-    D2LUA_OV(12531, "D2Win.Src.D2Comp.D2COMP_SetAnimationMode", ::D2Win::Src::D2Comp::d2lua_ov_12531, 4, "npn", "D2CharSelCompStrc"),
-    D2LUA_OV(12532, "D2Win.Src.D2Comp.D2COMP_GetWeaponClassCodeIndex", ::D2Win::Src::D2Comp::d2lua_ov_12532, 4, "nn", ""),
-    D2LUA_OV(12533, "D2Win.Src.D2Comp.D2COMP_FreeServerMemory", ::D2Win::Src::D2Comp::d2lua_ov_12533, 4, "vp", "void"),
-    D2LUA_OV(12534, "D2Win.Src.D2Comp.D2COMP_LoadExcelTxtFile", ::D2Win::Src::D2Comp::d2lua_ov_12534, 4, "ppppp", "void|D2PoolManagerStrc|char|char|uint32_t"),
-    D2LUA_OV(12535, "D2Win.Src.D2Comp.LoadTxt", ::D2Win::Src::D2Comp::d2lua_ov_12535, 4, "pppppn", "void|D2PoolManagerStrc|char|D2BinFieldInputStrc|uint32_t"),
-    D2LUA_OV(12536, "D2Win.Src.D2Comp.D2COMP_AllocTxt_Items", ::D2Win::Src::D2Comp::d2lua_ov_12536, 4, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(12537, "D2Win.Src.D2Comp.D2COMP_LoadItemTypesTxt", ::D2Win::Src::D2Comp::d2lua_ov_12537, 4, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(12538, "D2Win.Src.D2Comp.Unreferenced_005049d0", ::D2Win::Src::D2Comp::d2lua_ov_12538, 4, "v", ""),
-    D2LUA_OV(12539, "D2Win.Src.D2Comp.D2COMP_IsItemTypeDescendant", ::D2Win::Src::D2Comp::d2lua_ov_12539, 4, "nnn", ""),
-    D2LUA_OV(12540, "D2Win.Src.D2Comp.D2COMP_ResolveWeaponClass", ::D2Win::Src::D2Comp::d2lua_ov_12540, 4, "nnp", "uint8_t"),
-    D2LUA_OV(12541, "D2Win.Src.D2Comp.D2COMP_SetSelectionAndAuraImages", ::D2Win::Src::D2Comp::d2lua_ov_12541, 4, "vpp", "DC6|DC6"),
-    D2LUA_OV(12542, "D2Win.Src.D2Comp.D2COMP_ValidateEquippedItemForClass", ::D2Win::Src::D2Comp::d2lua_ov_12542, 4, "vnp", "uint8_t"),
-    D2LUA_OV(12543, "D2Win.Src.D2Comp.D2COMP_CreateCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12543, 4, "vpnnpp", "D2CharSelCompStrc|uint8_t|char"),
-    D2LUA_OV(12544, "D2Win.Src.D2Comp.D2COMP_FreeAllCompositeUnits", ::D2Win::Src::D2Comp::d2lua_ov_12544, 4, "v", ""),
-    D2LUA_OV(12545, "D2Win.Src.D2Comp.D2COMP_GetCompositeUnitListHead", ::D2Win::Src::D2Comp::d2lua_ov_12545, 4, "p", "D2CharSelCompStrc"),
-    D2LUA_OV(12546, "D2Win.Src.D2Comp.D2COMP_GetNextCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12546, 4, "pp", "D2CharSelCompStrc|D2CharSelCompStrc"),
-    D2LUA_OV(12547, "D2Win.Src.D2Comp.D2COMP_SetAnimationSpeed", ::D2Win::Src::D2Comp::d2lua_ov_12547, 4, "vpn", "D2CharSelCompStrc"),
-    D2LUA_OV(12548, "D2Win.Src.D2Comp.D2COMP_GetNumDirections", ::D2Win::Src::D2Comp::d2lua_ov_12548, 4, "np", "D2CharSelCompStrc"),
-    D2LUA_OV(12549, "D2Win.Src.D2Comp.D2COMP_GetNumFrames", ::D2Win::Src::D2Comp::d2lua_ov_12549, 4, "np", "D2CharSelCompStrc"),
-    D2LUA_OV(12550, "D2Win.Src.D2Comp.D2COMP_SetCurrentFrame", ::D2Win::Src::D2Comp::d2lua_ov_12550, 4, "vpn", "D2CharSelCompStrc"),
-    D2LUA_OV(12551, "D2Win.Src.D2Comp.D2COMP_SetScreenX", ::D2Win::Src::D2Comp::d2lua_ov_12551, 4, "vpn", "D2CharSelCompStrc"),
-    D2LUA_OV(12552, "D2Win.Src.D2Comp.D2COMP_SetScreenY", ::D2Win::Src::D2Comp::d2lua_ov_12552, 4, "vpn", "D2CharSelCompStrc"),
-    D2LUA_OV(12553, "D2Win.Src.D2Comp.D2COMP_GetFlags", ::D2Win::Src::D2Comp::d2lua_ov_12553, 4, "np", "D2CharSelCompStrc"),
-    D2LUA_OV(12554, "D2Win.Src.D2Comp.D2COMP_SetFlags", ::D2Win::Src::D2Comp::d2lua_ov_12554, 4, "vpn", "D2CharSelCompStrc"),
-    D2LUA_OV(12555, "D2Win.Src.D2Comp.D2COMP_LoadGuildEmblemIcon", ::D2Win::Src::D2Comp::d2lua_ov_12555, 4, "vpnnn", "D2CharSelCompStrc"),
-    D2LUA_OV(12556, "D2Win.Src.D2Comp.D2COMP_LoadItemPaletteFile", ::D2Win::Src::D2Comp::d2lua_ov_12556, 4, "vpn", "char"),
-    D2LUA_OV(12557, "D2Win.Src.D2Comp.D2COMP_LoadAllItemPalettes", ::D2Win::Src::D2Comp::d2lua_ov_12557, 4, "v", ""),
-    D2LUA_OV(12558, "D2Win.Src.D2Comp.D2COMP_InitEmblemColorTables", ::D2Win::Src::D2Comp::d2lua_ov_12558, 4, "v", ""),
-    D2LUA_OV(12559, "D2Win.Src.D2Comp.D2COMP_GetTitlePrefix", ::D2Win::Src::D2Comp::d2lua_ov_12559, 4, "pnnn", "char"),
-    D2LUA_OV(12560, "D2Win.Src.D2Comp.D2COMP_DrawUnitNameAndTitle", ::D2Win::Src::D2Comp::d2lua_ov_12560, 4, "np", "D2CharSelCompStrc"),
-    D2LUA_OV(12561, "D2Win.Src.D2Comp.DRAW_OOG_ChannelPlayers", ::D2Win::Src::D2Comp::d2lua_ov_12561, 4, "np", "D2CharSelCompStrc"),
-    D2LUA_OV(12562, "D2Win.Src.D2Comp.D2COMP_AllocTxt_EverythingItems", ::D2Win::Src::D2Comp::d2lua_ov_12562, 4, "v", ""),
-    D2LUA_OV(12563, "D2Win.Src.D2Comp.AllocCharSelectComponent", ::D2Win::Src::D2Comp::d2lua_ov_12563, 4, "pnnpp", "D2CharSelCompStrc|uint8_t|char"),
+    D2LUA_OV(12499, "D2Win.Src.D2Comp.D2COMP_PadStringTo4Chars", ::D2Win::Src::D2Comp::d2lua_ov_12499, 4, "vpp", "char|char"),
+    D2LUA_OV(12500, "D2Win.Src.D2Comp.D2COMP_AssertNotNull", ::D2Win::Src::D2Comp::d2lua_ov_12500, 4, "pp", "void|void"),
+    D2LUA_OV(12501, "D2Win.Src.D2Comp.D2COMP_LoadAndValidateCOFFile", ::D2Win::Src::D2Comp::d2lua_ov_12501, 4, "ppp", "uint8_t|char|uint32_t"),
+    D2LUA_OV(12502, "D2Win.Src.D2Comp.D2COMP_ValidateCOFLayerData", ::D2Win::Src::D2Comp::d2lua_ov_12502, 4, "pnnp", "uint8_t|uint8_t"),
+    D2LUA_OV(12503, "D2Win.Src.D2Comp.D2COMP_FindOrAllocCOFCacheEntry", ::D2Win::Src::D2Comp::d2lua_ov_12503, 4, "pnnnp", "D2CompCofCacheEntryStrc|char"),
+    D2LUA_OV(12504, "D2Win.Src.D2Comp.D2COMP_ReleaseCOFCacheEntry", ::D2Win::Src::D2Comp::d2lua_ov_12504, 4, "vnp", "D2CompCofCacheEntryStrc"),
+    D2LUA_OV(12505, "D2Win.Src.D2Comp.D2COMP_BuildCOFFilePath", ::D2Win::Src::D2Comp::d2lua_ov_12505, 4, "vnnnp", "char"),
+    D2LUA_OV(12506, "D2Win.Src.D2Comp.D2COMP_FindCOFEntryByModeAndWeapon", ::D2Win::Src::D2Comp::d2lua_ov_12506, 4, "ppnn", "D2CompCofListNodeStrc|D2CompCofListNodeStrc"),
+    D2LUA_OV(12507, "D2Win.Src.D2Comp.D2COMP_GetOrLoadCOF", ::D2Win::Src::D2Comp::d2lua_ov_12507, 4, "ppnnn", "uint8_t|D2CompCofListNodeStrc"),
+    D2LUA_OV(12508, "D2Win.Src.D2Comp.D2COMP_PopulateComponentFromCOF", ::D2Win::Src::D2Comp::d2lua_ov_12508, 4, "vpp", "D2CharSelCompStrc|D2GfxDataStrc"),
+    D2LUA_OV(12509, "D2Win.Src.D2Comp.D2COMP_InitComponentEntry", ::D2Win::Src::D2Comp::d2lua_ov_12509, 4, "vnnpnpp", "D2CharSelCompStrc|DC6|D2GfxDataStrc"),
+    D2LUA_OV(12510, "D2Win.Src.D2Comp.D2COMP_GetPaletteTransformTable", ::D2Win::Src::D2Comp::d2lua_ov_12510, 4, "pn", "uint8_t"),
+    D2LUA_OV(12511, "D2Win.Src.D2Comp.D2COMP_ValidateComponentType", ::D2Win::Src::D2Comp::d2lua_ov_12511, 4, "nnn", ""),
+    D2LUA_OV(12512, "D2Win.Src.D2Comp.D2COMP_LoadLayerSpritesAndCalcHeight", ::D2Win::Src::D2Comp::d2lua_ov_12512, 4, "npppnnp", "uint8_t|uint8_t|int|D2CharSelCompStrc"),
+    D2LUA_OV(12513, "D2Win.Src.D2Comp.D2COMP_DrawUnitShadow", ::D2Win::Src::D2Comp::d2lua_ov_12513, 4, "vp", "D2CharSelCompStrc"),
+    D2LUA_OV(12514, "D2Win.Src.D2Comp.D2COMP_DrawCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12514, 4, "vpn", "D2CharSelCompStrc"),
+    D2LUA_OV(12515, "D2Win.Src.D2Comp.D2COMP_TruncateStringToFitWidth", ::D2Win::Src::D2Comp::d2lua_ov_12515, 4, "npn", "uint16_t"),
+    D2LUA_OV(12516, "D2Win.Src.D2Comp.D2COMP_AddTextLineToLayout", ::D2Win::Src::D2Comp::d2lua_ov_12516, 4, "vppppp", "uint16_t|uint8_t|int|int|int"),
+    D2LUA_OV(12517, "D2Win.Src.D2Comp.D2COMP_ZeroBuffer512", ::D2Win::Src::D2Comp::d2lua_ov_12517, 4, "pp", "void|void"),
+    D2LUA_OV(12518, "D2Win.Src.D2Comp.D2COMP_ValidateAndLoadCOFForUnit", ::D2Win::Src::D2Comp::d2lua_ov_12518, 4, "np", "D2CharSelCompStrc"),
+    D2LUA_OV(12519, "D2Win.Src.D2Comp.D2COMP_UnlinkCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12519, 4, "vp", "D2CharSelStrc"),
+    D2LUA_OV(12520, "D2Win.Src.D2Comp.D2COMP_AllocSmallClientBlock", ::D2Win::Src::D2Comp::d2lua_ov_12520, 4, "v", ""),
+    D2LUA_OV(12521, "D2Win.Src.D2Comp.D2COMP_DestroyCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12521, 4, "vpn", "D2CharSelCompStrc"),
+    D2LUA_OV(12522, "D2Win.Src.D2Comp.D2COMP_SetUnitDisplayStrings", ::D2Win::Src::D2Comp::d2lua_ov_12522, 4, "vpppppnn", "D2CharSelCompStrc|uint16_t|uint16_t|uint16_t|uint16_t"),
+    D2LUA_OV(12523, "D2Win.Src.D2Comp.D2COMP_SetAnimationMode", ::D2Win::Src::D2Comp::d2lua_ov_12523, 4, "npn", "D2CharSelCompStrc"),
+    D2LUA_OV(12524, "D2Win.Src.D2Comp.D2COMP_GetWeaponClassCodeIndex", ::D2Win::Src::D2Comp::d2lua_ov_12524, 4, "nn", ""),
+    D2LUA_OV(12525, "D2Win.Src.D2Comp.D2COMP_FreeServerMemory", ::D2Win::Src::D2Comp::d2lua_ov_12525, 4, "vp", "void"),
+    D2LUA_OV(12526, "D2Win.Src.D2Comp.D2COMP_LoadExcelTxtFile", ::D2Win::Src::D2Comp::d2lua_ov_12526, 4, "ppppp", "void|D2PoolManagerStrc|char|char|uint32_t"),
+    D2LUA_OV(12527, "D2Win.Src.D2Comp.LoadTxt", ::D2Win::Src::D2Comp::d2lua_ov_12527, 4, "pppppn", "void|D2PoolManagerStrc|char|D2BinFieldInputStrc|uint32_t"),
+    D2LUA_OV(12528, "D2Win.Src.D2Comp.D2COMP_AllocTxt_Items", ::D2Win::Src::D2Comp::d2lua_ov_12528, 4, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(12529, "D2Win.Src.D2Comp.D2COMP_LoadItemTypesTxt", ::D2Win::Src::D2Comp::d2lua_ov_12529, 4, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(12530, "D2Win.Src.D2Comp.Unreferenced_005049d0", ::D2Win::Src::D2Comp::d2lua_ov_12530, 4, "v", ""),
+    D2LUA_OV(12531, "D2Win.Src.D2Comp.D2COMP_IsItemTypeDescendant", ::D2Win::Src::D2Comp::d2lua_ov_12531, 4, "nnn", ""),
+    D2LUA_OV(12532, "D2Win.Src.D2Comp.D2COMP_ResolveWeaponClass", ::D2Win::Src::D2Comp::d2lua_ov_12532, 4, "nnp", "uint8_t"),
+    D2LUA_OV(12533, "D2Win.Src.D2Comp.D2COMP_SetSelectionAndAuraImages", ::D2Win::Src::D2Comp::d2lua_ov_12533, 4, "vpp", "DC6|DC6"),
+    D2LUA_OV(12534, "D2Win.Src.D2Comp.D2COMP_ValidateEquippedItemForClass", ::D2Win::Src::D2Comp::d2lua_ov_12534, 4, "vnp", "uint8_t"),
+    D2LUA_OV(12535, "D2Win.Src.D2Comp.D2COMP_CreateCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12535, 4, "vpnnpp", "D2CharSelCompStrc|uint8_t|char"),
+    D2LUA_OV(12536, "D2Win.Src.D2Comp.D2COMP_FreeAllCompositeUnits", ::D2Win::Src::D2Comp::d2lua_ov_12536, 4, "v", ""),
+    D2LUA_OV(12537, "D2Win.Src.D2Comp.D2COMP_GetCompositeUnitListHead", ::D2Win::Src::D2Comp::d2lua_ov_12537, 4, "p", "D2CharSelCompStrc"),
+    D2LUA_OV(12538, "D2Win.Src.D2Comp.D2COMP_GetNextCompositeUnit", ::D2Win::Src::D2Comp::d2lua_ov_12538, 4, "pp", "D2CharSelCompStrc|D2CharSelCompStrc"),
+    D2LUA_OV(12539, "D2Win.Src.D2Comp.D2COMP_SetAnimationSpeed", ::D2Win::Src::D2Comp::d2lua_ov_12539, 4, "vpn", "D2CharSelCompStrc"),
+    D2LUA_OV(12540, "D2Win.Src.D2Comp.D2COMP_GetNumDirections", ::D2Win::Src::D2Comp::d2lua_ov_12540, 4, "np", "D2CharSelCompStrc"),
+    D2LUA_OV(12541, "D2Win.Src.D2Comp.D2COMP_GetNumFrames", ::D2Win::Src::D2Comp::d2lua_ov_12541, 4, "np", "D2CharSelCompStrc"),
+    D2LUA_OV(12542, "D2Win.Src.D2Comp.D2COMP_SetCurrentFrame", ::D2Win::Src::D2Comp::d2lua_ov_12542, 4, "vpn", "D2CharSelCompStrc"),
+    D2LUA_OV(12543, "D2Win.Src.D2Comp.D2COMP_SetScreenX", ::D2Win::Src::D2Comp::d2lua_ov_12543, 4, "vpn", "D2CharSelCompStrc"),
+    D2LUA_OV(12544, "D2Win.Src.D2Comp.D2COMP_SetScreenY", ::D2Win::Src::D2Comp::d2lua_ov_12544, 4, "vpn", "D2CharSelCompStrc"),
+    D2LUA_OV(12545, "D2Win.Src.D2Comp.D2COMP_GetFlags", ::D2Win::Src::D2Comp::d2lua_ov_12545, 4, "np", "D2CharSelCompStrc"),
+    D2LUA_OV(12546, "D2Win.Src.D2Comp.D2COMP_SetFlags", ::D2Win::Src::D2Comp::d2lua_ov_12546, 4, "vpn", "D2CharSelCompStrc"),
+    D2LUA_OV(12547, "D2Win.Src.D2Comp.D2COMP_LoadGuildEmblemIcon", ::D2Win::Src::D2Comp::d2lua_ov_12547, 4, "vpnnn", "D2CharSelCompStrc"),
+    D2LUA_OV(12548, "D2Win.Src.D2Comp.D2COMP_LoadItemPaletteFile", ::D2Win::Src::D2Comp::d2lua_ov_12548, 4, "vpn", "char"),
+    D2LUA_OV(12549, "D2Win.Src.D2Comp.D2COMP_LoadAllItemPalettes", ::D2Win::Src::D2Comp::d2lua_ov_12549, 4, "v", ""),
+    D2LUA_OV(12550, "D2Win.Src.D2Comp.D2COMP_InitEmblemColorTables", ::D2Win::Src::D2Comp::d2lua_ov_12550, 4, "v", ""),
+    D2LUA_OV(12551, "D2Win.Src.D2Comp.D2COMP_GetTitlePrefix", ::D2Win::Src::D2Comp::d2lua_ov_12551, 4, "pnnn", "char"),
+    D2LUA_OV(12552, "D2Win.Src.D2Comp.D2COMP_DrawUnitNameAndTitle", ::D2Win::Src::D2Comp::d2lua_ov_12552, 4, "np", "D2CharSelCompStrc"),
+    D2LUA_OV(12553, "D2Win.Src.D2Comp.DRAW_OOG_ChannelPlayers", ::D2Win::Src::D2Comp::d2lua_ov_12553, 4, "np", "D2CharSelCompStrc"),
+    D2LUA_OV(12554, "D2Win.Src.D2Comp.D2COMP_AllocTxt_EverythingItems", ::D2Win::Src::D2Comp::d2lua_ov_12554, 4, "v", ""),
+    D2LUA_OV(12555, "D2Win.Src.D2Comp.AllocCharSelectComponent", ::D2Win::Src::D2Comp::d2lua_ov_12555, 4, "pnnpp", "D2CharSelCompStrc|uint8_t|char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2Comp = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

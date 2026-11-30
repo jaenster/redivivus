@@ -6,16 +6,12 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Client/UI/Help.data.h"
-#include "Source/D2Client/UI/ListBox.h"
+#include "Source/D2Client/UI/UIWidgetClasses.h"
 #include "Source/D2Client/UI/ListBox/ListBoxImplementation.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-#ifndef RECON_FPTD_pfnEHHandlerRoutine
-#define RECON_FPTD_pfnEHHandlerRoutine
-typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
-#endif
 #ifndef RECON_FPTD_fpListBoxItemActivated
 #define RECON_FPTD_fpListBoxItemActivated
 typedef void (*fpListBoxItemActivated)();
@@ -24,18 +20,22 @@ typedef void (*fpListBoxItemActivated)();
 namespace D2Client::UI::ListBox::ListBoxWrapper {
 
 void __thiscall Destructor(::ListBoxWrapper * pThis) {
-    pfnEHHandlerRoutine pfnExceptHandler = SehHandler_6ca218;
-    void* pPrevExceptionList = ExceptionList;
-    ExceptionList = &pPrevExceptionList;
-    pThis->pVtable = (ListBoxWrapperVtable*)(void*)ListBoxWrapper::vftable;
+    struct EhState0 {
+      ::ListBoxWrapper* pThis;
+      __forceinline EhState0(::ListBoxWrapper* pThis_) {
+        this->pThis = pThis_;
+        pThis->pVtable = (ListBoxWrapperVtable*)(void*)ListBoxWrapper::vftable;
+      }
+      // UIWidget's destructor is expanded here (the vtable store, no call), unlike in the other widgets' TUs.
+      __forceinline ~EhState0() {
+        pThis->pVtable = (ListBoxWrapperVtable*)(void*)UI::vftable;
+      }
+    };
+    EhState0 eh0{pThis};
     ::ListBoxImplementation* this_00 = pThis->pImplementation;
-    uint32_t nTryLevel = 0;
     if (this_00) {
       this_00->pVtable->ScalarDeletingDestructor(this_00, 1);
     }
-
-    pThis->pVtable = (ListBoxWrapperVtable*)(void*)UI::vftable;
-    ExceptionList = pPrevExceptionList;
 }
 
 // 1.14d mac: 000c1b52 D2Client::UI::ListBox::ListBoxWrapper::ScalarDeletingDestructor
@@ -135,24 +135,12 @@ int __thiscall OnMouseWheel(::ListBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
     return nResult;
 }
 
-// 1.14d mac: 000c1bae
-::ListBoxWrapper * __thiscall Constructor(::ListBoxWrapper * pThis, int nPosX, int nPosY, int nWidth, int nHeight, int nItemSpacing, int nDefaultColor, int nDefaultFont, fpListBoxItemActivated pfnOnItemActivated, bool bTallRows) {
-    pfnEHHandlerRoutine pSehHandler = SehHandler_6ca263; // steer-ok: generated form, kept as emitted
-    void* pPrevSehFrame = ExceptionList;
-    uint32_t nSehState = 0;
-    ExceptionList = &pPrevSehFrame;
-    pThis->pVtable = (ListBoxWrapperVtable*)(void*)ListBoxWrapper::vftable;
-    ::ListBoxImplementation* pListBox = (::ListBoxImplementation*)Storm::Source::SMem::SMemAlloc(sizeof(::ListBoxImplementation), "new", -1, 0);
-    nSehState = (uint32_t)((uint32_t)((uint32_t)nSehState >> 8 & 0xffffffu) << 8 | (uint32_t)(uint8_t)1);
-    if (pListBox) {
-      pListBox = ListBoxImplementation::Constructor(pListBox, nPosX, nPosY, nWidth, nHeight, nItemSpacing, nDefaultColor, nDefaultFont, pfnOnItemActivated, bTallRows);
-    } else {
-      pListBox = 0;
-    }
-
-    pThis->pImplementation = pListBox;
-    ExceptionList = pPrevSehFrame;
-    return pThis;
-}
-
 } // namespace D2Client::UI::ListBox::ListBoxWrapper
+
+static_assert(sizeof(void*) != 4 || sizeof(ListBoxWrapperClass) == sizeof(::ListBoxWrapper), "ListBoxWrapperClass is ::ListBoxWrapper");
+
+// 1.14d mac: 000c1bae
+ListBoxWrapperClass::ListBoxWrapperClass(int nPosX, int nPosY, int nWidth, int nHeight, int nItemSpacing, int nDefaultColor, int nDefaultFont, void (*pfnOnItemActivated)(), bool bTallRows) {
+    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::ListBox::ListBoxWrapper::vftable;
+    pImplementation = (::ListBoxImplementation*)new ListBoxImplementationClass(nPosX, nPosY, nWidth, nHeight, nItemSpacing, nDefaultColor, nDefaultFont, pfnOnItemActivated, bTallRows);
+}

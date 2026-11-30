@@ -126,3 +126,45 @@ struct EditBoxWrapperClass : UIWidgetBase {
 
     EditBoxWrapperClass(int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, int (*pfnOnEnter)(), int nFont);
 };
+
+// ListBoxImplementation: same layout as ::ListBoxImplementation.
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct ListBoxImplementationClass : UIWidgetBase {
+    D2ListBoxItemStrc aItems[128];
+    int nPosX;
+    int nPosY;
+    int nWidth;
+    int nHeight;
+    uint32_t nScrollTrackSegments;
+    uint32_t bMouseDown;
+    uint32_t bScrollUpPressed;
+    uint32_t bScrollDownPressed;
+    uint32_t bScrollTrackPressed;
+    uint32_t nTrackPressMouseY;
+    int32_t nFirstVisibleIndex;
+    int nPressedItemIndex;
+    int nSelectedIndex;
+    uint32_t nTotalLineCount;
+    uint32_t nDefaultTextColor;
+    uint32_t nDefaultFont;
+    uint16_t nItemCount;
+    void (*pfnOnItemActivated)();
+    int nVisibleRows;
+    uint32_t nThumbStartSegment;
+    uint32_t nThumbEndSegment;
+    int nScrollBarX;
+    int nScrollBarY;
+    uint32_t nScrollBarTileCount;
+    int nLineHeight;
+    int nItemSpacing;
+    uint32_t nScrollRepeatCount;
+    uint32_t nDrawCount;
+
+    ListBoxImplementationClass(int nPosX, int nPosY, int nWidth, int nHeight, int nItemSpacing, int nDefaultColor, int nDefaultFont, void (*pfnOnItemActivated)(), bool bTallRows);
+}; __pragma(pack(pop)) D2_PACKED_END
+
+// ListBoxWrapper: same layout as ::ListBoxWrapper.
+struct ListBoxWrapperClass : UIWidgetBase {
+    ::ListBoxImplementation* pImplementation;
+
+    ListBoxWrapperClass(int nPosX, int nPosY, int nWidth, int nHeight, int nItemSpacing, int nDefaultColor, int nDefaultFont, void (*pfnOnItemActivated)(), bool bTallRows);
+};

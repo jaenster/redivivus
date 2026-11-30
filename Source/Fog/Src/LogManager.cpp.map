@@ -1000,7 +1000,7 @@
       "dh": "bac50674"
     },
     {
-      "name": "~LogNode",
+      "name": "~LogNode<>",
       "address": "0040faa0",
       "lines": [
         {
@@ -1008,7 +1008,7 @@
           "address": "0040faa0"
         }
       ],
-      "namespace": "Fog::Src::LogManager::LogNode",
+      "namespace": "Fog::Src::LogManager::LogNode<>",
       "calledFunctions": [
         "UnlinkListNodeDouble"
       ],
@@ -1115,7 +1115,7 @@
       ]
     },
     {
-      "name": "LogNode",
+      "name": "LogNode<>",
       "address": "0040fcb0",
       "lines": [
         {
@@ -1123,7 +1123,7 @@
           "address": "0040fcb0"
         }
       ],
-      "namespace": "Fog::Src::LogManager::LogNode",
+      "namespace": "Fog::Src::LogManager::LogNode<>",
       "calledFunctions": [
         "ClearListNode"
       ],
@@ -1161,7 +1161,7 @@
       ]
     },
     {
-      "name": "DestroyListWithHandler",
+      "name": "~LogMessage",
       "address": "0040fd40",
       "lines": [
         {
@@ -1169,9 +1169,8 @@
           "address": "0040fd40"
         }
       ],
-      "namespace": "Fog::Src::LogManager",
+      "namespace": "Fog::Src::LogManager::LogMessage",
       "calledFunctions": [
-        "DestroyListWithHandler",
         "UnlinkListNodeDouble"
       ],
       "usedTypes": [
@@ -1214,7 +1213,7 @@
       ]
     },
     {
-      "name": "ZeroListNode",
+      "name": "LogMessage",
       "address": "0040fe10",
       "lines": [
         {
@@ -1222,10 +1221,8 @@
           "address": "0040fe10"
         }
       ],
-      "namespace": "Fog::Src::LogManager",
-      "calledFunctions": [
-        "ZeroListNode"
-      ],
+      "namespace": "Fog::Src::LogManager::LogMessage",
+      "calledFunctions": [],
       "dh": "adc39636",
       "paramStorage": [
         [
@@ -1235,7 +1232,7 @@
       ]
     },
     {
-      "name": "DestroyListNodeAndFree",
+      "name": "`scalar deleting dtor`",
       "address": "0040fe60",
       "lines": [
         {
@@ -1243,9 +1240,8 @@
           "address": "0040fe60"
         }
       ],
-      "namespace": "Fog::Src::LogManager",
+      "namespace": "Fog::Src::LogManager::LogMessage",
       "calledFunctions": [
-        "DestroyListNodeAndFree",
         "UnlinkListNodeDouble",
         "SMemFree"
       ],
@@ -1293,7 +1289,7 @@
       ]
     },
     {
-      "name": "AllocateAndInsertMessageNode",
+      "name": "NewNode",
       "address": "0040ff40",
       "lines": [
         {
@@ -1301,9 +1297,8 @@
           "address": "0040ff40"
         }
       ],
-      "namespace": "Fog::Src::LogManager",
+      "namespace": "Fog::Src::LogManager::LogList<>",
       "calledFunctions": [
-        "AllocateAndInsertMessageNode",
         "SMemAlloc",
         "InsertListNode"
       ],
@@ -1363,7 +1358,6 @@
       "calledFunctions": [
         "EnqueueLogMessage",
         "SStrLen",
-        "AllocateAndInsertMessageNode",
         "SStrCopy",
         "memcpy"
       ],
@@ -1453,7 +1447,6 @@
         "_vsnprintf",
         "SStrPack",
         "SStrLen",
-        "AllocateAndInsertMessageNode",
         "SStrCopy",
         "__security_check_cookie"
       ],
@@ -1874,166 +1867,6 @@
       "dh": "da8b8945"
     },
     {
-      "name": "__GSHandlerCheck_EH_6c9d08",
-      "address": "006c9d08",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006c9d08"
-        }
-      ],
-      "namespace": "Fog::Src::LogManager",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6c9d08",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "c3ddf12b",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
-    },
-    {
-      "name": "__GSHandlerCheck_EH_6c9d98",
-      "address": "006c9d98",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006c9d98"
-        }
-      ],
-      "namespace": "Fog::Src::LogManager",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6c9d98",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "83a00ae3",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
-    },
-    {
-      "name": "__GSHandlerCheck_EH_6c9e11",
-      "address": "006c9e11",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006c9e11"
-        }
-      ],
-      "namespace": "Fog::Src::LogManager",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6c9e11",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "6ee90e1f",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
-    },
-    {
-      "name": "__GSHandlerCheck_EH_6c9e38",
-      "address": "006c9e38",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006c9e38"
-        }
-      ],
-      "namespace": "Fog::Src::LogManager",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6c9e38",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "efdae5be",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
-    },
-    {
       "name": "SehHandler_6c9e6a",
       "address": "006c9e6a",
       "lines": [
@@ -2168,6 +2001,105 @@
         "TeardownListFull"
       ],
       "dh": "6554d974"
+    },
+    {
+      "name": "_ehhandler$??1LogMessage@LogManager@Src@Fog@@QAE@XZ",
+      "address": "006c9d08",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9d08"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??0LogMessage@LogManager@Src@Fog@@QAE@XZ",
+      "address": "006c9d70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9d70"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??_GLogMessage@LogManager@Src@Fog@@QAEPAXI@Z",
+      "address": "006c9d98",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9d98"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?NewNode@?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAEPAULogMessage@234@HHI@Z",
+      "address": "006c9e11",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9e11"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??1?$LogNode@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ",
+      "address": "006c9c78",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9c78"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??0?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ",
+      "address": "006c9cab",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9cab"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??0?$LogNode@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ",
+      "address": "006c9cd8",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9cd8"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$??1?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ",
+      "address": "006c9d3b",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9d3b"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?LOGMANAGER_LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z",
+      "address": "006c9e38",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006c9e38"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }

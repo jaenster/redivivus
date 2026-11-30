@@ -3261,45 +3261,6 @@
       ]
     },
     {
-      "name": "__GSHandlerCheck_EH_6ca09b",
-      "address": "006ca09b",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006ca09b"
-        }
-      ],
-      "namespace": "D2Client::UI::npcmenu",
-      "calledFunctions": [
-        "__GSHandlerCheck_EH_6ca09b"
-      ],
-      "usedTypes": [
-        "EHExceptionRecord",
-        "EHRegistrationNode",
-        "_CONTEXT",
-        "_EXCEPTION_DISPOSITION"
-      ],
-      "dh": "f4488e11",
-      "paramStorage": [
-        [
-          "pExceptionRecord",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRegistrationNode",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pDispatcherContext",
-          "Stack[0x10]:4"
-        ]
-      ]
-    },
-    {
       "name": "StaticInit_gNpcMenuConfirmDialogStrings",
       "address": "006cad10",
       "lines": [
@@ -3313,6 +3274,17 @@
         "StaticInit_gNpcMenuConfirmDialogStrings"
       ],
       "dh": "afb2c077"
+    },
+    {
+      "name": "_ehhandler$?NPCMENU_BuildMercHireMenu@npcmenu@UI@D2Client@@YGHXZ",
+      "address": "006ca09b",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca09b"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }
