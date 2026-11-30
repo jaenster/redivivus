@@ -795,33 +795,55 @@ void __fastcall NET_D2GS_SERVER_Send_0x9E_0x9F_0xA0_MercAttribute(D2ClientStrc *
 // Server-to-client merc experience update. Opcodes 0xA1, 0xA2, 0xA0.
 // 1.14d mac: 001b13df
 void __fastcall NET_D2GS_SERVER_Send_0xA1_0xA2_0xA0_MercExperience(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint16_t nExp, uint32_t nMercGUID, uint32_t nMaxExp) {
+    D2GSPacketSrv0x9E_0x9F_0xA0 aPacket;
     if (nExp >= 0xff) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x42d);
       exit(-1);
     }
 
-    nMaxExp -= nMercGUID;
-    const BOOL bFitsWord = nMaxExp < 0xffff;
-    D2GSPacketSrv0x9E_0x9F_0xA0 aPacket;
-    if (nMaxExp < 0xff) {
+    uint32_t nExpDelta = nMaxExp - nMercGUID;
+    aPacket.nStatId = (uint8_t)nExp;
+    if (nExpDelta < 0xff) {
       aPacket.nPacketId = 0xa1;
-      aPacket.nStatId = (uint8_t)nExp;
-      aPacket.dwMercGUID = GetGUIDInline(pUnit);
-      aPacket.uValue.nValue8 = (uint8_t)nMaxExp;
+      if (!pUnit) {
+        aPacket.dwMercGUID = -1;
+        aPacket.uValue.nValue8 = (char)nExpDelta;
+        SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 7);
+        return;
+      }
+
+      aPacket.dwMercGUID = pUnit->nUnitGUID;
+      aPacket.uValue.nValue8 = (char)nExpDelta;
       SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 7);
-    } else if (bFitsWord) {
-      aPacket.nPacketId = 0xa2;
-      aPacket.nStatId = (uint8_t)nExp;
-      aPacket.dwMercGUID = GetGUIDInline(pUnit);
-      aPacket.uValue.nValue16 = (uint16_t)nMaxExp;
-      SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 8);
-    } else {
-      aPacket.nPacketId = 0xa0;
-      aPacket.nStatId = (uint8_t)nExp;
-      aPacket.dwMercGUID = GetGUIDInline(pUnit);
-      aPacket.uValue.nValue32 = nMercGUID;
-      SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 10);
+      return;
     }
+    if (0xfffe >= nExpDelta) {
+      aPacket.nPacketId = 0xa2;
+      if (!pUnit) {
+        aPacket.dwMercGUID = -1;
+        aPacket.uValue.nValue16 = (short int)nExpDelta;
+        SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 8);
+        return;
+      }
+
+      aPacket.dwMercGUID = pUnit->nUnitGUID;
+      aPacket.uValue.nValue16 = (short int)nExpDelta;
+      SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 8);
+      return;
+    }
+
+    aPacket.nPacketId = 0xa0;
+    uint32_t dwMercGUIDValue;
+    if (!pUnit) {
+      dwMercGUIDValue = -1;
+    } else {
+      dwMercGUIDValue = pUnit->nUnitGUID;
+    }
+
+    aPacket.dwMercGUID = dwMercGUIDValue;
+    aPacket.uValue.nValue32 = nMercGUID;
+    SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 10);
+    return;
 }
 
 // Server-to-client skill event: skill id, skill level, caster type+GUID, target type+GUID, two params. Opcode 0xA3.
