@@ -12,15 +12,15 @@ namespace D2Common::Skills { constexpr auto d2lua_ov_6437 = &SKILLS_GetManaCostM
 namespace D2Common::Skills { constexpr auto d2lua_ov_6438 = &MISSILE_GetBoltSpeed; }
 namespace D2Common::Skills { constexpr auto d2lua_ov_6439 = &TXT_Skills_GetSkillRange; }
 namespace D2Common::Skills { constexpr auto d2lua_ov_6440 = &GetSkilParam1; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6441 = &SKILLS_CalcSkillParam; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6442 = &GetSkilParam2; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6443 = &Unreferenced_006435c0; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6444 = &Unreferenced_006435d0; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6445 = &GetSkilParam3; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6446 = &SKILLS_GetOrAllocStateStatList; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6447 = static_cast<int32_t (__fastcall *)(int32_t, int32_t)>(&GetSkillParam4); }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6448 = &TXT_Skills_GetPassiveState; }
-namespace D2Common::Skills { constexpr auto d2lua_ov_6449 = &GetTxtSkillParam5; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6441 = &GetSkilParam2; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6442 = &GetSkilParam3; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6443 = &SKILLS_CalcSkillParam; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6444 = static_cast<int32_t (__fastcall *)(int32_t, int32_t)>(&GetSkillParam4); }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6445 = &Unreferenced_006435c0; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6446 = &Unreferenced_006435d0; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6447 = &SKILLS_GetOrAllocStateStatList; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6448 = &GetTxtSkillParam5; }
+namespace D2Common::Skills { constexpr auto d2lua_ov_6449 = &TXT_Skills_GetPassiveState; }
 namespace D2Common::Skills { constexpr auto d2lua_ov_6450 = &SKILLS_Min; }
 namespace D2Common::Skills { constexpr auto d2lua_ov_6451 = &SKILLS_Max; }
 namespace D2Common::Skills { constexpr auto d2lua_ov_6452 = &SKILLS_RandomRange; }
@@ -162,15 +162,15 @@ D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetManaCostMultiplier", ::D2Common::Skill
 D2LUA_OV_CHECK("D2Common.Skills.MISSILE_GetBoltSpeed", ::D2Common::Skills::d2lua_ov_6438, "nnn");
 D2LUA_OV_CHECK("D2Common.Skills.TXT_Skills_GetSkillRange", ::D2Common::Skills::d2lua_ov_6439, "nnn");
 D2LUA_OV_CHECK("D2Common.Skills.GetSkilParam1", ::D2Common::Skills::d2lua_ov_6440, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalcSkillParam", ::D2Common::Skills::d2lua_ov_6441, "nnn");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkilParam2", ::D2Common::Skills::d2lua_ov_6442, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.Unreferenced_006435c0", ::D2Common::Skills::d2lua_ov_6443, "n");
-D2LUA_OV_CHECK("D2Common.Skills.Unreferenced_006435d0", ::D2Common::Skills::d2lua_ov_6444, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkilParam3", ::D2Common::Skills::d2lua_ov_6445, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetOrAllocStateStatList", ::D2Common::Skills::d2lua_ov_6446, "pnwn");
-D2LUA_OV_CHECK("D2Common.Skills.GetSkillParam4", ::D2Common::Skills::d2lua_ov_6447, "nnn");
-D2LUA_OV_CHECK("D2Common.Skills.TXT_Skills_GetPassiveState", ::D2Common::Skills::d2lua_ov_6448, "nn");
-D2LUA_OV_CHECK("D2Common.Skills.GetTxtSkillParam5", ::D2Common::Skills::d2lua_ov_6449, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkilParam2", ::D2Common::Skills::d2lua_ov_6441, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkilParam3", ::D2Common::Skills::d2lua_ov_6442, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_CalcSkillParam", ::D2Common::Skills::d2lua_ov_6443, "nnn");
+D2LUA_OV_CHECK("D2Common.Skills.GetSkillParam4", ::D2Common::Skills::d2lua_ov_6444, "nnn");
+D2LUA_OV_CHECK("D2Common.Skills.Unreferenced_006435c0", ::D2Common::Skills::d2lua_ov_6445, "n");
+D2LUA_OV_CHECK("D2Common.Skills.Unreferenced_006435d0", ::D2Common::Skills::d2lua_ov_6446, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.SKILLS_GetOrAllocStateStatList", ::D2Common::Skills::d2lua_ov_6447, "pnwn");
+D2LUA_OV_CHECK("D2Common.Skills.GetTxtSkillParam5", ::D2Common::Skills::d2lua_ov_6448, "nn");
+D2LUA_OV_CHECK("D2Common.Skills.TXT_Skills_GetPassiveState", ::D2Common::Skills::d2lua_ov_6449, "nn");
 D2LUA_OV_CHECK("D2Common.Skills.SKILLS_Min", ::D2Common::Skills::d2lua_ov_6450, "nnnnp");
 D2LUA_OV_CHECK("D2Common.Skills.SKILLS_Max", ::D2Common::Skills::d2lua_ov_6451, "nnnnp");
 D2LUA_OV_CHECK("D2Common.Skills.SKILLS_RandomRange", ::D2Common::Skills::d2lua_ov_6452, "nnnnp");
@@ -313,15 +313,15 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(6438, "D2Common.Skills.MISSILE_GetBoltSpeed", ::D2Common::Skills::d2lua_ov_6438, 6, "nnn", ""),
     D2LUA_OV(6439, "D2Common.Skills.TXT_Skills_GetSkillRange", ::D2Common::Skills::d2lua_ov_6439, 6, "nnn", ""),
     D2LUA_OV(6440, "D2Common.Skills.GetSkilParam1", ::D2Common::Skills::d2lua_ov_6440, 6, "nn", ""),
-    D2LUA_OV(6441, "D2Common.Skills.SKILLS_CalcSkillParam", ::D2Common::Skills::d2lua_ov_6441, 6, "nnn", ""),
-    D2LUA_OV(6442, "D2Common.Skills.GetSkilParam2", ::D2Common::Skills::d2lua_ov_6442, 6, "nn", ""),
-    D2LUA_OV(6443, "D2Common.Skills.Unreferenced_006435c0", ::D2Common::Skills::d2lua_ov_6443, 6, "n", ""),
-    D2LUA_OV(6444, "D2Common.Skills.Unreferenced_006435d0", ::D2Common::Skills::d2lua_ov_6444, 6, "nn", ""),
-    D2LUA_OV(6445, "D2Common.Skills.GetSkilParam3", ::D2Common::Skills::d2lua_ov_6445, 6, "nn", ""),
-    D2LUA_OV(6446, "D2Common.Skills.SKILLS_GetOrAllocStateStatList", ::D2Common::Skills::d2lua_ov_6446, 6, "pnwn", "D2StatListExStrc|D2UnitStrc"),
-    D2LUA_OV(6447, "D2Common.Skills.GetSkillParam4", ::D2Common::Skills::d2lua_ov_6447, 6, "nnn", ""),
-    D2LUA_OV(6448, "D2Common.Skills.TXT_Skills_GetPassiveState", ::D2Common::Skills::d2lua_ov_6448, 6, "nn", ""),
-    D2LUA_OV(6449, "D2Common.Skills.GetTxtSkillParam5", ::D2Common::Skills::d2lua_ov_6449, 6, "nn", ""),
+    D2LUA_OV(6441, "D2Common.Skills.GetSkilParam2", ::D2Common::Skills::d2lua_ov_6441, 6, "nn", ""),
+    D2LUA_OV(6442, "D2Common.Skills.GetSkilParam3", ::D2Common::Skills::d2lua_ov_6442, 6, "nn", ""),
+    D2LUA_OV(6443, "D2Common.Skills.SKILLS_CalcSkillParam", ::D2Common::Skills::d2lua_ov_6443, 6, "nnn", ""),
+    D2LUA_OV(6444, "D2Common.Skills.GetSkillParam4", ::D2Common::Skills::d2lua_ov_6444, 6, "nnn", ""),
+    D2LUA_OV(6445, "D2Common.Skills.Unreferenced_006435c0", ::D2Common::Skills::d2lua_ov_6445, 6, "n", ""),
+    D2LUA_OV(6446, "D2Common.Skills.Unreferenced_006435d0", ::D2Common::Skills::d2lua_ov_6446, 6, "nn", ""),
+    D2LUA_OV(6447, "D2Common.Skills.SKILLS_GetOrAllocStateStatList", ::D2Common::Skills::d2lua_ov_6447, 6, "pnwn", "D2StatListExStrc|D2UnitStrc"),
+    D2LUA_OV(6448, "D2Common.Skills.GetTxtSkillParam5", ::D2Common::Skills::d2lua_ov_6448, 6, "nn", ""),
+    D2LUA_OV(6449, "D2Common.Skills.TXT_Skills_GetPassiveState", ::D2Common::Skills::d2lua_ov_6449, 6, "nn", ""),
     D2LUA_OV(6450, "D2Common.Skills.SKILLS_Min", ::D2Common::Skills::d2lua_ov_6450, 6, "nnnnp", "void"),
     D2LUA_OV(6451, "D2Common.Skills.SKILLS_Max", ::D2Common::Skills::d2lua_ov_6451, 6, "nnnnp", "void"),
     D2LUA_OV(6452, "D2Common.Skills.SKILLS_RandomRange", ::D2Common::Skills::d2lua_ov_6452, 6, "nnnnp", "D2SkillCalcContextStrc"),
