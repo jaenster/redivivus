@@ -952,34 +952,6 @@
       ]
     },
     {
-      "name": "RENDERER_DIRECTDRAW_GetPalettePointer",
-      "address": "00511d70",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00511d70"
-        }
-      ],
-      "namespace": "D2DDraw::Renderer::DirectDraw",
-      "calledFunctions": [
-        "RENDERER_DIRECTDRAW_GetPalettePointer"
-      ],
-      "usedTypes": [
-        "int32_t"
-      ],
-      "dh": "7f55d77c",
-      "paramStorage": [
-        [
-          "nPaletteMode",
-          "ECX:4"
-        ],
-        [
-          "pnOutHeight",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
       "name": "D2ddDebugFont_Alloc",
       "address": "00512430",
       "lines": [

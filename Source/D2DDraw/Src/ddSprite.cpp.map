@@ -4,6 +4,34 @@
   "file": "Source/D2DDraw/Src/ddSprite.cpp",
   "functions": [
     {
+      "name": "RENDERER_DIRECTDRAW_GetPalettePointer",
+      "address": "00511d70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00511d70"
+        }
+      ],
+      "namespace": "D2DDraw::Renderer::DirectDraw",
+      "calledFunctions": [
+        "RENDERER_DIRECTDRAW_GetPalettePointer"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "7f55d77c",
+      "paramStorage": [
+        [
+          "nPaletteMode",
+          "ECX:4"
+        ],
+        [
+          "pnOutHeight",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "RENDERER_DDRAW_SetHorizontalBounds",
       "address": "00511df0",
       "lines": [

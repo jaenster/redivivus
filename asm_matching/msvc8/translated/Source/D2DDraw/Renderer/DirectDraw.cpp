@@ -838,30 +838,6 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
     return 1;
 }
 
-// DirectDraw renderer: returns palette pointer for the specified render mode. Reads from gpPaletteTable offsets 0x0-0x10C based on the nPaletteMode index (0-6).
-BYTE * __fastcall RENDERER_DIRECTDRAW_GetPalettePointer(int32_t nPaletteMode, uint32_t * pnOutHeight) {
-    // Static local variables (originally global data)
-    static uint32_t gdwDirectDrawSurfaceHeights[8] = { 0x2, 0x2, 0x2, 0x1, 0x1, 0x0, 0x1, 0x0 }; D2_STATIC_GUARD(gdwDirectDrawSurfaceHeights, "D2DDraw::Renderer::DirectDraw::RENDERER_DIRECTDRAW_GetPalettePointer::gdwDirectDrawSurfaceHeights");
-
-    *pnOutHeight = gdwDirectDrawSurfaceHeights[nPaletteMode];
-    switch (nPaletteMode) {
-      case 0:
-        return gpPaletteTable[2];
-      case 1:
-        return gpPaletteTable[1];
-      case 2:
-        return *gpPaletteTable;
-      case 3:
-        return gpPaletteTable[0x41];
-      case 4:
-        return gpPaletteTable[0x42];
-      case 6:
-        return gpPaletteTable[0x43];
-    }
-
-    return nullptr;
-}
-
 // @sourcefile .\Src\ddDebugFont.cpp
 void __stdcall D2ddDebugFont_Alloc() {
     // Static local variables (originally global data)

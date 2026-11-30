@@ -742,8 +742,6 @@ BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DW
 
 void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int nPosX, int nPosY, int nSkipLines, int nDrawLines, int nDrawMode) {
     D2D3DSpriteInfoStrc spriteInfo;
-    float fV0Texels;
-    float fV1Texels;
     uint8_t nAlpha = SetDrawModeAndGetAlpha(nDrawMode);
     BOOL nUploadResult = RENDERER_D3D_ExtractSpriteInfo(pData, &spriteInfo);
     if (!nUploadResult) {
@@ -755,29 +753,17 @@ void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int nPosX, int nPos
     if (!bTextureUploaded) {
       return;
     }
+
+    float fTexelScale = 1.0f / (float)spriteInfo.nTexHeight;
     if (nSkipLines) {
-      int nRemainingLines;
       nPosY -= nSkipLines;
-      nRemainingLines = spriteInfo.nTexHeight - nSkipLines;
-      fV0Texels = (float)(nRemainingLines - nDrawLines);
-      if (nRemainingLines - nDrawLines < 0) {
-        fV0Texels += 4294967296.0;
-      }
-
-      fV1Texels = (float)nRemainingLines;
-      if (nRemainingLines < 0) {
-        fV1Texels += 4294967296.0;
-      }
-
-      spriteInfo.fV1 = fV1Texels * (1.0 / (float)spriteInfo.nTexHeight);
+      uint32_t nRemainingLines = spriteInfo.nTexHeight - nSkipLines;
+      spriteInfo.fV0 = (float)(nRemainingLines - nDrawLines) * fTexelScale;
+      spriteInfo.fV1 = (float)nRemainingLines * fTexelScale;
     } else {
-      fV0Texels = (float)(spriteInfo.nTexHeight - nDrawLines);
-      if (spriteInfo.nTexHeight - nDrawLines < 0) {
-        fV0Texels += 4294967296.0;
-      }
+      spriteInfo.fV0 = (float)(uint32_t)(spriteInfo.nTexHeight - nDrawLines) * fTexelScale;
     }
 
-    spriteInfo.fV0 = 1.0 / (float)spriteInfo.nTexHeight * fV0Texels;
     spriteInfo.nTexHeight = nDrawLines;
     RENDERER_DIRECT3D_DrawPalettedQuad(&spriteInfo, nPosX, nPosY, -1, 0, nAlpha, 0);
 }
