@@ -806,7 +806,7 @@ namespace D2Client { namespace UI { namespace Editbox {
 
 // 1.14d mac: 000a59b6
 void EDITBOX_ConstructWrapper(::EditBoxWrapper * pEditBox, int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, fpEditBoxOnEnter pfnOnEnter, int nFont) {
-    new (pEditBox) EditBoxWrapperClass(nPosX, nPosY, nWidth, nMaxLines, nMaxValue, nMaxLength, pfnOnEnter, nFont);
+    ::new (pEditBox) EditBoxWrapperClass(nPosX, nPosY, nWidth, nMaxLines, nMaxValue, nMaxLength, pfnOnEnter, nFont);
 }
 
 }}} // namespace D2Client::UI::Editbox

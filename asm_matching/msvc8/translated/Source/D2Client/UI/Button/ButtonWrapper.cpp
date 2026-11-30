@@ -262,7 +262,7 @@ namespace D2Client { namespace UI { namespace Button { namespace ButtonWrapper {
 
 // 1.14d mac: 0009c7a4
 void __stdcall BUTTON_ConstructWrapper(::ButtonWrapper * pButton, int nPosX, int nPosY, int nButtonKind, fpButtonOnActivate pfnOnActivate) {
-    new (pButton) ButtonWrapperClass(nPosX, nPosY, nButtonKind, pfnOnActivate);
+    ::new (pButton) ButtonWrapperClass(nPosX, nPosY, nButtonKind, pfnOnActivate);
 }
 
 }}}} // namespace D2Client::UI::Button::ButtonWrapper

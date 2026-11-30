@@ -4681,7 +4681,7 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
           uSlot14.pAllocCtx = Storm::Source::SMem::SMemAlloc(0xc, "new", -1, 0);
           nCleanupStage = 0;
           if (uSlot14.pAllocCtx) {
-            gpCurrentDialog = (::SpinnerWrapper*)new (uSlot14.pAllocCtx) SpinnerWrapperClass(0xdf, 0xdb, 0, (fpSpinnerRepeatAction)UI_GoldDialogScrollCallback);
+            gpCurrentDialog = (::SpinnerWrapper*)::new (uSlot14.pAllocCtx) SpinnerWrapperClass(0xdf, 0xdb, 0, (fpSpinnerRepeatAction)UI_GoldDialogScrollCallback);
           } else {
             gpCurrentDialog = 0;
           }
@@ -4691,7 +4691,7 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
           uSlot14.pAllocCtx = Storm::Source::SMem::SMemAlloc(0xc, "new", -1, 0);
           nCleanupStage = 1;
           if (uSlot14.pAllocCtx) {
-            gpDialogDefaultActionCallback = (::EditBoxWrapper*)new (uSlot14.pAllocCtx) EditBoxWrapperClass(0x102, 0xe4, 100, 1, pnCurrentGold, 10, UI_GoldInputCallback_ReturnZero, 1);
+            gpDialogDefaultActionCallback = (::EditBoxWrapper*)::new (uSlot14.pAllocCtx) EditBoxWrapperClass(0x102, 0xe4, 100, 1, pnCurrentGold, 10, UI_GoldInputCallback_ReturnZero, 1);
           } else {
             gpDialogDefaultActionCallback = 0;
           }
@@ -4705,7 +4705,7 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
           uSlot14.pAllocCtx = Storm::Source::SMem::SMemAlloc(0xc, "new", -1, 0);
           nCleanupStage = 2;
           if (uSlot14.pAllocCtx) {
-            gpUiGoldTransactionDialog = (::ButtonWrapper*)new (uSlot14.pAllocCtx) ButtonWrapperClass(0xfa, 0x11f, 0, UI_GoldDialogConfirmCallback);
+            gpUiGoldTransactionDialog = (::ButtonWrapper*)::new (uSlot14.pAllocCtx) ButtonWrapperClass(0xfa, 0x11f, 0, UI_GoldDialogConfirmCallback);
           } else {
             gpUiGoldTransactionDialog = 0;
           }
@@ -4716,7 +4716,7 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
           uSlot14.pAllocCtx = Storm::Source::SMem::SMemAlloc(0xc, "new", -1, 0);
           nCleanupStage = 3;
           if (uSlot14.pAllocCtx) {
-            gpUiGoldDialogCancelButton = (::ButtonWrapper*)new (uSlot14.pAllocCtx) ButtonWrapperClass(0x163, 0x11f, 1, UI_ButtonCallback_CloseDialog);
+            gpUiGoldDialogCancelButton = (::ButtonWrapper*)::new (uSlot14.pAllocCtx) ButtonWrapperClass(0x163, 0x11f, 1, UI_ButtonCallback_CloseDialog);
           } else {
             gpUiGoldDialogCancelButton = 0;
           }

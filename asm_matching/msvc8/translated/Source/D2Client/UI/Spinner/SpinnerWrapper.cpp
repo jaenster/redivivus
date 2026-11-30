@@ -252,7 +252,7 @@ namespace D2Client { namespace UI { namespace Spinner { namespace SpinnerWrapper
 #if !defined(_WIN32) && D2_OS_MAC
 // 1.14d mac: 000eea0e
 void SPINNER_ConstructWrapper(::SpinnerWrapper * pSpinner, int nPosX, int nPosY, BOOL bHorizontal, fpSpinnerRepeatAction pfnRepeatAction) {
-    new (pSpinner) SpinnerWrapperClass(nPosX, nPosY, bHorizontal, pfnRepeatAction);
+    ::new (pSpinner) SpinnerWrapperClass(nPosX, nPosY, bHorizontal, pfnRepeatAction);
 }
 #endif
 
