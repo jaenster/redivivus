@@ -126,7 +126,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(14367, "Storm.Source.SSTR.UTF16_CalculateUTF8Length", ::Storm::Source::SSTR::d2lua_ov_14367, 6, "npnp", "uint16_t|int"),
     D2LUA_OV(14368, "Storm.Source.SSTR.SUniConvertUTF16to8", ::Storm::Source::SSTR::d2lua_ov_14368, 6, "npnpnpp", "uint8_t|uint16_t|int|int"),
     D2LUA_OV(14369, "Storm.Source.SSTR.UTF8_CalculateUTF16Length", ::Storm::Source::SSTR::d2lua_ov_14369, 6, "npnp", "char|int"),
-    D2LUA_OV(14370, "Storm.Source.SSTR.UTF8_ToUTF16", ::Storm::Source::SSTR::d2lua_ov_14370, 6, "npnpnpp", "short|uint8_t|int|int"),
+    D2LUA_OV(14370, "Storm.Source.SSTR.UTF8_ToUTF16", ::Storm::Source::SSTR::d2lua_ov_14370, 6, "npnpnpp", "WCHAR|uint8_t|int|int"),
     D2LUA_OV(14371, "Storm.Source.SSTR.UTF8_DecodeNextChar", ::Storm::Source::SSTR::d2lua_ov_14371, 6, "npp", "uint8_t|int"),
     D2LUA_OV(14372, "Storm.Source.SSTR.SUniSPutUTF8", ::Storm::Source::SSTR::d2lua_ov_14372, 6, "vnp", "uint8_t"),
     D2LUA_OV(14373, "Storm.Source.SSTR.UTF8_AdvanceToCharBoundary", ::Storm::Source::SSTR::d2lua_ov_14373, 6, "npnn", "uint8_t"),

@@ -236,8 +236,8 @@ void __fastcall SHA1_BigIntPowModValue(BigData * pResult, BigData * pBase, uint3
 #endif
 
 #if !D2_OS_MAC
-void __fastcall Unreferenced_0052a5f0(void * pContext) {
-    Storm::Source::SBig::SBigIsPrime((BigData*)pContext);
+BOOL __fastcall Unreferenced_0052a5f0(void * pContext) {
+    return Storm::Source::SBig::SBigIsPrime((BigData*)pContext);
 }
 #endif
 

@@ -302,7 +302,7 @@ report_counts:
 }
 
 // 1.14d mac: 0001dbca
-int Storm::Source::SSTR::UTF8_ToUTF16(short* pszUTF16Out, int nOutMaxChars, uint8_t* pbUTF8In, int nInBytes, int* pnCharsWritten, int* pnBytesRead) {
+int Storm::Source::SSTR::UTF8_ToUTF16(uint16_t* pszUTF16Out, int nOutMaxCodeUnits, uint8_t* pbUTF8In, int nInBytes, int* pnCodeUnitsWritten, int* pnBytesRead) {
     if (!UTF8_IsValidString((char*)pbUTF8In)) {
         return -1;
     }
@@ -313,7 +313,7 @@ int Storm::Source::SSTR::UTF8_ToUTF16(short* pszUTF16Out, int nOutMaxChars, uint
         pInEnd = pbUTF8In + nInBytes;
     }
     uint8_t* pInCur = pbUTF8In;
-    short* pOutCur = pszUTF16Out;
+    uint16_t* pOutCur = pszUTF16Out;
     int nResult;
     while (pInCur < pInEnd) {
         uint32_t uByteCount = gaUTF8ByteCountTable[*pInCur];
@@ -339,7 +339,7 @@ int Storm::Source::SSTR::UTF8_ToUTF16(short* pszUTF16Out, int nOutMaxChars, uint
             nAccum += pInCur[nUsed++];
         }
         uint32_t uCodepoint = nAccum - gdwUTF8ConversionTab[uByteCount];
-        if (pOutCur >= pszUTF16Out + nOutMaxChars) {
+        if (pOutCur >= pszUTF16Out + nOutMaxCodeUnits) {
         output_full:
             nResult = 1;
             goto report_counts;
@@ -353,7 +353,7 @@ int Storm::Source::SSTR::UTF8_ToUTF16(short* pszUTF16Out, int nOutMaxChars, uint
         } else if (uCodepoint > 0x10ffff) {
             *pOutCur++ = (short)0xfffd;
         } else {
-            if (pOutCur + 1 >= pszUTF16Out + nOutMaxChars) {
+            if (pOutCur + 1 >= pszUTF16Out + nOutMaxCodeUnits) {
                 goto output_full;
             }
             pOutCur[0] = (short)((uCodepoint - 0x10000) >> 10) - 0x2800;
@@ -367,8 +367,8 @@ report_counts:
     if (pnBytesRead != NULL) {
         *pnBytesRead = pInCur - pbUTF8In;
     }
-    if (pnCharsWritten != NULL) {
-        *pnCharsWritten = pOutCur - pszUTF16Out;
+    if (pnCodeUnitsWritten != NULL) {
+        *pnCodeUnitsWritten = pOutCur - pszUTF16Out;
     }
     return nResult;
 }

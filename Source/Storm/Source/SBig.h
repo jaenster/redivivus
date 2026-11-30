@@ -116,7 +116,7 @@ void __stdcall SBigPowMod(struct BigData * pResult, struct BigData * pBase, stru
 // @renamed-from SBIG_MillerRabinTestWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigIsPrime -> 100999e0, single bl .IsPrime__FRC9BigBufferR8BigStack (2 args -> 1-arg C API). 1.14d: 1-arg forwarder onto BigBuffer_IsPrime 00425350.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigIsPrime(struct BigData * pBigNum);
+BOOL __stdcall SBigIsPrime(struct BigData * pBigNum);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 // @was SBIG_DynArray_GetElementPtr (pass 6, 2026.08.28)
@@ -232,7 +232,7 @@ void __thiscall TSBaseArray_Ui_Copy(struct TSGrowableArray_Ui * pArray, uint32_t
 // @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
 // @oracle-method CONFIRMED. Compute n = arg + m_count; when m_alloc is below n, and only when the flag is set, call CalcChunkSize then round n up to that chunk, then call ReallocData with n - the oracle's .Reserve__34TSGrowableArray<3RGN,10TSCD<3RGN>>FUi,i at 10040af0, including the bool second parameter that selects chunk rounding. Byte instantiation, SMem tag 0x708880.
 // @struct The container header is +0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk. BigBuffer extends it with +0x10 m_offset, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
-void __thiscall TSGrowableArray_Uc_Reserve(uint32_t * pArray, uint32_t nAdditional, int32_t bAlignToGranularity);
+void __thiscall TSGrowableArray_Uc_Reserve(struct TSGrowableArray_Uc * pArray, uint32_t nAdditional, int32_t bAlignToGranularity);
 // @module-history Pass 5 established the module (contiguous SBig.cpp COMDAT run 00420eb0-00421d80, moved out of D2Client::WindowHandle with a mechanical WND_ -> SBIG_ prefix swap, tail unverified). Pass 6 bound 35 of the 45 tails to oracle template methods; this one is among the 10 it did not.
 // @oracle-negative Pass 6: NOT a TS* method. Same flag-0 realloc fragment as 00421110, byte instantiation (SMem tag 0x708880), ZERO callers. No oracle name available; descriptive name kept.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer, not a bitset. Chunk cap = 256/sizeof(element).
@@ -274,12 +274,12 @@ int32_t __thiscall SBIG_ArrayByteAppendData(struct TSGrowableArray_Uc * pArray, 
 // @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
 // @oracle-method PLAUSIBLE with a named caveat. Matches the oracle's .New__34TSGrowableArray<3RGN,10TSCD<3RGN>>Fv @10041370: calls CalcChunkSize and ReallocData, returns m_data + old_count, then increments the count. CAVEAT: New() and NewElement() are genuinely indistinguishable for a POD element type - both oracle instantiations collapse to the same body - so the choice between the two names is not established.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
-int32_t __fastcall TSGrowableArray_Uc_New(uint32_t * pArray);
+uint8_t * __fastcall TSGrowableArray_Uc_New(struct TSGrowableArray_Uc * pArray);
 // @was SBIG_ArrayByteSetSize (pass 6, 2026.08.28)
 // @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
 // @oracle-method CONFIRMED. Matches the oracle's .SetCount__38TSGrowableArray<5RECTF,12TSCD<5RECTF>>FUi @1003cdb0 with the element construct/destruct loops collapsed away, as they are for a POD element type. Byte instantiation.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
-void __thiscall TSGrowableArray_Uc_SetCount(uint32_t * pArray, uint32_t nNewCount);
+void __thiscall TSGrowableArray_Uc_SetCount(struct TSGrowableArray_Uc * pArray, uint32_t nNewCount);
 // @module-history Pass 5 established the module (contiguous SBig.cpp COMDAT run 00420eb0-00421d80, moved out of D2Client::WindowHandle with a mechanical WND_ -> SBIG_ prefix swap, tail unverified). Pass 6 bound 35 of the 45 tails to oracle template methods; this one is among the 10 it did not.
 // @note Thunk onto SBIG_ArrayByteAppendData 004218b0. Pass 6 found no oracle counterpart; name kept.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer, not a bitset. Chunk cap = 256/sizeof(element).
@@ -361,15 +361,15 @@ void __stdcall SBigInc(struct BigData * pDstBignum, struct BigData * pSrcBignum)
 // @renamed-from SBIG_IsOddWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigIsOdd -> 10099a70, single bl .IsOdd__FRC9BigBuffer. 1.14d: 1-arg forwarder onto BigBuffer_IsOdd 00422710.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigIsOdd(struct BigData * pBigNum);
+BOOL __stdcall SBigIsOdd(struct BigData * pBigNum);
 // @renamed-from SBIG_IsOneWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigIsOne -> 10099a30, single bl .IsOne__FRC9BigBuffer. 1.14d: 1-arg forwarder onto BigBuffer_IsOne 00422750.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigIsOne(struct BigData * pBigNum);
+BOOL __stdcall SBigIsOne(struct BigData * pBigNum);
 // @renamed-from SBIG_IsZeroWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigIsZero -> 100999a0, single bl .IsZero__FRC9BigBuffer. 1.14d: 1-arg forwarder onto BigBuffer_IsZero 00422780.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigIsZero(struct BigData * pBigNum);
+BOOL __stdcall SBigIsZero(struct BigData * pBigNum);
 // @renamed-from SBIG_BitwiseNotWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigNot -> 10099580, single bl .Not__FR9BigBufferRC9BigBuffer (2 args). 1.14d: 2-arg forwarder onto BigBuffer_Not 004228c0.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.

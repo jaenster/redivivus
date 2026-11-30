@@ -119,10 +119,11 @@ namespace Storm::Source::SBMP {
 // @oracle-source Storm export vector SBmpDecodeImage @100cbc64 -> code 10004d00 = the traceback-named function .SBmpDecodeImage, in Mac PPC 1.10b Storm
 // @rename-basis Behaviour. The only SBmp entry point that touches no file at all: it takes a source pointer and a byte count instead of a path, and it is the only one with an explicit format-selector argument. SBmpAllocLoadImage 006c6e70 calls it twice - once with a NULL destination to probe the dimensions, once to decode - which is what a decode-from-memory primitive is for.
 // @former-name SBMP_LoadImageFromMemory
+// Returns BOOL. Selectors 1, 2 and 3 dispatch to the BMP, PCX and TGA memory decoders. The selector-2 branch calls SBMP_DecodePcxMem at 006c6990.
 #if !defined(_WIN32) && D2_MAC_CARBON
-int __stdcall SBmpDecodeImage(int nFormat, const void * pData, uint32_t nDataSize, void * pPalette, uint8_t * pbPixels, int nPixelBufSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp);
+BOOL __stdcall SBmpDecodeImage(int nFormat, const void * pData, uint32_t nDataSize, void * pPalette, uint8_t * pbPixels, int nPixelBufSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp);
 #else
-int __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, void * pPalette, uint8_t * pbPixels, int nPixelBufSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp);
+BOOL __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, void * pPalette, uint8_t * pbPixels, int nPixelBufSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp);
 #endif
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
@@ -137,7 +138,7 @@ int __fastcall SBMP_CompressGifImage(int nSrcLen, uint8_t * pSrcPixels, uint8_t 
 // @oracle-source Storm export vector SBmpLoadImage @100cbc6c -> code 10004ae0 = the traceback-named function .SBmpLoadImage, in Mac PPC 1.10b Storm
 // @rename-basis Behaviour plus a cross-architecture body match. .SBmpLoadImage @10004ae0 reads r3..r9, i.e. exactly seven arguments, and this is the only SBmp entry point that takes a filename and writes into a caller-supplied bounded buffer. Discriminated from SBmpAllocLoadImage 006c6e70 (allocates the destination) and from SBmpDecodeImage 006c6a80 (takes a memory buffer plus length and an explicit format selector).
 // @former-name SBMP_LoadImageFromFile
-uint32_t __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, int nFlags, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp);
+BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, int nPixelBufferSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp);
 // Writes an image to a file, choosing the encoder from the filename extension (.pcx, .gif, .tga, else BMP). Validates the arguments, derives dwStride from width and bpp when it is 0, CreateFileA, dispatches to SBMP_WritePCX / SBMP_WriteGIF / SBMP_WriteTGA / SBMP_WriteBMP, closes.
 // @oracle SBmpSaveImageEx
 // @oracle-source PEF traceback-table function name .SBmpSaveImageEx @100047c0 in Mac PPC 1.10b Storm. Internal (deliberately NOT in the 337-name export table), but a first-party compiler-emitted symbol.
@@ -149,8 +150,9 @@ void __stdcall SBmpSaveImageEx(LPCSTR szText, uint8_t * nPalette, uint8_t * pbPi
 // @oracle-source Storm export vector SBmpAllocLoadImage @100cbc5c -> code 10004ee0 in Mac PPC 1.10b Storm
 // @rename-basis Behaviour plus a cross-architecture body match. 10004ee0 reads r3..r10, i.e. exactly eight arguments, and its first act is to test r5 (the third argument) for NULL - the same ppBuffer NULL check that opens this function before SetLastError(0x57). This is the only SBmp entry that allocates the destination rather than being handed one, and the only one taking an allocator callback.
 // @former-name SBMP_LoadImageAllocated
+// Returns BOOL after the probe, depth check and pixel allocation. Zero depth selects the probe depth. A nonzero depth must match. The second SBmpDecodeImage call runs for its side effects and its result is discarded.
 // @sourcefile .\SOURCE\SBMP.CPP
-uint32_t __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOutputBuf, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp, uint32_t nBppOverride, pfnSBmpAllocCallback pfnAlloc);
+BOOL __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOutputBuf, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp, uint32_t nExpectedBpp, pfnSBmpAllocCallback pfnAlloc);
 // The public six-argument save entry point. Forwards to SBmpSaveImageEx 006c6cb0 with a stride of 0, which makes the Ex compute the stride from width and bpp.
 // @oracle SBmpSaveImage
 // @oracle-source Storm export vector SBmpSaveImage @100cbc74 -> code 10004a90 in Mac PPC 1.10b Storm

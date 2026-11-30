@@ -7562,7 +7562,7 @@ static const char kPart4[] =
     "uint32_t nCommitted;\n"
     "uint32_t nReserved;\n"
     "int nLargeBytes;\n"
-    "void *aFreeBins[9];\n"
+    "struct D2FogHeapBlockHdrStrc *aFreeBins[9];\n"
     "int nSourceLine;\n"
     "char szName[64];\n"
     "};\n"

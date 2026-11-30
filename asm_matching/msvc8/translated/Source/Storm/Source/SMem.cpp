@@ -38,8 +38,8 @@ static BOOL g_SMemInitialized = 0; D2_STATIC_GUARD(g_SMemInitialized, "g_SMemIni
 namespace Storm { namespace Source { namespace SMem {
 
 // @blizzard FatalError (SMEM.CPP)
-static void SMEM_FatalError(uint32_t nErrorCode, uint32_t * pnName, int32_t nSourceLine) {
-    SErr::SErrDisplayError(nErrorCode, (char*)pnName, nSourceLine, nullptr, 0, 1);
+static void SMEM_FatalError(uint32_t nErrorCode, char * szSourceName, int32_t nSourceLine) {
+    SErr::SErrDisplayError(nErrorCode, szSourceName, nSourceLine, nullptr, 0, 1);
     /* UINT uExitCode for ExitProcess */ ExitProcess(1);
 }
 
@@ -177,13 +177,13 @@ static uint32_t * __stdcall SMemFindHeapByHash(uint32_t * pnOutBucket, int32_t n
 }
 
 // @blizzard Warning (SMEM.CPP)
-static void __stdcall SMEM_Warning(uint32_t * pnName, int32_t nSourceLine, DWORD dwErrorCode) {
+static void __stdcall SMEM_Warning(char * szSourceName, int32_t nSourceLine, DWORD dwErrorCode) {
     SErr::SErrSetLastError(dwErrorCode);
     if (!g_SMemUnknownFlag) {
       return;
     }
 
-    SErr::SErrDisplayError(dwErrorCode, (char*)pnName, nSourceLine, nullptr, 1, 1);
+    SErr::SErrDisplayError(dwErrorCode, szSourceName, nSourceLine, nullptr, 1, 1);
 }
 
 // @blizzard UnlockHeap (SMEM.CPP)
@@ -197,24 +197,24 @@ static void SMEM_UnlockHeap(int * pnBucketIndex) {
 }
 
 #if D2_ARCH_X86
-typedef void * D2SMemLink;
+typedef D2FogHeapBlockHdrStrc * D2SMemLink;
 #endif
 
 
 // @blizzard AllocateHeap (SMEM.CPP)
-static D2FogHeapDescStrc * __stdcall SMEM_AllocateHeap(int32_t nSourceLine, uint32_t dwHash, int32_t nBucketIndex, uint32_t dwPageAlignMask, uint32_t nCommitSize, uint32_t nReserveSize, uint32_t * pnName) {
+static D2FogHeapDescStrc * __stdcall SMEM_AllocateHeap(int32_t nSourceLine, uint32_t dwHash, int32_t nBucketIndex, uint32_t dwPageAlignMask, uint32_t nCommitSize, uint32_t nReserveSize, char * szName) {
     int nNameLenBytes;
     D2FogHeapDescStrc* pHeapBlock = (D2FogHeapDescStrc*)VirtualAlloc((LPVOID)0x0, nReserveSize, 0x2000, 1);
     if (!pHeapBlock) {
-      SMEM_FatalError(8, pnName, nSourceLine);
+      SMEM_FatalError(8, szName, nSourceLine);
     }
 
     LPVOID pCommitted = VirtualAlloc(pHeapBlock, nCommitSize, 0x1000, 4);
     if (!pCommitted) {
-      SMEM_FatalError(8, pnName, nSourceLine);
+      SMEM_FatalError(8, szName, nSourceLine);
     }
-    if (pnName) {
-      nNameLenBytes = SSTR::SStrLen((char*)pnName);
+    if (szName) {
+      nNameLenBytes = SSTR::SStrLen(szName);
     } else {
       nNameLenBytes = 0;
     }
@@ -242,8 +242,8 @@ static D2FogHeapDescStrc * __stdcall SMEM_AllocateHeap(int32_t nSourceLine, uint
     pHeapBlock->nReserved = nReserveSize;
     pHeapBlock->nSourceLine = nSourceLine;
     memset(pHeapBlock->aFreeBins, 0, sizeof(pHeapBlock->aFreeBins));
-    if (pnName) {
-      SMemCopy(pHeapBlock->szName, pnName, nNameLenBytes + 1);
+    if (szName) {
+      SMemCopy(pHeapBlock->szName, szName, nNameLenBytes + 1);
     } else {
       pHeapBlock->szName[0] = '\0';
     }
@@ -252,7 +252,7 @@ static D2FogHeapDescStrc * __stdcall SMEM_AllocateHeap(int32_t nSourceLine, uint
     uint32_t nSlot = SMEM_ClaimHeapSlot(pHeapBlock);
     if (!nSlot) {
       VirtualFree(pHeapBlock, 0, 0x8000);
-      SMEM_FatalError(8, pnName, nSourceLine);
+      SMEM_FatalError(8, szName, nSourceLine);
     }
 
     pHeapBlock->dwSignature = (uint32_t)0x6f6d << 16 | nSlot;
@@ -267,7 +267,7 @@ static D2FogHeapDescStrc * __stdcall SMEM_AllocateHeap(int32_t nSourceLine, uint
 static BOOL SMEM_CheckValidBlock(void * pObject, int32_t bReportError, char * szSourceName, int32_t nSourceLine) {
     if (!pObject) {
       if (bReportError) {
-        SMEM_Warning((uint32_t*)szSourceName, nSourceLine, 0x85100081);
+        SMEM_Warning(szSourceName, nSourceLine, 0x85100081);
       }
 
       return 0;
@@ -275,20 +275,20 @@ static BOOL SMEM_CheckValidBlock(void * pObject, int32_t bReportError, char * sz
     D2FogHeapBlockHdrStrc* pHdr = (D2FogHeapBlockHdrStrc*)pObject - 1;
     if (*(short int*)((intptr_t)&pHdr->uLink + 2) != 0x6f6d) {
       if (bReportError) {
-        SMEM_Warning((uint32_t*)szSourceName, nSourceLine, 0x8510007c);
+        SMEM_Warning(szSourceName, nSourceLine, 0x8510007c);
       }
 
       return 0;
     }
     if (pHdr->byFlags & 2) {
       if (bReportError) {
-        SMEM_Warning((uint32_t*)szSourceName, nSourceLine, 0x8510007a);
+        SMEM_Warning(szSourceName, nSourceLine, 0x8510007a);
       }
 
       return 0;
     }
     if (pHdr->byFlags & 1 && *(short int*)((char*)pHdr + pHdr->wBlockSize - pHdr->byPadding - 2) != 0x12b1 && bReportError) {
-      SMEM_Warning((uint32_t*)szSourceName, nSourceLine, 0x8510007b);
+      SMEM_Warning(szSourceName, nSourceLine, 0x8510007b);
     }
 
     return 1;
@@ -374,11 +374,7 @@ static void SMEM_FreeHeapBlock(D2FogHeapBlockHdrStrc * pwBlock, D2FogHeapDescStr
         uBinIndex = 8;
       }
 
-#if D2_ARCH_X64 || D2_ARCH_ARM64
       pwBlock->uLink.pNextFree = nHeap->aFreeBins[uBinIndex];
-#else
-      pwBlock->uLink.pNextFree = (D2FogHeapBlockHdrStrc*)nHeap->aFreeBins[uBinIndex];
-#endif
 #if D2_ARCH_X64 || D2_ARCH_ARM64
       nHeap->aFreeBins[uBinIndex] = SMEM_LinkFromBlock(nHeap, pwBlock);
 #else
@@ -614,7 +610,7 @@ D2FogHeapDescStrc * * __fastcall SMEM_DestroyHeap(D2FogHeapDescStrc * * ppHeap) 
 
       if (!(byFlags & 0x40)) {
         if (!gnSSystemOption3) {
-          SMEM_Warning((uint32_t*)pHeap->szName, pHeap->nSourceLine, 0x8510007e);
+          SMEM_Warning(pHeap->szName, pHeap->nSourceLine, 0x8510007e);
         } else {
           wsprintfA(szErrorMsg, "Storm Error : memory never released -- %s, %i\n", pHeap->szName, pHeap->nSourceLine);
           OutputDebugStringA(szErrorMsg);
@@ -806,7 +802,7 @@ int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_Warning((uint32_t*)"SMemFindNextBlock()", -1, 0x8510007d);
+        SMEM_Warning((char*)"SMemFindNextBlock()", -1, 0x8510007d);
         return 0;
       }
     }
@@ -921,7 +917,7 @@ int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, SMe
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_Warning((uint32_t*)"SMemFindNextHeap()", -1, 0x8510007d);
+        SMEM_Warning((char*)"SMemFindNextHeap()", -1, 0x8510007d);
         return 0;
       }
     }
@@ -991,7 +987,7 @@ BOOL __stdcall SMemFree(void * pObject, char * szFile, int32_t nLine, DWORD dwFl
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_Warning((uint32_t*)"SMemFree()", -1, 0x8510007d);
+        SMEM_Warning((char*)"SMemFree()", -1, 0x8510007d);
         return 0;
       }
     }
@@ -1028,7 +1024,7 @@ HSHEAP __stdcall SMemGetHeapByCaller(char * pszName, uint32_t dwHashSeed) {
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_Warning((uint32_t*)"SMemGetHeapByCaller()", -1, 0x8510007d);
+        SMEM_Warning((char*)"SMemGetHeapByCaller()", -1, 0x8510007d);
         return 0;
       }
     }
@@ -1041,7 +1037,7 @@ HSHEAP __stdcall SMemGetHeapByPtr(uint8_t * pObject) {
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_Warning((uint32_t*)"SMemGetHeapByPtr()", -1, 0x8510007d);
+        SMEM_Warning((char*)"SMemGetHeapByPtr()", -1, 0x8510007d);
         return 0;
       }
     }
@@ -1072,7 +1068,7 @@ int32_t __stdcall SMemGetSize(void * pObject, char * szSourceFile, int32_t nSour
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_Warning((uint32_t*)"SMemGetSize()", -1, 0x8510007d);
+        SMEM_Warning((char*)"SMemGetSize()", -1, 0x8510007d);
         return -1;
       }
     }
@@ -1103,12 +1099,12 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_Warning((uint32_t*)"SMemHeapCreate()", -1, 0x8510007d);
+        SMEM_Warning((char*)"SMemHeapCreate()", -1, 0x8510007d);
         return 0;
       }
     }
     if (nReserved) {
-      SMEM_Warning((uint32_t*)"SMemHeapCreate()", -1, 0x57);
+      SMEM_Warning((char*)"SMemHeapCreate()", -1, 0x57);
       return 0;
     }
     if (nMaxSize & 0xfff) {
@@ -1154,7 +1150,7 @@ HSHEAP __stdcall SMemHeapCreate(int32_t nReserved, uint32_t nMaxSize, uint32_t d
           SMEM_AllocateHeap(0, gnSMemHeapIdCounter, nHeapId, 0x1000, nMaxSize, 0x10000, nullptr);
           /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(DebugMemoryCriticalSection + nHeapId);
           if (!gnSMemHeapIdCounter) {
-            SMEM_Warning((uint32_t*)"SMemHeapCreate()", -1, 8);
+            SMEM_Warning((char*)"SMemHeapCreate()", -1, 8);
           }
 
           return gnSMemHeapIdCounter;
@@ -1177,7 +1173,7 @@ int32_t __stdcall SMemHeapDestroy(HSHEAP nHeapId) {
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_Warning((uint32_t*)"SMemHeapDestroy()", -1, 0x8510007d);
+        SMEM_Warning((char*)"SMemHeapDestroy()", -1, 0x8510007d);
         return 0;
       }
     }
@@ -1209,7 +1205,7 @@ BOOL __stdcall SMemHeapFree(HSHEAP nHeapId, uint32_t dwFlags, void * pObject) {
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_Warning((uint32_t*)"SMemHeapFree()", -1, 0x8510007d);
+        SMEM_Warning((char*)"SMemHeapFree()", -1, 0x8510007d);
         return 0;
       }
     }
@@ -1254,7 +1250,7 @@ int32_t __stdcall SMemHeapSize(HSHEAP nHeapId, uint32_t dwFlags, void * pObject)
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_Warning((uint32_t*)"SMemHeapSize()", -1, 0x8510007d);
+        SMEM_Warning((char*)"SMemHeapSize()", -1, 0x8510007d);
         return -1;
       }
     }
@@ -1382,7 +1378,7 @@ static uint32_t * __stdcall SMEM_AllocateHeapBlock(uint32_t nSize, uint8_t byFla
           nNeededTotal = nBinIndex;
         }
 
-        pActiveHeap = SMEM_AllocateHeap(pHeap->nSourceLine, pHeap->nHash, pHeap->nBucketIndex, nNeededTotal >> 3, nNeededTotal >> 3, nNeededTotal, (uint32_t*)pHeap->szName);
+        pActiveHeap = SMEM_AllocateHeap(pHeap->nSourceLine, pHeap->nHash, pHeap->nBucketIndex, nNeededTotal >> 3, nNeededTotal >> 3, nNeededTotal, pHeap->szName);
         if (!pActiveHeap) {
           return nullptr;
         }
@@ -1470,7 +1466,7 @@ static uint32_t * __stdcall SMEM_SatisfyAllocRequest(D2FogHeapDescStrc * pHeap, 
         *pnLockIndex = -1;
       }
 
-      SMEM_FatalError(8, (uint32_t*)pHeap->szName, pHeap->nSourceLine);
+      SMEM_FatalError(8, pHeap->szName, pHeap->nSourceLine);
     }
     if (pHeap) {
       uint32_t* pMemory;
@@ -1500,10 +1496,10 @@ static uint32_t * __stdcall SMEM_SatisfyAllocRequest(D2FogHeapDescStrc * pHeap, 
       *pnLockIndex = -1;
     }
     if (pHeap->szName[0] == '\0') {
-      SMEM_FatalError(8, (uint32_t*)"SMemHeapAlloc()", -1);
+      SMEM_FatalError(8, (char*)"SMemHeapAlloc()", -1);
     }
 
-    SMEM_FatalError(8, (uint32_t*)pHeap->szName, pHeap->nSourceLine);
+    SMEM_FatalError(8, pHeap->szName, pHeap->nSourceLine);
 }
 
 static uint32_t * __stdcall SMEM_SatisfyReAllocRequest(int * pnLockIndex, D2FogHeapDescStrc * pHeap, void * pOldObject, D2FogHeapBlockHdrStrc * pBlock, uint8_t byFlags, uint32_t nNewSize) {
@@ -1564,7 +1560,7 @@ void * __stdcall SMemAlloc(uint32_t nSize, char * szFile, uint32_t nLine, uint32
                          Call as stdcall, not cdecl. */ if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_FatalError(0x8510007d, (uint32_t*)"SMemAlloc()", -1);
+        SMEM_FatalError(0x8510007d, (char*)"SMemAlloc()", -1);
       }
     }
 
@@ -1581,7 +1577,7 @@ void * __stdcall SMemAlloc(uint32_t nSize, char * szFile, uint32_t nLine, uint32
       }
     }
 
-    pHeap = SMEM_AllocateHeap(nLineSaved, nHeapId, nBucketIndex, 0x1000, 0x1000, 0x10000, (uint32_t*)szFile);
+    pHeap = SMEM_AllocateHeap(nLineSaved, nHeapId, nBucketIndex, 0x1000, 0x1000, 0x10000, szFile);
     alloc_from_heap:
     pMemory = SMEM_SatisfyAllocRequest(pHeap, nFlags, nSize, (int*)&nLine);
     if (nLine != -1) {
@@ -1600,7 +1596,7 @@ BOOL __stdcall SMemDumpState(pfnSMemDumpCallback pfnCallback, uint32_t dwCallbac
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_Warning((uint32_t*)"SMemDumpState()", -1, 0x8510007d);
+        SMEM_Warning((char*)"SMemDumpState()", -1, 0x8510007d);
         return 0;
       }
     }
@@ -1625,7 +1621,7 @@ uint32_t * __stdcall SMemHeapAlloc(HSHEAP nHeapId, uint32_t dwAllocFlags, uint32
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_FatalError(0x8510007d, (uint32_t*)"SMemHeapAlloc()", -1);
+        SMEM_FatalError(0x8510007d, (char*)"SMemHeapAlloc()", -1);
       }
     }
 
@@ -1641,7 +1637,7 @@ uint32_t * __stdcall SMemHeapAlloc(HSHEAP nHeapId, uint32_t dwAllocFlags, uint32
       }
       if (!pHeap) {
         LeaveCriticalSection(&DebugMemoryCriticalSection[nSlot]);
-        SMEM_FatalError(6, (uint32_t*)"SMemHeapAlloc()", -1);
+        SMEM_FatalError(6, (char*)"SMemHeapAlloc()", -1);
       }
     }
 
@@ -1663,7 +1659,7 @@ uint32_t * __stdcall SMemHeapReAlloc(uint32_t nHeapId, uint32_t dwAllocFlags, ui
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_FatalError(0x8510007d, (uint32_t*)"SMemHeapReAlloc()", -1);
+        SMEM_FatalError(0x8510007d, (char*)"SMemHeapReAlloc()", -1);
       }
     }
 
@@ -1706,7 +1702,7 @@ void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, char * szSourceFile,
     if (!g_SMemInitialized) {
       SMemInitialize();
       if (!g_SMemInitialized) {
-        SMEM_FatalError(0x8510007d, (uint32_t*)"SMemReAlloc()", -1);
+        SMEM_FatalError(0x8510007d, (char*)"SMemReAlloc()", -1);
       }
     }
 

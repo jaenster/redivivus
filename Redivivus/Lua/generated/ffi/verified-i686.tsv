@@ -2069,7 +2069,7 @@ V	D2FogDebugModuleEntryStrc	57b2f3e5ba6645ae	ok
 V	D2FogDebugModuleTableStrc	0f10e7515ece9b23	ok
 V	D2FogHeapBlockHdrStrc	fff609a4706b795b	ok
 V	D2FogHeapBlockLinkUnion	906589aeca83d331	ok
-V	D2FogHeapDescStrc	e593d61fb4d3e435	ok
+V	D2FogHeapDescStrc	7d473b380711c07f	ok
 V	D2FogLargeBlockHdrStrc	5c7beac722d65aa0	ok
 V	D2FogModuleNodeStrc	e11cc71287ee3869	ok
 V	D2FontCacheEntryStrc	b44a57d6bbc8964b	ok

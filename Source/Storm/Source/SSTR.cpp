@@ -2790,7 +2790,8 @@ int __stdcall UTF8_CalculateUTF16Length(char * szText, int nMaxBytes, int * pnBy
     return nUTF16Len;
 }
 
-int __stdcall UTF8_ToUTF16(short * pszUTF16Out, int nOutMaxChars, uint8_t * pbUTF8In, int nInBytes, int * pnCharsWritten, int * pnBytesRead) {
+// The source length and consumption count UTF-8 bytes. Output capacity and written length count WCHAR units. Success writes and counts the terminating NUL and leaves the source cursor at it. Returns zero after writing NUL, one when the output lacks room, or a negative value for an input failure.
+int __stdcall UTF8_ToUTF16(WCHAR * pszUTF16Out, int nOutMaxCodeUnits, uint8_t * pbUTF8In, int nInBytes, int * pnCodeUnitsWritten, int * pnBytesRead) {
     uint8_t* pOutCur;
     int iAccum;
     int iResult;
@@ -2845,7 +2846,7 @@ int __stdcall UTF8_ToUTF16(short * pszUTF16Out, int nOutMaxChars, uint8_t * pbUT
         }
 
         uByteCount = iAccum - gdwUTF8ConversionTab[uByteCount];
-        if (pInStart >= (unsigned char*)(pszUTF16Out + nOutMaxChars)) {
+        if (pInStart >= (unsigned char*)(pszUTF16Out + nOutMaxCodeUnits)) {
           output_full:
           iAccum = 1;
           goto report_counts;
@@ -2864,7 +2865,7 @@ int __stdcall UTF8_ToUTF16(short * pszUTF16Out, int nOutMaxChars, uint8_t * pbUT
           pInStart += sizeof(uint16_t);
           pbUTF8In += sizeof(uint16_t);
         } else {
-          if (pbUTF8In >= (unsigned char*)(pszUTF16Out + nOutMaxChars)) {
+          if (pbUTF8In >= (unsigned char*)(pszUTF16Out + nOutMaxCodeUnits)) {
             goto output_full;
           }
 
@@ -2883,8 +2884,8 @@ int __stdcall UTF8_ToUTF16(short * pszUTF16Out, int nOutMaxChars, uint8_t * pbUT
     if (pnBytesRead) {
       *pnBytesRead = (int)(pOutStart - pInEnd);
     }
-    if (pnCharsWritten) {
-      *pnCharsWritten = (int)((intptr_t)pInStart - (intptr_t)pszUTF16Out >> 1);
+    if (pnCodeUnitsWritten) {
+      *pnCodeUnitsWritten = (int)((intptr_t)pInStart - (intptr_t)pszUTF16Out >> 1);
     }
 
     return iAccum;
