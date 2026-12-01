@@ -3948,32 +3948,22 @@ bool __fastcall AI_Monster_ExecuteAiCommands(::SGAMEDATA * pGame, D2UnitStrc * p
 
 // 1.14d mac: 002a4eee
 bool __fastcall AI_Monster_WalkToStoredPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t pAiParam, D2PathPosStrc * pPathPos) {
-    D2MonsterAiCmdStrc* pWalkCmd;
-    if (pUnit) {
-      if (pPathPos && pPathPos->nXpos && pPathPos->nYpos) {
-        int32_t nDistToStored;
-        nDistToStored = MONSTERAI_GetDistanceToCoords(pUnit, pPathPos->nXpos, pPathPos->nYpos);
-        if ((uint32_t)nDistToStored > 0) {
-          AITACTICS_SetPathOverrides(pUnit, 7, 0, '\0');
-          MONSTERAI_CommandWalkToCoordsImmediate(pGame, pUnit, pPathPos->nXpos, pPathPos->nYpos);
-          pWalkCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 4, 0);
-          if (pWalkCmd) {
-            pWalkCmd->nCmdArg[1] = pPathPos->nXpos;
-            pWalkCmd->nCmdArg[2] = pPathPos->nYpos;
-            pWalkCmd->nCmdArg[3] = 0xc;
-            pWalkCmd->nCmdArg[4] = 10;
-          }
-
-          return true;
-        }
-
-        return false;
+    bool bWalking = false;
+    if (pUnit && pPathPos && pPathPos->nXpos && pPathPos->nYpos && MONSTERAI_GetDistanceToCoords(pUnit, pPathPos->nXpos, pPathPos->nYpos) > 0) {
+      AITACTICS_SetPathOverrides(pUnit, 7, 0, 0);
+      MONSTERAI_CommandWalkToCoordsImmediate(pGame, pUnit, pPathPos->nXpos, pPathPos->nYpos);
+      D2MonsterAiCmdStrc* pWalkCmd = Ai::AiGeneral::AI_CreateCmdIfNotExists(pGame, pUnit, 4, 0);
+      if (pWalkCmd) {
+        pWalkCmd->nCmdArg[1] = pPathPos->nXpos;
+        pWalkCmd->nCmdArg[2] = pPathPos->nYpos;
+        pWalkCmd->nCmdArg[3] = 12;
+        pWalkCmd->nCmdArg[4] = 10;
       }
 
-      return false;
+      bWalking = true;
     }
 
-    return false;
+    return bWalking;
 }
 
 bool __fastcall AI_Monster_WalkToStoredPositionSlow(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t pAiParam, D2PathPosStrc * pPathPos) {
