@@ -926,6 +926,17 @@
       ]
     },
     {
+      "name": "SFILE_CreateExecutableFolder",
+      "address": "00407540",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00407540"
+        }
+      ],
+      "namespace": "Fog::Source::SFile"
+    },
+    {
       "name": "SFILE_DeleteOldLogFiles",
       "address": "00407570",
       "lines": [

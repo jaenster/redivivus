@@ -615,6 +615,15 @@ void __fastcall SFILE_GregorianCalendarFromJulian(int32_t nJulianDay, int * pYea
     }
 }
 
+// Puts the executable's folder and a trailing '\' into szPath (ESI, nSize bytes in EDI) and creates it. Nothing in 1.14d calls it.
+static void SFILE_CreateExecutableFolder(char * szPath, DWORD nSize) {
+    *szPath = '\0';
+    if (Debug::FILETOOLS_GetExecutableFolderPath(szPath, nSize)) {
+      Storm::Source::SSTR::SStrPack(szPath, "\\", nSize);
+      SafeCreateDirectoryTree(szPath);
+    }
+}
+
 void __fastcall SFILE_DeleteOldLogFiles(char * szLogPrefix) {
     _SYSTEMTIME systemTime;
     char szFilePath[4096];
@@ -712,5 +721,7 @@ void __stdcall LOGFILE_StoreGameStartupInfo() {
 void __fastcall FILETOOLS_SetLogFilePathWithoutDateAndExtension2(char * szSuffix) {
     ::Fog::Src::LogManager::FILETOOLS_SetLogFilePathWithoutDateAndExtension2(szSuffix);
 }
+
+static void * keep_00407540 = (0 ? (SFILE_CreateExecutableFolder(*(char * *)0, *(DWORD *)0), (void *)0) : (void *)0);
 
 } // namespace Fog::Source::SFile

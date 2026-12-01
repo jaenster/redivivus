@@ -480,6 +480,13 @@ size_t __stdcall STRING_AppendStringToString(char * szDest, int32_t nDestSize, c
     return (size_t)(pSrcScan + (nDestLen - (intptr_t)szSrc));
 }
 
+// STRING_FormatVarArgs on a va_list: formats into szDest (EDI) of nDestSize (ESI) bytes and always terminates. Nothing in 1.14d calls it.
+static int STRING_FormatVaList(char * szDest, int32_t nDestSize, char * szFormat, va_list args) {
+    int nWritten = vsnprintf(szDest, nDestSize - 1, szFormat, args);
+    szDest[nDestSize - 1] = '\0';
+    return nWritten;
+}
+
 // Convention __cdecl_ediesi: the destination and its size arrive in EDI/ESI, the format and its arguments on the stack. A model, not custom storage, because the decompiler drops custom register parameters at a varargs call site.
 int STRING_FormatVarArgs(char * szDest, int32_t nDestSize, char * szFormat, ...) {
     va_list __va;
@@ -682,6 +689,7 @@ static bool DEBUG_CaptureThreadContext(uint32_t dwThreadId, LPCONTEXT pContext) 
 #endif
 
 static void * keep_00403fa0 = (0 ? (FILETOOLS_ExtractDirectory(*(char * *)0, *(uint32_t *)0, *(char * *)0), (void *)0) : (void *)0);
+static void * keep_004041d0 = (0 ? (STRING_FormatVaList(*(char * *)0, *(int32_t *)0, *(char * *)0, *(va_list *)0), (void *)0) : (void *)0);
 #if defined(_WIN32)
 static void * keep_00404100 = (0 ? (Unreferenced_00404100(*(LPWSTR *)0, *(uint16_t *)0), (void *)0) : (void *)0);
 #endif

@@ -203,6 +203,19 @@ static void __stdcall CloseSocket(D2QSSocketStrc * pQServer) {
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pQServer->pSafesock->pSync);
 }
 
+// Frees pSocket's (ESI) safesock once its socket thread exists, and forgets it. Nothing in 1.14d calls it.
+static void QSSOCKET_FreeSafesock(D2QSSocketStrc * pSocket) {
+    if (!pSocket) {
+      return;
+    }
+
+    D2NetDataStrc* pNetData = pSocket->pSafesock;
+    if (pNetData && pNetData->hSocketThread) {
+      Safesock::Free(pNetData);
+      pSocket->pSafesock = 0;
+    }
+}
+
 // Socket receive loop, passed as thread proc to Fog::Safesock::Create_Flag0
 // 1.14d mac: 002ed89d
 int __stdcall ReceiveLoopCallback(D2QSSocketStrc * pQSSocket) {
@@ -459,5 +472,7 @@ int32_t __stdcall NET_MCP_CLIENT_Send(D2QSSocketStrc * pQSocket, char * pBytes, 
     int nSendResult = NET_MCP_CLIENT_SendPacketToQSocket(pQSocket, (char*)aSendBuf, (uint16_t)nTotalSendSize);
     return nSendResult + (nDataSizeNoHeader - nTotalSendSize);
 }
+
+static void * keep_006bc370 = (0 ? (QSSOCKET_FreeSafesock(*(D2QSSocketStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace Fog::Src::D2QSSocket

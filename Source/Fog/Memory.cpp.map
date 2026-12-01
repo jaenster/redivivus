@@ -52,6 +52,17 @@
       ]
     },
     {
+      "name": "GetPoolBlockSize",
+      "address": "00409200",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00409200"
+        }
+      ],
+      "namespace": "Fog::Memory"
+    },
+    {
       "name": "FindFirstFreeBit",
       "address": "00409220",
       "lines": [
@@ -385,6 +396,17 @@
           "Stack[0xc]:4"
         ]
       ]
+    },
+    {
+      "name": "GetPoolManagerOrGlobal",
+      "address": "004099c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004099c0"
+        }
+      ],
+      "namespace": "Fog::Memory"
     },
     {
       "name": "FindBlockContainingAddress",

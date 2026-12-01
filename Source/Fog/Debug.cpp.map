@@ -580,6 +580,17 @@
       "dh": "257d6566"
     },
     {
+      "name": "DEBUG_SetCurrentProcessHandle",
+      "address": "00402b50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402b50"
+        }
+      ],
+      "namespace": "Fog::Debug"
+    },
+    {
       "name": "ZeroStruct36Bytes",
       "address": "00402b60",
       "lines": [
