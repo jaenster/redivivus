@@ -12,6 +12,10 @@
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+// Set-bit count of a 32-bit value, as a macro: the partial sum is expanded twice, as 0x604940 shows.
+#define D2CMP_BITCOUNT_PARTIAL(x) ((x) - (((x) >> 1) & 0x77777777) - (((x) >> 2) & 0x33333333) - (((x) >> 3) & 0x11111111))
+#define D2CMP_BITCOUNT(x) (((D2CMP_BITCOUNT_PARTIAL(x) + (D2CMP_BITCOUNT_PARTIAL(x) >> 4)) & 0x0f0f0f0f) % 0xff)
+
 
 namespace D2CMP {
 
@@ -41,43 +45,41 @@ void __fastcall SPRITECACHE_LRU_RemoveCacheEntryCallback(D2LRUCacheNodeStrc * pE
 }
 
 uint32_t __stdcall CELCMP_AllocateCelListKey(uint32_t nFormat, uint32_t dwNumDirections, void * * ppRawData, int32_t bRawData) {
-    uint32_t nFrameCount = dwNumDirections;
-    uint32_t nAllocatedKey = nFormat;
-    uint32_t nBitShift1 = dwNumDirections >> 2 & 0x33333333;
-    uint32_t nBitShift2 = dwNumDirections >> 1 & 0x77777777;
-    uint32_t nBitCount = dwNumDirections >> 3 & 0x11111111;
-    if (((dwNumDirections - nBitShift2 - nBitShift1 - nBitCount >> 4) - nBitShift2 - nBitShift1 - nBitCount + dwNumDirections & 0xf0f0f0f) % 0xff != 1) {
+    if (D2CMP_BITCOUNT(dwNumDirections) != 1) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ff);
       exit(-1);
     }
-    if (!(dwNumDirections <= 0x20)) {
+
+    if (dwNumDirections > 0x20) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x200);
       exit(-1);
     }
 
-    ::CELLIST* pCelEntry;
-    if (!((int)nFormat < 2)) {
+    if ((int32_t)nFormat >= 2) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x201);
       exit(-1);
     }
 
-    pCelEntry = SRC::CelCmp::gCelCmpCacheHandler.NewLock(&nFormat, (int32_t*)&dwNumDirections);
-    pCelEntry->m_frames.Clear();
-    pCelEntry->nFormat = nAllocatedKey;
-    pCelEntry->nDirections = nFrameCount;
-    pCelEntry->nFrameCount = 0;
-    pCelEntry->dwFlags = 0;
+    uint32_t nKey;
+    int32_t hLock;
+    ::CELLIST* pCelList = SRC::CelCmp::gCelCmpCacheHandler.NewLock(&nKey, &hLock);
+    pCelList->m_frames.Clear();
+    pCelList->nFormat = nFormat;
+    pCelList->nDirections = dwNumDirections;
+    pCelList->nFrameCount = 0;
+    pCelList->dwFlags = 0;
     if (bRawData) {
-      pCelEntry->dwFlags = 4;
+      pCelList->dwFlags = 4;
       if (ppRawData) {
-        pCelEntry->pRawData = *ppRawData;
+        pCelList->pRawData = *ppRawData;
       }
     }
-    if (dwNumDirections) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&SRC::CelCmp::gCelCmpCacheHandler.tSync.m_critsect);
+
+    if (hLock) {
+      LeaveCriticalSection(&SRC::CelCmp::gCelCmpCacheHandler.tSync.m_critsect);
     }
 
-    return nFormat;
+    return nKey;
 }
 
 int __stdcall TILEPROJECT_GetSoundIndexIndex(D2TileLibraryEntryStrc * pComp8) {
