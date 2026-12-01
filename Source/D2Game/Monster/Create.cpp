@@ -70,39 +70,30 @@ void __fastcall MONSTER_SetClearPartyFlags(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 static void __fastcall MONSTER_EquipFromClassTable(D2UnitStrc * pUnit) {
-    int nClassId;
-    D2MonEquipEntryStrc sEquipEntry;
-    int bNormalCode;
-    if (!pUnit) {
-      nClassId = -1;
-    } else {
-      nClassId = pUnit->nClassId;
-    }
-
+    const int nClassId = !pUnit ? -1 : pUnit->nClassId;
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    int nMonsterLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    uint32_t* pEquipTableEntry = (uint32_t*)&gaMonsterEquipTable[nClassId - 540];
-    for (int nEquipSlotsLeft = 0; nEquipSlotsLeft < 4; nEquipSlotsLeft++) {
-      D2ItemsTxt* pItemsTxt;
-      sEquipEntry.dwItemCode = *pEquipTableEntry;
-      *(uint32_t*)((char*)&sEquipEntry + 4) = pEquipTableEntry[1];
-      pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(sEquipEntry.dwItemCode, &bNormalCode);
+    const int nMonsterLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    const D2MonEquipEntryStrc* pEquipEntry = (const D2MonEquipEntryStrc*)&gaMonsterEquipTable[nClassId - 540];
+
+    int nItemId;
+    int nCount = 4;
+    do {
+      D2MonEquipEntryStrc sEquipEntry = *pEquipEntry;
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pEquipEntry->dwItemCode, &nItemId);
       switch (pGame->nDifficulty) {
-        case 1:
-          {
-            sEquipEntry.dwItemCode = pItemsTxt->dwUberCode;
-            break;
-          }
-        case 2:
-          {
-            sEquipEntry.dwItemCode = pItemsTxt->dwUltraCode;
-            break;
-          }
+        case DIFFICULTY_NIGHTMARE:
+          sEquipEntry.dwItemCode = pItemsTxt->dwUberCode;
+          break;
+
+        case DIFFICULTY_HELL:
+          sEquipEntry.dwItemCode = pItemsTxt->dwUltraCode;
+          break;
       }
 
       MONSTER_CreateAndEquipItem(pGame, pUnit, &sEquipEntry, nMonsterLevel, QUALITY_MAGIC);
-      pEquipTableEntry += 6;
-    }
+      pEquipEntry += 3;
+      --nCount;
+    } while (nCount);
 }
 
 // Called when a server monster is created (from CreateMonster) to wire up quest behavior based on the monster's base class id (resolved through MonStats BaseId). Dispatches per boss/quest-monster: attaches the relevant quest record to the unit (QUEST_AttachToUnitByQuestId, e.g. Andariel->SistersToTheSlaughter, Radament->RadamentsLair, Summoner->TheSummoner, Diablo->TerrorsEnd, Baal->EveOfDestruction, Izual->TheFallenAngel, Hephasto->HellsForge, Nihlathak->BetrayalOfHaggorath, Anya-on-mount->RescueOnMountArreat) and/or applies fixed monster umods via InitUmods, sets unit flags (SUMMONER, NOTC), or special-cases (NM/Hell clone ids 0x2c0-0x2c5 get extra umods; act bosses get equip/umods; Q12 death dispatch by position). No-op for ordinary monsters.
