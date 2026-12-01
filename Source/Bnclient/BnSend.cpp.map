@@ -2387,6 +2387,27 @@
       ]
     },
     {
+      "name": "BNSEND_NibbleToHexDigit",
+      "address": "0051dd10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051dd10"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "BNSEND_NibbleToHexDigit"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "nValue",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "Unreferenced_0051dd20",
       "address": "0051dd20",
       "lines": [

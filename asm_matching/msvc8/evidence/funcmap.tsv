@@ -6712,6 +6712,7 @@ start	end	name	tu	symbol	method	detail
 0051dc70	0051dc7a	Bnclient::BnSend::BNSEND_GetTime32	Source/Bnclient/BnSend	?BNSEND_GetTime32@BnSend@Bnclient@@YGJPAJ@Z	sourcemap	sourcemap BnSend.cpp.map
 0051dc80	0051dcc6	Bnclient::BnSend::BNSEND_HashCDKeyData	Source/Bnclient/BnSend	?BNSEND_HashCDKeyData@BnSend@Bnclient@@YIXPAX0I@Z	sourcemap	sourcemap BnSend.cpp.map
 0051dcd0	0051dd0a	Bnclient::BnSend::BNNEWS_TransformCDKeyCharacter	Source/Bnclient/BnSend	?BNNEWS_TransformCDKeyCharacter@BnSend@Bnclient@@YGXEPAIPAE@Z	sourcemap	sourcemap BnSend.cpp.map
+0051dd10	0051dd20	Bnclient::BnSend::BNSEND_NibbleToHexDigit	Source/Bnclient/BnSend	?BNSEND_NibbleToHexDigit@BnSend@Bnclient@@YAHI@Z	sourcemap	sourcemap BnSend.cpp.map
 0051dd20	0051dd3b	Bnclient::BnSend::Unreferenced_0051dd20	Source/Bnclient/BnSend	?Unreferenced_0051dd20@BnSend@Bnclient@@YGHD@Z	sourcemap	sourcemap BnSend.cpp.map
 0051dd50	0051ddc2	Bnclient::BnSend::BNSEND_CalculateCDKeyChecksum	Source/Bnclient/BnSend	?BNSEND_CalculateCDKeyChecksum@BnSend@Bnclient@@YAXPADPAI@Z	sourcemap	sourcemap BnSend.cpp.map
 0051ddd0	0051df8e	Bnclient::BnSend::BNSEND_DecodeCDKeyString	Source/Bnclient/BnSend	?BNSEND_DecodeCDKeyString@BnSend@Bnclient@@YIHPAI0PAD0@Z	sourcemap	sourcemap BnSend.cpp.map
@@ -6923,6 +6924,7 @@ start	end	name	tu	symbol	method	detail
 00526e40	00526f20	D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar	Source/D2Lang/Unicode/UNISYS	?STRING_ConvertCharToWchar@UNISYS@Unicode@D2Lang@@YIPAGPAGPADH@Z	sourcemap	sourcemap UNISYS.cpp.map
 00526f20	00526f66	D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize	Source/D2Lang/Unicode/UNISYS	?STRING_CopyCharToWCharWithSetMaxSize@UNISYS@Unicode@D2Lang@@YIPAGPAGPADH@Z	sourcemap	sourcemap UNISYS.cpp.map
 00526f70	00526fa6	D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte	Source/D2Lang/Unicode/UNISYS	?UNICODE_WideToMultiByte@UNISYS@Unicode@D2Lang@@YIPADPADPAGH@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526fb0	00527083	D2Lang::Unicode::UNISYS::UNICODE_GetBidiClass	Source/D2Lang/Unicode/UNISYS	?UNICODE_GetBidiClass@UNISYS@Unicode@D2Lang@@YIHPBG@Z	sourcemap	sourcemap UNISYS.cpp.map
 00527090	00527192	D2Lang::Unicode::UNISYS::UNICODE_CheckTrailingPunctuation	Source/D2Lang/Unicode/UNISYS	?UNICODE_CheckTrailingPunctuation@UNISYS@Unicode@D2Lang@@YI_NPADHPAG@Z	sourcemap	sourcemap UNISYS.cpp.map
 005271a0	005272a3	D2Lang::Unicode::UNISYS::UNICODE_CheckLeadingPunctuation	Source/D2Lang/Unicode/UNISYS	?UNICODE_CheckLeadingPunctuation@UNISYS@Unicode@D2Lang@@YA_NPADPAG@Z	sourcemap	sourcemap UNISYS.cpp.map
 005272b0	00527651	D2Lang::Unicode::UNISYS::UNICODE_FormatPossessiveName	Source/D2Lang/Unicode/UNISYS	?UNICODE_FormatPossessiveName@UNISYS@Unicode@D2Lang@@YIXPAG00HH@Z	sourcemap	sourcemap UNISYS.cpp.map
