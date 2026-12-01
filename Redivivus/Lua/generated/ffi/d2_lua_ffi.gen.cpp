@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1394 records, arm64: 1369 records; none on any other target.
+// i686: 1401 records, arm64: 1369 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -3962,6 +3962,23 @@ static const char kPart2[] =
     "struct D2DrlgRoomAStarNodeStrc *pParent;\n"
     "struct D2DrlgRoomAStarNodeStrc *pNext;\n"
     "};\n"
+    "struct __attribute__((packed)) D2DrlgAStarContextStrc {\n"
+    "struct D2DrlgRoomAStarNodeStrc *pOpenListHead;\n"
+    "struct D2DrlgRoomAStarNodeStrc aNodes[900];\n"
+    "int32_t nNodeCount;\n"
+    "uint16_t nMinX;\n"
+    "uint16_t nMinY;\n"
+    "uint16_t nMaxX;\n"
+    "uint16_t nMaxY;\n"
+    "uint16_t nWidth;\n"
+    "uint16_t nHeight;\n"
+    "int32_t nGridStride;\n"
+    "int32_t nGridOffsetX;\n"
+    "int32_t nGridOffsetY;\n"
+    "int32_t aGridCells[50000];\n"
+    "BOOL bRandomizeDirection;\n"
+    "struct D2SeedStrc *pSeed;\n"
+    "};\n"
     "struct D2DrlgActEnvironmentData {\n"
     "int nLenght;\n"
     "int nEnvData;\n"
@@ -4298,6 +4315,15 @@ static const char kPart2[] =
     "struct D2PathPointStrc anWaypoints[201];\n"
     "};\n"
     "#pragma pack(pop)\n"
+    "struct __attribute__((packed)) D2DrlgPathSearchCtxStrc {\n"
+    "struct D2DrlgPathNodeStrc *apOpenBuckets[128];\n"
+    "struct D2DrlgPathNodeStrc *apClosedBuckets[128];\n"
+    "void *pSortedHead;\n"
+    "struct D2DrlgPathNodeStrc aNodePool[200];\n"
+    "int32_t nPoolCount;\n"
+    "void *apPropagateQueue[200];\n"
+    "int32_t nPropagateCount;\n"
+    "};\n"
     "struct __attribute__((packed)) D2DrlgPresetRoomStrc {\n"
     "int nLevelPrest;\n"
     "int nPickedFile;\n"
@@ -25035,6 +25061,43 @@ static const char kPart9[] =
     "void *pHandlerContext;\n"
     "struct D2QSQueueStrc aQueue;\n"
     "};\n"
+    "struct __attribute__((packed)) D2SockaddrInStrc {\n"
+    "u_short sin_family;\n"
+    "u_short sin_port;\n"
+    "in_addr sin_addr;\n"
+    "char sin_zero[8];\n"
+    "};\n"
+    "struct __attribute__((packed)) D2QServerClientConnectionStrc {\n"
+    "int nClientToken;\n"
+    "struct D2QServerClientConnectionStrc *pNextByToken;\n"
+    "int nRefCount;\n"
+    "int bClosePending;\n"
+    "SOCKET socket;\n"
+    "int nWorkerIndex;\n"
+    "in_addr ipAddress;\n"
+    "struct D2QServerClientConnectionStrc *pNextByIpHash;\n"
+    "uint32_t nServerToken;\n"
+    "uint32_t dwSpamWindowStartTick;\n"
+    "int nSpamBytesAccum;\n"
+    "CRITICAL_SECTION clientLock;\n"
+    "_OVERLAPPED ovRead;\n"
+    "D2QServerClientReadFlags dwReadFlags;\n"
+    "_OVERLAPPED ovWrite;\n"
+    "D2QServerClientWriteFlags dwWriteFlags;\n"
+    "struct D2QServerClientPacketStrc *pSendQueueHead;\n"
+    "struct D2SockaddrInStrc localSockaddr;\n"
+    "struct D2SockaddrInStrc peerSockaddr;\n"
+    "uint32_t dwCreatedTick;\n"
+    "uint32_t dwLastRecvTick;\n"
+    "uint32_t dwLastSendTick;\n"
+    "uint32_t dwReservedInitTickA4;\n"
+    "int nBytesRead;\n"
+    "uint32_t dwReadTransferSize;\n"
+    "char aRecvBuffer[1460];\n"
+    "};\n"
+    "struct D2QServerClientContainerStrc {\n"
+    "struct D2QServerClientConnectionStrc client;\n"
+    "};\n"
     "struct D2QServerClientListStrc {\n"
     "struct D2QServerClientConnectionStrc *pQServerClient[16];\n"
     "};\n"
@@ -25255,10 +25318,22 @@ static const char kPart9[] =
     "eD2ArenaFlags eArenaFlags;\n"
     "struct D2PoolManagerStrc *pMemoryPool;\n"
     "};\n"
+    "struct __attribute__((packed)) D2QServerHacklistEntryStrc {\n"
+    "in_addr ipAddress;\n"
+    "int nPrimaryTtlSec;\n"
+    "int nSecondaryTtlSec;\n"
+    "struct D2QServerHacklistEntryStrc *pNext;\n"
+    "};\n"
     "struct D2QServerIpConnCountEntryStrc {\n"
     "uint32_t nIpAddress;\n"
     "int nActiveConnectionCount;\n"
     "struct D2QServerIpConnCountEntryStrc *pNext;\n"
+    "};\n"
+    "struct __attribute__((packed)) D2QServerIpRateEntryStrc {\n"
+    "in_addr ipAddress;\n"
+    "uint32_t dwLastAttemptTick;\n"
+    "int nAttemptsInWindow;\n"
+    "struct D2QServerIpRateEntryStrc *pNext;\n"
     "};\n"
     "struct D2QServerModePacketNodeStrc {\n"
     "int nClientToken;\n"
@@ -25271,6 +25346,9 @@ static const char kPart9[] =
     "uint32_t nExpectedMaskedToken;\n"
     "uint32_t nMaskTableIndex;\n"
     "};\n"
+    ""
+    ;
+static const char kPart10[] =
     "struct __attribute__((packed)) D2QServerWorkerTelemetryStrc {\n"
     "LARGE_INTEGER qpcAcceptLoopAccum;\n"
     "LARGE_INTEGER qpcReserved08;\n"
@@ -25298,9 +25376,6 @@ static const char kPart9[] =
     "int nAcceptedClients;\n"
     "uint32_t dwWorkerSlotValue;\n"
     "};\n"
-    ""
-    ;
-static const char kPart10[] =
     "struct __attribute__((packed)) D2QServerStrc {\n"
     "int bUseNtLocalMode;\n"
     "int clientsCount;\n"
@@ -27448,6 +27523,9 @@ static const char kPart10[] =
     "uint8_t nCount;\n"
     "int dwParam;\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct D2SpellSelGridRegionStrc {\n"
     "int aSkillGrid[60];\n"
     "int aSkillGridRow2[60];\n"
@@ -27486,9 +27564,6 @@ static const char kPart10[] =
     "uint8_t aOutputBuffer[20];\n"
     "uint32_t nBytesAvailable;\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct D2SrpCredentialsStrc {\n"
     "char szUsername[32];\n"
     "char szPassword[32];\n"
@@ -29682,6 +29757,9 @@ static const char kPart11[] =
     "int nMaxDamage;\n"
     "eD2UnitStat *pDmgTypeStatArray;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "union ITEM_BuildSetItemTooltip_Slotm8 {\n"
     "int32_t nAdjReqDexValue;\n"
     "struct D2SetItemsTxt **ppSetItemsTxtEntry;\n"
@@ -29703,9 +29781,6 @@ static const char kPart11[] =
     "struct Item {\n"
     "uint8_t __empty;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct JPEG_CORE_PROPERTIES {\n"
     "int UseJPEGPROPERTIES;\n"
     "BYTE *DIBBytes;\n"
@@ -30772,7 +30847,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1394;
+static const int kRecords = 1401;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"

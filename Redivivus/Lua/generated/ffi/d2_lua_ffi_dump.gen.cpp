@@ -1299,7 +1299,7 @@ static void R24() {
 }
 static d2_lua_ffi_dump::Add s_tR24(&R24);
 
-// CAtlException: Source/D2Headers/d2_platform.h:1103
+// CAtlException: Source/D2Headers/d2_platform.h:1111
 static void R25() {
     using namespace d2_lua_ffi_dump;
     using namespace ::ATL;
@@ -1418,7 +1418,7 @@ static void R32() {
 }
 static d2_lua_ffi_dump::Add s_tR32(&R32);
 
-// CONTEXT: Source/D2Headers/d2_platform.h:506
+// CONTEXT: Source/D2Headers/d2_platform.h:514
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 #if !D2_MAC_CARBON
@@ -1449,7 +1449,7 @@ static void R34() {
 }
 static d2_lua_ffi_dump::Add s_tR34(&R34);
 
-// CRITICAL_SECTION: Source/D2Headers/d2_platform.h:458
+// CRITICAL_SECTION: Source/D2Headers/d2_platform.h:466
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 #if !D2_MAC_CARBON
@@ -21947,7 +21947,7 @@ static void R582() {
 }
 static d2_lua_ffi_dump::Add s_tR582(&R582);
 
-// D2GuardEntry: Source/D2Headers/d2_platform.h:162
+// D2GuardEntry: Source/D2Headers/d2_platform.h:170
 #ifdef REDIVIVUS_LOUD_GUARDS
 static void R583() {
     using namespace d2_lua_ffi_dump;
@@ -36406,7 +36406,7 @@ static void R1069() {
 }
 static d2_lua_ffi_dump::Add s_tR1069(&R1069);
 
-// D2StormLinkWords: Source/D2Headers/d2_platform.h:755
+// D2StormLinkWords: Source/D2Headers/d2_platform.h:763
 static void R1070() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormLinkWords T;
@@ -39621,7 +39621,7 @@ static void R1241() {
 }
 static d2_lua_ffi_dump::Add s_tR1241(&R1241);
 
-// EH3_EXCEPTION_REGISTRATION: Source/D2Headers/d2_platform.h:1030
+// EH3_EXCEPTION_REGISTRATION: Source/D2Headers/d2_platform.h:1038
 static void R1242() {
     using namespace d2_lua_ffi_dump;
     typedef ::EH3_EXCEPTION_REGISTRATION T;
@@ -39637,7 +39637,7 @@ static void R1242() {
 }
 static d2_lua_ffi_dump::Add s_tR1242(&R1242);
 
-// EH3_SCOPETABLE_ENTRY: Source/D2Headers/d2_platform.h:1025
+// EH3_SCOPETABLE_ENTRY: Source/D2Headers/d2_platform.h:1033
 static void R1243() {
     using namespace d2_lua_ffi_dump;
     typedef ::EH3_SCOPETABLE_ENTRY T;
@@ -39652,7 +39652,7 @@ static void R1243() {
 }
 static d2_lua_ffi_dump::Add s_tR1243(&R1243);
 
-// EH4_EXCEPTION_REGISTRATION: Source/D2Headers/d2_platform.h:1040
+// EH4_EXCEPTION_REGISTRATION: Source/D2Headers/d2_platform.h:1048
 static void R1244() {
     using namespace d2_lua_ffi_dump;
     typedef ::EH4_EXCEPTION_REGISTRATION T;
@@ -39801,7 +39801,7 @@ static void R1250() {
 }
 static d2_lua_ffi_dump::Add s_tR1250(&R1250);
 
-// FILETIME: Source/D2Headers/d2_platform.h:466
+// FILETIME: Source/D2Headers/d2_platform.h:474
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 #if !D2_MAC_CARBON
@@ -39896,7 +39896,7 @@ static void R1256() {
 }
 static d2_lua_ffi_dump::Add s_tR1256(&R1256);
 
-// GUID: Source/D2Headers/d2_platform.h:469
+// GUID: Source/D2Headers/d2_platform.h:477
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 static void R1257() {
@@ -40062,7 +40062,7 @@ static void R1264() {
 static d2_lua_ffi_dump::Add s_tR1264(&R1264);
 #endif
 
-// GrLfbInfo_t: Source/D2Headers/d2_platform.h:630
+// GrLfbInfo_t: Source/D2Headers/d2_platform.h:638
 static void R1265() {
     using namespace d2_lua_ffi_dump;
     typedef ::GrLfbInfo_t T;
@@ -40079,7 +40079,7 @@ static void R1265() {
 }
 static d2_lua_ffi_dump::Add s_tR1265(&R1265);
 
-// GrTexInfo: Source/D2Headers/d2_platform.h:631
+// GrTexInfo: Source/D2Headers/d2_platform.h:639
 static void R1266() {
     using namespace d2_lua_ffi_dump;
     typedef ::GrTexInfo T;
@@ -40132,7 +40132,7 @@ static void R1269() {
 }
 static d2_lua_ffi_dump::Add s_tR1269(&R1269);
 
-// HIMC__: Source/D2Headers/d2_platform.h:984
+// HIMC__: Source/D2Headers/d2_platform.h:992
 #ifndef _WIN32
 static void R1270() {
     using namespace d2_lua_ffi_dump;
@@ -40297,7 +40297,7 @@ static void R1277() {
 static d2_lua_ffi_dump::Add s_tR1277(&R1277);
 #endif
 
-// IMAGE_DOS_HEADER: Source/D2Headers/d2_platform.h:986
+// IMAGE_DOS_HEADER: Source/D2Headers/d2_platform.h:994
 #ifndef _WIN32
 static void R1278() {
     using namespace d2_lua_ffi_dump;
@@ -40311,7 +40311,7 @@ static void R1278() {
 static d2_lua_ffi_dump::Add s_tR1278(&R1278);
 #endif
 
-// IMAGE_NT_HEADERS: Source/D2Headers/d2_platform.h:987
+// IMAGE_NT_HEADERS: Source/D2Headers/d2_platform.h:995
 #ifndef _WIN32
 static void R1279() {
     using namespace d2_lua_ffi_dump;
@@ -40369,7 +40369,7 @@ static void R1280() {
 static d2_lua_ffi_dump::Add s_tR1280(&R1280);
 #endif
 
-// IMAGE_SECTION_HEADER: Source/D2Headers/d2_platform.h:988
+// IMAGE_SECTION_HEADER: Source/D2Headers/d2_platform.h:996
 #ifndef _WIN32
 static void R1281() {
     using namespace d2_lua_ffi_dump;
@@ -40565,7 +40565,7 @@ static void R1291() {
 }
 static d2_lua_ffi_dump::Add s_tR1291(&R1291);
 
-// LLDVRM_RESULT: Source/D2Headers/d2_platform.h:862
+// LLDVRM_RESULT: Source/D2Headers/d2_platform.h:870
 static void R1292() {
     using namespace d2_lua_ffi_dump;
     typedef ::LLDVRM_RESULT T;
@@ -40802,7 +40802,7 @@ static void R1304() {
 }
 static d2_lua_ffi_dump::Add s_tR1304(&R1304);
 
-// MEMORYSTATUS: Source/D2Headers/d2_platform.h:482
+// MEMORYSTATUS: Source/D2Headers/d2_platform.h:490
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 static void R1305() {
@@ -41018,7 +41018,7 @@ static void R1317() {
 }
 static d2_lua_ffi_dump::Add s_tR1317(&R1317);
 
-// OVERLAPPED: Source/D2Headers/d2_platform.h:470
+// OVERLAPPED: Source/D2Headers/d2_platform.h:478
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 static void R1318() {
@@ -41052,7 +41052,7 @@ static void R1319() {
 }
 static d2_lua_ffi_dump::Add s_tR1319(&R1319);
 
-// PALETTEENTRY: Source/D2Headers/d2_platform.h:474
+// PALETTEENTRY: Source/D2Headers/d2_platform.h:482
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 #if !D2_MAC_CARBON
@@ -41089,7 +41089,7 @@ static void R1321() {
 }
 static d2_lua_ffi_dump::Add s_tR1321(&R1321);
 
-// POINT: Source/D2Headers/d2_platform.h:461
+// POINT: Source/D2Headers/d2_platform.h:469
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 static void R1322() {
@@ -41141,7 +41141,7 @@ static void R1325() {
 }
 static d2_lua_ffi_dump::Add s_tR1325(&R1325);
 
-// RECT: Source/D2Headers/d2_platform.h:463
+// RECT: Source/D2Headers/d2_platform.h:471
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 static void R1326() {
@@ -41207,7 +41207,7 @@ static void R1330() {
 }
 static d2_lua_ffi_dump::Add s_tR1330(&R1330);
 
-// SECURITY_ATTRIBUTES: Source/D2Headers/d2_platform.h:488
+// SECURITY_ATTRIBUTES: Source/D2Headers/d2_platform.h:496
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 static void R1331() {
@@ -41784,7 +41784,7 @@ static void R1368() {
 }
 static d2_lua_ffi_dump::Add s_tR1368(&R1368);
 
-// SYSTEMTIME: Source/D2Headers/d2_platform.h:485
+// SYSTEMTIME: Source/D2Headers/d2_platform.h:493
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 #if !D2_MAC_CARBON
@@ -42577,7 +42577,7 @@ static void R1412() {
 static d2_lua_ffi_dump::Add s_tR1412(&R1412);
 #endif
 
-// WIN32_FIND_DATA: Source/D2Headers/d2_platform.h:985
+// WIN32_FIND_DATA: Source/D2Headers/d2_platform.h:993
 #ifndef _WIN32
 static void R1413() {
     using namespace d2_lua_ffi_dump;
@@ -42735,7 +42735,7 @@ static void R1419() {
 static d2_lua_ffi_dump::Add s_tR1419(&R1419);
 #endif
 
-// _LARGE_INTEGER: Source/D2Headers/d2_platform.h:495
+// _LARGE_INTEGER: Source/D2Headers/d2_platform.h:503
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 #if !D2_MAC_CARBON
@@ -42926,7 +42926,7 @@ static void R1427() {
 static d2_lua_ffi_dump::Add s_tR1427(&R1427);
 #endif
 
-// _Unwind_Exception: Source/D2Headers/d2_platform.h:1000
+// _Unwind_Exception: Source/D2Headers/d2_platform.h:1008
 static void R1428() {
     using namespace d2_lua_ffi_dump;
     typedef ::_Unwind_Exception T;
@@ -42989,7 +42989,7 @@ static void R1430() {
 static d2_lua_ffi_dump::Add s_tR1430(&R1430);
 #endif
 
-// __ms_timeval: Source/D2Headers/d2_platform.h:286
+// __ms_timeval: Source/D2Headers/d2_platform.h:294
 #ifdef _WIN32
 #ifdef __LP64__
 static void R1431() {
@@ -43007,7 +43007,7 @@ static d2_lua_ffi_dump::Add s_tR1431(&R1431);
 #endif
 #endif
 
-// _iobuf: Source/D2Headers/d2_platform.h:118
+// _iobuf: Source/D2Headers/d2_platform.h:126
 #ifndef _FILE_DEFINED
 static void R1432() {
     using namespace d2_lua_ffi_dump;
@@ -43040,7 +43040,7 @@ static void R1433() {
 }
 static d2_lua_ffi_dump::Add s_tR1433(&R1433);
 
-// _struct_1227: Source/D2Headers/d2_platform.h:224
+// _struct_1227: Source/D2Headers/d2_platform.h:232
 #ifdef _WIN32
 #ifndef s_addr
 static void R1434() {
@@ -43058,7 +43058,7 @@ static d2_lua_ffi_dump::Add s_tR1434(&R1434);
 #endif
 #endif
 
-// _struct_1228: Source/D2Headers/d2_platform.h:225
+// _struct_1228: Source/D2Headers/d2_platform.h:233
 #ifdef _WIN32
 #ifndef s_addr
 static void R1435() {
@@ -43074,7 +43074,7 @@ static d2_lua_ffi_dump::Add s_tR1435(&R1435);
 #endif
 #endif
 
-// _union_1226: Source/D2Headers/d2_platform.h:226
+// _union_1226: Source/D2Headers/d2_platform.h:234
 #ifdef _WIN32
 #ifndef s_addr
 static void R1436() {
@@ -43223,7 +43223,7 @@ static void R1440() {
 }
 static d2_lua_ffi_dump::Add s_tR1440(&R1440);
 
-// hostent: Source/D2Headers/d2_platform.h:267
+// hostent: Source/D2Headers/d2_platform.h:275
 #ifdef _WIN32
 static void R1441() {
     using namespace d2_lua_ffi_dump;
@@ -43241,7 +43241,7 @@ static void R1441() {
 static d2_lua_ffi_dump::Add s_tR1441(&R1441);
 #endif
 
-// in_addr (variant 0): Source/D2Headers/d2_platform.h:236
+// in_addr (variant 0): Source/D2Headers/d2_platform.h:244
 #ifdef _WIN32
 #ifndef s_addr
 static void R1442() {
@@ -43349,7 +43349,7 @@ static void R1446() {
 }
 static d2_lua_ffi_dump::Add s_tR1446(&R1446);
 
-// linger: Source/D2Headers/d2_platform.h:276
+// linger: Source/D2Headers/d2_platform.h:284
 #ifdef _WIN32
 static void R1447() {
     using namespace d2_lua_ffi_dump;
@@ -43382,7 +43382,7 @@ static void R1448() {
 }
 static d2_lua_ffi_dump::Add s_tR1448(&R1448);
 
-// netent: Source/D2Headers/d2_platform.h:268
+// netent: Source/D2Headers/d2_platform.h:276
 #ifdef _WIN32
 static void R1449() {
     using namespace d2_lua_ffi_dump;
@@ -43399,7 +43399,7 @@ static void R1449() {
 static d2_lua_ffi_dump::Add s_tR1449(&R1449);
 #endif
 
-// protoent: Source/D2Headers/d2_platform.h:274
+// protoent: Source/D2Headers/d2_platform.h:282
 #ifdef _WIN32
 static void R1450() {
     using namespace d2_lua_ffi_dump;
@@ -43415,7 +43415,7 @@ static void R1450() {
 static d2_lua_ffi_dump::Add s_tR1450(&R1450);
 #endif
 
-// servent (variant 0): Source/D2Headers/d2_platform.h:270
+// servent (variant 0): Source/D2Headers/d2_platform.h:278
 #ifdef _WIN32
 #ifdef _WIN64
 static void R1451() {
@@ -43434,7 +43434,7 @@ static d2_lua_ffi_dump::Add s_tR1451(&R1451);
 #endif
 #endif
 
-// servent (variant 1): Source/D2Headers/d2_platform.h:272
+// servent (variant 1): Source/D2Headers/d2_platform.h:280
 #ifdef _WIN32
 #if !defined(_WIN64)
 static void R1452() {
@@ -43453,7 +43453,7 @@ static d2_lua_ffi_dump::Add s_tR1452(&R1452);
 #endif
 #endif
 
-// sockaddr (variant 0): Source/D2Headers/d2_platform.h:277
+// sockaddr (variant 0): Source/D2Headers/d2_platform.h:285
 #ifdef _WIN32
 static void R1453() {
     using namespace d2_lua_ffi_dump;
@@ -43490,7 +43490,7 @@ static d2_lua_ffi_dump::Add s_tR1454(&R1454);
 #endif
 #endif
 
-// sockaddr_in (variant 0): Source/D2Headers/d2_platform.h:278
+// sockaddr_in (variant 0): Source/D2Headers/d2_platform.h:286
 #ifdef _WIN32
 static void R1455() {
     using namespace d2_lua_ffi_dump;
@@ -43527,7 +43527,7 @@ static void R1456() {
 static d2_lua_ffi_dump::Add s_tR1456(&R1456);
 #endif
 
-// sockproto: Source/D2Headers/d2_platform.h:275
+// sockproto: Source/D2Headers/d2_platform.h:283
 #ifdef _WIN32
 static void R1457() {
     using namespace d2_lua_ffi_dump;
@@ -43678,7 +43678,7 @@ static void R1464() {
 static d2_lua_ffi_dump::Add s_tR1464(&R1464);
 #endif
 
-// tagWINDOWPLACEMENT: Source/D2Headers/d2_platform.h:989
+// tagWINDOWPLACEMENT: Source/D2Headers/d2_platform.h:997
 #ifndef _WIN32
 static void R1465() {
     using namespace d2_lua_ffi_dump;
