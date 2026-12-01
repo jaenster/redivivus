@@ -1656,6 +1656,7 @@ C	UIWidget	0	struct
 C	UIWidgetBase	0	struct
 C	UIWidgetVtable	0	struct
 C	UI_ShowGoldTransactionDialog_Slotm14	0	union
+C	UnicodeChar	0	struct
 C	UpdateGatewaysFromIni_Slotm1c	0	union
 C	VS_FIXEDFILEINFO	0	struct
 C	WIN32_FIND_DATA	0	struct
@@ -1856,7 +1857,7 @@ V	D2CmdBindingStrc	a9e2c83d15dbba78	ok
 V	D2CmdTbl_Line0x50f	540c367c14e3b3de	ok
 V	D2CodecBitStateStrc	a6207ac2251585e1	ok
 V	D2CodecFrameBoundsStrc	6cae217935ec7459	ok
-V	D2CodecFrameComponentStrc	43239aa695619681	ok
+V	D2CodecFrameComponentStrc	4ab1bc3a8f2fcf60	ok
 V	D2CodecFrameIterStrc	fa92f9fb1ab485f4	ok
 V	D2CodecPixelBufferEntryStrc	b0fb0eafcec92058	ok
 V	D2CofCacheStrc	1a4c8b2364d9da94	ok
@@ -2493,7 +2494,7 @@ V	D2PathPointStrc	4777fc24ac1a9671	ok
 V	D2PathPosStrc	870bba1cb8c92f9c	ok
 V	D2PathTypeArg	9121039154bd48ef	ok
 V	D2PathUnion	e2a7d2d002c41e16	ok
-V	D2PcxHeaderStrc	c81bb120f0b21f8d	ok
+V	D2PcxHeaderStrc	ff6891fccbafa6e7	ok
 V	D2PcxRgbStrc	f24702bdbd4062e4	ok
 V	D2PetArgStrc	6ffa3f0e7be592a1	ok
 V	D2PetArguments	7b722d7e515f9667	ok
@@ -3031,6 +3032,7 @@ V	UIWidget	eddf84f4a648d6fe	ok
 V	UIWidgetBase	c72b22f087f19e07	ok
 V	UIWidgetVtable	5c57ffa4758e836e	ok
 V	UI_ShowGoldTransactionDialog_Slotm14	207047b30f9865b2	ok
+V	UnicodeChar	5f30c965cc3f6f36	ok
 V	UpdateGatewaysFromIni_Slotm1c	eeb721ad3847828d	ok
 V	VS_FIXEDFILEINFO	d0efb5ad40ee5d3e	ok
 V	WIN32_FIND_DATA	adaf92b39a584ab3	ok

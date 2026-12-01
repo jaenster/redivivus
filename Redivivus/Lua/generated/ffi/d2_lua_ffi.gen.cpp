@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1395 records, arm64: 1367 records; none on any other target.
+// i686: 1397 records, arm64: 1370 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -3109,6 +3109,19 @@ static const char kPart1[] =
     "int32_t nIterSteps;\n"
     "int32_t nBlockCount;\n"
     "int32_t nBlockStride;\n"
+    "};\n"
+    "struct D2CodecFrameComponentStrc {\n"
+    "uint32_t nXOffset;\n"
+    "int32_t nYOffset;\n"
+    "int32_t nWidth;\n"
+    "uint32_t nHeight;\n"
+    "uint32_t nXOffset2;\n"
+    "uint32_t nDataOffset;\n"
+    "uint8_t *pData;\n"
+    "uint32_t nEncSize;\n"
+    "uint8_t *pSrcRow;\n"
+    "int32_t nStrideValue0;\n"
+    "uint32_t nStride;\n"
     "};\n"
     "struct D2CodecFrameIterStrc {\n"
     "int32_t nFrameIndex;\n"
@@ -24802,6 +24815,31 @@ static const char kPart9[] =
     "struct D2StaticPathStrc *pStaticPath;\n"
     "struct D2DynamicPathStrc *pDynamicPath;\n"
     "};\n"
+    "struct D2PcxHeaderStrc {\n"
+    "union {\n"
+    "uint16_t wSignature;\n"
+    "struct {\n"
+    "uint8_t byManufacturer;\n"
+    "uint8_t byVersion;\n"
+    "};\n"
+    "};\n"
+    "uint8_t byEncoding;\n"
+    "uint8_t byBitsPerPixel;\n"
+    "uint16_t wXMin;\n"
+    "uint16_t wYMin;\n"
+    "uint16_t wXMax;\n"
+    "uint16_t wYMax;\n"
+    "uint16_t wHDpi;\n"
+    "uint16_t wVDpi;\n"
+    "uint8_t abColorMap[48];\n"
+    "uint8_t byReserved;\n"
+    "uint8_t byPlanes;\n"
+    "uint16_t wBytesPerLine;\n"
+    "uint16_t wPaletteInfo;\n"
+    "uint16_t wHScreenSize;\n"
+    "uint16_t wVScreenSize;\n"
+    "uint8_t abFiller[54];\n"
+    "};\n"
     "struct D2PcxRgbStrc {\n"
     "uint8_t r;\n"
     "uint8_t g;\n"
@@ -30774,7 +30812,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1395;
+static const int kRecords = 1397;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -32245,6 +32283,7 @@ static const char kPart0[] =
     "struct UIWidgetBase;\n"
     "struct UIWidgetVtable;\n"
     "union UI_ShowGoldTransactionDialog_Slotm14;\n"
+    "struct UnicodeChar;\n"
     "union UpdateGatewaysFromIni_Slotm1c;\n"
     "struct VS_FIXEDFILEINFO;\n"
     "struct WAVEFORMATEX;\n"
@@ -33847,6 +33886,19 @@ static const char kPart1[] =
     "int32_t nIterSteps;\n"
     "int32_t nBlockCount;\n"
     "int32_t nBlockStride;\n"
+    "};\n"
+    "struct D2CodecFrameComponentStrc {\n"
+    "uint32_t nXOffset;\n"
+    "int32_t nYOffset;\n"
+    "int32_t nWidth;\n"
+    "uint32_t nHeight;\n"
+    "uint32_t nXOffset2;\n"
+    "uint32_t nDataOffset;\n"
+    "uint8_t *pData;\n"
+    "uint32_t nEncSize;\n"
+    "uint8_t *pSrcRow;\n"
+    "int32_t nStrideValue0;\n"
+    "uint32_t nStride;\n"
     "};\n"
     "struct D2CodecFrameIterStrc {\n"
     "int32_t nFrameIndex;\n"
@@ -55450,6 +55502,31 @@ static const char kPart9[] =
     "struct D2StaticPathStrc *pStaticPath;\n"
     "struct D2DynamicPathStrc *pDynamicPath;\n"
     "};\n"
+    "struct D2PcxHeaderStrc {\n"
+    "union {\n"
+    "uint16_t wSignature;\n"
+    "struct {\n"
+    "uint8_t byManufacturer;\n"
+    "uint8_t byVersion;\n"
+    "};\n"
+    "};\n"
+    "uint8_t byEncoding;\n"
+    "uint8_t byBitsPerPixel;\n"
+    "uint16_t wXMin;\n"
+    "uint16_t wYMin;\n"
+    "uint16_t wXMax;\n"
+    "uint16_t wYMax;\n"
+    "uint16_t wHDpi;\n"
+    "uint16_t wVDpi;\n"
+    "uint8_t abColorMap[48];\n"
+    "uint8_t byReserved;\n"
+    "uint8_t byPlanes;\n"
+    "uint16_t wBytesPerLine;\n"
+    "uint16_t wPaletteInfo;\n"
+    "uint16_t wHScreenSize;\n"
+    "uint16_t wVScreenSize;\n"
+    "uint8_t abFiller[54];\n"
+    "};\n"
     "struct D2PcxRgbStrc {\n"
     "uint8_t r;\n"
     "uint8_t g;\n"
@@ -55967,6 +56044,9 @@ static const char kPart9[] =
     "uint32_t nExpectedMaskedToken;\n"
     "uint32_t nMaskTableIndex;\n"
     "};\n"
+    ""
+    ;
+static const char kPart10[] =
     "struct __attribute__((packed)) D2QServerWorkerTelemetryStrc {\n"
     "LARGE_INTEGER qpcAcceptLoopAccum;\n"
     "LARGE_INTEGER qpcReserved08;\n"
@@ -55994,9 +56074,6 @@ static const char kPart9[] =
     "int nAcceptedClients;\n"
     "uint32_t dwWorkerSlotValue;\n"
     "};\n"
-    ""
-    ;
-static const char kPart10[] =
     "struct __attribute__((packed)) D2QServerStrc {\n"
     "int bUseNtLocalMode;\n"
     "int clientsCount;\n"
@@ -58143,6 +58220,9 @@ static const char kPart10[] =
     "uint8_t sGridIndex[5];\n"
     "uint8_t pad_3c0[3];\n"
     "};\n"
+    ""
+    ;
+static const char kPart11[] =
     "struct D2SpriteCacheEntryStrc {\n"
     "void *pData;\n"
     "uint32_t nSize;\n"
@@ -58185,9 +58265,6 @@ static const char kPart10[] =
     "uint8_t aSalt[32];\n"
     "uint8_t aVerifier[32];\n"
     "};\n"
-    ""
-    ;
-static const char kPart11[] =
     "struct __attribute__((packed)) D2SrpSeedEntropyStrc {\n"
     "__time32_t tTime;\n"
     "uint32_t dwSeed;\n"
@@ -60395,6 +60472,9 @@ static const char kPart11[] =
     "uint32_t dwAdId;\n"
     "uint32_t dwRequestType;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct SID_C2S_ClientId2 {\n"
     "uint32_t dwServerVersion;\n"
     "uint32_t dwRegVersion;\n"
@@ -60443,9 +60523,6 @@ static const char kPart11[] =
     "struct D2XSHA1Strc sPasswordHash;\n"
     "char szUsername[256];\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SID_C2S_ReportVersion {\n"
     "uint32_t dwPlatformId;\n"
     "uint32_t dwProductId;\n"
@@ -60825,6 +60902,9 @@ static const char kPart12[] =
     "int32_t nTransactionTypeSaved;\n"
     "void *pAllocCtx;\n"
     "};\n"
+    "struct UnicodeChar {\n"
+    "uint16_t wChar;\n"
+    "};\n"
     "union UpdateGatewaysFromIni_Slotm1c {\n"
     "int nFieldLen;\n"
     "char *nTmp1;\n"
@@ -61124,7 +61204,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1367;
+static const int kRecords = 1370;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
