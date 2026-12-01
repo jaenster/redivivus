@@ -184,10 +184,10 @@ void __fastcall DRLGPATH_ApplyMissileOffset(D2DynamicPathStrc * pDynamicPath) {
       findex = (uint32_t)byDirection * 8 + (uint32_t)pDynamicPath->nMissileOffset * -0x100 & 0x1ff;
       fVar1 = Fog::MATH_sinTable_f32_LookupOffset(findex);
       nOffsetRadius = (short int)(int)(fVar1 * fOffsetRadius);
-      pDynamicPath->nTargetX += nOffsetRadius;
+      pDynamicPath->tTargetCoord.nX += nOffsetRadius;
       fVar1 = Fog::MATH_sinTable_f32_Lookup(findex);
       nOffsetRadius = (short int)(int)(fVar1 * fOffsetRadius);
-      pDynamicPath->nTargetY += nOffsetRadius;
+      pDynamicPath->tTargetCoord.nY += nOffsetRadius;
       return;
     }
 }
@@ -1103,7 +1103,7 @@ void __fastcall DRLGPATH_BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc
     aDirDeltaTable[0x19] = 0;
     aDirDeltaTable[0x1c] = 0;
     uint32_t nTotalSteps = 0;
-    uint32_t nPackedDst = (uint32_t)((uint32_t)(uint16_t)pPathStrc->nTargetX | (uint32_t)(uint16_t)pPathStrc->nTargetY << 16);
+    uint32_t nPackedDst = (uint32_t)((uint32_t)(uint16_t)pPathStrc->tTargetCoord.nX | (uint32_t)(uint16_t)pPathStrc->tTargetCoord.nY << 16);
     uint32_t nPackedPos = (uint32_t)((uint32_t)(uint16_t)pPathStrc->Coords.tSubtile.nPosY << 16 | (uint32_t)(uint16_t)pPathStrc->Coords.tSubtile.nPosX);
     aDirDeltaTable[2] = 1;
     aDirDeltaTable[5] = 1;

@@ -998,22 +998,22 @@ void __fastcall SetScreenY(D2DynamicPathStrc * pDynamicPath, LONG nScreenY) {
 
 // 1.14d mac: 00180df8
 uint32_t __stdcall GetXSP1(D2DynamicPathStrc * pDynamicPath) {
-    return (uint32_t)(uint16_t)pDynamicPath->nTargetX;
+    return (uint32_t)(uint16_t)pDynamicPath->tTargetCoord.nX;
 }
 
 // 1.14d mac: 00180e04
 uint32_t __stdcall GetYSP1(D2DynamicPathStrc * pDynamicPath) {
-    return (uint32_t)(uint16_t)pDynamicPath->nTargetY;
+    return (uint32_t)(uint16_t)pDynamicPath->tTargetCoord.nY;
 }
 
 // 1.14d mac: 00180e10
 uint32_t __stdcall GetXSP3(D2DynamicPathStrc * pDynamicPath) {
-    return (uint32_t)(uint16_t)pDynamicPath->nSavedTargetX;
+    return (uint32_t)(uint16_t)pDynamicPath->tSavedTargetCoord.nX;
 }
 
 // 1.14d mac: 00180e1c
 uint32_t __stdcall GetYSP3(D2DynamicPathStrc * pDynamicPath) {
-    return (uint32_t)(uint16_t)pDynamicPath->nSavedTargetY;
+    return (uint32_t)(uint16_t)pDynamicPath->tSavedTargetCoord.nY;
 }
 
 // 1.14d mac: 00180e28
@@ -1059,8 +1059,8 @@ void __stdcall SetSP1(D2DynamicPathStrc * pDynamicPath, int16_t nX, int16_t nY) 
       return;
     }
 
-    pDynamicPath->nTargetX = nX;
-    pDynamicPath->nTargetY = nY;
+    pDynamicPath->tTargetCoord.nX = nX;
+    pDynamicPath->tTargetCoord.nY = nY;
     pDynamicPath->pTargetUnit = 0;
 }
 
@@ -1068,8 +1068,8 @@ void __stdcall SetSP1Shifted(D2DynamicPathStrc * pDynamicPath, int32_t nX, int32
     Drlg::Transform::DRLG_ScreenToWorldNoShift(&nX, &nY);
     nX >>= 0xb;
     nY >>= 0xb;
-    pDynamicPath->nTargetX = (short int)nX;
-    pDynamicPath->nTargetY = (short int)nY;
+    pDynamicPath->tTargetCoord.nX = (short int)nX;
+    pDynamicPath->tTargetCoord.nY = (short int)nY;
 }
 
 uint32_t __stdcall Get0x02Flag(D2DynamicPathStrc * pDynamicPath) {
@@ -1387,8 +1387,8 @@ void __stdcall SetUnsetFlags0x40(D2DynamicPathStrc * pDynamicPath, int32_t bSet)
 
 // 1.14d mac: 0018110c
 void __stdcall ResetSP2(D2DynamicPathStrc * pDynamicPath) {
-    pDynamicPath->nPrevTargetX = 0;
-    pDynamicPath->nPrevTargetY = 0;
+    pDynamicPath->tPrevTargetCoord.nX = 0;
+    pDynamicPath->tPrevTargetCoord.nY = 0;
 }
 
 // 1.14d mac: 0018111b
@@ -1537,12 +1537,12 @@ static uint32_t PATH_BuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
       int32_t sTargetCoord;
       sTargetCoord = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
       pTargetUnit = pDynamicPath->pTargetUnit;
-      pDynamicPath->nTargetX = sTargetCoord;
+      pDynamicPath->tTargetCoord.nX = sTargetCoord;
       sTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
-      pDynamicPath->nTargetY = sTargetY;
+      pDynamicPath->tTargetCoord.nY = sTargetY;
     }
 
-    int32_t nDelta = (uint32_t)wCurX - (uint32_t)(uint16_t)pDynamicPath->nTargetX;
+    int32_t nDelta = (uint32_t)wCurX - (uint32_t)(uint16_t)pDynamicPath->tTargetCoord.nX;
     if (nDelta < 0) {
       nDelta = -nDelta;
     }
@@ -1550,19 +1550,19 @@ static uint32_t PATH_BuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
       return 0;
     }
 
-    int nTargetYPos = (uint32_t)wCurY - (uint32_t)(uint16_t)pDynamicPath->nTargetY;
+    int nTargetYPos = (uint32_t)wCurY - (uint32_t)(uint16_t)pDynamicPath->tTargetCoord.nY;
     if (nTargetYPos < 0) {
       nTargetYPos = -nTargetYPos;
     }
-    if (nTargetYPos >= 100 || !pDynamicPath->nTargetX) {
+    if (nTargetYPos >= 100 || !pDynamicPath->tTargetCoord.nX) {
       return 0;
     }
-    if (!pDynamicPath->nTargetY) {
+    if (!pDynamicPath->tTargetCoord.nY) {
       return 0;
     }
 
-    sTargetY = pDynamicPath->nTargetY;
-    pDynamicPath->PathPoints[0].nX = pDynamicPath->nTargetX;
+    sTargetY = pDynamicPath->tTargetCoord.nY;
+    pDynamicPath->PathPoints[0].nX = pDynamicPath->tTargetCoord.nX;
     pDynamicPath->PathPoints[0].nY = sTargetY;
     pDynamicPath->dwPathPoints = 1;
     pDynamicPath->nSavedPathPoints = 0;
@@ -1570,9 +1570,9 @@ static uint32_t PATH_BuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
     D2RoomStrc* pRoom = pDynamicPath->pRoom;
     if (pRoom) {
       nTargetYPos = pRoom->sCoords.dwXStart;
-      if ((int)(uint32_t)(uint16_t)pDynamicPath->nTargetX >= nTargetYPos && (int)(uint32_t)(uint16_t)pDynamicPath->nTargetX < pRoom->sCoords.dwXSize + nTargetYPos) {
+      if ((int)(uint32_t)(uint16_t)pDynamicPath->tTargetCoord.nX >= nTargetYPos && (int)(uint32_t)(uint16_t)pDynamicPath->tTargetCoord.nX < pRoom->sCoords.dwXSize + nTargetYPos) {
         nTargetYPos = pRoom->sCoords.dwYStart;
-        if ((int)(uint32_t)(uint16_t)pDynamicPath->nTargetY >= nTargetYPos && (int)(uint32_t)(uint16_t)pDynamicPath->nTargetY < pRoom->sCoords.dwYSize + nTargetYPos) {
+        if ((int)(uint32_t)(uint16_t)pDynamicPath->tTargetCoord.nY >= nTargetYPos && (int)(uint32_t)(uint16_t)pDynamicPath->tTargetCoord.nY < pRoom->sCoords.dwYSize + nTargetYPos) {
           return pDynamicPath->dwPathPoints;
         }
       }
@@ -1712,11 +1712,11 @@ static uint8_t PATH_ResolveTargetPosition(D2PathTypeArg * pPathTypeArg, int32_t 
 
     eD2UnitType eUnitType = pTargetUnit->eUnitType;
     nTargetY = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
-    pDynamicPath->nTargetX = nTargetY;
+    pDynamicPath->tTargetCoord.nX = nTargetY;
     eUnitType = pTargetUnit->eUnitType;
     nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
-    pDynamicPath->nTargetY = nTargetY;
-    if (!pDynamicPath->nTargetX && !nTargetY) {
+    pDynamicPath->tTargetCoord.nY = nTargetY;
+    if (!pDynamicPath->tTargetCoord.nX && !nTargetY) {
       return 0;
     }
 
@@ -1750,11 +1750,11 @@ static uint8_t PATH_ResolveTargetPosition(D2PathTypeArg * pPathTypeArg, int32_t 
             nUnitPos = 0;
           }
           if (!((uint16_t)pDynamicPath->Coords.tSubtile.nPosY >= nUnitPos)) {
-            pDynamicPath->nTargetY += -2;
+            pDynamicPath->tTargetCoord.nY += -2;
             return 2;
           }
 
-          pDynamicPath->nTargetY += 2;
+          pDynamicPath->tTargetCoord.nY += 2;
           return 2;
         }
         if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -1765,11 +1765,11 @@ static uint8_t PATH_ResolveTargetPosition(D2PathTypeArg * pPathTypeArg, int32_t 
           nDoorTargetX = 0;
         }
         if (!((uint16_t)pDynamicPath->Coords.tSubtile.nPosX >= nDoorTargetX)) {
-          pDynamicPath->nTargetX += -2;
+          pDynamicPath->tTargetCoord.nX += -2;
           return 2;
         }
 
-        pDynamicPath->nTargetX += 2;
+        pDynamicPath->tTargetCoord.nX += 2;
         return 2;
       }
 
@@ -1854,9 +1854,9 @@ uint32_t __stdcall PATH_CalculatePath(D2DynamicPathStrc * pDynamicPath, D2UnitSt
       *(uint8_t*)(char*)&sPathTypeArg.nIdaStarInitCopy = pDynamicPath_00->nIdaStarVariable;
       sPathTypeArg.pDynamicPath = pDynamicPath_00;
       sPathTypeArg.nIdaStarVariable = PATH_ResolveTargetPosition(&sPathTypeArg, sPathTypeArg.nDistMax);
-      if (pDynamicPath_00->nTargetX || pDynamicPath_00->nTargetY) {
-        sPathTypeArg.tTargetCoord.nX = pDynamicPath_00->nTargetX;
-        sPathTypeArg.tTargetCoord.nY = pDynamicPath_00->nTargetY;
+      if (pDynamicPath_00->tTargetCoord.nX || pDynamicPath_00->tTargetCoord.nY) {
+        sPathTypeArg.tTargetCoord.nX = pDynamicPath_00->tTargetCoord.nX;
+        sPathTypeArg.tTargetCoord.nY = pDynamicPath_00->tTargetCoord.nY;
         if (sPathTypeArg.tStartCoord.nX != sPathTypeArg.tTargetCoord.nX || sPathTypeArg.tStartCoord.nY != sPathTypeArg.tTargetCoord.nY) {
           nDeltaX = (uint16_t)(uint32_t)d2_bits_of(sPathTypeArg.tTargetCoord) - (uint16_t)(uint32_t)d2_bits_of(sPathTypeArg.tStartCoord);
           bCanPath = ((uint32_t)d2_bits_of(sPathTypeArg.tTargetCoord) >> 0x10) - (uint32_t)sPathTypeArg.tStartCoord.nY;
@@ -1885,10 +1885,10 @@ uint32_t __stdcall PATH_CalculatePath(D2DynamicPathStrc * pDynamicPath, D2UnitSt
                   }
                 }
 
-                pDynamicPath_00->nSavedTargetX = sPathTypeArg.tTargetCoord.nX;
+                pDynamicPath_00->tSavedTargetCoord.nX = sPathTypeArg.tTargetCoord.nX;
                 nCalcPathPoints = 0;
                 pDynamicPath_00->nPathPointIndex = 0;
-                pDynamicPath_00->nSavedTargetY = sPathTypeArg.tTargetCoord.nY;
+                pDynamicPath_00->tSavedTargetCoord.nY = sPathTypeArg.tTargetCoord.nY;
                 pDynamicPath_00->dwPathPoints = 0;
                 pDynamicPath_00->nPathPointIndex = 0;
                 if (bCanProceed) {
@@ -1919,13 +1919,13 @@ uint32_t __stdcall PATH_CalculatePath(D2DynamicPathStrc * pDynamicPath, D2UnitSt
                 Path::DRLGPATH_AdvanceAlongPathPoints(pDynamicPath_00, 1, 1);
                 if (pDynamicPath_00->nPathPointIndex < pDynamicPath_00->dwPathPoints) {
                   Path::PATH_CheckPathPointsInRoom(pDynamicPath_00);
-                  pDynamicPath_00->nPrevTargetY = pDynamicPath_00->nTargetY;
+                  pDynamicPath_00->tPrevTargetCoord.nY = pDynamicPath_00->tTargetCoord.nY;
                   dwFlags = pDynamicPath_00->nFlags;
                   pDynamicPath_00->nSavedPathPoints = 0;
-                  pDynamicPath_00->nPrevTargetX = pDynamicPath_00->nTargetX;
+                  pDynamicPath_00->tPrevTargetCoord.nX = pDynamicPath_00->tTargetCoord.nX;
                   if (!(dwFlags & 0x10) && !pDynamicPath_00->pTargetUnit) {
-                    pDynamicPath_00->nTargetX = pDynamicPath_00->PathPoints[pDynamicPath_00->dwPathPoints - 1].nX;
-                    pDynamicPath_00->nTargetY = pDynamicPath_00->PathPoints[pDynamicPath_00->dwPathPoints - 1].nY;
+                    pDynamicPath_00->tTargetCoord.nX = pDynamicPath_00->PathPoints[pDynamicPath_00->dwPathPoints - 1].nX;
+                    pDynamicPath_00->tTargetCoord.nY = pDynamicPath_00->PathPoints[pDynamicPath_00->dwPathPoints - 1].nY;
                   }
 
                   nResult = pDynamicPath_00->dwPathPoints;
