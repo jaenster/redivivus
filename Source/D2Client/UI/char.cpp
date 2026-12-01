@@ -408,35 +408,36 @@ static uint8_t gbUIStatWindowDrawFlag = 0; D2_STATIC_GUARD(gbUIStatWindowDrawFla
 namespace D2Client::UI::ui {
 
 static int32_t UI_GetStatDescriptionStringId(D2UnitStrc * nUnit) {
-    eD2ItemTypes eItemType;
-    D2StatStrc aBonusStringIds[32];
-    int nCandidateStringId;
-    int i = 0;
+    int i;
     if (!nUnit) {
       return 0;
     }
 
-    D2InventoryStrc* pPlayerInventory = nUnit->pInventory;
-    D2UnitStrc* pRightHandItem = 0;
-    D2UnitStrc* pLeftHandItem = 0;
-    if (pPlayerInventory) {
-      pRightHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pPlayerInventory, 4);
-      pLeftHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pPlayerInventory, 5);
+    D2InventoryStrc* pInventory = nUnit->pInventory;
+    D2UnitStrc* pRightHandItem = nullptr;
+    D2UnitStrc* pLeftHandItem = nullptr;
+    if (pInventory) {
+      pRightHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
+      pLeftHandItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
     }
 
-    int32_t iVar1 = D2Common::Stats::StatsEx::STATLIST_GetItemStatBonusValues(nUnit, 0x15c, aBonusStringIds, 0x20);
+    D2StatStrc aBonusStats[32];
+    int nCount = D2Common::Stats::StatsEx::STATLIST_GetItemStatBonusValues(nUnit, 0x15c, aBonusStats, _countof(aBonusStats));
     int nBestStringId = 0;
-    if (iVar1 > 0) {
-      uint32_t bIsOfType;
-      do {
-        eItemType = (eD2ItemTypes)(uint16_t)aBonusStringIds[i].uKey.sKey.wSubIndex;
-        nCandidateStringId = aBonusStringIds[i].nStatValue;
-        if (eItemType == ITEMTYPE_None1 || (pLeftHandItem && (bIsOfType = D2Common::ITEMS::Items::ITEMS_IsA(pLeftHandItem, eItemType) , bIsOfType != 0) || pRightHandItem && (bIsOfType = D2Common::ITEMS::Items::ITEMS_IsA(pRightHandItem, eItemType) , bIsOfType != 0)) && nCandidateStringId > nBestStringId) {
-          nBestStringId = nCandidateStringId;
+    for (i = 0; i < nCount; i++) {
+      int nItemType = (uint16_t)aBonusStats[i].uKey.sKey.wSubIndex;
+      int nStringId = aBonusStats[i].nStatValue;
+      if (nItemType <= 0) {
+        nBestStringId = nStringId;
+      } else if (pLeftHandItem && D2Common::ITEMS::Items::ITEMS_IsA(pLeftHandItem, (eD2ItemTypes)nItemType)) {
+        if (nStringId > nBestStringId) {
+          nBestStringId = nStringId;
         }
-
-        i++;
-      } while (i < iVar1);
+      } else if (pRightHandItem && D2Common::ITEMS::Items::ITEMS_IsA(pRightHandItem, (eD2ItemTypes)nItemType)) {
+        if (nStringId > nBestStringId) {
+          nBestStringId = nStringId;
+        }
+      }
     }
 
     return nBestStringId;
@@ -683,14 +684,9 @@ static int INPUT_HighResLeftPanelClick(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 0009e52b
 void __stdcall INPUT_StatScreenMouseDown(D2UIMouseMsgStrc * pMsg) {
-    int32_t nStatPts;
-    D2StatScreenButtonStrc* pBtnEntry;
-    int nBtnY;
-    int nMsg;
-    D2UIMouseMsgStrc* pBtnIdx = pMsg;
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if (nMouseX >= Inv::gnPanelOffsetX + 0x80 && nMouseX <= Inv::gnPanelOffsetX + 0xa0 && nMouseY >= Inv::gnPanelOffsetY - 0x5c + Inv::ScreenSizeY && nMouseY <= Inv::gnPanelOffsetY - 0x3c + Inv::ScreenSizeY) {
+    int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
+    int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    if (nMouseX >= Inv::gnPanelOffsetX + 0x80 && nMouseX <= Inv::gnPanelOffsetX + 0xa0 && nMouseY >= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x5c && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3c) {
       gbUIStatScreenMouseDown = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
@@ -698,112 +694,75 @@ void __stdcall INPUT_StatScreenMouseDown(D2UIMouseMsgStrc * pMsg) {
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
-    if (nMouseX >= Inv::gnPanelOffsetX && nMouseX <= ScreenSizeX / 2 - 1 && nMouseY >= Inv::gnPanelOffsetY && nMouseY <= Inv::gnPanelOffsetY - 0x31 + Inv::ScreenSizeY) {
-      D2UnitStrc* pUnit;
-      pUnit = UNIT::Player::GetPlayerUnit_UI();
-      nStatPts = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_statpts, 0);
-      if (nStatPts) {
-        nMsg = 0x0;
-        pBtnEntry = gaStatScreenButtons;
-        do {
-          nBtnY = Inv::ScreenSizeY + (pBtnEntry->nY + Inv::gnPanelOffsetY);
-          if (nMouseY > nBtnY - 0x1f6 && nMouseY < nBtnY - 0x1e0 && nMouseX > (int)(pBtnEntry->nX + Inv::gnPanelOffsetX) && nMouseX < (int)(pBtnEntry->nX + Inv::gnPanelOffsetX + 0x28)) {
-            gaStatScreenButtons[nMsg].bHitTest = 1;
-            Cursor::UI_HandleCursorMouseMove(pBtnIdx);
-            pBtnIdx->bHandled = 1;
-            pBtnIdx->dwResult = 0;
+    if (nMouseX >= Inv::gnPanelOffsetX && nMouseX <= ScreenSizeX / 2 - 1 && nMouseY >= Inv::gnPanelOffsetY && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x31) {
+      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+      if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
+        for (int nBtnIdx = 0; nBtnIdx < (int)_countof(gaStatScreenButtons); nBtnIdx++) {
+          if (nMouseY > gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1f6 && nMouseY < gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0 && nMouseX > gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX && nMouseX < gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX + 0x28) {
+            gaStatScreenButtons[nBtnIdx].bHitTest = 1;
+            Cursor::UI_HandleCursorMouseMove(pMsg);
+            pMsg->bHandled = 1;
+            pMsg->dwResult = 0;
             Sound::SOUND_PlaySound(SOUND_CURSOR_POINT_DROP, nullptr, 0, 0, 0);
-            Storm::SMsgBreakHandlerChain(pBtnIdx);
+            Storm::SMsgBreakHandlerChain(pMsg);
             return;
           }
-
-          nMsg++;
-          pBtnEntry++;
-        } while ((intptr_t)pBtnEntry < (intptr_t)((char*)&gaStatScreenButtons + sizeof(gaStatScreenButtons)));
+        }
       }
 
-      pBtnIdx->bHandled = 1;
-      pBtnIdx->dwResult = 0;
-      Storm::SMsgBreakHandlerChain(pBtnIdx);
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
-
-    nBtnY = INPUT_HighResLeftPanelClick(pMsg);
-    if (nBtnY) {
-      return;
+    if (!INPUT_HighResLeftPanelClick(pMsg)) {
+      pMsg->bHandled = 0;
     }
-
-    pMsg->bHandled = 0;
 }
 
 // 1.14d mac: 0009e782
 void __stdcall INPUT_StatScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
-    D2StatScreenButtonStrc* pBtnEntry;
-    int nBtnY;
-    int nBtnIdx;
-    int dwScreenSizeY;
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
+    int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     Cursor::UI_HandleCursorMouseUp(pMsg);
     gbUIStatScreenMouseDown = 0;
-    if (nMouseX >= Inv::gnPanelOffsetX + 0x80 && nMouseX <= Inv::gnPanelOffsetX + 0xa0 && nMouseY >= Inv::gnPanelOffsetY - 0x5c + Inv::ScreenSizeY && nMouseY <= Inv::gnPanelOffsetY - 0x3c + Inv::ScreenSizeY) {
+    if (nMouseX >= Inv::gnPanelOffsetX + 0x80 && nMouseX <= Inv::gnPanelOffsetX + 0xa0 && nMouseY >= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x5c && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3c) {
       SetUIFlag(UI_STATSCREEN, UI_RESET, 0);
       return;
     }
-    if (nMouseX < Inv::gnPanelOffsetX || nMouseX > ScreenSizeX / 2 - 1 || nMouseY < Inv::gnPanelOffsetY || nMouseY > Inv::gnPanelOffsetY - 0x31 + Inv::ScreenSizeY) {
-      dwScreenSizeY = INPUT_HighResLeftPanelClick(pMsg);
-      if (dwScreenSizeY) {
-        return;
-      }
-
-      pMsg->bHandled = 0;
-      return;
-    }
-
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
-    int32_t nStatPts = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_statpts, 0);
-    dwScreenSizeY = Inv::ScreenSizeY;
-    if (nStatPts) {
-      SHORT wShiftKey;
-      nBtnIdx = 0;
-      pBtnEntry = &gaStatScreenButtons[0];
-      do {
-        nBtnY = pBtnEntry->nY + Inv::gnPanelOffsetY;
-        pBtnEntry->bHitTest = 0;
-        nBtnY += dwScreenSizeY;
-        if (nMouseY > nBtnY - 0x1f6 && nMouseY < nBtnY - 0x1e0 && nMouseX > (int)(pBtnEntry->nX + Inv::gnPanelOffsetX) && nMouseX < (int)(pBtnEntry->nX + Inv::gnPanelOffsetX + 0x28)) {
-          dwScreenSizeY = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_statpts, 0);
-          /* int nVirtKey for GetKeyState */ wShiftKey = GetKeyState(0x10);
-          if (!(wShiftKey & 0x8000)) {
-            dwScreenSizeY = 1;
-          } else {
-            if (!dwScreenSizeY) {
+    if (nMouseX >= Inv::gnPanelOffsetX && nMouseX <= ScreenSizeX / 2 - 1 && nMouseY >= Inv::gnPanelOffsetY && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x31) {
+      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
+      if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
+        int nScreenSizeY = Inv::ScreenSizeY;
+        for (int nBtnIdx = 0; nBtnIdx < (int)_countof(gaStatScreenButtons); nBtnIdx++) {
+          gaStatScreenButtons[nBtnIdx].bHitTest = 0;
+          if (nMouseY > gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + nScreenSizeY - 0x1f6 && nMouseY < gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + nScreenSizeY - 0x1e0 && nMouseX > gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX && nMouseX < gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX + 0x28) {
+            int nPoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_statpts, 0);
+            if (GetKeyState(VK_SHIFT) >= 0) {
+              nPoints = 1;
+            } else if (!nPoints) {
               break;
             }
+
+            do {
+              int nSpend = nPoints < 0x20 ? nPoints : 0x20;
+              nPoints -= nSpend;
+              GAME::Msg::NET_D2GS_CLIENT_Send_SHORT(':', (uint8_t)(nSpend - 1) << 8 | gaStatScreenButtons[nBtnIdx].nStatId);
+            } while (nPoints);
+            break;
           }
-
-          do {
-            nBtnY = dwScreenSizeY;
-            if (dwScreenSizeY >= 0x20) {
-              nBtnY = 0x20;
-            }
-
-            dwScreenSizeY -= nBtnY;
-            GAME::Msg::NET_D2GS_CLIENT_Send_SHORT(':', (uint16_t)(uint8_t)((char)nBtnY - 1) << 8 | gaStatScreenButtons[nBtnIdx].nStatId);
-          } while (dwScreenSizeY);
-
-          break;
         }
+      }
 
-        nBtnIdx++;
-        pBtnEntry++;
-      } while ((intptr_t)pBtnEntry < (intptr_t)((char*)&gaStatScreenButtons + sizeof(gaStatScreenButtons)));
+      GAME::Game::GAMEDATA_ClearQueuedClicks();
+      pMsg->bHandled = 1;
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
     }
-
-    GAME::Game::GAMEDATA_ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
-    Storm::SMsgBreakHandlerChain(pMsg);
+    if (!INPUT_HighResLeftPanelClick(pMsg)) {
+      pMsg->bHandled = 0;
+    }
 }
 
 void __stdcall UI_ClearGoldStashMode() {

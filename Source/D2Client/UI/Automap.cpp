@@ -197,6 +197,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Drlg/D2DrlgCoordsStrc.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -2140,174 +2141,113 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
 // Source: .\\UI\\automap.cpp
 // @sourcefile .\UI\automap.cpp
 static uint32_t AUTOMAP_GetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
-    int16_t nMyPartyId;
-    int16_t nUnitPartyId;
-    D2RoomStrc* pRoom;
-    eD2LevelId eLevel;
-    BOOL bIsNPC;
-    D2UnitStrc* pOwnerUnit;
-    int eOwnership;
-    uint32_t bIsMerc;
-    int32_t nCursorItemGUID;
-    int nTransformClassId;
-    uD2UnitMode eTransformMode;
-    eD2UnitType eTransformType;
-    eD2UnitType eUnitType = UNIT_COUNT;
-    if (pUnit) {
-      eUnitType = pUnit->eUnitType;
-    }
-
-    switch (eUnitType) {
+    switch (D2Common::Units::GetTypeInline(pUnit)) {
       case UNIT_PLAYER:
         {
-          if (!pUnit || pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
-            pOwnerUnit = UNIT::Player::GetPlayerUnit_UI();
-            if (pUnit == pOwnerUnit) {
-              *pbColorOut = nAutoMapColorSelf;
-              return 1;
+          if (pUnit && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+            D2InventoryStrc* pInventory = pUnit->pInventory;
+            if (!pInventory || D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(pInventory) != pUnit->nUnitGUID) {
+              return 0;
             }
 
-            pOwnerUnit = UNIT::Player::GetPlayerUnit_UI();
-            nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(pOwnerUnit);
-            if (nMyPartyId != -1) {
-              nUnitPartyId = UNIT::CUnit::GetPlayerUnitPartyId(pUnit);
-              if (nMyPartyId == nUnitPartyId) {
-                *pbColorOut = nAutoMapColorParty;
-                return 1;
-              }
-            }
-
-            *pbColorOut = nAutoMapColorHostile;
+            *pbColorOut = nAutoMapColorCorpse;
             return 1;
           }
-          if (pUnit->pInventory) {
-            nCursorItemGUID = D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(pUnit->pInventory);
-            if (nCursorItemGUID == pUnit->nUnitGUID) {
-              *pbColorOut = nAutoMapColorCorpse;
-              return 1;
-            }
+          if (pUnit == UNIT::Player::GetPlayerUnit_UI()) {
+            *pbColorOut = nAutoMapColorSelf;
+            return 1;
           }
 
-          break;
+          uint16_t nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(UNIT::Player::GetPlayerUnit_UI());
+          if (nMyPartyId != 0xffff && nMyPartyId == (uint16_t)UNIT::CUnit::GetPlayerUnitPartyId(pUnit)) {
+            *pbColorOut = nAutoMapColorParty;
+            return 1;
+          }
+
+          *pbColorOut = nAutoMapColorHostile;
+          return 1;
         }
       case UNIT_MONSTER:
         {
           if (pUnit) {
-            if (pUnit->eAnimMode.ePlayerMode == Kick) {
+            if (pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
               return 0;
             }
             if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
               return 0;
             }
-
-            eOwnership = pUnit->nClassId;
-          } else {
-            eOwnership = -1;
           }
 
-          bIsNPC = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(eOwnership, interact);
-          if (bIsNPC) {
-            if (!pUnit || (eOwnership = pUnit->nClassId , eOwnership != 0x219 && eOwnership != 0x21a) && eOwnership != 0x21b) {
-              *pbColorOut = nAutoMapColorNPC;
-              return 1;
-            }
-          } else {
-            eTransformType = UNIT_COUNT;
+          if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
             if (pUnit) {
-              eTransformType = pUnit->eUnitType;
-              nTransformClassId = pUnit->nClassId;
-              eTransformMode = pUnit->eAnimMode;
-            } else {
-              nTransformClassId = -1;
-              eTransformMode.ePlayerMode = Death;
-            }
-
-            D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eTransformType, &nTransformClassId, (int*)&eTransformMode.ePlayerMode, ".\\UI\\automap.cpp", 0x92d);
-            if (eTransformType == UNIT_PLAYER) {
-              bIsNPC = D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25);
-              if (bIsNPC) {
-                pOwnerUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
-                if (pOwnerUnit) {
-                  pOwnerUnit = UNIT::Player::GetPlayerUnit_UI();
-                  nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(pOwnerUnit);
-                  if (nMyPartyId == -1 || (nUnitPartyId = UNIT::CUnit::GetPlayerUnitPartyId(pUnit) , nMyPartyId != nUnitPartyId)) {
-                    *pbColorOut = nAutoMapColorHostile;
-                    return 1;
-                  }
-
-                  *pbColorOut = nAutoMapColorMerc;
-                  return 1;
-                }
+              int nClassId = pUnit->nClassId;
+              if (nClassId == 0x219 || nClassId == 0x21a || nClassId == 0x21b) {
+                return 0;
               }
             }
-            if (!pUnit) {
-              eOwnership = -1;
-            } else {
-              eOwnership = pUnit->nUnitGUID;
+
+            *pbColorOut = nAutoMapColorNPC;
+            return 1;
+          }
+
+          eD2UnitType eTransformType = D2Common::Units::GetTypeInline(pUnit);
+          int nTransformClassId = D2Common::Units::GetClassIdInline(pUnit);
+          int nTransformMode = D2Common::Units::GetAnimModeInline(pUnit);
+          D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eTransformType, &nTransformClassId, &nTransformMode, ".\\UI\\automap.cpp", 0x92d);
+          if (eTransformType == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) {
+            uint16_t nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(UNIT::Player::GetPlayerUnit_UI());
+            if (nMyPartyId != 0xffff && nMyPartyId == (uint16_t)UNIT::CUnit::GetPlayerUnitPartyId(pUnit)) {
+              *pbColorOut = nAutoMapColorMerc;
+              return 1;
             }
 
-            eOwnership = GAME::RosterPets::ROSTER_GetPetOwnershipRelation(eOwnership);
-            switch (eOwnership) {
-              case 0:
+            *pbColorOut = nAutoMapColorHostile;
+            return 1;
+          }
 
-              case 3:
-                break;
-              case 1:
-                bIsMerc = D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC);
-              if (bIsMerc) {
+          switch (GAME::RosterPets::ROSTER_GetPetOwnershipRelation(D2Common::Units::GetGUIDInline(pUnit))) {
+            case 0:
+            case 3:
+              return 0;
+            case 1:
+              if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
                 *pbColorOut = nAutoMapColorMerc;
                 return 1;
               }
 
               *pbColorOut = nAutoMapColorMerc;
               return 1;
-              case 2:
-                if (nAutoMapParty) {
-                  *pbColorOut = nAutoMapColorPartyPet;
-                  return 1;
-                }
-              break;
-              default:
-                return 1;
-            }
+            case 2:
+              if (!nAutoMapParty) {
+                return 0;
+              }
+
+              *pbColorOut = nAutoMapColorPartyPet;
+              return 1;
           }
 
-          break;
+          return 1;
         }
       case UNIT_OBJECT:
-        {
-          if (!pUnit) {
-            eOwnership = -1;
-          } else {
-            eOwnership = pUnit->nClassId;
-          }
-
-          switch (eOwnership) {
-            case 0x3b:
-              {
-                *pbColorOut = nAutoMapColorShrine;
-                return 1;
+        switch (D2Common::Units::GetClassIdInline(pUnit)) {
+          case 0x3b:
+            *pbColorOut = nAutoMapColorShrine;
+            return 1;
+          case 0x3c:
+            {
+              eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit));
+              if (eLevel == LEVEL_Abaddon || eLevel == LEVEL_PitOfAcheron || eLevel == LEVEL_InfernalPit || eLevel == LEVEL_FrigidHighlands || eLevel == LEVEL_ArreatPlateau || eLevel == LEVEL_FrozenTundra) {
+                return 0;
               }
-            case 0x3c:
-              {
-                pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-                eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-                if (eLevel != LEVEL_Abaddon && eLevel != LEVEL_PitOfAcheron && eLevel != LEVEL_InfernalPit && eLevel != LEVEL_FrigidHighlands && eLevel != LEVEL_ArreatPlateau && eLevel != LEVEL_FrozenTundra) {
-                  *pbColorOut = nAutoMapColorShrine;
-                  return 1;
-                }
 
-                break;
-              }
-            case 0x10b:
-              {
-                *pbColorOut = '\0';
-                return 1;
-              }
-          }
-
-          break;
+              *pbColorOut = nAutoMapColorShrine;
+              return 1;
+            }
+          case 0x10b:
+            *pbColorOut = 0;
+            return 1;
         }
+        break;
     }
 
     return 0;

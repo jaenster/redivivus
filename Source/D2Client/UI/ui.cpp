@@ -3492,7 +3492,7 @@ void __fastcall UI_FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszT
 }
 
 // 1.14d mac: 000f6e84
-static void __stdcall UI_FormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nFormatMode, BOOL * pbIsPartied, int * pnHpBarValue) {
+static void __stdcall UI_FormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nFormatMode, int * pnHpBarValue, BOOL * pbIsPartied) {
     uint32_t nLangCode;
     int nUnitGUID;
     int nRoster1GUID;
@@ -3889,7 +3889,7 @@ void __fastcall UI_DrawPlayerNameOverhead(D2UnitStrc * pUnit) {
     Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
     BOOL bIsPartied;
     int nHpBarValue;
-    UI_FormatPlayerNameAndStatus(pUnit, wszName, 0x80, &bIsPartied, &nHpBarValue);
+    UI_FormatPlayerNameAndStatus(pUnit, wszName, 0x80, &nHpBarValue, &bIsPartied);
 }
 
 // 1.14d mac: 000f753e
@@ -5130,7 +5130,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
         Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
         int nHpBarValue;
         int bIsPartied;
-        UI_FormatPlayerNameAndStatus(pUnit, wszName, 0x80, &bIsPartied, &nHpBarValue);
+        UI_FormatPlayerNameAndStatus(pUnit, wszName, 0x80, &nHpBarValue, &bIsPartied);
         D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY - 0x48, bIsPartied, 1, nHpBarValue);
         return;
       }
@@ -7904,68 +7904,82 @@ int __stdcall UI_GetNewSkillPointsCount() {
 
 // 1.14d mac: 000bf6c1
 void __stdcall INPUT_StatScreenButtonDown(D2UIMouseMsgStrc * pMsg) {
-    BOOL bEscMenuOpen;
-    int bOnButton;
-    uint32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    uint32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
+    int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     DWORD eResMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
-    if (!(eResMode != 2 || (bEscMenuOpen = GetUIFlag(UI_ESCMENU) , !bEscMenuOpen))) {
+    if (eResMode == 2 && GetUIFlag(UI_ESCMENU)) {
       return;
     }
 
     uint32_t eBorderType = Path::DRAW_GetTypeOfBorder();
-    eResMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
-    if (eResMode != 2) {
-      bOnButton = UI_IsMouseOnStatButton(eBorderType, (uint32_t)nMouseX, (uint32_t)nMouseY);
-    } else {
-      bOnButton = UI_GetNewStatPointsCount();
-    }
-    if (bOnButton) {
-      gbUIStatButtonHovered = 1;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-      Cursor::UI_HandleCursorMouseMove(pMsg);
-      if (eBorderType != 2 || (bOnButton = npcmenu::NPCMENU_IsNpcMenuStateActive() , !bOnButton)) {
+    if (D2gfx::D2GFX::D2GFX_GetResolutionMode() != 2) {
+      if (UI_IsMouseOnStatButton(eBorderType, nMouseX, nMouseY)) {
+        gbUIStatButtonHovered = 1;
+        Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Cursor::UI_HandleCursorMouseMove(pMsg);
+        if (eBorderType == 2 && npcmenu::NPCMENU_IsNpcMenuStateActive()) {
+          return;
+        }
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
     } else {
-      pMsg->bHandled = 0;
+      if (UI_GetNewStatPointsCount()) {
+        gbUIStatButtonHovered = 1;
+        Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Cursor::UI_HandleCursorMouseMove(pMsg);
+        if (eBorderType == 2 && npcmenu::NPCMENU_IsNpcMenuStateActive()) {
+          return;
+        }
+        pMsg->bHandled = 1;
+        pMsg->dwResult = 0;
+        Storm::SMsgBreakHandlerChain(pMsg);
+        return;
+      }
     }
+    pMsg->bHandled = 0;
 }
 
 // 1.14d mac: 000bf7a0
 void __stdcall INPUT_SkillTreeButtonDown(D2UIMouseMsgStrc * pMsg) {
-    BOOL bEscMenuOpen;
-    int bOnButton;
-    uint32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    uint32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
+    int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     DWORD eResMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
-    if (!(eResMode != 2 || (bEscMenuOpen = GetUIFlag(UI_ESCMENU) , !bEscMenuOpen))) {
+    if (eResMode == 2 && GetUIFlag(UI_ESCMENU)) {
       return;
     }
 
     uint32_t eBorderType = Path::DRAW_GetTypeOfBorder();
-    eResMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
-    if (eResMode != 2) {
-      bOnButton = UI_IsMouseOnSkillButton(eBorderType, (uint32_t)nMouseX, (uint32_t)nMouseY);
-    } else {
-      bOnButton = UI_GetNewSkillPointsCount();
-    }
-    if (bOnButton) {
-      gbUISkillButtonHovered = 1;
-      Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-      Cursor::UI_HandleCursorMouseMove(pMsg);
-      if (eBorderType != 1 || (bOnButton = npcmenu::NPCMENU_IsNpcMenuStateActive() , !bOnButton)) {
+    if (D2gfx::D2GFX::D2GFX_GetResolutionMode() != 2) {
+      if (UI_IsMouseOnSkillButton(eBorderType, nMouseX, nMouseY)) {
+        gbUISkillButtonHovered = 1;
+        Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Cursor::UI_HandleCursorMouseMove(pMsg);
+        if (eBorderType == 1 && npcmenu::NPCMENU_IsNpcMenuStateActive()) {
+          return;
+        }
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
     } else {
-      pMsg->bHandled = 0;
+      if (UI_GetNewSkillPointsCount()) {
+        gbUISkillButtonHovered = 1;
+        Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Cursor::UI_HandleCursorMouseMove(pMsg);
+        if (eBorderType == 1 && npcmenu::NPCMENU_IsNpcMenuStateActive()) {
+          return;
+        }
+        pMsg->bHandled = 1;
+        pMsg->dwResult = 0;
+        Storm::SMsgBreakHandlerChain(pMsg);
+        return;
+      }
     }
+    pMsg->bHandled = 0;
 }
 
 // 1.14d mac: 000bf87f

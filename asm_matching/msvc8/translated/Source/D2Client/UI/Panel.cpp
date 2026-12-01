@@ -1198,64 +1198,47 @@ void __stdcall Draw_EquipmentNeedToRepairBody() {
 
 // 1.14d mac: 000cf9f0
 void __stdcall PANEL_DrawPanelLayout() {
-    int32_t nTextWidth;
-    int nClearCount;
-    int32_t nStatValue;
-    uint16_t wszMpFormatted[100];
-    uint16_t wszHpFormatted[100];
-    uint16_t wszMpText[100];
-    uint16_t wszHpText[100];
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     int nMouseX = Cursor::GetMouseX();
-    int nMouseXSaved = nMouseX;
     int nMouseY = Cursor::GetMouseY();
-    for (nClearCount = 0; nClearCount < 0x64; nClearCount++) {
-      wszHpText[nClearCount] = L'\0';
+    uint16_t wszHpText[100];
+    for (int i = 0; i < 100; i++) {
+      wszHpText[i] = L'\0';
+    }
+    uint16_t wszMpText[100];
+    for (int i = 0; i < 100; i++) {
+      wszMpText[i] = L'\0';
+    }
+    uint16_t wszHpFormatted[100];
+    for (int i = 0; i < 100; i++) {
+      wszHpFormatted[i] = L'\0';
+    }
+    uint16_t wszMpFormatted[100];
+    for (int i = 0; i < 100; i++) {
+      wszMpFormatted[i] = L'\0';
     }
 
-    for (nClearCount = 0; nClearCount < 0x64; nClearCount++) {
-      wszMpText[nClearCount] = L'\0';
-    }
-
-    for (nClearCount = 0; nClearCount < 0x64; nClearCount++) {
-      wszHpFormatted[nClearCount] = L'\0';
-    }
-
-    int nMouseYSaved = nMouseY;
-    for (nClearCount = 0; nClearCount < 0x64; nClearCount++) {
-      wszMpFormatted[nClearCount] = L'\0';
-    }
-
-    if (bShowHpText || nMouseX - 0x1eU <= 0x50 && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
-      D2UnitStrc* pPlayerUnit_lcl;
-      nTextWidth = PANEL_GetSmoothedStatValue(UNITSTAT_hitpoints);
-      nStatValue = nTextWidth >> 8;
-      nTextWidth = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
-      nMouseY = nTextWidth >> 8;
-      pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-      if (pPlayerUnit_lcl && pPlayerUnit_lcl->eUnitType == UNIT_PLAYER && pPlayerUnit_lcl->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && (uint32_t)nStatValue <= 1) {
-        nStatValue = 1;
+    if (bShowHpText || nMouseX >= 0x1e && nMouseX <= 0x1e + 0x50 && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
+      int nLife = PANEL_GetSmoothedStatValue(UNITSTAT_hitpoints) >> 8;
+      int nMaxLife = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pPlayer) >> 8;
+      D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+      if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && nLife >= 0 && nLife <= 1) {
+        nLife = 1;
       }
 
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszHpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1045), nStatValue, nMouseY);
+      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszHpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1045), nLife, nMaxLife);
       D2Lang::Unicode::UNISYS::AppendToBuffer(wszHpText, wszHpFormatted);
-      nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszHpText);
-      D2Win::Src::D2WinFont::DRAW_text(wszHpText, 0x41 - nTextWidth / 2, Inv::ScreenSizeY - 0x5f, 0, 0);
-      nMouseY = nMouseYSaved;
-      nMouseX = nMouseXSaved;
-    }
-    if (!(bShowmpText || nMouseX >= ui::ScreenSizeX - 0x6f && nMouseX <= ui::ScreenSizeX - 0x1f && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf)) {
-      return;
+      int nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(wszHpText) / 2;
+      D2Win::Src::D2WinFont::DRAW_text(wszHpText, 0x41 - nHalfWidth, Inv::ScreenSizeY - 0x5f, 0, 0);
     }
 
-    nTextWidth = PANEL_GetSmoothedStatValue(UNITSTAT_mana);
-    nMouseX = nTextWidth >> 8;
-    nTextWidth = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
-    nMouseY = nTextWidth >> 8;
-    D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszMpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1046), nMouseX, nMouseY);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszMpText, wszMpFormatted);
-    nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszMpText);
-    D2Win::Src::D2WinFont::DRAW_text(wszMpText, ui::ScreenSizeX - nTextWidth / 2 - 0x50, Inv::ScreenSizeY - 0x5f, 0, 0);
+    if (bShowmpText || nMouseX >= ui::ScreenSizeX - 0x6f && nMouseX <= ui::ScreenSizeX - 0x1f && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
+      int nMana = PANEL_GetSmoothedStatValue(UNITSTAT_mana) >> 8;
+      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszMpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1046), nMana, D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pPlayer) >> 8);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszMpText, wszMpFormatted);
+      int nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(wszMpText) / 2;
+      D2Win::Src::D2WinFont::DRAW_text(wszMpText, ui::ScreenSizeX - nHalfWidth - 0x50, Inv::ScreenSizeY - 0x5f, 0, 0);
+    }
 }
 
 void Unreferenced_00498310() {
