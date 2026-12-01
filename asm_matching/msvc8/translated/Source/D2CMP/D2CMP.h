@@ -99,15 +99,15 @@ struct D2CodecBitStateStrc {
 #define D2_DEFINED_D2CodecFrameComponentStrc
 struct D2CodecFrameComponentStrc {
     /* 0x00 */ uint32_t nXOffset;
-    /* 0x04 */ uint32_t nYOffset;
-    /* 0x08 */ uint32_t nWidth;
+    /* 0x04 */ int32_t nYOffset;
+    /* 0x08 */ int32_t nWidth;
     /* 0x0C */ uint32_t nHeight;
     /* 0x10 */ uint32_t nXOffset2;
     /* 0x14 */ uint32_t nDataOffset;
     /* 0x18 */ uint8_t * pData; // decoded data pointer for this component (set from nDataOffset)
     /* 0x1C */ uint32_t nEncSize;
     /* 0x20 */ uint8_t * pSrcRow;
-    /* 0x24 */ uint32_t nStrideValue0;
+    /* 0x24 */ int32_t nStrideValue0;
     /* 0x28 */ uint32_t nStride;
 };
 #endif // D2_DEFINED_D2CodecFrameComponentStrc

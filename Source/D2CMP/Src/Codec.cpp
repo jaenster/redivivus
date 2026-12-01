@@ -704,19 +704,19 @@ void __stdcall CODEC_DecompressFrameData(D2CodecFrameBoundsStrc * nCodecState, D
 BOOL __fastcall CODEC_EncodeRLE(D2CodecFrameComponentStrc * pSrcImage, DC6Block * pFrameHeader, uint8_t * pOutBuf) {
     uint8_t* pDst = pOutBuf;
     uint8_t* pSrcRow = pSrcImage->pSrcRow;
-    int nRowStep = pSrcImage->nStride ? (int)pSrcImage->nStrideValue0 : -(int)pSrcImage->nStrideValue0;
+    int nRowStep = pSrcImage->nStride ? pSrcImage->nStrideValue0 : -pSrcImage->nStrideValue0;
     if (!pSrcImage->nStride) {
       pSrcRow += (pSrcImage->nWidth - 1) * pSrcImage->nStrideValue0;
     }
 
-    for (int nRow = 0; nRow < (int)pSrcImage->nWidth;) {
+    for (int nRow = 0; nRow < pSrcImage->nWidth;) {
       int nX = 0;
-      while (nX < (int)pSrcImage->nYOffset) {
+      while (nX < pSrcImage->nYOffset) {
         int nRunStart = nX;
-        while (nX < (int)pSrcImage->nYOffset && !pSrcRow[nX]) {
+        while (nX < pSrcImage->nYOffset && !pSrcRow[nX]) {
           ++nX;
         }
-        if (nX >= (int)pSrcImage->nYOffset) {
+        if (nX >= pSrcImage->nYOffset) {
           break;
         }
 
@@ -732,7 +732,7 @@ BOOL __fastcall CODEC_EncodeRLE(D2CodecFrameComponentStrc * pSrcImage, DC6Block 
         }
 
         nRunStart = nX;
-        while (nX < (int)pSrcImage->nYOffset && pSrcRow[nX]) {
+        while (nX < pSrcImage->nYOffset && pSrcRow[nX]) {
           ++nX;
         }
         if (nX > nRunStart) {

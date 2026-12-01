@@ -1717,20 +1717,6 @@ export interface D2CodecFrameBoundsStrc {
     nBlockCount: number;
     nBlockStride: number;
 }
-/** struct D2CodecFrameComponentStrc (Source/D2CMP/D2CMP.h). */
-export interface D2CodecFrameComponentStrc {
-    nXOffset: number;
-    nYOffset: number;
-    nWidth: number;
-    nHeight: number;
-    nXOffset2: number;
-    nDataOffset: number;
-    pData: Pointer<"uint8_t">;
-    nEncSize: number;
-    pSrcRow: Pointer<"uint8_t">;
-    nStrideValue0: number;
-    nStride: number;
-}
 /** struct D2CodecFrameIterStrc (Source/D2CMP/Src/Codec.h). */
 export interface D2CodecFrameIterStrc {
     nFrameIndex: number;
@@ -29976,7 +29962,6 @@ export interface EngineRecords {
     D2CmdTbl_Line0x50f: D2CmdTbl_Line0x50f;
     D2CodecBitStateStrc: D2CodecBitStateStrc;
     D2CodecFrameBoundsStrc: D2CodecFrameBoundsStrc;
-    D2CodecFrameComponentStrc: D2CodecFrameComponentStrc;
     D2CodecFrameIterStrc: D2CodecFrameIterStrc;
     D2CodecPixelBufferEntryStrc: D2CodecPixelBufferEntryStrc;
     D2CofCacheStrc: D2CofCacheStrc;

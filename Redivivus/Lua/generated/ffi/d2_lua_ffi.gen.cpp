@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1396 records, arm64: 1368 records; none on any other target.
+// i686: 1395 records, arm64: 1367 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -3109,19 +3109,6 @@ static const char kPart1[] =
     "int32_t nIterSteps;\n"
     "int32_t nBlockCount;\n"
     "int32_t nBlockStride;\n"
-    "};\n"
-    "struct D2CodecFrameComponentStrc {\n"
-    "uint32_t nXOffset;\n"
-    "uint32_t nYOffset;\n"
-    "uint32_t nWidth;\n"
-    "uint32_t nHeight;\n"
-    "uint32_t nXOffset2;\n"
-    "uint32_t nDataOffset;\n"
-    "uint8_t *pData;\n"
-    "uint32_t nEncSize;\n"
-    "uint8_t *pSrcRow;\n"
-    "uint32_t nStrideValue0;\n"
-    "uint32_t nStride;\n"
     "};\n"
     "struct D2CodecFrameIterStrc {\n"
     "int32_t nFrameIndex;\n"
@@ -30787,7 +30774,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1396;
+static const int kRecords = 1395;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -33860,19 +33847,6 @@ static const char kPart1[] =
     "int32_t nIterSteps;\n"
     "int32_t nBlockCount;\n"
     "int32_t nBlockStride;\n"
-    "};\n"
-    "struct D2CodecFrameComponentStrc {\n"
-    "uint32_t nXOffset;\n"
-    "uint32_t nYOffset;\n"
-    "uint32_t nWidth;\n"
-    "uint32_t nHeight;\n"
-    "uint32_t nXOffset2;\n"
-    "uint32_t nDataOffset;\n"
-    "uint8_t *pData;\n"
-    "uint32_t nEncSize;\n"
-    "uint8_t *pSrcRow;\n"
-    "uint32_t nStrideValue0;\n"
-    "uint32_t nStride;\n"
     "};\n"
     "struct D2CodecFrameIterStrc {\n"
     "int32_t nFrameIndex;\n"
@@ -61150,7 +61124,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1368;
+static const int kRecords = 1367;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
