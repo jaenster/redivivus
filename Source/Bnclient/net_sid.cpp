@@ -88,102 +88,67 @@ void __fastcall Unreferenced_00520680(D2XSHA1Strc * pSha1) {
 // Battle.net "broken SHA-1" (XSHA1) block transform: schedule W[i] = ROL(1, (W[i-3]^W[i-8]^W[i-14]^W[i-16]) & 31), block copied without byte swap.
 // Name per redivivus issue #36 (asm-verified hash variant).
 void __fastcall XSHA1_Transform(D2XSHA1ContextStrc * pShaCtx) {
-    uint32_t uVar1;
-    uint32_t uVar4;
-    uint32_t nStateE;
     uint32_t aW[80];
-    uint8_t byRotAmount;
-    uint32_t nRotatedLo;
-    aW[0] = pShaCtx->aBlock[0];
-    aW[2] = pShaCtx->aBlock[2];
-    aW[1] = pShaCtx->aBlock[1];
-    aW[3] = pShaCtx->aBlock[3];
-    aW[5] = pShaCtx->aBlock[5];
-    aW[4] = pShaCtx->aBlock[4];
-    aW[6] = pShaCtx->aBlock[6];
-    aW[8] = pShaCtx->aBlock[8];
-    aW[7] = pShaCtx->aBlock[7];
-    aW[9] = pShaCtx->aBlock[9];
-    aW[0xb] = pShaCtx->aBlock[0xb];
-    aW[10] = pShaCtx->aBlock[10];
-    aW[0xc] = pShaCtx->aBlock[0xc];
-    aW[0xe] = pShaCtx->aBlock[0xe];
-    aW[0xd] = pShaCtx->aBlock[0xd];
-    aW[0xf] = pShaCtx->aBlock[0xf];
-    int nExpandCount = 0x40;
-    uint32_t* pScheduleEntry = aW + 2;
-    do {
-      byRotAmount = ((uint8_t)pScheduleEntry[0xb] ^ (uint8_t)pScheduleEntry[6] ^ (uint8_t)pScheduleEntry[-2] ^ (uint8_t)*pScheduleEntry) & 0x1f;
-      nExpandCount--;
-      pScheduleEntry[0xe] = 1 >> D2_SHIFT_COUNT(0x20 - byRotAmount) | 1 << byRotAmount;
-      pScheduleEntry++;
-    } while (nExpandCount);
+    int nWord;
+    for (nWord = 0; nWord < 16; nWord++) {
+      aW[nWord] = pShaCtx->aBlock[nWord];
+    }
 
-    uint32_t nStateA = pShaCtx->state.h[0];
-    DWORD nStateEPrev = pShaCtx->state.h[4];
-    uint32_t nStateB = pShaCtx->state.h[1];
-    DWORD nStateC = pShaCtx->state.h[2];
-    uint32_t nStateDPrev = pShaCtx->state.h[3];
+    nWord = 16;
+    do {
+      int nShift = (aW[nWord - 3] ^ aW[nWord - 8] ^ aW[nWord - 16] ^ aW[nWord - 14]) & 0x1f;
+      aW[nWord] = (1 << nShift) | (1 >> (32 - nShift));
+      nWord++;
+    } while (nWord < 80);
+
+    uint32_t nA = pShaCtx->state.h[0];
+    uint32_t nB = pShaCtx->state.h[1];
+    uint32_t nC = pShaCtx->state.h[2];
+    uint32_t nD = pShaCtx->state.h[3];
+    uint32_t nE = pShaCtx->state.h[4];
+    uint32_t nTemp;
     uint32_t nRound = 0;
-    do {
-      nStateE = (nStateA << 5 | nStateA >> 0x1b) + (~nStateB & nStateDPrev | nStateC & nStateB) + aW[nRound] + 0x5a827999 + nStateEPrev;
-      nStateB = nStateB >> 2 | nStateB << 0x1e;
-      nRotatedLo = (nStateE * 0x20 | nStateE >> 0x1b) + (~nStateA & nStateC | nStateB & nStateA) + aW[nRound + 1] + 0x5a827999 + nStateDPrev;
-      nStateA = nStateA >> 2 | nStateA << 0x1e;
-      uVar1 = (nRotatedLo * 0x20 | nRotatedLo >> 0x1b) + (~nStateE & nStateB | nStateA & nStateE) + aW[nRound + 2] + 0x5a827999 + nStateC;
-      nStateEPrev = nStateE >> 2 | nStateE * 0x40000000;
-      nStateB = (uVar1 * 0x20 | uVar1 >> 0x1b) + (~nRotatedLo & nStateA | nStateEPrev & nRotatedLo) + aW[nRound + 3] + 0x5a827999 + nStateB;
-      nStateDPrev = nRotatedLo >> 2 | nRotatedLo * 0x40000000;
-      nStateA = (nStateB * 0x20 | nStateB >> 0x1b) + (~uVar1 & nStateEPrev | nStateDPrev & uVar1) + aW[nRound + 4] + 0x5a827999 + nStateA;
-      nRound += 5;
-      nStateC = uVar1 >> 2 | uVar1 * 0x40000000;
-    } while (nRound < 0x14);
-
-    for (; nStateE = nStateDPrev , nRound < 0x28; nRound++) {
-      nRotatedLo = nStateB >> 2;
-      uVar1 = nStateB << 0x1e;
-      nStateE = (nStateA << 5 | nStateA >> 0x1b) + (nStateDPrev ^ nStateC ^ nStateB) + aW[nRound] + 0x6ed9eba1 + nStateEPrev;
-      nStateEPrev = nStateDPrev;
-      nStateB = nStateA;
-      nStateDPrev = nStateC;
-      nStateA = nStateE;
-      nStateC = nRotatedLo | uVar1;
+    for (; nRound < 20; nRound++) {
+      nTemp = ((nA << 5) | (nA >> 27)) + ((~nB & nD) | (nC & nB)) + aW[nRound] + nE + 0x5a827999;
+      nE = nD;
+      nD = nC;
+      nC = (nB << 30) | (nB >> 2);
+      nB = nA;
+      nA = nTemp;
     }
 
-    for (; nRound < 0x3c; nRound++) {
-      uint32_t uVar3;
-      uVar3 = (nStateC | nStateB) & nStateE;
-      uVar4 = nStateC & nStateB;
-      pScheduleEntry = aW + nRound;
-      nExpandCount = (nStateA << 5 | nStateA >> 0x1b) + nStateEPrev;
-      nRotatedLo = nStateB >> 2;
-      uVar1 = nStateB << 0x1e;
-      nStateEPrev = nStateE;
-      nStateB = nStateA;
-      nStateE = nStateC;
-      nStateA = (uVar3 | uVar4) + *pScheduleEntry - 0x70e44324 + nExpandCount;
-      nStateC = nRotatedLo | uVar1;
+    for (; nRound < 40; nRound++) {
+      nTemp = ((nA << 5) | (nA >> 27)) + (nD ^ nC ^ nB) + aW[nRound] + nE + 0x6ed9eba1;
+      nE = nD;
+      nD = nC;
+      nC = (nB << 30) | (nB >> 2);
+      nB = nA;
+      nA = nTemp;
     }
 
-    uint32_t nStateTmp = nStateB;
-    while (nRound < 0x50) {
-      nStateDPrev = nStateE;
-      nStateTmp = nStateA;
-      nStateE = nStateC;
-      nStateC = nStateB >> 2 | nStateB << 0x1e;
-      nStateA = (nStateDPrev ^ nStateE ^ nStateB) + aW[nRound] - 0x359d3e2a + (nStateTmp << 5 | nStateTmp >> 0x1b) + nStateEPrev;
-      nRound++;
-      nStateB = nStateTmp;
-      nStateEPrev = nStateDPrev;
+    for (; nRound < 60; nRound++) {
+      nTemp = ((nA << 5) | (nA >> 27)) + (((nC | nB) & nD) | (nC & nB)) + aW[nRound] + nE + 0x8f1bbcdc;
+      nE = nD;
+      nD = nC;
+      nC = (nB << 30) | (nB >> 2);
+      nB = nA;
+      nA = nTemp;
     }
 
-    DWORD DVar2 = pShaCtx->state.h[0];
-    pShaCtx->state.h[1] += nStateTmp;
-    pShaCtx->state.h[2] += nStateC;
-    pShaCtx->state.h[3] += nStateE;
-    nStateC = pShaCtx->state.h[4];
-    pShaCtx->state.h[0] = DVar2 + nStateA;
-    pShaCtx->state.h[4] = nStateC + nStateEPrev;
+    for (; nRound < 80; nRound++) {
+      nTemp = ((nA << 5) | (nA >> 27)) + (nD ^ nC ^ nB) + aW[nRound] + nE + 0xca62c1d6;
+      nE = nD;
+      nD = nC;
+      nC = (nB << 30) | (nB >> 2);
+      nB = nA;
+      nA = nTemp;
+    }
+
+    pShaCtx->state.h[0] += nA;
+    pShaCtx->state.h[1] += nB;
+    pShaCtx->state.h[2] += nC;
+    pShaCtx->state.h[3] += nD;
+    pShaCtx->state.h[4] += nE;
 }
 
 // XSHA1 one-shot hash: SHA-1 IV, zero-padded final block with no 0x80 and no bit length, XSHA1_Transform per block.
@@ -1653,26 +1618,47 @@ void __stdcall NET_SID_ClearSrpPassword() {
     Storm::Source::SMem::SMemZero(g_srpCredentials.szPassword, sizeof(g_srpCredentials.szPassword));
 }
 
+// Nibble nNibbleIndex of a 128-bit big-endian word array; expanded inline in
+// NET_SID_CLIENT_SubstitutionBoxShuffle, the out-of-line copies below call the same twins.
+static inline uint32_t NET_SID_CLIENT_GetCDKeyNibbleInline(uint32_t * pCdKeyData, uint32_t nNibbleIndex) {
+    int nShift = (nNibbleIndex & 7) * 4;
+    uint32_t nWordIndex = 3 - (nNibbleIndex >> 3);
+    return (pCdKeyData[nWordIndex] & (0xf << nShift)) >> nShift;
+}
+
+static inline void NET_SID_CLIENT_SetCDKeyNibbleInline(uint32_t * pCdKeyData, uint32_t nNibbleIndex, uint8_t nNibbleValue) {
+    int nShift = (nNibbleIndex & 7) * 4;
+    uint32_t nWordIndex = 3 - (nNibbleIndex >> 3);
+    pCdKeyData[nWordIndex] = (pCdKeyData[nWordIndex] & ~(0xf << nShift)) | ((nNibbleValue & 0xf) << nShift);
+}
+
 uint32_t __fastcall NET_SID_CLIENT_ExtractCDKeyNibble(uint32_t * pCdKeyData, uint32_t nNibbleIndex) {
-    int32_t nNibbleShift = (nNibbleIndex & 7) * 4;
-    return (pCdKeyData[3 - (nNibbleIndex >> 3)] & 0xf << nNibbleShift) >> nNibbleShift;
+    return NET_SID_CLIENT_GetCDKeyNibbleInline(pCdKeyData, nNibbleIndex);
 }
 
 void __fastcall NET_SID_CLIENT_SetCDKeyNibble(uint32_t * pCdKeyData, uint32_t nNibbleIndex, uint8_t nNibbleValue) {
-    int32_t nBitShift = (nNibbleIndex & 7) * 4;
-    int nWordIndex = 3 - (nNibbleIndex >> 3);
-    pCdKeyData[nWordIndex] = ~(0xf << nBitShift) & pCdKeyData[nWordIndex] | (nNibbleValue & 0xf) << nBitShift;
+    NET_SID_CLIENT_SetCDKeyNibbleInline(pCdKeyData, nNibbleIndex, nNibbleValue);
+}
+
+// Bit nBitIndex of a 128-bit big-endian word array (word 3 holds bits 0..31). The original expands
+// both accessors inline in NET_SID_CLIENT_PermuteBitsLFSR and keeps the out-of-line copies below.
+static inline uint32_t NET_SID_CLIENT_GetCDKeyBitInline(uint32_t * pBits, uint32_t nBitIndex) {
+    uint32_t nShift = nBitIndex & 0x1f;
+    return (pBits[3 - (nBitIndex >> 5)] & (1 << nShift)) >> nShift;
+}
+
+static inline void NET_SID_CLIENT_SetCDKeyBitInline(uint32_t * pBits, uint32_t nBitIndex, uint8_t nBitValue) {
+    uint32_t nShift = nBitIndex & 0x1f;
+    uint32_t nWordIndex = 3 - (nBitIndex >> 5);
+    pBits[nWordIndex] = (nBitValue & 1) << nShift | ~(1 << nShift) & pBits[nWordIndex];
 }
 
 int __fastcall Unreferenced_00522570(uint32_t * pBits, int nBitIndex) {
-    int32_t bVar1 = nBitIndex & 0x1f;
-    return (pBits[3 - ((uint32_t)nBitIndex >> 5)] & 1 << bVar1) >> bVar1;
+    return NET_SID_CLIENT_GetCDKeyBitInline(pBits, nBitIndex);
 }
 
 void __fastcall NET_SID_CLIENT_SetCDKeyBit(uint32_t * pCdKeyData, uint32_t nBitIndex, uint8_t nBitValue) {
-    int32_t byBitPos = nBitIndex & 0x1f;
-    int nWordIndex = 3 - (nBitIndex >> 5);
-    pCdKeyData[nWordIndex] = (nBitValue & 1) << byBitPos | ~(1 << byBitPos) & pCdKeyData[nWordIndex];
+    NET_SID_CLIENT_SetCDKeyBitInline(pCdKeyData, nBitIndex, nBitValue);
 }
 
 uint32_t __fastcall NET_SID_CLIENT_BigNumMultiplyAccumulate(int32_t nWords, uint32_t multiplier, uint32_t * pSrc, uint32_t * pDst, uint32_t carryIn)
@@ -1967,133 +1953,38 @@ void __fastcall NET_SID_CLIENT_ExpandCdKeyToBase5(char * pCdKeyString, uint8_t *
 }
 
 static void __fastcall NET_SID_CLIENT_PermuteBitsLFSR(uint32_t * pToken) {
-    uint32_t nextSrcBitIdx;
-    uint8_t bVar2;
-    uint32_t dstBitShift;
-    uint32_t srcBitShift;
-    int dstWordIdx;
-    uint32_t srcTokenCopy[4];
-    srcTokenCopy[0] = *pToken;
-    srcTokenCopy[1] = pToken[1];
-    srcTokenCopy[2] = pToken[2];
-    srcTokenCopy[3] = pToken[3];
-    uint32_t srcBitIdx = 0;
-    uint32_t dstBitIdx = 2;
-    do {
-      uint8_t bVar1;
-      dstBitShift = (uint8_t)(dstBitIdx - 2) & 0x1f;
-      dstWordIdx = 3 - (dstBitIdx - 2 >> 5);
-      srcBitShift = (uint8_t)srcBitIdx & 0x1f;
-      nextSrcBitIdx = srcBitIdx + 0xb;
-      pToken[dstWordIdx] = ((srcTokenCopy[3 - (srcBitIdx >> 5)] & 1 << (uint8_t)srcBitShift) >> (uint8_t)srcBitShift & 1) << (uint8_t)dstBitShift | ~(1 << (uint8_t)dstBitShift) & pToken[dstWordIdx];
-      if (nextSrcBitIdx >= 0x78) {
-        nextSrcBitIdx = srcBitIdx - 0x6d;
-        if ((int)nextSrcBitIdx < 0) {
-          nextSrcBitIdx = srcBitIdx - 0x62;
+    uint32_t aTokenCopy[4];
+    aTokenCopy[0] = pToken[0];
+    aTokenCopy[1] = pToken[1];
+    aTokenCopy[2] = pToken[2];
+    aTokenCopy[3] = pToken[3];
+    uint32_t nSrcBit = 0;
+    for (uint32_t nDstBit = 0; nDstBit < 120; nDstBit++) {
+      NET_SID_CLIENT_SetCDKeyBitInline(pToken, nDstBit, (uint8_t)NET_SID_CLIENT_GetCDKeyBitInline(aTokenCopy, nSrcBit));
+      nSrcBit += 11;
+      if (nSrcBit >= 120) {
+        nSrcBit -= 120;
+        if ((int)nSrcBit < 0) {
+          nSrcBit += 11;
         }
       }
-
-      bVar1 = (uint8_t)(dstBitIdx - 1) & 0x1f;
-      dstWordIdx = 3 - (dstBitIdx - 1 >> 5);
-      bVar2 = (uint8_t)nextSrcBitIdx & 0x1f;
-      srcBitIdx = nextSrcBitIdx + 0xb;
-      pToken[dstWordIdx] = ((srcTokenCopy[3 - (nextSrcBitIdx >> 5)] & 1 << bVar2) >> bVar2 & 1) << bVar1 | ~(1 << bVar1) & pToken[dstWordIdx];
-      if (srcBitIdx >= 0x78) {
-        srcBitIdx = nextSrcBitIdx - 0x6d;
-        if ((int)srcBitIdx < 0) {
-          srcBitIdx = nextSrcBitIdx - 0x62;
-        }
-      }
-
-      bVar1 = (uint8_t)dstBitIdx & 0x1f;
-      dstWordIdx = 3 - (dstBitIdx >> 5);
-      bVar2 = (uint8_t)srcBitIdx & 0x1f;
-      nextSrcBitIdx = srcBitIdx + 0xb;
-      pToken[dstWordIdx] = ((srcTokenCopy[3 - (srcBitIdx >> 5)] & 1 << bVar2) >> bVar2 & 1) << bVar1 | ~(1 << bVar1) & pToken[dstWordIdx];
-      if (nextSrcBitIdx >= 0x78) {
-        nextSrcBitIdx = srcBitIdx - 0x6d;
-        if ((int)nextSrcBitIdx < 0) {
-          nextSrcBitIdx = srcBitIdx - 0x62;
-        }
-      }
-
-      bVar1 = (uint8_t)(dstBitIdx + 1) & 0x1f;
-      dstWordIdx = 3 - (dstBitIdx + 1 >> 5);
-      bVar2 = (uint8_t)nextSrcBitIdx & 0x1f;
-      srcBitIdx = nextSrcBitIdx + 0xb;
-      pToken[dstWordIdx] = ((srcTokenCopy[3 - (nextSrcBitIdx >> 5)] & 1 << bVar2) >> bVar2 & 1) << bVar1 | ~(1 << bVar1) & pToken[dstWordIdx];
-      if (srcBitIdx >= 0x78) {
-        srcBitIdx = nextSrcBitIdx - 0x6d;
-        if ((int)srcBitIdx < 0) {
-          srcBitIdx = nextSrcBitIdx - 0x62;
-        }
-      }
-
-      bVar1 = (uint8_t)(dstBitIdx + 2) & 0x1f;
-      dstWordIdx = 3 - (dstBitIdx + 2 >> 5);
-      bVar2 = (uint8_t)srcBitIdx & 0x1f;
-      nextSrcBitIdx = srcBitIdx + 0xb;
-      pToken[dstWordIdx] = ((srcTokenCopy[3 - (srcBitIdx >> 5)] & 1 << bVar2) >> bVar2 & 1) << bVar1 | ~(1 << bVar1) & pToken[dstWordIdx];
-      if (nextSrcBitIdx >= 0x78) {
-        nextSrcBitIdx = srcBitIdx - 0x6d;
-        if ((int)nextSrcBitIdx < 0) {
-          nextSrcBitIdx = srcBitIdx - 0x62;
-        }
-      }
-
-      bVar1 = (uint8_t)(dstBitIdx + 3) & 0x1f;
-      dstWordIdx = 3 - (dstBitIdx + 3 >> 5);
-      bVar2 = (uint8_t)nextSrcBitIdx & 0x1f;
-      srcBitIdx = nextSrcBitIdx + 0xb;
-      pToken[dstWordIdx] = ((srcTokenCopy[3 - (nextSrcBitIdx >> 5)] & 1 << bVar2) >> bVar2 & 1) << bVar1 | ~(1 << bVar1) & pToken[dstWordIdx];
-      if (srcBitIdx >= 0x78) {
-        srcBitIdx = nextSrcBitIdx - 0x6d;
-        if ((int)srcBitIdx < 0) {
-          srcBitIdx = nextSrcBitIdx - 0x62;
-        }
-      }
-
-      nextSrcBitIdx = dstBitIdx + 4;
-      dstBitIdx += 6;
-    } while (nextSrcBitIdx < 0x78);
+    }
 }
 
 void __stdcall NET_SID_CLIENT_SubstitutionBoxShuffle(uint32_t * pToken) {
-    uint32_t accumulator;
-    int8_t bitShift;
-    int8_t innerBitShift;
-    uint32_t innerNibbleIdx;
-    int outWordIdx;
-    uint32_t innerLoopCounter;
-    int sboxLookupIdx;
-    uint32_t nibbleIdx = 0x1d;
-    int sboxTableOffset = 0x1d0;
-    do {
-      uint32_t wordIdx;
-      wordIdx = nibbleIdx >> 3;
-      bitShift = ((uint8_t)nibbleIdx & 7) * '\x04';
-      accumulator = (pToken[3 - wordIdx] & 0xf << bitShift) >> bitShift;
-      innerLoopCounter = 0x1d;
-      if ((int)nibbleIdx < 0x1d) {
-        do {
-          innerNibbleIdx = innerLoopCounter >> 3;
-          innerBitShift = ((uint8_t)innerLoopCounter & 7) * '\x04';
-          innerLoopCounter--;
-          accumulator = (uint32_t)gaNetSidSubstitutionBox[sboxTableOffset + ((uint8_t)((pToken[3 - innerNibbleIdx] & 0xf << innerBitShift) >> innerBitShift) ^ (uint32_t)gaNetSidSubstitutionBox[sboxTableOffset + (uint32_t)(uint8_t)accumulator])];
-        } while ((int)innerLoopCounter > (int)nibbleIdx);
+    // The box is 30 rows of 16 entries, one row per nibble position.
+    for (int nNibble = 29; nNibble >= 0; nNibble--) {
+      uint8_t nValue = (uint8_t)NET_SID_CLIENT_GetCDKeyNibbleInline(pToken, nNibble);
+      for (int nOther = 29; nOther > nNibble; nOther--) {
+        nValue = gaNetSidSubstitutionBox[nNibble * 16 + ((uint8_t)NET_SID_CLIENT_GetCDKeyNibbleInline(pToken, nOther) ^ gaNetSidSubstitutionBox[nNibble * 16 + nValue])];
       }
 
-      nibbleIdx--;
-      for (innerNibbleIdx = nibbleIdx; (int)innerNibbleIdx >= 0; innerNibbleIdx--) {
-        innerBitShift = ((uint8_t)innerNibbleIdx & 7) * '\x04';
-        accumulator = (uint32_t)gaNetSidSubstitutionBox[sboxTableOffset + ((uint8_t)((pToken[3 - (innerNibbleIdx >> 3)] & 0xf << innerBitShift) >> innerBitShift) ^ (uint32_t)gaNetSidSubstitutionBox[sboxTableOffset + (uint32_t)(uint8_t)accumulator])];
+      for (int nOther = nNibble - 1; nOther >= 0; nOther--) {
+        nValue = gaNetSidSubstitutionBox[nNibble * 16 + ((uint8_t)NET_SID_CLIENT_GetCDKeyNibbleInline(pToken, nOther) ^ gaNetSidSubstitutionBox[nNibble * 16 + nValue])];
       }
 
-      sboxLookupIdx = sboxTableOffset + (uint32_t)(uint8_t)accumulator;
-      outWordIdx = 3 - wordIdx;
-      sboxTableOffset += -0x10;
-      pToken[outWordIdx] = (gaNetSidSubstitutionBox[sboxLookupIdx] & 0xf) << bitShift | ~(0xf << bitShift) & pToken[outWordIdx];
-    } while (sboxTableOffset >= 0);
+      NET_SID_CLIENT_SetCDKeyNibbleInline(pToken, nNibble, gaNetSidSubstitutionBox[nNibble * 16 + nValue]);
+    }
 }
 
 // 1.14d mac: 0005cc8d
