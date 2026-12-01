@@ -476,37 +476,16 @@ BOOL __fastcall NET_SID_CLIENT_Incoming0x46(char * pBytes, uint32_t nSize) {
 
 // @sourcefile .\BNNews.cpp
 BOOL __stdcall BNNEWS_LoadCachedNews() {
-    // Frame slots -28..-4 are ONE object: &dwCacheDataSize is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      DWORD dwCacheDataSize;
-      uint32_t nTotalEntries;
-      uint32_t nLastEntryId;
-      uint32_t bLoadSuccess;
-      uint32_t* pCacheData;
-      uint32_t nEntriesRead;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 24, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint32_t nPageSize;
-    D2BnNewsEntryStrc* pNewEntry;
-    char* pStrEnd;
-    int nStrLen;
-    char* pMsgText;
-    uint32_t nEntryCount;
-    uint32_t* pEntryData;
-    uint32_t adwCacheHeader[2];
-    char* pDstText;
-    __frame0.bLoadSuccess = 0;
-    __frame0.pCacheData = 0;
-    BOOL bCacheReadOk;
-    bCacheReadOk = Cache::CACHE_ReadData(szBnNewsChannelName, (FILETIME*)adwCacheHeader, &__frame0.pCacheData, &__frame0.dwCacheDataSize);
-    if (bCacheReadOk) {
-      uint32_t uVar1;
-      g_dwNewsTimestamp = *__frame0.pCacheData;
-      nEntryCount = __frame0.pCacheData[1];
-      pEntryData = __frame0.pCacheData + 2;
-      __frame0.nTotalEntries = nEntryCount;
+    BOOL bLoadSuccess = FALSE;
+    uint32_t* pCacheData = NULL;
+    DWORD dwCacheDataSize;
+    FILETIME ftCacheTime;
+    if (Cache::CACHE_ReadData(szBnNewsChannelName, &ftCacheTime, &pCacheData, &dwCacheDataSize)) {
+      char* pCursor = (char*)pCacheData;
+      g_dwNewsTimestamp = *(uint32_t*)pCursor;
+      pCursor += sizeof(uint32_t);
+      uint32_t nEntryCount = *(uint32_t*)pCursor;
+      pCursor += sizeof(uint32_t);
       if (nEntryCount <= 0x100) {
         BNNEWS_SetNewsEntryCount(&g_nNewsMaxCacheSize, 0);
         if (g_nNewsMaxCacheSize.nCount + nEntryCount > g_nNewsMaxCacheSize.nCapacity) {
@@ -514,55 +493,38 @@ BOOL __stdcall BNNEWS_LoadCachedNews() {
         }
 
         g_nFirstUnreadNewsIndex = 0;
-        __frame0.nLastEntryId = 0;
-        __frame0.nEntriesRead = 0;
-        if (nEntryCount > 0) {
-          do {
-            nEntryCount = g_nNewsMaxCacheSize.nCount + 1;
-            if (nEntryCount > g_nNewsMaxCacheSize.nCapacity) {
-              nPageSize = g_nNewsMaxCacheSize.nGrowStep;
-              if (!g_nNewsMaxCacheSize.nGrowStep) {
-                nPageSize = BNNEWS_RoundToPowerOfTwo(&g_nNewsMaxCacheSize, nEntryCount);
-              }
-              if (nEntryCount % nPageSize) {
-                nEntryCount = nPageSize - nEntryCount % nPageSize + nEntryCount;
-              }
-
-              BNNEWS_ReallocateNewsTable(&g_nNewsMaxCacheSize, nEntryCount);
+        uint32_t dwLastTimestamp = 0;
+        uint32_t i;
+        for (i = 0; i < nEntryCount; i++) {
+          uint32_t nNewCount = g_nNewsMaxCacheSize.nCount + 1;
+          if (nNewCount > g_nNewsMaxCacheSize.nCapacity) {
+            uint32_t nPageSize = g_nNewsMaxCacheSize.nGrowStep;
+            if (!nPageSize) {
+              nPageSize = BNNEWS_RoundToPowerOfTwo(&g_nNewsMaxCacheSize, nNewCount);
             }
+            nNewCount = D2_RoundUp(nNewCount, nPageSize);
+            BNNEWS_ReallocateNewsTable(&g_nNewsMaxCacheSize, nNewCount);
+          }
 
-            pNewEntry = g_nNewsMaxCacheSize.pEntries + g_nNewsMaxCacheSize.nCount;
-            g_nNewsMaxCacheSize.nCount++;
-            pNewEntry->dwFlags = 0;
-            pMsgText = (char*)(pEntryData + 1);
-            pNewEntry->dwTimestamp = *pEntryData;
-            pStrEnd = pMsgText;
-            do {
-              uVar1 = *pStrEnd;
-              pStrEnd++;
-            } while ((char)uVar1 != '\0');
+          D2BnNewsEntryStrc* pNewEntry = &g_nNewsMaxCacheSize.pEntries[g_nNewsMaxCacheSize.nCount++];
+          pNewEntry->dwFlags = 0;
+          pNewEntry->dwTimestamp = *(uint32_t*)pCursor;
+          pCursor += sizeof(uint32_t);
+          int nStrLen = (int)strlen(pCursor);
+          if (nStrLen >= 0x400) {
+            goto reset_news_table;
+          }
 
-            nStrLen = (int)(pStrEnd - pMsgText - 1);
-            if (nStrLen >= 0x400) {
-              goto reset_news_table;
-            }
-
-            pDstText = pNewEntry->szText;
-            do {
-              uVar1 = *pMsgText;
-              *pDstText = (char)uVar1;
-              pDstText++;
-              pMsgText++;
-            } while ((char)uVar1 != '\0');
-
-            nPageSize = pNewEntry->dwTimestamp;
-            pEntryData = (uint32_t*)((char*)pEntryData + (nStrLen + 5));
-            nEntryCount = __frame0.nTotalEntries;
-          } while (__frame0.nLastEntryId <= nPageSize && (__frame0.nEntriesRead++ , __frame0.nLastEntryId = nPageSize , __frame0.nEntriesRead < __frame0.nTotalEntries));
+          strcpy(pNewEntry->szText, pCursor);
+          pCursor += nStrLen + 1;
+          if (dwLastTimestamp > pNewEntry->dwTimestamp) {
+            break;
+          }
+          dwLastTimestamp = pNewEntry->dwTimestamp;
         }
 
-        __frame0.bLoadSuccess = (uint32_t)(__frame0.nEntriesRead == nEntryCount);
-        if (__frame0.bLoadSuccess) {
+        bLoadSuccess = (i == nEntryCount);
+        if (bLoadSuccess) {
           goto free_cache_buffer;
         }
       }
@@ -578,10 +540,10 @@ BOOL __stdcall BNNEWS_LoadCachedNews() {
     g_nFirstUnreadNewsIndex = 0;
     g_dwNewsTimestamp = 0;
     free_cache_buffer:
-    if (__frame0.pCacheData) {
-      Storm::Source::SMem::SMemFree(__frame0.pCacheData, ".\\BNNews.cpp", 299, 0);
+    if (pCacheData) {
+      Storm::Source::SMem::SMemFree(pCacheData, ".\\BNNews.cpp", 299, 0);
     }
-    return __frame0.bLoadSuccess;
+    return bLoadSuccess;
 }
 
 } // namespace Bnclient::BnSend
