@@ -677,45 +677,45 @@ BOOL __stdcall RENDERER_D3D_DestroyWindow() {
 }
 
 BOOL __stdcall RENDERER_D3D_InitializeCutsceneMode() {
-    char* szErrorMessage;
-    DDSURFACEDESC2 dwDDSurfDescSize;
     if (g_bDeviceInitialized) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7cb);
       exit(-1);
     }
 
-    RENDERER_nWindowWidth = 0x280;
-    RENDERER_nWindowHeight = 0x1e0;
-    uint32_t nBitsPerPixel = 0x10;
+    RENDERER_nWindowWidth = 640;
+    RENDERER_nWindowHeight = 480;
+    uint32_t nBitsPerPixel = 16;
     if (Fog::BitBuffer::gadwBitMasks[7] & gnD3DTextureCapFlags) {
-      nBitsPerPixel = 0x20;
-    } else {
-      if (Fog::BitBuffer::gadwBitMasks[8] & gnD3DTextureCapFlags) {
-        nBitsPerPixel = 0x18;
-      }
+      nBitsPerPixel = 32;
+    } else if (Fog::BitBuffer::gadwBitMasks[8] & gnD3DTextureCapFlags) {
+      nBitsPerPixel = 24;
     }
 
-    DWORD nSetDisplayModeResult = g_pDirectDraw7->SetDisplayMode(0x280, 0x1e0, nBitsPerPixel, 0, 0);
-    if (nSetDisplayModeResult) {
+    char* szErrorMessage;
+    DWORD nResult = g_pDirectDraw7->SetDisplayMode(640, 480, nBitsPerPixel, 0, 0);
+    if (nResult) {
       szErrorMessage = "SetDisplayMode failed!";
     } else {
-      dwDDSurfDescSize.dwSize = sizeof(dwDDSurfDescSize);
-      memset(&dwDDSurfDescSize.dwFlags, 0, sizeof(dwDDSurfDescSize) - sizeof(dwDDSurfDescSize.dwSize));
-      dwDDSurfDescSize.dwFlags = 1;
-      dwDDSurfDescSize.dwCaps = 0x4200;
-      nSetDisplayModeResult = g_pDirectDraw7->CreateSurface(&dwDDSurfDescSize, (void**)&g_pD3DSurfaceBackbuffer, nullptr);
-      if (!nSetDisplayModeResult) {
-        g_bDeviceInitialized = 1;
-        g_bCutsceneModeActive = 1;
-        return 1;
+      DDSURFACEDESC2 tSurfaceDesc;
+      tSurfaceDesc.dwSize = sizeof(tSurfaceDesc);
+      memset(&tSurfaceDesc.dwFlags, 0, sizeof(tSurfaceDesc) - sizeof(tSurfaceDesc.dwSize));
+      tSurfaceDesc.dwFlags = 1;
+      tSurfaceDesc.dwCaps = 0x4200;
+      nResult = g_pDirectDraw7->CreateSurface(&tSurfaceDesc, (void**)&g_pD3DSurfaceBackbuffer, nullptr);
+      if (nResult) {
+        szErrorMessage = "Failed to create primary surface for cutscenes";
       }
-
-      szErrorMessage = "Failed to create primary surface for cutscenes";
     }
 
-    DIRECTD3D_LogError(szErrorMessage, nSetDisplayModeResult);
-    Fog::Src::LogManager::LOGFILE_WriteStringToFile("Opening Direct3D window for cutscenes failed!");
-    return 0;
+    if (nResult) {
+      DIRECTD3D_LogError(szErrorMessage, nResult);
+      Fog::Src::LogManager::LOGFILE_WriteStringToFile("Opening Direct3D window for cutscenes failed!");
+      return 0;
+    }
+
+    g_bDeviceInitialized = 1;
+    g_bCutsceneModeActive = 1;
+    return 1;
 }
 
 BOOL __stdcall BeginCutScene() {
