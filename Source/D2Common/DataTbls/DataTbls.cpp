@@ -407,7 +407,7 @@ void __fastcall TXT_States_AllocItemTypesStateDataTable(D2AllStatesDataTbl * * p
     } while (nStateIdx < MonsterTbls::sgtDataTable.nTxtStatesSize);
 }
 
-static void GetPlayerClassIdToName(int32_t nClassId, char * szResult, size_t nSize) {
+static void GetPlayerClassIdToName(char * szResult, size_t nSize, int32_t nClassId) {
     if ((int)nSize <= 0) {
       return;
     }
@@ -427,7 +427,7 @@ static void GetPlayerClassIdToName(int32_t nClassId, char * szResult, size_t nSi
     szResult[nSize - 1] = '\0';
 }
 
-static void GetMonsterClassIdToName(int32_t nClassId, char * szResult, uint32_t nSize) {
+static void GetMonsterClassIdToName(char * szResult, uint32_t nSize, int32_t nClassId) {
     uint16_t wNameStr;
     if ((int)nSize <= 0) {
       return;
@@ -448,7 +448,7 @@ static void GetMonsterClassIdToName(int32_t nClassId, char * szResult, uint32_t 
     szResult[nSize - 1] = '\0';
 }
 
-static void GetObjectClassIdToName(int32_t nClassId, char * szResult, size_t nSize) {
+static void GetObjectClassIdToName(char * szResult, size_t nSize, int32_t nClassId) {
     if ((int)nSize <= 0) {
       return;
     }
@@ -463,7 +463,7 @@ static void GetObjectClassIdToName(int32_t nClassId, char * szResult, size_t nSi
     szResult[nSize - 1] = '\0';
 }
 
-static void GetItemClassIdToName(int32_t nClassId, char * szResult, uint32_t nSize) {
+static void GetItemClassIdToName(char * szResult, uint32_t nSize, int32_t nClassId) {
     D2ItemsTxt* pTxtItem = ItemTbls::TXT_Items_GetLine(nClassId);
     if (pTxtItem && pTxtItem->wNameStr != 0x1506) {
       uint16_t* pwszLocaleName;
@@ -479,7 +479,7 @@ static void GetItemClassIdToName(int32_t nClassId, char * szResult, uint32_t nSi
     szResult[nSize - 1] = '\0';
 }
 
-static void GetMissileClassIdToName(int32_t nClassId, char * szResult, size_t nSize) {
+static void GetMissileClassIdToName(char * szResult, size_t nSize, int32_t nClassId) {
     if ((int)nSize <= 0) {
       return;
     }
@@ -497,37 +497,39 @@ char * __stdcall GetUnitClassIdToName(D2UnitStrc * pUnit, char * szResult, uint3
 
     switch (pUnit->eUnitType) {
       case UNIT_PLAYER:
-        GetPlayerClassIdToName(pUnit->nClassId, szResult, nSize);
-      return szResult;
+        GetPlayerClassIdToName(szResult, nSize, pUnit->nClassId);
+        break;
       case UNIT_MONSTER:
-        GetMonsterClassIdToName(pUnit->nClassId, szResult, nSize);
-      return szResult;
+        GetMonsterClassIdToName(szResult, nSize, pUnit->nClassId);
+        break;
       case UNIT_OBJECT:
-        GetObjectClassIdToName(pUnit->nClassId, szResult, nSize);
-      return szResult;
+        GetObjectClassIdToName(szResult, nSize, pUnit->nClassId);
+        break;
       case UNIT_MISSILE:
-        GetMissileClassIdToName(pUnit->nClassId, szResult, nSize);
-      return szResult;
+        GetMissileClassIdToName(szResult, nSize, pUnit->nClassId);
+        break;
       case UNIT_ITEM:
-        GetItemClassIdToName(pUnit->nClassId, szResult, nSize);
-      return szResult;
+        GetItemClassIdToName(szResult, nSize, pUnit->nClassId);
+        break;
       default:
         printf(szResult, "Invalid Unit");
-      return szResult;
+        break;
     }
+
+    return szResult;
 }
 
 char * __stdcall GetNameByClassIdAndType(eD2UnitType eUnitType, int16_t nClassId, char * szResult, uint32_t nSize) {
     *szResult = '\0';
     switch (eUnitType) {
       case UNIT_PLAYER:
-        GetPlayerClassIdToName((int)nClassId, szResult, nSize);
+        GetPlayerClassIdToName(szResult, nSize, (int)nClassId);
       return szResult;
       case UNIT_MONSTER:
-        GetMonsterClassIdToName((int)nClassId, szResult, nSize);
+        GetMonsterClassIdToName(szResult, nSize, (int)nClassId);
       return szResult;
       case UNIT_OBJECT:
-        GetObjectClassIdToName((int)nClassId, szResult, nSize);
+        GetObjectClassIdToName(szResult, nSize, (int)nClassId);
       return szResult;
       case UNIT_MISSILE:
         if ((int)nSize > 0) {
@@ -537,7 +539,7 @@ char * __stdcall GetNameByClassIdAndType(eD2UnitType eUnitType, int16_t nClassId
         }
       break;
       case UNIT_ITEM:
-        GetItemClassIdToName((int)nClassId, szResult, nSize);
+        GetItemClassIdToName(szResult, nSize, (int)nClassId);
       return szResult;
       default:
         printf(szResult, "Invalid Unit Type");

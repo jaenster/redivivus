@@ -14,6 +14,15 @@
 // sites. VC8 at /Ob1 expands only functions marked inline, so the out-of-line copies call these
 // and the callers that the original expanded them in use them directly.
 
+// The original's min/max macros: the chosen argument is evaluated a second time, which is why a
+// call inside D2_MIN appears twice in the asm (ITEM_GetMaxSockCount in ITEMPROP_SetSockets).
+#ifndef D2_MIN
+#define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
+#endif
+#ifndef D2_MAX
+#define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
+#endif
+
 namespace D2Common::ITEMS::ItemMods {
 
 // Unreferenced_0065e9b0 as the game inlines it: ITEMPROP_AddMinDamage 0065ecf0, ITEMPROP_AddMaxDamage 0065ee80.
@@ -24,6 +33,28 @@ static inline D2ItemsTxt * Unreferenced_0065e9b0Inline(D2UnitStrc * pUnit, D2Uni
     }
 
     return DATATBLS::ItemTbls::TXT_Items_GetLine(!pFallback ? -1 : pFallback->nClassId);
+}
+
+// The roll of a property's min..max range as the game expands it in each property function: the
+// bounds are swapped when reversed, and items of version 1 and later include the upper bound.
+D2_FORCEINLINE int32_t ITEMMODS_RollPropertyValueInline(D2UnitStrc * pItem, int32_t nMin, int32_t nMax) {
+    if (nMax == nMin) {
+      return nMin;
+    }
+    if (nMax < nMin) {
+      int32_t nSwap = nMax;
+      nMax = nMin;
+      nMin = nSwap;
+    }
+
+    int32_t nRange;
+    if (Items::ITEM_GetItemData_wItemVersion(pItem) < 1) {
+      nRange = nMax - nMin;
+    } else {
+      nRange = nMax - nMin + 1;
+    }
+
+    return nMin + Seed::RANDOM_RandomNumberSelector(Items::GetItemSeed(pItem), nRange);
 }
 
 } // namespace D2Common::ITEMS::ItemMods

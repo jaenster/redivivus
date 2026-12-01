@@ -283,10 +283,15 @@ static inline eD2GridCellFlags * __stdcall DRLGGRID_GetCellAddress(D2DrlgGridStr
     return pDrlgGrid->pCellsFlags + pDrlgGrid->pCellsRowOffsets[nY] + nX;
 }
 
+// AlterGridFlag (0067c4f0) as the original expands it in DRLGGRID_SetEdgeGridFlags (0067c760).
+static inline void AlterGridFlagInline(D2DrlgGridStrc * pDrlgGrid, int32_t nX, int32_t nY, int32_t nFlag, int32_t eOperation) {
+    (*apFlagOperations[eOperation])((int*)DRLGGRID_GetCellAddress(pDrlgGrid, nY, nX), nFlag);
+}
+
 // Applies a flag operation (set/clear/xor) to a single grid cell (nX,nY).
 // 1.14d mac: 0014defe
 void __fastcall AlterGridFlag(D2DrlgGridStrc * pDrlgGrid, int32_t nX, int32_t nY, int32_t nFlag, int32_t eOperation) {
-    (*apFlagOperations[eOperation])((int*)DRLGGRID_GetCellAddress(pDrlgGrid, nY, nX), nFlag);
+    AlterGridFlagInline(pDrlgGrid, nX, nY, nFlag, eOperation);
 }
 
 // Applies a flag operation (set, clear, or, and, etc.) to a specific grid cell. Uses the apFlagOperations function pointer table indexed by the operation type. The grid cell is located via the row pointer array.
@@ -361,63 +366,60 @@ void __fastcall DRLGGRID_ApplyFlagToBorderCells(D2DrlgGridStrc * pDrlgGrid, int 
 // Bresenham-like walk between vertices applying flags to each grid cell.
 // 1.14d mac: 0014e0cc
 void __fastcall DRLGGRID_SetEdgeGridFlags(D2DrlgGridStrc * pDrlgGrid, D2DrlgVertexStrc * pEdge, int nFlag, int eOperation, BOOL bIncludeEndpoints) {
-    int nY;
-    int nX;
-    int nEndY;
-    bool bHorizontal;
-    int nEndX;
-    nEndX = pEdge->nPosX;
-    D2DrlgVertexStrc* pNextVertex;
-    pNextVertex = pEdge->pNext;
-    int nNextX;
-    nNextX = pNextVertex->nPosX;
-    if (nEndX == nNextX) {
-      if (pEdge->nPosY == pNextVertex->nPosY) {
-        (*apFlagOperations[eOperation])((int*)DRLGGRID_GetCellAddress(pDrlgGrid, pEdge->nPosY, nEndX), nFlag);
-        return;
-      }
-      if (nEndX == nNextX) {
-        nNextX = pNextVertex->nPosY;
-        nEndY = pEdge->nPosY;
-        bHorizontal = false;
-        nY = nNextX;
-        nX = nEndX;
-        if (nEndY >= nNextX) {
-          goto step_y;
-        }
-
-        nY = nEndY;
-        nEndY = nNextX;
-        goto step_y;
-      }
-    }
-
-    nY = pEdge->nPosY;
-    bHorizontal = true;
-    nEndY = nY;
-    if (nEndX < nNextX) {
-      nX = nEndX + 1;
-      nEndX = nNextX;
-    } else {
-      nX = nNextX + 1;
-    }
-
-    while (nX != nEndX || nY != nEndY) {
-      (*apFlagOperations[eOperation])((int*)DRLGGRID_GetCellAddress(pDrlgGrid, nY, nX), nFlag);
-      if (bHorizontal) {
-        nX++;
-      } else {
-        step_y:
-        nY++;
-      }
-    }
-
-    (*apFlagOperations[eOperation])((int*)DRLGGRID_GetCellAddress(pDrlgGrid, pEdge->nPosY, pEdge->nPosX), nFlag);
-    if (!bIncludeEndpoints) {
+    D2DrlgVertexStrc* pNext = pEdge->pNext;
+    if (pEdge->nPosX == pNext->nPosX && pEdge->nPosY == pNext->nPosY) {
+      AlterGridFlagInline(pDrlgGrid, pEdge->nPosX, pEdge->nPosY, nFlag, eOperation);
       return;
     }
 
-    (*apFlagOperations[eOperation])((int*)DRLGGRID_GetCellAddress(pDrlgGrid, pEdge->pNext->nPosY, pEdge->pNext->nPosX), nFlag);
+    int nX;
+    int nY;
+    int nEndX;
+    int nEndY;
+    BOOL bHorizontal;
+    if (pEdge->nPosX == pNext->nPosX) {
+      nX = pEdge->nPosX;
+      nEndX = pEdge->nPosX;
+      bHorizontal = FALSE;
+      if (pEdge->nPosY < pNext->nPosY) {
+        nY = pEdge->nPosY;
+        nEndY = pNext->nPosY;
+      } else {
+        nY = pNext->nPosY;
+        nEndY = pEdge->nPosY;
+      }
+    } else {
+      bHorizontal = TRUE;
+      nY = pEdge->nPosY;
+      nEndY = pEdge->nPosY;
+      if (pEdge->nPosX < pNext->nPosX) {
+        nX = pEdge->nPosX;
+        nEndX = pNext->nPosX;
+      } else {
+        nX = pNext->nPosX;
+        nEndX = pEdge->nPosX;
+      }
+    }
+
+    if (bHorizontal) {
+      ++nX;
+    } else {
+      ++nY;
+    }
+
+    while (nX != nEndX || nY != nEndY) {
+      AlterGridFlagInline(pDrlgGrid, nX, nY, nFlag, eOperation);
+      if (bHorizontal) {
+        ++nX;
+      } else {
+        ++nY;
+      }
+    }
+
+    AlterGridFlagInline(pDrlgGrid, pEdge->nPosX, pEdge->nPosY, nFlag, eOperation);
+    if (bIncludeEndpoints) {
+      AlterGridFlagInline(pDrlgGrid, pEdge->pNext->nPosX, pEdge->pNext->nPosY, nFlag, eOperation);
+    }
 }
 
 // Bresenham line with perpendicular width, bounds-checked.

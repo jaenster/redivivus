@@ -929,11 +929,16 @@ void __fastcall DRLGPRESET_FreeSpawnPointList(D2PoolManagerStrc * pMemory, D2Map
     D2_FREE_POOL_AT(pMemory, pMapAI, ".\\DRLG\\Preset.cpp", 0x598);
 }
 
-static void __stdcall CreatePresetObject_Unused(int32_t nPosX, int32_t nClassId, D2PoolManagerStrc * pMemory, int32_t nPosY, D2DrlgMapStrc * pDrlgMap) {
+// CreatePresetObject_Unused (00666170) as the original expands it in CreateObjectPresets2 (00666220).
+static inline void CreatePresetObjectInline(int32_t nPosX, int32_t nClassId, D2PoolManagerStrc * pMemory, int32_t nPosY, D2DrlgMapStrc * pDrlgMap) {
     D2PresetUnitStrc* pPresetUnit = DrlgRoom::AllocPresetUnit(nullptr, pMemory, UNIT_OBJECT, nClassId, 0, nPosX, nPosY);
     pPresetUnit->nFlags |= 1;
     pPresetUnit->pPresetUnitNext = pDrlgMap->pPresetUnit;
     pDrlgMap->pPresetUnit = pPresetUnit;
+}
+
+static void __stdcall CreatePresetObject_Unused(int32_t nPosX, int32_t nClassId, D2PoolManagerStrc * pMemory, int32_t nPosY, D2DrlgMapStrc * pDrlgMap) {
+    CreatePresetObjectInline(nPosX, nClassId, pMemory, nPosY, pDrlgMap);
 }
 
 // Spawns repeated object presets (class 0x41) along a vertical line in world coords from start to end, spaced by 0x28. Prepends each to pMap->pPresetUnit and marks flag bit 0x1.
@@ -957,51 +962,30 @@ static void CreateObjectPresets(int nWorldX, int nWorldY, D2DrlgMapStrc * pMap, 
 // Populates a vertical strip of the preset map with a row of five object presets per Y tile (IDs 0x28, 0x29, 0x29, 0x29, 0x2A at X offsets 0/+5/+10/+15/+20). Skips ahead by +3 rows when the grid cell has specific floor-type flags (type 4, certain subtypes), all linked into pMapStrc->pPresetUnit.
 // 1.14d mac: 0016127b
 static void __stdcall CreateObjectPresets2(uint32_t xOffset, D2DrlgGridStrc * pGrid, D2PoolManagerStrc * pMemory, D2DrlgMapStrc * pMapStrc) {
-    uint32_t cellFlags;
-    int yIndex;
-    int32_t worldY;
-    int worldX;
-    for (yIndex = 0; yIndex < pMapStrc->nSizeY; yIndex++) {
-      D2PresetUnitStrc* pPreset;
-      worldX = pMapStrc->nRealOffsetX + xOffset;
-      worldY = pMapStrc->nRealOffsetY + yIndex;
-      Transform::CoordsRoomToWorld(&worldX, &worldY);
-      worldX += -5;
-      pPreset = DrlgRoom::AllocPresetUnit(nullptr, pMemory, UNIT_OBJECT, 0x28, 0, worldX, worldY);
-      pPreset->nFlags |= 1;
-      pPreset->pPresetUnitNext = pMapStrc->pPresetUnit;
-      pMapStrc->pPresetUnit = pPreset;
-      pPreset = DrlgRoom::AllocPresetUnit(nullptr, pMemory, UNIT_OBJECT, 0x29, 0, worldX + 5, worldY);
-      pPreset->nFlags |= 1;
-      pPreset->pPresetUnitNext = pMapStrc->pPresetUnit;
-      pMapStrc->pPresetUnit = pPreset;
-      pPreset = DrlgRoom::AllocPresetUnit(nullptr, pMemory, UNIT_OBJECT, 0x29, 0, worldX + 10, worldY);
-      pPreset->nFlags |= 1;
-      pPreset->pPresetUnitNext = pMapStrc->pPresetUnit;
-      pMapStrc->pPresetUnit = pPreset;
-      pPreset = DrlgRoom::AllocPresetUnit(nullptr, pMemory, UNIT_OBJECT, 0x29, 0, worldX + 0xf, worldY);
-      pPreset->nFlags |= 1;
-      pPreset->pPresetUnitNext = pMapStrc->pPresetUnit;
-      pMapStrc->pPresetUnit = pPreset;
-      pPreset = DrlgRoom::AllocPresetUnit(nullptr, pMemory, UNIT_OBJECT, 0x2a, 0, worldX + 0x14, worldY);
-      pPreset->nFlags |= 1;
-      pPreset->pPresetUnitNext = pMapStrc->pPresetUnit;
-      pMapStrc->pPresetUnit = pPreset;
-      cellFlags = DrlgGrid::GetGridFlags(pGrid, (int)xOffset <= 0 ? 0 : xOffset, yIndex);
-      if (((uint8_t)(cellFlags >> 0x14) & 0x3f) == 4 && true) {
-        switch (cellFlags >> 8 & 0xff) {
+    for (int nY = 0; nY < pMapStrc->nSizeY; ++nY) {
+      int nX = (int)xOffset > 0 ? xOffset : 0;
+      int nObjectX = pMapStrc->nRealOffsetX + xOffset;
+      int nObjectY = pMapStrc->nRealOffsetY + nY;
+      Transform::CoordsRoomToWorld(&nObjectX, &nObjectY);
+      nObjectX -= 5;
+      CreatePresetObjectInline(nObjectX, 40, pMemory, nObjectY, pMapStrc);
+      CreatePresetObjectInline(nObjectX + 5, 41, pMemory, nObjectY, pMapStrc);
+      CreatePresetObjectInline(nObjectX + 10, 41, pMemory, nObjectY, pMapStrc);
+      CreatePresetObjectInline(nObjectX + 15, 41, pMemory, nObjectY, pMapStrc);
+      CreatePresetObjectInline(nObjectX + 20, 42, pMemory, nObjectY, pMapStrc);
+      uint32_t nCellFlags = DrlgGrid::GetGridFlags(pGrid, nX, nY);
+      if (((uint8_t)(nCellFlags >> 20) & 0x3f) == 4) {
+        switch ((uint8_t)(nCellFlags >> 8)) {
           case 0:
-
           case 4:
-
           case 8:
-
-          case 0x10:
-
-          case 0x1d:
-
-          case 0x27:
-            yIndex += 3;
+          case 16:
+          case 29:
+          case 39:
+            nY += 3;
+            break;
+          default:
+            break;
         }
       }
     }
@@ -1556,188 +1540,127 @@ void __fastcall DRLGPRESET_GetDrlgFileSize(D2RoomExStrc * pDrlgMap, int32_t * pn
     *pnHeight = pVertices->pMap->nRandomMapFileSelector;
 }
 
+// Whether a room's tile, at its world position, lies inside pCoords.
+static inline BOOL DRLGPRESET_IsTileInsideCoords(D2DrlgCoordsStrc * pCoords, D2RoomExStrc * pRoomEx, D2DrlgTileDataStrc * pTileData) {
+    int nX = pRoomEx->sCoords.WorldPosition.x + pTileData->nPosX;
+    int nY = pRoomEx->sCoords.WorldPosition.y + pTileData->nPosY;
+    return DrlgRoom::AreXYInsideCoordinates(pCoords, nX, nY);
+}
+
 // Already documented — existing description is accurate and meaningful.
 // 1.14d mac: 00160da8
 static void __stdcall DRLGPRESET_UpdatePopTiles(int nTickCount, D2RoomExStrc * pRoomEx, D2DrlgCoordsStrc * pPopLocation, uint32_t nMatchTileLibIndex, uint32_t bFadeIn) {
-    BOOL _bInside;
-    bool bInside;
-    D2DrlgTileDataStrc* pTileFlags;
-    D2DrlgCoordsStrc searchBox;
-    int nTileCount;
-    uint8_t nFadeAlpha;
     if (!pRoomEx->pRoomTiles) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3b);
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 2619);
       exit(-1);
     }
 
-    {
-      uint32_t nTileLibIndex;
-      searchBox.WorldPosition.x = pPopLocation->WorldPosition.x - 1;
-      searchBox.WorldSize.x = pPopLocation->WorldSize.x + 2;
-      searchBox.WorldSize.y = pPopLocation->WorldSize.y + 2;
-      searchBox.WorldPosition.y = pPopLocation->WorldPosition.y - 1;
-      nTileCount = pRoomEx->pRoomTiles->sRoomTiles.nWallTilesCount;
-      if (nTileCount <= 0) {
-        return;
-      }
-
-      pTileFlags = pRoomEx->pRoomTiles->sRoomTiles.pWallTiles;
-      do {
-        if (!(pTileFlags->nFlags & 0x200U) || (_bInside = DrlgRoom::AreXYInsideCoordinates(&searchBox, pTileFlags->nPosX + pRoomEx->sCoords.WorldPosition.x, pTileFlags->nPosY + pRoomEx->sCoords.WorldPosition.y) , !_bInside)) {
-          if (!(pTileFlags->nFlags & 0x100U)) {
-            nTileLibIndex = D2CMP::DUNGEON::Dungeon::GetIndex(pTileFlags->pTileLibraryEntry);
-            if (nTileLibIndex == nMatchTileLibIndex) {
-              _bInside = DrlgRoom::AreXYInsideCoordinates(&searchBox, pTileFlags->nPosX + pRoomEx->sCoords.WorldPosition.x, pTileFlags->nPosY + pRoomEx->sCoords.WorldPosition.y);
-              if (_bInside) {
-                pTileFlags->nTransitionFlags |= 2;
-                nFadeAlpha = pTileFlags->nCurrentAlpha;
-                if (bFadeIn) {
-                  pTileFlags->nAlphaStart = '\0';
-                  pTileFlags->nAlphaEnd = 0xff;
-                  if (!nFadeAlpha) {
-                    pTileFlags->nFadeEndTime = nTickCount;
-                  } else {
-                    pTileFlags->nFadeEndTime = nTickCount - (uint32_t)nFadeAlpha * 500 / 0xff;
-                  }
-                } else {
-                  pTileFlags->nAlphaStart = 0xff;
-                  pTileFlags->nAlphaEnd = '\0';
-                  if (nFadeAlpha == 0xff) {
-                    pTileFlags->nFadeEndTime = nTickCount;
-                  } else {
-                    pTileFlags->nFadeEndTime = (int)((nFadeAlpha - 0xff) * 500) / 0xff + nTickCount;
-                  }
-                }
-              }
-            }
-          }
-        } else if (bFadeIn) {
-          pTileFlags->nTransitionFlags |= 4;
-          pTileFlags->nFadeEndTime = nTickCount;
+    D2DrlgCoordsStrc searchBox = { 0 };
+    searchBox.WorldPosition.x = pPopLocation->WorldPosition.x - 1;
+    searchBox.WorldPosition.y = pPopLocation->WorldPosition.y - 1;
+    searchBox.WorldSize.x = pPopLocation->WorldSize.x + 2;
+    searchBox.WorldSize.y = pPopLocation->WorldSize.y + 2;
+    int nWallTiles = pRoomEx->pRoomTiles->sRoomTiles.nWallTilesCount;
+    D2DrlgTileDataStrc* pWallTiles = pRoomEx->pRoomTiles->sRoomTiles.pWallTiles;
+    for (int i = 0; i < nWallTiles; ++i) {
+      D2DrlgTileDataStrc* pTileData = &pWallTiles[i];
+      if (pTileData->nFlags & 0x200 && DRLGPRESET_IsTileInsideCoords(&searchBox, pRoomEx, pTileData)) {
+        if (bFadeIn) {
+          pTileData->nTransitionFlags |= 4;
+          pTileData->nFadeEndTime = nTickCount;
         } else {
-          pTileFlags->nTransitionFlags &= -5;
-          pTileFlags->nFlags &= -9;
+          pTileData->nTransitionFlags &= ~4;
+          pTileData->nFlags &= ~8;
         }
-
-        pTileFlags++;
-        nTileCount--;
-      } while (nTileCount);
-
-      return;
+      } else if (!(pTileData->nFlags & 0x100) && D2CMP::DUNGEON::Dungeon::GetIndex(pTileData->pTileLibraryEntry) == nMatchTileLibIndex && DRLGPRESET_IsTileInsideCoords(&searchBox, pRoomEx, pTileData)) {
+        pTileData->nTransitionFlags |= 2;
+        if (bFadeIn) {
+          pTileData->nAlphaStart = 0;
+          pTileData->nAlphaEnd = 255;
+          if (!pTileData->nCurrentAlpha) {
+            pTileData->nFadeEndTime = nTickCount;
+          } else {
+            pTileData->nFadeEndTime = nTickCount - 500 * pTileData->nCurrentAlpha / 255;
+          }
+        } else {
+          pTileData->nAlphaStart = 255;
+          pTileData->nAlphaEnd = 0;
+          if (pTileData->nCurrentAlpha == 255) {
+            pTileData->nFadeEndTime = nTickCount;
+          } else {
+            pTileData->nFadeEndTime = nTickCount + 500 * (pTileData->nCurrentAlpha - 255) / 255;
+          }
+        }
+      }
     }
 }
 
 // DRLG preset-area "POP" (preset-object population) updater. Given a RoomEx and an (nX,nY) world coordinate plus bOtherRoom flag: if the room is a preset (type 2), finds which POP bounds rectangle the point falls inside and notes its matched POP id. Then iterates the room's nearby preset RoomEx neighbors and, comparing POP tick deadlines, calls DRLGPRESET_UpdatePopTiles to refresh/expire POP tiles (a fresh GetTickCount+500 deadline for the matched POP, or the stored deadline otherwise). If any update occurred, does a second pass writing back the new deadlines (0 for non-matching POPs, the new deadline for the matched POP). No return. NOTE: pRoomExData POP sub-structure accessed via raw +0x40/+0x44/+0x4c/+0x50 offsets - shared struct lacks named fields here.
 // 1.14d mac: 00160b5d D2Common::Drlg::Preset::UpdatePops
 void __fastcall UpdatePops(D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY, BOOL bOtherRoom) {
-    BOOL _bInsideCoords;
-    D2DrlgMapStrc* pDVar1;
-    bool bInsideCoords;
-    uint32_t nMatchTileLibIndex;
-    uint32_t nTickCount;
-    uint32_t nPopTickDeadline;
-    int nPopIdx;
-    int nNearIdx;
-    D2DrlgCoordsStrc* pPopEntry;
-    D2RoomExStrc* pCurNearRoomEx;
-    int nPopBoundsOffset = 0;
-    D2DrlgMapStrc* pPresetRoomData = 0;
-    BOOL bDidUpdate = 0;
-    D2RoomExStrc* pSavedRoomEx = pRoomEx;
-    uint32_t dwTickCount = GetTickCount();
-    uint32_t nDeadline = dwTickCount + 500;
-    int nMatchedPop = 0;
+    D2DrlgMapStrc* pDrlgMap = nullptr;
+    BOOL bUpdate = FALSE;
+    uint32_t nTick = GetTickCount() + 500;
+    int nPopIndex = 0;
+    int i;
+    int j;
+    D2RoomExStrc* pNearRoomEx;
+    D2DrlgMapStrc* pNearMap;
+    int nOrientation;
     if (pRoomEx->nPresetType == 2) {
-      pPresetRoomData = pRoomEx->pRoomExData.pRoomExDataPreset->pMap;
-      nNearIdx = 0;
-      if (pPresetRoomData->nPops > 0) {
-        do {
-          pDVar1 = pPresetRoomData;
-          pPopEntry = (D2DrlgCoordsStrc*)&pPresetRoomData->pPosLocation[nNearIdx].nPosX;
-          D2DrlgCoordsStrc coordsPopBounds;
-          memset(&coordsPopBounds, 0, sizeof(coordsPopBounds));
-          coordsPopBounds.WorldPosition.x = pPopEntry->WorldPosition.x * 5;
-          coordsPopBounds.WorldPosition.y = pPopEntry->WorldPosition.y * 5;
-          coordsPopBounds.WorldSize.x = pPopEntry->WorldSize.x * 5 + pPresetRoomData->pTxtLevelPrest->PopPad;
-          coordsPopBounds.WorldSize.y = pPopEntry->WorldSize.y * 5 + pPresetRoomData->pTxtLevelPrest->PopPad;
-          _bInsideCoords = DrlgRoom::AreXYInsideCoordinates(&coordsPopBounds, nX, nY);
-          pRoomEx = pSavedRoomEx;
-          if (_bInsideCoords) {
-            nMatchedPop = pDVar1->pPopsIndex[nNearIdx];
-            break;
-          }
-
-          nNearIdx++;
-          nPopBoundsOffset += 0x10;
-        } while (nNearIdx < pDVar1->nPops);
+      pDrlgMap = pRoomEx->pRoomExData.pRoomExDataPreset->pMap;
+      for (i = 0; i < pDrlgMap->nPops; ++i) {
+        D2DrlgCoordsStrc popBounds = { 0 };
+        popBounds.WorldPosition.x = 5 * pDrlgMap->pPosLocation[i].nPosX;
+        popBounds.WorldPosition.y = 5 * pDrlgMap->pPosLocation[i].nPosY;
+        popBounds.WorldSize.x = pDrlgMap->pTxtLevelPrest->PopPad + 5 * pDrlgMap->pPosLocation[i].nWidth;
+        popBounds.WorldSize.y = pDrlgMap->pTxtLevelPrest->PopPad + 5 * pDrlgMap->pPosLocation[i].nHeight;
+        if (DrlgRoom::AreXYInsideCoordinates(&popBounds, nX, nY)) {
+          nPopIndex = pDrlgMap->pPopsIndex[i];
+          break;
+        }
       }
     }
 
-    nNearIdx = 0;
-    if (pRoomEx->nDrlgRoomsExNearCount <= 0) {
-      return;
-    }
-
-    do {
-      pCurNearRoomEx = pRoomEx->ppDrlgRoomsExNear[nNearIdx];
-      if (pCurNearRoomEx->nPresetType == 2 && pCurNearRoomEx->pRoom) {
-        pDVar1 = pCurNearRoomEx->pRoomExData.pRoomExDataPreset->pMap;
-        nPopIdx = 0;
-        pRoomEx = pSavedRoomEx;
-        if (pDVar1->nPops > 0) {
-          for (nY = 0; nPopIdx < pDVar1->nPops; nY += 0x10 , nPopIdx++ , pRoomEx = pSavedRoomEx) {
-            nPopTickDeadline = pDVar1->pPopsOrientation[nPopIdx];
-            if ((pDVar1 != pPresetRoomData || pDVar1->pPopsIndex[nPopIdx] != nMatchedPop) && nPopTickDeadline) {
-              DRLGPRESET_UpdatePopTiles(nDeadline, pCurNearRoomEx, (D2DrlgCoordsStrc*)((intptr_t)&pDVar1->pPosLocation->nPosX + nY), pDVar1->pPopsSubIndex[nPopIdx], 1);
-              bDidUpdate = 1;
-            }
-            if (pDVar1 == pPresetRoomData && pDVar1->pPopsIndex[nPopIdx] == nMatchedPop) {
-              if (!nPopTickDeadline) {
-                nMatchTileLibIndex = pDVar1->pPopsSubIndex[nPopIdx];
-                nTickCount = nDeadline;
-              } else {
-                if (!bOtherRoom) {
-                  continue;
-                }
-
-                nMatchTileLibIndex = pDVar1->pPopsSubIndex[nPopIdx];
-                nTickCount = nPopTickDeadline;
-              }
-
-              DRLGPRESET_UpdatePopTiles(nTickCount, pCurNearRoomEx, (D2DrlgCoordsStrc*)((intptr_t)&pDVar1->pPosLocation->nPosX + nY), nMatchTileLibIndex, 0);
-              bDidUpdate = 1;
+    for (i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
+      pNearRoomEx = pRoomEx->ppDrlgRoomsExNear[i];
+      if (pNearRoomEx->nPresetType == 2 && pNearRoomEx->pRoom) {
+        pNearMap = pNearRoomEx->pRoomExData.pRoomExDataPreset->pMap;
+        for (j = 0; j < pNearMap->nPops; ++j) {
+          nOrientation = pNearMap->pPopsOrientation[j];
+          if ((pNearMap != pDrlgMap || pNearMap->pPopsIndex[j] != nPopIndex) && nOrientation) {
+            DRLGPRESET_UpdatePopTiles(nTick, pNearRoomEx, (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], pNearMap->pPopsSubIndex[j], 1);
+            bUpdate = TRUE;
+          }
+          if (pNearMap == pDrlgMap && pNearMap->pPopsIndex[j] == nPopIndex) {
+            if (!nOrientation) {
+              DRLGPRESET_UpdatePopTiles(nTick, pNearRoomEx, (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], pNearMap->pPopsSubIndex[j], 0);
+              bUpdate = TRUE;
+            } else if (bOtherRoom) {
+              DRLGPRESET_UpdatePopTiles(nOrientation, pNearRoomEx, (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], pNearMap->pPopsSubIndex[j], 0);
+              bUpdate = TRUE;
             }
           }
         }
       }
-
-      nNearIdx++;
-    } while (nNearIdx < pRoomEx->nDrlgRoomsExNearCount);
-
-    if (!bDidUpdate) {
-      return;
     }
 
-    nNearIdx = 0;
-    if (pRoomEx->nDrlgRoomsExNearCount <= 0) {
-      return;
-    }
-
-    do {
-      if (pRoomEx->ppDrlgRoomsExNear[nNearIdx]->nPresetType == 2) {
-        pDVar1 = pRoomEx->ppDrlgRoomsExNear[nNearIdx]->pRoomExData.pRoomExDataPreset->pMap;
-        for (nPopBoundsOffset = 0; nPopBoundsOffset < pDVar1->nPops; nPopBoundsOffset++) {
-          if (pDVar1 != pPresetRoomData || pDVar1->pPopsIndex[nPopBoundsOffset] != nMatchedPop) {
-            pDVar1->pPopsOrientation[nPopBoundsOffset] = 0;
-          }
-          if (pDVar1 == pPresetRoomData && pDVar1->pPopsIndex[nPopBoundsOffset] == nMatchedPop) {
-            pDVar1->pPopsOrientation[nPopBoundsOffset] = nDeadline;
+    if (bUpdate) {
+      for (i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
+        pNearRoomEx = pRoomEx->ppDrlgRoomsExNear[i];
+        if (pNearRoomEx->nPresetType == 2) {
+          pNearMap = pNearRoomEx->pRoomExData.pRoomExDataPreset->pMap;
+          for (j = 0; j < pNearMap->nPops; ++j) {
+            if (pNearMap != pDrlgMap || pNearMap->pPopsIndex[j] != nPopIndex) {
+              pNearMap->pPopsOrientation[j] = 0;
+            }
+            if (pNearMap == pDrlgMap && pNearMap->pPopsIndex[j] == nPopIndex) {
+              pNearMap->pPopsOrientation[j] = nTick;
+            }
           }
         }
       }
-
-      nNearIdx++;
-    } while (nNearIdx < pRoomEx->nDrlgRoomsExNearCount);
+    }
 }
 
 D2DrlgVertexStrc * __fastcall Unreferenced_00667420(D2DrlgLevelStrc * pLevel) {
