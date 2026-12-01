@@ -79,10 +79,10 @@ struct GlideTexInfoStrc {
     /* 0x14 */ int32_t nTexWidth; // Rounded-up texture width (pow2)
     /* 0x18 */ int32_t nTexHeight; // Rounded-up texture height (pow2)
     /* 0x1C */ int32_t nTexArea; // nTexWidth * nTexHeight
-    /* 0x20 */ float fScale0; // 0.0 or 1.0 perspective scale S factor
-    /* 0x24 */ float fTexS0; // Texture S coordinate start
-    /* 0x28 */ float fTexT0; // Texture T coordinate start
-    /* 0x2C */ float fTexS1; // Texture S coordinate end (1.0 non-perspective)
+    /* 0x20 */ float fS0; // Texture S at the first column (fraction of the texture width)
+    /* 0x24 */ float fS1; // Texture S past the last column
+    /* 0x28 */ float fT0; // Texture T at the first row (fraction of the texture height)
+    /* 0x2C */ float fT1; // Texture T past the last row
     /* 0x30 */ int32_t nLodLevel; // Glide LOD level index
     /* 0x34 */ int32_t nAspect; // Aspect ratio index into gnGlideCacheSizeA/B
 };
@@ -173,8 +173,8 @@ void __fastcall GLIDE_PixelDataFreeCallback_ClearCacheNodes(int * pCacheIndices)
 // Glide: draw isometric perspective image with texture filtering and lighting
 void __fastcall DrawPerspectiveImage(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, DWORD dwGamma, int32_t nDrawMode, int32_t nScreenMode, BYTE * pPalette);
 BOOL __fastcall DrawImage(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, DWORD dwGamma, int32_t nDrawMode, BYTE * pPalette);
-void __fastcall DrawShiftedImage(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, DWORD dwGamma, int32_t nDrawMode, int32_t nGlobalPaletteShift);
-void __fastcall DrawVerticalCropImage(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, int32_t nSkipLines, int32_t nDrawLines, int32_t nDrawMode);
+BOOL __fastcall DrawShiftedImage(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, DWORD dwGamma, int32_t nDrawMode, int32_t nGlobalPaletteShift);
+void __fastcall DrawVerticalCropImage(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, uint32_t nSkipLines, uint32_t nDrawLines, int32_t nDrawMode);
 void __fastcall DrawClippedImage(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, void * pCropRect, int32_t nDrawMode);
 void __fastcall DrawShadow(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY);
 void __fastcall DrawImageFast(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, BYTE nPaletteIndex);
@@ -207,7 +207,7 @@ BOOL __fastcall RENDERER_GLIDE_DrawWallTileSimple(int32_t nScreenPanels, int, st
 BOOL __fastcall DrawTransWallTile(struct D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, struct D2GfxLightStrc * pLight, int32_t nScreenPanels, int32_t nAlpha);
 BOOL __fastcall DrawWallTile(struct D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, struct D2GfxLightStrc * pLight, int32_t nScreenPanels);
 void RENDERER_GLIDE_InitGroundTileVertices();
-BOOL __fastcall DrawGroundTile(struct D2TileLibraryEntryStrc * pTile, struct D2GfxLightExStrc * pLight, int32_t nPosX, int32_t nPosY, int32_t nWorldXpos, int32_t nWorldYpos, BYTE nAlpha, int32_t nScreenPanels, void * pTileData);
+void __fastcall DrawGroundTile(struct D2TileLibraryEntryStrc * pTile, struct D2GfxLightExStrc * pLight, int32_t nPosX, int32_t nPosY, int32_t nWorldXpos, int32_t nWorldYpos, BYTE nAlpha, int32_t nScreenPanels, void * pTileData);
 void __stdcall RENDERER_GLIDE_AllocLightingTable();
 void __stdcall RENDERER_GLIDE_FreeLightingTable();
 void __stdcall RENDERER_GLIDE_BuildLightingTable();

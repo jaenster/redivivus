@@ -21791,9 +21791,23 @@ static void R573() {
 }
 static d2_lua_ffi_dump::Add s_tR573(&R573);
 
-// D2GlideGroundVertexCursorStrc: Source/D2Glide/Renderer/Glide.h:29
+// D2GlideAspectDimStrc: Source/D2Glide/Renderer/Glide.data.h:64
 #if (defined(_WIN32))
 static void R574() {
+    using namespace d2_lua_ffi_dump;
+    typedef ::D2GlideAspectDimStrc T;
+    const char* const N = "D2GlideAspectDimStrc";
+    const int V = 0;
+    Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
+    D2FFI_F(nWidth);
+    D2FFI_F(nHeight);
+}
+static d2_lua_ffi_dump::Add s_tR574(&R574);
+#endif
+
+// D2GlideGroundVertexCursorStrc: Source/D2Glide/Renderer/Glide.h:29
+#if (defined(_WIN32))
+static void R575() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2GlideGroundVertexCursorStrc T;
     const char* const N = "D2GlideGroundVertexCursorStrc";
@@ -21807,12 +21821,12 @@ static void R574() {
     D2FFI_F(fW);
     D2FFI_F(fXNext);
 }
-static d2_lua_ffi_dump::Add s_tR574(&R574);
+static d2_lua_ffi_dump::Add s_tR575(&R575);
 #endif
 
 // D2GlideVertexStrc: Source/D2Glide/D2Glide.h:30
 #if (defined(_WIN32))
-static void R575() {
+static void R576() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2GlideVertexStrc T;
     const char* const N = "D2GlideVertexStrc";
@@ -21826,12 +21840,12 @@ static void R575() {
     D2FFI_F(fT);
     D2FFI_F(fW);
 }
-static d2_lua_ffi_dump::Add s_tR575(&R575);
+static d2_lua_ffi_dump::Add s_tR576(&R576);
 #endif
 
 // D2GlideVertexTexCacheBlockStrc: Source/D2Glide/D2Glide.h:55
 #if (defined(_WIN32))
-static void R576() {
+static void R577() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2GlideVertexTexCacheBlockStrc T;
     const char* const N = "D2GlideVertexTexCacheBlockStrc";
@@ -21842,12 +21856,12 @@ static void R576() {
     D2FFI_S(D2GlideVertexStrc);
     D2FFI_S(GlTextureCacheStrc);
 }
-static d2_lua_ffi_dump::Add s_tR576(&R576);
+static d2_lua_ffi_dump::Add s_tR577(&R577);
 #endif
 
 // D2GlideWallCornerStrc: Source/D2Glide/D2Glide.h:62
 #if (defined(_WIN32))
-static void R577() {
+static void R578() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2GlideWallCornerStrc T;
     const char* const N = "D2GlideWallCornerStrc";
@@ -21857,11 +21871,11 @@ static void R577() {
     D2FFI_F(nY);
     D2FFI_F(nZ);
 }
-static d2_lua_ffi_dump::Add s_tR577(&R577);
+static d2_lua_ffi_dump::Add s_tR578(&R578);
 #endif
 
 // D2GossipTextStrc: Source/D2Client/D2GossipTextStrc.h:19
-static void R578() {
+static void R579() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2GossipTextStrc T;
     const char* const N = "D2GossipTextStrc";
@@ -21873,10 +21887,10 @@ static void R578() {
     D2FFI_F(bMenu);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR578(&R578);
+static d2_lua_ffi_dump::Add s_tR579(&R579);
 
 // D2GridScreenCoordinates: Source/D2Common/D2Common.h:1495
-static void R579() {
+static void R580() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2GridScreenCoordinates T;
     const char* const N = "D2GridScreenCoordinates";
@@ -21893,10 +21907,10 @@ static void R579() {
     D2FFI_F(nCellHeight);
     D2FFI_F(pad_16);
 }
-static d2_lua_ffi_dump::Add s_tR579(&R579);
+static d2_lua_ffi_dump::Add s_tR580(&R580);
 
 // D2GroundItemLabelStrc: Source/D2Client/D2Client.h:1255
-static void R580() {
+static void R581() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2GroundItemLabelStrc T;
     const char* const N = "D2GroundItemLabelStrc";
@@ -21912,10 +21926,10 @@ static void R580() {
     D2FFI_F(nDrawPosition);
     D2FFI_F(nTextColor);
 }
-static d2_lua_ffi_dump::Add s_tR580(&R580);
+static d2_lua_ffi_dump::Add s_tR581(&R581);
 
 // D2GroundSubTileStrc: Source/D2CMP/D2CMP.h:143
-static void R581() {
+static void R582() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2GroundSubTileStrc T;
     const char* const N = "D2GroundSubTileStrc";
@@ -21933,11 +21947,11 @@ static void R581() {
     D2FFI_F(wField0E);
     D2FFI_F(pPixelData);
 }
-static d2_lua_ffi_dump::Add s_tR581(&R581);
+static d2_lua_ffi_dump::Add s_tR582(&R582);
 
 // D2GuardEntry: Source/D2Headers/d2_platform.h:162
 #ifdef REDIVIVUS_LOUD_GUARDS
-static void R582() {
+static void R583() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2GuardEntry T;
     const char* const N = "D2GuardEntry";
@@ -21948,11 +21962,11 @@ static void R582() {
     D2FFI_F(pGuard);
     D2FFI_F(pszName);
 }
-static d2_lua_ffi_dump::Add s_tR582(&R582);
+static d2_lua_ffi_dump::Add s_tR583(&R583);
 #endif
 
 // D2HSLColorStrc: Source/D2CMP/Draw.h:28
-static void R583() {
+static void R584() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HSLColorStrc T;
     const char* const N = "D2HSLColorStrc";
@@ -21962,10 +21976,10 @@ static void R583() {
     D2FFI_F(dSaturation);
     D2FFI_F(dLightness);
 }
-static d2_lua_ffi_dump::Add s_tR583(&R583);
+static d2_lua_ffi_dump::Add s_tR584(&R584);
 
 // D2HashSeedPairStrc: Source/globals/globals.h:761
-static void R584() {
+static void R585() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HashSeedPairStrc T;
     const char* const N = "D2HashSeedPairStrc";
@@ -21974,10 +21988,10 @@ static void R584() {
     D2FFI_F(dwHashLow);
     D2FFI_F(nHashHigh);
 }
-static d2_lua_ffi_dump::Add s_tR584(&R584);
+static d2_lua_ffi_dump::Add s_tR585(&R585);
 
 // D2HighResTimestampStrc: Source/Fog/Fog.h:228
-static void R585() {
+static void R586() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HighResTimestampStrc T;
     const char* const N = "D2HighResTimestampStrc";
@@ -21987,10 +22001,10 @@ static void R585() {
     D2FFI_F(dwTick);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR585(&R585);
+static d2_lua_ffi_dump::Add s_tR586(&R586);
 
 // D2HireDescTxt: Source/D2Common/D2Common.h:1530
-static void R586() {
+static void R587() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HireDescTxt T;
     const char* const N = "D2HireDescTxt";
@@ -21998,10 +22012,10 @@ static void R586() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(code);
 }
-static d2_lua_ffi_dump::Add s_tR586(&R586);
+static d2_lua_ffi_dump::Add s_tR587(&R587);
 
 // D2HireablesListStrc: Source/D2Client/D2Client.h:1945
-static void R587() {
+static void R588() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HireablesListStrc T;
     const char* const N = "D2HireablesListStrc";
@@ -22025,10 +22039,10 @@ static void R587() {
     D2FFI_F(field_0x12);
     D2FFI_F(field_0x13);
 }
-static d2_lua_ffi_dump::Add s_tR587(&R587);
+static d2_lua_ffi_dump::Add s_tR588(&R588);
 
 // D2HirelingHireData: Source/D2Client/D2Client.h:1967
-static void R588() {
+static void R589() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HirelingHireData T;
     const char* const N = "D2HirelingHireData";
@@ -22050,10 +22064,10 @@ static void R588() {
     D2FFI_F(field13_0x34);
     D2FFI_F(field14_0x38);
 }
-static d2_lua_ffi_dump::Add s_tR588(&R588);
+static d2_lua_ffi_dump::Add s_tR589(&R589);
 
 // D2HirelingStatLabelStrc: Source/globals/globals.h:771
-static void R589() {
+static void R590() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HirelingStatLabelStrc T;
     const char* const N = "D2HirelingStatLabelStrc";
@@ -22064,10 +22078,10 @@ static void R589() {
     D2FFI_F(nY);
     D2FFI_F(wStrId);
 }
-static d2_lua_ffi_dump::Add s_tR589(&R589);
+static d2_lua_ffi_dump::Add s_tR590(&R590);
 
 // D2HirelingTxt: Source/D2Common/D2Common.h:1536
-static void R590() {
+static void R591() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HirelingTxt T;
     const char* const N = "D2HirelingTxt";
@@ -22118,10 +22132,10 @@ static void R590() {
     D2FFI_F(nNameFirst);
     D2FFI_F(nNameLast);
 }
-static d2_lua_ffi_dump::Add s_tR590(&R590);
+static d2_lua_ffi_dump::Add s_tR591(&R591);
 
 // D2HitClassTxt: Source/D2Common/D2Common.h:1585
-static void R591() {
+static void R592() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HitClassTxt T;
     const char* const N = "D2HitClassTxt";
@@ -22129,10 +22143,10 @@ static void R591() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(code);
 }
-static d2_lua_ffi_dump::Add s_tR591(&R591);
+static d2_lua_ffi_dump::Add s_tR592(&R592);
 
 // D2HoverTextStrc: Source/D2Common/D2Common.h:1591
-static void R592() {
+static void R593() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HoverTextStrc T;
     const char* const N = "D2HoverTextStrc";
@@ -22147,10 +22161,10 @@ static void R592() {
     D2FFI_F(pTextLineList);
     D2FFI_F(szMessage);
 }
-static d2_lua_ffi_dump::Add s_tR592(&R592);
+static d2_lua_ffi_dump::Add s_tR593(&R593);
 
 // D2HuffQuickEntryStrc: Source/Storm/Source/SComp.h:121
-static void R593() {
+static void R594() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HuffQuickEntryStrc T;
     const char* const N = "D2HuffQuickEntryStrc";
@@ -22161,10 +22175,10 @@ static void R593() {
     D2FFI_F(nSymbol);
     D2FFI_F(pNode);
 }
-static d2_lua_ffi_dump::Add s_tR593(&R593);
+static d2_lua_ffi_dump::Add s_tR594(&R594);
 
 // D2HuffmanContextStrc: Source/Storm/Source/SComp.h:130
-static void R594() {
+static void R595() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2HuffmanContextStrc T;
     const char* const N = "D2HuffmanContextStrc";
@@ -22184,10 +22198,10 @@ static void R594() {
     D2FFI_F(aQuickTable);
     D2FFI_S(D2CompressHuffNodeStrc);
 }
-static d2_lua_ffi_dump::Add s_tR594(&R594);
+static d2_lua_ffi_dump::Add s_tR595(&R595);
 
 // D2ImagehlpSymbol64BufStrc: Source/Fog/Debug.h:144
-static void R595() {
+static void R596() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ImagehlpSymbol64BufStrc T;
     const char* const N = "D2ImagehlpSymbol64BufStrc";
@@ -22202,11 +22216,11 @@ static void R595() {
     D2FFI_F(Name);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR595(&R595);
+static d2_lua_ffi_dump::Add s_tR596(&R596);
 
 // D2ImagehlpSymbolBufStrc (variant 0): Source/Fog/Debug.h:157
 #if !(defined(_WIN64) || defined(__LP64__))
-static void R596() {
+static void R597() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ImagehlpSymbolBufStrc T;
     const char* const N = "D2ImagehlpSymbolBufStrc";
@@ -22220,12 +22234,12 @@ static void R596() {
     D2FFI_F(Name);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR596(&R596);
+static d2_lua_ffi_dump::Add s_tR597(&R597);
 #endif
 
 // D2ImagehlpSymbolBufStrc (variant 1): Source/Fog/Debug.h:167
 #if !(!(defined(_WIN64) || defined(__LP64__)))
-static void R597() {
+static void R598() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ImagehlpSymbolBufStrc T;
     const char* const N = "D2ImagehlpSymbolBufStrc";
@@ -22240,11 +22254,11 @@ static void R597() {
     D2FFI_S(DWORD);
     D2FFI_S(DWORD64);
 }
-static d2_lua_ffi_dump::Add s_tR597(&R597);
+static d2_lua_ffi_dump::Add s_tR598(&R598);
 #endif
 
 // D2InactiveItemRecordBufferStrc: Source/D2Game/Unit/SUnitInactive.h:32
-static void R598() {
+static void R599() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InactiveItemRecordBufferStrc T;
     const char* const N = "D2InactiveItemRecordBufferStrc";
@@ -22257,10 +22271,10 @@ static void R598() {
     D2FFI_F(itemData);
     D2FFI_F(_pad40E);
 }
-static d2_lua_ffi_dump::Add s_tR598(&R598);
+static d2_lua_ffi_dump::Add s_tR599(&R599);
 
 // D2InactiveItemRecordStrc: Source/D2Game/D2Game.h:600
-static void R599() {
+static void R600() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InactiveItemRecordStrc T;
     const char* const N = "D2InactiveItemRecordStrc";
@@ -22272,10 +22286,10 @@ static void R599() {
     D2FFI_F(nItemDataSize);
     D2FFI_F(itemData);
 }
-static d2_lua_ffi_dump::Add s_tR599(&R599);
+static d2_lua_ffi_dump::Add s_tR600(&R600);
 
 // D2InactiveMonsterRecordStrc: Source/D2Game/D2Game.h:610
-static void R600() {
+static void R601() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InactiveMonsterRecordStrc T;
     const char* const N = "D2InactiveMonsterRecordStrc";
@@ -22307,10 +22321,10 @@ static void R600() {
     D2FFI_F(nGameFrame);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR600(&R600);
+static d2_lua_ffi_dump::Add s_tR601(&R601);
 
 // D2InactiveUnitListStrc: Source/D2Game/D2Game.h:640
-static void R601() {
+static void R602() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InactiveUnitListStrc T;
     const char* const N = "D2InactiveUnitListStrc";
@@ -22323,10 +22337,10 @@ static void R601() {
     D2FFI_F(pInactiveUnits);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR601(&R601);
+static d2_lua_ffi_dump::Add s_tR602(&R602);
 
 // D2InactiveUnitRecordStrc: Source/D2Game/Unit/SUnitInactive.h:96
-static void R602() {
+static void R603() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InactiveUnitRecordStrc T;
     const char* const N = "D2InactiveUnitRecordStrc";
@@ -22350,10 +22364,10 @@ static void R602() {
     D2FFI_F(pNext);
     D2FFI_S(uD2UnitMode);
 }
-static d2_lua_ffi_dump::Add s_tR602(&R602);
+static d2_lua_ffi_dump::Add s_tR603(&R603);
 
 // D2IniConfigStrc: Source/D2Client/D2Client.h:1987
-static void R603() {
+static void R604() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2IniConfigStrc T;
     const char* const N = "D2IniConfigStrc";
@@ -22447,10 +22461,10 @@ static void R603() {
     D2FFI_S(eD2PlayerClassID);
     D2FFI_S(eD2PlayerStatus);
 }
-static d2_lua_ffi_dump::Add s_tR603(&R603);
+static d2_lua_ffi_dump::Add s_tR604(&R604);
 
 // D2IniConfigValuesStrc: Source/globals/globals.h:781
-static void R604() {
+static void R605() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2IniConfigValuesStrc T;
     const char* const N = "D2IniConfigValuesStrc";
@@ -22465,10 +22479,10 @@ static void R604() {
     D2FFI_F(nOffset);
     D2FFI_F(nDefaultValue);
 }
-static d2_lua_ffi_dump::Add s_tR604(&R604);
+static d2_lua_ffi_dump::Add s_tR605(&R605);
 
 // D2InvClassIdOverwrite: Source/D2Client/UI/Inv.h:46
-static void R605() {
+static void R606() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InvClassIdOverwrite T;
     const char* const N = "D2InvClassIdOverwrite";
@@ -22478,10 +22492,10 @@ static void R605() {
     D2FFI_F(neInventoryPage);
     D2FFI_S(eInventoryPage);
 }
-static d2_lua_ffi_dump::Add s_tR605(&R605);
+static d2_lua_ffi_dump::Add s_tR606(&R606);
 
 // D2InventoryBodyStrc: Source/D2Common/D2Common.h:1616
-static void R606() {
+static void R607() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InventoryBodyStrc T;
     const char* const N = "D2InventoryBodyStrc";
@@ -22499,10 +22513,10 @@ static void R606() {
     D2FFI_F(gloves);
     D2FFI_S(D2InventoryEntryStrc);
 }
-static d2_lua_ffi_dump::Add s_tR606(&R606);
+static d2_lua_ffi_dump::Add s_tR607(&R607);
 
 // D2InventoryDimensions2Strc: Source/D2Client/UI/Inv.h:53
-static void R607() {
+static void R608() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InventoryDimensions2Strc T;
     const char* const N = "D2InventoryDimensions2Strc";
@@ -22515,10 +22529,10 @@ static void R607() {
     D2FFI_F(nGridBottom);
     D2FFI_F(dwGridBoxSize);
 }
-static d2_lua_ffi_dump::Add s_tR607(&R607);
+static d2_lua_ffi_dump::Add s_tR608(&R608);
 
 // D2InventoryDimensionsStrc: Source/D2Client/UI/Inv.h:64
-static void R608() {
+static void R609() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InventoryDimensionsStrc T;
     const char* const N = "D2InventoryDimensionsStrc";
@@ -22529,10 +22543,10 @@ static void R608() {
     D2FFI_F(nTop);
     D2FFI_F(nBottom);
 }
-static d2_lua_ffi_dump::Add s_tR608(&R608);
+static d2_lua_ffi_dump::Add s_tR609(&R609);
 
 // D2InventoryEntryStrc: Source/D2Common/D2Common.h:1604
-static void R609() {
+static void R610() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InventoryEntryStrc T;
     const char* const N = "D2InventoryEntryStrc";
@@ -22546,10 +22560,10 @@ static void R609() {
     D2FFI_F(nHeight);
     D2FFI_F(wPad);
 }
-static d2_lua_ffi_dump::Add s_tR609(&R609);
+static d2_lua_ffi_dump::Add s_tR610(&R610);
 
 // D2InventoryGridInfoStrc: Source/D2Common/D2Common.h:1631
-static void R610() {
+static void R611() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InventoryGridInfoStrc T;
     const char* const N = "D2InventoryGridInfoStrc";
@@ -22562,10 +22576,10 @@ static void R610() {
     D2FFI_F(nPad);
     D2FFI_F(pGridCells);
 }
-static d2_lua_ffi_dump::Add s_tR610(&R610);
+static d2_lua_ffi_dump::Add s_tR611(&R611);
 
 // D2InventoryGridStrc: Source/D2Common/D2Common.h:1642
-static void R611() {
+static void R612() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InventoryGridStrc T;
     const char* const N = "D2InventoryGridStrc";
@@ -22585,10 +22599,10 @@ static void R611() {
     D2FFI_F(pSwappedRightArmItem);
     D2FFI_F(pSwappedLeftArmItem);
 }
-static d2_lua_ffi_dump::Add s_tR611(&R611);
+static d2_lua_ffi_dump::Add s_tR612(&R612);
 
 // D2InventoryLayout: Source/D2Client/UI/Inv.h:73
-static void R612() {
+static void R613() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InventoryLayout T;
     const char* const N = "D2InventoryLayout";
@@ -22606,10 +22620,10 @@ static void R612() {
     D2FFI_F(SlotPixelHeigth);
     D2FFI_F(pad_16);
 }
-static d2_lua_ffi_dump::Add s_tR612(&R612);
+static d2_lua_ffi_dump::Add s_tR613(&R613);
 
 // D2InventoryScreenCoordinates: Source/D2Client/D2Client.h:2073
-static void R613() {
+static void R614() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InventoryScreenCoordinates T;
     const char* const N = "D2InventoryScreenCoordinates";
@@ -22620,10 +22634,10 @@ static void R613() {
     D2FFI_F(nTop);
     D2FFI_F(nBottom);
 }
-static d2_lua_ffi_dump::Add s_tR613(&R613);
+static d2_lua_ffi_dump::Add s_tR614(&R614);
 
 // D2InventorySizesStrc: Source/D2Common/D2Common.h:1660
-static void R614() {
+static void R615() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InventorySizesStrc T;
     const char* const N = "D2InventorySizesStrc";
@@ -22632,10 +22646,10 @@ static void R614() {
     D2FFI_F(Width);
     D2FFI_F(Height);
 }
-static d2_lua_ffi_dump::Add s_tR614(&R614);
+static d2_lua_ffi_dump::Add s_tR615(&R615);
 
 // D2InventoryStrc: Source/D2Common/D2Common.h:1669
-static void R615() {
+static void R616() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InventoryStrc T;
     const char* const N = "D2InventoryStrc";
@@ -22658,10 +22672,10 @@ static void R615() {
     D2FFI_F(pCorpseLast);
     D2FFI_F(nCorpseCount);
 }
-static d2_lua_ffi_dump::Add s_tR615(&R615);
+static d2_lua_ffi_dump::Add s_tR616(&R616);
 
 // D2InventoryToBeUpdatedStrc: Source/D2Common/D2Common.h:1690
-static void R616() {
+static void R617() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InventoryToBeUpdatedStrc T;
     const char* const N = "D2InventoryToBeUpdatedStrc";
@@ -22670,10 +22684,10 @@ static void R616() {
     D2FFI_F(nUnitGuid);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR616(&R616);
+static d2_lua_ffi_dump::Add s_tR617(&R617);
 
 // D2InventoryTxt: Source/D2Common/D2Common.h:1697
-static void R617() {
+static void R618() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2InventoryTxt T;
     const char* const N = "D2InventoryTxt";
@@ -22688,10 +22702,10 @@ static void R617() {
     D2FFI_S(D2GridScreenCoordinates);
     D2FFI_S(D2InventoryBodyStrc);
 }
-static d2_lua_ffi_dump::Add s_tR617(&R617);
+static d2_lua_ffi_dump::Add s_tR618(&R618);
 
 // D2ItemCalcContextStrc: Source/D2Common/D2Common.h:1708
-static void R618() {
+static void R619() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemCalcContextStrc T;
     const char* const N = "D2ItemCalcContextStrc";
@@ -22700,10 +22714,10 @@ static void R618() {
     D2FFI_F(pUnit);
     D2FFI_F(nContext);
 }
-static d2_lua_ffi_dump::Add s_tR618(&R618);
+static d2_lua_ffi_dump::Add s_tR619(&R619);
 
 // D2ItemClassCandidateStrc: Source/D2Game/Items/Items/Drop.h:32
-static void R619() {
+static void R620() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemClassCandidateStrc T;
     const char* const N = "D2ItemClassCandidateStrc";
@@ -22712,10 +22726,10 @@ static void R619() {
     D2FFI_F(nItemsTxtIdx);
     D2FFI_F(pItemsTxt);
 }
-static d2_lua_ffi_dump::Add s_tR619(&R619);
+static d2_lua_ffi_dump::Add s_tR620(&R620);
 
 // D2ItemDupeCacheEntryStrc: Source/D2Game/Player/PlayerSave.h:39
-static void R620() {
+static void R621() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemDupeCacheEntryStrc T;
     const char* const N = "D2ItemDupeCacheEntryStrc";
@@ -22727,10 +22741,10 @@ static void R620() {
     D2FFI_F(nInitSeed);
     D2FFI_F(nModSeed);
 }
-static d2_lua_ffi_dump::Add s_tR620(&R620);
+static d2_lua_ffi_dump::Add s_tR621(&R621);
 
 // D2ItemGenContextStrc: Source/D2Game/D2Game.h:651
-static void R621() {
+static void R622() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemGenContextStrc T;
     const char* const N = "D2ItemGenContextStrc";
@@ -22770,10 +22784,10 @@ static void R621() {
     D2FFI_S(eD2ItemFlag);
     D2FFI_S(eD2ItemQuality);
 }
-static d2_lua_ffi_dump::Add s_tR621(&R621);
+static d2_lua_ffi_dump::Add s_tR622(&R622);
 
 // D2ItemInventoryNodeStrc: Source/D2Common/D2Common.h:1715
-static void R622() {
+static void R623() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemInventoryNodeStrc T;
     const char* const N = "D2ItemInventoryNodeStrc";
@@ -22791,10 +22805,10 @@ static void R622() {
     D2FFI_S(eD2InventoryGrid);
     D2FFI_S(eD2InventoryGridType);
 }
-static d2_lua_ffi_dump::Add s_tR622(&R622);
+static d2_lua_ffi_dump::Add s_tR623(&R623);
 
 // D2ItemRatioTxt: Source/D2Client/D2Client.h:2082
-static void R623() {
+static void R624() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemRatioTxt T;
     const char* const N = "D2ItemRatioTxt";
@@ -22820,10 +22834,10 @@ static void R623() {
     D2FFI_F(Uber);
     D2FFI_F(Class_Specific);
 }
-static d2_lua_ffi_dump::Add s_tR623(&R623);
+static d2_lua_ffi_dump::Add s_tR624(&R624);
 
 // D2ItemSpellStrc: Source/D2Client/D2Client.h:2113
-static void R624() {
+static void R625() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemSpellStrc T;
     const char* const N = "D2ItemSpellStrc";
@@ -22832,10 +22846,10 @@ static void R624() {
     D2FFI_F(pSpellInit);
     D2FFI_F(pSpellDestroy);
 }
-static d2_lua_ffi_dump::Add s_tR624(&R624);
+static d2_lua_ffi_dump::Add s_tR625(&R625);
 
 // D2ItemStatCostDescPriorityStrc: Source/D2Common/DataTbls/ItemTbls.h:132
-static void R625() {
+static void R626() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemStatCostDescPriorityStrc T;
     const char* const N = "D2ItemStatCostDescPriorityStrc";
@@ -22844,10 +22858,10 @@ static void R625() {
     D2FFI_F(nStatId);
     D2FFI_F(nDescPriority);
 }
-static d2_lua_ffi_dump::Add s_tR625(&R625);
+static d2_lua_ffi_dump::Add s_tR626(&R626);
 
 // D2ItemStatCostOpRelationStrc: Source/D2Common/D2Common.h:1729
-static void R626() {
+static void R627() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemStatCostOpRelationStrc T;
     const char* const N = "D2ItemStatCostOpRelationStrc";
@@ -22858,10 +22872,10 @@ static void R626() {
     D2FFI_F(nSourceOp);
     D2FFI_F(nSourceOpParam);
 }
-static d2_lua_ffi_dump::Add s_tR626(&R626);
+static d2_lua_ffi_dump::Add s_tR627(&R627);
 
 // D2ItemStatCostTxt: Source/D2Common/D2Common.h:1738
-static void R627() {
+static void R628() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemStatCostTxt T;
     const char* const N = "D2ItemStatCostTxt";
@@ -22920,10 +22934,10 @@ static void R627() {
     D2FFI_S(D2ItemStatCostFlags);
     D2FFI_S(D2ItemStatCostOpRelationStrc);
 }
-static d2_lua_ffi_dump::Add s_tR627(&R627);
+static d2_lua_ffi_dump::Add s_tR628(&R628);
 
 // D2ItemTypeBaseIdEntryStrc: Source/D2Client/Unit/Item.h:122
-static void R628() {
+static void R629() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemTypeBaseIdEntryStrc T;
     const char* const N = "D2ItemTypeBaseIdEntryStrc";
@@ -22932,10 +22946,10 @@ static void R628() {
     D2FFI_F(nBaseTypeId);
     D2FFI_F(nItemTypeEquiv);
 }
-static d2_lua_ffi_dump::Add s_tR628(&R628);
+static d2_lua_ffi_dump::Add s_tR629(&R629);
 
 // D2ItemTypeDefaultSlotStrc: Source/D2Client/D2Client.h:2133
-static void R629() {
+static void R630() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemTypeDefaultSlotStrc T;
     const char* const N = "D2ItemTypeDefaultSlotStrc";
@@ -22944,10 +22958,10 @@ static void R629() {
     D2FFI_F(nItemTypeEquiv);
     D2FFI_F(szItemCode);
 }
-static d2_lua_ffi_dump::Add s_tR629(&R629);
+static d2_lua_ffi_dump::Add s_tR630(&R630);
 
 // D2ItemTypesTxt: Source/D2Common/D2Common.h:1995
-static void R630() {
+static void R631() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemTypesTxt T;
     const char* const N = "D2ItemTypesTxt";
@@ -22984,10 +22998,10 @@ static void R630() {
     D2FFI_F(varinvgfx);
     D2FFI_F(invgfx);
 }
-static d2_lua_ffi_dump::Add s_tR630(&R630);
+static d2_lua_ffi_dump::Add s_tR631(&R631);
 
 // D2ItemWeaponClassCodeStrc: Source/D2Client/D2Client.h:2140
-static void R631() {
+static void R632() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemWeaponClassCodeStrc T;
     const char* const N = "D2ItemWeaponClassCodeStrc";
@@ -22996,10 +23010,10 @@ static void R631() {
     D2FFI_F(dwCode);
     D2FFI_F(nWeaponClass);
 }
-static d2_lua_ffi_dump::Add s_tR631(&R631);
+static d2_lua_ffi_dump::Add s_tR632(&R632);
 
 // D2ItemsEventMethodStrc: Source/D2Client/D2Client.h:2106
-static void R632() {
+static void R633() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemsEventMethodStrc T;
     const char* const N = "D2ItemsEventMethodStrc";
@@ -23008,10 +23022,10 @@ static void R632() {
     D2FFI_F(pfnMethod);
     D2FFI_F(nArgCount);
 }
-static d2_lua_ffi_dump::Add s_tR632(&R632);
+static d2_lua_ffi_dump::Add s_tR633(&R633);
 
 // D2ItemsTableStrc: Source/D2Client/D2Client.h:2120
-static void R633() {
+static void R634() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemsTableStrc T;
     const char* const N = "D2ItemsTableStrc";
@@ -23026,10 +23040,10 @@ static void R633() {
     D2FFI_F(pMisc);
     D2FFI_F(nMiscSize);
 }
-static d2_lua_ffi_dump::Add s_tR633(&R633);
+static d2_lua_ffi_dump::Add s_tR634(&R634);
 
 // D2ItemsTxt: Source/D2Common/D2Common.h:1793
-static void R634() {
+static void R635() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ItemsTxt T;
     const char* const N = "D2ItemsTxt";
@@ -23233,10 +23247,10 @@ static void R634() {
     D2FFI_F(bMultibuy);
     D2FFI_F(pad422);
 }
-static d2_lua_ffi_dump::Add s_tR634(&R634);
+static d2_lua_ffi_dump::Add s_tR635(&R635);
 
 // D2KeyBindStrc: Source/D2Client/D2Client.h:2149
-static void R635() {
+static void R636() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2KeyBindStrc T;
     const char* const N = "D2KeyBindStrc";
@@ -23246,10 +23260,10 @@ static void R635() {
     D2FFI_F(wKeyCode);
     D2FFI_F(nSlot);
 }
-static d2_lua_ffi_dump::Add s_tR635(&R635);
+static d2_lua_ffi_dump::Add s_tR636(&R636);
 
 // D2KeyFileHeaderStrc: Source/D2Client/UI/CmdTbl.h:36
-static void R636() {
+static void R637() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2KeyFileHeaderStrc T;
     const char* const N = "D2KeyFileHeaderStrc";
@@ -23259,10 +23273,10 @@ static void R636() {
     D2FFI_F(wVersion);
     D2FFI_F(wDataSize);
 }
-static d2_lua_ffi_dump::Add s_tR636(&R636);
+static d2_lua_ffi_dump::Add s_tR637(&R637);
 
 // D2KeyFileStrc: Source/D2Client/UI/CmdTbl.h:53
-static void R637() {
+static void R638() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2KeyFileStrc T;
     const char* const N = "D2KeyFileStrc";
@@ -23272,10 +23286,10 @@ static void R637() {
     D2FFI_F(aBindings);
     D2FFI_S(D2KeyBindStrc);
 }
-static d2_lua_ffi_dump::Add s_tR637(&R637);
+static d2_lua_ffi_dump::Add s_tR638(&R638);
 
 // D2LRUCacheNodeStrc: Source/D2CMP/D2CMP.h:159
-static void R638() {
+static void R639() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LRUCacheNodeStrc T;
     const char* const N = "D2LRUCacheNodeStrc";
@@ -23287,10 +23301,10 @@ static void R638() {
     D2FFI_F(pNext);
     D2FFI_F(pPrev);
 }
-static d2_lua_ffi_dump::Add s_tR638(&R638);
+static d2_lua_ffi_dump::Add s_tR639(&R639);
 
 // D2LRUCacheStrc: Source/D2CMP/D2CMP.h:169
-static void R639() {
+static void R640() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LRUCacheStrc T;
     const char* const N = "D2LRUCacheStrc";
@@ -23310,10 +23324,10 @@ static void R639() {
     D2FFI_F(nMissCount);
     D2FFI_F(nHitCount);
 }
-static d2_lua_ffi_dump::Add s_tR639(&R639);
+static d2_lua_ffi_dump::Add s_tR640(&R640);
 
 // D2LadderRowBufStrc: Source/D2Multi/Src/ChatDlg.h:57
-static void R640() {
+static void R641() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LadderRowBufStrc T;
     const char* const N = "D2LadderRowBufStrc";
@@ -23322,10 +23336,10 @@ static void R640() {
     D2FFI_F(wszCell);
     D2FFI_F(szName);
 }
-static d2_lua_ffi_dump::Add s_tR640(&R640);
+static d2_lua_ffi_dump::Add s_tR641(&R641);
 
 // D2LanGameEntryStrc: Source/D2Multi/OOGUtilities.h:50
-static void R641() {
+static void R642() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LanGameEntryStrc T;
     const char* const N = "D2LanGameEntryStrc";
@@ -23338,10 +23352,10 @@ static void R641() {
     D2FFI_F(field_0x35);
     D2FFI_F(dwIpAddress);
 }
-static d2_lua_ffi_dump::Add s_tR641(&R641);
+static d2_lua_ffi_dump::Add s_tR642(&R642);
 
 // D2LangTableEntryStrc: Source/D2Lang/D2Lang.h:22
-static void R642() {
+static void R643() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LangTableEntryStrc T;
     const char* const N = "D2LangTableEntryStrc";
@@ -23354,10 +23368,10 @@ static void R642() {
     D2FFI_F(szLangTag);
     D2FFI_F(dwLangId);
 }
-static d2_lua_ffi_dump::Add s_tR642(&R642);
+static d2_lua_ffi_dump::Add s_tR643(&R643);
 
 // D2LeapArcSegmentStrc: Source/globals/globals.h:795
-static void R643() {
+static void R644() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LeapArcSegmentStrc T;
     const char* const N = "D2LeapArcSegmentStrc";
@@ -23367,10 +23381,10 @@ static void R643() {
     D2FFI_F(nSlope);
     D2FFI_F(nIntercept);
 }
-static d2_lua_ffi_dump::Add s_tR643(&R643);
+static d2_lua_ffi_dump::Add s_tR644(&R644);
 
 // D2LevelDefsColor: Source/D2Common/D2Common.h:2030
-static void R644() {
+static void R645() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LevelDefsColor T;
     const char* const N = "D2LevelDefsColor";
@@ -23381,10 +23395,10 @@ static void R644() {
     D2FFI_F(Green);
     D2FFI_F(Blue);
 }
-static d2_lua_ffi_dump::Add s_tR644(&R644);
+static d2_lua_ffi_dump::Add s_tR645(&R645);
 
 // D2LevelDefsTxt: Source/D2Common/D2Common.h:2041
-static void R645() {
+static void R646() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LevelDefsTxt T;
     const char* const N = "D2LevelDefsTxt";
@@ -23414,10 +23428,10 @@ static void R645() {
     D2FFI_S(D2LevelDefsColor);
     D2FFI_S(eD2DrlgType);
 }
-static d2_lua_ffi_dump::Add s_tR645(&R645);
+static d2_lua_ffi_dump::Add s_tR646(&R646);
 
 // D2LevelPlayerCountArgStrc: Source/D2Game/D2Game.h:686
-static void R646() {
+static void R647() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LevelPlayerCountArgStrc T;
     const char* const N = "D2LevelPlayerCountArgStrc";
@@ -23427,10 +23441,10 @@ static void R646() {
     D2FFI_F(nCount);
     D2FFI_S(eD2LevelId);
 }
-static d2_lua_ffi_dump::Add s_tR646(&R646);
+static d2_lua_ffi_dump::Add s_tR647(&R647);
 
 // D2LevelsTxt: Source/D2Common/D2Common.h:2067
-static void R647() {
+static void R648() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LevelsTxt T;
     const char* const N = "D2LevelsTxt";
@@ -23484,10 +23498,10 @@ static void R647() {
     D2FFI_F(field_0x21e);
     D2FFI_F(field_0x21f);
 }
-static d2_lua_ffi_dump::Add s_tR647(&R647);
+static d2_lua_ffi_dump::Add s_tR648(&R648);
 
 // D2LightMapCellStrc: Source/D2Client/D2Client.h:2157
-static void R648() {
+static void R649() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LightMapCellStrc T;
     const char* const N = "D2LightMapCellStrc";
@@ -23499,10 +23513,10 @@ static void R648() {
     D2FFI_F(nGreen);
     D2FFI_F(nBlue);
 }
-static d2_lua_ffi_dump::Add s_tR648(&R648);
+static d2_lua_ffi_dump::Add s_tR649(&R649);
 
 // D2LightMapStrc: Source/D2Client/D2Client.h:2169
-static void R649() {
+static void R650() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LightMapStrc T;
     const char* const N = "D2LightMapStrc";
@@ -23530,10 +23544,10 @@ static void R649() {
     D2FFI_S(DWORD);
     D2FFI_S(eD2UnitType);
 }
-static d2_lua_ffi_dump::Add s_tR649(&R649);
+static d2_lua_ffi_dump::Add s_tR650(&R650);
 
 // D2LinkNodeStrc: Source/D2Game/D2Game.h:693
-static void R650() {
+static void R651() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LinkNodeStrc T;
     const char* const N = "D2LinkNodeStrc";
@@ -23542,10 +23556,10 @@ static void R650() {
     D2FFI_F(pNext);
     D2FFI_F(pPrev);
 }
-static d2_lua_ffi_dump::Add s_tR650(&R650);
+static d2_lua_ffi_dump::Add s_tR651(&R651);
 
 // D2ListBoxItemStrc: Source/D2Client/D2Client.h:2193
-static void R651() {
+static void R652() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ListBoxItemStrc T;
     const char* const N = "D2ListBoxItemStrc";
@@ -23557,10 +23571,10 @@ static void R651() {
     D2FFI_F(dwValue);
     D2FFI_F(dwAuxData);
 }
-static d2_lua_ffi_dump::Add s_tR651(&R651);
+static d2_lua_ffi_dump::Add s_tR652(&R652);
 
 // D2LobbyControlsStrc: Source/D2Multi/D2Multi.h:73
-static void R652() {
+static void R653() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LobbyControlsStrc T;
     const char* const N = "D2LobbyControlsStrc";
@@ -23584,11 +23598,11 @@ static void R652() {
     D2FFI_F(pCtlLobbyUnknownPanel);
     D2FFI_F(pCtlLobbyLadderMode);
 }
-static d2_lua_ffi_dump::Add s_tR652(&R652);
+static d2_lua_ffi_dump::Add s_tR653(&R653);
 
 // D2LogPalette256Strc: Source/D2Gdi/Renderer/Windowed.h:37
 #if (defined(_WIN32))
-static void R653() {
+static void R654() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LogPalette256Strc T;
     const char* const N = "D2LogPalette256Strc";
@@ -23600,11 +23614,11 @@ static void R653() {
     D2FFI_S(PALETTEENTRY);
     D2FFI_S(WORD);
 }
-static d2_lua_ffi_dump::Add s_tR653(&R653);
+static d2_lua_ffi_dump::Add s_tR654(&R654);
 #endif
 
 // D2LogRecordStrc: Source/Fog/Src/LogManager.h:42
-static void R654() {
+static void R655() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LogRecordStrc T;
     const char* const N = "D2LogRecordStrc";
@@ -23620,10 +23634,10 @@ static void R654() {
     D2FFI_S(SYSTEMTIME);
     D2FFI_S(StormLinkStrc);
 }
-static d2_lua_ffi_dump::Add s_tR654(&R654);
+static d2_lua_ffi_dump::Add s_tR655(&R655);
 
 // D2LowQualityItemsTableStrc: Source/D2Common/DataTbls/ItemTbls.h:153
-static void R655() {
+static void R656() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LowQualityItemsTableStrc T;
     const char* const N = "D2LowQualityItemsTableStrc";
@@ -23632,10 +23646,10 @@ static void R655() {
     D2FFI_F(nSize);
     D2FFI_F(pTable);
 }
-static d2_lua_ffi_dump::Add s_tR655(&R655);
+static d2_lua_ffi_dump::Add s_tR656(&R656);
 
 // D2LowQualityItemsTxt: Source/D2Common/DataTbls/ItemTbls.h:145
-static void R656() {
+static void R657() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LowQualityItemsTxt T;
     const char* const N = "D2LowQualityItemsTxt";
@@ -23644,10 +23658,10 @@ static void R656() {
     D2FFI_F(Name);
     D2FFI_F(wNameStringId);
 }
-static d2_lua_ffi_dump::Add s_tR656(&R656);
+static d2_lua_ffi_dump::Add s_tR657(&R657);
 
 // D2LvlMazeTxt: Source/D2Common/D2Common.h:2119
-static void R657() {
+static void R658() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LvlMazeTxt T;
     const char* const N = "D2LvlMazeTxt";
@@ -23660,10 +23674,10 @@ static void R657() {
     D2FFI_F(Merge);
     D2FFI_S(eD2LevelId);
 }
-static d2_lua_ffi_dump::Add s_tR657(&R657);
+static d2_lua_ffi_dump::Add s_tR658(&R658);
 
 // D2LvlPrestTxt: Source/D2Common/D2Common.h:2129
-static void R658() {
+static void R659() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LvlPrestTxt T;
     const char* const N = "D2LvlPrestTxt";
@@ -23690,10 +23704,10 @@ static void R658() {
     D2FFI_F(Dt1Mask);
     D2FFI_S(eD2LevelId);
 }
-static d2_lua_ffi_dump::Add s_tR658(&R658);
+static d2_lua_ffi_dump::Add s_tR659(&R659);
 
 // D2LvlSubTxt: Source/D2Common/D2Common.h:2153
-static void R659() {
+static void R660() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LvlSubTxt T;
     const char* const N = "D2LvlSubTxt";
@@ -23716,10 +23730,10 @@ static void R659() {
     D2FFI_F(Expansion);
     D2FFI_S(D2DrlgGridStrc);
 }
-static d2_lua_ffi_dump::Add s_tR659(&R659);
+static d2_lua_ffi_dump::Add s_tR660(&R660);
 
 // D2LvlTblsTxt: Source/D2Common/DataTbls/LvlTbls.h:66
-static void R660() {
+static void R661() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LvlTblsTxt T;
     const char* const N = "D2LvlTblsTxt";
@@ -23750,10 +23764,10 @@ static void R660() {
     D2FFI_F(field_0x16);
     D2FFI_F(field_0x17);
 }
-static d2_lua_ffi_dump::Add s_tR660(&R660);
+static d2_lua_ffi_dump::Add s_tR661(&R661);
 
 // D2LvlTypeTileLibrariesStrc: Source/D2Common/D2Common.h:2184
-static void R661() {
+static void R662() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LvlTypeTileLibrariesStrc T;
     const char* const N = "D2LvlTypeTileLibrariesStrc";
@@ -27729,10 +27743,10 @@ static void R661() {
     D2FFI_F(field_0xffe);
     D2FFI_F(field_0xfff);
 }
-static d2_lua_ffi_dump::Add s_tR661(&R661);
+static d2_lua_ffi_dump::Add s_tR662(&R662);
 
 // D2LvlTypesTxt: Source/D2Common/D2Common.h:2173
-static void R662() {
+static void R663() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LvlTypesTxt T;
     const char* const N = "D2LvlTypesTxt";
@@ -27745,10 +27759,10 @@ static void R662() {
     D2FFI_F(field_0x783);
     D2FFI_F(Expansion);
 }
-static d2_lua_ffi_dump::Add s_tR662(&R662);
+static d2_lua_ffi_dump::Add s_tR663(&R663);
 
 // D2LvlWarpTxt: Source/D2Common/D2Common.h:6158
-static void R663() {
+static void R664() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LvlWarpTxt T;
     const char* const N = "D2LvlWarpTxt";
@@ -27767,10 +27781,10 @@ static void R663() {
     D2FFI_F(Tiles);
     D2FFI_F(Direction);
 }
-static d2_lua_ffi_dump::Add s_tR663(&R663);
+static d2_lua_ffi_dump::Add s_tR664(&R664);
 
 // D2LzwBufferStateStrc: Source/Storm/Source/SFile.h:160
-static void R664() {
+static void R665() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LzwBufferStateStrc T;
     const char* const N = "D2LzwBufferStateStrc";
@@ -27782,10 +27796,10 @@ static void R664() {
     D2FFI_F(nDstPos);
     D2FFI_F(nSrcSize);
 }
-static d2_lua_ffi_dump::Add s_tR664(&R664);
+static d2_lua_ffi_dump::Add s_tR665(&R665);
 
 // D2MPQBlockEntryStrc: Source/Storm/Source/SFile.h:171
-static void R665() {
+static void R666() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MPQBlockEntryStrc T;
     const char* const N = "D2MPQBlockEntryStrc";
@@ -27800,10 +27814,10 @@ static void R665() {
     D2FFI_F(abMD5);
     D2FFI_S(FILETIME);
 }
-static d2_lua_ffi_dump::Add s_tR665(&R665);
+static d2_lua_ffi_dump::Add s_tR666(&R666);
 
 // D2MPQFileStrc: Source/Storm/D2MPQFileStrc.h:24
-static void R666() {
+static void R667() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MPQFileStrc T;
     const char* const N = "D2MPQFileStrc";
@@ -27834,10 +27848,10 @@ static void R666() {
     D2FFI_S(BOOL);
     D2FFI_S(HANDLE);
 }
-static d2_lua_ffi_dump::Add s_tR666(&R666);
+static d2_lua_ffi_dump::Add s_tR667(&R667);
 
 // D2MPQHashEntryStrc: Source/Storm/D2ArchiveStrc.h:56
-static void R667() {
+static void R668() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MPQHashEntryStrc T;
     const char* const N = "D2MPQHashEntryStrc";
@@ -27849,10 +27863,10 @@ static void R667() {
     D2FFI_F(wPlatform);
     D2FFI_F(dwBlockIndex);
 }
-static d2_lua_ffi_dump::Add s_tR667(&R667);
+static d2_lua_ffi_dump::Add s_tR668(&R668);
 
 // D2MPQHeaderStrc: Source/Storm/D2ArchiveStrc.h:67
-static void R668() {
+static void R669() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MPQHeaderStrc T;
     const char* const N = "D2MPQHeaderStrc";
@@ -27868,10 +27882,10 @@ static void R668() {
     D2FFI_F(dwHashTableSize);
     D2FFI_F(dwBlockTableSize);
 }
-static d2_lua_ffi_dump::Add s_tR668(&R668);
+static d2_lua_ffi_dump::Add s_tR669(&R669);
 
 // D2MagicAffixCandidateStrc: Source/D2Game/Skills/Items.h:44
-static void R669() {
+static void R670() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MagicAffixCandidateStrc T;
     const char* const N = "D2MagicAffixCandidateStrc";
@@ -27880,10 +27894,10 @@ static void R669() {
     D2FFI_F(nAffixIndex);
     D2FFI_F(pAffixTxt);
 }
-static d2_lua_ffi_dump::Add s_tR669(&R669);
+static d2_lua_ffi_dump::Add s_tR670(&R670);
 
 // D2MagicAffixTableStrc: Source/D2Common/D2Common.h:6175
-static void R670() {
+static void R671() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MagicAffixTableStrc T;
     const char* const N = "D2MagicAffixTableStrc";
@@ -27895,10 +27909,10 @@ static void R670() {
     D2FFI_F(pPrefixStart);
     D2FFI_F(pAutoMagicStart);
 }
-static d2_lua_ffi_dump::Add s_tR670(&R670);
+static d2_lua_ffi_dump::Add s_tR671(&R671);
 
 // D2MagicAffixTxt: Source/D2Common/D2Common.h:6194
-static void R671() {
+static void R672() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MagicAffixTxt T;
     const char* const N = "D2MagicAffixTxt";
@@ -27930,10 +27944,10 @@ static void R671() {
     D2FFI_F(add);
     D2FFI_S(D2MagixAffixModStrc);
 }
-static d2_lua_ffi_dump::Add s_tR671(&R671);
+static d2_lua_ffi_dump::Add s_tR672(&R672);
 
 // D2MagixAffixModStrc: Source/D2Common/D2Common.h:6185
-static void R672() {
+static void R673() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MagixAffixModStrc T;
     const char* const N = "D2MagixAffixModStrc";
@@ -27944,10 +27958,10 @@ static void R672() {
     D2FFI_F(min);
     D2FFI_F(max);
 }
-static d2_lua_ffi_dump::Add s_tR672(&R672);
+static d2_lua_ffi_dump::Add s_tR673(&R673);
 
 // D2ManaAbsorbFieldStrc: Source/globals/globals.h:804
-static void R673() {
+static void R674() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ManaAbsorbFieldStrc T;
     const char* const N = "D2ManaAbsorbFieldStrc";
@@ -27956,10 +27970,10 @@ static void R673() {
     D2FFI_F(nDamageFieldOffset);
     D2FFI_F(bSecondary);
 }
-static d2_lua_ffi_dump::Add s_tR673(&R673);
+static d2_lua_ffi_dump::Add s_tR674(&R674);
 
 // D2MapAIStrc: Source/D2Common/Drlg/Preset.h:352
-static void R674() {
+static void R675() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MapAIStrc T;
     const char* const N = "D2MapAIStrc";
@@ -27968,10 +27982,10 @@ static void R674() {
     D2FFI_F(nSize);
     D2FFI_F(pPosition);
 }
-static d2_lua_ffi_dump::Add s_tR674(&R674);
+static d2_lua_ffi_dump::Add s_tR675(&R675);
 
 // D2McpGameInfoStrc: Source/D2Multi/D2Multi.h:95
-static void R675() {
+static void R676() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2McpGameInfoStrc T;
     const char* const N = "D2McpGameInfoStrc";
@@ -27994,10 +28008,10 @@ static void R675() {
     D2FFI_F(awPlayerLevel);
     D2FFI_F(aszPlayerName);
 }
-static d2_lua_ffi_dump::Add s_tR675(&R675);
+static d2_lua_ffi_dump::Add s_tR676(&R676);
 
 // D2MemoryManagerStrc: Source/Fog/D2MemoryManagerStrc.h:21
-static void R676() {
+static void R677() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MemoryManagerStrc T;
     const char* const N = "D2MemoryManagerStrc";
@@ -28013,10 +28027,10 @@ static void R676() {
     D2FFI_S(CRITICAL_SECTION);
     D2FFI_S(D2PoolManagerStrc);
 }
-static d2_lua_ffi_dump::Add s_tR676(&R676);
+static d2_lua_ffi_dump::Add s_tR677(&R677);
 
 // D2MercBaseStrc: Source/D2Client/D2Client.h:2203
-static void R677() {
+static void R678() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MercBaseStrc T;
     const char* const N = "D2MercBaseStrc";
@@ -28025,10 +28039,10 @@ static void R677() {
     D2FFI_F(nBaseAttackRating);
     D2FFI_F(nBaseDefense);
 }
-static d2_lua_ffi_dump::Add s_tR677(&R677);
+static d2_lua_ffi_dump::Add s_tR678(&R678);
 
 // D2MercDifficultyStrc: Source/D2Client/D2Client.h:2212
-static void R678() {
+static void R679() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MercDifficultyStrc T;
     const char* const N = "D2MercDifficultyStrc";
@@ -28042,10 +28056,10 @@ static void R678() {
     D2FFI_F(nLifeModifier);
     D2FFI_F(nDamageFinalMult);
 }
-static d2_lua_ffi_dump::Add s_tR678(&R678);
+static d2_lua_ffi_dump::Add s_tR679(&R679);
 
 // D2MercForHire: Source/D2Game/D2Game.h:721
-static void R679() {
+static void R680() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MercForHire T;
     const char* const N = "D2MercForHire";
@@ -28058,10 +28072,10 @@ static void R679() {
     D2FFI_F(bActive);
     D2FFI_F(field5_0xc);
 }
-static d2_lua_ffi_dump::Add s_tR679(&R679);
+static d2_lua_ffi_dump::Add s_tR680(&R680);
 
 // D2MercInitArgStrc: Source/D2Client/Unit/Monster.h:80
-static void R680() {
+static void R681() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MercInitArgStrc T;
     const char* const N = "D2MercInitArgStrc";
@@ -28071,10 +28085,10 @@ static void R680() {
     D2FFI_F(wPad);
     D2FFI_F(nSeed);
 }
-static d2_lua_ffi_dump::Add s_tR680(&R680);
+static d2_lua_ffi_dump::Add s_tR681(&R681);
 
 // D2MercQuaternaryStrc: Source/D2Client/D2Client.h:2224
-static void R681() {
+static void R682() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MercQuaternaryStrc T;
     const char* const N = "D2MercQuaternaryStrc";
@@ -28087,10 +28101,10 @@ static void R681() {
     D2FFI_F(nHealthBonus);
     D2FFI_F(nDefenseBonus);
 }
-static d2_lua_ffi_dump::Add s_tR681(&R681);
+static d2_lua_ffi_dump::Add s_tR682(&R682);
 
 // D2MercQuinaryStrc: Source/D2Client/D2Client.h:2235
-static void R682() {
+static void R683() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MercQuinaryStrc T;
     const char* const N = "D2MercQuinaryStrc";
@@ -28102,10 +28116,10 @@ static void R682() {
     D2FFI_F(nSecondary);
     D2FFI_F(field_10);
 }
-static d2_lua_ffi_dump::Add s_tR682(&R682);
+static d2_lua_ffi_dump::Add s_tR683(&R683);
 
 // D2MercRolledStatsStrc: Source/D2Common/Merc.h:91
-static void R683() {
+static void R684() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MercRolledStatsStrc T;
     const char* const N = "D2MercRolledStatsStrc";
@@ -28129,10 +28143,10 @@ static void R683() {
     D2FFI_F(_pad3a);
     D2FFI_F(field_3C);
 }
-static d2_lua_ffi_dump::Add s_tR683(&R683);
+static d2_lua_ffi_dump::Add s_tR684(&R684);
 
 // D2MercSaveDataStrc: Source/Fog/Fog.h:278
-static void R684() {
+static void R685() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MercSaveDataStrc T;
     const char* const N = "D2MercSaveDataStrc";
@@ -28145,10 +28159,10 @@ static void R684() {
     D2FFI_F(dwExperience);
     D2FFI_F(adwUnknown10);
 }
-static d2_lua_ffi_dump::Add s_tR684(&R684);
+static d2_lua_ffi_dump::Add s_tR685(&R685);
 
 // D2MercSecondaryStrc: Source/D2Client/D2Client.h:2245
-static void R685() {
+static void R686() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MercSecondaryStrc T;
     const char* const N = "D2MercSecondaryStrc";
@@ -28159,10 +28173,10 @@ static void R685() {
     D2FFI_F(nDefenseBonus);
     D2FFI_F(nArmorBonus);
 }
-static d2_lua_ffi_dump::Add s_tR685(&R685);
+static d2_lua_ffi_dump::Add s_tR686(&R686);
 
 // D2MercTertiaryStrc: Source/D2Client/D2Client.h:2254
-static void R686() {
+static void R687() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MercTertiaryStrc T;
     const char* const N = "D2MercTertiaryStrc";
@@ -28173,10 +28187,10 @@ static void R686() {
     D2FFI_F(nDefenseBonus);
     D2FFI_F(nArmorBonus);
 }
-static d2_lua_ffi_dump::Add s_tR686(&R686);
+static d2_lua_ffi_dump::Add s_tR687(&R687);
 
 // D2MercWeaponAnimMapStrc: Source/D2Client/D2Client.h:2263
-static void R687() {
+static void R688() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MercWeaponAnimMapStrc T;
     const char* const N = "D2MercWeaponAnimMapStrc";
@@ -28185,10 +28199,10 @@ static void R687() {
     D2FFI_F(nAnimIndex);
     D2FFI_F(nWeaponClass);
 }
-static d2_lua_ffi_dump::Add s_tR687(&R687);
+static d2_lua_ffi_dump::Add s_tR688(&R688);
 
 // D2MindBlastArgStrc: Source/D2Game/Skills/SkillAss.h:31
-static void R688() {
+static void R689() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MindBlastArgStrc T;
     const char* const N = "D2MindBlastArgStrc";
@@ -28199,10 +28213,10 @@ static void R688() {
     D2FFI_F(nConvertLength);
     D2FFI_F(nConvertLengthRange);
 }
-static d2_lua_ffi_dump::Add s_tR688(&R688);
+static d2_lua_ffi_dump::Add s_tR689(&R689);
 
 // D2MinionForEachCtx: Source/D2Game/Monster/Ai/AI.h:323
-static void R689() {
+static void R690() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MinionForEachCtx T;
     const char* const N = "D2MinionForEachCtx";
@@ -28213,10 +28227,10 @@ static void R689() {
     D2FFI_F(pUnit);
     D2FFI_F(pParams);
 }
-static d2_lua_ffi_dump::Add s_tR689(&R689);
+static d2_lua_ffi_dump::Add s_tR690(&R690);
 
 // D2MissCalcTxt: Source/D2Common/D2Common.h:6223
-static void R690() {
+static void R691() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MissCalcTxt T;
     const char* const N = "D2MissCalcTxt";
@@ -28224,10 +28238,10 @@ static void R690() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(code);
 }
-static d2_lua_ffi_dump::Add s_tR690(&R690);
+static d2_lua_ffi_dump::Add s_tR691(&R691);
 
 // D2Missile031SpreadStrc: Source/D2Client/D2Client.h:2272
-static void R691() {
+static void R692() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2Missile031SpreadStrc T;
     const char* const N = "D2Missile031SpreadStrc";
@@ -28237,10 +28251,10 @@ static void R691() {
     D2FFI_F(nOffsetY);
     D2FFI_F(nDirection);
 }
-static d2_lua_ffi_dump::Add s_tR691(&R691);
+static d2_lua_ffi_dump::Add s_tR692(&R692);
 
 // D2Missile032SpreadStrc: Source/D2Client/D2Client.h:2280
-static void R692() {
+static void R693() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2Missile032SpreadStrc T;
     const char* const N = "D2Missile032SpreadStrc";
@@ -28250,10 +28264,10 @@ static void R692() {
     D2FFI_F(nModulus);
     D2FFI_F(nTargetX);
 }
-static d2_lua_ffi_dump::Add s_tR692(&R692);
+static d2_lua_ffi_dump::Add s_tR693(&R693);
 
 // D2Missile036SpreadStrc: Source/D2Client/D2Client.h:2288
-static void R693() {
+static void R694() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2Missile036SpreadStrc T;
     const char* const N = "D2Missile036SpreadStrc";
@@ -28263,10 +28277,10 @@ static void R693() {
     D2FFI_F(nSparkInterval);
     D2FFI_F(nRockInterval);
 }
-static d2_lua_ffi_dump::Add s_tR693(&R693);
+static d2_lua_ffi_dump::Add s_tR694(&R694);
 
 // D2MissileCalcContextStrc: Source/D2Common/D2Common.h:6229
-static void R694() {
+static void R695() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MissileCalcContextStrc T;
     const char* const N = "D2MissileCalcContextStrc";
@@ -28277,10 +28291,10 @@ static void R694() {
     D2FFI_F(nMissileId);
     D2FFI_F(nMissileLevel);
 }
-static d2_lua_ffi_dump::Add s_tR694(&R694);
+static d2_lua_ffi_dump::Add s_tR695(&R695);
 
 // D2MissileCltCollideCtxStrc: Source/D2Client/Unit/Missile.h:58
-static void R695() {
+static void R696() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MissileCltCollideCtxStrc T;
     const char* const N = "D2MissileCltCollideCtxStrc";
@@ -28290,10 +28304,10 @@ static void R695() {
     D2FFI_F(pOwner);
     D2FFI_F(pMissileTxt);
 }
-static d2_lua_ffi_dump::Add s_tR695(&R695);
+static d2_lua_ffi_dump::Add s_tR696(&R696);
 
 // D2MissileDamageDataStrc: Source/D2Common/D2MissileDamageDataStrc.h:20
-static void R696() {
+static void R697() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MissileDamageDataStrc T;
     const char* const N = "D2MissileDamageDataStrc";
@@ -28331,10 +28345,10 @@ static void R696() {
     D2FFI_F(nDamageTargetAC);
     D2FFI_F(nDamagePercent);
 }
-static d2_lua_ffi_dump::Add s_tR696(&R696);
+static d2_lua_ffi_dump::Add s_tR697(&R697);
 
 // D2MissileRandCalcStrc: Source/D2Common/Units/Missile.h:48
-static void R697() {
+static void R698() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MissileRandCalcStrc T;
     const char* const N = "D2MissileRandCalcStrc";
@@ -28351,10 +28365,10 @@ static void R697() {
     D2FFI_F(pSeed);
     D2FFI_S(D2SeedStrc);
 }
-static d2_lua_ffi_dump::Add s_tR697(&R697);
+static d2_lua_ffi_dump::Add s_tR698(&R698);
 
 // D2MissileSrvCollideCtxStrc: Source/D2Game/Missiles/MissilesMode/SrvDoFunc.h:24
-static void R698() {
+static void R699() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MissileSrvCollideCtxStrc T;
     const char* const N = "D2MissileSrvCollideCtxStrc";
@@ -28365,10 +28379,10 @@ static void R698() {
     D2FFI_F(pOwner);
     D2FFI_F(pMissileTxt);
 }
-static d2_lua_ffi_dump::Add s_tR698(&R698);
+static d2_lua_ffi_dump::Add s_tR699(&R699);
 
 // D2MissileSrvDoFuncData: Source/D2Client/D2Client.h:2296
-static void R699() {
+static void R700() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MissileSrvDoFuncData T;
     const char* const N = "D2MissileSrvDoFuncData";
@@ -28377,10 +28391,10 @@ static void R699() {
     D2FFI_F(pFunction);
     D2FFI_F(nFlags);
 }
-static d2_lua_ffi_dump::Add s_tR699(&R699);
+static d2_lua_ffi_dump::Add s_tR700(&R700);
 
 // D2MissileStreamStrc: Source/D2Common/D2Common.h:6238
-static void R700() {
+static void R701() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MissileStreamStrc T;
     const char* const N = "D2MissileStreamStrc";
@@ -28389,10 +28403,10 @@ static void R700() {
     D2FFI_F(pStream);
     D2FFI_F(nStreamSize);
 }
-static d2_lua_ffi_dump::Add s_tR700(&R700);
+static d2_lua_ffi_dump::Add s_tR701(&R701);
 
 // D2MissilesTxt: Source/D2Common/D2Common.h:6245
-static void R701() {
+static void R702() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MissilesTxt T;
     const char* const N = "D2MissilesTxt";
@@ -28566,10 +28580,10 @@ static void R701() {
     D2FFI_F(LocalBlood);
     D2FFI_F(field_0x1a3);
 }
-static d2_lua_ffi_dump::Add s_tR701(&R701);
+static d2_lua_ffi_dump::Add s_tR702(&R702);
 
 // D2ModeChangeStrc: Source/D2Game/D2Game.h:768
-static void R702() {
+static void R703() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ModeChangeStrc T;
     const char* const N = "D2ModeChangeStrc";
@@ -28588,10 +28602,10 @@ static void R702() {
     D2FFI_F(nMonType2);
     D2FFI_S(eD2MonsterAnimMode);
 }
-static d2_lua_ffi_dump::Add s_tR702(&R702);
+static d2_lua_ffi_dump::Add s_tR703(&R703);
 
 // D2MonAiTxt: Source/D2Common/D2Common.h:6421
-static void R703() {
+static void R704() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonAiTxt T;
     const char* const N = "D2MonAiTxt";
@@ -28599,10 +28613,10 @@ static void R703() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(AI);
 }
-static d2_lua_ffi_dump::Add s_tR703(&R703);
+static d2_lua_ffi_dump::Add s_tR704(&R704);
 
 // D2MonCofComponentTableStrc: Source/D2Client/Engine/GfxUtil.h:64
-static void R704() {
+static void R705() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonCofComponentTableStrc T;
     const char* const N = "D2MonCofComponentTableStrc";
@@ -28613,10 +28627,10 @@ static void R704() {
     D2FFI_F(nRows);
     D2FFI_F(aRows);
 }
-static d2_lua_ffi_dump::Add s_tR704(&R704);
+static d2_lua_ffi_dump::Add s_tR705(&R705);
 
 // D2MonEquipEntryStrc: Source/D2Game/Monster/Monster.h:29
-static void R705() {
+static void R706() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonEquipEntryStrc T;
     const char* const N = "D2MonEquipEntryStrc";
@@ -28628,10 +28642,10 @@ static void R705() {
     D2FFI_F(_pad06);
     D2FFI_F(_pad07);
 }
-static d2_lua_ffi_dump::Add s_tR705(&R705);
+static d2_lua_ffi_dump::Add s_tR706(&R706);
 
 // D2MonEquipTxt: Source/D2Common/D2Common.h:6429
-static void R706() {
+static void R707() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonEquipTxt T;
     const char* const N = "D2MonEquipTxt";
@@ -28649,10 +28663,10 @@ static void R706() {
     D2FFI_F(field_0x1a);
     D2FFI_F(field_0x1b);
 }
-static d2_lua_ffi_dump::Add s_tR706(&R706);
+static d2_lua_ffi_dump::Add s_tR707(&R707);
 
 // D2MonItemPercentTxt: Source/D2Common/D2Common.h:6445
-static void R707() {
+static void R708() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonItemPercentTxt T;
     const char* const N = "D2MonItemPercentTxt";
@@ -28663,10 +28677,10 @@ static void R707() {
     D2FFI_F(TreasureClassPercent);
     D2FFI_F(ComponentPercent);
 }
-static d2_lua_ffi_dump::Add s_tR707(&R707);
+static d2_lua_ffi_dump::Add s_tR708(&R708);
 
 // D2MonLvlTxt: Source/D2Common/D2Common.h:6456
-static void R708() {
+static void R709() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonLvlTxt T;
     const char* const N = "D2MonLvlTxt";
@@ -28683,10 +28697,10 @@ static void R708() {
     D2FFI_F(XP);
     D2FFI_F(L_XP);
 }
-static d2_lua_ffi_dump::Add s_tR708(&R708);
+static d2_lua_ffi_dump::Add s_tR709(&R709);
 
 // D2MonModeTableRowStrc: Source/D2Game/D2Game.h:784
-static void R709() {
+static void R710() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonModeTableRowStrc T;
     const char* const N = "D2MonModeTableRowStrc";
@@ -28698,10 +28712,10 @@ static void R709() {
     D2FFI_F(bScheduleEvents);
     D2FFI_S(BOOL);
 }
-static d2_lua_ffi_dump::Add s_tR709(&R709);
+static d2_lua_ffi_dump::Add s_tR710(&R710);
 
 // D2MonModeTxt: Source/D2Client/D2Client.h:2303
-static void R710() {
+static void R711() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonModeTxt T;
     const char* const N = "D2MonModeTxt";
@@ -28726,10 +28740,10 @@ static void R710() {
     D2FFI_F(SQ_Dir);
     D2FFI_F(RN_Dir);
 }
-static d2_lua_ffi_dump::Add s_tR710(&R710);
+static d2_lua_ffi_dump::Add s_tR711(&R711);
 
 // D2MonModeTxtSmall: Source/D2Common/D2Common.h:6471
-static void R711() {
+static void R712() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonModeTxtSmall T;
     const char* const N = "D2MonModeTxtSmall";
@@ -28737,10 +28751,10 @@ static void R711() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(code);
 }
-static d2_lua_ffi_dump::Add s_tR711(&R711);
+static d2_lua_ffi_dump::Add s_tR712(&R712);
 
 // D2MonMsgAnimModeStrc: Source/D2Client/D2Client.h:2326
-static void R712() {
+static void R713() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonMsgAnimModeStrc T;
     const char* const N = "D2MonMsgAnimModeStrc";
@@ -28750,10 +28764,10 @@ static void R712() {
     D2FFI_F(bCheckMoveFlag);
     D2FFI_S(eD2MonsterAnimMode);
 }
-static d2_lua_ffi_dump::Add s_tR712(&R712);
+static d2_lua_ffi_dump::Add s_tR713(&R713);
 
 // D2MonPlaceTxt: Source/D2Common/D2Common.h:6477
-static void R713() {
+static void R714() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonPlaceTxt T;
     const char* const N = "D2MonPlaceTxt";
@@ -28761,10 +28775,10 @@ static void R713() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(code);
 }
-static d2_lua_ffi_dump::Add s_tR713(&R713);
+static d2_lua_ffi_dump::Add s_tR714(&R714);
 
 // D2MonPresetTxt: Source/D2Common/D2Common.h:6485
-static void R714() {
+static void R715() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonPresetTxt T;
     const char* const N = "D2MonPresetTxt";
@@ -28774,10 +28788,10 @@ static void R714() {
     D2FFI_F(nType);
     D2FFI_F(wPlace);
 }
-static d2_lua_ffi_dump::Add s_tR714(&R714);
+static d2_lua_ffi_dump::Add s_tR715(&R715);
 
 // D2MonPresetTxtPlace: Source/D2Common/D2Common.h:6495
-static void R715() {
+static void R716() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonPresetTxtPlace T;
     const char* const N = "D2MonPresetTxtPlace";
@@ -28788,10 +28802,10 @@ static void R715() {
     D2FFI_F(field_0x2);
     D2FFI_F(field_0x3);
 }
-static d2_lua_ffi_dump::Add s_tR715(&R715);
+static d2_lua_ffi_dump::Add s_tR716(&R716);
 
 // D2MonPropTxt: Source/D2Common/D2Common.h:6514
-static void R716() {
+static void R717() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonPropTxt T;
     const char* const N = "D2MonPropTxt";
@@ -28804,10 +28818,10 @@ static void R716() {
     D2FFI_F(field_0x137);
     D2FFI_S(D2MonPropTxtEntry);
 }
-static d2_lua_ffi_dump::Add s_tR716(&R716);
+static d2_lua_ffi_dump::Add s_tR717(&R717);
 
 // D2MonPropTxtEntry: Source/D2Common/D2Common.h:6505
-static void R717() {
+static void R718() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonPropTxtEntry T;
     const char* const N = "D2MonPropTxtEntry";
@@ -28818,10 +28832,10 @@ static void R717() {
     D2FFI_F(min);
     D2FFI_F(max);
 }
-static d2_lua_ffi_dump::Add s_tR717(&R717);
+static d2_lua_ffi_dump::Add s_tR718(&R718);
 
 // D2MonSeqMonsterTbls: Source/D2Common/D2Common.h:6524
-static void R718() {
+static void R719() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonSeqMonsterTbls T;
     const char* const N = "D2MonSeqMonsterTbls";
@@ -28831,10 +28845,10 @@ static void R718() {
     D2FFI_F(nCounter1);
     D2FFI_F(nCounter2);
 }
-static d2_lua_ffi_dump::Add s_tR718(&R718);
+static d2_lua_ffi_dump::Add s_tR719(&R719);
 
 // D2MonSeqTxt: Source/D2Common/D2Common.h:6532
-static void R719() {
+static void R720() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonSeqTxt T;
     const char* const N = "D2MonSeqTxt";
@@ -28846,10 +28860,10 @@ static void R719() {
     D2FFI_F(dir);
     D2FFI_F(event);
 }
-static d2_lua_ffi_dump::Add s_tR719(&R719);
+static d2_lua_ffi_dump::Add s_tR720(&R720);
 
 // D2MonSoundsTxt: Source/D2Common/D2Common.h:6542
-static void R720() {
+static void R721() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonSoundsTxt T;
     const char* const N = "D2MonSoundsTxt";
@@ -28897,10 +28911,10 @@ static void R720() {
     D2FFI_F(pad0x8E);
     D2FFI_F(CvtSk3);
 }
-static d2_lua_ffi_dump::Add s_tR720(&R720);
+static d2_lua_ffi_dump::Add s_tR721(&R721);
 
 // D2MonStatAnimEntryStrc: Source/globals/globals.h:814
-static void R721() {
+static void R722() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonStatAnimEntryStrc T;
     const char* const N = "D2MonStatAnimEntryStrc";
@@ -28909,10 +28923,10 @@ static void R721() {
     D2FFI_F(dwFlags);
     D2FFI_F(dwValidFlags);
 }
-static d2_lua_ffi_dump::Add s_tR721(&R721);
+static d2_lua_ffi_dump::Add s_tR722(&R722);
 
 // D2MonStats2Txt: Source/D2Client/D2Client.h:2333
-static void R722() {
+static void R723() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonStats2Txt T;
     const char* const N = "D2MonStats2Txt";
@@ -29002,10 +29016,10 @@ static void R722() {
     D2FFI_F(field_0x132);
     D2FFI_F(field_0x133);
 }
-static d2_lua_ffi_dump::Add s_tR722(&R722);
+static d2_lua_ffi_dump::Add s_tR723(&R723);
 
 // D2MonStatsExTxtSlot: Source/D2Game/Monster/Monster.h:44
-static void R723() {
+static void R724() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonStatsExTxtSlot T;
     const char* const N = "D2MonStatsExTxtSlot";
@@ -29014,10 +29028,10 @@ static void R723() {
     D2FFI_F(pMonPropTxt);
     D2FFI_F(pMonStats2Txt);
 }
-static d2_lua_ffi_dump::Add s_tR723(&R723);
+static d2_lua_ffi_dump::Add s_tR724(&R724);
 
 // D2MonStatsInitStrc: Source/D2Client/D2Client.h:2426
-static void R724() {
+static void R725() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonStatsInitStrc T;
     const char* const N = "D2MonStatsInitStrc";
@@ -29038,10 +29052,10 @@ static void R724() {
     D2FFI_F(nElMaxD);
     D2FFI_F(nElDur);
 }
-static d2_lua_ffi_dump::Add s_tR724(&R724);
+static d2_lua_ffi_dump::Add s_tR725(&R725);
 
 // D2MonStatsTxt: Source/D2Common/D2Common.h:6599
-static void R725() {
+static void R726() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonStatsTxt T;
     const char* const N = "D2MonStatsTxt";
@@ -29181,10 +29195,10 @@ static void R725() {
     D2FFI_F(SplClientEnd);
     D2FFI_S(D2MonStatsTxtTC);
 }
-static d2_lua_ffi_dump::Add s_tR725(&R725);
+static d2_lua_ffi_dump::Add s_tR726(&R726);
 
 // D2MonStatsTxtTC: Source/D2Common/D2Common.h:6588
-static void R726() {
+static void R727() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonStatsTxtTC T;
     const char* const N = "D2MonStatsTxtTC";
@@ -29195,10 +29209,10 @@ static void R726() {
     D2FFI_F(TreasureClass3);
     D2FFI_F(TreasureClass4);
 }
-static d2_lua_ffi_dump::Add s_tR726(&R726);
+static d2_lua_ffi_dump::Add s_tR727(&R727);
 
 // D2MonTypeTxt: Source/D2Common/D2Common.h:6741
-static void R727() {
+static void R728() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonTypeTxt T;
     const char* const N = "D2MonTypeTxt";
@@ -29211,10 +29225,10 @@ static void R727() {
     D2FFI_F(strsing);
     D2FFI_F(strplur);
 }
-static d2_lua_ffi_dump::Add s_tR727(&R727);
+static d2_lua_ffi_dump::Add s_tR728(&R728);
 
 // D2MonUModTxt: Source/D2Common/D2Common.h:6752
-static void R728() {
+static void R729() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonUModTxt T;
     const char* const N = "D2MonUModTxt";
@@ -29236,10 +29250,10 @@ static void R728() {
     D2FFI_F(field_0x1b);
     D2FFI_F(constants);
 }
-static d2_lua_ffi_dump::Add s_tR728(&R728);
+static d2_lua_ffi_dump::Add s_tR729(&R729);
 
 // D2MonsterAiCmdStrc: Source/D2Game/D2Game.h:793
-static void R729() {
+static void R730() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterAiCmdStrc T;
     const char* const N = "D2MonsterAiCmdStrc";
@@ -29249,10 +29263,10 @@ static void R729() {
     D2FFI_F(pPrev);
     D2FFI_F(nCmdArg);
 }
-static d2_lua_ffi_dump::Add s_tR729(&R729);
+static d2_lua_ffi_dump::Add s_tR730(&R730);
 
 // D2MonsterAiGeneralOrClientFlagsUnion: Source/D2Common/Unit.h:176
-static void R730() {
+static void R731() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterAiGeneralOrClientFlagsUnion T;
     const char* const N = "D2MonsterAiGeneralOrClientFlagsUnion";
@@ -29261,10 +29275,10 @@ static void R730() {
     D2FFI_F(pAiGeneral);
     D2FFI_F(wClientFlags);
 }
-static d2_lua_ffi_dump::Add s_tR730(&R730);
+static d2_lua_ffi_dump::Add s_tR731(&R731);
 
 // D2MonsterAiParameterStruct: Source/D2Game/D2Game.h:801
-static void R731() {
+static void R732() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterAiParameterStruct T;
     const char* const N = "D2MonsterAiParameterStruct";
@@ -29281,10 +29295,10 @@ static void R731() {
     D2FFI_F(nMinionCount);
     D2FFI_F(pResurrectTarget);
 }
-static d2_lua_ffi_dump::Add s_tR731(&R731);
+static d2_lua_ffi_dump::Add s_tR732(&R732);
 
 // D2MonsterAiSelectTarget: Source/D2Client/Unit/Monster.h:195
-static void R732() {
+static void R733() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterAiSelectTarget T;
     const char* const N = "D2MonsterAiSelectTarget";
@@ -29296,10 +29310,10 @@ static void R732() {
     D2FFI_F(pTarget);
     D2FFI_F(nCount);
 }
-static d2_lua_ffi_dump::Add s_tR732(&R732);
+static d2_lua_ffi_dump::Add s_tR733(&R733);
 
 // D2MonsterAiStrc: Source/D2Game/D2Game.h:816
-static void R733() {
+static void R734() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterAiStrc T;
     const char* const N = "D2MonsterAiStrc";
@@ -29307,10 +29321,10 @@ static void R733() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(pAiSub);
 }
-static d2_lua_ffi_dump::Add s_tR733(&R733);
+static d2_lua_ffi_dump::Add s_tR734(&R734);
 
 // D2MonsterAiSubStrc: Source/D2Game/D2Game.h:822
-static void R734() {
+static void R735() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterAiSubStrc T;
     const char* const N = "D2MonsterAiSubStrc";
@@ -29320,10 +29334,10 @@ static void R734() {
     D2FFI_F(nState);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR734(&R734);
+static d2_lua_ffi_dump::Add s_tR735(&R735);
 
 // D2MonsterAnimModeFlagsStrc: Source/D2Client/D2Client.h:2445
-static void R735() {
+static void R736() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterAnimModeFlagsStrc T;
     const char* const N = "D2MonsterAnimModeFlagsStrc";
@@ -29333,10 +29347,10 @@ static void R735() {
     D2FFI_F(nAltFlags);
     D2FFI_F(bHasMonStats);
 }
-static d2_lua_ffi_dump::Add s_tR735(&R735);
+static d2_lua_ffi_dump::Add s_tR736(&R736);
 
 // D2MonsterCastPetHeadStrc: Source/D2Game/Skills/SkillNec.h:54
-static void R736() {
+static void R737() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterCastPetHeadStrc T;
     const char* const N = "D2MonsterCastPetHeadStrc";
@@ -29352,10 +29366,10 @@ static void R736() {
     D2FFI_F(nType);
     D2FFI_F(nSkillCalc);
 }
-static d2_lua_ffi_dump::Add s_tR736(&R736);
+static d2_lua_ffi_dump::Add s_tR737(&R737);
 
 // D2MonsterCastPetStrc: Source/D2Game/D2Game.h:830
-static void R737() {
+static void R738() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterCastPetStrc T;
     const char* const N = "D2MonsterCastPetStrc";
@@ -29371,10 +29385,10 @@ static void R737() {
     D2FFI_F(nType);
     D2FFI_F(nSkillCalc);
 }
-static d2_lua_ffi_dump::Add s_tR737(&R737);
+static d2_lua_ffi_dump::Add s_tR738(&R738);
 
 // D2MonsterCofStatusEntryStrc: Source/D2Client/D2Client.h:2453
-static void R738() {
+static void R739() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterCofStatusEntryStrc T;
     const char* const N = "D2MonsterCofStatusEntryStrc";
@@ -29383,10 +29397,10 @@ static void R738() {
     D2FFI_F(nModeLoadStatus);
     D2FFI_F(nModePrecacheStatus);
 }
-static d2_lua_ffi_dump::Add s_tR738(&R738);
+static d2_lua_ffi_dump::Add s_tR739(&R739);
 
 // D2MonsterData0x2c: Source/D2Client/Unit/Monster.h:222
-static void R739() {
+static void R740() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterData0x2c T;
     const char* const N = "D2MonsterData0x2c";
@@ -29395,10 +29409,10 @@ static void R739() {
     D2FFI_F(pMonsterName);
     D2FFI_F(pAiParam);
 }
-static d2_lua_ffi_dump::Add s_tR739(&R739);
+static d2_lua_ffi_dump::Add s_tR740(&R740);
 
 // D2MonsterDataComponents: Source/D2Client/Unit/Monster.h:231
-static void R740() {
+static void R741() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterDataComponents T;
     const char* const N = "D2MonsterDataComponents";
@@ -29421,10 +29435,10 @@ static void R740() {
     D2FFI_F(S7);
     D2FFI_F(S8);
 }
-static d2_lua_ffi_dump::Add s_tR740(&R740);
+static d2_lua_ffi_dump::Add s_tR741(&R741);
 
 // D2MonsterDataMinionList: Source/D2Game/Ai/AiGeneral.h:33
-static void R741() {
+static void R742() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterDataMinionList T;
     const char* const N = "D2MonsterDataMinionList";
@@ -29433,10 +29447,10 @@ static void R741() {
     D2FFI_F(nMinionGUID);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR741(&R741);
+static d2_lua_ffi_dump::Add s_tR742(&R742);
 
 // D2MonsterEquipEntryStrc: Source/D2Client/D2Client.h:2460
-static void R742() {
+static void R743() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterEquipEntryStrc T;
     const char* const N = "D2MonsterEquipEntryStrc";
@@ -29445,10 +29459,10 @@ static void R742() {
     D2FFI_F(szItemCode);
     D2FFI_F(dwBodyLocAndFlag);
 }
-static d2_lua_ffi_dump::Add s_tR742(&R742);
+static d2_lua_ffi_dump::Add s_tR743(&R743);
 
 // D2MonsterForEachStruct: Source/D2Client/D2Client.h:2467
-static void R743() {
+static void R744() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterForEachStruct T;
     const char* const N = "D2MonsterForEachStruct";
@@ -29457,10 +29471,10 @@ static void R743() {
     D2FFI_F(value);
     D2FFI_F(pCallBack);
 }
-static d2_lua_ffi_dump::Add s_tR743(&R743);
+static d2_lua_ffi_dump::Add s_tR744(&R744);
 
 // D2MonsterLevelDataStrc: Source/D2Game/Monster/Monster.h:53
-static void R744() {
+static void R745() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterLevelDataStrc T;
     const char* const N = "D2MonsterLevelDataStrc";
@@ -29472,10 +29486,10 @@ static void R744() {
     D2FFI_F(nDifficulty);
     D2FFI_F(nPlayerMultiplyer3);
 }
-static d2_lua_ffi_dump::Add s_tR744(&R744);
+static d2_lua_ffi_dump::Add s_tR745(&R745);
 
 // D2MonsterModeStrc: Source/D2Client/Unit/Monster.h:268
-static void R745() {
+static void R746() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterModeStrc T;
     const char* const N = "D2MonsterModeStrc";
@@ -29494,10 +29508,10 @@ static void R745() {
     D2FFI_F(field_0x22);
     D2FFI_F(field_0x23);
 }
-static d2_lua_ffi_dump::Add s_tR745(&R745);
+static d2_lua_ffi_dump::Add s_tR746(&R746);
 
 // D2MonsterNameStrc: Source/D2Client/D2Client.h:2474
-static void R746() {
+static void R747() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterNameStrc T;
     const char* const N = "D2MonsterNameStrc";
@@ -29505,10 +29519,10 @@ static void R746() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(wszMonsterName);
 }
-static d2_lua_ffi_dump::Add s_tR746(&R746);
+static d2_lua_ffi_dump::Add s_tR747(&R747);
 
 // D2MonsterPalShiftSlotStrc: Source/D2Client/D2Client.h:2480
-static void R747() {
+static void R748() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterPalShiftSlotStrc T;
     const char* const N = "D2MonsterPalShiftSlotStrc";
@@ -29517,10 +29531,10 @@ static void R747() {
     D2FFI_F(nMonsterId);
     D2FFI_F(pPalShift);
 }
-static d2_lua_ffi_dump::Add s_tR747(&R747);
+static d2_lua_ffi_dump::Add s_tR748(&R748);
 
 // D2MonsterPathParamOrNameUnion: Source/D2Common/Unit.h:166
-static void R748() {
+static void R749() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterPathParamOrNameUnion T;
     const char* const N = "D2MonsterPathParamOrNameUnion";
@@ -29529,10 +29543,10 @@ static void R748() {
     D2FFI_F(wszMonsterName);
     D2FFI_F(pPathParam);
 }
-static d2_lua_ffi_dump::Add s_tR748(&R748);
+static d2_lua_ffi_dump::Add s_tR749(&R749);
 
 // D2MonsterPathParamStrc: Source/D2Game/D2Game.h:860
-static void R749() {
+static void R750() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterPathParamStrc T;
     const char* const N = "D2MonsterPathParamStrc";
@@ -29554,10 +29568,10 @@ static void R749() {
     D2FFI_F(field_0x22);
     D2FFI_F(field_0x23);
 }
-static d2_lua_ffi_dump::Add s_tR749(&R749);
+static d2_lua_ffi_dump::Add s_tR750(&R750);
 
 // D2MonsterRegionFieldStrc: Source/D2Game/D2Game.h:886
-static void R750() {
+static void R751() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterRegionFieldStrc T;
     const char* const N = "D2MonsterRegionFieldStrc";
@@ -29569,10 +29583,10 @@ static void R750() {
     D2FFI_F(aArray);
     D2FFI_S(D2MonsterRegionFieldSubStrc);
 }
-static d2_lua_ffi_dump::Add s_tR750(&R750);
+static d2_lua_ffi_dump::Add s_tR751(&R751);
 
 // D2MonsterRegionFieldSubStrc: Source/D2Game/D2Game.h:880
-static void R751() {
+static void R752() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterRegionFieldSubStrc T;
     const char* const N = "D2MonsterRegionFieldSubStrc";
@@ -29580,10 +29594,10 @@ static void R751() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(aComponentVariants);
 }
-static d2_lua_ffi_dump::Add s_tR751(&R751);
+static d2_lua_ffi_dump::Add s_tR752(&R752);
 
 // D2MonsterRegionStrc: Source/D2Client/D2Client.h:2487
-static void R752() {
+static void R753() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterRegionStrc T;
     const char* const N = "D2MonsterRegionStrc";
@@ -29619,10 +29633,10 @@ static void R752() {
     D2FFI_S(D2MonsterRegionFieldStrc);
     D2FFI_S(eD2LevelId);
 }
-static d2_lua_ffi_dump::Add s_tR752(&R752);
+static d2_lua_ffi_dump::Add s_tR753(&R753);
 
 // D2MonsterUModHandlerRowStrc: Source/D2Client/D2Client.h:2519
-static void R753() {
+static void R754() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2MonsterUModHandlerRowStrc T;
     const char* const N = "D2MonsterUModHandlerRowStrc";
@@ -29635,10 +29649,10 @@ static void R753() {
     D2FFI_F(pfnDamaged);
     D2FFI_F(pfnMissile);
 }
-static d2_lua_ffi_dump::Add s_tR753(&R753);
+static d2_lua_ffi_dump::Add s_tR754(&R754);
 
 // D2NET_CLIENT_D2GS_ServerToClient: Source/D2Client/D2Client.h:2530
-static void R754() {
+static void R755() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NET_CLIENT_D2GS_ServerToClient T;
     const char* const N = "D2NET_CLIENT_D2GS_ServerToClient";
@@ -29648,10 +29662,10 @@ static void R754() {
     D2FFI_F(nExpectedSize);
     D2FFI_F(fpIncomingHandlerUnit);
 }
-static d2_lua_ffi_dump::Add s_tR754(&R754);
+static d2_lua_ffi_dump::Add s_tR755(&R755);
 
 // D2NET_SERVER_D2GS_ClientToServer: Source/globals/globals.h:824
-static void R755() {
+static void R756() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NET_SERVER_D2GS_ClientToServer T;
     const char* const N = "D2NET_SERVER_D2GS_ClientToServer";
@@ -29661,10 +29675,10 @@ static void R755() {
     D2FFI_F(field1_0x4);
     D2FFI_S(BOOL);
 }
-static d2_lua_ffi_dump::Add s_tR755(&R755);
+static d2_lua_ffi_dump::Add s_tR756(&R756);
 
 // D2NPCMessageStrc: Source/D2Game/D2Game.h:911
-static void R756() {
+static void R757() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NPCMessageStrc T;
     const char* const N = "D2NPCMessageStrc";
@@ -29675,10 +29689,10 @@ static void R756() {
     D2FFI_F(nPad);
     D2FFI_F(bMenu);
 }
-static d2_lua_ffi_dump::Add s_tR756(&R756);
+static d2_lua_ffi_dump::Add s_tR757(&R757);
 
 // D2NPCMessageTableStrc: Source/D2Game/D2Game.h:920
-static void R757() {
+static void R758() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NPCMessageTableStrc T;
     const char* const N = "D2NPCMessageTableStrc";
@@ -29688,10 +29702,10 @@ static void R757() {
     D2FFI_F(nMessagesCount);
     D2FFI_S(D2NPCMessageStrc);
 }
-static d2_lua_ffi_dump::Add s_tR757(&R757);
+static d2_lua_ffi_dump::Add s_tR758(&R758);
 
 // D2NPCSpeechStrc: Source/D2Client/D2Client.h:2597
-static void R758() {
+static void R759() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NPCSpeechStrc T;
     const char* const N = "D2NPCSpeechStrc";
@@ -29708,10 +29722,10 @@ static void R758() {
     D2FFI_F(bNoIntro);
     D2FFI_F(bGreeting);
 }
-static d2_lua_ffi_dump::Add s_tR758(&R758);
+static d2_lua_ffi_dump::Add s_tR759(&R759);
 
 // D2NecroSkillArgStrc: Source/D2Game/Skills/SkillNec.h:83
-static void R759() {
+static void R760() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NecroSkillArgStrc T;
     const char* const N = "D2NecroSkillArgStrc";
@@ -29733,10 +29747,10 @@ static void R759() {
     D2FFI_S(eD2States);
     D2FFI_S(eD2UnitStat);
 }
-static d2_lua_ffi_dump::Add s_tR759(&R759);
+static d2_lua_ffi_dump::Add s_tR760(&R760);
 
 // D2NetDataStrc: Source/Fog/D2QSSocketStrc.h:27
-static void R760() {
+static void R761() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NetDataStrc T;
     const char* const N = "D2NetDataStrc";
@@ -29757,10 +29771,10 @@ static void R760() {
     D2FFI_S(HANDLE);
     D2FFI_S(SOCKET);
 }
-static d2_lua_ffi_dump::Add s_tR760(&R760);
+static d2_lua_ffi_dump::Add s_tR761(&R761);
 
 // D2NodeUnkownStrc: Source/D2Game/D2Game.h:895
-static void R761() {
+static void R762() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NodeUnkownStrc T;
     const char* const N = "D2NodeUnkownStrc";
@@ -29769,10 +29783,10 @@ static void R761() {
     D2FFI_F(field0_0x0);
     D2FFI_F(field1_0x4);
 }
-static d2_lua_ffi_dump::Add s_tR761(&R761);
+static d2_lua_ffi_dump::Add s_tR762(&R762);
 
 // D2NpcCashTabStrc: Source/D2Client/D2Client.h:2538
-static void R762() {
+static void R763() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcCashTabStrc T;
     const char* const N = "D2NpcCashTabStrc";
@@ -29791,10 +29805,10 @@ static void R762() {
     D2FFI_F(nHitTestState);
     D2FFI_F(bVisible);
 }
-static d2_lua_ffi_dump::Add s_tR762(&R762);
+static d2_lua_ffi_dump::Add s_tR763(&R763);
 
 // D2NpcControlInitStrc: Source/globals/globals.h:832
-static void R763() {
+static void R764() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcControlInitStrc T;
     const char* const N = "D2NpcControlInitStrc";
@@ -29806,10 +29820,10 @@ static void R763() {
     D2FFI_F(nName);
     D2FFI_F(nPad);
 }
-static d2_lua_ffi_dump::Add s_tR763(&R763);
+static d2_lua_ffi_dump::Add s_tR764(&R764);
 
 // D2NpcGreetingSoundsStrc: Source/D2Client/D2Client.h:2555
-static void R764() {
+static void R765() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcGreetingSoundsStrc T;
     const char* const N = "D2NpcGreetingSoundsStrc";
@@ -29822,10 +29836,10 @@ static void R764() {
     D2FFI_F(nLastSoundId);
     D2FFI_F(nLastRecordingIdx);
 }
-static d2_lua_ffi_dump::Add s_tR764(&R764);
+static d2_lua_ffi_dump::Add s_tR765(&R765);
 
 // D2NpcItemTablesStrc: Source/D2Game/D2Game.h:902
-static void R765() {
+static void R766() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcItemTablesStrc T;
     const char* const N = "D2NpcItemTablesStrc";
@@ -29836,10 +29850,10 @@ static void R765() {
     D2FFI_F(pQuestItems);
     D2FFI_F(nQuestCount);
 }
-static d2_lua_ffi_dump::Add s_tR765(&R765);
+static d2_lua_ffi_dump::Add s_tR766(&R766);
 
 // D2NpcMenuOptions: Source/D2Client/D2Client.h:2566
-static void R766() {
+static void R767() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcMenuOptions T;
     const char* const N = "D2NpcMenuOptions";
@@ -29852,10 +29866,10 @@ static void R766() {
     D2FFI_F(bEnabled);
     D2FFI_S(D2NpcMenuOptionFunc);
 }
-static d2_lua_ffi_dump::Add s_tR766(&R766);
+static d2_lua_ffi_dump::Add s_tR767(&R767);
 
 // D2NpcMenuStateStrc: Source/D2Client/UI/npcmenu.data.h:69
-static void R767() {
+static void R768() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcMenuStateStrc T;
     const char* const N = "D2NpcMenuStateStrc";
@@ -29918,10 +29932,10 @@ static void R767() {
     D2FFI_S(ListBoxWrapper);
     D2FFI_S(eD2NpcUiState);
 }
-static d2_lua_ffi_dump::Add s_tR767(&R767);
+static d2_lua_ffi_dump::Add s_tR768(&R768);
 
 // D2NpcPlayerInteractionStrc: Source/D2Game/D2Game.h:927
-static void R768() {
+static void R769() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcPlayerInteractionStrc T;
     const char* const N = "D2NpcPlayerInteractionStrc";
@@ -29931,10 +29945,10 @@ static void R768() {
     D2FFI_F(bGambling);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR768(&R768);
+static d2_lua_ffi_dump::Add s_tR769(&R769);
 
 // D2NpcProxyInventoryStrc: Source/D2Game/D2Game.h:935
-static void R769() {
+static void R770() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcProxyInventoryStrc T;
     const char* const N = "D2NpcProxyInventoryStrc";
@@ -29944,10 +29958,10 @@ static void R769() {
     D2FFI_F(nPlayerGUID);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR769(&R769);
+static d2_lua_ffi_dump::Add s_tR770(&R770);
 
 // D2NpcQuestCallbackEntry: Source/D2Client/D2Client.h:2576
-static void R770() {
+static void R771() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcQuestCallbackEntry T;
     const char* const N = "D2NpcQuestCallbackEntry";
@@ -29959,10 +29973,10 @@ static void R770() {
     D2FFI_F(bCheckState);
     D2FFI_F(pfnCallback);
 }
-static d2_lua_ffi_dump::Add s_tR770(&R770);
+static d2_lua_ffi_dump::Add s_tR771(&R771);
 
 // D2NpcShopButtonStrc: Source/D2Client/D2Client.h:2586
-static void R771() {
+static void R772() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcShopButtonStrc T;
     const char* const N = "D2NpcShopButtonStrc";
@@ -29975,10 +29989,10 @@ static void R771() {
     D2FFI_F(wCurrentSelection);
     D2FFI_F(nIconId);
 }
-static d2_lua_ffi_dump::Add s_tR771(&R771);
+static d2_lua_ffi_dump::Add s_tR772(&R772);
 
 // D2NpcShopTabStrc: Source/globals/globals.h:845
-static void R772() {
+static void R773() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcShopTabStrc T;
     const char* const N = "D2NpcShopTabStrc";
@@ -29990,10 +30004,10 @@ static void R772() {
     D2FFI_F(nSelected);
     D2FFI_F(nHasItems);
 }
-static d2_lua_ffi_dump::Add s_tR772(&R772);
+static d2_lua_ffi_dump::Add s_tR773(&R773);
 
 // D2NpcTradeItemStrc: Source/D2Game/D2Game.h:943
-static void R773() {
+static void R774() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcTradeItemStrc T;
     const char* const N = "D2NpcTradeItemStrc";
@@ -30009,10 +30023,10 @@ static void R773() {
     D2FFI_F(field_0xa);
     D2FFI_F(field_0xb);
 }
-static d2_lua_ffi_dump::Add s_tR773(&R773);
+static d2_lua_ffi_dump::Add s_tR774(&R774);
 
 // D2NpcTradeStateStrc: Source/D2Game/D2Game.h:369
-static void R774() {
+static void R775() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcTradeStateStrc T;
     const char* const N = "D2NpcTradeStateStrc";
@@ -30032,10 +30046,10 @@ static void R774() {
     D2FFI_F(pTradeList2);
     D2FFI_F(nTradeList2);
 }
-static d2_lua_ffi_dump::Add s_tR774(&R774);
+static d2_lua_ffi_dump::Add s_tR775(&R775);
 
 // D2NpcTxt: Source/D2Common/D2Common.h:6772
-static void R775() {
+static void R776() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2NpcTxt T;
     const char* const N = "D2NpcTxt";
@@ -30059,10 +30073,10 @@ static void R775() {
     D2FFI_F(questrepmultC);
     D2FFI_F(maxBuy);
 }
-static d2_lua_ffi_dump::Add s_tR775(&R775);
+static d2_lua_ffi_dump::Add s_tR776(&R776);
 
 // D2ObjGroupTxt: Source/D2Common/DataTbls/ObjectTbls.h:26
-static void R776() {
+static void R777() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjGroupTxt T;
     const char* const N = "D2ObjGroupTxt";
@@ -30075,10 +30089,10 @@ static void R776() {
     D2FFI_F(nWells);
     D2FFI_F(pad0x32);
 }
-static d2_lua_ffi_dump::Add s_tR776(&R776);
+static d2_lua_ffi_dump::Add s_tR777(&R777);
 
 // D2ObjModeFuncEntryStrc: Source/globals/globals.h:856
-static void R777() {
+static void R778() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjModeFuncEntryStrc T;
     const char* const N = "D2ObjModeFuncEntryStrc";
@@ -30088,10 +30102,10 @@ static void R777() {
     D2FFI_F(nSpriteThreshold);
     D2FFI_F(nModeFlags);
 }
-static d2_lua_ffi_dump::Add s_tR777(&R777);
+static d2_lua_ffi_dump::Add s_tR778(&R778);
 
 // D2ObjModeTxt: Source/D2Common/D2Common.h:6794
-static void R778() {
+static void R779() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjModeTxt T;
     const char* const N = "D2ObjModeTxt";
@@ -30116,10 +30130,10 @@ static void R778() {
     D2FFI_F(field_0x32);
     D2FFI_F(field_0x33);
 }
-static d2_lua_ffi_dump::Add s_tR778(&R778);
+static d2_lua_ffi_dump::Add s_tR779(&R779);
 
 // D2ObjTypeTxt: Source/D2Common/D2Common.h:6817
-static void R779() {
+static void R780() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjTypeTxt T;
     const char* const N = "D2ObjTypeTxt";
@@ -30144,10 +30158,10 @@ static void R779() {
     D2FFI_F(field_0x32);
     D2FFI_F(field_0x33);
 }
-static d2_lua_ffi_dump::Add s_tR779(&R779);
+static d2_lua_ffi_dump::Add s_tR780(&R780);
 
 // D2ObjectControlStrc: Source/D2Client/D2Client.h:2620
-static void R780() {
+static void R781() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjectControlStrc T;
     const char* const N = "D2ObjectControlStrc";
@@ -30161,10 +30175,10 @@ static void R780() {
     D2FFI_S(D2ObjectRngShrines);
     D2FFI_S(D2SeedStrc);
 }
-static d2_lua_ffi_dump::Add s_tR780(&R780);
+static d2_lua_ffi_dump::Add s_tR781(&R781);
 
 // D2ObjectControlSub0x1110: Source/D2Game/D2Game.h:957
-static void R781() {
+static void R782() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjectControlSub0x1110 T;
     const char* const N = "D2ObjectControlSub0x1110";
@@ -30175,10 +30189,10 @@ static void R781() {
     D2FFI_F(pPrev);
     D2FFI_S(POINT);
 }
-static d2_lua_ffi_dump::Add s_tR781(&R781);
+static d2_lua_ffi_dump::Add s_tR782(&R782);
 
 // D2ObjectControlSub0x1110Strc: Source/D2Client/Unit/Object.h:33
-static void R782() {
+static void R783() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjectControlSub0x1110Strc T;
     const char* const N = "D2ObjectControlSub0x1110Strc";
@@ -30189,10 +30203,10 @@ static void R782() {
     D2FFI_F(pPrev);
     D2FFI_S(D2CoordStrc);
 }
-static d2_lua_ffi_dump::Add s_tR782(&R782);
+static d2_lua_ffi_dump::Add s_tR783(&R783);
 
 // D2ObjectInitFnArg: Source/D2Game/D2Game.h:965
-static void R783() {
+static void R784() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjectInitFnArg T;
     const char* const N = "D2ObjectInitFnArg";
@@ -30206,10 +30220,10 @@ static void R783() {
     D2FFI_F(nX);
     D2FFI_F(nY);
 }
-static d2_lua_ffi_dump::Add s_tR783(&R783);
+static d2_lua_ffi_dump::Add s_tR784(&R784);
 
 // D2ObjectModeArg: Source/D2Game/D2Game.h:977
-static void R784() {
+static void R785() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjectModeArg T;
     const char* const N = "D2ObjectModeArg";
@@ -30218,10 +30232,10 @@ static void R784() {
     D2FFI_F(pGame);
     D2FFI_F(pVictim);
 }
-static d2_lua_ffi_dump::Add s_tR784(&R784);
+static d2_lua_ffi_dump::Add s_tR785(&R785);
 
 // D2ObjectOperateFnArg: Source/D2Game/D2Game.h:984
-static void R785() {
+static void R786() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjectOperateFnArg T;
     const char* const N = "D2ObjectOperateFnArg";
@@ -30233,10 +30247,10 @@ static void R785() {
     D2FFI_F(nObjectClassId);
     D2FFI_S(D2ObjectModeArg);
 }
-static d2_lua_ffi_dump::Add s_tR785(&R785);
+static d2_lua_ffi_dump::Add s_tR786(&R786);
 
 // D2ObjectPopulateEntryStrc: Source/D2Client/D2Client.h:2631
-static void R786() {
+static void R787() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjectPopulateEntryStrc T;
     const char* const N = "D2ObjectPopulateEntryStrc";
@@ -30245,10 +30259,10 @@ static void R786() {
     D2FFI_F(nEnabled);
     D2FFI_F(pfnPopulate);
 }
-static d2_lua_ffi_dump::Add s_tR786(&R786);
+static d2_lua_ffi_dump::Add s_tR787(&R787);
 
 // D2ObjectRngArray: Source/D2Client/Unit/Object.h:50
-static void R787() {
+static void R788() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjectRngArray T;
     const char* const N = "D2ObjectRngArray";
@@ -30256,10 +30270,10 @@ static void R787() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(field0_0x0);
 }
-static d2_lua_ffi_dump::Add s_tR787(&R787);
+static d2_lua_ffi_dump::Add s_tR788(&R788);
 
 // D2ObjectRngShrines: Source/D2Client/D2Client.h:2612
-static void R788() {
+static void R789() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjectRngShrines T;
     const char* const N = "D2ObjectRngShrines";
@@ -30268,10 +30282,10 @@ static void R788() {
     D2FFI_F(nShrinesCount);
     D2FFI_F(aShrinesRng);
 }
-static d2_lua_ffi_dump::Add s_tR788(&R788);
+static d2_lua_ffi_dump::Add s_tR789(&R789);
 
 // D2ObjectRngStrc: Source/D2Game/D2Game.h:993
-static void R789() {
+static void R790() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjectRngStrc T;
     const char* const N = "D2ObjectRngStrc";
@@ -30290,10 +30304,10 @@ static void R789() {
     D2FFI_F(aPoints1);
     D2FFI_S(POINT);
 }
-static d2_lua_ffi_dump::Add s_tR789(&R789);
+static d2_lua_ffi_dump::Add s_tR790(&R790);
 
 // D2ObjectSpawnOffsetGroupStrc: Source/D2Game/D2Game.h:1009
-static void R790() {
+static void R791() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjectSpawnOffsetGroupStrc T;
     const char* const N = "D2ObjectSpawnOffsetGroupStrc";
@@ -30302,10 +30316,10 @@ static void R790() {
     D2FFI_F(pOffsets);
     D2FFI_F(nCount);
 }
-static d2_lua_ffi_dump::Add s_tR790(&R790);
+static d2_lua_ffi_dump::Add s_tR791(&R791);
 
 // D2ObjectsTxt: Source/D2Common/DataTbls/ObjectTbls.h:56
-static void R791() {
+static void R792() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ObjectsTxt T;
     const char* const N = "D2ObjectsTxt";
@@ -30407,10 +30421,10 @@ static void R791() {
     D2FFI_F(AutoMap);
     D2FFI_S(eD2ObjectClientFn);
 }
-static d2_lua_ffi_dump::Add s_tR791(&R791);
+static d2_lua_ffi_dump::Add s_tR792(&R792);
 
 // D2OldSaveHeaderStrc: Source/D2Game/Player/PlayerSave.h:49
-static void R792() {
+static void R793() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2OldSaveHeaderStrc T;
     const char* const N = "D2OldSaveHeaderStrc";
@@ -30437,10 +30451,10 @@ static void R792() {
     D2FFI_F(byGuildInfoA);
     D2FFI_F(dwInitSeed);
 }
-static d2_lua_ffi_dump::Add s_tR792(&R792);
+static d2_lua_ffi_dump::Add s_tR793(&R793);
 
 // D2OnePacketClientStrc: Source/D2Net/D2Net.h:19
-static void R793() {
+static void R794() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2OnePacketClientStrc T;
     const char* const N = "D2OnePacketClientStrc";
@@ -30452,10 +30466,10 @@ static void R793() {
     D2FFI_F(pD2PacketClientNext);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR793(&R793);
+static d2_lua_ffi_dump::Add s_tR794(&R794);
 
 // D2OogErrorDataStrc: Source/D2Launch/Launcher.h:25
-static void R794() {
+static void R795() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2OogErrorDataStrc T;
     const char* const N = "D2OogErrorDataStrc";
@@ -30465,10 +30479,10 @@ static void R794() {
     D2FFI_F(pCustomData);
     D2FFI_S(eOogErrorCode);
 }
-static d2_lua_ffi_dump::Add s_tR794(&R794);
+static d2_lua_ffi_dump::Add s_tR795(&R795);
 
 // D2OverlayTxt: Source/D2Common/D2Common.h:6840
-static void R795() {
+static void R796() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2OverlayTxt T;
     const char* const N = "D2OverlayTxt";
@@ -30506,10 +30520,10 @@ static void R795() {
     D2FFI_F(field_0x82);
     D2FFI_F(field_0x83);
 }
-static d2_lua_ffi_dump::Add s_tR795(&R795);
+static d2_lua_ffi_dump::Add s_tR796(&R796);
 
 // D2Packet0x5aEventStructure: Source/D2Game/D2Game.h:1126
-static void R796() {
+static void R797() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2Packet0x5aEventStructure T;
     const char* const N = "D2Packet0x5aEventStructure";
@@ -30523,10 +30537,10 @@ static void R796() {
     D2FFI_F(szName1);
     D2FFI_F(szName2);
 }
-static d2_lua_ffi_dump::Add s_tR796(&R796);
+static d2_lua_ffi_dump::Add s_tR797(&R797);
 
 // D2PacketD2GS_SC_0xFF01: Source/D2Game/Game/Server.h:210
-static void R797() {
+static void R798() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PacketD2GS_SC_0xFF01 T;
     const char* const N = "D2PacketD2GS_SC_0xFF01";
@@ -30571,10 +30585,10 @@ static void R797() {
     D2FFI_F(nZeroed);
     D2FFI_S(D2PacketD2GS_SC_0xFFFD);
 }
-static d2_lua_ffi_dump::Add s_tR797(&R797);
+static d2_lua_ffi_dump::Add s_tR798(&R798);
 
 // D2PacketD2GS_SC_0xFFFD: Source/D2Game/Game/Server.h:87
-static void R798() {
+static void R799() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PacketD2GS_SC_0xFFFD T;
     const char* const N = "D2PacketD2GS_SC_0xFFFD";
@@ -30637,10 +30651,10 @@ static void R798() {
     D2FFI_F(field_0xbb);
     D2FFI_F(field_0xbc);
 }
-static d2_lua_ffi_dump::Add s_tR798(&R798);
+static d2_lua_ffi_dump::Add s_tR799(&R799);
 
 // D2PacketListStrc: Source/D2Game/D2Game.h:1138
-static void R799() {
+static void R800() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PacketListStrc T;
     const char* const N = "D2PacketListStrc";
@@ -30650,10 +30664,10 @@ static void R799() {
     D2FFI_F(pBytes);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR799(&R799);
+static d2_lua_ffi_dump::Add s_tR800(&R800);
 
 // D2PacketsClientStrc: Source/D2Net/D2Net.h:28
-static void R800() {
+static void R801() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PacketsClientStrc T;
     const char* const N = "D2PacketsClientStrc";
@@ -30662,10 +30676,10 @@ static void R800() {
     D2FFI_F(pBytes);
     D2FFI_F(nCount);
 }
-static d2_lua_ffi_dump::Add s_tR800(&R800);
+static d2_lua_ffi_dump::Add s_tR801(&R801);
 
 // D2PalShiftEntryStrc: Source/D2Client/D2Client.h:2638
-static void R801() {
+static void R802() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PalShiftEntryStrc T;
     const char* const N = "D2PalShiftEntryStrc";
@@ -30675,10 +30689,10 @@ static void R801() {
     D2FFI_F(aPalShifts);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR801(&R801);
+static d2_lua_ffi_dump::Add s_tR802(&R802);
 
 // D2PaletteEntryStrc: Source/D2CMP/D2CMP.h:187
-static void R802() {
+static void R803() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PaletteEntryStrc T;
     const char* const N = "D2PaletteEntryStrc";
@@ -30689,10 +30703,10 @@ static void R802() {
     D2FFI_F(b);
     D2FFI_F(a);
 }
-static d2_lua_ffi_dump::Add s_tR802(&R802);
+static d2_lua_ffi_dump::Add s_tR803(&R803);
 
 // D2ParsedActTreasureClassStrc: Source/D2Common/D2Common.h:544
-static void R803() {
+static void R804() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ParsedActTreasureClassStrc T;
     const char* const N = "D2ParsedActTreasureClassStrc";
@@ -30701,10 +30715,10 @@ static void R803() {
     D2FFI_F(Act);
     D2FFI_S(D2ParsedChestTreasureClassStrc);
 }
-static d2_lua_ffi_dump::Add s_tR803(&R803);
+static d2_lua_ffi_dump::Add s_tR804(&R804);
 
 // D2ParsedChestTreasureClassStrc: Source/D2Common/D2Common.h:538
-static void R804() {
+static void R805() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ParsedChestTreasureClassStrc T;
     const char* const N = "D2ParsedChestTreasureClassStrc";
@@ -30712,10 +30726,10 @@ static void R804() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(Chest);
 }
-static d2_lua_ffi_dump::Add s_tR804(&R804);
+static d2_lua_ffi_dump::Add s_tR805(&R805);
 
 // D2ParsedDifficultyTreasureClassStrc: Source/D2Common/D2Common.h:550
-static void R805() {
+static void R806() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ParsedDifficultyTreasureClassStrc T;
     const char* const N = "D2ParsedDifficultyTreasureClassStrc";
@@ -30724,10 +30738,10 @@ static void R805() {
     D2FFI_F(Difficulty);
     D2FFI_S(D2ParsedActTreasureClassStrc);
 }
-static d2_lua_ffi_dump::Add s_tR805(&R805);
+static d2_lua_ffi_dump::Add s_tR806(&R806);
 
 // D2ParsedTreasureClassEntriesStrc: Source/D2Common/D2ParsedTreasureClassStrc.h:23
-static void R806() {
+static void R807() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ParsedTreasureClassEntriesStrc T;
     const char* const N = "D2ParsedTreasureClassEntriesStrc";
@@ -30748,10 +30762,10 @@ static void R806() {
     D2FFI_F(pad26);
     D2FFI_S(eTCFlags);
 }
-static d2_lua_ffi_dump::Add s_tR806(&R806);
+static d2_lua_ffi_dump::Add s_tR807(&R807);
 
 // D2ParsedTreasureClassStrc: Source/D2Common/D2ParsedTreasureClassStrc.h:42
-static void R807() {
+static void R808() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ParsedTreasureClassStrc T;
     const char* const N = "D2ParsedTreasureClassStrc";
@@ -30774,10 +30788,10 @@ static void R807() {
     D2FFI_F(pad38);
     D2FFI_F(pEntries);
 }
-static d2_lua_ffi_dump::Add s_tR807(&R807);
+static d2_lua_ffi_dump::Add s_tR808(&R808);
 
 // D2ParticleOffset3DVectorStrc: Source/D2Client/D2Client.h:2646
-static void R808() {
+static void R809() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ParticleOffset3DVectorStrc T;
     const char* const N = "D2ParticleOffset3DVectorStrc";
@@ -30787,10 +30801,10 @@ static void R808() {
     D2FFI_F(nOffsetY);
     D2FFI_F(nOffsetZ);
 }
-static d2_lua_ffi_dump::Add s_tR808(&R808);
+static d2_lua_ffi_dump::Add s_tR809(&R809);
 
 // D2ParticleStrc: Source/D2Client/D2Client.h:2654
-static void R809() {
+static void R810() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ParticleStrc T;
     const char* const N = "D2ParticleStrc";
@@ -30809,10 +30823,10 @@ static void R809() {
     D2FFI_F(nBounceCount);
     D2FFI_S(D2ParticleOffset3DVectorStrc);
 }
-static d2_lua_ffi_dump::Add s_tR809(&R809);
+static d2_lua_ffi_dump::Add s_tR810(&R810);
 
 // D2PartyDataStrc: Source/D2Game/D2Game.h:1185
-static void R810() {
+static void R811() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PartyDataStrc T;
     const char* const N = "D2PartyDataStrc";
@@ -30828,10 +30842,10 @@ static void R810() {
     D2FFI_F(pPrev);
     D2FFI_S(eD2LevelId);
 }
-static d2_lua_ffi_dump::Add s_tR810(&R810);
+static d2_lua_ffi_dump::Add s_tR811(&R811);
 
 // D2PartyExperienceStrc: Source/D2Game/Unit/SUnitDmg.h:88
-static void R811() {
+static void R812() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PartyExperienceStrc T;
     const char* const N = "D2PartyExperienceStrc";
@@ -30843,10 +30857,10 @@ static void R811() {
     D2FFI_F(nPlayers);
     D2FFI_F(nPlayerLevelSum);
 }
-static d2_lua_ffi_dump::Add s_tR811(&R811);
+static d2_lua_ffi_dump::Add s_tR812(&R812);
 
 // D2PartyJoinArgsStrc: Source/D2Game/Player/PlayerScreen.h:25
-static void R812() {
+static void R813() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PartyJoinArgsStrc T;
     const char* const N = "D2PartyJoinArgsStrc";
@@ -30858,10 +30872,10 @@ static void R812() {
     D2FFI_F(field_0xa);
     D2FFI_F(field_0xb);
 }
-static d2_lua_ffi_dump::Add s_tR812(&R812);
+static d2_lua_ffi_dump::Add s_tR813(&R813);
 
 // D2PassiveSkillsPerClassStrc: Source/D2Common/D2Common.h:6876
-static void R813() {
+static void R814() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PassiveSkillsPerClassStrc T;
     const char* const N = "D2PassiveSkillsPerClassStrc";
@@ -30869,10 +30883,10 @@ static void R813() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(nSkillId);
 }
-static d2_lua_ffi_dump::Add s_tR813(&R813);
+static d2_lua_ffi_dump::Add s_tR814(&R814);
 
 // D2PathDirectionVectorStrc: Source/D2Client/D2Client.h:2670
-static void R814() {
+static void R815() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PathDirectionVectorStrc T;
     const char* const N = "D2PathDirectionVectorStrc";
@@ -30882,10 +30896,10 @@ static void R814() {
     D2FFI_F(nY);
     D2FFI_F(nDirIndex);
 }
-static d2_lua_ffi_dump::Add s_tR814(&R814);
+static d2_lua_ffi_dump::Add s_tR815(&R815);
 
 // D2PathExtractFrameStrc: Source/D2Common/Drlg/Path.h:67
-static void R815() {
+static void R816() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PathExtractFrameStrc T;
     const char* const N = "D2PathExtractFrameStrc";
@@ -30897,10 +30911,10 @@ static void R815() {
     D2FFI_F(nPrevDeltaY);
     D2FFI_F(pWritePtr);
 }
-static d2_lua_ffi_dump::Add s_tR815(&R815);
+static d2_lua_ffi_dump::Add s_tR816(&R816);
 
 // D2PathPointStrc: Source/D2Common/D2Common.h:1357
-static void R816() {
+static void R817() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PathPointStrc T;
     const char* const N = "D2PathPointStrc";
@@ -30909,10 +30923,10 @@ static void R816() {
     D2FFI_F(nX);
     D2FFI_F(nY);
 }
-static d2_lua_ffi_dump::Add s_tR816(&R816);
+static d2_lua_ffi_dump::Add s_tR817(&R817);
 
 // D2PathPosStrc: Source/D2Common/Drlg/Preset.h:343
-static void R817() {
+static void R818() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PathPosStrc T;
     const char* const N = "D2PathPosStrc";
@@ -30922,10 +30936,10 @@ static void R817() {
     D2FFI_F(nXpos);
     D2FFI_F(nYpos);
 }
-static d2_lua_ffi_dump::Add s_tR817(&R817);
+static d2_lua_ffi_dump::Add s_tR818(&R818);
 
 // D2PathTypeArg: Source/D2Common/D2PathTypeArg.h:27
-static void R818() {
+static void R819() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PathTypeArg T;
     const char* const N = "D2PathTypeArg";
@@ -30950,10 +30964,10 @@ static void R818() {
     D2FFI_S(D2PathPointStrc);
     D2FFI_S(eD2CollisionShapeType);
 }
-static d2_lua_ffi_dump::Add s_tR818(&R818);
+static d2_lua_ffi_dump::Add s_tR819(&R819);
 
 // D2PathUnion: Source/D2Common/D2Common.h:6884
-static void R819() {
+static void R820() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PathUnion T;
     const char* const N = "D2PathUnion";
@@ -30962,10 +30976,10 @@ static void R819() {
     D2FFI_F(pStaticPath);
     D2FFI_F(pDynamicPath);
 }
-static d2_lua_ffi_dump::Add s_tR819(&R819);
+static d2_lua_ffi_dump::Add s_tR820(&R820);
 
 // D2PcxHeaderStrc: Source/Storm/Source/SBMP.h:58
-static void R820() {
+static void R821() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PcxHeaderStrc T;
     const char* const N = "D2PcxHeaderStrc";
@@ -30990,10 +31004,10 @@ static void R820() {
     D2FFI_F(wVScreenSize);
     D2FFI_F(abFiller);
 }
-static d2_lua_ffi_dump::Add s_tR820(&R820);
+static d2_lua_ffi_dump::Add s_tR821(&R821);
 
 // D2PcxRgbStrc: Source/D2CMP/Draw.h:36
-static void R821() {
+static void R822() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PcxRgbStrc T;
     const char* const N = "D2PcxRgbStrc";
@@ -31003,10 +31017,10 @@ static void R821() {
     D2FFI_F(g);
     D2FFI_F(b);
 }
-static d2_lua_ffi_dump::Add s_tR821(&R821);
+static d2_lua_ffi_dump::Add s_tR822(&R822);
 
 // D2PetArgStrc: Source/D2Game/Player/PlayerPets.h:32
-static void R822() {
+static void R823() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PetArgStrc T;
     const char* const N = "D2PetArgStrc";
@@ -31021,10 +31035,10 @@ static void R822() {
     D2FFI_F(nNameId);
     D2FFI_F(nUnused18);
 }
-static d2_lua_ffi_dump::Add s_tR822(&R822);
+static d2_lua_ffi_dump::Add s_tR823(&R823);
 
 // D2PetArguments: Source/D2Game/Player/PlayerPets.h:45
-static void R823() {
+static void R824() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PetArguments T;
     const char* const N = "D2PetArguments";
@@ -31034,10 +31048,10 @@ static void R823() {
     D2FFI_F(nNameId);
     D2FFI_F(nType);
 }
-static d2_lua_ffi_dump::Add s_tR823(&R823);
+static d2_lua_ffi_dump::Add s_tR824(&R824);
 
 // D2PetDataStrc: Source/D2Game/D2Game.h:1229
-static void R824() {
+static void R825() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PetDataStrc T;
     const char* const N = "D2PetDataStrc";
@@ -31047,10 +31061,10 @@ static void R824() {
     D2FFI_F(nNameId);
     D2FFI_F(nType);
 }
-static d2_lua_ffi_dump::Add s_tR824(&R824);
+static d2_lua_ffi_dump::Add s_tR825(&R825);
 
 // D2PetListStrc: Source/D2Game/D2Game.h:1237
-static void R825() {
+static void R826() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PetListStrc T;
     const char* const N = "D2PetListStrc";
@@ -31060,10 +31074,10 @@ static void R825() {
     D2FFI_F(nPets2);
     D2FFI_F(nMax);
 }
-static d2_lua_ffi_dump::Add s_tR825(&R825);
+static d2_lua_ffi_dump::Add s_tR826(&R826);
 
 // D2PetStrc: Source/D2Game/D2Game.h:1245
-static void R826() {
+static void R827() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PetStrc T;
     const char* const N = "D2PetStrc";
@@ -31075,10 +31089,10 @@ static void R826() {
     D2FFI_F(pNext);
     D2FFI_S(D2PetDataStrc);
 }
-static d2_lua_ffi_dump::Add s_tR826(&R826);
+static d2_lua_ffi_dump::Add s_tR827(&R827);
 
 // D2PetTypeTxt: Source/D2Common/D2Common.h:6893
-static void R827() {
+static void R828() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PetTypeTxt T;
     const char* const N = "D2PetTypeTxt";
@@ -31110,10 +31124,10 @@ static void R827() {
     D2FFI_F(nSkillIndexCounter);
     D2FFI_F(nSkillId);
 }
-static d2_lua_ffi_dump::Add s_tR827(&R827);
+static d2_lua_ffi_dump::Add s_tR828(&R828);
 
 // D2PickableStrc: Source/globals/globals.h:1154
-static void R828() {
+static void R829() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PickableStrc T;
     const char* const N = "D2PickableStrc";
@@ -31124,10 +31138,10 @@ static void R828() {
     D2FFI_F(pad5);
     D2FFI_S(eD2Quests);
 }
-static d2_lua_ffi_dump::Add s_tR828(&R828);
+static d2_lua_ffi_dump::Add s_tR829(&R829);
 
 // D2PlayerBasicsData: Source/D2Client/D2Client.h:2678
-static void R829() {
+static void R830() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PlayerBasicsData T;
     const char* const N = "D2PlayerBasicsData";
@@ -31146,10 +31160,10 @@ static void R829() {
     D2FFI_F(gold);
     D2FFI_F(experience);
 }
-static d2_lua_ffi_dump::Add s_tR829(&R829);
+static d2_lua_ffi_dump::Add s_tR830(&R830);
 
 // D2PlayerClassTxt: Source/D2Common/D2Common.h:6928
-static void R830() {
+static void R831() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PlayerClassTxt T;
     const char* const N = "D2PlayerClassTxt";
@@ -31157,10 +31171,10 @@ static void R830() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(code);
 }
-static d2_lua_ffi_dump::Add s_tR830(&R830);
+static d2_lua_ffi_dump::Add s_tR831(&R831);
 
 // D2PlayerHostileCheckArgStrc: Source/D2Game/Player/Player.h:56
-static void R831() {
+static void R832() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PlayerHostileCheckArgStrc T;
     const char* const N = "D2PlayerHostileCheckArgStrc";
@@ -31170,10 +31184,10 @@ static void R831() {
     D2FFI_F(pPlayer);
     D2FFI_S(BOOL);
 }
-static d2_lua_ffi_dump::Add s_tR831(&R831);
+static d2_lua_ffi_dump::Add s_tR832(&R832);
 
 // D2PlayerInitStatsStrc: Source/D2Client/Unit/Player.h:42
-static void R832() {
+static void R833() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PlayerInitStatsStrc T;
     const char* const N = "D2PlayerInitStatsStrc";
@@ -31183,10 +31197,10 @@ static void R832() {
     D2FFI_F(nInitAttributes);
     D2FFI_F(nInitMana);
 }
-static d2_lua_ffi_dump::Add s_tR832(&R832);
+static d2_lua_ffi_dump::Add s_tR833(&R833);
 
 // D2PlayerListStrc: Source/D2Client/D2Client.h:2695
-static void R833() {
+static void R834() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PlayerListStrc T;
     const char* const N = "D2PlayerListStrc";
@@ -31194,10 +31208,10 @@ static void R833() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(pEntry);
 }
-static d2_lua_ffi_dump::Add s_tR833(&R833);
+static d2_lua_ffi_dump::Add s_tR834(&R834);
 
 // D2PlayerListSubStrc: Source/D2Client/D2Client.h:2701
-static void R834() {
+static void R835() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PlayerListSubStrc T;
     const char* const N = "D2PlayerListSubStrc";
@@ -31207,10 +31221,10 @@ static void R834() {
     D2FFI_F(nFlags);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR834(&R834);
+static d2_lua_ffi_dump::Add s_tR835(&R835);
 
 // D2PlayerMessageThreadArgsStrc: Source/D2Game/Game/Server.h:148
-static void R835() {
+static void R836() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PlayerMessageThreadArgsStrc T;
     const char* const N = "D2PlayerMessageThreadArgsStrc";
@@ -31220,10 +31234,10 @@ static void R835() {
     D2FFI_F(nClientId);
     D2FFI_F(szMessage);
 }
-static d2_lua_ffi_dump::Add s_tR835(&R835);
+static d2_lua_ffi_dump::Add s_tR836(&R836);
 
 // D2PlayerModeAttribsStrc: Source/D2Client/D2Client.h:2709
-static void R836() {
+static void R837() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PlayerModeAttribsStrc T;
     const char* const N = "D2PlayerModeAttribsStrc";
@@ -31233,10 +31247,10 @@ static void R836() {
     D2FFI_F(nFrameAdvanceMode);
     D2FFI_F(nCompleteMode);
 }
-static d2_lua_ffi_dump::Add s_tR836(&R836);
+static d2_lua_ffi_dump::Add s_tR837(&R837);
 
 // D2PlayerModeFnPairStrc: Source/D2Client/D2Client.h:2717
-static void R837() {
+static void R838() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PlayerModeFnPairStrc T;
     const char* const N = "D2PlayerModeFnPairStrc";
@@ -31245,10 +31259,10 @@ static void R837() {
     D2FFI_F(pfnMoveToLocation);
     D2FFI_F(pfnStartMode);
 }
-static d2_lua_ffi_dump::Add s_tR837(&R837);
+static d2_lua_ffi_dump::Add s_tR838(&R838);
 
 // D2PlayerModeNetMsgStrc: Source/D2Client/D2Client.h:2724
-static void R838() {
+static void R839() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PlayerModeNetMsgStrc T;
     const char* const N = "D2PlayerModeNetMsgStrc";
@@ -31258,10 +31272,10 @@ static void R838() {
     D2FFI_F(nMoveModeByte);
     D2FFI_F(nObjModeByte);
 }
-static d2_lua_ffi_dump::Add s_tR838(&R838);
+static d2_lua_ffi_dump::Add s_tR839(&R839);
 
 // D2PlayerMsgUnknownStrc: Source/D2Client/Unit/Player.h:76
-static void R839() {
+static void R840() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PlayerMsgUnknownStrc T;
     const char* const N = "D2PlayerMsgUnknownStrc";
@@ -31271,10 +31285,10 @@ static void R839() {
     D2FFI_F(nValue2);
     D2FFI_F(pFunction);
 }
-static d2_lua_ffi_dump::Add s_tR839(&R839);
+static d2_lua_ffi_dump::Add s_tR840(&R840);
 
 // D2PlayerWaypointsStrc: Source/D2Client/Unit/Player.h:84
-static void R840() {
+static void R841() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PlayerWaypointsStrc T;
     const char* const N = "D2PlayerWaypointsStrc";
@@ -31289,10 +31303,10 @@ static void R840() {
     D2FFI_F(field_0xe);
     D2FFI_F(field_0xf);
 }
-static d2_lua_ffi_dump::Add s_tR840(&R840);
+static d2_lua_ffi_dump::Add s_tR841(&R841);
 
 // D2PlrModeTxt: Source/D2Common/D2Common.h:6934
-static void R841() {
+static void R842() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PlrModeTxt T;
     const char* const N = "D2PlrModeTxt";
@@ -31300,10 +31314,10 @@ static void R841() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(code);
 }
-static d2_lua_ffi_dump::Add s_tR841(&R841);
+static d2_lua_ffi_dump::Add s_tR842(&R842);
 
 // D2PlrTypeModeTxt: Source/D2Common/D2Common.h:6940
-static void R842() {
+static void R843() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PlrTypeModeTxt T;
     const char* const N = "D2PlrTypeModeTxt";
@@ -31328,10 +31342,10 @@ static void R842() {
     D2FFI_F(field_0x32);
     D2FFI_F(field_0x33);
 }
-static d2_lua_ffi_dump::Add s_tR842(&R842);
+static d2_lua_ffi_dump::Add s_tR843(&R843);
 
 // D2PoolBlockEntryStrc: Source/Fog/D2PoolManagerStrc.h:21
-static void R843() {
+static void R844() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PoolBlockEntryStrc T;
     const char* const N = "D2PoolBlockEntryStrc";
@@ -31340,10 +31354,10 @@ static void R843() {
     D2FFI_F(pBlock);
     D2FFI_F(pCommit);
 }
-static d2_lua_ffi_dump::Add s_tR843(&R843);
+static d2_lua_ffi_dump::Add s_tR844(&R844);
 
 // D2PoolBlockStrc: Source/Fog/Fog.h:311
-static void R844() {
+static void R845() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PoolBlockStrc T;
     const char* const N = "D2PoolBlockStrc";
@@ -31358,10 +31372,10 @@ static void R844() {
     D2FFI_S(BYTE);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR844(&R844);
+static d2_lua_ffi_dump::Add s_tR845(&R845);
 
 // D2PoolManagerStrc: Source/Fog/D2PoolManagerStrc.h:29
-static void R845() {
+static void R846() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PoolManagerStrc T;
     const char* const N = "D2PoolManagerStrc";
@@ -31382,10 +31396,10 @@ static void R845() {
     D2FFI_S(D2PoolStrc);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR845(&R845);
+static d2_lua_ffi_dump::Add s_tR846(&R846);
 
 // D2PoolStrc: Source/Fog/Fog.h:240
-static void R846() {
+static void R847() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PoolStrc T;
     const char* const N = "D2PoolStrc";
@@ -31400,10 +31414,10 @@ static void R846() {
     D2FFI_F(pTail);
     D2FFI_S(CRITICAL_SECTION);
 }
-static d2_lua_ffi_dump::Add s_tR846(&R846);
+static d2_lua_ffi_dump::Add s_tR847(&R847);
 
 // D2PresetUnitStrc: Source/D2Common/D2Common.h:6963
-static void R847() {
+static void R848() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PresetUnitStrc T;
     const char* const N = "D2PresetUnitStrc";
@@ -31419,10 +31433,10 @@ static void R847() {
     D2FFI_F(nFlags);
     D2FFI_S(eD2UnitType);
 }
-static d2_lua_ffi_dump::Add s_tR847(&R847);
+static d2_lua_ffi_dump::Add s_tR848(&R848);
 
 // D2ProfilingDumpFrequency: Source/D2Common/D2Common.h:6976
-static void R848() {
+static void R849() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ProfilingDumpFrequency T;
     const char* const N = "D2ProfilingDumpFrequency";
@@ -31434,10 +31448,10 @@ static void R848() {
     D2FFI_F(nUnused);
     D2FFI_S(LARGE_INTEGER);
 }
-static d2_lua_ffi_dump::Add s_tR848(&R848);
+static d2_lua_ffi_dump::Add s_tR849(&R849);
 
 // D2PropertiesTxt: Source/D2Common/D2Common.h:6985
-static void R849() {
+static void R850() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PropertiesTxt T;
     const char* const N = "D2PropertiesTxt";
@@ -31451,10 +31465,10 @@ static void R849() {
     D2FFI_F(field_0x1f);
     D2FFI_F(stat);
 }
-static d2_lua_ffi_dump::Add s_tR849(&R849);
+static d2_lua_ffi_dump::Add s_tR850(&R850);
 
 // D2PropertyFuncEntryStrc: Source/globals/globals.h:865
-static void R850() {
+static void R851() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PropertyFuncEntryStrc T;
     const char* const N = "D2PropertyFuncEntryStrc";
@@ -31463,10 +31477,10 @@ static void R850() {
     D2FFI_F(pfnHandler);
     D2FFI_F(nStatCode);
 }
-static d2_lua_ffi_dump::Add s_tR850(&R850);
+static d2_lua_ffi_dump::Add s_tR851(&R851);
 
 // D2QSQueueEntryStrc: Source/Fog/Fog.h:506
-static void R851() {
+static void R852() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QSQueueEntryStrc T;
     const char* const N = "D2QSQueueEntryStrc";
@@ -31476,10 +31490,10 @@ static void R851() {
     D2FFI_F(wPad);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR851(&R851);
+static d2_lua_ffi_dump::Add s_tR852(&R852);
 
 // D2QSQueueStrc: Source/Fog/D2QSSocketStrc.h:43
-static void R852() {
+static void R853() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QSQueueStrc T;
     const char* const N = "D2QSQueueStrc";
@@ -31491,10 +31505,10 @@ static void R852() {
     D2FFI_F(pTail);
     D2FFI_S(CRITICAL_SECTION);
 }
-static d2_lua_ffi_dump::Add s_tR852(&R852);
+static d2_lua_ffi_dump::Add s_tR853(&R853);
 
 // D2QSSocketStrc: Source/Fog/D2QSSocketStrc.h:53
-static void R853() {
+static void R854() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QSSocketStrc T;
     const char* const N = "D2QSSocketStrc";
@@ -31518,10 +31532,10 @@ static void R853() {
     D2FFI_S(DWORD);
     D2FFI_S(HANDLE);
 }
-static d2_lua_ffi_dump::Add s_tR853(&R853);
+static d2_lua_ffi_dump::Add s_tR854(&R854);
 
 // D2QServerClientConnectionStrc: Source/Fog/Fog.h:331
-static void R854() {
+static void R855() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerClientConnectionStrc T;
     const char* const N = "D2QServerClientConnectionStrc";
@@ -31561,10 +31575,10 @@ static void R854() {
     D2FFI_S(_OVERLAPPED);
     D2FFI_S(in_addr);
 }
-static d2_lua_ffi_dump::Add s_tR854(&R854);
+static d2_lua_ffi_dump::Add s_tR855(&R855);
 
 // D2QServerClientContainerStrc: Source/Fog/Src/QServer/QServer.h:347
-static void R855() {
+static void R856() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerClientContainerStrc T;
     const char* const N = "D2QServerClientContainerStrc";
@@ -31573,10 +31587,10 @@ static void R855() {
     D2FFI_F(client);
     D2FFI_S(D2QServerClientConnectionStrc);
 }
-static d2_lua_ffi_dump::Add s_tR855(&R855);
+static d2_lua_ffi_dump::Add s_tR856(&R856);
 
 // D2QServerClientListStrc: Source/Fog/Src/QServer/QServer.h:46
-static void R856() {
+static void R857() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerClientListStrc T;
     const char* const N = "D2QServerClientListStrc";
@@ -31584,10 +31598,10 @@ static void R856() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(pQServerClient);
 }
-static d2_lua_ffi_dump::Add s_tR856(&R856);
+static d2_lua_ffi_dump::Add s_tR857(&R857);
 
 // D2QServerClientPacketStrc: Source/Fog/Fog.h:366
-static void R857() {
+static void R858() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerClientPacketStrc T;
     const char* const N = "D2QServerClientPacketStrc";
@@ -31596,10 +31610,10 @@ static void R857() {
     D2FFI_F(nPacketSize);
     D2FFI_F(pQServerClientPacketNext);
 }
-static d2_lua_ffi_dump::Add s_tR857(&R857);
+static d2_lua_ffi_dump::Add s_tR858(&R858);
 
 // D2QServerClientStrcExt: Source/D2Client/D2Client.h:610
-static void R858() {
+static void R859() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerClientStrcExt T;
     const char* const N = "D2QServerClientStrcExt";
@@ -31611,10 +31625,10 @@ static void R858() {
     D2FFI_F(nHeartbeatSampleCount);
     D2FFI_F(nForceTimeoutDisconnect);
 }
-static d2_lua_ffi_dump::Add s_tR858(&R858);
+static d2_lua_ffi_dump::Add s_tR859(&R859);
 
 // D2QServerField0x20: Source/Fog/Src/QServer/QServer.h:60
-static void R859() {
+static void R860() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerField0x20 T;
     const char* const N = "D2QServerField0x20";
@@ -31721,10 +31735,10 @@ static void R859() {
     D2FFI_F(field_0x62);
     D2FFI_F(field_0x63);
 }
-static d2_lua_ffi_dump::Add s_tR859(&R859);
+static d2_lua_ffi_dump::Add s_tR860(&R860);
 
 // D2QServerField17Strc: Source/Fog/Src/QServer/QServer.h:165
-static void R860() {
+static void R861() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerField17Strc T;
     const char* const N = "D2QServerField17Strc";
@@ -31799,10 +31813,10 @@ static void R860() {
     D2FFI_F(field_0x42);
     D2FFI_F(field_0x43);
 }
-static d2_lua_ffi_dump::Add s_tR860(&R860);
+static d2_lua_ffi_dump::Add s_tR861(&R861);
 
 // D2QServerField7StrcWrapper: Source/Fog/Src/QServer/QServer.h:238
-static void R861() {
+static void R862() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerField7StrcWrapper T;
     const char* const N = "D2QServerField7StrcWrapper";
@@ -31810,10 +31824,10 @@ static void R861() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(arr);
 }
-static d2_lua_ffi_dump::Add s_tR861(&R861);
+static d2_lua_ffi_dump::Add s_tR862(&R862);
 
 // D2QServerGameStatsStrc: Source/D2Game/Game/Server.h:156
-static void R862() {
+static void R863() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerGameStatsStrc T;
     const char* const N = "D2QServerGameStatsStrc";
@@ -31857,10 +31871,10 @@ static void R862() {
     D2FFI_F(pMemoryPool);
     D2FFI_S(eD2ArenaFlags);
 }
-static d2_lua_ffi_dump::Add s_tR862(&R862);
+static d2_lua_ffi_dump::Add s_tR863(&R863);
 
 // D2QServerHacklistEntryStrc: Source/Fog/Fog.h:373
-static void R863() {
+static void R864() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerHacklistEntryStrc T;
     const char* const N = "D2QServerHacklistEntryStrc";
@@ -31872,10 +31886,10 @@ static void R863() {
     D2FFI_F(pNext);
     D2FFI_S(in_addr);
 }
-static d2_lua_ffi_dump::Add s_tR863(&R863);
+static d2_lua_ffi_dump::Add s_tR864(&R864);
 
 // D2QServerIpConnCountEntryStrc: Source/Fog/Fog.h:382
-static void R864() {
+static void R865() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerIpConnCountEntryStrc T;
     const char* const N = "D2QServerIpConnCountEntryStrc";
@@ -31885,10 +31899,10 @@ static void R864() {
     D2FFI_F(nActiveConnectionCount);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR864(&R864);
+static d2_lua_ffi_dump::Add s_tR865(&R865);
 
 // D2QServerIpRateEntryStrc: Source/Fog/Fog.h:390
-static void R865() {
+static void R866() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerIpRateEntryStrc T;
     const char* const N = "D2QServerIpRateEntryStrc";
@@ -31900,10 +31914,10 @@ static void R865() {
     D2FFI_F(pNext);
     D2FFI_S(in_addr);
 }
-static d2_lua_ffi_dump::Add s_tR865(&R865);
+static d2_lua_ffi_dump::Add s_tR866(&R866);
 
 // D2QServerModePacketNodeStrc: Source/Fog/Fog.h:399
-static void R866() {
+static void R867() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerModePacketNodeStrc T;
     const char* const N = "D2QServerModePacketNodeStrc";
@@ -31915,10 +31929,10 @@ static void R866() {
     D2FFI_F(dwEnqueueTick);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR866(&R866);
+static d2_lua_ffi_dump::Add s_tR867(&R867);
 
 // D2QServerStrc: Source/Fog/Fog.h:448
-static void R867() {
+static void R868() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerStrc T;
     const char* const N = "D2QServerStrc";
@@ -31986,10 +32000,10 @@ static void R867() {
     D2FFI_S(eD2GSConnectionType);
     D2FFI_S(u_short);
 }
-static d2_lua_ffi_dump::Add s_tR867(&R867);
+static d2_lua_ffi_dump::Add s_tR868(&R868);
 
 // D2QServerTokenFilterEntryStrc: Source/Fog/D2QServerStrc.h:25
-static void R868() {
+static void R869() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerTokenFilterEntryStrc T;
     const char* const N = "D2QServerTokenFilterEntryStrc";
@@ -31998,10 +32012,10 @@ static void R868() {
     D2FFI_F(nExpectedMaskedToken);
     D2FFI_F(nMaskTableIndex);
 }
-static d2_lua_ffi_dump::Add s_tR868(&R868);
+static d2_lua_ffi_dump::Add s_tR869(&R869);
 
 // D2QServerTokenHashMapData: Source/Fog/Src/QServer/QServer.h:284
-static void R869() {
+static void R870() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerTokenHashMapData T;
     const char* const N = "D2QServerTokenHashMapData";
@@ -32010,10 +32024,10 @@ static void R869() {
     D2FFI_F(nSizeMaybe);
     D2FFI_F(pGameStrc);
 }
-static d2_lua_ffi_dump::Add s_tR869(&R869);
+static d2_lua_ffi_dump::Add s_tR870(&R870);
 
 // D2QServerUnitRecordStrc: Source/D2Game/Game/Server.h:196
-static void R870() {
+static void R871() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerUnitRecordStrc T;
     const char* const N = "D2QServerUnitRecordStrc";
@@ -32032,10 +32046,10 @@ static void R870() {
     D2FFI_S(eD2UnitType);
     D2FFI_S(uD2UnitMode);
 }
-static d2_lua_ffi_dump::Add s_tR870(&R870);
+static d2_lua_ffi_dump::Add s_tR871(&R871);
 
 // D2QServerWorkerTelemetryStrc: Source/Fog/D2QServerStrc.h:35
-static void R871() {
+static void R872() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerWorkerTelemetryStrc T;
     const char* const N = "D2QServerWorkerTelemetryStrc";
@@ -32068,10 +32082,10 @@ static void R871() {
     D2FFI_F(dwWorkerSlotValue);
     D2FFI_S(LARGE_INTEGER);
 }
-static d2_lua_ffi_dump::Add s_tR871(&R871);
+static d2_lua_ffi_dump::Add s_tR872(&R872);
 
 // D2QServerWorkerThreadContextStrc: Source/Fog/Src/QServer/QServerNT.h:107
-static void R872() {
+static void R873() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QServerWorkerThreadContextStrc T;
     const char* const N = "D2QServerWorkerThreadContextStrc";
@@ -32080,10 +32094,10 @@ static void R872() {
     D2FFI_F(pQServer);
     D2FFI_F(nWorkerIndex);
 }
-static d2_lua_ffi_dump::Add s_tR872(&R872);
+static d2_lua_ffi_dump::Add s_tR873(&R873);
 
 // D2QualityItemsTableStrc: Source/D2Common/D2Common.h:6997
-static void R873() {
+static void R874() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QualityItemsTableStrc T;
     const char* const N = "D2QualityItemsTableStrc";
@@ -32092,10 +32106,10 @@ static void R873() {
     D2FFI_F(nSize);
     D2FFI_F(pTable);
 }
-static d2_lua_ffi_dump::Add s_tR873(&R873);
+static d2_lua_ffi_dump::Add s_tR874(&R874);
 
 // D2QualityItemsTxt: Source/D2Common/D2Common.h:7004
-static void R874() {
+static void R875() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QualityItemsTxt T;
     const char* const N = "D2QualityItemsTxt";
@@ -32122,10 +32136,10 @@ static void R874() {
     D2FFI_F(field_0x6f);
     D2FFI_S(D2MagixAffixModStrc);
 }
-static d2_lua_ffi_dump::Add s_tR874(&R874);
+static d2_lua_ffi_dump::Add s_tR875(&R875);
 
 // D2Quest33RewardEntryStrc: Source/globals/globals.h:873
-static void R875() {
+static void R876() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2Quest33RewardEntryStrc T;
     const char* const N = "D2Quest33RewardEntryStrc";
@@ -32134,10 +32148,10 @@ static void R875() {
     D2FFI_F(szPriceList);
     D2FFI_F(nPriceCount);
 }
-static d2_lua_ffi_dump::Add s_tR875(&R875);
+static d2_lua_ffi_dump::Add s_tR876(&R876);
 
 // D2Quest33RewardListStrc: Source/globals/globals.h:881
-static void R876() {
+static void R877() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2Quest33RewardListStrc T;
     const char* const N = "D2Quest33RewardListStrc";
@@ -32146,10 +32160,10 @@ static void R876() {
     D2FFI_F(sClassRewads);
     D2FFI_S(D2Quest33RewardEntryStrc);
 }
-static d2_lua_ffi_dump::Add s_tR876(&R876);
+static d2_lua_ffi_dump::Add s_tR877(&R877);
 
 // D2QuestAreaIntroStrc: Source/D2Client/D2Client.h:2732
-static void R877() {
+static void R878() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestAreaIntroStrc T;
     const char* const N = "D2QuestAreaIntroStrc";
@@ -32159,10 +32173,10 @@ static void R877() {
     D2FFI_F(nQuestId);
     D2FFI_F(szDC6Name);
 }
-static d2_lua_ffi_dump::Add s_tR877(&R877);
+static d2_lua_ffi_dump::Add s_tR878(&R878);
 
 // D2QuestArgStrc: Source/D2Game/D2Game.h:1291
-static void R878() {
+static void R879() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestArgStrc T;
     const char* const N = "D2QuestArgStrc";
@@ -32176,10 +32190,10 @@ static void R878() {
     D2FFI_F(sQuestArgs);
     D2FFI_S(uD2QuestArgStrcUnion);
 }
-static d2_lua_ffi_dump::Add s_tR878(&R878);
+static d2_lua_ffi_dump::Add s_tR879(&R879);
 
 // D2QuestArgStrcUnion1: Source/D2Game/D2Game.h:1254
-static void R879() {
+static void R880() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestArgStrcUnion1 T;
     const char* const N = "D2QuestArgStrcUnion1";
@@ -32188,10 +32202,10 @@ static void R879() {
     D2FFI_F(pTextControl);
     D2FFI_F(nIndex);
 }
-static d2_lua_ffi_dump::Add s_tR879(&R879);
+static d2_lua_ffi_dump::Add s_tR880(&R880);
 
 // D2QuestArgStrcUnion2: Source/D2Game/D2Game.h:1261
-static void R880() {
+static void R881() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestArgStrcUnion2 T;
     const char* const N = "D2QuestArgStrcUnion2";
@@ -32204,10 +32218,10 @@ static void R880() {
     D2FFI_F(field_0x6);
     D2FFI_F(field_0x7);
 }
-static d2_lua_ffi_dump::Add s_tR880(&R880);
+static d2_lua_ffi_dump::Add s_tR881(&R881);
 
 // D2QuestArgStrcUnion3: Source/D2Game/D2Game.h:1274
-static void R881() {
+static void R882() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestArgStrcUnion3 T;
     const char* const N = "D2QuestArgStrcUnion3";
@@ -32216,10 +32230,10 @@ static void R881() {
     D2FFI_F(nOldLevel);
     D2FFI_F(nNewLevel);
 }
-static d2_lua_ffi_dump::Add s_tR881(&R881);
+static d2_lua_ffi_dump::Add s_tR882(&R882);
 
 // D2QuestControlStrc: Source/D2Client/D2Client.h:2740
-static void R882() {
+static void R883() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestControlStrc T;
     const char* const N = "D2QuestControlStrc";
@@ -32236,10 +32250,10 @@ static void R882() {
     D2FFI_S(BOOL);
     D2FFI_S(D2SeedStrc);
 }
-static d2_lua_ffi_dump::Add s_tR882(&R882);
+static d2_lua_ffi_dump::Add s_tR883(&R883);
 
 // D2QuestDataA1Q1Strc: Source/D2Game/D2Game.h:1310
-static void R883() {
+static void R884() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA1Q1Strc T;
     const char* const N = "D2QuestDataA1Q1Strc";
@@ -32253,10 +32267,10 @@ static void R883() {
     D2FFI_F(nDenMonstersLeftToKillCount);
     D2FFI_S(D2QuestGUIDStrc);
 }
-static d2_lua_ffi_dump::Add s_tR883(&R883);
+static d2_lua_ffi_dump::Add s_tR884(&R884);
 
 // D2QuestDataA1Q2Strc: Source/D2Game/D2Game.h:1321
-static void R884() {
+static void R885() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA1Q2Strc T;
     const char* const N = "D2QuestDataA1Q2Strc";
@@ -32269,10 +32283,10 @@ static void R884() {
     D2FFI_F(bNotifiedCompletion);
     D2FFI_F(nBloodRavenGUID);
 }
-static d2_lua_ffi_dump::Add s_tR884(&R884);
+static d2_lua_ffi_dump::Add s_tR885(&R885);
 
 // D2QuestDataA1Q3Strc: Source/D2Game/D2Game.h:1332
-static void R885() {
+static void R886() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA1Q3Strc T;
     const char* const N = "D2QuestDataA1Q3Strc";
@@ -32300,10 +32314,10 @@ static void R885() {
     D2FFI_F(field_0xA3);
     D2FFI_S(D2QuestGUIDStrc);
 }
-static d2_lua_ffi_dump::Add s_tR885(&R885);
+static d2_lua_ffi_dump::Add s_tR886(&R886);
 
 // D2QuestDataA1Q4Strc: Source/D2Game/D2Game.h:1426
-static void R886() {
+static void R887() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA1Q4Strc T;
     const char* const N = "D2QuestDataA1Q4Strc";
@@ -32332,10 +32346,10 @@ static void R886() {
     D2FFI_S(D2QuestGUIDStrc);
     D2FFI_S(POINT);
 }
-static d2_lua_ffi_dump::Add s_tR886(&R886);
+static d2_lua_ffi_dump::Add s_tR887(&R887);
 
 // D2QuestDataA1Q4SubStrc: Source/D2Game/D2Game.h:1357
-static void R887() {
+static void R888() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA1Q4SubStrc T;
     const char* const N = "D2QuestDataA1Q4SubStrc";
@@ -32406,10 +32420,10 @@ static void R887() {
     D2FFI_F(field_0x7B);
     D2FFI_F(field_0x7C);
 }
-static d2_lua_ffi_dump::Add s_tR887(&R887);
+static d2_lua_ffi_dump::Add s_tR888(&R888);
 
 // D2QuestDataA1Q5Strc: Source/D2Game/D2Game.h:1450
-static void R888() {
+static void R889() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA1Q5Strc T;
     const char* const N = "D2QuestDataA1Q5Strc";
@@ -32436,10 +32450,10 @@ static void R888() {
     D2FFI_S(D2QuestGUIDStrc);
     D2FFI_S(POINT);
 }
-static d2_lua_ffi_dump::Add s_tR888(&R888);
+static d2_lua_ffi_dump::Add s_tR889(&R889);
 
 // D2QuestDataA1Q6Strc: Source/D2Game/D2Game.h:1473
-static void R889() {
+static void R890() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA1Q6Strc T;
     const char* const N = "D2QuestDataA1Q6Strc";
@@ -32457,10 +32471,10 @@ static void R889() {
     D2FFI_F(field_0x197);
     D2FFI_S(D2QuestGUIDStrc);
 }
-static d2_lua_ffi_dump::Add s_tR889(&R889);
+static d2_lua_ffi_dump::Add s_tR890(&R890);
 
 // D2QuestDataA2Q0Strc: Source/D2Game/D2Game.h:1488
-static void R890() {
+static void R891() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q0Strc T;
     const char* const N = "D2QuestDataA2Q0Strc";
@@ -32469,10 +32483,10 @@ static void R890() {
     D2FFI_F(sQuestGUID);
     D2FFI_S(D2QuestGUIDStrc);
 }
-static d2_lua_ffi_dump::Add s_tR890(&R890);
+static d2_lua_ffi_dump::Add s_tR891(&R891);
 
 // D2QuestDataA2Q1Strc: Source/D2Game/D2Game.h:1494
-static void R891() {
+static void R892() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q1Strc T;
     const char* const N = "D2QuestDataA2Q1Strc";
@@ -32493,10 +32507,10 @@ static void R891() {
     D2FFI_F(field_0x12);
     D2FFI_F(field_0x13);
 }
-static d2_lua_ffi_dump::Add s_tR891(&R891);
+static d2_lua_ffi_dump::Add s_tR892(&R892);
 
 // D2QuestDataA2Q2Strc: Source/D2Game/D2Game.h:1513
-static void R892() {
+static void R893() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q2Strc T;
     const char* const N = "D2QuestDataA2Q2Strc";
@@ -32518,10 +32532,10 @@ static void R892() {
     D2FFI_F(bAllItemsAccountedFor);
     D2FFI_F(nAssembledByPlayerGUID);
 }
-static d2_lua_ffi_dump::Add s_tR892(&R892);
+static d2_lua_ffi_dump::Add s_tR893(&R893);
 
 // D2QuestDataA2Q3Strc: Source/D2Game/D2Game.h:1533
-static void R893() {
+static void R894() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q3Strc T;
     const char* const N = "D2QuestDataA2Q3Strc";
@@ -32543,10 +32557,10 @@ static void R893() {
     D2FFI_F(nViperAmuletDropCount);
     D2FFI_S(D2QuestGUIDStrc);
 }
-static d2_lua_ffi_dump::Add s_tR893(&R893);
+static d2_lua_ffi_dump::Add s_tR894(&R894);
 
 // D2QuestDataA2Q4Strc: Source/D2Game/D2Game.h:1552
-static void R894() {
+static void R895() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q4Strc T;
     const char* const N = "D2QuestDataA2Q4Strc";
@@ -32592,10 +32606,10 @@ static void R894() {
     D2FFI_F(field_0x47);
     D2FFI_S(D2CoordStrc);
 }
-static d2_lua_ffi_dump::Add s_tR894(&R894);
+static d2_lua_ffi_dump::Add s_tR895(&R895);
 
 // D2QuestDataA2Q5Strc: Source/D2Game/D2Game.h:1595
-static void R895() {
+static void R896() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q5Strc T;
     const char* const N = "D2QuestDataA2Q5Strc";
@@ -32611,10 +32625,10 @@ static void R895() {
     D2FFI_F(field_0xA);
     D2FFI_F(field_0xB);
 }
-static d2_lua_ffi_dump::Add s_tR895(&R895);
+static d2_lua_ffi_dump::Add s_tR896(&R896);
 
 // D2QuestDataA2Q6Strc: Source/D2Game/D2Game.h:1609
-static void R896() {
+static void R897() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q6Strc T;
     const char* const N = "D2QuestDataA2Q6Strc";
@@ -32665,10 +32679,10 @@ static void R896() {
     D2FFI_F(pDurielKillRoom);
     D2FFI_F(field_0x64);
 }
-static d2_lua_ffi_dump::Add s_tR896(&R896);
+static d2_lua_ffi_dump::Add s_tR897(&R897);
 
 // D2QuestDataA2Q7Strc: Source/D2Game/D2Game.h:1658
-static void R897() {
+static void R898() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q7Strc T;
     const char* const N = "D2QuestDataA2Q7Strc";
@@ -32676,10 +32690,10 @@ static void R897() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(bGossipAwaits);
 }
-static d2_lua_ffi_dump::Add s_tR897(&R897);
+static d2_lua_ffi_dump::Add s_tR898(&R898);
 
 // D2QuestDataA2Q8Strc: Source/D2Game/D2Game.h:1666
-static void R898() {
+static void R899() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA2Q8Strc T;
     const char* const N = "D2QuestDataA2Q8Strc";
@@ -32688,10 +32702,10 @@ static void R898() {
     D2FFI_F(field_0x0);
     D2FFI_F(field_0x1);
 }
-static d2_lua_ffi_dump::Add s_tR898(&R898);
+static d2_lua_ffi_dump::Add s_tR899(&R899);
 
 // D2QuestDataA3Q0Strc: Source/D2Game/D2Game.h:1675
-static void R899() {
+static void R900() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q0Strc T;
     const char* const N = "D2QuestDataA3Q0Strc";
@@ -32711,10 +32725,10 @@ static void R899() {
     D2FFI_F(field_0x14);
     D2FFI_F(pDrlgMap);
 }
-static d2_lua_ffi_dump::Add s_tR899(&R899);
+static d2_lua_ffi_dump::Add s_tR900(&R900);
 
 // D2QuestDataA3Q1Strc: Source/D2Game/D2Game.h:1693
-static void R900() {
+static void R901() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q1Strc T;
     const char* const N = "D2QuestDataA3Q1Strc";
@@ -32739,10 +32753,10 @@ static void R900() {
     D2FFI_F(sQuestGUID);
     D2FFI_S(D2QuestGUIDStrc);
 }
-static d2_lua_ffi_dump::Add s_tR900(&R900);
+static d2_lua_ffi_dump::Add s_tR901(&R901);
 
 // D2QuestDataA3Q2Strc: Source/D2Game/D2Game.h:1715
-static void R901() {
+static void R902() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q2Strc T;
     const char* const N = "D2QuestDataA3Q2Strc";
@@ -32768,10 +32782,10 @@ static void R901() {
     D2FFI_F(sQuestGUID);
     D2FFI_S(D2QuestGUIDStrc);
 }
-static d2_lua_ffi_dump::Add s_tR901(&R901);
+static d2_lua_ffi_dump::Add s_tR902(&R902);
 
 // D2QuestDataA3Q3Strc: Source/D2Game/D2Game.h:1738
-static void R902() {
+static void R903() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q3Strc T;
     const char* const N = "D2QuestDataA3Q3Strc";
@@ -32802,10 +32816,10 @@ static void R902() {
     D2FFI_F(nSerpentObjectGUID);
     D2FFI_F(nQuestStage);
 }
-static d2_lua_ffi_dump::Add s_tR902(&R902);
+static d2_lua_ffi_dump::Add s_tR903(&R903);
 
 // D2QuestDataA3Q4Strc: Source/D2Game/D2Game.h:1767
-static void R903() {
+static void R904() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q4Strc T;
     const char* const N = "D2QuestDataA3Q4Strc";
@@ -32831,10 +32845,10 @@ static void R903() {
     D2FFI_F(field_0x17);
     D2FFI_F(nGoldenBirdState);
 }
-static d2_lua_ffi_dump::Add s_tR903(&R903);
+static d2_lua_ffi_dump::Add s_tR904(&R904);
 
 // D2QuestDataA3Q5Strc: Source/D2Game/D2Game.h:1791
-static void R904() {
+static void R905() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q5Strc T;
     const char* const N = "D2QuestDataA3Q5Strc";
@@ -32862,10 +32876,10 @@ static void R904() {
     D2FFI_F(field_0x48);
     D2FFI_F(field_0x4C);
 }
-static d2_lua_ffi_dump::Add s_tR904(&R904);
+static d2_lua_ffi_dump::Add s_tR905(&R905);
 
 // D2QuestDataA3Q6Strc: Source/D2Game/D2Game.h:1817
-static void R905() {
+static void R906() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q6Strc T;
     const char* const N = "D2QuestDataA3Q6Strc";
@@ -32897,10 +32911,10 @@ static void R905() {
     D2FFI_F(field_0x32);
     D2FFI_F(field_0x33);
 }
-static d2_lua_ffi_dump::Add s_tR905(&R905);
+static d2_lua_ffi_dump::Add s_tR906(&R906);
 
 // D2QuestDataA3Q7Strc: Source/D2Game/D2Game.h:1847
-static void R906() {
+static void R907() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA3Q7Strc T;
     const char* const N = "D2QuestDataA3Q7Strc";
@@ -32918,10 +32932,10 @@ static void R906() {
     D2FFI_F(field_0x0F);
     D2FFI_F(nDarkWandererGUID);
 }
-static d2_lua_ffi_dump::Add s_tR906(&R906);
+static d2_lua_ffi_dump::Add s_tR907(&R907);
 
 // D2QuestDataA4Q1Strc: Source/D2Game/D2Game.h:1863
-static void R907() {
+static void R908() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA4Q1Strc T;
     const char* const N = "D2QuestDataA4Q1Strc";
@@ -32941,10 +32955,10 @@ static void R907() {
     D2FFI_F(field_0x18);
     D2FFI_S(POINT);
 }
-static d2_lua_ffi_dump::Add s_tR907(&R907);
+static d2_lua_ffi_dump::Add s_tR908(&R908);
 
 // D2QuestDataA4Q2Strc: Source/D2Game/D2Game.h:1880
-static void R908() {
+static void R909() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA4Q2Strc T;
     const char* const N = "D2QuestDataA4Q2Strc";
@@ -32982,10 +32996,10 @@ static void R908() {
     D2FFI_F(nSealBossKillCount);
     D2FFI_S(POINT);
 }
-static d2_lua_ffi_dump::Add s_tR908(&R908);
+static d2_lua_ffi_dump::Add s_tR909(&R909);
 
 // D2QuestDataA4Q3Strc: Source/D2Game/D2Game.h:1915
-static void R909() {
+static void R910() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA4Q3Strc T;
     const char* const N = "D2QuestDataA4Q3Strc";
@@ -33008,10 +33022,10 @@ static void R909() {
     D2FFI_F(field_0x1E);
     D2FFI_F(field_0x1F);
 }
-static d2_lua_ffi_dump::Add s_tR909(&R909);
+static d2_lua_ffi_dump::Add s_tR910(&R910);
 
 // D2QuestDataA5Q1Strc: Source/D2Game/D2Game.h:1936
-static void R910() {
+static void R911() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA5Q1Strc T;
     const char* const N = "D2QuestDataA5Q1Strc";
@@ -33030,10 +33044,10 @@ static void R910() {
     D2FFI_F(bRewardAccepted);
     D2FFI_F(bDrlgMapTaken);
 }
-static d2_lua_ffi_dump::Add s_tR910(&R910);
+static d2_lua_ffi_dump::Add s_tR911(&R911);
 
 // D2QuestDataA5Q2Strc: Source/D2Game/D2Game.h:1953
-static void R911() {
+static void R912() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA5Q2Strc T;
     const char* const N = "D2QuestDataA5Q2Strc";
@@ -33067,10 +33081,10 @@ static void R911() {
     D2FFI_S(D2QuestGUIDStrc);
     D2FFI_S(POINT);
 }
-static d2_lua_ffi_dump::Add s_tR911(&R911);
+static d2_lua_ffi_dump::Add s_tR912(&R912);
 
 // D2QuestDataA5Q3Strc: Source/D2Game/D2Game.h:1983
-static void R912() {
+static void R913() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA5Q3Strc T;
     const char* const N = "D2QuestDataA5Q3Strc";
@@ -33136,10 +33150,10 @@ static void R912() {
     D2FFI_S(D2QuestGUIDStrc);
     D2FFI_S(POINT);
 }
-static d2_lua_ffi_dump::Add s_tR912(&R912);
+static d2_lua_ffi_dump::Add s_tR913(&R913);
 
 // D2QuestDataA5Q4Strc: Source/D2Game/D2Game.h:2045
-static void R913() {
+static void R914() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA5Q4Strc T;
     const char* const N = "D2QuestDataA5Q4Strc";
@@ -33157,10 +33171,10 @@ static void R913() {
     D2FFI_F(pRoomTarget);
     D2FFI_S(D2QuestGUIDStrc);
 }
-static d2_lua_ffi_dump::Add s_tR913(&R913);
+static d2_lua_ffi_dump::Add s_tR914(&R914);
 
 // D2QuestDataA5Q5Strc: Source/D2Game/D2Game.h:2060
-static void R914() {
+static void R915() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA5Q5Strc T;
     const char* const N = "D2QuestDataA5Q5Strc";
@@ -33203,10 +33217,10 @@ static void R914() {
     D2FFI_F(nSummitDoorGUID);
     D2FFI_F(nSummitDoorObjectMode);
 }
-static d2_lua_ffi_dump::Add s_tR914(&R914);
+static d2_lua_ffi_dump::Add s_tR915(&R915);
 
 // D2QuestDataA5Q6Strc: Source/D2Game/D2Game.h:2101
-static void R915() {
+static void R916() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataA5Q6Strc T;
     const char* const N = "D2QuestDataA5Q6Strc";
@@ -33236,10 +33250,10 @@ static void R915() {
     D2FFI_F(nQuestFlags);
     D2FFI_S(D2QuestGUIDStrc);
 }
-static d2_lua_ffi_dump::Add s_tR915(&R915);
+static d2_lua_ffi_dump::Add s_tR916(&R916);
 
 // D2QuestDataCallbacksStrc: Source/D2Game/D2Game.h:2132
-static void R916() {
+static void R917() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataCallbacksStrc T;
     const char* const N = "D2QuestDataCallbacksStrc";
@@ -33248,10 +33262,10 @@ static void R916() {
     D2FFI_F(fpQuestStateHandler);
     D2FFI_S(QUESTCALLBACKFN);
 }
-static d2_lua_ffi_dump::Add s_tR916(&R916);
+static d2_lua_ffi_dump::Add s_tR917(&R917);
 
 // D2QuestDataStrc: Source/D2Game/D2Game.h:2180
-static void R917() {
+static void R918() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestDataStrc T;
     const char* const N = "D2QuestDataStrc";
@@ -33286,10 +33300,10 @@ static void R917() {
     D2FFI_S(eD2Quests);
     D2FFI_S(eD2QuestsInternal);
 }
-static d2_lua_ffi_dump::Add s_tR917(&R917);
+static d2_lua_ffi_dump::Add s_tR918(&R918);
 
 // D2QuestGUIDStrc: Source/D2Game/D2Game.h:1302
-static void R918() {
+static void R919() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestGUIDStrc T;
     const char* const N = "D2QuestGUIDStrc";
@@ -33299,10 +33313,10 @@ static void R918() {
     D2FFI_F(nPlayerCount);
     D2FFI_F(field2_0x82);
 }
-static d2_lua_ffi_dump::Add s_tR918(&R918);
+static d2_lua_ffi_dump::Add s_tR919(&R919);
 
 // D2QuestIconsPositionningStrc: Source/globals/globals.h:888
-static void R919() {
+static void R920() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestIconsPositionningStrc T;
     const char* const N = "D2QuestIconsPositionningStrc";
@@ -33313,10 +33327,10 @@ static void R919() {
     D2FFI_F(nClickAreaX);
     D2FFI_F(nClickAreaY);
 }
-static d2_lua_ffi_dump::Add s_tR919(&R919);
+static d2_lua_ffi_dump::Add s_tR920(&R920);
 
 // D2QuestInitDataExtended: Source/D2Game/D2Game.h:2208
-static void R920() {
+static void R921() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestInitDataExtended T;
     const char* const N = "D2QuestInitDataExtended";
@@ -33333,10 +33347,10 @@ static void R920() {
     D2FFI_S(eD2Quests);
     D2FFI_S(eD2QuestsInternal);
 }
-static d2_lua_ffi_dump::Add s_tR920(&R920);
+static d2_lua_ffi_dump::Add s_tR921(&R921);
 
 // D2QuestInitDataSimple: Source/globals/globals.h:898
-static void R921() {
+static void R922() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestInitDataSimple T;
     const char* const N = "D2QuestInitDataSimple";
@@ -33345,10 +33359,10 @@ static void R921() {
     D2FFI_F(fpQuestData);
     D2FFI_F(nAct);
 }
-static d2_lua_ffi_dump::Add s_tR921(&R921);
+static d2_lua_ffi_dump::Add s_tR922(&R922);
 
 // D2QuestJoinFrameSlotUnion: Source/D2Game/Quests/QUESTS.h:144
-static void R922() {
+static void R923() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestJoinFrameSlotUnion T;
     const char* const N = "D2QuestJoinFrameSlotUnion";
@@ -33358,10 +33372,10 @@ static void R922() {
     D2FFI_F(sPacket0x89);
     D2FFI_S(D2GSPacketClt0x89);
 }
-static d2_lua_ffi_dump::Add s_tR922(&R922);
+static d2_lua_ffi_dump::Add s_tR923(&R923);
 
 // D2QuestLogEntryStrc: Source/D2Client/D2Client.h:2753
-static void R923() {
+static void R924() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestLogEntryStrc T;
     const char* const N = "D2QuestLogEntryStrc";
@@ -33379,10 +33393,10 @@ static void R923() {
     D2FFI_F(bQuestActive);
     D2FFI_F(nDisplayState);
 }
-static d2_lua_ffi_dump::Add s_tR923(&R923);
+static d2_lua_ffi_dump::Add s_tR924(&R924);
 
 // D2QuestLogInfoStrc: Source/D2Client/D2Client.h:2769
-static void R924() {
+static void R925() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestLogInfoStrc T;
     const char* const N = "D2QuestLogInfoStrc";
@@ -33396,10 +33410,10 @@ static void R924() {
     D2FFI_F(nStringIndex);
     D2FFI_F(nQuestId);
 }
-static d2_lua_ffi_dump::Add s_tR924(&R924);
+static d2_lua_ffi_dump::Add s_tR925(&R925);
 
 // D2QuestLogPanelRectStrc: Source/D2Client/D2Client.h:2781
-static void R925() {
+static void R926() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestLogPanelRectStrc T;
     const char* const N = "D2QuestLogPanelRectStrc";
@@ -33411,10 +33425,10 @@ static void R925() {
     D2FFI_F(nBottom);
     D2FFI_F(nTextY);
 }
-static d2_lua_ffi_dump::Add s_tR925(&R925);
+static d2_lua_ffi_dump::Add s_tR926(&R926);
 
 // D2QuestLogStrc: Source/D2Client/D2Client.h:2791
-static void R926() {
+static void R927() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestLogStrc T;
     const char* const N = "D2QuestLogStrc";
@@ -33458,10 +33472,10 @@ static void R926() {
     D2FFI_F(nZooSpawnCounter);
     D2FFI_S(D2QuestLogEntryStrc);
 }
-static d2_lua_ffi_dump::Add s_tR926(&R926);
+static d2_lua_ffi_dump::Add s_tR927(&R927);
 
 // D2QuestSpecificDataUnion: Source/D2Game/D2Game.h:2138
-static void R927() {
+static void R928() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestSpecificDataUnion T;
     const char* const N = "D2QuestSpecificDataUnion";
@@ -33503,10 +33517,10 @@ static void R927() {
     D2FFI_F(pA4Q0);
     D2FFI_F(pA4Q4);
 }
-static d2_lua_ffi_dump::Add s_tR927(&R927);
+static d2_lua_ffi_dump::Add s_tR928(&R928);
 
 // D2QuestTimerStrc: Source/D2Game/D2Game.h:2221
-static void R928() {
+static void R929() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2QuestTimerStrc T;
     const char* const N = "D2QuestTimerStrc";
@@ -33518,10 +33532,10 @@ static void R928() {
     D2FFI_F(dwTimeout);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR928(&R928);
+static d2_lua_ffi_dump::Add s_tR929(&R929);
 
 // D2RC4StateStrc: Source/D2Client/D2Client.h:2832
-static void R929() {
+static void R930() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RC4StateStrc T;
     const char* const N = "D2RC4StateStrc";
@@ -33531,10 +33545,10 @@ static void R929() {
     D2FFI_F(nIndexI);
     D2FFI_F(nIndexJ);
 }
-static d2_lua_ffi_dump::Add s_tR929(&R929);
+static d2_lua_ffi_dump::Add s_tR930(&R930);
 
 // D2RareAffixCandidateStrc: Source/D2Game/Skills/Items.h:51
-static void R930() {
+static void R931() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RareAffixCandidateStrc T;
     const char* const N = "D2RareAffixCandidateStrc";
@@ -33543,10 +33557,10 @@ static void R930() {
     D2FFI_F(nAffixIndex);
     D2FFI_F(pAffixTxt);
 }
-static d2_lua_ffi_dump::Add s_tR930(&R930);
+static d2_lua_ffi_dump::Add s_tR931(&R931);
 
 // D2RareAffixTableStrc: Source/D2Common/DataTbls/ItemTbls.h:194
-static void R931() {
+static void R932() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RareAffixTableStrc T;
     const char* const N = "D2RareAffixTableStrc";
@@ -33557,10 +33571,10 @@ static void R931() {
     D2FFI_F(pSuffixStart);
     D2FFI_F(pPrefixStart);
 }
-static d2_lua_ffi_dump::Add s_tR931(&R931);
+static d2_lua_ffi_dump::Add s_tR932(&R932);
 
 // D2RareAffixTxt: Source/D2Common/Items/ItemMods.h:56
-static void R932() {
+static void R933() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RareAffixTxt T;
     const char* const N = "D2RareAffixTxt";
@@ -33595,10 +33609,10 @@ static void R932() {
     D2FFI_F(field_0x46);
     D2FFI_F(field_0x47);
 }
-static d2_lua_ffi_dump::Add s_tR932(&R932);
+static d2_lua_ffi_dump::Add s_tR933(&R933);
 
 // D2RealmCharListCacheEntryStrc: Source/D2Launch/D2Launch.h:136
-static void R933() {
+static void R934() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RealmCharListCacheEntryStrc T;
     const char* const N = "D2RealmCharListCacheEntryStrc";
@@ -33609,11 +33623,11 @@ static void R933() {
     D2FFI_F(nExpireTick);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR933(&R933);
+static d2_lua_ffi_dump::Add s_tR934(&R934);
 
 // D2RenderClipOutStrc: Source/D2Glide/D2Glide.h:70
 #if (defined(_WIN32))
-static void R934() {
+static void R935() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RenderClipOutStrc T;
     const char* const N = "D2RenderClipOutStrc";
@@ -33624,11 +33638,11 @@ static void R934() {
     D2FFI_F(nSkipTop);
     D2FFI_F(nDrawHeight);
 }
-static d2_lua_ffi_dump::Add s_tR934(&R934);
+static d2_lua_ffi_dump::Add s_tR935(&R935);
 #endif
 
 // D2RenderStatisticsStrc: Source/globals/globals.h:906
-static void R935() {
+static void R936() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RenderStatisticsStrc T;
     const char* const N = "D2RenderStatisticsStrc";
@@ -33643,11 +33657,11 @@ static void R935() {
     D2FFI_F(nGlideLargeTextureCacheMemBytes);
     D2FFI_F(field_0x24);
 }
-static d2_lua_ffi_dump::Add s_tR935(&R935);
+static d2_lua_ffi_dump::Add s_tR936(&R936);
 
 // D2RendererCoreStrc: Source/D2DDraw/D2DDraw.h:51
 #if (defined(_WIN32))
-static void R936() {
+static void R937() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RendererCoreStrc T;
     const char* const N = "D2RendererCoreStrc";
@@ -33656,11 +33670,11 @@ static void R936() {
     D2FFI_F(sLock);
     D2FFI_S(CRITICAL_SECTION);
 }
-static d2_lua_ffi_dump::Add s_tR936(&R936);
+static d2_lua_ffi_dump::Add s_tR937(&R937);
 #endif
 
 // D2RendererFunctionsStrc: Source/D2gfx/D2gfx.public.h:77
-static void R937() {
+static void R938() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RendererFunctionsStrc T;
     const char* const N = "D2RendererFunctionsStrc";
@@ -33721,10 +33735,10 @@ static void R937() {
     D2FFI_F(nfpDebugFillBackBuffer);
     D2FFI_F(nfpClearCaches);
 }
-static d2_lua_ffi_dump::Add s_tR937(&R937);
+static d2_lua_ffi_dump::Add s_tR938(&R938);
 
 // D2RepairTypeEntryStrc: Source/D2Common/Items/ItemMods.h:89
-static void R938() {
+static void R939() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RepairTypeEntryStrc T;
     const char* const N = "D2RepairTypeEntryStrc";
@@ -33735,10 +33749,10 @@ static void R938() {
     D2FFI_F(eType);
     D2FFI_S(eD2ItemTypes);
 }
-static d2_lua_ffi_dump::Add s_tR938(&R938);
+static d2_lua_ffi_dump::Add s_tR939(&R939);
 
 // D2ResistTableEntry: Source/D2Game/D2Game.h:2273
-static void R939() {
+static void R940() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ResistTableEntry T;
     const char* const N = "D2ResistTableEntry";
@@ -33757,10 +33771,10 @@ static void R939() {
     D2FFI_F(field_28);
     D2FFI_S(eD2UnitStat);
 }
-static d2_lua_ffi_dump::Add s_tR939(&R939);
+static d2_lua_ffi_dump::Add s_tR940(&R940);
 
 // D2RoomCollisionGridStrc: Source/D2Common/D2Common.h:7028
-static void R940() {
+static void R941() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RoomCollisionGridStrc T;
     const char* const N = "D2RoomCollisionGridStrc";
@@ -33772,10 +33786,10 @@ static void R940() {
     D2FFI_S(D2DrlgRoomCoordsStrc);
     D2FFI_S(eCollisionFlags);
 }
-static d2_lua_ffi_dump::Add s_tR940(&R940);
+static d2_lua_ffi_dump::Add s_tR941(&R941);
 
 // D2RoomCoordListStrc: Source/D2Common/D2Common.h:7036
-static void R941() {
+static void R942() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RoomCoordListStrc T;
     const char* const N = "D2RoomCoordListStrc";
@@ -33791,10 +33805,10 @@ static void R941() {
     D2FFI_S(D2DrlgCoordStrc);
     D2FFI_S(RECT);
 }
-static d2_lua_ffi_dump::Add s_tR941(&R941);
+static d2_lua_ffi_dump::Add s_tR942(&R942);
 
 // D2RoomExStrc: Source/D2Common/D2Common.h:1218
-static void R942() {
+static void R943() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RoomExStrc T;
     const char* const N = "D2RoomExStrc";
@@ -33830,10 +33844,10 @@ static void R942() {
     D2FFI_S(D2DrlgRoomExDataUnion);
     D2FFI_S(D2SeedStrc);
 }
-static d2_lua_ffi_dump::Add s_tR942(&R942);
+static d2_lua_ffi_dump::Add s_tR943(&R943);
 
 // D2RoomStrc: Source/D2Common/D2Common.h:7048
-static void R943() {
+static void R944() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RoomStrc T;
     const char* const N = "D2RoomStrc";
@@ -33863,10 +33877,10 @@ static void R943() {
     D2FFI_S(D2DrlgRoomCoordsStrc);
     D2FFI_S(D2SeedStrc);
 }
-static d2_lua_ffi_dump::Add s_tR943(&R943);
+static d2_lua_ffi_dump::Add s_tR944(&R944);
 
 // D2RosterLinkListStrc: Source/D2Client/D2Client.h:2840
-static void R944() {
+static void R945() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RosterLinkListStrc T;
     const char* const N = "D2RosterLinkListStrc";
@@ -33875,10 +33889,10 @@ static void R944() {
     D2FFI_F(nRosterGUID);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR944(&R944);
+static d2_lua_ffi_dump::Add s_tR945(&R945);
 
 // D2RosterMercArg: Source/D2Client/D2Client.h:2847
-static void R945() {
+static void R946() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RosterMercArg T;
     const char* const N = "D2RosterMercArg";
@@ -33888,10 +33902,10 @@ static void R945() {
     D2FFI_F(nInitSeed);
     D2FFI_F(nZero);
 }
-static d2_lua_ffi_dump::Add s_tR945(&R945);
+static d2_lua_ffi_dump::Add s_tR946(&R946);
 
 // D2RosterPartyListStrc: Source/D2Client/D2Client.h:2855
-static void R946() {
+static void R947() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RosterPartyListStrc T;
     const char* const N = "D2RosterPartyListStrc";
@@ -33903,10 +33917,10 @@ static void R946() {
     D2FFI_F(pOwner);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR946(&R946);
+static d2_lua_ffi_dump::Add s_tR947(&R947);
 
 // D2RosterPetSeedStrc: Source/D2Client/D2Client.h:2866
-static void R947() {
+static void R948() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RosterPetSeedStrc T;
     const char* const N = "D2RosterPetSeedStrc";
@@ -33916,10 +33930,10 @@ static void R947() {
     D2FFI_F(nState);
     D2FFI_S(D2SeedStrc);
 }
-static d2_lua_ffi_dump::Add s_tR947(&R947);
+static d2_lua_ffi_dump::Add s_tR948(&R948);
 
 // D2RosterPetStrc: Source/D2Client/D2Client.h:2874
-static void R948() {
+static void R949() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RosterPetStrc T;
     const char* const N = "D2RosterPetStrc";
@@ -33939,10 +33953,10 @@ static void R948() {
     D2FFI_S(D2RosterPetSeedStrc);
     D2FFI_S(eD2LevelId);
 }
-static d2_lua_ffi_dump::Add s_tR948(&R948);
+static d2_lua_ffi_dump::Add s_tR949(&R949);
 
 // D2RosterStrc: Source/D2Client/D2Client.h:2890
-static void R949() {
+static void R950() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RosterStrc T;
     const char* const N = "D2RosterStrc";
@@ -33970,10 +33984,10 @@ static void R949() {
     D2FFI_F(pNext);
     D2FFI_S(eD2LevelId);
 }
-static d2_lua_ffi_dump::Add s_tR949(&R949);
+static d2_lua_ffi_dump::Add s_tR950(&R950);
 
 // D2RuneTableStrc: Source/D2Common/D2Common.h:7146
-static void R950() {
+static void R951() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RuneTableStrc T;
     const char* const N = "D2RuneTableStrc";
@@ -34004,10 +34018,10 @@ static void R950() {
     D2FFI_F(sEntry);
     D2FFI_S(D2SetsTxtFStrc);
 }
-static d2_lua_ffi_dump::Add s_tR950(&R950);
+static d2_lua_ffi_dump::Add s_tR951(&R951);
 
 // D2RunesTxt: Source/D2Common/D2Common.h:7075
-static void R951() {
+static void R952() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RunesTxt T;
     const char* const N = "D2RunesTxt";
@@ -34064,10 +34078,10 @@ static void R951() {
     D2FFI_F(t1min7);
     D2FFI_F(t1max7);
 }
-static d2_lua_ffi_dump::Add s_tR951(&R951);
+static d2_lua_ffi_dump::Add s_tR952(&R952);
 
 // D2RunesTxtTableStrc: Source/D2Common/D2Common.h:7130
-static void R952() {
+static void R953() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2RunesTxtTableStrc T;
     const char* const N = "D2RunesTxtTableStrc";
@@ -34076,10 +34090,10 @@ static void R952() {
     D2FFI_F(nSize);
     D2FFI_F(pTable);
 }
-static d2_lua_ffi_dump::Add s_tR952(&R952);
+static d2_lua_ffi_dump::Add s_tR953(&R953);
 
 // D2SCmdPayload_5u32_u8: Source/D2Client/Game/SCmd.h:564
-static void R953() {
+static void R954() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SCmdPayload_5u32_u8 T;
     const char* const N = "D2SCmdPayload_5u32_u8";
@@ -34091,10 +34105,10 @@ static void R953() {
     D2FFI_F(field_0x16);
     D2FFI_F(field_0x17);
 }
-static d2_lua_ffi_dump::Add s_tR953(&R953);
+static d2_lua_ffi_dump::Add s_tR954(&R954);
 
 // D2SCmdPayload_u32_u16: Source/D2Client/Game/SCmd.h:574
-static void R954() {
+static void R955() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SCmdPayload_u32_u16 T;
     const char* const N = "D2SCmdPayload_u32_u16";
@@ -34105,10 +34119,10 @@ static void R954() {
     D2FFI_F(field_0x6);
     D2FFI_F(field_0x7);
 }
-static d2_lua_ffi_dump::Add s_tR954(&R954);
+static d2_lua_ffi_dump::Add s_tR955(&R955);
 
 // D2SCmdPayload_u32_u16_u8: Source/D2Client/Game/SCmd.h:588
-static void R955() {
+static void R956() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SCmdPayload_u32_u16_u8 T;
     const char* const N = "D2SCmdPayload_u32_u16_u8";
@@ -34119,10 +34133,10 @@ static void R955() {
     D2FFI_F(nData6);
     D2FFI_F(field_0x7);
 }
-static d2_lua_ffi_dump::Add s_tR955(&R955);
+static d2_lua_ffi_dump::Add s_tR956(&R956);
 
 // D2SErrMessageSourceStrc: Source/Storm/Source/SErr.h:32
-static void R956() {
+static void R957() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SErrMessageSourceStrc T;
     const char* const N = "D2SErrMessageSourceStrc";
@@ -34135,10 +34149,10 @@ static void R956() {
     D2FFI_F(pNext);
     D2FFI_S(HMODULE);
 }
-static d2_lua_ffi_dump::Add s_tR956(&R956);
+static d2_lua_ffi_dump::Add s_tR957(&R957);
 
 // D2SFileSignatureKeyStrc: Source/Fog/Fog.h:595
-static void R957() {
+static void R958() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SFileSignatureKeyStrc T;
     const char* const N = "D2SFileSignatureKeyStrc";
@@ -34147,10 +34161,10 @@ static void R957() {
     D2FFI_F(szKeyResourceName);
     D2FFI_F(dwAuthResult);
 }
-static d2_lua_ffi_dump::Add s_tR957(&R957);
+static d2_lua_ffi_dump::Add s_tR958(&R958);
 
 // D2SLogStrc: Source/Storm/Source/SLog.h:20
-static void R958() {
+static void R959() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SLogStrc T;
     const char* const N = "D2SLogStrc";
@@ -34167,10 +34181,10 @@ static void R958() {
     D2FFI_S(BOOL);
     D2FFI_S(HANDLE);
 }
-static d2_lua_ffi_dump::Add s_tR958(&R958);
+static d2_lua_ffi_dump::Add s_tR959(&R959);
 
 // D2SMemTablesStrc: Source/Storm/Source/SMem.h:82
-static void R959() {
+static void R960() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SMemTablesStrc T;
     const char* const N = "D2SMemTablesStrc";
@@ -34179,10 +34193,10 @@ static void R959() {
     D2FFI_F(aLowestSetBitIndex);
     D2FFI_F(aUppercaseTable);
 }
-static d2_lua_ffi_dump::Add s_tR959(&R959);
+static d2_lua_ffi_dump::Add s_tR960(&R960);
 
 // D2SSCompDeflateBlockEntryStrc: Source/Fog/Fog.h:602
-static void R960() {
+static void R961() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SSCompDeflateBlockEntryStrc T;
     const char* const N = "D2SSCompDeflateBlockEntryStrc";
@@ -34194,10 +34208,10 @@ static void R960() {
     D2FFI_F(max_chain);
     D2FFI_F(func);
 }
-static d2_lua_ffi_dump::Add s_tR960(&R960);
+static d2_lua_ffi_dump::Add s_tR961(&R961);
 
 // D2SUnitEventStrc: Source/D2Game/D2Game.h:2312
-static void R961() {
+static void R962() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SUnitEventStrc T;
     const char* const N = "D2SUnitEventStrc";
@@ -34215,10 +34229,10 @@ static void R961() {
     D2FFI_F(pNext);
     D2FFI_S(eD2Skills);
 }
-static d2_lua_ffi_dump::Add s_tR961(&R961);
+static d2_lua_ffi_dump::Add s_tR962(&R962);
 
 // D2SUnitMsg23Strc: Source/D2Game/D2Game.h:2327
-static void R962() {
+static void R963() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SUnitMsg23Strc T;
     const char* const N = "D2SUnitMsg23Strc";
@@ -34228,10 +34242,10 @@ static void R962() {
     D2FFI_F(nSkillId);
     D2FFI_F(nSkillSlot);
 }
-static d2_lua_ffi_dump::Add s_tR962(&R962);
+static d2_lua_ffi_dump::Add s_tR963(&R963);
 
 // D2SUnitMsg99Strc: Source/D2Game/D2Game.h:2335
-static void R963() {
+static void R964() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SUnitMsg99Strc T;
     const char* const N = "D2SUnitMsg99Strc";
@@ -34243,10 +34257,10 @@ static void R963() {
     D2FFI_F(dwTargetGUID);
     D2FFI_F(field_0x8);
 }
-static d2_lua_ffi_dump::Add s_tR963(&R963);
+static d2_lua_ffi_dump::Add s_tR964(&R964);
 
 // D2SUnitMsg9AStrc: Source/D2Game/D2Game.h:2345
-static void R964() {
+static void R965() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SUnitMsg9AStrc T;
     const char* const N = "D2SUnitMsg9AStrc";
@@ -34260,10 +34274,10 @@ static void R964() {
     D2FFI_F(field_0x8);
     D2FFI_F(pad_0x9);
 }
-static d2_lua_ffi_dump::Add s_tR964(&R964);
+static d2_lua_ffi_dump::Add s_tR965(&R965);
 
 // D2SUnitMsg9EStrc: Source/D2Game/D2Game.h:2357
-static void R965() {
+static void R966() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SUnitMsg9EStrc T;
     const char* const N = "D2SUnitMsg9EStrc";
@@ -34276,10 +34290,10 @@ static void R965() {
     D2FFI_F(field_0x7);
     D2FFI_F(dwStatValue);
 }
-static d2_lua_ffi_dump::Add s_tR965(&R965);
+static d2_lua_ffi_dump::Add s_tR966(&R966);
 
 // D2SUnitMsgA1Strc: Source/D2Game/D2Game.h:2368
-static void R966() {
+static void R967() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SUnitMsgA1Strc T;
     const char* const N = "D2SUnitMsgA1Strc";
@@ -34293,10 +34307,10 @@ static void R966() {
     D2FFI_F(nOldValue);
     D2FFI_F(nNewValue);
 }
-static d2_lua_ffi_dump::Add s_tR966(&R966);
+static d2_lua_ffi_dump::Add s_tR967(&R967);
 
 // D2SUnitMsgA3Strc: Source/D2Game/D2Game.h:2380
-static void R967() {
+static void R968() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SUnitMsgA3Strc T;
     const char* const N = "D2SUnitMsgA3Strc";
@@ -34316,10 +34330,10 @@ static void R967() {
     D2FFI_F(dwParam2);
     D2FFI_S(eD2UnitType);
 }
-static d2_lua_ffi_dump::Add s_tR967(&R967);
+static d2_lua_ffi_dump::Add s_tR968(&R968);
 
 // D2SUnitMsgA4Strc: Source/D2Game/D2Game.h:2397
-static void R968() {
+static void R969() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SUnitMsgA4Strc T;
     const char* const N = "D2SUnitMsgA4Strc";
@@ -34328,10 +34342,10 @@ static void R968() {
     D2FFI_F(nClassId);
     D2FFI_F(pad_0x2);
 }
-static d2_lua_ffi_dump::Add s_tR968(&R968);
+static d2_lua_ffi_dump::Add s_tR969(&R969);
 
 // D2SUnitMsgA5Strc: Source/D2Game/D2Game.h:2406
-static void R969() {
+static void R970() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SUnitMsgA5Strc T;
     const char* const N = "D2SUnitMsgA5Strc";
@@ -34344,10 +34358,10 @@ static void R969() {
     D2FFI_F(nUnitGUID);
     D2FFI_F(nSkillId);
 }
-static d2_lua_ffi_dump::Add s_tR969(&R969);
+static d2_lua_ffi_dump::Add s_tR970(&R970);
 
 // D2SUnitMsgABStrc: Source/D2Game/D2Game.h:2417
-static void R970() {
+static void R971() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SUnitMsgABStrc T;
     const char* const N = "D2SUnitMsgABStrc";
@@ -34360,10 +34374,10 @@ static void R970() {
     D2FFI_F(nUnitGUID);
     D2FFI_F(nHpPercent128);
 }
-static d2_lua_ffi_dump::Add s_tR970(&R970);
+static d2_lua_ffi_dump::Add s_tR971(&R971);
 
 // D2SUnitMsgArgsUnion: Source/D2Game/D2Game.h:2428
-static void R971() {
+static void R972() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SUnitMsgArgsUnion T;
     const char* const N = "D2SUnitMsgArgsUnion";
@@ -34388,10 +34402,10 @@ static void R971() {
     D2FFI_S(D2SUnitMsgA5Strc);
     D2FFI_S(D2SUnitMsgABStrc);
 }
-static d2_lua_ffi_dump::Add s_tR971(&R971);
+static d2_lua_ffi_dump::Add s_tR972(&R972);
 
 // D2SUnitMsgStrc: Source/D2Game/D2Game.h:2442
-static void R972() {
+static void R973() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SUnitMsgStrc T;
     const char* const N = "D2SUnitMsgStrc";
@@ -34403,10 +34417,10 @@ static void R972() {
     D2FFI_F(uArgs);
     D2FFI_S(D2SUnitMsgArgsUnion);
 }
-static d2_lua_ffi_dump::Add s_tR972(&R972);
+static d2_lua_ffi_dump::Add s_tR973(&R973);
 
 // D2SUnitProxyStrc_Line0x85: Source/D2Game/D2Game.h:2460
-static void R973() {
+static void R974() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SUnitProxyStrc_Line0x85 T;
     const char* const N = "D2SUnitProxyStrc_Line0x85";
@@ -34418,10 +34432,10 @@ static void R973() {
     D2FFI_F(nEntryType);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR973(&R973);
+static d2_lua_ffi_dump::Add s_tR974(&R974);
 
 // D2SUnitStairs: Source/D2Game/Unit/SUnit.h:42
-static void R974() {
+static void R975() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SUnitStairs T;
     const char* const N = "D2SUnitStairs";
@@ -34433,10 +34447,10 @@ static void R974() {
     D2FFI_F(pRoom);
     D2FFI_F(pGame);
 }
-static d2_lua_ffi_dump::Add s_tR974(&R974);
+static d2_lua_ffi_dump::Add s_tR975(&R975);
 
 // D2SaveFileBufferStrc: Source/D2Launch/Launcher.h:32
-static void R975() {
+static void R976() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveFileBufferStrc T;
     const char* const N = "D2SaveFileBufferStrc";
@@ -34446,10 +34460,10 @@ static void R975() {
     D2FFI_F(abTail);
     D2FFI_S(D2SaveFileHeaderStrc);
 }
-static d2_lua_ffi_dump::Add s_tR975(&R975);
+static d2_lua_ffi_dump::Add s_tR976(&R976);
 
 // D2SaveFileHeaderStrc: Source/Fog/Fog.h:560
-static void R976() {
+static void R977() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveFileHeaderStrc T;
     const char* const N = "D2SaveFileHeaderStrc";
@@ -34489,10 +34503,10 @@ static void R976() {
     D2FFI_S(D2SaveHotKeyStrc);
     D2FFI_S(__time32_t);
 }
-static d2_lua_ffi_dump::Add s_tR976(&R976);
+static d2_lua_ffi_dump::Add s_tR977(&R977);
 
 // D2SaveFileNpcStrc: Source/D2Game/Player/PlayerSave.h:74
-static void R977() {
+static void R978() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveFileNpcStrc T;
     const char* const N = "D2SaveFileNpcStrc";
@@ -34503,10 +34517,10 @@ static void R977() {
     D2FFI_F(pActNpcData);
     D2FFI_F(pActNpcBitInfo);
 }
-static d2_lua_ffi_dump::Add s_tR977(&R977);
+static d2_lua_ffi_dump::Add s_tR978(&R978);
 
 // D2SaveFileQuestsStrc: Source/D2Game/Player/PlayerSave.h:83
-static void R978() {
+static void R979() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveFileQuestsStrc T;
     const char* const N = "D2SaveFileQuestsStrc";
@@ -34517,10 +34531,10 @@ static void R978() {
     D2FFI_F(nSize);
     D2FFI_F(pActQuests);
 }
-static d2_lua_ffi_dump::Add s_tR978(&R978);
+static d2_lua_ffi_dump::Add s_tR979(&R979);
 
 // D2SaveFileWaypointsStrc: Source/D2Game/Player/PlayerSave.h:111
-static void R979() {
+static void R980() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveFileWaypointsStrc T;
     const char* const N = "D2SaveFileWaypointsStrc";
@@ -34532,10 +34546,10 @@ static void R979() {
     D2FFI_F(pActWaypoints);
     D2FFI_S(D2SaveWaypointListStrc);
 }
-static d2_lua_ffi_dump::Add s_tR979(&R979);
+static d2_lua_ffi_dump::Add s_tR980(&R980);
 
 // D2SaveHandSkillStrc: Source/Fog/Fog.h:542
-static void R980() {
+static void R981() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveHandSkillStrc T;
     const char* const N = "D2SaveHandSkillStrc";
@@ -34544,10 +34558,10 @@ static void R980() {
     D2FFI_F(nSkillId);
     D2FFI_F(nItemIndex);
 }
-static d2_lua_ffi_dump::Add s_tR980(&R980);
+static d2_lua_ffi_dump::Add s_tR981(&R981);
 
 // D2SaveHeaderStrc: Source/Fog/Save.h:41
-static void R981() {
+static void R982() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveHeaderStrc T;
     const char* const N = "D2SaveHeaderStrc";
@@ -34578,10 +34592,10 @@ static void R981() {
     D2FFI_F(byGuildInfoC);
     D2FFI_F(byInitSeedByte);
 }
-static d2_lua_ffi_dump::Add s_tR981(&R981);
+static d2_lua_ffi_dump::Add s_tR982(&R982);
 
 // D2SaveHotKeyStrc: Source/Fog/Fog.h:551
-static void R982() {
+static void R983() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveHotKeyStrc T;
     const char* const N = "D2SaveHotKeyStrc";
@@ -34590,10 +34604,10 @@ static void R982() {
     D2FFI_F(nSkillIdAndHand);
     D2FFI_F(nItemIndex);
 }
-static d2_lua_ffi_dump::Add s_tR982(&R982);
+static d2_lua_ffi_dump::Add s_tR983(&R983);
 
 // D2SaveWaypointListEntryStrc: Source/D2Game/Player/PlayerSave.h:95
-static void R983() {
+static void R984() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveWaypointListEntryStrc T;
     const char* const N = "D2SaveWaypointListEntryStrc";
@@ -34605,10 +34619,10 @@ static void R983() {
     D2FFI_F(field1_0x10);
     D2FFI_F(field2_0x14);
 }
-static d2_lua_ffi_dump::Add s_tR983(&R983);
+static d2_lua_ffi_dump::Add s_tR984(&R984);
 
 // D2SaveWaypointListStrc: Source/D2Game/Player/PlayerSave.h:105
-static void R984() {
+static void R985() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SaveWaypointListStrc T;
     const char* const N = "D2SaveWaypointListStrc";
@@ -34617,10 +34631,10 @@ static void R984() {
     D2FFI_F(pWaypoints);
     D2FFI_S(D2SaveWaypointListEntryStrc);
 }
-static d2_lua_ffi_dump::Add s_tR984(&R984);
+static d2_lua_ffi_dump::Add s_tR985(&R985);
 
 // D2ScompArenaStrc: Source/Storm/Source/SComp.h:69
-static void R985() {
+static void R986() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ScompArenaStrc T;
     const char* const N = "D2ScompArenaStrc";
@@ -34630,10 +34644,10 @@ static void R985() {
     D2FFI_F(nSize);
     D2FFI_F(pBase);
 }
-static d2_lua_ffi_dump::Add s_tR985(&R985);
+static d2_lua_ffi_dump::Add s_tR986(&R986);
 
 // D2ScreenMessageListStrc: Source/D2Client/D2Client.h:2915
-static void R986() {
+static void R987() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ScreenMessageListStrc T;
     const char* const N = "D2ScreenMessageListStrc";
@@ -34642,10 +34656,10 @@ static void R986() {
     D2FFI_F(pHead);
     D2FFI_F(nCount);
 }
-static d2_lua_ffi_dump::Add s_tR986(&R986);
+static d2_lua_ffi_dump::Add s_tR987(&R987);
 
 // D2SeedStrc: Source/D2Common/D2Common.h:983
-static void R987() {
+static void R988() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SeedStrc T;
     const char* const N = "D2SeedStrc";
@@ -34654,10 +34668,10 @@ static void R987() {
     D2FFI_F(nSeedLow);
     D2FFI_F(nSeedHigh);
 }
-static d2_lua_ffi_dump::Add s_tR987(&R987);
+static d2_lua_ffi_dump::Add s_tR988(&R988);
 
 // D2ServerCmdStrc: Source/D2Common/D2Common.h:7174
-static void R988() {
+static void R989() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ServerCmdStrc T;
     const char* const N = "D2ServerCmdStrc";
@@ -34668,10 +34682,10 @@ static void R988() {
     D2FFI_F(field2_0x8);
     D2FFI_F(aBuffers);
 }
-static d2_lua_ffi_dump::Add s_tR988(&R988);
+static d2_lua_ffi_dump::Add s_tR989(&R989);
 
 // D2ServerMessageHandleStrc: Source/D2Client/D2Client.h:2922
-static void R989() {
+static void R990() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ServerMessageHandleStrc T;
     const char* const N = "D2ServerMessageHandleStrc";
@@ -34685,10 +34699,10 @@ static void R989() {
     D2FFI_F(nMaxDistance);
     D2FFI_F(nTargetX);
 }
-static d2_lua_ffi_dump::Add s_tR989(&R989);
+static d2_lua_ffi_dump::Add s_tR990(&R990);
 
 // D2SetItemsTxt: Source/D2Common/D2Common.h:7205
-static void R990() {
+static void R991() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SetItemsTxt T;
     const char* const N = "D2SetItemsTxt";
@@ -34721,10 +34735,10 @@ static void R990() {
     D2FFI_S(D2SetItemsTxtEntry);
     D2FFI_S(D2UniqueSetItemsTxtEntry);
 }
-static d2_lua_ffi_dump::Add s_tR990(&R990);
+static d2_lua_ffi_dump::Add s_tR991(&R991);
 
 // D2SetItemsTxtEntry: Source/D2Common/D2Common.h:7183
-static void R991() {
+static void R992() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SetItemsTxtEntry T;
     const char* const N = "D2SetItemsTxtEntry";
@@ -34739,10 +34753,10 @@ static void R991() {
     D2FFI_F(aminb);
     D2FFI_F(amaxb);
 }
-static d2_lua_ffi_dump::Add s_tR991(&R991);
+static d2_lua_ffi_dump::Add s_tR992(&R992);
 
 // D2SetsTxt: Source/D2Common/D2Common.h:7247
-static void R992() {
+static void R993() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SetsTxt T;
     const char* const N = "D2SetsTxt";
@@ -34764,10 +34778,10 @@ static void R992() {
     D2FFI_S(D2SetsTxtFStrc);
     D2FFI_S(D2SetsTxtPStrc);
 }
-static d2_lua_ffi_dump::Add s_tR992(&R992);
+static d2_lua_ffi_dump::Add s_tR993(&R993);
 
 // D2SetsTxtFStrc: Source/D2Common/D2Common.h:7137
-static void R993() {
+static void R994() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SetsTxtFStrc T;
     const char* const N = "D2SetsTxtFStrc";
@@ -34778,10 +34792,10 @@ static void R993() {
     D2FFI_F(fmin);
     D2FFI_F(fmax);
 }
-static d2_lua_ffi_dump::Add s_tR993(&R993);
+static d2_lua_ffi_dump::Add s_tR994(&R994);
 
 // D2SetsTxtPStrc: Source/D2Common/D2Common.h:7234
-static void R994() {
+static void R995() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SetsTxtPStrc T;
     const char* const N = "D2SetsTxtPStrc";
@@ -34796,10 +34810,10 @@ static void R994() {
     D2FFI_F(pminb);
     D2FFI_F(pmaxb);
 }
-static d2_lua_ffi_dump::Add s_tR994(&R994);
+static d2_lua_ffi_dump::Add s_tR995(&R995);
 
 // D2SevtHandlerNodeStrc: Source/Storm/Source/SEVT.h:36
-static void R995() {
+static void R996() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SevtHandlerNodeStrc T;
     const char* const N = "D2SevtHandlerNodeStrc";
@@ -34810,10 +34824,10 @@ static void R995() {
     D2FFI_F(pfnHandler);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR995(&R995);
+static d2_lua_ffi_dump::Add s_tR996(&R996);
 
 // D2SevtHandlerTableStrc: Source/Storm/Source/SEVT.h:46
-static void R996() {
+static void R997() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SevtHandlerTableStrc T;
     const char* const N = "D2SevtHandlerTableStrc";
@@ -34824,10 +34838,10 @@ static void R996() {
     D2FFI_F(nHandlerCount);
     D2FFI_F(pPrevState);
 }
-static d2_lua_ffi_dump::Add s_tR996(&R996);
+static d2_lua_ffi_dump::Add s_tR997(&R997);
 
 // D2SevtTypeEntryStrc: Source/Storm/Source/SEVT.h:56
-static void R997() {
+static void R998() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SevtTypeEntryStrc T;
     const char* const N = "D2SevtTypeEntryStrc";
@@ -34839,10 +34853,10 @@ static void R997() {
     D2FFI_F(pHandlerTable);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR997(&R997);
+static d2_lua_ffi_dump::Add s_tR998(&R998);
 
 // D2Sha1ContextStrc: Source/Storm/Source/SSignature.h:29
-static void R998() {
+static void R999() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2Sha1ContextStrc T;
     const char* const N = "D2Sha1ContextStrc";
@@ -34854,10 +34868,10 @@ static void R998() {
     D2FFI_F(aBuffer);
     D2FFI_F(dwUnknown5C);
 }
-static d2_lua_ffi_dump::Add s_tR998(&R998);
+static d2_lua_ffi_dump::Add s_tR999(&R999);
 
 // D2ShrineDispatchEntryStrc: Source/globals/globals.h:920
-static void R999() {
+static void R1000() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ShrineDispatchEntryStrc T;
     const char* const N = "D2ShrineDispatchEntryStrc";
@@ -34869,10 +34883,10 @@ static void R999() {
     D2FFI_F(nOverlayIdInactive);
     D2FFI_F(nSoundId);
 }
-static d2_lua_ffi_dump::Add s_tR999(&R999);
+static d2_lua_ffi_dump::Add s_tR1000(&R1000);
 
 // D2ShrinesTableEntryStrc: Source/D2Game/D2Game.globals.h:50
-static void R1000() {
+static void R1001() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ShrinesTableEntryStrc T;
     const char* const N = "D2ShrinesTableEntryStrc";
@@ -34884,10 +34898,10 @@ static void R1000() {
     D2FFI_S(eD2States);
     D2FFI_S(eD2UnitStat);
 }
-static d2_lua_ffi_dump::Add s_tR1000(&R1000);
+static d2_lua_ffi_dump::Add s_tR1001(&R1001);
 
 // D2ShrinesTxt: Source/D2Client/D2Client.h:2934
-static void R1001() {
+static void R1002() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ShrinesTxt T;
     const char* const N = "D2ShrinesTxt";
@@ -34906,10 +34920,10 @@ static void R1001() {
     D2FFI_F(pad0xB3);
     D2FFI_F(dwLevelMin);
 }
-static d2_lua_ffi_dump::Add s_tR1001(&R1001);
+static d2_lua_ffi_dump::Add s_tR1002(&R1002);
 
 // D2SidAuthCheckPacketStrc: Source/Bnclient/net_sid.h:109
-static void R1002() {
+static void R1003() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SidAuthCheckPacketStrc T;
     const char* const N = "D2SidAuthCheckPacketStrc";
@@ -34925,10 +34939,10 @@ static void R1002() {
     D2FFI_F(szTail);
     D2FFI_S(D2CDKeyHashStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1002(&R1002);
+static d2_lua_ffi_dump::Add s_tR1003(&R1003);
 
 // D2SidPasswordProofInputStrc: Source/Bnclient/net_sid.h:52
-static void R1003() {
+static void R1004() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SidPasswordProofInputStrc T;
     const char* const N = "D2SidPasswordProofInputStrc";
@@ -34939,10 +34953,10 @@ static void R1003() {
     D2FFI_F(abPasswordHash);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1003(&R1003);
+static d2_lua_ffi_dump::Add s_tR1004(&R1004);
 
 // D2SkillAreaDamageArgStrc: Source/D2Game/Skills/SkillAss.h:40
-static void R1004() {
+static void R1005() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillAreaDamageArgStrc T;
     const char* const N = "D2SkillAreaDamageArgStrc";
@@ -34958,10 +34972,10 @@ static void R1004() {
     D2FFI_F(_pad12);
     D2FFI_F(_pad13);
 }
-static d2_lua_ffi_dump::Add s_tR1004(&R1004);
+static d2_lua_ffi_dump::Add s_tR1005(&R1005);
 
 // D2SkillArgStrc: Source/D2Common/D2Common.h:7265
-static void R1005() {
+static void R1006() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillArgStrc T;
     const char* const N = "D2SkillArgStrc";
@@ -34993,10 +35007,10 @@ static void R1005() {
     D2FFI_S(eD2Skills);
     D2FFI_S(eMissilesId);
 }
-static d2_lua_ffi_dump::Add s_tR1005(&R1005);
+static d2_lua_ffi_dump::Add s_tR1006(&R1006);
 
 // D2SkillAuraArgStrc: Source/D2Game/Skills/SkillPal.h:27
-static void R1006() {
+static void R1007() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillAuraArgStrc T;
     const char* const N = "D2SkillAuraArgStrc";
@@ -35013,10 +35027,10 @@ static void R1006() {
     D2FFI_F(nFlag);
     D2FFI_F(pExtra);
 }
-static d2_lua_ffi_dump::Add s_tR1006(&R1006);
+static d2_lua_ffi_dump::Add s_tR1007(&R1007);
 
 // D2SkillAuraCtxStrc: Source/D2Game/Skills/SkillNec.h:100
-static void R1007() {
+static void R1008() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillAuraCtxStrc T;
     const char* const N = "D2SkillAuraCtxStrc";
@@ -35035,10 +35049,10 @@ static void R1007() {
     D2FFI_F(anExtra);
     D2FFI_S(eD2Skills);
 }
-static d2_lua_ffi_dump::Add s_tR1007(&R1007);
+static d2_lua_ffi_dump::Add s_tR1008(&R1008);
 
 // D2SkillAuraTargetArgStrc: Source/D2Game/Skills/SkillAma.h:26
-static void R1008() {
+static void R1009() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillAuraTargetArgStrc T;
     const char* const N = "D2SkillAuraTargetArgStrc";
@@ -35053,10 +35067,10 @@ static void R1008() {
     D2FFI_S(eD2Skills);
     D2FFI_S(eD2States);
 }
-static d2_lua_ffi_dump::Add s_tR1008(&R1008);
+static d2_lua_ffi_dump::Add s_tR1009(&R1009);
 
 // D2SkillCalcContextStrc: Source/D2Common/Skills/Skills.h:656
-static void R1009() {
+static void R1010() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillCalcContextStrc T;
     const char* const N = "D2SkillCalcContextStrc";
@@ -35067,10 +35081,10 @@ static void R1009() {
     D2FFI_F(nSkillLevel);
     D2FFI_S(eD2Skills);
 }
-static d2_lua_ffi_dump::Add s_tR1009(&R1009);
+static d2_lua_ffi_dump::Add s_tR1010(&R1010);
 
 // D2SkillCalcOperandStackStrc: Source/Fog/Skills.h:39
-static void R1010() {
+static void R1011() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillCalcOperandStackStrc T;
     const char* const N = "D2SkillCalcOperandStackStrc";
@@ -35081,10 +35095,10 @@ static void R1010() {
     D2FFI_F(nTop);
     D2FFI_F(nPrecedenceDepth);
 }
-static d2_lua_ffi_dump::Add s_tR1010(&R1010);
+static d2_lua_ffi_dump::Add s_tR1011(&R1011);
 
 // D2SkillCalcTxt: Source/D2Common/D2Common.h:7293
-static void R1011() {
+static void R1012() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillCalcTxt T;
     const char* const N = "D2SkillCalcTxt";
@@ -35092,10 +35106,10 @@ static void R1011() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(code);
 }
-static d2_lua_ffi_dump::Add s_tR1011(&R1011);
+static d2_lua_ffi_dump::Add s_tR1012(&R1012);
 
 // D2SkillCallbackContextStrc: Source/D2Game/D2Game.h:2289
-static void R1012() {
+static void R1013() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillCallbackContextStrc T;
     const char* const N = "D2SkillCallbackContextStrc";
@@ -35106,10 +35120,10 @@ static void R1012() {
     D2FFI_F(nHitCount);
     D2FFI_F(pCallbackArg);
 }
-static d2_lua_ffi_dump::Add s_tR1012(&R1012);
+static d2_lua_ffi_dump::Add s_tR1013(&R1013);
 
 // D2SkillChargeDescStrc: Source/D2Client/D2Client.h:2951
-static void R1013() {
+static void R1014() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillChargeDescStrc T;
     const char* const N = "D2SkillChargeDescStrc";
@@ -35121,10 +35135,10 @@ static void R1013() {
     D2FFI_F(wDescStrNeg);
     D2FFI_F(nDescVal);
 }
-static d2_lua_ffi_dump::Add s_tR1013(&R1013);
+static d2_lua_ffi_dump::Add s_tR1014(&R1014);
 
 // D2SkillCurseArgStrc: Source/D2Game/Skills/SkillAss.h:54
-static void R1014() {
+static void R1015() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillCurseArgStrc T;
     const char* const N = "D2SkillCurseArgStrc";
@@ -35139,10 +35153,10 @@ static void R1014() {
     D2FFI_S(eD2Skills);
     D2FFI_S(eD2States);
 }
-static d2_lua_ffi_dump::Add s_tR1014(&R1014);
+static d2_lua_ffi_dump::Add s_tR1015(&R1015);
 
 // D2SkillDescTxt: Source/D2Common/D2Common.h:7299
-static void R1015() {
+static void R1016() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillDescTxt T;
     const char* const N = "D2SkillDescTxt";
@@ -35188,10 +35202,10 @@ static void R1015() {
     D2FFI_F(dsc2calcb);
     D2FFI_F(dsc3calcb);
 }
-static d2_lua_ffi_dump::Add s_tR1015(&R1015);
+static d2_lua_ffi_dump::Add s_tR1016(&R1016);
 
 // D2SkillHitCountArgStrc: Source/D2Game/Skills/SkillPal.h:52
-static void R1016() {
+static void R1017() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillHitCountArgStrc T;
     const char* const N = "D2SkillHitCountArgStrc";
@@ -35201,10 +35215,10 @@ static void R1016() {
     D2FFI_F(nSkillLvl);
     D2FFI_F(nHitCount);
 }
-static d2_lua_ffi_dump::Add s_tR1016(&R1016);
+static d2_lua_ffi_dump::Add s_tR1017(&R1017);
 
 // D2SkillListStrc: Source/D2Common/D2Common.h:7343
-static void R1017() {
+static void R1018() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillListStrc T;
     const char* const N = "D2SkillListStrc";
@@ -35217,10 +35231,10 @@ static void R1017() {
     D2FFI_F(pCurrentSkill);
     D2FFI_F(pLight);
 }
-static d2_lua_ffi_dump::Add s_tR1017(&R1017);
+static d2_lua_ffi_dump::Add s_tR1018(&R1018);
 
 // D2SkillNextTargetSearchStrc: Source/D2Client/Skills/Skills.h:33
-static void R1018() {
+static void R1019() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillNextTargetSearchStrc T;
     const char* const N = "D2SkillNextTargetSearchStrc";
@@ -35233,10 +35247,10 @@ static void R1018() {
     D2FFI_F(nExcludeGUID);
     D2FFI_F(nCount);
 }
-static d2_lua_ffi_dump::Add s_tR1018(&R1018);
+static d2_lua_ffi_dump::Add s_tR1019(&R1019);
 
 // D2SkillStrc: Source/D2Common/D2Common.h:7374
-static void R1019() {
+static void R1020() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillStrc T;
     const char* const N = "D2SkillStrc";
@@ -35259,10 +35273,10 @@ static void R1019() {
     D2FFI_F(nCharges);
     D2FFI_F(bItemSkill);
 }
-static d2_lua_ffi_dump::Add s_tR1019(&R1019);
+static d2_lua_ffi_dump::Add s_tR1020(&R1020);
 
 // D2SkillsHeaderTxt: Source/D2Common/D2Common.h:7354
-static void R1020() {
+static void R1021() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillsHeaderTxt T;
     const char* const N = "D2SkillsHeaderTxt";
@@ -35270,10 +35284,10 @@ static void R1020() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(skill);
 }
-static d2_lua_ffi_dump::Add s_tR1020(&R1020);
+static d2_lua_ffi_dump::Add s_tR1021(&R1021);
 
 // D2SkillsPerClassCounter: Source/D2Common/D2Common.h:7362
-static void R1021() {
+static void R1022() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillsPerClassCounter T;
     const char* const N = "D2SkillsPerClassCounter";
@@ -35287,10 +35301,10 @@ static void R1021() {
     D2FFI_F(Druid);
     D2FFI_F(Assassin);
 }
-static d2_lua_ffi_dump::Add s_tR1021(&R1021);
+static d2_lua_ffi_dump::Add s_tR1022(&R1022);
 
 // D2SkillsPerClassStrc: Source/D2Common/Skills/Skills.h:738
-static void R1022() {
+static void R1023() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillsPerClassStrc T;
     const char* const N = "D2SkillsPerClassStrc";
@@ -35304,10 +35318,10 @@ static void R1022() {
     D2FFI_F(Druid);
     D2FFI_F(Assassin);
 }
-static d2_lua_ffi_dump::Add s_tR1022(&R1022);
+static d2_lua_ffi_dump::Add s_tR1023(&R1023);
 
 // D2SkillsTxt: Source/D2Common/D2Common.h:7395
-static void R1023() {
+static void R1024() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SkillsTxt T;
     const char* const N = "D2SkillsTxt";
@@ -35508,10 +35522,10 @@ static void R1023() {
     D2FFI_F(costadd);
     D2FFI_S(eD2ElementalDamageType);
 }
-static d2_lua_ffi_dump::Add s_tR1023(&R1023);
+static d2_lua_ffi_dump::Add s_tR1024(&R1024);
 
 // D2SmackerContextStrc: Source/D2Multi/D2Multi.h:116
-static void R1024() {
+static void R1025() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SmackerContextStrc T;
     const char* const N = "D2SmackerContextStrc";
@@ -35523,10 +35537,10 @@ static void R1024() {
     D2FFI_F(nX);
     D2FFI_F(nY);
 }
-static d2_lua_ffi_dump::Add s_tR1024(&R1024);
+static d2_lua_ffi_dump::Add s_tR1025(&R1025);
 
 // D2SmackerGlideBufferStrc: Source/globals/globals.h:931
-static void R1025() {
+static void R1026() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SmackerGlideBufferStrc T;
     const char* const N = "D2SmackerGlideBufferStrc";
@@ -35535,10 +35549,10 @@ static void R1025() {
     D2FFI_F(aPaletteLUT);
     D2FFI_F(pFrameBuffer);
 }
-static d2_lua_ffi_dump::Add s_tR1025(&R1025);
+static d2_lua_ffi_dump::Add s_tR1026(&R1026);
 
 // D2SockaddrInStrc: Source/Fog/Fog.h:322
-static void R1026() {
+static void R1027() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SockaddrInStrc T;
     const char* const N = "D2SockaddrInStrc";
@@ -35551,10 +35565,10 @@ static void R1026() {
     D2FFI_S(in_addr);
     D2FFI_S(u_short);
 }
-static d2_lua_ffi_dump::Add s_tR1026(&R1026);
+static d2_lua_ffi_dump::Add s_tR1027(&R1027);
 
 // D2SocketOffsetStrc: Source/globals/globals.h:939
-static void R1027() {
+static void R1028() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SocketOffsetStrc T;
     const char* const N = "D2SocketOffsetStrc";
@@ -35563,10 +35577,10 @@ static void R1027() {
     D2FFI_F(nX);
     D2FFI_F(nY);
 }
-static d2_lua_ffi_dump::Add s_tR1027(&R1027);
+static d2_lua_ffi_dump::Add s_tR1028(&R1028);
 
 // D2SoundChannelNodeStrc: Source/D2Client/D2Client.h:2961
-static void R1028() {
+static void R1029() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SoundChannelNodeStrc T;
     const char* const N = "D2SoundChannelNodeStrc";
@@ -35575,10 +35589,10 @@ static void R1028() {
     D2FFI_F(pChannel);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1028(&R1028);
+static d2_lua_ffi_dump::Add s_tR1029(&R1029);
 
 // D2SoundChannelStrc: Source/D2Client/D2Client.h:2968
-static void R1029() {
+static void R1030() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SoundChannelStrc T;
     const char* const N = "D2SoundChannelStrc";
@@ -35608,10 +35622,10 @@ static void R1029() {
     D2FFI_F(nFadeStartTime);
     D2FFI_F(nFadeEndTime);
 }
-static d2_lua_ffi_dump::Add s_tR1029(&R1029);
+static d2_lua_ffi_dump::Add s_tR1030(&R1030);
 
 // D2SoundEaxEnvironStrc: Source/D2Client/D2Client.h:2996
-static void R1030() {
+static void R1031() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SoundEaxEnvironStrc T;
     const char* const N = "D2SoundEaxEnvironStrc";
@@ -35631,10 +35645,10 @@ static void R1030() {
     D2FFI_F(fRoomRolloff);
     D2FFI_F(fAirAbsorptionHF);
 }
-static d2_lua_ffi_dump::Add s_tR1030(&R1030);
+static d2_lua_ffi_dump::Add s_tR1031(&R1031);
 
 // D2SoundEnvironTxt: Source/D2Client/D2Client.h:3014
-static void R1031() {
+static void R1032() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SoundEnvironTxt T;
     const char* const N = "D2SoundEnvironTxt";
@@ -35663,10 +35677,10 @@ static void R1031() {
     D2FFI_F(EAX_Room_Roll);
     D2FFI_F(EAX_Air_Absorb);
 }
-static d2_lua_ffi_dump::Add s_tR1031(&R1031);
+static d2_lua_ffi_dump::Add s_tR1032(&R1032);
 
 // D2SoundListNodeStrc: Source/D2Client/D2Client.h:3041
-static void R1032() {
+static void R1033() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SoundListNodeStrc T;
     const char* const N = "D2SoundListNodeStrc";
@@ -35675,10 +35689,10 @@ static void R1032() {
     D2FFI_F(nItemKey);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1032(&R1032);
+static d2_lua_ffi_dump::Add s_tR1033(&R1033);
 
 // D2SoundSmpStrc: Source/D2Client/D2Client.h:3048
-static void R1033() {
+static void R1034() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SoundSmpStrc T;
     const char* const N = "D2SoundSmpStrc";
@@ -35719,10 +35733,10 @@ static void R1033() {
     D2FFI_M(4);
 #endif
 }
-static d2_lua_ffi_dump::Add s_tR1033(&R1033);
+static d2_lua_ffi_dump::Add s_tR1034(&R1034);
 
 // D2SoundStringKeyStrc: Source/D2Client/D2Client.h:3079
-static void R1034() {
+static void R1035() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SoundStringKeyStrc T;
     const char* const N = "D2SoundStringKeyStrc";
@@ -35731,10 +35745,10 @@ static void R1034() {
     D2FFI_F(nSoundId);
     D2FFI_F(nStringKey);
 }
-static d2_lua_ffi_dump::Add s_tR1034(&R1034);
+static d2_lua_ffi_dump::Add s_tR1035(&R1035);
 
 // D2SoundWavCacheEntryStrc: Source/D2Client/D2Client.h:3126
-static void R1035() {
+static void R1036() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SoundWavCacheEntryStrc T;
     const char* const N = "D2SoundWavCacheEntryStrc";
@@ -35746,10 +35760,10 @@ static void R1035() {
     D2FFI_F(bStereo);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1035(&R1035);
+static d2_lua_ffi_dump::Add s_tR1036(&R1036);
 
 // D2SoundsTxt: Source/D2Client/D2Client.h:3088
-static void R1036() {
+static void R1037() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SoundsTxt T;
     const char* const N = "D2SoundsTxt";
@@ -35789,10 +35803,10 @@ static void R1036() {
     D2FFI_F(nLoadState);
     D2FFI_F(nRefCount);
 }
-static d2_lua_ffi_dump::Add s_tR1036(&R1036);
+static d2_lua_ffi_dump::Add s_tR1037(&R1037);
 
 // D2SoundsTxtSmall: Source/D2Common/D2Common.h:7603
-static void R1037() {
+static void R1038() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SoundsTxtSmall T;
     const char* const N = "D2SoundsTxtSmall";
@@ -35800,10 +35814,10 @@ static void R1037() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(Sound);
 }
-static d2_lua_ffi_dump::Add s_tR1037(&R1037);
+static d2_lua_ffi_dump::Add s_tR1038(&R1038);
 
 // D2SpeechBankStrc: Source/D2Client/D2Client.h:3136
-static void R1038() {
+static void R1039() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SpeechBankStrc T;
     const char* const N = "D2SpeechBankStrc";
@@ -35816,10 +35830,10 @@ static void R1038() {
     D2FFI_F(nPlayerClass);
     D2FFI_S(eD2Quests);
 }
-static d2_lua_ffi_dump::Add s_tR1038(&R1038);
+static d2_lua_ffi_dump::Add s_tR1039(&R1039);
 
 // D2SpellSelGridIndexStrc: Source/D2Client/UI/SpellSel.h:36
-static void R1039() {
+static void R1040() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SpellSelGridIndexStrc T;
     const char* const N = "D2SpellSelGridIndexStrc";
@@ -35828,10 +35842,10 @@ static void R1039() {
     D2FFI_F(nCount);
     D2FFI_F(dwParam);
 }
-static d2_lua_ffi_dump::Add s_tR1039(&R1039);
+static d2_lua_ffi_dump::Add s_tR1040(&R1040);
 
 // D2SpellSelGridRegionStrc: Source/D2Client/D2Client.h:3146
-static void R1040() {
+static void R1041() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SpellSelGridRegionStrc T;
     const char* const N = "D2SpellSelGridRegionStrc";
@@ -35844,10 +35858,10 @@ static void R1040() {
     D2FFI_F(sGridIndex);
     D2FFI_F(pad_3c0);
 }
-static d2_lua_ffi_dump::Add s_tR1040(&R1040);
+static d2_lua_ffi_dump::Add s_tR1041(&R1041);
 
 // D2SpriteCache: Source/D2Client/D2Client.h:3157
-static void R1041() {
+static void R1042() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SpriteCache T;
     const char* const N = "D2SpriteCache";
@@ -35856,10 +35870,10 @@ static void R1041() {
     D2FFI_F(aEntries);
     D2FFI_S(D2SpriteCacheEntryStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1041(&R1041);
+static d2_lua_ffi_dump::Add s_tR1042(&R1042);
 
 // D2SpriteCacheEntryStrc: Source/D2CMP/D2CMP.h:201
-static void R1042() {
+static void R1043() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SpriteCacheEntryStrc T;
     const char* const N = "D2SpriteCacheEntryStrc";
@@ -35873,10 +35887,10 @@ static void R1042() {
     D2FFI_F(pNext);
     D2FFI_F(pPrev);
 }
-static d2_lua_ffi_dump::Add s_tR1042(&R1042);
+static d2_lua_ffi_dump::Add s_tR1043(&R1043);
 
 // D2SpriteDecodeRequestStrc: Source/D2CMP/D2CMP.h:213
-static void R1043() {
+static void R1044() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SpriteDecodeRequestStrc T;
     const char* const N = "D2SpriteDecodeRequestStrc";
@@ -35890,10 +35904,10 @@ static void R1043() {
     D2FFI_F(pDecodedFrames);
     D2FFI_F(nDecodedSize);
 }
-static d2_lua_ffi_dump::Add s_tR1043(&R1043);
+static d2_lua_ffi_dump::Add s_tR1044(&R1044);
 
 // D2Srp: Source/Storm/D2Srp.h:28
-static void R1044() {
+static void R1045() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2Srp T;
     const char* const N = "D2Srp";
@@ -35907,10 +35921,10 @@ static void R1044() {
     D2FFI_F(aOutputBuffer);
     D2FFI_F(nBytesAvailable);
 }
-static d2_lua_ffi_dump::Add s_tR1044(&R1044);
+static d2_lua_ffi_dump::Add s_tR1045(&R1045);
 
 // D2SrpCredentialsStrc: Source/Bnclient/Bnclient.h:101
-static void R1045() {
+static void R1046() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SrpCredentialsStrc T;
     const char* const N = "D2SrpCredentialsStrc";
@@ -35923,10 +35937,10 @@ static void R1045() {
     D2FFI_F(aSessionKey_K);
     D2FFI_F(aClientProof_M1);
 }
-static d2_lua_ffi_dump::Add s_tR1045(&R1045);
+static d2_lua_ffi_dump::Add s_tR1046(&R1046);
 
 // D2SrpSaltVerifierStrc: Source/Bnclient/Bnclient.h:112
-static void R1046() {
+static void R1047() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SrpSaltVerifierStrc T;
     const char* const N = "D2SrpSaltVerifierStrc";
@@ -35935,10 +35949,10 @@ static void R1046() {
     D2FFI_F(aSalt);
     D2FFI_F(aVerifier);
 }
-static d2_lua_ffi_dump::Add s_tR1046(&R1046);
+static d2_lua_ffi_dump::Add s_tR1047(&R1047);
 
 // D2SrpSeedEntropyStrc: Source/Bnclient/SRP/SRP.h:71
-static void R1047() {
+static void R1048() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SrpSeedEntropyStrc T;
     const char* const N = "D2SrpSeedEntropyStrc";
@@ -35949,10 +35963,10 @@ static void R1047() {
     D2FFI_F(nRand);
     D2FFI_S(__time32_t);
 }
-static d2_lua_ffi_dump::Add s_tR1047(&R1047);
+static d2_lua_ffi_dump::Add s_tR1048(&R1048);
 
 // D2SrpServerSessionStrc: Source/Bnclient/SRP/SRP.h:57
-static void R1048() {
+static void R1049() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SrpServerSessionStrc T;
     const char* const N = "D2SrpServerSessionStrc";
@@ -35968,10 +35982,10 @@ static void R1048() {
     D2FFI_F(aClientProof_M1);
     D2FFI_F(aServerProof_M2);
 }
-static d2_lua_ffi_dump::Add s_tR1048(&R1048);
+static d2_lua_ffi_dump::Add s_tR1049(&R1049);
 
 // D2SsigContextStrc: Source/Storm/Source/SSignature.h:39
-static void R1049() {
+static void R1050() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SsigContextStrc T;
     const char* const N = "D2SsigContextStrc";
@@ -35989,10 +36003,10 @@ static void R1049() {
     D2FFI_F(sSha1);
     D2FFI_S(D2Sha1ContextStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1049(&R1049);
+static d2_lua_ffi_dump::Add s_tR1050(&R1050);
 
 // D2StatDescRowStrc: Source/globals/globals.h:949
-static void R1050() {
+static void R1051() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StatDescRowStrc T;
     const char* const N = "D2StatDescRowStrc";
@@ -36004,10 +36018,10 @@ static void R1050() {
     D2FFI_F(nStringId);
     D2FFI_F(nTextWidth);
 }
-static d2_lua_ffi_dump::Add s_tR1050(&R1050);
+static d2_lua_ffi_dump::Add s_tR1051(&R1051);
 
 // D2StatInfoStrc: Source/D2Common/D2Common.h:7717
-static void R1051() {
+static void R1052() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StatInfoStrc T;
     const char* const N = "D2StatInfoStrc";
@@ -36017,10 +36031,10 @@ static void R1051() {
     D2FFI_F(wStatCount);
     D2FFI_F(wStatCapacity);
 }
-static d2_lua_ffi_dump::Add s_tR1051(&R1051);
+static d2_lua_ffi_dump::Add s_tR1052(&R1052);
 
 // D2StatKeyStrc: Source/D2Common/D2Common.h:7725
-static void R1052() {
+static void R1053() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StatKeyStrc T;
     const char* const N = "D2StatKeyStrc";
@@ -36029,10 +36043,10 @@ static void R1052() {
     D2FFI_F(wSubIndex);
     D2FFI_F(wStatIndex);
 }
-static d2_lua_ffi_dump::Add s_tR1052(&R1052);
+static d2_lua_ffi_dump::Add s_tR1053(&R1053);
 
 // D2StatKeyUnion: Source/D2Common/D2Common.h:7734
-static void R1053() {
+static void R1054() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StatKeyUnion T;
     const char* const N = "D2StatKeyUnion";
@@ -36042,10 +36056,10 @@ static void R1053() {
     D2FFI_F(nPackedStatId);
     D2FFI_S(D2StatKeyStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1053(&R1053);
+static d2_lua_ffi_dump::Add s_tR1054(&R1054);
 
 // D2StatListExStrc: Source/D2Common/D2Common.h:7760
-static void R1054() {
+static void R1055() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StatListExStrc T;
     const char* const N = "D2StatListExStrc";
@@ -36064,10 +36078,10 @@ static void R1054() {
     D2FFI_S(D2StatInfoStrc);
     D2FFI_S(D2StatListStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1054(&R1054);
+static d2_lua_ffi_dump::Add s_tR1055(&R1055);
 
 // D2StatListStrc: Source/D2Common/D2Common.h:7741
-static void R1055() {
+static void R1056() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StatListStrc T;
     const char* const N = "D2StatListStrc";
@@ -36092,10 +36106,10 @@ static void R1055() {
     D2FFI_S(eD2States);
     D2FFI_S(eD2UnitType);
 }
-static d2_lua_ffi_dump::Add s_tR1055(&R1055);
+static d2_lua_ffi_dump::Add s_tR1056(&R1056);
 
 // D2StatPanelRowStrc: Source/globals/globals.h:960
-static void R1056() {
+static void R1057() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StatPanelRowStrc T;
     const char* const N = "D2StatPanelRowStrc";
@@ -36106,10 +36120,10 @@ static void R1056() {
     D2FFI_F(nX2);
     D2FFI_F(nStatId);
 }
-static d2_lua_ffi_dump::Add s_tR1056(&R1056);
+static d2_lua_ffi_dump::Add s_tR1057(&R1057);
 
 // D2StatScreenButtonStrc: Source/globals/globals.h:970
-static void R1057() {
+static void R1058() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StatScreenButtonStrc T;
     const char* const N = "D2StatScreenButtonStrc";
@@ -36120,10 +36134,10 @@ static void R1057() {
     D2FFI_F(bHitTest);
     D2FFI_F(nStatId);
 }
-static d2_lua_ffi_dump::Add s_tR1057(&R1057);
+static d2_lua_ffi_dump::Add s_tR1058(&R1058);
 
 // D2StatStrc: Source/D2Common/D2Common.h:7774
-static void R1058() {
+static void R1059() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StatStrc T;
     const char* const N = "D2StatStrc";
@@ -36133,10 +36147,10 @@ static void R1058() {
     D2FFI_F(nStatValue);
     D2FFI_S(D2StatKeyUnion);
 }
-static d2_lua_ffi_dump::Add s_tR1058(&R1058);
+static d2_lua_ffi_dump::Add s_tR1059(&R1059);
 
 // D2StateExArgStrc: Source/D2Game/D2Game.h:2298
-static void R1059() {
+static void R1060() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StateExArgStrc T;
     const char* const N = "D2StateExArgStrc";
@@ -36155,10 +36169,10 @@ static void R1059() {
     D2FFI_S(eD2States);
     D2FFI_S(eD2UnitStat);
 }
-static d2_lua_ffi_dump::Add s_tR1059(&R1059);
+static d2_lua_ffi_dump::Add s_tR1060(&R1060);
 
 // D2StatesDataTbls: Source/D2Common/D2Common.h:7611
-static void R1060() {
+static void R1061() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StatesDataTbls T;
     const char* const N = "D2StatesDataTbls";
@@ -36166,10 +36180,10 @@ static void R1060() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(nStateBitmask);
 }
-static d2_lua_ffi_dump::Add s_tR1060(&R1060);
+static d2_lua_ffi_dump::Add s_tR1061(&R1061);
 
 // D2StatesTxt: Source/D2Common/D2Common.h:7617
-static void R1061() {
+static void R1062() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StatesTxt T;
     const char* const N = "D2StatesTxt";
@@ -36246,10 +36260,10 @@ static void R1061() {
     D2FFI_F(skill);
     D2FFI_F(missile);
 }
-static d2_lua_ffi_dump::Add s_tR1061(&R1061);
+static d2_lua_ffi_dump::Add s_tR1062(&R1062);
 
 // D2StaticFieldArgStrc: Source/D2Game/Skills/SkillSor.h:29
-static void R1062() {
+static void R1063() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StaticFieldArgStrc T;
     const char* const N = "D2StaticFieldArgStrc";
@@ -36262,10 +36276,10 @@ static void R1062() {
     D2FFI_F(eElemType);
     D2FFI_S(eSkillEType);
 }
-static d2_lua_ffi_dump::Add s_tR1062(&R1062);
+static d2_lua_ffi_dump::Add s_tR1063(&R1063);
 
 // D2StaticPathStrc: Source/D2Common/D2Common.h:7701
-static void R1063() {
+static void R1064() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StaticPathStrc T;
     const char* const N = "D2StaticPathStrc";
@@ -36283,10 +36297,10 @@ static void R1063() {
     D2FFI_F(field_0x1E);
     D2FFI_F(field_0x1F);
 }
-static d2_lua_ffi_dump::Add s_tR1063(&R1063);
+static d2_lua_ffi_dump::Add s_tR1064(&R1064);
 
 // D2StorePageTxt: Source/D2Common/D2Common.h:7781
-static void R1064() {
+static void R1065() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StorePageTxt T;
     const char* const N = "D2StorePageTxt";
@@ -36294,10 +36308,10 @@ static void R1064() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(code);
 }
-static d2_lua_ffi_dump::Add s_tR1064(&R1064);
+static d2_lua_ffi_dump::Add s_tR1065(&R1065);
 
 // D2StormAsyncCompletionStrc: Source/Storm/Storm.h:429
-static void R1065() {
+static void R1066() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAsyncCompletionStrc T;
     const char* const N = "D2StormAsyncCompletionStrc";
@@ -36305,10 +36319,10 @@ static void R1065() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(pfnComplete);
 }
-static d2_lua_ffi_dump::Add s_tR1065(&R1065);
+static d2_lua_ffi_dump::Add s_tR1066(&R1066);
 
 // D2StormAsyncOpStrc: Source/Storm/Storm.h:435
-static void R1066() {
+static void R1067() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAsyncOpStrc T;
     const char* const N = "D2StormAsyncOpStrc";
@@ -36333,10 +36347,10 @@ static void R1066() {
     D2FFI_F(pCompletion);
     D2FFI_S(HANDLE);
 }
-static d2_lua_ffi_dump::Add s_tR1066(&R1066);
+static d2_lua_ffi_dump::Add s_tR1067(&R1067);
 
 // D2StormAudioStreamRec: Source/Storm/Source/SFile.h:184
-static void R1067() {
+static void R1068() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormAudioStreamRec T;
     const char* const N = "D2StormAudioStreamRec";
@@ -36364,10 +36378,10 @@ static void R1067() {
     D2FFI_F(field_0x49);
     D2FFI_F(nRefCount);
 }
-static d2_lua_ffi_dump::Add s_tR1067(&R1067);
+static d2_lua_ffi_dump::Add s_tR1068(&R1068);
 
 // D2StormCryptApiStrc: Source/Storm/Source/SFile.h:210
-static void R1068() {
+static void R1069() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormCryptApiStrc T;
     const char* const N = "D2StormCryptApiStrc";
@@ -36392,10 +36406,10 @@ static void R1068() {
     D2FFI_S(pfnCryptSignHashA);
     D2FFI_S(pfnCryptVerifySignatureA);
 }
-static d2_lua_ffi_dump::Add s_tR1068(&R1068);
+static d2_lua_ffi_dump::Add s_tR1069(&R1069);
 
 // D2StormLinkWords: Source/D2Headers/d2_platform.h:755
-static void R1069() {
+static void R1070() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormLinkWords T;
     const char* const N = "D2StormLinkWords";
@@ -36405,10 +36419,10 @@ static void R1069() {
     D2FFI_F(m_next);
     D2FFI_S(D2StormLinkWords);
 }
-static d2_lua_ffi_dump::Add s_tR1069(&R1069);
+static d2_lua_ffi_dump::Add s_tR1070(&R1070);
 
 // D2StormListHead: Source/D2Client/Game/Game.h:108
-static void R1070() {
+static void R1071() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StormListHead T;
     const char* const N = "D2StormListHead";
@@ -36418,10 +36432,10 @@ static void R1070() {
     D2FFI_F(terminator);
     D2FFI_S(StormLinkStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1070(&R1070);
+static d2_lua_ffi_dump::Add s_tR1071(&R1071);
 
 // D2StringTableTblFileStrc: Source/D2Lang/D2Lang.h:33
-static void R1071() {
+static void R1072() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2StringTableTblFileStrc T;
     const char* const N = "D2StringTableTblFileStrc";
@@ -36435,10 +36449,10 @@ static void R1071() {
     D2FFI_F(nHashMaxTries);
     D2FFI_F(dwFileSize);
 }
-static d2_lua_ffi_dump::Add s_tR1071(&R1071);
+static d2_lua_ffi_dump::Add s_tR1072(&R1072);
 
 // D2SubMissileAreaArgStrc: Source/D2Game/Missiles/MissilesMode.h:33
-static void R1072() {
+static void R1073() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SubMissileAreaArgStrc T;
     const char* const N = "D2SubMissileAreaArgStrc";
@@ -36452,10 +36466,10 @@ static void R1072() {
     D2FFI_F(nSubMissileId);
     D2FFI_S(eD2Skills);
 }
-static d2_lua_ffi_dump::Add s_tR1072(&R1072);
+static d2_lua_ffi_dump::Add s_tR1073(&R1073);
 
 // D2SuperUniquesTxt: Source/D2Common/D2Common.h:7787
-static void R1073() {
+static void R1074() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SuperUniquesTxt T;
     const char* const N = "D2SuperUniquesTxt";
@@ -36479,10 +36493,10 @@ static void R1073() {
     D2FFI_F(field_0x32);
     D2FFI_F(field_0x33);
 }
-static d2_lua_ffi_dump::Add s_tR1073(&R1073);
+static d2_lua_ffi_dump::Add s_tR1074(&R1074);
 
 // D2SystemInfoStrc: Source/Fog/Fog.h:612
-static void R1074() {
+static void R1075() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2SystemInfoStrc T;
     const char* const N = "D2SystemInfoStrc";
@@ -36496,10 +36510,10 @@ static void R1074() {
     D2FFI_F(sWinSystemInfo);
     D2FFI_S(_SYSTEM_INFO);
 }
-static d2_lua_ffi_dump::Add s_tR1074(&R1074);
+static d2_lua_ffi_dump::Add s_tR1075(&R1075);
 
 // D2TCStackEntryStrc: Source/D2Game/Items/Items/Drop.h:75
-static void R1075() {
+static void R1076() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TCStackEntryStrc T;
     const char* const N = "D2TCStackEntryStrc";
@@ -36509,10 +36523,10 @@ static void R1075() {
     D2FFI_F(nPicks);
     D2FFI_F(aQualityRatios);
 }
-static d2_lua_ffi_dump::Add s_tR1075(&R1075);
+static d2_lua_ffi_dump::Add s_tR1076(&R1076);
 
 // D2TSExplicitListHeadStrc: Source/Fog/Fog.h:623
-static void R1076() {
+static void R1077() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TSExplicitListHeadStrc T;
     const char* const N = "D2TSExplicitListHeadStrc";
@@ -36522,10 +36536,10 @@ static void R1076() {
     D2FFI_F(sTerminator);
     D2FFI_S(StormLinkStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1076(&R1076);
+static d2_lua_ffi_dump::Add s_tR1077(&R1077);
 
 // D2TaskNodeStrc: Source/D2Game/Game/Task.h:30
-static void R1077() {
+static void R1078() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TaskNodeStrc T;
     const char* const N = "D2TaskNodeStrc";
@@ -36537,10 +36551,10 @@ static void R1077() {
     D2FFI_F(sLink);
     D2FFI_S(D2LinkNodeStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1077(&R1077);
+static d2_lua_ffi_dump::Add s_tR1078(&R1078);
 
 // D2TaskQueueSlotStrc: Source/D2Game/D2Game.h:2470
-static void R1078() {
+static void R1079() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TaskQueueSlotStrc T;
     const char* const N = "D2TaskQueueSlotStrc";
@@ -36552,10 +36566,10 @@ static void R1078() {
     D2FFI_F(sSlotLink);
     D2FFI_S(D2LinkNodeStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1078(&R1078);
+static d2_lua_ffi_dump::Add s_tR1079(&R1079);
 
 // D2TextBoxStrc: Source/D2Client/D2Client.h:3163
-static void R1079() {
+static void R1080() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TextBoxStrc T;
     const char* const N = "D2TextBoxStrc";
@@ -36575,10 +36589,10 @@ static void R1079() {
     D2FFI_F(dwUnused26);
     D2FFI_F(wUnused2A);
 }
-static d2_lua_ffi_dump::Add s_tR1079(&R1079);
+static d2_lua_ffi_dump::Add s_tR1080(&R1080);
 
 // D2TextLineStrc: Source/D2Client/D2Client.h:3181
-static void R1080() {
+static void R1081() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TextLineStrc T;
     const char* const N = "D2TextLineStrc";
@@ -36587,10 +36601,10 @@ static void R1080() {
     D2FFI_F(wszLine);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1080(&R1080);
+static d2_lua_ffi_dump::Add s_tR1081(&R1081);
 
 // D2TgaHeaderStrc: Source/Storm/Source/SBMP.h:81
-static void R1081() {
+static void R1082() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TgaHeaderStrc T;
     const char* const N = "D2TgaHeaderStrc";
@@ -36609,10 +36623,10 @@ static void R1081() {
     D2FFI_F(byPixelDepth);
     D2FFI_F(byImageDescriptor);
 }
-static d2_lua_ffi_dump::Add s_tR1081(&R1081);
+static d2_lua_ffi_dump::Add s_tR1082(&R1082);
 
 // D2TileCmpSubTileOffset: Source/globals/globals.h:980
-static void R1082() {
+static void R1083() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TileCmpSubTileOffset T;
     const char* const N = "D2TileCmpSubTileOffset";
@@ -36621,10 +36635,10 @@ static void R1082() {
     D2FFI_F(nPixelCol);
     D2FFI_F(nPixelRow);
 }
-static d2_lua_ffi_dump::Add s_tR1082(&R1082);
+static d2_lua_ffi_dump::Add s_tR1083(&R1083);
 
 // D2TileCmpTileNodeStrc: Source/D2CMP/D2CMP.h:225
-static void R1083() {
+static void R1084() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TileCmpTileNodeStrc T;
     const char* const N = "D2TileCmpTileNodeStrc";
@@ -36640,10 +36654,10 @@ static void R1083() {
     D2FFI_F(pPixelBuf);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1083(&R1083);
+static d2_lua_ffi_dump::Add s_tR1084(&R1084);
 
 // D2TileCmpTileSetListStrc: Source/D2CMP/Src/Tilecmp.h:65
-static void R1084() {
+static void R1085() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TileCmpTileSetListStrc T;
     const char* const N = "D2TileCmpTileSetListStrc";
@@ -36654,10 +36668,10 @@ static void R1084() {
     D2FFI_F(nTileSetCount);
     D2FFI_F(pTileSetHead);
 }
-static d2_lua_ffi_dump::Add s_tR1084(&R1084);
+static d2_lua_ffi_dump::Add s_tR1085(&R1085);
 
 // D2TileCmpTileSetStrc: Source/D2CMP/D2CMP.h:239
-static void R1085() {
+static void R1086() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TileCmpTileSetStrc T;
     const char* const N = "D2TileCmpTileSetStrc";
@@ -36691,10 +36705,10 @@ static void R1085() {
     D2FFI_S(BYTE);
     D2FFI_S(D2PaletteEntryStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1085(&R1085);
+static d2_lua_ffi_dump::Add s_tR1086(&R1086);
 
 // D2TileLibraryEntryStrc: Source/D2Common/D2Common.h:7809
-static void R1086() {
+static void R1087() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TileLibraryEntryStrc T;
     const char* const N = "D2TileLibraryEntryStrc";
@@ -36723,10 +36737,10 @@ static void R1086() {
     D2FFI_F(pLruNode);
     D2FFI_S(BYTE);
 }
-static d2_lua_ffi_dump::Add s_tR1086(&R1086);
+static d2_lua_ffi_dump::Add s_tR1087(&R1087);
 
 // D2TileLibraryHashNodeStrc: Source/D2CMP/D2CMP.h:269
-static void R1087() {
+static void R1088() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TileLibraryHashNodeStrc T;
     const char* const N = "D2TileLibraryHashNodeStrc";
@@ -36738,10 +36752,10 @@ static void R1087() {
     D2FFI_F(pRef);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1087(&R1087);
+static d2_lua_ffi_dump::Add s_tR1088(&R1088);
 
 // D2TileLibraryHashRefStrc: Source/D2CMP/D2CMP.h:279
-static void R1088() {
+static void R1089() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TileLibraryHashRefStrc T;
     const char* const N = "D2TileLibraryHashRefStrc";
@@ -36750,10 +36764,10 @@ static void R1088() {
     D2FFI_F(pTile);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1088(&R1088);
+static d2_lua_ffi_dump::Add s_tR1089(&R1089);
 
 // D2TileLibraryHashStrc: Source/D2CMP/D2CMP.h:286
-static void R1089() {
+static void R1090() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TileLibraryHashStrc T;
     const char* const N = "D2TileLibraryHashStrc";
@@ -36761,10 +36775,10 @@ static void R1089() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(pNodes);
 }
-static d2_lua_ffi_dump::Add s_tR1089(&R1089);
+static d2_lua_ffi_dump::Add s_tR1090(&R1090);
 
 // D2TileLibraryHeaderStrc: Source/D2CMP/D2CMP.h:292
-static void R1090() {
+static void R1091() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TileLibraryHeaderStrc T;
     const char* const N = "D2TileLibraryHeaderStrc";
@@ -36776,10 +36790,10 @@ static void R1090() {
     D2FFI_F(nTiles);
     D2FFI_F(pTiles);
 }
-static d2_lua_ffi_dump::Add s_tR1090(&R1090);
+static d2_lua_ffi_dump::Add s_tR1091(&R1091);
 
 // D2TileProjectStrc: Source/D2CMP/D2CMP.h:302
-static void R1091() {
+static void R1092() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TileProjectStrc T;
     const char* const N = "D2TileProjectStrc";
@@ -36790,10 +36804,10 @@ static void R1091() {
     D2FFI_F(pHash);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1091(&R1091);
+static d2_lua_ffi_dump::Add s_tR1092(&R1092);
 
 // D2TimerArgStrc: Source/D2Common/D2Common.h:7835
-static void R1092() {
+static void R1093() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TimerArgStrc T;
     const char* const N = "D2TimerArgStrc";
@@ -36802,10 +36816,10 @@ static void R1092() {
     D2FFI_F(pTimerList);
     D2FFI_F(nUnitGUID);
 }
-static d2_lua_ffi_dump::Add s_tR1092(&R1092);
+static d2_lua_ffi_dump::Add s_tR1093(&R1093);
 
 // D2TimerListStrc: Source/D2Game/D2Game.h:2498
-static void R1093() {
+static void R1094() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TimerListStrc T;
     const char* const N = "D2TimerListStrc";
@@ -36816,10 +36830,10 @@ static void R1093() {
     D2FFI_F(pNextList);
     D2FFI_S(D2TimerStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1093(&R1093);
+static d2_lua_ffi_dump::Add s_tR1094(&R1094);
 
 // D2TimerQueueStrc: Source/D2Client/D2Client.h:3188
-static void R1094() {
+static void R1095() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TimerQueueStrc T;
     const char* const N = "D2TimerQueueStrc";
@@ -36832,10 +36846,10 @@ static void R1094() {
     D2FFI_F(pTimerTemp);
     D2FFI_F(pTimerList);
 }
-static d2_lua_ffi_dump::Add s_tR1094(&R1094);
+static d2_lua_ffi_dump::Add s_tR1095(&R1095);
 
 // D2TimerStrc: Source/D2Game/D2Game.h:2479
-static void R1095() {
+static void R1096() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TimerStrc T;
     const char* const N = "D2TimerStrc";
@@ -36858,10 +36872,10 @@ static void R1095() {
     D2FFI_S(eD2TimerType);
     D2FFI_S(eD2UnitType);
 }
-static d2_lua_ffi_dump::Add s_tR1095(&R1095);
+static d2_lua_ffi_dump::Add s_tR1096(&R1096);
 
 // D2TimerTypeMethodsExStrc: Source/D2Game/D2Game.globals.h:36
-static void R1096() {
+static void R1097() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TimerTypeMethodsExStrc T;
     const char* const N = "D2TimerTypeMethodsExStrc";
@@ -36870,10 +36884,10 @@ static void R1096() {
     D2FFI_F(fpFunctionExByType);
     D2FFI_S(fpTimerFunctionEx);
 }
-static d2_lua_ffi_dump::Add s_tR1096(&R1096);
+static d2_lua_ffi_dump::Add s_tR1097(&R1097);
 
 // D2TimerTypeMethodsStrc: Source/D2Game/D2Game.globals.h:43
-static void R1097() {
+static void R1098() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TimerTypeMethodsStrc T;
     const char* const N = "D2TimerTypeMethodsStrc";
@@ -36882,10 +36896,10 @@ static void R1097() {
     D2FFI_F(fpFunctionByType);
     D2FFI_S(fpTimerFunction);
 }
-static d2_lua_ffi_dump::Add s_tR1097(&R1097);
+static d2_lua_ffi_dump::Add s_tR1098(&R1098);
 
 // D2TombCanyonPresetRegionStrc: Source/globals/globals.h:1007
-static void R1098() {
+static void R1099() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TombCanyonPresetRegionStrc T;
     const char* const N = "D2TombCanyonPresetRegionStrc";
@@ -36895,10 +36909,10 @@ static void R1098() {
     D2FFI_F(aPresetVariants);
     D2FFI_S(D2TombCanyonPresetStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1098(&R1098);
+static d2_lua_ffi_dump::Add s_tR1099(&R1099);
 
 // D2TombCanyonPresetStrc: Source/globals/globals.h:997
-static void R1099() {
+static void R1100() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TombCanyonPresetStrc T;
     const char* const N = "D2TombCanyonPresetStrc";
@@ -36909,10 +36923,10 @@ static void R1099() {
     D2FFI_F(nX);
     D2FFI_F(nY);
 }
-static d2_lua_ffi_dump::Add s_tR1099(&R1099);
+static d2_lua_ffi_dump::Add s_tR1100(&R1100);
 
 // D2TooltipTextStrc: Source/D2Win/D2Win.h:179
-static void R1100() {
+static void R1101() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TooltipTextStrc T;
     const char* const N = "D2TooltipTextStrc";
@@ -36925,10 +36939,10 @@ static void R1100() {
     D2FFI_F(nCenterFlag);
     D2FFI_F(nLoadProgress);
 }
-static d2_lua_ffi_dump::Add s_tR1100(&R1100);
+static d2_lua_ffi_dump::Add s_tR1101(&R1101);
 
 // D2TradeItemUidPairStrc: Source/D2Game/D2Game.h:2506
-static void R1101() {
+static void R1102() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TradeItemUidPairStrc T;
     const char* const N = "D2TradeItemUidPairStrc";
@@ -36938,10 +36952,10 @@ static void R1101() {
     D2FFI_F(nUIDOther);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1101(&R1101);
+static d2_lua_ffi_dump::Add s_tR1102(&R1102);
 
 // D2TradeRecordStrc: Source/D2Game/D2Game.h:2514
-static void R1102() {
+static void R1103() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TradeRecordStrc T;
     const char* const N = "D2TradeRecordStrc";
@@ -36954,10 +36968,10 @@ static void R1102() {
     D2FFI_F(nGold);
     D2FFI_F(dwAcceptLockEndTick);
 }
-static d2_lua_ffi_dump::Add s_tR1102(&R1102);
+static d2_lua_ffi_dump::Add s_tR1103(&R1103);
 
 // D2TreasureClassExSubSubTxt: Source/D2Common/DataTbls/MonsterTbls.h:174
-static void R1103() {
+static void R1104() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TreasureClassExSubSubTxt T;
     const char* const N = "D2TreasureClassExSubSubTxt";
@@ -36972,10 +36986,10 @@ static void R1103() {
     D2FFI_F(item);
     D2FFI_F(prob);
 }
-static d2_lua_ffi_dump::Add s_tR1103(&R1103);
+static d2_lua_ffi_dump::Add s_tR1104(&R1104);
 
 // D2TreasureClassExTxt: Source/D2Common/DataTbls/MonsterTbls.h:187
-static void R1104() {
+static void R1105() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TreasureClassExTxt T;
     const char* const N = "D2TreasureClassExTxt";
@@ -36995,10 +37009,10 @@ static void R1104() {
     D2FFI_F(item);
     D2FFI_F(prob);
 }
-static d2_lua_ffi_dump::Add s_tR1104(&R1104);
+static d2_lua_ffi_dump::Add s_tR1105(&R1105);
 
 // D2TxtCodeBufUnion: Source/Fog/Src/Excel/Excel.h:45
-static void R1105() {
+static void R1106() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TxtCodeBufUnion T;
     const char* const N = "D2TxtCodeBufUnion";
@@ -37007,10 +37021,10 @@ static void R1105() {
     D2FFI_F(dwCode);
     D2FFI_F(szCode);
 }
-static d2_lua_ffi_dump::Add s_tR1105(&R1105);
+static d2_lua_ffi_dump::Add s_tR1106(&R1106);
 
 // D2TxtLinkNodeStrc: Source/D2Common/D2Common.h:7842
-static void R1106() {
+static void R1107() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TxtLinkNodeStrc T;
     const char* const N = "D2TxtLinkNodeStrc";
@@ -37021,10 +37035,10 @@ static void R1106() {
     D2FFI_F(pPrevious);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1106(&R1106);
+static d2_lua_ffi_dump::Add s_tR1107(&R1107);
 
 // D2TxtLinkStrc: Source/D2Common/D2Common.h:7851
-static void R1107() {
+static void R1108() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TxtLinkStrc T;
     const char* const N = "D2TxtLinkStrc";
@@ -37035,10 +37049,10 @@ static void R1107() {
     D2FFI_F(pTxtLinkSub0x08);
     D2FFI_F(pTxtLinkNode);
 }
-static d2_lua_ffi_dump::Add s_tR1107(&R1107);
+static d2_lua_ffi_dump::Add s_tR1108(&R1108);
 
 // D2TxtLinkSub0x08Strc: Source/D2Common/D2Common.h:7860
-static void R1108() {
+static void R1109() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2TxtLinkSub0x08Strc T;
     const char* const N = "D2TxtLinkSub0x08Strc";
@@ -37047,10 +37061,10 @@ static void R1108() {
     D2FFI_F(szItemCode);
     D2FFI_F(nRecords);
 }
-static d2_lua_ffi_dump::Add s_tR1108(&R1108);
+static d2_lua_ffi_dump::Add s_tR1109(&R1109);
 
 // D2UIConfigTabEntryStrc: Source/globals/globals.h:1015
-static void R1109() {
+static void R1110() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UIConfigTabEntryStrc T;
     const char* const N = "D2UIConfigTabEntryStrc";
@@ -37061,10 +37075,10 @@ static void R1109() {
     D2FFI_F(nTabId);
     D2FFI_F(aBounds);
 }
-static d2_lua_ffi_dump::Add s_tR1109(&R1109);
+static d2_lua_ffi_dump::Add s_tR1110(&R1110);
 
 // D2UIFlagDescStrc: Source/D2Client/D2Client.globals.h:70
-static void R1110() {
+static void R1111() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UIFlagDescStrc T;
     const char* const N = "D2UIFlagDescStrc";
@@ -37072,10 +37086,10 @@ static void R1110() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(anDismissMode);
 }
-static d2_lua_ffi_dump::Add s_tR1110(&R1110);
+static d2_lua_ffi_dump::Add s_tR1111(&R1111);
 
 // D2UIFlagInitStrc: Source/D2Client/D2Client.h:3207
-static void R1111() {
+static void R1112() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UIFlagInitStrc T;
     const char* const N = "D2UIFlagInitStrc";
@@ -37085,10 +37099,10 @@ static void R1111() {
     D2FFI_F(nMessageOrKeyCode);
     D2FFI_F(pfHandler);
 }
-static d2_lua_ffi_dump::Add s_tR1111(&R1111);
+static d2_lua_ffi_dump::Add s_tR1112(&R1112);
 
 // D2UIFlagStrc: Source/D2Client/D2Client.globals.h:77
-static void R1112() {
+static void R1113() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UIFlagStrc T;
     const char* const N = "D2UIFlagStrc";
@@ -37134,10 +37148,10 @@ static void R1112() {
     D2FFI_F(UnusedScroll);
     D2FFI_S(BOOL);
 }
-static d2_lua_ffi_dump::Add s_tR1112(&R1112);
+static d2_lua_ffi_dump::Add s_tR1113(&R1113);
 
 // D2UIKeyBindingSetStrc: Source/D2Client/D2Client.h:3215
-static void R1113() {
+static void R1114() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UIKeyBindingSetStrc T;
     const char* const N = "D2UIKeyBindingSetStrc";
@@ -37153,10 +37167,10 @@ static void R1113() {
     D2FFI_F(nHandlerIdx_Cmd2C_Classic);
     D2FFI_F(pHandlers);
 }
-static d2_lua_ffi_dump::Add s_tR1113(&R1113);
+static d2_lua_ffi_dump::Add s_tR1114(&R1114);
 
 // D2UIMouseMsgStrc: Source/D2Client/UI/EscMenu.h:76
-static void R1114() {
+static void R1115() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UIMouseMsgStrc T;
     const char* const N = "D2UIMouseMsgStrc";
@@ -37178,10 +37192,10 @@ static void R1114() {
     D2FFI_S(LRESULT);
     D2FFI_S(WPARAM);
 }
-static d2_lua_ffi_dump::Add s_tR1114(&R1114);
+static d2_lua_ffi_dump::Add s_tR1115(&R1115);
 
 // D2UIMsgLParamUnion: Source/D2Launch/D2Launch.h:115
-static void R1115() {
+static void R1116() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UIMsgLParamUnion T;
     const char* const N = "D2UIMsgLParamUnion";
@@ -37193,10 +37207,10 @@ static void R1115() {
     D2FFI_S(D2UIMsgMousePosStrc);
     D2FFI_S(LPARAM);
 }
-static d2_lua_ffi_dump::Add s_tR1115(&R1115);
+static d2_lua_ffi_dump::Add s_tR1116(&R1116);
 
 // D2UIMsgMousePosStrc: Source/D2Launch/D2Launch.h:106
-static void R1116() {
+static void R1117() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UIMsgMousePosStrc T;
     const char* const N = "D2UIMsgMousePosStrc";
@@ -37205,10 +37219,10 @@ static void R1116() {
     D2FFI_F(nMouseX);
     D2FFI_F(nMouseY);
 }
-static d2_lua_ffi_dump::Add s_tR1116(&R1116);
+static d2_lua_ffi_dump::Add s_tR1117(&R1117);
 
 // D2UberBossImmunityStrc: Source/D2Client/D2Client.h:3199
-static void R1117() {
+static void R1118() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UberBossImmunityStrc T;
     const char* const N = "D2UberBossImmunityStrc";
@@ -37218,10 +37232,10 @@ static void R1117() {
     D2FFI_F(nStringId);
     D2FFI_F(nColor);
 }
-static d2_lua_ffi_dump::Add s_tR1117(&R1117);
+static d2_lua_ffi_dump::Add s_tR1118(&R1118);
 
 // D2UiLevelLineTextStrc: Source/D2Multi/Src/ChatDlg.h:98
-static void R1118() {
+static void R1119() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UiLevelLineTextStrc T;
     const char* const N = "D2UiLevelLineTextStrc";
@@ -37230,10 +37244,10 @@ static void R1118() {
     D2FFI_F(wszLevelLine);
     D2FFI_F(szNameAndTitle);
 }
-static d2_lua_ffi_dump::Add s_tR1118(&R1118);
+static d2_lua_ffi_dump::Add s_tR1119(&R1119);
 
 // D2UiPartyBoxStrc: Source/D2Client/D2Client.h:3229
-static void R1119() {
+static void R1120() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UiPartyBoxStrc T;
     const char* const N = "D2UiPartyBoxStrc";
@@ -37248,10 +37262,10 @@ static void R1119() {
     D2FFI_F(bIsActive);
     D2FFI_F(bIsPressed);
 }
-static d2_lua_ffi_dump::Add s_tR1119(&R1119);
+static d2_lua_ffi_dump::Add s_tR1120(&R1120);
 
 // D2UiPartyStrc: Source/D2Client/D2Client.h:3242
-static void R1120() {
+static void R1121() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UiPartyStrc T;
     const char* const N = "D2UiPartyStrc";
@@ -37268,10 +37282,10 @@ static void R1120() {
     D2FFI_S(D2UiPartyBoxStrc);
     D2FFI_S(eD2LevelId);
 }
-static d2_lua_ffi_dump::Add s_tR1120(&R1120);
+static d2_lua_ffi_dump::Add s_tR1121(&R1121);
 
 // D2UnderMouseStrc: Source/D2Client/D2Client.h:3255
-static void R1121() {
+static void R1122() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnderMouseStrc T;
     const char* const N = "D2UnderMouseStrc";
@@ -37286,10 +37300,10 @@ static void R1121() {
     D2FFI_F(nAttackActionType);
     D2FFI_F(pSkill);
 }
-static d2_lua_ffi_dump::Add s_tR1121(&R1121);
+static d2_lua_ffi_dump::Add s_tR1122(&R1122);
 
 // D2UnicodeKamapEntryStrc: Source/D2Lang/D2Lang.h:45
-static void R1122() {
+static void R1123() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnicodeKamapEntryStrc T;
     const char* const N = "D2UnicodeKamapEntryStrc";
@@ -37298,10 +37312,10 @@ static void R1122() {
     D2FFI_F(wCode);
     D2FFI_F(wUnicode);
 }
-static d2_lua_ffi_dump::Add s_tR1122(&R1122);
+static d2_lua_ffi_dump::Add s_tR1123(&R1123);
 
 // D2UnionData0x64: Source/D2Common/D2Common.h:7919
-static void R1123() {
+static void R1124() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnionData0x64 T;
     const char* const N = "D2UnionData0x64";
@@ -37312,10 +37326,10 @@ static void R1123() {
     D2FFI_S(D2UnitDataClientSide);
     D2FFI_S(D2UnitDataServerSide);
 }
-static d2_lua_ffi_dump::Add s_tR1123(&R1123);
+static d2_lua_ffi_dump::Add s_tR1124(&R1124);
 
 // D2UniqueCandidatePoolStrc: Source/globals/globals.h:1086
-static void R1124() {
+static void R1125() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UniqueCandidatePoolStrc T;
     const char* const N = "D2UniqueCandidatePoolStrc";
@@ -37326,10 +37340,10 @@ static void R1124() {
     D2FFI_F(aCandidates);
     D2FFI_S(D2UniqueCandidateStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1124(&R1124);
+static d2_lua_ffi_dump::Add s_tR1125(&R1125);
 
 // D2UniqueCandidateStrc: Source/globals/globals.h:1076
-static void R1125() {
+static void R1126() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UniqueCandidateStrc T;
     const char* const N = "D2UniqueCandidateStrc";
@@ -37338,10 +37352,10 @@ static void R1125() {
     D2FFI_F(nUniqueIdx);
     D2FFI_F(nCumulativeWeight);
 }
-static d2_lua_ffi_dump::Add s_tR1125(&R1125);
+static d2_lua_ffi_dump::Add s_tR1126(&R1126);
 
 // D2UniqueItemsTxt: Source/D2Common/D2Common.h:7926
-static void R1126() {
+static void R1127() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UniqueItemsTxt T;
     const char* const N = "D2UniqueItemsTxt";
@@ -37378,10 +37392,10 @@ static void R1126() {
     D2FFI_F(sEntry);
     D2FFI_S(D2UniqueSetItemsTxtEntry);
 }
-static d2_lua_ffi_dump::Add s_tR1126(&R1126);
+static d2_lua_ffi_dump::Add s_tR1127(&R1127);
 
 // D2UniqueNameTablesStrc: Source/D2Common/D2Common.h:7965
-static void R1127() {
+static void R1128() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UniqueNameTablesStrc T;
     const char* const N = "D2UniqueNameTablesStrc";
@@ -37390,10 +37404,10 @@ static void R1127() {
     D2FFI_F(apTable);
     D2FFI_F(anSize);
 }
-static d2_lua_ffi_dump::Add s_tR1127(&R1127);
+static d2_lua_ffi_dump::Add s_tR1128(&R1128);
 
 // D2UniqueSetItemsTxtEntry: Source/D2Common/D2Common.h:7196
-static void R1128() {
+static void R1129() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UniqueSetItemsTxtEntry T;
     const char* const N = "D2UniqueSetItemsTxtEntry";
@@ -37404,10 +37418,10 @@ static void R1128() {
     D2FFI_F(min);
     D2FFI_F(max);
 }
-static d2_lua_ffi_dump::Add s_tR1128(&R1128);
+static d2_lua_ffi_dump::Add s_tR1129(&R1129);
 
 // D2UnitDataClientSide: Source/D2Common/D2Common.h:7867
-static void R1129() {
+static void R1130() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitDataClientSide T;
     const char* const N = "D2UnitDataClientSide";
@@ -37431,10 +37445,10 @@ static void R1129() {
     D2FFI_F(pCUnitEventList);
     D2FFI_S(BOOL);
 }
-static d2_lua_ffi_dump::Add s_tR1129(&R1129);
+static d2_lua_ffi_dump::Add s_tR1130(&R1130);
 
 // D2UnitDataItemDetailsStrc: Source/D2Client/D2Client.h:3268
-static void R1130() {
+static void R1131() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitDataItemDetailsStrc T;
     const char* const N = "D2UnitDataItemDetailsStrc";
@@ -37454,10 +37468,10 @@ static void R1130() {
     D2FFI_F(usedSockets);
     D2FFI_S(eD2ItemFlag);
 }
-static d2_lua_ffi_dump::Add s_tR1130(&R1130);
+static d2_lua_ffi_dump::Add s_tR1131(&R1131);
 
 // D2UnitDataItemStrc: Source/D2Common/D2Common.h:7973
-static void R1131() {
+static void R1132() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitDataItemStrc T;
     const char* const N = "D2UnitDataItemStrc";
@@ -37498,10 +37512,10 @@ static void R1131() {
     D2FFI_S(eD2ItemQuality);
     D2FFI_S(eInventoryPage);
 }
-static d2_lua_ffi_dump::Add s_tR1131(&R1131);
+static d2_lua_ffi_dump::Add s_tR1132(&R1132);
 
 // D2UnitDataMissileStrc: Source/D2Common/D2Common.h:8005
-static void R1132() {
+static void R1133() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitDataMissileStrc T;
     const char* const N = "D2UnitDataMissileStrc";
@@ -37525,10 +37539,10 @@ static void R1132() {
     D2FFI_F(pStream);
     D2FFI_S(eD2UnitType);
 }
-static d2_lua_ffi_dump::Add s_tR1132(&R1132);
+static d2_lua_ffi_dump::Add s_tR1133(&R1133);
 
 // D2UnitDataMonsterStrc: Source/D2Common/Unit.h:182
-static void R1133() {
+static void R1134() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitDataMonsterStrc T;
     const char* const N = "D2UnitDataMonsterStrc";
@@ -37562,10 +37576,10 @@ static void R1133() {
     D2FFI_S(D2MonsterPathParamOrNameUnion);
     D2FFI_S(eD2LevelId);
 }
-static d2_lua_ffi_dump::Add s_tR1133(&R1133);
+static d2_lua_ffi_dump::Add s_tR1134(&R1134);
 
 // D2UnitDataObjectStrc: Source/D2Common/D2Common.h:8026
-static void R1134() {
+static void R1135() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitDataObjectStrc T;
     const char* const N = "D2UnitDataObjectStrc";
@@ -37586,10 +37600,10 @@ static void R1134() {
     D2FFI_F(nLinkedPortalY);
     D2FFI_F(szOwnerName);
 }
-static d2_lua_ffi_dump::Add s_tR1134(&R1134);
+static d2_lua_ffi_dump::Add s_tR1135(&R1135);
 
 // D2UnitDataPlayerArenaStrc: Source/D2Game/D2Game.h:2525
-static void R1135() {
+static void R1136() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitDataPlayerArenaStrc T;
     const char* const N = "D2UnitDataPlayerArenaStrc";
@@ -37598,10 +37612,10 @@ static void R1135() {
     D2FFI_F(nScore);
     D2FFI_F(bScoreDirty);
 }
-static d2_lua_ffi_dump::Add s_tR1135(&R1135);
+static d2_lua_ffi_dump::Add s_tR1136(&R1136);
 
 // D2UnitDataPlayerInteractedNPCStrc: Source/D2Game/D2Game.h:2534
-static void R1136() {
+static void R1137() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitDataPlayerInteractedNPCStrc T;
     const char* const N = "D2UnitDataPlayerInteractedNPCStrc";
@@ -37610,10 +37624,10 @@ static void R1136() {
     D2FFI_F(pIntro);
     D2FFI_F(pIntro2);
 }
-static d2_lua_ffi_dump::Add s_tR1136(&R1136);
+static d2_lua_ffi_dump::Add s_tR1137(&R1137);
 
 // D2UnitDataPlayerPetsStrc: Source/D2Game/D2Game.h:2541
-static void R1137() {
+static void R1138() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitDataPlayerPetsStrc T;
     const char* const N = "D2UnitDataPlayerPetsStrc";
@@ -37621,10 +37635,10 @@ static void R1137() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(pPetList);
 }
-static d2_lua_ffi_dump::Add s_tR1137(&R1137);
+static d2_lua_ffi_dump::Add s_tR1138(&R1138);
 
 // D2UnitDataPlayerSkillUnknown: Source/D2Common/Unit.h:230
-static void R1138() {
+static void R1139() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitDataPlayerSkillUnknown T;
     const char* const N = "D2UnitDataPlayerSkillUnknown";
@@ -37638,10 +37652,10 @@ static void R1138() {
     D2FFI_S(eD2UnitType);
     D2FFI_S(eSkillEType);
 }
-static d2_lua_ffi_dump::Add s_tR1138(&R1138);
+static d2_lua_ffi_dump::Add s_tR1139(&R1139);
 
 // D2UnitDataPlayerStrc: Source/D2Common/Unit.h:239
-static void R1139() {
+static void R1140() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitDataPlayerStrc T;
     const char* const N = "D2UnitDataPlayerStrc";
@@ -37694,10 +37708,10 @@ static void R1139() {
     D2FFI_S(D2CoordStrc);
     D2FFI_S(eD2Skills);
 }
-static d2_lua_ffi_dump::Add s_tR1139(&R1139);
+static d2_lua_ffi_dump::Add s_tR1140(&R1140);
 
 // D2UnitDataServerSide: Source/D2Common/D2Common.h:7888
-static void R1140() {
+static void R1141() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitDataServerSide T;
     const char* const N = "D2UnitDataServerSide";
@@ -37731,10 +37745,10 @@ static void R1140() {
     D2FFI_F(pSrvUnitEventList);
     D2FFI_S(eD2UnitType);
 }
-static d2_lua_ffi_dump::Add s_tR1140(&R1140);
+static d2_lua_ffi_dump::Add s_tR1141(&R1141);
 
 // D2UnitDataUnion: Source/D2Common/D2Common.h:8045
-static void R1141() {
+static void R1142() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitDataUnion T;
     const char* const N = "D2UnitDataUnion";
@@ -37746,20 +37760,20 @@ static void R1141() {
     D2FFI_F(pUnitDataMissile);
     D2FFI_F(pUnitDataItem);
 }
-static d2_lua_ffi_dump::Add s_tR1141(&R1141);
+static d2_lua_ffi_dump::Add s_tR1142(&R1142);
 
 // D2UnitDataWarpStrc: Source/D2Common/Unit.h:320
-static void R1142() {
+static void R1143() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitDataWarpStrc T;
     const char* const N = "D2UnitDataWarpStrc";
     const int V = 0;
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
 }
-static d2_lua_ffi_dump::Add s_tR1142(&R1142);
+static d2_lua_ffi_dump::Add s_tR1143(&R1143);
 
 // D2UnitEvent: Source/D2Common/Unit.h:325
-static void R1143() {
+static void R1144() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitEvent T;
     const char* const N = "D2UnitEvent";
@@ -37768,10 +37782,10 @@ static void R1143() {
     D2FFI_F(pClientEvent);
     D2FFI_F(pServerEvent);
 }
-static d2_lua_ffi_dump::Add s_tR1143(&R1143);
+static d2_lua_ffi_dump::Add s_tR1144(&R1144);
 
 // D2UnitFindArgDataStrc: Source/D2Game/Monster/Ai/AI.h:374
-static void R1144() {
+static void R1145() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitFindArgDataStrc T;
     const char* const N = "D2UnitFindArgDataStrc";
@@ -37782,10 +37796,10 @@ static void R1144() {
     D2FFI_S(D2UnitFindArgStrc);
     D2FFI_S(D2UnitFindDataStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1144(&R1144);
+static d2_lua_ffi_dump::Add s_tR1145(&R1145);
 
 // D2UnitFindArgStrc: Source/D2Common/Units/UnitFinds.h:36
-static void R1145() {
+static void R1146() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitFindArgStrc T;
     const char* const N = "D2UnitFindArgStrc";
@@ -37807,10 +37821,10 @@ static void R1145() {
     D2FFI_F(nReserved34);
     D2FFI_S(POINT);
 }
-static d2_lua_ffi_dump::Add s_tR1145(&R1145);
+static d2_lua_ffi_dump::Add s_tR1146(&R1146);
 
 // D2UnitFindDataStrc: Source/D2Common/D2Common.h:8057
-static void R1146() {
+static void R1147() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitFindDataStrc T;
     const char* const N = "D2UnitFindDataStrc";
@@ -37828,10 +37842,10 @@ static void R1146() {
     D2FFI_F(nY);
     D2FFI_F(nDistance);
 }
-static d2_lua_ffi_dump::Add s_tR1146(&R1146);
+static d2_lua_ffi_dump::Add s_tR1147(&R1147);
 
 // D2UnitFindsStrc: Source/D2Common/D2Common.h:8073
-static void R1147() {
+static void R1148() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitFindsStrc T;
     const char* const N = "D2UnitFindsStrc";
@@ -37839,10 +37853,10 @@ static void R1147() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(aFoundUnitsList);
 }
-static d2_lua_ffi_dump::Add s_tR1147(&R1147);
+static d2_lua_ffi_dump::Add s_tR1148(&R1148);
 
 // D2UnitNodeStrc: Source/D2Game/D2Game.h:2566
-static void R1148() {
+static void R1149() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitNodeStrc T;
     const char* const N = "D2UnitNodeStrc";
@@ -37853,10 +37867,10 @@ static void R1148() {
     D2FFI_F(pPrev);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1148(&R1148);
+static d2_lua_ffi_dump::Add s_tR1149(&R1149);
 
 // D2UnitPartyControl: Source/D2Client/D2Client.h:3285
-static void R1149() {
+static void R1150() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitPartyControl T;
     const char* const N = "D2UnitPartyControl";
@@ -37865,10 +37879,10 @@ static void R1149() {
     D2FFI_F(nPartyId);
     D2FFI_F(pSub);
 }
-static d2_lua_ffi_dump::Add s_tR1149(&R1149);
+static d2_lua_ffi_dump::Add s_tR1150(&R1150);
 
 // D2UnitPartyControlSub: Source/D2Client/D2Client.h:3292
-static void R1150() {
+static void R1151() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitPartyControlSub T;
     const char* const N = "D2UnitPartyControlSub";
@@ -37878,10 +37892,10 @@ static void R1150() {
     D2FFI_F(pSub);
     D2FFI_F(pPrev);
 }
-static d2_lua_ffi_dump::Add s_tR1150(&R1150);
+static d2_lua_ffi_dump::Add s_tR1151(&R1151);
 
 // D2UnitPartyControlSubSub: Source/D2Game/D2Game.h:2575
-static void R1151() {
+static void R1152() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitPartyControlSubSub T;
     const char* const N = "D2UnitPartyControlSubSub";
@@ -37890,10 +37904,10 @@ static void R1151() {
     D2FFI_F(nUnitGUID);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1151(&R1151);
+static d2_lua_ffi_dump::Add s_tR1152(&R1152);
 
 // D2UnitPlayerListStrc: Source/D2Game/D2Game.h:2582
-static void R1152() {
+static void R1153() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitPlayerListStrc T;
     const char* const N = "D2UnitPlayerListStrc";
@@ -37906,10 +37920,10 @@ static void R1152() {
     D2FFI_F(pNext);
     D2FFI_S(BOOL);
 }
-static d2_lua_ffi_dump::Add s_tR1152(&R1152);
+static d2_lua_ffi_dump::Add s_tR1153(&R1153);
 
 // D2UnitProximityNodeStrc: Source/D2Game/Game/Clients.h:36
-static void R1153() {
+static void R1154() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitProximityNodeStrc T;
     const char* const N = "D2UnitProximityNodeStrc";
@@ -37919,10 +37933,10 @@ static void R1153() {
     D2FFI_F(nDistance);
     D2FFI_F(nNext);
 }
-static d2_lua_ffi_dump::Add s_tR1153(&R1153);
+static d2_lua_ffi_dump::Add s_tR1154(&R1154);
 
 // D2UnitQuestDataListStrc: Source/D2Game/D2Game.h:2592
-static void R1154() {
+static void R1155() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitQuestDataListStrc T;
     const char* const N = "D2UnitQuestDataListStrc";
@@ -37931,10 +37945,10 @@ static void R1154() {
     D2FFI_F(pQuestData);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1154(&R1154);
+static d2_lua_ffi_dump::Add s_tR1155(&R1155);
 
 // D2UnitStatDiminishedEntryStrc: Source/D2Common/D2Common.h:8079
-static void R1155() {
+static void R1156() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitStatDiminishedEntryStrc T;
     const char* const N = "D2UnitStatDiminishedEntryStrc";
@@ -37945,10 +37959,10 @@ static void R1155() {
     D2FFI_F(eStat);
     D2FFI_S(eD2UnitStat);
 }
-static d2_lua_ffi_dump::Add s_tR1155(&R1155);
+static d2_lua_ffi_dump::Add s_tR1156(&R1156);
 
 // D2UnitStrc: Source/D2Common/D2UnitStrc.h:130
-static void R1156() {
+static void R1157() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnitStrc T;
     const char* const N = "D2UnitStrc";
@@ -38016,10 +38030,10 @@ static void R1156() {
     D2FFI_S(eD2UnitType);
     D2FFI_S(uD2UnitMode);
 }
-static d2_lua_ffi_dump::Add s_tR1156(&R1156);
+static d2_lua_ffi_dump::Add s_tR1157(&R1157);
 
 // D2UnkOutdoorStrc: Source/D2Common/D2Common.h:8087
-static void R1157() {
+static void R1158() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnkOutdoorStrc T;
     const char* const N = "D2UnkOutdoorStrc";
@@ -38040,10 +38054,10 @@ static void R1157() {
     D2FFI_F(pfnSetBlankCell);
     D2FFI_F(pfnSpawnPreset);
 }
-static d2_lua_ffi_dump::Add s_tR1157(&R1157);
+static d2_lua_ffi_dump::Add s_tR1158(&R1158);
 
 // D2UnknownCreateMonsterStrc: Source/D2Game/D2Game.h:2599
-static void R1158() {
+static void R1159() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnknownCreateMonsterStrc T;
     const char* const N = "D2UnknownCreateMonsterStrc";
@@ -38061,10 +38075,10 @@ static void R1158() {
     D2FFI_F(nFlags);
     D2FFI_S(eD2MonsterAnimMode);
 }
-static d2_lua_ffi_dump::Add s_tR1158(&R1158);
+static d2_lua_ffi_dump::Add s_tR1159(&R1159);
 
 // D2UnknownItemRelatedStruct: Source/D2Game/D2Game.h:2614
-static void R1159() {
+static void R1160() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UnknownItemRelatedStruct T;
     const char* const N = "D2UnknownItemRelatedStruct";
@@ -38092,10 +38106,10 @@ static void R1159() {
     D2FFI_F(szCode);
     D2FFI_S(eD2ItemFlag);
 }
-static d2_lua_ffi_dump::Add s_tR1159(&R1159);
+static d2_lua_ffi_dump::Add s_tR1160(&R1160);
 
 // D2UntranslatedStringCacheNodeStrc: Source/D2Lang/D2Lang.h:54
-static void R1160() {
+static void R1161() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UntranslatedStringCacheNodeStrc T;
     const char* const N = "D2UntranslatedStringCacheNodeStrc";
@@ -38105,10 +38119,10 @@ static void R1160() {
     D2FFI_F(szKey);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1160(&R1160);
+static d2_lua_ffi_dump::Add s_tR1161(&R1161);
 
 // D2UseMenuTmp: Source/D2Game/Unit/SUNITNPC.h:32
-static void R1161() {
+static void R1162() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UseMenuTmp T;
     const char* const N = "D2UseMenuTmp";
@@ -38119,10 +38133,10 @@ static void R1161() {
     D2FFI_F(byMenuType);
     D2FFI_F(wTail);
 }
-static d2_lua_ffi_dump::Add s_tR1161(&R1161);
+static d2_lua_ffi_dump::Add s_tR1162(&R1162);
 
 // D2Utf8DecodeRowStrc: Source/D2Lang/D2Lang.h:62
-static void R1162() {
+static void R1163() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2Utf8DecodeRowStrc T;
     const char* const N = "D2Utf8DecodeRowStrc";
@@ -38135,10 +38149,10 @@ static void R1162() {
     D2FFI_F(dwCodePointMask);
     D2FFI_F(dwMinValue);
 }
-static d2_lua_ffi_dump::Add s_tR1162(&R1162);
+static d2_lua_ffi_dump::Add s_tR1163(&R1163);
 
 // D2Wall2CellStrc: Source/D2Client/D2Client.h:3300
-static void R1163() {
+static void R1164() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2Wall2CellStrc T;
     const char* const N = "D2Wall2CellStrc";
@@ -38157,10 +38171,10 @@ static void R1163() {
     D2FFI_F(pRoofPassList);
     D2FFI_F(pUnderFloorList);
 }
-static d2_lua_ffi_dump::Add s_tR1163(&R1163);
+static d2_lua_ffi_dump::Add s_tR1164(&R1164);
 
 // D2Wall2DrawContextStrc: Source/D2Client/Game/Wall2.h:27
-static void R1164() {
+static void R1165() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2Wall2DrawContextStrc T;
     const char* const N = "D2Wall2DrawContextStrc";
@@ -38172,10 +38186,10 @@ static void R1164() {
     D2FFI_F(nTickCount);
     D2FFI_S(RECT);
 }
-static d2_lua_ffi_dump::Add s_tR1164(&R1164);
+static d2_lua_ffi_dump::Add s_tR1165(&R1165);
 
 // D2Wall2DrawEntryStrc: Source/D2Client/D2Client.h:969
-static void R1165() {
+static void R1166() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2Wall2DrawEntryStrc T;
     const char* const N = "D2Wall2DrawEntryStrc";
@@ -38187,10 +38201,10 @@ static void R1165() {
     D2FFI_F(pData);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1165(&R1165);
+static d2_lua_ffi_dump::Add s_tR1166(&R1166);
 
 // D2Wall2DrawListStrc: Source/D2Client/D2Client.h:979
-static void R1166() {
+static void R1167() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2Wall2DrawListStrc T;
     const char* const N = "D2Wall2DrawListStrc";
@@ -38208,10 +38222,10 @@ static void R1166() {
     D2FFI_F(nWall2GridHeight);
     D2FFI_S(D2Wall2DrawEntryStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1166(&R1166);
+static d2_lua_ffi_dump::Add s_tR1167(&R1167);
 
 // D2WardenModuleFuncsStrc: Source/D2Client/D2Client.h:3317
-static void R1167() {
+static void R1168() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WardenModuleFuncsStrc T;
     const char* const N = "D2WardenModuleFuncsStrc";
@@ -38222,10 +38236,10 @@ static void R1167() {
     D2FFI_F(pfnHandlePacket);
     D2FFI_F(pfnTick);
 }
-static d2_lua_ffi_dump::Add s_tR1167(&R1167);
+static d2_lua_ffi_dump::Add s_tR1168(&R1168);
 
 // D2WardenModuleObjectStrc: Source/D2Client/D2Client.h:3326
-static void R1168() {
+static void R1169() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WardenModuleObjectStrc T;
     const char* const N = "D2WardenModuleObjectStrc";
@@ -38233,10 +38247,10 @@ static void R1168() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(pFuncs);
 }
-static d2_lua_ffi_dump::Add s_tR1168(&R1168);
+static d2_lua_ffi_dump::Add s_tR1169(&R1169);
 
 // D2WardenModuleStrc: Source/D2Client/D2Client.h:3332
-static void R1169() {
+static void R1170() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WardenModuleStrc T;
     const char* const N = "D2WardenModuleStrc";
@@ -38248,10 +38262,10 @@ static void R1169() {
     D2FFI_F(pModuleObject);
     D2FFI_F(pfnCreateInterface);
 }
-static d2_lua_ffi_dump::Add s_tR1169(&R1169);
+static d2_lua_ffi_dump::Add s_tR1170(&R1170);
 
 // D2WarpChanceStrc: Source/D2Game/D2Game.h:2639
-static void R1170() {
+static void R1171() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WarpChanceStrc T;
     const char* const N = "D2WarpChanceStrc";
@@ -38260,10 +38274,10 @@ static void R1170() {
     D2FFI_F(nChancePct);
     D2FFI_F(nOffset);
 }
-static d2_lua_ffi_dump::Add s_tR1170(&R1170);
+static d2_lua_ffi_dump::Add s_tR1171(&R1171);
 
 // D2WaypointListEntryStrc: Source/D2Client/D2Client.h:3342
-static void R1171() {
+static void R1172() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WaypointListEntryStrc T;
     const char* const N = "D2WaypointListEntryStrc";
@@ -38273,10 +38287,10 @@ static void R1171() {
     D2FFI_F(bActivated);
     D2FFI_S(eD2LevelId);
 }
-static d2_lua_ffi_dump::Add s_tR1171(&R1171);
+static d2_lua_ffi_dump::Add s_tR1172(&R1172);
 
 // D2WaypointStrc: Source/D2Common/D2Common.h:8106
-static void R1172() {
+static void R1173() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WaypointStrc T;
     const char* const N = "D2WaypointStrc";
@@ -38285,10 +38299,10 @@ static void R1172() {
     D2FFI_F(nSignature);
     D2FFI_F(aWaypointBits);
 }
-static d2_lua_ffi_dump::Add s_tR1172(&R1172);
+static d2_lua_ffi_dump::Add s_tR1173(&R1173);
 
 // D2WeaponSwapSlotStrc: Source/D2Game/Items/ItemMode.h:33
-static void R1173() {
+static void R1174() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WeaponSwapSlotStrc T;
     const char* const N = "D2WeaponSwapSlotStrc";
@@ -38300,10 +38314,10 @@ static void R1173() {
     D2FFI_F(nPutItemParam);
     D2FFI_S(eD2BodyLocDWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1173(&R1173);
+static d2_lua_ffi_dump::Add s_tR1174(&R1174);
 
 // D2WeatherBubbleStrc: Source/D2Client/Game/Env.h:25
-static void R1174() {
+static void R1175() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WeatherBubbleStrc T;
     const char* const N = "D2WeatherBubbleStrc";
@@ -38317,10 +38331,10 @@ static void R1174() {
     D2FFI_F(nFrameNumber);
     D2FFI_F(_pad1);
 }
-static d2_lua_ffi_dump::Add s_tR1174(&R1174);
+static d2_lua_ffi_dump::Add s_tR1175(&R1175);
 
 // D2WeatherLineOffsetStrc: Source/D2Client/D2Client.h:3349
-static void R1175() {
+static void R1176() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WeatherLineOffsetStrc T;
     const char* const N = "D2WeatherLineOffsetStrc";
@@ -38331,10 +38345,10 @@ static void R1175() {
     D2FFI_F(nEndX);
     D2FFI_F(nEndY);
 }
-static d2_lua_ffi_dump::Add s_tR1175(&R1175);
+static d2_lua_ffi_dump::Add s_tR1176(&R1176);
 
 // D2WeatherParticleStrc: Source/D2Client/Game/Env.h:47
-static void R1176() {
+static void R1177() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WeatherParticleStrc T;
     const char* const N = "D2WeatherParticleStrc";
@@ -38354,10 +38368,10 @@ static void R1176() {
     D2FFI_F(nAlpha);
     D2FFI_F(_pad1);
 }
-static d2_lua_ffi_dump::Add s_tR1176(&R1176);
+static d2_lua_ffi_dump::Add s_tR1177(&R1177);
 
 // D2WinAccountList: Source/D2Win/D2WinAccountList.h:22
-static void R1177() {
+static void R1178() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinAccountList T;
     const char* const N = "D2WinAccountList";
@@ -38372,10 +38386,10 @@ static void R1177() {
     D2FFI_F(nFontData1);
     D2FFI_S(D2ControlStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1177(&R1177);
+static d2_lua_ffi_dump::Add s_tR1178(&R1178);
 
 // D2WinAccountListEntry: Source/D2Win/D2Win.h:190
-static void R1178() {
+static void R1179() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinAccountListEntry T;
     const char* const N = "D2WinAccountListEntry";
@@ -38384,10 +38398,10 @@ static void R1178() {
     D2FFI_F(szAccountName);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1178(&R1178);
+static d2_lua_ffi_dump::Add s_tR1179(&R1179);
 
 // D2WinAnimImage: Source/D2Launch/Src/MainMenus.h:60
-static void R1179() {
+static void R1180() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinAnimImage T;
     const char* const N = "D2WinAnimImage";
@@ -38407,10 +38421,10 @@ static void R1179() {
     D2FFI_S(DRAWMODE);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1179(&R1179);
+static d2_lua_ffi_dump::Add s_tR1180(&R1180);
 
 // D2WinAnimImageNotifyStrc: Source/D2Launch/D2Launch.h:147
-static void R1180() {
+static void R1181() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinAnimImageNotifyStrc T;
     const char* const N = "D2WinAnimImageNotifyStrc";
@@ -38423,10 +38437,10 @@ static void R1180() {
     D2FFI_S(BOOL);
     D2FFI_S(WPARAM);
 }
-static d2_lua_ffi_dump::Add s_tR1180(&R1180);
+static d2_lua_ffi_dump::Add s_tR1181(&R1181);
 
 // D2WinButton: Source/D2Multi/Src/ChatDlg.h:104
-static void R1181() {
+static void R1182() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinButton T;
     const char* const N = "D2WinButton";
@@ -38450,10 +38464,10 @@ static void R1181() {
     D2FFI_S(BOOL);
     D2FFI_S(D2ControlStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1181(&R1181);
+static d2_lua_ffi_dump::Add s_tR1182(&R1182);
 
 // D2WinEditBox: Source/D2Win/D2WinEditBox.h:34
-static void R1182() {
+static void R1183() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinEditBox T;
     const char* const N = "D2WinEditBox";
@@ -38484,10 +38498,10 @@ static void R1182() {
     D2FFI_F(bPendingPush);
     D2FFI_S(D2ControlStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1182(&R1182);
+static d2_lua_ffi_dump::Add s_tR1183(&R1183);
 
 // D2WinImage: Source/D2Win/D2WinImageEx.h:23
-static void R1183() {
+static void R1184() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinImage T;
     const char* const N = "D2WinImage";
@@ -38500,10 +38514,10 @@ static void R1183() {
     D2FFI_S(D2ControlStrc);
     D2FFI_S(DRAWMODE);
 }
-static d2_lua_ffi_dump::Add s_tR1183(&R1183);
+static d2_lua_ffi_dump::Add s_tR1184(&R1184);
 
 // D2WinImageEx: Source/D2Win/D2WinImageEx.h:30
-static void R1184() {
+static void R1185() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinImageEx T;
     const char* const N = "D2WinImageEx";
@@ -38514,10 +38528,10 @@ static void R1184() {
     D2FFI_F(nBorderY);
     D2FFI_S(D2WinImage);
 }
-static d2_lua_ffi_dump::Add s_tR1184(&R1184);
+static d2_lua_ffi_dump::Add s_tR1185(&R1185);
 
 // D2WinImageHitArea: Source/D2Win/D2Win.h:197
-static void R1185() {
+static void R1186() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinImageHitArea T;
     const char* const N = "D2WinImageHitArea";
@@ -38529,10 +38543,10 @@ static void R1185() {
     D2FFI_F(nHeight);
     D2FFI_F(pfnOnHit);
 }
-static d2_lua_ffi_dump::Add s_tR1185(&R1185);
+static d2_lua_ffi_dump::Add s_tR1186(&R1186);
 
 // D2WinList: Source/D2Win/D2WinList.h:39
-static void R1186() {
+static void R1187() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinList T;
     const char* const N = "D2WinList";
@@ -38543,10 +38557,10 @@ static void R1186() {
     D2FFI_S(D2ControlStrc);
     D2FFI_S(D2WinListEntries);
 }
-static d2_lua_ffi_dump::Add s_tR1186(&R1186);
+static d2_lua_ffi_dump::Add s_tR1187(&R1187);
 
 // D2WinListEntries: Source/D2Win/D2Win.h:207
-static void R1187() {
+static void R1188() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinListEntries T;
     const char* const N = "D2WinListEntries";
@@ -38564,10 +38578,10 @@ static void R1187() {
     D2FFI_F(pFirstEntry);
     D2FFI_F(pSelectedEntry);
 }
-static d2_lua_ffi_dump::Add s_tR1187(&R1187);
+static d2_lua_ffi_dump::Add s_tR1188(&R1188);
 
 // D2WinListEntry: Source/D2Win/D2Win.h:223
-static void R1188() {
+static void R1189() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinListEntry T;
     const char* const N = "D2WinListEntry";
@@ -38586,10 +38600,10 @@ static void R1188() {
     D2FFI_F(pNext);
     D2FFI_S(BYTE);
 }
-static d2_lua_ffi_dump::Add s_tR1188(&R1188);
+static d2_lua_ffi_dump::Add s_tR1189(&R1189);
 
 // D2WinPopup: Source/D2Win/D2WinPopup.h:33
-static void R1189() {
+static void R1190() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinPopup T;
     const char* const N = "D2WinPopup";
@@ -38603,10 +38617,10 @@ static void R1189() {
     D2FFI_S(D2ControlStrc);
     D2FFI_S(D2WinPopupEntry);
 }
-static d2_lua_ffi_dump::Add s_tR1189(&R1189);
+static d2_lua_ffi_dump::Add s_tR1190(&R1190);
 
 // D2WinPopupEntry: Source/D2Win/D2Win.h:239
-static void R1190() {
+static void R1191() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinPopupEntry T;
     const char* const N = "D2WinPopupEntry";
@@ -38615,10 +38629,10 @@ static void R1190() {
     D2FFI_F(wszText);
     D2FFI_F(pfnOnClick);
 }
-static d2_lua_ffi_dump::Add s_tR1190(&R1190);
+static d2_lua_ffi_dump::Add s_tR1191(&R1191);
 
 // D2WinProgressBar: Source/D2Win/D2WinProgressBar.h:19
-static void R1191() {
+static void R1192() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinProgressBar T;
     const char* const N = "D2WinProgressBar";
@@ -38628,10 +38642,10 @@ static void R1191() {
     D2FFI_F(fCurrentProgress);
     D2FFI_S(D2ControlStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1191(&R1191);
+static d2_lua_ffi_dump::Add s_tR1192(&R1192);
 
 // D2WinScrollbar: Source/D2Win/D2WinScrollbar.h:29
-static void R1192() {
+static void R1193() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinScrollbar T;
     const char* const N = "D2WinScrollbar";
@@ -38648,10 +38662,10 @@ static void R1192() {
     D2FFI_F(pfnOnChange);
     D2FFI_S(D2ControlStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1192(&R1192);
+static d2_lua_ffi_dump::Add s_tR1193(&R1193);
 
 // D2WinSmack: Source/D2Multi/Src/ChatDlg.h:137
-static void R1193() {
+static void R1194() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinSmack T;
     const char* const N = "D2WinSmack";
@@ -38663,10 +38677,10 @@ static void R1193() {
     D2FFI_S(D2ControlStrc);
     D2FFI_S(D2SmackerContextStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1193(&R1193);
+static d2_lua_ffi_dump::Add s_tR1194(&R1194);
 
 // D2WinTextBox: Source/D2Win/D2WinScrollbar.h:59
-static void R1194() {
+static void R1195() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinTextBox T;
     const char* const N = "D2WinTextBox";
@@ -38684,10 +38698,10 @@ static void R1194() {
     D2FFI_S(D2ControlStrc);
     D2FFI_S(D2WinTextBoxListStateStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1194(&R1194);
+static d2_lua_ffi_dump::Add s_tR1195(&R1195);
 
 // D2WinTextBoxLineStrc: Source/D2Win/D2Win.h:246
-static void R1195() {
+static void R1196() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinTextBoxLineStrc T;
     const char* const N = "D2WinTextBoxLineStrc";
@@ -38701,10 +38715,10 @@ static void R1195() {
     D2FFI_F(field_0x1b);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1195(&R1195);
+static d2_lua_ffi_dump::Add s_tR1196(&R1196);
 
 // D2WinTextBoxListStateStrc: Source/D2Win/D2Win.h:258
-static void R1196() {
+static void R1197() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinTextBoxListStateStrc T;
     const char* const N = "D2WinTextBoxListStateStrc";
@@ -38723,10 +38737,10 @@ static void R1196() {
     D2FFI_F(anColumnX);
     D2FFI_F(adwColumnFlags);
 }
-static d2_lua_ffi_dump::Add s_tR1196(&R1196);
+static d2_lua_ffi_dump::Add s_tR1197(&R1197);
 
 // D2WinTimer: Source/D2Win/D2WinTimer.h:19
-static void R1197() {
+static void R1198() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinTimer T;
     const char* const N = "D2WinTimer";
@@ -38737,10 +38751,10 @@ static void R1197() {
     D2FFI_F(nCreationTickCount);
     D2FFI_S(D2ControlStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1197(&R1197);
+static d2_lua_ffi_dump::Add s_tR1198(&R1198);
 
 // D2WinTrustData: Source/D2Hell/D2HellRoot.h:77
-static void R1198() {
+static void R1199() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinTrustData T;
     const char* const N = "D2WinTrustData";
@@ -38759,10 +38773,10 @@ static void R1198() {
     D2FFI_F(dwProvFlags);
     D2FFI_F(dwUIContext);
 }
-static d2_lua_ffi_dump::Add s_tR1198(&R1198);
+static d2_lua_ffi_dump::Add s_tR1199(&R1199);
 
 // D2WinTrustFileInfo: Source/D2Hell/D2HellRoot.h:94
-static void R1199() {
+static void R1200() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinTrustFileInfo T;
     const char* const N = "D2WinTrustFileInfo";
@@ -38777,10 +38791,10 @@ static void R1199() {
     D2FFI_S(HANDLE);
     D2FFI_S(LPCWSTR);
 }
-static d2_lua_ffi_dump::Add s_tR1199(&R1199);
+static d2_lua_ffi_dump::Add s_tR1200(&R1200);
 
 // D2WinWndHandlerStrc: Source/D2Win/D2Win.h:275
-static void R1200() {
+static void R1201() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinWndHandlerStrc T;
     const char* const N = "D2WinWndHandlerStrc";
@@ -38790,10 +38804,10 @@ static void R1200() {
     D2FFI_F(nMessage);
     D2FFI_F(pfnCallback);
 }
-static d2_lua_ffi_dump::Add s_tR1200(&R1200);
+static d2_lua_ffi_dump::Add s_tR1201(&R1201);
 
 // D2WispFindScratchUnion: Source/D2Game/Monster/Ai/AI.h:400
-static void R1201() {
+static void R1202() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WispFindScratchUnion T;
     const char* const N = "D2WispFindScratchUnion";
@@ -38803,10 +38817,10 @@ static void R1201() {
     D2FFI_F(anStrikeOffsets);
     D2FFI_S(D2UnitFindArgDataStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1201(&R1201);
+static d2_lua_ffi_dump::Add s_tR1202(&R1202);
 
 // D2XSHA1ContextStrc: Source/Bnclient/net_sid.h:129
-static void R1202() {
+static void R1203() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2XSHA1ContextStrc T;
     const char* const N = "D2XSHA1ContextStrc";
@@ -38816,10 +38830,10 @@ static void R1202() {
     D2FFI_F(aBlock);
     D2FFI_S(D2XSHA1Strc);
 }
-static d2_lua_ffi_dump::Add s_tR1202(&R1202);
+static d2_lua_ffi_dump::Add s_tR1203(&R1203);
 
 // D2XSHA1Strc: Source/Bnclient/net_sid.h:38
-static void R1203() {
+static void R1204() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2XSHA1Strc T;
     const char* const N = "D2XSHA1Strc";
@@ -38828,10 +38842,10 @@ static void R1203() {
     D2FFI_F(h);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1203(&R1203);
+static d2_lua_ffi_dump::Add s_tR1204(&R1204);
 
 // D2ZlibExtraLBitsBlOrderStrc: Source/globals/globals.h:1095
-static void R1204() {
+static void R1205() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ZlibExtraLBitsBlOrderStrc T;
     const char* const N = "D2ZlibExtraLBitsBlOrderStrc";
@@ -38841,11 +38855,11 @@ static void R1204() {
     D2FFI_F(bl_order);
     D2FFI_F(pad);
 }
-static d2_lua_ffi_dump::Add s_tR1204(&R1204);
+static d2_lua_ffi_dump::Add s_tR1205(&R1205);
 
 // D2ddDebugFont: Source/D2DDraw/D2DDraw.h:44
 #if (defined(_WIN32))
-static void R1205() {
+static void R1206() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2ddDebugFont T;
     const char* const N = "D2ddDebugFont";
@@ -38854,11 +38868,11 @@ static void R1205() {
     D2FFI_F(field_0x0);
     D2FFI_F(_pad_0x0001);
 }
-static d2_lua_ffi_dump::Add s_tR1205(&R1205);
+static d2_lua_ffi_dump::Add s_tR1206(&R1206);
 #endif
 
 // D2fpSkillFuncArg: Source/D2Common/D2Common.h:1452
-static void R1206() {
+static void R1207() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2fpSkillFuncArg T;
     const char* const N = "D2fpSkillFuncArg";
@@ -38873,10 +38887,10 @@ static void R1206() {
     D2FFI_F(pUnit2);
     D2FFI_F(ppRoomList);
 }
-static d2_lua_ffi_dump::Add s_tR1206(&R1206);
+static d2_lua_ffi_dump::Add s_tR1207(&R1207);
 
 // D2fpSkillFuncSub: Source/D2Common/D2Common.h:1465
-static void R1207() {
+static void R1208() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2fpSkillFuncSub T;
     const char* const N = "D2fpSkillFuncSub";
@@ -38891,11 +38905,11 @@ static void R1207() {
     D2FFI_S(eD2Skills);
     D2FFI_S(eMissilesId);
 }
-static d2_lua_ffi_dump::Add s_tR1207(&R1207);
+static d2_lua_ffi_dump::Add s_tR1208(&R1208);
 
 // D3DDEVICEDESC: Source/D2Direct3D/Renderer/Direct3D.h:1116
 #if (defined(_WIN32))
-static void R1208() {
+static void R1209() {
     using namespace d2_lua_ffi_dump;
     typedef ::D3DDEVICEDESC T;
     const char* const N = "D3DDEVICEDESC";
@@ -38942,12 +38956,12 @@ static void R1208() {
     D2FFI_S(DWORD);
     D2FFI_S(WORD);
 }
-static d2_lua_ffi_dump::Add s_tR1208(&R1208);
+static d2_lua_ffi_dump::Add s_tR1209(&R1209);
 #endif
 
 // D3DFloorCacheNodeStrc: Source/D2Direct3D/D2Direct3D.h:117
 #if (defined(_WIN32))
-static void R1209() {
+static void R1210() {
     using namespace d2_lua_ffi_dump;
     typedef ::D3DFloorCacheNodeStrc T;
     const char* const N = "D3DFloorCacheNodeStrc";
@@ -38960,12 +38974,12 @@ static void R1209() {
     D2FFI_F(pNext);
     D2FFI_F(pPrev);
 }
-static d2_lua_ffi_dump::Add s_tR1209(&R1209);
+static d2_lua_ffi_dump::Add s_tR1210(&R1210);
 #endif
 
 // D3DFloorCacheStrc: Source/D2Direct3D/D2Direct3D.h:128
 #if (defined(_WIN32))
-static void R1210() {
+static void R1211() {
     using namespace d2_lua_ffi_dump;
     typedef ::D3DFloorCacheStrc T;
     const char* const N = "D3DFloorCacheStrc";
@@ -38979,12 +38993,12 @@ static void R1210() {
     D2FFI_F(pFreeTail);
     D2FFI_F(pNodeBuffer);
 }
-static d2_lua_ffi_dump::Add s_tR1210(&R1210);
+static d2_lua_ffi_dump::Add s_tR1211(&R1211);
 #endif
 
 // D3DLIGHTINGCAPS: Source/D2Direct3D/Renderer/Direct3D.h:533
 #if (defined(_WIN32))
-static void R1211() {
+static void R1212() {
     using namespace d2_lua_ffi_dump;
     typedef ::D3DLIGHTINGCAPS T;
     const char* const N = "D3DLIGHTINGCAPS";
@@ -38996,12 +39010,12 @@ static void R1211() {
     D2FFI_F(dwNumLights);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1211(&R1211);
+static d2_lua_ffi_dump::Add s_tR1212(&R1212);
 #endif
 
 // D3DPRIMCAPS: Source/D2Direct3D/Renderer/Direct3D.h:542
 #if (defined(_WIN32))
-static void R1212() {
+static void R1213() {
     using namespace d2_lua_ffi_dump;
     typedef ::D3DPRIMCAPS T;
     const char* const N = "D3DPRIMCAPS";
@@ -39023,12 +39037,12 @@ static void R1212() {
     D2FFI_F(dwStippleHeight);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1212(&R1212);
+static d2_lua_ffi_dump::Add s_tR1213(&R1213);
 #endif
 
 // D3DSubtileCacheNodeStrc: Source/D2Direct3D/D2Direct3D.h:140
 #if (defined(_WIN32))
-static void R1213() {
+static void R1214() {
     using namespace d2_lua_ffi_dump;
     typedef ::D3DSubtileCacheNodeStrc T;
     const char* const N = "D3DSubtileCacheNodeStrc";
@@ -39041,12 +39055,12 @@ static void R1213() {
     D2FFI_F(pNext);
     D2FFI_F(pPrev);
 }
-static d2_lua_ffi_dump::Add s_tR1213(&R1213);
+static d2_lua_ffi_dump::Add s_tR1214(&R1214);
 #endif
 
 // D3DSubtileCacheStrc: Source/D2Direct3D/D2Direct3D.h:151
 #if (defined(_WIN32))
-static void R1214() {
+static void R1215() {
     using namespace d2_lua_ffi_dump;
     typedef ::D3DSubtileCacheStrc T;
     const char* const N = "D3DSubtileCacheStrc";
@@ -39060,12 +39074,12 @@ static void R1214() {
     D2FFI_F(pFreeTail);
     D2FFI_F(pNodeBuffer);
 }
-static d2_lua_ffi_dump::Add s_tR1214(&R1214);
+static d2_lua_ffi_dump::Add s_tR1215(&R1215);
 #endif
 
 // D3DTRANSFORMCAPS: Source/D2Direct3D/Renderer/Direct3D.h:561
 #if (defined(_WIN32))
-static void R1215() {
+static void R1216() {
     using namespace d2_lua_ffi_dump;
     typedef ::D3DTRANSFORMCAPS T;
     const char* const N = "D3DTRANSFORMCAPS";
@@ -39075,12 +39089,12 @@ static void R1215() {
     D2FFI_F(dwCaps);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1215(&R1215);
+static d2_lua_ffi_dump::Add s_tR1216(&R1216);
 #endif
 
 // D3DTextureCacheNodeStrc: Source/D2Direct3D/D2Direct3D.h:163
 #if (defined(_WIN32))
-static void R1216() {
+static void R1217() {
     using namespace d2_lua_ffi_dump;
     typedef ::D3DTextureCacheNodeStrc T;
     const char* const N = "D3DTextureCacheNodeStrc";
@@ -39095,11 +39109,11 @@ static void R1216() {
     D2FFI_F(pNext);
     D2FFI_F(pPrev);
 }
-static d2_lua_ffi_dump::Add s_tR1216(&R1216);
+static d2_lua_ffi_dump::Add s_tR1217(&R1217);
 #endif
 
 // D3DTextureCacheSetStrc: Source/globals/globals.h:1104
-static void R1217() {
+static void R1218() {
     using namespace d2_lua_ffi_dump;
     typedef ::D3DTextureCacheSetStrc T;
     const char* const N = "D3DTextureCacheSetStrc";
@@ -39112,11 +39126,11 @@ static void R1217() {
     D2FFI_S(IDirect3DTexture2);
     D2FFI_S(IDirectDrawSurface7);
 }
-static d2_lua_ffi_dump::Add s_tR1217(&R1217);
+static d2_lua_ffi_dump::Add s_tR1218(&R1218);
 
 // D3DTextureCacheStrc: Source/D2Direct3D/D2Direct3D.h:176
 #if (defined(_WIN32))
-static void R1218() {
+static void R1219() {
     using namespace d2_lua_ffi_dump;
     typedef ::D3DTextureCacheStrc T;
     const char* const N = "D3DTextureCacheStrc";
@@ -39130,12 +39144,12 @@ static void R1218() {
     D2FFI_F(pFreeTail);
     D2FFI_F(pNodeBuffer);
 }
-static d2_lua_ffi_dump::Add s_tR1218(&R1218);
+static d2_lua_ffi_dump::Add s_tR1219(&R1219);
 #endif
 
 // D3DVERTEXBUFFERDESC: Source/D2Direct3D/Renderer/Direct3D.h:570
 #if (defined(_WIN32))
-static void R1219() {
+static void R1220() {
     using namespace d2_lua_ffi_dump;
     typedef ::D3DVERTEXBUFFERDESC T;
     const char* const N = "D3DVERTEXBUFFERDESC";
@@ -39147,12 +39161,12 @@ static void R1219() {
     D2FFI_F(dwNumVertices);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1219(&R1219);
+static d2_lua_ffi_dump::Add s_tR1220(&R1220);
 #endif
 
 // D3DVIEWPORT: Source/D2Direct3D/Renderer/Direct3D.h:579
 #if (defined(_WIN32))
-static void R1220() {
+static void R1221() {
     using namespace d2_lua_ffi_dump;
     typedef ::D3DVIEWPORT T;
     const char* const N = "D3DVIEWPORT";
@@ -39171,11 +39185,11 @@ static void R1220() {
     D2FFI_F(dvMaxZ);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1220(&R1220);
+static d2_lua_ffi_dump::Add s_tR1221(&R1221);
 #endif
 
 // DC6: Source/D2Win/D2Win.h:283
-static void R1221() {
+static void R1222() {
     using namespace d2_lua_ffi_dump;
     typedef ::DC6 T;
     const char* const N = "DC6";
@@ -39190,10 +39204,10 @@ static void R1221() {
     D2FFI_F(nFrames);
     D2FFI_F(pBlocks);
 }
-static d2_lua_ffi_dump::Add s_tR1221(&R1221);
+static d2_lua_ffi_dump::Add s_tR1222(&R1222);
 
 // DC6Block: Source/D2Win/D2Win.h:298
-static void R1222() {
+static void R1223() {
     using namespace d2_lua_ffi_dump;
     typedef ::DC6Block T;
     const char* const N = "DC6Block";
@@ -39209,11 +39223,11 @@ static void R1222() {
     D2FFI_F(nLength);
     D2FFI_F(data);
 }
-static d2_lua_ffi_dump::Add s_tR1222(&R1222);
+static d2_lua_ffi_dump::Add s_tR1223(&R1223);
 
 // DDBLTFX: Source/D2DDraw/Renderer/DirectDraw.h:418
 #if (defined(_WIN32))
-static void R1223() {
+static void R1224() {
     using namespace d2_lua_ffi_dump;
     typedef ::DDBLTFX T;
     const char* const N = "DDBLTFX";
@@ -39245,12 +39259,12 @@ static void R1223() {
     D2FFI_S(DDCOLORKEY);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1223(&R1223);
+static d2_lua_ffi_dump::Add s_tR1224(&R1224);
 #endif
 
 // DDCAPS_DX7: Source/D2Direct3D/Renderer/Direct3D.h:1155
 #if (defined(_WIN32))
-static void R1224() {
+static void R1225() {
     using namespace d2_lua_ffi_dump;
     typedef ::DDCAPS_DX7 T;
     const char* const N = "DDCAPS_DX7";
@@ -39317,12 +39331,12 @@ static void R1224() {
     D2FFI_S(DDSCAPS2);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1224(&R1224);
+static d2_lua_ffi_dump::Add s_tR1225(&R1225);
 #endif
 
 // DDCOLORKEY: Source/D2DDraw/Renderer/DirectDraw.h:275
 #if (defined(_WIN32))
-static void R1225() {
+static void R1226() {
     using namespace d2_lua_ffi_dump;
     typedef ::DDCOLORKEY T;
     const char* const N = "DDCOLORKEY";
@@ -39332,12 +39346,12 @@ static void R1225() {
     D2FFI_F(dwColorSpaceHighValue);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1225(&R1225);
+static d2_lua_ffi_dump::Add s_tR1226(&R1226);
 #endif
 
 // DDDEVICEIDENTIFIER2: Source/D2Direct3D/Renderer/Direct3D.h:595
 #if (defined(_WIN32))
-static void R1226() {
+static void R1227() {
     using namespace d2_lua_ffi_dump;
     typedef ::DDDEVICEIDENTIFIER2 T;
     const char* const N = "DDDEVICEIDENTIFIER2";
@@ -39356,12 +39370,12 @@ static void R1226() {
     D2FFI_S(GUID);
     D2FFI_S(LARGE_INTEGER);
 }
-static d2_lua_ffi_dump::Add s_tR1226(&R1226);
+static d2_lua_ffi_dump::Add s_tR1227(&R1227);
 #endif
 
 // DDPIXELFORMAT: Source/D2Direct3D/D2Direct3D.h:188
 #if (defined(_WIN32))
-static void R1227() {
+static void R1228() {
     using namespace d2_lua_ffi_dump;
     typedef ::DDPIXELFORMAT T;
     const char* const N = "DDPIXELFORMAT";
@@ -39377,12 +39391,12 @@ static void R1227() {
     D2FFI_F(dwRGBAlphaBitMask);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1227(&R1227);
+static d2_lua_ffi_dump::Add s_tR1228(&R1228);
 #endif
 
 // DDSCAPS: Source/D2Direct3D/D2Direct3D.h:201
 #if (defined(_WIN32))
-static void R1228() {
+static void R1229() {
     using namespace d2_lua_ffi_dump;
     typedef ::DDSCAPS T;
     const char* const N = "DDSCAPS";
@@ -39391,12 +39405,12 @@ static void R1228() {
     D2FFI_F(dwCaps);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1228(&R1228);
+static d2_lua_ffi_dump::Add s_tR1229(&R1229);
 #endif
 
 // DDSCAPS2: Source/D2Direct3D/Renderer/Direct3D.h:632
 #if (defined(_WIN32))
-static void R1229() {
+static void R1230() {
     using namespace d2_lua_ffi_dump;
     typedef ::DDSCAPS2 T;
     const char* const N = "DDSCAPS2";
@@ -39408,12 +39422,12 @@ static void R1229() {
     D2FFI_F(dwCaps4);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1229(&R1229);
+static d2_lua_ffi_dump::Add s_tR1230(&R1230);
 #endif
 
 // DDSURFACEDESC: Source/D2DDraw/D2DDraw.h:57
 #if (defined(_WIN32))
-static void R1230() {
+static void R1231() {
     using namespace d2_lua_ffi_dump;
     typedef ::DDSURFACEDESC T;
     const char* const N = "DDSURFACEDESC";
@@ -39437,12 +39451,12 @@ static void R1230() {
     D2FFI_F(ddsCaps);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1230(&R1230);
+static d2_lua_ffi_dump::Add s_tR1231(&R1231);
 #endif
 
 // DDSURFACEDESC2: Source/D2Direct3D/D2Direct3D.h:209
 #if (defined(_WIN32))
-static void R1231() {
+static void R1232() {
     using namespace d2_lua_ffi_dump;
     typedef ::DDSURFACEDESC2 T;
     const char* const N = "DDSURFACEDESC2";
@@ -39469,11 +39483,11 @@ static void R1231() {
     D2FFI_S(DWORD);
     D2FFI_S(LONG);
 }
-static d2_lua_ffi_dump::Add s_tR1231(&R1231);
+static d2_lua_ffi_dump::Add s_tR1232(&R1232);
 #endif
 
 // DRAW_UI_StatWindow_I_Slotm10: Source/D2Client/UI/ui.h:87
-static void R1232() {
+static void R1233() {
     using namespace d2_lua_ffi_dump;
     typedef ::DRAW_UI_StatWindow_I_Slotm10 T;
     const char* const N = "DRAW_UI_StatWindow_I_Slotm10";
@@ -39482,10 +39496,10 @@ static void R1232() {
     D2FFI_F(nStatRowOffset);
     D2FFI_F(pCharStatsTxt);
 }
-static d2_lua_ffi_dump::Add s_tR1232(&R1232);
+static d2_lua_ffi_dump::Add s_tR1233(&R1233);
 
 // DRAW_UI_Waypoint_Slotm8: Source/D2Client/UI/Waypoint.h:31
-static void R1233() {
+static void R1234() {
     using namespace d2_lua_ffi_dump;
     typedef ::DRAW_UI_Waypoint_Slotm8 T;
     const char* const N = "DRAW_UI_Waypoint_Slotm8";
@@ -39494,10 +39508,10 @@ static void R1233() {
     D2FFI_F(nActsInGame);
     D2FFI_F(pWaypointEntry);
 }
-static d2_lua_ffi_dump::Add s_tR1233(&R1233);
+static d2_lua_ffi_dump::Add s_tR1234(&R1234);
 
 // DRLGPRESET_BuildPresetArea_Slotm10: Source/D2Common/Drlg/Preset.h:395
-static void R1234() {
+static void R1235() {
     using namespace d2_lua_ffi_dump;
     typedef ::DRLGPRESET_BuildPresetArea_Slotm10 T;
     const char* const N = "DRLGPRESET_BuildPresetArea_Slotm10";
@@ -39506,10 +39520,10 @@ static void R1234() {
     D2FFI_F(pDrlg);
     D2FFI_F(nWallLayerIndex);
 }
-static d2_lua_ffi_dump::Add s_tR1234(&R1234);
+static d2_lua_ffi_dump::Add s_tR1235(&R1235);
 
 // DRLGROOMEX_InitializePresetRoom_Slotm10: Source/D2Common/Drlg/Preset.h:404
-static void R1235() {
+static void R1236() {
     using namespace d2_lua_ffi_dump;
     typedef ::DRLGROOMEX_InitializePresetRoom_Slotm10 T;
     const char* const N = "DRLGROOMEX_InitializePresetRoom_Slotm10";
@@ -39518,10 +39532,10 @@ static void R1235() {
     D2FFI_F(pCurrentGrid);
     D2FFI_F(nWallLayersLeft);
 }
-static d2_lua_ffi_dump::Add s_tR1235(&R1235);
+static d2_lua_ffi_dump::Add s_tR1236(&R1236);
 
 // DSBCAPS: Source/D2Sound/Sound.h:26
-static void R1236() {
+static void R1237() {
     using namespace d2_lua_ffi_dump;
     typedef ::DSBCAPS T;
     const char* const N = "DSBCAPS";
@@ -39534,10 +39548,10 @@ static void R1236() {
     D2FFI_F(dwPlayCpuOverhead);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1236(&R1236);
+static d2_lua_ffi_dump::Add s_tR1237(&R1237);
 
 // DSBUFFERDESC: Source/D2Sound/DSoundInterfaces.h:15
-static void R1237() {
+static void R1238() {
     using namespace d2_lua_ffi_dump;
     typedef ::DSBUFFERDESC T;
     const char* const N = "DSBUFFERDESC";
@@ -39551,10 +39565,10 @@ static void R1237() {
     D2FFI_S(DWORD);
     D2FFI_S(WAVEFORMATEX);
 }
-static d2_lua_ffi_dump::Add s_tR1237(&R1237);
+static d2_lua_ffi_dump::Add s_tR1238(&R1238);
 
 // DSCAPS: Source/globals/globals.h:1113
-static void R1238() {
+static void R1239() {
     using namespace d2_lua_ffi_dump;
     typedef ::DSCAPS T;
     const char* const N = "DSCAPS";
@@ -39585,20 +39599,20 @@ static void R1238() {
     D2FFI_F(dwReserved1);
     D2FFI_F(dwReserved2);
 }
-static d2_lua_ffi_dump::Add s_tR1238(&R1238);
+static d2_lua_ffi_dump::Add s_tR1239(&R1239);
 
 // Direct3D: Source/D2Client/D2Client.h:3358
-static void R1239() {
+static void R1240() {
     using namespace d2_lua_ffi_dump;
     typedef ::Direct3D T;
     const char* const N = "Direct3D";
     const int V = 0;
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
 }
-static d2_lua_ffi_dump::Add s_tR1239(&R1239);
+static d2_lua_ffi_dump::Add s_tR1240(&R1240);
 
 // DrlgVertBorderVariantPair: Source/D2Common/Drlg/Drlg.h:261
-static void R1240() {
+static void R1241() {
     using namespace d2_lua_ffi_dump;
     typedef ::DrlgVertBorderVariantPair T;
     const char* const N = "DrlgVertBorderVariantPair";
@@ -39607,10 +39621,10 @@ static void R1240() {
     D2FFI_F(nLeftVariant);
     D2FFI_F(nRightVariant);
 }
-static d2_lua_ffi_dump::Add s_tR1240(&R1240);
+static d2_lua_ffi_dump::Add s_tR1241(&R1241);
 
 // EH3_EXCEPTION_REGISTRATION: Source/D2Headers/d2_platform.h:1030
-static void R1241() {
+static void R1242() {
     using namespace d2_lua_ffi_dump;
     typedef ::EH3_EXCEPTION_REGISTRATION T;
     const char* const N = "EH3_EXCEPTION_REGISTRATION";
@@ -39623,10 +39637,10 @@ static void R1241() {
     D2FFI_S(EH3_EXCEPTION_REGISTRATION);
     D2FFI_S(EH3_SCOPETABLE_ENTRY);
 }
-static d2_lua_ffi_dump::Add s_tR1241(&R1241);
+static d2_lua_ffi_dump::Add s_tR1242(&R1242);
 
 // EH3_SCOPETABLE_ENTRY: Source/D2Headers/d2_platform.h:1025
-static void R1242() {
+static void R1243() {
     using namespace d2_lua_ffi_dump;
     typedef ::EH3_SCOPETABLE_ENTRY T;
     const char* const N = "EH3_SCOPETABLE_ENTRY";
@@ -39638,10 +39652,10 @@ static void R1242() {
     D2FFI_S(EH3_FILTER);
     D2FFI_S(EH3_HANDLER);
 }
-static d2_lua_ffi_dump::Add s_tR1242(&R1242);
+static d2_lua_ffi_dump::Add s_tR1243(&R1243);
 
 // EH4_EXCEPTION_REGISTRATION: Source/D2Headers/d2_platform.h:1040
-static void R1243() {
+static void R1244() {
     using namespace d2_lua_ffi_dump;
     typedef ::EH4_EXCEPTION_REGISTRATION T;
     const char* const N = "EH4_EXCEPTION_REGISTRATION";
@@ -39654,10 +39668,10 @@ static void R1243() {
     D2FFI_S(EH4_EXCEPTION_REGISTRATION);
     D2FFI_S(EH4_EXCEPT_HANDLER);
 }
-static d2_lua_ffi_dump::Add s_tR1243(&R1243);
+static d2_lua_ffi_dump::Add s_tR1244(&R1244);
 
 // EHExceptionRecord: Source/Fog/Debug.h:180
-static void R1244() {
+static void R1245() {
     using namespace d2_lua_ffi_dump;
     typedef ::EHExceptionRecord T;
     const char* const N = "EHExceptionRecord";
@@ -39673,20 +39687,20 @@ static void R1244() {
     D2FFI_F(pThrowInfo);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1244(&R1244);
+static d2_lua_ffi_dump::Add s_tR1245(&R1245);
 
 // EHRegistrationNode: Source/Fog/Debug.h:194
-static void R1245() {
+static void R1246() {
     using namespace d2_lua_ffi_dump;
     typedef ::EHRegistrationNode T;
     const char* const N = "EHRegistrationNode";
     const int V = 0;
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
 }
-static d2_lua_ffi_dump::Add s_tR1245(&R1245);
+static d2_lua_ffi_dump::Add s_tR1246(&R1246);
 
 // EditBoxImplementation: Source/D2Client/D2Client.h:3363
-static void R1246() {
+static void R1247() {
     using namespace d2_lua_ffi_dump;
     typedef ::EditBoxImplementation T;
     const char* const N = "EditBoxImplementation";
@@ -39716,10 +39730,10 @@ static void R1246() {
     D2FFI_F(pDC6);
     D2FFI_F(bDrawFrame);
 }
-static d2_lua_ffi_dump::Add s_tR1246(&R1246);
+static d2_lua_ffi_dump::Add s_tR1247(&R1247);
 
 // EditBoxImplementationVtable: Source/D2Client/D2Client.h:3391
-static void R1247() {
+static void R1248() {
     using namespace d2_lua_ffi_dump;
     typedef ::EditBoxImplementationVtable T;
     const char* const N = "EditBoxImplementationVtable";
@@ -39745,10 +39759,10 @@ static void R1247() {
     D2FFI_F(SetKeyRepeat);
     D2FFI_F(SetNumericOnly);
 }
-static d2_lua_ffi_dump::Add s_tR1247(&R1247);
+static d2_lua_ffi_dump::Add s_tR1248(&R1248);
 
 // EditBoxWrapper: Source/D2Client/D2Client.h:3415
-static void R1248() {
+static void R1249() {
     using namespace d2_lua_ffi_dump;
     typedef ::EditBoxWrapper T;
     const char* const N = "EditBoxWrapper";
@@ -39758,10 +39772,10 @@ static void R1248() {
     D2FFI_F(nUnused04);
     D2FFI_F(pImplementation);
 }
-static d2_lua_ffi_dump::Add s_tR1248(&R1248);
+static d2_lua_ffi_dump::Add s_tR1249(&R1249);
 
 // EditBoxWrapperVtable: Source/D2Client/D2Client.h:3423
-static void R1249() {
+static void R1250() {
     using namespace d2_lua_ffi_dump;
     typedef ::EditBoxWrapperVtable T;
     const char* const N = "EditBoxWrapperVtable";
@@ -39787,13 +39801,13 @@ static void R1249() {
     D2FFI_F(SetKeyRepeat);
     D2FFI_F(SetNumericOnly);
 }
-static d2_lua_ffi_dump::Add s_tR1249(&R1249);
+static d2_lua_ffi_dump::Add s_tR1250(&R1250);
 
 // FILETIME: Source/D2Headers/d2_platform.h:466
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 #if !D2_MAC_CARBON
-static void R1250() {
+static void R1251() {
     using namespace d2_lua_ffi_dump;
     typedef ::FILETIME T;
     const char* const N = "FILETIME";
@@ -39804,13 +39818,13 @@ static void R1250() {
     D2FFI_S(DWORD);
     Alias<::_FILETIME, T>("_FILETIME", N);
 }
-static d2_lua_ffi_dump::Add s_tR1250(&R1250);
+static d2_lua_ffi_dump::Add s_tR1251(&R1251);
 #endif
 #endif
 #endif
 
 // FORMS_AnimFrameStrc: Source/D2Win/D2Win.h:312
-static void R1251() {
+static void R1252() {
     using namespace d2_lua_ffi_dump;
     typedef ::FORMS_AnimFrameStrc T;
     const char* const N = "FORMS_AnimFrameStrc";
@@ -39821,10 +39835,10 @@ static void R1251() {
     D2FFI_F(nDrawMode);
     D2FFI_F(nFrameDelay);
 }
-static d2_lua_ffi_dump::Add s_tR1251(&R1251);
+static d2_lua_ffi_dump::Add s_tR1252(&R1252);
 
 // FORMS_PredefinedFormStrc: Source/D2Multi/D2Multi.h:126
-static void R1252() {
+static void R1253() {
     using namespace d2_lua_ffi_dump;
     typedef ::FORMS_PredefinedFormStrc T;
     const char* const N = "FORMS_PredefinedFormStrc";
@@ -39841,10 +39855,10 @@ static void R1252() {
     D2FFI_F(nFlagsOrType);
     D2FFI_S(eD2FormType);
 }
-static d2_lua_ffi_dump::Add s_tR1252(&R1252);
+static d2_lua_ffi_dump::Add s_tR1253(&R1253);
 
 // FPO_DATA_WORD: Source/Fog/Debug.h:199
-static void R1253() {
+static void R1254() {
     using namespace d2_lua_ffi_dump;
     typedef ::FPO_DATA_WORD T;
     const char* const N = "FPO_DATA_WORD";
@@ -39858,10 +39872,10 @@ static void R1253() {
     D2FFI_S(DWORD);
     D2FFI_S(WORD);
 }
-static d2_lua_ffi_dump::Add s_tR1253(&R1253);
+static d2_lua_ffi_dump::Add s_tR1254(&R1254);
 
 // FogCritSectLockStrc: Source/Fog/Src/QServer/QServer.h:309
-static void R1254() {
+static void R1255() {
     using namespace d2_lua_ffi_dump;
     typedef ::FogCritSectLockStrc T;
     const char* const N = "FogCritSectLockStrc";
@@ -39870,10 +39884,10 @@ static void R1254() {
     D2FFI_F(pCriticalSection);
     D2FFI_S(LPCRITICAL_SECTION);
 }
-static d2_lua_ffi_dump::Add s_tR1254(&R1254);
+static d2_lua_ffi_dump::Add s_tR1255(&R1255);
 
 // GFXUTIL_BuildCofParams_Slotmc: Source/D2Client/Engine/GfxUtil.h:106
-static void R1255() {
+static void R1256() {
     using namespace d2_lua_ffi_dump;
     typedef ::GFXUTIL_BuildCofParams_Slotmc T;
     const char* const N = "GFXUTIL_BuildCofParams_Slotmc";
@@ -39882,12 +39896,12 @@ static void R1255() {
     D2FFI_F(nEffectiveClassId);
     D2FFI_F(pCofLayer);
 }
-static d2_lua_ffi_dump::Add s_tR1255(&R1255);
+static d2_lua_ffi_dump::Add s_tR1256(&R1256);
 
 // GUID: Source/D2Headers/d2_platform.h:469
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
-static void R1256() {
+static void R1257() {
     using namespace d2_lua_ffi_dump;
     typedef ::GUID T;
     const char* const N = "GUID";
@@ -39904,13 +39918,13 @@ static void R1256() {
     Alias<::IID, T>("IID", N);
 #endif
 }
-static d2_lua_ffi_dump::Add s_tR1256(&R1256);
+static d2_lua_ffi_dump::Add s_tR1257(&R1257);
 #endif
 #endif
 
 // GlFloorCacheNodeStrc: Source/D2Glide/D2Glide.h:79
 #if (defined(_WIN32))
-static void R1257() {
+static void R1258() {
     using namespace d2_lua_ffi_dump;
     typedef ::GlFloorCacheNodeStrc T;
     const char* const N = "GlFloorCacheNodeStrc";
@@ -39922,12 +39936,12 @@ static void R1257() {
     D2FFI_F(pNext);
     D2FFI_F(pPrev);
 }
-static d2_lua_ffi_dump::Add s_tR1257(&R1257);
+static d2_lua_ffi_dump::Add s_tR1258(&R1258);
 #endif
 
 // GlFloorCacheStrc: Source/D2Glide/D2Glide.h:89
 #if (defined(_WIN32))
-static void R1258() {
+static void R1259() {
     using namespace d2_lua_ffi_dump;
     typedef ::GlFloorCacheStrc T;
     const char* const N = "GlFloorCacheStrc";
@@ -39942,12 +39956,12 @@ static void R1258() {
     D2FFI_F(pFreeTail);
     D2FFI_F(pNodes);
 }
-static d2_lua_ffi_dump::Add s_tR1258(&R1258);
+static d2_lua_ffi_dump::Add s_tR1259(&R1259);
 #endif
 
 // GlSubtileCacheNodeStrc: Source/D2Glide/D2Glide.h:102
 #if (defined(_WIN32))
-static void R1259() {
+static void R1260() {
     using namespace d2_lua_ffi_dump;
     typedef ::GlSubtileCacheNodeStrc T;
     const char* const N = "GlSubtileCacheNodeStrc";
@@ -39959,12 +39973,12 @@ static void R1259() {
     D2FFI_F(pNext);
     D2FFI_F(pPrev);
 }
-static d2_lua_ffi_dump::Add s_tR1259(&R1259);
+static d2_lua_ffi_dump::Add s_tR1260(&R1260);
 #endif
 
 // GlSubtileCacheStrc: Source/D2Glide/D2Glide.h:112
 #if (defined(_WIN32))
-static void R1260() {
+static void R1261() {
     using namespace d2_lua_ffi_dump;
     typedef ::GlSubtileCacheStrc T;
     const char* const N = "GlSubtileCacheStrc";
@@ -39979,12 +39993,12 @@ static void R1260() {
     D2FFI_F(pFreeTail);
     D2FFI_F(pNodes);
 }
-static d2_lua_ffi_dump::Add s_tR1260(&R1260);
+static d2_lua_ffi_dump::Add s_tR1261(&R1261);
 #endif
 
 // GlTextureCacheNodeStrc: Source/D2Glide/D2Glide.h:125
 #if (defined(_WIN32))
-static void R1261() {
+static void R1262() {
     using namespace d2_lua_ffi_dump;
     typedef ::GlTextureCacheNodeStrc T;
     const char* const N = "GlTextureCacheNodeStrc";
@@ -40001,12 +40015,12 @@ static void R1261() {
     D2FFI_F(pNext);
     D2FFI_F(pPrev);
 }
-static d2_lua_ffi_dump::Add s_tR1261(&R1261);
+static d2_lua_ffi_dump::Add s_tR1262(&R1262);
 #endif
 
 // GlTextureCacheStrc: Source/D2Glide/D2Glide.h:42
 #if (defined(_WIN32))
-static void R1262() {
+static void R1263() {
     using namespace d2_lua_ffi_dump;
     typedef ::GlTextureCacheStrc T;
     const char* const N = "GlTextureCacheStrc";
@@ -40021,12 +40035,12 @@ static void R1262() {
     D2FFI_F(pFreeTail);
     D2FFI_F(pNodes);
 }
-static d2_lua_ffi_dump::Add s_tR1262(&R1262);
+static d2_lua_ffi_dump::Add s_tR1263(&R1263);
 #endif
 
 // GlideTexInfoStrc: Source/D2Glide/Renderer/Glide.h:73
 #if (defined(_WIN32))
-static void R1263() {
+static void R1264() {
     using namespace d2_lua_ffi_dump;
     typedef ::GlideTexInfoStrc T;
     const char* const N = "GlideTexInfoStrc";
@@ -40040,18 +40054,18 @@ static void R1263() {
     D2FFI_F(nTexWidth);
     D2FFI_F(nTexHeight);
     D2FFI_F(nTexArea);
-    D2FFI_F(fScale0);
-    D2FFI_F(fTexS0);
-    D2FFI_F(fTexT0);
-    D2FFI_F(fTexS1);
+    D2FFI_F(fS0);
+    D2FFI_F(fS1);
+    D2FFI_F(fT0);
+    D2FFI_F(fT1);
     D2FFI_F(nLodLevel);
     D2FFI_F(nAspect);
 }
-static d2_lua_ffi_dump::Add s_tR1263(&R1263);
+static d2_lua_ffi_dump::Add s_tR1264(&R1264);
 #endif
 
 // GrLfbInfo_t: Source/D2Headers/d2_platform.h:630
-static void R1264() {
+static void R1265() {
     using namespace d2_lua_ffi_dump;
     typedef ::GrLfbInfo_t T;
     const char* const N = "GrLfbInfo_t";
@@ -40065,10 +40079,10 @@ static void R1264() {
     D2FFI_S(GrLfbWriteMode_t);
     D2FFI_S(GrOriginLocation_t);
 }
-static d2_lua_ffi_dump::Add s_tR1264(&R1264);
+static d2_lua_ffi_dump::Add s_tR1265(&R1265);
 
 // GrTexInfo: Source/D2Headers/d2_platform.h:631
-static void R1265() {
+static void R1266() {
     using namespace d2_lua_ffi_dump;
     typedef ::GrTexInfo T;
     const char* const N = "GrTexInfo";
@@ -40083,10 +40097,10 @@ static void R1265() {
     D2FFI_S(GrLOD_t);
     D2FFI_S(GrTextureFormat_t);
 }
-static d2_lua_ffi_dump::Add s_tR1265(&R1265);
+static d2_lua_ffi_dump::Add s_tR1266(&R1266);
 
 // HANDLER: Source/Storm/Source/SErr.h:43
-static void R1266() {
+static void R1267() {
     using namespace d2_lua_ffi_dump;
     typedef ::HANDLER T;
     const char* const N = "HANDLER";
@@ -40096,10 +40110,10 @@ static void R1266() {
     D2FFI_F(pfnHandler);
     D2FFI_S(StormLinkStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1266(&R1266);
+static d2_lua_ffi_dump::Add s_tR1267(&R1267);
 
 // HASHKEY_NONE: Source/Storm/H/stpl.h:51
-static void R1267() {
+static void R1268() {
     using namespace d2_lua_ffi_dump;
     typedef ::HASHKEY_NONE T;
     const char* const N = "HASHKEY_NONE";
@@ -40107,10 +40121,10 @@ static void R1267() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(field_0x0);
 }
-static d2_lua_ffi_dump::Add s_tR1267(&R1267);
+static d2_lua_ffi_dump::Add s_tR1268(&R1268);
 
 // HASHKEY_STRI: Source/Storm/H/stpl.h:56
-static void R1268() {
+static void R1269() {
     using namespace d2_lua_ffi_dump;
     typedef ::HASHKEY_STRI T;
     const char* const N = "HASHKEY_STRI";
@@ -40118,11 +40132,11 @@ static void R1268() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(szString);
 }
-static d2_lua_ffi_dump::Add s_tR1268(&R1268);
+static d2_lua_ffi_dump::Add s_tR1269(&R1269);
 
 // HIMC__: Source/D2Headers/d2_platform.h:984
 #ifndef _WIN32
-static void R1269() {
+static void R1270() {
     using namespace d2_lua_ffi_dump;
     typedef ::HIMC__ T;
     const char* const N = "HIMC__";
@@ -40130,11 +40144,11 @@ static void R1269() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(unused);
 }
-static d2_lua_ffi_dump::Add s_tR1269(&R1269);
+static d2_lua_ffi_dump::Add s_tR1270(&R1270);
 #endif
 
 // HeapManager: Source/Storm/H/HeapManager.h:29
-static void R1270() {
+static void R1271() {
     using namespace d2_lua_ffi_dump;
     typedef ::HeapManager T;
     const char* const N = "HeapManager";
@@ -40146,11 +40160,11 @@ static void R1270() {
     D2FFI_F(pChunkTail);
     D2FFI_F(nFreeBytes);
 }
-static d2_lua_ffi_dump::Add s_tR1270(&R1270);
+static d2_lua_ffi_dump::Add s_tR1271(&R1271);
 
 // IMAGEHLP_LINE64 (variant 0): Source/Fog/Debug.h:210
 #if !(defined(_WIN64) || defined(__LP64__))
-static void R1271() {
+static void R1272() {
     using namespace d2_lua_ffi_dump;
     typedef ::IMAGEHLP_LINE64 T;
     const char* const N = "IMAGEHLP_LINE64";
@@ -40164,12 +40178,12 @@ static void R1271() {
     D2FFI_S(DWORD);
     D2FFI_S(ULONGLONG);
 }
-static d2_lua_ffi_dump::Add s_tR1271(&R1271);
+static d2_lua_ffi_dump::Add s_tR1272(&R1272);
 #endif
 
 // IMAGEHLP_LINE64 (variant 1): Source/Fog/Debug.h:219
 #if !(!(defined(_WIN64) || defined(__LP64__)))
-static void R1272() {
+static void R1273() {
     using namespace d2_lua_ffi_dump;
     typedef ::IMAGEHLP_LINE64 T;
     const char* const N = "IMAGEHLP_LINE64";
@@ -40183,12 +40197,12 @@ static void R1272() {
     D2FFI_S(DWORD);
     D2FFI_S(ULONGLONG);
 }
-static d2_lua_ffi_dump::Add s_tR1272(&R1272);
+static d2_lua_ffi_dump::Add s_tR1273(&R1273);
 #endif
 
 // IMAGEHLP_MODULE (variant 0): Source/Fog/Debug.h:231
 #if !(defined(_WIN64) || defined(__LP64__))
-static void R1273() {
+static void R1274() {
     using namespace d2_lua_ffi_dump;
     typedef ::IMAGEHLP_MODULE T;
     const char* const N = "IMAGEHLP_MODULE";
@@ -40206,12 +40220,12 @@ static void R1273() {
     D2FFI_F(LoadedImageName);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1273(&R1273);
+static d2_lua_ffi_dump::Add s_tR1274(&R1274);
 #endif
 
 // IMAGEHLP_MODULE (variant 1): Source/Fog/Debug.h:245
 #if !(!(defined(_WIN64) || defined(__LP64__)))
-static void R1274() {
+static void R1275() {
     using namespace d2_lua_ffi_dump;
     typedef ::IMAGEHLP_MODULE T;
     const char* const N = "IMAGEHLP_MODULE";
@@ -40230,11 +40244,11 @@ static void R1274() {
     D2FFI_S(DWORD);
     D2FFI_S(DWORD64);
 }
-static d2_lua_ffi_dump::Add s_tR1274(&R1274);
+static d2_lua_ffi_dump::Add s_tR1275(&R1275);
 #endif
 
 // IMAGEHLP_MODULE64: Source/Fog/Debug.h:261
-static void R1275() {
+static void R1276() {
     using namespace d2_lua_ffi_dump;
     typedef ::IMAGEHLP_MODULE64 T;
     const char* const N = "IMAGEHLP_MODULE64";
@@ -40269,11 +40283,11 @@ static void R1275() {
     D2FFI_S(DWORD);
     D2FFI_S(GUID);
 }
-static d2_lua_ffi_dump::Add s_tR1275(&R1275);
+static d2_lua_ffi_dump::Add s_tR1276(&R1276);
 
 // IMAGE_DATA_DIRECTORY: Source/Fog/Engine/Application.h:62
 #ifndef _WIN32
-static void R1276() {
+static void R1277() {
     using namespace d2_lua_ffi_dump;
     typedef ::IMAGE_DATA_DIRECTORY T;
     const char* const N = "IMAGE_DATA_DIRECTORY";
@@ -40282,12 +40296,12 @@ static void R1276() {
     D2FFI_F(VirtualAddress);
     D2FFI_F(Size);
 }
-static d2_lua_ffi_dump::Add s_tR1276(&R1276);
+static d2_lua_ffi_dump::Add s_tR1277(&R1277);
 #endif
 
 // IMAGE_DOS_HEADER: Source/D2Headers/d2_platform.h:986
 #ifndef _WIN32
-static void R1277() {
+static void R1278() {
     using namespace d2_lua_ffi_dump;
     typedef ::IMAGE_DOS_HEADER T;
     const char* const N = "IMAGE_DOS_HEADER";
@@ -40296,12 +40310,12 @@ static void R1277() {
     D2FFI_F(e_magic);
     D2FFI_S(WORD);
 }
-static d2_lua_ffi_dump::Add s_tR1277(&R1277);
+static d2_lua_ffi_dump::Add s_tR1278(&R1278);
 #endif
 
 // IMAGE_NT_HEADERS: Source/D2Headers/d2_platform.h:987
 #ifndef _WIN32
-static void R1278() {
+static void R1279() {
     using namespace d2_lua_ffi_dump;
     typedef ::IMAGE_NT_HEADERS T;
     const char* const N = "IMAGE_NT_HEADERS";
@@ -40310,12 +40324,12 @@ static void R1278() {
     D2FFI_F(Signature);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1278(&R1278);
+static d2_lua_ffi_dump::Add s_tR1279(&R1279);
 #endif
 
 // IMAGE_OPTIONAL_HEADER32: Source/Fog/Engine/Application.h:69
 #ifndef _WIN32
-static void R1279() {
+static void R1280() {
     using namespace d2_lua_ffi_dump;
     typedef ::IMAGE_OPTIONAL_HEADER32 T;
     const char* const N = "IMAGE_OPTIONAL_HEADER32";
@@ -40354,12 +40368,12 @@ static void R1279() {
     D2FFI_F(DataDirectory);
     D2FFI_S(IMAGE_DATA_DIRECTORY);
 }
-static d2_lua_ffi_dump::Add s_tR1279(&R1279);
+static d2_lua_ffi_dump::Add s_tR1280(&R1280);
 #endif
 
 // IMAGE_SECTION_HEADER: Source/D2Headers/d2_platform.h:988
 #ifndef _WIN32
-static void R1280() {
+static void R1281() {
     using namespace d2_lua_ffi_dump;
     typedef ::IMAGE_SECTION_HEADER T;
     const char* const N = "IMAGE_SECTION_HEADER";
@@ -40367,11 +40381,11 @@ static void R1280() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(Name);
 }
-static d2_lua_ffi_dump::Add s_tR1280(&R1280);
+static d2_lua_ffi_dump::Add s_tR1281(&R1281);
 #endif
 
 // INPUT_InventoryLeftClick_Slotm8: Source/D2Client/UI/Inv.h:111
-static void R1281() {
+static void R1282() {
     using namespace d2_lua_ffi_dump;
     typedef ::INPUT_InventoryLeftClick_Slotm8 T;
     const char* const N = "INPUT_InventoryLeftClick_Slotm8";
@@ -40380,10 +40394,10 @@ static void R1281() {
     D2FFI_F(pNpcUnit);
     D2FFI_F(nSelectedShopTab);
 }
-static d2_lua_ffi_dump::Add s_tR1281(&R1281);
+static d2_lua_ffi_dump::Add s_tR1282(&R1282);
 
 // INV_DrawHirelingStats_Slotm10: Source/D2Client/UI/Inv.h:120
-static void R1282() {
+static void R1283() {
     using namespace d2_lua_ffi_dump;
     typedef ::INV_DrawHirelingStats_Slotm10 T;
     const char* const N = "INV_DrawHirelingStats_Slotm10";
@@ -40393,10 +40407,10 @@ static void R1282() {
     D2FFI_F(pDmgTypeStatArray);
     D2FFI_S(eD2UnitStat);
 }
-static d2_lua_ffi_dump::Add s_tR1282(&R1282);
+static d2_lua_ffi_dump::Add s_tR1283(&R1283);
 
 // ITEM_BuildSetItemTooltip_Slotm8: Source/D2Client/UI/Inv.h:129
-static void R1283() {
+static void R1284() {
     using namespace d2_lua_ffi_dump;
     typedef ::ITEM_BuildSetItemTooltip_Slotm8 T;
     const char* const N = "ITEM_BuildSetItemTooltip_Slotm8";
@@ -40405,10 +40419,10 @@ static void R1283() {
     D2FFI_F(nAdjReqDexValue);
     D2FFI_F(ppSetItemsTxtEntry);
 }
-static d2_lua_ffi_dump::Add s_tR1283(&R1283);
+static d2_lua_ffi_dump::Add s_tR1284(&R1284);
 
 // IgnoreListVtable: Source/D2Common/Chat/Ignorelist/IgnoreList.h:84
-static void R1284() {
+static void R1285() {
     using namespace d2_lua_ffi_dump;
     typedef ::IgnoreListVtable T;
     const char* const N = "IgnoreListVtable";
@@ -40427,20 +40441,20 @@ static void R1284() {
     D2FFI_F(ClearAccountMappings);
     D2FFI_F(ScalarDeletingDestructor);
 }
-static d2_lua_ffi_dump::Add s_tR1284(&R1284);
+static d2_lua_ffi_dump::Add s_tR1285(&R1285);
 
 // Item: Source/D2Client/D2Client.h:3496
-static void R1285() {
+static void R1286() {
     using namespace d2_lua_ffi_dump;
     typedef ::Item T;
     const char* const N = "Item";
     const int V = 0;
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
 }
-static d2_lua_ffi_dump::Add s_tR1285(&R1285);
+static d2_lua_ffi_dump::Add s_tR1286(&R1286);
 
 // JPEG_CORE_PROPERTIES: Source/D2Win/Src/D2WinMain.h:42
-static void R1286() {
+static void R1287() {
     using namespace d2_lua_ffi_dump;
     typedef ::JPEG_CORE_PROPERTIES T;
     const char* const N = "JPEG_CORE_PROPERTIES";
@@ -40471,11 +40485,11 @@ static void R1286() {
     D2FFI_S(BYTE);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1286(&R1286);
+static d2_lua_ffi_dump::Add s_tR1287(&R1287);
 
 // KDHELP (variant 0): Source/Fog/Debug.h:292
 #if !(defined(_WIN64) || defined(__LP64__))
-static void R1287() {
+static void R1288() {
     using namespace d2_lua_ffi_dump;
     typedef ::KDHELP T;
     const char* const N = "KDHELP";
@@ -40495,12 +40509,12 @@ static void R1287() {
     D2FFI_F(Reserved);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1287(&R1287);
+static d2_lua_ffi_dump::Add s_tR1288(&R1288);
 #endif
 
 // KDHELP (variant 1): Source/Fog/Debug.h:308
 #if !(!(defined(_WIN64) || defined(__LP64__)))
-static void R1288() {
+static void R1289() {
     using namespace d2_lua_ffi_dump;
     typedef ::KDHELP T;
     const char* const N = "KDHELP";
@@ -40526,11 +40540,11 @@ static void R1288() {
     D2FFI_S(DWORD);
     D2FFI_S(DWORD64);
 }
-static d2_lua_ffi_dump::Add s_tR1288(&R1288);
+static d2_lua_ffi_dump::Add s_tR1289(&R1289);
 #endif
 
 // LIGHTMAP_ApplyStaticLightWithShadow_Slotm24: Source/D2Client/Draw/dLightMap.h:51
-static void R1289() {
+static void R1290() {
     using namespace d2_lua_ffi_dump;
     typedef ::LIGHTMAP_ApplyStaticLightWithShadow_Slotm24 T;
     const char* const N = "LIGHTMAP_ApplyStaticLightWithShadow_Slotm24";
@@ -40539,10 +40553,10 @@ static void R1289() {
     D2FFI_F(nCoordYFar);
     D2FFI_F(pBufferRow);
 }
-static d2_lua_ffi_dump::Add s_tR1289(&R1289);
+static d2_lua_ffi_dump::Add s_tR1290(&R1290);
 
 // LIGHTMAP_ApplyStaticLightWithShadow_Slotm28: Source/D2Client/Draw/dLightMap.h:60
-static void R1290() {
+static void R1291() {
     using namespace d2_lua_ffi_dump;
     typedef ::LIGHTMAP_ApplyStaticLightWithShadow_Slotm28 T;
     const char* const N = "LIGHTMAP_ApplyStaticLightWithShadow_Slotm28";
@@ -40551,10 +40565,10 @@ static void R1290() {
     D2FFI_F(nCoordXFar);
     D2FFI_F(pBufferCell);
 }
-static d2_lua_ffi_dump::Add s_tR1290(&R1290);
+static d2_lua_ffi_dump::Add s_tR1291(&R1291);
 
 // LLDVRM_RESULT: Source/D2Headers/d2_platform.h:862
-static void R1291() {
+static void R1292() {
     using namespace d2_lua_ffi_dump;
     typedef ::LLDVRM_RESULT T;
     const char* const N = "LLDVRM_RESULT";
@@ -40563,10 +40577,10 @@ static void R1291() {
     D2FFI_F(qwQuotient);
     D2FFI_F(qwRemainder);
 }
-static d2_lua_ffi_dump::Add s_tR1291(&R1291);
+static d2_lua_ffi_dump::Add s_tR1292(&R1292);
 
 // ListBoxImplementation: Source/D2Client/D2Client.h:3502
-static void R1292() {
+static void R1293() {
     using namespace d2_lua_ffi_dump;
     typedef ::ListBoxImplementation T;
     const char* const N = "ListBoxImplementation";
@@ -40605,10 +40619,10 @@ static void R1292() {
     D2FFI_F(nDrawCount);
     D2FFI_S(D2ListBoxItemStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1292(&R1292);
+static d2_lua_ffi_dump::Add s_tR1293(&R1293);
 
 // ListBoxImplementationVtable: Source/D2Client/D2Client.h:3538
-static void R1293() {
+static void R1294() {
     using namespace d2_lua_ffi_dump;
     typedef ::ListBoxImplementationVtable T;
     const char* const N = "ListBoxImplementationVtable";
@@ -40631,10 +40645,10 @@ static void R1293() {
     D2FFI_F(Clear);
     D2FFI_F(AddItem);
 }
-static d2_lua_ffi_dump::Add s_tR1293(&R1293);
+static d2_lua_ffi_dump::Add s_tR1294(&R1294);
 
 // ListBoxWrapper: Source/D2Client/D2Client.h:3559
-static void R1294() {
+static void R1295() {
     using namespace d2_lua_ffi_dump;
     typedef ::ListBoxWrapper T;
     const char* const N = "ListBoxWrapper";
@@ -40644,10 +40658,10 @@ static void R1294() {
     D2FFI_F(nUnused04);
     D2FFI_F(pImplementation);
 }
-static d2_lua_ffi_dump::Add s_tR1294(&R1294);
+static d2_lua_ffi_dump::Add s_tR1295(&R1295);
 
 // ListBoxWrapperVtable: Source/D2Client/D2Client.h:3567
-static void R1295() {
+static void R1296() {
     using namespace d2_lua_ffi_dump;
     typedef ::ListBoxWrapperVtable T;
     const char* const N = "ListBoxWrapperVtable";
@@ -40670,10 +40684,10 @@ static void R1295() {
     D2FFI_F(GetItemCount);
     D2FFI_F(Clear);
 }
-static d2_lua_ffi_dump::Add s_tR1295(&R1295);
+static d2_lua_ffi_dump::Add s_tR1296(&R1296);
 
 // MCPPacketClt0x01: Source/D2MCPClient/Src/McpConnect.h:57
-static void R1296() {
+static void R1297() {
     using namespace d2_lua_ffi_dump;
     typedef ::MCPPacketClt0x01 T;
     const char* const N = "MCPPacketClt0x01";
@@ -40686,10 +40700,10 @@ static void R1296() {
     D2FFI_F(MCPChunk2);
     D2FFI_F(BnetName);
 }
-static d2_lua_ffi_dump::Add s_tR1296(&R1296);
+static d2_lua_ffi_dump::Add s_tR1297(&R1297);
 
 // MCPPacketClt0x05: Source/D2MCPClient/Src/McpConnect.h:68
-static void R1297() {
+static void R1298() {
     using namespace d2_lua_ffi_dump;
     typedef ::MCPPacketClt0x05 T;
     const char* const N = "MCPPacketClt0x05";
@@ -40700,10 +40714,10 @@ static void R1297() {
     D2FFI_F(dwGameField);
     D2FFI_F(szData);
 }
-static d2_lua_ffi_dump::Add s_tR1297(&R1297);
+static d2_lua_ffi_dump::Add s_tR1298(&R1298);
 
 // MCPPacketClt0x16: Source/D2MCPClient/Src/McpConnect.h:77
-static void R1298() {
+static void R1299() {
     using namespace d2_lua_ffi_dump;
     typedef ::MCPPacketClt0x16 T;
     const char* const N = "MCPPacketClt0x16";
@@ -40714,10 +40728,10 @@ static void R1298() {
     D2FFI_F(dwField2);
     D2FFI_F(szData);
 }
-static d2_lua_ffi_dump::Add s_tR1298(&R1298);
+static d2_lua_ffi_dump::Add s_tR1299(&R1299);
 
 // MCPPacketClt0x19: Source/D2MCPClient/Src/McpConnect.h:86
-static void R1299() {
+static void R1300() {
     using namespace d2_lua_ffi_dump;
     typedef ::MCPPacketClt0x19 T;
     const char* const N = "MCPPacketClt0x19";
@@ -40726,10 +40740,10 @@ static void R1299() {
     D2FFI_F(nPacketId);
     D2FFI_F(nRequestedCount);
 }
-static d2_lua_ffi_dump::Add s_tR1299(&R1299);
+static d2_lua_ffi_dump::Add s_tR1300(&R1300);
 
 // MCPPacketCltStr: Source/D2MCPClient/Src/McpConnect.h:93
-static void R1300() {
+static void R1301() {
     using namespace d2_lua_ffi_dump;
     typedef ::MCPPacketCltStr T;
     const char* const N = "MCPPacketCltStr";
@@ -40739,10 +40753,10 @@ static void R1300() {
     D2FFI_F(wRequestId);
     D2FFI_F(szData);
 }
-static d2_lua_ffi_dump::Add s_tR1300(&R1300);
+static d2_lua_ffi_dump::Add s_tR1301(&R1301);
 
 // MCPPacketSrv0x04: Source/D2Client/D2Client.h:3600
-static void R1301() {
+static void R1302() {
     using namespace d2_lua_ffi_dump;
     typedef ::MCPPacketSrv0x04 T;
     const char* const N = "MCPPacketSrv0x04";
@@ -40755,10 +40769,10 @@ static void R1301() {
     D2FFI_F(nGameHash);
     D2FFI_F(nResult);
 }
-static d2_lua_ffi_dump::Add s_tR1301(&R1301);
+static d2_lua_ffi_dump::Add s_tR1302(&R1302);
 
 // MCP_CHARCREATE: Source/D2MCPClient/Src/McpConnect.h:36
-static void R1302() {
+static void R1303() {
     using namespace d2_lua_ffi_dump;
     typedef ::MCP_CHARCREATE T;
     const char* const N = "MCP_CHARCREATE";
@@ -40771,10 +40785,10 @@ static void R1302() {
     D2FFI_S(DWORD);
     D2FFI_S(WORD);
 }
-static d2_lua_ffi_dump::Add s_tR1302(&R1302);
+static d2_lua_ffi_dump::Add s_tR1303(&R1303);
 
 // MCP_CREATEGAME: Source/D2MCPClient/Src/McpConnect.h:45
-static void R1303() {
+static void R1304() {
     using namespace d2_lua_ffi_dump;
     typedef ::MCP_CREATEGAME T;
     const char* const N = "MCP_CREATEGAME";
@@ -40788,12 +40802,12 @@ static void R1303() {
     D2FFI_F(nMaxPlayers);
     D2FFI_F(szStrings);
 }
-static d2_lua_ffi_dump::Add s_tR1303(&R1303);
+static d2_lua_ffi_dump::Add s_tR1304(&R1304);
 
 // MEMORYSTATUS: Source/D2Headers/d2_platform.h:482
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
-static void R1304() {
+static void R1305() {
     using namespace d2_lua_ffi_dump;
     typedef ::MEMORYSTATUS T;
     const char* const N = "MEMORYSTATUS";
@@ -40811,12 +40825,12 @@ static void R1304() {
     D2FFI_S(SIZE_T);
     Alias<::_MEMORYSTATUS, T>("_MEMORYSTATUS", N);
 }
-static d2_lua_ffi_dump::Add s_tR1304(&R1304);
+static d2_lua_ffi_dump::Add s_tR1305(&R1305);
 #endif
 #endif
 
 // MINIDUMP_EXCEPTION_INFORMATION: Source/Fog/Debug.h:334
-static void R1305() {
+static void R1306() {
     using namespace d2_lua_ffi_dump;
     typedef ::MINIDUMP_EXCEPTION_INFORMATION T;
     const char* const N = "MINIDUMP_EXCEPTION_INFORMATION";
@@ -40828,10 +40842,10 @@ static void R1305() {
     D2FFI_S(BOOL);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1305(&R1305);
+static d2_lua_ffi_dump::Add s_tR1306(&R1306);
 
 // MISSMODE_SrvDoFn01_BasicMissile_Slotmc: Source/D2Game/Missiles/MissilesMode.h:44
-static void R1306() {
+static void R1307() {
     using namespace d2_lua_ffi_dump;
     typedef ::MISSMODE_SrvDoFn01_BasicMissile_Slotmc T;
     const char* const N = "MISSMODE_SrvDoFn01_BasicMissile_Slotmc";
@@ -40840,10 +40854,10 @@ static void R1306() {
     D2FFI_F(pMissileTxt);
     D2FFI_F(nPathCoordIdx);
 }
-static d2_lua_ffi_dump::Add s_tR1306(&R1306);
+static d2_lua_ffi_dump::Add s_tR1307(&R1307);
 
 // MONSTERAI_FindBestTarget_Slotm28: Source/D2Game/Monster/Ai/AI.h:381
-static void R1307() {
+static void R1308() {
     using namespace d2_lua_ffi_dump;
     typedef ::MONSTERAI_FindBestTarget_Slotm28 T;
     const char* const N = "MONSTERAI_FindBestTarget_Slotm28";
@@ -40852,10 +40866,10 @@ static void R1307() {
     D2FFI_F(ppNodeSlot);
     D2FFI_F(nSwitchDist);
 }
-static d2_lua_ffi_dump::Add s_tR1307(&R1307);
+static d2_lua_ffi_dump::Add s_tR1308(&R1308);
 
 // MONSTERAI_FindBestTarget_Slotm30: Source/D2Game/Monster/Ai/AI.h:390
-static void R1308() {
+static void R1309() {
     using namespace d2_lua_ffi_dump;
     typedef ::MONSTERAI_FindBestTarget_Slotm30 T;
     const char* const N = "MONSTERAI_FindBestTarget_Slotm30";
@@ -40865,11 +40879,11 @@ static void R1308() {
     D2FFI_F(nScanIdx);
     D2FFI_F(pSwitchTarget);
 }
-static d2_lua_ffi_dump::Add s_tR1308(&R1308);
+static d2_lua_ffi_dump::Add s_tR1309(&R1309);
 
 // MacClipBounds: Source/D2gfx/Mac/D2GFXMac.h:77
 #if !defined(_WIN32) && D2_MAC_CARBON
-static void R1309() {
+static void R1310() {
     using namespace d2_lua_ffi_dump;
     typedef ::MacClipBounds T;
     const char* const N = "MacClipBounds";
@@ -40879,12 +40893,12 @@ static void R1309() {
     D2FFI_F(nLeft);
     D2FFI_F(nRight);
 }
-static d2_lua_ffi_dump::Add s_tR1309(&R1309);
+static d2_lua_ffi_dump::Add s_tR1310(&R1310);
 #endif
 
 // MacGroundBlock: Source/D2gfx/Mac/D2GFXMac.h:60
 #if !defined(_WIN32) && D2_MAC_CARBON
-static void R1310() {
+static void R1311() {
     using namespace d2_lua_ffi_dump;
     typedef ::MacGroundBlock T;
     const char* const N = "MacGroundBlock";
@@ -40899,12 +40913,12 @@ static void R1310() {
     D2FFI_F(unk09);
     D2FFI_F(pData);
 }
-static d2_lua_ffi_dump::Add s_tR1310(&R1310);
+static d2_lua_ffi_dump::Add s_tR1311(&R1311);
 #endif
 
 // MacGroundTile: Source/D2gfx/Mac/D2GFXMac.h:70
 #if !defined(_WIN32) && D2_MAC_CARBON
-static void R1311() {
+static void R1312() {
     using namespace d2_lua_ffi_dump;
     typedef ::MacGroundTile T;
     const char* const N = "MacGroundTile";
@@ -40915,12 +40929,12 @@ static void R1311() {
     D2FFI_F(pBlocks);
     D2FFI_S(MacGroundBlock);
 }
-static d2_lua_ffi_dump::Add s_tR1311(&R1311);
+static d2_lua_ffi_dump::Add s_tR1312(&R1312);
 #endif
 
 // MacRendererFunctions: Source/D2gfx/Mac/D2GFXMac.h:23
 #if !defined(_WIN32) && D2_MAC_CARBON
-static void R1312() {
+static void R1313() {
     using namespace d2_lua_ffi_dump;
     typedef ::MacRendererFunctions T;
     const char* const N = "MacRendererFunctions";
@@ -40940,12 +40954,12 @@ static void R1312() {
     D2FFI_F(unk40);
     D2FFI_F(pfnDrawLine);
 }
-static d2_lua_ffi_dump::Add s_tR1312(&R1312);
+static d2_lua_ffi_dump::Add s_tR1313(&R1313);
 #endif
 
 // MacSurface: Source/D2gfx/Mac/D2GFXMac.h:40
 #if !defined(_WIN32) && D2_MAC_CARBON
-static void R1313() {
+static void R1314() {
     using namespace d2_lua_ffi_dump;
     typedef ::MacSurface T;
     const char* const N = "MacSurface";
@@ -40956,12 +40970,12 @@ static void R1313() {
     D2FFI_F(nHeight);
     D2FFI_F(n0C);
 }
-static d2_lua_ffi_dump::Add s_tR1313(&R1313);
+static d2_lua_ffi_dump::Add s_tR1314(&R1314);
 #endif
 
 // MacTileClip: Source/D2gfx/Mac/D2GFXMac.h:82
 #if !defined(_WIN32) && D2_MAC_CARBON
-static void R1314() {
+static void R1315() {
     using namespace d2_lua_ffi_dump;
     typedef ::MacTileClip T;
     const char* const N = "MacTileClip";
@@ -40972,11 +40986,11 @@ static void R1314() {
     D2FFI_F(tInner);
     D2FFI_S(MacClipBounds);
 }
-static d2_lua_ffi_dump::Add s_tR1314(&R1314);
+static d2_lua_ffi_dump::Add s_tR1315(&R1315);
 #endif
 
 // MessageStrc: Source/Storm/MessageStrc.h:20
-static void R1315() {
+static void R1316() {
     using namespace d2_lua_ffi_dump;
     typedef ::MessageStrc T;
     const char* const N = "MessageStrc";
@@ -40992,10 +41006,10 @@ static void R1315() {
     D2FFI_F(name);
     D2FFI_F(message);
 }
-static d2_lua_ffi_dump::Add s_tR1315(&R1315);
+static d2_lua_ffi_dump::Add s_tR1316(&R1316);
 
 // MissileStream_Update_Slotm14: Source/D2Common/Units/MissileStream.h:34
-static void R1316() {
+static void R1317() {
     using namespace d2_lua_ffi_dump;
     typedef ::MissileStream_Update_Slotm14 T;
     const char* const N = "MissileStream_Update_Slotm14";
@@ -41004,12 +41018,12 @@ static void R1316() {
     D2FFI_F(nDirection);
     D2FFI_F(dwPushed);
 }
-static d2_lua_ffi_dump::Add s_tR1316(&R1316);
+static d2_lua_ffi_dump::Add s_tR1317(&R1317);
 
 // OVERLAPPED: Source/D2Headers/d2_platform.h:470
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
-static void R1317() {
+static void R1318() {
     using namespace d2_lua_ffi_dump;
     typedef ::OVERLAPPED T;
     const char* const N = "OVERLAPPED";
@@ -41024,12 +41038,12 @@ static void R1317() {
     D2FFI_S(HANDLE);
     Alias<::_OVERLAPPED, T>("_OVERLAPPED", N);
 }
-static d2_lua_ffi_dump::Add s_tR1317(&R1317);
+static d2_lua_ffi_dump::Add s_tR1318(&R1318);
 #endif
 #endif
 
 // Objects_PopulateFn7_CorpseOnStick_Slotm14: Source/D2Game/Objects/Objects.h:168
-static void R1318() {
+static void R1319() {
     using namespace d2_lua_ffi_dump;
     typedef ::Objects_PopulateFn7_CorpseOnStick_Slotm14 T;
     const char* const N = "Objects_PopulateFn7_CorpseOnStick_Slotm14";
@@ -41038,13 +41052,13 @@ static void R1318() {
     D2FFI_F(nSpawnGroupIdx);
     D2FFI_F(pSpawnGroup);
 }
-static d2_lua_ffi_dump::Add s_tR1318(&R1318);
+static d2_lua_ffi_dump::Add s_tR1319(&R1319);
 
 // PALETTEENTRY: Source/D2Headers/d2_platform.h:474
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 #if !D2_MAC_CARBON
-static void R1319() {
+static void R1320() {
     using namespace d2_lua_ffi_dump;
     typedef ::PALETTEENTRY T;
     const char* const N = "PALETTEENTRY";
@@ -41056,13 +41070,13 @@ static void R1319() {
     D2FFI_F(peFlags);
     D2FFI_S(BYTE);
 }
-static d2_lua_ffi_dump::Add s_tR1319(&R1319);
+static d2_lua_ffi_dump::Add s_tR1320(&R1320);
 #endif
 #endif
 #endif
 
 // PKWARE_STREAM: Source/Storm/Source/SComp.h:77
-static void R1320() {
+static void R1321() {
     using namespace d2_lua_ffi_dump;
     typedef ::PKWARE_STREAM T;
     const char* const N = "PKWARE_STREAM";
@@ -41075,12 +41089,12 @@ static void R1320() {
     D2FFI_F(nInPos);
     D2FFI_F(nInLen);
 }
-static d2_lua_ffi_dump::Add s_tR1320(&R1320);
+static d2_lua_ffi_dump::Add s_tR1321(&R1321);
 
 // POINT: Source/D2Headers/d2_platform.h:461
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
-static void R1321() {
+static void R1322() {
     using namespace d2_lua_ffi_dump;
     typedef ::POINT T;
     const char* const N = "POINT";
@@ -41090,12 +41104,12 @@ static void R1321() {
     D2FFI_F(y);
     D2FFI_S(LONG);
 }
-static d2_lua_ffi_dump::Add s_tR1321(&R1321);
+static d2_lua_ffi_dump::Add s_tR1322(&R1322);
 #endif
 #endif
 
 // PcxPaletteTrailer: Source/D2CMP/Draw.h:60
-static void R1322() {
+static void R1323() {
     using namespace d2_lua_ffi_dump;
     typedef ::PcxPaletteTrailer T;
     const char* const N = "PcxPaletteTrailer";
@@ -41105,10 +41119,10 @@ static void R1322() {
     D2FFI_F(rgb);
     D2FFI_S(D2PcxRgbStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1322(&R1322);
+static d2_lua_ffi_dump::Add s_tR1323(&R1323);
 
 // Q23_Callback08_MonsterKilled_Slotm8: Source/D2Game/Quests/A3Q6.h:27
-static void R1323() {
+static void R1324() {
     using namespace d2_lua_ffi_dump;
     typedef ::Q23_Callback08_MonsterKilled_Slotm8 T;
     const char* const N = "Q23_Callback08_MonsterKilled_Slotm8";
@@ -41117,22 +41131,22 @@ static void R1323() {
     D2FFI_F(pGameDifficulty);
     D2FFI_F(pBridgeObject);
 }
-static d2_lua_ffi_dump::Add s_tR1323(&R1323);
+static d2_lua_ffi_dump::Add s_tR1324(&R1324);
 
 // QServer: Source/Fog/Fog.h:648
-static void R1324() {
+static void R1325() {
     using namespace d2_lua_ffi_dump;
     typedef ::QServer T;
     const char* const N = "QServer";
     const int V = 0;
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
 }
-static d2_lua_ffi_dump::Add s_tR1324(&R1324);
+static d2_lua_ffi_dump::Add s_tR1325(&R1325);
 
 // RECT: Source/D2Headers/d2_platform.h:463
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
-static void R1325() {
+static void R1326() {
     using namespace d2_lua_ffi_dump;
     typedef ::RECT T;
     const char* const N = "RECT";
@@ -41145,12 +41159,12 @@ static void R1325() {
     D2FFI_S(LONG);
     Alias<::tagRECT, T>("tagRECT", N);
 }
-static d2_lua_ffi_dump::Add s_tR1325(&R1325);
+static d2_lua_ffi_dump::Add s_tR1326(&R1326);
 #endif
 #endif
 
 // ReAlloc_Slotm10: Source/Fog/Memory.h:53
-static void R1326() {
+static void R1327() {
     using namespace d2_lua_ffi_dump;
     typedef ::ReAlloc_Slotm10 T;
     const char* const N = "ReAlloc_Slotm10";
@@ -41159,20 +41173,20 @@ static void R1326() {
     D2FFI_F(pFoundBlock);
     D2FFI_F(nOldBlockSize);
 }
-static d2_lua_ffi_dump::Add s_tR1326(&R1326);
+static d2_lua_ffi_dump::Add s_tR1327(&R1327);
 
 // SCMD: Source/Storm/SCMD.h:20
-static void R1327() {
+static void R1328() {
     using namespace d2_lua_ffi_dump;
     typedef ::SCMD T;
     const char* const N = "SCMD";
     const int V = 0;
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
 }
-static d2_lua_ffi_dump::Add s_tR1327(&R1327);
+static d2_lua_ffi_dump::Add s_tR1328(&R1328);
 
 // SCompCodecEntryStrc: Source/Storm/Source/SComp.h:89
-static void R1328() {
+static void R1329() {
     using namespace d2_lua_ffi_dump;
     typedef ::SCompCodecEntryStrc T;
     const char* const N = "SCompCodecEntryStrc";
@@ -41181,10 +41195,10 @@ static void R1328() {
     D2FFI_F(dwMethodMask);
     D2FFI_F(pfnCodec);
 }
-static d2_lua_ffi_dump::Add s_tR1328(&R1328);
+static d2_lua_ffi_dump::Add s_tR1329(&R1329);
 
 // SCompEncodeCodecEntryStrc: Source/Storm/Source/SComp.h:97
-static void R1329() {
+static void R1330() {
     using namespace d2_lua_ffi_dump;
     typedef ::SCompEncodeCodecEntryStrc T;
     const char* const N = "SCompEncodeCodecEntryStrc";
@@ -41193,12 +41207,12 @@ static void R1329() {
     D2FFI_F(dwMethodMask);
     D2FFI_F(pfnCodec);
 }
-static d2_lua_ffi_dump::Add s_tR1329(&R1329);
+static d2_lua_ffi_dump::Add s_tR1330(&R1330);
 
 // SECURITY_ATTRIBUTES: Source/D2Headers/d2_platform.h:488
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
-static void R1330() {
+static void R1331() {
     using namespace d2_lua_ffi_dump;
     typedef ::SECURITY_ATTRIBUTES T;
     const char* const N = "SECURITY_ATTRIBUTES";
@@ -41212,12 +41226,12 @@ static void R1330() {
     D2FFI_S(LPVOID);
     Alias<::_SECURITY_ATTRIBUTES, T>("_SECURITY_ATTRIBUTES", N);
 }
-static d2_lua_ffi_dump::Add s_tR1330(&R1330);
+static d2_lua_ffi_dump::Add s_tR1331(&R1331);
 #endif
 #endif
 
 // SErrAppFatalContextStrc: Source/Storm/Source/SErr.h:51
-static void R1331() {
+static void R1332() {
     using namespace d2_lua_ffi_dump;
     typedef ::SErrAppFatalContextStrc T;
     const char* const N = "SErrAppFatalContextStrc";
@@ -41228,10 +41242,10 @@ static void R1331() {
     D2FFI_F(dwThreadId);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1331(&R1331);
+static d2_lua_ffi_dump::Add s_tR1332(&R1332);
 
 // SFILE_CheckAudioStreams_Slotmc: Source/Storm/Source/SFile.h:258
-static void R1332() {
+static void R1333() {
     using namespace d2_lua_ffi_dump;
     typedef ::SFILE_CheckAudioStreams_Slotmc T;
     const char* const N = "SFILE_CheckAudioStreams_Slotmc";
@@ -41240,10 +41254,10 @@ static void R1332() {
     D2FFI_F(pChunkBuffer);
     D2FFI_F(nRequestOrdinal);
 }
-static d2_lua_ffi_dump::Add s_tR1332(&R1332);
+static d2_lua_ffi_dump::Add s_tR1333(&R1333);
 
 // SFILE_s_OpenArchive_Slotm8: Source/Storm/Source/SFile.h:267
-static void R1333() {
+static void R1334() {
     using namespace d2_lua_ffi_dump;
     typedef ::SFILE_s_OpenArchive_Slotm8 T;
     const char* const N = "SFILE_s_OpenArchive_Slotm8";
@@ -41253,10 +41267,10 @@ static void R1333() {
     D2FFI_F(pnHashTableSize);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1333(&R1333);
+static d2_lua_ffi_dump::Add s_tR1334(&R1334);
 
 // SFILE_s_OpenArchive_Slotmc: Source/Storm/Source/SFile.h:276
-static void R1334() {
+static void R1335() {
     using namespace d2_lua_ffi_dump;
     typedef ::SFILE_s_OpenArchive_Slotmc T;
     const char* const N = "SFILE_s_OpenArchive_Slotmc";
@@ -41266,10 +41280,10 @@ static void R1334() {
     D2FFI_F(pszArchivePath);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1334(&R1334);
+static d2_lua_ffi_dump::Add s_tR1335(&R1335);
 
 // SID_C2S_AuthAccountChangeProof: Source/Bnclient/net_sid.h:122
-static void R1335() {
+static void R1336() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_AuthAccountChangeProof T;
     const char* const N = "SID_C2S_AuthAccountChangeProof";
@@ -41279,10 +41293,10 @@ static void R1335() {
     D2FFI_F(sNewSaltVerifier);
     D2FFI_S(D2SrpSaltVerifierStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1335(&R1335);
+static d2_lua_ffi_dump::Add s_tR1336(&R1336);
 
 // SID_C2S_AuthAccountCreate: Source/Bnclient/net_sid.h:60
-static void R1336() {
+static void R1337() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_AuthAccountCreate T;
     const char* const N = "SID_C2S_AuthAccountCreate";
@@ -41292,10 +41306,10 @@ static void R1336() {
     D2FFI_F(aVerifier);
     D2FFI_F(szUsername);
 }
-static d2_lua_ffi_dump::Add s_tR1336(&R1336);
+static d2_lua_ffi_dump::Add s_tR1337(&R1337);
 
 // SID_C2S_AuthAccountLogon: Source/Bnclient/net_sid.h:68
-static void R1337() {
+static void R1338() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_AuthAccountLogon T;
     const char* const N = "SID_C2S_AuthAccountLogon";
@@ -41304,10 +41318,10 @@ static void R1337() {
     D2FFI_F(aClientPublicKeyA);
     D2FFI_F(szUsername);
 }
-static d2_lua_ffi_dump::Add s_tR1337(&R1337);
+static d2_lua_ffi_dump::Add s_tR1338(&R1338);
 
 // SID_C2S_AuthAccountUpgradeProof: Source/Bnclient/net_sid.h:44
-static void R1338() {
+static void R1339() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_AuthAccountUpgradeProof T;
     const char* const N = "SID_C2S_AuthAccountUpgradeProof";
@@ -41320,10 +41334,10 @@ static void R1338() {
     D2FFI_S(D2XSHA1Strc);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1338(&R1338);
+static d2_lua_ffi_dump::Add s_tR1339(&R1339);
 
 // SID_C2S_AuthInfo: Source/Bnclient/net_sid.h:75
-static void R1339() {
+static void R1340() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_AuthInfo T;
     const char* const N = "SID_C2S_AuthInfo";
@@ -41341,10 +41355,10 @@ static void R1339() {
     D2FFI_F(dwCountryAbbrev);
     D2FFI_F(szCountryName);
 }
-static d2_lua_ffi_dump::Add s_tR1339(&R1339);
+static d2_lua_ffi_dump::Add s_tR1340(&R1340);
 
 // SID_C2S_CheckAd: Source/Bnclient/BnSend.h:89
-static void R1340() {
+static void R1341() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_CheckAd T;
     const char* const N = "SID_C2S_CheckAd";
@@ -41355,10 +41369,10 @@ static void R1340() {
     D2FFI_F(dwLastAdId);
     D2FFI_F(dwTimestamp);
 }
-static d2_lua_ffi_dump::Add s_tR1340(&R1340);
+static d2_lua_ffi_dump::Add s_tR1341(&R1341);
 
 // SID_C2S_ClickAd: Source/Bnclient/BnSend.h:98
-static void R1341() {
+static void R1342() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_ClickAd T;
     const char* const N = "SID_C2S_ClickAd";
@@ -41367,10 +41381,10 @@ static void R1341() {
     D2FFI_F(dwAdId);
     D2FFI_F(dwRequestType);
 }
-static d2_lua_ffi_dump::Add s_tR1341(&R1341);
+static d2_lua_ffi_dump::Add s_tR1342(&R1342);
 
 // SID_C2S_ClientId2: Source/Bnclient/BnSend.h:110
-static void R1342() {
+static void R1343() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_ClientId2 T;
     const char* const N = "SID_C2S_ClientId2";
@@ -41384,10 +41398,10 @@ static void R1342() {
     D2FFI_F(szComputerName);
     D2FFI_F(szUserName);
 }
-static d2_lua_ffi_dump::Add s_tR1342(&R1342);
+static d2_lua_ffi_dump::Add s_tR1343(&R1343);
 
 // SID_C2S_DisplayAd: Source/Bnclient/BnSend.h:122
-static void R1343() {
+static void R1344() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_DisplayAd T;
     const char* const N = "SID_C2S_DisplayAd";
@@ -41399,10 +41413,10 @@ static void R1343() {
     D2FFI_F(szFilename);
     D2FFI_F(szUrl);
 }
-static d2_lua_ffi_dump::Add s_tR1343(&R1343);
+static d2_lua_ffi_dump::Add s_tR1344(&R1344);
 
 // SID_C2S_ExtraWork: Source/Bnclient/BnDownload.h:54
-static void R1344() {
+static void R1345() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_ExtraWork T;
     const char* const N = "SID_C2S_ExtraWork";
@@ -41412,10 +41426,10 @@ static void R1344() {
     D2FFI_F(wLength);
     D2FFI_F(abWorkData);
 }
-static d2_lua_ffi_dump::Add s_tR1344(&R1344);
+static d2_lua_ffi_dump::Add s_tR1345(&R1345);
 
 // SID_C2S_GetAdvListEx: Source/Bnclient/BnSend.h:132
-static void R1345() {
+static void R1346() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_GetAdvListEx T;
     const char* const N = "SID_C2S_GetAdvListEx";
@@ -41427,10 +41441,10 @@ static void R1345() {
     D2FFI_F(dwMaxGames);
     D2FFI_F(szData);
 }
-static d2_lua_ffi_dump::Add s_tR1345(&R1345);
+static d2_lua_ffi_dump::Add s_tR1346(&R1346);
 
 // SID_C2S_GetFileTime: Source/Bnclient/BnSend.h:142
-static void R1346() {
+static void R1347() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_GetFileTime T;
     const char* const N = "SID_C2S_GetFileTime";
@@ -41440,10 +41454,10 @@ static void R1346() {
     D2FFI_F(dwUnknown);
     D2FFI_F(szFilename);
 }
-static d2_lua_ffi_dump::Add s_tR1346(&R1346);
+static d2_lua_ffi_dump::Add s_tR1347(&R1347);
 
 // SID_C2S_LocaleInfo: Source/Bnclient/BnSend.h:190
-static void R1347() {
+static void R1348() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_LocaleInfo T;
     const char* const N = "SID_C2S_LocaleInfo";
@@ -41460,10 +41474,10 @@ static void R1347() {
     D2FFI_S(LCID);
     D2FFI_S(LONG);
 }
-static d2_lua_ffi_dump::Add s_tR1347(&R1347);
+static d2_lua_ffi_dump::Add s_tR1348(&R1348);
 
 // SID_C2S_LogonResponse: Source/Bnclient/BnSend.h:150
-static void R1348() {
+static void R1349() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_LogonResponse T;
     const char* const N = "SID_C2S_LogonResponse";
@@ -41475,10 +41489,10 @@ static void R1348() {
     D2FFI_F(szUsername);
     D2FFI_S(D2XSHA1Strc);
 }
-static d2_lua_ffi_dump::Add s_tR1348(&R1348);
+static d2_lua_ffi_dump::Add s_tR1349(&R1349);
 
 // SID_C2S_ReportVersion: Source/Bnclient/BnSend.h:159
-static void R1349() {
+static void R1350() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_ReportVersion T;
     const char* const N = "SID_C2S_ReportVersion";
@@ -41491,10 +41505,10 @@ static void R1349() {
     D2FFI_F(dwExeChecksum);
     D2FFI_F(szExeInfo);
 }
-static d2_lua_ffi_dump::Add s_tR1349(&R1349);
+static d2_lua_ffi_dump::Add s_tR1350(&R1350);
 
 // SID_C2S_StartAdvex3: Source/Bnclient/BnSend.h:170
-static void R1350() {
+static void R1351() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_StartAdvex3 T;
     const char* const N = "SID_C2S_StartAdvex3";
@@ -41507,10 +41521,10 @@ static void R1350() {
     D2FFI_F(dwLadderType);
     D2FFI_F(szStrings);
 }
-static d2_lua_ffi_dump::Add s_tR1350(&R1350);
+static d2_lua_ffi_dump::Add s_tR1351(&R1351);
 
 // SID_C2S_StartVersioning: Source/Bnclient/BnSend.h:181
-static void R1351() {
+static void R1352() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_C2S_StartVersioning T;
     const char* const N = "SID_C2S_StartVersioning";
@@ -41521,10 +41535,10 @@ static void R1351() {
     D2FFI_F(dwVersionByte);
     D2FFI_F(dwUnknown);
 }
-static d2_lua_ffi_dump::Add s_tR1351(&R1351);
+static d2_lua_ffi_dump::Add s_tR1352(&R1352);
 
 // SID_S2C_AuthCheck: Source/Bnclient/net_sid.h:91
-static void R1352() {
+static void R1353() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_S2C_AuthCheck T;
     const char* const N = "SID_S2C_AuthCheck";
@@ -41533,10 +41547,10 @@ static void R1352() {
     D2FFI_F(dwResultCode);
     D2FFI_F(szAdditionalInfo);
 }
-static d2_lua_ffi_dump::Add s_tR1352(&R1352);
+static d2_lua_ffi_dump::Add s_tR1353(&R1353);
 
 // SID_S2C_AuthInfo: Source/Bnclient/net_sid.h:98
-static void R1353() {
+static void R1354() {
     using namespace d2_lua_ffi_dump;
     typedef ::SID_S2C_AuthInfo T;
     const char* const N = "SID_S2C_AuthInfo";
@@ -41549,10 +41563,10 @@ static void R1353() {
     D2FFI_F(ftArchiveTimeHigh);
     D2FFI_F(szArchiveFilename);
 }
-static d2_lua_ffi_dump::Add s_tR1353(&R1353);
+static d2_lua_ffi_dump::Add s_tR1354(&R1354);
 
 // SKILLBAR_SrvStFn38_Whirlwind_Slotm18: Source/D2Game/Skills/SkillBar.h:27
-static void R1354() {
+static void R1355() {
     using namespace d2_lua_ffi_dump;
     typedef ::SKILLBAR_SrvStFn38_Whirlwind_Slotm18 T;
     const char* const N = "SKILLBAR_SrvStFn38_Whirlwind_Slotm18";
@@ -41562,10 +41576,10 @@ static void R1354() {
     D2FFI_F(nCollisionPattern);
     D2FFI_F(nAuraEventIdx);
 }
-static d2_lua_ffi_dump::Add s_tR1354(&R1354);
+static d2_lua_ffi_dump::Add s_tR1355(&R1355);
 
 // SKILLDESC_DrawSkillDmgProgressive_Slotmc: Source/D2Client/UI/SkillDesc.h:95
-static void R1355() {
+static void R1356() {
     using namespace d2_lua_ffi_dump;
     typedef ::SKILLDESC_DrawSkillDmgProgressive_Slotmc T;
     const char* const N = "SKILLDESC_DrawSkillDmgProgressive_Slotmc";
@@ -41574,10 +41588,10 @@ static void R1355() {
     D2FFI_F(pSkillDescTxt);
     D2FFI_F(nElemColorIdx);
 }
-static d2_lua_ffi_dump::Add s_tR1355(&R1355);
+static d2_lua_ffi_dump::Add s_tR1356(&R1356);
 
 // SKILL_ExecuteClientProgressWithAura_Slotm8: Source/D2Client/Skills/Skills.h:44
-static void R1356() {
+static void R1357() {
     using namespace d2_lua_ffi_dump;
     typedef ::SKILL_ExecuteClientProgressWithAura_Slotm8 T;
     const char* const N = "SKILL_ExecuteClientProgressWithAura_Slotm8";
@@ -41587,10 +41601,10 @@ static void R1356() {
     D2FFI_F(pnCltPrgFunc);
     D2FFI_F(nMissileX);
 }
-static d2_lua_ffi_dump::Add s_tR1356(&R1356);
+static d2_lua_ffi_dump::Add s_tR1357(&R1357);
 
 // SMemBlockDetailsStrc: Source/D2Client/D2Hell/Src/Archive.h:25
-static void R1357() {
+static void R1358() {
     using namespace d2_lua_ffi_dump;
     typedef ::SMemBlockDetailsStrc T;
     const char* const N = "SMemBlockDetailsStrc";
@@ -41606,10 +41620,10 @@ static void R1357() {
     D2FFI_S(BOOL);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1357(&R1357);
+static d2_lua_ffi_dump::Add s_tR1358(&R1358);
 
 // SMemHeapDetailsStrc: Source/D2Client/D2Client.h:3621
-static void R1358() {
+static void R1359() {
     using namespace d2_lua_ffi_dump;
     typedef ::SMemHeapDetailsStrc T;
     const char* const N = "SMemHeapDetailsStrc";
@@ -41626,10 +41640,10 @@ static void R1358() {
     D2FFI_F(nAllocatedBlocks);
     D2FFI_F(dwAllocatedBytes);
 }
-static d2_lua_ffi_dump::Add s_tR1358(&R1358);
+static d2_lua_ffi_dump::Add s_tR1359(&R1359);
 
 // SMemHeapStatsStrc: Source/Storm/Source/SMem.h:90
-static void R1359() {
+static void R1360() {
     using namespace d2_lua_ffi_dump;
     typedef ::SMemHeapStatsStrc T;
     const char* const N = "SMemHeapStatsStrc";
@@ -41642,10 +41656,10 @@ static void R1359() {
     D2FFI_F(field_0x10);
     D2FFI_F(field_0x14);
 }
-static d2_lua_ffi_dump::Add s_tR1359(&R1359);
+static d2_lua_ffi_dump::Add s_tR1360(&R1360);
 
 // SMemReallocInPlace_Slotm10: Source/Storm/Source/SMem.h:101
-static void R1360() {
+static void R1361() {
     using namespace d2_lua_ffi_dump;
     typedef ::SMemReallocInPlace_Slotm10 T;
     const char* const N = "SMemReallocInPlace_Slotm10";
@@ -41654,10 +41668,10 @@ static void R1360() {
     D2FFI_F(nLayoutHigh);
     D2FFI_F(pGrowEndBlock);
 }
-static d2_lua_ffi_dump::Add s_tR1360(&R1360);
+static d2_lua_ffi_dump::Add s_tR1361(&R1361);
 
 // SOUND_UpdateChannelParams_Slotm0c: Source/D2Client/Game/Sound.h:115
-static void R1361() {
+static void R1362() {
     using namespace d2_lua_ffi_dump;
     typedef ::SOUND_UpdateChannelParams_Slotm0c T;
     const char* const N = "SOUND_UpdateChannelParams_Slotm0c";
@@ -41666,10 +41680,10 @@ static void R1361() {
     D2FFI_F(nVolume);
     D2FFI_F(fPosX);
 }
-static d2_lua_ffi_dump::Add s_tR1361(&R1361);
+static d2_lua_ffi_dump::Add s_tR1362(&R1362);
 
 // SOUND_UpdateChannelParams_Slotm14: Source/D2Client/Game/Sound.h:122
-static void R1362() {
+static void R1363() {
     using namespace d2_lua_ffi_dump;
     typedef ::SOUND_UpdateChannelParams_Slotm14 T;
     const char* const N = "SOUND_UpdateChannelParams_Slotm14";
@@ -41678,11 +41692,11 @@ static void R1362() {
     D2FFI_F(pLife0);
     D2FFI_F(fPosZ);
 }
-static d2_lua_ffi_dump::Add s_tR1362(&R1362);
+static d2_lua_ffi_dump::Add s_tR1363(&R1363);
 
 // STACKFRAME (variant 0): Source/Fog/Debug.h:399
 #if !(defined(_WIN64) || defined(__LP64__))
-static void R1363() {
+static void R1364() {
     using namespace d2_lua_ffi_dump;
     typedef ::STACKFRAME T;
     const char* const N = "STACKFRAME";
@@ -41704,12 +41718,12 @@ static void R1363() {
     D2FFI_S(DWORD);
     D2FFI_S(KDHELP);
 }
-static d2_lua_ffi_dump::Add s_tR1363(&R1363);
+static d2_lua_ffi_dump::Add s_tR1364(&R1364);
 #endif
 
 // STACKFRAME (variant 1): Source/Fog/Debug.h:414
 #if !(!(defined(_WIN64) || defined(__LP64__)))
-static void R1364() {
+static void R1365() {
     using namespace d2_lua_ffi_dump;
     typedef ::STACKFRAME T;
     const char* const N = "STACKFRAME";
@@ -41731,11 +41745,11 @@ static void R1364() {
     D2FFI_S(DWORD64);
     D2FFI_S(KDHELP);
 }
-static d2_lua_ffi_dump::Add s_tR1364(&R1364);
+static d2_lua_ffi_dump::Add s_tR1365(&R1365);
 #endif
 
 // SUNITINACTIVE_RoomInitMonsters_Slotm18: Source/D2Game/Unit/SUnitInactive.h:124
-static void R1365() {
+static void R1366() {
     using namespace d2_lua_ffi_dump;
     typedef ::SUNITINACTIVE_RoomInitMonsters_Slotm18 T;
     const char* const N = "SUNITINACTIVE_RoomInitMonsters_Slotm18";
@@ -41744,10 +41758,10 @@ static void R1365() {
     D2FFI_F(nClassId);
     D2FFI_F(pbyUMod);
 }
-static d2_lua_ffi_dump::Add s_tR1365(&R1365);
+static d2_lua_ffi_dump::Add s_tR1366(&R1366);
 
 // SUNITINACTIVE_RoomInitMonsters_Slotmc: Source/D2Game/Unit/SUnitInactive.h:133
-static void R1366() {
+static void R1367() {
     using namespace d2_lua_ffi_dump;
     typedef ::SUNITINACTIVE_RoomInitMonsters_Slotmc T;
     const char* const N = "SUNITINACTIVE_RoomInitMonsters_Slotmc";
@@ -41756,10 +41770,10 @@ static void R1366() {
     D2FFI_F(nPosX);
     D2FFI_F(pbyCurUMod);
 }
-static d2_lua_ffi_dump::Add s_tR1366(&R1366);
+static d2_lua_ffi_dump::Add s_tR1367(&R1367);
 
 // SUNITINACTIVE_RoomInit_Slotm14: Source/D2Game/Unit/SUnitInactive.h:116
-static void R1367() {
+static void R1368() {
     using namespace d2_lua_ffi_dump;
     typedef ::SUNITINACTIVE_RoomInit_Slotm14 T;
     const char* const N = "SUNITINACTIVE_RoomInit_Slotm14";
@@ -41770,13 +41784,13 @@ static void R1367() {
     D2FFI_F(nGrowInterval);
     D2FFI_S(eD2UnitType);
 }
-static d2_lua_ffi_dump::Add s_tR1367(&R1367);
+static d2_lua_ffi_dump::Add s_tR1368(&R1368);
 
 // SYSTEMTIME: Source/D2Headers/d2_platform.h:485
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 #if !D2_MAC_CARBON
-static void R1368() {
+static void R1369() {
     using namespace d2_lua_ffi_dump;
     typedef ::SYSTEMTIME T;
     const char* const N = "SYSTEMTIME";
@@ -41793,13 +41807,13 @@ static void R1368() {
     D2FFI_S(WORD);
     Alias<::_SYSTEMTIME, T>("_SYSTEMTIME", N);
 }
-static d2_lua_ffi_dump::Add s_tR1368(&R1368);
+static d2_lua_ffi_dump::Add s_tR1369(&R1369);
 #endif
 #endif
 #endif
 
 // ScreenMessage_t: Source/D2Client/D2Client.h:3611
-static void R1369() {
+static void R1370() {
     using namespace d2_lua_ffi_dump;
     typedef ::ScreenMessage_t T;
     const char* const N = "ScreenMessage_t";
@@ -41811,10 +41825,10 @@ static void R1369() {
     D2FFI_F(dwMessageExpiration);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1369(&R1369);
+static d2_lua_ffi_dump::Add s_tR1370(&R1370);
 
 // Shrines_StormShrineFunction_Slotm8: Source/D2Game/Objects/ObjectsMode.h:43
-static void R1370() {
+static void R1371() {
     using namespace d2_lua_ffi_dump;
     typedef ::Shrines_StormShrineFunction_Slotm8 T;
     const char* const N = "Shrines_StormShrineFunction_Slotm8";
@@ -41823,10 +41837,10 @@ static void R1370() {
     D2FFI_F(pTxtShrinesLocal);
     D2FFI_F(nNegRingOffset);
 }
-static d2_lua_ffi_dump::Add s_tR1370(&R1370);
+static d2_lua_ffi_dump::Add s_tR1371(&R1371);
 
 // Shrines_StormShrineFunction_Slotmc: Source/D2Game/Objects/ObjectsMode.h:52
-static void R1371() {
+static void R1372() {
     using namespace d2_lua_ffi_dump;
     typedef ::Shrines_StormShrineFunction_Slotmc T;
     const char* const N = "Shrines_StormShrineFunction_Slotmc";
@@ -41835,10 +41849,10 @@ static void R1371() {
     D2FFI_F(pRoom);
     D2FFI_F(nRingOffset);
 }
-static d2_lua_ffi_dump::Add s_tR1371(&R1371);
+static d2_lua_ffi_dump::Add s_tR1372(&R1372);
 
 // Skills_SrvDoFunc_025_Enchant_Slotmc: Source/D2Game/Skills/SkillSor.h:39
-static void R1372() {
+static void R1373() {
     using namespace d2_lua_ffi_dump;
     typedef ::Skills_SrvDoFunc_025_Enchant_Slotmc T;
     const char* const N = "Skills_SrvDoFunc_025_Enchant_Slotmc";
@@ -41847,10 +41861,10 @@ static void R1372() {
     D2FFI_F(pGameSaved);
     D2FFI_F(nAuraStatRemaining);
 }
-static d2_lua_ffi_dump::Add s_tR1372(&R1372);
+static d2_lua_ffi_dump::Add s_tR1373(&R1373);
 
 // Skills_SrvDoFunc_029_ThunderStorm_Slotmc: Source/D2Game/Skills/SkillSor.h:48
-static void R1373() {
+static void R1374() {
     using namespace d2_lua_ffi_dump;
     typedef ::Skills_SrvDoFunc_029_ThunderStorm_Slotmc T;
     const char* const N = "Skills_SrvDoFunc_029_ThunderStorm_Slotmc";
@@ -41860,10 +41874,10 @@ static void R1373() {
     D2FFI_F(pMissile);
     D2FFI_S(eMissilesId);
 }
-static d2_lua_ffi_dump::Add s_tR1373(&R1373);
+static d2_lua_ffi_dump::Add s_tR1374(&R1374);
 
 // Skills_SrvDoFunc_030_CastCurseAoE_Slotmc: Source/D2Game/Skills/SkillNec.h:116
-static void R1374() {
+static void R1375() {
     using namespace d2_lua_ffi_dump;
     typedef ::Skills_SrvDoFunc_030_CastCurseAoE_Slotmc T;
     const char* const N = "Skills_SrvDoFunc_030_CastCurseAoE_Slotmc";
@@ -41872,10 +41886,10 @@ static void R1374() {
     D2FFI_F(nCurseDuration);
     D2FFI_F(pAuraStatCalc);
 }
-static d2_lua_ffi_dump::Add s_tR1374(&R1374);
+static d2_lua_ffi_dump::Add s_tR1375(&R1375);
 
 // Skills_SrvDoFunc_047_CloakOfShadows_Slotm14: Source/D2Game/Skills/SkillAss.h:65
-static void R1375() {
+static void R1376() {
     using namespace d2_lua_ffi_dump;
     typedef ::Skills_SrvDoFunc_047_CloakOfShadows_Slotm14 T;
     const char* const N = "Skills_SrvDoFunc_047_CloakOfShadows_Slotm14";
@@ -41884,10 +41898,10 @@ static void R1375() {
     D2FFI_F(nPassiveStatsLeft);
     D2FFI_F(pAuraStat);
 }
-static d2_lua_ffi_dump::Add s_tR1375(&R1375);
+static d2_lua_ffi_dump::Add s_tR1376(&R1376);
 
 // Skills_SrvDoFunc_066_Conviction_Slotm8: Source/D2Game/Skills/SkillPal.h:60
-static void R1376() {
+static void R1377() {
     using namespace d2_lua_ffi_dump;
     typedef ::Skills_SrvDoFunc_066_Conviction_Slotm8 T;
     const char* const N = "Skills_SrvDoFunc_066_Conviction_Slotm8";
@@ -41896,10 +41910,10 @@ static void R1376() {
     D2FFI_F(pnPassiveCalc);
     D2FFI_F(psAuraStat);
 }
-static d2_lua_ffi_dump::Add s_tR1376(&R1376);
+static d2_lua_ffi_dump::Add s_tR1377(&R1377);
 
 // Skills_SrvDoFunc_066_Conviction_Slotmc: Source/D2Game/Skills/SkillPal.h:69
-static void R1377() {
+static void R1378() {
     using namespace d2_lua_ffi_dump;
     typedef ::Skills_SrvDoFunc_066_Conviction_Slotmc T;
     const char* const N = "Skills_SrvDoFunc_066_Conviction_Slotmc";
@@ -41908,10 +41922,10 @@ static void R1377() {
     D2FFI_F(psValue);
     D2FFI_F(pnValue);
 }
-static d2_lua_ffi_dump::Add s_tR1377(&R1377);
+static d2_lua_ffi_dump::Add s_tR1378(&R1378);
 
 // Skills_SrvDoFunc_081_HolyFreeze_Slotm8: Source/D2Game/Skills/SkillPal.h:78
-static void R1378() {
+static void R1379() {
     using namespace d2_lua_ffi_dump;
     typedef ::Skills_SrvDoFunc_081_HolyFreeze_Slotm8 T;
     const char* const N = "Skills_SrvDoFunc_081_HolyFreeze_Slotm8";
@@ -41920,10 +41934,10 @@ static void R1378() {
     D2FFI_F(psValue);
     D2FFI_F(pnValue);
 }
-static d2_lua_ffi_dump::Add s_tR1378(&R1378);
+static d2_lua_ffi_dump::Add s_tR1379(&R1379);
 
 // Skills_SrvDoFunc_081_HolyFreeze_Slotmc: Source/D2Game/Skills/SkillPal.h:87
-static void R1379() {
+static void R1380() {
     using namespace d2_lua_ffi_dump;
     typedef ::Skills_SrvDoFunc_081_HolyFreeze_Slotmc T;
     const char* const N = "Skills_SrvDoFunc_081_HolyFreeze_Slotmc";
@@ -41932,11 +41946,11 @@ static void R1379() {
     D2FFI_F(pnPassiveCalc);
     D2FFI_F(psAuraStat);
 }
-static d2_lua_ffi_dump::Add s_tR1379(&R1379);
+static d2_lua_ffi_dump::Add s_tR1380(&R1380);
 
 // Smack: Source/D2Gdi/D2Gdi.h:22
 #if (defined(_WIN32))
-static void R1380() {
+static void R1381() {
     using namespace d2_lua_ffi_dump;
     typedef ::Smack T;
     const char* const N = "Smack";
@@ -42039,11 +42053,11 @@ static void R1380() {
     D2FFI_F(PalType);
     D2FFI_F(FrameNum);
 }
-static d2_lua_ffi_dump::Add s_tR1380(&R1380);
+static d2_lua_ffi_dump::Add s_tR1381(&R1381);
 #endif
 
 // SocketThreadMain_Slotm634: Source/Fog/Src/QServer/QServer98.h:23
-static void R1381() {
+static void R1382() {
     using namespace d2_lua_ffi_dump;
     typedef ::SocketThreadMain_Slotm634 T;
     const char* const N = "SocketThreadMain_Slotm634";
@@ -42055,10 +42069,10 @@ static void R1381() {
     D2FFI_S(LPCRITICAL_SECTION);
     D2FFI_S(SOCKET);
 }
-static d2_lua_ffi_dump::Add s_tR1381(&R1381);
+static d2_lua_ffi_dump::Add s_tR1382(&R1382);
 
 // SocketThreadMain_Slotm638: Source/Fog/Src/QServer/QServer98.h:31
-static void R1382() {
+static void R1383() {
     using namespace d2_lua_ffi_dump;
     typedef ::SocketThreadMain_Slotm638 T;
     const char* const N = "SocketThreadMain_Slotm638";
@@ -42068,10 +42082,10 @@ static void R1382() {
     D2FFI_F(pClientLock);
     D2FFI_S(LPCRITICAL_SECTION);
 }
-static d2_lua_ffi_dump::Add s_tR1382(&R1382);
+static d2_lua_ffi_dump::Add s_tR1383(&R1383);
 
 // SpinnerImplementation: Source/D2Client/D2Client.h:3636
-static void R1383() {
+static void R1384() {
     using namespace d2_lua_ffi_dump;
     typedef ::SpinnerImplementation T;
     const char* const N = "SpinnerImplementation";
@@ -42099,10 +42113,10 @@ static void R1383() {
     D2FFI_F(bInRepeatAction);
     D2FFI_F(pDC6);
 }
-static d2_lua_ffi_dump::Add s_tR1383(&R1383);
+static d2_lua_ffi_dump::Add s_tR1384(&R1384);
 
 // SpinnerImplementationVtable: Source/D2Client/D2Client.h:3662
-static void R1384() {
+static void R1385() {
     using namespace d2_lua_ffi_dump;
     typedef ::SpinnerImplementationVtable T;
     const char* const N = "SpinnerImplementationVtable";
@@ -42122,10 +42136,10 @@ static void R1384() {
     D2FFI_F(GetValue);
     D2FFI_F(GetRepeatDelta);
 }
-static d2_lua_ffi_dump::Add s_tR1384(&R1384);
+static d2_lua_ffi_dump::Add s_tR1385(&R1385);
 
 // SpinnerWrapper: Source/D2Client/D2Client.h:3680
-static void R1385() {
+static void R1386() {
     using namespace d2_lua_ffi_dump;
     typedef ::SpinnerWrapper T;
     const char* const N = "SpinnerWrapper";
@@ -42135,10 +42149,10 @@ static void R1385() {
     D2FFI_F(nUnused04);
     D2FFI_F(pImplementation);
 }
-static d2_lua_ffi_dump::Add s_tR1385(&R1385);
+static d2_lua_ffi_dump::Add s_tR1386(&R1386);
 
 // SpinnerWrapperVtable: Source/D2Client/D2Client.h:3688
-static void R1386() {
+static void R1387() {
     using namespace d2_lua_ffi_dump;
     typedef ::SpinnerWrapperVtable T;
     const char* const N = "SpinnerWrapperVtable";
@@ -42158,10 +42172,10 @@ static void R1386() {
     D2FFI_F(GetValue);
     D2FFI_F(GetRepeatDelta);
 }
-static d2_lua_ffi_dump::Add s_tR1386(&R1386);
+static d2_lua_ffi_dump::Add s_tR1387(&R1387);
 
 // StormBreakCmdStrc: Source/Storm/Source/SEVT.h:66
-static void R1387() {
+static void R1388() {
     using namespace d2_lua_ffi_dump;
     typedef ::StormBreakCmdStrc T;
     const char* const N = "StormBreakCmdStrc";
@@ -42171,10 +42185,10 @@ static void R1387() {
     D2FFI_F(pData);
     D2FFI_S(StormLinkStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1387(&R1387);
+static d2_lua_ffi_dump::Add s_tR1388(&R1388);
 
 // StormCmdProcessingStrc: Source/Storm/Source/SCMD.h:69
-static void R1388() {
+static void R1389() {
     using namespace d2_lua_ffi_dump;
     typedef ::StormCmdProcessingStrc T;
     const char* const N = "StormCmdProcessingStrc";
@@ -42184,10 +42198,10 @@ static void R1388() {
     D2FFI_F(szName);
     D2FFI_F(nNameLen);
 }
-static d2_lua_ffi_dump::Add s_tR1388(&R1388);
+static d2_lua_ffi_dump::Add s_tR1389(&R1389);
 
 // StormEventRecStrc: Source/Storm/Source/SFile.h:293
-static void R1389() {
+static void R1390() {
     using namespace d2_lua_ffi_dump;
     typedef ::StormEventRecStrc T;
     const char* const N = "StormEventRecStrc";
@@ -42198,10 +42212,10 @@ static void R1389() {
     D2FFI_S(HANDLE);
     D2FFI_S(StormLinkStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1389(&R1389);
+static d2_lua_ffi_dump::Add s_tR1390(&R1390);
 
 // StormFaultHandlerNode: Source/D2Hell/D2HellRoot.h:103
-static void R1390() {
+static void R1391() {
     using namespace d2_lua_ffi_dump;
     typedef ::StormFaultHandlerNode T;
     const char* const N = "StormFaultHandlerNode";
@@ -42211,10 +42225,10 @@ static void R1390() {
     D2FFI_F(pNext);
     D2FFI_F(pfnHandler);
 }
-static d2_lua_ffi_dump::Add s_tR1390(&R1390);
+static d2_lua_ffi_dump::Add s_tR1391(&R1391);
 
 // StormFaultHandlerNodeStrc: Source/D2Hell/D2HellRoot.h:111
-static void R1391() {
+static void R1392() {
     using namespace d2_lua_ffi_dump;
     typedef ::StormFaultHandlerNodeStrc T;
     const char* const N = "StormFaultHandlerNodeStrc";
@@ -42224,10 +42238,10 @@ static void R1391() {
     D2FFI_F(pfnHandler);
     D2FFI_S(StormLinkStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1391(&R1391);
+static d2_lua_ffi_dump::Add s_tR1392(&R1392);
 
 // StormLinkStrc: Source/Storm/Source/SFile.h:286
-static void R1392() {
+static void R1393() {
     using namespace d2_lua_ffi_dump;
     typedef ::StormLinkStrc T;
     const char* const N = "StormLinkStrc";
@@ -42236,10 +42250,10 @@ static void R1392() {
     D2FFI_F(pPrevLink);
     D2FFI_F(pNext);
 }
-static d2_lua_ffi_dump::Add s_tR1392(&R1392);
+static d2_lua_ffi_dump::Add s_tR1393(&R1393);
 
 // StormLinkedListStrc: Source/Storm/Storm.h:693
-static void R1393() {
+static void R1394() {
     using namespace d2_lua_ffi_dump;
     typedef ::StormLinkedListStrc T;
     const char* const N = "StormLinkedListStrc";
@@ -42249,10 +42263,10 @@ static void R1393() {
     D2FFI_F(head);
     D2FFI_S(StormLinkStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1393(&R1393);
+static d2_lua_ffi_dump::Add s_tR1394(&R1394);
 
 // StormSErrHandlerNode: Source/Storm/Source/SErr.h:59
-static void R1394() {
+static void R1395() {
     using namespace d2_lua_ffi_dump;
     typedef ::StormSErrHandlerNode T;
     const char* const N = "StormSErrHandlerNode";
@@ -42262,10 +42276,10 @@ static void R1394() {
     D2FFI_F(pNext);
     D2FFI_F(pfnHandler);
 }
-static d2_lua_ffi_dump::Add s_tR1394(&R1394);
+static d2_lua_ffi_dump::Add s_tR1395(&R1395);
 
 // StormWndRecStrc: Source/Storm/WindowHandle.h:30
-static void R1395() {
+static void R1396() {
     using namespace d2_lua_ffi_dump;
     typedef ::StormWndRecStrc T;
     const char* const N = "StormWndRecStrc";
@@ -42276,10 +42290,10 @@ static void R1395() {
     D2FFI_S(HWND);
     D2FFI_S(StormLinkStrc);
 }
-static d2_lua_ffi_dump::Add s_tR1395(&R1395);
+static d2_lua_ffi_dump::Add s_tR1396(&R1396);
 
 // TCmpStruct: Source/Storm/3rdparty/PKWARE/implode.h:30
-static void R1396() {
+static void R1397() {
     using namespace d2_lua_ffi_dump;
     typedef ::TCmpStruct T;
     const char* const N = "TCmpStruct";
@@ -42308,10 +42322,10 @@ static void R1396() {
     D2FFI_F(work_buff);
     D2FFI_F(phash_offs);
 }
-static d2_lua_ffi_dump::Add s_tR1396(&R1396);
+static d2_lua_ffi_dump::Add s_tR1397(&R1397);
 
 // TDcmpStruct: Source/Storm/3rdparty/PKWARE/explode.h:30
-static void R1397() {
+static void R1398() {
     using namespace d2_lua_ffi_dump;
     typedef ::TDcmpStruct T;
     const char* const N = "TDcmpStruct";
@@ -42343,10 +42357,10 @@ static void R1397() {
     D2FFI_F(ExLenBits);
     D2FFI_F(LenBase);
 }
-static d2_lua_ffi_dump::Add s_tR1397(&R1397);
+static d2_lua_ffi_dump::Add s_tR1398(&R1398);
 
 // TEXT_DrawScrollingTextBox_Slotm10: Source/D2Client/UI/Text.h:92
-static void R1398() {
+static void R1399() {
     using namespace d2_lua_ffi_dump;
     typedef ::TEXT_DrawScrollingTextBox_Slotm10 T;
     const char* const N = "TEXT_DrawScrollingTextBox_Slotm10";
@@ -42355,10 +42369,10 @@ static void R1398() {
     D2FFI_F(nFirstVisibleYOffset);
     D2FFI_F(pBottomLine);
 }
-static d2_lua_ffi_dump::Add s_tR1398(&R1398);
+static d2_lua_ffi_dump::Add s_tR1399(&R1399);
 
 // TEXT_FindNonOverlappingRect_Slotmc: Source/D2Client/UI/Text.h:101
-static void R1399() {
+static void R1400() {
     using namespace d2_lua_ffi_dump;
     typedef ::TEXT_FindNonOverlappingRect_Slotmc T;
     const char* const N = "TEXT_FindNonOverlappingRect_Slotmc";
@@ -42368,10 +42382,10 @@ static void R1399() {
     D2FFI_F(nDistY);
     D2FFI_S(RECT);
 }
-static d2_lua_ffi_dump::Add s_tR1399(&R1399);
+static d2_lua_ffi_dump::Add s_tR1400(&R1400);
 
 // TGAHeaderStrc: Source/Storm/Source/SBMP.h:98
-static void R1400() {
+static void R1401() {
     using namespace d2_lua_ffi_dump;
     typedef ::TGAHeaderStrc T;
     const char* const N = "TGAHeaderStrc";
@@ -42390,10 +42404,10 @@ static void R1400() {
     D2FFI_F(nPixelDepth);
     D2FFI_F(nDescriptor);
 }
-static d2_lua_ffi_dump::Add s_tR1400(&R1400);
+static d2_lua_ffi_dump::Add s_tR1401(&R1401);
 
 // THREADNAME_INFO: Source/Fog/Debug.h:345
-static void R1401() {
+static void R1402() {
     using namespace d2_lua_ffi_dump;
     typedef ::THREADNAME_INFO T;
     const char* const N = "THREADNAME_INFO";
@@ -42405,10 +42419,10 @@ static void R1401() {
     D2FFI_F(dwFlags);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1401(&R1401);
+static d2_lua_ffi_dump::Add s_tR1402(&R1402);
 
 // TSGrowableArray_Uc: Source/Bnclient/Bnclient.h:119
-static void R1402() {
+static void R1403() {
     using namespace d2_lua_ffi_dump;
     typedef ::TSGrowableArray_Uc T;
     const char* const N = "TSGrowableArray_Uc";
@@ -42419,10 +42433,10 @@ static void R1402() {
     D2FFI_F(pData);
     D2FFI_F(nGrowStep);
 }
-static d2_lua_ffi_dump::Add s_tR1402(&R1402);
+static d2_lua_ffi_dump::Add s_tR1403(&R1403);
 
 // TSGrowableArray_Ui: Source/Storm/Source/SBig.h:41
-static void R1403() {
+static void R1404() {
     using namespace d2_lua_ffi_dump;
     typedef ::TSGrowableArray_Ui T;
     const char* const N = "TSGrowableArray_Ui";
@@ -42433,10 +42447,10 @@ static void R1403() {
     D2FFI_F(pData);
     D2FFI_F(nGrowStep);
 }
-static d2_lua_ffi_dump::Add s_tR1403(&R1403);
+static d2_lua_ffi_dump::Add s_tR1404(&R1404);
 
 // TXT_AllocTxt_itemstatcost_Slotm8: Source/D2Common/DataTbls/ItemTbls.h:203
-static void R1404() {
+static void R1405() {
     using namespace d2_lua_ffi_dump;
     typedef ::TXT_AllocTxt_itemstatcost_Slotm8 T;
     const char* const N = "TXT_AllocTxt_itemstatcost_Slotm8";
@@ -42445,10 +42459,10 @@ static void R1404() {
     D2FFI_F(pDepSlot);
     D2FFI_F(pOpStatCur);
 }
-static d2_lua_ffi_dump::Add s_tR1404(&R1404);
+static d2_lua_ffi_dump::Add s_tR1405(&R1405);
 
 // UIWidget: Source/D2Client/D2Client.h:3718
-static void R1405() {
+static void R1406() {
     using namespace d2_lua_ffi_dump;
     typedef ::UIWidget T;
     const char* const N = "UIWidget";
@@ -42457,10 +42471,10 @@ static void R1405() {
     D2FFI_F(pVtable);
     D2FFI_F(pfnCharFilter);
 }
-static d2_lua_ffi_dump::Add s_tR1405(&R1405);
+static d2_lua_ffi_dump::Add s_tR1406(&R1406);
 
 // UIWidgetBase: Source/D2Client/UI/UIWidgetClasses.h:27
-static void R1406() {
+static void R1407() {
     using namespace d2_lua_ffi_dump;
     typedef ::UIWidgetBase T;
     const char* const N = "UIWidgetBase";
@@ -42470,10 +42484,10 @@ static void R1406() {
     D2FFI_F(pfnCharFilter);
     D2FFI_S(UIWidgetVtable);
 }
-static d2_lua_ffi_dump::Add s_tR1406(&R1406);
+static d2_lua_ffi_dump::Add s_tR1407(&R1407);
 
 // UIWidgetVtable: Source/D2Client/D2Client.h:3725
-static void R1407() {
+static void R1408() {
     using namespace d2_lua_ffi_dump;
     typedef ::UIWidgetVtable T;
     const char* const N = "UIWidgetVtable";
@@ -42492,10 +42506,10 @@ static void R1407() {
     D2FFI_F(OnLeftArrow);
     D2FFI_F(GetValue);
 }
-static d2_lua_ffi_dump::Add s_tR1407(&R1407);
+static d2_lua_ffi_dump::Add s_tR1408(&R1408);
 
 // UI_ShowGoldTransactionDialog_Slotm14: Source/D2Client/UI/ui.h:96
-static void R1408() {
+static void R1409() {
     using namespace d2_lua_ffi_dump;
     typedef ::UI_ShowGoldTransactionDialog_Slotm14 T;
     const char* const N = "UI_ShowGoldTransactionDialog_Slotm14";
@@ -42504,10 +42518,10 @@ static void R1408() {
     D2FFI_F(nTransactionTypeSaved);
     D2FFI_F(pAllocCtx);
 }
-static d2_lua_ffi_dump::Add s_tR1408(&R1408);
+static d2_lua_ffi_dump::Add s_tR1409(&R1409);
 
 // UpdateGatewaysFromIni_Slotm1c: Source/Bnclient/BNGatewayAccess.h:36
-static void R1409() {
+static void R1410() {
     using namespace d2_lua_ffi_dump;
     typedef ::UpdateGatewaysFromIni_Slotm1c T;
     const char* const N = "UpdateGatewaysFromIni_Slotm1c";
@@ -42516,11 +42530,11 @@ static void R1409() {
     D2FFI_F(nFieldLen);
     D2FFI_F(nTmp1);
 }
-static d2_lua_ffi_dump::Add s_tR1409(&R1409);
+static d2_lua_ffi_dump::Add s_tR1410(&R1410);
 
 // VS_FIXEDFILEINFO: Source/D2Sound/D2SoundUntil.h:23
 #ifndef _WIN32
-static void R1410() {
+static void R1411() {
     using namespace d2_lua_ffi_dump;
     typedef ::VS_FIXEDFILEINFO T;
     const char* const N = "VS_FIXEDFILEINFO";
@@ -42541,12 +42555,12 @@ static void R1410() {
     D2FFI_F(dwFileDateLS);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1410(&R1410);
+static d2_lua_ffi_dump::Add s_tR1411(&R1411);
 #endif
 
 // WAVEFORMATEX: Source/D2Sound/Sound.h:50
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-static void R1411() {
+static void R1412() {
     using namespace d2_lua_ffi_dump;
     typedef ::WAVEFORMATEX T;
     const char* const N = "WAVEFORMATEX";
@@ -42562,12 +42576,12 @@ static void R1411() {
     D2FFI_S(DWORD);
     D2FFI_S(WORD);
 }
-static d2_lua_ffi_dump::Add s_tR1411(&R1411);
+static d2_lua_ffi_dump::Add s_tR1412(&R1412);
 #endif
 
 // WIN32_FIND_DATA: Source/D2Headers/d2_platform.h:985
 #ifndef _WIN32
-static void R1412() {
+static void R1413() {
     using namespace d2_lua_ffi_dump;
     typedef ::WIN32_FIND_DATA T;
     const char* const N = "WIN32_FIND_DATA";
@@ -42575,11 +42589,11 @@ static void R1412() {
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
     D2FFI_F(cFileName);
 }
-static d2_lua_ffi_dump::Add s_tR1412(&R1412);
+static d2_lua_ffi_dump::Add s_tR1413(&R1413);
 #endif
 
 // ZlibHuffCode: Source/globals/globals.h:1143
-static void R1413() {
+static void R1414() {
     using namespace d2_lua_ffi_dump;
     typedef ::ZlibHuffCode T;
     const char* const N = "ZlibHuffCode";
@@ -42589,11 +42603,11 @@ static void R1413() {
     D2FFI_F(bits);
     D2FFI_F(val);
 }
-static d2_lua_ffi_dump::Add s_tR1413(&R1413);
+static d2_lua_ffi_dump::Add s_tR1414(&R1414);
 
 // _AppBarData: Source/D2gfx/Src/D2GFX.h:258
 #ifndef _WIN32
-static void R1414() {
+static void R1415() {
     using namespace d2_lua_ffi_dump;
     typedef ::_AppBarData T;
     const char* const N = "_AppBarData";
@@ -42611,12 +42625,12 @@ static void R1414() {
     D2FFI_S(RECT);
     D2FFI_S(UINT);
 }
-static d2_lua_ffi_dump::Add s_tR1414(&R1414);
+static d2_lua_ffi_dump::Add s_tR1415(&R1415);
 #endif
 
 // _CERT_INFO: Source/D2Hell/D2HellRoot.h:119
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-static void R1415() {
+static void R1416() {
     using namespace d2_lua_ffi_dump;
     typedef ::_CERT_INFO T;
     const char* const N = "_CERT_INFO";
@@ -42643,12 +42657,12 @@ static void R1415() {
     D2FFI_S(FILETIME);
     D2FFI_S(PCERT_EXTENSION);
 }
-static d2_lua_ffi_dump::Add s_tR1415(&R1415);
+static d2_lua_ffi_dump::Add s_tR1416(&R1416);
 #endif
 
 // _CONTEXT: Source/Fog/Debug.h:355
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-static void R1416() {
+static void R1417() {
     using namespace d2_lua_ffi_dump;
     typedef ::_CONTEXT T;
     const char* const N = "_CONTEXT";
@@ -42683,12 +42697,12 @@ static void R1416() {
     D2FFI_S(DWORD);
     D2FFI_S(FLOATING_SAVE_AREA);
 }
-static d2_lua_ffi_dump::Add s_tR1416(&R1416);
+static d2_lua_ffi_dump::Add s_tR1417(&R1417);
 #endif
 
 // _EXCEPTION_POINTERS: Source/Fog/Debug.h:383
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-static void R1417() {
+static void R1418() {
     using namespace d2_lua_ffi_dump;
     typedef ::_EXCEPTION_POINTERS T;
     const char* const N = "_EXCEPTION_POINTERS";
@@ -42699,12 +42713,12 @@ static void R1417() {
     D2FFI_S(PCONTEXT);
     D2FFI_S(PEXCEPTION_RECORD);
 }
-static d2_lua_ffi_dump::Add s_tR1417(&R1417);
+static d2_lua_ffi_dump::Add s_tR1418(&R1418);
 #endif
 
 // _EXCEPTION_RECORD: Source/Fog/Debug.h:38
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-static void R1418() {
+static void R1419() {
     using namespace d2_lua_ffi_dump;
     typedef ::_EXCEPTION_RECORD T;
     const char* const N = "_EXCEPTION_RECORD";
@@ -42720,14 +42734,14 @@ static void R1418() {
     D2FFI_S(PVOID);
     D2FFI_S(ULONG_PTR);
 }
-static d2_lua_ffi_dump::Add s_tR1418(&R1418);
+static d2_lua_ffi_dump::Add s_tR1419(&R1419);
 #endif
 
 // _LARGE_INTEGER: Source/D2Headers/d2_platform.h:495
 #if !defined(_WIN32)
 #if !(D2_BACKEND_POSIX)
 #if !D2_MAC_CARBON
-static void R1419() {
+static void R1420() {
     using namespace d2_lua_ffi_dump;
     typedef ::_LARGE_INTEGER T;
     const char* const N = "_LARGE_INTEGER";
@@ -42740,14 +42754,14 @@ static void R1419() {
     D2FFI_S(DWORD);
     Alias<::LARGE_INTEGER, T>("LARGE_INTEGER", N);
 }
-static d2_lua_ffi_dump::Add s_tR1419(&R1419);
+static d2_lua_ffi_dump::Add s_tR1420(&R1420);
 #endif
 #endif
 #endif
 
 // _OSVERSIONINFOA: Source/Fog/Src/ErrorManager.h:32
 #ifndef _WIN32
-static void R1420() {
+static void R1421() {
     using namespace d2_lua_ffi_dump;
     typedef ::_OSVERSIONINFOA T;
     const char* const N = "_OSVERSIONINFOA";
@@ -42762,12 +42776,12 @@ static void R1420() {
     D2FFI_S(CHAR);
     D2FFI_S(DWORD);
 }
-static d2_lua_ffi_dump::Add s_tR1420(&R1420);
+static d2_lua_ffi_dump::Add s_tR1421(&R1421);
 #endif
 
 // _PROCESS_INFORMATION: Source/Fog/File.h:44
 #ifndef _WIN32
-static void R1421() {
+static void R1422() {
     using namespace d2_lua_ffi_dump;
     typedef ::_PROCESS_INFORMATION T;
     const char* const N = "_PROCESS_INFORMATION";
@@ -42780,12 +42794,12 @@ static void R1421() {
     D2FFI_S(DWORD);
     D2FFI_S(HANDLE);
 }
-static d2_lua_ffi_dump::Add s_tR1421(&R1421);
+static d2_lua_ffi_dump::Add s_tR1422(&R1422);
 #endif
 
 // _SID_IDENTIFIER_AUTHORITY: Source/Fog/Src/ErrorManager.h:41
 #ifndef _WIN32
-static void R1422() {
+static void R1423() {
     using namespace d2_lua_ffi_dump;
     typedef ::_SID_IDENTIFIER_AUTHORITY T;
     const char* const N = "_SID_IDENTIFIER_AUTHORITY";
@@ -42794,12 +42808,12 @@ static void R1422() {
     D2FFI_F(Value);
     D2FFI_S(BYTE);
 }
-static d2_lua_ffi_dump::Add s_tR1422(&R1422);
+static d2_lua_ffi_dump::Add s_tR1423(&R1423);
 #endif
 
 // _STARTUPINFOA: Source/D2Multi/OOGUtilities.h:26
 #ifndef _WIN32
-static void R1423() {
+static void R1424() {
     using namespace d2_lua_ffi_dump;
     typedef ::_STARTUPINFOA T;
     const char* const N = "_STARTUPINFOA";
@@ -42829,12 +42843,12 @@ static void R1423() {
     D2FFI_S(LPSTR);
     D2FFI_S(WORD);
 }
-static d2_lua_ffi_dump::Add s_tR1423(&R1423);
+static d2_lua_ffi_dump::Add s_tR1424(&R1424);
 #endif
 
 // _STARTUPINFOW: Source/Fog/File.h:51
 #ifndef _WIN32
-static void R1424() {
+static void R1425() {
     using namespace d2_lua_ffi_dump;
     typedef ::_STARTUPINFOW T;
     const char* const N = "_STARTUPINFOW";
@@ -42864,12 +42878,12 @@ static void R1424() {
     D2FFI_S(LPWSTR);
     D2FFI_S(WORD);
 }
-static d2_lua_ffi_dump::Add s_tR1424(&R1424);
+static d2_lua_ffi_dump::Add s_tR1425(&R1425);
 #endif
 
 // _SYSTEM_INFO: Source/Fog/Source/SFile.h:24
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-static void R1425() {
+static void R1426() {
     using namespace d2_lua_ffi_dump;
     typedef ::_SYSTEM_INFO T;
     const char* const N = "_SYSTEM_INFO";
@@ -42890,12 +42904,12 @@ static void R1425() {
     D2FFI_S(LPVOID);
     D2FFI_S(WORD);
 }
-static d2_lua_ffi_dump::Add s_tR1425(&R1425);
+static d2_lua_ffi_dump::Add s_tR1426(&R1426);
 #endif
 
 // _TIME_ZONE_INFORMATION: Source/Bnclient/BNGatewayAccess.h:23
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-static void R1426() {
+static void R1427() {
     using namespace d2_lua_ffi_dump;
     typedef ::_TIME_ZONE_INFORMATION T;
     const char* const N = "_TIME_ZONE_INFORMATION";
@@ -42911,11 +42925,11 @@ static void R1426() {
     D2FFI_S(LONG);
     D2FFI_S(SYSTEMTIME);
 }
-static d2_lua_ffi_dump::Add s_tR1426(&R1426);
+static d2_lua_ffi_dump::Add s_tR1427(&R1427);
 #endif
 
 // _Unwind_Exception: Source/D2Headers/d2_platform.h:1000
-static void R1427() {
+static void R1428() {
     using namespace d2_lua_ffi_dump;
     typedef ::_Unwind_Exception T;
     const char* const N = "_Unwind_Exception";
@@ -42926,11 +42940,11 @@ static void R1427() {
     D2FFI_F(private_1);
     D2FFI_F(private_2);
 }
-static d2_lua_ffi_dump::Add s_tR1427(&R1427);
+static d2_lua_ffi_dump::Add s_tR1428(&R1428);
 
 // _WIN32_FIND_DATAA: Source/Fog/Source/SFile.h:37
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-static void R1428() {
+static void R1429() {
     using namespace d2_lua_ffi_dump;
     typedef ::_WIN32_FIND_DATAA T;
     const char* const N = "_WIN32_FIND_DATAA";
@@ -42950,12 +42964,12 @@ static void R1428() {
     D2FFI_S(DWORD);
     D2FFI_S(FILETIME);
 }
-static d2_lua_ffi_dump::Add s_tR1428(&R1428);
+static d2_lua_ffi_dump::Add s_tR1429(&R1429);
 #endif
 
 // _WIN32_FIND_DATAW: Source/Fog/File.h:72
 #ifndef _WIN32
-static void R1429() {
+static void R1430() {
     using namespace d2_lua_ffi_dump;
     typedef ::_WIN32_FIND_DATAW T;
     const char* const N = "_WIN32_FIND_DATAW";
@@ -42974,13 +42988,13 @@ static void R1429() {
     D2FFI_S(DWORD);
     D2FFI_S(FILETIME);
 }
-static d2_lua_ffi_dump::Add s_tR1429(&R1429);
+static d2_lua_ffi_dump::Add s_tR1430(&R1430);
 #endif
 
 // __ms_timeval: Source/D2Headers/d2_platform.h:286
 #ifdef _WIN32
 #ifdef __LP64__
-static void R1430() {
+static void R1431() {
     using namespace d2_lua_ffi_dump;
     typedef ::__ms_timeval T;
     const char* const N = "__ms_timeval";
@@ -42991,13 +43005,13 @@ static void R1430() {
     D2FFI_S(__LONG32);
     Alias<::TIMEVAL, T>("TIMEVAL", N);
 }
-static d2_lua_ffi_dump::Add s_tR1430(&R1430);
+static d2_lua_ffi_dump::Add s_tR1431(&R1431);
 #endif
 #endif
 
 // _iobuf: Source/D2Headers/d2_platform.h:118
 #ifndef _FILE_DEFINED
-static void R1431() {
+static void R1432() {
     using namespace d2_lua_ffi_dump;
     typedef ::_iobuf T;
     const char* const N = "_iobuf";
@@ -43013,11 +43027,11 @@ static void R1431() {
     D2FFI_F(_tmpfname);
     Alias<::FILE, T>("FILE", N);
 }
-static d2_lua_ffi_dump::Add s_tR1431(&R1431);
+static d2_lua_ffi_dump::Add s_tR1432(&R1432);
 #endif
 
 // _oldSaveGameLoadingPart7_part1_Slotm8: Source/D2Game/Player/PlayerSave.h:30
-static void R1432() {
+static void R1433() {
     using namespace d2_lua_ffi_dump;
     typedef ::_oldSaveGameLoadingPart7_part1_Slotm8 T;
     const char* const N = "_oldSaveGameLoadingPart7_part1_Slotm8";
@@ -43026,12 +43040,12 @@ static void R1432() {
     D2FFI_F(pClientLocal);
     D2FFI_F(nItemBytesRead);
 }
-static d2_lua_ffi_dump::Add s_tR1432(&R1432);
+static d2_lua_ffi_dump::Add s_tR1433(&R1433);
 
 // _struct_1227: Source/D2Headers/d2_platform.h:224
 #ifdef _WIN32
 #ifndef s_addr
-static void R1433() {
+static void R1434() {
     using namespace d2_lua_ffi_dump;
     typedef ::_struct_1227 T;
     const char* const N = "_struct_1227";
@@ -43042,14 +43056,14 @@ static void R1433() {
     D2FFI_F(s_b3);
     D2FFI_F(s_b4);
 }
-static d2_lua_ffi_dump::Add s_tR1433(&R1433);
+static d2_lua_ffi_dump::Add s_tR1434(&R1434);
 #endif
 #endif
 
 // _struct_1228: Source/D2Headers/d2_platform.h:225
 #ifdef _WIN32
 #ifndef s_addr
-static void R1434() {
+static void R1435() {
     using namespace d2_lua_ffi_dump;
     typedef ::_struct_1228 T;
     const char* const N = "_struct_1228";
@@ -43058,14 +43072,14 @@ static void R1434() {
     D2FFI_F(s_w1);
     D2FFI_F(s_w2);
 }
-static d2_lua_ffi_dump::Add s_tR1434(&R1434);
+static d2_lua_ffi_dump::Add s_tR1435(&R1435);
 #endif
 #endif
 
 // _union_1226: Source/D2Headers/d2_platform.h:226
 #ifdef _WIN32
 #ifndef s_addr
-static void R1435() {
+static void R1436() {
     using namespace d2_lua_ffi_dump;
     typedef ::_union_1226 T;
     const char* const N = "_union_1226";
@@ -43077,12 +43091,12 @@ static void R1435() {
     D2FFI_S(_struct_1227);
     D2FFI_S(_struct_1228);
 }
-static d2_lua_ffi_dump::Add s_tR1435(&R1435);
+static d2_lua_ffi_dump::Add s_tR1436(&R1436);
 #endif
 #endif
 
 // ct_data: Source/Storm/3rdparty/zlib/trees.h:24
-static void R1436() {
+static void R1437() {
     using namespace d2_lua_ffi_dump;
     typedef ::ct_data T;
     const char* const N = "ct_data";
@@ -43091,10 +43105,10 @@ static void R1436() {
     D2FFI_F(fc);
     D2FFI_F(dl);
 }
-static d2_lua_ffi_dump::Add s_tR1436(&R1436);
+static d2_lua_ffi_dump::Add s_tR1437(&R1437);
 
 // deflate_state: Source/Storm/3rdparty/zlib/deflate.h:90
-static void R1437() {
+static void R1438() {
     using namespace d2_lua_ffi_dump;
     typedef ::deflate_state T;
     const char* const N = "deflate_state";
@@ -43170,11 +43184,11 @@ static void R1437() {
     D2FFI_S(tree_desc);
     D2FFI_S(z_stream);
 }
-static d2_lua_ffi_dump::Add s_tR1437(&R1437);
+static d2_lua_ffi_dump::Add s_tR1438(&R1438);
 
 // fd_set: Source/Fog/Src/Safesock.h:55
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-static void R1438() {
+static void R1439() {
     using namespace d2_lua_ffi_dump;
     typedef ::fd_set T;
     const char* const N = "fd_set";
@@ -43185,11 +43199,11 @@ static void R1438() {
     D2FFI_S(SOCKET);
     D2FFI_S(u_int);
 }
-static d2_lua_ffi_dump::Add s_tR1438(&R1438);
+static d2_lua_ffi_dump::Add s_tR1439(&R1439);
 #endif
 
 // gz_header: Source/Storm/3rdparty/zlib/deflate.h:31
-static void R1439() {
+static void R1440() {
     using namespace d2_lua_ffi_dump;
     typedef ::gz_header T;
     const char* const N = "gz_header";
@@ -43209,11 +43223,11 @@ static void R1439() {
     D2FFI_F(hcrc);
     D2FFI_F(done);
 }
-static d2_lua_ffi_dump::Add s_tR1439(&R1439);
+static d2_lua_ffi_dump::Add s_tR1440(&R1440);
 
 // hostent: Source/D2Headers/d2_platform.h:267
 #ifdef _WIN32
-static void R1440() {
+static void R1441() {
     using namespace d2_lua_ffi_dump;
     typedef ::hostent T;
     const char* const N = "hostent";
@@ -43226,13 +43240,13 @@ static void R1440() {
     D2FFI_F(h_addr_list);
     Alias<::HOSTENT, T>("HOSTENT", N);
 }
-static d2_lua_ffi_dump::Add s_tR1440(&R1440);
+static d2_lua_ffi_dump::Add s_tR1441(&R1441);
 #endif
 
 // in_addr (variant 0): Source/D2Headers/d2_platform.h:236
 #ifdef _WIN32
 #ifndef s_addr
-static void R1441() {
+static void R1442() {
     using namespace d2_lua_ffi_dump;
     typedef ::in_addr T;
     const char* const N = "in_addr";
@@ -43242,14 +43256,14 @@ static void R1441() {
     D2FFI_S(_union_1226);
     Alias<::IN_ADDR, T>("IN_ADDR", N);
 }
-static d2_lua_ffi_dump::Add s_tR1441(&R1441);
+static d2_lua_ffi_dump::Add s_tR1442(&R1442);
 #endif
 #endif
 
 // in_addr (variant 1): Source/D2Net/in_addr.h:20
 #if (!D2_BACKEND_POSIX)
 #ifndef _WIN32
-static void R1442() {
+static void R1443() {
     using namespace d2_lua_ffi_dump;
     typedef ::in_addr T;
     const char* const N = "in_addr";
@@ -43262,12 +43276,12 @@ static void R1442() {
 #endif
 #endif
 }
-static d2_lua_ffi_dump::Add s_tR1442(&R1442);
+static d2_lua_ffi_dump::Add s_tR1443(&R1443);
 #endif
 #endif
 
 // inflateSync_Slotm8: Source/Storm/3rdparty/zlib/inflate.h:37
-static void R1443() {
+static void R1444() {
     using namespace d2_lua_ffi_dump;
     typedef ::inflateSync_Slotm8 T;
     const char* const N = "inflateSync_Slotm8";
@@ -43276,10 +43290,10 @@ static void R1443() {
     D2FFI_F(nLife0);
     D2FFI_F(nTotalIn);
 }
-static d2_lua_ffi_dump::Add s_tR1443(&R1443);
+static d2_lua_ffi_dump::Add s_tR1444(&R1444);
 
 // inflate_code: Source/Storm/3rdparty/zlib/inflate.h:24
-static void R1444() {
+static void R1445() {
     using namespace d2_lua_ffi_dump;
     typedef ::inflate_code T;
     const char* const N = "inflate_code";
@@ -43289,10 +43303,10 @@ static void R1444() {
     D2FFI_F(bits);
     D2FFI_F(val);
 }
-static d2_lua_ffi_dump::Add s_tR1444(&R1444);
+static d2_lua_ffi_dump::Add s_tR1445(&R1445);
 
 // inflate_state: Source/Storm/3rdparty/zlib/inflate.h:45
-static void R1445() {
+static void R1446() {
     using namespace d2_lua_ffi_dump;
     typedef ::inflate_state T;
     const char* const N = "inflate_state";
@@ -43335,11 +43349,11 @@ static void R1445() {
     D2FFI_S(gz_header);
     D2FFI_S(inflate_code);
 }
-static d2_lua_ffi_dump::Add s_tR1445(&R1445);
+static d2_lua_ffi_dump::Add s_tR1446(&R1446);
 
 // linger: Source/D2Headers/d2_platform.h:276
 #ifdef _WIN32
-static void R1446() {
+static void R1447() {
     using namespace d2_lua_ffi_dump;
     typedef ::linger T;
     const char* const N = "linger";
@@ -43350,11 +43364,11 @@ static void R1446() {
     D2FFI_S(u_short);
     Alias<::LINGER, T>("LINGER", N);
 }
-static d2_lua_ffi_dump::Add s_tR1446(&R1446);
+static d2_lua_ffi_dump::Add s_tR1447(&R1447);
 #endif
 
 // mcp0x03data: Source/D2Client/D2Client.h:3588
-static void R1447() {
+static void R1448() {
     using namespace d2_lua_ffi_dump;
     typedef ::mcp0x03data T;
     const char* const N = "mcp0x03data";
@@ -43368,11 +43382,11 @@ static void R1447() {
     D2FFI_F(nDifference);
     D2FFI_F(nMaxPlayers);
 }
-static d2_lua_ffi_dump::Add s_tR1447(&R1447);
+static d2_lua_ffi_dump::Add s_tR1448(&R1448);
 
 // netent: Source/D2Headers/d2_platform.h:268
 #ifdef _WIN32
-static void R1448() {
+static void R1449() {
     using namespace d2_lua_ffi_dump;
     typedef ::netent T;
     const char* const N = "netent";
@@ -43384,12 +43398,12 @@ static void R1448() {
     D2FFI_F(n_net);
     D2FFI_S(u_long);
 }
-static d2_lua_ffi_dump::Add s_tR1448(&R1448);
+static d2_lua_ffi_dump::Add s_tR1449(&R1449);
 #endif
 
 // protoent: Source/D2Headers/d2_platform.h:274
 #ifdef _WIN32
-static void R1449() {
+static void R1450() {
     using namespace d2_lua_ffi_dump;
     typedef ::protoent T;
     const char* const N = "protoent";
@@ -43400,13 +43414,13 @@ static void R1449() {
     D2FFI_F(p_proto);
     Alias<::PROTOENT, T>("PROTOENT", N);
 }
-static d2_lua_ffi_dump::Add s_tR1449(&R1449);
+static d2_lua_ffi_dump::Add s_tR1450(&R1450);
 #endif
 
 // servent (variant 0): Source/D2Headers/d2_platform.h:270
 #ifdef _WIN32
 #ifdef _WIN64
-static void R1450() {
+static void R1451() {
     using namespace d2_lua_ffi_dump;
     typedef ::servent T;
     const char* const N = "servent";
@@ -43418,14 +43432,14 @@ static void R1450() {
     D2FFI_F(s_port);
     Alias<::SERVENT, T>("SERVENT", N);
 }
-static d2_lua_ffi_dump::Add s_tR1450(&R1450);
+static d2_lua_ffi_dump::Add s_tR1451(&R1451);
 #endif
 #endif
 
 // servent (variant 1): Source/D2Headers/d2_platform.h:272
 #ifdef _WIN32
 #if !defined(_WIN64)
-static void R1451() {
+static void R1452() {
     using namespace d2_lua_ffi_dump;
     typedef ::servent T;
     const char* const N = "servent";
@@ -43437,13 +43451,13 @@ static void R1451() {
     D2FFI_F(s_proto);
     Alias<::SERVENT, T>("SERVENT", N);
 }
-static d2_lua_ffi_dump::Add s_tR1451(&R1451);
+static d2_lua_ffi_dump::Add s_tR1452(&R1452);
 #endif
 #endif
 
 // sockaddr (variant 0): Source/D2Headers/d2_platform.h:277
 #ifdef _WIN32
-static void R1452() {
+static void R1453() {
     using namespace d2_lua_ffi_dump;
     typedef ::sockaddr T;
     const char* const N = "sockaddr";
@@ -43454,13 +43468,13 @@ static void R1452() {
     D2FFI_S(u_short);
     Alias<::SOCKADDR, T>("SOCKADDR", N);
 }
-static d2_lua_ffi_dump::Add s_tR1452(&R1452);
+static d2_lua_ffi_dump::Add s_tR1453(&R1453);
 #endif
 
 // sockaddr (variant 1): Source/D2Net/sockaddr.h:22
 #if (!D2_BACKEND_POSIX)
 #ifndef _WIN32
-static void R1453() {
+static void R1454() {
     using namespace d2_lua_ffi_dump;
     typedef ::sockaddr T;
     const char* const N = "sockaddr";
@@ -43474,13 +43488,13 @@ static void R1453() {
     Alias<::SOCKADDR, T>("SOCKADDR", N);
 #endif
 }
-static d2_lua_ffi_dump::Add s_tR1453(&R1453);
+static d2_lua_ffi_dump::Add s_tR1454(&R1454);
 #endif
 #endif
 
 // sockaddr_in (variant 0): Source/D2Headers/d2_platform.h:278
 #ifdef _WIN32
-static void R1454() {
+static void R1455() {
     using namespace d2_lua_ffi_dump;
     typedef ::sockaddr_in T;
     const char* const N = "sockaddr_in";
@@ -43493,12 +43507,12 @@ static void R1454() {
     D2FFI_S(u_short);
     Alias<::SOCKADDR_IN, T>("SOCKADDR_IN", N);
 }
-static d2_lua_ffi_dump::Add s_tR1454(&R1454);
+static d2_lua_ffi_dump::Add s_tR1455(&R1455);
 #endif
 
 // sockaddr_in (variant 1): Source/Fog/Src/Safesock.h:38
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-static void R1455() {
+static void R1456() {
     using namespace d2_lua_ffi_dump;
     typedef ::sockaddr_in T;
     const char* const N = "sockaddr_in";
@@ -43512,12 +43526,12 @@ static void R1455() {
     Alias<::SOCKADDR_IN, T>("SOCKADDR_IN", N);
 #endif
 }
-static d2_lua_ffi_dump::Add s_tR1455(&R1455);
+static d2_lua_ffi_dump::Add s_tR1456(&R1456);
 #endif
 
 // sockproto: Source/D2Headers/d2_platform.h:275
 #ifdef _WIN32
-static void R1456() {
+static void R1457() {
     using namespace d2_lua_ffi_dump;
     typedef ::sockproto T;
     const char* const N = "sockproto";
@@ -43527,11 +43541,11 @@ static void R1456() {
     D2FFI_F(sp_protocol);
     D2FFI_S(u_short);
 }
-static d2_lua_ffi_dump::Add s_tR1456(&R1456);
+static d2_lua_ffi_dump::Add s_tR1457(&R1457);
 #endif
 
 // static_tree_desc: Source/Storm/3rdparty/zlib/deflate.h:50
-static void R1457() {
+static void R1458() {
     using namespace d2_lua_ffi_dump;
     typedef ::static_tree_desc T;
     const char* const N = "static_tree_desc";
@@ -43544,11 +43558,11 @@ static void R1457() {
     D2FFI_F(max_length);
     D2FFI_S(ct_data);
 }
-static d2_lua_ffi_dump::Add s_tR1457(&R1457);
+static d2_lua_ffi_dump::Add s_tR1458(&R1458);
 
 // tagMONITORINFO: Source/D2Win/Src/D2WinMain.h:70
 #ifndef _WIN32
-static void R1458() {
+static void R1459() {
     using namespace d2_lua_ffi_dump;
     typedef ::tagMONITORINFO T;
     const char* const N = "tagMONITORINFO";
@@ -43561,13 +43575,13 @@ static void R1458() {
     D2FFI_S(DWORD);
     D2FFI_S(RECT);
 }
-static d2_lua_ffi_dump::Add s_tR1458(&R1458);
+static d2_lua_ffi_dump::Add s_tR1459(&R1459);
 #endif
 
 // tagMSG: Source/D2Client/Message.h:36
 #ifndef _WIN32
 #if !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-static void R1459() {
+static void R1460() {
     using namespace d2_lua_ffi_dump;
     typedef ::tagMSG T;
     const char* const N = "tagMSG";
@@ -43586,14 +43600,14 @@ static void R1459() {
     D2FFI_S(UINT);
     D2FFI_S(WPARAM);
 }
-static d2_lua_ffi_dump::Add s_tR1459(&R1459);
+static d2_lua_ffi_dump::Add s_tR1460(&R1460);
 #endif
 #endif
 
 // tagPALETTEENTRY: Source/D2CMP/tagPALETTEENTRY.h:20
 #if (!D2_BACKEND_POSIX)
 #ifndef _WIN32
-static void R1460() {
+static void R1461() {
     using namespace d2_lua_ffi_dump;
     typedef ::tagPALETTEENTRY T;
     const char* const N = "tagPALETTEENTRY";
@@ -43605,14 +43619,14 @@ static void R1460() {
     D2FFI_F(peFlags);
     D2FFI_S(BYTE);
 }
-static d2_lua_ffi_dump::Add s_tR1460(&R1460);
+static d2_lua_ffi_dump::Add s_tR1461(&R1461);
 #endif
 #endif
 
 // tagPOINT: Source/D2Launch/Src/MainMenus.h:87
 #ifndef _WIN32
 #if !D2_BACKEND_POSIX
-static void R1461() {
+static void R1462() {
     using namespace d2_lua_ffi_dump;
     typedef ::tagPOINT T;
     const char* const N = "tagPOINT";
@@ -43622,13 +43636,13 @@ static void R1461() {
     D2FFI_F(y);
     D2FFI_S(LONG);
 }
-static d2_lua_ffi_dump::Add s_tR1461(&R1461);
+static d2_lua_ffi_dump::Add s_tR1462(&R1462);
 #endif
 #endif
 
 // tagRGBQUAD: Source/D2CMP/Draw.h:45
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-static void R1462() {
+static void R1463() {
     using namespace d2_lua_ffi_dump;
     typedef ::tagRGBQUAD T;
     const char* const N = "tagRGBQUAD";
@@ -43645,12 +43659,12 @@ static void R1462() {
 #endif
 #endif
 }
-static d2_lua_ffi_dump::Add s_tR1462(&R1462);
+static d2_lua_ffi_dump::Add s_tR1463(&R1463);
 #endif
 
 // tagTRACKMOUSEEVENT: Source/D2Win/Src/D2WinMain.h:77
 #ifndef _WIN32
-static void R1463() {
+static void R1464() {
     using namespace d2_lua_ffi_dump;
     typedef ::tagTRACKMOUSEEVENT T;
     const char* const N = "tagTRACKMOUSEEVENT";
@@ -43663,12 +43677,12 @@ static void R1463() {
     D2FFI_S(DWORD);
     D2FFI_S(HWND);
 }
-static d2_lua_ffi_dump::Add s_tR1463(&R1463);
+static d2_lua_ffi_dump::Add s_tR1464(&R1464);
 #endif
 
 // tagWINDOWPLACEMENT: Source/D2Headers/d2_platform.h:989
 #ifndef _WIN32
-static void R1464() {
+static void R1465() {
     using namespace d2_lua_ffi_dump;
     typedef ::tagWINDOWPLACEMENT T;
     const char* const N = "tagWINDOWPLACEMENT";
@@ -43685,12 +43699,12 @@ static void R1464() {
     D2FFI_S(UINT);
     Alias<::WINDOWPLACEMENT, T>("WINDOWPLACEMENT", N);
 }
-static d2_lua_ffi_dump::Add s_tR1464(&R1464);
+static d2_lua_ffi_dump::Add s_tR1465(&R1465);
 #endif
 
 // timeval: Source/Fog/Src/Safesock.h:45
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)
-static void R1465() {
+static void R1466() {
     using namespace d2_lua_ffi_dump;
     typedef ::timeval T;
     const char* const N = "timeval";
@@ -43704,11 +43718,11 @@ static void R1465() {
 #endif
 #endif
 }
-static d2_lua_ffi_dump::Add s_tR1465(&R1465);
+static d2_lua_ffi_dump::Add s_tR1466(&R1466);
 #endif
 
 // tree_desc: Source/Storm/3rdparty/zlib/deflate.h:61
-static void R1466() {
+static void R1467() {
     using namespace d2_lua_ffi_dump;
     typedef ::tree_desc T;
     const char* const N = "tree_desc";
@@ -43720,10 +43734,10 @@ static void R1466() {
     D2FFI_S(ct_data);
     D2FFI_S(static_tree_desc);
 }
-static d2_lua_ffi_dump::Add s_tR1466(&R1466);
+static d2_lua_ffi_dump::Add s_tR1467(&R1467);
 
 // uD2QuestArgStrcUnion: Source/D2Game/D2Game.h:1283
-static void R1467() {
+static void R1468() {
     using namespace d2_lua_ffi_dump;
     typedef ::uD2QuestArgStrcUnion T;
     const char* const N = "uD2QuestArgStrcUnion";
@@ -43736,10 +43750,10 @@ static void R1467() {
     D2FFI_S(D2QuestArgStrcUnion2);
     D2FFI_S(D2QuestArgStrcUnion3);
 }
-static d2_lua_ffi_dump::Add s_tR1467(&R1467);
+static d2_lua_ffi_dump::Add s_tR1468(&R1468);
 
 // uD2UnitMode: Source/D2Client/D2Client.h:3706
-static void R1468() {
+static void R1469() {
     using namespace d2_lua_ffi_dump;
     typedef ::uD2UnitMode T;
     const char* const N = "uD2UnitMode";
@@ -43758,10 +43772,10 @@ static void R1468() {
     D2FFI_S(eD2ObjectAnimMode);
     D2FFI_S(eD2PlayerAnimMode);
 }
-static d2_lua_ffi_dump::Add s_tR1468(&R1468);
+static d2_lua_ffi_dump::Add s_tR1469(&R1469);
 
 // z_stream: Source/Storm/3rdparty/zlib/deflate.h:70
-static void R1469() {
+static void R1470() {
     using namespace d2_lua_ffi_dump;
     typedef ::z_stream T;
     const char* const N = "z_stream";
@@ -43782,7 +43796,7 @@ static void R1469() {
     D2FFI_F(adler);
     D2FFI_F(reserved);
 }
-static d2_lua_ffi_dump::Add s_tR1469(&R1469);
+static d2_lua_ffi_dump::Add s_tR1470(&R1470);
 
 /** Every row, in order, to fnEmit. */
 void D2LuaFfiDump(void (*pfnEmit)(const char* pszLine, void* pUser), void* pUser) {

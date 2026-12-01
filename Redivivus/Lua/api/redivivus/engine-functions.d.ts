@@ -8037,7 +8037,7 @@ export interface NS_D2Direct3D_Renderer<T extends Tier> {
     readonly "RENDERER_D3D_CalculateTextureSize": EngineFunction<(this: void, pStruct: P<T, "D2D3DSpriteInfoStrc"> | undefined) => void>;
     readonly "RENDERER_D3D_CalculateViewportRect": EngineFunction<(this: void, pRect: P<T, "RECT"> | undefined, nScreenPanels: number, pOffset: P<T, "int"> | undefined, nParam1: number) => void>;
     readonly "RENDERER_D3D_ClearBackbuffer": EngineFunction<(this: void) => void>;
-    readonly "RENDERER_D3D_ClipSpriteToRect": EngineFunction<(this: void, pClipResult: P<T, "D2RenderClipOutStrc"> | undefined, pSpriteInfo: P<T, "int"> | undefined, nPosX: number, nPosY: number, pClipRect: P<T, "uint32_t"> | undefined) => number>;
+    readonly "RENDERER_D3D_ClipSpriteToRect": EngineFunction<(this: void, pSpriteInfo: P<T, "D2D3DSpriteInfoStrc"> | undefined, nPosX: number, nPosY: number, pCropRect: P<T, "D2GfxCropRectStrc"> | undefined, pClip: P<T, "D2RenderClipOutStrc"> | undefined) => number>;
     readonly "RENDERER_D3D_ConvertPalettedTo16Bit": EngineFunction<(this: void, pSrc8Bit: P<T, "uint8_t"> | undefined, pDest16Bit: P<T, "uint16_t"> | undefined, nWidth: number, nHeight: number, nDestPitchInPixels: number, dwUnused: number) => void>;
     readonly "RENDERER_D3D_ConvertPalettedTo32Bit": EngineFunction<(this: void, pSrc8Bit: P<T, "uint8_t"> | undefined, pDest32Bit: P<T, "uint32_t"> | undefined, nWidth: number, nHeight: number, nDestPitchInPixels: number, dwParam6: number) => void>;
     readonly "RENDERER_D3D_CopySmackerRowWithAlpha": EngineFunction<(this: void, pSrc: P<T, "uint16_t"> | undefined, pDest: P<T, "uint8_t"> | undefined, nPitch: number) => void>;
@@ -12682,7 +12682,7 @@ export interface NS_D2Glide_Renderer_Glide<T extends Tier> {
     readonly "DebugFillBackBuffer": EngineFunction<(this: void, nPosX: number, nPosY: number) => void>;
     readonly "DecodeSmacker": EngineFunction<(this: void, szSmacker: P<T, "char"> | undefined, pBuffer: P<T, "D2SmackerContextStrc"> | undefined, nVersion: number) => void>;
     readonly "DrawClippedImage": EngineFunction<(this: void, pData: P<T, "D2GfxDataStrc"> | undefined, nPosX: number, nPosY: number, pCropRect: P<T, "void"> | undefined, nDrawMode: number) => void>;
-    readonly "DrawGroundTile": EngineFunction<(this: void, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined, pLight: P<T, "D2GfxLightExStrc"> | undefined, nPosX: number, nPosY: number, nWorldXpos: number, nWorldYpos: number, nAlpha: number, nScreenPanels: number, pTileData: P<T, "void"> | undefined) => number>;
+    readonly "DrawGroundTile": EngineFunction<(this: void, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined, pLight: P<T, "D2GfxLightExStrc"> | undefined, nPosX: number, nPosY: number, nWorldXpos: number, nWorldYpos: number, nAlpha: number, nScreenPanels: number, pTileData: P<T, "void"> | undefined) => void>;
     readonly "DrawImage": EngineFunction<(this: void, pData: P<T, "D2GfxDataStrc"> | undefined, nPosX: number, nPosY: number, dwGamma: number, nDrawMode: number, pPalette: P<T, "BYTE"> | undefined) => number>;
     readonly "DrawImageFast": EngineFunction<(this: void, pData: P<T, "D2GfxDataStrc"> | undefined, nPosX: number, nPosY: number, nPaletteIndex: number) => void>;
     readonly "DrawLight": EngineFunction<(this: void, pLight: P<T, "DWORD"> | undefined, pPlayerLight: P<T, "DWORD"> | undefined, nPosX: number, nPosY: number) => void>;
@@ -12692,7 +12692,7 @@ export interface NS_D2Glide_Renderer_Glide<T extends Tier> {
     readonly "DrawRectEx": EngineFunction<(this: void, pRect: P<T, "RECT"> | undefined, nPaletteIndex: number) => void>;
     readonly "DrawShadow": EngineFunction<(this: void, pData: P<T, "D2GfxDataStrc"> | undefined, nPosX: number, nPosY: number) => void>;
     readonly "DrawShadowTile": EngineFunction<(this: void, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined, nPosX: number, nPosY: number, nDrawMode: number, nScreenPanels: number) => number>;
-    readonly "DrawShiftedImage": EngineFunction<(this: void, pData: P<T, "D2GfxDataStrc"> | undefined, nPosX: number, nPosY: number, dwGamma: number, nDrawMode: number, nGlobalPaletteShift: number) => void>;
+    readonly "DrawShiftedImage": EngineFunction<(this: void, pData: P<T, "D2GfxDataStrc"> | undefined, nPosX: number, nPosY: number, dwGamma: number, nDrawMode: number, nGlobalPaletteShift: number) => number>;
     readonly "DrawSolidRect": EngineFunction<(this: void, pRect: P<T, "RECT"> | undefined, nPaletteIndex: number) => void>;
     readonly "DrawSolidRectAlpha": EngineFunction<(this: void, nXStart: number, nYStart: number, nXEnd: number, nYEnd: number, dwColor: number, nAlpha: number) => void>;
     readonly "DrawSolidRectEx": EngineFunction<(this: void, nXStart: number, nYStart: number, nXEnd: number, nYEnd: number, dwColor: number, nDrawMode: number) => void>;
@@ -12728,7 +12728,7 @@ export interface NS_D2Glide_Renderer_Glide<T extends Tier> {
     readonly "RENDERER_GLIDE_AreBlendedShadowsEnabled": EngineFunction<(this: void) => number>;
     readonly "RENDERER_GLIDE_BuildLightingTable": EngineFunction<(this: void) => void>;
     readonly "RENDERER_GLIDE_BuildPerspectiveLUT": EngineFunction<(this: void) => void>;
-    readonly "RENDERER_GLIDE_CalculateClipRect": EngineFunction<(this: void, nScreenX: P<T, "GlideTexInfoStrc"> | undefined, nScreenY: number, nPosY: number, pnClipBounds: P<T, "uint32_t"> | undefined, pnOutRect: P<T, "D2RenderClipOutStrc"> | undefined) => number>;
+    readonly "RENDERER_GLIDE_CalculateClipRect": EngineFunction<(this: void, pTexInfo: P<T, "GlideTexInfoStrc"> | undefined, nPosY: number, pCropRect: P<T, "D2GfxCropRectStrc"> | undefined, nPosX: number, pClip: P<T, "D2RenderClipOutStrc"> | undefined) => number>;
     readonly "RENDERER_GLIDE_CalculateScreenBounds": EngineFunction<(this: void, nViewportMode: number, pnBounds: P<T, "RECT"> | undefined, nScreenPanels: number, pnXOffset: P<T, "int"> | undefined) => void>;
     readonly "RENDERER_GLIDE_CalculateTextureSize": EngineFunction<(this: void, pTexInfo: P<T, "GlideTexInfoStrc"> | undefined) => void>;
     readonly "RENDERER_GLIDE_DestroyWindow": EngineFunction<(this: void) => number>;
@@ -12736,12 +12736,12 @@ export interface NS_D2Glide_Renderer_Glide<T extends Tier> {
     readonly "RENDERER_GLIDE_DrawLightGradient": EngineFunction<(this: void) => void>;
     readonly "RENDERER_GLIDE_DrawLightMap": EngineFunction<(this: void) => void>;
     readonly "RENDERER_GLIDE_DrawLightRadialPoints": EngineFunction<(this: void, nPosX: number, nColor: number, nPosY: number) => void>;
-    readonly "RENDERER_GLIDE_DrawPalettedQuad": EngineFunction<(this: void, pGlideQuad: P<T, "GlideTexInfoStrc"> | undefined, nPosX: number, nPosY: number, dwColor: number, nParam3: number, nPaletteIndex: number) => void>;
+    readonly "RENDERER_GLIDE_DrawPalettedQuad": EngineFunction<(this: void, nPosX: number, nPosY: number, dwColor: number, bTinted: number, pGlideQuad: P<T, "GlideTexInfoStrc"> | undefined, nPaletteIndex: number) => void>;
     readonly "RENDERER_GLIDE_DrawShadowQuad": EngineFunction<(this: void, nPosX: number, nPosY: number, pTexInfo: P<T, "GlideTexInfoStrc"> | undefined) => void>;
     readonly "RENDERER_GLIDE_DrawShadowTilePerspective": EngineFunction<(this: void, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined, nPosX: number, nPosY: number, nAlpha: number, nScreenPanels: number) => number>;
     readonly "RENDERER_GLIDE_DrawShadowTileSimple": EngineFunction<(this: void, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined, nPosX: number, nPosY: number, nAlpha: number, nSubtileIdx: number) => number>;
     readonly "RENDERER_GLIDE_DrawTransparentWallTile": EngineFunction<(this: void, nPosX: number, nPosY: number, pLight: P<T, "D2GfxLightStrc"> | undefined, nColor: number, pTileLibraryEntry: P<T, "D2TileLibraryEntryStrc"> | undefined, nScreenPanels: number) => number>;
-    readonly "RENDERER_GLIDE_DrawWallTilePerspective": EngineFunction<(this: void, nScreenPanels: number, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined, nScreenX: number, nScreenY: number, pColorTable: P<T, "D2GfxLightStrc"> | undefined) => number>;
+    readonly "RENDERER_GLIDE_DrawWallTilePerspective": EngineFunction<(this: void, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined, nPosX: number, nPosY: number, pLight: P<T, "D2GfxLightStrc"> | undefined, nScreenPanels: number) => number>;
     readonly "RENDERER_GLIDE_DrawWallTileSimple": EngineFunction<(this: void, nScreenPanels: number, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined, nPosX: number, nPosY: number, pColorTable: P<T, "D2GfxLightStrc"> | undefined) => number>;
     readonly "RENDERER_GLIDE_FreeDebugFont": EngineFunction<(this: void) => void>;
     readonly "RENDERER_GLIDE_FreeLightingTable": EngineFunction<(this: void) => void>;
@@ -12765,7 +12765,7 @@ export interface NS_D2Glide_Renderer_Glide<T extends Tier> {
     readonly "RENDERER_GLIDE_SetDrawMode": EngineFunction<(this: void, nDrawMode: number) => void>;
     readonly "RENDERER_GLIDE_SetTextureFiltering": EngineFunction<(this: void, nFilteringMode: number) => void>;
     readonly "RENDERER_GLIDE_SetTextureMode": EngineFunction<(this: void, nTextureMode: number) => void>;
-    readonly "RENDERER_GLIDE_UploadTextureToCache": EngineFunction<(this: void, pTexInfo: P<T, "GlideTexInfoStrc"> | undefined, pPalette: P<T, "BYTE"> | undefined, nOutlineColor: number, nMode: number) => number>;
+    readonly "RENDERER_GLIDE_UploadTextureToCache": EngineFunction<(this: void, pPalette: P<T, "BYTE"> | undefined, nOutlineColor: number, nMode: number, pTexInfo: P<T, "GlideTexInfoStrc"> | undefined) => number>;
     readonly "Release": EngineFunction<(this: void) => number>;
     readonly "ResizeWindow": EngineFunction<(this: void, hWnd: P<T, "HWND"> | undefined, bForceResize: number) => number>;
     readonly "SetDefaultPerspectiveFactor": EngineFunction<(this: void) => void>;
