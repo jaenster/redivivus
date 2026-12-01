@@ -65,7 +65,9 @@ namespace Fog::Debug { constexpr auto d2lua_ov_12995 = &DEBUG_GetDbgHelpModuleRa
 #if defined(_WIN32)
 namespace Fog::Debug { constexpr auto d2lua_ov_12996 = &CleanupDebugSymbols; }
 #endif
+#if defined(_WIN32)
 namespace Fog::Debug { constexpr auto d2lua_ov_12997 = &DEBUG_SetCurrentProcessHandle; }
+#endif
 namespace Fog::Debug { constexpr auto d2lua_ov_12998 = &ZeroStruct36Bytes; }
 namespace Fog::Debug { constexpr auto d2lua_ov_12999 = &ZeroStruct16Bytes; }
 namespace Fog::Debug { constexpr auto d2lua_ov_13000 = &ZeroStruct16BytesDuplicate; }
@@ -211,7 +213,9 @@ D2LUA_OV_CHECK("Fog.Debug.DEBUG_GetDbgHelpModuleRange", ::Fog::Debug::d2lua_ov_1
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.CleanupDebugSymbols", ::Fog::Debug::d2lua_ov_12996, "v");
 #endif
+#if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.DEBUG_SetCurrentProcessHandle", ::Fog::Debug::d2lua_ov_12997, "vp");
+#endif
 D2LUA_OV_CHECK("Fog.Debug.ZeroStruct36Bytes", ::Fog::Debug::d2lua_ov_12998, "pp");
 D2LUA_OV_CHECK("Fog.Debug.ZeroStruct16Bytes", ::Fog::Debug::d2lua_ov_12999, "vp");
 D2LUA_OV_CHECK("Fog.Debug.ZeroStruct16BytesDuplicate", ::Fog::Debug::d2lua_ov_13000, "vp");
@@ -358,7 +362,9 @@ static const D2LuaOvEntry s_aEntries[] = {
 #if defined(_WIN32)
     D2LUA_OV(12996, "Fog.Debug.CleanupDebugSymbols", ::Fog::Debug::d2lua_ov_12996, 6, "v", ""),
 #endif
+#if defined(_WIN32)
     D2LUA_OV(12997, "Fog.Debug.DEBUG_SetCurrentProcessHandle", ::Fog::Debug::d2lua_ov_12997, 6, "vp", "HANDLE"),
+#endif
     D2LUA_OV(12998, "Fog.Debug.ZeroStruct36Bytes", ::Fog::Debug::d2lua_ov_12998, 6, "pp", "uint32_t|uint32_t"),
     D2LUA_OV(12999, "Fog.Debug.ZeroStruct16Bytes", ::Fog::Debug::d2lua_ov_12999, 6, "vp", "void"),
     D2LUA_OV(13000, "Fog.Debug.ZeroStruct16BytesDuplicate", ::Fog::Debug::d2lua_ov_13000, 6, "vp", "void"),

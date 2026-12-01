@@ -1091,10 +1091,12 @@ void __stdcall CleanupDebugSymbols() {
 }
 #endif
 
+#if defined(_WIN32)
 // Sets the process handle the symbol engine works on (EAX). Nothing in 1.14d calls it.
 static void DEBUG_SetCurrentProcessHandle(HANDLE hProcess) {
     ghCurrentProcessHandle = hProcess;
 }
+#endif
 
 uint32_t * __fastcall ZeroStruct36Bytes(uint32_t * pStruct) {
     *pStruct = 0;
@@ -2748,6 +2750,8 @@ _EXCEPTION_DISPOSITION __GSHandlerCheck_EH_6ca6c5(EHExceptionRecord * pException
 
 static void * keep_00402b80 = (0 ? (ZeroStruct16Bytes(*(void * *)0), (void *)0) : (void *)0);
 static void * keep_00402ba0 = (0 ? (ZeroStruct16BytesDuplicate(*(void * *)0), (void *)0) : (void *)0);
+#if defined(_WIN32)
 static void * keep_00402b50 = (0 ? (DEBUG_SetCurrentProcessHandle(*(HANDLE *)0), (void *)0) : (void *)0);
+#endif
 
 } // namespace Fog::Debug
