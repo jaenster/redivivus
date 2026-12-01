@@ -3390,9 +3390,9 @@ start	end	name	tu	symbol	method	detail
 0047aa20	0047aa26	D2Client::CLIENT_GetDefaultCharClass	Source/D2Client/D2ClientRoot	?CLIENT_GetDefaultCharClass@D2Client@@YGIXZ	sourcemap	sourcemap D2ClientRoot.cpp.map
 0047aa30	0047aa3c	D2Client::CLIENT_IsArenaMode	Source/D2Client/D2ClientRoot	?CLIENT_IsArenaMode@D2Client@@YGIXZ	sourcemap	sourcemap D2ClientRoot.cpp.map
 0047aa40	0047aa59	D2Client::Unreferenced_0047aa40	Source/D2Client/D2ClientRoot	?Unreferenced_0047aa40@D2Client@@YIHPAG@Z	sourcemap	sourcemap D2ClientRoot.cpp.map
-0047aa60	0047ac9a	D2Client::INPUT_HandleIMEComposition	Source/D2Client/D2ClientRoot	?INPUT_HandleIMEComposition@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap D2ClientRoot.cpp.map
-0047aca0	0047ad07	D2Client::INPUT_HandleIMEStartComposition	Source/D2Client/D2ClientRoot	?INPUT_HandleIMEStartComposition@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap D2ClientRoot.cpp.map
-0047ad10	0047ad53	D2Client::INPUT_HandleIMEEndComposition	Source/D2Client/D2ClientRoot	?INPUT_HandleIMEEndComposition@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap D2ClientRoot.cpp.map
+0047aa60	0047ac9a	D2Client::INPUT_HandleIMEComposition	Source/D2Client/UI/Chat	?INPUT_HandleIMEComposition@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Chat.cpp.map
+0047aca0	0047ad07	D2Client::INPUT_HandleIMEStartComposition	Source/D2Client/UI/Chat	?INPUT_HandleIMEStartComposition@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Chat.cpp.map
+0047ad10	0047ad53	D2Client::INPUT_HandleIMEEndComposition	Source/D2Client/UI/Chat	?INPUT_HandleIMEEndComposition@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Chat.cpp.map
 0047ad60	0047adf4	D2Client::UI::Chat::CHAT_HandleIMECandidateList	Source/D2Client/UI/Chat	?CHAT_HandleIMECandidateList@Chat@UI@D2Client@@YAXPAUHIMC__@@@Z	sourcemap	sourcemap Chat.cpp.map
 0047ae00	0047b008	D2Client::UI::Chat::INPUT_HandleIMENotify	Source/D2Client/UI/Chat	?INPUT_HandleIMENotify@Chat@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Chat.cpp.map
 0047b010	0047b066	D2Client::UI::Chat::CHAT_CheckIMELanguage	Source/D2Client/UI/Chat	?CHAT_CheckIMELanguage@Chat@UI@D2Client@@YGEXZ	sourcemap	sourcemap Chat.cpp.map
