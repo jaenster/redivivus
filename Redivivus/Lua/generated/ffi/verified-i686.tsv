@@ -1951,7 +1951,7 @@ V	D2D3DVertexStrc	eb3d5954baac5aa1	ok
 V	D2DamageAuraArgUnion	c08a0308c811db58	ok
 V	D2DamageAuraArgView	c9bde04439c106d0	ok
 V	D2DamageContext	ffa94e5f1e519fb0	ok
-V	D2DamageStrc	0fe5d7f262a12380	ok
+V	D2DamageStrc	bddcec716c570b9a	ok
 V	D2DataArrayStrc	db2d7ce67c72b131	ok
 V	D2DataTableTxtStrc	e1ef9b7d6aff7dd9	ok
 V	D2DccFileHeaderStrc	eab6a6e52bf49bc8	ok
@@ -2428,7 +2428,7 @@ V	D2MissileRandCalcStrc	1fb422a830c42e89	ok
 V	D2MissileSrvCollideCtxStrc	fe60cc9bf7e83037	ok
 V	D2MissileSrvDoFuncData	1cca6d0af7a44780	ok
 V	D2MissileStreamStrc	fa31755a2f221e31	ok
-V	D2MissilesTxt	24ed4f66769e6984	ok
+V	D2MissilesTxt	5a63ef49c8d49b22	ok
 V	D2ModeChangeStrc	a191d51d870101f7	ok
 V	D2MonAiTxt	89e302a3d6961dbf	ok
 V	D2MonCofComponentTableStrc	b7e05638de77e0b5	ok
