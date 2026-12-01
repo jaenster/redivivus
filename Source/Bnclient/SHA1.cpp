@@ -69,17 +69,6 @@ static void SHA1Transform(uint32_t * state, uint32_t * buffer) {
     a = b = c = d = e = 0;
 }
 
-// 1.14d mac: 002f75bd
-void __fastcall SHA1Init(D2BnSha1ContextStrc * context) {
-    /* SHA1 initialization constants */
-    context->aState[0] = 0x67452301;
-    context->aState[1] = 0xEFCDAB89;
-    context->aState[2] = 0x98BADCFE;
-    context->aState[3] = 0x10325476;
-    context->aState[4] = 0xC3D2E1F0;
-    context->nBitCountLow = context->nBitCountHigh = 0;
-}
-
 // 1.14d mac: 002f75f5
 void __fastcall SHA1Update(D2BnSha1ContextStrc * context, void * data, uint32_t len) {
     unsigned int i, j;

@@ -4,6 +4,7 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
+namespace Bnclient::SHA1 { constexpr auto d2lua_ov_220 = &SHA1Init; }
 namespace Bnclient::SHA { constexpr auto d2lua_ov_221 = &SHA1_HashWideString; }
 namespace Bnclient::SHA { constexpr auto d2lua_ov_222 = &SHA1_BigIntFromUnsigned; }
 namespace Bnclient::SHA { constexpr auto d2lua_ov_223 = &SHA1_FromBigIntBytes; }
@@ -46,6 +47,7 @@ namespace Bnclient::SHA { constexpr auto d2lua_ov_240 = &Unreferenced_0052a5f0; 
 #endif
 namespace Bnclient::SHA { constexpr auto d2lua_ov_241 = &SHA1_BigIntFree; }
 
+D2LUA_OV_CHECK("Bnclient.SHA1.SHA1Init", ::Bnclient::SHA1::d2lua_ov_220, "vp");
 D2LUA_OV_CHECK("Bnclient.SHA.SHA1_HashWideString", ::Bnclient::SHA::d2lua_ov_221, "pppn");
 D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntFromUnsigned", ::Bnclient::SHA::d2lua_ov_222, "pn");
 D2LUA_OV_CHECK("Bnclient.SHA.SHA1_FromBigIntBytes", ::Bnclient::SHA::d2lua_ov_223, "ppn");
@@ -89,6 +91,7 @@ D2LUA_OV_CHECK("Bnclient.SHA.Unreferenced_0052a5f0", ::Bnclient::SHA::d2lua_ov_2
 D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntFree", ::Bnclient::SHA::d2lua_ov_241, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
+    D2LUA_OV(220, "Bnclient.SHA1.SHA1Init", ::Bnclient::SHA1::d2lua_ov_220, 4, "vp", "D2BnSha1ContextStrc"),
     D2LUA_OV(221, "Bnclient.SHA.SHA1_HashWideString", ::Bnclient::SHA::d2lua_ov_221, 4, "pppn", "uint8_t|uint8_t|char"),
     D2LUA_OV(222, "Bnclient.SHA.SHA1_BigIntFromUnsigned", ::Bnclient::SHA::d2lua_ov_222, 4, "pn", "BigData"),
     D2LUA_OV(223, "Bnclient.SHA.SHA1_FromBigIntBytes", ::Bnclient::SHA::d2lua_ov_223, 4, "ppn", "BigData|void"),
