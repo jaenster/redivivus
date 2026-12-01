@@ -1084,76 +1084,67 @@ static BOOL __fastcall Unreferenced_004fa1b0(POINT * pPoint, D2ControlStrc * pCo
 }
 
 D2ControlStrc * __stdcall D2WIN_FindClosestControlToMouse(D2ControlStrc * pControl1, D2ControlStrc * pControl2) {
-    BOOL bVar1;
-    BOOL bControl1Inside;
     if (!pControl1) {
       return pControl2;
     }
-
-    D2ControlStrc* pBestControl = pControl1;
     if (!pControl2) {
-      return pBestControl;
+      return pControl1;
     }
 
-    int nDistX1 = pControl1->dwPosX;
-    if (gptMouse.x < nDistX1) {
-      nDistX1 = gptMouse.x - nDistX1;
-    } else if (gptMouse.x > pControl1->dwSizeX + nDistX1) {
-      nDistX1 = gptMouse.x - pControl1->dwSizeX - nDistX1;
+    int nMouseX = gptMouse.x;
+    int nMouseY = gptMouse.y;
+    int nDistX1;
+    int nDistY1;
+    int nDistX2;
+    int nDistY2;
+    if (nMouseX < pControl1->dwPosX) {
+      nDistX1 = nMouseX - pControl1->dwPosX;
+    } else if (nMouseX > pControl1->dwSizeX + pControl1->dwPosX) {
+      nDistX1 = nMouseX - pControl1->dwSizeX - pControl1->dwPosX;
     } else {
       nDistX1 = 0;
     }
-
-    int nDistY1 = pControl1->dwPosY;
-    if (gptMouse.y < nDistY1 - pControl1->dwSizeY) {
-      nDistY1 = pControl1->dwSizeY - nDistY1 + gptMouse.y;
-    } else if (gptMouse.y > nDistY1) {
-      nDistY1 = gptMouse.y - nDistY1;
+    if (nMouseY < pControl1->dwPosY - pControl1->dwSizeY) {
+      nDistY1 = pControl1->dwSizeY - pControl1->dwPosY + nMouseY;
+    } else if (nMouseY > pControl1->dwPosY) {
+      nDistY1 = nMouseY - pControl1->dwPosY;
     } else {
       nDistY1 = 0;
     }
 
-    int nDistX2 = pControl2->dwPosX;
-    if (gptMouse.x < nDistX2) {
-      nDistX2 = gptMouse.x - nDistX2;
-    } else if (gptMouse.x > pControl2->dwSizeX + nDistX2) {
-      nDistX2 = gptMouse.x - pControl2->dwSizeX - nDistX2;
+    if (nMouseX < pControl2->dwPosX) {
+      nDistX2 = nMouseX - pControl2->dwPosX;
+    } else if (nMouseX > pControl2->dwSizeX + pControl2->dwPosX) {
+      nDistX2 = nMouseX - pControl2->dwSizeX - pControl2->dwPosX;
     } else {
       nDistX2 = 0;
     }
-
-    int nDistY2 = pControl2->dwPosY;
-    if (gptMouse.y < nDistY2 - pControl2->dwSizeY) {
-      nDistY2 = pControl2->dwSizeY - nDistY2 + gptMouse.y;
-    } else if (gptMouse.y > nDistY2) {
-      nDistY2 = gptMouse.y - nDistY2;
+    if (nMouseY < pControl2->dwPosY - pControl2->dwSizeY) {
+      nDistY2 = pControl2->dwSizeY - pControl2->dwPosY + nMouseY;
+    } else if (nMouseY > pControl2->dwPosY) {
+      nDistY2 = nMouseY - pControl2->dwPosY;
     } else {
       nDistY2 = 0;
     }
-    if (!nDistY1 && nDistX1 <= 0) {
-      bControl1Inside = TRUE;
-    } else {
-      bControl1Inside = FALSE;
-    }
-    if (!nDistY2 && nDistX2 <= 0) {
-      bVar1 = TRUE;
-    } else {
-      bVar1 = FALSE;
-    }
 
-    pBestControl = pControl2;
-    if (bControl1Inside) {
-      if (!bVar1) {
-        return pControl1;
-      }
+    BOOL bInside1 = !nDistY1 && nDistX1 <= 0;
+    BOOL bInside2 = !nDistY2 && nDistX2 <= 0;
+    if (bInside1 && !bInside2) {
+      return pControl1;
+    }
+    if (!bInside1 && bInside2) {
+      return pControl2;
+    }
+    if (bInside1 && bInside2) {
       if (nDistX1 > nDistX2) {
         return pControl1;
       }
-    } else if (!bVar1 && nDistY1 * nDistY1 + nDistX1 * nDistX1 < nDistY2 * nDistY2 + nDistX2 * nDistX2) {
+      return pControl2;
+    }
+    if (nDistY1 * nDistY1 + nDistX1 * nDistX1 < nDistY2 * nDistY2 + nDistX2 * nDistX2) {
       return pControl1;
     }
-
-    return pBestControl;
+    return pControl2;
 }
 
 #if !defined(_WIN32) && D2_OS_MAC
