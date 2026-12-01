@@ -6082,6 +6082,7 @@ start	end	name	tu	symbol	method	detail
 00503220	00503244	D2Win::Src::D2Comp::D2COMP_AssertNotNull	Source/D2Win/Src/D2Comp	?D2COMP_AssertNotNull@D2Comp@Src@D2Win@@YAPAXPAX@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503250	005032a1	D2Win::Src::D2Comp::D2COMP_LoadAndValidateCOFFile	Source/D2Win/Src/D2Comp	?D2COMP_LoadAndValidateCOFFile@D2Comp@Src@D2Win@@YGPAEPADPAI@Z	sourcemap	sourcemap D2Comp.cpp.map
 005032b0	00503304	D2Win::Src::D2Comp::D2COMP_ValidateCOFLayerData	Source/D2Win/Src/D2Comp	?D2COMP_ValidateCOFLayerData@D2Comp@Src@D2Win@@YGPAEHHPAE@Z	sourcemap	sourcemap D2Comp.cpp.map
+00503310	0050333d	D2Win::Src::D2Comp::D2COMP_FindCOFCacheEntry	Source/D2Win/Src/D2Comp	?D2COMP_FindCOFCacheEntry@D2Comp@Src@D2Win@@YAPAUD2CompCofCacheEntryStrc@@HHI@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503340	00503404	D2Win::Src::D2Comp::D2COMP_FindOrAllocCOFCacheEntry	Source/D2Win/Src/D2Comp	?D2COMP_FindOrAllocCOFCacheEntry@D2Comp@Src@D2Win@@YGPAUD2CompCofCacheEntryStrc@@HHIPAD@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503410	005034ac	D2Win::Src::D2Comp::D2COMP_ReleaseCOFCacheEntry	Source/D2Win/Src/D2Comp	?D2COMP_ReleaseCOFCacheEntry@D2Comp@Src@D2Win@@YGXHPAUD2CompCofCacheEntryStrc@@@Z	sourcemap	sourcemap D2Comp.cpp.map
 005034b0	005035ea	D2Win::Src::D2Comp::D2COMP_BuildCOFFilePath	Source/D2Win/Src/D2Comp	?D2COMP_BuildCOFFilePath@D2Comp@Src@D2Win@@YGXHHIPAD@Z	sourcemap	sourcemap D2Comp.cpp.map

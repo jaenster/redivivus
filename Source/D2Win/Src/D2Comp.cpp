@@ -1697,12 +1697,24 @@ static uint8_t * __stdcall D2COMP_ValidateCOFLayerData(int32_t nLayerIndex, int3
     return pLayerOrder;
 }
 
-static D2CompCofCacheEntryStrc * __stdcall D2COMP_FindOrAllocCOFCacheEntry(int32_t nPlayerClassId, int32_t nAnimMode, uint32_t dwWeaponClassToken, char * szText) {
+// The cached COF entry for this class, mode and weapon class, with one more reference taken, or NULL.
+// Expanded inline by D2COMP_FindOrAllocCOFCacheEntry; 1.14d also keeps an unreferenced out-of-line
+// copy (keep_ below).
+static inline D2CompCofCacheEntryStrc * D2COMP_FindCOFCacheEntry(int32_t nPlayerClassId, int32_t nAnimMode, uint32_t dwWeaponClassToken) {
     for (D2CompCofCacheEntryStrc* pEntry = gpCOFCacheHead; pEntry; pEntry = pEntry->pNext) {
       if (pEntry->nAnimMode == nAnimMode && pEntry->nPlayerClassId == nPlayerClassId && pEntry->dwWeaponClassToken == dwWeaponClassToken) {
         pEntry->nRefCount++;
         return pEntry;
       }
+    }
+
+    return 0;
+}
+
+static D2CompCofCacheEntryStrc * __stdcall D2COMP_FindOrAllocCOFCacheEntry(int32_t nPlayerClassId, int32_t nAnimMode, uint32_t dwWeaponClassToken, char * szText) {
+    D2CompCofCacheEntryStrc* pEntry = D2COMP_FindCOFCacheEntry(nPlayerClassId, nAnimMode, dwWeaponClassToken);
+    if (pEntry) {
+      return pEntry;
     }
 
     D2CompCofCacheEntryStrc* pCacheNode = (D2CompCofCacheEntryStrc*)D2_ALLOC_AT(sizeof(D2CompCofCacheEntryStrc), ".\\Src\\D2Comp.cpp", 0x437);
@@ -4252,5 +4264,6 @@ D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerClassId, 
     }
 }
 
+static void * keep_00503310 = (0 ? (D2COMP_FindCOFCacheEntry(*(int32_t *)0, *(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 } // namespace D2Win::Src::D2Comp
 
