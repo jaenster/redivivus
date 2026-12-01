@@ -6,6 +6,7 @@
 #include "Source/D2Game/Items/Items/Drop.h"
 #include "Source/D2Game/Seed.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Seed.inline.h"
@@ -154,126 +155,89 @@ eD2Skills __stdcall ITEMMOD_RollStaffModSkills(D2UnitStrc * pUnit, eD2Skills eSk
 }
 
 // Expansion staff mod skill roller. Filters skills by itypea1/itypeb1/itypec1 matching item type. Counts valid, rolls RNG % count, walks to nth skill. Returns skill ID + level [1, 3].
-void __stdcall STAFFMOD_RollStaffModSkills(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillBaseOffset, int32_t nBonusCount) {
-    uint16_t wItemVersion;
-    uint32_t bIsOfType;
-    int32_t dwUnitGUID;
-    int32_t nSkillLevel;
-    uint32_t nLayer;
-    uint32_t anSkillIds[4];
-    int nRetryCount;
-    eD2UnitType eUnitType;
-    short int wITypeA1;
-    anSkillIds[0] = -1;
-    anSkillIds[1] = -1;
-    anSkillIds[2] = -1;
-    D2SeedStrc* pItemSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-    uint32_t sNewSeed = D2_SeedRoll(pItemSeed);
-    int nRngRoll = sNewSeed % 100 + nBonusCount;
-    if (nRngRoll > 0x5a) {
-      nRngRoll = 3;
+void __stdcall STAFFMOD_RollStaffModSkills(D2UnitStrc * pUnit, int32_t nItemLevel, int32_t nClassFirstSkill, int32_t nLevelBonus) {
+    int anSkillIds[3] = { -1, -1, -1 };
+    int nRoll = nLevelBonus + D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit)) % 100;
+    int nSkillCount = 0;
+    if (nRoll > 90) {
+      nSkillCount = 3;
+    } else if (nRoll > 70) {
+      nSkillCount = 2;
+    } else if (nRoll > 30 || nLevelBonus) {
+      nSkillCount = 1;
     } else {
-      if (nRngRoll > 0x46) {
-        nRngRoll = 2;
-      } else {
-        if (nRngRoll <= 0x1e && !nBonusCount) {
-          return;
-        }
-
-        nRngRoll = 1;
-      }
-    }
-
-    int nSkillTier = 1;
-    anSkillIds[3] = nRngRoll;
-    if (nSkillId <= 0x24 || (wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) , wItemVersion < 100)) {
-      if (nSkillId > 0x18) {
-        nSkillTier = 4;
-      } else {
-        if (nSkillId > 0x12) {
-          nSkillTier = 3;
-        } else {
-          if (nSkillId > 0xb) {
-            nSkillTier = 2;
-          }
-        }
-      }
-    } else {
-      nSkillTier = 5;
-    }
-
-    int iSkillSlot = 0;
-    if (!nRngRoll) {
       return;
     }
 
-    do {
-      D2StatListExStrc* pStatsEx;
-      pItemSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-      sNewSeed = D2_SeedRoll(pItemSeed);
-      nRngRoll = sNewSeed % 100;
-      if (nRngRoll > 0x50) {
-        nSkillId = nSkillTier + 1;
+    int nBaseTier = 1;
+    if (nItemLevel > 36 && D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 100) {
+      nBaseTier = 5;
+    } else if (nItemLevel > 24) {
+      nBaseTier = 4;
+    } else if (nItemLevel > 18) {
+      nBaseTier = 3;
+    } else if (nItemLevel > 11) {
+      nBaseTier = 2;
+    }
+
+    for (int nSlot = 0; nSlot < nSkillCount; ++nSlot) {
+      nRoll = D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit)) % 100;
+      int nTier = 0;
+      if (nRoll > 80) {
+        nTier = nBaseTier + 1;
+      } else if (nRoll > 30) {
+        nTier = nBaseTier;
+      } else if (nRoll > 10) {
+        nTier = nBaseTier - 1;
       } else {
-        nSkillId = nSkillTier;
-        if (nRngRoll <= 0x1e) {
-          if (nRngRoll > 0xa) {
-            nSkillId = nSkillTier - 1;
-          } else {
-            nSkillId = nSkillTier - 2;
+        nTier = nBaseTier - 2;
+      }
+
+      if (nTier < 1) {
+        nTier = 1;
+      }
+
+      if (D2Common::ITEMS::Items::GetItemQuality(pUnit) == QUALITY_LOW && nTier >= 4) {
+        nTier = 4;
+      }
+
+      int nPickedSkill;
+      int nTries = 6;
+      do {
+        const int nSkillRoll = D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit)) % 5;
+        nPickedSkill = nSkillRoll + 5 * (nTier - 1) + nClassFirstSkill;
+        D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline((eD2Skills)nPickedSkill);
+        if (!pSkillsTxt || pSkillsTxt->itypea1 <= 0 || D2Common::ITEMS::Items::ITEMS_IsA(pUnit, pSkillsTxt->itypea1)) {
+          if (nPickedSkill != anSkillIds[0] && nPickedSkill != anSkillIds[1] && nPickedSkill != anSkillIds[2]) {
+            anSkillIds[nSlot] = nPickedSkill;
+            break;
           }
-        }
-      }
-      if (nSkillId < 1) {
-        nSkillId = 1;
-      }
-
-      nRngRoll = D2Common::ITEMS::Items::GetItemQuality(pUnit);
-      if (nRngRoll == 1 && nSkillId >= 4) {
-        nSkillId = 4;
-      }
-
-      for (nRetryCount = 0; nRetryCount < 6; nRetryCount++) {
-        pItemSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-        sNewSeed = D2_SeedRoll(pItemSeed);
-        nSkillLevel = 1;
-        nLayer = sNewSeed + (nSkillId - (int)(sNewSeed / 5) - 1) * 5 + nSkillBaseOffset;
-        if (((int)nLayer < 0 || (int)nLayer >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount || !(D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nLayer) || (wITypeA1 = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[nLayer].itypea1 , wITypeA1 <= 0 || (bIsOfType = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, (int)wITypeA1) , bIsOfType != 0))) && nLayer != anSkillIds[0] && nLayer != anSkillIds[1] && nLayer != anSkillIds[2]) {
-          anSkillIds[iSkillSlot] = nLayer;
-          break;
-        }
-      }
-
-      wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-      if (wItemVersion < 100 || (nRngRoll = D2Common::ITEMS::Items::GetItemQuality(pUnit) , nRngRoll != 1)) {
-        pItemSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
-        sNewSeed = D2_SeedRoll(pItemSeed);
-        nRngRoll = nBonusCount / 2 + (int)(sNewSeed / 100) * -100 + sNewSeed;
-        if (nRngRoll >= 0x5a) {
-          nSkillLevel = 3;
+          --nTries;
         } else {
+          --nTries;
+        }
+      } while (nTries > 0);
+
+      int nSkillLevel = 1;
+      if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) < 100 || D2Common::ITEMS::Items::GetItemQuality(pUnit) != QUALITY_LOW) {
+        nRoll = nLevelBonus / 2 + D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit)) % 100;
+        if (nRoll >= 90) {
+          nSkillLevel = 3;
+        } else if (nRoll >= 60) {
           nSkillLevel = 2;
-          if (nRngRoll < 0x3c) {
-            nSkillLevel = 1;
-          }
         }
       }
 
-      pStatsEx = D2Common::Stats::StatsEx::GetStatList(pUnit, STATE_none, 0x40);
+      D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatList(pUnit, STATE_none, 0x40);
       if (!pStatsEx) {
-        dwUnitGUID = D2Common::Units::GetGUID(pUnit);
-        eUnitType = UNIT_ITEM;
-        pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(D2Common::Units::GetMemPool(pUnit), 0x40, 0, eUnitType, dwUnitGUID);
+        pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(D2Common::Units::GetMemPool(pUnit), 0x40, 0, UNIT_ITEM, D2Common::Units::GetGUID(pUnit));
         D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatsEx, 1);
-        if (pStatsEx) {
-          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_singleskill, nSkillLevel, nLayer);
-        }
-      } else {
-        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_singleskill, nSkillLevel, nLayer);
       }
 
-      iSkillSlot++;
-    } while (iSkillSlot < (int)anSkillIds[3]);
+      if (pStatsEx) {
+        D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_singleskill, nSkillLevel, nPickedSkill);
+      }
+    }
 }
 
 // Staff mod entry point. Checks item eligibility (Staves, Orbs, Wands, Scepters, Javelins, Claws, Druid helms). Delegates to ITEMMOD_RollStaffModSkills for skill selection. Stores in separate stat list (flag 0x40).
