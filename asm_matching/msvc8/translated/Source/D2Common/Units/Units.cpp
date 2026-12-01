@@ -3082,114 +3082,49 @@ BOOL __stdcall IsCorpseUseable(D2UnitStrc * pUnit) {
 // Returns TRUE if pUnit is close enough to interact with object pObject. pObject must be UNIT_OBJECT or returns FALSE. Returns TRUE immediately if distance is 0. Otherwise compares both units' world positions (static or dynamic path), centering the object by its X/Y size, and tests against a +/-1 or +/-2 tile bounding box depending on whether the object has a positive footprint and on the unit's own X size. Pure geometric range check; no side effects.
 // 1.14d mac: 001931c8
 BOOL __stdcall IsObjectInInteractRange(D2UnitStrc * pUnit, D2UnitStrc * pObject) {
-    int nObjX;
-    bool bSignedGreater;
-    int nUnitY;
-    int nUnitX;
-    int nObjY = 0;
+    int32_t nUnitX = 0;
+    int32_t nUnitY = 0;
+    int32_t nObjectX = 0;
+    int32_t nObjectY = 0;
+    int32_t nLeft = 0;
+    int32_t nTop = 0;
+    int32_t nSizeX = 0;
+    int32_t nSizeY = 0;
+
     if ((pObject ? pObject->eUnitType : UNIT_COUNT) != UNIT_OBJECT) {
       return 0;
     }
 
-    int32_t nDistance = Collision::GetDistanceBetweenUnits(pUnit, pObject);
-    if ((uint32_t)nDistance <= 0) {
+    if ((uint32_t)Collision::GetDistanceBetweenUnits(pUnit, pObject) <= 0) {
       return 1;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nUnitX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitX = PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitX = 0;
-    }
+    nUnitX = GetXPosFromDynamicPathUnitInline(pUnit);
+    nUnitY = GetYPosFromDynamicPathUnitInline(pUnit);
+    nObjectX = GetXPosFromDynamicPathUnitInline(pObject);
+    nObjectY = GetYPosFromDynamicPathUnitInline(pObject);
+    nSizeX = GetUnitSizeX(pObject);
+    nSizeY = GetUnitSizeY(pObject);
+    nLeft = nObjectX - nSizeX / 2;
+    nTop = nObjectY - nSizeY / 2;
 
-    eUnitType = pUnit->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nUnitY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nUnitY = PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nUnitY = 0;
-    }
-
-    eUnitType = pObject->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nObjX = pObject->pPath.pStaticPath->nPosX;
-    } else if (pObject->pPath.pDynamicPath) {
-      nObjX = PATH::DynamicPath::GetXPos(pObject->pPath.pDynamicPath);
-    } else {
-      nObjX = 0;
-    }
-
-    eUnitType = pObject->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nObjY = pObject->pPath.pStaticPath->nPosY;
-    } else if (pObject->pPath.pDynamicPath) {
-      nObjY = PATH::DynamicPath::GetYPos(pObject->pPath.pDynamicPath);
-    }
-
-    nDistance = GetUnitSizeX(pObject);
-    int32_t nObjSizeY = GetUnitSizeY(pObject);
-    nObjX -= nDistance / 2;
-    nObjY -= nObjSizeY / 2;
-    if (nDistance < 1 || nObjSizeY < 1) {
-      if (nUnitX < nObjX - 1) {
-        return 0;
-      }
-      if (nUnitX > nObjX + 1) {
-        return 0;
-      }
-      if (nUnitY < nObjY - 1) {
-        return 0;
-      }
-
-      nObjY++;
-      bSignedGreater = nUnitY > nObjY;
-    } else {
-      uint32_t nUnitSizeX;
-      if (nUnitX < nObjX - 2) {
-        return 0;
-      }
-      if (nUnitX > nDistance + 2 + nObjX) {
-        return 0;
-      }
-      if (nUnitY < nObjY - 2) {
-        return 0;
-      }
-      if (nUnitY > nObjSizeY + 2 + nObjY) {
-        return 0;
-      }
-
-      nUnitSizeX = GetUnitSizeX(pUnit);
-      if (nUnitSizeX > 2) {
-        return 1;
-      }
-      if (nUnitY < nObjY - 1) {
-        if (nUnitX < nObjX - 1) {
-          return 0;
-        }
-
-        nObjX = nDistance + 1 + nObjX;
-        bSignedGreater = nUnitX > nObjX;
-      } else {
-        if (nUnitY <= nObjSizeY + 1 + nObjY) {
+    if (nSizeX >= 1 && nSizeY >= 1) {
+      if (nUnitX >= nLeft - 2 && nUnitX <= nSizeX + nLeft + 2 && nUnitY >= nTop - 2 && nUnitY <= nSizeY + nTop + 2) {
+        if ((uint32_t)GetUnitSizeX(pUnit) > 2) {
           return 1;
         }
-        if (nUnitX < nObjX - 1) {
-          return 0;
+
+        if (nUnitY < nTop - 1) {
+          return nUnitX >= nLeft - 1 && nUnitX <= nSizeX + nLeft + 1;
         }
 
-        nObjX = nDistance + 1 + nObjX;
-        bSignedGreater = nUnitX > nObjX;
+        return nUnitY <= nSizeY + nTop + 1 || (nUnitX >= nLeft - 1 && nUnitX <= nSizeX + nLeft + 1);
       }
-    }
-    if (!bSignedGreater) {
-      return 1;
+
+      return 0;
     }
 
-    return 0;
+    return nUnitX >= nLeft - 1 && nUnitX <= nLeft + 1 && nUnitY >= nTop - 1 && nUnitY <= nTop + 1;
 }
 
 // 1.14d mac: 0018f0f4 D2Common::Units::Units::RemoveCollision_Vector

@@ -427,79 +427,61 @@ int32_t __stdcall TestUnit(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg)
 // @blizzard UnitFindCullRange
 // 1.14d mac: 0018dbac
 int32_t __stdcall UNITFINDS_FindCullRange(D2UnitFindDataStrc * pUnitFindData) {
-    int bMatches;
-    uint32_t nRoomIdx;
-    DWORD nRoomCount;
-    D2UnitStrc* pNextUnit;
-    D2UnitStrc* pUnit;
-    D2UnitFindDataStrc* pFindData = pUnitFindData;
     if (!pUnitFindData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10a);
       exit(-1);
     }
 
-    D2RoomStrc** ppRoom = &pUnitFindData->pRoom;
     if (!pUnitFindData->pRoom) {
       pUnitFindData->nCountedUnits = 0;
       return 0;
     }
 
-    BOOL bBadPtr = CheckRoomIfNotInRange(pUnitFindData->pRoom, pUnitFindData->nX, pUnitFindData->nY, pUnitFindData->nDistance);
-    if (!bBadPtr) {
+    D2RoomStrc** ppRoomList;
+    uint32_t nRoomCount;
+    if (!CheckRoomIfNotInRange(pUnitFindData->pRoom, pUnitFindData->nX, pUnitFindData->nY, pUnitFindData->nDistance)) {
+      ppRoomList = &pUnitFindData->pRoom;
       nRoomCount = 1;
-      pUnitFindData = (D2UnitFindDataStrc*)ppRoom;
     } else {
-      DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(*ppRoom, (D2RoomStrc***)&pUnitFindData, (int*)&nRoomCount);
+      DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pUnitFindData->pRoom, &ppRoomList, (int*)&nRoomCount);
     }
 
-    int nFoundCount = 0;
-    int nIndex = 0;
-    uint32_t nRoomIdxInner = 0;
-    if (nRoomCount > 0) {
-      BOOL bIsInTown;
-      do {
-        nRoomIdx = nRoomIdxInner;
-        if (!(pFindData->nFlags & 0x2000U) || (bIsInTown = DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(((D2RoomStrc**)pUnitFindData)[nRoomIdxInner]) , !bIsInTown)) {
-          bBadPtr = CheckRoomIfInRange(((D2RoomStrc**)pUnitFindData)[nRoomIdx], pFindData->nX, pFindData->nY, pFindData->nDistance);
-          if (bBadPtr) {
-            pNextUnit = ((D2RoomStrc**)pUnitFindData)[nRoomIdx]->pUnitList; // pUnitFindData holds the room list here
-            nRoomIdx = nRoomIdxInner;
-            while (pUnit = pNextUnit) {
-              pNextUnit = pUnit->pRoomNext;
-              nRoomIdxInner = nRoomIdx;
-              if (pFindData->fpUnitTest) {
-                /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)pFindData->fpUnitTest);
-                if (bBadPtr) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x13e);
-                  exit(-1);
-                }
+    int32_t nCount = 0;
+    for (uint32_t i = 0; i < nRoomCount; ++i) {
+      if ((pUnitFindData->nFlags & 0x2000U) && DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(ppRoomList[i])) {
+        continue;
+      }
+      if (!CheckRoomIfInRange(ppRoomList[i], pUnitFindData->nX, pUnitFindData->nY, pUnitFindData->nDistance)) {
+        continue;
+      }
 
-                bMatches = pFindData->fpUnitTest(pUnit, pFindData->pUnitFindArg);
-              } else {
-                bMatches = TestUnit(pUnit, pFindData->pUnitFindArg);
-              }
-
-              nRoomIdx = nRoomIdxInner;
-              if (bMatches) {
-                pFindData->pUnitsArray->aFoundUnitsList[nIndex] = pUnit;
-                nIndex++;
-                if (nIndex == pFindData->nUnitFindsSize) {
-                  ExpandUnitFinds(pFindData, pNextUnit);
-                  nRoomIdx = nRoomIdxInner;
-                }
-              }
-            }
+      D2UnitStrc* pUnit = ppRoomList[i]->pUnitList;
+      while (pUnit) {
+        D2UnitStrc* pNext = pUnit->pRoomNext;
+        int32_t bMatch;
+        if (pUnitFindData->fpUnitTest) {
+          if (IsBadCodePtr((FARPROC)pUnitFindData->fpUnitTest)) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x13e);
+            exit(-1);
           }
+          bMatch = pUnitFindData->fpUnitTest(pUnit, pUnitFindData->pUnitFindArg);
+        } else {
+          bMatch = TestUnit(pUnit, pUnitFindData->pUnitFindArg);
         }
 
-        nRoomIdx++;
-        nFoundCount = nIndex;
-        nRoomIdxInner = nRoomIdx;
-      } while (nRoomIdx < nRoomCount);
+        if (bMatch) {
+          pUnitFindData->pUnitsArray->aFoundUnitsList[nCount] = pUnit;
+          ++nCount;
+          if (nCount == pUnitFindData->nUnitFindsSize) {
+            ExpandUnitFinds(pUnitFindData, pNext);
+          }
+        }
+        pUnit = pNext;
+      }
     }
 
-    pFindData->nCountedUnits = nFoundCount;
-    return nFoundCount;
+    pUnitFindData->nCountedUnits = nCount;
+    return nCount;
 }
 
 }}} // namespace D2Common::Units::UnitFinds

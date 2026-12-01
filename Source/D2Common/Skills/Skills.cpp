@@ -1171,7 +1171,7 @@ int32_t __stdcall SKILL_GetFlags(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00188309
-static int32_t UNIT_GetSkillBySkillId(D2SkillsTxt * pSkillsTxt, D2UnitStrc * pUnit) {
+static int32_t UNIT_GetSkillBySkillId(D2UnitStrc * pUnit, D2SkillsTxt * pSkillsTxt) {
     D2SkillStrc* pSkillIter = Units::GetFirstSkill(pUnit);
     if (!pSkillIter) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xab0);
@@ -1231,80 +1231,62 @@ int32_t __fastcall GetSkillLevelById(D2UnitStrc * pUnit, eD2Skills eSkill) {
 // Returns 1 if pUnit meets all prerequisites to skill-point-invest in eSkill, 0 otherwise. Checks: skill index in range and txt entry valid; unit level >= required level; up to three prerequisite skills (reqskill[0..2]) each owned and at level >= 1. Used by the skill tree UI/server to gate skill point allocation.
 // 1.14d mac: 00188124
 BOOL __stdcall SkillCalculateIfWeCanSkillThisSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
-    bool bHasSkill;
-    D2SkillsTxt* pReqSkillTxt;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    int nUnitLevel = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    int32_t nReqLevel = SKILL_GetRequiredLevel(pUnit, eSkill);
-    if (nReqLevel > nUnitLevel) {
+    const int32_t nUnitLevel = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    if (SKILL_GetRequiredLevel(pUnit, eSkill) > nUnitLevel) {
       return 0;
     }
+
     if (pSkillTxt->reqskill[0] < 0) {
-      nReqLevel = SKILL_GetRequiredLevel(pUnit, eSkill);
-      if (nReqLevel > nUnitLevel) {
+      if (SKILL_GetRequiredLevel(pUnit, eSkill) > nUnitLevel) {
         return 0;
       }
     } else {
-      D2SkillStrc* pReqSkill;
-      int nReqSkillId = pSkillTxt->reqskill[0];
-      D2SkillsTxt* pReqSkillTxt0 = nReqSkillId >= 0 && nReqSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nReqSkillId : nullptr;
-      if (!pReqSkillTxt0) {
+      D2SkillsTxt* pReqSkillTxt = TXT_Skills_GetLineInline((eD2Skills)pSkillTxt->reqskill[0]);
+      if (!pReqSkillTxt) {
         return 0;
       }
-
-      nReqLevel = UNIT_GetSkillBySkillId(pReqSkillTxt0, pUnit);
-      if (!nReqLevel) {
+      if (!UNIT_GetSkillBySkillId(pUnit, pReqSkillTxt)) {
         return 0;
       }
       if (!pUnit) {
         return 0;
       }
 
-      pReqSkill = GetSkillByIdAndOwner(pUnit, (int)pSkillTxt->reqskill[0], -1);
-      if (!pReqSkill) {
-        return 0;
-      }
-      if (pReqSkill->nLevel <= 0) {
+      D2SkillStrc* pReqSkill = GetSkillByIdAndOwner(pUnit, (eD2Skills)pSkillTxt->reqskill[0], -1);
+      if (!pReqSkill || pReqSkill->nLevel <= 0) {
         return 0;
       }
     }
+
     if (pSkillTxt->reqskill[1] >= 0) {
-      pReqSkillTxt = TXT_Skills_GetLine((int)pSkillTxt->reqskill[1]);
+      D2SkillsTxt* pReqSkillTxt = TXT_Skills_GetLine((eD2Skills)pSkillTxt->reqskill[1]);
       if (!pReqSkillTxt) {
         return 0;
       }
-
-      nReqLevel = UNIT_GetSkillBySkillId(pReqSkillTxt, pUnit);
-      if (!nReqLevel) {
+      if (!UNIT_GetSkillBySkillId(pUnit, pReqSkillTxt)) {
         return 0;
       }
-
-      nReqLevel = GetSkillLevelById(pUnit, (int)pSkillTxt->reqskill[1]);
-      if (nReqLevel <= 0) {
+      if (GetSkillLevelById(pUnit, (eD2Skills)pSkillTxt->reqskill[1]) <= 0) {
         return 0;
       }
     }
-    if (pSkillTxt->reqskill[2] < 0) {
-      return 1;
-    }
 
-    pReqSkillTxt = TXT_Skills_GetLine((int)pSkillTxt->reqskill[2]);
-    if (!pReqSkillTxt) {
-      return 0;
-    }
-
-    nReqLevel = UNIT_GetSkillBySkillId(pReqSkillTxt, pUnit);
-    if (!nReqLevel) {
-      return 0;
-    }
-
-    nReqLevel = GetSkillLevelById(pUnit, (int)pSkillTxt->reqskill[2]);
-    if (nReqLevel <= 0) {
-      return 0;
+    if (pSkillTxt->reqskill[2] >= 0) {
+      D2SkillsTxt* pReqSkillTxt = TXT_Skills_GetLine((eD2Skills)pSkillTxt->reqskill[2]);
+      if (!pReqSkillTxt) {
+        return 0;
+      }
+      if (!UNIT_GetSkillBySkillId(pUnit, pReqSkillTxt)) {
+        return 0;
+      }
+      if (GetSkillLevelById(pUnit, (eD2Skills)pSkillTxt->reqskill[2]) <= 0) {
+        return 0;
+      }
     }
 
     return 1;
