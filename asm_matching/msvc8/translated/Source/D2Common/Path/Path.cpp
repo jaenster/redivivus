@@ -1676,84 +1676,66 @@ static int32_t PATH_CalculateMissilePath(D2DynamicPathStrc * pDynamicPath, D2Uni
     return pDynamicPath->dwPathPoints;
 }
 
-// Resolves the dynamic-path target position for pPathTypeArg's pTargetUnit. Reads the target's current X/Y (from static path for objects/tiles, dynamic path otherwise) into pDynamicPath->nTargetX/nTargetY. Returns 1 if there is no target unit; 0 if the resolved position is (0,0). For players/monsters applies a missile offset if set. For door objects, nudges the target +/-2 along X or Y depending on door orientation (so pathing aims to the open side), returning 2. Items and other handled unit types return 2. Halts via Fog ErrorManager if a unit it expects to be a door is not.
+// Aims a path at the open side of its target door: two subtiles past the door along the axis it opens on, on the far
+// side from the unit. Returns 2. Halts if the target is not a door.
+static uint8_t PATH_AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
+    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
+    D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
+    if (!Units::IsDoor(pTargetUnit)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x215);
+      exit(-1);
+    }
+
+    if (Units::CheckIfObjectOrientationIs1(pTargetUnit)) {
+      if ((uint16_t)pDynamicPath->Coords.tSubtile.nPosY < (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit)) {
+        pDynamicPath->nTargetY -= 2;
+      } else {
+        pDynamicPath->nTargetY += 2;
+      }
+
+      return 2;
+    }
+
+    if ((uint16_t)pDynamicPath->Coords.tSubtile.nPosX < (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit)) {
+      pDynamicPath->nTargetX -= 2;
+    } else {
+      pDynamicPath->nTargetX += 2;
+    }
+
+    return 2;
+}
+
+// Resolves the dynamic-path target position for pPathTypeArg's pTargetUnit. Reads the target's current X/Y (from static path for objects/tiles, dynamic path otherwise) into pDynamicPath->nTargetX/nTargetY. Returns 1 if there is no target unit; 0 if the resolved position is (0,0). For players/monsters applies a missile offset if set. Door objects are aimed at their open side (PATH_AimAtDoorSide). Items and other objects return 2.
 static uint8_t PATH_ResolveTargetPosition(D2PathTypeArg * pPathTypeArg, int32_t nDistMax) {
-    bool bIsDoor;
-    short int nTargetY;
-    uint32_t nUnitPos;
-    uint32_t nDoorTargetX;
-    BOOL bTargetIsDoor;
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
     if (!pTargetUnit) {
       return 1;
     }
 
-    eD2UnitType eUnitType = pTargetUnit->eUnitType;
-    nTargetY = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
-    pDynamicPath->nTargetX = nTargetY;
-    eUnitType = pTargetUnit->eUnitType;
-    nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
-    pDynamicPath->nTargetY = nTargetY;
-    if (!pDynamicPath->nTargetX && !nTargetY) {
+    pDynamicPath->nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
+    pDynamicPath->nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
+    if (!pDynamicPath->nTargetX && !pDynamicPath->nTargetY) {
       return 0;
     }
 
     switch (pTargetUnit->eUnitType) {
-      case UNIT_PLAYER:
+      case UNIT_ITEM:
+        return 2;
 
+      case UNIT_OBJECT:
+        if (Units::IsDoor(pTargetUnit)) {
+          return PATH_AimAtDoorSide(pPathTypeArg);
+        }
+
+        return 2;
+
+      case UNIT_PLAYER:
       case UNIT_MONSTER:
         if (pDynamicPath->nMissileOffset) {
           Drlg::Path::DRLGPATH_ApplyMissileOffset(pDynamicPath);
         }
-      break;
-      case UNIT_OBJECT:
-        bTargetIsDoor = Units::IsDoor(pTargetUnit);
-      if (bTargetIsDoor) {
-        pDynamicPath = pPathTypeArg->pDynamicPath;
-        pTargetUnit = pDynamicPath->pTargetUnit;
-        bTargetIsDoor = Units::IsDoor(pTargetUnit);
-        if (!bTargetIsDoor) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x215);
-          exit(-1);
-        }
-
-        bTargetIsDoor = Units::CheckIfObjectOrientationIs1(pTargetUnit);
-        eUnitType = pTargetUnit->eUnitType;
-        if (bTargetIsDoor) {
-          if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-            nUnitPos = pTargetUnit->pPath.pStaticPath->nPosY;
-          } else if (pTargetUnit->pPath.pDynamicPath) {
-            nUnitPos = GetYPos(pTargetUnit->pPath.pDynamicPath);
-          } else {
-            nUnitPos = 0;
-          }
-          if (!((uint16_t)pDynamicPath->Coords.tSubtile.nPosY >= nUnitPos)) {
-            pDynamicPath->nTargetY += -2;
-            return 2;
-          }
-
-          pDynamicPath->nTargetY += 2;
-          return 2;
-        }
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nDoorTargetX = pTargetUnit->pPath.pStaticPath->nPosX;
-        } else if (pTargetUnit->pPath.pDynamicPath) {
-          nDoorTargetX = GetXPos(pTargetUnit->pPath.pDynamicPath);
-        } else {
-          nDoorTargetX = 0;
-        }
-        if (!((uint16_t)pDynamicPath->Coords.tSubtile.nPosX >= nDoorTargetX)) {
-          pDynamicPath->nTargetX += -2;
-          return 2;
-        }
-
-        pDynamicPath->nTargetX += 2;
-        return 2;
-      }
-
-      case UNIT_ITEM:
-        return 2;
+        break;
     }
 
     return 1;
