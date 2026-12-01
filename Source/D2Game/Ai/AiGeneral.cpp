@@ -744,40 +744,33 @@ int32_t __fastcall MONSTER_GetUnitData_AiGeneral_Offset0x3C(D2UnitStrc * pUnit) 
 // Propagates an AI command (from pAiArguments) to every minion in pOwner's owner's pMinionList. For each resolved minion, allocates a D2MonsterAiCmdStrc via CreateAiCmdStrc, copies the 5 command args from pAiArguments, and sets the minion's pCmdCurrent to the new node. Effectively issues a coordinated AI command to all minions of the owner chain.
 // 1.14d mac: 001a192b
 void __fastcall CreateMinion(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2AiCmdArgumentsStrc * pAiArguments) {
-    D2MonsterAiCmdStrc* pCmd;
-    D2AiGeneralStrc* pAiMinion;
-    D2MonsterDataMinionList* pMinionNode;
-    if (!((pOwner ? pOwner->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pOwner->pUnitData.pUnitDataMonster)) {
+    if (GetTypeInline(pOwner) != UNIT_MONSTER || !pOwner->pUnitData.pUnitDataMonster) {
       return;
     }
 
     D2AiGeneralStrc* pAi = pOwner->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
-    if (!(pAi && pAi->pGame)) {
+    if (!pAi || !pAi->pGame) {
       return;
     }
 
-    D2UnitStrc* pMinion = UNIT::SUnit::FindUnitFromTable(pAi->pGame, pAi->eOwnerTypeEx, pAi->nOwnerGUIDEx);
-    if (!((pMinion ? pMinion->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pMinion->pUnitData.pUnitDataMonster)) {
+    D2UnitStrc* pOwnerUnit = UNIT::SUnit::FindUnitFromTable(pAi->pGame, pAi->eOwnerTypeEx, pAi->nOwnerGUIDEx);
+    if (GetTypeInline(pOwnerUnit) != UNIT_MONSTER) {
       return;
     }
 
-    D2AiGeneralStrc* pAiOwner = pMinion->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    D2AiGeneralStrc* pAiOwner = GetAiGeneralInline(pOwnerUnit);
     if (!pAiOwner) {
       return;
     }
 
-    for (pMinionNode = pAiOwner->pMinionList; pMinionNode; pMinionNode = pMinionNode->pNext) {
-      pMinion = UNIT::SUnit::FindUnitFromTable(pAiOwner->pGame, UNIT_MONSTER, pMinionNode->nMinionGUID);
+    for (D2MonsterDataMinionList* pMinionNode = pAiOwner->pMinionList; pMinionNode; pMinionNode = pMinionNode->pNext) {
+      D2UnitStrc* pMinion = UNIT::SUnit::FindUnitFromTable(pAiOwner->pGame, UNIT_MONSTER, pMinionNode->nMinionGUID);
       if (pMinion) {
-        pCmd = CreateAiCmdStrc(pGame, pMinion);
+        D2MonsterAiCmdStrc* pCmd = CreateAiCmdStrc(pGame, pMinion);
         if (pCmd) {
-          pCmd->nCmdArg[0] = pAiArguments->nCmdId;
-          pCmd->nCmdArg[1] = pAiArguments->nCmdArg1;
-          pCmd->nCmdArg[2] = pAiArguments->nCmdArg2;
-          pCmd->nCmdArg[3] = pAiArguments->nCmdArg3;
-          pCmd->nCmdArg[4] = pAiArguments->nCmdArg4;
+          memcpy(pCmd->nCmdArg, &pAiArguments->nCmdId, sizeof(pCmd->nCmdArg));
           if (pMinion->eUnitType == UNIT_MONSTER && pMinion->pUnitData.pUnitDataMonster) {
-            pAiMinion = pMinion->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+            D2AiGeneralStrc* pAiMinion = pMinion->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
             if (pAiMinion) {
               pAiMinion->pCmdCurrent = pCmd;
             }
