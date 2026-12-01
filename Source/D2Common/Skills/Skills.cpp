@@ -305,6 +305,27 @@ int32_t __fastcall SKILLS_GetUnitStatValue(eD2UnitStat eUnitStat, int32_t nShift
     return 0;
 }
 
+// Finds the unit's skill of this id granted by this owner (-1: its own).
+static inline D2SkillStrc * SKILLS_FindSkillByIdAndOwner(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
+    if (!pUnit->pSkillsList) {
+      return nullptr;
+    }
+
+    D2SkillStrc* pSkill = pUnit->pSkillsList->pFirstSkill;
+    if (!pSkill) {
+      return nullptr;
+    }
+
+    while ((int)pSkill->pRecord->skill != eSkill || pSkill->nOwnerGUID != nOwnerGUID) {
+      pSkill = pSkill->pNext;
+      if (!pSkill) {
+        return nullptr;
+      }
+    }
+
+    return pSkill;
+}
+
 static D2SkillStrc * GetSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
     D2SkillListStrc* pSkillList = pUnit->pSkillsList;
     if (!pSkillList) {
@@ -407,23 +428,7 @@ D2SkillStrc * __fastcall GetCurrentSkill(D2SkillListStrc * pSkillsList) {
 
 // 1.14d mac: 0018693f
 D2SkillStrc * __fastcall GetSkillByIdAndOwner(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
-    if (!pUnit->pSkillsList) {
-      return nullptr;
-    }
-
-    D2SkillStrc* pSkill = pUnit->pSkillsList->pFirstSkill;
-    if (!pSkill) {
-      return nullptr;
-    }
-
-    while ((int)pSkill->pRecord->skill != eSkill || pSkill->nOwnerGUID != nOwnerGUID) {
-      pSkill = pSkill->pNext;
-      if (!pSkill) {
-        return nullptr;
-      }
-    }
-
-    return pSkill;
+    return SKILLS_FindSkillByIdAndOwner(pUnit, eSkill, nOwnerGUID);
 }
 
 // Thin wrapper around UNIT_GetSkill. Takes (eSkill, pUnit) in fastcall register order and calls UNIT_GetSkill(pUnit, eSkill). Called from 82+ sites including skill spawn, hit calculation, etc.
@@ -3742,6 +3747,7 @@ void __stdcall STRUCT_FillSkillsList(D2UnitStrc * pUnit) {
     SelectSkillRight(pUnit, 0, -1);
 }
 
+static void * keep_006437e0 = (0 ? (SKILLS_FindSkillByIdAndOwner(*(D2UnitStrc * *)0, *(eD2Skills *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00645160 = (0 ? (SKILLS_GetAnimModeIndex(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_006454c0 = (0 ? (SKILLS_CheckMonsterCorpseSelectable(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 

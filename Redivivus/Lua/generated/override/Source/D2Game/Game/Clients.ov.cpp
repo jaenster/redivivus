@@ -4,336 +4,336 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7332 = &QServerClearAll; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7333 = &DeleteCriticalSections; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7334 = &GetClientByToken; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7335 = &LeaveCriticalSection_ClientById; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7336 = &SERVER_GetClientFromGmeByClientId; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7337 = &CLIENTS_GetControlUnit; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7338 = &SERVER_LinkServerPlayerUnitToClient; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7339 = &CLIENT_SendHandshakePacket0x0B; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7340 = &SetCientFlag0x01; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7341 = &SetGameDataHook; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7342 = &AppearenceItems; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7343 = &AppearenceItems2; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7344 = &Unreferenced_00537ab0; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7345 = &FreeClientList; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7346 = &CLIENT_UpdatePortalFlags; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7347 = &GAME_OnClientRoomChange; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7348 = &CLIENT_AddUnitToProximitySortedList; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7349 = &CLIENT_PopulateVisibilityPacketBuffer; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7350 = &GAME_CollectNearbyUnitPositions; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7351 = &UpdateSingleClient; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7352 = &IsClientInGame; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7353 = &CLIENT_SetRoom; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7354 = &CLIENT_GetRoom; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7355 = &AttachUnitType; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7356 = &GetAct; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7357 = &CLIENT_SetAct; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7358 = &ClientSetDwSaveTo1; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7359 = &CLIENT_GetUnk0x1AD; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7360 = &CLIENT_SetUnk0x1AD; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7361 = &InitUnitForClient; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7362 = &RemoveUnitForClient; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7363 = &GetClientNo; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7364 = &ReturnFFFFFFFF; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7365 = &ReturnVoid; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7366 = &GetPlayerClassId; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7367 = &SetClassOfClient; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7368 = &SetFileFlags; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7369 = &GetCharacterStatus; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7370 = &SetFlagIf; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7371 = &CLIENT_TestFileFlags; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7372 = &SetClientStatus; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7373 = &CLIENT_SetConnectionState; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7374 = &SetGolem; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7375 = &CLIENT_GetGolemGUID; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7376 = &SetCreateTime; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7377 = &GetCreateTime; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7378 = &CLIENT_GetGame; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7379 = &IsUnitNearClient; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7380 = &GetCharName; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7381 = &ARENA_SetClientDead; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7382 = &ARENA_IsClientDead; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7383 = &CLIENT_GetCharTemplate; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7384 = &QSERVER_IsClientAllowedToJoin; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7385 = &SendPongByClientId; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7386 = &NET_D2GS_SERVER_GetPlayerNameByClientId; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7387 = &GetClientId; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7388 = &CLIENTS_IsCharacterNameFree; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7389 = &CLIENT_AccumulateSaveData; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7390 = &GetSaveGame; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7391 = &GetSaveGameSize; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7392 = &CopySafeBuffer; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7393 = &DeleteCurrentSave; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7394 = &CLIENTS_ResetSaveTransferState; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7395 = &CLIENT_HasSaveData; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7396 = &GAMECLIENT_SetFlags0x20; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7397 = &CLIENT_GetSaveCompleteFlag; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7398 = &GetFirstClientOfGame; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7399 = static_cast<D2ClientStrc * (__fastcall *)(D2ClientStrc *)>(&GetNext); }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7400 = &SetGotkeyInfo; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7401 = &GetHotKey; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7402 = &GetGuildFlags; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7403 = &SetGuildFlags; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7404 = &GetGuildTag; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7405 = &SetGuildTag; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7406 = &GetGuildName; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7407 = &SetGuildName; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7408 = &GetGuildInfo; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7409 = &SetGuildInfo; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7410 = &SetExperienceLoss; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7411 = &GetExperienceLoss; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7412 = &HasWeaponSwapped; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7413 = &SetWeaponSwap; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7414 = &SERVER_PutPacketInQueueList; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7415 = &CLIENT_SetPacketList; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7416 = &CLIENT_ClearDispatchList; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7417 = &CLIENT_GetPacketList; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7418 = &CLIENT_GetDispatchList; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7419 = &GetAccountName; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7420 = &GetClientContainer; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7421 = &GetRealm; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7422 = &SetRealm; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7423 = &CLIENT_GetPlayerBasicsData; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7424 = &RecordSyncWarpTimestamp; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7425 = &CheckSyncWarpRateExceeded; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7426 = &CLIENT_GetLangId; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7427 = &CLIENT_PlacePlayerInRoom; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7428 = &CLIENT_LoadCharacterAndSendGameData; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7429 = &CreateClient; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7430 = &CLIENTS_FillCharacterPreviewInfo; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7431 = &CleanUpClient; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7432 = &CLIENT_GetAttachedUnit; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7433 = &UnusedClientJoinGame; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7434 = &UnusedClientJoinGame2; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7435 = &CLIENT_SendRoomUnitUpdates; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7436 = &UnusedUpdateFunctionForUnits; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7437 = &FreePendingDrlgDeletes; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7438 = &MovementUpdateForClient; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7439 = &CLIENT_BroadcastMovementToAdjacentRooms; }
-namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7440 = &ReturnVoid_Unref_0053c740; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7335 = &QServerClearAll; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7336 = &DeleteCriticalSections; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7337 = &GetClientByToken; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7338 = &LeaveCriticalSection_ClientById; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7339 = &SERVER_GetClientFromGmeByClientId; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7340 = &CLIENTS_GetControlUnit; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7341 = &SERVER_LinkServerPlayerUnitToClient; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7342 = &CLIENT_SendHandshakePacket0x0B; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7343 = &SetCientFlag0x01; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7344 = &SetGameDataHook; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7345 = &AppearenceItems; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7346 = &AppearenceItems2; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7347 = &Unreferenced_00537ab0; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7348 = &FreeClientList; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7349 = &CLIENT_UpdatePortalFlags; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7350 = &GAME_OnClientRoomChange; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7351 = &CLIENT_AddUnitToProximitySortedList; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7352 = &CLIENT_PopulateVisibilityPacketBuffer; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7353 = &GAME_CollectNearbyUnitPositions; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7354 = &UpdateSingleClient; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7355 = &IsClientInGame; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7356 = &CLIENT_SetRoom; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7357 = &CLIENT_GetRoom; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7358 = &AttachUnitType; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7359 = &GetAct; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7360 = &CLIENT_SetAct; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7361 = &ClientSetDwSaveTo1; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7362 = &CLIENT_GetUnk0x1AD; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7363 = &CLIENT_SetUnk0x1AD; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7364 = &InitUnitForClient; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7365 = &RemoveUnitForClient; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7366 = &GetClientNo; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7367 = &ReturnFFFFFFFF; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7368 = &ReturnVoid; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7369 = &GetPlayerClassId; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7370 = &SetClassOfClient; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7371 = &SetFileFlags; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7372 = &GetCharacterStatus; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7373 = &SetFlagIf; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7374 = &CLIENT_TestFileFlags; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7375 = &SetClientStatus; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7376 = &CLIENT_SetConnectionState; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7377 = &SetGolem; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7378 = &CLIENT_GetGolemGUID; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7379 = &SetCreateTime; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7380 = &GetCreateTime; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7381 = &CLIENT_GetGame; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7382 = &IsUnitNearClient; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7383 = &GetCharName; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7384 = &ARENA_SetClientDead; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7385 = &ARENA_IsClientDead; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7386 = &CLIENT_GetCharTemplate; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7387 = &QSERVER_IsClientAllowedToJoin; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7388 = &SendPongByClientId; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7389 = &NET_D2GS_SERVER_GetPlayerNameByClientId; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7390 = &GetClientId; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7391 = &CLIENTS_IsCharacterNameFree; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7392 = &CLIENT_AccumulateSaveData; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7393 = &GetSaveGame; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7394 = &GetSaveGameSize; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7395 = &CopySafeBuffer; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7396 = &DeleteCurrentSave; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7397 = &CLIENTS_ResetSaveTransferState; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7398 = &CLIENT_HasSaveData; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7399 = &GAMECLIENT_SetFlags0x20; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7400 = &CLIENT_GetSaveCompleteFlag; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7401 = &GetFirstClientOfGame; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7402 = static_cast<D2ClientStrc * (__fastcall *)(D2ClientStrc *)>(&GetNext); }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7403 = &SetGotkeyInfo; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7404 = &GetHotKey; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7405 = &GetGuildFlags; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7406 = &SetGuildFlags; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7407 = &GetGuildTag; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7408 = &SetGuildTag; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7409 = &GetGuildName; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7410 = &SetGuildName; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7411 = &GetGuildInfo; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7412 = &SetGuildInfo; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7413 = &SetExperienceLoss; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7414 = &GetExperienceLoss; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7415 = &HasWeaponSwapped; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7416 = &SetWeaponSwap; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7417 = &SERVER_PutPacketInQueueList; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7418 = &CLIENT_SetPacketList; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7419 = &CLIENT_ClearDispatchList; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7420 = &CLIENT_GetPacketList; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7421 = &CLIENT_GetDispatchList; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7422 = &GetAccountName; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7423 = &GetClientContainer; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7424 = &GetRealm; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7425 = &SetRealm; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7426 = &CLIENT_GetPlayerBasicsData; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7427 = &RecordSyncWarpTimestamp; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7428 = &CheckSyncWarpRateExceeded; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7429 = &CLIENT_GetLangId; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7430 = &CLIENT_PlacePlayerInRoom; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7431 = &CLIENT_LoadCharacterAndSendGameData; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7432 = &CreateClient; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7433 = &CLIENTS_FillCharacterPreviewInfo; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7434 = &CleanUpClient; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7435 = &CLIENT_GetAttachedUnit; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7436 = &UnusedClientJoinGame; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7437 = &UnusedClientJoinGame2; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7438 = &CLIENT_SendRoomUnitUpdates; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7439 = &UnusedUpdateFunctionForUnits; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7440 = &FreePendingDrlgDeletes; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7441 = &MovementUpdateForClient; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7442 = &CLIENT_BroadcastMovementToAdjacentRooms; }
+namespace D2Game::GAME::Clients { constexpr auto d2lua_ov_7443 = &ReturnVoid_Unref_0053c740; }
 
-D2LUA_OV_CHECK("D2Game.GAME.Clients.QServerClearAll", ::D2Game::GAME::Clients::d2lua_ov_7332, "v");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.DeleteCriticalSections", ::D2Game::GAME::Clients::d2lua_ov_7333, "v");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetClientByToken", ::D2Game::GAME::Clients::d2lua_ov_7334, "pn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.LeaveCriticalSection_ClientById", ::D2Game::GAME::Clients::d2lua_ov_7335, "v");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SERVER_GetClientFromGmeByClientId", ::D2Game::GAME::Clients::d2lua_ov_7336, "ppn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENTS_GetControlUnit", ::D2Game::GAME::Clients::d2lua_ov_7337, "wpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SERVER_LinkServerPlayerUnitToClient", ::D2Game::GAME::Clients::d2lua_ov_7338, "vpw");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SendHandshakePacket0x0B", ::D2Game::GAME::Clients::d2lua_ov_7339, "vpw");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetCientFlag0x01", ::D2Game::GAME::Clients::d2lua_ov_7340, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetGameDataHook", ::D2Game::GAME::Clients::d2lua_ov_7341, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.AppearenceItems", ::D2Game::GAME::Clients::d2lua_ov_7342, "vpwpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.AppearenceItems2", ::D2Game::GAME::Clients::d2lua_ov_7343, "vpwpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.Unreferenced_00537ab0", ::D2Game::GAME::Clients::d2lua_ov_7344, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.FreeClientList", ::D2Game::GAME::Clients::d2lua_ov_7345, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_UpdatePortalFlags", ::D2Game::GAME::Clients::d2lua_ov_7346, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GAME_OnClientRoomChange", ::D2Game::GAME::Clients::d2lua_ov_7347, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_AddUnitToProximitySortedList", ::D2Game::GAME::Clients::d2lua_ov_7348, "vnwnppnp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_PopulateVisibilityPacketBuffer", ::D2Game::GAME::Clients::d2lua_ov_7349, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GAME_CollectNearbyUnitPositions", ::D2Game::GAME::Clients::d2lua_ov_7350, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.UpdateSingleClient", ::D2Game::GAME::Clients::d2lua_ov_7351, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.IsClientInGame", ::D2Game::GAME::Clients::d2lua_ov_7352, "npn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SetRoom", ::D2Game::GAME::Clients::d2lua_ov_7353, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetRoom", ::D2Game::GAME::Clients::d2lua_ov_7354, "pp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.AttachUnitType", ::D2Game::GAME::Clients::d2lua_ov_7355, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetAct", ::D2Game::GAME::Clients::d2lua_ov_7356, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SetAct", ::D2Game::GAME::Clients::d2lua_ov_7357, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.ClientSetDwSaveTo1", ::D2Game::GAME::Clients::d2lua_ov_7358, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetUnk0x1AD", ::D2Game::GAME::Clients::d2lua_ov_7359, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SetUnk0x1AD", ::D2Game::GAME::Clients::d2lua_ov_7360, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.InitUnitForClient", ::D2Game::GAME::Clients::d2lua_ov_7361, "vpw");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.RemoveUnitForClient", ::D2Game::GAME::Clients::d2lua_ov_7362, "vpw");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetClientNo", ::D2Game::GAME::Clients::d2lua_ov_7363, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.ReturnFFFFFFFF", ::D2Game::GAME::Clients::d2lua_ov_7364, "n");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.ReturnVoid", ::D2Game::GAME::Clients::d2lua_ov_7365, "vpnn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetPlayerClassId", ::D2Game::GAME::Clients::d2lua_ov_7366, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetClassOfClient", ::D2Game::GAME::Clients::d2lua_ov_7367, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetFileFlags", ::D2Game::GAME::Clients::d2lua_ov_7368, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetCharacterStatus", ::D2Game::GAME::Clients::d2lua_ov_7369, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetFlagIf", ::D2Game::GAME::Clients::d2lua_ov_7370, "vpnn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_TestFileFlags", ::D2Game::GAME::Clients::d2lua_ov_7371, "npn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetClientStatus", ::D2Game::GAME::Clients::d2lua_ov_7372, "vpnn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SetConnectionState", ::D2Game::GAME::Clients::d2lua_ov_7373, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetGolem", ::D2Game::GAME::Clients::d2lua_ov_7374, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetGolemGUID", ::D2Game::GAME::Clients::d2lua_ov_7375, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetCreateTime", ::D2Game::GAME::Clients::d2lua_ov_7376, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetCreateTime", ::D2Game::GAME::Clients::d2lua_ov_7377, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetGame", ::D2Game::GAME::Clients::d2lua_ov_7378, "pp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.IsUnitNearClient", ::D2Game::GAME::Clients::d2lua_ov_7379, "nwp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetCharName", ::D2Game::GAME::Clients::d2lua_ov_7380, "pp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.ARENA_SetClientDead", ::D2Game::GAME::Clients::d2lua_ov_7381, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.ARENA_IsClientDead", ::D2Game::GAME::Clients::d2lua_ov_7382, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetCharTemplate", ::D2Game::GAME::Clients::d2lua_ov_7383, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.QSERVER_IsClientAllowedToJoin", ::D2Game::GAME::Clients::d2lua_ov_7384, "nnn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SendPongByClientId", ::D2Game::GAME::Clients::d2lua_ov_7385, "vnnnn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.NET_D2GS_SERVER_GetPlayerNameByClientId", ::D2Game::GAME::Clients::d2lua_ov_7386, "nnp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetClientId", ::D2Game::GAME::Clients::d2lua_ov_7387, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENTS_IsCharacterNameFree", ::D2Game::GAME::Clients::d2lua_ov_7388, "npp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_AccumulateSaveData", ::D2Game::GAME::Clients::d2lua_ov_7389, "nnpnnnnn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetSaveGame", ::D2Game::GAME::Clients::d2lua_ov_7390, "pp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetSaveGameSize", ::D2Game::GAME::Clients::d2lua_ov_7391, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CopySafeBuffer", ::D2Game::GAME::Clients::d2lua_ov_7392, "vppn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.DeleteCurrentSave", ::D2Game::GAME::Clients::d2lua_ov_7393, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENTS_ResetSaveTransferState", ::D2Game::GAME::Clients::d2lua_ov_7394, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_HasSaveData", ::D2Game::GAME::Clients::d2lua_ov_7395, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GAMECLIENT_SetFlags0x20", ::D2Game::GAME::Clients::d2lua_ov_7396, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetSaveCompleteFlag", ::D2Game::GAME::Clients::d2lua_ov_7397, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetFirstClientOfGame", ::D2Game::GAME::Clients::d2lua_ov_7398, "pp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetNext", ::D2Game::GAME::Clients::d2lua_ov_7399, "pp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetGotkeyInfo", ::D2Game::GAME::Clients::d2lua_ov_7400, "vpnnnn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetHotKey", ::D2Game::GAME::Clients::d2lua_ov_7401, "vpnppp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetGuildFlags", ::D2Game::GAME::Clients::d2lua_ov_7402, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetGuildFlags", ::D2Game::GAME::Clients::d2lua_ov_7403, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetGuildTag", ::D2Game::GAME::Clients::d2lua_ov_7404, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetGuildTag", ::D2Game::GAME::Clients::d2lua_ov_7405, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetGuildName", ::D2Game::GAME::Clients::d2lua_ov_7406, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetGuildName", ::D2Game::GAME::Clients::d2lua_ov_7407, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetGuildInfo", ::D2Game::GAME::Clients::d2lua_ov_7408, "vpppp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetGuildInfo", ::D2Game::GAME::Clients::d2lua_ov_7409, "vpnnn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetExperienceLoss", ::D2Game::GAME::Clients::d2lua_ov_7410, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetExperienceLoss", ::D2Game::GAME::Clients::d2lua_ov_7411, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.HasWeaponSwapped", ::D2Game::GAME::Clients::d2lua_ov_7412, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetWeaponSwap", ::D2Game::GAME::Clients::d2lua_ov_7413, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SERVER_PutPacketInQueueList", ::D2Game::GAME::Clients::d2lua_ov_7414, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SetPacketList", ::D2Game::GAME::Clients::d2lua_ov_7415, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_ClearDispatchList", ::D2Game::GAME::Clients::d2lua_ov_7416, "pp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetPacketList", ::D2Game::GAME::Clients::d2lua_ov_7417, "pp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetDispatchList", ::D2Game::GAME::Clients::d2lua_ov_7418, "pp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetAccountName", ::D2Game::GAME::Clients::d2lua_ov_7419, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetClientContainer", ::D2Game::GAME::Clients::d2lua_ov_7420, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.GetRealm", ::D2Game::GAME::Clients::d2lua_ov_7421, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.SetRealm", ::D2Game::GAME::Clients::d2lua_ov_7422, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetPlayerBasicsData", ::D2Game::GAME::Clients::d2lua_ov_7423, "pp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.RecordSyncWarpTimestamp", ::D2Game::GAME::Clients::d2lua_ov_7424, "vpw");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CheckSyncWarpRateExceeded", ::D2Game::GAME::Clients::d2lua_ov_7425, "npw");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetLangId", ::D2Game::GAME::Clients::d2lua_ov_7426, "np");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_PlacePlayerInRoom", ::D2Game::GAME::Clients::d2lua_ov_7427, "vpwppnn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_LoadCharacterAndSendGameData", ::D2Game::GAME::Clients::d2lua_ov_7428, "nppnpnn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CreateClient", ::D2Game::GAME::Clients::d2lua_ov_7429, "ppnnppnnnn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENTS_FillCharacterPreviewInfo", ::D2Game::GAME::Clients::d2lua_ov_7430, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CleanUpClient", ::D2Game::GAME::Clients::d2lua_ov_7431, "vpnn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetAttachedUnit", ::D2Game::GAME::Clients::d2lua_ov_7432, "wpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.UnusedClientJoinGame", ::D2Game::GAME::Clients::d2lua_ov_7433, "vpn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.UnusedClientJoinGame2", ::D2Game::GAME::Clients::d2lua_ov_7434, "vppn");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SendRoomUnitUpdates", ::D2Game::GAME::Clients::d2lua_ov_7435, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.UnusedUpdateFunctionForUnits", ::D2Game::GAME::Clients::d2lua_ov_7436, "vpp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.FreePendingDrlgDeletes", ::D2Game::GAME::Clients::d2lua_ov_7437, "vp");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.MovementUpdateForClient", ::D2Game::GAME::Clients::d2lua_ov_7438, "vppw");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_BroadcastMovementToAdjacentRooms", ::D2Game::GAME::Clients::d2lua_ov_7439, "vppw");
-D2LUA_OV_CHECK("D2Game.GAME.Clients.ReturnVoid_Unref_0053c740", ::D2Game::GAME::Clients::d2lua_ov_7440, "vn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.QServerClearAll", ::D2Game::GAME::Clients::d2lua_ov_7335, "v");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.DeleteCriticalSections", ::D2Game::GAME::Clients::d2lua_ov_7336, "v");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetClientByToken", ::D2Game::GAME::Clients::d2lua_ov_7337, "pn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.LeaveCriticalSection_ClientById", ::D2Game::GAME::Clients::d2lua_ov_7338, "v");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SERVER_GetClientFromGmeByClientId", ::D2Game::GAME::Clients::d2lua_ov_7339, "ppn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENTS_GetControlUnit", ::D2Game::GAME::Clients::d2lua_ov_7340, "wpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SERVER_LinkServerPlayerUnitToClient", ::D2Game::GAME::Clients::d2lua_ov_7341, "vpw");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SendHandshakePacket0x0B", ::D2Game::GAME::Clients::d2lua_ov_7342, "vpw");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetCientFlag0x01", ::D2Game::GAME::Clients::d2lua_ov_7343, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetGameDataHook", ::D2Game::GAME::Clients::d2lua_ov_7344, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.AppearenceItems", ::D2Game::GAME::Clients::d2lua_ov_7345, "vpwpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.AppearenceItems2", ::D2Game::GAME::Clients::d2lua_ov_7346, "vpwpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.Unreferenced_00537ab0", ::D2Game::GAME::Clients::d2lua_ov_7347, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.FreeClientList", ::D2Game::GAME::Clients::d2lua_ov_7348, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_UpdatePortalFlags", ::D2Game::GAME::Clients::d2lua_ov_7349, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GAME_OnClientRoomChange", ::D2Game::GAME::Clients::d2lua_ov_7350, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_AddUnitToProximitySortedList", ::D2Game::GAME::Clients::d2lua_ov_7351, "vnwnppnp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_PopulateVisibilityPacketBuffer", ::D2Game::GAME::Clients::d2lua_ov_7352, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GAME_CollectNearbyUnitPositions", ::D2Game::GAME::Clients::d2lua_ov_7353, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.UpdateSingleClient", ::D2Game::GAME::Clients::d2lua_ov_7354, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.IsClientInGame", ::D2Game::GAME::Clients::d2lua_ov_7355, "npn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SetRoom", ::D2Game::GAME::Clients::d2lua_ov_7356, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetRoom", ::D2Game::GAME::Clients::d2lua_ov_7357, "pp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.AttachUnitType", ::D2Game::GAME::Clients::d2lua_ov_7358, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetAct", ::D2Game::GAME::Clients::d2lua_ov_7359, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SetAct", ::D2Game::GAME::Clients::d2lua_ov_7360, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.ClientSetDwSaveTo1", ::D2Game::GAME::Clients::d2lua_ov_7361, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetUnk0x1AD", ::D2Game::GAME::Clients::d2lua_ov_7362, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SetUnk0x1AD", ::D2Game::GAME::Clients::d2lua_ov_7363, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.InitUnitForClient", ::D2Game::GAME::Clients::d2lua_ov_7364, "vpw");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.RemoveUnitForClient", ::D2Game::GAME::Clients::d2lua_ov_7365, "vpw");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetClientNo", ::D2Game::GAME::Clients::d2lua_ov_7366, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.ReturnFFFFFFFF", ::D2Game::GAME::Clients::d2lua_ov_7367, "n");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.ReturnVoid", ::D2Game::GAME::Clients::d2lua_ov_7368, "vpnn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetPlayerClassId", ::D2Game::GAME::Clients::d2lua_ov_7369, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetClassOfClient", ::D2Game::GAME::Clients::d2lua_ov_7370, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetFileFlags", ::D2Game::GAME::Clients::d2lua_ov_7371, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetCharacterStatus", ::D2Game::GAME::Clients::d2lua_ov_7372, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetFlagIf", ::D2Game::GAME::Clients::d2lua_ov_7373, "vpnn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_TestFileFlags", ::D2Game::GAME::Clients::d2lua_ov_7374, "npn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetClientStatus", ::D2Game::GAME::Clients::d2lua_ov_7375, "vpnn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SetConnectionState", ::D2Game::GAME::Clients::d2lua_ov_7376, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetGolem", ::D2Game::GAME::Clients::d2lua_ov_7377, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetGolemGUID", ::D2Game::GAME::Clients::d2lua_ov_7378, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetCreateTime", ::D2Game::GAME::Clients::d2lua_ov_7379, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetCreateTime", ::D2Game::GAME::Clients::d2lua_ov_7380, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetGame", ::D2Game::GAME::Clients::d2lua_ov_7381, "pp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.IsUnitNearClient", ::D2Game::GAME::Clients::d2lua_ov_7382, "nwp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetCharName", ::D2Game::GAME::Clients::d2lua_ov_7383, "pp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.ARENA_SetClientDead", ::D2Game::GAME::Clients::d2lua_ov_7384, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.ARENA_IsClientDead", ::D2Game::GAME::Clients::d2lua_ov_7385, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetCharTemplate", ::D2Game::GAME::Clients::d2lua_ov_7386, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.QSERVER_IsClientAllowedToJoin", ::D2Game::GAME::Clients::d2lua_ov_7387, "nnn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SendPongByClientId", ::D2Game::GAME::Clients::d2lua_ov_7388, "vnnnn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.NET_D2GS_SERVER_GetPlayerNameByClientId", ::D2Game::GAME::Clients::d2lua_ov_7389, "nnp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetClientId", ::D2Game::GAME::Clients::d2lua_ov_7390, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENTS_IsCharacterNameFree", ::D2Game::GAME::Clients::d2lua_ov_7391, "npp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_AccumulateSaveData", ::D2Game::GAME::Clients::d2lua_ov_7392, "nnpnnnnn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetSaveGame", ::D2Game::GAME::Clients::d2lua_ov_7393, "pp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetSaveGameSize", ::D2Game::GAME::Clients::d2lua_ov_7394, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CopySafeBuffer", ::D2Game::GAME::Clients::d2lua_ov_7395, "vppn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.DeleteCurrentSave", ::D2Game::GAME::Clients::d2lua_ov_7396, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENTS_ResetSaveTransferState", ::D2Game::GAME::Clients::d2lua_ov_7397, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_HasSaveData", ::D2Game::GAME::Clients::d2lua_ov_7398, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GAMECLIENT_SetFlags0x20", ::D2Game::GAME::Clients::d2lua_ov_7399, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetSaveCompleteFlag", ::D2Game::GAME::Clients::d2lua_ov_7400, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetFirstClientOfGame", ::D2Game::GAME::Clients::d2lua_ov_7401, "pp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetNext", ::D2Game::GAME::Clients::d2lua_ov_7402, "pp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetGotkeyInfo", ::D2Game::GAME::Clients::d2lua_ov_7403, "vpnnnn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetHotKey", ::D2Game::GAME::Clients::d2lua_ov_7404, "vpnppp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetGuildFlags", ::D2Game::GAME::Clients::d2lua_ov_7405, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetGuildFlags", ::D2Game::GAME::Clients::d2lua_ov_7406, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetGuildTag", ::D2Game::GAME::Clients::d2lua_ov_7407, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetGuildTag", ::D2Game::GAME::Clients::d2lua_ov_7408, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetGuildName", ::D2Game::GAME::Clients::d2lua_ov_7409, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetGuildName", ::D2Game::GAME::Clients::d2lua_ov_7410, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetGuildInfo", ::D2Game::GAME::Clients::d2lua_ov_7411, "vpppp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetGuildInfo", ::D2Game::GAME::Clients::d2lua_ov_7412, "vpnnn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetExperienceLoss", ::D2Game::GAME::Clients::d2lua_ov_7413, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetExperienceLoss", ::D2Game::GAME::Clients::d2lua_ov_7414, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.HasWeaponSwapped", ::D2Game::GAME::Clients::d2lua_ov_7415, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetWeaponSwap", ::D2Game::GAME::Clients::d2lua_ov_7416, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SERVER_PutPacketInQueueList", ::D2Game::GAME::Clients::d2lua_ov_7417, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SetPacketList", ::D2Game::GAME::Clients::d2lua_ov_7418, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_ClearDispatchList", ::D2Game::GAME::Clients::d2lua_ov_7419, "pp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetPacketList", ::D2Game::GAME::Clients::d2lua_ov_7420, "pp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetDispatchList", ::D2Game::GAME::Clients::d2lua_ov_7421, "pp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetAccountName", ::D2Game::GAME::Clients::d2lua_ov_7422, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetClientContainer", ::D2Game::GAME::Clients::d2lua_ov_7423, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.GetRealm", ::D2Game::GAME::Clients::d2lua_ov_7424, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.SetRealm", ::D2Game::GAME::Clients::d2lua_ov_7425, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetPlayerBasicsData", ::D2Game::GAME::Clients::d2lua_ov_7426, "pp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.RecordSyncWarpTimestamp", ::D2Game::GAME::Clients::d2lua_ov_7427, "vpw");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CheckSyncWarpRateExceeded", ::D2Game::GAME::Clients::d2lua_ov_7428, "npw");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetLangId", ::D2Game::GAME::Clients::d2lua_ov_7429, "np");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_PlacePlayerInRoom", ::D2Game::GAME::Clients::d2lua_ov_7430, "vpwppnn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_LoadCharacterAndSendGameData", ::D2Game::GAME::Clients::d2lua_ov_7431, "nppnpnn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CreateClient", ::D2Game::GAME::Clients::d2lua_ov_7432, "ppnnppnnnn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENTS_FillCharacterPreviewInfo", ::D2Game::GAME::Clients::d2lua_ov_7433, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CleanUpClient", ::D2Game::GAME::Clients::d2lua_ov_7434, "vpnn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_GetAttachedUnit", ::D2Game::GAME::Clients::d2lua_ov_7435, "wpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.UnusedClientJoinGame", ::D2Game::GAME::Clients::d2lua_ov_7436, "vpn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.UnusedClientJoinGame2", ::D2Game::GAME::Clients::d2lua_ov_7437, "vppn");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_SendRoomUnitUpdates", ::D2Game::GAME::Clients::d2lua_ov_7438, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.UnusedUpdateFunctionForUnits", ::D2Game::GAME::Clients::d2lua_ov_7439, "vpp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.FreePendingDrlgDeletes", ::D2Game::GAME::Clients::d2lua_ov_7440, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.MovementUpdateForClient", ::D2Game::GAME::Clients::d2lua_ov_7441, "vppw");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.CLIENT_BroadcastMovementToAdjacentRooms", ::D2Game::GAME::Clients::d2lua_ov_7442, "vppw");
+D2LUA_OV_CHECK("D2Game.GAME.Clients.ReturnVoid_Unref_0053c740", ::D2Game::GAME::Clients::d2lua_ov_7443, "vn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7332, "D2Game.GAME.Clients.QServerClearAll", ::D2Game::GAME::Clients::d2lua_ov_7332, 2, "v", ""),
-    D2LUA_OV(7333, "D2Game.GAME.Clients.DeleteCriticalSections", ::D2Game::GAME::Clients::d2lua_ov_7333, 2, "v", ""),
-    D2LUA_OV(7334, "D2Game.GAME.Clients.GetClientByToken", ::D2Game::GAME::Clients::d2lua_ov_7334, 2, "pn", "D2ClientStrc"),
-    D2LUA_OV(7335, "D2Game.GAME.Clients.LeaveCriticalSection_ClientById", ::D2Game::GAME::Clients::d2lua_ov_7335, 2, "v", ""),
-    D2LUA_OV(7336, "D2Game.GAME.Clients.SERVER_GetClientFromGmeByClientId", ::D2Game::GAME::Clients::d2lua_ov_7336, 2, "ppn", "D2ClientStrc|SGAMEDATA"),
-    D2LUA_OV(7337, "D2Game.GAME.Clients.CLIENTS_GetControlUnit", ::D2Game::GAME::Clients::d2lua_ov_7337, 2, "wpn", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(7338, "D2Game.GAME.Clients.SERVER_LinkServerPlayerUnitToClient", ::D2Game::GAME::Clients::d2lua_ov_7338, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
-    D2LUA_OV(7339, "D2Game.GAME.Clients.CLIENT_SendHandshakePacket0x0B", ::D2Game::GAME::Clients::d2lua_ov_7339, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
-    D2LUA_OV(7340, "D2Game.GAME.Clients.SetCientFlag0x01", ::D2Game::GAME::Clients::d2lua_ov_7340, 2, "vp", "D2ClientStrc"),
-    D2LUA_OV(7341, "D2Game.GAME.Clients.SetGameDataHook", ::D2Game::GAME::Clients::d2lua_ov_7341, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(7342, "D2Game.GAME.Clients.AppearenceItems", ::D2Game::GAME::Clients::d2lua_ov_7342, 2, "vpwpn", "D2ClientStrc|D2UnitStrc|uint32_t"),
-    D2LUA_OV(7343, "D2Game.GAME.Clients.AppearenceItems2", ::D2Game::GAME::Clients::d2lua_ov_7343, 2, "vpwpn", "D2ClientStrc|D2UnitStrc|uint32_t"),
-    D2LUA_OV(7344, "D2Game.GAME.Clients.Unreferenced_00537ab0", ::D2Game::GAME::Clients::d2lua_ov_7344, 2, "vpp", "D2RoomStrc|D2RoomStrc"),
-    D2LUA_OV(7345, "D2Game.GAME.Clients.FreeClientList", ::D2Game::GAME::Clients::d2lua_ov_7345, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(7346, "D2Game.GAME.Clients.CLIENT_UpdatePortalFlags", ::D2Game::GAME::Clients::d2lua_ov_7346, 2, "vp", "D2ClientStrc"),
-    D2LUA_OV(7347, "D2Game.GAME.Clients.GAME_OnClientRoomChange", ::D2Game::GAME::Clients::d2lua_ov_7347, 2, "vpp", "D2RoomStrc|D2ClientStrc"),
-    D2LUA_OV(7348, "D2Game.GAME.Clients.CLIENT_AddUnitToProximitySortedList", ::D2Game::GAME::Clients::d2lua_ov_7348, 2, "vnwnppnp", "D2UnitStrc|int32_t|D2ClientStrc|D2UnitProximityNodeStrc"),
-    D2LUA_OV(7349, "D2Game.GAME.Clients.CLIENT_PopulateVisibilityPacketBuffer", ::D2Game::GAME::Clients::d2lua_ov_7349, 2, "vpp", "D2UnitProximityNodeStrc|D2ClientStrc"),
-    D2LUA_OV(7350, "D2Game.GAME.Clients.GAME_CollectNearbyUnitPositions", ::D2Game::GAME::Clients::d2lua_ov_7350, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7351, "D2Game.GAME.Clients.UpdateSingleClient", ::D2Game::GAME::Clients::d2lua_ov_7351, 2, "vpp", "SGAMEDATA|D2ClientStrc"),
-    D2LUA_OV(7352, "D2Game.GAME.Clients.IsClientInGame", ::D2Game::GAME::Clients::d2lua_ov_7352, 2, "npn", "SGAMEDATA"),
-    D2LUA_OV(7353, "D2Game.GAME.Clients.CLIENT_SetRoom", ::D2Game::GAME::Clients::d2lua_ov_7353, 2, "vpp", "D2ClientStrc|D2RoomStrc"),
-    D2LUA_OV(7354, "D2Game.GAME.Clients.CLIENT_GetRoom", ::D2Game::GAME::Clients::d2lua_ov_7354, 2, "pp", "D2RoomStrc|D2ClientStrc"),
-    D2LUA_OV(7355, "D2Game.GAME.Clients.AttachUnitType", ::D2Game::GAME::Clients::d2lua_ov_7355, 2, "vpp", "D2ClientStrc|uint32_t"),
-    D2LUA_OV(7356, "D2Game.GAME.Clients.GetAct", ::D2Game::GAME::Clients::d2lua_ov_7356, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7357, "D2Game.GAME.Clients.CLIENT_SetAct", ::D2Game::GAME::Clients::d2lua_ov_7357, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7358, "D2Game.GAME.Clients.ClientSetDwSaveTo1", ::D2Game::GAME::Clients::d2lua_ov_7358, 2, "vp", "D2ClientStrc"),
-    D2LUA_OV(7359, "D2Game.GAME.Clients.CLIENT_GetUnk0x1AD", ::D2Game::GAME::Clients::d2lua_ov_7359, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7360, "D2Game.GAME.Clients.CLIENT_SetUnk0x1AD", ::D2Game::GAME::Clients::d2lua_ov_7360, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7361, "D2Game.GAME.Clients.InitUnitForClient", ::D2Game::GAME::Clients::d2lua_ov_7361, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
-    D2LUA_OV(7362, "D2Game.GAME.Clients.RemoveUnitForClient", ::D2Game::GAME::Clients::d2lua_ov_7362, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
-    D2LUA_OV(7363, "D2Game.GAME.Clients.GetClientNo", ::D2Game::GAME::Clients::d2lua_ov_7363, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7364, "D2Game.GAME.Clients.ReturnFFFFFFFF", ::D2Game::GAME::Clients::d2lua_ov_7364, 2, "n", ""),
-    D2LUA_OV(7365, "D2Game.GAME.Clients.ReturnVoid", ::D2Game::GAME::Clients::d2lua_ov_7365, 2, "vpnn", "D2ClientStrc"),
-    D2LUA_OV(7366, "D2Game.GAME.Clients.GetPlayerClassId", ::D2Game::GAME::Clients::d2lua_ov_7366, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7367, "D2Game.GAME.Clients.SetClassOfClient", ::D2Game::GAME::Clients::d2lua_ov_7367, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7368, "D2Game.GAME.Clients.SetFileFlags", ::D2Game::GAME::Clients::d2lua_ov_7368, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7369, "D2Game.GAME.Clients.GetCharacterStatus", ::D2Game::GAME::Clients::d2lua_ov_7369, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7370, "D2Game.GAME.Clients.SetFlagIf", ::D2Game::GAME::Clients::d2lua_ov_7370, 2, "vpnn", "D2ClientStrc"),
-    D2LUA_OV(7371, "D2Game.GAME.Clients.CLIENT_TestFileFlags", ::D2Game::GAME::Clients::d2lua_ov_7371, 2, "npn", "D2ClientStrc"),
-    D2LUA_OV(7372, "D2Game.GAME.Clients.SetClientStatus", ::D2Game::GAME::Clients::d2lua_ov_7372, 2, "vpnn", "D2ClientStrc"),
-    D2LUA_OV(7373, "D2Game.GAME.Clients.CLIENT_SetConnectionState", ::D2Game::GAME::Clients::d2lua_ov_7373, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7374, "D2Game.GAME.Clients.SetGolem", ::D2Game::GAME::Clients::d2lua_ov_7374, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7375, "D2Game.GAME.Clients.CLIENT_GetGolemGUID", ::D2Game::GAME::Clients::d2lua_ov_7375, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7376, "D2Game.GAME.Clients.SetCreateTime", ::D2Game::GAME::Clients::d2lua_ov_7376, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7377, "D2Game.GAME.Clients.GetCreateTime", ::D2Game::GAME::Clients::d2lua_ov_7377, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7378, "D2Game.GAME.Clients.CLIENT_GetGame", ::D2Game::GAME::Clients::d2lua_ov_7378, 2, "pp", "SGAMEDATA|D2ClientStrc"),
-    D2LUA_OV(7379, "D2Game.GAME.Clients.IsUnitNearClient", ::D2Game::GAME::Clients::d2lua_ov_7379, 2, "nwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(7380, "D2Game.GAME.Clients.GetCharName", ::D2Game::GAME::Clients::d2lua_ov_7380, 2, "pp", "char|D2ClientStrc"),
-    D2LUA_OV(7381, "D2Game.GAME.Clients.ARENA_SetClientDead", ::D2Game::GAME::Clients::d2lua_ov_7381, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7382, "D2Game.GAME.Clients.ARENA_IsClientDead", ::D2Game::GAME::Clients::d2lua_ov_7382, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7383, "D2Game.GAME.Clients.CLIENT_GetCharTemplate", ::D2Game::GAME::Clients::d2lua_ov_7383, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7384, "D2Game.GAME.Clients.QSERVER_IsClientAllowedToJoin", ::D2Game::GAME::Clients::d2lua_ov_7384, 2, "nnn", ""),
-    D2LUA_OV(7385, "D2Game.GAME.Clients.SendPongByClientId", ::D2Game::GAME::Clients::d2lua_ov_7385, 2, "vnnnn", ""),
-    D2LUA_OV(7386, "D2Game.GAME.Clients.NET_D2GS_SERVER_GetPlayerNameByClientId", ::D2Game::GAME::Clients::d2lua_ov_7386, 2, "nnp", "char"),
-    D2LUA_OV(7387, "D2Game.GAME.Clients.GetClientId", ::D2Game::GAME::Clients::d2lua_ov_7387, 2, "np", "char"),
-    D2LUA_OV(7388, "D2Game.GAME.Clients.CLIENTS_IsCharacterNameFree", ::D2Game::GAME::Clients::d2lua_ov_7388, 2, "npp", "char|char"),
-    D2LUA_OV(7389, "D2Game.GAME.Clients.CLIENT_AccumulateSaveData", ::D2Game::GAME::Clients::d2lua_ov_7389, 2, "nnpnnnnn", "void"),
-    D2LUA_OV(7390, "D2Game.GAME.Clients.GetSaveGame", ::D2Game::GAME::Clients::d2lua_ov_7390, 2, "pp", "D2SaveFileHeaderStrc|D2ClientStrc"),
-    D2LUA_OV(7391, "D2Game.GAME.Clients.GetSaveGameSize", ::D2Game::GAME::Clients::d2lua_ov_7391, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7392, "D2Game.GAME.Clients.CopySafeBuffer", ::D2Game::GAME::Clients::d2lua_ov_7392, 2, "vppn", "D2ClientStrc|void"),
-    D2LUA_OV(7393, "D2Game.GAME.Clients.DeleteCurrentSave", ::D2Game::GAME::Clients::d2lua_ov_7393, 2, "vp", "D2ClientStrc"),
-    D2LUA_OV(7394, "D2Game.GAME.Clients.CLIENTS_ResetSaveTransferState", ::D2Game::GAME::Clients::d2lua_ov_7394, 2, "vp", "D2ClientStrc"),
-    D2LUA_OV(7395, "D2Game.GAME.Clients.CLIENT_HasSaveData", ::D2Game::GAME::Clients::d2lua_ov_7395, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7396, "D2Game.GAME.Clients.GAMECLIENT_SetFlags0x20", ::D2Game::GAME::Clients::d2lua_ov_7396, 2, "vp", "D2ClientStrc"),
-    D2LUA_OV(7397, "D2Game.GAME.Clients.CLIENT_GetSaveCompleteFlag", ::D2Game::GAME::Clients::d2lua_ov_7397, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7398, "D2Game.GAME.Clients.GetFirstClientOfGame", ::D2Game::GAME::Clients::d2lua_ov_7398, 2, "pp", "D2ClientStrc|SGAMEDATA"),
-    D2LUA_OV(7399, "D2Game.GAME.Clients.GetNext", ::D2Game::GAME::Clients::d2lua_ov_7399, 2, "pp", "D2ClientStrc|D2ClientStrc"),
-    D2LUA_OV(7400, "D2Game.GAME.Clients.SetGotkeyInfo", ::D2Game::GAME::Clients::d2lua_ov_7400, 2, "vpnnnn", "D2ClientStrc"),
-    D2LUA_OV(7401, "D2Game.GAME.Clients.GetHotKey", ::D2Game::GAME::Clients::d2lua_ov_7401, 2, "vpnppp", "D2ClientStrc|int|uint32_t|int"),
-    D2LUA_OV(7402, "D2Game.GAME.Clients.GetGuildFlags", ::D2Game::GAME::Clients::d2lua_ov_7402, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7403, "D2Game.GAME.Clients.SetGuildFlags", ::D2Game::GAME::Clients::d2lua_ov_7403, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7404, "D2Game.GAME.Clients.GetGuildTag", ::D2Game::GAME::Clients::d2lua_ov_7404, 2, "vpp", "D2ClientStrc|char"),
-    D2LUA_OV(7405, "D2Game.GAME.Clients.SetGuildTag", ::D2Game::GAME::Clients::d2lua_ov_7405, 2, "vpp", "D2ClientStrc|char"),
-    D2LUA_OV(7406, "D2Game.GAME.Clients.GetGuildName", ::D2Game::GAME::Clients::d2lua_ov_7406, 2, "vpp", "D2ClientStrc|char"),
-    D2LUA_OV(7407, "D2Game.GAME.Clients.SetGuildName", ::D2Game::GAME::Clients::d2lua_ov_7407, 2, "vpp", "D2ClientStrc|char"),
-    D2LUA_OV(7408, "D2Game.GAME.Clients.GetGuildInfo", ::D2Game::GAME::Clients::d2lua_ov_7408, 2, "vpppp", "D2ClientStrc|uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(7409, "D2Game.GAME.Clients.SetGuildInfo", ::D2Game::GAME::Clients::d2lua_ov_7409, 2, "vpnnn", "D2ClientStrc"),
-    D2LUA_OV(7410, "D2Game.GAME.Clients.SetExperienceLoss", ::D2Game::GAME::Clients::d2lua_ov_7410, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7411, "D2Game.GAME.Clients.GetExperienceLoss", ::D2Game::GAME::Clients::d2lua_ov_7411, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7412, "D2Game.GAME.Clients.HasWeaponSwapped", ::D2Game::GAME::Clients::d2lua_ov_7412, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7413, "D2Game.GAME.Clients.SetWeaponSwap", ::D2Game::GAME::Clients::d2lua_ov_7413, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7414, "D2Game.GAME.Clients.SERVER_PutPacketInQueueList", ::D2Game::GAME::Clients::d2lua_ov_7414, 2, "vpp", "D2ClientStrc|D2PacketListStrc"),
-    D2LUA_OV(7415, "D2Game.GAME.Clients.CLIENT_SetPacketList", ::D2Game::GAME::Clients::d2lua_ov_7415, 2, "vpp", "D2ClientStrc|D2PacketListStrc"),
-    D2LUA_OV(7416, "D2Game.GAME.Clients.CLIENT_ClearDispatchList", ::D2Game::GAME::Clients::d2lua_ov_7416, 2, "pp", "D2PacketListStrc|D2ClientStrc"),
-    D2LUA_OV(7417, "D2Game.GAME.Clients.CLIENT_GetPacketList", ::D2Game::GAME::Clients::d2lua_ov_7417, 2, "pp", "D2PacketListStrc|D2ClientStrc"),
-    D2LUA_OV(7418, "D2Game.GAME.Clients.CLIENT_GetDispatchList", ::D2Game::GAME::Clients::d2lua_ov_7418, 2, "pp", "D2PacketListStrc|D2ClientStrc"),
-    D2LUA_OV(7419, "D2Game.GAME.Clients.GetAccountName", ::D2Game::GAME::Clients::d2lua_ov_7419, 2, "vpp", "D2ClientStrc|char"),
-    D2LUA_OV(7420, "D2Game.GAME.Clients.GetClientContainer", ::D2Game::GAME::Clients::d2lua_ov_7420, 2, "vpp", "D2ClientStrc|uint32_t"),
-    D2LUA_OV(7421, "D2Game.GAME.Clients.GetRealm", ::D2Game::GAME::Clients::d2lua_ov_7421, 2, "vpp", "D2ClientStrc|uint32_t"),
-    D2LUA_OV(7422, "D2Game.GAME.Clients.SetRealm", ::D2Game::GAME::Clients::d2lua_ov_7422, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7423, "D2Game.GAME.Clients.CLIENT_GetPlayerBasicsData", ::D2Game::GAME::Clients::d2lua_ov_7423, 2, "pp", "D2PlayerBasicsData|D2ClientStrc"),
-    D2LUA_OV(7424, "D2Game.GAME.Clients.RecordSyncWarpTimestamp", ::D2Game::GAME::Clients::d2lua_ov_7424, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7425, "D2Game.GAME.Clients.CheckSyncWarpRateExceeded", ::D2Game::GAME::Clients::d2lua_ov_7425, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7426, "D2Game.GAME.Clients.CLIENT_GetLangId", ::D2Game::GAME::Clients::d2lua_ov_7426, 2, "np", "D2ClientStrc"),
-    D2LUA_OV(7427, "D2Game.GAME.Clients.CLIENT_PlacePlayerInRoom", ::D2Game::GAME::Clients::d2lua_ov_7427, 2, "vpwppnn", "D2ClientStrc|D2UnitStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(7428, "D2Game.GAME.Clients.CLIENT_LoadCharacterAndSendGameData", ::D2Game::GAME::Clients::d2lua_ov_7428, 2, "nppnpnn", "D2ClientStrc|SGAMEDATA|D2RoomStrc"),
-    D2LUA_OV(7429, "D2Game.GAME.Clients.CreateClient", ::D2Game::GAME::Clients::d2lua_ov_7429, 2, "ppnnppnnnn", "D2ClientStrc|SGAMEDATA|char|char"),
-    D2LUA_OV(7430, "D2Game.GAME.Clients.CLIENTS_FillCharacterPreviewInfo", ::D2Game::GAME::Clients::d2lua_ov_7430, 2, "vpp", "D2ClientStrc|uint8_t"),
-    D2LUA_OV(7431, "D2Game.GAME.Clients.CleanUpClient", ::D2Game::GAME::Clients::d2lua_ov_7431, 2, "vpnn", "SGAMEDATA"),
-    D2LUA_OV(7432, "D2Game.GAME.Clients.CLIENT_GetAttachedUnit", ::D2Game::GAME::Clients::d2lua_ov_7432, 2, "wpp", "D2UnitStrc|SGAMEDATA|D2ClientStrc"),
-    D2LUA_OV(7433, "D2Game.GAME.Clients.UnusedClientJoinGame", ::D2Game::GAME::Clients::d2lua_ov_7433, 2, "vpn", "D2ClientStrc"),
-    D2LUA_OV(7434, "D2Game.GAME.Clients.UnusedClientJoinGame2", ::D2Game::GAME::Clients::d2lua_ov_7434, 2, "vppn", "SGAMEDATA|D2ClientStrc"),
-    D2LUA_OV(7435, "D2Game.GAME.Clients.CLIENT_SendRoomUnitUpdates", ::D2Game::GAME::Clients::d2lua_ov_7435, 2, "vpp", "D2RoomStrc|D2ClientStrc"),
-    D2LUA_OV(7436, "D2Game.GAME.Clients.UnusedUpdateFunctionForUnits", ::D2Game::GAME::Clients::d2lua_ov_7436, 2, "vpp", "D2RoomStrc|D2ClientStrc"),
-    D2LUA_OV(7437, "D2Game.GAME.Clients.FreePendingDrlgDeletes", ::D2Game::GAME::Clients::d2lua_ov_7437, 2, "vp", "SGAMEDATA"),
-    D2LUA_OV(7438, "D2Game.GAME.Clients.MovementUpdateForClient", ::D2Game::GAME::Clients::d2lua_ov_7438, 2, "vppw", "SGAMEDATA|D2RoomStrc|D2UnitStrc"),
-    D2LUA_OV(7439, "D2Game.GAME.Clients.CLIENT_BroadcastMovementToAdjacentRooms", ::D2Game::GAME::Clients::d2lua_ov_7439, 2, "vppw", "SGAMEDATA|D2RoomStrc|D2UnitStrc"),
-    D2LUA_OV(7440, "D2Game.GAME.Clients.ReturnVoid_Unref_0053c740", ::D2Game::GAME::Clients::d2lua_ov_7440, 2, "vn", ""),
+    D2LUA_OV(7335, "D2Game.GAME.Clients.QServerClearAll", ::D2Game::GAME::Clients::d2lua_ov_7335, 2, "v", ""),
+    D2LUA_OV(7336, "D2Game.GAME.Clients.DeleteCriticalSections", ::D2Game::GAME::Clients::d2lua_ov_7336, 2, "v", ""),
+    D2LUA_OV(7337, "D2Game.GAME.Clients.GetClientByToken", ::D2Game::GAME::Clients::d2lua_ov_7337, 2, "pn", "D2ClientStrc"),
+    D2LUA_OV(7338, "D2Game.GAME.Clients.LeaveCriticalSection_ClientById", ::D2Game::GAME::Clients::d2lua_ov_7338, 2, "v", ""),
+    D2LUA_OV(7339, "D2Game.GAME.Clients.SERVER_GetClientFromGmeByClientId", ::D2Game::GAME::Clients::d2lua_ov_7339, 2, "ppn", "D2ClientStrc|SGAMEDATA"),
+    D2LUA_OV(7340, "D2Game.GAME.Clients.CLIENTS_GetControlUnit", ::D2Game::GAME::Clients::d2lua_ov_7340, 2, "wpn", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(7341, "D2Game.GAME.Clients.SERVER_LinkServerPlayerUnitToClient", ::D2Game::GAME::Clients::d2lua_ov_7341, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
+    D2LUA_OV(7342, "D2Game.GAME.Clients.CLIENT_SendHandshakePacket0x0B", ::D2Game::GAME::Clients::d2lua_ov_7342, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
+    D2LUA_OV(7343, "D2Game.GAME.Clients.SetCientFlag0x01", ::D2Game::GAME::Clients::d2lua_ov_7343, 2, "vp", "D2ClientStrc"),
+    D2LUA_OV(7344, "D2Game.GAME.Clients.SetGameDataHook", ::D2Game::GAME::Clients::d2lua_ov_7344, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(7345, "D2Game.GAME.Clients.AppearenceItems", ::D2Game::GAME::Clients::d2lua_ov_7345, 2, "vpwpn", "D2ClientStrc|D2UnitStrc|uint32_t"),
+    D2LUA_OV(7346, "D2Game.GAME.Clients.AppearenceItems2", ::D2Game::GAME::Clients::d2lua_ov_7346, 2, "vpwpn", "D2ClientStrc|D2UnitStrc|uint32_t"),
+    D2LUA_OV(7347, "D2Game.GAME.Clients.Unreferenced_00537ab0", ::D2Game::GAME::Clients::d2lua_ov_7347, 2, "vpp", "D2RoomStrc|D2RoomStrc"),
+    D2LUA_OV(7348, "D2Game.GAME.Clients.FreeClientList", ::D2Game::GAME::Clients::d2lua_ov_7348, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(7349, "D2Game.GAME.Clients.CLIENT_UpdatePortalFlags", ::D2Game::GAME::Clients::d2lua_ov_7349, 2, "vp", "D2ClientStrc"),
+    D2LUA_OV(7350, "D2Game.GAME.Clients.GAME_OnClientRoomChange", ::D2Game::GAME::Clients::d2lua_ov_7350, 2, "vpp", "D2RoomStrc|D2ClientStrc"),
+    D2LUA_OV(7351, "D2Game.GAME.Clients.CLIENT_AddUnitToProximitySortedList", ::D2Game::GAME::Clients::d2lua_ov_7351, 2, "vnwnppnp", "D2UnitStrc|int32_t|D2ClientStrc|D2UnitProximityNodeStrc"),
+    D2LUA_OV(7352, "D2Game.GAME.Clients.CLIENT_PopulateVisibilityPacketBuffer", ::D2Game::GAME::Clients::d2lua_ov_7352, 2, "vpp", "D2UnitProximityNodeStrc|D2ClientStrc"),
+    D2LUA_OV(7353, "D2Game.GAME.Clients.GAME_CollectNearbyUnitPositions", ::D2Game::GAME::Clients::d2lua_ov_7353, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7354, "D2Game.GAME.Clients.UpdateSingleClient", ::D2Game::GAME::Clients::d2lua_ov_7354, 2, "vpp", "SGAMEDATA|D2ClientStrc"),
+    D2LUA_OV(7355, "D2Game.GAME.Clients.IsClientInGame", ::D2Game::GAME::Clients::d2lua_ov_7355, 2, "npn", "SGAMEDATA"),
+    D2LUA_OV(7356, "D2Game.GAME.Clients.CLIENT_SetRoom", ::D2Game::GAME::Clients::d2lua_ov_7356, 2, "vpp", "D2ClientStrc|D2RoomStrc"),
+    D2LUA_OV(7357, "D2Game.GAME.Clients.CLIENT_GetRoom", ::D2Game::GAME::Clients::d2lua_ov_7357, 2, "pp", "D2RoomStrc|D2ClientStrc"),
+    D2LUA_OV(7358, "D2Game.GAME.Clients.AttachUnitType", ::D2Game::GAME::Clients::d2lua_ov_7358, 2, "vpp", "D2ClientStrc|uint32_t"),
+    D2LUA_OV(7359, "D2Game.GAME.Clients.GetAct", ::D2Game::GAME::Clients::d2lua_ov_7359, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7360, "D2Game.GAME.Clients.CLIENT_SetAct", ::D2Game::GAME::Clients::d2lua_ov_7360, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7361, "D2Game.GAME.Clients.ClientSetDwSaveTo1", ::D2Game::GAME::Clients::d2lua_ov_7361, 2, "vp", "D2ClientStrc"),
+    D2LUA_OV(7362, "D2Game.GAME.Clients.CLIENT_GetUnk0x1AD", ::D2Game::GAME::Clients::d2lua_ov_7362, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7363, "D2Game.GAME.Clients.CLIENT_SetUnk0x1AD", ::D2Game::GAME::Clients::d2lua_ov_7363, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7364, "D2Game.GAME.Clients.InitUnitForClient", ::D2Game::GAME::Clients::d2lua_ov_7364, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
+    D2LUA_OV(7365, "D2Game.GAME.Clients.RemoveUnitForClient", ::D2Game::GAME::Clients::d2lua_ov_7365, 2, "vpw", "D2ClientStrc|D2UnitStrc"),
+    D2LUA_OV(7366, "D2Game.GAME.Clients.GetClientNo", ::D2Game::GAME::Clients::d2lua_ov_7366, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7367, "D2Game.GAME.Clients.ReturnFFFFFFFF", ::D2Game::GAME::Clients::d2lua_ov_7367, 2, "n", ""),
+    D2LUA_OV(7368, "D2Game.GAME.Clients.ReturnVoid", ::D2Game::GAME::Clients::d2lua_ov_7368, 2, "vpnn", "D2ClientStrc"),
+    D2LUA_OV(7369, "D2Game.GAME.Clients.GetPlayerClassId", ::D2Game::GAME::Clients::d2lua_ov_7369, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7370, "D2Game.GAME.Clients.SetClassOfClient", ::D2Game::GAME::Clients::d2lua_ov_7370, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7371, "D2Game.GAME.Clients.SetFileFlags", ::D2Game::GAME::Clients::d2lua_ov_7371, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7372, "D2Game.GAME.Clients.GetCharacterStatus", ::D2Game::GAME::Clients::d2lua_ov_7372, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7373, "D2Game.GAME.Clients.SetFlagIf", ::D2Game::GAME::Clients::d2lua_ov_7373, 2, "vpnn", "D2ClientStrc"),
+    D2LUA_OV(7374, "D2Game.GAME.Clients.CLIENT_TestFileFlags", ::D2Game::GAME::Clients::d2lua_ov_7374, 2, "npn", "D2ClientStrc"),
+    D2LUA_OV(7375, "D2Game.GAME.Clients.SetClientStatus", ::D2Game::GAME::Clients::d2lua_ov_7375, 2, "vpnn", "D2ClientStrc"),
+    D2LUA_OV(7376, "D2Game.GAME.Clients.CLIENT_SetConnectionState", ::D2Game::GAME::Clients::d2lua_ov_7376, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7377, "D2Game.GAME.Clients.SetGolem", ::D2Game::GAME::Clients::d2lua_ov_7377, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7378, "D2Game.GAME.Clients.CLIENT_GetGolemGUID", ::D2Game::GAME::Clients::d2lua_ov_7378, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7379, "D2Game.GAME.Clients.SetCreateTime", ::D2Game::GAME::Clients::d2lua_ov_7379, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7380, "D2Game.GAME.Clients.GetCreateTime", ::D2Game::GAME::Clients::d2lua_ov_7380, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7381, "D2Game.GAME.Clients.CLIENT_GetGame", ::D2Game::GAME::Clients::d2lua_ov_7381, 2, "pp", "SGAMEDATA|D2ClientStrc"),
+    D2LUA_OV(7382, "D2Game.GAME.Clients.IsUnitNearClient", ::D2Game::GAME::Clients::d2lua_ov_7382, 2, "nwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(7383, "D2Game.GAME.Clients.GetCharName", ::D2Game::GAME::Clients::d2lua_ov_7383, 2, "pp", "char|D2ClientStrc"),
+    D2LUA_OV(7384, "D2Game.GAME.Clients.ARENA_SetClientDead", ::D2Game::GAME::Clients::d2lua_ov_7384, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7385, "D2Game.GAME.Clients.ARENA_IsClientDead", ::D2Game::GAME::Clients::d2lua_ov_7385, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7386, "D2Game.GAME.Clients.CLIENT_GetCharTemplate", ::D2Game::GAME::Clients::d2lua_ov_7386, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7387, "D2Game.GAME.Clients.QSERVER_IsClientAllowedToJoin", ::D2Game::GAME::Clients::d2lua_ov_7387, 2, "nnn", ""),
+    D2LUA_OV(7388, "D2Game.GAME.Clients.SendPongByClientId", ::D2Game::GAME::Clients::d2lua_ov_7388, 2, "vnnnn", ""),
+    D2LUA_OV(7389, "D2Game.GAME.Clients.NET_D2GS_SERVER_GetPlayerNameByClientId", ::D2Game::GAME::Clients::d2lua_ov_7389, 2, "nnp", "char"),
+    D2LUA_OV(7390, "D2Game.GAME.Clients.GetClientId", ::D2Game::GAME::Clients::d2lua_ov_7390, 2, "np", "char"),
+    D2LUA_OV(7391, "D2Game.GAME.Clients.CLIENTS_IsCharacterNameFree", ::D2Game::GAME::Clients::d2lua_ov_7391, 2, "npp", "char|char"),
+    D2LUA_OV(7392, "D2Game.GAME.Clients.CLIENT_AccumulateSaveData", ::D2Game::GAME::Clients::d2lua_ov_7392, 2, "nnpnnnnn", "void"),
+    D2LUA_OV(7393, "D2Game.GAME.Clients.GetSaveGame", ::D2Game::GAME::Clients::d2lua_ov_7393, 2, "pp", "D2SaveFileHeaderStrc|D2ClientStrc"),
+    D2LUA_OV(7394, "D2Game.GAME.Clients.GetSaveGameSize", ::D2Game::GAME::Clients::d2lua_ov_7394, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7395, "D2Game.GAME.Clients.CopySafeBuffer", ::D2Game::GAME::Clients::d2lua_ov_7395, 2, "vppn", "D2ClientStrc|void"),
+    D2LUA_OV(7396, "D2Game.GAME.Clients.DeleteCurrentSave", ::D2Game::GAME::Clients::d2lua_ov_7396, 2, "vp", "D2ClientStrc"),
+    D2LUA_OV(7397, "D2Game.GAME.Clients.CLIENTS_ResetSaveTransferState", ::D2Game::GAME::Clients::d2lua_ov_7397, 2, "vp", "D2ClientStrc"),
+    D2LUA_OV(7398, "D2Game.GAME.Clients.CLIENT_HasSaveData", ::D2Game::GAME::Clients::d2lua_ov_7398, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7399, "D2Game.GAME.Clients.GAMECLIENT_SetFlags0x20", ::D2Game::GAME::Clients::d2lua_ov_7399, 2, "vp", "D2ClientStrc"),
+    D2LUA_OV(7400, "D2Game.GAME.Clients.CLIENT_GetSaveCompleteFlag", ::D2Game::GAME::Clients::d2lua_ov_7400, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7401, "D2Game.GAME.Clients.GetFirstClientOfGame", ::D2Game::GAME::Clients::d2lua_ov_7401, 2, "pp", "D2ClientStrc|SGAMEDATA"),
+    D2LUA_OV(7402, "D2Game.GAME.Clients.GetNext", ::D2Game::GAME::Clients::d2lua_ov_7402, 2, "pp", "D2ClientStrc|D2ClientStrc"),
+    D2LUA_OV(7403, "D2Game.GAME.Clients.SetGotkeyInfo", ::D2Game::GAME::Clients::d2lua_ov_7403, 2, "vpnnnn", "D2ClientStrc"),
+    D2LUA_OV(7404, "D2Game.GAME.Clients.GetHotKey", ::D2Game::GAME::Clients::d2lua_ov_7404, 2, "vpnppp", "D2ClientStrc|int|uint32_t|int"),
+    D2LUA_OV(7405, "D2Game.GAME.Clients.GetGuildFlags", ::D2Game::GAME::Clients::d2lua_ov_7405, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7406, "D2Game.GAME.Clients.SetGuildFlags", ::D2Game::GAME::Clients::d2lua_ov_7406, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7407, "D2Game.GAME.Clients.GetGuildTag", ::D2Game::GAME::Clients::d2lua_ov_7407, 2, "vpp", "D2ClientStrc|char"),
+    D2LUA_OV(7408, "D2Game.GAME.Clients.SetGuildTag", ::D2Game::GAME::Clients::d2lua_ov_7408, 2, "vpp", "D2ClientStrc|char"),
+    D2LUA_OV(7409, "D2Game.GAME.Clients.GetGuildName", ::D2Game::GAME::Clients::d2lua_ov_7409, 2, "vpp", "D2ClientStrc|char"),
+    D2LUA_OV(7410, "D2Game.GAME.Clients.SetGuildName", ::D2Game::GAME::Clients::d2lua_ov_7410, 2, "vpp", "D2ClientStrc|char"),
+    D2LUA_OV(7411, "D2Game.GAME.Clients.GetGuildInfo", ::D2Game::GAME::Clients::d2lua_ov_7411, 2, "vpppp", "D2ClientStrc|uint8_t|uint8_t|uint8_t"),
+    D2LUA_OV(7412, "D2Game.GAME.Clients.SetGuildInfo", ::D2Game::GAME::Clients::d2lua_ov_7412, 2, "vpnnn", "D2ClientStrc"),
+    D2LUA_OV(7413, "D2Game.GAME.Clients.SetExperienceLoss", ::D2Game::GAME::Clients::d2lua_ov_7413, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7414, "D2Game.GAME.Clients.GetExperienceLoss", ::D2Game::GAME::Clients::d2lua_ov_7414, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7415, "D2Game.GAME.Clients.HasWeaponSwapped", ::D2Game::GAME::Clients::d2lua_ov_7415, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7416, "D2Game.GAME.Clients.SetWeaponSwap", ::D2Game::GAME::Clients::d2lua_ov_7416, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7417, "D2Game.GAME.Clients.SERVER_PutPacketInQueueList", ::D2Game::GAME::Clients::d2lua_ov_7417, 2, "vpp", "D2ClientStrc|D2PacketListStrc"),
+    D2LUA_OV(7418, "D2Game.GAME.Clients.CLIENT_SetPacketList", ::D2Game::GAME::Clients::d2lua_ov_7418, 2, "vpp", "D2ClientStrc|D2PacketListStrc"),
+    D2LUA_OV(7419, "D2Game.GAME.Clients.CLIENT_ClearDispatchList", ::D2Game::GAME::Clients::d2lua_ov_7419, 2, "pp", "D2PacketListStrc|D2ClientStrc"),
+    D2LUA_OV(7420, "D2Game.GAME.Clients.CLIENT_GetPacketList", ::D2Game::GAME::Clients::d2lua_ov_7420, 2, "pp", "D2PacketListStrc|D2ClientStrc"),
+    D2LUA_OV(7421, "D2Game.GAME.Clients.CLIENT_GetDispatchList", ::D2Game::GAME::Clients::d2lua_ov_7421, 2, "pp", "D2PacketListStrc|D2ClientStrc"),
+    D2LUA_OV(7422, "D2Game.GAME.Clients.GetAccountName", ::D2Game::GAME::Clients::d2lua_ov_7422, 2, "vpp", "D2ClientStrc|char"),
+    D2LUA_OV(7423, "D2Game.GAME.Clients.GetClientContainer", ::D2Game::GAME::Clients::d2lua_ov_7423, 2, "vpp", "D2ClientStrc|uint32_t"),
+    D2LUA_OV(7424, "D2Game.GAME.Clients.GetRealm", ::D2Game::GAME::Clients::d2lua_ov_7424, 2, "vpp", "D2ClientStrc|uint32_t"),
+    D2LUA_OV(7425, "D2Game.GAME.Clients.SetRealm", ::D2Game::GAME::Clients::d2lua_ov_7425, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7426, "D2Game.GAME.Clients.CLIENT_GetPlayerBasicsData", ::D2Game::GAME::Clients::d2lua_ov_7426, 2, "pp", "D2PlayerBasicsData|D2ClientStrc"),
+    D2LUA_OV(7427, "D2Game.GAME.Clients.RecordSyncWarpTimestamp", ::D2Game::GAME::Clients::d2lua_ov_7427, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7428, "D2Game.GAME.Clients.CheckSyncWarpRateExceeded", ::D2Game::GAME::Clients::d2lua_ov_7428, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7429, "D2Game.GAME.Clients.CLIENT_GetLangId", ::D2Game::GAME::Clients::d2lua_ov_7429, 2, "np", "D2ClientStrc"),
+    D2LUA_OV(7430, "D2Game.GAME.Clients.CLIENT_PlacePlayerInRoom", ::D2Game::GAME::Clients::d2lua_ov_7430, 2, "vpwppnn", "D2ClientStrc|D2UnitStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(7431, "D2Game.GAME.Clients.CLIENT_LoadCharacterAndSendGameData", ::D2Game::GAME::Clients::d2lua_ov_7431, 2, "nppnpnn", "D2ClientStrc|SGAMEDATA|D2RoomStrc"),
+    D2LUA_OV(7432, "D2Game.GAME.Clients.CreateClient", ::D2Game::GAME::Clients::d2lua_ov_7432, 2, "ppnnppnnnn", "D2ClientStrc|SGAMEDATA|char|char"),
+    D2LUA_OV(7433, "D2Game.GAME.Clients.CLIENTS_FillCharacterPreviewInfo", ::D2Game::GAME::Clients::d2lua_ov_7433, 2, "vpp", "D2ClientStrc|uint8_t"),
+    D2LUA_OV(7434, "D2Game.GAME.Clients.CleanUpClient", ::D2Game::GAME::Clients::d2lua_ov_7434, 2, "vpnn", "SGAMEDATA"),
+    D2LUA_OV(7435, "D2Game.GAME.Clients.CLIENT_GetAttachedUnit", ::D2Game::GAME::Clients::d2lua_ov_7435, 2, "wpp", "D2UnitStrc|SGAMEDATA|D2ClientStrc"),
+    D2LUA_OV(7436, "D2Game.GAME.Clients.UnusedClientJoinGame", ::D2Game::GAME::Clients::d2lua_ov_7436, 2, "vpn", "D2ClientStrc"),
+    D2LUA_OV(7437, "D2Game.GAME.Clients.UnusedClientJoinGame2", ::D2Game::GAME::Clients::d2lua_ov_7437, 2, "vppn", "SGAMEDATA|D2ClientStrc"),
+    D2LUA_OV(7438, "D2Game.GAME.Clients.CLIENT_SendRoomUnitUpdates", ::D2Game::GAME::Clients::d2lua_ov_7438, 2, "vpp", "D2RoomStrc|D2ClientStrc"),
+    D2LUA_OV(7439, "D2Game.GAME.Clients.UnusedUpdateFunctionForUnits", ::D2Game::GAME::Clients::d2lua_ov_7439, 2, "vpp", "D2RoomStrc|D2ClientStrc"),
+    D2LUA_OV(7440, "D2Game.GAME.Clients.FreePendingDrlgDeletes", ::D2Game::GAME::Clients::d2lua_ov_7440, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(7441, "D2Game.GAME.Clients.MovementUpdateForClient", ::D2Game::GAME::Clients::d2lua_ov_7441, 2, "vppw", "SGAMEDATA|D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(7442, "D2Game.GAME.Clients.CLIENT_BroadcastMovementToAdjacentRooms", ::D2Game::GAME::Clients::d2lua_ov_7442, 2, "vppw", "SGAMEDATA|D2RoomStrc|D2UnitStrc"),
+    D2LUA_OV(7443, "D2Game.GAME.Clients.ReturnVoid_Unref_0053c740", ::D2Game::GAME::Clients::d2lua_ov_7443, 2, "vn", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Game_Clients = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

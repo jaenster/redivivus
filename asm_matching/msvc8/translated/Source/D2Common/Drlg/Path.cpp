@@ -822,6 +822,13 @@ D2DrlgPathNodeStrc * __stdcall DRLGPATH_FindNodeInClosedList(D2DrlgPathSearchCtx
     return nullptr;
 }
 
+// Links the node into its bucket of the closed list hash table.
+static inline void DRLGPATH_AddNodeToClosedListInline(D2DrlgPathSearchCtxStrc * pSearchCtx, D2DrlgPathNodeStrc * pNode) {
+    uint32_t nHashIdx = gnPathNodeMax[(uint8_t)pNode->tPoint.nY & 0x7f] + gnPathSearchMax[(uint8_t)pNode->tPoint.nX & 0x7f] & 0x7f;
+    pNode->pHashNext = pSearchCtx->apClosedBuckets[nHashIdx];
+    pSearchCtx->apClosedBuckets[nHashIdx] = pNode;
+}
+
 // Inserts a node into the open list hash table and the sorted priority linked list. Nodes are sorted by their f-cost (ascending) for efficient best-first retrieval.
 static void DRLGPATH_InsertNodeSorted(D2DrlgPathSearchCtxStrc * pSearchCtx, D2DrlgPathNodeStrc * pNode) {
     D2DrlgPathNodeStrc* pSortedNode = (D2DrlgPathNodeStrc*)pSearchCtx->pSortedHead;
@@ -870,9 +877,7 @@ static int32_t * DRLGPATH_PopBestNodeFromOpenList(D2DrlgPathSearchCtxStrc * nOpe
     }
 
     pNode->pHashNext = 0;
-    nHashIdx = gnPathNodeMax[(uint8_t)pNode->tPoint.nY & 0x7f] + gnPathSearchMax[(uint8_t)pNode->tPoint.nX & 0x7f] & 0x7f;
-    pNode->pHashNext = nOpenListBase->apClosedBuckets[nHashIdx];
-    nOpenListBase->apClosedBuckets[nHashIdx] = pNode;
+    DRLGPATH_AddNodeToClosedListInline(nOpenListBase, pNode);
     return (int32_t*)pNode;
 }
 
@@ -1282,5 +1287,7 @@ int32_t __fastcall PATH_FindPathAStarLocalPool(D2PathTypeArg * pPathTypeArg) {
 
     return 0;
 }
+
+static void * keep_0067aea0 = (0 ? (DRLGPATH_AddNodeToClosedListInline(*(D2DrlgPathSearchCtxStrc * *)0, *(D2DrlgPathNodeStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::Path

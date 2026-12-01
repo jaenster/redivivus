@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13272 = &FOG_CreateDataArray; }
-namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13273 = &FreeWeatherPointer; }
-namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13274 = &FOG_InitDataArray; }
-namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13275 = &FOG_GetMissileField; }
-namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13276 = &FOG_GetDataArrayEntry; }
-namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13277 = &FOG_GetDataArrayEntryOrHalt; }
-namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13278 = &FOG_CloseDataArray; }
-namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13279 = &FOG_ArrayFreeAtIndex; }
-namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13280 = &FOG_FillArrayWithRandomInts; }
+namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13275 = &FOG_CreateDataArray; }
+namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13276 = &FreeWeatherPointer; }
+namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13277 = &FOG_InitDataArray; }
+namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13278 = &FOG_GetMissileField; }
+namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13279 = &FOG_GetDataArrayEntry; }
+namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13280 = &FOG_GetDataArrayEntryOrHalt; }
+namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13281 = &FOG_CloseDataArray; }
+namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13282 = &FOG_ArrayFreeAtIndex; }
+namespace Fog::Src::DataArrays { constexpr auto d2lua_ov_13283 = &FOG_FillArrayWithRandomInts; }
 
-D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_CreateDataArray", ::Fog::Src::DataArrays::d2lua_ov_13272, "ppnn");
-D2LUA_OV_CHECK("Fog.Src.DataArrays.FreeWeatherPointer", ::Fog::Src::DataArrays::d2lua_ov_13273, "vp");
-D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_InitDataArray", ::Fog::Src::DataArrays::d2lua_ov_13274, "vp");
-D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_GetMissileField", ::Fog::Src::DataArrays::d2lua_ov_13275, "np");
-D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_GetDataArrayEntry", ::Fog::Src::DataArrays::d2lua_ov_13276, "ppn");
-D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_GetDataArrayEntryOrHalt", ::Fog::Src::DataArrays::d2lua_ov_13277, "ppn");
-D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_CloseDataArray", ::Fog::Src::DataArrays::d2lua_ov_13278, "vp");
-D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_ArrayFreeAtIndex", ::Fog::Src::DataArrays::d2lua_ov_13279, "vpn");
-D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_FillArrayWithRandomInts", ::Fog::Src::DataArrays::d2lua_ov_13280, "vnpnnnn");
+D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_CreateDataArray", ::Fog::Src::DataArrays::d2lua_ov_13275, "ppnn");
+D2LUA_OV_CHECK("Fog.Src.DataArrays.FreeWeatherPointer", ::Fog::Src::DataArrays::d2lua_ov_13276, "vp");
+D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_InitDataArray", ::Fog::Src::DataArrays::d2lua_ov_13277, "vp");
+D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_GetMissileField", ::Fog::Src::DataArrays::d2lua_ov_13278, "np");
+D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_GetDataArrayEntry", ::Fog::Src::DataArrays::d2lua_ov_13279, "ppn");
+D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_GetDataArrayEntryOrHalt", ::Fog::Src::DataArrays::d2lua_ov_13280, "ppn");
+D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_CloseDataArray", ::Fog::Src::DataArrays::d2lua_ov_13281, "vp");
+D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_ArrayFreeAtIndex", ::Fog::Src::DataArrays::d2lua_ov_13282, "vpn");
+D2LUA_OV_CHECK("Fog.Src.DataArrays.FOG_FillArrayWithRandomInts", ::Fog::Src::DataArrays::d2lua_ov_13283, "vnpnnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13272, "Fog.Src.DataArrays.FOG_CreateDataArray", ::Fog::Src::DataArrays::d2lua_ov_13272, 6, "ppnn", "D2DataArrayStrc|char"),
-    D2LUA_OV(13273, "Fog.Src.DataArrays.FreeWeatherPointer", ::Fog::Src::DataArrays::d2lua_ov_13273, 6, "vp", "void"),
-    D2LUA_OV(13274, "Fog.Src.DataArrays.FOG_InitDataArray", ::Fog::Src::DataArrays::d2lua_ov_13274, 6, "vp", "D2DataArrayStrc"),
-    D2LUA_OV(13275, "Fog.Src.DataArrays.FOG_GetMissileField", ::Fog::Src::DataArrays::d2lua_ov_13275, 6, "np", "D2DataArrayStrc"),
-    D2LUA_OV(13276, "Fog.Src.DataArrays.FOG_GetDataArrayEntry", ::Fog::Src::DataArrays::d2lua_ov_13276, 6, "ppn", "short|D2DataArrayStrc"),
-    D2LUA_OV(13277, "Fog.Src.DataArrays.FOG_GetDataArrayEntryOrHalt", ::Fog::Src::DataArrays::d2lua_ov_13277, 6, "ppn", "short|D2DataArrayStrc"),
-    D2LUA_OV(13278, "Fog.Src.DataArrays.FOG_CloseDataArray", ::Fog::Src::DataArrays::d2lua_ov_13278, 6, "vp", "D2DataArrayStrc"),
-    D2LUA_OV(13279, "Fog.Src.DataArrays.FOG_ArrayFreeAtIndex", ::Fog::Src::DataArrays::d2lua_ov_13279, 6, "vpn", "D2DataArrayStrc"),
-    D2LUA_OV(13280, "Fog.Src.DataArrays.FOG_FillArrayWithRandomInts", ::Fog::Src::DataArrays::d2lua_ov_13280, 6, "vnpnnnn", "uint32_t"),
+    D2LUA_OV(13275, "Fog.Src.DataArrays.FOG_CreateDataArray", ::Fog::Src::DataArrays::d2lua_ov_13275, 6, "ppnn", "D2DataArrayStrc|char"),
+    D2LUA_OV(13276, "Fog.Src.DataArrays.FreeWeatherPointer", ::Fog::Src::DataArrays::d2lua_ov_13276, 6, "vp", "void"),
+    D2LUA_OV(13277, "Fog.Src.DataArrays.FOG_InitDataArray", ::Fog::Src::DataArrays::d2lua_ov_13277, 6, "vp", "D2DataArrayStrc"),
+    D2LUA_OV(13278, "Fog.Src.DataArrays.FOG_GetMissileField", ::Fog::Src::DataArrays::d2lua_ov_13278, 6, "np", "D2DataArrayStrc"),
+    D2LUA_OV(13279, "Fog.Src.DataArrays.FOG_GetDataArrayEntry", ::Fog::Src::DataArrays::d2lua_ov_13279, 6, "ppn", "short|D2DataArrayStrc"),
+    D2LUA_OV(13280, "Fog.Src.DataArrays.FOG_GetDataArrayEntryOrHalt", ::Fog::Src::DataArrays::d2lua_ov_13280, 6, "ppn", "short|D2DataArrayStrc"),
+    D2LUA_OV(13281, "Fog.Src.DataArrays.FOG_CloseDataArray", ::Fog::Src::DataArrays::d2lua_ov_13281, 6, "vp", "D2DataArrayStrc"),
+    D2LUA_OV(13282, "Fog.Src.DataArrays.FOG_ArrayFreeAtIndex", ::Fog::Src::DataArrays::d2lua_ov_13282, 6, "vpn", "D2DataArrayStrc"),
+    D2LUA_OV(13283, "Fog.Src.DataArrays.FOG_FillArrayWithRandomInts", ::Fog::Src::DataArrays::d2lua_ov_13283, 6, "vnpnnnn", "uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Src_DataArrays = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

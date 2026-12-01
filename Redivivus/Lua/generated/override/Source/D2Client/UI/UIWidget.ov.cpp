@@ -10,7 +10,7 @@ D2LUA_OV_CHECK("D2Client.UI.Constructor", ::D2Client::UI::d2lua_ov_3420, "pp");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3420, "D2Client.UI.Constructor", ::D2Client::UI::d2lua_ov_3420, 4, "pp", "UIWidget|UIWidget"),
-    D2LUA_OV_REFUSED(14573, "D2Client.UIWidgetBase.Destructor", nullptr, 4, "vp", 9),
+    D2LUA_OV_REFUSED(14576, "D2Client.UIWidgetBase.Destructor", nullptr, 4, "vp", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_UIWidget = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

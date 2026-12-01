@@ -122,6 +122,21 @@ static int32_t CUBE_TokenizeAndParseInt(char * * ppszText, char * szText) {
     return nParsedValue;
 }
 
+// Skips a leading quote and cuts the field at every other quote; returns the unquoted field.
+static inline char * CUBE_StripQuotesInline(char * szText) {
+    if (*szText == '"') {
+      ++szText;
+    }
+
+    for (char* pszCursor = szText; *pszCursor; ++pszCursor) {
+      if (*pszCursor == '"') {
+        *pszCursor = '\0';
+      }
+    }
+
+    return szText;
+}
+
 static inline uint32_t CUBE_StringToCode(char * szText) {
     uint32_t dwCode;
     CUBE_PadItemCodeString(szText, (char*)&dwCode);
@@ -166,15 +181,7 @@ static BOOL __stdcall CUBE_ParseInputItem(char * pszField, D2CubeInputStrc * pIn
     // Static local variables (originally global data)
     static int gaCubeRecipeItemTypeFlags_8 = 0x796e61; D2_STATIC_GUARD(gaCubeRecipeItemTypeFlags_8, "D2Common::Txt::Cube::CUBE_ParseInputItem::gaCubeRecipeItemTypeFlags_8");
 
-    if (*pszField == '\"') {
-      ++pszField;
-    }
-
-    for (char* pszCursor = pszField; *pszCursor; ++pszCursor) {
-      if (*pszCursor == '\"') {
-        *pszCursor = '\0';
-      }
-    }
+    pszField = CUBE_StripQuotesInline(pszField);
 
     if (!*pszField) {
       return TRUE;
@@ -379,16 +386,7 @@ static D2_FORCEINLINE BOOL CUBE_SetOutputItemBySpecialName(D2CubeOutputStrc * pO
 // Parses cubeserver output token into D2CubeOutputStrc (portals/useitem/usetype/item code, qty, pre/suf, quality, flags: eth/sock/mod/uns/rem/reg/exc/eli/rep/rch).
 // 1.14d mac: 001417d2
 static BOOL __stdcall CUBE_ParseOutputItem(D2CubeOutputStrc * pOutput, char * pszField) {
-    char* szText = pszField;
-    if (*szText == '\"') {
-      ++szText;
-    }
-
-    for (char* pszCursor = szText; *pszCursor; ++pszCursor) {
-      if (*pszCursor == '\"') {
-        *pszCursor = '\0';
-      }
-    }
+    char* szText = CUBE_StripQuotesInline(pszField);
 
     char* pszNext = &szText[strcspn(szText, ",")];
     if (*pszNext) {
@@ -769,6 +767,7 @@ static void CUBE_PadItemCodeString_Unref_006bcd50(char * szText1, char * szText2
     szText2[3] = cVar1;
 }
 
+static void * keep_00668560 = (0 ? (CUBE_StripQuotesInline(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_006bcd50 = (0 ? (CUBE_PadItemCodeString_Unref_006bcd50(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Txt::Cube

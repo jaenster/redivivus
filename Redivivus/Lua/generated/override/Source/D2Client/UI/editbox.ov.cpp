@@ -133,8 +133,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3499, "D2Client.UI.Editbox.EditBoxWrapper.SetKeyRepeat", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3499, 4, "vpn", "EditBoxWrapper"),
     D2LUA_OV(3500, "D2Client.UI.Editbox.EditBoxWrapper.SetNumericOnly", ::D2Client::UI::Editbox::EditBoxWrapper::d2lua_ov_3500, 4, "vpn", "EditBoxWrapper"),
     D2LUA_OV(3501, "D2Client.UI.Editbox.EditBoxImplementation.ScalarDeletingDestructor", ::D2Client::UI::Editbox::EditBoxImplementation::d2lua_ov_3501, 4, "ppn", "EditBoxImplementation|EditBoxImplementation"),
-    D2LUA_OV_REFUSED(14574, "D2Client.EditBoxImplementationClass.Constructor", nullptr, 4, "vpnnnnnnpn", 9),
-    D2LUA_OV_REFUSED(14575, "D2Client.EditBoxWrapperClass.Constructor", nullptr, 4, "vpnnnnnnpn", 9),
+    D2LUA_OV_REFUSED(14577, "D2Client.EditBoxImplementationClass.Constructor", nullptr, 4, "vpnnnnnnpn", 9),
+    D2LUA_OV_REFUSED(14578, "D2Client.EditBoxWrapperClass.Constructor", nullptr, 4, "vpnnnnnnpn", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_editbox = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

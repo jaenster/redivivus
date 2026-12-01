@@ -1046,8 +1046,9 @@ static inline int32_t DRLGOUTPLACE_GetAdjacentRoadPresetIdInline(int32_t nDirX, 
 }
 
 // The road style of a level type: the original expands it twice in PlaceAct1245OutdoorBorders (00675850);
-// forced, VC8 does not expand it as plain inline there.
-static D2_FORCEINLINE int32_t DRLGOUTPLACE_GetRoadTypeInline(D2DrlgLevelStrc * pLevel, BOOL bAlternate) {
+// forced, VC8 does not expand it as plain inline there. Its out-of-line copy (006757e0) has external
+// linkage and tests the flag as a byte.
+D2_FORCEINLINE int32_t __fastcall DRLGOUTPLACE_GetRoadTypeInline(D2DrlgLevelStrc * pLevel, bool bAlternate) {
     switch (pLevel->nLevelType) {
       case 2:
         return !bAlternate;
@@ -3534,6 +3535,7 @@ void __fastcall InitAct3OutdoorLevel(D2DrlgLevelStrc * pLevel) {
     BuildTravincal(pLevel);
 }
 
+static void * keep_006757e0 = (0 ? (DRLGOUTPLACE_GetRoadTypeInline(*(D2DrlgLevelStrc * *)0, *(bool *)0), (void *)0) : (void *)0);
 static void * keep_00677640 = (0 ? (DRLGLEVEL_AllocOrthForAdjacentLevel(*(D2DrlgLevelStrc * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
 static void * keep_00677870 = (0 ? (Unreferenced_00677870(*(void * *)0, *(void * *)0), (void *)0) : (void *)0);
 

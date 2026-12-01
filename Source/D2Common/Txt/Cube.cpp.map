@@ -239,6 +239,17 @@
       ]
     },
     {
+      "name": "CUBE_StripQuotesInline",
+      "address": "00668560",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00668560"
+        }
+      ],
+      "namespace": "D2Common::Txt::Cube"
+    },
+    {
       "name": "CUBE_TokenizeAndParseInt",
       "address": "006685c0",
       "lines": [

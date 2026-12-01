@@ -191,6 +191,13 @@ static BOOL DRLGPATH_TryStepWithFallbackDirections(D2PathTypeArg * pPathTypeArg,
     return !Collision::CheckCollision_BlockPlayer_Type(pRoom, pScannerState->sCurPos.nX, pScannerState->sCurPos.nY, nCollisionPattern, nCollisionMask);
 }
 
+// Exchanges two path points. No callers.
+static void DRLGPATH_SwapPoints(D2PathPointStrc * pPointA, D2PathPointStrc * pPointB) {
+    D2PathPointStrc tPoint = *pPointA;
+    *pPointA = *pPointB;
+    *pPointB = tPoint;
+}
+
 // Inserts a set of waypoints from a path node into the main waypoint buffer at a given index. Uses memmove to shift existing data and memcpy to copy the new points. Updates the insertion index and total count.
 static void __stdcall DRLGPATH_InsertWaypointsIntoBuffer(int32_t nInsertIdx, D2PathPointStrc * nWaypointBuf, int * pnCurIndex, int * pnPointCount, D2DrlgPathScannerStrc * pScanNode) {
     int nInsertCount = *pnCurIndex - nInsertIdx - 1 + pScanNode->nWaypointCount;
@@ -542,5 +549,7 @@ int32_t __fastcall PATH_FindPathTowardFallback(D2PathTypeArg * pPathTypeArg) {
 
     return DRLGPATH_SimplifyCollinearWaypoints(pDynamicPath->PathPoints, aPathPoints, tStart, nPoints);
 }
+
+static void * keep_0067bd70 = (0 ? (DRLGPATH_SwapPoints(*(D2PathPointStrc * *)0, *(D2PathPointStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::Path

@@ -155,6 +155,19 @@ int32_t __stdcall DRLGPATH_GetSimpleDistancePacked(uint32_t nPackedPosA, uint32_
 }
 
 // Returns a pointer into the direction delta lookup table based on the difference between two direction indices. Each entry in the table provides directional offsets for path exploration. Trivial helper function.
+// Takes the next node of the search's pool, cleared; nullptr once every node is in use.
+static inline D2DrlgRoomAStarNodeStrc * DRLGPATH_AllocAStarNodeInline(D2DrlgAStarContextStrc * pAStarCtx) {
+    int32_t nNodeIndex = pAStarCtx->nNodeCount;
+    if (nNodeIndex == sizeof(pAStarCtx->aNodes) / sizeof(pAStarCtx->aNodes[0])) {
+      return nullptr;
+    }
+
+    D2DrlgRoomAStarNodeStrc* pNode = pAStarCtx->aNodes + nNodeIndex;
+    pAStarCtx->nNodeCount = nNodeIndex + 1;
+    memset(pNode, 0, sizeof(*pNode));
+    return pNode;
+}
+
 static uint8_t * __stdcall DRLGPATH_GetDirectionDeltaTable(int32_t nDirFrom, int32_t nDirTo) {
     return (uint8_t*)(gnDrlgLevelSeed + (nDirTo - nDirFrom & 7U) * 8);
 }
@@ -228,7 +241,6 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMax
     short int nGCost;
     uint32_t nPackedNeighbor;
     short int* pChildSlotBase;
-    int32_t pNewNode;
     int64_t lSeedNext;
     uint16_t nDirDelta;
     short int nFCost;
@@ -328,14 +340,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMax
         goto skip_neighbor;
       }
       if (!pCurNode->pNext) {
-        pNewNode = pAStarCtx->nNodeCount;
-        if (pNewNode == 900) {
-          ppGridCell = 0;
-        } else {
-          ppGridCell = pAStarCtx->aNodes + pNewNode;
-          pAStarCtx->nNodeCount = pNewNode + 1;
-          memset(ppGridCell, 0, sizeof(*ppGridCell));
-        }
+        ppGridCell = DRLGPATH_AllocAStarNodeInline(pAStarCtx);
 
         pCurNode->pNext = ppGridCell;
         if (!ppGridCell) {
@@ -503,6 +508,7 @@ int32_t __thiscall DRLGPATH_FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, D2
 
 namespace D2Common::Drlg::Path {
 
+static void * keep_0067a590 = (0 ? (DRLGPATH_AllocAStarNodeInline(*(D2DrlgAStarContextStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0067a5d0 = (0 ? (DRLGPATH_GetDirectionDeltaTable(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::Path

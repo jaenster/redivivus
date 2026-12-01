@@ -4,15 +4,15 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8601 = &MONSTERAI_CalculateTrapDamage; }
-namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8602 = &MONSTERAI_CalculateCounterAttackDamage; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8604 = &MONSTERAI_CalculateTrapDamage; }
+namespace D2Game::Monster::AI { constexpr auto d2lua_ov_8605 = &MONSTERAI_CalculateCounterAttackDamage; }
 
-D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_CalculateTrapDamage", ::D2Game::Monster::AI::d2lua_ov_8601, "nwwnnn");
-D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_CalculateCounterAttackDamage", ::D2Game::Monster::AI::d2lua_ov_8602, "vpwwn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_CalculateTrapDamage", ::D2Game::Monster::AI::d2lua_ov_8604, "nwwnnn");
+D2LUA_OV_CHECK("D2Game.Monster.AI.MONSTERAI_CalculateCounterAttackDamage", ::D2Game::Monster::AI::d2lua_ov_8605, "vpwwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8601, "D2Game.Monster.AI.MONSTERAI_CalculateTrapDamage", ::D2Game::Monster::AI::d2lua_ov_8601, 2, "nwwnnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8602, "D2Game.Monster.AI.MONSTERAI_CalculateCounterAttackDamage", ::D2Game::Monster::AI::d2lua_ov_8602, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8604, "D2Game.Monster.AI.MONSTERAI_CalculateTrapDamage", ::D2Game::Monster::AI::d2lua_ov_8604, 2, "nwwnnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8605, "D2Game.Monster.AI.MONSTERAI_CalculateCounterAttackDamage", ::D2Game::Monster::AI::d2lua_ov_8605, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Monster_Ai_ObjEval = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -303,6 +303,17 @@
       ]
     },
     {
+      "name": "STATES_GetFlagWordCount",
+      "address": "0063a110",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0063a110"
+        }
+      ],
+      "namespace": "D2Common::DATATBLS::ItemStats"
+    },
+    {
       "name": "STATES_HasMatchingStateFlag",
       "address": "0063a130",
       "lines": [

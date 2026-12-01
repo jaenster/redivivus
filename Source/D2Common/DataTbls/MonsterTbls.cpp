@@ -963,18 +963,21 @@ static char * __stdcall Unreferenced_006543c0(char * szText) {
     return szText;
 }
 
-// 1.14d mac: 0014ab27
-static int32_t TC_ExtractNextIntModifier(char cSeparator, uint32_t * * ppCursor) {
-    uint32_t* pCurrent = *ppCursor;
-    char* pSeparator = strchr((char*)pCurrent, (int)cSeparator);
-    *ppCursor = (uint32_t*)pSeparator;
-    if (pSeparator) {
-      *pSeparator = '\0';
-      *ppCursor = (uint32_t*)((char*)*ppCursor + 1);
+// Cuts the field at the next cSeparator and moves the cursor past it (nullptr when there is none); returns the token.
+static inline char * TC_SplitNextToken(char cSeparator, char * * ppCursor) {
+    char* pToken = *ppCursor;
+    *ppCursor = strchr(pToken, cSeparator);
+    if (*ppCursor) {
+      **ppCursor = '\0';
+      ++*ppCursor;
     }
 
-    long int nModifier = atoi((char*)pCurrent);
-    return nModifier;
+    return pToken;
+}
+
+// 1.14d mac: 0014ab27
+static int32_t TC_ExtractNextIntModifier(char cSeparator, char * * ppCursor) {
+    return atoi(TC_SplitNextToken(cSeparator, ppCursor));
 }
 
 // Parses one TreasureClasses.txt drop entry (item code + probability) into a parsed-TC node and appends it to pParsedTC. Strips quotes, splits the field on ',', and resolves the code: a <5-char item code becomes an item-class entry (tagging TC_Expansion by items.txt version); otherwise it tries the monster-TC, unique-items, then set-items link tables (tagging TC_Monster/TC_Unique/TC_Set and the link node id). Calls AddOneParsedTCEntry then AdjustRarities with the probability and expansion flag. After the base entry it parses optional trailing modifiers ("mul","cu","cs","cr","cm","ce","cg","ma","mg") via _atol / TC_ExtractNextIntModifier, storing them into the entry's nUniqueMod/nSetMod/nRareMod/nMagicMod/etc fields. Returns 1 on success, 0 if prob<1 or no code resolves. Custom convention: szItemCode in EAX, pParsedTC/nProb on stack.
@@ -1151,19 +1154,19 @@ static void __stdcall TC_ParseTreasureClassEntry(D2ParsedTreasureClassStrc * pPa
         } else {
           bModifierMatch = !strcmp(pProb, "cr");
           if (bModifierMatch) {
-            nNodeId = TC_ExtractNextIntModifier(',', (uint32_t**)&pParsedTC2);
+            nNodeId = TC_ExtractNextIntModifier(',', (char**)&pParsedTC2);
             pTCEntry->nRareMod = (int16_t)nNodeId;
             pScanPtr = pParsedTC2;
           } else {
             bModifierMatch = !strcmp(pProb, "cm");
             if (bModifierMatch) {
-              nNodeId = TC_ExtractNextIntModifier(',', (uint32_t**)&pParsedTC2);
+              nNodeId = TC_ExtractNextIntModifier(',', (char**)&pParsedTC2);
               pTCEntry->nMagicMod = (int16_t)nNodeId;
               pScanPtr = pParsedTC2;
             } else {
               bModifierMatch = !strcmp(pProb, "ce");
               if (bModifierMatch) {
-                nNodeId = TC_ExtractNextIntModifier(',', (uint32_t**)&pParsedTC2);
+                nNodeId = TC_ExtractNextIntModifier(',', (char**)&pParsedTC2);
                 pTCEntry->nFromTC0x30Mod = (int16_t)nNodeId;
                 pScanPtr = pParsedTC2;
               } else {
@@ -1177,14 +1180,14 @@ static void __stdcall TC_ParseTreasureClassEntry(D2ParsedTreasureClassStrc * pPa
                     }
                   }
 
-                  nNodeId = TC_ExtractNextIntModifier(',', (uint32_t**)&pParsedTC2);
+                  nNodeId = TC_ExtractNextIntModifier(',', (char**)&pParsedTC2);
                   nModValue = (int16_t)nNodeId;
                   pScanPtr = pParsedTC2;
                   pTCEntry->nItemLinkNodeId = nModValue;
                   continue;
                 }
 
-                nNodeId = TC_ExtractNextIntModifier(',', (uint32_t**)&pParsedTC2);
+                nNodeId = TC_ExtractNextIntModifier(',', (char**)&pParsedTC2);
                 pTCEntry->nFromTC0x32Mod = (int16_t)nNodeId;
                 pScanPtr = pParsedTC2;
               }
@@ -2711,6 +2714,7 @@ void __fastcall TXT_AllocMonsterTables(D2PoolManagerStrc * pMemory) {
 }
 
 static void * keep_006543c0 = (0 ? (Unreferenced_006543c0(*(char * *)0), (void *)0) : (void *)0);
+static void * keep_006543f0 = (0 ? (TC_SplitNextToken(*(char *)0, *(char * * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::DATATBLS::MonsterTbls
 
