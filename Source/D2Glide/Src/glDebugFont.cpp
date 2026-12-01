@@ -31,6 +31,9 @@
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+// One debug-font glyph: 8 x 16 texels, one byte each.
+enum { DEBUG_GLYPH_WIDTH = 8, DEBUG_GLYPH_HEIGHT = 16 };
+
 #ifndef D2_FREE_AT
 #define D2_FREE_AT(p, szFile, nLine) Fog::Memory::FreeClientMemory((p), (szFile), (nLine), 0)
 #endif
@@ -314,7 +317,7 @@ void __stdcall RENDERER_GLIDE_GenerateDebugFont() {
     SetBkColor(hdc, gnGlideDebugFontBkColor);
     SetBkMode(hdc, 2);
     tagRECT rcGlyph;
-    SetRect(&rcGlyph, 0, 0, 8, 16);
+    SetRect(&rcGlyph, 0, 0, DEBUG_GLYPH_WIDTH, DEBUG_GLYPH_HEIGHT);
     if (gpGlideDebugFontTexture) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98);
       exit(-1);
@@ -322,11 +325,11 @@ void __stdcall RENDERER_GLIDE_GenerateDebugFont() {
 
     gpGlideDebugFontTexture = D2_ALLOC_AT(0x3000, ".\\Src\\glDebugFont.cpp", 0x99);
     for (int nGlyph = 0; nGlyph < 96; ++nGlyph) {
-      uint8_t* pTexel = (uint8_t*)gpGlideDebugFontTexture + nGlyph * 0x80;
+      uint8_t* pTexel = (uint8_t*)gpGlideDebugFontTexture + nGlyph * (DEBUG_GLYPH_WIDTH * DEBUG_GLYPH_HEIGHT);
       char cGlyph = nGlyph + ' ';
       DrawTextA(hdc, &cGlyph, 1, &rcGlyph, 0);
-      for (int y = 0; y < 16; ++y) {
-        for (int x = 0; x < 8; ++x) {
+      for (int y = 0; y < DEBUG_GLYPH_HEIGHT; ++y) {
+        for (int x = 0; x < DEBUG_GLYPH_WIDTH; ++x) {
           if (GetPixel(hdc, x, y) == gnGlideDebugFontTextureHandle) {
             *pTexel++ = 0xff;
           } else {

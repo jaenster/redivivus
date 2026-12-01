@@ -8,6 +8,9 @@
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+// A subtile is 32 x 32 pixels, one byte each: a row is SUBTILE_ROW_BYTES apart.
+enum { SUBTILE_ROW_BYTES = 32, SUBTILE_ROWS = 32 };
+
 #ifndef D2_ALLOC_AT
 #define D2_ALLOC_AT(size, szFile, nLine) Fog::Memory::AllocClientMemory((size), (szFile), (nLine), 0)
 #endif
@@ -63,19 +66,19 @@ char * __fastcall SUBTILE_CompressToRLE(char * pDataStart, uint32_t * ppCompress
     char* pWorkBuf = (char*)D2_ALLOC_AT(0xc20, ".\\SRC\\SubTile.cpp", 0x1c);
     char* pDstPtr = pWorkBuf;
     uint32_t iRow = 0;
-    char* pNextRowStart = pDataStart + 0x20;
-    char* pRowEnd = pDataStart + 0x20;
+    char* pNextRowStart = pDataStart + SUBTILE_ROW_BYTES;
+    char* pRowEnd = pDataStart + SUBTILE_ROW_BYTES;
     int bAtEnd;
     uint32_t bExactMatch;
-    while (iRow < 0x20) {
+    while (iRow < SUBTILE_ROWS) {
       uint32_t nZeroRun = SubTile::SUBTILE_CountRunLength('\0', pDataStart, pRowEnd, 0x7f, &bAtEnd, &bExactMatch);
       pDataStart += nZeroRun;
       if (bAtEnd || bExactMatch) {
         *pDstPtr++ = '\0';
         *pDstPtr++ = '\0';
         pDataStart = pNextRowStart;
-        pNextRowStart += 0x20;
-        pRowEnd += 0x20;
+        pNextRowStart += SUBTILE_ROW_BYTES;
+        pRowEnd += SUBTILE_ROW_BYTES;
         ++iRow;
       } else if (nZeroRun == 0x7f) {
         *pDstPtr++ = (char)nZeroRun;
@@ -91,8 +94,8 @@ char * __fastcall SUBTILE_CompressToRLE(char * pDataStart, uint32_t * ppCompress
           *pDstPtr++ = '\0';
           *pDstPtr++ = '\0';
           pDataStart = pNextRowStart;
-          pNextRowStart += 0x20;
-          pRowEnd += 0x20;
+          pNextRowStart += SUBTILE_ROW_BYTES;
+          pRowEnd += SUBTILE_ROW_BYTES;
           ++iRow;
         }
       }
@@ -277,8 +280,8 @@ static void __stdcall SUBTILE_CompressIsometricShape(D2GroundSubTileStrc * pSubT
     memset(pWorkBuf, 0, 0x5af);
     char* pDst = pWorkBuf;
     uint32_t iRow = 0;
-    char* pNextRowStart = pPixelData + 0x20;
-    char* pRowEnd = pPixelData + 0x20;
+    char* pNextRowStart = pPixelData + SUBTILE_ROW_BYTES;
+    char* pRowEnd = pPixelData + SUBTILE_ROW_BYTES;
     int bAtEnd;
     uint32_t bExactMatch;
     while (iRow < 0xf) {
@@ -288,8 +291,8 @@ static void __stdcall SUBTILE_CompressIsometricShape(D2GroundSubTileStrc * pSubT
         *pDst++ = '\0';
         *pDst++ = '\0';
         pPixelData = pNextRowStart;
-        pNextRowStart += 0x20;
-        pRowEnd += 0x20;
+        pNextRowStart += SUBTILE_ROW_BYTES;
+        pRowEnd += SUBTILE_ROW_BYTES;
         ++iRow;
       } else if (nZeroRun == 0x7f) {
         *pDst++ = (char)nZeroRun;
@@ -305,8 +308,8 @@ static void __stdcall SUBTILE_CompressIsometricShape(D2GroundSubTileStrc * pSubT
           *pDst++ = '\0';
           *pDst++ = '\0';
           pPixelData = pNextRowStart;
-          pNextRowStart += 0x20;
-          pRowEnd += 0x20;
+          pNextRowStart += SUBTILE_ROW_BYTES;
+          pRowEnd += SUBTILE_ROW_BYTES;
           ++iRow;
         }
       }

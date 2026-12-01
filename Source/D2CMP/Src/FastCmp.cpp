@@ -121,6 +121,8 @@ void __fastcall FASTCMP_RemapFramePaletteIndices(DC6Block * pFrame, BYTE * pPale
 
 // Convert a DC6 sprite from RGB pixel data to palette-indexed RLE format using a caller-supplied colour-mapping callback
 void __fastcall FASTCMP_ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, pfnRGBToPaletteIndex pfnPaletteRemap, uint32_t dwColorKey) {
+    // The colour key is a packed RGB triple, compared byte by byte.
+    const uint8_t* pKeyRGB = (const uint8_t*)&dwColorKey;
     if (!(pDCC->nFlags & 4)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
       exit(-1);
@@ -132,7 +134,7 @@ void __fastcall FASTCMP_ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, p
       uint8_t* pSrcPixel = (uint8_t*)pDCC->pBlocks[nFrameIndex]->data;
       uint8_t* pIndexOut = pIndexedBuf;
       for (uint32_t nPixelIndex = 0; nPixelIndex < nPixelCount; ++nPixelIndex) {
-        if (pSrcPixel[0] == ((uint8_t*)&dwColorKey)[0] && pSrcPixel[1] == ((uint8_t*)&dwColorKey)[1] && pSrcPixel[2] == ((uint8_t*)&dwColorKey)[2]) {
+        if (pSrcPixel[0] == pKeyRGB[0] && pSrcPixel[1] == pKeyRGB[1] && pSrcPixel[2] == pKeyRGB[2]) {
           *pIndexOut++ = 0;
         } else {
           uint8_t nPaletteIndex = pfnPaletteRemap(pSrcPixel[0], pSrcPixel[1], pSrcPixel[2]);
