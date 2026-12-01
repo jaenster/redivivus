@@ -13456,6 +13456,7 @@ start	end	name	tu	symbol	method	detail
 00668300	006683c1	D2Common::Drlg::Preset::DRLGPRESET_ReleaseDrlgFile	Source/D2Common/Drlg/Preset	?DRLGPRESET_ReleaseDrlgFile@Preset@Drlg@D2Common@@YIXPAPAUD2DrlgFileStrc@@@Z	sourcemap	sourcemap Preset.cpp.map
 006683d0	00668509	D2Common::Drlg::Preset::DRLGPRESET_FreeDrlgMapList	Source/D2Common/Drlg/Preset	?DRLGPRESET_FreeDrlgMapList@Preset@Drlg@D2Common@@YIXPAUD2PoolManagerStrc@@PAUD2DrlgMapStrc@@@Z	sourcemap	sourcemap Preset.cpp.map
 00668510	0066855b	D2Common::Txt::Cube::CUBE_PadItemCodeString	Source/D2Common/Txt/Cube	?CUBE_PadItemCodeString@Cube@Txt@D2Common@@YAXPAD0@Z	sourcemap	sourcemap Cube.cpp.map
+00668560	00668581	D2Common::Txt::Cube::CUBE_StripQuotesInline	Source/D2Common/Txt/Cube	?CUBE_StripQuotesInline@Cube@Txt@D2Common@@YAPADPAD@Z	sourcemap	sourcemap Cube.cpp.map
 00668590	006685ba	D2Common::Txt::Cube::CUBE_NextToken	Source/D2Common/Txt/Cube	?CUBE_NextToken@Cube@Txt@D2Common@@YAPADPAPADPBD@Z	exact	identical code, 19 insns
 006685c0	006685f8	D2Common::Txt::Cube::CUBE_TokenizeAndParseInt	Source/D2Common/Txt/Cube	?CUBE_TokenizeAndParseInt@Cube@Txt@D2Common@@YAHPAPADPAD@Z	sourcemap	sourcemap Cube.cpp.map
 00668600	00668a85	D2Common::Txt::Cube::CUBE_ParseInputItem	Source/D2Common/Txt/Cube	?CUBE_ParseInputItem@Cube@Txt@D2Common@@YGHPADPAUD2CubeInputStrc@@@Z	sourcemap	sourcemap Cube.cpp.map
@@ -13490,6 +13491,7 @@ start	end	name	tu	symbol	method	detail
 0066a700	0066a767	D2Common::DATATBLS::FieldTbls::FIELDTBLS_LoadExpFieldFile	Source/D2Common/DataTbls/FieldTbls	?FIELDTBLS_LoadExpFieldFile@FieldTbls@DATATBLS@D2Common@@YIXPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap FieldTbls.cpp.map
 0066a770	0066a82c	D2Common::DATATBLS::AnimTbls::TXT_AllocTxt_AnimTbls	Source/D2Common/DataTbls/AnimTbls	?TXT_AllocTxt_AnimTbls@AnimTbls@DATATBLS@D2Common@@YIPAUD2AnimDataStrc@@PAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap AnimTbls.cpp.map
 0066a830	0066a861	D2Common::DATATBLS::AnimTbls::ANIMDATA_FreeAnimDataRecord	Source/D2Common/DataTbls/AnimTbls	?ANIMDATA_FreeAnimDataRecord@AnimTbls@DATATBLS@D2Common@@YIXPAUD2AnimDataStrc@@@Z	sourcemap	sourcemap AnimTbls.cpp.map
+0066a870	0066a88c	D2Common::DATATBLS::AnimTbls::ANIMDATA_HashNameInline	Source/D2Common/DataTbls/AnimTbls	?ANIMDATA_HashNameInline@AnimTbls@DATATBLS@D2Common@@YAEPBD@Z	bracket	between 0066a830 and 0066a890
 0066a890	0066a8e3	D2Common::DATATBLS::AnimTbls::ANIMDATA_CompareNames	Source/D2Common/DataTbls/AnimTbls	?ANIMDATA_CompareNames@AnimTbls@DATATBLS@D2Common@@YGHPAI0@Z	sourcemap	sourcemap AnimTbls.cpp.map
 0066a8f0	0066a9a4	D2Common::DATATBLS::AnimTbls::ANIMDATA_GetRecordByNameHash	Source/D2Common/DataTbls/AnimTbls	?ANIMDATA_GetRecordByNameHash@AnimTbls@DATATBLS@D2Common@@YAPAUD2AnimDataRecordStrc@@PAD@Z	sourcemap	sourcemap AnimTbls.cpp.map
 0066a9b0	0066aa17	D2Common::DATATBLS::AnimTbls::ANIMDATA_GetAnimDataForUnit	Source/D2Common/DataTbls/AnimTbls	?ANIMDATA_GetAnimDataForUnit@AnimTbls@DATATBLS@D2Common@@YIPAUD2AnimDataRecordStrc@@PAUD2UnitStrc@@IIIPAUD2InventoryStrc@@@Z	sourcemap	sourcemap AnimTbls.cpp.map
@@ -13499,6 +13501,7 @@ start	end	name	tu	symbol	method	detail
 0066ab70	0066ab82	D2Common::Drlg::DrlgRoom::DRLGWARP_SetAllWarpTilesSelectValue	Source/D2Common/Drlg/DrlgRoom	?DRLGWARP_SetAllWarpTilesSelectValue@DrlgRoom@Drlg@D2Common@@YIXPAUD2RoomExStrc@@H@Z	sourcemap	sourcemap DrlgRoom.cpp.map
 0066ab90	0066abd3	D2Common::Drlg::DrlgRoom::DRLGWARP_UpdateWarpRoomExSelect	Source/D2Common/Drlg/DrlgRoom	?DRLGWARP_UpdateWarpRoomExSelect@DrlgRoom@Drlg@D2Common@@YIXPAUD2RoomExStrc@@I@Z	sourcemap	sourcemap DrlgRoom.cpp.map
 0066abe0	0066ac23	D2Common::Drlg::DrlgRoom::DRLGWARP_UpdateWarpRoomExDeselect	Source/D2Common/Drlg/DrlgRoom	?DRLGWARP_UpdateWarpRoomExDeselect@DrlgRoom@Drlg@D2Common@@YIXPAUD2RoomExStrc@@I@Z	sourcemap	sourcemap DrlgRoom.cpp.map
+0066ac30	0066ac3b	D2Common::Drlg::DrlgRoom::DRLGROOMEX_InitAndGetRoomInline	Source/D2Common/Drlg/DrlgRoom	?DRLGROOMEX_InitAndGetRoomInline@DrlgRoom@Drlg@D2Common@@YAPAUD2RoomStrc@@PAUD2RoomExStrc@@@Z	sourcemap	sourcemap DrlgRoom.cpp.map
 0066ac40	0066ad7c	D2Common::Drlg::DrlgRoom::DRLGSPAWN_GetRandomPresetSpawnPoint	Source/D2Common/Drlg/DrlgRoom	?DRLGSPAWN_GetRandomPresetSpawnPoint@DrlgRoom@Drlg@D2Common@@YIPAUD2RoomExStrc@@PAUD2DrlgLevelStrc@@HHPAH1@Z	sourcemap	sourcemap DrlgRoom.cpp.map
 0066ad80	0066ae24	D2Common::Drlg::DrlgRoom::DRLGSPAWN_FindWaypointRoomAndCoords	Source/D2Common/Drlg/DrlgRoom	?DRLGSPAWN_FindWaypointRoomAndCoords@DrlgRoom@Drlg@D2Common@@YGPAUD2RoomExStrc@@PAH0PAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap DrlgRoom.cpp.map
 0066ae30	0066ae65	D2Common::Drlg::DrlgRoom::DRLGSPAWN_GetRoomAtLevelCenterOffset	Source/D2Common/Drlg/DrlgRoom	?DRLGSPAWN_GetRoomAtLevelCenterOffset@DrlgRoom@Drlg@D2Common@@YIPAUD2RoomExStrc@@PAUD2DrlgLevelStrc@@HHH@Z	sourcemap	sourcemap DrlgRoom.cpp.map
@@ -13622,6 +13625,7 @@ start	end	name	tu	symbol	method	detail
 0066f030	0066f043	D2Common::Drlg::RoomTile::Unreferenced_0066f030	Source/D2Common/Drlg/RoomTile	?Unreferenced_0066f030@RoomTile@Drlg@D2Common@@YIHPAUD2RoomStrc@@@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066f050	0066f0ae	D2Common::Drlg::RoomTile::DRLGROOMTILE_FreeTileArrays	Source/D2Common/Drlg/RoomTile	?DRLGROOMTILE_FreeTileArrays@RoomTile@Drlg@D2Common@@YAXPAUD2RoomExStrc@@PAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066f0b0	0066f17c	D2Common::Drlg::RoomTile::DRLGROOMTILE_FreeRoomTilesAll	Source/D2Common/Drlg/RoomTile	?DRLGROOMTILE_FreeRoomTilesAll@RoomTile@Drlg@D2Common@@YIXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap RoomTile.cpp.map
+0066f180	0066f19e	D2Common::Drlg::DRLGROOMTILE_ClearSelectTileListsInline	Source/D2Common/Drlg/RoomTile	?DRLGROOMTILE_ClearSelectTileListsInline@Drlg@D2Common@@YAXPAUD2RoomExStrc@@@Z	exact	identical code, 11 insns
 0066f1a0	0066f240	D2Common::Drlg::FreeRoomEx	Source/D2Common/Drlg/RoomTile	?FreeRoomEx@Drlg@D2Common@@YIXPAUD2RoomExStrc@@H@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066f240	0066f346	D2Common::Drlg::DRLGROOMEX_InitTileData	Source/D2Common/Drlg/RoomTile	?DRLGROOMEX_InitTileData@Drlg@D2Common@@YIXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066f350	0066f375	D2Common::Drlg::DRLGOUTDOOR_GetSecondaryFloorGridFlags	Source/D2Common/Drlg/RoomTile	?DRLGOUTDOOR_GetSecondaryFloorGridFlags@Drlg@D2Common@@YGHPAUD2LvlSubTxt@@HH@Z	sourcemap	sourcemap RoomTile.cpp.map

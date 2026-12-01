@@ -136,6 +136,17 @@
       ]
     },
     {
+      "name": "DRLGROOMEX_InitAndGetRoomInline",
+      "address": "0066ac30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066ac30"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom"
+    },
+    {
       "name": "DRLGSPAWN_GetRandomPresetSpawnPoint",
       "address": "0066ac40",
       "lines": [
