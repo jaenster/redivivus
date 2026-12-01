@@ -305,20 +305,6 @@ void __stdcall RENDERER_D3D_PresentSmackerFrame() {
 }
 
 void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, int nVersion) {
-    void* nResult;
-    int nPixelCol;
-    uint16_t* pIndexedPixels;
-    uint8_t* pOutputPixel;
-    uint32_t nPaletteIdx;
-    uint8_t aPixelData[28080];
-    uint8_t aPaletteRGBA[1024];
-    uint32_t nImgBpp;
-    uint32_t nImgHeight;
-    uint32_t nImgWidth;
-    int nRowsRemaining;
-    DWORD nFileSize;
-    uint16_t* pCurOutputRow;
-    void* pVersion;
     if (!gnRenderState) {
       if (!pSmackerDecodeBuffer) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94);
@@ -331,71 +317,61 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
     }
 
     pBuffer->eMode = (char)nVersion;
-    if ((char)nVersion != 'p') {
-      if ((char)nVersion != 's') {
-        return;
-      }
-      if (pBuffer->hSmack) {
-        return;
-      }
-
-      nResult = (void*)SmackOpen(szSmacker, 0xfe000, -1);
-      pBuffer->hSmack = nResult;
-      if (nResult) {
-        SmackToBuffer(nResult, 0, 0, 0x400, 0x80, pSmackerDecodeBuffer, 0x80000000);
-        return;
-      }
-    } else {
-      uint32_t bFileLoaded;
-      pVersion = 0;
-      nFileSize = 0;
-      bFileLoaded = Storm::Source::SFile::SFileLoadFileEx(nullptr, szSmacker, &pVersion, &nFileSize, 0, 3, (LPOVERLAPPED)0x0);
-      if (bFileLoaded && pVersion) {
-        nPixelCol = Storm::Source::SBMP::SBmpDecodeImage(2, pVersion, nFileSize, aPaletteRGBA, aPixelData, 0x6db0, &nImgWidth, &nImgBpp, &nImgHeight);
-        Storm::Source::SMem::SMemFree(pVersion, ".\\Src\\d3dSmack.cpp", 0xda, 0);
-        if (nPixelCol && nImgWidth == 0x1d4 && nImgBpp == 0x3c && nImgHeight == 8) {
-          pOutputPixel = aPixelData + 1;
-          pCurOutputRow = (uint16_t*)pSmackerDecodeBuffer;
-          for (nRowsRemaining = 0; nRowsRemaining < 0x3c; nRowsRemaining++) {
-            nPixelCol = 0;
-            pIndexedPixels = pCurOutputRow;
-            do {
-              nPaletteIdx = (uint32_t)pOutputPixel[nPixelCol - 1];
-              *pIndexedPixels = ((uint16_t)(aPaletteRGBA[nPaletteIdx * 4] & 0xf8) << 5 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 1] & 0xf8)) * 4 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 2] >> 3);
-              nPaletteIdx = (uint32_t)pOutputPixel[nPixelCol];
-              pIndexedPixels[1] = ((uint16_t)(aPaletteRGBA[nPaletteIdx * 4] & 0xf8) << 5 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 1] & 0xf8)) * 4 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 2] >> 3);
-              nPaletteIdx = (uint32_t)pOutputPixel[nPixelCol + 1];
-              pIndexedPixels[2] = ((uint16_t)(aPaletteRGBA[nPaletteIdx * 4] & 0xf8) << 5 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 1] & 0xf8)) * 4 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 2] >> 3);
-              nPaletteIdx = (uint32_t)pOutputPixel[nPixelCol + 2];
-              pIndexedPixels[3] = ((uint16_t)(aPaletteRGBA[nPaletteIdx * 4] & 0xf8) << 5 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 1] & 0xf8)) * 4 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 2] >> 3);
-              nPaletteIdx = (uint32_t)pOutputPixel[nPixelCol + 3];
-              pIndexedPixels[4] = ((uint16_t)(aPaletteRGBA[nPaletteIdx * 4] & 0xf8) << 5 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 1] & 0xf8)) * 4 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 2] >> 3);
-              nPaletteIdx = (uint32_t)pOutputPixel[nPixelCol + 4];
-              pIndexedPixels[5] = ((uint16_t)(aPaletteRGBA[nPaletteIdx * 4] & 0xf8) << 5 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 1] & 0xf8)) * 4 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 2] >> 3);
-              nPixelCol += 6;
-              pIndexedPixels += 6;
-            } while (nPixelCol < 0x1d4);
-
-            pCurOutputRow += 0x200;
-            pOutputPixel += 0x1d4;
-          }
-
-          if (gnRenderState) {
-            return;
-          }
-
-          RENDERER_D3D_PresentSmackerFrame();
-          RENDERER_D3D_ResetSmackerSurfaces();
+    switch ((char)nVersion) {
+      case 's':
+        if (pBuffer->hSmack) {
           return;
         }
+
+        pBuffer->hSmack = (void*)SmackOpen(szSmacker, 0xfe000, -1);
+        if (!pBuffer->hSmack) {
+          break;
+        }
+
+        SmackToBuffer(pBuffer->hSmack, 0, 0, 0x400, 0x80, pSmackerDecodeBuffer, 0x80000000);
+        return;
+
+      case 'p': {
+        void* pFileData = nullptr;
+        DWORD dwFileSize = 0;
+        if (!Storm::Source::SFile::SFileLoadFileEx(nullptr, szSmacker, &pFileData, &dwFileSize, 0, 3, (LPOVERLAPPED)0x0) || !pFileData) {
+          break;
+        }
+
+        PALETTEENTRY aPalette[256];
+        uint8_t aPixels[60][468];
+        uint32_t nImgWidth;
+        uint32_t nImgHeight;
+        uint32_t nImgBpp;
+        const int bDecoded = Storm::Source::SBMP::SBmpDecodeImage(2, pFileData, dwFileSize, aPalette, aPixels[0], sizeof(aPixels), &nImgWidth, &nImgHeight, &nImgBpp);
+        Storm::Source::SMem::SMemFree(pFileData, ".\\Src\\d3dSmack.cpp", 0xda, 0);
+        if (!bDecoded || nImgWidth != 468 || nImgHeight != 60 || nImgBpp != 8) {
+          break;
+        }
+
+        uint16_t (*pRows)[0x200] = (uint16_t (*)[0x200])pSmackerDecodeBuffer;
+        for (int y = 0; y < 60; ++y) {
+          for (int x = 0; x < 468; ++x) {
+            const int nIndex = aPixels[y][x];
+            pRows[y][x] = ((aPalette[nIndex].peGreen & 0xf8) << 2) | ((aPalette[nIndex].peRed & 0xf8) << 7) | (aPalette[nIndex].peBlue >> 3);
+          }
+        }
+
+        if (!gnRenderState) {
+          RENDERER_D3D_PresentSmackerFrame();
+          RENDERER_D3D_ResetSmackerSurfaces();
+        }
+        return;
       }
-    }
-    if (!(pBuffer->eMode == 's' && pBuffer->hSmack)) {
-      return;
+
+      default:
+        return;
     }
 
-    SmackClose(pBuffer->hSmack);
-    pBuffer->hSmack = 0;
+    if (pBuffer->eMode == 's' && pBuffer->hSmack) {
+      SmackClose(pBuffer->hSmack);
+      pBuffer->hSmack = 0;
+    }
 }
 
 void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
