@@ -119,7 +119,7 @@ struct D2ItemsTxt {
     /* 0x0F8 */ short wAutoPrefix;
     /* 0x0FA */ uint16_t wMissileType;
     /* 0x0FC */ char nRarity;
-    /* 0x0FD */ char nLevel;
+    /* 0x0FD */ uint8_t nLevel;
     /* 0x0FE */ uint8_t nMinDam;
     /* 0x0FF */ uint8_t nMaxDam;
     /* 0x100 */ uint8_t nMinMisDam;
@@ -499,7 +499,7 @@ int __stdcall ITEM_GetItemData_nFileIndex(struct D2UnitStrc * pUnit);
 void __stdcall ITEM_SetItemData_nFileIndex(struct D2UnitStrc * pUnit, DWORD dwFileIndex);
 void __stdcall ITEM_SetItemData_nPlayerGUID(struct D2UnitStrc * pUnit, int32_t nPlayerGUID);
 int32_t __stdcall ITEM_GetItemData_nPlayerGUID(struct D2UnitStrc * pUnit);
-int16_t __stdcall ITEM_GetWeaponAnimClass(struct D2UnitStrc * pUnit);
+uint16_t __stdcall ITEM_GetWeaponAnimClass(struct D2UnitStrc * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 int32_t __stdcall ITEM_CheckItemsTxt_bTransmogrify(struct D2UnitStrc * pUnit);
 // Returns 1 when the unit is an item whose quality is Magic or better (quality in [4,9]), 0 otherwise.

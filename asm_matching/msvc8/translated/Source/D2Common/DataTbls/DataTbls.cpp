@@ -124,27 +124,31 @@ DWORD __stdcall TXT_Experience_GetLineLevel(int32_t ePlayerClass, int32_t nLevel
     return MonsterTbls::sgtDataTable.pTxtExperience[nLevel + 1].Class[ePlayerClass];
 }
 
-// Returns experience.txt row 0 (the MaxLvl row) Class[ePlayerClass], falling back to Class[0] outside 0..6.
-// Evidence: reads only [pTxtExperience + class*4]; callers clamp levels to it (006442a0, 0062b5b0, 0057eb10).
-int32_t __stdcall TXT_Experience_GetMaxLevel(int32_t ePlayerClass) {
-    if (ePlayerClass < 0 || ePlayerClass >= 7) {
+// TXT_Experience_GetMaxLevel as the game expands it at its call sites in this unit.
+static inline int32_t TXT_Experience_GetMaxLevelInline(int32_t ePlayerClass) {
+    if (ePlayerClass < 0 || ePlayerClass >= CLASS_COUNT) {
       ePlayerClass = 0;
     }
 
     return MonsterTbls::sgtDataTable.pTxtExperience->Class[ePlayerClass];
 }
 
+// Returns experience.txt row 0 (the MaxLvl row) Class[ePlayerClass], falling back to Class[0] outside 0..6.
+// Evidence: reads only [pTxtExperience + class*4]; callers clamp levels to it (006442a0, 0062b5b0, 0057eb10).
+int32_t __stdcall TXT_Experience_GetMaxLevel(int32_t ePlayerClass) {
+    return TXT_Experience_GetMaxLevelInline(ePlayerClass);
+}
+
 // Computes nLevel (EAX) throughout the search loop and falls to bare return; the two known callers (UpdateGameInfo, SERVER_PlayerUpdateExperience) both feed the result straight into an unassigned nNewLevel used to gate a level-up branch.
 int __stdcall DATATBLS_GetLevelFromExperience(int32_t ePlayerClass, uint32_t nExperience) {
-    if (ePlayerClass < 0 || ePlayerClass >= 7) {
+    if (ePlayerClass < 0 || ePlayerClass >= CLASS_COUNT) {
       ePlayerClass = 0;
     }
 
-    int nMaxLevel = MonsterTbls::sgtDataTable.pTxtExperience->Class[ePlayerClass < 0 || ePlayerClass >= 7 ? 0 : ePlayerClass];
-    int* pExpEntry = MonsterTbls::sgtDataTable.pTxtExperience[1].Class + ePlayerClass;
-    int nLevel = 0;
-    while (nExperience >= (uint32_t)*pExpEntry && nLevel < nMaxLevel) {
-      pExpEntry += 8;
+    D2ExperienceTxt* pExperienceTxt = MonsterTbls::sgtDataTable.pTxtExperience;
+    int32_t nMaxLevel = TXT_Experience_GetMaxLevelInline(ePlayerClass);
+    int32_t nLevel = 0;
+    while (nExperience >= (uint32_t)pExperienceTxt[nLevel + 1].Class[ePlayerClass] && nLevel < nMaxLevel) {
       nLevel++;
     }
 
