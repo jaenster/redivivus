@@ -29,7 +29,7 @@ namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_577 = &DRAW_DebugFillRec
 namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_578 = &FASTCMP_DecompressRLEWithAlpha; }
 namespace D2CMP::SRC::FastCmp { constexpr auto d2lua_ov_579 = &FASTCMP_DecompressRLEWithPaletteConversion; }
 
-D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_CompressToRLE", ::D2CMP::SRC::FastCmp::d2lua_ov_556, "vnnnppp");
+D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_CompressToRLE", ::D2CMP::SRC::FastCmp::d2lua_ov_556, "vpnnnpp");
 D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_RemapFramePaletteIndices", ::D2CMP::SRC::FastCmp::d2lua_ov_557, "vpp");
 D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_ConvertDCCWithPaletteRemap", ::D2CMP::SRC::FastCmp::d2lua_ov_558, "vpppn");
 D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_SkipRLERows", ::D2CMP::SRC::FastCmp::d2lua_ov_559, "ppn");
@@ -55,7 +55,7 @@ D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithAlpha", ::D2CMP::SRC:
 D2LUA_OV_CHECK("D2CMP.SRC.FastCmp.FASTCMP_DecompressRLEWithPaletteConversion", ::D2CMP::SRC::FastCmp::d2lua_ov_579, "npp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(556, "D2CMP.SRC.FastCmp.FASTCMP_CompressToRLE", ::D2CMP::SRC::FastCmp::d2lua_ov_556, 6, "vnnnppp", "uint8_t|uint32_t|uint8_t"),
+    D2LUA_OV(556, "D2CMP.SRC.FastCmp.FASTCMP_CompressToRLE", ::D2CMP::SRC::FastCmp::d2lua_ov_556, 6, "vpnnnpp", "uint8_t|uint8_t|uint32_t"),
     D2LUA_OV(557, "D2CMP.SRC.FastCmp.FASTCMP_RemapFramePaletteIndices", ::D2CMP::SRC::FastCmp::d2lua_ov_557, 6, "vpp", "DC6Block|BYTE"),
     D2LUA_OV(558, "D2CMP.SRC.FastCmp.FASTCMP_ConvertDCCWithPaletteRemap", ::D2CMP::SRC::FastCmp::d2lua_ov_558, 6, "vpppn", "DC6|DC6|pfnRGBToPaletteIndex"),
     D2LUA_OV(559, "D2CMP.SRC.FastCmp.FASTCMP_SkipRLERows", ::D2CMP::SRC::FastCmp::d2lua_ov_559, 6, "ppn", "uint8_t|uint8_t"),

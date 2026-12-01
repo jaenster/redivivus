@@ -21,7 +21,7 @@ D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_ReadBits", ::D2CMP::SRC::Codec::d2lua_ov_5
 D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_ReadBitsWithTransparency", ::D2CMP::SRC::Codec::d2lua_ov_545, "nnpnn");
 D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_AdvanceFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_546, "npp");
 D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_InitializeFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_547, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_CalculateFrameBounds", ::D2CMP::SRC::Codec::d2lua_ov_548, "vpnpp");
+D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_CalculateFrameBounds", ::D2CMP::SRC::Codec::d2lua_ov_548, "vpppn");
 D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_BuildInversePalette", ::D2CMP::SRC::Codec::d2lua_ov_549, "vnnpp");
 D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_BuildInversePaletteFromBitmask", ::D2CMP::SRC::Codec::d2lua_ov_550, "vppp");
 D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_DecodeFramePixels", ::D2CMP::SRC::Codec::d2lua_ov_551, "vppppp");
@@ -35,7 +35,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(545, "D2CMP.SRC.Codec.CODEC_ReadBitsWithTransparency", ::D2CMP::SRC::Codec::d2lua_ov_545, 6, "nnpnn", "D2CodecBitStateStrc"),
     D2LUA_OV(546, "D2CMP.SRC.Codec.CODEC_AdvanceFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_546, 6, "npp", "D2CodecFrameBoundsStrc|D2CodecFrameIterStrc"),
     D2LUA_OV(547, "D2CMP.SRC.Codec.CODEC_InitializeFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_547, 6, "vp", "D2CodecFrameBoundsStrc"),
-    D2LUA_OV(548, "D2CMP.SRC.Codec.CODEC_CalculateFrameBounds", ::D2CMP::SRC::Codec::d2lua_ov_548, 6, "vpnpp", "uint32_t|D2CodecFrameBoundsStrc|D2CodecFrameComponentStrc"),
+    D2LUA_OV(548, "D2CMP.SRC.Codec.CODEC_CalculateFrameBounds", ::D2CMP::SRC::Codec::d2lua_ov_548, 6, "vpppn", "uint32_t|D2CodecFrameComponentStrc|D2CodecFrameBoundsStrc"),
     D2LUA_OV(549, "D2CMP.SRC.Codec.CODEC_BuildInversePalette", ::D2CMP::SRC::Codec::d2lua_ov_549, 6, "vnnpp", "uint8_t|uint8_t"),
     D2LUA_OV(550, "D2CMP.SRC.Codec.CODEC_BuildInversePaletteFromBitmask", ::D2CMP::SRC::Codec::d2lua_ov_550, 6, "vppp", "uint8_t|uint32_t|uint8_t"),
     D2LUA_OV(551, "D2CMP.SRC.Codec.CODEC_DecodeFramePixels", ::D2CMP::SRC::Codec::d2lua_ov_551, 6, "vppppp", "uint8_t|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecPixelBufferEntryStrc|D2CodecPixelBufferEntryStrc"),
