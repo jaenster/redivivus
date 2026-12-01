@@ -25,106 +25,44 @@ namespace Bnclient::_net_sid {
 
 // 1.14d mac: 0005b050
 void __thiscall NET_SID_CLIENT_EncodeCDKeyHash(char * pThis, int32_t nSeed) {
-    // Frame -92..-8 is ONE Ghidra variable the decompiler printed as 2 locals.
-    // Separate locals let the compiler reorder them, so the pieces are one struct.
-    struct __frame0_t {
-      union {
-        uint8_t b[64];
-        uint32_t dw[16];
-      } local_5c;
-      union {
-        uint8_t b[20];
-        uint32_t dw[5];
-      } uStack_1c;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 84, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int nRandByte;
-    int nKeyCharIdx;
-    int nKeyCharIdx2;
-    union {
-      uint8_t b[0x70];
-      uint32_t dw[0x1c];
-    } hashWorkBuf;
-    uint32_t local_9c_unused[16];
-    char cKeyChar;
-    uint8_t* pIdeaKeyBuf;
-    uint8_t* pShaHashBuf;
+    uint32_t aRandom[0x70 / sizeof(uint32_t)];
+    uint32_t aBlock[0x40 / sizeof(uint32_t)];
+    uint8_t aDigest[20];
     if (!pThis) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e);
       exit(-1);
     }
 
     srand(0x4fa7);
-    uint8_t* pRandBufPos = hashWorkBuf.b;
-    int nKeyCharOffset = 0x70;
-    do {
-      nKeyCharOffset--;
-      nRandByte = rand();
-      *pRandBufPos = (uint8_t)nRandByte;
-      pRandBufPos++;
-    } while (nKeyCharOffset);
+    uint8_t* pRandom = (uint8_t*)aRandom;
+    int nCount = sizeof(aRandom);
+    while (nCount--) {
+      *pRandom++ = (uint8_t)rand();
+    }
 
-    uint32_t nXorIdx = _time32(nullptr);
-    srand(nXorIdx);
-    nKeyCharOffset = 0;
-    nRandByte = 0;
-    do {
-      if (pThis[nKeyCharOffset] == '\0') {
-        nKeyCharOffset = 0;
+    srand(_time32(nullptr));
+    int nKeyIdx = 0;
+    for (int i = 0; i < (int)sizeof(aBlock); ++i) {
+      if (!pThis[nKeyIdx]) {
+        nKeyIdx = 0;
       }
 
-      nKeyCharIdx = nKeyCharOffset + 1;
-      cKeyChar = pThis[nKeyCharIdx];
-      __frame0.local_5c.b[nRandByte] = pThis[nKeyCharOffset];
-      if (cKeyChar == '\0') {
-        nKeyCharIdx = 0;
-      }
-
-      nKeyCharIdx2 = nKeyCharIdx + 1;
-      cKeyChar = pThis[nKeyCharIdx2];
-      __frame0.local_5c.b[nRandByte + 1] = pThis[nKeyCharIdx];
-      if (cKeyChar == '\0') {
-        nKeyCharIdx2 = 0;
-      }
-
-      nKeyCharOffset = nKeyCharIdx2 + 1;
-      cKeyChar = pThis[nKeyCharOffset];
-      __frame0.local_5c.b[nRandByte + 2] = pThis[nKeyCharIdx2];
-      if (cKeyChar == '\0') {
-        nKeyCharOffset = 0;
-      }
-
-      __frame0.local_5c.b[nRandByte + 3] = pThis[nKeyCharOffset];
-      nRandByte += 4;
-      nKeyCharOffset++;
-    } while (nRandByte < 0x40);
+      ((uint8_t*)aBlock)[i] = pThis[nKeyIdx];
+      ++nKeyIdx;
+    }
 
     NET_SID_CLIENT_InitSHAContext(0);
-    NET_SID_CLIENT_SHA1Compress(0, __frame0.local_5c.dw, __frame0.uStack_1c.dw);
+    NET_SID_CLIENT_SHA1Compress(0, aBlock, (uint32_t*)aDigest);
     NET_SID_CLIENT_ClearSHAContexts();
-    nXorIdx = 0;
-    do {
-      pIdeaKeyBuf = hashWorkBuf.b + nXorIdx;
-      *pIdeaKeyBuf ^= __frame0.uStack_1c.b[nXorIdx % 0x14];
-      pShaHashBuf = hashWorkBuf.b + (nXorIdx + 1);
-      *pShaHashBuf ^= __frame0.uStack_1c.b[nXorIdx + (uint32_t)(nXorIdx + 1) / 0x14 * -0x14 + 1];
-      pShaHashBuf = hashWorkBuf.b + (nXorIdx + 2);
-      *pShaHashBuf ^= __frame0.uStack_1c.b[nXorIdx + (uint32_t)(nXorIdx + 2) / 0x14 * -0x14 + 2];
-      pShaHashBuf = hashWorkBuf.b + (nXorIdx + 3);
-      *pShaHashBuf ^= __frame0.uStack_1c.b[nXorIdx + (uint32_t)(nXorIdx + 3) / 0x14 * -0x14 + 3];
-      nXorIdx += 4;
-    } while (nXorIdx < 0x70);
+    for (uint32_t i = 0; i < sizeof(aRandom); ++i) {
+      ((uint8_t*)aRandom)[i] ^= aDigest[i % sizeof(aDigest)];
+    }
 
-    nKeyCharOffset = 0;
-    uint32_t* pdwKeyMaterial = hashWorkBuf.dw;
-    do {
-      NET_SID_CLIENT_SetupIDEAKey(nKeyCharOffset, nSeed, pdwKeyMaterial);
-      NET_SID_CLIENT_InitSHAContext(nKeyCharOffset);
-      NET_SID_CLIENT_SHA1Compress(nKeyCharOffset, local_9c_unused, nullptr);
-      nKeyCharOffset++;
-      pdwKeyMaterial += 4;
-    } while (nKeyCharOffset < 3);
+    for (int i = 0; i < 3; ++i) {
+      NET_SID_CLIENT_SetupIDEAKey(i, nSeed, &aRandom[i * 4]);
+      NET_SID_CLIENT_InitSHAContext(i);
+      NET_SID_CLIENT_SHA1Compress(i, &aRandom[0x30 / sizeof(uint32_t)], nullptr);
+    }
 }
 
 // 1.14d mac: 0005adf2
@@ -327,40 +265,50 @@ void __fastcall NET_SID_CLIENT_EncodeBuffer(uint32_t * pdwData, uint32_t nDataSi
     }
 }
 
-// 1.14d mac: 0005b486
-static int32_t NET_SID_CLIENT_DecodeAndValidateBuffer(int * pnData, uint32_t nDataSize) {
-    uint32_t nSearchLimit;
-    int nNonNullCount;
-    char szRandKey[20];
-    int nCurByte;
-    NET_SID_CLIENT_GenerateRandomString(szRandKey, 0x14);
-    uint32_t nDecodedLen = NET_SID_CLIENT_DecodeCDKeyHash(pnData, nDataSize, szRandKey);
-    if (nDecodedLen && nDecodedLen < nDataSize) {
-      *(uint8_t*)((char*)pnData + nDecodedLen) = 0;
-      nDecodedLen++;
-      nNonNullCount = 0;
-      nSearchLimit = 0x80;
-      if (0x80 < nDecodedLen || (nSearchLimit = nDecodedLen , nDecodedLen != 0)) {
-        while (true) {
-          nCurByte = *pnData;
-          nSearchLimit--;
-          nNonNullCount++;
-          pnData = (int*)((char*)pnData + 1);
-          if ((char)nCurByte == '\0') {
-            break;
-          }
-          if (!nSearchLimit) {
-            return 0;
-          }
-        }
-
-        if (nNonNullCount) {
-          return 1;
-        }
-      }
+// Length of the NUL-terminated string at szText including its terminator, scanning at most
+// nSize bytes and never more than 128; 0 when no terminator is found in that range.
+static inline uint32_t NET_SID_CLIENT_GetTerminatedLength(const char* szText, uint32_t nSize) {
+    uint32_t nMax = 0x80;
+    uint32_t nLength = 0;
+    if (nSize <= nMax) {
+      nMax = nSize;
     }
 
+    if (!nMax) {
+      return 0;
+    }
+
+    do {
+      --nMax;
+      ++nLength;
+      if (!*szText++) {
+        return nLength;
+      }
+    } while (nMax);
+
     return 0;
+}
+
+// 1.14d mac: 0005b486
+static int32_t NET_SID_CLIENT_DecodeAndValidateBuffer(int * pnData, uint32_t nDataSize) {
+    char szRandKey[20];
+    NET_SID_CLIENT_GenerateRandomString(szRandKey, sizeof(szRandKey));
+    uint32_t nDecodedLen = NET_SID_CLIENT_DecodeCDKeyHash(pnData, nDataSize, szRandKey);
+    if (!nDecodedLen) {
+      return 0;
+    }
+
+    if (nDecodedLen >= nDataSize) {
+      return 0;
+    }
+
+    ((char*)pnData)[nDecodedLen] = '\0';
+    ++nDecodedLen;
+    if (!NET_SID_CLIENT_GetTerminatedLength((const char*)pnData, nDecodedLen)) {
+      return 0;
+    }
+
+    return 1;
 }
 
 // 1.14d mac: 0005b3a5
