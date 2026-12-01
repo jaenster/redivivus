@@ -3978,88 +3978,66 @@ void __fastcall DRAW_UI_INVENTORY_Gold(int32_t nGoldPanelMode) {
 }
 
 void __stdcall DRAW_UI_Inventory_DrawShop() {
-    D2UnitStrc* pUnit;
-    int32_t nTextWidth;
-    int nShopMode;
-    D2NpcShopTabStrc* pTabState;
-    D2GfxDataStrc sGfxData;
-    int32_t nLastFont;
-    int nShopModeLocal;
-    int32_t nNpcGuid;
-    int nTabX;
     if (DrawShopRelated == 1) {
       gaNpcShopButtons[0].nDrawCallback = 0;
       gaNpcShopButtons[1].nDrawCallback = 0;
       gaNpcShopButtons[2].nDrawCallback = 0;
       gaNpcShopButtons[3].nDrawCallback = 0;
       g_nCurrentInventoryPage = 1;
-      pUnit = UNIT::Player::GetPlayerUnit_UI();
-      pUnit = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory);
-      Cursor::ITEM_SetItemOnHand(pUnit);
+      D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+      Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory));
       DrawShopRelated = 0;
     }
 
+    D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = gpNpcMenuShopInventoryDC6;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    BOOL bHasGuid = npcmenu::GetInteractedUnitGuid(&nNpcGuid);
-    if (bHasGuid) {
-      pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
-      if (pUnit) {
-        DRAW_UI_InventoryContent(pUnit);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+
+    int32_t nNpcGuid;
+    if (npcmenu::GetInteractedUnitGuid(&nNpcGuid)) {
+      D2UnitStrc* pNpc = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
+      if (pNpc) {
+        DRAW_UI_InventoryContent(pNpc);
       }
     }
 
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
-    int nI = 0;
-    if (gaNpcShopButtonTable[0] > 0) {
-      do {
-        sGfxData.nFrameNumber = (uint32_t)gaNpcShopButtons[nI].wCurrentSelection + gaNpcShopButtons[nI].nDrawCallback;
-        /* Draws the buttons of a npc */ D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, NPCButtonArray[nI + CurrentNpcButtonSelection * 4] - 1 + gnPanelOffsetX, gnPanelOffsetY - 0x3f + ScreenSizeY, -1, DRAW_SOLID, nullptr);
-        nI++;
-      } while (nI < gaNpcShopButtonTable[0]);
+    for (int i = 0; i < gaNpcShopButtonTable[0]; i++) {
+      sGfxData.nFrameNumber = gaNpcShopButtons[i].wCurrentSelection + gaNpcShopButtons[i].nDrawCallback;
+      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, NPCButtonArray[CurrentNpcButtonSelection * 4 + i] + gnPanelOffsetX - 1, ScreenSizeY + gnPanelOffsetY - 0x3f, -1, DRAW_SOLID, nullptr);
     }
 
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    int nTabIdx = 0;
-    if (AmountOfNPCTabs > 0) {
-      uint16_t* pwTabText;
-      /* Draws the NPC tabs */ nTabX = 0;
-      pTabState = &gaNpcShopTabs[0];
-      do {
-        nI = 0;
-        if (pTabState->nSelected) {
-          nI = 4;
-        }
-        if (pTabState->nHasItems) {
-          pwTabText = D2Lang::StrTable::strtable::GetLocaleString(pTabState->nStringId);
-          /* Write Armor / weapon / misc tab's text */ nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pwTabText);
-          sGfxData.pDC6 = UI_GFX;
-          if (nI == 4) {
-            sGfxData.nFrameNumber = nTabIdx;
-          } else if (!nI) {
-            sGfxData.nFrameNumber = nTabIdx + 4;
-          }
+    for (int i = 0; i < AmountOfNPCTabs; i++) {
+      int nColor = 0;
+      if (gaNpcShopTabs[i].nSelected) {
+        nColor = 4;
+      }
 
-          /* Borders around NPC tabs (armor/weapons/weapons/misc) */ D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nTabX + gnPanelOffsetX, gnPanelOffsetY - 0x1c1 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
-          nShopMode = npcmenu::NPCMENU_GetCurrentShopMode();
-          if (!nShopMode) {
-            D2Win::Src::D2WinFont::DRAW_text(pwTabText, pTabState->nTextX - nTextWidth / 2 + gnPanelOffsetX, pTabState->nTextY + gnPanelOffsetY - 0x1e0 + ScreenSizeY, nI, 0);
-          }
+      if (gaNpcShopTabs[i].nHasItems) {
+        uint16_t* pwszTabText = D2Lang::StrTable::strtable::GetLocaleString(gaNpcShopTabs[i].nStringId);
+        int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pwszTabText);
+        sGfxData.pDC6 = UI_GFX;
+        if (nColor == 4) {
+          sGfxData.nFrameNumber = i;
+        } else if (nColor == 0) {
+          sGfxData.nFrameNumber = i + 4;
         }
 
-        nTabX += 0x50;
-        nTabIdx++;
-        pTabState++;
-      } while (nTabIdx < AmountOfNPCTabs);
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, i * 0x50 + gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x1c1, -1, DRAW_SOLID, nullptr);
+        if (!npcmenu::NPCMENU_GetCurrentShopMode()) {
+          D2Win::Src::D2WinFont::DRAW_text(pwszTabText, gaNpcShopTabs[i].nTextX - nTextWidth / 2 + gnPanelOffsetX, gaNpcShopTabs[i].nTextY + gnPanelOffsetY + ScreenSizeY - 0x1e0, nColor, 0);
+        }
+      }
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
