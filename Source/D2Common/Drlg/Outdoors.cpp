@@ -114,59 +114,30 @@ static int __stdcall DRLGOUTDOOR_GetPrimaryWallGridFlags(int32_t nGridX, int32_t
 
 // Already documented — existing description is accurate and meaningful.
 static int __stdcall DRLGOUTDOOR_ValidateSubTilePlacement(D2UnkOutdoorStrc * pOutdoorCtx, int pBaseGridX, int pBaseGridY, D2DrlgCoordStrc * pSubRect, D2LvlSubTxt * pSubLvl) {
-    int nGridIndex;
-    int nSubTileFlags;
-    int nCallbackResult;
-    fpDrlgOutdoorValidateBorderCell pfnValidator;
-    int nX;
-    uint32_t floorFlag;
-    uint32_t wallFlag;
-    int dy;
-    int dx;
-    int nGridStride = pSubLvl->GridSize;
-    for (dy = 0; dy < pSubRect->nHeight; dy++) {
-      for (dx = 0; dx < pSubRect->nWidth; dx++) {
-        if (pSubLvl->pDrlgFile->nFloorLayers) {
-          floorFlag = DrlgGrid::GetGridFlags(&pSubLvl->pFloorGrid, pSubRect->nPosX + dx, pSubRect->nPosY + dy);
-        } else {
-          floorFlag = 0;
-        }
-        if (pSubLvl->pDrlgFile->nWallLayers) {
-          wallFlag = DrlgGrid::GetGridFlags(pSubLvl->pWallGrid, pSubRect->nPosX + dx, pSubRect->nPosY + dy);
-        } else {
-          wallFlag = 0;
-        }
-
-        nGridIndex = pSubLvl->GridSize * dy + (pBaseGridY - pBaseGridY % nGridStride);
-        nX = pSubLvl->GridSize * dx + (pBaseGridX - pBaseGridX % nGridStride);
-        nSubTileFlags = DrlgGrid::GetGridFlags(pOutdoorCtx->pPrimaryFloorGrid, nX, nGridIndex);
-        pfnValidator = pOutdoorCtx->pfnValidateBorderCell;
-        if (!pfnValidator) {
-          if (wallFlag & 1) {
-            nCallbackResult = (wallFlag >> 8 & 0xff) - 1;
-            if (nCallbackResult != pOutdoorCtx->nPrevBorderPresetId && pOutdoorCtx->nLevelPrestId + nCallbackResult != nSubTileFlags) {
-              return 0;
-            }
-
-            nGridIndex = pOutdoorCtx->pfnIsPresetFree(pOutdoorCtx->pLevel, nX, nGridIndex);
-            if (!nGridIndex) {
-              return 0;
-            }
-          } else {
-            if (floorFlag & 2) {
-              pfnValidator = (fpDrlgOutdoorValidateBorderCell)pOutdoorCtx->pfnTestPreset;
-              wallFlag = 0;
-              floorFlag = 0;
-              nSubTileFlags = 0;
-              nGridIndex = (*pfnValidator)(pOutdoorCtx->pLevel, nX, nGridIndex, nSubTileFlags, floorFlag, wallFlag);
-              if (!nGridIndex) {
-                return 0;
-              }
-            }
+    pBaseGridX -= pBaseGridX % pSubLvl->GridSize;
+    pBaseGridY -= pBaseGridY % pSubLvl->GridSize;
+    for (int dy = 0; dy < pSubRect->nHeight; dy++) {
+      for (int dx = 0; dx < pSubRect->nWidth; dx++) {
+        int nFloorFlags = DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline(pSubRect->nPosX + dx, pSubRect->nPosY + dy, pSubLvl);
+        int nWallFlags = DRLGOUTDOOR_GetPrimaryWallGridFlagsInline(pSubRect->nPosX + dx, pSubRect->nPosY + dy, pSubLvl);
+        int nX = pBaseGridX + dx * pSubLvl->GridSize;
+        int nY = pBaseGridY + dy * pSubLvl->GridSize;
+        int nGridFlags = DrlgGrid::GetGridFlags(pOutdoorCtx->pPrimaryFloorGrid, nX, nY);
+        if (pOutdoorCtx->pfnValidateBorderCell) {
+          if (!pOutdoorCtx->pfnValidateBorderCell(pOutdoorCtx->pLevel, nX, nY, nGridFlags, nFloorFlags, nWallFlags)) {
+            return 0;
           }
-        } else {
-          nGridIndex = (*pfnValidator)(pOutdoorCtx->pLevel, nX, nGridIndex, nSubTileFlags, floorFlag, wallFlag);
-          if (!nGridIndex) {
+        } else if (nWallFlags & 1) {
+          int nStyle = ((nWallFlags >> 8) & 0xff) - 1;
+          if (nStyle != pOutdoorCtx->nPrevBorderPresetId && nStyle + pOutdoorCtx->nLevelPrestId != nGridFlags) {
+            return 0;
+          }
+
+          if (!pOutdoorCtx->pfnIsPresetFree(pOutdoorCtx->pLevel, nX, nY)) {
+            return 0;
+          }
+        } else if (nFloorFlags & 2) {
+          if (!pOutdoorCtx->pfnTestPreset(pOutdoorCtx->pLevel, nX, nY, 0, 0, 0)) {
             return 0;
           }
         }
@@ -235,73 +206,52 @@ void __stdcall DRLGOUTDOOR_ApplySubTileToGrid(int nBaseX, int nBaseY, D2UnkOutdo
 
 // Shuffles candidate border subtile positions using current level seed, then tries each until `ValidateSubTilePlacement` approves and calls `ApplySubTileToGrid`. Defaults to random variant (pRect[5]) and returns as soon as a placement succeeds when the level flag indicates only one patch per run.
 BOOL __stdcall DRLGOUTDOOR_PlaceRandomBorderSubTiles(D2UnkOutdoorStrc * pOutdoorCtx, D2LvlSubTxt * pLevelPtr, int * pRect) {
-    uint32_t randIndexA;
-    int tempY;
-    uint32_t randIndexB;
-    int aPositions[513];
-    int nShuffleGridY;
-    int strictCornerLimit;
-    int posIter;
-    uint32_t variantCount;
-    uint32_t uTemp;
-    bool isNotBaseLvlSub = pOutdoorCtx->nLvlSubId != 1;
-    D2DrlgLevelStrc* pDVar1 = pOutdoorCtx->pLevel;
-    if (pDVar1->eD2LevelId < 2 || (variantCount = 1 , pDVar1->eD2LevelId > 7)) {
-      variantCount = 0;
-    }
-    if (isNotBaseLvlSub || (posIter = -1 , !(pDVar1->pDrlgLevelData.pDrlgLevelOutdoorsData->dwFlags & 0xc))) {
-      posIter = 1;
+    D2CoordStrc aPositions[256];
+    int bWilderness;
+    int bSkipCenter;
+    D2DrlgGridStrc* pCoordsGrid = pOutdoorCtx->pCoordsGrid;
+    D2DrlgLevelStrc* pLevel = pOutdoorCtx->pLevel;
+    int bBaseLvlSub = pOutdoorCtx->nLvlSubId == 1;
+    int nBorderFlags = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->dwFlags & 0xc;
+    if (pLevel->eD2LevelId >= 2 && pLevel->eD2LevelId <= 7) {
+      bWilderness = 1;
+    } else {
+      bWilderness = 0;
     }
 
-    posIter = pOutdoorCtx->pCoordsGrid->nWidth - pRect[2] * pLevelPtr->GridSize + posIter;
-    int posIndex = pOutdoorCtx->pCoordsGrid->nHeight - pRect[3] * pLevelPtr->GridSize + 1;
-    uint32_t totalPositions = posIndex * posIter;
-    if (!totalPositions) {
-      return 0;
-    }
-    if (isNotBaseLvlSub || !variantCount || posIter >= 6 || (strictCornerLimit = 1 , posIndex >= 6)) {
-      strictCornerLimit = 0;
-    }
-    if ((int)totalPositions > 0) {
-      int tempX;
-      posIndex = 0;
-      do {
-        tempX = posIndex / posIter;
-        tempY = posIndex % posIter;
-        posIndex++;
-        aPositions[posIndex * 2 - 2] = tempY;
-        aPositions[posIndex * 2 - 1] = tempX;
-      } while (posIndex < (int)totalPositions);
-
-      randIndexA = totalPositions;
-      if ((int)totalPositions > 0) {
-        do {
-          variantCount = randIndexA;
-          randIndexA = D2_SeedRollLimited(&pDVar1->sSeed, totalPositions);
-          randIndexB = D2_SeedRollLimited(&pDVar1->sSeed, totalPositions);
-          uTemp = variantCount - 1;
-          variantCount = uTemp;
-          posIndex = aPositions[randIndexA * 2];
-          nShuffleGridY = aPositions[randIndexA * 2 + 1];
-          aPositions[randIndexA * 2] = aPositions[randIndexB * 2];
-          aPositions[randIndexA * 2 + 1] = aPositions[randIndexB * 2 + 1];
-          tempX = nShuffleGridY;
-          aPositions[randIndexB * 2] = posIndex;
-          aPositions[randIndexB * 2 + 1] = tempX;
-          randIndexA = variantCount;
-        } while (uTemp);
+    int nExtraWidth = bBaseLvlSub && nBorderFlags ? -1 : 1;
+    int nWidth = pCoordsGrid->nWidth - pRect[2] * pLevelPtr->GridSize + nExtraWidth;
+    int nHeight = pCoordsGrid->nHeight - pRect[3] * pLevelPtr->GridSize + 1;
+    int nPositions = nWidth * nHeight;
+    if (nPositions) {
+      if (bBaseLvlSub && bWilderness && nWidth < 6 && nHeight < 6) {
+        bSkipCenter = 1;
+      } else {
+        bSkipCenter = 0;
       }
-    }
 
-    for (posIter = 0; posIter < (int)totalPositions; posIter++) {
-      if (!strictCornerLimit || aPositions[posIter * 2] != 2 || aPositions[posIter * 2 + 1] != 2) {
-        posIndex = DRLGOUTDOOR_ValidateSubTilePlacement(pOutdoorCtx, aPositions[posIter * 2], aPositions[posIter * 2 + 1], (D2DrlgCoordStrc*)pRect, pLevelPtr);
-        if (posIndex) {
-          variantCount = pRect[5];
-          randIndexA = D2_SeedRollLimited(&pDVar1->sSeed, variantCount);
-          DRLGOUTDOOR_ApplySubTileToGrid(aPositions[posIter * 2], aPositions[posIter * 2 + 1], pOutdoorCtx, (D2DrlgCoordStrc*)pRect, pLevelPtr, (pRect[2] + 1) * (randIndexA + 1));
-          if (!pLevelPtr->BordType || pLevelPtr->BordType == 1) {
-            return 1;
+      for (int i = 0; i < nPositions; i++) {
+        aPositions[i].nX = i % nWidth;
+        aPositions[i].nY = i / nWidth;
+      }
+
+      for (int i = 0; i < nPositions; i++) {
+        int nIndexA = D2_SeedRollLimited(&pLevel->sSeed, nPositions);
+        int nIndexB = D2_SeedRollLimited(&pLevel->sSeed, nPositions);
+        D2CoordStrc tSwap = aPositions[nIndexA];
+        aPositions[nIndexA] = aPositions[nIndexB];
+        aPositions[nIndexB] = tSwap;
+      }
+
+      for (int i = 0; i < nPositions; i++) {
+        int nX = aPositions[i].nX;
+        int nY = aPositions[i].nY;
+        if (!bSkipCenter || nX != 2 || nY != 2) {
+          if (DRLGOUTDOOR_ValidateSubTilePlacement(pOutdoorCtx, nX, nY, (D2DrlgCoordStrc*)pRect, pLevelPtr)) {
+            DRLGOUTDOOR_ApplySubTileToGrid(nX, nY, pOutdoorCtx, (D2DrlgCoordStrc*)pRect, pLevelPtr, (D2_SeedRollLimited(&pLevel->sSeed, pRect[5]) + 1) * (pRect[2] + 1));
+            if (pLevelPtr->BordType == 0 || pLevelPtr->BordType == 1) {
+              return 1;
+            }
           }
         }
       }
