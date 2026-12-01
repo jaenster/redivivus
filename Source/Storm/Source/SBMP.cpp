@@ -1110,10 +1110,10 @@ static int __fastcall SBMP_DecodePcxFile(D2MPQFileStrc * hFile, uint8_t * palett
 }
 
 // @blizzard DecodePcxMem (SBMP.CPP)
-static int __thiscall SBMP_DecodePcxMem(uint32_t * pWidth, D2PcxHeaderStrc * gifData, int dataSize, uint8_t * palette, uint8_t * pixels, int dstSize, int * pHeight, int * pBpp) {
-    uint32_t width = (uint32_t)gifData->wXMax - (uint32_t)gifData->wXMin + 1;
-    int nBpp = (uint32_t)gifData->byBitsPerPixel * (uint32_t)gifData->byPlanes;
-    int nHeight = (uint32_t)gifData->wYMax - (uint32_t)gifData->wYMin + 1;
+static int __fastcall SBMP_DecodePcxMem(D2PcxHeaderStrc * pHeader, uint32_t dataSize, uint8_t * palette, uint8_t * pixels, uint32_t dstSize, uint32_t * pWidth, int * pHeight, int * pBpp) {
+    uint32_t width = pHeader->wXMax - pHeader->wXMin + 1;
+    int nHeight = pHeader->wYMax - pHeader->wYMin + 1;
+    int nBpp = pHeader->byBitsPerPixel * pHeader->byPlanes;
     if (pWidth) {
       *pWidth = width;
     }
@@ -1123,28 +1123,24 @@ static int __thiscall SBMP_DecodePcxMem(uint32_t * pWidth, D2PcxHeaderStrc * gif
     if (pBpp) {
       *pBpp = nBpp;
     }
+
     if (pixels) {
-      uint32_t dstSize_00;
-      dstSize_00 = (nBpp + 7 >> 3) * nHeight * width;
-      if ((uint32_t)dstSize < dstSize_00) {
-        dstSize_00 = dstSize;
+      uint32_t nLimit = (nBpp + 7) / 8 * nHeight * width;
+      if (dstSize < nLimit) {
+        nLimit = dstSize;
       }
 
-      SBMP_UncompressPcxImage(pixels, &gifData[1].byManufacturer, dstSize_00, dataSize - (nBpp == 8 ? 0x301 : 0) - 0x80, width, (uint32_t)gifData->wBytesPerLine, (uint32_t)gifData->byPlanes);
-    }
-    if (!(palette && nBpp == 8)) {
-      return 1;
+      SBMP_UncompressPcxImage(pixels, (uint8_t*)(pHeader + 1), nLimit, dataSize - (nBpp == 8 ? 0x301 : 0) - sizeof(D2PcxHeaderStrc), width, pHeader->wBytesPerLine, pHeader->byPlanes);
     }
 
-    uint8_t* pSrcPalette = (uint8_t*)((char*)gifData + (dataSize - 0x2fe));
-    uint8_t* pDstPalette = palette + 2;
-    for (nHeight = 0; nHeight < 0x100; nHeight++) {
-      pDstPalette[-2] = pSrcPalette[-2];
-      pDstPalette[-1] = pSrcPalette[-1];
-      *pDstPalette = *pSrcPalette;
-      pDstPalette[1] = '\0';
-      pSrcPalette += sizeof(D2SBmpRgbTripleStrc);
-      pDstPalette += sizeof(PALETTEENTRY);
+    if (palette && nBpp == 8) {
+      D2SBmpRgbTripleStrc* pColors = (D2SBmpRgbTripleStrc*)((uint8_t*)pHeader + dataSize - sizeof(D2SBmpRgbTripleStrc) * 256);
+      for (int i = 0; i < 256; i++) {
+        palette[i * 4 + 0] = pColors[i].byRed;
+        palette[i * 4 + 1] = pColors[i].byGreen;
+        palette[i * 4 + 2] = pColors[i].byBlue;
+        palette[i * 4 + 3] = 0;
+      }
     }
 
     return 1;
@@ -1188,7 +1184,7 @@ BOOL __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, vo
           }
         case 2:
           {
-            iResult = SBMP_DecodePcxMem(pnWidth, (D2PcxHeaderStrc*)pData, nDataSize, (uint8_t*)pPalette, pbPixels, nPixelBufSize, (int*)pnHeight, (int*)pnBpp);
+            iResult = SBMP_DecodePcxMem((D2PcxHeaderStrc*)pData, nDataSize, (uint8_t*)pPalette, pbPixels, nPixelBufSize, pnWidth, (int*)pnHeight, (int*)pnBpp);
             return iResult;
           }
         case 3:
