@@ -13642,8 +13642,11 @@ start	end	name	tu	symbol	method	detail
 00670750	00670798	D2Common::Drlg::TileSub::AddSecondaryBorder	Source/D2Common/Drlg/TileSub	?AddSecondaryBorder@TileSub@Drlg@D2Common@@YIXPAUD2UnkOutdoorStrc@@@Z	sourcemap	sourcemap TileSub.cpp.map
 006707a0	00670809	D2Common::Drlg::SubTypeWpShrine	Source/D2Common/Drlg/Drlg	?SubTypeWpShrine@Drlg@D2Common@@YIXPAUD2DrlgWallLayerGridsStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
 00670810	00670855	D2Common::Drlg::DRLGMAZE_IsPresetSingleFile	Source/D2Common/Drlg/Maze	?DRLGMAZE_IsPresetSingleFile@Drlg@D2Common@@YIHPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
+00670860	00670873	D2Common::Drlg::Maze::DRLGMAZE_SetRoomSizeFromMazeTxtInline	Source/D2Common/Drlg/Maze	?DRLGMAZE_SetRoomSizeFromMazeTxtInline@Maze@Drlg@D2Common@@YAXPAUD2RoomExStrc@@@Z	exact	identical code, 7 insns
 00670880	00670958	D2Common::Drlg::Maze::DRLGMAZE_PlaceRoomAdjacent	Source/D2Common/Drlg/Maze	?DRLGMAZE_PlaceRoomAdjacent@Maze@Drlg@D2Common@@YGHHPAUD2RoomExStrc@@0@Z	sourcemap	sourcemap Maze.cpp.map
+00670960	0067096e	D2Common::Drlg::Maze::DRLGMAZE_IsPresetUnsetInline	Source/D2Common/Drlg/Maze	?DRLGMAZE_IsPresetUnsetInline@Maze@Drlg@D2Common@@YAHPAUD2RoomExStrc@@@Z	exact	identical code, 6 insns
 00670970	00670994	D2Common::Drlg::Maze::DRLGMAZE_SetRoomPresetDirect	Source/D2Common/Drlg/Maze	?DRLGMAZE_SetRoomPresetDirect@Maze@Drlg@D2Common@@YGPAUD2RoomExStrc@@PAU4@HHH@Z	sourcemap	sourcemap Maze.cpp.map
+006709a0	006709a7	D2Common::Drlg::Maze::DRLGMAZE_SetPickedFile	Source/D2Common/Drlg/Maze	?DRLGMAZE_SetPickedFile@Maze@Drlg@D2Common@@YAXPAUD2RoomExStrc@@H@Z	exact	identical code between 00670970 and 006709b0
 006709b0	00670c09	D2Common::Drlg::Maze::DRLGMAZE_PickRoomPreset	Source/D2Common/Drlg/Maze	?DRLGMAZE_PickRoomPreset@Maze@Drlg@D2Common@@YGPAUD2RoomExStrc@@PAU4@H@Z	sourcemap	sourcemap Maze.cpp.map
 00670c10	00670c61	D2Common::Drlg::Maze::DRLGMAZE_FindAndReplacePreset	Source/D2Common/Drlg/Maze	?DRLGMAZE_FindAndReplacePreset@Maze@Drlg@D2Common@@YGPAUD2RoomExStrc@@PAUD2DrlgLevelStrc@@HHHH@Z	sourcemap	sourcemap Maze.cpp.map
 00670c70	00670d69	D2Common::Drlg::Maze::DRLGMAZE_PickRoomPresets	Source/D2Common/Drlg/Maze	?DRLGMAZE_PickRoomPresets@Maze@Drlg@D2Common@@YGXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
@@ -13684,6 +13687,7 @@ start	end	name	tu	symbol	method	detail
 006735f0	006738b7	D2Common::Drlg::Maze::ForAllButDenOfEvil	Source/D2Common/Drlg/Maze	?ForAllButDenOfEvil@Maze@Drlg@D2Common@@YIXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
 006738c0	00673a5d	D2Common::Drlg::Maze::DRLGMAZE_SelectRandomPresetFile	Source/D2Common/Drlg/Maze	?DRLGMAZE_SelectRandomPresetFile@Maze@Drlg@D2Common@@YGXHPAUD2DrlgLevelStrc@@PAUD2DrlgMapStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
 00673a60	00673aea	D2Common::Drlg::Maze::InitAllRoomsEx	Source/D2Common/Drlg/Maze	?InitAllRoomsEx@Maze@Drlg@D2Common@@YGXPAUD2RoomExStrc@@PAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
+00673af0	00673b0b	D2Common::Drlg::Maze::DRLGMAZE_InitLevelRoomsInline	Source/D2Common/Drlg/Maze	?DRLGMAZE_InitLevelRoomsInline@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z	exact	identical code, 13 insns
 00673b10	00673b2f	D2Common::Drlg::Maze::DRLGMAZE_InitializeLevel	Source/D2Common/Drlg/Maze	?DRLGMAZE_InitializeLevel@Maze@Drlg@D2Common@@YIXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
 00673b30	00673fdd	D2Common::Drlg::Maze::DRLGMAZE_GenerateLevel	Source/D2Common/Drlg/Maze	?DRLGMAZE_GenerateLevel@Maze@Drlg@D2Common@@YIXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
 00673fe0	00673fe8	D2Common::Drlg::Maze::DRLGMAZE_ResetMazeRecord	Source/D2Common/Drlg/Maze	?DRLGMAZE_ResetMazeRecord@Maze@Drlg@D2Common@@YIXPAUD2DrlgLevelStrc@@H@Z	sourcemap	sourcemap Maze.cpp.map
@@ -13906,6 +13910,8 @@ start	end	name	tu	symbol	method	detail
 0067fcd0	0067fd1e	D2Common::Drlg::OutWild::DRLGOUTROOM_GetPresetVariantFromGridCell	Source/D2Common/Drlg/OutWild	?DRLGOUTROOM_GetPresetVariantFromGridCell@OutWild@Drlg@D2Common@@YGHIHH@Z	sourcemap	sourcemap OutWild.cpp.map
 0067fd20	0067fe83	D2Common::Drlg::OutWild::DRLGOUTROOM_PlaceRiverCrossingPreset	Source/D2Common/Drlg/OutWild	?DRLGOUTROOM_PlaceRiverCrossingPreset@OutWild@Drlg@D2Common@@YGXPAUD2DrlgLevelStrc@@H@Z	sourcemap	sourcemap OutWild.cpp.map
 0067fe90	0067ffa6	D2Common::Drlg::OutWild::DRLGOUTROOM_SpawnVerticalBorderPresets	Source/D2Common/Drlg/OutWild	?DRLGOUTROOM_SpawnVerticalBorderPresets@OutWild@Drlg@D2Common@@YGXPAUD2DrlgLevelStrc@@H@Z	sourcemap	sourcemap OutWild.cpp.map
+0067ffb0	0067ffed	D2Common::Drlg::OutWild::DRLGOUTROOM_IsBorderCornerInline	Source/D2Common/Drlg/OutWild	?DRLGOUTROOM_IsBorderCornerInline@OutWild@Drlg@D2Common@@YAHPAUD2DrlgVertexStrc@@0@Z	exact	identical code, 27 insns
+0067fff0	00680037	D2Common::Drlg::OutWild::DRLGOUTROOM_IsJunctionVertexInline	Source/D2Common/Drlg/OutWild	?DRLGOUTROOM_IsJunctionVertexInline@OutWild@Drlg@D2Common@@YAHPAUD2DrlgVertexStrc@@@Z	exact	identical code, 31 insns
 00680040	00680065	D2Common::Drlg::OutWild::DRLGOUTROOM_IsBorderRunEndInline	Source/D2Common/Drlg/OutWild	?DRLGOUTROOM_IsBorderRunEndInline@OutWild@Drlg@D2Common@@YAHPAUD2DrlgVertexStrc@@@Z	exact	identical code, 14 insns
 00680070	00680196	D2Common::Drlg::OutWild::DRLGOUTROOM_MarkBorderJunctions	Source/D2Common/Drlg/OutWild	?DRLGOUTROOM_MarkBorderJunctions@OutWild@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap OutWild.cpp.map
 006801a0	006801ec	D2Common::Drlg::OutWild::DRLGOUTROOM_SpawnCornerFillPreset	Source/D2Common/Drlg/OutWild	?DRLGOUTROOM_SpawnCornerFillPreset@OutWild@Drlg@D2Common@@YGHPAUD2DrlgLevelStrc@@HH@Z	sourcemap	sourcemap OutWild.cpp.map

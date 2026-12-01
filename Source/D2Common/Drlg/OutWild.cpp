@@ -499,7 +499,9 @@ void __fastcall InitAct1OutdoorLevel(D2DrlgLevelStrc * pLevel) {
     DRLGOUTROOM_SpawnAct1LevelPresets(pLevel);
 }
 
-static void * keep_00680040 = (0 ? (DRLGOUTROOM_IsBorderRunEndInline(*(D2DrlgVertexStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0067fcd0 = (0 ? (DRLGOUTROOM_GetPresetVariantFromGridCell(*(uint32_t *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_0067ffb0 = (0 ? (DRLGOUTROOM_IsBorderCornerInline(*(D2DrlgVertexStrc * *)0, *(D2DrlgVertexStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0067fff0 = (0 ? (DRLGOUTROOM_IsJunctionVertexInline(*(D2DrlgVertexStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00680040 = (0 ? (DRLGOUTROOM_IsBorderRunEndInline(*(D2DrlgVertexStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::OutWild
