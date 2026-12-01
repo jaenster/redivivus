@@ -1656,6 +1656,7 @@ C	UIWidget	0	struct
 C	UIWidgetBase	0	struct
 C	UIWidgetVtable	0	struct
 C	UI_ShowGoldTransactionDialog_Slotm14	0	union
+C	UnicodeChar	0	struct
 C	UpdateGatewaysFromIni_Slotm1c	0	union
 C	VS_FIXEDFILEINFO	0	struct
 C	WIN32_FIND_DATA	0	struct
@@ -2295,7 +2296,7 @@ V	D2InventoryTxt	ac4cdfc3104a2ddd	ok
 V	D2ItemCalcContextStrc	8f882d0236f255e7	ok
 V	D2ItemClassCandidateStrc	4477f574f4695fef	ok
 V	D2ItemDupeCacheEntryStrc	f55ab3d6ae769383	ok
-V	D2ItemGenContextStrc	d09065110365a42c	ok
+V	D2ItemGenContextStrc	4707f2e5a9e61107	ok
 V	D2ItemInventoryNodeStrc	a62de62a759c014f	ok
 V	D2ItemRatioTxt	848063428f9d4bfc	ok
 V	D2ItemSpellStrc	dcd116bd4b87c2e7	ok
@@ -3031,6 +3032,7 @@ V	UIWidget	eddf84f4a648d6fe	ok
 V	UIWidgetBase	c72b22f087f19e07	ok
 V	UIWidgetVtable	5c57ffa4758e836e	ok
 V	UI_ShowGoldTransactionDialog_Slotm14	207047b30f9865b2	ok
+V	UnicodeChar	5f30c965cc3f6f36	ok
 V	UpdateGatewaysFromIni_Slotm1c	eeb721ad3847828d	ok
 V	VS_FIXEDFILEINFO	d0efb5ad40ee5d3e	ok
 V	WIN32_FIND_DATA	adaf92b39a584ab3	ok

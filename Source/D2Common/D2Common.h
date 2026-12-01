@@ -8702,7 +8702,7 @@ eD2BodyLoc __stdcall GetBodyLocation(struct D2UnitStrc * pUnit);
 void __stdcall SetBodyLoc(struct D2UnitStrc * pUnit, eD2BodyLoc eBodyLoc);
 struct D2SeedStrc * __stdcall GetItemSeed(struct D2UnitStrc * pUnit);
 void __stdcall ResetItemSeed(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetModSeed(struct D2UnitStrc * pUnit);
+uint32_t __stdcall GetModSeed(struct D2UnitStrc * pUnit);
 void __stdcall SetModSeed(struct D2UnitStrc * pUnit, int32_t nModSeed);
 // Returns nQuality from D2UnitDataItemStrc. Returns 2 (NORMAL) if unit is null, not an item, or has no item data. Thirty-seven bytes reading the unit from [EBP+8] and touching EAX only, so it preserves ECX; CalculateTransactionCost_Impl carries a magic-or-better flag there across this call.
 int __stdcall GetItemQuality(struct D2UnitStrc * pUnit);

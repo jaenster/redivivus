@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1402 records, arm64: 1369 records; none on any other target.
+// i686: 1402 records, arm64: 1370 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -18246,7 +18246,7 @@ static const char kPart7[] =
     "int nPosX;\n"
     "int nPosY;\n"
     "struct D2RoomStrc *pDrlgRoom;\n"
-    "short usually_one;\n"
+    "uint16_t usually_one;\n"
     "short wItemFormat;\n"
     "int bFromCustomData;\n"
     "eD2ItemQuality eQuality;\n"
@@ -32325,6 +32325,7 @@ static const char kPart0[] =
     "struct UIWidgetBase;\n"
     "struct UIWidgetVtable;\n"
     "union UI_ShowGoldTransactionDialog_Slotm14;\n"
+    "struct UnicodeChar;\n"
     "union UpdateGatewaysFromIni_Slotm1c;\n"
     "struct VS_FIXEDFILEINFO;\n"
     "struct WAVEFORMATEX;\n"
@@ -48979,7 +48980,7 @@ static const char kPart7[] =
     "int nPosX;\n"
     "int nPosY;\n"
     "struct D2RoomStrc *pDrlgRoom;\n"
-    "short usually_one;\n"
+    "uint16_t usually_one;\n"
     "short wItemFormat;\n"
     "int bFromCustomData;\n"
     "eD2ItemQuality eQuality;\n"
@@ -60936,6 +60937,9 @@ static const char kPart12[] =
     "int32_t nTransactionTypeSaved;\n"
     "void *pAllocCtx;\n"
     "};\n"
+    "struct UnicodeChar {\n"
+    "uint16_t wChar;\n"
+    "};\n"
     "union UpdateGatewaysFromIni_Slotm1c {\n"
     "int nFieldLen;\n"
     "char *nTmp1;\n"
@@ -61235,7 +61239,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1369;
+static const int kRecords = 1370;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

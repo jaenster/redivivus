@@ -213,7 +213,7 @@ void __stdcall ResetItemSeed(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0016f955
-int32_t __stdcall GetModSeed(D2UnitStrc * pUnit) {
+uint32_t __stdcall GetModSeed(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->nModSeed;
     }
