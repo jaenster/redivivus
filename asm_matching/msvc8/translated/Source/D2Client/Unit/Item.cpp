@@ -1679,8 +1679,7 @@ static void __stdcall ITEM_PlaceItemInContainer(D2UnitStrc * pItem, uint16_t nY,
     }
 
     if (pOwner == Player::GetPlayerUnit_UI() && nInvPage == INVPAGE_CUBE) {
-      int32_t nClassId = pItem->nClassId;
-      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
       if (pItemsTxt->dwCode == 0x20747368 || pItemsTxt->dwCode == 0x20326671) {
         UI::Inv::INV_StartCubeTransmuteAnim(pItemsTxt->dwCode);
       }
