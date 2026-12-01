@@ -1461,15 +1461,7 @@ void __fastcall FASTCMP_DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pD
 }
 
 // Decompress indexed RLE frames from a source DCC linked-list and write palette-converted DC6Block frames into a destination DC6 sprite
-uint32_t __fastcall FASTCMP_DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, DC6 * pDCCDest) {
-    DC6Block* pNewFrame;
-    uint32_t nDirectionIndex;
-    uint32_t nFrameTableIndex;
-    ::TCELENTRY* nFrameInDir;
-    uint8_t* pbCompressedData;
-    uint32_t nCompressedSize;
-    uint32_t dwFrameFlags;
-    uint8_t* pMemoryToFree;
+void __fastcall FASTCMP_DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, DC6 * pDCCDest) {
     if (pDCCSrc->dwFlags & 4) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
       exit(-1);
@@ -1478,40 +1470,28 @@ uint32_t __fastcall FASTCMP_DecompressRLEWithPaletteConversion(::CELLIST * pDCCS
     uint32_t nFramesPerDir = pDCCSrc->nFrameCount / pDCCSrc->nDirections;
     uint32_t nFrameCounter = 0;
     intptr_t nFirstLink = pDCCSrc->m_frames.m_terminator.m_next;
-    // 1.14d returned the list's first link word here when the list held no frames; the one caller
-    // (gapfnCelDecodeCachedByFormat) ignores the result.
-    uint32_t nDirectionCount = 0;
-    for (nFrameInDir = (::TCELENTRY*)(nFirstLink <= 0 ? 0 : nFirstLink); 0 < (intptr_t)nFrameInDir; nFrameInDir = (::TCELENTRY*)nFrameInDir->m_link.m_next) {
-      FASTCMP_CompressToRLE(nFrameInDir->pPixels, nFrameInDir->nWidth, nFrameInDir->nHeight, nFrameInDir->dwArg7, &pbCompressedData, &nCompressedSize);
-      nFrameTableIndex = nCompressedSize;
-      pNewFrame = (DC6Block*)D2_ALLOC_AT(nCompressedSize + sizeof(DC6Block) + 3, ".\\SRC\\FastCmp.cpp", 0x82);
-      pMemoryToFree = pbCompressedData;
-      pNewFrame->nFlip = nFrameInDir->dwArg7;
-      pNewFrame->nWidth = nFrameInDir->nWidth;
-      pNewFrame->nHeight = nFrameInDir->nHeight;
-      pNewFrame->nOffsetX = nFrameInDir->nOffsetX;
-      dwFrameFlags = nFrameInDir->nOffsetY;
-      pNewFrame->nLength = nFrameTableIndex;
+    for (::TCELENTRY * pFrame = (::TCELENTRY *)(nFirstLink <= 0 ? 0 : nFirstLink); 0 < (intptr_t)pFrame; pFrame = (::TCELENTRY *)pFrame->m_link.m_next) {
+      uint8_t * pRLEBuffer;
+      uint32_t nRLESize;
+      FASTCMP_CompressToRLE(pFrame->pPixels, pFrame->nWidth, pFrame->nHeight, pFrame->dwArg7, &pRLEBuffer, &nRLESize);
+
+      DC6Block * pNewFrame = (DC6Block *)D2_ALLOC_AT(nRLESize + sizeof(DC6Block) + 3, ".\\SRC\\FastCmp.cpp", 0x82);
+      pNewFrame->nFlip = pFrame->dwArg7;
+      pNewFrame->nWidth = pFrame->nWidth;
+      pNewFrame->nHeight = pFrame->nHeight;
+      pNewFrame->nOffsetX = pFrame->nOffsetX;
+      pNewFrame->nOffsetY = pFrame->nOffsetY;
       pNewFrame->nAllocSize = 0;
       pNewFrame->nNextBlock = 0;
-      pNewFrame->nOffsetY = dwFrameFlags;
-      memcpy(pNewFrame->data, pbCompressedData, nFrameTableIndex);
-      D2_FREE_AT(pMemoryToFree, ".\\SRC\\FastCmp.cpp", 0x8d);
-      nDirectionCount = pDCCSrc->nDirections;
-      if (nDirectionCount > 1) {
-        nDirectionIndex = (nFrameCounter / nFramesPerDir << 6) / nDirectionCount;
-      } else {
-        nDirectionIndex = 1;
-      }
+      pNewFrame->nLength = nRLESize;
+      memcpy(pNewFrame->data, pRLEBuffer, nRLESize);
+      D2_FREE_AT(pRLEBuffer, ".\\SRC\\FastCmp.cpp", 0x8d);
 
-      nFrameTableIndex = CelCmp::CELCMP_GetDirectionFrameTableIndex(nDirectionIndex, nDirectionCount);
-      nDirectionCount = nFrameCounter / nFramesPerDir;
-      nDirectionIndex = nFrameCounter % nFramesPerDir;
-      nFrameCounter++;
-      pDCCDest->pBlocks[nFrameTableIndex * nFramesPerDir + nDirectionIndex] = pNewFrame;
+      uint32_t nDirections = pDCCSrc->nDirections;
+      uint32_t nDirection = nDirections > 1 ? ((nFrameCounter / nFramesPerDir) << 6) / nDirections : 1;
+      pDCCDest->pBlocks[CelCmp::CELCMP_GetDirectionFrameTableIndex(nDirection, nDirections) * nFramesPerDir + nFrameCounter % nFramesPerDir] = pNewFrame;
+      ++nFrameCounter;
     }
-
-    return nDirectionCount;
 }
 
 } // namespace D2CMP::SRC::FastCmp

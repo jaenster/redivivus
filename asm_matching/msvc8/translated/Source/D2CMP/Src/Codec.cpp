@@ -702,94 +702,58 @@ void __stdcall CODEC_DecompressFrameData(D2CodecFrameBoundsStrc * nCodecState, D
 
 // 1.14d mac: 0012cb82
 BOOL __fastcall CODEC_EncodeRLE(D2CodecFrameComponentStrc * pSrcImage, DC6Block * pFrameHeader, uint8_t * pOutBuf) {
-    int nZeroEnd;
-    int nRunStart;
-    uint32_t nRunLen;
-    int nNonZeroEnd;
+    uint8_t* pDst = pOutBuf;
     uint8_t* pSrcRow = pSrcImage->pSrcRow;
-#if D2_ARCH_X86
-    uint32_t nRowStride = pSrcImage->nStrideValue0; // steer-ok: one declaration per arch branch, read below
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-    // Negated below for a bottom-up image; signed so the step widens to a negative pointer offset.
-    int32_t nRowStride = (int32_t)pSrcImage->nStrideValue0;
-#endif
+    int nRowStep = pSrcImage->nStride ? (int)pSrcImage->nStrideValue0 : -(int)pSrcImage->nStrideValue0;
     if (!pSrcImage->nStride) {
-      pSrcRow += (pSrcImage->nWidth - 1) * nRowStride;
-      nRowStride = -nRowStride;
+      pSrcRow += (pSrcImage->nWidth - 1) * pSrcImage->nStrideValue0;
     }
 
-    int iRow = 0;
-    uint8_t* pDst = pOutBuf;
-    pOutBuf = pSrcRow;
-    if ((int)pSrcImage->nWidth > 0) {
-      uint32_t uVar1;
-      do {
-        uVar1 = pSrcImage->nYOffset;
-        nRunStart = 0;
-        if ((int)uVar1 > 0) {
-          do {
-            nNonZeroEnd = nRunStart;
-            if (nRunStart >= (int)uVar1) {
-              break;
-            }
-
-            do {
-              if (pOutBuf[nNonZeroEnd]) {
-                break;
-              }
-
-              nNonZeroEnd++;
-            } while (nNonZeroEnd < (int)uVar1);
-
-            if (nNonZeroEnd >= (int)uVar1) {
-              break;
-            }
-
-            for (; nNonZeroEnd > nRunStart; nRunStart += nZeroEnd) {
-              nZeroEnd = nNonZeroEnd - nRunStart;
-              if (nZeroEnd > 0x7f) {
-                nZeroEnd = 0x7f;
-              }
-
-              *pDst = (uint8_t)nZeroEnd | 0x80;
-              pDst++;
-            }
-
-            nRunStart = nNonZeroEnd;
-            if (nNonZeroEnd < (int)pSrcImage->nYOffset) {
-              do {
-                nZeroEnd = nNonZeroEnd;
-                if (!pOutBuf[nRunStart]) {
-                  break;
-                }
-
-                nRunStart++;
-              } while (nRunStart < (int)pSrcImage->nYOffset);
-
-              for (; nNonZeroEnd = nRunStart , nNonZeroEnd > nZeroEnd; nZeroEnd += nRunLen) {
-                nRunLen = nNonZeroEnd - nZeroEnd;
-                if ((int)nRunLen > 0x7f) {
-                  nRunLen = 0x7f;
-                }
-
-                *pDst = (uint8_t)nRunLen;
-                memcpy(pDst + 1, pOutBuf + nZeroEnd, nRunLen);
-                pDst = pDst + 1 + nRunLen;
-                nRunStart = nNonZeroEnd;
-              }
-            }
-
-            uVar1 = pSrcImage->nYOffset;
-            nRunStart = nNonZeroEnd;
-          } while (nNonZeroEnd < (int)uVar1);
+    for (int nRow = 0; nRow < (int)pSrcImage->nWidth;) {
+      int nX = 0;
+      while (nX < (int)pSrcImage->nYOffset) {
+        int nRunStart = nX;
+        while (nX < (int)pSrcImage->nYOffset && !pSrcRow[nX]) {
+          ++nX;
+        }
+        if (nX >= (int)pSrcImage->nYOffset) {
+          break;
         }
 
-        pOutBuf += nRowStride;
-        *pDst = 0x80;
-        iRow++;
-        pDst++;
-      } while (iRow < (int)pSrcImage->nWidth);
+        if (nX > nRunStart) {
+          do {
+            int nCount = nX - nRunStart;
+            if (nCount > 0x7f) {
+              nCount = 0x7f;
+            }
+            *pDst++ = (uint8_t)(nCount | 0x80);
+            nRunStart += nCount;
+          } while (nRunStart < nX);
+        }
+
+        nRunStart = nX;
+        while (nX < (int)pSrcImage->nYOffset && pSrcRow[nX]) {
+          ++nX;
+        }
+        if (nX > nRunStart) {
+          do {
+            int nCount = nX - nRunStart;
+            if (nCount > 0x7f) {
+              nCount = 0x7f;
+            }
+            *pDst++ = (uint8_t)nCount;
+            memcpy(pDst, pSrcRow + nRunStart, nCount);
+            pDst += nCount;
+            nRunStart += nCount;
+          } while (nRunStart < nX);
+        }
+      }
+
+      *pDst++ = 0x80;
+      ++nRow;
+      pSrcRow += nRowStep;
     }
+
     if (pDst != (uint8_t*)pFrameHeader->data + pFrameHeader->nLength) {
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("Sprite Decompression Error");
       return 0;
