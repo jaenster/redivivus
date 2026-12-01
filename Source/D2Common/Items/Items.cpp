@@ -60,6 +60,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Items/Items.inline.h"
 #include "Source/D2Common/Stats/SkillDesc.inline.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 
@@ -995,43 +996,38 @@ int32_t __stdcall IsQuestItem(D2UnitStrc * pUnit) {
 // Computes the repair-price premium for all charged-skill stats (stat 0xCC) on an item. For each charged stat, if charges are not full, adds (maxCharges-curCharges)/maxCharges * (skillLevelCost * multiplier + costmult/costadd from Skills.txt) to the total. Returns total modifier to be added to item sell/repair price.
 // 1.14d mac: 00171b92
 int32_t __fastcall ITEMS_CalcChargedSkillPriceModifier(D2UnitStrc * pUnit, int32_t nMultiplier) {
-    D2SkillsTxt* pSkillsTxt;
-    int nCostTmp;
-    int nMaxCharges;
-    uint32_t uVar1;
-    uint32_t uVar2;
-    D2StatStrc aStatValues[64];
-    int32_t nNumStats = Stats::StatsEx::STATLIST_GetItemStatBonusValues(pUnit, 0xcc, aStatValues, 0x40);
-    int nStatIdx = 0;
-    int nTotalModifier = 0;
-    if (nNumStats > 0) {
+    D2StatStrc aStats[64];
+    int32_t nStats = Stats::StatsEx::STATLIST_GetItemStatBonusValues(pUnit, UNITSTAT_item_charged_skill, aStats, _countof(aStats));
+    int nCost = 0;
+    int i = 0;
+    if (nStats > 0) {
       do {
-        int nSkillLevel;
-        uVar1 = (uint32_t)(uint16_t)aStatValues[nStatIdx].uKey.sKey.wSubIndex;
-        nSkillLevel = (int)uVar1 >> D2_SHIFT_COUNT(sgptDataTable->nChargedSkillLevelBits);
-        uVar2 = aStatValues[nStatIdx].nStatValue & 0xff;
-        nMaxCharges = aStatValues[nStatIdx].nStatValue >> 8;
-        pSkillsTxt = (int)uVar2 < nMaxCharges && nSkillLevel >= 0 && nSkillLevel < sgptDataTable->nTxtSkillsCount ? sgptDataTable->pTxtSkills + nSkillLevel : nullptr;
-        if (pSkillsTxt) {
-          nSkillLevel = (sgptDataTable->dwChargedSkillLevelMask & uVar1) + 2 + (int)pSkillsTxt->reqlevel / 6 * 2;
-          nCostTmp = nSkillLevel * nMultiplier;
-          if (nCostTmp <= 0xffff || !pSkillsTxt->costmult) {
-            nSkillLevel = pSkillsTxt->costmult * nSkillLevel * nMultiplier;
-            nSkillLevel = nSkillLevel / 1024;
-          } else {
-            nSkillLevel = nCostTmp / 1024 * pSkillsTxt->costmult;
-          }
+        int nLayer = (uint16_t)aStats[i].uKey.sKey.wSubIndex;
+        int nSkillId = nLayer >> D2_SHIFT_COUNT(sgptDataTable->nChargedSkillLevelBits);
+        int nSkillLevel = nLayer & sgptDataTable->dwChargedSkillLevelMask;
+        int nMaxCharges = aStats[i].nStatValue >> 8;
+        int nCharges = aStats[i].nStatValue & 0xff;
+        if (nCharges < nMaxCharges) {
+          D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
+          if (pSkillsTxt) {
+            int nChargeCost;
+            if ((nSkillLevel + 2 * (pSkillsTxt->reqlevel / 6) + 2) * nMultiplier > 0xffff && pSkillsTxt->costmult) {
+              nChargeCost = (nSkillLevel + 2 * (pSkillsTxt->reqlevel / 6) + 2) * nMultiplier / 1024 * pSkillsTxt->costmult;
+              nChargeCost += pSkillsTxt->costadd;
+            } else {
+              nChargeCost = pSkillsTxt->costmult * (nSkillLevel + 2 * (pSkillsTxt->reqlevel / 6) + 2) * nMultiplier / 1024;
+              nChargeCost += pSkillsTxt->costadd;
+            }
 
-          nTotalModifier += (int)((nMaxCharges - uVar2) * (nSkillLevel + pSkillsTxt->costadd)) / nMaxCharges;
+            nCost += (nMaxCharges - nCharges) * nChargeCost / nMaxCharges;
+          }
         }
 
-        nStatIdx++;
-      } while (nStatIdx < nNumStats);
-
-      return nTotalModifier;
+        i++;
+      } while (i < nStats);
     }
 
-    return 0;
+    return nCost;
 }
 
 // Adds an item's stat-driven cost to its three prices. Copies the item's stats (up to 511), and for each nonzero stat (shifted by ItemStatCost valshift) takes cost multiply/add from its ItemStatCost row by encode: 1 = SkillsTxt costmult/costadd of the stat's skill, 2/3 = same for a charged skill (packed sub-index), 4 = ITEMMODS_CalculateRepairCost min/max average, otherwise ItemStatCost multiply/add. The per-stat cost scales the incoming sell price (>>10), buy price (>>12 for skill encodes, >>10 otherwise) and repair price (>>10); each sum is divided by nDivisor and added to *pnSellPrice, *pnBuyPrice and *pnRepairPrice.

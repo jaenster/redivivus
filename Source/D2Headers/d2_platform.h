@@ -53,9 +53,17 @@ extern "C" void* _AddressOfReturnAddress(void);
 #if defined(_MSC_VER) && _MSC_VER >= 1900
 #  define _EXCEPTION_DISPOSITION d2_crt_EXCEPTION_DISPOSITION
 #endif
+// GCC ignores __attribute__((packed)) on a struct with a field of a type that is not
+// a C++98 POD (a user-declared constructor is enough, D2PathPointStrc has one) and lays
+// it out at natural alignment; #pragma pack applies to every field, as cl's does.
 #if !(defined(_MSC_VER) && _MSC_VER >= 1900 && !defined(__clang__))
-#  define D2_PACKED_BEGIN
-#  define D2_PACKED_END
+#  if defined(__GNUC__) || defined(__clang__)
+#    define D2_PACKED_BEGIN _Pragma("pack(push, 1)")
+#    define D2_PACKED_END _Pragma("pack(pop)")
+#  else
+#    define D2_PACKED_BEGIN
+#    define D2_PACKED_END
+#  endif
 #endif
 
 // Core type aliases MUST come before system headers to prevent

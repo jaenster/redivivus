@@ -5895,7 +5895,7 @@ export interface NS_D2Common_Drlg<T extends Tier> {
     readonly "DRLGACTMISC_LoadTileProjects": EngineFunction<(this: void, pDrlg: P<T, "D2DrlgStrc"> | undefined) => void>;
     readonly "DRLGACT_AllocWarpsInfo": EngineFunction<(this: void, pDrlg: P<T, "D2DrlgStrc"> | undefined, eLevel: number) => P<T, "D2DrlgActWarpsInfoStrc"> | undefined>;
     readonly "DRLGACT_FreeDrlgActMisc": EngineFunction<(this: void, pDrlg: P<T, "D2DrlgStrc"> | undefined) => void>;
-    readonly "DRLGACT_SetWarpConnection": EngineFunction<(this: void, pDrlgActWarpsInfo: P<T, "D2DrlgActWarpsInfoStrc"> | undefined, eLevel: number, nWarpId: number, nWarpInfoIndex: number) => void>;
+    readonly "DRLGACT_SetWarpConnection": EngineFunction<(this: void, pDrlgActWarpsInfo: P<T, "D2DrlgActWarpsInfoStrc"> | undefined, eLevel: number, nWarpId: number, nWarpInfoIndex: number) => P<T, "D2DrlgActWarpsInfoStrc"> | undefined>;
     readonly "DRLGANIM_PropagateAnimationData": EngineFunction<(this: void, pRoomExSrc: P<T, "D2RoomExStrc"> | undefined, pRoomExDst: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGGRID_OrFlagOnCellList": EngineFunction<(this: void, nGridPtr: P<T, "D2DrlgGridStrc"> | undefined, pnCellNode: P<T, "D2DrlgVertexStrc"> | undefined, nFlag: number) => void>;
     readonly "DRLGGRID_SetOutRoomEdgeFlags": EngineFunction<(this: void, pDrlgLevelData: P<T, "D2DrlgLevelStrc"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
@@ -5905,7 +5905,7 @@ export interface NS_D2Common_Drlg<T extends Tier> {
     readonly "DRLGMAZE_IsPresetSingleFile": EngineFunction<(this: void, pDrlgMap: P<T, "D2DrlgLevelStrc"> | undefined) => number>;
     readonly "DRLGOUTDOOR_ApplyLvlSubTileData": EngineFunction<(this: void, pMemory: P<T, "D2PoolManagerStrc"> | undefined, baseX: number, baseY: number, pRoomCtx: P<T, "D2DrlgWallLayerGridsStrc"> | undefined, pRect: P<T, "int"> | undefined, pSubTxt: P<T, "D2LvlSubTxt"> | undefined, rectOffsetY: number) => void>;
     readonly "DRLGOUTDOOR_CopyPresetUnitsFromSubTxt": EngineFunction<(this: void, roomX: number, roomY: number, pRoomCtx: P<T, "D2DrlgWallLayerGridsStrc"> | undefined, pMemory: P<T, "D2PoolManagerStrc"> | undefined, pLvlSub: P<T, "D2LvlSubTxt"> | undefined, pRect: P<T, "int"> | undefined) => void>;
-    readonly "DRLGOUTDOOR_GetSecondaryFloorGridFlags": EngineFunction<(this: void, pLvlSub: P<T, "D2LvlSubTxt"> | undefined, nGridY: number, nGridX: number) => number>;
+    readonly "DRLGOUTDOOR_GetSecondaryFloorGridFlags": EngineFunction<(this: void, nGridX: number, nGridY: number, pLvlSub: P<T, "D2LvlSubTxt"> | undefined) => number>;
     readonly "DRLGOUTDOOR_MatchSubTileTypes": EngineFunction<(this: void, nRoomX: number, nRoomY: number, pDrlgUnkn: P<T, "D2DrlgWallLayerGridsStrc"> | undefined, pLvlSubTxt: P<T, "D2LvlSubTxt"> | undefined, pnGroupEntry: P<T, "int"> | undefined) => number>;
     readonly "DRLGOUTJUNG_BuildKurastCausewayBorders": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
     readonly "DRLGOUTJUNG_BuildKurastDocktownBorders": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
@@ -6167,7 +6167,7 @@ export interface NS_D2Common_Drlg_Maze<T extends Tier> {
     readonly "DRLGMAZE_PickRoomPreset": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, dwParam2: number) => P<T, "D2RoomExStrc"> | undefined>;
     readonly "DRLGMAZE_PickRoomPresets": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "DRLGMAZE_PlaceAct5LavaPresets": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
-    readonly "DRLGMAZE_PlaceRoomAdjacent": EngineFunction<(this: void, nDirection: number, pNewRoom: P<T, "D2RoomExStrc"> | undefined, pRoomExStrc: P<T, "D2RoomExStrc"> | undefined) => number>;
+    readonly "DRLGMAZE_PlaceRoomAdjacent": EngineFunction<(this: void, pRoomExStrc: P<T, "D2RoomExStrc"> | undefined, nDirection: number, pNewRoom: P<T, "D2RoomExStrc"> | undefined) => number>;
     readonly "DRLGMAZE_ReplaceCatacombsRooms": EngineFunction<(this: void, pDrlgLevelStrc: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
     readonly "DRLGMAZE_ReplaceDuranceRooms": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
     readonly "DRLGMAZE_ReplaceIceCavesRooms": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
@@ -6282,7 +6282,7 @@ export interface NS_D2Common_Drlg_Outdoors<T extends Tier> {
     readonly "DRLGOUTDOOR_GenerateLevel": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
     readonly "DRLGOUTDOOR_GetAdjacentLevelVisMask": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, pAdjacentLevel: P<T, "D2DrlgLevelStrc"> | undefined) => number>;
     readonly "DRLGOUTDOOR_GetPresetCoordFromGrid": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, nX: number, nY: number) => number>;
-    readonly "DRLGOUTDOOR_GetPrimaryWallGridFlags": EngineFunction<(this: void, pLvlSub: P<T, "D2LvlSubTxt"> | undefined, nGridY: number, nGridX: number) => number>;
+    readonly "DRLGOUTDOOR_GetPrimaryWallGridFlags": EngineFunction<(this: void, nGridX: number, nGridY: number, pLvlSub: P<T, "D2LvlSubTxt"> | undefined) => number>;
     readonly "DRLGOUTDOOR_IsGridCellEmpty": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, nX: number, nY: number) => number>;
     readonly "DRLGOUTDOOR_IsGridCellPresetFree": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, nX: number, nY: number) => number>;
     readonly "DRLGOUTDOOR_PlaceRandomBorderSubTiles": EngineFunction<(this: void, pOutdoorCtx: P<T, "D2UnkOutdoorStrc"> | undefined, pLevelPtr: P<T, "D2LvlSubTxt"> | undefined, pRect: P<T, "int"> | undefined) => number>;
@@ -6311,7 +6311,7 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
     readonly "DRLGPATH_BuildBresenhamPointList": EngineFunction<(this: void, nSrcPacked: number, nDstPacked: number, nMaxSteps: number, pnInitDir: P<T, "uint32_t"> | undefined, pwPointsBuf: P<T, "D2PathPointStrc"> | undefined) => number>;
     readonly "DRLGPATH_BuildCircularPathPoints": EngineFunction<(this: void, pStaticPath: P<T, "D2DynamicPathStrc"> | undefined, pSeed: P<T, "D2SeedStrc"> | undefined) => number>;
     readonly "DRLGPATH_BuildRandomizedPathPoints": EngineFunction<(this: void, pPathStrc: P<T, "D2DynamicPathStrc"> | undefined, pDynamicPath: P<T, "D2SeedStrc"> | undefined) => void>;
-    readonly "DRLGPATH_CheckRayCollisionToTarget": EngineFunction<(this: void, nPackedSrc: number, nPackedDst: number, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
+    readonly "DRLGPATH_CheckRayCollisionToTarget": EngineFunction<(this: void, tStartCoord: { nX: number; nY: number }, tTargetCoord: { nX: number; nY: number }, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "DRLGPATH_CheckSurroundingCollisions": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
     readonly "DRLGPATH_CheckTargetReachable": EngineFunction<(this: void, pTargetPos: P<T, "D2PathPointStrc"> | undefined, pDynamicPath: P<T, "D2DynamicPathStrc"> | undefined) => number>;
     readonly "DRLGPATH_ExpandAllNeighbors": EngineFunction<(this: void, pCurNodeCoords: P<T, "uint16_t"> | undefined, nOpenList: P<T, "D2DrlgPathSearchCtxStrc"> | undefined, nPackedTarget: number, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;
@@ -6348,7 +6348,7 @@ export interface NS_D2Common_Drlg_Path<T extends Tier> {
     readonly "DRLGPATH_PopBestNodeFromOpenList": EngineFunction<(this: void, nOpenListBase: P<T, "D2DrlgPathSearchCtxStrc"> | undefined) => P<T, "int32_t"> | undefined>;
     readonly "DRLGPATH_PropagateNodeCosts": EngineFunction<(this: void, pStartNode: P<T, "D2DrlgPathNodeStrc"> | undefined, pSearchCtx: P<T, "D2DrlgPathSearchCtxStrc"> | undefined) => void>;
     readonly "DRLGPATH_RaycastBresenhamLine": EngineFunction<(this: void, nPackedSrc: number, pnPackedDst: P<T, "D2PathPointStrc"> | undefined, pPathArg: P<T, "D2DynamicPathStrc"> | undefined) => number>;
-    readonly "DRLGPATH_RaycastCollisionLine": EngineFunction<(this: void, pVelocity: P<T, "int"> | undefined, nPackedStart: number, pnPackedDst: P<T, "uint32_t"> | undefined, pPathArg: P<T, "D2DynamicPathStrc"> | undefined) => number>;
+    readonly "DRLGPATH_RaycastCollisionLine": EngineFunction<(this: void, pPathArg: P<T, "D2DynamicPathStrc"> | undefined, pVelocity: P<T, "POINT"> | undefined, tStartCoord: { nX: number; nY: number }, pDestination: P<T, "D2PathPointStrc"> | undefined) => number>;
     readonly "DRLGPATH_ScaleVelocityVector": EngineFunction<(this: void, nVelocityScale: number, pPoint: P<T, "POINT"> | undefined, nPackedSrc: number, nPackedDst: number) => void>;
     readonly "DRLGPATH_SimplifyCollinearWaypoints": EngineFunction<(this: void, pDstPoints: P<T, "D2PathPointStrc"> | undefined, pSrcPoints: P<T, "D2PathPointStrc"> | undefined, tStart: { nX: number; nY: number }, nPointCount: number) => number>;
     readonly "DRLGPATH_SmoothPathPoints": EngineFunction<(this: void, pPathTypeArg: P<T, "D2PathTypeArg"> | undefined) => number>;

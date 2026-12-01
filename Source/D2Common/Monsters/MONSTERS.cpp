@@ -521,42 +521,40 @@ void __stdcall MONSTERS_OnInitMonster_NoOp(D2UnitStrc * pUnit, uint32_t dwParam2
 
 }
 
+// The monster components array, as the game expands its getter.
+static inline uint8_t * MONSTERS_GetComponentsInline(D2UnitStrc * pUnit) {
+    if (Units::GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+      return pUnit->pUnitData.pUnitDataMonster->Components;
+    }
+
+    return nullptr;
+}
+
 // Iterates the 16 component overlay slots of a monster unit (which may carry equipment like a SuperUnique), looks up each component's item code in items.txt, and returns the maximum bLightRadius value found across all equipped components. Returns 0 for non-monster units or monsters without component data.
 // 1.14d mac: 0017d404
 uint8_t __stdcall MONSTERS_GetMaxLightRadiusFromEquipment(D2UnitStrc * pUnit) {
-    D2ItemsTxt* pItemsTxt;
-    int nClassId;
-    D2UnitStrc* pUnitSaved = pUnit;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
-      return '\0';
-    }
+    if (Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+      uint8_t nMaxLightRadius = 0;
+      uint8_t* pComponents = MONSTERS_GetComponentsInline(pUnit);
+      if (!pComponents) {
+        return 0;
+      }
 
-    D2UnitDataUnion* pDVar1 = &pUnit->pUnitData;
-    uint8_t nLightRadiusMax = 0;
-    if (!pDVar1->pUnitDataPlayer) {
-      return '\0';
-    }
-
-    char* pComponents = pDVar1->pUnitDataPlayer->szCharName + 4;
-    if (!pComponents) {
-      return '\0';
-    }
-
-    uint32_t nComponentIdx = 0;
-    do {
-      uint32_t pComponentOverlay;
-      pComponentOverlay = DATATBLS::OverlayTbls::MONSTER_GetComponentOverlay(pUnitSaved, nComponentIdx, (uint32_t)(uint8_t)pComponents[nComponentIdx]);
-      if (pComponentOverlay && pComponentOverlay != 0x2074696c && pComponentOverlay != 0x2064656d && pComponentOverlay != 0x20797668) {
-        pItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pComponentOverlay, &nClassId);
-        if (pItemsTxt && (uint8_t)pItemsTxt->bLightRadius > nLightRadiusMax) {
-          nLightRadiusMax = (uint8_t)pItemsTxt->bLightRadius;
+      for (int32_t nComponent = 0; nComponent < 16; ++nComponent) {
+        uint32_t dwItemCode = DATATBLS::OverlayTbls::MONSTER_GetComponentOverlay(pUnit, nComponent, pComponents[nComponent]);
+        if (dwItemCode && dwItemCode != 0x2074696c && dwItemCode != 0x2064656d && dwItemCode != 0x20797668) {
+          int nItemId;
+          D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwItemCode, &nItemId);
+          if (pItemsTxt && (uint8_t)pItemsTxt->bLightRadius > nMaxLightRadius) {
+            nMaxLightRadius = (uint8_t)pItemsTxt->bLightRadius;
+          }
         }
       }
 
-      nComponentIdx++;
-    } while ((int)nComponentIdx < 0x10);
+      return nMaxLightRadius;
+    }
 
-    return nLightRadiusMax;
+    return 0;
 }
 
 // Resolves which monster class ID should actually spawn in a room for a given nMonsterId, accounting for level-specific monster tables and difficulty upgrades. Looks up the base class ID via D2MonStatsTxt.BaseId, scans the level's valid monster array (LevelsTxt.mon) for a match, and if not found walks the NextInClass chain up to nUpgradeCount steps as long as the upgraded monster's level does not exceed the level cap. Returns the best matching class ID, or the original nMonsterId if no suitable upgrade is found.

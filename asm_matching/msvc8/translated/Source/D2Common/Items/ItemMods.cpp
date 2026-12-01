@@ -507,41 +507,31 @@ static int32_t __stdcall PropertyFunc_SimpleStat(int32_t nType, D2UnitStrc * pUn
 // Property-to-stat conversion with additional context parameter for situational stat application. Reads scaled value from pPropData+4, optionally maximizes enhanced-damage stats, gets or creates the stat list (using pUnit as context for ITEMMOD_GetOrCreateStatList), then adds or negates the stat value. Halts on stat list failure.
 // 1.14d mac: 0016ee3c
 int32_t __fastcall PropertyFunc_SimpleStatWithContext(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
-    int nStatVal;
-    int32_t nValue;
-    int nProperty;
-    eD2UnitStat eTargetStat = eStatCode;
-    if (pProperty) {
-      {
-        D2StatListExStrc* pStatList;
-        nProperty = pProperty->fparam;
-        if (!nProperty) {
-          return 0;
-        }
-        if ((int)eStatCode >= 0x10 && (int)eStatCode <= 0x12 || nType == 1) {
-          ITEMMOD_MaximizeStatForEnhanced(eStatCode, pItemUnit);
-        }
-
-        ITEMMOD_ScaleValueForStatType(eTargetStat, &nProperty);
-        pStatList = ITEMMOD_GetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
-        if (!pStatList) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f0);
-          exit(-1);
-        }
-
-        nValue = nProperty;
-        if (bClearStat) {
-          nStatVal = Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eTargetStat, 0);
-          nValue = -nStatVal;
-        }
-
-        Stats::StatsEx::STATLIST_AddStatValue(pStatList, eTargetStat, nValue, 0);
-        return 1;
-      }
+    if (!pProperty) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e2);
+      exit(-1);
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e2);
-    exit(-1);
+    int32_t nValue = pProperty->fparam;
+    if (!nValue) {
+      return 0;
+    }
+    if ((int)eStatCode >= 0x10 && (int)eStatCode <= 0x12 || nType == 1) {
+      ITEMMOD_MaximizeStatForEnhanced(eStatCode, pItemUnit);
+    }
+
+    ITEMMOD_ScaleValueForStatType(eStatCode, &nValue);
+    D2StatListExStrc* pStatList = ITEMMOD_GetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
+    if (!pStatList) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f0);
+      exit(-1);
+    }
+    if (bClearStat) {
+      nValue = -Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eStatCode, 0);
+    }
+
+    Stats::StatsEx::STATLIST_AddStatValue(pStatList, eStatCode, nValue, 0);
+    return 1;
 }
 
 // Property function wrapper - delegates to ITEMMOD_ApplyRandomStatValue (normal mode).
@@ -2122,37 +2112,24 @@ uint32_t __fastcall ITEMPROP_AddTimedStat(uint32_t nType, D2UnitStrc * pUnit, D2
     if (!pProperty) {
       return 0;
     }
-
-    int nStatId = (int)(short int)nStatCode;
-    D2ItemStatCostTxt* pItemStatCostTxt = nStatId >= 0 && nStatId < Items::sgptDataTable->nTxtItemStatCostSize ? Items::sgptDataTable->pTxtItemStatCost + nStatId : nullptr;
-    if (!pItemStatCostTxt) {
+    if (!Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)(int16_t)nStatCode)) {
       return 0;
     }
 
-    uint32_t nClampedMinVal = pProperty->fmin + 0x100;
-    uint32_t nClampedMaxVal = pProperty->fmax + 0x100;
-    int nCharges = pProperty->fparam <= 0 ? 0 : pProperty->fparam;
-    if (nCharges >= 3) {
-      nCharges = 3;
-    }
-
-    nClampedMinVal = (int)nClampedMinVal <= 0 ? 0 : nClampedMinVal;
-    if ((int)nClampedMinVal >= 0x3ff) {
-      nClampedMinVal = 0x3ff;
-    }
-
-    uint32_t nTimerType = (int)nClampedMaxVal <= 0 ? 0 : nClampedMaxVal;
-    if ((int)nTimerType >= 0x3ff) {
-      nTimerType = 0x3ff;
-    }
+    int nParam = pProperty->fparam;
+    int nMin = pProperty->fmin + 0x100;
+    int nMax = pProperty->fmax + 0x100;
+    nParam = D2_MIN(D2_MAX(nParam, 0), 3);
+    nMin = D2_MIN(D2_MAX(nMin, 0), 0x3ff);
+    nMax = D2_MIN(D2_MAX(nMax, 0), 0x3ff);
 
     D2StatListExStrc* pStatsEx = ITEMMOD_GetOrCreateStatList(pUnit, pUnit2, nState, dwFlags);
     if (!pStatsEx) {
       return 0;
     }
 
-    Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, (int)(short int)nStatCode, (int32_t)(nCharges + nTimerType * 0x1000 + nClampedMinVal * 4), 0);
-    return nTimerType;
+    Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, (eD2UnitStat)(int16_t)nStatCode, nParam + 4 * (nMin + (nMax << 10)), 0);
+    return nMax;
 }
 
 // 1.14d mac: 0016d42e

@@ -113,8 +113,7 @@ D2LvlWarpTxt * __fastcall DRLGROOM_GetLvlWarpTxtForWarpUnit(D2RoomExStrc * pRoom
     return nullptr;
 }
 
-// Finds the Nth occurrence of a level ID in the vis array. Used to resolve which vis slot corresponds to a specific warp when multiple warps connect to the same level.
-static int DRLGWARP_FindNthVisEntryForLevel(D2DrlgStrc * pDrlg, eD2LevelId eLevelIdVis, eD2LevelId eLevelId, int nOccurrenceIndex) {
+static inline int DRLGWARP_FindNthVisEntryForLevelInline(D2DrlgStrc * pDrlg, eD2LevelId eLevelIdVis, eD2LevelId eLevelId, int nOccurrenceIndex) {
     int* pVisArray = DRLGWARP_GetVisArrayFromLevelId(pDrlg, eLevelIdVis);
     int nMatchCount = 0;
     for (uint8_t nVisIndex = 0; nVisIndex < 8; nVisIndex++) {
@@ -130,108 +129,64 @@ static int DRLGWARP_FindNthVisEntryForLevel(D2DrlgStrc * pDrlg, eD2LevelId eLeve
     return -1;
 }
 
+static inline D2RoomExStrc * DRLGLEVEL_FindRoomExWithWarpSlotInline(D2DrlgLevelStrc * pLevel, int nVisSlot) {
+    int nWarpFlag = 1 << (nVisSlot + 4);
+    for (D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
+      if (pRoomEx->eRoomExFlags & nWarpFlag) {
+        return pRoomEx;
+      }
+    }
+
+    return nullptr;
+}
+
+static inline D2PresetUnitStrc * DRLGROOMEX_FindWarpPresetUnitInline(D2RoomExStrc * pRoomEx) {
+    D2PresetUnitStrc* pPresetUnit = GetPresetUnits(pRoomEx);
+    while (pPresetUnit && pPresetUnit->eType != UNIT_WARP) {
+      pPresetUnit = pPresetUnit->pPresetUnitNext;
+    }
+
+    return pPresetUnit;
+}
+
+// Finds the Nth occurrence of a level ID in the vis array. Used to resolve which vis slot corresponds to a specific warp when multiple warps connect to the same level.
+static int DRLGWARP_FindNthVisEntryForLevel(D2DrlgStrc * pDrlg, eD2LevelId eLevelIdVis, eD2LevelId eLevelId, int nOccurrenceIndex) {
+    return DRLGWARP_FindNthVisEntryForLevelInline(pDrlg, eLevelIdVis, eLevelId, nOccurrenceIndex);
+}
+
 void __fastcall Unreferenced_0066b010(D2RoomExStrc * pRoomEx) {
-    D2PresetUnitStrc* pDVar1;
-    for (pDVar1 = GetPresetUnits(pRoomEx); pDVar1 && pDVar1->eType != UNIT_WARP; pDVar1 = pDVar1->pPresetUnitNext) {}
+    DRLGROOMEX_FindWarpPresetUnitInline(pRoomEx);
 }
 
 // Ensure both levels are allocated+initialized. For each matching visibility-slot pair between eLevel and eLevelTarget, find a room in each level with the corresponding warp flag bit (slot+4), init both rooms, and locate UNIT_WARP preset units. Repeats up to 8 pairs; returns if no matching vis slots.
 void __fastcall DRLGWARP_InitWarpConnectionsBetweenLevels(D2DrlgStrc * pDrlg, uint8_t nActNo, eD2LevelId eLevel, eD2LevelId eLevelTarget) {
-    int* pVisArray;
-    D2PresetUnitStrc* pPresetUnit;
-    uint8_t nVisSlot;
-    int nMatchIndex;
-    uint32_t nDstVisSlot;
-    D2RoomExStrc* pDstRoomEx;
-    uint32_t nSrcVisSlot;
-    D2RoomExStrc* pSrcRoomEx;
     OutPlace::DRLGACTMISC_AllocDrlgLevelForAct(pDrlg, nActNo);
-    D2DrlgLevelStrc* pSrcLevel;
-    pSrcLevel = GetLevelAndAlloc(pDrlg, eLevel);
+    D2DrlgLevelStrc* pSrcLevel = GetLevelAndAlloc(pDrlg, eLevel);
     if (!pSrcLevel->pRoomExFirst) {
       D2Common::Drlg::InitLevel(pSrcLevel);
     }
 
-    D2DrlgLevelStrc* pDstLevel;
-    pDstLevel = GetLevelAndAlloc(pDrlg, eLevelTarget);
+    D2DrlgLevelStrc* pDstLevel = GetLevelAndAlloc(pDrlg, eLevelTarget);
     if (!pDstLevel->pRoomExFirst) {
       D2Common::Drlg::InitLevel(pDstLevel);
     }
 
-    int nPairIndex;
-    nPairIndex = 0;
-    do {
-      pVisArray = DRLGWARP_GetVisArrayFromLevelId(pDrlg, eLevel);
-      nMatchIndex = 0;
-      nSrcVisSlot = 0;
-      do {
-        if (pVisArray[nSrcVisSlot] == eLevelTarget) {
-          if (nMatchIndex == nPairIndex) {
-            goto find_dst_vis_slot;
-          }
-
-          nMatchIndex++;
-        }
-
-        nVisSlot = (char)nSrcVisSlot + 1;
-        nSrcVisSlot = (uint32_t)nVisSlot;
-      } while (nVisSlot < 8);
-
-      nSrcVisSlot = -1;
-      find_dst_vis_slot:
-      pVisArray = DRLGWARP_GetVisArrayFromLevelId(pDrlg, eLevelTarget);
-      nMatchIndex = 0;
-      nDstVisSlot = 0;
-      do {
-        if (pVisArray[nDstVisSlot] == eLevel) {
-          if (nMatchIndex == nPairIndex) {
-            goto find_src_warp_room;
-          }
-
-          nMatchIndex++;
-        }
-
-        nVisSlot = (char)nDstVisSlot + 1;
-        nDstVisSlot = (uint32_t)nVisSlot;
-      } while (nVisSlot < 8);
-
-      nDstVisSlot = -1;
-      find_src_warp_room:
-      if (nSrcVisSlot == -1) {
-        return;
-      }
-      if (nDstVisSlot == -1) {
+    for (int nPairIndex = 0; nPairIndex < 8; ++nPairIndex) {
+      int nSrcVisSlot = DRLGWARP_FindNthVisEntryForLevelInline(pDrlg, eLevel, eLevelTarget, nPairIndex);
+      int nDstVisSlot = DRLGWARP_FindNthVisEntryForLevelInline(pDrlg, eLevelTarget, eLevel, nPairIndex);
+      if (nSrcVisSlot == -1 || nDstVisSlot == -1) {
         return;
       }
 
       DRLGACTMISC_GetWarpsIdIfExists(pSrcLevel->pDrlg, pSrcLevel->eD2LevelId);
       DRLGACTMISC_GetWarpsIdIfExists(pDstLevel->pDrlg, pDstLevel->eD2LevelId);
-      for (pSrcRoomEx = pSrcLevel->pRoomExFirst; pSrcRoomEx; pSrcRoomEx = pSrcRoomEx->pRoomExNext) {
-        if (pSrcRoomEx->eRoomExFlags & 1 << D2_SHIFT_COUNT(nSrcVisSlot + 4U)) {
-          goto find_dst_warp_room;
-        }
-      }
-
-      pSrcRoomEx = 0;
-      find_dst_warp_room:
-      for (pDstRoomEx = pDstLevel->pRoomExFirst; pDstRoomEx; pDstRoomEx = pDstRoomEx->pRoomExNext) {
-        if (pDstRoomEx->eRoomExFlags & 1 << D2_SHIFT_COUNT(nDstVisSlot + 4U)) {
-          goto init_warp_rooms;
-        }
-      }
-      pDstRoomEx = 0;
-      init_warp_rooms:
+      D2RoomExStrc* pSrcRoomEx = DRLGLEVEL_FindRoomExWithWarpSlotInline(pSrcLevel, nSrcVisSlot);
+      D2RoomExStrc* pDstRoomEx = DRLGLEVEL_FindRoomExWithWarpSlotInline(pDstLevel, nDstVisSlot);
       DUNGEON::Dungeon::InitRoomEx(pSrcRoomEx);
       DUNGEON::Dungeon::InitRoomEx(pDstRoomEx);
-      for (pPresetUnit = GetPresetUnits(pSrcRoomEx); pPresetUnit && pPresetUnit->eType != UNIT_WARP; pPresetUnit = pPresetUnit->pPresetUnitNext) {}
-
-      for (pPresetUnit = GetPresetUnits(pDstRoomEx); pPresetUnit && pPresetUnit->eType != UNIT_WARP; pPresetUnit = pPresetUnit->pPresetUnitNext) {}
-
-      nPairIndex++;
-      if (nPairIndex >= 8) {
-        return;
-      }
-    } while (true);
+      DRLGROOMEX_FindWarpPresetUnitInline(pSrcRoomEx);
+      DRLGROOMEX_FindWarpPresetUnitInline(pDstRoomEx);
+    }
 }
 
 } // namespace D2Common::Drlg::DrlgRoom
