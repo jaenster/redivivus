@@ -813,41 +813,25 @@ D2DrlgActWarpsInfoStrc * __fastcall DRLGACT_AllocWarpsInfo(D2DrlgStrc * pDrlg, e
 
 // Sets a warp connection in the warps info structure. First searches for existing entry matching eLevel, then finds an empty slot if nWarpInfoIndex is -1. Empty slot = nTargetArea[i]==0 && nWarpId[i]==-1.
 // 1.14d mac: 0014d5ce
-void __fastcall DRLGACT_SetWarpConnection(D2DrlgActWarpsInfoStrc * pDrlgActWarpsInfo, eD2LevelId eLevel, int32_t nWarpId, int32_t nWarpInfoIndex) {
-    int* pWarpIdPtr;
-    int nOffset;
-    int i = 0;
-    eD2LevelId* pLevelIdPtr = &pDrlgActWarpsInfo->nLevelId;
-    do {
-      pLevelIdPtr = ((D2DrlgActWarpsInfoStrc*)pLevelIdPtr)->nTargetArea;
-      if (*pLevelIdPtr == eLevel) {
+D2DrlgActWarpsInfoStrc * __fastcall DRLGACT_SetWarpConnection(D2DrlgActWarpsInfoStrc * pDrlgActWarpsInfo, eD2LevelId eLevel, int32_t nWarpId, int32_t nWarpInfoIndex) {
+    for (int i = 0; i < 8; ++i) {
+      if (pDrlgActWarpsInfo->nTargetArea[i] == eLevel) {
         pDrlgActWarpsInfo->nWarpId[i] = nWarpId;
-        return;
+        return pDrlgActWarpsInfo;
       }
-
-      i++;
-    } while (i < 8);
+    }
 
     if (nWarpInfoIndex == -1) {
-      int nLoopStep;
-      pWarpIdPtr = pDrlgActWarpsInfo->nWarpId;
-      nLoopStep = 2;
-      do {
-        if (nWarpInfoIndex != -1 || !pWarpIdPtr[-8] && *pWarpIdPtr == -1 && (nWarpInfoIndex = nLoopStep - 2 , nWarpInfoIndex != -1) || !pWarpIdPtr[-7] && pWarpIdPtr[1] == -1 && (nWarpInfoIndex = nLoopStep - 1 , nWarpInfoIndex != -1) || !pWarpIdPtr[-6] && pWarpIdPtr[2] == -1 && (nWarpInfoIndex = nLoopStep , nLoopStep != -1)) {
-          break;
+      for (int i = 0; i < 8 && nWarpInfoIndex == -1; ++i) {
+        if (!pDrlgActWarpsInfo->nTargetArea[i] && pDrlgActWarpsInfo->nWarpId[i] == -1) {
+          nWarpInfoIndex = i;
         }
-        if (!pWarpIdPtr[-5] && pWarpIdPtr[3] == -1) {
-          nWarpInfoIndex = nLoopStep + 1;
-        }
-
-        nOffset = nLoopStep + 2;
-        pWarpIdPtr += 4;
-        nLoopStep += 4;
-      } while (nOffset < 8);
+      }
     }
 
     pDrlgActWarpsInfo->nTargetArea[nWarpInfoIndex] = eLevel;
     pDrlgActWarpsInfo->nWarpId[nWarpInfoIndex] = nWarpId;
+    return pDrlgActWarpsInfo;
 }
 
 eAct __stdcall TXT_LvlTypes_GetActFromLvlTypeId(int32_t nLvlTypeId) {
