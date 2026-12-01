@@ -1547,6 +1547,32 @@ BOOL __fastcall AlreadyHoldingItem(D2UnitStrc * punit, D2UnitStrc * pItem, D2Inv
     return 0;
 }
 
+// Returns the unique item with the given unique-file index that pUnit holds in its hand or carries outside the trade grid, or NULL.
+D2UnitStrc * __fastcall ITEM_FindUniqueItemByFileIndex(D2UnitStrc * pUnit, int nFileIndex) {
+    if (!pUnit) {
+      return nullptr;
+    }
+
+    D2InventoryStrc* pInventory = pUnit->pInventory;
+    if (!pInventory) {
+      return nullptr;
+    }
+
+    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+    if (pItem && pItem->eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_UNIQUE && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItem) == nFileIndex) {
+      return pItem;
+    }
+
+    for (D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pNode; pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode)) {
+      pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
+      if (pItem && pItem->eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_UNIQUE && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItem) == nFileIndex && D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem) != INVPAGE_TRADEGRID1) {
+        return pItem;
+      }
+    }
+
+    return nullptr;
+}
+
 // Searches a player's inventory (cursor slot + all inventory pages, excluding corpse) for an item matching szItemCode. For quest items also validates that the item's questitemdifficulty stat is >= the current game difficulty, preventing quest items from a lower difficulty from counting. Returns the matching D2UnitStrc* or NULL.
 // 1.14d mac: 001c55ba
 D2UnitStrc * __fastcall HasQuestItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwItemCode) {
@@ -2141,10 +2167,27 @@ void __fastcall DropItem(::SGAMEDATA * pGame, D2UnitStrc * pSourceUnit, D2UnitSt
     Quests::QUESTS::QUEST_OnItemDropped(pGame, pSourceUnit, pUnit);
 }
 
+// Takes a ground item out of its room, out of every unit's inventory, and frees it.
+inline void __fastcall ITEM_FreeGroundItem(::SGAMEDATA * pGame, D2UnitStrc * pItem) {
+    if (!pItem) {
+      return;
+    }
+
+    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pItem);
+    if (pRoom) {
+      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, pItem->eUnitType, pItem->nUnitGUID);
+      D2Common::Units::RemoveCollision_Vector(pItem);
+      D2Common::Unit::RemoveUnitFromRoom(pItem);
+    }
+
+    pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+    UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)ITEM_RemoveFromOwnerInventory, pItem);
+    UNIT::SUnit::FreeServerUnit(pGame, pItem);
+}
+
 // Scans all rooms in an act and despawns expired ground items. For each UNIT_ITEM whose despawn frame (stored in nLinkedPortalY) has passed, removes it from collision, detaches it from any owner inventory via unit iteration, and frees the server unit.
 void __fastcall FreeUnusedItems(::SGAMEDATA * pGame, int32_t nAct) {
     D2RoomStrc* pRoomIter;
-    D2RoomStrc* pRoom;
     int nExpireFrame;
     D2UnitStrc* pUnit;
     if (!pGame->pAct[nAct]) {
@@ -2160,16 +2203,7 @@ void __fastcall FreeUnusedItems(::SGAMEDATA * pGame, int32_t nAct) {
         if (pUnit->eUnitType == UNIT_ITEM) {
           nExpireFrame = pUnit->pUnitData.pUnitDataItem->nActionStamp;
           if (nExpireFrame && nExpireFrame <= nGameFrame) {
-            pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-            if (pRoom) {
-              D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, pUnit->eUnitType, pUnit->nUnitGUID);
-              D2Common::Units::RemoveCollision_Vector(pUnit);
-              D2Common::Unit::RemoveUnitFromRoom(pUnit);
-            }
-
-            pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-            UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)ITEM_RemoveFromOwnerInventory, pUnit);
-            UNIT::SUnit::FreeServerUnit(pGame, pUnit);
+            ITEM_FreeGroundItem(pGame, pUnit);
           }
         }
       }
@@ -3657,5 +3691,6 @@ void __fastcall ITEM_GiveGoldOrDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int
 static void * keep_00555d00 = (0 ? (ITEMDROP_GetDropListEntry(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00557a70 = (0 ? (ITEM_RollVariantGraphic(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00557fc0 = (0 ? (thunk_IterateAllUnits(*(::SGAMEDATA * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
+static void * keep_00558b40 = (0 ? (ITEM_FreeGroundItem(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::ITEMS::Items::Drop

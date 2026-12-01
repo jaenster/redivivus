@@ -8215,6 +8215,7 @@ start	end	name	tu	symbol	method	detail
 00557fc0	00557fcc	D2Game::ITEMS::Items::Drop::thunk_IterateAllUnits	Source/D2Game/Items/Items/Drop	?thunk_IterateAllUnits@Drop@Items@ITEMS@D2Game@@YAXPAUSGAMEDATA@@PAI@Z	sourcemap	sourcemap Drop.cpp.map
 00557fd0	00557fec	D2Game::ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit	Source/D2Game/Items/Items/Drop	?ITEM_DeleteItemAndFreeUnit@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
 00557ff0	00558065	D2Game::ITEMS::Items::Drop::AlreadyHoldingItem	Source/D2Game/Items/Items/Drop	?AlreadyHoldingItem@Drop@Items@ITEMS@D2Game@@YIHPAUD2UnitStrc@@0PAUD2InventoryStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
+00558070	00558108	D2Game::ITEMS::Items::Drop::ITEM_FindUniqueItemByFileIndex	Source/D2Game/Items/Items/Drop	?ITEM_FindUniqueItemByFileIndex@Drop@Items@ITEMS@D2Game@@YIPAUD2UnitStrc@@PAU5@H@Z	sourcemap	sourcemap Drop.cpp.map
 00558110	005581f8	D2Game::ITEMS::Items::Drop::HasQuestItem	Source/D2Game/Items/Items/Drop	?HasQuestItem@Drop@Items@ITEMS@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAU5@I@Z	sourcemap	sourcemap Drop.cpp.map
 00558200	00558263	D2Game::ITEMS::Items::Drop::GetLevel	Source/D2Game/Items/Items/Drop	?GetLevel@Drop@Items@ITEMS@D2Game@@YIHPAUD2UnitStrc@@I@Z	sourcemap	sourcemap Drop.cpp.map
 00558270	00558446	D2Game::ITEMS::Items::Drop::ITEMS_FillItemGenerationData	Source/D2Game/Items/Items/Drop	?ITEMS_FillItemGenerationData@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2ItemGenContextStrc@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
@@ -8229,6 +8230,7 @@ start	end	name	tu	symbol	method	detail
 005589a0	00558a09	D2Game::ITEMS::Items::Drop::ITEM_ApplyGoldBonus	Source/D2Game/Items/Items/Drop	?ITEM_ApplyGoldBonus@Drop@Items@ITEMS@D2Game@@YAXPAUD2UnitStrc@@0@Z	sourcemap	sourcemap Drop.cpp.map
 00558a10	00558a96	D2Game::ITEMS::Items::Drop::ITEM_CalculateDespawnTimer	Source/D2Game/Items/Items/Drop	?ITEM_CalculateDespawnTimer@Drop@Items@ITEMS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
 00558aa0	00558b34	D2Game::ITEMS::Items::Drop::DropItem	Source/D2Game/Items/Items/Drop	?DropItem@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1PAUD2RoomStrc@@HH@Z	sourcemap	sourcemap Drop.cpp.map
+00558b40	00558b8f	D2Game::ITEMS::Items::Drop::ITEM_FreeGroundItem	Source/D2Game/Items/Items/Drop	?ITEM_FreeGroundItem@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
 00558b90	00558c44	D2Game::ITEMS::Items::Drop::FreeUnusedItems	Source/D2Game/Items/Items/Drop	?FreeUnusedItems@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@H@Z	sourcemap	sourcemap Drop.cpp.map
 00558c50	00558ca4	D2Game::ITEMS::Items::Drop::ITEM_RemoveRuneword	Source/D2Game/Items/Items/Drop	?ITEM_RemoveRuneword@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
 00558cb0	00558d90	D2Game::ITEMS::Items::Drop::ITEM_CreateFromSaveData	Source/D2Game/Items/Items/Drop	?ITEM_CreateFromSaveData@Drop@Items@ITEMS@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAUD2RoomStrc@@PAEIIPAUD2UnitDataItemDetailsStrc@@PAHI@Z	sourcemap	sourcemap Drop.cpp.map
