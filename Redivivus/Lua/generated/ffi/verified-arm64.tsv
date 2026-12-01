@@ -1887,7 +1887,7 @@ V	D2CorpseExplosionArgStrc	53116e65bee7df71	ok
 V	D2CorpseSkillEventArgStrc	88baa40211d4674b	ok
 V	D2CorpseStrc	a2c06ba67feac8f6	ok
 V	D2CrashDumpRecordStrc	abedf8657689f7d5	ok
-V	D2CrashDumpRequestStrc	e8052ab661990d7b	ok
+V	D2CrashDumpRequestStrc	521ae26b2fa4c99c	ok
 V	D2CrashFrameStrc	63ed0c00f13bdfe5	ok
 V	D2CrashReportStrc	c9ac340df0c4e20d	ok
 V	D2CreateMonsterUnitStrc	a0a296f167e69cbd	ok
@@ -2902,7 +2902,7 @@ V	EditBoxWrapper	a9b587c08d470c5c	ok
 V	EditBoxWrapperVtable	95a773122321de84	ok
 V	FORMS_AnimFrameStrc	4e2c886beeaddd94	ok
 V	FORMS_PredefinedFormStrc	777617244b97897b	ok
-V	FPO_DATA_WORD	87c1985dc7efa757	ok
+V	FPO_DATA_WORD	9a61c85f953281e5	ok
 V	FogCritSectLockStrc	945c1ee3dd4adaea	ok
 V	GFXUTIL_BuildCofParams_Slotmc	8c69fe2f3599e462	ok
 V	GrLfbInfo_t	c6428595198e505e	ok

@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1400 records, arm64: 1368 records; none on any other target.
+// i686: 1400 records, arm64: 1370 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -34208,6 +34208,13 @@ static const char kPart1[] =
     "int32_t nDwordCount;\n"
     "uint32_t aData[8];\n"
     "};\n"
+    "struct D2CrashDumpRequestStrc {\n"
+    "HANDLE hFile;\n"
+    "struct _EXCEPTION_POINTERS *pExceptionPointers;\n"
+    "DWORD dwThreadId;\n"
+    "char *szComment;\n"
+    "bool bSuccess;\n"
+    "};\n"
     "struct __attribute__((packed)) D2CrashFrameStrc {\n"
     "uintptr_t dwReturnAddr;\n"
     "uintptr_t dw04;\n"
@@ -60013,6 +60020,18 @@ static const char kPart11[] =
     "void *pTypeArg2;\n"
     "uint32_t nFlagsOrType;\n"
     "};\n"
+    "struct __attribute__((packed)) FPO_DATA_WORD {\n"
+    "DWORD ulOffStart;\n"
+    "DWORD cbProcSize;\n"
+    "DWORD cdwLocals;\n"
+    "WORD cdwParams;\n"
+    "WORD cbProlog : 8;\n"
+    "WORD cbRegs : 3;\n"
+    "WORD fHasSEH : 1;\n"
+    "WORD fUseBP : 1;\n"
+    "WORD reserved : 1;\n"
+    "WORD cbFrame : 2;\n"
+    "};\n"
     "struct FogCritSectLockStrc {\n"
     "LPCRITICAL_SECTION pCriticalSection;\n"
     "};\n"
@@ -60487,6 +60506,9 @@ static const char kPart11[] =
     "uint32_t dwAdId;\n"
     "uint32_t dwRequestType;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct SID_C2S_ClientId2 {\n"
     "uint32_t dwServerVersion;\n"
     "uint32_t dwRegVersion;\n"
@@ -60496,9 +60518,6 @@ static const char kPart11[] =
     "char szComputerName[1];\n"
     "char szUserName[1023];\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct SID_C2S_DisplayAd {\n"
     "uint32_t dwPlatformId;\n"
     "uint32_t dwProductId;\n"
@@ -61219,7 +61238,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1368;
+static const int kRecords = 1370;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
