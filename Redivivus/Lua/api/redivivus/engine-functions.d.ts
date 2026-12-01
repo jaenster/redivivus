@@ -6161,7 +6161,7 @@ export interface NS_D2Common_Drlg_Maze<T extends Tier> {
     readonly "Caves": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
     readonly "Crypt": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
     readonly "DRLGMAZE_AddSpecialPreset": EngineFunction<(this: void, nDirection: number, nPresetIndex: number, nVariant: number, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => P<T, "D2RoomExStrc"> | undefined>;
-    readonly "DRLGMAZE_AllocRoomAndPickPreset": EngineFunction<(this: void, eDirection: number, pSourceRoom: P<T, "D2RoomExStrc"> | undefined, bPickPresets: number) => P<T, "D2RoomExStrc"> | undefined>;
+    readonly "DRLGMAZE_AllocRoomAndPickPreset": EngineFunction<(this: void, pSourceRoom: P<T, "D2RoomExStrc"> | undefined, bPickPresets: number, eDirection: number) => P<T, "D2RoomExStrc"> | undefined>;
     readonly "DRLGMAZE_AllocRoomExAndPickPreset": EngineFunction<(this: void, pSourceRoom: P<T, "D2RoomExStrc"> | undefined, eDir: number, argPresetIndex: number, argVariant: number, argPickSource: number) => P<T, "D2RoomExStrc"> | undefined>;
     readonly "DRLGMAZE_BuildRoomGrid": EngineFunction<(this: void, nGridSize: number, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
     readonly "DRLGMAZE_CanPlaceRoomInDirection": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, eDirection: number) => number>;
