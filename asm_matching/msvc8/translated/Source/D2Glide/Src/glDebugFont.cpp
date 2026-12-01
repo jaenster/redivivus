@@ -31,6 +31,9 @@
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+// One debug-font glyph: 8 x 16 texels, one byte each.
+enum { DEBUG_GLYPH_WIDTH = 8, DEBUG_GLYPH_HEIGHT = 16 };
+
 #ifndef D2_FREE_AT
 #define D2_FREE_AT(p, szFile, nLine) Fog::Memory::FreeClientMemory((p), (szFile), (nLine), 0)
 #endif
@@ -305,61 +308,41 @@ void __stdcall RENDERER_GLIDE_GenerateDebugFont() {
     static uint32_t gnGlideDebugFontTextureHandle = 0xffffff; D2_STATIC_GUARD(gnGlideDebugFontTextureHandle, "D2Glide::Renderer::Glide::RENDERER_GLIDE_GenerateDebugFont::gnGlideDebugFontTextureHandle");
     static COLORREF gnGlideDebugFontBkColor = 0; D2_STATIC_GUARD(gnGlideDebugFontBkColor, "D2Glide::Renderer::Glide::RENDERER_GLIDE_GenerateDebugFont::gnGlideDebugFontBkColor");
 
-    COLORREF dwPixelColor;
-    uint8_t* pTexel;
-    int x;
-    tagRECT rcGlyph;
-    int nRow;
-    char cGlyph;
     HDC hdc = CreateCompatibleDC((HDC)0x0);
-    HFONT h = CreateFontA(10, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0, 1, "Courier");
-    HFONT hFont = h;
-    HBITMAP h_00 = CreateCompatibleBitmap(hdc, 8, 0x10);
-    HBITMAP hBitmap = h_00;
-    /* HGDIOBJ h for SelectObject */ /* HDC hdc for SelectObject */ SelectObject(hdc, h);
-    /* HGDIOBJ h for SelectObject */ /* HDC hdc for SelectObject */ SelectObject(hdc, h_00);
-    /* COLORREF color for SetTextColor */ /* HDC hdc for SetTextColor */ SetTextColor(hdc, gnGlideDebugFontTextureHandle);
-    /* COLORREF color for SetBkColor */ /* HDC hdc for SetBkColor */ SetBkColor(hdc, gnGlideDebugFontBkColor);
-    /* int mode for SetBkMode */ /* HDC hdc for SetBkMode */ SetBkMode(hdc, 2);
-    /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&rcGlyph, 0, 0, 8, 0x10);
+    HFONT hFont = CreateFontA(10, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0, 1, "Courier");
+    HBITMAP hBitmap = CreateCompatibleBitmap(hdc, 8, 16);
+    SelectObject(hdc, hFont);
+    SelectObject(hdc, hBitmap);
+    SetTextColor(hdc, gnGlideDebugFontTextureHandle);
+    SetBkColor(hdc, gnGlideDebugFontBkColor);
+    SetBkMode(hdc, 2);
+    tagRECT rcGlyph;
+    SetRect(&rcGlyph, 0, 0, DEBUG_GLYPH_WIDTH, DEBUG_GLYPH_HEIGHT);
     if (gpGlideDebugFontTexture) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98);
       exit(-1);
     }
 
     gpGlideDebugFontTexture = D2_ALLOC_AT(0x3000, ".\\Src\\glDebugFont.cpp", 0x99);
-    int nGlyphIndex = 0;
-    int nTexOffset = 0;
-    do {
-      /* UINT format for DrawTextA */ pTexel = (uint8_t*)(nTexOffset + (char*)gpGlideDebugFontTexture);
-      /* LPRECT lprc for DrawTextA */ /* int cchText for DrawTextA */ /* LPCSTR lpchText for DrawTextA */ cGlyph = (char)nGlyphIndex + ' ';
-      /* HDC hdc for DrawTextA */ DrawTextA(hdc, &cGlyph, 1, &rcGlyph, 0);
-      nRow = 0;
-      do {
-        x = 0;
-        do {
-          /* int y for GetPixel */ /* int x for GetPixel */ /* HDC hdc for GetPixel */ dwPixelColor = GetPixel(hdc, x, nRow);
-          if (dwPixelColor == gnGlideDebugFontTextureHandle) {
-            *pTexel = 0xff;
+    for (int nGlyph = 0; nGlyph < 96; ++nGlyph) {
+      uint8_t* pTexel = (uint8_t*)gpGlideDebugFontTexture + nGlyph * (DEBUG_GLYPH_WIDTH * DEBUG_GLYPH_HEIGHT);
+      char cGlyph = nGlyph + ' ';
+      DrawTextA(hdc, &cGlyph, 1, &rcGlyph, 0);
+      for (int y = 0; y < DEBUG_GLYPH_HEIGHT; ++y) {
+        for (int x = 0; x < DEBUG_GLYPH_WIDTH; ++x) {
+          if (GetPixel(hdc, x, y) == gnGlideDebugFontTextureHandle) {
+            *pTexel++ = 0xff;
           } else {
-            *pTexel = 0;
+            *pTexel++ = 0;
           }
+        }
+      }
+    }
 
-          x++;
-          pTexel++;
-        } while (x < 8);
-
-        nRow++;
-      } while (nRow < 0x10);
-
-      nGlyphIndex++;
-      nTexOffset += 0x80;
-    } while (nTexOffset < 0x3000);
-
-    /* LPINT lpBuffer for GetCharWidthA */ /* UINT iLast for GetCharWidthA */ /* UINT iFirst for GetCharWidthA */ /* HDC hdc for GetCharWidthA */ GetCharWidthA(hdc, 0x20, 0x7f, gaGlideDebugFontCharWidths);
-    /* HGDIOBJ ho for DeleteObject */ DeleteObject(hBitmap);
-    /* HGDIOBJ ho for DeleteObject */ DeleteObject(hFont);
-    /* HDC hdc for DeleteDC */ DeleteDC(hdc);
+    GetCharWidthA(hdc, 0x20, 0x7f, gaGlideDebugFontCharWidths);
+    DeleteObject(hBitmap);
+    DeleteObject(hFont);
+    DeleteDC(hdc);
 }
 
 void __stdcall RENDERER_GLIDE_FreeDebugFont() {

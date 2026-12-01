@@ -22,7 +22,7 @@ D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ReleaseSmackerBuffer", ::D2Dire
 D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ReleaseSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7163, "v");
 D2LUA_OV_CHECK("D2Direct3D.Renderer.CloseSmacker", ::D2Direct3D::Renderer::d2lua_ov_7164, "vp");
 D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_ResetSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7165, "v");
-D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_BlitSmackerFrame", ::D2Direct3D::Renderer::d2lua_ov_7166, "vnpn");
+D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_BlitSmackerFrame", ::D2Direct3D::Renderer::d2lua_ov_7166, "vpnn");
 D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_CopySmackerRowWithAlpha", ::D2Direct3D::Renderer::d2lua_ov_7167, "vppn");
 D2LUA_OV_CHECK("D2Direct3D.Renderer.RENDERER_D3D_PresentSmackerFrame", ::D2Direct3D::Renderer::d2lua_ov_7168, "v");
 D2LUA_OV_CHECK("D2Direct3D.Renderer.DecodeSmacker", ::D2Direct3D::Renderer::d2lua_ov_7169, "vppn");
@@ -35,7 +35,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(7163, "D2Direct3D.Renderer.RENDERER_D3D_ReleaseSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7163, 4, "v", ""),
     D2LUA_OV(7164, "D2Direct3D.Renderer.CloseSmacker", ::D2Direct3D::Renderer::d2lua_ov_7164, 4, "vp", "D2SmackerContextStrc"),
     D2LUA_OV(7165, "D2Direct3D.Renderer.RENDERER_D3D_ResetSmackerSurfaces", ::D2Direct3D::Renderer::d2lua_ov_7165, 4, "v", ""),
-    D2LUA_OV(7166, "D2Direct3D.Renderer.RENDERER_D3D_BlitSmackerFrame", ::D2Direct3D::Renderer::d2lua_ov_7166, 4, "vnpn", "D2SmackerContextStrc"),
+    D2LUA_OV(7166, "D2Direct3D.Renderer.RENDERER_D3D_BlitSmackerFrame", ::D2Direct3D::Renderer::d2lua_ov_7166, 4, "vpnn", "D2SmackerContextStrc"),
     D2LUA_OV(7167, "D2Direct3D.Renderer.RENDERER_D3D_CopySmackerRowWithAlpha", ::D2Direct3D::Renderer::d2lua_ov_7167, 4, "vppn", "uint16_t|uint8_t"),
     D2LUA_OV(7168, "D2Direct3D.Renderer.RENDERER_D3D_PresentSmackerFrame", ::D2Direct3D::Renderer::d2lua_ov_7168, 4, "v", ""),
     D2LUA_OV(7169, "D2Direct3D.Renderer.DecodeSmacker", ::D2Direct3D::Renderer::d2lua_ov_7169, 4, "vppn", "char|D2SmackerContextStrc"),

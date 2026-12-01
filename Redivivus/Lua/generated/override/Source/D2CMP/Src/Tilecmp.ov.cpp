@@ -87,7 +87,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(687, "D2CMP.SRC.Tilecmp.TILECMP_ExportCacheToBuffer", ::D2CMP::SRC::Tilecmp::d2lua_ov_687, 6, "nppn", "D2TileCmpTileSetListStrc|D2TileLibraryHeaderStrc"),
     D2LUA_OV(688, "D2CMP.SRC.Tilecmp.TILECMP_FreeTileCache", ::D2CMP::SRC::Tilecmp::d2lua_ov_688, 6, "vpn", "D2TileLibraryHeaderStrc"),
     D2LUA_OV(689, "D2CMP.SRC.Tilecmp.TILECMP_CalculateCacheSize", ::D2CMP::SRC::Tilecmp::d2lua_ov_689, 6, "np", "D2TileLibraryHeaderStrc"),
-    D2LUA_OV(690, "D2CMP.SRC.Tilecmp.TILECMP_CopyTileNodes", ::D2CMP::SRC::Tilecmp::d2lua_ov_690, 6, "npp", "void|D2TileLibraryEntryStrc"),
+    D2LUA_OV(690, "D2CMP.SRC.Tilecmp.TILECMP_CopyTileNodes", ::D2CMP::SRC::Tilecmp::d2lua_ov_690, 6, "npp", "uint8_t|D2TileLibraryEntryStrc"),
     D2LUA_OV(691, "D2CMP.SRC.Tilecmp.TILECMP_DeserializeAndFixup", ::D2CMP::SRC::Tilecmp::d2lua_ov_691, 6, "vnppp", "D2TileLibraryHeaderStrc|void|size_t"),
     D2LUA_OV(692, "D2CMP.SRC.Tilecmp.TILECMP_FixupPointersInPlace", ::D2CMP::SRC::Tilecmp::d2lua_ov_692, 6, "vppp", "D2TileLibraryHeaderStrc|D2TileLibraryHeaderStrc|char"),
     D2LUA_OV(693, "D2CMP.SRC.Tilecmp.TILECMP_FixupMinimalPointers", ::D2CMP::SRC::Tilecmp::d2lua_ov_693, 6, "vppp", "D2TileLibraryHeaderStrc|D2TileLibraryHeaderStrc|char"),

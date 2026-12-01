@@ -437,20 +437,22 @@ BOOL __fastcall NET_SID_CLIENT_Incoming_LogonResponse2(char * pBytes, uint32_t n
 // SID_REPORTVERSION (0x07) response handler. Version check result from server. Receives (DWORD)Result where 0=banned, 1=outdated (needs patch), 2=current version OK, 3=must reinstall. For result==1, extracts (STRING)PatchURL and initiates BNDOWNLOAD (mode 0x80000002, type 2). Stores patch path in registry key "Patches". Sets gbSIDVersionCheckComplete flag: 0=needs update, 1=current.
 // 1.14d mac: 0005173c
 BOOL __fastcall NET_SID_CLIENT_Incoming_ReportVersion(char * pBytes, uint32_t nSize) {
-    uint8_t* pszPatchURL;
     uint32_t dwVersionResult = *(uint32_t*)pBytes;
-    if (dwVersionResult > 0 && dwVersionResult <= 3) {
-      BnSend::NET_SID_CLIENT_Send_0x5D_ReportCrash();
+    switch (dwVersionResult) {
+      case 1:
+      case 2:
+      case 3:
+        BnSend::NET_SID_CLIENT_Send_0x5D_ReportCrash();
+        break;
     }
 
     Storm::Source::SReg::SRegSaveData("Patch", "Patches", 0x82, (uint8_t*)"", 1);
     if (dwVersionResult == 1) {
-      FILETIME ftDownloadTime;
-      pszPatchURL = (uint8_t*)(pBytes + 4);
-      BnSend::BNSEND_SendRawBytes(pszPatchURL, nSize - 4);
-      Storm::Source::SReg::SRegSaveData("Patch", "Patches", 0x82, pszPatchURL, nSize - 4);
-      ftDownloadTime.dwLowDateTime = 0;
-      ftDownloadTime.dwHighDateTime = 0;
+      uint8_t* pszPatchURL = (uint8_t*)(pBytes + 4);
+      uint32_t nURLSize = nSize - 4;
+      BnSend::BNSEND_SendRawBytes(pszPatchURL, nURLSize);
+      Storm::Source::SReg::SRegSaveData("Patch", "Patches", 0x82, pszPatchURL, nURLSize);
+      FILETIME ftDownloadTime = { 0 };
       BnDownload::BNDOWNLOAD_InitiateFileDownload(-0x7ffffffe, 2, 0, 0, &ftDownloadTime, (char*)pszPatchURL, nullptr);
       g_SIDPacketResponseFlags[7] = 0;
       Bnet::BnetLog_WriteLine("downloading upgrade");
@@ -463,12 +465,13 @@ BOOL __fastcall NET_SID_CLIENT_Incoming_ReportVersion(char * pBytes, uint32_t nS
     }
 
     BNMESSQUEUE_SetStateIfZero(1);
-    g_SIDPacketResponseFlags[7] = 0;
     if (dwVersionResult == 3) {
+      g_SIDPacketResponseFlags[7] = 0;
       Bnet::BnetLog_WriteLine("User must reinstall and patch");
       return 1;
     }
 
+    g_SIDPacketResponseFlags[7] = 0;
     Bnet::BnetLog_WriteLine("user has unknown version");
     return 1;
 }

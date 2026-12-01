@@ -176,6 +176,105 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "NET_SID_CLIENT_Send_0x1E_ClientId2",
+      "address": "0051a490",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051a490"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "NET_SID_CLIENT_Send_0x1E_ClientId2",
+        "SRegLoadValue",
+        "NET_SID_CLIENT_Send",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "SID_C2S_ClientId"
+      ],
+      "dh": "cd3b775c"
+    },
+    {
+      "name": "BNSEND_SetServerToken",
+      "address": "0051a540",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051a540"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "BNSEND_SetServerToken"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "b06055ba",
+      "paramStorage": [
+        [
+          "nServerToken",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "BNSEND_GetServerToken",
+      "address": "0051a550",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051a550"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "BNSEND_GetServerToken"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "e9847f4a"
+    },
+    {
+      "name": "BNSEND_SetClientToken",
+      "address": "0051a560",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051a560"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "BNSEND_SetClientToken"
+      ],
+      "dh": "51bfd8f4",
+      "paramStorage": [
+        [
+          "nClientToken",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "BNCLIENT_GetBNetClientToken",
+      "address": "0051a570",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051a570"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "BNCLIENT_GetBNetClientToken"
+      ],
+      "dh": "147e3a0c"
     }
   ]
 }

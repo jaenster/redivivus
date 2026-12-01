@@ -307,43 +307,33 @@ BOOL __fastcall EndScene2() {
 }
 
 BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
-    uint16_t* pSrcRow;
-    int nX;
     GrLfbInfo_t sLfbInfo;
-    uint16_t wPixel;
-    sLfbInfo.size = 0x14;
-    FxBool bLfbLocked = (*GLIDEDLL_grLfbLock_24)(0, 1, 0xff, 0, 0, &sLfbInfo);
-    if (!bLfbLocked) {
+    sLfbInfo.size = sizeof(sLfbInfo);
+    if (!(*GLIDEDLL_grLfbLock_24)(0, 1, 0xff, 0, 0, &sLfbInfo)) {
       return 0;
     }
 
-    uint16_t* pRowPtr = (uint16_t*)sLfbInfo.lfbPtr;
-    int nY = 0;
-    int nWidth = RENDERER_nWindowWidth;
-    if (RENDERER_nWindowHeight > 0) {
-      uint8_t* pDst;
-      do {
-        nX = 0;
-        pDst = pBuffer;
-        pSrcRow = (uint16_t*)sLfbInfo.lfbPtr;
-        if (nWidth > 0) {
-          do {
-            wPixel = *pSrcRow;
-            *pDst = (uint8_t)(wPixel >> 8) & 0xf8;
-            pDst[1] = (char)(wPixel >> 5) * '\x04';
-            pDst[2] = (char)wPixel * '\b';
-            nX++;
-            pDst += 3;
-            nWidth = RENDERER_nWindowWidth;
-            pSrcRow++;
-          } while (nX < RENDERER_nWindowWidth);
-        }
+    BYTE* pDstRow = pBuffer;
+    uint16_t* pSrcRow = (uint16_t*)sLfbInfo.lfbPtr;
+    for (int y = 0; y < RENDERER_nWindowHeight; ++y) {
+      const uint16_t* pSrc = pSrcRow;
+      BYTE* pDst = pDstRow;
+      for (int x = 0; x < RENDERER_nWindowWidth; ++x) {
+        const uint16_t wPixel = *pSrc;
+        const uint8_t nRed = wPixel >> 11;
+        const uint8_t nGreen = wPixel >> 5;
+        const uint8_t nBlue = (uint8_t)wPixel;
+        *pDst = nRed << 3;
+        ++pDst;
+        *pDst = nGreen << 2;
+        ++pDst;
+        *pDst = nBlue << 3;
+        ++pSrc;
+        ++pDst;
+      }
 
-        sLfbInfo.lfbPtr = (void*)((char*)sLfbInfo.lfbPtr + sLfbInfo.strideInBytes);
-        nY++;
-        pBuffer += nWidth * 3;
-        pRowPtr = (uint16_t*)sLfbInfo.lfbPtr;
-      } while (nY < RENDERER_nWindowHeight);
+      pDstRow += 3 * RENDERER_nWindowWidth;
+      pSrcRow = (uint16_t*)((uint8_t*)pSrcRow + sLfbInfo.strideInBytes);
     }
 
     (*GLIDEDLL_grLfbUnlock_8)(0, 1);

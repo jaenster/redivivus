@@ -4,31 +4,46 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Bnclient::Debug { constexpr auto d2lua_ov_209 = &DEBUG_Trace_Unref_00515ec0; }
-namespace Bnclient::Debug { constexpr auto d2lua_ov_210 = &DEBUG_Trace_Unref_00515ed0; }
-namespace Bnclient::Debug { constexpr auto d2lua_ov_211 = &DEBUG_LogFormattedMessage; }
-namespace Bnclient::Debug { constexpr auto d2lua_ov_212 = &DEBUG_SetLoggingFlag; }
-namespace Bnclient::Debug { constexpr auto d2lua_ov_213 = &DEBUG_GetTime32; }
-namespace Bnclient::Debug { constexpr auto d2lua_ov_215 = &DEBUG_Trace_Unref_0051d2d0; }
-namespace Bnclient::Debug { constexpr auto d2lua_ov_216 = &DEBUG_Trace_Unref_0051d2e0; }
+namespace Bnclient::Debug { constexpr auto d2lua_ov_204 = &DEBUG_Trace_Unref_00515ec0; }
+namespace Bnclient::Debug { constexpr auto d2lua_ov_205 = &DEBUG_Trace_Unref_00515ed0; }
+namespace Bnclient::Debug { constexpr auto d2lua_ov_206 = &DEBUG_LogFormattedMessage; }
+namespace Bnclient::Debug { constexpr auto d2lua_ov_207 = &DEBUG_SetLoggingFlag; }
+namespace Bnclient::Debug { constexpr auto d2lua_ov_208 = &DEBUG_GetTime32; }
+namespace Bnclient::Debug { constexpr auto d2lua_ov_210 = &DEBUG_Trace_Unref_0051d2d0; }
+namespace Bnclient::Debug { constexpr auto d2lua_ov_211 = &DEBUG_Trace_Unref_0051d2e0; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_212 = &NET_SID_CLIENT_Send_0x1E_ClientId2; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_213 = &BNSEND_SetServerToken; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_214 = &BNSEND_GetServerToken; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_215 = &BNSEND_SetClientToken; }
+namespace Bnclient::BnSend { constexpr auto d2lua_ov_216 = &BNCLIENT_GetBNetClientToken; }
 
-D2LUA_OV_CHECK("Bnclient.Debug.DEBUG_Trace_Unref_00515ec0", ::Bnclient::Debug::d2lua_ov_209, "vp");
-D2LUA_OV_CHECK("Bnclient.Debug.DEBUG_Trace_Unref_00515ed0", ::Bnclient::Debug::d2lua_ov_210, "vp");
-D2LUA_OV_CHECK("Bnclient.Debug.DEBUG_LogFormattedMessage", ::Bnclient::Debug::d2lua_ov_211, "vpp");
-D2LUA_OV_CHECK("Bnclient.Debug.DEBUG_SetLoggingFlag", ::Bnclient::Debug::d2lua_ov_212, "vp");
-D2LUA_OV_CHECK("Bnclient.Debug.DEBUG_GetTime32", ::Bnclient::Debug::d2lua_ov_213, "np");
-D2LUA_OV_CHECK("Bnclient.Debug.DEBUG_Trace_Unref_0051d2d0", ::Bnclient::Debug::d2lua_ov_215, "vp");
-D2LUA_OV_CHECK("Bnclient.Debug.DEBUG_Trace_Unref_0051d2e0", ::Bnclient::Debug::d2lua_ov_216, "vp");
+D2LUA_OV_CHECK("Bnclient.Debug.DEBUG_Trace_Unref_00515ec0", ::Bnclient::Debug::d2lua_ov_204, "vp");
+D2LUA_OV_CHECK("Bnclient.Debug.DEBUG_Trace_Unref_00515ed0", ::Bnclient::Debug::d2lua_ov_205, "vp");
+D2LUA_OV_CHECK("Bnclient.Debug.DEBUG_LogFormattedMessage", ::Bnclient::Debug::d2lua_ov_206, "vpp");
+D2LUA_OV_CHECK("Bnclient.Debug.DEBUG_SetLoggingFlag", ::Bnclient::Debug::d2lua_ov_207, "vp");
+D2LUA_OV_CHECK("Bnclient.Debug.DEBUG_GetTime32", ::Bnclient::Debug::d2lua_ov_208, "np");
+D2LUA_OV_CHECK("Bnclient.Debug.DEBUG_Trace_Unref_0051d2d0", ::Bnclient::Debug::d2lua_ov_210, "vp");
+D2LUA_OV_CHECK("Bnclient.Debug.DEBUG_Trace_Unref_0051d2e0", ::Bnclient::Debug::d2lua_ov_211, "vp");
+D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x1E_ClientId2", ::Bnclient::BnSend::d2lua_ov_212, "n");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_SetServerToken", ::Bnclient::BnSend::d2lua_ov_213, "vn");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_GetServerToken", ::Bnclient::BnSend::d2lua_ov_214, "n");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_SetClientToken", ::Bnclient::BnSend::d2lua_ov_215, "vn");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNCLIENT_GetBNetClientToken", ::Bnclient::BnSend::d2lua_ov_216, "n");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(209, "Bnclient.Debug.DEBUG_Trace_Unref_00515ec0", ::Bnclient::Debug::d2lua_ov_209, 4, "vp", "char"),
-    D2LUA_OV(210, "Bnclient.Debug.DEBUG_Trace_Unref_00515ed0", ::Bnclient::Debug::d2lua_ov_210, 4, "vp", "char"),
-    D2LUA_OV(211, "Bnclient.Debug.DEBUG_LogFormattedMessage", ::Bnclient::Debug::d2lua_ov_211, 4, "vpp", "void|char"),
-    D2LUA_OV(212, "Bnclient.Debug.DEBUG_SetLoggingFlag", ::Bnclient::Debug::d2lua_ov_212, 4, "vp", "D2IniConfigStrc"),
-    D2LUA_OV(213, "Bnclient.Debug.DEBUG_GetTime32", ::Bnclient::Debug::d2lua_ov_213, 4, "np", "__time32_t"),
-    D2LUA_OV_REFUSED(214, "Bnclient.Debug.DEBUG_Trace", nullptr, 4, "vp", 1),
-    D2LUA_OV(215, "Bnclient.Debug.DEBUG_Trace_Unref_0051d2d0", ::Bnclient::Debug::d2lua_ov_215, 4, "vp", "char"),
-    D2LUA_OV(216, "Bnclient.Debug.DEBUG_Trace_Unref_0051d2e0", ::Bnclient::Debug::d2lua_ov_216, 4, "vp", "char"),
+    D2LUA_OV(204, "Bnclient.Debug.DEBUG_Trace_Unref_00515ec0", ::Bnclient::Debug::d2lua_ov_204, 4, "vp", "char"),
+    D2LUA_OV(205, "Bnclient.Debug.DEBUG_Trace_Unref_00515ed0", ::Bnclient::Debug::d2lua_ov_205, 4, "vp", "char"),
+    D2LUA_OV(206, "Bnclient.Debug.DEBUG_LogFormattedMessage", ::Bnclient::Debug::d2lua_ov_206, 4, "vpp", "void|char"),
+    D2LUA_OV(207, "Bnclient.Debug.DEBUG_SetLoggingFlag", ::Bnclient::Debug::d2lua_ov_207, 4, "vp", "D2IniConfigStrc"),
+    D2LUA_OV(208, "Bnclient.Debug.DEBUG_GetTime32", ::Bnclient::Debug::d2lua_ov_208, 4, "np", "__time32_t"),
+    D2LUA_OV_REFUSED(209, "Bnclient.Debug.DEBUG_Trace", nullptr, 4, "vp", 1),
+    D2LUA_OV(210, "Bnclient.Debug.DEBUG_Trace_Unref_0051d2d0", ::Bnclient::Debug::d2lua_ov_210, 4, "vp", "char"),
+    D2LUA_OV(211, "Bnclient.Debug.DEBUG_Trace_Unref_0051d2e0", ::Bnclient::Debug::d2lua_ov_211, 4, "vp", "char"),
+    D2LUA_OV(212, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x1E_ClientId2", ::Bnclient::BnSend::d2lua_ov_212, 4, "n", ""),
+    D2LUA_OV(213, "Bnclient.BnSend.BNSEND_SetServerToken", ::Bnclient::BnSend::d2lua_ov_213, 4, "vn", ""),
+    D2LUA_OV(214, "Bnclient.BnSend.BNSEND_GetServerToken", ::Bnclient::BnSend::d2lua_ov_214, 4, "n", ""),
+    D2LUA_OV(215, "Bnclient.BnSend.BNSEND_SetClientToken", ::Bnclient::BnSend::d2lua_ov_215, 4, "vn", ""),
+    D2LUA_OV(216, "Bnclient.BnSend.BNCLIENT_GetBNetClientToken", ::Bnclient::BnSend::d2lua_ov_216, 4, "n", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Bnclient_Debug = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

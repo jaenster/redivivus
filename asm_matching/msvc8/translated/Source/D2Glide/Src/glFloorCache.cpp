@@ -22,70 +22,52 @@ namespace D2Glide { namespace glFloorCache {
 // Initializes Glide floor cache with LRU eviction policy. Allocates node array (0x14 bytes per entry). Halts with error 0x2a if allocation fails.
 // @sourcefile .\Src\glFloorCache.cpp
 int __fastcall GLFLOOR_Initialize(GlFloorCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwFloorSize) {
-    GlFloorCacheNodeStrc* pNode;
-    GlFloorCacheNodeStrc* pVramAddr;
-    uint32_t nEntryCount = (uint32_t)(nVramEnd - nVramStart) / dwFloorSize;
+    const int nEntryCount = (uint32_t)(nVramEnd - nVramStart) / dwFloorSize;
     pCache->dwEntrySize = dwFloorSize;
-    size_t nAllocSize = nEntryCount * 0x14;
     pCache->nMaxEntries = nEntryCount;
-    GlFloorCacheNodeStrc* pNodes = (GlFloorCacheNodeStrc*)D2_ALLOC_AT(nAllocSize, ".\\Src\\glFloorCache.cpp", 0x29);
-    pCache->pNodes = pNodes;
-    if (!pNodes) {
+    pCache->pNodes = (GlFloorCacheNodeStrc*)D2_ALLOC_AT(nEntryCount * sizeof(GlFloorCacheNodeStrc), ".\\Src\\glFloorCache.cpp", 0x29);
+    if (!pCache->pNodes) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a);
       exit(-1);
     }
 
-    memset(pNodes, 0, nAllocSize);
-    int nEntryIndex = 0;
-    int nVramAddr = nVramStart;
-    if ((int)(pCache->nMaxEntries - 1) >= 0) {
-      do {
-        pNode = &pCache->pNodes[nEntryIndex];
-        pNode->nIndex = nEntryIndex;
-        if (nEntryIndex < (int)(pCache->nMaxEntries - 1)) {
-          pNode->pNext = &pCache->pNodes[nEntryIndex + 1];
-        }
-        if (nEntryIndex > 0) {
-          pNode->pPrev = &pCache->pNodes[nEntryIndex - 1];
-        }
-
-        pNode->dwAddress = nVramAddr;
-        nEntryIndex++;
-        nVramAddr += dwFloorSize;
-      } while (nEntryIndex <= (int)(pCache->nMaxEntries - 1));
-    }
-
-    pNodes = pCache->pNodes;
-    pCache->nUsedCount = 0;
-    pCache->pActiveHead = 0;
-    pCache->pActiveTail = 0;
-    pCache->pFreeHead = pNodes;
-    pCache->pFreeTail = pNodes + (pCache->nMaxEntries - 1);
-    if (!gbGlideIsDebugBuild) {
-      nVramAddr = 1;
-      if (1 < (int)(pCache->nMaxEntries - 1)) {
-        pVramAddr = &pNodes[1];
-        do {
-          if (pVramAddr->dwAddress < 0x200000 && pCache->dwEntrySize + pVramAddr->dwAddress > 0x200000) {
-            pNodes[nVramAddr - 1].pNext = pNodes + (nVramAddr + 1);
-            pCache->pNodes[nVramAddr + 1].pPrev = pCache->pNodes + (nVramAddr - 1);
-            pCache->pNodes[nVramAddr].pPrev = 0;
-            pCache->pNodes[nVramAddr].pNext = 0;
-            pCache->nUsedCount++;
-            break;
-          }
-
-          nVramAddr++;
-          pVramAddr++;
-        } while (nVramAddr < (int)(pCache->nMaxEntries - 1));
+    memset(pCache->pNodes, 0, nEntryCount * sizeof(GlFloorCacheNodeStrc));
+    for (int i = 0; i <= pCache->nMaxEntries - 1; ++i) {
+      GlFloorCacheNodeStrc* pNode = &pCache->pNodes[i];
+      pNode->nIndex = i;
+      if (i < pCache->nMaxEntries - 1) {
+        pNode->pNext = &pCache->pNodes[i + 1];
+      }
+      if (i > 0) {
+        pNode->pPrev = &pCache->pNodes[i - 1];
       }
 
-      nEntryCount = pCache->pNodes[pCache->nMaxEntries - 1].dwAddress;
-      if (nEntryCount < 0x200000 && pCache->dwEntrySize + nEntryCount > 0x200000) {
-        pCache->pNodes[pCache->nMaxEntries - 1].pPrev = 0;
-        pCache->pNodes[pCache->nMaxEntries - 2].pNext = 0;
-        pCache->pFreeTail = pCache->pNodes + (pCache->nMaxEntries - 2);
-        pCache->nMaxEntries--;
+      pNode->dwAddress = nVramStart + i * dwFloorSize;
+    }
+
+    pCache->nUsedCount = 0;
+    pCache->pActiveHead = nullptr;
+    pCache->pActiveTail = nullptr;
+    pCache->pFreeHead = pCache->pNodes;
+    pCache->pFreeTail = &pCache->pNodes[pCache->nMaxEntries - 1];
+    if (!gbGlideIsDebugBuild) {
+      for (int i = 1; i < pCache->nMaxEntries - 1; ++i) {
+        const uint32_t dwAddress = pCache->pNodes[i].dwAddress;
+        if (dwAddress < 0x200000 && pCache->dwEntrySize + dwAddress > 0x200000) {
+          pCache->pNodes[i - 1].pNext = &pCache->pNodes[i + 1];
+          pCache->pNodes[i + 1].pPrev = &pCache->pNodes[i - 1];
+          pCache->pNodes[i].pPrev = nullptr;
+          pCache->pNodes[i].pNext = nullptr;
+          ++pCache->nUsedCount;
+          break;
+        }
+      }
+
+      if (pCache->pNodes[pCache->nMaxEntries - 1].dwAddress < 0x200000 && pCache->dwEntrySize + pCache->pNodes[pCache->nMaxEntries - 1].dwAddress > 0x200000) {
+        pCache->pNodes[pCache->nMaxEntries - 1].pPrev = nullptr;
+        pCache->pNodes[pCache->nMaxEntries - 2].pNext = nullptr;
+        pCache->pFreeTail = &pCache->pNodes[pCache->nMaxEntries - 2];
+        --pCache->nMaxEntries;
       }
     }
 
@@ -187,7 +169,7 @@ void __fastcall GLFLOOR_PromoteNodeToMRU(GlFloorCacheStrc * pCache, int nNodeInd
     if (!nNodeIndex1Based) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbc);
       exit(-1);
-    } else if (nNodeIndex1Based > (int)pCache->nMaxEntries) {
+    } else if (nNodeIndex1Based > pCache->nMaxEntries) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbd);
       exit(-1);
     } else {

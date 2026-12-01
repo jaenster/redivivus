@@ -175,54 +175,41 @@ void __fastcall FINDTILE_Register(D2TileLibraryHashStrc * pHashTable, D2TileLibr
 }
 
 int32_t __fastcall FINDTILE_Lookup(D2TileLibraryHashStrc * pHashTable, D2TileLibraryEntryStrc * * pResultArray, uint32_t nMaxResults, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex) {
-    uint32_t i;
-    D2TileLibraryHashRefStrc* pChainNode;
-    bool bMatched;
-    int nResultCount;
-    nResultCount = 0;
+    BOOL bFound = FALSE;
+    int32_t nResultCount = 0;
     if (!pHashTable) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcf);
       exit(-1);
-    } else {
-      D2TileLibraryHashNodeStrc* pEntry;
-      if (!pResultArray) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd0);
-        exit(-1);
-      }
-      if (!nMaxResults) {
-        return 0;
-      }
-
-      i = FINDTILE_ComputeHash(nSubIndex, nTileSubType, (char)nTileType);
-      pEntry = pHashTable->pNodes[(uint8_t)i];
-      if (!pEntry) {
-        return nResultCount;
-      }
-
-      bMatched = false;
-      do {
-        if (bMatched) {
-          goto copy_matches;
-        }
-        if (pEntry->nSubIndex == nSubIndex && pEntry->nIndex == nTileSubType && pEntry->nOrientation == nTileType) {
-          bMatched = true;
-        } else {
-          pEntry = pEntry->pNext;
-        }
-      } while (pEntry);
-
-      if (bMatched) {
-        copy_matches:
-        pChainNode = pEntry->pRef;
-        for (i = 0; pChainNode && i < nMaxResults; i++) {
-          nResultCount++;
-          pResultArray[i] = pChainNode->pTile;
-          pChainNode = pChainNode->pNext;
-        }
-      }
-
-      return nResultCount;
     }
+
+    if (!pResultArray) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd0);
+      exit(-1);
+    }
+
+    if (!nMaxResults) {
+      return 0;
+    }
+
+    D2TileLibraryHashNodeStrc* pEntry = pHashTable->pNodes[(uint8_t)FINDTILE_ComputeHash(nSubIndex, nTileSubType, nTileType)];
+    while (pEntry && !bFound) {
+      if (pEntry->nSubIndex == nSubIndex && pEntry->nIndex == nTileSubType && pEntry->nOrientation == nTileType) {
+        bFound = TRUE;
+      } else {
+        pEntry = pEntry->pNext;
+      }
+    }
+
+    if (bFound) {
+      uint32_t i = 0;
+      for (D2TileLibraryHashRefStrc* pRef = pEntry->pRef; pRef && i < nMaxResults; pRef = pRef->pNext) {
+        pResultArray[i] = pRef->pTile;
+        nResultCount++;
+        i++;
+      }
+    }
+
+    return nResultCount;
 }
 
 }}} // namespace D2CMP::SRC::FindTiles

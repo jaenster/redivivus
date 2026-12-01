@@ -23,63 +23,47 @@ namespace D2Glide { namespace glTextureCache {
 // Initializes Glide texture cache with LRU eviction policy. Allocates node array (0x1C bytes per entry), sets up active/free lists, and constrains capacity to 2MB in debug builds.
 // @sourcefile .\Src\glTextureCache.cpp
 int __fastcall GLTEXCACHE_Initialize(GlTextureCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwTextureSize) {
-    int nVramAddr;
-    uint32_t nEntryCount = (uint32_t)(nVramEnd - nVramStart) / dwTextureSize;
+    const int nEntryCount = (uint32_t)(nVramEnd - nVramStart) / dwTextureSize;
     pCache->dwEntrySize = dwTextureSize;
-    size_t nAllocSize = nEntryCount * 0x1c;
     pCache->nMaxEntries = nEntryCount;
-    GlTextureCacheNodeStrc* pNodeArray = (GlTextureCacheNodeStrc*)D2_ALLOC_AT(nAllocSize, ".\\Src\\glTextureCache.cpp", 0x2d);
-    pCache->pNodes = pNodeArray;
-    memset(pNodeArray, 0, nAllocSize);
-    int iNode = 0;
-    if ((int)(pCache->nMaxEntries - 1) >= 0) {
-      GlTextureCacheNodeStrc* pNode;
-      nVramAddr = nVramStart;
-      do {
-        pNode = pCache->pNodes + iNode;
-        pNode->nIndex = iNode;
-        if (iNode < (int)(pCache->nMaxEntries - 1)) {
-          pNode->pNext = pCache->pNodes + (iNode + 1);
-        }
-        if (iNode > 0) {
-          pNode->pPrev = pCache->pNodes + (iNode - 1);
-        }
+    pCache->pNodes = (GlTextureCacheNodeStrc*)D2_ALLOC_AT(nEntryCount * sizeof(GlTextureCacheNodeStrc), ".\\Src\\glTextureCache.cpp", 0x2d);
+    memset(pCache->pNodes, 0, nEntryCount * sizeof(GlTextureCacheNodeStrc));
+    for (int i = 0; i <= pCache->nMaxEntries - 1; ++i) {
+      GlTextureCacheNodeStrc* pNode = &pCache->pNodes[i];
+      pNode->nIndex = i;
+      if (i < pCache->nMaxEntries - 1) {
+        pNode->pNext = &pCache->pNodes[i + 1];
+      }
+      if (i > 0) {
+        pNode->pPrev = &pCache->pNodes[i - 1];
+      }
 
-        pNode->dwAddress = nVramAddr;
-        nVramAddr += dwTextureSize;
-        iNode++;
-      } while (iNode <= (int)(pCache->nMaxEntries - 1));
+      pNode->dwAddress = nVramStart + i * dwTextureSize;
     }
 
     pCache->nUsedCount = 0;
-    pCache->pActiveHead = 0;
-    pCache->pActiveTail = 0;
-    pNodeArray = pCache->pNodes;
-    pCache->pFreeHead = pNodeArray;
-    pCache->pFreeTail = pNodeArray + (pCache->nMaxEntries - 1);
+    pCache->pActiveHead = nullptr;
+    pCache->pActiveTail = nullptr;
+    pCache->pFreeHead = pCache->pNodes;
+    pCache->pFreeTail = &pCache->pNodes[pCache->nMaxEntries - 1];
     if (!gbGlideIsDebugBuild) {
-      iNode = 1;
-      if (1 < (int)(pCache->nMaxEntries - 1)) {
-        do {
-          if (pNodeArray[iNode].dwAddress < 0x200000 && pCache->dwEntrySize + pNodeArray[iNode].dwAddress > 0x200000) {
-            pNodeArray[iNode - 1].pNext = pNodeArray + (iNode + 1);
-            pCache->pNodes[iNode + 1].pPrev = pCache->pNodes + (iNode - 1);
-            pCache->pNodes[iNode].pPrev = 0;
-            pCache->pNodes[iNode].pNext = 0;
-            pCache->nUsedCount++;
-            break;
-          }
-
-          iNode++;
-        } while (iNode < (int)(pCache->nMaxEntries - 1));
+      for (int i = 1; i < pCache->nMaxEntries - 1; ++i) {
+        const uint32_t dwAddress = pCache->pNodes[i].dwAddress;
+        if (dwAddress < 0x200000 && pCache->dwEntrySize + dwAddress > 0x200000) {
+          pCache->pNodes[i - 1].pNext = &pCache->pNodes[i + 1];
+          pCache->pNodes[i + 1].pPrev = &pCache->pNodes[i - 1];
+          pCache->pNodes[i].pPrev = nullptr;
+          pCache->pNodes[i].pNext = nullptr;
+          ++pCache->nUsedCount;
+          break;
+        }
       }
 
-      nEntryCount = pCache->pNodes[pCache->nMaxEntries - 1].dwAddress;
-      if (nEntryCount < 0x200000 && pCache->dwEntrySize + nEntryCount > 0x200000) {
-        pCache->pNodes[pCache->nMaxEntries - 1].pPrev = 0;
-        pCache->pNodes[pCache->nMaxEntries - 2].pNext = 0;
-        pCache->pFreeTail = pCache->pNodes + (pCache->nMaxEntries - 2);
-        pCache->nMaxEntries--;
+      if (pCache->pNodes[pCache->nMaxEntries - 1].dwAddress < 0x200000 && pCache->dwEntrySize + pCache->pNodes[pCache->nMaxEntries - 1].dwAddress > 0x200000) {
+        pCache->pNodes[pCache->nMaxEntries - 1].pPrev = nullptr;
+        pCache->pNodes[pCache->nMaxEntries - 2].pNext = nullptr;
+        pCache->pFreeTail = &pCache->pNodes[pCache->nMaxEntries - 2];
+        --pCache->nMaxEntries;
       }
     }
 
@@ -181,7 +165,7 @@ void __fastcall GLTEXCACHE_PromoteNodeToMRU(GlTextureCacheStrc * pCache, int nNo
     if (!nNodeIndex1Based) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
       exit(-1);
-    } else if (nNodeIndex1Based > (int)pCache->nMaxEntries) {
+    } else if (nNodeIndex1Based > pCache->nMaxEntries) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
       exit(-1);
     } else {

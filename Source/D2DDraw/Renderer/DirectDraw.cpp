@@ -1110,97 +1110,78 @@ void __fastcall DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_
 
 // DirectDraw renderer internal helpers for sprite visibility testing, clip rect computation, debug font rendering, shadow quality query, pixel/line drawing primitives, and smacker video frame blitting.
 void __fastcall RENDERER_DDRAW_DrawLine(POINT * pStartPoint, POINT * pEndPoint, BYTE nPaletteIndex) {
-    int nStepY;
-    int nClampBottom;
-    int nClampRight;
-    int nCurrentX = pEndPoint->x;
-    int nStepX = pEndPoint->y;
-    int nDeltaX = pStartPoint->x - nCurrentX;
-    int nDeltaY = pStartPoint->y - nStepX;
-    if (!(nDeltaX || nDeltaY)) {
+    const int nStartX = pEndPoint->x;
+    const int nStartY = pEndPoint->y;
+    int nDeltaX = pStartPoint->x - nStartX;
+    int nDeltaY = pStartPoint->y - nStartY;
+    if (!nDeltaX && !nDeltaY) {
       return;
     }
 
-    int nAccumulatorY = nDeltaY * nDeltaY + nDeltaX * nDeltaX;
-    int nAccumulatorX = 0;
+    const int nLengthSq = nDeltaX * nDeltaX + nDeltaY * nDeltaY;
     int nLineLength = 0;
-    if (nAccumulatorY > 0) {
-      do {
-        nAccumulatorX++;
-        nLineLength = nAccumulatorX;
-      } while (nAccumulatorX * nAccumulatorX < nAccumulatorY);
+    while (nLineLength * nLineLength < nLengthSq) {
+      ++nLineLength;
     }
 
-    nDeltaX = nDeltaX * 0x10000 / nLineLength;
-    nDeltaY = nDeltaY * 0x10000 / nLineLength;
-    nAccumulatorY = 0;
-    nAccumulatorX = 0;
+    const int nStepX = (nDeltaX << 16) / nLineLength;
+    const int nStepY = (nDeltaY << 16) / nLineLength;
+    int nAccumulatorX = 0;
+    int nCurrentX = nStartX;
+    int nAccumulatorY = 0;
+    int nCurrentY = nStartY;
     int nPixelsDrawn = 0;
-    int nCurrentY = nStepX;
-    while (nStepX < 0 || nStepX >= RENDERER_nWindowHeight || nCurrentX < 0 || nCurrentX >= RENDERER_nWindowWidth) {
-      nAccumulatorX += nDeltaX;
+
+    while (!(nCurrentY >= 0 && nCurrentY < RENDERER_nWindowHeight && nCurrentX >= 0 && nCurrentX < RENDERER_nWindowWidth)) {
+      nAccumulatorX += nStepX;
       if (nAccumulatorX >= 0x10000 || nAccumulatorX <= -0x10000) {
-        nStepX = nAccumulatorX / 65536;
-        nCurrentX += nStepX;
-        nAccumulatorX += nStepX * -0x10000;
-        nStepX = nCurrentY;
+        const int nStep = nAccumulatorX / 0x10000;
+        nCurrentX += nStep;
+        nAccumulatorX -= nStep * 0x10000;
       }
 
-      nAccumulatorY += nDeltaY;
+      nAccumulatorY += nStepY;
       if (nAccumulatorY >= 0x10000 || nAccumulatorY <= -0x10000) {
-        nStepY = nAccumulatorY / 65536;
-        nStepX = nCurrentY + nStepY;
-        nAccumulatorY += nStepY * -0x10000;
-        nCurrentY = nStepX;
+        const int nStep = nAccumulatorY / 0x10000;
+        nCurrentY += nStep;
+        nAccumulatorY -= nStep * 0x10000;
       }
+
       if (nPixelsDrawn >= nLineLength) {
         return;
       }
-
-      nPixelsDrawn++;
+      ++nPixelsDrawn;
     }
 
-    uint8_t* pPixelDst = gpRenderBackBufferBits + (nCurrentX + RENDERER_nWindowWidth * nStepX);
+    uint8_t* pPixelDst = gpRenderBackBufferBits + nCurrentY * RENDERER_nWindowWidth + nCurrentX;
     *pPixelDst = nPaletteIndex;
-    nPixelsDrawn++;
-    if (nPixelsDrawn >= nLineLength) {
-      return;
-    }
 
-    while (true) {
-      nAccumulatorX += nDeltaX;
+    for (++nPixelsDrawn; nPixelsDrawn < nLineLength; ++nPixelsDrawn) {
+      nAccumulatorX += nStepX;
       if (nAccumulatorX >= 0x10000 || nAccumulatorX <= -0x10000) {
-        nStepX = nAccumulatorX / 65536;
-        nCurrentX += nStepX;
-        pPixelDst += nStepX;
-        nAccumulatorX += nStepX * -0x10000;
+        const int nStep = nAccumulatorX / 0x10000;
+        nCurrentX += nStep;
+        pPixelDst += nStep;
+        nAccumulatorX -= nStep * 0x10000;
       }
-      if (nCurrentX < 0) {
-        return;
-      }
-      if (nCurrentX >= RENDERER_nWindowWidth) {
+
+      if (nCurrentX < 0 || nCurrentX >= RENDERER_nWindowWidth) {
         return;
       }
 
-      nAccumulatorY += nDeltaY;
+      nAccumulatorY += nStepY;
       if (nAccumulatorY >= 0x10000 || nAccumulatorY <= -0x10000) {
-        nStepX = nAccumulatorY / 65536;
-        nCurrentY += nStepX;
-        pPixelDst += RENDERER_nWindowWidth * nStepX;
-        nAccumulatorY += nStepX * -0x10000;
+        const int nStep = nAccumulatorY / 0x10000;
+        nCurrentY += nStep;
+        pPixelDst += nStep * RENDERER_nWindowWidth;
+        nAccumulatorY -= nStep * 0x10000;
       }
-      if (nCurrentY < 0) {
-        break;
-      }
-      if (nCurrentY >= RENDERER_nWindowHeight) {
+
+      if (nCurrentY < 0 || nCurrentY >= RENDERER_nWindowHeight) {
         return;
       }
 
-      nPixelsDrawn++;
       *pPixelDst = nPaletteIndex;
-      if (nPixelsDrawn >= nLineLength) {
-        return;
-      }
     }
 }
 

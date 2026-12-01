@@ -70,8 +70,8 @@ char s___AUItem_NewsTable___0072ff8c[24] = {
     '\x00'
 }; D2_GLOBAL_GUARD(s___AUItem_NewsTable___0072ff8c, "Bnclient::BnSend::s___AUItem_NewsTable___0072ff8c");
 }} // namespace Bnclient::BnSend
-static uint32_t g_nBNetServerToken = 0; D2_STATIC_GUARD(g_nBNetServerToken, "g_nBNetServerToken");
-static uint32_t g_nBNetClientToken = 0; D2_STATIC_GUARD(g_nBNetClientToken, "g_nBNetClientToken");
+uint32_t g_nBNetServerToken = 0; D2_GLOBAL_GUARD(g_nBNetServerToken, "g_nBNetServerToken");
+uint32_t g_nBNetClientToken = 0; D2_GLOBAL_GUARD(g_nBNetClientToken, "g_nBNetClientToken");
 static char * g_pBNetChannelListData = 0; D2_STATIC_GUARD(g_pBNetChannelListData, "g_pBNetChannelListData");
 static void * gpRealmQueryData = 0; D2_STATIC_GUARD(gpRealmQueryData, "gpRealmQueryData");
 void * g_pBNetGameListData = 0; D2_GLOBAL_GUARD(g_pBNetGameListData, "g_pBNetGameListData");
@@ -97,39 +97,6 @@ uint32_t g_dwNewsTimestamp = 0; D2_GLOBAL_GUARD(g_dwNewsTimestamp, "g_dwNewsTime
 namespace Bnclient { namespace BnSend {
 
 static D2NetDataStrc* __stdcall Unreferenced_0051beb0(D2NetDataStrc* nExchange, D2NetDataStrc* nComparand);
-
-int __stdcall NET_SID_CLIENT_Send_0x1E_ClientId2() {
-    SID_C2S_ClientId2 abPacketBuf;
-    Storm::Source::SReg::SRegLoadValue("Configuration", "Registration Version", 2, (int32_t*)&abPacketBuf.dwRegVersion);
-    Storm::Source::SReg::SRegLoadValue("Configuration", "Registration Authority", 2, (int32_t*)&abPacketBuf.dwRegAuthority);
-    Storm::Source::SReg::SRegLoadValue("Configuration", "Client ID", 2, (int32_t*)&abPacketBuf.dwClientId);
-    Storm::Source::SReg::SRegLoadValue("Configuration", "Client Token", 2, (int32_t*)&abPacketBuf.dwClientToken);
-    abPacketBuf.dwServerVersion = 1;
-    abPacketBuf.szComputerName[0] = '\0';
-    abPacketBuf.szUserName[0] = '\0';
-    NET_SID_CLIENT_Send(0x1e, (char*)&abPacketBuf, 0x16);
-    return 1;
-}
-
-// 1.14d mac: 00056253
-void __fastcall BNSEND_SetServerToken(uint32_t nServerToken) {
-    g_nBNetServerToken = nServerToken;
-}
-
-// Returns cached Battle.net server token (g_nBNetServerToken) received from SID_AUTH_INFO. Used during CD key authentication.
-uint32_t __stdcall BNSEND_GetServerToken() {
-    return g_nBNetServerToken;
-}
-
-// 1.14d mac: 00056278
-void __fastcall BNSEND_SetClientToken(DWORD nClientToken) {
-    g_nBNetClientToken = nClientToken;
-}
-
-// 1.14d mac: 0005628c
-DWORD __stdcall BNCLIENT_GetBNetClientToken() {
-    return g_nBNetClientToken;
-}
 
 int __fastcall NET_SID_CLIENT_Send_0x29_LogonResponse(char * szText1, char * szText2) {
     SID_C2S_LogonResponse dwClientToken;
@@ -2252,28 +2219,6 @@ static void BNSEND_CalculateCDKeyChecksum(char * szCDKey, uint32_t * pOutChecksu
 // Decodes 16-character CD key string into three components (Product: 3 hex digits, Public: 7 hex digits, Private: 9 hex digits). Validates checksum and performs character shuffling/XOR transformations. Returns 1 on success, 0 on failure.
 // 1.14d mac: 00055e50
 int __fastcall BNSEND_DecodeCDKeyString(uint32_t * pOutProduct, uint32_t * pOutPublic, char * szCDKey, uint32_t * pOutPrivate) {
-    // Frame slots -64..-40 are ONE object: &szProductBuf is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint32_t szProductBuf;
-      char szPrivateBuf[12];
-      char szPublicBuf[8];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 24, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    // Frame -40..-8 is ONE object: a call writes 32 literal bytes starting at &abWorkBuf.
-    // Separate locals let the compiler reorder them, and the write would run off the frame.
-    struct __frame1_t {
-      uint8_t abWorkBuf[22];
-      uint8_t abStack_12[10];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame1_t) == 32, "frame group __frame1_t must reproduce the Ghidra frame layout");
-    __frame1_t __frame1;
-    uint8_t bSwapChar;
-    int nLoopIdx;
-    int nCharBase;
-    uint8_t bXorMask;
-    uint8_t* pCurByte;
     *pOutProduct = 0;
     *pOutPublic = 0;
     *pOutPrivate = 0;
@@ -2281,62 +2226,50 @@ int __fastcall BNSEND_DecodeCDKeyString(uint32_t * pOutProduct, uint32_t * pOutP
       return 0;
     }
 
-    Storm::Source::SSTR::SStrCopy((char*)__frame1.abWorkBuf, szCDKey, 0x20);
-    BNSEND_CalculateCDKeyChecksum((char*)__frame1.abWorkBuf, &__frame0.szProductBuf);
-    uint32_t nChecksumAccum = 3;
-    uint32_t iChar = 0;
-    do {
-      nLoopIdx = tolower((int)(char)__frame1.abWorkBuf[iChar]);
-      if (!((char)nLoopIdx < 'a')) {
-        nCharBase = -0x57;
-      } else {
-        nCharBase = -0x30;
-      }
+    char szKeyBuf[0x20];
+    Storm::Source::SSTR::SStrCopy(szKeyBuf, szCDKey, sizeof(szKeyBuf));
 
-      iChar++;
-      nChecksumAccum += nChecksumAccum * 2 ^ (char)nLoopIdx + nCharBase;
-    } while (iChar < 0x10);
+    uint32_t nValue;
+    BNSEND_CalculateCDKeyChecksum(szKeyBuf, &nValue);
 
-    if ((uint8_t)nChecksumAccum != __frame0.szProductBuf) {
+    uint32_t nChecksum = 3;
+    for (uint32_t i = 0; i < 0x10; ++i) {
+      char chLower = tolower(szKeyBuf[i]);
+      int nDigit = chLower >= 'a' ? chLower - ('a' - 10) : chLower - '0';
+      nChecksum += (nChecksum * 2) ^ nDigit;
+    }
+
+    if ((uint8_t)nChecksum != nValue) {
       return 0;
     }
 
-    nLoopIdx = 0xf;
-    do {
-      bSwapChar = __frame1.abWorkBuf[nLoopIdx];
-      pCurByte = __frame1.abWorkBuf + nLoopIdx;
-      nChecksumAccum = (uint32_t)(pCurByte - (__frame1.abWorkBuf + 0xf) + 0x16) & 0xf;
-      nLoopIdx--;
-      *pCurByte = __frame1.abWorkBuf[nChecksumAccum];
-      __frame1.abWorkBuf[nChecksumAccum] = bSwapChar;
-    } while (nLoopIdx >= 0);
+    for (int i = 15; i >= 0; --i) {
+      int j = (i + 7) & 15;
+      char chSwap = szKeyBuf[i];
+      szKeyBuf[i] = szKeyBuf[j];
+      szKeyBuf[j] = chSwap;
+    }
 
-    __frame0.szProductBuf = 0x13ac9741;
-    nLoopIdx = 0xf;
-    do {
-      nCharBase = toupper((int)(char)__frame1.abWorkBuf[nLoopIdx]);
-      bSwapChar = (uint8_t)nCharBase;
-      __frame1.abWorkBuf[nLoopIdx] = bSwapChar;
-      if ((char)bSwapChar <= '7') {
-        bXorMask = (uint8_t)__frame0.szProductBuf;
-        __frame0.szProductBuf >>= 3;
-        __frame1.abWorkBuf[nLoopIdx] = bXorMask & 7 ^ bSwapChar;
-      } else if ((char)bSwapChar < 'A') {
-        __frame1.abWorkBuf[nLoopIdx] = (uint8_t)nLoopIdx & 1 ^ bSwapChar;
+    nValue = 0x13ac9741;
+    for (int i = 15; i >= 0; --i) {
+      char chUpper = toupper(szKeyBuf[i]);
+      szKeyBuf[i] = chUpper;
+      if (chUpper <= '7') {
+        szKeyBuf[i] = (nValue & 7) ^ chUpper;
+        nValue >>= 3;
+      } else if (chUpper < 'A') {
+        szKeyBuf[i] = (i & 1) ^ chUpper;
       }
+    }
 
-      nLoopIdx--;
-    } while (nLoopIdx >= 0);
-
-    Storm::Source::SSTR::SStrCopy((char*)&__frame0.szProductBuf, (char*)__frame1.abWorkBuf, 3);
-    Storm::Source::SSTR::SStrCopy(__frame0.szPublicBuf, (char*)(__frame1.abWorkBuf + 2), 7);
-    Storm::Source::SSTR::SStrCopy(__frame0.szPrivateBuf, (char*)(__frame1.abWorkBuf + 8), 9);
-    uint32_t nParsedVal = strtoul((char*)&__frame0.szProductBuf, nullptr, 0x10);
-    *pOutProduct = nParsedVal;
-    nParsedVal = strtoul(__frame0.szPublicBuf, nullptr, 0x10);
-    *pOutPublic = nParsedVal;
-    nParsedVal = strtoul(__frame0.szPrivateBuf, nullptr, 0x10);
-    *pOutPrivate = nParsedVal;
+    char szPublicBuf[7];
+    char szPrivateBuf[9];
+    Storm::Source::SSTR::SStrCopy((char*)&nValue, szKeyBuf, 3);
+    Storm::Source::SSTR::SStrCopy(szPublicBuf, &szKeyBuf[2], sizeof(szPublicBuf));
+    Storm::Source::SSTR::SStrCopy(szPrivateBuf, &szKeyBuf[8], sizeof(szPrivateBuf));
+    *pOutProduct = strtoul((char*)&nValue, nullptr, 0x10);
+    *pOutPublic = strtoul(szPublicBuf, nullptr, 0x10);
+    *pOutPrivate = strtoul(szPrivateBuf, nullptr, 0x10);
     return 1;
 }
 
@@ -2350,7 +2283,7 @@ BOOL __fastcall BNNEWS_DecodeCDKey26Char(char * szCDKey, uint32_t * pOutValue1, 
 }
 
 // Prepares CD key hash structure for authentication. Supports both 16-char (classic) and 26-char (expansion) CD keys. Output structure contains: key length, public value, product value, and 20-byte SHA-1 hash.
-static int32_t __stdcall BNSEND_PrepareCDKeyHash(uint32_t nToken, char * szCDKey, uint32_t nServerToken, D2CDKeyHashStrc * pOutHash) {
+static int32_t __stdcall BNSEND_PrepareCDKeyHash(D2CDKeyHashStrc * pOutHash, char * szCDKey, uint32_t nToken, uint32_t nServerToken) {
     int bDecodeOk;
     uint32_t aCDKeyHashInput[6];
     uint32_t nPublic2;
@@ -2399,75 +2332,62 @@ static int32_t __stdcall BNSEND_PrepareCDKeyHash(uint32_t nToken, char * szCDKey
     return 0;
 }
 
+// SID_AUTH_CHECK (0x42) payloads: one CD key for classic, two for the expansion; the EXE info string follows the keys.
+struct BnAuthCheckClassicPacket {
+    /* 0x00 */ uint32_t dwClientToken;
+    /* 0x04 */ uint32_t nKeyCount;
+    /* 0x08 */ uint32_t dwExeHash;
+    /* 0x0C */ D2CDKeyHashStrc aKeys[1];
+    /* 0x30 */ char szExeInfo[256];
+};
+struct BnAuthCheckExpansionPacket {
+    /* 0x00 */ uint32_t dwClientToken;
+    /* 0x04 */ uint32_t nKeyCount;
+    /* 0x08 */ uint32_t dwExeHash;
+    /* 0x0C */ D2CDKeyHashStrc aKeys[2];
+    /* 0x54 */ char szExeInfo[256];
+};
+
 BOOL __stdcall NET_SID_CLIENT_Send_0x42_CDKey3() {
     // Static local variables (originally global data)
     static uint32_t gnBNetCDKeyHashSize; D2_STATIC_GUARD_BSS(gnBNetCDKeyHashSize, "Bnclient::BnSend::NET_SID_CLIENT_Send_0x42_CDKey3::gnBNetCDKeyHashSize");
 
-    DWORD dwTickCount;
-    BOOL bIsExpansion;
-    uint32_t uVar2;
-    int32_t bHash1Ok;
-    uint32_t nSizeNoHeader;
-    uint8_t* pSendData;
-    uint32_t aExpansionPacket[3];
-    D2CDKeyHashStrc aExpansionHashBuf;
-    D2CDKeyHashStrc aClassicHashBuf;
-    char szOwnerBuf[256];
-    char* szOwner = _net_sid::NET_SID_CLIENT_GetCdKeyOwner();
-    char* szOwnerCopy = _net_sid::NET_SID_CLIENT_GetCdKeyByType(0);
-    char* szOwnerCopy2 = _net_sid::NET_SID_CLIENT_GetCdKeyByType(1);
-    uint32_t nProductId = _net_sid::NET_SID_CLIENT_GetProductId();
-    __time32_t _Var1 = _time32(nullptr);
-    gnBNetCDKeyHashSize += _Var1;
-    dwTickCount = GetTickCount();
-    gnBNetCDKeyHashSize += dwTickCount;
-    bIsExpansion = BnSend::D2CheckExpansionGame();
-    if (bIsExpansion) {
-      uVar2 = BNSEND_GetServerToken();
-      bHash1Ok = BNSEND_PrepareCDKeyHash(gnBNetCDKeyHashSize, szOwnerCopy, uVar2, &aExpansionHashBuf);
-      if (!bHash1Ok) {
+    char* szExeInfo = _net_sid::NET_SID_CLIENT_GetCdKeyOwner();
+    char* szClassicKey = _net_sid::NET_SID_CLIENT_GetCdKeyByType(0);
+    char* szExpansionKey = _net_sid::NET_SID_CLIENT_GetCdKeyByType(1);
+    uint32_t dwExeHash = _net_sid::NET_SID_CLIENT_GetProductId();
+    gnBNetCDKeyHashSize += _time32(nullptr);
+    gnBNetCDKeyHashSize += GetTickCount();
+    if (BnSend::D2CheckExpansionGame()) {
+      BnAuthCheckExpansionPacket tPacket;
+      if (!BNSEND_PrepareCDKeyHash(&tPacket.aKeys[0], szClassicKey, gnBNetCDKeyHashSize, BNSEND_GetServerToken())) {
+        return 0;
+      }
+      if (!BNSEND_PrepareCDKeyHash(&tPacket.aKeys[1], szExpansionKey, gnBNetCDKeyHashSize, BNSEND_GetServerToken())) {
         return 0;
       }
 
-      uVar2 = BNSEND_GetServerToken();
-      bHash1Ok = BNSEND_PrepareCDKeyHash(gnBNetCDKeyHashSize, szOwnerCopy2, uVar2, &aClassicHashBuf);
-      if (!bHash1Ok) {
+      tPacket.dwClientToken = gnBNetCDKeyHashSize;
+      tPacket.nKeyCount = 2;
+      tPacket.dwExeHash = dwExeHash;
+      if (NET_SID_CLIENT_Send(0x42, (char*)&tPacket, Storm::Source::SSTR::SStrCopy(tPacket.szExeInfo, szExeInfo, sizeof(tPacket.szExeInfo)) + offsetof(BnAuthCheckExpansionPacket, szExeInfo) + 1) < 0) {
         return 0;
       }
-
-      aExpansionPacket[0] = gnBNetCDKeyHashSize;
-      aExpansionPacket[1] = 2;
-      aExpansionPacket[2] = nProductId;
-      uVar2 = Storm::Source::SSTR::SStrCopy(szOwnerBuf, szOwner, 0x100);
-      nSizeNoHeader = uVar2 + 0x55;
-      pSendData = (uint8_t*)aExpansionPacket;
     } else {
-      aExpansionHashBuf.abHash[8] = (uint8_t)gnBNetCDKeyHashSize;
-      aExpansionHashBuf.abHash[9] = *(uint8_t*)((char*)&gnBNetCDKeyHashSize + 1);
-      aExpansionHashBuf.abHash[10] = *(uint8_t*)((char*)&gnBNetCDKeyHashSize + 2);
-      aExpansionHashBuf.abHash[0xb] = *(uint8_t*)((char*)&gnBNetCDKeyHashSize + 3);
-      aExpansionHashBuf.abHash[0xc] = 1;
-      aExpansionHashBuf.abHash[0xd] = 0;
-      aExpansionHashBuf.abHash[0xe] = 0;
-      aExpansionHashBuf.abHash[0xf] = 0;
-      *(uint32_t*)((char*)&aExpansionHashBuf.abHash + 16) = nProductId;
-      uVar2 = BNSEND_GetServerToken();
-      bHash1Ok = BNSEND_PrepareCDKeyHash(gnBNetCDKeyHashSize, szOwnerCopy, uVar2, &aClassicHashBuf);
-      if (!bHash1Ok) {
+      BnAuthCheckClassicPacket tPacket;
+      tPacket.dwClientToken = gnBNetCDKeyHashSize;
+      tPacket.nKeyCount = 1;
+      tPacket.dwExeHash = dwExeHash;
+      if (!BNSEND_PrepareCDKeyHash(&tPacket.aKeys[0], szClassicKey, gnBNetCDKeyHashSize, BNSEND_GetServerToken())) {
         return 0;
       }
 
-      uVar2 = Storm::Source::SSTR::SStrCopy(szOwnerBuf, szOwner, 0x100);
-      nSizeNoHeader = uVar2 + 0x31;
-      pSendData = aExpansionHashBuf.abHash + 8;
+      if (NET_SID_CLIENT_Send(0x42, (char*)&tPacket, Storm::Source::SSTR::SStrCopy(tPacket.szExeInfo, szExeInfo, sizeof(tPacket.szExeInfo)) + offsetof(BnAuthCheckClassicPacket, szExeInfo) + 1) < 0) {
+        return 0;
+      }
     }
 
-    bHash1Ok = NET_SID_CLIENT_Send(0x42, (char*)pSendData, nSizeNoHeader);
-    if (bHash1Ok >= 0) {
-      return 1;
-    }
-
-    return 0;
+    return 1;
 }
 
 int Unreferenced_0051e240() {
@@ -2518,7 +2438,7 @@ BOOL __stdcall BNNEWS_DecodeCDKeys() {
 
 // High-level CD key hash helper. Gets server token, retrieves CD key by type (0=classic, 1=expansion), and prepares hash structure for SID_AUTH_CHECK.
 void __fastcall BNSEND_HashCDKeyByType(D2CDKeyHashStrc * pOutHash, uint32_t nToken, int32_t nCDKeyType) {
-    BNSEND_PrepareCDKeyHash(nToken, _net_sid::NET_SID_CLIENT_GetCdKeyByType(nCDKeyType), BNSEND_GetServerToken(), pOutHash);
+    BNSEND_PrepareCDKeyHash(pOutHash, _net_sid::NET_SID_CLIENT_GetCdKeyByType(nCDKeyType), nToken, BNSEND_GetServerToken());
 }
 
 // 1.14d mac: 00052410

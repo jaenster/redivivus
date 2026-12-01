@@ -92,7 +92,7 @@ struct GlideTexInfoStrc {
 #define D2_DEFINED_GlTextureCacheStrc
 struct GlTextureCacheStrc {
     /* 0x00 */ uint32_t dwEntrySize; // Size of each node in bytes (0x1C)
-    /* 0x04 */ uint32_t nMaxEntries; // Total cache capacity
+    /* 0x04 */ int nMaxEntries; // Total cache capacity
     /* 0x08 */ uint32_t nUsedCount; // Number of active entries
     /* 0x0C */ struct GlTextureCacheNodeStrc * pActiveHead; // Head of LRU active list
     /* 0x10 */ struct GlTextureCacheNodeStrc * pActiveTail; // Tail of LRU active list (MRU position)

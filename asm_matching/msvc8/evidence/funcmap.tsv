@@ -6592,11 +6592,11 @@ start	end	name	tu	symbol	method	detail
 00519db0	0051a46d	Bnclient::Cache::CACHE_WriteData	Source/Bnclient/Cache	?CACHE_WriteData@Cache@Bnclient@@YIHPADPBXIPAU_FILETIME@@IH@Z	sourcemap	sourcemap Cache.cpp.map
 0051a470	0051a47a	Bnclient::Debug::DEBUG_GetTime32	Source/Bnclient/Debug	?DEBUG_GetTime32@Debug@Bnclient@@YGJPAJ@Z	sourcemap	sourcemap Debug.cpp.map
 0051a480	0051a481	Bnclient::Debug::DEBUG_Trace	Source/Bnclient/Debug	?DEBUG_Trace@Debug@Bnclient@@YAXPADZZ	sourcemap	sourcemap Debug.cpp.map
-0051a490	0051a53d	Bnclient::BnSend::NET_SID_CLIENT_Send_0x1E_ClientId2	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x1E_ClientId2@BnSend@Bnclient@@YGHXZ	sourcemap	sourcemap BnSend.cpp.map
-0051a540	0051a547	Bnclient::BnSend::BNSEND_SetServerToken	Source/Bnclient/BnSend	?BNSEND_SetServerToken@BnSend@Bnclient@@YIXI@Z	sourcemap	sourcemap BnSend.cpp.map
-0051a550	0051a556	Bnclient::BnSend::BNSEND_GetServerToken	Source/Bnclient/BnSend	?BNSEND_GetServerToken@BnSend@Bnclient@@YGIXZ	sourcemap	sourcemap BnSend.cpp.map
-0051a560	0051a567	Bnclient::BnSend::BNSEND_SetClientToken	Source/Bnclient/BnSend	?BNSEND_SetClientToken@BnSend@Bnclient@@YIXK@Z	sourcemap	sourcemap BnSend.cpp.map
-0051a570	0051a576	Bnclient::BnSend::BNCLIENT_GetBNetClientToken	Source/Bnclient/BnSend	?BNCLIENT_GetBNetClientToken@BnSend@Bnclient@@YGKXZ	sourcemap	sourcemap BnSend.cpp.map
+0051a490	0051a53d	Bnclient::BnSend::NET_SID_CLIENT_Send_0x1E_ClientId2	Source/Bnclient/Debug	?NET_SID_CLIENT_Send_0x1E_ClientId2@BnSend@Bnclient@@YGHXZ	sourcemap	sourcemap Debug.cpp.map
+0051a540	0051a547	Bnclient::BnSend::BNSEND_SetServerToken	Source/Bnclient/Debug	?BNSEND_SetServerToken@BnSend@Bnclient@@YIXI@Z	sourcemap	sourcemap Debug.cpp.map
+0051a550	0051a556	Bnclient::BnSend::BNSEND_GetServerToken	Source/Bnclient/Debug	?BNSEND_GetServerToken@BnSend@Bnclient@@YGIXZ	sourcemap	sourcemap Debug.cpp.map
+0051a560	0051a567	Bnclient::BnSend::BNSEND_SetClientToken	Source/Bnclient/Debug	?BNSEND_SetClientToken@BnSend@Bnclient@@YIXK@Z	sourcemap	sourcemap Debug.cpp.map
+0051a570	0051a576	Bnclient::BnSend::BNCLIENT_GetBNetClientToken	Source/Bnclient/Debug	?BNCLIENT_GetBNetClientToken@BnSend@Bnclient@@YGKXZ	sourcemap	sourcemap Debug.cpp.map
 0051a580	0051a65a	Bnclient::BnSend::NET_SID_CLIENT_Send_0x29_LogonResponse	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x29_LogonResponse@BnSend@Bnclient@@YIHPAD0@Z	sourcemap	sourcemap BnSend.cpp.map
 0051a660	0051a73a	Bnclient::BnSend::NET_SID_CLIENT_Send_0x3A_LogonResponse2	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x3A_LogonResponse2@BnSend@Bnclient@@YIHPAD0@Z	sourcemap	sourcemap BnSend.cpp.map
 0051a740	0051a7cf	Bnclient::BnSend::NET_SID_CLIENT_Send_0x3D_CreateAccount2	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x3D_CreateAccount2@BnSend@Bnclient@@YIHPAD0@Z	sourcemap	sourcemap BnSend.cpp.map
@@ -11145,8 +11145,8 @@ start	end	name	tu	symbol	method	detail
 00600710	0060075b	D2CMP::SRC::TileProjects::TILEPROJECT_FindByFilename	Source/D2CMP/Src/TileProjects	?TILEPROJECT_FindByFilename@TileProjects@SRC@D2CMP@@YAPAUD2TileProjectStrc@@PAD@Z	sourcemap	sourcemap TileProjects.cpp.map
 00600760	00600781	D2CMP::SRC::TileProjects::TILEPROJECT_GetProjectId	Source/D2CMP/Src/TileProjects	?TILEPROJECT_GetProjectId@TileProjects@SRC@D2CMP@@YGPAUD2TileLibraryHashStrc@@PAD@Z	sourcemap	sourcemap TileProjects.cpp.map
 00600790	006008c2	D2CMP::SRC::TileProjects::Alloc	Source/D2CMP/Src/TileProjects	?Alloc@TileProjects@SRC@D2CMP@@YGPAUD2TileLibraryHeaderStrc@@PAPAUD2TileLibraryHashStrc@@PAD@Z	sourcemap	sourcemap TileProjects.cpp.map
-006008d0	00600951	D2CMP::Pallete::TILEPROJECT_ForEachTileEntry	Source/D2CMP/Pallete	?TILEPROJECT_ForEachTileEntry@Pallete@D2CMP@@YGHP6IXPAUD2TileLibraryEntryStrc@@PAX@Z1@Z	sourcemap	sourcemap Pallete.cpp.map
-00600960	006009b9	D2CMP::Pallete::TILEPROJECT_FindLibraryOfTile	Source/D2CMP/Pallete	?TILEPROJECT_FindLibraryOfTile@Pallete@D2CMP@@YGPAUD2TileLibraryHeaderStrc@@PAUD2TileLibraryEntryStrc@@@Z	sourcemap	sourcemap Pallete.cpp.map
+006008d0	00600951	D2CMP::Pallete::TILEPROJECT_ForEachTileEntry	Source/D2CMP/Src/TileProjects	?TILEPROJECT_ForEachTileEntry@Pallete@D2CMP@@YGHP6IXPAUD2TileLibraryEntryStrc@@PAX@Z1@Z	sourcemap	sourcemap TileProjects.cpp.map
+00600960	006009b9	D2CMP::Pallete::TILEPROJECT_FindLibraryOfTile	Source/D2CMP/Src/TileProjects	?TILEPROJECT_FindLibraryOfTile@Pallete@D2CMP@@YGPAUD2TileLibraryHeaderStrc@@PAUD2TileLibraryEntryStrc@@@Z	sourcemap	sourcemap TileProjects.cpp.map
 006009c0	00600b7d	D2CMP::Pallete::PALETTE_LoadFromFile	Source/D2CMP/Pallete	?PALETTE_LoadFromFile@Pallete@D2CMP@@YIXPADH@Z	sourcemap	sourcemap Pallete.cpp.map
 00600b80	00600bf8	D2CMP::Pallete::PALETTE_InitItemPalettes	Source/D2CMP/Pallete	?PALETTE_InitItemPalettes@Pallete@D2CMP@@YGXXZ	sourcemap	sourcemap Pallete.cpp.map
 00600c00	00600c17	D2CMP::Pallete::PALETTE_SetAct	Source/D2CMP/Pallete	?PALETTE_SetAct@Pallete@D2CMP@@YGXH@Z	sourcemap	sourcemap Pallete.cpp.map

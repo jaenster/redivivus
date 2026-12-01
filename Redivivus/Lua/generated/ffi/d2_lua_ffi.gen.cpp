@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1396 records, arm64: 1369 records; none on any other target.
+// i686: 1397 records, arm64: 1369 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -1512,6 +1512,7 @@ static const char kPart0[] =
     "struct UIWidgetBase;\n"
     "struct UIWidgetVtable;\n"
     "union UI_ShowGoldTransactionDialog_Slotm14;\n"
+    "struct UnicodeChar;\n"
     "union UpdateGatewaysFromIni_Slotm1c;\n"
     "struct WAVEFORMATEX;\n"
     "struct ZlibHuffCode;\n"
@@ -17720,7 +17721,7 @@ static const char kPart7[] =
     "};\n"
     "struct GlTextureCacheStrc {\n"
     "uint32_t dwEntrySize;\n"
-    "uint32_t nMaxEntries;\n"
+    "int nMaxEntries;\n"
     "uint32_t nUsedCount;\n"
     "struct GlTextureCacheNodeStrc *pActiveHead;\n"
     "struct GlTextureCacheNodeStrc *pActiveTail;\n"
@@ -29575,7 +29576,7 @@ static const char kPart11[] =
     "};\n"
     "struct GlFloorCacheStrc {\n"
     "uint32_t dwEntrySize;\n"
-    "uint32_t nMaxEntries;\n"
+    "int nMaxEntries;\n"
     "uint32_t nUsedCount;\n"
     "struct GlFloorCacheNodeStrc *pActiveHead;\n"
     "struct GlFloorCacheNodeStrc *pActiveTail;\n"
@@ -29592,7 +29593,7 @@ static const char kPart11[] =
     "};\n"
     "struct GlSubtileCacheStrc {\n"
     "uint32_t dwEntrySize;\n"
-    "uint32_t nMaxEntries;\n"
+    "int nMaxEntries;\n"
     "uint32_t nUsedCount;\n"
     "struct GlSubtileCacheNodeStrc *pActiveHead;\n"
     "struct GlSubtileCacheNodeStrc *pActiveTail;\n"
@@ -29734,9 +29735,6 @@ static const char kPart11[] =
     "struct Item {\n"
     "uint8_t __empty;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct JPEG_CORE_PROPERTIES {\n"
     "int UseJPEGPROPERTIES;\n"
     "BYTE *DIBBytes;\n"
@@ -29761,6 +29759,9 @@ static const char kPart12[] =
     "int jquality;\n"
     "uint8_t unmodelled_tail[19948];\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct KDHELP {\n"
     "DWORD Thread;\n"
     "DWORD ThCallbackStack;\n"
@@ -30569,6 +30570,9 @@ static const char kPart12[] =
     "int32_t nTransactionTypeSaved;\n"
     "void *pAllocCtx;\n"
     "};\n"
+    "struct UnicodeChar {\n"
+    "uint16_t wChar;\n"
+    "};\n"
     "union UpdateGatewaysFromIni_Slotm1c {\n"
     "int nFieldLen;\n"
     "char *nTmp1;\n"
@@ -30803,7 +30807,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1396;
+static const int kRecords = 1397;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"

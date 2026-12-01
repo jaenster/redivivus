@@ -431,7 +431,7 @@ void __fastcall ClearScreen(BOOL bPartial) {
 }
 
 // Calculates viewport rectangle based on screen panel layout. nScreenPanels=0: full screen. nScreenPanels=1: left half. nScreenPanels=2: right half. When nParam1=0, adds 32-pixel border and adjusts for status bar (47 pixels). When nParam1=1, applies quarter-width offset for panel centering (stored in pOffset).
-static void __thiscall RENDERER_D3D_CalculateViewportRect(RECT * pRect, int nScreenPanels, int * pOffset, int nParam1) {
+static void __thiscall RENDERER_D3D_CalculateViewportRect(int nScreenPanels, RECT * pRect, int * pOffset, int nParam1) {
     if (!pRect) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
       exit(-1);
@@ -550,62 +550,55 @@ void __stdcall RENDERER_D3D_InitPerspectiveVertexBuffer() {
 }
 
 // NOTE: Register params: pTileLibraryEntryStrc (ECX): D2TileLibraryEntryStrc *, nTilePosX (EDX): int
-int32_t __fastcall RENDERER_D3D_BuildShadowTileVertices(D2TileLibraryEntryStrc * pTileLibraryEntryStrc, int nTilePosX, int32_t nTilePosY, uint8_t byLightRow, uint32_t dwAlpha, int32_t nScreenSplitIndex) {
-    int _bRendered;
-    int nSubtileY;
-    bool bRendered;
-    short int* pSubtileCoords;
-    int nSubtileIter = RENDERER_nWindowHeight - 0xf;
-    _bRendered = 0;
-    int nPanelWidth = RENDERER_nWindowWidth;
-    int nPanelXOffset = -0x20;
+int32_t __fastcall RENDERER_D3D_BuildShadowTileVertices(D2TileLibraryEntryStrc * pTileLibraryEntryStrc, int nTilePosX, int32_t nTilePosY, uint8_t byLightRow, uint8_t byAlpha, int32_t nScreenSplitIndex) {
+    RECT tClip;
+    tClip.left = 0;
+    tClip.top = 0;
+    tClip.right = RENDERER_nWindowWidth;
+    tClip.bottom = RENDERER_nWindowHeight - 47;
+    tClip.left -= 32;
+    tClip.bottom += 32;
+
+    BOOL bRendered = 0;
     switch (nScreenSplitIndex) {
       case 1:
-        {
-          nPanelWidth = RENDERER_nWindowWidth - RENDERER_nWindowWidth / 2;
-          break;
-        }
+        tClip.right -= RENDERER_nWindowWidth / 2;
+        break;
       case 2:
-        {
-          nPanelXOffset = RENDERER_nWindowWidth / 2 - 0x20;
-          break;
-        }
+        tClip.left += RENDERER_nWindowWidth / 2;
+        break;
     }
 
-    nScreenSplitIndex = 0;
-    if (pTileLibraryEntryStrc->nSubTiles > 0) {
-      int nSubtileX;
-      do {
-        pSubtileCoords = &pTileLibraryEntryStrc->pSubTiles[nScreenSplitIndex].nOffsetX;
-        nSubtileX = *pSubtileCoords + nTilePosX;
-        nSubtileY = (int)pSubtileCoords[1] + (nTilePosY + 0x20);
-        if (nSubtileX >= nPanelXOffset && nSubtileX < nPanelWidth && nSubtileY >= 0 && nSubtileY < nSubtileIter) {
-          _bRendered = 1;
-          d3dFloorCache::D3D_RenderSubtileToTexture(&pTileLibraryEntryStrc->pSubTiles[nScreenSplitIndex]);
-          gaD3DPerspectiveVertices[0].fX = (float)nSubtileX;
-          gaD3DPerspectiveVertices[0].fY = (float)(nSubtileY - 0x20);
-          gaD3DPerspectiveVertices[1].fY = (float)nSubtileY;
-          gaD3DPerspectiveVertices[2].fX = (float)(nSubtileX + 0x20);
-          gaD3DPerspectiveVertices[1].fX = gaD3DPerspectiveVertices[0].fX;
-          gaD3DPerspectiveVertices[2].fY = gaD3DPerspectiveVertices[1].fY;
-          gaD3DPerspectiveVertices[3].fX = gaD3DPerspectiveVertices[2].fX;
-          gaD3DPerspectiveVertices[3].fY = gaD3DPerspectiveVertices[0].fY;
-          RENDERER_D3D_ApplyShadowTextureCoords(gaD3DPerspectiveVertices, byLightRow, (uint8_t)dwAlpha);
-          gaD3DPerspectiveVertices[1].dwDiffuse = gaD3DPerspectiveVertices[0].dwDiffuse;
-          gaD3DPerspectiveVertices[2].dwDiffuse = gaD3DPerspectiveVertices[0].dwDiffuse;
-          gaD3DPerspectiveVertices[3].dwDiffuse = gaD3DPerspectiveVertices[0].dwDiffuse;
-          g_pD3DDevice->DrawPrimitive(6, 0x1c4, gaD3DPerspectiveVertices, 4, 0x1c);
-        }
-
-        nScreenSplitIndex++;
-      } while (nScreenSplitIndex < pTileLibraryEntryStrc->nSubTiles);
+    nTilePosY += 32;
+    for (int i = 0; i < pTileLibraryEntryStrc->nSubTiles; ++i) {
+      const int nLeft = pTileLibraryEntryStrc->pSubTiles[i].nOffsetX + nTilePosX;
+      const int nBottom = pTileLibraryEntryStrc->pSubTiles[i].nOffsetY + nTilePosY;
+      if (nLeft >= tClip.left && nLeft < tClip.right && nBottom >= tClip.top && nBottom < tClip.bottom) {
+        const int nTop = nBottom - 32;
+        bRendered = 1;
+        const int nRight = nLeft + 32;
+        d3dFloorCache::D3D_RenderSubtileToTexture(&pTileLibraryEntryStrc->pSubTiles[i]);
+        gaD3DPerspectiveVertices[0].fX = (float)nLeft;
+        gaD3DPerspectiveVertices[0].fY = (float)nTop;
+        gaD3DPerspectiveVertices[1].fX = (float)nLeft;
+        gaD3DPerspectiveVertices[1].fY = (float)nBottom;
+        gaD3DPerspectiveVertices[2].fX = (float)nRight;
+        gaD3DPerspectiveVertices[2].fY = (float)nBottom;
+        gaD3DPerspectiveVertices[3].fX = (float)nRight;
+        gaD3DPerspectiveVertices[3].fY = (float)nTop;
+        RENDERER_D3D_ApplyShadowTextureCoords(gaD3DPerspectiveVertices, byLightRow, byAlpha);
+        gaD3DPerspectiveVertices[1].dwDiffuse = gaD3DPerspectiveVertices[0].dwDiffuse;
+        gaD3DPerspectiveVertices[2].dwDiffuse = gaD3DPerspectiveVertices[0].dwDiffuse;
+        gaD3DPerspectiveVertices[3].dwDiffuse = gaD3DPerspectiveVertices[0].dwDiffuse;
+        g_pD3DDevice->DrawPrimitive(6, 0x1c4, gaD3DPerspectiveVertices, 4, 0x1c);
+      }
     }
 
-    return _bRendered;
+    return bRendered;
 }
 
 // Renders a shadow tile to texture with perspective projection in Direct3D. Calculates viewport bounds and renders textured quad with shadow blending.
-int __fastcall RENDERER_D3D_RenderShadowTileWithPerspective(D2TileLibraryEntryStrc * pTileEntry, int nTilePosX, int32_t nTilePosY, uint8_t byLightRow, uint32_t dwAlpha, int32_t nScreenSplitIndex) {
+int __fastcall RENDERER_D3D_RenderShadowTileWithPerspective(D2TileLibraryEntryStrc * pTileEntry, int nTilePosX, int32_t nTilePosY, uint8_t byLightRow, uint8_t byAlpha, int32_t nScreenSplitIndex) {
     int nSubtileScreenY;
     D2D3DVertexStrc* pfVertex;
     int nVertexIter;
@@ -618,7 +611,7 @@ int __fastcall RENDERER_D3D_RenderShadowTileWithPerspective(D2TileLibraryEntrySt
     int bRendered = 0;
     int nPanelXOffset = 0;
     D2TileLibraryEntryStrc* pTileLibraryEntryPtr = pTileEntry;
-    RENDERER_D3D_CalculateViewportRect(&nViewportLeft, nScreenSplitIndex, &nPanelXOffset, 1);
+    RENDERER_D3D_CalculateViewportRect(nScreenSplitIndex, &nViewportLeft, &nPanelXOffset, 1);
     int nFixedWorldY = nTilePosY * 0x2000;
     int nFixedWorldX = nTilePosX * 0x2000;
     int nSubtileIndex = 0;
@@ -658,7 +651,7 @@ int __fastcall RENDERER_D3D_RenderShadowTileWithPerspective(D2TileLibraryEntrySt
               Renderer::AdjustPerspectivePosition(nSubtileScreenY, bRenderedAny, 0, &nScreenXAdj, &nScreenSplitIndex);
               pfVertex->fY = (float)nScreenSplitIndex;
               pfVertex->fX = (float)nScreenXAdj + fPanelXOffset;
-              RENDERER_D3D_ApplyShadowTextureCoords(pfVertex, byLightRow, (uint8_t)dwAlpha);
+              RENDERER_D3D_ApplyShadowTextureCoords(pfVertex, byLightRow, byAlpha);
               pfVertex++;
               nSubtileScreenY += 0x8000;
               bRenderedAny += -0x8000;
@@ -682,105 +675,84 @@ int __fastcall RENDERER_D3D_RenderShadowTileWithPerspective(D2TileLibraryEntrySt
 }
 
 BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, int nDrawMode, int nScreenPanels) {
-    uint32_t nAlpha;
-    BOOL BVar1 = D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0);
-    if (BVar1) {
-      d2_store24((char*)&nAlpha + 1, (uint32_t)((uintptr_t)pTile >> 8) & 0xffffffu);
-      nAlpha = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&nAlpha + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)0xff);
+    BOOL bRendered = 0;
+    if (D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0)) {
+      uint8_t nAlpha = 0xff;
       RENDERER_D3D_SetBlendMode(1);
-      BVar1 = RENDERER_D3D_IsShadowBlendingEnabled();
-      if (BVar1) {
+      if (RENDERER_D3D_IsShadowBlendingEnabled()) {
         SetBlendMode(4);
-        nAlpha = (uint32_t)((uint32_t)((uint32_t)nAlpha >> 8 & 0xffffffu) << 8 | (uint32_t)(uint8_t)0xc0);
+        nAlpha = 0xc0;
       } else {
         SetBlendMode(1);
       }
 
       RENDERER_D3D_SetTextureFilterMode(1);
-      BVar1 = RENDERER_D3D_IsPerspectiveEnabled();
-      if (BVar1) {
-        int bRenderedPerspective;
-        bRenderedPerspective = RENDERER_D3D_RenderShadowTileWithPerspective(pTile, nPosX, nPosY, (char)nDrawMode, nAlpha, nScreenPanels);
-        return bRenderedPerspective;
+      if (RENDERER_D3D_IsPerspectiveEnabled()) {
+        bRendered = RENDERER_D3D_RenderShadowTileWithPerspective(pTile, nPosX, nPosY, nDrawMode, nAlpha, nScreenPanels);
+      } else {
+        bRendered = RENDERER_D3D_BuildShadowTileVertices(pTile, nPosX, nPosY, nDrawMode, nAlpha, nScreenPanels);
       }
-
-      int32_t bRenderedFlat = RENDERER_D3D_BuildShadowTileVertices(pTile, nPosX, nPosY, (char)nDrawMode, nAlpha, nScreenPanels);
-      return bRenderedFlat;
     }
 
-    return 0;
+    return bRendered;
 }
 
-static BOOL __thiscall RENDERER_D3D_BuildWallTileVerticesNoPerspective(int nScreenPanels, D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, D2GfxLightStrc * pTexColorTable, uint8_t nParam4) {
-    int nViewportBottom;
-    D2GroundSubTileStrc* psSubtileCoords;
-    int nSubtileScreenX;
-    int nSubtileX;
-    int nAlpha;
-    uint32_t nTexColor1;
-    uint32_t nTexColor0;
-    uint8_t byAlpha = nParam4;
-    int nSubtileScreenY = RENDERER_nWindowHeight - 0xf;
+static BOOL __stdcall RENDERER_D3D_BuildWallTileVerticesNoPerspective(D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, D2GfxLightStrc * pLight, int nScreenPanels, uint8_t nAlpha) {
     BOOL bRendered = 0;
-    int nPanelWidth = RENDERER_nWindowWidth;
-    int nPanelXOffset = -0x20;
+    RECT tClip;
+    tClip.left = 0;
+    tClip.top = 0;
+    tClip.right = RENDERER_nWindowWidth;
+    tClip.bottom = RENDERER_nWindowHeight - 47;
+    tClip.left -= 32;
+    tClip.bottom += 32;
     switch (nScreenPanels) {
       case 1:
-        {
-          nPanelWidth = RENDERER_nWindowWidth - RENDERER_nWindowWidth / 2;
-          break;
-        }
+        tClip.right -= RENDERER_nWindowWidth / 2;
+        break;
       case 2:
-        {
-          nPanelXOffset = RENDERER_nWindowWidth / 2 - 0x20;
-          break;
-        }
+        tClip.left += RENDERER_nWindowWidth / 2;
+        break;
     }
 
-    int nSubtileCount = 0;
-    if (pTile->nSubTiles > 0) {
-      D2GfxLightStrc* pDVar1;
-      do {
-        psSubtileCoords = &pTile->pSubTiles[nSubtileCount];
-        nViewportBottom = psSubtileCoords->nOffsetX;
-        nSubtileScreenX = psSubtileCoords->nOffsetY + (nPosY + 0x20);
-        nSubtileX = nPosX + nViewportBottom;
-        if (nSubtileX >= nPanelXOffset && nSubtileX < nPanelWidth && nSubtileScreenX >= 0 && nSubtileScreenX < nSubtileScreenY) {
-          nViewportBottom >>= 5;
-          pDVar1 = pTexColorTable + nViewportBottom;
-          nTexColor0 = (uint32_t)((uint32_t)(uint8_t)pDVar1->nIntensity | (uint32_t)(uint8_t)pDVar1->nRed << 8 | (uint32_t)(uint8_t)pDVar1->nGreen << 16 | (uint32_t)(uint8_t)pDVar1->nBlue << 24);
-          pDVar1 = pTexColorTable + (nViewportBottom + 1);
-          nTexColor1 = (uint32_t)((uint32_t)(uint8_t)pDVar1->nIntensity | (uint32_t)(uint8_t)pDVar1->nRed << 8 | (uint32_t)(uint8_t)pDVar1->nGreen << 16 | (uint32_t)(uint8_t)pDVar1->nBlue << 24);
-          bRendered = 1;
-          d3dFloorCache::D3D_RenderSubtileToTexture(psSubtileCoords);
-          gaD3DPerspectiveVertices[0].fX = (float)nSubtileX;
-          gaD3DPerspectiveVertices[0].fY = (float)(nSubtileScreenX - 0x20);
-          gaD3DPerspectiveVertices[1].fY = (float)nSubtileScreenX;
-          gaD3DPerspectiveVertices[2].fX = (float)(nSubtileX + 0x20);
-          gaD3DPerspectiveVertices[1].fX = gaD3DPerspectiveVertices[0].fX;
-          gaD3DPerspectiveVertices[2].fY = gaD3DPerspectiveVertices[1].fY;
-          gaD3DPerspectiveVertices[3].fX = gaD3DPerspectiveVertices[2].fX;
-          gaD3DPerspectiveVertices[3].fY = gaD3DPerspectiveVertices[0].fY;
-          RENDERER_D3D_SetTextureStageColor(gaD3DPerspectiveVertices, nTexColor0, byAlpha);
-          RENDERER_D3D_SetTextureStageColor(gaD3DPerspectiveVertices + 1, nTexColor0, byAlpha);
-          RENDERER_D3D_SetTextureStageColor(gaD3DPerspectiveVertices + 2, nTexColor1, byAlpha);
-          RENDERER_D3D_SetTextureStageColor(gaD3DPerspectiveVertices + 3, nTexColor1, byAlpha);
-          g_pD3DDevice->DrawPrimitive(6, 0x1c4, gaD3DPerspectiveVertices, 4, 0x1c);
-        }
-
-        nSubtileCount++;
-      } while (nSubtileCount < pTile->nSubTiles);
+    nPosY += 32;
+    for (int i = 0; i < pTile->nSubTiles; ++i) {
+      const int nOffsetX = pTile->pSubTiles[i].nOffsetX;
+      const int nX = nPosX + nOffsetX;
+      const int nY = nPosY + pTile->pSubTiles[i].nOffsetY;
+      if (nX >= tClip.left && nX < tClip.right && nY >= tClip.top && nY < tClip.bottom) {
+        const int nColumn = nOffsetX >> 5;
+        const uint32_t nLeftLight = pLight[nColumn];
+        const uint32_t nRightLight = pLight[nColumn + 1];
+        const int nTop = nY - 32;
+        const int nRight = nX + 32;
+        bRendered = 1;
+        d3dFloorCache::D3D_RenderSubtileToTexture(&pTile->pSubTiles[i]);
+        gaD3DPerspectiveVertices[0].fX = (float)nX;
+        gaD3DPerspectiveVertices[0].fY = (float)nTop;
+        gaD3DPerspectiveVertices[1].fX = (float)nX;
+        gaD3DPerspectiveVertices[1].fY = (float)nY;
+        gaD3DPerspectiveVertices[2].fX = (float)nRight;
+        gaD3DPerspectiveVertices[2].fY = (float)nY;
+        gaD3DPerspectiveVertices[3].fX = (float)nRight;
+        gaD3DPerspectiveVertices[3].fY = (float)nTop;
+        RENDERER_D3D_SetTextureStageColor(&gaD3DPerspectiveVertices[0], nLeftLight, nAlpha);
+        RENDERER_D3D_SetTextureStageColor(&gaD3DPerspectiveVertices[1], nLeftLight, nAlpha);
+        RENDERER_D3D_SetTextureStageColor(&gaD3DPerspectiveVertices[2], nRightLight, nAlpha);
+        RENDERER_D3D_SetTextureStageColor(&gaD3DPerspectiveVertices[3], nRightLight, nAlpha);
+        g_pD3DDevice->DrawPrimitive(6, 0x1c4, gaD3DPerspectiveVertices, 4, 0x1c);
+      }
     }
 
     return bRendered;
 }
 
 // Renders wall/ground tiles with full perspective transformation and vertex lighting. Builds 15-vertex triangle fan (4 corners + center + 10 edge midpoints) by transforming isometric coords (X,Y,Z) to screen space via AdjustPerspectivePosition. Applies per-vertex colors from pLightColors array (4 corner colors, center interpolated). Uses ground tile index table at 0x0074c100 to map tile type (0-9) and subtile (0-4) to 3D vertex offsets. Renders via DrawIndexedPrimitive with gaD3DPerspectiveStripIndices index buffer.
-static BOOL __stdcall RENDERER_D3D_RenderWallTileWithPerspective(int nScreenPanels, D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, D2GfxLightStrc * pLightColors, uint8_t nAlpha) {
+static BOOL __stdcall RENDERER_D3D_RenderWallTileWithPerspective(D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, D2GfxLightStrc * pLightColors, int nScreenPanels, uint8_t nAlpha) {
     int32_t bDrawn = FALSE;
     int nScreenXOffset = 0;
     RECT tBounds;
-    RENDERER_D3D_CalculateViewportRect(&tBounds, nScreenPanels, &nScreenXOffset, 1);
+    RENDERER_D3D_CalculateViewportRect(nScreenPanels, &tBounds, &nScreenXOffset, 1);
 
     nPosY <<= 13;
     nPosX <<= 13;
@@ -866,33 +838,28 @@ static BOOL __stdcall RENDERER_D3D_RenderWallTileWithPerspective(int nScreenPane
     return bDrawn;
 }
 
-static BOOL __stdcall RENDERER_D3D_DrawTransparentWallTile(D2TileLibraryEntryStrc * pTile, uint8_t nAlpha, int nScreenPanels, int nPosX, int nPosY, D2GfxLightStrc * pLight) {
-    BOOL nBlendMode = D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0);
-    if (nBlendMode) {
+static BOOL __stdcall RENDERER_D3D_DrawTransparentWallTile(D2TileLibraryEntryStrc * pTile, uint8_t nAlpha, int nPosX, int nPosY, D2GfxLightStrc * pLight, int nScreenPanels) {
+    if (D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0)) {
       RENDERER_D3D_SetBlendMode(1);
-      int nBlendMode_00 = 1;
+      int nBlendMode = 1;
       if (nAlpha != 0xff) {
-        nBlendMode_00 = 4;
+        nBlendMode = 4;
       }
 
-      SetBlendMode(nBlendMode_00);
+      SetBlendMode(nBlendMode);
       RENDERER_D3D_SetTextureFilterMode(1);
-      nBlendMode = RENDERER_D3D_IsPerspectiveEnabled();
-      if (nBlendMode) {
-        nBlendMode = RENDERER_D3D_RenderWallTileWithPerspective(nScreenPanels, pTile, nPosX, nPosY, pLight, nAlpha);
-        return nBlendMode;
+      if (RENDERER_D3D_IsPerspectiveEnabled()) {
+        return RENDERER_D3D_RenderWallTileWithPerspective(pTile, nPosX, nPosY, pLight, nScreenPanels, nAlpha);
       }
 
-      nBlendMode = RENDERER_D3D_BuildWallTileVerticesNoPerspective(nScreenPanels, pTile, nPosX, nPosY, pLight, nAlpha);
-      return nBlendMode;
+      return RENDERER_D3D_BuildWallTileVerticesNoPerspective(pTile, nPosX, nPosY, pLight, nScreenPanels, nAlpha);
     }
 
     return 0;
 }
 
 BOOL __fastcall DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, D2GfxLightStrc * pLight, int nScreenPanels, BYTE nAlpha) {
-    BOOL BVar1 = RENDERER_D3D_DrawTransparentWallTile(pTile, nAlpha, nScreenPanels, nPosX, nPosY, pLight);
-    return BVar1;
+    return RENDERER_D3D_DrawTransparentWallTile(pTile, nAlpha, nPosX, nPosY, pLight, nScreenPanels);
 }
 
 BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, D2GfxLightStrc * pLight, int nScreenPanels) {
@@ -902,9 +869,9 @@ BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int nPos
       SetBlendMode(1);
       RENDERER_D3D_SetTextureFilterMode(1);
       if (RENDERER_D3D_IsPerspectiveEnabled()) {
-        bResult = RENDERER_D3D_RenderWallTileWithPerspective(nScreenPanels, pTile, nPosX, nPosY, pLight, 0xff);
+        bResult = RENDERER_D3D_RenderWallTileWithPerspective(pTile, nPosX, nPosY, pLight, nScreenPanels, 0xff);
       } else {
-        bResult = RENDERER_D3D_BuildWallTileVerticesNoPerspective(nScreenPanels, pTile, nPosX, nPosY, pLight, 0xff);
+        bResult = RENDERER_D3D_BuildWallTileVerticesNoPerspective(pTile, nPosX, nPosY, pLight, nScreenPanels, 0xff);
       }
     }
 

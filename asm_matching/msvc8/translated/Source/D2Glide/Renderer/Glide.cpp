@@ -1289,51 +1289,47 @@ void __stdcall RENDERER_GLIDE_InitPerspectiveTables() {
 }
 
 BOOL __fastcall RENDERER_GLIDE_DrawShadowTileSimple(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, uint8_t nAlpha, int32_t nSubtileIdx) {
-    int _bDrawn;
-    int nScreenY;
-    uint32_t dwAlphaWord;
-    bool bDrawn;
-    short int* psSubtile;
-    int nWindowMaxY = RENDERER_nWindowHeight - 0xf;
-    _bDrawn = 0;
-    int nWindowMaxX = RENDERER_nWindowWidth;
-    int nWindowMinX = -0x20;
+    RECT tClip;
+    tClip.left = 0;
+    tClip.top = 0;
+    tClip.right = RENDERER_nWindowWidth;
+    tClip.bottom = RENDERER_nWindowHeight - 47;
+    tClip.left -= 32;
+    tClip.bottom += 32;
+
+    BOOL bDrawn = 0;
     if (nSubtileIdx == 1) {
-      nWindowMaxX = RENDERER_nWindowWidth - RENDERER_nWindowWidth / 2;
+      tClip.right -= RENDERER_nWindowWidth / 2;
     } else if (nSubtileIdx == 2) {
-      nWindowMinX = RENDERER_nWindowWidth / 2 - 0x20;
+      tClip.left += RENDERER_nWindowWidth / 2;
     }
 
-    nSubtileIdx = 0;
-    if (pTile->nSubTiles > 0) {
-      int nSubtileX;
-      do {
-        psSubtile = &pTile->pSubTiles[nSubtileIdx].nOffsetX;
-        nSubtileX = *psSubtile + nPosX;
-        nScreenY = (int)psSubtile[1] + (nPosY + 0x20);
-        if (nSubtileX >= nWindowMinX && nSubtileX < nWindowMaxX && nScreenY >= 0 && nScreenY < nWindowMaxY) {
-          _bDrawn = 1;
-          glBlocks::GLBLOCKS_LoadWallSubtileTexture(&pTile->pSubTiles[nSubtileIdx]);
-          gGlidePerspectiveVertexBuffer[0].fX = (float)nSubtileX;
-          gGlidePerspectiveVertexBuffer[0].fY = (float)(nScreenY - 0x20);
-          gGlidePerspectiveVertexBuffer[1].fY = (float)nScreenY;
-          gGlidePerspectiveVertexBuffer[2].fX = (float)(nSubtileX + 0x20);
-          gGlidePerspectiveVertexBuffer[1].fX = gGlidePerspectiveVertexBuffer[0].fX;
-          gGlidePerspectiveVertexBuffer[2].fY = gGlidePerspectiveVertexBuffer[1].fY;
-          gGlidePerspectiveVertexBuffer[3].fX = gGlidePerspectiveVertexBuffer[2].fX;
-          gGlidePerspectiveVertexBuffer[3].fY = gGlidePerspectiveVertexBuffer[0].fY;
-          RENDERER_GLIDE_ApplyShadowLighting(gGlidePerspectiveVertexBuffer, nAlpha);
-          gGlidePerspectiveVertexBuffer[1].dwColor = gGlidePerspectiveVertexBuffer[0].dwColor;
-          gGlidePerspectiveVertexBuffer[2].dwColor = gGlidePerspectiveVertexBuffer[0].dwColor;
-          gGlidePerspectiveVertexBuffer[3].dwColor = gGlidePerspectiveVertexBuffer[0].dwColor;
-          (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gGlidePerspectiveVertexBuffer, 0x1c);
-        }
-
-        nSubtileIdx++;
-      } while (nSubtileIdx < pTile->nSubTiles);
+    nPosY += 32;
+    for (int i = 0; i < pTile->nSubTiles; ++i) {
+      const int nLeft = pTile->pSubTiles[i].nOffsetX + nPosX;
+      const int nBottom = pTile->pSubTiles[i].nOffsetY + nPosY;
+      if (nLeft >= tClip.left && nLeft < tClip.right && nBottom >= tClip.top && nBottom < tClip.bottom) {
+        const int nTop = nBottom - 32;
+        bDrawn = 1;
+        const int nRight = nLeft + 32;
+        glBlocks::GLBLOCKS_LoadWallSubtileTexture(&pTile->pSubTiles[i]);
+        gGlidePerspectiveVertexBuffer[0].fX = (float)nLeft;
+        gGlidePerspectiveVertexBuffer[0].fY = (float)nTop;
+        gGlidePerspectiveVertexBuffer[1].fX = (float)nLeft;
+        gGlidePerspectiveVertexBuffer[1].fY = (float)nBottom;
+        gGlidePerspectiveVertexBuffer[2].fX = (float)nRight;
+        gGlidePerspectiveVertexBuffer[2].fY = (float)nBottom;
+        gGlidePerspectiveVertexBuffer[3].fX = (float)nRight;
+        gGlidePerspectiveVertexBuffer[3].fY = (float)nTop;
+        RENDERER_GLIDE_ApplyShadowLighting(gGlidePerspectiveVertexBuffer, nAlpha);
+        gGlidePerspectiveVertexBuffer[1].dwColor = gGlidePerspectiveVertexBuffer[0].dwColor;
+        gGlidePerspectiveVertexBuffer[2].dwColor = gGlidePerspectiveVertexBuffer[0].dwColor;
+        gGlidePerspectiveVertexBuffer[3].dwColor = gGlidePerspectiveVertexBuffer[0].dwColor;
+        (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gGlidePerspectiveVertexBuffer, 0x1c);
+      }
     }
 
-    return _bDrawn;
+    return bDrawn;
 }
 
 // Renders shadow tile with perspective projection in GLIDE renderer. Takes screen coordinates and alpha, applies perspective transform and blending.

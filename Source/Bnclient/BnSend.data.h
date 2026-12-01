@@ -13,6 +13,8 @@
 
 #include "Source/D2Headers/d2_platform.h"
 
+extern uint32_t g_nBNetServerToken;
+extern uint32_t g_nBNetClientToken;
 extern void * g_pBNetGameListData;
 extern void * gpBNetWriteUserData;
 extern uint32_t g_dwNewsTimestamp;

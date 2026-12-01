@@ -90,25 +90,23 @@ void __stdcall RENDERER_D3D_InitSmackerVertexBuffer() {
 }
 
 int __fastcall RENDERER_D3D_CreateSmackerSurfaces(int nParam) {
-    int nSurfaceOffset = 0;
-    do {
-      BOOL bSurfaceCreated;
-      RENDERER_D3D_CreateSystemMemoryTexture(&gpD3DSmackerSystemSurface0[nSurfaceOffset], &gpD3DSmackerSystemTexture0[nSurfaceOffset], 0x100, 0x40);
-      if (!gpD3DSmackerSystemSurface0[nSurfaceOffset]) {
+    for (int i = 0; i < 2; ++i) {
+      RENDERER_D3D_CreateSystemMemoryTexture(&gpD3DSmackerSystemSurface0[i], &gpD3DSmackerSystemTexture0[i], 256, 64);
+      if (!gpD3DSmackerSystemSurface0[i]) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
         exit(-1);
       }
-      if (!gpD3DSmackerSystemTexture0[nSurfaceOffset]) {
+      if (!gpD3DSmackerSystemTexture0[i]) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b);
         exit(-1);
       }
 
-      bSurfaceCreated = RENDERER_D3D_CreateSurfaceWithTexture(&gpD3DSmackerVideoSurface0[nSurfaceOffset], (void**)&gpD3DSmackerVideoTexture0[nSurfaceOffset], 0x100, 0x40);
-      if (!gpD3DSmackerVideoSurface0[nSurfaceOffset]) {
+      const BOOL bSurfaceCreated = RENDERER_D3D_CreateSurfaceWithTexture(&gpD3DSmackerVideoSurface0[i], (void**)&gpD3DSmackerVideoTexture0[i], 256, 64);
+      if (!gpD3DSmackerVideoSurface0[i]) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e);
         exit(-1);
       }
-      if (!gpD3DSmackerVideoTexture0[nSurfaceOffset]) {
+      if (!gpD3DSmackerVideoTexture0[i]) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
         exit(-1);
       }
@@ -116,12 +114,9 @@ int __fastcall RENDERER_D3D_CreateSmackerSurfaces(int nParam) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50);
         exit(-1);
       }
+    }
 
-      nSurfaceOffset++;
-      if (nSurfaceOffset >= 2) {
-        return nParam + 0x10000;
-      }
-    } while (true);
+    return nParam + 0x10000;
 }
 
 void __stdcall RENDERER_D3D_ReleaseSmackerBuffer() {
@@ -192,64 +187,69 @@ void __stdcall RENDERER_D3D_ResetSmackerSurfaces() {
 }
 
 // Blits decoded Smacker video frame to screen. Renders two textured quads: top 256x256 section uses first texture pair (gpD3DSmackerVideoTexture0), bottom section (256 to nHeight) uses second pair (gpD3DSmackerVideoTexture1). Texture V coordinate for bottom quad calculated as (nHeight-256)/256 for proper scaling. Sets blend mode 1, enables lighting and texture stage 0 before rendering.
-static void __thiscall RENDERER_D3D_BlitSmackerFrame(int nHeight, D2SmackerContextStrc * pSurface, int nOffset) {
-    int nSurfaceY = pSurface->nY;
+static void __stdcall RENDERER_D3D_BlitSmackerFrame(D2SmackerContextStrc * pSurface, int nWidth, int nHeight) {
+    const int nTop = pSurface->nY - nHeight;
+    const int nBottom = pSurface->nY;
     RENDERER_D3D_SetBlendMode(1);
     SetBlendMode(1);
     RENDERER_D3D_SetTextureFilterMode(1);
-    int nSurfaceX = pSurface->nX;
-    gaD3DSmackerVertices[0].fX = (float)nSurfaceX;
-    float fVertexTopY = (float)(nSurfaceY - nOffset);
+
+    int nLeft = pSurface->nX;
+    int nRight = nLeft + 256;
+    gaD3DSmackerVertices[0].fX = (float)nLeft;
+    gaD3DSmackerVertices[0].fY = (float)nTop;
     gaD3DSmackerVertices[0].fZ = 0.5;
     gaD3DSmackerVertices[0].fRHW = 1.0;
     gaD3DSmackerVertices[0].fU = 0.0;
     gaD3DSmackerVertices[0].fV = 0.0;
-    float fVertexBottomY = (float)nSurfaceY;
+    gaD3DSmackerVertices[1].fX = (float)nLeft;
+    gaD3DSmackerVertices[1].fY = (float)nBottom;
     gaD3DSmackerVertices[1].fZ = 0.5;
     gaD3DSmackerVertices[1].fRHW = 1.0;
-    gaD3DSmackerVertices[1].fV = 1.0;
     gaD3DSmackerVertices[1].fU = 0.0;
-    gaD3DSmackerVertices[2].fX = (float)(nSurfaceX + 0x100);
+    gaD3DSmackerVertices[1].fV = 1.0;
+    gaD3DSmackerVertices[2].fX = (float)nRight;
+    gaD3DSmackerVertices[2].fY = (float)nBottom;
     gaD3DSmackerVertices[2].fZ = 0.5;
-    gaD3DSmackerVertices[3].fZ = 0.5;
     gaD3DSmackerVertices[2].fRHW = 1.0;
     gaD3DSmackerVertices[2].fU = 1.0;
     gaD3DSmackerVertices[2].fV = 1.0;
+    gaD3DSmackerVertices[3].fX = (float)nRight;
+    gaD3DSmackerVertices[3].fY = (float)nTop;
+    gaD3DSmackerVertices[3].fZ = 0.5;
     gaD3DSmackerVertices[3].fRHW = 1.0;
     gaD3DSmackerVertices[3].fU = 1.0;
     gaD3DSmackerVertices[3].fV = 0.0;
-    gaD3DSmackerVertices[0].fY = fVertexTopY;
-    gaD3DSmackerVertices[1].fX = gaD3DSmackerVertices[0].fX;
-    gaD3DSmackerVertices[1].fY = fVertexBottomY;
-    gaD3DSmackerVertices[2].fY = fVertexBottomY;
-    gaD3DSmackerVertices[3].fX = gaD3DSmackerVertices[2].fX;
-    gaD3DSmackerVertices[3].fY = fVertexTopY;
     g_pD3DDevice->SetTexture(0, gpD3DSmackerVideoTexture0[0]);
     g_pD3DDevice->DrawPrimitive(6, 0x1c4, gaD3DSmackerVertices, 4, 0x1c);
-    gaD3DSmackerVertices[2].fU = (float)(nHeight - 0x100) * 0.00390625;
-    gaD3DSmackerVertices[0].fX = (float)(nSurfaceX + 0x100);
+
+    nLeft += 256;
+    nRight = nLeft + nWidth - 256;
+    const float fRightU = (float)((nWidth - 256) * (1.0 / 256.0));
+    gaD3DSmackerVertices[0].fX = (float)nLeft;
+    gaD3DSmackerVertices[0].fY = (float)nTop;
     gaD3DSmackerVertices[0].fZ = 0.5;
     gaD3DSmackerVertices[0].fRHW = 1.0;
     gaD3DSmackerVertices[0].fU = 0.0;
     gaD3DSmackerVertices[0].fV = 0.0;
+    gaD3DSmackerVertices[1].fX = (float)nLeft;
+    gaD3DSmackerVertices[1].fY = (float)nBottom;
     gaD3DSmackerVertices[1].fZ = 0.5;
     gaD3DSmackerVertices[1].fRHW = 1.0;
-    gaD3DSmackerVertices[1].fV = 1.0;
     gaD3DSmackerVertices[1].fU = 0.0;
-    gaD3DSmackerVertices[2].fX = (float)(nSurfaceX + nHeight);
+    gaD3DSmackerVertices[1].fV = 1.0;
+    gaD3DSmackerVertices[2].fX = (float)nRight;
+    gaD3DSmackerVertices[2].fY = (float)nBottom;
     gaD3DSmackerVertices[2].fZ = 0.5;
     gaD3DSmackerVertices[2].fRHW = 1.0;
+    gaD3DSmackerVertices[2].fU = fRightU;
     gaD3DSmackerVertices[2].fV = 1.0;
-    gaD3DSmackerVertices[3].fRHW = 1.0;
+    gaD3DSmackerVertices[3].fX = (float)nRight;
+    gaD3DSmackerVertices[3].fY = (float)nTop;
     gaD3DSmackerVertices[3].fZ = 0.5;
+    gaD3DSmackerVertices[3].fRHW = 1.0;
+    gaD3DSmackerVertices[3].fU = fRightU;
     gaD3DSmackerVertices[3].fV = 0.0;
-    gaD3DSmackerVertices[0].fY = fVertexTopY;
-    gaD3DSmackerVertices[1].fX = gaD3DSmackerVertices[0].fX;
-    gaD3DSmackerVertices[1].fY = fVertexBottomY;
-    gaD3DSmackerVertices[2].fY = fVertexBottomY;
-    gaD3DSmackerVertices[3].fX = gaD3DSmackerVertices[2].fX;
-    gaD3DSmackerVertices[3].fY = fVertexTopY;
-    gaD3DSmackerVertices[3].fU = gaD3DSmackerVertices[2].fU;
     g_pD3DDevice->SetTexture(0, gpD3DSmackerVideoTexture0[1]);
     g_pD3DDevice->DrawPrimitive(6, 0x1c4, gaD3DSmackerVertices, 4, 0x1c);
 }
@@ -305,20 +305,6 @@ void __stdcall RENDERER_D3D_PresentSmackerFrame() {
 }
 
 void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, int nVersion) {
-    void* nResult;
-    int nPixelCol;
-    uint16_t* pIndexedPixels;
-    uint8_t* pOutputPixel;
-    uint32_t nPaletteIdx;
-    uint8_t aPixelData[28080];
-    uint8_t aPaletteRGBA[1024];
-    uint32_t nImgBpp;
-    uint32_t nImgHeight;
-    uint32_t nImgWidth;
-    int nRowsRemaining;
-    DWORD nFileSize;
-    uint16_t* pCurOutputRow;
-    void* pVersion;
     if (!gnRenderState) {
       if (!pSmackerDecodeBuffer) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94);
@@ -331,116 +317,102 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
     }
 
     pBuffer->eMode = (char)nVersion;
-    if ((char)nVersion != 'p') {
-      if ((char)nVersion != 's') {
+    switch ((char)nVersion) {
+      case 's':
+        if (pBuffer->hSmack) {
+          return;
+        }
+
+        pBuffer->hSmack = (void*)SmackOpen(szSmacker, 0xfe000, -1);
+        if (!pBuffer->hSmack) {
+          break;
+        }
+
+        SmackToBuffer(pBuffer->hSmack, 0, 0, 0x400, 0x80, pSmackerDecodeBuffer, 0x80000000);
         return;
-      }
-      if (pBuffer->hSmack) {
+
+      case 'p': {
+        void* pFileData = nullptr;
+        DWORD dwFileSize = 0;
+        if (!Storm::Source::SFile::SFileLoadFileEx(nullptr, szSmacker, &pFileData, &dwFileSize, 0, 3, (LPOVERLAPPED)0x0) || !pFileData) {
+          break;
+        }
+
+        PALETTEENTRY aPalette[256];
+        uint8_t aPixels[60][468];
+        uint32_t nImgWidth;
+        uint32_t nImgHeight;
+        uint32_t nImgBpp;
+        const int bDecoded = Storm::Source::SBMP::SBmpDecodeImage(2, pFileData, dwFileSize, aPalette, aPixels[0], sizeof(aPixels), &nImgWidth, &nImgHeight, &nImgBpp);
+        Storm::Source::SMem::SMemFree(pFileData, ".\\Src\\d3dSmack.cpp", 0xda, 0);
+        if (!bDecoded || nImgWidth != 468 || nImgHeight != 60 || nImgBpp != 8) {
+          break;
+        }
+
+        uint16_t (*pRows)[0x200] = (uint16_t (*)[0x200])pSmackerDecodeBuffer;
+        for (int y = 0; y < 60; ++y) {
+          for (int x = 0; x < 468; ++x) {
+            const int nIndex = aPixels[y][x];
+            pRows[y][x] = ((aPalette[nIndex].peGreen & 0xf8) << 2) | ((aPalette[nIndex].peRed & 0xf8) << 7) | (aPalette[nIndex].peBlue >> 3);
+          }
+        }
+
+        if (!gnRenderState) {
+          RENDERER_D3D_PresentSmackerFrame();
+          RENDERER_D3D_ResetSmackerSurfaces();
+        }
         return;
       }
 
-      nResult = (void*)SmackOpen(szSmacker, 0xfe000, -1);
-      pBuffer->hSmack = nResult;
-      if (nResult) {
-        SmackToBuffer(nResult, 0, 0, 0x400, 0x80, pSmackerDecodeBuffer, 0x80000000);
+      default:
         return;
-      }
-    } else {
-      uint32_t bFileLoaded;
-      pVersion = 0;
-      nFileSize = 0;
-      bFileLoaded = Storm::Source::SFile::SFileLoadFileEx(nullptr, szSmacker, &pVersion, &nFileSize, 0, 3, (LPOVERLAPPED)0x0);
-      if (bFileLoaded && pVersion) {
-        nPixelCol = Storm::Source::SBMP::SBmpDecodeImage(2, pVersion, nFileSize, aPaletteRGBA, aPixelData, 0x6db0, &nImgWidth, &nImgBpp, &nImgHeight);
-        Storm::Source::SMem::SMemFree(pVersion, ".\\Src\\d3dSmack.cpp", 0xda, 0);
-        if (nPixelCol && nImgWidth == 0x1d4 && nImgBpp == 0x3c && nImgHeight == 8) {
-          pOutputPixel = aPixelData + 1;
-          pCurOutputRow = (uint16_t*)pSmackerDecodeBuffer;
-          for (nRowsRemaining = 0; nRowsRemaining < 0x3c; nRowsRemaining++) {
-            nPixelCol = 0;
-            pIndexedPixels = pCurOutputRow;
-            do {
-              nPaletteIdx = (uint32_t)pOutputPixel[nPixelCol - 1];
-              *pIndexedPixels = ((uint16_t)(aPaletteRGBA[nPaletteIdx * 4] & 0xf8) << 5 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 1] & 0xf8)) * 4 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 2] >> 3);
-              nPaletteIdx = (uint32_t)pOutputPixel[nPixelCol];
-              pIndexedPixels[1] = ((uint16_t)(aPaletteRGBA[nPaletteIdx * 4] & 0xf8) << 5 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 1] & 0xf8)) * 4 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 2] >> 3);
-              nPaletteIdx = (uint32_t)pOutputPixel[nPixelCol + 1];
-              pIndexedPixels[2] = ((uint16_t)(aPaletteRGBA[nPaletteIdx * 4] & 0xf8) << 5 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 1] & 0xf8)) * 4 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 2] >> 3);
-              nPaletteIdx = (uint32_t)pOutputPixel[nPixelCol + 2];
-              pIndexedPixels[3] = ((uint16_t)(aPaletteRGBA[nPaletteIdx * 4] & 0xf8) << 5 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 1] & 0xf8)) * 4 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 2] >> 3);
-              nPaletteIdx = (uint32_t)pOutputPixel[nPixelCol + 3];
-              pIndexedPixels[4] = ((uint16_t)(aPaletteRGBA[nPaletteIdx * 4] & 0xf8) << 5 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 1] & 0xf8)) * 4 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 2] >> 3);
-              nPaletteIdx = (uint32_t)pOutputPixel[nPixelCol + 4];
-              pIndexedPixels[5] = ((uint16_t)(aPaletteRGBA[nPaletteIdx * 4] & 0xf8) << 5 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 1] & 0xf8)) * 4 | (uint16_t)(aPaletteRGBA[nPaletteIdx * 4 + 2] >> 3);
-              nPixelCol += 6;
-              pIndexedPixels += 6;
-            } while (nPixelCol < 0x1d4);
+    }
 
-            pCurOutputRow += 0x200;
-            pOutputPixel += 0x1d4;
+    if (pBuffer->eMode == 's' && pBuffer->hSmack) {
+      SmackClose(pBuffer->hSmack);
+      pBuffer->hSmack = 0;
+    }
+}
+
+void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
+    switch (pContext->eMode) {
+      case 's': {
+        Smack* pSmackHandle = (Smack*)pContext->hSmack;
+        if (!pSmackHandle) {
+          return;
+        }
+
+        if (!SmackWait(pSmackHandle)) {
+          if (!gnGlideWindowHandle) {
+            return;
+          }
+
+          SmackDoFrame(pSmackHandle);
+          RENDERER_D3D_PresentSmackerFrame();
+          if (pSmackHandle->FrameNum == pSmackHandle->Frames) {
+            Renderer::CloseSmacker(pContext);
+          } else {
+            SmackNextFrame(pSmackHandle);
           }
 
           if (gnRenderState) {
             return;
           }
 
-          RENDERER_D3D_PresentSmackerFrame();
           RENDERER_D3D_ResetSmackerSurfaces();
-          return;
         }
+
+        if (!gnRenderState) {
+          RENDERER_D3D_BlitSmackerFrame(pContext, pSmackHandle->Width, pSmackHandle->Height);
+        }
+        break;
       }
-    }
-    if (!(pBuffer->eMode == 's' && pBuffer->hSmack)) {
-      return;
-    }
 
-    SmackClose(pBuffer->hSmack);
-    pBuffer->hSmack = 0;
-}
-
-void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
-    int nWaitStatus;
-    Smack* pSmackHandle;
-    switch (pContext->eMode) {
       case 'p':
-        {
-          if (!gnRenderState) {
-            RENDERER_D3D_BlitSmackerFrame(0x1d4, pContext, 0x3c);
-            return;
-          }
-
-          break;
+        if (!gnRenderState) {
+          RENDERER_D3D_BlitSmackerFrame(pContext, 468, 60);
         }
-      case 's':
-        {
-          pSmackHandle = (Smack*)pContext->hSmack;
-          if (pSmackHandle) {
-            nWaitStatus = SmackWait(pSmackHandle);
-            if (!nWaitStatus) {
-              if (!gnGlideWindowHandle) {
-                return;
-              }
-
-              SmackDoFrame(pSmackHandle);
-              RENDERER_D3D_PresentSmackerFrame();
-              if (pSmackHandle->FrameNum == pSmackHandle->Frames) {
-                Renderer::CloseSmacker(pContext);
-              } else {
-                SmackNextFrame(pSmackHandle);
-              }
-              if (gnRenderState) {
-                return;
-              }
-
-              RENDERER_D3D_ResetSmackerSurfaces();
-            }
-            if (!gnRenderState) {
-              RENDERER_D3D_BlitSmackerFrame(pSmackHandle->Width, pContext, pSmackHandle->Height);
-            }
-          }
-
-          break;
-        }
+        break;
     }
 }
 

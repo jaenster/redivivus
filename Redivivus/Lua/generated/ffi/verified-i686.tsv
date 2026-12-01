@@ -1703,6 +1703,7 @@ C	UIWidget	0	struct
 C	UIWidgetBase	0	struct
 C	UIWidgetVtable	0	struct
 C	UI_ShowGoldTransactionDialog_Slotm14	0	union
+C	UnicodeChar	0	struct
 C	UpdateGatewaysFromIni_Slotm1c	0	union
 C	ZlibHuffCode	0	struct
 C	_Unwind_Exception	0	struct
@@ -2982,11 +2983,11 @@ V	FPO_DATA_WORD	87c1985dc7efa757	ok
 V	FogCritSectLockStrc	945c1ee3dd4adaea	ok
 V	GFXUTIL_BuildCofParams_Slotmc	8c69fe2f3599e462	ok
 V	GlFloorCacheNodeStrc	d5947c38da00cdac	ok
-V	GlFloorCacheStrc	8a4e09d13085239c	ok
+V	GlFloorCacheStrc	070cf56c688e3ca7	ok
 V	GlSubtileCacheNodeStrc	659f5acb6c7819c2	ok
-V	GlSubtileCacheStrc	c7b227d19b4b9715	ok
+V	GlSubtileCacheStrc	526167bfa796d3bf	ok
 V	GlTextureCacheNodeStrc	1c09680d3611640a	ok
-V	GlTextureCacheStrc	9e85e48b68639e47	ok
+V	GlTextureCacheStrc	4eeb19106c540e72	ok
 V	GlideTexInfoStrc	ab54a92d81c5bc86	ok
 V	GrLfbInfo_t	c6428595198e505e	ok
 V	GrTexInfo	4aea2851d4d2ebf7	ok
@@ -3110,6 +3111,7 @@ V	UIWidget	eddf84f4a648d6fe	ok
 V	UIWidgetBase	c72b22f087f19e07	ok
 V	UIWidgetVtable	5c57ffa4758e836e	ok
 V	UI_ShowGoldTransactionDialog_Slotm14	207047b30f9865b2	ok
+V	UnicodeChar	5f30c965cc3f6f36	ok
 V	UpdateGatewaysFromIni_Slotm1c	eeb721ad3847828d	ok
 V	ZlibHuffCode	123f73bae7ee616e	ok
 V	_Unwind_Exception	a04882e714b9e4a8	ok

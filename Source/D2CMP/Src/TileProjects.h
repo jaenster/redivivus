@@ -47,16 +47,6 @@ struct D2TileProjectStrc {
 };
 
 #endif // D2_DEFINED_D2TileProjectStrc
-// =============================================================================
-// Global data (co-located with struct definitions)
-// =============================================================================
-
-namespace D2CMP::SRC::TileProjects {
-
-extern struct D2TileProjectStrc * gpTileProjectListHead;
-
-} // namespace D2CMP::SRC::TileProjects
-
 namespace D2CMP::SRC::TileProjects {
 
 // Function declarations

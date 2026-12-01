@@ -1015,127 +1015,97 @@ static void __stdcall SPRITECACHE_EvictOldest(int32_t bPriority, D2GfxMemoryStrc
     return;
 }
 
-static D2SpriteCacheEntryStrc * __fastcall SPRITECACHE_AddToLRU(D2GfxMemoryStrc * pGfxMemory, int32_t bPriority) {
-    D2SpriteCacheEntryStrc* nLruHead;
-    D2SpriteCacheEntryStrc** pNextPtr;
-    D2SpriteCacheEntryStrc* nNext;
+static inline D2SpriteCacheEntryStrc * __fastcall SPRITECACHE_AddToLRU(D2GfxMemoryStrc * pGfxMemory, int32_t bPriority) {
+    D2SpriteCacheEntryStrc* pEntry;
     if (bPriority) {
-      nLruHead = pGfxMemory->pPriorityLruHead;
-      if (nLruHead && !(nLruHead->dwFlags & 2)) {
-        nNext = nLruHead->pNext;
-        pNextPtr = &nLruHead->pNext;
-        pGfxMemory->pPriorityLruHead = nNext;
-        if (!nNext) {
-          pGfxMemory->pPriorityLruTail = 0;
-          *pNextPtr = 0;
-          nLruHead->pPrev = 0;
-          return nLruHead;
-        }
+      if (!pGfxMemory->pPriorityLruHead) {
+        return 0;
+      }
 
-        done:
-        nNext->pPrev = 0;
-        *pNextPtr = 0;
-        nLruHead->pPrev = 0;
-        return nLruHead;
+      pEntry = pGfxMemory->pPriorityLruHead;
+      if (pEntry->dwFlags & 2) {
+        return 0;
+      }
+
+      pGfxMemory->pPriorityLruHead = pGfxMemory->pPriorityLruHead->pNext;
+      if (pGfxMemory->pPriorityLruHead) {
+        pGfxMemory->pPriorityLruHead->pPrev = 0;
+      } else {
+        pGfxMemory->pPriorityLruTail = 0;
       }
     } else {
-      nLruHead = pGfxMemory->pLruHead;
-      if (nLruHead && !(nLruHead->dwFlags & 2)) {
-        nNext = nLruHead->pNext;
-        pNextPtr = &nLruHead->pNext;
-        pGfxMemory->pLruHead = nNext;
-        if (!nNext) {
-          pGfxMemory->pLruTail = 0;
-          *pNextPtr = 0;
-          nLruHead->pPrev = 0;
-          return nLruHead;
-        }
+      if (!pGfxMemory->pLruHead) {
+        return 0;
+      }
 
-        goto done;
+      pEntry = pGfxMemory->pLruHead;
+      if (pEntry->dwFlags & 2) {
+        return 0;
+      }
+
+      pGfxMemory->pLruHead = pGfxMemory->pLruHead->pNext;
+      if (pGfxMemory->pLruHead) {
+        pGfxMemory->pLruHead->pPrev = 0;
+      } else {
+        pGfxMemory->pLruTail = 0;
       }
     }
 
-    return nullptr;
+    pEntry->pNext = 0;
+    pEntry->pPrev = 0;
+    return pEntry;
 }
 
 static void SPRITECACHE_RemoveFromLRU(D2GfxMemoryStrc * pGfxMemory, D2SpriteCacheEntryStrc * pEntry) {
-    D2SpriteCacheEntryStrc* nCurEntry;
-    D2SpriteCacheEntryStrc* nNextEntry;
     if (!pEntry) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xafc);
       exit(-1);
     }
+
     if (pEntry->dwFlags & 1) {
-      nCurEntry = pGfxMemory->pPriorityLruHead;
-      if (!nCurEntry) {
+      if (!pGfxMemory->pPriorityLruHead) {
         return;
       }
-      if (pEntry == nCurEntry) {
-        if (nCurEntry->dwFlags & 2) {
-          return;
-        }
 
-        nNextEntry = nCurEntry->pNext;
-        pGfxMemory->pPriorityLruHead = nNextEntry;
-        if (nNextEntry) {
-          nNextEntry->pPrev = 0;
-          nCurEntry->pNext = 0;
-          nCurEntry->pPrev = 0;
-          return;
-        }
-
-        pGfxMemory->pPriorityLruTail = 0;
-        nCurEntry->pNext = 0;
-        nCurEntry->pPrev = 0;
+      if (pEntry == pGfxMemory->pPriorityLruHead) {
+        SPRITECACHE_AddToLRU(pGfxMemory, 1);
         return;
       }
+
       if (pEntry == pGfxMemory->pPriorityLruTail) {
-        nCurEntry = pGfxMemory->pPriorityLruTail->pPrev;
-        pGfxMemory->pPriorityLruTail = nCurEntry;
-        nCurEntry->pNext = 0;
-        pEntry->pNext = 0;
-        pEntry->pPrev = 0;
-        return;
+        pGfxMemory->pPriorityLruTail = pGfxMemory->pPriorityLruTail->pPrev;
+        pGfxMemory->pPriorityLruTail->pNext = 0;
+      } else {
+        if (!pEntry->pPrev && !pEntry->pNext) {
+          return;
+        }
+
+        pEntry->pPrev->pNext = pEntry->pNext;
+        pEntry->pNext->pPrev = pEntry->pPrev;
       }
     } else {
-      nCurEntry = pGfxMemory->pLruHead;
-      if (!nCurEntry) {
+      if (!pGfxMemory->pLruHead) {
         return;
       }
-      if (pEntry == nCurEntry) {
-        if (nCurEntry->dwFlags & 2) {
-          return;
-        }
 
-        nNextEntry = nCurEntry->pNext;
-        pGfxMemory->pLruHead = nNextEntry;
-        if (nNextEntry) {
-          nNextEntry->pPrev = 0;
-          nCurEntry->pNext = 0;
-          nCurEntry->pPrev = 0;
-          return;
-        }
-
-        pGfxMemory->pLruTail = 0;
-        nCurEntry->pNext = 0;
-        nCurEntry->pPrev = 0;
+      if (pEntry == pGfxMemory->pLruHead) {
+        SPRITECACHE_AddToLRU(pGfxMemory, 0);
         return;
       }
+
       if (pEntry == pGfxMemory->pLruTail) {
-        nCurEntry = pGfxMemory->pLruTail->pPrev;
-        pGfxMemory->pLruTail = nCurEntry;
-        nCurEntry->pNext = 0;
-        pEntry->pNext = 0;
-        pEntry->pPrev = 0;
-        return;
+        pGfxMemory->pLruTail = pGfxMemory->pLruTail->pPrev;
+        pGfxMemory->pLruTail->pNext = 0;
+      } else {
+        if (!pEntry->pPrev && !pEntry->pNext) {
+          return;
+        }
+
+        pEntry->pPrev->pNext = pEntry->pNext;
+        pEntry->pNext->pPrev = pEntry->pPrev;
       }
     }
-    if (!(pEntry->pPrev || pEntry->pNext)) {
-      return;
-    }
 
-    pEntry->pPrev->pNext = pEntry->pNext;
-    pEntry->pNext->pPrev = pEntry->pPrev;
     pEntry->pNext = 0;
     pEntry->pPrev = 0;
 }
@@ -1267,71 +1237,58 @@ D2SpriteCacheEntryStrc * __fastcall SPRITECACHE_EvictEntry(D2GfxMemoryStrc * pGf
     if (!pGfxMemory->nCounter) {
       return nullptr;
     }
+
     if (!pCandidate) {
-      D2SpriteCacheEntryStrc* pDVar1;
       if (!pGfxMemory->pPriorityLruHead) {
-        pCandidate = pGfxMemory->pLruHead;
-        if (!pCandidate) {
-          return nullptr;
-        }
-        if (pCandidate->dwFlags & 2) {
-          return nullptr;
-        }
-
-        pDVar1 = pCandidate->pNext;
-        pGfxMemory->pLruHead = pDVar1;
-        if (pDVar1) {
-          pDVar1->pPrev = 0;
-          pCandidate->pNext = 0;
-          pCandidate->pPrev = 0;
-        } else {
-          pGfxMemory->pLruTail = 0;
-          pCandidate->pNext = 0;
-          pCandidate->pPrev = 0;
-        }
-      } else {
-        if (pGfxMemory->pLruHead) {
-          if (bPreferOld) {
-            bPreferOld = (uint32_t)(pGfxMemory->pPriorityLruHead->dwLastAccess < pGfxMemory->pLruHead->dwLastAccess);
-          } else {
-            bPreferOld = 0;
-          }
-        }
-
+        pCandidate = SPRITECACHE_AddToLRU(pGfxMemory, 0);
+      } else if (!pGfxMemory->pLruHead) {
         pCandidate = SPRITECACHE_AddToLRU(pGfxMemory, bPreferOld);
+      } else if (bPreferOld) {
+        pCandidate = SPRITECACHE_AddToLRU(pGfxMemory, pGfxMemory->pPriorityLruHead->dwLastAccess < pGfxMemory->pLruHead->dwLastAccess);
+      } else {
+        pCandidate = SPRITECACHE_AddToLRU(pGfxMemory, 0);
       }
-      if (pCandidate && !(pCandidate->dwFlags & 2)) {
-        release_entry:
-        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pGfxMemory->lpCriticalSection);
-        pGfxMemory->nUsedMemory -= pCandidate->nSize;
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pGfxMemory->lpCriticalSection);
-        if (pCandidate->pOwner) {
-          pGfxMemory->pfnReleaseEntry(pCandidate->pOwner);
-          pCandidate->pOwner = 0;
-        }
-        if (pCandidate->pData) {
-          D2_FREE_POOL_AT(pGfxMemory->pMemory, pCandidate->pData, ".\\SRC\\SpriteCache.cpp", 0x9e8);
-          pCandidate->pData = 0;
-        }
-        if (!pGfxMemory->pFreeTail) {
-          pGfxMemory->nCounter--;
-          pGfxMemory->pFreeHead = pCandidate;
-          pGfxMemory->pFreeTail = pCandidate;
-          return pCandidate;
-        }
 
-        pGfxMemory->pFreeTail->pNext = pCandidate;
-        pCandidate->pPrev = pGfxMemory->pFreeTail;
-        pGfxMemory->nCounter--;
-        pGfxMemory->pFreeTail = pCandidate;
-        return pCandidate;
+      if (!pCandidate) {
+        return nullptr;
       }
-    } else if (!(pCandidate->dwFlags & 2)) {
+
+      if (pCandidate->dwFlags & 2) {
+        return nullptr;
+      }
+    } else {
+      if (pCandidate->dwFlags & 2) {
+        return nullptr;
+      }
+
       SPRITECACHE_RemoveFromLRU(pGfxMemory, pCandidate);
-      goto release_entry;
     }
 
-    return nullptr;
+    EnterCriticalSection(&pGfxMemory->lpCriticalSection);
+    pGfxMemory->nUsedMemory -= pCandidate->nSize;
+    LeaveCriticalSection(&pGfxMemory->lpCriticalSection);
+    if (pCandidate->pOwner) {
+      pGfxMemory->pfnReleaseEntry(pCandidate->pOwner);
+      pCandidate->pOwner = 0;
+    }
+
+    if (pCandidate->pData) {
+      D2_FREE_POOL_AT(pGfxMemory->pMemory, pCandidate->pData, ".\\SRC\\SpriteCache.cpp", 0x9e8);
+      pCandidate->pData = 0;
+    }
+
+    if (!pGfxMemory->pFreeTail) {
+      pGfxMemory->nCounter--;
+      pGfxMemory->pFreeHead = pCandidate;
+      pGfxMemory->pFreeTail = pCandidate;
+    } else {
+      pGfxMemory->pFreeTail->pNext = pCandidate;
+      pCandidate->pPrev = pGfxMemory->pFreeTail;
+      pGfxMemory->nCounter--;
+      pGfxMemory->pFreeTail = pCandidate;
+    }
+
+    return pCandidate;
 }
 
 void __fastcall SPRITECACHE_AllocateMemory(D2GfxMemoryStrc * pCache, D2SpriteCacheEntryStrc * pEntry) {
@@ -1946,44 +1903,46 @@ static uint32_t __stdcall SPRITECACHE_LoadDCCAndCache(D2CelFileCacheEntryStrc * 
 }
 
 static BOOL __stdcall SPRITECACHE_LoadCelAndCache(D2CelFileCacheEntryStrc * pCelEntry, int32_t nFrameGroupIndex, int32_t nFrameStep, char * szText, D2GfxDataStrc * pGfxData) {
-    D2SpriteCacheEntryStrc* ppCacheEntry = (D2SpriteCacheEntryStrc*)SPRITECACHE_AllocEntry2(&D2GfxMemoryStrc_0089db60, sizeof(D2CelCacheBlockStrc), nullptr, 1);
-    if (ppCacheEntry) {
-      D2CelCacheBlockStrc* pCacheBlock = (D2CelCacheBlockStrc*)ppCacheEntry->pData;
+    D2SpriteCacheEntryStrc* pCacheEntry = (D2SpriteCacheEntryStrc*)SPRITECACHE_AllocEntry2(&D2GfxMemoryStrc_0089db60, sizeof(D2CelCacheBlockStrc), nullptr, 1);
+    if (pCacheEntry) {
+      D2CelCacheBlockStrc* pCacheBlock = (D2CelCacheBlockStrc*)pCacheEntry->pData;
       memset(pCacheBlock, 0, sizeof(*pCacheBlock));
       pCacheBlock->nUnitToken = pGfxData->nUnitToken;
       pCacheBlock->nModeToken = pGfxData->nModeToken;
       pCacheBlock->nCompositToken = pGfxData->nCompositToken;
       pCacheBlock->nArmorToken = pGfxData->nArmorToken;
       pCacheBlock->nWeaponClass = pGfxData->nWeaponClass;
-      pCacheBlock->tDecode.pCacheEntry = ppCacheEntry;
+      pCacheBlock->tDecode.pCacheEntry = pCacheEntry;
+      uint32_t nLoadSize = 0;
       if (!(pCelEntry->dwCacheFlags & 1)) {
-        uint32_t nLoadResult;
         pCacheBlock->nClassId = pGfxData->nClassId;
         pCacheBlock->nMode = pGfxData->nMode;
-        nLoadResult = SPRITECACHE_LoadFromArchive(pGfxData, nFrameStep, pCacheBlock, pCelEntry, nFrameGroupIndex, szText);
-        if (nLoadResult == -1) {
-          SPRITECACHE_EvictEntry(&D2GfxMemoryStrc_0089db60, ppCacheEntry, 1);
+        nLoadSize = SPRITECACHE_LoadFromArchive(pGfxData, nFrameStep, pCacheBlock, pCelEntry, nFrameGroupIndex, szText);
+        if (nLoadSize != -1) {
+          SPRITECACHE_FreeMemory(&D2GfxMemoryStrc_0089db60, pCacheEntry, nLoadSize, 1);
+        }
+      }
+
+      if (nLoadSize != -1) {
+        D2GfxHashEntryStrc* pGfxHashEntry = GfxHash::GFX_AllocCacheEntry(D2GfxMemoryStrc_0089db60.pMemory, &gaGfxHashTable, (D2CelCacheBlockStrc*)pCacheEntry->pData, pGfxData, pCelEntry);
+        if (!pGfxHashEntry) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x630);
+          exit(-1);
+        }
+
+        pCacheEntry->pOwner = pGfxHashEntry;
+        pGfxHashEntry->pSpriteCacheEntry = pCacheEntry;
+        if (pCelEntry->dwCacheFlags & 1) {
+          pCacheBlock->tDecode.nFlags |= 1;
           return 0;
         }
 
-        SPRITECACHE_FreeMemory(&D2GfxMemoryStrc_0089db60, ppCacheEntry, nLoadResult, 1);
+        pCacheBlock->tDecode.nFlags |= 2;
+        return 1;
       }
 
-      D2GfxHashEntryStrc* pGfxHashEntry = GfxHash::GFX_AllocCacheEntry(D2GfxMemoryStrc_0089db60.pMemory, &gaGfxHashTable, (D2CelCacheBlockStrc*)ppCacheEntry->pData, pGfxData, pCelEntry);
-      if (!pGfxHashEntry) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x630);
-        exit(-1);
-      }
-
-      ppCacheEntry->pOwner = pGfxHashEntry;
-      pGfxHashEntry->pSpriteCacheEntry = ppCacheEntry;
-      if (pCelEntry->dwCacheFlags & 1) {
-        pCacheBlock->tDecode.nFlags |= 1;
-        return 0;
-      }
-
-      pCacheBlock->tDecode.nFlags |= 2;
-      return 1;
+      SPRITECACHE_EvictEntry(&D2GfxMemoryStrc_0089db60, pCacheEntry, 1);
+      return 0;
     }
 
     return 0;

@@ -793,7 +793,6 @@ static __time32_t __stdcall LAUNCHER_GetTime32(__time32_t * pTime) {
 
 // 1.14d mac: 002cb3dd
 void __fastcall LAUNCHER_InitNewCharacterSaveFile(char * szCharacterName, BYTE nCharacterClass, uint8_t * pAppearanceBuffer, uint16_t wStatusFlags) {
-    uint8_t* pbWritePtr;
     memset(&SAVEFILE, 0, sizeof(SAVEFILE));
     SAVEFILE.dwHeader = 0xaa55aa55;
     SAVEFILE.dwFileVersion = 0x60;
@@ -811,7 +810,7 @@ void __fastcall LAUNCHER_InitNewCharacterSaveFile(char * szCharacterName, BYTE n
     }
 
     Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pAppearanceBuffer, 0xe);
-    pbWritePtr = pAppearanceBuffer + 2;
+    uint8_t* pbWritePtr = pAppearanceBuffer + 2;
     memcpy(SAVEFILE.pAppearance1, gaNewCharDefaultAppearance, sizeof(SAVEFILE.pAppearance1));
     for (int i = 0; i < 0xb; i++) {
       *pbWritePtr++ = gaNewCharDefaultAppearance[i];
@@ -820,18 +819,15 @@ void __fastcall LAUNCHER_InitNewCharacterSaveFile(char * szCharacterName, BYTE n
     memset(SAVEFILE.pAppearance2, 0xff, sizeof(SAVEFILE.pAppearance2));
     memset(pbWritePtr, 0xff, 0xb);
     pbWritePtr += 0xb;
-    *pbWritePtr = 1;
-    pbWritePtr++;
-    Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pbWritePtr, SAVEFILE.dwCharacterStatus & 0xffff);
+    uint32_t nSavedStatus = (uint16_t)SAVEFILE.dwCharacterStatus;
+    *pbWritePtr++ = 1;
+    Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pbWritePtr, nSavedStatus);
     pbWritePtr += 2;
     Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pbWritePtr, 0);
     pbWritePtr += 2;
-    *pbWritePtr = 0xff;
-    pbWritePtr++;
-    *pbWritePtr = 0xff;
-    pbWritePtr++;
-    *pbWritePtr = 0xff;
-    pbWritePtr++;
+    *pbWritePtr++ = 0xff;
+    *pbWritePtr++ = 0xff;
+    *pbWritePtr++ = 0xff;
     *pbWritePtr = 0;
 }
 
