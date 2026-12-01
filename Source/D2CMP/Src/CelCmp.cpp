@@ -2573,8 +2573,7 @@ void __stdcall CELCMP_FreeCachedCelFrame(uint32_t dwHashVal) {
     }
 
     pHashEntry->m_frames.Clear();
-    gCelCmpCacheHandler.Unlink(pHashEntry);
-    gCelCmpCacheHandler.InternalDelete(pHashEntry);
+    gCelCmpCacheHandler.Delete(pHashEntry);
     if (!bLockAcquired) {
       return;
     }

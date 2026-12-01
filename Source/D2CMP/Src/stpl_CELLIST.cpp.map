@@ -858,32 +858,6 @@
       ]
     },
     {
-      "name": "Delete",
-      "address": "006027e0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006027e0"
-        }
-      ],
-      "namespace": "TSExportTableSimple<CELLIST, HCELLIST__*, 0>",
-      "calledFunctions": [
-        "Delete",
-        "Unlink"
-      ],
-      "usedTypes": [
-        "CELLIST",
-        "TSExportTableSimple<CELLIST, HCELLIST__*, 0>"
-      ],
-      "dh": "1f95531c",
-      "paramStorage": [
-        [
-          "pNode",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "InternalClear",
       "address": "00602800",
       "lines": [
