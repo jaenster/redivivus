@@ -118,6 +118,11 @@ typedef BOOL (__stdcall *ROOMCALLBACKFN)(D2RoomStrc * pRoom, void * pArgs);
 
 static pfnRoomExActivationHandler gaRoomExActivationHandlers[4] = { &D2Common::DUNGEON::Dungeon::DUNGEON_ActivationHandler0_SetRoomExPriority0, &D2Common::DUNGEON::Dungeon::DRLGROOMEX_ActivateRoomEx, &D2Common::DUNGEON::Dungeon::DRLGROOMEX_DemoteIfReady, &D2Common::DUNGEON::Dungeon::DRLGROOMEX_InitTileDataAndPresets }; D2_STATIC_GUARD(gaRoomExActivationHandlers, "gaRoomExActivationHandlers");
 static pfnRoomExDeactivationHandler gaRoomExDeactivationHandlers[4] = { &D2Common::DUNGEON::Dungeon::DRLGROOMEX_RecalcPriority_Case4, &D2Common::DUNGEON::Dungeon::DRLGROOMEX_RecalcPriority_Case5, &D2Common::DUNGEON::Dungeon::DRLGROOMEX_RecalcPriority_Case6, &D2Common::DUNGEON::Dungeon::ClearRoomExIfFlag0x01 }; D2_STATIC_GUARD(gaRoomExDeactivationHandlers, "gaRoomExDeactivationHandlers");
+// Room allocation counters, client and server, copied from the DRLG each update (DRLGROOM_GetActMiscCacheInfo reads them).
+static int gnStatsClientAllocatedRooms;
+static int gnStatsClientFreedRooms;
+static int gnStatsFreedRooms;
+static int gnStatsAllocatedRooms;
 
 
 
@@ -219,89 +224,47 @@ void __fastcall DRLGROOMEX_InitTileDataAndPresets(D2RoomExStrc * pRoomEx) {
     DRLGROOMEX_MoveToActivationList(pRoomEx, 3);
 }
 
+static inline BOOL DRLGROOMEX_HasActivationRefInline(D2RoomExStrc * pRoomEx, int nPriority) {
+    for (int i = 0; i <= nPriority; ++i) {
+      if (pRoomEx->awRoomsInList[i]) {
+        return TRUE;
+      }
+    }
+
+    return FALSE;
+}
+
+static inline void DRLGROOMEX_AddActivationRefInline(D2RoomExStrc * pRoomEx, int nPriority) {
+    if (pRoomEx->fRoomStatus >= nPriority && !DRLGROOMEX_HasActivationRefInline(pRoomEx, nPriority)) {
+      (*gaRoomExActivationHandlers[nPriority])(pRoomEx);
+    }
+
+    ++pRoomEx->awRoomsInList[nPriority];
+}
+
 // Recursively activates nearby RoomEx neighbours up to depth 3. For each adjacent room within pRoomEx->ppDrlgRoomsExNear[], calls DRLGROOMEX_InitNearRoomsAndVisTiles if not yet populated, increments the room's reference count at the current priority level, and dispatches gaRoomExActivationHandlers[priority] when the room's fRoomStatus meets the recursion priority threshold.
 void __fastcall InitNearRooms(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx, uint8_t nRecursion) {
-    D2RoomExStrc* pDVar1;
-    int nRefSlotIdx;
-    uint16_t* pnRefCount;
-    uint32_t nDepth;
     if (!pRoomEx->nDrlgRoomsExNearCount) {
       Drlg::DrlgRoom::DRLGROOMEX_InitNearRoomsAndVisTiles(pMemory, pRoomEx);
     }
 
-    int nNearIndex;
-    nNearIndex = 0;
     if (nRecursion < 3) {
-      if (pRoomEx->nDrlgRoomsExNearCount > 0) {
-        nDepth = (uint32_t)nRecursion;
-        do {
-          pDVar1 = pRoomEx->ppDrlgRoomsExNear[nNearIndex];
-          InitNearRooms(pMemory, pDVar1, nRecursion + '\x01');
-          if (pDVar1->fRoomStatus >= (int32_t)nDepth) {
-            nRefSlotIdx = 0;
-            pnRefCount = pDVar1->awRoomsInList;
-            do {
-              if (*pnRefCount) {
-                goto count_reference;
-              }
-
-              nRefSlotIdx++;
-              pnRefCount++;
-            } while (nRefSlotIdx <= (int)nDepth);
-
-            (*gaRoomExActivationHandlers[nDepth])(pDVar1);
-          }
-
-          count_reference:
-          pDVar1->awRoomsInList[nDepth]++;
-          nNearIndex++;
-          if (nNearIndex >= pRoomEx->nDrlgRoomsExNearCount) {
-            return;
-          }
-        } while (true);
+      for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
+        D2RoomExStrc* pNearRoomEx = pRoomEx->ppDrlgRoomsExNear[i];
+        InitNearRooms(pMemory, pNearRoomEx, nRecursion + 1);
+        DRLGROOMEX_AddActivationRefInline(pNearRoomEx, nRecursion);
       }
-    } else if (pRoomEx->nDrlgRoomsExNearCount > 0) {
-      nDepth = (uint32_t)nRecursion;
-      do {
-        pDVar1 = pRoomEx->ppDrlgRoomsExNear[nNearIndex];
-        if (pDVar1->fRoomStatus >= (int32_t)nDepth) {
-          nRefSlotIdx = 0;
-          pnRefCount = pDVar1->awRoomsInList;
-          do {
-            if (*pnRefCount) {
-              goto count_reference_no_recurse;
-            }
-
-            nRefSlotIdx++;
-            pnRefCount++;
-          } while (nRefSlotIdx <= (int)nDepth);
-
-          (*gaRoomExActivationHandlers[nDepth])(pDVar1);
-        }
-
-        count_reference_no_recurse:
-        pDVar1->awRoomsInList[nDepth]++;
-        nNearIndex++;
-      } while (nNearIndex < pRoomEx->nDrlgRoomsExNearCount);
+    } else {
+      for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
+        DRLGROOMEX_AddActivationRefInline(pRoomEx->ppDrlgRoomsExNear[i], nRecursion);
+      }
     }
 }
 
 // Initializes room data for the given room extension at the specified recursion depth. Allocates near rooms and populates tile data via preset/outdoor/maze handlers.
 static void AddRoomDataActual(D2RoomExStrc * pRoomEx, uint8_t nInitDepth) {
     InitNearRooms(pRoomEx->pLevel->pDrlg->pMemoryPool, pRoomEx, nInitDepth + 1);
-    int nDepth = (int)nInitDepth;
-    if (pRoomEx->fRoomStatus >= nDepth) {
-      for (int i = 0; i <= nDepth; i++) {
-        if (pRoomEx->awRoomsInList[i]) {
-          goto count_reference;
-        }
-      }
-
-      (*gaRoomExActivationHandlers[nDepth])(pRoomEx);
-    }
-
-    count_reference:
-    pRoomEx->awRoomsInList[nDepth]++;
+    DRLGROOMEX_AddActivationRefInline(pRoomEx, nInitDepth);
 }
 
 // Recalculates which activation priority list a RoomEx belongs to. Scans priorities 0-3 looking for the first one with a non-zero ref count, and moves the RoomEx to that list.
@@ -489,72 +452,83 @@ D2RoomStrc * __fastcall DRLGROOMEX_GetCurrentSubA0(D2DrlgStrc * pDrlg) {
     return (D2RoomStrc*)pRoomEx;
 }
 
-// Gets the ActMiscSubA0 for a specific RoomEx within its Drlg context. Checks the RoomEx's field_0x44 priority and linked list position to determine the correct SubA0 entry. Returns NULL if at sentinel.
-D2RoomStrc * __fastcall DRLGROOMEX_GetSubA0ForRoom(D2DrlgStrc * pDrlg, D2RoomExStrc * pRoomEx) {
-    D2RoomExStrc* pStatusNext = pRoomEx->pStatusNext;
-    if ((pRoomEx->fRoomStatus != '\0' || pStatusNext != pDrlg->aSubA0 || (pStatusNext = pDrlg->aSubA0[1].pStatusNext , pStatusNext != pDrlg->aSubA0 + 1)) && pStatusNext) {
-      return pStatusNext->pRoom;
+static inline D2RoomExStrc * DRLGACTMISC_GetFirstInStatusListInline(D2DrlgStrc * pDrlg, uint8_t nStatus) {
+    if (pDrlg->aSubA0[nStatus].pStatusNext != &pDrlg->aSubA0[nStatus]) {
+      return pDrlg->aSubA0[nStatus].pStatusNext;
     }
 
     return nullptr;
 }
 
+static inline BOOL DRLGROOMEX_HasStatusInline(D2RoomExStrc * pRoomEx, uint8_t nStatus) {
+    if (pRoomEx->fRoomStatus == nStatus) {
+      return TRUE;
+    }
+
+    return FALSE;
+}
+
+static inline BOOL DRLGACTMISC_IsStatusListHeadInline(D2DrlgStrc * pDrlg, D2RoomExStrc * pRoomEx, uint8_t nStatus) {
+    return pRoomEx == &pDrlg->aSubA0[nStatus];
+}
+
+// Gets the ActMiscSubA0 for a specific RoomEx within its Drlg context. Checks the RoomEx's field_0x44 priority and linked list position to determine the correct SubA0 entry. Returns NULL if at sentinel.
+D2RoomStrc * __fastcall DRLGROOMEX_GetSubA0ForRoom(D2DrlgStrc * pDrlg, D2RoomExStrc * pRoomEx) {
+    uint8_t nStatus = pRoomEx->fRoomStatus;
+    D2RoomExStrc* pStatusNext = pRoomEx->pStatusNext;
+    if (DRLGROOMEX_HasStatusInline(pRoomEx, 0) && DRLGACTMISC_IsStatusListHeadInline(pDrlg, pStatusNext, nStatus)) {
+      pStatusNext = DRLGACTMISC_GetFirstInStatusListInline(pDrlg, 1);
+    }
+
+    return pStatusNext ? pStatusNext->pRoom : nullptr;
+}
+
 // Reads cached DrlgActMisc state from the static data table (sgtDataTable). Outputs field_0x8 and field_0x468 values for both client-side (A) and server-side (B) actmisc instances.
 void __fastcall DRLGROOM_GetActMiscCacheInfo(int32_t * pnCacheA, int32_t * pnCacheB, int32_t * pnCacheC, int32_t * pnCacheD) {
-    *pnCacheA = DATATBLS::MonsterTbls::sgtDataTable.nRoomDataGenerationB;
-    *pnCacheB = DATATBLS::MonsterTbls::sgtDataTable.nRoomDataFreeGenerationB;
-    *pnCacheC = DATATBLS::MonsterTbls::sgtDataTable.nRoomDataGenerationA;
-    *pnCacheD = DATATBLS::MonsterTbls::sgtDataTable.nRoomDataFreeGenerationA;
+    *pnCacheA = gnStatsClientAllocatedRooms;
+    *pnCacheB = gnStatsClientFreedRooms;
+    *pnCacheC = gnStatsAllocatedRooms;
+    *pnCacheD = gnStatsFreedRooms;
 }
 
 // Client-side RoomEx activation loop. Called each frame from ClientSideGameLoop. Caches actmisc state, then iterates RoomEx linked list activating rooms that need initialization (no pRoom, not flagged 0x100000). Throttled by a countdown timer and activation counter field_0x98.
 // 1.14d mac: 0014be58
 void __stdcall DRLGROOMEX_UpdateClientRoomExActivation(D2DrlgStrc * pDrlg) {
-    uint8_t* pCountdown;
-    D2RoomExStrc* pIteratorStart;
-    BOOL bIsClientSide = Drlg::DRLGACTMISC_CheckFlag0x1(pDrlg);
-    if (bIsClientSide) {
-      DATATBLS::MonsterTbls::sgtDataTable.nRoomDataGenerationB = pDrlg->nRoomDataGeneration;
-      DATATBLS::MonsterTbls::sgtDataTable.nRoomDataFreeGenerationB = pDrlg->nRoomDataFreeGeneration;
+    if (Drlg::DRLGACTMISC_CheckFlag0x1(pDrlg)) {
+      gnStatsClientAllocatedRooms = pDrlg->nRoomDataGeneration;
+      gnStatsClientFreedRooms = pDrlg->nRoomDataFreeGeneration;
     } else {
-      DATATBLS::MonsterTbls::sgtDataTable.nRoomDataGenerationA = pDrlg->nRoomDataGeneration;
-      DATATBLS::MonsterTbls::sgtDataTable.nRoomDataFreeGenerationA = pDrlg->nRoomDataFreeGeneration;
+      gnStatsAllocatedRooms = pDrlg->nRoomDataGeneration;
+      gnStatsFreedRooms = pDrlg->nRoomDataFreeGeneration;
     }
+
     if (pDrlg->nRoomInitBatchCount > 1) {
       pDrlg->nRoomInitBatchCount = 0;
       return;
     }
 
-    D2RoomExStrc* pRoomEx;
-    pCountdown = &pDrlg->nActivationCountdown;
-    (*pCountdown)--;
-    if (*pCountdown) {
-      return;
-    }
-
-    bIsClientSide = Drlg::DRLGACTMISC_CheckFlag0x1(pDrlg);
-    pDrlg->nActivationCountdown = bIsClientSide ? 0x5 : 0x7;
-    if (!pDrlg->pActivationIterator || pDrlg->pActivationIterator->fRoomStatus != '\x02') {
-      pDrlg->pActivationIterator = pDrlg->aSubA0[2].pStatusNext;
-    }
-
-    pIteratorStart = pDrlg->pActivationIterator;
-    pRoomEx = pIteratorStart;
-    if (!pIteratorStart) {
-      return;
-    }
-
-    do {
-      if (!(pRoomEx->eRoomExFlags & 0x100000U) && pRoomEx != pDrlg->aSubA0 + 2 && !pRoomEx->pRoom) {
-        DRLGROOMEX_InitRoomExData(pDrlg->pMemoryPool, pRoomEx);
+    --pDrlg->nActivationCountdown;
+    if (!pDrlg->nActivationCountdown) {
+      pDrlg->nActivationCountdown = Drlg::DRLGACTMISC_CheckFlag0x1(pDrlg) == 0 ? 7 : 5;
+      if (!pDrlg->pActivationIterator || pDrlg->pActivationIterator->fRoomStatus != 2) {
+        pDrlg->pActivationIterator = pDrlg->aSubA0[2].pStatusNext;
       }
 
-      pRoomEx = pRoomEx->pStatusNext;
-    } while (pRoomEx != pIteratorStart && pDrlg->nRoomInitBatchCount < 1);
+      D2RoomExStrc* pIteratorStart = pDrlg->pActivationIterator;
+      if (pIteratorStart) {
+        D2RoomExStrc* pRoomEx = pIteratorStart;
+        do {
+          if (!(pRoomEx->eRoomExFlags & 0x100000) && pRoomEx != &pDrlg->aSubA0[2] && !pRoomEx->pRoom) {
+            DRLGROOMEX_InitRoomExData(pDrlg->pMemoryPool, pRoomEx);
+          }
 
-    pDrlg->pActivationIterator = pRoomEx;
-    pDrlg->nRoomInitBatchCount = 0;
-    return;
+          pRoomEx = pRoomEx->pStatusNext;
+        } while (pRoomEx != pIteratorStart && pDrlg->nRoomInitBatchCount < 1);
+
+        pDrlg->pActivationIterator = pRoomEx;
+        pDrlg->nRoomInitBatchCount = 0;
+      }
+    }
 }
 
 // eLevel in ESI: returns 0 when LEVEL_CheckIfLevelIsTown(eLevel), else eLevel != LEVEL_ArreatSummit (0x78).

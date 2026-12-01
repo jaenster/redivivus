@@ -146,61 +146,90 @@ void __stdcall DRLGOUTROOM_SpawnVerticalBorderPresets(D2DrlgLevelStrc * pLevel, 
     DRLGOUTROOM_PlaceRiverCrossingPreset(pLevel, nColumn);
 }
 
+static inline BOOL DRLGOUTROOM_IsBorderCornerInline(D2DrlgVertexStrc * pVertex, D2DrlgVertexStrc * pPrevious) {
+    D2DrlgVertexStrc* pNext = pVertex->pNext;
+    if (pVertex->nPosX < pNext->nPosX && pPrevious->nPosY > pVertex->nPosY && !(pVertex->dwFlags & 1) && !(pPrevious->dwFlags & 1)) {
+      return TRUE;
+    }
+    if (pVertex->nPosY > pNext->nPosY && pPrevious->nPosX > pVertex->nPosX && !(pVertex->dwFlags & 1) && !(pPrevious->dwFlags & 1)) {
+      return TRUE;
+    }
+
+    return FALSE;
+}
+
+static inline BOOL DRLGOUTROOM_IsJunctionVertexInline(D2DrlgVertexStrc * pVertex) {
+    D2DrlgVertexStrc* pNext = pVertex->pNext;
+    if (pVertex->nPosX < pVertex->pNext->nPosX && pNext->nPosY < pNext->pNext->nPosY && !(pVertex->dwFlags & 1) && !(pNext->dwFlags & 1)) {
+      return TRUE;
+    }
+    if (pVertex->nPosY > pVertex->pNext->nPosY && pNext->nPosX < pNext->pNext->nPosX && !(pVertex->dwFlags & 1) && !(pNext->dwFlags & 1)) {
+      return TRUE;
+    }
+
+    return FALSE;
+}
+
+static inline BOOL DRLGOUTROOM_IsBorderRunEndInline(D2DrlgVertexStrc * pVertex) {
+    D2DrlgVertexStrc* pNext = pVertex->pNext;
+    if (pVertex->nPosY < pNext->nPosY) {
+      return TRUE;
+    }
+    if (pVertex->nPosX > pNext->nPosX) {
+      return TRUE;
+    }
+    if (pVertex->dwFlags & 1) {
+      return TRUE;
+    }
+    if (pNext->dwFlags & 1) {
+      return TRUE;
+    }
+
+    return FALSE;
+}
+
 // Marks contiguous border spans where rooms meet at corners.
 static void DRLGOUTROOM_MarkBorderJunctions(D2DrlgLevelStrc * pLevel) {
-    D2DrlgVertexStrc* pDVar1;
-    D2DrlgVertexStrc* pNext;
-    D2DrlgVertexStrc* pStart;
-    D2DrlgVertexStrc* pLast;
     D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    D2DrlgVertexStrc* pCurrent = pWildData->pVertices;
-    bool bComplete = false;
-    D2DrlgVertexStrc* pPrevious = pCurrent;
-    for (pDVar1 = pCurrent->pNext; pStart = pCurrent , pDVar1 != pCurrent; pDVar1 = pDVar1->pNext) {
-      pPrevious = pDVar1;
+    D2DrlgVertexStrc* pVertex = pWildData->pVertices;
+    D2DrlgVertexStrc* pPrevious = pVertex;
+    BOOL bComplete = FALSE;
+    while (pPrevious->pNext != pVertex) {
+      pPrevious = pPrevious->pNext;
     }
 
     do {
-      if (pCurrent->nPosX < pCurrent->pNext->nPosX && pPrevious->nPosY > pCurrent->nPosY && !(pCurrent->dwFlags & 1) && !(pPrevious->dwFlags & 1) || (pNext = pCurrent , pCurrent->nPosY > pCurrent->pNext->nPosY && pPrevious->nPosX > pCurrent->nPosX) && !(pCurrent->dwFlags & 1) && !(pPrevious->dwFlags & 1)) {
-        pLast = 0;
-        pNext = pCurrent;
+      if (DRLGOUTROOM_IsBorderCornerInline(pVertex, pPrevious)) {
+        D2DrlgVertexStrc* pFirst = pVertex;
+        D2DrlgVertexStrc* pJunction = nullptr;
         do {
-          if (pNext == pStart) {
-            bComplete = true;
+          if (pVertex == pWildData->pVertices) {
+            bComplete = TRUE;
           }
-
-          pDVar1 = pNext->pNext;
-          if (pNext->nPosY < pDVar1->nPosY || pNext->nPosX > pDVar1->nPosX || pNext->dwFlags & 1 || pDVar1->dwFlags & 1) {
+          if (DRLGOUTROOM_IsBorderRunEndInline(pVertex)) {
             break;
           }
-          if (pNext->nPosX < pDVar1->nPosX && pDVar1->nPosY < pDVar1->pNext->nPosY && !(pDVar1->dwFlags & 1) || pNext->nPosY > pDVar1->nPosY && pDVar1->nPosX < pDVar1->pNext->nPosX && !(pDVar1->dwFlags & 1)) {
-            pLast = pNext;
+          if (DRLGOUTROOM_IsJunctionVertexInline(pVertex)) {
+            pJunction = pVertex;
           }
 
-          pNext = pDVar1;
-        } while (pDVar1 != pCurrent);
+          pVertex = pVertex->pNext;
+        } while (pVertex != pFirst);
 
-        if (pLast) {
-          for (; pCurrent != pLast; pCurrent = pCurrent->pNext) {
-            pCurrent->nDirection = 1;
+        if (pJunction) {
+          D2DrlgVertexStrc* pMark = pFirst;
+          for (; pMark != pJunction; pMark = pMark->pNext) {
+            pMark->nDirection = 1;
           }
 
-          pCurrent->nDirection = 1;
+          pMark->nDirection = 1;
           pWildData->dwFlags |= 0x20;
         }
       }
 
-      pCurrent = pNext->pNext;
-      if (bComplete) {
-        return;
-      }
-
-      pStart = pWildData->pVertices;
-      pPrevious = pNext;
-      if (pCurrent == pStart) {
-        return;
-      }
-    } while (true);
+      pPrevious = pVertex;
+      pVertex = pVertex->pNext;
+    } while (!bComplete && pVertex != pWildData->pVertices);
 }
 
 // Spawns a corner fill preset at grid coordinates (nX, nY) to fill gaps in outdoor room layouts.
@@ -348,9 +377,9 @@ static void SpawnTownTransitionsAndCaves(D2DrlgLevelStrc * pLevel) {
     }
     if (pLevel->eD2LevelId == 2) {
       D2DrlgCoordStrc* pCoords = (D2DrlgCoordStrc*)&GetLevelAndAlloc(pLevel->pDrlg, 1)->sCoordinatesAndSize;
-      nMidColumn = Outdoors::SpawnPresetFarAway(pLevel, pCoords, 0x34, -1, 1, '\x0f');
+      nMidColumn = Outdoors::SpawnPresetFarAway(pLevel, pCoords, 0x34, -1, 1, 0xf);
     } else {
-      nMidColumn = Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x33, -1, 1, '\x0f');
+      nMidColumn = Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x33, -1, 1, 0xf);
     }
     if (!nMidColumn) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e5);
@@ -389,34 +418,34 @@ static void DRLGOUTROOM_SpawnAct1LevelPresets(D2DrlgLevelStrc * pLevel) {
       case 3:
         DRLGOUTROOM_SpawnRandomOutdoorDecorations(0x30, pLevel, 1);
       nLevelPresetId = 0x2c;
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, nLevelPresetId, -1, 0, '\x0f');
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, nLevelPresetId, -1, 0, 0xf);
       break;
       case 4:
         Outdoors::SpawnRandomOutdoorDS1(pLevel, 0xa0, -1);
       Outdoors::SpawnRandomOutdoorDS1(pLevel, 0x2d, -1);
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0xa2, -1, 0, '\x0f');
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0xa2, -1, 0, 0xf);
       DRLGOUTROOM_SpawnRandomOutdoorDecorations(0x2f, pLevel, 1);
       DRLGOUTROOM_SpawnRandomOutdoorDecorations(0x2a, pLevel, 0);
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x1f, -1, 0, '\x0f');
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x1f, -1, 0, 0xf);
       return;
       case 5:
-        Outdoors::SpawnOutdoorLevelPreset(pLevel, 0xa1, -1, 0, '\x0f');
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x29, -1, 0, '\x0f');
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x28, -1, 0, '\x0f');
+        Outdoors::SpawnOutdoorLevelPreset(pLevel, 0xa1, -1, 0, 0xf);
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x29, -1, 0, 0xf);
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x28, -1, 0, 0xf);
       DRLGOUTROOM_SpawnRandomOutdoorDecorations(0x30, pLevel, 1);
       DRLGOUTROOM_SpawnRandomOutdoorDecorations(0x2b, pLevel, 0);
       break;
       case 6:
-        Outdoors::SpawnOutdoorLevelPreset(pLevel, 0xa3, -1, 0, '\x0f');
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x26, -1, 0, '\x0f');
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x27, -1, 0, '\x0f');
+        Outdoors::SpawnOutdoorLevelPreset(pLevel, 0xa3, -1, 0, 0xf);
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x26, -1, 0, 0xf);
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x27, -1, 0, 0xf);
       DRLGOUTROOM_SpawnRandomOutdoorDecorations(0x2f, pLevel, 1);
       DRLGOUTROOM_SpawnRandomOutdoorDecorations(0x2a, pLevel, 0);
       break;
       case 7:
         DRLGOUTROOM_SpawnRandomOutdoorDecorations(0x30, pLevel, 1);
       DRLGOUTROOM_SpawnRandomOutdoorDecorations(0x2b, pLevel, 0);
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x1f, -1, 0, '\x0f');
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x1f, -1, 0, 0xf);
       return;
       default:
         return;
@@ -424,16 +453,16 @@ static void DRLGOUTROOM_SpawnAct1LevelPresets(D2DrlgLevelStrc * pLevel) {
         Outdoors::SpawnOutdoorLevelPresetEx(pLevel, 1, 1, 0x6c, -1, 0);
       return;
       case 0x27:
-        Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x32, -1, 0, '\x0f');
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x2e, -1, 0, '\x0f');
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x1f, -1, 0, '\x0f');
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x26, -1, 0, '\x0f');
+        Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x32, -1, 0, 0xf);
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x2e, -1, 0, 0xf);
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x1f, -1, 0, 0xf);
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x26, -1, 0, 0xf);
       nLevelPresetId = 0x27;
-      Outdoors::SpawnOutdoorLevelPreset(pLevel, nLevelPresetId, -1, 0, '\x0f');
+      Outdoors::SpawnOutdoorLevelPreset(pLevel, nLevelPresetId, -1, 0, 0xf);
     }
 
-    Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x1d, -1, 0, '\x0f');
-    Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x1e, -1, 0, '\x0f');
+    Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x1d, -1, 0, 0xf);
+    Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x1e, -1, 0, 0xf);
 }
 
 // 1.14d mac: 0015d2a2
