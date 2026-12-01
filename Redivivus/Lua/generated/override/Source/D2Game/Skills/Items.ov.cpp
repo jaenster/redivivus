@@ -35,7 +35,7 @@ namespace D2Game::SKILLS::Items { constexpr auto d2lua_ov_10461 = &ITEMMOD_Apply
 D2LUA_OV_CHECK("D2Game.SKILLS.Items.SKILLITEMS_SetDispatchTableEntry", ::D2Game::SKILLS::Items::d2lua_ov_10435, "nppnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.Items.SKILLITEMS_GetDispatchTableRange", ::D2Game::SKILLS::Items::d2lua_ov_10436, "nnnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.Items.SKILLITEMS_ApplyPercentWithMinimum", ::D2Game::SKILLS::Items::d2lua_ov_10437, "nnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_10438, "nwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_10438, "vwnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.Items.STAFFMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_10439, "vwnnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.Items.StaffMod", ::D2Game::SKILLS::Items::d2lua_ov_10440, "vwp");
 D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixLegacy", ::D2Game::SKILLS::Items::d2lua_ov_10441, "nwnnnnn");
@@ -64,7 +64,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(10435, "D2Game.SKILLS.Items.SKILLITEMS_SetDispatchTableEntry", ::D2Game::SKILLS::Items::d2lua_ov_10435, 2, "nppnn", "D2MagicAffixCandidateStrc|D2MagicAffixTxt"),
     D2LUA_OV(10436, "D2Game.SKILLS.Items.SKILLITEMS_GetDispatchTableRange", ::D2Game::SKILLS::Items::d2lua_ov_10436, 2, "nnnn", ""),
     D2LUA_OV(10437, "D2Game.SKILLS.Items.SKILLITEMS_ApplyPercentWithMinimum", ::D2Game::SKILLS::Items::d2lua_ov_10437, 2, "nnnn", ""),
-    D2LUA_OV(10438, "D2Game.SKILLS.Items.ITEMMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_10438, 2, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(10438, "D2Game.SKILLS.Items.ITEMMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_10438, 2, "vwnn", "D2UnitStrc"),
     D2LUA_OV(10439, "D2Game.SKILLS.Items.STAFFMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_10439, 2, "vwnnn", "D2UnitStrc"),
     D2LUA_OV(10440, "D2Game.SKILLS.Items.StaffMod", ::D2Game::SKILLS::Items::d2lua_ov_10440, 2, "vwp", "D2UnitStrc|D2ItemGenContextStrc"),
     D2LUA_OV(10441, "D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixLegacy", ::D2Game::SKILLS::Items::d2lua_ov_10441, 2, "nwnnnnn", "D2UnitStrc"),
