@@ -1347,23 +1347,22 @@ int __fastcall _oldSaveGameLoadingPart(::SGAMEDATA * pGame, D2ClientStrc * pClie
 
 // 1.14d mac: 002085ae
 int __fastcall _oldSaveGameLoadingPart2(D2UnitStrc * pUnit, int * pnSaveData, uint32_t dwUnused, uint32_t * pnBytesConsumed) {
-    D2SaveFileQuestsStrc questDataBuf;
     *pnBytesConsumed = 0;
-    D2SaveFileQuestsStrc* pDstCopyPos = &questDataBuf;
-    memcpy(pDstCopyPos, pnSaveData, sizeof(*pDstCopyPos));
-    if (questDataBuf.nMagic != 0x216f6f57) {
+    D2SaveFileQuestsStrc questData = *(D2SaveFileQuestsStrc*)pnSaveData;
+    D2SaveFileQuestsStrc* pQuestData = &questData;
+    if (pQuestData->nMagic != 0x216f6f57) {
       return 2;
     }
-    if (questDataBuf.nVersion != 6) {
+    if (pQuestData->nVersion != 6) {
       return 2;
     }
 
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     for (int nAct = 0; nAct < (int)(sizeof(pPlayerData->pQuestRecord) / sizeof(pPlayerData->pQuestRecord[0])); nAct++) {
-      D2Common::QuestRecord::ReadQuestRecordFromBuffer(pPlayerData->pQuestRecord[nAct], questDataBuf.pActQuests[nAct], 0x60, 1);
+      D2Common::QuestRecord::ReadQuestRecordFromBuffer(pPlayerData->pQuestRecord[nAct], pQuestData->pActQuests[nAct], 0x60, 1);
     }
 
-    *pnBytesConsumed = 0x12a;
+    *pnBytesConsumed = sizeof(questData);
     return 0;
 }
 
