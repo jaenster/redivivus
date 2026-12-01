@@ -676,115 +676,64 @@ static D2UnitStrc * __stdcall SKILLS_GetWeaponByHand(int32_t nBodyLoc, D2Invento
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 00189eb7
 static int32_t __stdcall SKILLS_CheckItemTypeRequirement(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, short * psSkillFields, int32_t nHandIdx) {
-    BOOL _bItemFlagSet;
-    bool bItemFlagSet;
-    uint32_t bIsOfType2;
-    int32_t nShootsType;
-    int32_t nMagicArrowStat;
-    eD2ItemTypes eItemType;
-    short int sTypeId;
     if (!pUnit) {
-      uint32_t bIsOfType;
       if (psSkillFields[nHandIdx * 2 + 0x12] <= 0 && psSkillFields[nHandIdx * 3 + 0xc] <= 0) {
         return 1;
       }
 
-      sTypeId = psSkillFields[0xc];
+      short sTypeId = psSkillFields[0xc];
       if ((sTypeId == 0x2d || sTypeId == 0x2e || sTypeId == 0x43) && psSkillFields[0xf] <= 0) {
-        bIsOfType = ITEMS::Items::ITEMS_IsA(nullptr, ITEMTYPE_Weapon);
-        if (!bIsOfType) {
-          bIsOfType2 = ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon);
-          if (!bIsOfType2) {
-            return 1;
-          }
+        if (!ITEMS::Items::ITEMS_IsA(nullptr, ITEMTYPE_Weapon) && !ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon)) {
+          return 1;
         }
       }
-      if (!(psSkillFields[0xc] == 0x43 && psSkillFields[0xf] <= 0)) {
-        return 0;
-      }
-
-      bIsOfType2 = ITEMS::Items::ITEMS_IsA(nullptr, ITEMTYPE_Weapon);
-      if (bIsOfType2) {
-        return 0;
-      }
-
-      bIsOfType2 = ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon);
-      if (!bIsOfType2) {
-        return 1;
+      if (psSkillFields[0xc] == 0x43 && psSkillFields[0xf] <= 0) {
+        if (!ITEMS::Items::ITEMS_IsA(nullptr, ITEMTYPE_Weapon) && !ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon)) {
+          return 1;
+        }
       }
 
       return 0;
     }
 
-    int32_t nMatchCount = 0;
-    short int* psTypeEntry = psSkillFields + (nHandIdx * 2 + 0x12);
-    do {
-      if (*psTypeEntry <= 0) {
+    for (int i = 0; i < 2; i++) {
+      short sExcludeType = psSkillFields[nHandIdx * 2 + 0x12 + i];
+      if (sExcludeType <= 0) {
         break;
       }
-
-      bIsOfType2 = ITEMS::Items::ITEMS_IsA(pUnit, (int)*psTypeEntry);
-      if (bIsOfType2) {
-        return 0;
-      }
-
-      nMatchCount++;
-      psTypeEntry++;
-    } while (nMatchCount < 2);
-
-    int nMatchedTypeCount = 0;
-    psTypeEntry = psSkillFields + (nHandIdx * 3 + 0xc);
-    while (true) {
-      if (*psTypeEntry <= 0) {
-        return (uint32_t)!nMatchedTypeCount;
-      }
-
-      bIsOfType2 = ITEMS::Items::ITEMS_IsA(pUnit, (int)*psTypeEntry);
-      if (bIsOfType2) {
-        break;
-      }
-
-      nMatchedTypeCount++;
-      psTypeEntry++;
-      if (nMatchedTypeCount >= 3) {
+      if (ITEMS::Items::ITEMS_IsA(pUnit, sExcludeType)) {
         return 0;
       }
     }
 
-    _bItemFlagSet = ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_DISABLED, 0x810, ".\\SKILLS\\Skills.cpp");
-    if (!_bItemFlagSet) {
-      _bItemFlagSet = ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x811, ".\\SKILLS\\Skills.cpp");
-      if (!_bItemFlagSet) {
-        nShootsType = ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pUnit);
-        if (nShootsType && !(*(uint8_t*)(psSkillFields + 3) & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-          if (!*psSkillFields) {
-            nMagicArrowStat = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_magicarrow, 0);
-            if (nMagicArrowStat) {
-              return 1;
-            }
+    for (int i = 0; i < 3; i++) {
+      short sIncludeType = psSkillFields[nHandIdx * 3 + 0xc + i];
+      if (sIncludeType <= 0) {
+        return i == 0;
+      }
+      if (ITEMS::Items::ITEMS_IsA(pUnit, sIncludeType)) {
+        if (ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_DISABLED, 0x810, ".\\SKILLS\\Skills.cpp") ||
+            ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x811, ".\\SKILLS\\Skills.cpp")) {
+          return *psSkillFields == 0;
+        }
+
+        if (ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pUnit) && !(*(uint8_t*)(psSkillFields + 3) & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+          if (!*psSkillFields && Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_magicarrow, 0)) {
+            return 1;
           }
           if (!pUnit2) {
             return 0;
           }
 
-          eItemType = ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pUnit);
-          bIsOfType2 = ITEMS::Items::ITEMS_IsA(pUnit2, eItemType);
-          if (!bIsOfType2) {
+          eD2ItemTypes eItemType = ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pUnit);
+          if (!ITEMS::Items::ITEMS_IsA(pUnit2, eItemType)) {
             return 0;
           }
-          if (!*psSkillFields) {
-            nMagicArrowStat = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_magicarrow, 0);
-            if (nMagicArrowStat) {
-              return 1;
-            }
+          if (!*psSkillFields && Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_magicarrow, 0)) {
+            return 1;
           }
-
-          nMatchedTypeCount = ITEMS::Items::ITEM_GetMaxStack(pUnit2);
-          if (nMatchedTypeCount) {
-            nMatchedTypeCount = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_quantity, 0);
-            if (nMatchedTypeCount <= 0) {
-              return 0;
-            }
+          if (ITEMS::Items::ITEM_GetMaxStack(pUnit2) && Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_quantity, 0) <= 0) {
+            return 0;
           }
         }
 
@@ -792,7 +741,7 @@ static int32_t __stdcall SKILLS_CheckItemTypeRequirement(D2UnitStrc * pUnit, D2U
       }
     }
 
-    return (uint32_t)!*psSkillFields;
+    return 0;
 }
 
 // Checks if the unit's equipped weapons satisfy a skill's weapon type requirements (itypea/etypea fields). Gets right and left arm items, handles throw/kick skill special case, then calls CheckItemTypeRequirement for both hands. Returns true if requirements are met.
