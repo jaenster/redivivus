@@ -2543,24 +2543,6 @@ export interface D2DrawWallStrc {
     field_0x2b: number;
     nFadeDeadlineTick: number;
 }
-/** struct D2DrlgAStarContextStrc (Source/D2Common/Drlg/Path.h). */
-export interface D2DrlgAStarContextStrc {
-    pOpenListHead: Pointer<"D2DrlgRoomAStarNodeStrc">;
-    aNodes: CArray<D2DrlgRoomAStarNodeStrc>;
-    nNodeCount: number;
-    nMinX: number;
-    nMinY: number;
-    nMaxX: number;
-    nMaxY: number;
-    nWidth: number;
-    nHeight: number;
-    nGridStride: number;
-    nGridOffsetX: number;
-    nGridOffsetY: number;
-    aGridCells: CArray<number>;
-    bRandomizeDirection: number;
-    pSeed: Pointer<"D2SeedStrc">;
-}
 /** struct D2DrlgActEnvironmentData (Source/D2Common/D2Common.h). */
 export interface D2DrlgActEnvironmentData {
     nLenght: number;
@@ -2874,8 +2856,7 @@ export interface D2DrlgOutdoorRoomStrc {
 }
 /** struct D2DrlgPathNodeStrc (Source/D2Common/Drlg/Path.h). */
 export interface D2DrlgPathNodeStrc {
-    nX: number;
-    nY: number;
+    tPoint: D2PathPointStrc;
     nFCost: number;
     nHCost: number;
     nGCost: number;
@@ -2897,16 +2878,6 @@ export interface D2DrlgPathScannerStrc {
     nFlags: number;
     nDone: number;
     anWaypoints: CArray<D2PathPointStrc>;
-}
-/** struct D2DrlgPathSearchCtxStrc (Source/D2Common/Drlg/Path.h). */
-export interface D2DrlgPathSearchCtxStrc {
-    apOpenBuckets: CArray<Pointer<"D2DrlgPathNodeStrc">>;
-    apClosedBuckets: CArray<Pointer<"D2DrlgPathNodeStrc">>;
-    pSortedHead: Pointer<"void">;
-    aNodePool: CArray<D2DrlgPathNodeStrc>;
-    nPoolCount: number;
-    apPropagateQueue: CArray<Pointer<"void">>;
-    nPropagateCount: number;
 }
 /** struct D2DrlgPresetRoomStrc (Source/D2Common/D2Common.h). */
 export interface D2DrlgPresetRoomStrc {
@@ -2957,8 +2928,7 @@ export interface D2DrlgRoomAStarNodeStrc {
     nHCost: number;
     nGCost: number;
     nFlags: number;
-    nX: number;
-    nY: number;
+    tCoord: D2PathPointStrc;
     pSeedPtr: Pointer<"int">;
     nDirection: number;
     pParent: Pointer<"D2DrlgRoomAStarNodeStrc">;
@@ -30062,7 +30032,6 @@ export interface EngineRecords {
     D2DnsThreadParamStrc: D2DnsThreadParamStrc;
     D2DrawFloorStrc: D2DrawFloorStrc;
     D2DrawWallStrc: D2DrawWallStrc;
-    D2DrlgAStarContextStrc: D2DrlgAStarContextStrc;
     D2DrlgActEnvironmentData: D2DrlgActEnvironmentData;
     D2DrlgActStrc: D2DrlgActStrc;
     D2DrlgActWarpsInfoStrc: D2DrlgActWarpsInfoStrc;
@@ -30095,7 +30064,6 @@ export interface EngineRecords {
     D2DrlgOutdoorRoomStrc: D2DrlgOutdoorRoomStrc;
     D2DrlgPathNodeStrc: D2DrlgPathNodeStrc;
     D2DrlgPathScannerStrc: D2DrlgPathScannerStrc;
-    D2DrlgPathSearchCtxStrc: D2DrlgPathSearchCtxStrc;
     D2DrlgPresetRoomStrc: D2DrlgPresetRoomStrc;
     D2DrlgPresetTypeIndexStrc: D2DrlgPresetTypeIndexStrc;
     D2DrlgPresetTypeStrc: D2DrlgPresetTypeStrc;

@@ -4,9 +4,9 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-template <> struct D2LuaOv::Record<::D2CoordsShort> {
+template <> struct D2LuaOv::Record<::D2PathPointStrc> {
     static constexpr int kFields = 2;
-    template <class V> static void Each(::D2CoordsShort& r, V&& v) { v("nX", r.nX); v("nY", r.nY); }
+    template <class V> static void Each(::D2PathPointStrc& r, V&& v) { v("nX", r.nX); v("nY", r.nY); }
 };
 
 namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5519 = &DRLGPATH_GetApproxDistance; }

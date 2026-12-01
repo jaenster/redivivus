@@ -298,6 +298,7 @@
 #include "Source/D2Common/Drlg/OutSiege.h"
 #include "Source/D2Common/Drlg/OutWild.h"
 #include "Source/D2Common/Drlg/Outdoors.h"
+#include "Source/D2Common/Drlg/Outdoors.inline.h"
 #include "Source/D2Common/Drlg/Path.h"
 #include "Source/D2Common/Drlg/Preset.h"
 #include "Source/D2Common/Drlg/RoomTile.h"
@@ -4374,7 +4375,7 @@ static void R195() {
 }
 static d2_lua_ffi_dump::Add s_tR195(&R195);
 
-// D2CoordsShort: Source/D2Common/Drlg/Path.h:25
+// D2CoordsShort: Source/D2Common/Drlg/Path.h:38
 static void R196() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2CoordsShort T;
@@ -5310,7 +5311,7 @@ static void R234() {
 }
 static d2_lua_ffi_dump::Add s_tR234(&R234);
 
-// D2DrlgAStarContextStrc: Source/D2Common/Drlg/Path.h:102
+// D2DrlgAStarContextStrc: Source/D2Common/Drlg/Path.h:100
 static void R235() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2DrlgAStarContextStrc T;
@@ -5884,15 +5885,14 @@ static void R265() {
 }
 static d2_lua_ffi_dump::Add s_tR265(&R265);
 
-// D2DrlgPathNodeStrc: Source/D2Common/Drlg/Path.h:37
+// D2DrlgPathNodeStrc: Source/D2Common/Drlg/Path.h:50
 static void R266() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2DrlgPathNodeStrc T;
     const char* const N = "D2DrlgPathNodeStrc";
     const int V = 0;
     Row("R\t%s\t%d\t%s\t%lu\t%lu", N, V, "struct", U(sizeof(T)), U(alignof(T)));
-    D2FFI_F(nX);
-    D2FFI_F(nY);
+    D2FFI_F(tPoint);
     D2FFI_F(nFCost);
     D2FFI_F(nHCost);
     D2FFI_F(nGCost);
@@ -5901,10 +5901,11 @@ static void R266() {
     D2FFI_F(pChildren);
     D2FFI_F(pHashNext);
     D2FFI_F(pSortedNext);
+    D2FFI_S(D2PathPointStrc);
 }
 static d2_lua_ffi_dump::Add s_tR266(&R266);
 
-// D2DrlgPathScannerStrc: Source/D2Common/Drlg/Path.h:123
+// D2DrlgPathScannerStrc: Source/D2Common/Drlg/Path.h:121
 static void R267() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2DrlgPathScannerStrc T;
@@ -5925,7 +5926,7 @@ static void R267() {
 }
 static d2_lua_ffi_dump::Add s_tR267(&R267);
 
-// D2DrlgPathSearchCtxStrc: Source/D2Common/Drlg/Path.h:90
+// D2DrlgPathSearchCtxStrc: Source/D2Common/Drlg/Path.h:88
 static void R268() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2DrlgPathSearchCtxStrc T;
@@ -6025,7 +6026,7 @@ static void R273() {
 }
 static d2_lua_ffi_dump::Add s_tR273(&R273);
 
-// D2DrlgRoomAStarNodeStrc: Source/D2Common/Drlg/Path.h:52
+// D2DrlgRoomAStarNodeStrc: Source/D2Common/Drlg/Path.h:64
 static void R274() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2DrlgRoomAStarNodeStrc T;
@@ -6036,12 +6037,12 @@ static void R274() {
     D2FFI_F(nHCost);
     D2FFI_F(nGCost);
     D2FFI_F(nFlags);
-    D2FFI_F(nX);
-    D2FFI_F(nY);
+    D2FFI_F(tCoord);
     D2FFI_F(pSeedPtr);
     D2FFI_F(nDirection);
     D2FFI_F(pParent);
     D2FFI_F(pNext);
+    D2FFI_S(D2PathPointStrc);
 }
 static d2_lua_ffi_dump::Add s_tR274(&R274);
 
@@ -30895,7 +30896,7 @@ static void R815() {
 }
 static d2_lua_ffi_dump::Add s_tR815(&R815);
 
-// D2PathExtractFrameStrc: Source/D2Common/Drlg/Path.h:67
+// D2PathExtractFrameStrc: Source/D2Common/Drlg/Path.h:78
 static void R816() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2PathExtractFrameStrc T;

@@ -1962,7 +1962,7 @@ V	D2DifficultyLevelsTxt	a34424de3c59cc4a	ok
 V	D2DnsThreadParamStrc	9c5bb870f4f3e605	ok
 V	D2DrawFloorStrc	8fe68cae05641686	ok
 V	D2DrawWallStrc	587fa053bad3b570	ok
-V	D2DrlgAStarContextStrc	cee0170011bc206b	ok
+V	D2DrlgAStarContextStrc	cee0170011bc206b	alignment: compiler 4, luajit 1
 V	D2DrlgActEnvironmentData	549166aaeff37b88	ok
 V	D2DrlgActStrc	661fe41878a2eb8a	ok
 V	D2DrlgActWarpsInfoStrc	aadcd47eaf5bc24e	ok
@@ -1993,15 +1993,15 @@ V	D2DrlgOrthStrc	6463e9fa2931ea98	ok
 V	D2DrlgOutRoomPathNodeStrc	0f99179243419524	ok
 V	D2DrlgOutRoomPathPoolStrc	5fc4b2a38b49afba	ok
 V	D2DrlgOutdoorRoomStrc	216ada8c9102d351	ok
-V	D2DrlgPathNodeStrc	bb36a45734b5fb65	ok
+V	D2DrlgPathNodeStrc	9397ec0339bd5522	ok
 V	D2DrlgPathScannerStrc	0614bafd635be3ee	ok
-V	D2DrlgPathSearchCtxStrc	db3ba87ecc03f0f0	ok
+V	D2DrlgPathSearchCtxStrc	db3ba87ecc03f0f0	alignment: compiler 4, luajit 1
 V	D2DrlgPresetRoomStrc	431ebd7df6dbd3e0	ok
 V	D2DrlgPresetTypeIndexStrc	1a07f4d4fcb89982	ok
 V	D2DrlgPresetTypeStrc	0606d4bc397bb871	ok
 V	D2DrlgPresetTypeTablesStrc	da17a1f892b5996f	ok
 V	D2DrlgReplaceRoomStrc	19d89325a248d175	ok
-V	D2DrlgRoomAStarNodeStrc	31600cc3ba2abe03	ok
+V	D2DrlgRoomAStarNodeStrc	2c09ef35d6c55932	ok
 V	D2DrlgRoomCoordsStrc	369026cf9a30317c	ok
 V	D2DrlgRoomExDataPreset	74bc9ce6ddfc4c93	ok
 V	D2DrlgRoomExDataPresetWorldCoordinatesBurialGrounds	e5fb0c4645e62352	ok
