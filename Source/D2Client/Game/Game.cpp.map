@@ -633,6 +633,34 @@
       ]
     },
     {
+      "name": "INPUT_IsPointInLeftPanel",
+      "address": "0044c100",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0044c100"
+        }
+      ],
+      "namespace": "D2Client::GAME::Game",
+      "calledFunctions": [
+        "INPUT_IsPointInLeftPanel"
+      ]
+    },
+    {
+      "name": "INPUT_IsPointInRightPanel",
+      "address": "0044c140",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0044c140"
+        }
+      ],
+      "namespace": "D2Client::GAME::Game",
+      "calledFunctions": [
+        "INPUT_IsPointInRightPanel"
+      ]
+    },
+    {
       "name": "INPUT_HandleRightClick",
       "address": "0044c180",
       "lines": [
