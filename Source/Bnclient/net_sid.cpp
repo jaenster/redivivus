@@ -1342,14 +1342,13 @@ int Unreferenced_00521ba0() {
 // Server responds with SID_AUTH_INFO containing version check challenge.
 // 1.14d mac: 00057ca4
 int __stdcall NET_SID_CLIENT_Send_0x50_AuthInfo() {
-    uint32_t dwUILanguage;
     _SYSTEMTIME stLocalTime;
     _SYSTEMTIME stUtcTime;
     _FILETIME ftUtc;
     _FILETIME ftLocal;
     SID_C2S_AuthInfo sAuthInfoPacket;
     sockaddr_in nsockaddr;
-    uint32_t szCountryAbbrevBuf[16];
+    char szCountryAbbrev[64];
     memset(&sAuthInfoPacket, 0, sizeof(SID_C2S_AuthInfo));
     sAuthInfoPacket.dwProtocolId = 0;
 #if !defined(_WIN32) && D2_OS_MAC
@@ -1357,9 +1356,7 @@ int __stdcall NET_SID_CLIENT_Send_0x50_AuthInfo() {
 #else
     memcpy(sAuthInfoPacket.szPlatform, "68XI", sizeof(sAuthInfoPacket.szPlatform));
 #endif
-    BOOL bIsExpansion;
-    bIsExpansion = BnSend::D2CheckExpansionGame();
-    sAuthInfoPacket.dwProductId = bIsExpansion ? 0x44325850 : 0x44324456;
+    sAuthInfoPacket.dwProductId = BnSend::D2CheckExpansionGame() ? 0x44325850 : 0x44324456;
     sAuthInfoPacket.dwVersion = 0xe;
     D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation(sAuthInfoPacket.szLangAbbrev, 3);
     int nSockAddrLen;
@@ -1367,41 +1364,36 @@ int __stdcall NET_SID_CLIENT_Send_0x50_AuthInfo() {
     uint32_t bGotLocalIp;
     bGotLocalIp = BnSend::BNSEND_GetSocketAddress((sockaddr*)&nsockaddr, &nSockAddrLen);
     sAuthInfoPacket.dwLocalIp = bGotLocalIp ? (uint32_t)nsockaddr.sin_addr : 0;
-    /* LPSYSTEMTIME lpSystemTime for GetSystemTime */ GetSystemTime(&stUtcTime);
-    /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&stLocalTime);
-    /* LPFILETIME lpFileTime for SystemTimeToFileTime */ /* SYSTEMTIME * lpSystemTime for SystemTimeToFileTime */ SystemTimeToFileTime(&stUtcTime, &ftUtc);
-    /* LPFILETIME lpFileTime for SystemTimeToFileTime */ /* SYSTEMTIME * lpSystemTime for SystemTimeToFileTime */ SystemTimeToFileTime(&stLocalTime, &ftLocal);
-    int64_t llTimeDiff;
-    llTimeDiff = _alldiv(ftUtc.dwLowDateTime - ftLocal.dwLowDateTime, ftUtc.dwHighDateTime - ftLocal.dwHighDateTime - (uint32_t)(ftUtc.dwLowDateTime < ftLocal.dwLowDateTime), 600000000, 0);
-    sAuthInfoPacket.nTzBias = (int)llTimeDiff;
+    GetSystemTime(&stUtcTime);
+    GetLocalTime(&stLocalTime);
+    SystemTimeToFileTime(&stUtcTime, &ftUtc);
+    SystemTimeToFileTime(&stLocalTime, &ftLocal);
+    sAuthInfoPacket.nTzBias = (int)((*(int64_t*)&ftUtc - *(int64_t*)&ftLocal) / 600000000);
     sAuthInfoPacket.dwLocaleId = GetUserDefaultLCID();
+    uint32_t dwLangId;
 #if defined(_WIN32)
-    HMODULE hKernel32;
-    hKernel32 = LoadLibraryA("kernel32.dll");
+    HMODULE hKernel32 = LoadLibraryA("kernel32.dll");
     if (hKernel32) {
-      pfnGetSystemDefaultUILanguage pfnGetUILanguage;
-      /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnGetUILanguage = (pfnGetSystemDefaultUILanguage)GetProcAddress(hKernel32, "GetSystemDefaultUILanguage");
+      pfnGetSystemDefaultUILanguage pfnGetUILanguage = (pfnGetSystemDefaultUILanguage)GetProcAddress(hKernel32, "GetSystemDefaultUILanguage");
       if (pfnGetUILanguage) {
-        dwUILanguage = (*pfnGetUILanguage)();
-        /* HMODULE hLibModule for FreeLibrary */ sAuthInfoPacket.dwLanguageId = (uint16_t)dwUILanguage;
+        LANGID wLangId = (LANGID)(*pfnGetUILanguage)();
         FreeLibrary(hKernel32);
+        dwLangId = wLangId;
         goto add_country_and_send;
       }
 
-      /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(hKernel32);
+      FreeLibrary(hKernel32);
     }
 #endif
 
-    LANGID wLangId;
-    wLangId = GetSystemDefaultLangID();
-    sAuthInfoPacket.dwLanguageId = (uint32_t)wLangId;
+    dwLangId = GetSystemDefaultLangID();
     add_country_and_send:
-    /* int cchData for GetLocaleInfoA */ /* LPSTR lpLCData for GetLocaleInfoA */ /* LCTYPE LCType for GetLocaleInfoA */ /* LCID Locale for GetLocaleInfoA */ GetLocaleInfoA(0x400, 7, (LPSTR)szCountryAbbrevBuf, 0x40);
-    /* int cchData for GetLocaleInfoA */ /* LPSTR lpLCData for GetLocaleInfoA */ szCountryAbbrevBuf[0] &= 0xffffff;
-    /* LCTYPE LCType for GetLocaleInfoA */ /* LCID Locale for GetLocaleInfoA */ sAuthInfoPacket.dwCountryAbbrev = szCountryAbbrevBuf[0];
+    sAuthInfoPacket.dwLanguageId = dwLangId;
+    GetLocaleInfoA(0x400, 7, szCountryAbbrev, 0x40);
+    szCountryAbbrev[3] = '\0';
+    sAuthInfoPacket.dwCountryAbbrev = *(uint32_t*)szCountryAbbrev;
     GetLocaleInfoA(0x400, 0x1002, sAuthInfoPacket.szCountryName, 0x100);
-    bGotLocalIp = Storm::Source::SSTR::SStrLen(sAuthInfoPacket.szCountryName);
-    BnSend::NET_SID_CLIENT_Send(0x50, (char*)&sAuthInfoPacket, bGotLocalIp + 0x29);
+    BnSend::NET_SID_CLIENT_Send(0x50, (char*)&sAuthInfoPacket, Storm::Source::SSTR::SStrLen(sAuthInfoPacket.szCountryName) + 0x29);
     return 1;
 }
 
