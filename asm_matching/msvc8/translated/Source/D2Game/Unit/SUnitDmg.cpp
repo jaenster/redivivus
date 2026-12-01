@@ -3350,46 +3350,42 @@ void __fastcall DAMAGE_AwardKillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // Forces a player or mercenary unit to reach nTargetLevel by granting the required XP delta. For players, reads the Experience.txt threshold and calls SERVER_PlayerUpdateExperience with the deficit. For merc monsters, locates the owner's pet data and HirelingTxt record, then calls SERVER_SEND_MercExperience to synchronise. No-ops if unit is already at or above nTargetLevel.
 // 1.14d mac: 00281381
 void __fastcall DAMAGE_SetUnitToLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nTargetLevel) {
-    DWORD nTargetXp;
-    D2UnitStrc* pOwnerUnit;
-    int32_t pExpTxtLine;
-    D2PetDataStrc* pPetData;
-    D2HirelingTxt* pHirelingTxt;
-    int32_t nTargetExp;
-    if (!(pUnit && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER))) {
+    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER && pUnit->eUnitType != UNIT_MONSTER) {
       return;
     }
 
-    int32_t nCurrentLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+    const int32_t nCurrentLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
     if (nTargetLevel <= nCurrentLevel) {
       return;
     }
-    if (pUnit->eUnitType == UNIT_PLAYER) {
-      uint32_t nCurrentXp;
-      pExpTxtLine = pUnit->nClassId;
-      nCurrentXp = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
-      nTargetXp = D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(pExpTxtLine, nTargetLevel);
+
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+      const int32_t nClassId = pUnit->nClassId;
+      const uint32_t nCurrentXp = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
+      const uint32_t nTargetXp = D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(nClassId, nTargetLevel);
       if (nTargetXp > nCurrentXp) {
         SERVER_PlayerUpdateExperience(pGame, nCurrentLevel, nTargetXp - nCurrentXp, pUnit);
-        return;
       }
-    } else {
-      pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-      if (pOwnerUnit && pOwnerUnit->eUnitType == UNIT_PLAYER) {
-        pExpTxtLine = D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0);
-        if (nCurrentLevel < pExpTxtLine) {
-          pPetData = PLAYER::PlayerPets::GetPlayersPetData(pOwnerUnit, pUnit->nUnitGUID);
-          if (pPetData) {
-            pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pPetData->nType, nCurrentLevel);
-            if (pHirelingTxt) {
-              pExpTxtLine = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
-              nTargetExp = D2Common::Merc::GetBaseExperience(nTargetLevel, pHirelingTxt->expPerLvl);
-              SERVER_SEND_MercExperience(pGame, pOwnerUnit, pUnit, nCurrentLevel, nTargetExp - pExpTxtLine);
-            }
-          }
-        }
-      }
+      return;
     }
+
+    D2UnitStrc* pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    if (!pOwnerUnit || D2Common::Units::GetTypeInline(pOwnerUnit) != UNIT_PLAYER || nCurrentLevel >= D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0)) {
+      return;
+    }
+
+    D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pOwnerUnit, D2Common::Units::GetGUIDInline(pUnit));
+    if (!pPetData) {
+      return;
+    }
+
+    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pPetData->nType, nCurrentLevel);
+    if (!pHirelingTxt) {
+      return;
+    }
+
+    const int32_t nCurrentXp = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
+    SERVER_SEND_MercExperience(pGame, pOwnerUnit, pUnit, nCurrentLevel, D2Common::Merc::GetBaseExperience(nTargetLevel, pHirelingTxt->expPerLvl) - nCurrentXp);
 }
 
 using ::D2Common::Units::GetTypeInline;

@@ -1729,118 +1729,56 @@ uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSe
 // Storm 64-bit string hash: hash = (table[c>>4]-table[c&15]) ^ (seed2+hash); seed2 = seed2*33 + c + hash + 3, per char (upper-cased and '/'->'\\' unless bCaseSensitive); qwSeed 0 means 0x7fed7fed7fed7fed; a 0 result becomes 1.
 // Provenance: 1.14d asm 00413dc0-00413f2c (SUB/SBB [c*8+0x6cee70]/[+0x6cee74], __allmul by 0x21, RET 0x10).
 ULONGLONG __stdcall SStrHash64(uint8_t * pszText, uint8_t bCaseSensitive, ULONGLONG qwSeed) {
-    // Static local variables (originally global data)
-    static D2HashSeedPairStrc gaHashSeedTable[16] = {
-    {
-        /* .dwHashLow = */ 0xdcaa16b3,
-        /* .nHashHigh = */ 0x486e26ee
-    },
-    {
-        /* .dwHashLow = */ 0x202dafdb,
-        /* .nHashHigh = */ -0x1e6e7111
-    },
-    {
-        /* .dwHashLow = */ 0x1c365303,
-        /* .nHashHigh = */ 0x341c7dc7
-    },
-    {
-        /* .dwHashLow = */ 0x65fd5e49,
-        /* .nHashHigh = */ 0x40ef2d37
-    },
-    {
-        /* .dwHashLow = */ 0x904ece93,
-        /* .nHashHigh = */ -0x29fa8e89
-    },
-    {
-        /* .dwHashLow = */ 0x98fd323b,
-        /* .nHashHigh = */ 0x1c38024f
-    },
-    {
-        /* .dwHashLow = */ 0xa39b0fa1,
-        /* .nHashHigh = */ -0x1cf9e519
-    },
-    {
-        /* .dwHashLow = */ 0xe4444563,
-        /* .nHashHigh = */ -0x68680da1
-    },
-    {
-        /* .dwHashLow = */ 0x8dc1b898,
-        /* .nHashHigh = */ -0x32d13df4
-    },
-    {
-        /* .dwHashLow = */ 0x799a306d,
-        /* .nHashHigh = */ 0x31759633
-    },
-    {
-        /* .dwHashLow = */ 0x2e6e9627,
-        /* .nHashHigh = */ -0x73df9c7b
-    },
-    {
-        /* .dwHashLow = */ 0x73922c66,
-        /* .nHashHigh = */ 0x79237d99
-    },
-    {
-        /* .dwHashLow = */ 0x28628824,
-        /* .nHashHigh = */ -0x78d79d73
-    },
-    {
-        /* .dwHashLow = */ 0x25887795,
-        /* .nHashHigh = */ -0x70e0816a
-    },
-    {
-        /* .dwHashLow = */ 0x389c0d60,
-        /* .nHashHigh = */ 0x296e3281
-    },
-    {
-        /* .dwHashLow = */ 0x61636542,
-        /* .nHashHigh = */ 0x6f4893ca
-    }
-}; D2_STATIC_GUARD(gaHashSeedTable, "Storm::Source::SSTR::SStrHash64::gaHashSeedTable");
+    static uint64_t gaHashSeedTable[16] = {
+        0x486e26eedcaa16b3,
+        0xe1918eef202dafdb,
+        0x341c7dc71c365303,
+        0x40ef2d3765fd5e49,
+        0xd6057177904ece93,
+        0x1c38024f98fd323b,
+        0xe3061ae7a39b0fa1,
+        0x9797f25fe4444563,
+        0xcd2ec20c8dc1b898,
+        0x31759633799a306d,
+        0x8c2063852e6e9627,
+        0x79237d9973922c66,
+        0x8728628d28628824,
+        0x8f1f7e9625887795,
+        0x296e3281389c0d60,
+        0x6f4893ca61636542,
+    }; D2_STATIC_GUARD(gaHashSeedTable, "Storm::Source::SSTR::SStrHash64::gaHashSeedTable");
 
-    uint32_t nChar;
-    int64_t nAccum64;
     D2_CHECKS_BEGIN;
     D2_CHECK(pszText);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    ULONGLONG UVar1;
-    UVar1 = qwSeed;
-    if (!qwSeed) {
-      UVar1 = 0x7fed7fed7fed7fed;
-    }
 
-    nChar = (uint32_t)*pszText;
-    qwSeed = 0xeeeeeeeeeeeeeeee;
+    uint64_t qwResult = qwSeed ? qwSeed : 0x7fed7fed7fed7fed;
+    uint64_t qwAdjust = 0xeeeeeeeeeeeeeeee;
+    uint32_t nChar;
     if (bCaseSensitive & 1) {
-      while (nChar) {
+      while ((nChar = *pszText) != 0) {
         pszText++;
-        nAccum64 = UVar1 + qwSeed;
-        UVar1 = (uint64_t)((uint64_t)(uint32_t)(gaHashSeedTable[nChar >> 4].nHashHigh - gaHashSeedTable[nChar & 0xf].nHashHigh - (uint32_t)(gaHashSeedTable[nChar >> 4].dwHashLow < gaHashSeedTable[nChar & 0xf].dwHashLow) ^ (uint32_t)((uint64_t)nAccum64 >> 0x20)) << 32 | (uint64_t)(uint32_t)(gaHashSeedTable[nChar >> 4].dwHashLow - gaHashSeedTable[nChar & 0xf].dwHashLow ^ (uint32_t)nAccum64));
-        nAccum64 = (int64_t)qwSeed * 0x21;
-        qwSeed = nAccum64 + (uint64_t)nChar + UVar1 + 3;
-        nChar = (uint32_t)*pszText;
+        qwResult = (gaHashSeedTable[nChar >> 4] - gaHashSeedTable[nChar & 0xf]) ^ (qwAdjust + qwResult);
+        qwAdjust = qwAdjust * 0x21 + nChar + qwResult + 3;
       }
     } else {
-      while (nChar) {
+      while ((nChar = *pszText) != 0) {
         pszText++;
-        if (nChar >= 0x61 && nChar <= 0x7a) {
+        if (nChar >= 'a' && nChar <= 'z') {
           nChar -= 0x20;
         }
-        if (nChar == 0x2f) {
-          nChar = 0x5c;
+        if (nChar == '/') {
+          nChar = '\\';
         }
-
-        nAccum64 = UVar1 + qwSeed;
-        UVar1 = (uint64_t)((uint64_t)(uint32_t)(gaHashSeedTable[nChar >> 4].nHashHigh - gaHashSeedTable[nChar & 0xf].nHashHigh - (uint32_t)(gaHashSeedTable[nChar >> 4].dwHashLow < gaHashSeedTable[nChar & 0xf].dwHashLow) ^ (uint32_t)((uint64_t)nAccum64 >> 0x20)) << 32 | (uint64_t)(uint32_t)(gaHashSeedTable[nChar >> 4].dwHashLow - gaHashSeedTable[nChar & 0xf].dwHashLow ^ (uint32_t)nAccum64));
-        nAccum64 = (int64_t)qwSeed * 0x21;
-        qwSeed = nAccum64 + (uint64_t)nChar + UVar1 + 3;
-        nChar = (uint32_t)*pszText;
+        qwResult = (gaHashSeedTable[nChar >> 4] - gaHashSeedTable[nChar & 0xf]) ^ (qwAdjust + qwResult);
+        qwAdjust = qwAdjust * 0x21 + nChar + qwResult + 3;
       }
     }
-    if (!UVar1) {
-      UVar1 = 1;
-    }
 
-    return UVar1;
+    if (!qwResult) {
+      qwResult = 1;
+    }
+    return qwResult;
 }
 
 // Bob Jenkins hash over a byte buffer.
@@ -1966,70 +1904,15 @@ double __fastcall _Pow_int(uint32_t nValue, double dBase) {
 
 // Scales dBase by a power of ten. Returns a double in ST(0), not through a hidden return pointer, so dBase sits at Stack[0x4] and nExp at Stack[0xc]. An 80-bit x87 return type would make Ghidra add a __return_storage_ptr__ at Stack[0x4] and shift every argument by four bytes.
 double SSTR_PowDoubleInt(double dBase, int nExp) {
-    double dPower = dBase; // steer-ok: the original loads the base onto the FPU stack before the exponent sign test
-    uint32_t nAbsExp;
-    if (nExp >= 0) {
-      nAbsExp = nExp;
-    } else {
-      nAbsExp = -nExp;
-    }
-
-    for (double dResult = 1.0;; dPower *= dPower) {
-      if (nAbsExp & 1) {
-        dResult *= dPower;
-      }
-
-      nAbsExp >>= 1;
-      if (!nAbsExp) {
-        return nExp < 0 ? 1.0 / dResult : dResult;
-      }
-    }
+    return pow(dBase, nExp);
 }
 
 void __stdcall SSTR_InitializeFloatDigits() {
-    uint32_t nAbsExp;
-    int nMantissa;
-    double dBase;
-    double dPow;
-    double* pdTableRow = gdPow10Table;
-    uint32_t nExp = -1;
-    do {
-      double* pdEntry;
-      nMantissa = 0;
-      pdEntry = pdTableRow;
-      do {
-        nAbsExp = nExp;
-        dBase = 10.0;
-        dPow = 1.0;
-        if ((int)nExp < 0) {
-          nAbsExp = -nExp;
-        }
-
-        while (true) {
-          if (nAbsExp & 1) {
-            dPow *= dBase;
-          }
-          if (!(nAbsExp >> 1)) {
-            break;
-          }
-
-          nAbsExp >>= 1;
-          dBase *= dBase;
-        }
-
-        if ((int)nExp < 0) {
-          dPow = 1.0 / dPow;
-        }
-
-        dBase = (double)nMantissa;
-        nMantissa++;
-        pdTableRow = pdEntry + 1;
-        *pdEntry = dPow * dBase;
-        pdEntry = pdTableRow;
-      } while (nMantissa < 10);
-
-      nExp--;
-    } while ((int)nExp > -0x15);
+    for (int nExp = 0; nExp < 20; nExp++) {
+      for (int nDigit = 0; nDigit < 10; nDigit++) {
+        gdPow10Table[nExp * 10 + nDigit] = pow(10.0, -(nExp + 1)) * nDigit;
+      }
+    }
 }
 
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
@@ -2072,91 +1955,41 @@ void __stdcall SStrInitialize() {
 // @caveat PPC SStrToInt64 @10048440 is a 36-byte delegation to an MSL routine whereas 1.14d hand-rolls
 // the parse; the implementations diverge even though the contract does not.
 int64_t __stdcall SStrToInt64(char * pStr) {
-    uint32_t nDigit;
-    char* pCursor;
-    long double fBase;
-    long double fRoundBias;
-    long double fScale;
-    long double fSquare;
-    long double fOne;
-    double dVar1;
-    int nAccumHi;
-    uint64_t nResult;
     D2_CHECKS_BEGIN;
     D2_CHECK(pStr);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    char cSign;
-    cSign = *pStr;
-    if (cSign == '-') {
+    BOOL bNegative = *pStr == '-';
+    if (bNegative) {
       pStr++;
     }
 
-    uint32_t nAccum;
-    nAccum = (int)*pStr - 0x30;
-    int64_t nAccum64;
-    nAccum64 = 0;
+    uint32_t nAccum = *pStr - '0';
+    int64_t nResult = 0;
+    char* pStart = pStr;
     if (nAccum < 10) {
-      uint32_t nTmp;
-      pCursor = pStr + 1;
-      nTmp = (int)pStr[1] - 0x30;
-      if (nTmp < 10) {
-        fBase = (long double)10.0;
-        fOne = (long double)1;
-        fRoundBias = (long double)0.5;
-        do {
-          nAccumHi = (int)((uint64_t)nAccum64 >> 0x20);
-          nAccum = nTmp + nAccum * 10;
-          pCursor++;
-          if (nAccum >= 0x19999999) {
-            nDigit = (uint32_t)(pCursor - pStr);
-            nTmp = nDigit;
-            fScale = fOne;
-            fSquare = fBase;
-            if ((int)nDigit < 0) {
-              nTmp = -nDigit;
-            }
-
-            while (true) {
-              if (nTmp & 1) {
-                fScale *= fSquare;
-              }
-              if (!(nTmp >> 1)) {
-                break;
-              }
-
-              nTmp >>= 1;
-              fSquare *= fSquare;
-            }
-
-            if ((int)nDigit < 0) {
-              fScale = fOne / fScale;
-            }
-
-            nAccum64 = _allmul((uint32_t)(int64_t)(fScale + fRoundBias), (int)((uint64_t)(int64_t)(fScale + fRoundBias) >> 0x20), (uint32_t)nAccum64, nAccumHi);
-            nAccum64 += (uint64_t)nAccum;
-            nAccum = 0;
-            pStr = pCursor;
-          }
-
-          nAccumHi = (int)((uint64_t)nAccum64 >> 0x20);
-          nTmp = (int)*pCursor - 0x30;
-        } while (nTmp < 10);
-
-        if (nAccum64) {
-          dVar1 = SSTR_PowDoubleInt((double)fBase, (int)(pCursor - pStr));
-          nAccum64 = _allmul((uint32_t)(int64_t)(dVar1 + 0.5), (int)((uint64_t)(int64_t)(dVar1 + 0.5) >> 0x20), (uint32_t)nAccum64, nAccumHi);
-          nResult = nAccum64 + (uint64_t)nAccum;
-          goto apply_sign;
+      pStr++;
+      uint32_t nDigit;
+      while ((nDigit = *pStr - '0') < 10) {
+        nAccum = nAccum * 10 + nDigit;
+        pStr++;
+        if (nAccum >= 0x19999999) {
+          nResult = (int64_t)(pow(10.0, (int)(pStr - pStart)) + 0.5) * nResult + nAccum;
+          nAccum = 0;
+          pStart = pStr;
         }
       }
     } else {
       nAccum = 0;
     }
 
-    nResult = (uint64_t)nAccum;
-    apply_sign:
-    if (cSign == '-') {
-      nResult = (uint64_t)((uint64_t)(uint32_t)-((int)(nResult >> 0x20) + (uint32_t)((int)nResult != 0)) << 32 | (uint64_t)(uint32_t)-(int)nResult);
+    if (nResult) {
+      nResult = (int64_t)(pow(10.0, (int)(pStr - pStart)) + 0.5) * nResult + nAccum;
+    } else {
+      nResult = nAccum;
+    }
+
+    if (bNegative) {
+      return -nResult;
     }
     return nResult;
 }
@@ -2176,15 +2009,6 @@ int64_t __stdcall SStrToInt64(char * pStr) {
 // (923 tvect + 13 data) and the build carries 1999 traceback names. An earlier note here cited a
 // "337-name TVector export table" and 1228 names; both were wrong.
 double __stdcall SStrToDouble(char * pStr) {
-    uint32_t nExp;
-    uint32_t fResult;
-    uint32_t nTmp2;
-    int nTmp;
-    char* pCursor;
-    char* pNext;
-    int nFracDigits;
-    double dAccumSlot;
-    double dScale;
     D2_CHECKS_BEGIN;
     D2_CHECK(pStr);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0.0);
@@ -2192,170 +2016,61 @@ double __stdcall SStrToDouble(char * pStr) {
       SStrInitialize();
     }
 
-    char cChar;
-    cChar = *pStr;
-    if (cChar == '-') {
+    BOOL bNegative = *pStr == '-';
+    if (bNegative) {
       pStr++;
     }
 
-    double dAccum;
-    dAccum = 0.0;
-    int nCurDigit;
-    nCurDigit = *pStr - 0x30;
-    if ((uint32_t)nCurDigit < 10) {
-      double dPow;
-      pCursor = pStr + 1;
-      nExp = (int)pStr[1] - 0x30;
-      if (nExp < 10) {
-        do {
-          dPow = 10.0;
-          dScale = 1.0;
-          nCurDigit = nExp + nCurDigit * 10;
-          pCursor++;
-          if ((uint32_t)nCurDigit >= 0x19999999) {
-            fResult = (uint32_t)(pCursor - pStr);
-            nExp = fResult;
-            if ((int)fResult < 0) {
-              nExp = -fResult;
-            }
-
-            while (true) {
-              if (nExp & 1) {
-                dScale *= dPow;
-              }
-              if (!(nExp >> 1)) {
-                break;
-              }
-
-              dPow *= dPow;
-              nExp >>= 1;
-            }
-
-            if ((int)fResult < 0) {
-              dScale = 1.0 / dScale;
-            }
-
-            dPow = (double)nCurDigit;
-            if (nCurDigit < 0) {
-              dPow += 4294967296.0;
-            }
-
-            dAccum = dPow + dScale * dAccum;
-            nCurDigit = 0;
-            pStr = pCursor;
-          }
-
-          nExp = (int)*pCursor - 0x30;
-        } while (nExp < 10);
-
-        if (dAccum != 0.0) {
-          dScale = SSTR_PowDoubleInt(10.0, (int)(pCursor - pStr));
-          dAccumSlot = (double)nCurDigit;
-          if (nCurDigit < 0) {
-            dAccumSlot += 4294967296.0;
-          }
-
-          dAccumSlot += dScale * dAccum;
-          goto parse_fraction;
+    double dResult = 0.0;
+    uint32_t nAccum = *pStr - '0';
+    char* pStart = pStr;
+    if (nAccum < 10) {
+      pStr++;
+      uint32_t nDigit;
+      while ((nDigit = *pStr - '0') < 10) {
+        nAccum = nAccum * 10 + nDigit;
+        pStr++;
+        if (nAccum >= 0x19999999) {
+          dResult = pow(10.0, (int)(pStr - pStart)) * dResult + nAccum;
+          nAccum = 0;
+          pStart = pStr;
         }
       }
     } else {
-      nCurDigit = 0;
-      pCursor = pStr;
+      nAccum = 0;
     }
 
-    dAccumSlot = (double)nCurDigit;
-    if (nCurDigit < 0) {
-      dAccumSlot += 4294967296.0;
+    if (dResult != 0.0) {
+      dResult = pow(10.0, (int)(pStr - pStart)) * dResult + nAccum;
+    } else {
+      dResult = nAccum;
     }
 
-    parse_fraction:
-    if (*pCursor == '.') {
-      pNext = pCursor + 1;
-      pCursor++;
-      nExp = (int)*pNext - 0x30;
-      nFracDigits = 0;
-      if (nExp < 10) {
-        nTmp = 0;
-        fResult = -1;
-        do {
-          pCursor++;
-          if (nFracDigits >= 0x14) {
-            nTmp2 = fResult;
-            dAccum = 10.0;
-            dScale = 1.0;
-            if ((int)fResult < 0) {
-              nTmp2 = -fResult;
-            }
-
-            while (true) {
-              if (nTmp2 & 1) {
-                dScale *= dAccum;
-              }
-              if (!(nTmp2 >> 1)) {
-                break;
-              }
-
-              nTmp2 >>= 1;
-              dAccum *= dAccum;
-            }
-
-            if ((int)fResult < 0) {
-              dScale = 1.0 / dScale;
-            }
-
-            dAccum = (double)nExp;
-            dAccum *= dScale;
-          } else {
-            dAccum = gdPow10Table[nTmp + nExp];
-          }
-
-          dAccumSlot = dAccum + dAccumSlot;
-          nExp = (int)*pCursor - 0x30;
-          nFracDigits++;
-          fResult--;
-          nTmp += 10;
-        } while (nExp < 10);
-      }
-    }
-    if (*pCursor == 'e' || *pCursor == 'E') {
-      pNext = pCursor + 1;
-      if (*pNext == '+') {
-        pNext = pCursor + 2;
-      }
-
-      fResult = SStrToInt(pNext);
-      nExp = fResult;
-      if ((int)fResult < 0) {
-        nExp = -fResult;
-      }
-
-      dAccum = 1.0;
-      dScale = 10.0;
-      while (true) {
-        if (nExp & 1) {
-          dAccum *= dScale;
+    if (*pStr == '.') {
+      pStr++;
+      uint32_t nDigit;
+      for (int nFracDigit = 0; (nDigit = *pStr - '0') < 10; nFracDigit++) {
+        pStr++;
+        if (nFracDigit >= 20) {
+          dResult += pow(10.0, -1 - nFracDigit) * nDigit;
+        } else {
+          dResult += gdPow10Table[nFracDigit * 10 + nDigit];
         }
-
-        nExp >>= 1;
-        if (!nExp) {
-          break;
-        }
-
-        dScale *= dScale;
       }
-
-      if ((int)fResult < 0) {
-        dAccum = 1.0 / dAccum;
-      }
-
-      dAccumSlot = dAccum * dAccumSlot;
-    }
-    if (cChar == '-') {
-      dAccumSlot = -dAccumSlot;
     }
 
-    return dAccumSlot;
+    if (*pStr == 'e' || *pStr == 'E') {
+      pStr++;
+      if (*pStr == '+') {
+        pStr++;
+      }
+      dResult *= pow(10.0, SStrToInt(pStr));
+    }
+
+    if (bNegative) {
+      return -dResult;
+    }
+    return dResult;
 }
 
 // Converts a decimal string to a float.
@@ -2366,18 +2081,6 @@ double __stdcall SStrToDouble(char * pStr) {
 // returned in ST(0), never in EAX. That explicit 4-byte round-trip is also the evidence that its twin
 // SStrToDouble @004144c0, which has no such narrowing, returns a double.
 float __stdcall SStrToFloat(char * pStr) {
-    uint32_t nAbsExp;
-    uint32_t fExpScratch;
-    int nTmp;
-    char* pCursor;
-    char* pNext;
-    int nFracDigits;
-    long double fParsedValue;
-    long double fScale;
-    long double fFracTerm;
-    long double fPowBase;
-    double dPow;
-    double dScale;
     D2_CHECKS_BEGIN;
     D2_CHECK(pStr);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0.0);
@@ -2385,177 +2088,61 @@ float __stdcall SStrToFloat(char * pStr) {
       SStrInitialize();
     }
 
-    char cFirstChar;
-    cFirstChar = *pStr;
-    if (cFirstChar == '-') {
+    BOOL bNegative = *pStr == '-';
+    if (bNegative) {
       pStr++;
     }
 
-    double dAccum;
-    dAccum = 0.0;
-    int nCurDigit;
-    nCurDigit = *pStr - 0x30;
-    if ((uint32_t)nCurDigit < 10) {
-      pCursor = pStr + 1;
-      fExpScratch = (int)pStr[1] - 0x30;
-      if (fExpScratch < 10) {
-        do {
-          nCurDigit = fExpScratch + nCurDigit * 10;
-          pCursor++;
-          if ((uint32_t)nCurDigit >= 0x19999999) {
-            nAbsExp = (uint32_t)(pCursor - pStr);
-            fExpScratch = nAbsExp;
-            dScale = 1.0;
-            dPow = 10.0;
-            if ((int)nAbsExp < 0) {
-              fExpScratch = -nAbsExp;
-            }
-
-            while (true) {
-              if (fExpScratch & 1) {
-                dScale *= dPow;
-              }
-              if (!(fExpScratch >> 1)) {
-                break;
-              }
-
-              fExpScratch >>= 1;
-              dPow *= dPow;
-            }
-
-            if ((int)nAbsExp < 0) {
-              dScale = 1.0 / dScale;
-            }
-
-            dPow = (double)nCurDigit;
-            if (nCurDigit < 0) {
-              dPow += 4294967296.0;
-            }
-
-            dAccum = dPow + dScale * dAccum;
-            nCurDigit = 0;
-            pStr = pCursor;
-          }
-
-          fExpScratch = (int)*pCursor - 0x30;
-        } while (fExpScratch < 10);
-
-        if (dAccum != 0.0) {
-          dScale = SSTR_PowDoubleInt(10.0, (int)(pCursor - pStr));
-          fParsedValue = (long double)nCurDigit;
-          if (nCurDigit < 0) {
-            fParsedValue += (long double)4294967296.0;
-          }
-
-          fParsedValue += (long double)dScale * (long double)dAccum;
-          goto parse_fraction;
+    double dResult = 0.0;
+    uint32_t nAccum = *pStr - '0';
+    char* pStart = pStr;
+    if (nAccum < 10) {
+      pStr++;
+      uint32_t nDigit;
+      while ((nDigit = *pStr - '0') < 10) {
+        nAccum = nAccum * 10 + nDigit;
+        pStr++;
+        if (nAccum >= 0x19999999) {
+          dResult = pow(10.0, (int)(pStr - pStart)) * dResult + nAccum;
+          nAccum = 0;
+          pStart = pStr;
         }
       }
     } else {
-      nCurDigit = 0;
-      pCursor = pStr;
+      nAccum = 0;
     }
 
-    fParsedValue = (long double)nCurDigit;
-    if (nCurDigit < 0) {
-      fParsedValue += (long double)4294967296.0;
+    if (dResult != 0.0) {
+      dResult = pow(10.0, (int)(pStr - pStart)) * dResult + nAccum;
+    } else {
+      dResult = nAccum;
     }
 
-    parse_fraction:
-    fPowBase = (long double)1;
-    if (*pCursor == '.') {
-      uint32_t nTmp2;
-      pNext = pCursor + 1;
-      pCursor++;
-      fExpScratch = (int)*pNext - 0x30;
-      nFracDigits = 0;
-      if (fExpScratch < 10) {
-        nTmp = 0;
-        nAbsExp = -1;
-        do {
-          pCursor++;
-          if (nFracDigits >= 0x14) {
-            nTmp2 = nAbsExp;
-            fScale = fPowBase;
-            fFracTerm = (long double)10.0;
-            if ((int)nAbsExp < 0) {
-              nTmp2 = -nAbsExp;
-            }
-
-            while (true) {
-              if (nTmp2 & 1) {
-                fScale *= fFracTerm;
-              }
-              if (!(nTmp2 >> 1)) {
-                break;
-              }
-
-              nTmp2 >>= 1;
-              fFracTerm *= fFracTerm;
-            }
-
-            if ((int)nAbsExp < 0) {
-              fScale = fPowBase / fScale;
-            }
-
-            fFracTerm = (long double)(int)fExpScratch;
-            if ((int)fExpScratch < 0) {
-              fFracTerm += (long double)4294967296.0;
-            }
-
-            fFracTerm *= fScale;
-          } else {
-            fFracTerm = (long double)gdPow10Table[nTmp + fExpScratch];
-          }
-
-          fParsedValue = fFracTerm + fParsedValue;
-          fExpScratch = (int)*pCursor - 0x30;
-          nFracDigits++;
-          nAbsExp--;
-          nTmp += 10;
-        } while (fExpScratch < 10);
-      }
-    }
-
-    double dAccumSlot = (double)fParsedValue;
-    if (*pCursor == 'e' || *pCursor == 'E') {
-      pNext = pCursor + 1;
-      if (*pNext == '+') {
-        pNext = pCursor + 2;
-      }
-
-      nAbsExp = SStrToInt(pNext);
-      fPowBase = (long double)10.0;
-      fExpScratch = nAbsExp;
-      if ((int)nAbsExp < 0) {
-        fExpScratch = -nAbsExp;
-      }
-
-      fParsedValue = (long double)1;
-      while (true) {
-        if (fExpScratch & 1) {
-          fParsedValue *= fPowBase;
+    if (*pStr == '.') {
+      pStr++;
+      uint32_t nDigit;
+      for (int nFracDigit = 0; (nDigit = *pStr - '0') < 10; nFracDigit++) {
+        pStr++;
+        if (nFracDigit >= 20) {
+          dResult += pow(10.0, -1 - nFracDigit) * nDigit;
+        } else {
+          dResult += gdPow10Table[nFracDigit * 10 + nDigit];
         }
-
-        fExpScratch >>= 1;
-        if (!fExpScratch) {
-          break;
-        }
-
-        fPowBase *= fPowBase;
       }
-
-      if ((int)nAbsExp < 0) {
-        fParsedValue = (long double)1 / fParsedValue;
-      }
-
-      fParsedValue *= (long double)dAccumSlot;
-    }
-    if (cFirstChar == '-') {
-      return (float)-fParsedValue;
     }
 
-    return (float)fParsedValue;
+    if (*pStr == 'e' || *pStr == 'E') {
+      pStr++;
+      if (*pStr == '+') {
+        pStr++;
+      }
+      dResult *= pow(10.0, SStrToInt(pStr));
+    }
+
+    if (bNegative) {
+      return (float)-dResult;
+    }
+    return (float)dResult;
 }
 
 int __stdcall UTF16_CalculateUTF8Length(uint16_t * pszUTF16, int nMaxChars, int * pnCharsRead) {
@@ -2618,108 +2205,96 @@ int __stdcall UTF16_CalculateUTF8Length(uint16_t * pszUTF16, int nMaxChars, int 
 
 // 1.14d mac: 0001d9b5
 int __stdcall SUniConvertUTF16to8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t * pszUTF16Out, int nInBytes, int * pnCharsWritten, int * pnBytesRead) {
-    uint32_t uCodepoint;
-    uint8_t* pOutCur;
-    uint32_t uSurrPair;
-    int iResult;
-    uint16_t* pOutEnd;
-    int nPszUTF16Out;
-    uint16_t* pInEnd;
-    pInEnd = pszUTF16Out;
-    if (nInBytes == 0x7fffffff) {
-      pOutEnd = (uint16_t*)-1;
-    } else {
-      pOutEnd = pszUTF16Out + nInBytes;
-    }
+    uint16_t* pSrcStart = pszUTF16Out;
+    uint8_t* pDestStart = pbUTF8;
+    uint16_t* pSrcEnd = nInBytes == 0x7fffffff ? (uint16_t*)-1 : pszUTF16Out + nInBytes;
+    int iResult = 0;
+    uint8_t* pDestEnd = pbUTF8 + nOutMaxChars;
 
-    uint8_t* pInStart;
-    pInStart = pbUTF8;
-    uint16_t* pInCur;
-    pInCur = pszUTF16Out;
-    while (pInCur < pOutEnd) {
-      uCodepoint = (uint32_t)*pInCur;
-      nPszUTF16Out = (int)0x1;
-      if (uCodepoint >= 0xd800 && uCodepoint <= 0xdbff) {
-        if (pInCur + 1 >= pOutEnd) {
+    for (;;) {
+      if (pszUTF16Out >= pSrcEnd) {
+        iResult = -1;
+        break;
+      }
+
+      uint32_t uCodepoint = *pszUTF16Out;
+      int nUnits = 1;
+      if (uCodepoint - 0xd800 <= 0x3ff) {
+        if (pszUTF16Out + 1 >= pSrcEnd) {
+          iResult = -1;
           break;
         }
 
-        uSurrPair = (uint32_t)pInCur[1];
-        if (uSurrPair >= 0xdc00 && uSurrPair <= 0xdfff) {
-          uCodepoint = (uCodepoint - 0xd7f7 << 0xa) + uSurrPair;
-          nPszUTF16Out = (int)0x2;
+        uint32_t uLowSurrogate = pszUTF16Out[1];
+        if (uLowSurrogate - 0xdc00 <= 0x3ff) {
+          uCodepoint = ((uCodepoint - 0xd800) << 10) + (uLowSurrogate - 0xdc00) + 0x10000;
+          nUnits = 2;
         }
       }
+
+      int nBytes;
       if (uCodepoint < 0x80) {
-        iResult = 1;
+        nBytes = 1;
         if (!uCodepoint) {
-          if (pInStart < pbUTF8 + nOutMaxChars) {
-            *pInStart = 0;
-            pInStart++;
-            iResult = 0;
+          if (pbUTF8 >= pDestEnd) {
+            iResult = nBytes;
+            break;
           }
 
-          goto report_counts;
+          *pbUTF8 = (uint8_t)uCodepoint;
+          pbUTF8 += nBytes;
+          break;
         }
       } else if (uCodepoint < 0x800) {
-        iResult = 2;
+        nBytes = 2;
       } else if (uCodepoint < 0x10000) {
-        iResult = 3;
+        nBytes = 3;
       } else if (uCodepoint < 0x200000) {
-        iResult = 4;
+        nBytes = 4;
       } else if (uCodepoint < 0x4000000) {
-        iResult = 5;
+        nBytes = 5;
+      } else if (uCodepoint <= 0x7fffffff) {
+        nBytes = 6;
       } else {
-        if (uCodepoint <= 0x7fffffff) {
-          iResult = 6;
-        } else {
-          uCodepoint = 0xfffd;
-          iResult = 2;
-        }
+        uCodepoint = 0xfffd;
+        nBytes = 2;
       }
 
-      pOutCur = pInStart + iResult;
-      if (pOutCur > pbUTF8 + nOutMaxChars) {
-        goto report_counts;
+      if (pbUTF8 + nBytes > pDestEnd) {
+        iResult = nBytes;
+        break;
       }
 
-      switch (iResult) {
+      pbUTF8 += nBytes;
+      switch (nBytes) {
         case 6:
-          pOutCur--;
-        *pOutCur = (uint8_t)uCodepoint & 0x3f | 0x80;
-        uCodepoint >>= 6;
+          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          uCodepoint >>= 6;
         case 5:
-          pOutCur--;
-        *pOutCur = (uint8_t)uCodepoint & 0x3f | 0x80;
-        uCodepoint >>= 6;
+          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          uCodepoint >>= 6;
         case 4:
-          pOutCur--;
-        *pOutCur = (uint8_t)uCodepoint & 0x3f | 0x80;
-        uCodepoint >>= 6;
+          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          uCodepoint >>= 6;
         case 3:
-          pOutCur--;
-        *pOutCur = (uint8_t)uCodepoint & 0x3f | 0x80;
-        uCodepoint >>= 6;
+          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          uCodepoint >>= 6;
         case 2:
-          pOutCur--;
-        *pOutCur = (uint8_t)uCodepoint & 0x3f | 0x80;
-        uCodepoint >>= 6;
+          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          uCodepoint >>= 6;
         case 1:
-          pOutCur--;
-        *pOutCur = *(uint8_t*)(gaUTF8LeadByteMarks + iResult) | (uint8_t)uCodepoint;
-        default:
-          pInCur += nPszUTF16Out;
-        pInStart = pOutCur + iResult;
+          *--pbUTF8 = (uint8_t)(gaUTF8LeadByteMarks[nBytes] | uCodepoint);
       }
+
+      pszUTF16Out += nUnits;
+      pbUTF8 += nBytes;
     }
 
-    iResult = -1;
-    report_counts:
     if (pnBytesRead) {
-      *pnBytesRead = (int)(pInCur - pInEnd);
+      *pnBytesRead = (int)(pszUTF16Out - pSrcStart);
     }
     if (pnCharsWritten) {
-      *pnCharsWritten = (int)(pInStart - pbUTF8);
+      *pnCharsWritten = (int)(pbUTF8 - pDestStart);
     }
 
     return iResult;

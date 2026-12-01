@@ -4817,110 +4817,80 @@ eD2ServerIncomingStatus __fastcall SCMD_0x61_MercEquipItem(::SGAMEDATA * pGame, 
 // @sourcefile .\PLAYER\PlrMsg.cpp
 // 1.14d mac: 00204ec7
 eD2ServerIncomingStatus __fastcall SCMD_0x63_ItemToBeltAuto(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2GSPacketClt0x63_ItemToBeltAuto * pPacket, uint32_t nSize) {
-    bool bIsBeltable;
-    BOOL bFoundSlot;
-    D2UnitStrc* pItemInInv;
-    int32_t nItemPosY;
-    
-    
-    uint32_t nGridIndex;
-    uint32_t nPrevInvPage;
-    int32_t nDbgParam;
-    uint32_t uVar1;
-    eD2ItemFlag itemFlagMask;
-    D2InventoryStrc* pInventory;
     if (nSize != 5) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
     uint32_t dwItemGUID = pPacket->dwItemGUID;
-    eD2ServerIncomingStatus eOwnerCheck = vc8_thiscall(IsPlayerTheOwner)(pGame, pUnit, dwItemGUID);
-    if (eOwnerCheck != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eOwnerCheck;
+    eD2ServerIncomingStatus eStatus = vc8_thiscall(IsPlayerTheOwner)(pGame, pUnit, dwItemGUID);
+    if (eStatus != SERVERSTATUS_OK) {
+      return eStatus;
     }
 
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory);
-    if (pItem) {
+    if (D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory)) {
       PLAYER_SendInventoryFullMessage(pUnit);
-    } else {
-      eInventoryPage invPage;
-      pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
-      if (pItem) {
-        nItemPosY = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_beltable(pItem);
-        if (nItemPosY) {
-          invPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
-          if (invPage != INVPAGE_INVENTORY) {
-            return SERVERSTATUS_BAD_PARAMS;
-          }
+      return SERVERSTATUS_BAD_DATA;
+    }
 
-          nGridIndex = 0;
-          bFoundSlot = D2Common::INVENTORY::Inventory::INVENTORY_FindBeltSlotForPotion(pUnit->pInventory, pItem, (int*)&nGridIndex);
-          if (bFoundSlot && (int)nGridIndex >= 0) {
-            dwItemGUID = Player::CheckItemMovePermission(pGame, pUnit, pItem);
-            if (dwItemGUID) {
-              pInventory = pUnit->pInventory;
-              if (!pInventory) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1821);
-                exit(-1);
-              }
+    D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);
+    if (!pItem) {
+      return SERVERSTATUS_BAD_DATA;
+    }
 
-              invPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
-              if (invPage != INVPAGE_INVENTORY) {
-                return SERVERSTATUS_BAD_DATA;
-              }
-              if (pItem->eAnimMode.ePlayerMode != Death) {
-                return SERVERSTATUS_BAD_DATA;
-              }
+    if (!D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_beltable(pItem)) {
+      return SERVERSTATUS_BAD_DATA;
+    }
 
-              pItemInInv = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem);
-              if (!pItemInInv) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x182a);
-                exit(-1);
-              }
-              if (pItem != pItemInInv) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x182b);
-                exit(-1);
-              }
+    if (D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem) != INVPAGE_INVENTORY) {
+      return SERVERSTATUS_BAD_PARAMS;
+    }
 
-              invPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
-              nPrevInvPage = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&nPrevInvPage + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)invPage);
-              nItemPosY = D2Common::Units::UNITS_GetInventoryRecordId(pUnit, invPage, pGame->bExpansion);
-              invPage = (eInventoryPage)nItemPosY;
-              nDbgParam = 0;
-              uVar1 = nPrevInvPage;
-              nItemPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pItem);
-              
-              
-              D2Common::INVENTORY::Inventory::UnusedDebug(".\\PLAYER\\PlrMsg.cpp", 0x1830, pInventory, (int32_t)(D2Common::Units::GetXPosFromDynamicPathUnit(pItem)), nItemPosY, invPage, nDbgParam, (uint8_t)((uint8_t)uVar1));
-              D2Common::ITEMS::Items::ITEM_SetItemData_ePreviousPage(pItem, (uint8_t)nPrevInvPage);
-              D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_None);
-              itemFlagMask = ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD);
-              GAME::SCmd::Send0x9DRemoveItemFromContainer(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1834), pUnit, pItem, itemFlagMask);
-              D2Common::Units::ChangeAnimMode(pItem, 4);
-              pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-              D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pItem, (char*)((intptr_t)&pPacket + 3), (char*)((intptr_t)&nSize + 3), ".\\PLAYER\\PlrMsg.cpp", 0x183b);
-              bFoundSlot = D2Common::INVENTORY::Inventory::INVENTORY_CanPlaceItemInBelt(pInventory, pItem, nGridIndex);
-              if (bFoundSlot) {
-                D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_None);
-                bFoundSlot = D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, 2);
-                if (bFoundSlot) {
-                  D2Common::Units::ChangeAnimMode(pItem, 2);
-                  itemFlagMask = ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD);
-                  GAME::SCmd::Send0x9CItemPutInBelt(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1842), pUnit, pItem, itemFlagMask);
-                }
-              }
+    int nBeltSlot = 0;
+    if (D2Common::INVENTORY::Inventory::INVENTORY_FindBeltSlotForPotion(pUnit->pInventory, pItem, &nBeltSlot) && nBeltSlot >= 0 && Player::CheckItemMovePermission(pGame, pUnit, pItem)) {
+      D2InventoryStrc* pInventory = pUnit->pInventory;
+      if (!pInventory) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1821);
+        exit(-1);
+      }
 
-              D2Common::Units::RefreshInventory(pUnit, 1);
-            }
-          }
+      if (D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem) != INVPAGE_INVENTORY || pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Container) {
+        return SERVERSTATUS_BAD_DATA;
+      }
 
-          eOwnerCheck = SERVERSTATUS_OK;
-          return (eD2ServerIncomingStatus)eOwnerCheck;
+      D2UnitStrc* pRemoved = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem);
+      if (!pRemoved) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x182a);
+        exit(-1);
+      }
+
+      if (pItem != pRemoved) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x182b);
+        exit(-1);
+      }
+
+      uint8_t nPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
+      int nInventoryRecordId = D2Common::Units::UNITS_GetInventoryRecordId(pUnit, nPage, pGame->bExpansion);
+      D2Common::INVENTORY::Inventory::UnusedDebug(".\\PLAYER\\PlrMsg.cpp", 0x1830, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), nInventoryRecordId, 0, nPage);
+      D2Common::ITEMS::Items::ITEM_SetItemData_ePreviousPage(pItem, nPage);
+      D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_None);
+      GAME::SCmd::Send0x9DRemoveItemFromContainer(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1834), pUnit, pItem, 0);
+      D2Common::Units::ChangeAnimMode(pItem, eD2ItemAnimMode_ns::Cursor);
+      pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+      char nWidth;
+      char nHeight;
+      D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pItem, &nWidth, &nHeight, ".\\PLAYER\\PlrMsg.cpp", 0x183b);
+      if (D2Common::INVENTORY::Inventory::INVENTORY_CanPlaceItemInBelt(pInventory, pItem, nBeltSlot)) {
+        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_None);
+        if (D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, 2)) {
+          D2Common::Units::ChangeAnimMode(pItem, eD2ItemAnimMode_ns::Belt);
+          GAME::SCmd::Send0x9CItemPutInBelt(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1842), pUnit, pItem, 0);
         }
       }
+
+      D2Common::Units::RefreshInventory(pUnit, 1);
     }
 
-    return SERVERSTATUS_BAD_DATA;
+    return SERVERSTATUS_OK;
 }
 
 // 1.14d mac: 00205241

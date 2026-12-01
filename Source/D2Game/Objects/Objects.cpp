@@ -1157,119 +1157,72 @@ D2UnitStrc * __stdcall OBJECT_PlaceWithCallback(::SGAMEDATA * pGame, int32_t nOb
 // Object init/spawn handler (OBJINIT slot 46): seeds a room with a population of monsters (classes 0x193/0x194, chosen 50/50 per object seed) scaled to room area ((Xsize*Ysize>>7)*0x1e>>8). Using the object-control seed it picks random in-room spawn points (modulo room width/height, power-of-2 fast path), validates each via ROOM_CheckSpawnCollision, and spawns a monster there with SpawnMonster (Neutral); on success it flags the spawner object (SetupUpdateFlag 2) and decrements the remaining count. Then it walks outward in seeded random directions (via gnDirectionXOffsets/gnDirectionYOffsets) to chain additional spawns around the first, retrying up to a bounded iteration count. Only runs while the object unit is null or dead. No return value.
 // 1.14d mac: 001edac5
 void __fastcall Objects_InitFn46(D2ObjectInitFnArg * pInitArg) {
-    D2SeedStrc* pDVar1;
-    BOOL nSpawnCount;
-    D2UnitStrc* pSpawnedMon;
-    int nWalkBase;
-    uint32_t dwTmp;
-    uint32_t nMonClassId;
-    D2DrlgRoomCoordsStrc sRoomCoords;
-    uint32_t nSeedHighTmp0;
-    uint32_t nSeedHighTmp1;
-    uint32_t nSeedHighTmp2;
-    uint32_t nSeedHighTmp3;
-    int nCurX;
-    int nCurY;
-    int nMaxRetries;
-    int nChainLength;
-    int nWalkIter;
-    D2SeedStrc sSeedRoll;
-    uint64_t ullSeedProduct2;
-    if (!(!pInitArg->pObject || pInitArg->pObject->eAnimMode.ePlayerMode == Death)) {
+    if (pInitArg->pObject && pInitArg->pObject->eAnimMode.eObjectMode != eD2ObjectAnimMode_ns::Neutral) {
       return;
     }
 
+    D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pInitArg->pRoom, &sRoomCoords);
-    D2SeedStrc* pObjCtrlSeed;
-    pObjCtrlSeed = ObjectsRgn::GetObjectControlSeed(pInitArg->pGame, pInitArg->pRoom);
-    int nRemainingToSpawn;
-    nRemainingToSpawn = (sRoomCoords.dwYSize * sRoomCoords.dwXSize >> 7) * 0x1e >> 8;
-    for (nMaxRetries = 0xc; nRemainingToSpawn > 0 && nMaxRetries > 0; nMaxRetries--) {
+    D2SeedStrc* pSeed = ObjectsRgn::GetObjectControlSeed(pInitArg->pGame, pInitArg->pRoom);
+    int nMaxRetries = 12;
+    int nRemainingToSpawn = 30 * (sRoomCoords.dwXSize * sRoomCoords.dwYSize >> 7) >> 8;
+    int nStepDistance = 5;
+    while (nRemainingToSpawn > 0) {
+      if (nMaxRetries <= 0) {
+        break;
+      }
+
+      D2CoordStrc sBase;
+      sBase.nX = sRoomCoords.dwXStart + D2_SeedRollLimited(pSeed, sRoomCoords.dwXSize - 4);
+      sBase.nY = sRoomCoords.dwYStart + D2_SeedRollLimited(pSeed, sRoomCoords.dwYSize - 4);
       D2CoordStrc sSpawnCoord;
-      dwTmp = sRoomCoords.dwXSize - 4;
-      dwTmp = D2_SeedRollLimited(pObjCtrlSeed, dwTmp);
-      nCurX = dwTmp + sRoomCoords.dwXStart;
-      dwTmp = sRoomCoords.dwYSize - 4;
-      dwTmp = D2_SeedRollLimited(pObjCtrlSeed, dwTmp);
-      nCurY = dwTmp + sRoomCoords.dwYStart;
-      sSpawnCoord.nY = nCurY;
-      sSpawnCoord.nX = nCurX;
-      nSpawnCount = ROOM_CheckSpawnCollision(pInitArg->pRoom, 3, &sRoomCoords.dwXStart, &sSpawnCoord.nX, 3);
-      if (nSpawnCount == 1) {
-        pDVar1 = pInitArg->pSeed;
-        sSeedRoll = D2_SEED_NEXT(*pDVar1);
-        pDVar1->nSeedHigh = sSeedRoll.nSeedHigh;
-        pDVar1->nSeedLow = sSeedRoll.nSeedLow;
-        pSpawnedMon = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, sSeedRoll.nSeedLow & 1 ? 0x194 : 0x193, eD2MonsterAnimMode_ns::Neutral, -1, 0);
-        if (pSpawnedMon) {
-          D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
-          nRemainingToSpawn--;
+      sSpawnCoord.nX = sBase.nX;
+      sSpawnCoord.nY = sBase.nY;
+      if (ROOM_CheckSpawnCollision(pInitArg->pRoom, 3, &sRoomCoords.dwXStart, &sSpawnCoord.nX, 3) == 1) {
+        uint32_t nRoll = D2_SeedRoll(pInitArg->pSeed);
+        int nMonClassId = MonsterUnitTrappedSoul1;
+        if (nRoll & 1) {
+          nMonClassId = MonsterUnitTrappedSoul2;
+        }
+        if (Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, nMonClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0)) {
+          D2Common::Units::ChangeAnimMode(pInitArg->pObject, eD2ObjectAnimMode_ns::Opened);
+          --nRemainingToSpawn;
         }
 
-        nChainLength = 1;
-        nSpawnCount = 1;
-        try_extend_chain:
-        dwTmp = nChainLength >> 1;
-        if ((int)dwTmp > 0) {
-          dwTmp = D2_SeedRollLimited(pObjCtrlSeed, dwTmp);
-          if (dwTmp) {
-            continue;
-          }
-        }
-        if (!nSpawnCount) {
-          continue;
-        }
-
-        nSpawnCount = 0;
-        nWalkIter = 0;
-        nWalkBase = nRemainingToSpawn;
-        if (nRemainingToSpawn < 4) {
-          nWalkBase = 4;
-        }
-
-        do {
-          if (nWalkIter >= nWalkBase * 3) {
-            if (!nSpawnCount) {
-              goto try_extend_chain;
+        int nChainLength = 1;
+        BOOL bCanPlace = TRUE;
+        while (!D2_SeedRollLimited(pSeed, nChainLength >> 1) && bCanPlace) {
+          int nTries = 0;
+          bCanPlace = FALSE;
+          int nMaxTries = 3 * (nRemainingToSpawn < 4 ? 4 : nRemainingToSpawn);
+          while (!bCanPlace) {
+            if (nTries >= nMaxTries) {
+              break;
             }
 
-            break;
+            uint32_t nDirection = D2_SeedRollLimited(pSeed, 8);
+            sBase.nX += 2 * (D2_SeedRollLimited(pSeed, nStepDistance) + nStepDistance) * gnDirectionXOffsets[nDirection];
+            sBase.nY += 2 * (D2_SeedRollLimited(pSeed, nStepDistance) + nStepDistance) * gnDirectionYOffsets[nDirection];
+            sSpawnCoord.nX = sBase.nX;
+            sSpawnCoord.nY = sBase.nY;
+            bCanPlace = ROOM_CheckSpawnCollision(pInitArg->pRoom, 3, &sRoomCoords.dwXStart, &sSpawnCoord.nX, 3);
+            ++nTries;
           }
-
-          ullSeedProduct2 = (uint64_t)pObjCtrlSeed->nSeedLow * 0x6ac690c5 + (uint64_t)pObjCtrlSeed->nSeedHigh;
-          dwTmp = (uint32_t)ullSeedProduct2 & 7;
-          sSeedRoll = D2_SEED_NEXT_VAL(ullSeedProduct2);
-          nSeedHighTmp1 = sSeedRoll.nSeedHigh;
-          *pObjCtrlSeed = sSeedRoll;
-          nCurX += ((int)(sSeedRoll.nSeedLow % 5) + 5) * gnDirectionXOffsets[dwTmp] * 2;
-          sSeedRoll = D2_SEED_NEXT_VAL(sSeedRoll);
-          pObjCtrlSeed->nSeedHigh = sSeedRoll.nSeedHigh;
-          pObjCtrlSeed->nSeedLow = sSeedRoll.nSeedLow;
-          nCurY += (sSeedRoll.nSeedLow % 5 + 5) * gnDirectionYOffsets[dwTmp] * 2;
-          sSpawnCoord.nX = nCurX;
-          sSpawnCoord.nY = nCurY;
-          nSpawnCount = ROOM_CheckSpawnCollision(pInitArg->pRoom, 3, &sRoomCoords.dwXStart, &sSpawnCoord.nX, 3);
-          nWalkIter++;
-        } while (!nSpawnCount);
-
-        pDVar1 = pInitArg->pSeed;
-        sSeedRoll = D2_SEED_NEXT(*pDVar1);
-        pDVar1->nSeedHigh = sSeedRoll.nSeedHigh;
-        pDVar1->nSeedLow = sSeedRoll.nSeedLow;
-        nMonClassId = 0x193;
-        if (sSeedRoll.nSeedLow & 1) {
-          nMonClassId = 0x194;
+          if (bCanPlace) {
+            uint32_t nChainRoll = D2_SeedRoll(pInitArg->pSeed);
+            int nChainMonClassId = MonsterUnitTrappedSoul1;
+            if (nChainRoll & 1) {
+              nChainMonClassId = MonsterUnitTrappedSoul2;
+            }
+            ++nChainLength;
+            if (Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, sBase.nX, sBase.nY, nChainMonClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0)) {
+              D2Common::Units::ChangeAnimMode(pInitArg->pObject, eD2ObjectAnimMode_ns::Opened);
+              --nRemainingToSpawn;
+            }
+          }
         }
-
-        nChainLength++;
-        pSpawnedMon = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, nCurX, nCurY, nMonClassId, eD2MonsterAnimMode_ns::Neutral, -1, 0);
-        if (pSpawnedMon) {
-          D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
-          nRemainingToSpawn--;
-        }
-
-        goto try_extend_chain;
       }
+      --nMaxRetries;
     }
 }
 
@@ -1342,211 +1295,111 @@ D2UnitStrc * __fastcall Objects_PopulateFn1(::SGAMEDATA * pGame, D2RoomStrc * pR
     static uint32_t gaObjectSpawnRackIds = 0x2; D2_STATIC_GUARD(gaObjectSpawnRackIds, "D2Game::Objects::Objects_PopulateFn1::gaObjectSpawnRackIds");
     static uint32_t gnObjectSpawnRackCount = 0x2; D2_STATIC_GUARD(gnObjectSpawnRackCount, "D2Game::Objects::Objects_PopulateFn1::gnObjectSpawnRackCount");
 
-    BOOL _nDensity;
-    int nSpreadBase;
-    BOOL BVar2;
-    int nXRange;
-    uint32_t uVar3;
-    uint32_t nRandVal;
-    uint32_t uRandSpread;
-    bool bSimpleCollision;
+    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjectClassId);
+    int nTxtSizeX = pObjectsTxt->SizeX;
+    int nTxtSizeY = pObjectsTxt->SizeY;
     D2DrlgRoomCoordsStrc sRoomCoords;
-    uint32_t nSeedHighTmp0;
-    uint32_t nSeedHighTmp1;
-    int nCurX;
-    int nCurY;
-    int nChainLen;
-    int nWalkIter;
-    int nSpawnTarget;
-    D2RoomStrc* pRoomSave;
-    uint32_t nSpreadMax;
-    int* pObjClassIdTable;
-    int64_t lSeedProduct;
-    int32_t nSpawnClassId;
-    D2ObjectsTxt* pDVar1;
-    pDVar1 = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjectClassId);
-    int nTxtSizeX;
-    nTxtSizeX = pDVar1->SizeX;
-    int nTxtSizeY;
-    nTxtSizeY = pDVar1->SizeY;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-    D2SeedStrc* pCtrlSeed;
-    pCtrlSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
-    D2SeedStrc sNextSeed;
-    sNextSeed = D2_SEED_NEXT(*pCtrlSeed);
-    *pCtrlSeed = sNextSeed;
-    if (sNextSeed.nSeedLow % 100 > (uint32_t)nChancePercent) {
+    D2SeedStrc* pSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
+    if (D2_SeedRoll(pSeed) % 100 > nChancePercent) {
       return nullptr;
     }
 
-    int nMaxRetries;
-    nMaxRetries = 0xc;
-    bool bSimpleCollisionMode;
-    bSimpleCollisionMode = false;
+    int nMaxRetries = 12;
+    bool bSimpleCollisionMode = false;
+    int* pClassIds;
+    int nClassIdCount;
+    int nSpreadRange;
+    int nSpreadBase;
     if (nObjectClassId == 3) {
-      pObjClassIdTable = gnObjectSpawnChanceCount;
-      nMaxRetries = 0x12;
-      nObjectClassId = gnObjectClassIdBarrel;
-    } else if (nObjectClassId == 0x4f || (nSpreadBase = 1 , nObjectClassId == 1)) {
-      pObjClassIdTable = gdwObjectSpawnChance1;
-      nObjectClassId = gaObjectBarrelClassIds;
+      pClassIds = gnObjectSpawnChanceCount;
+      nClassIdCount = gnObjectClassIdBarrel;
+      nMaxRetries = 18;
+      nSpreadRange = 5;
+      nSpreadBase = 5;
+    } else if (nObjectClassId == 0x4f || nObjectClassId == 1) {
+      pClassIds = gdwObjectSpawnChance1;
+      nClassIdCount = gaObjectBarrelClassIds;
+      nSpreadRange = 5;
+      nSpreadBase = 5;
+    } else if (nObjectClassId == 4) {
+      pClassIds = gaObjectSpawnChanceTbl;
+      nClassIdCount = gnObjectClassIdLight;
+      nSpreadRange = 0;
+      nSpreadBase = 1;
+      bSimpleCollisionMode = true;
+    } else if (nObjectClassId == 0x59) {
+      pClassIds = gdwObjectSpawnChance2;
+      nClassIdCount = gaObjectSpawnRackIds;
+      nSpreadRange = 5;
+      nSpreadBase = 5;
+    } else if (nObjectClassId == 0xd0 || nObjectClassId == 0xd1) {
+      pClassIds = gdwObjectSpawnChance3;
+      nClassIdCount = gnObjectSpawnRackCount;
+      nSpreadRange = 0;
+      nSpreadBase = 1;
+      bSimpleCollisionMode = true;
     } else {
-      if (nObjectClassId == 4) {
-        pObjClassIdTable = gaObjectSpawnChanceTbl;
-        nObjectClassId = gnObjectClassIdLight;
-        nSpreadMax = 0;
-        bSimpleCollisionMode = true;
-        goto place_objects;
-      }
-      if (nObjectClassId != 0x59) {
-        if (nObjectClassId != 0xd0 && nObjectClassId != 0xd1) {
-          return nullptr;
-        }
-
-        pObjClassIdTable = gdwObjectSpawnChance3;
-        nObjectClassId = gnObjectSpawnRackCount;
-        nSpreadMax = 0;
-        bSimpleCollisionMode = true;
-        goto place_objects;
-      }
-
-      pObjClassIdTable = gdwObjectSpawnChance2;
-      nObjectClassId = gaObjectSpawnRackIds;
-    }
-
-    nSpreadBase = 5;
-    nSpreadMax = 5;
-    place_objects:
-    nSpawnTarget = (int)((sRoomCoords.dwYSize * sRoomCoords.dwXSize >> 7) * (uint32_t)nDensity) >> 8;
-    D2UnitStrc* pLastSpawnedUnit;
-    pLastSpawnedUnit = 0;
-    if (nSpawnTarget <= 0) {
       return nullptr;
     }
 
-    for (; nSpawnTarget > 0; nMaxRetries--) {
-      D2CoordStrc sSpawnCoord;
+    int nClusters = (int)((sRoomCoords.dwXSize * sRoomCoords.dwYSize >> 7) * nDensity) >> 8;
+    D2UnitStrc* pLastSpawned = nullptr;
+    while (nClusters > 0) {
       if (nMaxRetries <= 0) {
-        return pLastSpawnedUnit;
+        break;
       }
 
-      nRandVal = D2_SeedRollLimited(pCtrlSeed, nObjectClassId);
-      nXRange = sRoomCoords.dwXSize - nTxtSizeX;
-      nSpawnClassId = pObjClassIdTable[nRandVal];
-      nRandVal = nXRange - 1;
-      nRandVal = D2_SeedRollLimited(pCtrlSeed, nRandVal);
-      nXRange = sRoomCoords.dwYSize - nTxtSizeY;
-      nCurX = nRandVal + sRoomCoords.dwXStart;
-      nRandVal = nXRange - 1;
-      nRandVal = D2_SeedRollLimited(pCtrlSeed, nRandVal);
-      nCurY = nRandVal + sRoomCoords.dwYStart;
-      sSpawnCoord.nY = nCurY;
-      sSpawnCoord.nX = nCurX;
-      BVar2 = ROOM_CheckSpawnCollision(pRoom, pDVar1->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX, pDVar1->SizeX);
-      if (BVar2 == 1) {
+      int nClassId = pClassIds[D2_SeedRollLimited(pSeed, nClassIdCount)];
+      D2CoordStrc sBase;
+      sBase.nX = sRoomCoords.dwXStart + D2_SeedRollLimited(pSeed, sRoomCoords.dwXSize - nTxtSizeX - 1);
+      sBase.nY = sRoomCoords.dwYStart + D2_SeedRollLimited(pSeed, sRoomCoords.dwYSize - nTxtSizeY - 1);
+      D2CoordStrc sSpawnCoord;
+      sSpawnCoord.nX = sBase.nX;
+      sSpawnCoord.nY = sBase.nY;
+      if (ROOM_CheckSpawnCollision(pRoom, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX, pObjectsTxt->SizeX) == 1) {
         if (!pRoom) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x714);
           exit(-1);
         }
 
-        UNIT::SUnit::CreateUnit(UNIT_OBJECT, nSpawnClassId, nCurX, nCurY, pGame, pRoom, 1, 0, 0);
-        nChainLen = 1;
-        _nDensity = 1;
-        pLastSpawnedUnit = 0;
-        extend_cluster:
-        nRandVal = nChainLen >> 1;
-        if ((int)nRandVal > 0) {
-          nRandVal = D2_SeedRollLimited(pCtrlSeed, nRandVal);
-          if (nRandVal) {
-            goto next_cluster;
-          }
-        }
-        if (_nDensity) {
-          _nDensity = 0;
-          nWalkIter = 0;
-          nXRange = nSpawnTarget;
-          if (nSpawnTarget < 4) {
-            nXRange = 4;
-          }
-
-          do {
-            if (nWalkIter >= nXRange * 3) {
-              if (!_nDensity) {
-                goto extend_cluster;
-              }
-
+        UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, 0, 0);
+        int nClusterSize = 1;
+        BOOL bCanPlace = TRUE;
+        pLastSpawned = nullptr;
+        while (!D2_SeedRollLimited(pSeed, nClusterSize >> 1) && bCanPlace) {
+          int nTries = 0;
+          bCanPlace = FALSE;
+          int nMaxTries = 3 * (nClusters < 4 ? 4 : nClusters);
+          while (!bCanPlace) {
+            if (nTries >= nMaxTries) {
               break;
             }
 
-            sNextSeed = D2_SEED_NEXT(*pCtrlSeed);
-            nRandVal = sNextSeed.nSeedLow & 7;
-            pCtrlSeed->nSeedHigh = sNextSeed.nSeedHigh;
-            pCtrlSeed->nSeedLow = sNextSeed.nSeedLow;
-            if (!nSpreadMax) {
-              uRandSpread = 0;
-            } else if (nSpreadMax & nSpreadMax - 1) {
-              sNextSeed = D2_SEED_NEXT_VAL(sNextSeed);
-              pCtrlSeed->nSeedHigh = sNextSeed.nSeedHigh;
-              pCtrlSeed->nSeedLow = sNextSeed.nSeedLow;
-              uRandSpread = (uint32_t)(sNextSeed.nSeedLow % nSpreadMax);
-            } else {
-              sNextSeed = D2_SEED_NEXT_VAL(sNextSeed);
-              pCtrlSeed->nSeedHigh = sNextSeed.nSeedHigh;
-              pCtrlSeed->nSeedLow = sNextSeed.nSeedLow;
-              uRandSpread = nSpreadMax - 1 & sNextSeed.nSeedLow;
-            }
-
-            nCurX += (uRandSpread + nSpreadBase) * gnDirectionXOffsets[nRandVal] * 2;
-            if (!nSpreadMax) {
-              uRandSpread = 0;
-            } else {
-              if (nSpreadMax & nSpreadMax - 1) {
-                lSeedProduct = (uint64_t)pCtrlSeed->nSeedLow * 0x6ac690c5;
-                nSeedHighTmp1 = (uint32_t)((uint64_t)lSeedProduct >> 0x20);
-                lSeedProduct += (uint64_t)pCtrlSeed->nSeedHigh;
-                uRandSpread = (uint32_t)lSeedProduct;
-                uVar3 = (uint32_t)((uint64_t)lSeedProduct >> 0x20);
-                pCtrlSeed->nSeedLow = uRandSpread;
-                uRandSpread %= nSpreadMax;
-              } else {
-                lSeedProduct = (uint64_t)pCtrlSeed->nSeedLow * 0x6ac690c5;
-                nSeedHighTmp0 = (uint32_t)((uint64_t)lSeedProduct >> 0x20);
-                lSeedProduct += (uint64_t)pCtrlSeed->nSeedHigh;
-                uRandSpread = (uint32_t)lSeedProduct;
-                uVar3 = (uint32_t)((uint64_t)lSeedProduct >> 0x20);
-                pCtrlSeed->nSeedLow = uRandSpread;
-                uRandSpread = nSpreadMax - 1 & uRandSpread;
-              }
-
-              pCtrlSeed->nSeedHigh = uVar3;
-            }
-
-            nCurY += (uRandSpread + nSpreadBase) * gnDirectionYOffsets[nRandVal] * 2;
-            sSpawnCoord.nY = nCurY;
-            sSpawnCoord.nX = nCurX;
+            uint32_t nDirection = D2_SeedRoll(pSeed) & 7;
+            sBase.nX += 2 * gnDirectionXOffsets[nDirection] * (nSpreadBase + D2_SeedRollLimited(pSeed, nSpreadRange));
+            sBase.nY += 2 * gnDirectionYOffsets[nDirection] * (nSpreadBase + D2_SeedRollLimited(pSeed, nSpreadRange));
+            sSpawnCoord.nX = sBase.nX;
+            sSpawnCoord.nY = sBase.nY;
             if (bSimpleCollisionMode) {
-              _nDensity = ROOM_CheckSpawnCollisionSimple(pRoom, pDVar1->SizeX, pDVar1->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX);
+              bCanPlace = ROOM_CheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX);
             } else {
-              _nDensity = ROOM_CheckSpawnCollision(pRoom, pDVar1->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX, pDVar1->SizeX);
+              bCanPlace = ROOM_CheckSpawnCollision(pRoom, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX, pObjectsTxt->SizeX);
             }
-
-            nWalkIter++;
-          } while (!_nDensity);
-
-          nRandVal = D2_SeedRollLimited(pCtrlSeed, nObjectClassId);
-          pLastSpawnedUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, pObjClassIdTable[nRandVal], nCurX, nCurY, pGame, pRoom, 1, 0, 0);
-          nChainLen++;
-          goto extend_cluster;
+            ++nTries;
+          }
+          if (bCanPlace) {
+            nClassId = pClassIds[D2_SeedRollLimited(pSeed, nClassIdCount)];
+            pLastSpawned = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, 0, 0);
+            ++nClusterSize;
+          }
         }
-      } else {
-        continue;
+        --nClusters;
       }
-
-      next_cluster:
-      nSpawnTarget--;
+      --nMaxRetries;
     }
 
-    return pLastSpawnedUnit;
+    return pLastSpawned;
 }
 
 // 1.14d mac: 001ec714
@@ -1785,135 +1638,90 @@ D2UnitStrc * __fastcall Objects_PopulateFn8(::SGAMEDATA * pGame, D2RoomStrc * pR
 // Level-generation object populator (density-driven scatter spawner). For a given room, rolls nChancePercent against the object control seed to decide whether to populate at all, then derives a target spawn count from room area * nDensity. Repeatedly picks random tiles inside the room's DRLG coordinate bounds, checks placement via ROOM_CheckSpawnCollisionSimple using ObjectsTxt line 7's footprint, and CreateUnits UNIT_OBJECT clusters (base class ~0xb with a small random variant). Around each valid seed it grows a cluster (up to 8 objects) by stepping in 8 directions scaled by the object's XSpace/YSpace. Deterministic via GetObjectControlSeed so all clients generate identical object layout. Side effect: spawns objects into pRoom. (Cryptic — exact object set inferred from txt line 7.)
 // 1.14d mac: 001eb124
 D2UnitStrc * __fastcall Objects_PopulateFn4(::SGAMEDATA * pGame, D2RoomStrc * pRoom, uint8_t nDensity, int32_t nObjectClassId, uint16_t nChancePercent) {
-    int _nChancePercent;
-    int _nDensity;
-    BOOL nCollisionResult;
-    uint32_t nRandVal;
-    D2DrlgRoomCoordsStrc sRoomCoords;
-    uint32_t nSeedHighTmp0;
-    uint32_t nSeedHighTmp1;
-    int nCurX;
-    int nCurY;
-    BOOL nLastCollision;
-    D2SeedStrc sSeedRoll2;
-    D2ObjectsTxt* pObjectsTxt;
-    pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(7);
+    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(7);
     if (nDensity > 0x80) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x955);
       exit(-1);
     }
 
-    int nTotalSpawned;
-    nTotalSpawned = 0;
-    D2SeedStrc* pCtrlSeed;
-    pCtrlSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
-    D2SeedStrc sSeedRoll;
-    sSeedRoll = D2_SEED_NEXT(*pCtrlSeed);
-    *pCtrlSeed = sSeedRoll;
-    if (sSeedRoll.nSeedLow % 100 > (uint32_t)nChancePercent) {
+    int nTotalSpawned = 0;
+    D2SeedStrc* pSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
+    if (D2_SeedRoll(pSeed) % 100 > nChancePercent) {
       return nullptr;
     }
 
+    D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-    int nSpawnTarget;
-    nSpawnTarget = (int)((sRoomCoords.dwYSize * sRoomCoords.dwXSize >> 7) * (uint32_t)nDensity) >> 8;
-    int nAttemptsLeft;
-    nAttemptsLeft = nSpawnTarget * 2;
-    D2UnitStrc* pLastSpawned;
-    pLastSpawned = 0;
-    while (true) {
+    int nClusters = (int)((sRoomCoords.dwXSize * sRoomCoords.dwYSize >> 7) * nDensity) >> 8;
+    int nAttemptsLeft = 2 * nClusters;
+    D2UnitStrc* pLastSpawned = nullptr;
+    while (nClusters > 0 && nAttemptsLeft > 0) {
+      int nClassId;
+      if (D2_SeedRollLimited(pSeed, 3)) {
+        nClassId = 7;
+      } else {
+        nClassId = 11;
+      }
+      D2CoordStrc sBase;
+      sBase.nX = sRoomCoords.dwXStart + D2_SeedRollLimited(pSeed, sRoomCoords.dwXSize);
+      sBase.nY = sRoomCoords.dwYStart + D2_SeedRollLimited(pSeed, sRoomCoords.dwYSize);
       D2CoordStrc sSpawnCoord;
-      if (nSpawnTarget > 0 && nAttemptsLeft > 0) {
-        sSeedRoll = D2_SEED_NEXT(*pCtrlSeed);
-        pCtrlSeed->nSeedHigh = sSeedRoll.nSeedHigh;
-        pCtrlSeed->nSeedLow = sSeedRoll.nSeedLow;
-        if (sRoomCoords.dwXSize <= 0) {
-          nRandVal = 0;
-        } else if (sRoomCoords.dwXSize & sRoomCoords.dwXSize - 1U) {
-          sSeedRoll2 = D2_SEED_NEXT_VAL(sSeedRoll);
-          pCtrlSeed->nSeedHigh = sSeedRoll2.nSeedHigh;
-          pCtrlSeed->nSeedLow = sSeedRoll2.nSeedLow;
-          nRandVal = (uint32_t)(sSeedRoll2.nSeedLow % (uint32_t)sRoomCoords.dwXSize);
-        } else {
-          sSeedRoll2 = D2_SEED_NEXT_VAL(sSeedRoll);
-          pCtrlSeed->nSeedHigh = sSeedRoll2.nSeedHigh;
-          pCtrlSeed->nSeedLow = sSeedRoll2.nSeedLow;
-          nRandVal = sRoomCoords.dwXSize - 1U & sSeedRoll2.nSeedLow;
-        }
-
-        nCurX = nRandVal + sRoomCoords.dwXStart;
-        nRandVal = D2_SeedRollLimited(pCtrlSeed, sRoomCoords.dwYSize);
-        nCurY = nRandVal + sRoomCoords.dwYStart;
-        sSpawnCoord.nY = nCurY;
-        sSpawnCoord.nX = nCurX;
-        nCollisionResult = ROOM_CheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX);
-        if (nCollisionResult != 1) {
-          goto next_attempt;
-        }
+      sSpawnCoord.nX = sBase.nX;
+      sSpawnCoord.nY = sBase.nY;
+      if (ROOM_CheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX) == 1) {
         if (!pRoom) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98d);
           exit(-1);
         }
 
-        pLastSpawned = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xb + (sSeedRoll.nSeedLow % 3 ? -4 : 0), nCurX, nCurY, pGame, pRoom, 1, 0, 0);
-        nTotalSpawned++;
-        _nChancePercent = 1;
-        if (nTotalSpawned < 8) {
-          pLastSpawned = 0;
-          nLastCollision = 1;
-          extend_cluster:
-          nRandVal = _nChancePercent >> 1;
-          if ((int)nRandVal > 0) {
-            nRandVal = D2_SeedRollLimited(pCtrlSeed, nRandVal);
-            if (nRandVal) {
-              goto next_cluster;
-            }
-          }
-          if (!nLastCollision) {
-            goto next_cluster;
-          }
+        pLastSpawned = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, 0, 0);
+        int nClusterSize = 1;
+        ++nTotalSpawned;
+        if (nTotalSpawned >= 8) {
+          return pLastSpawned;
+        }
 
-          _nDensity = 0;
-          nLastCollision = 0;
-          do {
-            if (0xe < _nDensity) {
-              if (!nLastCollision) {
-                goto extend_cluster;
-              }
-
+        BOOL bCanPlace = TRUE;
+        pLastSpawned = nullptr;
+        while (!D2_SeedRollLimited(pSeed, nClusterSize >> 1) && bCanPlace) {
+          int nTries = 0;
+          bCanPlace = FALSE;
+          while (!bCanPlace) {
+            if (nTries >= 15) {
               break;
             }
 
-            sSeedRoll = D2_SEED_NEXT(*pCtrlSeed);
-            *pCtrlSeed = sSeedRoll;
-            nRandVal = sSeedRoll.nSeedLow & 7;
-            nCurX += (uint32_t)pObjectsTxt->XSpace * gnDirectionXOffsets[nRandVal];
-            nCurY += (uint32_t)pObjectsTxt->YSpace * gnDirectionYOffsets[nRandVal];
-            sSpawnCoord.nY = nCurY;
-            sSpawnCoord.nX = nCurX;
-            nLastCollision = ROOM_CheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX);
-            _nDensity++;
-          } while (!nLastCollision);
+            uint32_t nDirection = D2_SeedRoll(pSeed) & 7;
+            sBase.nX += pObjectsTxt->XSpace * gnDirectionXOffsets[nDirection];
+            sBase.nY += pObjectsTxt->YSpace * gnDirectionYOffsets[nDirection];
+            sSpawnCoord.nX = sBase.nX;
+            sSpawnCoord.nY = sBase.nY;
+            bCanPlace = ROOM_CheckSpawnCollisionSimple(pRoom, pObjectsTxt->SizeX, pObjectsTxt->SizeY, &sRoomCoords.dwXStart, &sSpawnCoord.nX);
+            ++nTries;
+          }
+          if (!bCanPlace) {
+            continue;
+          }
 
-          sSeedRoll = D2_SEED_NEXT(*pCtrlSeed);
-          *pCtrlSeed = sSeedRoll;
-          pLastSpawned = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xb + (sSeedRoll.nSeedLow & 3 ? -4 : 0), nCurX, nCurY, pGame, pRoom, 1, 0, 0);
-          _nChancePercent++;
-          nTotalSpawned++;
+          int nNextClassId;
+          if (D2_SeedRoll(pSeed) & 3) {
+            nNextClassId = 7;
+          } else {
+            nNextClassId = 11;
+          }
+          pLastSpawned = UNIT::SUnit::CreateUnit(UNIT_OBJECT, nNextClassId, sBase.nX, sBase.nY, pGame, pRoom, 1, 0, 0);
+          ++nClusterSize;
+          ++nTotalSpawned;
           if (nTotalSpawned >= 8) {
             return pLastSpawned;
           }
-
-          goto extend_cluster;
         }
+        --nClusters;
       }
-
-      return pLastSpawned;
-      next_cluster:
-      nSpawnTarget--;
-      next_attempt:
-      nAttemptsLeft--;
+      --nAttemptsLeft;
     }
+
+    return pLastSpawned;
 }
 
 // DRLG room object-population routine (server-side, seeded). Rolls nChancePercent against the object-control RNG to decide whether to populate pRoom at all, then computes a target spawn count from room area * nDensity. Repeatedly picks random in-room cells, validates placement via ROOM_CheckSpawnCollisionSimple, and creates UNIT_OBJECT units (nObjectClassId, or a random pick from gaObjectSpawnChanceTbl when class==0x2e) with CreateUnit. Supports growing chains of adjacent objects (offset by Objects.txt XSpace/YSpace via direction tables) up to 8 spawned per cycle. Uses the deterministic LCG seed (0x6ac690c5) so all clients agree. No return.
@@ -2509,96 +2317,52 @@ void __fastcall Objects_InitFn16_Well(D2ObjectInitFnArg * pInitArg) {
 // Server-side object spawner for one object class in a room. Reads ObjectsTxt for nObjectClassId (size/orientation/selectable), advances the room RNG seed, and decides whether to spawn: a density-region check (OBJECTRGN_CheckDensityThreshold) either forces placement (up to 30 retries) or gates it on nChancePercent vs the seed roll. On success calls OBJECT_PlaceAtBiasedPosition near a spawn point, sets/clears UNITFLAG_TARGETABLE from the Selectable column, and for density spawns remaps to a shrine (OBJECT_SelectRandomShrineType, ShrinesTxt line 2) and bumps the level spawn count. Finally records the placed object's X/Y into the level RNG point set via AddPointsToLevelRngPoints1.
 // 1.14d mac: 001eaa39
 D2UnitStrc * __fastcall Objects_PopulateFn2_WaypointShrine(::SGAMEDATA * pGame, D2RoomStrc * pRoom, uint8_t nDensity, int32_t nObjectClassId, uint16_t nChancePercent) {
-    D2UnitStrc* pUnit;
-    D2ShrinesTxt* pShrinesTxt;
-    int nY;
-    int32_t nXPos;
-    D2SeedStrc* pRoomSeed;
+    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjectClassId);
+    int32_t nObjSizeX = pObjectsTxt->SizeX;
+    int32_t nObjSizeY = pObjectsTxt->SizeY;
     D2DrlgRoomCoordsStrc sRoomCoords;
-    eD2UnitType eUnitType;
-    ::SGAMEDATA* pGameSave;
-    pGameSave = pGame;
-    D2ObjectsTxt* pObjectsTxt;
-    pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjectClassId);
-    int32_t nObjSizeX;
-    nObjSizeX = pObjectsTxt->SizeX;
-    int32_t nObjSizeY;
-    nObjSizeY = pObjectsTxt->SizeY;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-    eD2LevelId eLevelId;
-    eLevelId = D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom);
-    ::SGAMEDATA* pGameLocal;
-    pGameLocal = pGameSave;
-    if (pRoom) {
-      pRoomSeed = &pRoom->sSeed;
-    } else {
-      pRoomSeed = 0;
-    }
-
-    uint32_t sNewSeed;
-    sNewSeed = D2_SeedRoll(pRoomSeed);
-    char bDensityThreshold;
-    bDensityThreshold = '\0';
-    int nMaxRetries;
-    nMaxRetries = 3;
-    BOOL bDensityThresholdResult;
-    bDensityThresholdResult = (bool)ObjectsRgn::OBJECTRGN_CheckDensityThreshold(pGameSave, eLevelId);
-    if (bDensityThresholdResult) {
-      bDensityThreshold = '\x01';
-      nMaxRetries = 0x1e;
-    } else {
-      if (sNewSeed % 100 > (uint32_t)nChancePercent) {
-        return nullptr;
-      }
-    }
-
-    BOOL bCapacityFull;
-    bCapacityFull = ObjectsRgn::OBJECTRGN_CheckPointsCapacity(pGameLocal, eLevelId);
-    if (bCapacityFull) {
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom);
+    D2SeedStrc* pRoomSeed = pRoom ? &pRoom->sSeed : nullptr;
+    uint32_t nRoll = D2_SeedRoll(pRoomSeed);
+    uint8_t bForceShrine = 0;
+    int nRetries = 3;
+    if (ObjectsRgn::OBJECTRGN_CheckDensityThreshold(pGame, eLevelId)) {
+      bForceShrine = 1;
+      nRetries = 30;
+    } else if (nRoll % 100 > nChancePercent) {
       return nullptr;
     }
 
-    for (; nMaxRetries > 0; nMaxRetries--) {
-      D2ObjectsTxt* pObjectsTxtSave;
-      pObjectsTxtSave = pObjectsTxt;
-      pUnit = OBJECT_PlaceAtBiasedPosition(pGameSave, nObjectClassId, nObjSizeX, nObjSizeY, pRoom, (uint32_t)(uint8_t)pObjectsTxtSave->Orientation, eLevelId, (pfnObjectPlaceTestCallback)ObjectsRgn::OBJECTRGN_IsPositionClearOfPoints1);
-      if (pUnit) {
-        if (pObjectsTxtSave->Selectable[pUnit->eAnimMode.ePlayerMode]) {
-          pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
+    if (ObjectsRgn::OBJECTRGN_CheckPointsCapacity(pGame, eLevelId)) {
+      return nullptr;
+    }
+
+    while (nRetries > 0) {
+      D2UnitStrc* pObject = OBJECT_PlaceAtBiasedPosition(pGame, nObjectClassId, nObjSizeX, nObjSizeY, pRoom, (uint8_t)pObjectsTxt->Orientation, eLevelId, (pfnObjectPlaceTestCallback)ObjectsRgn::OBJECTRGN_IsPositionClearOfPoints1);
+      if (pObject) {
+        if (pObjectsTxt->Selectable[D2Common::Units::GetAnimModeInline(pObject)]) {
+          pObject->eUnitFlags |= UNITFLAG_TARGETABLE;
         } else {
-          pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+          pObject->eUnitFlags &= ~UNITFLAG_TARGETABLE;
         }
 
-        pGameLocal = pGameSave;
-        if (pUnit->pUnitData.pUnitDataObject->nShrineId != 2) {
-          if (bDensityThreshold == '\0') {
-            goto record_spawn_point;
+        if (pObject->pUnitData.pUnitDataObject->nShrineId != 2) {
+          if (bForceShrine) {
+            OBJECT_RemapClassIdFromParm(pObject);
+            OBJECT_SelectRandomShrineType(pGame, 1, 2, pRoom);
+            pObject->pUnitData.pUnitDataObject->nShrineId = 2;
+            D2Common::Units::SetShrineTxtRecordInObjectData(pObject, D2Common::DATATBLS::ObjectTbls::TXT_Shrines_GetLine(2));
+            ObjectsRgn::OBJECT_IncrementLevelSpawnCount(pGame, eLevelId);
           }
-
-          OBJECT_RemapClassIdFromParm(pUnit);
-          pGameLocal = pGameSave;
-          OBJECT_SelectRandomShrineType(pGameSave, 1, 2, pRoom);
-          pUnit->pUnitData.pUnitDataObject->nShrineId = 2;
-          pShrinesTxt = D2Common::DATATBLS::ObjectTbls::TXT_Shrines_GetLine(2);
-          D2Common::Units::SetShrineTxtRecordInObjectData(pUnit, pShrinesTxt);
-        }
-
-        ObjectsRgn::OBJECT_IncrementLevelSpawnCount(pGameLocal, eLevelId);
-        record_spawn_point:
-        eUnitType = pUnit->eUnitType;
-        if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-          nY = pUnit->pPath.pStaticPath->nPosY;
-        } else if (pUnit->pPath.pDynamicPath) {
-          nY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
         } else {
-          nY = 0;
+          ObjectsRgn::OBJECT_IncrementLevelSpawnCount(pGame, eLevelId);
         }
 
-        eUnitType = pUnit->eUnitType;
-        nXPos = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        ObjectsRgn::AddPointsToLevelRngPoints1(pGameSave, eLevelId, nXPos, nY);
-        return pUnit;
+        ObjectsRgn::AddPointsToLevelRngPoints1(pGame, eLevelId, D2Common::Units::GetXPosFromDynamicPathUnitInline(pObject), D2Common::Units::GetYPosFromDynamicPathUnitInline(pObject));
+        return pObject;
       }
+      --nRetries;
     }
 
     return nullptr;

@@ -4348,73 +4348,62 @@ static void MISSMODE_HitWithArmorReduction(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // @sourcefile .\MISSILES\MissMode.cpp
 // 1.14d mac: 001d2ca7
 BOOL __fastcall Missiles_SrvHitFunc_SpawnSubMissileInvertFrameInArea(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    eD2Skills eSkillId;
-    int32_t nSkillLvl;
-    uint32_t dwFindGUID;
-    D2UnitStrc* pFoundTarget;
-    int32_t nX;
-    int32_t nY;
-    D2SkillsTxt* pSkillsTxt;
-    D2DamageStrc dmgData;
-    D2SubMissileAreaArgStrc sSubMissileArgs;
-    int nMaxCount;
-    int32_t nRadius;
     D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
-    if (pMissilesTxt && pMissilesTxt->HitSubMissile1 >= 0) {
-      D2UnitStrc* pOwner;
-      pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-      if (!pOwner) {
-        return 1;
-      }
-
-      eSkillId = D2Common::Units::Missile::GetSkillId(pUnit);
-      nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-      pSkillsTxt = TXT_Skills_GetLineInline(eSkillId);
-      if (!pSkillsTxt) {
-        return 1;
-      }
-
-      dwFindGUID = D2Common::Units::Missile::GetTargetY(pUnit);
-      pFoundTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Units::Missile::GetTargetX(pUnit), dwFindGUID);
-      if (!pFoundTarget) {
-        return 0;
-      }
-
-      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      nRadius = pMissilesTxt->sHitPar1;
-      if (nRadius <= 0) {
-        nRadius = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillsTxt->aurarangecalc, eSkillId, nSkillLvl);
-        if (nRadius < 1) {
-          nRadius = 1;
-        }
-      }
-
-      nMaxCount = pMissilesTxt->sHitPar2;
-      if (nMaxCount <= 0) {
-        nMaxCount = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillsTxt->calc[3], eSkillId, nSkillLvl);
-        if (nMaxCount < 1) {
-          nMaxCount = 1;
-        }
-      }
-
-      MISSILE_SetDamage(pGame, pOwner, pUnit, pFoundTarget, &dmgData);
-      MISSMODE_HitWithArmorReduction(pGame, pUnit, pFoundTarget, &dmgData);
-      dwFindGUID = pSkillsTxt->aurafilter;
-      if (!dwFindGUID) {
-        dwFindGUID = 0xa683;
-      }
-
-      sSubMissileArgs.eSkill = eSkillId;
-      sSubMissileArgs.nSkillLevel = nSkillLvl;
-      sSubMissileArgs.pOwner = pOwner;
-      sSubMissileArgs.pMissile = pUnit;
-      sSubMissileArgs.nSubMissileId = (int)pMissilesTxt->HitSubMissile1;
-      sSubMissileArgs.nMaxCount = nMaxCount;
-      SKILLS::SkillsServer::SKILLS_ApplyAreaEffect(pGame, pOwner, nX, nY, nRadius, dwFindGUID, MISSMODE_CreateSubMissileInvertFrame, &sSubMissileArgs, 0, ".\\MISSILES\\MissMode.cpp", 0xf65);
+    if (!pMissilesTxt || pMissilesTxt->HitSubMissile1 < 0) {
       return 1;
     }
 
+    D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+    if (!pOwner) {
+      return 1;
+    }
+
+    const eD2Skills eSkillId = D2Common::Units::Missile::GetSkillId(pUnit);
+    const int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
+    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkillId);
+    if (!pSkillsTxt) {
+      return 1;
+    }
+
+    pTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Units::Missile::GetTargetX(pUnit), D2Common::Units::Missile::GetTargetY(pUnit));
+    if (!pTarget) {
+      return 0;
+    }
+
+    const int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nRadius = pMissilesTxt->sHitPar1;
+    if (nRadius <= 0) {
+      nRadius = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillsTxt->aurarangecalc, eSkillId, nSkillLvl);
+      if (nRadius < 1) {
+        nRadius = 1;
+      }
+    }
+
+    int nMaxCount = pMissilesTxt->sHitPar2;
+    if (nMaxCount <= 0) {
+      nMaxCount = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillsTxt->calc[3], eSkillId, nSkillLvl);
+      if (nMaxCount < 1) {
+        nMaxCount = 1;
+      }
+    }
+
+    D2DamageStrc dmgData;
+    MISSILE_SetDamage(pGame, pOwner, pUnit, pTarget, &dmgData);
+    MISSMODE_HitWithArmorReduction(pGame, pUnit, pTarget, &dmgData);
+    uint32_t dwAuraFilter = pSkillsTxt->aurafilter;
+    if (!dwAuraFilter) {
+      dwAuraFilter = 0xa683;
+    }
+
+    D2SubMissileAreaArgStrc sSubMissileArgs;
+    sSubMissileArgs.eSkill = eSkillId;
+    sSubMissileArgs.nSkillLevel = nSkillLvl;
+    sSubMissileArgs.pOwner = pOwner;
+    sSubMissileArgs.pMissile = pUnit;
+    sSubMissileArgs.nSubMissileId = pMissilesTxt->HitSubMissile1;
+    sSubMissileArgs.nMaxCount = nMaxCount;
+    SKILLS::SkillsServer::SKILLS_ApplyAreaEffect(pGame, pOwner, nX, nY, nRadius, dwAuraFilter, MISSMODE_CreateSubMissileInvertFrame, &sSubMissileArgs, 0, ".\\MISSILES\\MissMode.cpp", 0xf65);
     return 1;
 }
 

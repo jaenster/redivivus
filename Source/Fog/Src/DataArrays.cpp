@@ -144,27 +144,23 @@ void __fastcall FOG_CloseDataArray(D2DataArrayStrc * pDataArray) {
 }
 
 void __fastcall FOG_ArrayFreeAtIndex(D2DataArrayStrc * pDataArray, int nHandle) {
-    int* piHighWaterMark;
     short int* pArrayEntry = FOG_GetDataArrayEntry(pDataArray, nHandle);
     if (!pArrayEntry) {
       ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xfd);
       exit(-1);
     }
 
-    *pArrayEntry = 0;
-    int nSlotIndex = (int)(short int)((uint32_t)nHandle >> 0x10);
+    short int nSlotIndex = (short int)(nHandle >> 16);
+    short int* pScan = pArrayEntry;
+    *pScan = 0;
     if (nSlotIndex < pDataArray->nNextFreeIndex) {
       pDataArray->nNextFreeIndex = nSlotIndex;
     }
     if (nSlotIndex == pDataArray->nHighestUsedIndex) {
       do {
-        pArrayEntry = (short int*)((char*)pArrayEntry - pDataArray->nObjectSize);
-        piHighWaterMark = &pDataArray->nHighestUsedIndex;
-        (*piHighWaterMark)--;
-        if (*piHighWaterMark < 0) {
-          break;
-        }
-      } while (!*pArrayEntry);
+        pScan = (short int*)((char*)pScan - pDataArray->nObjectSize);
+        pDataArray->nHighestUsedIndex--;
+      } while (pDataArray->nHighestUsedIndex >= 0 && !*pScan);
     }
 
     pDataArray->nUsedCount--;

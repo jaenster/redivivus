@@ -693,9 +693,8 @@ static int __fastcall SKILLS_GetOpcodePrecedence(uint8_t opcode, CalcGetFunction
     return 0;
 }
 
-// Shunting-yard step for compiling a skill calc (skills.txt formula) into RPN bytecode. Given the current output write pointer, an operator-stack/parser-state struct (count at +0x140, accumulated precedence at +0x144, op array at base, arg array at +0x40), the output buffer/size, and an incoming token (bToken) with its function/arg payload: pops higher-or-equal precedence operators from the stack into the output (respecting the INT_ARRAY_006fc874 precedence table and SKILLS_GetOpcodePrecedence) until a lower-precedence/paren/end is hit, then either pushes the new operator/operand or, for end-of-expression (token 0), terminates the output with a 0 byte. Returns the advanced write pointer, or NULL on buffer overflow / stack overflow (writing a 0 to the buffer start to mark failure).
-static uint8_t * __stdcall SKILLS_EmitFormulaBytecode(uint8_t * pWritePtr, D2SkillCalcOperandStackStrc * pOperatorStack, uint8_t * pBuffer, int nBufferSize, uint8_t bToken, CalcGetFunctionParameterCount_t pFunction, uint32_t nFunctionArg) {
-    // Static local variables (originally global data)
+// Whether the pending operator bPrevToken binds at least as tightly as bToken, so it is emitted first.
+static inline int SKILLS_PendingOpPrecedesInline(uint8_t bPrevToken, uint8_t bToken) {
     static uint8_t gaCalcOpcodePrecedence[24] = {
     0x17,
     0x1,
@@ -721,63 +720,67 @@ static uint8_t * __stdcall SKILLS_EmitFormulaBytecode(uint8_t * pWritePtr, D2Ski
     0x15,
     0x16,
     0x0
-}; D2_STATIC_GUARD(gaCalcOpcodePrecedence, "Fog::Skills::SKILLS_EmitFormulaBytecode::gaCalcOpcodePrecedence");
+}; D2_STATIC_GUARD(gaCalcOpcodePrecedence, "Fog::Skills::SKILLS_PendingOpPrecedesInline::gaCalcOpcodePrecedence");
 
-    int nPrecedence;
-    int nWriteOffset;
-    if (pOperatorStack->nTop > 0) {
-      uint8_t opcode;
-      nWriteOffset = (int)(pWritePtr - pBuffer);
-      do {
-        opcode = pOperatorStack->abTokenTypes[pOperatorStack->nTop - 1];
-        if (opcode == 1 || bToken == 1 || opcode >= 0x17 || gaCalcOpcodePrecedence[opcode] < bToken) {
-          break;
-        }
 
-        nPrecedence = SKILLS_GetOpcodePrecedence(opcode, pFunction, nFunctionArg);
-        if (pOperatorStack->nPrecedenceDepth < nPrecedence) {
-          goto clear_and_fail;
-        }
-        if (nWriteOffset >= nBufferSize) {
-          *pBuffer = 0;
-          return nullptr;
-        }
-
-        nWriteOffset++;
-        *pWritePtr = opcode;
-        pOperatorStack->nTop--;
-        pOperatorStack->nPrecedenceDepth += 1 - nPrecedence;
-        pWritePtr++;
-      } while (pOperatorStack->nTop > 0);
+    if (bPrevToken == 1 || bToken == 1 || bPrevToken >= 0x17) {
+      return 0;
     }
-    if (bToken != 0x17 && bToken != 3) {
-      if (!bToken) {
-        goto emit_terminator;
+
+    return gaCalcOpcodePrecedence[bPrevToken] >= bToken;
+}
+
+// Shunting-yard step for compiling a skill calc (skills.txt formula) into RPN bytecode. Given the current output write pointer, an operator-stack/parser-state struct (count at +0x140, accumulated precedence at +0x144, op array at base, arg array at +0x40), the output buffer/size, and an incoming token (bToken) with its function/arg payload: pops higher-or-equal precedence operators from the stack into the output (respecting the INT_ARRAY_006fc874 precedence table and SKILLS_GetOpcodePrecedence) until a lower-precedence/paren/end is hit, then either pushes the new operator/operand or, for end-of-expression (token 0), terminates the output with a 0 byte. Returns the advanced write pointer, or NULL on buffer overflow / stack overflow (writing a 0 to the buffer start to mark failure).
+static uint8_t * __stdcall SKILLS_EmitFormulaBytecode(uint8_t * pWritePtr, D2SkillCalcOperandStackStrc * pOperatorStack, uint8_t * pBuffer, int nBufferSize, uint8_t bToken, CalcGetFunctionParameterCount_t pFunction, uint32_t nFunctionArg) {
+    while (pOperatorStack->nTop > 0) {
+      uint8_t bPrevToken = pOperatorStack->abTokenTypes[pOperatorStack->nTop - 1];
+      if (!SKILLS_PendingOpPrecedesInline(bPrevToken, bToken)) {
+        break;
       }
-      if (pOperatorStack->nTop >= 0x40) {
+
+      int nOperandCount = SKILLS_GetOpcodePrecedence(bPrevToken, pFunction, nFunctionArg);
+      if (pOperatorStack->nPrecedenceDepth < nOperandCount) {
+        *pBuffer = 0;
+        return nullptr;
+      }
+      if (pWritePtr - pBuffer >= nBufferSize) {
         *pBuffer = 0;
         return nullptr;
       }
 
-      pOperatorStack->abTokenTypes[pOperatorStack->nTop] = bToken;
-      pOperatorStack->adwTokenValues[pOperatorStack->nTop] = nFunctionArg;
-      pOperatorStack->nTop++;
-    }
-    if (bToken) {
-      return pWritePtr;
+      *pWritePtr = bPrevToken;
+      pOperatorStack->nTop--;
+      pOperatorStack->nPrecedenceDepth += 1 - nOperandCount;
+      pWritePtr++;
     }
 
-    emit_terminator:
-    if (pWritePtr != pBuffer) {
-      if ((intptr_t)pWritePtr - (intptr_t)pBuffer < nBufferSize) {
-        *pWritePtr = 0;
-        return pWritePtr + 1;
+    if (bToken != 0x17 && bToken != 3) {
+      if (bToken) {
+        if (pOperatorStack->nTop >= 0x40) {
+          *pBuffer = 0;
+          return nullptr;
+        }
+
+        pOperatorStack->abTokenTypes[pOperatorStack->nTop] = bToken;
+        pOperatorStack->adwTokenValues[pOperatorStack->nTop] = nFunctionArg;
+        pOperatorStack->nTop++;
+      }
+    }
+
+    if (!bToken) {
+      if (pWritePtr == pBuffer) {
+        return nullptr;
+      }
+      if (pWritePtr - pBuffer >= nBufferSize) {
+        *pBuffer = 0;
+        return nullptr;
       }
 
-      clear_and_fail:
-      *pBuffer = 0;
+      *pWritePtr = 0;
+      pWritePtr++;
     }
-    return nullptr;
+
+    return pWritePtr;
 }
 
 static uint8_t * __fastcall SKILLS_WriteValueToBuffer(uint8_t * pWritePtr, uint8_t * pBase, int nValue, int nBufferSize, D2QuestDataA5Q2Strc * pStruct) {

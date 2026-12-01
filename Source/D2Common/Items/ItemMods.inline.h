@@ -37,7 +37,7 @@ static inline D2ItemsTxt * Unreferenced_0065e9b0Inline(D2UnitStrc * pUnit, D2Uni
 
 // The roll of a property's min..max range as the game expands it in each property function: the
 // bounds are swapped when reversed, and items of version 1 and later include the upper bound.
-D2_FORCEINLINE int32_t ITEMMODS_RollPropertyValueInline(D2UnitStrc * pItem, int32_t nMin, int32_t nMax) {
+static D2_FORCEINLINE int32_t ITEMMODS_RollPropertyValueInline(D2UnitStrc * pItem, int32_t nMin, int32_t nMax) {
     if (nMax == nMin) {
       return nMin;
     }
