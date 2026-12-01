@@ -4,24 +4,24 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::_3rdparty::zlib::zutil { constexpr auto d2lua_ov_13708 = &zlibVersion; }
-namespace Storm::_3rdparty::zlib::zutil { constexpr auto d2lua_ov_13709 = &zlibCompileFlags; }
-namespace Storm::_3rdparty::zlib::zutil { constexpr auto d2lua_ov_13710 = &zError; }
-namespace Storm::_3rdparty::zlib::zutil { constexpr auto d2lua_ov_13711 = &zcalloc; }
-namespace Storm::_3rdparty::zlib::zutil { constexpr auto d2lua_ov_13712 = &zcfree; }
+namespace Storm::_3rdparty::zlib::zutil { constexpr auto d2lua_ov_13707 = &zlibVersion; }
+namespace Storm::_3rdparty::zlib::zutil { constexpr auto d2lua_ov_13708 = &zlibCompileFlags; }
+namespace Storm::_3rdparty::zlib::zutil { constexpr auto d2lua_ov_13709 = &zError; }
+namespace Storm::_3rdparty::zlib::zutil { constexpr auto d2lua_ov_13710 = &zcalloc; }
+namespace Storm::_3rdparty::zlib::zutil { constexpr auto d2lua_ov_13711 = &zcfree; }
 
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.zutil.zlibVersion", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13708, "p");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.zutil.zlibCompileFlags", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13709, "n");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.zutil.zError", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13710, "pn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.zutil.zcalloc", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13711, "ppnn");
-D2LUA_OV_CHECK("Storm._3rdparty.zlib.zutil.zcfree", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13712, "vpp");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.zutil.zlibVersion", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13707, "p");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.zutil.zlibCompileFlags", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13708, "n");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.zutil.zError", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13709, "pn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.zutil.zcalloc", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13710, "ppnn");
+D2LUA_OV_CHECK("Storm._3rdparty.zlib.zutil.zcfree", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13711, "vpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13708, "Storm._3rdparty.zlib.zutil.zlibVersion", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13708, 6, "p", "char"),
-    D2LUA_OV(13709, "Storm._3rdparty.zlib.zutil.zlibCompileFlags", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13709, 6, "n", ""),
-    D2LUA_OV(13710, "Storm._3rdparty.zlib.zutil.zError", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13710, 6, "pn", "char"),
-    D2LUA_OV(13711, "Storm._3rdparty.zlib.zutil.zcalloc", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13711, 6, "ppnn", "void|void"),
-    D2LUA_OV(13712, "Storm._3rdparty.zlib.zutil.zcfree", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13712, 6, "vpp", "void|void"),
+    D2LUA_OV(13707, "Storm._3rdparty.zlib.zutil.zlibVersion", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13707, 6, "p", "char"),
+    D2LUA_OV(13708, "Storm._3rdparty.zlib.zutil.zlibCompileFlags", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13708, 6, "n", ""),
+    D2LUA_OV(13709, "Storm._3rdparty.zlib.zutil.zError", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13709, 6, "pn", "char"),
+    D2LUA_OV(13710, "Storm._3rdparty.zlib.zutil.zcalloc", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13710, 6, "ppnn", "void|void"),
+    D2LUA_OV(13711, "Storm._3rdparty.zlib.zutil.zcfree", ::Storm::_3rdparty::zlib::zutil::d2lua_ov_13711, 6, "vpp", "void|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_3rdparty_zlib_zutil = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

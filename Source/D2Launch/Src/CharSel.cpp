@@ -191,14 +191,6 @@ void __stdcall UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide() {
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(gnCharSelImageOffset, 1);
 }
 
-// Recolours every realm row while a character is selected. Expanded inline by its callers;
-// 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
-static inline void CHARSEL_ResetRealmRowColors() {
-    if (gnCharSelSelectedIndex) {
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineColor(gpWinTextBoxRealmSelect, -1, 4);
-    }
-}
-
 static void CHARSEL_SelectRealmInDropdown(char * szText) {
     char* pszRealmName;
     int32_t nCmp;
@@ -1910,7 +1902,9 @@ BOOL __stdcall CHARSEL_OnPressPumpRealmCharListLoad(D2ControlMsg * pControlMsg) 
     char* szText;
     switch (gnCharSelBNetLoadState) {
       case 1:
-        CHARSEL_ResetRealmRowColors();
+        if (gnCharSelSelectedIndex) {
+          D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineColor(gpWinTextBoxRealmSelect, -1, 4);
+        }
 
         CHARSEL_SelectRealmInDropdown(gszPendingRealmName);
         MainMenus::MAINMENU_ConnectToRealm((uint8_t*)gszPendingRealmName, 1);
@@ -1938,7 +1932,9 @@ BOOL __stdcall CHARSEL_OnPressPumpRealmCharListLoad(D2ControlMsg * pControlMsg) 
         szText = (char*)D2MCPClient::McpConnect::MCPCONNECT_GetCharListPacket();
         if (szText) {
           gnCharSelBNetLoadState = 0;
-          CHARSEL_ResetRealmRowColors();
+          if (gnCharSelSelectedIndex) {
+            D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineColor(gpWinTextBoxRealmSelect, -1, 4);
+          }
 
           CHARSEL_ParseRealmCharList(gszPendingRealmName, szText, 1);
         }
@@ -2220,7 +2216,6 @@ void StaticInit_pBetaRealmNames() {
     }
 }
 
-static void * keep_00437c90 = (0 ? (CHARSEL_ResetRealmRowColors(), (void *)0) : (void *)0);
 } // namespace D2Launch::CharSel
 
 // =============================================================================

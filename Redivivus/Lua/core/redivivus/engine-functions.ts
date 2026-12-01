@@ -13046,7 +13046,6 @@ export interface NS_D2Launch_CharSel<T extends Tier> {
     readonly "CHARSEL_ParseRealmCharList": EngineFunction<(this: void, szRealmName: P<T, "char"> | undefined, szText: P<T, "char"> | undefined, bShouldCache: number) => void>;
     readonly "CHARSEL_RequestRealmCharList": EngineFunction<(this: void, szRealmName: P<T, "char"> | undefined) => void>;
     readonly "CHARSEL_ResetCharListUI": EngineFunction<(this: void) => void>;
-    readonly "CHARSEL_ResetRealmRowColors": EngineFunction<(this: void) => void>;
     readonly "CHARSEL_ScrollCharList": EngineFunction<(this: void, nScrollDelta: number) => void>;
     readonly "CHARSEL_SelectRealmInDropdown": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => void>;
     readonly "CHARSEL_SetStatusMessage": EngineFunction<(this: void, nStatusCode: number) => void>;

@@ -1537,7 +1537,6 @@ start	end	name	tu	symbol	method	detail
 00437ab0	00437b86	D2Launch::CharSel::CHARSEL_CacheRealmData	Source/D2Launch/Src/CharSel	?CHARSEL_CacheRealmData@CharSel@D2Launch@@YIXPADPAXI@Z	sourcemap	sourcemap CharSel.cpp.map
 00437b90	00437be1	D2Launch::CharSel::CHARSEL_FreeCachedRealmData	Source/D2Launch/Src/CharSel	?CHARSEL_FreeCachedRealmData@CharSel@D2Launch@@YGXXZ	sourcemap	sourcemap CharSel.cpp.map
 00437bf0	00437c88	D2Launch::CharSel::UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide	Source/D2Launch/Src/CharSel	?UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide@CharSel@D2Launch@@YGXXZ	sourcemap	sourcemap CharSel.cpp.map
-00437c90	00437caa	D2Launch::CharSel::CHARSEL_ResetRealmRowColors	Source/D2Launch/Src/CharSel	?CHARSEL_ResetRealmRowColors@CharSel@D2Launch@@YAXXZ	sourcemap	sourcemap CharSel.cpp.map
 00437cb0	00437cfa	D2Launch::CharSel::CHARSEL_SelectRealmInDropdown	Source/D2Launch/Src/CharSel	?CHARSEL_SelectRealmInDropdown@CharSel@D2Launch@@YAXPAD@Z	sourcemap	sourcemap CharSel.cpp.map
 00437d00	00437d06	D2Launch::CharSel::GetPreferedRealm	Source/D2Launch/Src/CharSel	?GetPreferedRealm@CharSel@D2Launch@@YGPADXZ	sourcemap	sourcemap CharSel.cpp.map
 00437d10	00437d13	D2Client::UI::ui::UI_GoldInputCallback_ReturnZero_Unref_00437d10	Source/D2Client/UI/ui	?UI_GoldInputCallback_ReturnZero_Unref_00437d10@ui@UI@D2Client@@YAHXZ	sourcemap	sourcemap ui.cpp.map
