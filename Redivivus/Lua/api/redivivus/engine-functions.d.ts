@@ -11702,7 +11702,7 @@ export interface NS_D2Game_SKILLS_Items<T extends Tier> {
     readonly "ITEMMOD_RollMagicAffixVersioned": EngineFunction<(this: void, pUnit: U<T> | undefined, bSpawnableOnly: number, bForceRoll: number, bApplyAffixStats: number, bIsPrefix: number, nForcedAffix: number) => number>;
     readonly "ITEMMOD_RollMagicAffixVersionedEx": EngineFunction<(this: void, pUnit: U<T> | undefined, bSpawnableOnly: number, bForceRoll: number, bApplyAffixStats: number, bIsPrefix: number, nForcedAffix: number, nAutoMagicGroup: number) => number>;
     readonly "ITEMMOD_RollRareAffixes": EngineFunction<(this: void, pUnit: U<T> | undefined, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined) => number>;
-    readonly "ITEMMOD_RollStaffModSkills": EngineFunction<(this: void, pUnit: U<T> | undefined, eSkill: number, nSkillBaseId: number) => number>;
+    readonly "ITEMMOD_RollStaffModSkills": EngineFunction<(this: void, pUnit: U<T> | undefined, nItemLevel: number, nClassFirstSkill: number) => void>;
     readonly "ITEMMOD_RollSuperiorQualityMods": EngineFunction<(this: void, pUnit: U<T> | undefined, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined) => number>;
     readonly "ITEMMOD_SelectMagicAffixVersioned": EngineFunction<(this: void, pUnit: U<T> | undefined, bIsPrefix: number) => number>;
     readonly "RollPrefixes": EngineFunction<(this: void, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined, pUnit: U<T> | undefined) => number>;
@@ -12373,7 +12373,7 @@ export interface NS_D2Game_UNIT_SUNITNPC<T extends Tier> {
     readonly "SUNITNPC_OnInteractHeal": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, pNpc: U<T> | undefined) => void>;
     readonly "SUNITNPC_OpenTradeScreen": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, pNpc: U<T> | undefined, pItem: U<T> | undefined, nNpcDataIdx: number) => number>;
     readonly "SUNITNPC_ProcessNpcAction": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pNpc: U<T> | undefined, nMode: number) => void>;
-    readonly "SUNITNPC_ProcessRepair": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nNpcGUID: number, nItemGUID: number, dwParam: number, nParam: number) => void>;
+    readonly "SUNITNPC_ProcessRepair": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nNpcGUID: number, nItemGUID: number, dwParam: number, nRepairFlags: number) => number>;
     readonly "SUNITNPC_RefreshHirelingItemStats": EngineFunction<(this: void, pHireling: U<T> | undefined) => number>;
     readonly "SUNITNPC_RefreshNpcItem": EngineFunction<(this: void, pPlayerUnit: U<T> | undefined, pUnit: U<T> | undefined, pItem: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, nParam2: number) => void>;
     readonly "SUNITNPC_RemoveCurableStates": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
@@ -12385,7 +12385,7 @@ export interface NS_D2Game_UNIT_SUNITNPC<T extends Tier> {
     readonly "SUNITNPC_RepairItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pItem: U<T> | undefined, pPlayer: U<T> | undefined) => void>;
     readonly "SUNITNPC_ResurrectHireling": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, pHireling: U<T> | undefined) => void>;
     readonly "SUNITNPC_ResurrectMerc": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nNpcGUID: number) => void>;
-    readonly "SUNITNPC_RollStoreItemQuality": EngineFunction<(this: void, pSeed: P<T, "D2SeedStrc"> | undefined, nItemLevel: number) => number>;
+    readonly "SUNITNPC_RollStoreItemQuality": EngineFunction<(this: void, pSeed: P<T, "D2SeedStrc"> | undefined, dwItemCode: number, nItemLevel: number) => number>;
     readonly "SUNITNPC_RollTradeListItemCode": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pSeed: P<T, "D2SeedStrc"> | undefined, dwReserved: number, pdwOutItemCode: P<T, "uint32_t"> | undefined, pdwReservedOut: P<T, "uint32_t"> | undefined) => number>;
     readonly "SUNITNPC_SellItem": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pPlayer: U<T> | undefined, nNpcGUID: number, nItemGUID: number, nMode: number, nPrice: number) => number>;
     readonly "SUNITNPC_SetItemForNpc": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, bVendorItem: number, dwParam: number) => void>;
