@@ -189,25 +189,17 @@ namespace D2Client::UNIT {
 static void __stdcall ITEM_ApplySocketableAndEquipStats(int32_t bForceActive, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     D2ItemsTxt* pItemsTxt;
     D2GemsTxt* pGemsTxt;
-    int32_t bDualWieldActive;
     if (!pUnit) {
       return;
     }
 
-    struct D2InventoryStrc* t2_c3 = pUnit->pInventory;
-    uint32_t bIsGemOrRune = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Gem);
-    if (bIsGemOrRune) {
-      if (pUnit->eUnitType != UNIT_ITEM) {
+    if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Gem)) {
+      if (D2Common::Units::GetTypeInline(pUnit) != UNIT_ITEM) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30);
         exit(-1);
       }
-      if (!pUnit2) {
-        bIsGemOrRune = -1;
-      } else {
-        bIsGemOrRune = pUnit2->nClassId;
-      }
 
-      pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(bIsGemOrRune);
+      pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pUnit2));
       if (!pItemsTxt) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x32);
         exit(-1);
@@ -220,56 +212,42 @@ static void __stdcall ITEM_ApplySocketableAndEquipStats(int32_t bForceActive, D2
       }
 
       D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(2, nullptr, pUnit2, (D2MagicAffixTxt*)pGemsTxt, D2Common::ITEMS::Items::ITEM_GetItemsTxt_bGemApplyType(pUnit), 0);
-    } else {
-      bIsGemOrRune = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Rune);
-      if (bIsGemOrRune) {
-        if (pUnit->eUnitType != UNIT_ITEM) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a);
-          exit(-1);
-        }
-        if (!pUnit2) {
-          bIsGemOrRune = -1;
-        } else {
-          bIsGemOrRune = pUnit2->nClassId;
-        }
-
-        pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(bIsGemOrRune);
-        if (!pItemsTxt) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c);
-          exit(-1);
-        }
-
-        pGemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Gems_GetLine(pItemsTxt->dwGemOffset);
-        if (!pGemsTxt) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3e);
-          exit(-1);
-        }
-
-        D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(5, pUnit, pUnit2, (D2MagicAffixTxt*)pGemsTxt, D2Common::ITEMS::Items::ITEM_GetItemsTxt_bGemApplyType(pUnit), 0);
-      } else {
-        D2Common::ITEM_ProcessSetItemEquip(pUnit, pUnit2, 0, 0);
+    } else if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Rune)) {
+      if (D2Common::Units::GetTypeInline(pUnit) != UNIT_ITEM) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a);
+        exit(-1);
       }
+
+      pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(D2Common::Units::GetClassIdInline(pUnit2));
+      if (!pItemsTxt) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c);
+        exit(-1);
+      }
+
+      pGemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Gems_GetLine(pItemsTxt->dwGemOffset);
+      if (!pGemsTxt) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3e);
+        exit(-1);
+      }
+
+      D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(5, pUnit, pUnit2, (D2MagicAffixTxt*)pGemsTxt, D2Common::ITEMS::Items::ITEM_GetItemsTxt_bGemApplyType(pUnit), 0);
+    } else {
+      D2Common::ITEM_ProcessSetItemEquip(pUnit, pUnit2, 0, 0);
     }
 
-    BOOL bDisabled = D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_DISABLED, 0x48, ".\\UNIT\\Item.cpp");
-    if (bDisabled) {
+    if (D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_DISABLED, 0x48, ".\\UNIT\\Item.cpp")) {
       return;
     }
-    if (pUnit->eUnitType == UNIT_PLAYER) {
-      D2UnitStrc* pEquippedWeapon;
-      pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(t2_c3);
-      bDisabled = D2Common::Units::CanDualWield(pUnit);
-      if (bDisabled) {
-        bDualWieldActive = 1;
-        if (pEquippedWeapon && pUnit2 != pEquippedWeapon) {
-          bIsGemOrRune = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon);
-          if (bIsGemOrRune) {
-            bDualWieldActive = 0;
-          }
+
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+      D2UnitStrc* pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
+      if (D2Common::Units::CanDualWield(pUnit)) {
+        int32_t bDualWieldActive = 1;
+        if (pEquippedWeapon && pUnit2 != pEquippedWeapon && D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon)) {
+          bDualWieldActive = 0;
         }
 
-        bDisabled = D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_BROKEN, 100, ".\\UNIT\\Item.cpp");
-        if (bDisabled && !bForceActive) {
+        if (D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_BROKEN, 100, ".\\UNIT\\Item.cpp") && !bForceActive) {
           return;
         }
 
@@ -278,8 +256,7 @@ static void __stdcall ITEM_ApplySocketableAndEquipStats(int32_t bForceActive, D2
       }
     }
 
-    bDisabled = D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_BROKEN, 0x70, ".\\UNIT\\Item.cpp");
-    if (!(!bDisabled || bForceActive)) {
+    if (D2Common::ITEMS::Items::CheckItemFlag(pUnit2, ITEMFLAG_BROKEN, 0x70, ".\\UNIT\\Item.cpp") && !bForceActive) {
       return;
     }
 
