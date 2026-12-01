@@ -101,6 +101,7 @@ start	end	name	tu	symbol	method	detail
 00405250	004053e2	Fog::Engine::Application::DEBUG_FormatAddressInfo	Source/Fog/Engine/Application	?DEBUG_FormatAddressInfo@Application@Engine@Fog@@YG_NIPAUD2FogAddressInfoStrc@@@Z	sourcemap	sourcemap Application.cpp.map
 004053f0	0040540b	Storm::Source::SMem::MISC_OperatorDeleteShim	3rdparty/crashy/Report	?MISC_OperatorDeleteShim@SMem@Source@Storm@@YAXPAX@Z	sourcemap	sourcemap SMem.cpp.map (the copy the link keeps, 3rdparty/crashy/Report)
 00405410	00405427	Game::Main::MISC_OperatorNewShim	Source/Game/Main	?MISC_OperatorNewShim@Main@Game@@YAPAXI@Z	sourcemap	sourcemap Main.cpp.map
+00405430	0040544d	Game::Main::MISC_GetD2IniPath	Source/Game/Main	?MISC_GetD2IniPath@Main@Game@@YAXPAD@Z	sourcemap	sourcemap Main.cpp.map
 00405450	00405550	Game::Main::MISC_GetValueFromD2Ini	Source/Game/Main	?MISC_GetValueFromD2Ini@Main@Game@@YGXPAUD2IniConfigStrc@@@Z	sourcemap	sourcemap Main.cpp.map
 00405550	0040556c	Game::Main::Unreferenced_00405550	Source/Game/Main	?Unreferenced_00405550@Main@Game@@YIXPAD@Z	sourcemap	sourcemap Main.cpp.map
 00405570	004055c9	Game::Main::INI_FindConfigValueIndex	Source/Game/Main	?INI_FindConfigValueIndex@Main@Game@@YGHPAE@Z	sourcemap	sourcemap Main.cpp.map
