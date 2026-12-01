@@ -4,90 +4,90 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10138 = &Q32_NotifyQuestState; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10139 = &Q32_Callback02_NpcDeactivate; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10140 = &Q32_UpdateQuestStep; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10141 = &Q32_Callback11_ScrollMessage; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10142 = &Q32_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10143 = &Q32_SetCompleteForPartyMember; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10144 = &Q32_Callback10_PlayerLeavesGame; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10145 = &Q32_SetCannotComplete; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10146 = &Q32_FindBarricadeGroup; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10147 = &Q32_Callback08_MonsterKilled; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10148 = &Q32_Callback03_ChangedLevel; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10149 = &Q32_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10150 = &Q32_SequenceFilter; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10151 = &Q32_Callback14_PlayerJoinedGame; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10152 = &Q32_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10153 = &Q32_InitData; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10154 = &Q32_SpawnBarricadePrisoners; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10155 = &Objects_InitFn62_CagedWussie; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10156 = &Q32_PropagateCompleteToParty; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10157 = &Q32_PlayCompletionSound; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10158 = &Q32_CheckWussieBarricade; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10159 = &Q32_IncrementWussieKillCount; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10160 = &Q32_OnBarricadeDestroyed; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10161 = &Q32_GetRemainingPrisonersCount; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10162 = &Q32_PrisonerTimerCallback; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10163 = &Q32_FindBarricadePortal; }
-namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10164 = &Q32_OnWussieAllPrisonersFreed; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10161 = &Q32_NotifyQuestState; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10162 = &Q32_Callback02_NpcDeactivate; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10163 = &Q32_UpdateQuestStep; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10164 = &Q32_Callback11_ScrollMessage; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10165 = &Q32_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10166 = &Q32_SetCompleteForPartyMember; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10167 = &Q32_Callback10_PlayerLeavesGame; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10168 = &Q32_SetCannotComplete; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10169 = &Q32_FindBarricadeGroup; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10170 = &Q32_Callback08_MonsterKilled; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10171 = &Q32_Callback03_ChangedLevel; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10172 = &Q32_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10173 = &Q32_SequenceFilter; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10174 = &Q32_Callback14_PlayerJoinedGame; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10175 = &Q32_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10176 = &Q32_InitData; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10177 = &Q32_SpawnBarricadePrisoners; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10178 = &Objects_InitFn62_CagedWussie; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10179 = &Q32_PropagateCompleteToParty; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10180 = &Q32_PlayCompletionSound; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10181 = &Q32_CheckWussieBarricade; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10182 = &Q32_IncrementWussieKillCount; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10183 = &Q32_OnBarricadeDestroyed; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10184 = &Q32_GetRemainingPrisonersCount; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10185 = &Q32_PrisonerTimerCallback; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10186 = &Q32_FindBarricadePortal; }
+namespace D2Game::Quests::QUESTS::A5Q2 { constexpr auto d2lua_ov_10187 = &Q32_OnWussieAllPrisonersFreed; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10138, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10139, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10140, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10141, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10142, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10143, "vpwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10144, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10145, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_FindBarricadeGroup", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10146, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10147, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10148, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10149, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10150, "bp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10151, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10152, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_InitData", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10153, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_SpawnBarricadePrisoners", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10154, "nppn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Objects_InitFn62_CagedWussie", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10155, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10156, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_PlayCompletionSound", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10157, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_CheckWussieBarricade", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10158, "npw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_IncrementWussieKillCount", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10159, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_OnBarricadeDestroyed", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10160, "vpww");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_GetRemainingPrisonersCount", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10161, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_PrisonerTimerCallback", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10162, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_FindBarricadePortal", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10163, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_OnWussieAllPrisonersFreed", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10164, "vpww");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10161, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10162, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10163, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10164, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10165, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10166, "vpwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10167, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10168, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_FindBarricadeGroup", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10169, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10170, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10171, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10172, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10173, "bp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10174, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10175, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_InitData", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10176, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_SpawnBarricadePrisoners", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10177, "nppn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Objects_InitFn62_CagedWussie", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10178, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10179, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_PlayCompletionSound", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10180, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_CheckWussieBarricade", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10181, "npw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_IncrementWussieKillCount", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10182, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_OnBarricadeDestroyed", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10183, "vpww");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_GetRemainingPrisonersCount", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10184, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_PrisonerTimerCallback", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10185, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_FindBarricadePortal", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10186, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A5Q2.Q32_OnWussieAllPrisonersFreed", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10187, "vpww");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10138, "D2Game.Quests.QUESTS.A5Q2.Q32_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10138, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10139, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10139, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10140, "D2Game.Quests.QUESTS.A5Q2.Q32_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10140, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10141, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10141, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10142, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10142, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10143, "D2Game.Quests.QUESTS.A5Q2.Q32_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10143, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10144, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10144, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10145, "D2Game.Quests.QUESTS.A5Q2.Q32_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10145, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10146, "D2Game.Quests.QUESTS.A5Q2.Q32_FindBarricadeGroup", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10146, 2, "npw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(10147, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10147, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10148, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10148, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10149, "D2Game.Quests.QUESTS.A5Q2.Q32_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10149, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10150, "D2Game.Quests.QUESTS.A5Q2.Q32_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10150, 2, "bp", "D2QuestDataStrc"),
-    D2LUA_OV(10151, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10151, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10152, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10152, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10153, "D2Game.Quests.QUESTS.A5Q2.Q32_InitData", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10153, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(10154, "D2Game.Quests.QUESTS.A5Q2.Q32_SpawnBarricadePrisoners", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10154, 2, "nppn", "D2QuestDataStrc|D2ObjectInitFnArg"),
-    D2LUA_OV(10155, "D2Game.Quests.QUESTS.A5Q2.Objects_InitFn62_CagedWussie", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10155, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10156, "D2Game.Quests.QUESTS.A5Q2.Q32_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10156, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10157, "D2Game.Quests.QUESTS.A5Q2.Q32_PlayCompletionSound", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10157, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(10158, "D2Game.Quests.QUESTS.A5Q2.Q32_CheckWussieBarricade", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10158, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10159, "D2Game.Quests.QUESTS.A5Q2.Q32_IncrementWussieKillCount", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10159, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10160, "D2Game.Quests.QUESTS.A5Q2.Q32_OnBarricadeDestroyed", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10160, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10161, "D2Game.Quests.QUESTS.A5Q2.Q32_GetRemainingPrisonersCount", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10161, 2, "np", "D2QuestDataStrc"),
-    D2LUA_OV(10162, "D2Game.Quests.QUESTS.A5Q2.Q32_PrisonerTimerCallback", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10162, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
-    D2LUA_OV(10163, "D2Game.Quests.QUESTS.A5Q2.Q32_FindBarricadePortal", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10163, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10164, "D2Game.Quests.QUESTS.A5Q2.Q32_OnWussieAllPrisonersFreed", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10164, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10161, "D2Game.Quests.QUESTS.A5Q2.Q32_NotifyQuestState", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10161, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10162, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback02_NpcDeactivate", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10162, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10163, "D2Game.Quests.QUESTS.A5Q2.Q32_UpdateQuestStep", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10163, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10164, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback11_ScrollMessage", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10164, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10165, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10165, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10166, "D2Game.Quests.QUESTS.A5Q2.Q32_SetCompleteForPartyMember", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10166, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10167, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback10_PlayerLeavesGame", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10167, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10168, "D2Game.Quests.QUESTS.A5Q2.Q32_SetCannotComplete", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10168, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10169, "D2Game.Quests.QUESTS.A5Q2.Q32_FindBarricadeGroup", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10169, 2, "npw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(10170, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback08_MonsterKilled", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10170, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10171, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback03_ChangedLevel", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10171, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10172, "D2Game.Quests.QUESTS.A5Q2.Q32_ActiveFilter", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10172, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10173, "D2Game.Quests.QUESTS.A5Q2.Q32_SequenceFilter", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10173, 2, "bp", "D2QuestDataStrc"),
+    D2LUA_OV(10174, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback14_PlayerJoinedGame", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10174, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10175, "D2Game.Quests.QUESTS.A5Q2.Q32_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10175, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10176, "D2Game.Quests.QUESTS.A5Q2.Q32_InitData", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10176, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10177, "D2Game.Quests.QUESTS.A5Q2.Q32_SpawnBarricadePrisoners", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10177, 2, "nppn", "D2QuestDataStrc|D2ObjectInitFnArg"),
+    D2LUA_OV(10178, "D2Game.Quests.QUESTS.A5Q2.Objects_InitFn62_CagedWussie", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10178, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10179, "D2Game.Quests.QUESTS.A5Q2.Q32_PropagateCompleteToParty", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10179, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10180, "D2Game.Quests.QUESTS.A5Q2.Q32_PlayCompletionSound", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10180, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(10181, "D2Game.Quests.QUESTS.A5Q2.Q32_CheckWussieBarricade", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10181, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10182, "D2Game.Quests.QUESTS.A5Q2.Q32_IncrementWussieKillCount", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10182, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10183, "D2Game.Quests.QUESTS.A5Q2.Q32_OnBarricadeDestroyed", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10183, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10184, "D2Game.Quests.QUESTS.A5Q2.Q32_GetRemainingPrisonersCount", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10184, 2, "np", "D2QuestDataStrc"),
+    D2LUA_OV(10185, "D2Game.Quests.QUESTS.A5Q2.Q32_PrisonerTimerCallback", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10185, 2, "vpw", "D2QuestDataStrc|D2UnitStrc"),
+    D2LUA_OV(10186, "D2Game.Quests.QUESTS.A5Q2.Q32_FindBarricadePortal", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10186, 2, "npwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10187, "D2Game.Quests.QUESTS.A5Q2.Q32_OnWussieAllPrisonersFreed", ::D2Game::Quests::QUESTS::A5Q2::d2lua_ov_10187, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A5Q2 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

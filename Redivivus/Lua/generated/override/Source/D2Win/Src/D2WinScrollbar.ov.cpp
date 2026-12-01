@@ -4,51 +4,51 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12791 = &FORMS_DestroyD2WinScrollbar; }
-namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12792 = &D2WINSCROLLBAR_GetMaxValue; }
-namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12793 = &D2WINSCROLLBAR_SetMaxValue; }
-namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12794 = &D2WINSCROLLBAR_SetPosition; }
-namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12795 = &D2WINSCROLLBAR_GetPosition; }
-namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12796 = &D2WINSCROLLBAR_SetLinkedTextBox; }
-namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12797 = &D2WINSCROLLBAR_SetChangeCallback; }
-namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12798 = &D2WINSCROLLBAR_HandleMouseWheel; }
-namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12799 = &D2WINSCROLLBAR_SetStyle; }
-namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12800 = &D2WINSCROLLBAR_GetStyle; }
-namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12801 = &Push; }
-namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12802 = &Mouse; }
-namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12803 = static_cast<BOOL (__fastcall *)(::D2WinScrollbar *)>(&Draw); }
-namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12804 = &D2WinScrollbar; }
+namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12814 = &FORMS_DestroyD2WinScrollbar; }
+namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12815 = &D2WINSCROLLBAR_GetMaxValue; }
+namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12816 = &D2WINSCROLLBAR_SetMaxValue; }
+namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12817 = &D2WINSCROLLBAR_SetPosition; }
+namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12818 = &D2WINSCROLLBAR_GetPosition; }
+namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12819 = &D2WINSCROLLBAR_SetLinkedTextBox; }
+namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12820 = &D2WINSCROLLBAR_SetChangeCallback; }
+namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12821 = &D2WINSCROLLBAR_HandleMouseWheel; }
+namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12822 = &D2WINSCROLLBAR_SetStyle; }
+namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12823 = &D2WINSCROLLBAR_GetStyle; }
+namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12824 = &Push; }
+namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12825 = &Mouse; }
+namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12826 = static_cast<BOOL (__fastcall *)(::D2WinScrollbar *)>(&Draw); }
+namespace D2Win::Src::D2WinScrollbar { constexpr auto d2lua_ov_12827 = &D2WinScrollbar; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.FORMS_DestroyD2WinScrollbar", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12791, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_GetMaxValue", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12792, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetMaxValue", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12793, "npn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetPosition", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12794, "npn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_GetPosition", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12795, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetLinkedTextBox", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12796, "npp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetChangeCallback", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12797, "npp");
-D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_HandleMouseWheel", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12798, "nppn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetStyle", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12799, "vpn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_GetStyle", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12800, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.Push", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12801, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.Mouse", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12802, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.Draw", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12803, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WinScrollbar", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12804, "pnnnnpp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.FORMS_DestroyD2WinScrollbar", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12814, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_GetMaxValue", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12815, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetMaxValue", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12816, "npn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetPosition", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12817, "npn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_GetPosition", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12818, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetLinkedTextBox", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12819, "npp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetChangeCallback", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12820, "npp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_HandleMouseWheel", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12821, "nppn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetStyle", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12822, "vpn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_GetStyle", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12823, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.Push", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12824, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.Mouse", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12825, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.Draw", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12826, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinScrollbar.D2WinScrollbar", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12827, "pnnnnpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12791, "D2Win.Src.D2WinScrollbar.FORMS_DestroyD2WinScrollbar", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12791, 4, "np", "D2WinScrollbar"),
-    D2LUA_OV(12792, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_GetMaxValue", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12792, 4, "np", "D2WinScrollbar"),
-    D2LUA_OV(12793, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetMaxValue", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12793, 4, "npn", "D2WinScrollbar"),
-    D2LUA_OV(12794, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetPosition", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12794, 4, "npn", "D2WinScrollbar"),
-    D2LUA_OV(12795, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_GetPosition", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12795, 4, "np", "D2WinScrollbar"),
-    D2LUA_OV(12796, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetLinkedTextBox", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12796, 4, "npp", "D2WinScrollbar|D2WinTextBox"),
-    D2LUA_OV(12797, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetChangeCallback", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12797, 4, "npp", "D2WinScrollbar|fpD2WinScrollbarOnChange"),
-    D2LUA_OV(12798, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_HandleMouseWheel", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12798, 4, "nppn", "D2UIMouseMsgStrc|D2WinScrollbar"),
-    D2LUA_OV(12799, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetStyle", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12799, 4, "vpn", "D2WinScrollbar"),
-    D2LUA_OV(12800, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_GetStyle", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12800, 4, "np", "D2WinScrollbar"),
-    D2LUA_OV(12801, "D2Win.Src.D2WinScrollbar.Push", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12801, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12802, "D2Win.Src.D2WinScrollbar.Mouse", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12802, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12803, "D2Win.Src.D2WinScrollbar.Draw", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12803, 4, "np", "D2WinScrollbar"),
-    D2LUA_OV(12804, "D2Win.Src.D2WinScrollbar.D2WinScrollbar", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12804, 4, "pnnnnpp", "D2WinScrollbar|DC6|OnPress"),
+    D2LUA_OV(12814, "D2Win.Src.D2WinScrollbar.FORMS_DestroyD2WinScrollbar", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12814, 4, "np", "D2WinScrollbar"),
+    D2LUA_OV(12815, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_GetMaxValue", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12815, 4, "np", "D2WinScrollbar"),
+    D2LUA_OV(12816, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetMaxValue", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12816, 4, "npn", "D2WinScrollbar"),
+    D2LUA_OV(12817, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetPosition", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12817, 4, "npn", "D2WinScrollbar"),
+    D2LUA_OV(12818, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_GetPosition", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12818, 4, "np", "D2WinScrollbar"),
+    D2LUA_OV(12819, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetLinkedTextBox", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12819, 4, "npp", "D2WinScrollbar|D2WinTextBox"),
+    D2LUA_OV(12820, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetChangeCallback", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12820, 4, "npp", "D2WinScrollbar|fpD2WinScrollbarOnChange"),
+    D2LUA_OV(12821, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_HandleMouseWheel", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12821, 4, "nppn", "D2UIMouseMsgStrc|D2WinScrollbar"),
+    D2LUA_OV(12822, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_SetStyle", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12822, 4, "vpn", "D2WinScrollbar"),
+    D2LUA_OV(12823, "D2Win.Src.D2WinScrollbar.D2WINSCROLLBAR_GetStyle", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12823, 4, "np", "D2WinScrollbar"),
+    D2LUA_OV(12824, "D2Win.Src.D2WinScrollbar.Push", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12824, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12825, "D2Win.Src.D2WinScrollbar.Mouse", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12825, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12826, "D2Win.Src.D2WinScrollbar.Draw", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12826, 4, "np", "D2WinScrollbar"),
+    D2LUA_OV(12827, "D2Win.Src.D2WinScrollbar.D2WinScrollbar", ::D2Win::Src::D2WinScrollbar::d2lua_ov_12827, 4, "pnnnnpp", "D2WinScrollbar|DC6|OnPress"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinScrollbar = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

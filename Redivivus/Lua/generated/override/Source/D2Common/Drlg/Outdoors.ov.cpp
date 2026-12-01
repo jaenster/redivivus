@@ -4,102 +4,102 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5516 = &DRLGOUTDOOR_GetPrimaryWallGridFlags; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5517 = &DRLGOUTDOOR_ValidateSubTilePlacement; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5518 = &DRLGOUTDOOR_ApplySubTileToGrid; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5519 = &DRLGOUTDOOR_PlaceRandomBorderSubTiles; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5520 = &DRLGOUTDOOR_CheckSubTileOverlap; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5521 = &DRLGOUTDOOR_GetAdjacentLevelVisMask; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5522 = &GetOutLinkVisFlag; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5523 = &DRLGOUTDOOR_GetPresetCoordFromGrid; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5524 = &AlterAdjacentPresetGridCells; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5525 = &SetBlankGridCell; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5526 = &DRLGOUTDOOR_IsGridCellPresetFree; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5527 = &DRLGOUTDOOR_IsGridCellEmpty; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5528 = &TestOutdoorLevelPreset; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5529 = &DRLGOUTDOOR_AllocPresetFileTracker; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5530 = &SpawnOutdoorLevelPresetEx; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5531 = &SpawnPresetFarAway; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5532 = &SpawnOutdoorLevelPreset; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5533 = &SpawnRandomOutdoorDS1; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5534 = &SpawnAct12Waypoint; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5535 = &SpawnAct12Shrines; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5536 = &DRLGOUTDOOR_SimplifyOutdoorPoints; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5537 = &DRLGOUTDOOR_CreateOutdoorRoomExGrid; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5538 = &Unreferenced_00675290; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5539 = &AddAct124SecondaryBorder; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5540 = &DRLGLEVEL_InitializeWithWildernessLevel; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5541 = &DRLGOUTDOOR_GenerateLevel; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5542 = &DRLGOUTDOOR_FreeOutdoorLevelData; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5543 = &DRLGOUTPLACE_PlaceAct4SpecialPresets; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5544 = &DRLGOUTDOOR_SpawnAct4OutdoorPresets; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5545 = &BuildChaosSanctuary; }
-namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5546 = &InitAct4OutdoorLevel; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5539 = &DRLGOUTDOOR_GetPrimaryWallGridFlags; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5540 = &DRLGOUTDOOR_ValidateSubTilePlacement; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5541 = &DRLGOUTDOOR_ApplySubTileToGrid; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5542 = &DRLGOUTDOOR_PlaceRandomBorderSubTiles; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5543 = &DRLGOUTDOOR_CheckSubTileOverlap; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5544 = &DRLGOUTDOOR_GetAdjacentLevelVisMask; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5545 = &GetOutLinkVisFlag; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5546 = &DRLGOUTDOOR_GetPresetCoordFromGrid; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5547 = &AlterAdjacentPresetGridCells; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5548 = &SetBlankGridCell; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5549 = &DRLGOUTDOOR_IsGridCellPresetFree; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5550 = &DRLGOUTDOOR_IsGridCellEmpty; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5551 = &TestOutdoorLevelPreset; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5552 = &DRLGOUTDOOR_AllocPresetFileTracker; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5553 = &SpawnOutdoorLevelPresetEx; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5554 = &SpawnPresetFarAway; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5555 = &SpawnOutdoorLevelPreset; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5556 = &SpawnRandomOutdoorDS1; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5557 = &SpawnAct12Waypoint; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5558 = &SpawnAct12Shrines; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5559 = &DRLGOUTDOOR_SimplifyOutdoorPoints; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5560 = &DRLGOUTDOOR_CreateOutdoorRoomExGrid; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5561 = &Unreferenced_00675290; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5562 = &AddAct124SecondaryBorder; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5563 = &DRLGLEVEL_InitializeWithWildernessLevel; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5564 = &DRLGOUTDOOR_GenerateLevel; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5565 = &DRLGOUTDOOR_FreeOutdoorLevelData; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5566 = &DRLGOUTPLACE_PlaceAct4SpecialPresets; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5567 = &DRLGOUTDOOR_SpawnAct4OutdoorPresets; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5568 = &BuildChaosSanctuary; }
+namespace D2Common::Drlg::Outdoors { constexpr auto d2lua_ov_5569 = &InitAct4OutdoorLevel; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_GetPrimaryWallGridFlags", ::D2Common::Drlg::Outdoors::d2lua_ov_5516, "nnnp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_ValidateSubTilePlacement", ::D2Common::Drlg::Outdoors::d2lua_ov_5517, "npnnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_ApplySubTileToGrid", ::D2Common::Drlg::Outdoors::d2lua_ov_5518, "vnnpppn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_PlaceRandomBorderSubTiles", ::D2Common::Drlg::Outdoors::d2lua_ov_5519, "nppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_CheckSubTileOverlap", ::D2Common::Drlg::Outdoors::d2lua_ov_5520, "nnnppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_GetAdjacentLevelVisMask", ::D2Common::Drlg::Outdoors::d2lua_ov_5521, "npp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.GetOutLinkVisFlag", ::D2Common::Drlg::Outdoors::d2lua_ov_5522, "npp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_GetPresetCoordFromGrid", ::D2Common::Drlg::Outdoors::d2lua_ov_5523, "npnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.AlterAdjacentPresetGridCells", ::D2Common::Drlg::Outdoors::d2lua_ov_5524, "vpnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.SetBlankGridCell", ::D2Common::Drlg::Outdoors::d2lua_ov_5525, "vpnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_IsGridCellPresetFree", ::D2Common::Drlg::Outdoors::d2lua_ov_5526, "npnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_IsGridCellEmpty", ::D2Common::Drlg::Outdoors::d2lua_ov_5527, "npnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.TestOutdoorLevelPreset", ::D2Common::Drlg::Outdoors::d2lua_ov_5528, "npnnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_AllocPresetFileTracker", ::D2Common::Drlg::Outdoors::d2lua_ov_5529, "nnp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.SpawnOutdoorLevelPresetEx", ::D2Common::Drlg::Outdoors::d2lua_ov_5530, "vpnnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.SpawnPresetFarAway", ::D2Common::Drlg::Outdoors::d2lua_ov_5531, "nppnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.SpawnOutdoorLevelPreset", ::D2Common::Drlg::Outdoors::d2lua_ov_5532, "npnnnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.SpawnRandomOutdoorDS1", ::D2Common::Drlg::Outdoors::d2lua_ov_5533, "npnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.SpawnAct12Waypoint", ::D2Common::Drlg::Outdoors::d2lua_ov_5534, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.SpawnAct12Shrines", ::D2Common::Drlg::Outdoors::d2lua_ov_5535, "vpn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_SimplifyOutdoorPoints", ::D2Common::Drlg::Outdoors::d2lua_ov_5536, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_CreateOutdoorRoomExGrid", ::D2Common::Drlg::Outdoors::d2lua_ov_5537, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.Unreferenced_00675290", ::D2Common::Drlg::Outdoors::d2lua_ov_5538, "ppn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.AddAct124SecondaryBorder", ::D2Common::Drlg::Outdoors::d2lua_ov_5539, "vpnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGLEVEL_InitializeWithWildernessLevel", ::D2Common::Drlg::Outdoors::d2lua_ov_5540, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_GenerateLevel", ::D2Common::Drlg::Outdoors::d2lua_ov_5541, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_FreeOutdoorLevelData", ::D2Common::Drlg::Outdoors::d2lua_ov_5542, "vpn");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTPLACE_PlaceAct4SpecialPresets", ::D2Common::Drlg::Outdoors::d2lua_ov_5543, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_SpawnAct4OutdoorPresets", ::D2Common::Drlg::Outdoors::d2lua_ov_5544, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.BuildChaosSanctuary", ::D2Common::Drlg::Outdoors::d2lua_ov_5545, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.InitAct4OutdoorLevel", ::D2Common::Drlg::Outdoors::d2lua_ov_5546, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_GetPrimaryWallGridFlags", ::D2Common::Drlg::Outdoors::d2lua_ov_5539, "nnnp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_ValidateSubTilePlacement", ::D2Common::Drlg::Outdoors::d2lua_ov_5540, "npnnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_ApplySubTileToGrid", ::D2Common::Drlg::Outdoors::d2lua_ov_5541, "vnnpppn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_PlaceRandomBorderSubTiles", ::D2Common::Drlg::Outdoors::d2lua_ov_5542, "nppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_CheckSubTileOverlap", ::D2Common::Drlg::Outdoors::d2lua_ov_5543, "nnnppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_GetAdjacentLevelVisMask", ::D2Common::Drlg::Outdoors::d2lua_ov_5544, "npp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.GetOutLinkVisFlag", ::D2Common::Drlg::Outdoors::d2lua_ov_5545, "npp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_GetPresetCoordFromGrid", ::D2Common::Drlg::Outdoors::d2lua_ov_5546, "npnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.AlterAdjacentPresetGridCells", ::D2Common::Drlg::Outdoors::d2lua_ov_5547, "vpnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.SetBlankGridCell", ::D2Common::Drlg::Outdoors::d2lua_ov_5548, "vpnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_IsGridCellPresetFree", ::D2Common::Drlg::Outdoors::d2lua_ov_5549, "npnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_IsGridCellEmpty", ::D2Common::Drlg::Outdoors::d2lua_ov_5550, "npnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.TestOutdoorLevelPreset", ::D2Common::Drlg::Outdoors::d2lua_ov_5551, "npnnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_AllocPresetFileTracker", ::D2Common::Drlg::Outdoors::d2lua_ov_5552, "nnp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.SpawnOutdoorLevelPresetEx", ::D2Common::Drlg::Outdoors::d2lua_ov_5553, "vpnnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.SpawnPresetFarAway", ::D2Common::Drlg::Outdoors::d2lua_ov_5554, "nppnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.SpawnOutdoorLevelPreset", ::D2Common::Drlg::Outdoors::d2lua_ov_5555, "npnnnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.SpawnRandomOutdoorDS1", ::D2Common::Drlg::Outdoors::d2lua_ov_5556, "npnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.SpawnAct12Waypoint", ::D2Common::Drlg::Outdoors::d2lua_ov_5557, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.SpawnAct12Shrines", ::D2Common::Drlg::Outdoors::d2lua_ov_5558, "vpn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_SimplifyOutdoorPoints", ::D2Common::Drlg::Outdoors::d2lua_ov_5559, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_CreateOutdoorRoomExGrid", ::D2Common::Drlg::Outdoors::d2lua_ov_5560, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.Unreferenced_00675290", ::D2Common::Drlg::Outdoors::d2lua_ov_5561, "ppn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.AddAct124SecondaryBorder", ::D2Common::Drlg::Outdoors::d2lua_ov_5562, "vpnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGLEVEL_InitializeWithWildernessLevel", ::D2Common::Drlg::Outdoors::d2lua_ov_5563, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_GenerateLevel", ::D2Common::Drlg::Outdoors::d2lua_ov_5564, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_FreeOutdoorLevelData", ::D2Common::Drlg::Outdoors::d2lua_ov_5565, "vpn");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTPLACE_PlaceAct4SpecialPresets", ::D2Common::Drlg::Outdoors::d2lua_ov_5566, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.DRLGOUTDOOR_SpawnAct4OutdoorPresets", ::D2Common::Drlg::Outdoors::d2lua_ov_5567, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.BuildChaosSanctuary", ::D2Common::Drlg::Outdoors::d2lua_ov_5568, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Outdoors.InitAct4OutdoorLevel", ::D2Common::Drlg::Outdoors::d2lua_ov_5569, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5516, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_GetPrimaryWallGridFlags", ::D2Common::Drlg::Outdoors::d2lua_ov_5516, 6, "nnnp", "D2LvlSubTxt"),
-    D2LUA_OV(5517, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_ValidateSubTilePlacement", ::D2Common::Drlg::Outdoors::d2lua_ov_5517, 6, "npnnpp", "D2UnkOutdoorStrc|D2DrlgCoordStrc|D2LvlSubTxt"),
-    D2LUA_OV(5518, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_ApplySubTileToGrid", ::D2Common::Drlg::Outdoors::d2lua_ov_5518, 6, "vnnpppn", "D2UnkOutdoorStrc|D2DrlgCoordStrc|D2LvlSubTxt"),
-    D2LUA_OV(5519, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_PlaceRandomBorderSubTiles", ::D2Common::Drlg::Outdoors::d2lua_ov_5519, 6, "nppp", "D2UnkOutdoorStrc|D2LvlSubTxt|int"),
-    D2LUA_OV(5520, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_CheckSubTileOverlap", ::D2Common::Drlg::Outdoors::d2lua_ov_5520, 6, "nnnppp", "D2DrlgWallLayerGridsStrc|int|D2LvlSubTxt"),
-    D2LUA_OV(5521, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_GetAdjacentLevelVisMask", ::D2Common::Drlg::Outdoors::d2lua_ov_5521, 6, "npp", "D2DrlgLevelStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5522, "D2Common.Drlg.Outdoors.GetOutLinkVisFlag", ::D2Common::Drlg::Outdoors::d2lua_ov_5522, 6, "npp", "D2DrlgLevelStrc|D2DrlgVertexStrc"),
-    D2LUA_OV(5523, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_GetPresetCoordFromGrid", ::D2Common::Drlg::Outdoors::d2lua_ov_5523, 6, "npnn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5524, "D2Common.Drlg.Outdoors.AlterAdjacentPresetGridCells", ::D2Common::Drlg::Outdoors::d2lua_ov_5524, 6, "vpnn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5525, "D2Common.Drlg.Outdoors.SetBlankGridCell", ::D2Common::Drlg::Outdoors::d2lua_ov_5525, 6, "vpnn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5526, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_IsGridCellPresetFree", ::D2Common::Drlg::Outdoors::d2lua_ov_5526, 6, "npnn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5527, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_IsGridCellEmpty", ::D2Common::Drlg::Outdoors::d2lua_ov_5527, 6, "npnn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5528, "D2Common.Drlg.Outdoors.TestOutdoorLevelPreset", ::D2Common::Drlg::Outdoors::d2lua_ov_5528, 6, "npnnnnn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5529, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_AllocPresetFileTracker", ::D2Common::Drlg::Outdoors::d2lua_ov_5529, 6, "nnp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5530, "D2Common.Drlg.Outdoors.SpawnOutdoorLevelPresetEx", ::D2Common::Drlg::Outdoors::d2lua_ov_5530, 6, "vpnnnnn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5531, "D2Common.Drlg.Outdoors.SpawnPresetFarAway", ::D2Common::Drlg::Outdoors::d2lua_ov_5531, 6, "nppnnnn", "D2DrlgLevelStrc|D2DrlgCoordStrc"),
-    D2LUA_OV(5532, "D2Common.Drlg.Outdoors.SpawnOutdoorLevelPreset", ::D2Common::Drlg::Outdoors::d2lua_ov_5532, 6, "npnnnn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5533, "D2Common.Drlg.Outdoors.SpawnRandomOutdoorDS1", ::D2Common::Drlg::Outdoors::d2lua_ov_5533, 6, "npnn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5534, "D2Common.Drlg.Outdoors.SpawnAct12Waypoint", ::D2Common::Drlg::Outdoors::d2lua_ov_5534, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5535, "D2Common.Drlg.Outdoors.SpawnAct12Shrines", ::D2Common::Drlg::Outdoors::d2lua_ov_5535, 6, "vpn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5536, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_SimplifyOutdoorPoints", ::D2Common::Drlg::Outdoors::d2lua_ov_5536, 6, "vpp", "D2PoolManagerStrc|D2DrlgVertexStrc"),
-    D2LUA_OV(5537, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_CreateOutdoorRoomExGrid", ::D2Common::Drlg::Outdoors::d2lua_ov_5537, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5538, "D2Common.Drlg.Outdoors.Unreferenced_00675290", ::D2Common::Drlg::Outdoors::d2lua_ov_5538, 6, "ppn", "D2DrlgVertexStrc|D2DrlgLevelStrc"),
-    D2LUA_OV(5539, "D2Common.Drlg.Outdoors.AddAct124SecondaryBorder", ::D2Common::Drlg::Outdoors::d2lua_ov_5539, 6, "vpnn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5540, "D2Common.Drlg.Outdoors.DRLGLEVEL_InitializeWithWildernessLevel", ::D2Common::Drlg::Outdoors::d2lua_ov_5540, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5541, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_GenerateLevel", ::D2Common::Drlg::Outdoors::d2lua_ov_5541, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5542, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_FreeOutdoorLevelData", ::D2Common::Drlg::Outdoors::d2lua_ov_5542, 6, "vpn", "D2DrlgLevelStrc"),
-    D2LUA_OV(5543, "D2Common.Drlg.Outdoors.DRLGOUTPLACE_PlaceAct4SpecialPresets", ::D2Common::Drlg::Outdoors::d2lua_ov_5543, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5544, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_SpawnAct4OutdoorPresets", ::D2Common::Drlg::Outdoors::d2lua_ov_5544, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5545, "D2Common.Drlg.Outdoors.BuildChaosSanctuary", ::D2Common::Drlg::Outdoors::d2lua_ov_5545, 6, "vp", "D2DrlgLevelStrc"),
-    D2LUA_OV(5546, "D2Common.Drlg.Outdoors.InitAct4OutdoorLevel", ::D2Common::Drlg::Outdoors::d2lua_ov_5546, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5539, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_GetPrimaryWallGridFlags", ::D2Common::Drlg::Outdoors::d2lua_ov_5539, 6, "nnnp", "D2LvlSubTxt"),
+    D2LUA_OV(5540, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_ValidateSubTilePlacement", ::D2Common::Drlg::Outdoors::d2lua_ov_5540, 6, "npnnpp", "D2UnkOutdoorStrc|D2DrlgCoordStrc|D2LvlSubTxt"),
+    D2LUA_OV(5541, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_ApplySubTileToGrid", ::D2Common::Drlg::Outdoors::d2lua_ov_5541, 6, "vnnpppn", "D2UnkOutdoorStrc|D2DrlgCoordStrc|D2LvlSubTxt"),
+    D2LUA_OV(5542, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_PlaceRandomBorderSubTiles", ::D2Common::Drlg::Outdoors::d2lua_ov_5542, 6, "nppp", "D2UnkOutdoorStrc|D2LvlSubTxt|int"),
+    D2LUA_OV(5543, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_CheckSubTileOverlap", ::D2Common::Drlg::Outdoors::d2lua_ov_5543, 6, "nnnppp", "D2DrlgWallLayerGridsStrc|int|D2LvlSubTxt"),
+    D2LUA_OV(5544, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_GetAdjacentLevelVisMask", ::D2Common::Drlg::Outdoors::d2lua_ov_5544, 6, "npp", "D2DrlgLevelStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5545, "D2Common.Drlg.Outdoors.GetOutLinkVisFlag", ::D2Common::Drlg::Outdoors::d2lua_ov_5545, 6, "npp", "D2DrlgLevelStrc|D2DrlgVertexStrc"),
+    D2LUA_OV(5546, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_GetPresetCoordFromGrid", ::D2Common::Drlg::Outdoors::d2lua_ov_5546, 6, "npnn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5547, "D2Common.Drlg.Outdoors.AlterAdjacentPresetGridCells", ::D2Common::Drlg::Outdoors::d2lua_ov_5547, 6, "vpnn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5548, "D2Common.Drlg.Outdoors.SetBlankGridCell", ::D2Common::Drlg::Outdoors::d2lua_ov_5548, 6, "vpnn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5549, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_IsGridCellPresetFree", ::D2Common::Drlg::Outdoors::d2lua_ov_5549, 6, "npnn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5550, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_IsGridCellEmpty", ::D2Common::Drlg::Outdoors::d2lua_ov_5550, 6, "npnn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5551, "D2Common.Drlg.Outdoors.TestOutdoorLevelPreset", ::D2Common::Drlg::Outdoors::d2lua_ov_5551, 6, "npnnnnn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5552, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_AllocPresetFileTracker", ::D2Common::Drlg::Outdoors::d2lua_ov_5552, 6, "nnp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5553, "D2Common.Drlg.Outdoors.SpawnOutdoorLevelPresetEx", ::D2Common::Drlg::Outdoors::d2lua_ov_5553, 6, "vpnnnnn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5554, "D2Common.Drlg.Outdoors.SpawnPresetFarAway", ::D2Common::Drlg::Outdoors::d2lua_ov_5554, 6, "nppnnnn", "D2DrlgLevelStrc|D2DrlgCoordStrc"),
+    D2LUA_OV(5555, "D2Common.Drlg.Outdoors.SpawnOutdoorLevelPreset", ::D2Common::Drlg::Outdoors::d2lua_ov_5555, 6, "npnnnn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5556, "D2Common.Drlg.Outdoors.SpawnRandomOutdoorDS1", ::D2Common::Drlg::Outdoors::d2lua_ov_5556, 6, "npnn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5557, "D2Common.Drlg.Outdoors.SpawnAct12Waypoint", ::D2Common::Drlg::Outdoors::d2lua_ov_5557, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5558, "D2Common.Drlg.Outdoors.SpawnAct12Shrines", ::D2Common::Drlg::Outdoors::d2lua_ov_5558, 6, "vpn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5559, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_SimplifyOutdoorPoints", ::D2Common::Drlg::Outdoors::d2lua_ov_5559, 6, "vpp", "D2PoolManagerStrc|D2DrlgVertexStrc"),
+    D2LUA_OV(5560, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_CreateOutdoorRoomExGrid", ::D2Common::Drlg::Outdoors::d2lua_ov_5560, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5561, "D2Common.Drlg.Outdoors.Unreferenced_00675290", ::D2Common::Drlg::Outdoors::d2lua_ov_5561, 6, "ppn", "D2DrlgVertexStrc|D2DrlgLevelStrc"),
+    D2LUA_OV(5562, "D2Common.Drlg.Outdoors.AddAct124SecondaryBorder", ::D2Common::Drlg::Outdoors::d2lua_ov_5562, 6, "vpnn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5563, "D2Common.Drlg.Outdoors.DRLGLEVEL_InitializeWithWildernessLevel", ::D2Common::Drlg::Outdoors::d2lua_ov_5563, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5564, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_GenerateLevel", ::D2Common::Drlg::Outdoors::d2lua_ov_5564, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5565, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_FreeOutdoorLevelData", ::D2Common::Drlg::Outdoors::d2lua_ov_5565, 6, "vpn", "D2DrlgLevelStrc"),
+    D2LUA_OV(5566, "D2Common.Drlg.Outdoors.DRLGOUTPLACE_PlaceAct4SpecialPresets", ::D2Common::Drlg::Outdoors::d2lua_ov_5566, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5567, "D2Common.Drlg.Outdoors.DRLGOUTDOOR_SpawnAct4OutdoorPresets", ::D2Common::Drlg::Outdoors::d2lua_ov_5567, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5568, "D2Common.Drlg.Outdoors.BuildChaosSanctuary", ::D2Common::Drlg::Outdoors::d2lua_ov_5568, 6, "vp", "D2DrlgLevelStrc"),
+    D2LUA_OV(5569, "D2Common.Drlg.Outdoors.InitAct4OutdoorLevel", ::D2Common::Drlg::Outdoors::d2lua_ov_5569, 6, "vp", "D2DrlgLevelStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_Outdoors = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

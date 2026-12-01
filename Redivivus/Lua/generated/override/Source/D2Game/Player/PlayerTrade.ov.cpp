@@ -4,138 +4,138 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9464 = &Objects_OperateFn32_OpenStash; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9465 = &GOLD_HandleStashGoldTransaction; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9466 = &PLAYERTRADE_CompareUint32; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9467 = &CUBE_RemoveAllCubeItems; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9468 = &CUBE_CountCubeItems; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9469 = &CUBE_MatchInputDescriptorToCubeItems; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9470 = &CUBE_ValidateRecipeInputs; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9471 = &ITEM_SelectRandomItemClassByType; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9472 = &CUBE_SpecialOutput_CowPortalRecipe; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9473 = &CUBE_SpecialOutput_Unused2; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9474 = &CUBE_SpecialOutput_Unused3; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9475 = &CUBE_GenerateOutput; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9476 = &GetDateUnused; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9477 = &CUBE_MatchAndExecuteRecipe; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9478 = &CUBE_HandleTransmuteButtonClick; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9479 = &InitCopyInventoryForTrade; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9480 = &PLRTRADE_FreeTradeCopyInventory; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9481 = &SendRemoveItemDisplayPacket0x92; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9482 = &TRADE_RestoreInventoryFromBackup; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9483 = &SendEventMsg; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9484 = &CUBE_HasAnyItemsInCube; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9485 = &CheckIfCanStartTradeWithPlayer; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9486 = &TRADE_SendTradeCompleteToPlayers; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9487 = &SetStatsOnEar; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9488 = &LoopsOverAllItemsAndPutInInventory; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9489 = &HasMercItems; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9490 = &CUBE_OnCubeInteractionEnd; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9491 = &CreateStructure0xc; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9492 = &SetUidOther; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9493 = &SERVER_TradeTransferItemToCursor; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9494 = static_cast<int32_t (__fastcall *)(D2UnitStrc *, uint8_t *, int32_t)>(&CopyInventory); }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9495 = &PLRTRADE_ValidateAndInitiateTrade; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9496 = &PLAYERTRADE_CheckNoEquippedTradeItems; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9497 = &IsInteractingWithPlayer; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9498 = &RemoveTradeItemMabye; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9499 = &PLRTRADE_CancelTradeAndCleanup; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9500 = &PLRTRADE_ResetTradeState; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9501 = &PLRTRADE_ExecuteTrade; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9502 = &ClickButton; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9503 = &PLRTRADE_AbortTrade; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9504 = &thunk_PLRTRADE_AbortTrade; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9505 = &PLRTRADE_AddItemToTrade; }
-namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9506 = &PLRTRADE_ProcessTradeStateTick; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9487 = &Objects_OperateFn32_OpenStash; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9488 = &GOLD_HandleStashGoldTransaction; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9489 = &PLAYERTRADE_CompareUint32; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9490 = &CUBE_RemoveAllCubeItems; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9491 = &CUBE_CountCubeItems; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9492 = &CUBE_MatchInputDescriptorToCubeItems; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9493 = &CUBE_ValidateRecipeInputs; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9494 = &ITEM_SelectRandomItemClassByType; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9495 = &CUBE_SpecialOutput_CowPortalRecipe; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9496 = &CUBE_SpecialOutput_Unused2; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9497 = &CUBE_SpecialOutput_Unused3; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9498 = &CUBE_GenerateOutput; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9499 = &GetDateUnused; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9500 = &CUBE_MatchAndExecuteRecipe; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9501 = &CUBE_HandleTransmuteButtonClick; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9502 = &InitCopyInventoryForTrade; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9503 = &PLRTRADE_FreeTradeCopyInventory; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9504 = &SendRemoveItemDisplayPacket0x92; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9505 = &TRADE_RestoreInventoryFromBackup; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9506 = &SendEventMsg; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9507 = &CUBE_HasAnyItemsInCube; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9508 = &CheckIfCanStartTradeWithPlayer; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9509 = &TRADE_SendTradeCompleteToPlayers; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9510 = &SetStatsOnEar; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9511 = &LoopsOverAllItemsAndPutInInventory; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9512 = &HasMercItems; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9513 = &CUBE_OnCubeInteractionEnd; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9514 = &CreateStructure0xc; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9515 = &SetUidOther; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9516 = &SERVER_TradeTransferItemToCursor; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9517 = static_cast<int32_t (__fastcall *)(D2UnitStrc *, uint8_t *, int32_t)>(&CopyInventory); }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9518 = &PLRTRADE_ValidateAndInitiateTrade; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9519 = &PLAYERTRADE_CheckNoEquippedTradeItems; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9520 = &IsInteractingWithPlayer; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9521 = &RemoveTradeItemMabye; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9522 = &PLRTRADE_CancelTradeAndCleanup; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9523 = &PLRTRADE_ResetTradeState; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9524 = &PLRTRADE_ExecuteTrade; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9525 = &ClickButton; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9526 = &PLRTRADE_AbortTrade; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9527 = &thunk_PLRTRADE_AbortTrade; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9528 = &PLRTRADE_AddItemToTrade; }
+namespace D2Game::PLAYER::PlayerTrade { constexpr auto d2lua_ov_9529 = &PLRTRADE_ProcessTradeStateTick; }
 
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.Objects_OperateFn32_OpenStash", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9464, "np");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.GOLD_HandleStashGoldTransaction", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9465, "vnpnwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLAYERTRADE_CompareUint32", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9466, "npp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_RemoveAllCubeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9467, "nppw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_CountCubeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9468, "np");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_MatchInputDescriptorToCubeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9469, "npppnpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_ValidateRecipeInputs", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9470, "npppp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.ITEM_SelectRandomItemClassByType", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9471, "npnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_SpecialOutput_CowPortalRecipe", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9472, "npw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_SpecialOutput_Unused2", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9473, "npw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_SpecialOutput_Unused3", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9474, "npw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_GenerateOutput", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9475, "wpwppn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.GetDateUnused", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9476, "vp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_MatchAndExecuteRecipe", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9477, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_HandleTransmuteButtonClick", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9478, "vpwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.InitCopyInventoryForTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9479, "bpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_FreeTradeCopyInventory", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9480, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.SendRemoveItemDisplayPacket0x92", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9481, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.TRADE_RestoreInventoryFromBackup", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9482, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.SendEventMsg", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9483, "vwnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_HasAnyItemsInCube", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9484, "nw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CheckIfCanStartTradeWithPlayer", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9485, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.TRADE_SendTradeCompleteToPlayers", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9486, "vwwpp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.SetStatsOnEar", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9487, "vnww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.LoopsOverAllItemsAndPutInInventory", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9488, "nwwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.HasMercItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9489, "npww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_OnCubeInteractionEnd", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9490, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CreateStructure0xc", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9491, "vpnnw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.SetUidOther", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9492, "bpnw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.SERVER_TradeTransferItemToCursor", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9493, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CopyInventory", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9494, "nwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_ValidateAndInitiateTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9495, "npww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLAYERTRADE_CheckNoEquippedTradeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9496, "npw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.IsInteractingWithPlayer", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9497, "npwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.RemoveTradeItemMabye", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9498, "vpwn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_CancelTradeAndCleanup", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9499, "vpwwppn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_ResetTradeState", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9500, "vppwpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_ExecuteTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9501, "vpwppw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.ClickButton", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9502, "npwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_AbortTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9503, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.thunk_PLRTRADE_AbortTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9504, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_AddItemToTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9505, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_ProcessTradeStateTick", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9506, "vpwpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.Objects_OperateFn32_OpenStash", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9487, "np");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.GOLD_HandleStashGoldTransaction", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9488, "vnpnwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLAYERTRADE_CompareUint32", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9489, "npp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_RemoveAllCubeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9490, "nppw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_CountCubeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9491, "np");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_MatchInputDescriptorToCubeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9492, "npppnpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_ValidateRecipeInputs", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9493, "npppp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.ITEM_SelectRandomItemClassByType", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9494, "npnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_SpecialOutput_CowPortalRecipe", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9495, "npw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_SpecialOutput_Unused2", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9496, "npw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_SpecialOutput_Unused3", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9497, "npw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_GenerateOutput", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9498, "wpwppn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.GetDateUnused", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9499, "vp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_MatchAndExecuteRecipe", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9500, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_HandleTransmuteButtonClick", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9501, "vpwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.InitCopyInventoryForTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9502, "bpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_FreeTradeCopyInventory", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9503, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.SendRemoveItemDisplayPacket0x92", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9504, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.TRADE_RestoreInventoryFromBackup", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9505, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.SendEventMsg", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9506, "vwnp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_HasAnyItemsInCube", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9507, "nw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CheckIfCanStartTradeWithPlayer", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9508, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.TRADE_SendTradeCompleteToPlayers", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9509, "vwwpp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.SetStatsOnEar", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9510, "vnww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.LoopsOverAllItemsAndPutInInventory", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9511, "nwwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.HasMercItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9512, "npww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CUBE_OnCubeInteractionEnd", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9513, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CreateStructure0xc", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9514, "vpnnw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.SetUidOther", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9515, "bpnw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.SERVER_TradeTransferItemToCursor", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9516, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.CopyInventory", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9517, "nwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_ValidateAndInitiateTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9518, "npww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLAYERTRADE_CheckNoEquippedTradeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9519, "npw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.IsInteractingWithPlayer", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9520, "npwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.RemoveTradeItemMabye", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9521, "vpwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_CancelTradeAndCleanup", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9522, "vpwwppn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_ResetTradeState", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9523, "vppwpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_ExecuteTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9524, "vpwppw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.ClickButton", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9525, "npwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_AbortTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9526, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.thunk_PLRTRADE_AbortTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9527, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_AddItemToTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9528, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerTrade.PLRTRADE_ProcessTradeStateTick", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9529, "vpwpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(9464, "D2Game.PLAYER.PlayerTrade.Objects_OperateFn32_OpenStash", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9464, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9465, "D2Game.PLAYER.PlayerTrade.GOLD_HandleStashGoldTransaction", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9465, 2, "vnpnwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9466, "D2Game.PLAYER.PlayerTrade.PLAYERTRADE_CompareUint32", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9466, 2, "npp", "uint32_t|uint32_t"),
-    D2LUA_OV(9467, "D2Game.PLAYER.PlayerTrade.CUBE_RemoveAllCubeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9467, 2, "nppw", "SGAMEDATA|D2ClientStrc|D2UnitStrc"),
-    D2LUA_OV(9468, "D2Game.PLAYER.PlayerTrade.CUBE_CountCubeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9468, 2, "np", "D2InventoryStrc"),
-    D2LUA_OV(9469, "D2Game.PLAYER.PlayerTrade.CUBE_MatchInputDescriptorToCubeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9469, 2, "npppnpp", "SGAMEDATA|D2InventoryStrc|D2CubeMainTxt|D2CubeSetupStrc|int32_t"),
-    D2LUA_OV(9470, "D2Game.PLAYER.PlayerTrade.CUBE_ValidateRecipeInputs", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9470, 2, "npppp", "SGAMEDATA|D2CubeSetupStrc|D2CubeMainTxt|D2InventoryStrc"),
-    D2LUA_OV(9471, "D2Game.PLAYER.PlayerTrade.ITEM_SelectRandomItemClassByType", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9471, 2, "npnn", "SGAMEDATA"),
-    D2LUA_OV(9472, "D2Game.PLAYER.PlayerTrade.CUBE_SpecialOutput_CowPortalRecipe", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9472, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9473, "D2Game.PLAYER.PlayerTrade.CUBE_SpecialOutput_Unused2", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9473, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9474, "D2Game.PLAYER.PlayerTrade.CUBE_SpecialOutput_Unused3", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9474, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9475, "D2Game.PLAYER.PlayerTrade.CUBE_GenerateOutput", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9475, 2, "wpwppn", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2CubeMainTxt|D2CubeSetupStrc"),
-    D2LUA_OV(9476, "D2Game.PLAYER.PlayerTrade.GetDateUnused", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9476, 2, "vp", "int"),
-    D2LUA_OV(9477, "D2Game.PLAYER.PlayerTrade.CUBE_MatchAndExecuteRecipe", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9477, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9478, "D2Game.PLAYER.PlayerTrade.CUBE_HandleTransmuteButtonClick", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9478, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9479, "D2Game.PLAYER.PlayerTrade.InitCopyInventoryForTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9479, 2, "bpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9480, "D2Game.PLAYER.PlayerTrade.PLRTRADE_FreeTradeCopyInventory", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9480, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9481, "D2Game.PLAYER.PlayerTrade.SendRemoveItemDisplayPacket0x92", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9481, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9482, "D2Game.PLAYER.PlayerTrade.TRADE_RestoreInventoryFromBackup", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9482, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9483, "D2Game.PLAYER.PlayerTrade.SendEventMsg", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9483, 2, "vwnp", "D2UnitStrc|char"),
-    D2LUA_OV(9484, "D2Game.PLAYER.PlayerTrade.CUBE_HasAnyItemsInCube", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9484, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(9485, "D2Game.PLAYER.PlayerTrade.CheckIfCanStartTradeWithPlayer", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9485, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9486, "D2Game.PLAYER.PlayerTrade.TRADE_SendTradeCompleteToPlayers", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9486, 2, "vwwpp", "D2UnitStrc|D2UnitStrc|D2UnitDataPlayerStrc|D2UnitDataPlayerStrc"),
-    D2LUA_OV(9487, "D2Game.PLAYER.PlayerTrade.SetStatsOnEar", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9487, 2, "vnww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9488, "D2Game.PLAYER.PlayerTrade.LoopsOverAllItemsAndPutInInventory", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9488, 2, "nwwp", "D2UnitStrc|D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(9489, "D2Game.PLAYER.PlayerTrade.HasMercItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9489, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9490, "D2Game.PLAYER.PlayerTrade.CUBE_OnCubeInteractionEnd", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9490, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9491, "D2Game.PLAYER.PlayerTrade.CreateStructure0xc", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9491, 2, "vpnnw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9492, "D2Game.PLAYER.PlayerTrade.SetUidOther", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9492, 2, "bpnw", "int|D2UnitStrc"),
-    D2LUA_OV(9493, "D2Game.PLAYER.PlayerTrade.SERVER_TradeTransferItemToCursor", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9493, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9494, "D2Game.PLAYER.PlayerTrade.CopyInventory", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9494, 2, "nwpn", "D2UnitStrc|uint8_t"),
-    D2LUA_OV(9495, "D2Game.PLAYER.PlayerTrade.PLRTRADE_ValidateAndInitiateTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9495, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9496, "D2Game.PLAYER.PlayerTrade.PLAYERTRADE_CheckNoEquippedTradeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9496, 2, "npw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9497, "D2Game.PLAYER.PlayerTrade.IsInteractingWithPlayer", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9497, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9498, "D2Game.PLAYER.PlayerTrade.RemoveTradeItemMabye", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9498, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9499, "D2Game.PLAYER.PlayerTrade.PLRTRADE_CancelTradeAndCleanup", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9499, 2, "vpwwppn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitDataPlayerStrc|D2UnitDataPlayerStrc"),
-    D2LUA_OV(9500, "D2Game.PLAYER.PlayerTrade.PLRTRADE_ResetTradeState", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9500, 2, "vppwpw", "D2UnitDataPlayerStrc|D2UnitDataPlayerStrc|D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9501, "D2Game.PLAYER.PlayerTrade.PLRTRADE_ExecuteTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9501, 2, "vpwppw", "SGAMEDATA|D2UnitStrc|D2UnitDataPlayerStrc|D2UnitDataPlayerStrc|D2UnitStrc"),
-    D2LUA_OV(9502, "D2Game.PLAYER.PlayerTrade.ClickButton", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9502, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9503, "D2Game.PLAYER.PlayerTrade.PLRTRADE_AbortTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9503, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9504, "D2Game.PLAYER.PlayerTrade.thunk_PLRTRADE_AbortTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9504, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9505, "D2Game.PLAYER.PlayerTrade.PLRTRADE_AddItemToTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9505, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9506, "D2Game.PLAYER.PlayerTrade.PLRTRADE_ProcessTradeStateTick", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9506, 2, "vpwpp", "SGAMEDATA|D2UnitStrc|D2UnitDataPlayerStrc|D2UnitDataPlayerStrc"),
+    D2LUA_OV(9487, "D2Game.PLAYER.PlayerTrade.Objects_OperateFn32_OpenStash", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9487, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9488, "D2Game.PLAYER.PlayerTrade.GOLD_HandleStashGoldTransaction", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9488, 2, "vnpnwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9489, "D2Game.PLAYER.PlayerTrade.PLAYERTRADE_CompareUint32", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9489, 2, "npp", "uint32_t|uint32_t"),
+    D2LUA_OV(9490, "D2Game.PLAYER.PlayerTrade.CUBE_RemoveAllCubeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9490, 2, "nppw", "SGAMEDATA|D2ClientStrc|D2UnitStrc"),
+    D2LUA_OV(9491, "D2Game.PLAYER.PlayerTrade.CUBE_CountCubeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9491, 2, "np", "D2InventoryStrc"),
+    D2LUA_OV(9492, "D2Game.PLAYER.PlayerTrade.CUBE_MatchInputDescriptorToCubeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9492, 2, "npppnpp", "SGAMEDATA|D2InventoryStrc|D2CubeMainTxt|D2CubeSetupStrc|int32_t"),
+    D2LUA_OV(9493, "D2Game.PLAYER.PlayerTrade.CUBE_ValidateRecipeInputs", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9493, 2, "npppp", "SGAMEDATA|D2CubeSetupStrc|D2CubeMainTxt|D2InventoryStrc"),
+    D2LUA_OV(9494, "D2Game.PLAYER.PlayerTrade.ITEM_SelectRandomItemClassByType", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9494, 2, "npnn", "SGAMEDATA"),
+    D2LUA_OV(9495, "D2Game.PLAYER.PlayerTrade.CUBE_SpecialOutput_CowPortalRecipe", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9495, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9496, "D2Game.PLAYER.PlayerTrade.CUBE_SpecialOutput_Unused2", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9496, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9497, "D2Game.PLAYER.PlayerTrade.CUBE_SpecialOutput_Unused3", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9497, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9498, "D2Game.PLAYER.PlayerTrade.CUBE_GenerateOutput", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9498, 2, "wpwppn", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2CubeMainTxt|D2CubeSetupStrc"),
+    D2LUA_OV(9499, "D2Game.PLAYER.PlayerTrade.GetDateUnused", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9499, 2, "vp", "int"),
+    D2LUA_OV(9500, "D2Game.PLAYER.PlayerTrade.CUBE_MatchAndExecuteRecipe", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9500, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9501, "D2Game.PLAYER.PlayerTrade.CUBE_HandleTransmuteButtonClick", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9501, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9502, "D2Game.PLAYER.PlayerTrade.InitCopyInventoryForTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9502, 2, "bpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9503, "D2Game.PLAYER.PlayerTrade.PLRTRADE_FreeTradeCopyInventory", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9503, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9504, "D2Game.PLAYER.PlayerTrade.SendRemoveItemDisplayPacket0x92", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9504, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9505, "D2Game.PLAYER.PlayerTrade.TRADE_RestoreInventoryFromBackup", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9505, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9506, "D2Game.PLAYER.PlayerTrade.SendEventMsg", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9506, 2, "vwnp", "D2UnitStrc|char"),
+    D2LUA_OV(9507, "D2Game.PLAYER.PlayerTrade.CUBE_HasAnyItemsInCube", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9507, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(9508, "D2Game.PLAYER.PlayerTrade.CheckIfCanStartTradeWithPlayer", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9508, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9509, "D2Game.PLAYER.PlayerTrade.TRADE_SendTradeCompleteToPlayers", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9509, 2, "vwwpp", "D2UnitStrc|D2UnitStrc|D2UnitDataPlayerStrc|D2UnitDataPlayerStrc"),
+    D2LUA_OV(9510, "D2Game.PLAYER.PlayerTrade.SetStatsOnEar", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9510, 2, "vnww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9511, "D2Game.PLAYER.PlayerTrade.LoopsOverAllItemsAndPutInInventory", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9511, 2, "nwwp", "D2UnitStrc|D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(9512, "D2Game.PLAYER.PlayerTrade.HasMercItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9512, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9513, "D2Game.PLAYER.PlayerTrade.CUBE_OnCubeInteractionEnd", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9513, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9514, "D2Game.PLAYER.PlayerTrade.CreateStructure0xc", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9514, 2, "vpnnw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9515, "D2Game.PLAYER.PlayerTrade.SetUidOther", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9515, 2, "bpnw", "int|D2UnitStrc"),
+    D2LUA_OV(9516, "D2Game.PLAYER.PlayerTrade.SERVER_TradeTransferItemToCursor", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9516, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9517, "D2Game.PLAYER.PlayerTrade.CopyInventory", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9517, 2, "nwpn", "D2UnitStrc|uint8_t"),
+    D2LUA_OV(9518, "D2Game.PLAYER.PlayerTrade.PLRTRADE_ValidateAndInitiateTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9518, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9519, "D2Game.PLAYER.PlayerTrade.PLAYERTRADE_CheckNoEquippedTradeItems", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9519, 2, "npw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9520, "D2Game.PLAYER.PlayerTrade.IsInteractingWithPlayer", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9520, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9521, "D2Game.PLAYER.PlayerTrade.RemoveTradeItemMabye", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9521, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9522, "D2Game.PLAYER.PlayerTrade.PLRTRADE_CancelTradeAndCleanup", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9522, 2, "vpwwppn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitDataPlayerStrc|D2UnitDataPlayerStrc"),
+    D2LUA_OV(9523, "D2Game.PLAYER.PlayerTrade.PLRTRADE_ResetTradeState", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9523, 2, "vppwpw", "D2UnitDataPlayerStrc|D2UnitDataPlayerStrc|D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9524, "D2Game.PLAYER.PlayerTrade.PLRTRADE_ExecuteTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9524, 2, "vpwppw", "SGAMEDATA|D2UnitStrc|D2UnitDataPlayerStrc|D2UnitDataPlayerStrc|D2UnitStrc"),
+    D2LUA_OV(9525, "D2Game.PLAYER.PlayerTrade.ClickButton", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9525, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9526, "D2Game.PLAYER.PlayerTrade.PLRTRADE_AbortTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9526, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9527, "D2Game.PLAYER.PlayerTrade.thunk_PLRTRADE_AbortTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9527, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9528, "D2Game.PLAYER.PlayerTrade.PLRTRADE_AddItemToTrade", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9528, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9529, "D2Game.PLAYER.PlayerTrade.PLRTRADE_ProcessTradeStateTick", ::D2Game::PLAYER::PlayerTrade::d2lua_ov_9529, 2, "vpwpp", "SGAMEDATA|D2UnitStrc|D2UnitDataPlayerStrc|D2UnitDataPlayerStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Player_PlayerTrade = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,36 +4,36 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4736 = &COMPOSIT_ReadCompositeFileRow; }
-namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4737 = &COMPOSIT_GetItemTypeIndex; }
-namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4738 = &COMPOSIT_ResolveWeaponClass; }
-namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4739 = &COMPOSIT_GetWeaponClassWithTransform; }
-namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4740 = &DoesBodyHaveAppearanceColors; }
-namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4741 = &COMPOSIT_HasWeaponDrawn; }
-namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4742 = &COMPOSIT_GetBodyPartTransform; }
-namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4743 = &COMPOSIT_BuildCofPath; }
-namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4744 = &COMPOSIT_GetCofPathWithTransform; }
+namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4759 = &COMPOSIT_ReadCompositeFileRow; }
+namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4760 = &COMPOSIT_GetItemTypeIndex; }
+namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4761 = &COMPOSIT_ResolveWeaponClass; }
+namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4762 = &COMPOSIT_GetWeaponClassWithTransform; }
+namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4763 = &DoesBodyHaveAppearanceColors; }
+namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4764 = &COMPOSIT_HasWeaponDrawn; }
+namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4765 = &COMPOSIT_GetBodyPartTransform; }
+namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4766 = &COMPOSIT_BuildCofPath; }
+namespace D2Common::COMPOSIT::Composit { constexpr auto d2lua_ov_4767 = &COMPOSIT_GetCofPathWithTransform; }
 
-D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_ReadCompositeFileRow", ::D2Common::COMPOSIT::Composit::d2lua_ov_4736, "vpn");
-D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_GetItemTypeIndex", ::D2Common::COMPOSIT::Composit::d2lua_ov_4737, "nn");
-D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_ResolveWeaponClass", ::D2Common::COMPOSIT::Composit::d2lua_ov_4738, "nwnnnpp");
-D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_GetWeaponClassWithTransform", ::D2Common::COMPOSIT::Composit::d2lua_ov_4739, "nwppnn");
-D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.DoesBodyHaveAppearanceColors", ::D2Common::COMPOSIT::Composit::d2lua_ov_4740, "nn");
-D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_HasWeaponDrawn", ::D2Common::COMPOSIT::Composit::d2lua_ov_4741, "nw");
-D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_GetBodyPartTransform", ::D2Common::COMPOSIT::Composit::d2lua_ov_4742, "nnp");
-D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_BuildCofPath", ::D2Common::COMPOSIT::Composit::d2lua_ov_4743, "vwnnnpppnn");
-D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_GetCofPathWithTransform", ::D2Common::COMPOSIT::Composit::d2lua_ov_4744, "vwppnnpn");
+D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_ReadCompositeFileRow", ::D2Common::COMPOSIT::Composit::d2lua_ov_4759, "vpn");
+D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_GetItemTypeIndex", ::D2Common::COMPOSIT::Composit::d2lua_ov_4760, "nn");
+D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_ResolveWeaponClass", ::D2Common::COMPOSIT::Composit::d2lua_ov_4761, "nwnnnpp");
+D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_GetWeaponClassWithTransform", ::D2Common::COMPOSIT::Composit::d2lua_ov_4762, "nwppnn");
+D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.DoesBodyHaveAppearanceColors", ::D2Common::COMPOSIT::Composit::d2lua_ov_4763, "nn");
+D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_HasWeaponDrawn", ::D2Common::COMPOSIT::Composit::d2lua_ov_4764, "nw");
+D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_GetBodyPartTransform", ::D2Common::COMPOSIT::Composit::d2lua_ov_4765, "nnp");
+D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_BuildCofPath", ::D2Common::COMPOSIT::Composit::d2lua_ov_4766, "vwnnnpppnn");
+D2LUA_OV_CHECK("D2Common.COMPOSIT.Composit.COMPOSIT_GetCofPathWithTransform", ::D2Common::COMPOSIT::Composit::d2lua_ov_4767, "vwppnnpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4736, "D2Common.COMPOSIT.Composit.COMPOSIT_ReadCompositeFileRow", ::D2Common::COMPOSIT::Composit::d2lua_ov_4736, 6, "vpn", "char"),
-    D2LUA_OV(4737, "D2Common.COMPOSIT.Composit.COMPOSIT_GetItemTypeIndex", ::D2Common::COMPOSIT::Composit::d2lua_ov_4737, 6, "nn", ""),
-    D2LUA_OV(4738, "D2Common.COMPOSIT.Composit.COMPOSIT_ResolveWeaponClass", ::D2Common::COMPOSIT::Composit::d2lua_ov_4738, 6, "nwnnnpp", "D2UnitStrc|D2InventoryStrc|int32_t"),
-    D2LUA_OV(4739, "D2Common.COMPOSIT.Composit.COMPOSIT_GetWeaponClassWithTransform", ::D2Common::COMPOSIT::Composit::d2lua_ov_4739, 6, "nwppnn", "D2UnitStrc|D2InventoryStrc|uint32_t"),
-    D2LUA_OV(4740, "D2Common.COMPOSIT.Composit.DoesBodyHaveAppearanceColors", ::D2Common::COMPOSIT::Composit::d2lua_ov_4740, 6, "nn", ""),
-    D2LUA_OV(4741, "D2Common.COMPOSIT.Composit.COMPOSIT_HasWeaponDrawn", ::D2Common::COMPOSIT::Composit::d2lua_ov_4741, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(4742, "D2Common.COMPOSIT.Composit.COMPOSIT_GetBodyPartTransform", ::D2Common::COMPOSIT::Composit::d2lua_ov_4742, 6, "nnp", "uint8_t"),
-    D2LUA_OV(4743, "D2Common.COMPOSIT.Composit.COMPOSIT_BuildCofPath", ::D2Common::COMPOSIT::Composit::d2lua_ov_4743, 6, "vwnnnpppnn", "D2UnitStrc|D2InventoryStrc|LPSTR|int32_t"),
-    D2LUA_OV(4744, "D2Common.COMPOSIT.Composit.COMPOSIT_GetCofPathWithTransform", ::D2Common::COMPOSIT::Composit::d2lua_ov_4744, 6, "vwppnnpn", "D2UnitStrc|LPSTR|int|D2InventoryStrc"),
+    D2LUA_OV(4759, "D2Common.COMPOSIT.Composit.COMPOSIT_ReadCompositeFileRow", ::D2Common::COMPOSIT::Composit::d2lua_ov_4759, 6, "vpn", "char"),
+    D2LUA_OV(4760, "D2Common.COMPOSIT.Composit.COMPOSIT_GetItemTypeIndex", ::D2Common::COMPOSIT::Composit::d2lua_ov_4760, 6, "nn", ""),
+    D2LUA_OV(4761, "D2Common.COMPOSIT.Composit.COMPOSIT_ResolveWeaponClass", ::D2Common::COMPOSIT::Composit::d2lua_ov_4761, 6, "nwnnnpp", "D2UnitStrc|D2InventoryStrc|int32_t"),
+    D2LUA_OV(4762, "D2Common.COMPOSIT.Composit.COMPOSIT_GetWeaponClassWithTransform", ::D2Common::COMPOSIT::Composit::d2lua_ov_4762, 6, "nwppnn", "D2UnitStrc|D2InventoryStrc|uint32_t"),
+    D2LUA_OV(4763, "D2Common.COMPOSIT.Composit.DoesBodyHaveAppearanceColors", ::D2Common::COMPOSIT::Composit::d2lua_ov_4763, 6, "nn", ""),
+    D2LUA_OV(4764, "D2Common.COMPOSIT.Composit.COMPOSIT_HasWeaponDrawn", ::D2Common::COMPOSIT::Composit::d2lua_ov_4764, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(4765, "D2Common.COMPOSIT.Composit.COMPOSIT_GetBodyPartTransform", ::D2Common::COMPOSIT::Composit::d2lua_ov_4765, 6, "nnp", "uint8_t"),
+    D2LUA_OV(4766, "D2Common.COMPOSIT.Composit.COMPOSIT_BuildCofPath", ::D2Common::COMPOSIT::Composit::d2lua_ov_4766, 6, "vwnnnpppnn", "D2UnitStrc|D2InventoryStrc|LPSTR|int32_t"),
+    D2LUA_OV(4767, "D2Common.COMPOSIT.Composit.COMPOSIT_GetCofPathWithTransform", ::D2Common::COMPOSIT::Composit::d2lua_ov_4767, 6, "vwppnnpn", "D2UnitStrc|LPSTR|int|D2InventoryStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Composit_Composit = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

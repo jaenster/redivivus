@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7082 = &RENDERER_DIRECTDRAW_GetPalettePointer; }
-namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7083 = &RENDERER_DDRAW_SetHorizontalBounds; }
-namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7084 = &RENDERER_DDRAW_IsDC6OffScreen; }
-namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7085 = &RENDERER_DDRAW_ComputeDC6ClipRect; }
-namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7086 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, DWORD, int32_t, BYTE *)>(&DrawImage); }
-namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7087 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, DWORD, int32_t, int32_t)>(&DrawShiftedImage); }
-namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7088 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, int32_t, int32_t, int32_t)>(&DrawVerticalCropImage); }
-namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7089 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, void *, int32_t)>(&DrawClippedImage); }
-namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7090 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t)>(&DrawShadow); }
-namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7091 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, BYTE)>(&DrawImageFast); }
-namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7092 = static_cast<void (__fastcall *)(int32_t, int32_t)>(&DebugFillBackBuffer); }
-namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7093 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, DWORD, int32_t, int32_t, BYTE *)>(&DrawPerspectiveImage); }
+namespace D2DDraw::Renderer::DirectDraw { constexpr auto d2lua_ov_7105 = &RENDERER_DIRECTDRAW_GetPalettePointer; }
+namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7106 = &RENDERER_DDRAW_SetHorizontalBounds; }
+namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7107 = &RENDERER_DDRAW_IsDC6OffScreen; }
+namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7108 = &RENDERER_DDRAW_ComputeDC6ClipRect; }
+namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7109 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, DWORD, int32_t, BYTE *)>(&DrawImage); }
+namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7110 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, DWORD, int32_t, int32_t)>(&DrawShiftedImage); }
+namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7111 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, int32_t, int32_t, int32_t)>(&DrawVerticalCropImage); }
+namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7112 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, void *, int32_t)>(&DrawClippedImage); }
+namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7113 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t)>(&DrawShadow); }
+namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7114 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, BYTE)>(&DrawImageFast); }
+namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7115 = static_cast<void (__fastcall *)(int32_t, int32_t)>(&DebugFillBackBuffer); }
+namespace D2DDraw::ddSprite { constexpr auto d2lua_ov_7116 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, DWORD, int32_t, int32_t, BYTE *)>(&DrawPerspectiveImage); }
 
-D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DIRECTDRAW_GetPalettePointer", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7082, "pnp");
-D2LUA_OV_CHECK("D2DDraw.ddSprite.RENDERER_DDRAW_SetHorizontalBounds", ::D2DDraw::ddSprite::d2lua_ov_7083, "vn");
-D2LUA_OV_CHECK("D2DDraw.ddSprite.RENDERER_DDRAW_IsDC6OffScreen", ::D2DDraw::ddSprite::d2lua_ov_7084, "nnnnp");
-D2LUA_OV_CHECK("D2DDraw.ddSprite.RENDERER_DDRAW_ComputeDC6ClipRect", ::D2DDraw::ddSprite::d2lua_ov_7085, "npnnpp");
-D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawImage", ::D2DDraw::ddSprite::d2lua_ov_7086, "npnnnnp");
-D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawShiftedImage", ::D2DDraw::ddSprite::d2lua_ov_7087, "npnnnnn");
-D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawVerticalCropImage", ::D2DDraw::ddSprite::d2lua_ov_7088, "vpnnnnn");
-D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawClippedImage", ::D2DDraw::ddSprite::d2lua_ov_7089, "vpnnpn");
-D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawShadow", ::D2DDraw::ddSprite::d2lua_ov_7090, "vpnn");
-D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawImageFast", ::D2DDraw::ddSprite::d2lua_ov_7091, "vpnnn");
-D2LUA_OV_CHECK("D2DDraw.ddSprite.DebugFillBackBuffer", ::D2DDraw::ddSprite::d2lua_ov_7092, "vnn");
-D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawPerspectiveImage", ::D2DDraw::ddSprite::d2lua_ov_7093, "vpnnnnnp");
+D2LUA_OV_CHECK("D2DDraw.Renderer.DirectDraw.RENDERER_DIRECTDRAW_GetPalettePointer", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7105, "pnp");
+D2LUA_OV_CHECK("D2DDraw.ddSprite.RENDERER_DDRAW_SetHorizontalBounds", ::D2DDraw::ddSprite::d2lua_ov_7106, "vn");
+D2LUA_OV_CHECK("D2DDraw.ddSprite.RENDERER_DDRAW_IsDC6OffScreen", ::D2DDraw::ddSprite::d2lua_ov_7107, "nnnnp");
+D2LUA_OV_CHECK("D2DDraw.ddSprite.RENDERER_DDRAW_ComputeDC6ClipRect", ::D2DDraw::ddSprite::d2lua_ov_7108, "npnnpp");
+D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawImage", ::D2DDraw::ddSprite::d2lua_ov_7109, "npnnnnp");
+D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawShiftedImage", ::D2DDraw::ddSprite::d2lua_ov_7110, "npnnnnn");
+D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawVerticalCropImage", ::D2DDraw::ddSprite::d2lua_ov_7111, "vpnnnnn");
+D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawClippedImage", ::D2DDraw::ddSprite::d2lua_ov_7112, "vpnnpn");
+D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawShadow", ::D2DDraw::ddSprite::d2lua_ov_7113, "vpnn");
+D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawImageFast", ::D2DDraw::ddSprite::d2lua_ov_7114, "vpnnn");
+D2LUA_OV_CHECK("D2DDraw.ddSprite.DebugFillBackBuffer", ::D2DDraw::ddSprite::d2lua_ov_7115, "vnn");
+D2LUA_OV_CHECK("D2DDraw.ddSprite.DrawPerspectiveImage", ::D2DDraw::ddSprite::d2lua_ov_7116, "vpnnnnnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7082, "D2DDraw.Renderer.DirectDraw.RENDERER_DIRECTDRAW_GetPalettePointer", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7082, 4, "pnp", "BYTE|uint32_t"),
-    D2LUA_OV(7083, "D2DDraw.ddSprite.RENDERER_DDRAW_SetHorizontalBounds", ::D2DDraw::ddSprite::d2lua_ov_7083, 4, "vn", ""),
-    D2LUA_OV(7084, "D2DDraw.ddSprite.RENDERER_DDRAW_IsDC6OffScreen", ::D2DDraw::ddSprite::d2lua_ov_7084, 4, "nnnnp", "DC6Block"),
-    D2LUA_OV(7085, "D2DDraw.ddSprite.RENDERER_DDRAW_ComputeDC6ClipRect", ::D2DDraw::ddSprite::d2lua_ov_7085, 4, "npnnpp", "DC6Block|uint32_t|uint32_t"),
-    D2LUA_OV(7086, "D2DDraw.ddSprite.DrawImage", ::D2DDraw::ddSprite::d2lua_ov_7086, 4, "npnnnnp", "D2GfxDataStrc|BYTE"),
-    D2LUA_OV(7087, "D2DDraw.ddSprite.DrawShiftedImage", ::D2DDraw::ddSprite::d2lua_ov_7087, 4, "npnnnnn", "D2GfxDataStrc"),
-    D2LUA_OV(7088, "D2DDraw.ddSprite.DrawVerticalCropImage", ::D2DDraw::ddSprite::d2lua_ov_7088, 4, "vpnnnnn", "D2GfxDataStrc"),
-    D2LUA_OV(7089, "D2DDraw.ddSprite.DrawClippedImage", ::D2DDraw::ddSprite::d2lua_ov_7089, 4, "vpnnpn", "D2GfxDataStrc|void"),
-    D2LUA_OV(7090, "D2DDraw.ddSprite.DrawShadow", ::D2DDraw::ddSprite::d2lua_ov_7090, 4, "vpnn", "D2GfxDataStrc"),
-    D2LUA_OV(7091, "D2DDraw.ddSprite.DrawImageFast", ::D2DDraw::ddSprite::d2lua_ov_7091, 4, "vpnnn", "D2GfxDataStrc"),
-    D2LUA_OV(7092, "D2DDraw.ddSprite.DebugFillBackBuffer", ::D2DDraw::ddSprite::d2lua_ov_7092, 4, "vnn", ""),
-    D2LUA_OV(7093, "D2DDraw.ddSprite.DrawPerspectiveImage", ::D2DDraw::ddSprite::d2lua_ov_7093, 4, "vpnnnnnp", "D2GfxDataStrc|BYTE"),
+    D2LUA_OV(7105, "D2DDraw.Renderer.DirectDraw.RENDERER_DIRECTDRAW_GetPalettePointer", ::D2DDraw::Renderer::DirectDraw::d2lua_ov_7105, 4, "pnp", "BYTE|uint32_t"),
+    D2LUA_OV(7106, "D2DDraw.ddSprite.RENDERER_DDRAW_SetHorizontalBounds", ::D2DDraw::ddSprite::d2lua_ov_7106, 4, "vn", ""),
+    D2LUA_OV(7107, "D2DDraw.ddSprite.RENDERER_DDRAW_IsDC6OffScreen", ::D2DDraw::ddSprite::d2lua_ov_7107, 4, "nnnnp", "DC6Block"),
+    D2LUA_OV(7108, "D2DDraw.ddSprite.RENDERER_DDRAW_ComputeDC6ClipRect", ::D2DDraw::ddSprite::d2lua_ov_7108, 4, "npnnpp", "DC6Block|uint32_t|uint32_t"),
+    D2LUA_OV(7109, "D2DDraw.ddSprite.DrawImage", ::D2DDraw::ddSprite::d2lua_ov_7109, 4, "npnnnnp", "D2GfxDataStrc|BYTE"),
+    D2LUA_OV(7110, "D2DDraw.ddSprite.DrawShiftedImage", ::D2DDraw::ddSprite::d2lua_ov_7110, 4, "npnnnnn", "D2GfxDataStrc"),
+    D2LUA_OV(7111, "D2DDraw.ddSprite.DrawVerticalCropImage", ::D2DDraw::ddSprite::d2lua_ov_7111, 4, "vpnnnnn", "D2GfxDataStrc"),
+    D2LUA_OV(7112, "D2DDraw.ddSprite.DrawClippedImage", ::D2DDraw::ddSprite::d2lua_ov_7112, 4, "vpnnpn", "D2GfxDataStrc|void"),
+    D2LUA_OV(7113, "D2DDraw.ddSprite.DrawShadow", ::D2DDraw::ddSprite::d2lua_ov_7113, 4, "vpnn", "D2GfxDataStrc"),
+    D2LUA_OV(7114, "D2DDraw.ddSprite.DrawImageFast", ::D2DDraw::ddSprite::d2lua_ov_7114, 4, "vpnnn", "D2GfxDataStrc"),
+    D2LUA_OV(7115, "D2DDraw.ddSprite.DebugFillBackBuffer", ::D2DDraw::ddSprite::d2lua_ov_7115, 4, "vnn", ""),
+    D2LUA_OV(7116, "D2DDraw.ddSprite.DrawPerspectiveImage", ::D2DDraw::ddSprite::d2lua_ov_7116, 4, "vpnnnnnp", "D2GfxDataStrc|BYTE"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2DDraw_Src_ddSprite = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

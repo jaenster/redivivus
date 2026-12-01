@@ -9,72 +9,72 @@ template <> struct D2LuaOv::Record<::D2PathPointStrc> {
     template <class V> static void Each(::D2PathPointStrc& r, V&& v) { v("nX", r.nX); v("nY", r.nY); }
 };
 
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5574 = &DRLGPATH_StepPathWithCollisionCheck; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5575 = &DRLGPATH_ApplyMissileOffset; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5576 = &DRLGPATH_GetMissileTargetPosition; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5577 = &DRLGPATH_GetWeightedDistancePacked; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5578 = &DRLGPATH_FindNonBlockedDirectionFromTriplet; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5579 = &DRLGPATH_RaycastCollisionLine; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5580 = &DRLGPATH_RaycastBresenhamLine; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5581 = &DRLGPATH_CheckTargetReachable; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5582 = &DRLGPATH_SmoothPathPoints; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5583 = &PATH_FindPathToward; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5584 = &PATH_FindPathTowardFromStart; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5585 = &PATH_FindPathSmoothed; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5586 = &PATH_FindPathTowardWithAStarFallback; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5587 = &PATH_FindPathSingleStep; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5588 = &PATH_FindPathForceMove; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5589 = &PATH_FindPathKnockback; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5590 = &DRLGPATH_BuildCircularPathPoints; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5591 = &DRLGPATH_BuildRandomizedPathPoints; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5592 = &DRLGPATH_ScaleVelocityVector; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5593 = &DRLGPATH_CheckRayCollisionToTarget; }
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5594 = &DRLGPATH_ValidateFullPath; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5597 = &DRLGPATH_StepPathWithCollisionCheck; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5598 = &DRLGPATH_ApplyMissileOffset; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5599 = &DRLGPATH_GetMissileTargetPosition; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5600 = &DRLGPATH_GetWeightedDistancePacked; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5601 = &DRLGPATH_FindNonBlockedDirectionFromTriplet; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5602 = &DRLGPATH_RaycastCollisionLine; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5603 = &DRLGPATH_RaycastBresenhamLine; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5604 = &DRLGPATH_CheckTargetReachable; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5605 = &DRLGPATH_SmoothPathPoints; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5606 = &PATH_FindPathToward; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5607 = &PATH_FindPathTowardFromStart; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5608 = &PATH_FindPathSmoothed; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5609 = &PATH_FindPathTowardWithAStarFallback; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5610 = &PATH_FindPathSingleStep; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5611 = &PATH_FindPathForceMove; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5612 = &PATH_FindPathKnockback; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5613 = &DRLGPATH_BuildCircularPathPoints; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5614 = &DRLGPATH_BuildRandomizedPathPoints; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5615 = &DRLGPATH_ScaleVelocityVector; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5616 = &DRLGPATH_CheckRayCollisionToTarget; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_5617 = &DRLGPATH_ValidateFullPath; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_StepPathWithCollisionCheck", ::D2Common::Drlg::Path::d2lua_ov_5574, "npp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ApplyMissileOffset", ::D2Common::Drlg::Path::d2lua_ov_5575, "vp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetMissileTargetPosition", ::D2Common::Drlg::Path::d2lua_ov_5576, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetWeightedDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_5577, "nnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_FindNonBlockedDirectionFromTriplet", ::D2Common::Drlg::Path::d2lua_ov_5578, "ncppp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_RaycastCollisionLine", ::D2Common::Drlg::Path::d2lua_ov_5579, "nppcp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_RaycastBresenhamLine", ::D2Common::Drlg::Path::d2lua_ov_5580, "ncpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_CheckTargetReachable", ::D2Common::Drlg::Path::d2lua_ov_5581, "npp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_SmoothPathPoints", ::D2Common::Drlg::Path::d2lua_ov_5582, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathToward", ::D2Common::Drlg::Path::d2lua_ov_5583, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathTowardFromStart", ::D2Common::Drlg::Path::d2lua_ov_5584, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathSmoothed", ::D2Common::Drlg::Path::d2lua_ov_5585, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathTowardWithAStarFallback", ::D2Common::Drlg::Path::d2lua_ov_5586, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathSingleStep", ::D2Common::Drlg::Path::d2lua_ov_5587, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathForceMove", ::D2Common::Drlg::Path::d2lua_ov_5588, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathKnockback", ::D2Common::Drlg::Path::d2lua_ov_5589, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_BuildCircularPathPoints", ::D2Common::Drlg::Path::d2lua_ov_5590, "npp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_BuildRandomizedPathPoints", ::D2Common::Drlg::Path::d2lua_ov_5591, "vpp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ScaleVelocityVector", ::D2Common::Drlg::Path::d2lua_ov_5592, "vnpnn");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_CheckRayCollisionToTarget", ::D2Common::Drlg::Path::d2lua_ov_5593, "nccp");
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ValidateFullPath", ::D2Common::Drlg::Path::d2lua_ov_5594, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_StepPathWithCollisionCheck", ::D2Common::Drlg::Path::d2lua_ov_5597, "npp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ApplyMissileOffset", ::D2Common::Drlg::Path::d2lua_ov_5598, "vp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetMissileTargetPosition", ::D2Common::Drlg::Path::d2lua_ov_5599, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetWeightedDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_5600, "nnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_FindNonBlockedDirectionFromTriplet", ::D2Common::Drlg::Path::d2lua_ov_5601, "ncppp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_RaycastCollisionLine", ::D2Common::Drlg::Path::d2lua_ov_5602, "nppcp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_RaycastBresenhamLine", ::D2Common::Drlg::Path::d2lua_ov_5603, "ncpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_CheckTargetReachable", ::D2Common::Drlg::Path::d2lua_ov_5604, "npp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_SmoothPathPoints", ::D2Common::Drlg::Path::d2lua_ov_5605, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathToward", ::D2Common::Drlg::Path::d2lua_ov_5606, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathTowardFromStart", ::D2Common::Drlg::Path::d2lua_ov_5607, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathSmoothed", ::D2Common::Drlg::Path::d2lua_ov_5608, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathTowardWithAStarFallback", ::D2Common::Drlg::Path::d2lua_ov_5609, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathSingleStep", ::D2Common::Drlg::Path::d2lua_ov_5610, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathForceMove", ::D2Common::Drlg::Path::d2lua_ov_5611, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathKnockback", ::D2Common::Drlg::Path::d2lua_ov_5612, "np");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_BuildCircularPathPoints", ::D2Common::Drlg::Path::d2lua_ov_5613, "npp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_BuildRandomizedPathPoints", ::D2Common::Drlg::Path::d2lua_ov_5614, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ScaleVelocityVector", ::D2Common::Drlg::Path::d2lua_ov_5615, "vnpnn");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_CheckRayCollisionToTarget", ::D2Common::Drlg::Path::d2lua_ov_5616, "nccp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ValidateFullPath", ::D2Common::Drlg::Path::d2lua_ov_5617, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5574, "D2Common.Drlg.Path.DRLGPATH_StepPathWithCollisionCheck", ::D2Common::Drlg::Path::d2lua_ov_5574, 6, "npp", "D2PathTypeArg|uint32_t"),
-    D2LUA_OV(5575, "D2Common.Drlg.Path.DRLGPATH_ApplyMissileOffset", ::D2Common::Drlg::Path::d2lua_ov_5575, 6, "vp", "D2DynamicPathStrc"),
-    D2LUA_OV(5576, "D2Common.Drlg.Path.DRLGPATH_GetMissileTargetPosition", ::D2Common::Drlg::Path::d2lua_ov_5576, 6, "vpp", "short|D2DynamicPathStrc"),
-    D2LUA_OV(5577, "D2Common.Drlg.Path.DRLGPATH_GetWeightedDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_5577, 6, "nnn", ""),
-    D2LUA_OV(5578, "D2Common.Drlg.Path.DRLGPATH_FindNonBlockedDirectionFromTriplet", ::D2Common::Drlg::Path::d2lua_ov_5578, 6, "ncppp", "int|int|D2PathTypeArg"),
-    D2LUA_OV(5579, "D2Common.Drlg.Path.DRLGPATH_RaycastCollisionLine", ::D2Common::Drlg::Path::d2lua_ov_5579, 6, "nppcp", "D2DynamicPathStrc|POINT|D2PathPointStrc"),
-    D2LUA_OV(5580, "D2Common.Drlg.Path.DRLGPATH_RaycastBresenhamLine", ::D2Common::Drlg::Path::d2lua_ov_5580, 6, "ncpp", "D2PathPointStrc|D2DynamicPathStrc"),
-    D2LUA_OV(5581, "D2Common.Drlg.Path.DRLGPATH_CheckTargetReachable", ::D2Common::Drlg::Path::d2lua_ov_5581, 6, "npp", "D2PathPointStrc|D2DynamicPathStrc"),
-    D2LUA_OV(5582, "D2Common.Drlg.Path.DRLGPATH_SmoothPathPoints", ::D2Common::Drlg::Path::d2lua_ov_5582, 6, "np", "D2PathTypeArg"),
-    D2LUA_OV(5583, "D2Common.Drlg.Path.PATH_FindPathToward", ::D2Common::Drlg::Path::d2lua_ov_5583, 6, "np", "D2PathTypeArg"),
-    D2LUA_OV(5584, "D2Common.Drlg.Path.PATH_FindPathTowardFromStart", ::D2Common::Drlg::Path::d2lua_ov_5584, 6, "np", "D2PathTypeArg"),
-    D2LUA_OV(5585, "D2Common.Drlg.Path.PATH_FindPathSmoothed", ::D2Common::Drlg::Path::d2lua_ov_5585, 6, "np", "D2PathTypeArg"),
-    D2LUA_OV(5586, "D2Common.Drlg.Path.PATH_FindPathTowardWithAStarFallback", ::D2Common::Drlg::Path::d2lua_ov_5586, 6, "np", "D2PathTypeArg"),
-    D2LUA_OV(5587, "D2Common.Drlg.Path.PATH_FindPathSingleStep", ::D2Common::Drlg::Path::d2lua_ov_5587, 6, "np", "D2PathTypeArg"),
-    D2LUA_OV(5588, "D2Common.Drlg.Path.PATH_FindPathForceMove", ::D2Common::Drlg::Path::d2lua_ov_5588, 6, "np", "D2PathTypeArg"),
-    D2LUA_OV(5589, "D2Common.Drlg.Path.PATH_FindPathKnockback", ::D2Common::Drlg::Path::d2lua_ov_5589, 6, "np", "D2PathTypeArg"),
-    D2LUA_OV(5590, "D2Common.Drlg.Path.DRLGPATH_BuildCircularPathPoints", ::D2Common::Drlg::Path::d2lua_ov_5590, 6, "npp", "D2DynamicPathStrc|D2SeedStrc"),
-    D2LUA_OV(5591, "D2Common.Drlg.Path.DRLGPATH_BuildRandomizedPathPoints", ::D2Common::Drlg::Path::d2lua_ov_5591, 6, "vpp", "D2DynamicPathStrc|D2SeedStrc"),
-    D2LUA_OV(5592, "D2Common.Drlg.Path.DRLGPATH_ScaleVelocityVector", ::D2Common::Drlg::Path::d2lua_ov_5592, 6, "vnpnn", "POINT"),
-    D2LUA_OV(5593, "D2Common.Drlg.Path.DRLGPATH_CheckRayCollisionToTarget", ::D2Common::Drlg::Path::d2lua_ov_5593, 6, "nccp", "D2DynamicPathStrc"),
-    D2LUA_OV(5594, "D2Common.Drlg.Path.DRLGPATH_ValidateFullPath", ::D2Common::Drlg::Path::d2lua_ov_5594, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(5597, "D2Common.Drlg.Path.DRLGPATH_StepPathWithCollisionCheck", ::D2Common::Drlg::Path::d2lua_ov_5597, 6, "npp", "D2PathTypeArg|uint32_t"),
+    D2LUA_OV(5598, "D2Common.Drlg.Path.DRLGPATH_ApplyMissileOffset", ::D2Common::Drlg::Path::d2lua_ov_5598, 6, "vp", "D2DynamicPathStrc"),
+    D2LUA_OV(5599, "D2Common.Drlg.Path.DRLGPATH_GetMissileTargetPosition", ::D2Common::Drlg::Path::d2lua_ov_5599, 6, "vpp", "short|D2DynamicPathStrc"),
+    D2LUA_OV(5600, "D2Common.Drlg.Path.DRLGPATH_GetWeightedDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_5600, 6, "nnn", ""),
+    D2LUA_OV(5601, "D2Common.Drlg.Path.DRLGPATH_FindNonBlockedDirectionFromTriplet", ::D2Common::Drlg::Path::d2lua_ov_5601, 6, "ncppp", "int|int|D2PathTypeArg"),
+    D2LUA_OV(5602, "D2Common.Drlg.Path.DRLGPATH_RaycastCollisionLine", ::D2Common::Drlg::Path::d2lua_ov_5602, 6, "nppcp", "D2DynamicPathStrc|POINT|D2PathPointStrc"),
+    D2LUA_OV(5603, "D2Common.Drlg.Path.DRLGPATH_RaycastBresenhamLine", ::D2Common::Drlg::Path::d2lua_ov_5603, 6, "ncpp", "D2PathPointStrc|D2DynamicPathStrc"),
+    D2LUA_OV(5604, "D2Common.Drlg.Path.DRLGPATH_CheckTargetReachable", ::D2Common::Drlg::Path::d2lua_ov_5604, 6, "npp", "D2PathPointStrc|D2DynamicPathStrc"),
+    D2LUA_OV(5605, "D2Common.Drlg.Path.DRLGPATH_SmoothPathPoints", ::D2Common::Drlg::Path::d2lua_ov_5605, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(5606, "D2Common.Drlg.Path.PATH_FindPathToward", ::D2Common::Drlg::Path::d2lua_ov_5606, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(5607, "D2Common.Drlg.Path.PATH_FindPathTowardFromStart", ::D2Common::Drlg::Path::d2lua_ov_5607, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(5608, "D2Common.Drlg.Path.PATH_FindPathSmoothed", ::D2Common::Drlg::Path::d2lua_ov_5608, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(5609, "D2Common.Drlg.Path.PATH_FindPathTowardWithAStarFallback", ::D2Common::Drlg::Path::d2lua_ov_5609, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(5610, "D2Common.Drlg.Path.PATH_FindPathSingleStep", ::D2Common::Drlg::Path::d2lua_ov_5610, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(5611, "D2Common.Drlg.Path.PATH_FindPathForceMove", ::D2Common::Drlg::Path::d2lua_ov_5611, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(5612, "D2Common.Drlg.Path.PATH_FindPathKnockback", ::D2Common::Drlg::Path::d2lua_ov_5612, 6, "np", "D2PathTypeArg"),
+    D2LUA_OV(5613, "D2Common.Drlg.Path.DRLGPATH_BuildCircularPathPoints", ::D2Common::Drlg::Path::d2lua_ov_5613, 6, "npp", "D2DynamicPathStrc|D2SeedStrc"),
+    D2LUA_OV(5614, "D2Common.Drlg.Path.DRLGPATH_BuildRandomizedPathPoints", ::D2Common::Drlg::Path::d2lua_ov_5614, 6, "vpp", "D2DynamicPathStrc|D2SeedStrc"),
+    D2LUA_OV(5615, "D2Common.Drlg.Path.DRLGPATH_ScaleVelocityVector", ::D2Common::Drlg::Path::d2lua_ov_5615, 6, "vnpnn", "POINT"),
+    D2LUA_OV(5616, "D2Common.Drlg.Path.DRLGPATH_CheckRayCollisionToTarget", ::D2Common::Drlg::Path::d2lua_ov_5616, 6, "nccp", "D2DynamicPathStrc"),
+    D2LUA_OV(5617, "D2Common.Drlg.Path.DRLGPATH_ValidateFullPath", ::D2Common::Drlg::Path::d2lua_ov_5617, 6, "np", "D2PathTypeArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_PathMisc = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

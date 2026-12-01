@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12704 = &FORMS_DestroyD2WinList; }
-namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12705 = &D2WINLIST_AddListItem; }
-namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12706 = &D2WINLIST_GetSelectedIndex; }
-namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12707 = &D2WINLIST_GetEntryByIndex; }
-namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12708 = &D2WINLIST_GetItemCount; }
-namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12709 = &D2WINLIST_LoadPentSpinCursor; }
-namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12710 = &D2WINLIST_FreePentSpinCursor; }
-namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12711 = static_cast<BOOL (__fastcall *)(::D2WinList *)>(&Draw); }
-namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12712 = &Push; }
-namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12713 = &ListCheck; }
-namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12714 = &Key; }
-namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12715 = &D2WinList; }
+namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12727 = &FORMS_DestroyD2WinList; }
+namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12728 = &D2WINLIST_AddListItem; }
+namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12729 = &D2WINLIST_GetSelectedIndex; }
+namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12730 = &D2WINLIST_GetEntryByIndex; }
+namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12731 = &D2WINLIST_GetItemCount; }
+namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12732 = &D2WINLIST_LoadPentSpinCursor; }
+namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12733 = &D2WINLIST_FreePentSpinCursor; }
+namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12734 = static_cast<BOOL (__fastcall *)(::D2WinList *)>(&Draw); }
+namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12735 = &Push; }
+namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12736 = &ListCheck; }
+namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12737 = &Key; }
+namespace D2Win::Src::D2WinList { constexpr auto d2lua_ov_12738 = &D2WinList; }
 
-D2LUA_OV_CHECK("D2Win.Src.D2WinList.FORMS_DestroyD2WinList", ::D2Win::Src::D2WinList::d2lua_ov_12704, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_AddListItem", ::D2Win::Src::D2WinList::d2lua_ov_12705, "vpppnnnn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_GetSelectedIndex", ::D2Win::Src::D2WinList::d2lua_ov_12706, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_GetEntryByIndex", ::D2Win::Src::D2WinList::d2lua_ov_12707, "ppn");
-D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_GetItemCount", ::D2Win::Src::D2WinList::d2lua_ov_12708, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_LoadPentSpinCursor", ::D2Win::Src::D2WinList::d2lua_ov_12709, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_FreePentSpinCursor", ::D2Win::Src::D2WinList::d2lua_ov_12710, "v");
-D2LUA_OV_CHECK("D2Win.Src.D2WinList.Draw", ::D2Win::Src::D2WinList::d2lua_ov_12711, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinList.Push", ::D2Win::Src::D2WinList::d2lua_ov_12712, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinList.ListCheck", ::D2Win::Src::D2WinList::d2lua_ov_12713, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinList.Key", ::D2Win::Src::D2WinList::d2lua_ov_12714, "np");
-D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WinList", ::D2Win::Src::D2WinList::d2lua_ov_12715, "pnnnnpp");
+D2LUA_OV_CHECK("D2Win.Src.D2WinList.FORMS_DestroyD2WinList", ::D2Win::Src::D2WinList::d2lua_ov_12727, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_AddListItem", ::D2Win::Src::D2WinList::d2lua_ov_12728, "vpppnnnn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_GetSelectedIndex", ::D2Win::Src::D2WinList::d2lua_ov_12729, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_GetEntryByIndex", ::D2Win::Src::D2WinList::d2lua_ov_12730, "ppn");
+D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_GetItemCount", ::D2Win::Src::D2WinList::d2lua_ov_12731, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_LoadPentSpinCursor", ::D2Win::Src::D2WinList::d2lua_ov_12732, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WINLIST_FreePentSpinCursor", ::D2Win::Src::D2WinList::d2lua_ov_12733, "v");
+D2LUA_OV_CHECK("D2Win.Src.D2WinList.Draw", ::D2Win::Src::D2WinList::d2lua_ov_12734, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinList.Push", ::D2Win::Src::D2WinList::d2lua_ov_12735, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinList.ListCheck", ::D2Win::Src::D2WinList::d2lua_ov_12736, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinList.Key", ::D2Win::Src::D2WinList::d2lua_ov_12737, "np");
+D2LUA_OV_CHECK("D2Win.Src.D2WinList.D2WinList", ::D2Win::Src::D2WinList::d2lua_ov_12738, "pnnnnpp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12704, "D2Win.Src.D2WinList.FORMS_DestroyD2WinList", ::D2Win::Src::D2WinList::d2lua_ov_12704, 4, "np", "D2WinList"),
-    D2LUA_OV(12705, "D2Win.Src.D2WinList.D2WINLIST_AddListItem", ::D2Win::Src::D2WinList::d2lua_ov_12705, 4, "vpppnnnn", "D2WinList|uint16_t|fpListEntryCallback"),
-    D2LUA_OV(12706, "D2Win.Src.D2WinList.D2WINLIST_GetSelectedIndex", ::D2Win::Src::D2WinList::d2lua_ov_12706, 4, "np", "D2WinList"),
-    D2LUA_OV(12707, "D2Win.Src.D2WinList.D2WINLIST_GetEntryByIndex", ::D2Win::Src::D2WinList::d2lua_ov_12707, 4, "ppn", "D2WinListEntry|D2WinList"),
-    D2LUA_OV(12708, "D2Win.Src.D2WinList.D2WINLIST_GetItemCount", ::D2Win::Src::D2WinList::d2lua_ov_12708, 4, "np", "D2WinList"),
-    D2LUA_OV(12709, "D2Win.Src.D2WinList.D2WINLIST_LoadPentSpinCursor", ::D2Win::Src::D2WinList::d2lua_ov_12709, 4, "v", ""),
-    D2LUA_OV(12710, "D2Win.Src.D2WinList.D2WINLIST_FreePentSpinCursor", ::D2Win::Src::D2WinList::d2lua_ov_12710, 4, "v", ""),
-    D2LUA_OV(12711, "D2Win.Src.D2WinList.Draw", ::D2Win::Src::D2WinList::d2lua_ov_12711, 4, "np", "D2WinList"),
-    D2LUA_OV(12712, "D2Win.Src.D2WinList.Push", ::D2Win::Src::D2WinList::d2lua_ov_12712, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12713, "D2Win.Src.D2WinList.ListCheck", ::D2Win::Src::D2WinList::d2lua_ov_12713, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12714, "D2Win.Src.D2WinList.Key", ::D2Win::Src::D2WinList::d2lua_ov_12714, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(12715, "D2Win.Src.D2WinList.D2WinList", ::D2Win::Src::D2WinList::d2lua_ov_12715, 4, "pnnnnpp", "D2WinList|int|int"),
+    D2LUA_OV(12727, "D2Win.Src.D2WinList.FORMS_DestroyD2WinList", ::D2Win::Src::D2WinList::d2lua_ov_12727, 4, "np", "D2WinList"),
+    D2LUA_OV(12728, "D2Win.Src.D2WinList.D2WINLIST_AddListItem", ::D2Win::Src::D2WinList::d2lua_ov_12728, 4, "vpppnnnn", "D2WinList|uint16_t|fpListEntryCallback"),
+    D2LUA_OV(12729, "D2Win.Src.D2WinList.D2WINLIST_GetSelectedIndex", ::D2Win::Src::D2WinList::d2lua_ov_12729, 4, "np", "D2WinList"),
+    D2LUA_OV(12730, "D2Win.Src.D2WinList.D2WINLIST_GetEntryByIndex", ::D2Win::Src::D2WinList::d2lua_ov_12730, 4, "ppn", "D2WinListEntry|D2WinList"),
+    D2LUA_OV(12731, "D2Win.Src.D2WinList.D2WINLIST_GetItemCount", ::D2Win::Src::D2WinList::d2lua_ov_12731, 4, "np", "D2WinList"),
+    D2LUA_OV(12732, "D2Win.Src.D2WinList.D2WINLIST_LoadPentSpinCursor", ::D2Win::Src::D2WinList::d2lua_ov_12732, 4, "v", ""),
+    D2LUA_OV(12733, "D2Win.Src.D2WinList.D2WINLIST_FreePentSpinCursor", ::D2Win::Src::D2WinList::d2lua_ov_12733, 4, "v", ""),
+    D2LUA_OV(12734, "D2Win.Src.D2WinList.Draw", ::D2Win::Src::D2WinList::d2lua_ov_12734, 4, "np", "D2WinList"),
+    D2LUA_OV(12735, "D2Win.Src.D2WinList.Push", ::D2Win::Src::D2WinList::d2lua_ov_12735, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12736, "D2Win.Src.D2WinList.ListCheck", ::D2Win::Src::D2WinList::d2lua_ov_12736, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12737, "D2Win.Src.D2WinList.Key", ::D2Win::Src::D2WinList::d2lua_ov_12737, 4, "np", "D2ControlMsg"),
+    D2LUA_OV(12738, "D2Win.Src.D2WinList.D2WinList", ::D2Win::Src::D2WinList::d2lua_ov_12738, 4, "pnnnnpp", "D2WinList|int|int"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_Src_D2WinList = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

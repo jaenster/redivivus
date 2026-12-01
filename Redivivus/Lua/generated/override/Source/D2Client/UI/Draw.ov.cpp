@@ -4,39 +4,39 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2573 = &LoadingsScreen; }
-namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2574 = &Draw_UI_LoadGame; }
-namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2575 = &UI_ToggleMiniPanel; }
-namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2576 = &InitializeUI; }
-namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2577 = &FreeDraw; }
-namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2578 = &DRAW_UI; }
-namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2579 = &CLIENT_AdjustMemoryBudget; }
-namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2580 = &GFX_ShutdownSpriteCacheAndCofSystem; }
-namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2581 = &DRAW_NoOp; }
-namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2582 = &DRAW_PfHandlerCallback_CloseActivePanels; }
+namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2581 = &LoadingsScreen; }
+namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2582 = &Draw_UI_LoadGame; }
+namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2583 = &UI_ToggleMiniPanel; }
+namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2584 = &InitializeUI; }
+namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2585 = &FreeDraw; }
+namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2586 = &DRAW_UI; }
+namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2587 = &CLIENT_AdjustMemoryBudget; }
+namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2588 = &GFX_ShutdownSpriteCacheAndCofSystem; }
+namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2589 = &DRAW_NoOp; }
+namespace D2Client::UI::Draw { constexpr auto d2lua_ov_2590 = &DRAW_PfHandlerCallback_CloseActivePanels; }
 
-D2LUA_OV_CHECK("D2Client.UI.Draw.LoadingsScreen", ::D2Client::UI::Draw::d2lua_ov_2573, "v");
-D2LUA_OV_CHECK("D2Client.UI.Draw.Draw_UI_LoadGame", ::D2Client::UI::Draw::d2lua_ov_2574, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Draw.UI_ToggleMiniPanel", ::D2Client::UI::Draw::d2lua_ov_2575, "v");
-D2LUA_OV_CHECK("D2Client.UI.Draw.InitializeUI", ::D2Client::UI::Draw::d2lua_ov_2576, "v");
-D2LUA_OV_CHECK("D2Client.UI.Draw.FreeDraw", ::D2Client::UI::Draw::d2lua_ov_2577, "v");
-D2LUA_OV_CHECK("D2Client.UI.Draw.DRAW_UI", ::D2Client::UI::Draw::d2lua_ov_2578, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Draw.CLIENT_AdjustMemoryBudget", ::D2Client::UI::Draw::d2lua_ov_2579, "vpn");
-D2LUA_OV_CHECK("D2Client.UI.Draw.GFX_ShutdownSpriteCacheAndCofSystem", ::D2Client::UI::Draw::d2lua_ov_2580, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Draw.DRAW_NoOp", ::D2Client::UI::Draw::d2lua_ov_2581, "vn");
-D2LUA_OV_CHECK("D2Client.UI.Draw.DRAW_PfHandlerCallback_CloseActivePanels", ::D2Client::UI::Draw::d2lua_ov_2582, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Draw.LoadingsScreen", ::D2Client::UI::Draw::d2lua_ov_2581, "v");
+D2LUA_OV_CHECK("D2Client.UI.Draw.Draw_UI_LoadGame", ::D2Client::UI::Draw::d2lua_ov_2582, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Draw.UI_ToggleMiniPanel", ::D2Client::UI::Draw::d2lua_ov_2583, "v");
+D2LUA_OV_CHECK("D2Client.UI.Draw.InitializeUI", ::D2Client::UI::Draw::d2lua_ov_2584, "v");
+D2LUA_OV_CHECK("D2Client.UI.Draw.FreeDraw", ::D2Client::UI::Draw::d2lua_ov_2585, "v");
+D2LUA_OV_CHECK("D2Client.UI.Draw.DRAW_UI", ::D2Client::UI::Draw::d2lua_ov_2586, "vp");
+D2LUA_OV_CHECK("D2Client.UI.Draw.CLIENT_AdjustMemoryBudget", ::D2Client::UI::Draw::d2lua_ov_2587, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Draw.GFX_ShutdownSpriteCacheAndCofSystem", ::D2Client::UI::Draw::d2lua_ov_2588, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Draw.DRAW_NoOp", ::D2Client::UI::Draw::d2lua_ov_2589, "vn");
+D2LUA_OV_CHECK("D2Client.UI.Draw.DRAW_PfHandlerCallback_CloseActivePanels", ::D2Client::UI::Draw::d2lua_ov_2590, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2573, "D2Client.UI.Draw.LoadingsScreen", ::D2Client::UI::Draw::d2lua_ov_2573, 4, "v", ""),
-    D2LUA_OV(2574, "D2Client.UI.Draw.Draw_UI_LoadGame", ::D2Client::UI::Draw::d2lua_ov_2574, 4, "vn", ""),
-    D2LUA_OV(2575, "D2Client.UI.Draw.UI_ToggleMiniPanel", ::D2Client::UI::Draw::d2lua_ov_2575, 4, "v", ""),
-    D2LUA_OV(2576, "D2Client.UI.Draw.InitializeUI", ::D2Client::UI::Draw::d2lua_ov_2576, 4, "v", ""),
-    D2LUA_OV(2577, "D2Client.UI.Draw.FreeDraw", ::D2Client::UI::Draw::d2lua_ov_2577, 4, "v", ""),
-    D2LUA_OV(2578, "D2Client.UI.Draw.DRAW_UI", ::D2Client::UI::Draw::d2lua_ov_2578, 4, "vp", "D2GameViewStrc"),
-    D2LUA_OV(2579, "D2Client.UI.Draw.CLIENT_AdjustMemoryBudget", ::D2Client::UI::Draw::d2lua_ov_2579, 4, "vpn", "D2PoolManagerStrc"),
-    D2LUA_OV(2580, "D2Client.UI.Draw.GFX_ShutdownSpriteCacheAndCofSystem", ::D2Client::UI::Draw::d2lua_ov_2580, 4, "vn", ""),
-    D2LUA_OV(2581, "D2Client.UI.Draw.DRAW_NoOp", ::D2Client::UI::Draw::d2lua_ov_2581, 4, "vn", ""),
-    D2LUA_OV(2582, "D2Client.UI.Draw.DRAW_PfHandlerCallback_CloseActivePanels", ::D2Client::UI::Draw::d2lua_ov_2582, 4, "vp", "D2UIMouseMsgStrc"),
+    D2LUA_OV(2581, "D2Client.UI.Draw.LoadingsScreen", ::D2Client::UI::Draw::d2lua_ov_2581, 4, "v", ""),
+    D2LUA_OV(2582, "D2Client.UI.Draw.Draw_UI_LoadGame", ::D2Client::UI::Draw::d2lua_ov_2582, 4, "vn", ""),
+    D2LUA_OV(2583, "D2Client.UI.Draw.UI_ToggleMiniPanel", ::D2Client::UI::Draw::d2lua_ov_2583, 4, "v", ""),
+    D2LUA_OV(2584, "D2Client.UI.Draw.InitializeUI", ::D2Client::UI::Draw::d2lua_ov_2584, 4, "v", ""),
+    D2LUA_OV(2585, "D2Client.UI.Draw.FreeDraw", ::D2Client::UI::Draw::d2lua_ov_2585, 4, "v", ""),
+    D2LUA_OV(2586, "D2Client.UI.Draw.DRAW_UI", ::D2Client::UI::Draw::d2lua_ov_2586, 4, "vp", "D2GameViewStrc"),
+    D2LUA_OV(2587, "D2Client.UI.Draw.CLIENT_AdjustMemoryBudget", ::D2Client::UI::Draw::d2lua_ov_2587, 4, "vpn", "D2PoolManagerStrc"),
+    D2LUA_OV(2588, "D2Client.UI.Draw.GFX_ShutdownSpriteCacheAndCofSystem", ::D2Client::UI::Draw::d2lua_ov_2588, 4, "vn", ""),
+    D2LUA_OV(2589, "D2Client.UI.Draw.DRAW_NoOp", ::D2Client::UI::Draw::d2lua_ov_2589, 4, "vn", ""),
+    D2LUA_OV(2590, "D2Client.UI.Draw.DRAW_PfHandlerCallback_CloseActivePanels", ::D2Client::UI::Draw::d2lua_ov_2590, 4, "vp", "D2UIMouseMsgStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_Draw = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

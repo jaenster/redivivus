@@ -4,93 +4,93 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11396 = &RENDERER_GLIDE_LoadLibrarySymbols; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11397 = &RENDERER_GLIDE_LoadLibrarySymbols_HaltTail; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11398 = &Initialize; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11399 = &ClearCaches; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11400 = &CheckCutScene; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11401 = static_cast<void (__fastcall *)(int32_t)>(&UpdateScaleFactor); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11402 = &GLIDE_SetPerspectiveMode; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11403 = &RENDERER_GLIDE_DrawDebugChar; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11404 = static_cast<void (__fastcall *)(int32_t, int32_t, char *, va_list)>(&DrawString); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11405 = &RENDERER_GLIDE_DrawLightRadialPoints; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11406 = &RENDERER_GLIDE_DrawLightGradient; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11407 = &RENDERER_GLIDE_DrawLightMap; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11408 = static_cast<void (__fastcall *)(DWORD *, DWORD *, int32_t, int32_t)>(&DrawLight); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11409 = &RENDERER_GLIDE_AreBlendedShadowsEnabled; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11410 = static_cast<void (__fastcall *)(POINT *, BYTE, int32_t)>(&DrawSolidSquare); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11411 = &ClearScreen; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11412 = &RENDERER_GLIDE_CalculateScreenBounds; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11413 = &RENDERER_GLIDE_InitPerspectiveTables; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11414 = &RENDERER_GLIDE_DrawShadowTileSimple; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11415 = &RENDERER_GLIDE_DrawShadowTilePerspective; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11416 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int32_t, int32_t, int32_t, int32_t)>(&DrawShadowTile); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11417 = &RENDERER_GLIDE_DrawWallTileSimple; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11418 = &RENDERER_GLIDE_DrawWallTilePerspective; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11419 = &RENDERER_GLIDE_DrawTransparentWallTile; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11420 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int32_t, int32_t, D2GfxLightStrc *, int32_t, int32_t)>(&DrawTransWallTile); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11421 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int32_t, int32_t, D2GfxLightStrc *, int32_t)>(&DrawWallTile); }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11422 = &RENDERER_GLIDE_InitGroundTileVertices; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11423 = static_cast<void (__fastcall *)(D2TileLibraryEntryStrc *, D2GfxLightExStrc *, int32_t, int32_t, int32_t, int32_t, BYTE, int32_t, void *)>(&DrawGroundTile); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11419 = &RENDERER_GLIDE_LoadLibrarySymbols; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11420 = &RENDERER_GLIDE_LoadLibrarySymbols_HaltTail; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11421 = &Initialize; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11422 = &ClearCaches; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11423 = &CheckCutScene; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11424 = static_cast<void (__fastcall *)(int32_t)>(&UpdateScaleFactor); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11425 = &GLIDE_SetPerspectiveMode; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11426 = &RENDERER_GLIDE_DrawDebugChar; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11427 = static_cast<void (__fastcall *)(int32_t, int32_t, char *, va_list)>(&DrawString); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11428 = &RENDERER_GLIDE_DrawLightRadialPoints; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11429 = &RENDERER_GLIDE_DrawLightGradient; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11430 = &RENDERER_GLIDE_DrawLightMap; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11431 = static_cast<void (__fastcall *)(DWORD *, DWORD *, int32_t, int32_t)>(&DrawLight); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11432 = &RENDERER_GLIDE_AreBlendedShadowsEnabled; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11433 = static_cast<void (__fastcall *)(POINT *, BYTE, int32_t)>(&DrawSolidSquare); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11434 = &ClearScreen; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11435 = &RENDERER_GLIDE_CalculateScreenBounds; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11436 = &RENDERER_GLIDE_InitPerspectiveTables; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11437 = &RENDERER_GLIDE_DrawShadowTileSimple; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11438 = &RENDERER_GLIDE_DrawShadowTilePerspective; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11439 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int32_t, int32_t, int32_t, int32_t)>(&DrawShadowTile); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11440 = &RENDERER_GLIDE_DrawWallTileSimple; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11441 = &RENDERER_GLIDE_DrawWallTilePerspective; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11442 = &RENDERER_GLIDE_DrawTransparentWallTile; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11443 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int32_t, int32_t, D2GfxLightStrc *, int32_t, int32_t)>(&DrawTransWallTile); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11444 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int32_t, int32_t, D2GfxLightStrc *, int32_t)>(&DrawWallTile); }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11445 = &RENDERER_GLIDE_InitGroundTileVertices; }
+namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_11446 = static_cast<void (__fastcall *)(D2TileLibraryEntryStrc *, D2GfxLightExStrc *, int32_t, int32_t, int32_t, int32_t, BYTE, int32_t, void *)>(&DrawGroundTile); }
 
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_LoadLibrarySymbols", ::D2Glide::Renderer::Glide::d2lua_ov_11396, "n");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_LoadLibrarySymbols_HaltTail", ::D2Glide::Renderer::Glide::d2lua_ov_11397, "vn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.Initialize", ::D2Glide::Renderer::Glide::d2lua_ov_11398, "np");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.ClearCaches", ::D2Glide::Renderer::Glide::d2lua_ov_11399, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.CheckCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11400, "n");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.UpdateScaleFactor", ::D2Glide::Renderer::Glide::d2lua_ov_11401, "vn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLIDE_SetPerspectiveMode", ::D2Glide::Renderer::Glide::d2lua_ov_11402, "vn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawDebugChar", ::D2Glide::Renderer::Glide::d2lua_ov_11403, "nnnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawString", ::D2Glide::Renderer::Glide::d2lua_ov_11404, "vnnpp");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightRadialPoints", ::D2Glide::Renderer::Glide::d2lua_ov_11405, "vnnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightGradient", ::D2Glide::Renderer::Glide::d2lua_ov_11406, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightMap", ::D2Glide::Renderer::Glide::d2lua_ov_11407, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawLight", ::D2Glide::Renderer::Glide::d2lua_ov_11408, "vppnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_AreBlendedShadowsEnabled", ::D2Glide::Renderer::Glide::d2lua_ov_11409, "n");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawSolidSquare", ::D2Glide::Renderer::Glide::d2lua_ov_11410, "vpnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.ClearScreen", ::D2Glide::Renderer::Glide::d2lua_ov_11411, "vn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_CalculateScreenBounds", ::D2Glide::Renderer::Glide::d2lua_ov_11412, "vnnpp");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_InitPerspectiveTables", ::D2Glide::Renderer::Glide::d2lua_ov_11413, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawShadowTileSimple", ::D2Glide::Renderer::Glide::d2lua_ov_11414, "npnnnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawShadowTilePerspective", ::D2Glide::Renderer::Glide::d2lua_ov_11415, "npnnnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawShadowTile", ::D2Glide::Renderer::Glide::d2lua_ov_11416, "npnnnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawWallTileSimple", ::D2Glide::Renderer::Glide::d2lua_ov_11417, "nnpnnp");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawWallTilePerspective", ::D2Glide::Renderer::Glide::d2lua_ov_11418, "npnnpn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawTransparentWallTile", ::D2Glide::Renderer::Glide::d2lua_ov_11419, "nnnpnpn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawTransWallTile", ::D2Glide::Renderer::Glide::d2lua_ov_11420, "npnnpnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawWallTile", ::D2Glide::Renderer::Glide::d2lua_ov_11421, "npnnpn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_InitGroundTileVertices", ::D2Glide::Renderer::Glide::d2lua_ov_11422, "v");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawGroundTile", ::D2Glide::Renderer::Glide::d2lua_ov_11423, "vppnnnnnnp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_LoadLibrarySymbols", ::D2Glide::Renderer::Glide::d2lua_ov_11419, "n");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_LoadLibrarySymbols_HaltTail", ::D2Glide::Renderer::Glide::d2lua_ov_11420, "vn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.Initialize", ::D2Glide::Renderer::Glide::d2lua_ov_11421, "np");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.ClearCaches", ::D2Glide::Renderer::Glide::d2lua_ov_11422, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.CheckCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11423, "n");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.UpdateScaleFactor", ::D2Glide::Renderer::Glide::d2lua_ov_11424, "vn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLIDE_SetPerspectiveMode", ::D2Glide::Renderer::Glide::d2lua_ov_11425, "vn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawDebugChar", ::D2Glide::Renderer::Glide::d2lua_ov_11426, "nnnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawString", ::D2Glide::Renderer::Glide::d2lua_ov_11427, "vnnpp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightRadialPoints", ::D2Glide::Renderer::Glide::d2lua_ov_11428, "vnnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightGradient", ::D2Glide::Renderer::Glide::d2lua_ov_11429, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightMap", ::D2Glide::Renderer::Glide::d2lua_ov_11430, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawLight", ::D2Glide::Renderer::Glide::d2lua_ov_11431, "vppnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_AreBlendedShadowsEnabled", ::D2Glide::Renderer::Glide::d2lua_ov_11432, "n");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawSolidSquare", ::D2Glide::Renderer::Glide::d2lua_ov_11433, "vpnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.ClearScreen", ::D2Glide::Renderer::Glide::d2lua_ov_11434, "vn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_CalculateScreenBounds", ::D2Glide::Renderer::Glide::d2lua_ov_11435, "vnnpp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_InitPerspectiveTables", ::D2Glide::Renderer::Glide::d2lua_ov_11436, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawShadowTileSimple", ::D2Glide::Renderer::Glide::d2lua_ov_11437, "npnnnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawShadowTilePerspective", ::D2Glide::Renderer::Glide::d2lua_ov_11438, "npnnnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawShadowTile", ::D2Glide::Renderer::Glide::d2lua_ov_11439, "npnnnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawWallTileSimple", ::D2Glide::Renderer::Glide::d2lua_ov_11440, "nnpnnp");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawWallTilePerspective", ::D2Glide::Renderer::Glide::d2lua_ov_11441, "npnnpn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawTransparentWallTile", ::D2Glide::Renderer::Glide::d2lua_ov_11442, "nnnpnpn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawTransWallTile", ::D2Glide::Renderer::Glide::d2lua_ov_11443, "npnnpnn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawWallTile", ::D2Glide::Renderer::Glide::d2lua_ov_11444, "npnnpn");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_InitGroundTileVertices", ::D2Glide::Renderer::Glide::d2lua_ov_11445, "v");
+D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawGroundTile", ::D2Glide::Renderer::Glide::d2lua_ov_11446, "vppnnnnnnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11396, "D2Glide.Renderer.Glide.RENDERER_GLIDE_LoadLibrarySymbols", ::D2Glide::Renderer::Glide::d2lua_ov_11396, 4, "n", ""),
-    D2LUA_OV(11397, "D2Glide.Renderer.Glide.RENDERER_GLIDE_LoadLibrarySymbols_HaltTail", ::D2Glide::Renderer::Glide::d2lua_ov_11397, 4, "vn", ""),
-    D2LUA_OV(11398, "D2Glide.Renderer.Glide.Initialize", ::D2Glide::Renderer::Glide::d2lua_ov_11398, 4, "np", "HINSTANCE"),
-    D2LUA_OV(11399, "D2Glide.Renderer.Glide.ClearCaches", ::D2Glide::Renderer::Glide::d2lua_ov_11399, 4, "v", ""),
-    D2LUA_OV(11400, "D2Glide.Renderer.Glide.CheckCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11400, 4, "n", ""),
-    D2LUA_OV(11401, "D2Glide.Renderer.Glide.UpdateScaleFactor", ::D2Glide::Renderer::Glide::d2lua_ov_11401, 4, "vn", ""),
-    D2LUA_OV(11402, "D2Glide.Renderer.Glide.GLIDE_SetPerspectiveMode", ::D2Glide::Renderer::Glide::d2lua_ov_11402, 4, "vn", ""),
-    D2LUA_OV(11403, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawDebugChar", ::D2Glide::Renderer::Glide::d2lua_ov_11403, 4, "nnnn", ""),
-    D2LUA_OV(11404, "D2Glide.Renderer.Glide.DrawString", ::D2Glide::Renderer::Glide::d2lua_ov_11404, 4, "vnnpp", "char|va_list"),
-    D2LUA_OV(11405, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightRadialPoints", ::D2Glide::Renderer::Glide::d2lua_ov_11405, 4, "vnnn", ""),
-    D2LUA_OV(11406, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightGradient", ::D2Glide::Renderer::Glide::d2lua_ov_11406, 4, "v", ""),
-    D2LUA_OV(11407, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightMap", ::D2Glide::Renderer::Glide::d2lua_ov_11407, 4, "v", ""),
-    D2LUA_OV(11408, "D2Glide.Renderer.Glide.DrawLight", ::D2Glide::Renderer::Glide::d2lua_ov_11408, 4, "vppnn", "DWORD|DWORD"),
-    D2LUA_OV(11409, "D2Glide.Renderer.Glide.RENDERER_GLIDE_AreBlendedShadowsEnabled", ::D2Glide::Renderer::Glide::d2lua_ov_11409, 4, "n", ""),
-    D2LUA_OV(11410, "D2Glide.Renderer.Glide.DrawSolidSquare", ::D2Glide::Renderer::Glide::d2lua_ov_11410, 4, "vpnn", "POINT"),
-    D2LUA_OV(11411, "D2Glide.Renderer.Glide.ClearScreen", ::D2Glide::Renderer::Glide::d2lua_ov_11411, 4, "vn", ""),
-    D2LUA_OV(11412, "D2Glide.Renderer.Glide.RENDERER_GLIDE_CalculateScreenBounds", ::D2Glide::Renderer::Glide::d2lua_ov_11412, 4, "vnnpp", "RECT|int"),
-    D2LUA_OV(11413, "D2Glide.Renderer.Glide.RENDERER_GLIDE_InitPerspectiveTables", ::D2Glide::Renderer::Glide::d2lua_ov_11413, 4, "v", ""),
-    D2LUA_OV(11414, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawShadowTileSimple", ::D2Glide::Renderer::Glide::d2lua_ov_11414, 4, "npnnnn", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(11415, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawShadowTilePerspective", ::D2Glide::Renderer::Glide::d2lua_ov_11415, 4, "npnnnn", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(11416, "D2Glide.Renderer.Glide.DrawShadowTile", ::D2Glide::Renderer::Glide::d2lua_ov_11416, 4, "npnnnn", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(11417, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawWallTileSimple", ::D2Glide::Renderer::Glide::d2lua_ov_11417, 4, "nnpnnp", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(11418, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawWallTilePerspective", ::D2Glide::Renderer::Glide::d2lua_ov_11418, 4, "npnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(11419, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawTransparentWallTile", ::D2Glide::Renderer::Glide::d2lua_ov_11419, 4, "nnnpnpn", "D2GfxLightStrc|D2TileLibraryEntryStrc"),
-    D2LUA_OV(11420, "D2Glide.Renderer.Glide.DrawTransWallTile", ::D2Glide::Renderer::Glide::d2lua_ov_11420, 4, "npnnpnn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(11421, "D2Glide.Renderer.Glide.DrawWallTile", ::D2Glide::Renderer::Glide::d2lua_ov_11421, 4, "npnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(11422, "D2Glide.Renderer.Glide.RENDERER_GLIDE_InitGroundTileVertices", ::D2Glide::Renderer::Glide::d2lua_ov_11422, 4, "v", ""),
-    D2LUA_OV(11423, "D2Glide.Renderer.Glide.DrawGroundTile", ::D2Glide::Renderer::Glide::d2lua_ov_11423, 4, "vppnnnnnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc|void"),
+    D2LUA_OV(11419, "D2Glide.Renderer.Glide.RENDERER_GLIDE_LoadLibrarySymbols", ::D2Glide::Renderer::Glide::d2lua_ov_11419, 4, "n", ""),
+    D2LUA_OV(11420, "D2Glide.Renderer.Glide.RENDERER_GLIDE_LoadLibrarySymbols_HaltTail", ::D2Glide::Renderer::Glide::d2lua_ov_11420, 4, "vn", ""),
+    D2LUA_OV(11421, "D2Glide.Renderer.Glide.Initialize", ::D2Glide::Renderer::Glide::d2lua_ov_11421, 4, "np", "HINSTANCE"),
+    D2LUA_OV(11422, "D2Glide.Renderer.Glide.ClearCaches", ::D2Glide::Renderer::Glide::d2lua_ov_11422, 4, "v", ""),
+    D2LUA_OV(11423, "D2Glide.Renderer.Glide.CheckCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_11423, 4, "n", ""),
+    D2LUA_OV(11424, "D2Glide.Renderer.Glide.UpdateScaleFactor", ::D2Glide::Renderer::Glide::d2lua_ov_11424, 4, "vn", ""),
+    D2LUA_OV(11425, "D2Glide.Renderer.Glide.GLIDE_SetPerspectiveMode", ::D2Glide::Renderer::Glide::d2lua_ov_11425, 4, "vn", ""),
+    D2LUA_OV(11426, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawDebugChar", ::D2Glide::Renderer::Glide::d2lua_ov_11426, 4, "nnnn", ""),
+    D2LUA_OV(11427, "D2Glide.Renderer.Glide.DrawString", ::D2Glide::Renderer::Glide::d2lua_ov_11427, 4, "vnnpp", "char|va_list"),
+    D2LUA_OV(11428, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightRadialPoints", ::D2Glide::Renderer::Glide::d2lua_ov_11428, 4, "vnnn", ""),
+    D2LUA_OV(11429, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightGradient", ::D2Glide::Renderer::Glide::d2lua_ov_11429, 4, "v", ""),
+    D2LUA_OV(11430, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightMap", ::D2Glide::Renderer::Glide::d2lua_ov_11430, 4, "v", ""),
+    D2LUA_OV(11431, "D2Glide.Renderer.Glide.DrawLight", ::D2Glide::Renderer::Glide::d2lua_ov_11431, 4, "vppnn", "DWORD|DWORD"),
+    D2LUA_OV(11432, "D2Glide.Renderer.Glide.RENDERER_GLIDE_AreBlendedShadowsEnabled", ::D2Glide::Renderer::Glide::d2lua_ov_11432, 4, "n", ""),
+    D2LUA_OV(11433, "D2Glide.Renderer.Glide.DrawSolidSquare", ::D2Glide::Renderer::Glide::d2lua_ov_11433, 4, "vpnn", "POINT"),
+    D2LUA_OV(11434, "D2Glide.Renderer.Glide.ClearScreen", ::D2Glide::Renderer::Glide::d2lua_ov_11434, 4, "vn", ""),
+    D2LUA_OV(11435, "D2Glide.Renderer.Glide.RENDERER_GLIDE_CalculateScreenBounds", ::D2Glide::Renderer::Glide::d2lua_ov_11435, 4, "vnnpp", "RECT|int"),
+    D2LUA_OV(11436, "D2Glide.Renderer.Glide.RENDERER_GLIDE_InitPerspectiveTables", ::D2Glide::Renderer::Glide::d2lua_ov_11436, 4, "v", ""),
+    D2LUA_OV(11437, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawShadowTileSimple", ::D2Glide::Renderer::Glide::d2lua_ov_11437, 4, "npnnnn", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(11438, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawShadowTilePerspective", ::D2Glide::Renderer::Glide::d2lua_ov_11438, 4, "npnnnn", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(11439, "D2Glide.Renderer.Glide.DrawShadowTile", ::D2Glide::Renderer::Glide::d2lua_ov_11439, 4, "npnnnn", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(11440, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawWallTileSimple", ::D2Glide::Renderer::Glide::d2lua_ov_11440, 4, "nnpnnp", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(11441, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawWallTilePerspective", ::D2Glide::Renderer::Glide::d2lua_ov_11441, 4, "npnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(11442, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawTransparentWallTile", ::D2Glide::Renderer::Glide::d2lua_ov_11442, 4, "nnnpnpn", "D2GfxLightStrc|D2TileLibraryEntryStrc"),
+    D2LUA_OV(11443, "D2Glide.Renderer.Glide.DrawTransWallTile", ::D2Glide::Renderer::Glide::d2lua_ov_11443, 4, "npnnpnn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(11444, "D2Glide.Renderer.Glide.DrawWallTile", ::D2Glide::Renderer::Glide::d2lua_ov_11444, 4, "npnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(11445, "D2Glide.Renderer.Glide.RENDERER_GLIDE_InitGroundTileVertices", ::D2Glide::Renderer::Glide::d2lua_ov_11445, 4, "v", ""),
+    D2LUA_OV(11446, "D2Glide.Renderer.Glide.DrawGroundTile", ::D2Glide::Renderer::Glide::d2lua_ov_11446, 4, "vppnnnnnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc|void"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Glide_Renderer_Glide = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

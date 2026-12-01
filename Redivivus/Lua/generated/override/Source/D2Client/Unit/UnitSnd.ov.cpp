@@ -4,165 +4,168 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4454 = &GetSndUnitClassId; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4455 = &GetSndUnitType; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4456 = &GetSndUnitMode; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4457 = &UNITSND_GetBaseSoundId; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4458 = &TxtGetSoundIdLineFromUnit; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4459 = &UNITSND_GetSkillCastSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4460 = &UNITSND_GetSkillStartSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4461 = &UNITSND_ResolveSoundFromFlags; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4462 = &UNITSND_GetHitSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4463 = &UNITSND_GetSfxDataListHead; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4464 = &AllocUnitSfxData; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4465 = &FreeSfxData; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4466 = &UNITSND_GetMissileSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4467 = &UNITSND_GetMissileLoopSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4468 = &IterateUnitSfxData; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4469 = &UNITSND_UpdatePositionalAudio; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4470 = &UNITSND_GetUnitSfxFlag; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4471 = &UNITSND_Unused_Placeholder_3; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4472 = &UNITSND_GetSfxMode; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4473 = &UNITSND_Unused_Placeholder_4; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4474 = &GetSfxTicks; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4475 = &SetSfxTicks; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4476 = &GetSfxAsyncTicks; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4477 = &SetSfxAsyncTicks; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4478 = &UNITSND_GetSfxStepTicks; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4479 = &SetSfxStepTicks; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4480 = &UNITSND_HasActiveSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4481 = &SetHasActiveSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4482 = &UNITSND_GetTileDataAtPosition; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4483 = &UNITSND_GetGroundMaterialType; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4484 = &UNITSND_GetGroundMaterial; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4485 = &UNITSND_GetFootstepSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4486 = &PlayUnitFootstepSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4487 = &Unreferenced_004cb170; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4488 = &Unreferenced_004cb180; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4489 = &UNITSND_StopAllSkillSounds; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4490 = &UNITSND_UpdateNeutralSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4491 = &UNITSND_StopAllCombatSounds; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4492 = &UNITSND_GetModeChangeSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4493 = &UNITSND_GetSpecialSoundByMode; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4494 = &UpdateUnitSfxOnModeChange; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4495 = &UNITSND_PlayAttackSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4496 = &UNITSND_PlayGetHitSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4497 = &UNITSND_PlayMonsterSkillSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4498 = &UNITSND_PlayFleeSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4499 = &UNITSND_PlayPlayerSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4500 = &UNITSND_PlaySoundForMercenary; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4501 = &MuteOrUnmuteUnitSounds; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4502 = &SOUND_UpdateAmbientMusic; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4503 = &PlayUnitInitSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4504 = &UNITSND_PlayModeChangeSound; }
-namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4505 = &UNITSND_DispatchModeChangeSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4476 = &GetSndUnitClassId; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4477 = &GetSndUnitType; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4478 = &GetSndUnitMode; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4479 = &UNITSND_GetBaseSoundId; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4480 = &TxtGetSoundIdLineFromUnit; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4481 = &UNITSND_GetSkillCastSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4482 = &UNITSND_GetSkillStartSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4483 = &UNITSND_ResolveSoundFromFlags; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4484 = &UNITSND_GetHitSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4485 = &UNITSND_GetSfxDataListHead; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4486 = &AllocUnitSfxData; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4487 = &FreeSfxData; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4488 = &UNITSND_GetMissileSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4489 = &UNITSND_GetMissileLoopSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4490 = &IterateUnitSfxData; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4491 = &UNITSND_UpdatePositionalAudio; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4492 = &UNITSND_GetUnitSfxFlag; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4493 = &UNITSND_Unused_Placeholder_3; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4494 = &UNITSND_GetSfxMode; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4495 = &UNITSND_Unused_Placeholder_4; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4496 = &GetSfxTicks; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4497 = &SetSfxTicks; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4498 = &GetSfxAsyncTicks; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4499 = &SetSfxAsyncTicks; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4500 = &UNITSND_GetSfxStepTicks; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4501 = &SetSfxStepTicks; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4502 = &UNITSND_HasActiveSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4503 = &SetHasActiveSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4504 = &UNITSND_GetTileDataAtPosition; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4505 = &UNITSND_GetGroundMaterialType; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4506 = &UNITSND_GetGroundMaterial; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4507 = &UNITSND_GetFootstepSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4508 = &PlayUnitFootstepSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4509 = &Unreferenced_004cb170; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4510 = &Unreferenced_004cb180; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4511 = &UNITSND_StopAllSkillSounds; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4512 = &UNITSND_UpdateNeutralSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4513 = &UNITSND_StopAllCombatSounds; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4514 = &UNITSND_GetModeChangeSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4515 = &UNITSND_GetSpecialSoundByMode; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4516 = &UpdateUnitSfxOnModeChange; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4517 = &UNITSND_PlayAttackSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4518 = &UNITSND_PlayGetHitSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4519 = &UNITSND_PlayMonsterSkillSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4520 = &UNITSND_PlayFleeSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4521 = &UNITSND_PlayPlayerSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4522 = &UNITSND_PlaySoundForMercenary; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4523 = &MuteOrUnmuteUnitSounds; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4524 = &UNITSND_IsLevelInMusicSet; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4525 = &SOUND_UpdateAmbientMusic; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4526 = &PlayUnitInitSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4527 = &UNITSND_PlayModeChangeSound; }
+namespace D2Client::UNIT::UnitSnd { constexpr auto d2lua_ov_4528 = &UNITSND_DispatchModeChangeSound; }
 
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.GetSndUnitClassId", ::D2Client::UNIT::UnitSnd::d2lua_ov_4454, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.GetSndUnitType", ::D2Client::UNIT::UnitSnd::d2lua_ov_4455, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.GetSndUnitMode", ::D2Client::UNIT::UnitSnd::d2lua_ov_4456, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetBaseSoundId", ::D2Client::UNIT::UnitSnd::d2lua_ov_4457, "pn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.TxtGetSoundIdLineFromUnit", ::D2Client::UNIT::UnitSnd::d2lua_ov_4458, "pw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetSkillCastSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4459, "nwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetSkillStartSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4460, "nwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_ResolveSoundFromFlags", ::D2Client::UNIT::UnitSnd::d2lua_ov_4461, "vwnnpp");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetHitSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4462, "nwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetSfxDataListHead", ::D2Client::UNIT::UnitSnd::d2lua_ov_4463, "pw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.AllocUnitSfxData", ::D2Client::UNIT::UnitSnd::d2lua_ov_4464, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.FreeSfxData", ::D2Client::UNIT::UnitSnd::d2lua_ov_4465, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetMissileSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4466, "nwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetMissileLoopSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4467, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.IterateUnitSfxData", ::D2Client::UNIT::UnitSnd::d2lua_ov_4468, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_UpdatePositionalAudio", ::D2Client::UNIT::UnitSnd::d2lua_ov_4469, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetUnitSfxFlag", ::D2Client::UNIT::UnitSnd::d2lua_ov_4470, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_Unused_Placeholder_3", ::D2Client::UNIT::UnitSnd::d2lua_ov_4471, "vnw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetSfxMode", ::D2Client::UNIT::UnitSnd::d2lua_ov_4472, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_Unused_Placeholder_4", ::D2Client::UNIT::UnitSnd::d2lua_ov_4473, "vnw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.GetSfxTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4474, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.SetSfxTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4475, "vnw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.GetSfxAsyncTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4476, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.SetSfxAsyncTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4477, "vnw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetSfxStepTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4478, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.SetSfxStepTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4479, "vnw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_HasActiveSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4480, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.SetHasActiveSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4481, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetTileDataAtPosition", ::D2Client::UNIT::UnitSnd::d2lua_ov_4482, "ppnn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetGroundMaterialType", ::D2Client::UNIT::UnitSnd::d2lua_ov_4483, "np");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetGroundMaterial", ::D2Client::UNIT::UnitSnd::d2lua_ov_4484, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetFootstepSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4485, "nwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.PlayUnitFootstepSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4486, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.Unreferenced_004cb170", ::D2Client::UNIT::UnitSnd::d2lua_ov_4487, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.Unreferenced_004cb180", ::D2Client::UNIT::UnitSnd::d2lua_ov_4488, "nw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_StopAllSkillSounds", ::D2Client::UNIT::UnitSnd::d2lua_ov_4489, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_UpdateNeutralSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4490, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_StopAllCombatSounds", ::D2Client::UNIT::UnitSnd::d2lua_ov_4491, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetModeChangeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4492, "nnwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetSpecialSoundByMode", ::D2Client::UNIT::UnitSnd::d2lua_ov_4493, "nwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UpdateUnitSfxOnModeChange", ::D2Client::UNIT::UnitSnd::d2lua_ov_4494, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_PlayAttackSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4495, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_PlayGetHitSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4496, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_PlayMonsterSkillSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4497, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_PlayFleeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4498, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_PlayPlayerSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4499, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_PlaySoundForMercenary", ::D2Client::UNIT::UnitSnd::d2lua_ov_4500, "vnnn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.MuteOrUnmuteUnitSounds", ::D2Client::UNIT::UnitSnd::d2lua_ov_4501, "vwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.SOUND_UpdateAmbientMusic", ::D2Client::UNIT::UnitSnd::d2lua_ov_4502, "v");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.PlayUnitInitSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4503, "vw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_PlayModeChangeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4504, "vnw");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_DispatchModeChangeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4505, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.GetSndUnitClassId", ::D2Client::UNIT::UnitSnd::d2lua_ov_4476, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.GetSndUnitType", ::D2Client::UNIT::UnitSnd::d2lua_ov_4477, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.GetSndUnitMode", ::D2Client::UNIT::UnitSnd::d2lua_ov_4478, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetBaseSoundId", ::D2Client::UNIT::UnitSnd::d2lua_ov_4479, "pn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.TxtGetSoundIdLineFromUnit", ::D2Client::UNIT::UnitSnd::d2lua_ov_4480, "pw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetSkillCastSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4481, "nwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetSkillStartSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4482, "nwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_ResolveSoundFromFlags", ::D2Client::UNIT::UnitSnd::d2lua_ov_4483, "vwnnpp");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetHitSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4484, "nwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetSfxDataListHead", ::D2Client::UNIT::UnitSnd::d2lua_ov_4485, "pw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.AllocUnitSfxData", ::D2Client::UNIT::UnitSnd::d2lua_ov_4486, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.FreeSfxData", ::D2Client::UNIT::UnitSnd::d2lua_ov_4487, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetMissileSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4488, "nwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetMissileLoopSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4489, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.IterateUnitSfxData", ::D2Client::UNIT::UnitSnd::d2lua_ov_4490, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_UpdatePositionalAudio", ::D2Client::UNIT::UnitSnd::d2lua_ov_4491, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetUnitSfxFlag", ::D2Client::UNIT::UnitSnd::d2lua_ov_4492, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_Unused_Placeholder_3", ::D2Client::UNIT::UnitSnd::d2lua_ov_4493, "vnw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetSfxMode", ::D2Client::UNIT::UnitSnd::d2lua_ov_4494, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_Unused_Placeholder_4", ::D2Client::UNIT::UnitSnd::d2lua_ov_4495, "vnw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.GetSfxTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4496, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.SetSfxTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4497, "vnw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.GetSfxAsyncTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4498, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.SetSfxAsyncTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4499, "vnw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetSfxStepTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4500, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.SetSfxStepTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4501, "vnw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_HasActiveSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4502, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.SetHasActiveSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4503, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetTileDataAtPosition", ::D2Client::UNIT::UnitSnd::d2lua_ov_4504, "ppnn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetGroundMaterialType", ::D2Client::UNIT::UnitSnd::d2lua_ov_4505, "np");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetGroundMaterial", ::D2Client::UNIT::UnitSnd::d2lua_ov_4506, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetFootstepSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4507, "nwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.PlayUnitFootstepSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4508, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.Unreferenced_004cb170", ::D2Client::UNIT::UnitSnd::d2lua_ov_4509, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.Unreferenced_004cb180", ::D2Client::UNIT::UnitSnd::d2lua_ov_4510, "nw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_StopAllSkillSounds", ::D2Client::UNIT::UnitSnd::d2lua_ov_4511, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_UpdateNeutralSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4512, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_StopAllCombatSounds", ::D2Client::UNIT::UnitSnd::d2lua_ov_4513, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetModeChangeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4514, "nnwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_GetSpecialSoundByMode", ::D2Client::UNIT::UnitSnd::d2lua_ov_4515, "nwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UpdateUnitSfxOnModeChange", ::D2Client::UNIT::UnitSnd::d2lua_ov_4516, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_PlayAttackSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4517, "vwnn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_PlayGetHitSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4518, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_PlayMonsterSkillSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4519, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_PlayFleeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4520, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_PlayPlayerSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4521, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_PlaySoundForMercenary", ::D2Client::UNIT::UnitSnd::d2lua_ov_4522, "vnnn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.MuteOrUnmuteUnitSounds", ::D2Client::UNIT::UnitSnd::d2lua_ov_4523, "vwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_IsLevelInMusicSet", ::D2Client::UNIT::UnitSnd::d2lua_ov_4524, "npn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.SOUND_UpdateAmbientMusic", ::D2Client::UNIT::UnitSnd::d2lua_ov_4525, "v");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.PlayUnitInitSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4526, "vw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_PlayModeChangeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4527, "vnw");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitSnd.UNITSND_DispatchModeChangeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4528, "vwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(4454, "D2Client.UNIT.UnitSnd.GetSndUnitClassId", ::D2Client::UNIT::UnitSnd::d2lua_ov_4454, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4455, "D2Client.UNIT.UnitSnd.GetSndUnitType", ::D2Client::UNIT::UnitSnd::d2lua_ov_4455, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4456, "D2Client.UNIT.UnitSnd.GetSndUnitMode", ::D2Client::UNIT::UnitSnd::d2lua_ov_4456, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4457, "D2Client.UNIT.UnitSnd.UNITSND_GetBaseSoundId", ::D2Client::UNIT::UnitSnd::d2lua_ov_4457, 4, "pn", "int"),
-    D2LUA_OV(4458, "D2Client.UNIT.UnitSnd.TxtGetSoundIdLineFromUnit", ::D2Client::UNIT::UnitSnd::d2lua_ov_4458, 4, "pw", "D2MonSoundsTxt|D2UnitStrc"),
-    D2LUA_OV(4459, "D2Client.UNIT.UnitSnd.UNITSND_GetSkillCastSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4459, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(4460, "D2Client.UNIT.UnitSnd.UNITSND_GetSkillStartSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4460, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(4461, "D2Client.UNIT.UnitSnd.UNITSND_ResolveSoundFromFlags", ::D2Client::UNIT::UnitSnd::d2lua_ov_4461, 4, "vwnnpp", "D2UnitStrc|int|int"),
-    D2LUA_OV(4462, "D2Client.UNIT.UnitSnd.UNITSND_GetHitSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4462, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(4463, "D2Client.UNIT.UnitSnd.UNITSND_GetSfxDataListHead", ::D2Client::UNIT::UnitSnd::d2lua_ov_4463, 4, "pw", "void|D2UnitStrc"),
-    D2LUA_OV(4464, "D2Client.UNIT.UnitSnd.AllocUnitSfxData", ::D2Client::UNIT::UnitSnd::d2lua_ov_4464, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4465, "D2Client.UNIT.UnitSnd.FreeSfxData", ::D2Client::UNIT::UnitSnd::d2lua_ov_4465, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4466, "D2Client.UNIT.UnitSnd.UNITSND_GetMissileSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4466, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(4467, "D2Client.UNIT.UnitSnd.UNITSND_GetMissileLoopSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4467, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4468, "D2Client.UNIT.UnitSnd.IterateUnitSfxData", ::D2Client::UNIT::UnitSnd::d2lua_ov_4468, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4469, "D2Client.UNIT.UnitSnd.UNITSND_UpdatePositionalAudio", ::D2Client::UNIT::UnitSnd::d2lua_ov_4469, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4470, "D2Client.UNIT.UnitSnd.UNITSND_GetUnitSfxFlag", ::D2Client::UNIT::UnitSnd::d2lua_ov_4470, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4471, "D2Client.UNIT.UnitSnd.UNITSND_Unused_Placeholder_3", ::D2Client::UNIT::UnitSnd::d2lua_ov_4471, 4, "vnw", "D2UnitStrc"),
-    D2LUA_OV(4472, "D2Client.UNIT.UnitSnd.UNITSND_GetSfxMode", ::D2Client::UNIT::UnitSnd::d2lua_ov_4472, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4473, "D2Client.UNIT.UnitSnd.UNITSND_Unused_Placeholder_4", ::D2Client::UNIT::UnitSnd::d2lua_ov_4473, 4, "vnw", "D2UnitStrc"),
-    D2LUA_OV(4474, "D2Client.UNIT.UnitSnd.GetSfxTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4474, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4475, "D2Client.UNIT.UnitSnd.SetSfxTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4475, 4, "vnw", "D2UnitStrc"),
-    D2LUA_OV(4476, "D2Client.UNIT.UnitSnd.GetSfxAsyncTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4476, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4477, "D2Client.UNIT.UnitSnd.SetSfxAsyncTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4477, 4, "vnw", "D2UnitStrc"),
-    D2LUA_OV(4478, "D2Client.UNIT.UnitSnd.UNITSND_GetSfxStepTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4478, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4479, "D2Client.UNIT.UnitSnd.SetSfxStepTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4479, 4, "vnw", "D2UnitStrc"),
-    D2LUA_OV(4480, "D2Client.UNIT.UnitSnd.UNITSND_HasActiveSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4480, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4481, "D2Client.UNIT.UnitSnd.SetHasActiveSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4481, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4482, "D2Client.UNIT.UnitSnd.UNITSND_GetTileDataAtPosition", ::D2Client::UNIT::UnitSnd::d2lua_ov_4482, 4, "ppnn", "D2DrlgTileDataStrc|D2RoomStrc"),
-    D2LUA_OV(4483, "D2Client.UNIT.UnitSnd.UNITSND_GetGroundMaterialType", ::D2Client::UNIT::UnitSnd::d2lua_ov_4483, 4, "np", "D2DrlgTileDataStrc"),
-    D2LUA_OV(4484, "D2Client.UNIT.UnitSnd.UNITSND_GetGroundMaterial", ::D2Client::UNIT::UnitSnd::d2lua_ov_4484, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4485, "D2Client.UNIT.UnitSnd.UNITSND_GetFootstepSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4485, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(4486, "D2Client.UNIT.UnitSnd.PlayUnitFootstepSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4486, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4487, "D2Client.UNIT.UnitSnd.Unreferenced_004cb170", ::D2Client::UNIT::UnitSnd::d2lua_ov_4487, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4488, "D2Client.UNIT.UnitSnd.Unreferenced_004cb180", ::D2Client::UNIT::UnitSnd::d2lua_ov_4488, 4, "nw", "D2UnitStrc"),
-    D2LUA_OV(4489, "D2Client.UNIT.UnitSnd.UNITSND_StopAllSkillSounds", ::D2Client::UNIT::UnitSnd::d2lua_ov_4489, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4490, "D2Client.UNIT.UnitSnd.UNITSND_UpdateNeutralSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4490, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4491, "D2Client.UNIT.UnitSnd.UNITSND_StopAllCombatSounds", ::D2Client::UNIT::UnitSnd::d2lua_ov_4491, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4492, "D2Client.UNIT.UnitSnd.UNITSND_GetModeChangeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4492, 4, "nnwn", "D2UnitStrc"),
-    D2LUA_OV(4493, "D2Client.UNIT.UnitSnd.UNITSND_GetSpecialSoundByMode", ::D2Client::UNIT::UnitSnd::d2lua_ov_4493, 4, "nwn", "D2UnitStrc"),
-    D2LUA_OV(4494, "D2Client.UNIT.UnitSnd.UpdateUnitSfxOnModeChange", ::D2Client::UNIT::UnitSnd::d2lua_ov_4494, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4495, "D2Client.UNIT.UnitSnd.UNITSND_PlayAttackSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4495, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(4496, "D2Client.UNIT.UnitSnd.UNITSND_PlayGetHitSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4496, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4497, "D2Client.UNIT.UnitSnd.UNITSND_PlayMonsterSkillSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4497, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4498, "D2Client.UNIT.UnitSnd.UNITSND_PlayFleeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4498, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4499, "D2Client.UNIT.UnitSnd.UNITSND_PlayPlayerSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4499, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4500, "D2Client.UNIT.UnitSnd.UNITSND_PlaySoundForMercenary", ::D2Client::UNIT::UnitSnd::d2lua_ov_4500, 4, "vnnn", ""),
-    D2LUA_OV(4501, "D2Client.UNIT.UnitSnd.MuteOrUnmuteUnitSounds", ::D2Client::UNIT::UnitSnd::d2lua_ov_4501, 4, "vwn", "D2UnitStrc"),
-    D2LUA_OV(4502, "D2Client.UNIT.UnitSnd.SOUND_UpdateAmbientMusic", ::D2Client::UNIT::UnitSnd::d2lua_ov_4502, 4, "v", ""),
-    D2LUA_OV(4503, "D2Client.UNIT.UnitSnd.PlayUnitInitSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4503, 4, "vw", "D2UnitStrc"),
-    D2LUA_OV(4504, "D2Client.UNIT.UnitSnd.UNITSND_PlayModeChangeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4504, 4, "vnw", "D2UnitStrc"),
-    D2LUA_OV(4505, "D2Client.UNIT.UnitSnd.UNITSND_DispatchModeChangeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4505, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4476, "D2Client.UNIT.UnitSnd.GetSndUnitClassId", ::D2Client::UNIT::UnitSnd::d2lua_ov_4476, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4477, "D2Client.UNIT.UnitSnd.GetSndUnitType", ::D2Client::UNIT::UnitSnd::d2lua_ov_4477, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4478, "D2Client.UNIT.UnitSnd.GetSndUnitMode", ::D2Client::UNIT::UnitSnd::d2lua_ov_4478, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4479, "D2Client.UNIT.UnitSnd.UNITSND_GetBaseSoundId", ::D2Client::UNIT::UnitSnd::d2lua_ov_4479, 4, "pn", "int"),
+    D2LUA_OV(4480, "D2Client.UNIT.UnitSnd.TxtGetSoundIdLineFromUnit", ::D2Client::UNIT::UnitSnd::d2lua_ov_4480, 4, "pw", "D2MonSoundsTxt|D2UnitStrc"),
+    D2LUA_OV(4481, "D2Client.UNIT.UnitSnd.UNITSND_GetSkillCastSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4481, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(4482, "D2Client.UNIT.UnitSnd.UNITSND_GetSkillStartSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4482, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(4483, "D2Client.UNIT.UnitSnd.UNITSND_ResolveSoundFromFlags", ::D2Client::UNIT::UnitSnd::d2lua_ov_4483, 4, "vwnnpp", "D2UnitStrc|int|int"),
+    D2LUA_OV(4484, "D2Client.UNIT.UnitSnd.UNITSND_GetHitSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4484, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(4485, "D2Client.UNIT.UnitSnd.UNITSND_GetSfxDataListHead", ::D2Client::UNIT::UnitSnd::d2lua_ov_4485, 4, "pw", "void|D2UnitStrc"),
+    D2LUA_OV(4486, "D2Client.UNIT.UnitSnd.AllocUnitSfxData", ::D2Client::UNIT::UnitSnd::d2lua_ov_4486, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4487, "D2Client.UNIT.UnitSnd.FreeSfxData", ::D2Client::UNIT::UnitSnd::d2lua_ov_4487, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4488, "D2Client.UNIT.UnitSnd.UNITSND_GetMissileSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4488, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(4489, "D2Client.UNIT.UnitSnd.UNITSND_GetMissileLoopSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4489, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4490, "D2Client.UNIT.UnitSnd.IterateUnitSfxData", ::D2Client::UNIT::UnitSnd::d2lua_ov_4490, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4491, "D2Client.UNIT.UnitSnd.UNITSND_UpdatePositionalAudio", ::D2Client::UNIT::UnitSnd::d2lua_ov_4491, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4492, "D2Client.UNIT.UnitSnd.UNITSND_GetUnitSfxFlag", ::D2Client::UNIT::UnitSnd::d2lua_ov_4492, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4493, "D2Client.UNIT.UnitSnd.UNITSND_Unused_Placeholder_3", ::D2Client::UNIT::UnitSnd::d2lua_ov_4493, 4, "vnw", "D2UnitStrc"),
+    D2LUA_OV(4494, "D2Client.UNIT.UnitSnd.UNITSND_GetSfxMode", ::D2Client::UNIT::UnitSnd::d2lua_ov_4494, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4495, "D2Client.UNIT.UnitSnd.UNITSND_Unused_Placeholder_4", ::D2Client::UNIT::UnitSnd::d2lua_ov_4495, 4, "vnw", "D2UnitStrc"),
+    D2LUA_OV(4496, "D2Client.UNIT.UnitSnd.GetSfxTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4496, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4497, "D2Client.UNIT.UnitSnd.SetSfxTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4497, 4, "vnw", "D2UnitStrc"),
+    D2LUA_OV(4498, "D2Client.UNIT.UnitSnd.GetSfxAsyncTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4498, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4499, "D2Client.UNIT.UnitSnd.SetSfxAsyncTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4499, 4, "vnw", "D2UnitStrc"),
+    D2LUA_OV(4500, "D2Client.UNIT.UnitSnd.UNITSND_GetSfxStepTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4500, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4501, "D2Client.UNIT.UnitSnd.SetSfxStepTicks", ::D2Client::UNIT::UnitSnd::d2lua_ov_4501, 4, "vnw", "D2UnitStrc"),
+    D2LUA_OV(4502, "D2Client.UNIT.UnitSnd.UNITSND_HasActiveSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4502, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4503, "D2Client.UNIT.UnitSnd.SetHasActiveSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4503, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4504, "D2Client.UNIT.UnitSnd.UNITSND_GetTileDataAtPosition", ::D2Client::UNIT::UnitSnd::d2lua_ov_4504, 4, "ppnn", "D2DrlgTileDataStrc|D2RoomStrc"),
+    D2LUA_OV(4505, "D2Client.UNIT.UnitSnd.UNITSND_GetGroundMaterialType", ::D2Client::UNIT::UnitSnd::d2lua_ov_4505, 4, "np", "D2DrlgTileDataStrc"),
+    D2LUA_OV(4506, "D2Client.UNIT.UnitSnd.UNITSND_GetGroundMaterial", ::D2Client::UNIT::UnitSnd::d2lua_ov_4506, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4507, "D2Client.UNIT.UnitSnd.UNITSND_GetFootstepSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4507, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(4508, "D2Client.UNIT.UnitSnd.PlayUnitFootstepSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4508, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4509, "D2Client.UNIT.UnitSnd.Unreferenced_004cb170", ::D2Client::UNIT::UnitSnd::d2lua_ov_4509, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4510, "D2Client.UNIT.UnitSnd.Unreferenced_004cb180", ::D2Client::UNIT::UnitSnd::d2lua_ov_4510, 4, "nw", "D2UnitStrc"),
+    D2LUA_OV(4511, "D2Client.UNIT.UnitSnd.UNITSND_StopAllSkillSounds", ::D2Client::UNIT::UnitSnd::d2lua_ov_4511, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4512, "D2Client.UNIT.UnitSnd.UNITSND_UpdateNeutralSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4512, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4513, "D2Client.UNIT.UnitSnd.UNITSND_StopAllCombatSounds", ::D2Client::UNIT::UnitSnd::d2lua_ov_4513, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4514, "D2Client.UNIT.UnitSnd.UNITSND_GetModeChangeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4514, 4, "nnwn", "D2UnitStrc"),
+    D2LUA_OV(4515, "D2Client.UNIT.UnitSnd.UNITSND_GetSpecialSoundByMode", ::D2Client::UNIT::UnitSnd::d2lua_ov_4515, 4, "nwn", "D2UnitStrc"),
+    D2LUA_OV(4516, "D2Client.UNIT.UnitSnd.UpdateUnitSfxOnModeChange", ::D2Client::UNIT::UnitSnd::d2lua_ov_4516, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4517, "D2Client.UNIT.UnitSnd.UNITSND_PlayAttackSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4517, 4, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(4518, "D2Client.UNIT.UnitSnd.UNITSND_PlayGetHitSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4518, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4519, "D2Client.UNIT.UnitSnd.UNITSND_PlayMonsterSkillSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4519, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4520, "D2Client.UNIT.UnitSnd.UNITSND_PlayFleeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4520, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4521, "D2Client.UNIT.UnitSnd.UNITSND_PlayPlayerSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4521, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4522, "D2Client.UNIT.UnitSnd.UNITSND_PlaySoundForMercenary", ::D2Client::UNIT::UnitSnd::d2lua_ov_4522, 4, "vnnn", ""),
+    D2LUA_OV(4523, "D2Client.UNIT.UnitSnd.MuteOrUnmuteUnitSounds", ::D2Client::UNIT::UnitSnd::d2lua_ov_4523, 4, "vwn", "D2UnitStrc"),
+    D2LUA_OV(4524, "D2Client.UNIT.UnitSnd.UNITSND_IsLevelInMusicSet", ::D2Client::UNIT::UnitSnd::d2lua_ov_4524, 4, "npn", "int"),
+    D2LUA_OV(4525, "D2Client.UNIT.UnitSnd.SOUND_UpdateAmbientMusic", ::D2Client::UNIT::UnitSnd::d2lua_ov_4525, 4, "v", ""),
+    D2LUA_OV(4526, "D2Client.UNIT.UnitSnd.PlayUnitInitSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4526, 4, "vw", "D2UnitStrc"),
+    D2LUA_OV(4527, "D2Client.UNIT.UnitSnd.UNITSND_PlayModeChangeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4527, 4, "vnw", "D2UnitStrc"),
+    D2LUA_OV(4528, "D2Client.UNIT.UnitSnd.UNITSND_DispatchModeChangeSound", ::D2Client::UNIT::UnitSnd::d2lua_ov_4528, 4, "vwnn", "D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Unit_UnitSnd = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

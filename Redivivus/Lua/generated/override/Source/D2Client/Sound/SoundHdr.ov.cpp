@@ -4,135 +4,138 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2204 = &SOUNDHDR_CompleteAsyncLoad; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2205 = &SOUND_GetCurrentLevelId; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2206 = &GetSoundEnv; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2207 = &SOUNDHDR_GetTxtSoundsSize; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2208 = &SOUNDHDR_GetTxtSoundEnvironSize; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2209 = &SOUNDHDR_GetGlobal0; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2210 = &SOUNDHDR_GetGlobal1; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2211 = &SOUNDHDR_GetGlobal2; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2212 = &SOUNDHDR_GetGlobal3; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2213 = &Cleanup; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2214 = &SOUNDHDR_SetGlobal4; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2215 = &SOUNDHDR_Nop; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2216 = &TXT_sounds_GetLineBySoundId; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2217 = &SOUNDHDR_GetSoundField0x60; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2218 = &SOUNDHDR_GetSoundGroupSize; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2219 = &SOUNDHDR_GetSoundLoopFlag; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2220 = &GetSoundEnvironLine; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2221 = &TXT_AllocTxt_sounds_soundenviron; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2222 = &SOUNDHDR_Init; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2223 = &SOUNDHDR_AdjustReferenceCount; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2224 = &SOUNDHDR_ClearReferenceCounts; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2225 = &SOUNDHDR_FreeSoundBuffer; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2226 = &SOUNDHDR_EvictLeastRecentlyUsed; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2227 = &SOUNDHDR_GetFalloffMin; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2228 = &SOUNDHDR_GetFalloffMax; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2229 = &SOUNDHDR_RandomizeSoundFromGroup; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2230 = &SOUNDHDR_BuildSoundPath; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2231 = &SOUNDHDR_UpdateLRUTimestamp; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2232 = &SOUNDHDR_Shutdown; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2233 = &SOUNDHDR_ShutdownCleanup; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2234 = &SOUNDHDR_LoadSoundFile; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2235 = &SOUNDHDR_ProcessAsyncLoads; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2236 = &DRAW_AfterDraw; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2237 = &SOUNDHDR_UpdateRegistryVersion; }
-namespace D2Client::Sound { constexpr auto d2lua_ov_2238 = &SOUND_FileExists; }
-namespace D2Client { constexpr auto d2lua_ov_2239 = &SOUND_LocalizeSoundPath; }
-namespace D2Client { constexpr auto d2lua_ov_2240 = &ExitGamePlayCutScene; }
-namespace D2Client { constexpr auto d2lua_ov_2241 = &INV_SetItemDescFlag; }
-namespace D2Client { constexpr auto d2lua_ov_2242 = &INV_ResetItemDescFlags; }
-namespace D2Client { constexpr auto d2lua_ov_2243 = &INV_SetItemDescHighlight; }
-namespace D2Client { constexpr auto d2lua_ov_2244 = &INV_GetItemDescDirtyFlag; }
-namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2245 = &Cleanup_Unref_00522c20; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2209 = &SOUNDHDR_CompleteAsyncLoad; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2210 = &SOUND_GetCurrentLevelId; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2211 = &GetSoundEnv; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2212 = &SOUNDHDR_GetTxtSoundsSize; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2213 = &SOUNDHDR_GetTxtSoundEnvironSize; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2214 = &SOUNDHDR_GetGlobal0; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2215 = &SOUNDHDR_GetGlobal1; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2216 = &SOUNDHDR_GetGlobal2; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2217 = &SOUNDHDR_GetGlobal3; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2218 = &Cleanup; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2219 = &SOUNDHDR_SetGlobal4; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2220 = &SOUNDHDR_Nop; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2221 = &TXT_sounds_GetLineBySoundId; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2222 = &SOUNDHDR_GetSoundField0x60; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2223 = &SOUNDHDR_GetSoundGroupSize; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2224 = &SOUNDHDR_GetSoundLoopFlag; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2225 = &GetSoundEnvironLine; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2226 = &TXT_AllocTxt_sounds_soundenviron; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2227 = &SOUNDHDR_Init; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2228 = &SOUNDHDR_AdjustReferenceCount; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2229 = &SOUNDHDR_ClearReferenceCounts; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2230 = &SOUNDHDR_FreeSoundBuffer; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2231 = &SOUNDHDR_EvictLeastRecentlyUsed; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2232 = &SOUNDHDR_GetFalloffMin; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2233 = &SOUNDHDR_GetFalloffMax; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2234 = &SOUNDHDR_RandomizeSoundFromGroup; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2235 = &SOUNDHDR_BuildSoundPath; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2236 = &SOUNDHDR_UpdateLRUTimestamp; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2237 = &SOUNDHDR_Shutdown; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2238 = &SOUNDHDR_ShutdownCleanup; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2239 = &SOUNDHDR_LoadSoundFile; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2240 = &SOUNDHDR_ProcessAsyncLoads; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2241 = &DRAW_AfterDraw; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2242 = &SOUNDHDR_GetVersionFlag; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2243 = &SOUNDHDR_UpdateRegistryVersion; }
+namespace D2Client::Sound { constexpr auto d2lua_ov_2244 = &SOUND_FileExists; }
+namespace D2Client { constexpr auto d2lua_ov_2245 = &SOUND_LocalizeSoundPath; }
+namespace D2Client { constexpr auto d2lua_ov_2246 = &ExitGamePlayCutScene; }
+namespace D2Client { constexpr auto d2lua_ov_2247 = &INV_SetItemDescFlag; }
+namespace D2Client { constexpr auto d2lua_ov_2248 = &INV_ResetItemDescFlags; }
+namespace D2Client { constexpr auto d2lua_ov_2249 = &INV_SetItemDescHighlight; }
+namespace D2Client { constexpr auto d2lua_ov_2250 = &INV_GetItemDescDirtyFlag; }
+namespace D2Client::Sound::SoundHdr { constexpr auto d2lua_ov_2251 = &Cleanup_Unref_00522c20; }
 
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_CompleteAsyncLoad", ::D2Client::Sound::SoundHdr::d2lua_ov_2204, "vp");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUND_GetCurrentLevelId", ::D2Client::Sound::SoundHdr::d2lua_ov_2205, "n");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.GetSoundEnv", ::D2Client::Sound::SoundHdr::d2lua_ov_2206, "n");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetTxtSoundsSize", ::D2Client::Sound::SoundHdr::d2lua_ov_2207, "n");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetTxtSoundEnvironSize", ::D2Client::Sound::SoundHdr::d2lua_ov_2208, "n");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal0", ::D2Client::Sound::SoundHdr::d2lua_ov_2209, "n");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal1", ::D2Client::Sound::SoundHdr::d2lua_ov_2210, "n");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal2", ::D2Client::Sound::SoundHdr::d2lua_ov_2211, "p");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal3", ::D2Client::Sound::SoundHdr::d2lua_ov_2212, "n");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.Cleanup", ::D2Client::Sound::SoundHdr::d2lua_ov_2213, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_SetGlobal4", ::D2Client::Sound::SoundHdr::d2lua_ov_2214, "vn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_Nop", ::D2Client::Sound::SoundHdr::d2lua_ov_2215, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.TXT_sounds_GetLineBySoundId", ::D2Client::Sound::SoundHdr::d2lua_ov_2216, "pn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetSoundField0x60", ::D2Client::Sound::SoundHdr::d2lua_ov_2217, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetSoundGroupSize", ::D2Client::Sound::SoundHdr::d2lua_ov_2218, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetSoundLoopFlag", ::D2Client::Sound::SoundHdr::d2lua_ov_2219, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.GetSoundEnvironLine", ::D2Client::Sound::SoundHdr::d2lua_ov_2220, "pn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.TXT_AllocTxt_sounds_soundenviron", ::D2Client::Sound::SoundHdr::d2lua_ov_2221, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_Init", ::D2Client::Sound::SoundHdr::d2lua_ov_2222, "vn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_AdjustReferenceCount", ::D2Client::Sound::SoundHdr::d2lua_ov_2223, "vnn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_ClearReferenceCounts", ::D2Client::Sound::SoundHdr::d2lua_ov_2224, "vn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_FreeSoundBuffer", ::D2Client::Sound::SoundHdr::d2lua_ov_2225, "vn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_EvictLeastRecentlyUsed", ::D2Client::Sound::SoundHdr::d2lua_ov_2226, "nnnn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetFalloffMin", ::D2Client::Sound::SoundHdr::d2lua_ov_2227, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetFalloffMax", ::D2Client::Sound::SoundHdr::d2lua_ov_2228, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_RandomizeSoundFromGroup", ::D2Client::Sound::SoundHdr::d2lua_ov_2229, "nn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_BuildSoundPath", ::D2Client::Sound::SoundHdr::d2lua_ov_2230, "vnp");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_UpdateLRUTimestamp", ::D2Client::Sound::SoundHdr::d2lua_ov_2231, "vn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_Shutdown", ::D2Client::Sound::SoundHdr::d2lua_ov_2232, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_ShutdownCleanup", ::D2Client::Sound::SoundHdr::d2lua_ov_2233, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_LoadSoundFile", ::D2Client::Sound::SoundHdr::d2lua_ov_2234, "vnnn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_ProcessAsyncLoads", ::D2Client::Sound::SoundHdr::d2lua_ov_2235, "vn");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.DRAW_AfterDraw", ::D2Client::Sound::SoundHdr::d2lua_ov_2236, "v");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_UpdateRegistryVersion", ::D2Client::Sound::SoundHdr::d2lua_ov_2237, "vn");
-D2LUA_OV_CHECK("D2Client.Sound.SOUND_FileExists", ::D2Client::Sound::d2lua_ov_2238, "np");
-D2LUA_OV_CHECK("D2Client.SOUND_LocalizeSoundPath", ::D2Client::d2lua_ov_2239, "vppp");
-D2LUA_OV_CHECK("D2Client.ExitGamePlayCutScene", ::D2Client::d2lua_ov_2240, "vn");
-D2LUA_OV_CHECK("D2Client.INV_SetItemDescFlag", ::D2Client::d2lua_ov_2241, "v");
-D2LUA_OV_CHECK("D2Client.INV_ResetItemDescFlags", ::D2Client::d2lua_ov_2242, "v");
-D2LUA_OV_CHECK("D2Client.INV_SetItemDescHighlight", ::D2Client::d2lua_ov_2243, "v");
-D2LUA_OV_CHECK("D2Client.INV_GetItemDescDirtyFlag", ::D2Client::d2lua_ov_2244, "n");
-D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.Cleanup_Unref_00522c20", ::D2Client::Sound::SoundHdr::d2lua_ov_2245, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_CompleteAsyncLoad", ::D2Client::Sound::SoundHdr::d2lua_ov_2209, "vp");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUND_GetCurrentLevelId", ::D2Client::Sound::SoundHdr::d2lua_ov_2210, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.GetSoundEnv", ::D2Client::Sound::SoundHdr::d2lua_ov_2211, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetTxtSoundsSize", ::D2Client::Sound::SoundHdr::d2lua_ov_2212, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetTxtSoundEnvironSize", ::D2Client::Sound::SoundHdr::d2lua_ov_2213, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal0", ::D2Client::Sound::SoundHdr::d2lua_ov_2214, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal1", ::D2Client::Sound::SoundHdr::d2lua_ov_2215, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal2", ::D2Client::Sound::SoundHdr::d2lua_ov_2216, "p");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal3", ::D2Client::Sound::SoundHdr::d2lua_ov_2217, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.Cleanup", ::D2Client::Sound::SoundHdr::d2lua_ov_2218, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_SetGlobal4", ::D2Client::Sound::SoundHdr::d2lua_ov_2219, "vn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_Nop", ::D2Client::Sound::SoundHdr::d2lua_ov_2220, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.TXT_sounds_GetLineBySoundId", ::D2Client::Sound::SoundHdr::d2lua_ov_2221, "pn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetSoundField0x60", ::D2Client::Sound::SoundHdr::d2lua_ov_2222, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetSoundGroupSize", ::D2Client::Sound::SoundHdr::d2lua_ov_2223, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetSoundLoopFlag", ::D2Client::Sound::SoundHdr::d2lua_ov_2224, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.GetSoundEnvironLine", ::D2Client::Sound::SoundHdr::d2lua_ov_2225, "pn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.TXT_AllocTxt_sounds_soundenviron", ::D2Client::Sound::SoundHdr::d2lua_ov_2226, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_Init", ::D2Client::Sound::SoundHdr::d2lua_ov_2227, "vn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_AdjustReferenceCount", ::D2Client::Sound::SoundHdr::d2lua_ov_2228, "vnn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_ClearReferenceCounts", ::D2Client::Sound::SoundHdr::d2lua_ov_2229, "vn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_FreeSoundBuffer", ::D2Client::Sound::SoundHdr::d2lua_ov_2230, "vn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_EvictLeastRecentlyUsed", ::D2Client::Sound::SoundHdr::d2lua_ov_2231, "nnnn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetFalloffMin", ::D2Client::Sound::SoundHdr::d2lua_ov_2232, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetFalloffMax", ::D2Client::Sound::SoundHdr::d2lua_ov_2233, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_RandomizeSoundFromGroup", ::D2Client::Sound::SoundHdr::d2lua_ov_2234, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_BuildSoundPath", ::D2Client::Sound::SoundHdr::d2lua_ov_2235, "vnp");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_UpdateLRUTimestamp", ::D2Client::Sound::SoundHdr::d2lua_ov_2236, "vn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_Shutdown", ::D2Client::Sound::SoundHdr::d2lua_ov_2237, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_ShutdownCleanup", ::D2Client::Sound::SoundHdr::d2lua_ov_2238, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_LoadSoundFile", ::D2Client::Sound::SoundHdr::d2lua_ov_2239, "vnnn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_ProcessAsyncLoads", ::D2Client::Sound::SoundHdr::d2lua_ov_2240, "vn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.DRAW_AfterDraw", ::D2Client::Sound::SoundHdr::d2lua_ov_2241, "v");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_GetVersionFlag", ::D2Client::Sound::SoundHdr::d2lua_ov_2242, "nn");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.SOUNDHDR_UpdateRegistryVersion", ::D2Client::Sound::SoundHdr::d2lua_ov_2243, "vn");
+D2LUA_OV_CHECK("D2Client.Sound.SOUND_FileExists", ::D2Client::Sound::d2lua_ov_2244, "np");
+D2LUA_OV_CHECK("D2Client.SOUND_LocalizeSoundPath", ::D2Client::d2lua_ov_2245, "vppp");
+D2LUA_OV_CHECK("D2Client.ExitGamePlayCutScene", ::D2Client::d2lua_ov_2246, "vn");
+D2LUA_OV_CHECK("D2Client.INV_SetItemDescFlag", ::D2Client::d2lua_ov_2247, "v");
+D2LUA_OV_CHECK("D2Client.INV_ResetItemDescFlags", ::D2Client::d2lua_ov_2248, "v");
+D2LUA_OV_CHECK("D2Client.INV_SetItemDescHighlight", ::D2Client::d2lua_ov_2249, "v");
+D2LUA_OV_CHECK("D2Client.INV_GetItemDescDirtyFlag", ::D2Client::d2lua_ov_2250, "n");
+D2LUA_OV_CHECK("D2Client.Sound.SoundHdr.Cleanup_Unref_00522c20", ::D2Client::Sound::SoundHdr::d2lua_ov_2251, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2204, "D2Client.Sound.SoundHdr.SOUNDHDR_CompleteAsyncLoad", ::D2Client::Sound::SoundHdr::d2lua_ov_2204, 4, "vp", "D2SoundsTxt"),
-    D2LUA_OV(2205, "D2Client.Sound.SoundHdr.SOUND_GetCurrentLevelId", ::D2Client::Sound::SoundHdr::d2lua_ov_2205, 4, "n", ""),
-    D2LUA_OV(2206, "D2Client.Sound.SoundHdr.GetSoundEnv", ::D2Client::Sound::SoundHdr::d2lua_ov_2206, 4, "n", ""),
-    D2LUA_OV(2207, "D2Client.Sound.SoundHdr.SOUNDHDR_GetTxtSoundsSize", ::D2Client::Sound::SoundHdr::d2lua_ov_2207, 4, "n", ""),
-    D2LUA_OV(2208, "D2Client.Sound.SoundHdr.SOUNDHDR_GetTxtSoundEnvironSize", ::D2Client::Sound::SoundHdr::d2lua_ov_2208, 4, "n", ""),
-    D2LUA_OV(2209, "D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal0", ::D2Client::Sound::SoundHdr::d2lua_ov_2209, 4, "n", ""),
-    D2LUA_OV(2210, "D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal1", ::D2Client::Sound::SoundHdr::d2lua_ov_2210, 4, "n", ""),
-    D2LUA_OV(2211, "D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal2", ::D2Client::Sound::SoundHdr::d2lua_ov_2211, 4, "p", "int"),
-    D2LUA_OV(2212, "D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal3", ::D2Client::Sound::SoundHdr::d2lua_ov_2212, 4, "n", ""),
-    D2LUA_OV(2213, "D2Client.Sound.SoundHdr.Cleanup", ::D2Client::Sound::SoundHdr::d2lua_ov_2213, 4, "v", ""),
-    D2LUA_OV(2214, "D2Client.Sound.SoundHdr.SOUNDHDR_SetGlobal4", ::D2Client::Sound::SoundHdr::d2lua_ov_2214, 4, "vn", ""),
-    D2LUA_OV(2215, "D2Client.Sound.SoundHdr.SOUNDHDR_Nop", ::D2Client::Sound::SoundHdr::d2lua_ov_2215, 4, "v", ""),
-    D2LUA_OV(2216, "D2Client.Sound.SoundHdr.TXT_sounds_GetLineBySoundId", ::D2Client::Sound::SoundHdr::d2lua_ov_2216, 4, "pn", "D2SoundsTxt"),
-    D2LUA_OV(2217, "D2Client.Sound.SoundHdr.SOUNDHDR_GetSoundField0x60", ::D2Client::Sound::SoundHdr::d2lua_ov_2217, 4, "nn", ""),
-    D2LUA_OV(2218, "D2Client.Sound.SoundHdr.SOUNDHDR_GetSoundGroupSize", ::D2Client::Sound::SoundHdr::d2lua_ov_2218, 4, "nn", ""),
-    D2LUA_OV(2219, "D2Client.Sound.SoundHdr.SOUNDHDR_GetSoundLoopFlag", ::D2Client::Sound::SoundHdr::d2lua_ov_2219, 4, "nn", ""),
-    D2LUA_OV(2220, "D2Client.Sound.SoundHdr.GetSoundEnvironLine", ::D2Client::Sound::SoundHdr::d2lua_ov_2220, 4, "pn", "D2SoundEnvironTxt"),
-    D2LUA_OV(2221, "D2Client.Sound.SoundHdr.TXT_AllocTxt_sounds_soundenviron", ::D2Client::Sound::SoundHdr::d2lua_ov_2221, 4, "v", ""),
-    D2LUA_OV(2222, "D2Client.Sound.SoundHdr.SOUNDHDR_Init", ::D2Client::Sound::SoundHdr::d2lua_ov_2222, 4, "vn", ""),
-    D2LUA_OV(2223, "D2Client.Sound.SoundHdr.SOUNDHDR_AdjustReferenceCount", ::D2Client::Sound::SoundHdr::d2lua_ov_2223, 4, "vnn", ""),
-    D2LUA_OV(2224, "D2Client.Sound.SoundHdr.SOUNDHDR_ClearReferenceCounts", ::D2Client::Sound::SoundHdr::d2lua_ov_2224, 4, "vn", ""),
-    D2LUA_OV(2225, "D2Client.Sound.SoundHdr.SOUNDHDR_FreeSoundBuffer", ::D2Client::Sound::SoundHdr::d2lua_ov_2225, 4, "vn", ""),
-    D2LUA_OV(2226, "D2Client.Sound.SoundHdr.SOUNDHDR_EvictLeastRecentlyUsed", ::D2Client::Sound::SoundHdr::d2lua_ov_2226, 4, "nnnn", ""),
-    D2LUA_OV(2227, "D2Client.Sound.SoundHdr.SOUNDHDR_GetFalloffMin", ::D2Client::Sound::SoundHdr::d2lua_ov_2227, 4, "nn", ""),
-    D2LUA_OV(2228, "D2Client.Sound.SoundHdr.SOUNDHDR_GetFalloffMax", ::D2Client::Sound::SoundHdr::d2lua_ov_2228, 4, "nn", ""),
-    D2LUA_OV(2229, "D2Client.Sound.SoundHdr.SOUNDHDR_RandomizeSoundFromGroup", ::D2Client::Sound::SoundHdr::d2lua_ov_2229, 4, "nn", ""),
-    D2LUA_OV(2230, "D2Client.Sound.SoundHdr.SOUNDHDR_BuildSoundPath", ::D2Client::Sound::SoundHdr::d2lua_ov_2230, 4, "vnp", "char"),
-    D2LUA_OV(2231, "D2Client.Sound.SoundHdr.SOUNDHDR_UpdateLRUTimestamp", ::D2Client::Sound::SoundHdr::d2lua_ov_2231, 4, "vn", ""),
-    D2LUA_OV(2232, "D2Client.Sound.SoundHdr.SOUNDHDR_Shutdown", ::D2Client::Sound::SoundHdr::d2lua_ov_2232, 4, "v", ""),
-    D2LUA_OV(2233, "D2Client.Sound.SoundHdr.SOUNDHDR_ShutdownCleanup", ::D2Client::Sound::SoundHdr::d2lua_ov_2233, 4, "v", ""),
-    D2LUA_OV(2234, "D2Client.Sound.SoundHdr.SOUNDHDR_LoadSoundFile", ::D2Client::Sound::SoundHdr::d2lua_ov_2234, 4, "vnnn", ""),
-    D2LUA_OV(2235, "D2Client.Sound.SoundHdr.SOUNDHDR_ProcessAsyncLoads", ::D2Client::Sound::SoundHdr::d2lua_ov_2235, 4, "vn", ""),
-    D2LUA_OV(2236, "D2Client.Sound.SoundHdr.DRAW_AfterDraw", ::D2Client::Sound::SoundHdr::d2lua_ov_2236, 4, "v", ""),
-    D2LUA_OV(2237, "D2Client.Sound.SoundHdr.SOUNDHDR_UpdateRegistryVersion", ::D2Client::Sound::SoundHdr::d2lua_ov_2237, 4, "vn", ""),
-    D2LUA_OV(2238, "D2Client.Sound.SOUND_FileExists", ::D2Client::Sound::d2lua_ov_2238, 4, "np", "char"),
-    D2LUA_OV(2239, "D2Client.SOUND_LocalizeSoundPath", ::D2Client::d2lua_ov_2239, 4, "vppp", "char|char|char"),
-    D2LUA_OV(2240, "D2Client.ExitGamePlayCutScene", ::D2Client::d2lua_ov_2240, 4, "vn", ""),
-    D2LUA_OV(2241, "D2Client.INV_SetItemDescFlag", ::D2Client::d2lua_ov_2241, 4, "v", ""),
-    D2LUA_OV(2242, "D2Client.INV_ResetItemDescFlags", ::D2Client::d2lua_ov_2242, 4, "v", ""),
-    D2LUA_OV(2243, "D2Client.INV_SetItemDescHighlight", ::D2Client::d2lua_ov_2243, 4, "v", ""),
-    D2LUA_OV(2244, "D2Client.INV_GetItemDescDirtyFlag", ::D2Client::d2lua_ov_2244, 4, "n", ""),
-    D2LUA_OV(2245, "D2Client.Sound.SoundHdr.Cleanup_Unref_00522c20", ::D2Client::Sound::SoundHdr::d2lua_ov_2245, 4, "v", ""),
+    D2LUA_OV(2209, "D2Client.Sound.SoundHdr.SOUNDHDR_CompleteAsyncLoad", ::D2Client::Sound::SoundHdr::d2lua_ov_2209, 4, "vp", "D2SoundsTxt"),
+    D2LUA_OV(2210, "D2Client.Sound.SoundHdr.SOUND_GetCurrentLevelId", ::D2Client::Sound::SoundHdr::d2lua_ov_2210, 4, "n", ""),
+    D2LUA_OV(2211, "D2Client.Sound.SoundHdr.GetSoundEnv", ::D2Client::Sound::SoundHdr::d2lua_ov_2211, 4, "n", ""),
+    D2LUA_OV(2212, "D2Client.Sound.SoundHdr.SOUNDHDR_GetTxtSoundsSize", ::D2Client::Sound::SoundHdr::d2lua_ov_2212, 4, "n", ""),
+    D2LUA_OV(2213, "D2Client.Sound.SoundHdr.SOUNDHDR_GetTxtSoundEnvironSize", ::D2Client::Sound::SoundHdr::d2lua_ov_2213, 4, "n", ""),
+    D2LUA_OV(2214, "D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal0", ::D2Client::Sound::SoundHdr::d2lua_ov_2214, 4, "n", ""),
+    D2LUA_OV(2215, "D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal1", ::D2Client::Sound::SoundHdr::d2lua_ov_2215, 4, "n", ""),
+    D2LUA_OV(2216, "D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal2", ::D2Client::Sound::SoundHdr::d2lua_ov_2216, 4, "p", "int"),
+    D2LUA_OV(2217, "D2Client.Sound.SoundHdr.SOUNDHDR_GetGlobal3", ::D2Client::Sound::SoundHdr::d2lua_ov_2217, 4, "n", ""),
+    D2LUA_OV(2218, "D2Client.Sound.SoundHdr.Cleanup", ::D2Client::Sound::SoundHdr::d2lua_ov_2218, 4, "v", ""),
+    D2LUA_OV(2219, "D2Client.Sound.SoundHdr.SOUNDHDR_SetGlobal4", ::D2Client::Sound::SoundHdr::d2lua_ov_2219, 4, "vn", ""),
+    D2LUA_OV(2220, "D2Client.Sound.SoundHdr.SOUNDHDR_Nop", ::D2Client::Sound::SoundHdr::d2lua_ov_2220, 4, "v", ""),
+    D2LUA_OV(2221, "D2Client.Sound.SoundHdr.TXT_sounds_GetLineBySoundId", ::D2Client::Sound::SoundHdr::d2lua_ov_2221, 4, "pn", "D2SoundsTxt"),
+    D2LUA_OV(2222, "D2Client.Sound.SoundHdr.SOUNDHDR_GetSoundField0x60", ::D2Client::Sound::SoundHdr::d2lua_ov_2222, 4, "nn", ""),
+    D2LUA_OV(2223, "D2Client.Sound.SoundHdr.SOUNDHDR_GetSoundGroupSize", ::D2Client::Sound::SoundHdr::d2lua_ov_2223, 4, "nn", ""),
+    D2LUA_OV(2224, "D2Client.Sound.SoundHdr.SOUNDHDR_GetSoundLoopFlag", ::D2Client::Sound::SoundHdr::d2lua_ov_2224, 4, "nn", ""),
+    D2LUA_OV(2225, "D2Client.Sound.SoundHdr.GetSoundEnvironLine", ::D2Client::Sound::SoundHdr::d2lua_ov_2225, 4, "pn", "D2SoundEnvironTxt"),
+    D2LUA_OV(2226, "D2Client.Sound.SoundHdr.TXT_AllocTxt_sounds_soundenviron", ::D2Client::Sound::SoundHdr::d2lua_ov_2226, 4, "v", ""),
+    D2LUA_OV(2227, "D2Client.Sound.SoundHdr.SOUNDHDR_Init", ::D2Client::Sound::SoundHdr::d2lua_ov_2227, 4, "vn", ""),
+    D2LUA_OV(2228, "D2Client.Sound.SoundHdr.SOUNDHDR_AdjustReferenceCount", ::D2Client::Sound::SoundHdr::d2lua_ov_2228, 4, "vnn", ""),
+    D2LUA_OV(2229, "D2Client.Sound.SoundHdr.SOUNDHDR_ClearReferenceCounts", ::D2Client::Sound::SoundHdr::d2lua_ov_2229, 4, "vn", ""),
+    D2LUA_OV(2230, "D2Client.Sound.SoundHdr.SOUNDHDR_FreeSoundBuffer", ::D2Client::Sound::SoundHdr::d2lua_ov_2230, 4, "vn", ""),
+    D2LUA_OV(2231, "D2Client.Sound.SoundHdr.SOUNDHDR_EvictLeastRecentlyUsed", ::D2Client::Sound::SoundHdr::d2lua_ov_2231, 4, "nnnn", ""),
+    D2LUA_OV(2232, "D2Client.Sound.SoundHdr.SOUNDHDR_GetFalloffMin", ::D2Client::Sound::SoundHdr::d2lua_ov_2232, 4, "nn", ""),
+    D2LUA_OV(2233, "D2Client.Sound.SoundHdr.SOUNDHDR_GetFalloffMax", ::D2Client::Sound::SoundHdr::d2lua_ov_2233, 4, "nn", ""),
+    D2LUA_OV(2234, "D2Client.Sound.SoundHdr.SOUNDHDR_RandomizeSoundFromGroup", ::D2Client::Sound::SoundHdr::d2lua_ov_2234, 4, "nn", ""),
+    D2LUA_OV(2235, "D2Client.Sound.SoundHdr.SOUNDHDR_BuildSoundPath", ::D2Client::Sound::SoundHdr::d2lua_ov_2235, 4, "vnp", "char"),
+    D2LUA_OV(2236, "D2Client.Sound.SoundHdr.SOUNDHDR_UpdateLRUTimestamp", ::D2Client::Sound::SoundHdr::d2lua_ov_2236, 4, "vn", ""),
+    D2LUA_OV(2237, "D2Client.Sound.SoundHdr.SOUNDHDR_Shutdown", ::D2Client::Sound::SoundHdr::d2lua_ov_2237, 4, "v", ""),
+    D2LUA_OV(2238, "D2Client.Sound.SoundHdr.SOUNDHDR_ShutdownCleanup", ::D2Client::Sound::SoundHdr::d2lua_ov_2238, 4, "v", ""),
+    D2LUA_OV(2239, "D2Client.Sound.SoundHdr.SOUNDHDR_LoadSoundFile", ::D2Client::Sound::SoundHdr::d2lua_ov_2239, 4, "vnnn", ""),
+    D2LUA_OV(2240, "D2Client.Sound.SoundHdr.SOUNDHDR_ProcessAsyncLoads", ::D2Client::Sound::SoundHdr::d2lua_ov_2240, 4, "vn", ""),
+    D2LUA_OV(2241, "D2Client.Sound.SoundHdr.DRAW_AfterDraw", ::D2Client::Sound::SoundHdr::d2lua_ov_2241, 4, "v", ""),
+    D2LUA_OV(2242, "D2Client.Sound.SoundHdr.SOUNDHDR_GetVersionFlag", ::D2Client::Sound::SoundHdr::d2lua_ov_2242, 4, "nn", ""),
+    D2LUA_OV(2243, "D2Client.Sound.SoundHdr.SOUNDHDR_UpdateRegistryVersion", ::D2Client::Sound::SoundHdr::d2lua_ov_2243, 4, "vn", ""),
+    D2LUA_OV(2244, "D2Client.Sound.SOUND_FileExists", ::D2Client::Sound::d2lua_ov_2244, 4, "np", "char"),
+    D2LUA_OV(2245, "D2Client.SOUND_LocalizeSoundPath", ::D2Client::d2lua_ov_2245, 4, "vppp", "char|char|char"),
+    D2LUA_OV(2246, "D2Client.ExitGamePlayCutScene", ::D2Client::d2lua_ov_2246, 4, "vn", ""),
+    D2LUA_OV(2247, "D2Client.INV_SetItemDescFlag", ::D2Client::d2lua_ov_2247, 4, "v", ""),
+    D2LUA_OV(2248, "D2Client.INV_ResetItemDescFlags", ::D2Client::d2lua_ov_2248, 4, "v", ""),
+    D2LUA_OV(2249, "D2Client.INV_SetItemDescHighlight", ::D2Client::d2lua_ov_2249, 4, "v", ""),
+    D2LUA_OV(2250, "D2Client.INV_GetItemDescDirtyFlag", ::D2Client::d2lua_ov_2250, 4, "n", ""),
+    D2LUA_OV(2251, "D2Client.Sound.SoundHdr.Cleanup_Unref_00522c20", ::D2Client::Sound::SoundHdr::d2lua_ov_2251, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Sound_SoundHdr = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,99 +4,99 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Storm::Source { constexpr auto d2lua_ov_13841 = &SCMD_ConvertBool; }
-namespace Storm::Source { constexpr auto d2lua_ov_13842 = &SCMD_ConvertNumber; }
-namespace Storm::Source { constexpr auto d2lua_ov_13843 = &SCMD_ConvertString; }
-namespace Storm::Source { constexpr auto d2lua_ov_13844 = &SCMD_GenerateError; }
-namespace Storm::Source { constexpr auto d2lua_ov_13845 = &SCMD_ProcessFile; }
-namespace Storm::Source { constexpr auto d2lua_ov_13846 = &Unreferenced_006c4010; }
-namespace Storm::Source { constexpr auto d2lua_ov_13847 = &Unreferenced_006c40b0; }
-namespace Storm::Source { constexpr auto d2lua_ov_13848 = &Unreferenced_006c40d0; }
-namespace Storm::Source { constexpr auto d2lua_ov_13849 = &SCMD_FindFlagDef; }
-namespace Storm::Source { constexpr auto d2lua_ov_13850 = &Unreferenced_006c4360; }
-namespace Storm::Source { constexpr auto d2lua_ov_13851 = &Unreferenced_006c4470; }
-namespace Storm::Source { constexpr auto d2lua_ov_13852 = &SCMD_FreeNode; }
-namespace Storm::Source { constexpr auto d2lua_ov_13853 = &SCmdRegisterArgument; }
-namespace Storm::Source { constexpr auto d2lua_ov_13854 = &SCMD_PerformConversion; }
-namespace Storm::Source { constexpr auto d2lua_ov_13855 = &SCMD_ProcessCurrentFlag; }
-namespace Storm::Source { constexpr auto d2lua_ov_13856 = &SCMD_ProcessFlags; }
-namespace Storm::Source { constexpr auto d2lua_ov_13857 = &SCMD_ProcessToken; }
-namespace Storm::Source { constexpr auto d2lua_ov_13858 = &SCmdCheckId; }
-namespace Storm::Source { constexpr auto d2lua_ov_13859 = &SCmdDestroy; }
-namespace Storm::Source { constexpr auto d2lua_ov_13860 = &SCmdGetNum; }
-namespace Storm::Source { constexpr auto d2lua_ov_13861 = &SCmdGetString; }
-namespace Storm::Source { constexpr auto d2lua_ov_13862 = &SCmdRegisterArgList; }
-namespace Storm::Source { constexpr auto d2lua_ov_13863 = &SCMD_ProcessString; }
-namespace Storm::Source { constexpr auto d2lua_ov_13864 = &SCmdGetBool; }
-namespace Storm::Source { constexpr auto d2lua_ov_13865 = &SCmdProcess; }
-namespace Storm::Source { constexpr auto d2lua_ov_13866 = &SCmdProcessCommandLine; }
-namespace Storm::Source { constexpr auto d2lua_ov_13867 = &StaticInit_gStormCmdListBackslash; }
-namespace Storm::Source { constexpr auto d2lua_ov_13868 = &StaticInit_gStormCmdListSlash; }
-namespace Storm::Source { constexpr auto d2lua_ov_13869 = &StaticFini_gStormCmdListBackslash; }
-namespace Storm::Source { constexpr auto d2lua_ov_13870 = &StaticFini_gStormCmdListSlash; }
+namespace Storm::Source { constexpr auto d2lua_ov_13864 = &SCMD_ConvertBool; }
+namespace Storm::Source { constexpr auto d2lua_ov_13865 = &SCMD_ConvertNumber; }
+namespace Storm::Source { constexpr auto d2lua_ov_13866 = &SCMD_ConvertString; }
+namespace Storm::Source { constexpr auto d2lua_ov_13867 = &SCMD_GenerateError; }
+namespace Storm::Source { constexpr auto d2lua_ov_13868 = &SCMD_ProcessFile; }
+namespace Storm::Source { constexpr auto d2lua_ov_13869 = &Unreferenced_006c4010; }
+namespace Storm::Source { constexpr auto d2lua_ov_13870 = &Unreferenced_006c40b0; }
+namespace Storm::Source { constexpr auto d2lua_ov_13871 = &Unreferenced_006c40d0; }
+namespace Storm::Source { constexpr auto d2lua_ov_13872 = &SCMD_FindFlagDef; }
+namespace Storm::Source { constexpr auto d2lua_ov_13873 = &Unreferenced_006c4360; }
+namespace Storm::Source { constexpr auto d2lua_ov_13874 = &Unreferenced_006c4470; }
+namespace Storm::Source { constexpr auto d2lua_ov_13875 = &SCMD_FreeNode; }
+namespace Storm::Source { constexpr auto d2lua_ov_13876 = &SCmdRegisterArgument; }
+namespace Storm::Source { constexpr auto d2lua_ov_13877 = &SCMD_PerformConversion; }
+namespace Storm::Source { constexpr auto d2lua_ov_13878 = &SCMD_ProcessCurrentFlag; }
+namespace Storm::Source { constexpr auto d2lua_ov_13879 = &SCMD_ProcessFlags; }
+namespace Storm::Source { constexpr auto d2lua_ov_13880 = &SCMD_ProcessToken; }
+namespace Storm::Source { constexpr auto d2lua_ov_13881 = &SCmdCheckId; }
+namespace Storm::Source { constexpr auto d2lua_ov_13882 = &SCmdDestroy; }
+namespace Storm::Source { constexpr auto d2lua_ov_13883 = &SCmdGetNum; }
+namespace Storm::Source { constexpr auto d2lua_ov_13884 = &SCmdGetString; }
+namespace Storm::Source { constexpr auto d2lua_ov_13885 = &SCmdRegisterArgList; }
+namespace Storm::Source { constexpr auto d2lua_ov_13886 = &SCMD_ProcessString; }
+namespace Storm::Source { constexpr auto d2lua_ov_13887 = &SCmdGetBool; }
+namespace Storm::Source { constexpr auto d2lua_ov_13888 = &SCmdProcess; }
+namespace Storm::Source { constexpr auto d2lua_ov_13889 = &SCmdProcessCommandLine; }
+namespace Storm::Source { constexpr auto d2lua_ov_13890 = &StaticInit_gStormCmdListBackslash; }
+namespace Storm::Source { constexpr auto d2lua_ov_13891 = &StaticInit_gStormCmdListSlash; }
+namespace Storm::Source { constexpr auto d2lua_ov_13892 = &StaticFini_gStormCmdListBackslash; }
+namespace Storm::Source { constexpr auto d2lua_ov_13893 = &StaticFini_gStormCmdListSlash; }
 
-D2LUA_OV_CHECK("Storm.Source.SCMD_ConvertBool", ::Storm::Source::d2lua_ov_13841, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SCMD_ConvertNumber", ::Storm::Source::d2lua_ov_13842, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SCMD_ConvertString", ::Storm::Source::d2lua_ov_13843, "vppp");
-D2LUA_OV_CHECK("Storm.Source.SCMD_GenerateError", ::Storm::Source::d2lua_ov_13844, "vnpp");
-D2LUA_OV_CHECK("Storm.Source.SCMD_ProcessFile", ::Storm::Source::d2lua_ov_13845, "nppppp");
-D2LUA_OV_CHECK("Storm.Source.Unreferenced_006c4010", ::Storm::Source::d2lua_ov_13846, "np");
-D2LUA_OV_CHECK("Storm.Source.Unreferenced_006c40b0", ::Storm::Source::d2lua_ov_13847, "np");
-D2LUA_OV_CHECK("Storm.Source.Unreferenced_006c40d0", ::Storm::Source::d2lua_ov_13848, "np");
-D2LUA_OV_CHECK("Storm.Source.SCMD_FindFlagDef", ::Storm::Source::d2lua_ov_13849, "pppn");
-D2LUA_OV_CHECK("Storm.Source.Unreferenced_006c4360", ::Storm::Source::d2lua_ov_13850, "pp");
-D2LUA_OV_CHECK("Storm.Source.Unreferenced_006c4470", ::Storm::Source::d2lua_ov_13851, "pp");
-D2LUA_OV_CHECK("Storm.Source.SCMD_FreeNode", ::Storm::Source::d2lua_ov_13852, "ppn");
-D2LUA_OV_CHECK("Storm.Source.SCmdRegisterArgument", ::Storm::Source::d2lua_ov_13853, "nnnppnnnp");
-D2LUA_OV_CHECK("Storm.Source.SCMD_PerformConversion", ::Storm::Source::d2lua_ov_13854, "nppp");
-D2LUA_OV_CHECK("Storm.Source.SCMD_ProcessCurrentFlag", ::Storm::Source::d2lua_ov_13855, "nppp");
-D2LUA_OV_CHECK("Storm.Source.SCMD_ProcessFlags", ::Storm::Source::d2lua_ov_13856, "nppp");
-D2LUA_OV_CHECK("Storm.Source.SCMD_ProcessToken", ::Storm::Source::d2lua_ov_13857, "npnpppp");
-D2LUA_OV_CHECK("Storm.Source.SCmdCheckId", ::Storm::Source::d2lua_ov_13858, "nn");
-D2LUA_OV_CHECK("Storm.Source.SCmdDestroy", ::Storm::Source::d2lua_ov_13859, "n");
-D2LUA_OV_CHECK("Storm.Source.SCmdGetNum", ::Storm::Source::d2lua_ov_13860, "nn");
-D2LUA_OV_CHECK("Storm.Source.SCmdGetString", ::Storm::Source::d2lua_ov_13861, "nnpn");
-D2LUA_OV_CHECK("Storm.Source.SCmdRegisterArgList", ::Storm::Source::d2lua_ov_13862, "npn");
-D2LUA_OV_CHECK("Storm.Source.SCMD_ProcessString", ::Storm::Source::d2lua_ov_13863, "nppppp");
-D2LUA_OV_CHECK("Storm.Source.SCmdGetBool", ::Storm::Source::d2lua_ov_13864, "nn");
-D2LUA_OV_CHECK("Storm.Source.SCmdProcess", ::Storm::Source::d2lua_ov_13865, "npnpp");
-D2LUA_OV_CHECK("Storm.Source.SCmdProcessCommandLine", ::Storm::Source::d2lua_ov_13866, "vpp");
-D2LUA_OV_CHECK("Storm.Source.StaticInit_gStormCmdListBackslash", ::Storm::Source::d2lua_ov_13867, "v");
-D2LUA_OV_CHECK("Storm.Source.StaticInit_gStormCmdListSlash", ::Storm::Source::d2lua_ov_13868, "v");
-D2LUA_OV_CHECK("Storm.Source.StaticFini_gStormCmdListBackslash", ::Storm::Source::d2lua_ov_13869, "v");
-D2LUA_OV_CHECK("Storm.Source.StaticFini_gStormCmdListSlash", ::Storm::Source::d2lua_ov_13870, "v");
+D2LUA_OV_CHECK("Storm.Source.SCMD_ConvertBool", ::Storm::Source::d2lua_ov_13864, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SCMD_ConvertNumber", ::Storm::Source::d2lua_ov_13865, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SCMD_ConvertString", ::Storm::Source::d2lua_ov_13866, "vppp");
+D2LUA_OV_CHECK("Storm.Source.SCMD_GenerateError", ::Storm::Source::d2lua_ov_13867, "vnpp");
+D2LUA_OV_CHECK("Storm.Source.SCMD_ProcessFile", ::Storm::Source::d2lua_ov_13868, "nppppp");
+D2LUA_OV_CHECK("Storm.Source.Unreferenced_006c4010", ::Storm::Source::d2lua_ov_13869, "np");
+D2LUA_OV_CHECK("Storm.Source.Unreferenced_006c40b0", ::Storm::Source::d2lua_ov_13870, "np");
+D2LUA_OV_CHECK("Storm.Source.Unreferenced_006c40d0", ::Storm::Source::d2lua_ov_13871, "np");
+D2LUA_OV_CHECK("Storm.Source.SCMD_FindFlagDef", ::Storm::Source::d2lua_ov_13872, "pppn");
+D2LUA_OV_CHECK("Storm.Source.Unreferenced_006c4360", ::Storm::Source::d2lua_ov_13873, "pp");
+D2LUA_OV_CHECK("Storm.Source.Unreferenced_006c4470", ::Storm::Source::d2lua_ov_13874, "pp");
+D2LUA_OV_CHECK("Storm.Source.SCMD_FreeNode", ::Storm::Source::d2lua_ov_13875, "ppn");
+D2LUA_OV_CHECK("Storm.Source.SCmdRegisterArgument", ::Storm::Source::d2lua_ov_13876, "nnnppnnnp");
+D2LUA_OV_CHECK("Storm.Source.SCMD_PerformConversion", ::Storm::Source::d2lua_ov_13877, "nppp");
+D2LUA_OV_CHECK("Storm.Source.SCMD_ProcessCurrentFlag", ::Storm::Source::d2lua_ov_13878, "nppp");
+D2LUA_OV_CHECK("Storm.Source.SCMD_ProcessFlags", ::Storm::Source::d2lua_ov_13879, "nppp");
+D2LUA_OV_CHECK("Storm.Source.SCMD_ProcessToken", ::Storm::Source::d2lua_ov_13880, "npnpppp");
+D2LUA_OV_CHECK("Storm.Source.SCmdCheckId", ::Storm::Source::d2lua_ov_13881, "nn");
+D2LUA_OV_CHECK("Storm.Source.SCmdDestroy", ::Storm::Source::d2lua_ov_13882, "n");
+D2LUA_OV_CHECK("Storm.Source.SCmdGetNum", ::Storm::Source::d2lua_ov_13883, "nn");
+D2LUA_OV_CHECK("Storm.Source.SCmdGetString", ::Storm::Source::d2lua_ov_13884, "nnpn");
+D2LUA_OV_CHECK("Storm.Source.SCmdRegisterArgList", ::Storm::Source::d2lua_ov_13885, "npn");
+D2LUA_OV_CHECK("Storm.Source.SCMD_ProcessString", ::Storm::Source::d2lua_ov_13886, "nppppp");
+D2LUA_OV_CHECK("Storm.Source.SCmdGetBool", ::Storm::Source::d2lua_ov_13887, "nn");
+D2LUA_OV_CHECK("Storm.Source.SCmdProcess", ::Storm::Source::d2lua_ov_13888, "npnpp");
+D2LUA_OV_CHECK("Storm.Source.SCmdProcessCommandLine", ::Storm::Source::d2lua_ov_13889, "vpp");
+D2LUA_OV_CHECK("Storm.Source.StaticInit_gStormCmdListBackslash", ::Storm::Source::d2lua_ov_13890, "v");
+D2LUA_OV_CHECK("Storm.Source.StaticInit_gStormCmdListSlash", ::Storm::Source::d2lua_ov_13891, "v");
+D2LUA_OV_CHECK("Storm.Source.StaticFini_gStormCmdListBackslash", ::Storm::Source::d2lua_ov_13892, "v");
+D2LUA_OV_CHECK("Storm.Source.StaticFini_gStormCmdListSlash", ::Storm::Source::d2lua_ov_13893, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13841, "Storm.Source.SCMD_ConvertBool", ::Storm::Source::d2lua_ov_13841, 6, "vppp", "CMDDEF|char|uint32_t"),
-    D2LUA_OV(13842, "Storm.Source.SCMD_ConvertNumber", ::Storm::Source::d2lua_ov_13842, 6, "vppp", "CMDDEF|char|int"),
-    D2LUA_OV(13843, "Storm.Source.SCMD_ConvertString", ::Storm::Source::d2lua_ov_13843, 6, "vppp", "CMDDEF|char|uint32_t"),
-    D2LUA_OV(13844, "Storm.Source.SCMD_GenerateError", ::Storm::Source::d2lua_ov_13844, 6, "vnpp", "pfnSCmdErrorCallback|char"),
-    D2LUA_OV(13845, "Storm.Source.SCMD_ProcessFile", ::Storm::Source::d2lua_ov_13845, 6, "nppppp", "char|StormCmdProcessingStrc|CMDDEF|pfnSCmdUnknownArgCallback|pfnSCmdErrorCallback"),
-    D2LUA_OV(13846, "Storm.Source.Unreferenced_006c4010", ::Storm::Source::d2lua_ov_13846, 6, "np", "StormLinkStrc"),
-    D2LUA_OV(13847, "Storm.Source.Unreferenced_006c40b0", ::Storm::Source::d2lua_ov_13847, 6, "np", "StormLinkedListStrc"),
-    D2LUA_OV(13848, "Storm.Source.Unreferenced_006c40d0", ::Storm::Source::d2lua_ov_13848, 6, "np", "StormLinkStrc"),
-    D2LUA_OV(13849, "Storm.Source.SCMD_FindFlagDef", ::Storm::Source::d2lua_ov_13849, 6, "pppn", "CMDDEF|CMDDEF|char"),
-    D2LUA_OV(13850, "Storm.Source.Unreferenced_006c4360", ::Storm::Source::d2lua_ov_13850, 6, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
-    D2LUA_OV(13851, "Storm.Source.Unreferenced_006c4470", ::Storm::Source::d2lua_ov_13851, 6, "pp", "StormLinkStrc|StormLinkStrc"),
-    D2LUA_OV(13852, "Storm.Source.SCMD_FreeNode", ::Storm::Source::d2lua_ov_13852, 6, "ppn", "CMDDEF|CMDDEF"),
-    D2LUA_OV(13853, "Storm.Source.SCmdRegisterArgument", ::Storm::Source::d2lua_ov_13853, 6, "nnnppnnnp", "char|void|SCMDCALLBACK"),
-    D2LUA_OV(13854, "Storm.Source.SCMD_PerformConversion", ::Storm::Source::d2lua_ov_13854, 6, "nppp", "char|CMDDEF|int"),
-    D2LUA_OV(13855, "Storm.Source.SCMD_ProcessCurrentFlag", ::Storm::Source::d2lua_ov_13855, 6, "nppp", "StormCmdProcessingStrc|char|int"),
-    D2LUA_OV(13856, "Storm.Source.SCMD_ProcessFlags", ::Storm::Source::d2lua_ov_13856, 6, "nppp", "pfnSCmdErrorCallback|char|StormCmdProcessingStrc"),
-    D2LUA_OV(13857, "Storm.Source.SCMD_ProcessToken", ::Storm::Source::d2lua_ov_13857, 6, "npnpppp", "char|StormCmdProcessingStrc|CMDDEF|pfnSCmdUnknownArgCallback|pfnSCmdErrorCallback"),
-    D2LUA_OV(13858, "Storm.Source.SCmdCheckId", ::Storm::Source::d2lua_ov_13858, 6, "nn", ""),
-    D2LUA_OV(13859, "Storm.Source.SCmdDestroy", ::Storm::Source::d2lua_ov_13859, 6, "n", ""),
-    D2LUA_OV(13860, "Storm.Source.SCmdGetNum", ::Storm::Source::d2lua_ov_13860, 6, "nn", ""),
-    D2LUA_OV(13861, "Storm.Source.SCmdGetString", ::Storm::Source::d2lua_ov_13861, 6, "nnpn", "char"),
-    D2LUA_OV(13862, "Storm.Source.SCmdRegisterArgList", ::Storm::Source::d2lua_ov_13862, 6, "npn", "ARGLIST"),
-    D2LUA_OV(13863, "Storm.Source.SCMD_ProcessString", ::Storm::Source::d2lua_ov_13863, 6, "nppppp", "char|StormCmdProcessingStrc|CMDDEF|pfnSCmdUnknownArgCallback|pfnSCmdErrorCallback"),
-    D2LUA_OV(13864, "Storm.Source.SCmdGetBool", ::Storm::Source::d2lua_ov_13864, 6, "nn", ""),
-    D2LUA_OV(13865, "Storm.Source.SCmdProcess", ::Storm::Source::d2lua_ov_13865, 6, "npnpp", "char|pfnSCmdUnknownArgCallback|pfnSCmdErrorCallback"),
-    D2LUA_OV(13866, "Storm.Source.SCmdProcessCommandLine", ::Storm::Source::d2lua_ov_13866, 6, "vpp", "pfnSCmdUnknownArgCallback|pfnSCmdErrorCallback"),
-    D2LUA_OV(13867, "Storm.Source.StaticInit_gStormCmdListBackslash", ::Storm::Source::d2lua_ov_13867, 6, "v", ""),
-    D2LUA_OV(13868, "Storm.Source.StaticInit_gStormCmdListSlash", ::Storm::Source::d2lua_ov_13868, 6, "v", ""),
-    D2LUA_OV(13869, "Storm.Source.StaticFini_gStormCmdListBackslash", ::Storm::Source::d2lua_ov_13869, 6, "v", ""),
-    D2LUA_OV(13870, "Storm.Source.StaticFini_gStormCmdListSlash", ::Storm::Source::d2lua_ov_13870, 6, "v", ""),
+    D2LUA_OV(13864, "Storm.Source.SCMD_ConvertBool", ::Storm::Source::d2lua_ov_13864, 6, "vppp", "CMDDEF|char|uint32_t"),
+    D2LUA_OV(13865, "Storm.Source.SCMD_ConvertNumber", ::Storm::Source::d2lua_ov_13865, 6, "vppp", "CMDDEF|char|int"),
+    D2LUA_OV(13866, "Storm.Source.SCMD_ConvertString", ::Storm::Source::d2lua_ov_13866, 6, "vppp", "CMDDEF|char|uint32_t"),
+    D2LUA_OV(13867, "Storm.Source.SCMD_GenerateError", ::Storm::Source::d2lua_ov_13867, 6, "vnpp", "pfnSCmdErrorCallback|char"),
+    D2LUA_OV(13868, "Storm.Source.SCMD_ProcessFile", ::Storm::Source::d2lua_ov_13868, 6, "nppppp", "char|StormCmdProcessingStrc|CMDDEF|pfnSCmdUnknownArgCallback|pfnSCmdErrorCallback"),
+    D2LUA_OV(13869, "Storm.Source.Unreferenced_006c4010", ::Storm::Source::d2lua_ov_13869, 6, "np", "StormLinkStrc"),
+    D2LUA_OV(13870, "Storm.Source.Unreferenced_006c40b0", ::Storm::Source::d2lua_ov_13870, 6, "np", "StormLinkedListStrc"),
+    D2LUA_OV(13871, "Storm.Source.Unreferenced_006c40d0", ::Storm::Source::d2lua_ov_13871, 6, "np", "StormLinkStrc"),
+    D2LUA_OV(13872, "Storm.Source.SCMD_FindFlagDef", ::Storm::Source::d2lua_ov_13872, 6, "pppn", "CMDDEF|CMDDEF|char"),
+    D2LUA_OV(13873, "Storm.Source.Unreferenced_006c4360", ::Storm::Source::d2lua_ov_13873, 6, "pp", "StormLinkedListStrc|StormLinkedListStrc"),
+    D2LUA_OV(13874, "Storm.Source.Unreferenced_006c4470", ::Storm::Source::d2lua_ov_13874, 6, "pp", "StormLinkStrc|StormLinkStrc"),
+    D2LUA_OV(13875, "Storm.Source.SCMD_FreeNode", ::Storm::Source::d2lua_ov_13875, 6, "ppn", "CMDDEF|CMDDEF"),
+    D2LUA_OV(13876, "Storm.Source.SCmdRegisterArgument", ::Storm::Source::d2lua_ov_13876, 6, "nnnppnnnp", "char|void|SCMDCALLBACK"),
+    D2LUA_OV(13877, "Storm.Source.SCMD_PerformConversion", ::Storm::Source::d2lua_ov_13877, 6, "nppp", "char|CMDDEF|int"),
+    D2LUA_OV(13878, "Storm.Source.SCMD_ProcessCurrentFlag", ::Storm::Source::d2lua_ov_13878, 6, "nppp", "StormCmdProcessingStrc|char|int"),
+    D2LUA_OV(13879, "Storm.Source.SCMD_ProcessFlags", ::Storm::Source::d2lua_ov_13879, 6, "nppp", "pfnSCmdErrorCallback|char|StormCmdProcessingStrc"),
+    D2LUA_OV(13880, "Storm.Source.SCMD_ProcessToken", ::Storm::Source::d2lua_ov_13880, 6, "npnpppp", "char|StormCmdProcessingStrc|CMDDEF|pfnSCmdUnknownArgCallback|pfnSCmdErrorCallback"),
+    D2LUA_OV(13881, "Storm.Source.SCmdCheckId", ::Storm::Source::d2lua_ov_13881, 6, "nn", ""),
+    D2LUA_OV(13882, "Storm.Source.SCmdDestroy", ::Storm::Source::d2lua_ov_13882, 6, "n", ""),
+    D2LUA_OV(13883, "Storm.Source.SCmdGetNum", ::Storm::Source::d2lua_ov_13883, 6, "nn", ""),
+    D2LUA_OV(13884, "Storm.Source.SCmdGetString", ::Storm::Source::d2lua_ov_13884, 6, "nnpn", "char"),
+    D2LUA_OV(13885, "Storm.Source.SCmdRegisterArgList", ::Storm::Source::d2lua_ov_13885, 6, "npn", "ARGLIST"),
+    D2LUA_OV(13886, "Storm.Source.SCMD_ProcessString", ::Storm::Source::d2lua_ov_13886, 6, "nppppp", "char|StormCmdProcessingStrc|CMDDEF|pfnSCmdUnknownArgCallback|pfnSCmdErrorCallback"),
+    D2LUA_OV(13887, "Storm.Source.SCmdGetBool", ::Storm::Source::d2lua_ov_13887, 6, "nn", ""),
+    D2LUA_OV(13888, "Storm.Source.SCmdProcess", ::Storm::Source::d2lua_ov_13888, 6, "npnpp", "char|pfnSCmdUnknownArgCallback|pfnSCmdErrorCallback"),
+    D2LUA_OV(13889, "Storm.Source.SCmdProcessCommandLine", ::Storm::Source::d2lua_ov_13889, 6, "vpp", "pfnSCmdUnknownArgCallback|pfnSCmdErrorCallback"),
+    D2LUA_OV(13890, "Storm.Source.StaticInit_gStormCmdListBackslash", ::Storm::Source::d2lua_ov_13890, 6, "v", ""),
+    D2LUA_OV(13891, "Storm.Source.StaticInit_gStormCmdListSlash", ::Storm::Source::d2lua_ov_13891, 6, "v", ""),
+    D2LUA_OV(13892, "Storm.Source.StaticFini_gStormCmdListBackslash", ::Storm::Source::d2lua_ov_13892, 6, "v", ""),
+    D2LUA_OV(13893, "Storm.Source.StaticFini_gStormCmdListSlash", ::Storm::Source::d2lua_ov_13893, 6, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SCMD = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

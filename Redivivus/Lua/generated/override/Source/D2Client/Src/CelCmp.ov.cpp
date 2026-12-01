@@ -4,18 +4,18 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Client::SRC::CelCmp { constexpr auto d2lua_ov_2356 = &GFX_Noop; }
-namespace D2Client::SRC::CelCmp { constexpr auto d2lua_ov_2357 = &GFX_Noop_Unref_0046f9b0; }
-namespace D2Client::SRC::CelCmp { constexpr auto d2lua_ov_2358 = &GFX_Noop_Unref_0046f9c0; }
+namespace D2Client::SRC::CelCmp { constexpr auto d2lua_ov_2363 = &GFX_Noop; }
+namespace D2Client::SRC::CelCmp { constexpr auto d2lua_ov_2364 = &GFX_Noop_Unref_0046f9b0; }
+namespace D2Client::SRC::CelCmp { constexpr auto d2lua_ov_2365 = &GFX_Noop_Unref_0046f9c0; }
 
-D2LUA_OV_CHECK("D2Client.SRC.CelCmp.GFX_Noop", ::D2Client::SRC::CelCmp::d2lua_ov_2356, "v");
-D2LUA_OV_CHECK("D2Client.SRC.CelCmp.GFX_Noop_Unref_0046f9b0", ::D2Client::SRC::CelCmp::d2lua_ov_2357, "v");
-D2LUA_OV_CHECK("D2Client.SRC.CelCmp.GFX_Noop_Unref_0046f9c0", ::D2Client::SRC::CelCmp::d2lua_ov_2358, "v");
+D2LUA_OV_CHECK("D2Client.SRC.CelCmp.GFX_Noop", ::D2Client::SRC::CelCmp::d2lua_ov_2363, "v");
+D2LUA_OV_CHECK("D2Client.SRC.CelCmp.GFX_Noop_Unref_0046f9b0", ::D2Client::SRC::CelCmp::d2lua_ov_2364, "v");
+D2LUA_OV_CHECK("D2Client.SRC.CelCmp.GFX_Noop_Unref_0046f9c0", ::D2Client::SRC::CelCmp::d2lua_ov_2365, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(2356, "D2Client.SRC.CelCmp.GFX_Noop", ::D2Client::SRC::CelCmp::d2lua_ov_2356, 4, "v", ""),
-    D2LUA_OV(2357, "D2Client.SRC.CelCmp.GFX_Noop_Unref_0046f9b0", ::D2Client::SRC::CelCmp::d2lua_ov_2357, 4, "v", ""),
-    D2LUA_OV(2358, "D2Client.SRC.CelCmp.GFX_Noop_Unref_0046f9c0", ::D2Client::SRC::CelCmp::d2lua_ov_2358, 4, "v", ""),
+    D2LUA_OV(2363, "D2Client.SRC.CelCmp.GFX_Noop", ::D2Client::SRC::CelCmp::d2lua_ov_2363, 4, "v", ""),
+    D2LUA_OV(2364, "D2Client.SRC.CelCmp.GFX_Noop_Unref_0046f9b0", ::D2Client::SRC::CelCmp::d2lua_ov_2364, 4, "v", ""),
+    D2LUA_OV(2365, "D2Client.SRC.CelCmp.GFX_Noop_Unref_0046f9c0", ::D2Client::SRC::CelCmp::d2lua_ov_2365, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Src_CelCmp = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

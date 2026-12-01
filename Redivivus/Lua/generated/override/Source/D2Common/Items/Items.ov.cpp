@@ -4,585 +4,585 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6056 = &ItemTypes_GetLine; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6057 = &ITEMMODS_EvaluateItemFormula; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6058 = &STRUCT_CreateDataItem; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6059 = &ITEMDATA_Free; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6060 = &GetBodyLocation; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6061 = &SetBodyLoc; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6062 = &GetItemSeed; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6063 = &ResetItemSeed; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6064 = &GetModSeed; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6065 = &SetModSeed; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6066 = &GetItemQuality; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6067 = &SetItemQuality; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6068 = &GetMagicPrefix; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6069 = &SetMagixPrefix; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6070 = &GetAutoMagic; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6071 = &SetAutoMagic; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6072 = &GetMagicSuffix; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6073 = &SetMagicSuffix; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6074 = &GetRarePrefix; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6075 = &SetRarePrefix; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6076 = &GetRareSuffix; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6077 = &SetRareSuffix; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6078 = &CheckItemFlag; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6079 = &ITEM_EditItemData_eItemFlag; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6080 = &ITEM_GetItemData_eD2ItemFlag; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6081 = &ITEM_CheckItemData_eD2ItemCmd; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6082 = &ITEM_EditItemData_eD2ItemCmd; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6083 = &ITEM_GetItemData_eD2ItemCmd; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6084 = &ITEM_GetItemData_nItemLevel; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6085 = &ITEM_SetItemData_nItemLevel; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6086 = &ITEM_GetContainingInventoryPage; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6087 = &ITEM_SetItemData_ePage; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6088 = &ITEM_GetItemData_eExchangePage; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6089 = &ITEM_SetItemData_eExchangePage; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6090 = &ITEM_GetItemData_ePreviousPage; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6091 = &ITEM_SetItemData_ePreviousPage; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6092 = &ITEM_GetItemData_szPlayerName; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6093 = &ITEMS_SetPlayerName; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6094 = &ITEM_GetItemData_nEarLevel; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6095 = &ITEM_SetItemData_nEarLevel; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6096 = &ITEM_GetItemData_bVariant; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6097 = &ITEM_SetItemData_bVariant; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6098 = &ITEMS_GetAmmoTypeFromItemType; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6099 = &ITEMTYPE_IsQuiver; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6100 = &ITEMTYPE_IsAutostack; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6101 = &ITEM_GetItemsTxt_dwWClass; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6102 = &ITEM_GetItemsTxt_dw2HandedWClass; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6103 = &ITEM_GetItemsTxt_szCode; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6104 = &ITEM_GetItemsTxt_dwAlternateGfxIfExists; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6105 = &ITEM_GetItemsTxt_bComponent; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6106 = &ITEM_GetItemsTxt_nWidthAndHeight; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6107 = &TXT_Items_GetType; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6108 = &ITEM_GetItemsTxt_nLevel; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6109 = &ITEMFLAG_CheckFlag; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6110 = &ITEM_SetServerSideFlag; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6111 = &IITEM_GetItemsTxt_dwNormCode; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6112 = &ITEMS_AccumulateAffixLevelRequirement; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6113 = &TXT_ItemTypes_CheckIfTypeIsThrowable; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6114 = &ITEM_GetItemsTxt_wMissileType; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6115 = &ITEM_GetItemsTxt_nRangeAdder; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6116 = &TXT_Items_ConfirmWClass; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6117 = &HasWeaponClass; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6118 = &TXT_Items_Getb2Handed; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6119 = &IsTwoHanded; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6120 = &IsStackable; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6121 = &ITEM_CheckIfBothItemsAreSameTypeOfPotions; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6122 = &INVENTORY_CheckIfItemCanBeAutoBelted; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6123 = &IsUseable; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6124 = &IsUnique; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6125 = &IsQuestItem; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6126 = &ITEMS_CalcChargedSkillPriceModifier; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6127 = &ITEM_AddStatCostsToPrices; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6128 = &ITEMS_AddInventoryValueToTotal; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6129 = &ITEMS_CalculateGamblePrice; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6130 = &TXT_Items_GetMaxStack; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6131 = &ITEM_GetMaxStack; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6132 = &TXT_Items_GetSpawnStack; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6133 = &ITEM_GetItemsTxt_dwSpawnStack; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6134 = &TXT_Items_GetMinStack; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6135 = &ITEM_GetItemsTxt_dwMinStack; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6136 = &TXT_Items_GetBitFieldAnd0x08; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6137 = &ITEM_GetItemsTxt_bDurWarning; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6138 = &ITEM_GetItemsTxt_bQntWarning; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6139 = &ITEM_GetItemsTxt_wStrBonus; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6140 = &ITEM_GetItemsTxt_wDexBonus; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6141 = &TXT_Items_GetHavInv; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6142 = &ITEM_GetItemsTxt_bHasInv; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6143 = &ITEM_CheckIfItemHasDurability; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6144 = &TXT_Items_GetGemSockets; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6145 = &ITEM_GetSocketsCount; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6146 = &TXT_Items_GetGemApplyType; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6147 = &ITEM_GetItemsTxt_bGemApplyType; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6148 = &TXT_ItemTypes_CheckEquivalence; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6149 = &ITEMS_CheckItemTypeEquivalence; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6150 = &ITEMS_IsA; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6151 = &TXT_Items_GetBitFieldAnd0x01; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6152 = &TXT_Items_GetBitFieldAnd0x02; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6153 = &TXT_Items_GetBitFieldAnd0x04; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6154 = &TXT_Items_IsNotQuestOrHammerType; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6155 = &ITEM_GetItemData_nFileIndex; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6156 = &ITEM_SetItemData_nFileIndex; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6157 = &ITEM_GetItemData_0x1Cand0x20; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6158 = &ITEM_SetItemData_0x1Cand0x20; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6159 = &ITEM_SetItemData_nPlayerGUID; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6160 = &ITEM_GetItemData_nPlayerGUID; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6161 = &TXT_Items_CheckIfHasClass; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6162 = &ITEM_GetWeaponAnimClass; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6163 = &TXT_Items_CheckTransmogrify; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6164 = &ITEM_CheckItemsTxt_bTransmogrify; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6165 = &ITEM_CheckItemData_ItemQualityIsMagicOrBetter; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6166 = &ITEM_CheckItemData_eD2ItemFlag_Monster; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6167 = &ITEM_GetItemsTxt_bHitClass; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6168 = &BARBARIAN_CheckItemData_b1or2Handed_isTrue; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6169 = &ITEMS_ValidateItemQualityCode; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6170 = &ITEMS_HasSocketedItems; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6171 = &ITEMS_GetCompactSaveFlag; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6172 = &QualityCanHaveSockets; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6173 = &ITEM_ValidateItemQuantity; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6174 = &ReturnFalse; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6175 = &ITEMS_GetEquippedSetItemsMask; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6176 = static_cast<D2SetItemsTxt * (__stdcall *)(D2UnitStrc *)>(&GetSetItemsLine); }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6177 = &ITEM_CheckIfItemIsNotBrokenAndNotDisabled; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6178 = &PLAYER_GetUnidentifiedItemsCount; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6179 = &ITEMS_GetBonusLifeBasedOnClass; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6180 = &ITEMS_GetBonusManaBasedOnClass; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6181 = &ITEM_GetItemData_wItemVersion; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6182 = &ITEM_SetItemData_wItemVersion; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6183 = &ITEM_CalcWeaponAttackSpeed; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6184 = &ITEMS_CheckChargedSkillFullyCharged; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6185 = &ITEM_GetItemData_eD2ItemFlag_IsEthereal; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6186 = &ITEMS_CountContainerItems; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6187 = &ITEMS_DeserializeItemHeader; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6188 = &ITEMS_DeserializeSingleStat; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6189 = &ReadInfoFromStreamVersioned; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6190 = &ITEMS_WriteClampedValueToBitBuffer; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6191 = &SerializeSimpleItem; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6192 = &ITEM_GetTxtSetItems_setIndex; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6193 = &ITEM_GetItemData_wType; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6194 = &ITEMS_SumSocketedItemStats; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6195 = &ITEMS_CheckIfUpgradeable; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6196 = &ITEM_ValidateAndGetClass; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6197 = &ITEM_CalcRequiredLevel; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6198 = &ITEM_GetRequiredLevel; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6199 = &ITEM_GetTxtItemTypes_throwable; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6200 = &ITEM_GetTxtItemTypes_beltable; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6201 = &ITEM_GetSpellIcon; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6202 = &ITEM_GetTxtItemTypes_staffmods; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6203 = &ITEM_GetMaxSockCount; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6204 = static_cast<void (__stdcall *)(D2UnitStrc *, int)>(&ITEM_RollSocketCount); }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6205 = &ITEM_SetSocketCount; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6206 = &ITEM_IsSocketable; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6207 = &CalculateRunewordByItem; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6208 = &TXT_ItemTypes_CheckClass; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6209 = &TXT_ItemTypes_GetClass; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6210 = &GetItemColor; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6211 = &IsValidImbumeItem; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6212 = &ITEM_CheckIfItemCanBeNamed; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6213 = &ITEM_CheckIfItemCanHaveSockets; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6214 = &ITEMS_AreStackablesEqual; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6215 = &ITEM_ResolvePercentStatToBaseValue; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6216 = &ITEM_DeserializeFromBitBuffer; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6217 = &ExtractItemDetails; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6218 = &ITEM_LoadFromSaveData; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6219 = &ITEM_IsReplenishable; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6220 = &ITEM_CanBeRepaired; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6221 = &ITEM_GetTxtItemTypes_shoots; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6222 = &ITEM_GetTxtItemTypes_quiver; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6223 = &ITEM_GetTxtItemTypes_autostack; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6224 = &ITEM_GetTxtItemTypes_reload; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6225 = &ITEM_GetTxtItemTypes_reequip; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6226 = &ITEM_GetTxtItemTypes_storepage; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6227 = &ITEM_GetTxtItemTypes_varinvgfx; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6228 = &ITEM_GetTxtItemTypes_invgfx; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6229 = &ITEM_GetTxtItemTypes_rare; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6230 = &ITEM_GetTxtItemTypes_magic; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6231 = &ITEM_GetTxtItemTypes_normal; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6232 = &ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6233 = &ITEM_CheckEquipRequirements; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6234 = &ITEMS_CheckBodyLocationFit; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6235 = &ITEMS_CalcStaffModsPriceModifier; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6236 = &ITEMS_CalcTransactionCost; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6237 = &CalculateTransactionCost_Thunk; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6238 = &ITEMS_GetRequiredBodyType; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6239 = &ITEMS_CalculateRepairAllCost; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6240 = &ITEM_IsActiveCharm; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6241 = &SerializeComplexItem; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6242 = &SerializeItemToBitBuffer; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6243 = &SerializeItem; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6244 = &ReturnFalse_Unref_00648390; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6245 = &ReturnFalse_Unref_00654e70; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6246 = &ReturnFalse_Unref_0066a230; }
-namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6247 = &ReturnFalse_Unref_0066a240; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6079 = &ItemTypes_GetLine; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6080 = &ITEMMODS_EvaluateItemFormula; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6081 = &STRUCT_CreateDataItem; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6082 = &ITEMDATA_Free; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6083 = &GetBodyLocation; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6084 = &SetBodyLoc; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6085 = &GetItemSeed; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6086 = &ResetItemSeed; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6087 = &GetModSeed; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6088 = &SetModSeed; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6089 = &GetItemQuality; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6090 = &SetItemQuality; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6091 = &GetMagicPrefix; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6092 = &SetMagixPrefix; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6093 = &GetAutoMagic; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6094 = &SetAutoMagic; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6095 = &GetMagicSuffix; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6096 = &SetMagicSuffix; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6097 = &GetRarePrefix; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6098 = &SetRarePrefix; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6099 = &GetRareSuffix; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6100 = &SetRareSuffix; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6101 = &CheckItemFlag; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6102 = &ITEM_EditItemData_eItemFlag; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6103 = &ITEM_GetItemData_eD2ItemFlag; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6104 = &ITEM_CheckItemData_eD2ItemCmd; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6105 = &ITEM_EditItemData_eD2ItemCmd; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6106 = &ITEM_GetItemData_eD2ItemCmd; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6107 = &ITEM_GetItemData_nItemLevel; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6108 = &ITEM_SetItemData_nItemLevel; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6109 = &ITEM_GetContainingInventoryPage; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6110 = &ITEM_SetItemData_ePage; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6111 = &ITEM_GetItemData_eExchangePage; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6112 = &ITEM_SetItemData_eExchangePage; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6113 = &ITEM_GetItemData_ePreviousPage; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6114 = &ITEM_SetItemData_ePreviousPage; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6115 = &ITEM_GetItemData_szPlayerName; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6116 = &ITEMS_SetPlayerName; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6117 = &ITEM_GetItemData_nEarLevel; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6118 = &ITEM_SetItemData_nEarLevel; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6119 = &ITEM_GetItemData_bVariant; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6120 = &ITEM_SetItemData_bVariant; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6121 = &ITEMS_GetAmmoTypeFromItemType; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6122 = &ITEMTYPE_IsQuiver; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6123 = &ITEMTYPE_IsAutostack; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6124 = &ITEM_GetItemsTxt_dwWClass; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6125 = &ITEM_GetItemsTxt_dw2HandedWClass; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6126 = &ITEM_GetItemsTxt_szCode; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6127 = &ITEM_GetItemsTxt_dwAlternateGfxIfExists; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6128 = &ITEM_GetItemsTxt_bComponent; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6129 = &ITEM_GetItemsTxt_nWidthAndHeight; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6130 = &TXT_Items_GetType; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6131 = &ITEM_GetItemsTxt_nLevel; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6132 = &ITEMFLAG_CheckFlag; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6133 = &ITEM_SetServerSideFlag; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6134 = &IITEM_GetItemsTxt_dwNormCode; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6135 = &ITEMS_AccumulateAffixLevelRequirement; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6136 = &TXT_ItemTypes_CheckIfTypeIsThrowable; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6137 = &ITEM_GetItemsTxt_wMissileType; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6138 = &ITEM_GetItemsTxt_nRangeAdder; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6139 = &TXT_Items_ConfirmWClass; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6140 = &HasWeaponClass; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6141 = &TXT_Items_Getb2Handed; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6142 = &IsTwoHanded; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6143 = &IsStackable; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6144 = &ITEM_CheckIfBothItemsAreSameTypeOfPotions; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6145 = &INVENTORY_CheckIfItemCanBeAutoBelted; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6146 = &IsUseable; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6147 = &IsUnique; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6148 = &IsQuestItem; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6149 = &ITEMS_CalcChargedSkillPriceModifier; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6150 = &ITEM_AddStatCostsToPrices; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6151 = &ITEMS_AddInventoryValueToTotal; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6152 = &ITEMS_CalculateGamblePrice; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6153 = &TXT_Items_GetMaxStack; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6154 = &ITEM_GetMaxStack; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6155 = &TXT_Items_GetSpawnStack; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6156 = &ITEM_GetItemsTxt_dwSpawnStack; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6157 = &TXT_Items_GetMinStack; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6158 = &ITEM_GetItemsTxt_dwMinStack; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6159 = &TXT_Items_GetBitFieldAnd0x08; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6160 = &ITEM_GetItemsTxt_bDurWarning; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6161 = &ITEM_GetItemsTxt_bQntWarning; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6162 = &ITEM_GetItemsTxt_wStrBonus; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6163 = &ITEM_GetItemsTxt_wDexBonus; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6164 = &TXT_Items_GetHavInv; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6165 = &ITEM_GetItemsTxt_bHasInv; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6166 = &ITEM_CheckIfItemHasDurability; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6167 = &TXT_Items_GetGemSockets; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6168 = &ITEM_GetSocketsCount; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6169 = &TXT_Items_GetGemApplyType; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6170 = &ITEM_GetItemsTxt_bGemApplyType; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6171 = &TXT_ItemTypes_CheckEquivalence; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6172 = &ITEMS_CheckItemTypeEquivalence; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6173 = &ITEMS_IsA; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6174 = &TXT_Items_GetBitFieldAnd0x01; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6175 = &TXT_Items_GetBitFieldAnd0x02; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6176 = &TXT_Items_GetBitFieldAnd0x04; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6177 = &TXT_Items_IsNotQuestOrHammerType; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6178 = &ITEM_GetItemData_nFileIndex; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6179 = &ITEM_SetItemData_nFileIndex; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6180 = &ITEM_GetItemData_0x1Cand0x20; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6181 = &ITEM_SetItemData_0x1Cand0x20; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6182 = &ITEM_SetItemData_nPlayerGUID; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6183 = &ITEM_GetItemData_nPlayerGUID; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6184 = &TXT_Items_CheckIfHasClass; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6185 = &ITEM_GetWeaponAnimClass; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6186 = &TXT_Items_CheckTransmogrify; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6187 = &ITEM_CheckItemsTxt_bTransmogrify; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6188 = &ITEM_CheckItemData_ItemQualityIsMagicOrBetter; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6189 = &ITEM_CheckItemData_eD2ItemFlag_Monster; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6190 = &ITEM_GetItemsTxt_bHitClass; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6191 = &BARBARIAN_CheckItemData_b1or2Handed_isTrue; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6192 = &ITEMS_ValidateItemQualityCode; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6193 = &ITEMS_HasSocketedItems; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6194 = &ITEMS_GetCompactSaveFlag; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6195 = &QualityCanHaveSockets; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6196 = &ITEM_ValidateItemQuantity; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6197 = &ReturnFalse; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6198 = &ITEMS_GetEquippedSetItemsMask; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6199 = static_cast<D2SetItemsTxt * (__stdcall *)(D2UnitStrc *)>(&GetSetItemsLine); }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6200 = &ITEM_CheckIfItemIsNotBrokenAndNotDisabled; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6201 = &PLAYER_GetUnidentifiedItemsCount; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6202 = &ITEMS_GetBonusLifeBasedOnClass; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6203 = &ITEMS_GetBonusManaBasedOnClass; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6204 = &ITEM_GetItemData_wItemVersion; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6205 = &ITEM_SetItemData_wItemVersion; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6206 = &ITEM_CalcWeaponAttackSpeed; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6207 = &ITEMS_CheckChargedSkillFullyCharged; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6208 = &ITEM_GetItemData_eD2ItemFlag_IsEthereal; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6209 = &ITEMS_CountContainerItems; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6210 = &ITEMS_DeserializeItemHeader; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6211 = &ITEMS_DeserializeSingleStat; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6212 = &ReadInfoFromStreamVersioned; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6213 = &ITEMS_WriteClampedValueToBitBuffer; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6214 = &SerializeSimpleItem; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6215 = &ITEM_GetTxtSetItems_setIndex; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6216 = &ITEM_GetItemData_wType; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6217 = &ITEMS_SumSocketedItemStats; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6218 = &ITEMS_CheckIfUpgradeable; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6219 = &ITEM_ValidateAndGetClass; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6220 = &ITEM_CalcRequiredLevel; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6221 = &ITEM_GetRequiredLevel; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6222 = &ITEM_GetTxtItemTypes_throwable; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6223 = &ITEM_GetTxtItemTypes_beltable; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6224 = &ITEM_GetSpellIcon; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6225 = &ITEM_GetTxtItemTypes_staffmods; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6226 = &ITEM_GetMaxSockCount; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6227 = static_cast<void (__stdcall *)(D2UnitStrc *, int)>(&ITEM_RollSocketCount); }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6228 = &ITEM_SetSocketCount; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6229 = &ITEM_IsSocketable; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6230 = &CalculateRunewordByItem; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6231 = &TXT_ItemTypes_CheckClass; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6232 = &TXT_ItemTypes_GetClass; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6233 = &GetItemColor; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6234 = &IsValidImbumeItem; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6235 = &ITEM_CheckIfItemCanBeNamed; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6236 = &ITEM_CheckIfItemCanHaveSockets; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6237 = &ITEMS_AreStackablesEqual; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6238 = &ITEM_ResolvePercentStatToBaseValue; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6239 = &ITEM_DeserializeFromBitBuffer; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6240 = &ExtractItemDetails; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6241 = &ITEM_LoadFromSaveData; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6242 = &ITEM_IsReplenishable; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6243 = &ITEM_CanBeRepaired; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6244 = &ITEM_GetTxtItemTypes_shoots; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6245 = &ITEM_GetTxtItemTypes_quiver; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6246 = &ITEM_GetTxtItemTypes_autostack; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6247 = &ITEM_GetTxtItemTypes_reload; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6248 = &ITEM_GetTxtItemTypes_reequip; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6249 = &ITEM_GetTxtItemTypes_storepage; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6250 = &ITEM_GetTxtItemTypes_varinvgfx; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6251 = &ITEM_GetTxtItemTypes_invgfx; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6252 = &ITEM_GetTxtItemTypes_rare; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6253 = &ITEM_GetTxtItemTypes_magic; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6254 = &ITEM_GetTxtItemTypes_normal; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6255 = &ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6256 = &ITEM_CheckEquipRequirements; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6257 = &ITEMS_CheckBodyLocationFit; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6258 = &ITEMS_CalcStaffModsPriceModifier; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6259 = &ITEMS_CalcTransactionCost; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6260 = &CalculateTransactionCost_Thunk; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6261 = &ITEMS_GetRequiredBodyType; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6262 = &ITEMS_CalculateRepairAllCost; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6263 = &ITEM_IsActiveCharm; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6264 = &SerializeComplexItem; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6265 = &SerializeItemToBitBuffer; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6266 = &SerializeItem; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6267 = &ReturnFalse_Unref_00648390; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6268 = &ReturnFalse_Unref_00654e70; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6269 = &ReturnFalse_Unref_0066a230; }
+namespace D2Common::ITEMS::Items { constexpr auto d2lua_ov_6270 = &ReturnFalse_Unref_0066a240; }
 
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ItemTypes_GetLine", ::D2Common::ITEMS::Items::d2lua_ov_6056, "pn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMMODS_EvaluateItemFormula", ::D2Common::ITEMS::Items::d2lua_ov_6057, "nwwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.STRUCT_CreateDataItem", ::D2Common::ITEMS::Items::d2lua_ov_6058, "vpw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMDATA_Free", ::D2Common::ITEMS::Items::d2lua_ov_6059, "vpw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetBodyLocation", ::D2Common::ITEMS::Items::d2lua_ov_6060, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetBodyLoc", ::D2Common::ITEMS::Items::d2lua_ov_6061, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetItemSeed", ::D2Common::ITEMS::Items::d2lua_ov_6062, "pw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ResetItemSeed", ::D2Common::ITEMS::Items::d2lua_ov_6063, "vw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetModSeed", ::D2Common::ITEMS::Items::d2lua_ov_6064, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetModSeed", ::D2Common::ITEMS::Items::d2lua_ov_6065, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetItemQuality", ::D2Common::ITEMS::Items::d2lua_ov_6066, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetItemQuality", ::D2Common::ITEMS::Items::d2lua_ov_6067, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetMagicPrefix", ::D2Common::ITEMS::Items::d2lua_ov_6068, "nwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetMagixPrefix", ::D2Common::ITEMS::Items::d2lua_ov_6069, "vwnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetAutoMagic", ::D2Common::ITEMS::Items::d2lua_ov_6070, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetAutoMagic", ::D2Common::ITEMS::Items::d2lua_ov_6071, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetMagicSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6072, "nwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetMagicSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6073, "vwnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetRarePrefix", ::D2Common::ITEMS::Items::d2lua_ov_6074, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetRarePrefix", ::D2Common::ITEMS::Items::d2lua_ov_6075, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetRareSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6076, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetRareSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6077, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.CheckItemFlag", ::D2Common::ITEMS::Items::d2lua_ov_6078, "nwnnp");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_EditItemData_eItemFlag", ::D2Common::ITEMS::Items::d2lua_ov_6079, "vwnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_eD2ItemFlag", ::D2Common::ITEMS::Items::d2lua_ov_6080, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckItemData_eD2ItemCmd", ::D2Common::ITEMS::Items::d2lua_ov_6081, "nwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_EditItemData_eD2ItemCmd", ::D2Common::ITEMS::Items::d2lua_ov_6082, "vwnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_eD2ItemCmd", ::D2Common::ITEMS::Items::d2lua_ov_6083, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_nItemLevel", ::D2Common::ITEMS::Items::d2lua_ov_6084, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_nItemLevel", ::D2Common::ITEMS::Items::d2lua_ov_6085, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetContainingInventoryPage", ::D2Common::ITEMS::Items::d2lua_ov_6086, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_ePage", ::D2Common::ITEMS::Items::d2lua_ov_6087, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_eExchangePage", ::D2Common::ITEMS::Items::d2lua_ov_6088, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_eExchangePage", ::D2Common::ITEMS::Items::d2lua_ov_6089, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_ePreviousPage", ::D2Common::ITEMS::Items::d2lua_ov_6090, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_ePreviousPage", ::D2Common::ITEMS::Items::d2lua_ov_6091, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_szPlayerName", ::D2Common::ITEMS::Items::d2lua_ov_6092, "pw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_SetPlayerName", ::D2Common::ITEMS::Items::d2lua_ov_6093, "vwp");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_nEarLevel", ::D2Common::ITEMS::Items::d2lua_ov_6094, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_nEarLevel", ::D2Common::ITEMS::Items::d2lua_ov_6095, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_bVariant", ::D2Common::ITEMS::Items::d2lua_ov_6096, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_bVariant", ::D2Common::ITEMS::Items::d2lua_ov_6097, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_GetAmmoTypeFromItemType", ::D2Common::ITEMS::Items::d2lua_ov_6098, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMTYPE_IsQuiver", ::D2Common::ITEMS::Items::d2lua_ov_6099, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMTYPE_IsAutostack", ::D2Common::ITEMS::Items::d2lua_ov_6100, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwWClass", ::D2Common::ITEMS::Items::d2lua_ov_6101, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_dw2HandedWClass", ::D2Common::ITEMS::Items::d2lua_ov_6102, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_szCode", ::D2Common::ITEMS::Items::d2lua_ov_6103, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwAlternateGfxIfExists", ::D2Common::ITEMS::Items::d2lua_ov_6104, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bComponent", ::D2Common::ITEMS::Items::d2lua_ov_6105, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_nWidthAndHeight", ::D2Common::ITEMS::Items::d2lua_ov_6106, "vwpppn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetType", ::D2Common::ITEMS::Items::d2lua_ov_6107, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_nLevel", ::D2Common::ITEMS::Items::d2lua_ov_6108, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMFLAG_CheckFlag", ::D2Common::ITEMS::Items::d2lua_ov_6109, "nnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetServerSideFlag", ::D2Common::ITEMS::Items::d2lua_ov_6110, "vpnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.IITEM_GetItemsTxt_dwNormCode", ::D2Common::ITEMS::Items::d2lua_ov_6111, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_AccumulateAffixLevelRequirement", ::D2Common::ITEMS::Items::d2lua_ov_6112, "nnpw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_ItemTypes_CheckIfTypeIsThrowable", ::D2Common::ITEMS::Items::d2lua_ov_6113, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_wMissileType", ::D2Common::ITEMS::Items::d2lua_ov_6114, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_nRangeAdder", ::D2Common::ITEMS::Items::d2lua_ov_6115, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_ConfirmWClass", ::D2Common::ITEMS::Items::d2lua_ov_6116, "nnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.HasWeaponClass", ::D2Common::ITEMS::Items::d2lua_ov_6117, "nwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_Getb2Handed", ::D2Common::ITEMS::Items::d2lua_ov_6118, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.IsTwoHanded", ::D2Common::ITEMS::Items::d2lua_ov_6119, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.IsStackable", ::D2Common::ITEMS::Items::d2lua_ov_6120, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckIfBothItemsAreSameTypeOfPotions", ::D2Common::ITEMS::Items::d2lua_ov_6121, "nww");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.INVENTORY_CheckIfItemCanBeAutoBelted", ::D2Common::ITEMS::Items::d2lua_ov_6122, "npw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.IsUseable", ::D2Common::ITEMS::Items::d2lua_ov_6123, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.IsUnique", ::D2Common::ITEMS::Items::d2lua_ov_6124, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.IsQuestItem", ::D2Common::ITEMS::Items::d2lua_ov_6125, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CalcChargedSkillPriceModifier", ::D2Common::ITEMS::Items::d2lua_ov_6126, "nwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_AddStatCostsToPrices", ::D2Common::ITEMS::Items::d2lua_ov_6127, "vwpppn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_AddInventoryValueToTotal", ::D2Common::ITEMS::Items::d2lua_ov_6128, "vpppw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CalculateGamblePrice", ::D2Common::ITEMS::Items::d2lua_ov_6129, "nnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetMaxStack", ::D2Common::ITEMS::Items::d2lua_ov_6130, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetMaxStack", ::D2Common::ITEMS::Items::d2lua_ov_6131, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetSpawnStack", ::D2Common::ITEMS::Items::d2lua_ov_6132, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwSpawnStack", ::D2Common::ITEMS::Items::d2lua_ov_6133, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetMinStack", ::D2Common::ITEMS::Items::d2lua_ov_6134, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwMinStack", ::D2Common::ITEMS::Items::d2lua_ov_6135, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x08", ::D2Common::ITEMS::Items::d2lua_ov_6136, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bDurWarning", ::D2Common::ITEMS::Items::d2lua_ov_6137, "bw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bQntWarning", ::D2Common::ITEMS::Items::d2lua_ov_6138, "bw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_wStrBonus", ::D2Common::ITEMS::Items::d2lua_ov_6139, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_wDexBonus", ::D2Common::ITEMS::Items::d2lua_ov_6140, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetHavInv", ::D2Common::ITEMS::Items::d2lua_ov_6141, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bHasInv", ::D2Common::ITEMS::Items::d2lua_ov_6142, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckIfItemHasDurability", ::D2Common::ITEMS::Items::d2lua_ov_6143, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetGemSockets", ::D2Common::ITEMS::Items::d2lua_ov_6144, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetSocketsCount", ::D2Common::ITEMS::Items::d2lua_ov_6145, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetGemApplyType", ::D2Common::ITEMS::Items::d2lua_ov_6146, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bGemApplyType", ::D2Common::ITEMS::Items::d2lua_ov_6147, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_ItemTypes_CheckEquivalence", ::D2Common::ITEMS::Items::d2lua_ov_6148, "nnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CheckItemTypeEquivalence", ::D2Common::ITEMS::Items::d2lua_ov_6149, "nnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_IsA", ::D2Common::ITEMS::Items::d2lua_ov_6150, "nwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x01", ::D2Common::ITEMS::Items::d2lua_ov_6151, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x02", ::D2Common::ITEMS::Items::d2lua_ov_6152, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x04", ::D2Common::ITEMS::Items::d2lua_ov_6153, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_IsNotQuestOrHammerType", ::D2Common::ITEMS::Items::d2lua_ov_6154, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_nFileIndex", ::D2Common::ITEMS::Items::d2lua_ov_6155, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_nFileIndex", ::D2Common::ITEMS::Items::d2lua_ov_6156, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_0x1Cand0x20", ::D2Common::ITEMS::Items::d2lua_ov_6157, "vwpp");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_0x1Cand0x20", ::D2Common::ITEMS::Items::d2lua_ov_6158, "vwnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_nPlayerGUID", ::D2Common::ITEMS::Items::d2lua_ov_6159, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_nPlayerGUID", ::D2Common::ITEMS::Items::d2lua_ov_6160, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_CheckIfHasClass", ::D2Common::ITEMS::Items::d2lua_ov_6161, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetWeaponAnimClass", ::D2Common::ITEMS::Items::d2lua_ov_6162, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_CheckTransmogrify", ::D2Common::ITEMS::Items::d2lua_ov_6163, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckItemsTxt_bTransmogrify", ::D2Common::ITEMS::Items::d2lua_ov_6164, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckItemData_ItemQualityIsMagicOrBetter", ::D2Common::ITEMS::Items::d2lua_ov_6165, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckItemData_eD2ItemFlag_Monster", ::D2Common::ITEMS::Items::d2lua_ov_6166, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bHitClass", ::D2Common::ITEMS::Items::d2lua_ov_6167, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.BARBARIAN_CheckItemData_b1or2Handed_isTrue", ::D2Common::ITEMS::Items::d2lua_ov_6168, "nww");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_ValidateItemQualityCode", ::D2Common::ITEMS::Items::d2lua_ov_6169, "nnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_HasSocketedItems", ::D2Common::ITEMS::Items::d2lua_ov_6170, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_GetCompactSaveFlag", ::D2Common::ITEMS::Items::d2lua_ov_6171, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.QualityCanHaveSockets", ::D2Common::ITEMS::Items::d2lua_ov_6172, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_ValidateItemQuantity", ::D2Common::ITEMS::Items::d2lua_ov_6173, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ReturnFalse", ::D2Common::ITEMS::Items::d2lua_ov_6174, "nww");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_GetEquippedSetItemsMask", ::D2Common::ITEMS::Items::d2lua_ov_6175, "nwwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetSetItemsLine", ::D2Common::ITEMS::Items::d2lua_ov_6176, "pw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckIfItemIsNotBrokenAndNotDisabled", ::D2Common::ITEMS::Items::d2lua_ov_6177, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.PLAYER_GetUnidentifiedItemsCount", ::D2Common::ITEMS::Items::d2lua_ov_6178, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_GetBonusLifeBasedOnClass", ::D2Common::ITEMS::Items::d2lua_ov_6179, "nwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_GetBonusManaBasedOnClass", ::D2Common::ITEMS::Items::d2lua_ov_6180, "nwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_wItemVersion", ::D2Common::ITEMS::Items::d2lua_ov_6181, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_wItemVersion", ::D2Common::ITEMS::Items::d2lua_ov_6182, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CalcWeaponAttackSpeed", ::D2Common::ITEMS::Items::d2lua_ov_6183, "nww");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CheckChargedSkillFullyCharged", ::D2Common::ITEMS::Items::d2lua_ov_6184, "nwp");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_eD2ItemFlag_IsEthereal", ::D2Common::ITEMS::Items::d2lua_ov_6185, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CountContainerItems", ::D2Common::ITEMS::Items::d2lua_ov_6186, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_DeserializeItemHeader", ::D2Common::ITEMS::Items::d2lua_ov_6187, "nnnwp");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_DeserializeSingleStat", ::D2Common::ITEMS::Items::d2lua_ov_6188, "vpppnnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ReadInfoFromStreamVersioned", ::D2Common::ITEMS::Items::d2lua_ov_6189, "npnnpn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_WriteClampedValueToBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_6190, "vnnp");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.SerializeSimpleItem", ::D2Common::ITEMS::Items::d2lua_ov_6191, "vwpp");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtSetItems_setIndex", ::D2Common::ITEMS::Items::d2lua_ov_6192, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_wType", ::D2Common::ITEMS::Items::d2lua_ov_6193, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_SumSocketedItemStats", ::D2Common::ITEMS::Items::d2lua_ov_6194, "vnpw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CheckIfUpgradeable", ::D2Common::ITEMS::Items::d2lua_ov_6195, "nn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_ValidateAndGetClass", ::D2Common::ITEMS::Items::d2lua_ov_6196, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CalcRequiredLevel", ::D2Common::ITEMS::Items::d2lua_ov_6197, "nww");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetRequiredLevel", ::D2Common::ITEMS::Items::d2lua_ov_6198, "nww");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_throwable", ::D2Common::ITEMS::Items::d2lua_ov_6199, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_beltable", ::D2Common::ITEMS::Items::d2lua_ov_6200, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetSpellIcon", ::D2Common::ITEMS::Items::d2lua_ov_6201, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_staffmods", ::D2Common::ITEMS::Items::d2lua_ov_6202, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetMaxSockCount", ::D2Common::ITEMS::Items::d2lua_ov_6203, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_RollSocketCount", ::D2Common::ITEMS::Items::d2lua_ov_6204, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetSocketCount", ::D2Common::ITEMS::Items::d2lua_ov_6205, "vwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_IsSocketable", ::D2Common::ITEMS::Items::d2lua_ov_6206, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.CalculateRunewordByItem", ::D2Common::ITEMS::Items::d2lua_ov_6207, "pw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_ItemTypes_CheckClass", ::D2Common::ITEMS::Items::d2lua_ov_6208, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_ItemTypes_GetClass", ::D2Common::ITEMS::Items::d2lua_ov_6209, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetItemColor", ::D2Common::ITEMS::Items::d2lua_ov_6210, "pwwpn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.IsValidImbumeItem", ::D2Common::ITEMS::Items::d2lua_ov_6211, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckIfItemCanBeNamed", ::D2Common::ITEMS::Items::d2lua_ov_6212, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckIfItemCanHaveSockets", ::D2Common::ITEMS::Items::d2lua_ov_6213, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_AreStackablesEqual", ::D2Common::ITEMS::Items::d2lua_ov_6214, "nww");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_ResolvePercentStatToBaseValue", ::D2Common::ITEMS::Items::d2lua_ov_6215, "vnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_DeserializeFromBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_6216, "nwpnnpn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ExtractItemDetails", ::D2Common::ITEMS::Items::d2lua_ov_6217, "vpnnp");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_LoadFromSaveData", ::D2Common::ITEMS::Items::d2lua_ov_6218, "nwpnnpnp");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_IsReplenishable", ::D2Common::ITEMS::Items::d2lua_ov_6219, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CanBeRepaired", ::D2Common::ITEMS::Items::d2lua_ov_6220, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_shoots", ::D2Common::ITEMS::Items::d2lua_ov_6221, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_quiver", ::D2Common::ITEMS::Items::d2lua_ov_6222, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_autostack", ::D2Common::ITEMS::Items::d2lua_ov_6223, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_reload", ::D2Common::ITEMS::Items::d2lua_ov_6224, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_reequip", ::D2Common::ITEMS::Items::d2lua_ov_6225, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_storepage", ::D2Common::ITEMS::Items::d2lua_ov_6226, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_varinvgfx", ::D2Common::ITEMS::Items::d2lua_ov_6227, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_invgfx", ::D2Common::ITEMS::Items::d2lua_ov_6228, "pwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_rare", ::D2Common::ITEMS::Items::d2lua_ov_6229, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_magic", ::D2Common::ITEMS::Items::d2lua_ov_6230, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_normal", ::D2Common::ITEMS::Items::d2lua_ov_6231, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2", ::D2Common::ITEMS::Items::d2lua_ov_6232, "vwpp");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckEquipRequirements", ::D2Common::ITEMS::Items::d2lua_ov_6233, "nwwnppp");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CheckBodyLocationFit", ::D2Common::ITEMS::Items::d2lua_ov_6234, "nwn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CalcStaffModsPriceModifier", ::D2Common::ITEMS::Items::d2lua_ov_6235, "vwpppn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CalcTransactionCost", ::D2Common::ITEMS::Items::d2lua_ov_6236, "nwwnpnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.CalculateTransactionCost_Thunk", ::D2Common::ITEMS::Items::d2lua_ov_6237, "nwwnpnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_GetRequiredBodyType", ::D2Common::ITEMS::Items::d2lua_ov_6238, "nw");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CalculateRepairAllCost", ::D2Common::ITEMS::Items::d2lua_ov_6239, "npwnnpp");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_IsActiveCharm", ::D2Common::ITEMS::Items::d2lua_ov_6240, "nww");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.SerializeComplexItem", ::D2Common::ITEMS::Items::d2lua_ov_6241, "vwppn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.SerializeItemToBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_6242, "vwppnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.SerializeItem", ::D2Common::ITEMS::Items::d2lua_ov_6243, "nwpnpnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ReturnFalse_Unref_00648390", ::D2Common::ITEMS::Items::d2lua_ov_6244, "nww");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ReturnFalse_Unref_00654e70", ::D2Common::ITEMS::Items::d2lua_ov_6245, "nww");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ReturnFalse_Unref_0066a230", ::D2Common::ITEMS::Items::d2lua_ov_6246, "nww");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ReturnFalse_Unref_0066a240", ::D2Common::ITEMS::Items::d2lua_ov_6247, "nww");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ItemTypes_GetLine", ::D2Common::ITEMS::Items::d2lua_ov_6079, "pn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMMODS_EvaluateItemFormula", ::D2Common::ITEMS::Items::d2lua_ov_6080, "nwwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.STRUCT_CreateDataItem", ::D2Common::ITEMS::Items::d2lua_ov_6081, "vpw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMDATA_Free", ::D2Common::ITEMS::Items::d2lua_ov_6082, "vpw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetBodyLocation", ::D2Common::ITEMS::Items::d2lua_ov_6083, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetBodyLoc", ::D2Common::ITEMS::Items::d2lua_ov_6084, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetItemSeed", ::D2Common::ITEMS::Items::d2lua_ov_6085, "pw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ResetItemSeed", ::D2Common::ITEMS::Items::d2lua_ov_6086, "vw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetModSeed", ::D2Common::ITEMS::Items::d2lua_ov_6087, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetModSeed", ::D2Common::ITEMS::Items::d2lua_ov_6088, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetItemQuality", ::D2Common::ITEMS::Items::d2lua_ov_6089, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetItemQuality", ::D2Common::ITEMS::Items::d2lua_ov_6090, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetMagicPrefix", ::D2Common::ITEMS::Items::d2lua_ov_6091, "nwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetMagixPrefix", ::D2Common::ITEMS::Items::d2lua_ov_6092, "vwnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetAutoMagic", ::D2Common::ITEMS::Items::d2lua_ov_6093, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetAutoMagic", ::D2Common::ITEMS::Items::d2lua_ov_6094, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetMagicSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6095, "nwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetMagicSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6096, "vwnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetRarePrefix", ::D2Common::ITEMS::Items::d2lua_ov_6097, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetRarePrefix", ::D2Common::ITEMS::Items::d2lua_ov_6098, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetRareSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6099, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.SetRareSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6100, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.CheckItemFlag", ::D2Common::ITEMS::Items::d2lua_ov_6101, "nwnnp");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_EditItemData_eItemFlag", ::D2Common::ITEMS::Items::d2lua_ov_6102, "vwnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_eD2ItemFlag", ::D2Common::ITEMS::Items::d2lua_ov_6103, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckItemData_eD2ItemCmd", ::D2Common::ITEMS::Items::d2lua_ov_6104, "nwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_EditItemData_eD2ItemCmd", ::D2Common::ITEMS::Items::d2lua_ov_6105, "vwnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_eD2ItemCmd", ::D2Common::ITEMS::Items::d2lua_ov_6106, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_nItemLevel", ::D2Common::ITEMS::Items::d2lua_ov_6107, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_nItemLevel", ::D2Common::ITEMS::Items::d2lua_ov_6108, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetContainingInventoryPage", ::D2Common::ITEMS::Items::d2lua_ov_6109, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_ePage", ::D2Common::ITEMS::Items::d2lua_ov_6110, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_eExchangePage", ::D2Common::ITEMS::Items::d2lua_ov_6111, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_eExchangePage", ::D2Common::ITEMS::Items::d2lua_ov_6112, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_ePreviousPage", ::D2Common::ITEMS::Items::d2lua_ov_6113, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_ePreviousPage", ::D2Common::ITEMS::Items::d2lua_ov_6114, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_szPlayerName", ::D2Common::ITEMS::Items::d2lua_ov_6115, "pw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_SetPlayerName", ::D2Common::ITEMS::Items::d2lua_ov_6116, "vwp");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_nEarLevel", ::D2Common::ITEMS::Items::d2lua_ov_6117, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_nEarLevel", ::D2Common::ITEMS::Items::d2lua_ov_6118, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_bVariant", ::D2Common::ITEMS::Items::d2lua_ov_6119, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_bVariant", ::D2Common::ITEMS::Items::d2lua_ov_6120, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_GetAmmoTypeFromItemType", ::D2Common::ITEMS::Items::d2lua_ov_6121, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMTYPE_IsQuiver", ::D2Common::ITEMS::Items::d2lua_ov_6122, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMTYPE_IsAutostack", ::D2Common::ITEMS::Items::d2lua_ov_6123, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwWClass", ::D2Common::ITEMS::Items::d2lua_ov_6124, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_dw2HandedWClass", ::D2Common::ITEMS::Items::d2lua_ov_6125, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_szCode", ::D2Common::ITEMS::Items::d2lua_ov_6126, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwAlternateGfxIfExists", ::D2Common::ITEMS::Items::d2lua_ov_6127, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bComponent", ::D2Common::ITEMS::Items::d2lua_ov_6128, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_nWidthAndHeight", ::D2Common::ITEMS::Items::d2lua_ov_6129, "vwpppn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetType", ::D2Common::ITEMS::Items::d2lua_ov_6130, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_nLevel", ::D2Common::ITEMS::Items::d2lua_ov_6131, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMFLAG_CheckFlag", ::D2Common::ITEMS::Items::d2lua_ov_6132, "nnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetServerSideFlag", ::D2Common::ITEMS::Items::d2lua_ov_6133, "vpnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.IITEM_GetItemsTxt_dwNormCode", ::D2Common::ITEMS::Items::d2lua_ov_6134, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_AccumulateAffixLevelRequirement", ::D2Common::ITEMS::Items::d2lua_ov_6135, "nnpw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_ItemTypes_CheckIfTypeIsThrowable", ::D2Common::ITEMS::Items::d2lua_ov_6136, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_wMissileType", ::D2Common::ITEMS::Items::d2lua_ov_6137, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_nRangeAdder", ::D2Common::ITEMS::Items::d2lua_ov_6138, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_ConfirmWClass", ::D2Common::ITEMS::Items::d2lua_ov_6139, "nnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.HasWeaponClass", ::D2Common::ITEMS::Items::d2lua_ov_6140, "nwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_Getb2Handed", ::D2Common::ITEMS::Items::d2lua_ov_6141, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.IsTwoHanded", ::D2Common::ITEMS::Items::d2lua_ov_6142, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.IsStackable", ::D2Common::ITEMS::Items::d2lua_ov_6143, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckIfBothItemsAreSameTypeOfPotions", ::D2Common::ITEMS::Items::d2lua_ov_6144, "nww");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.INVENTORY_CheckIfItemCanBeAutoBelted", ::D2Common::ITEMS::Items::d2lua_ov_6145, "npw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.IsUseable", ::D2Common::ITEMS::Items::d2lua_ov_6146, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.IsUnique", ::D2Common::ITEMS::Items::d2lua_ov_6147, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.IsQuestItem", ::D2Common::ITEMS::Items::d2lua_ov_6148, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CalcChargedSkillPriceModifier", ::D2Common::ITEMS::Items::d2lua_ov_6149, "nwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_AddStatCostsToPrices", ::D2Common::ITEMS::Items::d2lua_ov_6150, "vwpppn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_AddInventoryValueToTotal", ::D2Common::ITEMS::Items::d2lua_ov_6151, "vpppw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CalculateGamblePrice", ::D2Common::ITEMS::Items::d2lua_ov_6152, "nnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetMaxStack", ::D2Common::ITEMS::Items::d2lua_ov_6153, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetMaxStack", ::D2Common::ITEMS::Items::d2lua_ov_6154, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetSpawnStack", ::D2Common::ITEMS::Items::d2lua_ov_6155, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwSpawnStack", ::D2Common::ITEMS::Items::d2lua_ov_6156, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetMinStack", ::D2Common::ITEMS::Items::d2lua_ov_6157, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwMinStack", ::D2Common::ITEMS::Items::d2lua_ov_6158, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x08", ::D2Common::ITEMS::Items::d2lua_ov_6159, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bDurWarning", ::D2Common::ITEMS::Items::d2lua_ov_6160, "bw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bQntWarning", ::D2Common::ITEMS::Items::d2lua_ov_6161, "bw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_wStrBonus", ::D2Common::ITEMS::Items::d2lua_ov_6162, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_wDexBonus", ::D2Common::ITEMS::Items::d2lua_ov_6163, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetHavInv", ::D2Common::ITEMS::Items::d2lua_ov_6164, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bHasInv", ::D2Common::ITEMS::Items::d2lua_ov_6165, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckIfItemHasDurability", ::D2Common::ITEMS::Items::d2lua_ov_6166, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetGemSockets", ::D2Common::ITEMS::Items::d2lua_ov_6167, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetSocketsCount", ::D2Common::ITEMS::Items::d2lua_ov_6168, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetGemApplyType", ::D2Common::ITEMS::Items::d2lua_ov_6169, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bGemApplyType", ::D2Common::ITEMS::Items::d2lua_ov_6170, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_ItemTypes_CheckEquivalence", ::D2Common::ITEMS::Items::d2lua_ov_6171, "nnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CheckItemTypeEquivalence", ::D2Common::ITEMS::Items::d2lua_ov_6172, "nnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_IsA", ::D2Common::ITEMS::Items::d2lua_ov_6173, "nwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x01", ::D2Common::ITEMS::Items::d2lua_ov_6174, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x02", ::D2Common::ITEMS::Items::d2lua_ov_6175, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x04", ::D2Common::ITEMS::Items::d2lua_ov_6176, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_IsNotQuestOrHammerType", ::D2Common::ITEMS::Items::d2lua_ov_6177, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_nFileIndex", ::D2Common::ITEMS::Items::d2lua_ov_6178, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_nFileIndex", ::D2Common::ITEMS::Items::d2lua_ov_6179, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_0x1Cand0x20", ::D2Common::ITEMS::Items::d2lua_ov_6180, "vwpp");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_0x1Cand0x20", ::D2Common::ITEMS::Items::d2lua_ov_6181, "vwnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_nPlayerGUID", ::D2Common::ITEMS::Items::d2lua_ov_6182, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_nPlayerGUID", ::D2Common::ITEMS::Items::d2lua_ov_6183, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_CheckIfHasClass", ::D2Common::ITEMS::Items::d2lua_ov_6184, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetWeaponAnimClass", ::D2Common::ITEMS::Items::d2lua_ov_6185, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_Items_CheckTransmogrify", ::D2Common::ITEMS::Items::d2lua_ov_6186, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckItemsTxt_bTransmogrify", ::D2Common::ITEMS::Items::d2lua_ov_6187, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckItemData_ItemQualityIsMagicOrBetter", ::D2Common::ITEMS::Items::d2lua_ov_6188, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckItemData_eD2ItemFlag_Monster", ::D2Common::ITEMS::Items::d2lua_ov_6189, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemsTxt_bHitClass", ::D2Common::ITEMS::Items::d2lua_ov_6190, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.BARBARIAN_CheckItemData_b1or2Handed_isTrue", ::D2Common::ITEMS::Items::d2lua_ov_6191, "nww");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_ValidateItemQualityCode", ::D2Common::ITEMS::Items::d2lua_ov_6192, "nnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_HasSocketedItems", ::D2Common::ITEMS::Items::d2lua_ov_6193, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_GetCompactSaveFlag", ::D2Common::ITEMS::Items::d2lua_ov_6194, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.QualityCanHaveSockets", ::D2Common::ITEMS::Items::d2lua_ov_6195, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_ValidateItemQuantity", ::D2Common::ITEMS::Items::d2lua_ov_6196, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ReturnFalse", ::D2Common::ITEMS::Items::d2lua_ov_6197, "nww");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_GetEquippedSetItemsMask", ::D2Common::ITEMS::Items::d2lua_ov_6198, "nwwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetSetItemsLine", ::D2Common::ITEMS::Items::d2lua_ov_6199, "pw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckIfItemIsNotBrokenAndNotDisabled", ::D2Common::ITEMS::Items::d2lua_ov_6200, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.PLAYER_GetUnidentifiedItemsCount", ::D2Common::ITEMS::Items::d2lua_ov_6201, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_GetBonusLifeBasedOnClass", ::D2Common::ITEMS::Items::d2lua_ov_6202, "nwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_GetBonusManaBasedOnClass", ::D2Common::ITEMS::Items::d2lua_ov_6203, "nwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_wItemVersion", ::D2Common::ITEMS::Items::d2lua_ov_6204, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetItemData_wItemVersion", ::D2Common::ITEMS::Items::d2lua_ov_6205, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CalcWeaponAttackSpeed", ::D2Common::ITEMS::Items::d2lua_ov_6206, "nww");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CheckChargedSkillFullyCharged", ::D2Common::ITEMS::Items::d2lua_ov_6207, "nwp");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_eD2ItemFlag_IsEthereal", ::D2Common::ITEMS::Items::d2lua_ov_6208, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CountContainerItems", ::D2Common::ITEMS::Items::d2lua_ov_6209, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_DeserializeItemHeader", ::D2Common::ITEMS::Items::d2lua_ov_6210, "nnnwp");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_DeserializeSingleStat", ::D2Common::ITEMS::Items::d2lua_ov_6211, "vpppnnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ReadInfoFromStreamVersioned", ::D2Common::ITEMS::Items::d2lua_ov_6212, "npnnpn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_WriteClampedValueToBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_6213, "vnnp");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.SerializeSimpleItem", ::D2Common::ITEMS::Items::d2lua_ov_6214, "vwpp");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtSetItems_setIndex", ::D2Common::ITEMS::Items::d2lua_ov_6215, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_wType", ::D2Common::ITEMS::Items::d2lua_ov_6216, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_SumSocketedItemStats", ::D2Common::ITEMS::Items::d2lua_ov_6217, "vnpw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CheckIfUpgradeable", ::D2Common::ITEMS::Items::d2lua_ov_6218, "nn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_ValidateAndGetClass", ::D2Common::ITEMS::Items::d2lua_ov_6219, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CalcRequiredLevel", ::D2Common::ITEMS::Items::d2lua_ov_6220, "nww");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetRequiredLevel", ::D2Common::ITEMS::Items::d2lua_ov_6221, "nww");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_throwable", ::D2Common::ITEMS::Items::d2lua_ov_6222, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_beltable", ::D2Common::ITEMS::Items::d2lua_ov_6223, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetSpellIcon", ::D2Common::ITEMS::Items::d2lua_ov_6224, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_staffmods", ::D2Common::ITEMS::Items::d2lua_ov_6225, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetMaxSockCount", ::D2Common::ITEMS::Items::d2lua_ov_6226, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_RollSocketCount", ::D2Common::ITEMS::Items::d2lua_ov_6227, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_SetSocketCount", ::D2Common::ITEMS::Items::d2lua_ov_6228, "vwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_IsSocketable", ::D2Common::ITEMS::Items::d2lua_ov_6229, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.CalculateRunewordByItem", ::D2Common::ITEMS::Items::d2lua_ov_6230, "pw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_ItemTypes_CheckClass", ::D2Common::ITEMS::Items::d2lua_ov_6231, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.TXT_ItemTypes_GetClass", ::D2Common::ITEMS::Items::d2lua_ov_6232, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.GetItemColor", ::D2Common::ITEMS::Items::d2lua_ov_6233, "pwwpn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.IsValidImbumeItem", ::D2Common::ITEMS::Items::d2lua_ov_6234, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckIfItemCanBeNamed", ::D2Common::ITEMS::Items::d2lua_ov_6235, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckIfItemCanHaveSockets", ::D2Common::ITEMS::Items::d2lua_ov_6236, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_AreStackablesEqual", ::D2Common::ITEMS::Items::d2lua_ov_6237, "nww");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_ResolvePercentStatToBaseValue", ::D2Common::ITEMS::Items::d2lua_ov_6238, "vnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_DeserializeFromBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_6239, "nwpnnpn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ExtractItemDetails", ::D2Common::ITEMS::Items::d2lua_ov_6240, "vpnnp");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_LoadFromSaveData", ::D2Common::ITEMS::Items::d2lua_ov_6241, "nwpnnpnp");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_IsReplenishable", ::D2Common::ITEMS::Items::d2lua_ov_6242, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CanBeRepaired", ::D2Common::ITEMS::Items::d2lua_ov_6243, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_shoots", ::D2Common::ITEMS::Items::d2lua_ov_6244, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_quiver", ::D2Common::ITEMS::Items::d2lua_ov_6245, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_autostack", ::D2Common::ITEMS::Items::d2lua_ov_6246, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_reload", ::D2Common::ITEMS::Items::d2lua_ov_6247, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_reequip", ::D2Common::ITEMS::Items::d2lua_ov_6248, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_storepage", ::D2Common::ITEMS::Items::d2lua_ov_6249, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_varinvgfx", ::D2Common::ITEMS::Items::d2lua_ov_6250, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_invgfx", ::D2Common::ITEMS::Items::d2lua_ov_6251, "pwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_rare", ::D2Common::ITEMS::Items::d2lua_ov_6252, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_magic", ::D2Common::ITEMS::Items::d2lua_ov_6253, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_normal", ::D2Common::ITEMS::Items::d2lua_ov_6254, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2", ::D2Common::ITEMS::Items::d2lua_ov_6255, "vwpp");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_CheckEquipRequirements", ::D2Common::ITEMS::Items::d2lua_ov_6256, "nwwnppp");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CheckBodyLocationFit", ::D2Common::ITEMS::Items::d2lua_ov_6257, "nwn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CalcStaffModsPriceModifier", ::D2Common::ITEMS::Items::d2lua_ov_6258, "vwpppn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CalcTransactionCost", ::D2Common::ITEMS::Items::d2lua_ov_6259, "nwwnpnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.CalculateTransactionCost_Thunk", ::D2Common::ITEMS::Items::d2lua_ov_6260, "nwwnpnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_GetRequiredBodyType", ::D2Common::ITEMS::Items::d2lua_ov_6261, "nw");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CalculateRepairAllCost", ::D2Common::ITEMS::Items::d2lua_ov_6262, "npwnnpp");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_IsActiveCharm", ::D2Common::ITEMS::Items::d2lua_ov_6263, "nww");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.SerializeComplexItem", ::D2Common::ITEMS::Items::d2lua_ov_6264, "vwppn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.SerializeItemToBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_6265, "vwppnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.SerializeItem", ::D2Common::ITEMS::Items::d2lua_ov_6266, "nwpnpnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ReturnFalse_Unref_00648390", ::D2Common::ITEMS::Items::d2lua_ov_6267, "nww");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ReturnFalse_Unref_00654e70", ::D2Common::ITEMS::Items::d2lua_ov_6268, "nww");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ReturnFalse_Unref_0066a230", ::D2Common::ITEMS::Items::d2lua_ov_6269, "nww");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ReturnFalse_Unref_0066a240", ::D2Common::ITEMS::Items::d2lua_ov_6270, "nww");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(6056, "D2Common.ITEMS.Items.ItemTypes_GetLine", ::D2Common::ITEMS::Items::d2lua_ov_6056, 6, "pn", "D2ItemTypesTxt"),
-    D2LUA_OV(6057, "D2Common.ITEMS.Items.ITEMMODS_EvaluateItemFormula", ::D2Common::ITEMS::Items::d2lua_ov_6057, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6058, "D2Common.ITEMS.Items.STRUCT_CreateDataItem", ::D2Common::ITEMS::Items::d2lua_ov_6058, 6, "vpw", "D2PoolManagerStrc|D2UnitStrc"),
-    D2LUA_OV(6059, "D2Common.ITEMS.Items.ITEMDATA_Free", ::D2Common::ITEMS::Items::d2lua_ov_6059, 6, "vpw", "D2PoolManagerStrc|D2UnitStrc"),
-    D2LUA_OV(6060, "D2Common.ITEMS.Items.GetBodyLocation", ::D2Common::ITEMS::Items::d2lua_ov_6060, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6061, "D2Common.ITEMS.Items.SetBodyLoc", ::D2Common::ITEMS::Items::d2lua_ov_6061, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6062, "D2Common.ITEMS.Items.GetItemSeed", ::D2Common::ITEMS::Items::d2lua_ov_6062, 6, "pw", "D2SeedStrc|D2UnitStrc"),
-    D2LUA_OV(6063, "D2Common.ITEMS.Items.ResetItemSeed", ::D2Common::ITEMS::Items::d2lua_ov_6063, 6, "vw", "D2UnitStrc"),
-    D2LUA_OV(6064, "D2Common.ITEMS.Items.GetModSeed", ::D2Common::ITEMS::Items::d2lua_ov_6064, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6065, "D2Common.ITEMS.Items.SetModSeed", ::D2Common::ITEMS::Items::d2lua_ov_6065, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6066, "D2Common.ITEMS.Items.GetItemQuality", ::D2Common::ITEMS::Items::d2lua_ov_6066, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6067, "D2Common.ITEMS.Items.SetItemQuality", ::D2Common::ITEMS::Items::d2lua_ov_6067, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6068, "D2Common.ITEMS.Items.GetMagicPrefix", ::D2Common::ITEMS::Items::d2lua_ov_6068, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6069, "D2Common.ITEMS.Items.SetMagixPrefix", ::D2Common::ITEMS::Items::d2lua_ov_6069, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(6070, "D2Common.ITEMS.Items.GetAutoMagic", ::D2Common::ITEMS::Items::d2lua_ov_6070, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6071, "D2Common.ITEMS.Items.SetAutoMagic", ::D2Common::ITEMS::Items::d2lua_ov_6071, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6072, "D2Common.ITEMS.Items.GetMagicSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6072, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6073, "D2Common.ITEMS.Items.SetMagicSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6073, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(6074, "D2Common.ITEMS.Items.GetRarePrefix", ::D2Common::ITEMS::Items::d2lua_ov_6074, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6075, "D2Common.ITEMS.Items.SetRarePrefix", ::D2Common::ITEMS::Items::d2lua_ov_6075, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6076, "D2Common.ITEMS.Items.GetRareSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6076, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6077, "D2Common.ITEMS.Items.SetRareSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6077, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6078, "D2Common.ITEMS.Items.CheckItemFlag", ::D2Common::ITEMS::Items::d2lua_ov_6078, 6, "nwnnp", "D2UnitStrc|char"),
-    D2LUA_OV(6079, "D2Common.ITEMS.Items.ITEM_EditItemData_eItemFlag", ::D2Common::ITEMS::Items::d2lua_ov_6079, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(6080, "D2Common.ITEMS.Items.ITEM_GetItemData_eD2ItemFlag", ::D2Common::ITEMS::Items::d2lua_ov_6080, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6081, "D2Common.ITEMS.Items.ITEM_CheckItemData_eD2ItemCmd", ::D2Common::ITEMS::Items::d2lua_ov_6081, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6082, "D2Common.ITEMS.Items.ITEM_EditItemData_eD2ItemCmd", ::D2Common::ITEMS::Items::d2lua_ov_6082, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(6083, "D2Common.ITEMS.Items.ITEM_GetItemData_eD2ItemCmd", ::D2Common::ITEMS::Items::d2lua_ov_6083, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6084, "D2Common.ITEMS.Items.ITEM_GetItemData_nItemLevel", ::D2Common::ITEMS::Items::d2lua_ov_6084, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6085, "D2Common.ITEMS.Items.ITEM_SetItemData_nItemLevel", ::D2Common::ITEMS::Items::d2lua_ov_6085, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6086, "D2Common.ITEMS.Items.ITEM_GetContainingInventoryPage", ::D2Common::ITEMS::Items::d2lua_ov_6086, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6087, "D2Common.ITEMS.Items.ITEM_SetItemData_ePage", ::D2Common::ITEMS::Items::d2lua_ov_6087, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6088, "D2Common.ITEMS.Items.ITEM_GetItemData_eExchangePage", ::D2Common::ITEMS::Items::d2lua_ov_6088, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6089, "D2Common.ITEMS.Items.ITEM_SetItemData_eExchangePage", ::D2Common::ITEMS::Items::d2lua_ov_6089, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6090, "D2Common.ITEMS.Items.ITEM_GetItemData_ePreviousPage", ::D2Common::ITEMS::Items::d2lua_ov_6090, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6091, "D2Common.ITEMS.Items.ITEM_SetItemData_ePreviousPage", ::D2Common::ITEMS::Items::d2lua_ov_6091, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6092, "D2Common.ITEMS.Items.ITEM_GetItemData_szPlayerName", ::D2Common::ITEMS::Items::d2lua_ov_6092, 6, "pw", "char|D2UnitStrc"),
-    D2LUA_OV(6093, "D2Common.ITEMS.Items.ITEMS_SetPlayerName", ::D2Common::ITEMS::Items::d2lua_ov_6093, 6, "vwp", "D2UnitStrc|char"),
-    D2LUA_OV(6094, "D2Common.ITEMS.Items.ITEM_GetItemData_nEarLevel", ::D2Common::ITEMS::Items::d2lua_ov_6094, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6095, "D2Common.ITEMS.Items.ITEM_SetItemData_nEarLevel", ::D2Common::ITEMS::Items::d2lua_ov_6095, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6096, "D2Common.ITEMS.Items.ITEM_GetItemData_bVariant", ::D2Common::ITEMS::Items::d2lua_ov_6096, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6097, "D2Common.ITEMS.Items.ITEM_SetItemData_bVariant", ::D2Common::ITEMS::Items::d2lua_ov_6097, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6098, "D2Common.ITEMS.Items.ITEMS_GetAmmoTypeFromItemType", ::D2Common::ITEMS::Items::d2lua_ov_6098, 6, "nn", ""),
-    D2LUA_OV(6099, "D2Common.ITEMS.Items.ITEMTYPE_IsQuiver", ::D2Common::ITEMS::Items::d2lua_ov_6099, 6, "nn", ""),
-    D2LUA_OV(6100, "D2Common.ITEMS.Items.ITEMTYPE_IsAutostack", ::D2Common::ITEMS::Items::d2lua_ov_6100, 6, "nn", ""),
-    D2LUA_OV(6101, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwWClass", ::D2Common::ITEMS::Items::d2lua_ov_6101, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6102, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_dw2HandedWClass", ::D2Common::ITEMS::Items::d2lua_ov_6102, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6103, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_szCode", ::D2Common::ITEMS::Items::d2lua_ov_6103, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6104, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwAlternateGfxIfExists", ::D2Common::ITEMS::Items::d2lua_ov_6104, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6105, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bComponent", ::D2Common::ITEMS::Items::d2lua_ov_6105, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6106, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_nWidthAndHeight", ::D2Common::ITEMS::Items::d2lua_ov_6106, 6, "vwpppn", "D2UnitStrc|char|char|char"),
-    D2LUA_OV(6107, "D2Common.ITEMS.Items.TXT_Items_GetType", ::D2Common::ITEMS::Items::d2lua_ov_6107, 6, "nn", ""),
-    D2LUA_OV(6108, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_nLevel", ::D2Common::ITEMS::Items::d2lua_ov_6108, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6109, "D2Common.ITEMS.Items.ITEMFLAG_CheckFlag", ::D2Common::ITEMS::Items::d2lua_ov_6109, 6, "nnn", ""),
-    D2LUA_OV(6110, "D2Common.ITEMS.Items.ITEM_SetServerSideFlag", ::D2Common::ITEMS::Items::d2lua_ov_6110, 6, "vpnn", "uint32_t"),
-    D2LUA_OV(6111, "D2Common.ITEMS.Items.IITEM_GetItemsTxt_dwNormCode", ::D2Common::ITEMS::Items::d2lua_ov_6111, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6112, "D2Common.ITEMS.Items.ITEMS_AccumulateAffixLevelRequirement", ::D2Common::ITEMS::Items::d2lua_ov_6112, 6, "nnpw", "D2MagicAffixTxt|D2UnitStrc"),
-    D2LUA_OV(6113, "D2Common.ITEMS.Items.TXT_ItemTypes_CheckIfTypeIsThrowable", ::D2Common::ITEMS::Items::d2lua_ov_6113, 6, "nn", ""),
-    D2LUA_OV(6114, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_wMissileType", ::D2Common::ITEMS::Items::d2lua_ov_6114, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6115, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_nRangeAdder", ::D2Common::ITEMS::Items::d2lua_ov_6115, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6116, "D2Common.ITEMS.Items.TXT_Items_ConfirmWClass", ::D2Common::ITEMS::Items::d2lua_ov_6116, 6, "nnn", ""),
-    D2LUA_OV(6117, "D2Common.ITEMS.Items.HasWeaponClass", ::D2Common::ITEMS::Items::d2lua_ov_6117, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6118, "D2Common.ITEMS.Items.TXT_Items_Getb2Handed", ::D2Common::ITEMS::Items::d2lua_ov_6118, 6, "nn", ""),
-    D2LUA_OV(6119, "D2Common.ITEMS.Items.IsTwoHanded", ::D2Common::ITEMS::Items::d2lua_ov_6119, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6120, "D2Common.ITEMS.Items.IsStackable", ::D2Common::ITEMS::Items::d2lua_ov_6120, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6121, "D2Common.ITEMS.Items.ITEM_CheckIfBothItemsAreSameTypeOfPotions", ::D2Common::ITEMS::Items::d2lua_ov_6121, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6122, "D2Common.ITEMS.Items.INVENTORY_CheckIfItemCanBeAutoBelted", ::D2Common::ITEMS::Items::d2lua_ov_6122, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
-    D2LUA_OV(6123, "D2Common.ITEMS.Items.IsUseable", ::D2Common::ITEMS::Items::d2lua_ov_6123, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6124, "D2Common.ITEMS.Items.IsUnique", ::D2Common::ITEMS::Items::d2lua_ov_6124, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6125, "D2Common.ITEMS.Items.IsQuestItem", ::D2Common::ITEMS::Items::d2lua_ov_6125, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6126, "D2Common.ITEMS.Items.ITEMS_CalcChargedSkillPriceModifier", ::D2Common::ITEMS::Items::d2lua_ov_6126, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6127, "D2Common.ITEMS.Items.ITEM_AddStatCostsToPrices", ::D2Common::ITEMS::Items::d2lua_ov_6127, 6, "vwpppn", "D2UnitStrc|int|int|int"),
-    D2LUA_OV(6128, "D2Common.ITEMS.Items.ITEMS_AddInventoryValueToTotal", ::D2Common::ITEMS::Items::d2lua_ov_6128, 6, "vpppw", "int|int|int|D2UnitStrc"),
-    D2LUA_OV(6129, "D2Common.ITEMS.Items.ITEMS_CalculateGamblePrice", ::D2Common::ITEMS::Items::d2lua_ov_6129, 6, "nnw", "D2UnitStrc"),
-    D2LUA_OV(6130, "D2Common.ITEMS.Items.TXT_Items_GetMaxStack", ::D2Common::ITEMS::Items::d2lua_ov_6130, 6, "nn", ""),
-    D2LUA_OV(6131, "D2Common.ITEMS.Items.ITEM_GetMaxStack", ::D2Common::ITEMS::Items::d2lua_ov_6131, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6132, "D2Common.ITEMS.Items.TXT_Items_GetSpawnStack", ::D2Common::ITEMS::Items::d2lua_ov_6132, 6, "nn", ""),
-    D2LUA_OV(6133, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwSpawnStack", ::D2Common::ITEMS::Items::d2lua_ov_6133, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6134, "D2Common.ITEMS.Items.TXT_Items_GetMinStack", ::D2Common::ITEMS::Items::d2lua_ov_6134, 6, "nn", ""),
-    D2LUA_OV(6135, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwMinStack", ::D2Common::ITEMS::Items::d2lua_ov_6135, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6136, "D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x08", ::D2Common::ITEMS::Items::d2lua_ov_6136, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6137, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bDurWarning", ::D2Common::ITEMS::Items::d2lua_ov_6137, 6, "bw", "D2UnitStrc"),
-    D2LUA_OV(6138, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bQntWarning", ::D2Common::ITEMS::Items::d2lua_ov_6138, 6, "bw", "D2UnitStrc"),
-    D2LUA_OV(6139, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_wStrBonus", ::D2Common::ITEMS::Items::d2lua_ov_6139, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6140, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_wDexBonus", ::D2Common::ITEMS::Items::d2lua_ov_6140, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6141, "D2Common.ITEMS.Items.TXT_Items_GetHavInv", ::D2Common::ITEMS::Items::d2lua_ov_6141, 6, "nn", ""),
-    D2LUA_OV(6142, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bHasInv", ::D2Common::ITEMS::Items::d2lua_ov_6142, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6143, "D2Common.ITEMS.Items.ITEM_CheckIfItemHasDurability", ::D2Common::ITEMS::Items::d2lua_ov_6143, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6144, "D2Common.ITEMS.Items.TXT_Items_GetGemSockets", ::D2Common::ITEMS::Items::d2lua_ov_6144, 6, "nn", ""),
-    D2LUA_OV(6145, "D2Common.ITEMS.Items.ITEM_GetSocketsCount", ::D2Common::ITEMS::Items::d2lua_ov_6145, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6146, "D2Common.ITEMS.Items.TXT_Items_GetGemApplyType", ::D2Common::ITEMS::Items::d2lua_ov_6146, 6, "nn", ""),
-    D2LUA_OV(6147, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bGemApplyType", ::D2Common::ITEMS::Items::d2lua_ov_6147, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6148, "D2Common.ITEMS.Items.TXT_ItemTypes_CheckEquivalence", ::D2Common::ITEMS::Items::d2lua_ov_6148, 6, "nnn", ""),
-    D2LUA_OV(6149, "D2Common.ITEMS.Items.ITEMS_CheckItemTypeEquivalence", ::D2Common::ITEMS::Items::d2lua_ov_6149, 6, "nnn", ""),
-    D2LUA_OV(6150, "D2Common.ITEMS.Items.ITEMS_IsA", ::D2Common::ITEMS::Items::d2lua_ov_6150, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6151, "D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x01", ::D2Common::ITEMS::Items::d2lua_ov_6151, 6, "nn", ""),
-    D2LUA_OV(6152, "D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x02", ::D2Common::ITEMS::Items::d2lua_ov_6152, 6, "nn", ""),
-    D2LUA_OV(6153, "D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x04", ::D2Common::ITEMS::Items::d2lua_ov_6153, 6, "nn", ""),
-    D2LUA_OV(6154, "D2Common.ITEMS.Items.TXT_Items_IsNotQuestOrHammerType", ::D2Common::ITEMS::Items::d2lua_ov_6154, 6, "nn", ""),
-    D2LUA_OV(6155, "D2Common.ITEMS.Items.ITEM_GetItemData_nFileIndex", ::D2Common::ITEMS::Items::d2lua_ov_6155, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6156, "D2Common.ITEMS.Items.ITEM_SetItemData_nFileIndex", ::D2Common::ITEMS::Items::d2lua_ov_6156, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6157, "D2Common.ITEMS.Items.ITEM_GetItemData_0x1Cand0x20", ::D2Common::ITEMS::Items::d2lua_ov_6157, 6, "vwpp", "D2UnitStrc|int|int"),
-    D2LUA_OV(6158, "D2Common.ITEMS.Items.ITEM_SetItemData_0x1Cand0x20", ::D2Common::ITEMS::Items::d2lua_ov_6158, 6, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(6159, "D2Common.ITEMS.Items.ITEM_SetItemData_nPlayerGUID", ::D2Common::ITEMS::Items::d2lua_ov_6159, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6160, "D2Common.ITEMS.Items.ITEM_GetItemData_nPlayerGUID", ::D2Common::ITEMS::Items::d2lua_ov_6160, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6161, "D2Common.ITEMS.Items.TXT_Items_CheckIfHasClass", ::D2Common::ITEMS::Items::d2lua_ov_6161, 6, "nn", ""),
-    D2LUA_OV(6162, "D2Common.ITEMS.Items.ITEM_GetWeaponAnimClass", ::D2Common::ITEMS::Items::d2lua_ov_6162, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6163, "D2Common.ITEMS.Items.TXT_Items_CheckTransmogrify", ::D2Common::ITEMS::Items::d2lua_ov_6163, 6, "nn", ""),
-    D2LUA_OV(6164, "D2Common.ITEMS.Items.ITEM_CheckItemsTxt_bTransmogrify", ::D2Common::ITEMS::Items::d2lua_ov_6164, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6165, "D2Common.ITEMS.Items.ITEM_CheckItemData_ItemQualityIsMagicOrBetter", ::D2Common::ITEMS::Items::d2lua_ov_6165, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6166, "D2Common.ITEMS.Items.ITEM_CheckItemData_eD2ItemFlag_Monster", ::D2Common::ITEMS::Items::d2lua_ov_6166, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6167, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bHitClass", ::D2Common::ITEMS::Items::d2lua_ov_6167, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6168, "D2Common.ITEMS.Items.BARBARIAN_CheckItemData_b1or2Handed_isTrue", ::D2Common::ITEMS::Items::d2lua_ov_6168, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6169, "D2Common.ITEMS.Items.ITEMS_ValidateItemQualityCode", ::D2Common::ITEMS::Items::d2lua_ov_6169, 6, "nnn", ""),
-    D2LUA_OV(6170, "D2Common.ITEMS.Items.ITEMS_HasSocketedItems", ::D2Common::ITEMS::Items::d2lua_ov_6170, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6171, "D2Common.ITEMS.Items.ITEMS_GetCompactSaveFlag", ::D2Common::ITEMS::Items::d2lua_ov_6171, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6172, "D2Common.ITEMS.Items.QualityCanHaveSockets", ::D2Common::ITEMS::Items::d2lua_ov_6172, 6, "nn", ""),
-    D2LUA_OV(6173, "D2Common.ITEMS.Items.ITEM_ValidateItemQuantity", ::D2Common::ITEMS::Items::d2lua_ov_6173, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6174, "D2Common.ITEMS.Items.ReturnFalse", ::D2Common::ITEMS::Items::d2lua_ov_6174, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6175, "D2Common.ITEMS.Items.ITEMS_GetEquippedSetItemsMask", ::D2Common::ITEMS::Items::d2lua_ov_6175, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6176, "D2Common.ITEMS.Items.GetSetItemsLine", ::D2Common::ITEMS::Items::d2lua_ov_6176, 6, "pw", "D2SetItemsTxt|D2UnitStrc"),
-    D2LUA_OV(6177, "D2Common.ITEMS.Items.ITEM_CheckIfItemIsNotBrokenAndNotDisabled", ::D2Common::ITEMS::Items::d2lua_ov_6177, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6178, "D2Common.ITEMS.Items.PLAYER_GetUnidentifiedItemsCount", ::D2Common::ITEMS::Items::d2lua_ov_6178, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6179, "D2Common.ITEMS.Items.ITEMS_GetBonusLifeBasedOnClass", ::D2Common::ITEMS::Items::d2lua_ov_6179, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6180, "D2Common.ITEMS.Items.ITEMS_GetBonusManaBasedOnClass", ::D2Common::ITEMS::Items::d2lua_ov_6180, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6181, "D2Common.ITEMS.Items.ITEM_GetItemData_wItemVersion", ::D2Common::ITEMS::Items::d2lua_ov_6181, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6182, "D2Common.ITEMS.Items.ITEM_SetItemData_wItemVersion", ::D2Common::ITEMS::Items::d2lua_ov_6182, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6183, "D2Common.ITEMS.Items.ITEM_CalcWeaponAttackSpeed", ::D2Common::ITEMS::Items::d2lua_ov_6183, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6184, "D2Common.ITEMS.Items.ITEMS_CheckChargedSkillFullyCharged", ::D2Common::ITEMS::Items::d2lua_ov_6184, 6, "nwp", "D2UnitStrc|BOOL"),
-    D2LUA_OV(6185, "D2Common.ITEMS.Items.ITEM_GetItemData_eD2ItemFlag_IsEthereal", ::D2Common::ITEMS::Items::d2lua_ov_6185, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6186, "D2Common.ITEMS.Items.ITEMS_CountContainerItems", ::D2Common::ITEMS::Items::d2lua_ov_6186, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6187, "D2Common.ITEMS.Items.ITEMS_DeserializeItemHeader", ::D2Common::ITEMS::Items::d2lua_ov_6187, 6, "nnnwp", "D2UnitStrc|D2BitBufferStrc"),
-    D2LUA_OV(6188, "D2Common.ITEMS.Items.ITEMS_DeserializeSingleStat", ::D2Common::ITEMS::Items::d2lua_ov_6188, 6, "vpppnnn", "D2BitBufferStrc|D2StatListExStrc|D2ItemStatCostTxt"),
-    D2LUA_OV(6189, "D2Common.ITEMS.Items.ReadInfoFromStreamVersioned", ::D2Common::ITEMS::Items::d2lua_ov_6189, 6, "npnnpn", "uint8_t|D2UnitDataItemDetailsStrc"),
-    D2LUA_OV(6190, "D2Common.ITEMS.Items.ITEMS_WriteClampedValueToBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_6190, 6, "vnnp", "D2BitBufferStrc"),
-    D2LUA_OV(6191, "D2Common.ITEMS.Items.SerializeSimpleItem", ::D2Common::ITEMS::Items::d2lua_ov_6191, 6, "vwpp", "D2UnitStrc|D2BitBufferStrc|D2StatListExStrc"),
-    D2LUA_OV(6192, "D2Common.ITEMS.Items.ITEM_GetTxtSetItems_setIndex", ::D2Common::ITEMS::Items::d2lua_ov_6192, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6193, "D2Common.ITEMS.Items.ITEM_GetItemData_wType", ::D2Common::ITEMS::Items::d2lua_ov_6193, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6194, "D2Common.ITEMS.Items.ITEMS_SumSocketedItemStats", ::D2Common::ITEMS::Items::d2lua_ov_6194, 6, "vnpw", "int|D2UnitStrc"),
-    D2LUA_OV(6195, "D2Common.ITEMS.Items.ITEMS_CheckIfUpgradeable", ::D2Common::ITEMS::Items::d2lua_ov_6195, 6, "nn", ""),
-    D2LUA_OV(6196, "D2Common.ITEMS.Items.ITEM_ValidateAndGetClass", ::D2Common::ITEMS::Items::d2lua_ov_6196, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6197, "D2Common.ITEMS.Items.ITEM_CalcRequiredLevel", ::D2Common::ITEMS::Items::d2lua_ov_6197, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6198, "D2Common.ITEMS.Items.ITEM_GetRequiredLevel", ::D2Common::ITEMS::Items::d2lua_ov_6198, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6199, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_throwable", ::D2Common::ITEMS::Items::d2lua_ov_6199, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6200, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_beltable", ::D2Common::ITEMS::Items::d2lua_ov_6200, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6201, "D2Common.ITEMS.Items.ITEM_GetSpellIcon", ::D2Common::ITEMS::Items::d2lua_ov_6201, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6202, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_staffmods", ::D2Common::ITEMS::Items::d2lua_ov_6202, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6203, "D2Common.ITEMS.Items.ITEM_GetMaxSockCount", ::D2Common::ITEMS::Items::d2lua_ov_6203, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6204, "D2Common.ITEMS.Items.ITEM_RollSocketCount", ::D2Common::ITEMS::Items::d2lua_ov_6204, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6205, "D2Common.ITEMS.Items.ITEM_SetSocketCount", ::D2Common::ITEMS::Items::d2lua_ov_6205, 6, "vwn", "D2UnitStrc"),
-    D2LUA_OV(6206, "D2Common.ITEMS.Items.ITEM_IsSocketable", ::D2Common::ITEMS::Items::d2lua_ov_6206, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6207, "D2Common.ITEMS.Items.CalculateRunewordByItem", ::D2Common::ITEMS::Items::d2lua_ov_6207, 6, "pw", "D2RuneTableStrc|D2UnitStrc"),
-    D2LUA_OV(6208, "D2Common.ITEMS.Items.TXT_ItemTypes_CheckClass", ::D2Common::ITEMS::Items::d2lua_ov_6208, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6209, "D2Common.ITEMS.Items.TXT_ItemTypes_GetClass", ::D2Common::ITEMS::Items::d2lua_ov_6209, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6210, "D2Common.ITEMS.Items.GetItemColor", ::D2Common::ITEMS::Items::d2lua_ov_6210, 6, "pwwpn", "uint8_t|D2UnitStrc|D2UnitStrc|char"),
-    D2LUA_OV(6211, "D2Common.ITEMS.Items.IsValidImbumeItem", ::D2Common::ITEMS::Items::d2lua_ov_6211, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6212, "D2Common.ITEMS.Items.ITEM_CheckIfItemCanBeNamed", ::D2Common::ITEMS::Items::d2lua_ov_6212, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6213, "D2Common.ITEMS.Items.ITEM_CheckIfItemCanHaveSockets", ::D2Common::ITEMS::Items::d2lua_ov_6213, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6214, "D2Common.ITEMS.Items.ITEMS_AreStackablesEqual", ::D2Common::ITEMS::Items::d2lua_ov_6214, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6215, "D2Common.ITEMS.Items.ITEM_ResolvePercentStatToBaseValue", ::D2Common::ITEMS::Items::d2lua_ov_6215, 6, "vnw", "D2UnitStrc"),
-    D2LUA_OV(6216, "D2Common.ITEMS.Items.ITEM_DeserializeFromBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_6216, 6, "nwpnnpn", "D2UnitStrc|D2BitBufferStrc|uint32_t"),
-    D2LUA_OV(6217, "D2Common.ITEMS.Items.ExtractItemDetails", ::D2Common::ITEMS::Items::d2lua_ov_6217, 6, "vpnnp", "uint8_t|D2UnitDataItemDetailsStrc"),
-    D2LUA_OV(6218, "D2Common.ITEMS.Items.ITEM_LoadFromSaveData", ::D2Common::ITEMS::Items::d2lua_ov_6218, 6, "nwpnnpnp", "D2UnitStrc|uint8_t|uint32_t|int"),
-    D2LUA_OV(6219, "D2Common.ITEMS.Items.ITEM_IsReplenishable", ::D2Common::ITEMS::Items::d2lua_ov_6219, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6220, "D2Common.ITEMS.Items.ITEM_CanBeRepaired", ::D2Common::ITEMS::Items::d2lua_ov_6220, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6221, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_shoots", ::D2Common::ITEMS::Items::d2lua_ov_6221, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6222, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_quiver", ::D2Common::ITEMS::Items::d2lua_ov_6222, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6223, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_autostack", ::D2Common::ITEMS::Items::d2lua_ov_6223, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6224, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_reload", ::D2Common::ITEMS::Items::d2lua_ov_6224, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6225, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_reequip", ::D2Common::ITEMS::Items::d2lua_ov_6225, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6226, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_storepage", ::D2Common::ITEMS::Items::d2lua_ov_6226, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6227, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_varinvgfx", ::D2Common::ITEMS::Items::d2lua_ov_6227, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6228, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_invgfx", ::D2Common::ITEMS::Items::d2lua_ov_6228, 6, "pwn", "D2Row_char_32|D2UnitStrc"),
-    D2LUA_OV(6229, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_rare", ::D2Common::ITEMS::Items::d2lua_ov_6229, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6230, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_magic", ::D2Common::ITEMS::Items::d2lua_ov_6230, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6231, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_normal", ::D2Common::ITEMS::Items::d2lua_ov_6231, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6232, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2", ::D2Common::ITEMS::Items::d2lua_ov_6232, 6, "vwpp", "D2UnitStrc|eD2BodyLoc|eD2BodyLoc"),
-    D2LUA_OV(6233, "D2Common.ITEMS.Items.ITEM_CheckEquipRequirements", ::D2Common::ITEMS::Items::d2lua_ov_6233, 6, "nwwnppp", "D2UnitStrc|D2UnitStrc|int|int|int"),
-    D2LUA_OV(6234, "D2Common.ITEMS.Items.ITEMS_CheckBodyLocationFit", ::D2Common::ITEMS::Items::d2lua_ov_6234, 6, "nwn", "D2UnitStrc"),
-    D2LUA_OV(6235, "D2Common.ITEMS.Items.ITEMS_CalcStaffModsPriceModifier", ::D2Common::ITEMS::Items::d2lua_ov_6235, 6, "vwpppn", "D2UnitStrc|int|int|int"),
-    D2LUA_OV(6236, "D2Common.ITEMS.Items.ITEMS_CalcTransactionCost", ::D2Common::ITEMS::Items::d2lua_ov_6236, 6, "nwwnpnn", "D2UnitStrc|D2UnitStrc|D2BitBufferStrc"),
-    D2LUA_OV(6237, "D2Common.ITEMS.Items.CalculateTransactionCost_Thunk", ::D2Common::ITEMS::Items::d2lua_ov_6237, 6, "nwwnpnn", "D2UnitStrc|D2UnitStrc|D2BitBufferStrc"),
-    D2LUA_OV(6238, "D2Common.ITEMS.Items.ITEMS_GetRequiredBodyType", ::D2Common::ITEMS::Items::d2lua_ov_6238, 6, "nw", "D2UnitStrc"),
-    D2LUA_OV(6239, "D2Common.ITEMS.Items.ITEMS_CalculateRepairAllCost", ::D2Common::ITEMS::Items::d2lua_ov_6239, 6, "npwnnpp", "SGAMEDATA|D2UnitStrc|D2BitBufferStrc|pfnItemTransactionCb"),
-    D2LUA_OV(6240, "D2Common.ITEMS.Items.ITEM_IsActiveCharm", ::D2Common::ITEMS::Items::d2lua_ov_6240, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6241, "D2Common.ITEMS.Items.SerializeComplexItem", ::D2Common::ITEMS::Items::d2lua_ov_6241, 6, "vwppn", "D2UnitStrc|D2BitBufferStrc|D2StatListExStrc"),
-    D2LUA_OV(6242, "D2Common.ITEMS.Items.SerializeItemToBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_6242, 6, "vwppnn", "D2UnitStrc|D2BitBufferStrc|D2StatListExStrc"),
-    D2LUA_OV(6243, "D2Common.ITEMS.Items.SerializeItem", ::D2Common::ITEMS::Items::d2lua_ov_6243, 6, "nwpnpnn", "D2UnitStrc|uint8_t|D2StatListExStrc"),
-    D2LUA_OV(6244, "D2Common.ITEMS.Items.ReturnFalse_Unref_00648390", ::D2Common::ITEMS::Items::d2lua_ov_6244, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6245, "D2Common.ITEMS.Items.ReturnFalse_Unref_00654e70", ::D2Common::ITEMS::Items::d2lua_ov_6245, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6246, "D2Common.ITEMS.Items.ReturnFalse_Unref_0066a230", ::D2Common::ITEMS::Items::d2lua_ov_6246, 6, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(6247, "D2Common.ITEMS.Items.ReturnFalse_Unref_0066a240", ::D2Common::ITEMS::Items::d2lua_ov_6247, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6079, "D2Common.ITEMS.Items.ItemTypes_GetLine", ::D2Common::ITEMS::Items::d2lua_ov_6079, 6, "pn", "D2ItemTypesTxt"),
+    D2LUA_OV(6080, "D2Common.ITEMS.Items.ITEMMODS_EvaluateItemFormula", ::D2Common::ITEMS::Items::d2lua_ov_6080, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6081, "D2Common.ITEMS.Items.STRUCT_CreateDataItem", ::D2Common::ITEMS::Items::d2lua_ov_6081, 6, "vpw", "D2PoolManagerStrc|D2UnitStrc"),
+    D2LUA_OV(6082, "D2Common.ITEMS.Items.ITEMDATA_Free", ::D2Common::ITEMS::Items::d2lua_ov_6082, 6, "vpw", "D2PoolManagerStrc|D2UnitStrc"),
+    D2LUA_OV(6083, "D2Common.ITEMS.Items.GetBodyLocation", ::D2Common::ITEMS::Items::d2lua_ov_6083, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6084, "D2Common.ITEMS.Items.SetBodyLoc", ::D2Common::ITEMS::Items::d2lua_ov_6084, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6085, "D2Common.ITEMS.Items.GetItemSeed", ::D2Common::ITEMS::Items::d2lua_ov_6085, 6, "pw", "D2SeedStrc|D2UnitStrc"),
+    D2LUA_OV(6086, "D2Common.ITEMS.Items.ResetItemSeed", ::D2Common::ITEMS::Items::d2lua_ov_6086, 6, "vw", "D2UnitStrc"),
+    D2LUA_OV(6087, "D2Common.ITEMS.Items.GetModSeed", ::D2Common::ITEMS::Items::d2lua_ov_6087, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6088, "D2Common.ITEMS.Items.SetModSeed", ::D2Common::ITEMS::Items::d2lua_ov_6088, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6089, "D2Common.ITEMS.Items.GetItemQuality", ::D2Common::ITEMS::Items::d2lua_ov_6089, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6090, "D2Common.ITEMS.Items.SetItemQuality", ::D2Common::ITEMS::Items::d2lua_ov_6090, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6091, "D2Common.ITEMS.Items.GetMagicPrefix", ::D2Common::ITEMS::Items::d2lua_ov_6091, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6092, "D2Common.ITEMS.Items.SetMagixPrefix", ::D2Common::ITEMS::Items::d2lua_ov_6092, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(6093, "D2Common.ITEMS.Items.GetAutoMagic", ::D2Common::ITEMS::Items::d2lua_ov_6093, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6094, "D2Common.ITEMS.Items.SetAutoMagic", ::D2Common::ITEMS::Items::d2lua_ov_6094, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6095, "D2Common.ITEMS.Items.GetMagicSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6095, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6096, "D2Common.ITEMS.Items.SetMagicSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6096, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(6097, "D2Common.ITEMS.Items.GetRarePrefix", ::D2Common::ITEMS::Items::d2lua_ov_6097, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6098, "D2Common.ITEMS.Items.SetRarePrefix", ::D2Common::ITEMS::Items::d2lua_ov_6098, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6099, "D2Common.ITEMS.Items.GetRareSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6099, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6100, "D2Common.ITEMS.Items.SetRareSuffix", ::D2Common::ITEMS::Items::d2lua_ov_6100, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6101, "D2Common.ITEMS.Items.CheckItemFlag", ::D2Common::ITEMS::Items::d2lua_ov_6101, 6, "nwnnp", "D2UnitStrc|char"),
+    D2LUA_OV(6102, "D2Common.ITEMS.Items.ITEM_EditItemData_eItemFlag", ::D2Common::ITEMS::Items::d2lua_ov_6102, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(6103, "D2Common.ITEMS.Items.ITEM_GetItemData_eD2ItemFlag", ::D2Common::ITEMS::Items::d2lua_ov_6103, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6104, "D2Common.ITEMS.Items.ITEM_CheckItemData_eD2ItemCmd", ::D2Common::ITEMS::Items::d2lua_ov_6104, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6105, "D2Common.ITEMS.Items.ITEM_EditItemData_eD2ItemCmd", ::D2Common::ITEMS::Items::d2lua_ov_6105, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(6106, "D2Common.ITEMS.Items.ITEM_GetItemData_eD2ItemCmd", ::D2Common::ITEMS::Items::d2lua_ov_6106, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6107, "D2Common.ITEMS.Items.ITEM_GetItemData_nItemLevel", ::D2Common::ITEMS::Items::d2lua_ov_6107, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6108, "D2Common.ITEMS.Items.ITEM_SetItemData_nItemLevel", ::D2Common::ITEMS::Items::d2lua_ov_6108, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6109, "D2Common.ITEMS.Items.ITEM_GetContainingInventoryPage", ::D2Common::ITEMS::Items::d2lua_ov_6109, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6110, "D2Common.ITEMS.Items.ITEM_SetItemData_ePage", ::D2Common::ITEMS::Items::d2lua_ov_6110, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6111, "D2Common.ITEMS.Items.ITEM_GetItemData_eExchangePage", ::D2Common::ITEMS::Items::d2lua_ov_6111, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6112, "D2Common.ITEMS.Items.ITEM_SetItemData_eExchangePage", ::D2Common::ITEMS::Items::d2lua_ov_6112, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6113, "D2Common.ITEMS.Items.ITEM_GetItemData_ePreviousPage", ::D2Common::ITEMS::Items::d2lua_ov_6113, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6114, "D2Common.ITEMS.Items.ITEM_SetItemData_ePreviousPage", ::D2Common::ITEMS::Items::d2lua_ov_6114, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6115, "D2Common.ITEMS.Items.ITEM_GetItemData_szPlayerName", ::D2Common::ITEMS::Items::d2lua_ov_6115, 6, "pw", "char|D2UnitStrc"),
+    D2LUA_OV(6116, "D2Common.ITEMS.Items.ITEMS_SetPlayerName", ::D2Common::ITEMS::Items::d2lua_ov_6116, 6, "vwp", "D2UnitStrc|char"),
+    D2LUA_OV(6117, "D2Common.ITEMS.Items.ITEM_GetItemData_nEarLevel", ::D2Common::ITEMS::Items::d2lua_ov_6117, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6118, "D2Common.ITEMS.Items.ITEM_SetItemData_nEarLevel", ::D2Common::ITEMS::Items::d2lua_ov_6118, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6119, "D2Common.ITEMS.Items.ITEM_GetItemData_bVariant", ::D2Common::ITEMS::Items::d2lua_ov_6119, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6120, "D2Common.ITEMS.Items.ITEM_SetItemData_bVariant", ::D2Common::ITEMS::Items::d2lua_ov_6120, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6121, "D2Common.ITEMS.Items.ITEMS_GetAmmoTypeFromItemType", ::D2Common::ITEMS::Items::d2lua_ov_6121, 6, "nn", ""),
+    D2LUA_OV(6122, "D2Common.ITEMS.Items.ITEMTYPE_IsQuiver", ::D2Common::ITEMS::Items::d2lua_ov_6122, 6, "nn", ""),
+    D2LUA_OV(6123, "D2Common.ITEMS.Items.ITEMTYPE_IsAutostack", ::D2Common::ITEMS::Items::d2lua_ov_6123, 6, "nn", ""),
+    D2LUA_OV(6124, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwWClass", ::D2Common::ITEMS::Items::d2lua_ov_6124, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6125, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_dw2HandedWClass", ::D2Common::ITEMS::Items::d2lua_ov_6125, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6126, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_szCode", ::D2Common::ITEMS::Items::d2lua_ov_6126, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6127, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwAlternateGfxIfExists", ::D2Common::ITEMS::Items::d2lua_ov_6127, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6128, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bComponent", ::D2Common::ITEMS::Items::d2lua_ov_6128, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6129, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_nWidthAndHeight", ::D2Common::ITEMS::Items::d2lua_ov_6129, 6, "vwpppn", "D2UnitStrc|char|char|char"),
+    D2LUA_OV(6130, "D2Common.ITEMS.Items.TXT_Items_GetType", ::D2Common::ITEMS::Items::d2lua_ov_6130, 6, "nn", ""),
+    D2LUA_OV(6131, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_nLevel", ::D2Common::ITEMS::Items::d2lua_ov_6131, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6132, "D2Common.ITEMS.Items.ITEMFLAG_CheckFlag", ::D2Common::ITEMS::Items::d2lua_ov_6132, 6, "nnn", ""),
+    D2LUA_OV(6133, "D2Common.ITEMS.Items.ITEM_SetServerSideFlag", ::D2Common::ITEMS::Items::d2lua_ov_6133, 6, "vpnn", "uint32_t"),
+    D2LUA_OV(6134, "D2Common.ITEMS.Items.IITEM_GetItemsTxt_dwNormCode", ::D2Common::ITEMS::Items::d2lua_ov_6134, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6135, "D2Common.ITEMS.Items.ITEMS_AccumulateAffixLevelRequirement", ::D2Common::ITEMS::Items::d2lua_ov_6135, 6, "nnpw", "D2MagicAffixTxt|D2UnitStrc"),
+    D2LUA_OV(6136, "D2Common.ITEMS.Items.TXT_ItemTypes_CheckIfTypeIsThrowable", ::D2Common::ITEMS::Items::d2lua_ov_6136, 6, "nn", ""),
+    D2LUA_OV(6137, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_wMissileType", ::D2Common::ITEMS::Items::d2lua_ov_6137, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6138, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_nRangeAdder", ::D2Common::ITEMS::Items::d2lua_ov_6138, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6139, "D2Common.ITEMS.Items.TXT_Items_ConfirmWClass", ::D2Common::ITEMS::Items::d2lua_ov_6139, 6, "nnn", ""),
+    D2LUA_OV(6140, "D2Common.ITEMS.Items.HasWeaponClass", ::D2Common::ITEMS::Items::d2lua_ov_6140, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6141, "D2Common.ITEMS.Items.TXT_Items_Getb2Handed", ::D2Common::ITEMS::Items::d2lua_ov_6141, 6, "nn", ""),
+    D2LUA_OV(6142, "D2Common.ITEMS.Items.IsTwoHanded", ::D2Common::ITEMS::Items::d2lua_ov_6142, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6143, "D2Common.ITEMS.Items.IsStackable", ::D2Common::ITEMS::Items::d2lua_ov_6143, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6144, "D2Common.ITEMS.Items.ITEM_CheckIfBothItemsAreSameTypeOfPotions", ::D2Common::ITEMS::Items::d2lua_ov_6144, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6145, "D2Common.ITEMS.Items.INVENTORY_CheckIfItemCanBeAutoBelted", ::D2Common::ITEMS::Items::d2lua_ov_6145, 6, "npw", "D2InventoryStrc|D2UnitStrc"),
+    D2LUA_OV(6146, "D2Common.ITEMS.Items.IsUseable", ::D2Common::ITEMS::Items::d2lua_ov_6146, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6147, "D2Common.ITEMS.Items.IsUnique", ::D2Common::ITEMS::Items::d2lua_ov_6147, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6148, "D2Common.ITEMS.Items.IsQuestItem", ::D2Common::ITEMS::Items::d2lua_ov_6148, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6149, "D2Common.ITEMS.Items.ITEMS_CalcChargedSkillPriceModifier", ::D2Common::ITEMS::Items::d2lua_ov_6149, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6150, "D2Common.ITEMS.Items.ITEM_AddStatCostsToPrices", ::D2Common::ITEMS::Items::d2lua_ov_6150, 6, "vwpppn", "D2UnitStrc|int|int|int"),
+    D2LUA_OV(6151, "D2Common.ITEMS.Items.ITEMS_AddInventoryValueToTotal", ::D2Common::ITEMS::Items::d2lua_ov_6151, 6, "vpppw", "int|int|int|D2UnitStrc"),
+    D2LUA_OV(6152, "D2Common.ITEMS.Items.ITEMS_CalculateGamblePrice", ::D2Common::ITEMS::Items::d2lua_ov_6152, 6, "nnw", "D2UnitStrc"),
+    D2LUA_OV(6153, "D2Common.ITEMS.Items.TXT_Items_GetMaxStack", ::D2Common::ITEMS::Items::d2lua_ov_6153, 6, "nn", ""),
+    D2LUA_OV(6154, "D2Common.ITEMS.Items.ITEM_GetMaxStack", ::D2Common::ITEMS::Items::d2lua_ov_6154, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6155, "D2Common.ITEMS.Items.TXT_Items_GetSpawnStack", ::D2Common::ITEMS::Items::d2lua_ov_6155, 6, "nn", ""),
+    D2LUA_OV(6156, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwSpawnStack", ::D2Common::ITEMS::Items::d2lua_ov_6156, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6157, "D2Common.ITEMS.Items.TXT_Items_GetMinStack", ::D2Common::ITEMS::Items::d2lua_ov_6157, 6, "nn", ""),
+    D2LUA_OV(6158, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_dwMinStack", ::D2Common::ITEMS::Items::d2lua_ov_6158, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6159, "D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x08", ::D2Common::ITEMS::Items::d2lua_ov_6159, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6160, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bDurWarning", ::D2Common::ITEMS::Items::d2lua_ov_6160, 6, "bw", "D2UnitStrc"),
+    D2LUA_OV(6161, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bQntWarning", ::D2Common::ITEMS::Items::d2lua_ov_6161, 6, "bw", "D2UnitStrc"),
+    D2LUA_OV(6162, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_wStrBonus", ::D2Common::ITEMS::Items::d2lua_ov_6162, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6163, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_wDexBonus", ::D2Common::ITEMS::Items::d2lua_ov_6163, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6164, "D2Common.ITEMS.Items.TXT_Items_GetHavInv", ::D2Common::ITEMS::Items::d2lua_ov_6164, 6, "nn", ""),
+    D2LUA_OV(6165, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bHasInv", ::D2Common::ITEMS::Items::d2lua_ov_6165, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6166, "D2Common.ITEMS.Items.ITEM_CheckIfItemHasDurability", ::D2Common::ITEMS::Items::d2lua_ov_6166, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6167, "D2Common.ITEMS.Items.TXT_Items_GetGemSockets", ::D2Common::ITEMS::Items::d2lua_ov_6167, 6, "nn", ""),
+    D2LUA_OV(6168, "D2Common.ITEMS.Items.ITEM_GetSocketsCount", ::D2Common::ITEMS::Items::d2lua_ov_6168, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6169, "D2Common.ITEMS.Items.TXT_Items_GetGemApplyType", ::D2Common::ITEMS::Items::d2lua_ov_6169, 6, "nn", ""),
+    D2LUA_OV(6170, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bGemApplyType", ::D2Common::ITEMS::Items::d2lua_ov_6170, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6171, "D2Common.ITEMS.Items.TXT_ItemTypes_CheckEquivalence", ::D2Common::ITEMS::Items::d2lua_ov_6171, 6, "nnn", ""),
+    D2LUA_OV(6172, "D2Common.ITEMS.Items.ITEMS_CheckItemTypeEquivalence", ::D2Common::ITEMS::Items::d2lua_ov_6172, 6, "nnn", ""),
+    D2LUA_OV(6173, "D2Common.ITEMS.Items.ITEMS_IsA", ::D2Common::ITEMS::Items::d2lua_ov_6173, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6174, "D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x01", ::D2Common::ITEMS::Items::d2lua_ov_6174, 6, "nn", ""),
+    D2LUA_OV(6175, "D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x02", ::D2Common::ITEMS::Items::d2lua_ov_6175, 6, "nn", ""),
+    D2LUA_OV(6176, "D2Common.ITEMS.Items.TXT_Items_GetBitFieldAnd0x04", ::D2Common::ITEMS::Items::d2lua_ov_6176, 6, "nn", ""),
+    D2LUA_OV(6177, "D2Common.ITEMS.Items.TXT_Items_IsNotQuestOrHammerType", ::D2Common::ITEMS::Items::d2lua_ov_6177, 6, "nn", ""),
+    D2LUA_OV(6178, "D2Common.ITEMS.Items.ITEM_GetItemData_nFileIndex", ::D2Common::ITEMS::Items::d2lua_ov_6178, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6179, "D2Common.ITEMS.Items.ITEM_SetItemData_nFileIndex", ::D2Common::ITEMS::Items::d2lua_ov_6179, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6180, "D2Common.ITEMS.Items.ITEM_GetItemData_0x1Cand0x20", ::D2Common::ITEMS::Items::d2lua_ov_6180, 6, "vwpp", "D2UnitStrc|int|int"),
+    D2LUA_OV(6181, "D2Common.ITEMS.Items.ITEM_SetItemData_0x1Cand0x20", ::D2Common::ITEMS::Items::d2lua_ov_6181, 6, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(6182, "D2Common.ITEMS.Items.ITEM_SetItemData_nPlayerGUID", ::D2Common::ITEMS::Items::d2lua_ov_6182, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6183, "D2Common.ITEMS.Items.ITEM_GetItemData_nPlayerGUID", ::D2Common::ITEMS::Items::d2lua_ov_6183, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6184, "D2Common.ITEMS.Items.TXT_Items_CheckIfHasClass", ::D2Common::ITEMS::Items::d2lua_ov_6184, 6, "nn", ""),
+    D2LUA_OV(6185, "D2Common.ITEMS.Items.ITEM_GetWeaponAnimClass", ::D2Common::ITEMS::Items::d2lua_ov_6185, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6186, "D2Common.ITEMS.Items.TXT_Items_CheckTransmogrify", ::D2Common::ITEMS::Items::d2lua_ov_6186, 6, "nn", ""),
+    D2LUA_OV(6187, "D2Common.ITEMS.Items.ITEM_CheckItemsTxt_bTransmogrify", ::D2Common::ITEMS::Items::d2lua_ov_6187, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6188, "D2Common.ITEMS.Items.ITEM_CheckItemData_ItemQualityIsMagicOrBetter", ::D2Common::ITEMS::Items::d2lua_ov_6188, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6189, "D2Common.ITEMS.Items.ITEM_CheckItemData_eD2ItemFlag_Monster", ::D2Common::ITEMS::Items::d2lua_ov_6189, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6190, "D2Common.ITEMS.Items.ITEM_GetItemsTxt_bHitClass", ::D2Common::ITEMS::Items::d2lua_ov_6190, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6191, "D2Common.ITEMS.Items.BARBARIAN_CheckItemData_b1or2Handed_isTrue", ::D2Common::ITEMS::Items::d2lua_ov_6191, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6192, "D2Common.ITEMS.Items.ITEMS_ValidateItemQualityCode", ::D2Common::ITEMS::Items::d2lua_ov_6192, 6, "nnn", ""),
+    D2LUA_OV(6193, "D2Common.ITEMS.Items.ITEMS_HasSocketedItems", ::D2Common::ITEMS::Items::d2lua_ov_6193, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6194, "D2Common.ITEMS.Items.ITEMS_GetCompactSaveFlag", ::D2Common::ITEMS::Items::d2lua_ov_6194, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6195, "D2Common.ITEMS.Items.QualityCanHaveSockets", ::D2Common::ITEMS::Items::d2lua_ov_6195, 6, "nn", ""),
+    D2LUA_OV(6196, "D2Common.ITEMS.Items.ITEM_ValidateItemQuantity", ::D2Common::ITEMS::Items::d2lua_ov_6196, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6197, "D2Common.ITEMS.Items.ReturnFalse", ::D2Common::ITEMS::Items::d2lua_ov_6197, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6198, "D2Common.ITEMS.Items.ITEMS_GetEquippedSetItemsMask", ::D2Common::ITEMS::Items::d2lua_ov_6198, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6199, "D2Common.ITEMS.Items.GetSetItemsLine", ::D2Common::ITEMS::Items::d2lua_ov_6199, 6, "pw", "D2SetItemsTxt|D2UnitStrc"),
+    D2LUA_OV(6200, "D2Common.ITEMS.Items.ITEM_CheckIfItemIsNotBrokenAndNotDisabled", ::D2Common::ITEMS::Items::d2lua_ov_6200, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6201, "D2Common.ITEMS.Items.PLAYER_GetUnidentifiedItemsCount", ::D2Common::ITEMS::Items::d2lua_ov_6201, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6202, "D2Common.ITEMS.Items.ITEMS_GetBonusLifeBasedOnClass", ::D2Common::ITEMS::Items::d2lua_ov_6202, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6203, "D2Common.ITEMS.Items.ITEMS_GetBonusManaBasedOnClass", ::D2Common::ITEMS::Items::d2lua_ov_6203, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6204, "D2Common.ITEMS.Items.ITEM_GetItemData_wItemVersion", ::D2Common::ITEMS::Items::d2lua_ov_6204, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6205, "D2Common.ITEMS.Items.ITEM_SetItemData_wItemVersion", ::D2Common::ITEMS::Items::d2lua_ov_6205, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6206, "D2Common.ITEMS.Items.ITEM_CalcWeaponAttackSpeed", ::D2Common::ITEMS::Items::d2lua_ov_6206, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6207, "D2Common.ITEMS.Items.ITEMS_CheckChargedSkillFullyCharged", ::D2Common::ITEMS::Items::d2lua_ov_6207, 6, "nwp", "D2UnitStrc|BOOL"),
+    D2LUA_OV(6208, "D2Common.ITEMS.Items.ITEM_GetItemData_eD2ItemFlag_IsEthereal", ::D2Common::ITEMS::Items::d2lua_ov_6208, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6209, "D2Common.ITEMS.Items.ITEMS_CountContainerItems", ::D2Common::ITEMS::Items::d2lua_ov_6209, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6210, "D2Common.ITEMS.Items.ITEMS_DeserializeItemHeader", ::D2Common::ITEMS::Items::d2lua_ov_6210, 6, "nnnwp", "D2UnitStrc|D2BitBufferStrc"),
+    D2LUA_OV(6211, "D2Common.ITEMS.Items.ITEMS_DeserializeSingleStat", ::D2Common::ITEMS::Items::d2lua_ov_6211, 6, "vpppnnn", "D2BitBufferStrc|D2StatListExStrc|D2ItemStatCostTxt"),
+    D2LUA_OV(6212, "D2Common.ITEMS.Items.ReadInfoFromStreamVersioned", ::D2Common::ITEMS::Items::d2lua_ov_6212, 6, "npnnpn", "uint8_t|D2UnitDataItemDetailsStrc"),
+    D2LUA_OV(6213, "D2Common.ITEMS.Items.ITEMS_WriteClampedValueToBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_6213, 6, "vnnp", "D2BitBufferStrc"),
+    D2LUA_OV(6214, "D2Common.ITEMS.Items.SerializeSimpleItem", ::D2Common::ITEMS::Items::d2lua_ov_6214, 6, "vwpp", "D2UnitStrc|D2BitBufferStrc|D2StatListExStrc"),
+    D2LUA_OV(6215, "D2Common.ITEMS.Items.ITEM_GetTxtSetItems_setIndex", ::D2Common::ITEMS::Items::d2lua_ov_6215, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6216, "D2Common.ITEMS.Items.ITEM_GetItemData_wType", ::D2Common::ITEMS::Items::d2lua_ov_6216, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6217, "D2Common.ITEMS.Items.ITEMS_SumSocketedItemStats", ::D2Common::ITEMS::Items::d2lua_ov_6217, 6, "vnpw", "int|D2UnitStrc"),
+    D2LUA_OV(6218, "D2Common.ITEMS.Items.ITEMS_CheckIfUpgradeable", ::D2Common::ITEMS::Items::d2lua_ov_6218, 6, "nn", ""),
+    D2LUA_OV(6219, "D2Common.ITEMS.Items.ITEM_ValidateAndGetClass", ::D2Common::ITEMS::Items::d2lua_ov_6219, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6220, "D2Common.ITEMS.Items.ITEM_CalcRequiredLevel", ::D2Common::ITEMS::Items::d2lua_ov_6220, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6221, "D2Common.ITEMS.Items.ITEM_GetRequiredLevel", ::D2Common::ITEMS::Items::d2lua_ov_6221, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6222, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_throwable", ::D2Common::ITEMS::Items::d2lua_ov_6222, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6223, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_beltable", ::D2Common::ITEMS::Items::d2lua_ov_6223, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6224, "D2Common.ITEMS.Items.ITEM_GetSpellIcon", ::D2Common::ITEMS::Items::d2lua_ov_6224, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6225, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_staffmods", ::D2Common::ITEMS::Items::d2lua_ov_6225, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6226, "D2Common.ITEMS.Items.ITEM_GetMaxSockCount", ::D2Common::ITEMS::Items::d2lua_ov_6226, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6227, "D2Common.ITEMS.Items.ITEM_RollSocketCount", ::D2Common::ITEMS::Items::d2lua_ov_6227, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6228, "D2Common.ITEMS.Items.ITEM_SetSocketCount", ::D2Common::ITEMS::Items::d2lua_ov_6228, 6, "vwn", "D2UnitStrc"),
+    D2LUA_OV(6229, "D2Common.ITEMS.Items.ITEM_IsSocketable", ::D2Common::ITEMS::Items::d2lua_ov_6229, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6230, "D2Common.ITEMS.Items.CalculateRunewordByItem", ::D2Common::ITEMS::Items::d2lua_ov_6230, 6, "pw", "D2RuneTableStrc|D2UnitStrc"),
+    D2LUA_OV(6231, "D2Common.ITEMS.Items.TXT_ItemTypes_CheckClass", ::D2Common::ITEMS::Items::d2lua_ov_6231, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6232, "D2Common.ITEMS.Items.TXT_ItemTypes_GetClass", ::D2Common::ITEMS::Items::d2lua_ov_6232, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6233, "D2Common.ITEMS.Items.GetItemColor", ::D2Common::ITEMS::Items::d2lua_ov_6233, 6, "pwwpn", "uint8_t|D2UnitStrc|D2UnitStrc|char"),
+    D2LUA_OV(6234, "D2Common.ITEMS.Items.IsValidImbumeItem", ::D2Common::ITEMS::Items::d2lua_ov_6234, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6235, "D2Common.ITEMS.Items.ITEM_CheckIfItemCanBeNamed", ::D2Common::ITEMS::Items::d2lua_ov_6235, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6236, "D2Common.ITEMS.Items.ITEM_CheckIfItemCanHaveSockets", ::D2Common::ITEMS::Items::d2lua_ov_6236, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6237, "D2Common.ITEMS.Items.ITEMS_AreStackablesEqual", ::D2Common::ITEMS::Items::d2lua_ov_6237, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6238, "D2Common.ITEMS.Items.ITEM_ResolvePercentStatToBaseValue", ::D2Common::ITEMS::Items::d2lua_ov_6238, 6, "vnw", "D2UnitStrc"),
+    D2LUA_OV(6239, "D2Common.ITEMS.Items.ITEM_DeserializeFromBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_6239, 6, "nwpnnpn", "D2UnitStrc|D2BitBufferStrc|uint32_t"),
+    D2LUA_OV(6240, "D2Common.ITEMS.Items.ExtractItemDetails", ::D2Common::ITEMS::Items::d2lua_ov_6240, 6, "vpnnp", "uint8_t|D2UnitDataItemDetailsStrc"),
+    D2LUA_OV(6241, "D2Common.ITEMS.Items.ITEM_LoadFromSaveData", ::D2Common::ITEMS::Items::d2lua_ov_6241, 6, "nwpnnpnp", "D2UnitStrc|uint8_t|uint32_t|int"),
+    D2LUA_OV(6242, "D2Common.ITEMS.Items.ITEM_IsReplenishable", ::D2Common::ITEMS::Items::d2lua_ov_6242, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6243, "D2Common.ITEMS.Items.ITEM_CanBeRepaired", ::D2Common::ITEMS::Items::d2lua_ov_6243, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6244, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_shoots", ::D2Common::ITEMS::Items::d2lua_ov_6244, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6245, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_quiver", ::D2Common::ITEMS::Items::d2lua_ov_6245, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6246, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_autostack", ::D2Common::ITEMS::Items::d2lua_ov_6246, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6247, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_reload", ::D2Common::ITEMS::Items::d2lua_ov_6247, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6248, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_reequip", ::D2Common::ITEMS::Items::d2lua_ov_6248, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6249, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_storepage", ::D2Common::ITEMS::Items::d2lua_ov_6249, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6250, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_varinvgfx", ::D2Common::ITEMS::Items::d2lua_ov_6250, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6251, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_invgfx", ::D2Common::ITEMS::Items::d2lua_ov_6251, 6, "pwn", "D2Row_char_32|D2UnitStrc"),
+    D2LUA_OV(6252, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_rare", ::D2Common::ITEMS::Items::d2lua_ov_6252, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6253, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_magic", ::D2Common::ITEMS::Items::d2lua_ov_6253, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6254, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_normal", ::D2Common::ITEMS::Items::d2lua_ov_6254, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6255, "D2Common.ITEMS.Items.ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2", ::D2Common::ITEMS::Items::d2lua_ov_6255, 6, "vwpp", "D2UnitStrc|eD2BodyLoc|eD2BodyLoc"),
+    D2LUA_OV(6256, "D2Common.ITEMS.Items.ITEM_CheckEquipRequirements", ::D2Common::ITEMS::Items::d2lua_ov_6256, 6, "nwwnppp", "D2UnitStrc|D2UnitStrc|int|int|int"),
+    D2LUA_OV(6257, "D2Common.ITEMS.Items.ITEMS_CheckBodyLocationFit", ::D2Common::ITEMS::Items::d2lua_ov_6257, 6, "nwn", "D2UnitStrc"),
+    D2LUA_OV(6258, "D2Common.ITEMS.Items.ITEMS_CalcStaffModsPriceModifier", ::D2Common::ITEMS::Items::d2lua_ov_6258, 6, "vwpppn", "D2UnitStrc|int|int|int"),
+    D2LUA_OV(6259, "D2Common.ITEMS.Items.ITEMS_CalcTransactionCost", ::D2Common::ITEMS::Items::d2lua_ov_6259, 6, "nwwnpnn", "D2UnitStrc|D2UnitStrc|D2BitBufferStrc"),
+    D2LUA_OV(6260, "D2Common.ITEMS.Items.CalculateTransactionCost_Thunk", ::D2Common::ITEMS::Items::d2lua_ov_6260, 6, "nwwnpnn", "D2UnitStrc|D2UnitStrc|D2BitBufferStrc"),
+    D2LUA_OV(6261, "D2Common.ITEMS.Items.ITEMS_GetRequiredBodyType", ::D2Common::ITEMS::Items::d2lua_ov_6261, 6, "nw", "D2UnitStrc"),
+    D2LUA_OV(6262, "D2Common.ITEMS.Items.ITEMS_CalculateRepairAllCost", ::D2Common::ITEMS::Items::d2lua_ov_6262, 6, "npwnnpp", "SGAMEDATA|D2UnitStrc|D2BitBufferStrc|pfnItemTransactionCb"),
+    D2LUA_OV(6263, "D2Common.ITEMS.Items.ITEM_IsActiveCharm", ::D2Common::ITEMS::Items::d2lua_ov_6263, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6264, "D2Common.ITEMS.Items.SerializeComplexItem", ::D2Common::ITEMS::Items::d2lua_ov_6264, 6, "vwppn", "D2UnitStrc|D2BitBufferStrc|D2StatListExStrc"),
+    D2LUA_OV(6265, "D2Common.ITEMS.Items.SerializeItemToBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_6265, 6, "vwppnn", "D2UnitStrc|D2BitBufferStrc|D2StatListExStrc"),
+    D2LUA_OV(6266, "D2Common.ITEMS.Items.SerializeItem", ::D2Common::ITEMS::Items::d2lua_ov_6266, 6, "nwpnpnn", "D2UnitStrc|uint8_t|D2StatListExStrc"),
+    D2LUA_OV(6267, "D2Common.ITEMS.Items.ReturnFalse_Unref_00648390", ::D2Common::ITEMS::Items::d2lua_ov_6267, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6268, "D2Common.ITEMS.Items.ReturnFalse_Unref_00654e70", ::D2Common::ITEMS::Items::d2lua_ov_6268, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6269, "D2Common.ITEMS.Items.ReturnFalse_Unref_0066a230", ::D2Common::ITEMS::Items::d2lua_ov_6269, 6, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(6270, "D2Common.ITEMS.Items.ReturnFalse_Unref_0066a240", ::D2Common::ITEMS::Items::d2lua_ov_6270, 6, "nww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Items_Items = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
