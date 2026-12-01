@@ -488,6 +488,7 @@
 #include "Source/D2Game/Seed.h"
 #include "Source/D2Game/Seed.inline.h"
 #include "Source/D2Game/Skills/Items.h"
+#include "Source/D2Game/Skills/Items.inline.h"
 #include "Source/D2Game/Skills/SkillAma.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Game/Skills/SkillBar.h"
