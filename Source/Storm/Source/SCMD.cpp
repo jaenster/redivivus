@@ -370,47 +370,38 @@ CMDDEF * __thiscall SCMD_FreeNode(CMDDEF * pThis, uint8_t bFreeMemory) {
 // @former-name SCMD_RegisterCommand
 BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szText, void * pVariable, uint32_t dwVariableBytes, uint32_t dwSetValue, uint32_t dwSetMask, SCMDCALLBACK pfnCallback) {
     CMDDEF* ppBackslashCmdNode;
-    uint32_t nNextOffset2;
-    uint32_t nNextOffset;
-    uint32_t nCmdScope;
-    uint32_t bNoPriorityCmd;
     CMDDEF** pCmdDef;
     CMDDEF** pCmdDef2;
     CMDDEF* pPrevLink;
     CMDDEF* pListHead;
-    CMDDEF* pPrevOffsetRaw; // steer-ok: generated text, unchanged; the body is pinned for its x64 type edit
     if (!szText) {
       szText = "";
     }
 
     int32_t nTextLen = SSTR::SStrLen(szText);
+    int bValid = (nTextLen < 0x10) ? -1 : 0;
+    int nCheck;
     if (!dwVariableBytes || pVariable) {
-      nNextOffset2 = -1;
+      nCheck = -1;
     } else {
-      nNextOffset2 = 0;
+      nCheck = 0;
     }
-
-    uint32_t bValidArgType = dwFlags & 0x3000000;
-    if (bValidArgType == 0x2000000 && gbScmdHasPriorityCommand) {
-      nNextOffset = 0;
-    } else {
-      nNextOffset = -1;
-    }
-    if (!bValidArgType && nTextLen <= 0) {
-      nCmdScope = 0;
-    } else {
-      nCmdScope = -1;
-    }
+    bValid &= nCheck;
+    bValid &= ((dwFlags & 0x3000000) != 0x2000000 || !gbScmdHasPriorityCommand) ? -1 : 0;
+    bValid &= ((dwFlags & 0x3000000) != 0 || nTextLen > 0) ? -1 : 0;
     if (!(dwFlags & 0x30000) && pVariable && dwVariableBytes != 4) {
-      bNoPriorityCmd = 0;
+      nCheck = 0;
     } else {
-      bNoPriorityCmd = -1;
+      nCheck = -1;
     }
-    if (!((nTextLen >= 0x10 ? 0 : nNextOffset2) & nNextOffset & nCmdScope & bNoPriorityCmd)) {
+    bValid &= nCheck;
+    if (!bValid) {
       SErr::SErrSetLastError(0x57);
       return 0;
     }
-    if (!bValidArgType) {
+    D2_CHECKS_ASSUME_(bValid);
+
+    if (!(dwFlags & 0x3000000)) {
       CMDDEF* pNewNode;
       pNewNode = (CMDDEF*)SMem::SMemAlloc(sizeof(CMDDEF), s___AUCMDDEF___0074c47c, -2, 8);
       if (pNewNode) {
@@ -424,7 +415,6 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
 
       pListHead = pNewNode->pPrev;
       if (pListHead) {
-        pPrevOffsetRaw = pNewNode->pNext;
         pCmdDef = (CMDDEF**)D2_StormNextLink(pNewNode, -1);
         *pCmdDef = pListHead;
         pNewNode->pPrev->pNext = pNewNode->pNext;
@@ -432,9 +422,10 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
         pNewNode->pNext = 0;
       }
 
-      pNewNode->pPrev = (CMDDEF*)gStormCmdListHeadSlash.head.pPrevLink;
-      pNewNode->pNext = (CMDDEF*)gStormCmdListHeadSlash.head.pPrevLink->pNext;
-      gStormCmdListHeadSlash.head.pPrevLink->pNext = (intptr_t)pPrevLink;
+      StormLinkStrc* pTail = gStormCmdListHeadSlash.head.pPrevLink;
+      pNewNode->pPrev = (CMDDEF*)pTail;
+      pNewNode->pNext = (CMDDEF*)pTail->pNext;
+      pTail->pNext = (intptr_t)pPrevLink;
       gStormCmdListHeadSlash.head.pPrevLink = (StormLinkStrc*)pNewNode;
     } else {
       ppBackslashCmdNode = (CMDDEF*)SMem::SMemAlloc(sizeof(CMDDEF), s___AUCMDDEF___0074c47c, -2, 8);
@@ -449,7 +440,6 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
 
       pListHead = ppBackslashCmdNode->pPrev;
       if (pListHead) {
-        pPrevOffsetRaw = ppBackslashCmdNode->pNext;
         pCmdDef2 = (CMDDEF**)D2_StormNextLink(ppBackslashCmdNode, -1);
         *pCmdDef2 = pListHead;
         ppBackslashCmdNode->pPrev->pNext = ppBackslashCmdNode->pNext;
@@ -457,19 +447,20 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
         ppBackslashCmdNode->pNext = 0;
       }
 
-      ppBackslashCmdNode->pPrev = (CMDDEF*)gStormCmdListHeadBackslash.head.pPrevLink;
-      ppBackslashCmdNode->pNext = (CMDDEF*)gStormCmdListHeadBackslash.head.pPrevLink->pNext;
-      gStormCmdListHeadBackslash.head.pPrevLink->pNext = (intptr_t)pPrevLink;
+      StormLinkStrc* pTail = gStormCmdListHeadBackslash.head.pPrevLink;
+      ppBackslashCmdNode->pPrev = (CMDDEF*)pTail;
+      ppBackslashCmdNode->pNext = (CMDDEF*)pTail->pNext;
+      pTail->pNext = (intptr_t)pPrevLink;
       gStormCmdListHeadBackslash.head.pPrevLink = (StormLinkStrc*)ppBackslashCmdNode;
     }
 
     SSTR::SStrCopy(pPrevLink->szName, szText, 0x10);
     pPrevLink->nCmdGroupId = dwId;
     pPrevLink->nTextLen = nTextLen;
+    pPrevLink->nArgTypeFlags = dwFlags;
     pPrevLink->pVariable = pVariable;
     pPrevLink->dwVariableBytes = dwVariableBytes;
     pPrevLink->dwSetMask = dwSetMask;
-    pPrevLink->nArgTypeFlags = dwFlags;
     pPrevLink->dwSetValue = dwSetValue;
     pPrevLink->pfnCallback = pfnCallback;
     if (!(dwFlags & 0x30000) && dwFlags & 1) {
@@ -477,7 +468,7 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
     } else {
       pPrevLink->uValue.bValue = 0;
     }
-    if (bValidArgType == 0x1000000) {
+    if ((dwFlags & 0x3000000) == 0x1000000) {
       gbScmdHasPriorityCommand = 1;
     }
 

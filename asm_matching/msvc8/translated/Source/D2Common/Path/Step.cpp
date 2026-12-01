@@ -1119,9 +1119,12 @@ uint32_t __stdcall PATH_RecalculatePath(D2UnitStrc * pUnit, int32_t bHasTargetUn
       return 0;
     }
     if (!(pDynamicPath->nFlags & 0x10)) {
-      if (pUnit->eUnitType == UNIT_MONSTER) {
-        bPathCalcOk = DynamicPath::GetDistanceCastedToInt(pDynamicPath);
-        if (!bPathCalcOk) {
+      eD2UnitType eUnitType = UNIT_COUNT;
+      if (pUnit) {
+        eUnitType = pUnit->eUnitType;
+      }
+      if (eUnitType == UNIT_MONSTER) {
+        if (!DynamicPath::GetDistanceCastedToInt(pDynamicPath)) {
           return 0;
         }
       }
@@ -1131,8 +1134,7 @@ uint32_t __stdcall PATH_RecalculatePath(D2UnitStrc * pUnit, int32_t bHasTargetUn
       DynamicPath::AddToDistance(pDynamicPath, -pDynamicPath->nPathPointIndex);
     }
 
-    int nPathType = pDynamicPath->ePathType;
-    switch (nPathType) {
+    switch (pDynamicPath->ePathType) {
       case 2:
         case 0xd:
           case 0xf:
@@ -1141,8 +1143,7 @@ uint32_t __stdcall PATH_RecalculatePath(D2UnitStrc * pUnit, int32_t bHasTargetUn
                 pDynamicPath->ePathType = 0xd;
               } else {
                 pDynamicPath->ePathType = 2;
-                pDynamicPath->nTargetX = pDynamicPath->nSavedTargetX;
-                pDynamicPath->nTargetY = pDynamicPath->nSavedTargetY;
+                memcpy(&pDynamicPath->nTargetX, &pDynamicPath->nSavedTargetX, sizeof(D2PathPointStrc));
               }
 
               bPathCalcOk = DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);

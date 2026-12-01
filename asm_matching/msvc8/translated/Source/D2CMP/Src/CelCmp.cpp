@@ -1898,12 +1898,6 @@ void __stdcall CELCMP_ApplyPaletteToAllFrames(DC6 * pDCC, pfnTilecmpPixelCallbac
 }
 
 BOOL __stdcall CELCMP_SerializeCelFileToMemory(DC6 * pDCCSrc, uint32_t * ppDCCDest, size_t * pSizeOut) {
-    uint32_t pSrcFrameRef;
-    size_t _Size;
-    uint32_t iFrame;
-    uint32_t iNextFrame;
-    void* pColorShiftDst;
-    D2InventoryGridStrc* pFrameStrc;
     #if D2_ARCH_X64 || D2_ARCH_ARM64
     // The serialized image is handed back through a uint32_t, and its frame table is 32-bit file offsets: an x86-only converter.
     Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
@@ -1911,53 +1905,35 @@ BOOL __stdcall CELCMP_SerializeCelFileToMemory(DC6 * pDCCSrc, uint32_t * ppDCCDe
 #elif D2_ARCH_X86
     uint32_t nFrameCount = pDCCSrc->nFrames * pDCCSrc->nDirections;
     size_t nTotalSize = nFrameCount * 4 + 0x18;
-    if (nFrameCount > 0) {
-      DC6Block** pSrcFrameSlot;
-      pSrcFrameSlot = (DC6Block**)(pDCCSrc + 1);
-      iFrame = nFrameCount;
-      do {
-        nTotalSize = nTotalSize + 0x23 + (*pSrcFrameSlot)->nLength + (*pSrcFrameSlot)->nAllocSize;
-        pSrcFrameSlot++;
-        iFrame--;
-      } while (iFrame);
+    for (uint32_t iFrame = 0; iFrame < nFrameCount; iFrame++) {
+      nTotalSize += 0x23 + pDCCSrc->pBlocks[iFrame]->nLength + pDCCSrc->pBlocks[iFrame]->nAllocSize;
     }
 
     int* pWriteCursor = (int*)D2_ALLOC_AT(nTotalSize, ".\\SRC\\CelCmp.cpp", 0x345);
-    DC6* pDVar1 = pDCCSrc;
-    int* pDstFrameCursor = pWriteCursor;
-    for (pSrcFrameRef = 7; pSrcFrameRef; pSrcFrameRef--) {
-      *pDstFrameCursor = pDVar1->nVersion;
-      pDVar1 = (DC6*)&pDVar1->nFlags;
-      pDstFrameCursor++;
+    memcpy(pWriteCursor, pDCCSrc, sizeof(DC6) + sizeof(DC6Block*));
+
+    uint8_t* pDstCursor = (uint8_t*)(pWriteCursor + nFrameCount + 6);
+    pWriteCursor[1] = (pWriteCursor[1] & 0xfffffffdU) | 1;
+    void* pColorShiftFreeSrc = nullptr;
+    for (uint32_t iFrame = 0; iFrame < nFrameCount; iFrame++) {
+      int* pDstBlock = (int*)pDstCursor;
+      size_t nBlockSize = pDCCSrc->pBlocks[iFrame]->nLength + 0x23;
+      pWriteCursor[iFrame + 6] = (int)(pDstCursor - (uint8_t*)pWriteCursor);
+      memcpy(pDstCursor, pDCCSrc->pBlocks[iFrame], nBlockSize);
+      pDstCursor += nBlockSize;
+      if (((D2InventoryGridStrc*)pDCCSrc->pBlocks[iFrame])->pRightRingItem && ((D2InventoryGridStrc*)pDCCSrc->pBlocks[iFrame])->pRightRingItem->nInitSeed) {
+        memcpy(pDstCursor, (void*)((D2InventoryGridStrc*)pDCCSrc->pBlocks[iFrame])->pRightRingItem->nInitSeed, (size_t)pDCCSrc->pBlocks[iFrame]->nAllocSize);
+        if (!iFrame) {
+          pColorShiftFreeSrc = (void*)pDCCSrc->pBlocks[0]->nNextBlock;
+        }
+      }
+
+      pDstBlock[6] = (int)(pDstCursor - (uint8_t*)pWriteCursor);
+      pDstCursor += pDCCSrc->pBlocks[iFrame]->nAllocSize;
     }
 
-    pDstFrameCursor = pWriteCursor + (nFrameCount + 6);
-    pWriteCursor[1] = pWriteCursor[1] & 0xfffffffdU | 1;
-    void* pColorShiftFreeSrc = 0;
-    iFrame = 0;
-    if (nFrameCount > 0) {
-      do {
-        _Size = pDCCSrc->pBlocks[iFrame]->nLength + 0x23;
-        pWriteCursor[iFrame + 6] = (int)((intptr_t)pDstFrameCursor - (intptr_t)pWriteCursor);
-        memcpy(pDstFrameCursor, pDCCSrc->pBlocks[iFrame], _Size);
-        pFrameStrc = (D2InventoryGridStrc*)pDCCSrc->pBlocks[iFrame];
-        pColorShiftDst = (void*)((char*)pDstFrameCursor + _Size);
-        if (pFrameStrc->pRightRingItem && pFrameStrc->pRightRingItem->nInitSeed) {
-          memcpy(pColorShiftDst, (void*)pFrameStrc->pRightRingItem->nInitSeed, (size_t)pFrameStrc->pLeftArmItem);
-          if (!iFrame) {
-            pColorShiftFreeSrc = (void*)pDCCSrc->pBlocks[0]->nNextBlock;
-          }
-        }
-
-        iNextFrame = iFrame + 1;
-        pDstFrameCursor[6] = (int)((intptr_t)pColorShiftDst - (intptr_t)pWriteCursor);
-        pDstFrameCursor = (int*)((intptr_t)pColorShiftDst + pDCCSrc->pBlocks[iFrame]->nAllocSize);
-        iFrame = iNextFrame;
-      } while (iNextFrame < nFrameCount);
-
-      if (pColorShiftFreeSrc) {
-        D2_FREE_AT(pColorShiftFreeSrc, ".\\SRC\\CelCmp.cpp", 0x375);
-      }
+    if (pColorShiftFreeSrc) {
+      D2_FREE_AT(pColorShiftFreeSrc, ".\\SRC\\CelCmp.cpp", 0x375);
     }
 
     *ppDCCDest = (uint32_t)(uintptr_t)pWriteCursor;
