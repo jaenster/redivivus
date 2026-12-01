@@ -4,131 +4,131 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13146 = &SFILE_InitializeFileSystem; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13147 = &ARCHIVE_OpenD2FileWrap; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13148 = &ERRORMANAGER_FCloseFile; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13149 = &ERRORMANAGER_FReadFile; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13150 = &ERRORMANAGER_FGetFileSize; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13151 = &SFILE_SetFilePointerThunk; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13152 = &thunk_CreateFileA; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13153 = &thunk_DeleteFileA; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13154 = &SFILE_Win32CloseHandle; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13155 = &thunk_ReadFile; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13156 = &thunk_WriteFile; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13157 = &SFILE_Win32SetFilePointer; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13158 = &SafeCreateDirectoryTree; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13159 = &SFILE_EnsurePathEndsWithBackslash; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13160 = &SFILE_GetExecutableDirectory; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13161 = &SFILE_GetInstallPath; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13174 = &SFILE_InitializeFileSystem; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13175 = &ARCHIVE_OpenD2FileWrap; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13176 = &ERRORMANAGER_FCloseFile; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13177 = &ERRORMANAGER_FReadFile; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13178 = &ERRORMANAGER_FGetFileSize; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13179 = &SFILE_SetFilePointerThunk; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13180 = &thunk_CreateFileA; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13181 = &thunk_DeleteFileA; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13182 = &SFILE_Win32CloseHandle; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13183 = &thunk_ReadFile; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13184 = &thunk_WriteFile; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13185 = &SFILE_Win32SetFilePointer; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13186 = &SafeCreateDirectoryTree; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13187 = &SFILE_EnsurePathEndsWithBackslash; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13188 = &SFILE_GetExecutableDirectory; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13189 = &SFILE_GetInstallPath; }
 #if defined(_WIN32)
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13162 = &SFILE_GetBlizzardAppDataPath; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13190 = &SFILE_GetBlizzardAppDataPath; }
 #endif
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13163 = &GetUseDirectCommand; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13191 = &GetUseDirectCommand; }
 #if defined(_WIN32)
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13164 = &SFILE_GetSaveGamePath; }
-#endif
-#if defined(_WIN32)
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13165 = &SFILE_MoveDirectoryRecursive; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13192 = &SFILE_GetSaveGamePath; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13166 = &GetAndCreateSavePath; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13193 = &SFILE_MoveDirectoryRecursive; }
 #endif
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13167 = &Unreferenced_00407260; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13168 = &Unreferenced_00407270; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13169 = &Unreferenced_00407280; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13170 = &Unreferenced_00407290; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13171 = &SFILE_CalculateBufferOffset; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13174 = &SFILE_GetGlobalPointer; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13175 = &SFILE_JulianDayNumber; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13176 = &SFILE_GregorianCalendarFromJulian; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13177 = &SFILE_DeleteOldLogFiles; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13178 = &LOGFILE_StoreGameStartupInfo; }
-namespace Fog::Source::SFile { constexpr auto d2lua_ov_13179 = &FILETOOLS_SetLogFilePathWithoutDateAndExtension2; }
+#if defined(_WIN32)
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13194 = &GetAndCreateSavePath; }
+#endif
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13195 = &Unreferenced_00407260; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13196 = &Unreferenced_00407270; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13197 = &Unreferenced_00407280; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13198 = &Unreferenced_00407290; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13199 = &SFILE_CalculateBufferOffset; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13202 = &SFILE_GetGlobalPointer; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13203 = &SFILE_JulianDayNumber; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13204 = &SFILE_GregorianCalendarFromJulian; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13205 = &SFILE_DeleteOldLogFiles; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13206 = &LOGFILE_StoreGameStartupInfo; }
+namespace Fog::Source::SFile { constexpr auto d2lua_ov_13207 = &FILETOOLS_SetLogFilePathWithoutDateAndExtension2; }
 
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_InitializeFileSystem", ::Fog::Source::SFile::d2lua_ov_13146, "vnn");
-D2LUA_OV_CHECK("Fog.Source.SFile.ARCHIVE_OpenD2FileWrap", ::Fog::Source::SFile::d2lua_ov_13147, "npp");
-D2LUA_OV_CHECK("Fog.Source.SFile.ERRORMANAGER_FCloseFile", ::Fog::Source::SFile::d2lua_ov_13148, "vp");
-D2LUA_OV_CHECK("Fog.Source.SFile.ERRORMANAGER_FReadFile", ::Fog::Source::SFile::d2lua_ov_13149, "nppnpppn");
-D2LUA_OV_CHECK("Fog.Source.SFile.ERRORMANAGER_FGetFileSize", ::Fog::Source::SFile::d2lua_ov_13150, "npp");
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_SetFilePointerThunk", ::Fog::Source::SFile::d2lua_ov_13151, "npnpn");
-D2LUA_OV_CHECK("Fog.Source.SFile.thunk_CreateFileA", ::Fog::Source::SFile::d2lua_ov_13152, "ppnnpnnp");
-D2LUA_OV_CHECK("Fog.Source.SFile.thunk_DeleteFileA", ::Fog::Source::SFile::d2lua_ov_13153, "vp");
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_Win32CloseHandle", ::Fog::Source::SFile::d2lua_ov_13154, "np");
-D2LUA_OV_CHECK("Fog.Source.SFile.thunk_ReadFile", ::Fog::Source::SFile::d2lua_ov_13155, "nppnpp");
-D2LUA_OV_CHECK("Fog.Source.SFile.thunk_WriteFile", ::Fog::Source::SFile::d2lua_ov_13156, "nppnpp");
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_Win32SetFilePointer", ::Fog::Source::SFile::d2lua_ov_13157, "npnpn");
-D2LUA_OV_CHECK("Fog.Source.SFile.SafeCreateDirectoryTree", ::Fog::Source::SFile::d2lua_ov_13158, "np");
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_EnsurePathEndsWithBackslash", ::Fog::Source::SFile::d2lua_ov_13159, "npn");
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_GetExecutableDirectory", ::Fog::Source::SFile::d2lua_ov_13160, "npn");
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_GetInstallPath", ::Fog::Source::SFile::d2lua_ov_13161, "npn");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_InitializeFileSystem", ::Fog::Source::SFile::d2lua_ov_13174, "vnn");
+D2LUA_OV_CHECK("Fog.Source.SFile.ARCHIVE_OpenD2FileWrap", ::Fog::Source::SFile::d2lua_ov_13175, "npp");
+D2LUA_OV_CHECK("Fog.Source.SFile.ERRORMANAGER_FCloseFile", ::Fog::Source::SFile::d2lua_ov_13176, "vp");
+D2LUA_OV_CHECK("Fog.Source.SFile.ERRORMANAGER_FReadFile", ::Fog::Source::SFile::d2lua_ov_13177, "nppnpppn");
+D2LUA_OV_CHECK("Fog.Source.SFile.ERRORMANAGER_FGetFileSize", ::Fog::Source::SFile::d2lua_ov_13178, "npp");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_SetFilePointerThunk", ::Fog::Source::SFile::d2lua_ov_13179, "npnpn");
+D2LUA_OV_CHECK("Fog.Source.SFile.thunk_CreateFileA", ::Fog::Source::SFile::d2lua_ov_13180, "ppnnpnnp");
+D2LUA_OV_CHECK("Fog.Source.SFile.thunk_DeleteFileA", ::Fog::Source::SFile::d2lua_ov_13181, "vp");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_Win32CloseHandle", ::Fog::Source::SFile::d2lua_ov_13182, "np");
+D2LUA_OV_CHECK("Fog.Source.SFile.thunk_ReadFile", ::Fog::Source::SFile::d2lua_ov_13183, "nppnpp");
+D2LUA_OV_CHECK("Fog.Source.SFile.thunk_WriteFile", ::Fog::Source::SFile::d2lua_ov_13184, "nppnpp");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_Win32SetFilePointer", ::Fog::Source::SFile::d2lua_ov_13185, "npnpn");
+D2LUA_OV_CHECK("Fog.Source.SFile.SafeCreateDirectoryTree", ::Fog::Source::SFile::d2lua_ov_13186, "np");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_EnsurePathEndsWithBackslash", ::Fog::Source::SFile::d2lua_ov_13187, "npn");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_GetExecutableDirectory", ::Fog::Source::SFile::d2lua_ov_13188, "npn");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_GetInstallPath", ::Fog::Source::SFile::d2lua_ov_13189, "npn");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_GetBlizzardAppDataPath", ::Fog::Source::SFile::d2lua_ov_13162, "npn");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_GetBlizzardAppDataPath", ::Fog::Source::SFile::d2lua_ov_13190, "npn");
 #endif
-D2LUA_OV_CHECK("Fog.Source.SFile.GetUseDirectCommand", ::Fog::Source::SFile::d2lua_ov_13163, "n");
+D2LUA_OV_CHECK("Fog.Source.SFile.GetUseDirectCommand", ::Fog::Source::SFile::d2lua_ov_13191, "n");
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_GetSaveGamePath", ::Fog::Source::SFile::d2lua_ov_13164, "bpn");
-#endif
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_MoveDirectoryRecursive", ::Fog::Source::SFile::d2lua_ov_13165, "npp");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_GetSaveGamePath", ::Fog::Source::SFile::d2lua_ov_13192, "bpn");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Source.SFile.GetAndCreateSavePath", ::Fog::Source::SFile::d2lua_ov_13166, "vpn");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_MoveDirectoryRecursive", ::Fog::Source::SFile::d2lua_ov_13193, "npp");
 #endif
-D2LUA_OV_CHECK("Fog.Source.SFile.Unreferenced_00407260", ::Fog::Source::SFile::d2lua_ov_13167, "pp");
-D2LUA_OV_CHECK("Fog.Source.SFile.Unreferenced_00407270", ::Fog::Source::SFile::d2lua_ov_13168, "pp");
-D2LUA_OV_CHECK("Fog.Source.SFile.Unreferenced_00407280", ::Fog::Source::SFile::d2lua_ov_13169, "nn");
-D2LUA_OV_CHECK("Fog.Source.SFile.Unreferenced_00407290", ::Fog::Source::SFile::d2lua_ov_13170, "nn");
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_CalculateBufferOffset", ::Fog::Source::SFile::d2lua_ov_13171, "nnn");
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_GetGlobalPointer", ::Fog::Source::SFile::d2lua_ov_13174, "p");
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_JulianDayNumber", ::Fog::Source::SFile::d2lua_ov_13175, "nnnn");
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_GregorianCalendarFromJulian", ::Fog::Source::SFile::d2lua_ov_13176, "vnppp");
-D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_DeleteOldLogFiles", ::Fog::Source::SFile::d2lua_ov_13177, "vp");
-D2LUA_OV_CHECK("Fog.Source.SFile.LOGFILE_StoreGameStartupInfo", ::Fog::Source::SFile::d2lua_ov_13178, "v");
-D2LUA_OV_CHECK("Fog.Source.SFile.FILETOOLS_SetLogFilePathWithoutDateAndExtension2", ::Fog::Source::SFile::d2lua_ov_13179, "vp");
+#if defined(_WIN32)
+D2LUA_OV_CHECK("Fog.Source.SFile.GetAndCreateSavePath", ::Fog::Source::SFile::d2lua_ov_13194, "vpn");
+#endif
+D2LUA_OV_CHECK("Fog.Source.SFile.Unreferenced_00407260", ::Fog::Source::SFile::d2lua_ov_13195, "pp");
+D2LUA_OV_CHECK("Fog.Source.SFile.Unreferenced_00407270", ::Fog::Source::SFile::d2lua_ov_13196, "pp");
+D2LUA_OV_CHECK("Fog.Source.SFile.Unreferenced_00407280", ::Fog::Source::SFile::d2lua_ov_13197, "nn");
+D2LUA_OV_CHECK("Fog.Source.SFile.Unreferenced_00407290", ::Fog::Source::SFile::d2lua_ov_13198, "nn");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_CalculateBufferOffset", ::Fog::Source::SFile::d2lua_ov_13199, "nnn");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_GetGlobalPointer", ::Fog::Source::SFile::d2lua_ov_13202, "p");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_JulianDayNumber", ::Fog::Source::SFile::d2lua_ov_13203, "nnnn");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_GregorianCalendarFromJulian", ::Fog::Source::SFile::d2lua_ov_13204, "vnppp");
+D2LUA_OV_CHECK("Fog.Source.SFile.SFILE_DeleteOldLogFiles", ::Fog::Source::SFile::d2lua_ov_13205, "vp");
+D2LUA_OV_CHECK("Fog.Source.SFile.LOGFILE_StoreGameStartupInfo", ::Fog::Source::SFile::d2lua_ov_13206, "v");
+D2LUA_OV_CHECK("Fog.Source.SFile.FILETOOLS_SetLogFilePathWithoutDateAndExtension2", ::Fog::Source::SFile::d2lua_ov_13207, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(13146, "Fog.Source.SFile.SFILE_InitializeFileSystem", ::Fog::Source::SFile::d2lua_ov_13146, 6, "vnn", ""),
-    D2LUA_OV(13147, "Fog.Source.SFile.ARCHIVE_OpenD2FileWrap", ::Fog::Source::SFile::d2lua_ov_13147, 6, "npp", "char|D2MPQFileStrc"),
-    D2LUA_OV(13148, "Fog.Source.SFile.ERRORMANAGER_FCloseFile", ::Fog::Source::SFile::d2lua_ov_13148, 6, "vp", "D2MPQFileStrc"),
-    D2LUA_OV(13149, "Fog.Source.SFile.ERRORMANAGER_FReadFile", ::Fog::Source::SFile::d2lua_ov_13149, 6, "nppnpppn", "D2MPQFileStrc|void|uint32_t|LPOVERLAPPED|D2StormAsyncCompletionStrc"),
-    D2LUA_OV(13150, "Fog.Source.SFile.ERRORMANAGER_FGetFileSize", ::Fog::Source::SFile::d2lua_ov_13150, 6, "npp", "D2MPQFileStrc|LPDWORD"),
-    D2LUA_OV(13151, "Fog.Source.SFile.SFILE_SetFilePointerThunk", ::Fog::Source::SFile::d2lua_ov_13151, 6, "npnpn", "D2MPQFileStrc|int"),
-    D2LUA_OV(13152, "Fog.Source.SFile.thunk_CreateFileA", ::Fog::Source::SFile::d2lua_ov_13152, 6, "ppnnpnnp", "HANDLE|LPCSTR|LPSECURITY_ATTRIBUTES|HANDLE"),
-    D2LUA_OV(13153, "Fog.Source.SFile.thunk_DeleteFileA", ::Fog::Source::SFile::d2lua_ov_13153, 6, "vp", "LPCSTR"),
-    D2LUA_OV(13154, "Fog.Source.SFile.SFILE_Win32CloseHandle", ::Fog::Source::SFile::d2lua_ov_13154, 6, "np", "HANDLE"),
-    D2LUA_OV(13155, "Fog.Source.SFile.thunk_ReadFile", ::Fog::Source::SFile::d2lua_ov_13155, 6, "nppnpp", "HANDLE|LPVOID|LPDWORD|LPOVERLAPPED"),
-    D2LUA_OV(13156, "Fog.Source.SFile.thunk_WriteFile", ::Fog::Source::SFile::d2lua_ov_13156, 6, "nppnpp", "HANDLE|LPCVOID|LPDWORD|LPOVERLAPPED"),
-    D2LUA_OV(13157, "Fog.Source.SFile.SFILE_Win32SetFilePointer", ::Fog::Source::SFile::d2lua_ov_13157, 6, "npnpn", "HANDLE|PLONG"),
-    D2LUA_OV(13158, "Fog.Source.SFile.SafeCreateDirectoryTree", ::Fog::Source::SFile::d2lua_ov_13158, 6, "np", "char"),
-    D2LUA_OV(13159, "Fog.Source.SFile.SFILE_EnsurePathEndsWithBackslash", ::Fog::Source::SFile::d2lua_ov_13159, 6, "npn", "char"),
-    D2LUA_OV(13160, "Fog.Source.SFile.SFILE_GetExecutableDirectory", ::Fog::Source::SFile::d2lua_ov_13160, 6, "npn", "char"),
-    D2LUA_OV(13161, "Fog.Source.SFile.SFILE_GetInstallPath", ::Fog::Source::SFile::d2lua_ov_13161, 6, "npn", "LPSTR"),
+    D2LUA_OV(13174, "Fog.Source.SFile.SFILE_InitializeFileSystem", ::Fog::Source::SFile::d2lua_ov_13174, 6, "vnn", ""),
+    D2LUA_OV(13175, "Fog.Source.SFile.ARCHIVE_OpenD2FileWrap", ::Fog::Source::SFile::d2lua_ov_13175, 6, "npp", "char|D2MPQFileStrc"),
+    D2LUA_OV(13176, "Fog.Source.SFile.ERRORMANAGER_FCloseFile", ::Fog::Source::SFile::d2lua_ov_13176, 6, "vp", "D2MPQFileStrc"),
+    D2LUA_OV(13177, "Fog.Source.SFile.ERRORMANAGER_FReadFile", ::Fog::Source::SFile::d2lua_ov_13177, 6, "nppnpppn", "D2MPQFileStrc|void|uint32_t|LPOVERLAPPED|D2StormAsyncCompletionStrc"),
+    D2LUA_OV(13178, "Fog.Source.SFile.ERRORMANAGER_FGetFileSize", ::Fog::Source::SFile::d2lua_ov_13178, 6, "npp", "D2MPQFileStrc|LPDWORD"),
+    D2LUA_OV(13179, "Fog.Source.SFile.SFILE_SetFilePointerThunk", ::Fog::Source::SFile::d2lua_ov_13179, 6, "npnpn", "D2MPQFileStrc|int"),
+    D2LUA_OV(13180, "Fog.Source.SFile.thunk_CreateFileA", ::Fog::Source::SFile::d2lua_ov_13180, 6, "ppnnpnnp", "HANDLE|LPCSTR|LPSECURITY_ATTRIBUTES|HANDLE"),
+    D2LUA_OV(13181, "Fog.Source.SFile.thunk_DeleteFileA", ::Fog::Source::SFile::d2lua_ov_13181, 6, "vp", "LPCSTR"),
+    D2LUA_OV(13182, "Fog.Source.SFile.SFILE_Win32CloseHandle", ::Fog::Source::SFile::d2lua_ov_13182, 6, "np", "HANDLE"),
+    D2LUA_OV(13183, "Fog.Source.SFile.thunk_ReadFile", ::Fog::Source::SFile::d2lua_ov_13183, 6, "nppnpp", "HANDLE|LPVOID|LPDWORD|LPOVERLAPPED"),
+    D2LUA_OV(13184, "Fog.Source.SFile.thunk_WriteFile", ::Fog::Source::SFile::d2lua_ov_13184, 6, "nppnpp", "HANDLE|LPCVOID|LPDWORD|LPOVERLAPPED"),
+    D2LUA_OV(13185, "Fog.Source.SFile.SFILE_Win32SetFilePointer", ::Fog::Source::SFile::d2lua_ov_13185, 6, "npnpn", "HANDLE|PLONG"),
+    D2LUA_OV(13186, "Fog.Source.SFile.SafeCreateDirectoryTree", ::Fog::Source::SFile::d2lua_ov_13186, 6, "np", "char"),
+    D2LUA_OV(13187, "Fog.Source.SFile.SFILE_EnsurePathEndsWithBackslash", ::Fog::Source::SFile::d2lua_ov_13187, 6, "npn", "char"),
+    D2LUA_OV(13188, "Fog.Source.SFile.SFILE_GetExecutableDirectory", ::Fog::Source::SFile::d2lua_ov_13188, 6, "npn", "char"),
+    D2LUA_OV(13189, "Fog.Source.SFile.SFILE_GetInstallPath", ::Fog::Source::SFile::d2lua_ov_13189, 6, "npn", "LPSTR"),
 #if defined(_WIN32)
-    D2LUA_OV(13162, "Fog.Source.SFile.SFILE_GetBlizzardAppDataPath", ::Fog::Source::SFile::d2lua_ov_13162, 6, "npn", "char"),
+    D2LUA_OV(13190, "Fog.Source.SFile.SFILE_GetBlizzardAppDataPath", ::Fog::Source::SFile::d2lua_ov_13190, 6, "npn", "char"),
 #endif
-    D2LUA_OV(13163, "Fog.Source.SFile.GetUseDirectCommand", ::Fog::Source::SFile::d2lua_ov_13163, 6, "n", ""),
+    D2LUA_OV(13191, "Fog.Source.SFile.GetUseDirectCommand", ::Fog::Source::SFile::d2lua_ov_13191, 6, "n", ""),
 #if defined(_WIN32)
-    D2LUA_OV(13164, "Fog.Source.SFile.SFILE_GetSaveGamePath", ::Fog::Source::SFile::d2lua_ov_13164, 6, "bpn", "LPSTR"),
-#endif
-#if defined(_WIN32)
-    D2LUA_OV(13165, "Fog.Source.SFile.SFILE_MoveDirectoryRecursive", ::Fog::Source::SFile::d2lua_ov_13165, 6, "npp", "LPCSTR|LPCSTR"),
+    D2LUA_OV(13192, "Fog.Source.SFile.SFILE_GetSaveGamePath", ::Fog::Source::SFile::d2lua_ov_13192, 6, "bpn", "LPSTR"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(13166, "Fog.Source.SFile.GetAndCreateSavePath", ::Fog::Source::SFile::d2lua_ov_13166, 6, "vpn", "char"),
+    D2LUA_OV(13193, "Fog.Source.SFile.SFILE_MoveDirectoryRecursive", ::Fog::Source::SFile::d2lua_ov_13193, 6, "npp", "LPCSTR|LPCSTR"),
 #endif
-    D2LUA_OV(13167, "Fog.Source.SFile.Unreferenced_00407260", ::Fog::Source::SFile::d2lua_ov_13167, 6, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV(13168, "Fog.Source.SFile.Unreferenced_00407270", ::Fog::Source::SFile::d2lua_ov_13168, 6, "pp", "char|char"),
-    D2LUA_OV(13169, "Fog.Source.SFile.Unreferenced_00407280", ::Fog::Source::SFile::d2lua_ov_13169, 6, "nn", ""),
-    D2LUA_OV(13170, "Fog.Source.SFile.Unreferenced_00407290", ::Fog::Source::SFile::d2lua_ov_13170, 6, "nn", ""),
-    D2LUA_OV(13171, "Fog.Source.SFile.SFILE_CalculateBufferOffset", ::Fog::Source::SFile::d2lua_ov_13171, 6, "nnn", ""),
-    D2LUA_OV_REFUSED(13172, "Fog.Source.SFile.ERRORMANAGER_SprintfToBuffer", nullptr, 6, "ppp", 1),
-    D2LUA_OV_REFUSED(13173, "Fog.Source.SFile.ERRORMANAGER_SnprintfTerminated", nullptr, 6, "ppnp", 1),
-    D2LUA_OV(13174, "Fog.Source.SFile.SFILE_GetGlobalPointer", ::Fog::Source::SFile::d2lua_ov_13174, 6, "p", "D2SystemInfoStrc"),
-    D2LUA_OV(13175, "Fog.Source.SFile.SFILE_JulianDayNumber", ::Fog::Source::SFile::d2lua_ov_13175, 6, "nnnn", ""),
-    D2LUA_OV(13176, "Fog.Source.SFile.SFILE_GregorianCalendarFromJulian", ::Fog::Source::SFile::d2lua_ov_13176, 6, "vnppp", "int|int|int"),
-    D2LUA_OV(13177, "Fog.Source.SFile.SFILE_DeleteOldLogFiles", ::Fog::Source::SFile::d2lua_ov_13177, 6, "vp", "char"),
-    D2LUA_OV(13178, "Fog.Source.SFile.LOGFILE_StoreGameStartupInfo", ::Fog::Source::SFile::d2lua_ov_13178, 6, "v", ""),
-    D2LUA_OV(13179, "Fog.Source.SFile.FILETOOLS_SetLogFilePathWithoutDateAndExtension2", ::Fog::Source::SFile::d2lua_ov_13179, 6, "vp", "char"),
+#if defined(_WIN32)
+    D2LUA_OV(13194, "Fog.Source.SFile.GetAndCreateSavePath", ::Fog::Source::SFile::d2lua_ov_13194, 6, "vpn", "char"),
+#endif
+    D2LUA_OV(13195, "Fog.Source.SFile.Unreferenced_00407260", ::Fog::Source::SFile::d2lua_ov_13195, 6, "pp", "uint32_t|uint32_t"),
+    D2LUA_OV(13196, "Fog.Source.SFile.Unreferenced_00407270", ::Fog::Source::SFile::d2lua_ov_13196, 6, "pp", "char|char"),
+    D2LUA_OV(13197, "Fog.Source.SFile.Unreferenced_00407280", ::Fog::Source::SFile::d2lua_ov_13197, 6, "nn", ""),
+    D2LUA_OV(13198, "Fog.Source.SFile.Unreferenced_00407290", ::Fog::Source::SFile::d2lua_ov_13198, 6, "nn", ""),
+    D2LUA_OV(13199, "Fog.Source.SFile.SFILE_CalculateBufferOffset", ::Fog::Source::SFile::d2lua_ov_13199, 6, "nnn", ""),
+    D2LUA_OV_REFUSED(13200, "Fog.Source.SFile.ERRORMANAGER_SprintfToBuffer", nullptr, 6, "ppp", 1),
+    D2LUA_OV_REFUSED(13201, "Fog.Source.SFile.ERRORMANAGER_SnprintfTerminated", nullptr, 6, "ppnp", 1),
+    D2LUA_OV(13202, "Fog.Source.SFile.SFILE_GetGlobalPointer", ::Fog::Source::SFile::d2lua_ov_13202, 6, "p", "D2SystemInfoStrc"),
+    D2LUA_OV(13203, "Fog.Source.SFile.SFILE_JulianDayNumber", ::Fog::Source::SFile::d2lua_ov_13203, 6, "nnnn", ""),
+    D2LUA_OV(13204, "Fog.Source.SFile.SFILE_GregorianCalendarFromJulian", ::Fog::Source::SFile::d2lua_ov_13204, 6, "vnppp", "int|int|int"),
+    D2LUA_OV(13205, "Fog.Source.SFile.SFILE_DeleteOldLogFiles", ::Fog::Source::SFile::d2lua_ov_13205, 6, "vp", "char"),
+    D2LUA_OV(13206, "Fog.Source.SFile.LOGFILE_StoreGameStartupInfo", ::Fog::Source::SFile::d2lua_ov_13206, 6, "v", ""),
+    D2LUA_OV(13207, "Fog.Source.SFile.FILETOOLS_SetLogFilePathWithoutDateAndExtension2", ::Fog::Source::SFile::d2lua_ov_13207, 6, "vp", "char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Fog_Source_SFile = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

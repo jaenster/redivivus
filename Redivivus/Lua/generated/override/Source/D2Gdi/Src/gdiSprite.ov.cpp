@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11356 = &RENDERER_WINDOWED_GetPalettePointer; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11357 = &RENDERER_WINDOWED_UpdateScaleFactor; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11358 = &RENDERER_WINDOWED_ValidateDC6Visibility; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11359 = &RENDERER_WINDOWED_CalculateCropRect; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11360 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, BYTE *)>(&DrawImage); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11361 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, int)>(&DrawShiftedImage); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11362 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, int, int, int)>(&DrawVerticalCropImage); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11363 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, void *, int32_t)>(&DrawClippedImage); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11364 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int)>(&DrawShadow); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11365 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, BYTE)>(&DrawImageFast); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11366 = static_cast<void (__fastcall *)(int, int)>(&DebugFillBackBuffer); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11367 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, int, BYTE *)>(&DrawPerspectiveImage); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11384 = &RENDERER_WINDOWED_GetPalettePointer; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11385 = &RENDERER_WINDOWED_UpdateScaleFactor; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11386 = &RENDERER_WINDOWED_ValidateDC6Visibility; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11387 = &RENDERER_WINDOWED_CalculateCropRect; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11388 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, BYTE *)>(&DrawImage); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11389 = static_cast<BOOL (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, int)>(&DrawShiftedImage); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11390 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, int, int, int)>(&DrawVerticalCropImage); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11391 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int32_t, int32_t, void *, int32_t)>(&DrawClippedImage); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11392 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int)>(&DrawShadow); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11393 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, BYTE)>(&DrawImageFast); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11394 = static_cast<void (__fastcall *)(int, int)>(&DebugFillBackBuffer); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11395 = static_cast<void (__fastcall *)(D2GfxDataStrc *, int, int, DWORD, int, int, BYTE *)>(&DrawPerspectiveImage); }
 
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetPalettePointer", ::D2Gdi::Renderer::Windowed::d2lua_ov_11356, "pnp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_UpdateScaleFactor", ::D2Gdi::Renderer::Windowed::d2lua_ov_11357, "vn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_ValidateDC6Visibility", ::D2Gdi::Renderer::Windowed::d2lua_ov_11358, "npnnn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_CalculateCropRect", ::D2Gdi::Renderer::Windowed::d2lua_ov_11359, "npnnpp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11360, "npnnnnp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawShiftedImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11361, "npnnnnn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawVerticalCropImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11362, "vpnnnnn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawClippedImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11363, "vpnnpn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawShadow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11364, "vpnn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawImageFast", ::D2Gdi::Renderer::Windowed::d2lua_ov_11365, "vpnnn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DebugFillBackBuffer", ::D2Gdi::Renderer::Windowed::d2lua_ov_11366, "vnn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawPerspectiveImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11367, "vpnnnnnp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetPalettePointer", ::D2Gdi::Renderer::Windowed::d2lua_ov_11384, "pnp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_UpdateScaleFactor", ::D2Gdi::Renderer::Windowed::d2lua_ov_11385, "vn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_ValidateDC6Visibility", ::D2Gdi::Renderer::Windowed::d2lua_ov_11386, "npnnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_CalculateCropRect", ::D2Gdi::Renderer::Windowed::d2lua_ov_11387, "npnnpp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11388, "npnnnnp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawShiftedImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11389, "npnnnnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawVerticalCropImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11390, "vpnnnnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawClippedImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11391, "vpnnpn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawShadow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11392, "vpnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawImageFast", ::D2Gdi::Renderer::Windowed::d2lua_ov_11393, "vpnnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DebugFillBackBuffer", ::D2Gdi::Renderer::Windowed::d2lua_ov_11394, "vnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawPerspectiveImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11395, "vpnnnnnp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11356, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetPalettePointer", ::D2Gdi::Renderer::Windowed::d2lua_ov_11356, 4, "pnp", "BYTE|uint32_t"),
-    D2LUA_OV(11357, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_UpdateScaleFactor", ::D2Gdi::Renderer::Windowed::d2lua_ov_11357, 4, "vn", ""),
-    D2LUA_OV(11358, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_ValidateDC6Visibility", ::D2Gdi::Renderer::Windowed::d2lua_ov_11358, 4, "npnnn", "DC6Block"),
-    D2LUA_OV(11359, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_CalculateCropRect", ::D2Gdi::Renderer::Windowed::d2lua_ov_11359, 4, "npnnpp", "DC6Block|uint32_t|uint32_t"),
-    D2LUA_OV(11360, "D2Gdi.Renderer.Windowed.DrawImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11360, 4, "npnnnnp", "D2GfxDataStrc|BYTE"),
-    D2LUA_OV(11361, "D2Gdi.Renderer.Windowed.DrawShiftedImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11361, 4, "npnnnnn", "D2GfxDataStrc"),
-    D2LUA_OV(11362, "D2Gdi.Renderer.Windowed.DrawVerticalCropImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11362, 4, "vpnnnnn", "D2GfxDataStrc"),
-    D2LUA_OV(11363, "D2Gdi.Renderer.Windowed.DrawClippedImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11363, 4, "vpnnpn", "D2GfxDataStrc|void"),
-    D2LUA_OV(11364, "D2Gdi.Renderer.Windowed.DrawShadow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11364, 4, "vpnn", "D2GfxDataStrc"),
-    D2LUA_OV(11365, "D2Gdi.Renderer.Windowed.DrawImageFast", ::D2Gdi::Renderer::Windowed::d2lua_ov_11365, 4, "vpnnn", "D2GfxDataStrc"),
-    D2LUA_OV(11366, "D2Gdi.Renderer.Windowed.DebugFillBackBuffer", ::D2Gdi::Renderer::Windowed::d2lua_ov_11366, 4, "vnn", ""),
-    D2LUA_OV(11367, "D2Gdi.Renderer.Windowed.DrawPerspectiveImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11367, 4, "vpnnnnnp", "D2GfxDataStrc|BYTE"),
+    D2LUA_OV(11384, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetPalettePointer", ::D2Gdi::Renderer::Windowed::d2lua_ov_11384, 4, "pnp", "BYTE|uint32_t"),
+    D2LUA_OV(11385, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_UpdateScaleFactor", ::D2Gdi::Renderer::Windowed::d2lua_ov_11385, 4, "vn", ""),
+    D2LUA_OV(11386, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_ValidateDC6Visibility", ::D2Gdi::Renderer::Windowed::d2lua_ov_11386, 4, "npnnn", "DC6Block"),
+    D2LUA_OV(11387, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_CalculateCropRect", ::D2Gdi::Renderer::Windowed::d2lua_ov_11387, 4, "npnnpp", "DC6Block|uint32_t|uint32_t"),
+    D2LUA_OV(11388, "D2Gdi.Renderer.Windowed.DrawImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11388, 4, "npnnnnp", "D2GfxDataStrc|BYTE"),
+    D2LUA_OV(11389, "D2Gdi.Renderer.Windowed.DrawShiftedImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11389, 4, "npnnnnn", "D2GfxDataStrc"),
+    D2LUA_OV(11390, "D2Gdi.Renderer.Windowed.DrawVerticalCropImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11390, 4, "vpnnnnn", "D2GfxDataStrc"),
+    D2LUA_OV(11391, "D2Gdi.Renderer.Windowed.DrawClippedImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11391, 4, "vpnnpn", "D2GfxDataStrc|void"),
+    D2LUA_OV(11392, "D2Gdi.Renderer.Windowed.DrawShadow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11392, 4, "vpnn", "D2GfxDataStrc"),
+    D2LUA_OV(11393, "D2Gdi.Renderer.Windowed.DrawImageFast", ::D2Gdi::Renderer::Windowed::d2lua_ov_11393, 4, "vpnnn", "D2GfxDataStrc"),
+    D2LUA_OV(11394, "D2Gdi.Renderer.Windowed.DebugFillBackBuffer", ::D2Gdi::Renderer::Windowed::d2lua_ov_11394, 4, "vnn", ""),
+    D2LUA_OV(11395, "D2Gdi.Renderer.Windowed.DrawPerspectiveImage", ::D2Gdi::Renderer::Windowed::d2lua_ov_11395, 4, "vpnnnnnp", "D2GfxDataStrc|BYTE"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Gdi_Src_gdiSprite = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,39 +4,39 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5063 = &TXT_AllocTxt_objects; }
-namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5064 = &TXT_Objects_GetLine; }
-namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5065 = &TXT_FreeTxt_Objects; }
-namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5066 = &OBJECTTBLS_FreeObjGroupTxt; }
-namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5067 = &TXT_AllocTxt_objgroup; }
-namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5068 = &DATATBLS_GetObjGroupTxtRecord; }
-namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5069 = &TXT_AllocTxt_shrines; }
-namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5070 = &TXT_Shrines_GetLine; }
-namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5071 = &GetShrinesSize; }
-namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5072 = &TXT_Shrines_Free; }
+namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5091 = &TXT_AllocTxt_objects; }
+namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5092 = &TXT_Objects_GetLine; }
+namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5093 = &TXT_FreeTxt_Objects; }
+namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5094 = &OBJECTTBLS_FreeObjGroupTxt; }
+namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5095 = &TXT_AllocTxt_objgroup; }
+namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5096 = &DATATBLS_GetObjGroupTxtRecord; }
+namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5097 = &TXT_AllocTxt_shrines; }
+namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5098 = &TXT_Shrines_GetLine; }
+namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5099 = &GetShrinesSize; }
+namespace D2Common::DATATBLS::ObjectTbls { constexpr auto d2lua_ov_5100 = &TXT_Shrines_Free; }
 
-D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.TXT_AllocTxt_objects", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5063, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.TXT_Objects_GetLine", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5064, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.TXT_FreeTxt_Objects", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5065, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.OBJECTTBLS_FreeObjGroupTxt", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5066, "v");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.TXT_AllocTxt_objgroup", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5067, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.DATATBLS_GetObjGroupTxtRecord", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5068, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.TXT_AllocTxt_shrines", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5069, "vp");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.TXT_Shrines_GetLine", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5070, "pn");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.GetShrinesSize", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5071, "n");
-D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.TXT_Shrines_Free", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5072, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.TXT_AllocTxt_objects", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5091, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.TXT_Objects_GetLine", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5092, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.TXT_FreeTxt_Objects", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5093, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.OBJECTTBLS_FreeObjGroupTxt", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5094, "v");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.TXT_AllocTxt_objgroup", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5095, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.DATATBLS_GetObjGroupTxtRecord", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5096, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.TXT_AllocTxt_shrines", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5097, "vp");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.TXT_Shrines_GetLine", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5098, "pn");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.GetShrinesSize", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5099, "n");
+D2LUA_OV_CHECK("D2Common.DATATBLS.ObjectTbls.TXT_Shrines_Free", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5100, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(5063, "D2Common.DATATBLS.ObjectTbls.TXT_AllocTxt_objects", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5063, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5064, "D2Common.DATATBLS.ObjectTbls.TXT_Objects_GetLine", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5064, 6, "pn", "D2ObjectsTxt"),
-    D2LUA_OV(5065, "D2Common.DATATBLS.ObjectTbls.TXT_FreeTxt_Objects", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5065, 6, "v", ""),
-    D2LUA_OV(5066, "D2Common.DATATBLS.ObjectTbls.OBJECTTBLS_FreeObjGroupTxt", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5066, 6, "v", ""),
-    D2LUA_OV(5067, "D2Common.DATATBLS.ObjectTbls.TXT_AllocTxt_objgroup", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5067, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5068, "D2Common.DATATBLS.ObjectTbls.DATATBLS_GetObjGroupTxtRecord", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5068, 6, "pn", "D2ObjGroupTxt"),
-    D2LUA_OV(5069, "D2Common.DATATBLS.ObjectTbls.TXT_AllocTxt_shrines", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5069, 6, "vp", "D2PoolManagerStrc"),
-    D2LUA_OV(5070, "D2Common.DATATBLS.ObjectTbls.TXT_Shrines_GetLine", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5070, 6, "pn", "D2ShrinesTxt"),
-    D2LUA_OV(5071, "D2Common.DATATBLS.ObjectTbls.GetShrinesSize", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5071, 6, "n", ""),
-    D2LUA_OV(5072, "D2Common.DATATBLS.ObjectTbls.TXT_Shrines_Free", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5072, 6, "v", ""),
+    D2LUA_OV(5091, "D2Common.DATATBLS.ObjectTbls.TXT_AllocTxt_objects", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5091, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5092, "D2Common.DATATBLS.ObjectTbls.TXT_Objects_GetLine", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5092, 6, "pn", "D2ObjectsTxt"),
+    D2LUA_OV(5093, "D2Common.DATATBLS.ObjectTbls.TXT_FreeTxt_Objects", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5093, 6, "v", ""),
+    D2LUA_OV(5094, "D2Common.DATATBLS.ObjectTbls.OBJECTTBLS_FreeObjGroupTxt", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5094, 6, "v", ""),
+    D2LUA_OV(5095, "D2Common.DATATBLS.ObjectTbls.TXT_AllocTxt_objgroup", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5095, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5096, "D2Common.DATATBLS.ObjectTbls.DATATBLS_GetObjGroupTxtRecord", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5096, 6, "pn", "D2ObjGroupTxt"),
+    D2LUA_OV(5097, "D2Common.DATATBLS.ObjectTbls.TXT_AllocTxt_shrines", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5097, 6, "vp", "D2PoolManagerStrc"),
+    D2LUA_OV(5098, "D2Common.DATATBLS.ObjectTbls.TXT_Shrines_GetLine", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5098, 6, "pn", "D2ShrinesTxt"),
+    D2LUA_OV(5099, "D2Common.DATATBLS.ObjectTbls.GetShrinesSize", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5099, 6, "n", ""),
+    D2LUA_OV(5100, "D2Common.DATATBLS.ObjectTbls.TXT_Shrines_Free", ::D2Common::DATATBLS::ObjectTbls::d2lua_ov_5100, 6, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_DataTbls_ObjectTbls = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,93 +4,93 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game { constexpr auto d2lua_ov_7255 = &CLIENT_GetSaveCompleteClient; }
-namespace D2Game { constexpr auto d2lua_ov_7256 = &CLIENT_GetFirstActiveClient; }
-namespace D2Game { constexpr auto d2lua_ov_7257 = &thunk_QSERVER_CountClientsWithStatusFlag0x20; }
-namespace D2Game { constexpr auto d2lua_ov_7258 = &PLAYERSAVE_EnableSaveFileWriting; }
-namespace D2Game { constexpr auto d2lua_ov_7259 = &QSERVER_FindUnitInFirstActiveGame; }
-namespace D2Game { constexpr auto d2lua_ov_7260 = &QSERVER_GetActFromFirstActiveGame; }
-namespace D2Game { constexpr auto d2lua_ov_7261 = &QSERVER_CountMonstersInFirstActiveGame; }
-namespace D2Game { constexpr auto d2lua_ov_7262 = &QSERVER_FindRoomInFirstActiveGame; }
-namespace D2Game { constexpr auto d2lua_ov_7263 = &GAME_ClearGlobalFlag_Thunk; }
-namespace D2Game { constexpr auto d2lua_ov_7264 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *, int32_t, int32_t)>(&nullsub); }
-namespace D2Game { constexpr auto d2lua_ov_7265 = &SUNITDMG_DebugTraceAvoidRoll; }
-namespace D2Game { constexpr auto d2lua_ov_7266 = &nullsub_7Arg; }
-namespace D2Game { constexpr auto d2lua_ov_7267 = &nullsub_B; }
-namespace D2Game { constexpr auto d2lua_ov_7268 = &QSERVER_CountClientsWithStatusFlag0x20; }
-namespace D2Game { constexpr auto d2lua_ov_7269 = &QUESTS_SetDebugPrint; }
-namespace D2Game { constexpr auto d2lua_ov_7270 = &GAME_ClearGlobalFlag; }
-namespace D2Game { constexpr auto d2lua_ov_7271 = &TASK_InitializeClock; }
-namespace D2Game { constexpr auto d2lua_ov_7272 = &TASK_GetTimeUntilNextTask; }
-namespace D2Game { constexpr auto d2lua_ov_7273 = &Q33_SetCompleteForPartyMember; }
-namespace D2Game { constexpr auto d2lua_ov_7274 = &Q03_AutoCompleteIfHighLevel; }
-namespace D2Game { constexpr auto d2lua_ov_7275 = &Q11_SetTaintedSunRewardOnPartyMember; }
-namespace D2Game { constexpr auto d2lua_ov_7276 = &Q11_OnEndCallback; }
-namespace D2Game { constexpr auto d2lua_ov_7277 = &Q12_SetArcaneCompleteOnPartyMember; }
-namespace D2Game { constexpr auto d2lua_ov_7278 = &MONSTER_ScheduleEventOnGetHitOrDeath; }
-namespace D2Game { constexpr auto d2lua_ov_7279 = &Q24_PartyMember_SetAbleGoToAct4; }
-namespace D2Game { constexpr auto d2lua_ov_7280 = &SKILLSSOR_StatExpireCallback_ClearStateSetFlag; }
-namespace D2Game { constexpr auto d2lua_ov_7281 = &SKILLSASS_StatExpireCallback_ClearState2; }
-namespace D2Game { constexpr auto d2lua_ov_7282 = &MONSTERAI_FlagIfDeadOrNull; }
+namespace D2Game { constexpr auto d2lua_ov_7283 = &CLIENT_GetSaveCompleteClient; }
+namespace D2Game { constexpr auto d2lua_ov_7284 = &CLIENT_GetFirstActiveClient; }
+namespace D2Game { constexpr auto d2lua_ov_7285 = &thunk_QSERVER_CountClientsWithStatusFlag0x20; }
+namespace D2Game { constexpr auto d2lua_ov_7286 = &PLAYERSAVE_EnableSaveFileWriting; }
+namespace D2Game { constexpr auto d2lua_ov_7287 = &QSERVER_FindUnitInFirstActiveGame; }
+namespace D2Game { constexpr auto d2lua_ov_7288 = &QSERVER_GetActFromFirstActiveGame; }
+namespace D2Game { constexpr auto d2lua_ov_7289 = &QSERVER_CountMonstersInFirstActiveGame; }
+namespace D2Game { constexpr auto d2lua_ov_7290 = &QSERVER_FindRoomInFirstActiveGame; }
+namespace D2Game { constexpr auto d2lua_ov_7291 = &GAME_ClearGlobalFlag_Thunk; }
+namespace D2Game { constexpr auto d2lua_ov_7292 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *, int32_t, int32_t)>(&nullsub); }
+namespace D2Game { constexpr auto d2lua_ov_7293 = &SUNITDMG_DebugTraceAvoidRoll; }
+namespace D2Game { constexpr auto d2lua_ov_7294 = &nullsub_7Arg; }
+namespace D2Game { constexpr auto d2lua_ov_7295 = &nullsub_B; }
+namespace D2Game { constexpr auto d2lua_ov_7296 = &QSERVER_CountClientsWithStatusFlag0x20; }
+namespace D2Game { constexpr auto d2lua_ov_7297 = &QUESTS_SetDebugPrint; }
+namespace D2Game { constexpr auto d2lua_ov_7298 = &GAME_ClearGlobalFlag; }
+namespace D2Game { constexpr auto d2lua_ov_7299 = &TASK_InitializeClock; }
+namespace D2Game { constexpr auto d2lua_ov_7300 = &TASK_GetTimeUntilNextTask; }
+namespace D2Game { constexpr auto d2lua_ov_7301 = &Q33_SetCompleteForPartyMember; }
+namespace D2Game { constexpr auto d2lua_ov_7302 = &Q03_AutoCompleteIfHighLevel; }
+namespace D2Game { constexpr auto d2lua_ov_7303 = &Q11_SetTaintedSunRewardOnPartyMember; }
+namespace D2Game { constexpr auto d2lua_ov_7304 = &Q11_OnEndCallback; }
+namespace D2Game { constexpr auto d2lua_ov_7305 = &Q12_SetArcaneCompleteOnPartyMember; }
+namespace D2Game { constexpr auto d2lua_ov_7306 = &MONSTER_ScheduleEventOnGetHitOrDeath; }
+namespace D2Game { constexpr auto d2lua_ov_7307 = &Q24_PartyMember_SetAbleGoToAct4; }
+namespace D2Game { constexpr auto d2lua_ov_7308 = &SKILLSSOR_StatExpireCallback_ClearStateSetFlag; }
+namespace D2Game { constexpr auto d2lua_ov_7309 = &SKILLSASS_StatExpireCallback_ClearState2; }
+namespace D2Game { constexpr auto d2lua_ov_7310 = &MONSTERAI_FlagIfDeadOrNull; }
 
-D2LUA_OV_CHECK("D2Game.CLIENT_GetSaveCompleteClient", ::D2Game::d2lua_ov_7255, "vpp");
-D2LUA_OV_CHECK("D2Game.CLIENT_GetFirstActiveClient", ::D2Game::d2lua_ov_7256, "vnp");
-D2LUA_OV_CHECK("D2Game.thunk_QSERVER_CountClientsWithStatusFlag0x20", ::D2Game::d2lua_ov_7257, "n");
-D2LUA_OV_CHECK("D2Game.PLAYERSAVE_EnableSaveFileWriting", ::D2Game::d2lua_ov_7258, "vn");
-D2LUA_OV_CHECK("D2Game.QSERVER_FindUnitInFirstActiveGame", ::D2Game::d2lua_ov_7259, "wnn");
-D2LUA_OV_CHECK("D2Game.QSERVER_GetActFromFirstActiveGame", ::D2Game::d2lua_ov_7260, "pn");
-D2LUA_OV_CHECK("D2Game.QSERVER_CountMonstersInFirstActiveGame", ::D2Game::d2lua_ov_7261, "n");
-D2LUA_OV_CHECK("D2Game.QSERVER_FindRoomInFirstActiveGame", ::D2Game::d2lua_ov_7262, "pnnn");
-D2LUA_OV_CHECK("D2Game.GAME_ClearGlobalFlag_Thunk", ::D2Game::d2lua_ov_7263, "v");
-D2LUA_OV_CHECK("D2Game.nullsub", ::D2Game::d2lua_ov_7264, "vpwwnn");
-D2LUA_OV_CHECK("D2Game.SUNITDMG_DebugTraceAvoidRoll", ::D2Game::d2lua_ov_7265, "vpwwnnp");
-D2LUA_OV_CHECK("D2Game.nullsub_7Arg", ::D2Game::d2lua_ov_7266, "vwnnnnpn");
-D2LUA_OV_CHECK("D2Game.nullsub_B", ::D2Game::d2lua_ov_7267, "vwnp");
-D2LUA_OV_CHECK("D2Game.QSERVER_CountClientsWithStatusFlag0x20", ::D2Game::d2lua_ov_7268, "n");
-D2LUA_OV_CHECK("D2Game.QUESTS_SetDebugPrint", ::D2Game::d2lua_ov_7269, "vn");
-D2LUA_OV_CHECK("D2Game.GAME_ClearGlobalFlag", ::D2Game::d2lua_ov_7270, "v");
-D2LUA_OV_CHECK("D2Game.TASK_InitializeClock", ::D2Game::d2lua_ov_7271, "v");
-D2LUA_OV_CHECK("D2Game.TASK_GetTimeUntilNextTask", ::D2Game::d2lua_ov_7272, "nn");
-D2LUA_OV_CHECK("D2Game.Q33_SetCompleteForPartyMember", ::D2Game::d2lua_ov_7273, "vpwp");
-D2LUA_OV_CHECK("D2Game.Q03_AutoCompleteIfHighLevel", ::D2Game::d2lua_ov_7274, "vpwp");
-D2LUA_OV_CHECK("D2Game.Q11_SetTaintedSunRewardOnPartyMember", ::D2Game::d2lua_ov_7275, "vpwp");
-D2LUA_OV_CHECK("D2Game.Q11_OnEndCallback", ::D2Game::d2lua_ov_7276, "npp");
-D2LUA_OV_CHECK("D2Game.Q12_SetArcaneCompleteOnPartyMember", ::D2Game::d2lua_ov_7277, "vpwp");
-D2LUA_OV_CHECK("D2Game.MONSTER_ScheduleEventOnGetHitOrDeath", ::D2Game::d2lua_ov_7278, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Q24_PartyMember_SetAbleGoToAct4", ::D2Game::d2lua_ov_7279, "npwp");
-D2LUA_OV_CHECK("D2Game.SKILLSSOR_StatExpireCallback_ClearStateSetFlag", ::D2Game::d2lua_ov_7280, "vwnp");
-D2LUA_OV_CHECK("D2Game.SKILLSASS_StatExpireCallback_ClearState2", ::D2Game::d2lua_ov_7281, "vwnp");
-D2LUA_OV_CHECK("D2Game.MONSTERAI_FlagIfDeadOrNull", ::D2Game::d2lua_ov_7282, "vwpn");
+D2LUA_OV_CHECK("D2Game.CLIENT_GetSaveCompleteClient", ::D2Game::d2lua_ov_7283, "vpp");
+D2LUA_OV_CHECK("D2Game.CLIENT_GetFirstActiveClient", ::D2Game::d2lua_ov_7284, "vnp");
+D2LUA_OV_CHECK("D2Game.thunk_QSERVER_CountClientsWithStatusFlag0x20", ::D2Game::d2lua_ov_7285, "n");
+D2LUA_OV_CHECK("D2Game.PLAYERSAVE_EnableSaveFileWriting", ::D2Game::d2lua_ov_7286, "vn");
+D2LUA_OV_CHECK("D2Game.QSERVER_FindUnitInFirstActiveGame", ::D2Game::d2lua_ov_7287, "wnn");
+D2LUA_OV_CHECK("D2Game.QSERVER_GetActFromFirstActiveGame", ::D2Game::d2lua_ov_7288, "pn");
+D2LUA_OV_CHECK("D2Game.QSERVER_CountMonstersInFirstActiveGame", ::D2Game::d2lua_ov_7289, "n");
+D2LUA_OV_CHECK("D2Game.QSERVER_FindRoomInFirstActiveGame", ::D2Game::d2lua_ov_7290, "pnnn");
+D2LUA_OV_CHECK("D2Game.GAME_ClearGlobalFlag_Thunk", ::D2Game::d2lua_ov_7291, "v");
+D2LUA_OV_CHECK("D2Game.nullsub", ::D2Game::d2lua_ov_7292, "vpwwnn");
+D2LUA_OV_CHECK("D2Game.SUNITDMG_DebugTraceAvoidRoll", ::D2Game::d2lua_ov_7293, "vpwwnnp");
+D2LUA_OV_CHECK("D2Game.nullsub_7Arg", ::D2Game::d2lua_ov_7294, "vwnnnnpn");
+D2LUA_OV_CHECK("D2Game.nullsub_B", ::D2Game::d2lua_ov_7295, "vwnp");
+D2LUA_OV_CHECK("D2Game.QSERVER_CountClientsWithStatusFlag0x20", ::D2Game::d2lua_ov_7296, "n");
+D2LUA_OV_CHECK("D2Game.QUESTS_SetDebugPrint", ::D2Game::d2lua_ov_7297, "vn");
+D2LUA_OV_CHECK("D2Game.GAME_ClearGlobalFlag", ::D2Game::d2lua_ov_7298, "v");
+D2LUA_OV_CHECK("D2Game.TASK_InitializeClock", ::D2Game::d2lua_ov_7299, "v");
+D2LUA_OV_CHECK("D2Game.TASK_GetTimeUntilNextTask", ::D2Game::d2lua_ov_7300, "nn");
+D2LUA_OV_CHECK("D2Game.Q33_SetCompleteForPartyMember", ::D2Game::d2lua_ov_7301, "vpwp");
+D2LUA_OV_CHECK("D2Game.Q03_AutoCompleteIfHighLevel", ::D2Game::d2lua_ov_7302, "vpwp");
+D2LUA_OV_CHECK("D2Game.Q11_SetTaintedSunRewardOnPartyMember", ::D2Game::d2lua_ov_7303, "vpwp");
+D2LUA_OV_CHECK("D2Game.Q11_OnEndCallback", ::D2Game::d2lua_ov_7304, "npp");
+D2LUA_OV_CHECK("D2Game.Q12_SetArcaneCompleteOnPartyMember", ::D2Game::d2lua_ov_7305, "vpwp");
+D2LUA_OV_CHECK("D2Game.MONSTER_ScheduleEventOnGetHitOrDeath", ::D2Game::d2lua_ov_7306, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Q24_PartyMember_SetAbleGoToAct4", ::D2Game::d2lua_ov_7307, "npwp");
+D2LUA_OV_CHECK("D2Game.SKILLSSOR_StatExpireCallback_ClearStateSetFlag", ::D2Game::d2lua_ov_7308, "vwnp");
+D2LUA_OV_CHECK("D2Game.SKILLSASS_StatExpireCallback_ClearState2", ::D2Game::d2lua_ov_7309, "vwnp");
+D2LUA_OV_CHECK("D2Game.MONSTERAI_FlagIfDeadOrNull", ::D2Game::d2lua_ov_7310, "vwpn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7255, "D2Game.CLIENT_GetSaveCompleteClient", ::D2Game::d2lua_ov_7255, 2, "vpp", "D2ClientStrc|D2ClientStrc"),
-    D2LUA_OV(7256, "D2Game.CLIENT_GetFirstActiveClient", ::D2Game::d2lua_ov_7256, 2, "vnp", "int"),
-    D2LUA_OV(7257, "D2Game.thunk_QSERVER_CountClientsWithStatusFlag0x20", ::D2Game::d2lua_ov_7257, 2, "n", ""),
-    D2LUA_OV(7258, "D2Game.PLAYERSAVE_EnableSaveFileWriting", ::D2Game::d2lua_ov_7258, 2, "vn", ""),
-    D2LUA_OV(7259, "D2Game.QSERVER_FindUnitInFirstActiveGame", ::D2Game::d2lua_ov_7259, 2, "wnn", "D2UnitStrc"),
-    D2LUA_OV(7260, "D2Game.QSERVER_GetActFromFirstActiveGame", ::D2Game::d2lua_ov_7260, 2, "pn", "D2DrlgActStrc"),
-    D2LUA_OV(7261, "D2Game.QSERVER_CountMonstersInFirstActiveGame", ::D2Game::d2lua_ov_7261, 2, "n", ""),
-    D2LUA_OV(7262, "D2Game.QSERVER_FindRoomInFirstActiveGame", ::D2Game::d2lua_ov_7262, 2, "pnnn", "D2RoomStrc"),
-    D2LUA_OV(7263, "D2Game.GAME_ClearGlobalFlag_Thunk", ::D2Game::d2lua_ov_7263, 2, "v", ""),
-    D2LUA_OV(7264, "D2Game.nullsub", ::D2Game::d2lua_ov_7264, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(7265, "D2Game.SUNITDMG_DebugTraceAvoidRoll", ::D2Game::d2lua_ov_7265, 2, "vpwwnnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|char"),
-    D2LUA_OV(7266, "D2Game.nullsub_7Arg", ::D2Game::d2lua_ov_7266, 2, "vwnnnnpn", "D2UnitStrc|char"),
-    D2LUA_OV(7267, "D2Game.nullsub_B", ::D2Game::d2lua_ov_7267, 2, "vwnp", "D2UnitStrc|char"),
-    D2LUA_OV(7268, "D2Game.QSERVER_CountClientsWithStatusFlag0x20", ::D2Game::d2lua_ov_7268, 2, "n", ""),
-    D2LUA_OV(7269, "D2Game.QUESTS_SetDebugPrint", ::D2Game::d2lua_ov_7269, 2, "vn", ""),
-    D2LUA_OV(7270, "D2Game.GAME_ClearGlobalFlag", ::D2Game::d2lua_ov_7270, 2, "v", ""),
-    D2LUA_OV(7271, "D2Game.TASK_InitializeClock", ::D2Game::d2lua_ov_7271, 2, "v", ""),
-    D2LUA_OV(7272, "D2Game.TASK_GetTimeUntilNextTask", ::D2Game::d2lua_ov_7272, 2, "nn", ""),
-    D2LUA_OV(7273, "D2Game.Q33_SetCompleteForPartyMember", ::D2Game::d2lua_ov_7273, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(7274, "D2Game.Q03_AutoCompleteIfHighLevel", ::D2Game::d2lua_ov_7274, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(7275, "D2Game.Q11_SetTaintedSunRewardOnPartyMember", ::D2Game::d2lua_ov_7275, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(7276, "D2Game.Q11_OnEndCallback", ::D2Game::d2lua_ov_7276, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(7277, "D2Game.Q12_SetArcaneCompleteOnPartyMember", ::D2Game::d2lua_ov_7277, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(7278, "D2Game.MONSTER_ScheduleEventOnGetHitOrDeath", ::D2Game::d2lua_ov_7278, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(7279, "D2Game.Q24_PartyMember_SetAbleGoToAct4", ::D2Game::d2lua_ov_7279, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
-    D2LUA_OV(7280, "D2Game.SKILLSSOR_StatExpireCallback_ClearStateSetFlag", ::D2Game::d2lua_ov_7280, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(7281, "D2Game.SKILLSASS_StatExpireCallback_ClearState2", ::D2Game::d2lua_ov_7281, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(7282, "D2Game.MONSTERAI_FlagIfDeadOrNull", ::D2Game::d2lua_ov_7282, 2, "vwpn", "D2UnitStrc|uint32_t"),
+    D2LUA_OV(7283, "D2Game.CLIENT_GetSaveCompleteClient", ::D2Game::d2lua_ov_7283, 2, "vpp", "D2ClientStrc|D2ClientStrc"),
+    D2LUA_OV(7284, "D2Game.CLIENT_GetFirstActiveClient", ::D2Game::d2lua_ov_7284, 2, "vnp", "int"),
+    D2LUA_OV(7285, "D2Game.thunk_QSERVER_CountClientsWithStatusFlag0x20", ::D2Game::d2lua_ov_7285, 2, "n", ""),
+    D2LUA_OV(7286, "D2Game.PLAYERSAVE_EnableSaveFileWriting", ::D2Game::d2lua_ov_7286, 2, "vn", ""),
+    D2LUA_OV(7287, "D2Game.QSERVER_FindUnitInFirstActiveGame", ::D2Game::d2lua_ov_7287, 2, "wnn", "D2UnitStrc"),
+    D2LUA_OV(7288, "D2Game.QSERVER_GetActFromFirstActiveGame", ::D2Game::d2lua_ov_7288, 2, "pn", "D2DrlgActStrc"),
+    D2LUA_OV(7289, "D2Game.QSERVER_CountMonstersInFirstActiveGame", ::D2Game::d2lua_ov_7289, 2, "n", ""),
+    D2LUA_OV(7290, "D2Game.QSERVER_FindRoomInFirstActiveGame", ::D2Game::d2lua_ov_7290, 2, "pnnn", "D2RoomStrc"),
+    D2LUA_OV(7291, "D2Game.GAME_ClearGlobalFlag_Thunk", ::D2Game::d2lua_ov_7291, 2, "v", ""),
+    D2LUA_OV(7292, "D2Game.nullsub", ::D2Game::d2lua_ov_7292, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(7293, "D2Game.SUNITDMG_DebugTraceAvoidRoll", ::D2Game::d2lua_ov_7293, 2, "vpwwnnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|char"),
+    D2LUA_OV(7294, "D2Game.nullsub_7Arg", ::D2Game::d2lua_ov_7294, 2, "vwnnnnpn", "D2UnitStrc|char"),
+    D2LUA_OV(7295, "D2Game.nullsub_B", ::D2Game::d2lua_ov_7295, 2, "vwnp", "D2UnitStrc|char"),
+    D2LUA_OV(7296, "D2Game.QSERVER_CountClientsWithStatusFlag0x20", ::D2Game::d2lua_ov_7296, 2, "n", ""),
+    D2LUA_OV(7297, "D2Game.QUESTS_SetDebugPrint", ::D2Game::d2lua_ov_7297, 2, "vn", ""),
+    D2LUA_OV(7298, "D2Game.GAME_ClearGlobalFlag", ::D2Game::d2lua_ov_7298, 2, "v", ""),
+    D2LUA_OV(7299, "D2Game.TASK_InitializeClock", ::D2Game::d2lua_ov_7299, 2, "v", ""),
+    D2LUA_OV(7300, "D2Game.TASK_GetTimeUntilNextTask", ::D2Game::d2lua_ov_7300, 2, "nn", ""),
+    D2LUA_OV(7301, "D2Game.Q33_SetCompleteForPartyMember", ::D2Game::d2lua_ov_7301, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(7302, "D2Game.Q03_AutoCompleteIfHighLevel", ::D2Game::d2lua_ov_7302, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(7303, "D2Game.Q11_SetTaintedSunRewardOnPartyMember", ::D2Game::d2lua_ov_7303, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(7304, "D2Game.Q11_OnEndCallback", ::D2Game::d2lua_ov_7304, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(7305, "D2Game.Q12_SetArcaneCompleteOnPartyMember", ::D2Game::d2lua_ov_7305, 2, "vpwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(7306, "D2Game.MONSTER_ScheduleEventOnGetHitOrDeath", ::D2Game::d2lua_ov_7306, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(7307, "D2Game.Q24_PartyMember_SetAbleGoToAct4", ::D2Game::d2lua_ov_7307, 2, "npwp", "SGAMEDATA|D2UnitStrc|void"),
+    D2LUA_OV(7308, "D2Game.SKILLSSOR_StatExpireCallback_ClearStateSetFlag", ::D2Game::d2lua_ov_7308, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(7309, "D2Game.SKILLSASS_StatExpireCallback_ClearState2", ::D2Game::d2lua_ov_7309, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(7310, "D2Game.MONSTERAI_FlagIfDeadOrNull", ::D2Game::d2lua_ov_7310, 2, "vwpn", "D2UnitStrc|uint32_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_D2GameRoot = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
