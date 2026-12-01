@@ -1439,7 +1439,7 @@ export interface NS_D2Client_Engine_Gfx<T extends Tier> {
     readonly "GFX_LoadObjectModeCof": EngineFunction<(this: void, pUnit: U<T> | undefined, nComponent: number) => number>;
     readonly "GFX_LoadUnitModeCof": EngineFunction<(this: void, pUnit: U<T> | undefined, nUnused: number) => void>;
     readonly "GFX_PrecacheMonsterAllModes": EngineFunction<(this: void, nMonsterClassId: number, nFlags: number) => void>;
-    readonly "GFX_PrecacheMonsterCofSprites": EngineFunction<(this: void, pMonStatsTxt: P<T, "D2MonStatsTxt"> | undefined, nModeId: number, bSync: number, pComponentTable: P<T, "short"> | undefined) => void>;
+    readonly "GFX_PrecacheMonsterCofSprites": EngineFunction<(this: void, pMonStatsTxt: P<T, "D2MonStatsTxt"> | undefined, nModeId: number, bSync: number, pComponentTable: P<T, "D2MonCofComponentTableStrc"> | undefined) => void>;
     readonly "GFX_PrecacheMonsterModeSprites": EngineFunction<(this: void, nAsyncBlockId: number, pUnit: U<T> | undefined) => void>;
     readonly "GFX_RemoveAllOverlays": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "GFX_RemoveOverlayById": EngineFunction<(this: void, pUnit: U<T> | undefined, nPreDraw: number, nOverlayId: number) => void>;
@@ -2971,7 +2971,7 @@ export interface NS_D2Client_UI_CmdTbl<T extends Tier> {
     readonly "CMD_ToggleMercInventory": EngineFunction<(this: void) => void>;
     readonly "CMD_ToggleRunMode": EngineFunction<(this: void) => void>;
     readonly "CMD_UnbindCommand": EngineFunction<(this: void, nCmdIndex: number, nSlot: number) => void>;
-    readonly "CMD_ValidateMouseButtonBinding": EngineFunction<(this: void, nMouseButton: number, nCmdIndex: number, pErrorCode: P<T, "uint16_t"> | undefined) => number>;
+    readonly "CMD_ValidateMouseButtonBinding": EngineFunction<(this: void, nCmdIndex: number, nMouseButton: number, pErrorCode: P<T, "uint16_t"> | undefined) => number>;
     readonly "CMD_WriteKeyFile": EngineFunction<(this: void) => void>;
     readonly "GetKeyFileHandle": EngineFunction<(this: void, dwDesiredAccess: number, dwCreationDisposition: number) => P<T, "HANDLE"> | undefined>;
     readonly "INPUT_DispatchKeyCommand": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
@@ -4431,7 +4431,7 @@ export interface NS_D2Client_UNIT<T extends Tier> {
     readonly "ITEM_HandleSwapContainerOldItem": EngineFunction<(this: void, pPacketData: P<T, "uint8_t"> | undefined, pUnitDataItemDetails: P<T, "D2UnitDataItemDetailsStrc"> | undefined) => void>;
     readonly "ITEM_HandleUnsocketItems": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "ITEM_HandleWeaponSwitchItems": EngineFunction<(this: void, pUnitDataItemDetails: P<T, "D2UnitDataItemDetailsStrc"> | undefined, pPacketData: P<T, "uint8_t"> | undefined) => void>;
-    readonly "ITEM_PlaceItemInContainer": EngineFunction<(this: void, pUnit: U<T> | undefined, nYPos: number, nInvPage: number, pUnit2: U<T> | undefined, nItemX: number) => void>;
+    readonly "ITEM_PlaceItemInContainer": EngineFunction<(this: void, pItem: U<T> | undefined, nY: number, nInvPage: number, pOwner: U<T> | undefined, nX: number) => void>;
     readonly "ITEM_PlayItemDropSound": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "ITEM_PlayItemUseSound": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "ITEM_RecalcAllEquippedItems_EBX": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
