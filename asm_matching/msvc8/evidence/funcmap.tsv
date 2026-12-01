@@ -14297,23 +14297,31 @@ start	end	name	tu	symbol	method	detail
 006c3e10	006c3f4c	Storm::Source::SCMD_GenerateError	Source/Storm/Source/SCMD	?SCMD_GenerateError@Source@Storm@@YGXIP6GHPAI@ZPAD@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
 006c3f50	006c400f	Storm::Source::SCMD_ProcessFile	Source/Storm/Source/SCMD	?SCMD_ProcessFile@Source@Storm@@YGHPADPAUStormCmdProcessingStrc@@PAPAUCMDDEF@@P6GH0@ZP6GHPAI@Z@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
 006c4010	006c4020	Storm::Source::Unreferenced_006c4010	Source/Storm/Source/SCMD	?Unreferenced_006c4010@Source@Storm@@YIHPAUStormLinkStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
+006c4020	006c4024	Storm::Source::TSLink_RawNext_006c4020	Source/Storm/Source/SCMD	?TSLink_RawNext_006c4020@Source@Storm@@YIIPAUStormLinkStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map
 006c4030	006c403e	D2Common::Drlg::DrlgGrid::ResetGrid_Unref_006c4030	Source/D2Common/Drlg/DrlgGrid	?ResetGrid_Unref_006c4030@DrlgGrid@Drlg@D2Common@@YIXPAUD2DrlgGridStrc@@@Z	sourcemap	sourcemap DrlgGrid.cpp.map
 006c4040	006c4064	TSLink<>::NextLink	Source/Storm/Source/stpl_CMDDEF	?NextLink@?$TSLink@UCMDDEF@@@@QAEPAV1@H@Z	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
 006c4070	006c40a2	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_006c4070	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_006c4070@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 006c40b0	006c40bb	Storm::Source::Unreferenced_006c40b0	Source/Storm/Source/SCMD	?Unreferenced_006c40b0@Source@Storm@@YIHPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
 006c40c0	006c40c3	D2Client::Engine::GfxUtil::GFXUTIL_Identity_Unref_006c40c0	Source/D2Client/Engine/GfxUtil	?GFXUTIL_Identity_Unref_006c40c0@GfxUtil@Engine@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap GfxUtil.cpp.map
 006c40d0	006c40e0	Storm::Source::Unreferenced_006c40d0	Source/Storm/Source/SCMD	?Unreferenced_006c40d0@Source@Storm@@YIHPAUStormLinkStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
+006c40e0	006c40f0	Storm::Source::TSList_Head_006c40e0	Source/Storm/Source/SCMD	?TSList_Head_006c40e0@Source@Storm@@YIIPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map
+006c40f0	006c4100	Storm::Source::TSLink_Construct_006c40f0	Source/Storm/Source/SCMD	?TSLink_Construct_006c40f0@Source@Storm@@YIPAUStormLinkStrc@@PAU3@@Z	sourcemap	sourcemap SCMD.cpp.map
+006c4100	006c4132	Storm::Source::LINKEDLIST_UnlinkSelf_Unref_006c4100	Source/Storm/Source/SCMD	?LINKEDLIST_UnlinkSelf_Unref_006c4100@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map
 006c4140	006c4151	D2Client::GAME::Game::TSIntrusiveList_Clear_Unreferenced_Unref_006c4140	Source/D2Client/Game/Game	?TSIntrusiveList_Clear_Unreferenced_Unref_006c4140@Game@GAME@D2Client@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap Game.cpp.map
 006c4160	006c4171	TSList<>::Link	Source/Storm/Source/stpl_CMDDEF	?Link@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEPAV?$TSLink@UCMDDEF@@@@PAUCMDDEF@@@Z	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
 006c4180	006c4221	TSList<>::LinkNode	Source/Storm/Source/stpl_CMDDEF	?LinkNode@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEXPAUCMDDEF@@I0@Z	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
 006c4230	006c4250	TSList<>::Next	Source/Storm/Source/stpl_CMDDEF	?Next@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEPAUCMDDEF@@PAU2@@Z	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
+006c4250	006c4282	Storm::Source::LINKEDLIST_UnlinkSelf_Unref_006c4250	Source/Storm/Source/SCMD	?LINKEDLIST_UnlinkSelf_Unref_006c4250@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map
 006c4290	006c42d2	TSList<>::UnlinkNode	Source/Storm/Source/stpl_CMDDEF	?UnlinkNode@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEXPAUCMDDEF@@@Z	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
 006c42e0	006c4353	Storm::Source::SCMD_FindFlagDef	Source/Storm/Source/SCMD	?SCMD_FindFlagDef@Source@Storm@@YGPAUCMDDEF@@PAU3@PADH@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
 006c4360	006c4380	Storm::Source::Unreferenced_006c4360	Source/Storm/Source/SCMD	?Unreferenced_006c4360@Source@Storm@@YIPAUStormLinkedListStrc@@PAU3@@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
 006c4380	006c4398	TSList<>::RawNext	Source/Storm/Source/stpl_CMDDEF	?RawNext@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEPAUCMDDEF@@PAU2@@Z	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
+006c43a0	006c43b0	Storm::Source::TSLink_Construct_006c43a0	Source/Storm/Source/SCMD	?TSLink_Construct_006c43a0@Source@Storm@@YIPAUStormLinkStrc@@PAU3@@Z	sourcemap	sourcemap SCMD.cpp.map
+006c43b0	006c43e2	Storm::Source::LINKEDLIST_UnlinkSelf_Unref_006c43b0	Source/Storm/Source/SCMD	?LINKEDLIST_UnlinkSelf_Unref_006c43b0@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map
 006c43f0	006c442d	TSList<>::UnlinkAll	Source/Storm/Source/stpl_CMDDEF	?UnlinkAll@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEXXZ	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
 006c4430	006c446c	TSList<>::Destructor	Source/Storm/Source/stpl_CMDDEF	?Destructor@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEXXZ	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
 006c4470	006c4480	Storm::Source::Unreferenced_006c4470	Source/Storm/Source/SCMD	?Unreferenced_006c4470@Source@Storm@@YIPAUStormLinkStrc@@PAU3@@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
+006c4480	006c44b2	Storm::Source::LINKEDLIST_UnlinkSelf_Unref_006c4480	Source/Storm/Source/SCMD	?LINKEDLIST_UnlinkSelf_Unref_006c4480@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SCMD.cpp.map
 006c44c0	006c4512	TSList<>::NewNode	Source/Storm/Source/stpl_CMDDEF	?NewNode@?$TSList@UCMDDEF@@V?$TSGetLink@UCMDDEF@@@@@@QAEPAUCMDDEF@@III@Z	sourcemap	sourcemap stpl_CMDDEF.cpp.map (bare name)
 006c4520	006c4571	Storm::Source::SCMD_FreeNode	Source/Storm/Source/SCMD	?SCMD_FreeNode@Source@Storm@@YIPAUCMDDEF@@PAU3@HE@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
 006c4580	006c475f	Storm::Source::SCmdRegisterArgument	Source/Storm/Source/SCMD	?SCmdRegisterArgument@Source@Storm@@YGHIIPADPAXIIIP6GHPAUCMDPARAMS@@0@Z@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
