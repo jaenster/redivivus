@@ -138,8 +138,6 @@ void __fastcall DRLGROOMEX_AllocNodesForBothRoomEx(struct D2RoomExStrc * pRoomEx
 // @sourcefile .\DRLG\DrlgRoom.cpp
 void __fastcall DRLGROOMEX_FreeOrthToRoomEx(struct D2PoolManagerStrc * pMemory, struct D2RoomExStrc * pRoomEx, struct D2RoomExStrc * pDrlgRoomExTarget);
 void __fastcall DRLGROOMEX_FindReplaceAndFreeSub00ForBothRoomEx(struct D2PoolManagerStrc * pMemory, struct D2RoomExStrc * pRoomEx, struct D2RoomExStrc * pDrlgRoomExB);
-// Sorting comparator: compares orths by direction first, then by coordinate for that direction.
-BOOL __fastcall DRLGORTH_CompareByDirectionAndCoord(struct D2DrlgOrthStrc * pOrth1, struct D2DrlgOrthStrc * pOrth2);
 // Allocates a D2DrlgOrthStrc (nType=0, level link) connecting pRoomEx to another level. The orth node stores pLevel pointer, direction, and a pointer to the level's sCoordinatesAndSize. Inserts into pRoomEx->pOrth sorted linked list via DRLGROOMEX_ReplaceSub00.
 // @sourcefile .\DRLG\DrlgRoom.cpp
 void __fastcall AllocDrlgOrth(struct D2DrlgOrthStrc * * pRoomEx, struct D2DrlgLevelStrc * pLevel, eDrlgDirection neDrlgDirection, BOOL bIsDrlgTypePresetArea);

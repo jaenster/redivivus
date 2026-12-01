@@ -2194,10 +2194,7 @@ uint32_t __fastcall ITEMPROP_SetIndestructible(uint32_t nType, D2UnitStrc * pUni
     if (!pProperty) {
       return 0;
     }
-    if (Items::sgptDataTable->nTxtItemStatCostSize <= 0x98) {
-      return 0;
-    }
-    if (Items::sgptDataTable->pTxtItemStatCost == (D2ItemStatCostTxt*)-49248) {
+    if (!ITEMS::Items::ITEMS_GetItemStatCostTxtInline(UNITSTAT_item_indesctructible)) {
       return 0;
     }
 

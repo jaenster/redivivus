@@ -1268,88 +1268,50 @@ static void __stdcall DRLGOUTDOOR_CopyPresetUnitsFromSubTxt(int32_t roomX, int32
 // Applies a LvlSub DS1 patch to the outdoor room: copies floor/wall/shadow flags into the room’s grids, grows the room tile array for flagged shadow tiles, and spawns shadow tiles plus preset units from the sub file.
 // 1.14d mac: 00164841
 void __stdcall DRLGOUTDOOR_ApplyLvlSubTileData(D2PoolManagerStrc * pMemory, int32_t baseX, int32_t baseY, D2DrlgWallLayerGridsStrc * pRoomCtx, int * pRect, D2LvlSubTxt * pSubTxt, int32_t rectOffsetY) {
-    uint32_t uGridFlags;
-    int nXDelta;
-    int nFlag;
-    int nSubY;
-    D2DrlgGridStrc* pDrlgGrid_00;
-    int wallLayersRemaining;
-    int gridCol;
-    int32_t gridRow;
-    D2DrlgGridStrc* pDrlgGrid;
-    D2DrlgWallLayerGridsStrc* pWallCtx;
-    int nSubXBase = *pRect + rectOffsetY;
-    int nWallLayers = pSubTxt->pDrlgFile->nWallLayers;
+    const int nBaseX = pRect[0] + rectOffsetY;
+    const int nWallLayers = pSubTxt->pDrlgFile->nWallLayers;
     D2RoomExStrc* pRoomEx = pRoomCtx->pRoomEx;
     D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
-    int nRectY1 = pRect[1];
-    int shadowTileCount = 0;
-    for (rectOffsetY = 0; rectOffsetY < pRect[3]; rectOffsetY++) {
-      for (nSubY = 0; nSubY < pRect[2]; nSubY++) {
-        uGridFlags = DrlgGrid::GetGridFlags(&pSubTxt->pShadowGrid, nSubY + nSubXBase, rectOffsetY + nRectY1);
-        if (uGridFlags & 0x8000000) {
-          shadowTileCount++;
+    const int nBaseY = pRect[1];
+    int nShadowCount = 0;
+    int nFlags;
+    int i;
+    int j;
+
+    for (j = 0; j < pRect[3]; ++j) {
+      for (i = 0; i < pRect[2]; ++i) {
+        if (DrlgGrid::GetGridFlags(&pSubTxt->pShadowGrid, nBaseX + i, nBaseY + j) & 0x8000000) {
+          ++nShadowCount;
         }
       }
     }
 
-    RoomTile::DRLGROOMTILE_GrowTileDataArray(pMemory, pTileGrid, shadowTileCount);
-    rectOffsetY = 0;
-    if (pRect[3] > 0) {
-      int nSubRow;
-      gridRow = baseY;
-      do {
-        gridCol = 0;
-        if (pRect[2] > 0) {
-          nSubRow = nRectY1 - baseY + gridRow;
-          nXDelta = baseX - nSubXBase;
-          nSubY = nSubXBase;
-          do {
-            if (pSubTxt->pDrlgFile->nFloorLayers) {
-              uGridFlags = DrlgGrid::GetGridFlags(&pSubTxt->pFloorGrid, nSubY, nSubRow);
-            } else {
-              uGridFlags = 0;
-            }
-            if (uGridFlags & 2) {
-              DrlgGrid::AlterGridFlag(pRoomCtx->pFloorGrid, nXDelta + nSubY, gridRow, uGridFlags | 0x80, 3);
-            }
-            if (nWallLayers > 0) {
-              pDrlgGrid_00 = pSubTxt->pTileTypeGrid;
-              pWallCtx = pRoomCtx;
-              wallLayersRemaining = nWallLayers;
-              do {
-                uGridFlags = DrlgGrid::GetGridFlags(pDrlgGrid_00 + 4, nSubY, nSubRow);
-                if (uGridFlags & 1 && pWallCtx->apWallGrids[0]) {
-                  DrlgGrid::AlterGridFlag(pWallCtx->apWallGrids[0], nXDelta + nSubY, gridRow, uGridFlags, 3);
-                }
+    RoomTile::DRLGROOMTILE_GrowTileDataArray(pMemory, pTileGrid, nShadowCount);
 
-                nFlag = DrlgGrid::GetGridFlags(pDrlgGrid_00, nSubY, nSubRow);
-                if (nFlag) {
-                  pDrlgGrid = pWallCtx->apTileTypeGrids[0];
-                  if (pDrlgGrid) {
-                    DrlgGrid::AlterGridFlag(pDrlgGrid, nXDelta + nSubY, gridRow, nFlag, 3);
-                  }
-                }
-
-                pDrlgGrid_00++;
-                wallLayersRemaining--;
-                pWallCtx = (D2DrlgWallLayerGridsStrc*)pWallCtx->apTileTypeGrids;
-              } while (wallLayersRemaining);
-            }
-
-            uGridFlags = DrlgGrid::GetGridFlags(&pSubTxt->pShadowGrid, nSubY, nSubRow);
-            if (uGridFlags & 0x8000000) {
-              RoomTile::DRLGROOMTILE_CreateShadowTileFromGrid(pRoomEx, pRoomEx->sCoords.WorldPosition.x + gridCol + baseX, pRoomEx->sCoords.WorldPosition.y + rectOffsetY + baseY, uGridFlags);
-            }
-
-            gridCol++;
-            nSubY++;
-          } while (gridCol < pRect[2]);
+    for (j = 0; j < pRect[3]; ++j) {
+      for (i = 0; i < pRect[2]; ++i) {
+        nFlags = DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline(nBaseX + i, nBaseY + j, pSubTxt);
+        if (nFlags & 2) {
+          DrlgGrid::AlterGridFlag(pRoomCtx->pFloorGrid, baseX + i, baseY + j, nFlags | 0x80, 3);
         }
 
-        gridRow++;
-        rectOffsetY++;
-      } while (rectOffsetY < pRect[3]);
+        for (int nLayer = 0; nLayer < nWallLayers; ++nLayer) {
+          nFlags = DrlgGrid::GetGridFlags(&pSubTxt->pWallGrid[nLayer], nBaseX + i, nBaseY + j);
+          if (nFlags & 1 && pRoomCtx->apWallGrids[nLayer]) {
+            DrlgGrid::AlterGridFlag(pRoomCtx->apWallGrids[nLayer], baseX + i, baseY + j, nFlags, 3);
+          }
+
+          nFlags = DrlgGrid::GetGridFlags(&pSubTxt->pTileTypeGrid[nLayer], nBaseX + i, nBaseY + j);
+          if (nFlags && pRoomCtx->apTileTypeGrids[nLayer]) {
+            DrlgGrid::AlterGridFlag(pRoomCtx->apTileTypeGrids[nLayer], baseX + i, baseY + j, nFlags, 3);
+          }
+        }
+
+        nFlags = DrlgGrid::GetGridFlags(&pSubTxt->pShadowGrid, nBaseX + i, nBaseY + j);
+        if (nFlags & 0x8000000) {
+          RoomTile::DRLGROOMTILE_CreateShadowTileFromGrid(pRoomEx, pRoomEx->sCoords.WorldPosition.x + i + baseX, pRoomEx->sCoords.WorldPosition.y + j + baseY, nFlags);
+        }
+      }
     }
 
     DRLGOUTDOOR_CopyPresetUnitsFromSubTxt(baseX, baseY, pRoomCtx, pMemory, pSubTxt, pRect);

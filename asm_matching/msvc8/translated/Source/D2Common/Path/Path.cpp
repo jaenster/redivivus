@@ -1103,13 +1103,18 @@ D2UnitStrc * __stdcall GetTargetUnit(D2DynamicPathStrc * pDynamicPath) {
     return pDynamicPath->pTargetUnit;
 }
 
-// 1.14d mac: 00180baf D2Common::PATH::DynamicPath::GetCollisionType
-int32_t __stdcall GetCollisionType(D2DynamicPathStrc * pDynamicPath) {
+// GetCollisionType as its callers expand it (00649ff0): a null path reads as 0xffff.
+static inline int32_t GetCollisionTypeInline(D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath) {
       return 0xffff;
     }
 
     return pDynamicPath->nCollisionFlag;
+}
+
+// 1.14d mac: 00180baf D2Common::PATH::DynamicPath::GetCollisionType
+int32_t __stdcall GetCollisionType(D2DynamicPathStrc * pDynamicPath) {
+    return GetCollisionTypeInline(pDynamicPath);
 }
 
 // 1.14d mac: 001809a8
@@ -2088,8 +2093,6 @@ void __stdcall PATH_SetCorpseCollision(D2UnitStrc * pUnit, int32_t bServer) {
 // Restores a monster's collision footprint after it was temporarily suppressed (nCollisionFlag==0x8000). Recomputes the effective unit width via GetUnitSizeX/GetInteractSize, then overrides it to 5 for specific large-body monster classes (base IDs 0x26, 0x9D, 0x9E, 0x13F). Removes the old collision cell, updates nUnitWidth, changes the collision type back to COLLIDE_MONSTER, and re-adds the unit. No-ops if nParam!=0, unit is not a monster, or path is missing.
 // 1.14d mac: 00180a66
 void __stdcall PATH_RestoreMonsterCollision(D2UnitStrc * pUnit, int32_t bSkip) {
-    int32_t nMonBaseId;
-    D2RoomStrc* pRoom;
     if (bSkip) {
       return;
     }
@@ -2098,44 +2101,33 @@ void __stdcall PATH_RestoreMonsterCollision(D2UnitStrc * pUnit, int32_t bSkip) {
       exit(-1);
     }
 
-    D2DynamicPathStrc* pDynamicPath;
-    pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (!pDynamicPath) {
-      return;
-    }
-    if (pDynamicPath->nCollisionFlag != 0x8000) {
+    D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
+    if (GetCollisionTypeInline(pDynamicPath) != 0x8000) {
       return;
     }
 
-    nMonBaseId = Units::GetUnitSizeX(pUnit);
-    eD2CollisionShapeType eVar1;
-    eVar1 = GetInteractSize(pUnit, nMonBaseId);
-    nMonBaseId = DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit);
+    eD2CollisionShapeType ePattern = GetInteractSize(pUnit, Units::GetUnitSizeX(pUnit));
+    int32_t nMonBaseId = DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit);
     if (nMonBaseId >= 0 && nMonBaseId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      if (nMonBaseId <= 0x9e) {
-        if (nMonBaseId < 0x9d && nMonBaseId != 0x26) {
-          goto restore_collision;
-        }
-      } else if (nMonBaseId != 0x13f) {
-        goto restore_collision;
+      switch (nMonBaseId) {
+        case 0x26:
+        case 0x9d:
+        case 0x9e:
+        case 0x13f:
+          ePattern = COLLISION_PATTERN_SMALL_NO_PRESENCE;
+          break;
       }
-
-      eVar1 = COLLISION_PATTERN_SMALL_NO_PRESENCE;
     }
 
-    restore_collision:
-    pRoom = Units::UNITS_GetRoom(pUnit);
-    if (pRoom) {
+    if (Units::UNITS_GetRoom(pUnit)) {
       PATH_RemoveUnitCollision(pUnit, 1);
-      pUnit->pPath.pDynamicPath->nCollisionPattern = eVar1;
+      pUnit->pPath.pDynamicPath->nCollisionPattern = ePattern;
       PATH_ChangeCollisionType(pDynamicPath, 0x100);
       PATH_AddUnitCollision(pUnit);
-      return;
+    } else {
+      pUnit->pPath.pDynamicPath->nCollisionPattern = ePattern;
+      PATH_ChangeCollisionType(pDynamicPath, 0x100);
     }
-
-    pUnit->pPath.pDynamicPath->nCollisionPattern = eVar1;
-    PATH_ChangeCollisionType(pDynamicPath, 0x100);
-    return;
 }
 
 // 1.14d mac: 00181315

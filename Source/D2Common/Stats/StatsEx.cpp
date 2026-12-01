@@ -2370,58 +2370,60 @@ void __stdcall STATLIST_RecalcAfterRemove(D2UnitStrc * pUnit) {
     }
 }
 
+// STATSEX_GetCurrentStat (StatsGetCurrentStat) as UpdateResourceStats expands it: the stat-cost
+// line by ITEMS_GetItemStatCostTxtInline's bounds order, then the full-stat lookup.
+static inline int STATSEX_GetCurrentStatInline(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer) {
+    if (!pUnit) {
+      return 0;
+    }
+    if (!pUnit->pStatsEx) {
+      return 0;
+    }
+
+    D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::ITEMS_GetItemStatCostTxtInline(eUnitStat);
+    if (!pItemStatCostTxt) {
+      return 0;
+    }
+
+    return STATLIST_GetStatValueByKey(pUnit->pStatsEx, (eUnitStat << 0x10) + (uint32_t)nLayer, pItemStatCostTxt);
+}
+
 // Clamps a unit's stamina, mana, and hitpoints to their respective maximum values by querying the minimum shifted stat value from ItemStatCost.txt (IDs 10, 8, 6) and calling STATLIST_AddStatValue with a negative delta when any resource exceeds its cap.
 // 1.14d mac: 0019717a
 void __stdcall UpdateResourceStats(D2UnitStrc * pUnit) {
-    int32_t nMinShiftedStatVal;
-    if (!pUnit) {
+    if (!pUnit || !pUnit->pStatsEx) {
       return;
     }
 
     D2StatListExStrc* pStatsEx = pUnit->pStatsEx;
-    if (!pStatsEx) {
-      return;
-    }
-    if (ITEMS::Items::sgptDataTable->nTxtItemStatCostSize <= 0xa || !(ITEMS::Items::sgptDataTable->pTxtItemStatCost + 10)) {
-      nMinShiftedStatVal = 0;
-    } else {
-      /* ID 10 = stamina */ nMinShiftedStatVal = STATLIST_GetStatValueByKey(pStatsEx, 0xa0000, ITEMS::Items::sgptDataTable->pTxtItemStatCost + 10);
-    }
-
-    int32_t nTxtMaxResource = STATLIST_GetMaxStaminaFromUnit(pUnit);
-    if (nMinShiftedStatVal > nTxtMaxResource && nTxtMaxResource - nMinShiftedStatVal) {
-      STATLIST_AddStatValue(pStatsEx, UNITSTAT_stamina, nTxtMaxResource - nMinShiftedStatVal, 0);
+    int32_t nValue = STATSEX_GetCurrentStatInline(pUnit, UNITSTAT_stamina, 0);
+    int32_t nMaxValue = STATLIST_GetMaxStaminaFromUnit(pUnit);
+    if (nValue > nMaxValue) {
+      const int32_t nDiff = nMaxValue - nValue;
+      if (nDiff) {
+        STATLIST_AddStatValue(pStatsEx, UNITSTAT_stamina, nDiff, 0);
+      }
     }
 
     pStatsEx = pUnit->pStatsEx;
-    if (!pStatsEx) {
-      nMinShiftedStatVal = 0;
-    } else if (ITEMS::Items::sgptDataTable->nTxtItemStatCostSize <= 8 || !(ITEMS::Items::sgptDataTable->pTxtItemStatCost + 8)) {
-      nMinShiftedStatVal = 0;
-    } else {
-      /* ID 8 = mana */ nMinShiftedStatVal = STATLIST_GetStatValueByKey(pStatsEx, 0x80000, ITEMS::Items::sgptDataTable->pTxtItemStatCost + 8);
-    }
-
-    nTxtMaxResource = STATLIST_GetMaxManaFromUnit(pUnit);
-    if (nMinShiftedStatVal > nTxtMaxResource && nTxtMaxResource - nMinShiftedStatVal) {
-      STATLIST_AddStatValue(pStatsEx, UNITSTAT_mana, nTxtMaxResource - nMinShiftedStatVal, 0);
+    nValue = STATSEX_GetCurrentStatInline(pUnit, UNITSTAT_mana, 0);
+    nMaxValue = STATLIST_GetMaxManaFromUnit(pUnit);
+    if (nValue > nMaxValue) {
+      const int32_t nDiff = nMaxValue - nValue;
+      if (nDiff) {
+        STATLIST_AddStatValue(pStatsEx, UNITSTAT_mana, nDiff, 0);
+      }
     }
 
     pStatsEx = pUnit->pStatsEx;
-    if (!pStatsEx) {
-      nMinShiftedStatVal = 0;
-    } else if (ITEMS::Items::sgptDataTable->nTxtItemStatCostSize <= 6 || !(ITEMS::Items::sgptDataTable->pTxtItemStatCost + 6)) {
-      nMinShiftedStatVal = 0;
-    } else {
-      /* ID 6 = hitpoints */ nMinShiftedStatVal = STATLIST_GetStatValueByKey(pStatsEx, 0x60000, ITEMS::Items::sgptDataTable->pTxtItemStatCost + 6);
+    nValue = STATSEX_GetCurrentStatInline(pUnit, UNITSTAT_hitpoints, 0);
+    nMaxValue = STATLIST_GetMaxLifeFromUnit(pUnit);
+    if (nValue > nMaxValue) {
+      const int32_t nDiff = nMaxValue - nValue;
+      if (nDiff) {
+        STATLIST_AddStatValue(pStatsEx, UNITSTAT_hitpoints, nDiff, 0);
+      }
     }
-
-    nTxtMaxResource = STATLIST_GetMaxLifeFromUnit(pUnit);
-    if (!(nMinShiftedStatVal > nTxtMaxResource && nTxtMaxResource - nMinShiftedStatVal)) {
-      return;
-    }
-
-    STATLIST_AddStatValue(pStatsEx, UNITSTAT_hitpoints, nTxtMaxResource - nMinShiftedStatVal, 0);
 }
 
 // After a gem/rune is socketed into pUnit2 (worn by pUnit), recalculates all op=6/7 dependent stats on pUnit. Iterates pUnit2's full stat list, finds stats with op-dependent cross-references (opStat1/2/3), recalculates their combined values, and writes them back via STATLIST_SetFullStatValue.
