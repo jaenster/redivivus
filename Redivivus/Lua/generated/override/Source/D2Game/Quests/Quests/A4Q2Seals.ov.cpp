@@ -4,21 +4,21 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10402 = &CreateSealGlow; }
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10403 = &OBJOP_A4Q2_DiabloSealCreateGlow1; }
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10404 = &OBJOP_A4Q2_DiabloSealCreateGlow2; }
-namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10405 = &OBJOP_A4Q2_DiabloSealCreateGlow3; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10410 = &CreateSealGlow; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10411 = &OBJOP_A4Q2_DiabloSealCreateGlow1; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10412 = &OBJOP_A4Q2_DiabloSealCreateGlow2; }
+namespace D2Game::Quests::QUESTS { constexpr auto d2lua_ov_10413 = &OBJOP_A4Q2_DiabloSealCreateGlow3; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.CreateSealGlow", ::D2Game::Quests::QUESTS::d2lua_ov_10402, "vppn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.OBJOP_A4Q2_DiabloSealCreateGlow1", ::D2Game::Quests::QUESTS::d2lua_ov_10403, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.OBJOP_A4Q2_DiabloSealCreateGlow2", ::D2Game::Quests::QUESTS::d2lua_ov_10404, "np");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.OBJOP_A4Q2_DiabloSealCreateGlow3", ::D2Game::Quests::QUESTS::d2lua_ov_10405, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.CreateSealGlow", ::D2Game::Quests::QUESTS::d2lua_ov_10410, "vppn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.OBJOP_A4Q2_DiabloSealCreateGlow1", ::D2Game::Quests::QUESTS::d2lua_ov_10411, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.OBJOP_A4Q2_DiabloSealCreateGlow2", ::D2Game::Quests::QUESTS::d2lua_ov_10412, "np");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.OBJOP_A4Q2_DiabloSealCreateGlow3", ::D2Game::Quests::QUESTS::d2lua_ov_10413, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10402, "D2Game.Quests.QUESTS.CreateSealGlow", ::D2Game::Quests::QUESTS::d2lua_ov_10402, 2, "vppn", "D2ObjectOperateFnArg|POINT"),
-    D2LUA_OV(10403, "D2Game.Quests.QUESTS.OBJOP_A4Q2_DiabloSealCreateGlow1", ::D2Game::Quests::QUESTS::d2lua_ov_10403, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10404, "D2Game.Quests.QUESTS.OBJOP_A4Q2_DiabloSealCreateGlow2", ::D2Game::Quests::QUESTS::d2lua_ov_10404, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(10405, "D2Game.Quests.QUESTS.OBJOP_A4Q2_DiabloSealCreateGlow3", ::D2Game::Quests::QUESTS::d2lua_ov_10405, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10410, "D2Game.Quests.QUESTS.CreateSealGlow", ::D2Game::Quests::QUESTS::d2lua_ov_10410, 2, "vppn", "D2ObjectOperateFnArg|POINT"),
+    D2LUA_OV(10411, "D2Game.Quests.QUESTS.OBJOP_A4Q2_DiabloSealCreateGlow1", ::D2Game::Quests::QUESTS::d2lua_ov_10411, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10412, "D2Game.Quests.QUESTS.OBJOP_A4Q2_DiabloSealCreateGlow2", ::D2Game::Quests::QUESTS::d2lua_ov_10412, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(10413, "D2Game.Quests.QUESTS.OBJOP_A4Q2_DiabloSealCreateGlow3", ::D2Game::Quests::QUESTS::d2lua_ov_10413, 2, "np", "D2ObjectOperateFnArg"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_Quests_A4Q2Seals = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

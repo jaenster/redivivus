@@ -4,33 +4,33 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Win::D2GFX { constexpr auto d2lua_ov_12474 = &CreateWindowWithChecks; }
-namespace D2Win::D2GFX { constexpr auto d2lua_ov_12475 = &INIT_SetWndProcBGlobalPointer; }
-namespace D2Win::D2GFX { constexpr auto d2lua_ov_12476 = &UI_Init; }
-namespace D2Win::D2GFX { constexpr auto d2lua_ov_12477 = &D2GFX_ShutdownSpriteCacheAndWindow; }
-namespace D2Win::D2GFX { constexpr auto d2lua_ov_12478 = &BeginCutSceneAtResolutionMode0; }
-namespace D2Win::D2GFX { constexpr auto d2lua_ov_12479 = &SetResolutionModeWithEndCutScene; }
-namespace D2Win::D2GFX { constexpr auto d2lua_ov_12480 = &D2GFX_SetVideoMode; }
-namespace D2Win::D2GFX { constexpr auto d2lua_ov_12481 = &thunk_D2GFX_ClearCaches; }
+namespace D2Win::D2GFX { constexpr auto d2lua_ov_12496 = &CreateWindowWithChecks; }
+namespace D2Win::D2GFX { constexpr auto d2lua_ov_12497 = &INIT_SetWndProcBGlobalPointer; }
+namespace D2Win::D2GFX { constexpr auto d2lua_ov_12498 = &UI_Init; }
+namespace D2Win::D2GFX { constexpr auto d2lua_ov_12499 = &D2GFX_ShutdownSpriteCacheAndWindow; }
+namespace D2Win::D2GFX { constexpr auto d2lua_ov_12500 = &BeginCutSceneAtResolutionMode0; }
+namespace D2Win::D2GFX { constexpr auto d2lua_ov_12501 = &SetResolutionModeWithEndCutScene; }
+namespace D2Win::D2GFX { constexpr auto d2lua_ov_12502 = &D2GFX_SetVideoMode; }
+namespace D2Win::D2GFX { constexpr auto d2lua_ov_12503 = &thunk_D2GFX_ClearCaches; }
 
-D2LUA_OV_CHECK("D2Win.D2GFX.CreateWindowWithChecks", ::D2Win::D2GFX::d2lua_ov_12474, "nnn");
-D2LUA_OV_CHECK("D2Win.D2GFX.INIT_SetWndProcBGlobalPointer", ::D2Win::D2GFX::d2lua_ov_12475, "np");
-D2LUA_OV_CHECK("D2Win.D2GFX.UI_Init", ::D2Win::D2GFX::d2lua_ov_12476, "n");
-D2LUA_OV_CHECK("D2Win.D2GFX.D2GFX_ShutdownSpriteCacheAndWindow", ::D2Win::D2GFX::d2lua_ov_12477, "n");
-D2LUA_OV_CHECK("D2Win.D2GFX.BeginCutSceneAtResolutionMode0", ::D2Win::D2GFX::d2lua_ov_12478, "n");
-D2LUA_OV_CHECK("D2Win.D2GFX.SetResolutionModeWithEndCutScene", ::D2Win::D2GFX::d2lua_ov_12479, "vn");
-D2LUA_OV_CHECK("D2Win.D2GFX.D2GFX_SetVideoMode", ::D2Win::D2GFX::d2lua_ov_12480, "nn");
-D2LUA_OV_CHECK("D2Win.D2GFX.thunk_D2GFX_ClearCaches", ::D2Win::D2GFX::d2lua_ov_12481, "v");
+D2LUA_OV_CHECK("D2Win.D2GFX.CreateWindowWithChecks", ::D2Win::D2GFX::d2lua_ov_12496, "nnn");
+D2LUA_OV_CHECK("D2Win.D2GFX.INIT_SetWndProcBGlobalPointer", ::D2Win::D2GFX::d2lua_ov_12497, "np");
+D2LUA_OV_CHECK("D2Win.D2GFX.UI_Init", ::D2Win::D2GFX::d2lua_ov_12498, "n");
+D2LUA_OV_CHECK("D2Win.D2GFX.D2GFX_ShutdownSpriteCacheAndWindow", ::D2Win::D2GFX::d2lua_ov_12499, "n");
+D2LUA_OV_CHECK("D2Win.D2GFX.BeginCutSceneAtResolutionMode0", ::D2Win::D2GFX::d2lua_ov_12500, "n");
+D2LUA_OV_CHECK("D2Win.D2GFX.SetResolutionModeWithEndCutScene", ::D2Win::D2GFX::d2lua_ov_12501, "vn");
+D2LUA_OV_CHECK("D2Win.D2GFX.D2GFX_SetVideoMode", ::D2Win::D2GFX::d2lua_ov_12502, "nn");
+D2LUA_OV_CHECK("D2Win.D2GFX.thunk_D2GFX_ClearCaches", ::D2Win::D2GFX::d2lua_ov_12503, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(12474, "D2Win.D2GFX.CreateWindowWithChecks", ::D2Win::D2GFX::d2lua_ov_12474, 4, "nnn", ""),
-    D2LUA_OV(12475, "D2Win.D2GFX.INIT_SetWndProcBGlobalPointer", ::D2Win::D2GFX::d2lua_ov_12475, 4, "np", "WndProcB"),
-    D2LUA_OV(12476, "D2Win.D2GFX.UI_Init", ::D2Win::D2GFX::d2lua_ov_12476, 4, "n", ""),
-    D2LUA_OV(12477, "D2Win.D2GFX.D2GFX_ShutdownSpriteCacheAndWindow", ::D2Win::D2GFX::d2lua_ov_12477, 4, "n", ""),
-    D2LUA_OV(12478, "D2Win.D2GFX.BeginCutSceneAtResolutionMode0", ::D2Win::D2GFX::d2lua_ov_12478, 4, "n", ""),
-    D2LUA_OV(12479, "D2Win.D2GFX.SetResolutionModeWithEndCutScene", ::D2Win::D2GFX::d2lua_ov_12479, 4, "vn", ""),
-    D2LUA_OV(12480, "D2Win.D2GFX.D2GFX_SetVideoMode", ::D2Win::D2GFX::d2lua_ov_12480, 4, "nn", ""),
-    D2LUA_OV(12481, "D2Win.D2GFX.thunk_D2GFX_ClearCaches", ::D2Win::D2GFX::d2lua_ov_12481, 4, "v", ""),
+    D2LUA_OV(12496, "D2Win.D2GFX.CreateWindowWithChecks", ::D2Win::D2GFX::d2lua_ov_12496, 4, "nnn", ""),
+    D2LUA_OV(12497, "D2Win.D2GFX.INIT_SetWndProcBGlobalPointer", ::D2Win::D2GFX::d2lua_ov_12497, 4, "np", "WndProcB"),
+    D2LUA_OV(12498, "D2Win.D2GFX.UI_Init", ::D2Win::D2GFX::d2lua_ov_12498, 4, "n", ""),
+    D2LUA_OV(12499, "D2Win.D2GFX.D2GFX_ShutdownSpriteCacheAndWindow", ::D2Win::D2GFX::d2lua_ov_12499, 4, "n", ""),
+    D2LUA_OV(12500, "D2Win.D2GFX.BeginCutSceneAtResolutionMode0", ::D2Win::D2GFX::d2lua_ov_12500, 4, "n", ""),
+    D2LUA_OV(12501, "D2Win.D2GFX.SetResolutionModeWithEndCutScene", ::D2Win::D2GFX::d2lua_ov_12501, 4, "vn", ""),
+    D2LUA_OV(12502, "D2Win.D2GFX.D2GFX_SetVideoMode", ::D2Win::D2GFX::d2lua_ov_12502, 4, "nn", ""),
+    D2LUA_OV(12503, "D2Win.D2GFX.thunk_D2GFX_ClearCaches", ::D2Win::D2GFX::d2lua_ov_12503, 4, "v", ""),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Win_D2GFX = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -4,150 +4,150 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10644 = &SEED_RollChampionPack; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10645 = &MONREGION_RollRandomMonsterType; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10646 = &RollRoomSeed; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10647 = &MONSTERREGION_CheckSpawnDensity; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10648 = &SKILLITEM_ItemSpellInit_UseStackable; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10649 = &SKILLITEM_FindItemInInventory; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10650 = &SKILLITEM_ClearCursorFlagAndNotifyClient; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10651 = &SKILLITEM_IdentifyScrollSpell; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10652 = &SKILLITEM_TownPortalScrollSpell; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10653 = &ITEM_ApplyConsumableEffects; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10654 = &ITEM_ApplyConsumableEffectsSimple; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10655 = &ITEM_ApplyPercentRestoration; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10656 = &ITEM_ApplyTimedBuffStats; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10657 = &ITEM_RefreshBuffStates; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10658 = &SKILLITEM_pSpell08_AddItemValueToStat; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10659 = &SKILLITEM_pSpell07_OpenCube; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10660 = &ITEM_CastFireballOnTarget; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10661 = &SKILLITEM_CastExplosivePotionSkill; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10662 = &SKILLITEM_DispatchItemSpell; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10663 = &Skills_SrvDoFunc_113_UseScrollOrBook; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10664 = &SKILL_ProcessPeriodicAuraTick; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10665 = &SKILL_DeactivateAura; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10666 = &ITEMEVENT_PhysDamageOnAttacked; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10667 = &ITEMEVENT_LightningDamageOnAttacked; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10668 = &ITEMEVENT_FireDamageOnAttacked; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10669 = &ITEMEVENT_ColdDamageWithFreezeLength; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10670 = &ITEMEVENT_Knockback; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10671 = &ITEMEVENT_ChanceToFear; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10672 = &ITEMEVENT_ChanceToDimVision; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10673 = &ITEMEVENT_DamageToMana; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10674 = &ITEMEVENT_FreezeTarget; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10675 = &SKILLITEM_CalculateOpenWoundsHpRegen; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10676 = &ITEMEVENT_OpenWounds; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10677 = &ITEMEVENT_CrushingBlow; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10678 = &ITEMEVENT_ReplenishManaFlat; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10679 = &ITEMEVENT_ReplenishLifeFlat; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10680 = &ITEMEVENT_LifeDrainDemon; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10681 = &ITEMEVENT_SlowTarget; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10682 = &ITEMEVENT_CastOnAttack; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10683 = &ITEMEVENT_SkillOnGetHit; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10684 = &ITEMEVENT_CastOnDeath; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10685 = &ITEMEVENT_SetRestInPeace; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10686 = &SKILLITEM_ReanimateMonsterCallback; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10687 = &ITEMEVENT_ReviveMonster; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10688 = &ITEMEVENT_LaunchMissileOnOwner; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10689 = &ITEMEVENT_ApplyFreezeDamage; }
-namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10690 = &ITEMEVENT_ApplyHitDamage; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10653 = &SEED_RollChampionPack; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10654 = &MONREGION_RollRandomMonsterType; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10655 = &RollRoomSeed; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10656 = &MONSTERREGION_CheckSpawnDensity; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10657 = &SKILLITEM_ItemSpellInit_UseStackable; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10658 = &SKILLITEM_FindItemInInventory; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10659 = &SKILLITEM_ClearCursorFlagAndNotifyClient; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10660 = &SKILLITEM_IdentifyScrollSpell; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10661 = &SKILLITEM_TownPortalScrollSpell; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10662 = &ITEM_ApplyConsumableEffects; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10663 = &ITEM_ApplyConsumableEffectsSimple; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10664 = &ITEM_ApplyPercentRestoration; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10665 = &ITEM_ApplyTimedBuffStats; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10666 = &ITEM_RefreshBuffStates; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10667 = &SKILLITEM_pSpell08_AddItemValueToStat; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10668 = &SKILLITEM_pSpell07_OpenCube; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10669 = &ITEM_CastFireballOnTarget; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10670 = &SKILLITEM_CastExplosivePotionSkill; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10671 = &SKILLITEM_DispatchItemSpell; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10672 = &Skills_SrvDoFunc_113_UseScrollOrBook; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10673 = &SKILL_ProcessPeriodicAuraTick; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10674 = &SKILL_DeactivateAura; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10675 = &ITEMEVENT_PhysDamageOnAttacked; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10676 = &ITEMEVENT_LightningDamageOnAttacked; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10677 = &ITEMEVENT_FireDamageOnAttacked; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10678 = &ITEMEVENT_ColdDamageWithFreezeLength; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10679 = &ITEMEVENT_Knockback; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10680 = &ITEMEVENT_ChanceToFear; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10681 = &ITEMEVENT_ChanceToDimVision; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10682 = &ITEMEVENT_DamageToMana; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10683 = &ITEMEVENT_FreezeTarget; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10684 = &SKILLITEM_CalculateOpenWoundsHpRegen; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10685 = &ITEMEVENT_OpenWounds; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10686 = &ITEMEVENT_CrushingBlow; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10687 = &ITEMEVENT_ReplenishManaFlat; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10688 = &ITEMEVENT_ReplenishLifeFlat; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10689 = &ITEMEVENT_LifeDrainDemon; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10690 = &ITEMEVENT_SlowTarget; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10691 = &ITEMEVENT_CastOnAttack; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10692 = &ITEMEVENT_SkillOnGetHit; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10693 = &ITEMEVENT_CastOnDeath; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10694 = &ITEMEVENT_SetRestInPeace; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10695 = &SKILLITEM_ReanimateMonsterCallback; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10696 = &ITEMEVENT_ReviveMonster; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10697 = &ITEMEVENT_LaunchMissileOnOwner; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10698 = &ITEMEVENT_ApplyFreezeDamage; }
+namespace D2Game::SKILLS::SkillItem { constexpr auto d2lua_ov_10699 = &ITEMEVENT_ApplyHitDamage; }
 
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SEED_RollChampionPack", ::D2Game::SKILLS::SkillItem::d2lua_ov_10644, "vppn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.MONREGION_RollRandomMonsterType", ::D2Game::SKILLS::SkillItem::d2lua_ov_10645, "nppppnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.RollRoomSeed", ::D2Game::SKILLS::SkillItem::d2lua_ov_10646, "pp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.MONSTERREGION_CheckSpawnDensity", ::D2Game::SKILLS::SkillItem::d2lua_ov_10647, "npp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_ItemSpellInit_UseStackable", ::D2Game::SKILLS::SkillItem::d2lua_ov_10648, "npwwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_FindItemInInventory", ::D2Game::SKILLS::SkillItem::d2lua_ov_10649, "pww");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_ClearCursorFlagAndNotifyClient", ::D2Game::SKILLS::SkillItem::d2lua_ov_10650, "vw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_IdentifyScrollSpell", ::D2Game::SKILLS::SkillItem::d2lua_ov_10651, "npwwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_TownPortalScrollSpell", ::D2Game::SKILLS::SkillItem::d2lua_ov_10652, "npwwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEM_ApplyConsumableEffects", ::D2Game::SKILLS::SkillItem::d2lua_ov_10653, "npwwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEM_ApplyConsumableEffectsSimple", ::D2Game::SKILLS::SkillItem::d2lua_ov_10654, "npwwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEM_ApplyPercentRestoration", ::D2Game::SKILLS::SkillItem::d2lua_ov_10655, "npwwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEM_ApplyTimedBuffStats", ::D2Game::SKILLS::SkillItem::d2lua_ov_10656, "npwwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEM_RefreshBuffStates", ::D2Game::SKILLS::SkillItem::d2lua_ov_10657, "npwwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_pSpell08_AddItemValueToStat", ::D2Game::SKILLS::SkillItem::d2lua_ov_10658, "npwwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_pSpell07_OpenCube", ::D2Game::SKILLS::SkillItem::d2lua_ov_10659, "npwwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEM_CastFireballOnTarget", ::D2Game::SKILLS::SkillItem::d2lua_ov_10660, "npwwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_CastExplosivePotionSkill", ::D2Game::SKILLS::SkillItem::d2lua_ov_10661, "npwwwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_DispatchItemSpell", ::D2Game::SKILLS::SkillItem::d2lua_ov_10662, "npwwwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.Skills_SrvDoFunc_113_UseScrollOrBook", ::D2Game::SKILLS::SkillItem::d2lua_ov_10663, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILL_ProcessPeriodicAuraTick", ::D2Game::SKILLS::SkillItem::d2lua_ov_10664, "vpwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILL_DeactivateAura", ::D2Game::SKILLS::SkillItem::d2lua_ov_10665, "vpwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_PhysDamageOnAttacked", ::D2Game::SKILLS::SkillItem::d2lua_ov_10666, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_LightningDamageOnAttacked", ::D2Game::SKILLS::SkillItem::d2lua_ov_10667, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_FireDamageOnAttacked", ::D2Game::SKILLS::SkillItem::d2lua_ov_10668, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ColdDamageWithFreezeLength", ::D2Game::SKILLS::SkillItem::d2lua_ov_10669, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_Knockback", ::D2Game::SKILLS::SkillItem::d2lua_ov_10670, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ChanceToFear", ::D2Game::SKILLS::SkillItem::d2lua_ov_10671, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ChanceToDimVision", ::D2Game::SKILLS::SkillItem::d2lua_ov_10672, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_DamageToMana", ::D2Game::SKILLS::SkillItem::d2lua_ov_10673, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_FreezeTarget", ::D2Game::SKILLS::SkillItem::d2lua_ov_10674, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_CalculateOpenWoundsHpRegen", ::D2Game::SKILLS::SkillItem::d2lua_ov_10675, "nnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_OpenWounds", ::D2Game::SKILLS::SkillItem::d2lua_ov_10676, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_CrushingBlow", ::D2Game::SKILLS::SkillItem::d2lua_ov_10677, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ReplenishManaFlat", ::D2Game::SKILLS::SkillItem::d2lua_ov_10678, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ReplenishLifeFlat", ::D2Game::SKILLS::SkillItem::d2lua_ov_10679, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_LifeDrainDemon", ::D2Game::SKILLS::SkillItem::d2lua_ov_10680, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_SlowTarget", ::D2Game::SKILLS::SkillItem::d2lua_ov_10681, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_CastOnAttack", ::D2Game::SKILLS::SkillItem::d2lua_ov_10682, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_SkillOnGetHit", ::D2Game::SKILLS::SkillItem::d2lua_ov_10683, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_CastOnDeath", ::D2Game::SKILLS::SkillItem::d2lua_ov_10684, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_SetRestInPeace", ::D2Game::SKILLS::SkillItem::d2lua_ov_10685, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_ReanimateMonsterCallback", ::D2Game::SKILLS::SkillItem::d2lua_ov_10686, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ReviveMonster", ::D2Game::SKILLS::SkillItem::d2lua_ov_10687, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_LaunchMissileOnOwner", ::D2Game::SKILLS::SkillItem::d2lua_ov_10688, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ApplyFreezeDamage", ::D2Game::SKILLS::SkillItem::d2lua_ov_10689, "npnwwpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ApplyHitDamage", ::D2Game::SKILLS::SkillItem::d2lua_ov_10690, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SEED_RollChampionPack", ::D2Game::SKILLS::SkillItem::d2lua_ov_10653, "vppn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.MONREGION_RollRandomMonsterType", ::D2Game::SKILLS::SkillItem::d2lua_ov_10654, "nppppnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.RollRoomSeed", ::D2Game::SKILLS::SkillItem::d2lua_ov_10655, "pp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.MONSTERREGION_CheckSpawnDensity", ::D2Game::SKILLS::SkillItem::d2lua_ov_10656, "npp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_ItemSpellInit_UseStackable", ::D2Game::SKILLS::SkillItem::d2lua_ov_10657, "npwwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_FindItemInInventory", ::D2Game::SKILLS::SkillItem::d2lua_ov_10658, "pww");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_ClearCursorFlagAndNotifyClient", ::D2Game::SKILLS::SkillItem::d2lua_ov_10659, "vw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_IdentifyScrollSpell", ::D2Game::SKILLS::SkillItem::d2lua_ov_10660, "npwwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_TownPortalScrollSpell", ::D2Game::SKILLS::SkillItem::d2lua_ov_10661, "npwwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEM_ApplyConsumableEffects", ::D2Game::SKILLS::SkillItem::d2lua_ov_10662, "npwwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEM_ApplyConsumableEffectsSimple", ::D2Game::SKILLS::SkillItem::d2lua_ov_10663, "npwwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEM_ApplyPercentRestoration", ::D2Game::SKILLS::SkillItem::d2lua_ov_10664, "npwwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEM_ApplyTimedBuffStats", ::D2Game::SKILLS::SkillItem::d2lua_ov_10665, "npwwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEM_RefreshBuffStates", ::D2Game::SKILLS::SkillItem::d2lua_ov_10666, "npwwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_pSpell08_AddItemValueToStat", ::D2Game::SKILLS::SkillItem::d2lua_ov_10667, "npwwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_pSpell07_OpenCube", ::D2Game::SKILLS::SkillItem::d2lua_ov_10668, "npwwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEM_CastFireballOnTarget", ::D2Game::SKILLS::SkillItem::d2lua_ov_10669, "npwwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_CastExplosivePotionSkill", ::D2Game::SKILLS::SkillItem::d2lua_ov_10670, "npwwwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_DispatchItemSpell", ::D2Game::SKILLS::SkillItem::d2lua_ov_10671, "npwwwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.Skills_SrvDoFunc_113_UseScrollOrBook", ::D2Game::SKILLS::SkillItem::d2lua_ov_10672, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILL_ProcessPeriodicAuraTick", ::D2Game::SKILLS::SkillItem::d2lua_ov_10673, "vpwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILL_DeactivateAura", ::D2Game::SKILLS::SkillItem::d2lua_ov_10674, "vpwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_PhysDamageOnAttacked", ::D2Game::SKILLS::SkillItem::d2lua_ov_10675, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_LightningDamageOnAttacked", ::D2Game::SKILLS::SkillItem::d2lua_ov_10676, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_FireDamageOnAttacked", ::D2Game::SKILLS::SkillItem::d2lua_ov_10677, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ColdDamageWithFreezeLength", ::D2Game::SKILLS::SkillItem::d2lua_ov_10678, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_Knockback", ::D2Game::SKILLS::SkillItem::d2lua_ov_10679, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ChanceToFear", ::D2Game::SKILLS::SkillItem::d2lua_ov_10680, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ChanceToDimVision", ::D2Game::SKILLS::SkillItem::d2lua_ov_10681, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_DamageToMana", ::D2Game::SKILLS::SkillItem::d2lua_ov_10682, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_FreezeTarget", ::D2Game::SKILLS::SkillItem::d2lua_ov_10683, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_CalculateOpenWoundsHpRegen", ::D2Game::SKILLS::SkillItem::d2lua_ov_10684, "nnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_OpenWounds", ::D2Game::SKILLS::SkillItem::d2lua_ov_10685, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_CrushingBlow", ::D2Game::SKILLS::SkillItem::d2lua_ov_10686, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ReplenishManaFlat", ::D2Game::SKILLS::SkillItem::d2lua_ov_10687, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ReplenishLifeFlat", ::D2Game::SKILLS::SkillItem::d2lua_ov_10688, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_LifeDrainDemon", ::D2Game::SKILLS::SkillItem::d2lua_ov_10689, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_SlowTarget", ::D2Game::SKILLS::SkillItem::d2lua_ov_10690, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_CastOnAttack", ::D2Game::SKILLS::SkillItem::d2lua_ov_10691, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_SkillOnGetHit", ::D2Game::SKILLS::SkillItem::d2lua_ov_10692, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_CastOnDeath", ::D2Game::SKILLS::SkillItem::d2lua_ov_10693, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_SetRestInPeace", ::D2Game::SKILLS::SkillItem::d2lua_ov_10694, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.SKILLITEM_ReanimateMonsterCallback", ::D2Game::SKILLS::SkillItem::d2lua_ov_10695, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ReviveMonster", ::D2Game::SKILLS::SkillItem::d2lua_ov_10696, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_LaunchMissileOnOwner", ::D2Game::SKILLS::SkillItem::d2lua_ov_10697, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ApplyFreezeDamage", ::D2Game::SKILLS::SkillItem::d2lua_ov_10698, "npnwwpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillItem.ITEMEVENT_ApplyHitDamage", ::D2Game::SKILLS::SkillItem::d2lua_ov_10699, "npnwwpnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10644, "D2Game.SKILLS.SkillItem.SEED_RollChampionPack", ::D2Game::SKILLS::SkillItem::d2lua_ov_10644, 2, "vppn", "D2SeedStrc|D2MonsterRegionFieldStrc"),
-    D2LUA_OV(10645, "D2Game.SKILLS.SkillItem.MONREGION_RollRandomMonsterType", ::D2Game::SKILLS::SkillItem::d2lua_ov_10645, 2, "nppppnn", "SGAMEDATA|D2MonsterRegionStrc|D2RoomStrc|D2MonStatsTxt"),
-    D2LUA_OV(10646, "D2Game.SKILLS.SkillItem.RollRoomSeed", ::D2Game::SKILLS::SkillItem::d2lua_ov_10646, 2, "pp", "int|D2RoomStrc"),
-    D2LUA_OV(10647, "D2Game.SKILLS.SkillItem.MONSTERREGION_CheckSpawnDensity", ::D2Game::SKILLS::SkillItem::d2lua_ov_10647, 2, "npp", "D2MonsterRegionStrc|D2RoomStrc"),
-    D2LUA_OV(10648, "D2Game.SKILLS.SkillItem.SKILLITEM_ItemSpellInit_UseStackable", ::D2Game::SKILLS::SkillItem::d2lua_ov_10648, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10649, "D2Game.SKILLS.SkillItem.SKILLITEM_FindItemInInventory", ::D2Game::SKILLS::SkillItem::d2lua_ov_10649, 2, "pww", "D2InventoryStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10650, "D2Game.SKILLS.SkillItem.SKILLITEM_ClearCursorFlagAndNotifyClient", ::D2Game::SKILLS::SkillItem::d2lua_ov_10650, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(10651, "D2Game.SKILLS.SkillItem.SKILLITEM_IdentifyScrollSpell", ::D2Game::SKILLS::SkillItem::d2lua_ov_10651, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10652, "D2Game.SKILLS.SkillItem.SKILLITEM_TownPortalScrollSpell", ::D2Game::SKILLS::SkillItem::d2lua_ov_10652, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10653, "D2Game.SKILLS.SkillItem.ITEM_ApplyConsumableEffects", ::D2Game::SKILLS::SkillItem::d2lua_ov_10653, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10654, "D2Game.SKILLS.SkillItem.ITEM_ApplyConsumableEffectsSimple", ::D2Game::SKILLS::SkillItem::d2lua_ov_10654, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10655, "D2Game.SKILLS.SkillItem.ITEM_ApplyPercentRestoration", ::D2Game::SKILLS::SkillItem::d2lua_ov_10655, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10656, "D2Game.SKILLS.SkillItem.ITEM_ApplyTimedBuffStats", ::D2Game::SKILLS::SkillItem::d2lua_ov_10656, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10657, "D2Game.SKILLS.SkillItem.ITEM_RefreshBuffStates", ::D2Game::SKILLS::SkillItem::d2lua_ov_10657, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10658, "D2Game.SKILLS.SkillItem.SKILLITEM_pSpell08_AddItemValueToStat", ::D2Game::SKILLS::SkillItem::d2lua_ov_10658, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10659, "D2Game.SKILLS.SkillItem.SKILLITEM_pSpell07_OpenCube", ::D2Game::SKILLS::SkillItem::d2lua_ov_10659, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10660, "D2Game.SKILLS.SkillItem.ITEM_CastFireballOnTarget", ::D2Game::SKILLS::SkillItem::d2lua_ov_10660, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10661, "D2Game.SKILLS.SkillItem.SKILLITEM_CastExplosivePotionSkill", ::D2Game::SKILLS::SkillItem::d2lua_ov_10661, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10662, "D2Game.SKILLS.SkillItem.SKILLITEM_DispatchItemSpell", ::D2Game::SKILLS::SkillItem::d2lua_ov_10662, 2, "npwwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10663, "D2Game.SKILLS.SkillItem.Skills_SrvDoFunc_113_UseScrollOrBook", ::D2Game::SKILLS::SkillItem::d2lua_ov_10663, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10664, "D2Game.SKILLS.SkillItem.SKILL_ProcessPeriodicAuraTick", ::D2Game::SKILLS::SkillItem::d2lua_ov_10664, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10665, "D2Game.SKILLS.SkillItem.SKILL_DeactivateAura", ::D2Game::SKILLS::SkillItem::d2lua_ov_10665, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10666, "D2Game.SKILLS.SkillItem.ITEMEVENT_PhysDamageOnAttacked", ::D2Game::SKILLS::SkillItem::d2lua_ov_10666, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10667, "D2Game.SKILLS.SkillItem.ITEMEVENT_LightningDamageOnAttacked", ::D2Game::SKILLS::SkillItem::d2lua_ov_10667, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10668, "D2Game.SKILLS.SkillItem.ITEMEVENT_FireDamageOnAttacked", ::D2Game::SKILLS::SkillItem::d2lua_ov_10668, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10669, "D2Game.SKILLS.SkillItem.ITEMEVENT_ColdDamageWithFreezeLength", ::D2Game::SKILLS::SkillItem::d2lua_ov_10669, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10670, "D2Game.SKILLS.SkillItem.ITEMEVENT_Knockback", ::D2Game::SKILLS::SkillItem::d2lua_ov_10670, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10671, "D2Game.SKILLS.SkillItem.ITEMEVENT_ChanceToFear", ::D2Game::SKILLS::SkillItem::d2lua_ov_10671, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10672, "D2Game.SKILLS.SkillItem.ITEMEVENT_ChanceToDimVision", ::D2Game::SKILLS::SkillItem::d2lua_ov_10672, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10673, "D2Game.SKILLS.SkillItem.ITEMEVENT_DamageToMana", ::D2Game::SKILLS::SkillItem::d2lua_ov_10673, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10674, "D2Game.SKILLS.SkillItem.ITEMEVENT_FreezeTarget", ::D2Game::SKILLS::SkillItem::d2lua_ov_10674, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10675, "D2Game.SKILLS.SkillItem.SKILLITEM_CalculateOpenWoundsHpRegen", ::D2Game::SKILLS::SkillItem::d2lua_ov_10675, 2, "nnp", "int"),
-    D2LUA_OV(10676, "D2Game.SKILLS.SkillItem.ITEMEVENT_OpenWounds", ::D2Game::SKILLS::SkillItem::d2lua_ov_10676, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10677, "D2Game.SKILLS.SkillItem.ITEMEVENT_CrushingBlow", ::D2Game::SKILLS::SkillItem::d2lua_ov_10677, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10678, "D2Game.SKILLS.SkillItem.ITEMEVENT_ReplenishManaFlat", ::D2Game::SKILLS::SkillItem::d2lua_ov_10678, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10679, "D2Game.SKILLS.SkillItem.ITEMEVENT_ReplenishLifeFlat", ::D2Game::SKILLS::SkillItem::d2lua_ov_10679, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10680, "D2Game.SKILLS.SkillItem.ITEMEVENT_LifeDrainDemon", ::D2Game::SKILLS::SkillItem::d2lua_ov_10680, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10681, "D2Game.SKILLS.SkillItem.ITEMEVENT_SlowTarget", ::D2Game::SKILLS::SkillItem::d2lua_ov_10681, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10682, "D2Game.SKILLS.SkillItem.ITEMEVENT_CastOnAttack", ::D2Game::SKILLS::SkillItem::d2lua_ov_10682, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10683, "D2Game.SKILLS.SkillItem.ITEMEVENT_SkillOnGetHit", ::D2Game::SKILLS::SkillItem::d2lua_ov_10683, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10684, "D2Game.SKILLS.SkillItem.ITEMEVENT_CastOnDeath", ::D2Game::SKILLS::SkillItem::d2lua_ov_10684, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10685, "D2Game.SKILLS.SkillItem.ITEMEVENT_SetRestInPeace", ::D2Game::SKILLS::SkillItem::d2lua_ov_10685, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10686, "D2Game.SKILLS.SkillItem.SKILLITEM_ReanimateMonsterCallback", ::D2Game::SKILLS::SkillItem::d2lua_ov_10686, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10687, "D2Game.SKILLS.SkillItem.ITEMEVENT_ReviveMonster", ::D2Game::SKILLS::SkillItem::d2lua_ov_10687, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10688, "D2Game.SKILLS.SkillItem.ITEMEVENT_LaunchMissileOnOwner", ::D2Game::SKILLS::SkillItem::d2lua_ov_10688, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10689, "D2Game.SKILLS.SkillItem.ITEMEVENT_ApplyFreezeDamage", ::D2Game::SKILLS::SkillItem::d2lua_ov_10689, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10690, "D2Game.SKILLS.SkillItem.ITEMEVENT_ApplyHitDamage", ::D2Game::SKILLS::SkillItem::d2lua_ov_10690, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10653, "D2Game.SKILLS.SkillItem.SEED_RollChampionPack", ::D2Game::SKILLS::SkillItem::d2lua_ov_10653, 2, "vppn", "D2SeedStrc|D2MonsterRegionFieldStrc"),
+    D2LUA_OV(10654, "D2Game.SKILLS.SkillItem.MONREGION_RollRandomMonsterType", ::D2Game::SKILLS::SkillItem::d2lua_ov_10654, 2, "nppppnn", "SGAMEDATA|D2MonsterRegionStrc|D2RoomStrc|D2MonStatsTxt"),
+    D2LUA_OV(10655, "D2Game.SKILLS.SkillItem.RollRoomSeed", ::D2Game::SKILLS::SkillItem::d2lua_ov_10655, 2, "pp", "int|D2RoomStrc"),
+    D2LUA_OV(10656, "D2Game.SKILLS.SkillItem.MONSTERREGION_CheckSpawnDensity", ::D2Game::SKILLS::SkillItem::d2lua_ov_10656, 2, "npp", "D2MonsterRegionStrc|D2RoomStrc"),
+    D2LUA_OV(10657, "D2Game.SKILLS.SkillItem.SKILLITEM_ItemSpellInit_UseStackable", ::D2Game::SKILLS::SkillItem::d2lua_ov_10657, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10658, "D2Game.SKILLS.SkillItem.SKILLITEM_FindItemInInventory", ::D2Game::SKILLS::SkillItem::d2lua_ov_10658, 2, "pww", "D2InventoryStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10659, "D2Game.SKILLS.SkillItem.SKILLITEM_ClearCursorFlagAndNotifyClient", ::D2Game::SKILLS::SkillItem::d2lua_ov_10659, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(10660, "D2Game.SKILLS.SkillItem.SKILLITEM_IdentifyScrollSpell", ::D2Game::SKILLS::SkillItem::d2lua_ov_10660, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10661, "D2Game.SKILLS.SkillItem.SKILLITEM_TownPortalScrollSpell", ::D2Game::SKILLS::SkillItem::d2lua_ov_10661, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10662, "D2Game.SKILLS.SkillItem.ITEM_ApplyConsumableEffects", ::D2Game::SKILLS::SkillItem::d2lua_ov_10662, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10663, "D2Game.SKILLS.SkillItem.ITEM_ApplyConsumableEffectsSimple", ::D2Game::SKILLS::SkillItem::d2lua_ov_10663, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10664, "D2Game.SKILLS.SkillItem.ITEM_ApplyPercentRestoration", ::D2Game::SKILLS::SkillItem::d2lua_ov_10664, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10665, "D2Game.SKILLS.SkillItem.ITEM_ApplyTimedBuffStats", ::D2Game::SKILLS::SkillItem::d2lua_ov_10665, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10666, "D2Game.SKILLS.SkillItem.ITEM_RefreshBuffStates", ::D2Game::SKILLS::SkillItem::d2lua_ov_10666, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10667, "D2Game.SKILLS.SkillItem.SKILLITEM_pSpell08_AddItemValueToStat", ::D2Game::SKILLS::SkillItem::d2lua_ov_10667, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10668, "D2Game.SKILLS.SkillItem.SKILLITEM_pSpell07_OpenCube", ::D2Game::SKILLS::SkillItem::d2lua_ov_10668, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10669, "D2Game.SKILLS.SkillItem.ITEM_CastFireballOnTarget", ::D2Game::SKILLS::SkillItem::d2lua_ov_10669, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10670, "D2Game.SKILLS.SkillItem.SKILLITEM_CastExplosivePotionSkill", ::D2Game::SKILLS::SkillItem::d2lua_ov_10670, 2, "npwwwnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10671, "D2Game.SKILLS.SkillItem.SKILLITEM_DispatchItemSpell", ::D2Game::SKILLS::SkillItem::d2lua_ov_10671, 2, "npwwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10672, "D2Game.SKILLS.SkillItem.Skills_SrvDoFunc_113_UseScrollOrBook", ::D2Game::SKILLS::SkillItem::d2lua_ov_10672, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10673, "D2Game.SKILLS.SkillItem.SKILL_ProcessPeriodicAuraTick", ::D2Game::SKILLS::SkillItem::d2lua_ov_10673, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10674, "D2Game.SKILLS.SkillItem.SKILL_DeactivateAura", ::D2Game::SKILLS::SkillItem::d2lua_ov_10674, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10675, "D2Game.SKILLS.SkillItem.ITEMEVENT_PhysDamageOnAttacked", ::D2Game::SKILLS::SkillItem::d2lua_ov_10675, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10676, "D2Game.SKILLS.SkillItem.ITEMEVENT_LightningDamageOnAttacked", ::D2Game::SKILLS::SkillItem::d2lua_ov_10676, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10677, "D2Game.SKILLS.SkillItem.ITEMEVENT_FireDamageOnAttacked", ::D2Game::SKILLS::SkillItem::d2lua_ov_10677, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10678, "D2Game.SKILLS.SkillItem.ITEMEVENT_ColdDamageWithFreezeLength", ::D2Game::SKILLS::SkillItem::d2lua_ov_10678, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10679, "D2Game.SKILLS.SkillItem.ITEMEVENT_Knockback", ::D2Game::SKILLS::SkillItem::d2lua_ov_10679, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10680, "D2Game.SKILLS.SkillItem.ITEMEVENT_ChanceToFear", ::D2Game::SKILLS::SkillItem::d2lua_ov_10680, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10681, "D2Game.SKILLS.SkillItem.ITEMEVENT_ChanceToDimVision", ::D2Game::SKILLS::SkillItem::d2lua_ov_10681, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10682, "D2Game.SKILLS.SkillItem.ITEMEVENT_DamageToMana", ::D2Game::SKILLS::SkillItem::d2lua_ov_10682, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10683, "D2Game.SKILLS.SkillItem.ITEMEVENT_FreezeTarget", ::D2Game::SKILLS::SkillItem::d2lua_ov_10683, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10684, "D2Game.SKILLS.SkillItem.SKILLITEM_CalculateOpenWoundsHpRegen", ::D2Game::SKILLS::SkillItem::d2lua_ov_10684, 2, "nnp", "int"),
+    D2LUA_OV(10685, "D2Game.SKILLS.SkillItem.ITEMEVENT_OpenWounds", ::D2Game::SKILLS::SkillItem::d2lua_ov_10685, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10686, "D2Game.SKILLS.SkillItem.ITEMEVENT_CrushingBlow", ::D2Game::SKILLS::SkillItem::d2lua_ov_10686, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10687, "D2Game.SKILLS.SkillItem.ITEMEVENT_ReplenishManaFlat", ::D2Game::SKILLS::SkillItem::d2lua_ov_10687, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10688, "D2Game.SKILLS.SkillItem.ITEMEVENT_ReplenishLifeFlat", ::D2Game::SKILLS::SkillItem::d2lua_ov_10688, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10689, "D2Game.SKILLS.SkillItem.ITEMEVENT_LifeDrainDemon", ::D2Game::SKILLS::SkillItem::d2lua_ov_10689, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10690, "D2Game.SKILLS.SkillItem.ITEMEVENT_SlowTarget", ::D2Game::SKILLS::SkillItem::d2lua_ov_10690, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10691, "D2Game.SKILLS.SkillItem.ITEMEVENT_CastOnAttack", ::D2Game::SKILLS::SkillItem::d2lua_ov_10691, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10692, "D2Game.SKILLS.SkillItem.ITEMEVENT_SkillOnGetHit", ::D2Game::SKILLS::SkillItem::d2lua_ov_10692, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10693, "D2Game.SKILLS.SkillItem.ITEMEVENT_CastOnDeath", ::D2Game::SKILLS::SkillItem::d2lua_ov_10693, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10694, "D2Game.SKILLS.SkillItem.ITEMEVENT_SetRestInPeace", ::D2Game::SKILLS::SkillItem::d2lua_ov_10694, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10695, "D2Game.SKILLS.SkillItem.SKILLITEM_ReanimateMonsterCallback", ::D2Game::SKILLS::SkillItem::d2lua_ov_10695, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10696, "D2Game.SKILLS.SkillItem.ITEMEVENT_ReviveMonster", ::D2Game::SKILLS::SkillItem::d2lua_ov_10696, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10697, "D2Game.SKILLS.SkillItem.ITEMEVENT_LaunchMissileOnOwner", ::D2Game::SKILLS::SkillItem::d2lua_ov_10697, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10698, "D2Game.SKILLS.SkillItem.ITEMEVENT_ApplyFreezeDamage", ::D2Game::SKILLS::SkillItem::d2lua_ov_10698, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10699, "D2Game.SKILLS.SkillItem.ITEMEVENT_ApplyHitDamage", ::D2Game::SKILLS::SkillItem::d2lua_ov_10699, 2, "npnwwpnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Skills_SkillItem = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

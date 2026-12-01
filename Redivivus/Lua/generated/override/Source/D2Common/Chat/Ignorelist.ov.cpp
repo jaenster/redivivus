@@ -274,8 +274,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(4619, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize", ::D2Common::Chat::Ignorelist::d2lua_ov_4619, 6, "v", ""),
     D2LUA_OV(4620, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_0063a800", ::D2Common::Chat::Ignorelist::d2lua_ov_4620, 6, "v", ""),
     D2LUA_OV(4621, "D2Common.Chat.Ignorelist.IGNORELIST_Initialize_Unref_0063b9c0", ::D2Common::Chat::Ignorelist::d2lua_ov_4621, 6, "v", ""),
-    D2LUA_OV_REFUSED(14498, "D2Common.IgnoreListImpl.Destructor", nullptr, 6, "vp", 9),
-    D2LUA_OV_REFUSED(14499, "D2Common.IgnoreListImpl.Constructor", nullptr, 6, "vp", 9),
+    D2LUA_OV_REFUSED(14520, "D2Common.IgnoreListImpl.Destructor", nullptr, 6, "vp", 9),
+    D2LUA_OV_REFUSED(14521, "D2Common.IgnoreListImpl.Constructor", nullptr, 6, "vp", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Chat_Ignorelist = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
