@@ -28,6 +28,8 @@ typedef BOOL (__stdcall *pfnSErrDisplayCallback)(uint32_t dwErrorCode, char * sz
 #endif
 
 static SErrAppFatalContextStrc gpSSystemThreadContextCallback = {0}; D2_STATIC_GUARD(gpSSystemThreadContextCallback, "gpSSystemThreadContextCallback");
+// Users of the SErr critical section; -1 while it is not initialised. SErrDestroy deletes it and resets this.
+static int gnSErrCriticalSectionInitGuard = -1; D2_STATIC_GUARD(gnSErrCriticalSectionInitGuard, "gnSErrCriticalSectionInitGuard");
 static _RTL_CRITICAL_SECTION lpCriticalSection_007790cc = {0}; D2_STATIC_GUARD(lpCriticalSection_007790cc, "lpCriticalSection_007790cc");
 BOOL gbSSystemErrorDialogActive = 0; D2_GLOBAL_GUARD(gbSSystemErrorDialogActive, "gbSSystemErrorDialogActive");
 static D2SErrMessageSourceStrc * gpErrorModuleList = 0; D2_STATIC_GUARD(gpErrorModuleList, "gpErrorModuleList");
@@ -135,9 +137,6 @@ static LPSTR * SERR_GetString(int32_t nErrorIndex) {
 // @blizzard InternalEnterCriticalSection (SERR.CPP)
 // 1.14d mac: 0000ff5d
 void __stdcall SERR_InternalEnterCriticalSection() {
-    // Static local variables (originally global data)
-    static int gnSErrCriticalSectionInitGuard = -0x1; D2_STATIC_GUARD(gnSErrCriticalSectionInitGuard, "Storm::Source::SErr::SERR_InternalEnterCriticalSection::gnSErrCriticalSectionInitGuard");
-
     LONG nRefCount = InterlockedIncrement((LONG*)&gnSErrCriticalSectionInitGuard);
     if (!nRefCount) {
       /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_007790cc);
@@ -397,6 +396,11 @@ intptr_t __fastcall SSYSTEM_ListGetData(StormLinkedListStrc * pList, int, StormL
     return pList->head.pNext;
 }
 
+StormLinkStrc * __fastcall TSLink_Construct_0041c720(StormLinkStrc * pLink) {
+    StormLink_Construct(pLink);
+    return pLink;
+}
+
 void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041c730(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
@@ -601,6 +605,26 @@ void __fastcall TSList_HANDLER_Clear(StormLinkedListStrc * pList) {
 
     SMem::SMemFree(pNode, gszSSystemListAllocTag, -2, 0);
     return pNextHandler;
+}
+
+// Tears SErr down: frees the registered handlers and the message-source list and deletes the critical section. Returns 1.
+// @oracle Storm 1.10b PPC export SErrDestroy, code vector 10016a10: 0 args, callees {SMemFree, GetProcessHeap, HeapFree, DeleteCriticalSection}.
+// Nothing in 1.14d calls it.
+BOOL __stdcall SErrDestroy() {
+    TSList_HANDLER_Clear(&gnStormErrorCallbackCount);
+    gbFormatErrorModulesInitialized = 0;
+    while (gpErrorModuleList) {
+      D2SErrMessageSourceStrc* pNext = gpErrorModuleList->pNext;
+      HeapFree(GetProcessHeap(), 0, gpErrorModuleList);
+      gpErrorModuleList = pNext;
+    }
+
+    if (gnSErrCriticalSectionInitGuard != -1) {
+      DeleteCriticalSection(&lpCriticalSection_007790cc);
+      gnSErrCriticalSectionInitGuard = -1;
+    }
+
+    return 1;
 }
 
 // Displays an error dialog with optional stack trace and custom message. Formats error information, logs to debugger, and either shows MessageBox or calls registered error handler callback.

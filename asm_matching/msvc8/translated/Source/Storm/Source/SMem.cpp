@@ -43,6 +43,33 @@ static void SMEM_FatalError(uint32_t nErrorCode, char * szSourceName, int32_t nS
     /* UINT uExitCode for ExitProcess */ ExitProcess(1);
 }
 
+// The header of the block that holds pObject (EAX); a block with the indirect flag stores its real header just before. Nothing in 1.14d calls it.
+static D2FogHeapBlockHdrStrc * SMEM_BlockFromObject(void * pObject) {
+    if (!pObject) {
+      return 0;
+    }
+
+    D2FogHeapBlockHdrStrc* pBlock = (D2FogHeapBlockHdrStrc*)((char*)pObject - sizeof(D2FogHeapBlockHdrStrc));
+    if (pBlock->byFlags & 8) {
+      pBlock = ((D2FogHeapBlockHdrStrc**)pBlock)[-1];
+    }
+
+    return pBlock;
+}
+
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+static inline D2FogHeapDescStrc * SMEM_HeapFromBlock(D2FogHeapBlockHdrStrc * pBlock);
+#endif
+
+// The name hash of the heap pBlock (EAX) belongs to. Nothing in 1.14d calls it.
+static uint32_t SMEM_HeapHashFromBlock(D2FogHeapBlockHdrStrc * pBlock) {
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+    return SMEM_HeapFromBlock(pBlock)->nHash;
+#else
+    return ((D2FogHeapDescStrc*)((uintptr_t)*(uint16_t*)&pBlock->uLink << 0x10))->nHash;
+#endif
+}
+
 // @blizzard GetHandleByCaller (SMEM.CPP)
 static uint32_t SMEM_GetHandleByCaller(char * pszName, uint32_t dwHashSeed) {
     // Static local variables (originally global data)
@@ -292,6 +319,16 @@ static BOOL SMEM_CheckValidBlock(void * pObject, int32_t bReportError, char * sz
     }
 
     return 1;
+}
+
+// The free bin a block of nSize bytes (EAX) goes in: one per 32 bytes, the last for everything larger. Nothing in 1.14d calls it.
+static uint32_t SMEM_FreeBinIndex(uint32_t nSize) {
+    uint32_t nBinIndex = nSize >> 5;
+    if (nBinIndex >= 8) {
+      nBinIndex = 8;
+    }
+
+    return nBinIndex;
 }
 
 static void __stdcall SMemCalculateAllocationLayout(uint32_t nSize, int * pnOutProtected, int * pnOutTotalSize, int * pnOutPadding, int * pnOutDebug) {
@@ -1678,5 +1715,8 @@ void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, char * szSourceFile,
 }
 
 static void * keep_00411740 = (0 ? (SMemFindHeapByHash(*(uint32_t * *)0, *(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_00411640 = (0 ? (SMEM_BlockFromObject(*(void * *)0), (void *)0) : (void *)0);
+static void * keep_00411660 = (0 ? (SMEM_HeapHashFromBlock(*(D2FogHeapBlockHdrStrc * *)0), (void *)0) : (void *)0);
+static void * keep_004119a0 = (0 ? (SMEM_FreeBinIndex(*(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace Storm::Source::SMem

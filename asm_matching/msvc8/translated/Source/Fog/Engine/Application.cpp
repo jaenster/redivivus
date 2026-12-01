@@ -52,6 +52,27 @@ struct _TEB * Unreferenced_004046d0() {
 }
 #endif
 
+// The file-name part of szPath (EDI): what follows the last '/', '\' or ':'. Nothing in 1.14d calls it.
+static char * DEBUG_GetFileNamePart(char * szPath) {
+    char* pSeparator = 0;
+    char* pFound = strrchr(szPath, '/');
+    if (pFound && pFound > pSeparator) {
+      pSeparator = pFound;
+    }
+
+    pFound = strrchr(szPath, '\\');
+    if (pFound && pFound > pSeparator) {
+      pSeparator = pFound;
+    }
+
+    pFound = strrchr(szPath, ':');
+    if (pFound && pFound > pSeparator) {
+      pSeparator = pFound;
+    }
+
+    return pSeparator ? pSeparator + 1 : szPath;
+}
+
 static uint32_t DEBUG_GetPEImageType(short * nMagic) {
     if (*nMagic == 0x10b) {
       return 1;
@@ -61,6 +82,39 @@ static uint32_t DEBUG_GetPEImageType(short * nMagic) {
 }
 
 #if defined(_WIN32)
+// Whether pDosHeader (ESI) is readable and carries the MZ signature. Nothing in 1.14d calls it.
+static bool DEBUG_IsValidDosHeader(IMAGE_DOS_HEADER * pDosHeader) {
+    if (IsBadReadPtr(pDosHeader, sizeof(IMAGE_DOS_HEADER))) {
+      return false;
+    }
+    if (pDosHeader->e_magic != IMAGE_DOS_SIGNATURE) {
+      return false;
+    }
+
+    return true;
+}
+
+// Whether pNtHeader (ESI) is readable, carries the PE signature and has a known optional header. Nothing in 1.14d calls it.
+static bool DEBUG_IsValidNtHeaders(IMAGE_NT_HEADERS32 * pNtHeader) {
+    if (IsBadReadPtr(pNtHeader, sizeof(pNtHeader->Signature))) {
+      return false;
+    }
+    if (pNtHeader->Signature != IMAGE_NT_SIGNATURE) {
+      return false;
+    }
+    if (IsBadReadPtr(&pNtHeader->FileHeader, sizeof(pNtHeader->FileHeader))) {
+      return false;
+    }
+    if (IsBadReadPtr(&pNtHeader->OptionalHeader, pNtHeader->FileHeader.SizeOfOptionalHeader)) {
+      return false;
+    }
+    if (!DEBUG_GetPEImageType((short*)&pNtHeader->OptionalHeader)) {
+      return false;
+    }
+
+    return true;
+}
+
 static bool DEBUG_ParsePEDebugDirectory(uint32_t * pnSize, int * pnRVA, short * pOptHeader) {
     uint32_t nDirSize;
     int nDirRVA;
@@ -109,6 +163,19 @@ static bool DEBUG_ParsePEDebugDirectory(uint32_t * pnSize, int * pnRVA, short * 
 bool __stdcall DEBUG_IsValidDebugDirectorySize(uint32_t nDirSize) {
     return nDirSize >= 0x1c ? true : false;
 }
+
+#if defined(_WIN32)
+// An NB10 record's signature into pModuleInfo (EAX), with no GUID. Nothing in 1.14d calls it.
+static void DEBUG_SetNB10Signature(D2FogDebugModuleEntryStrc * pModuleInfo, CV_INFO_PDB20 * pDebugRecord) {
+    pModuleInfo->dwPdbSignature = pDebugRecord->Signature;
+    memset(&pModuleInfo->guidPdb, 0, sizeof(pModuleInfo->guidPdb));
+}
+
+// An RSDS record's GUID (EAX) into pModuleInfo. Nothing in 1.14d calls it.
+static void DEBUG_SetRSDSSignature(D2FogDebugModuleEntryStrc * pModuleInfo, CV_INFO_PDB70 * pDebugRecord) {
+    pModuleInfo->guidPdb = pDebugRecord->Signature;
+}
+#endif
 
 static uint8_t __fastcall DEBUG_ParseDebugInfoFromMemory(uint32_t nDataSize, uint32_t * pDebugData, D2FogDebugModuleEntryStrc * pModuleInfoOut) {
     uint8_t bVar1;
@@ -785,5 +852,12 @@ static void * keep_00404f20 = (0 ? (DEBUG_EnumerateModules(*(int * *)0), (void *
 static void * keep_00404f40 = (0 ? (DEBUG_ExtractDebugDirectory64(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 #endif
 static void * keep_00404f60 = (0 ? (DEBUG_ExtractDebugDirectory32(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0, *(IMAGE_OPTIONAL_HEADER32 * *)0), (void *)0) : (void *)0);
+static void * keep_004046e0 = (0 ? (DEBUG_GetFileNamePart(*(char * *)0), (void *)0) : (void *)0);
+#if defined(_WIN32)
+static void * keep_00404760 = (0 ? (DEBUG_IsValidDosHeader(*(IMAGE_DOS_HEADER * *)0), (void *)0) : (void *)0);
+static void * keep_00404780 = (0 ? (DEBUG_IsValidNtHeaders(*(IMAGE_NT_HEADERS32 * *)0), (void *)0) : (void *)0);
+static void * keep_00404860 = (0 ? (DEBUG_SetNB10Signature(*(D2FogDebugModuleEntryStrc * *)0, *(CV_INFO_PDB20 * *)0), (void *)0) : (void *)0);
+static void * keep_00404890 = (0 ? (DEBUG_SetRSDSSignature(*(D2FogDebugModuleEntryStrc * *)0, *(CV_INFO_PDB70 * *)0), (void *)0) : (void *)0);
+#endif
 
 }}} // namespace Fog::Engine::Application

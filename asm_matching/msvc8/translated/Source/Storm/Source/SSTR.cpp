@@ -1994,6 +1994,13 @@ int64_t __stdcall SStrToInt64(char * pStr) {
     return nResult;
 }
 
+// Builds the conversion tables on first use. Nothing in 1.14d calls it.
+void __stdcall SSTR_EnsureInitialized() {
+    if (!gbSStrConversionTablesInitialized) {
+      SStrInitialize();
+    }
+}
+
 // Converts a decimal string to a double. Handles a negative sign, overflow via double
 // accumulation, and the decimal point via the locale table.
 // @retype float@EAX -> double@ST0, 2026-08-28, from the disassembly - NOT from the comment and NOT
