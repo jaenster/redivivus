@@ -4,135 +4,135 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace Bnclient::SHA1 { constexpr auto d2lua_ov_220 = &SHA1Init; }
-namespace Bnclient::SHA { constexpr auto d2lua_ov_221 = &SHA1_HashWideString; }
-namespace Bnclient::SHA { constexpr auto d2lua_ov_222 = &SHA1_BigIntFromUnsigned; }
-namespace Bnclient::SHA { constexpr auto d2lua_ov_223 = &SHA1_FromBigIntBytes; }
-namespace Bnclient::SHA { constexpr auto d2lua_ov_224 = &SHA1_ToBigIntBytes; }
-namespace Bnclient::SHA { constexpr auto d2lua_ov_225 = &SHA1_CompareBigInt; }
-namespace Bnclient::SHA { constexpr auto d2lua_ov_226 = &SHA1_BigIntCompareValue; }
+namespace Bnclient::SHA1 { constexpr auto d2lua_ov_221 = &SHA1Init; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_222 = &SHA1_HashWideString; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_223 = &SHA1_BigIntFromUnsigned; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_224 = &SHA1_FromBigIntBytes; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_225 = &SHA1_ToBigIntBytes; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_226 = &SHA1_CompareBigInt; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_227 = &SHA1_BigIntCompareValue; }
 #if !D2_OS_MAC
-namespace Bnclient::SHA { constexpr auto d2lua_ov_227 = &SHA1_BigIntShl; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_228 = &SHA1_BigIntShl; }
 #endif
-namespace Bnclient::SHA { constexpr auto d2lua_ov_228 = &SHA1_BigIntAdd; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_229 = &SHA1_BigIntAdd; }
 #if !D2_OS_MAC
-namespace Bnclient::SHA { constexpr auto d2lua_ov_229 = &SHA1_BigIntAddValue; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_230 = &SHA1_BigIntAddValue; }
 #endif
-namespace Bnclient::SHA { constexpr auto d2lua_ov_230 = &SHA1_BigIntSub; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_231 = &SHA1_BigIntSub; }
 #if !D2_OS_MAC
-namespace Bnclient::SHA { constexpr auto d2lua_ov_231 = &SHA1_BigIntSubValue; }
-#endif
-#if !D2_OS_MAC
-namespace Bnclient::SHA { constexpr auto d2lua_ov_232 = &SHA1_BigIntMul; }
-#endif
-namespace Bnclient::SHA { constexpr auto d2lua_ov_233 = &SHA1_BigIntMulValue; }
-#if !D2_OS_MAC
-namespace Bnclient::SHA { constexpr auto d2lua_ov_234 = &SHA1_BigIntDivValue; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_232 = &SHA1_BigIntSubValue; }
 #endif
 #if !D2_OS_MAC
-namespace Bnclient::SHA { constexpr auto d2lua_ov_235 = &SHA1_BigIntMod; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_233 = &SHA1_BigIntMul; }
+#endif
+namespace Bnclient::SHA { constexpr auto d2lua_ov_234 = &SHA1_BigIntMulValue; }
+#if !D2_OS_MAC
+namespace Bnclient::SHA { constexpr auto d2lua_ov_235 = &SHA1_BigIntDivValue; }
 #endif
 #if !D2_OS_MAC
-namespace Bnclient::SHA { constexpr auto d2lua_ov_236 = &SHA1_BigIntModToInt; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_236 = &SHA1_BigIntMod; }
 #endif
 #if !D2_OS_MAC
-namespace Bnclient::SHA { constexpr auto d2lua_ov_237 = &SHA1_BigIntMulMod; }
-#endif
-namespace Bnclient::SHA { constexpr auto d2lua_ov_238 = &SHA1_BigIntPowMod; }
-#if !D2_OS_MAC
-namespace Bnclient::SHA { constexpr auto d2lua_ov_239 = &SHA1_BigIntPowModValue; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_237 = &SHA1_BigIntModToInt; }
 #endif
 #if !D2_OS_MAC
-namespace Bnclient::SHA { constexpr auto d2lua_ov_240 = &Unreferenced_0052a5f0; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_238 = &SHA1_BigIntMulMod; }
 #endif
-namespace Bnclient::SHA { constexpr auto d2lua_ov_241 = &SHA1_BigIntFree; }
+namespace Bnclient::SHA { constexpr auto d2lua_ov_239 = &SHA1_BigIntPowMod; }
+#if !D2_OS_MAC
+namespace Bnclient::SHA { constexpr auto d2lua_ov_240 = &SHA1_BigIntPowModValue; }
+#endif
+#if !D2_OS_MAC
+namespace Bnclient::SHA { constexpr auto d2lua_ov_241 = &Unreferenced_0052a5f0; }
+#endif
+namespace Bnclient::SHA { constexpr auto d2lua_ov_242 = &SHA1_BigIntFree; }
 
-D2LUA_OV_CHECK("Bnclient.SHA1.SHA1Init", ::Bnclient::SHA1::d2lua_ov_220, "vp");
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_HashWideString", ::Bnclient::SHA::d2lua_ov_221, "pppn");
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntFromUnsigned", ::Bnclient::SHA::d2lua_ov_222, "pn");
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_FromBigIntBytes", ::Bnclient::SHA::d2lua_ov_223, "ppn");
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_ToBigIntBytes", ::Bnclient::SHA::d2lua_ov_224, "nppn");
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_CompareBigInt", ::Bnclient::SHA::d2lua_ov_225, "npp");
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntCompareValue", ::Bnclient::SHA::d2lua_ov_226, "npn");
+D2LUA_OV_CHECK("Bnclient.SHA1.SHA1Init", ::Bnclient::SHA1::d2lua_ov_221, "vp");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_HashWideString", ::Bnclient::SHA::d2lua_ov_222, "pppn");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntFromUnsigned", ::Bnclient::SHA::d2lua_ov_223, "pn");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_FromBigIntBytes", ::Bnclient::SHA::d2lua_ov_224, "ppn");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_ToBigIntBytes", ::Bnclient::SHA::d2lua_ov_225, "nppn");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_CompareBigInt", ::Bnclient::SHA::d2lua_ov_226, "npp");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntCompareValue", ::Bnclient::SHA::d2lua_ov_227, "npn");
 #if !D2_OS_MAC
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntShl", ::Bnclient::SHA::d2lua_ov_227, "vppn");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntShl", ::Bnclient::SHA::d2lua_ov_228, "vppn");
 #endif
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntAdd", ::Bnclient::SHA::d2lua_ov_228, "vppp");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntAdd", ::Bnclient::SHA::d2lua_ov_229, "vppp");
 #if !D2_OS_MAC
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntAddValue", ::Bnclient::SHA::d2lua_ov_229, "vppn");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntAddValue", ::Bnclient::SHA::d2lua_ov_230, "vppn");
 #endif
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntSub", ::Bnclient::SHA::d2lua_ov_230, "vppp");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntSub", ::Bnclient::SHA::d2lua_ov_231, "vppp");
 #if !D2_OS_MAC
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntSubValue", ::Bnclient::SHA::d2lua_ov_231, "vppn");
-#endif
-#if !D2_OS_MAC
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntMul", ::Bnclient::SHA::d2lua_ov_232, "vppp");
-#endif
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntMulValue", ::Bnclient::SHA::d2lua_ov_233, "vppn");
-#if !D2_OS_MAC
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntDivValue", ::Bnclient::SHA::d2lua_ov_234, "vppn");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntSubValue", ::Bnclient::SHA::d2lua_ov_232, "vppn");
 #endif
 #if !D2_OS_MAC
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntMod", ::Bnclient::SHA::d2lua_ov_235, "vppp");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntMul", ::Bnclient::SHA::d2lua_ov_233, "vppp");
+#endif
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntMulValue", ::Bnclient::SHA::d2lua_ov_234, "vppn");
+#if !D2_OS_MAC
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntDivValue", ::Bnclient::SHA::d2lua_ov_235, "vppn");
 #endif
 #if !D2_OS_MAC
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntModToInt", ::Bnclient::SHA::d2lua_ov_236, "npn");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntMod", ::Bnclient::SHA::d2lua_ov_236, "vppp");
 #endif
 #if !D2_OS_MAC
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntMulMod", ::Bnclient::SHA::d2lua_ov_237, "vpppp");
-#endif
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntPowMod", ::Bnclient::SHA::d2lua_ov_238, "vpppp");
-#if !D2_OS_MAC
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntPowModValue", ::Bnclient::SHA::d2lua_ov_239, "vppnp");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntModToInt", ::Bnclient::SHA::d2lua_ov_237, "npn");
 #endif
 #if !D2_OS_MAC
-D2LUA_OV_CHECK("Bnclient.SHA.Unreferenced_0052a5f0", ::Bnclient::SHA::d2lua_ov_240, "np");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntMulMod", ::Bnclient::SHA::d2lua_ov_238, "vpppp");
 #endif
-D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntFree", ::Bnclient::SHA::d2lua_ov_241, "vp");
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntPowMod", ::Bnclient::SHA::d2lua_ov_239, "vpppp");
+#if !D2_OS_MAC
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntPowModValue", ::Bnclient::SHA::d2lua_ov_240, "vppnp");
+#endif
+#if !D2_OS_MAC
+D2LUA_OV_CHECK("Bnclient.SHA.Unreferenced_0052a5f0", ::Bnclient::SHA::d2lua_ov_241, "np");
+#endif
+D2LUA_OV_CHECK("Bnclient.SHA.SHA1_BigIntFree", ::Bnclient::SHA::d2lua_ov_242, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(220, "Bnclient.SHA1.SHA1Init", ::Bnclient::SHA1::d2lua_ov_220, 4, "vp", "D2BnSha1ContextStrc"),
-    D2LUA_OV(221, "Bnclient.SHA.SHA1_HashWideString", ::Bnclient::SHA::d2lua_ov_221, 4, "pppn", "uint8_t|uint8_t|char"),
-    D2LUA_OV(222, "Bnclient.SHA.SHA1_BigIntFromUnsigned", ::Bnclient::SHA::d2lua_ov_222, 4, "pn", "BigData"),
-    D2LUA_OV(223, "Bnclient.SHA.SHA1_FromBigIntBytes", ::Bnclient::SHA::d2lua_ov_223, 4, "ppn", "BigData|void"),
-    D2LUA_OV(224, "Bnclient.SHA.SHA1_ToBigIntBytes", ::Bnclient::SHA::d2lua_ov_224, 4, "nppn", "BigData|uint8_t"),
-    D2LUA_OV(225, "Bnclient.SHA.SHA1_CompareBigInt", ::Bnclient::SHA::d2lua_ov_225, 4, "npp", "BigData|BigData"),
-    D2LUA_OV(226, "Bnclient.SHA.SHA1_BigIntCompareValue", ::Bnclient::SHA::d2lua_ov_226, 4, "npn", "BigData"),
+    D2LUA_OV(221, "Bnclient.SHA1.SHA1Init", ::Bnclient::SHA1::d2lua_ov_221, 4, "vp", "D2BnSha1ContextStrc"),
+    D2LUA_OV(222, "Bnclient.SHA.SHA1_HashWideString", ::Bnclient::SHA::d2lua_ov_222, 4, "pppn", "uint8_t|uint8_t|char"),
+    D2LUA_OV(223, "Bnclient.SHA.SHA1_BigIntFromUnsigned", ::Bnclient::SHA::d2lua_ov_223, 4, "pn", "BigData"),
+    D2LUA_OV(224, "Bnclient.SHA.SHA1_FromBigIntBytes", ::Bnclient::SHA::d2lua_ov_224, 4, "ppn", "BigData|void"),
+    D2LUA_OV(225, "Bnclient.SHA.SHA1_ToBigIntBytes", ::Bnclient::SHA::d2lua_ov_225, 4, "nppn", "BigData|uint8_t"),
+    D2LUA_OV(226, "Bnclient.SHA.SHA1_CompareBigInt", ::Bnclient::SHA::d2lua_ov_226, 4, "npp", "BigData|BigData"),
+    D2LUA_OV(227, "Bnclient.SHA.SHA1_BigIntCompareValue", ::Bnclient::SHA::d2lua_ov_227, 4, "npn", "BigData"),
 #if !D2_OS_MAC
-    D2LUA_OV(227, "Bnclient.SHA.SHA1_BigIntShl", ::Bnclient::SHA::d2lua_ov_227, 4, "vppn", "BigData|BigData"),
+    D2LUA_OV(228, "Bnclient.SHA.SHA1_BigIntShl", ::Bnclient::SHA::d2lua_ov_228, 4, "vppn", "BigData|BigData"),
 #endif
-    D2LUA_OV(228, "Bnclient.SHA.SHA1_BigIntAdd", ::Bnclient::SHA::d2lua_ov_228, 4, "vppp", "BigData|BigData|BigData"),
+    D2LUA_OV(229, "Bnclient.SHA.SHA1_BigIntAdd", ::Bnclient::SHA::d2lua_ov_229, 4, "vppp", "BigData|BigData|BigData"),
 #if !D2_OS_MAC
-    D2LUA_OV(229, "Bnclient.SHA.SHA1_BigIntAddValue", ::Bnclient::SHA::d2lua_ov_229, 4, "vppn", "BigData|BigData"),
+    D2LUA_OV(230, "Bnclient.SHA.SHA1_BigIntAddValue", ::Bnclient::SHA::d2lua_ov_230, 4, "vppn", "BigData|BigData"),
 #endif
-    D2LUA_OV(230, "Bnclient.SHA.SHA1_BigIntSub", ::Bnclient::SHA::d2lua_ov_230, 4, "vppp", "BigData|BigData|BigData"),
+    D2LUA_OV(231, "Bnclient.SHA.SHA1_BigIntSub", ::Bnclient::SHA::d2lua_ov_231, 4, "vppp", "BigData|BigData|BigData"),
 #if !D2_OS_MAC
-    D2LUA_OV(231, "Bnclient.SHA.SHA1_BigIntSubValue", ::Bnclient::SHA::d2lua_ov_231, 4, "vppn", "BigData|BigData"),
-#endif
-#if !D2_OS_MAC
-    D2LUA_OV(232, "Bnclient.SHA.SHA1_BigIntMul", ::Bnclient::SHA::d2lua_ov_232, 4, "vppp", "BigData|BigData|BigData"),
-#endif
-    D2LUA_OV(233, "Bnclient.SHA.SHA1_BigIntMulValue", ::Bnclient::SHA::d2lua_ov_233, 4, "vppn", "BigData|BigData"),
-#if !D2_OS_MAC
-    D2LUA_OV(234, "Bnclient.SHA.SHA1_BigIntDivValue", ::Bnclient::SHA::d2lua_ov_234, 4, "vppn", "BigData|BigData"),
+    D2LUA_OV(232, "Bnclient.SHA.SHA1_BigIntSubValue", ::Bnclient::SHA::d2lua_ov_232, 4, "vppn", "BigData|BigData"),
 #endif
 #if !D2_OS_MAC
-    D2LUA_OV(235, "Bnclient.SHA.SHA1_BigIntMod", ::Bnclient::SHA::d2lua_ov_235, 4, "vppp", "BigData|BigData|BigData"),
+    D2LUA_OV(233, "Bnclient.SHA.SHA1_BigIntMul", ::Bnclient::SHA::d2lua_ov_233, 4, "vppp", "BigData|BigData|BigData"),
+#endif
+    D2LUA_OV(234, "Bnclient.SHA.SHA1_BigIntMulValue", ::Bnclient::SHA::d2lua_ov_234, 4, "vppn", "BigData|BigData"),
+#if !D2_OS_MAC
+    D2LUA_OV(235, "Bnclient.SHA.SHA1_BigIntDivValue", ::Bnclient::SHA::d2lua_ov_235, 4, "vppn", "BigData|BigData"),
 #endif
 #if !D2_OS_MAC
-    D2LUA_OV(236, "Bnclient.SHA.SHA1_BigIntModToInt", ::Bnclient::SHA::d2lua_ov_236, 4, "npn", "BigData"),
+    D2LUA_OV(236, "Bnclient.SHA.SHA1_BigIntMod", ::Bnclient::SHA::d2lua_ov_236, 4, "vppp", "BigData|BigData|BigData"),
 #endif
 #if !D2_OS_MAC
-    D2LUA_OV(237, "Bnclient.SHA.SHA1_BigIntMulMod", ::Bnclient::SHA::d2lua_ov_237, 4, "vpppp", "BigData|BigData|BigData|BigData"),
-#endif
-    D2LUA_OV(238, "Bnclient.SHA.SHA1_BigIntPowMod", ::Bnclient::SHA::d2lua_ov_238, 4, "vpppp", "BigData|BigData|BigData|BigData"),
-#if !D2_OS_MAC
-    D2LUA_OV(239, "Bnclient.SHA.SHA1_BigIntPowModValue", ::Bnclient::SHA::d2lua_ov_239, 4, "vppnp", "BigData|BigData|BigData"),
+    D2LUA_OV(237, "Bnclient.SHA.SHA1_BigIntModToInt", ::Bnclient::SHA::d2lua_ov_237, 4, "npn", "BigData"),
 #endif
 #if !D2_OS_MAC
-    D2LUA_OV(240, "Bnclient.SHA.Unreferenced_0052a5f0", ::Bnclient::SHA::d2lua_ov_240, 4, "np", "void"),
+    D2LUA_OV(238, "Bnclient.SHA.SHA1_BigIntMulMod", ::Bnclient::SHA::d2lua_ov_238, 4, "vpppp", "BigData|BigData|BigData|BigData"),
 #endif
-    D2LUA_OV(241, "Bnclient.SHA.SHA1_BigIntFree", ::Bnclient::SHA::d2lua_ov_241, 4, "vp", "BigData"),
+    D2LUA_OV(239, "Bnclient.SHA.SHA1_BigIntPowMod", ::Bnclient::SHA::d2lua_ov_239, 4, "vpppp", "BigData|BigData|BigData|BigData"),
+#if !D2_OS_MAC
+    D2LUA_OV(240, "Bnclient.SHA.SHA1_BigIntPowModValue", ::Bnclient::SHA::d2lua_ov_240, 4, "vppnp", "BigData|BigData|BigData"),
+#endif
+#if !D2_OS_MAC
+    D2LUA_OV(241, "Bnclient.SHA.Unreferenced_0052a5f0", ::Bnclient::SHA::d2lua_ov_241, 4, "np", "void"),
+#endif
+    D2LUA_OV(242, "Bnclient.SHA.SHA1_BigIntFree", ::Bnclient::SHA::d2lua_ov_242, 4, "vp", "BigData"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Bnclient_SRP_SHA = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

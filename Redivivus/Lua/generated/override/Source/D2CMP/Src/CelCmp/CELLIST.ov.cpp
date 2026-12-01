@@ -4,21 +4,21 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2CMP::SRC::CelCmp::CELLIST { constexpr auto d2lua_ov_481 = static_cast<void (__thiscall *)(::CELLIST *)>(&Destructor); }
-namespace D2CMP::SRC::CelCmp::CELLIST { constexpr auto d2lua_ov_482 = &Unreferenced_00602bd0; }
-namespace D2CMP::SRC::CelCmp::CELLIST { constexpr auto d2lua_ov_483 = static_cast<::CELLIST * (__thiscall *)(::CELLIST *, uint32_t)>(&ScalarDeletingDestructor); }
-namespace D2CMP::SRC::CelCmp::CELLIST { constexpr auto d2lua_ov_484 = static_cast<::CELLIST * (__thiscall *)(::CELLIST *, ::CELLIST *)>(&CopyConstructor); }
+namespace D2CMP::SRC::CelCmp::CELLIST { constexpr auto d2lua_ov_484 = static_cast<void (__thiscall *)(::CELLIST *)>(&Destructor); }
+namespace D2CMP::SRC::CelCmp::CELLIST { constexpr auto d2lua_ov_485 = &Unreferenced_00602bd0; }
+namespace D2CMP::SRC::CelCmp::CELLIST { constexpr auto d2lua_ov_486 = static_cast<::CELLIST * (__thiscall *)(::CELLIST *, uint32_t)>(&ScalarDeletingDestructor); }
+namespace D2CMP::SRC::CelCmp::CELLIST { constexpr auto d2lua_ov_487 = static_cast<::CELLIST * (__thiscall *)(::CELLIST *, ::CELLIST *)>(&CopyConstructor); }
 
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELLIST.Destructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_481, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELLIST.Unreferenced_00602bd0", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_482, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELLIST.ScalarDeletingDestructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_483, "ppn");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELLIST.CopyConstructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_484, "ppp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELLIST.Destructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_484, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELLIST.Unreferenced_00602bd0", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_485, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELLIST.ScalarDeletingDestructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_486, "ppn");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELLIST.CopyConstructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_487, "ppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(481, "D2CMP.SRC.CelCmp.CELLIST.Destructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_481, 6, "vp", "CELLIST"),
-    D2LUA_OV(482, "D2CMP.SRC.CelCmp.CELLIST.Unreferenced_00602bd0", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_482, 6, "vpp", "StormLinkedListStrc|int32_t"),
-    D2LUA_OV(483, "D2CMP.SRC.CelCmp.CELLIST.ScalarDeletingDestructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_483, 6, "ppn", "CELLIST|CELLIST"),
-    D2LUA_OV(484, "D2CMP.SRC.CelCmp.CELLIST.CopyConstructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_484, 6, "ppp", "CELLIST|CELLIST|CELLIST"),
+    D2LUA_OV(484, "D2CMP.SRC.CelCmp.CELLIST.Destructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_484, 6, "vp", "CELLIST"),
+    D2LUA_OV(485, "D2CMP.SRC.CelCmp.CELLIST.Unreferenced_00602bd0", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_485, 6, "vpp", "StormLinkedListStrc|int32_t"),
+    D2LUA_OV(486, "D2CMP.SRC.CelCmp.CELLIST.ScalarDeletingDestructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_486, 6, "ppn", "CELLIST|CELLIST"),
+    D2LUA_OV(487, "D2CMP.SRC.CelCmp.CELLIST.CopyConstructor", ::D2CMP::SRC::CelCmp::CELLIST::d2lua_ov_487, 6, "ppp", "CELLIST|CELLIST|CELLIST"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_CelCmp_CELLIST = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

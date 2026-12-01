@@ -4,114 +4,114 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10609 = &SKILLEMONST_ApplyReflectedDamage; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10610 = &Skills_SrvDoFunc_125_CatapultFireBomb; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10611 = &SKILLEMONST_SrvStFn59_ImpInferno; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10612 = &Skills_SrvDoFunc_126_ImpInferno; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10613 = &SKILLEMONST_SrvStFn60_SuckBlood; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10614 = &Skills_SrvDoFunc_127_SuckBlood; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10615 = &Skills_SrvDoFunc_128_MonsterCreateMinion; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10616 = &SKILLEMONST_AttachToHost; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10617 = &SKILLEMONST_DetachFromHost; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10618 = &Skills_SrvDoFunc_129_AttachOrDetachFromHost; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10619 = &SKILLEMONST_SrvStFn61_SelfResurrect; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10620 = &SKILLSOR_GetMeteorSubMissileCount; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10621 = &Skills_SrvDoFunc_130_SpawnSubMissiles; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10622 = &SKILLEMONST_ApplyAuraBuff; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10623 = &SKILLEMONST_TransformMonsterClass; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10624 = &Skills_SrvDoFunc_131_ConditionalTransformOrBuff; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10625 = &Skills_SrvDoFunc_132_FireClassUpgradedMissile; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10626 = &SKILLMONST_CanImpregnateTarget; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10627 = &SKILLEMONST_OnDeathSpawnExpire; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10628 = &Skills_SrvDoFunc_133_SetDeathSpawnState; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10629 = &Skills_SrvDoFunc_134_AreaExplosionAttack; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10630 = &SKILLEMONST_SrvStFn62_MinionSpawner; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10631 = &Skills_SrvDoFunc_135_SpawnMinionFromParams; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10632 = &Skills_SrvDoFunc_136_FireSpeedScaledMissile; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10633 = &Skills_SrvDoFunc_137_CorpseConsumptionAura; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10634 = &Skills_SrvDoFunc_138_FirePerpendicularMissileLine; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10635 = &Skills_SrvDoFunc_139_FireOrthogonalMissile; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10636 = &SKILLEMONST_SrvStFn63_CorpseCycler; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10637 = &Skills_SrvDoFunc_147_ReturnToOwner; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10638 = &Unreferenced_005d2b40; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10639 = &SKILLEMONST_ProcessBloodMana; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10640 = &Skills_SrvDoFunc_140_BaalTentacle; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10641 = &fpBaalWaveFunction; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10642 = &Skills_SrvDoFunc_141_BaalCorpseExplosionWave; }
-namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10643 = &SKILLEMONST_FindNearbyCorpse; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10627 = &SKILLEMONST_ApplyReflectedDamage; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10628 = &Skills_SrvDoFunc_125_CatapultFireBomb; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10629 = &SKILLEMONST_SrvStFn59_ImpInferno; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10630 = &Skills_SrvDoFunc_126_ImpInferno; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10631 = &SKILLEMONST_SrvStFn60_SuckBlood; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10632 = &Skills_SrvDoFunc_127_SuckBlood; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10633 = &Skills_SrvDoFunc_128_MonsterCreateMinion; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10634 = &SKILLEMONST_AttachToHost; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10635 = &SKILLEMONST_DetachFromHost; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10636 = &Skills_SrvDoFunc_129_AttachOrDetachFromHost; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10637 = &SKILLEMONST_SrvStFn61_SelfResurrect; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10638 = &SKILLSOR_GetMeteorSubMissileCount; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10639 = &Skills_SrvDoFunc_130_SpawnSubMissiles; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10640 = &SKILLEMONST_ApplyAuraBuff; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10641 = &SKILLEMONST_TransformMonsterClass; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10642 = &Skills_SrvDoFunc_131_ConditionalTransformOrBuff; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10643 = &Skills_SrvDoFunc_132_FireClassUpgradedMissile; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10644 = &SKILLMONST_CanImpregnateTarget; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10645 = &SKILLEMONST_OnDeathSpawnExpire; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10646 = &Skills_SrvDoFunc_133_SetDeathSpawnState; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10647 = &Skills_SrvDoFunc_134_AreaExplosionAttack; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10648 = &SKILLEMONST_SrvStFn62_MinionSpawner; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10649 = &Skills_SrvDoFunc_135_SpawnMinionFromParams; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10650 = &Skills_SrvDoFunc_136_FireSpeedScaledMissile; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10651 = &Skills_SrvDoFunc_137_CorpseConsumptionAura; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10652 = &Skills_SrvDoFunc_138_FirePerpendicularMissileLine; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10653 = &Skills_SrvDoFunc_139_FireOrthogonalMissile; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10654 = &SKILLEMONST_SrvStFn63_CorpseCycler; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10655 = &Skills_SrvDoFunc_147_ReturnToOwner; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10656 = &Unreferenced_005d2b40; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10657 = &SKILLEMONST_ProcessBloodMana; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10658 = &Skills_SrvDoFunc_140_BaalTentacle; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10659 = &fpBaalWaveFunction; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10660 = &Skills_SrvDoFunc_141_BaalCorpseExplosionWave; }
+namespace D2Game::SKILLS::SkillEMonst { constexpr auto d2lua_ov_10661 = &SKILLEMONST_FindNearbyCorpse; }
 
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_ApplyReflectedDamage", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10609, "vpwwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_125_CatapultFireBomb", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10610, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn59_ImpInferno", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10611, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_126_ImpInferno", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10612, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn60_SuckBlood", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10613, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_127_SuckBlood", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10614, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_128_MonsterCreateMinion", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10615, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_AttachToHost", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10616, "vpwwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_DetachFromHost", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10617, "vpwwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_129_AttachOrDetachFromHost", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10618, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn61_SelfResurrect", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10619, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLSOR_GetMeteorSubMissileCount", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10620, "nnpwnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_130_SpawnSubMissiles", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10621, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_ApplyAuraBuff", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10622, "vwwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_TransformMonsterClass", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10623, "vwnpwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_131_ConditionalTransformOrBuff", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10624, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_132_FireClassUpgradedMissile", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10625, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLMONST_CanImpregnateTarget", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10626, "nww");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_OnDeathSpawnExpire", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10627, "vwnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_133_SetDeathSpawnState", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10628, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_134_AreaExplosionAttack", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10629, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn62_MinionSpawner", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10630, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_135_SpawnMinionFromParams", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10631, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_136_FireSpeedScaledMissile", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10632, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_137_CorpseConsumptionAura", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10633, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_138_FirePerpendicularMissileLine", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10634, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_139_FireOrthogonalMissile", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10635, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn63_CorpseCycler", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10636, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_147_ReturnToOwner", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10637, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Unreferenced_005d2b40", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10638, "vw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_ProcessBloodMana", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10639, "nwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_140_BaalTentacle", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10640, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.fpBaalWaveFunction", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10641, "npwwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_141_BaalCorpseExplosionWave", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10642, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_FindNearbyCorpse", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10643, "wpwwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_ApplyReflectedDamage", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10627, "vpwwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_125_CatapultFireBomb", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10628, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn59_ImpInferno", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10629, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_126_ImpInferno", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10630, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn60_SuckBlood", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10631, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_127_SuckBlood", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10632, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_128_MonsterCreateMinion", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10633, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_AttachToHost", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10634, "vpwwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_DetachFromHost", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10635, "vpwwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_129_AttachOrDetachFromHost", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10636, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn61_SelfResurrect", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10637, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLSOR_GetMeteorSubMissileCount", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10638, "nnpwnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_130_SpawnSubMissiles", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10639, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_ApplyAuraBuff", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10640, "vwwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_TransformMonsterClass", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10641, "vwnpwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_131_ConditionalTransformOrBuff", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10642, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_132_FireClassUpgradedMissile", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10643, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLMONST_CanImpregnateTarget", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10644, "nww");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_OnDeathSpawnExpire", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10645, "vwnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_133_SetDeathSpawnState", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10646, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_134_AreaExplosionAttack", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10647, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn62_MinionSpawner", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10648, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_135_SpawnMinionFromParams", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10649, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_136_FireSpeedScaledMissile", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10650, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_137_CorpseConsumptionAura", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10651, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_138_FirePerpendicularMissileLine", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10652, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_139_FireOrthogonalMissile", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10653, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn63_CorpseCycler", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10654, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_147_ReturnToOwner", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10655, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Unreferenced_005d2b40", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10656, "vw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_ProcessBloodMana", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10657, "nwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_140_BaalTentacle", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10658, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.fpBaalWaveFunction", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10659, "npwwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_141_BaalCorpseExplosionWave", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10660, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillEMonst.SKILLEMONST_FindNearbyCorpse", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10661, "wpwwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10609, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_ApplyReflectedDamage", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10609, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10610, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_125_CatapultFireBomb", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10610, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10611, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn59_ImpInferno", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10611, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10612, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_126_ImpInferno", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10612, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10613, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn60_SuckBlood", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10613, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10614, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_127_SuckBlood", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10614, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10615, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_128_MonsterCreateMinion", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10615, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10616, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_AttachToHost", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10616, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10617, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_DetachFromHost", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10617, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10618, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_129_AttachOrDetachFromHost", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10618, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10619, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn61_SelfResurrect", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10619, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10620, "D2Game.SKILLS.SkillEMonst.SKILLSOR_GetMeteorSubMissileCount", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10620, 2, "nnpwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10621, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_130_SpawnSubMissiles", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10621, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10622, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_ApplyAuraBuff", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10622, 2, "vwwnn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10623, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_TransformMonsterClass", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10623, 2, "vwnpwn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10624, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_131_ConditionalTransformOrBuff", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10624, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10625, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_132_FireClassUpgradedMissile", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10625, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10626, "D2Game.SKILLS.SkillEMonst.SKILLMONST_CanImpregnateTarget", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10626, 2, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10627, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_OnDeathSpawnExpire", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10627, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(10628, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_133_SetDeathSpawnState", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10628, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10629, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_134_AreaExplosionAttack", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10629, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10630, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn62_MinionSpawner", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10630, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10631, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_135_SpawnMinionFromParams", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10631, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10632, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_136_FireSpeedScaledMissile", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10632, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10633, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_137_CorpseConsumptionAura", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10633, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10634, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_138_FirePerpendicularMissileLine", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10634, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10635, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_139_FireOrthogonalMissile", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10635, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10636, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn63_CorpseCycler", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10636, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10637, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_147_ReturnToOwner", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10637, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10638, "D2Game.SKILLS.SkillEMonst.Unreferenced_005d2b40", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10638, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(10639, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_ProcessBloodMana", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10639, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(10640, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_140_BaalTentacle", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10640, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10641, "D2Game.SKILLS.SkillEMonst.fpBaalWaveFunction", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10641, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10642, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_141_BaalCorpseExplosionWave", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10642, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10643, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_FindNearbyCorpse", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10643, 2, "wpwwn", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10627, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_ApplyReflectedDamage", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10627, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10628, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_125_CatapultFireBomb", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10628, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10629, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn59_ImpInferno", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10629, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10630, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_126_ImpInferno", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10630, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10631, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn60_SuckBlood", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10631, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10632, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_127_SuckBlood", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10632, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10633, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_128_MonsterCreateMinion", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10633, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10634, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_AttachToHost", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10634, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10635, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_DetachFromHost", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10635, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10636, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_129_AttachOrDetachFromHost", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10636, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10637, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn61_SelfResurrect", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10637, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10638, "D2Game.SKILLS.SkillEMonst.SKILLSOR_GetMeteorSubMissileCount", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10638, 2, "nnpwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10639, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_130_SpawnSubMissiles", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10639, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10640, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_ApplyAuraBuff", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10640, 2, "vwwnn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10641, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_TransformMonsterClass", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10641, 2, "vwnpwn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10642, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_131_ConditionalTransformOrBuff", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10642, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10643, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_132_FireClassUpgradedMissile", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10643, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10644, "D2Game.SKILLS.SkillEMonst.SKILLMONST_CanImpregnateTarget", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10644, 2, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10645, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_OnDeathSpawnExpire", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10645, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(10646, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_133_SetDeathSpawnState", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10646, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10647, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_134_AreaExplosionAttack", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10647, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10648, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn62_MinionSpawner", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10648, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10649, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_135_SpawnMinionFromParams", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10649, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10650, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_136_FireSpeedScaledMissile", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10650, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10651, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_137_CorpseConsumptionAura", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10651, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10652, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_138_FirePerpendicularMissileLine", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10652, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10653, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_139_FireOrthogonalMissile", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10653, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10654, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_SrvStFn63_CorpseCycler", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10654, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10655, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_147_ReturnToOwner", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10655, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10656, "D2Game.SKILLS.SkillEMonst.Unreferenced_005d2b40", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10656, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(10657, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_ProcessBloodMana", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10657, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(10658, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_140_BaalTentacle", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10658, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10659, "D2Game.SKILLS.SkillEMonst.fpBaalWaveFunction", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10659, 2, "npwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10660, "D2Game.SKILLS.SkillEMonst.Skills_SrvDoFunc_141_BaalCorpseExplosionWave", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10660, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10661, "D2Game.SKILLS.SkillEMonst.SKILLEMONST_FindNearbyCorpse", ::D2Game::SKILLS::SkillEMonst::d2lua_ov_10661, 2, "wpwwn", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Skills_SkillEMonst = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

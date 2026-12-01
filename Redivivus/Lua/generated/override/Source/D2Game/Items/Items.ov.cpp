@@ -4,12 +4,12 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::ITEMS::Items { constexpr auto d2lua_ov_7975 = &MISSILES_RemoveAll; }
+namespace D2Game::ITEMS::Items { constexpr auto d2lua_ov_7993 = &MISSILES_RemoveAll; }
 
-D2LUA_OV_CHECK("D2Game.ITEMS.Items.MISSILES_RemoveAll", ::D2Game::ITEMS::Items::d2lua_ov_7975, "vp");
+D2LUA_OV_CHECK("D2Game.ITEMS.Items.MISSILES_RemoveAll", ::D2Game::ITEMS::Items::d2lua_ov_7993, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(7975, "D2Game.ITEMS.Items.MISSILES_RemoveAll", ::D2Game::ITEMS::Items::d2lua_ov_7975, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(7993, "D2Game.ITEMS.Items.MISSILES_RemoveAll", ::D2Game::ITEMS::Items::d2lua_ov_7993, 2, "vp", "SGAMEDATA"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Items_Items = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

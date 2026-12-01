@@ -4,339 +4,339 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8910 = &OBJMODE_UpdateDayNightState; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8911 = &OBJMODE_CreateRedPortal; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8912 = &OBJMODE_OpenObject; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8913 = &OBJMODE_DeactivateShrine; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8914 = &OBJMODE_UpdateFillProgress; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8915 = &OBJMODE_UpdateHoverTextExpiry; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8916 = &OBJMODE_TriggerProximityEffect; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8917 = &OBJMODE_UpdateTrapObject; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8918 = &OBJMODE_DispatchChestType; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8919 = &OBJMODE_UpdateProximityStateMachine; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8920 = &QUEST_DispatchObjectActivation; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8921 = &OBJECT_SendStateToClient; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8922 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, D2ClientStrc *)>(&PacketUpdateForClient); }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8923 = &OBJMODE_WarpPlayerToObject; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8924 = &OBJOP_UseTeleportPad; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8925 = &OBJOP_ExplodingTrap; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8926 = &OBJOP_ToggleDoor; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8927 = &OBJOP_UseStairway; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8928 = &OBJOP_UseWaygate; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8929 = &OBJOP_OpenTimedDoor; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8930 = &OBJOP_UseStairAlias; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8931 = &OBJOP_OpenSlimeDoor; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8932 = &OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8933 = &OBJMODE_SpawnMonsterFromObject; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8934 = &OBJMODE_SpawnRandomMonsters; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8935 = &OBJMODE_SpawnCompanionChests; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8936 = &OBJMODE_SpawnMonsterAtObject; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8937 = &OBJMODE_SpawnSiegeMonsterA; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8938 = &OBJMODE_SpawnSiegeMonsterB; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8939 = &OBJMODE_SpawnSiegeMonsterC; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8940 = &OBJMODE_SpawnSiegeMonsterD; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8941 = &OBJMODE_DispatchOperateCallback; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8942 = &OBJMODE_CheckInventoryHasItemType; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8943 = &OBJOP_UseObelisk; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8944 = &UNIT_IsAlive; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8945 = &OBJECT_CanTargetMonster; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8946 = &ApplyShrineBonus; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8947 = &Shrines_HealthBoostFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8948 = &Shrines_ManaBoostFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8949 = &Shrines_RefillFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8950 = &Shrines_HealthExchangeFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8951 = &Shrines_ManaExchangeFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8952 = &Shrines_ShrineOfEnirhsFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8953 = &Shrines_PortalShrineFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8954 = &Shrines_GemShrine_SpawnGem; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8955 = &Shrines_GemShrineFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8956 = &Shrines_StormShrineFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8957 = &Shrines_WarpingShrineFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8958 = &Shrines_ExplodingShrineFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8959 = &Shrines_PoisonShrineFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8960 = &SKILL_GetAttackRateForWeapon; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8961 = &OBJMODE_GetModifiedStatValueFromShrine; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8962 = &Shrines_CombatBoostFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8963 = &SHRINE_OnStaminaExpire; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8964 = &Shrines_StaminaBoostFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8965 = &Shrines_StatBoostFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8966 = &SKILLS_UpdatePassivesAndPets_Thunk; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8967 = &SHRINE_OnSkillExpire; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8968 = &Shrines_SkillBoostFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8969 = &OBJOP_ActivateShrine; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8970 = &OBJOP_SpawnRewardItem; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8971 = &OBJOP_TimedDestructible; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8972 = &OBJOP_OpenSecretDoor; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8973 = &OBJOP_SearchBookshelf; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8974 = &OBJOP_SpawnArmorDrop; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8975 = &OBJOP_SpawnWeaponDrop; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8976 = &OBJMODE_ApplyCounterAttackToNearbyUnits; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8977 = &OBJOP_DetonateExplosiveBarrel; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8978 = &OBJOP_ActivateSimple; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8979 = &OBJOP_OperateFunction11; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8980 = &InteractWithObject; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8981 = &Interact; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8982 = &OBJECT_UpdateCollisionOnModeChange; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8983 = &OBJOP_A2Q4_ArcaneSanctuaryPortal; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8984 = &Objects_OperateFn46_PortalToAct4; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8985 = &OBJMODE_ClearObjectUnitLink; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8986 = &Objects_OperateFn15_Portal; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8987 = &OBJOP_ActivatePortalObject; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8988 = &OBJOP_ActivateWaypoint; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8989 = &TakeWaypoint; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8990 = &OBJMODE_ShrineManaRefill; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8991 = &OBJMODE_ShrineEnergyBoost; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8992 = &OBJMODE_ShrineDexterityBoost; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8993 = &OBJMODE_ShrineVitalityBoost; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8994 = &OBJMODE_ShrineStrengthBoost; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8995 = &OBJMODE_ShrineHealthRefill; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8996 = &OBJMODE_ShrineSkillPointBoost; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8997 = &OBJMODE_DispatchOperateFunction; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8998 = &OBJMODE_HandleObjectDeactivation; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8999 = &OBJMODE_OnWaypointFinish; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9000 = &OBJMODE_FinalizePortalLink; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9001 = &OBJMODE_FinalizePortalLink_HaltTail; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9002 = &OBJECT_HandleUnitRevival; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9003 = &OBJMODE_ApplyWellHealing; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9004 = &OBJOP_ActivateHealingWell; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9005 = &SpawnDrop; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9006 = &OBJMODE_DropItemAtPosition; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9007 = &RollChestDrops; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9008 = &KillUnit; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9009 = &SERVER_MissleKilled; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9010 = &OBJOP_OpenSparklyChest; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9011 = &OBJOP_OpenChestSpawnMonster; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9012 = &OBJOP_OpenBossChestSpawnUniques; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9013 = &OBJMODE_RollChestDrops; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9014 = &OBJOP_OpenChestNoMonster; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9015 = &OBJOP_OpenContainer; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9016 = &OBJMODE_RollChestLoot; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9017 = &OBJOP_OpenTrapChestSkillTrigger; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9018 = &OBJOP_OpenUnlockedChest; }
-namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9019 = &OBJECTEVENT_DefaultCallback; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8928 = &OBJMODE_UpdateDayNightState; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8929 = &OBJMODE_CreateRedPortal; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8930 = &OBJMODE_OpenObject; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8931 = &OBJMODE_DeactivateShrine; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8932 = &OBJMODE_UpdateFillProgress; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8933 = &OBJMODE_UpdateHoverTextExpiry; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8934 = &OBJMODE_TriggerProximityEffect; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8935 = &OBJMODE_UpdateTrapObject; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8936 = &OBJMODE_DispatchChestType; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8937 = &OBJMODE_UpdateProximityStateMachine; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8938 = &QUEST_DispatchObjectActivation; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8939 = &OBJECT_SendStateToClient; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8940 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, D2ClientStrc *)>(&PacketUpdateForClient); }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8941 = &OBJMODE_WarpPlayerToObject; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8942 = &OBJOP_UseTeleportPad; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8943 = &OBJOP_ExplodingTrap; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8944 = &OBJOP_ToggleDoor; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8945 = &OBJOP_UseStairway; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8946 = &OBJOP_UseWaygate; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8947 = &OBJOP_OpenTimedDoor; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8948 = &OBJOP_UseStairAlias; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8949 = &OBJOP_OpenSlimeDoor; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8950 = &OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8951 = &OBJMODE_SpawnMonsterFromObject; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8952 = &OBJMODE_SpawnRandomMonsters; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8953 = &OBJMODE_SpawnCompanionChests; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8954 = &OBJMODE_SpawnMonsterAtObject; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8955 = &OBJMODE_SpawnSiegeMonsterA; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8956 = &OBJMODE_SpawnSiegeMonsterB; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8957 = &OBJMODE_SpawnSiegeMonsterC; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8958 = &OBJMODE_SpawnSiegeMonsterD; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8959 = &OBJMODE_DispatchOperateCallback; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8960 = &OBJMODE_CheckInventoryHasItemType; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8961 = &OBJOP_UseObelisk; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8962 = &UNIT_IsAlive; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8963 = &OBJECT_CanTargetMonster; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8964 = &ApplyShrineBonus; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8965 = &Shrines_HealthBoostFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8966 = &Shrines_ManaBoostFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8967 = &Shrines_RefillFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8968 = &Shrines_HealthExchangeFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8969 = &Shrines_ManaExchangeFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8970 = &Shrines_ShrineOfEnirhsFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8971 = &Shrines_PortalShrineFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8972 = &Shrines_GemShrine_SpawnGem; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8973 = &Shrines_GemShrineFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8974 = &Shrines_StormShrineFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8975 = &Shrines_WarpingShrineFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8976 = &Shrines_ExplodingShrineFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8977 = &Shrines_PoisonShrineFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8978 = &SKILL_GetAttackRateForWeapon; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8979 = &OBJMODE_GetModifiedStatValueFromShrine; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8980 = &Shrines_CombatBoostFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8981 = &SHRINE_OnStaminaExpire; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8982 = &Shrines_StaminaBoostFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8983 = &Shrines_StatBoostFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8984 = &SKILLS_UpdatePassivesAndPets_Thunk; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8985 = &SHRINE_OnSkillExpire; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8986 = &Shrines_SkillBoostFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8987 = &OBJOP_ActivateShrine; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8988 = &OBJOP_SpawnRewardItem; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8989 = &OBJOP_TimedDestructible; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8990 = &OBJOP_OpenSecretDoor; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8991 = &OBJOP_SearchBookshelf; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8992 = &OBJOP_SpawnArmorDrop; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8993 = &OBJOP_SpawnWeaponDrop; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8994 = &OBJMODE_ApplyCounterAttackToNearbyUnits; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8995 = &OBJOP_DetonateExplosiveBarrel; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8996 = &OBJOP_ActivateSimple; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8997 = &OBJOP_OperateFunction11; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8998 = &InteractWithObject; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_8999 = &Interact; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9000 = &OBJECT_UpdateCollisionOnModeChange; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9001 = &OBJOP_A2Q4_ArcaneSanctuaryPortal; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9002 = &Objects_OperateFn46_PortalToAct4; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9003 = &OBJMODE_ClearObjectUnitLink; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9004 = &Objects_OperateFn15_Portal; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9005 = &OBJOP_ActivatePortalObject; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9006 = &OBJOP_ActivateWaypoint; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9007 = &TakeWaypoint; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9008 = &OBJMODE_ShrineManaRefill; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9009 = &OBJMODE_ShrineEnergyBoost; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9010 = &OBJMODE_ShrineDexterityBoost; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9011 = &OBJMODE_ShrineVitalityBoost; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9012 = &OBJMODE_ShrineStrengthBoost; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9013 = &OBJMODE_ShrineHealthRefill; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9014 = &OBJMODE_ShrineSkillPointBoost; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9015 = &OBJMODE_DispatchOperateFunction; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9016 = &OBJMODE_HandleObjectDeactivation; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9017 = &OBJMODE_OnWaypointFinish; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9018 = &OBJMODE_FinalizePortalLink; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9019 = &OBJMODE_FinalizePortalLink_HaltTail; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9020 = &OBJECT_HandleUnitRevival; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9021 = &OBJMODE_ApplyWellHealing; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9022 = &OBJOP_ActivateHealingWell; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9023 = &SpawnDrop; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9024 = &OBJMODE_DropItemAtPosition; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9025 = &RollChestDrops; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9026 = &KillUnit; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9027 = &SERVER_MissleKilled; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9028 = &OBJOP_OpenSparklyChest; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9029 = &OBJOP_OpenChestSpawnMonster; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9030 = &OBJOP_OpenBossChestSpawnUniques; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9031 = &OBJMODE_RollChestDrops; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9032 = &OBJOP_OpenChestNoMonster; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9033 = &OBJOP_OpenContainer; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9034 = &OBJMODE_RollChestLoot; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9035 = &OBJOP_OpenTrapChestSkillTrigger; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9036 = &OBJOP_OpenUnlockedChest; }
+namespace D2Game::Objects::ObjectsMode { constexpr auto d2lua_ov_9037 = &OBJECTEVENT_DefaultCallback; }
 
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_UpdateDayNightState", ::D2Game::Objects::ObjectsMode::d2lua_ov_8910, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_CreateRedPortal", ::D2Game::Objects::ObjectsMode::d2lua_ov_8911, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_OpenObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8912, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_DeactivateShrine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8913, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_UpdateFillProgress", ::D2Game::Objects::ObjectsMode::d2lua_ov_8914, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_UpdateHoverTextExpiry", ::D2Game::Objects::ObjectsMode::d2lua_ov_8915, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_TriggerProximityEffect", ::D2Game::Objects::ObjectsMode::d2lua_ov_8916, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_UpdateTrapObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8917, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_DispatchChestType", ::D2Game::Objects::ObjectsMode::d2lua_ov_8918, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_UpdateProximityStateMachine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8919, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.QUEST_DispatchObjectActivation", ::D2Game::Objects::ObjectsMode::d2lua_ov_8920, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJECT_SendStateToClient", ::D2Game::Objects::ObjectsMode::d2lua_ov_8921, "vwp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.PacketUpdateForClient", ::D2Game::Objects::ObjectsMode::d2lua_ov_8922, "vpwp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_WarpPlayerToObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8923, "vwwp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_UseTeleportPad", ::D2Game::Objects::ObjectsMode::d2lua_ov_8924, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ExplodingTrap", ::D2Game::Objects::ObjectsMode::d2lua_ov_8925, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ToggleDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8926, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_UseStairway", ::D2Game::Objects::ObjectsMode::d2lua_ov_8927, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_UseWaygate", ::D2Game::Objects::ObjectsMode::d2lua_ov_8928, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenTimedDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8929, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_UseStairAlias", ::D2Game::Objects::ObjectsMode::d2lua_ov_8930, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenSlimeDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8931, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8932, "npn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnMonsterFromObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8933, "vpnn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnRandomMonsters", ::D2Game::Objects::ObjectsMode::d2lua_ov_8934, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnCompanionChests", ::D2Game::Objects::ObjectsMode::d2lua_ov_8935, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnMonsterAtObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8936, "vpwn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterA", ::D2Game::Objects::ObjectsMode::d2lua_ov_8937, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterB", ::D2Game::Objects::ObjectsMode::d2lua_ov_8938, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterC", ::D2Game::Objects::ObjectsMode::d2lua_ov_8939, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterD", ::D2Game::Objects::ObjectsMode::d2lua_ov_8940, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_DispatchOperateCallback", ::D2Game::Objects::ObjectsMode::d2lua_ov_8941, "vpn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_CheckInventoryHasItemType", ::D2Game::Objects::ObjectsMode::d2lua_ov_8942, "nnw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_UseObelisk", ::D2Game::Objects::ObjectsMode::d2lua_ov_8943, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.UNIT_IsAlive", ::D2Game::Objects::ObjectsMode::d2lua_ov_8944, "nwp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJECT_CanTargetMonster", ::D2Game::Objects::ObjectsMode::d2lua_ov_8945, "nww");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.ApplyShrineBonus", ::D2Game::Objects::ObjectsMode::d2lua_ov_8946, "pwwnnnnp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_HealthBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8947, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_ManaBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8948, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_RefillFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8949, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_HealthExchangeFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8950, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_ManaExchangeFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8951, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_ShrineOfEnirhsFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8952, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_PortalShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8953, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_GemShrine_SpawnGem", ::D2Game::Objects::ObjectsMode::d2lua_ov_8954, "nnwpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_GemShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8955, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_StormShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8956, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_WarpingShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8957, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_ExplodingShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8958, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_PoisonShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8959, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.SKILL_GetAttackRateForWeapon", ::D2Game::Objects::ObjectsMode::d2lua_ov_8960, "vwpwpn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_GetModifiedStatValueFromShrine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8961, "nnnw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_CombatBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8962, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.SHRINE_OnStaminaExpire", ::D2Game::Objects::ObjectsMode::d2lua_ov_8963, "vwnp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_StaminaBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8964, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_StatBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8965, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.SKILLS_UpdatePassivesAndPets_Thunk", ::D2Game::Objects::ObjectsMode::d2lua_ov_8966, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.SHRINE_OnSkillExpire", ::D2Game::Objects::ObjectsMode::d2lua_ov_8967, "vwnp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_SkillBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8968, "vpp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ActivateShrine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8969, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_SpawnRewardItem", ::D2Game::Objects::ObjectsMode::d2lua_ov_8970, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_TimedDestructible", ::D2Game::Objects::ObjectsMode::d2lua_ov_8971, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenSecretDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8972, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_SearchBookshelf", ::D2Game::Objects::ObjectsMode::d2lua_ov_8973, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_SpawnArmorDrop", ::D2Game::Objects::ObjectsMode::d2lua_ov_8974, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_SpawnWeaponDrop", ::D2Game::Objects::ObjectsMode::d2lua_ov_8975, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ApplyCounterAttackToNearbyUnits", ::D2Game::Objects::ObjectsMode::d2lua_ov_8976, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_DetonateExplosiveBarrel", ::D2Game::Objects::ObjectsMode::d2lua_ov_8977, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ActivateSimple", ::D2Game::Objects::ObjectsMode::d2lua_ov_8978, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OperateFunction11", ::D2Game::Objects::ObjectsMode::d2lua_ov_8979, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.InteractWithObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8980, "npwnnp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Interact", ::D2Game::Objects::ObjectsMode::d2lua_ov_8981, "ppwnn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJECT_UpdateCollisionOnModeChange", ::D2Game::Objects::ObjectsMode::d2lua_ov_8982, "vpwn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_A2Q4_ArcaneSanctuaryPortal", ::D2Game::Objects::ObjectsMode::d2lua_ov_8983, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Objects_OperateFn46_PortalToAct4", ::D2Game::Objects::ObjectsMode::d2lua_ov_8984, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ClearObjectUnitLink", ::D2Game::Objects::ObjectsMode::d2lua_ov_8985, "vpww");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Objects_OperateFn15_Portal", ::D2Game::Objects::ObjectsMode::d2lua_ov_8986, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ActivatePortalObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8987, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ActivateWaypoint", ::D2Game::Objects::ObjectsMode::d2lua_ov_8988, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.TakeWaypoint", ::D2Game::Objects::ObjectsMode::d2lua_ov_8989, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ShrineManaRefill", ::D2Game::Objects::ObjectsMode::d2lua_ov_8990, "npwn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ShrineEnergyBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_8991, "npwn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ShrineDexterityBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_8992, "npwn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ShrineVitalityBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_8993, "npwn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ShrineStrengthBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_8994, "npwn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ShrineHealthRefill", ::D2Game::Objects::ObjectsMode::d2lua_ov_8995, "npwn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ShrineSkillPointBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_8996, "npwn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_DispatchOperateFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8997, "npnw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_HandleObjectDeactivation", ::D2Game::Objects::ObjectsMode::d2lua_ov_8998, "vpww");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_OnWaypointFinish", ::D2Game::Objects::ObjectsMode::d2lua_ov_8999, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_FinalizePortalLink", ::D2Game::Objects::ObjectsMode::d2lua_ov_9000, "vpwnn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_FinalizePortalLink_HaltTail", ::D2Game::Objects::ObjectsMode::d2lua_ov_9001, "vn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJECT_HandleUnitRevival", ::D2Game::Objects::ObjectsMode::d2lua_ov_9002, "vwp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ApplyWellHealing", ::D2Game::Objects::ObjectsMode::d2lua_ov_9003, "nppw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ActivateHealingWell", ::D2Game::Objects::ObjectsMode::d2lua_ov_9004, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.SpawnDrop", ::D2Game::Objects::ObjectsMode::d2lua_ov_9005, "wpwnn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_DropItemAtPosition", ::D2Game::Objects::ObjectsMode::d2lua_ov_9006, "wpwnn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.RollChestDrops", ::D2Game::Objects::ObjectsMode::d2lua_ov_9007, "ppn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.KillUnit", ::D2Game::Objects::ObjectsMode::d2lua_ov_9008, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.SERVER_MissleKilled", ::D2Game::Objects::ObjectsMode::d2lua_ov_9009, "vp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenSparklyChest", ::D2Game::Objects::ObjectsMode::d2lua_ov_9010, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenChestSpawnMonster", ::D2Game::Objects::ObjectsMode::d2lua_ov_9011, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenBossChestSpawnUniques", ::D2Game::Objects::ObjectsMode::d2lua_ov_9012, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_RollChestDrops", ::D2Game::Objects::ObjectsMode::d2lua_ov_9013, "pp");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenChestNoMonster", ::D2Game::Objects::ObjectsMode::d2lua_ov_9014, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenContainer", ::D2Game::Objects::ObjectsMode::d2lua_ov_9015, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_RollChestLoot", ::D2Game::Objects::ObjectsMode::d2lua_ov_9016, "vpw");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenTrapChestSkillTrigger", ::D2Game::Objects::ObjectsMode::d2lua_ov_9017, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenUnlockedChest", ::D2Game::Objects::ObjectsMode::d2lua_ov_9018, "np");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJECTEVENT_DefaultCallback", ::D2Game::Objects::ObjectsMode::d2lua_ov_9019, "vpwn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_UpdateDayNightState", ::D2Game::Objects::ObjectsMode::d2lua_ov_8928, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_CreateRedPortal", ::D2Game::Objects::ObjectsMode::d2lua_ov_8929, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_OpenObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8930, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_DeactivateShrine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8931, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_UpdateFillProgress", ::D2Game::Objects::ObjectsMode::d2lua_ov_8932, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_UpdateHoverTextExpiry", ::D2Game::Objects::ObjectsMode::d2lua_ov_8933, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_TriggerProximityEffect", ::D2Game::Objects::ObjectsMode::d2lua_ov_8934, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_UpdateTrapObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8935, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_DispatchChestType", ::D2Game::Objects::ObjectsMode::d2lua_ov_8936, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_UpdateProximityStateMachine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8937, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.QUEST_DispatchObjectActivation", ::D2Game::Objects::ObjectsMode::d2lua_ov_8938, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJECT_SendStateToClient", ::D2Game::Objects::ObjectsMode::d2lua_ov_8939, "vwp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.PacketUpdateForClient", ::D2Game::Objects::ObjectsMode::d2lua_ov_8940, "vpwp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_WarpPlayerToObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8941, "vwwp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_UseTeleportPad", ::D2Game::Objects::ObjectsMode::d2lua_ov_8942, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ExplodingTrap", ::D2Game::Objects::ObjectsMode::d2lua_ov_8943, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ToggleDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8944, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_UseStairway", ::D2Game::Objects::ObjectsMode::d2lua_ov_8945, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_UseWaygate", ::D2Game::Objects::ObjectsMode::d2lua_ov_8946, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenTimedDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8947, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_UseStairAlias", ::D2Game::Objects::ObjectsMode::d2lua_ov_8948, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenSlimeDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8949, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8950, "npn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnMonsterFromObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8951, "vpnn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnRandomMonsters", ::D2Game::Objects::ObjectsMode::d2lua_ov_8952, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnCompanionChests", ::D2Game::Objects::ObjectsMode::d2lua_ov_8953, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnMonsterAtObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8954, "vpwn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterA", ::D2Game::Objects::ObjectsMode::d2lua_ov_8955, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterB", ::D2Game::Objects::ObjectsMode::d2lua_ov_8956, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterC", ::D2Game::Objects::ObjectsMode::d2lua_ov_8957, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterD", ::D2Game::Objects::ObjectsMode::d2lua_ov_8958, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_DispatchOperateCallback", ::D2Game::Objects::ObjectsMode::d2lua_ov_8959, "vpn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_CheckInventoryHasItemType", ::D2Game::Objects::ObjectsMode::d2lua_ov_8960, "nnw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_UseObelisk", ::D2Game::Objects::ObjectsMode::d2lua_ov_8961, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.UNIT_IsAlive", ::D2Game::Objects::ObjectsMode::d2lua_ov_8962, "nwp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJECT_CanTargetMonster", ::D2Game::Objects::ObjectsMode::d2lua_ov_8963, "nww");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.ApplyShrineBonus", ::D2Game::Objects::ObjectsMode::d2lua_ov_8964, "pwwnnnnp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_HealthBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8965, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_ManaBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8966, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_RefillFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8967, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_HealthExchangeFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8968, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_ManaExchangeFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8969, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_ShrineOfEnirhsFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8970, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_PortalShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8971, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_GemShrine_SpawnGem", ::D2Game::Objects::ObjectsMode::d2lua_ov_8972, "nnwpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_GemShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8973, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_StormShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8974, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_WarpingShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8975, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_ExplodingShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8976, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_PoisonShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8977, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.SKILL_GetAttackRateForWeapon", ::D2Game::Objects::ObjectsMode::d2lua_ov_8978, "vwpwpn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_GetModifiedStatValueFromShrine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8979, "nnnw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_CombatBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8980, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.SHRINE_OnStaminaExpire", ::D2Game::Objects::ObjectsMode::d2lua_ov_8981, "vwnp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_StaminaBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8982, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_StatBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8983, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.SKILLS_UpdatePassivesAndPets_Thunk", ::D2Game::Objects::ObjectsMode::d2lua_ov_8984, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.SHRINE_OnSkillExpire", ::D2Game::Objects::ObjectsMode::d2lua_ov_8985, "vwnp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Shrines_SkillBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8986, "vpp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ActivateShrine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8987, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_SpawnRewardItem", ::D2Game::Objects::ObjectsMode::d2lua_ov_8988, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_TimedDestructible", ::D2Game::Objects::ObjectsMode::d2lua_ov_8989, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenSecretDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8990, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_SearchBookshelf", ::D2Game::Objects::ObjectsMode::d2lua_ov_8991, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_SpawnArmorDrop", ::D2Game::Objects::ObjectsMode::d2lua_ov_8992, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_SpawnWeaponDrop", ::D2Game::Objects::ObjectsMode::d2lua_ov_8993, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ApplyCounterAttackToNearbyUnits", ::D2Game::Objects::ObjectsMode::d2lua_ov_8994, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_DetonateExplosiveBarrel", ::D2Game::Objects::ObjectsMode::d2lua_ov_8995, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ActivateSimple", ::D2Game::Objects::ObjectsMode::d2lua_ov_8996, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OperateFunction11", ::D2Game::Objects::ObjectsMode::d2lua_ov_8997, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.InteractWithObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8998, "npwnnp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Interact", ::D2Game::Objects::ObjectsMode::d2lua_ov_8999, "ppwnn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJECT_UpdateCollisionOnModeChange", ::D2Game::Objects::ObjectsMode::d2lua_ov_9000, "vpwn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_A2Q4_ArcaneSanctuaryPortal", ::D2Game::Objects::ObjectsMode::d2lua_ov_9001, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Objects_OperateFn46_PortalToAct4", ::D2Game::Objects::ObjectsMode::d2lua_ov_9002, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ClearObjectUnitLink", ::D2Game::Objects::ObjectsMode::d2lua_ov_9003, "vpww");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.Objects_OperateFn15_Portal", ::D2Game::Objects::ObjectsMode::d2lua_ov_9004, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ActivatePortalObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_9005, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ActivateWaypoint", ::D2Game::Objects::ObjectsMode::d2lua_ov_9006, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.TakeWaypoint", ::D2Game::Objects::ObjectsMode::d2lua_ov_9007, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ShrineManaRefill", ::D2Game::Objects::ObjectsMode::d2lua_ov_9008, "npwn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ShrineEnergyBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_9009, "npwn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ShrineDexterityBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_9010, "npwn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ShrineVitalityBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_9011, "npwn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ShrineStrengthBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_9012, "npwn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ShrineHealthRefill", ::D2Game::Objects::ObjectsMode::d2lua_ov_9013, "npwn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ShrineSkillPointBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_9014, "npwn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_DispatchOperateFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_9015, "npnw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_HandleObjectDeactivation", ::D2Game::Objects::ObjectsMode::d2lua_ov_9016, "vpww");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_OnWaypointFinish", ::D2Game::Objects::ObjectsMode::d2lua_ov_9017, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_FinalizePortalLink", ::D2Game::Objects::ObjectsMode::d2lua_ov_9018, "vpwnn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_FinalizePortalLink_HaltTail", ::D2Game::Objects::ObjectsMode::d2lua_ov_9019, "vn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJECT_HandleUnitRevival", ::D2Game::Objects::ObjectsMode::d2lua_ov_9020, "vwp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ApplyWellHealing", ::D2Game::Objects::ObjectsMode::d2lua_ov_9021, "nppw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ActivateHealingWell", ::D2Game::Objects::ObjectsMode::d2lua_ov_9022, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.SpawnDrop", ::D2Game::Objects::ObjectsMode::d2lua_ov_9023, "wpwnn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_DropItemAtPosition", ::D2Game::Objects::ObjectsMode::d2lua_ov_9024, "wpwnn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.RollChestDrops", ::D2Game::Objects::ObjectsMode::d2lua_ov_9025, "ppn");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.KillUnit", ::D2Game::Objects::ObjectsMode::d2lua_ov_9026, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.SERVER_MissleKilled", ::D2Game::Objects::ObjectsMode::d2lua_ov_9027, "vp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenSparklyChest", ::D2Game::Objects::ObjectsMode::d2lua_ov_9028, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenChestSpawnMonster", ::D2Game::Objects::ObjectsMode::d2lua_ov_9029, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenBossChestSpawnUniques", ::D2Game::Objects::ObjectsMode::d2lua_ov_9030, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_RollChestDrops", ::D2Game::Objects::ObjectsMode::d2lua_ov_9031, "pp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenChestNoMonster", ::D2Game::Objects::ObjectsMode::d2lua_ov_9032, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenContainer", ::D2Game::Objects::ObjectsMode::d2lua_ov_9033, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_RollChestLoot", ::D2Game::Objects::ObjectsMode::d2lua_ov_9034, "vpw");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenTrapChestSkillTrigger", ::D2Game::Objects::ObjectsMode::d2lua_ov_9035, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_OpenUnlockedChest", ::D2Game::Objects::ObjectsMode::d2lua_ov_9036, "np");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJECTEVENT_DefaultCallback", ::D2Game::Objects::ObjectsMode::d2lua_ov_9037, "vpwn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(8910, "D2Game.Objects.ObjectsMode.OBJMODE_UpdateDayNightState", ::D2Game::Objects::ObjectsMode::d2lua_ov_8910, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8911, "D2Game.Objects.ObjectsMode.OBJMODE_CreateRedPortal", ::D2Game::Objects::ObjectsMode::d2lua_ov_8911, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8912, "D2Game.Objects.ObjectsMode.OBJMODE_OpenObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8912, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8913, "D2Game.Objects.ObjectsMode.OBJMODE_DeactivateShrine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8913, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8914, "D2Game.Objects.ObjectsMode.OBJMODE_UpdateFillProgress", ::D2Game::Objects::ObjectsMode::d2lua_ov_8914, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8915, "D2Game.Objects.ObjectsMode.OBJMODE_UpdateHoverTextExpiry", ::D2Game::Objects::ObjectsMode::d2lua_ov_8915, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8916, "D2Game.Objects.ObjectsMode.OBJMODE_TriggerProximityEffect", ::D2Game::Objects::ObjectsMode::d2lua_ov_8916, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8917, "D2Game.Objects.ObjectsMode.OBJMODE_UpdateTrapObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8917, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8918, "D2Game.Objects.ObjectsMode.OBJMODE_DispatchChestType", ::D2Game::Objects::ObjectsMode::d2lua_ov_8918, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8919, "D2Game.Objects.ObjectsMode.OBJMODE_UpdateProximityStateMachine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8919, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8920, "D2Game.Objects.ObjectsMode.QUEST_DispatchObjectActivation", ::D2Game::Objects::ObjectsMode::d2lua_ov_8920, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8921, "D2Game.Objects.ObjectsMode.OBJECT_SendStateToClient", ::D2Game::Objects::ObjectsMode::d2lua_ov_8921, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(8922, "D2Game.Objects.ObjectsMode.PacketUpdateForClient", ::D2Game::Objects::ObjectsMode::d2lua_ov_8922, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(8923, "D2Game.Objects.ObjectsMode.OBJMODE_WarpPlayerToObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8923, 2, "vwwp", "D2UnitStrc|D2UnitStrc|D2RoomStrc"),
-    D2LUA_OV(8924, "D2Game.Objects.ObjectsMode.OBJOP_UseTeleportPad", ::D2Game::Objects::ObjectsMode::d2lua_ov_8924, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8925, "D2Game.Objects.ObjectsMode.OBJOP_ExplodingTrap", ::D2Game::Objects::ObjectsMode::d2lua_ov_8925, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8926, "D2Game.Objects.ObjectsMode.OBJOP_ToggleDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8926, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8927, "D2Game.Objects.ObjectsMode.OBJOP_UseStairway", ::D2Game::Objects::ObjectsMode::d2lua_ov_8927, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8928, "D2Game.Objects.ObjectsMode.OBJOP_UseWaygate", ::D2Game::Objects::ObjectsMode::d2lua_ov_8928, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8929, "D2Game.Objects.ObjectsMode.OBJOP_OpenTimedDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8929, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8930, "D2Game.Objects.ObjectsMode.OBJOP_UseStairAlias", ::D2Game::Objects::ObjectsMode::d2lua_ov_8930, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8931, "D2Game.Objects.ObjectsMode.OBJOP_OpenSlimeDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8931, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8932, "D2Game.Objects.ObjectsMode.OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8932, 2, "npn", "D2RoomStrc"),
-    D2LUA_OV(8933, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnMonsterFromObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8933, 2, "vpnn", "D2ObjectModeArg"),
-    D2LUA_OV(8934, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnRandomMonsters", ::D2Game::Objects::ObjectsMode::d2lua_ov_8934, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8935, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnCompanionChests", ::D2Game::Objects::ObjectsMode::d2lua_ov_8935, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8936, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnMonsterAtObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8936, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8937, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterA", ::D2Game::Objects::ObjectsMode::d2lua_ov_8937, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8938, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterB", ::D2Game::Objects::ObjectsMode::d2lua_ov_8938, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8939, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterC", ::D2Game::Objects::ObjectsMode::d2lua_ov_8939, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8940, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterD", ::D2Game::Objects::ObjectsMode::d2lua_ov_8940, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8941, "D2Game.Objects.ObjectsMode.OBJMODE_DispatchOperateCallback", ::D2Game::Objects::ObjectsMode::d2lua_ov_8941, 2, "vpn", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8942, "D2Game.Objects.ObjectsMode.OBJMODE_CheckInventoryHasItemType", ::D2Game::Objects::ObjectsMode::d2lua_ov_8942, 2, "nnw", "D2UnitStrc"),
-    D2LUA_OV(8943, "D2Game.Objects.ObjectsMode.OBJOP_UseObelisk", ::D2Game::Objects::ObjectsMode::d2lua_ov_8943, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8944, "D2Game.Objects.ObjectsMode.UNIT_IsAlive", ::D2Game::Objects::ObjectsMode::d2lua_ov_8944, 2, "nwp", "D2UnitStrc|D2UnitFindArgStrc"),
-    D2LUA_OV(8945, "D2Game.Objects.ObjectsMode.OBJECT_CanTargetMonster", ::D2Game::Objects::ObjectsMode::d2lua_ov_8945, 2, "nww", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8946, "D2Game.Objects.ObjectsMode.ApplyShrineBonus", ::D2Game::Objects::ObjectsMode::d2lua_ov_8946, 2, "pwwnnnnp", "D2StatListExStrc|D2UnitStrc|D2UnitStrc|PFN_StatExpireCallback"),
-    D2LUA_OV(8947, "D2Game.Objects.ObjectsMode.Shrines_HealthBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8947, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8948, "D2Game.Objects.ObjectsMode.Shrines_ManaBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8948, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8949, "D2Game.Objects.ObjectsMode.Shrines_RefillFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8949, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8950, "D2Game.Objects.ObjectsMode.Shrines_HealthExchangeFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8950, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8951, "D2Game.Objects.ObjectsMode.Shrines_ManaExchangeFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8951, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8952, "D2Game.Objects.ObjectsMode.Shrines_ShrineOfEnirhsFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8952, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8953, "D2Game.Objects.ObjectsMode.Shrines_PortalShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8953, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8954, "D2Game.Objects.ObjectsMode.Shrines_GemShrine_SpawnGem", ::D2Game::Objects::ObjectsMode::d2lua_ov_8954, 2, "nnwpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8955, "D2Game.Objects.ObjectsMode.Shrines_GemShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8955, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8956, "D2Game.Objects.ObjectsMode.Shrines_StormShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8956, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8957, "D2Game.Objects.ObjectsMode.Shrines_WarpingShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8957, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8958, "D2Game.Objects.ObjectsMode.Shrines_ExplodingShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8958, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8959, "D2Game.Objects.ObjectsMode.Shrines_PoisonShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8959, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8960, "D2Game.Objects.ObjectsMode.SKILL_GetAttackRateForWeapon", ::D2Game::Objects::ObjectsMode::d2lua_ov_8960, 2, "vwpwpn", "D2UnitStrc|D2SkillStrc|D2UnitStrc|int"),
-    D2LUA_OV(8961, "D2Game.Objects.ObjectsMode.OBJMODE_GetModifiedStatValueFromShrine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8961, 2, "nnnw", "D2UnitStrc"),
-    D2LUA_OV(8962, "D2Game.Objects.ObjectsMode.Shrines_CombatBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8962, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8963, "D2Game.Objects.ObjectsMode.SHRINE_OnStaminaExpire", ::D2Game::Objects::ObjectsMode::d2lua_ov_8963, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(8964, "D2Game.Objects.ObjectsMode.Shrines_StaminaBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8964, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8965, "D2Game.Objects.ObjectsMode.Shrines_StatBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8965, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8966, "D2Game.Objects.ObjectsMode.SKILLS_UpdatePassivesAndPets_Thunk", ::D2Game::Objects::ObjectsMode::d2lua_ov_8966, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8967, "D2Game.Objects.ObjectsMode.SHRINE_OnSkillExpire", ::D2Game::Objects::ObjectsMode::d2lua_ov_8967, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(8968, "D2Game.Objects.ObjectsMode.Shrines_SkillBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8968, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
-    D2LUA_OV(8969, "D2Game.Objects.ObjectsMode.OBJOP_ActivateShrine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8969, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8970, "D2Game.Objects.ObjectsMode.OBJOP_SpawnRewardItem", ::D2Game::Objects::ObjectsMode::d2lua_ov_8970, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8971, "D2Game.Objects.ObjectsMode.OBJOP_TimedDestructible", ::D2Game::Objects::ObjectsMode::d2lua_ov_8971, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8972, "D2Game.Objects.ObjectsMode.OBJOP_OpenSecretDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8972, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8973, "D2Game.Objects.ObjectsMode.OBJOP_SearchBookshelf", ::D2Game::Objects::ObjectsMode::d2lua_ov_8973, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8974, "D2Game.Objects.ObjectsMode.OBJOP_SpawnArmorDrop", ::D2Game::Objects::ObjectsMode::d2lua_ov_8974, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8975, "D2Game.Objects.ObjectsMode.OBJOP_SpawnWeaponDrop", ::D2Game::Objects::ObjectsMode::d2lua_ov_8975, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8976, "D2Game.Objects.ObjectsMode.OBJMODE_ApplyCounterAttackToNearbyUnits", ::D2Game::Objects::ObjectsMode::d2lua_ov_8976, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8977, "D2Game.Objects.ObjectsMode.OBJOP_DetonateExplosiveBarrel", ::D2Game::Objects::ObjectsMode::d2lua_ov_8977, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8978, "D2Game.Objects.ObjectsMode.OBJOP_ActivateSimple", ::D2Game::Objects::ObjectsMode::d2lua_ov_8978, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8979, "D2Game.Objects.ObjectsMode.OBJOP_OperateFunction11", ::D2Game::Objects::ObjectsMode::d2lua_ov_8979, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8980, "D2Game.Objects.ObjectsMode.InteractWithObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8980, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|int"),
-    D2LUA_OV(8981, "D2Game.Objects.ObjectsMode.Interact", ::D2Game::Objects::ObjectsMode::d2lua_ov_8981, 2, "ppwnn", "SGAMEDATA|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8982, "D2Game.Objects.ObjectsMode.OBJECT_UpdateCollisionOnModeChange", ::D2Game::Objects::ObjectsMode::d2lua_ov_8982, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8983, "D2Game.Objects.ObjectsMode.OBJOP_A2Q4_ArcaneSanctuaryPortal", ::D2Game::Objects::ObjectsMode::d2lua_ov_8983, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8984, "D2Game.Objects.ObjectsMode.Objects_OperateFn46_PortalToAct4", ::D2Game::Objects::ObjectsMode::d2lua_ov_8984, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8985, "D2Game.Objects.ObjectsMode.OBJMODE_ClearObjectUnitLink", ::D2Game::Objects::ObjectsMode::d2lua_ov_8985, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8986, "D2Game.Objects.ObjectsMode.Objects_OperateFn15_Portal", ::D2Game::Objects::ObjectsMode::d2lua_ov_8986, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8987, "D2Game.Objects.ObjectsMode.OBJOP_ActivatePortalObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8987, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8988, "D2Game.Objects.ObjectsMode.OBJOP_ActivateWaypoint", ::D2Game::Objects::ObjectsMode::d2lua_ov_8988, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(8989, "D2Game.Objects.ObjectsMode.TakeWaypoint", ::D2Game::Objects::ObjectsMode::d2lua_ov_8989, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8990, "D2Game.Objects.ObjectsMode.OBJMODE_ShrineManaRefill", ::D2Game::Objects::ObjectsMode::d2lua_ov_8990, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8991, "D2Game.Objects.ObjectsMode.OBJMODE_ShrineEnergyBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_8991, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8992, "D2Game.Objects.ObjectsMode.OBJMODE_ShrineDexterityBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_8992, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8993, "D2Game.Objects.ObjectsMode.OBJMODE_ShrineVitalityBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_8993, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8994, "D2Game.Objects.ObjectsMode.OBJMODE_ShrineStrengthBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_8994, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8995, "D2Game.Objects.ObjectsMode.OBJMODE_ShrineHealthRefill", ::D2Game::Objects::ObjectsMode::d2lua_ov_8995, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8996, "D2Game.Objects.ObjectsMode.OBJMODE_ShrineSkillPointBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_8996, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8997, "D2Game.Objects.ObjectsMode.OBJMODE_DispatchOperateFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8997, 2, "npnw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(8998, "D2Game.Objects.ObjectsMode.OBJMODE_HandleObjectDeactivation", ::D2Game::Objects::ObjectsMode::d2lua_ov_8998, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(8999, "D2Game.Objects.ObjectsMode.OBJMODE_OnWaypointFinish", ::D2Game::Objects::ObjectsMode::d2lua_ov_8999, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9000, "D2Game.Objects.ObjectsMode.OBJMODE_FinalizePortalLink", ::D2Game::Objects::ObjectsMode::d2lua_ov_9000, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9001, "D2Game.Objects.ObjectsMode.OBJMODE_FinalizePortalLink_HaltTail", ::D2Game::Objects::ObjectsMode::d2lua_ov_9001, 2, "vn", ""),
-    D2LUA_OV(9002, "D2Game.Objects.ObjectsMode.OBJECT_HandleUnitRevival", ::D2Game::Objects::ObjectsMode::d2lua_ov_9002, 2, "vwp", "D2UnitStrc|bool"),
-    D2LUA_OV(9003, "D2Game.Objects.ObjectsMode.OBJMODE_ApplyWellHealing", ::D2Game::Objects::ObjectsMode::d2lua_ov_9003, 2, "nppw", "SGAMEDATA|D2ObjectsTxt|D2UnitStrc"),
-    D2LUA_OV(9004, "D2Game.Objects.ObjectsMode.OBJOP_ActivateHealingWell", ::D2Game::Objects::ObjectsMode::d2lua_ov_9004, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9005, "D2Game.Objects.ObjectsMode.SpawnDrop", ::D2Game::Objects::ObjectsMode::d2lua_ov_9005, 2, "wpwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9006, "D2Game.Objects.ObjectsMode.OBJMODE_DropItemAtPosition", ::D2Game::Objects::ObjectsMode::d2lua_ov_9006, 2, "wpwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9007, "D2Game.Objects.ObjectsMode.RollChestDrops", ::D2Game::Objects::ObjectsMode::d2lua_ov_9007, 2, "ppn", "D2UnitStrc|D2ObjectOperateFnArg"),
-    D2LUA_OV(9008, "D2Game.Objects.ObjectsMode.KillUnit", ::D2Game::Objects::ObjectsMode::d2lua_ov_9008, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9009, "D2Game.Objects.ObjectsMode.SERVER_MissleKilled", ::D2Game::Objects::ObjectsMode::d2lua_ov_9009, 2, "vp", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9010, "D2Game.Objects.ObjectsMode.OBJOP_OpenSparklyChest", ::D2Game::Objects::ObjectsMode::d2lua_ov_9010, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9011, "D2Game.Objects.ObjectsMode.OBJOP_OpenChestSpawnMonster", ::D2Game::Objects::ObjectsMode::d2lua_ov_9011, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9012, "D2Game.Objects.ObjectsMode.OBJOP_OpenBossChestSpawnUniques", ::D2Game::Objects::ObjectsMode::d2lua_ov_9012, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9013, "D2Game.Objects.ObjectsMode.OBJMODE_RollChestDrops", ::D2Game::Objects::ObjectsMode::d2lua_ov_9013, 2, "pp", "D2UnitStrc|D2ObjectOperateFnArg"),
-    D2LUA_OV(9014, "D2Game.Objects.ObjectsMode.OBJOP_OpenChestNoMonster", ::D2Game::Objects::ObjectsMode::d2lua_ov_9014, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9015, "D2Game.Objects.ObjectsMode.OBJOP_OpenContainer", ::D2Game::Objects::ObjectsMode::d2lua_ov_9015, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9016, "D2Game.Objects.ObjectsMode.OBJMODE_RollChestLoot", ::D2Game::Objects::ObjectsMode::d2lua_ov_9016, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9017, "D2Game.Objects.ObjectsMode.OBJOP_OpenTrapChestSkillTrigger", ::D2Game::Objects::ObjectsMode::d2lua_ov_9017, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9018, "D2Game.Objects.ObjectsMode.OBJOP_OpenUnlockedChest", ::D2Game::Objects::ObjectsMode::d2lua_ov_9018, 2, "np", "D2ObjectOperateFnArg"),
-    D2LUA_OV(9019, "D2Game.Objects.ObjectsMode.OBJECTEVENT_DefaultCallback", ::D2Game::Objects::ObjectsMode::d2lua_ov_9019, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8928, "D2Game.Objects.ObjectsMode.OBJMODE_UpdateDayNightState", ::D2Game::Objects::ObjectsMode::d2lua_ov_8928, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8929, "D2Game.Objects.ObjectsMode.OBJMODE_CreateRedPortal", ::D2Game::Objects::ObjectsMode::d2lua_ov_8929, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8930, "D2Game.Objects.ObjectsMode.OBJMODE_OpenObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8930, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8931, "D2Game.Objects.ObjectsMode.OBJMODE_DeactivateShrine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8931, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8932, "D2Game.Objects.ObjectsMode.OBJMODE_UpdateFillProgress", ::D2Game::Objects::ObjectsMode::d2lua_ov_8932, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8933, "D2Game.Objects.ObjectsMode.OBJMODE_UpdateHoverTextExpiry", ::D2Game::Objects::ObjectsMode::d2lua_ov_8933, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8934, "D2Game.Objects.ObjectsMode.OBJMODE_TriggerProximityEffect", ::D2Game::Objects::ObjectsMode::d2lua_ov_8934, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8935, "D2Game.Objects.ObjectsMode.OBJMODE_UpdateTrapObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8935, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8936, "D2Game.Objects.ObjectsMode.OBJMODE_DispatchChestType", ::D2Game::Objects::ObjectsMode::d2lua_ov_8936, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8937, "D2Game.Objects.ObjectsMode.OBJMODE_UpdateProximityStateMachine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8937, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8938, "D2Game.Objects.ObjectsMode.QUEST_DispatchObjectActivation", ::D2Game::Objects::ObjectsMode::d2lua_ov_8938, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8939, "D2Game.Objects.ObjectsMode.OBJECT_SendStateToClient", ::D2Game::Objects::ObjectsMode::d2lua_ov_8939, 2, "vwp", "D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(8940, "D2Game.Objects.ObjectsMode.PacketUpdateForClient", ::D2Game::Objects::ObjectsMode::d2lua_ov_8940, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(8941, "D2Game.Objects.ObjectsMode.OBJMODE_WarpPlayerToObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8941, 2, "vwwp", "D2UnitStrc|D2UnitStrc|D2RoomStrc"),
+    D2LUA_OV(8942, "D2Game.Objects.ObjectsMode.OBJOP_UseTeleportPad", ::D2Game::Objects::ObjectsMode::d2lua_ov_8942, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8943, "D2Game.Objects.ObjectsMode.OBJOP_ExplodingTrap", ::D2Game::Objects::ObjectsMode::d2lua_ov_8943, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8944, "D2Game.Objects.ObjectsMode.OBJOP_ToggleDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8944, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8945, "D2Game.Objects.ObjectsMode.OBJOP_UseStairway", ::D2Game::Objects::ObjectsMode::d2lua_ov_8945, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8946, "D2Game.Objects.ObjectsMode.OBJOP_UseWaygate", ::D2Game::Objects::ObjectsMode::d2lua_ov_8946, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8947, "D2Game.Objects.ObjectsMode.OBJOP_OpenTimedDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8947, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8948, "D2Game.Objects.ObjectsMode.OBJOP_UseStairAlias", ::D2Game::Objects::ObjectsMode::d2lua_ov_8948, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8949, "D2Game.Objects.ObjectsMode.OBJOP_OpenSlimeDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8949, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8950, "D2Game.Objects.ObjectsMode.OBJMODE_CheckSpawnMonsterFromSkeletonActRestriction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8950, 2, "npn", "D2RoomStrc"),
+    D2LUA_OV(8951, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnMonsterFromObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8951, 2, "vpnn", "D2ObjectModeArg"),
+    D2LUA_OV(8952, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnRandomMonsters", ::D2Game::Objects::ObjectsMode::d2lua_ov_8952, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8953, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnCompanionChests", ::D2Game::Objects::ObjectsMode::d2lua_ov_8953, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8954, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnMonsterAtObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8954, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8955, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterA", ::D2Game::Objects::ObjectsMode::d2lua_ov_8955, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8956, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterB", ::D2Game::Objects::ObjectsMode::d2lua_ov_8956, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8957, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterC", ::D2Game::Objects::ObjectsMode::d2lua_ov_8957, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8958, "D2Game.Objects.ObjectsMode.OBJMODE_SpawnSiegeMonsterD", ::D2Game::Objects::ObjectsMode::d2lua_ov_8958, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8959, "D2Game.Objects.ObjectsMode.OBJMODE_DispatchOperateCallback", ::D2Game::Objects::ObjectsMode::d2lua_ov_8959, 2, "vpn", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8960, "D2Game.Objects.ObjectsMode.OBJMODE_CheckInventoryHasItemType", ::D2Game::Objects::ObjectsMode::d2lua_ov_8960, 2, "nnw", "D2UnitStrc"),
+    D2LUA_OV(8961, "D2Game.Objects.ObjectsMode.OBJOP_UseObelisk", ::D2Game::Objects::ObjectsMode::d2lua_ov_8961, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8962, "D2Game.Objects.ObjectsMode.UNIT_IsAlive", ::D2Game::Objects::ObjectsMode::d2lua_ov_8962, 2, "nwp", "D2UnitStrc|D2UnitFindArgStrc"),
+    D2LUA_OV(8963, "D2Game.Objects.ObjectsMode.OBJECT_CanTargetMonster", ::D2Game::Objects::ObjectsMode::d2lua_ov_8963, 2, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(8964, "D2Game.Objects.ObjectsMode.ApplyShrineBonus", ::D2Game::Objects::ObjectsMode::d2lua_ov_8964, 2, "pwwnnnnp", "D2StatListExStrc|D2UnitStrc|D2UnitStrc|PFN_StatExpireCallback"),
+    D2LUA_OV(8965, "D2Game.Objects.ObjectsMode.Shrines_HealthBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8965, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8966, "D2Game.Objects.ObjectsMode.Shrines_ManaBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8966, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8967, "D2Game.Objects.ObjectsMode.Shrines_RefillFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8967, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8968, "D2Game.Objects.ObjectsMode.Shrines_HealthExchangeFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8968, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8969, "D2Game.Objects.ObjectsMode.Shrines_ManaExchangeFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8969, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8970, "D2Game.Objects.ObjectsMode.Shrines_ShrineOfEnirhsFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8970, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8971, "D2Game.Objects.ObjectsMode.Shrines_PortalShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8971, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8972, "D2Game.Objects.ObjectsMode.Shrines_GemShrine_SpawnGem", ::D2Game::Objects::ObjectsMode::d2lua_ov_8972, 2, "nnwpw", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8973, "D2Game.Objects.ObjectsMode.Shrines_GemShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8973, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8974, "D2Game.Objects.ObjectsMode.Shrines_StormShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8974, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8975, "D2Game.Objects.ObjectsMode.Shrines_WarpingShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8975, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8976, "D2Game.Objects.ObjectsMode.Shrines_ExplodingShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8976, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8977, "D2Game.Objects.ObjectsMode.Shrines_PoisonShrineFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8977, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8978, "D2Game.Objects.ObjectsMode.SKILL_GetAttackRateForWeapon", ::D2Game::Objects::ObjectsMode::d2lua_ov_8978, 2, "vwpwpn", "D2UnitStrc|D2SkillStrc|D2UnitStrc|int"),
+    D2LUA_OV(8979, "D2Game.Objects.ObjectsMode.OBJMODE_GetModifiedStatValueFromShrine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8979, 2, "nnnw", "D2UnitStrc"),
+    D2LUA_OV(8980, "D2Game.Objects.ObjectsMode.Shrines_CombatBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8980, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8981, "D2Game.Objects.ObjectsMode.SHRINE_OnStaminaExpire", ::D2Game::Objects::ObjectsMode::d2lua_ov_8981, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(8982, "D2Game.Objects.ObjectsMode.Shrines_StaminaBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8982, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8983, "D2Game.Objects.ObjectsMode.Shrines_StatBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8983, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8984, "D2Game.Objects.ObjectsMode.SKILLS_UpdatePassivesAndPets_Thunk", ::D2Game::Objects::ObjectsMode::d2lua_ov_8984, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(8985, "D2Game.Objects.ObjectsMode.SHRINE_OnSkillExpire", ::D2Game::Objects::ObjectsMode::d2lua_ov_8985, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(8986, "D2Game.Objects.ObjectsMode.Shrines_SkillBoostFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_8986, 2, "vpp", "D2ObjectOperateFnArg|D2ShrinesTxt"),
+    D2LUA_OV(8987, "D2Game.Objects.ObjectsMode.OBJOP_ActivateShrine", ::D2Game::Objects::ObjectsMode::d2lua_ov_8987, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8988, "D2Game.Objects.ObjectsMode.OBJOP_SpawnRewardItem", ::D2Game::Objects::ObjectsMode::d2lua_ov_8988, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8989, "D2Game.Objects.ObjectsMode.OBJOP_TimedDestructible", ::D2Game::Objects::ObjectsMode::d2lua_ov_8989, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8990, "D2Game.Objects.ObjectsMode.OBJOP_OpenSecretDoor", ::D2Game::Objects::ObjectsMode::d2lua_ov_8990, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8991, "D2Game.Objects.ObjectsMode.OBJOP_SearchBookshelf", ::D2Game::Objects::ObjectsMode::d2lua_ov_8991, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8992, "D2Game.Objects.ObjectsMode.OBJOP_SpawnArmorDrop", ::D2Game::Objects::ObjectsMode::d2lua_ov_8992, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8993, "D2Game.Objects.ObjectsMode.OBJOP_SpawnWeaponDrop", ::D2Game::Objects::ObjectsMode::d2lua_ov_8993, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8994, "D2Game.Objects.ObjectsMode.OBJMODE_ApplyCounterAttackToNearbyUnits", ::D2Game::Objects::ObjectsMode::d2lua_ov_8994, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8995, "D2Game.Objects.ObjectsMode.OBJOP_DetonateExplosiveBarrel", ::D2Game::Objects::ObjectsMode::d2lua_ov_8995, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8996, "D2Game.Objects.ObjectsMode.OBJOP_ActivateSimple", ::D2Game::Objects::ObjectsMode::d2lua_ov_8996, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8997, "D2Game.Objects.ObjectsMode.OBJOP_OperateFunction11", ::D2Game::Objects::ObjectsMode::d2lua_ov_8997, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(8998, "D2Game.Objects.ObjectsMode.InteractWithObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_8998, 2, "npwnnp", "SGAMEDATA|D2UnitStrc|int"),
+    D2LUA_OV(8999, "D2Game.Objects.ObjectsMode.Interact", ::D2Game::Objects::ObjectsMode::d2lua_ov_8999, 2, "ppwnn", "SGAMEDATA|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9000, "D2Game.Objects.ObjectsMode.OBJECT_UpdateCollisionOnModeChange", ::D2Game::Objects::ObjectsMode::d2lua_ov_9000, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9001, "D2Game.Objects.ObjectsMode.OBJOP_A2Q4_ArcaneSanctuaryPortal", ::D2Game::Objects::ObjectsMode::d2lua_ov_9001, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9002, "D2Game.Objects.ObjectsMode.Objects_OperateFn46_PortalToAct4", ::D2Game::Objects::ObjectsMode::d2lua_ov_9002, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9003, "D2Game.Objects.ObjectsMode.OBJMODE_ClearObjectUnitLink", ::D2Game::Objects::ObjectsMode::d2lua_ov_9003, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9004, "D2Game.Objects.ObjectsMode.Objects_OperateFn15_Portal", ::D2Game::Objects::ObjectsMode::d2lua_ov_9004, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9005, "D2Game.Objects.ObjectsMode.OBJOP_ActivatePortalObject", ::D2Game::Objects::ObjectsMode::d2lua_ov_9005, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9006, "D2Game.Objects.ObjectsMode.OBJOP_ActivateWaypoint", ::D2Game::Objects::ObjectsMode::d2lua_ov_9006, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9007, "D2Game.Objects.ObjectsMode.TakeWaypoint", ::D2Game::Objects::ObjectsMode::d2lua_ov_9007, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9008, "D2Game.Objects.ObjectsMode.OBJMODE_ShrineManaRefill", ::D2Game::Objects::ObjectsMode::d2lua_ov_9008, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9009, "D2Game.Objects.ObjectsMode.OBJMODE_ShrineEnergyBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_9009, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9010, "D2Game.Objects.ObjectsMode.OBJMODE_ShrineDexterityBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_9010, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9011, "D2Game.Objects.ObjectsMode.OBJMODE_ShrineVitalityBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_9011, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9012, "D2Game.Objects.ObjectsMode.OBJMODE_ShrineStrengthBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_9012, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9013, "D2Game.Objects.ObjectsMode.OBJMODE_ShrineHealthRefill", ::D2Game::Objects::ObjectsMode::d2lua_ov_9013, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9014, "D2Game.Objects.ObjectsMode.OBJMODE_ShrineSkillPointBoost", ::D2Game::Objects::ObjectsMode::d2lua_ov_9014, 2, "npwn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9015, "D2Game.Objects.ObjectsMode.OBJMODE_DispatchOperateFunction", ::D2Game::Objects::ObjectsMode::d2lua_ov_9015, 2, "npnw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9016, "D2Game.Objects.ObjectsMode.OBJMODE_HandleObjectDeactivation", ::D2Game::Objects::ObjectsMode::d2lua_ov_9016, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9017, "D2Game.Objects.ObjectsMode.OBJMODE_OnWaypointFinish", ::D2Game::Objects::ObjectsMode::d2lua_ov_9017, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9018, "D2Game.Objects.ObjectsMode.OBJMODE_FinalizePortalLink", ::D2Game::Objects::ObjectsMode::d2lua_ov_9018, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9019, "D2Game.Objects.ObjectsMode.OBJMODE_FinalizePortalLink_HaltTail", ::D2Game::Objects::ObjectsMode::d2lua_ov_9019, 2, "vn", ""),
+    D2LUA_OV(9020, "D2Game.Objects.ObjectsMode.OBJECT_HandleUnitRevival", ::D2Game::Objects::ObjectsMode::d2lua_ov_9020, 2, "vwp", "D2UnitStrc|bool"),
+    D2LUA_OV(9021, "D2Game.Objects.ObjectsMode.OBJMODE_ApplyWellHealing", ::D2Game::Objects::ObjectsMode::d2lua_ov_9021, 2, "nppw", "SGAMEDATA|D2ObjectsTxt|D2UnitStrc"),
+    D2LUA_OV(9022, "D2Game.Objects.ObjectsMode.OBJOP_ActivateHealingWell", ::D2Game::Objects::ObjectsMode::d2lua_ov_9022, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9023, "D2Game.Objects.ObjectsMode.SpawnDrop", ::D2Game::Objects::ObjectsMode::d2lua_ov_9023, 2, "wpwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9024, "D2Game.Objects.ObjectsMode.OBJMODE_DropItemAtPosition", ::D2Game::Objects::ObjectsMode::d2lua_ov_9024, 2, "wpwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9025, "D2Game.Objects.ObjectsMode.RollChestDrops", ::D2Game::Objects::ObjectsMode::d2lua_ov_9025, 2, "ppn", "D2UnitStrc|D2ObjectOperateFnArg"),
+    D2LUA_OV(9026, "D2Game.Objects.ObjectsMode.KillUnit", ::D2Game::Objects::ObjectsMode::d2lua_ov_9026, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9027, "D2Game.Objects.ObjectsMode.SERVER_MissleKilled", ::D2Game::Objects::ObjectsMode::d2lua_ov_9027, 2, "vp", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9028, "D2Game.Objects.ObjectsMode.OBJOP_OpenSparklyChest", ::D2Game::Objects::ObjectsMode::d2lua_ov_9028, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9029, "D2Game.Objects.ObjectsMode.OBJOP_OpenChestSpawnMonster", ::D2Game::Objects::ObjectsMode::d2lua_ov_9029, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9030, "D2Game.Objects.ObjectsMode.OBJOP_OpenBossChestSpawnUniques", ::D2Game::Objects::ObjectsMode::d2lua_ov_9030, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9031, "D2Game.Objects.ObjectsMode.OBJMODE_RollChestDrops", ::D2Game::Objects::ObjectsMode::d2lua_ov_9031, 2, "pp", "D2UnitStrc|D2ObjectOperateFnArg"),
+    D2LUA_OV(9032, "D2Game.Objects.ObjectsMode.OBJOP_OpenChestNoMonster", ::D2Game::Objects::ObjectsMode::d2lua_ov_9032, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9033, "D2Game.Objects.ObjectsMode.OBJOP_OpenContainer", ::D2Game::Objects::ObjectsMode::d2lua_ov_9033, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9034, "D2Game.Objects.ObjectsMode.OBJMODE_RollChestLoot", ::D2Game::Objects::ObjectsMode::d2lua_ov_9034, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9035, "D2Game.Objects.ObjectsMode.OBJOP_OpenTrapChestSkillTrigger", ::D2Game::Objects::ObjectsMode::d2lua_ov_9035, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9036, "D2Game.Objects.ObjectsMode.OBJOP_OpenUnlockedChest", ::D2Game::Objects::ObjectsMode::d2lua_ov_9036, 2, "np", "D2ObjectOperateFnArg"),
+    D2LUA_OV(9037, "D2Game.Objects.ObjectsMode.OBJECTEVENT_DefaultCallback", ::D2Game::Objects::ObjectsMode::d2lua_ov_9037, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Objects_ObjectsMode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

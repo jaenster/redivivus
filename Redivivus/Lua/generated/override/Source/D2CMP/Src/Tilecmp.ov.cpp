@@ -9,96 +9,96 @@ template <> struct D2LuaOv::Record<::D2PaletteEntryStrc> {
     template <class V> static void Each(::D2PaletteEntryStrc& r, V&& v) { v("r", r.r); v("g", r.g); v("b", r.b); v("a", r.a); }
 };
 
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_673 = &TILECMP_AllocTileNode; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_674 = &TILECMP_FreeTileNode; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_675 = &TILECMP_AllocTileSet; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_676 = &TILECMP_FreeTileSet; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_677 = &TILECMP_AllocTileLink; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_678 = &TILECMP_FreeTileSetChain; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_679 = &TILECMP_AddTileToSet; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_680 = &TILECMP_ValidateTilePixels; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_681 = &TILECMP_CacheTileData; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_682 = &TILECMP_CheckTilePatternRLE; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_683 = &TILECMP_ExtractIsometricSubTile; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_684 = &TILECMP_Generate25SubTiles; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_685 = &TILECMP_InitTileSetFromDT1; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_686 = &TILECMP_SerializeTileSet; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_687 = &TILECMP_ExportCacheToBuffer; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_688 = &TILECMP_FreeTileCache; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_689 = &TILECMP_CalculateCacheSize; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_690 = &TILECMP_CopyTileNodes; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_691 = &TILECMP_DeserializeAndFixup; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_692 = &TILECMP_FixupPointersInPlace; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_693 = &TILECMP_FixupMinimalPointers; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_694 = &TILECMP_FixupMinimalPointers_HaltTail; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_695 = &TILECMP_RegisterTilesForLookup; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_696 = &TILECMP_RelocateSubTilePixelData; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_697 = &TILECMP_ApplyFunctionToPixels; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_698 = &TILECMP_ProcessAllTilePixels; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_699 = &TILECMP_CompressSubTile; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_700 = &TILECMP_DeepCopyWithRecompression; }
-namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_701 = &TILECMP_ShallowCopyZeroPointers; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_682 = &TILECMP_AllocTileNode; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_683 = &TILECMP_FreeTileNode; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_684 = &TILECMP_AllocTileSet; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_685 = &TILECMP_FreeTileSet; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_686 = &TILECMP_AllocTileLink; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_687 = &TILECMP_FreeTileSetChain; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_688 = &TILECMP_AddTileToSet; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_689 = &TILECMP_ValidateTilePixels; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_690 = &TILECMP_CacheTileData; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_691 = &TILECMP_CheckTilePatternRLE; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_692 = &TILECMP_ExtractIsometricSubTile; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_693 = &TILECMP_Generate25SubTiles; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_694 = &TILECMP_InitTileSetFromDT1; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_695 = &TILECMP_SerializeTileSet; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_696 = &TILECMP_ExportCacheToBuffer; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_697 = &TILECMP_FreeTileCache; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_698 = &TILECMP_CalculateCacheSize; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_699 = &TILECMP_CopyTileNodes; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_700 = &TILECMP_DeserializeAndFixup; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_701 = &TILECMP_FixupPointersInPlace; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_702 = &TILECMP_FixupMinimalPointers; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_703 = &TILECMP_FixupMinimalPointers_HaltTail; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_704 = &TILECMP_RegisterTilesForLookup; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_705 = &TILECMP_RelocateSubTilePixelData; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_706 = &TILECMP_ApplyFunctionToPixels; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_707 = &TILECMP_ProcessAllTilePixels; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_708 = &TILECMP_CompressSubTile; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_709 = &TILECMP_DeepCopyWithRecompression; }
+namespace D2CMP::SRC::Tilecmp { constexpr auto d2lua_ov_710 = &TILECMP_ShallowCopyZeroPointers; }
 
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_AllocTileNode", ::D2CMP::SRC::Tilecmp::d2lua_ov_673, "p");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FreeTileNode", ::D2CMP::SRC::Tilecmp::d2lua_ov_674, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_AllocTileSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_675, "p");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FreeTileSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_676, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_AllocTileLink", ::D2CMP::SRC::Tilecmp::d2lua_ov_677, "vnn");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FreeTileSetChain", ::D2CMP::SRC::Tilecmp::d2lua_ov_678, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_AddTileToSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_679, "vpnnnnnnnp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_ValidateTilePixels", ::D2CMP::SRC::Tilecmp::d2lua_ov_680, "npnp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_CacheTileData", ::D2CMP::SRC::Tilecmp::d2lua_ov_681, "vppnnn");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_CheckTilePatternRLE", ::D2CMP::SRC::Tilecmp::d2lua_ov_682, "ncp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_ExtractIsometricSubTile", ::D2CMP::SRC::Tilecmp::d2lua_ov_683, "vppcnn");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_Generate25SubTiles", ::D2CMP::SRC::Tilecmp::d2lua_ov_684, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_InitTileSetFromDT1", ::D2CMP::SRC::Tilecmp::d2lua_ov_685, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_SerializeTileSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_686, "vppn");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_ExportCacheToBuffer", ::D2CMP::SRC::Tilecmp::d2lua_ov_687, "nppn");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FreeTileCache", ::D2CMP::SRC::Tilecmp::d2lua_ov_688, "vpn");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_CalculateCacheSize", ::D2CMP::SRC::Tilecmp::d2lua_ov_689, "np");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_CopyTileNodes", ::D2CMP::SRC::Tilecmp::d2lua_ov_690, "npp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_DeserializeAndFixup", ::D2CMP::SRC::Tilecmp::d2lua_ov_691, "vnppp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FixupPointersInPlace", ::D2CMP::SRC::Tilecmp::d2lua_ov_692, "vppp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FixupMinimalPointers", ::D2CMP::SRC::Tilecmp::d2lua_ov_693, "vppp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FixupMinimalPointers_HaltTail", ::D2CMP::SRC::Tilecmp::d2lua_ov_694, "vn");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_RegisterTilesForLookup", ::D2CMP::SRC::Tilecmp::d2lua_ov_695, "pp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_RelocateSubTilePixelData", ::D2CMP::SRC::Tilecmp::d2lua_ov_696, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_ApplyFunctionToPixels", ::D2CMP::SRC::Tilecmp::d2lua_ov_697, "vpnp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_ProcessAllTilePixels", ::D2CMP::SRC::Tilecmp::d2lua_ov_698, "vpp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_CompressSubTile", ::D2CMP::SRC::Tilecmp::d2lua_ov_699, "vpppn");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_DeepCopyWithRecompression", ::D2CMP::SRC::Tilecmp::d2lua_ov_700, "vppp");
-D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_ShallowCopyZeroPointers", ::D2CMP::SRC::Tilecmp::d2lua_ov_701, "vppp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_AllocTileNode", ::D2CMP::SRC::Tilecmp::d2lua_ov_682, "p");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FreeTileNode", ::D2CMP::SRC::Tilecmp::d2lua_ov_683, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_AllocTileSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_684, "p");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FreeTileSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_685, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_AllocTileLink", ::D2CMP::SRC::Tilecmp::d2lua_ov_686, "vnn");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FreeTileSetChain", ::D2CMP::SRC::Tilecmp::d2lua_ov_687, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_AddTileToSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_688, "vpnnnnnnnp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_ValidateTilePixels", ::D2CMP::SRC::Tilecmp::d2lua_ov_689, "npnp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_CacheTileData", ::D2CMP::SRC::Tilecmp::d2lua_ov_690, "vppnnn");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_CheckTilePatternRLE", ::D2CMP::SRC::Tilecmp::d2lua_ov_691, "ncp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_ExtractIsometricSubTile", ::D2CMP::SRC::Tilecmp::d2lua_ov_692, "vppcnn");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_Generate25SubTiles", ::D2CMP::SRC::Tilecmp::d2lua_ov_693, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_InitTileSetFromDT1", ::D2CMP::SRC::Tilecmp::d2lua_ov_694, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_SerializeTileSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_695, "vppn");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_ExportCacheToBuffer", ::D2CMP::SRC::Tilecmp::d2lua_ov_696, "nppn");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FreeTileCache", ::D2CMP::SRC::Tilecmp::d2lua_ov_697, "vpn");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_CalculateCacheSize", ::D2CMP::SRC::Tilecmp::d2lua_ov_698, "np");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_CopyTileNodes", ::D2CMP::SRC::Tilecmp::d2lua_ov_699, "npp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_DeserializeAndFixup", ::D2CMP::SRC::Tilecmp::d2lua_ov_700, "vnppp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FixupPointersInPlace", ::D2CMP::SRC::Tilecmp::d2lua_ov_701, "vppp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FixupMinimalPointers", ::D2CMP::SRC::Tilecmp::d2lua_ov_702, "vppp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_FixupMinimalPointers_HaltTail", ::D2CMP::SRC::Tilecmp::d2lua_ov_703, "vn");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_RegisterTilesForLookup", ::D2CMP::SRC::Tilecmp::d2lua_ov_704, "pp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_RelocateSubTilePixelData", ::D2CMP::SRC::Tilecmp::d2lua_ov_705, "vp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_ApplyFunctionToPixels", ::D2CMP::SRC::Tilecmp::d2lua_ov_706, "vpnp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_ProcessAllTilePixels", ::D2CMP::SRC::Tilecmp::d2lua_ov_707, "vpp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_CompressSubTile", ::D2CMP::SRC::Tilecmp::d2lua_ov_708, "vpppn");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_DeepCopyWithRecompression", ::D2CMP::SRC::Tilecmp::d2lua_ov_709, "vppp");
+D2LUA_OV_CHECK("D2CMP.SRC.Tilecmp.TILECMP_ShallowCopyZeroPointers", ::D2CMP::SRC::Tilecmp::d2lua_ov_710, "vppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(673, "D2CMP.SRC.Tilecmp.TILECMP_AllocTileNode", ::D2CMP::SRC::Tilecmp::d2lua_ov_673, 6, "p", "D2TileCmpTileNodeStrc"),
-    D2LUA_OV(674, "D2CMP.SRC.Tilecmp.TILECMP_FreeTileNode", ::D2CMP::SRC::Tilecmp::d2lua_ov_674, 6, "vp", "D2TileCmpTileNodeStrc"),
-    D2LUA_OV(675, "D2CMP.SRC.Tilecmp.TILECMP_AllocTileSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_675, 6, "p", "D2TileCmpTileSetStrc"),
-    D2LUA_OV(676, "D2CMP.SRC.Tilecmp.TILECMP_FreeTileSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_676, 6, "vp", "D2TileCmpTileSetStrc"),
-    D2LUA_OV(677, "D2CMP.SRC.Tilecmp.TILECMP_AllocTileLink", ::D2CMP::SRC::Tilecmp::d2lua_ov_677, 6, "vnn", ""),
-    D2LUA_OV(678, "D2CMP.SRC.Tilecmp.TILECMP_FreeTileSetChain", ::D2CMP::SRC::Tilecmp::d2lua_ov_678, 6, "vp", "D2TileCmpTileSetListStrc"),
-    D2LUA_OV(679, "D2CMP.SRC.Tilecmp.TILECMP_AddTileToSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_679, 6, "vpnnnnnnnp", "D2TileCmpTileSetListStrc|uint32_t"),
-    D2LUA_OV(680, "D2CMP.SRC.Tilecmp.TILECMP_ValidateTilePixels", ::D2CMP::SRC::Tilecmp::d2lua_ov_680, 6, "npnp", "uint8_t|D2TileCmpTileSetStrc"),
-    D2LUA_OV(681, "D2CMP.SRC.Tilecmp.TILECMP_CacheTileData", ::D2CMP::SRC::Tilecmp::d2lua_ov_681, 6, "vppnnn", "D2TileCmpTileSetStrc|uint32_t"),
-    D2LUA_OV(682, "D2CMP.SRC.Tilecmp.TILECMP_CheckTilePatternRLE", ::D2CMP::SRC::Tilecmp::d2lua_ov_682, 6, "ncp", "char"),
-    D2LUA_OV(683, "D2CMP.SRC.Tilecmp.TILECMP_ExtractIsometricSubTile", ::D2CMP::SRC::Tilecmp::d2lua_ov_683, 6, "vppcnn", "D2TileCmpTileNodeStrc|void"),
-    D2LUA_OV(684, "D2CMP.SRC.Tilecmp.TILECMP_Generate25SubTiles", ::D2CMP::SRC::Tilecmp::d2lua_ov_684, 6, "vpp", "D2TileCmpTileSetStrc|void"),
-    D2LUA_OV(685, "D2CMP.SRC.Tilecmp.TILECMP_InitTileSetFromDT1", ::D2CMP::SRC::Tilecmp::d2lua_ov_685, 6, "vpp", "D2TileCmpTileSetStrc|void"),
-    D2LUA_OV(686, "D2CMP.SRC.Tilecmp.TILECMP_SerializeTileSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_686, 6, "vppn", "D2TileCmpTileSetStrc|D2TileLibraryEntryStrc"),
-    D2LUA_OV(687, "D2CMP.SRC.Tilecmp.TILECMP_ExportCacheToBuffer", ::D2CMP::SRC::Tilecmp::d2lua_ov_687, 6, "nppn", "D2TileCmpTileSetListStrc|D2TileLibraryHeaderStrc"),
-    D2LUA_OV(688, "D2CMP.SRC.Tilecmp.TILECMP_FreeTileCache", ::D2CMP::SRC::Tilecmp::d2lua_ov_688, 6, "vpn", "D2TileLibraryHeaderStrc"),
-    D2LUA_OV(689, "D2CMP.SRC.Tilecmp.TILECMP_CalculateCacheSize", ::D2CMP::SRC::Tilecmp::d2lua_ov_689, 6, "np", "D2TileLibraryHeaderStrc"),
-    D2LUA_OV(690, "D2CMP.SRC.Tilecmp.TILECMP_CopyTileNodes", ::D2CMP::SRC::Tilecmp::d2lua_ov_690, 6, "npp", "uint8_t|D2TileLibraryEntryStrc"),
-    D2LUA_OV(691, "D2CMP.SRC.Tilecmp.TILECMP_DeserializeAndFixup", ::D2CMP::SRC::Tilecmp::d2lua_ov_691, 6, "vnppp", "D2TileLibraryHeaderStrc|void|size_t"),
-    D2LUA_OV(692, "D2CMP.SRC.Tilecmp.TILECMP_FixupPointersInPlace", ::D2CMP::SRC::Tilecmp::d2lua_ov_692, 6, "vppp", "D2TileLibraryHeaderStrc|D2TileLibraryHeaderStrc|char"),
-    D2LUA_OV(693, "D2CMP.SRC.Tilecmp.TILECMP_FixupMinimalPointers", ::D2CMP::SRC::Tilecmp::d2lua_ov_693, 6, "vppp", "D2TileLibraryHeaderStrc|D2TileLibraryHeaderStrc|char"),
-    D2LUA_OV(694, "D2CMP.SRC.Tilecmp.TILECMP_FixupMinimalPointers_HaltTail", ::D2CMP::SRC::Tilecmp::d2lua_ov_694, 6, "vn", ""),
-    D2LUA_OV(695, "D2CMP.SRC.Tilecmp.TILECMP_RegisterTilesForLookup", ::D2CMP::SRC::Tilecmp::d2lua_ov_695, 6, "pp", "D2TileLibraryHashStrc|D2TileLibraryHeaderStrc"),
-    D2LUA_OV(696, "D2CMP.SRC.Tilecmp.TILECMP_RelocateSubTilePixelData", ::D2CMP::SRC::Tilecmp::d2lua_ov_696, 6, "vp", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(697, "D2CMP.SRC.Tilecmp.TILECMP_ApplyFunctionToPixels", ::D2CMP::SRC::Tilecmp::d2lua_ov_697, 6, "vpnp", "uint8_t|pfnTilecmpPixelCallback"),
-    D2LUA_OV(698, "D2CMP.SRC.Tilecmp.TILECMP_ProcessAllTilePixels", ::D2CMP::SRC::Tilecmp::d2lua_ov_698, 6, "vpp", "D2TileLibraryHeaderStrc|void"),
-    D2LUA_OV(699, "D2CMP.SRC.Tilecmp.TILECMP_CompressSubTile", ::D2CMP::SRC::Tilecmp::d2lua_ov_699, 6, "vpppn", "D2GroundSubTileStrc|D2GroundSubTileStrc|pfnRGBToPaletteIndex"),
-    D2LUA_OV(700, "D2CMP.SRC.Tilecmp.TILECMP_DeepCopyWithRecompression", ::D2CMP::SRC::Tilecmp::d2lua_ov_700, 6, "vppp", "D2TileLibraryHeaderStrc|D2TileLibraryHeaderStrc|void"),
-    D2LUA_OV(701, "D2CMP.SRC.Tilecmp.TILECMP_ShallowCopyZeroPointers", ::D2CMP::SRC::Tilecmp::d2lua_ov_701, 6, "vppp", "D2TileLibraryHeaderStrc|void|size_t"),
+    D2LUA_OV(682, "D2CMP.SRC.Tilecmp.TILECMP_AllocTileNode", ::D2CMP::SRC::Tilecmp::d2lua_ov_682, 6, "p", "D2TileCmpTileNodeStrc"),
+    D2LUA_OV(683, "D2CMP.SRC.Tilecmp.TILECMP_FreeTileNode", ::D2CMP::SRC::Tilecmp::d2lua_ov_683, 6, "vp", "D2TileCmpTileNodeStrc"),
+    D2LUA_OV(684, "D2CMP.SRC.Tilecmp.TILECMP_AllocTileSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_684, 6, "p", "D2TileCmpTileSetStrc"),
+    D2LUA_OV(685, "D2CMP.SRC.Tilecmp.TILECMP_FreeTileSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_685, 6, "vp", "D2TileCmpTileSetStrc"),
+    D2LUA_OV(686, "D2CMP.SRC.Tilecmp.TILECMP_AllocTileLink", ::D2CMP::SRC::Tilecmp::d2lua_ov_686, 6, "vnn", ""),
+    D2LUA_OV(687, "D2CMP.SRC.Tilecmp.TILECMP_FreeTileSetChain", ::D2CMP::SRC::Tilecmp::d2lua_ov_687, 6, "vp", "D2TileCmpTileSetListStrc"),
+    D2LUA_OV(688, "D2CMP.SRC.Tilecmp.TILECMP_AddTileToSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_688, 6, "vpnnnnnnnp", "D2TileCmpTileSetListStrc|uint32_t"),
+    D2LUA_OV(689, "D2CMP.SRC.Tilecmp.TILECMP_ValidateTilePixels", ::D2CMP::SRC::Tilecmp::d2lua_ov_689, 6, "npnp", "uint8_t|D2TileCmpTileSetStrc"),
+    D2LUA_OV(690, "D2CMP.SRC.Tilecmp.TILECMP_CacheTileData", ::D2CMP::SRC::Tilecmp::d2lua_ov_690, 6, "vppnnn", "D2TileCmpTileSetStrc|uint32_t"),
+    D2LUA_OV(691, "D2CMP.SRC.Tilecmp.TILECMP_CheckTilePatternRLE", ::D2CMP::SRC::Tilecmp::d2lua_ov_691, 6, "ncp", "char"),
+    D2LUA_OV(692, "D2CMP.SRC.Tilecmp.TILECMP_ExtractIsometricSubTile", ::D2CMP::SRC::Tilecmp::d2lua_ov_692, 6, "vppcnn", "D2TileCmpTileNodeStrc|void"),
+    D2LUA_OV(693, "D2CMP.SRC.Tilecmp.TILECMP_Generate25SubTiles", ::D2CMP::SRC::Tilecmp::d2lua_ov_693, 6, "vpp", "D2TileCmpTileSetStrc|void"),
+    D2LUA_OV(694, "D2CMP.SRC.Tilecmp.TILECMP_InitTileSetFromDT1", ::D2CMP::SRC::Tilecmp::d2lua_ov_694, 6, "vpp", "D2TileCmpTileSetStrc|void"),
+    D2LUA_OV(695, "D2CMP.SRC.Tilecmp.TILECMP_SerializeTileSet", ::D2CMP::SRC::Tilecmp::d2lua_ov_695, 6, "vppn", "D2TileCmpTileSetStrc|D2TileLibraryEntryStrc"),
+    D2LUA_OV(696, "D2CMP.SRC.Tilecmp.TILECMP_ExportCacheToBuffer", ::D2CMP::SRC::Tilecmp::d2lua_ov_696, 6, "nppn", "D2TileCmpTileSetListStrc|D2TileLibraryHeaderStrc"),
+    D2LUA_OV(697, "D2CMP.SRC.Tilecmp.TILECMP_FreeTileCache", ::D2CMP::SRC::Tilecmp::d2lua_ov_697, 6, "vpn", "D2TileLibraryHeaderStrc"),
+    D2LUA_OV(698, "D2CMP.SRC.Tilecmp.TILECMP_CalculateCacheSize", ::D2CMP::SRC::Tilecmp::d2lua_ov_698, 6, "np", "D2TileLibraryHeaderStrc"),
+    D2LUA_OV(699, "D2CMP.SRC.Tilecmp.TILECMP_CopyTileNodes", ::D2CMP::SRC::Tilecmp::d2lua_ov_699, 6, "npp", "uint8_t|D2TileLibraryEntryStrc"),
+    D2LUA_OV(700, "D2CMP.SRC.Tilecmp.TILECMP_DeserializeAndFixup", ::D2CMP::SRC::Tilecmp::d2lua_ov_700, 6, "vnppp", "D2TileLibraryHeaderStrc|void|size_t"),
+    D2LUA_OV(701, "D2CMP.SRC.Tilecmp.TILECMP_FixupPointersInPlace", ::D2CMP::SRC::Tilecmp::d2lua_ov_701, 6, "vppp", "D2TileLibraryHeaderStrc|D2TileLibraryHeaderStrc|char"),
+    D2LUA_OV(702, "D2CMP.SRC.Tilecmp.TILECMP_FixupMinimalPointers", ::D2CMP::SRC::Tilecmp::d2lua_ov_702, 6, "vppp", "D2TileLibraryHeaderStrc|D2TileLibraryHeaderStrc|char"),
+    D2LUA_OV(703, "D2CMP.SRC.Tilecmp.TILECMP_FixupMinimalPointers_HaltTail", ::D2CMP::SRC::Tilecmp::d2lua_ov_703, 6, "vn", ""),
+    D2LUA_OV(704, "D2CMP.SRC.Tilecmp.TILECMP_RegisterTilesForLookup", ::D2CMP::SRC::Tilecmp::d2lua_ov_704, 6, "pp", "D2TileLibraryHashStrc|D2TileLibraryHeaderStrc"),
+    D2LUA_OV(705, "D2CMP.SRC.Tilecmp.TILECMP_RelocateSubTilePixelData", ::D2CMP::SRC::Tilecmp::d2lua_ov_705, 6, "vp", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(706, "D2CMP.SRC.Tilecmp.TILECMP_ApplyFunctionToPixels", ::D2CMP::SRC::Tilecmp::d2lua_ov_706, 6, "vpnp", "uint8_t|pfnTilecmpPixelCallback"),
+    D2LUA_OV(707, "D2CMP.SRC.Tilecmp.TILECMP_ProcessAllTilePixels", ::D2CMP::SRC::Tilecmp::d2lua_ov_707, 6, "vpp", "D2TileLibraryHeaderStrc|void"),
+    D2LUA_OV(708, "D2CMP.SRC.Tilecmp.TILECMP_CompressSubTile", ::D2CMP::SRC::Tilecmp::d2lua_ov_708, 6, "vpppn", "D2GroundSubTileStrc|D2GroundSubTileStrc|pfnRGBToPaletteIndex"),
+    D2LUA_OV(709, "D2CMP.SRC.Tilecmp.TILECMP_DeepCopyWithRecompression", ::D2CMP::SRC::Tilecmp::d2lua_ov_709, 6, "vppp", "D2TileLibraryHeaderStrc|D2TileLibraryHeaderStrc|void"),
+    D2LUA_OV(710, "D2CMP.SRC.Tilecmp.TILECMP_ShallowCopyZeroPointers", ::D2CMP::SRC::Tilecmp::d2lua_ov_710, 6, "vppp", "D2TileLibraryHeaderStrc|void|size_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2CMP_Src_Tilecmp = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
