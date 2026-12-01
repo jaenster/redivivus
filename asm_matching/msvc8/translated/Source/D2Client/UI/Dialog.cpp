@@ -1115,89 +1115,68 @@ static void DIALOG_CenterStringLine(D2DialogStrc * pDialog, int32_t nIndex) {
 }
 
 void __fastcall DIALOG_RecalculateLayout(D2DialogStrc * pDialog) {
-    int32_t nFont;
-    int nXOrigin;
-    int nBackgroundWidth;
-    int nLineCount;
-    int nNonClickableCount;
-    int i;
-    int nBoxWidth;
-    int nLayoutMode;
-    int nHeight = 0;
     int nMaxTextWidth = 0;
+    int nHeight = 0;
     if (!pDialog->nAutoLayout) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59f);
       exit(-1);
+    }
+
+    int32_t nFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
+    int nNonClickableCount = 0;
+    for (int i = 0; i < pDialog->nSubCounter; i++) {
+      int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pDialog->aStringData[i].szString);
+      if (nTextWidth > nMaxTextWidth) {
+        nMaxTextWidth = nTextWidth;
+      }
+
+      if (!pDialog->aStringData[i].nCallbackParam) {
+        nNonClickableCount++;
+      }
+
+      nHeight += pDialog->aStringData[i].nYPos;
+    }
+
+    nMaxTextWidth += 0x14;
+    nHeight += 0xf;
+    D2Win::Src::D2WinFont::SetAndReturnLastFont(nFont);
+    pDialog->pCoords2.x = pDialog->pCoords.x - nMaxTextWidth / 2;
+    if (pDialog->nLayoutMode) {
+      pDialog->pCoords2.y = pDialog->pCoords.y - nNonClickableCount * 0x15;
     } else {
-      int32_t nTextWidth;
-      nFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-      nNonClickableCount = 0;
-      nLineCount = 0;
-      nBoxWidth = 0;
-      if (pDialog->nSubCounter > 0) {
-        do {
-          nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pDialog->aStringData[nLineCount].szString);
-          if (nTextWidth > nMaxTextWidth) {
-            nMaxTextWidth = nTextWidth;
-          }
-          if (!pDialog->aStringData[nLineCount].nCallbackParam) {
-            nNonClickableCount++;
-          }
+      pDialog->pCoords2.y = pDialog->pCoords.y - nHeight / 3;
+    }
 
-          nHeight += pDialog->aStringData[nLineCount].nYPos;
-          nLineCount++;
-          nBoxWidth = nMaxTextWidth;
-        } while (nLineCount < pDialog->nSubCounter);
-      }
+    if (nMaxTextWidth > ui::ScreenSizeX - 0x50) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d2);
+      exit(-1);
+    }
 
-      nBackgroundWidth = nBoxWidth + 0x14;
-      nHeight += 0xf;
-      D2Win::Src::D2WinFont::SetAndReturnLastFont(nFont);
-      nXOrigin = pDialog->pCoords.x - nBackgroundWidth / 2;
-      nLayoutMode = pDialog->nLayoutMode;
-      pDialog->pCoords2.x = nXOrigin;
-      if (nLayoutMode) {
-        nNonClickableCount *= 0x15;
-      } else {
-        nNonClickableCount = nHeight / 3;
-      }
+    if (nHeight > Inv::ScreenSizeY - 0x62) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d7);
+      exit(-1);
+    }
 
-      pDialog->pCoords2.y = pDialog->pCoords.y - nNonClickableCount;
-      if (nBackgroundWidth > ui::ScreenSizeX - 0x50) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d2);
-        exit(-1);
-      } else {
-        if (!(nHeight <= Inv::ScreenSizeY - 0x62)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d7);
-          exit(-1);
-        }
-        if (nXOrigin + nBackgroundWidth > ui::ScreenSizeX - 10) {
-          pDialog->pCoords2.x = ui::ScreenSizeX - nBackgroundWidth;
-        }
-        if (pDialog->pCoords2.y + nHeight > Inv::ScreenSizeY - 0x3a) {
-          pDialog->pCoords2.y = Inv::ScreenSizeY - nHeight - 0x30;
-        }
-        if (pDialog->pCoords2.x < 0xb) {
-          pDialog->pCoords2.x = 10;
-        }
-        if (pDialog->pCoords2.y < 0xb) {
-          pDialog->pCoords2.y = 10;
-        }
+    if (pDialog->pCoords2.x + nMaxTextWidth > ui::ScreenSizeX - 10) {
+      pDialog->pCoords2.x = ui::ScreenSizeX - nMaxTextWidth;
+    }
 
-        pDialog->nBackgroundWidth = nBackgroundWidth;
-        i = 0;
-        pDialog->nBackgroundHeight = nHeight;
-        if (pDialog->nSubCounter <= 0) {
-          return;
-        }
+    if (pDialog->pCoords2.y + nHeight > Inv::ScreenSizeY - 0x3a) {
+      pDialog->pCoords2.y = Inv::ScreenSizeY - nHeight - 0x30;
+    }
 
-        do {
-          DIALOG_CenterStringLine(pDialog, i);
-          i++;
-        } while (i < pDialog->nSubCounter);
+    if (pDialog->pCoords2.x <= 10) {
+      pDialog->pCoords2.x = 10;
+    }
 
-        return;
-      }
+    if (pDialog->pCoords2.y <= 10) {
+      pDialog->pCoords2.y = 10;
+    }
+
+    pDialog->nBackgroundWidth = nMaxTextWidth;
+    pDialog->nBackgroundHeight = nHeight;
+    for (int i = 0; i < pDialog->nSubCounter; i++) {
+      DIALOG_CenterStringLine(pDialog, i);
     }
 }
 

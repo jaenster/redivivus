@@ -5813,20 +5813,20 @@ start	end	name	tu	symbol	method	detail
 004f7850	004f7cc0	D2gfx::D2GFX::D2GFX_DrawGroundTileWithPerspective	Source/D2gfx/Src/D2GFX	?D2GFX_DrawGroundTileWithPerspective@D2GFX@D2gfx@@YIXHHPAE0HHHHHH@Z	sourcemap	sourcemap D2GFX.cpp.map
 004f7cc0	004f7d94	D2gfx::D2GFX::D2GFX_InitializeLineBuffer	Source/D2gfx/Src/D2GFX	?D2GFX_InitializeLineBuffer@D2GFX@D2gfx@@YGXXZ	sourcemap	sourcemap D2GFX.cpp.map
 004f7da0	004f7e62	D2gfx::D2GFX::D2GFX_FillYBufferFast	Source/D2gfx/Src/D2GFX	?D2GFX_FillYBufferFast@D2GFX@D2gfx@@YIXHH@Z	sourcemap	sourcemap D2GFX.cpp.map
-004f7e70	004f7e91	D2gfx::D2GFX_ClearYBuffer	Source/D2gfx/D2GfxHelperStrc	?D2GFX_ClearYBuffer@D2gfx@@YGXXZ	sourcemap	sourcemap D2GfxHelperStrc.cpp.map (bare name)
-004f7ea0	004f8044	D2gfx::fpDrawVisTile	Source/D2gfx/D2GfxHelperStrc	?fpDrawVisTile@D2gfx@@YIXPAEHH@Z	sourcemap	sourcemap D2GfxHelperStrc.cpp.map (bare name)
-004f8050	004f8111	D2gfx::DRAW_DrawWallTileWithLighting	Source/D2gfx/D2GfxHelperStrc	?DRAW_DrawWallTileWithLighting@D2gfx@@YIXPAEHHI@Z	sourcemap	sourcemap D2GfxHelperStrc.cpp.map (bare name)
-004f8120	004f82c6	D2gfx::fpDrawWallTile	Source/D2gfx/D2GfxHelperStrc	?fpDrawWallTile@D2gfx@@YIXPAEHH0@Z	sourcemap	sourcemap D2GfxHelperStrc.cpp.map (bare name)
-004f82d0	004f84e4	D2gfx::fpDrawBlendedVisTile	Source/D2gfx/D2GfxHelperStrc	?fpDrawBlendedVisTile@D2gfx@@YIXPAEHHH@Z	sourcemap	sourcemap D2GfxHelperStrc.cpp.map (bare name)
-004f84f0	004f880c	D2gfx::fpDrawRoofTile	Source/D2gfx/D2GfxHelperStrc	?fpDrawRoofTile@D2gfx@@YIXPAEHHPAHH@Z	sourcemap	sourcemap D2GfxHelperStrc.cpp.map (bare name)
-004f8810	004f8841	D2gfx::D2GFXHELPER_DrawGroundTileDispatch1	Source/D2gfx/D2GfxHelperStrc	?D2GFXHELPER_DrawGroundTileDispatch1@D2gfx@@YIXPAUD2GroundSubTileStrc@@PAEE@Z	sourcemap	sourcemap D2GfxHelperStrc.cpp.map (bare name)
-004f8850	004f88aa	D2gfx::D2GFXHELPER_DrawGroundTileDispatch2	Source/D2gfx/D2GfxHelperStrc	?D2GFXHELPER_DrawGroundTileDispatch2@D2gfx@@YIXPAUD2GroundSubTileStrc@@PAEPAH@Z	sourcemap	sourcemap D2GfxHelperStrc.cpp.map (bare name)
-004f88b0	004f89e3	D2gfx::D2GFXHELPER_DrawGroundTileWithLight	Source/D2gfx/D2GfxHelperStrc	?D2GFXHELPER_DrawGroundTileWithLight@D2gfx@@YIXPAUD2GroundSubTileStrc@@HHPAEE@Z	sourcemap	sourcemap D2GfxHelperStrc.cpp.map (bare name)
-004f89f0	004f8b7a	D2gfx::D2GFXHELPER_DrawGroundTileWithPerspectiveLight	Source/D2gfx/D2GfxHelperStrc	?D2GFXHELPER_DrawGroundTileWithPerspectiveLight@D2gfx@@YIXPAUD2GroundSubTileStrc@@HHPAEPAH@Z	sourcemap	sourcemap D2GfxHelperStrc.cpp.map (bare name)
-004f8b80	004f8db1	D2gfx::fpDrawGroundTile	Source/D2gfx/D2GfxHelperStrc	?fpDrawGroundTile@D2gfx@@YIHPAUD2TileLibraryEntryStrc@@HHPAUD2GfxLightExStrc@@@Z	sourcemap	sourcemap D2GfxHelperStrc.cpp.map (bare name)
-004f8dc0	004f8dd0	D2gfx::D2GFX_SetupRenderFunctions	Source/D2gfx/D2GfxHelperStrc	?D2GFX_SetupRenderFunctions@D2gfx@@YGXXZ	sourcemap	sourcemap D2GfxHelperStrc.cpp.map (bare name)
-004f8dd0	004f8dd1	D2gfx::Unreferenced_004f8dd0	Source/D2gfx/D2GfxHelperStrc	?Unreferenced_004f8dd0@D2gfx@@YAXXZ	sourcemap	sourcemap D2GfxHelperStrc.cpp.map (bare name)
-004f8de0	004f8e3a	D2gfx::fpFillYBufferTable	Source/D2gfx/D2GfxHelperStrc	?fpFillYBufferTable@D2gfx@@YIXPAXHHH@Z	sourcemap	sourcemap D2GfxHelperStrc.cpp.map (bare name)
+004f7e70	004f7e91	D2gfx::D2GFX_ClearYBuffer	Source/D2gfx/Src/D2GFX	?D2GFX_ClearYBuffer@D2gfx@@YGXXZ	sourcemap	sourcemap D2GFX.cpp.map (bare name)
+004f7ea0	004f8044	D2gfx::fpDrawVisTile	Source/D2gfx/Src/D2GFX	?fpDrawVisTile@D2gfx@@YIXPAEHH@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
+004f8050	004f8111	D2gfx::DRAW_DrawWallTileWithLighting	Source/D2gfx/Src/D2GFX	?DRAW_DrawWallTileWithLighting@D2gfx@@YIXPAEHHI@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
+004f8120	004f82c6	D2gfx::fpDrawWallTile	Source/D2gfx/Src/D2GFX	?fpDrawWallTile@D2gfx@@YIXPAEHH0@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
+004f82d0	004f84e4	D2gfx::fpDrawBlendedVisTile	Source/D2gfx/Src/D2GFX	?fpDrawBlendedVisTile@D2gfx@@YIXPAEHHH@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
+004f84f0	004f880c	D2gfx::fpDrawRoofTile	Source/D2gfx/Src/D2GFX	?fpDrawRoofTile@D2gfx@@YIXPAEHHPAHH@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
+004f8810	004f8841	D2gfx::D2GFXHELPER_DrawGroundTileDispatch1	Source/D2gfx/Src/D2GFX	?D2GFXHELPER_DrawGroundTileDispatch1@D2gfx@@YIXPAUD2GroundSubTileStrc@@PAEE@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
+004f8850	004f88aa	D2gfx::D2GFXHELPER_DrawGroundTileDispatch2	Source/D2gfx/Src/D2GFX	?D2GFXHELPER_DrawGroundTileDispatch2@D2gfx@@YIXPAUD2GroundSubTileStrc@@PAEPAH@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
+004f88b0	004f89e3	D2gfx::D2GFXHELPER_DrawGroundTileWithLight	Source/D2gfx/Src/D2GFX	?D2GFXHELPER_DrawGroundTileWithLight@D2gfx@@YIXPAUD2GroundSubTileStrc@@HHPAEE@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
+004f89f0	004f8b7a	D2gfx::D2GFXHELPER_DrawGroundTileWithPerspectiveLight	Source/D2gfx/Src/D2GFX	?D2GFXHELPER_DrawGroundTileWithPerspectiveLight@D2gfx@@YIXPAUD2GroundSubTileStrc@@HHPAEPAH@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
+004f8b80	004f8db1	D2gfx::fpDrawGroundTile	Source/D2gfx/Src/D2GFX	?fpDrawGroundTile@D2gfx@@YIHPAUD2TileLibraryEntryStrc@@HHPAUD2GfxLightExStrc@@@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
+004f8dc0	004f8dd0	D2gfx::D2GFX_SetupRenderFunctions	Source/D2gfx/Src/D2GFX	?D2GFX_SetupRenderFunctions@D2gfx@@YGXXZ	sourcemap	sourcemap D2GFX.cpp.map (bare name)
+004f8dd0	004f8dd1	D2gfx::Unreferenced_004f8dd0	Source/D2gfx/Src/D2GFX	?Unreferenced_004f8dd0@D2gfx@@YAXXZ	sourcemap	sourcemap D2GFX.cpp.map (bare name)
+004f8de0	004f8e3a	D2gfx::fpFillYBufferTable	Source/D2gfx/Src/D2GFX	?fpFillYBufferTable@D2gfx@@YIXPAXHHH@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
 004f8e40	004f8e82	D2gfx::D2GFX::PALETTE_InitColorLookupTables	Source/D2gfx/Src/D2GFX	?PALETTE_InitColorLookupTables@D2GFX@D2gfx@@YIXPAPAE@Z	sourcemap	sourcemap D2GFX.cpp.map
 004f8e90	004f8e9b	D2gfx::D2GFX::Unreferenced_004f8e90	Source/D2gfx/Src/D2GFX	?Unreferenced_004f8e90@D2GFX@D2gfx@@YAXXZ	sourcemap	sourcemap D2GFX.cpp.map
 004f8ea0	004f8f08	D2gfx::D2GFX::D2GFX_InitializeWindowSize	Source/D2gfx/Src/D2GFX	?D2GFX_InitializeWindowSize@D2GFX@D2gfx@@YGXXZ	sourcemap	sourcemap D2GFX.cpp.map
