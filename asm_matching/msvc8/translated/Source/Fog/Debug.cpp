@@ -360,60 +360,105 @@ bool __stdcall DEBUG_LoadDbgHelp64Apis() {
       return false;
     }
 
-    /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pEnumerateLoadedModules64 = (pfnEnumerateLoadedModules64)GetProcAddress(hModule, "EnumerateLoadedModules64");
-    if (pEnumerateLoadedModules64) {
-      /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pStackWalk64 = (pfnStackWalk64)GetProcAddress(hModule, "StackWalk64");
-      if (pStackWalk64) {
-        /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pSymFunctionTableAccess64 = (pfnSymFunctionTableAccess64)GetProcAddress(hModule, "SymFunctionTableAccess64");
-        if (pSymFunctionTableAccess64) {
-          /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pSymGetLineFromAddr64 = (pfnSymGetLineFromAddr64)GetProcAddress(hModule, "SymGetLineFromAddr64");
-          if (pSymGetLineFromAddr64) {
-            /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pSymGetModuleBase64 = (pfnSymGetModuleBase64)GetProcAddress(hModule, "SymGetModuleBase64");
-            if (pSymGetModuleBase64) {
-              /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pSymGetModuleInfo64 = (pfnSymGetModuleInfo64)GetProcAddress(hModule, "SymGetModuleInfo64");
-              if (pSymGetModuleInfo64) {
-                /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pSymGetOptionsApi = (pfnSymGetOptions)GetProcAddress(hModule, "SymGetOptions");
-                if (pSymGetOptionsApi) {
-                  /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pSymGetSymFromAddr64 = (pfnSymGetSymFromAddr64)GetProcAddress(hModule, "SymGetSymFromAddr64");
-                  if (pSymGetSymFromAddr64) {
-                    /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pSymInitializeApi = (pfnSymInitialize)GetProcAddress(hModule, "SymInitialize");
-                    if (pSymInitializeApi) {
-                      /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pSymCleanupApi = (pfnSymCleanup)GetProcAddress(hModule, "SymCleanup");
-                      if (pSymCleanupApi) {
-                        /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pSymSetOptionsApi = (pfnSymSetOptions)GetProcAddress(hModule, "SymSetOptions");
-                        if (pSymSetOptionsApi) {
-                          /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pSymEnumerateModules64 = (pfnSymEnumerateModules64)GetProcAddress(hModule, "SymEnumerateModules64");
-                          if (pSymEnumerateModules64) {
-                            /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pSymSetSearchPath = (pfnSymSetSearchPath)GetProcAddress(hModule, "SymSetSearchPath");
-                            if (pSymSetSearchPath) {
-                              /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pSymFindFileInPath = (pfnSymFindFileInPath)GetProcAddress(hModule, "SymFindFileInPath");
-                              if (pSymFindFileInPath) {
-                                /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pSymLoadModule64 = (pfnSymLoadModule64)GetProcAddress(hModule, "SymLoadModule64");
-                                if (pSymLoadModule64) {
-                                  /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pSymUnloadModule64 = (pfnSymUnloadModule64)GetProcAddress(hModule, "SymUnloadModule64");
-                                  if (pSymUnloadModule64) {
-                                    /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pMiniDumpWriteDumpApi = (pfnMiniDumpWriteDump)GetProcAddress(hModule, "MiniDumpWriteDump");
-                                    hDbgHelpDll = hModule;
-                                    return true;
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+    pEnumerateLoadedModules64 = (pfnEnumerateLoadedModules64)GetProcAddress(hModule, "EnumerateLoadedModules64");
+    if (!pEnumerateLoadedModules64) {
+      CloseHandle(hModule);
+      return false;
     }
 
-    /* HANDLE hObject for CloseHandle */ CloseHandle(hModule);
-    return false;
+    pStackWalk64 = (pfnStackWalk64)GetProcAddress(hModule, "StackWalk64");
+    if (!pStackWalk64) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pSymFunctionTableAccess64 = (pfnSymFunctionTableAccess64)GetProcAddress(hModule, "SymFunctionTableAccess64");
+    if (!pSymFunctionTableAccess64) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pSymGetLineFromAddr64 = (pfnSymGetLineFromAddr64)GetProcAddress(hModule, "SymGetLineFromAddr64");
+    if (!pSymGetLineFromAddr64) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pSymGetModuleBase64 = (pfnSymGetModuleBase64)GetProcAddress(hModule, "SymGetModuleBase64");
+    if (!pSymGetModuleBase64) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pSymGetModuleInfo64 = (pfnSymGetModuleInfo64)GetProcAddress(hModule, "SymGetModuleInfo64");
+    if (!pSymGetModuleInfo64) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pSymGetOptionsApi = (pfnSymGetOptions)GetProcAddress(hModule, "SymGetOptions");
+    if (!pSymGetOptionsApi) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pSymGetSymFromAddr64 = (pfnSymGetSymFromAddr64)GetProcAddress(hModule, "SymGetSymFromAddr64");
+    if (!pSymGetSymFromAddr64) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pSymInitializeApi = (pfnSymInitialize)GetProcAddress(hModule, "SymInitialize");
+    if (!pSymInitializeApi) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pSymCleanupApi = (pfnSymCleanup)GetProcAddress(hModule, "SymCleanup");
+    if (!pSymCleanupApi) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pSymSetOptionsApi = (pfnSymSetOptions)GetProcAddress(hModule, "SymSetOptions");
+    if (!pSymSetOptionsApi) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pSymEnumerateModules64 = (pfnSymEnumerateModules64)GetProcAddress(hModule, "SymEnumerateModules64");
+    if (!pSymEnumerateModules64) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pSymSetSearchPath = (pfnSymSetSearchPath)GetProcAddress(hModule, "SymSetSearchPath");
+    if (!pSymSetSearchPath) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pSymFindFileInPath = (pfnSymFindFileInPath)GetProcAddress(hModule, "SymFindFileInPath");
+    if (!pSymFindFileInPath) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pSymLoadModule64 = (pfnSymLoadModule64)GetProcAddress(hModule, "SymLoadModule64");
+    if (!pSymLoadModule64) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pSymUnloadModule64 = (pfnSymUnloadModule64)GetProcAddress(hModule, "SymUnloadModule64");
+    if (!pSymUnloadModule64) {
+      CloseHandle(hModule);
+      return false;
+    }
+
+    pMiniDumpWriteDumpApi = (pfnMiniDumpWriteDump)GetProcAddress(hModule, "MiniDumpWriteDump");
+    hDbgHelpDll = hModule;
+    return true;
 }
 #endif
 
@@ -973,51 +1018,41 @@ DWORD __stdcall DEBUG_CrashDumpRequestThreadProc(void * lpThreadParam) {
 
 #if defined(_WIN32)
 bool __fastcall CrashDumpWriterThread(LPCSTR szDumpPath, char * szComment, _EXCEPTION_POINTERS * pExceptionPointers, DWORD dwThreadId) {
-    uint32_t bLoadOk;
-    HANDLE hResult;
-    D2CrashDumpRequestStrc sDumpRequest;
-    uint16_t wszDumpPath[260];
-    uint8_t bSuccess;
-    if (bEnableCrashDumps == '\0') {
+    WCHAR wszDumpPath[MAX_PATH];
+    if (!bEnableCrashDumps) {
       return false;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0098a6f0);
-    if (!hDbgHelpDll) {
-      bLoadOk = DEBUG_LoadDbgHelp64Apis();
-      if (!*(uint8_t*)(char*)&bLoadOk) {
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-        return false;
-      }
+    EnterCriticalSection(&lpCriticalSection_0098a6f0);
+    if (!hDbgHelpDll && !DEBUG_LoadDbgHelp64Apis()) {
+      LeaveCriticalSection(&lpCriticalSection_0098a6f0);
+      return false;
+    }
+    LeaveCriticalSection(&lpCriticalSection_0098a6f0);
+
+    if (MultiByteToWideChar(CP_UTF8, 0, szDumpPath, -1, wszDumpPath, MAX_PATH) <= 0) {
+      return false;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
-    int nConvertedChars = MultiByteToWideChar(0xfde9, 0, szDumpPath, -1, (LPWSTR)wszDumpPath, 0x104);
-    if (nConvertedChars > 0) {
-      /* HANDLE hTemplateFile for CreateFileW */ /* DWORD dwFlagsAndAttributes for CreateFileW */ /* DWORD dwCreationDisposition for CreateFileW */ /* LPSECURITY_ATTRIBUTES lpSecurityAttributes for CreateFileW */ /* DWORD dwShareMode for CreateFileW */ /* DWORD dwDesiredAccess for CreateFileW */ /* LPCWSTR lpFileName for CreateFileW */ hResult = CreateFileW((LPCWSTR)wszDumpPath, 0x40000000, 3, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
-      if (hResult != (HANDLE)-1) {
-        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0098a6c4);
-        sDumpRequest.hFile = hResult;
-        if (!dwThreadId) {
-          dwThreadId = GetCurrentThreadId();
-        }
-
-        pCrashDumpInfo = &sDumpRequest;
-        sDumpRequest.szComment = szComment;
-        sDumpRequest.dwThreadId = dwThreadId;
-        /* HANDLE hEvent for SetEvent */ sDumpRequest.pExceptionPointers = pExceptionPointers;
-        sDumpRequest.bSuccess = 0;
-        SetEvent(hCrashDumpRequestEvent);
-        /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ WaitForSingleObject(hCrashDumpCompleteEvent, -1);
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pCrashDumpInfo = 0;
-        LeaveCriticalSection(&lpCriticalSection_0098a6c4);
-        /* HANDLE hObject for CloseHandle */ CloseHandle(hResult);
-        bSuccess = sDumpRequest.bSuccess;
-        return (bool)bSuccess;
-      }
+    HANDLE hFile = CreateFileW(wszDumpPath, GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (hFile == INVALID_HANDLE_VALUE) {
+      return false;
     }
 
-    return false;
+    EnterCriticalSection(&lpCriticalSection_0098a6c4);
+    D2CrashDumpRequestStrc sDumpRequest;
+    sDumpRequest.hFile = hFile;
+    sDumpRequest.dwThreadId = dwThreadId ? dwThreadId : GetCurrentThreadId();
+    sDumpRequest.szComment = szComment;
+    sDumpRequest.pExceptionPointers = pExceptionPointers;
+    sDumpRequest.bSuccess = false;
+    pCrashDumpInfo = &sDumpRequest;
+    SetEvent(hCrashDumpRequestEvent);
+    WaitForSingleObject(hCrashDumpCompleteEvent, INFINITE);
+    pCrashDumpInfo = 0;
+    LeaveCriticalSection(&lpCriticalSection_0098a6c4);
+    CloseHandle(hFile);
+    return sDumpRequest.bSuccess;
 }
 #endif
 
@@ -1255,30 +1290,30 @@ static void InitializeDebugInfoTable(D2FogDebugModuleTableStrc * pTable) {
 }
 
 #if defined(_WIN32)
-void __fastcall CRASH_DumpThreadContext(DWORD dwThreadId, void * pContext, fnCrashOutputLine pOutputCallback, ::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo, uint32_t nMaxFrames) { __assume(0);
+void __fastcall CRASH_DumpThreadContext(DWORD dwThreadId, void * pContext, fnCrashOutputLine pOutputCallback, ::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo, uint32_t nMaxFrames) {
+    D2CrashFrameStrc aFrames[128];
+    int nFrameCountClamped = 0x7f;
+    D2CrashFrameStrc* pFrame = aFrames;
+    do {
+      pFrame->dwReturnAddr = 0;
+      pFrame->dw04 = 0;
+      pFrame->dw08 = 0;
+      pFrame->dw0C = 0;
+      pFrame->b10 = 0;
+      memset(pFrame->a14, 0, sizeof(pFrame->a14));
+      pFrame++;
+      nFrameCountClamped--;
+    } while (nFrameCountClamped >= 0);
 
+    int32_t nFrameCount = vc8_thiscall(Engine::Application::DEBUG_UnwindStackFrames)((CONTEXT*)pContext, dwThreadId, aFrames, nMaxFrames);
+    if (nFrameCount <= 0) {
+      return;
+    }
+    if (nFrameCount > 0x80) {
+      nFrameCount = 0x80;
+    }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    CRASH_FormatStackTrace(dwThreadId, aFrames, nFrameCount, pOutputCallback, pReport, bIncludeThreadName, bIncludeStackInfo);
 }
 #endif
 
@@ -1411,88 +1446,74 @@ void __fastcall FOG_FreeModuleList(D2FogModuleNodeStrc * pModuleList) {
 #if defined(_WIN32)
 // @sourcefile .\Src\Exceptions.cpp
 D2FogModuleNodeStrc * __stdcall EnumerateModulesToolhelp32(uint32_t dwProcessId) {
-    D2FogModuleNodeStrc* pDVar1;
-    D2FogModuleNodeStrc* pPrevModule;
-    char* aszLibNames[2];
-    HMODULE hLibModule;
     MODULEENTRY32 tModuleEntry;
-    D2FogModuleNodeStrc* pSortedHead;
-    D2FogModuleNodeStrc* pCurModule;
-    pfnCreateToolhelp32Snapshot pfnCreateSnapshot = 0;
     D2FogModuleNodeStrc* pModuleListHead = 0;
+    pfnCreateToolhelp32Snapshot pfnCreateSnapshot = 0;
     pfnModule32First pModule32First = 0;
     pfnModule32Next pModule32Next = 0;
+    HMODULE hLibModule;
+    const char* aszLibNames[2];
     aszLibNames[0] = "kernel32.dll";
     aszLibNames[1] = "tlhelp32.dll";
-    int nLibTryIndex = 0;
-    do {
-      /* LPCSTR lpLibFileName for LoadLibraryA */ hLibModule = LoadLibraryA(aszLibNames[nLibTryIndex]);
+
+    for (int nLibTryIndex = 0; nLibTryIndex < 2; nLibTryIndex++) {
+      hLibModule = LoadLibraryA(aszLibNames[nLibTryIndex]);
       if (hLibModule) {
-        /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnCreateSnapshot = (pfnCreateToolhelp32Snapshot)GetProcAddress(hLibModule, "CreateToolhelp32Snapshot");
-        /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pModule32First = (pfnModule32First)GetProcAddress(hLibModule, "Module32First");
-        /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pModule32Next = (pfnModule32Next)GetProcAddress(hLibModule, "Module32Next");
+        pfnCreateSnapshot = (pfnCreateToolhelp32Snapshot)GetProcAddress(hLibModule, "CreateToolhelp32Snapshot");
+        pModule32First = (pfnModule32First)GetProcAddress(hLibModule, "Module32First");
+        pModule32Next = (pfnModule32Next)GetProcAddress(hLibModule, "Module32Next");
         if (pfnCreateSnapshot && pModule32First && pModule32Next) {
           break;
         }
 
-        /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(hLibModule);
-        hLibModule = (HMODULE)0x0;
+        FreeLibrary(hLibModule);
+        hLibModule = 0;
       }
-
-      nLibTryIndex++;
-    } while (nLibTryIndex < 2);
+    }
 
     if (!hLibModule) {
       Src::LogManager::LOGMANAGER_TraceToModuleLog("", "Unable to load toolhelp library");
       return nullptr;
     }
 
-    HANDLE hSnapshot = (*pfnCreateSnapshot)(8, dwProcessId);
-    if (hSnapshot == (HANDLE)-1) {
+    HANDLE hSnapshot = pfnCreateSnapshot(TH32CS_SNAPMODULE, dwProcessId);
+    if (hSnapshot == INVALID_HANDLE_VALUE) {
       Src::LogManager::LOGMANAGER_TraceToModuleLog("", "Unable to get toolhelp snapshot");
       return nullptr;
     }
 
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "Enumerate modules...");
-    int bHasMore = (*pModule32First)(hSnapshot, &tModuleEntry);
-    do {
-      D2FogModuleNodeStrc* pModuleNode;
-      if (!bHasMore) {
-        /* HANDLE hObject for CloseHandle */ CloseHandle(hSnapshot);
-        /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(hLibModule);
-        pDVar1 = pModuleListHead;
-        return pDVar1;
-      }
-
-      pModuleNode = D2_NEW_AT(D2FogModuleNodeStrc, ".\\Src\\Exceptions.cpp", 0x253);
+    for (BOOL bHasMore = pModule32First(hSnapshot, &tModuleEntry); bHasMore; bHasMore = pModule32Next(hSnapshot, &tModuleEntry)) {
+      D2FogModuleNodeStrc* pModuleNode = D2_NEW_AT(D2FogModuleNodeStrc, ".\\Src\\Exceptions.cpp", 0x253);
       memset(pModuleNode, 0, sizeof(*pModuleNode));
       strcpy(pModuleNode->szModulePath, tModuleEntry.szExePath);
       strcpy(pModuleNode->szModuleName, tModuleEntry.szModule);
       pModuleNode->dwBaseAddress = tModuleEntry.modBaseAddr;
-      pModuleNode->pNext = pModuleListHead;
       pModuleNode->dwSize = tModuleEntry.modBaseSize;
-      pPrevModule = 0;
+      pModuleNode->pNext = pModuleListHead;
       pModuleListHead = pModuleNode;
-      do {
-        pCurModule = pModuleNode->pNext;
-        if (!pCurModule || pModuleNode->dwBaseAddress <= pCurModule->dwBaseAddress) {
+      D2FogModuleNodeStrc* pPrevModule = 0;
+      for (D2FogModuleNodeStrc* pCurModule = pModuleNode; pCurModule; pCurModule = pPrevModule->pNext) {
+        D2FogModuleNodeStrc* pNextModule = pCurModule->pNext;
+        if (!pNextModule || pCurModule->dwBaseAddress <= pNextModule->dwBaseAddress) {
           break;
         }
 
-        pSortedHead = pCurModule;
-        if (pModuleNode != pModuleListHead) {
-          pPrevModule->pNext = pCurModule;
-          pSortedHead = pModuleListHead;
+        if (pCurModule == pModuleListHead) {
+          pModuleListHead = pNextModule;
+        } else {
+          pPrevModule->pNext = pNextModule;
         }
 
-        pModuleListHead = pSortedHead;
-        pModuleNode->pNext = pCurModule->pNext;
-        pCurModule->pNext = pModuleNode;
-        pPrevModule = pCurModule;
-      } while (pModuleNode);
+        pCurModule->pNext = pNextModule->pNext;
+        pNextModule->pNext = pCurModule;
+        pPrevModule = pNextModule;
+      }
+    }
 
-      bHasMore = (*pModule32Next)(hSnapshot, &tModuleEntry);
-    } while (true);
+    CloseHandle(hSnapshot);
+    FreeLibrary(hLibModule);
+    return pModuleListHead;
 }
 #endif
 
@@ -1500,119 +1521,88 @@ D2FogModuleNodeStrc * __stdcall EnumerateModulesToolhelp32(uint32_t dwProcessId)
 // Enumerates process modules using PSAPI library. Loads PSAPI.DLL, queries module list, retrieves module paths and base names, constructs sorted list of module information for debugging.
 // @sourcefile .\Src\Exceptions.cpp
 D2FogModuleNodeStrc * __stdcall EnumerateModulesPsapi(HANDLE hProcess) {
-    DWORD dwLastError;
-    BOOL bCallOk;
-    D2FogModuleNodeStrc* pModuleNode;
-    D2FogModuleNodeStrc* pPrevModule;
-    D2FogModuleNodeStrc* pSortedHead;
-    int nModuleIdx;
     HMODULE ahModules[256];
-    _MODULEINFO sModuleInfo;
-    pfnGetModuleInformation pGetModuleInformation;
-    uint32_t nBytesNeeded;
-    int nModuleCount;
+    char szModulePath[MAX_PATH];
     char szModuleName[256];
-    char szModulePath[260];
-    D2FogModuleNodeStrc* pCurModule;
-    HANDLE hProcessLocal;
-    hProcessLocal = hProcess;
-    D2FogModuleNodeStrc* pModuleListHead;
-    pModuleListHead = 0;
-    HMODULE hPsapi;
-    hPsapi = LoadLibraryA("psapi.dll");
+    uint32_t nBytesNeeded;
+    _MODULEINFO sModuleInfo;
+    D2FogModuleNodeStrc* pModuleListHead = 0;
+    HMODULE hPsapi = LoadLibraryA("psapi.dll");
     if (!hPsapi) {
       return nullptr;
     }
 
-    pfnEnumProcessModules pEnumProcessModules;
-    pEnumProcessModules = (pfnEnumProcessModules)GetProcAddress(hPsapi, "EnumProcessModules");
-    pfnGetModuleFileNameExA pGetModuleFileNameExA;
-    pGetModuleFileNameExA = (pfnGetModuleFileNameExA)GetProcAddress(hPsapi, "GetModuleFileNameExA");
-    pfnGetModuleBaseNameA pGetModuleBaseNameA;
-    pGetModuleBaseNameA = (pfnGetModuleBaseNameA)GetProcAddress(hPsapi, "GetModuleBaseNameA");
-    pfnGetModuleInformation pFVar1;
-    pFVar1 = (pfnGetModuleInformation)GetProcAddress(hPsapi, "GetModuleInformation");
-    HANDLE hProcessLocal2;
-    hProcessLocal2 = hProcessLocal;
-    if (!pEnumProcessModules || !pGetModuleFileNameExA || !pGetModuleBaseNameA || !pFVar1) {
+    pfnEnumProcessModules pEnumProcessModules = (pfnEnumProcessModules)GetProcAddress(hPsapi, "EnumProcessModules");
+    pfnGetModuleFileNameExA pGetModuleFileNameExA = (pfnGetModuleFileNameExA)GetProcAddress(hPsapi, "GetModuleFileNameExA");
+    pfnGetModuleBaseNameA pGetModuleBaseNameA = (pfnGetModuleBaseNameA)GetProcAddress(hPsapi, "GetModuleBaseNameA");
+    pfnGetModuleInformation pGetModuleInformation = (pfnGetModuleInformation)GetProcAddress(hPsapi, "GetModuleInformation");
+    if (!pEnumProcessModules || !pGetModuleFileNameExA || !pGetModuleBaseNameA || !pGetModuleInformation) {
       Src::LogManager::LOGMANAGER_TraceToModuleLog("", "Unable to load psapi library");
-    } else {
-      bCallOk = (*pEnumProcessModules)(hProcessLocal, ahModules, 0x400, (LPDWORD)&nBytesNeeded);
-      if (!bCallOk) {
-        dwLastError = GetLastError();
-        Src::LogManager::LOGMANAGER_TraceToModuleLog("", "Error enumerating modules using PSAPI:  error(%d)", dwLastError);
+      goto error;
+    }
+
+    if (!pEnumProcessModules(hProcess, ahModules, sizeof(ahModules), (LPDWORD)&nBytesNeeded)) {
+      Src::LogManager::LOGMANAGER_TraceToModuleLog("", "Error enumerating modules using PSAPI:  error(%d)", GetLastError());
+      goto error;
+    }
+
+    {
+      int nModuleCount = nBytesNeeded / sizeof(HMODULE);
+      if (nModuleCount > (int)_countof(ahModules)) {
+        Src::LogManager::LOGMANAGER_TraceToModuleLog("", "PSAPI EnumProcessModules returned invalid number of modules");
         goto error;
       }
 
-      nModuleCount = nBytesNeeded >> 2;
-      if ((int32_t)(uint32_t)nModuleCount <= 0x100) {
-        Src::LogManager::LOGMANAGER_TraceToModuleLog("", "\nEnumerate modules...");
-        nModuleIdx = 0;
-        if (nModuleCount > 0) {
-          do {
-            bCallOk = (*pFVar1)(hProcessLocal2, ahModules[nModuleIdx], &sModuleInfo, 0xc);
-            if (!bCallOk) {
-              dwLastError = GetLastError();
-              Src::LogManager::LOGMANAGER_TraceToModuleLog("", "ERROR: PSAPI GetModuleInformation (%d)", dwLastError);
-              goto error;
-            }
-
-            dwLastError = (*pGetModuleFileNameExA)(hProcessLocal2, ahModules[nModuleIdx], szModulePath, 0x104);
-            if (!dwLastError) {
-              dwLastError = GetLastError();
-              Src::LogManager::LOGMANAGER_TraceToModuleLog("", "ERROR: PSAPI GetModuleFileNameExA (%d)", dwLastError);
-              goto error;
-            }
-
-            dwLastError = (*pGetModuleBaseNameA)(hProcessLocal2, ahModules[nModuleIdx], szModuleName, 0xff);
-            if (!dwLastError) {
-              dwLastError = GetLastError();
-              Src::LogManager::LOGMANAGER_TraceToModuleLog("", "ERROR: PSAPI GetModuleBaseNameA (%d)", dwLastError);
-              goto error;
-            }
-
-            pModuleNode = D2_NEW_AT(D2FogModuleNodeStrc, ".\\Src\\Exceptions.cpp", 0x2d3);
-            memset(pModuleNode, 0, sizeof(*pModuleNode));
-            strcpy(pModuleNode->szModulePath, szModulePath);
-            strcpy(pModuleNode->szModuleName, szModuleName);
-            pModuleNode->dwBaseAddress = (BYTE*)sModuleInfo.lpBaseOfDll;
-            pModuleNode->pNext = pModuleListHead;
-            pModuleNode->dwSize = sModuleInfo.SizeOfImage;
-            pPrevModule = 0;
-            pSortedHead = pModuleNode;
-            do {
-              pCurModule = pModuleNode->pNext;
-              pModuleListHead = pSortedHead;
-              if (!pCurModule || pModuleNode->dwBaseAddress <= pCurModule->dwBaseAddress) {
-                break;
-              }
-
-              pModuleListHead = pCurModule;
-              if (pModuleNode != pSortedHead) {
-                pPrevModule->pNext = pCurModule;
-                pModuleListHead = pSortedHead;
-              }
-
-              pModuleNode->pNext = pCurModule->pNext;
-              pCurModule->pNext = pModuleNode;
-              pPrevModule = pCurModule;
-              pSortedHead = pModuleListHead;
-            } while (pModuleNode);
-
-            nModuleIdx++;
-            hProcessLocal2 = hProcessLocal;
-          } while (nModuleIdx < nModuleCount);
+      Src::LogManager::LOGMANAGER_TraceToModuleLog("", "\nEnumerate modules...");
+      for (int nModuleIdx = 0; nModuleIdx < nModuleCount; nModuleIdx++) {
+        if (!pGetModuleInformation(hProcess, ahModules[nModuleIdx], &sModuleInfo, sizeof(sModuleInfo))) {
+          Src::LogManager::LOGMANAGER_TraceToModuleLog("", "ERROR: PSAPI GetModuleInformation (%d)", GetLastError());
+          goto error;
         }
 
-        /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(hPsapi);
-        return pModuleListHead;
-      }
+        if (!pGetModuleFileNameExA(hProcess, ahModules[nModuleIdx], szModulePath, sizeof(szModulePath))) {
+          Src::LogManager::LOGMANAGER_TraceToModuleLog("", "ERROR: PSAPI GetModuleFileNameExA (%d)", GetLastError());
+          goto error;
+        }
 
-      Src::LogManager::LOGMANAGER_TraceToModuleLog("", "PSAPI EnumProcessModules returned invalid number of modules");
+        if (!pGetModuleBaseNameA(hProcess, ahModules[nModuleIdx], szModuleName, sizeof(szModuleName) - 1)) {
+          Src::LogManager::LOGMANAGER_TraceToModuleLog("", "ERROR: PSAPI GetModuleBaseNameA (%d)", GetLastError());
+          goto error;
+        }
+
+        D2FogModuleNodeStrc* pModuleNode = D2_NEW_AT(D2FogModuleNodeStrc, ".\\Src\\Exceptions.cpp", 0x2d3);
+        memset(pModuleNode, 0, sizeof(*pModuleNode));
+        strcpy(pModuleNode->szModulePath, szModulePath);
+        strcpy(pModuleNode->szModuleName, szModuleName);
+        pModuleNode->dwBaseAddress = (BYTE*)sModuleInfo.lpBaseOfDll;
+        pModuleNode->dwSize = sModuleInfo.SizeOfImage;
+        pModuleNode->pNext = pModuleListHead;
+        pModuleListHead = pModuleNode;
+        D2FogModuleNodeStrc* pPrevModule = 0;
+        for (D2FogModuleNodeStrc* pCurModule = pModuleNode; pCurModule; pCurModule = pPrevModule->pNext) {
+          D2FogModuleNodeStrc* pNextModule = pCurModule->pNext;
+          if (!pNextModule || pCurModule->dwBaseAddress <= pNextModule->dwBaseAddress) {
+            break;
+          }
+
+          if (pCurModule == pModuleListHead) {
+            pModuleListHead = pNextModule;
+          } else {
+            pPrevModule->pNext = pNextModule;
+          }
+
+          pCurModule->pNext = pNextModule->pNext;
+          pNextModule->pNext = pCurModule;
+          pPrevModule = pNextModule;
+        }
+      }
     }
 
-    error:
-    /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(hPsapi);
+    FreeLibrary(hPsapi);
+    return pModuleListHead;
+
+error:
+    FreeLibrary(hPsapi);
     FOG_FreeModuleList(pModuleListHead);
     return nullptr;
 }
@@ -1631,199 +1621,105 @@ static D2FogModuleNodeStrc * __stdcall EnumerateAndLogModules(HANDLE hProcess, u
     return pModuleListHead;
 }
 
-D2FogModuleNodeStrc * __fastcall FindModuleContainingAddress(uintptr_t nAddress, D2FogModuleNodeStrc * pModuleList) {
-    while (true) {
-      if (!pModuleList) {
-        return nullptr;
+static inline D2FogModuleNodeStrc* FindModuleContainingAddressInline(uintptr_t nAddress, D2FogModuleNodeStrc* pModuleList) {
+    for (D2FogModuleNodeStrc* pModule = pModuleList; pModule; pModule = pModule->pNext) {
+      if (nAddress >= (uintptr_t)pModule->dwBaseAddress && nAddress < (uintptr_t)(pModule->dwBaseAddress + pModule->dwSize)) {
+        return pModule;
       }
-      if (nAddress >= (uintptr_t)pModuleList->dwBaseAddress && nAddress < (uintptr_t)(pModuleList->dwBaseAddress + pModuleList->dwSize)) {
-        break;
-      }
-
-      pModuleList = pModuleList->pNext;
     }
 
-    return pModuleList;
+    return nullptr;
+}
+
+D2FogModuleNodeStrc * __fastcall FindModuleContainingAddress(uintptr_t nAddress, D2FogModuleNodeStrc * pModuleList) {
+    return FindModuleContainingAddressInline(nAddress, pModuleList);
 }
 
 #if defined(_WIN32)
 // Dumps stack memory with symbol annotations. Formats raw stack bytes as hex, identifies pointer values, and looks up module/symbol information for each dword.
 void __fastcall DumpAnnotatedStackMemory(HANDLE hSymHandle, CONTEXT * pContext, D2FogModuleNodeStrc * pModuleListHead) {
-    // Frame slots -656..-648 are ONE object: &nSymDisplacement is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint8_t* nSymDisplacement;
-      int nValidBytes;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    // Frame slots -632..-8 are ONE object: &nBytesRemaining is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame1_t {
-      DWORD nBytesRemaining;
-      union {
-        int pBytesToDump;
-        char* pszSymText;
-      };
-      uint32_t aSymInfo[4];
-      uint32_t nMaxNameLen;
-      char szSymbol[260];
-      uint8_t aEscapedString[80];
-      char szHexLine[256];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame1_t) == 624, "frame group __frame1_t must reproduce the Ghidra frame layout");
-    __frame1_t __frame1;
-    D2FogModuleNodeStrc* pDVar1;
-    char* pTmp;
-    uint8_t* pEscapedStr;
-    uint8_t byAscii;
-    int nTmp;
-    int nByteOffset;
-    uint8_t* pAsciiOut;
-    char chCur;
-    DWORD nBytesThisRow;
-    uint8_t* pStackPtr;
-    pStackPtr = (uint8_t*)D2_CONTEXT_FIELD(*pContext, Esp);
-    D2FogModuleNodeStrc* pModuleListIter;
-    pModuleListIter = pModuleListHead;
-    __frame1.aSymInfo[0] = 0x18;
-    __frame1.nMaxNameLen = 0x100;
-    HANDLE hSymProc;
-    hSymProc = hSymHandle;
+    D2ImagehlpSymbolBufStrc sSymbol;
+    uint8_t aEscapedString[80];
+    char szHexLine[256];
+    uint8_t* pStackPtr = (uint8_t*)D2_CONTEXT_FIELD(*pContext, Esp);
+    sSymbol.SizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
+    sSymbol.MaxNameLength = 0x100;
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "");
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "Annotated stack dump");
-    uintptr_t nEip;
-    nEip = D2_CONTEXT_FIELD(*pContext, Eip);
-    D2FogModuleNodeStrc* pEipModule;
-    pEipModule = FindModuleContainingAddress(nEip, pModuleListIter);
-    BOOL bBadPtr;
-    bBadPtr = (*pSymGetSymFromAddr)(hSymHandle, nEip, &__frame1.nBytesRemaining, __frame1.aSymInfo);
-    char* pBytesRemaining;
-    pBytesRemaining = __frame1.szSymbol;
-    if (!bBadPtr) {
-      pBytesRemaining = "unknown";
-    }
-    if (pEipModule) {
-      pTmp = pEipModule->szModuleName;
-    } else {
-      pTmp = "unknown";
+
+    {
+      DWORD_PTR nEipDisplacement;
+      uintptr_t nEip = D2_CONTEXT_FIELD(*pContext, Eip);
+      D2FogModuleNodeStrc* pEipModule = FindModuleContainingAddress(nEip, pModuleListHead);
+      char* szEipSymbol = pSymGetSymFromAddr(hSymHandle, nEip, &nEipDisplacement, &sSymbol) ? sSymbol.Name : "unknown";
+      char* szEipModule = pEipModule ? pEipModule->szModuleName : "unknown";
+      Src::LogManager::LogWithCategoryVarArgs("", "\n                     // EIP = 0x" FOG_ADDR_FMT " - %s - %s+%04X\n\n", nEip, szEipModule, szEipSymbol, nEipDisplacement);
     }
 
-    Src::LogManager::LogWithCategoryVarArgs("", "\n                     // EIP = 0x" FOG_ADDR_FMT " - %s - %s+%04X\n\n", nEip, pTmp, pBytesRemaining, __frame1.nBytesRemaining);
-    int nLinesEmitted;
-    nLinesEmitted = 0;
-    __frame1.nBytesRemaining = 0x1000;
-    do {
-      nBytesThisRow = __frame1.nBytesRemaining;
+    int nLinesEmitted = 0;
+    uint32_t nBytesRemaining = 0x1000;
+    while (nBytesRemaining > 0) {
       if (nLinesEmitted >= 400) {
         break;
       }
 
       Src::LogManager::LogWithCategoryVarArgs("", "              " FOG_ADDR_FMT ":", (uintptr_t)pStackPtr);
-      __frame1.pBytesToDump = nBytesThisRow;
-      if (nBytesThisRow >= 0x10) {
-        __frame1.pBytesToDump = 0x10;
-      }
-
-      /* UINT_PTR ucb for IsBadReadPtr */ nByteOffset = __frame1.pBytesToDump;
-      nTmp = 0;
-      /* void * lp for IsBadReadPtr */ __frame1.szHexLine[0] = '\0';
-      pEipModule = 0;
-      bBadPtr = IsBadReadPtr(pStackPtr, __frame1.pBytesToDump);
-      if (bBadPtr) {
-        Storm::Source::SSTR::SStrCopy(__frame1.szHexLine, "<unreadable>", 0x7fffffff);
+      int nRowBytes = nBytesRemaining < 16 ? nBytesRemaining : 16;
+      szHexLine[0] = '\0';
+      BOOL bPointsIntoModule = FALSE;
+      if (IsBadReadPtr(pStackPtr, nRowBytes)) {
+        Storm::Source::SSTR::SStrCopy(szHexLine, "<unreadable>", 0x7fffffff);
         break;
       }
-      if (nByteOffset > 0) {
-        do {
-          pBytesRemaining = __frame1.szHexLine;
-          pBytesRemaining = pBytesRemaining + strlen(pBytesRemaining) + 1;
-          Storm::Source::SSTR::SStrPrintf(__frame1.szHexLine + ((intptr_t)pBytesRemaining - (intptr_t)(__frame1.szHexLine + 1)), (uint32_t)(0x100 - ((intptr_t)pBytesRemaining - (intptr_t)(__frame1.szHexLine + 1))), " %02X%02X%02X%02X", (uint32_t)pStackPtr[nTmp], (uint32_t)pStackPtr[nTmp + 1], (uint32_t)pStackPtr[nTmp + 2], (uint32_t)pStackPtr[nTmp + 3]);
-          for (pDVar1 = pModuleListIter; pDVar1; pDVar1 = pDVar1->pNext) {
-            if (*(uint8_t**)(pStackPtr + nTmp) >= pDVar1->dwBaseAddress && *(uint8_t**)(pStackPtr + nTmp) < pDVar1->dwBaseAddress + pDVar1->dwSize) {
-              pEipModule = (D2FogModuleNodeStrc*)0x1;
-              nTmp += 4;
-              goto emit_line;
-            }
 
-            nByteOffset = __frame1.pBytesToDump;
-          }
-
-          nTmp += 4;
-        } while (nTmp < nByteOffset);
+      int nByteIdx;
+      for (nByteIdx = 0; nByteIdx < nRowBytes; nByteIdx += 4) {
+        int nLen = strlen(szHexLine);
+        Storm::Source::SSTR::SStrPrintf(&szHexLine[nLen], sizeof(szHexLine) - nLen, " %02X%02X%02X%02X", pStackPtr[nByteIdx], pStackPtr[nByteIdx + 1], pStackPtr[nByteIdx + 2], pStackPtr[nByteIdx + 3]);
+        if (FindModuleContainingAddressInline(*(uintptr_t*)&pStackPtr[nByteIdx], pModuleListHead)) {
+          bPointsIntoModule = TRUE;
+          nByteIdx += 4;
+          break;
+        }
       }
 
-      emit_line:
-      nByteOffset = ((uint32_t)((0x10 - nTmp) * 9) >> 2) + 2;
-      __frame0.nValidBytes = nTmp;
-      if (nByteOffset) {
-        do {
-          Storm::Source::SSTR::SStrPack(__frame1.szHexLine, " ", 0x100);
-          nByteOffset--;
-        } while (nByteOffset > 0);
+      int nDumpedBytes = nByteIdx;
+      for (int nPad = (uint32_t)((16 - nByteIdx) * 9) / 4 + 2; nPad > 0; nPad--) {
+        Storm::Source::SSTR::SStrPack(szHexLine, " ", sizeof(szHexLine));
       }
 
-      pBytesRemaining = __frame1.szHexLine;
-      pBytesRemaining = pBytesRemaining + strlen(pBytesRemaining) + 1;
-      __frame1.pBytesToDump = (int)((intptr_t)pBytesRemaining - (intptr_t)(__frame1.szHexLine + 1));
-      nByteOffset = 0;
-      if (nTmp > 0) {
-        pAsciiOut = (uint8_t*)(__frame1.szHexLine + __frame1.pBytesToDump);
-        do {
-          byAscii = pStackPtr[nByteOffset];
-          if ((byAscii & 0x7f) < 0x20) {
-            byAscii = 0x2e;
-          }
-
-          *pAsciiOut = byAscii;
-          nByteOffset++;
-          pAsciiOut++;
-        } while (nByteOffset < nTmp);
+      int nHexLen = strlen(szHexLine);
+      int nOut = nHexLen;
+      for (nByteIdx = 0; nByteIdx < nDumpedBytes; nByteIdx++) {
+        uint8_t byValue = pStackPtr[nByteIdx];
+        szHexLine[nOut++] = (byValue & 0x7f) < 0x20 ? '.' : byValue;
       }
+      szHexLine[nHexLen + nByteIdx] = '\0';
+      Src::LogManager::LogWithCategoryVarArgs("", "%s\n", szHexLine);
 
-      __frame1.szHexLine[__frame1.pBytesToDump + nByteOffset] = '\0';
-      Src::LogManager::LogWithCategoryVarArgs("", "%s\n", __frame1.szHexLine);
-      if (pEipModule) {
-        pAsciiOut = *(uint8_t**)(pStackPtr + (nTmp - 4));
-        pDVar1 = pModuleListIter;
-        while (true) {
-          if (!pDVar1) {
-            Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x3a5);
-            exit(-1);
-          }
-          if (pAsciiOut >= pDVar1->dwBaseAddress && pAsciiOut < pDVar1->dwBaseAddress + pDVar1->dwSize) {
-            break;
-          }
-
-          pDVar1 = pDVar1->pNext;
+      if (bPointsIntoModule) {
+        uintptr_t nValue = *(uintptr_t*)&pStackPtr[nDumpedBytes - 4];
+        D2FogModuleNodeStrc* pValueModule = FindModuleContainingAddressInline(nValue, pModuleListHead);
+        if (!pValueModule) {
+          Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x3a5);
+          exit(-1);
         }
 
-        bBadPtr = (*pSymGetSymFromAddr)(hSymProc, (DWORD_PTR)pAsciiOut, &__frame0.nSymDisplacement, __frame1.aSymInfo);
-        if (bBadPtr) {
-          __frame1.pszSymText = __frame1.szSymbol;
+        DWORD_PTR nValueDisplacement;
+        char* szValueSymbol = pSymGetSymFromAddr(hSymHandle, nValue, &nValueDisplacement, &sSymbol) ? sSymbol.Name : "unknown";
+        if (!_stricmp(szValueSymbol, "`string'") && !nValueDisplacement) {
+          Src::LogManager::LogWithCategoryVarArgs("", "\n                           // 0x" FOG_ADDR_FMT " - %s - %s='%s'\n\n", nValue, pValueModule->szModuleName, szValueSymbol, Src::String::FogString::SMemEscapeString(aEscapedString, (uint8_t*)nValue, sizeof(aEscapedString), 0));
         } else {
-          __frame1.pszSymText = s_unknown_006cd5fc;
-        }
-
-        nByteOffset = _stricmp(__frame1.pszSymText, "`string\'");
-        if (!nByteOffset && !__frame0.nSymDisplacement) {
-          pEscapedStr = Src::String::FogString::SMemEscapeString(__frame1.aEscapedString, pAsciiOut, 0x50, 0);
-          pBytesRemaining = "\n                           // 0x" FOG_ADDR_FMT " - %s - %s=\'%s\'\n\n";
-          Src::LogManager::LogWithCategoryVarArgs("", "\n                           // 0x" FOG_ADDR_FMT " - %s - %s=\'%s\'\n\n", (uintptr_t)pAsciiOut, pDVar1->szModuleName, __frame1.pszSymText, pEscapedStr);
-        } else {
-          pBytesRemaining = "\n                           // 0x" FOG_ADDR_FMT " - %s - %s+%04X\n\n";
-          pEscapedStr = __frame0.nSymDisplacement;
-          Src::LogManager::LogWithCategoryVarArgs("", "\n                           // 0x" FOG_ADDR_FMT " - %s - %s+%04X\n\n", (uintptr_t)pAsciiOut, pDVar1->szModuleName, __frame1.pszSymText, pEscapedStr);
+          Src::LogManager::LogWithCategoryVarArgs("", "\n                           // 0x" FOG_ADDR_FMT " - %s - %s+%04X\n\n", nValue, pValueModule->szModuleName, szValueSymbol, nValueDisplacement);
         }
 
         nLinesEmitted += 3;
-        nTmp = __frame0.nValidBytes;
       }
 
       nLinesEmitted++;
-      __frame1.nBytesRemaining -= nTmp;
-      pStackPtr += nTmp;
-    } while (__frame1.nBytesRemaining > 0);
+      nBytesRemaining -= nDumpedBytes;
+      pStackPtr += nDumpedBytes;
+    }
 }
 #endif
 
@@ -2053,438 +1949,277 @@ int __stdcall InitializeSymbolsWithRefcount() {
 #endif
 
 int __fastcall CleanupSymbolsWithRefcount(int32_t bForceCleanup) {
-    int bResult;
-    bResult = 0;
+    int bResult = 0;
     if (!bBetterStackCrawls) {
       return 0;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0075cfbc);
-    if (gnDbgSymInitRefcount) {
-      HANDLE hProcess;
-      while (!--gnDbgSymInitRefcount) {
-        hProcess = GetCurrentProcess();
-        (*pSymCleanup)(hProcess);
-        if (!bForceCleanup) {
-          goto unlock_and_return;
-        }
-        if (!gnDbgSymInitRefcount) {
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0075cfbc);
-          return 0;
-        }
+    EnterCriticalSection(&lpCriticalSection_0075cfbc);
+    do {
+      if (!gnDbgSymInitRefcount) {
+        break;
       }
 
-      bResult = 1;
-    }
+      if (--gnDbgSymInitRefcount) {
+        bResult = 1;
+        break;
+      }
 
-    unlock_and_return:
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0075cfbc);
+      pSymCleanup(GetCurrentProcess());
+      if (!bForceCleanup) {
+        break;
+      }
+    } while (gnDbgSymInitRefcount);
+
+    LeaveCriticalSection(&lpCriticalSection_0075cfbc);
     return bResult;
 }
 
 #if defined(_WIN32)
-BOOL __fastcall QuickStackWalkWithSymbols(char * szSearchPath, HANDLE hProcess, CONTEXT * pContext) {
-    // Static local variables (originally global data)
-    static uint32_t gnStackWalkInProgress; D2_STATIC_GUARD_BSS(gnStackWalkInProgress, "Fog::Debug::QuickStackWalkWithSymbols::gnStackWalkInProgress");
-
-    // Frame -1120..-956 is ONE object: a call writes 164 literal bytes starting at &stackFrame.
-    // Separate locals let the compiler reorder them, and the write would run off the frame.
-#if D2_ARCH_X86
-    struct __frame0_t {
-      DWORD stackFrame[2];
-      uint32_t nAddrPCMode;
-      uint8_t __pad12;
-      uint8_t __pad13;
-      uint8_t __pad14;
-      uint8_t __pad15;
-      uint8_t __pad16;
-      uint8_t __pad17;
-      uint8_t __pad18;
-      uint8_t __pad19;
-      uint8_t __pad20;
-      uint8_t __pad21;
-      uint8_t __pad22;
-      uint8_t __pad23;
-      DWORD nAddrStackOffset;
-      uint8_t __pad28;
-      uint8_t __pad29;
-      uint8_t __pad30;
-      uint8_t __pad31;
-      uint32_t nAddrStackMode;
-      DWORD nAddrFrameOffset;
-      uint8_t __pad40;
-      uint8_t __pad41;
-      uint8_t __pad42;
-      uint8_t __pad43;
-      uint32_t nAddrFrameMode;
-      uint8_t __pad48[116];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 164, "frame group __frame0_t must reproduce the Ghidra frame layout");
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-    // The same frame as STACKFRAME64 (0x108 bytes): AddrPC +0x00, AddrFrame +0x20, AddrStack +0x30.
-    struct __frame0_t {
-      DWORD64 stackFrame[1];
-      uint32_t __padSegment8;
-      uint32_t nAddrPCMode;
-      uint8_t __padAddrReturn[16];
-      DWORD64 nAddrStackOffset;
-      uint32_t __padSegment40;
-      uint32_t nAddrStackMode;
-      DWORD64 nAddrFrameOffset;
-      uint32_t __padSegment56;
-      uint32_t nAddrFrameMode;
-      uint8_t __padTail[0xc8];
-    };
-    static_assert(sizeof(__frame0_t) == sizeof(STACKFRAME), "frame group __frame0_t is the STACKFRAME64 StackWalk64 fills");
+#if !(defined(_WIN64) || defined(__LP64__))
+// dbghelp.h's IMAGEHLP_LINE: the 32-bit SymGetLineFromAddr record.
+struct IMAGEHLP_LINE {
+    /* 0x00 */ DWORD SizeOfStruct;
+    /* 0x04 */ void * Key;
+    /* 0x08 */ DWORD LineNumber;
+    /* 0x0C */ char * FileName;
+    /* 0x10 */ DWORD Address;
+};
+#else
+// 64-bit dbghelp has only SymGetLineFromAddr64, so the record is IMAGEHLP_LINE64.
+typedef IMAGEHLP_LINE64 IMAGEHLP_LINE;
 #endif
-    __frame0_t __frame0;
-    // Frame slots -948..-908 are ONE object: &nLineStructSize is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame1_t {
-      uint32_t nLineStructSize;
-      uint32_t pLineKey;
-      int bHasLineInfo;
-      char* pszFileName;
-      uint32_t nLineAddr;
-      uint32_t nLineCycleSample;
-      CONTEXT* pContextCopy;
-      int nSymLookupFails;
-      char* szLogCategory;
-      int nLineNumber;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame1_t) == 40, "frame group __frame1_t must reproduce the Ghidra frame layout");
-    __frame1_t __frame1;
-    // Frame slots -868..-8 are ONE object: &nSymOffset is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame2_t {
-      int nSymOffset;
-      uint32_t nFrameIdx;
-      IMAGEHLP_MODULE moduleInfo;
-      D2ImagehlpSymbolBufStrc sSymbol;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame2_t) == 860, "frame group __frame2_t must reproduce the Ghidra frame layout");
-    __frame2_t __frame2;
-    uint32_t nStrLen;
-    bool bCarry;
-    char* pszRelFileName;
-    char* pszSymName;
-    HANDLE hProcessCur;
-    __frame1.pContextCopy = pContext;
-    HANDLE hThread = hProcess;
-    __frame1.szLogCategory = szSearchPath;
+
+BOOL __fastcall QuickStackWalkWithSymbols(char * szLogPrefix, HANDLE hThread, CONTEXT * pContext) {
+    static uint32_t gnStackWalkInProgress; D2_STATIC_GUARD_BSS(gnStackWalkInProgress, "Fog::Debug::QuickStackWalkWithSymbols::gnStackWalkInProgress");
     if (gnStackWalkInProgress > 0) {
-      return 0;
+      return FALSE;
     }
 
-    gnStackWalkInProgress = 1;
-    uint32_t nCyclesAcc = 0;
-    uint32_t nCycleSample = 0;
-    int nWalkCyclesHi = 0;
-    ULONGLONG qwSymCycles = 0;
-    ULONGLONG qwModInfoCycles = 0;
-    ULONGLONG qwFmtCycles = 0;
-    __frame1.nLineCycleSample = 0;
+    gnStackWalkInProgress++;
+    // Cycle counts per phase: the stack walk, the symbol lookup, the module lookup and the setup.
+    int64_t aCycleTotals[4] = {0};
+    int64_t aCycleStart[4] = {0};
+    int64_t aCycleEnd[4] = {0};
     HANDLE hCurrentProcess = GetCurrentProcess();
-    int bOk = InitializeSymbolsWithRefcount();
-    if (!bOk) {
+    if (!InitializeSymbolsWithRefcount()) {
       gnStackWalkInProgress--;
-      return 0;
+      return FALSE;
     }
+    aCycleTotals[3] += aCycleEnd[3] - aCycleStart[3];
 
-    memset(__frame0.stackFrame, 0, sizeof(__frame0));
-    __frame0.nAddrFrameOffset = D2_CONTEXT_FIELD(*__frame1.pContextCopy, Esp);
-    __frame0.stackFrame[0] = D2_CONTEXT_FIELD(*__frame1.pContextCopy, Eip);
-    __frame0.nAddrStackOffset = D2_CONTEXT_FIELD(*__frame1.pContextCopy, Ebp);
-    __frame0.nAddrPCMode = 3;
-    __frame0.nAddrFrameMode = 3;
-    __frame0.nAddrStackMode = 3;
-    __frame2.sSymbol.SizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
-    __frame2.sSymbol.MaxNameLength = 0x100;
-    __frame1.nSymLookupFails = 0;
-    __frame2.nFrameIdx = 0;
-    do {
-      BOOL BVar1;
-      if (2 < __frame1.nSymLookupFails) {
+    STACKFRAME tStackFrame;
+    memset(&tStackFrame, 0, sizeof(tStackFrame));
+    tStackFrame.AddrPC.Offset = D2_CONTEXT_FIELD(*pContext, Eip);
+    tStackFrame.AddrPC.Mode = AddrModeFlat;
+    tStackFrame.AddrStack.Offset = D2_CONTEXT_FIELD(*pContext, Esp);
+    tStackFrame.AddrStack.Mode = AddrModeFlat;
+    tStackFrame.AddrFrame.Offset = D2_CONTEXT_FIELD(*pContext, Ebp);
+    tStackFrame.AddrFrame.Mode = AddrModeFlat;
+
+    D2ImagehlpSymbolBufStrc sSymbol;
+    sSymbol.SizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
+    sSymbol.MaxNameLength = 0x100;
+
+    DWORD aStackTrace[64];
+    int nSymLookupFails = 0;
+    int nFrameIdx;
+    for (nFrameIdx = 0; nFrameIdx < 16; nFrameIdx++) {
+      if (nSymLookupFails >= 3) {
         break;
       }
 
-      BVar1 = (*pStackWalk)(FOG_DBGHELP_MACHINE, hCurrentProcess, hThread, __frame0.stackFrame, __frame1.pContextCopy, nullptr, pSymFunctionTableAccess, pSymGetModuleBase, nullptr);
-      hProcessCur = hCurrentProcess;
-      if (!BVar1) {
-        bCarry = (uint32_t)((uint32_t)nCyclesAcc + (uint32_t)nCycleSample) < (uint32_t)nCyclesAcc;
-        nCyclesAcc += nCycleSample;
-        nWalkCyclesHi = nWalkCyclesHi + nCycleSample + (uint32_t)bCarry;
+      if (!pStackWalk(FOG_DBGHELP_MACHINE, hCurrentProcess, hThread, &tStackFrame, pContext, nullptr, pSymFunctionTableAccess, pSymGetModuleBase, nullptr)) {
+        aCycleTotals[0] += aCycleEnd[0] - aCycleStart[0];
         break;
       }
+      aCycleTotals[0] += aCycleEnd[0] - aCycleStart[0];
 
-      bCarry = (uint32_t)((uint32_t)nCyclesAcc + (uint32_t)nCycleSample) < (uint32_t)nCyclesAcc;
-      nCyclesAcc += nCycleSample;
-      nWalkCyclesHi = nWalkCyclesHi + nCycleSample + (uint32_t)bCarry;
-      if ((int)__frame2.nFrameIdx >= 1) {
-        __frame2.nSymOffset = 0;
-        __frame1.pLineKey = 0;
-        __frame1.bHasLineInfo = 0;
-        __frame1.pszFileName = 0;
-        __frame1.nLineAddr = 0;
-        __frame1.nLineStructSize = 0x14;
-        BVar1 = (*pSymGetSymFromAddr)(hCurrentProcess, __frame0.stackFrame[0], &__frame2.nSymOffset, &__frame2.sSymbol);
-        if (BVar1) {
-          pszSymName = __frame2.sSymbol.Name;
-          __frame1.nLineNumber = __frame2.nSymOffset;
-          BVar1 = GetSourceLineWithRetry(hProcessCur, __frame0.stackFrame[0], &__frame1.nLineNumber, &__frame1.nLineStructSize);
-          nCycleSample = __frame1.nLineCycleSample;
-          if (!BVar1) {
-            __frame1.bHasLineInfo = 0;
+      if (nFrameIdx >= 1) {
+        aStackTrace[nFrameIdx] = tStackFrame.AddrPC.Offset;
+        char* szSymbolName;
+        DWORD_PTR nSymDisplacement = 0;
+        IMAGEHLP_LINE tLine;
+        memset(&tLine, 0, sizeof(tLine));
+        tLine.SizeOfStruct = sizeof(tLine);
+        if (pSymGetSymFromAddr(hCurrentProcess, tStackFrame.AddrPC.Offset, &nSymDisplacement, &sSymbol)) {
+          szSymbolName = sSymbol.Name;
+          DWORD nLineDisplacement = (DWORD)nSymDisplacement;
+          if (!GetSourceLineWithRetry(hCurrentProcess, tStackFrame.AddrPC.Offset, &nLineDisplacement, &tLine)) {
+            tLine.LineNumber = 0;
           }
         } else {
-          __frame1.nSymLookupFails++;
-          pszSymName = "unknown";
+          nSymLookupFails++;
+          szSymbolName = "unknown";
         }
+        aCycleTotals[1] += aCycleEnd[1] - aCycleStart[1];
 
-        bCarry = (uint32_t)((uint32_t)qwSymCycles + (uint32_t)nCycleSample) < (uint32_t)qwSymCycles;
-        qwSymCycles = (ULONGLONG)((uint64_t)qwSymCycles & 0xffffffff00000000ull | (uint64_t)(uint32_t)((uint32_t)qwSymCycles + nCycleSample));
-        qwSymCycles = (ULONGLONG)((uint64_t)qwSymCycles & 0xffffffffull | (uint64_t)(uint32_t)((uint32_t)((uint64_t)qwSymCycles >> 32) + nCycleSample + (uint32_t)bCarry) << 32);
-        memset(&__frame2.moduleInfo, 0, sizeof(__frame2.moduleInfo));
-        __frame2.moduleInfo.SizeOfStruct = sizeof(__frame2.moduleInfo);
-        BVar1 = (*pSymGetModuleInfo)(hCurrentProcess, __frame0.stackFrame[0], &__frame2.moduleInfo);
-        if (!BVar1) {
+        IMAGEHLP_MODULE tModuleInfo;
+        memset(&tModuleInfo, 0, sizeof(tModuleInfo));
+        tModuleInfo.SizeOfStruct = sizeof(tModuleInfo);
+        if (!pSymGetModuleInfo(hCurrentProcess, tStackFrame.AddrPC.Offset, &tModuleInfo)) {
           GetLastError();
-          __frame2.moduleInfo.ModuleName[0] = '\0';
+          tModuleInfo.ModuleName[0] = '\0';
         }
+        aCycleTotals[2] += aCycleEnd[2] - aCycleStart[2];
 
-        bCarry = (uint32_t)((uint32_t)qwModInfoCycles + (uint32_t)nCycleSample) < (uint32_t)qwModInfoCycles;
-        qwModInfoCycles = (ULONGLONG)((uint64_t)qwModInfoCycles & 0xffffffff00000000ull | (uint64_t)(uint32_t)((uint32_t)qwModInfoCycles + nCycleSample));
-        qwModInfoCycles = (ULONGLONG)((uint64_t)qwModInfoCycles & 0xffffffffull | (uint64_t)(uint32_t)((uint32_t)((uint64_t)qwModInfoCycles >> 32) + nCycleSample + (uint32_t)bCarry) << 32);
-        if (__frame1.bHasLineInfo) {
-          pszRelFileName = Src::ErrorManager::StripPathPrefixToRelative(__frame1.pszFileName);
-          nStrLen = Storm::Source::SSTR::SStrLen(__frame2.moduleInfo.ModuleName);
-          __frame1.nLineNumber = 0x28 - nStrLen;
-          nStrLen = Storm::Source::SSTR::SStrLen(pszSymName);
-          bOk = __frame1.nLineNumber - nStrLen;
-          if (bOk < 1) {
-            bOk = 1;
+        if (tLine.LineNumber) {
+          char* szFileName = Src::ErrorManager::StripPathPrefixToRelative(tLine.FileName);
+          int nPad = 40 - Storm::Source::SSTR::SStrLen(tModuleInfo.ModuleName) - Storm::Source::SSTR::SStrLen(szSymbolName);
+          if (nPad < 1) {
+            nPad = 1;
           }
 
-          Src::LogManager::LOGMANAGER_TraceToModuleLog(__frame1.szLogCategory, "    %08X  %s!%s+%04X  %*s%s,%d", __frame0.stackFrame[0], __frame2.moduleInfo.ModuleName, pszSymName, __frame2.nSymOffset, bOk, " ", pszRelFileName);
+          Src::LogManager::LOGMANAGER_TraceToModuleLog(szLogPrefix, "    %08X  %s!%s+%04X  %*s%s,%d", tStackFrame.AddrPC.Offset, tModuleInfo.ModuleName, szSymbolName, nSymDisplacement, nPad, " ", szFileName, tLine.LineNumber);
         } else {
-          Src::LogManager::LOGMANAGER_TraceToModuleLog(__frame1.szLogCategory, "    %08X  %s!%s+%04X", __frame0.stackFrame[0], __frame2.moduleInfo.ModuleName, pszSymName);
+          Src::LogManager::LOGMANAGER_TraceToModuleLog(szLogPrefix, "    %08X  %s!%s+%04X", tStackFrame.AddrPC.Offset, tModuleInfo.ModuleName, szSymbolName, nSymDisplacement);
         }
       }
-
-      __frame2.nFrameIdx++;
-    } while ((int)__frame2.nFrameIdx < 0x10);
+    }
 
     CleanupSymbolsWithRefcount(0);
-    nCycleSample = __frame2.nFrameIdx;
-    uint32_t nCyclesLo = (uint32_t)qwModInfoCycles + (uint32_t)qwSymCycles + nCyclesAcc;
-    int64_t nAvgCycles = _alldiv(nCyclesLo + (uint32_t)qwFmtCycles, (uint32_t)((uint64_t)qwModInfoCycles >> 32) + (uint32_t)((uint64_t)qwSymCycles >> 32) + (uint32_t)((uint32_t)((uint32_t)qwModInfoCycles + (uint32_t)qwSymCycles) < (uint32_t)qwModInfoCycles) + nWalkCyclesHi + (uint32_t)((uint32_t)((uint32_t)((uint32_t)qwModInfoCycles + (uint32_t)qwSymCycles) + (uint32_t)nCyclesAcc) < (uint32_t)((uint32_t)qwModInfoCycles + (uint32_t)qwSymCycles)) + (uint32_t)((uint64_t)qwFmtCycles >> 32) + (uint32_t)((uint32_t)((uint32_t)nCyclesLo + (uint32_t)qwFmtCycles) < (uint32_t)nCyclesLo), __frame2.nFrameIdx, (int)__frame2.nFrameIdx >> 0x1f);
-    Src::LogManager::LOGMANAGER_TraceToModuleLog(__frame1.szLogCategory, "QuickStackWalk: %d entries, %I64d+%I64d+%I64d+%I64d cycles, %I64d avg", nCycleSample, nCyclesAcc, nWalkCyclesHi, (uint32_t)qwSymCycles, (uint32_t)((uint64_t)qwSymCycles >> 32), (uint32_t)qwModInfoCycles, (uint32_t)((uint64_t)qwModInfoCycles >> 32), (uint32_t)qwFmtCycles, (uint32_t)((uint64_t)qwFmtCycles >> 32), nAvgCycles);
+    Src::LogManager::LOGMANAGER_TraceToModuleLog(szLogPrefix, "QuickStackWalk: %d entries, %I64d+%I64d+%I64d+%I64d cycles, %I64d avg", nFrameIdx, aCycleTotals[0], aCycleTotals[1], aCycleTotals[2], aCycleTotals[3], (aCycleTotals[0] + aCycleTotals[1] + aCycleTotals[2] + aCycleTotals[3]) / nFrameIdx);
     gnStackWalkInProgress--;
-    return 1;
+    return TRUE;
 }
 #endif
 
 #if defined(_WIN32)
-void __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext) {
-    // Frame slots -5268..-5220 are ONE object: &dwLineStructSize is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint32_t dwLineStructSize;
-      uint32_t dwLineKey;
-      int nLineNumber;
-      char* pszFileName;
-      uint32_t dwLineAddr;
-      uint32_t pLineInfo;
-      CONTEXT* pContextLocal;
-      int32_t bNoStackDump;
-      int nFrameCount;
-      int nSymFailCount;
-      uint32_t nSymDisplacement;
-      char* pszSymbolName;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 48, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    FPO_DATA_WORD* pFVar1;
-    uint32_t nFpoRegCount;
-    char* pszSlash;
-    uint32_t nSymbolNameLen;
-    int iVar6;
-    STACKFRAME tStackFrame;
-    int nImplodeOutLen;
-    HANDLE hDupProcess;
-    uint32_t moduleInfo[7];
-    uint8_t szModuleName[544];
-    D2ImagehlpSymbolBufStrc sSymbol;
-    char szSearchPath[4096];
-    char szModulePath[260];
-    uint32_t dwFpoLocals;
-    WORD* pwFpoFlags;
-    uint16_t wFpoFlags;
-    __frame0.bNoStackDump = 0;
-    HANDLE dwHThreadLocal = hThread;
-    __frame0.pContextLocal = pContext;
-    Storm::Source::SReg::SRegLoadValue("Diablo II", "NoStackDump", 0, &__frame0.bNoStackDump);
-    if (__frame0.bNoStackDump) {
+BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext) {
+    int32_t bNoStackDump = 0;
+    Storm::Source::SReg::SRegLoadValue("Diablo II", "NoStackDump", 0, &bNoStackDump);
+    if (bNoStackDump) {
       Src::LogManager::LOGMANAGER_TraceToModuleLog("", "sShowStack: Stack dump turned off in registry");
-      return;
+      return FALSE;
     }
+
     if (!bBetterStackCrawls) {
       Src::LogManager::LOGMANAGER_TraceToModuleLog("", "sShowStack: imagehlp.dll not loaded");
-      return;
+      return FALSE;
     }
 
-    DWORD dwOptions = 2;
-    BOOL bWalkOk = 0;
-    DWORD dwSymOptions = 0;
-    HANDLE* lpTargetHandle = &hDupProcess;
-    /* LPHANDLE lpTargetHandle for DuplicateHandle */ hDupProcess = (HANDLE)0x0;
-    HANDLE hTargetProcessHandle = GetCurrentProcess();
-    HANDLE hSourceHandle = GetCurrentProcess();
-    HANDLE hSourceProcessHandle = GetCurrentProcess();
-    /* HANDLE hSourceProcessHandle for DuplicateHandle */ DuplicateHandle(hSourceProcessHandle, hSourceHandle, hTargetProcessHandle, lpTargetHandle, dwSymOptions, bWalkOk, dwOptions);
-    char* pszText = BuildSymbolSearchPath(szSearchPath);
-    bWalkOk = (*pSymInitialize)(hDupProcess, pszText, 0);
-    if (!bWalkOk) {
-      dwSymOptions = GetLastError();
-      Src::LogManager::LOGMANAGER_TraceToModuleLog("", "SymInitialize(): gle = %lu", dwSymOptions);
-      (*pSymCleanup)(hDupProcess);
-      /* HANDLE hObject for CloseHandle */ CloseHandle(hDupProcess);
-      return;
+    HANDLE hDupProcess = 0;
+    DuplicateHandle(GetCurrentProcess(), GetCurrentProcess(), GetCurrentProcess(), &hDupProcess, 0, FALSE, DUPLICATE_SAME_ACCESS);
+    char szSearchPath[4096];
+    if (!pSymInitialize(hDupProcess, BuildSymbolSearchPath(szSearchPath), FALSE)) {
+      Src::LogManager::LOGMANAGER_TraceToModuleLog("", "SymInitialize(): gle = %lu", GetLastError());
+      pSymCleanup(hDupProcess);
+      CloseHandle(hDupProcess);
+      return FALSE;
     }
 
-    dwSymOptions = (*pSymGetOptions)();
-    dwSymOptions |= 0x10;
-    (*pSymSetOptions)(dwSymOptions);
-    dwSymOptions = GetCurrentProcessId();
-    D2FogModuleNodeStrc* pModuleList = LoadSymbolsForAllModules(hDupProcess, dwSymOptions);
-    CONTEXT* pContextBase = __frame0.pContextLocal;
-    DumpAnnotatedStackMemory(hDupProcess, __frame0.pContextLocal, pModuleList);
+    pSymSetOptions(pSymGetOptions() | 0x10);
+    D2FogModuleNodeStrc* pModuleList = LoadSymbolsForAllModules(hDupProcess, GetCurrentProcessId());
+    DumpAnnotatedStackMemory(hDupProcess, pContext, pModuleList);
     FOG_FreeModuleList(pModuleList);
     Src::LogManager::ExitOrCrashCleanUpJmp();
+
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "");
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "Stack Crawl:");
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "Address  Frame    Module       Return    Stack");
+
+    STACKFRAME tStackFrame;
     memset(&tStackFrame, 0, sizeof(tStackFrame));
-    tStackFrame.AddrPC.Offset = D2_CONTEXT_FIELD(*pContextBase, Eip);
-    tStackFrame.AddrStack.Offset = D2_CONTEXT_FIELD(*pContextBase, Esp);
-    tStackFrame.AddrFrame.Offset = D2_CONTEXT_FIELD(*pContextBase, Ebp);
+    tStackFrame.AddrPC.Offset = D2_CONTEXT_FIELD(*pContext, Eip);
     tStackFrame.AddrPC.Mode = AddrModeFlat;
+    tStackFrame.AddrStack.Offset = D2_CONTEXT_FIELD(*pContext, Esp);
     tStackFrame.AddrStack.Mode = AddrModeFlat;
+    tStackFrame.AddrFrame.Offset = D2_CONTEXT_FIELD(*pContext, Ebp);
     tStackFrame.AddrFrame.Mode = AddrModeFlat;
+
+    D2ImagehlpSymbolBufStrc sSymbol;
     sSymbol.SizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
     sSymbol.MaxNameLength = 0x100;
-    __frame0.nSymFailCount = 0;
-    __frame0.nFrameCount = 0;
-    do {
-      iVar6 = __frame0.nFrameCount;
-      if (2 < __frame0.nSymFailCount) {
+
+    IMAGEHLP_MODULE tModuleInfo;
+    char szModulePath[MAX_PATH];
+    int nSymFailCount = 0;
+    int nFrameCount;
+    for (nFrameCount = 0; nFrameCount < 64; nFrameCount++) {
+      if (nSymFailCount >= 3) {
         break;
       }
 
-      bWalkOk = (*pStackWalk)(FOG_DBGHELP_MACHINE, hDupProcess, dwHThreadLocal, &tStackFrame, pContextBase, nullptr, pSymFunctionTableAccess, pSymGetModuleBase, nullptr);
-      if (!bWalkOk) {
-        dwSymOptions = GetLastError();
-        Src::LogManager::LOGMANAGER_TraceToModuleLog("", "Stack walk error: %d", dwSymOptions);
+      if (!pStackWalk(FOG_DBGHELP_MACHINE, hDupProcess, hThread, &tStackFrame, pContext, nullptr, pSymFunctionTableAccess, pSymGetModuleBase, nullptr)) {
+        Src::LogManager::LOGMANAGER_TraceToModuleLog("", "Stack walk error: %d", GetLastError());
         break;
       }
 
-      __frame0.dwLineStructSize = 0;
-      __frame0.dwLineKey = 0;
-      __frame0.nLineNumber = 0;
-      __frame0.pszFileName = 0;
-      __frame0.dwLineAddr = 0;
-      __frame0.nSymDisplacement = 0;
-      bWalkOk = (*pSymGetSymFromAddr)(hDupProcess, tStackFrame.AddrPC.Offset, &__frame0.nSymDisplacement, &sSymbol);
-      if (bWalkOk) {
-        __frame0.pszSymbolName = sSymbol.Name;
-        __frame0.pLineInfo = __frame0.nSymDisplacement;
-        __frame0.dwLineStructSize = 0x14;
-        bWalkOk = GetSourceLineWithRetry(hDupProcess, tStackFrame.AddrPC.Offset, &__frame0.pLineInfo, &__frame0.dwLineStructSize);
-        if (!bWalkOk) {
-          __frame0.nLineNumber = 0;
+      DWORD_PTR nSymDisplacement = 0;
+      IMAGEHLP_LINE tLine;
+      memset(&tLine, 0, sizeof(tLine));
+      char* szSymbolName;
+      if (pSymGetSymFromAddr(hDupProcess, tStackFrame.AddrPC.Offset, &nSymDisplacement, &sSymbol)) {
+        szSymbolName = sSymbol.Name;
+        DWORD nLineDisplacement = (DWORD)nSymDisplacement;
+        tLine.SizeOfStruct = sizeof(tLine);
+        if (!GetSourceLineWithRetry(hDupProcess, tStackFrame.AddrPC.Offset, &nLineDisplacement, &tLine)) {
+          tLine.LineNumber = 0;
         }
       } else {
-        __frame0.nSymFailCount++;
-        __frame0.pszSymbolName = "unknown";
+        nSymFailCount++;
+        szSymbolName = "unknown";
       }
 
-      GetLogicalAddress((void*)tStackFrame.AddrPC.Offset, szModulePath, &nImplodeOutLen, &__frame0.pLineInfo, 0x104);
-      pszText = strrchr(szModulePath, 0x5c);
-      if (pszText) {
-        pszText++;
-      } else {
-        pszText = szModulePath;
+      int nSectionIndex;
+      uint32_t nSectionOffset;
+      GetLogicalAddress((void*)tStackFrame.AddrPC.Offset, szModulePath, &nSectionIndex, &nSectionOffset, sizeof(szModulePath));
+      char* szModuleFile = strrchr(szModulePath, '\\');
+      Src::LogManager::LogWithCategory("", "%08x %08x %-12s ", tStackFrame.AddrPC.Offset, tStackFrame.AddrFrame.Offset, szModuleFile ? szModuleFile + 1 : szModulePath);
+
+      tModuleInfo.SizeOfStruct = sizeof(tModuleInfo);
+      if (pSymGetModuleInfo(hDupProcess, tStackFrame.AddrPC.Offset, &tModuleInfo)) {
+        Src::LogManager::LogWithCategoryVarArgs("", "%s!", tModuleInfo.ModuleName);
       }
 
-      Src::LogManager::LogWithCategory("", "%08x %08x %-12s ", tStackFrame.AddrPC.Offset, tStackFrame.AddrFrame.Offset, pszText);
-      moduleInfo[0] = 0x23c;
-      bWalkOk = (*pSymGetModuleInfo)(hDupProcess, tStackFrame.AddrPC.Offset, moduleInfo);
-      if (bWalkOk) {
-        Src::LogManager::LogWithCategoryVarArgs("", "%s!", szModuleName);
-      }
-
-      Src::LogManager::LogWithCategoryVarArgs("", "%s+%04X ", __frame0.pszSymbolName, __frame0.nSymDisplacement);
-      if ((uint8_t)sSymbol.Flags & 3) {
+      Src::LogManager::LogWithCategoryVarArgs("", "%s+%04X ", szSymbolName, nSymDisplacement);
+      if (sSymbol.Flags & 3) {
         Src::LogManager::LogWithCategoryVarArgs("", "[omap] ");
       }
 
-      pFVar1 = tStackFrame.FuncTableEntry;
       if (FOG_DBGHELP_FPO && tStackFrame.FuncTableEntry) {
-        wFpoFlags = tStackFrame.FuncTableEntry->wAttributes;
-        pwFpoFlags = &tStackFrame.FuncTableEntry->wAttributes;
-        if (wFpoFlags >> 0xe) {
-          if (wFpoFlags >> 0xe != 3) {
-            Src::LogManager::LogWithCategoryVarArgs("", "(UNKNOWN FPO TYPE)");
-          } else {
-            dwFpoLocals = tStackFrame.FuncTableEntry->cdwLocals;
-            nFpoRegCount = (uint32_t)(wFpoFlags >> 8);
-            wFpoFlags = tStackFrame.FuncTableEntry->cdwParams;
-            pszText = "(FPO: Non-FPO [%d, %d, %d])";
-            Src::LogManager::LogWithCategoryVarArgs("", pszText, (uint32_t)wFpoFlags, dwFpoLocals, nFpoRegCount & 7);
-          }
-        } else {
-          if (wFpoFlags & 0x800) {
+        FPO_DATA_WORD* pFpo = tStackFrame.FuncTableEntry;
+        switch (pFpo->cbFrame) {
+        case FRAME_FPO:
+          if (pFpo->fHasSEH) {
             Src::LogManager::LogWithCategoryVarArgs("", "(FPO: [SEH])");
           } else {
             Src::LogManager::LogWithCategoryVarArgs("", " (FPO:");
-            if (*pwFpoFlags & 0x1000) {
+            if (pFpo->fUseBP) {
               Src::LogManager::LogWithCategoryVarArgs("", " [EBP 0x%08x]", tStackFrame.Reserved[0]);
             }
 
-            nFpoRegCount = (uint32_t)*(uint8_t*)((intptr_t)&pFVar1->wAttributes + 1);
-            dwFpoLocals = pFVar1->cdwLocals;
-            wFpoFlags = pFVar1->cdwParams;
-            pszText = " [%d, %d, %d])";
-            Src::LogManager::LogWithCategoryVarArgs("", pszText, (uint32_t)wFpoFlags, dwFpoLocals, nFpoRegCount & 7);
+            Src::LogManager::LogWithCategoryVarArgs("", " [%d, %d, %d])", pFpo->cdwParams, pFpo->cdwLocals, pFpo->cbRegs);
           }
+          break;
+        case FRAME_NONFPO:
+          Src::LogManager::LogWithCategoryVarArgs("", "(FPO: Non-FPO [%d, %d, %d])", pFpo->cdwParams, pFpo->cdwLocals, pFpo->cbRegs);
+          break;
+        default:
+          Src::LogManager::LogWithCategoryVarArgs("", "(UNKNOWN FPO TYPE)");
+          break;
         }
       }
-      if (__frame0.nLineNumber) {
-        pszSlash = strrchr(__frame0.pszFileName, 0x5c);
-        pszText = __frame0.pszFileName;
-        if (pszSlash) {
-          pszText = pszSlash + 1;
+
+      if (tLine.LineNumber) {
+        char* szFileName = strrchr(tLine.FileName, '\\');
+        szFileName = szFileName ? szFileName + 1 : tLine.FileName;
+        int nPad = 24 - Storm::Source::SSTR::SStrLen(szSymbolName);
+        if (nPad < 1) {
+          nPad = 1;
         }
 
-        nSymbolNameLen = Storm::Source::SSTR::SStrLen(__frame0.pszSymbolName);
-        iVar6 = 0x18 - nSymbolNameLen;
-        if (iVar6 < 1) {
-          iVar6 = 1;
-        }
-
-        Src::LogManager::LogWithCategoryVarArgs("", "%*s %s, %d", iVar6, " ", pszText, __frame0.nLineNumber);
+        Src::LogManager::LogWithCategoryVarArgs("", "%*s %s, %d", nPad, " ", szFileName, tLine.LineNumber);
       }
 
       Src::LogManager::LogWithCategoryVarArgs("", "\n");
-      iVar6 = __frame0.nFrameCount + 1;
-      pContextBase = __frame0.pContextLocal;
-      __frame0.nFrameCount = iVar6;
-    } while (iVar6 < 0x40);
+    }
 
-    Src::LogManager::LOGMANAGER_TraceToModuleLog("", "%d frames dumped", iVar6);
+    Src::LogManager::LOGMANAGER_TraceToModuleLog("", "%d frames dumped", nFrameCount);
     Src::LogManager::ExitOrCrashCleanUpJmp();
-    (*pSymCleanup)(hDupProcess);
-    /* HANDLE hObject for CloseHandle */ CloseHandle(hDupProcess);
+    pSymCleanup(hDupProcess);
+    CloseHandle(hDupProcess);
+    return TRUE;
 }
 #endif
 
@@ -2508,93 +2243,91 @@ void __fastcall WriteCrashDump(uint32_t dwHeader0, uint32_t dwHeader1, uint32_t 
 #endif
 
 #if defined(_WIN32)
+// One merged crash-dump record in the caller's buffer: how often it occurred, its header, its dwords.
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2CrashDumpEntryStrc {
+    /* 0x00 */ uint16_t nHits;
+    /* 0x02 */ uint32_t dwHeader0;
+    /* 0x06 */ uint32_t dwHeader1;
+    /* 0x0A */ uint32_t dwRecordType;
+    /* 0x0E */ uint8_t nDwordCount;
+    /* 0x0F */ uint32_t aData[8];
+}; __pragma(pack(pop))
+D2_PACKED_END
+
 // @sourcefile .\Src\Exceptions.cpp
 BOOL __fastcall LoadPreviousCrashDump(uint8_t * pOutBuffer, int * pnBufferSize) {
-    int nResult;
-    uint32_t nFileSize;
-    D2CrashDumpRecordStrc* pRecordCur;
-    short int* pOutEntry;
-    uint8_t recDataScratch[32];
-    D2CrashDumpRecordStrc* pRecordEnd;
-    uint8_t* pOutLimit;
-    uint32_t recHeader1;
-    uint32_t recHeader0;
-    uint32_t recHeader2;
-    int nMatchIndex;
-    int nUniqueCount;
-    char szDumpPath[260];
-    int* pnBufferSizeLocal = pnBufferSize;
-    uint8_t* pOutBufferLocal = pOutBuffer;
-    Src::LogManager::FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder(szDumpPath, 0x104);
-    Storm::Source::SSTR::SStrPack(szDumpPath, "Crashdump", 0x104);
-    DWORD dwFileAttrs = GetFileAttributesA(szDumpPath);
-    if (dwFileAttrs == -1) {
+    char szDumpPath[MAX_PATH];
+    uint32_t aRecordData[8];
+    Src::LogManager::FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder(szDumpPath, sizeof(szDumpPath));
+    Storm::Source::SSTR::SStrPack(szDumpPath, "Crashdump", sizeof(szDumpPath));
+    if (GetFileAttributesA(szDumpPath) == INVALID_FILE_ATTRIBUTES) {
       return 0;
     }
 
-    int nRecDwordCount = *pnBufferSize;
+    int nBufferSize = *pnBufferSize;
     FILE* pFile = fopen(szDumpPath, "rb");
-    if (pFile) {
-      nResult = fseek(pFile, 0, 2);
-      if (!nResult) {
-        nFileSize = ftell(pFile);
-        fseek(pFile, 0, 0);
-        pRecordCur = (D2CrashDumpRecordStrc*)D2_ALLOC_AT(nFileSize, ".\\Src\\Exceptions.cpp", 0x75b);
-        fread(pRecordCur, 1, nFileSize, pFile);
-        fclose(pFile);
-        /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(szDumpPath);
-        pRecordEnd = (D2CrashDumpRecordStrc*)((char*)pRecordCur->aData + (nFileSize - 0x10));
-        *pnBufferSizeLocal = 1;
-        nUniqueCount = 0;
-        if (pRecordCur < pRecordEnd) {
-          pOutLimit = pOutBufferLocal + nRecDwordCount;
-          do {
-            recHeader0 = pRecordCur->dwHeader0;
-            recHeader1 = pRecordCur->dwHeader1;
-            recHeader2 = pRecordCur->dwRecordType;
-            nResult = pRecordCur->nDwordCount;
-            nFileSize = nResult * 4;
-            nRecDwordCount = nResult;
-            Storm::Source::SMem::SMemCopy(recDataScratch, pRecordCur->aData, nFileSize);
-            pRecordCur = (D2CrashDumpRecordStrc*)(pRecordCur->aData + nResult);
-            pOutEntry = (short int*)(pOutBufferLocal + 1);
-            for (nMatchIndex = 0; nMatchIndex < nUniqueCount; nMatchIndex++) {
-              if (*(uint32_t*)(pOutEntry + 1) == recHeader0 && *(uint32_t*)(pOutEntry + 3) == recHeader1 && *(uint32_t*)(pOutEntry + 5) == recHeader2 && (char)pOutEntry[7] == (char)nRecDwordCount) {
-                nResult = Storm::Source::SMem::SMemCmp((uint8_t*)((char*)pOutEntry + 0xf), recDataScratch, nFileSize);
-                if (!nResult) {
-                  (*pOutEntry)++;
-                  break;
-                }
-              }
-
-              pOutEntry = (short int*)((char*)pOutEntry + (nFileSize + 0xf));
-            }
-
-            if (nMatchIndex == nUniqueCount) {
-              if ((uint8_t*)((char*)pOutEntry + 0x2fU) >= pOutLimit) {
-                break;
-              }
-
-              *(uint32_t*)(pOutEntry + 1) = recHeader0;
-              *(uint32_t*)(pOutEntry + 3) = recHeader1;
-              *pOutEntry = 1;
-              *(uint32_t*)(pOutEntry + 5) = recHeader2;
-              *(char*)(pOutEntry + 7) = (char)nRecDwordCount;
-              Storm::Source::SMem::SMemCopy((void*)((char*)pOutEntry + 0xf), recDataScratch, nFileSize);
-              nUniqueCount++;
-              *pnBufferSizeLocal += nFileSize + 0xf;
-            }
-          } while (pRecordCur < pRecordEnd);
-        }
-
-        *pOutBufferLocal = (uint8_t)nUniqueCount;
-        return 1;
-      }
-
-      fclose(pFile);
+    if (!pFile) {
+      return 0;
     }
 
-    return 0;
+    if (fseek(pFile, 0, SEEK_END)) {
+      fclose(pFile);
+      return 0;
+    }
+
+    int nFileSize = ftell(pFile);
+    fseek(pFile, 0, SEEK_SET);
+    uint8_t* pFileData = (uint8_t*)D2_ALLOC_AT(nFileSize, ".\\Src\\Exceptions.cpp", 0x75b);
+    fread(pFileData, 1, nFileSize, pFile);
+    fclose(pFile);
+    DeleteFileA(szDumpPath);
+
+    *pnBufferSize = 1;
+    int nUniqueCount = 0;
+    uint32_t* pRecordEnd = (uint32_t*)(pFileData + nFileSize);
+    uint32_t* pRecord = (uint32_t*)pFileData;
+    if (pRecord < pRecordEnd) {
+      uint8_t* pOutLimit = pOutBuffer + nBufferSize;
+      do {
+        uint32_t dwHeader0 = *pRecord++;
+        uint32_t dwHeader1 = *pRecord++;
+        uint32_t dwRecordType = *pRecord++;
+        int nDwordCount = *pRecord++;
+        uint32_t nDataSize = nDwordCount * sizeof(uint32_t);
+        Storm::Source::SMem::SMemCopy(aRecordData, pRecord, nDataSize);
+        pRecord = (uint32_t*)((uint8_t*)pRecord + nDataSize);
+
+        D2CrashDumpEntryStrc* pEntry = (D2CrashDumpEntryStrc*)(pOutBuffer + 1);
+        int nEntryIdx;
+        for (nEntryIdx = 0; nEntryIdx < nUniqueCount; nEntryIdx++) {
+          if (pEntry->dwHeader0 == dwHeader0 && pEntry->dwHeader1 == dwHeader1 && pEntry->dwRecordType == dwRecordType
+              && pEntry->nDwordCount == (uint8_t)nDwordCount && !Storm::Source::SMem::SMemCmp((uint8_t*)pEntry->aData, (uint8_t*)aRecordData, nDataSize)) {
+            pEntry->nHits++;
+            break;
+          }
+
+          pEntry = (D2CrashDumpEntryStrc*)((uint8_t*)pEntry + nDataSize + offsetof(D2CrashDumpEntryStrc, aData));
+        }
+
+        if (nEntryIdx == nUniqueCount) {
+          if ((uint8_t*)(pEntry + 1) >= pOutLimit) {
+            break;
+          }
+
+          pEntry->nHits = 1;
+          pEntry->dwHeader0 = dwHeader0;
+          pEntry->dwHeader1 = dwHeader1;
+          pEntry->dwRecordType = dwRecordType;
+          pEntry->nDwordCount = (uint8_t)nDwordCount;
+          Storm::Source::SMem::SMemCopy(pEntry->aData, aRecordData, nDataSize);
+          nUniqueCount++;
+          *pnBufferSize += nDataSize + offsetof(D2CrashDumpEntryStrc, aData);
+        }
+      } while (pRecord < pRecordEnd);
+    }
+
+    *pOutBuffer = (uint8_t)nUniqueCount;
+    return 1;
 }
 #endif
 
