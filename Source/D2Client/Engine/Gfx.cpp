@@ -1658,90 +1658,70 @@ static void __stdcall GFX_BuildMonsterCofPath(uint32_t nModeId, LPSTR szOutputPa
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szOutputPath, "%s\\%s\\COF\\%s%s%s.COF", "DATA\\GLOBAL\\MONSTERS", szMonCode, szMonCode, szAnimToken, szCompToken);
 }
 
-static void __stdcall GFX_PrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt, uint32_t nModeId, int32_t bSync, short * pComponentTable) {
-    int32_t bParamsValid1;
-    int32_t bSpriteLoaded;
-    uint32_t nComponentRow;
-    char szCofPath[MAX_PATH] = "";
-    D2GfxDataStrc sGfxData2;
-    D2GfxDataStrc sGfxData;
-    int nLayerIndex;
-    int32_t nComponentCode;
-    uint8_t byComponent;
-    uint8_t* pLayerData;
-    GFX_BuildMonsterCofPath(nModeId, szCofPath, &nComponentCode, (int)*pComponentTable);
+static void __stdcall GFX_PrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt, uint32_t nModeId, int32_t bSync, D2MonCofComponentTableStrc * pComponentTable) {
+    char szCofPath[MAX_PATH] = { 0 };
+    int nComponentCode;
+    GFX_BuildMonsterCofPath(nModeId, szCofPath, &nComponentCode, pComponentTable->nClassId);
     D2CofTextureCacheEntryStrc* pCofFile = (D2CofTextureCacheEntryStrc*)GFX_FindTextureInCache(&gMonsterCofCache, szCofPath);
-    if (!pCofFile && (pCofFile = (D2CofTextureCacheEntryStrc*)GFX_LoadCofFile(&gMonsterCofCache, szCofPath) , !pCofFile)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec3);
-      exit(-1);
-    } else {
-      uint8_t* pLayerCount;
-      pLayerData = pCofFile->pFileData;
-      if (!pLayerData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec9);
+    if (!pCofFile) {
+      pCofFile = (D2CofTextureCacheEntryStrc*)GFX_LoadCofFile(&gMonsterCofCache, szCofPath);
+      if (!pCofFile) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec3);
         exit(-1);
+      }
+    }
+
+    uint8_t* pCofData = pCofFile->pFileData;
+    if (!pCofData) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec9);
+      exit(-1);
+    }
+
+    uint8_t* pLayerCount = (uint8_t*)GfxUtil::GFXUTIL_Identity(pCofData);
+    if (!pLayerCount) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xecb);
+      exit(-1);
+    }
+
+    uint8_t* pLayerData = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, 0, 0);
+    if (!pLayerData) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xed0);
+      exit(-1);
+    }
+
+    for (int nLayerIndex = 0; nLayerIndex < *pLayerCount; ++nLayerIndex) {
+      const int nComponent = pLayerData[nLayerIndex];
+      if (nComponent >= 0x10) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xed7);
+        exit(-1);
+      }
+
+      if (pComponentTable->nRows) {
+        for (uint32_t nComponentRow = 0; nComponentRow < pComponentTable->nRows; ++nComponentRow) {
+          D2GfxDataStrc sGfxData;
+          memset(&sGfxData, 0, sizeof(sGfxData));
+          if (GfxUtil::GFXUTIL_InitAndBuildMonsterCofParams(&sGfxData, 0, 0, nComponent, nModeId, nComponentCode, pCofFile, &pComponentTable->nClassId, pMonStatsTxt, nComponentRow)) {
+            if (bSync) {
+              if (!D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 1, 1)) {
+                sGfxData.pDC6 = nullptr;
+                D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync(&sGfxData);
+              }
+            } else {
+              D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 0);
+            }
+          }
+        }
       } else {
-        pLayerCount = (uint8_t*)GfxUtil::GFXUTIL_Identity(pLayerData);
-        if (!pLayerCount) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xecb);
-          exit(-1);
-        } else {
-          pLayerData = GfxUtil::GFXUTIL_GetCofLayerData(pLayerData, 0, 0);
-          if (!pLayerData) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xed0);
-            exit(-1);
+        D2GfxDataStrc sGfxData;
+        memset(&sGfxData, 0, sizeof(sGfxData));
+        if (GfxUtil::GFXUTIL_InitAndBuildMonsterCofParams(&sGfxData, 0, 0, nComponent, nModeId, nComponentCode, pCofFile, &pComponentTable->nClassId, pMonStatsTxt, 0)) {
+          if (bSync) {
+            if (!D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 1, 1)) {
+              sGfxData.pDC6 = nullptr;
+              D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync(&sGfxData);
+            }
           } else {
-            nLayerIndex = 0;
-            if (*pLayerCount <= 0) {
-              return;
-            }
-
-            while ((byComponent = pLayerData[nLayerIndex]) < 0x10) {
-              if (((D2MonCofComponentTableStrc*)pComponentTable)->nRows != '\0') {
-                nComponentRow = 0;
-                if ((uint8_t)((D2MonCofComponentTableStrc*)pComponentTable)->nRows > '\0') {
-                  do {
-                    memset(&sGfxData, 0, sizeof(sGfxData));
-                    bParamsValid1 = GfxUtil::GFXUTIL_InitAndBuildMonsterCofParams(&sGfxData, 0, 0, byComponent, nModeId, nComponentCode, pCofFile, pComponentTable, pMonStatsTxt, nComponentRow);
-                    if (bParamsValid1) {
-                      if (bSync) {
-                        bSpriteLoaded = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 1, 1);
-                        if (!bSpriteLoaded) {
-                          sGfxData.pDC6 = nullptr;
-                          D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync(&sGfxData);
-                        }
-                      } else {
-                        D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 0);
-                      }
-                    }
-
-                    nComponentRow++;
-                  } while (nComponentRow < ((D2MonCofComponentTableStrc*)pComponentTable)->nRows);
-                }
-              } else {
-                memset(&sGfxData2, 0, sizeof(sGfxData2));
-                bParamsValid1 = GfxUtil::GFXUTIL_InitAndBuildMonsterCofParams(&sGfxData2, 0, 0, byComponent, nModeId, nComponentCode, pCofFile, pComponentTable, pMonStatsTxt, 0);
-                if (bParamsValid1) {
-                  if (bSync) {
-                    bSpriteLoaded = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData2, 1, 1);
-                    if (!bSpriteLoaded) {
-                      sGfxData2.pDC6 = nullptr;
-                      D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync(&sGfxData2);
-                    }
-                  } else {
-                    D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData2, 0, 0);
-                  }
-                }
-              }
-
-              nLayerIndex++;
-              if (nLayerIndex >= (int)(uint32_t)*pLayerCount) {
-                return;
-              }
-            }
-
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xed7);
-            exit(-1);
+            D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 0);
           }
         }
       }
@@ -1765,10 +1745,10 @@ void __fastcall GFX_PrecacheMonsterAllModes(int32_t nMonsterClassId, int32_t nFl
     for (int nModeIdx = 0; nModeIdx < gnMonsterModePrecacheCount; ++nModeIdx) {
       const int nModeId = gaMonsterModePrecacheEntries[nModeIdx];
       if (pMonStatsEx->mDT[nModeId >> 3] & Fog::BitBuffer::gadwBitMasks[nModeId & 7]) {
-        short int aCofBuffer[26];
-        memset(aCofBuffer, 0, sizeof(aCofBuffer));
-        aCofBuffer[0] = (short int)nMonsterClassId;
-        GFX_PrecacheMonsterCofSprites(pMonStats, nModeId, nFlags, aCofBuffer);
+        D2MonCofComponentTableStrc sComponentTable;
+        memset(&sComponentTable, 0, sizeof(sComponentTable));
+        sComponentTable.nClassId = nMonsterClassId;
+        GFX_PrecacheMonsterCofSprites(pMonStats, nModeId, nFlags, &sComponentTable);
       }
     }
 }
