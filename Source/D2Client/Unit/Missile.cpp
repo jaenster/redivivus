@@ -3659,40 +3659,21 @@ int32_t __fastcall MISSILE_CltHitFn50_CatapultMeteorBall(D2UnitStrc * pUnit, D2U
 // Client hit handler for missile 052 (flying rock / boulder type). On impact with a large monster (MonStats2 large flag), spawns CltHitSubMissile1 via CastAttack at impact position, then calls MISSILE_CreateFlyingRockDebris using HitPar1/2/SubMissile2/3. Returns 0 immediately if target is not a large monster.
 // 1.14d mac: 00111198
 int32_t __fastcall MISSILE_CltHitFn52_MoltenBoulder(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    int32_t nLevel;
-    eD2Skills eSkill;
-    int32_t nPosY;
-    int32_t nPosX;
-    D2UnitStrc* pOwner;
-    short int nSubMissile;
-    int nClassId;
-    D2MissilesTxt* pMissileTxt = pUnit && (nClassId = pUnit->nClassId) >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
+    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(D2Common::Units::GetClassIdInline(pUnit));
     if (!pMissileTxt) {
       return 1;
     }
-    if (pTarget) {
-      BOOL bIsLarge;
-      if (pTarget->eUnitType != UNIT_MONSTER) {
-        return 0;
+
+    if (!pTarget || pTarget->eUnitType == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pTarget->nClassId, TXTMonStats2Field0x04DWORD_ns::large)) {
+      if (pMissileTxt->CltHitSubMissile1 >= 0) {
+        CastAttack(CUnit::MISSILE_GetOwnerUnit(pUnit), pMissileTxt->CltHitSubMissile1, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
       }
 
-      bIsLarge = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pTarget->nClassId, TXTMonStats2Field0x04DWORD_ns::large);
-      if (!bIsLarge) {
-        return 0;
-      }
-    }
-    if (pMissileTxt->CltHitSubMissile1 >= 0) {
-      nLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-      nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      nSubMissile = pMissileTxt->CltHitSubMissile1;
-      pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
-      CastAttack(pOwner, (int)nSubMissile, nPosX, nPosY, eSkill, nLevel);
+      MISSILE_CreateFlyingRockDebris(pUnit, pMissileTxt->cHitPar1, pMissileTxt->cHitPar2, pMissileTxt->CltHitSubMissile2, pMissileTxt->CltHitSubMissile3);
+      return 1;
     }
 
-    MISSILE_CreateFlyingRockDebris(pUnit, pMissileTxt->cHitPar1, pMissileTxt->cHitPar2, (int)pMissileTxt->CltHitSubMissile2, (int)pMissileTxt->CltHitSubMissile3);
-    return 1;
+    return 0;
 }
 
 // Client hit handler for missile 053. Spawns CltHitSubMissile1 as a bouncing projectile at the missile's impact position; sets bounce params (HitPar1/2), initialises projectile rotation (HitPar3), and clears its lifetime flag. Uses MakeMissile with the full D2SkillArgStrc including SP1 target coords for direction.
@@ -5644,57 +5625,27 @@ void __fastcall MISSILE_CltDoFn09_MeteorCenter(D2UnitStrc * pUnit) {
 // Client per-frame handler for trail-spawning missiles (010). Selects a random sub-missile ID from the CltSubMissile1–2 range, computes trail step count and delay from the skill level and CltParam2/3, then spawns a periodic trail missile via MISSILE_CreatePeriodicTrail and sets up its falling Z position. Removes client-side if missile TXT is invalid.
 // 1.14d mac: 0010918c
 void __fastcall MISSILE_CltDoFn10_MonBlizzCenter(D2UnitStrc * pUnit) {
-    uint32_t nRandOffset;
-    int32_t nDelay;
-    D2UnitStrc* pTrailMissile;
-    int nClassId;
-    int nStepCount;
-    eMissilesId eSubMissile;
-    D2MissilesTxt* pMissileTxt;
-    pMissileTxt = 0;
-    if (pUnit) {
-      nClassId = pUnit->nClassId;
-      pMissileTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
-    }
-    if (!pMissileTxt) {
-      MISSILE_RemoveClientSide(pUnit);
-      return;
-    }
-    if (pMissileTxt->CltSubMissile1 < 0) {
+    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(D2Common::Units::GetClassIdInline(pUnit));
+    if (!pMissileTxt || pMissileTxt->CltSubMissile1 < 0) {
       MISSILE_RemoveClientSide(pUnit);
       return;
     }
 
-    eSubMissile = (eMissilesId)pMissileTxt->CltSubMissile1;
-    if ((int)eSubMissile < (int)pMissileTxt->CltSubMissile2) {
-      nRandOffset = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, (int)pMissileTxt->CltSubMissile2 - eSubMissile + 1);
-      eSubMissile += nRandOffset;
+    int32_t nSubMissile = pMissileTxt->CltSubMissile1;
+    if (nSubMissile < pMissileTxt->CltSubMissile2) {
+      nSubMissile += D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, pMissileTxt->CltSubMissile2 - nSubMissile + 1);
     }
 
-    nDelay = D2Common::Units::Missile::GetLevel(pUnit);
-    nClassId = pMissileTxt->CltParam3;
-    if (nClassId < 1) {
-      nClassId = 1;
-    }
-
-    nClassId = nDelay / nClassId;
-    nStepCount = 2;
-    if (nClassId >= 2) {
-      nStepCount = nClassId;
-    }
-
-    nDelay = pMissileTxt->CltParam2 - nClassId;
-    if (nDelay < 3) {
-      nDelay = 3;
-    }
-
-    pTrailMissile = MISSILE_CreatePeriodicTrail(pUnit, pMissileTxt->CltParam1 + nStepCount, nDelay, eSubMissile);
+    int32_t nLevel = D2Common::Units::Missile::GetLevel(pUnit);
+    nLevel /= pMissileTxt->CltParam3 < 1 ? 1 : pMissileTxt->CltParam3;
+    int32_t nCount = pMissileTxt->CltParam1 + (nLevel < 2 ? 2 : nLevel);
+    int32_t nDelay = pMissileTxt->CltParam2 - nLevel < 3 ? 3 : pMissileTxt->CltParam2 - nLevel;
+    D2UnitStrc* pTrailMissile = MISSILE_CreatePeriodicTrail(pUnit, nCount, nDelay, (eMissilesId)nSubMissile);
     if (pTrailMissile) {
       MISSILE_SetupFallingZPos(pTrailMissile);
     }
 
     MISSILE_CltDoFn01_BasicMissile(pUnit);
-    return;
 }
 
 // 1.14d mac: 00109298
