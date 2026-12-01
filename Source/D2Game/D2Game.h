@@ -659,7 +659,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemGenContextStrc {
     /* 0x1C */ int nPosX;
     /* 0x20 */ int nPosY;
     /* 0x24 */ struct D2RoomStrc * pDrlgRoom;
-    /* 0x28 */ short usually_one;
+    /* 0x28 */ uint16_t usually_one;
     /* 0x2A */ short wItemFormat;
     /* 0x2C */ int bFromCustomData; // Nonzero => item built from custom/preset data (save load, transmute, named/ear item) rather than a fresh random drop; gates seed/flag/durability copy in ITEM_CreateItemInstance (read as *(int*)&somethingCustom)
     /* 0x30 */ eD2ItemQuality eQuality;

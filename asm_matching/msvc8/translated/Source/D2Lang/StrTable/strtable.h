@@ -73,7 +73,7 @@ uint16_t * __fastcall STRTABLE_GetStringByKey(uint8_t * szKey);
 // @sourcefile .\StrTable\strtable.cpp
 void __stdcall STRINGTABLE_FreeStringTables();
 // @sourcefile .\StrTable\strtable.cpp
-uint32_t __stdcall MISC_GetLanguageCode();
+int32_t __stdcall MISC_GetLanguageCode();
 uint32_t __stdcall STRTABLE_GetRegistryLanguage();
 void __stdcall TABLES_GetLangAbbreviation(char * szOutAbbrev, int32_t nFormat);
 void __stdcall STRTABLE_FormatNumber(uint16_t * wszText, uint32_t nValue, int32_t nMaxLen);
