@@ -2356,7 +2356,7 @@ start	end	name	tu	symbol	method	detail
 00455720	00455ad8	D2Client::UI::ui::SetUiFlagInit	Source/D2Client/UI/ui	?SetUiFlagInit@ui@UI@D2Client@@YIXI@Z	sourcemap	sourcemap ui.cpp.map
 00455ae0	00455f18	D2Client::UI::ui::UI_UnregisterHandlersForPanel	Source/D2Client/UI/ui	?UI_UnregisterHandlersForPanel@ui@UI@D2Client@@YIXI@Z	sourcemap	sourcemap ui.cpp.map
 00455f20	004562fd	D2Client::UI::ui::SetUIFlag	Source/D2Client/UI/ui	?SetUIFlag@ui@UI@D2Client@@YIKIIK@Z	sourcemap	sourcemap ui.cpp.map
-00456300	00456548	D2Client::UI::ui::UI_CloseActivePanels	Source/D2Client/UI/ui	?UI_CloseActivePanels@ui@UI@D2Client@@YIHHH@Z	sourcemap	sourcemap ui.cpp.map
+00456300	00456545	D2Client::UI::ui::UI_CloseActivePanels	Source/D2Client/UI/ui	?UI_CloseActivePanels@ui@UI@D2Client@@YIHHH@Z	sourcemap	sourcemap ui.cpp.map
 00456550	004565d7	D2Client::UI::Draw::LoadingsScreen	Source/D2Client/UI/Draw	?LoadingsScreen@Draw@UI@D2Client@@YGXXZ	sourcemap	sourcemap Draw.cpp.map
 004565e0	004567ef	D2Client::UI::Draw::Draw_UI_LoadGame	Source/D2Client/UI/Draw	?Draw_UI_LoadGame@Draw@UI@D2Client@@YIXH@Z	sourcemap	sourcemap Draw.cpp.map
 004567f0	0045696c	D2Client::UI::Draw::UI_ToggleMiniPanel	Source/D2Client/UI/Draw	?UI_ToggleMiniPanel@Draw@UI@D2Client@@YGXXZ	sourcemap	sourcemap Draw.cpp.map
@@ -2692,7 +2692,7 @@ start	end	name	tu	symbol	method	detail
 00461160	00461171	D2Client::UNIT::Player::PLAYER_CheckSkillUsability_Extern	Source/D2Client/Unit/Player	?PLAYER_CheckSkillUsability_Extern@Player@UNIT@D2Client@@YGIPAHPAUD2UnitStrc@@PAPAUD2SkillStrc@@@Z	bracket	between 004610c0 and 00461180
 00461180	004611e2	D2Client::UNIT::Player::PLAYER_ValidateSkillMessage	Source/D2Client/Unit/Player	?PLAYER_ValidateSkillMessage@Player@UNIT@D2Client@@YGIPAHPAUD2UnitStrc@@PAUD2ServerMessageHandleStrc@@@Z	sourcemap	sourcemap Player.cpp.map
 004611f0	00461244	D2Client::UNIT::Player::PLAYER_ApplyCurrentSkillFlags	Source/D2Client/Unit/Player	?PLAYER_ApplyCurrentSkillFlags@Player@UNIT@D2Client@@YGXHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Player.cpp.map
-00461250	004616e7	D2Client::UNIT::Player::PlayerMessage	Source/D2Client/Unit/Player	?PlayerMessage@Player@UNIT@D2Client@@YIHHPAUD2UnitStrc@@PAUD2ServerMessageHandleStrc@@H@Z	sourcemap	sourcemap Player.cpp.map
+00461250	004616fe	D2Client::UNIT::Player::PlayerMessage	Source/D2Client/Unit/Player	?PlayerMessage@Player@UNIT@D2Client@@YIHHPAUD2UnitStrc@@PAUD2ServerMessageHandleStrc@@H@Z	sourcemap	sourcemap Player.cpp.map
 00461700	00461834	D2Client::UNIT::Player::PLAYER_ExecuteModeBasedAction	Source/D2Client/Unit/Player	?PLAYER_ExecuteModeBasedAction@Player@UNIT@D2Client@@YGXHPAUD2UnderMouseStrc@@@Z	sourcemap	sourcemap Player.cpp.map
 00461840	00461889	D2Client::UNIT::Player::CLIENT_MovePlayerToPosition	Source/D2Client/Unit/Player	?CLIENT_MovePlayerToPosition@Player@UNIT@D2Client@@YGHHHHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Player.cpp.map
 00461890	004619d4	D2Client::UNIT::Player::PLAYER_InteractWithObject	Source/D2Client/Unit/Player	?PLAYER_InteractWithObject@Player@UNIT@D2Client@@YGXHPAUD2UnderMouseStrc@@@Z	sourcemap	sourcemap Player.cpp.map
@@ -3564,7 +3564,7 @@ start	end	name	tu	symbol	method	detail
 00480e70	00480eb1	D2Client::UNIT::UnitMode::UNITMODE_SetAnimMode	Source/D2Client/Unit/UnitMode	?UNITMODE_SetAnimMode@UnitMode@UNIT@D2Client@@YIXPAUD2UnitStrc@@I@Z	sourcemap	sourcemap UnitMode.cpp.map
 00480ec0	00480eee	D2Client::UNIT::UnitMode::UNITMODE_SetAnimModeSilent	Source/D2Client/Unit/UnitMode	?UNITMODE_SetAnimModeSilent@UnitMode@UNIT@D2Client@@YIXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap UnitMode.cpp.map
 00480ef0	00481026	D2Client::UNIT::UnitMode::UNITMODE_SendWalkToPosition	Source/D2Client/Unit/UnitMode	?UNITMODE_SendWalkToPosition@UnitMode@UNIT@D2Client@@YIXPAUD2UnitStrc@@HHH@Z	sourcemap	sourcemap UnitMode.cpp.map
-00481030	004812df	D2Client::UNIT::UnitMode::UNITMODE_ExecuteSkillAction	Source/D2Client/Unit/UnitMode	?UNITMODE_ExecuteSkillAction@UnitMode@UNIT@D2Client@@YIXIPAUD2UnitStrc@@HHI@Z	sourcemap	sourcemap UnitMode.cpp.map
+00481030	004812dd	D2Client::UNIT::UnitMode::UNITMODE_ExecuteSkillAction	Source/D2Client/Unit/UnitMode	?UNITMODE_ExecuteSkillAction@UnitMode@UNIT@D2Client@@YIXIPAUD2UnitStrc@@HHI@Z	sourcemap	sourcemap UnitMode.cpp.map
 004812e0	004813f3	D2Client::UNIT::UnitMode::UNITMODE_HandleMoveAction	Source/D2Client/Unit/UnitMode	?UNITMODE_HandleMoveAction@UnitMode@UNIT@D2Client@@YGXPAUD2UnitStrc@@HII@Z	sourcemap	sourcemap UnitMode.cpp.map
 00481400	0048149f	D2Client::UNIT::UnitMode::UNITMODE_HandleItemOrObjectInteraction	Source/D2Client/Unit/UnitMode	?UNITMODE_HandleItemOrObjectInteraction@UnitMode@UNIT@D2Client@@YGHHIHPAUD2UnitStrc@@0@Z	sourcemap	sourcemap UnitMode.cpp.map
 004814a0	0048159a	D2Client::UNIT::UnitMode::UNITMODE_HandleSkillTargetInteraction	Source/D2Client/Unit/UnitMode	?UNITMODE_HandleSkillTargetInteraction@UnitMode@UNIT@D2Client@@YGHIIPAUD2UnitStrc@@0H@Z	sourcemap	sourcemap UnitMode.cpp.map
@@ -3636,7 +3636,7 @@ start	end	name	tu	symbol	method	detail
 004843e0	00484497	D2Client::UI::Inv::ITEM_CanTheseBeSocketed	Source/D2Client/UI/Inv	?ITEM_CanTheseBeSocketed@Inv@UI@D2Client@@YIIPAUD2UnitStrc@@0@Z	sourcemap	sourcemap Inv.cpp.map
 004844a0	00484595	D2Client::UI::Inv::INV_DrawBodySlotCursorHighlight	Source/D2Client/UI/Inv	?INV_DrawBodySlotCursorHighlight@Inv@UI@D2Client@@YAXPAUD2InventoryStrc@@@Z	sourcemap	sourcemap Inv.cpp.map
 004845a0	00484a70	D2Client::UI::Inv::InitInventory	Source/D2Client/UI/Inv	?InitInventory@Inv@UI@D2Client@@YIXXZ	sourcemap	sourcemap Inv.cpp.map
-00484a70	00484b0a	D2Client::UI::Inv::INV_GetInventoryPageName	Source/D2Client/UI/Inv	?INV_GetInventoryPageName@Inv@UI@D2Client@@YAPAGI@Z	sourcemap	sourcemap Inv.cpp.map
+00484a70	00484b08	D2Client::UI::Inv::INV_GetInventoryPageName	Source/D2Client/UI/Inv	?INV_GetInventoryPageName@Inv@UI@D2Client@@YAPAGI@Z	sourcemap	sourcemap Inv.cpp.map
 00484b10	00484c89	D2Client::UI::Inv::INV_FormatEtherealSocketedText	Source/D2Client/UI/Inv	?INV_FormatEtherealSocketedText@Inv@UI@D2Client@@YGXPAUD2UnitStrc@@PAG@Z	sourcemap	sourcemap Inv.cpp.map
 00484c90	00484d2c	D2Client::UI::Inv::INV_FormatPlayerNameOnItem	Source/D2Client/UI/Inv	?INV_FormatPlayerNameOnItem@Inv@UI@D2Client@@YAHPAGPAUD2UnitStrc@@@Z	sourcemap	sourcemap Inv.cpp.map
 00484d30	00484da8	D2Client::UI::Inv::INV_FormatPlayerNameWithBase	Source/D2Client/UI/Inv	?INV_FormatPlayerNameWithBase@Inv@UI@D2Client@@YGHPAG0PAUD2UnitStrc@@@Z	sourcemap	sourcemap Inv.cpp.map
@@ -4786,7 +4786,7 @@ start	end	name	tu	symbol	method	detail
 004c0440	004c0445	D2Client::UI::ui::thunk_NPCSHOP_IsRepairTabActive	Source/D2Client/UI/ui	?thunk_NPCSHOP_IsRepairTabActive@ui@UI@D2Client@@YGHXZ	sourcemap	sourcemap ui.cpp.map
 004c0450	004c04e0	D2Client::UI::ui::NPCSHOP_GetActiveTabIndex	Source/D2Client/UI/ui	?NPCSHOP_GetActiveTabIndex@ui@UI@D2Client@@YAHHH@Z	sourcemap	sourcemap ui.cpp.map
 004c04e0	004c0544	D2Client::UI::ui::INPUT_GambleRepairClick	Source/D2Client/UI/ui	?INPUT_GambleRepairClick@ui@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap ui.cpp.map
-004c0550	004c061a	D2Client::UI::ui::UI_HandleHoradricCubePacket	Source/D2Client/UI/ui	?UI_HandleHoradricCubePacket@ui@UI@D2Client@@YIXPAE@Z	sourcemap	sourcemap ui.cpp.map
+004c0550	004c0618	D2Client::UI::ui::UI_HandleHoradricCubePacket	Source/D2Client/UI/ui	?UI_HandleHoradricCubePacket@ui@UI@D2Client@@YIXPAE@Z	sourcemap	sourcemap ui.cpp.map
 004c0620	004c0635	D2Client::UI::ui::UI_OpenHoradricCubeWithNpcInteraction	Source/D2Client/UI/ui	?UI_OpenHoradricCubeWithNpcInteraction@ui@UI@D2Client@@YIXH@Z	sourcemap	sourcemap ui.cpp.map
 004c0640	004c0807	D2Client::UI::ShowItems::UI_DrawGroundItemTooltip	Source/D2Client/UI/ShowItems	?UI_DrawGroundItemTooltip@ShowItems@UI@D2Client@@YIHPAH000HHH@Z	sourcemap	sourcemap ShowItems.cpp.map
 004c0810	004c0ce0	D2Client::UI::ShowItems::DRAW_AltItems	Source/D2Client/UI/ShowItems	?DRAW_AltItems@ShowItems@UI@D2Client@@YGXXZ	sourcemap	sourcemap ShowItems.cpp.map
@@ -5741,7 +5741,7 @@ start	end	name	tu	symbol	method	detail
 004f54f0	004f5501	D2gfx::D2GFX::D2GFX_ToggleLowQuality	Source/D2gfx/Src/D2GFX	?D2GFX_ToggleLowQuality@D2GFX@D2gfx@@YGHXZ	sourcemap	sourcemap D2GFX.cpp.map
 004f5510	004f5534	D2gfx::D2GFX::HideOSCursor	Source/D2gfx/Src/D2GFX	?HideOSCursor@D2GFX@D2gfx@@YGXXZ	sourcemap	sourcemap D2GFX.cpp.map
 004f5540	004f5564	D2gfx::D2GFX::ShowOSCursor	Source/D2gfx/Src/D2GFX	?ShowOSCursor@D2GFX@D2gfx@@YGXXZ	sourcemap	sourcemap D2GFX.cpp.map
-004f5570	004f5606	D2gfx::D2GFX::D2GFX_GetWindowSizeByResolutionMode	Source/D2gfx/Src/D2GFX	?D2GFX_GetWindowSizeByResolutionMode@D2GFX@D2gfx@@YGXHPAH0@Z	sourcemap	sourcemap D2GFX.cpp.map
+004f5570	004f5604	D2gfx::D2GFX::D2GFX_GetWindowSizeByResolutionMode	Source/D2gfx/Src/D2GFX	?D2GFX_GetWindowSizeByResolutionMode@D2GFX@D2gfx@@YGXHPAH0@Z	sourcemap	sourcemap D2GFX.cpp.map
 004f5610	004f58f1	D2gfx::D2GFX::D2GFX_CreateWindow	Source/D2gfx/Src/D2GFX	?D2GFX_CreateWindow@D2GFX@D2gfx@@YGHHH@Z	sourcemap	sourcemap D2GFX.cpp.map
 004f5900	004f598c	D2gfx::D2GFX::D2GFX_DestroyWindow	Source/D2gfx/Src/D2GFX	?D2GFX_DestroyWindow@D2GFX@D2gfx@@YGHXZ	sourcemap	sourcemap D2GFX.cpp.map
 004f5990	004f599f	D2gfx::D2GFX::D2GFX_OnActivationChange	Source/D2gfx/Src/D2GFX	?D2GFX_OnActivationChange@D2GFX@D2gfx@@YGXH@Z	sourcemap	sourcemap D2GFX.cpp.map
@@ -13635,7 +13635,7 @@ start	end	name	tu	symbol	method	detail
 00670810	00670855	D2Common::Drlg::DRLGMAZE_IsPresetSingleFile	Source/D2Common/Drlg/Maze	?DRLGMAZE_IsPresetSingleFile@Drlg@D2Common@@YIHPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
 00670880	00670958	D2Common::Drlg::Maze::DRLGMAZE_PlaceRoomAdjacent	Source/D2Common/Drlg/Maze	?DRLGMAZE_PlaceRoomAdjacent@Maze@Drlg@D2Common@@YGHHPAUD2RoomExStrc@@0@Z	sourcemap	sourcemap Maze.cpp.map
 00670970	00670994	D2Common::Drlg::Maze::DRLGMAZE_SetRoomPresetDirect	Source/D2Common/Drlg/Maze	?DRLGMAZE_SetRoomPresetDirect@Maze@Drlg@D2Common@@YGPAUD2RoomExStrc@@PAU4@HHH@Z	sourcemap	sourcemap Maze.cpp.map
-006709b0	00670c0b	D2Common::Drlg::Maze::DRLGMAZE_PickRoomPreset	Source/D2Common/Drlg/Maze	?DRLGMAZE_PickRoomPreset@Maze@Drlg@D2Common@@YGPAUD2RoomExStrc@@PAU4@H@Z	sourcemap	sourcemap Maze.cpp.map
+006709b0	00670c09	D2Common::Drlg::Maze::DRLGMAZE_PickRoomPreset	Source/D2Common/Drlg/Maze	?DRLGMAZE_PickRoomPreset@Maze@Drlg@D2Common@@YGPAUD2RoomExStrc@@PAU4@H@Z	sourcemap	sourcemap Maze.cpp.map
 00670c10	00670c61	D2Common::Drlg::Maze::DRLGMAZE_FindAndReplacePreset	Source/D2Common/Drlg/Maze	?DRLGMAZE_FindAndReplacePreset@Maze@Drlg@D2Common@@YGPAUD2RoomExStrc@@PAUD2DrlgLevelStrc@@HHHH@Z	sourcemap	sourcemap Maze.cpp.map
 00670c70	00670d69	D2Common::Drlg::Maze::DRLGMAZE_PickRoomPresets	Source/D2Common/Drlg/Maze	?DRLGMAZE_PickRoomPresets@Maze@Drlg@D2Common@@YGXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
 00670d70	00670ddb	D2Common::Drlg::Maze::AllocateRoomEx	Source/D2Common/Drlg/Maze	?AllocateRoomEx@Maze@Drlg@D2Common@@YGPAUD2RoomExStrc@@PAU4@IH@Z	sourcemap	sourcemap Maze.cpp.map
@@ -13661,7 +13661,7 @@ start	end	name	tu	symbol	method	detail
 006726d0	00672791	D2Common::Drlg::Maze::RollRooms	Source/D2Common/Drlg/Maze	?RollRooms@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
 006727a0	00672809	D2Common::Drlg::Maze::DRLGMAZE_ReplaceCatacombsRooms	Source/D2Common/Drlg/Maze	?DRLGMAZE_ReplaceCatacombsRooms@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
 00672810	00672bd7	D2Common::Drlg::Maze::DRLGMAZE_GenerateSewerLevel	Source/D2Common/Drlg/Maze	?DRLGMAZE_GenerateSewerLevel@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
-00672be0	00672dbe	D2Common::Drlg::Maze::ReplaceAreas	Source/D2Common/Drlg/Maze	?ReplaceAreas@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
+00672be0	00672dbc	D2Common::Drlg::Maze::ReplaceAreas	Source/D2Common/Drlg/Maze	?ReplaceAreas@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
 00672dc0	00672e4a	D2Common::Drlg::Maze::Lair	Source/D2Common/Drlg/Maze	?Lair@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
 00672e50	00672e9c	D2Common::Drlg::Maze::PickSummonerLocation	Source/D2Common/Drlg/Maze	?PickSummonerLocation@Maze@Drlg@D2Common@@YIXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
 00672ea0	00672f00	D2Common::Drlg::Maze::DungeonRoll	Source/D2Common/Drlg/Maze	?DungeonRoll@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap Maze.cpp.map
@@ -13832,7 +13832,7 @@ start	end	name	tu	symbol	method	detail
 0067cdc0	0067cdce	D2Common::Drlg::DrlgGrid::ResetGrid	Source/D2Common/Drlg/DrlgGrid	?ResetGrid@DrlgGrid@Drlg@D2Common@@YIXPAUD2DrlgGridStrc@@@Z	sourcemap	sourcemap DrlgGrid.cpp.map
 0067cdd0	0067cdfb	D2Common::Drlg::DrlgVer::DRLGVER_AllocVertex	Source/D2Common/Drlg/DrlgVer	?DRLGVER_AllocVertex@DrlgVer@Drlg@D2Common@@YIPAUD2DrlgVertexStrc@@PAUD2PoolManagerStrc@@E@Z	sourcemap	sourcemap DrlgVer.cpp.map
 0067ce00	0067ce1a	D2Common::Drlg::DrlgVer::DRLGVER_SetVertexFlags	Source/D2Common/Drlg/DrlgVer	?DRLGVER_SetVertexFlags@DrlgVer@Drlg@D2Common@@YGXPAUD2DrlgVertexStrc@@H@Z	sourcemap	sourcemap DrlgVer.cpp.map
-0067ce20	0067d046	D2Common::Drlg::DrlgVer::DRLGVER_CreateVerticesFromEdges	Source/D2Common/Drlg/DrlgVer	?DRLGVER_CreateVerticesFromEdges@DrlgVer@Drlg@D2Common@@YGPAUD2DrlgVertexStrc@@PAUD2PoolManagerStrc@@PAU4@PAUD2DrlgCoordStrc@@EPAUD2DrlgOrthStrc@@@Z	sourcemap	sourcemap DrlgVer.cpp.map
+0067ce20	0067d030	D2Common::Drlg::DrlgVer::DRLGVER_CreateVerticesFromEdges	Source/D2Common/Drlg/DrlgVer	?DRLGVER_CreateVerticesFromEdges@DrlgVer@Drlg@D2Common@@YGPAUD2DrlgVertexStrc@@PAUD2PoolManagerStrc@@PAU4@PAUD2DrlgCoordStrc@@EPAUD2DrlgOrthStrc@@@Z	sourcemap	sourcemap DrlgVer.cpp.map
 0067d050	0067d1df	D2Common::Drlg::DrlgVer::DRLGVER_CreateRoomVertices	Source/D2Common/Drlg/DrlgVer	?DRLGVER_CreateRoomVertices@DrlgVer@Drlg@D2Common@@YIXPAUD2PoolManagerStrc@@PAPAUD2DrlgVertexStrc@@PAUD2DrlgCoordStrc@@EPAUD2DrlgOrthStrc@@@Z	sourcemap	sourcemap DrlgVer.cpp.map
 0067d1e0	0067d24e	D2Common::Drlg::DrlgVer::DRLGVER_FreeVertices	Source/D2Common/Drlg/DrlgVer	?DRLGVER_FreeVertices@DrlgVer@Drlg@D2Common@@YIXPAUD2PoolManagerStrc@@PAPAUD2DrlgVertexStrc@@@Z	sourcemap	sourcemap DrlgVer.cpp.map
 0067d250	0067d272	D2Common::Drlg::DrlgVer::Unreferenced_0067d250	Source/D2Common/Drlg/DrlgVer	?Unreferenced_0067d250@DrlgVer@Drlg@D2Common@@YIXPAPAUD2DrlgVertexStrc@@@Z	sourcemap	sourcemap DrlgVer.cpp.map

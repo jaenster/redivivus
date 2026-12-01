@@ -7,7 +7,10 @@
 //!                             (in an object a jmp to another function holds 0)
 //!
 //! Following every branch, rather than sweeping linearly, keeps MSVC's in-.text switch tables
-//! and the int3 padding out of the instruction stream.
+//! and the int3 padding out of the instruction stream. A branch can still run into a table: a
+//! call that does not return (exit) falls through into the switch table behind it. So the
+//! descent repeats with the tables it found as barriers until they settle, and no instruction
+//! overlaps a table: its bytes are compared as table entries, never decoded as code.
 const std = @import("std");
 pub const c = @import("c");
 
@@ -36,8 +39,12 @@ pub const Insn = struct {
     }
 };
 
-pub const Table = struct { addr: u32, n: u32 };
-pub const IndexTable = struct { addr: u32, len: u32 };
+/// A dword jump table: n entries from addr, targets[k] the code address entry k names.
+pub const Table = struct { addr: u32, n: u32, targets: []const u32 = &.{} };
+/// A byte index table: bytes is the code slice [addr, addr + len).
+pub const IndexTable = struct { addr: u32, len: u32, bytes: []const u8 = &.{} };
+/// [lo, hi): bytes of a table, not code.
+pub const Range = struct { lo: u32, hi: u32 };
 pub const Call = struct { at: u32, t: u32 };
 /// jmp/jcc leaving [start, limit): target null for a relocated (external) rel32.
 pub const Exit = struct { at: u32, t: ?u32 };
@@ -53,6 +60,7 @@ pub const Function = struct {
     overrun: bool = false, // descent wanted to run past `limit`
 
     pub fn deinit(f: *Function, gpa: std.mem.Allocator) void {
+        for (f.tables.items) |t| gpa.free(t.targets);
         f.insns.deinit(gpa);
         f.tables.deinit(gpa);
         f.index_tables.deinit(gpa);
@@ -67,12 +75,66 @@ pub const Function = struct {
         defer have.deinit(gpa);
         for (f.insns.items) |i| try have.put(gpa, i.addr, {});
         for (g.insns.items) |i| if (!have.contains(i.addr)) try f.insns.append(gpa, i);
-        try f.tables.appendSlice(gpa, g.tables.items);
+        for (g.tables.items) |t| {
+            var dup = false;
+            for (f.tables.items) |h| if (h.addr == t.addr) {
+                dup = true;
+            };
+            if (!dup) try f.tables.append(gpa, .{ .addr = t.addr, .n = t.n, .targets = try gpa.dupe(u32, t.targets) });
+        }
         if (with_index_and_calls) {
             try f.index_tables.appendSlice(gpa, g.index_tables.items);
             try f.calls.appendSlice(gpa, g.calls.items);
         }
         f.end = @max(f.end, g.end);
+        // One root's descent can run into a table only another root's found.
+        try f.dropTableOverlaps(gpa);
+    }
+
+    /// The bytes of every table, sorted and merged.
+    pub fn dataRanges(f: *const Function, gpa: std.mem.Allocator) ![]Range {
+        var out: std.ArrayList(Range) = .empty;
+        for (f.tables.items) |t| if (t.n > 0) try out.append(gpa, .{ .lo = t.addr, .hi = t.addr + 4 * t.n });
+        for (f.index_tables.items) |t| if (t.len > 0) try out.append(gpa, .{ .lo = t.addr, .hi = t.addr + t.len });
+        std.mem.sort(Range, out.items, {}, struct {
+            fn lt(_: void, x: Range, y: Range) bool {
+                return x.lo < y.lo or (x.lo == y.lo and x.hi < y.hi);
+            }
+        }.lt);
+        return out.toOwnedSlice(gpa);
+    }
+
+    /// Drops every instruction that overlaps a table (and the calls and exits it made): table
+    /// bytes a fall-through decoded as code.
+    pub fn dropTableOverlaps(f: *Function, gpa: std.mem.Allocator) !void {
+        const ranges = try f.dataRanges(gpa);
+        defer gpa.free(ranges);
+        if (ranges.len == 0) return;
+        var dropped: std.AutoHashMapUnmanaged(u32, void) = .empty;
+        defer dropped.deinit(gpa);
+        var k: usize = 0;
+        for (f.insns.items) |i| {
+            if (overlaps(ranges, i.addr, i.addr + i.size)) {
+                try dropped.put(gpa, i.addr, {});
+            } else {
+                f.insns.items[k] = i;
+                k += 1;
+            }
+        }
+        if (dropped.count() == 0) return;
+        f.insns.shrinkRetainingCapacity(k);
+        k = 0;
+        for (f.calls.items) |x| if (!dropped.contains(x.at)) {
+            f.calls.items[k] = x;
+            k += 1;
+        };
+        f.calls.shrinkRetainingCapacity(k);
+        k = 0;
+        for (f.exits.items) |x| if (!dropped.contains(x.at)) {
+            f.exits.items[k] = x;
+            k += 1;
+        };
+        f.exits.shrinkRetainingCapacity(k);
     }
 
     pub fn sortInsns(f: *Function) void {
@@ -83,6 +145,18 @@ pub const Function = struct {
         }.lt);
     }
 };
+
+/// [lo, hi) overlaps one of the ranges.
+fn overlaps(ranges: []const Range, lo: u32, hi: u32) bool {
+    for (ranges) |r| if (lo < r.hi and r.lo < hi) return true;
+    return false;
+}
+
+fn sameRanges(a: []const Range, b: []const Range) bool {
+    if (a.len != b.len) return false;
+    for (a, b) |x, y| if (x.lo != y.lo or x.hi != y.hi) return false;
+    return true;
+}
 
 const COND = [_][]const u8{ "jo", "jno", "jb", "jae", "je", "jne", "jbe", "ja", "js", "jns", "jp", "jnp", "jl", "jge", "jle", "jg", "jecxz", "jcxz", "loop", "loope", "loopne" };
 
@@ -122,7 +196,33 @@ pub const Decoder = struct {
     }
 
     /// decode_function(code, base, start, limit, reloc_at, noreturn, external_at).
+    ///
+    /// The descent runs again with the tables it found as barriers (a walk stops at table
+    /// bytes) until the tables settle; what still overlaps a table is dropped.
     pub fn decode(d: *Decoder, gpa: std.mem.Allocator, code: []const u8, base: u32, start: u32, limit: u32, ctx: anytype, no_return: ?*const std.AutoHashMapUnmanaged(u32, void)) !Function {
+        var barriers: []Range = &.{};
+        defer gpa.free(barriers);
+        var round: u32 = 0;
+        while (true) : (round += 1) {
+            var f = try d.descend(gpa, code, base, start, limit, ctx, no_return, barriers);
+            const found = try f.dataRanges(gpa);
+            if (sameRanges(found, barriers) or round == 7) {
+                gpa.free(found);
+                try f.dropTableOverlaps(gpa);
+                f.end = start;
+                for (f.insns.items) |i| f.end = @max(f.end, i.addr + i.size);
+                for (f.tables.items) |t| f.end = @max(f.end, t.addr + 4 * t.n);
+                for (f.index_tables.items) |t| f.end = @max(f.end, t.addr + t.len);
+                return f;
+            }
+            f.deinit(gpa);
+            gpa.free(barriers);
+            barriers = found;
+        }
+    }
+
+    /// One descent; a walk stops where `barriers` (table bytes) begin.
+    fn descend(d: *Decoder, gpa: std.mem.Allocator, code: []const u8, base: u32, start: u32, limit: u32, ctx: anytype, no_return: ?*const std.AutoHashMapUnmanaged(u32, void), barriers: []const Range) !Function {
         var f = Function{ .start = start, .end = start };
         var seen: std.AutoArrayHashMapUnmanaged(u32, Insn) = .empty;
         defer seen.deinit(gpa);
@@ -133,7 +233,7 @@ pub const Decoder = struct {
         try work.append(gpa, start);
         while (work.pop()) |a0| {
             var a = a0;
-            while (start <= a and a < limit and !seen.contains(a)) {
+            while (start <= a and a < limit and !seen.contains(a) and !overlaps(barriers, a, a + 1)) {
                 const off = a - base;
                 var p: [*c]const u8 = code.ptr + off;
                 var n: usize = @min(16, code.len - off);
@@ -143,6 +243,8 @@ pub const Decoder = struct {
                     break;
                 }
                 const ins = d.insn.*;
+                // Running into a table's bytes: they are not code.
+                if (overlaps(barriers, a, a + ins.size)) break;
                 const m = std.mem.sliceTo(&ins.mnemonic, 0);
                 var it = Insn{ .addr = a, .size = @intCast(ins.size), .kind = .other, .bytes = undefined };
                 @memcpy(it.bytes[0..ins.size], ins.bytes[0..ins.size]);
@@ -175,7 +277,7 @@ pub const Decoder = struct {
                 const is_cond = isCond(m);
                 if (eql(m, "jmp") or is_cond) {
                     it.kind = if (is_cond) .jcc else .jmp;
-                    // Recorded before its table is read: the table scan stops at a decoded address.
+                    // Recorded first: its target or table is set on the entry below.
                     try seen.put(gpa, a, it);
                     if (x.op_count > 0 and x.operands[0].type == c.X86_OP_IMM) {
                         const t: u32 = @truncate(@as(u64, @bitCast(x.operands[0].unnamed_0.imm)));
@@ -192,15 +294,28 @@ pub const Decoder = struct {
                         const tbl = ctx.relocAt(a + x.encoding.disp_offset) orelse @as(u32, @truncate(@as(u64, @bitCast(mem.disp))));
                         if (mem.index != 0 and mem.scale == 4 and start <= tbl and tbl < limit) {
                             seen.getPtr(a).?.table = tbl;
+                            // Entries run while each dword is relocated into the function. A
+                            // relocation never sits at an instruction's first byte, so code ends the
+                            // run on its own; a decoded address must not, since it may be this
+                            // table's bytes decoded by a walk that fell into them. Another table's
+                            // bytes end it.
                             var q = tbl;
-                            var cnt: u32 = 0;
-                            while (q + 4 <= limit and !seen.contains(q)) : (q += 4) {
+                            var targets: std.ArrayList(u32) = .empty;
+                            while (q + 4 <= limit) : (q += 4) {
+                                if (q != tbl) {
+                                    var other = false;
+                                    for (barriers) |b| if (b.lo != tbl and b.lo <= q and q < b.hi) {
+                                        other = true;
+                                    };
+                                    if (other) break;
+                                }
                                 const t = ctx.relocAt(q) orelse break;
                                 if (!(start <= t and t < limit)) break;
                                 try work.append(gpa, t);
-                                cnt += 1;
+                                try targets.append(gpa, t);
                             }
-                            try f.tables.append(gpa, .{ .addr = tbl, .n = cnt });
+                            const cnt: u32 = @intCast(targets.items.len);
+                            try f.tables.append(gpa, .{ .addr = tbl, .n = cnt, .targets = try targets.toOwnedSlice(gpa) });
                         }
                     }
                     if (!is_cond) break;
@@ -233,9 +348,86 @@ pub const Decoder = struct {
             };
             var n: u32 = 0;
             while (disp + n < stop and code[disp + n - base] != 0xCC) n += 1;
-            try f.index_tables.append(gpa, .{ .addr = disp, .len = n });
+            try f.index_tables.append(gpa, .{ .addr = disp, .len = n, .bytes = code[disp - base ..][0..n] });
             f.end = @max(f.end, disp + n);
         }
         return f;
     }
 };
+
+const TestCtx = struct {
+    relocs: []const [2]u32,
+    external: u32,
+
+    pub fn relocAt(t: *const TestCtx, a: u32) ?u32 {
+        for (t.relocs) |r| if (r[0] == a) return r[1];
+        return null;
+    }
+
+    pub fn externalAt(t: *const TestCtx, a: u32) bool {
+        return a == t.external;
+    }
+};
+
+fn expectNoInsnIn(f: *const Function, lo: u32, hi: u32) !void {
+    for (f.insns.items) |i| if (i.addr < hi and lo < i.addr + i.size) return error.TestInsnInTable;
+}
+
+// 00672be0 ReplaceAreas: a halt path ends in `call exit`, which returns as far as the decoder
+// knows, so the walk ran on through the alignment into the switch table and decoded its
+// entries as code (differently on each side: our object holds zeros there, the image the
+// targets).
+test "a walk that falls into a switch table stops there; the table stays data" {
+    const code = [_]u8{
+        0x83, 0xF8, 0x01, // 00 cmp eax, 1
+        0x77, 0x0A, // 03 ja 0x0f
+        0xFF, 0x24, 0x85, 0x18, 0x00, 0x00, 0x00, // 05 jmp [eax*4 + 0x18]
+        0xC3, // 0c case 0: ret
+        0xC3, // 0d case 1: ret
+        0x90, // 0e
+        0xE8, 0x00, 0x00, 0x00, 0x00, // 0f call exit
+        0x8D, 0x49, 0x00, // 14 lea ecx, [ecx]
+        0x90, // 17 nop
+        0x0C, 0x00, 0x00, 0x00, // 18 table: 0x0c
+        0x0D, 0x00, 0x00, 0x00, // 1c        0x0d
+    };
+    const ctx = TestCtx{ .relocs = &.{ .{ 0x08, 0x18 }, .{ 0x18, 0x0C }, .{ 0x1C, 0x0D } }, .external = 0x10 };
+    var d = try Decoder.init(null);
+    var f = try d.decode(std.testing.allocator, &code, 0, 0, code.len, &ctx, null);
+    defer f.deinit(std.testing.allocator);
+    try expectNoInsnIn(&f, 0x18, 0x20);
+    try std.testing.expectEqual(@as(usize, 8), f.insns.items.len);
+    try std.testing.expectEqual(@as(usize, 1), f.tables.items.len);
+    try std.testing.expectEqualSlices(u32, &.{ 0x0C, 0x0D }, f.tables.items[0].targets);
+    try std.testing.expectEqual(@as(u32, 0x20), f.end);
+}
+
+// The same, with the fall-through decoded before the jump that names the table: the table
+// must not end at the bytes the walk decoded, and its cases must still be followed.
+test "a table found after the walk ran into it keeps its entries" {
+    var code: [0x2A]u8 = @splat(0xCC);
+    const head = [_]u8{
+        0x83, 0xF8, 0x01, // 00 cmp eax, 1
+        0x76, 0x1B, // 03 jbe 0x20
+        0xE8, 0x00, 0x00, 0x00, 0x00, // 05 call exit
+        0x66, 0x90, // 0a xchg ax, ax
+        0x28, 0x00, 0x00, 0x00, // 0c table: 0x28
+        0x29, 0x00, 0x00, 0x00, // 10        0x29
+    };
+    @memcpy(code[0..head.len], &head);
+    @memcpy(code[0x20..0x27], &[_]u8{ 0xFF, 0x24, 0x85, 0x0C, 0x00, 0x00, 0x00 }); // 20 jmp [eax*4 + 0x0c]
+    code[0x28] = 0xC3; // case 0
+    code[0x29] = 0xC3; // case 1
+    const ctx = TestCtx{ .relocs = &.{ .{ 0x23, 0x0C }, .{ 0x0C, 0x28 }, .{ 0x10, 0x29 } }, .external = 0x06 };
+    var d = try Decoder.init(null);
+    var f = try d.decode(std.testing.allocator, &code, 0, 0, code.len, &ctx, null);
+    defer f.deinit(std.testing.allocator);
+    try expectNoInsnIn(&f, 0x0C, 0x14);
+    try std.testing.expectEqual(@as(usize, 1), f.tables.items.len);
+    try std.testing.expectEqualSlices(u32, &.{ 0x28, 0x29 }, f.tables.items[0].targets);
+    var rets: usize = 0;
+    for (f.insns.items) |i| if (i.addr == 0x28 or i.addr == 0x29) {
+        rets += 1;
+    };
+    try std.testing.expectEqual(@as(usize, 2), rets);
+}

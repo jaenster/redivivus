@@ -226,6 +226,7 @@ pub fn main(init: std.process.Init.Minimal) !void {
 }
 
 test {
+    _ = @import("decode.zig");
     _ = modules;
     _ = @import("confirmed_starts.zig");
     _ = datamatch;
