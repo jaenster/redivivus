@@ -6226,6 +6226,7 @@ start	end	name	tu	symbol	method	detail
 0050a010	0050a0b9	D2Glide::Renderer::Glide::InitPerspective	Source/D2Glide/Src/glCore	?InitPerspective@Glide@Renderer@D2Glide@@YIHPAUD2GfxSettingsStrc@@PAUD2GfxHelperStrc@@@Z	sourcemap	sourcemap glCore.cpp.map
 0050a0c0	0050a105	D2Glide::Renderer::Glide::RENDERER_GLIDE_FreeSpriteBuffers	Source/D2Glide/Src/glSprite	?RENDERER_GLIDE_FreeSpriteBuffers@Glide@Renderer@D2Glide@@YGXXZ	sourcemap	sourcemap glSprite.cpp.map
 0050a110	0050a1d7	D2Glide::Renderer::Glide::GLIDE_PixelDataFreeCallback_ClearCacheNodes	Source/D2Glide/Src/glSprite	?GLIDE_PixelDataFreeCallback_ClearCacheNodes@Glide@Renderer@D2Glide@@YIXPAH@Z	sourcemap	sourcemap glSprite.cpp.map
+0050a1e0	0050a220	D2Glide::Renderer::Glide::RENDERER_GLIDE_RoundUpToTextureSize	Source/D2Glide/Src/glSprite	?RENDERER_GLIDE_RoundUpToTextureSize@Glide@Renderer@D2Glide@@YAHH@Z	sourcemap	sourcemap glSprite.cpp.map
 0050a220	0050a25e	D2Glide::Renderer::Glide::Unreferenced_0050a220	Source/D2Glide/Src/glSprite	?Unreferenced_0050a220@Glide@Renderer@D2Glide@@YGHH@Z	sourcemap	sourcemap glSprite.cpp.map
 0050a260	0050a2cc	D2Glide::Renderer::Glide::RENDERER_GLIDE_GetSpriteMetadata	Source/D2Glide/Src/glSprite	?RENDERER_GLIDE_GetSpriteMetadata@Glide@Renderer@D2Glide@@YAHPAUD2GfxDataStrc@@PAUGlideTexInfoStrc@@@Z	sourcemap	sourcemap glSprite.cpp.map
 0050a2d0	0050a44b	D2Glide::Renderer::Glide::RENDERER_GLIDE_CalculateTextureSize	Source/D2Glide/Src/glSprite	?RENDERER_GLIDE_CalculateTextureSize@Glide@Renderer@D2Glide@@YAXPAUGlideTexInfoStrc@@@Z	sourcemap	sourcemap glSprite.cpp.map
