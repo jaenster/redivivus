@@ -559,7 +559,8 @@ int32_t __fastcall SUNITNPC_GetActCappedLevel(::SGAMEDATA * pGame, D2UnitStrc * 
 
 // Rolls the quality of a store item: advances pSeed, takes roll = seed % 100, and returns QUALITY_LOW (1) for item level < 5 and roll > 90, QUALITY_SUPERIOR (3) for level 5..9 and roll > 85 or level >= 10 and roll > 74, else QUALITY_NORMAL (2).
 // U2 2026-10-21: asm 00576900; was SUNITNPC_CalculateRepairCost (kept as label), its one caller FillNpcStore passes the result to GenerateNpcItems as the quality.
-eD2ItemQuality __thiscall SUNITNPC_RollStoreItemQuality(D2SeedStrc * pSeed, int32_t nItemLevel) {
+// dwItemCode is passed in EDX and never read; the Mac build reads the level as the third argument.
+eD2ItemQuality __fastcall SUNITNPC_RollStoreItemQuality(D2SeedStrc * pSeed, uint32_t dwItemCode, int32_t nItemLevel) {
     eD2ItemQuality eQuality = QUALITY_NORMAL;
     uint32_t nRoll = D2_SeedRoll(pSeed) % 100;
     if (nItemLevel < 5) {
@@ -579,121 +580,77 @@ eD2ItemQuality __thiscall SUNITNPC_RollStoreItemQuality(D2SeedStrc * pSeed, int3
 
 // Server-side NPC trade-item restock/generation. Given a vendor NPC unit and its trade state (pTradeState, D2NpcTradeStateStrc), rolls and generates the NPC's purchasable inventory: walks tradeList1 entries, for each in-range item rolls a count via the NPC's seeded RNG (SUNITNPC_GetActCappedLevel caps player level+5 by act in Normal) and spawns items through SUNITNPC_GenerateNpcItems; also restocks stackable ammo/scrolls and tradeList2 entries, setting quantity on gold-priced ('qcv'/'acv') items. Aborts a batch after 0x20 consecutive spawn failures. Side effect: stamps the refresh tick (dwLastTradeTick). Halts on missing GameNpc.
 void __fastcall SUNITNPC_FillNpcStore(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpcUnit, D2NpcTradeStateStrc * pTradeState) {
-    eD2ItemQuality eQuality;
-    D2UnitStrc* pGeneratedItem;
-    uint32_t bIsStackable;
-    int32_t nScrollCountBonus;
-    int32_t nRolledMax;
-    int32_t nScrollsToGen;
-    D2ItemsTxt* pItemTxtTmp;
-    int nTradeItemClassId;
-    int32_t nNpcIndex;
-    uint32_t nItemClassId;
-    D2ItemsTxt* pTradeItemTxt;
-    uint32_t nItemsToGen;
-    int32_t nTradeItemTxt;
-    ::SGAMEDATA* pGame2 = pGame;
     D2SeedStrc* pNpcControl = sunitproxy::SUNITPROXY_GetNpcControl(pGame);
-    DWORD dwTickCount = GetTickCount();
-    pTradeState->dwLastTradeTick = dwTickCount;
+    pTradeState->dwLastTradeTick = GetTickCount();
+    int32_t nNpcIndex;
     int32_t nFailCount = 0;
     D2GameNpcStrc* pGameNpc = sunitproxy::GetGameNpcByUnit(pGame, pNpcUnit, &nNpcIndex);
     if (pGameNpc) {
-      int32_t nPlayerLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_level, 0);
-      int32_t nStoreItemLevel = SUNITNPC_GetActCappedLevel(pGame, pNpcUnit, nPlayerLevel + 5);
-      int32_t nTradeIdx = 0;
-      if (pGameNpc->sTrade.nTradeList1 > 0) {
-        D2NpcTradeItemStrc* pDVar1;
-        do {
-          pTradeItemTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pTradeState->pTradeList1[nTradeIdx].dwItemCode, &nTradeItemClassId);
-          pItemTxtTmp = pTradeItemTxt;
-          if ((int)(uint32_t)(uint8_t)pTradeItemTxt->nLevel <= nStoreItemLevel) {
-            if (nStoreItemLevel >= 0x19) {
-              nItemsToGen = 0;
-            } else {
-              pDVar1 = pGameNpc->sTrade.pTradeList1;
-              nItemsToGen = Seed::SEED_RollRange(pNpcControl, (uint32_t)pDVar1[nTradeIdx].nMin, pDVar1[nTradeIdx].nMax + 1);
-            }
-            if ((uint16_t)pTradeItemTxt->wVersion < 100 || (pItemTxtTmp = pTradeItemTxt , 99 < pGame2->wItemFormat)) {
-              pTradeItemTxt = 0;
-              if (nItemsToGen > 0) {
-                do {
-                  eQuality = SUNITNPC_RollStoreItemQuality(pNpcControl, nStoreItemLevel);
-                  pGeneratedItem = SUNITNPC_GenerateNpcItems(pNpcUnit, pGameNpc->sTrade.pTradeList1[nTradeIdx].dwItemCode, pGame2, 1, eQuality, nStoreItemLevel, nPlayerLevel);
-                  if (!pGeneratedItem) {
-                    nFailCount++;
-                  }
-                  if (nFailCount > 0x20) {
-                    return;
-                  }
-
-                  pTradeItemTxt = (D2ItemsTxt*)(pTradeItemTxt->szFlippyFile + 1);
-                } while ((uintptr_t)pTradeItemTxt < nItemsToGen);
-              }
-
-              D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pTradeState->pTradeList1[nTradeIdx].dwItemCode, (int*)&nItemClassId);
-              bIsStackable = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x01(nItemClassId);
-              pItemTxtTmp = pTradeItemTxt;
-              if (bIsStackable == 1 && (int)(uint32_t)pTradeState->pTradeList1[nTradeIdx].nMagicLvl <= nStoreItemLevel) {
-                nScrollCountBonus = 1;
-                if (nStoreItemLevel >= 0x19) {
-                  nScrollCountBonus = Seed::SEED_RollRange(pNpcControl, 1, 3);
-                  nScrollCountBonus += 1;
-                }
-
-                pDVar1 = pGameNpc->sTrade.pTradeList1;
-                nScrollsToGen = Seed::SEED_RollRange(pNpcControl, (uint32_t)pDVar1[nTradeIdx].nMagicMin, (uint32_t)pDVar1[nTradeIdx].nMagicMax + nScrollCountBonus);
-                pItemTxtTmp = pTradeItemTxt;
-                while ((nTradeItemTxt = nScrollsToGen) != 0) {
-                  pGeneratedItem = SUNITNPC_GenerateNpcItems(pNpcUnit, pGameNpc->sTrade.pTradeList1[nTradeIdx].dwItemCode, pGame2, 1, QUALITY_MAGIC, nStoreItemLevel, nPlayerLevel);
-                  if (!pGeneratedItem) {
-                    nFailCount++;
-                  }
-
-                  pItemTxtTmp = NULL;
-                  nScrollsToGen = nTradeItemTxt - 2 + 1;
-                }
-              }
-            }
-          }
-
-          pTradeItemTxt = pItemTxtTmp;
-          nTradeIdx++;
-          pGame = pGame2;
-        } while (nTradeIdx < pGameNpc->sTrade.nTradeList1);
-      }
-
-      nTradeIdx = 0;
-      if (pGameNpc->sTrade.nTradeList2 <= 0) {
-        return;
-      }
-
-      while (true) {
-        pGeneratedItem = SUNITNPC_GenerateNpcItems(pNpcUnit, pGameNpc->sTrade.pTradeList2[nTradeIdx], pGame, 1, QUALITY_NORMAL, nStoreItemLevel, nPlayerLevel);
-        if (pGeneratedItem) {
-          pItemTxtTmp = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pTradeState->pTradeList2[nTradeIdx], &nTradeItemClassId);
-          if (pItemTxtTmp->dwCode == 0x20767163 || pItemTxtTmp->dwCode == 0x20767161) {
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pGeneratedItem, UNITSTAT_quantity, D2Common::ITEMS::Items::ITEM_GetMaxStack(pGeneratedItem), 0);
-          }
+    const int32_t nPlayerLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_level, 0);
+    const int32_t nStoreItemLevel = SUNITNPC_GetActCappedLevel(pGame, pNpcUnit, nPlayerLevel + 5);
+    int32_t nTradeIdx;
+    for (nTradeIdx = 0; nTradeIdx < pGameNpc->sTrade.nTradeList1; ++nTradeIdx) {
+      int nItemClassId;
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pTradeState->pTradeList1[nTradeIdx].dwItemCode, &nItemClassId);
+      if (pItemsTxt->nLevel <= nStoreItemLevel) {
+        uint32_t nItemsToGen;
+        if (nStoreItemLevel >= 25) {
+          nItemsToGen = 0;
         } else {
-          nFailCount++;
-        }
-        if (nFailCount > 0x20) {
-          break;
+          nItemsToGen = Seed::SEED_RollRange(pNpcControl, pGameNpc->sTrade.pTradeList1[nTradeIdx].nMin, pGameNpc->sTrade.pTradeList1[nTradeIdx].nMax + 1);
         }
 
-        nTradeIdx++;
-        pGame = pGame2;
-        if (nTradeIdx >= pGameNpc->sTrade.nTradeList2) {
-          return;
+        if ((uint16_t)pItemsTxt->wVersion < 100 || pGame->wItemFormat >= 100) {
+          for (uint32_t nItem = 0; nItem < nItemsToGen; ++nItem) {
+            const eD2ItemQuality eQuality = SUNITNPC_RollStoreItemQuality(pNpcControl, pGameNpc->sTrade.pTradeList1[nTradeIdx].dwItemCode, nStoreItemLevel);
+            if (!SUNITNPC_GenerateNpcItems(pNpcUnit, pGameNpc->sTrade.pTradeList1[nTradeIdx].dwItemCode, pGame, 1, eQuality, nStoreItemLevel, nPlayerLevel)) {
+              ++nFailCount;
+            }
+
+            if (nFailCount > 32) {
+              return;
+            }
+          }
+
+          int nClassId;
+          D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pTradeState->pTradeList1[nTradeIdx].dwItemCode, &nClassId);
+          if (D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x01(nClassId) == 1 && pTradeState->pTradeList1[nTradeIdx].nMagicLvl <= nStoreItemLevel) {
+            int32_t nMagicBonus = 1;
+            if (nStoreItemLevel >= 25) {
+              nMagicBonus = Seed::SEED_RollRange(pNpcControl, 1, 3) + 1;
+            }
+
+            const uint32_t nMagicToGen = Seed::SEED_RollRange(pNpcControl, pGameNpc->sTrade.pTradeList1[nTradeIdx].nMagicMin, pGameNpc->sTrade.pTradeList1[nTradeIdx].nMagicMax + nMagicBonus);
+            for (uint32_t nItem = 0; nItem < nMagicToGen; ++nItem) {
+              if (!SUNITNPC_GenerateNpcItems(pNpcUnit, pGameNpc->sTrade.pTradeList1[nTradeIdx].dwItemCode, pGame, 1, QUALITY_MAGIC, nStoreItemLevel, nPlayerLevel)) {
+                ++nFailCount;
+              }
+            }
+          }
         }
       }
-
-      return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c9);
-    exit(-1);
+    for (nTradeIdx = 0; nTradeIdx < pGameNpc->sTrade.nTradeList2; ++nTradeIdx) {
+      D2UnitStrc* pItem = SUNITNPC_GenerateNpcItems(pNpcUnit, pGameNpc->sTrade.pTradeList2[nTradeIdx], pGame, 1, QUALITY_NORMAL, nStoreItemLevel, nPlayerLevel);
+      if (pItem) {
+        int nItemClassId;
+        const uint32_t dwItemCode = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pTradeState->pTradeList2[nTradeIdx], &nItemClassId)->dwCode;
+        if (dwItemCode == 0x20767163 || dwItemCode == 0x20767161) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_quantity, D2Common::ITEMS::Items::ITEM_GetMaxStack(pItem), 0);
+        }
+      } else {
+        ++nFailCount;
+      }
+
+      if (nFailCount > 32) {
+        break;
+      }
+    }
+    } else {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c9);
+      exit(-1);
+    }
 }
 
 // @sourcefile .\UNIT\SUNITNPC.CPP
