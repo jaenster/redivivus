@@ -20,6 +20,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/Skills/SkillsPal.data.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
+#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
@@ -38,54 +39,45 @@ BOOL __fastcall Skills_CltDoFunc_Pal_Sacrifice(D2UnitStrc * pUnit, eD2Skills eSk
     // Static local variables (originally global data)
     static int gnPaladinSkillOffsetTable[8] = { 0x2, 0x1, 0x0, -0x1, -0x2, -0x1, 0x0, 0x1 }; D2_STATIC_GUARD(gnPaladinSkillOffsetTable, "D2Client::SKILLS::SkillsPal::Skills_CltDoFunc_Pal_Sacrifice::gnPaladinSkillOffsetTable");
 
-    int32_t nVelocity;
-    uint32_t nRandOffset;
-    int32_t nYOffset;
-    uint32_t nDirQuadrant;
-    uint32_t nDirIndex;
-    int nTableOffset;
-    int nXOffset;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    eMissilesId eMissileId = (eMissilesId)pSkillTxt->cltmissile[1];
-    if (!((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
+    int32_t nMissile = pSkillTxt->cltmissile[1];
+    if (nMissile < 0 || nMissile >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
+
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    D2UnitStrc* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (pTargetUnit && pUnit->pPath.pDynamicPath) {
-      uint8_t nDirection;
-      nVelocity = D2Common::PATH::DynamicPath::GetVelocity(pUnit->pPath.pDynamicPath);
-      if (nVelocity) {
-        nDirection = D2Common::Units::GetDirection(pUnit);
-        nDirQuadrant = (uint32_t)(nDirection >> 3);
-      } else {
-        nDirQuadrant = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 8);
-      }
-
-      nRandOffset = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 3);
-      nDirIndex = nRandOffset - 1 + (int)(nDirQuadrant + 4) % 8 & 7;
-      nVelocity = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      nXOffset = gnPaladinSkillIndexTable[nDirIndex];
-      nYOffset = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      nTableOffset = gnPaladinSkillOffsetTable[nDirIndex];
-      nDirQuadrant = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[0], eSkill, nSkillLvl);
-      if ((int)nDirQuadrant > 0) {
-        nDirQuadrant = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nDirQuadrant);
-        eMissileId += nDirQuadrant;
-      }
-
-      UNIT::Missile::MakeMissileAtXY(pUnit, eMissileId, nVelocity + nXOffset, nYOffset + nTableOffset, eSkill, nSkillLvl);
-      return 1;
+    if (!UNIT::CUnit::GetConfirmedTargetUnit(pUnit)) {
+      return 0;
     }
 
-    return 0;
+    if (!pUnit->pPath.pDynamicPath) {
+      return 0;
+    }
+
+    int32_t nDirection;
+    if (D2Common::PATH::DynamicPath::GetVelocity(pUnit->pPath.pDynamicPath)) {
+      nDirection = D2Common::Units::GetDirection(pUnit) >> 3;
+    } else {
+      nDirection = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 8);
+    }
+
+    nDirection = (D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 3) + (nDirection + 4) % 8 - 1) & 7;
+    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + gnPaladinSkillIndexTable[nDirection];
+    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + gnPaladinSkillOffsetTable[nDirection];
+    int32_t nRandomRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[0], eSkill, nSkillLvl);
+    if (nRandomRange > 0) {
+      nMissile += D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nRandomRange);
+    }
+
+    UNIT::Missile::MakeMissileAtXY(pUnit, (eMissilesId)nMissile, nX, nY, eSkill, nSkillLvl);
+    return 1;
 }
 
 // Client DoFunc for Paladin Charge skill. Sets UNITFLAG_SKSRVDOFUNC on the caster, resolves target coordinates, spawns a missile, then sets the missile path type to 0xE (charge path) and recalculates its path. Returns TRUE if the missile was created and has a valid dynamic path.
@@ -182,77 +174,58 @@ BOOL __fastcall Skills_CltDoFunc_Pal_FistOfHeavens(D2UnitStrc * pUnit, eD2Skills
 // Client-side do-function for Paladin aura skills that scatter missiles in a random radius field (e.g. Holy Fire/Freeze). Computes missile count scaled by aura radius squared, then for each missile picks a random (x,y) within the radius circle, spawns the aura's CltSubMissile there, and assigns a random direction. Returns 0 in town or if skill/missile data is invalid.
 // 1.14d mac: 000912c3
 BOOL __fastcall Skills_CltDoFunc_Pal_RandomRadiusMissileField(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    BOOL bIsTown;
-    eMissilesId eMissileId;
-    int32_t nRadius;
-    int32_t nBaseRangeCalc;
-    uint32_t nRandSector;
-    int nCenterX;
-    int32_t nBaseRadius;
-    uint32_t nRandY;
-    D2UnitStrc* pMissile;
-    D2SkillsTxt* pSkillTxt;
-    int nOffsetX;
-    D2SkillArgStrc sSkillArg;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (pRoom) {
-      D2SeedStrc* pSeed;
-      bIsTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-      if (!bIsTown) {
-        pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-        if (pSkillTxt) {
-          eMissileId = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
-          if ((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-            nRadius = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
-            if (nRadius > 0) {
-              nBaseRangeCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, 1);
-              if (nBaseRangeCalc > 0) {
-                pSeed = &pUnit->sSeed;
-                nRandSector = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 0x12);
-                nCenterX = nRadius * nRadius / (nBaseRangeCalc * nBaseRangeCalc) / (int)(nRandSector + 1);
-                nBaseRangeCalc = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-                nBaseRadius = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-                memset(&sSkillArg, 0, sizeof(sSkillArg));
-                sSkillArg.nFlags = 0x2001;
-                sSkillArg.nSkillLevel = nSkillLvl;
-                nSkillLvl = nCenterX;
-                sSkillArg.pOwner = pUnit;
-                sSkillArg.nMissileTxtNo = eMissileId;
-                sSkillArg.eSkillNo = eSkill;
-                if (nCenterX <= 0) {
-                  return 1;
-                }
+    if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+      return 0;
+    }
 
-                do {
-                  nRandSector = nRadius * 2 + 1;
-                  nRandY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRandSector);
-                  nOffsetX = nRandY - nRadius;
-                  nRandSector = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRandSector);
-                  nCenterX = nRandSector - nRadius;
-                  if (nCenterX * nCenterX + nOffsetX * nOffsetX < nRadius * nRadius) {
-                    sSkillArg.nX = nOffsetX + 2 + nBaseRangeCalc;
-                    sSkillArg.nY = nCenterX + 2 + nBaseRadius;
-                    pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
-                    if (pMissile) {
-                      nRandSector = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 0x40);
-                      D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pMissile->pPath.pDynamicPath, (uint8_t)nRandSector);
-                    }
-                  }
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillTxt) {
+      return 0;
+    }
 
-                  nSkillLvl--;
-                } while (nSkillLvl);
+    int32_t nMissile = SkillsAss::SKILLSASS_GetCltMissileByAuraLevel(pUnit, eSkill);
+    if (nMissile < 0 || nMissile >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      return 0;
+    }
 
-                return 1;
-              }
-            }
-          }
+    int32_t nRadius = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
+    if (nRadius <= 0) {
+      return 0;
+    }
+
+    int32_t nSpacing = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, 1);
+    if (nSpacing <= 0) {
+      return 0;
+    }
+
+    int32_t nRadiusSq = nRadius * nRadius;
+    int32_t nRange = 2 * nRadius + 1;
+    int32_t nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 18);
+    int32_t nCount = nRadiusSq / (nSpacing * nSpacing) / (nRoll + 1);
+    int32_t nCenterX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nCenterY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    D2SkillArgStrc sSkillArg;
+    memset(&sSkillArg, 0, sizeof(sSkillArg));
+    sSkillArg.nFlags = 0x2001;
+    sSkillArg.pOwner = pUnit;
+    sSkillArg.nMissileTxtNo = (eMissilesId)nMissile;
+    sSkillArg.eSkillNo = eSkill;
+    sSkillArg.nSkillLevel = nSkillLvl;
+    for (int32_t i = 0; i < nCount; ++i) {
+      int32_t nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRange) - nRadius;
+      int32_t nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRange) - nRadius;
+      if (nOffsetY * nOffsetY + nOffsetX * nOffsetX < nRadiusSq) {
+        sSkillArg.nX = nOffsetX + nCenterX + 2;
+        sSkillArg.nY = nOffsetY + nCenterY + 2;
+        D2UnitStrc* pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
+        if (pMissile) {
+          D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pMissile->pPath.pDynamicPath, (uint8_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 0x40));
         }
-
-        return 0;
       }
     }
 
-    return 0;
+    return 1;
 }
 
 // Client-side particle FX: draws a fading trail of charge particles behind a moving unit (e.g. Charge/Leap). Gets the unit's current skill and screen velocity via PATH_GetScreenVelocity; bails if velocity Y sign doesn't match nDirectionFlag (selects above- vs below-ground trail half). Normalizes velocity to a length-15 step, walks SKILL_GetParam3 frames backward through the unit's animation frames, and at each step calls DRAW_WORLD_Unit_1 to redraw the unit at an interpolated offset, passing nGamma through as its EDX gamma/brightness byte (perspective-corrected when D2GFX perspective is active). Restores the unit's original gfx frame before returning.
