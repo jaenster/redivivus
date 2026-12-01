@@ -82,74 +82,42 @@ BOOL __fastcall SKILLASS_SrvStFn22_PsychicHammer(::SGAMEDATA * pGame, D2UnitStrc
 // Server-side hit handler for Assassin Tiger Strike. Validates skill and runs the setup function (SrvStFunc_22), then fetches the current target, applies skill bonus damage, and rolls a critical-hit chance using the unit seed (result flag 0x8). Sets result flag 0x2 if target HP is nearly zero. Selects the skill calc slot based on target class (normal/champion/boss/player) to determine crit percentage. Finalises via SERVER_GetHitCalculation.
 // 1.14d mac: 002485f3
 BOOL __fastcall Skills_SrvDoFunc_033_PsychicHammer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    int nAttackerLvl;
-    int nEffLevel;
-    uint32_t bIsBossType;
-    int32_t nCalcResult;
-    uint32_t nTargetHp;
-    D2DamageStrc sDamage;
-    if ((int)eSkill < 0) {
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillsTxt) {
       return 0;
     }
-    if (!((int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
-      return 0;
-    }
-
-    D2SkillsTxt* pSkillRecord = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
-    if (!pSkillRecord) {
-      return 0;
-    }
-
-    BOOL bIsValidTarget = SKILLASS_SrvStFn22_PsychicHammer(pGame, pUnit, eSkill, nSkillLvl);
-    if (!bIsValidTarget) {
+    if (!SKILLASS_SrvStFn22_PsychicHammer(pGame, pUnit, eSkill, nSkillLvl)) {
       return 0;
     }
 
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    D2DamageStrc sDamage;
     memset(&sDamage, 0, sizeof(sDamage));
     UNIT::SUnitDmg::DAMAGE_AddSkillBonusDamage(pUnit, eSkill, nSkillLvl, &sDamage);
     UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit(pGame, pUnit, pTarget, 1, &sDamage);
     sDamage.wResultFlags |= 1;
-    nAttackerLvl = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_level, 0);
-    nEffLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_level, 0);
-    nEffLevel = nAttackerLvl + nSkillLvl - nEffLevel;
-    nAttackerLvl = nEffLevel;
-    if (nEffLevel <= 1) {
-      nAttackerLvl = 1;
-    }
-    if (nAttackerLvl < nSkillLvl) {
-      nSkillLvl = nEffLevel;
-      if (nEffLevel <= 1) {
-        nSkillLvl = 1;
-      }
-    }
-    if ((!pTarget || pTarget->eUnitType != UNIT_PLAYER) && (bIsBossType = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pTarget) , !bIsBossType)) {
-      bIsBossType = D2Common::Monsters::MONSTERS::UnitIsMarkedBoss(nullptr, pTarget);
-      if (bIsBossType) {
-        nAttackerLvl = pSkillRecord->calc[2];
+
+    const int nTargetLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_level, 0);
+    int nLevel = nTargetLevel + nSkillLvl - D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_level, 0);
+    nLevel = min(max(nLevel, 1), nSkillLvl);
+
+    int32_t nChance;
+    if (!(pTarget && pTarget->eUnitType == UNIT_PLAYER) && !D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pTarget)) {
+      if (D2Common::Monsters::MONSTERS::UnitIsMarkedBoss(nullptr, pTarget)) {
+        nChance = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[2], eSkill, nLevel);
+      } else if (Monsters::CheckMonsterType(pTarget, 8)) {
+        nChance = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nLevel);
       } else {
-        bIsBossType = Monsters::CheckMonsterType(pTarget, 8);
-        if (bIsBossType) {
-          nAttackerLvl = pSkillRecord->calc[1];
-        } else {
-          nAttackerLvl = pSkillRecord->calc[0];
-        }
+        nChance = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nLevel);
       }
     } else {
-      nAttackerLvl = pSkillRecord->calc[3];
+      nChance = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[3], eSkill, nLevel);
     }
 
-    nCalcResult = D2Common::Skills::D2GetSkillCalc(pUnit, nAttackerLvl, eSkill, nSkillLvl);
-    if (nCalcResult > 0) {
-      uint32_t sNewSeed;
-      sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-      if ((int)(sNewSeed % 100) < nCalcResult) {
-        sDamage.wResultFlags |= 8;
-      }
+    if (nChance > 0 && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < nChance) {
+      sDamage.wResultFlags |= 8;
     }
-
-    nTargetHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_hitpoints, 0);
-    if (!(nTargetHp & -256)) {
+    if (!(D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_hitpoints, 0) & 0xffffff00)) {
       sDamage.wResultFlags |= 2;
     }
 
