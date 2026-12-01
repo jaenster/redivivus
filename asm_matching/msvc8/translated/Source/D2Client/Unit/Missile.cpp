@@ -4981,108 +4981,152 @@ D2UnitStrc * __fastcall MISSILE_ClientHitExplode(D2UnitStrc * pUnit, D2UnitStrc 
     nullptr
 }; D2_STATIC_GUARD(MISSILESCLTHITFUNCS, "D2Client::UNIT::Missile::MISSILE_ClientHitExplode::MISSILESCLTHITFUNCS");
 
-    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(pUnit ? pUnit->nClassId : -1);
-    const int32_t nExplosionMissile = pMissileTxt->ExplosionMissile;
-    uint32_t nPierceResult = 3;
-    D2UnitStrc* pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
-    D2UnitStrc* pExplosion = nullptr;
-    if (pUnit) {
-      if (pTarget) {
-        if (pMissileTxt->NextHit && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, STATE_justhit)) {
-          return nullptr;
-        }
-        if (D2Common::Units::Missile::CheckUnitIfOwner(pUnit, pTarget)) {
-          return nullptr;
-        }
+    BOOL bIsOwner;
+    uint32_t nCanInteract;
+    D2StatListExStrc* pStatsEx;
+    int32_t nMissileClassId;
+    D2MissilesTxt* pMissileTxt;
+    int nClassId;
+    short int nCltHitFuncIdx;
+    D2DynamicPathStrc* pDynamicPath;
+    if (!pUnit || (nClassId = pUnit->nClassId , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      pMissileTxt = 0;
+    } else {
+      pMissileTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId;
+    }
 
-        D2Common::Units::Missile::SetOwner(pUnit, pTarget);
-        if (!FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
-          return nullptr;
-        }
-        if (pOwner && !CUnit::CanInteractWith(pOwner, pTarget) && !pMissileTxt->CollideFriend) {
+    short int nExplosionMissile;
+    nExplosionMissile = pMissileTxt->ExplosionMissile;
+    uint32_t nPierceResult;
+    nPierceResult = 3;
+    D2UnitStrc* pOwner;
+    pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
+    D2UnitStrc* pExplosion;
+    pExplosion = 0;
+    if (!pUnit) {
+      return nullptr;
+    }
+    if (pTarget) {
+      if (pMissileTxt->NextHit != '\0') {
+        bIsOwner = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, STATE_justhit);
+        if (bIsOwner) {
           return nullptr;
         }
       }
 
-      if (pOwner && pTarget && (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) && pOwner->eUnitType <= UNIT_MONSTER) {
-        if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pOwner, STATE_pierce) || D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pOwner, UNITSTAT_item_pierce, 0)) {
-          nPierceResult = MISSILE_CheckAndDecrementPierce(pUnit);
-        }
-      }
-
-      if ((pTarget || bForceExplode || pMissileTxt->AlwaysExplode) && (nPierceResult & 2)) {
-        if (pMissileTxt->NextHit && pTarget) {
-          const int32_t nTargetGUID = pTarget->nUnitGUID;
-          const eD2UnitType eTargetType = pTarget->eUnitType;
-          D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, pMissileTxt->NextDelay, eTargetType, nTargetGUID);
-          if (pStatList) {
-            D2Common::Stats::StatsEx::SetState(pStatList, STATE_justhit);
-            D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pStatList, MISSILES_StatExpireCallback_ClearState);
-            D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pTarget, pStatList, 1);
-            D2Common::DATATBLS::ItemStats::SetState(pTarget, STATE_justhit, 1);
-          }
-        }
-
-        CUNITEVENT_DispatchCallbacks(0, pTarget, pUnit, 0);
-        const int16_t nCltHitFunc = pMissileTxt->nCltHitFunc;
-        if (nCltHitFunc > 0 && nCltHitFunc < MISSILESCLTHITFUNCS_SIZE && MISSILESCLTHITFUNCS[nCltHitFunc]) {
-          if (!MISSILESCLTHITFUNCS[nCltHitFunc](pUnit, pTarget)) {
-            return nullptr;
-          }
-        }
-
-        const int16_t nHitSound = pMissileTxt->HitSound;
-        if (nHitSound >= 0) {
-          Sound::SOUND_PlaySound(nHitSound, pUnit, 0, 0, 0);
-        }
-
-        if (pMissileTxt->ExplosionMissile >= 0 && nExplosionMissile != -1) {
-          pExplosion = MakeMissileAtXY(pUnit, (eMissilesId)nExplosionMissile, 0, 0, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
-          if (pExplosion) {
-            Engine::Particle::SetPosVectorShifted(pExplosion, Engine::Particle::PARTICLE_GetPosXShifted(pUnit), Engine::Particle::PARTICLE_GetPosYShifted(pUnit), Engine::Particle::PARTICLE_GetPosZShifted(pUnit));
-            Engine::Particle::PARTICLE_SetStopped(pExplosion);
-            Engine::Particle::PARTICLE_SetStoppedWithFade(pExplosion);
-            if (pExplosion->nClassId != 0x92) {
-              D2Common::PATH::DynamicPath::PATH_SetNewDirection(pExplosion->pPath.pDynamicPath, D2Common::PATH::DynamicPath::GetDirection(pUnit->pPath.pDynamicPath));
-            } else {
-              D2Common::PATH::DynamicPath::PATH_SetNewDirection(pExplosion->pPath.pDynamicPath, (uint8_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pExplosion->sSeed, 0x40));
-            }
-          }
-        }
-      }
-
-      if (pTarget && !pMissileTxt->CollideKill) {
+      bIsOwner = D2Common::Units::Missile::CheckUnitIfOwner(pUnit, pTarget);
+      if (bIsOwner) {
         return nullptr;
       }
 
-      const int16_t nTravelSound = pMissileTxt->TravelSound;
-      if (nTravelSound >= 0) {
-        const int32_t nSound = UnitSnd::UNITSND_GetMissileSound(pUnit, nTravelSound);
-        if (nSound) {
-          Sound::SOUND_StopUnitSoundByIndex(nSound, pUnit, 0);
+      D2Common::Units::Missile::SetOwner(pUnit, pTarget);
+      if (!FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
+        return nullptr;
+      }
+      if (pOwner) {
+        nCanInteract = CUnit::CanInteractWith(pOwner, pTarget);
+        if (!nCanInteract && pMissileTxt->CollideFriend == '\0') {
+          return nullptr;
+        }
+
+        goto apply_pierce;
+      }
+
+      split_target_or_wall:
+      if (!pTarget) {
+        goto environment_hit;
+      }
+    } else {
+      apply_pierce:
+      if (!pOwner) {
+        goto split_target_or_wall;
+      }
+      if (pTarget) {
+        if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2] && pOwner->eUnitType <= UNIT_MONSTER) {
+          bIsOwner = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pOwner, STATE_pierce);
+          if (bIsOwner || (nMissileClassId = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pOwner, UNITSTAT_item_pierce, 0) , nMissileClassId != 0)) {
+            nPierceResult = MISSILE_CheckAndDecrementPierce(pUnit);
+          }
+        }
+
+        goto split_target_or_wall;
+      }
+
+      environment_hit:
+      if (!bForceExplode && pMissileTxt->AlwaysExplode == '\0') {
+        goto finish_collision;
+      }
+    }
+    if (nPierceResult & 2) {
+      uint8_t byDirection;
+      if (pMissileTxt->NextHit != '\0' && pTarget) {
+        pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, (uint32_t)pMissileTxt->NextDelay, pTarget->eUnitType, pTarget->nUnitGUID);
+        if (pStatsEx) {
+          D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_justhit);
+          D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pStatsEx, MISSILES_StatExpireCallback_ClearState);
+          D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pTarget, pStatsEx, 1);
+          D2Common::DATATBLS::ItemStats::SetState(pTarget, STATE_justhit, 1);
         }
       }
 
-      D2LightMapStrc* pLightMap = D2Common::Units::GetLightMap(pUnit);
-      if (pLightMap) {
-        Draw::LightMap::LIGHTMAP_ValidateAndReset(pLightMap);
-      }
-
-      if (nPierceResult & 1) {
-        const uint32_t bClientOnly = FlagBit_D2UnitStrc_eUnitFlags_21(pUnit);
-        const eD2UnitType eType = pUnit->eUnitType;
-        const int32_t nGUID = pUnit->nUnitGUID;
-        if (bClientOnly) {
-          CUnit::UNITS_RemoveFromClientHashTable(nGUID, eType);
-        } else {
-          CUnit::RemoveObjectFromServerObjectTable(nGUID, eType);
+      CUNITEVENT_DispatchCallbacks(0, pTarget, pUnit, 0);
+      nCltHitFuncIdx = pMissileTxt->nCltHitFunc;
+      if (nCltHitFuncIdx > 0 && nCltHitFuncIdx < MISSILESCLTHITFUNCS_SIZE && MISSILESCLTHITFUNCS[nCltHitFuncIdx]) {
+        nMissileClassId = (*MISSILESCLTHITFUNCS[nCltHitFuncIdx])(pUnit, pTarget);
+        if (!nMissileClassId) {
+          return nullptr;
         }
       }
+      if (pMissileTxt->HitSound >= 0) {
+        Sound::SOUND_PlaySound((int)pMissileTxt->HitSound, pUnit, 0, 0, 0);
+      }
+      if (pMissileTxt->ExplosionMissile >= 0 && (int)nExplosionMissile != ~MISSILE_Arrow) {
+        nMissileClassId = D2Common::Units::Missile::GetLevel(pUnit);
+        pExplosion = MakeMissileAtXY(pUnit, (int)nExplosionMissile, 0, 0, D2Common::Units::Missile::GetSkillId(pUnit), nMissileClassId);
+        if (pExplosion) {
+          nMissileClassId = Engine::Particle::PARTICLE_GetPosZShifted(pUnit);
+          Engine::Particle::SetPosVectorShifted(pExplosion, Engine::Particle::PARTICLE_GetPosXShifted(pUnit), Engine::Particle::PARTICLE_GetPosYShifted(pUnit), nMissileClassId);
+          Engine::Particle::PARTICLE_SetStopped(pExplosion);
+          Engine::Particle::PARTICLE_SetStoppedWithFade(pExplosion);
+          if (pExplosion->nClassId != 0x92) {
+            byDirection = D2Common::PATH::DynamicPath::GetDirection(pUnit->pPath.pDynamicPath);
+            pDynamicPath = pExplosion->pPath.pDynamicPath;
+          } else {
+            nCanInteract = D2Common::Seed::UNIT_GetModuloFromSeed(&pExplosion->sSeed, 0x40);
+            byDirection = (uint8_t)nCanInteract;
+            pDynamicPath = pExplosion->pPath.pDynamicPath;
+          }
 
+          D2Common::PATH::DynamicPath::PATH_SetNewDirection(pDynamicPath, byDirection);
+        }
+      }
+    }
+
+    finish_collision:
+    if (pTarget && pMissileTxt->CollideKill == '\0') {
+      return nullptr;
+    }
+    if (pMissileTxt->TravelSound >= 0) {
+      nMissileClassId = UnitSnd::UNITSND_GetMissileSound(pUnit, (int)pMissileTxt->TravelSound);
+      if (nMissileClassId) {
+        Sound::SOUND_StopUnitSoundByIndex(nMissileClassId, pUnit, 0);
+      }
+    }
+
+    D2LightMapStrc* pDVar7 = D2Common::Units::GetLightMap(pUnit);
+    if (pDVar7) {
+      Draw::LightMap::LIGHTMAP_ValidateAndReset(pDVar7);
+    }
+    if (!(nPierceResult & 1)) {
+      return pExplosion;
+    }
+    if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
+      CUnit::UNITS_RemoveFromClientHashTable(pUnit->nUnitGUID, pUnit->eUnitType);
       return pExplosion;
     }
 
-    return nullptr;
+    CUnit::RemoveObjectFromServerObjectTable(pUnit->nUnitGUID, pUnit->eUnitType);
+    return pExplosion;
 }
 
 // 1.14d mac: 0010c648
@@ -6946,85 +6990,73 @@ void __fastcall MISSILE_CltDoFn47_MoltenBoulder(D2UnitStrc * pUnit) {
 // Client-side per-frame missile tick function (DoFunc index 048). Each frame, if the missile's remaining-frame count is divisible by the skill's calc[1] interval, spawns CltSubMissile1 (and optionally CltSubMissile2) at a random offset (radius from calc[0]) around the missile's current position, after verifying the target cell is collision-free. Falls through to Missiles_CltDoFunc_001 for standard movement; removes the missile if its txt entry or owner is invalid.
 // 1.14d mac: 0010cce7
 void __fastcall MISSILE_CltDoFn48_EruptionCenter(D2UnitStrc * pUnit) {
-    eCollisionFlags eCollisionResult;
-    D2MissilesTxt* pMissileTxt;
-    D2UnitStrc* pNewMissile;
-    D2RoomStrc* pRoom;
-    eD2Skills eSkill;
-    D2SkillsTxt* pSkillsTxt;
-    int32_t nCalcResult;
-    int32_t nLevel;
-    int32_t nRemainingFrames;
-    int nCalcIndex;
-    uint32_t nRandomOffset;
-    int nX;
-    D2SkillArgStrc sSkillArg;
-    if (pUnit) {
-      D2SeedStrc* pSeed;
-      nCalcIndex = pUnit->nClassId;
-      pMissileTxt = nCalcIndex >= 0 && nCalcIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nCalcIndex : nullptr;
-      if (pMissileTxt && pMissileTxt->CltSubMissile1 >= 0) {
-        pNewMissile = CUnit::MISSILE_GetOwnerUnit(pUnit);
-        if (pNewMissile) {
-          pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-          if (pRoom) {
-            eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-            pSkillsTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
-            if (!pSkillsTxt) {
-              MISSILE_RemoveClientSide(pUnit);
-              return;
-            }
+    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(pUnit ? pUnit->nClassId : -1);
+    if (!pMissileTxt || pMissileTxt->CltSubMissile1 < 0) {
+      MISSILE_RemoveClientSide(pUnit);
+      return;
+    }
 
-            nLevel = D2Common::Units::Missile::GetLevel(pUnit);
-            nCalcIndex = pSkillsTxt->calc[0];
-            nCalcResult = D2Common::Skills::D2GetSkillCalc(CUnit::MISSILE_GetOwnerUnit(pUnit), nCalcIndex, eSkill, nLevel);
-            nCalcIndex = pSkillsTxt->calc[1];
-            nLevel = D2Common::Skills::D2GetSkillCalc(CUnit::MISSILE_GetOwnerUnit(pUnit), nCalcIndex, eSkill, nLevel);
-            if (nLevel < 1) {
-              nLevel = 1;
-            }
+    D2UnitStrc* pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
+    if (!pOwner) {
+      MISSILE_RemoveClientSide(pUnit);
+      return;
+    }
 
-            nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-            if (!(nRemainingFrames % nLevel)) {
-              pSeed = &pUnit->sSeed;
-              nLevel = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-              D2Common::Seed::InitSeed_Param_666(pSeed, nLevel + nRemainingFrames);
-              nCalcIndex = nCalcResult - 1;
-              nRandomOffset = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nCalcIndex * 2);
-              nCalcResult = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-              nX = nRandomOffset - nCalcIndex + nCalcResult;
-              nRandomOffset = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nCalcIndex * 2);
-              nCalcResult = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-              nCalcIndex = nRandomOffset - nCalcIndex + nCalcResult;
-              eCollisionResult = D2Common::Collision::CheckCollision_BlockPlayerMissile(pRoom, nX, nCalcIndex, COLLIDE_MISSILE | COLLIDE_WALL | COLLIDE_BLOCK_PLAYER);
-              if (eCollisionResult == COLLIDE_NONE) {
-                memset(&sSkillArg, 0, sizeof(sSkillArg));
-                sSkillArg.nFlags = 0x2001;
-                sSkillArg.pOwner = pNewMissile;
-                sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
-                sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-                sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
-                sSkillArg.nX = nX;
-                sSkillArg.nY = nCalcIndex;
-                pNewMissile = Missile::MakeMissile(&sSkillArg);
-                if (pNewMissile) {
-                  CUnit::SetDeadFlag(pNewMissile);
-                }
-                if (pMissileTxt->CltSubMissile2 >= 0) {
-                  sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile2;
-                  Missile::MakeMissile(&sSkillArg);
-                }
-              }
-            }
+    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    if (!pRoom) {
+      MISSILE_RemoveClientSide(pUnit);
+      return;
+    }
 
-            MISSILE_CltDoFn01_BasicMissile(pUnit);
-            return;
-          }
-        }
+    const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
+    if (!pSkillsTxt) {
+      MISSILE_RemoveClientSide(pUnit);
+      return;
+    }
+
+    const int32_t nLevel = D2Common::Units::Missile::GetLevel(pUnit);
+    int32_t nRadius = D2Common::Skills::D2GetSkillCalc(CUnit::MISSILE_GetOwnerUnit(pUnit), pSkillsTxt->calc[0], eSkill, nLevel);
+    int32_t nInterval = D2Common::Skills::D2GetSkillCalc(CUnit::MISSILE_GetOwnerUnit(pUnit), pSkillsTxt->calc[1], eSkill, nLevel);
+    if (nInterval < 1) {
+      nInterval = 1;
+    }
+
+    const int32_t nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
+    if (nRemainingFrames % nInterval) {
+      MISSILE_CltDoFn01_BasicMissile(pUnit);
+      return;
+    }
+
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    D2Common::Seed::InitSeed_Param_666(pSeed, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nRemainingFrames);
+    --nRadius;
+    const int32_t nDiameter = 2 * nRadius;
+    int32_t nX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nDiameter) - nRadius;
+    nX += D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nDiameter) - nRadius;
+    nY += D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    if (!D2Common::Collision::CheckCollision_BlockPlayerMissile(pRoom, nX, nY, COLLIDE_MISSILE | COLLIDE_WALL | COLLIDE_BLOCK_PLAYER)) {
+      D2SkillArgStrc sSkillArg;
+      memset(&sSkillArg, 0, sizeof(sSkillArg));
+      sSkillArg.nFlags = 0x2001;
+      sSkillArg.pOwner = pOwner;
+      sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
+      sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
+      sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
+      sSkillArg.nX = nX;
+      sSkillArg.nY = nY;
+      D2UnitStrc* pSubMissile = Missile::MakeMissile(&sSkillArg);
+      if (pSubMissile) {
+        CUnit::SetDeadFlag(pSubMissile);
+      }
+      if (pMissileTxt->CltSubMissile2 >= 0) {
+        sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile2;
+        Missile::MakeMissile(&sSkillArg);
       }
     }
 
-    MISSILE_RemoveClientSide(pUnit);
+    MISSILE_CltDoFn01_BasicMissile(pUnit);
 }
 
 // 1.14d mac: 0010d0ac

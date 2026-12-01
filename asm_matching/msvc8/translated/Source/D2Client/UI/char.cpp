@@ -738,7 +738,7 @@ void __stdcall INPUT_StatScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
           gaStatScreenButtons[nBtnIdx].bHitTest = 0;
           if (nMouseY > gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + nScreenSizeY - 0x1f6 && nMouseY < gaStatScreenButtons[nBtnIdx].nY + Inv::gnPanelOffsetY + nScreenSizeY - 0x1e0 && nMouseX > gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX && nMouseX < gaStatScreenButtons[nBtnIdx].nX + Inv::gnPanelOffsetX + 0x28) {
             int nPoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_statpts, 0);
-            if (GetKeyState(VK_SHIFT) >= 0) {
+            if (GetKeyState(0x10) >= 0) {  // VK_SHIFT
               nPoints = 1;
             } else if (!nPoints) {
               break;
