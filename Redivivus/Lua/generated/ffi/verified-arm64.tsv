@@ -1974,9 +1974,9 @@ V	D2DrlgTileGridStrc	ae5b4915daca125d	ok
 V	D2DrlgTileLinkStrc	34c562ff45f9ae72	ok
 V	D2DrlgVertexStrc	91d9232375f0f1e0	ok
 V	D2DrlgWallLayerGridsStrc	40f9bc9187e95b41	ok
-V	D2DynamicPathCoordsStrc	c1712117fb2cd036	ok
+V	D2DynamicPathCoordsStrc	89395910e3a36cee	ok
 V	D2DynamicPathCoordsUnion	05171527a8d1a3fb	ok
-V	D2DynamicPathStrc	d9d0cb429868202c	ok
+V	D2DynamicPathStrc	faf88578fa7a3efc	ok
 V	D2ElemDmgStatTripleStrc	f3627f0adbd97c61	ok
 V	D2ElemTypesTxt	023afe73f1c4279c	ok
 V	D2EndGameUiState	e500736068482ced	ok

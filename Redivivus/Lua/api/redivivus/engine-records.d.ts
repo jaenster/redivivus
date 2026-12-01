@@ -3401,12 +3401,9 @@ export interface D2DynamicPathCoordsUnion {
 export interface D2DynamicPathStrc {
     Coords: D2DynamicPathCoordsUnion;
     ScreenPos: CData;
-    nTargetX: number;
-    nTargetY: number;
-    nPrevTargetX: number;
-    nPrevTargetY: number;
-    nSavedTargetX: number;
-    nSavedTargetY: number;
+    tTargetCoord: D2PathPointStrc;
+    tPrevTargetCoord: D2PathPointStrc;
+    tSavedTargetCoord: D2PathPointStrc;
     pRoom: Pointer<"D2RoomStrc">;
     pRoomNext: Pointer<"D2RoomStrc">;
     nPathPointIndex: number;
