@@ -126,11 +126,11 @@ D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x41_QueryAdURL", ::Bnclient
 D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x40_QueryRealms2", ::Bnclient::BnSend::d2lua_ov_97, "p");
 D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_FreeChannelListData", ::Bnclient::BnSend::d2lua_ov_98, "v");
 D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x0B_GetChannelList", ::Bnclient::BnSend::d2lua_ov_99, "pn");
-D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x0C_JoinChannel", ::Bnclient::BnSend::d2lua_ov_100, "vpnn");
+D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x0C_JoinChannel", ::Bnclient::BnSend::d2lua_ov_100, "npnn");
 D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_EncodePacketEscape", ::Bnclient::BnSend::d2lua_ov_101, "npn");
 D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x0B_GetChannelList_0x0A_EnterChat", ::Bnclient::BnSend::d2lua_ov_102, "nppp");
 D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x10_LeaveChat", ::Bnclient::BnSend::d2lua_ov_103, "n");
-D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x0E_ChatCommand", ::Bnclient::BnSend::d2lua_ov_104, "vp");
+D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x0E_ChatCommand", ::Bnclient::BnSend::d2lua_ov_104, "np");
 D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x15_CheckAd", ::Bnclient::BnSend::d2lua_ov_105, "n");
 D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x21_DisplayAd", ::Bnclient::BnSend::d2lua_ov_106, "npp");
 D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x1C_StartAdVex3", ::Bnclient::BnSend::d2lua_ov_107, "npppn");
@@ -206,7 +206,7 @@ D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_DecodeCDKey26Char", ::Bnclient::BnSend::d
 D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_PrepareCDKeyHash", ::Bnclient::BnSend::d2lua_ov_175, "nnpnp");
 D2LUA_OV_CHECK("Bnclient.BnSend.NET_SID_CLIENT_Send_0x42_CDKey3", ::Bnclient::BnSend::d2lua_ov_176, "n");
 D2LUA_OV_CHECK("Bnclient.BnSend.Unreferenced_0051e240", ::Bnclient::BnSend::d2lua_ov_177, "n");
-D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_DecodeCDKeys", ::Bnclient::BnSend::d2lua_ov_178, "v");
+D2LUA_OV_CHECK("Bnclient.BnSend.BNNEWS_DecodeCDKeys", ::Bnclient::BnSend::d2lua_ov_178, "n");
 D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_HashCDKeyByType", ::Bnclient::BnSend::d2lua_ov_179, "vpnn");
 D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_SendRawBytes", ::Bnclient::BnSend::d2lua_ov_180, "npn");
 D2LUA_OV_CHECK("Bnclient.BnSend.BNSEND_SendString", ::Bnclient::BnSend::d2lua_ov_181, "np");
@@ -232,11 +232,11 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(97, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x40_QueryRealms2", ::Bnclient::BnSend::d2lua_ov_97, 4, "p", "void"),
     D2LUA_OV(98, "Bnclient.BnSend.BNSEND_FreeChannelListData", ::Bnclient::BnSend::d2lua_ov_98, 4, "v", ""),
     D2LUA_OV(99, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x0B_GetChannelList", ::Bnclient::BnSend::d2lua_ov_99, 4, "pn", "char"),
-    D2LUA_OV(100, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x0C_JoinChannel", ::Bnclient::BnSend::d2lua_ov_100, 4, "vpnn", "char"),
+    D2LUA_OV(100, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x0C_JoinChannel", ::Bnclient::BnSend::d2lua_ov_100, 4, "npnn", "char"),
     D2LUA_OV(101, "Bnclient.BnSend.BNSEND_EncodePacketEscape", ::Bnclient::BnSend::d2lua_ov_101, 4, "npn", "char"),
     D2LUA_OV(102, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x0B_GetChannelList_0x0A_EnterChat", ::Bnclient::BnSend::d2lua_ov_102, 4, "nppp", "char|char|char"),
     D2LUA_OV(103, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x10_LeaveChat", ::Bnclient::BnSend::d2lua_ov_103, 4, "n", ""),
-    D2LUA_OV(104, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x0E_ChatCommand", ::Bnclient::BnSend::d2lua_ov_104, 4, "vp", "uint8_t"),
+    D2LUA_OV(104, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x0E_ChatCommand", ::Bnclient::BnSend::d2lua_ov_104, 4, "np", "uint8_t"),
     D2LUA_OV(105, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x15_CheckAd", ::Bnclient::BnSend::d2lua_ov_105, 4, "n", ""),
     D2LUA_OV(106, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x21_DisplayAd", ::Bnclient::BnSend::d2lua_ov_106, 4, "npp", "char|void"),
     D2LUA_OV(107, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x1C_StartAdVex3", ::Bnclient::BnSend::d2lua_ov_107, 4, "npppn", "char|char|char"),
@@ -312,7 +312,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(175, "Bnclient.BnSend.BNSEND_PrepareCDKeyHash", ::Bnclient::BnSend::d2lua_ov_175, 4, "nnpnp", "char|D2CDKeyHashStrc"),
     D2LUA_OV(176, "Bnclient.BnSend.NET_SID_CLIENT_Send_0x42_CDKey3", ::Bnclient::BnSend::d2lua_ov_176, 4, "n", ""),
     D2LUA_OV(177, "Bnclient.BnSend.Unreferenced_0051e240", ::Bnclient::BnSend::d2lua_ov_177, 4, "n", ""),
-    D2LUA_OV(178, "Bnclient.BnSend.BNNEWS_DecodeCDKeys", ::Bnclient::BnSend::d2lua_ov_178, 4, "v", ""),
+    D2LUA_OV(178, "Bnclient.BnSend.BNNEWS_DecodeCDKeys", ::Bnclient::BnSend::d2lua_ov_178, 4, "n", ""),
     D2LUA_OV(179, "Bnclient.BnSend.BNSEND_HashCDKeyByType", ::Bnclient::BnSend::d2lua_ov_179, 4, "vpnn", "D2CDKeyHashStrc"),
     D2LUA_OV(180, "Bnclient.BnSend.BNSEND_SendRawBytes", ::Bnclient::BnSend::d2lua_ov_180, 4, "npn", "void"),
     D2LUA_OV(181, "Bnclient.BnSend.BNSEND_SendString", ::Bnclient::BnSend::d2lua_ov_181, 4, "np", "char"),

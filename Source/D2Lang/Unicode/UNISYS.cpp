@@ -1134,7 +1134,7 @@ BOOL __fastcall UNICODE_LoadKamapFile(D2PoolManagerStrc * pMemory, char * szFile
 static uint32_t __fastcall UNICODE_MapCharacterToCode(uint16_t wChar) {
     int nMidTmp;
     if (wChar < 0x20) {
-      return (uint32_t)wChar;
+      return wChar;
     }
 
     int nHi = gnUnicodeKamapEntryCount - 1;
@@ -1175,10 +1175,10 @@ int UNICODE_CompareKamapEntry(LPCVOID pKey, LPCVOID pEntry) {
 
 // The 4-byte search key sits in the slot the prologue's PUSH ECX reserves; only its high word (wChar) is
 // set and read - UNICODE_CompareKamapEntry compares the word at +2.
-static uint32_t UNICODE_BinarySearchKamap(uint16_t wChar) {
+static inline int32_t UNICODE_BinarySearchKamap(uint16_t wChar) {
     uint16_t aSearchKey[2];
     if (wChar < 0x20) {
-      return (uint32_t)wChar;
+      return wChar;
     }
 
     aSearchKey[1] = wChar;
@@ -1187,7 +1187,7 @@ static uint32_t UNICODE_BinarySearchKamap(uint16_t wChar) {
       return -1;
     }
 
-    return (uint32_t)*pFoundEntry;
+    return *pFoundEntry;
 }
 
 uint16_t * __fastcall UNICODE_ConvertMultiByteToWide(uint16_t * wszText, uint8_t * szSource, int32_t nSize) {
@@ -1243,52 +1243,29 @@ uint16_t * __fastcall UNICODE_ConvertMultiByteToWide(uint16_t * wszText, uint8_t
 }
 
 char * __fastcall UNICODE_ConvertWideToMultiByte(char * szDest, uint16_t * wszSource, int32_t nSize) {
-    uint16_t* pFoundEntry;
-    int32_t nIsControl;
-    uint16_t awSearchKey[2];
-    uint16_t wChar;
     if (!gpUnicodeKamapToCodeTable) {
-      char* pFallbackResult;
-      pFallbackResult = UNICODE_WideToMultiByte(szDest, wszSource, nSize);
-      return pFallbackResult;
+      return UNICODE_WideToMultiByte(szDest, wszSource, nSize);
     }
 
-    int i;
-    i = 0;
-    if (nSize > 0) {
-      do {
-        wChar = *wszSource;
-        if (!wChar) {
-          goto terminate_output;
-        }
-        if (wChar >= 0x20) {
-          awSearchKey[1] = wChar;
-          pFoundEntry = (uint16_t*)bsearch(awSearchKey, gpUnicodeKamapToCodeTable, (uint32_t)gnUnicodeKamapEntryCount, 4, UNICODE_CompareKamapEntry);
-          if (pFoundEntry) {
-            wChar = *pFoundEntry;
-            goto store_multibyte_char;
-          }
-        } else {
-          store_multibyte_char:
-          {
-            if (wChar & 0xff00 || (nIsControl = UNICODE_IsControlChar((uint8_t)wChar) , nIsControl != 0)) {
-              szDest[i] = (char)(wChar >> 8);
-              i++;
-            }
-
-            szDest[i] = (uint8_t)wChar;
-            i++;
-          }
+    int i = 0;
+    while (i < nSize && *wszSource) {
+      int32_t nCode = UNICODE_BinarySearchKamap(*wszSource);
+      if (nCode >= 0) {
+        uint16_t wChar = (uint16_t)nCode;
+        if (wChar & 0xff00 || UNICODE_IsControlChar((uint8_t)wChar)) {
+          szDest[i] = (char)(wChar >> 8);
+          i++;
         }
 
-        wszSource++;
-      } while (i < nSize);
-    }
-    if (!*wszSource) {
-      terminate_output:
-      if (i < nSize) {
-        szDest[i] = '\0';
+        szDest[i] = (char)wChar;
+        i++;
       }
+
+      wszSource++;
+    }
+
+    if (!*wszSource && i < nSize) {
+      szDest[i] = '\0';
     }
 
     return szDest;

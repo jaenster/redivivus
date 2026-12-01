@@ -184,7 +184,7 @@ D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x0A", ::D2MCPClie
 D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x18", ::D2MCPClient::McpConnect::d2lua_ov_11998, "npn");
 D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x0B", ::D2MCPClient::McpConnect::d2lua_ov_11999, "npn");
 D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x0C", ::D2MCPClient::McpConnect::d2lua_ov_12000, "npn");
-D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x0E", ::D2MCPClient::McpConnect::d2lua_ov_12001, "bpn");
+D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x0E", ::D2MCPClient::McpConnect::d2lua_ov_12001, "npn");
 D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x0D", ::D2MCPClient::McpConnect::d2lua_ov_12002, "npn");
 D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x0F", ::D2MCPClient::McpConnect::d2lua_ov_12003, "npn");
 D2LUA_OV_CHECK("D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x10", ::D2MCPClient::McpConnect::d2lua_ov_12004, "npn");
@@ -283,7 +283,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(11998, "D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x18", ::D2MCPClient::McpConnect::d2lua_ov_11998, 4, "npn", "char"),
     D2LUA_OV(11999, "D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x0B", ::D2MCPClient::McpConnect::d2lua_ov_11999, 4, "npn", "char"),
     D2LUA_OV(12000, "D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x0C", ::D2MCPClient::McpConnect::d2lua_ov_12000, 4, "npn", "char"),
-    D2LUA_OV(12001, "D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x0E", ::D2MCPClient::McpConnect::d2lua_ov_12001, 4, "bpn", "char"),
+    D2LUA_OV(12001, "D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x0E", ::D2MCPClient::McpConnect::d2lua_ov_12001, 4, "npn", "char"),
     D2LUA_OV(12002, "D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x0D", ::D2MCPClient::McpConnect::d2lua_ov_12002, 4, "npn", "char"),
     D2LUA_OV(12003, "D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x0F", ::D2MCPClient::McpConnect::d2lua_ov_12003, 4, "npn", "char"),
     D2LUA_OV(12004, "D2MCPClient.McpConnect.NET_MCP_CLIENT_Incoming0x10", ::D2MCPClient::McpConnect::d2lua_ov_12004, 4, "npn", "char"),

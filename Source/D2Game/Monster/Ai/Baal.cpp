@@ -123,136 +123,102 @@ static int32_t __stdcall RiskAssignmentBaal(D2UnitStrc * pUnit, D2UnitStrc * pTa
 // Baal-AI target selector: scans the game's per-act player unit-node lists (pGame->pUnitNodes[0..]) to pick the highest-scoring player target for the Baal monster pUnit2. For the first list it calls an indirect predicate (pUnit, called as code ptr) to gate candidates, skipping dead/dying players, then scores survivors via RiskAssignmentBaal; later lists are filtered by matching act. Tracks a separate best-of-secondary-list candidate and, if it's very close (collision dist <5) and not already in melee range, repaths Baal toward it (SetTarget/PATH_CalculatePath); if no path, that candidate becomes the result. Writes candidate count to *pnParam2 and best score to *pnParam1; returns the chosen target unit. Halts via Fog error if pUnit is null or a node holds a non-player. Custom calling convention (pUnit2 in EBX).
 // 1.14d mac: 0019fb67
 static D2UnitStrc * __stdcall SelectTargetBaal(::SGAMEDATA * pGame, int * pBestScore, int * pCandidateCount, void * pAnchorData, fpAiTargetPredicate pUnit, D2UnitStrc * pUnit2) {
-    int nScore;
-    BOOL bInMeleeRange;
-    D2UnitStrc* pTargetUnit;
-    int32_t nAnchorX;
-    int32_t nAnchorY;
-    int32_t nErrorLine;
-    D2DynamicPathStrc* pDynamicPath;
-    int nNodeListSaved;
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9e);
       exit(-1);
     }
 
-    D2UnitNodeStrc* pNode = pGame->pUnitNodes[0];
-    eD2UnitType eUnitType = pUnit2->eUnitType;
-    D2UnitStrc* pBestTarget = 0;
-    int nBestScore = 0;
+    D2UnitStrc* pBestTarget = nullptr;
+    int nBestRisk = 0;
     int nCandidateCount = 0;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nAnchorX = pUnit2->pPath.pStaticPath->nPosX;
-    } else if (pUnit2->pPath.pDynamicPath) {
-      nAnchorX = D2Common::PATH::DynamicPath::GetXPos(pUnit2->pPath.pDynamicPath);
-    } else {
-      nAnchorX = 0;
-    }
-
-    eUnitType = pUnit2->eUnitType;
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nAnchorY = pUnit2->pPath.pStaticPath->nPosY;
-    } else if (pUnit2->pPath.pDynamicPath) {
-      nAnchorY = D2Common::PATH::DynamicPath::GetYPos(pUnit2->pPath.pDynamicPath);
-    } else {
-      nAnchorY = 0;
-    }
-
-    eAct eAnchorAct = pUnit2->nAct;
-    int nNodeListIdx = 0;
-    D2UnitNodeStrc** ppUnitNode = pGame->pUnitNodes;
-    do {
+    D2UnitNodeStrc** ppUnitNodes = pGame->pUnitNodes;
+    D2UnitNodeStrc* pNode = *ppUnitNodes;
+    const int32_t nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit2);
+    const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit2);
+    const eAct eUnitAct = pUnit2->nAct;
+    for (int nNodeListIdx = 0; nNodeListIdx < 8; ++nNodeListIdx) {
       if (pNode) {
-        pTargetUnit = pNode->pUnit;
-        if (!pTargetUnit || pTargetUnit->eUnitType != UNIT_PLAYER) {
+        if (!pNode->pUnit || pNode->pUnit->eUnitType != UNIT_PLAYER) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb3);
           exit(-1);
         }
 
-        nScore = (*pUnit)(pUnit2, pTargetUnit);
-        if (nScore) {
-          if (!pTargetUnit || pTargetUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead || pTargetUnit->eAnimMode.ePlayerMode == Death) {
-            nScore = 0;
+        D2UnitStrc* pCandidate = pNode->pUnit;
+        if (pUnit(pUnit2, pCandidate)) {
+          int nRisk;
+          if (pCandidate && pCandidate->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && pCandidate->eAnimMode.ePlayerMode != Death) {
+            nRisk = RiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
           } else {
-            nScore = RiskAssignmentBaal(pUnit2, pTargetUnit, pAnchorData);
+            nRisk = 0;
           }
 
           while (true) {
-            if (nBestScore < nScore) {
-              pBestTarget = pTargetUnit;
-              nBestScore = nScore;
+            if (nBestRisk < nRisk) {
+              nBestRisk = nRisk;
+              pBestTarget = pCandidate;
             }
 
             pNode = pNode->pPrev;
-            nCandidateCount++;
+            ++nCandidateCount;
             if (!pNode) {
               break;
             }
 
-            pTargetUnit = pNode->pUnit;
-            nScore = RiskAssignmentBaal(pUnit2, pTargetUnit, pAnchorData);
+            pCandidate = pNode->pUnit;
+            nRisk = RiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
           }
         }
       }
 
-      pNode = ppUnitNode[1];
-      nNodeListIdx++;
-      ppUnitNode = ppUnitNode + 1;
-      if (nNodeListIdx >= 8) {
-        for (; pNode; pNode = pNode->pPrev) {
-          pTargetUnit = pNode->pUnit;
-          if (eAnchorAct == pTargetUnit->nAct) {
-            nErrorLine = RiskAssignmentBaal(pUnit2, pTargetUnit, pAnchorData);
-            if (nBestScore < nErrorLine) {
-              pBestTarget = pTargetUnit;
-              nBestScore = nErrorLine;
-            }
+      pNode = *++ppUnitNodes;
+    }
 
-            nCandidateCount++;
-          }
+    while (pNode) {
+      D2UnitStrc* pCandidate = pNode->pUnit;
+      if (eUnitAct == pCandidate->nAct) {
+        const int nRisk = RiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
+        if (nBestRisk < nRisk) {
+          nBestRisk = nRisk;
+          pBestTarget = pCandidate;
         }
-
-        pNode = ppUnitNode[1];
-        pUnit = 0;
-        nNodeListSaved = 0x0;
-        if (pNode) {
-          do {
-            pTargetUnit = pNode->pUnit;
-            if (eAnchorAct == pTargetUnit->nAct) {
-              nErrorLine = RiskAssignmentBaal(pUnit2, pTargetUnit, pAnchorData);
-              if (nNodeListSaved < nErrorLine) {
-                pUnit = (fpAiTargetPredicate)pTargetUnit;
-                nNodeListSaved = nErrorLine;
-              }
-            }
-
-            pNode = pNode->pPrev;
-          } while (pNode);
-
-          if (pUnit) {
-            nErrorLine = GetCollisionDistanceFromXY((D2UnitStrc*)pUnit, nAnchorX, nAnchorY);
-            if (nErrorLine < 5) {
-              bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit2, pBestTarget, 0);
-              if (!bInMeleeRange) {
-                pDynamicPath = pUnit2->pPath.pDynamicPath;
-                D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pBestTarget);
-                D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 2);
-                D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit2, 0);
-                nErrorLine = D2Common::PATH::DynamicPath::GetPathPointsSize(pDynamicPath);
-                if (!nErrorLine) {
-                  pBestTarget = (D2UnitStrc*)pUnit;
-                  nBestScore = nNodeListSaved;
-                }
-              }
-            }
-          }
-        }
-
-        *pCandidateCount = nCandidateCount;
-        *pBestScore = nBestScore;
-        return pBestTarget;
+        ++nCandidateCount;
       }
-    } while (true);
+
+      pNode = pNode->pPrev;
+    }
+
+    pNode = ppUnitNodes[1];
+    D2UnitStrc* pSecondTarget = nullptr;
+    int nSecondRisk = 0;
+    if (pNode) {
+      do {
+        D2UnitStrc* pCandidate = pNode->pUnit;
+        if (eUnitAct == pCandidate->nAct) {
+          const int nRisk = RiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
+          if (nSecondRisk < nRisk) {
+            nSecondRisk = nRisk;
+            pSecondTarget = pCandidate;
+          }
+        }
+
+        pNode = pNode->pPrev;
+      } while (pNode);
+
+      if (pSecondTarget && GetCollisionDistanceFromXY(pSecondTarget, nUnitPosX, nUnitPosY) < 5 && !D2Common::Units::IsInMeleeRange(pUnit2, pBestTarget, 0)) {
+        D2DynamicPathStrc* pPath = pUnit2->pPath.pDynamicPath;
+        D2Common::PATH::DynamicPath::SetTarget(pPath, pBestTarget);
+        D2Common::PATH::DynamicPath::PATH_SetPathType(pPath, 2);
+        D2Common::PATH::DynamicPath::PATH_CalculatePath(pPath, pUnit2, 0);
+        if (!D2Common::PATH::DynamicPath::GetPathPointsSize(pPath)) {
+          pBestTarget = pSecondTarget;
+          nBestRisk = nSecondRisk;
+        }
+      }
+    }
+
+    *pCandidateCount = nCandidateCount;
+    *pBestScore = nBestRisk;
+    return pBestTarget;
 }
 
 uint32_t __fastcall AI_BAAL_IsUnitInRange(D2UnitStrc * pUnit, int * pCandidate) {

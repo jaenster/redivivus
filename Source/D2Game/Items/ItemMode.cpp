@@ -970,55 +970,33 @@ void __fastcall ITEMMODE_UnequipItemStats(::SGAMEDATA * pGame, D2UnitStrc * pIte
 // Handles a player picking up a gold pile (pUnit=gold item, pUnit2=player). Computes how much gold fits under the player's inventory cap; if the pile has an owner, delegates to ChangeGoldForPlayer; if the player is in a party, splits via PARTY_SplitGoldToPartyMembers; otherwise credits directly via STATLIST_AddUnitStat. Removes the gold item from the room and deletes it. If the pile overflowed the cap, spawns the remainder as a new gold pile and plays a pickup sound (0x17).
 // 1.14d mac: 001b7699
 static void __stdcall PickingGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    eD2UnitType eUnitType;
-    uint32_t nGoldCap;
-    nGoldCap = D2Common::Units::GetInventoryGoldLimit(pUnit2);
-    int nPlayerGold;
-    nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0);
-    int nItemGold;
-    nItemGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-    DWORD nGoldOverflow;
-    nGoldOverflow = 0;
-    int nGoldToAdd;
-    nGoldToAdd = nItemGold;
-    if (nItemGold + nPlayerGold > (int)nGoldCap) {
-      nGoldToAdd = nGoldCap - nPlayerGold;
-      nGoldOverflow = nItemGold - nGoldToAdd;
+    const int32_t nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit2);
+    const int32_t nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0);
+    const int32_t nPileGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+    int32_t nOverflow = 0;
+    int32_t nPicked = nPileGold;
+    if (nPileGold + nPlayerGold > nGoldLimit) {
+      nPicked = nGoldLimit - nPlayerGold;
+      nOverflow = nPileGold - nPicked;
     }
 
-    D2UnitStrc* pOwner;
-    pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (!pOwner || pOwner->eUnitType != UNIT_PLAYER) {
-      uint16_t sPartyId;
-      sPartyId = UNIT::SUnit::GetPartyId(pUnit2);
-      if (sPartyId != 0xffff) {
-        nGoldOverflow = UNIT::Party::PARTY_SplitGoldToPartyMembers(pGame, pUnit2, nItemGold);
+    D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+    if (pOwner && pOwner->eUnitType == UNIT_PLAYER) {
+      UNIT::Party::ChangeGoldForPlayer(pUnit2, UNITSTAT_gold, nPicked);
+    } else if (UNIT::SUnit::GetPartyId(pUnit2) != 0xffff) {
+      nOverflow = UNIT::Party::PARTY_SplitGoldToPartyMembers(pGame, pUnit2, nPileGold);
+    } else if (pUnit2) {
+      const int32_t nNewGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0) + nPicked;
+      if (nNewGold < 0) {
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
+      } else if (pUnit2->eUnitType == UNIT_PLAYER && nNewGold > (int32_t)D2Common::Units::GetInventoryGoldLimit(pUnit2)) {
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
       } else {
-        if (pUnit2) {
-          nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0);
-          if (nPlayerGold + nGoldToAdd < 0) {
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
-          } else {
-            if (pUnit2->eUnitType == UNIT_PLAYER) {
-              nGoldCap = D2Common::Units::GetInventoryGoldLimit(pUnit2);
-              if (nPlayerGold + nGoldToAdd > (int)nGoldCap) {
-                D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_gold, 0, 0);
-                goto delete_gold_pile;
-              }
-            }
-
-            D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit2, UNITSTAT_gold, nGoldToAdd, 0);
-          }
-        }
+        D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit2, UNITSTAT_gold, nPicked, 0);
       }
-    } else {
-      UNIT::Party::ChangeGoldForPlayer(pUnit2, UNITSTAT_gold, nGoldToAdd);
     }
 
-    delete_gold_pile:
-    nPlayerGold = !pUnit ? -1 : pUnit->nUnitGUID;
-    eUnitType = !pUnit ? UNIT_COUNT : pUnit->eUnitType;
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), eUnitType, nPlayerGold);
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetTypeInline(pUnit), D2Common::Units::GetGUIDInline(pUnit));
     D2Common::Units::RemoveCollision_Vector(pUnit);
     D2Common::Unit::RemoveUnitFromRoom(pUnit);
     if (pUnit) {
@@ -1026,12 +1004,10 @@ static void __stdcall PickingGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
     }
 
     Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pUnit);
-    if ((int)nGoldOverflow <= 0) {
-      return;
+    if (nOverflow > 0) {
+      Items::Drop::DROP_SpawnGoldOnGround(pGame, pUnit2, nOverflow);
+      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit2, 0x17, pUnit2);
     }
-
-    Items::Drop::DROP_SpawnGoldOnGround(pGame, pUnit2, nGoldOverflow);
-    UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit2, 0x17, pUnit2);
 }
 
 // 1.14d mac: 001b75f8

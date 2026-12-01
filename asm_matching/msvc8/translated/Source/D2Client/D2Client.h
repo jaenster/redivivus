@@ -402,9 +402,9 @@ struct D2BNetClientCallbacksStrc {
     /* 0x08 */ int (__fastcall *pfnSendLogonRequest)(char *, char *);
     /* 0x0C */ BOOL (__stdcall *pfnWaitForLogonResponse)();
     /* 0x10 */ BOOL (__stdcall *pfnDisconnect)();
-    /* 0x14 */ void (__fastcall *pfnSendChatCommand)(uint8_t *);
+    /* 0x14 */ BOOL (__fastcall *pfnSendChatCommand)(uint8_t *);
     /* 0x18 */ void * (__stdcall *pfnGetChannelNamePtr)();
-    /* 0x1C */ void (__fastcall *pfnSendJoinChannel)(char *, int, int);
+    /* 0x1C */ BOOL (__fastcall *pfnSendJoinChannel)(char *, int, int);
     /* 0x20 */ char * (__fastcall *pfnSendGetChannelList)(int);
     /* 0x24 */ int (__fastcall *pfnDequeueMessage)(int *, void *);
     /* 0x28 */ int (__fastcall *pfnGetStateAndClear)(intptr_t *);
@@ -434,7 +434,7 @@ struct D2BNetClientCallbacksStrc {
     /* 0x88 */ int (*pfnLogIndent)(int, int);
     /* 0x8C */ BOOL (__fastcall *pfnGetEnterChatResponseFlags)(uint32_t *);
     /* 0x90 */ DWORD (__stdcall *pfnSendKeepAlive)();
-    /* 0x94 */ void (__stdcall *pfnDecodeCDKeys)();
+    /* 0x94 */ BOOL (__stdcall *pfnDecodeCDKeys)();
     /* 0x98 */ void * (__stdcall *pfnBnetLoadAndReturn)();
     /* 0x9C */ int (__fastcall *pfnSendChangePasswordRequest)(char *, char *, char *);
     /* 0xA0 */ BOOL (__fastcall *pfnWaitForChangePasswordResponse)(uint32_t *);

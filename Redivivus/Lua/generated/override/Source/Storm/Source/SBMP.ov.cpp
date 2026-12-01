@@ -58,9 +58,9 @@ D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodePcxFile", ::Storm::Source::SBMP::d2
 D2LUA_OV_CHECK("Storm.Source.SBMP.SBMP_DecodePcxMem", ::Storm::Source::SBMP::d2lua_ov_13602, "nppnppnpp");
 D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpDecodeImage", ::Storm::Source::SBMP::d2lua_ov_13603, "nnpnppnppp");
 D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpLoadImage", ::Storm::Source::SBMP::d2lua_ov_13604, "npppnppp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpSaveImageEx", ::Storm::Source::SBMP::d2lua_ov_13605, "vpppnnnn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpSaveImageEx", ::Storm::Source::SBMP::d2lua_ov_13605, "npppnnnn");
 D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpAllocLoadImage", ::Storm::Source::SBMP::d2lua_ov_13606, "nppppppnp");
-D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpSaveImage", ::Storm::Source::SBMP::d2lua_ov_13607, "vpppnnn");
+D2LUA_OV_CHECK("Storm.Source.SBMP.SBmpSaveImage", ::Storm::Source::SBMP::d2lua_ov_13607, "npppnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13580, "Storm.Source.SBMP.SBMP_ValidateTGAHeader", ::Storm::Source::SBMP::d2lua_ov_13580, 6, "np", "TGAHeaderStrc"),
@@ -88,9 +88,9 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(13602, "Storm.Source.SBMP.SBMP_DecodePcxMem", ::Storm::Source::SBMP::d2lua_ov_13602, 6, "nppnppnpp", "uint32_t|D2PcxHeaderStrc|uint8_t|uint8_t|int|int"),
     D2LUA_OV(13603, "Storm.Source.SBMP.SBmpDecodeImage", ::Storm::Source::SBMP::d2lua_ov_13603, 6, "nnpnppnppp", "void|void|uint8_t|uint32_t|uint32_t|uint32_t"),
     D2LUA_OV(13604, "Storm.Source.SBMP.SBmpLoadImage", ::Storm::Source::SBMP::d2lua_ov_13604, 6, "npppnppp", "char|void|void|uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(13605, "Storm.Source.SBMP.SBmpSaveImageEx", ::Storm::Source::SBMP::d2lua_ov_13605, 6, "vpppnnnn", "LPCSTR|uint8_t|uint8_t"),
+    D2LUA_OV(13605, "Storm.Source.SBMP.SBmpSaveImageEx", ::Storm::Source::SBMP::d2lua_ov_13605, 6, "npppnnnn", "LPCSTR|uint8_t|uint8_t"),
     D2LUA_OV(13606, "Storm.Source.SBMP.SBmpAllocLoadImage", ::Storm::Source::SBMP::d2lua_ov_13606, 6, "nppppppnp", "char|void|void|uint32_t|uint32_t|uint32_t|pfnSBmpAllocCallback"),
-    D2LUA_OV(13607, "Storm.Source.SBMP.SBmpSaveImage", ::Storm::Source::SBMP::d2lua_ov_13607, 6, "vpppnnn", "LPCSTR|uint8_t|uint8_t"),
+    D2LUA_OV(13607, "Storm.Source.SBMP.SBmpSaveImage", ::Storm::Source::SBMP::d2lua_ov_13607, 6, "npppnnn", "LPCSTR|uint8_t|uint8_t"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_Storm_Source_SBMP = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

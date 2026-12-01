@@ -4,9 +4,9 @@ name: linux
 # Win32Posix layer and D2OpenGL on libGL, for x86_64 and arm64. Each job builds the game with mods
 # (d2_modern), the native dedicated server (d2host) and the Lua host's test, runs that test and the
 # Win32Posix layer's tests headless, builds the server library (redivivus_server, shared and
-# static) and runs its C test, starts d2host, and packs a tarball. No MPQs, so neither the game
-# nor a server that listens is run here: the library's test checks its API contract and skips
-# the part that needs the data.
+# static) and runs its C test, checks that the server links no SDL, starts d2host (also in a
+# slim container), and packs a tarball. No MPQs, so neither the game nor a server that listens is
+# run here: the library's test checks its API contract and skips the part that needs the data.
 on:
   push:
     paths:
@@ -105,11 +105,29 @@ jobs:
             echo "== $t"; "build-linux/$t"
           done
 
+      # The server is headless: d2host, the shared library, the static library and the tests
+      # link no SDL (nor any display or audio library), only the C and C++ runtimes.
+      - name: The server links no SDL
+        run: |
+          status=0
+          for f in d2host libredivivus_server.so.1 redivivus_server_test redivivus_server_test_shared; do
+            needed=$(readelf -d "build-linux/$f" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p')
+            echo "$f: $(echo $needed)"
+            for lib in $needed; do
+              case "$lib" in
+                libc.so.*|libm.so.*|libstdc++.so.*|libgcc_s.so.*|ld-linux*|libpthread.so.*|libdl.so.*|libredivivus_server.so.*) ;;
+                *) echo "::error::$f needs $lib"; status=1 ;;
+              esac
+            done
+          done
+          if nm -u build-linux/libredivivus_server.a 2>/dev/null | grep -w 'SDL_[A-Za-z0-9_]*'; then
+            echo "::error::libredivivus_server.a calls SDL"; status=1
+          fi
+          exit $status
+
       # The library exports its API and nothing else; its test runs against the static and the
       # shared build. Without MPQs it checks the contract and says what it skipped.
       - name: The server library and its test
-        env:
-          SDL_VIDEODRIVER: dummy
         run: |
           nm -D --defined-only build-linux/libredivivus_server.so | awk '{print $3}' | grep -vx '_init\|_fini' | sort > exports.txt
           grep '^rd_' Redivivus/Server/redivivus_server.syms | sort > expected.txt
@@ -134,6 +152,19 @@ jobs:
           test "$status" = 1
           grep -q "Redivivus dedicated server" d2host.log
           grep -q "the data archives did not open" d2host.log
+
+      # The same start in a slim container with nothing but the C and C++ runtimes: no SDL, no
+      # X11, no audio. Built against Ubuntu 24.04's glibc, so Debian 13.
+      - name: d2host starts in a slim container
+        run: |
+          set +e
+          docker run --rm -v "$PWD/build-linux:/opt/redivivus:ro" -e XDG_DATA_HOME=/tmp \
+            debian:trixie-slim /opt/redivivus/d2host -exitafter 5 > d2host-slim.log 2>&1
+          status=$?
+          set -e
+          cat d2host-slim.log
+          test "$status" = 1
+          grep -q "the data archives did not open" d2host-slim.log
 
       - name: Pack the release tarball
         run: |

@@ -2075,7 +2075,7 @@ uint32_t __fastcall SKILLMONST_GetMonFrenzySequenceFrame(D2UnitStrc * pUnit) {
     int32_t nTotalFrames;
     int nNextFrame;
     int nFrameIdx;
-    uint32_t nEventFrame;
+    int32_t nEventFrame;
     int32_t nCurFrameShifted;
     uint8_t byEventVal;
     D2MonSeqTxt* pSeqTxt = D2Common::Merc::MERC_GetSequenceTxt(pUnit);

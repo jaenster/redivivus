@@ -53,7 +53,7 @@ D2LUA_OV_CHECK("D2Client.UI.Hireables.INPUT_HireableLongPress", ::D2Client::UI::
 D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_InitializeHirelingIconsUI", ::D2Client::UI::Hireables::d2lua_ov_2652, "v");
 D2LUA_OV_CHECK("D2Client.UI.Hireables.DrawHealthBar", ::D2Client::UI::Hireables::d2lua_ov_2653, "vnnn");
 D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_DrawHirelingNameFromUnit", ::D2Client::UI::Hireables::d2lua_ov_2654, "vwnn");
-D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_DrawPartyMembersHirelingIcons", ::D2Client::UI::Hireables::d2lua_ov_2655, "npppw");
+D2LUA_OV_CHECK("D2Client.UI.Hireables.UI_DrawPartyMembersHirelingIcons", ::D2Client::UI::Hireables::d2lua_ov_2655, "nppwp");
 D2LUA_OV_CHECK("D2Client.UI.Hireables.HIRELING_DrawPortraitIcon", ::D2Client::UI::Hireables::d2lua_ov_2656, "nwppp");
 D2LUA_OV_CHECK("D2Client.UI.Hireables.HIRELING_DrawPetIcon", ::D2Client::UI::Hireables::d2lua_ov_2657, "nwppnp");
 D2LUA_OV_CHECK("D2Client.UI.Hireables.HIRELING_DrawSummonIcon", ::D2Client::UI::Hireables::d2lua_ov_2658, "nwppnp");
@@ -82,7 +82,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2652, "D2Client.UI.Hireables.UI_InitializeHirelingIconsUI", ::D2Client::UI::Hireables::d2lua_ov_2652, 4, "v", ""),
     D2LUA_OV(2653, "D2Client.UI.Hireables.DrawHealthBar", ::D2Client::UI::Hireables::d2lua_ov_2653, 4, "vnnn", ""),
     D2LUA_OV(2654, "D2Client.UI.Hireables.UI_DrawHirelingNameFromUnit", ::D2Client::UI::Hireables::d2lua_ov_2654, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(2655, "D2Client.UI.Hireables.UI_DrawPartyMembersHirelingIcons", ::D2Client::UI::Hireables::d2lua_ov_2655, 4, "npppw", "int|int|int|D2UnitStrc"),
+    D2LUA_OV(2655, "D2Client.UI.Hireables.UI_DrawPartyMembersHirelingIcons", ::D2Client::UI::Hireables::d2lua_ov_2655, 4, "nppwp", "int|int|D2UnitStrc|int"),
     D2LUA_OV(2656, "D2Client.UI.Hireables.HIRELING_DrawPortraitIcon", ::D2Client::UI::Hireables::d2lua_ov_2656, 4, "nwppp", "D2UnitStrc|int|int|int"),
     D2LUA_OV(2657, "D2Client.UI.Hireables.HIRELING_DrawPetIcon", ::D2Client::UI::Hireables::d2lua_ov_2657, 4, "nwppnp", "D2UnitStrc|int|int|int"),
     D2LUA_OV(2658, "D2Client.UI.Hireables.HIRELING_DrawSummonIcon", ::D2Client::UI::Hireables::d2lua_ov_2658, 4, "nwppnp", "D2UnitStrc|int32_t|int|int32_t"),

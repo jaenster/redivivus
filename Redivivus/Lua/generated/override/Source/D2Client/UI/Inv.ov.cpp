@@ -190,7 +190,7 @@ namespace D2Client::UI::Inv { constexpr auto d2lua_ov_2844 = &StaticInit_gpInvRe
 
 D2LUA_OV_CHECK("D2Client.UI.Inv.InitializeiInventoryPages", ::D2Client::UI::Inv::d2lua_ov_2661, "v");
 D2LUA_OV_CHECK("D2Client.UI.Inv.InitializeColors", ::D2Client::UI::Inv::d2lua_ov_2662, "v");
-D2LUA_OV_CHECK("D2Client.UI.Inv.DrawItemSolidBackground", ::D2Client::UI::Inv::d2lua_ov_2663, "vnnnnnp");
+D2LUA_OV_CHECK("D2Client.UI.Inv.DrawItemSolidBackground", ::D2Client::UI::Inv::d2lua_ov_2663, "vpnnnnn");
 D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawBodySlotHighlight", ::D2Client::UI::Inv::d2lua_ov_2664, "vpn");
 D2LUA_OV_CHECK("D2Client.UI.Inv.IsInInventoryScreenRange", ::D2Client::UI::Inv::d2lua_ov_2665, "nnn");
 D2LUA_OV_CHECK("D2Client.UI.Inv.IsInTradepage1ScreenRange", ::D2Client::UI::Inv::d2lua_ov_2666, "nnn");
@@ -375,7 +375,7 @@ D2LUA_OV_CHECK("D2Client.UI.Inv.StaticInit_gpInvRecipeScrollImage", ::D2Client::
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2661, "D2Client.UI.Inv.InitializeiInventoryPages", ::D2Client::UI::Inv::d2lua_ov_2661, 4, "v", ""),
     D2LUA_OV(2662, "D2Client.UI.Inv.InitializeColors", ::D2Client::UI::Inv::d2lua_ov_2662, 4, "v", ""),
-    D2LUA_OV(2663, "D2Client.UI.Inv.DrawItemSolidBackground", ::D2Client::UI::Inv::d2lua_ov_2663, 4, "vnnnnnp", "D2GridScreenCoordinates"),
+    D2LUA_OV(2663, "D2Client.UI.Inv.DrawItemSolidBackground", ::D2Client::UI::Inv::d2lua_ov_2663, 4, "vpnnnnn", "D2GridScreenCoordinates"),
     D2LUA_OV(2664, "D2Client.UI.Inv.INV_DrawBodySlotHighlight", ::D2Client::UI::Inv::d2lua_ov_2664, 4, "vpn", "D2InventoryEntryStrc"),
     D2LUA_OV(2665, "D2Client.UI.Inv.IsInInventoryScreenRange", ::D2Client::UI::Inv::d2lua_ov_2665, 4, "nnn", ""),
     D2LUA_OV(2666, "D2Client.UI.Inv.IsInTradepage1ScreenRange", ::D2Client::UI::Inv::d2lua_ov_2666, 4, "nnn", ""),
@@ -420,7 +420,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(2705, "D2Client.UI.Inv.INV_GetGoldButtonY", ::D2Client::UI::Inv::d2lua_ov_2705, 4, "n", ""),
     D2LUA_OV(2706, "D2Client.UI.Inv.INV_IsInteractiveMode", ::D2Client::UI::Inv::d2lua_ov_2706, 4, "n", ""),
     D2LUA_OV(2707, "D2Client.UI.Inv.INV_IsInteractiveModeEx", ::D2Client::UI::Inv::d2lua_ov_2707, 4, "n", ""),
-    D2LUA_OV(2708, "D2Client.UI.Inv.INV_CalcGridCellFromMouse", ::D2Client::UI::Inv::d2lua_ov_2708, 4, "vwnnppp", "D2UnitStrc|uint32_t|uint32_t|D2InventoryLayout"),
+    D2LUA_OV(2708, "D2Client.UI.Inv.INV_CalcGridCellFromMouse", ::D2Client::UI::Inv::d2lua_ov_2708, 4, "vwnnppp", "D2UnitStrc|int32_t|int32_t|D2InventoryLayout"),
     D2LUA_OV(2709, "D2Client.UI.Inv.INV_CheckActionThrottle", ::D2Client::UI::Inv::d2lua_ov_2709, 4, "n", ""),
     D2LUA_OV(2710, "D2Client.UI.Inv.Unreferenced_00486d70", ::D2Client::UI::Inv::d2lua_ov_2710, 4, "n", ""),
     D2LUA_OV(2711, "D2Client.UI.ui.INV_IsCurrentInventoryPage1Or2", ::D2Client::UI::ui::d2lua_ov_2711, 4, "n", ""),

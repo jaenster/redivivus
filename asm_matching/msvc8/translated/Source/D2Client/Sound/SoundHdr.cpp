@@ -741,92 +741,76 @@ void __stdcall SOUNDHDR_ShutdownCleanup() {
 // @sourcefile .\Sound\SoundHdr.cpp
 // 1.14d mac: 000955f7
 void __fastcall SOUNDHDR_LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int32_t bRespectRecency) {
-    void* pSoundData;
     D2SoundsTxt* pSound;
-    char szPath[80];
-    D2MPQFileStrc* pMpqFile;
-    int32_t* pSoundDataBytes;
-    char* szSourceFile;
-    if (!pTxtSounds || nSoundId < 0 || nSoundId >= nTxtSoundsSize) {
-      pSound = 0;
+    if (pTxtSounds && nSoundId >= 0 && nSoundId < nTxtSoundsSize) {
+      pSound = &pTxtSounds[nSoundId];
     } else {
-      pSound = pTxtSounds + nSoundId;
+      pSound = nullptr;
     }
 
-    int nNowVolume = gnCurrentGameAudioVolume;
+    int nSavedVolume = gnCurrentGameAudioVolume;
     if (pSound->bFileNotFound) {
       return;
     }
 
-    int nLoadStateOrBytes = pSound->nLoadState;
-    if (nLoadStateOrBytes == 2) {
+    if (pSound->nLoadState == 2) {
       return;
     }
 
-    int32_t bForceSyncLocal = bForceSync;
-    if (nLoadStateOrBytes == 1) {
-      if (!bForceSync) {
-        return;
-      }
-      if (true && bForceSync) {
-        SOUNDHDR_CompleteAsyncLoad(pSound);
-        return;
-      }
-    }
-    if (nLoadStateOrBytes) {
+    if (pSound->nLoadState == 1 && !bForceSync) {
       return;
     }
 
+    if (pSound->nLoadState == 1 && bForceSync) {
+      SOUNDHDR_CompleteAsyncLoad(pSound);
+      return;
+    }
+
+    if (pSound->nLoadState) {
+      return;
+    }
+
+    char szPath[0x50];
+    D2MPQFileStrc* pMpqFile;
     SOUNDHDR_BuildSoundPath(nSoundId, szPath);
-    int32_t nResult = Fog::Source::SFile::ARCHIVE_OpenD2FileWrap(szPath, &pMpqFile);
-    if (!nResult) {
+    if (!Fog::Source::SFile::ARCHIVE_OpenD2FileWrap(szPath, &pMpqFile)) {
       pSound->bFileNotFound = 1;
       return;
     }
 
-    DWORD nFileSize = Fog::Source::SFile::ERRORMANAGER_FGetFileSize(pMpqFile, (LPDWORD)0x0);
+    DWORD nFileSize = Fog::Source::SFile::ERRORMANAGER_FGetFileSize(pMpqFile, nullptr);
     Fog::Source::SFile::ERRORMANAGER_FCloseFile(pMpqFile);
     if (gnSoundBufferBytesLoaded + nFileSize > gnSoundBufferMaxBytes) {
-      BOOL BVar1;
-      BVar1 = SOUNDHDR_EvictLeastRecentlyUsed(gnSoundBufferBytesLoaded - gnSoundBufferMaxBytes + nFileSize, bForceSyncLocal, bRespectRecency);
-      if (!BVar1) {
-        gnSoundEvictedAudioVolume = nNowVolume;
+      DWORD nBytesToFree = gnSoundBufferBytesLoaded - gnSoundBufferMaxBytes + nFileSize;
+      if (!SOUNDHDR_EvictLeastRecentlyUsed(nBytesToFree, bForceSync, bRespectRecency)) {
+        gnSoundEvictedAudioVolume = nSavedVolume;
         return;
       }
     }
-    if (bForceSyncLocal) {
-      nResult = 0x301;
-      szSourceFile = ".\\Sound\\SoundHdr.cpp";
-      pSoundDataBytes = &pSound->nSoundDataBytes;
-      pSoundData = D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::ReturnZero(), szPath, (uint32_t*)pSoundDataBytes, szSourceFile, nResult);
-      pSound->pSoundDataBuffer = pSoundData;
-      if (pSoundData) {
-        nLoadStateOrBytes = pSound->nSoundDataBytes;
-        if (nLoadStateOrBytes) {
-          gnSoundBufferBytesLoaded += nLoadStateOrBytes;
-          SOUNDHDR_UpdateLRUTimestamp(nSoundId);
-          pSound->nLoadState = 2;
-          GAME::Sound::SOUND_ParseStreamWavHeader(pSound);
-          return;
-        }
+
+    if (bForceSync) {
+      pSound->pSoundDataBuffer = D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::ReturnZero(), szPath, (uint32_t*)&pSound->nSoundDataBytes, ".\\Sound\\SoundHdr.cpp", 0x301);
+      if (!pSound->pSoundDataBuffer || !pSound->nSoundDataBytes) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x302);
+        exit(-1);
       }
 
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x302);
-      exit(-1);
-    }
-
-    D2AsyncData_Line0x128* pAsyncData = Fog::Src::AsyncData::STRUCT_AllocAsyncData_Line0x128(nullptr, szPath, 1, 0, -1, nullptr, nullptr, -2, ".\\Sound\\SoundHdr.cpp", 0x31b);
-    pSound->pAsyncData = pAsyncData;
-    if (!pAsyncData) {
+      gnSoundBufferBytesLoaded += pSound->nSoundDataBytes;
+      SOUNDHDR_UpdateLRUTimestamp(nSoundId);
+      pSound->nLoadState = 2;
+      GAME::Sound::SOUND_ParseStreamWavHeader(pSound);
       return;
     }
 
-    size_t nReadSize = Fog::Src::AsyncData::ASYNCDATA_GetReadSize(pAsyncData);
-    gnSoundBufferBytesLoaded += nReadSize;
-    pSound->nSoundDataBytes = nReadSize;
-    SOUNDHDR_UpdateLRUTimestamp(nSoundId);
-    gnSoundAsyncLoadCount++;
-    pSound->nLoadState = 1;
+    pSound->pAsyncData = Fog::Src::AsyncData::STRUCT_AllocAsyncData_Line0x128(nullptr, szPath, 1, 0, -1, nullptr, nullptr, -2, ".\\Sound\\SoundHdr.cpp", 0x31b);
+    if (pSound->pAsyncData) {
+      size_t nReadSize = Fog::Src::AsyncData::ASYNCDATA_GetReadSize((D2AsyncData_Line0x128*)pSound->pAsyncData);
+      gnSoundBufferBytesLoaded += nReadSize;
+      pSound->nSoundDataBytes = nReadSize;
+      SOUNDHDR_UpdateLRUTimestamp(nSoundId);
+      gnSoundAsyncLoadCount += 1;
+      pSound->nLoadState = 1;
+    }
 }
 
 // 1.14d mac: 000954f1

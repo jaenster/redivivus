@@ -498,41 +498,28 @@ uint32_t __stdcall BenchmarkCpuSpeed() {
     LARGE_INTEGER qpcStart;
     LARGE_INTEGER qpcEnd;
     LARGE_INTEGER qpcFreq;
-    PFN_GetCurrentThread pfnGetCurrentThread = GetCurrentThread;
-    HANDLE hThread = GetCurrentThread();
-    int nPriority = GetThreadPriority(hThread);
-    if (nPriority != 0x7fffffff) {
-      /* int nPriority for SetThreadPriority */ hThread = GetCurrentThread();
-      /* HANDLE hThread for SetThreadPriority */ SetThreadPriority(hThread, nPriority);
+    int nPriority = GetThreadPriority(GetCurrentThread());
+    if (nPriority != THREAD_PRIORITY_ERROR_RETURN) {
+      SetThreadPriority(GetCurrentThread(), nPriority);
     }
 
     DWORD nTickStart = GetTickCount();
-    /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&qpcStart);
+    QueryPerformanceCounter(&qpcStart);
     int64_t nTscStart = GetTimestamp();
-    DWORD nTickNow = GetTickCount();
-    uint32_t nElapsedMs = nTickNow - nTickStart;
-    while (nElapsedMs < 10) {
-      /* DWORD dwMilliseconds for Sleep */ Sleep(0);
-      nTickNow = GetTickCount();
-      pfnGetCurrentThread = GetCurrentThread;
-      nElapsedMs = nTickNow - nTickStart;
+    while (GetTickCount() - nTickStart < 10) {
+      Sleep(0);
     }
 
-    hThread = (*pfnGetCurrentThread)();
-    /* HANDLE hThread for GetThreadPriority */ nPriority = GetThreadPriority(hThread);
-    if (nPriority != 0x7fffffff) {
-      /* int nPriority for SetThreadPriority */ hThread = (*pfnGetCurrentThread)();
-      /* HANDLE hThread for SetThreadPriority */ SetThreadPriority(hThread, nPriority);
+    nPriority = GetThreadPriority(GetCurrentThread());
+    if (nPriority != THREAD_PRIORITY_ERROR_RETURN) {
+      SetThreadPriority(GetCurrentThread(), nPriority);
     }
 
-    /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&qpcEnd);
-    int64_t nMhz = GetTimestamp();
+    QueryPerformanceCounter(&qpcEnd);
+    int64_t nTscEnd = GetTimestamp();
     GetTickCount();
-    /* LARGE_INTEGER * lpFrequency for QueryPerformanceFrequency */ QueryPerformanceFrequency(&qpcFreq);
-    nMhz = _allmul((uint32_t)(nMhz - nTscStart), (int)((uint64_t)(nMhz - nTscStart) >> 0x20), qpcFreq.u.LowPart, qpcFreq.u.HighPart);
-    nMhz = _alldiv((uint32_t)nMhz, (uint32_t)((uint64_t)nMhz >> 0x20), qpcEnd.u.LowPart - qpcStart.u.LowPart, qpcEnd.u.HighPart - qpcStart.u.HighPart - (uint32_t)(qpcEnd.u.LowPart < qpcStart.u.LowPart));
-    nMhz = nMhz / 1000000;
-    return (uint32_t)nMhz;
+    QueryPerformanceFrequency(&qpcFreq);
+    return (uint32_t)((nTscEnd - nTscStart) * qpcFreq.QuadPart / (qpcEnd.QuadPart - qpcStart.QuadPart) / 1000000);
 }
 #endif
 

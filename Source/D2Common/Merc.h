@@ -195,7 +195,7 @@ int32_t __stdcall GetCounter2(struct D2UnitStrc * pUnit);
 // 2022.01.09 - dzik
 void __stdcall ANIM_GetSequenceFrameInfo(struct D2MonSeqTxt * pSeqData, int32_t nStartFrame, int32_t nEndFrame, uint32_t * pnMode, uint32_t * pnFrame, uint32_t * pnDirection, uint32_t * pnEvent);
 // 2022.01.09 - dzik
-void __stdcall ANIM_GetEventFrame(struct D2MonSeqTxt * pSeqData, int32_t nFrameIdx, uint32_t * pnEvent);
+void __stdcall ANIM_GetEventFrame(struct D2MonSeqTxt * pSeqData, int32_t nFrameIdx, int32_t * pnEvent);
 // 2022.01.09 - dzik
 uint16_t * __fastcall GetMercTypeString(uint32_t nIndex);
 // 2022.01.09 - dzik

@@ -68,7 +68,7 @@ D2LUA_OV_CHECK("D2Client.UI.Party.DRAW_UI_PartyWindow_II", ::D2Client::UI::Party
 D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyButtonTextWithTooltip", ::D2Client::UI::Party::d2lua_ov_3001, "vnnnnnnn");
 D2LUA_OV_CHECK("D2Client.UI.Party.ROSTER_DrawPlayerTooltip", ::D2Client::UI::Party::d2lua_ov_3002, "vp");
 D2LUA_OV_CHECK("D2Client.UI.Party.UI_HandlePartyButtonTooltips", ::D2Client::UI::Party::d2lua_ov_3003, "v");
-D2LUA_OV_CHECK("D2Client.UI.Party.ClickParty_II", ::D2Client::UI::Party::d2lua_ov_3004, "nnp");
+D2LUA_OV_CHECK("D2Client.UI.Party.ClickParty_II", ::D2Client::UI::Party::d2lua_ov_3004, "npn");
 D2LUA_OV_CHECK("D2Client.UI.Party.UI_HandlePartyButtonClick", ::D2Client::UI::Party::d2lua_ov_3005, "vppn");
 D2LUA_OV_CHECK("D2Client.UI.Party.INPUT_PartyScreenLeftClick", ::D2Client::UI::Party::d2lua_ov_3006, "vp");
 D2LUA_OV_CHECK("D2Client.UI.Party.INPUT_PartyScreenMouseUp", ::D2Client::UI::Party::d2lua_ov_3007, "vp");
@@ -106,7 +106,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3001, "D2Client.UI.Party.UI_DrawPartyButtonTextWithTooltip", ::D2Client::UI::Party::d2lua_ov_3001, 4, "vnnnnnnn", ""),
     D2LUA_OV(3002, "D2Client.UI.Party.ROSTER_DrawPlayerTooltip", ::D2Client::UI::Party::d2lua_ov_3002, 4, "vp", "D2RosterStrc"),
     D2LUA_OV(3003, "D2Client.UI.Party.UI_HandlePartyButtonTooltips", ::D2Client::UI::Party::d2lua_ov_3003, 4, "v", ""),
-    D2LUA_OV(3004, "D2Client.UI.Party.ClickParty_II", ::D2Client::UI::Party::d2lua_ov_3004, 4, "nnp", "D2RosterStrc"),
+    D2LUA_OV(3004, "D2Client.UI.Party.ClickParty_II", ::D2Client::UI::Party::d2lua_ov_3004, 4, "npn", "D2RosterStrc"),
     D2LUA_OV(3005, "D2Client.UI.Party.UI_HandlePartyButtonClick", ::D2Client::UI::Party::d2lua_ov_3005, 4, "vppn", "D2UiPartyStrc|D2RosterStrc"),
     D2LUA_OV(3006, "D2Client.UI.Party.INPUT_PartyScreenLeftClick", ::D2Client::UI::Party::d2lua_ov_3006, 4, "vp", "D2UIMouseMsgStrc"),
     D2LUA_OV(3007, "D2Client.UI.Party.INPUT_PartyScreenMouseUp", ::D2Client::UI::Party::d2lua_ov_3007, 4, "vp", "D2UIMouseMsgStrc"),

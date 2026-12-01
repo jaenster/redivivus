@@ -14,6 +14,7 @@
 #include <mmsystem.h>  // timeBeginPeriod, timeEndPeriod (winmm)
 #endif
 
+#include <cstdio>
 #include <cstring>
 #include <new>
 
@@ -62,13 +63,27 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
     }
 
     D2Game::GAME::Server::SetupAsBnetServer(BuildRealmTable());
-    D2Net::Game::Server::QSERVER_CreateAndInit(CONNECTIONTYPE_SERVER, GAMETYPE_BNET);
+    // QSERVER_CreateAndInit, on the config's port and stream. The per-address limit is the one
+    // the engine's own host sets once the listener is up (NET_SetPlayersCount; Fog's game server
+    // starts at 1); it is left alone unless the config asks.
+    const ListenerConfig & tListener = Listener();
+    D2Net::Game::Server::QSERVER_CreateAndInitServer(CONNECTIONTYPE_SERVER, GAMETYPE_BNET, tListener.nPort, tListener.bRawStream ? 1 : 0);
+    if (tListener.nConnectionsPerIp != 0) {
+        D2Net::Game::Server::NET_SetPlayersCount(tListener.nConnectionsPerIp);
+    }
     D2Net::Game::Server::NET_HACK_SetUseQServerHack(0);
     BuildGameTable();
     static int sInitState = 1;      // any non-null value; the engine only tests it
     D2Game::GAME::Server::QSERVER_SetGlobalInstance(gpServerGameTable, &sInitState);
     D2Game::GAME::Server::QSERVER_InitializeServerState();
-    LogInfo("server up (%s), ticking", pIni && pIni->bNOSAVE ? "no saves" : "realm saves");
+    char szPerAddress[16];
+    if (tListener.nConnectionsPerIp < 0) {
+        strcpy(szPerAddress, "no limit");
+    } else {
+        snprintf(szPerAddress, sizeof(szPerAddress), "%d", tListener.nConnectionsPerIp ? (int)tListener.nConnectionsPerIp : 1);
+    }
+    LogInfo("server up on TCP %u (%s stream, connections per address: %s, %s), ticking", (unsigned)tListener.nPort,
+        tListener.bRawStream ? "raw" : "compressed", szPerAddress, pIni && pIni->bNOSAVE ? "no saves" : "realm saves");
 
     const DWORD dwStart = GetTickCount();
     unsigned long nTicks = 0;

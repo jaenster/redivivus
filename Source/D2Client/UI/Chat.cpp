@@ -808,59 +808,65 @@ BOOL __stdcall CHAT_ParseCommand(char * * ppszText, uint8_t * pbCommandType, cha
     }
 }; D2_STATIC_GUARD(gaChatCommandTable, "D2Client::UI::Chat::CHAT_ParseCommand::gaChatCommandTable");
 
-    eD2GSGameType eGameType;
-    int32_t nCompareResult;
-    char* pScan;
-    char szInputCopy[256];
-    char szToken[260];
-    char cScanChar;
+    char szInputCopy[0x100];
+    char szToken[0x104];
     char* pszCursor = szInputCopy;
     *szOutParam = '\0';
     strncpy(szInputCopy, *ppszText, 0x100);
     int nInputLen = Storm::Source::SSTR::SStrLen(pszCursor);
-    int nCmdIndex = 0;
-    do {
-      uint32_t nCmdLen;
-      nCmdLen = Storm::Source::SSTR::SStrLen(gaChatCommandTable[nCmdIndex].pszCommand);
-      if (gaChatCommandTable[nCmdIndex].bAllowedInSinglePlayer || (eGameType = GAME::Game::CLIENT_GetD2GSGameType() , eGameType != GAMETYPE_SINGLEPLAYER)) {
-        if (gaChatCommandTable[nCmdIndex].nCommandType == 3) {
-          if (nInputLen >= (int)nCmdLen) {
-            nCompareResult = Storm::Source::SSTR::SStrCmpI(pszCursor, gaChatCommandTable[nCmdIndex].pszCommand, nCmdLen);
-            if (!nCompareResult) {
-              *pbCommandType = (uint8_t)gaChatCommandTable[nCmdIndex].nCommandType;
-              return 1;
-            }
-          }
-        } else if (nInputLen > (int)nCmdLen && (nCompareResult = Storm::Source::SSTR::SStrCmpI(pszCursor, gaChatCommandTable[nCmdIndex].pszCommand, nCmdLen) , !nCompareResult) && pszCursor[nCmdLen] != '\0') {
-          pszCursor += nCmdLen;
-          if (!gaChatCommandTable[nCmdIndex].bTakesParameter) {
-            *ppszText += nCmdLen;
-            *pbCommandType = (uint8_t)gaChatCommandTable[nCmdIndex].nCommandType;
-            return 1;
-          }
+    for (int i = 0; i < 3; i++) {
+      int nCmdLen = Storm::Source::SSTR::SStrLen(gaChatCommandTable[i].pszCommand);
+      if (!gaChatCommandTable[i].bAllowedInSinglePlayer && GAME::Game::CLIENT_GetD2GSGameType() == GAMETYPE_SINGLEPLAYER) {
+        continue;
+      }
 
-          Storm::Source::SSTR::SStrTokenize(&pszCursor, szToken, 0x100, " ", nullptr);
-          if (strlen(pszCursor) == 0) {
-            return 0;
-          }
-          if ((uint32_t)(int)strlen(szToken) >= 0x32) {
-            return 0;
-          }
-
-          Storm::Source::SSTR::SStrCopy(szOutParam, szToken, 0x7fffffff);
-          pScan = szToken;
-          pScan = pScan + strlen(pScan) + 1;
-          *ppszText += (int)(pScan - (szToken + 1) + nCmdLen + 1);
-          *pbCommandType = (uint8_t)gaChatCommandTable[nCmdIndex].nCommandType;
-          return 1;
+      if (gaChatCommandTable[i].nCommandType == 3) {
+        if (nInputLen < nCmdLen) {
+          continue;
         }
+
+        if (Storm::Source::SSTR::SStrCmpI(pszCursor, gaChatCommandTable[i].pszCommand, nCmdLen)) {
+          continue;
+        }
+
+        *pbCommandType = (uint8_t)gaChatCommandTable[i].nCommandType;
+        return 1;
       }
 
-      nCmdIndex++;
-      if ((intptr_t)&gaChatCommandTable[nCmdIndex] >= (intptr_t)((char*)&gaChatCommandTable + sizeof(gaChatCommandTable))) {
-        return 0;
+      if (nInputLen <= nCmdLen) {
+        continue;
       }
-    } while (true);
+
+      if (Storm::Source::SSTR::SStrCmpI(pszCursor, gaChatCommandTable[i].pszCommand, nCmdLen)) {
+        continue;
+      }
+
+      if (!pszCursor[nCmdLen]) {
+        continue;
+      }
+
+      pszCursor += nCmdLen;
+      if (gaChatCommandTable[i].bTakesParameter) {
+        Storm::Source::SSTR::SStrTokenize(&pszCursor, szToken, 0x100, " ", nullptr);
+        if (!strlen(pszCursor)) {
+          return 0;
+        }
+
+        if (strlen(szToken) >= 0x32) {
+          return 0;
+        }
+
+        Storm::Source::SSTR::SStrCopy(szOutParam, szToken, 0x7fffffff);
+        *ppszText += strlen(szToken) + nCmdLen + 1;
+      } else {
+        *ppszText += nCmdLen;
+      }
+
+      *pbCommandType = (uint8_t)gaChatCommandTable[i].nCommandType;
+      return 1;
+    }
+
+    return 0;
 }
 
 // 1.14d mac: 0009efb8

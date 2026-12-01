@@ -1378,7 +1378,7 @@ uint32_t __fastcall DrawItemGfx(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
 }
 
 // 1.14d mac: 00067787
-void __fastcall D2GFX_DrawSolidRectExBySize(int32_t nStartX, int32_t nStartY, int32_t nSizeX, int32_t nSizeY, int32_t nColor, DRAWMODE nDrawMode) {
+void __fastcall D2GFX_DrawSolidRectExBySize(int32_t nStartX, int32_t nStartY, int32_t nSizeX, int32_t nSizeY, uint8_t nColor, DRAWMODE nDrawMode) {
     D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nStartX, nStartY, nSizeX + nStartX, nSizeY + nStartY, nColor, nDrawMode);
 }
 

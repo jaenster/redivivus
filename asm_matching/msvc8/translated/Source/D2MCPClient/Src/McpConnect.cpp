@@ -974,13 +974,10 @@ BOOL __fastcall NET_MCP_CLIENT_Incoming0x0C(char * pBytes, uint32_t nSize) {
 
 // Handles incoming MCP packet 0x0E. Parses the null-terminated string starting at offset 1 of the packet data and forwards it with its computed length.
 // 1.14d mac: 002cc362
-bool __fastcall NET_MCP_CLIENT_Incoming0x0E(char * pBytes, uint32_t nSize) {
-    char cByte;
+BOOL __fastcall NET_MCP_CLIENT_Incoming0x0E(char * pBytes, uint32_t nSize) {
     char* szGameName = pBytes + 1;
-    char* pszScan = szGameName;
-    pszScan = pszScan + strlen(pszScan) + 1;
-    MCPCONNECT_SetGameNameAndPassword(1, szGameName, szGameName + (int)(pszScan - (pBytes + 2) + 1));
-    return true;
+    MCPCONNECT_SetGameNameAndPassword(1, szGameName, szGameName + strlen(szGameName) + 1);
+    return TRUE;
 }
 
 // 1.14d mac: 002cc39c
@@ -1144,7 +1141,7 @@ BOOL __fastcall HandleIncomingPacket(char * pBytes, uint32_t nSize) {
     &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0B,
     &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0C,
     &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0D,
-    (D2NET_CLIENT_MCPtoCLT)&D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0E,
+    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0E,
     &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0F,
     &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x10,
     &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x11,

@@ -141,7 +141,7 @@ export interface NS_Bnclient_BnSend<T extends Tier> {
     readonly "BNNEWS_AllocateNewsEntry": EngineFunction<(this: void, pNewsTable: P<T, "uint32_t"> | undefined) => number>;
     readonly "BNNEWS_ClearNewsTable": EngineFunction<(this: void, pNewsTable: P<T, "D2BnNewsTableStrc"> | undefined) => void>;
     readonly "BNNEWS_DecodeCDKey26Char": EngineFunction<(this: void, szCDKey: P<T, "char"> | undefined, pOutValue1: P<T, "uint32_t"> | undefined, pOutValue2: P<T, "uint32_t"> | undefined, pOutValue3: P<T, "uint16_t"> | undefined) => number>;
-    readonly "BNNEWS_DecodeCDKeys": EngineFunction<(this: void) => void>;
+    readonly "BNNEWS_DecodeCDKeys": EngineFunction<(this: void) => number>;
     readonly "BNNEWS_DestroyNewsTable": EngineFunction<(this: void, pNewsTable: P<T, "D2BnNewsTableStrc"> | undefined, bFreeMemory: number) => P<T, "void"> | undefined>;
     readonly "BNNEWS_EnsureCapacity": EngineFunction<(this: void, pNewsTable: P<T, "D2BnNewsTableStrc"> | undefined, dwAdditionalCount: number) => void>;
     readonly "BNNEWS_EnsureCapacityWithGrowth": EngineFunction<(this: void, pNewsTable: P<T, "uint32_t"> | undefined, dwAdditionalCount: number, bGrow: number) => void>;
@@ -201,8 +201,8 @@ export interface NS_Bnclient_BnSend<T extends Tier> {
     readonly "NET_SID_CLIENT_Send_0x09_GetAdvListEx": EngineFunction<(this: void, szText1: P<T, "char"> | undefined, szText2: P<T, "char"> | undefined, dwParam1: number, dwParam2: number) => P<T, "void"> | undefined>;
     readonly "NET_SID_CLIENT_Send_0x0B_GetChannelList": EngineFunction<(this: void, bIsExpansionChar: number) => P<T, "char"> | undefined>;
     readonly "NET_SID_CLIENT_Send_0x0B_GetChannelList_0x0A_EnterChat": EngineFunction<(this: void, szText1: P<T, "char"> | undefined, szText2: P<T, "char"> | undefined, dwProductCode: P<T, "char"> | undefined) => number>;
-    readonly "NET_SID_CLIENT_Send_0x0C_JoinChannel": EngineFunction<(this: void, szText: P<T, "char"> | undefined, bForceJoin: number, nJoinType: number) => void>;
-    readonly "NET_SID_CLIENT_Send_0x0E_ChatCommand": EngineFunction<(this: void, szChatText: P<T, "uint8_t"> | undefined) => void>;
+    readonly "NET_SID_CLIENT_Send_0x0C_JoinChannel": EngineFunction<(this: void, szText: P<T, "char"> | undefined, bForceJoin: number, nJoinType: number) => number>;
+    readonly "NET_SID_CLIENT_Send_0x0E_ChatCommand": EngineFunction<(this: void, szChatText: P<T, "uint8_t"> | undefined) => number>;
     readonly "NET_SID_CLIENT_Send_0x10_LeaveChat": EngineFunction<(this: void) => number>;
     readonly "NET_SID_CLIENT_Send_0x12_LocaleInfo": EngineFunction<(this: void) => void>;
     readonly "NET_SID_CLIENT_Send_0x15_CheckAd": EngineFunction<(this: void) => number>;
@@ -695,7 +695,7 @@ export interface NS_D2CMP_SRC_LRUCache<T extends Tier> {
     readonly "LRUCACHE_Init": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, pMemory: P<T, "D2PoolManagerStrc"> | undefined, dwBufSize: number, pfnFreeEntry: P<T, "pfnLruFreeEntry"> | undefined, nMaxCount: number) => void>;
     readonly "LRUCACHE_MoveToFront": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, pNode: P<T, "D2LRUCacheNodeStrc"> | undefined) => void>;
     readonly "LRUCACHE_PopOldest": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined) => P<T, "D2LRUCacheNodeStrc"> | undefined>;
-    readonly "LRUCACHE_Unlink": EngineFunction<(this: void, pNode: P<T, "D2LRUCacheNodeStrc"> | undefined, pCache: P<T, "D2LRUCacheStrc"> | undefined) => void>;
+    readonly "LRUCACHE_Unlink": EngineFunction<(this: void, pCache: P<T, "D2LRUCacheStrc"> | undefined, pNode: P<T, "D2LRUCacheNodeStrc"> | undefined) => void>;
 }
 export interface NS_D2CMP_SRC_Raw<T extends Tier> {
     readonly "RAW_CreateCelFrames": EngineFunction<(this: void, pRawFile: P<T, "CELLIST"> | undefined, pCelFile: P<T, "DC6"> | undefined) => void>;
@@ -3139,7 +3139,7 @@ export interface NS_D2Client_UI_Hireables<T extends Tier> {
     readonly "HIREABLE_IsNotInMercPurchaseMode": EngineFunction<(this: void) => number>;
     readonly "HIRELING_DrawGenericPetIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, pnX: P<T, "int"> | undefined, pnYToggle: P<T, "int"> | undefined, nPetType: number, pnY: P<T, "int"> | undefined) => number>;
     readonly "HIRELING_DrawPetIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: P<T, "int"> | undefined, pnYToggle: P<T, "int"> | undefined, nPetType: number, nY: P<T, "int"> | undefined) => number>;
-    readonly "HIRELING_DrawPortraitIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, pnYToggle: P<T, "int"> | undefined, pnY: P<T, "int"> | undefined, pnX: P<T, "int"> | undefined) => number>;
+    readonly "HIRELING_DrawPortraitIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, pnYToggle: P<T, "int"> | undefined, pnX: P<T, "int"> | undefined, pnY: P<T, "int"> | undefined) => number>;
     readonly "HIRELING_DrawSummonIcon": EngineFunction<(this: void, pUnit: U<T> | undefined, nY: P<T, "int32_t"> | undefined, pnYToggle: P<T, "int"> | undefined, nSkillId: number, nX: P<T, "int32_t"> | undefined) => number>;
     readonly "INPUT_HireableHireClick": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INPUT_HireableInteract": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
@@ -3150,7 +3150,7 @@ export interface NS_D2Client_UI_Hireables<T extends Tier> {
     readonly "UI_DrawHireableIcons": EngineFunction<(this: void) => void>;
     readonly "UI_DrawHirelingNameFromString": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nX: number, nY: number) => void>;
     readonly "UI_DrawHirelingNameFromUnit": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: number, nY: number) => void>;
-    readonly "UI_DrawPartyMembersHirelingIcons": EngineFunction<(this: void, pnY: P<T, "int"> | undefined, pnYOffset: P<T, "int"> | undefined, pnX: P<T, "int"> | undefined, pUnit: U<T> | undefined) => number>;
+    readonly "UI_DrawPartyMembersHirelingIcons": EngineFunction<(this: void, pnY: P<T, "int"> | undefined, pnYOffset: P<T, "int"> | undefined, pUnit: U<T> | undefined, pnX: P<T, "int"> | undefined) => number>;
     readonly "UI_DrawSummonCount": EngineFunction<(this: void, nSummonCount: number, nDrawPositionX: number) => void>;
     readonly "UI_HandleHirelingTooltipHoverTimer": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "UI_InitializeHirelingIconsUI": EngineFunction<(this: void) => void>;
@@ -3172,7 +3172,7 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "DRAW_UI_Inventory": EngineFunction<(this: void) => void>;
     readonly "DRAW_UI_InventoryContent": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "DRAW_UI_Inventory_DrawShop": EngineFunction<(this: void) => void>;
-    readonly "DrawItemSolidBackground": EngineFunction<(this: void, nItemHeight: number, nItemWidth: number, nCellX: number, nColorIndex: number, nCellY: number, pCoords: P<T, "D2GridScreenCoordinates"> | undefined) => void>;
+    readonly "DrawItemSolidBackground": EngineFunction<(this: void, pCoords: P<T, "D2GridScreenCoordinates"> | undefined, nCellX: number, nColorIndex: number, nItemWidth: number, nItemHeight: number, nCellY: number) => void>;
     readonly "DrawMercInventory": EngineFunction<(this: void) => void>;
     readonly "EQUIP_ItemDefault": EngineFunction<(this: void, pUnit: U<T> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined, bodyLocation: number) => number>;
     readonly "EQUIP_ItemLeft": EngineFunction<(this: void, pUnit: U<T> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined, nBodySlot: number) => number>;
@@ -3186,7 +3186,7 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "INPUT_StashLeftClick": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INPUT_TradeScreenLeftClick": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
     readonly "INPUT_WeaponSwap": EngineFunction<(this: void, pMsg: P<T, "D2UIMouseMsgStrc"> | undefined) => void>;
-    readonly "INV_CalcGridCellFromMouse": EngineFunction<(this: void, pUnit: U<T> | undefined, nMouseX: number, nMouseY: number, pnCol: P<T, "uint32_t"> | undefined, pnRow: P<T, "uint32_t"> | undefined, pGridLayout: P<T, "D2InventoryLayout"> | undefined) => void>;
+    readonly "INV_CalcGridCellFromMouse": EngineFunction<(this: void, pUnit: U<T> | undefined, nMouseX: number, nMouseY: number, pnCol: P<T, "int32_t"> | undefined, pnRow: P<T, "int32_t"> | undefined, pGridLayout: P<T, "D2InventoryLayout"> | undefined) => void>;
     readonly "INV_CalcWeaponDamageRange": EngineFunction<(this: void, pUnit: U<T> | undefined, eMinDmgStat: number, eMaxDmgStat: number, pnOutMin: P<T, "int"> | undefined, pnOutMax: P<T, "int"> | undefined, pbOutModified: P<T, "int"> | undefined, pItem: U<T> | undefined) => void>;
     readonly "INV_CanHirelingEquipItem": EngineFunction<(this: void, pUnit: U<T> | undefined, pItem: U<T> | undefined, pbSlotMatch: P<T, "bool"> | undefined) => number>;
     readonly "INV_CanReturnToShop": EngineFunction<(this: void) => number>;
@@ -3490,7 +3490,7 @@ export interface NS_D2Client_UI_Panel<T extends Tier> {
 }
 export interface NS_D2Client_UI_Party<T extends Tier> {
     readonly "AllocUiPartyFromRoster": EngineFunction<(this: void, pRoster: P<T, "D2RosterStrc"> | undefined, nPositionY: number) => void>;
-    readonly "ClickParty_II": EngineFunction<(this: void, eButtonType: number, pRoster: P<T, "D2RosterStrc"> | undefined) => number>;
+    readonly "ClickParty_II": EngineFunction<(this: void, pRoster: P<T, "D2RosterStrc"> | undefined, eButtonType: number) => number>;
     readonly "DRAW_UI_PartyWindow": EngineFunction<(this: void) => void>;
     readonly "DRAW_UI_PartyWindow_II": EngineFunction<(this: void) => void>;
     readonly "FreeAllUiParty": EngineFunction<(this: void) => void>;
@@ -6890,7 +6890,7 @@ export interface NS_D2Common_Logging_ProfCore<T extends Tier> {
     readonly "Unreferenced_00611650": EngineFunction<(this: void) => number>;
 }
 export interface NS_D2Common_Merc<T extends Tier> {
-    readonly "ANIM_GetEventFrame": EngineFunction<(this: void, pSeqData: P<T, "D2MonSeqTxt"> | undefined, nFrameIdx: number, pnEvent: P<T, "uint32_t"> | undefined) => void>;
+    readonly "ANIM_GetEventFrame": EngineFunction<(this: void, pSeqData: P<T, "D2MonSeqTxt"> | undefined, nFrameIdx: number, pnEvent: P<T, "int32_t"> | undefined) => void>;
     readonly "ANIM_GetSequenceFrameInfo": EngineFunction<(this: void, pSeqData: P<T, "D2MonSeqTxt"> | undefined, nStartFrame: number, nEndFrame: number, pnMode: P<T, "uint32_t"> | undefined, pnFrame: P<T, "uint32_t"> | undefined, pnDirection: P<T, "uint32_t"> | undefined, pnEvent: P<T, "uint32_t"> | undefined) => void>;
     readonly "GetBaseExperience": EngineFunction<(this: void, nLevel: number, nExpPerLevel: number) => number>;
     readonly "GetCounter1": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
@@ -13032,7 +13032,7 @@ export interface NS_D2Launch_MainMenus<T extends Tier> {
     readonly "MAINMENU_FreeRealmList": EngineFunction<(this: void) => number>;
     readonly "MAINMENU_GetFlagBits8To12": EngineFunction<(this: void, dwFlags: number) => number>;
     readonly "MAINMENU_GetGlobalValue2": EngineFunction<(this: void) => number>;
-    readonly "MAINMENU_GetLocalizedFilePath": EngineFunction<(this: void, szPathFormat: P<T, "char"> | undefined, szOutPath: P<T, "char"> | undefined, szResolution: P<T, "char"> | undefined) => void>;
+    readonly "MAINMENU_GetLocalizedFilePath": EngineFunction<(this: void, szOutPath: P<T, "char"> | undefined, szPathFormat: P<T, "char"> | undefined, szResolution: P<T, "char"> | undefined) => void>;
     readonly "MAINMENU_GetMainMenuUIActive": EngineFunction<(this: void) => number>;
     readonly "MAINMENU_GetRealmCount": EngineFunction<(this: void) => number>;
     readonly "MAINMENU_GetRealmDescription": EngineFunction<(this: void, nIndex: number) => P<T, "char"> | undefined>;
@@ -13262,7 +13262,7 @@ export interface NS_D2MCPClient_McpConnect<T extends Tier> {
     readonly "NET_MCP_CLIENT_Incoming0x0B": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "NET_MCP_CLIENT_Incoming0x0C": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "NET_MCP_CLIENT_Incoming0x0D": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
-    readonly "NET_MCP_CLIENT_Incoming0x0E": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => boolean>;
+    readonly "NET_MCP_CLIENT_Incoming0x0E": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "NET_MCP_CLIENT_Incoming0x0F": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "NET_MCP_CLIENT_Incoming0x10": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "NET_MCP_CLIENT_Incoming0x11": EngineFunction<(this: void, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
@@ -13407,7 +13407,7 @@ export interface NS_D2Multi_ChatDlg<T extends Tier> {
     readonly "LAUNCHER_SetGameListCacheActive": EngineFunction<(this: void, bActive: number) => number>;
     readonly "LAUNCHER_StringManipUtility": EngineFunction<(this: void, szText: P<T, "char"> | undefined, cSeparator: number, bFindLast: number) => void>;
     readonly "OOGMENU_CreateGame": EngineFunction<(this: void, pMcpData: P<T, "mcp0x03data"> | undefined, szServerIp: P<T, "char"> | undefined) => number>;
-    readonly "OOGMENU_JoinGame": EngineFunction<(this: void, nJoinId: number, szGameName: P<T, "char"> | undefined, szPassword: P<T, "char"> | undefined, szServerIp: P<T, "char"> | undefined) => void>;
+    readonly "OOGMENU_JoinGame": EngineFunction<(this: void, nJoinId: number, szGameName: P<T, "char"> | undefined, szPassword: P<T, "char"> | undefined, szServerIp: P<T, "char"> | undefined) => number>;
     readonly "OOGUTIL_HandleChatCommands": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => void>;
     readonly "OOGUTIL_HandleReplyCommand": EngineFunction<(this: void, szText1: P<T, "char"> | undefined, szText2: P<T, "char"> | undefined) => number>;
     readonly "OOGUTIL_SendChatMessage": EngineFunction<(this: void, szText: P<T, "char"> | undefined, bUseChannelPrefix: number) => number>;
@@ -15084,8 +15084,8 @@ export interface NS_Storm_Source_SBMP<T extends Tier> {
     readonly "SBmpAllocLoadImage": EngineFunction<(this: void, szText: P<T, "char"> | undefined, pPalette: P<T, "void"> | undefined, ppOutputBuf: P<T, "void"> | undefined, pnWidth: P<T, "uint32_t"> | undefined, pnHeight: P<T, "uint32_t"> | undefined, pnBpp: P<T, "uint32_t"> | undefined, nExpectedBpp: number, pfnAlloc: P<T, "pfnSBmpAllocCallback"> | undefined) => number>;
     readonly "SBmpDecodeImage": EngineFunction<(this: void, nFormat: number, pData: P<T, "void"> | undefined, nDataSize: number, pPalette: P<T, "void"> | undefined, pbPixels: P<T, "uint8_t"> | undefined, nPixelBufSize: number, pnWidth: P<T, "uint32_t"> | undefined, pnHeight: P<T, "uint32_t"> | undefined, pnBpp: P<T, "uint32_t"> | undefined) => number>;
     readonly "SBmpLoadImage": EngineFunction<(this: void, pszPath: P<T, "char"> | undefined, pPalette: P<T, "void"> | undefined, pPixels: P<T, "void"> | undefined, nPixelBufferSize: number, pnWidth: P<T, "uint32_t"> | undefined, pnHeight: P<T, "uint32_t"> | undefined, pnBpp: P<T, "uint32_t"> | undefined) => number>;
-    readonly "SBmpSaveImage": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined, nPalette: P<T, "uint8_t"> | undefined, pbPixels: P<T, "uint8_t"> | undefined, nWidth: number, nHeight: number, nBpp: number) => void>;
-    readonly "SBmpSaveImageEx": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined, nPalette: P<T, "uint8_t"> | undefined, pbPixels: P<T, "uint8_t"> | undefined, nWidth: number, nHeight: number, nBpp: number, dwStride: number) => void>;
+    readonly "SBmpSaveImage": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined, nPalette: P<T, "uint8_t"> | undefined, pbPixels: P<T, "uint8_t"> | undefined, nWidth: number, nHeight: number, nBpp: number) => number>;
+    readonly "SBmpSaveImageEx": EngineFunction<(this: void, szText: P<T, "LPCSTR"> | undefined, nPalette: P<T, "uint8_t"> | undefined, pbPixels: P<T, "uint8_t"> | undefined, nWidth: number, nHeight: number, nBpp: number, dwStride: number) => number>;
 }
 export interface NS_Storm_Source_SBig<T extends Tier> {
     readonly "BigBuffer_Add": EngineFunction<(this: void, pSourceA: P<T, "BigBuffer"> | undefined, pSourceB: P<T, "BigBuffer"> | undefined, pDest: P<T, "BigBuffer"> | undefined) => void>;

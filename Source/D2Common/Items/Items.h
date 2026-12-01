@@ -425,7 +425,7 @@ void __stdcall SetModSeed(struct D2UnitStrc * pUnit, int32_t nModSeed);
 // Returns nQuality from D2UnitDataItemStrc. Returns 2 (NORMAL) if unit is null, not an item, or has no item data. Thirty-seven bytes reading the unit from [EBP+8] and touching EAX only, so it preserves ECX; CalculateTransactionCost_Impl carries a magic-or-better flag there across this call.
 int __stdcall GetItemQuality(struct D2UnitStrc * pUnit);
 void __stdcall SetItemQuality(struct D2UnitStrc * pUnit, eD2ItemQuality eItemQuality);
-int16_t __stdcall GetMagicPrefix(struct D2UnitStrc * pUnit, int32_t nIndex);
+uint16_t __stdcall GetMagicPrefix(struct D2UnitStrc * pUnit, int32_t nIndex);
 void __stdcall SetMagixPrefix(struct D2UnitStrc * pUnit, int16_t wMagicPrefix, int32_t nIndex);
 // Returns nAutoMagic (offset 0x36) from D2UnitDataItemStrc. Returns 0 if unit is null, not an item, or has no item data.
 uint16_t __stdcall GetAutoMagic(struct D2UnitStrc * pUnit);
@@ -433,9 +433,9 @@ void __stdcall SetAutoMagic(struct D2UnitStrc * pUnit, int16_t wAutoMagic);
 // Returns magic suffix ID at nIndex (offset 0x3E + nIndex*2) from D2UnitDataItemStrc. Returns 0 if unit is null, not an item, or has no item data.
 uint16_t __stdcall GetMagicSuffix(struct D2UnitStrc * pUnit, int nIndex);
 void __stdcall SetMagicSuffix(struct D2UnitStrc * pUnit, int16_t wMagicSuffix, int32_t nIndex);
-int16_t __stdcall GetRarePrefix(struct D2UnitStrc * pUnit);
+uint16_t __stdcall GetRarePrefix(struct D2UnitStrc * pUnit);
 void __stdcall SetRarePrefix(struct D2UnitStrc * pUnit, int16_t wRarePrefix);
-int16_t __stdcall GetRareSuffix(struct D2UnitStrc * pUnit);
+uint16_t __stdcall GetRareSuffix(struct D2UnitStrc * pUnit);
 void __stdcall SetRareSuffix(struct D2UnitStrc * pUnit, int16_t wRareSuffix);
 BOOL __stdcall CheckItemFlag(struct D2UnitStrc * pUnit, eD2ItemFlag neD2ItemFlag, int32_t nLine, char * szText);
 void __stdcall ITEM_EditItemData_eItemFlag(struct D2UnitStrc * pUnit, eD2ItemFlag eItemFlag, BOOL bSet);

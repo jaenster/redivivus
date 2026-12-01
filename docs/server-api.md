@@ -17,8 +17,40 @@ The header documents every function, the threading rules and the lifecycle. In s
 - `rd_server_post`, `rd_character_deliver`, `rd_character_refuse` and
   `rd_server_request_stop` are safe from any thread, so a host's realm connection can live on
   its own thread.
-- The engine listens on TCP 4000 on every interface; map the port outside the process if you
-  need another one.
+- The engine listens on every interface, on TCP 4000 or the config's `listen_port`.
+
+## The listener
+
+Three fields of `rd_server_config` shape what clients meet:
+
+| Field | Default (0) | What it does |
+|-|-|-|
+| `listen_port` | 4000 | The TCP port the engine listens on, every interface. |
+| `connections_per_ip` | the engine's 1 | Connections accepted from one address at once; negative is no limit. |
+| `raw_stream` | the compressed stream | 1: greet with `0xAF00` and send every packet uncompressed and unframed. |
+
+**One connection per address is the engine's default**, and it is what drops joins when a host
+runs more than one game: Fog's game server (`QServer98::CreateSocketOnline`) starts with a limit
+of one connection per IP address, which the engine's own host raises through D2Net's
+`NET_SetPlayersCount` (the client hosting a TCP/IP game sets 8). Over the limit the accept loop
+closes the new connection before the client's game logon is read (no `validate_join`, the client
+sees a closed socket), and it may disconnect the client already connected from that address with
+it; an address that reconnects more than `2 * limit + 3` times in 15 seconds is banned. Every
+client behind one address - a proxy, a realm edge, a NAT, clients on the same machine - shares
+that one connection. A host whose clients can share an address sets `connections_per_ip` to -1:
+no limit, and with it no reconnect ban (both are the engine's, keyed on the same number).
+
+**The raw stream** is the engine's own uncompressed path: `NET_D2GS_SERVER_SendPacketToClient`
+sends a mode-2 packet as it is, and `0xAF00` is the greeting a single-player connection gets,
+which puts a stock client in its unframed receive path. With `raw_stream` every packet takes
+that path and each accepted client is greeted with `0xAF00`. The default is the Battle.net
+stream: `0xAF01`, then every packet Huffman-compressed behind a one- or two-byte length.
+
+The fields came after the first release of `RD_SERVER_API_VERSION` 1, appended to the struct: a
+host built against the earlier header passes a smaller `struct_size` (at least
+`RD_SERVER_CONFIG_SIZE_V1`) and gets the defaults, so the version did not change. A library
+older than the header ignores them; `rd_server_config_size()` says how much of the struct the
+library reads.
 
 ## The realm contract
 
@@ -53,7 +85,13 @@ lib/pkgconfig/redivivus_server.pc
 ```
 
 The shared library exports the `rd_*` functions and nothing else; libstdc++ is linked into it.
-On Linux and macOS it needs SDL3 (the Win32 layer links it; the server never opens a window).
+The server is headless on every platform: no SDL, no display, input or audio library, at build
+or run time. On Linux the library needs libc, libm and libgcc_s, and d2host libc, libm,
+libstdc++ and libgcc_s, as Ubuntu 24.04 or Debian 13 has them, so it runs in a slim container
+(`debian:trixie-slim`, `gcr.io/distroless/cc-debian13`) with the MPQs mounted and `D2_MPQ_DIR`
+pointing at them. On macOS it needs only the system's libc++ and libSystem; on Windows the DLL
+and d2host.exe have the C and C++ runtimes linked in.
+
 The static library is the library's units as one object plus every module of the engine, in
 one archive; the engine's names stay global in it, so prefer the shared library when the
 host has names of its own that could collide. Link the static one with the C++ runtime:
@@ -71,6 +109,18 @@ ninja redivivus_server redivivus_server_static redivivus_server_test
 character (`RD_TEST_D2S=<file.d2s>`) plays a client's join over TCP so the engine drives the
 whole contract: token, load (answered from another thread), enter, leave and the save coming
 back. Without data it checks the API contract and says what it skipped.
+
+With data and a character it also runs three scenarios on POSIX, each a server process of its
+own (the test renames the character for every client, two characters per account):
+
+| Scenario | Games, clients | Config | Checks |
+|-|-|-|-|
+| limit | 1, 2 | defaults | a second connection from one address is closed before its logon is asked about |
+| two | 2, 4 | `connections_per_ip` -1 | every account has a character in each game at once; every client then hops to the other game while its account's other character still plays there |
+| seven | 7, 14 | port 4123, `raw_stream`, no limit | an 8th game is refused, nothing listens on 4000, the same hop, the `0xAF00` greeting and the packets unframed |
+
+Every client of `two` and `seven` must enter both its games and leave them with a save, none
+dropped, none released. The test passes the same way against the static and the shared library.
 
 ## A Zig host
 
@@ -144,3 +194,6 @@ realm (presence, the create/join queues, the character store) stays on its side:
 consumer posts `rd_game_create` and remembers the join it authorised, `validate_join` checks
 that join, `load_character` fetches the save on the realm thread and delivers it,
 `save_character` writes it back, and the enter, leave and close callbacks feed its events.
+Its clients reach the server through the realm's edge, which greets them with `0xAF00` itself:
+it wants `raw_stream` 1 (no decompressing bridge in between) and `connections_per_ip` -1, since
+its game connections share addresses (a bridge on 127.0.0.1, an edge, players behind one NAT).

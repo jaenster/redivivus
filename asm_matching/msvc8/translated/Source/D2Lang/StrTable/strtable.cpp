@@ -628,33 +628,23 @@ uint16_t * __fastcall STRTABLE_GetTranslatedString(uint8_t * pbKey) {
 }
 
 static uint16_t __stdcall STRTABLE_FindStringByKey(uint16_t * * ppHashTable, uint8_t * pbKey, uint16_t * * pnTextOut, D2StringTableTblFileStrc * pStrTable) {
-    int nCmp;
-    int nIndexBytes = (uint32_t)pStrTable->wIndexCount * sizeof(uint16_t);
+    D2StringTableTblNodeStrc* pNodes = (D2StringTableTblNodeStrc*)((uint16_t*)(pStrTable + 1) + pStrTable->wIndexCount);
     uint32_t nProbeCount = 0;
-    uint32_t nHashIdx = STRTABLE_HashString((char*)pbKey, pStrTable->nNodeCount);
-    if ((uint32_t)pStrTable->nHashMaxTries <= 0) {
-      return 0xffff;
-    }
-
-    do {
-      D2StringTableTblNodeStrc* pSlot;
-      pSlot = (D2StringTableTblNodeStrc*)((char*)&pStrTable[1].wCRC + (nHashIdx * sizeof(D2StringTableTblNodeStrc) + nIndexBytes));
+    int nHashIdx = STRTABLE_HashString((char*)pbKey, pStrTable->nNodeCount);
+    while (nProbeCount < pStrTable->nHashMaxTries) {
       nProbeCount++;
-      if (pSlot->bUsed == 1) {
-        nCmp = strcmp((char*)&pStrTable->wCRC + (int)pSlot->dwKeyOffset, (char*)pbKey);
-        if (!nCmp) {
-          if (!ppHashTable[nHashIdx]) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x296);
-            exit(-1);
-          }
-
-          *pnTextOut = ppHashTable[nHashIdx];
-          return pSlot->wIndex;
+      if (pNodes[nHashIdx].bUsed == 1 && !strcmp((char*)pStrTable + pNodes[nHashIdx].dwKeyOffset, (char*)pbKey)) {
+        if (!ppHashTable[nHashIdx]) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x296);
+          exit(-1);
         }
+
+        *pnTextOut = ppHashTable[nHashIdx];
+        return pNodes[nHashIdx].wIndex;
       }
 
-      nHashIdx = (int)(nHashIdx + 1) % pStrTable->nNodeCount;
-    } while (nProbeCount < (uint32_t)pStrTable->nHashMaxTries);
+      nHashIdx = (nHashIdx + 1) % pStrTable->nNodeCount;
+    }
 
     return 0xffff;
 }

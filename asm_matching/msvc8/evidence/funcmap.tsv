@@ -1675,7 +1675,7 @@ start	end	name	tu	symbol	method	detail
 0043fbd0	0043fc14	D2Multi::ChatDlg::CHATDLG_ResetButtonsAndForms	Source/D2Multi/Src/ChatDlg	?CHATDLG_ResetButtonsAndForms@ChatDlg@D2Multi@@YGXXZ	sourcemap	sourcemap ChatDlg.cpp.map
 0043fc20	0043fe39	D2Multi::ChatDlg::CHATDLG_CreateAllForms	Source/D2Multi/Src/ChatDlg	?CHATDLG_CreateAllForms@ChatDlg@D2Multi@@YGXXZ	sourcemap	sourcemap ChatDlg.cpp.map
 0043fe40	0043ff9d	D2Multi::ChatDlg::OOGMENU_CreateGame	Source/D2Multi/Src/ChatDlg	?OOGMENU_CreateGame@ChatDlg@D2Multi@@YIIPAUmcp0x03data@@PAD@Z	sourcemap	sourcemap ChatDlg.cpp.map
-0043ffa0	00440107	D2Multi::ChatDlg::OOGMENU_JoinGame	Source/D2Multi/Src/ChatDlg	?OOGMENU_JoinGame@ChatDlg@D2Multi@@YIXFPAD00@Z	sourcemap	sourcemap ChatDlg.cpp.map
+0043ffa0	00440107	D2Multi::ChatDlg::OOGMENU_JoinGame	Source/D2Multi/Src/ChatDlg	?OOGMENU_JoinGame@ChatDlg@D2Multi@@YIHFPAD00@Z	sourcemap	sourcemap ChatDlg.cpp.map
 00440110	0044011d	D2Multi::ChatDlg::EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState	Source/D2Multi/Src/ChatDlg	?EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState@ChatDlg@D2Multi@@YGHPAX@Z	sourcemap	sourcemap ChatDlg.cpp.map
 00440120	0044013a	D2Multi::ChatDlg::CHATDLG_OnPressChatWarningCancel	Source/D2Multi/Src/ChatDlg	?CHATDLG_OnPressChatWarningCancel@ChatDlg@D2Multi@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap ChatDlg.cpp.map
 00440140	004401b5	D2Multi::ChatDlg::UIMENU_DrawTitleOnCenterSmaller	Source/D2Multi/Src/ChatDlg	?UIMENU_DrawTitleOnCenterSmaller@ChatDlg@D2Multi@@YIXPAGP6GHPAUD2ControlMsg@@@Z@Z	sourcemap	sourcemap ChatDlg.cpp.map
@@ -1921,7 +1921,7 @@ start	end	name	tu	symbol	method	detail
 0044ae60	0044ae76	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x18	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x18@McpConnect@D2MCPClient@@YIHPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
 0044ae80	0044ae96	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0B	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x0B@McpConnect@D2MCPClient@@YIHPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
 0044aea0	0044aeb6	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0C	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x0C@McpConnect@D2MCPClient@@YIHPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
-0044aec0	0044aeef	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0E	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x0E@McpConnect@D2MCPClient@@YI_NPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
+0044aec0	0044aeef	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0E	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x0E@McpConnect@D2MCPClient@@YIHPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
 0044aef0	0044af06	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0D	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x0D@McpConnect@D2MCPClient@@YIHPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
 0044af10	0044af26	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0F	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x0F@McpConnect@D2MCPClient@@YIHPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
 0044af30	0044afbb	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x10	Source/D2MCPClient/Src/McpConnect	?NET_MCP_CLIENT_Incoming0x10@McpConnect@D2MCPClient@@YIHPADI@Z	sourcemap	sourcemap McpConnect.cpp.map
@@ -6609,11 +6609,11 @@ start	end	name	tu	symbol	method	detail
 0051abf0	0051ac16	Bnclient::BnSend::NET_SID_CLIENT_Send_0x40_QueryRealms2	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x40_QueryRealms2@BnSend@Bnclient@@YGPAXXZ	sourcemap	sourcemap BnSend.cpp.map
 0051ac20	0051ac46	Bnclient::BnSend::BNSEND_FreeChannelListData	Source/Bnclient/BnSend	?BNSEND_FreeChannelListData@BnSend@Bnclient@@YGXXZ	sourcemap	sourcemap BnSend.cpp.map
 0051ac50	0051ac93	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0B_GetChannelList	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x0B_GetChannelList@BnSend@Bnclient@@YIPADH@Z	sourcemap	sourcemap BnSend.cpp.map
-0051aca0	0051ad66	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0C_JoinChannel	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x0C_JoinChannel@BnSend@Bnclient@@YIXPADHH@Z	sourcemap	sourcemap BnSend.cpp.map
+0051aca0	0051ad66	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0C_JoinChannel	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x0C_JoinChannel@BnSend@Bnclient@@YIHPADHH@Z	sourcemap	sourcemap BnSend.cpp.map
 0051ad70	0051ae05	Bnclient::BnSend::BNSEND_EncodePacketEscape	Source/Bnclient/BnSend	?BNSEND_EncodePacketEscape@BnSend@Bnclient@@YIHPADI@Z	sourcemap	sourcemap BnSend.cpp.map
 0051ae10	0051af1d	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0B_GetChannelList_0x0A_EnterChat	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x0B_GetChannelList_0x0A_EnterChat@BnSend@Bnclient@@YIHPAD00@Z	sourcemap	sourcemap BnSend.cpp.map
 0051af20	0051af35	Bnclient::BnSend::NET_SID_CLIENT_Send_0x10_LeaveChat	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x10_LeaveChat@BnSend@Bnclient@@YIIXZ	sourcemap	sourcemap BnSend.cpp.map
-0051af40	0051b008	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0E_ChatCommand	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x0E_ChatCommand@BnSend@Bnclient@@YIXPAE@Z	sourcemap	sourcemap BnSend.cpp.map
+0051af40	0051b008	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0E_ChatCommand	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x0E_ChatCommand@BnSend@Bnclient@@YIHPAE@Z	sourcemap	sourcemap BnSend.cpp.map
 0051b010	0051b05d	Bnclient::BnSend::NET_SID_CLIENT_Send_0x15_CheckAd	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x15_CheckAd@BnSend@Bnclient@@YGHXZ	sourcemap	sourcemap BnSend.cpp.map
 0051b060	0051b0d1	Bnclient::BnSend::NET_SID_CLIENT_Send_0x21_DisplayAd	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x21_DisplayAd@BnSend@Bnclient@@YIHPADPAX@Z	sourcemap	sourcemap BnSend.cpp.map
 0051b0e0	0051b1ae	Bnclient::BnSend::NET_SID_CLIENT_Send_0x1C_StartAdVex3	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x1C_StartAdVex3@BnSend@Bnclient@@YIHPAD00H@Z	sourcemap	sourcemap BnSend.cpp.map
@@ -6711,7 +6711,7 @@ start	end	name	tu	symbol	method	detail
 0051dfc0	0051e0a7	Bnclient::BnSend::BNSEND_PrepareCDKeyHash	Source/Bnclient/BnSend	?BNSEND_PrepareCDKeyHash@BnSend@Bnclient@@YGHIPADIPAUD2CDKeyHashStrc@@@Z	sourcemap	sourcemap BnSend.cpp.map
 0051e0b0	0051e233	Bnclient::BnSend::NET_SID_CLIENT_Send_0x42_CDKey3	Source/Bnclient/BnSend	?NET_SID_CLIENT_Send_0x42_CDKey3@BnSend@Bnclient@@YGHXZ	sourcemap	sourcemap BnSend.cpp.map
 0051e240	0051e262	Bnclient::BnSend::Unreferenced_0051e240	Source/Bnclient/BnSend	?Unreferenced_0051e240@BnSend@Bnclient@@YAHXZ	sourcemap	sourcemap BnSend.cpp.map
-0051e270	0051e340	Bnclient::BnSend::BNNEWS_DecodeCDKeys	Source/Bnclient/BnSend	?BNNEWS_DecodeCDKeys@BnSend@Bnclient@@YGXXZ	sourcemap	sourcemap BnSend.cpp.map
+0051e270	0051e340	Bnclient::BnSend::BNNEWS_DecodeCDKeys	Source/Bnclient/BnSend	?BNNEWS_DecodeCDKeys@BnSend@Bnclient@@YGHXZ	sourcemap	sourcemap BnSend.cpp.map
 0051e340	0051e368	Bnclient::BnSend::BNSEND_HashCDKeyByType	Source/Bnclient/BnSend	?BNSEND_HashCDKeyByType@BnSend@Bnclient@@YIXPAUD2CDKeyHashStrc@@IH@Z	sourcemap	sourcemap BnSend.cpp.map
 0051e370	0051e3aa	Bnclient::BnSend::BNSEND_SendRawBytes	Source/Bnclient/BnSend	?BNSEND_SendRawBytes@BnSend@Bnclient@@YIHPAXI@Z	sourcemap	sourcemap BnSend.cpp.map
 0051e3b0	0051e3c6	Bnclient::BnSend::BNSEND_SendString	Source/Bnclient/BnSend	?BNSEND_SendString@BnSend@Bnclient@@YIHPAD@Z	sourcemap	sourcemap BnSend.cpp.map
@@ -14320,9 +14320,9 @@ start	end	name	tu	symbol	method	detail
 006c6990	006c6a7e	Storm::Source::SBMP::SBMP_DecodePcxMem	Source/Storm/Source/SBMP	?SBMP_DecodePcxMem@SBMP@Source@Storm@@YIHPAIHPAUD2PcxHeaderStrc@@HPAE2HPAH3@Z	sourcemap	sourcemap SBMP.cpp.map
 006c6a80	006c6b69	Storm::Source::SBMP::SBmpDecodeImage	Source/Storm/Source/SBMP	?SBmpDecodeImage@SBMP@Source@Storm@@YGHHPAXI0PAEHPAI22@Z	sourcemap	sourcemap SBMP.cpp.map
 006c6b70	006c6cb0	Storm::Source::SBMP::SBmpLoadImage	Source/Storm/Source/SBMP	?SBmpLoadImage@SBMP@Source@Storm@@YGIPADPAX1HPAI22@Z	sourcemap	sourcemap SBMP.cpp.map
-006c6cb0	006c6e6c	Storm::Source::SBMP::SBmpSaveImageEx	Source/Storm/Source/SBMP	?SBmpSaveImageEx@SBMP@Source@Storm@@YGXPBDPAE1HHHK@Z	sourcemap	sourcemap SBMP.cpp.map
+006c6cb0	006c6e6c	Storm::Source::SBMP::SBmpSaveImageEx	Source/Storm/Source/SBMP	?SBmpSaveImageEx@SBMP@Source@Storm@@YGHPBDPAE1HHHK@Z	sourcemap	sourcemap SBMP.cpp.map
 006c6e70	006c6fff	Storm::Source::SBMP::SBmpAllocLoadImage	Source/Storm/Source/SBMP	?SBmpAllocLoadImage@SBMP@Source@Storm@@YGIPADPAXPAPAXPAI33IP6GPAXI@Z@Z	sourcemap	sourcemap SBMP.cpp.map
-006c7000	006c7026	Storm::Source::SBMP::SBmpSaveImage	Source/Storm/Source/SBMP	?SBmpSaveImage@SBMP@Source@Storm@@YGXPBDPAE1HHH@Z	sourcemap	sourcemap SBMP.cpp.map
+006c7000	006c7026	Storm::Source::SBMP::SBmpSaveImage	Source/Storm/Source/SBMP	?SBmpSaveImage@SBMP@Source@Storm@@YGHPBDPAE1HHH@Z	sourcemap	sourcemap SBMP.cpp.map
 006c7030	006c712b	Storm::Source::SSTR::UTF16_CalculateUTF8Length	Source/Storm/Source/SSTR	?UTF16_CalculateUTF8Length@SSTR@Source@Storm@@YGHPAGHPAH@Z	sourcemap	sourcemap SSTR.cpp.map
 006c7130	006c72f0	Storm::Source::SSTR::SUniConvertUTF16to8	Source/Storm/Source/SSTR	?SUniConvertUTF16to8@SSTR@Source@Storm@@YGHPAEHPAGHPAH2@Z	sourcemap	sourcemap SSTR.cpp.map
 006c72f0	006c740c	Storm::Source::SSTR::UTF8_CalculateUTF16Length	Source/Storm/Source/SSTR	?UTF8_CalculateUTF16Length@SSTR@Source@Storm@@YGHPADHPAH@Z	sourcemap	sourcemap SSTR.cpp.map

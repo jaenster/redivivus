@@ -376,36 +376,33 @@ static LPVOID * __stdcall AllocatePoolBlock(D2PoolStrc * pPool, D2PoolManagerStr
 }
 
 static int32_t __stdcall FindOrCreateBlockWithFreeSlots(D2PoolBlockStrc * * ppOutBlock, D2PoolManagerStrc * nManager, D2PoolStrc * pPool) {
-    int32_t nSlotIndex;
-    D2PoolBlockStrc* pOverflowBlock = pPool->pBlocks;
-    if (!pOverflowBlock) {
-      D2PoolBlockStrc* pNewBlock;
-      pNewBlock = (D2PoolBlockStrc*)AllocatePoolBlock(pPool, nManager);
-      pOverflowBlock = 0;
-      if (pNewBlock) {
-        pPool->pTail = pNewBlock;
-        pPool->pBlocks = pNewBlock;
-        *ppOutBlock = pNewBlock;
-        return 0;
+    D2PoolBlockStrc* pBlock = pPool->pBlocks;
+    if (!pBlock) {
+      pBlock = (D2PoolBlockStrc*)AllocatePoolBlock(pPool, nManager);
+      if (pBlock) {
+        pPool->pTail = pBlock;
+        pPool->pBlocks = pBlock;
       }
-    } else {
-      if ((int)pOverflowBlock->nBlocks < (int)pPool->nBlocks) {
-        nSlotIndex = FindFreeSlotInBitmap((uint32_t*)pOverflowBlock->pUsage, pPool->nBlocks);
-        if (nSlotIndex >= 0) {
-          *ppOutBlock = pOverflowBlock;
-          return nSlotIndex;
-        }
-      }
+      *ppOutBlock = pBlock;
+      return 0;
+    }
 
-      pOverflowBlock = (D2PoolBlockStrc*)AllocatePoolBlock(pPool, nManager);
-      if (pOverflowBlock) {
-        pOverflowBlock->pNext = pPool->pBlocks;
-        pPool->pBlocks->pPrev = pOverflowBlock;
-        pPool->pBlocks = pOverflowBlock;
+    if ((int)pBlock->nBlocks < (int)pPool->nBlocks) {
+      int32_t nSlotIndex = FindFreeSlotInBitmap((uint32_t*)pBlock->pUsage, pPool->nBlocks);
+      if (nSlotIndex >= 0) {
+        *ppOutBlock = pBlock;
+        return nSlotIndex;
       }
     }
 
-    *ppOutBlock = pOverflowBlock;
+    pBlock = (D2PoolBlockStrc*)AllocatePoolBlock(pPool, nManager);
+    if (pBlock) {
+      pBlock->pNext = pPool->pBlocks;
+      pPool->pBlocks->pPrev = pBlock;
+      pPool->pBlocks = pBlock;
+    }
+
+    *ppOutBlock = pBlock;
     return 0;
 }
 

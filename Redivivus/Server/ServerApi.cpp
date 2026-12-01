@@ -44,6 +44,9 @@ namespace {
 
 namespace GS = D2Game::GAME::Server;
 
+// The game ids D2Game hands out: its game table's slots (Server.cpp gaQServerGameTokens).
+constexpr rd_game_id kServerGameSlots = 1024;
+
 enum Stage : LONG { kStageNone, kStageCreated, kStageRunning, kStageStopped, kStageDestroyed };
 
 // The queues other threads feed: singly linked, appended at the tail, taken whole.
@@ -119,6 +122,7 @@ struct ServerState {
     char * szEngineArgs = nullptr;
     char * szCommandLine = nullptr;
     uint32_t nMaxGames = RD_ENGINE_MAX_GAMES;
+    ListenerConfig tListener = {4000, 0, false};
     rd_log_fn pfnLog = nullptr;
     void * pLogUser = nullptr;
     rd_realm_callbacks tRealm = {};
@@ -233,6 +237,10 @@ const rd_realm_callbacks & Realm() {
 
 bool OnServerThread() {
     return GetStage() == kStageRunning && GetCurrentThreadId() == State().dwServerThread;
+}
+
+const ListenerConfig & Listener() {
+    return State().tListener;
 }
 
 const char * EngineCommandLine() {
@@ -363,6 +371,10 @@ RD_SERVER_API void RD_CALL rd_server_config_init(rd_server_config * pConfig) {
     pConfig->struct_size = (uint32_t)sizeof(*pConfig);
 }
 
+RD_SERVER_API uint32_t RD_CALL rd_server_config_size(void) {
+    return (uint32_t)sizeof(rd_server_config);
+}
+
 RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfig, const rd_realm_callbacks * pRealm,
                                                  rd_server ** ppOut) {
     if (!pConfig || !ppOut) {
@@ -372,12 +384,20 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
     if (pConfig->api_version != RD_SERVER_API_VERSION) {
         return RD_ERR_VERSION;
     }
-    if (pConfig->struct_size < sizeof(rd_server_config)) {
+    if (pConfig->struct_size < RD_SERVER_CONFIG_SIZE_V1) {
         return RD_ERR_VERSION;
     }
-    if ((pConfig->listen_address && *pConfig->listen_address && strcmp(pConfig->listen_address, "0.0.0.0") != 0) ||
-        (pConfig->listen_port != 0 && pConfig->listen_port != 4000)) {
+    // A host built against an earlier header passes a shorter struct: the fields past its end
+    // are not its, and take their defaults.
+    rd_server_config tConfig;
+    memset(&tConfig, 0, sizeof(tConfig));
+    memcpy(&tConfig, pConfig, pConfig->struct_size < sizeof(tConfig) ? pConfig->struct_size : sizeof(tConfig));
+    pConfig = &tConfig;
+    if (pConfig->listen_address && *pConfig->listen_address && strcmp(pConfig->listen_address, "0.0.0.0") != 0) {
         return RD_ERR_UNSUPPORTED;
+    }
+    if (pConfig->raw_stream > 1) {
+        return RD_ERR_INVALID_ARGUMENT;
     }
     ServerState & s = State();
     if (!MoveStage(kStageNone, kStageCreated)) {
@@ -389,6 +409,9 @@ RD_SERVER_API rd_result RD_CALL rd_server_create(const rd_server_config * pConfi
         ? RD_ENGINE_MAX_GAMES : pConfig->max_games;
     s.pfnLog = pConfig->log;
     s.pLogUser = pConfig->log_user;
+    s.tListener.nPort = pConfig->listen_port ? pConfig->listen_port : 4000;
+    s.tListener.nConnectionsPerIp = pConfig->connections_per_ip;
+    s.tListener.bRawStream = pConfig->raw_stream != 0;
     if (pRealm) {
         s.tRealm = *pRealm;
     } else {
@@ -618,6 +641,11 @@ RD_SERVER_API rd_result RD_CALL rd_game_get(rd_server * pServer, rd_game_id nGam
     }
     if (!OnServerThread()) {
         return RD_ERR_WRONG_THREAD;
+    }
+    // QSERVER_ExportGameStats indexes D2Game's game table (gaQServerGameTokens, 1024 slots)
+    // with the id unchecked: an id past it is no game, not a read past the table.
+    if (nGameId > kServerGameSlots) {
+        return RD_ERR_NOT_FOUND;
     }
     D2QServerGameStatsStrc tStats;
     memset(&tStats, 0, sizeof(tStats));

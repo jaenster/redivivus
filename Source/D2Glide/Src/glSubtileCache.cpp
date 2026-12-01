@@ -248,43 +248,55 @@ void __fastcall GLSUBTILE_InvalidateByIndex(GlSubtileCacheStrc * pCache, int nNo
     pCache->nUsedCount--;
 }
 
+static inline GlSubtileCacheNodeStrc* GLSUBTILE_RemoveNodeFromHeadInline(GlSubtileCacheStrc* pCache) {
+    GlSubtileCacheNodeStrc* pHeadNode = pCache->pActiveHead;
+    if (!pHeadNode) {
+      return nullptr;
+    }
+
+    GlSubtileCacheNodeStrc* pNext = pHeadNode->pNext;
+    pCache->pActiveHead = pNext;
+    if (pNext) {
+      pNext->pPrev = 0;
+    } else {
+      pCache->pActiveTail = 0;
+    }
+
+    pHeadNode->pNext = 0;
+    pHeadNode->pPrev = 0;
+    return pHeadNode;
+}
+
+static inline void GLSUBTILE_EvictLRUInline(GlSubtileCacheStrc* pCache) {
+    if (!pCache->nUsedCount) {
+      return;
+    }
+
+    GlSubtileCacheNodeStrc* pNode = GLSUBTILE_RemoveNodeFromHeadInline(pCache);
+    if (pNode) {
+      if (pNode->pSubTile) {
+        pNode->pSubTile->nTextureCacheIndex = 0;
+        pNode->pSubTile = 0;
+      }
+      if (!pCache->pFreeHead) {
+        pCache->pFreeHead = pNode;
+      } else {
+        pCache->pFreeTail->pNext = pNode;
+        pNode->pPrev = pCache->pFreeTail;
+      }
+
+      pCache->pFreeTail = pNode;
+    }
+
+    pCache->nUsedCount--;
+}
+
 // Destroys subtile cache by clearing all entries and freeing node array memory.
 // @sourcefile .\Src\glSubtileCache.cpp
 void __fastcall GLSUBTILE_Destroy(GlSubtileCacheStrc * pCacheData, int pCache) {
-    GlSubtileCacheNodeStrc* pEvictNode;
-    uint32_t nActiveCount;
-    if (pCache && pCacheData->nUsedCount) {
-      GlSubtileCacheNodeStrc* pGVar1;
-      nActiveCount = pCacheData->nUsedCount;
-      while (nActiveCount) {
-        pGVar1 = pCacheData->pActiveHead;
-        if (pGVar1) {
-          pEvictNode = pGVar1->pNext;
-          pCacheData->pActiveHead = pEvictNode;
-          if (pEvictNode) {
-            pEvictNode->pPrev = 0;
-          } else {
-            pCacheData->pActiveTail = 0;
-          }
-
-          pGVar1->pNext = 0;
-          pGVar1->pPrev = 0;
-          if (pGVar1->pSubTile) {
-            pGVar1->pSubTile->nTextureCacheIndex = 0;
-            pGVar1->pSubTile = 0;
-          }
-          if (!pCacheData->pFreeHead) {
-            pCacheData->pFreeHead = pGVar1;
-          } else {
-            pCacheData->pFreeTail->pNext = pGVar1;
-            pGVar1->pPrev = pCacheData->pFreeTail;
-          }
-
-          pCacheData->pFreeTail = pGVar1;
-        }
-
-        pCacheData->nUsedCount--;
-        nActiveCount = pCacheData->nUsedCount;
+    if (pCache) {
+      while (pCacheData->nUsedCount) {
+        GLSUBTILE_EvictLRUInline(pCacheData);
       }
     }
     if (pCacheData->pNodes) {
@@ -292,53 +304,14 @@ void __fastcall GLSUBTILE_Destroy(GlSubtileCacheStrc * pCacheData, int pCache) {
       pCacheData->pNodes = 0;
     }
 
-    pCacheData->dwEntrySize = 0;
-    pCacheData->nMaxEntries = 0;
-    pCacheData->nUsedCount = 0;
-    pCacheData->pActiveHead = 0;
-    pCacheData->pActiveTail = 0;
-    pCacheData->pFreeHead = 0;
-    pCacheData->pFreeTail = 0;
-    pCacheData->pNodes = 0;
+    memset(pCacheData, 0, sizeof(*pCacheData));
 }
 
 // Ensures cache has free capacity by allocating a node. If cache is full, evicts LRU entry first.
 int __fastcall GLSUBTILE_EnsureCapacity(GlSubtileCacheStrc * pCache) {
-    GlSubtileCacheNodeStrc* pEvictedNode;
-    GlSubtileCacheNodeStrc* pNextFree;
     int nNodeIndex = GLSUBTILE_AllocateNode(pCache);
     while (!nNodeIndex) {
-      if (pCache->nUsedCount) {
-        pEvictedNode = pCache->pActiveHead;
-        if (pEvictedNode) {
-          pNextFree = pEvictedNode->pNext;
-          pCache->pActiveHead = pNextFree;
-          if (pNextFree) {
-            pNextFree->pPrev = 0;
-          } else {
-            pCache->pActiveTail = 0;
-          }
-
-          GlSubtileCacheNodeStrc** ppLink = &pEvictedNode->pNext;
-          ppLink[0] = 0;
-          ppLink[1] = 0;
-          if (pEvictedNode->pSubTile) {
-            pEvictedNode->pSubTile->nTextureCacheIndex = 0;
-            pEvictedNode->pSubTile = 0;
-          }
-          if (!pCache->pFreeHead) {
-            pCache->pFreeHead = pEvictedNode;
-          } else {
-            pCache->pFreeTail->pNext = pEvictedNode;
-            pEvictedNode->pPrev = pCache->pFreeTail;
-          }
-
-          pCache->pFreeTail = pEvictedNode;
-        }
-
-        pCache->nUsedCount--;
-      }
-
+      GLSUBTILE_EvictLRUInline(pCache);
       nNodeIndex = GLSUBTILE_AllocateNode(pCache);
     }
 

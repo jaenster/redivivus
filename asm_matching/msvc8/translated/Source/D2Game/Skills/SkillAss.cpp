@@ -1435,89 +1435,66 @@ BOOL __fastcall Skills_SrvDoFunc_043_ChargeRelease_ScatterMissiles(::SGAMEDATA *
 // Assassin summon-skill helper. Resolves the monster class id and pet type for the given skill/level, falls back to the caster's position if no explicit spawn coords are provided, walks up the owner chain if called from a monster context, then calls SKILL_CreateSummon and applies revive/buff logic (SKILLNEC_ReviveCorpseAsMinion + SKILLNEC_ApplySummonBuffs) and sets alignment before triggering lifecycle transition.
 // 1.14d mac: 0024b1d6
 D2UnitStrc * __fastcall SKILLASS_CreateSummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nX, uint32_t nSpawnY, D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLvl) {
-    BOOL _bHasPos;
-    bool bHasPos;
-    D2UnitStrc* pUnit_00;
-    uint32_t nAlignmentBits;
-    D2ModeChangeStrc sMonsterKill;
     eD2MonsterAnimMode eAnimMode;
-    eD2UnitType eUnitType;
-    uint32_t nY;
-    int32_t nSkillLvl_00;
-    nSkillLvl_00 = nSkillLvl;
-    int32_t nMonClassId;
-    nMonClassId = SkillsServer::SKILLS_GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, (int*)&eAnimMode, nullptr, nullptr);
-    if (!(nMonClassId >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    const int32_t nMonClassId = SkillsServer::SKILLS_GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, (int*)&eAnimMode, nullptr, nullptr);
+    if (nMonClassId < 0 || nMonClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       return nullptr;
     }
 
-    int nPetType;
-    nPetType = (int)pSkillsTxt->pettype;
+    int32_t nPetType = pSkillsTxt->pettype;
     if (nPetType < 0 || nPetType >= D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
       nPetType = 0;
     }
 
-    uint32_t nSkillCalcResult;
-    nSkillCalcResult = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->petmax, eSkill, nSkillLvl_00);
+    const uint32_t nPetMax = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->petmax, eSkill, nSkillLvl);
     if (!nX || !nSpawnY) {
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nX = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nX = 0;
-      }
-
-      eUnitType = pUnit->eUnitType;
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nSpawnY = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nSpawnY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nSpawnY = 0;
-      }
+      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+      nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     }
-    if (pUnit) {
-      do {
-        if (pUnit->eUnitType != UNIT_MONSTER) {
-          goto spawn_summon;
-        }
 
-        pUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-      } while (pUnit);
-    } else {
-      D2RoomStrc* pRoom;
-      spawn_summon:
-      if (nX && nSpawnY || (_bHasPos = SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nX, &nSpawnY) , _bHasPos != 0)) {
-        nY = nSpawnY;
-        pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY);
-        if (pRoom && (pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0] || (_bHasPos = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) , !_bHasPos))) {
-          D2MonsterCastPetHeadStrc sSummonArgs;
-          memset(&sSummonArgs, 0, sizeof(sSummonArgs));
-          sSummonArgs.nMode = eAnimMode;
-          sSummonArgs.nFunctionId = 0;
-          sSummonArgs.nX = nX;
-          sSummonArgs.nY2 = nSpawnY;
-          sSummonArgs.nFlags = 1;
-          sSummonArgs.nType = nPetType;
-          sSummonArgs.pPlayer = pUnit;
-          sSummonArgs.classId = nMonClassId;
-          sSummonArgs.nSkillCalc = nSkillCalcResult;
-          pUnit_00 = SkillsServer::SKILL_CreateSummon(pGame, (D2MonsterCastPetStrc*)&sSummonArgs);
-          if (pUnit_00) {
-            SkillNec::SKILLS_SetSummonBaseStats(pGame, pUnit, pUnit_00, 0, nSkillLvl);
-            SkillNec::SKILLNEC_ApplySummonBuffs(pGame, pUnit, pUnit_00, eSkill, nSkillLvl, 0);
-            UNIT::SUnit::SetAlignment(pUnit_00, '\x02', 1);
-            Monster::MonsterMode::MONMODE_InitModeChange(pUnit_00, eAnimMode, &sMonsterKill);
-            Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
-            return pUnit_00;
-          }
-        }
+    while (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+      pUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
+      if (!pUnit) {
+        return nullptr;
       }
     }
 
-    return nullptr;
+    if ((!nX || !nSpawnY) && !SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nX, &nSpawnY)) {
+      return nullptr;
+    }
+
+    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nX, nSpawnY);
+    if (!pRoom) {
+      return nullptr;
+    }
+
+    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+      return nullptr;
+    }
+
+    D2MonsterCastPetHeadStrc sSummonArgs;
+    memset(&sSummonArgs, 0, sizeof(sSummonArgs));
+    sSummonArgs.classId = nMonClassId;
+    sSummonArgs.nMode = eAnimMode;
+    sSummonArgs.nFunctionId = 0;
+    sSummonArgs.nFlags = 1;
+    sSummonArgs.pPlayer = pUnit;
+    sSummonArgs.nType = nPetType;
+    sSummonArgs.nX = nX;
+    sSummonArgs.nY2 = nSpawnY;
+    sSummonArgs.nSkillCalc = nPetMax;
+    D2UnitStrc* pSummon = SkillsServer::SKILL_CreateSummon(pGame, (D2MonsterCastPetStrc*)&sSummonArgs);
+    if (!pSummon) {
+      return nullptr;
+    }
+
+    SkillNec::SKILLS_SetSummonBaseStats(pGame, pUnit, pSummon, 0, nSkillLvl);
+    SkillNec::SKILLNEC_ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
+    UNIT::SUnit::SetAlignment(pSummon, '\x02', 1);
+    D2ModeChangeStrc sModeChange;
+    Monster::MonsterMode::MONMODE_InitModeChange(pSummon, eAnimMode, &sModeChange);
+    Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sModeChange, 1);
+    return pSummon;
 }
 
 // Server Do handler for Shadow Warrior (Assassin skill 44). Resolves the summon monster class via SKILLS_GetSummonMonsterClassId, finds/creates the cursor target position, spawns the shadow clone via SKILLASS_CreateSummon, sets its level to match the caster, relocates it to the caster's room, and queues an AI think event on the next frame. Returns TRUE on success.
@@ -1776,96 +1753,59 @@ uint32_t __fastcall SKILL_ApplyTimedStateWithCurseExpiry(D2SkillCallbackContextS
 // @sourcefile .\SKILLS\SkillAss.cpp
 // 1.14d mac: 0024bc9a
 BOOL __fastcall Skills_SrvDoFunc_047_CloakOfShadows(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    int32_t nCalcVal;
-    D2SkillCurseArgStrc sCurseArgs;
-    D2StateExArgStrc sStateExpiryArgs;
-    Skills_SrvDoFunc_047_CloakOfShadows_Slotm14 uSlot14;
-    D2UnitStrc* pAuraTarget;
-    int32_t* pSkill;
-    eD2Skills eSkillOrig = eSkill;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pSkillTxt) {
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillTxt || pSkillTxt->aurastate < 0 || pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize || D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, pSkillTxt->aurastate)) {
       return 0;
     }
 
-    short int eAuraState = pSkillTxt->aurastate;
-    if (!(eAuraState >= 0 && (int)eAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
-      return 0;
-    }
-
-    ::SGAMEDATA* pGameSaved = pGame;
-    D2UnitStrc* pUnitSaved = pUnit;
-    sStateExpiryArgs.nDurationInFrames = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, (int)eAuraState);
-    if (sStateExpiryArgs.nDurationInFrames) {
-      return 0;
-    }
-
-    sStateExpiryArgs.pUnit = pUnit;
-    sStateExpiryArgs.pTarget = pUnit;
-    sStateExpiryArgs.eStat = sStateExpiryArgs.nDurationInFrames;
-    sStateExpiryArgs.nSkillCalc = sStateExpiryArgs.nDurationInFrames;
-    sStateExpiryArgs.eAuraState = sStateExpiryArgs.nDurationInFrames;
-    sStateExpiryArgs.pFunction = (PFN_StatExpireCallback)sStateExpiryArgs.nDurationInFrames;
-    sStateExpiryArgs.eSkill = eSkill;
-    sStateExpiryArgs.nSkillLvl = nSkillLvl;
-    sStateExpiryArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnitSaved, pSkillTxt->auralencalc, eSkill, nSkillLvl);
-    sStateExpiryArgs.eStat = (eD2UnitStat)pSkillTxt->passivestat[0];
-    sStateExpiryArgs.nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnitSaved, pSkillTxt->passivecalc[0], eSkill, nSkillLvl);
-    sStateExpiryArgs.eAuraState = (eD2States)pSkillTxt->aurastate;
-    sStateExpiryArgs.pFunction = SkillsServer::DefaultExpireFunction;
-    D2StatListExStrc* pStatsEx = SkillsServer::SetStateWithExpiryTime(&sStateExpiryArgs);
+    D2StateExArgStrc sStateArgs;
+    memset(&sStateArgs, 0, sizeof(sStateArgs));
+    sStateArgs.pUnit = pUnit;
+    sStateArgs.pTarget = pUnit;
+    sStateArgs.eSkill = eSkill;
+    sStateArgs.nSkillLvl = nSkillLvl;
+    sStateArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLvl);
+    sStateArgs.eStat = pSkillTxt->passivestat[0];
+    sStateArgs.nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->passivecalc[0], eSkill, nSkillLvl);
+    sStateArgs.eAuraState = pSkillTxt->aurastate;
+    sStateArgs.pFunction = SkillsServer::DefaultExpireFunction;
+    D2StatListExStrc* pStatsEx = SkillsServer::SetStateWithExpiryTime(&sStateArgs);
     if (!pStatsEx) {
       return 0;
     }
 
-    short int* pSkill2 = (short int*)pSkillTxt->passivestat;
-    int* pCalcPtr = pSkillTxt->passivecalc + 1;
-    uSlot14.nPassiveStatsLeft = 4;
-    do {
-      pSkill2 += 1;
-      if (*pSkill2 >= 0) {
-        nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnitSaved, *pCalcPtr, eSkillOrig, nSkillLvl);
-        if (nCalcVal) {
-          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, (int)*pSkill2, nCalcVal, 0);
+    for (int32_t i = 1; i < 5; ++i) {
+      if (pSkillTxt->passivestat[i] >= 0) {
+        const int32_t nValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->passivecalc[i], eSkill, nSkillLvl);
+        if (nValue) {
+          D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, pSkillTxt->passivestat[i], nValue, 0);
         }
       }
-
-      pCalcPtr++;
-      uSlot14.nPassiveStatsLeft--;
-    } while (uSlot14.nPassiveStatsLeft);
-
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_skill, eSkillOrig, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_level, nSkillLvl, 0);
-    D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnitSaved, (int)pSkillTxt->aurastate, 1);
-    if (pSkillTxt->auratargetstate >= 0 && (int)pSkillTxt->auratargetstate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      int nAuraStatIdx;
-      sCurseArgs.nSkillLvl = nSkillLvl;
-      sCurseArgs.nDurationFrames = sStateExpiryArgs.nDurationInFrames;
-      sCurseArgs.eSkill = eSkillOrig;
-      sCurseArgs.eTargetState = (eD2States)pSkillTxt->auratargetstate;
-      pSkill = (int32_t*)pSkillTxt->aurastatcalc;
-      uSlot14.pAuraStat = pSkillTxt->aurastat;
-      nAuraStatIdx = 0;
-      do {
-        sCurseArgs.anStatIds[nAuraStatIdx] = (int)*uSlot14.pAuraStat;
-        sCurseArgs.anStatValues[nAuraStatIdx] = 0;
-        if (*uSlot14.pAuraStat >= 0) {
-          nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnitSaved, *pSkill, eSkillOrig, nSkillLvl);
-          sCurseArgs.anStatValues[nAuraStatIdx] = nCalcVal;
-        }
-
-        pAuraTarget = pUnitSaved;
-        pSkill = (int32_t*)((char*)pSkill + SKILL_LeftHandThrow);
-        nAuraStatIdx++;
-        uSlot14.pAuraStat++;
-      } while (nAuraStatIdx < 6);
-
-      nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnitSaved, pSkillTxt->aurarangecalc, eSkillOrig, nSkillLvl);
-      SkillsServer::SKILLS_ApplyAreaEffect(pGameSaved, pAuraTarget, 0, 0, nCalcVal, pSkillTxt->aurafilter, SKILL_ApplyTimedStateWithCurseExpiry, &sCurseArgs, 1, ".\\SKILLS\\SkillAss.cpp", 0x874);
-      return 1;
     }
 
-    return 0;
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_skill, eSkill, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_level, nSkillLvl, 0);
+    D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, pSkillTxt->aurastate, 1);
+    if (pSkillTxt->auratargetstate < 0 || pSkillTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      return 0;
+    }
+
+    D2SkillCurseArgStrc sCurseArgs;
+    sCurseArgs.eSkill = eSkill;
+    sCurseArgs.nSkillLvl = nSkillLvl;
+    sCurseArgs.nDurationFrames = sStateArgs.nDurationInFrames;
+    sCurseArgs.eTargetState = pSkillTxt->auratargetstate;
+    for (int32_t i = 0; i < 6; ++i) {
+      sCurseArgs.anStatIds[i] = pSkillTxt->aurastat[i];
+      sCurseArgs.anStatValues[i] = 0;
+      if (pSkillTxt->aurastat[i] >= 0) {
+        sCurseArgs.anStatValues[i] = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurastatcalc[i], eSkill, nSkillLvl);
+      }
+    }
+
+    const int32_t nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
+    SkillsServer::SKILLS_ApplyAreaEffect(pGame, pUnit, 0, 0, nAuraRange, pSkillTxt->aurafilter, SKILL_ApplyTimedStateWithCurseExpiry, &sCurseArgs, 1, ".\\SKILLS\\SkillAss.cpp", 0x874);
+    return 1;
 }
 
 // Server Do handler for Blade Sentinel (Assassin skill 48). Each call fires a charge-up missile toward the cursor if the per-charge cooldown (SKILL param1 frame counter) has elapsed, then advances the cooldown by the charge calc value. If the unit has STATE_inferno active, triggers an anim-timer event afterward. Returns TRUE only when a missile was actually created.

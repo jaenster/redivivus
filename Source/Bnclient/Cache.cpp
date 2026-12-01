@@ -418,38 +418,30 @@ void __stdcall CACHE_InitCryptTable() {
 }
 
 static uint32_t __stdcall CACHE_FindHashEntry(uint32_t nLocale, char * szText) {
-    uint32_t nHash0 = CACHE_HashString(0, szText);
-    uint32_t nHash1 = CACHE_HashString(1, szText);
-    uint32_t nHash2 = CACHE_HashString(2, szText);
-    uint32_t nHashTableMask = gpCacheFileHeader->nHashTableSize - 1;
-    uint32_t nStartHashSlot = nHashTableMask & nHash0;
-    int nHashSlotOffset = nStartHashSlot << 4;
-    int nBlockIdx = *(int*)(gpCacheBufferPoolFirst + (nHashSlotOffset + 0xc));
+    uint32_t nHash = CACHE_HashString(0, szText);
+    uint32_t dwHashA = CACHE_HashString(1, szText);
+    uint32_t dwHashB = CACHE_HashString(2, szText);
+    uint32_t nHashTableSize = gpCacheFileHeader->nHashTableSize;
+    uint32_t nHashSlot = nHash & (nHashTableSize - 1);
+    D2BnCacheHashEntryStrc* pHashTable = (D2BnCacheHashEntryStrc*)gpCacheBufferPoolFirst;
+    uint32_t nStartHashSlot = nHashSlot;
     uint32_t nFoundHashSlot = -1;
-    nHash0 = nStartHashSlot;
-    while (true) {
-      uint32_t* pdwHashEntry;
-      if (nBlockIdx == -1) {
-        return nFoundHashSlot;
-      }
-
-      pdwHashEntry = (uint32_t*)(gpCacheBufferPoolFirst + nHashSlotOffset);
-      if (*pdwHashEntry == nHash1 && pdwHashEntry[1] == nHash2 && nBlockIdx != -2) {
-        if (pdwHashEntry[2] == nLocale) {
-          return nHash0;
+    uint32_t dwBlockIndex;
+    while ((dwBlockIndex = pHashTable[nHashSlot].dwBlockIndex) != (uint32_t)-1) {
+      if (pHashTable[nHashSlot].dwHashA == dwHashA && pHashTable[nHashSlot].dwHashB == dwHashB && dwBlockIndex != (uint32_t)-2) {
+        if (pHashTable[nHashSlot].dwLocale == nLocale) {
+          return nHashSlot;
         }
-        if (!pdwHashEntry[2]) {
-          nFoundHashSlot = nHash0;
+
+        if (!pHashTable[nHashSlot].dwLocale) {
+          nFoundHashSlot = nHashSlot;
         }
       }
 
-      nHash0 = nHash0 + 1 & nHashTableMask;
-      if (nHash0 == nStartHashSlot) {
+      nHashSlot = (nHashSlot + 1) & (nHashTableSize - 1);
+      if (nHashSlot == nStartHashSlot) {
         break;
       }
-
-      nHashSlotOffset = nHash0 << 4;
-      nBlockIdx = *(int*)(gpCacheBufferPoolFirst + (nHashSlotOffset + 0xc));
     }
 
     return nFoundHashSlot;
