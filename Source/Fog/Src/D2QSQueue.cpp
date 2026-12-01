@@ -29,16 +29,16 @@ void __fastcall D2QSQUEUE_Initialize(D2QSQueueStrc * pQueue) {
 
 // 1.14d mac: 002ed07f Fog::Src::D2QSQueue::Free
 void __fastcall Free(D2QSQueueStrc * pPoolManager) {
-    D2QSQueueEntryStrc* pDVar1 = pPoolManager->pHead;
-    while (pDVar1) {
-      pDVar1 = pDVar1->pNext;
+    D2QSQueueEntryStrc* pEntry = pPoolManager->pHead;
+    while (pPoolManager->pHead) {
+      pEntry = pEntry->pNext;
       D2_FREE_AT(pPoolManager->pHead, ".\\Src\\D2QSQueue.cpp", 0x27);
-      pPoolManager->pHead = pDVar1;
+      pPoolManager->pHead = pEntry;
     }
 
     pPoolManager->pTail = 0;
     pPoolManager->pHead = 0;
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&pPoolManager->csLock);
+    DeleteCriticalSection(&pPoolManager->csLock);
 }
 
 uint32_t __fastcall GetAddress(uint32_t * pQueue) {

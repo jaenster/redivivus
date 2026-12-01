@@ -69,14 +69,13 @@ void __fastcall AwaitAndClose(D2QServerStrc * pQserver) {
 }
 
 static BOOL __stdcall BeginAsyncReadForClient(D2QServerStrc * pQServer, D2QServerClientConnectionStrc * pClient) {
-    HANDLE hReadEvent;
-    CRITICAL_SECTION* lpCriticalSection = &pClient->clientLock;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-    int nBytesRead = pClient->nBytesRead;
-    DWORD DVar1 = 0x5b4 - nBytesRead;
-    if (!DVar1) {
+    CRITICAL_SECTION* pLock = &pClient->clientLock;
+    EnterCriticalSection(pLock);
+    char* pReadPos = &pClient->aRecvBuffer[pClient->nBytesRead];
+    DWORD nRoom = sizeof(pClient->aRecvBuffer) - pClient->nBytesRead;
+    if (!nRoom) {
       CloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServerNT.cpp", 0x3ed);
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
+      LeaveCriticalSection(pLock);
       return 0;
     }
     if ((pClient->dwReadFlags & QSRV_READFLAG_PENDING_IO) != QSRV_READFLAG_NONE) {
@@ -84,38 +83,33 @@ static BOOL __stdcall BeginAsyncReadForClient(D2QServerStrc * pQServer, D2QServe
       exit(-1);
     }
 
-    {
-      BOOL fReadResult;
-      hReadEvent = pClient->ovRead.hEvent;
-      pClient->dwReadFlags |= QSRV_READFLAG_PENDING_IO;
-      if (hReadEvent) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3f8);
-        exit(-1);
-      }
-      if (pClient->socket == -1) {
-        nBytesRead = pClient->nClientToken;
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
-        CloseRemoteConnection(pQServer, nBytesRead, ".\\Src\\QServer\\QServerNT.cpp", 0x408);
+    pClient->dwReadFlags |= QSRV_READFLAG_PENDING_IO;
+    if (pClient->ovRead.hEvent) {
+      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3f8);
+      exit(-1);
+    }
+    if (pClient->socket == -1) {
+      int nClientToken = pClient->nClientToken;
+      LeaveCriticalSection(pLock);
+      CloseRemoteConnection(pQServer, nClientToken, ".\\Src\\QServer\\QServerNT.cpp", 0x408);
+      RemoveClientAndClearLog(pQServer, pClient);
+      return 0;
+    }
+
+    IncrementClientRefCount(pQServer, pClient);
+    BOOL bReadOk = ReadFile((HANDLE)pClient->socket, pReadPos, nRoom, (LPDWORD)&pClient->dwReadTransferSize, &pClient->ovRead);
+    if (!bReadOk) {
+      if (GetLastError() == ERROR_IO_PENDING) {
+        bReadOk = TRUE;
+      } else {
         RemoveClientAndClearLog(pQServer, pClient);
+        CloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServerNT.cpp", 0x430);
         return 0;
       }
-
-      IncrementClientRefCount(pQServer, pClient);
-      /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ fReadResult = ReadFile((HANDLE)pClient->socket, pClient->aRecvBuffer + nBytesRead, DVar1, (LPDWORD)&pClient->dwReadTransferSize, &pClient->ovRead);
-      if (!fReadResult) {
-        DVar1 = GetLastError();
-        if (DVar1 != 0x3e5) {
-          RemoveClientAndClearLog(pQServer, pClient);
-          CloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServerNT.cpp", 0x430);
-          return 0;
-        }
-
-        fReadResult = 1;
-      }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
-      return fReadResult;
     }
+
+    LeaveCriticalSection(pLock);
+    return bReadOk;
 }
 
 // 1.14d mac: 002f7042
@@ -475,132 +469,97 @@ int __fastcall PumpIoCompletionQueueForWorker(D2QServerStrc * pQServer, int nWor
 #endif
 #if !D2_MAC_CARBON
 int __fastcall PumpIoCompletionQueueForWorker(D2QServerStrc * pQServer, int nWorkerIndex, uint32_t dwTimeoutMs) {
-    D2QServerClientPacketStrc* pMemoryToFree;
-    BOOL bGqcsResult;
-    char* dwLogMsg2;
-    uint32_t nHighResTime;
-    D2QServerClientConnectionStrc* pClientFromOverlapped;
-    D2QServerStrc* pQServerLocal;
-    D2QServerClientConnectionStrc* pClient;
-    bool bIsWriteOverlapped;
-    bool bIsReadOverlapped;
     DWORD dwBytesTransferred;
     ULONG_PTR ulCompletionKey;
     LPOVERLAPPED pOverlapped;
-    uint8_t byOverlapFlags;
-    CRITICAL_SECTION* pClientLock;
-    int bReceivedData;
-    bReceivedData = 0;
-    DWORD dwTickNow;
-    dwTickNow = GetTickCount();
-    DWORD dwTickStart;
-    dwTickStart = GetTickCount();
-    if (dwTickNow - dwTickStart > 100) {
-      return 0;
-    }
+    int bReceivedData = 0;
+    DWORD dwTickStart = GetTickCount();
+    for (;; dwTimeoutMs = 0) {
+      if (dwTickStart - GetTickCount() > 100) {
+        break;
+      }
 
-    for (; dwTickNow - dwTickStart <= 100; dwTimeoutMs = 0 , dwTickStart = GetTickCount()) {
-      D2QServerStrc* pQServerRef;
-      pQServerRef = pQServer;
-      /* DWORD dwMilliseconds for GetQueuedCompletionStatus */ /* LPOVERLAPPED * lpOverlapped for GetQueuedCompletionStatus */ /* PULONG_PTR lpCompletionKey for GetQueuedCompletionStatus */ /* LPDWORD lpNumberOfBytesTransferred for GetQueuedCompletionStatus */ /* HANDLE CompletionPort for GetQueuedCompletionStatus */ pClient = 0;
-      bGqcsResult = GetQueuedCompletionStatus(pQServerRef->aIoCompletionPorts[nWorkerIndex], &dwBytesTransferred, &ulCompletionKey, &pOverlapped, dwTimeoutMs);
-      bIsWriteOverlapped = false;
-      bIsReadOverlapped = false;
-      if (!bGqcsResult && !pOverlapped) {
-        handle_completion:
-        dwTickStart = GetLastError();
-        if (bGqcsResult) {
-          if (!dwBytesTransferred) {
-            if (bIsWriteOverlapped) {
-              dwLogMsg2 = "READ";
-            } else {
-              dwLogMsg2 = "WRITE";
-              if (!bIsReadOverlapped) {
-                dwLogMsg2 = "*UNKNOWN*";
-              }
-            }
+      D2QServerClientConnectionStrc* pClient = nullptr;
+      BOOL bGqcsResult = GetQueuedCompletionStatus(pQServer->aIoCompletionPorts[nWorkerIndex], &dwBytesTransferred, &ulCompletionKey, &pOverlapped, dwTimeoutMs);
+      BOOL bIsRead = FALSE;
+      BOOL bIsWrite = FALSE;
+      if (bGqcsResult || pOverlapped) {
+        pClient = FindClientByClientId(pQServer, ulCompletionKey);
+        if (!pClient) {
+          continue;
+        }
 
-            QSERVER_LOG("QSRV", "[NTRdQ]          0 bytes on client %d refcount=%d %s", pClient->nClientToken, pClient->nRefCount, dwLogMsg2);
-            pQServerLocal = pQServerRef;
-            if (pClient->socket != -1) {
-              CloseRemoteConnection(pQServerRef, pClient->nClientToken, ".\\Src\\QServer\\QServerNT.cpp", 0x35d);
-              pQServerLocal = pQServerRef;
-            }
-          } else if (bIsReadOverlapped) {
-            pClientLock = &pClient->clientLock;
-            /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pClientLock);
-            pMemoryToFree = pClient->pSendQueueHead;
-            if (pMemoryToFree) {
-              pClient->pSendQueueHead = pMemoryToFree->pQServerClientPacketNext;
-            }
+        D2QServerClientConnectionStrc* pOwner = nullptr;
+        uint32_t nOverlapFlags = *(uint32_t*)(pOverlapped + 1);
+        bIsRead = (nOverlapFlags & QSRV_READFLAG_ENABLED) == QSRV_READFLAG_ENABLED;
+        bIsWrite = (nOverlapFlags & (QSRV_READFLAG_ENABLED | QSRV_WRITEFLAG_ENABLED)) == QSRV_WRITEFLAG_ENABLED;
+        if (bIsRead) {
+          pOwner = (D2QServerClientConnectionStrc*)((char*)pOverlapped - offsetof(D2QServerClientConnectionStrc, ovRead));
+        } else if (bIsWrite) {
+          pOwner = (D2QServerClientConnectionStrc*)((char*)pOverlapped - offsetof(D2QServerClientConnectionStrc, ovWrite));
+        }
+        if (pClient != pOwner) {
+          _NullSubTrace("", "GQCS1b nClientId %d does not match overlapped ptClient 0x%08X %d", ulCompletionKey, pClient, nOverlapFlags);
+        }
+      }
 
-            pClient->dwWriteFlags &= ~QSRV_WRITEFLAG_PENDING_IO;
-            /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pClientLock);
-            if (pMemoryToFree) {
-              D2_FREE_AT(pMemoryToFree, ".\\Src\\QServer\\QServerNT.cpp", 0x578);
-            }
-
-            /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pClientLock);
-            if (!pClient->bClosePending) {
-              BeginAsyncWriteForClient(pQServerRef, pClient);
-            }
-
-            /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pClientLock);
-            pQServerLocal = pQServerRef;
-          } else {
-            if (!bIsWriteOverlapped) {
-              QSERVER_LOG("QSRV", "WARNING: IO Completion on unknown overlapped structure.");
-              QSERVER_LOG("QSRV", "  IOCP = 0x%08X/0x%08X, ptClient = 0x%08X/0x%08X.", &pOverlapped[-4].OffsetHigh, pOverlapped, pClient, &pClient->ovRead);
-              continue;
-            }
-
-            /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pClient->clientLock);
-            pClient->dwReadFlags &= ~QSRV_READFLAG_PENDING_IO;
-            pClient->nBytesRead += dwBytesTransferred;
-            nHighResTime = LogManager::LOGMGR_GetHighResolutionTime();
-            /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pClient->dwLastRecvTick = nHighResTime;
-            LeaveCriticalSection(&pClient->clientLock);
-            pQServerLocal = pQServerRef;
-            RecvForClient(pQServerRef, pClient);
-            bReceivedData = 1;
-            if (!pClient->bClosePending) {
-              BeginAsyncReadForClient(pQServerLocal, pClient);
-            }
+      DWORD dwError = GetLastError();
+      if (bGqcsResult) {
+        if (!dwBytesTransferred) {
+          QSERVER_LOG("QSRV", "[NTRdQ]          0 bytes on client %d refcount=%d %s", pClient->nClientToken, pClient->nRefCount, bIsRead ? "READ" : (bIsWrite ? "WRITE" : "*UNKNOWN*"));
+          if (pClient->socket != -1) {
+            CloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServerNT.cpp", 0x35d);
           }
+
+          RemoveClientAndClearLog(pQServer, pClient);
+        } else if (bIsWrite) {
+          EnterCriticalSection(&pClient->clientLock);
+          D2QServerClientPacketStrc* pPacket = pClient->pSendQueueHead;
+          if (pPacket) {
+            pClient->pSendQueueHead = pPacket->pQServerClientPacketNext;
+          }
+
+          pClient->dwWriteFlags &= ~QSRV_WRITEFLAG_PENDING_IO;
+          LeaveCriticalSection(&pClient->clientLock);
+          if (pPacket) {
+            D2_FREE_AT(pPacket, ".\\Src\\QServer\\QServerNT.cpp", 0x578);
+          }
+
+          EnterCriticalSection(&pClient->clientLock);
+          if (!pClient->bClosePending) {
+            BeginAsyncWriteForClient(pQServer, pClient);
+          }
+
+          LeaveCriticalSection(&pClient->clientLock);
+          RemoveClientAndClearLog(pQServer, pClient);
+        } else if (bIsRead) {
+          EnterCriticalSection(&pClient->clientLock);
+          pClient->dwReadFlags &= ~QSRV_READFLAG_PENDING_IO;
+          pClient->nBytesRead += dwBytesTransferred;
+          pClient->dwLastRecvTick = LogManager::LOGMGR_GetHighResolutionTime();
+          LeaveCriticalSection(&pClient->clientLock);
+          RecvForClient(pQServer, pClient);
+          bReceivedData = 1;
+          if (!pClient->bClosePending) {
+            BeginAsyncReadForClient(pQServer, pClient);
+          }
+
+          RemoveClientAndClearLog(pQServer, pClient);
         } else {
-          if (!pOverlapped || !pClient) {
-            if (dwTickStart != 0x102) {
-              ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3c8);
-              exit(-1);
-            }
-
-            return bReceivedData;
-          }
-
-          QSERVER_LOG("QSRV", "[NTRdQ]          I/O err %d on client %d refcount=%d", dwTickStart, pClient->nClientToken, pClient->nRefCount);
-          pQServerLocal = pQServerRef;
-          CloseRemoteConnection(pQServerRef, pClient->nClientToken, ".\\Src\\QServer\\QServerNT.cpp", 0x3bd);
+          QSERVER_LOG("QSRV", "WARNING: IO Completion on unknown overlapped structure.");
+          QSERVER_LOG("QSRV", "  IOCP = 0x%08X/0x%08X, ptClient = 0x%08X/0x%08X.", (char*)pOverlapped - offsetof(D2QServerClientConnectionStrc, ovRead), pOverlapped, pClient, &pClient->ovRead);
         }
-
-        RemoveClientAndClearLog(pQServerLocal, pClient);
+      } else if (pOverlapped && pClient) {
+        QSERVER_LOG("QSRV", "[NTRdQ]          I/O err %d on client %d refcount=%d", dwError, pClient->nClientToken, pClient->nRefCount);
+        CloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServerNT.cpp", 0x3bd);
+        RemoveClientAndClearLog(pQServer, pClient);
       } else {
-        pClient = FindClientByClientId(pQServerRef, ulCompletionKey);
-        if (pClient) {
-          byOverlapFlags = (uint8_t)pOverlapped[1].Internal;
-          pClientFromOverlapped = 0;
-          bIsWriteOverlapped = (byOverlapFlags & 1) == 1;
-          bIsReadOverlapped = (byOverlapFlags & 3) == 2;
-          if (bIsWriteOverlapped) {
-            pClientFromOverlapped = (D2QServerClientConnectionStrc*)&pOverlapped[-4].OffsetHigh;
-          } else if (bIsReadOverlapped) {
-            pClientFromOverlapped = (D2QServerClientConnectionStrc*)&pOverlapped[-5].Offset;
-          }
-          if (pClient != pClientFromOverlapped) {
-            _NullSubTrace("", "GQCS1b nClientId %d does not match overlapped ptClient 0x%08X %d", ulCompletionKey, pClient, pOverlapped[1].Internal);
-          }
-
-          goto handle_completion;
+        if (dwError == WAIT_TIMEOUT) {
+          break;
         }
+
+        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3c8);
+        exit(-1);
       }
     }
 
