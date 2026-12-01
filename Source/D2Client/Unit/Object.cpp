@@ -498,40 +498,38 @@ static void OBJECT_ToggleDoorState(D2UnitStrc * pUnit) {
 
 // Advances or rewinds a door object's current animation frame toward a target frame derived from its TreasureClass txt data. In Neutral mode (door opening), increments frame toward target; in Run mode (door closing), decrements toward 0. When the target frame is reached, calls OBJECT_ToggleDoorState to flip the door's open/closed state. Halts on unexpected anim mode.
 static void OBJECT_AnimateDoorTransition(D2UnitStrc * pUnit) {
-    int nNextFrame;
-    int nTargetFrame;
-    eD2PlayerAnimMode eAnimMode = pUnit->eAnimMode.ePlayerMode;
-    if (eAnimMode == eD2PlayerAnimMode_ns::Neutral) {
-      nTargetFrame = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eAnimMode] - 0x100;
-      if (pUnit->nGfxCurrentFrame != nTargetFrame) {
-        nNextFrame = pUnit->nGfxCurrentFrame + (int)pUnit->nAnimSpeed;
-        pUnit->nGfxCurrentFrame = nNextFrame;
-        if (nNextFrame <= nTargetFrame) {
-          return;
-        }
-
-        pUnit->nGfxCurrentFrame = nTargetFrame;
+    eD2ObjectAnimMode eMode = pUnit->eAnimMode.eObjectMode;
+    int nFrameCount = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eMode];
+    if (eMode == eD2ObjectAnimMode_ns::Operating) {
+      if (pUnit->nGfxCurrentFrame == nFrameCount - 0x100) {
+        OBJECT_ToggleDoorState(pUnit);
         return;
       }
-    } else {
-      if (eAnimMode != eD2PlayerAnimMode_ns::Run) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x155);
-        exit(-1);
-      }
 
-      nTargetFrame = pUnit->nGfxCurrentFrame;
-      if (nTargetFrame > 0) {
-        if (pUnit->nAnimSpeed > nTargetFrame) {
-          pUnit->nGfxCurrentFrame = 0;
-          return;
-        }
-
-        pUnit->nGfxCurrentFrame = nTargetFrame - pUnit->nAnimSpeed;
-        return;
+      pUnit->nGfxCurrentFrame += pUnit->nAnimSpeed;
+      if (pUnit->nGfxCurrentFrame > nFrameCount - 0x100) {
+        pUnit->nGfxCurrentFrame = nFrameCount - 0x100;
       }
+      return;
     }
 
-    OBJECT_ToggleDoorState(pUnit);
+    if (eMode == eD2ObjectAnimMode_ns::Special1) {
+      int nFrame = pUnit->nGfxCurrentFrame;
+      if (nFrame <= 0) {
+        OBJECT_ToggleDoorState(pUnit);
+        return;
+      }
+
+      if (pUnit->nAnimSpeed > nFrame) {
+        pUnit->nGfxCurrentFrame = 0;
+      } else {
+        pUnit->nGfxCurrentFrame = nFrame - pUnit->nAnimSpeed;
+      }
+      return;
+    }
+
+    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x155);
+    exit(-1);
 }
 
 // Advances the animation frame of an object unit for one game tick, driven by the object's D2ObjectsTxt data. Handles cyclic vs. non-cyclic animations, door-transition objects, special objects (classId 0xC reverse-playing, 0xBD torch state-machine walk→neutral), spawn-monster triggers on anim end (Neutral→Walk transition), selectable/collision/light-RGB updates, and overlay removal on specific shrine/chest IDs.
