@@ -1470,6 +1470,31 @@
       ]
     },
     {
+      "name": "MAINMENU_CountNameSeparators",
+      "address": "00430600",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00430600"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "MAINMENU_CountNameSeparators"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "szName",
+          "EDI:4"
+        ],
+        [
+          "nLength",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
       "name": "MAINMENU_ValidateCharacterNameCallback",
       "address": "00430620",
       "lines": [
@@ -2213,6 +2238,27 @@
         [
           "pControlMsg",
           "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MAINMENU_GetCinematicsLevel",
+      "address": "004313a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004313a0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "MAINMENU_GetCinematicsLevel"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "nFlags",
+          "AL:1"
         ]
       ]
     },

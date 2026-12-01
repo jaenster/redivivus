@@ -1321,6 +1321,7 @@ start	end	name	tu	symbol	method	detail
 004304b0	0043051b	D2Launch::MainMenus::MAINMENU_ScrollListExDown	Source/D2Launch/Src/MainMenus	?MAINMENU_ScrollListExDown@MainMenus@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap MainMenus.cpp.map
 00430520	00430590	D2Launch::MainMenus::UIMENU_AreYouSureToCreateHardcoreCharacter	Source/D2Launch/Src/MainMenus	?UIMENU_AreYouSureToCreateHardcoreCharacter@MainMenus@D2Launch@@YGXXZ	sourcemap	sourcemap MainMenus.cpp.map
 00430590	004305fc	D2Launch::MainMenus::MAINMENU_ValidateCharacterName	Source/D2Launch/Src/MainMenus	?MAINMENU_ValidateCharacterName@MainMenus@D2Launch@@YGHPAUD2WinEditBox@@HPAD@Z	sourcemap	sourcemap MainMenus.cpp.map
+00430600	00430620	D2Launch::MainMenus::MAINMENU_CountNameSeparators	Source/D2Launch/Src/MainMenus	?MAINMENU_CountNameSeparators@MainMenus@D2Launch@@YAHPBDH@Z	sourcemap	sourcemap MainMenus.cpp.map
 00430620	004306b6	D2Launch::MainMenus::MAINMENU_ValidateCharacterNameCallback	Source/D2Launch/Src/MainMenus	?MAINMENU_ValidateCharacterNameCallback@MainMenus@D2Launch@@YGXXZ	sourcemap	sourcemap MainMenus.cpp.map
 004306c0	00430722	D2Launch::MainMenus::MAINMENU_ValidatePasswordChangeForm	Source/D2Launch/Src/MainMenus	?MAINMENU_ValidatePasswordChangeForm@MainMenus@D2Launch@@YGXXZ	sourcemap	sourcemap MainMenus.cpp.map
 00430730	00430745	D2Launch::UIMENU_ToggleHardcoreMode	Source/D2Launch/D2LaunchRoot	?UIMENU_ToggleHardcoreMode@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap D2LaunchRoot.cpp.map
@@ -1352,6 +1353,7 @@ start	end	name	tu	symbol	method	detail
 00431040	00431050	D2Launch::MainMenus::Unreferenced_00431040	Source/D2Launch/Src/MainMenus	?Unreferenced_00431040@MainMenus@D2Launch@@YAXXZ	sourcemap	sourcemap MainMenus.cpp.map
 00431050	004312b5	D2Launch::MainMenus::MAINMENU_DisplayCredits	Source/D2Launch/Src/MainMenus	?MAINMENU_DisplayCredits@MainMenus@D2Launch@@YIHH@Z	sourcemap	sourcemap MainMenus.cpp.map
 004312c0	0043139c	D2Launch::MainMenus::MAINMENU_InitCreditsScreen	Source/D2Launch/Src/MainMenus	?MAINMENU_InitCreditsScreen@MainMenus@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap MainMenus.cpp.map
+004313a0	004313cb	D2Launch::MainMenus::MAINMENU_GetCinematicsLevel	Source/D2Launch/Src/MainMenus	?MAINMENU_GetCinematicsLevel@MainMenus@D2Launch@@YAEE@Z	sourcemap	sourcemap MainMenus.cpp.map
 004313d0	00431568	D2Launch::MainMenus::UIMENU_SelectCinematics	Source/D2Launch/Src/MainMenus	?UIMENU_SelectCinematics@MainMenus@D2Launch@@YGXH@Z	sourcemap	sourcemap MainMenus.cpp.map
 00431570	004315f9	D2Launch::MainMenus::UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton	Source/D2Launch/Src/MainMenus	?UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton@MainMenus@D2Launch@@YIXH@Z	sourcemap	sourcemap MainMenus.cpp.map
 00431600	004317c4	D2Launch::MainMenus::MAINMENU_ShowCinematicsMenu	Source/D2Launch/Src/MainMenus	?MAINMENU_ShowCinematicsMenu@MainMenus@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap MainMenus.cpp.map
