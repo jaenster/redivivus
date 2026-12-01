@@ -196,6 +196,20 @@
       ]
     },
     {
+      "name": "ROSTER_GetPetOwnerRelation",
+      "address": "00478d10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00478d10"
+        }
+      ],
+      "namespace": "D2Client::GAME::RosterPets",
+      "calledFunctions": [
+        "ROSTER_GetPetOwnerRelation"
+      ]
+    },
+    {
       "name": "ROSTER_GetPetOwnershipRelation",
       "address": "00478d90",
       "lines": [

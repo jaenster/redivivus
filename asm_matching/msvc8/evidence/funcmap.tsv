@@ -3301,6 +3301,7 @@ start	end	name	tu	symbol	method	detail
 00478b10	00478ba7	D2Client::GAME::RosterPets::AddRosterPet	Source/D2Client/Game/RosterPets	?AddRosterPet@RosterPets@GAME@D2Client@@YIXHHHH@Z	sourcemap	sourcemap RosterPets.cpp.map
 00478bb0	00478c8b	D2Client::GAME::RosterPets::AddRosterPetMerc	Source/D2Client/Game/RosterPets	?AddRosterPetMerc@RosterPets@GAME@D2Client@@YIXKHHHPAUD2RosterMercArg@@@Z	sourcemap	sourcemap RosterPets.cpp.map
 00478c90	00478d02	D2Client::GAME::RosterPets::RemoveRosterPet	Source/D2Client/Game/RosterPets	?RemoveRosterPet@RosterPets@GAME@D2Client@@YIXH@Z	sourcemap	sourcemap RosterPets.cpp.map
+00478d10	00478d81	D2Client::GAME::RosterPets::ROSTER_GetPetOwnerRelation	Source/D2Client/Game/RosterPets	?ROSTER_GetPetOwnerRelation@RosterPets@GAME@D2Client@@YIHH@Z	sourcemap	sourcemap RosterPets.cpp.map
 00478d90	00478e3d	D2Client::GAME::RosterPets::ROSTER_GetPetOwnershipRelation	Source/D2Client/Game/RosterPets	?ROSTER_GetPetOwnershipRelation@RosterPets@GAME@D2Client@@YIHH@Z	sourcemap	sourcemap RosterPets.cpp.map
 00478e40	00478e63	D2Client::GAME::RosterPets::GetSeed	Source/D2Client/Game/RosterPets	?GetSeed@RosterPets@GAME@D2Client@@YIPAUD2RosterPetSeedStrc@@H@Z	sourcemap	sourcemap RosterPets.cpp.map
 00478e70	00478ed5	D2Client::GAME::RosterPets::ROSTER_AreUnitsHostile	Source/D2Client/Game/RosterPets	?ROSTER_AreUnitsHostile@RosterPets@GAME@D2Client@@YIIPAUD2UnitStrc@@0@Z	sourcemap	sourcemap RosterPets.cpp.map
@@ -5073,6 +5074,7 @@ start	end	name	tu	symbol	method	detail
 004cd170	004cd1b5	D2Client::UNIT::Missile::MISSILE_FreeClientMissile	Source/D2Client/Unit/Missile	?MISSILE_FreeClientMissile@Missile@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Missile.cpp.map
 004cd1c0	004cd235	D2Client::UNIT::Missile::MISSILE_UpdateLightFlicker	Source/D2Client/Unit/Missile	?MISSILE_UpdateLightFlicker@Missile@UNIT@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Missile.cpp.map
 004cd240	004cd284	D2Client::UNIT::Missile::MISSILE_CltHitFn40_HealingBolt	Source/D2Client/Unit/Missile	?MISSILE_CltHitFn40_HealingBolt@Missile@UNIT@D2Client@@YIHPAUD2UnitStrc@@0@Z	sourcemap	sourcemap Missile.cpp.map
+004cd290	004cd2c7	D2Client::UNIT::Missile::MISSILE_UpdateHfSpiritSpeed	Source/D2Client/Unit/Missile	?MISSILE_UpdateHfSpiritSpeed@Missile@UNIT@D2Client@@YAXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Missile.cpp.map
 004cd2d0	004cd30d	D2Client::UNIT::Missile::MISSILE_GetSpeedTier	Source/D2Client/Unit/Missile	?MISSILE_GetSpeedTier@Missile@UNIT@D2Client@@YAHH@Z	sourcemap	sourcemap Missile.cpp.map
 004cd310	004cd374	D2Client::UNIT::Missile::MISSILE_CheckAndDecrementPierce	Source/D2Client/Unit/Missile	?MISSILE_CheckAndDecrementPierce@Missile@UNIT@D2Client@@YAHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Missile.cpp.map
 004cd380	004cd38c	D2Client::MISSILES_StatExpireCallback_ClearState	Source/D2Client/Unit/Missile	?MISSILES_StatExpireCallback_ClearState@D2Client@@YIXPAUD2UnitStrc@@IPAUD2StatListExStrc@@@Z	sourcemap	sourcemap Missile.cpp.map
@@ -5399,6 +5401,7 @@ start	end	name	tu	symbol	method	detail
 004def80	004df1b9	D2Client::GAME::Draw::WALL2_DrawWallTilesWithAlpha	Source/D2Client/Game/View	?WALL2_DrawWallTilesWithAlpha@Draw@GAME@D2Client@@YGXPAUD2Wall2CellStrc@@IPAUD2GameViewStrc@@@Z	sourcemap	sourcemap View.cpp.map
 004df1c0	004df47b	D2Client::GAME::Draw::dWallPass	Source/D2Client/Game/View	?dWallPass@Draw@GAME@D2Client@@YIXPAUD2GameViewStrc@@@Z	sourcemap	sourcemap View.cpp.map
 004df480	004df4ae	D2Client::GAME::Draw::DRAW_WORLD_UnderFloor	Source/D2Client/Game/View	?DRAW_WORLD_UnderFloor@Draw@GAME@D2Client@@YIXPAUD2GameViewStrc@@@Z	sourcemap	sourcemap View.cpp.map
+004df4b0	004df505	D2Client::GAME::Draw::DRAW_DrawShadowNode	Source/D2Client/Game/View	?DRAW_DrawShadowNode@Draw@GAME@D2Client@@YAXPAUD2GameViewStrc@@PAUD2Wall2DrawEntryStrc@@I@Z	sourcemap	sourcemap View.cpp.map
 004df510	004df628	D2Client::GAME::Draw::dShadowPass	Source/D2Client/Game/View	?dShadowPass@Draw@GAME@D2Client@@YIXPAUD2GameViewStrc@@@Z	sourcemap	sourcemap View.cpp.map
 004df630	004df6b3	D2Client::GAME::Sound::SOUND_ParseStreamWavHeader	Source/D2Client/Game/Sound	?SOUND_ParseStreamWavHeader@Sound@GAME@D2Client@@YIHPAUD2SoundsTxt@@@Z	sourcemap	sourcemap Sound.cpp.map
 004df6c0	004df76c	D2Client::GAME::Sound::SOUND_SetEaxEnvironment	Source/D2Client/Game/Sound	?SOUND_SetEaxEnvironment@Sound@GAME@D2Client@@YIXH@Z	sourcemap	sourcemap Sound.cpp.map
