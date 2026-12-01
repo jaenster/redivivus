@@ -1558,8 +1558,6 @@ C	KDHELP	1	struct
 C	LIGHTMAP_ApplyStaticLightWithShadow_Slotm24	0	union
 C	LIGHTMAP_ApplyStaticLightWithShadow_Slotm28	0	union
 C	LLDVRM_RESULT	0	struct
-C	Library	0	struct
-C	LibraryVtable	0	struct
 C	ListBoxImplementation	0	struct
 C	ListBoxImplementationVtable	0	struct
 C	ListBoxWrapper	0	struct
@@ -1665,8 +1663,6 @@ C	UI_ShowGoldTransactionDialog_Slotm14	0	union
 C	UpdateGatewaysFromIni_Slotm1c	0	union
 C	VS_FIXEDFILEINFO	0	struct
 C	WIN32_FIND_DATA	0	struct
-C	WardenClient	0	struct
-C	WardenClientVtable	0	struct
 C	ZlibHuffCode	0	struct
 C	_AppBarData	0	struct
 C	_OSVERSIONINFOA	0	struct
@@ -2919,10 +2915,10 @@ V	HASHKEY_NONE	203beb3a37f7d37f	ok
 V	HASHKEY_STRI	bdd01415f3665555	ok
 V	HIMC__	042add1a5bb92f0e	ok
 V	HeapManager	5598b233cec14e74	ok
-V	IDirectSound3DBufferVtbl	1b8f5a7bf5a6c90f	ok
-V	IDirectSoundBufferVtbl	ef5a2e9c4fabe804	ok
-V	IDirectSoundVtbl	05e6f8bd61fbd22e	ok
-V	IKsPropertySetVtbl	c01227e5dd61b6ee	ok
+V	IDirectSound3DBufferVtbl	-	Source/D2Sound/DSoundInterfaces.h claims its definition guard and defines no such record
+V	IDirectSoundBufferVtbl	-	Source/D2Sound/DSoundInterfaces.h claims its definition guard and defines no such record
+V	IDirectSoundVtbl	-	Source/D2Sound/DSoundInterfaces.h claims its definition guard and defines no such record
+V	IKsPropertySetVtbl	-	Source/D2Sound/DSoundInterfaces.h claims its definition guard and defines no such record
 V	IMAGEHLP_LINE64	0b67a6f0639d319f	ok
 V	IMAGEHLP_MODULE	7e885e36910429da	ok
 V	IMAGEHLP_MODULE64	9f1d42a4e615bf16	ok
@@ -2941,8 +2937,6 @@ V	KDHELP	8b99995f526671c3	ok
 V	LIGHTMAP_ApplyStaticLightWithShadow_Slotm24	71da1e7184e96683	ok
 V	LIGHTMAP_ApplyStaticLightWithShadow_Slotm28	c59b1e8e6adf8f2e	ok
 V	LLDVRM_RESULT	a7eaa767636a5941	ok
-V	Library	944056b4f5c3a83a	ok
-V	LibraryVtable	12f491f5f5afc486	ok
 V	ListBoxImplementation	7bfff4a9741cbe85	ok
 V	ListBoxImplementationVtable	5bbe00666ef40345	ok
 V	ListBoxWrapper	29b964b86858a426	ok
@@ -3048,8 +3042,6 @@ V	UI_ShowGoldTransactionDialog_Slotm14	207047b30f9865b2	ok
 V	UpdateGatewaysFromIni_Slotm1c	eeb721ad3847828d	ok
 V	VS_FIXEDFILEINFO	d0efb5ad40ee5d3e	ok
 V	WIN32_FIND_DATA	adaf92b39a584ab3	ok
-V	WardenClient	9ce4aa5dbe9f6a84	ok
-V	WardenClientVtable	f457cb744d9692a2	ok
 V	ZlibHuffCode	123f73bae7ee616e	ok
 V	_AppBarData	a8e501a3fad12734	ok
 V	_OSVERSIONINFOA	c84b0d6c5f99bd3b	ok
