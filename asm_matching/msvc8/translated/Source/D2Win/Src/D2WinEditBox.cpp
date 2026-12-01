@@ -70,7 +70,7 @@ uint32_t __fastcall D2WINEDITBOX_GetTextLength(uint16_t * pwChar) {
 }
 
 // 1.14d mac: 00044dd6
-void __fastcall FORMS_DestroyD2WinEditBox(::D2WinEditBox * pWinEditBox) {
+BOOL __fastcall FORMS_DestroyD2WinEditBox(::D2WinEditBox * pWinEditBox) {
     if (!pWinEditBox) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6e);
       exit(-1);
@@ -80,8 +80,7 @@ void __fastcall FORMS_DestroyD2WinEditBox(::D2WinEditBox * pWinEditBox) {
         exit(-1);
       }
 
-      D2WinMain::FORMS_DestroyControl(&pWinEditBox->sControl);
-      return;
+      return D2WinMain::FORMS_DestroyControl(&pWinEditBox->sControl);
     }
 }
 

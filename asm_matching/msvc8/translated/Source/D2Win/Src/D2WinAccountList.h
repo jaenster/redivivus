@@ -44,7 +44,7 @@ BOOL __fastcall D2WINACCOUNTLIST_RemoveAccount(::D2WinAccountList * pAccountList
 // Copies the name of the selected entry (+0x44, the one Draw highlights) into szDest; FALSE when none is selected. Halts (D2WinAccountList.cpp line 185, eType == D2WIN_ACCOUNTLIST) on a wrong control type.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 BOOL __fastcall D2WINACCOUNTLIST_GetSelectedAccountName(::D2WinAccountList * pAccountList, char * szDest);
-void __fastcall FORMS_DestroyD2WinAccountList(::D2WinAccountList * pAccountList);
+BOOL __fastcall FORMS_DestroyD2WinAccountList(::D2WinAccountList * pAccountList);
 #endif // D2_MODULE_D2Win
 
 }}} // namespace D2Win::Src::D2WinAccountList

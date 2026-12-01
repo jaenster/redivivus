@@ -38,13 +38,13 @@ typedef BOOL (__fastcall *Draw)(D2ControlStrc * pControl);
 namespace D2Win::Src::D2WinButton {
 
 // 1.14d mac: 00043804
-void __fastcall FORMS_DestroyD2WinButton(::D2WinButton * pButton) {
+BOOL __fastcall FORMS_DestroyD2WinButton(::D2WinButton * pButton) {
     if (pButton->sControl.neD2FormType != FORM_Button) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59);
       exit(-1);
     }
 
-    D2WinMain::FORMS_DestroyControl(&pButton->sControl);
+    return D2WinMain::FORMS_DestroyControl(&pButton->sControl);
 }
 
 // Returns TRUE when both bPressed and bPressedInside (+0x44/+0x48) are set: the toggle state of a toggle button (read only for the create-game level-restriction checkbox). Halts at line 0x65 if pButton is not FORM_Button.

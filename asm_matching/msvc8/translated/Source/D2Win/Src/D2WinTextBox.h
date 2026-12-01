@@ -100,7 +100,7 @@ int __fastcall D2WINTEXTBOX_GetScrollbarMaxValue(::D2WinTextBox * pTextBox);
 // Returns D2WINSCROLLBAR_GetStyle of the text box's scrollbar; halts (D2WinTextBox.cpp lines 1470/1471, hChild) on NULL or a non-FORM_TextBox control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall D2WINTEXTBOX_GetScrollbarStyle(::D2WinTextBox * pTextBox);
-void __fastcall FORMS_DestroyD2WinTextBox(::D2WinTextBox * pWinTextBox);
+BOOL __fastcall FORMS_DestroyD2WinTextBox(::D2WinTextBox * pWinTextBox);
 // @sourcefile .\Src\D2WinTextBox.cpp
 BOOL __fastcall D2WINTEXTBOX_WordWrapAndSetText(::D2WinTextBox * pTextBox, uint16_t * wszText, int32_t nLineStyle, int32_t nAlignment);
 #endif // D2_MODULE_D2Win

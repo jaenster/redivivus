@@ -40,8 +40,8 @@ typedef BOOL (__fastcall *Draw)(D2ControlStrc * pControl);
 namespace D2Win::Src::D2WinScrollbar {
 
 // 1.14d mac: 0004cc72
-void __fastcall FORMS_DestroyD2WinScrollbar(::D2WinScrollbar * pScrollbar) {
-    D2WinMain::FORMS_DestroyControl(&pScrollbar->sControl);
+BOOL __fastcall FORMS_DestroyD2WinScrollbar(::D2WinScrollbar * pScrollbar) {
+    return D2WinMain::FORMS_DestroyControl(&pScrollbar->sControl);
 }
 
 // Returns scrollbar maximum value (field 0x12). Validates form type FORM_Scrollbar (5).

@@ -99,7 +99,7 @@ BOOL __stdcall D2WINMAIN_SetControlField4(struct D2ControlStrc * pControl, struc
 // Sets pFormSecond to the specified control, defocusing previous control if different
 BOOL __stdcall D2WINMAIN_SetFocusedControl(struct D2ControlStrc * pControl);
 struct D2ControlStrc * __stdcall FORMS_CreateAnyForm(struct FORMS_PredefinedFormStrc * pForm);
-void __stdcall FORMS_DestroyAnyForm(struct D2ControlStrc * * pForm);
+BOOL __stdcall FORMS_DestroyAnyForm(struct D2ControlStrc * * pForm);
 // Sets or clears bit 0 of control flags (offset +8), controlling visibility/enabled state
 void __fastcall D2WINMAIN_SetControlVisible(struct D2ControlStrc * pControl, BOOL bVisible);
 // Returns bit 0 of control flags (offset +8), checking visibility/enabled state. Halts on null pointer.
@@ -150,7 +150,6 @@ void __stdcall D2WIN_HandleActivation(struct D2UIMouseMsgStrc * pMsg);
 // @sourcefile .\Src\D2WinMain.cpp
 void __fastcall D2WIN_TakeThrottledScreenshot(LPCSTR szFileName);
 void __stdcall D2WIN_ToggleMusicOptions(struct D2UIMouseMsgStrc * pMsg);
-struct D2ControlStrc * __stdcall D2WIN_FindClosestControlToMouse(struct D2ControlStrc * pControl1, struct D2ControlStrc * pControl2);
 void __stdcall INPUT_FormMouseWheel(struct D2UIMouseMsgStrc * pMsg);
 // Returns gnWinMainState global value
 uint32_t __stdcall D2WINMAIN_IsMouseButtonDown();
