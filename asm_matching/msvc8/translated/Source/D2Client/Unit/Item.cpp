@@ -1815,114 +1815,102 @@ void __fastcall HandleItemPutInContainer(uint8_t * pBytes) {
     UI::npcmenu::NPCMENU_OnItemPutInContainer(!pItem ? -1 : pItem->nUnitGUID);
 }
 
+
+// The server's item-action packet (0x9C/0x9D) as the client reads it: a fixed header, then the item bitstream.
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSItemActionPacketStrc {
+    /* 0x00 */ uint8_t nHeader;
+    /* 0x01 */ uint8_t nAction;
+    /* 0x02 */ uint8_t nPacketSize;
+    /* 0x03 */ uint8_t nComponent;
+    /* 0x04 */ int32_t nItemGUID;
+    /* 0x08 */ uint8_t nOwnerType;
+    /* 0x09 */ int32_t nOwnerGUID;
+    /* 0x0D */ uint8_t pBitstream[244];
+}; __pragma(pack(pop)) D2_PACKED_END
+
 // Client-side handler that processes a server packet removing an item from a container/inventory. Parses item details (ExtractItemDetails), resolves the owner unit and the item by GUID; verifies the item belongs to the owner's inventory (halts with ERROR_UnrecoverableInternalError on mismatch). Removes the item's stat list (unless broken), then either drops it to the ground, or on RELOAD recreates it from the body packet and places it on the cursor (ITEM_SetItemOnHand); on REMOVED it deletes the server-object-table entry and clears the cursor/plays a sound for corpse/merc pages. Notifies the NPC menu when the owner is the local player.
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00101d6b
 void __fastcall HandleItemRemoveFromContainer(uint8_t * pBytes) {
-    eInventoryPage eContainingPage;
-    bool bIsBroken;
-    D2UnitStrc* pBelongsResult;
-    int32_t iVar1;
-    uint32_t nFlagResult;
-    uint32_t bIsReload;
-    uint8_t nInvPage;
+    D2GSItemActionPacketStrc* pPacket = (D2GSItemActionPacketStrc*)pBytes;
     D2UnitDataItemDetailsStrc stItemDetails;
-    int32_t nInvPageConcat;
-    D2InventoryStrc* pInventory2;
-    BOOL bIsExpansion;
-    uint8_t* pBytesSaved2;
-    D2InventoryStrc* pInventory;
-    D2InventoryStrc* pErrorLineOrInv;
-    uint8_t* pBytesSaved = pBytes;
-    D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 0xd, pBytes[2] - 0xd, 0, &stItemDetails);
-    D2UnitStrc* pOwnerUnit = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytes + 9), (eD2UnitType)pBytes[8]);
+    D2Common::ITEMS::Items::ExtractItemDetails(pPacket->pBitstream, pPacket->nPacketSize - 0xd, 0, &stItemDetails);
+    D2UnitStrc* pOwnerUnit = CUnit::UNITS_FindClientSideUnit(pPacket->nOwnerGUID, (eD2UnitType)pPacket->nOwnerType);
     if (!pOwnerUnit) {
       return;
     }
 
-    D2UnitStrc* pOwnerUnitSaved = pOwnerUnit;
-    D2UnitStrc* pItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytes + 4), UNIT_ITEM);
+    D2UnitStrc* pItem = CUnit::UNITS_FindClientSideUnit(pPacket->nItemGUID, UNIT_ITEM);
     if (!pItem) {
       if (stItemDetails.nInvPage == INVPAGE_TRADEGRID1) {
         Player::GetPlayerUnit_UI();
-        return;
-      }
-    } else {
-      pInventory = pOwnerUnit->pInventory;
-      pInventory2 = pInventory;
-      if (!pInventory) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b7);
-        exit(-1);
       }
 
-      pBelongsResult = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem);
-      if (!pBelongsResult) {
-        if (stItemDetails.nInvPage == INVPAGE_TRADEGRID2) {
-          Player::GetPlayerUnit_UI();
-          return;
-        }
-      } else {
-        pErrorLineOrInv = pInventory;
-        if (pBelongsResult != pItem) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4cb);
+      return;
+    }
+
+    D2InventoryStrc* pInventory = pOwnerUnit->pInventory;
+    if (!pInventory) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b7);
+      exit(-1);
+    }
+
+    D2UnitStrc* pRemoved = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem);
+    if (!pRemoved) {
+      if (stItemDetails.nInvPage == INVPAGE_TRADEGRID2) {
+        Player::GetPlayerUnit_UI();
+      }
+
+      return;
+    }
+
+    if (pRemoved != pItem) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4cb);
+      exit(-1);
+    }
+
+    uint8_t nInvPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
+    BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
+    int32_t nInventoryRecordId = D2Common::Units::UNITS_GetInventoryRecordId(pOwnerUnit, nInvPage, bIsExpansion);
+    D2Common::INVENTORY::Inventory::UnusedDebug(".\\UNIT\\Item.cpp", 0x4cf, pInventory, stItemDetails.x, stItemDetails.y, (eInventoryPage)nInventoryRecordId, 1, nInvPage);
+    UI::Inv::INV_ResetHoverAndContextState();
+    if (pOwnerUnit->eUnitType == UNIT_PLAYER) {
+      D2Common::INVENTORY::Inventory::GetEquipedWeapon(pOwnerUnit->pInventory);
+    }
+
+    if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x96, ".\\UNIT\\Item.cpp")) {
+      D2Common::Stats::StatsEx::STATLIST_RemoveFromOwnerAndRecalc(pOwnerUnit, pItem);
+    }
+
+    if (!D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_REMOVED)) {
+      if (D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD)) {
+        CUnit::RemoveObjectFromServerObjectTable(pPacket->nItemGUID, UNIT_ITEM);
+        pItem = ITEM_CreateItemFromBodyPacket(0, 0, 0, (uint8_t*)pPacket, &stItemDetails);
+        if (!pItem) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x4dd);
           exit(-1);
         }
+      } else {
+        ITEM_DropItemToGroundWithMode(pItem, stItemDetails.x, stItemDetails.x, stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
+      }
 
-        eContainingPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
-        nInvPageConcat = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&nInvPageConcat + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)eContainingPage);
-        bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-        nInvPage = (uint8_t)nInvPageConcat;
-        iVar1 = D2Common::Units::UNITS_GetInventoryRecordId(pOwnerUnit, nInvPage, bIsExpansion);
-        D2Common::INVENTORY::Inventory::UnusedDebug(".\\UNIT\\Item.cpp", 0x4cf, pInventory2, *(uint32_t*)((char*)&stItemDetails + 4) & 0xffff, (uint32_t)*(uint32_t*)((char*)&stItemDetails + 4) >> 0x10, (eInventoryPage)iVar1, 1, nInvPage);
-        UI::Inv::INV_ResetHoverAndContextState();
-        if (pOwnerUnit->eUnitType == UNIT_PLAYER) {
-          D2Common::INVENTORY::Inventory::GetEquipedWeapon(pOwnerUnit->pInventory);
-        }
-
-        bIsExpansion = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x96, ".\\UNIT\\Item.cpp");
-        if (!bIsExpansion) {
-          D2Common::Stats::StatsEx::STATLIST_RemoveFromOwnerAndRecalc(pOwnerUnit, pItem);
-        }
-
-        nFlagResult = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_REMOVED);
-        if (!nFlagResult) {
-          bIsReload = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD);
-          pBytesSaved2 = pBytesSaved;
-          if (bIsReload) {
-            CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytesSaved + 4), UNIT_ITEM);
-            pItem = ITEM_CreateItemFromBodyPacket(0, 0, 0, pBytesSaved2, &stItemDetails);
-            if (!pItem) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), (int32_t)0x4dd);
-              exit(-1);
-            }
-          } else {
-            ITEM_DropItemToGroundWithMode(pItem, stItemDetails.x, stItemDetails.x, (uint32_t)stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
-            pOwnerUnit = pOwnerUnitSaved;
-          }
-
-          D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_None);
-          pErrorLineOrInv = pInventory2;
-          D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory2, pItem);
-          pBelongsResult = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pErrorLineOrInv);
-          Cursor::ITEM_SetItemOnHand(pBelongsResult);
-          ITEM_RemoveUninterruptableState(pItem);
+      D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_None);
+      D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, pItem);
+      Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory));
+      ITEM_RemoveUninterruptableState(pItem);
+    } else {
+      CUnit::RemoveObjectFromServerObjectTable(pItem->nUnitGUID, UNIT_ITEM);
+      if (pOwnerUnit == Player::GetPlayerUnit_UI()) {
+        if (stItemDetails.nInvPage == INVPAGE_TRADEGRID1) {
+          Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
         } else {
-          CUnit::RemoveObjectFromServerObjectTable(pItem->nUnitGUID, UNIT_ITEM);
-          pBelongsResult = Player::GetPlayerUnit_UI();
-          if (pOwnerUnit == pBelongsResult) {
-            if (stItemDetails.nInvPage == INVPAGE_TRADEGRID1) {
-              Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
-            } else {
-              Cursor::ITEM_SetItemOnHand(nullptr);
-            }
-          }
-        }
-
-        pBelongsResult = Player::GetPlayerUnit_UI();
-        if (pOwnerUnit == pBelongsResult) {
-          UI::npcmenu::NPCMENU_OnItemRemovedFromContainer(pItem->nUnitGUID);
+          Cursor::ITEM_SetItemOnHand(nullptr);
         }
       }
+    }
+
+    if (pOwnerUnit == Player::GetPlayerUnit_UI()) {
+      UI::npcmenu::NPCMENU_OnItemRemovedFromContainer(pItem->nUnitGUID);
     }
 }
 
@@ -2176,18 +2164,6 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
     }
 }
 
-
-// The server's item-action packet (0x9C/0x9D) as the client reads it: a fixed header, then the item bitstream.
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSItemActionPacketStrc {
-    /* 0x00 */ uint8_t nHeader;
-    /* 0x01 */ uint8_t nAction;
-    /* 0x02 */ uint8_t nPacketSize;
-    /* 0x03 */ uint8_t nComponent;
-    /* 0x04 */ int32_t nItemGUID;
-    /* 0x08 */ uint8_t nOwnerType;
-    /* 0x09 */ int32_t nOwnerGUID;
-    /* 0x0D */ uint8_t pBitstream[244];
-}; __pragma(pack(pop)) D2_PACKED_END
 
 // Client-side handler for an item-unequip body packet. Parses the item details (ExtractItemDetails) and resolves the owner unit via UNITS_FindClientSideUnit; gets the equipped item at the packet's body-loc grid offset. Removes/recalcs that item's stats (STATLIST_RemoveFromOwnerAndRecalc, ITEM_ProcessSetItemEquip, swap-primary-weapon handling), then re-validates the whole equipped set: re-enables active charms whose requirements are now met, disables/removes body items that fail equip requirements, and iteratively (up to 100 passes) re-equips items that now qualify, reapplying socketable/equip stats. Finally restores skill selections, reloads the unit COF gfx (or sends monster message 7), and for the local player drops/reloads/creates the unequipped item, updates the cursor/NPC menu UI, and clears weapon-hand class ids. Fatal-halts via Fog ErrorManager on missing inventory/item-create failure.
 // @sourcefile .\UNIT\Item.cpp
