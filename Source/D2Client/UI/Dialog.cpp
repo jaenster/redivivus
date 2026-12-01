@@ -1080,38 +1080,29 @@ void __fastcall DIALOG_SetSelectedLine(D2DialogStrc * pDialog, int32_t nSubIndex
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e7);
       exit(-1);
     }
-
-    {
-      int iSubIndex;
-      if (!(nSubIndex < pDialog->nSubCounter)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ed);
-        exit(-1);
-      }
-      if (nSubIndex == -1) {
-        pDialog->nSelectedLine = -1;
-        return;
-      }
-
-      iSubIndex = 0;
-      if (pDialog->nSubCounter > 0) {
-        do {
-          if (nSubIndex == iSubIndex) {
-            if (!pDialog->aStringData[iSubIndex].nCallbackParam) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);
-              exit(-1);
-            }
-
-            pDialog->nSelectedLine = nSubIndex;
-            return;
-          }
-
-          iSubIndex++;
-        } while (iSubIndex < pDialog->nSubCounter);
-      }
-
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x513);
+    if (!(nSubIndex < pDialog->nSubCounter)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ed);
       exit(-1);
     }
+    if (nSubIndex == -1) {
+      pDialog->nSelectedLine = nSubIndex;
+      return;
+    }
+
+    for (int32_t iSubIndex = 0; iSubIndex < pDialog->nSubCounter; iSubIndex++) {
+      const int32_t* pnCallbackParam = &pDialog->aStringData[iSubIndex].nCallbackParam;
+      if (nSubIndex == iSubIndex) {
+        if (*pnCallbackParam) {
+          pDialog->nSelectedLine = nSubIndex;
+          return;
+        }
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);
+        exit(-1);
+      }
+    }
+
+    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x513);
+    exit(-1);
 }
 
 // Sets D2DialogStrc::nHighlightStyle (0x5C): 1=text highlight color, 2=animated cursor icons flanking selected line

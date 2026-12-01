@@ -243,8 +243,16 @@
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Lang/Unicode/UNISYS.inline.h"
 #include "Source/D2Launch/Src/MainMenus.h"
+
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -3227,53 +3235,31 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
 
 // 1.14d mac: 000f5938
 int32_t __fastcall UI_GetMonsterHpBarValue(D2UnitStrc * pUnit) {
-    uint32_t bCanInteract;
-    int32_t nMaxHp;
-    bool bIsInteractable;
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
-      return 0;
-    }
-
-    int nHpPercent;
-    nHpPercent = UNIT::CUnit::IsActive(pUnit);
-    if (nHpPercent) {
-      return 0;
-    }
-    if (FlagBit_D2UnitStrc_eUnitFlags_2(pUnit)) {
-      D2UnitStrc* pPlayerUnit_lcl;
-      pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-      bCanInteract = UNIT::CUnit::CanInteractWith(pPlayerUnit_lcl, pUnit);
-      if (bCanInteract) {
-        bIsInteractable = true;
-        goto compute_hp_bar_value;
-      }
-    }
-
-    bIsInteractable = false;
-    compute_hp_bar_value:
-    nMaxHp = GAME::RosterPets::GetRosterPerHPPercent(pUnit->nUnitGUID);
-    if (bIsInteractable || nMaxHp <= 0) {
-      nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
-      if (!nMaxHp) {
-        return 0x80;
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && !UNIT::CUnit::IsActive(pUnit)) {
+      BOOL bInteractable;
+      if (FlagBit_D2UnitStrc_eUnitFlags_2(pUnit) && UNIT::CUnit::CanInteractWith(UNIT::Player::GetPlayerUnit_UI(), pUnit)) {
+        bInteractable = TRUE;
+      } else {
+        bInteractable = FALSE;
       }
 
-      nHpPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-      nHpPercent = (nHpPercent << 7) / nMaxHp;
-    } else {
-      nHpPercent = (nMaxHp << 7) / 100;
-    }
-    if (nHpPercent <= 2) {
-      return 2;
-    }
-    if (nHpPercent >= 0x80) {
-      return 0x80;
-    }
-    if (nHpPercent > 2) {
-      return nHpPercent;
+      const int32_t nPetHpPercent = GAME::RosterPets::GetRosterPerHPPercent(pUnit->nUnitGUID);
+      int32_t nBarValue;
+      if (!bInteractable && nPetHpPercent > 0) {
+        nBarValue = min(max((nPetHpPercent << 7) / 100, 2), 0x80);
+      } else {
+        const int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+        if (!nMaxHp) {
+          nBarValue = 0x80;
+        } else {
+          const int32_t nHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+          nBarValue = min(max((nHp << 7) / nMaxHp, 2), 0x80);
+        }
+      }
+      return nBarValue;
     }
 
-    return 2;
+    return 0;
 }
 
 // @sourcefile .\UI\ui.cpp
@@ -7875,20 +7861,18 @@ int __stdcall UI_GetNewStatPointsCount() {
 
 // 1.14d mac: 000bf5f9
 BOOL __fastcall UI_IsMouseOnSkillButton(int32_t nPanelMode, int32_t nMouseX, int32_t nMouseY) {
-    int nButtonBaseX = ScreenSizeX;
     switch (nPanelMode) {
       case 1:
-        {
-          nButtonBaseX = ScreenSizeX - ScreenSizeX / 2;
-          break;
+        if (nMouseX > (ScreenSizeX - ScreenSizeX / 2) - 0x49 && nMouseX < (ScreenSizeX - ScreenSizeX / 2) - 0x28 && nMouseY > Inv::ScreenSizeY - 0x8a && nMouseY < Inv::ScreenSizeY - 0x66) {
+          return 1;
         }
+        return 0;
+      default:
+        if (nMouseX > ScreenSizeX - 0x49 && nMouseX < ScreenSizeX - 0x28 && nMouseY > Inv::ScreenSizeY - 0x8a && nMouseY < Inv::ScreenSizeY - 0x66) {
+          return 1;
+        }
+        return 0;
     }
-
-    if (nMouseX > nButtonBaseX - 0x49 && nMouseX < nButtonBaseX - 0x28 && nMouseY > Inv::ScreenSizeY - 0x8a && nMouseY < Inv::ScreenSizeY - 0x66) {
-      return 1;
-    }
-
-    return 0;
 }
 
 // 1.14d mac: 000bf662
