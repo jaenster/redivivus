@@ -191,7 +191,7 @@ static SOCKET __stdcall AcceptConnection(D2QServerStrc * pQServer, sockaddr * pS
     QueryPerformanceCounter(&pQServer->aWorkerTelemetry[nWorkerIndex].qpcStampAfterAddClient);
 
     u_long ulNonBlocking = 1;
-    ioctlsocket(hSocket, FIONBIO, &ulNonBlocking);
+    ioctlsocket(hSocket, -0x7ffb9982, &ulNonBlocking); // FIONBIO
     nRejectReason = sizeof(sockaddr_in);
     getpeername(hSocket, (sockaddr*)&pClient->peerSockaddr, &nRejectReason);
     Storm::Source::SMem::SMemZero(pClient->peerSockaddr.sin_zero, sizeof(pClient->peerSockaddr.sin_zero));
@@ -316,7 +316,7 @@ DWORD __stdcall AcceptThreadMain(D2QServerWorkerThreadContextStrc * lpThreadPara
         QueryPerformanceCounter(&qpcStart);
 #if !D2_MAC_CARBON
         int nPriority = GetThreadPriority(pQServer->aAcceptThreadHandles[nWorkerIndex]);
-        if (nPriority != THREAD_PRIORITY_ERROR_RETURN) {
+        if (nPriority != 0x7fffffff) { // THREAD_PRIORITY_ERROR_RETURN
           SetThreadPriority(pQServer->aAcceptThreadHandles[nWorkerIndex], nPriority);
         }
 #endif
