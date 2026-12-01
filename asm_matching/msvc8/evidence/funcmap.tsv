@@ -4070,7 +4070,7 @@ start	end	name	tu	symbol	method	detail
 004a18c0	004a18d6	D2Client::UI::Text::INPUT_TextKeyFilter	Source/D2Client/UI/Text	?INPUT_TextKeyFilter@Text@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Text.cpp.map
 004a18f0	004a190d	D2Client::UI::QuestLog::QUESTLOG_ResetQuestSelections_Unref_004a18f0	Source/D2Client/UI/QuestLog	?QUESTLOG_ResetQuestSelections_Unref_004a18f0@QuestLog@UI@D2Client@@YGXXZ	sourcemap	sourcemap QuestLog.cpp.map
 004a1910	004a192d	D2Client::UI::QuestLog::QUESTLOG_FindQuestIndexById	Source/D2Client/UI/QuestLog	?QUESTLOG_FindQuestIndexById@QuestLog@UI@D2Client@@YIHH@Z	sourcemap	sourcemap QuestLog.cpp.map
-004a1930	004a194d	D2Client::UI::QuestLog::QUESTLOG_FindQuestIndexByQuestId	Source/D2Client/UI/QuestLog	?	sourcemap	sourcemap QuestLog.cpp.map
+004a1930	004a194d	D2Client::UI::QuestLog::QUESTLOG_FindQuestIndexByQuestId	Source/D2Client/UI/QuestLog	?QUESTLOG_FindQuestIndexByQuestId@QuestLog@UI@D2Client@@YAHH@Z	sourcemap	sourcemap QuestLog.cpp.map
 004a1950	004a221a	D2Client::UI::QuestLog::QUESTLOG_PopulateQuestEntry	Source/D2Client/UI/QuestLog	?QUESTLOG_PopulateQuestEntry@QuestLog@UI@D2Client@@YAXPAUD2QuestLogEntryStrc@@@Z	sourcemap	sourcemap QuestLog.cpp.map
 004a2220	004a2300	D2Client::UI::QuestLog::QUESTLOG_SetActiveAct	Source/D2Client/UI/QuestLog	?QUESTLOG_SetActiveAct@QuestLog@UI@D2Client@@YAXH@Z	sourcemap	sourcemap QuestLog.cpp.map
 004a2300	004a238c	D2Client::UI::QuestLog::QUESTLOG_SetActiveActFromPlayerRoom	Source/D2Client/UI/QuestLog	?QUESTLOG_SetActiveActFromPlayerRoom@QuestLog@UI@D2Client@@YGXXZ	sourcemap	sourcemap QuestLog.cpp.map
@@ -4100,7 +4100,7 @@ start	end	name	tu	symbol	method	detail
 004a3000	004a3014	D2Client::UI::QuestLog::QUESTLOG_ResetNpcDialogState	Source/D2Client/UI/QuestLog	?QUESTLOG_ResetNpcDialogState@QuestLog@UI@D2Client@@YGXXZ	sourcemap	sourcemap QuestLog.cpp.map
 004a3020	004a3045	D2Client::UI::QuestLog::QUESTLOG_ResetQuestFilterArrays	Source/D2Client/UI/QuestLog	?QUESTLOG_ResetQuestFilterArrays@QuestLog@UI@D2Client@@YGXXZ	sourcemap	sourcemap QuestLog.cpp.map
 004a3050	004a306d	D2Client::UI::QuestLog::QUESTLOG_ResetQuestSelections	Source/D2Client/UI/QuestLog	?QUESTLOG_ResetQuestSelections@QuestLog@UI@D2Client@@YGXXZ	sourcemap	sourcemap QuestLog.cpp.map
-004a3070	004a3096	D2Client::UI::QuestLog::QUESTLOG_GetQuestIdByIcon	Source/D2Client/UI/QuestLog	?	sourcemap	sourcemap QuestLog.cpp.map
+004a3070	004a3096	D2Client::UI::QuestLog::QUESTLOG_GetQuestIdByIcon	Source/D2Client/UI/QuestLog	?QUESTLOG_GetQuestIdByIcon@QuestLog@UI@D2Client@@YAIH@Z	sourcemap	sourcemap QuestLog.cpp.map
 004a30a0	004a30bf	D2Client::UI::QuestLog::QUESTLOG_PlayLevelUpCinematic	Source/D2Client/UI/QuestLog	?QUESTLOG_PlayLevelUpCinematic@QuestLog@UI@D2Client@@YGXXZ	sourcemap	sourcemap QuestLog.cpp.map
 004a30c0	004a30f5	D2Client::UI::QuestLog::QUESTLOG_PlayActBossCinematic	Source/D2Client/UI/QuestLog	?QUESTLOG_PlayActBossCinematic@QuestLog@UI@D2Client@@YGXXZ	sourcemap	sourcemap QuestLog.cpp.map
 004a3100	004a310e	D2Client::UI::QuestLog::QUESTLOG_SetZooSpawnFlag	Source/D2Client/UI/QuestLog	?QUESTLOG_SetZooSpawnFlag@QuestLog@UI@D2Client@@YIXI@Z	sourcemap	sourcemap QuestLog.cpp.map
@@ -4341,8 +4341,8 @@ start	end	name	tu	symbol	method	detail
 004b1670	004b1676	D2Client::UI::npcmenu::GetInteractedUnitClassId	Source/D2Client/UI/npcmenu	?GetInteractedUnitClassId@npcmenu@UI@D2Client@@YGHXZ	sourcemap	sourcemap npcmenu.cpp.map
 004b1680	004b179f	D2Client::UI::npcmenu::NPCMENU_SelectRandomDialogOption	Source/D2Client/UI/npcmenu	?NPCMENU_SelectRandomDialogOption@npcmenu@UI@D2Client@@YGXPAUD2NPCSpeechStrc@@@Z	sourcemap	sourcemap npcmenu.cpp.map
 004b17a0	004b17cf	D2Client::UI::npcmenu::NPCMENU_RandomizeAllNpcDialogs	Source/D2Client/UI/npcmenu	?NPCMENU_RandomizeAllNpcDialogs@npcmenu@UI@D2Client@@YGXXZ	sourcemap	sourcemap npcmenu.cpp.map
-004b17d0	004b17d6	D2Client::UI::npcmenu::NPCMENU_SetUiState	Source/D2Client/UI/npcmenu	?	sourcemap	sourcemap npcmenu.cpp.map
-004b1800	004b1827	D2Client::UI::npcmenu::NPCMENU_IsMessageUnhandled	Source/D2Client/UI/npcmenu	?	sourcemap	sourcemap npcmenu.cpp.map
+004b17d0	004b17d6	D2Client::UI::npcmenu::NPCMENU_SetUiState	Source/D2Client/UI/npcmenu	?NPCMENU_SetUiState@npcmenu@UI@D2Client@@YAXI@Z	sourcemap	sourcemap npcmenu.cpp.map
+004b1800	004b1827	D2Client::UI::npcmenu::NPCMENU_IsMessageUnhandled	Source/D2Client/UI/npcmenu	?NPCMENU_IsMessageUnhandled@npcmenu@UI@D2Client@@YA_NG@Z	sourcemap	sourcemap npcmenu.cpp.map
 004b1830	004b18bc	D2Client::UI::npcmenu::NPCMENU_FindNextUnhandledMessage	Source/D2Client/UI/npcmenu	?NPCMENU_FindNextUnhandledMessage@npcmenu@UI@D2Client@@YIGF@Z	sourcemap	sourcemap npcmenu.cpp.map
 004b18c0	004b1964	D2Client::UI::npcmenu::NPCMENU_ScrollCompleteShowNextMessage	Source/D2Client/UI/npcmenu	?NPCMENU_ScrollCompleteShowNextMessage@npcmenu@UI@D2Client@@YIHPAXIH@Z	sourcemap	sourcemap npcmenu.cpp.map
 004b1970	004b197a	D2Client::UI::npcmenu::Unreferenced_004b1970	Source/D2Client/UI/npcmenu	?Unreferenced_004b1970@npcmenu@UI@D2Client@@YAXXZ	sourcemap	sourcemap npcmenu.cpp.map
