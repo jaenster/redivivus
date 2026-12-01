@@ -13078,6 +13078,7 @@ start	end	name	tu	symbol	method	detail
 00649400	00649558	D2Common::PATH::DynamicPath::PATH_AddUnitCollision	Source/D2Common/Path/Path	?PATH_AddUnitCollision@DynamicPath@PATH@D2Common@@YGXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Path.cpp.map
 00649560	0064975b	D2Common::PATH::DynamicPath::PATH_RemoveUnitCollision	Source/D2Common/Path/Path	?PATH_RemoveUnitCollision@DynamicPath@PATH@D2Common@@YGHPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Path.cpp.map
 00649760	006497c9	D2Common::PATH::DynamicPath::PATH_CalculateMissilePath	Source/D2Common/Path/Path	?PATH_CalculateMissilePath@DynamicPath@PATH@D2Common@@YAHPAUD2DynamicPathStrc@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Path.cpp.map
+006497d0	00649898	D2Common::PATH::DynamicPath::PATH_AimAtDoorSide	Source/D2Common/Path/Path	?PATH_AimAtDoorSide@DynamicPath@PATH@D2Common@@YAEPAUD2PathTypeArg@@@Z	bracket	between 00649760 and 006498a0
 006498a0	0064996c	D2Common::PATH::DynamicPath::PATH_ResolveTargetPosition	Source/D2Common/Path/Path	?PATH_ResolveTargetPosition@DynamicPath@PATH@D2Common@@YAEPAUD2PathTypeArg@@H@Z	sourcemap	sourcemap Path.cpp.map
 00649970	00649c92	D2Common::PATH::DynamicPath::PATH_CalculatePath	Source/D2Common/Path/Path	?PATH_CalculatePath@DynamicPath@PATH@D2Common@@YGIPAUD2DynamicPathStrc@@PAUD2UnitStrc@@H@Z	sourcemap	sourcemap Path.cpp.map
 00649ca0	00649cf3	D2Common::PATH::DynamicPath::PATH_UpdateCollisionWidth	Source/D2Common/Path/Path	?PATH_UpdateCollisionWidth@DynamicPath@PATH@D2Common@@YGXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Path.cpp.map
@@ -13425,6 +13426,7 @@ start	end	name	tu	symbol	method	detail
 0065e440	0065e448	D2Common::ITEMS::ItemMods::PropertyFunc_ReturnTrue	Source/D2Common/Items/ItemMods	?PropertyFunc_ReturnTrue@ItemMods@ITEMS@D2Common@@YIHHPAUD2UnitStrc@@0PAUD2SetsTxtFStrc@@IHHI0@Z	sourcemap	sourcemap ItemMods.cpp.map
 0065e450	0065e4c8	D2Common::ITEMS::ItemMods::PropertyFunc_SimpleStatWithRoll	Source/D2Common/Items/ItemMods	?PropertyFunc_SimpleStatWithRoll@ItemMods@ITEMS@D2Common@@YIHHPAUD2UnitStrc@@0PAUD2SetsTxtFStrc@@IHHI0@Z	sourcemap	sourcemap ItemMods.cpp.map
 0065e4d0	0065e5f4	D2Common::ITEMS::ItemMods::ITEMMOD_ApplyEtherealBonus	Source/D2Common/Items/ItemMods	?ITEMMOD_ApplyEtherealBonus@ItemMods@ITEMS@D2Common@@YGXPAUD2UnitStrc@@@Z	sourcemap	sourcemap ItemMods.cpp.map
+0065e600	0065e610	D2Common::ITEMS::ItemMods::ITEMMOD_CountEquippedSetPieces	Source/D2Common/Items/ItemMods	?ITEMMOD_CountEquippedSetPieces@ItemMods@ITEMS@D2Common@@YAHI@Z	exact	identical code between 0065e4d0 and 0065e610
 0065e610	0065e613	D2Common::ITEMS::ItemMods::Unreferenced_0065e610	Source/D2Common/Items/ItemMods	?Unreferenced_0065e610@ItemMods@ITEMS@D2Common@@YGXHHH@Z	sourcemap	sourcemap ItemMods.cpp.map
 0065e620	0065e709	D2Common::ITEMS::ItemMods::ITEMMOD_CanApplyAutomod	Source/D2Common/Items/ItemMods	?ITEMMOD_CanApplyAutomod@ItemMods@ITEMS@D2Common@@YGHPAUD2UnitStrc@@PAUD2MagicAffixTxt@@@Z	sourcemap	sourcemap ItemMods.cpp.map
 0065e710	0065e7c9	D2Common::ITEMS::ItemMods::ITEMMOD_CanApplyAffix	Source/D2Common/Items/ItemMods	?ITEMMOD_CanApplyAffix@ItemMods@ITEMS@D2Common@@YGHPAUD2UnitStrc@@PAUD2RareAffixTxt@@@Z	sourcemap	sourcemap ItemMods.cpp.map
@@ -13561,6 +13563,7 @@ start	end	name	tu	symbol	method	detail
 00665940	0066594c	D2Common::Drlg::Preset::PRESET_LeaveCriticalSection_0096d610	Source/D2Common/Drlg/Preset	?PRESET_LeaveCriticalSection_0096d610@Preset@Drlg@D2Common@@YAXXZ	sourcemap	sourcemap Preset.cpp.map
 00665950	00665f39	D2Common::Drlg::Preset::ParsePresetsOfDrlgFile	Source/D2Common/Drlg/Preset	?ParsePresetsOfDrlgFile@Preset@Drlg@D2Common@@YIXPAUD2DrlgFileStrc@@PAUD2PoolManagerStrc@@PAD@Z	sourcemap	sourcemap Preset.cpp.map
 00665f40	00666067	D2Common::Drlg::Preset::AllocDrlgFile	Source/D2Common/Drlg/Preset	?AllocDrlgFile@Preset@Drlg@D2Common@@YIXPAPAUD2DrlgFileStrc@@PAUD2PoolManagerStrc@@PAD@Z	sourcemap	sourcemap Preset.cpp.map
+00666070	006660a1	D2Common::Drlg::Preset::DRLGPRESET_FindCachedFile	Source/D2Common/Drlg/Preset	?DRLGPRESET_FindCachedFile@Preset@Drlg@D2Common@@YAXPAPAUD2DrlgFileStrc@@PAPAUD2DrlgFileCacheNodeStrc@@1@Z	bracket	between 00665f40 and 006660b0
 006660b0	00666114	D2Common::Drlg::Preset::DRLGPRESET_CopyMapAI	Source/D2Common/Drlg/Preset	?DRLGPRESET_CopyMapAI@Preset@Drlg@D2Common@@YIPAUD2MapAIStrc@@PAUD2PoolManagerStrc@@PAU4@@Z	sourcemap	sourcemap Preset.cpp.map
 00666120	0066612d	D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI	Source/D2Common/Drlg/Preset	?DRLGPRESET_TransferMapAI@Preset@Drlg@D2Common@@YIPAUD2MapAIStrc@@PAPAU4@0@Z	sourcemap	sourcemap Preset.cpp.map
 00666130	00666162	D2Common::Drlg::Preset::DRLGPRESET_FreeSpawnPointList	Source/D2Common/Drlg/Preset	?DRLGPRESET_FreeSpawnPointList@Preset@Drlg@D2Common@@YIXPAUD2PoolManagerStrc@@PAUD2MapAIStrc@@@Z	sourcemap	sourcemap Preset.cpp.map

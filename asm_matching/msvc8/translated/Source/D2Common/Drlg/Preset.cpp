@@ -896,6 +896,19 @@ void __fastcall AllocDrlgFile(D2DrlgFileStrc * * ppDrlgFile, D2PoolManagerStrc *
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0096d610);
 }
 
+// Finds the file cache's node of a loaded preset file, and the node before it (nullptr when it is the first).
+// *ppCurrent is nullptr when the file is not in the cache.
+static D2_FORCEINLINE void DRLGPRESET_FindCachedFile(D2DrlgFileStrc * * ppDrlgFile, D2DrlgFileCacheNodeStrc * * ppPrevious, D2DrlgFileCacheNodeStrc * * ppCurrent) {
+    *ppPrevious = nullptr;
+    for (*ppCurrent = gpDrlgFileCache; *ppCurrent; *ppCurrent = (*ppCurrent)->pNext) {
+      if ((*ppCurrent)->pDrlgFile == *ppDrlgFile) {
+        return;
+      }
+
+      *ppPrevious = *ppCurrent;
+    }
+}
+
 // @sourcefile .\DRLG\Preset.cpp
 // Deep-copies a preset unit's D2MapAIStrc path (8-byte header + nSize*12-byte D2PathPosStrc).
 // 1.14d mac: 0015ed41
@@ -2167,23 +2180,9 @@ void __fastcall DRLGPRESET_ReleaseDrlgFile(D2DrlgFileStrc * * ppDrlgFile) {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0096d610);
-    D2DrlgFileCacheNodeStrc* pCacheEntry = gpDrlgFileCache;
-    D2DrlgFileCacheNodeStrc* pPrev = 0;
-    if (gpDrlgFileCache) {
-      D2DrlgFileCacheNodeStrc* pCurrent;
-      pPrev = 0;
-      do {
-        pCurrent = pCacheEntry;
-        pCacheEntry = pCurrent;
-        if (pCurrent->pDrlgFile == *ppDrlgFile) {
-          break;
-        }
-
-        pPrev = pCurrent;
-        pCacheEntry = pCurrent->pNext;
-      } while (pCacheEntry);
-    }
-
+    D2DrlgFileCacheNodeStrc* pPrev;
+    D2DrlgFileCacheNodeStrc* pCacheEntry;
+    DRLGPRESET_FindCachedFile(ppDrlgFile, &pPrev, &pCacheEntry);
     /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement((LONG*)&pCacheEntry->nRefCount);
     if (pCacheEntry && (int)pCacheEntry->nRefCount <= 0) {
       if (pPrev) {
@@ -2273,6 +2272,7 @@ void StaticFini_CriticalSection_0096d610() {
     DeleteCriticalSection(&lpCriticalSection_0096d610);
 }
 
+static void * keep_00666070 = (0 ? (DRLGPRESET_FindCachedFile(*(D2DrlgFileStrc * * *)0, *(D2DrlgFileCacheNodeStrc * * *)0, *(D2DrlgFileCacheNodeStrc * * *)0), (void *)0) : (void *)0);
 static void * keep_00666170 = (0 ? (CreatePresetObject_Unused(*(int32_t *)0, *(int32_t *)0, *(D2PoolManagerStrc * *)0, *(int32_t *)0, *(D2DrlgMapStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::Preset

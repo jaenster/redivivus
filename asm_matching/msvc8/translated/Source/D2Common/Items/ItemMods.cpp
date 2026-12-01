@@ -1338,6 +1338,82 @@ void __stdcall ITEMMOD_ApplyEtherealBonus(D2UnitStrc * pUnit) {
     Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_armorclass, Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_armorclass, 0) * 3 / 2, nLayer);
 }
 
+// The number of a set's pieces worn, from the mask of equipped set pieces (one bit per piece, at most six).
+static inline int ITEMMOD_CountEquippedSetPieces(uint32_t nEquipMask) {
+    static int gnSetPieceCountByMask[64] = {
+      0x0,
+      0x1,
+      0x1,
+      0x2,
+      0x1,
+      0x2,
+      0x2,
+      0x3,
+      0x1,
+      0x2,
+      0x2,
+      0x3,
+      0x2,
+      0x3,
+      0x3,
+      0x4,
+      0x1,
+      0x2,
+      0x2,
+      0x3,
+      0x2,
+      0x3,
+      0x3,
+      0x4,
+      0x2,
+      0x3,
+      0x3,
+      0x4,
+      0x3,
+      0x4,
+      0x4,
+      0x5,
+      0x1,
+      0x2,
+      0x2,
+      0x3,
+      0x2,
+      0x3,
+      0x3,
+      0x4,
+      0x2,
+      0x3,
+      0x3,
+      0x4,
+      0x3,
+      0x4,
+      0x4,
+      0x5,
+      0x2,
+      0x3,
+      0x3,
+      0x4,
+      0x3,
+      0x4,
+      0x4,
+      0x5,
+      0x3,
+      0x4,
+      0x4,
+      0x5,
+      0x4,
+      0x5,
+      0x5,
+      0x6
+    }; D2_STATIC_GUARD(gnSetPieceCountByMask, "D2Common::ITEMS::ItemMods::ITEMMOD_CountEquippedSetPieces::gnSetPieceCountByMask");
+
+    if (nEquipMask >= _countof(gnSetPieceCountByMask)) {
+      return 0;
+    }
+
+    return gnSetPieceCountByMask[nEquipMask];
+}
+
 void __stdcall Unreferenced_0065e610(int32_t nUnused1, int32_t nUnused2, int32_t nUnused3) {
 
 }
@@ -3485,78 +3561,9 @@ int __stdcall RollRunewordMostlikely(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ui
     return 1;
 }
 
-// Applies set-item partial and full set bonus properties to pUnit when equipping set item pUnit2 (nApplyFlags nonzero). Only acts on UNIT_ITEM of quality 5 (set). Resolves the item's SetItems/Sets txt lines, computes how many set pieces are equipped (ITEMS_GetEquippedSetItemsMask -> count via gnPropertyBaseValueByCode), then iterates the set's partial-bonus property list up to that piece count and, if the full set is worn, its full-set property block, applying each valid property via ITEMMOD_ApplyPropertyToUnitStats(type 4). No return.
+// Applies set-item partial and full set bonus properties to pUnit when equipping set item pUnit2 (nApplyFlags nonzero). Only acts on UNIT_ITEM of quality 5 (set). Resolves the item's SetItems/Sets txt lines, computes how many set pieces are equipped (ITEMS_GetEquippedSetItemsMask -> count via ITEMMOD_CountEquippedSetPieces), then iterates the set's partial-bonus property list up to that piece count and, if the full set is worn, its full-set property block, applying each valid property via ITEMMOD_ApplyPropertyToUnitStats(type 4). No return.
 // 1.14d mac: 0016b81f
 void __fastcall ITEMMOD_ApplySetBonuses(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nApplyFlags) {
-    // Static local variables (originally global data)
-    static int gnPropertyBaseValueByCode[64] = {
-    0x0,
-    0x1,
-    0x1,
-    0x2,
-    0x1,
-    0x2,
-    0x2,
-    0x3,
-    0x1,
-    0x2,
-    0x2,
-    0x3,
-    0x2,
-    0x3,
-    0x3,
-    0x4,
-    0x1,
-    0x2,
-    0x2,
-    0x3,
-    0x2,
-    0x3,
-    0x3,
-    0x4,
-    0x2,
-    0x3,
-    0x3,
-    0x4,
-    0x3,
-    0x4,
-    0x4,
-    0x5,
-    0x1,
-    0x2,
-    0x2,
-    0x3,
-    0x2,
-    0x3,
-    0x3,
-    0x4,
-    0x2,
-    0x3,
-    0x3,
-    0x4,
-    0x3,
-    0x4,
-    0x4,
-    0x5,
-    0x2,
-    0x3,
-    0x3,
-    0x4,
-    0x3,
-    0x4,
-    0x4,
-    0x5,
-    0x3,
-    0x4,
-    0x4,
-    0x5,
-    0x4,
-    0x5,
-    0x5,
-    0x6
-}; D2_STATIC_GUARD(gnPropertyBaseValueByCode, "D2Common::ITEMS::ItemMods::ITEMMOD_ApplySetBonuses::gnPropertyBaseValueByCode");
-
-    int nMaxBonusCount;
     if (!(nApplyFlags && (pUnit2 ? pUnit2->eUnitType : UNIT_COUNT) == UNIT_ITEM)) {
       return;
     }
@@ -3578,11 +3585,7 @@ void __fastcall ITEMMOD_ApplySetBonuses(D2UnitStrc * pUnit, D2UnitStrc * pUnit2,
     }
 
     uint32_t nEquipMask = Items::ITEMS_GetEquippedSetItemsMask(pUnit, pUnit2, 1);
-    if (nEquipMask >= 0x40) {
-      nMaxBonusCount = 0;
-    } else {
-      nMaxBonusCount = gnPropertyBaseValueByCode[nEquipMask];
-    }
+    int nMaxBonusCount = ITEMMOD_CountEquippedSetPieces(nEquipMask);
 
     nFileIndex = nMaxBonusCount < pSetsLine->nTxtSetItemsCount - 1 ? nMaxBonusCount : pSetsLine->nTxtSetItemsCount - 1;
 
@@ -3637,5 +3640,6 @@ static void * keep_0065c6a0 = (0 ? (TXT_UniqueItems_GetModEntry(*(void * *)0, *(
 static void * keep_0065cca0 = (0 ? (Unreferenced_0065cca0(*(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065d1f0 = (0 ? (PropertyFunc_SimpleStatThunk1(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065d2e0 = (0 ? (PropertyFunc_SimpleStatThunk2(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_0065e600 = (0 ? (ITEMMOD_CountEquippedSetPieces(*(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::ITEMS::ItemMods

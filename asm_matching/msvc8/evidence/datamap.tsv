@@ -1278,7 +1278,7 @@ symbol	address	uses	other_addresses
 ?gnProfileDialogMode@OOGUtilities@D2Multi@@3HA	00798cac	5	
 ?gnProfileUserExpansionFlag@OOGUtilities@D2Multi@@3HA	00798ce8	3	
 ?gnProfileUserHardcoreFlag@OOGUtilities@D2Multi@@3HA	00798ce4	4	
-?gnPropertyBaseValueByCode@?1??ITEMMOD_ApplySetBonuses@ItemMods@ITEMS@D2Common@@YIXPAUD2UnitStrc@@0H@Z@4PAHA	006eda40	1	
+?gnSetPieceCountByMask@?1??ITEMMOD_CountEquippedSetPieces@ItemMods@ITEMS@D2Common@@YAHI@Z@4PAHA	006eda40	1	
 ?gnQServerListenSocket@?1??GAME_GetQServerListenSocket@Server@GAME@D2Game@@YGIXZ@4IA	00882d14	1	
 ?gnQuestAreaIntroCount@?1??DRAW_Overlay_EnteringAreaX@ui@UI@D2Client@@YGXXZ@4HA	0070f92c	2	
 ?gnQuestAreaIntroLevelId_0@?1??DRAW_Overlay_EnteringAreaX@ui@UI@D2Client@@YGXXZ@4PAUD2QuestAreaIntroStrc@@A	0070f85c	1	
