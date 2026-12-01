@@ -979,6 +979,13 @@ static void UI_HandlePartyButtonClick(D2UiPartyStrc * pUiParty, D2RosterStrc * p
     pUiPartyIter->pPartyButtons[nButtonIdx].bIsActive = bIsInParty;
 }
 
+// A party button that is not active shows its pressed frame.
+static inline void UI_ShowPartyButtonPressed(D2UiPartyStrc * pUiParty, int32_t nButtonIdx) {
+    if (pUiParty->pPartyButtons[nButtonIdx].bIsActive != 1) {
+      pUiParty->pPartyButtons[nButtonIdx].nIndexDC6 = 1;
+    }
+}
+
 // 1.14d mac: 000d4d9b
 void __stdcall INPUT_PartyScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
     int nMouseX = Cursor::GetMouseX();
@@ -1039,9 +1046,7 @@ void __stdcall INPUT_PartyScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
               nCursorX = Cursor::GetMouseX();
               nCursorY = Cursor::GetMouseY();
               if (nCursorX >= Inv::gnPanelOffsetX + nButtonX && nCursorX <= Inv::gnPanelOffsetX + nButtonX + 0x35 && nCursorY >= nButtonY - Inv::gnPanelOffsetY - 0x14 && nCursorY <= nButtonY - Inv::gnPanelOffsetY) {
-                if (pRow->pPartyButtons[i].bIsActive != 1) {
-                  pRow->pPartyButtons[i].nIndexDC6 = 1;
-                }
+                UI_ShowPartyButtonPressed(pRow, i);
 
                 pRow->pPartyButtons[i].bIsPressed = 1;
                 gpWaypointButtonHover = 1;
@@ -1332,5 +1337,6 @@ void __stdcall DRAW_UI_PartyWindow() {
 }
 
 static void * keep_0049a060 = (0 ? (UI_InitializePartyButtonStruct(*(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
+static void * keep_0049bb40 = (0 ? (UI_ShowPartyButtonPressed(*(D2UiPartyStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::Party

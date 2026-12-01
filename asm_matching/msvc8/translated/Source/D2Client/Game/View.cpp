@@ -1205,6 +1205,22 @@ void __fastcall DRAW_WORLD_UnderFloor(D2GameViewStrc * pGameView) {
     }
 }
 
+// Draws a shadow-pass node that is not a unit: a wall tile's shadow, or a unit's shadows.
+static inline void DRAW_DrawShadowNode(D2GameViewStrc * pGameView, D2Wall2DrawEntryStrc * pShadowNode, uint32_t nScreenPanels) {
+    uint32_t bIsPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    if (pShadowNode->dwType & 1) {
+      if (bIsPerspective) {
+        D2DrlgTileDataStrc* pWallTileEntry = (D2DrlgTileDataStrc*)pShadowNode->pData;
+        D2gfx::D2GFX::D2GFX_DrawShadowTile(pWallTileEntry->pTileLibraryEntry, pShadowNode->nX, pShadowNode->nY, 4, nScreenPanels);
+      } else {
+        D2DrlgTileDataStrc* pWallTileEntry = (D2DrlgTileDataStrc*)pShadowNode->pData;
+        D2gfx::D2GFX::D2GFX_DrawShadowTile(pWallTileEntry->pTileLibraryEntry, pGameView->pView.left - pGameView->nCenterX + pWallTileEntry->nScreenX, pWallTileEntry->nScreenY - pGameView->nCenterY + pGameView->pView.top, 4, nScreenPanels);
+      }
+    } else if (pShadowNode->dwType & 2) {
+      Engine::Gfx::DrawUnitShadows((D2UnitStrc*)pShadowNode->pData);
+    }
+}
+
 // Differs from its sibling dWallPass in: node list taken from cell+0x10 (dWallPass uses the third slot); the (*node & 3) == 0 test selecting
 // between light-sample -> DRAW_WORLD_Unit and the shadow-tile branch; and the trailing alpha wall-tile
 // call made with render pass constant 1 (dWallPass passes 0), guarded on the same cell slot. Cell
@@ -1213,13 +1229,11 @@ void __fastcall DRAW_WORLD_UnderFloor(D2GameViewStrc * pGameView) {
 // Iterates every Wall2 grid cell and renders all shadow-list nodes for that cell. For each node: if flags==0, samples lighting via DRAW_CoordIsInCoord and calls DRAW_WORLD_Unit; if flag bit 1 set, calls DrawUnitShadows; if flag bit 0 set and not perspective, calls D2GFX_DrawShadowTile with view-relative coords; if perspective, calls D2GFX_DrawShadowTile with raw node coords. After shadows, draws any alpha wall tiles for the cell.
 void __fastcall dShadowPass(D2GameViewStrc * pGameView) {
     uint32_t nScreenPanels;
-    uint32_t bIsPerspective;
     D2Wall2CellStrc* pWall2Entry;
     uint8_t byIntensity;
     uint8_t byRed;
     uint8_t byGreen;
     uint8_t byBlue;
-    D2DrlgTileDataStrc* pWallTileEntry;
     D2Wall2DrawEntryStrc* pShadowNode;
     int nGridCount = pGameView->sWall2.nWall2GridDim;
     nGridCount *= nGridCount;
@@ -1232,20 +1246,7 @@ void __fastcall dShadowPass(D2GameViewStrc * pGameView) {
           View::DRAW_CoordIsInCoord(pShadowNode->nX, pShadowNode->nY, &byIntensity, &byRed, &byGreen, &byBlue);
           Wall2::DRAW_WORLD_Unit((D2UnitStrc*)pShadowNode->pData, (uint32_t)((uint32_t)((uint32_t)((uint32_t)(uint16_t)((uint16_t)(uint8_t)byBlue << 8 | (uint16_t)(uint8_t)byGreen) << 8 | (uint32_t)(uint8_t)byRed) & 0xffffffu) << 8 | (uint32_t)(uint8_t)byIntensity), 0);
         } else {
-          bIsPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-          if (pShadowNode->dwType & 1) {
-            if (bIsPerspective) {
-              pWallTileEntry = (D2DrlgTileDataStrc*)pShadowNode->pData;
-              D2gfx::D2GFX::D2GFX_DrawShadowTile(pWallTileEntry->pTileLibraryEntry, pShadowNode->nX, pShadowNode->nY, 4, nScreenPanels);
-            } else {
-              pWallTileEntry = (D2DrlgTileDataStrc*)pShadowNode->pData;
-              D2gfx::D2GFX::D2GFX_DrawShadowTile(pWallTileEntry->pTileLibraryEntry, pGameView->pView.left - pGameView->nCenterX + pWallTileEntry->nScreenX, pWallTileEntry->nScreenY - pGameView->nCenterY + pGameView->pView.top, 4, nScreenPanels);
-            }
-          } else {
-            if (pShadowNode->dwType & 2) {
-              Engine::Gfx::DrawUnitShadows((D2UnitStrc*)pShadowNode->pData);
-            }
-          }
+          DRAW_DrawShadowNode(pGameView, pShadowNode, nScreenPanels);
         }
       }
 
@@ -1256,6 +1257,8 @@ void __fastcall dShadowPass(D2GameViewStrc * pGameView) {
       pWall2Entry++;
     }
 }
+
+static void * keep_004df4b0 = (0 ? (DRAW_DrawShadowNode(*(D2GameViewStrc * *)0, *(D2Wall2DrawEntryStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::GAME::Draw
 

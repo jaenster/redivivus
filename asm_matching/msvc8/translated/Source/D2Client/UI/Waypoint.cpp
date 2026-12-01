@@ -64,6 +64,15 @@ static uint32_t NoOtherWaypointAvailableBool = 0; D2_STATIC_GUARD(NoOtherWaypoin
 
 namespace D2Client { namespace UI { namespace Waypoint {
 
+// The point lies on the waypoint panel's close button.
+static inline bool WAYPOINT_IsOnCloseButton(int nX, int nY) {
+    if (nX >= 0x111 && nX <= 0x134 && nY >= 0x183 && nY <= 0x1a4) {
+      return true;
+    }
+
+    return false;
+}
+
 static int32_t WAYPOINT_GetActIndexFromMouse(int32_t nMouseX, int32_t nMouseY) {
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     if (!(!bIsExpansion || (bIsExpansion = GAME::Game::CLIENT_CheckExpansion() , !bIsExpansion))) {
@@ -477,7 +486,7 @@ void __stdcall DRAW_UI_Waypoint() {
       D2Win::Src::D2WinFont::DRAW_text(ui::CLIENT_GetLevelNameByLevelId(gaWaypointListEntries[nRow].eLevelId), gaWaypointRowLayout[nRow].nTextX + Inv::gnPanelOffsetX, gaWaypointRowLayout[nRow].nTextY - Inv::gnPanelOffsetY, nColor, 0);
     }
 
-    if ((unsigned int)(nMouseX - 0x111) <= 0x23 && (unsigned int)(nMouseY - 0x183) <= 0x21) {
+    if (WAYPOINT_IsOnCloseButton(nMouseX, nMouseY)) {
       uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1022);
       int nWidth = D2Win::Src::D2WinFont::DRAW_text0(pwszText);
       D2gfx::D2GFX::D2GFX_DrawSolidRectEx(Inv::gnPanelOffsetX - nWidth / 2 + 0x11f, 0x172 - Inv::gnPanelOffsetY, nWidth / 2 + Inv::gnPanelOffsetX + 0x126, 0x183 - Inv::gnPanelOffsetY, 0, DRAW_LESSTRANSPARENT);
@@ -589,7 +598,7 @@ void __stdcall INPUT_WaypointMouseUp(D2UIMouseMsgStrc * pMsg) {
       nMouseX = nRawMouseX - Inv::gnPanelOffsetX;
       nRelMouseY = nMouseY + Inv::gnPanelOffsetY;
       if (gbWaypointButtonPressed != '\0') {
-        if (nMouseX >= 0x111 && nMouseX <= 0x134 && nRelMouseY >= 0x183 && nRelMouseY <= 0x1a4) {
+        if (WAYPOINT_IsOnCloseButton(nMouseX, nRelMouseY)) {
           ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 0);
           WAYPOINT_SendClosePacket();
         }
@@ -661,7 +670,7 @@ void __stdcall INPUT_WaypointMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     ClickingDownOnWaypointEntry = -1;
-    if (nMouseX >= 0x111 && nMouseX <= 0x134 && nMouseY >= 0x183 && nMouseY <= 0x1a4) {
+    if (WAYPOINT_IsOnCloseButton(nMouseX, nMouseY)) {
       gbWaypointButtonPressed = 1;
       Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
     } else {
@@ -677,5 +686,7 @@ void __stdcall INPUT_WaypointMouseDown(D2UIMouseMsgStrc * pMsg) {
       Storm::SMsgBreakHandlerChain(pMsg);
     }
 }
+
+static void * keep_0049c470 = (0 ? (WAYPOINT_IsOnCloseButton(*(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::Waypoint

@@ -424,6 +424,15 @@ static BOOL IsInTransmogrifyScreenRange(int32_t nX, int32_t nY) {
     return 0;
 }
 
+// The point lies on the cube's transmogrify box, measured from the top of the screen.
+static D2_FORCEINLINE BOOL IsInTransmogrifyBoxScreenRange(int32_t nX, int32_t nY) {
+    if (nX >= pTranspogrifyBoxScreenCoordinates.nLeft && nX < pTranspogrifyBoxScreenCoordinates.nRight && nY >= 0 && nY <= pTranspogrifyBoxScreenCoordinates.nBottom) {
+      return 1;
+    }
+
+    return 0;
+}
+
 static void __stdcall INV_DrawGridPlacementHighlight(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, uint32_t byColor, int32_t nGridIndex, D2GridScreenCoordinates * pGridCoords) {
     int nCheckResult;
     D2ItemsTxt* pItemsTxt;
@@ -2603,6 +2612,13 @@ static void INV_FormatSocketFillerDesc(uint16_t * wszText) {
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwszNewline);
 }
 
+// Appends the charm's keep-in-inventory line.
+static inline void INV_FormatCharmDesc(uint16_t * wszText) {
+    uint16_t* pwszNewLine = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x4fd6));
+    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, pwszNewLine);
+}
+
 static void __stdcall INV_FormatRunewordName(uint16_t * wszText, D2UnitStrc * pItem) {
     uint32_t bIsRune;
     D2ItemsTxt* pItemsTxt;
@@ -3707,6 +3723,24 @@ void __stdcall INV_ExitIdentifyMode() {
     Cursor::ITEM_SetItemOnHand(pCursorItem_lcl);
 }
 
+// Makes the button Repair All.
+static inline void INV_SetNpcButtonRepairAll(int32_t nButtonIndex) {
+    gaNpcShopButtons[nButtonIndex].wStringId = 0x276f;
+    gaNpcShopButtons[nButtonIndex].nActionType = 1;
+    gaNpcShopButtons[nButtonIndex].nIconId = 8;
+    gaNpcShopButtons[nButtonIndex].wCurrentSelection = 0x12;
+    gaNpcShopButtons[nButtonIndex].nSelectedState = 1;
+}
+
+// Makes the button Repair.
+static inline void INV_SetNpcButtonRepair(int32_t nButtonIndex) {
+    gaNpcShopButtons[nButtonIndex].wStringId = 0xd0a;
+    gaNpcShopButtons[nButtonIndex].nActionType = 4;
+    gaNpcShopButtons[nButtonIndex].nIconId = 1;
+    gaNpcShopButtons[nButtonIndex].wCurrentSelection = 6;
+    gaNpcShopButtons[nButtonIndex].nSelectedState = 1;
+}
+
 static void INV_SetNpcButtonBuy(int32_t nButtonIndex) {
     gaNpcShopButtons[nButtonIndex].wStringId = 0xd07;
     gaNpcShopButtons[nButtonIndex].nActionType = 2;
@@ -3732,21 +3766,18 @@ static void INV_ClearNpcButton(int32_t nButtonIndex) {
 }
 
 void __stdcall INV_InitNpcButtonsByClass() {
+    int nShopMode = npcmenu::NPCMENU_GetCurrentShopMode();
     int32_t nNpcGuid;
-    int nShopModeOrClass;
-    nShopModeOrClass = npcmenu::NPCMENU_GetCurrentShopMode();
-    BOOL bHasGuid;
-    bHasGuid = npcmenu::GetInteractedUnitGuid(&nNpcGuid);
-    if (!bHasGuid) {
+    if (!npcmenu::GetInteractedUnitGuid(&nNpcGuid)) {
       return;
     }
 
-    D2UnitStrc* pNpcUnit;
-    pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
+    D2UnitStrc* pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
     if (!pNpcUnit) {
       return;
     }
-    if (nShopModeOrClass) {
+
+    if (nShopMode) {
       TypeOfShopMaybe = 1;
       INV_SetNpcButtonBuy(0);
       INV_SetNpcButtonSell(1);
@@ -3756,92 +3787,59 @@ void __stdcall INV_InitNpcButtonsByClass() {
       gaNpcShopButtons[2].wCurrentSelection = 0;
       gaNpcShopButtons[2].nSelectedState = 0;
     } else {
-      nShopModeOrClass = pNpcUnit->nClassId;
-      if (nShopModeOrClass <= 0x195) {
-        if (nShopModeOrClass != 0x195) {
-          switch (nShopModeOrClass) {
-            case 0x93:
-
-            case 0x94:
-
-            case 0xb1:
-
-            case 199:
-
-            case 0xca:
-
-            case 0xfc:
-
-            case 0xfe:
-
-            case 0xff:
-              goto setup_buy_sell_buttons;
-            default:
-              break;
-            case 0x9a:
-
-            case 0xb2:
-
-            case 0xfd:
-
-            case 0x101:
-              goto setup_repair_buttons;
-          }
-
-          gaNpcShopButtonTable[0] = 0;
-          return;
-        }
-      } else {
-        if (nShopModeOrClass == 0x1ff) {
-          setup_repair_buttons:
-          /* Repair? */ TypeOfShopMaybe = 3;
+      switch (pNpcUnit->nClassId) {
+        case MonsterUnitGheed:
+        case MonsterUnitAkara:
+        case MonsterUnitDrognan:
+        case MonsterUnitElzix:
+        case MonsterUnitLysander:
+        case MonsterUnitAsheara:
+        case MonsterUnitAlkor:
+        case MonsterUnitOrmus:
+        case MonsterUnitJamella:
+        case MonsterUnitDrehya1:
+        case MonsterUnitMalah:
+          TypeOfShopMaybe = 3;
           INV_SetNpcButtonBuy(0);
           INV_SetNpcButtonSell(1);
-          CurrentNpcButtonSelection = 3;
+          INV_ClearNpcButton(2);
+          break;
+
+        case MonsterUnitCharsi:
+        case MonsterUnitFara:
+        case MonsterUnitHratli:
+        case MonsterUnitHalbu:
+        case MonsterUnitLarzuk:
+          TypeOfShopMaybe = 3;
+          INV_SetNpcButtonBuy(0);
+          INV_SetNpcButtonSell(1);
+          INV_SetNpcButtonRepair(2);
+          INV_SetNpcButtonRepairAll(3);
           gaNpcShopButtonTable[0] = 4;
+          gaNpcShopButtons[3].nSelectedState = 1;
+          CurrentNpcButtonSelection = 3;
           gaNpcShopButtons[0].nDrawCallback = 0;
           gaNpcShopButtons[1].nDrawCallback = 0;
-          gaNpcShopButtons[2].nSelectedState = 1;
           gaNpcShopButtons[2].nDrawCallback = 0;
-          gaNpcShopButtons[2].wStringId = 0xd0a;
-          gaNpcShopButtons[2].nActionType = 4;
-          gaNpcShopButtons[2].wCurrentSelection = 6;
-          gaNpcShopButtons[2].nIconId = 1;
-          gaNpcShopButtons[3].nSelectedState = 1;
           gaNpcShopButtons[3].nDrawCallback = 0;
-          gaNpcShopButtons[3].wStringId = 0x276f;
-          gaNpcShopButtons[3].nActionType = 1;
-          gaNpcShopButtons[3].wCurrentSelection = 0x12;
-          gaNpcShopButtons[3].nIconId = 8;
           return;
-        }
-        if (nShopModeOrClass <= 0x1ff) {
-          gaNpcShopButtonTable[0] = 0;
-          return;
-        }
-        if (nShopModeOrClass > 0x201) {
-          gaNpcShopButtonTable[0] = 0;
-          return;
-        }
-      }
 
-      setup_buy_sell_buttons:
-      TypeOfShopMaybe = 3;
-      INV_SetNpcButtonBuy(0);
-      INV_SetNpcButtonSell(1);
-      INV_ClearNpcButton(2);
+        default:
+          gaNpcShopButtonTable[0] = 0;
+          return;
+      }
     }
 
-    gaNpcShopButtons[3].wCurrentSelection = 10;
-    gaNpcShopButtons[3].nActionType = 9;
     gaNpcShopButtons[3].wStringId = 0x1030;
-    gaNpcShopButtons[3].nDrawCallback = 0;
-    gaNpcShopButtons[3].nSelectedState = 1;
-    gaNpcShopButtons[2].nDrawCallback = 0;
-    gaNpcShopButtons[1].nDrawCallback = 0;
-    gaNpcShopButtons[0].nDrawCallback = 0;
+    gaNpcShopButtons[3].nActionType = 9;
+    gaNpcShopButtons[3].wCurrentSelection = 10;
     gaNpcShopButtonTable[0] = 4;
+    gaNpcShopButtons[3].nSelectedState = 1;
     CurrentNpcButtonSelection = 3;
+    gaNpcShopButtons[0].nDrawCallback = 0;
+    gaNpcShopButtons[1].nDrawCallback = 0;
+    gaNpcShopButtons[2].nDrawCallback = 0;
+    gaNpcShopButtons[3].nDrawCallback = 0;
 }
 
 void __stdcall PANEL_ClearInvMousePosition() {
@@ -8009,9 +8007,7 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
           INV_FormatRunewordName(wszRunewordName, pItemToDescribe);
         }
         if (D2Common::ITEMS::Items::ITEMS_IsA(pItemToDescribe, ITEMTYPE_Charm)) {
-          uint16_t* pwszCharmNewLine = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszCharmDesc, D2Lang::StrTable::strtable::GetLocaleString(0x4fd6));
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszCharmDesc, pwszCharmNewLine);
+          INV_FormatCharmDesc(wszCharmDesc);
         }
 
         if (D2Common::ITEMS::Items::ITEMS_IsA(pItemToDescribe, ITEMTYPE_Weapon) || D2Common::ITEMS::Items::ITEMS_IsA(pItemToDescribe, ITEMTYPE_AnyArmor)) {
@@ -10087,7 +10083,7 @@ void __stdcall INPUT_CubeLeftClick(D2UIMouseMsgStrc * pMsg) {
         pMsg->dwResult = 0;
         Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       } else {
-        if (nX >= pTranspogrifyBoxScreenCoordinates.nLeft && nX < pTranspogrifyBoxScreenCoordinates.nRight && nY >= 0 && nY <= pTranspogrifyBoxScreenCoordinates.nBottom) {
+        if (IsInTransmogrifyBoxScreenRange(nX, nY)) {
           gbInventoryDragInProgress = 0;
           gbTradeConfirmationPending = 0;
           gShopTradeUIState = 0;
@@ -10169,7 +10165,11 @@ void StaticInit_gpInvRecipeScrollImage() {
     }
 }
 
+static void * keep_00483c20 = (0 ? (IsInTransmogrifyBoxScreenRange(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00486640 = (0 ? (INV_FormatCharmDesc(*(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_00487ba0 = (0 ? (INV_HandleShopAction(*(DWORD *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0, *(DWORD *)0, *(DWORD *)0, *(DWORD *)0, *(DWORD *)0), (void *)0) : (void *)0);
+static void * keep_00487da0 = (0 ? (INV_SetNpcButtonRepairAll(*(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00487de0 = (0 ? (INV_SetNpcButtonRepair(*(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::Inv
 

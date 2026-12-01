@@ -216,6 +216,17 @@ void __stdcall UI_DrawSummonCount(int32_t nSummonCount, int32_t nDrawPositionX) 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nStrLen);
 }
 
+// The names under the party icons alternate between two rows, ten pixels apart.
+static inline void HIRELING_ToggleNameRow(int * pnY, int * pnYToggle) {
+    if (*pnYToggle) {
+      *pnY -= *pnYToggle;
+      *pnYToggle = 0;
+    } else {
+      *pnYToggle = 10;
+      *pnY += 10;
+    }
+}
+
 // 1.14d mac: 000a8f09
 DC6 * __fastcall GetRosterIcon(D2UnitStrc * pUnit, int32_t nSkillId, int32_t * pRosterGUID, uint32_t * pFlagOut) {
     int nIconIndex;
@@ -705,13 +716,7 @@ static BOOL __stdcall UI_DrawPartyMembersHirelingIcons(int * pnY, int * pnYOffse
 
         DrawHealthBar(nRosterGUID, 0, *pnX);
         UI_DrawHirelingNameFromString(GAME::Roster::GetRosterName(pRoster), *pnX, *pnY);
-        if (*pnYOffset) {
-          *pnY -= *pnYOffset;
-          *pnYOffset = 0;
-        } else {
-          *pnYOffset = 10;
-          *pnY += 10;
-        }
+        HIRELING_ToggleNameRow(pnY, pnYOffset);
 
         D2GfxDataStrc sGfxData;
         memset(&sGfxData, 0, sizeof(sGfxData));
@@ -740,13 +745,7 @@ static BOOL __stdcall HIRELING_DrawPortraitIcon(D2UnitStrc * pUnit, int * pnYTog
 
     DrawHealthBar(nRosterGUID, 7, *pnX);
     UI_DrawHirelingNameFromUnit(UNIT::CUnit::UNITS_FindClientSideUnit(nRosterGUID, UNIT_MONSTER), *pnX, *pnY);
-    if (*pnYToggle) {
-      *pnY -= *pnYToggle;
-      *pnYToggle = 0;
-    } else {
-      *pnYToggle = 10;
-      *pnY += 10;
-    }
+    HIRELING_ToggleNameRow(pnY, pnYToggle);
 
     gnHireIconDrawX = *pnX;
     gnHireIconDrawY = *pnY;
@@ -776,13 +775,7 @@ static BOOL __stdcall HIRELING_DrawPetIcon(D2UnitStrc * pUnit, int * nX, int * p
     DrawHealthBar(nRosterGUID, nPetType, *nX);
     int* pnXCursor = nX;
     GetAndDrawHirelingName(*nX, *nY, nPetType);
-    if (*pnYToggle) {
-      *nY -= *pnYToggle;
-      *pnYToggle = 0;
-    } else {
-      *pnYToggle = 10;
-      *nY += 10;
-    }
+    HIRELING_ToggleNameRow(nY, pnYToggle);
 
     D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnXCursor, 0x3c, -1, DRAW_TRANSPARENT, nullptr);
     *pnXCursor += 0x38;
@@ -813,13 +806,7 @@ static BOOL __stdcall HIRELING_DrawSummonIcon(D2UnitStrc * pUnit, int32_t * nY, 
 
     UI_DrawSummonCount(nRosterCount, *nX);
     GetAndDrawHirelingName(*nX, *nY, nSkillId);
-    if (*pnYToggle) {
-      *nY -= *pnYToggle;
-      *pnYToggle = 0;
-    } else {
-      *pnYToggle = 10;
-      *nY += 10;
-    }
+    HIRELING_ToggleNameRow(nY, pnYToggle);
 
     D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *nX, 0x3c, -1, DRAW_TRANSPARENT, nullptr);
     *nX += 0x38;
@@ -838,13 +825,7 @@ static BOOL __stdcall HIRELING_DrawGenericPetIcon(D2UnitStrc * pUnit, int * pnX,
     DrawHealthBar(nRosterGUID, nPetType, *pnX);
     int* pnXCursor = pnX;
     GetAndDrawHirelingName(*pnX, *pnY, nPetType);
-    if (*pnYToggle) {
-      *pnY -= *pnYToggle;
-      *pnYToggle = 0;
-    } else {
-      *pnYToggle = 10;
-      *pnY += 10;
-    }
+    HIRELING_ToggleNameRow(pnY, pnYToggle);
 
     D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, *pnXCursor, 0x3c, -1, DRAW_TRANSPARENT, nullptr);
     *pnXCursor += 0x38;
@@ -910,6 +891,8 @@ void __stdcall UI_DrawHireableIcons() {
       gnHireIconHoverY = 0;
     }
 }
+
+static void * keep_00493220 = (0 ? (HIRELING_ToggleNameRow(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::Hireables
 
