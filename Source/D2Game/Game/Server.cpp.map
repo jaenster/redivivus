@@ -1614,6 +1614,26 @@
       ]
     },
     {
+      "name": "GAME_ClearGameToken",
+      "address": "0052c7c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0052c7c0"
+        }
+      ],
+      "namespace": "D2Game::GAME::Server",
+      "calledFunctions": [
+        "GAME_ClearGameToken"
+      ],
+      "paramStorage": [
+        [
+          "nGameToken",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
       "name": "GAME_DestroyGame",
       "address": "0052c7f0",
       "lines": [
@@ -2090,6 +2110,26 @@
         [
           "pGame",
           "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "GAME_FreeActDungeons",
+      "address": "0052d2e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0052d2e0"
+        }
+      ],
+      "namespace": "D2Game::GAME::Server",
+      "calledFunctions": [
+        "GAME_FreeActDungeons"
+      ],
+      "paramStorage": [
+        [
+          "pGame",
+          "EAX:4"
         ]
       ]
     },
@@ -3158,6 +3198,30 @@
         [
           "pClient",
           "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "GAME_SendPendingSaveFile",
+      "address": "0052e260",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0052e260"
+        }
+      ],
+      "namespace": "D2Game::GAME::Server",
+      "calledFunctions": [
+        "GAME_SendPendingSaveFile"
+      ],
+      "paramStorage": [
+        [
+          "pGame",
+          "EDI:4"
+        ],
+        [
+          "pClient",
+          "EAX:4"
         ]
       ]
     },

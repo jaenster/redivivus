@@ -7100,6 +7100,7 @@ start	end	name	tu	symbol	method	detail
 0052c570	0052c5a5	D2Game::GAME::Server::LeaveHackPlayer	Source/D2Game/Game/Server	?LeaveHackPlayer@Server@GAME@D2Game@@YIXPAUSGAMEDATA@@IPADH@Z	sourcemap	sourcemap Server.cpp.map
 0052c5b0	0052c68b	D2Game::GAME::Server::STRING_CheckIfPlayerNameDoNotContainForbidenChars	Source/D2Game/Game/Server	?STRING_CheckIfPlayerNameDoNotContainForbidenChars@Server@GAME@D2Game@@YAIPADH@Z	sourcemap	sourcemap Server.cpp.map
 0052c690	0052c7b7	D2Game::GAME::Server::NET_D2GS_SERVER_IsValidChecks	Source/D2Game/Game/Server	?NET_D2GS_SERVER_IsValidChecks@Server@GAME@D2Game@@YIHHGEPADI0PAIE1111I@Z	sourcemap	sourcemap Server.cpp.map
+0052c7c0	0052c7f0	D2Game::GAME::Server::GAME_ClearGameToken	Source/D2Game/Game/Server	?GAME_ClearGameToken@Server@GAME@D2Game@@YAXI@Z	sourcemap	sourcemap Server.cpp.map
 0052c7f0	0052c8db	D2Game::GAME::Server::GAME_DestroyGame	Source/D2Game/Game/Server	?GAME_DestroyGame@Server@GAME@D2Game@@YIXIPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
 0052c8e0	0052c8f1	D2Game::GAME::Server::NET_IsClientAllowedToLeave	Source/D2Game/Game/Server	?NET_IsClientAllowedToLeave@Server@GAME@D2Game@@YIII@Z	sourcemap	sourcemap Server.cpp.map
 0052c900	0052ca0c	D2Game::GAME::Server::SavePlayerOnCleanUp	Source/D2Game/Game/Server	?SavePlayerOnCleanUp@Server@GAME@D2Game@@YIXPAUD2ClientStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
@@ -7116,6 +7117,7 @@ start	end	name	tu	symbol	method	detail
 0052d0f0	0052d152	D2Game::GAME::Server::SetSomeRoomFlags	Source/D2Game/Game/Server	?SetSomeRoomFlags@Server@GAME@D2Game@@YIXPAUSGAMEDATA@@PAUD2RoomStrc@@@Z	sourcemap	sourcemap Server.cpp.map
 0052d160	0052d237	D2Game::GAME::Server::InitNewRooms	Source/D2Game/Game/Server	?InitNewRooms@Server@GAME@D2Game@@YAXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
 0052d240	0052d2db	D2Game::GAME::Server::CleanupIdleRooms	Source/D2Game/Game/Server	?CleanupIdleRooms@Server@GAME@D2Game@@YGXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
+0052d2e0	0052d307	D2Game::GAME::Server::GAME_FreeActDungeons	Source/D2Game/Game/Server	?GAME_FreeActDungeons@Server@GAME@D2Game@@YAXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
 0052d310	0052d341	D2Game::GAME::Server::GAME_FreeUnusedItemsPeriodic	Source/D2Game/Game/Server	?GAME_FreeUnusedItemsPeriodic@Server@GAME@D2Game@@YAXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
 0052d350	0052d434	D2Game::GAME::Server::CheckClientTimeouts	Source/D2Game/Game/Server	?CheckClientTimeouts@Server@GAME@D2Game@@YGXPAUSGAMEDATA@@PAH@Z	sourcemap	sourcemap Server.cpp.map
 0052d440	0052d717	D2Game::GAME::Server::UpdateClients	Source/D2Game/Game/Server	?UpdateClients@Server@GAME@D2Game@@YAXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
@@ -7156,6 +7158,7 @@ start	end	name	tu	symbol	method	detail
 0052e0f0	0052e0f9	D2Game::GAME::Server::QSERVER_HasActiveTaskQueue	Source/D2Game/Game/Server	?QSERVER_HasActiveTaskQueue@Server@GAME@D2Game@@YIHPAE@Z	sourcemap	sourcemap Server.cpp.map
 0052e100	0052e104	D2Game::GAME::Server::QSERVER_GetTaskQueuePointer	Source/D2Game/Game/Server	?QSERVER_GetTaskQueuePointer@Server@GAME@D2Game@@YIPAXPAE@Z	sourcemap	sourcemap Server.cpp.map
 0052e110	0052e257	D2Game::GAME::Server::NET_D2GS_SERVER_Send_0xB3_SendSaveFile	Source/D2Game/Game/Server	?NET_D2GS_SERVER_Send_0xB3_SendSaveFile@Server@GAME@D2Game@@YGXPAUSGAMEDATA@@PAUD2ClientStrc@@@Z	sourcemap	sourcemap Server.cpp.map
+0052e260	0052e293	D2Game::GAME::Server::GAME_SendPendingSaveFile	Source/D2Game/Game/Server	?GAME_SendPendingSaveFile@Server@GAME@D2Game@@YAXPAUSGAMEDATA@@PAUD2ClientStrc@@@Z	sourcemap	sourcemap Server.cpp.map
 0052e2a0	0052e31f	D2Game::GAME::Server::SendSaveFileToClient	Source/D2Game/Game/Server	?SendSaveFileToClient@Server@GAME@D2Game@@YIXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
 0052e320	0052e43e	D2Game::GAME::Server::FlushClientPackets	Source/D2Game/Game/Server	?FlushClientPackets@Server@GAME@D2Game@@YGXPAUSGAMEDATA@@HPAUD2ClientStrc@@@Z	sourcemap	sourcemap Server.cpp.map
 0052e440	0052e467	D2Game::GAME::Server::FlushAllClientPackets	Source/D2Game/Game/Server	?FlushAllClientPackets@Server@GAME@D2Game@@YIXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
@@ -7693,7 +7696,9 @@ start	end	name	tu	symbol	method	detail
 00540900	00540b11	D2Game::UNIT::Party::PARTY_SplitGoldToPartyMembers	Source/D2Game/Unit/Party	?PARTY_SplitGoldToPartyMembers@Party@UNIT@D2Game@@YIKPAUSGAMEDATA@@PAUD2UnitStrc@@H@Z	sourcemap	sourcemap Party.cpp.map
 00540b70	00540baa	D2Game::GAME::Event::EVENT_GetDispatchBucketForFrame	Source/D2Game/Game/Event	?EVENT_GetDispatchBucketForFrame@Event@GAME@D2Game@@YGPAPAUD2TimerStrc@@IIPAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
 00540bb0	00540c04	D2Game::GAME::Event::EVENT_AllocTimerPool	Source/D2Game/Game/Event	?EVENT_AllocTimerPool@Event@GAME@D2Game@@YAPAUD2TimerListStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
+00540c10	00540c26	D2Game::GAME::Event::EVENT_LinkTimerAtHead	Source/D2Game/Game/Event	?EVENT_LinkTimerAtHead@Event@GAME@D2Game@@YAXPAPAUD2TimerStrc@@PAU4@@Z	sourcemap	sourcemap Event.cpp.map
 00540c30	00540c9c	D2Game::GAME::Event::EVENT_GetTimerOrAllocNew	Source/D2Game/Game/Event	?EVENT_GetTimerOrAllocNew@Event@GAME@D2Game@@YGPAUD2TimerStrc@@PAUSGAMEDATA@@PAUD2TimerQueueStrc@@@Z	sourcemap	sourcemap Event.cpp.map
+00540ca0	00540cc3	D2Game::GAME::Event::EVENT_ReturnTimerToPool	Source/D2Game/Game/Event	?EVENT_ReturnTimerToPool@Event@GAME@D2Game@@YAXPAUD2TimerQueueStrc@@PAUD2TimerStrc@@@Z	sourcemap	sourcemap Event.cpp.map
 00540cd0	00540de1	D2Game::GAME::Event::EVENT_RemoveAndRecycleTimer	Source/D2Game/Game/Event	?EVENT_RemoveAndRecycleTimer@Event@GAME@D2Game@@YAXPAUD2TimerStrc@@PAUSGAMEDATA@@@Z	sourcemap	sourcemap Event.cpp.map
 00540df0	00540e5a	D2Game::GAME::Event::EVENT_AllocTimerToUnit	Source/D2Game/Game/Event	?EVENT_AllocTimerToUnit@Event@GAME@D2Game@@YAPAUD2TimerStrc@@PAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Event.cpp.map
 00540e60	00540e9e	D2Game::GAME::Event::EVENT_RemoveUnitTimersByType	Source/D2Game/Game/Event	?EVENT_RemoveUnitTimersByType@Event@GAME@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@IH@Z	sourcemap	sourcemap Event.cpp.map
