@@ -148,35 +148,24 @@ static_assert(sizeof(void*) != 4 || sizeof(D2CodecFrameIterStrc) == 0x3c, "memse
 namespace D2CMP { namespace SRC { namespace Codec {
 
 static uint32_t CODEC_ReadBits(D2CodecBitStateStrc * pBitState, int nNumBits) {
-    uint32_t nResult;
-    uint32_t nWordVal;
     if (!nNumBits) {
-      return 0;
+        return 0;
     }
 
-    int nBitsAvail = 0x20 - pBitState->nBitOffset;
-    uint8_t byBitOffset = (uint8_t)pBitState->nBitOffset;
-    if (!(nNumBits > nBitsAvail)) {
-      nWordVal = *pBitState->pCurWord;
-      nResult = gaCodecLookupTable[nNumBits];
-      nBitsAvail = pBitState->nBitOffset + nNumBits;
-      pBitState->nBitOffset = nBitsAvail;
-      nResult &= nWordVal >> D2_SHIFT_COUNT(byBitOffset);
-      if (nBitsAvail == 0x20) {
-        pBitState->pCurWord++;
-        pBitState->nBitOffset = 0;
-        return nResult;
-      }
+    int nBitsAvail = 32 - pBitState->nBitOffset;
+    uint32_t nResult;
+    if (nNumBits <= nBitsAvail) {
+        nResult = gaCodecLookupTable[nNumBits] & (*pBitState->pCurWord >> pBitState->nBitOffset);
+        pBitState->nBitOffset += nNumBits;
+        if (pBitState->nBitOffset == 32) {
+            ++pBitState->pCurWord;
+            pBitState->nBitOffset = 0;
+        }
     } else {
-      uint32_t* pNextWord;
-      nResult = *pBitState->pCurWord;
-      pNextWord = pBitState->pCurWord + 1;
-      nWordVal = gaCodecLookupTable[nBitsAvail];
-      pBitState->nBitOffset = nNumBits - nBitsAvail;
-      pBitState->pCurWord = pNextWord;
-      nResult = nWordVal & nResult >> D2_SHIFT_COUNT(byBitOffset) | (gaCodecLookupTable[nNumBits - nBitsAvail] & *pNextWord) << D2_SHIFT_COUNT(nBitsAvail);
+        nResult = gaCodecLookupTable[nBitsAvail] & (*pBitState->pCurWord++ >> pBitState->nBitOffset);
+        pBitState->nBitOffset = nNumBits - nBitsAvail;
+        nResult |= (gaCodecLookupTable[pBitState->nBitOffset] & *pBitState->pCurWord) << nBitsAvail;
     }
-
     return nResult;
 }
 
