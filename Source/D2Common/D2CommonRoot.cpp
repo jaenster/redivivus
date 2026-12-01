@@ -58,25 +58,18 @@ int32_t __fastcall MISSILE_CalcVMCallback_GetSpecialParam(uint32_t nCalcOp, D2Mi
 }
 
 static int __stdcall ITEMMOD_RollRandomInRange(int nRangeStart, int nRangeEnd, D2UnitStrc * pUnit) {
-    if (nRangeStart == nRangeEnd) {
-      return nRangeEnd;
+    if (nRangeEnd == nRangeStart) {
+      return nRangeStart;
     }
 
-    int nRangeMax = nRangeStart;
-    if (nRangeStart < nRangeEnd) {
-      nRangeMax = nRangeEnd;
+    if (nRangeEnd < nRangeStart) {
+      int nSwap = nRangeEnd;
       nRangeEnd = nRangeStart;
+      nRangeStart = nSwap;
     }
 
-    uint16_t uVar1 = ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-    uint32_t uVar2 = nRangeMax - nRangeEnd;
-    if (uVar1 >= 1) {
-      uVar2++;
-    }
-
-    D2SeedStrc* pSeed = ITEMS::Items::GetItemSeed(pUnit);
-    uVar2 = Seed::RANDOM_RandomNumberSelector(pSeed, uVar2);
-    return uVar2 + nRangeEnd;
+    uint32_t nSpan = ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1 ? (nRangeEnd - nRangeStart + 1) : (nRangeEnd - nRangeStart);
+    return Seed::RANDOM_RandomNumberSelector(ITEMS::Items::GetItemSeed(pUnit), nSpan) + nRangeStart;
 }
 
 // DRLGPRESET_GetObjectTableActCount

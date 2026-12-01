@@ -1345,10 +1345,11 @@ void __fastcall DRLGROOMEX_InitializePresetRoom(D2RoomExStrc * pRoomEx) {
       DrlgAnim::DRLGROOMTILE_AllocAnimTiles(pRoomEx, pPresetRoom->pMap->pTxtLevelPrest->nFrameStep, pPresetRoom->pWallGrid, nWallLayers, pPresetRoom->pFloorGrid, nFloorLayers, &pPresetRoom->pCellGrid);
     }
 
-    D2DrlgTileGridStrc* pRoomTiles = pRoomEx->pRoomTiles;
-    pRoomTiles->sRoomTiles.nWallTilesCount = pRoomTiles->nWalls;
-    pRoomTiles->sRoomTiles.nFloorTilesCount = pRoomTiles->nFloors;
-    pRoomTiles->sRoomTiles.nRoofTilesCount = pRoomTiles->nShadows;
+    D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
+    D2DrlgRoomTilesStrc* pRoomTiles = &pTileGrid->sRoomTiles;
+    pRoomTiles->nWallTilesCount = pTileGrid->nWalls;
+    pRoomTiles->nFloorTilesCount = pTileGrid->nFloors;
+    pRoomTiles->nRoofTilesCount = pTileGrid->nShadows;
 
     if (pPresetRoom->pMap->pTxtLevelPrest->Logicals) {
       DrlgLogic::DRLGLOGIC_BuildRoomCoordList(pRoomEx, pPresetRoom->pOrientationGrid, pPresetRoom->pFloorGrid, pPresetRoom->pWallGrid);
