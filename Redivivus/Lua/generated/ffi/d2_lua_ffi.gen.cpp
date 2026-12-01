@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1400 records, arm64: 1370 records; none on any other target.
+// i686: 1400 records, arm64: 1369 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -31161,7 +31161,6 @@ static const char kPart0[] =
     "struct D2CorpseSkillEventArgStrc;\n"
     "struct D2CorpseStrc;\n"
     "struct D2CrashDumpRecordStrc;\n"
-    "struct D2CrashDumpRequestStrc;\n"
     "struct D2CrashFrameStrc;\n"
     "struct D2CrashReportStrc;\n"
     "struct D2CreateMonsterUnitStrc;\n"
@@ -34207,13 +34206,6 @@ static const char kPart1[] =
     "uint32_t dwRecordType;\n"
     "int32_t nDwordCount;\n"
     "uint32_t aData[8];\n"
-    "};\n"
-    "struct D2CrashDumpRequestStrc {\n"
-    "HANDLE hFile;\n"
-    "struct _EXCEPTION_POINTERS *pExceptionPointers;\n"
-    "DWORD dwThreadId;\n"
-    "char *szComment;\n"
-    "bool bSuccess;\n"
     "};\n"
     "struct __attribute__((packed)) D2CrashFrameStrc {\n"
     "uintptr_t dwReturnAddr;\n"
@@ -61238,7 +61230,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1370;
+static const int kRecords = 1369;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;
