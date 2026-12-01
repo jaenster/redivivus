@@ -293,49 +293,27 @@ void __fastcall CloseSmacker(D2SmackerContextStrc * pContext) {
     pContext->eMode = '\0';
 }
 
-void __fastcall GLSMACK_ConvertPaletteToRGB565(uint8_t * pRgbPalette) {
-    uint8_t* pTex0Dst;
-    uint8_t* pTex1Dst;
-    int nInnerLoop;
-    uint8_t* pRgbEntry;
-    uint8_t* pSrcRow = *gpGlideSmackerTexBuf2 + 0x100;
-    int nOuterLoop = 0x40;
-    uint8_t* pTex0Base = *gpGlideSmackerTexBuf0;
-    uint8_t* pTex1Base = *gpGlideSmackerTexBuf1;
-    do {
-      uint8_t* pPalIdx;
-      pTex1Dst = pTex0Base + 6;
-      pTex0Dst = pTex1Base + 2;
-      nInnerLoop = 0x40;
-      pPalIdx = pSrcRow;
-      do {
-        pRgbEntry = pRgbPalette + (uint32_t)(*(uint8_t (*)[32768])(pPalIdx - 0x100))[0] * 3;
-        *(uint16_t*)*(uint8_t (*)[32768])(pTex1Dst - 6) = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pRgbEntry = pRgbPalette + (uint32_t)*pPalIdx * 3;
-        *(uint16_t*)*(uint8_t (*)[32768])(pTex0Dst - 2) = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pRgbEntry = pRgbPalette + (uint32_t)pPalIdx[-0xff] * 3;
-        *(uint16_t*)(pTex0Dst + ((intptr_t)pTex0Base - (intptr_t)pTex1Base)) = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pRgbEntry = pRgbPalette + (uint32_t)pPalIdx[1] * 3;
-        *(uint16_t*)pTex0Dst = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pRgbEntry = pRgbPalette + (uint32_t)pPalIdx[-0xfe] * 3;
-        *(uint16_t*)(pTex1Dst - 2) = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pRgbEntry = pRgbPalette + (uint32_t)pPalIdx[2] * 3;
-        *(uint16_t*)(pTex0Dst + 2) = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pRgbEntry = pRgbPalette + (uint32_t)pPalIdx[-0xfd] * 3;
-        *(uint16_t*)pTex1Dst = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pRgbEntry = pRgbPalette + (uint32_t)pPalIdx[3] * 3;
-        *(uint16_t*)(pTex0Dst + 4) = ((*pRgbEntry & 0xfff8) << 5 | (uint16_t)(pRgbEntry[1] & 0xfc)) * 8 | (uint16_t)(pRgbEntry[2] >> 3);
-        pPalIdx += 4;
-        pTex0Dst += 8;
-        pTex1Dst += 8;
-        nInnerLoop--;
-      } while (nInnerLoop);
+// 8-bit RGB to the 5:6:5 texel the Smacker textures upload.
+static inline uint16_t GLSMACK_PackRgb565(uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
+    return (uint16_t)((((nRed & 0xf8) << 5 | (nGreen & 0xfc)) << 3) | (nBlue >> 3));
+}
 
-      pSrcRow += 0x200;
-      pTex0Base += 0x200;
-      pTex1Base += 0x200;
-      nOuterLoop--;
-    } while (nOuterLoop);
+void __fastcall GLSMACK_ConvertPaletteToRGB565(uint8_t * pRgbPalette) {
+    uint8_t* pbSrc = *gpGlideSmackerTexBuf2;
+    uint16_t* pwLeft = (uint16_t*)*gpGlideSmackerTexBuf0;
+    uint16_t* pwRight = (uint16_t*)*gpGlideSmackerTexBuf1;
+    for (int nRow = 0; nRow < 64; nRow++) {
+      for (int nCol = 0; nCol < 256; nCol++) {
+        int nLeftIndex = pbSrc[nCol];
+        pwLeft[nCol] = GLSMACK_PackRgb565(pRgbPalette[nLeftIndex * 3], pRgbPalette[nLeftIndex * 3 + 1], pRgbPalette[nLeftIndex * 3 + 2]);
+        int nRightIndex = pbSrc[nCol + 256];
+        pwRight[nCol] = GLSMACK_PackRgb565(pRgbPalette[nRightIndex * 3], pRgbPalette[nRightIndex * 3 + 1], pRgbPalette[nRightIndex * 3 + 2]);
+      }
+
+      pbSrc += 512;
+      pwLeft += 256;
+      pwRight += 256;
+    }
 }
 
 void __stdcall GLSMACK_UploadTextures() {
