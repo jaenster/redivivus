@@ -15,6 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -1096,22 +1097,16 @@ BOOL __fastcall Skills_CltDoFunc_AuraLevel_ProjectileMissile(D2UnitStrc * pUnit,
 }
 
 uint32_t __fastcall SKILLSCLT_ValidateSkillAndMissile(D2UnitStrc * pUnit, int32_t nMonId, uint32_t nMissileId, uint32_t dwUnused) {
+    uint32_t nResult = nMissileId;
     if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
-      int nBaseId;
-      nBaseId = pUnit->nClassId;
-      if (nBaseId >= 0) {
-        D2MonStatsTxt* pMonStatsTxt = nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nBaseId : nullptr;
-        if (pMonStatsTxt) {
-          nBaseId = (int)pMonStatsTxt->BaseId;
-        }
-        if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nBaseId == 0x10b && nMonId == 0xa7) {
-          Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_brraiseback, 2, 0, 0, 0, 0, 0);
-          nMissileId = 0x54;
-        }
+      int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(pUnit->nClassId);
+      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nBaseId == MonsterUnitBloodraven && nMonId == SKILL_Nest) {
+        Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_brraiseback, 2, 0, 0, 0, 0, 0);
+        nResult = 0x54;
       }
     }
 
-    return nMissileId;
+    return nResult;
 }
 
 // Returns the sound duration (in frames) for a monster's charge-skill animation. Looks up the monster unit's MonStats entry, finds the matching skill slot among Skill1..Skill8, and reads the corresponding Skill[N] duration from MonSoundsTxt. Returns 0 if the monster, stats row, or sounds row are invalid; clamps negative durations to 0 via bitmask.

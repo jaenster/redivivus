@@ -995,20 +995,15 @@ uint32_t __fastcall SKILL_ValidateTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
 static uint32_t ROOM_IsPointInRadius(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nRadius) {
     D2DrlgRoomCoordsStrc roomCoords;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
-    if (!(nX + nRadius < roomCoords.dwXStart)) {
-      if (nY + nRadius < roomCoords.dwYStart && nY - nRadius > roomCoords.dwYSize + roomCoords.dwYStart) {
-        return 0;
-      }
-    } else {
-      if (nX - nRadius > roomCoords.dwXSize + roomCoords.dwXStart) {
-        return 0;
-      }
-      if (nY + nRadius < roomCoords.dwYStart && nY - nRadius > roomCoords.dwYSize + roomCoords.dwYStart) {
-        return 0;
-      }
+    if (nX + nRadius >= roomCoords.dwXStart) {
+      return nY + nRadius >= roomCoords.dwYStart || nY - nRadius <= roomCoords.dwYSize + roomCoords.dwYStart;
     }
 
-    return 1;
+    if (nX - nRadius <= roomCoords.dwXSize + roomCoords.dwXStart) {
+      return nY + nRadius >= roomCoords.dwYStart || nY - nRadius <= roomCoords.dwYSize + roomCoords.dwYStart;
+    }
+
+    return 0;
 }
 
 // Iterates all units in adjacent rooms within nRadius of (nCenterX, nCenterY) and invokes fpCallback for each valid target. Builds a room list via DRLGROOM_GetAdjacentRoomsList, skips town rooms if nTargetFlags has bit 0x2000, filters by distance-squared, calls SKILL_ValidateTarget with nTargetFlags, optionally skips aura-immune monsters (bExcludeAuraImmune), and passes a D2fpSkillFuncArg to the callback. Accumulates hit count in sCallbackArg.nSize.

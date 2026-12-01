@@ -59481,55 +59481,30 @@ void __fastcall ESCMENU_RestoreUIState(int32_t bRestoreFlags) {
 
 // Draws menu item as progress bar (skill/stat point allocation). Draws filled portion based on gpEscMenuItemCount header values, optional DC6 decoration, and skull marker at calculated position. Used for visual stat/skill point indicators.
 void __stdcall ESCMENU_DrawProgressBar(D2EscMenuItemStrc * pMenuItem, int32_t nBaseY, DRAWMODE eDrawMode, int32_t bIsOptionsMenu) {
-    int nCenterX;
-    int32_t nBarWidth;
+    const int* pbSelected = &pMenuItem->bSelected;
+    int nScreenY = gpEscMenuItemCount->nBarYOffset + nBaseY;
+    int nBarLeftX = bIsOptionsMenu ? ui::ScreenSizeX / 2 - 0x91 : ui::ScreenSizeX / 2 - 0x3c;
+    int nKnobX = nBarLeftX - (int)(-265.0 / (float)(pMenuItem->nSubImageCount - 1) * (float)pMenuItem->nImageIndex);
+    int nKnobY = nScreenY - !*pbSelected - 1;
+    int nFilledWidth = nKnobX - nBarLeftX + 0xc;
+    const int nBoxY = nScreenY - 0x1e;
+    int nBoxX = bIsOptionsMenu ? ui::ScreenSizeX / 2 - 0x90 : ui::ScreenSizeX / 2 - 0x3b;
+    Engine::Gfx::D2GFX_DrawSolidRectExBySize(nBoxX, nBoxY, nFilledWidth, 0x1e, 0, *pbSelected ? DRAW_TRANSPARENT : DRAW_LESSTRANSPARENT);
+    Engine::Gfx::D2GFX_DrawSolidRectExBySize(nBoxX + nFilledWidth, nBoxY, 0x121 - nFilledWidth, 0x1e, 0, *pbSelected != 0);
+
+    int nDecorationX = ui::ScreenSizeX / 2 + 0xe6;
+    int nDecorationFrame = 2;
+    if (bIsOptionsMenu) {
+      nDecorationX = ui::ScreenSizeX / 2;
+      nDecorationFrame = 1;
+    }
+
+    D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(*pbSelected ? gpEscMenuOptBarCDC6 : gpEscMenuOptBarDC6, nDecorationX, nScreenY, nDecorationFrame, eDrawMode, -1);
+
     D2GfxDataStrc sGfxData;
-    int nItemCount = gpEscMenuItemCount->nBarYOffset + nBaseY;
-    int nScreenCenterX = ui::ScreenSizeX / 2;
-    if (bIsOptionsMenu) {
-      nCenterX = nScreenCenterX - 0x91;
-    } else {
-      nCenterX = nScreenCenterX - 0x3c;
-    }
-
-    int bIsFilled = pMenuItem->nSubImageCount - 1;
-    float fSubImageMax = (float)bIsFilled;
-    if (bIsFilled < 0) {
-      fSubImageMax += 4294967296.0;
-    }
-
-    float fImageIndex = (float)pMenuItem->nImageIndex;
-    if (pMenuItem->nImageIndex < 0) {
-      fImageIndex += 4294967296.0;
-    }
-
-    int nBarLeftX = nCenterX - (int)(fImageIndex * (-265.0 / fSubImageMax));
-    bIsFilled = pMenuItem->bSelected;
-    nCenterX = nBarLeftX - nCenterX + 0xc;
-    if (bIsOptionsMenu) {
-      nBarWidth = nScreenCenterX - 0x90;
-    } else {
-      nBarWidth = nScreenCenterX - 0x3b;
-    }
-
-    Engine::Gfx::D2GFX_DrawSolidRectExBySize(nBarWidth, nItemCount - 0x1e, nCenterX, 0x1e, 0, bIsFilled ? DRAW_TRANSPARENT : DRAW_LESSTRANSPARENT);
-    Engine::Gfx::D2GFX_DrawSolidRectExBySize(nBarWidth + nCenterX, nItemCount - 0x1e, 0x121 - nCenterX, 0x1e, 0, (uint32_t)(pMenuItem->bSelected != 0));
-    nBarWidth = 2;
-    nScreenCenterX = ui::ScreenSizeX / 2 + 0xe6;
-    if (bIsOptionsMenu) {
-      nBarWidth = 1;
-      nScreenCenterX = ui::ScreenSizeX / 2;
-    }
-
-    DC6* pDecorationDC6 = gpEscMenuOptBarCDC6;
-    if (!pMenuItem->bSelected) {
-      pDecorationDC6 = gpEscMenuOptBarDC6;
-    }
-
-    D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(pDecorationDC6, nScreenCenterX, nItemCount, nBarWidth, eDrawMode, -1);
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = gpEscMenuOptSkullDC6;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nBarLeftX, nItemCount - (uint32_t)!bIsFilled - 1, -1, eDrawMode, nullptr);
+    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nKnobX, nKnobY, -1, eDrawMode, nullptr);
 }
 
 // Renders escape menu UI. Tracks mouse position, updates selection via GetItemIndexFromMouseY or handles slider drag. Iterates visible items (skipping expansion-only in classic mode), drawing based on type: 0=centered image, 1=dual-sided images (left -230px, right +230px), 2=progress bar. Draws rotating star cursor on both sides of selected item, animating at tick rate. Uses gpEscMenuItemCount header for spacing and gpEscMenuCurrentTable for item data.
