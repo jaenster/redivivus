@@ -422,146 +422,124 @@ static void RENDERER_GLIDE_CalculateTextureSize(GlideTexInfoStrc * pTexInfo) {
 }
 
 // Glide texture cache: uploads a DC6 frame to video memory. Determines LOD level based on texture size, allocates cache slot, renders frame to buffer, encrypts with hash, and downloads to TMU via grTexDownloadMipMap.
-static int32_t __stdcall RENDERER_GLIDE_UploadTextureToCache(GlideTexInfoStrc * pTexInfo, BYTE * pPalette, uint8_t nOutlineColor, int32_t nMode) {
-    void* nErrorAddress;
-    uint32_t dwTmuAddress;
-    uint8_t* pbyPalettePixel;
-    uint8_t* pOutlinePixel;
-    GrTexInfo grTexInfo;
-    uint8_t byPixel;
-    int nCacheBucket;
-    int32_t nModeSaved = nMode;
+static int32_t __stdcall RENDERER_GLIDE_UploadTextureToCache(BYTE * pPalette, uint8_t nOutlineColor, int32_t nMode, GlideTexInfoStrc * pTexInfo) {
     DC6Block* pDC6Block = pTexInfo->pSprite->pDC6Block;
     if (!pDC6Block) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12d);
-      exit(-1);
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12d);
+        exit(-1);
     }
 
     D2GfxCellNodeStrc* pCellNode = (D2GfxCellNodeStrc*)D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockPixelData(pDC6Block);
-    int32_t nTMUParamSaved = nMode;
+    int32_t nRequestedMode = nMode;
     if (nMode == 4) {
-      nMode = 1;
+        nMode = 1;
     }
 
-    grTexInfo.smallLodLog2 = pTexInfo->nLodLevel;
+    GrTexInfo grTexInfo;
+    grTexInfo.smallLodLog2 = grTexInfo.largeLodLog2 = pTexInfo->nLodLevel;
     grTexInfo.aspectRatioLog2 = pTexInfo->nAspect;
     grTexInfo.format = 5;
     grTexInfo.data = gpGlideSpriteBuffer;
+
     if (!pCellNode->aModes[nMode].nSizeClass) {
-      nCacheBucket = pTexInfo->nTexArea;
-      if (nCacheBucket <= 0x1000) {
-        pCellNode->aModes[nMode].nSizeClass = 3;
-      } else if (nCacheBucket <= 0x4000) {
-        pCellNode->aModes[nMode].nSizeClass = 2;
-      } else {
-        if (nCacheBucket > 0x10000) {
-          return 0;
+        if (pTexInfo->nTexArea <= 0x1000) {
+            pCellNode->aModes[nMode].nSizeClass = 3;
+        } else if (pTexInfo->nTexArea <= 0x4000) {
+            pCellNode->aModes[nMode].nSizeClass = 2;
+        } else if (pTexInfo->nTexArea <= 0x10000) {
+            pCellNode->aModes[nMode].nSizeClass = 1;
+        } else {
+            return 0;
         }
-
-        pCellNode->aModes[nMode].nSizeClass = 1;
-      }
     }
 
-    nCacheBucket = pCellNode->aModes[nMode].nSizeClass;
+    int nSizeClass = pCellNode->aModes[nMode].nSizeClass;
+    GlTextureCacheStrc* pCache = &gGlideVertex0.aTextureCache[nSizeClass - 1];
     if (gnGlideSpriteSecondaryTMUEnabled) {
-      gnGlideTMUIndex = (uint32_t)(nCacheBucket == 1);
+        gnGlideTMUIndex = nSizeClass == 1;
     }
 
-    int nNewCacheNode = pCellNode->aModes[nMode].nCacheNode;
-    int* pnCacheEntryIndex = &pCellNode->aModes[nMode].nCacheNode;
-    grTexInfo.largeLodLog2 = grTexInfo.smallLodLog2;
-    if (nNewCacheNode && (*(uint8_t**)&gGlideVertex0.aTextureCache[nCacheBucket - 1].pNodes[nNewCacheNode - 1].field_0x10 == pPalette || nModeSaved == 4)) {
-      glTextureCache::GLTEXCACHE_PromoteNodeToMRU(gGlideVertex0.aTextureCache + (nCacheBucket - 1), *pnCacheEntryIndex);
-      dwTmuAddress = gGlideVertex0.aTextureCache[nCacheBucket - 1].pNodes[*pnCacheEntryIndex - 1].dwAddress;
-      (*GLIDEDLL_grTexSource_16)(gnGlideTMUIndex, dwTmuAddress, 3, &grTexInfo);
-      RENDERER_GLIDE_SetTextureMode(gnGlideTMUIndex);
-      return 1;
-    }
-    if (!*pnCacheEntryIndex) {
-      nNewCacheNode = glTextureCache::GLTEXCACHE_EnsureCapacity(gGlideVertex0.aTextureCache + (nCacheBucket - 1));
-      *pnCacheEntryIndex = nNewCacheNode;
-    }
-
-    gGlideVertex0.aTextureCache[nCacheBucket - 1].pNodes[*pnCacheEntryIndex - 1].pHashTable = pCellNode;
-    gGlideVertex0.aTextureCache[nCacheBucket - 1].pNodes[*pnCacheEntryIndex - 1].nHashIndex = nMode;
-    *(uint8_t**)&gGlideVertex0.aTextureCache[nCacheBucket - 1].pNodes[*pnCacheEntryIndex - 1].field_0x10 = (uint8_t*)pPalette;
-    uint8_t* pSrcPixelRow = gpGlideSpriteBuffer;
-    dwTmuAddress = gGlideVertex0.aTextureCache[nCacheBucket - 1].pNodes[*pnCacheEntryIndex - 1].dwAddress;
-    if (!gpGlideSpriteBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x184);
-      exit(-1);
+    uint32_t dwTmuAddress;
+    if (pCellNode->aModes[nMode].nCacheNode && (*(BYTE**)&pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].field_0x10 == pPalette || nRequestedMode == 4)) {
+        glTextureCache::GLTEXCACHE_PromoteNodeToMRU(pCache, pCellNode->aModes[nMode].nCacheNode);
+        dwTmuAddress = pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].dwAddress;
     } else {
-      uint8_t* pBVar1;
-      if (!(pTexInfo->nTexArea <= 0x10000)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x185);
-        exit(-1);
-      }
-
-      memset(gpGlideSpriteBuffer, 0, pTexInfo->nTexArea);
-      switch (nMode) {
-        case 1:
-
-        case 4:
-          D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame(pTexInfo->pSprite, -pTexInfo->nLeft, pTexInfo->nTexHeight - pTexInfo->nTop - 1, 0, 0, pSrcPixelRow, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, pPalette);
-        break;
-        case 2:
-          D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame(pTexInfo->pSprite, -pTexInfo->nLeft, pTexInfo->nTexHeight - pTexInfo->nTop - 1, 0, 0, pSrcPixelRow, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, pPalette);
-        pBVar1 = gpPaletteTable[0x46];
-        nCacheBucket = 0;
-        pbyPalettePixel = gpGlideSpriteBuffer;
-        if (pTexInfo->nTexArea > 0) {
-          do {
-            if (*pbyPalettePixel) {
-              *pbyPalettePixel = pBVar1[*pbyPalettePixel];
-            }
-
-            nCacheBucket++;
-            pbyPalettePixel++;
-          } while (nCacheBucket < pTexInfo->nTexArea);
+        if (!pCellNode->aModes[nMode].nCacheNode) {
+            pCellNode->aModes[nMode].nCacheNode = glTextureCache::GLTEXCACHE_EnsureCapacity(pCache);
         }
 
-        break;
-        case 3:
-          D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame(pTexInfo->pSprite, 1 - pTexInfo->nLeft, pTexInfo->nTexHeight - pTexInfo->nTop - 2, 0, 0, pSrcPixelRow, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, nullptr);
-        nErrorAddress = gpGlideSpritePixelBuffer;
-        if (!gpGlideSpritePixelBuffer) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
-          exit(-1);
+        pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].pHashTable = pCellNode;
+        pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].nHashIndex = nMode;
+        *(BYTE**)&pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].field_0x10 = pPalette;
+        dwTmuAddress = pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].dwAddress;
+
+        uint8_t* pBuffer = gpGlideSpriteBuffer;
+        if (!pBuffer) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x184);
+            exit(-1);
         }
         if (pTexInfo->nTexArea > 0x10000) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ae);
-          exit(-1);
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x185);
+            exit(-1);
         }
+        memset(pBuffer, 0, pTexInfo->nTexArea);
 
-        memset(gpGlideSpritePixelBuffer, 0, pTexInfo->nTexArea);
-        nCacheBucket = pTexInfo->nTexWidth;
-        pSrcPixelRow = gpGlideSpriteBuffer + nCacheBucket;
-        pOutlinePixel = (uint8_t*)(nCacheBucket + (char*)nErrorAddress);
-        nMode = pTexInfo->nTexArea + nCacheBucket * -2;
-        if (nMode > 0) {
-          do {
-            byPixel = *pSrcPixelRow;
-            pSrcPixelRow++;
-            if (byPixel != '\0') {
-              pOutlinePixel[-pTexInfo->nTexWidth] = nOutlineColor;
-              pOutlinePixel[-1] = nOutlineColor;
-              pOutlinePixel[1] = nOutlineColor;
-              pOutlinePixel[pTexInfo->nTexWidth] = nOutlineColor;
+        switch (nMode) {
+            case 1:
+            case 4:
+                D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame(pTexInfo->pSprite, -pTexInfo->nLeft, pTexInfo->nTexHeight - pTexInfo->nTop - 1, 0, 0, pBuffer, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, pPalette);
+                break;
+
+            case 2: {
+                D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame(pTexInfo->pSprite, -pTexInfo->nLeft, pTexInfo->nTexHeight - pTexInfo->nTop - 1, 0, 0, pBuffer, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, pPalette);
+                uint8_t* pPixel = gpGlideSpriteBuffer;
+                uint8_t* pRemap = gpPaletteTable[0x46];
+                for (int i = 0; i < pTexInfo->nTexArea; ++i) {
+                    if (*pPixel) {
+                        *pPixel = pRemap[*pPixel];
+                    }
+                    ++pPixel;
+                }
+                break;
             }
 
-            pOutlinePixel++;
-            nMode--;
-          } while (nMode);
+            case 3: {
+                D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame(pTexInfo->pSprite, 1 - pTexInfo->nLeft, pTexInfo->nTexHeight - pTexInfo->nTop - 2, 0, 0, pBuffer, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, nullptr);
+                uint8_t* pOutline = (uint8_t*)gpGlideSpritePixelBuffer;
+                if (!pOutline) {
+                    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
+                    exit(-1);
+                }
+                if (pTexInfo->nTexArea > 0x10000) {
+                    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ae);
+                    exit(-1);
+                }
+                memset(pOutline, 0, pTexInfo->nTexArea);
+
+                uint8_t* pSrc = gpGlideSpriteBuffer + pTexInfo->nTexWidth;
+                uint8_t* pDst = pOutline + pTexInfo->nTexWidth;
+                int nPitch = pTexInfo->nTexWidth;
+                int nCount = pTexInfo->nTexArea - 2 * nPitch;
+                for (int i = 0; i < nCount; ++i) {
+                    if (*pSrc++) {
+                        pDst[-pTexInfo->nTexWidth] = nOutlineColor;
+                        pDst[-1] = nOutlineColor;
+                        pDst[1] = nOutlineColor;
+                        pDst[pTexInfo->nTexWidth] = nOutlineColor;
+                    }
+                    ++pDst;
+                }
+                grTexInfo.data = pOutline;
+                break;
+            }
         }
 
-        grTexInfo.data = nErrorAddress;
-      }
-
-      (*GLIDEDLL_grTexDownloadMipMap_16)(gnGlideTMUIndex, dwTmuAddress, 3, &grTexInfo);
-      (*GLIDEDLL_grTexSource_16)(gnGlideTMUIndex, dwTmuAddress, 3, &grTexInfo);
-      RENDERER_GLIDE_SetTextureMode(gnGlideTMUIndex);
-      return 1;
+        (*GLIDEDLL_grTexDownloadMipMap_16)(gnGlideTMUIndex, dwTmuAddress, 3, &grTexInfo);
     }
+
+    (*GLIDEDLL_grTexSource_16)(gnGlideTMUIndex, dwTmuAddress, 3, &grTexInfo);
+    RENDERER_GLIDE_SetTextureMode(gnGlideTMUIndex);
+    return 1;
 }
 
 static void __stdcall RENDERER_GLIDE_DrawShadowQuad(int32_t nPosX, int32_t nPosY, GlideTexInfoStrc * pTexInfo) {
@@ -815,7 +793,7 @@ void __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32
       return;
     }
 
-    int32_t nUploadResult = RENDERER_GLIDE_UploadTextureToCache(&textureSize, pPalette, 0, 1);
+    int32_t nUploadResult = RENDERER_GLIDE_UploadTextureToCache(pPalette, 0, 1, &textureSize);
     if (!nUploadResult) {
       return;
     }
@@ -832,133 +810,105 @@ void __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32
 }
 
 BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, DWORD dwGamma, int32_t nDrawMode, BYTE * pPalette) {
-    int32_t nUploadResult;
     GlideTexInfoStrc texInfo;
-    int32_t nPosXSaved = nPosX;
-    int nSpriteResult = RENDERER_GLIDE_GetSpriteMetadata(pData, &texInfo);
-    if (!nSpriteResult) {
-      return 0;
+    if (!RENDERER_GLIDE_GetSpriteMetadata(pData, &texInfo)) {
+        return 0;
     }
-    if (texInfo.nLeft + nPosX > RENDERER_nWindowWidth) {
-      return 0;
+
+    int nLeft = nPosX + texInfo.nLeft;
+    if (nLeft > RENDERER_nWindowWidth) {
+        return 0;
     }
-    if (texInfo.nWidth + (texInfo.nLeft + nPosX) < 0) {
-      return 0;
+    if (nLeft + texInfo.nWidth < 0) {
+        return 0;
     }
-    if (texInfo.nTop + nPosY < 0) {
-      return 0;
+    int nBottom = nPosY + texInfo.nTop;
+    if (nBottom < 0) {
+        return 0;
     }
-    if (!(texInfo.nTop + nPosY - texInfo.nHeight < RENDERER_nWindowHeight)) {
-      return 0;
+    if (nBottom - texInfo.nHeight >= RENDERER_nWindowHeight) {
+        return 0;
     }
 
     RENDERER_GLIDE_CalculateTextureSize(&texInfo);
     if (nDrawMode == 7) {
-      nUploadResult = RENDERER_GLIDE_UploadTextureToCache(&texInfo, pPalette, 0, 2);
-      if (!nUploadResult) {
+        if (!RENDERER_GLIDE_UploadTextureToCache(pPalette, 0, 2, &texInfo)) {
+            return 1;
+        }
+    } else if (!RENDERER_GLIDE_UploadTextureToCache(pPalette, 0, 1, &texInfo)) {
         return 1;
-      }
-    } else {
-      nUploadResult = RENDERER_GLIDE_UploadTextureToCache(&texInfo, pPalette, 0, 1);
-      if (!nUploadResult) {
-        return 1;
-      }
     }
 
     RENDERER_GLIDE_SetDrawMode(nDrawMode);
-    RENDERER_GLIDE_DrawPalettedQuad(nPosXSaved, nPosY, dwGamma, 0, &texInfo, 0);
+    RENDERER_GLIDE_DrawPalettedQuad(nPosX, nPosY, dwGamma, 0, &texInfo, 0);
     return 1;
 }
 
-void __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, DWORD dwGamma, int32_t nDrawMode, int32_t nGlobalPaletteShift) {
-    GlideTexInfoStrc texSizeBuf;
-    int32_t nPosXSaved = nPosX;
-    int nSpriteResult = RENDERER_GLIDE_GetSpriteMetadata(pData, &texSizeBuf);
-    if (!(nSpriteResult && texSizeBuf.nLeft + nPosX <= RENDERER_nWindowWidth && texSizeBuf.nWidth + (texSizeBuf.nLeft + nPosX) >= 0 && texSizeBuf.nTop + nPosY >= 0 && texSizeBuf.nTop + nPosY - texSizeBuf.nHeight < RENDERER_nWindowHeight)) {
-      return;
+BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, DWORD dwGamma, int32_t nDrawMode, int32_t nGlobalPaletteShift) {
+    GlideTexInfoStrc texInfo;
+    if (!RENDERER_GLIDE_GetSpriteMetadata(pData, &texInfo)) {
+        return FALSE;
     }
 
-    RENDERER_GLIDE_CalculateTextureSize(&texSizeBuf);
-    int32_t nUploadResult = RENDERER_GLIDE_UploadTextureToCache(&texSizeBuf, nullptr, 0, 1);
-    if (!nUploadResult) {
-      return;
+    int nLeft = nPosX + texInfo.nLeft;
+    if (nLeft > RENDERER_nWindowWidth) {
+        return FALSE;
+    }
+    if (nLeft + texInfo.nWidth < 0) {
+        return FALSE;
+    }
+    int nBottom = nPosY + texInfo.nTop;
+    if (nBottom < 0) {
+        return FALSE;
+    }
+    if (nBottom - texInfo.nHeight >= RENDERER_nWindowHeight) {
+        return FALSE;
     }
 
-    RENDERER_GLIDE_SetDrawMode(nDrawMode);
-    RENDERER_GLIDE_DrawPalettedQuad(nPosXSaved, nPosY, dwGamma, 0, &texSizeBuf, nGlobalPaletteShift);
+    RENDERER_GLIDE_CalculateTextureSize(&texInfo);
+    if (RENDERER_GLIDE_UploadTextureToCache(nullptr, 0, 1, &texInfo)) {
+        RENDERER_GLIDE_SetDrawMode(nDrawMode);
+        RENDERER_GLIDE_DrawPalettedQuad(nPosX, nPosY, dwGamma, 0, &texInfo, nGlobalPaletteShift);
+    }
+    return TRUE;
 }
 
-void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, int32_t nSkipLines, int32_t nDrawLines, int32_t nDrawMode) {
-    GlideTexInfoStrc texSizeBuf;
-    int32_t nPosXSaved = nPosX;
+void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, uint32_t nSkipLines, uint32_t nDrawLines, int32_t nDrawMode) {
     RENDERER_GLIDE_SetDrawMode(nDrawMode);
-    int nSpriteResult = RENDERER_GLIDE_GetSpriteMetadata(pData, &texSizeBuf);
-    if (!nSpriteResult) {
-      return;
+
+    GlideTexInfoStrc texInfo;
+    if (!RENDERER_GLIDE_GetSpriteMetadata(pData, &texInfo)) {
+        return;
     }
 
-    RENDERER_GLIDE_CalculateTextureSize(&texSizeBuf);
-    int32_t nUploadResult = RENDERER_GLIDE_UploadTextureToCache(&texSizeBuf, nullptr, 0, 1);
-    if (!nUploadResult) {
-      return;
+    RENDERER_GLIDE_CalculateTextureSize(&texInfo);
+    if (!RENDERER_GLIDE_UploadTextureToCache(nullptr, 0, 1, &texInfo)) {
+        return;
     }
 
-    float fInvTexHeight = 1.0 / (float)texSizeBuf.nTexHeight;
-    BOOL bPerspective = RENDERER_GLIDE_IsPerspectiveEnabled();
-    if (!bPerspective) {
-      float fTmp;
-      if (nSkipLines) {
-        nPosY -= nSkipLines;
-        nSpriteResult = texSizeBuf.nHeight - nSkipLines - nDrawLines;
-        fTmp = (float)nSpriteResult;
-        if (nSpriteResult < 0) {
-          fTmp += 4294967296.0;
+    float fRowScale = 1.0f / texInfo.nTexHeight;
+    if (!RENDERER_GLIDE_IsPerspectiveEnabled()) {
+        if (nSkipLines) {
+            nPosY -= nSkipLines;
+            texInfo.fTexT0 += (texInfo.nHeight - nSkipLines - nDrawLines) * fRowScale;
+            texInfo.fTexS1 -= nSkipLines * fRowScale;
+        } else {
+            texInfo.fTexT0 += (texInfo.nHeight - nDrawLines) * fRowScale;
         }
-
-        texSizeBuf.fTexT0 += fInvTexHeight * fTmp;
-        fTmp = (float)nSkipLines;
-        if (nSkipLines < 0) {
-          fTmp += 4294967296.0;
-        }
-
-        texSizeBuf.nHeight = nDrawLines;
-        texSizeBuf.fTexS1 -= fTmp * fInvTexHeight;
-      } else {
-        fTmp = (float)(texSizeBuf.nHeight - nDrawLines);
-        if (texSizeBuf.nHeight - nDrawLines < 0) {
-          fTmp += 4294967296.0;
-        }
-
-        texSizeBuf.nHeight = nDrawLines;
-        texSizeBuf.fTexT0 = fTmp * fInvTexHeight + texSizeBuf.fTexT0;
-      }
+        texInfo.nHeight = nDrawLines;
     } else {
-      if (nSkipLines) {
-        nPosY -= nSkipLines;
-        int nSpriteResult_2 = texSizeBuf.nTexHeight - nSkipLines;
-        texSizeBuf.fTexT0 = (float)(nSpriteResult_2 - nDrawLines);
-        if (nSpriteResult_2 - nDrawLines < 0) {
-          texSizeBuf.fTexT0 += 4294967296.0;
+        if (nSkipLines) {
+            nPosY -= nSkipLines;
+            uint32_t nRestLines = texInfo.nTexHeight - nSkipLines;
+            texInfo.fTexT0 = (nRestLines - nDrawLines) * fRowScale;
+            texInfo.fTexS1 = nRestLines * fRowScale;
+        } else {
+            texInfo.fTexT0 = (texInfo.nTexHeight - nDrawLines) * fRowScale;
         }
-
-        texSizeBuf.fTexS1 = (float)nSpriteResult_2;
-        if (nSpriteResult_2 < 0) {
-          texSizeBuf.fTexS1 += 4294967296.0;
-        }
-
-        texSizeBuf.fTexS1 *= fInvTexHeight;
-      } else {
-        texSizeBuf.fTexT0 = (float)(texSizeBuf.nTexHeight - nDrawLines);
-        if (texSizeBuf.nTexHeight - nDrawLines < 0) {
-          texSizeBuf.fTexT0 += 4294967296.0;
-        }
-      }
-
-      texSizeBuf.fTexT0 = fInvTexHeight * texSizeBuf.fTexT0;
-      texSizeBuf.nTexHeight = nDrawLines;
+        texInfo.nTexHeight = nDrawLines;
     }
 
-    RENDERER_GLIDE_DrawPalettedQuad(nPosXSaved, nPosY, -1, 0, &texSizeBuf, 0);
+    RENDERER_GLIDE_DrawPalettedQuad(nPosX, nPosY, -1, 0, &texInfo, 0);
 }
 
 static BOOL __stdcall RENDERER_GLIDE_CalculateClipRect(GlideTexInfoStrc * nScreenX, int32_t nScreenY, int32_t nPosY, uint32_t * pnClipBounds, D2RenderClipOutStrc * pnOutRect) {
@@ -1026,7 +976,7 @@ void __fastcall DrawClippedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t n
     }
 
     RENDERER_GLIDE_CalculateTextureSize(&texSizeBuf);
-    int32_t nClipResult = RENDERER_GLIDE_UploadTextureToCache(&texSizeBuf, nullptr, 0, 1);
+    int32_t nClipResult = RENDERER_GLIDE_UploadTextureToCache(nullptr, 0, 1, &texSizeBuf);
     if (!nClipResult) {
       return;
     }
@@ -1092,7 +1042,7 @@ void __fastcall DrawShadow(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY) 
     }
 
     RENDERER_GLIDE_CalculateTextureSize(&texSizeBuf);
-    int32_t nUploadResult = RENDERER_GLIDE_UploadTextureToCache(&texSizeBuf, nullptr, 0, 4);
+    int32_t nUploadResult = RENDERER_GLIDE_UploadTextureToCache(nullptr, 0, 4, &texSizeBuf);
     if (!nUploadResult) {
       return;
     }
@@ -1124,7 +1074,7 @@ void __fastcall DrawImageFast(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPos
     texSizeBuf.nWidth += 2;
     texSizeBuf.nHeight += 2;
     RENDERER_GLIDE_CalculateTextureSize(&texSizeBuf);
-    nUploadResult = RENDERER_GLIDE_UploadTextureToCache(&texSizeBuf, nullptr, nPaletteIndex, 3);
+    nUploadResult = RENDERER_GLIDE_UploadTextureToCache(nullptr, nPaletteIndex, 3, &texSizeBuf);
     if (!nUploadResult) {
       return;
     }
