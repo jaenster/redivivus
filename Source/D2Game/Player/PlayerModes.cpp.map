@@ -963,6 +963,30 @@
       ]
     },
     {
+      "name": "PLRMODES_IsPvpKill",
+      "address": "0057fc60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0057fc60"
+        }
+      ],
+      "namespace": "D2Game::PLAYER::PlayerModes",
+      "calledFunctions": [
+        "PLRMODES_IsPvpKill"
+      ],
+      "paramStorage": [
+        [
+          "pVictim",
+          "ESI:4"
+        ],
+        [
+          "pKiller",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "PLRMODES_HandlePlayerDeath",
       "address": "0057fca0",
       "lines": [
