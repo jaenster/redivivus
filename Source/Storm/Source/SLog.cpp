@@ -198,85 +198,51 @@ BOOL __stdcall SLogCreate(LPCSTR szFileName, uint32_t dwUnused, int * pnHandleOu
 
 // @blizzard SLogDump (SLOG.CPP)
 void __stdcall SLogDump(uint32_t nHandle, uint8_t * pData, uint32_t nLength) {
-    char* szBufferInput;
-    uint32_t nRowStart;
-    uint32_t nCol;
     uint32_t nSlot;
-    uint8_t cByte;
-    uint32_t nRowEnd;
     D2SLogStrc* pContext = SLOG_LockLog(&nSlot, 0, nHandle);
     if (!pContext) {
       return;
     }
-    if (nLength > 0) {
-      uint32_t nWritten;
-      nRowStart = 0;
-      do {
-        SLOG_OutputTime(0, pContext);
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pContext->acBuffer + pContext->nUsed, "%04x: ", nRowStart);
-        nWritten = SSTR::SStrLen(pContext->acBuffer + pContext->nUsed);
-        pContext->nUsed += nWritten;
-        nRowEnd = nRowStart + 8;
-        nCol = nRowStart;
-        if (nRowStart < nRowEnd) {
-          do {
-            if (nCol < nLength) {
-              /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pContext->acBuffer + pContext->nUsed, "%02x ", (uint32_t)pData[nCol]);
-              nWritten = SSTR::SStrLen(pContext->acBuffer + pContext->nUsed);
-            } else {
-              nWritten = SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, "   ", 0x7fffffff);
-            }
 
-            pContext->nUsed += nWritten;
-            if (((uint8_t)nCol & 3) == 3) {
-              nWritten = SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, "  ", 0x7fffffff);
-              pContext->nUsed += nWritten;
-            }
-
-            nCol++;
-          } while (nCol < nRowEnd);
-
-          for (; nRowStart < nRowEnd; nRowStart++) {
-            if (nRowStart < nLength) {
-              cByte = pData[nRowStart];
-              if ((uint8_t)(cByte - 0x20) <= 0x5e) {
-                /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pContext->acBuffer + pContext->nUsed, "%c", (int)(char)cByte);
-                nWritten = SSTR::SStrLen(pContext->acBuffer + pContext->nUsed);
-              } else {
-                szBufferInput = ".";
-                if (cByte == '\0') {
-                  szBufferInput = " ";
-                  nWritten = SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, szBufferInput, 0x7fffffff);
-                } else {
-                  nWritten = SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, szBufferInput, 0x7fffffff);
-                }
-              }
-            } else {
-              szBufferInput = " ";
-              nWritten = SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, szBufferInput, 0x7fffffff);
-            }
-
-            pContext->nUsed += nWritten;
-            if (((uint8_t)nRowStart & 7) == 3) {
-              nWritten = SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, " ", 0x7fffffff);
-              pContext->nUsed += nWritten;
-            }
-          }
+    for (uint32_t nRowStart = 0; nRowStart < nLength; nRowStart += 8) {
+      SLOG_OutputTime(0, pContext);
+      wsprintfA(pContext->acBuffer + pContext->nUsed, "%04x: ", nRowStart);
+      pContext->nUsed += SSTR::SStrLen(pContext->acBuffer + pContext->nUsed);
+      for (uint32_t nCol = nRowStart; nCol < nRowStart + 8; nCol++) {
+        if (nCol < nLength) {
+          wsprintfA(pContext->acBuffer + pContext->nUsed, "%02x ", pData[nCol]);
+          pContext->nUsed += SSTR::SStrLen(pContext->acBuffer + pContext->nUsed);
+        } else {
+          pContext->nUsed += SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, "   ", 0x7fffffff);
         }
+        if ((nCol & 3) == 3) {
+          pContext->nUsed += SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, "  ", 0x7fffffff);
+        }
+      }
 
-        SLOG_OutputReturn(pContext);
-        nRowStart = nRowEnd;
-      } while (nRowEnd < nLength);
+      for (uint32_t nCol = nRowStart; nCol < nRowStart + 8; nCol++) {
+        char cByte = nCol < nLength ? (char)pData[nCol] : '\0';
+        if (cByte >= ' ' && cByte <= '~') {
+          wsprintfA(pContext->acBuffer + pContext->nUsed, "%c", cByte);
+          pContext->nUsed += SSTR::SStrLen(pContext->acBuffer + pContext->nUsed);
+        } else {
+          pContext->nUsed += SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, cByte ? "." : " ", 0x7fffffff);
+        }
+        if ((nCol & 7) == 3) {
+          pContext->nUsed += SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, " ", 0x7fffffff);
+        }
+      }
+
+      SLOG_OutputReturn(pContext);
     }
+
     if (gbCompressionDebugOutput) {
-      /* LPCSTR lpOutputString for OutputDebugStringA */ OutputDebugStringA(pContext->acBuffer + pContext->nLineStart);
+      OutputDebugStringA(pContext->acBuffer + pContext->nLineStart);
     }
-
     pContext->nLineStart = pContext->nUsed;
     if (pContext->nUsed >= 0xc000) {
       SLOG_FlushLog(pContext);
     }
-
     SLOG_UnlockLog(nSlot);
 }
 
