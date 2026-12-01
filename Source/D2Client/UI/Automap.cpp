@@ -496,18 +496,9 @@ int32_t __fastcall AUTOMAP_SetPartyNames(int32_t nAutoMapPartyNames) {
 }
 
 // Takes the automap scroll off a point.
-static inline void AUTOMAP_SubtractScroll(int * pX, int * pY) {
+static void AUTOMAP_SubtractScroll(int * pX, int * pY) {
     *pX -= nAutoMapScrollX;
     *pY -= nAutoMapScrollY;
-}
-
-// A screen point to the automap: scaled by the zoom, offset by the half cell, then scrolled.
-static void AUTOMAP_ScreenToAutomap(int * pX, int * pY) {
-    *pX /= nAutoMapZoomDivisor;
-    *pY /= nAutoMapZoomDivisor;
-    *pX += 8;
-    *pY -= 8;
-    AUTOMAP_SubtractScroll(pX, pY);
 }
 
 inline void __fastcall AUTOMAP_RotateCellRight(uint32_t dwUnused, D2AutomapCellStrc * * ppRootNode) {
@@ -3031,7 +3022,6 @@ BOOL __stdcall AUTOMAP_GetParty_ForEscMenuItem() {
 }
 
 static void * keep_00457810 = (0 ? (AUTOMAP_SubtractScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
-static void * keep_00457830 = (0 ? (AUTOMAP_ScreenToAutomap(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::Automap
 

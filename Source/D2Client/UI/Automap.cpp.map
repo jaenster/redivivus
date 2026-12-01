@@ -395,20 +395,6 @@
       ]
     },
     {
-      "name": "AUTOMAP_ScreenToAutomap",
-      "address": "00457830",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00457830"
-        }
-      ],
-      "namespace": "D2Client::UI::Automap",
-      "calledFunctions": [
-        "AUTOMAP_ScreenToAutomap"
-      ]
-    },
-    {
       "name": "AUTOMAP_RotateCellRight",
       "address": "00457860",
       "lines": [

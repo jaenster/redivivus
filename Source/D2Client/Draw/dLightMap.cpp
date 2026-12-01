@@ -613,12 +613,18 @@ static void __stdcall LIGHTMAP_ApplyPointLight(int nQuality, D2LightMapStrc * pL
 // The collision value of the cell under a world point; outside the grid counts as blocked.
 static inline uint8_t LIGHTMAP_GetCellCollision(int nX, int nY) {
     int nCellX = (nX >> 3) - gnLightmapWorldRefreshFlag;
-    if (nCellX < 0 || nCellX >= 0x30) {
+    if (nCellX < 0) {
+      return 1;
+    }
+    if (nCellX >= 0x30) {
       return 1;
     }
 
     int nCellY = (nY >> 3) - gnLightmapBufferState;
-    if (nCellY < 0 || nCellY >= 0x30) {
+    if (nCellY < 0) {
+      return 1;
+    }
+    if (nCellY >= 0x30) {
       return 1;
     }
 
