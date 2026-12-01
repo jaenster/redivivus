@@ -6077,7 +6077,7 @@ export interface NS_D2Common_Drlg_DrlgRoom<T extends Tier> {
     readonly "DRLGCOORDS_IsPointInside": EngineFunction<(this: void, pDrlgCoords: P<T, "D2DrlgCoordsStrc"> | undefined, nX: number, nY: number) => number>;
     readonly "DRLGCOORDS_IsWithinDistance": EngineFunction<(this: void, pCoords: P<T, "D2DrlgCoordsStrc"> | undefined, pCoords2: P<T, "D2DrlgCoordsStrc"> | undefined, nSize: number, nX: P<T, "int"> | undefined, nY: P<T, "int"> | undefined) => number>;
     readonly "DRLGLEVEL_GetWarpsIdIfExistsAndSetup": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, nIdIndex: number, nDirection: number) => P<T, "D2LvlWarpTxt"> | undefined>;
-    readonly "DRLGORTH_CompareByDirectionAndCoord": EngineFunction<(this: void, pOrth1: P<T, "D2DrlgOrthStrc"> | undefined, pOrth2: P<T, "D2DrlgOrthStrc"> | undefined) => number>;
+    readonly "DRLGORTH_CompareByDirectionAndCoord": EngineFunction<(this: void, pOrthOther: P<T, "D2DrlgOrthStrc"> | undefined, pOrthNew: P<T, "D2DrlgOrthStrc"> | undefined) => number>;
     readonly "DRLGORTH_InsertSorted": EngineFunction<(this: void, pRoomEx: P<T, "D2DrlgOrthStrc"> | undefined, pOrth: P<T, "D2DrlgOrthStrc"> | undefined) => void>;
     readonly "DRLGROOMEX_AllocNodesForBothRoomEx": EngineFunction<(this: void, pRoomExA: P<T, "D2RoomExStrc"> | undefined, pRoomExB: P<T, "D2RoomExStrc"> | undefined, eDirection: number) => void>;
     readonly "DRLGROOMEX_AllocNodesFromRoomExToRoomEx": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, pDrlgRoomEx2: P<T, "D2RoomExStrc"> | undefined, neDrlgDirection: number) => void>;
