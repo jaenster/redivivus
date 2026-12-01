@@ -917,8 +917,8 @@ static void __stdcall SBMP_CompressGifByte(D2GifLzwEncoderStrc * pState, uint8_t
 
 // @blizzard CompressGifImage (SBMP.CPP)
 int __fastcall SBMP_CompressGifImage(int nSrcLen, uint8_t * pSrcPixels, uint8_t * pDstBuf) {
+    uint8_t* pBaseDst = pDstBuf;
     D2GifLzwEncoderStrc sEncoder;
-    uint8_t* nDstOffset = pDstBuf;
     SMem::SMemZero(&sEncoder, sizeof(sEncoder));
     sEncoder.nCodeSize = 9;
     sEncoder.nInitCodeSize = 9;
@@ -926,30 +926,28 @@ int __fastcall SBMP_CompressGifImage(int nSrcLen, uint8_t * pSrcPixels, uint8_t 
     sEncoder.nClearCode = 0x100;
     sEncoder.nEOFCode = 0x101;
     sEncoder.nNextCode = 0x102;
-    sEncoder.bFirst = 1;
+    sEncoder.bFirst = TRUE;
     sEncoder.pHashTable = (int32_t*)SMem::SMemAlloc(HSIZE * sizeof(*sEncoder.pHashTable), ".\\SOURCE\\SBMP.CPP", 0x388, 8);
     sEncoder.pCodeTable = (uint32_t*)SMem::SMemAlloc(HSIZE * sizeof(*sEncoder.pCodeTable), ".\\SOURCE\\SBMP.CPP", 0x389, 8);
-    SBMP_Output(&sEncoder, &nDstOffset, sEncoder.nClearCode);
-    for (; nSrcLen; nSrcLen--) {
-      SBMP_CompressGifByte(&sEncoder, &nDstOffset, (uint32_t)*pSrcPixels);
+    SBMP_Output(&sEncoder, &pDstBuf, sEncoder.nClearCode);
+
+    while (nSrcLen--) {
+      SBMP_CompressGifByte(&sEncoder, &pDstBuf, *pSrcPixels);
       pSrcPixels++;
     }
 
     if (!sEncoder.bFirst) {
-      SBMP_Output(&sEncoder, &nDstOffset, sEncoder.nLastCode);
+      SBMP_Output(&sEncoder, &pDstBuf, sEncoder.nLastCode);
     }
-
-    SBMP_Output(&sEncoder, &nDstOffset, sEncoder.nEOFCode);
+    SBMP_Output(&sEncoder, &pDstBuf, sEncoder.nEOFCode);
     if (sEncoder.nBitCount > 0) {
-      sEncoder.abBlock[sEncoder.nBlockLen + 1] = (uint8_t)sEncoder.nBitAccum;
-      sEncoder.nBlockLen++;
+      sEncoder.abBlock[++sEncoder.nBlockLen] = (uint8_t)sEncoder.nBitAccum;
     }
+    SBMP_FlushPacket(&sEncoder, &pDstBuf);
 
-    SBMP_FlushPacket(&sEncoder, &nDstOffset);
     SMem::SMemFree(sEncoder.pHashTable, ".\\SOURCE\\SBMP.CPP", 0x3a4, 0);
     SMem::SMemFree(sEncoder.pCodeTable, ".\\SOURCE\\SBMP.CPP", 0x3a5, 0);
-    int nOutputSize = (int)(nDstOffset - pDstBuf);
-    return nOutputSize;
+    return (int)(pDstBuf - pBaseDst);
 }
 
 // @blizzard EncodeGif256File (SBMP.CPP)
