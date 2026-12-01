@@ -1886,7 +1886,7 @@ template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Reserve(ui
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<CELLIST, -572662307>> that no member owns
 // JMP thunk
 void __thiscall Destructor_UnwindThunk(TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * pThis) {
-    pThis->Destructor();
+    pThis->~TSGrowableArray();
 }
 
 template<> ::CELLIST * TSExportTableSimple<CELLIST, HCELLIST__*, 0>::Ptr(uint32_t nHandle) {
@@ -2094,7 +2094,7 @@ template<> void TSHashTable<CELLIST, HASHKEY_NONE>::InternalDelete(::CELLIST * p
 }
 
 template<> TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::ScalarDeletingDestructor(uint32_t dwFlags) {
-    this->Destructor();
+    this->~TSGrowableArray();
     if (dwFlags & 1 && this) {
       Storm::Source::SMem::SMemFree(this, "delete", -1, 0);
     }
@@ -2103,7 +2103,7 @@ template<> TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * TSGrowableArra
 }
 
 template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Clear() {
-    this->Destructor();
+    this->~TSGrowableArray();
     this->m_alloc = 0;
     this->m_count = 0;
     this->m_data = 0;

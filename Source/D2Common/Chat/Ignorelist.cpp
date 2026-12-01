@@ -1416,7 +1416,7 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(c
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> that no member owns
 // JMP thunk
 void __thiscall thunk_Destructor(TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> * pThis) {
-    pThis->Destructor();
+    pThis->~TSGrowableArray();
 }
 
 template<> __attribute__((noinline)) inline TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::~TSGrowableArray() {
@@ -1707,7 +1707,7 @@ template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalDelete(::Str
 }
 
 template<> TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> * TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ScalarDeletingDestructor(uint32_t dwFlags) {
-    this->Destructor();
+    this->~TSGrowableArray();
     if (dwFlags & 1 && this) {
       Storm::Source::SMem::SMemFree(this, "delete", -1, 0);
     }
@@ -1716,7 +1716,7 @@ template<> TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> * TSGrow
 }
 
 template<> void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Clear() {
-    this->Destructor();
+    this->~TSGrowableArray();
     this->m_alloc = 0;
     this->m_count = 0;
     this->m_data = 0;
@@ -1737,7 +1737,7 @@ template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Destroy() {
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> that no member owns
 // JMP thunk
 void __thiscall thunk_Destructor(TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> * pThis) {
-    pThis->Destructor();
+    pThis->~TSGrowableArray();
 }
 
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> that no member owns
@@ -2080,7 +2080,7 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Int
 }
 
 template<> TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> * TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ScalarDeletingDestructor(uint32_t dwFlags) {
-    this->Destructor();
+    this->~TSGrowableArray();
     if (dwFlags & 1 && this) {
       Storm::Source::SMem::SMemFree(this, "delete", -1, 0);
     }
@@ -2089,7 +2089,7 @@ template<> TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> * TSGro
 }
 
 template<> void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Clear() {
-    this->Destructor();
+    this->~TSGrowableArray();
     this->m_alloc = 0;
     this->m_count = 0;
     this->m_data = 0;
