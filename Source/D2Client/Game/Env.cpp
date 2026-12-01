@@ -997,11 +997,23 @@ static void WEATHER_UpdateParticleCount(D2SeedStrc * pSeed) {
 
 // 1.14d mac: 0006d8f8
 void __stdcall DRAW_Overlay_Weather() {
+    uint32_t eBorderType;
+    D2RoomStrc* pRoom;
+    eD2LevelId eLevel;
+    int nClipLeft;
+    int32_t nPosX;
+    int nYEnd;
+    int nXStart;
+    int32_t nLineOrCoord;
+    int32_t nSoundPosZ;
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_Net();
-    BOOL bIsRainLevel = FALSE;
+    bool bIsRainLevel = false;
     if (pPlayer) {
-      eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pPlayer));
-      bIsRainLevel = D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveRain(eLevel) != 0;
+      uint8_t bCanHaveRain;
+      pRoom = D2Common::Units::UNITS_GetRoom(pPlayer);
+      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      bCanHaveRain = D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveRain(eLevel);
+      bIsRainLevel = bCanHaveRain != '\0';
       D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveMud(eLevel);
     }
 
@@ -1022,10 +1034,13 @@ void __stdcall DRAW_Overlay_Weather() {
           gnWeatherTransitionCountdown = D2Game::Seed::RollBetweenMinAndMax(pSeed, 500, 0x5dc);
           gnWeatherTransitionState = 0;
           if (gnBlizzardSoundPlayed) {
-            int nDelay = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0x19, 0x32);
-            int nSound = Sound::SOUND_PlaySound(SOUND_ITEM_BOOTSCHAIN, nullptr, nDelay, 0, 0);
-            if (nSound) {
-              Sound::SOUND_PlayEnvironmentSound(nSound, D2Game::Seed::RollBetweenMinAndMax(pSeed, -200, 400), D2Game::Seed::RollBetweenMinAndMax(pSeed, -200, 400), 0);
+            nLineOrCoord = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0x19, 0x32);
+            nClipLeft = Sound::SOUND_PlaySound(SOUND_ITEM_BOOTSCHAIN, nullptr, nLineOrCoord, 0, 0);
+            if (nClipLeft) {
+              nSoundPosZ = 0;
+              nLineOrCoord = D2Game::Seed::RollBetweenMinAndMax(pSeed, -200, 400);
+              nPosX = D2Game::Seed::RollBetweenMinAndMax(pSeed, -200, 400);
+              Sound::SOUND_PlayEnvironmentSound(nClipLeft, nPosX, nLineOrCoord, nSoundPosZ);
             }
           } else {
             gnBlizzardSoundPlayed = 1;
@@ -1033,8 +1048,25 @@ void __stdcall DRAW_Overlay_Weather() {
         }
       }
 
+      nClipLeft = UI::ui::ScreenSizeX;
       if (GAME::Rendering::fps >= 10) {
-        WEATHER_DrawBlizzardWhiteout();
+        nXStart = 0;
+        nYEnd = UI::Inv::ScreenSizeY - 0x2f;
+        eBorderType = UI::Path::DRAW_GetTypeOfBorder();
+        switch (eBorderType) {
+          case 1:
+            {
+              nClipLeft += UI::ui::ScreenSizeX / 4 * -2;
+              break;
+            }
+          case 2:
+            {
+              nXStart = UI::ui::ScreenSizeX / 4 * 2;
+              break;
+            }
+        }
+
+        D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nXStart, 0, nClipLeft, nYEnd, 0xff, DRAW_SOLID);
         return;
       }
     }
@@ -1366,6 +1398,7 @@ uint32_t __fastcall WEATHER_ApproximateDistance(uint32_t nDeltaX, uint32_t nDelt
 }
 
 static void * keep_00472530 = (0 ? (WEATHER_SetBlizzardState(*(int *)0), (void *)0) : (void *)0);
+static void * keep_004736c0 = (0 ? (WEATHER_DrawBlizzardWhiteout(), (void *)0) : (void *)0);
 static void * keep_00473720 = (0 ? (Unreferenced_00473720(*(BOOL * *)0, *(BOOL * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Draw::Weather
