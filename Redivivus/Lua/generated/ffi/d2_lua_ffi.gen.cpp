@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1392 records, arm64: 1369 records; none on any other target.
+// i686: 1397 records, arm64: 1369 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -1512,6 +1512,7 @@ static const char kPart0[] =
     "struct UIWidgetBase;\n"
     "struct UIWidgetVtable;\n"
     "union UI_ShowGoldTransactionDialog_Slotm14;\n"
+    "struct UnicodeChar;\n"
     "union UpdateGatewaysFromIni_Slotm1c;\n"
     "struct WAVEFORMATEX;\n"
     "struct ZlibHuffCode;\n"
@@ -17718,6 +17719,20 @@ static const char kPart7[] =
     "float fT;\n"
     "float fW;\n"
     "};\n"
+    "struct GlTextureCacheStrc {\n"
+    "uint32_t dwEntrySize;\n"
+    "int nMaxEntries;\n"
+    "uint32_t nUsedCount;\n"
+    "struct GlTextureCacheNodeStrc *pActiveHead;\n"
+    "struct GlTextureCacheNodeStrc *pActiveTail;\n"
+    "struct GlTextureCacheNodeStrc *pFreeHead;\n"
+    "struct GlTextureCacheNodeStrc *pFreeTail;\n"
+    "struct GlTextureCacheNodeStrc *pNodes;\n"
+    "};\n"
+    "struct __attribute__((packed)) D2GlideVertexTexCacheBlockStrc {\n"
+    "struct D2GlideVertexStrc aVertex[4];\n"
+    "struct GlTextureCacheStrc aTextureCache[3];\n"
+    "};\n"
     "struct D2GlideWallCornerStrc {\n"
     "int32_t nX;\n"
     "int32_t nY;\n"
@@ -29559,12 +29574,32 @@ static const char kPart11[] =
     "struct GlFloorCacheNodeStrc *pNext;\n"
     "struct GlFloorCacheNodeStrc *pPrev;\n"
     "};\n"
+    "struct GlFloorCacheStrc {\n"
+    "uint32_t dwEntrySize;\n"
+    "int nMaxEntries;\n"
+    "uint32_t nUsedCount;\n"
+    "struct GlFloorCacheNodeStrc *pActiveHead;\n"
+    "struct GlFloorCacheNodeStrc *pActiveTail;\n"
+    "struct GlFloorCacheNodeStrc *pFreeHead;\n"
+    "struct GlFloorCacheNodeStrc *pFreeTail;\n"
+    "struct GlFloorCacheNodeStrc *pNodes;\n"
+    "};\n"
     "struct GlSubtileCacheNodeStrc {\n"
     "int nIndex;\n"
     "uint32_t dwAddress;\n"
     "struct D2GroundSubTileStrc *pSubTile;\n"
     "struct GlSubtileCacheNodeStrc *pNext;\n"
     "struct GlSubtileCacheNodeStrc *pPrev;\n"
+    "};\n"
+    "struct GlSubtileCacheStrc {\n"
+    "uint32_t dwEntrySize;\n"
+    "int nMaxEntries;\n"
+    "uint32_t nUsedCount;\n"
+    "struct GlSubtileCacheNodeStrc *pActiveHead;\n"
+    "struct GlSubtileCacheNodeStrc *pActiveTail;\n"
+    "struct GlSubtileCacheNodeStrc *pFreeHead;\n"
+    "struct GlSubtileCacheNodeStrc *pFreeTail;\n"
+    "struct GlSubtileCacheNodeStrc *pNodes;\n"
     "};\n"
     "struct GlTextureCacheNodeStrc {\n"
     "int nIndex;\n"
@@ -29724,6 +29759,9 @@ static const char kPart11[] =
     "int jquality;\n"
     "uint8_t unmodelled_tail[19948];\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct KDHELP {\n"
     "DWORD Thread;\n"
     "DWORD ThCallbackStack;\n"
@@ -29750,9 +29788,6 @@ static const char kPart11[] =
     "uint64_t qwQuotient;\n"
     "uint64_t qwRemainder;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct __attribute__((packed)) ListBoxImplementation {\n"
     "struct ListBoxImplementationVtable *pVtable;\n"
     "void *pfnCharFilter;\n"
@@ -30535,6 +30570,9 @@ static const char kPart12[] =
     "int32_t nTransactionTypeSaved;\n"
     "void *pAllocCtx;\n"
     "};\n"
+    "struct UnicodeChar {\n"
+    "uint16_t wChar;\n"
+    "};\n"
     "union UpdateGatewaysFromIni_Slotm1c {\n"
     "int nFieldLen;\n"
     "char *nTmp1;\n"
@@ -30769,7 +30807,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1392;
+static const int kRecords = 1397;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
