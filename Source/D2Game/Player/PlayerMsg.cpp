@@ -939,124 +939,97 @@ static uint8_t GetMPRegen(D2UnitStrc * pUnit) {
 // @sourcefile .\PLAYER\PlrMsg.cpp
 // 1.14d mac: 001ff012
 BOOL __fastcall NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t bForceUpdate) {
-    uint32_t dwGold;
-    int lifeShort;
     if (!pUnit2 || !pUnit) {
       return 0;
     }
 
-    D2ClientStrc* pClient;
-    pClient = UNIT::SUnit::SUNIT_GetClient(pUnit2, ".\\PLAYER\\PlrMsg.cpp", 0x1b0);
+    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit2, ".\\PLAYER\\PlrMsg.cpp", 0x1b0);
     if (!pClient) {
       return 0;
     }
 
-    D2PlayerBasicsData* pBasics;
-    pBasics = GAME::Clients::CLIENT_GetPlayerBasicsData(pClient);
+    D2PlayerBasicsData* pBasics = GAME::Clients::CLIENT_GetPlayerBasicsData(pClient);
     if (!pBasics) {
       return 0;
     }
 
-    int nHpDiff;
-    nHpDiff = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    int32_t nMaxHp;
-    nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
+    int32_t nCurHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8;
+    int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
     if (nMaxHp <= 0) {
       return 0;
     }
 
-    int nMana;
-    nMana = (uint32_t)pBasics->health - (nHpDiff >> 8);
-    if (nMana < 0) {
-      nMana = -nMana;
+    int32_t nHpDiff = (uint16_t)pBasics->health - nCurHp;
+    if (nHpDiff < 0) {
+      nHpDiff = -nHpDiff;
     }
     if (!bForceUpdate) {
-      if (nMana * 100 / nMaxHp < 10) {
+      if (nHpDiff * 100 / nMaxHp < 10) {
         return 0;
       }
-      if (!(nHpDiff >> 8) && pBasics->health) {
+      if (!nCurHp && pBasics->health) {
         return 0;
       }
     }
 
-    uint32_t nUnitPosX;
-    nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    uint32_t nUnitPosY;
-    nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    D2DynamicPathStrc* pDynamicPath;
-    pDynamicPath = pUnit->pPath.pDynamicPath;
-    uint8_t byVelX;
-    byVelX = 0;
-    uint8_t byVelY;
-    byVelY = 0;
+    uint32_t nUnitPosX = (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    uint32_t nUnitPosY = (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
+    uint8_t byVelX = 0;
+    uint8_t byVelY = 0;
     if (pDynamicPath) {
-      char byPosY;
-      dwGold = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
-      *(uint8_t*)(char*)&bForceUpdate = (char)(uint16_t)nUnitPosX;
-      byVelX = (char)bForceUpdate - (char)dwGold;
-      dwGold = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
-      byPosY = (char)(uint16_t)nUnitPosY;
-      byVelY = byPosY - (char)dwGold;
+      byVelX = (uint8_t)nUnitPosX - (uint8_t)D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
+      byVelY = (uint8_t)nUnitPosY - (uint8_t)D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
     }
 
-    nMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
-    int nStamina;
-    nStamina = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stamina, 0);
-    dwGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-    uint32_t dwExperience;
-    dwExperience = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_experience, 0);
-    uint8_t hpregen;
-    hpregen = GetHPRegen(pUnit);
-    uint8_t mpregen;
-    mpregen = GetMPRegen(pUnit);
-    uint16_t wCurrentStamina;
-    wCurrentStamina = (uint16_t)(nStamina >> 8);
-    uint16_t wCurrentHp;
-    wCurrentHp = (uint16_t)(nHpDiff >> 8);
-    uint16_t wPosY;
-    wPosY = (uint16_t)(nMana >> 8);
-    uint16_t wMana;
-    wMana = (uint16_t)nUnitPosY;
-    uint16_t wPosX;
-    wPosX = (uint16_t)nUnitPosX;
+    int32_t nCurMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0) >> 8;
+    int32_t nCurStamina = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stamina, 0) >> 8;
+    uint32_t dwGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+    uint32_t dwExperience = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_experience, 0);
+    uint8_t hpregen = GetHPRegen(pUnit);
+    uint8_t mpregen = GetMPRegen(pUnit);
+    BOOL bUpdated = 1;
     if (pBasics->hpRegen == hpregen && pBasics->mpRegen == mpregen) {
-      if (pBasics->health == wCurrentHp && pBasics->mana == wPosY) {
-        if (pBasics->stamina == wCurrentStamina) {
+      if (pBasics->health == (uint16_t)nCurHp && pBasics->mana == (uint16_t)nCurMana) {
+        if (pBasics->stamina == (uint16_t)nCurStamina) {
           if (pBasics->SkipTick <= 3) {
-            skip_vitals_update:
-            pBasics->SkipTick++;
-            goto send_gold_exp_and_cache_vitals;
-          }
-
-          nHpDiff = (uint32_t)pBasics->x - (uint16_t)nUnitPosX;
-          if (nHpDiff < 0) {
-            nHpDiff = -nHpDiff;
-          }
-          if (nHpDiff < 2) {
-            nHpDiff = (uint32_t)pBasics->y - (uint16_t)nUnitPosY;
-            if (nHpDiff < 0) {
-              nHpDiff = -nHpDiff;
+            bUpdated = 0;
+          } else {
+            int32_t nDiffX = (uint32_t)pBasics->x - (uint16_t)nUnitPosX;
+            if (nDiffX < 0) {
+              nDiffX = -nDiffX;
             }
-            if (nHpDiff < 2) {
-              goto skip_vitals_update;
+            if (nDiffX < 2) {
+              int32_t nDiffY = (uint32_t)pBasics->y - (uint16_t)nUnitPosY;
+              if (nDiffY < 0) {
+                nDiffY = -nDiffY;
+              }
+              if (nDiffY < 2) {
+                bUpdated = 0;
+              }
             }
           }
         }
 
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x96_PLAYERCOMMONSTATCHANGE_SMALL(pClient, wCurrentStamina, wPosX, wMana, byVelX, byVelY);
+        if (bUpdated) {
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x96_PLAYERCOMMONSTATCHANGE_SMALL(pClient, (uint16_t)nCurStamina, (uint16_t)nUnitPosX, (uint16_t)nUnitPosY, byVelX, byVelY);
+        }
       } else {
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x95_PLAYERCOMMONSTATCHANGE_MEDIUM(pClient, wCurrentHp, wPosY, wCurrentStamina, wPosX, wMana, byVelX, byVelY);
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x95_PLAYERCOMMONSTATCHANGE_MEDIUM(pClient, (uint16_t)nCurHp, (uint16_t)nCurMana, (uint16_t)nCurStamina, (uint16_t)nUnitPosX, (uint16_t)nUnitPosY, byVelX, byVelY);
       }
     } else {
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x18_PLAYERCOMMONSTATCHANGE_BIG(pClient, wCurrentHp, wPosY, wCurrentStamina, hpregen, mpregen, wPosX, wMana, byVelX, byVelY);
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x18_PLAYERCOMMONSTATCHANGE_BIG(pClient, (uint16_t)nCurHp, (uint16_t)nCurMana, (uint16_t)nCurStamina, hpregen, mpregen, (uint16_t)nUnitPosX, (uint16_t)nUnitPosY, byVelX, byVelY);
     }
 
-    pBasics->x = wPosX;
-    pBasics->y = wMana;
-    pBasics->vX = (uint16_t)byVelX;
-    pBasics->vY = (uint16_t)byVelY;
-    pBasics->SkipTick = 0;
-    send_gold_exp_and_cache_vitals:
+    if (bUpdated) {
+      pBasics->x = (uint16_t)nUnitPosX;
+      pBasics->y = (uint16_t)nUnitPosY;
+      pBasics->vX = (uint16_t)byVelX;
+      pBasics->vY = (uint16_t)byVelY;
+      pBasics->SkipTick = 0;
+    } else {
+      pBasics->SkipTick++;
+    }
     if (dwGold != pBasics->gold) {
       GAME::SCmd::NET_D2GS_SERVER_Send_0x19_STATCHANGE_CONTROL_GOLD_BYTE_DELTA(pClient, dwGold, pBasics->gold);
       pBasics->gold = dwGold;
@@ -1066,10 +1039,10 @@ BOOL __fastcall NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate(D2UnitStrc * 
       pBasics->experience = dwExperience;
     }
 
-    pBasics->health = wCurrentHp;
-    pBasics->stamina = wCurrentStamina;
+    pBasics->health = (uint16_t)nCurHp;
+    pBasics->mana = (uint16_t)nCurMana;
+    pBasics->stamina = (uint16_t)nCurStamina;
     pBasics->hpRegen = hpregen;
-    pBasics->mana = wPosY;
     pBasics->mpRegen = mpregen;
     return 1;
 }
