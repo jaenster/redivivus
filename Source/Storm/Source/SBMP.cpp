@@ -294,59 +294,59 @@ static int __fastcall SBMP_DecodeTgaFile(D2MPQFileStrc * hFile, uint32_t * pWidt
     return 0;
 }
 
-static int __stdcall SBMP_LoadFromMemory(uint8_t * pData, uint32_t dataSize, uint32_t * pPaletteOut, uint8_t * pixels, int nMaxPixelBytes, uint32_t * pWidth, uint32_t * pHeight, uint32_t * pBpp) {
-    int nPaletteDataSize;
-    BOOL bPaletteDecoded;
+static int __stdcall SBMP_LoadFromMemory(D2TgaHeaderStrc * pHeader, uint32_t dataSize, uint32_t * pPaletteOut, uint8_t * pixels, int nMaxPixelBytes, uint32_t * pWidth, uint32_t * pHeight, uint32_t * pBpp) {
+    if (dataSize < sizeof(D2TgaHeaderStrc)) {
+      return 0;
+    }
+    if (!SBMP_ValidateTGAHeader((TGAHeaderStrc*)pHeader)) {
+      return 0;
+    }
+
+    int nBpp = pHeader->byPixelDepth;
+    int nWidth = pHeader->wWidth;
+    int nHeight = pHeader->wHeight;
     int nColorMapSize;
-    if (dataSize < 0x12) {
-      return 0;
-    }
-
-    int nPixelDataSize = SBMP_ValidateTGAHeader((TGAHeaderStrc*)pData);
-    if (!nPixelDataSize) {
-      return 0;
-    }
-
-    uint8_t byBpp = pData[0x10];
-    uint16_t wHeight = ((D2TgaHeaderStrc*)pData)->wHeight;
-    if (pData[1]) {
-      nColorMapSize = ((int)(((D2TgaHeaderStrc*)pData)->byColorMapEntrySize + 7) >> 3) * (uint32_t)((D2TgaHeaderStrc*)pData)->wColorMapLength;
+    if (pHeader->byColorMapType) {
+      nColorMapSize = (pHeader->byColorMapEntrySize + 7) / 8 * pHeader->wColorMapLength;
     } else {
       nColorMapSize = 0;
     }
-    if (pData[2] >= 9) {
-      nPaletteDataSize = 1;
+
+    int nImageSize;
+    if (pHeader->byImageType >= 9) {
+      nImageSize = 1;
     } else {
-      nPaletteDataSize = ((int)(byBpp + 7) >> 3) * (uint32_t)wHeight * (uint32_t)((D2TgaHeaderStrc*)pData)->wWidth;
+      nImageSize = (nBpp + 7) / 8 * nHeight * nWidth;
     }
-    if ((uint32_t)*pData + nPaletteDataSize + 0x12 + nColorMapSize > dataSize) {
+    if (pHeader->byIdLength + nImageSize + nColorMapSize + sizeof(D2TgaHeaderStrc) > dataSize) {
       return 0;
     }
+
     if (pWidth) {
-      *pWidth = (uint32_t)((D2TgaHeaderStrc*)pData)->wWidth;
+      *pWidth = nWidth;
     }
     if (pHeight) {
-      *pHeight = (uint32_t)wHeight;
+      *pHeight = nHeight;
     }
     if (pBpp) {
-      *pBpp = (uint32_t)byBpp;
+      *pBpp = nBpp;
     }
-    if (pPaletteOut && pData[1]) {
-      bPaletteDecoded = SBMP_DecodeTGAPalette((D2TgaHeaderStrc*)pData, pData + (*pData + 0x12), nColorMapSize, pPaletteOut);
-      if (!bPaletteDecoded) {
+
+    if (pPaletteOut && pHeader->byColorMapType) {
+      uint8_t* pColorMap = (uint8_t*)pHeader + pHeader->byIdLength + sizeof(D2TgaHeaderStrc);
+      if (!SBMP_DecodeTGAPalette(pHeader, pColorMap, nColorMapSize, pPaletteOut)) {
         return 0;
       }
     }
-    if (!pixels) {
-      return 1;
+
+    if (pixels) {
+      uint8_t* pSrc = (uint8_t*)pHeader + pHeader->byIdLength + nColorMapSize + sizeof(D2TgaHeaderStrc);
+      if (!SBMP_DecodeTGAPixels(pHeader, pSrc, (int)((uint8_t*)pHeader - pSrc + dataSize), pixels, nMaxPixelBytes)) {
+        return 0;
+      }
     }
 
-    bPaletteDecoded = SBMP_DecodeTGAPixels((D2TgaHeaderStrc*)pData, pData + (uint32_t)*pData + nColorMapSize + 0x12, (int)(pData - (pData + (uint32_t)*pData + nColorMapSize + 0x12) + dataSize), pixels, nMaxPixelBytes);
-    if (bPaletteDecoded) {
-      return 1;
-    }
-
-    return 0;
+    return 1;
 }
 
 static int __thiscall SBMP_WriteTGA(uint8_t * pPixels, void * hFile, uint8_t * nPalettePtr, int width, int height, int bpp, uint32_t stride) {
@@ -1096,7 +1096,6 @@ static int __fastcall SBMP_DecodePcxMem(D2PcxHeaderStrc * pHeader, uint32_t data
 // @former-name SBMP_LoadImageFromMemory
 // Returns BOOL. Selectors 1, 2 and 3 dispatch to the BMP, PCX and TGA memory decoders. The selector-2 branch calls SBMP_DecodePcxMem at 006c6990.
 BOOL __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, void * pPalette, uint8_t * pbPixels, int nPixelBufSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp) {
-    uint32_t uValidMask;
     if (pnWidth) {
       *pnWidth = 0;
     }
@@ -1106,36 +1105,24 @@ BOOL __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, vo
     if (pnBpp) {
       *pnBpp = 0;
     }
-    if (!nPixelBufSize && pbPixels) {
-      uValidMask = 0;
-    } else {
-      uValidMask = -1;
-    }
-    if (!((pData != 0 ? (int)-1 : 0) & (nDataSize != 0 ? (int)-1 : 0) & uValidMask)) {
-      SErr::SErrSetLastError(0x57);
-    } else {
-      int iResult;
-      if (!nFormat && nDataSize >= 2) {
-        nFormat = SBMP_DetermineImageType(*(uint16_t*)pData);
-      }
 
-      switch (nFormat) {
-        case 1:
-          {
-            iResult = SBMP_DecodeBmpMem((uint8_t*)pData, (uint8_t*)pPalette, pbPixels, nPixelBufSize, (int*)pnWidth, (int*)pnHeight, pnBpp);
-            return iResult;
-          }
-        case 2:
-          {
-            iResult = SBMP_DecodePcxMem((D2PcxHeaderStrc*)pData, nDataSize, (uint8_t*)pPalette, pbPixels, nPixelBufSize, pnWidth, (int*)pnHeight, (int*)pnBpp);
-            return iResult;
-          }
-        case 3:
-          {
-            iResult = SBMP_LoadFromMemory((uint8_t*)pData, nDataSize, (uint32_t*)pPalette, pbPixels, nPixelBufSize, pnWidth, pnHeight, pnBpp);
-            return iResult;
-          }
-      }
+    D2_CHECKS_BEGIN;
+    D2_CHECK(pData);
+    D2_CHECK(nDataSize);
+    D2_CHECK(nPixelBufSize || !pbPixels);
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+
+    if (!nFormat && nDataSize >= 2) {
+      nFormat = SBMP_DetermineImageType(*(uint16_t*)pData);
+    }
+
+    switch (nFormat) {
+      case 1:
+        return SBMP_DecodeBmpMem((uint8_t*)pData, (uint8_t*)pPalette, pbPixels, nPixelBufSize, (int*)pnWidth, (int*)pnHeight, pnBpp);
+      case 2:
+        return SBMP_DecodePcxMem((D2PcxHeaderStrc*)pData, nDataSize, (uint8_t*)pPalette, pbPixels, nPixelBufSize, pnWidth, (int*)pnHeight, (int*)pnBpp);
+      case 3:
+        return SBMP_LoadFromMemory((D2TgaHeaderStrc*)pData, nDataSize, (uint32_t*)pPalette, pbPixels, nPixelBufSize, pnWidth, pnHeight, pnBpp);
     }
 
     return 0;
