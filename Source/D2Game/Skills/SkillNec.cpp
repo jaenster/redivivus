@@ -543,7 +543,7 @@ BOOL __fastcall Skills_SrvDoFunc_030_CastCurseAoE(::SGAMEDATA * pGame, D2UnitStr
       if (!pStatCostTxt) {
         break;
       }
-      if (*(uint8_t*)((intptr_t)&pStatCostTxt->dwItemStatFlags + 1) & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pStatCostTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
         sNecroArg.bUpdateAnimSpeed = 1;
       }
 
@@ -592,7 +592,7 @@ void __fastcall SKILLNEC_ApplyDimVision(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
         if (!pItemStatCostTxt) {
           break;
         }
-        if (*(uint8_t*)((intptr_t)&pItemStatCostTxt->dwItemStatFlags + 1) & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+        if (pItemStatCostTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
           sNecroArg.bUpdateAnimSpeed = 1;
         }
 
@@ -816,7 +816,7 @@ BOOL __fastcall Skills_SrvDoFunc_061_CastConvertAoE(::SGAMEDATA * pGame, D2UnitS
         if (!pStatCostTxt) {
           break;
         }
-        if (*(uint8_t*)((intptr_t)&pStatCostTxt->dwItemStatFlags + 1) & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+        if (pStatCostTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
           pGameArg.bUpdateAnimRate = 1;
         }
 

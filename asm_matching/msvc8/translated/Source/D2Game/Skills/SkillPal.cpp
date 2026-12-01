@@ -343,7 +343,7 @@ int __fastcall SKILLPAL_ApplyAuraStateToTarget(D2SkillCallbackContextStrc * pCon
         continue;
       }
 
-      if (!((uint8_t)pItemStatCostTxt->dwItemStatFlags & Fog::BitBuffer::gadwBitMasks[4])) {
+      if (!(pItemStatCostTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[4])) {
         if (D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, nStat, 0) != nValue) {
           D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, sAuraArg.eAuraState, 1);
         }

@@ -467,7 +467,7 @@ void __fastcall PLAYER_SendStateListToClient(D2UnitStrc * pUnit, D2ClientStrc * 
                       if (bySendBits > 0) {
                         nValue = nStatValue;
                         if (bySendBits < 0x20) {
-                          if ((char)pItemStatCost->dwItemStatFlags & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+                          if (pItemStatCost->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
                             nMaxVal = -1 << bySendBits - 1;
                             nClampedVal = nStatValue;
                             if ((int)nStatValue <= (int)nMaxVal) {
@@ -614,7 +614,7 @@ void __fastcall PLAYER_SendStateDeltaToClient(D2UnitStrc * pUnit, D2ClientStrc *
                             if (bySendBits > 0) {
                               nValue = nStatValue;
                               if (bySendBits < 0x20) {
-                                if ((char)pItemStatCost->dwItemStatFlags & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+                                if (pItemStatCost->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
                                   nMaxVal = -1 << bySendBits - 1;
                                   nClampedVal = nStatValue;
                                   if ((int)nStatValue <= (int)nMaxVal) {

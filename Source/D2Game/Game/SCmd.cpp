@@ -2477,7 +2477,7 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
           if (nStat >= 0 && nStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
             pItemStatCostTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStat];
           }
-          if (pItemStatCostTxt && (uint8_t)pItemStatCostTxt->dwItemStatFlags & (uint8_t)Fog::BitBuffer::gadwBitMasks[0] && pItemStatCostTxt->sendBits > 0) {
+          if (pItemStatCostTxt && pItemStatCostTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0] && pItemStatCostTxt->sendBits > 0) {
             if (!bStatsSent) {
               bStatsSent = TRUE;
               Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
