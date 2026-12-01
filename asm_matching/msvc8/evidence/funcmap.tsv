@@ -13723,6 +13723,7 @@ start	end	name	tu	symbol	method	detail
 00675600	00675667	D2Common::Drlg::OutPlace::DRLGOUTPLACE_GetAdjacentRoadPresetId	Source/D2Common/Drlg/OutPlace	?DRLGOUTPLACE_GetAdjacentRoadPresetId@OutPlace@Drlg@D2Common@@YIHHHHHH@Z	sourcemap	sourcemap OutPlace.cpp.map
 00675670	0067576f	D2Common::Drlg::OutPlace::SetBlankBorderGridCells	Source/D2Common/Drlg/OutPlace	?SetBlankBorderGridCells@OutPlace@Drlg@D2Common@@YIXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap OutPlace.cpp.map
 00675770	006757d7	D2Common::Drlg::OutPlace::SetOutGridLinkFlags	Source/D2Common/Drlg/OutPlace	?SetOutGridLinkFlags@OutPlace@Drlg@D2Common@@YIXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap OutPlace.cpp.map
+006757e0	0067584e	D2Common::Drlg::OutPlace::DRLGOUTPLACE_GetRoadTypeInline	Source/D2Common/Drlg/OutPlace	?DRLGOUTPLACE_GetRoadTypeInline@OutPlace@Drlg@D2Common@@YIHPAUD2DrlgLevelStrc@@_N@Z	exact	identical code, 17 insns
 00675850	00675dda	D2Common::Drlg::OutPlace::PlaceAct1245OutdoorBorders	Source/D2Common/Drlg/OutPlace	?PlaceAct1245OutdoorBorders@OutPlace@Drlg@D2Common@@YIXPAUD2DrlgLevelStrc@@@Z	sourcemap	sourcemap OutPlace.cpp.map
 00675de0	00675eac	D2Common::Drlg::DRLGOUTPLACE_CalcEdgeBorderCoords	Source/D2Common/Drlg/OutPlace	?DRLGOUTPLACE_CalcEdgeBorderCoords@Drlg@D2Common@@YGXPAUD2DrlgCoordsStrc@@0HH@Z	sourcemap	sourcemap OutPlace.cpp.map
 00675eb0	00675f7c	D2Common::Drlg::DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped	Source/D2Common/Drlg/OutPlace	?DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped@Drlg@D2Common@@YGXPAUD2DrlgCoordsStrc@@0HH@Z	sourcemap	sourcemap OutPlace.cpp.map
