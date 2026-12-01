@@ -7886,6 +7886,7 @@ start	end	name	tu	symbol	method	detail
 00548f80	00549075	D2Game::PLAYER::PlayerMsg::CloseEnoughToInteract	Source/D2Game/Player/PlayerMsg	?CloseEnoughToInteract@PlayerMsg@PLAYER@D2Game@@YGIPAUSGAMEDATA@@IPAUD2UnitStrc@@IH@Z	sourcemap	sourcemap PlayerMsg.cpp.map
 00549080	00549091	D2Game::PLAYER::PlayerMsg::PLRMSG_CheckLeftSkill	Source/D2Game/Player/PlayerMsg	?PLRMSG_CheckLeftSkill@PlayerMsg@PLAYER@D2Game@@YAIPAUD2UnitStrc@@@Z	sourcemap	sourcemap PlayerMsg.cpp.map
 005490a0	005490b1	D2Game::PLAYER::PlayerMsg::PLRMSG_CheckRightSkill	Source/D2Game/Player/PlayerMsg	?PLRMSG_CheckRightSkill@PlayerMsg@PLAYER@D2Game@@YAIPAUD2UnitStrc@@@Z	sourcemap	sourcemap PlayerMsg.cpp.map
+005490c0	005490df	D2Game::PLAYER::PlayerMsg::PLRMSG_CheckChatText	Source/D2Game/Player/PlayerMsg	?PLRMSG_CheckChatText@PlayerMsg@PLAYER@D2Game@@YAIPAD@Z	sourcemap	sourcemap PlayerMsg.cpp.map
 005490e0	00549142	D2Game::PLAYER::PlayerMsg::SERVER_IsItemOnCursor	Source/D2Game/Player/PlayerMsg	?SERVER_IsItemOnCursor@PlayerMsg@PLAYER@D2Game@@YIIPAUSGAMEDATA@@HPAUD2UnitStrc@@I@Z	sourcemap	sourcemap PlayerMsg.cpp.map
 00549150	005491ae	D2Game::PLAYER::PlayerMsg::IsPlayerTheOwner	Source/D2Game/Player/PlayerMsg	?IsPlayerTheOwner@PlayerMsg@PLAYER@D2Game@@YIIPAUSGAMEDATA@@HPAUD2UnitStrc@@I@Z	sourcemap	sourcemap PlayerMsg.cpp.map
 005491b0	00549215	D2Game::PLAYER::PlayerMsg::ItemBelongsToUnit	Source/D2Game/Player/PlayerMsg	?ItemBelongsToUnit@PlayerMsg@PLAYER@D2Game@@YIIPAUSGAMEDATA@@HPAUD2UnitStrc@@I@Z	sourcemap	sourcemap PlayerMsg.cpp.map

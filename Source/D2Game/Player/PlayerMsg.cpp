@@ -1388,6 +1388,15 @@ static inline eD2ServerIncomingStatus PLRMSG_CheckRightSkill(D2UnitStrc * pUnit)
     return SERVERSTATUS_OK;
 }
 
+// Rejects chat text that fills the whole 256-byte buffer or carries a 0xFF colour-escape byte.
+static inline eD2ServerIncomingStatus PLRMSG_CheckChatText(char * szMessage) {
+    if (szMessage[0xff] == '\0') {
+      return Storm::Source::SSTR::SStrChr(szMessage, -1) ? SERVERSTATUS_BAD_DATA : SERVERSTATUS_OK;
+    }
+
+    return SERVERSTATUS_BAD_DATA;
+}
+
 // 1.14d mac: 0020016e
 eD2ServerIncomingStatus __thiscall SERVER_IsItemOnCursor(::SGAMEDATA * pThis, D2UnitStrc * pUnit, uint32_t dwItemGUID) {
     if (!pThis) {
@@ -2488,88 +2497,85 @@ eD2ServerIncomingStatus __fastcall SCMD_0x15_ChatMessage(::SGAMEDATA * pGame, D2
     int nResult = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
     sPacket.nColor = (uint8_t)nResult;
     pBuffer.szTarget[0xf] = '\0';
-    if (pBuffer.szMessage[0xff] == '\0') {
-      nMsgLen = Storm::Source::SSTR::SStrChr(pBuffer.szMessage, -1);
-      sPacket.nLanguage = pBuffer.nLocale;
-      if (!nMsgLen) {
-        nMsgLen = pBuffer.szMessage;
-        pMsgBufDst = (uint32_t*)sPacket.szMessage;
-        memcpy(pMsgBufDst, nMsgLen, sizeof(sPacket.szMessage));
-        sPacket.nMessageColor = '\0';
-        sPacket.nPacketId = '&';
-        sPacket.nUnitGUID = 0;
-        sPacket.nMsgSubType = '\x02';
-        if (szFiltered >= 0x1 && szFiltered <= 0xf) {
-          sPacket.nMessageType = '\x02';
-          pfnChatCallback = (fpForEachClientFn)CHAT_DeliverWhisper;
-        } else {
-          sPacket.nMessageType = '\x01';
-          pfnChatCallback = (fpForEachClientFn)CHAT_BroadcastToClient;
-        }
+    if (PLRMSG_CheckChatText(pBuffer.szMessage)) {
+      return SERVERSTATUS_OK;
+    }
 
-        g_bWhisperDelivered = 0;
-        g_bWhisperSquelched = 0;
-        replyPacket.pPacketData = &sPacket;
-        replyPacket.pChatMessage = &pBuffer;
-        uint32_t nSenderGUIDValue;
-        if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
-          nSenderGUIDValue = -1;
-        } else {
-          nSenderGUIDValue = pUnit->nUnitGUID;
-        }
+    sPacket.nLanguage = pBuffer.nLocale;
+    nMsgLen = pBuffer.szMessage;
+    pMsgBufDst = (uint32_t*)sPacket.szMessage;
+    memcpy(pMsgBufDst, nMsgLen, sizeof(sPacket.szMessage));
+    sPacket.nMessageColor = '\0';
+    sPacket.nPacketId = '&';
+    sPacket.nUnitGUID = 0;
+    sPacket.nMsgSubType = '\x02';
+    if (szFiltered >= 0x1 && szFiltered <= 0xf) {
+      sPacket.nMessageType = '\x02';
+      pfnChatCallback = (fpForEachClientFn)CHAT_DeliverWhisper;
+    } else {
+      sPacket.nMessageType = '\x01';
+      pfnChatCallback = (fpForEachClientFn)CHAT_BroadcastToClient;
+    }
 
-        replyPacket.nSenderGUID = nSenderGUIDValue;
-        GAME::Server::ForEachClient(pGame, pfnChatCallback, &replyPacket);
-        if (sPacket.nMessageType == '\x02') {
-          if (g_bWhisperSquelched) {
-            sEventPacket.nMessageType = '\0';
-            sEventPacket.nArgTypes = '\0';
-            memset(sEventPacket.szName1, 0, sizeof(sEventPacket.szName1));
-            memset(sEventPacket.szName2, 0, sizeof(sEventPacket.szName2));
-            sEventPacket.nPacketId = 'Z';
-            sEventPacket.nColor = '\0';
-            sEventPacket.nArg = 0;
-            Storm::Source::SSTR::SStrCopy(sEventPacket.szName1, pBuffer.szTarget, 0x7fffffff);
-            sEventPacket.nMessageType = '\r';
-            *(uint32_t*)((char*)&sEventPacket.szName1 + 12) &= 0xffffff;
-            pSenderClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa2c);
-          } else {
-            if (g_bWhisperDelivered) {
-              sWhisperEchoPacket.nPacketId = '&';
-              sWhisperEchoPacket.nMessageType = '\x06';
-              sWhisperEchoPacket.nUnitGUID = 0;
-              sWhisperEchoPacket.nMsgSubType = '\x02';
-              sWhisperEchoPacket.nMessageColor = '\0';
-              Storm::Source::SSTR::SStrCopy(sWhisperEchoPacket.szName, pBuffer.szTarget, 0x7fffffff);
-              sWhisperEchoPacket.szName[0xf] = '\0';
-              sWhisperEchoPacket.nLanguage = '\0';
-              nMsgLen = pBuffer.szMessage;
-              szFilteredMsg = sWhisperEchoPacket.szMessage;
-              memcpy(szFilteredMsg, nMsgLen, sizeof(sWhisperEchoPacket.szMessage));
-              pSenderClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa46);
-              GAME::SCmd::NET_D2GS_SERVER_Send_0x26_CHATSTART(pSenderClient, &sWhisperEchoPacket);
-              return SERVERSTATUS_OK;
-            }
+    g_bWhisperDelivered = 0;
+    g_bWhisperSquelched = 0;
+    replyPacket.pPacketData = &sPacket;
+    replyPacket.pChatMessage = &pBuffer;
+    uint32_t nSenderGUIDValue;
+    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER) {
+      nSenderGUIDValue = -1;
+    } else {
+      nSenderGUIDValue = pUnit->nUnitGUID;
+    }
 
-            sEventPacket.nMessageType = '\0';
-            sEventPacket.nArgTypes = '\0';
-            memset(sEventPacket.szName1, 0, sizeof(sEventPacket.szName1));
-            memset(sEventPacket.szName2, 0, sizeof(sEventPacket.szName2));
-            sEventPacket.nColor = '\0';
-            sEventPacket.nPacketId = 'Z';
-            sEventPacket.nArg = 0;
-            Storm::Source::SSTR::SStrCopy(sEventPacket.szName1, pBuffer.szTarget, 0x7fffffff);
-            sEventPacket.nMessageType = '\x04';
-            *(uint32_t*)((char*)&sEventPacket.szName1 + 12) &= 0xffffff;
-            pSenderClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa38);
-          }
-
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x5A_SYSTEMMSG(pSenderClient, &sEventPacket);
+    replyPacket.nSenderGUID = nSenderGUIDValue;
+    GAME::Server::ForEachClient(pGame, pfnChatCallback, &replyPacket);
+    if (sPacket.nMessageType == '\x02') {
+      if (g_bWhisperSquelched) {
+        sEventPacket.nMessageType = '\0';
+        sEventPacket.nArgTypes = '\0';
+        memset(sEventPacket.szName1, 0, sizeof(sEventPacket.szName1));
+        memset(sEventPacket.szName2, 0, sizeof(sEventPacket.szName2));
+        sEventPacket.nPacketId = 'Z';
+        sEventPacket.nColor = '\0';
+        sEventPacket.nArg = 0;
+        Storm::Source::SSTR::SStrCopy(sEventPacket.szName1, pBuffer.szTarget, 0x7fffffff);
+        sEventPacket.nMessageType = '\r';
+        *(uint32_t*)((char*)&sEventPacket.szName1 + 12) &= 0xffffff;
+        pSenderClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa2c);
+      } else {
+        if (g_bWhisperDelivered) {
+          sWhisperEchoPacket.nPacketId = '&';
+          sWhisperEchoPacket.nMessageType = '\x06';
+          sWhisperEchoPacket.nUnitGUID = 0;
+          sWhisperEchoPacket.nMsgSubType = '\x02';
+          sWhisperEchoPacket.nMessageColor = '\0';
+          Storm::Source::SSTR::SStrCopy(sWhisperEchoPacket.szName, pBuffer.szTarget, 0x7fffffff);
+          sWhisperEchoPacket.szName[0xf] = '\0';
+          sWhisperEchoPacket.nLanguage = '\0';
+          nMsgLen = pBuffer.szMessage;
+          szFilteredMsg = sWhisperEchoPacket.szMessage;
+          memcpy(szFilteredMsg, nMsgLen, sizeof(sWhisperEchoPacket.szMessage));
+          pSenderClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa46);
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x26_CHATSTART(pSenderClient, &sWhisperEchoPacket);
           return SERVERSTATUS_OK;
         }
 
-        return SERVERSTATUS_OK;
+        sEventPacket.nMessageType = '\0';
+        sEventPacket.nArgTypes = '\0';
+        memset(sEventPacket.szName1, 0, sizeof(sEventPacket.szName1));
+        memset(sEventPacket.szName2, 0, sizeof(sEventPacket.szName2));
+        sEventPacket.nColor = '\0';
+        sEventPacket.nPacketId = 'Z';
+        sEventPacket.nArg = 0;
+        Storm::Source::SSTR::SStrCopy(sEventPacket.szName1, pBuffer.szTarget, 0x7fffffff);
+        sEventPacket.nMessageType = '\x04';
+        *(uint32_t*)((char*)&sEventPacket.szName1 + 12) &= 0xffffff;
+        pSenderClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa38);
       }
+
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x5A_SYSTEMMSG(pSenderClient, &sEventPacket);
+      return SERVERSTATUS_OK;
     }
 
     return SERVERSTATUS_OK;
@@ -5084,6 +5090,7 @@ static void * keep_00549080 = (0 ? (PLRMSG_CheckLeftSkill(*(D2UnitStrc * *)0), (
 static void * keep_005490a0 = (0 ? (PLRMSG_CheckRightSkill(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_005494e0 = (0 ? (PLRMSG_CheckOwnedSkill(*(D2UnitStrc * *)0, *(int *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_00549290 = (0 ? (PLRMSG_CheckBodyLoc(*(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_005490c0 = (0 ? (PLRMSG_CheckChatText(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_005492a0 = (0 ? (Unreferenced_005492a0(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_005492c0 = (0 ? (PLRMSG_CheckWeaponSlotEmpty(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00549410 = (0 ? (MONSTER_FindNearbyAllyUnit(*(::SGAMEDATA * *)0, *(int32_t *)0, *(D2UnitStrc * * *)0, *(D2UnitStrc * *)0, *(DWORD *)0), (void *)0) : (void *)0);

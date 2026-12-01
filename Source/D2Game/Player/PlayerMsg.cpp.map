@@ -985,6 +985,26 @@
       ]
     },
     {
+      "name": "PLRMSG_CheckChatText",
+      "address": "005490c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005490c0"
+        }
+      ],
+      "namespace": "D2Game::PLAYER::PlayerMsg",
+      "calledFunctions": [
+        "PLRMSG_CheckChatText"
+      ],
+      "paramStorage": [
+        [
+          "szMessage",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "SERVER_IsItemOnCursor",
       "address": "005490e0",
       "lines": [
