@@ -1651,8 +1651,8 @@ void __fastcall DumpAnnotatedStackMemory(HANDLE hSymHandle, CONTEXT * pContext, 
       DWORD_PTR nEipDisplacement;
       uintptr_t nEip = D2_CONTEXT_FIELD(*pContext, Eip);
       D2FogModuleNodeStrc* pEipModule = FindModuleContainingAddress(nEip, pModuleListHead);
-      char* szEipSymbol = pSymGetSymFromAddr(hSymHandle, nEip, &nEipDisplacement, &sSymbol) ? sSymbol.Name : "unknown";
-      char* szEipModule = pEipModule ? pEipModule->szModuleName : "unknown";
+      const char* szEipSymbol = pSymGetSymFromAddr(hSymHandle, nEip, &nEipDisplacement, &sSymbol) ? sSymbol.Name : "unknown";
+      const char* szEipModule = pEipModule ? pEipModule->szModuleName : "unknown";
       Src::LogManager::LogWithCategoryVarArgs("", "\n                     // EIP = 0x" FOG_ADDR_FMT " - %s - %s+%04X\n\n", nEip, szEipModule, szEipSymbol, nEipDisplacement);
     }
 
@@ -1706,7 +1706,7 @@ void __fastcall DumpAnnotatedStackMemory(HANDLE hSymHandle, CONTEXT * pContext, 
         }
 
         DWORD_PTR nValueDisplacement;
-        char* szValueSymbol = pSymGetSymFromAddr(hSymHandle, nValue, &nValueDisplacement, &sSymbol) ? sSymbol.Name : "unknown";
+        const char* szValueSymbol = pSymGetSymFromAddr(hSymHandle, nValue, &nValueDisplacement, &sSymbol) ? sSymbol.Name : "unknown";
         if (!_stricmp(szValueSymbol, "`string'") && !nValueDisplacement) {
           Src::LogManager::LogWithCategoryVarArgs("", "\n                           // 0x" FOG_ADDR_FMT " - %s - %s='%s'\n\n", nValue, pValueModule->szModuleName, szValueSymbol, Src::String::FogString::SMemEscapeString(aEscapedString, (uint8_t*)nValue, sizeof(aEscapedString), 0));
         } else {
