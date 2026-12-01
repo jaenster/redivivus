@@ -19,60 +19,6 @@ static uint8_t gaItemPaletteData[241920] = { 0 }; D2_STATIC_GUARD(gaItemPaletteD
 
 namespace D2CMP::Pallete {
 
-// Calls pfnCallback(pTileEntry, pContext) for every tile entry of every loaded tile project (gpTileProjectListHead); returns the call count.
-int32_t __stdcall TILEPROJECT_ForEachTileEntry(pfnTileEntryEnum pfnCallback, void * pContext) {
-    D2TileLibraryHeaderStrc* pLibrary;
-    D2TileProjectStrc* pProject = SRC::TileProjects::gpTileProjectListHead;
-    int nInvokeCount = 0;
-    if (!pfnCallback) {
-      return 0;
-    }
-
-    for (; pProject; pProject = pProject->pNext) {
-      int iTileEntry;
-      pLibrary = pProject->pTileLibrary;
-      iTileEntry = 0;
-      if (pLibrary->nTiles > 0) {
-        do {
-          (*pfnCallback)(&pLibrary->pTiles[iTileEntry], pContext);
-          nInvokeCount++;
-          iTileEntry++;
-        } while (iTileEntry < pLibrary->nTiles);
-      }
-    }
-
-    return nInvokeCount;
-}
-
-// Returns the tile library whose pTiles array holds pTargetEntry, or NULL.
-D2TileLibraryHeaderStrc * __stdcall TILEPROJECT_FindLibraryOfTile(D2TileLibraryEntryStrc * pTargetEntry) {
-    D2TileLibraryEntryStrc* pTileEntry;
-    D2TileLibraryHeaderStrc* pTileBuffer;
-    D2TileProjectStrc* pCacheIter = SRC::TileProjects::gpTileProjectListHead;
-    do {
-      int iTileEntry;
-      if (!pCacheIter) {
-        return nullptr;
-      }
-
-      pTileBuffer = pCacheIter->pTileLibrary;
-      iTileEntry = 0;
-      if (pTileBuffer->nTiles > 0) {
-        pTileEntry = pTileBuffer->pTiles;
-        do {
-          if (pTargetEntry == pTileEntry) {
-            return pTileBuffer;
-          }
-
-          iTileEntry++;
-          pTileEntry++;
-        } while (iTileEntry < pTileBuffer->nTiles);
-      }
-
-      pCacheIter = pCacheIter->pNext;
-    } while (true);
-}
-
 // 1.14d mac: 001320db
 void __fastcall PALETTE_LoadFromFile(char * szPaletteName, int32_t nPaletteSet) {
     int nPrefixWords;

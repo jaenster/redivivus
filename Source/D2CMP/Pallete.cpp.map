@@ -4,63 +4,6 @@
   "file": "Source/D2CMP/Pallete.cpp",
   "functions": [
     {
-      "name": "TILEPROJECT_ForEachTileEntry",
-      "address": "006008d0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006008d0"
-        }
-      ],
-      "namespace": "D2CMP::Pallete",
-      "calledFunctions": [
-        "TILEPROJECT_ForEachTileEntry"
-      ],
-      "usedTypes": [
-        "D2TileLibraryHeaderStrc",
-        "D2TileProjectStrc",
-        "int32_t",
-        "pfnTileEntryEnum"
-      ],
-      "dh": "8bed9af7",
-      "paramStorage": [
-        [
-          "pfnCallback",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0x8]:4"
-        ]
-      ]
-    },
-    {
-      "name": "TILEPROJECT_FindLibraryOfTile",
-      "address": "00600960",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00600960"
-        }
-      ],
-      "namespace": "D2CMP::Pallete",
-      "calledFunctions": [
-        "TILEPROJECT_FindLibraryOfTile"
-      ],
-      "usedTypes": [
-        "D2TileLibraryEntryStrc",
-        "D2TileLibraryHeaderStrc",
-        "D2TileProjectStrc"
-      ],
-      "dh": "f9bac078",
-      "paramStorage": [
-        [
-          "pTargetEntry",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "PALETTE_LoadFromFile",
       "address": "006009c0",
       "lines": [

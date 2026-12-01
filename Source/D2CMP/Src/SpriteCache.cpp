@@ -1016,46 +1016,44 @@ static void __stdcall SPRITECACHE_EvictOldest(int32_t bPriority, D2GfxMemoryStrc
 }
 
 static D2SpriteCacheEntryStrc * __fastcall SPRITECACHE_AddToLRU(D2GfxMemoryStrc * pGfxMemory, int32_t bPriority) {
-    D2SpriteCacheEntryStrc* nLruHead;
-    D2SpriteCacheEntryStrc** pNextPtr;
-    D2SpriteCacheEntryStrc* nNext;
+    D2SpriteCacheEntryStrc* pEntry;
     if (bPriority) {
-      nLruHead = pGfxMemory->pPriorityLruHead;
-      if (nLruHead && !(nLruHead->dwFlags & 2)) {
-        nNext = nLruHead->pNext;
-        pNextPtr = &nLruHead->pNext;
-        pGfxMemory->pPriorityLruHead = nNext;
-        if (!nNext) {
-          pGfxMemory->pPriorityLruTail = 0;
-          *pNextPtr = 0;
-          nLruHead->pPrev = 0;
-          return nLruHead;
-        }
+      if (!pGfxMemory->pPriorityLruHead) {
+        return 0;
+      }
 
-        done:
-        nNext->pPrev = 0;
-        *pNextPtr = 0;
-        nLruHead->pPrev = 0;
-        return nLruHead;
+      pEntry = pGfxMemory->pPriorityLruHead;
+      if (pEntry->dwFlags & 2) {
+        return 0;
+      }
+
+      pGfxMemory->pPriorityLruHead = pGfxMemory->pPriorityLruHead->pNext;
+      if (pGfxMemory->pPriorityLruHead) {
+        pGfxMemory->pPriorityLruHead->pPrev = 0;
+      } else {
+        pGfxMemory->pPriorityLruTail = 0;
       }
     } else {
-      nLruHead = pGfxMemory->pLruHead;
-      if (nLruHead && !(nLruHead->dwFlags & 2)) {
-        nNext = nLruHead->pNext;
-        pNextPtr = &nLruHead->pNext;
-        pGfxMemory->pLruHead = nNext;
-        if (!nNext) {
-          pGfxMemory->pLruTail = 0;
-          *pNextPtr = 0;
-          nLruHead->pPrev = 0;
-          return nLruHead;
-        }
+      if (!pGfxMemory->pLruHead) {
+        return 0;
+      }
 
-        goto done;
+      pEntry = pGfxMemory->pLruHead;
+      if (pEntry->dwFlags & 2) {
+        return 0;
+      }
+
+      pGfxMemory->pLruHead = pGfxMemory->pLruHead->pNext;
+      if (pGfxMemory->pLruHead) {
+        pGfxMemory->pLruHead->pPrev = 0;
+      } else {
+        pGfxMemory->pLruTail = 0;
       }
     }
 
-    return nullptr;
+    pEntry->pNext = 0;
+    pEntry->pPrev = 0;
+    return pEntry;
 }
 
 static void SPRITECACHE_RemoveFromLRU(D2GfxMemoryStrc * pGfxMemory, D2SpriteCacheEntryStrc * pEntry) {

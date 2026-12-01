@@ -11145,8 +11145,8 @@ start	end	name	tu	symbol	method	detail
 00600710	0060075b	D2CMP::SRC::TileProjects::TILEPROJECT_FindByFilename	Source/D2CMP/Src/TileProjects	?TILEPROJECT_FindByFilename@TileProjects@SRC@D2CMP@@YAPAUD2TileProjectStrc@@PAD@Z	sourcemap	sourcemap TileProjects.cpp.map
 00600760	00600781	D2CMP::SRC::TileProjects::TILEPROJECT_GetProjectId	Source/D2CMP/Src/TileProjects	?TILEPROJECT_GetProjectId@TileProjects@SRC@D2CMP@@YGPAUD2TileLibraryHashStrc@@PAD@Z	sourcemap	sourcemap TileProjects.cpp.map
 00600790	006008c2	D2CMP::SRC::TileProjects::Alloc	Source/D2CMP/Src/TileProjects	?Alloc@TileProjects@SRC@D2CMP@@YGPAUD2TileLibraryHeaderStrc@@PAPAUD2TileLibraryHashStrc@@PAD@Z	sourcemap	sourcemap TileProjects.cpp.map
-006008d0	00600951	D2CMP::Pallete::TILEPROJECT_ForEachTileEntry	Source/D2CMP/Pallete	?TILEPROJECT_ForEachTileEntry@Pallete@D2CMP@@YGHP6IXPAUD2TileLibraryEntryStrc@@PAX@Z1@Z	sourcemap	sourcemap Pallete.cpp.map
-00600960	006009b9	D2CMP::Pallete::TILEPROJECT_FindLibraryOfTile	Source/D2CMP/Pallete	?TILEPROJECT_FindLibraryOfTile@Pallete@D2CMP@@YGPAUD2TileLibraryHeaderStrc@@PAUD2TileLibraryEntryStrc@@@Z	sourcemap	sourcemap Pallete.cpp.map
+006008d0	00600951	D2CMP::Pallete::TILEPROJECT_ForEachTileEntry	Source/D2CMP/Src/TileProjects	?TILEPROJECT_ForEachTileEntry@Pallete@D2CMP@@YGHP6IXPAUD2TileLibraryEntryStrc@@PAX@Z1@Z	sourcemap	sourcemap TileProjects.cpp.map
+00600960	006009b9	D2CMP::Pallete::TILEPROJECT_FindLibraryOfTile	Source/D2CMP/Src/TileProjects	?TILEPROJECT_FindLibraryOfTile@Pallete@D2CMP@@YGPAUD2TileLibraryHeaderStrc@@PAUD2TileLibraryEntryStrc@@@Z	sourcemap	sourcemap TileProjects.cpp.map
 006009c0	00600b7d	D2CMP::Pallete::PALETTE_LoadFromFile	Source/D2CMP/Pallete	?PALETTE_LoadFromFile@Pallete@D2CMP@@YIXPADH@Z	sourcemap	sourcemap Pallete.cpp.map
 00600b80	00600bf8	D2CMP::Pallete::PALETTE_InitItemPalettes	Source/D2CMP/Pallete	?PALETTE_InitItemPalettes@Pallete@D2CMP@@YGXXZ	sourcemap	sourcemap Pallete.cpp.map
 00600c00	00600c17	D2CMP::Pallete::PALETTE_SetAct	Source/D2CMP/Pallete	?PALETTE_SetAct@Pallete@D2CMP@@YGXH@Z	sourcemap	sourcemap Pallete.cpp.map
