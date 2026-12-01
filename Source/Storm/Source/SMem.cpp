@@ -399,7 +399,7 @@ static void SMEM_FreeHeapBlock(D2FogHeapBlockHdrStrc * pwBlock, D2FogHeapDescStr
     g_SMemPendingCleanupHeap = nHeap;
 }
 
-static void SMemGetBlockDataAndSize(uint8_t * nBlockAddr, int * pnOutDataSize, int * pnOutHeaderSize, D2FogHeapBlockHdrStrc * pwBlockHdr) {
+static void SMemGetBlockDataAndSize(D2FogHeapBlockHdrStrc * pwBlockHdr, uint8_t * nBlockAddr, int * pnOutDataSize, int * pnOutHeaderSize) {
     if (pwBlockHdr->byFlags & 4) {
       *pnOutDataSize = *reinterpret_cast<const int*>(nBlockAddr - (intptr_t)sizeof(D2FogLargeBlockHdrStrc));
       *pnOutHeaderSize = pwBlockHdr->byPadding + (int)(sizeof(D2FogHeapBlockHdrStrc) + sizeof(D2FogLargeBlockHdrStrc) + sizeof(void*));
@@ -900,12 +900,12 @@ int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_
     pnInfo[2] = ~(uint32_t)(pFoundBlock->byFlags >> 1) & 1;
     BOOL nValid = SMEM_CheckValidBlock(pBlockData, 0, nullptr, 0);
     pnInfo[3] = nValid;
-    SMemGetBlockDataAndSize(pBlockData, pnInfo + 4, pnInfo + 5, pFoundBlock);
+    SMemGetBlockDataAndSize(pFoundBlock, pBlockData, pnInfo + 4, pnInfo + 5);
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
     pInfo->pBlock = pBlockData;
     pInfo->bAllocated = ~(uint32_t)(pFoundBlock->byFlags >> 1) & 1;
     pInfo->bValid = SMEM_CheckValidBlock(pBlockData, 0, nullptr, 0);
-    SMemGetBlockDataAndSize(pBlockData, (int*)&pInfo->nBlockSize, (int*)&pInfo->nOverhead, pFoundBlock);
+    SMemGetBlockDataAndSize(pFoundBlock, pBlockData, (int*)&pInfo->nBlockSize, (int*)&pInfo->nOverhead);
 #endif
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
     return 1;
@@ -1086,7 +1086,7 @@ int32_t __stdcall SMemGetSize(void * pObject, char * szSourceFile, int32_t nSour
       }
     }
 
-    SMemGetBlockDataAndSize((uint8_t*)pObject, &nSourceLine, (int*)&szSourceFile, pBlock);
+    SMemGetBlockDataAndSize(pBlock, (uint8_t*)pObject, &nSourceLine, (int*)&szSourceFile);
     return nSourceLine;
 }
 
@@ -1278,7 +1278,7 @@ int32_t __stdcall SMemHeapSize(HSHEAP nHeapId, uint32_t dwFlags, void * pObject)
     }
 #endif
 
-    SMemGetBlockDataAndSize((uint8_t*)nBlockAddr, (int*)&nObject, (int*)&nHeapId, pBlock);
+    SMemGetBlockDataAndSize(pBlock, (uint8_t*)nBlockAddr, (int*)&nObject, (int*)&nHeapId);
     return nObject;
 }
 
@@ -1503,54 +1503,46 @@ static uint32_t * __stdcall SMEM_SatisfyAllocRequest(D2FogHeapDescStrc * pHeap, 
 }
 
 static uint32_t * __stdcall SMEM_SatisfyReAllocRequest(int * pnLockIndex, D2FogHeapDescStrc * pHeap, void * pOldObject, D2FogHeapBlockHdrStrc * pBlock, uint8_t byFlags, uint32_t nNewSize) {
-    void* pNewObject;
     int nHeaderOffset;
     uint32_t nOldSize;
-    SMemGetBlockDataAndSize((uint8_t*)pOldObject, (int*)&nOldSize, &nHeaderOffset, pBlock);
-    uint32_t nCopySize;
-    nCopySize = nOldSize;
+    SMemGetBlockDataAndSize(pBlock, (uint8_t*)pOldObject, (int*)&nOldSize, &nHeaderOffset);
+    void* pNewObject = nullptr;
     if (!(pBlock->byFlags & 4)) {
-      int32_t nInPlaceOk;
       if (nNewSize < nOldSize) {
         SMemShrinkBlock(pBlock, nOldSize, nNewSize, pHeap);
-      } else if (nNewSize <= nOldSize || (nInPlaceOk = SMemReallocInPlace(pBlock, nOldSize, nNewSize, pHeap) , !nInPlaceOk)) {
-        goto realloc_by_copy;
-      }
-
-      pNewObject = pOldObject;
-      if (pOldObject) {
-        goto fill_grown_tail;
+        pNewObject = pOldObject;
+      } else if (nNewSize > nOldSize && SMemReallocInPlace(pBlock, nOldSize, nNewSize, pHeap)) {
+        pNewObject = pOldObject;
       }
     }
 
-    realloc_by_copy:
-    if (!(byFlags & 0x10)) {
-      pNewObject = SMEM_SatisfyAllocRequest(pHeap, 0, nNewSize, pnLockIndex);
-      if (pNewObject && nCopySize && nNewSize) {
-        if (nCopySize >= nNewSize) {
-          nCopySize = nNewSize;
-        }
+    if (!pNewObject) {
+      if (byFlags & 0x10) {
+        return nullptr;
+      }
 
-        SMemCopy(pNewObject, pOldObject, nCopySize);
+      pNewObject = SMEM_SatisfyAllocRequest(pHeap, 0, nNewSize, pnLockIndex);
+      if (pNewObject && nOldSize && nNewSize) {
+        SMemCopy(pNewObject, pOldObject, nOldSize < nNewSize ? nOldSize : nNewSize);
       }
 
       SMEM_SatisfyFreeRequest(pOldObject, pHeap, pBlock);
-      nCopySize = nOldSize;
-      if (pNewObject) {
-        fill_grown_tail:
-        if (nNewSize > nCopySize) {
-          if (byFlags & 8) {
-            SMemZero((void*)((char*)pNewObject + nCopySize), nNewSize - nCopySize);
-            return (uint32_t*)pNewObject;
-          }
-          if (g_SMemDebugFillEnabled) {
-            SMemFill((void*)((char*)pNewObject + nCopySize), nNewSize - nCopySize, 0xee);
-          }
-        }
-        return (uint32_t*)pNewObject;
+      if (!pNewObject) {
+        return nullptr;
       }
     }
-    return nullptr;
+
+    if (nNewSize > nOldSize) {
+      if (byFlags & 8) {
+        SMemZero((char*)pNewObject + nOldSize, nNewSize - nOldSize);
+        return (uint32_t*)pNewObject;
+      }
+      if (g_SMemDebugFillEnabled) {
+        SMemFill((char*)pNewObject + nOldSize, nNewSize - nOldSize, 0xee);
+      }
+    }
+
+    return (uint32_t*)pNewObject;
 }
 
 void * __stdcall SMemAlloc(uint32_t nSize, char * szFile, uint32_t nLine, uint32_t nFlags) {

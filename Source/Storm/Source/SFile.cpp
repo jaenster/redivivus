@@ -5632,7 +5632,6 @@ BOOL __stdcall SFileDdaBegin(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, uint
 }
 
 // @sourcefile .\SOURCE\SFILE.CPP
-// @blizzard SFileOpenArchive (SFILE.CPP)
 int __stdcall SFileOpenArchive(char * szArchiveName, int * pUserData, uint32_t nFlags, D2ArchiveStrc * * ppArchive) {
     BOOL bIsCdrom;
     HANDLE hFile;
@@ -5678,11 +5677,12 @@ int __stdcall SFileOpenArchive(char * szArchiveName, int * pUserData, uint32_t n
       /* HANDLE hTemplateFile for CreateFileA */ /* DWORD dwFlagsAndAttributes for CreateFileA */ /* DWORD dwCreationDisposition for CreateFileA */ /* LPSECURITY_ATTRIBUTES lpSecurityAttributes for CreateFileA */ /* DWORD dwShareMode for CreateFileA */ /* DWORD dwDesiredAccess for CreateFileA */ /* LPCSTR lpFileName for CreateFileA */ hFile = CreateFileA(szFullPath, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0, (HANDLE)0x0);
       if (hFile != (HANDLE)-1) {
         pNewArchive = (D2ArchiveStrc*)SMem::SMemAlloc(sizeof(D2ArchiveStrc), sRTTI_ARCHIVEREC_AllocTag, -2, 8);
-        pArchive = 0;
         if (pNewArchive) {
           pNewArchive->pPrevLink = 0;
           pNewArchive->pNext = 0;
           pArchive = pNewArchive;
+        } else {
+          pArchive = 0;
         }
 
         SSTR::SStrCopy(pArchive->szArchivePath, szFullPath, 0x104);
@@ -5693,7 +5693,7 @@ int __stdcall SFileOpenArchive(char * szArchiveName, int * pUserData, uint32_t n
         if (bIsCdrom) {
           pArchive->nArchiveType = 3;
         } else {
-          pArchive->nArchiveType = nFlags >> 1 & 1;
+          pArchive->nArchiveType = (uint8_t)nFlags >> 1 & 1;
         }
 
         pArchive->nFlags = nFlags >> 2 & 1;
