@@ -1720,6 +1720,14 @@ static void __stdcall CreateStructure0xc(::SGAMEDATA * pGame, int nUID, uint32_t
     pTradeCopyInv->pUidPairList = pUidPair;
 }
 
+// Walks pUnit's trade copy item-pair list to its end without acting on any entry.
+static D2_FORCEINLINE void PLAYERTRADE_WalkUidPairs(D2UnitStrc * pUnit) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    if (pPlayerData && pPlayerData->pTradeCopyInventory) {
+      for (D2TradeItemUidPairStrc* pUidPair = pPlayerData->pTradeCopyInventory->pUidPairList; pUidPair; pUidPair = pUidPair->pNext) {}
+    }
+}
+
 static bool __stdcall SetUidOther(int * pnUIDOther, int32_t szText, D2UnitStrc * pUnit) {
     D2TradeItemUidPairStrc* pDVar2;
     D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
@@ -1764,7 +1772,6 @@ void __fastcall SERVER_TradeTransferItemToCursor(::SGAMEDATA * pGame, D2UnitStrc
       return;
     }
 
-    D2TradeItemUidPairStrc* pDVar1;
     if (!pItem) {
       nItemGUID = -1;
     } else {
@@ -1776,10 +1783,7 @@ void __fastcall SERVER_TradeTransferItemToCursor(::SGAMEDATA * pGame, D2UnitStrc
       uint32_t nTransferredItem;
       bHasInteract = ITEMS::ItemMode::SERVER_TakeItemToCursor(pGame, pOtherUnit, nInteractGUID, &nTransferredItem, 1, 1, nullptr, 1);
       if (bHasInteract) {
-        pDataSelf = D2Common::Units::GetPlayerData(pUnit);
-        if (pDataSelf && pDataSelf->pTradeCopyInventory) {
-          for (pDVar1 = pDataSelf->pTradeCopyInventory->pUidPairList; pDVar1; pDVar1 = pDVar1->pNext) {}
-        }
+        PLAYERTRADE_WalkUidPairs(pUnit);
       }
     }
 
@@ -2601,5 +2605,7 @@ void __fastcall PLRTRADE_ProcessTradeStateTick(::SGAMEDATA * pGame, D2UnitStrc *
 
     pUnit->eUnitFlagsEx &= -12582913;
 }
+
+static void * keep_005673a0 = (0 ? (PLAYERTRADE_WalkUidPairs(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::PLAYER::PlayerTrade

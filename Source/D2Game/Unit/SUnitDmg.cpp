@@ -107,6 +107,18 @@ static uint32_t __stdcall DAMAGE_RollElementalDamageWithBonus(eD2UnitStat eUnitS
     return DAMAGE_RollPhysicalDamageRange(nMinPctBonus, pUnit, nMinDamage, nMaxDamage, nRangePctBonus, nDamageAccum);
 }
 
+// Takes nDamage off pUnit's hitpoints; anything below one point (256) leaves it at zero.
+static D2_FORCEINLINE void DAMAGE_ApplyLifeDamage(D2UnitStrc * pUnit, int32_t nDamage) {
+    if (nDamage > 0) {
+      int32_t nHitpoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) - nDamage;
+      if (nHitpoints < 0x100) {
+        nHitpoints = 0;
+      }
+
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nHitpoints, 0);
+    }
+}
+
 // 1.14d mac: 0027e3e6
 static int32_t __stdcall DAMAGE_ApplyHealingToUnit(int32_t nHealAmount, D2UnitStrc * pUnit) {
     BOOL _bIsDead;
@@ -636,6 +648,18 @@ static void __stdcall DAMAGE_ApplyMonsterTypeBonusDamage(D2UnitStrc * pUnit, D2D
     }
 }
 
+// Lowers pTarget's armor class by pUnit's item_damagetargetac, never below zero.
+static D2_FORCEINLINE void DAMAGE_ApplyTargetArmorClassReduction(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+    int32_t nTargetAcReduction = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_damagetargetac, 0);
+    if (nTargetAcReduction) {
+      int32_t nArmorClass = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_armorclass, 0) + nTargetAcReduction;
+      if (nArmorClass < 0) {
+        nArmorClass = 0;
+      }
+      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTarget, UNITSTAT_armorclass, nArmorClass, 0);
+    }
+}
+
 // Server-side computation of a unit's full outgoing attack damage into pDmgStrc. Recalcs dual-wield/equipped weapon stats for weapon slot nParam, then accumulates: target-AC penetration and demon/undead/monster-type bonus vs monster targets; physical damage with crit/deadly-strike/critical-strike rolls (doubles phys, sets wResultFlags 0x2000); per-element (fire/light/cold/magic) rolls scaled by the bParam attack-rating-percent (0x80=100%); life/mana/stamina leech, poison (+length), cold/stun/burn lengths; and damage-conversion (nConvType) reallocating phys into an element. Dispatches the on-attack unit event and applies monster crit. bParam defaults to 0x80 if 0.
 // 1.14d mac: 0027bbd0
 void __fastcall DAMAGE_CalculateOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDmgStrc, int32_t bResetWeaponStats, uint8_t byScale) {
@@ -651,14 +675,7 @@ void __fastcall DAMAGE_CalculateOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc 
     eD2UnitType eTargetType = pTarget->eUnitType;
     pDmgStrc->dwHitFlags |= 0x20;
     if ((eAttackerType == UNIT_PLAYER || D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit) == 2) && eTargetType == UNIT_MONSTER) {
-      int32_t nTargetAcReduction = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_damagetargetac, 0);
-      if (nTargetAcReduction) {
-        int32_t nArmorClass = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_armorclass, 0) + nTargetAcReduction;
-        if (nArmorClass < 0) {
-          nArmorClass = 0;
-        }
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTarget, UNITSTAT_armorclass, nArmorClass, 0);
-      }
+      DAMAGE_ApplyTargetArmorClassReduction(pUnit, pTarget);
       if (D2Common::Monsters::MONSTERS::IsDemon(pTarget)) {
         int32_t nDemonDamagePct = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_demondamage_percent, 0);
         if (nDemonDamagePct > 0) {
@@ -1494,128 +1511,101 @@ static void __stdcall DAMAGE_ApplyLifeAndManaLeech(::SGAMEDATA * pGame, D2UnitSt
 // Core server-side damage-application routine. Validates the attacker can hit the victim (UNITS_CheckIfCanAttackTarget, town/killable rules) then optionally applies defensive reduction, dispatches hit/got-hit unit events, clamps physical damage to current HP, runs life/mana leech, healing, then subtracts total damage from the victim's hitpoints (clamping the sub-256 remainder to 0). Also applies drain (mana/stamina) and status effects: stun, cold, freeze, poison, burning. Sets wResultFlags death bit (2) when HP reaches 0, otherwise schedules HP-regen events for monsters and clears Assassin charge-up states; dispatches death events on kill. Mutates pDamage and victim stats in place.
 // 1.14d mac: 0027d0d5
 void __fastcall DAMAGE_ApplyDamageToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pVictim, int32_t bApplyDefenseReduction, D2DamageStrc * pDamage) {
-    bool bIsInTown;
-    D2RoomStrc* pRoom;
-    D2MonStatsTxt* pMonStats;
-    int32_t nNewHpCalc;
-    int nDamageOrHp;
-    uint32_t eEventType;
-    eD2UnitType eVictimType;
-    eD2UnitType eAttackerType; // was kept in the pVictim parameter slot
-    D2UnitStrc* pUnit_00;
-    pUnit_00 = pVictim;
-    uint32_t bCanAttack;
-    bCanAttack = SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pVictim);
-    if (!bCanAttack && !(pDamage->dwHitFlags & 0x1000U) || (pRoom = D2Common::Units::UNITS_GetRoom(pVictim) , !pRoom)) {
+    if (!SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pVictim) && !(pDamage->dwHitFlags & 0x1000U)) {
       pDamage->wResultFlags &= 0xfffc;
       return;
     }
-
-    pRoom = D2Common::Units::UNITS_GetRoom(pVictim);
-    BOOL bIsInTownOrKillable;
-    bIsInTownOrKillable = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (bIsInTownOrKillable && (!pUnit || pUnit->eUnitType != UNIT_MONSTER || (pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId) , !pMonStats || !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])))) {
-      pDamage->wResultFlags &= 0xfffd;
+    if (!D2Common::Units::UNITS_GetRoom(pVictim)) {
+      pDamage->wResultFlags &= 0xfffc;
       return;
     }
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pVictim))) {
+      if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
+        pDamage->wResultFlags &= 0xfffd;
+        return;
+      }
+
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId);
+      if (!pMonStatsTxt || !(pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+        pDamage->wResultFlags &= 0xfffd;
+        return;
+      }
+    }
+
+    eD2UnitType eAttackerType;
     if (!pUnit) {
       eAttackerType = UNIT_COUNT;
     } else {
       eAttackerType = pUnit->eUnitType;
     }
-    if (!pUnit_00) {
+
+    eD2UnitType eVictimType;
+    if (!pVictim) {
       eVictimType = UNIT_COUNT;
     } else {
-      eVictimType = pUnit_00->eUnitType;
-      if (eVictimType == UNIT_MONSTER) {
-        bIsInTownOrKillable = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pUnit_00->nClassId, killable);
-        if (!bIsInTownOrKillable) {
-          return;
-        }
+      eVictimType = pVictim->eUnitType;
+      if (eVictimType == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pVictim->nClassId, killable)) {
+        return;
       }
     }
 
-    bIsInTownOrKillable = SUnit::CheckForModeZeroDeath(pUnit_00);
-    if (bIsInTownOrKillable) {
+    if (SUnit::CheckForModeZeroDeath(pVictim)) {
       return;
     }
 
-    D2Common::Units::StoreLastAttacker(pUnit_00, pUnit);
+    D2Common::Units::StoreLastAttacker(pVictim, pUnit);
     if (bApplyDefenseReduction) {
-      DAMAGE_ApplyDefensiveReduction(pGame, pUnit, pUnit_00, pDamage);
+      DAMAGE_ApplyDefensiveReduction(pGame, pUnit, pVictim, pDamage);
     }
     if (!(pDamage->wResultFlags & 0x20U) && pDamage->wResultFlags & 1U) {
       if (bApplyDefenseReduction) {
-        if (!(pDamage->dwHitFlags & 0x20U)) {
-          goto clamp_and_apply_damage;
-        }
-        if (!(pDamage->dwHitFlags & 0x80)) {
-          SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 6, pUnit, pUnit_00, pDamage);
-        }
+        if (pDamage->dwHitFlags & 0x20U) {
+          if (!(pDamage->dwHitFlags & 0x80)) {
+            SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 6, pUnit, pVictim, pDamage);
+          }
 
-        eEventType = 2;
+          SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 2, pVictim, pUnit, pDamage);
+        }
       } else {
-        SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 5, pUnit, pUnit_00, pDamage);
-        eEventType = 1;
+        SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 5, pUnit, pVictim, pDamage);
+        SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 1, pVictim, pUnit, pDamage);
       }
-
-      SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, eEventType, pUnit_00, pUnit, pDamage);
     }
 
-    clamp_and_apply_damage:
-    nDamageOrHp = pDamage->dwPhysDamage;
-    int32_t nCurrentHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_hitpoints, 0);
-    if (nDamageOrHp >= nCurrentHp) {
-      nDamageOrHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_hitpoints, 0);
-    }
-
-    pDamage->dwPhysDamage = nDamageOrHp;
-    DAMAGE_ApplyLifeAndManaLeech(pGame, pUnit_00, pUnit, pDamage);
+    const int nPhysDamage = pDamage->dwPhysDamage;
+    pDamage->dwPhysDamage = nPhysDamage < D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hitpoints, 0) ? nPhysDamage : D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hitpoints, 0);
+    DAMAGE_ApplyLifeAndManaLeech(pGame, pVictim, pUnit, pDamage);
     if (eAttackerType == UNIT_MONSTER && pDamage->wResultFlags & 1) {
       Monsters::MONSTER_DispatchUModOnAttack(pGame, pUnit);
     }
 
-    DAMAGE_ApplyHealingToUnit(pDamage->dwAbsLife, pUnit_00);
-    nDamageOrHp = pDamage->dwDmgTotal;
-    if (nDamageOrHp > 0) {
-      int nPhysDamage;
-      nPhysDamage = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_hitpoints, 0);
-      nNewHpCalc = nPhysDamage - nDamageOrHp;
-      if (nNewHpCalc < 0x100) {
-        nNewHpCalc = 0;
-      }
-
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit_00, UNITSTAT_hitpoints, nNewHpCalc, 0);
-    }
-
-    DAMAGE_DrainManaFromUnit(pDamage->dwManaLeech, pUnit_00);
-    DAMAGE_DrainStaminaFromUnit(pDamage->dwStamLeech, pUnit_00);
-    DAMAGE_ApplyStun(pUnit, pDamage->dwStunLen, pUnit_00);
-    DAMAGE_ApplyCold(pUnit, pDamage->dwColdLength, pUnit_00);
-    DAMAGE_ApplyFreeze(pUnit, pDamage->dwFrzLength, pUnit_00);
-    DAMAGE_ApplyPoison(pUnit, pUnit_00, pDamage->dwPoisDamage, pDamage->dwPoisLength);
-    DAMAGE_ApplyBurning(pUnit, pUnit_00, pDamage->dwBurnDmg, pDamage->dwBurnLen);
-    int32_t nNewHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_hitpoints, 0);
-    if (nNewHp > 0) {
+    DAMAGE_ApplyHealingToUnit(pDamage->dwAbsLife, pVictim);
+    DAMAGE_ApplyLifeDamage(pVictim, pDamage->dwDmgTotal);
+    DAMAGE_DrainManaFromUnit(pDamage->dwManaLeech, pVictim);
+    DAMAGE_DrainStaminaFromUnit(pDamage->dwStamLeech, pVictim);
+    DAMAGE_ApplyStun(pUnit, pDamage->dwStunLen, pVictim);
+    DAMAGE_ApplyCold(pUnit, pDamage->dwColdLength, pVictim);
+    DAMAGE_ApplyFreeze(pUnit, pDamage->dwFrzLength, pVictim);
+    DAMAGE_ApplyPoison(pUnit, pVictim, pDamage->dwPoisDamage, pDamage->dwPoisLength);
+    DAMAGE_ApplyBurning(pUnit, pVictim, pDamage->dwBurnDmg, pDamage->dwBurnLen);
+    if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hitpoints, 0) > 0) {
       pDamage->wResultFlags &= 0xfffd;
       if (pDamage->dwDmgTotal && eVictimType == UNIT_MONSTER) {
-        nDamageOrHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit_00, UNITSTAT_hpregen, 0);
-        if (nDamageOrHp) {
-          GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit_00, UNITEVENTCALLBACK_STATREGEN, 0);
-          GAME::Event::SetEvent(pGame, pUnit_00, 3, pGame->dwGameFrame + 1, 0, 0);
+        if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hpregen, 0)) {
+          GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pVictim, UNITEVENTCALLBACK_STATREGEN, 0);
+          GAME::Event::SetEvent(pGame, pVictim, UNITEVENTCALLBACK_STATREGEN, pGame->dwGameFrame + 1, 0, 0);
         }
 
-        SKILLS::SkillAss::SKILLASS_ClearAllChargeUpStates(pUnit_00);
+        SKILLS::SkillAss::SKILLASS_ClearAllChargeUpStates(pVictim);
       }
     } else {
       pDamage->wResultFlags |= 2;
     }
-    if (!(!(pDamage->wResultFlags & 0x20U) && pDamage->wResultFlags & 2U)) {
-      return;
-    }
 
-    SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 10, pUnit_00, pUnit, pDamage);
-    SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 9, pUnit, pUnit_00, pDamage);
+    if (!(pDamage->wResultFlags & 0x20U) && pDamage->wResultFlags & 2U) {
+      SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 10, pVictim, pUnit, pDamage);
+      SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 9, pUnit, pVictim, pDamage);
+    }
 }
 
 // @sourcefile .\UNIT\SUnitDmg.cpp
@@ -1946,6 +1936,20 @@ static uint32_t DAMAGE_GetElementalDamageTypeFlags(uint32_t dwHitClass, D2Damage
     return uDmgTypeFlags | dwHitClass;
 }
 
+// Gives pDamage the attacker's base hit class when no hit class was set yet.
+static inline void DAMAGE_SetDefaultHitClass(D2UnitStrc * pUnit, D2DamageStrc * pDamage) {
+    if (!pDamage->nHitClassActiveSet && !(pDamage->dwHitClass & 0xfU)) {
+      pDamage->dwHitClass |= D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
+    }
+}
+
+// Adds the elemental damage type to pDamage's hit class when no hit class or elemental type was set yet.
+static inline void DAMAGE_SetElementalHitClass(D2DamageStrc * pDamage) {
+    if (!pDamage->nHitClassActiveSet && !(pDamage->dwHitClass & 0xf0U)) {
+      pDamage->dwHitClass = DAMAGE_GetElementalDamageTypeFlags(pDamage->dwHitClass, pDamage);
+    }
+}
+
 // Server-side post-hit reaction dispatcher: given the resolved D2DamageStrc result flags, drives the victim's response. Early-outs if the victim is in town (unless attacker is an inTown monster) or has STATE_uninterruptable (only setting death_delay if the hit was lethal). For players, maps result flags to dodge/avoid/evade/block/gethit/knockback: sets the corresponding state, plays the avoid/evade skill sound, and starts the matching player mode (PLRMODES_StartModeID/MoveToLocation), honoring faster-block-rate timing. For monsters, kills the victim on a lethal flag (SERVER_KillMonster), or dispatches Knockback/GetHit/Block/death-special transitions through the monster AI lifecycle (SetCurrentSkill + MONSTERAI_ExecuteLifecycleTransition) and flags HP-percent resync. __fastcall(pGame,pUnit attacker,pVictim,pDamage); no return value, all effects are side-effects on pVictim.
 void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUnit, D2UnitStrc * pVictim, D2DamageStrc * pDamage) {
     bool bIsInTown;
@@ -1991,10 +1995,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
       }
     }
     if (pDamage->wResultFlags & 1) {
-      if (!pDamage->nHitClassActiveSet && !(pDamage->dwHitClass & 0xf0U)) {
-        uMonFlag = DAMAGE_GetElementalDamageTypeFlags(pDamage->dwHitClass, pDamage);
-        pDamage->dwHitClass = uMonFlag;
-      }
+      DAMAGE_SetElementalHitClass(pDamage);
 
       pVictim->dwLastHitClass = pDamage->dwHitClass;
     }
@@ -2325,7 +2326,6 @@ void __fastcall DAMAGE_ProcessCombatQueueEntry(::SGAMEDATA * pGame, D2UnitStrc *
     D2DamageStrc sDamage = *pSrcDmgData;
     _bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pVictim, eEntryAttackerType == UNIT_MONSTER ? 0x3U : 0x1U);
     if (_bInMeleeRange) {
-      uint32_t nHitClass;
       if ((uint8_t)sDamage.wResultFlags & 1) {
         eEntryAttackerType = pUnit->eUnitType;
         if (eEntryAttackerType != UNIT_OBJECT) {
@@ -2348,10 +2348,7 @@ void __fastcall DAMAGE_ProcessCombatQueueEntry(::SGAMEDATA * pGame, D2UnitStrc *
         if (sDamage.nOverlay > 0) {
           D2Common::Units::SetOverlay(pVictim, sDamage.nOverlay, 0);
         }
-        if (!sDamage.nHitClassActiveSet && !(sDamage.dwHitClass & 0xfU)) {
-          nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
-          sDamage.dwHitClass |= nHitClass;
-        }
+        DAMAGE_SetDefaultHitClass(pUnit, &sDamage);
 
         DAMAGE_ReduceEquipmentDurability(pGame, pVictim, pUnit);
       }
@@ -3458,5 +3455,9 @@ uint16_t __fastcall DAMAGE_CalculateHitCheck(::SGAMEDATA * pGame, D2UnitStrc * p
 }
 
 static void * keep_0057b630 = (0 ? (DAMAGE_ApplyDemonBonus(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0, *(D2DamageStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0057a950 = (0 ? (DAMAGE_ApplyLifeDamage(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0057b7a0 = (0 ? (DAMAGE_ApplyTargetArmorClassReduction(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0057cea0 = (0 ? (DAMAGE_SetDefaultHitClass(*(D2UnitStrc * *)0, *(D2DamageStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0057cec0 = (0 ? (DAMAGE_SetElementalHitClass(*(D2DamageStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::SUnitDmg

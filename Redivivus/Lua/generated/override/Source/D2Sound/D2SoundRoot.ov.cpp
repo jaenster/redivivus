@@ -5,50 +5,50 @@
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
 #if defined(_WIN32)
-namespace D2Sound { constexpr auto d2lua_ov_12472 = &SOUND_DetectLegacySoundDrivers; }
+namespace D2Sound { constexpr auto d2lua_ov_12494 = &SOUND_DetectLegacySoundDrivers; }
 #endif
-namespace D2Sound { constexpr auto d2lua_ov_12473 = &SOUND_GetLanguageCode; }
-namespace D2Sound { constexpr auto d2lua_ov_12474 = &SOUND_GetDirectSoundDevice; }
-namespace D2Sound { constexpr auto d2lua_ov_12475 = &SOUND_GetPrimaryBufferModeFlag; }
-namespace D2Sound { constexpr auto d2lua_ov_12476 = &SOUND_GetSound3DFlag; }
-namespace D2Sound { constexpr auto d2lua_ov_12477 = &SOUND_GetSoundQualityFlag; }
+namespace D2Sound { constexpr auto d2lua_ov_12495 = &SOUND_GetLanguageCode; }
+namespace D2Sound { constexpr auto d2lua_ov_12496 = &SOUND_GetDirectSoundDevice; }
+namespace D2Sound { constexpr auto d2lua_ov_12497 = &SOUND_GetPrimaryBufferModeFlag; }
+namespace D2Sound { constexpr auto d2lua_ov_12498 = &SOUND_GetSound3DFlag; }
+namespace D2Sound { constexpr auto d2lua_ov_12499 = &SOUND_GetSoundQualityFlag; }
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-namespace D2Sound { constexpr auto d2lua_ov_12478 = &SOUND_GetEAXEnabledFlag; }
+namespace D2Sound { constexpr auto d2lua_ov_12500 = &SOUND_GetEAXEnabledFlag; }
 #endif
-namespace D2Sound { constexpr auto d2lua_ov_12479 = &SOUND_GetHardwareAccelerationFlag; }
-namespace D2Sound { constexpr auto d2lua_ov_12480 = &SOUND_ToggleEAXEnvironmentPreset; }
-namespace D2Sound { constexpr auto d2lua_ov_12481 = &SOUND_GetDirectSoundErrorString; }
+namespace D2Sound { constexpr auto d2lua_ov_12501 = &SOUND_GetHardwareAccelerationFlag; }
+namespace D2Sound { constexpr auto d2lua_ov_12502 = &SOUND_ToggleEAXEnvironmentPreset; }
+namespace D2Sound { constexpr auto d2lua_ov_12503 = &SOUND_GetDirectSoundErrorString; }
 
 #if defined(_WIN32)
-D2LUA_OV_CHECK("D2Sound.SOUND_DetectLegacySoundDrivers", ::D2Sound::d2lua_ov_12472, "nnppn");
+D2LUA_OV_CHECK("D2Sound.SOUND_DetectLegacySoundDrivers", ::D2Sound::d2lua_ov_12494, "nnppn");
 #endif
-D2LUA_OV_CHECK("D2Sound.SOUND_GetLanguageCode", ::D2Sound::d2lua_ov_12473, "n");
-D2LUA_OV_CHECK("D2Sound.SOUND_GetDirectSoundDevice", ::D2Sound::d2lua_ov_12474, "p");
-D2LUA_OV_CHECK("D2Sound.SOUND_GetPrimaryBufferModeFlag", ::D2Sound::d2lua_ov_12475, "n");
-D2LUA_OV_CHECK("D2Sound.SOUND_GetSound3DFlag", ::D2Sound::d2lua_ov_12476, "n");
-D2LUA_OV_CHECK("D2Sound.SOUND_GetSoundQualityFlag", ::D2Sound::d2lua_ov_12477, "n");
+D2LUA_OV_CHECK("D2Sound.SOUND_GetLanguageCode", ::D2Sound::d2lua_ov_12495, "n");
+D2LUA_OV_CHECK("D2Sound.SOUND_GetDirectSoundDevice", ::D2Sound::d2lua_ov_12496, "p");
+D2LUA_OV_CHECK("D2Sound.SOUND_GetPrimaryBufferModeFlag", ::D2Sound::d2lua_ov_12497, "n");
+D2LUA_OV_CHECK("D2Sound.SOUND_GetSound3DFlag", ::D2Sound::d2lua_ov_12498, "n");
+D2LUA_OV_CHECK("D2Sound.SOUND_GetSoundQualityFlag", ::D2Sound::d2lua_ov_12499, "n");
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-D2LUA_OV_CHECK("D2Sound.SOUND_GetEAXEnabledFlag", ::D2Sound::d2lua_ov_12478, "n");
+D2LUA_OV_CHECK("D2Sound.SOUND_GetEAXEnabledFlag", ::D2Sound::d2lua_ov_12500, "n");
 #endif
-D2LUA_OV_CHECK("D2Sound.SOUND_GetHardwareAccelerationFlag", ::D2Sound::d2lua_ov_12479, "n");
-D2LUA_OV_CHECK("D2Sound.SOUND_ToggleEAXEnvironmentPreset", ::D2Sound::d2lua_ov_12480, "nn");
-D2LUA_OV_CHECK("D2Sound.SOUND_GetDirectSoundErrorString", ::D2Sound::d2lua_ov_12481, "pn");
+D2LUA_OV_CHECK("D2Sound.SOUND_GetHardwareAccelerationFlag", ::D2Sound::d2lua_ov_12501, "n");
+D2LUA_OV_CHECK("D2Sound.SOUND_ToggleEAXEnvironmentPreset", ::D2Sound::d2lua_ov_12502, "nn");
+D2LUA_OV_CHECK("D2Sound.SOUND_GetDirectSoundErrorString", ::D2Sound::d2lua_ov_12503, "pn");
 
 static const D2LuaOvEntry s_aEntries[] = {
 #if defined(_WIN32)
-    D2LUA_OV(12472, "D2Sound.SOUND_DetectLegacySoundDrivers", ::D2Sound::d2lua_ov_12472, 4, "nnppn", "char|char"),
+    D2LUA_OV(12494, "D2Sound.SOUND_DetectLegacySoundDrivers", ::D2Sound::d2lua_ov_12494, 4, "nnppn", "char|char"),
 #endif
-    D2LUA_OV(12473, "D2Sound.SOUND_GetLanguageCode", ::D2Sound::d2lua_ov_12473, 4, "n", ""),
-    D2LUA_OV(12474, "D2Sound.SOUND_GetDirectSoundDevice", ::D2Sound::d2lua_ov_12474, 4, "p", "IDirectSound"),
-    D2LUA_OV(12475, "D2Sound.SOUND_GetPrimaryBufferModeFlag", ::D2Sound::d2lua_ov_12475, 4, "n", ""),
-    D2LUA_OV(12476, "D2Sound.SOUND_GetSound3DFlag", ::D2Sound::d2lua_ov_12476, 4, "n", ""),
-    D2LUA_OV(12477, "D2Sound.SOUND_GetSoundQualityFlag", ::D2Sound::d2lua_ov_12477, 4, "n", ""),
+    D2LUA_OV(12495, "D2Sound.SOUND_GetLanguageCode", ::D2Sound::d2lua_ov_12495, 4, "n", ""),
+    D2LUA_OV(12496, "D2Sound.SOUND_GetDirectSoundDevice", ::D2Sound::d2lua_ov_12496, 4, "p", "IDirectSound"),
+    D2LUA_OV(12497, "D2Sound.SOUND_GetPrimaryBufferModeFlag", ::D2Sound::d2lua_ov_12497, 4, "n", ""),
+    D2LUA_OV(12498, "D2Sound.SOUND_GetSound3DFlag", ::D2Sound::d2lua_ov_12498, 4, "n", ""),
+    D2LUA_OV(12499, "D2Sound.SOUND_GetSoundQualityFlag", ::D2Sound::d2lua_ov_12499, 4, "n", ""),
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-    D2LUA_OV(12478, "D2Sound.SOUND_GetEAXEnabledFlag", ::D2Sound::d2lua_ov_12478, 4, "n", ""),
+    D2LUA_OV(12500, "D2Sound.SOUND_GetEAXEnabledFlag", ::D2Sound::d2lua_ov_12500, 4, "n", ""),
 #endif
-    D2LUA_OV(12479, "D2Sound.SOUND_GetHardwareAccelerationFlag", ::D2Sound::d2lua_ov_12479, 4, "n", ""),
-    D2LUA_OV(12480, "D2Sound.SOUND_ToggleEAXEnvironmentPreset", ::D2Sound::d2lua_ov_12480, 4, "nn", ""),
-    D2LUA_OV(12481, "D2Sound.SOUND_GetDirectSoundErrorString", ::D2Sound::d2lua_ov_12481, 4, "pn", "char"),
+    D2LUA_OV(12501, "D2Sound.SOUND_GetHardwareAccelerationFlag", ::D2Sound::d2lua_ov_12501, 4, "n", ""),
+    D2LUA_OV(12502, "D2Sound.SOUND_ToggleEAXEnvironmentPreset", ::D2Sound::d2lua_ov_12502, 4, "nn", ""),
+    D2LUA_OV(12503, "D2Sound.SOUND_GetDirectSoundErrorString", ::D2Sound::d2lua_ov_12503, 4, "pn", "char"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Sound_D2SoundRoot = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -25,35 +25,36 @@ namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9193 = &PLRMODES
 namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9194 = &PLRMODES_CreateDeadBody; }
 namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9195 = &PLRMODES_IsCorpseOwnedByPlayer; }
 namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9196 = &PLRMODES_PickupCorpse; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9197 = &PLRMODES_HandlePlayerDeath; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9198 = &PLRMODES_StartModeWithTarget; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9199 = &PLRMODES_ModeCallback_GetHitCast; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9200 = &PLRMODES_ChangeAnimModeAndResetSkill; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9201 = &PLRMODES_StartCastAtPosition; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9202 = &PLRMODES_StartCastAtEntity; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9203 = &PLRMODES_ReequipWeaponAfterThrow; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9204 = &PLRMODES_HandleDepletedAmmoOrThrowable; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9205 = &PLRMODES_CheckSwapWeaponSkill; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9206 = &PLRMODES_RestoreSwappedSkill; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9207 = &PLRMODES_CheckWeaponQuantityAndDurability; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9208 = &PLRMODES_BreakZeroDurabilityWeapons; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9209 = &PLRMODES_ModeCallback_AttackSkill; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9210 = &PLRMODES_RecoverStamina; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9211 = &PLRMODES_GetHpPercent128; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9212 = &PLRMODES_RegenHp; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9213 = &PLRMODES_RegenMana; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9214 = &PLRMODES_RemoveExpiredStatLists; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9215 = &PLRMODES_PeriodicStatRegen; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9216 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, D2ClientStrc *, BOOL)>(&PacketUpdateForClient); }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9217 = &PLRMODES_MoveToLocation; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9218 = &PLRMODES_StartModeID; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9219 = &HoverTextEvent; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9220 = &PLRMODES_BroadcastAllyAndPartyInfo; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9221 = &PLRMODES_ModeCallback_WalkRunBlock; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9222 = &PLRMODES_Death; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9223 = &PLRMODES_OnModeComplete; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9224 = &PLRMODES_ProcessPlayerMode; }
-namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9225 = &PLAYEREVENT_DefaultCallback; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9197 = &PLRMODES_IsPvpKill; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9198 = &PLRMODES_HandlePlayerDeath; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9199 = &PLRMODES_StartModeWithTarget; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9200 = &PLRMODES_ModeCallback_GetHitCast; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9201 = &PLRMODES_ChangeAnimModeAndResetSkill; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9202 = &PLRMODES_StartCastAtPosition; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9203 = &PLRMODES_StartCastAtEntity; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9204 = &PLRMODES_ReequipWeaponAfterThrow; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9205 = &PLRMODES_HandleDepletedAmmoOrThrowable; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9206 = &PLRMODES_CheckSwapWeaponSkill; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9207 = &PLRMODES_RestoreSwappedSkill; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9208 = &PLRMODES_CheckWeaponQuantityAndDurability; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9209 = &PLRMODES_BreakZeroDurabilityWeapons; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9210 = &PLRMODES_ModeCallback_AttackSkill; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9211 = &PLRMODES_RecoverStamina; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9212 = &PLRMODES_GetHpPercent128; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9213 = &PLRMODES_RegenHp; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9214 = &PLRMODES_RegenMana; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9215 = &PLRMODES_RemoveExpiredStatLists; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9216 = &PLRMODES_PeriodicStatRegen; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9217 = static_cast<void (__fastcall *)(::SGAMEDATA *, D2UnitStrc *, D2ClientStrc *, BOOL)>(&PacketUpdateForClient); }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9218 = &PLRMODES_MoveToLocation; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9219 = &PLRMODES_StartModeID; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9220 = &HoverTextEvent; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9221 = &PLRMODES_BroadcastAllyAndPartyInfo; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9222 = &PLRMODES_ModeCallback_WalkRunBlock; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9223 = &PLRMODES_Death; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9224 = &PLRMODES_OnModeComplete; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9225 = &PLRMODES_ProcessPlayerMode; }
+namespace D2Game::PLAYER::PlayerModes { constexpr auto d2lua_ov_9226 = &PLAYEREVENT_DefaultCallback; }
 
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ModeCallback_DeathDead_Unref_0053b210", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9176, "npwnn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_HasAnimEventLastOrComing5Frames", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9177, "npw");
@@ -76,35 +77,35 @@ D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_CleanupInvalidCorpses", ::D2G
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_CreateDeadBody", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9194, "wpwnnp");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_IsCorpseOwnedByPlayer", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9195, "npww");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_PickupCorpse", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9196, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_HandlePlayerDeath", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9197, "vpwnnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_StartModeWithTarget", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9198, "vpwnnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ModeCallback_GetHitCast", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9199, "npwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ChangeAnimModeAndResetSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9200, "vpwnnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_StartCastAtPosition", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9201, "vpwnnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_StartCastAtEntity", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9202, "vpwnw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ReequipWeaponAfterThrow", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9203, "vpnw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_HandleDepletedAmmoOrThrowable", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9204, "vpww");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_CheckSwapWeaponSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9205, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_RestoreSwappedSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9206, "vwp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_CheckWeaponQuantityAndDurability", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9207, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_BreakZeroDurabilityWeapons", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9208, "vpw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ModeCallback_AttackSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9209, "npwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_RecoverStamina", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9210, "vw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_GetHpPercent128", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9211, "nw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_RegenHp", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9212, "nw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_RegenMana", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9213, "vw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_RemoveExpiredStatLists", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9214, "vpwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_PeriodicStatRegen", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9215, "vpwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PacketUpdateForClient", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9216, "vpwpn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_MoveToLocation", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9217, "vpwpnnnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_StartModeID", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9218, "vpwpnnnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.HoverTextEvent", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9219, "vpwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_BroadcastAllyAndPartyInfo", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9220, "vpwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ModeCallback_WalkRunBlock", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9221, "npwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_Death", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9222, "vpwnw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_OnModeComplete", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9223, "vpwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ProcessPlayerMode", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9224, "vpwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLAYEREVENT_DefaultCallback", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9225, "vpwnnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_HandlePlayerDeath", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9198, "vpwnnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_StartModeWithTarget", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9199, "vpwnnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ModeCallback_GetHitCast", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9200, "npwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ChangeAnimModeAndResetSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9201, "vpwnnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_StartCastAtPosition", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9202, "vpwnnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_StartCastAtEntity", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9203, "vpwnw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ReequipWeaponAfterThrow", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9204, "vpnw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_HandleDepletedAmmoOrThrowable", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9205, "vpww");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_CheckSwapWeaponSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9206, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_RestoreSwappedSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9207, "vwp");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_CheckWeaponQuantityAndDurability", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9208, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_BreakZeroDurabilityWeapons", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9209, "vpw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ModeCallback_AttackSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9210, "npwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_RecoverStamina", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9211, "vw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_GetHpPercent128", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9212, "nw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_RegenHp", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9213, "nw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_RegenMana", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9214, "vw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_RemoveExpiredStatLists", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9215, "vpwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_PeriodicStatRegen", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9216, "vpwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PacketUpdateForClient", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9217, "vpwpn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_MoveToLocation", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9218, "vpwpnnnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_StartModeID", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9219, "vpwpnnnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.HoverTextEvent", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9220, "vpwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_BroadcastAllyAndPartyInfo", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9221, "vpwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ModeCallback_WalkRunBlock", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9222, "npwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_Death", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9223, "vpwnw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_OnModeComplete", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9224, "vpwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ProcessPlayerMode", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9225, "vpwnn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLAYEREVENT_DefaultCallback", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9226, "vpwnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9176, "D2Game.PLAYER.PlayerModes.PLRMODES_ModeCallback_DeathDead_Unref_0053b210", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9176, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
@@ -128,35 +129,36 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(9194, "D2Game.PLAYER.PlayerModes.PLRMODES_CreateDeadBody", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9194, 2, "wpwnnp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2RoomStrc"),
     D2LUA_OV(9195, "D2Game.PLAYER.PlayerModes.PLRMODES_IsCorpseOwnedByPlayer", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9195, 2, "npww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(9196, "D2Game.PLAYER.PlayerModes.PLRMODES_PickupCorpse", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9196, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9197, "D2Game.PLAYER.PlayerModes.PLRMODES_HandlePlayerDeath", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9197, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9198, "D2Game.PLAYER.PlayerModes.PLRMODES_StartModeWithTarget", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9198, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9199, "D2Game.PLAYER.PlayerModes.PLRMODES_ModeCallback_GetHitCast", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9199, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9200, "D2Game.PLAYER.PlayerModes.PLRMODES_ChangeAnimModeAndResetSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9200, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9201, "D2Game.PLAYER.PlayerModes.PLRMODES_StartCastAtPosition", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9201, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9202, "D2Game.PLAYER.PlayerModes.PLRMODES_StartCastAtEntity", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9202, 2, "vpwnw", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9203, "D2Game.PLAYER.PlayerModes.PLRMODES_ReequipWeaponAfterThrow", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9203, 2, "vpnw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9204, "D2Game.PLAYER.PlayerModes.PLRMODES_HandleDepletedAmmoOrThrowable", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9204, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9205, "D2Game.PLAYER.PlayerModes.PLRMODES_CheckSwapWeaponSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9205, 2, "vpw", "eD2Skills|D2UnitStrc"),
-    D2LUA_OV(9206, "D2Game.PLAYER.PlayerModes.PLRMODES_RestoreSwappedSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9206, 2, "vwp", "D2UnitStrc|eD2Skills"),
-    D2LUA_OV(9207, "D2Game.PLAYER.PlayerModes.PLRMODES_CheckWeaponQuantityAndDurability", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9207, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9208, "D2Game.PLAYER.PlayerModes.PLRMODES_BreakZeroDurabilityWeapons", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9208, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9209, "D2Game.PLAYER.PlayerModes.PLRMODES_ModeCallback_AttackSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9209, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9210, "D2Game.PLAYER.PlayerModes.PLRMODES_RecoverStamina", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9210, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(9211, "D2Game.PLAYER.PlayerModes.PLRMODES_GetHpPercent128", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9211, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(9212, "D2Game.PLAYER.PlayerModes.PLRMODES_RegenHp", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9212, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(9213, "D2Game.PLAYER.PlayerModes.PLRMODES_RegenMana", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9213, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(9214, "D2Game.PLAYER.PlayerModes.PLRMODES_RemoveExpiredStatLists", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9214, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9215, "D2Game.PLAYER.PlayerModes.PLRMODES_PeriodicStatRegen", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9215, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9216, "D2Game.PLAYER.PlayerModes.PacketUpdateForClient", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9216, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
-    D2LUA_OV(9217, "D2Game.PLAYER.PlayerModes.PLRMODES_MoveToLocation", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9217, 2, "vpwpnnnn", "SGAMEDATA|D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(9218, "D2Game.PLAYER.PlayerModes.PLRMODES_StartModeID", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9218, 2, "vpwpnnnn", "SGAMEDATA|D2UnitStrc|D2SkillStrc"),
-    D2LUA_OV(9219, "D2Game.PLAYER.PlayerModes.HoverTextEvent", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9219, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9220, "D2Game.PLAYER.PlayerModes.PLRMODES_BroadcastAllyAndPartyInfo", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9220, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9221, "D2Game.PLAYER.PlayerModes.PLRMODES_ModeCallback_WalkRunBlock", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9221, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9222, "D2Game.PLAYER.PlayerModes.PLRMODES_Death", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9222, 2, "vpwnw", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(9223, "D2Game.PLAYER.PlayerModes.PLRMODES_OnModeComplete", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9223, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9224, "D2Game.PLAYER.PlayerModes.PLRMODES_ProcessPlayerMode", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9224, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(9225, "D2Game.PLAYER.PlayerModes.PLAYEREVENT_DefaultCallback", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9225, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV_REFUSED(9197, "D2Game.PLAYER.PlayerModes.PLRMODES_IsPvpKill", D2LuaOv::EntryOfBytes(&::D2Game::PLAYER::PlayerModes::d2lua_ov_9197, sizeof(::D2Game::PLAYER::PlayerModes::d2lua_ov_9197), std::is_member_function_pointer<decltype(::D2Game::PLAYER::PlayerModes::d2lua_ov_9197)>::value), 2, "nww", 3),
+    D2LUA_OV(9198, "D2Game.PLAYER.PlayerModes.PLRMODES_HandlePlayerDeath", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9198, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9199, "D2Game.PLAYER.PlayerModes.PLRMODES_StartModeWithTarget", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9199, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9200, "D2Game.PLAYER.PlayerModes.PLRMODES_ModeCallback_GetHitCast", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9200, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9201, "D2Game.PLAYER.PlayerModes.PLRMODES_ChangeAnimModeAndResetSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9201, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9202, "D2Game.PLAYER.PlayerModes.PLRMODES_StartCastAtPosition", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9202, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9203, "D2Game.PLAYER.PlayerModes.PLRMODES_StartCastAtEntity", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9203, 2, "vpwnw", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9204, "D2Game.PLAYER.PlayerModes.PLRMODES_ReequipWeaponAfterThrow", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9204, 2, "vpnw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9205, "D2Game.PLAYER.PlayerModes.PLRMODES_HandleDepletedAmmoOrThrowable", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9205, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9206, "D2Game.PLAYER.PlayerModes.PLRMODES_CheckSwapWeaponSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9206, 2, "vpw", "eD2Skills|D2UnitStrc"),
+    D2LUA_OV(9207, "D2Game.PLAYER.PlayerModes.PLRMODES_RestoreSwappedSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9207, 2, "vwp", "D2UnitStrc|eD2Skills"),
+    D2LUA_OV(9208, "D2Game.PLAYER.PlayerModes.PLRMODES_CheckWeaponQuantityAndDurability", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9208, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9209, "D2Game.PLAYER.PlayerModes.PLRMODES_BreakZeroDurabilityWeapons", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9209, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9210, "D2Game.PLAYER.PlayerModes.PLRMODES_ModeCallback_AttackSkill", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9210, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9211, "D2Game.PLAYER.PlayerModes.PLRMODES_RecoverStamina", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9211, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(9212, "D2Game.PLAYER.PlayerModes.PLRMODES_GetHpPercent128", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9212, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(9213, "D2Game.PLAYER.PlayerModes.PLRMODES_RegenHp", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9213, 2, "nw", "D2UnitStrc"),
+    D2LUA_OV(9214, "D2Game.PLAYER.PlayerModes.PLRMODES_RegenMana", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9214, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(9215, "D2Game.PLAYER.PlayerModes.PLRMODES_RemoveExpiredStatLists", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9215, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9216, "D2Game.PLAYER.PlayerModes.PLRMODES_PeriodicStatRegen", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9216, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9217, "D2Game.PLAYER.PlayerModes.PacketUpdateForClient", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9217, 2, "vpwpn", "SGAMEDATA|D2UnitStrc|D2ClientStrc"),
+    D2LUA_OV(9218, "D2Game.PLAYER.PlayerModes.PLRMODES_MoveToLocation", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9218, 2, "vpwpnnnn", "SGAMEDATA|D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(9219, "D2Game.PLAYER.PlayerModes.PLRMODES_StartModeID", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9219, 2, "vpwpnnnn", "SGAMEDATA|D2UnitStrc|D2SkillStrc"),
+    D2LUA_OV(9220, "D2Game.PLAYER.PlayerModes.HoverTextEvent", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9220, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9221, "D2Game.PLAYER.PlayerModes.PLRMODES_BroadcastAllyAndPartyInfo", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9221, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9222, "D2Game.PLAYER.PlayerModes.PLRMODES_ModeCallback_WalkRunBlock", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9222, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9223, "D2Game.PLAYER.PlayerModes.PLRMODES_Death", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9223, 2, "vpwnw", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(9224, "D2Game.PLAYER.PlayerModes.PLRMODES_OnModeComplete", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9224, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9225, "D2Game.PLAYER.PlayerModes.PLRMODES_ProcessPlayerMode", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9225, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(9226, "D2Game.PLAYER.PlayerModes.PLAYEREVENT_DefaultCallback", ::D2Game::PLAYER::PlayerModes::d2lua_ov_9226, 2, "vpwnnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Player_PlayerModes = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

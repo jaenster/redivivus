@@ -4,45 +4,45 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10079 = &Objects_InitFn52_NatalyaStart; }
-namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10080 = &Q23_NotifyGuardianStateToPlayers; }
-namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10081 = &Q24_HandleKhalimsWillCompletion; }
-namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10082 = &Q24_SetupDarkWandererMapAi; }
-namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10083 = &Q24_StatusFilter; }
-namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10084 = &Q24_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10085 = &Q24_GetDarkWandererSpawnCoords; }
-namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10086 = &Objects_InitFn43_DarkWanderer; }
-namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10087 = &Q24_Callback13_PlayerStartedGame; }
-namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10088 = &Q24_InitData; }
-namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10089 = &Q24_TimerCallback_SpawnPortals; }
-namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10090 = &Q24_StartDarkWandererPortalTimer; }
+namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10086 = &Objects_InitFn52_NatalyaStart; }
+namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10087 = &Q23_NotifyGuardianStateToPlayers; }
+namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10088 = &Q24_HandleKhalimsWillCompletion; }
+namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10089 = &Q24_SetupDarkWandererMapAi; }
+namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10090 = &Q24_StatusFilter; }
+namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10091 = &Q24_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10092 = &Q24_GetDarkWandererSpawnCoords; }
+namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10093 = &Objects_InitFn43_DarkWanderer; }
+namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10094 = &Q24_Callback13_PlayerStartedGame; }
+namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10095 = &Q24_InitData; }
+namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10096 = &Q24_TimerCallback_SpawnPortals; }
+namespace D2Game::Quests::QUESTS::A3Q7 { constexpr auto d2lua_ov_10097 = &Q24_StartDarkWandererPortalTimer; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Objects_InitFn52_NatalyaStart", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10079, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q23_NotifyGuardianStateToPlayers", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10080, "vpn");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_HandleKhalimsWillCompletion", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10081, "vpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_SetupDarkWandererMapAi", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10082, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_StatusFilter", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10083, "bpwppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10084, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_GetDarkWandererSpawnCoords", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10085, "npwp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Objects_InitFn43_DarkWanderer", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10086, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10087, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_InitData", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10088, "vp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_TimerCallback_SpawnPortals", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10089, "npp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_StartDarkWandererPortalTimer", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10090, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Objects_InitFn52_NatalyaStart", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10086, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q23_NotifyGuardianStateToPlayers", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10087, "vpn");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_HandleKhalimsWillCompletion", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10088, "vpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_SetupDarkWandererMapAi", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10089, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_StatusFilter", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10090, "bpwppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10091, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_GetDarkWandererSpawnCoords", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10092, "npwp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Objects_InitFn43_DarkWanderer", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10093, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10094, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_InitData", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10095, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_TimerCallback_SpawnPortals", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10096, "npp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A3Q7.Q24_StartDarkWandererPortalTimer", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10097, "vpw");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10079, "D2Game.Quests.QUESTS.A3Q7.Objects_InitFn52_NatalyaStart", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10079, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10080, "D2Game.Quests.QUESTS.A3Q7.Q23_NotifyGuardianStateToPlayers", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10080, 2, "vpn", "SGAMEDATA"),
-    D2LUA_OV(10081, "D2Game.Quests.QUESTS.A3Q7.Q24_HandleKhalimsWillCompletion", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10081, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10082, "D2Game.Quests.QUESTS.A3Q7.Q24_SetupDarkWandererMapAi", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10082, 2, "vpp", "void|D2MapAIStrc"),
-    D2LUA_OV(10083, "D2Game.Quests.QUESTS.A3Q7.Q24_StatusFilter", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10083, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
-    D2LUA_OV(10084, "D2Game.Quests.QUESTS.A3Q7.Q24_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10084, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10085, "D2Game.Quests.QUESTS.A3Q7.Q24_GetDarkWandererSpawnCoords", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10085, 2, "npwp", "SGAMEDATA|D2UnitStrc|int"),
-    D2LUA_OV(10086, "D2Game.Quests.QUESTS.A3Q7.Objects_InitFn43_DarkWanderer", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10086, 2, "vp", "D2ObjectInitFnArg"),
-    D2LUA_OV(10087, "D2Game.Quests.QUESTS.A3Q7.Q24_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10087, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10088, "D2Game.Quests.QUESTS.A3Q7.Q24_InitData", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10088, 2, "vp", "D2QuestDataStrc"),
-    D2LUA_OV(10089, "D2Game.Quests.QUESTS.A3Q7.Q24_TimerCallback_SpawnPortals", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10089, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
-    D2LUA_OV(10090, "D2Game.Quests.QUESTS.A3Q7.Q24_StartDarkWandererPortalTimer", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10090, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10086, "D2Game.Quests.QUESTS.A3Q7.Objects_InitFn52_NatalyaStart", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10086, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10087, "D2Game.Quests.QUESTS.A3Q7.Q23_NotifyGuardianStateToPlayers", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10087, 2, "vpn", "SGAMEDATA"),
+    D2LUA_OV(10088, "D2Game.Quests.QUESTS.A3Q7.Q24_HandleKhalimsWillCompletion", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10088, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10089, "D2Game.Quests.QUESTS.A3Q7.Q24_SetupDarkWandererMapAi", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10089, 2, "vpp", "void|D2MapAIStrc"),
+    D2LUA_OV(10090, "D2Game.Quests.QUESTS.A3Q7.Q24_StatusFilter", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10090, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
+    D2LUA_OV(10091, "D2Game.Quests.QUESTS.A3Q7.Q24_ActiveFilter", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10091, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10092, "D2Game.Quests.QUESTS.A3Q7.Q24_GetDarkWandererSpawnCoords", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10092, 2, "npwp", "SGAMEDATA|D2UnitStrc|int"),
+    D2LUA_OV(10093, "D2Game.Quests.QUESTS.A3Q7.Objects_InitFn43_DarkWanderer", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10093, 2, "vp", "D2ObjectInitFnArg"),
+    D2LUA_OV(10094, "D2Game.Quests.QUESTS.A3Q7.Q24_Callback13_PlayerStartedGame", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10094, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10095, "D2Game.Quests.QUESTS.A3Q7.Q24_InitData", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10095, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10096, "D2Game.Quests.QUESTS.A3Q7.Q24_TimerCallback_SpawnPortals", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10096, 2, "npp", "SGAMEDATA|D2QuestDataStrc"),
+    D2LUA_OV(10097, "D2Game.Quests.QUESTS.A3Q7.Q24_StartDarkWandererPortalTimer", ::D2Game::Quests::QUESTS::A3Q7::d2lua_ov_10097, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_A3Q7 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

@@ -464,6 +464,11 @@ BOOL __fastcall Skills_SrvDoFunc_065_Prayer(::SGAMEDATA * pGame, D2UnitStrc * pU
     return 1;
 }
 
+// Whether pUnit stands outside town, where an aura's offensive part may act.
+static inline BOOL SKILLPAL_IsUnitOutsideTown(D2UnitStrc * pUnit) {
+    return !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit));
+}
+
 // Applies Fist of the Heavens lightning-bolt damage to pUnit. Reads pre-computed damage params from pContext: copies all D2DamageStrc fields, calls SKILLPAL_ApplyAuraStateToTarget if aura flag set, then applies and calculates hit via DAMAGE_ApplyDamageToUnit + SERVER_GetHitCalculation. Returns 1 always.
 // 1.14d mac: 0027383b
 uint32_t __fastcall SKILLPAL_AuraCallback_OffensiveAura(D2SkillCallbackContextStrc * pContext, D2UnitStrc * pUnit) {
@@ -701,6 +706,11 @@ BOOL __fastcall SKILPAL_SrvStFn31_Charge(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return 1;
 }
 
+// The next unit after nAfterGUID within three subtiles of the charging unit that the charge can hit.
+static inline D2UnitStrc * SKILLPAL_FindChargeTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nAfterGUID) {
+    return SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, 3, 3, nAfterGUID, nullptr);
+}
+
 // 1.14d mac: 00273d83
 int32_t __fastcall SKILLPAL_GetAttackFrameIndex(D2UnitStrc * pUnit) {
     int nFrameIdx;
@@ -758,7 +768,7 @@ BOOL __fastcall Skills_SrvDoFunc_067_Charge(::SGAMEDATA * pGame, D2UnitStrc * pU
       if (dwSkillFlags & 2) {
         D2Common::Skills::SKILL_SetFlags(pSkill, 0);
         UNIT::SUnitMsg::UnitQueuePacket0xA5(pUnit, eSkill);
-        pHitTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, 3, 3, nTargetGUID, nullptr);
+        pHitTarget = SKILLPAL_FindChargeTarget(pGame, pUnit, nTargetGUID);
         if (pHitTarget && D2Common::Units::IsInMeleeRange(pUnit, pHitTarget, 0)) {
           D2Common::Skills::SKILL_SetParam1(pSkill, GetTypeInline(pHitTarget));
           D2Common::Skills::SKILL_SetParam2(pSkill, GetGUIDInline(pHitTarget));
@@ -791,7 +801,7 @@ BOOL __fastcall Skills_SrvDoFunc_067_Charge(::SGAMEDATA * pGame, D2UnitStrc * pU
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
     if (!pHitTarget) {
-      pHitTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, 3, 3, -1, nullptr);
+      pHitTarget = SKILLPAL_FindChargeTarget(pGame, pUnit, -1);
       if (!pHitTarget) {
         GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
         GAME::Event::SetEvent(pGame, pUnit, 1, pGame->dwGameFrame + 1, 0, 0);
@@ -1323,7 +1333,7 @@ BOOL __fastcall Skills_SrvDoFunc_081_HolyFreeze(::SGAMEDATA * pGame, D2UnitStrc 
       }
 
       SkillsServer::SKILLS_InvokeCallbackNoTarget(pGame, pUnit, SKILLPAL_ApplyAuraStateToTarget, &sAuraSelfArg);
-      if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+      if (!SKILLPAL_IsUnitOutsideTown(pUnit)) {
         return 1;
       }
 
@@ -1464,7 +1474,7 @@ BOOL __fastcall Skills_SrvDoFunc_082_Redemption(::SGAMEDATA * pGame, D2UnitStrc 
     }
 
     SkillsServer::SKILLS_InvokeCallbackNoTarget(pGame, pUnit, SKILLPAL_ApplyAuraStateToTarget, &sAuraArgs);
-    if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+    if (!SKILLPAL_IsUnitOutsideTown(pUnit)) {
       return 1;
     }
 
@@ -1486,5 +1496,8 @@ BOOL __fastcall Skills_SrvDoFunc_082_Redemption(::SGAMEDATA * pGame, D2UnitStrc 
 
     return 1;
 }
+
+static void * keep_005cf280 = (0 ? (SKILLPAL_IsUnitOutsideTown(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005cf8a0 = (0 ? (SKILLPAL_FindChargeTarget(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::SKILLS::SkillPal

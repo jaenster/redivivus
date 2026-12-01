@@ -4,195 +4,195 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10566 = &SKILLBAR_GetVelocityAndSpreadForMissile; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10567 = &SKILLASS_SrvStFn22_PsychicHammer; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10568 = &Skills_SrvDoFunc_033_PsychicHammer; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10569 = &SKILLASS_SrvStFn23_MartialArtsCharge; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10570 = &SKILLASS_AddChargeUpStack; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10571 = &Skills_SrvDoFunc_034_ChargeUpStackMelee; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10572 = &Skills_SrvDoFunc_035_ElementalChargeRelease; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10573 = &SKILLBAR_HandleWarCryStun; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10574 = &SKILLASS_AddChargeUpDamageRange; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10575 = &SKILLASS_ApplyChargeUpDamage; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10576 = &SKILLASS_ApplyChargeUpConvertDamage; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10577 = &SKILLASS_ApplyProgressiveDamageToTarget; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10578 = &SKILLASS_DispatchChargeUpDamage; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10579 = &SKILLS_AreaCallback_ApplyCopiedDamage; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10580 = &SKILLASS_GetChargeUpMissile; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10581 = &SKILLASS_GetChargeUpCalcValue; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10582 = &Skills_SrvDoFunc_038_ChargeRelease_AreaExplosion; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10583 = &Skills_SrvDoFunc_039_ChargeRelease_CircleSpawn; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10584 = &SKILLASS_SetupMissilePath; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10585 = &SKILLASS_SpawnMissileRing; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10586 = &SKILLASS_BuildSpiralMissilePath; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10587 = &SKILLASS_SpawnSpiralMissileRing; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10588 = &Skills_SrvDoFunc_036_ChargeRelease_MissileRing; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10589 = &Skills_SrvDoFunc_037_ChargeRelease_MultiElementScatter; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10590 = &Skills_SrvDoFunc_143_ChargeRelease_GroundStrike; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10591 = &Skills_SrvDoFunc_040_ChargeRelease_SingleMissile; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10592 = &Skills_SrvDoFunc_041_ChargeRelease_RandomMissileBurst; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10593 = &SKILLASS_ReleaseChargeUpAttack; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10594 = &SKILLASS_FillKickDamage; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10595 = &D2CalcKickDamage; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10596 = &SKILLASS_SrvStFn24_DragonTalon; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10597 = &Skills_SrvDoFunc_042_DragonTalon; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10598 = &SKILLASS_CastScatterMissiles; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10599 = &Skills_SrvDoFunc_043_ChargeRelease_ScatterMissiles; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10600 = &SKILLASS_CreateSummon; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10601 = &Skills_SrvDoFunc_044_SummonBladeSentinel; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10602 = &Skills_SrvDoFunc_045_SummonTrapSentry; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10603 = &SKILLASS_SkillMeleeAttack; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10604 = &SKILLASS_SrvStFn25_DragonClaw; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10605 = &Skills_SrvDoFunc_046_DragonClaw; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10606 = &SKILLASS_ClearAllChargeUpStates; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10607 = &SKILL_ApplyTimedStateWithCurseExpiry; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10608 = &Skills_SrvDoFunc_047_CloakOfShadows; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10609 = &Skills_SrvDoFunc_048_BladeFury; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10610 = &SKILLSASS_StatExpireCallback_ClearStateSetFlag; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10611 = &SKILLASS_SrvStFn26_BladeFury; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10612 = &SKILLASS_EquipSummonItems; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10613 = &SKILLASS_ApplyLevelScaledBuffs; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10614 = &Skills_SrvDoFunc_049_SummonShadowClone; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10615 = &SKILLASS_SrvStFn27_DragonTail; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10616 = &Skills_SrvDoFunc_050_DragonTail_FireExplosion; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10617 = &SKILLASS_RollMindBlastConversion; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10618 = &SKILLASS_OnConversionExpire; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10619 = &SKILLASS_ApplyConversionToUnit; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10620 = &SKILLASSN_AuraCallback_MindBlast; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10621 = &Skills_SrvDoFunc_051_MindBlast; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10622 = &Skills_SrvDoFunc_052_DragonFlight; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10623 = &SKILLASS_SrvStFn28_BladeShield; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10624 = &Skills_SrvDoFunc_053_Venom_BladeShield_AreaPulse; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10625 = &SKILLASSN_AuraCallback_AreaDamage; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10626 = &Skills_SrvDoFunc_142_BladeShield_SpinDamage; }
-namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10627 = &Skills_SrvDoFunc_054_BladeShield_Activate; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10574 = &SKILLBAR_GetVelocityAndSpreadForMissile; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10575 = &SKILLASS_SrvStFn22_PsychicHammer; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10576 = &Skills_SrvDoFunc_033_PsychicHammer; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10577 = &SKILLASS_SrvStFn23_MartialArtsCharge; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10578 = &SKILLASS_AddChargeUpStack; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10579 = &Skills_SrvDoFunc_034_ChargeUpStackMelee; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10580 = &Skills_SrvDoFunc_035_ElementalChargeRelease; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10581 = &SKILLBAR_HandleWarCryStun; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10582 = &SKILLASS_AddChargeUpDamageRange; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10583 = &SKILLASS_ApplyChargeUpDamage; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10584 = &SKILLASS_ApplyChargeUpConvertDamage; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10585 = &SKILLASS_ApplyProgressiveDamageToTarget; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10586 = &SKILLASS_DispatchChargeUpDamage; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10587 = &SKILLS_AreaCallback_ApplyCopiedDamage; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10588 = &SKILLASS_GetChargeUpMissile; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10589 = &SKILLASS_GetChargeUpCalcValue; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10590 = &Skills_SrvDoFunc_038_ChargeRelease_AreaExplosion; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10591 = &Skills_SrvDoFunc_039_ChargeRelease_CircleSpawn; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10592 = &SKILLASS_SetupMissilePath; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10593 = &SKILLASS_SpawnMissileRing; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10594 = &SKILLASS_BuildSpiralMissilePath; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10595 = &SKILLASS_SpawnSpiralMissileRing; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10596 = &Skills_SrvDoFunc_036_ChargeRelease_MissileRing; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10597 = &Skills_SrvDoFunc_037_ChargeRelease_MultiElementScatter; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10598 = &Skills_SrvDoFunc_143_ChargeRelease_GroundStrike; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10599 = &Skills_SrvDoFunc_040_ChargeRelease_SingleMissile; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10600 = &Skills_SrvDoFunc_041_ChargeRelease_RandomMissileBurst; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10601 = &SKILLASS_ReleaseChargeUpAttack; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10602 = &SKILLASS_FillKickDamage; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10603 = &D2CalcKickDamage; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10604 = &SKILLASS_SrvStFn24_DragonTalon; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10605 = &Skills_SrvDoFunc_042_DragonTalon; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10606 = &SKILLASS_CastScatterMissiles; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10607 = &Skills_SrvDoFunc_043_ChargeRelease_ScatterMissiles; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10608 = &SKILLASS_CreateSummon; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10609 = &Skills_SrvDoFunc_044_SummonBladeSentinel; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10610 = &Skills_SrvDoFunc_045_SummonTrapSentry; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10611 = &SKILLASS_SkillMeleeAttack; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10612 = &SKILLASS_SrvStFn25_DragonClaw; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10613 = &Skills_SrvDoFunc_046_DragonClaw; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10614 = &SKILLASS_ClearAllChargeUpStates; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10615 = &SKILL_ApplyTimedStateWithCurseExpiry; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10616 = &Skills_SrvDoFunc_047_CloakOfShadows; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10617 = &Skills_SrvDoFunc_048_BladeFury; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10618 = &SKILLSASS_StatExpireCallback_ClearStateSetFlag; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10619 = &SKILLASS_SrvStFn26_BladeFury; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10620 = &SKILLASS_EquipSummonItems; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10621 = &SKILLASS_ApplyLevelScaledBuffs; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10622 = &Skills_SrvDoFunc_049_SummonShadowClone; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10623 = &SKILLASS_SrvStFn27_DragonTail; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10624 = &Skills_SrvDoFunc_050_DragonTail_FireExplosion; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10625 = &SKILLASS_RollMindBlastConversion; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10626 = &SKILLASS_OnConversionExpire; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10627 = &SKILLASS_ApplyConversionToUnit; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10628 = &SKILLASSN_AuraCallback_MindBlast; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10629 = &Skills_SrvDoFunc_051_MindBlast; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10630 = &Skills_SrvDoFunc_052_DragonFlight; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10631 = &SKILLASS_SrvStFn28_BladeShield; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10632 = &Skills_SrvDoFunc_053_Venom_BladeShield_AreaPulse; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10633 = &SKILLASSN_AuraCallback_AreaDamage; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10634 = &Skills_SrvDoFunc_142_BladeShield_SpinDamage; }
+namespace D2Game::SKILLS::SkillAss { constexpr auto d2lua_ov_10635 = &Skills_SrvDoFunc_054_BladeShield_Activate; }
 
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLBAR_GetVelocityAndSpreadForMissile", ::D2Game::SKILLS::SkillAss::d2lua_ov_10566, "pn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn22_PsychicHammer", ::D2Game::SKILLS::SkillAss::d2lua_ov_10567, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_033_PsychicHammer", ::D2Game::SKILLS::SkillAss::d2lua_ov_10568, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn23_MartialArtsCharge", ::D2Game::SKILLS::SkillAss::d2lua_ov_10569, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_AddChargeUpStack", ::D2Game::SKILLS::SkillAss::d2lua_ov_10570, "npnnnnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_034_ChargeUpStackMelee", ::D2Game::SKILLS::SkillAss::d2lua_ov_10571, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_035_ElementalChargeRelease", ::D2Game::SKILLS::SkillAss::d2lua_ov_10572, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLBAR_HandleWarCryStun", ::D2Game::SKILLS::SkillAss::d2lua_ov_10573, "vppw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_AddChargeUpDamageRange", ::D2Game::SKILLS::SkillAss::d2lua_ov_10574, "vwpp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_ApplyChargeUpDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10575, "vwpp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_ApplyChargeUpConvertDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10576, "vwpp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_ApplyProgressiveDamageToTarget", ::D2Game::SKILLS::SkillAss::d2lua_ov_10577, "vwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_DispatchChargeUpDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10578, "vwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLS_AreaCallback_ApplyCopiedDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10579, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_GetChargeUpMissile", ::D2Game::SKILLS::SkillAss::d2lua_ov_10580, "nwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_GetChargeUpCalcValue", ::D2Game::SKILLS::SkillAss::d2lua_ov_10581, "nwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_038_ChargeRelease_AreaExplosion", ::D2Game::SKILLS::SkillAss::d2lua_ov_10582, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_039_ChargeRelease_CircleSpawn", ::D2Game::SKILLS::SkillAss::d2lua_ov_10583, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SetupMissilePath", ::D2Game::SKILLS::SkillAss::d2lua_ov_10584, "vwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SpawnMissileRing", ::D2Game::SKILLS::SkillAss::d2lua_ov_10585, "vnnpwnnnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_BuildSpiralMissilePath", ::D2Game::SKILLS::SkillAss::d2lua_ov_10586, "vwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SpawnSpiralMissileRing", ::D2Game::SKILLS::SkillAss::d2lua_ov_10587, "vnnpwnnnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_036_ChargeRelease_MissileRing", ::D2Game::SKILLS::SkillAss::d2lua_ov_10588, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_037_ChargeRelease_MultiElementScatter", ::D2Game::SKILLS::SkillAss::d2lua_ov_10589, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_143_ChargeRelease_GroundStrike", ::D2Game::SKILLS::SkillAss::d2lua_ov_10590, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_040_ChargeRelease_SingleMissile", ::D2Game::SKILLS::SkillAss::d2lua_ov_10591, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_041_ChargeRelease_RandomMissileBurst", ::D2Game::SKILLS::SkillAss::d2lua_ov_10592, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_ReleaseChargeUpAttack", ::D2Game::SKILLS::SkillAss::d2lua_ov_10593, "vpwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_FillKickDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10594, "vppwnnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.D2CalcKickDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10595, "vpwpnnwn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn24_DragonTalon", ::D2Game::SKILLS::SkillAss::d2lua_ov_10596, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_042_DragonTalon", ::D2Game::SKILLS::SkillAss::d2lua_ov_10597, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_CastScatterMissiles", ::D2Game::SKILLS::SkillAss::d2lua_ov_10598, "npwwnnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_043_ChargeRelease_ScatterMissiles", ::D2Game::SKILLS::SkillAss::d2lua_ov_10599, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_CreateSummon", ::D2Game::SKILLS::SkillAss::d2lua_ov_10600, "wpwnnpnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_044_SummonBladeSentinel", ::D2Game::SKILLS::SkillAss::d2lua_ov_10601, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_045_SummonTrapSentry", ::D2Game::SKILLS::SkillAss::d2lua_ov_10602, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SkillMeleeAttack", ::D2Game::SKILLS::SkillAss::d2lua_ov_10603, "vpwnnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn25_DragonClaw", ::D2Game::SKILLS::SkillAss::d2lua_ov_10604, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_046_DragonClaw", ::D2Game::SKILLS::SkillAss::d2lua_ov_10605, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_ClearAllChargeUpStates", ::D2Game::SKILLS::SkillAss::d2lua_ov_10606, "vw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILL_ApplyTimedStateWithCurseExpiry", ::D2Game::SKILLS::SkillAss::d2lua_ov_10607, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_047_CloakOfShadows", ::D2Game::SKILLS::SkillAss::d2lua_ov_10608, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_048_BladeFury", ::D2Game::SKILLS::SkillAss::d2lua_ov_10609, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLSASS_StatExpireCallback_ClearStateSetFlag", ::D2Game::SKILLS::SkillAss::d2lua_ov_10610, "vwnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn26_BladeFury", ::D2Game::SKILLS::SkillAss::d2lua_ov_10611, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_EquipSummonItems", ::D2Game::SKILLS::SkillAss::d2lua_ov_10612, "vpwwnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_ApplyLevelScaledBuffs", ::D2Game::SKILLS::SkillAss::d2lua_ov_10613, "vppnnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_049_SummonShadowClone", ::D2Game::SKILLS::SkillAss::d2lua_ov_10614, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn27_DragonTail", ::D2Game::SKILLS::SkillAss::d2lua_ov_10615, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_050_DragonTail_FireExplosion", ::D2Game::SKILLS::SkillAss::d2lua_ov_10616, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_RollMindBlastConversion", ::D2Game::SKILLS::SkillAss::d2lua_ov_10617, "nwnw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_OnConversionExpire", ::D2Game::SKILLS::SkillAss::d2lua_ov_10618, "vwnp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_ApplyConversionToUnit", ::D2Game::SKILLS::SkillAss::d2lua_ov_10619, "nwpwp");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASSN_AuraCallback_MindBlast", ::D2Game::SKILLS::SkillAss::d2lua_ov_10620, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_051_MindBlast", ::D2Game::SKILLS::SkillAss::d2lua_ov_10621, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_052_DragonFlight", ::D2Game::SKILLS::SkillAss::d2lua_ov_10622, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn28_BladeShield", ::D2Game::SKILLS::SkillAss::d2lua_ov_10623, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_053_Venom_BladeShield_AreaPulse", ::D2Game::SKILLS::SkillAss::d2lua_ov_10624, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASSN_AuraCallback_AreaDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10625, "npw");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_142_BladeShield_SpinDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10626, "npwnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_054_BladeShield_Activate", ::D2Game::SKILLS::SkillAss::d2lua_ov_10627, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLBAR_GetVelocityAndSpreadForMissile", ::D2Game::SKILLS::SkillAss::d2lua_ov_10574, "pn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn22_PsychicHammer", ::D2Game::SKILLS::SkillAss::d2lua_ov_10575, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_033_PsychicHammer", ::D2Game::SKILLS::SkillAss::d2lua_ov_10576, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn23_MartialArtsCharge", ::D2Game::SKILLS::SkillAss::d2lua_ov_10577, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_AddChargeUpStack", ::D2Game::SKILLS::SkillAss::d2lua_ov_10578, "npnnnnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_034_ChargeUpStackMelee", ::D2Game::SKILLS::SkillAss::d2lua_ov_10579, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_035_ElementalChargeRelease", ::D2Game::SKILLS::SkillAss::d2lua_ov_10580, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLBAR_HandleWarCryStun", ::D2Game::SKILLS::SkillAss::d2lua_ov_10581, "vppw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_AddChargeUpDamageRange", ::D2Game::SKILLS::SkillAss::d2lua_ov_10582, "vwpp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_ApplyChargeUpDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10583, "vwpp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_ApplyChargeUpConvertDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10584, "vwpp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_ApplyProgressiveDamageToTarget", ::D2Game::SKILLS::SkillAss::d2lua_ov_10585, "vwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_DispatchChargeUpDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10586, "vwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLS_AreaCallback_ApplyCopiedDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10587, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_GetChargeUpMissile", ::D2Game::SKILLS::SkillAss::d2lua_ov_10588, "nwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_GetChargeUpCalcValue", ::D2Game::SKILLS::SkillAss::d2lua_ov_10589, "nwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_038_ChargeRelease_AreaExplosion", ::D2Game::SKILLS::SkillAss::d2lua_ov_10590, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_039_ChargeRelease_CircleSpawn", ::D2Game::SKILLS::SkillAss::d2lua_ov_10591, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SetupMissilePath", ::D2Game::SKILLS::SkillAss::d2lua_ov_10592, "vwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SpawnMissileRing", ::D2Game::SKILLS::SkillAss::d2lua_ov_10593, "vnnpwnnnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_BuildSpiralMissilePath", ::D2Game::SKILLS::SkillAss::d2lua_ov_10594, "vwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SpawnSpiralMissileRing", ::D2Game::SKILLS::SkillAss::d2lua_ov_10595, "vnnpwnnnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_036_ChargeRelease_MissileRing", ::D2Game::SKILLS::SkillAss::d2lua_ov_10596, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_037_ChargeRelease_MultiElementScatter", ::D2Game::SKILLS::SkillAss::d2lua_ov_10597, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_143_ChargeRelease_GroundStrike", ::D2Game::SKILLS::SkillAss::d2lua_ov_10598, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_040_ChargeRelease_SingleMissile", ::D2Game::SKILLS::SkillAss::d2lua_ov_10599, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_041_ChargeRelease_RandomMissileBurst", ::D2Game::SKILLS::SkillAss::d2lua_ov_10600, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_ReleaseChargeUpAttack", ::D2Game::SKILLS::SkillAss::d2lua_ov_10601, "vpwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_FillKickDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10602, "vppwnnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.D2CalcKickDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10603, "vpwpnnwn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn24_DragonTalon", ::D2Game::SKILLS::SkillAss::d2lua_ov_10604, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_042_DragonTalon", ::D2Game::SKILLS::SkillAss::d2lua_ov_10605, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_CastScatterMissiles", ::D2Game::SKILLS::SkillAss::d2lua_ov_10606, "npwwnnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_043_ChargeRelease_ScatterMissiles", ::D2Game::SKILLS::SkillAss::d2lua_ov_10607, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_CreateSummon", ::D2Game::SKILLS::SkillAss::d2lua_ov_10608, "wpwnnpnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_044_SummonBladeSentinel", ::D2Game::SKILLS::SkillAss::d2lua_ov_10609, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_045_SummonTrapSentry", ::D2Game::SKILLS::SkillAss::d2lua_ov_10610, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SkillMeleeAttack", ::D2Game::SKILLS::SkillAss::d2lua_ov_10611, "vpwnnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn25_DragonClaw", ::D2Game::SKILLS::SkillAss::d2lua_ov_10612, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_046_DragonClaw", ::D2Game::SKILLS::SkillAss::d2lua_ov_10613, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_ClearAllChargeUpStates", ::D2Game::SKILLS::SkillAss::d2lua_ov_10614, "vw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILL_ApplyTimedStateWithCurseExpiry", ::D2Game::SKILLS::SkillAss::d2lua_ov_10615, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_047_CloakOfShadows", ::D2Game::SKILLS::SkillAss::d2lua_ov_10616, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_048_BladeFury", ::D2Game::SKILLS::SkillAss::d2lua_ov_10617, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLSASS_StatExpireCallback_ClearStateSetFlag", ::D2Game::SKILLS::SkillAss::d2lua_ov_10618, "vwnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn26_BladeFury", ::D2Game::SKILLS::SkillAss::d2lua_ov_10619, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_EquipSummonItems", ::D2Game::SKILLS::SkillAss::d2lua_ov_10620, "vpwwnnnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_ApplyLevelScaledBuffs", ::D2Game::SKILLS::SkillAss::d2lua_ov_10621, "vppnnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_049_SummonShadowClone", ::D2Game::SKILLS::SkillAss::d2lua_ov_10622, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn27_DragonTail", ::D2Game::SKILLS::SkillAss::d2lua_ov_10623, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_050_DragonTail_FireExplosion", ::D2Game::SKILLS::SkillAss::d2lua_ov_10624, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_RollMindBlastConversion", ::D2Game::SKILLS::SkillAss::d2lua_ov_10625, "nwnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_OnConversionExpire", ::D2Game::SKILLS::SkillAss::d2lua_ov_10626, "vwnp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_ApplyConversionToUnit", ::D2Game::SKILLS::SkillAss::d2lua_ov_10627, "nwpwp");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASSN_AuraCallback_MindBlast", ::D2Game::SKILLS::SkillAss::d2lua_ov_10628, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_051_MindBlast", ::D2Game::SKILLS::SkillAss::d2lua_ov_10629, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_052_DragonFlight", ::D2Game::SKILLS::SkillAss::d2lua_ov_10630, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn28_BladeShield", ::D2Game::SKILLS::SkillAss::d2lua_ov_10631, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_053_Venom_BladeShield_AreaPulse", ::D2Game::SKILLS::SkillAss::d2lua_ov_10632, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.SKILLASSN_AuraCallback_AreaDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10633, "npw");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_142_BladeShield_SpinDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10634, "npwnn");
+D2LUA_OV_CHECK("D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_054_BladeShield_Activate", ::D2Game::SKILLS::SkillAss::d2lua_ov_10635, "npwnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10566, "D2Game.SKILLS.SkillAss.SKILLBAR_GetVelocityAndSpreadForMissile", ::D2Game::SKILLS::SkillAss::d2lua_ov_10566, 2, "pn", "D2MonEquipTxt"),
-    D2LUA_OV(10567, "D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn22_PsychicHammer", ::D2Game::SKILLS::SkillAss::d2lua_ov_10567, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10568, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_033_PsychicHammer", ::D2Game::SKILLS::SkillAss::d2lua_ov_10568, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10569, "D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn23_MartialArtsCharge", ::D2Game::SKILLS::SkillAss::d2lua_ov_10569, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10570, "D2Game.SKILLS.SkillAss.SKILLASS_AddChargeUpStack", ::D2Game::SKILLS::SkillAss::d2lua_ov_10570, 2, "npnnnnw", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10571, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_034_ChargeUpStackMelee", ::D2Game::SKILLS::SkillAss::d2lua_ov_10571, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10572, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_035_ElementalChargeRelease", ::D2Game::SKILLS::SkillAss::d2lua_ov_10572, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10573, "D2Game.SKILLS.SkillAss.SKILLBAR_HandleWarCryStun", ::D2Game::SKILLS::SkillAss::d2lua_ov_10573, 2, "vppw", "D2StatListExStrc|D2DamageStrc|D2UnitStrc"),
-    D2LUA_OV(10574, "D2Game.SKILLS.SkillAss.SKILLASS_AddChargeUpDamageRange", ::D2Game::SKILLS::SkillAss::d2lua_ov_10574, 2, "vwpp", "D2UnitStrc|D2StatListExStrc|D2DamageStrc"),
-    D2LUA_OV(10575, "D2Game.SKILLS.SkillAss.SKILLASS_ApplyChargeUpDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10575, 2, "vwpp", "D2UnitStrc|D2StatListExStrc|D2DamageStrc"),
-    D2LUA_OV(10576, "D2Game.SKILLS.SkillAss.SKILLASS_ApplyChargeUpConvertDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10576, 2, "vwpp", "D2UnitStrc|D2StatListExStrc|D2DamageStrc"),
-    D2LUA_OV(10577, "D2Game.SKILLS.SkillAss.SKILLASS_ApplyProgressiveDamageToTarget", ::D2Game::SKILLS::SkillAss::d2lua_ov_10577, 2, "vwp", "D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10578, "D2Game.SKILLS.SkillAss.SKILLASS_DispatchChargeUpDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10578, 2, "vwp", "D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10579, "D2Game.SKILLS.SkillAss.SKILLS_AreaCallback_ApplyCopiedDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10579, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(10580, "D2Game.SKILLS.SkillAss.SKILLASS_GetChargeUpMissile", ::D2Game::SKILLS::SkillAss::d2lua_ov_10580, 2, "nwn", "D2UnitStrc"),
-    D2LUA_OV(10581, "D2Game.SKILLS.SkillAss.SKILLASS_GetChargeUpCalcValue", ::D2Game::SKILLS::SkillAss::d2lua_ov_10581, 2, "nwnn", "D2UnitStrc"),
-    D2LUA_OV(10582, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_038_ChargeRelease_AreaExplosion", ::D2Game::SKILLS::SkillAss::d2lua_ov_10582, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10583, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_039_ChargeRelease_CircleSpawn", ::D2Game::SKILLS::SkillAss::d2lua_ov_10583, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10584, "D2Game.SKILLS.SkillAss.SKILLASS_SetupMissilePath", ::D2Game::SKILLS::SkillAss::d2lua_ov_10584, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(10585, "D2Game.SKILLS.SkillAss.SKILLASS_SpawnMissileRing", ::D2Game::SKILLS::SkillAss::d2lua_ov_10585, 2, "vnnpwnnnnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10586, "D2Game.SKILLS.SkillAss.SKILLASS_BuildSpiralMissilePath", ::D2Game::SKILLS::SkillAss::d2lua_ov_10586, 2, "vwn", "D2UnitStrc"),
-    D2LUA_OV(10587, "D2Game.SKILLS.SkillAss.SKILLASS_SpawnSpiralMissileRing", ::D2Game::SKILLS::SkillAss::d2lua_ov_10587, 2, "vnnpwnnnnnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10588, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_036_ChargeRelease_MissileRing", ::D2Game::SKILLS::SkillAss::d2lua_ov_10588, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10589, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_037_ChargeRelease_MultiElementScatter", ::D2Game::SKILLS::SkillAss::d2lua_ov_10589, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10590, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_143_ChargeRelease_GroundStrike", ::D2Game::SKILLS::SkillAss::d2lua_ov_10590, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10591, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_040_ChargeRelease_SingleMissile", ::D2Game::SKILLS::SkillAss::d2lua_ov_10591, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10592, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_041_ChargeRelease_RandomMissileBurst", ::D2Game::SKILLS::SkillAss::d2lua_ov_10592, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10593, "D2Game.SKILLS.SkillAss.SKILLASS_ReleaseChargeUpAttack", ::D2Game::SKILLS::SkillAss::d2lua_ov_10593, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2DamageStrc"),
-    D2LUA_OV(10594, "D2Game.SKILLS.SkillAss.SKILLASS_FillKickDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10594, 2, "vppwnnw", "SGAMEDATA|D2DamageStrc|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10595, "D2Game.SKILLS.SkillAss.D2CalcKickDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10595, 2, "vpwpnnwn", "SGAMEDATA|D2UnitStrc|D2SkillsTxt|D2UnitStrc"),
-    D2LUA_OV(10596, "D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn24_DragonTalon", ::D2Game::SKILLS::SkillAss::d2lua_ov_10596, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10597, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_042_DragonTalon", ::D2Game::SKILLS::SkillAss::d2lua_ov_10597, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10598, "D2Game.SKILLS.SkillAss.SKILLASS_CastScatterMissiles", ::D2Game::SKILLS::SkillAss::d2lua_ov_10598, 2, "npwwnnnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10599, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_043_ChargeRelease_ScatterMissiles", ::D2Game::SKILLS::SkillAss::d2lua_ov_10599, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10600, "D2Game.SKILLS.SkillAss.SKILLASS_CreateSummon", ::D2Game::SKILLS::SkillAss::d2lua_ov_10600, 2, "wpwnnpnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2SkillsTxt"),
-    D2LUA_OV(10601, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_044_SummonBladeSentinel", ::D2Game::SKILLS::SkillAss::d2lua_ov_10601, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10602, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_045_SummonTrapSentry", ::D2Game::SKILLS::SkillAss::d2lua_ov_10602, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10603, "D2Game.SKILLS.SkillAss.SKILLASS_SkillMeleeAttack", ::D2Game::SKILLS::SkillAss::d2lua_ov_10603, 2, "vpwnnw", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10604, "D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn25_DragonClaw", ::D2Game::SKILLS::SkillAss::d2lua_ov_10604, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10605, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_046_DragonClaw", ::D2Game::SKILLS::SkillAss::d2lua_ov_10605, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10606, "D2Game.SKILLS.SkillAss.SKILLASS_ClearAllChargeUpStates", ::D2Game::SKILLS::SkillAss::d2lua_ov_10606, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(10607, "D2Game.SKILLS.SkillAss.SKILL_ApplyTimedStateWithCurseExpiry", ::D2Game::SKILLS::SkillAss::d2lua_ov_10607, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(10608, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_047_CloakOfShadows", ::D2Game::SKILLS::SkillAss::d2lua_ov_10608, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10609, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_048_BladeFury", ::D2Game::SKILLS::SkillAss::d2lua_ov_10609, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10610, "D2Game.SKILLS.SkillAss.SKILLSASS_StatExpireCallback_ClearStateSetFlag", ::D2Game::SKILLS::SkillAss::d2lua_ov_10610, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(10611, "D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn26_BladeFury", ::D2Game::SKILLS::SkillAss::d2lua_ov_10611, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10612, "D2Game.SKILLS.SkillAss.SKILLASS_EquipSummonItems", ::D2Game::SKILLS::SkillAss::d2lua_ov_10612, 2, "vpwwnnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10613, "D2Game.SKILLS.SkillAss.SKILLASS_ApplyLevelScaledBuffs", ::D2Game::SKILLS::SkillAss::d2lua_ov_10613, 2, "vppnnw", "SGAMEDATA|D2SkillsTxt|D2UnitStrc"),
-    D2LUA_OV(10614, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_049_SummonShadowClone", ::D2Game::SKILLS::SkillAss::d2lua_ov_10614, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10615, "D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn27_DragonTail", ::D2Game::SKILLS::SkillAss::d2lua_ov_10615, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10616, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_050_DragonTail_FireExplosion", ::D2Game::SKILLS::SkillAss::d2lua_ov_10616, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10617, "D2Game.SKILLS.SkillAss.SKILLASS_RollMindBlastConversion", ::D2Game::SKILLS::SkillAss::d2lua_ov_10617, 2, "nwnw", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(10618, "D2Game.SKILLS.SkillAss.SKILLASS_OnConversionExpire", ::D2Game::SKILLS::SkillAss::d2lua_ov_10618, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
-    D2LUA_OV(10619, "D2Game.SKILLS.SkillAss.SKILLASS_ApplyConversionToUnit", ::D2Game::SKILLS::SkillAss::d2lua_ov_10619, 2, "nwpwp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2MindBlastArgStrc"),
-    D2LUA_OV(10620, "D2Game.SKILLS.SkillAss.SKILLASSN_AuraCallback_MindBlast", ::D2Game::SKILLS::SkillAss::d2lua_ov_10620, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(10621, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_051_MindBlast", ::D2Game::SKILLS::SkillAss::d2lua_ov_10621, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10622, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_052_DragonFlight", ::D2Game::SKILLS::SkillAss::d2lua_ov_10622, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10623, "D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn28_BladeShield", ::D2Game::SKILLS::SkillAss::d2lua_ov_10623, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10624, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_053_Venom_BladeShield_AreaPulse", ::D2Game::SKILLS::SkillAss::d2lua_ov_10624, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10625, "D2Game.SKILLS.SkillAss.SKILLASSN_AuraCallback_AreaDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10625, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
-    D2LUA_OV(10626, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_142_BladeShield_SpinDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10626, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
-    D2LUA_OV(10627, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_054_BladeShield_Activate", ::D2Game::SKILLS::SkillAss::d2lua_ov_10627, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10574, "D2Game.SKILLS.SkillAss.SKILLBAR_GetVelocityAndSpreadForMissile", ::D2Game::SKILLS::SkillAss::d2lua_ov_10574, 2, "pn", "D2MonEquipTxt"),
+    D2LUA_OV(10575, "D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn22_PsychicHammer", ::D2Game::SKILLS::SkillAss::d2lua_ov_10575, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10576, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_033_PsychicHammer", ::D2Game::SKILLS::SkillAss::d2lua_ov_10576, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10577, "D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn23_MartialArtsCharge", ::D2Game::SKILLS::SkillAss::d2lua_ov_10577, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10578, "D2Game.SKILLS.SkillAss.SKILLASS_AddChargeUpStack", ::D2Game::SKILLS::SkillAss::d2lua_ov_10578, 2, "npnnnnw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10579, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_034_ChargeUpStackMelee", ::D2Game::SKILLS::SkillAss::d2lua_ov_10579, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10580, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_035_ElementalChargeRelease", ::D2Game::SKILLS::SkillAss::d2lua_ov_10580, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10581, "D2Game.SKILLS.SkillAss.SKILLBAR_HandleWarCryStun", ::D2Game::SKILLS::SkillAss::d2lua_ov_10581, 2, "vppw", "D2StatListExStrc|D2DamageStrc|D2UnitStrc"),
+    D2LUA_OV(10582, "D2Game.SKILLS.SkillAss.SKILLASS_AddChargeUpDamageRange", ::D2Game::SKILLS::SkillAss::d2lua_ov_10582, 2, "vwpp", "D2UnitStrc|D2StatListExStrc|D2DamageStrc"),
+    D2LUA_OV(10583, "D2Game.SKILLS.SkillAss.SKILLASS_ApplyChargeUpDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10583, 2, "vwpp", "D2UnitStrc|D2StatListExStrc|D2DamageStrc"),
+    D2LUA_OV(10584, "D2Game.SKILLS.SkillAss.SKILLASS_ApplyChargeUpConvertDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10584, 2, "vwpp", "D2UnitStrc|D2StatListExStrc|D2DamageStrc"),
+    D2LUA_OV(10585, "D2Game.SKILLS.SkillAss.SKILLASS_ApplyProgressiveDamageToTarget", ::D2Game::SKILLS::SkillAss::d2lua_ov_10585, 2, "vwp", "D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10586, "D2Game.SKILLS.SkillAss.SKILLASS_DispatchChargeUpDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10586, 2, "vwp", "D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10587, "D2Game.SKILLS.SkillAss.SKILLS_AreaCallback_ApplyCopiedDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10587, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(10588, "D2Game.SKILLS.SkillAss.SKILLASS_GetChargeUpMissile", ::D2Game::SKILLS::SkillAss::d2lua_ov_10588, 2, "nwn", "D2UnitStrc"),
+    D2LUA_OV(10589, "D2Game.SKILLS.SkillAss.SKILLASS_GetChargeUpCalcValue", ::D2Game::SKILLS::SkillAss::d2lua_ov_10589, 2, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(10590, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_038_ChargeRelease_AreaExplosion", ::D2Game::SKILLS::SkillAss::d2lua_ov_10590, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10591, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_039_ChargeRelease_CircleSpawn", ::D2Game::SKILLS::SkillAss::d2lua_ov_10591, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10592, "D2Game.SKILLS.SkillAss.SKILLASS_SetupMissilePath", ::D2Game::SKILLS::SkillAss::d2lua_ov_10592, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(10593, "D2Game.SKILLS.SkillAss.SKILLASS_SpawnMissileRing", ::D2Game::SKILLS::SkillAss::d2lua_ov_10593, 2, "vnnpwnnnnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10594, "D2Game.SKILLS.SkillAss.SKILLASS_BuildSpiralMissilePath", ::D2Game::SKILLS::SkillAss::d2lua_ov_10594, 2, "vwn", "D2UnitStrc"),
+    D2LUA_OV(10595, "D2Game.SKILLS.SkillAss.SKILLASS_SpawnSpiralMissileRing", ::D2Game::SKILLS::SkillAss::d2lua_ov_10595, 2, "vnnpwnnnnnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10596, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_036_ChargeRelease_MissileRing", ::D2Game::SKILLS::SkillAss::d2lua_ov_10596, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10597, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_037_ChargeRelease_MultiElementScatter", ::D2Game::SKILLS::SkillAss::d2lua_ov_10597, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10598, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_143_ChargeRelease_GroundStrike", ::D2Game::SKILLS::SkillAss::d2lua_ov_10598, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10599, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_040_ChargeRelease_SingleMissile", ::D2Game::SKILLS::SkillAss::d2lua_ov_10599, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10600, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_041_ChargeRelease_RandomMissileBurst", ::D2Game::SKILLS::SkillAss::d2lua_ov_10600, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10601, "D2Game.SKILLS.SkillAss.SKILLASS_ReleaseChargeUpAttack", ::D2Game::SKILLS::SkillAss::d2lua_ov_10601, 2, "vpwp", "SGAMEDATA|D2UnitStrc|D2DamageStrc"),
+    D2LUA_OV(10602, "D2Game.SKILLS.SkillAss.SKILLASS_FillKickDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10602, 2, "vppwnnw", "SGAMEDATA|D2DamageStrc|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10603, "D2Game.SKILLS.SkillAss.D2CalcKickDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10603, 2, "vpwpnnwn", "SGAMEDATA|D2UnitStrc|D2SkillsTxt|D2UnitStrc"),
+    D2LUA_OV(10604, "D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn24_DragonTalon", ::D2Game::SKILLS::SkillAss::d2lua_ov_10604, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10605, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_042_DragonTalon", ::D2Game::SKILLS::SkillAss::d2lua_ov_10605, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10606, "D2Game.SKILLS.SkillAss.SKILLASS_CastScatterMissiles", ::D2Game::SKILLS::SkillAss::d2lua_ov_10606, 2, "npwwnnnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10607, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_043_ChargeRelease_ScatterMissiles", ::D2Game::SKILLS::SkillAss::d2lua_ov_10607, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10608, "D2Game.SKILLS.SkillAss.SKILLASS_CreateSummon", ::D2Game::SKILLS::SkillAss::d2lua_ov_10608, 2, "wpwnnpnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2SkillsTxt"),
+    D2LUA_OV(10609, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_044_SummonBladeSentinel", ::D2Game::SKILLS::SkillAss::d2lua_ov_10609, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10610, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_045_SummonTrapSentry", ::D2Game::SKILLS::SkillAss::d2lua_ov_10610, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10611, "D2Game.SKILLS.SkillAss.SKILLASS_SkillMeleeAttack", ::D2Game::SKILLS::SkillAss::d2lua_ov_10611, 2, "vpwnnw", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10612, "D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn25_DragonClaw", ::D2Game::SKILLS::SkillAss::d2lua_ov_10612, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10613, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_046_DragonClaw", ::D2Game::SKILLS::SkillAss::d2lua_ov_10613, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10614, "D2Game.SKILLS.SkillAss.SKILLASS_ClearAllChargeUpStates", ::D2Game::SKILLS::SkillAss::d2lua_ov_10614, 2, "vw", "D2UnitStrc"),
+    D2LUA_OV(10615, "D2Game.SKILLS.SkillAss.SKILL_ApplyTimedStateWithCurseExpiry", ::D2Game::SKILLS::SkillAss::d2lua_ov_10615, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(10616, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_047_CloakOfShadows", ::D2Game::SKILLS::SkillAss::d2lua_ov_10616, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10617, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_048_BladeFury", ::D2Game::SKILLS::SkillAss::d2lua_ov_10617, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10618, "D2Game.SKILLS.SkillAss.SKILLSASS_StatExpireCallback_ClearStateSetFlag", ::D2Game::SKILLS::SkillAss::d2lua_ov_10618, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(10619, "D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn26_BladeFury", ::D2Game::SKILLS::SkillAss::d2lua_ov_10619, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10620, "D2Game.SKILLS.SkillAss.SKILLASS_EquipSummonItems", ::D2Game::SKILLS::SkillAss::d2lua_ov_10620, 2, "vpwwnnnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10621, "D2Game.SKILLS.SkillAss.SKILLASS_ApplyLevelScaledBuffs", ::D2Game::SKILLS::SkillAss::d2lua_ov_10621, 2, "vppnnw", "SGAMEDATA|D2SkillsTxt|D2UnitStrc"),
+    D2LUA_OV(10622, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_049_SummonShadowClone", ::D2Game::SKILLS::SkillAss::d2lua_ov_10622, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10623, "D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn27_DragonTail", ::D2Game::SKILLS::SkillAss::d2lua_ov_10623, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10624, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_050_DragonTail_FireExplosion", ::D2Game::SKILLS::SkillAss::d2lua_ov_10624, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10625, "D2Game.SKILLS.SkillAss.SKILLASS_RollMindBlastConversion", ::D2Game::SKILLS::SkillAss::d2lua_ov_10625, 2, "nwnw", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(10626, "D2Game.SKILLS.SkillAss.SKILLASS_OnConversionExpire", ::D2Game::SKILLS::SkillAss::d2lua_ov_10626, 2, "vwnp", "D2UnitStrc|D2StatListExStrc"),
+    D2LUA_OV(10627, "D2Game.SKILLS.SkillAss.SKILLASS_ApplyConversionToUnit", ::D2Game::SKILLS::SkillAss::d2lua_ov_10627, 2, "nwpwp", "D2UnitStrc|SGAMEDATA|D2UnitStrc|D2MindBlastArgStrc"),
+    D2LUA_OV(10628, "D2Game.SKILLS.SkillAss.SKILLASSN_AuraCallback_MindBlast", ::D2Game::SKILLS::SkillAss::d2lua_ov_10628, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(10629, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_051_MindBlast", ::D2Game::SKILLS::SkillAss::d2lua_ov_10629, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10630, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_052_DragonFlight", ::D2Game::SKILLS::SkillAss::d2lua_ov_10630, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10631, "D2Game.SKILLS.SkillAss.SKILLASS_SrvStFn28_BladeShield", ::D2Game::SKILLS::SkillAss::d2lua_ov_10631, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10632, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_053_Venom_BladeShield_AreaPulse", ::D2Game::SKILLS::SkillAss::d2lua_ov_10632, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10633, "D2Game.SKILLS.SkillAss.SKILLASSN_AuraCallback_AreaDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10633, 2, "npw", "D2SkillCallbackContextStrc|D2UnitStrc"),
+    D2LUA_OV(10634, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_142_BladeShield_SpinDamage", ::D2Game::SKILLS::SkillAss::d2lua_ov_10634, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(10635, "D2Game.SKILLS.SkillAss.Skills_SrvDoFunc_054_BladeShield_Activate", ::D2Game::SKILLS::SkillAss::d2lua_ov_10635, 2, "npwnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Skills_SkillAss = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

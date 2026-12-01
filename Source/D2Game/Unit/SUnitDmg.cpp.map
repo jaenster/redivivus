@@ -134,6 +134,30 @@
       ]
     },
     {
+      "name": "DAMAGE_ApplyLifeDamage",
+      "address": "0057a950",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0057a950"
+        }
+      ],
+      "namespace": "D2Game::UNIT::SUnitDmg",
+      "calledFunctions": [
+        "DAMAGE_ApplyLifeDamage"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "EDI:4"
+        ],
+        [
+          "nDamage",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
       "name": "DAMAGE_ApplyHealingToUnit",
       "address": "0057a980",
       "lines": [
@@ -818,6 +842,30 @@
         [
           "pTarget",
           "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DAMAGE_ApplyTargetArmorClassReduction",
+      "address": "0057b7a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0057b7a0"
+        }
+      ],
+      "namespace": "D2Game::UNIT::SUnitDmg",
+      "calledFunctions": [
+        "DAMAGE_ApplyTargetArmorClassReduction"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "EAX:4"
+        ],
+        [
+          "pTarget",
+          "EDI:4"
         ]
       ]
     },
@@ -1529,6 +1577,50 @@
         [
           "pDamage",
           "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "DAMAGE_SetDefaultHitClass",
+      "address": "0057cea0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0057cea0"
+        }
+      ],
+      "namespace": "D2Game::UNIT::SUnitDmg",
+      "calledFunctions": [
+        "DAMAGE_SetDefaultHitClass"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "pDamage",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "DAMAGE_SetElementalHitClass",
+      "address": "0057cec0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0057cec0"
+        }
+      ],
+      "namespace": "D2Game::UNIT::SUnitDmg",
+      "calledFunctions": [
+        "DAMAGE_SetElementalHitClass"
+      ],
+      "paramStorage": [
+        [
+          "pDamage",
+          "EAX:4"
         ]
       ]
     },

@@ -881,6 +881,22 @@ void __fastcall PLRMODES_PickupCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     }
 }
 
+// Whether pVictim, a player, died to another player: pKiller itself, or a monster that player owns (a summon or hireling).
+static D2_FORCEINLINE BOOL PLRMODES_IsPvpKill(D2UnitStrc * pVictim, D2UnitStrc * pKiller) {
+    if (!pVictim || !pKiller || pVictim->eUnitType != UNIT_PLAYER || pVictim == pKiller) {
+      return 0;
+    }
+    if (pKiller->eUnitType == UNIT_PLAYER) {
+      return 1;
+    }
+    if (pKiller->eUnitType != UNIT_MONSTER) {
+      return 0;
+    }
+
+    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pKiller);
+    return pOwner && pOwner->eUnitType == UNIT_PLAYER && pOwner != pVictim;
+}
+
 // Server-side handler executed when a player's death animation completes. Creates the dead-body unit at the player's current position, frees all pets, sets the client's dead flag (bit 3), and saves the game (ladder games only). Then: forces anim mode 0x11 (dead), resets HP to 0, recalculates stats, filters active states, detaches unit type from client, enables corpse collision, and cancels all periodic skill/stat timer events.
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fe1b1
@@ -1834,7 +1850,7 @@ void __fastcall PLRMODES_Death(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nM
         if (!pTargetUnit) {
           goto end_player_interaction;
         }
-        if (pUnit->eUnitType == UNIT_PLAYER && pUnit != pTargetUnit && (pTargetUnit->eUnitType == UNIT_PLAYER || pTargetUnit->eUnitType == UNIT_MONSTER && (pOwnerOrCursorItem = Ai::AiGeneral::GetOwnerUnit(pTargetUnit) , pOwnerOrCursorItem != 0) && pOwnerOrCursorItem->eUnitType == UNIT_PLAYER && pOwnerOrCursorItem != pUnit)) {
+        if (PLRMODES_IsPvpKill(pUnit, pTargetUnit)) {
           ITEMS::Items::Drop::ITEM_DropEarOnPvpDeath(pGame, pUnit);
         }
       }
@@ -1999,5 +2015,7 @@ void __fastcall PLAYEREVENT_DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pU
       (*GAME::Event::Dispatch::Player::pTimerMethods.fpFunctionExByType[eTimerType])(pGame, pUnit, nArg1, nArg2);
     }
 }
+
+static void * keep_0057fc60 = (0 ? (PLRMODES_IsPvpKill(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::PLAYER::PlayerModes

@@ -351,6 +351,26 @@
       ]
     },
     {
+      "name": "SKILLPAL_IsUnitOutsideTown",
+      "address": "005cf280",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005cf280"
+        }
+      ],
+      "namespace": "D2Game::SKILLS::SkillPal",
+      "calledFunctions": [
+        "SKILLPAL_IsUnitOutsideTown"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "SKILLPAL_AuraCallback_OffensiveAura",
       "address": "005cf2a0",
       "lines": [
@@ -512,6 +532,34 @@
         [
           "nSkillLvl",
           "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SKILLPAL_FindChargeTarget",
+      "address": "005cf8a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005cf8a0"
+        }
+      ],
+      "namespace": "D2Game::SKILLS::SkillPal",
+      "calledFunctions": [
+        "SKILLPAL_FindChargeTarget"
+      ],
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "nAfterGUID",
+          "EAX:4"
         ]
       ]
     },

@@ -4,21 +4,21 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Game::Quests::QUESTS::A4Q4 { constexpr auto d2lua_ov_10489 = &Q30_Callback00_NpcActivate; }
-namespace D2Game::Quests::QUESTS::A4Q4 { constexpr auto d2lua_ov_10490 = &Q30_StatusFilter; }
-namespace D2Game::Quests::QUESTS::A4Q4 { constexpr auto d2lua_ov_10491 = &Q30_ActiveFilter; }
-namespace D2Game::Quests::QUESTS::A4Q4 { constexpr auto d2lua_ov_10492 = &Q30_InitData; }
+namespace D2Game::Quests::QUESTS::A4Q4 { constexpr auto d2lua_ov_10497 = &Q30_Callback00_NpcActivate; }
+namespace D2Game::Quests::QUESTS::A4Q4 { constexpr auto d2lua_ov_10498 = &Q30_StatusFilter; }
+namespace D2Game::Quests::QUESTS::A4Q4 { constexpr auto d2lua_ov_10499 = &Q30_ActiveFilter; }
+namespace D2Game::Quests::QUESTS::A4Q4 { constexpr auto d2lua_ov_10500 = &Q30_InitData; }
 
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q4.Q30_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10489, "vpp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q4.Q30_StatusFilter", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10490, "bpwppp");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q4.Q30_ActiveFilter", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10491, "bpnwpw");
-D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q4.Q30_InitData", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10492, "vp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q4.Q30_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10497, "vpp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q4.Q30_StatusFilter", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10498, "bpwppp");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q4.Q30_ActiveFilter", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10499, "bpnwpw");
+D2LUA_OV_CHECK("D2Game.Quests.QUESTS.A4Q4.Q30_InitData", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10500, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(10489, "D2Game.Quests.QUESTS.A4Q4.Q30_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10489, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
-    D2LUA_OV(10490, "D2Game.Quests.QUESTS.A4Q4.Q30_StatusFilter", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10490, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
-    D2LUA_OV(10491, "D2Game.Quests.QUESTS.A4Q4.Q30_ActiveFilter", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10491, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
-    D2LUA_OV(10492, "D2Game.Quests.QUESTS.A4Q4.Q30_InitData", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10492, 2, "vp", "D2QuestDataStrc"),
+    D2LUA_OV(10497, "D2Game.Quests.QUESTS.A4Q4.Q30_Callback00_NpcActivate", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10497, 2, "vpp", "D2QuestDataStrc|D2QuestArgStrc"),
+    D2LUA_OV(10498, "D2Game.Quests.QUESTS.A4Q4.Q30_StatusFilter", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10498, 2, "bpwppp", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2BitBufferStrc|BYTE"),
+    D2LUA_OV(10499, "D2Game.Quests.QUESTS.A4Q4.Q30_ActiveFilter", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10499, 2, "bpnwpw", "D2QuestDataStrc|D2UnitStrc|D2BitBufferStrc|D2UnitStrc"),
+    D2LUA_OV(10500, "D2Game.Quests.QUESTS.A4Q4.Q30_InitData", ::D2Game::Quests::QUESTS::A4Q4::d2lua_ov_10500, 2, "vp", "D2QuestDataStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Quests_Quests_A4Q4 = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

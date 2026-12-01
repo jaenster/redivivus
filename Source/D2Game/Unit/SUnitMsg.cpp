@@ -217,6 +217,11 @@ void __fastcall thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo(::SGAMEDATA * pG
     GAME::SCmd::NET_D2GS_SERVER_Send_0x75_UPDATEROSTER(pUnit, pOtherUnit);
 }
 
+// Sends pUnit's party roster entry (0x75) to every player of the game.
+static inline void PLAYER_BroadcastPartyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo, pUnit);
+}
+
 // Server-side level-up handler: recomputes pUnit's level from accumulated experience, updates UNITSTAT_level and UNITSTAT_nextexp, then — if the unit gained one or more levels — scales up max HP/mana/stamina (and restores them to max), awards stat points and skill points, refreshes NPC gamble inventories, broadcasts party info (0x75) to all players, recalculates equipped item stats, and calls the BattleNet UpdateGameInformation callback. Called from the SUnitMsg message-processing layer.
 void __fastcall PLAYERSTATS_LevelUp(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     const int nClassId = D2Common::Units::GetClassIdInline(pUnit);
@@ -246,12 +251,22 @@ void __fastcall PLAYERSTATS_LevelUp(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_newskills, nGained, 0);
       sunitproxy::SUNITPROXY_RefreshGambleForAllNpcs(pGame, pUnit, nLevel);
       SUnit::SetupUpdateEvent_AttachEventSound(pUnit, UNITEVENTCALLBACK_AITHINK, pUnit);
-      SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo, pUnit);
+      PLAYER_BroadcastPartyInfo(pGame, pUnit);
       ITEMS::ItemMode::ITEMMODE_RecalcAllEquippedStats(pGame, pUnit);
       ITEMS::ItemMode::UpdatePlayerItemState(pGame, pUnit, 1);
       if (BattleNetServerService && BattleNetServerService->fpUpdateGameInformation) {
         BattleNetServerService->fpUpdateGameInformation(pGame->nServerToken, D2Common::Units::GetPlayerName(pUnit), nClassId, nLevel);
       }
+    }
+}
+
+// Spends nPoints stat points on strength: takes them from statpts, adds them to strength and flags the unit for a network update.
+// 1.14d mac: 001fb18b
+static inline void PLAYER_SpendStatPointsOnStrength(D2UnitStrc * pUnit, int32_t nPoints) {
+    if (nPoints) {
+      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, -nPoints, 0);
+      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_strength, nPoints, 0);
+      D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
     }
 }
 
@@ -281,6 +296,16 @@ static void PLAYER_AddEnergyStatPoints(D2UnitStrc * pUnit, int32_t nPoints) {
     }
 
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nCharClassId, 0);
+}
+
+// Spends nPoints stat points on dexterity: takes them from statpts, adds them to dexterity and flags the unit for a network update.
+// 1.14d mac: 001fb32c
+static inline void PLAYER_SpendStatPointsOnDexterity(D2UnitStrc * pUnit, int32_t nPoints) {
+    if (nPoints) {
+      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, -nPoints, 0);
+      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_dexterity, nPoints, 0);
+      D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    }
 }
 
 // Spends nParam stat points into Vitality: decrements statpts by nParam, adds nParam to vitality, adds LifePerVitality*nParam*64 to maxhp (and to current HP if nParam>0, capped at maxhp), and adds StaminaPerVitality*nParam*64 to maxstamina (and stamina if nParam>0, capped). Uses CharStats.txt per-vitality multipliers.
@@ -335,20 +360,10 @@ void __fastcall ClearStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    nStatDelta = (uint32_t)pCharStats->str - D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_strength, 0);
-    if (nStatDelta) {
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, -nStatDelta, 0);
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_strength, nStatDelta, 0);
-      D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
-    }
+    PLAYER_SpendStatPointsOnStrength(pUnit, (uint32_t)pCharStats->str - D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_strength, 0));
 
     PLAYER_AddEnergyStatPoints(pUnit, (uint32_t)pCharStats->_int - D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_energy, 0));
-    nStatDelta = (uint32_t)pCharStats->dex - D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_dexterity, 0);
-    if (nStatDelta) {
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, -nStatDelta, 0);
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_dexterity, nStatDelta, 0);
-      D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
-    }
+    PLAYER_SpendStatPointsOnDexterity(pUnit, (uint32_t)pCharStats->dex - D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_dexterity, 0));
 
     PLAYER_AddVitalityStatPoints((uint32_t)pCharStats->vit - D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_vitality, 0), pUnit);
 }
@@ -362,17 +377,13 @@ BOOL __fastcall PLAYER_AssignStatPoint(D2UnitStrc * pUnit, uint32_t eStatType) {
 
     switch (eStatType) {
       case 0:
-        D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, -1, 0);
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_strength, 1, 0);
-      D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+        PLAYER_SpendStatPointsOnStrength(pUnit, 1);
       return 1;
       case 1:
         PLAYER_AddEnergyStatPoints(pUnit, 1);
       return 1;
       case 2:
-        D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, -1, 0);
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_dexterity, 1, 0);
-      D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+        PLAYER_SpendStatPointsOnDexterity(pUnit, 1);
       return 1;
       case 3:
         PLAYER_AddVitalityStatPoints(1, pUnit);
@@ -380,6 +391,11 @@ BOOL __fastcall PLAYER_AssignStatPoint(D2UnitStrc * pUnit, uint32_t eStatType) {
     }
 
     return 0;
+}
+
+// The number of 32-bit words a unit's state flag array holds, one bit per States.txt row.
+static inline int SUNITMSG_GetStateFlagWordCount() {
+    return (D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f) / 32;
 }
 
 // Send all active buff/debuff states for unit to client. Iterates state flags, encodes state list via bit buffer with per-state stat lists using ItemStatCost config. Sends via 0xA8 opcode.
@@ -417,8 +433,7 @@ void __fastcall PLAYER_SendStateListToClient(D2UnitStrc * pUnit, D2ClientStrc * 
     if (pUnit && pClient) {
       int* _Src;
       _Src = D2Common::DATATBLS::ItemStats::thunk_UNIT_GetStateList_StateFlags(pUnit);
-      nFlagDwordCount = D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f;
-      nFlagDwordCount = nFlagDwordCount / 32;
+      nFlagDwordCount = SUNITMSG_GetStateFlagWordCount();
       nStateFlagDwordCount = nFlagDwordCount;
       memcpy(aStateFlagDwords, _Src, nFlagDwordCount * sizeof(aStateFlagDwords[0]));
       sPacket.nUnitGUID = pUnit->nUnitGUID;
@@ -532,7 +547,6 @@ void __fastcall PLAYER_SendStateListToClient(D2UnitStrc * pUnit, D2ClientStrc * 
 
 // Send stat changes (buffs/debuffs) to client. Iterates state flags, checks which are new/ending, encodes changed stats into bit buffer with ItemStatCost config, sends via 0xA7/0xA8/0xA9 opcodes.
 void __fastcall PLAYER_SendStateDeltaToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    int nFlagDwordCountTmp;
     uint32_t nSetBitIdx;
     eD2States eCurState;
     D2StatListExStrc* pStatListEx;
@@ -567,8 +581,7 @@ void __fastcall PLAYER_SendStateDeltaToClient(D2UnitStrc * pUnit, D2ClientStrc *
     if (pUnit && pClient) {
       int* _Src;
       _Src = D2Common::DATATBLS::ItemStats::STATES_AssertGetGfxFlags(pUnit);
-      nFlagDwordCountTmp = D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f;
-      nFlagDwordCount = nFlagDwordCountTmp / 32;
+      nFlagDwordCount = SUNITMSG_GetStateFlagWordCount();
       nStateFlagDwordCount = nFlagDwordCount;
       memcpy(aStateFlagDwords, _Src, nFlagDwordCount * sizeof(aStateFlagDwords[0]));
       eUnitType = pUnit->eUnitType;
@@ -760,6 +773,20 @@ void __fastcall UNITMSG_SendSoundPacketToClient(D2UnitStrc * pUnit, D2ClientStrc
     GAME::SCmd::NET_D2GS_SERVER_Send_0x2C_PlaySound(pClient, &sPacket);
 }
 
+// Appends pMsg to the tail of the unit's outbound message queue and flags the unit for a network update.
+// 1.14d mac: 00284da0
+static inline void SUNITMSG_AppendMessage(D2UnitStrc * pUnit, D2SUnitMsgStrc * pMsg) {
+    if (!pUnit->pMsgFirst) {
+      pUnit->pMsgFirst = pMsg;
+    }
+    if (pUnit->pMsgLast) {
+      pUnit->pMsgLast->pNext = pMsg;
+    }
+
+    pUnit->pMsgLast = pMsg;
+    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+}
+
 // @sourcefile .\UNIT\SUnitMsg.cpp
 // 1.14d mac: 00284d1a
 void __fastcall UnitQueuePacket0x99(D2UnitStrc * pUnit, int32_t nSkillId, uint8_t byArg1, uint8_t byArg2, uint32_t dwTargetGUID, uint8_t bParam)
@@ -774,17 +801,7 @@ void __fastcall UnitQueuePacket0x99(D2UnitStrc * pUnit, int32_t nSkillId, uint8_
     pMsg->uArgs.s99.nSkillId = nSkillId;
     pMsg->uArgs.s99.dwTargetGUID = dwTargetGUID;
     pMsg->uArgs.s99.field_0x8 = bParam;
-    if (!pUnit->pMsgFirst) {
-      pUnit->pMsgFirst = pMsg;
-    }
-
-    D2SUnitMsgStrc** pMsgQueueTail = &pUnit->pMsgLast->pNext;
-    if (pMsgQueueTail) {
-      *pMsgQueueTail = pMsg;
-    }
-
-    pUnit->pMsgLast = pMsg;
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    SUNITMSG_AppendMessage(pUnit, pMsg);
 }
 
 // @sourcefile .\UNIT\SUnitMsg.cpp
@@ -800,17 +817,7 @@ void __fastcall UnitQueuePacket0x9A(D2UnitStrc * pUnit, int32_t nSkillId, uint8_
     pMsg->uArgs.s9A.nSkillId = nSkillId;
     pMsg->uArgs.s9A.nTargetY = wTargetY;
     pMsg->uArgs.s9A.field_0x8 = bParam;
-    if (!pUnit->pMsgFirst) {
-      pUnit->pMsgFirst = pMsg;
-    }
-
-    D2SUnitMsgStrc** pMsgTailNext = &pUnit->pMsgLast->pNext;
-    if (pMsgTailNext) {
-      *pMsgTailNext = pMsg;
-    }
-
-    pUnit->pMsgLast = pMsg;
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    SUNITMSG_AppendMessage(pUnit, pMsg);
 }
 
 // Allocates a 0x14-byte D2SUnitMsgStrc with packet id 0x9E (stat update) and enqueues it on pUnit's message list. Payload: unit GUID (4B), stat id (1B), new stat value (4B). Asserts eUnitStat <= 0xFE. Calls ROOM_LinkUnitToUpdateList to mark unit dirty.
@@ -841,15 +848,7 @@ void __fastcall UnitQueuePacket0x9E(D2UnitStrc * pUnit, uint16_t eUnitStat, uint
     pMsg->uArgs.s9E.nUnitGUID = nUnitGUID;
     pMsg->uArgs.s9E.nStatId = (uint8_t)eUnitStat;
     pMsg->uArgs.s9E.dwStatValue = dwStatValue;
-    if (!pUnit->pMsgFirst) {
-      pUnit->pMsgFirst = pMsg;
-    }
-    if (pUnit->pMsgLast) {
-      pUnit->pMsgLast->pNext = pMsg;
-    }
-
-    pUnit->pMsgLast = pMsg;
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    SUNITMSG_AppendMessage(pUnit, pMsg);
 }
 
 // Allocates a 0x18-byte D2SUnitMsgStrc with packet id 0xA1 (stat change notification) and enqueues it on pUnit's message list only if nOldValue != nNewValue. Payload: unit GUID, nParam (1B), old value (4B), new value (4B). Asserts nParam <= 0xFE. Marks unit dirty via ROOM_LinkUnitToUpdateList.
@@ -883,15 +882,7 @@ void __fastcall UnitQueuePacket0xA1(D2UnitStrc * pUnit, uint16_t nStatId, int32_
     pMsg->uArgs.sA1.nStatId = (uint8_t)nStatId;
     pMsg->uArgs.sA1.nOldValue = nOldValue;
     pMsg->uArgs.sA1.nNewValue = nNewValue;
-    if (!pUnit->pMsgFirst) {
-      pUnit->pMsgFirst = pMsg;
-    }
-    if (pUnit->pMsgLast) {
-      pUnit->pMsgLast->pNext = pMsg;
-    }
-
-    pUnit->pMsgLast = pMsg;
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    SUNITMSG_AppendMessage(pUnit, pMsg);
 }
 
 // @sourcefile .\UNIT\SUnitMsg.cpp
@@ -903,15 +894,7 @@ void __fastcall UnitQueuePacket0xAB(D2UnitStrc * pUnit, uint8_t nHpPercent128) {
     pMsg->uArgs.sAB.nUnitType = !pUnit ? 6 : pUnit->eUnitType;
     pMsg->uArgs.sAB.nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
     pMsg->uArgs.sAB.nHpPercent128 = nHpPercent128;
-    if (!pUnit->pMsgFirst) {
-      pUnit->pMsgFirst = pMsg;
-    }
-    if (pUnit->pMsgLast) {
-      pUnit->pMsgLast->pNext = pMsg;
-    }
-
-    pUnit->pMsgLast = pMsg;
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    SUNITMSG_AppendMessage(pUnit, pMsg);
 }
 
 // Allocates one 0x28-byte D2SUnitMsgStrc from pUnit->pMemory with packet id 0xA3 (unit message) and enqueues it on pUnit's message list (pMsgFirst/pMsgLast, +0xEC/+0xF0). First block carries wArg1/wArg2/byParam and the source unit's type+GUID; second block carries dwParam1/dwParam2 and the target unit (pTarget) type+GUID, or GUID -1 when pTarget is NULL. Marks pUnit dirty via ROOM_LinkUnitToUpdateList.
@@ -936,15 +919,7 @@ void __fastcall SERVER_SendUnitMessagePacket(D2UnitStrc * pUnit, D2UnitStrc * pT
       pMsg->uArgs.sA3.nTargetGUID = -1;
     }
 
-    if (!pUnit->pMsgFirst) {
-      pUnit->pMsgFirst = pMsg;
-    }
-    if (pUnit->pMsgLast) {
-      pUnit->pMsgLast->pNext = pMsg;
-    }
-
-    pUnit->pMsgLast = pMsg;
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    SUNITMSG_AppendMessage(pUnit, pMsg);
 }
 
 // Clears STATE_skill_move on pUnit, allocates a D2SUnitMsgStrc (packet 0xA5) from the unit's memory pool, fills in the unit type, GUID, and wParam, appends it to the unit's message queue (pMsgFirst/pMsgLast), then calls ROOM_LinkUnitToUpdateList to schedule the unit for a network update.
@@ -959,15 +934,7 @@ void __fastcall UnitQueuePacket0xA5(D2UnitStrc * pUnit, int wSkillId) {
     pMsg->uArgs.sA5.nUnitType = !pUnit ? 6 : pUnit->eUnitType;
     pMsg->uArgs.sA5.nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
     pMsg->uArgs.sA5.nSkillId = wSkillId;
-    if (!pUnit->pMsgFirst) {
-      pUnit->pMsgFirst = pMsg;
-    }
-    if (pUnit->pMsgLast) {
-      pUnit->pMsgLast->pNext = pMsg;
-    }
-
-    pUnit->pMsgLast = pMsg;
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    SUNITMSG_AppendMessage(pUnit, pMsg);
 }
 
 // @sourcefile .\UNIT\SUnitMsg.cpp
@@ -984,15 +951,7 @@ void __fastcall SERVER_UnitQueuePacket0xA4(D2UnitStrc * pUnit, int32_t nClassId)
     pMsg->nOpcode = 0xa4;
     pMsg->pNext = 0;
     pMsg->uArgs.sA4.nClassId = nClassId;
-    if (!pUnit->pMsgFirst) {
-      pUnit->pMsgFirst = pMsg;
-    }
-    if (pUnit->pMsgLast) {
-      pUnit->pMsgLast->pNext = pMsg;
-    }
-
-    pUnit->pMsgLast = pMsg;
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    SUNITMSG_AppendMessage(pUnit, pMsg);
 }
 
 // @sourcefile .\UNIT\SUnitMsg.cpp
@@ -1011,15 +970,7 @@ void __fastcall SERVER_SendPacket0x23(D2UnitStrc * pMemory, int byTypeId, uint16
     pMsg->uArgs.s23.nSkillSlot = (uint8_t)byTypeId;
     pMsg->uArgs.s23.nSkillId = wCoords;
     pMsg->uArgs.s23.dwSkillOwnerGUID = dwData;
-    if (!pMemory->pMsgFirst) {
-      pMemory->pMsgFirst = pMsg;
-    }
-    if (pMemory->pMsgLast) {
-      pMemory->pMsgLast->pNext = pMsg;
-    }
-
-    pMemory->pMsgLast = pMsg;
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pMemory);
+    SUNITMSG_AppendMessage(pMemory, pMsg);
 }
 
 // Drains a unit's outbound message queue and sends each pending packet to the given client. Iterates pUnit->pMsgFirst, dispatching on nPacketId: 0x23=SetSkill, 0x99=UnitCastSkill (targeted), 0x9A=UnitCastSkill (XY), 0x9E=MercAttribute, 0xA1=MercExperience, 0xA3=SkillAuraStat, 0xA4=BaalWaves, 0xA5=StateSkillMove, 0xAB=NpcHeal (only if attacker can legally attack the unit).
@@ -1231,5 +1182,10 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
 }
 
 static void * keep_005706a0 = (0 ? (PLAYER_SetStartingLevelForAct(*(uint8_t *)0, *(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00570870 = (0 ? (PLAYER_BroadcastPartyInfo(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00570a50 = (0 ? (PLAYER_SpendStatPointsOnStrength(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00570b30 = (0 ? (PLAYER_SpendStatPointsOnDexterity(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00570e10 = (0 ? (SUNITMSG_GetStateFlagWordCount(), (void *)0) : (void *)0);
+static void * keep_00571790 = (0 ? (SUNITMSG_AppendMessage(*(D2UnitStrc * *)0, *(D2SUnitMsgStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::SUnitMsg

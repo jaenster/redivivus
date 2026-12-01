@@ -112,6 +112,30 @@
       ]
     },
     {
+      "name": "PLAYER_BroadcastPartyInfo",
+      "address": "00570870",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00570870"
+        }
+      ],
+      "namespace": "D2Game::UNIT::SUnitMsg",
+      "calledFunctions": [
+        "PLAYER_BroadcastPartyInfo"
+      ],
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "PLAYERSTATS_LevelUp",
       "address": "00570880",
       "lines": [
@@ -161,6 +185,30 @@
       ]
     },
     {
+      "name": "PLAYER_SpendStatPointsOnStrength",
+      "address": "00570a50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00570a50"
+        }
+      ],
+      "namespace": "D2Game::UNIT::SUnitMsg",
+      "calledFunctions": [
+        "PLAYER_SpendStatPointsOnStrength"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "EDI:4"
+        ],
+        [
+          "nPoints",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
       "name": "PLAYER_AddEnergyStatPoints",
       "address": "00570a80",
       "lines": [
@@ -190,6 +238,30 @@
         [
           "nPoints",
           "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "PLAYER_SpendStatPointsOnDexterity",
+      "address": "00570b30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00570b30"
+        }
+      ],
+      "namespace": "D2Game::UNIT::SUnitMsg",
+      "calledFunctions": [
+        "PLAYER_SpendStatPointsOnDexterity"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "EDI:4"
+        ],
+        [
+          "nPoints",
+          "ESI:4"
         ]
       ]
     },
@@ -294,6 +366,20 @@
           "eStatType",
           "EDX:4"
         ]
+      ]
+    },
+    {
+      "name": "SUNITMSG_GetStateFlagWordCount",
+      "address": "00570e10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00570e10"
+        }
+      ],
+      "namespace": "D2Game::UNIT::SUnitMsg",
+      "calledFunctions": [
+        "SUNITMSG_GetStateFlagWordCount"
       ]
     },
     {
@@ -569,6 +655,30 @@
         ],
         [
           "pClient",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "SUNITMSG_AppendMessage",
+      "address": "00571790",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00571790"
+        }
+      ],
+      "namespace": "D2Game::UNIT::SUnitMsg",
+      "calledFunctions": [
+        "SUNITMSG_AppendMessage"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "EAX:4"
+        ],
+        [
+          "pMsg",
           "EDX:4"
         ]
       ]

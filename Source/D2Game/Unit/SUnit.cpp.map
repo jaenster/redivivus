@@ -63,6 +63,30 @@
       ]
     },
     {
+      "name": "SUNIT_FillWarpData",
+      "address": "00552de0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00552de0"
+        }
+      ],
+      "namespace": "D2Game::UNIT::SUnit",
+      "calledFunctions": [
+        "SUNIT_FillWarpData"
+      ],
+      "paramStorage": [
+        [
+          "pUnit",
+          "EAX:4"
+        ],
+        [
+          "nUnitGUID",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "SetSeed",
       "address": "00552df0",
       "lines": [
