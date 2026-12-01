@@ -4,6 +4,105 @@
   "file": "Source/D2Common/Path/PathWF.cpp",
   "functions": [
     {
+      "name": "DRLGPATH_GetSquaredDistancePacked",
+      "address": "0067b9c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0067b9c0"
+        }
+      ],
+      "namespace": "D2Common::Drlg::Path",
+      "calledFunctions": [
+        "DRLGPATH_GetSquaredDistancePacked"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "d0b8261e",
+      "paramStorage": [
+        [
+          "nPackedA",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nPackedB",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGPATH_BuildBresenhamPointList",
+      "address": "0067b9f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0067b9f0"
+        }
+      ],
+      "namespace": "D2Common::Drlg::Path",
+      "calledFunctions": [
+        "DRLGPATH_BuildBresenhamPointList"
+      ],
+      "usedTypes": [
+        "D2PathPointStrc",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "73c3b88a",
+      "paramStorage": [
+        [
+          "nSrcPacked",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nDstPacked",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nMaxSteps",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pnInitDir",
+          "Stack[0x10]:4"
+        ],
+        [
+          "pwPointsBuf",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGPATH_GetDirectionLookupFromPacked",
+      "address": "0067bbc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0067bbc0"
+        }
+      ],
+      "namespace": "D2Common::Drlg::Path",
+      "calledFunctions": [
+        "DRLGPATH_GetDirectionLookupFromPacked"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "b10492fa",
+      "paramStorage": [
+        [
+          "nSrcPacked",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nDstPacked",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
       "name": "DRLGPATH_TryStepWithFallbackDirections",
       "address": "0067bbf0",
       "lines": [
