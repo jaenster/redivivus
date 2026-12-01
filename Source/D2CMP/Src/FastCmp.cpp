@@ -344,103 +344,74 @@ void __fastcall FASTCMP_DecompressRLEWithBlend(uint8_t * pbSrcStream, uint8_t * 
 
 // 1.14d mac: 0012f108
 void __fastcall FASTCMP_DecompressRLEWithBlendAndClip(uint8_t * pRLEData, uint8_t * nDstBase, int32_t nRows, int32_t nStride, int32_t nClipStartX, int32_t nDrawStartX, int32_t nDrawEndX, uint8_t * pPaletteTrans, uint8_t * nBlendTableOffset) {
-    uint8_t bRLEToken;
-    int nRunLen;
-    uint32_t nClipCount;
-    uint8_t* pbSrcClipped;
-    uint8_t* pbDstClipped;
-    int nFullChunks;
-    uint32_t nRemainder;
-    uint8_t* nBlendTableBase;
-    int nPaletteTrans;
-    uint8_t* pbVar1 = pPaletteTrans;
-    int32_t nXPos = nClipStartX;
+    int32_t nStartX = nClipStartX;
+    uint8_t* pNextRow = nDstBase + nStride;
     while (true) {
-      uint8_t* nNextRowOffset; // steer-ok: generated form, kept as emitted
-      nNextRowOffset = nDstBase + nStride;
-      nClipStartX = nXPos;
-      do {
-        while (true) {
-          bRLEToken = *pRLEData;
-          pRLEData++;
-          if (bRLEToken & 0x80) {
-            break;
-          }
-
-          nPaletteTrans = (int)(nDrawStartX - nClipStartX);
-          if (nPaletteTrans < 0) {
-            nPaletteTrans = 0;
-          }
-
-          nRunLen = -nClipStartX + nDrawEndX;
-          nFullChunks = (int)(char)bRLEToken;
-          if (nRunLen > nFullChunks) {
-            nRunLen = nFullChunks;
-          }
-
-          nClipCount = nRunLen - nPaletteTrans;
-          if ((int)nClipCount > 0) {
-            pbSrcClipped = pRLEData + nPaletteTrans;
-            pbDstClipped = nDstBase + nPaletteTrans;
-            nRemainder = nClipCount & 7;
-            nRunLen = (int)nClipCount >> 3;
-            switch (nRemainder) {
-              case 7:
-                pbDstClipped[6] = nBlendTableOffset[((uint32_t)pbDstClipped[6] << 8) + (uint32_t)pbVar1[pbSrcClipped[6]]];
-              case 6:
-                pbDstClipped[5] = nBlendTableOffset[((uint32_t)pbDstClipped[5] << 8) + (uint32_t)pbVar1[pbSrcClipped[5]]];
-              case 5:
-                pbDstClipped[4] = nBlendTableOffset[((uint32_t)pbDstClipped[4] << 8) + (uint32_t)pbVar1[pbSrcClipped[4]]];
-              case 4:
-                pbDstClipped[3] = nBlendTableOffset[((uint32_t)pbDstClipped[3] << 8) + (uint32_t)pbVar1[pbSrcClipped[3]]];
-              case 3:
-                pbDstClipped[2] = nBlendTableOffset[((uint32_t)pbDstClipped[2] << 8) + (uint32_t)pbVar1[pbSrcClipped[2]]];
-              case 2:
-                pbDstClipped[1] = nBlendTableOffset[((uint32_t)pbDstClipped[1] << 8) + (uint32_t)pbVar1[pbSrcClipped[1]]];
-              case 1:
-                *pbDstClipped = nBlendTableOffset[((uint32_t)*pbDstClipped << 8) + (uint32_t)pbVar1[*pbSrcClipped]];
-              case 0:
-                pbDstClipped += nRemainder;
-              pbSrcClipped += nRemainder;
-              for (; nRunLen; nRunLen--) {
-                pbDstClipped[7] = nBlendTableOffset[((uint32_t)pbDstClipped[7] << 8) + (uint32_t)pbVar1[pbSrcClipped[7]]];
-                pbDstClipped[6] = nBlendTableOffset[((uint32_t)pbDstClipped[6] << 8) + (uint32_t)pbVar1[pbSrcClipped[6]]];
-                pbDstClipped[5] = nBlendTableOffset[((uint32_t)pbDstClipped[5] << 8) + (uint32_t)pbVar1[pbSrcClipped[5]]];
-                pbDstClipped[4] = nBlendTableOffset[((uint32_t)pbDstClipped[4] << 8) + (uint32_t)pbVar1[pbSrcClipped[4]]];
-                pbDstClipped[3] = nBlendTableOffset[((uint32_t)pbDstClipped[3] << 8) + (uint32_t)pbVar1[pbSrcClipped[3]]];
-                pbDstClipped[2] = nBlendTableOffset[((uint32_t)pbDstClipped[2] << 8) + (uint32_t)pbVar1[pbSrcClipped[2]]];
-                pbDstClipped[1] = nBlendTableOffset[((uint32_t)pbDstClipped[1] << 8) + (uint32_t)pbVar1[pbSrcClipped[1]]];
-                *pbDstClipped = nBlendTableOffset[((uint32_t)*pbDstClipped << 8) + (uint32_t)pbVar1[*pbSrcClipped]];
-                pbDstClipped += 8;
-                pbSrcClipped += 8;
-              }
-
-              default:
-                nClipStartX += nFullChunks;
-              pRLEData += nFullChunks;
-              nDstBase += nFullChunks;
+        char nToken = (char)*pRLEData++;
+        if (nToken < 0) {
+            nToken &= 0x7f;
+            if (!nToken) {
+                if (!--nRows) {
+                    return;
+                }
+                nClipStartX = nStartX;
+                nDstBase = pNextRow;
+                pNextRow += nStride;
+            } else {
+                nClipStartX += nToken;
+                nDstBase += nToken;
             }
-          } else {
-            nClipStartX += nFullChunks;
-            pRLEData += nFullChunks;
-            nDstBase += nFullChunks;
-          }
+            continue;
         }
 
-        bRLEToken &= 0x7f;
-        if (!bRLEToken) {
-          break;
+        int nSkip = nDrawStartX - nClipStartX;
+        if (nSkip < 0) {
+            nSkip = 0;
         }
-
-        nClipStartX += (char)bRLEToken;
-        nDstBase += (char)bRLEToken;
-      } while (true);
-
-      nRows--;
-      nDstBase = nNextRowOffset;
-      if (!nRows) {
-        return;
-      }
+        int nEnd = nDrawEndX - nClipStartX;
+        if (nEnd > nToken) {
+            nEnd = nToken;
+        }
+        int nCount = nEnd - nSkip;
+        if (nCount > 0) {
+            uint8_t* pSrcRun = pRLEData;
+            uint8_t* pDstRun = nDstBase;
+            pRLEData += nSkip;
+            nDstBase += nSkip;
+            nCount >>= 3;
+            int nRemainder = (nEnd - nSkip) & 7;
+            switch (nRemainder) {
+                case 7: nDstBase[6] = nBlendTableOffset[(nDstBase[6] << 8) + pPaletteTrans[pRLEData[6]]];
+                case 6: nDstBase[5] = nBlendTableOffset[(nDstBase[5] << 8) + pPaletteTrans[pRLEData[5]]];
+                case 5: nDstBase[4] = nBlendTableOffset[(nDstBase[4] << 8) + pPaletteTrans[pRLEData[4]]];
+                case 4: nDstBase[3] = nBlendTableOffset[(nDstBase[3] << 8) + pPaletteTrans[pRLEData[3]]];
+                case 3: nDstBase[2] = nBlendTableOffset[(nDstBase[2] << 8) + pPaletteTrans[pRLEData[2]]];
+                case 2: nDstBase[1] = nBlendTableOffset[(nDstBase[1] << 8) + pPaletteTrans[pRLEData[1]]];
+                case 1: nDstBase[0] = nBlendTableOffset[(nDstBase[0] << 8) + pPaletteTrans[pRLEData[0]]];
+                case 0:
+                    nDstBase += nRemainder;
+                    pRLEData += nRemainder;
+                    while (nCount--) {
+                        nDstBase[7] = nBlendTableOffset[(nDstBase[7] << 8) + pPaletteTrans[pRLEData[7]]];
+                        nDstBase[6] = nBlendTableOffset[(nDstBase[6] << 8) + pPaletteTrans[pRLEData[6]]];
+                        nDstBase[5] = nBlendTableOffset[(nDstBase[5] << 8) + pPaletteTrans[pRLEData[5]]];
+                        nDstBase[4] = nBlendTableOffset[(nDstBase[4] << 8) + pPaletteTrans[pRLEData[4]]];
+                        nDstBase[3] = nBlendTableOffset[(nDstBase[3] << 8) + pPaletteTrans[pRLEData[3]]];
+                        nDstBase[2] = nBlendTableOffset[(nDstBase[2] << 8) + pPaletteTrans[pRLEData[2]]];
+                        nDstBase[1] = nBlendTableOffset[(nDstBase[1] << 8) + pPaletteTrans[pRLEData[1]]];
+                        nDstBase[0] = nBlendTableOffset[(nDstBase[0] << 8) + pPaletteTrans[pRLEData[0]]];
+                        nDstBase += 8;
+                        pRLEData += 8;
+                    }
+            }
+            nClipStartX += nToken;
+            pRLEData = pSrcRun + nToken;
+            nDstBase = pDstRun + nToken;
+        } else {
+            nClipStartX += nToken;
+            pRLEData += nToken;
+            nDstBase += nToken;
+        }
     }
 }
 
@@ -502,102 +473,75 @@ void __fastcall FASTCMP_DecompressRLEWithLookup2(uint8_t * pbSrcStream, uint8_t 
 
 // 1.14d mac: 0012f64c
 void __fastcall FASTCMP_DecompressRLEWithLookup2AndClip(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pLookupTable1, uint8_t * pLookupTable2) {
-    uint8_t bRLEToken;
-    int nRunLen;
-    uint32_t nClipCount;
-    uint8_t* pbSrcClipped;
-    uint8_t* puDstClipped;
-    int nFullChunks;
-    uint32_t nRemainder;
-    int nLookupTable1;
-    uint8_t* pColorLUT = pLookupTable1;
-    int32_t nXPos = nDrawX;
+    int32_t nStartX = nDrawX;
+    uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
-      uint8_t* nDstRowStart;
-      nDstRowStart = pDstBuffer + nDstPitch;
-      nDrawX = nXPos;
-      do {
-        while (true) {
-          bRLEToken = *pbSrcStream;
-          pbSrcStream++;
-          if (bRLEToken & 0x80) {
-            break;
-          }
-
-          nLookupTable1 = (int)(nClipLeft - nDrawX);
-          if (nLookupTable1 < 0) {
-            nLookupTable1 = 0x0;
-          }
-
-          nRunLen = -nDrawX + nClipRight;
-          nFullChunks = (int)(char)bRLEToken;
-          if (nRunLen > nFullChunks) {
-            nRunLen = nFullChunks;
-          }
-
-          nClipCount = nRunLen - nLookupTable1;
-          if ((int)nClipCount > 0) {
-            pbSrcClipped = pbSrcStream + nLookupTable1;
-            puDstClipped = pDstBuffer + nLookupTable1;
-            nRemainder = nClipCount & 7;
-            nRunLen = (int)nClipCount >> 3;
-            switch (nRemainder) {
-              case 7:
-                puDstClipped[6] = pColorLUT[pLookupTable2[pbSrcClipped[6]]];
-              case 6:
-                puDstClipped[5] = pColorLUT[pLookupTable2[pbSrcClipped[5]]];
-              case 5:
-                puDstClipped[4] = pColorLUT[pLookupTable2[pbSrcClipped[4]]];
-              case 4:
-                puDstClipped[3] = pColorLUT[pLookupTable2[pbSrcClipped[3]]];
-              case 3:
-                puDstClipped[2] = pColorLUT[pLookupTable2[pbSrcClipped[2]]];
-              case 2:
-                puDstClipped[1] = pColorLUT[pLookupTable2[pbSrcClipped[1]]];
-              case 1:
-                *puDstClipped = pColorLUT[pLookupTable2[*pbSrcClipped]];
-              case 0:
-                puDstClipped += nRemainder;
-              pbSrcClipped += nRemainder;
-              for (; nRunLen; nRunLen--) {
-                puDstClipped[7] = pColorLUT[pLookupTable2[pbSrcClipped[7]]];
-                puDstClipped[6] = pColorLUT[pLookupTable2[pbSrcClipped[6]]];
-                puDstClipped[5] = pColorLUT[pLookupTable2[pbSrcClipped[5]]];
-                puDstClipped[4] = pColorLUT[pLookupTable2[pbSrcClipped[4]]];
-                puDstClipped[3] = pColorLUT[pLookupTable2[pbSrcClipped[3]]];
-                puDstClipped[2] = pColorLUT[pLookupTable2[pbSrcClipped[2]]];
-                puDstClipped[1] = pColorLUT[pLookupTable2[pbSrcClipped[1]]];
-                *puDstClipped = pColorLUT[pLookupTable2[*pbSrcClipped]];
-                puDstClipped += 8;
-                pbSrcClipped += 8;
-              }
-
-              default:
-                nDrawX += nFullChunks;
-              pbSrcStream += nFullChunks;
-              pDstBuffer += nFullChunks;
+        char nToken = (char)*pbSrcStream++;
+        if (nToken < 0) {
+            nToken &= 0x7f;
+            if (!nToken) {
+                if (!--nRowCount) {
+                    return;
+                }
+                nDrawX = nStartX;
+                pDstBuffer = pNextRow;
+                pNextRow += nDstPitch;
+            } else {
+                nDrawX += nToken;
+                pDstBuffer += nToken;
             }
-          } else {
-            nDrawX += nFullChunks;
-            pbSrcStream += nFullChunks;
-            pDstBuffer += nFullChunks;
-          }
+            continue;
         }
-
-        bRLEToken &= 0x7f;
-        if (!bRLEToken) {
-          break;
+        int nSkip = nClipLeft - nDrawX;
+        if (nSkip < 0) {
+            nSkip = 0;
         }
-
-        nDrawX += (char)bRLEToken;
-        pDstBuffer += (char)bRLEToken;
-      } while (true);
-
-      nRowCount--;
-      pDstBuffer = nDstRowStart;
-      if (!nRowCount) {
-        return;
-      }
+        int nEnd = nClipRight - nDrawX;
+        if (nEnd > nToken) {
+            nEnd = nToken;
+        }
+        int nCount = nEnd - nSkip;
+        if (nCount > 0) {
+            uint8_t* pSrcRun = pbSrcStream;
+            uint8_t* pDstRun = pDstBuffer;
+            pbSrcStream += nSkip;
+            pDstBuffer += nSkip;
+            nCount >>= 3;
+            switch ((nEnd - nSkip) & 7) {
+                case 7: pDstBuffer[6] = pLookupTable1[pLookupTable2[pbSrcStream[6]]];
+                case 6: pDstBuffer[5] = pLookupTable1[pLookupTable2[pbSrcStream[5]]];
+                case 5: pDstBuffer[4] = pLookupTable1[pLookupTable2[pbSrcStream[4]]];
+                case 4: pDstBuffer[3] = pLookupTable1[pLookupTable2[pbSrcStream[3]]];
+                case 3: pDstBuffer[2] = pLookupTable1[pLookupTable2[pbSrcStream[2]]];
+                case 2: pDstBuffer[1] = pLookupTable1[pLookupTable2[pbSrcStream[1]]];
+                case 1: pDstBuffer[0] = pLookupTable1[pLookupTable2[pbSrcStream[0]]];
+                case 0:
+                    pDstBuffer += (nEnd - nSkip) & 7;
+                    pbSrcStream += (nEnd - nSkip) & 7;
+                    if (nCount) {
+                        do {
+                            pDstBuffer[7] = pLookupTable1[pLookupTable2[pbSrcStream[7]]];
+                            pDstBuffer[6] = pLookupTable1[pLookupTable2[pbSrcStream[6]]];
+                            pDstBuffer[5] = pLookupTable1[pLookupTable2[pbSrcStream[5]]];
+                            pDstBuffer[4] = pLookupTable1[pLookupTable2[pbSrcStream[4]]];
+                            pDstBuffer[3] = pLookupTable1[pLookupTable2[pbSrcStream[3]]];
+                            pDstBuffer[2] = pLookupTable1[pLookupTable2[pbSrcStream[2]]];
+                            pDstBuffer[1] = pLookupTable1[pLookupTable2[pbSrcStream[1]]];
+                            pDstBuffer[0] = pLookupTable1[pLookupTable2[pbSrcStream[0]]];
+                            --nCount;
+                            pDstBuffer += 8;
+                            pbSrcStream += 8;
+                        } while (nCount);
+                    }
+            }
+            nDrawX += nToken;
+            pbSrcStream = pSrcRun + nToken;
+            pDstBuffer = pDstRun + nToken;
+            continue;
+        }
+        nDrawX += nToken;
+        pbSrcStream += nToken;
+        pDstBuffer += nToken;
     }
 }
 
@@ -657,102 +601,76 @@ void __fastcall FASTCMP_DecompressRLEWithLookup1(uint8_t * pbSrcStream, uint8_t 
 }
 
 void __fastcall FASTCMP_DecompressRLEWithLookup1AndClip(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pLookupTable) {
-    int nRunLen;
-    uint32_t nClipCount;
-    uint32_t nRemainder;
-    uint8_t* pbSrcClipped;
-    uint8_t* puDstClipped;
-    uint8_t bRLEToken;
-    int nFullChunks;
-    int nLookupTable;
-    uint8_t* pColorLUT = pLookupTable;
-    int32_t nXPos = nDrawX;
+    int32_t nStartX = nDrawX;
+    uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
-      uint8_t* nDstRowStart;
-      nDstRowStart = pDstBuffer + nDstPitch;
-      nDrawX = nXPos;
-      do {
-        while (true) {
-          bRLEToken = *pbSrcStream;
-          pbSrcStream++;
-          if (bRLEToken & 0x80) {
-            break;
-          }
-
-          nLookupTable = (int)(nClipLeft - nDrawX);
-          if (nLookupTable < 0) {
-            nLookupTable = 0x0;
-          }
-
-          nRunLen = -nDrawX + nClipRight;
-          nFullChunks = (int)(char)bRLEToken;
-          if (nRunLen > nFullChunks) {
-            nRunLen = nFullChunks;
-          }
-
-          nClipCount = nRunLen - nLookupTable;
-          if ((int)nClipCount > 0) {
-            nRemainder = nClipCount & 7;
-            nRunLen = (int)nClipCount >> 3;
-            pbSrcClipped = pbSrcStream + nLookupTable;
-            puDstClipped = pDstBuffer + nLookupTable;
-            switch (nRemainder) {
-              case 7:
-                puDstClipped[6] = pColorLUT[pbSrcClipped[6]];
-              case 6:
-                puDstClipped[5] = pColorLUT[pbSrcClipped[5]];
-              case 5:
-                puDstClipped[4] = pColorLUT[pbSrcClipped[4]];
-              case 4:
-                puDstClipped[3] = pColorLUT[pbSrcClipped[3]];
-              case 3:
-                puDstClipped[2] = pColorLUT[pbSrcClipped[2]];
-              case 2:
-                puDstClipped[1] = pColorLUT[pbSrcClipped[1]];
-              case 1:
-                *puDstClipped = pColorLUT[*pbSrcClipped];
-              case 0:
-                puDstClipped += nRemainder;
-              pbSrcClipped += nRemainder;
-              for (; nRunLen; nRunLen--) {
-                puDstClipped[7] = pColorLUT[pbSrcClipped[7]];
-                puDstClipped[6] = pColorLUT[pbSrcClipped[6]];
-                puDstClipped[5] = pColorLUT[pbSrcClipped[5]];
-                puDstClipped[4] = pColorLUT[pbSrcClipped[4]];
-                puDstClipped[3] = pColorLUT[pbSrcClipped[3]];
-                puDstClipped[2] = pColorLUT[pbSrcClipped[2]];
-                puDstClipped[1] = pColorLUT[pbSrcClipped[1]];
-                *puDstClipped = pColorLUT[*pbSrcClipped];
-                puDstClipped += 8;
-                pbSrcClipped += 8;
-              }
-
-              default:
-                nDrawX += nFullChunks;
-              pbSrcStream += nFullChunks;
-              pDstBuffer += nFullChunks;
+        char nToken = (char)*pbSrcStream++;
+        if (nToken < 0) {
+            nToken &= 0x7f;
+            if (!nToken) {
+                if (!--nRowCount) {
+                    return;
+                }
+                nDrawX = nStartX;
+                pDstBuffer = pNextRow;
+                pNextRow += nDstPitch;
+            } else {
+                nDrawX += nToken;
+                pDstBuffer += nToken;
             }
-          } else {
-            nDrawX += nFullChunks;
-            pbSrcStream += nFullChunks;
-            pDstBuffer += nFullChunks;
-          }
+            continue;
         }
-
-        bRLEToken &= 0x7f;
-        if (!bRLEToken) {
-          break;
+        int nSkip = nClipLeft - nDrawX;
+        if (nSkip < 0) {
+            nSkip = 0;
         }
-
-        nDrawX += (char)bRLEToken;
-        pDstBuffer += (char)bRLEToken;
-      } while (true);
-
-      nRowCount--;
-      pDstBuffer = nDstRowStart;
-      if (!nRowCount) {
-        return;
-      }
+        int nCount = nClipRight - nDrawX;
+        if (nCount > nToken) {
+            nCount = nToken;
+        }
+        nCount -= nSkip;
+        if (nCount > 0) {
+            int nBlocks = nCount >> 3;
+            uint8_t* pSrcRun = pbSrcStream;
+            uint8_t* pDstRun = pDstBuffer;
+            pbSrcStream += nSkip;
+            pDstBuffer += nSkip;
+            nCount &= 7;
+            switch (nCount) {
+                case 7: pDstBuffer[6] = pLookupTable[pbSrcStream[6]];
+                case 6: pDstBuffer[5] = pLookupTable[pbSrcStream[5]];
+                case 5: pDstBuffer[4] = pLookupTable[pbSrcStream[4]];
+                case 4: pDstBuffer[3] = pLookupTable[pbSrcStream[3]];
+                case 3: pDstBuffer[2] = pLookupTable[pbSrcStream[2]];
+                case 2: pDstBuffer[1] = pLookupTable[pbSrcStream[1]];
+                case 1: pDstBuffer[0] = pLookupTable[pbSrcStream[0]];
+                case 0:
+                    pDstBuffer += nCount;
+                    pbSrcStream += nCount;
+                    if (nBlocks) {
+                        do {
+                            pDstBuffer[7] = pLookupTable[pbSrcStream[7]];
+                            pDstBuffer[6] = pLookupTable[pbSrcStream[6]];
+                            pDstBuffer[5] = pLookupTable[pbSrcStream[5]];
+                            pDstBuffer[4] = pLookupTable[pbSrcStream[4]];
+                            pDstBuffer[3] = pLookupTable[pbSrcStream[3]];
+                            pDstBuffer[2] = pLookupTable[pbSrcStream[2]];
+                            pDstBuffer[1] = pLookupTable[pbSrcStream[1]];
+                            pDstBuffer[0] = pLookupTable[pbSrcStream[0]];
+                            --nBlocks;
+                            pDstBuffer += 8;
+                            pbSrcStream += 8;
+                        } while (nBlocks);
+                    }
+            }
+            nDrawX += nToken;
+            pbSrcStream = pSrcRun + nToken;
+            pDstBuffer = pDstRun + nToken;
+            continue;
+        }
+        nDrawX += nToken;
+        pbSrcStream += nToken;
+        pDstBuffer += nToken;
     }
 }
 
@@ -814,101 +732,74 @@ void __fastcall FASTCMP_DecompressRLEWithBlend2(uint8_t * pbSrcStream, uint8_t *
 
 // 1.14d mac: 0012ffc0
 void __fastcall FASTCMP_DecompressRLEWithBlend2AndClip(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pLookupTable, uint8_t * pBlendTable) {
-    uint8_t bRLEToken;
-    int nRunLen;
-    uint32_t nClipCount;
-    uint8_t* pbSrcClipped;
-    uint8_t* pbDstClipped;
-    int nFullChunks;
-    int nLookupTable;
-    uint8_t* pColorLUT = pLookupTable;
-    int32_t nXPos = nDrawX;
+    int32_t nStartX = nDrawX;
+    uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
-      uint8_t* nDstRowStart;
-      nDstRowStart = pDstBuffer + nDstPitch;
-      nDrawX = nXPos;
-      do {
-        while (true) {
-          bRLEToken = *pbSrcStream;
-          pbSrcStream++;
-          if (bRLEToken & 0x80) {
-            break;
-          }
-
-          nLookupTable = (int)(nClipLeft - nDrawX);
-          if (nLookupTable < 0) {
-            nLookupTable = 0x0;
-          }
-
-          nRunLen = -nDrawX + nClipRight;
-          nFullChunks = (int)(char)bRLEToken;
-          if (nRunLen > nFullChunks) {
-            nRunLen = nFullChunks;
-          }
-
-          nClipCount = nRunLen - nLookupTable;
-          if ((int)nClipCount > 0) {
-            nRunLen = (int)nClipCount >> 3;
-            nClipCount &= 7;
-            pbSrcClipped = pbSrcStream + nLookupTable;
-            pbDstClipped = pDstBuffer + nLookupTable;
-            switch (nClipCount) {
-              case 7:
-                pbDstClipped[6] = pBlendTable[((uint32_t)pbDstClipped[6] << 8) + (uint32_t)pColorLUT[pbSrcClipped[6]]];
-              case 6:
-                pbDstClipped[5] = pBlendTable[((uint32_t)pbDstClipped[5] << 8) + (uint32_t)pColorLUT[pbSrcClipped[5]]];
-              case 5:
-                pbDstClipped[4] = pBlendTable[((uint32_t)pbDstClipped[4] << 8) + (uint32_t)pColorLUT[pbSrcClipped[4]]];
-              case 4:
-                pbDstClipped[3] = pBlendTable[((uint32_t)pbDstClipped[3] << 8) + (uint32_t)pColorLUT[pbSrcClipped[3]]];
-              case 3:
-                pbDstClipped[2] = pBlendTable[((uint32_t)pbDstClipped[2] << 8) + (uint32_t)pColorLUT[pbSrcClipped[2]]];
-              case 2:
-                pbDstClipped[1] = pBlendTable[((uint32_t)pbDstClipped[1] << 8) + (uint32_t)pColorLUT[pbSrcClipped[1]]];
-              case 1:
-                *pbDstClipped = pBlendTable[((uint32_t)*pbDstClipped << 8) + (uint32_t)pColorLUT[*pbSrcClipped]];
-              case 0:
-                pbDstClipped += nClipCount;
-              pbSrcClipped += nClipCount;
-              for (; nRunLen; nRunLen--) {
-                pbDstClipped[7] = pBlendTable[((uint32_t)pbDstClipped[7] << 8) + (uint32_t)pColorLUT[pbSrcClipped[7]]];
-                pbDstClipped[6] = pBlendTable[((uint32_t)pbDstClipped[6] << 8) + (uint32_t)pColorLUT[pbSrcClipped[6]]];
-                pbDstClipped[5] = pBlendTable[((uint32_t)pbDstClipped[5] << 8) + (uint32_t)pColorLUT[pbSrcClipped[5]]];
-                pbDstClipped[4] = pBlendTable[((uint32_t)pbDstClipped[4] << 8) + (uint32_t)pColorLUT[pbSrcClipped[4]]];
-                pbDstClipped[3] = pBlendTable[((uint32_t)pbDstClipped[3] << 8) + (uint32_t)pColorLUT[pbSrcClipped[3]]];
-                pbDstClipped[2] = pBlendTable[((uint32_t)pbDstClipped[2] << 8) + (uint32_t)pColorLUT[pbSrcClipped[2]]];
-                pbDstClipped[1] = pBlendTable[((uint32_t)pbDstClipped[1] << 8) + (uint32_t)pColorLUT[pbSrcClipped[1]]];
-                *pbDstClipped = pBlendTable[((uint32_t)*pbDstClipped << 8) + (uint32_t)pColorLUT[*pbSrcClipped]];
-                pbDstClipped += 8;
-                pbSrcClipped += 8;
-              }
-
-              default:
-                nDrawX += nFullChunks;
-              pbSrcStream += nFullChunks;
-              pDstBuffer += nFullChunks;
+        char nToken = (char)*pbSrcStream++;
+        if (nToken < 0) {
+            nToken &= 0x7f;
+            if (!nToken) {
+                if (!--nRowCount) {
+                    return;
+                }
+                nDrawX = nStartX;
+                pDstBuffer = pNextRow;
+                pNextRow += nDstPitch;
+            } else {
+                nDrawX += nToken;
+                pDstBuffer += nToken;
             }
-          } else {
-            nDrawX += nFullChunks;
-            pbSrcStream += nFullChunks;
-            pDstBuffer += nFullChunks;
-          }
+        } else {
+        int nSkip = nClipLeft - nDrawX;
+        if (nSkip < 0) {
+            nSkip = 0;
         }
-
-        bRLEToken &= 0x7f;
-        if (!bRLEToken) {
-          break;
+        int nEnd = nClipRight - nDrawX;
+        if (nEnd > nToken) {
+            nEnd = nToken;
         }
-
-        nDrawX += (char)bRLEToken;
-        pDstBuffer += (char)bRLEToken;
-      } while (true);
-
-      nRowCount--;
-      pDstBuffer = nDstRowStart;
-      if (!nRowCount) {
-        return;
-      }
+        int nCount = nEnd - nSkip;
+        if (nCount > 0) {
+            int nBlocks = nCount >> 3;
+            uint8_t* pSrcRun = pbSrcStream;
+            uint8_t* pDstRun = pDstBuffer;
+            pbSrcStream += nSkip;
+            pDstBuffer += nSkip;
+            int nRemainder = nCount & 7;
+            switch (nRemainder) {
+                case 7: pDstBuffer[6] = pBlendTable[(pDstBuffer[6] << 8) + pLookupTable[pbSrcStream[6]]];
+                case 6: pDstBuffer[5] = pBlendTable[(pDstBuffer[5] << 8) + pLookupTable[pbSrcStream[5]]];
+                case 5: pDstBuffer[4] = pBlendTable[(pDstBuffer[4] << 8) + pLookupTable[pbSrcStream[4]]];
+                case 4: pDstBuffer[3] = pBlendTable[(pDstBuffer[3] << 8) + pLookupTable[pbSrcStream[3]]];
+                case 3: pDstBuffer[2] = pBlendTable[(pDstBuffer[2] << 8) + pLookupTable[pbSrcStream[2]]];
+                case 2: pDstBuffer[1] = pBlendTable[(pDstBuffer[1] << 8) + pLookupTable[pbSrcStream[1]]];
+                case 1: pDstBuffer[0] = pBlendTable[(pDstBuffer[0] << 8) + pLookupTable[pbSrcStream[0]]];
+                case 0:
+                    pDstBuffer += nRemainder;
+                    pbSrcStream += nRemainder;
+                    while (nBlocks) {
+                        pDstBuffer[7] = pBlendTable[(pDstBuffer[7] << 8) + pLookupTable[pbSrcStream[7]]];
+                        pDstBuffer[6] = pBlendTable[(pDstBuffer[6] << 8) + pLookupTable[pbSrcStream[6]]];
+                        pDstBuffer[5] = pBlendTable[(pDstBuffer[5] << 8) + pLookupTable[pbSrcStream[5]]];
+                        pDstBuffer[4] = pBlendTable[(pDstBuffer[4] << 8) + pLookupTable[pbSrcStream[4]]];
+                        pDstBuffer[3] = pBlendTable[(pDstBuffer[3] << 8) + pLookupTable[pbSrcStream[3]]];
+                        pDstBuffer[2] = pBlendTable[(pDstBuffer[2] << 8) + pLookupTable[pbSrcStream[2]]];
+                        pDstBuffer[1] = pBlendTable[(pDstBuffer[1] << 8) + pLookupTable[pbSrcStream[1]]];
+                        pDstBuffer[0] = pBlendTable[(pDstBuffer[0] << 8) + pLookupTable[pbSrcStream[0]]];
+                        --nBlocks;
+                        pDstBuffer += 8;
+                        pbSrcStream += 8;
+                    }
+            }
+            nDrawX += nToken;
+            pbSrcStream = pSrcRun + nToken;
+            pDstBuffer = pDstRun + nToken;
+        } else {
+            nDrawX += nToken;
+            pbSrcStream += nToken;
+            pDstBuffer += nToken;
+        }
+        }
     }
 }
 
@@ -968,102 +859,76 @@ void __fastcall FASTCMP_DecompressRLEWithLookup1_v2(uint8_t * pbSrcStream, uint8
 }
 
 void __fastcall FASTCMP_DecompressRLEWithLookup1AndClip_v2(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pLookupTable) {
-    int nRunLen;
-    uint32_t nClipCount;
-    uint32_t nRemainder;
-    uint8_t* pbSrcClipped;
-    uint8_t* puDstClipped;
-    uint8_t bRLEToken;
-    int nFullChunks;
-    int nLookupTable;
-    uint8_t* pColorLUT = pLookupTable;
-    int32_t nXPos = nDrawX;
+    int32_t nStartX = nDrawX;
+    uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
-      uint8_t* nDstRowStart;
-      nDstRowStart = pDstBuffer + nDstPitch;
-      nDrawX = nXPos;
-      do {
-        while (true) {
-          bRLEToken = *pbSrcStream;
-          pbSrcStream++;
-          if (bRLEToken & 0x80) {
-            break;
-          }
-
-          nLookupTable = (int)(nClipLeft - nDrawX);
-          if (nLookupTable < 0) {
-            nLookupTable = 0x0;
-          }
-
-          nRunLen = -nDrawX + nClipRight;
-          nFullChunks = (int)(char)bRLEToken;
-          if (nRunLen > nFullChunks) {
-            nRunLen = nFullChunks;
-          }
-
-          nClipCount = nRunLen - nLookupTable;
-          if ((int)nClipCount > 0) {
-            nRemainder = nClipCount & 7;
-            nRunLen = (int)nClipCount >> 3;
-            pbSrcClipped = pbSrcStream + nLookupTable;
-            puDstClipped = pDstBuffer + nLookupTable;
-            switch (nRemainder) {
-              case 7:
-                puDstClipped[6] = pColorLUT[pbSrcClipped[6]];
-              case 6:
-                puDstClipped[5] = pColorLUT[pbSrcClipped[5]];
-              case 5:
-                puDstClipped[4] = pColorLUT[pbSrcClipped[4]];
-              case 4:
-                puDstClipped[3] = pColorLUT[pbSrcClipped[3]];
-              case 3:
-                puDstClipped[2] = pColorLUT[pbSrcClipped[2]];
-              case 2:
-                puDstClipped[1] = pColorLUT[pbSrcClipped[1]];
-              case 1:
-                *puDstClipped = pColorLUT[*pbSrcClipped];
-              case 0:
-                puDstClipped += nRemainder;
-              pbSrcClipped += nRemainder;
-              for (; nRunLen; nRunLen--) {
-                puDstClipped[7] = pColorLUT[pbSrcClipped[7]];
-                puDstClipped[6] = pColorLUT[pbSrcClipped[6]];
-                puDstClipped[5] = pColorLUT[pbSrcClipped[5]];
-                puDstClipped[4] = pColorLUT[pbSrcClipped[4]];
-                puDstClipped[3] = pColorLUT[pbSrcClipped[3]];
-                puDstClipped[2] = pColorLUT[pbSrcClipped[2]];
-                puDstClipped[1] = pColorLUT[pbSrcClipped[1]];
-                *puDstClipped = pColorLUT[*pbSrcClipped];
-                puDstClipped += 8;
-                pbSrcClipped += 8;
-              }
-
-              default:
-                nDrawX += nFullChunks;
-              pbSrcStream += nFullChunks;
-              pDstBuffer += nFullChunks;
+        char nToken = (char)*pbSrcStream++;
+        if (nToken < 0) {
+            nToken &= 0x7f;
+            if (!nToken) {
+                if (!--nRowCount) {
+                    return;
+                }
+                nDrawX = nStartX;
+                pDstBuffer = pNextRow;
+                pNextRow += nDstPitch;
+            } else {
+                nDrawX += nToken;
+                pDstBuffer += nToken;
             }
-          } else {
-            nDrawX += nFullChunks;
-            pbSrcStream += nFullChunks;
-            pDstBuffer += nFullChunks;
-          }
+            continue;
         }
-
-        bRLEToken &= 0x7f;
-        if (!bRLEToken) {
-          break;
+        int nSkip = nClipLeft - nDrawX;
+        if (nSkip < 0) {
+            nSkip = 0;
         }
-
-        nDrawX += (char)bRLEToken;
-        pDstBuffer += (char)bRLEToken;
-      } while (true);
-
-      nRowCount--;
-      pDstBuffer = nDstRowStart;
-      if (!nRowCount) {
-        return;
-      }
+        int nCount = nClipRight - nDrawX;
+        if (nCount > nToken) {
+            nCount = nToken;
+        }
+        nCount -= nSkip;
+        if (nCount > 0) {
+            int nBlocks = nCount >> 3;
+            uint8_t* pSrcRun = pbSrcStream;
+            uint8_t* pDstRun = pDstBuffer;
+            pbSrcStream += nSkip;
+            pDstBuffer += nSkip;
+            nCount &= 7;
+            switch (nCount) {
+                case 7: pDstBuffer[6] = pLookupTable[pbSrcStream[6]];
+                case 6: pDstBuffer[5] = pLookupTable[pbSrcStream[5]];
+                case 5: pDstBuffer[4] = pLookupTable[pbSrcStream[4]];
+                case 4: pDstBuffer[3] = pLookupTable[pbSrcStream[3]];
+                case 3: pDstBuffer[2] = pLookupTable[pbSrcStream[2]];
+                case 2: pDstBuffer[1] = pLookupTable[pbSrcStream[1]];
+                case 1: pDstBuffer[0] = pLookupTable[pbSrcStream[0]];
+                case 0:
+                    pDstBuffer += nCount;
+                    pbSrcStream += nCount;
+                    if (nBlocks) {
+                        do {
+                            pDstBuffer[7] = pLookupTable[pbSrcStream[7]];
+                            pDstBuffer[6] = pLookupTable[pbSrcStream[6]];
+                            pDstBuffer[5] = pLookupTable[pbSrcStream[5]];
+                            pDstBuffer[4] = pLookupTable[pbSrcStream[4]];
+                            pDstBuffer[3] = pLookupTable[pbSrcStream[3]];
+                            pDstBuffer[2] = pLookupTable[pbSrcStream[2]];
+                            pDstBuffer[1] = pLookupTable[pbSrcStream[1]];
+                            pDstBuffer[0] = pLookupTable[pbSrcStream[0]];
+                            --nBlocks;
+                            pDstBuffer += 8;
+                            pbSrcStream += 8;
+                        } while (nBlocks);
+                    }
+            }
+            nDrawX += nToken;
+            pbSrcStream = pSrcRun + nToken;
+            pDstBuffer = pDstRun + nToken;
+            continue;
+        }
+        nDrawX += nToken;
+        pbSrcStream += nToken;
+        pDstBuffer += nToken;
     }
 }
 
@@ -1125,104 +990,76 @@ void __fastcall FASTCMP_DecompressRLEWithBlend3(uint8_t * pbSrcStream, uint8_t *
 
 // 1.14d mac: 0013093c
 void __fastcall FASTCMP_DecompressRLEWithBlend3AndClip(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pBlendTable) {
-    int nRunLen;
-    uint32_t nClipCount;
-    uint32_t nRemainder;
-    uint8_t* pbSrcClipped;
-    uint8_t* pbDstClipped;
-    uint8_t bRLEToken;
-    int nFullChunks;
-    int nBlendTable;
-    uint8_t* pBlendLUT = pBlendTable;
-    int32_t nXPos = nDrawX;
+    int32_t nStartX = nDrawX;
+    uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
-      uint8_t* nDstRowStart;
-      nDstRowStart = pDstBuffer + nDstPitch;
-      nDrawX = nXPos;
-      do {
-        while (true) {
-          bRLEToken = *pbSrcStream;
-          pbSrcStream++;
-          if (bRLEToken & 0x80) {
-            break;
-          }
-
-          nBlendTable = (int)(nClipLeft - nDrawX);
-          if (nBlendTable < 0) {
-            nBlendTable = 0x0;
-          }
-
-          nRunLen = -nDrawX + nClipRight;
-          nFullChunks = (int)(char)bRLEToken;
-          if (nRunLen > nFullChunks) {
-            nRunLen = nFullChunks;
-          }
-
-          nClipCount = nRunLen - nBlendTable;
-          if ((int)nClipCount > 0) {
-            nRemainder = nClipCount & 7;
-            nRunLen = (int)nClipCount >> 3;
-            pbSrcClipped = pbSrcStream + nBlendTable;
-            pbDstClipped = pDstBuffer + nBlendTable;
-            switch (nRemainder) {
-              case 7:
-                pbDstClipped[6] = pBlendLUT[(uint32_t)pbSrcClipped[6] + ((uint32_t)pbDstClipped[6] << 8)];
-              case 6:
-                pbDstClipped[5] = pBlendLUT[(uint32_t)pbSrcClipped[5] + ((uint32_t)pbDstClipped[5] << 8)];
-              case 5:
-                pbDstClipped[4] = pBlendLUT[(uint32_t)pbSrcClipped[4] + ((uint32_t)pbDstClipped[4] << 8)];
-              case 4:
-                pbDstClipped[3] = pBlendLUT[(uint32_t)pbSrcClipped[3] + ((uint32_t)pbDstClipped[3] << 8)];
-              case 3:
-                pbDstClipped[2] = pBlendLUT[(uint32_t)pbSrcClipped[2] + ((uint32_t)pbDstClipped[2] << 8)];
-              case 2:
-                pbDstClipped[1] = pBlendLUT[(uint32_t)pbSrcClipped[1] + ((uint32_t)pbDstClipped[1] << 8)];
-              case 1:
-                *pbDstClipped = pBlendLUT[(uint32_t)*pbSrcClipped + ((uint32_t)*pbDstClipped << 8)];
-              case 0:
-                if (nRunLen) {
-                  pbDstClipped += nRemainder;
-                  pbSrcClipped += nRemainder;
-                  do {
-                    pbDstClipped[7] = pBlendLUT[(uint32_t)pbSrcClipped[7] + ((uint32_t)pbDstClipped[7] << 8)];
-                    pbDstClipped[6] = pBlendLUT[(uint32_t)pbSrcClipped[6] + ((uint32_t)pbDstClipped[6] << 8)];
-                    pbDstClipped[5] = pBlendLUT[(uint32_t)pbSrcClipped[5] + ((uint32_t)pbDstClipped[5] << 8)];
-                    pbDstClipped[4] = pBlendLUT[(uint32_t)pbSrcClipped[4] + ((uint32_t)pbDstClipped[4] << 8)];
-                    pbDstClipped[3] = pBlendLUT[(uint32_t)pbSrcClipped[3] + ((uint32_t)pbDstClipped[3] << 8)];
-                    pbDstClipped[2] = pBlendLUT[(uint32_t)pbSrcClipped[2] + ((uint32_t)pbDstClipped[2] << 8)];
-                    pbDstClipped[1] = pBlendLUT[(uint32_t)pbSrcClipped[1] + ((uint32_t)pbDstClipped[1] << 8)];
-                    *pbDstClipped = pBlendLUT[(uint32_t)*pbSrcClipped + ((uint32_t)*pbDstClipped << 8)];
-                    nRunLen--;
-                    pbDstClipped += 8;
-                    pbSrcClipped += 8;
-                  } while (nRunLen);
+        char nToken = (char)*pbSrcStream++;
+        if (nToken < 0) {
+            nToken &= 0x7f;
+            if (!nToken) {
+                if (!--nRowCount) {
+                    return;
                 }
-              default:
-                nDrawX += nFullChunks;
-              pbSrcStream += nFullChunks;
-              pDstBuffer += nFullChunks;
+                nDrawX = nStartX;
+                pDstBuffer = pNextRow;
+                pNextRow += nDstPitch;
+            } else {
+                nDrawX += nToken;
+                pDstBuffer += nToken;
             }
-          } else {
-            nDrawX += nFullChunks;
-            pbSrcStream += nFullChunks;
-            pDstBuffer += nFullChunks;
-          }
+            continue;
         }
-
-        bRLEToken &= 0x7f;
-        if (!bRLEToken) {
-          break;
+        int nSkip = nClipLeft - nDrawX;
+        if (nSkip < 0) {
+            nSkip = 0;
         }
-
-        nDrawX += (char)bRLEToken;
-        pDstBuffer += (char)bRLEToken;
-      } while (true);
-
-      nRowCount--;
-      pDstBuffer = nDstRowStart;
-      if (!nRowCount) {
-        return;
-      }
+        int nCount = nClipRight - nDrawX;
+        if (nCount > nToken) {
+            nCount = nToken;
+        }
+        nCount -= nSkip;
+        if (nCount > 0) {
+            int nBlocks = nCount >> 3;
+            uint8_t* pSrcRun = pbSrcStream;
+            uint8_t* pDstRun = pDstBuffer;
+            pbSrcStream += nSkip;
+            pDstBuffer += nSkip;
+            nCount &= 7;
+            switch (nCount) {
+                case 7: pDstBuffer[6] = pBlendTable[(pDstBuffer[6] << 8) + pbSrcStream[6]];
+                case 6: pDstBuffer[5] = pBlendTable[(pDstBuffer[5] << 8) + pbSrcStream[5]];
+                case 5: pDstBuffer[4] = pBlendTable[(pDstBuffer[4] << 8) + pbSrcStream[4]];
+                case 4: pDstBuffer[3] = pBlendTable[(pDstBuffer[3] << 8) + pbSrcStream[3]];
+                case 3: pDstBuffer[2] = pBlendTable[(pDstBuffer[2] << 8) + pbSrcStream[2]];
+                case 2: pDstBuffer[1] = pBlendTable[(pDstBuffer[1] << 8) + pbSrcStream[1]];
+                case 1: pDstBuffer[0] = pBlendTable[(pDstBuffer[0] << 8) + pbSrcStream[0]];
+                case 0:
+                    if (nBlocks) {
+                        pDstBuffer += nCount;
+                        pbSrcStream += nCount;
+                        do {
+                            pDstBuffer[7] = pBlendTable[(pDstBuffer[7] << 8) + pbSrcStream[7]];
+                            pDstBuffer[6] = pBlendTable[(pDstBuffer[6] << 8) + pbSrcStream[6]];
+                            pDstBuffer[5] = pBlendTable[(pDstBuffer[5] << 8) + pbSrcStream[5]];
+                            pDstBuffer[4] = pBlendTable[(pDstBuffer[4] << 8) + pbSrcStream[4]];
+                            pDstBuffer[3] = pBlendTable[(pDstBuffer[3] << 8) + pbSrcStream[3]];
+                            pDstBuffer[2] = pBlendTable[(pDstBuffer[2] << 8) + pbSrcStream[2]];
+                            pDstBuffer[1] = pBlendTable[(pDstBuffer[1] << 8) + pbSrcStream[1]];
+                            pDstBuffer[0] = pBlendTable[(pDstBuffer[0] << 8) + pbSrcStream[0]];
+                            --nBlocks;
+                            pDstBuffer += 8;
+                            pbSrcStream += 8;
+                        } while (nBlocks);
+                    }
+            }
+            nDrawX += nToken;
+            pbSrcStream = pSrcRun + nToken;
+            pDstBuffer = pDstRun + nToken;
+            continue;
+        }
+        nDrawX += nToken;
+        pbSrcStream += nToken;
+        pDstBuffer += nToken;
     }
 }
 
@@ -1235,241 +1072,159 @@ BOOL __stdcall D2GFX_ToggleLowQuality_Unref_00608520() {
 // Decompress RLE image data - dispatcher to choose optimal decompression path
 // 1.14d mac: 00130c01
 void __fastcall FASTCMP_DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDecompressedOutput, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nStartRow, int32_t nRowCount, uint8_t * pLookupTable1, uint8_t * pBlendTable, uint8_t * pLookupTable2) {
-    uint8_t* pbRLEData;
-    uint32_t nCopyCount;
-    uint8_t* pbSrcRun;
-    uint8_t* pbDstFallback;
-    uint8_t* pbDstRun;
-    uint32_t nSkipLeft;
-    uint8_t* pbNextRow;
-    bool bNoClip;
-    uint8_t* pbDstRunEnd2;
-    int32_t nErrLine = nDrawX;
-    uint32_t nFrameWidth = (uint32_t)((DC6Block*)pImageHeader)->nWidth;
-    if (nDstPitch < nFrameWidth) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ea);
-      exit(-1);
-    } else {
-      uint8_t bRLEToken;
-      if ((uint32_t)(nStartRow + nRowCount) <= (uint32_t)((DC6Block*)pImageHeader)->nHeight) {
-        pbRLEData = FASTCMP_SkipRLERows((uint8_t*)((DC6Block*)pImageHeader)->data, nStartRow);
-        if (!(*pImageHeader & 1)) {
-          nDstPitch = -nDstPitch;
-        }
-        if (!gbCodecUseFallbackDecompressor) {
-          if (!nClipLeft && !nClipRight || nDrawX >= nClipLeft && (int)(nFrameWidth + nDrawX) < nClipRight) {
-            bNoClip = true;
-          } else {
-            bNoClip = false;
-          }
-          if (pLookupTable1) {
-            if (pBlendTable) {
-              if (bNoClip) {
-                FASTCMP_DecompressRLEWithBlend(pbRLEData, pbDecompressedOutput, nRowCount, nDstPitch, pLookupTable1, pBlendTable);
-                return;
-              }
+    int32_t nStartX = nDrawX;
+    int nWidth = ((DC6Block*)pImageHeader)->nWidth;
+    if (nDstPitch < (uint32_t)nWidth) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1514);
+        exit(-1);
+    }
+    if ((uint32_t)(nStartRow + nRowCount) > (uint32_t)((DC6Block*)pImageHeader)->nHeight) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1515);
+        exit(-1);
+    }
 
-              FASTCMP_DecompressRLEWithBlendAndClip(pbRLEData, pbDecompressedOutput, nRowCount, nDstPitch, nDrawX, nClipLeft, nClipRight, pLookupTable1, pBlendTable);
-              return;
-            }
-            if (pLookupTable2) {
-              if (bNoClip) {
-                FASTCMP_DecompressRLEWithLookup2(pbRLEData, pbDecompressedOutput, nRowCount, nDstPitch, pLookupTable1, pLookupTable2);
-                return;
-              }
+    uint8_t* pbSrc = FASTCMP_SkipRLERows((uint8_t*)((DC6Block*)pImageHeader)->data, nStartRow);
+    int32_t nStride = (((DC6Block*)pImageHeader)->nFlip & 1) ? nDstPitch : -(int32_t)nDstPitch;
 
-              FASTCMP_DecompressRLEWithLookup2AndClip(pbRLEData, pbDecompressedOutput, nRowCount, nDstPitch, nDrawX, nClipLeft, nClipRight, pLookupTable1, pLookupTable2);
-              return;
-            }
-            if (bNoClip) {
-              FASTCMP_DecompressRLEWithLookup1(pbRLEData, pbDecompressedOutput, nRowCount, nDstPitch, pLookupTable1);
-              return;
-            }
-
-            FASTCMP_DecompressRLEWithLookup1AndClip(pbRLEData, pbDecompressedOutput, nRowCount, nDstPitch, nDrawX, nClipLeft, nClipRight, pLookupTable1);
-            return;
-          }
-          if (pLookupTable2) {
-            if (pBlendTable) {
-              if (bNoClip) {
-                FASTCMP_DecompressRLEWithBlend2(pbRLEData, pbDecompressedOutput, nRowCount, nDstPitch, pLookupTable2, pBlendTable);
-                return;
-              }
-
-              FASTCMP_DecompressRLEWithBlend2AndClip(pbRLEData, pbDecompressedOutput, nRowCount, nDstPitch, nDrawX, nClipLeft, nClipRight, pLookupTable2, pBlendTable);
-              return;
-            }
-            if (bNoClip) {
-              FASTCMP_DecompressRLEWithLookup1_v2(pbRLEData, pbDecompressedOutput, nRowCount, nDstPitch, pLookupTable2);
-              return;
-            }
-
-            FASTCMP_DecompressRLEWithLookup1AndClip_v2(pbRLEData, pbDecompressedOutput, nRowCount, nDstPitch, nDrawX, nClipLeft, nClipRight, pLookupTable2);
-            return;
-          }
-          if (pBlendTable) {
-            if (bNoClip) {
-              FASTCMP_DecompressRLEWithBlend3(pbRLEData, pbDecompressedOutput, nRowCount, nDstPitch, pBlendTable);
-              return;
-            }
-
-            FASTCMP_DecompressRLEWithBlend3AndClip(pbRLEData, pbDecompressedOutput, nRowCount, nDstPitch, nDrawX, nClipLeft, nClipRight, pBlendTable);
-            return;
-          }
-          if (bNoClip) {
-            FASTCMP_DecompressRLE(pbRLEData, pbDecompressedOutput, nRowCount, nDstPitch);
-            return;
-          }
-
-          FASTCMP_DecompressRLEWithClip(pbRLEData, pbDecompressedOutput, nRowCount, nDstPitch, nDrawX, nClipLeft, nClipRight);
-          return;
-        }
-
-        pbNextRow = pbDecompressedOutput + nDstPitch;
-        pbDstRun = pbDecompressedOutput;
-        nDrawX = nErrLine;
+    if (gbCodecUseFallbackDecompressor) {
+        uint8_t* pbNextRow = pbDecompressedOutput + nStride;
         while (true) {
-          while (true) {
-            bRLEToken = *pbRLEData;
-            pbDstFallback = pbRLEData + 1;
-            if (!(bRLEToken & 0x80)) {
-              break;
-            }
-
-            bRLEToken &= 0x7f;
-            pbRLEData = pbDstFallback;
-            if (!bRLEToken) {
-              nRowCount--;
-              pbDstRun = pbNextRow;
-              nDrawX = nErrLine;
-              pbNextRow += nDstPitch;
-              if (!nRowCount) {
-                return;
-              }
-            } else {
-              pbDstRun += (char)bRLEToken;
-              nDrawX += (char)bRLEToken;
-            }
-          }
-
-          nFrameWidth = (uint32_t)(char)bRLEToken;
-          pbRLEData = pbDstFallback + nFrameWidth;
-          pbDstRunEnd2 = pbDstRun + nFrameWidth;
-          if (nClipLeft || (nCopyCount = nFrameWidth , nClipRight != 0)) {
-            nSkipLeft = -nDrawX + nClipLeft;
-            nSkipLeft = (int)nSkipLeft <= 0 ? 0 : nSkipLeft;
-            nCopyCount = -nDrawX + nClipRight;
-            nCopyCount = (int)nCopyCount <= 0 ? 0 : nCopyCount;
-            if ((int)nCopyCount >= (int)nFrameWidth) {
-              nCopyCount = nFrameWidth;
-            }
-
-            nCopyCount -= nSkipLeft;
-            if ((int)nCopyCount <= 0) {
-              nCopyCount = 0;
-            } else {
-              pbDstRun += nSkipLeft;
-              pbDstFallback += nSkipLeft;
-            }
-          }
-
-          pbSrcRun = pbDstFallback + nCopyCount;
-          if (pLookupTable1) {
-            if (pBlendTable) {
-              if (pbDstFallback < pbSrcRun) {
-                do {
-                  *pbDstRun = pBlendTable[((uint32_t)*pbDstRun << 8) + (uint32_t)pLookupTable1[*pbDstFallback]];
-                  pbDstFallback++;
-                  pbDstRun++;
-                } while (pbDstFallback < pbSrcRun);
-
-                nDrawX += nFrameWidth;
-                pbDstRun = pbDstRunEnd2;
+            char nToken = (char)*pbSrc++;
+            if (nToken < 0) {
+                nToken &= 0x7f;
+                if (!nToken) {
+                    nDrawX = nStartX;
+                    pbDecompressedOutput = pbNextRow;
+                    pbNextRow += nStride;
+                    if (!--nRowCount) {
+                        return;
+                    }
+                } else {
+                    nDrawX += nToken;
+                    pbDecompressedOutput += nToken;
+                }
                 continue;
-              }
-            } else {
-              if (pLookupTable2) {
-                if (pbDstFallback < pbSrcRun) {
-                  do {
-                    *pbDstRun = pLookupTable1[pLookupTable2[*pbDstFallback]];
-                    pbDstFallback++;
-                    pbDstRun++;
-                  } while (pbDstFallback < pbSrcRun);
-
-                  nDrawX += nFrameWidth;
-                  pbDstRun = pbDstRunEnd2;
-                  continue;
-                }
-              } else {
-                if (pbDstFallback < pbSrcRun) {
-                  do {
-                    *pbDstRun = pLookupTable1[*pbDstFallback];
-                    pbDstFallback++;
-                    pbDstRun++;
-                  } while (pbDstFallback < pbSrcRun);
-
-                  nDrawX += nFrameWidth;
-                  pbDstRun = pbDstRunEnd2;
-                  continue;
-                }
-              }
             }
-          } else {
-            if (pLookupTable2) {
-              if (pBlendTable) {
-                if (pbDstFallback < pbSrcRun) {
-                  do {
-                    *pbDstRun = pBlendTable[((uint32_t)*pbDstRun << 8) + (uint32_t)pLookupTable2[*pbDstFallback]];
-                    pbDstFallback++;
-                    pbDstRun++;
-                  } while (pbDstFallback < pbSrcRun);
 
-                  nDrawX += nFrameWidth;
-                  pbDstRun = pbDstRunEnd2;
-                  continue;
+            int nRun = nToken;
+            uint8_t* pbSrcEnd = pbSrc + nRun;
+            uint8_t* pbDstEnd = pbDecompressedOutput + nRun;
+            int nCount = nRun;
+            if (nClipLeft || nClipRight) {
+                int nSkip = nClipLeft - nDrawX > 0 ? nClipLeft - nDrawX : 0;
+                int nEnd = nClipRight - nDrawX > 0 ? nClipRight - nDrawX : 0;
+                nEnd = nEnd < nRun ? nEnd : nRun;
+                nCount = nEnd - nSkip;
+                if (nCount <= 0) {
+                    nCount = 0;
+                } else {
+                    pbDecompressedOutput += nSkip;
+                    pbSrc += nSkip;
                 }
-              } else {
-                if (pbDstFallback < pbSrcRun) {
-                  do {
-                    *pbDstRun = pLookupTable2[*pbDstFallback];
-                    pbDstFallback++;
-                    pbDstRun++;
-                  } while (pbDstFallback < pbSrcRun);
-
-                  nDrawX += nFrameWidth;
-                  pbDstRun = pbDstRunEnd2;
-                  continue;
-                }
-              }
-            } else {
-              if (pBlendTable) {
-                if (pbDstFallback < pbSrcRun) {
-                  do {
-                    *pbDstRun = pBlendTable[(uint32_t)*pbDstFallback + ((uint32_t)*pbDstRun << 8)];
-                    pbDstFallback++;
-                    pbDstRun++;
-                  } while (pbDstFallback < pbSrcRun);
-
-                  nDrawX += nFrameWidth;
-                  pbDstRun = pbDstRunEnd2;
-                  continue;
-                }
-              } else {
-                for (; pbDstFallback < pbSrcRun; pbDstFallback++) {
-                  *pbDstRun = *pbDstFallback;
-                  pbDstRun++;
-                }
-              }
             }
-          }
 
-          nDrawX += nFrameWidth;
-          pbDstRun = pbDstRunEnd2;
+            uint8_t* pbSrcStop = pbSrc + nCount;
+            if (pLookupTable1) {
+                if (pBlendTable) {
+                    while (pbSrc < pbSrcStop) {
+                        *pbDecompressedOutput = pBlendTable[pLookupTable1[*pbSrc] + (*pbDecompressedOutput << 8)];
+                        ++pbSrc;
+                        ++pbDecompressedOutput;
+                    }
+                } else if (pLookupTable2) {
+                    while (pbSrc < pbSrcStop) {
+                        *pbDecompressedOutput = pLookupTable1[pLookupTable2[*pbSrc]];
+                        ++pbSrc;
+                        ++pbDecompressedOutput;
+                    }
+                } else {
+                    while (pbSrc < pbSrcStop) {
+                        *pbDecompressedOutput = pLookupTable1[*pbSrc];
+                        ++pbSrc;
+                        ++pbDecompressedOutput;
+                    }
+                }
+            } else if (pLookupTable2) {
+                if (pBlendTable) {
+                    while (pbSrc < pbSrcStop) {
+                        *pbDecompressedOutput = pBlendTable[pLookupTable2[*pbSrc] + (*pbDecompressedOutput << 8)];
+                        ++pbSrc;
+                        ++pbDecompressedOutput;
+                    }
+                } else {
+                    while (pbSrc < pbSrcStop) {
+                        *pbDecompressedOutput = pLookupTable2[*pbSrc];
+                        ++pbSrc;
+                        ++pbDecompressedOutput;
+                    }
+                }
+            } else if (pBlendTable) {
+                while (pbSrc < pbSrcStop) {
+                    *pbDecompressedOutput = pBlendTable[*pbSrc + (*pbDecompressedOutput << 8)];
+                    ++pbSrc;
+                    ++pbDecompressedOutput;
+                }
+            } else {
+                while (pbSrc < pbSrcStop) {
+                    *pbDecompressedOutput = *pbSrc;
+                    ++pbSrc;
+                    ++pbDecompressedOutput;
+                }
+            }
+
+            nDrawX += nRun;
+            pbSrc = pbSrcEnd;
+            pbDecompressedOutput = pbDstEnd;
         }
-      }
+    }
 
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5eb);
-      exit(-1);
+    BOOL bNoClip = (!nClipLeft && !nClipRight) || (nDrawX >= nClipLeft && nDrawX + nWidth < nClipRight);
+    if (pLookupTable1) {
+        if (pBlendTable) {
+            if (bNoClip) {
+                FASTCMP_DecompressRLEWithBlend(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1, pBlendTable);
+            } else {
+                FASTCMP_DecompressRLEWithBlendAndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1, pBlendTable);
+            }
+        } else if (pLookupTable2) {
+            if (bNoClip) {
+                FASTCMP_DecompressRLEWithLookup2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1, pLookupTable2);
+            } else {
+                FASTCMP_DecompressRLEWithLookup2AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1, pLookupTable2);
+            }
+        } else {
+            if (bNoClip) {
+                FASTCMP_DecompressRLEWithLookup1(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1);
+            } else {
+                FASTCMP_DecompressRLEWithLookup1AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1);
+            }
+        }
+    } else if (pLookupTable2) {
+        if (pBlendTable) {
+            if (bNoClip) {
+                FASTCMP_DecompressRLEWithBlend2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable2, pBlendTable);
+            } else {
+                FASTCMP_DecompressRLEWithBlend2AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable2, pBlendTable);
+            }
+        } else {
+            if (bNoClip) {
+                FASTCMP_DecompressRLEWithLookup1_v2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable2);
+            } else {
+                FASTCMP_DecompressRLEWithLookup1AndClip_v2(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable2);
+            }
+        }
+    } else if (pBlendTable) {
+        if (bNoClip) {
+            FASTCMP_DecompressRLEWithBlend3(pbSrc, pbDecompressedOutput, nRowCount, nStride, pBlendTable);
+        } else {
+            FASTCMP_DecompressRLEWithBlend3AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pBlendTable);
+        }
+    } else {
+        if (bNoClip) {
+            FASTCMP_DecompressRLE(pbSrc, pbDecompressedOutput, nRowCount, nStride);
+        } else {
+            FASTCMP_DecompressRLEWithClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight);
+        }
     }
 }
 
@@ -1647,129 +1402,89 @@ void __stdcall DRAW_DebugFillRect(uint8_t * nRowStart, int32_t nRowStride) {
     }
 }
 
-void __fastcall FASTCMP_DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pDst, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nSkipRows, int32_t nRowCount, BYTE * pBlendTable, uint8_t byBlendColor) {
-    uint8_t* iVar1;
-    uint8_t bRLEToken;
-    uint32_t nCopyCount;
-    uint8_t* puDstLimit;
-    uint8_t* pDstRow;
-    int nNegPitch;
-    uint32_t nClipSkip;
-    uint32_t nRunLen;
-    uint8_t* puDstRunEnd;
-    int32_t nDrawXSave;
-    nDrawXSave = nDrawX;
-    if (nDstPitch < (uint32_t)pFrameBlock->nWidth) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74f);
-      exit(-1);
+// FASTCMP_SkipRLERows as the original expanded it inside FASTCMP_DecompressRLEWithAlpha.
+static inline uint8_t* FASTCMP_SkipRLERowsInline(uint8_t* pbRLEData, int32_t nRowsToSkip) {
+    if (!nRowsToSkip) {
+        return pbRLEData;
     }
-
-    char* pbRLEData;
-    pbRLEData = pFrameBlock->data;
-    for (nNegPitch = nSkipRows * 2; nNegPitch; nNegPitch--) {
-      do {
-        while (true) {
-          bRLEToken = (uint8_t)*pbRLEData;
-          pbRLEData++;
-          if (bRLEToken & 0x80) {
-            break;
-          }
-
-          pbRLEData += (int)(char)bRLEToken;
-        }
-      } while (bRLEToken & 0x7f);
-    }
-
-    nNegPitch = -nDstPitch;
-    pDstRow = pDst + nNegPitch;
-    do {
-      while (true) {
-        while (true) {
-          bRLEToken = (uint8_t)*pbRLEData;
-          pbRLEData++;
-          if (!(bRLEToken & 0x80)) {
-            break;
-          }
-
-          bRLEToken &= 0x7f;
-          if (!bRLEToken) {
-            iVar1 = pDstRow - 1;
-            pDst = iVar1;
-            nDrawX = nDrawXSave - 1;
-            nRowCount--;
-            if (!nRowCount) {
-              return;
+    while (true) {
+        char nToken = (char)*pbRLEData++;
+        if (nToken < 0) {
+            if (!(nToken & 0x7f) && !--nRowsToSkip) {
+                break;
             }
+        } else {
+            pbRLEData += nToken;
+        }
+    }
+    return pbRLEData;
+}
 
-            do {
-              bRLEToken = (uint8_t)*pbRLEData;
-              pbRLEData++;
-              if ((char)bRLEToken > 0) {
-                pbRLEData += (int)(char)bRLEToken;
-              } else {
-                bRLEToken &= 0x7f;
-              }
+void __fastcall FASTCMP_DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pDst, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nSkipRows, int32_t nRowCount, BYTE * pBlendTable, uint8_t byBlendColor) {
+    int32_t nStartX = nDrawX;
+    if (nDstPitch < (uint32_t)pFrameBlock->nWidth) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1871);
+        exit(-1);
+    }
 
-              pDstRow = iVar1 + nNegPitch;
-              nDrawXSave = nDrawX;
-            } while (bRLEToken);
-          } else {
-            nDrawX += (char)bRLEToken;
-            pDst += (char)bRLEToken;
-          }
+    char* pbSrc = (char*)FASTCMP_SkipRLERowsInline((uint8_t*)pFrameBlock->data, nSkipRows * 2);
+    int nStep = -(int)nDstPitch;
+    uint8_t* pNextRow = pDst + nStep;
+    while (true) {
+        char nToken = *pbSrc++;
+        if (nToken < 0) {
+            nToken &= 0x7f;
+            if (!nToken) {
+                pDst = pNextRow - 1;
+                pNextRow += nStep - 1;
+                --nStartX;
+                nDrawX = nStartX;
+                if (!--nRowCount) {
+                    return;
+                }
+                do {
+                    nToken = *pbSrc++;
+                    if (nToken > 0) {
+                        pbSrc += nToken;
+                    } else {
+                        nToken &= 0x7f;
+                    }
+                } while (nToken);
+            } else {
+                nDrawX += nToken;
+                pDst += nToken;
+            }
+            continue;
         }
 
-        nRunLen = (uint32_t)(char)bRLEToken;
-        puDstRunEnd = pDst + nRunLen;
-        if (!nClipLeft) {
-          nCopyCount = nRunLen;
-          if (!nClipRight) {
-            break;
-          }
+        int nCount = nToken;
+        uint8_t* pNext = pDst + nCount;
+        int nLength = nCount;
+        if (nClipLeft || nClipRight) {
+            int nLeft = nClipLeft - nDrawX > 0 ? nClipLeft - nDrawX : 0;
+            int nRight = nClipRight - nDrawX > 0 ? nClipRight - nDrawX : 0;
+            nLength = (nRight < nCount ? nRight : nCount) - nLeft;
+            if (nLength <= 0) {
+                nLength = 0;
+            } else {
+                pDst += nLeft;
+            }
         }
-
-        nClipSkip = -nDrawX + nClipLeft;
-        nClipSkip = (int)nClipSkip <= 0 ? 0 : nClipSkip;
-        nCopyCount = -nDrawX + nClipRight;
-        nCopyCount = (int)nCopyCount <= 0 ? 0 : nCopyCount;
-        if ((int)nCopyCount >= (int)nRunLen) {
-          nCopyCount = nRunLen;
+        if (nLength) {
+            if (pBlendTable) {
+                uint8_t* pEnd = pDst + nLength;
+                while (pDst < pEnd) {
+                    *pDst = pBlendTable[(*pDst << 8) + byBlendColor];
+                    ++pDst;
+                }
+            } else {
+                memset(pDst, byBlendColor, nLength);
+            }
         }
-
-        nCopyCount -= nClipSkip;
-        if ((int)nCopyCount > 0) {
-          pDst += nClipSkip;
-          break;
-        }
-
-        advance_past_run:
-        nDrawX += nRunLen;
-        pbRLEData += nRunLen;
-        pDst = puDstRunEnd;
-      }
-
-      if (!nCopyCount) {
-        goto advance_past_run;
-      }
-      if (!pBlendTable) {
-        memset(pDst, (uint32_t)byBlendColor, nCopyCount);
-        goto advance_past_run;
-      }
-
-      puDstLimit = pDst + nCopyCount;
-      if (pDst >= puDstLimit) {
-        goto advance_past_run;
-      }
-
-      do {
-        *pDst = pBlendTable[(uint16_t)(uint8_t)*pDst << 8 | (uint16_t)(uint8_t)byBlendColor];
-        pDst++;
-      } while (pDst < puDstLimit);
-
-      nDrawX += nRunLen;
-      pbRLEData += nRunLen;
-      pDst = puDstRunEnd;
-    } while (true);
+        nDrawX += nCount;
+        pDst = pNext;
+        pbSrc += nCount;
+    }
 }
 
 // Decompress indexed RLE frames from a source DCC linked-list and write palette-converted DC6Block frames into a destination DC6 sprite
