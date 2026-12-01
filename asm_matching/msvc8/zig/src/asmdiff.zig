@@ -100,14 +100,18 @@ pub fn main(args: []const []const u8) !void {
         if (e == error.NotARun) cli.exitMsg("ValueError: {x:0>8}..{x:0>8} is not a run of carved functions", .{ r.s, r.e });
         return e;
     };
-    const res = try compare.compare(ov, rv);
+    var res = try compare.compare(ov, rv);
+    const our_t = try compare.ourTables(f.?);
+    const ref_t = try compare.refTables(&x.model, r.s, r.e);
+    compare.withTables(&res, our_t, ref_t);
     var out = cli.Out{};
     try out.print("{s}  [{s}]  original {x:0>8}..{x:0>8}  paired by {s} ({s})\n", .{ r.name, r.tu, r.s, r.e, r.method, r.detail });
     try out.print("status {s}  insns ours {d} / original {d}  byte diffs {d}  similarity ", .{ res.status, res.our_insns, res.ref_insns, res.byte_diffs });
     try util.fixed(&out.buf, "%.3f", res.similarity);
-    try out.print("  refs differ {d}, unverified {d}\n", .{ res.ref_diffs, res.unverified });
+    try out.print("  refs differ {d}, unverified {d}, table entries differ {d}\n", .{ res.ref_diffs, res.unverified, res.table_diffs });
     try out.print("{s:<66}   {s}\n", .{ "ours (offset, source line, instruction)", "original" });
     for (try compare.sideBySide(&viewer, ov, rv, 66)) |l| try out.latLine(l);
+    for (try compare.tableLines(our_t, ref_t)) |l| try out.latLine(l);
     // The source lines the differences come from, as the tree has them (the translation
     // keeps line numbers, so these are the real file's lines).
     const src = try std.fmt.allocPrint(gpa, "{s}/{s}.cpp", .{ x.cfg.repo, r.tu });
