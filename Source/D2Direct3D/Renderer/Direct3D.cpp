@@ -250,46 +250,32 @@ static BYTE * gaGlidePaletteTable[72] = {}; D2_STATIC_GUARD(gaGlidePaletteTable,
 }
 
 void __fastcall RENDERER_D3D_ConvertPalettedTo16Bit(uint8_t * pSrc8Bit, uint16_t * pDest16Bit, int nWidth, int nHeight, int nDestPitchInPixels, uint32_t dwUnused) {
-    uint8_t* pbSrcPixel;
-    int nPixelsRemaining;
-    for (int i = 0; i < nHeight; i++) {
-      uint16_t* pwDstPixel;
-      pwDstPixel = pDest16Bit;
-      pbSrcPixel = pSrc8Bit;
-      nPixelsRemaining = nWidth;
-      if (nWidth > 0) {
-        do {
-          *pwDstPixel = g_Palette16Bit[*pbSrcPixel];
-          nPixelsRemaining--;
-          pwDstPixel++;
-          pbSrcPixel++;
-        } while (nPixelsRemaining);
+    uint16_t* pDstRow = pDest16Bit;
+    const uint8_t* pSrcRow = pSrc8Bit;
+    for (int y = 0; y < nHeight; ++y) {
+      uint16_t* pDstPixel = pDstRow;
+      const uint8_t* pSrcPixel = pSrcRow;
+      for (int x = 0; x < nWidth; ++x) {
+        *pDstPixel++ = g_Palette16Bit[*pSrcPixel++];
       }
 
-      pDest16Bit += nDestPitchInPixels;
-      pSrc8Bit += nWidth;
+      pSrcRow += nWidth;
+      pDstRow += nDestPitchInPixels;
     }
 }
 
 void __fastcall RENDERER_D3D_ConvertPalettedTo32Bit(uint8_t * pSrc8Bit, uint32_t * pDest32Bit, int nWidth, int nHeight, int nDestPitchInPixels, uint32_t dwParam6) {
-    uint8_t* pSrcPixel;
-    int nPixelsRemaining;
-    for (int i = 0; i < nHeight; i++) {
-      uint32_t* pDestPixel;
-      pDestPixel = pDest32Bit;
-      pSrcPixel = pSrc8Bit;
-      nPixelsRemaining = nWidth;
-      if (nWidth > 0) {
-        do {
-          *pDestPixel = g_Palette32Bit[*pSrcPixel];
-          nPixelsRemaining--;
-          pDestPixel++;
-          pSrcPixel++;
-        } while (nPixelsRemaining);
+    uint32_t* pDstRow = pDest32Bit;
+    const uint8_t* pSrcRow = pSrc8Bit;
+    for (int y = 0; y < nHeight; ++y) {
+      uint32_t* pDstPixel = pDstRow;
+      const uint8_t* pSrcPixel = pSrcRow;
+      for (int x = 0; x < nWidth; ++x) {
+        *pDstPixel++ = g_Palette32Bit[*pSrcPixel++];
       }
 
-      pDest32Bit += nDestPitchInPixels;
-      pSrc8Bit += nWidth;
+      pSrcRow += nWidth;
+      pDstRow += nDestPitchInPixels;
     }
 }
 
@@ -754,55 +740,39 @@ void __fastcall SetGamma(int nGamma) {
 }
 
 BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
-    int nWidthSave;
-    uint32_t* puSurfPixel;
-    int nPixelIdx;
-    DDSURFACEDESC2 ddSurfDescSize;
-    uint32_t* pRowStart;
-    int nRow;
-    uint32_t uPixel32;
-    ddSurfDescSize.dwSize = sizeof(ddSurfDescSize);
-    memset(&ddSurfDescSize.dwFlags, 0, sizeof(ddSurfDescSize) - sizeof(ddSurfDescSize.dwSize));
+    DDSURFACEDESC2 tSurfaceDesc;
+    tSurfaceDesc.dwSize = sizeof(tSurfaceDesc);
+    memset(&tSurfaceDesc.dwFlags, 0, sizeof(tSurfaceDesc) - sizeof(tSurfaceDesc.dwSize));
     if (!D3DSurfaceSecondary) {
       return 0;
     }
 
-    DWORD DVar1 = D3DSurfaceSecondary->Lock(nullptr, &ddSurfDescSize, 0x11, nullptr);
-    if (DVar1) {
-      DIRECTD3D_LogError("Lock failed!", DVar1);
+    DWORD nResult = D3DSurfaceSecondary->Lock(nullptr, &tSurfaceDesc, 0x11, nullptr);
+    if (nResult) {
+      DIRECTD3D_LogError("Lock failed!", nResult);
       return 0;
     }
 
-    uint8_t* pOutByte;
-    nRow = 0;
-    nWidthSave = RENDERER_nWindowWidth;
-    if (RENDERER_nWindowHeight > 0) {
-      do {
-        nPixelIdx = 0;
-        pOutByte = pBuffer;
-        puSurfPixel = (uint32_t*)ddSurfDescSize.lpSurface;
-        if (nWidthSave > 0) {
-          do {
-            uPixel32 = *puSurfPixel;
-            *pOutByte = (uint8_t)(uPixel32 >> 0x10);
-            pOutByte[1] = (uint8_t)(uPixel32 >> 8);
-            pOutByte[2] = (uint8_t)uPixel32;
-            nPixelIdx++;
-            pOutByte += 3;
-            nWidthSave = RENDERER_nWindowWidth;
-            puSurfPixel++;
-          } while (nPixelIdx < RENDERER_nWindowWidth);
-        }
+    const int nPitch = tSurfaceDesc.lPitch / 4;
+    BYTE* pOutRow = pBuffer;
+    uint32_t* pSrcRow = (uint32_t*)tSurfaceDesc.lpSurface;
+    for (int y = 0; y < RENDERER_nWindowHeight; ++y) {
+      BYTE* pOut = pOutRow;
+      const uint32_t* pSrc = pSrcRow;
+      for (int x = 0; x < RENDERER_nWindowWidth; ++x) {
+        const uint32_t dwPixel = *pSrc++;
+        *pOut++ = (BYTE)(dwPixel >> 16);
+        *pOut++ = (BYTE)(dwPixel >> 8);
+        *pOut++ = (BYTE)dwPixel;
+      }
 
-        ddSurfDescSize.lpSurface = (void*)((char*)ddSurfDescSize.lpSurface + ddSurfDescSize.lPitch / 4 * 4);
-        nRow++;
-        pBuffer += nWidthSave * 3;
-      } while (nRow < RENDERER_nWindowHeight);
+      pOutRow += RENDERER_nWindowWidth * 3;
+      pSrcRow += nPitch;
     }
 
-    DVar1 = D3DSurfaceSecondary->Unlock(nullptr);
-    if (DVar1) {
-      DIRECTD3D_LogError("Unlock failed!", DVar1);
+    nResult = D3DSurfaceSecondary->Unlock(nullptr);
+    if (nResult) {
+      DIRECTD3D_LogError("Unlock failed!", nResult);
       return 0;
     }
 
