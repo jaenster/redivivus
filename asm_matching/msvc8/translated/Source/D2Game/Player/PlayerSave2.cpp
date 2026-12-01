@@ -1019,7 +1019,7 @@ int __fastcall ReadStatsLong(::SGAMEDATA * pGame, D2UnitStrc * pUnit, short * * 
     }
 
     uint16_t nMagic = *(uint16_t*)pData;
-    pData += 2;
+    pData += sizeof(uint16_t);
     if (nMagic != 0x6667) {
       return 0x12;
     }
@@ -1064,7 +1064,7 @@ int __fastcall ReadStats(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, short * * 
     }
 
     uint16_t nMagic = *(uint16_t*)pData;
-    pData += 2;
+    pData += sizeof(uint16_t);
     if (nMagic != 0x6667) {
       return 0x12;
     }
@@ -1108,7 +1108,7 @@ int __fastcall LoadHardSkills(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, short
     }
 
     uint16_t nMagic = *(uint16_t*)pData;
-    pData += 2;
+    pData += sizeof(uint16_t);
     if (nMagic != 0x6669) {
       return 0x13;
     }

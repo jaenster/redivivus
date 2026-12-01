@@ -405,7 +405,7 @@ void __stdcall SEED_RollChampionPack(D2SeedStrc * pSeed, D2MonsterRegionFieldStr
 
       pMonData->pad++;
       nNumChampions--;
-      pNewVariants += 16;
+      pNewVariants += sizeof(D2MonsterRegionFieldSubStrc);
     }
     if (!nNumChampions) {
       return;
@@ -436,7 +436,7 @@ void __stdcall SEED_RollChampionPack(D2SeedStrc * pSeed, D2MonsterRegionFieldStr
       const int nFirstIndex = nFirst;
       int nLeft = nNumChampions;
       do {
-        memcpy(pNewVariants, pBaseVariants, 16);
+        memcpy(pNewVariants, pBaseVariants, sizeof(pMonData->aArray[0].aComponentVariants));
         int nTries = 3;
         BOOL bDuplicate;
         do {
@@ -447,7 +447,7 @@ void __stdcall SEED_RollChampionPack(D2SeedStrc * pSeed, D2MonsterRegionFieldStr
 
           bDuplicate = FALSE;
           for (int j = 0; j < pMonData->pad; j++) {
-            if (!memcmp(pNewVariants, pMonData->aArray[j].aComponentVariants, 16)) {
+            if (!memcmp(pNewVariants, pMonData->aArray[j].aComponentVariants, sizeof(pMonData->aArray[j].aComponentVariants))) {
               nTries--;
               bDuplicate = TRUE;
             }
@@ -455,7 +455,7 @@ void __stdcall SEED_RollChampionPack(D2SeedStrc * pSeed, D2MonsterRegionFieldStr
         } while (bDuplicate && nTries);
 
         pMonData->pad++;
-        pNewVariants += 16;
+        pNewVariants += sizeof(D2MonsterRegionFieldSubStrc);
       } while (--nLeft);
     }
 }
