@@ -920,142 +920,84 @@ void __fastcall ResetNpcHireListIfEmpty(::SGAMEDATA * pGame, int32_t nNpcClassId
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 0028748e
 void __fastcall NPC_ProcessMercHire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pNPC, uint16_t nMarcNameId) {
-    BOOL bCheckPassed;
-    int nPlayerGold;
-    D2MercForHire* pHireSlot;
-    D2MonsterAiStrc* pNpcMonsterAi;
-    D2ClientStrc* pClientSend;
-    uint32_t bFirstInteraction;
-    D2UnitStrc* pClient;
-    uint8_t nResult;
-    uint8_t nTradeType_00;
-    D2HirelingHireData sMercHireData;
-    int32_t nNpcDataIdx;
-    uint32_t nNameLast;
-    uint32_t nNameFirst;
-    int32_t nClassId;
-    int32_t nNcpClassId;
-    int32_t nUnitGUID;
-    int32_t nLineNum;
-    int32_t nPlayerLevel;
-    nPlayerLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    int nGameNpcPtr;
-    nGameNpcPtr = SUNITNPC_GetActCappedLevel(pGame, pNPC, nPlayerLevel);
+    const int32_t nPlayerLevel = SUNITNPC_GetActCappedLevel(pGame, pNPC, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0));
     D2Common::Units::GetPlayerData(pUnit);
     if (pNPC) {
       /* Qualkehk */ if (pNPC->nClassId == 0x203) {
-        bCheckPassed = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBufferInline(pGame, pUnit), QUEST_RescueOnMountArreat, QUESTSTATE_Completed);
-        if (!bCheckPassed) {
-          nUnitGUID = -1;
-          nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-          nTradeType_00 = (uint8_t)bCheckPassed;
-          nResult = 0xb;
-          nLineNum = 0x654;
-          goto send_hire_failure;
+        if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBufferInline(pGame, pUnit), QUEST_RescueOnMountArreat, QUESTSTATE_Completed)) {
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x654), 0x2a, 0xb, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+          return;
         }
       }
-      if (pNPC->nClassId == 0x96 && nGameNpcPtr < 8) {
-        bCheckPassed = D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBufferInline(pGame, pUnit), QUEST_SistersBurialGrounds, QUESTSTATE_Completed);
-        if (!bCheckPassed) {
-          nUnitGUID = -1;
-          nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-          nTradeType_00 = (uint8_t)bCheckPassed;
-          nResult = 0xb;
-          nLineNum = 0x65f;
-          goto send_hire_failure;
+
+      if (pNPC->nClassId == 0x96 && nPlayerLevel < 8) {
+        if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBufferInline(pGame, pUnit), QUEST_SistersBurialGrounds, QUESTSTATE_Completed)) {
+          GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x65f), 0x2a, 0xb, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+          return;
         }
       }
     }
 
-    D2GameNpcStrc* pGameNpc;
-    pGameNpc = sunitproxy::GetGameNpcByUnit(pGame, pNPC, &nNpcDataIdx);
-    D2GameNpcStrc* pGameNpc2;
-    pGameNpc2 = pGameNpc;
+    int32_t nNpcDataIdx;
+    D2GameNpcStrc* pGameNpc = sunitproxy::GetGameNpcByUnit(pGame, pNPC, &nNpcDataIdx);
     if (!pGameNpc) {
-      nUnitGUID = -1;
-      nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-      nTradeType_00 = (uint8_t)(uintptr_t)pGameNpc;
-      nResult = 9;
-      nLineNum = 0x66c;
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x66c), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+      return;
+    }
+
+    int32_t nNpcClassId;
+    if (!pNPC) {
+      nNpcClassId = -1;
     } else {
-      uint32_t nNameId;
-      if (!pNPC) {
-        nNcpClassId = -1;
-      } else {
-        nNcpClassId = pNPC->nClassId;
-      }
+      nNpcClassId = pNPC->nClassId;
+    }
 
-      PLAYER::PlayerPets::GetHirelingNamesAndSize(pGame, nNcpClassId, &nNameFirst, &nNameLast, &nClassId);
-      nNameId = (uint32_t)nMarcNameId;
-      if ((int)nNameId < (int)nNameFirst || (int)nNameId > (int)nNameLast) {
-        nTradeType_00 = 0;
-        nUnitGUID = -1;
-        nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-        nResult = 9;
-        nLineNum = 0x685;
-      } else {
-        pHireSlot = pGameNpc2->pHirelingSlots + (nNameId - nNameFirst);
-        if ((uint16_t)pHireSlot->nNameStringId != nMarcNameId) {
-          nTradeType_00 = 0;
-          nUnitGUID = -1;
-          nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-          nResult = 9;
-          nLineNum = 0x693;
-        } else {
-          if (pHireSlot->bActive) {
-            nTradeType_00 = 0;
-            nUnitGUID = -1;
-            nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-            nResult = 9;
-            nLineNum = 0x69a;
-          } else {
-            nLineNum = D2Common::Merc::GetMercAct(pGame->bExpansion, 0, pHireSlot->nNameStringId);
-            bCheckPassed = D2Common::Merc::RollMercStats(pGame->bExpansion, pUnit, pHireSlot->nSeed, nLineNum, (uint32_t)pGame->nDifficulty, &sMercHireData);
-            if (!bCheckPassed) {
-              return;
-            }
+    uint32_t nNameFirst;
+    uint32_t nNameLast;
+    int32_t nClassId;
+    PLAYER::PlayerPets::GetHirelingNamesAndSize(pGame, nNpcClassId, &nNameFirst, &nNameLast, &nClassId);
+    if ((int)nMarcNameId < (int)nNameFirst || (int)nMarcNameId > (int)nNameLast) {
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x685), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+      return;
+    }
 
-            bCheckPassed = CheckIfPlayerCanAffordCost(pGame, pUnit, sMercHireData.nCost);
-            nTradeType_00 = 0;
-            if (!bCheckPassed) {
-              nUnitGUID = -1;
-              nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-              nResult = 0xc;
-              nLineNum = 0x6ae;
-            } else {
-              pClient = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pNPC, nClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
-              if (pClient || (pClient = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, nClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0) , pClient != 0)) {
-                pHireSlot->bActive = 1;
-                D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc(pGame, pUnit, pClient, -1, pHireSlot, 0);
-                pNpcMonsterAi = sunitproxy::GetMonsterAI(pNPC);
-                nLineNum = D2Game::Monster::MonsterAI::CountMonstersByAi(pNpcMonsterAi);
-                bFirstInteraction = (uint32_t)(nLineNum <= 1);
-                SendMercForHireList(pGame, SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6c5), pNPC, bFirstInteraction);
-                if (!pClient) {
-                  nPlayerGold = -1;
-                } else {
-                  nPlayerGold = pClient->nUnitGUID;
-                }
+    D2MercForHire* pHireSlot = &pGameNpc->pHirelingSlots[nMarcNameId - nNameFirst];
+    if ((uint16_t)pHireSlot->nNameStringId != nMarcNameId) {
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x693), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+      return;
+    }
 
-                GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6c6), 0x2a, 5, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), nPlayerGold, 0);
-                ResetNpcHireListIfEmpty(pGame, nNcpClassId, pGameNpc2);
-                return;
-              }
+    if (pHireSlot->bActive) {
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x69a), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+      return;
+    }
 
-              nUnitGUID = -1;
-              nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
-              nTradeType_00 = (uint8_t)(uintptr_t)pClient;
-              nResult = 0xf;
-              nLineNum = 0x6ba;
-            }
-          }
-        }
+    D2HirelingHireData sMercHireData;
+    const int32_t nMercAct = D2Common::Merc::GetMercAct(pGame->bExpansion, 0, pHireSlot->nNameStringId);
+    const uint32_t nDifficulty = pGame->nDifficulty;
+    if (!D2Common::Merc::RollMercStats(pGame->bExpansion, pUnit, pHireSlot->nSeed, nMercAct, nDifficulty, &sMercHireData)) {
+      return;
+    }
+
+    if (!CheckIfPlayerCanAffordCost(pGame, pUnit, sMercHireData.nCost)) {
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6ae), 0x2a, 0xc, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+      return;
+    }
+
+    D2UnitStrc* pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pNPC, nClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
+    if (!pMerc) {
+      pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, nClassId, eD2MonsterAnimMode_ns::Neutral, 4, 0);
+      if (!pMerc) {
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6ba), 0x2a, 0xf, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
+        return;
       }
     }
 
-    send_hire_failure:
-    pClientSend = SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", nLineNum);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(pClientSend, 0x2a, nResult, nPlayerGold, nUnitGUID, nTradeType_00);
+    pHireSlot->bActive = 1;
+    D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc(pGame, pUnit, pMerc, -1, pHireSlot, 0);
+    SendMercForHireList(pGame, SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6c5), pNPC, D2Game::Monster::MonsterAI::CountMonstersByAi(sunitproxy::GetMonsterAI(pNPC)) <= 1);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6c6), 0x2a, 5, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), !pMerc ? -1 : pMerc->nUnitGUID, 0);
+    ResetNpcHireListIfEmpty(pGame, nNpcClassId, pGameNpc);
 }
 
 void __fastcall SUNITNPC_UpdateHirelingPosition(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
