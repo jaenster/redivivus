@@ -818,12 +818,7 @@ static int __stdcall SBMP_DecodeBmpFile(D2MPQFileStrc * hFile, void * palette, v
 
 // Load a BMP from a raw in-memory file blob; pData points at the BITMAPFILEHEADER (14 bytes) followed immediately by BITMAPINFOHEADER and palette/pixel data
 // @blizzard DecodeBmpMem (SBMP.CPP)
-static int __fastcall SBMP_DecodeBmpMem(int * pWidth, int * pHeight, uint32_t * pBpp, uint8_t * pData, uint8_t * pPalette, void * pixels, int dstSize) {
-    uint32_t rowWidth;
-    intptr_t nPaletteByteOffset;
-    uint32_t srcStride;
-    uint8_t* pDstPaletteByte;
-    uint8_t* bHasPalette = pPalette;
+static int __fastcall SBMP_DecodeBmpMem(uint8_t * pData, uint8_t * pPalette, void * pixels, int dstSize, int * pWidth, int * pHeight, uint32_t * pBpp) {
     BITMAPFILEHEADER* pFileHeader = (BITMAPFILEHEADER*)pData;
     BITMAPINFOHEADER* pInfoHeader = (BITMAPINFOHEADER*)(pFileHeader + 1);
     if (pWidth) {
@@ -833,34 +828,31 @@ static int __fastcall SBMP_DecodeBmpMem(int * pWidth, int * pHeight, uint32_t * 
       *pHeight = pInfoHeader->biHeight;
     }
     if (pBpp) {
-      *pBpp = (uint32_t)pInfoHeader->biBitCount;
+      *pBpp = pInfoHeader->biBitCount;
     }
+
     if (pInfoHeader->biBitCount > 8) {
-      bHasPalette = 0;
-    } else {
-      uint8_t* pSrcPaletteByte;
-      if (pPalette) {
-        pDstPaletteByte = pPalette + 3;
-        pSrcPaletteByte = (uint8_t*)(pInfoHeader + 1) + 1;
-        nPaletteByteOffset = pPalette - (uint8_t*)(pInfoHeader + 1);
-        for (int nColor = 0; nColor < 0x100; nColor++) {
-          pDstPaletteByte[-3] = pSrcPaletteByte[1];
-          pSrcPaletteByte[nPaletteByteOffset] = *pSrcPaletteByte;
-          pDstPaletteByte[-1] = pSrcPaletteByte[-1];
-          *pDstPaletteByte = 0;
-          pSrcPaletteByte += sizeof(RGBQUAD);
-          pDstPaletteByte += sizeof(PALETTEENTRY);
-        }
+      pPalette = nullptr;
+    }
+    if (pPalette) {
+      RGBQUAD* pColors = (RGBQUAD*)(pInfoHeader + 1);
+      for (int i = 0; i < 256; i++) {
+        pPalette[i * 4 + 0] = pColors[i].rgbRed;
+        pPalette[i * 4 + 1] = pColors[i].rgbGreen;
+        pPalette[i * 4 + 2] = pColors[i].rgbBlue;
+        pPalette[i * 4 + 3] = 0;
       }
     }
+
     if (pixels) {
-      rowWidth = (int)((uint32_t)pInfoHeader->biBitCount * pInfoHeader->biWidth) >> 3;
-      srcStride = rowWidth;
-      if (rowWidth & 3) {
-        srcStride = rowWidth - (rowWidth & 3) + 4;
+      uint32_t nOffset = pFileHeader->bfOffBits - sizeof(BITMAPFILEHEADER) - sizeof(BITMAPINFOHEADER) - (pPalette ? 256 * sizeof(RGBQUAD) : 0);
+      int rowWidth = (pInfoHeader->biWidth * pInfoHeader->biBitCount) >> 3;
+      int srcStride = rowWidth;
+      if (srcStride & 3) {
+        srcStride += 4 - (srcStride & 3);
       }
 
-      SBMP_FlipImage(pixels, pData + (pFileHeader->bfOffBits - (bHasPalette ? 256 * sizeof(RGBQUAD) : 0) - sizeof(BITMAPFILEHEADER) - sizeof(BITMAPINFOHEADER)), dstSize, rowWidth, srcStride, pInfoHeader->biHeight);
+      SBMP_FlipImage(pixels, pData + nOffset, dstSize, rowWidth, srcStride, pInfoHeader->biHeight);
     }
 
     return 1;
@@ -1179,7 +1171,7 @@ BOOL __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, vo
       switch (nFormat) {
         case 1:
           {
-            iResult = SBMP_DecodeBmpMem((int*)pnWidth, (int*)pnHeight, pnBpp, (uint8_t*)pData, (uint8_t*)pPalette, pbPixels, nPixelBufSize);
+            iResult = SBMP_DecodeBmpMem((uint8_t*)pData, (uint8_t*)pPalette, pbPixels, nPixelBufSize, (int*)pnWidth, (int*)pnHeight, pnBpp);
             return iResult;
           }
         case 2:
