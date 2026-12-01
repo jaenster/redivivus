@@ -197,28 +197,13 @@ void __stdcall INPUT_UseItemPassthrough(D2UIMouseMsgStrc * pMsg) {
 
 // @sourcefile .\UI\UseItem.cpp
 void __stdcall TEXT_DrawCashDisplay() {
-    uint16_t* pszTooltipStr;
-    D2TextLineStrc* pMemoryToFree;
-    uint16_t nStringIndex;
-    uint32_t* pTabEntry;
-    uint16_t nStringId;
-    int nTabIdx;
-    int nHalfTextWidth;
-    D2GfxDataStrc sGfxData;
-    int nWrappedWidth;
-    int nMouseY;
-    int nTextWidth;
-    int nTabIdx2;
-    int32_t dwColor;
-    DRAWMODE nDrawMode;
-    D2TextLineStrc* pWordWrapNode;
     int32_t nSavedFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    uint32_t uFontHeight = nHoradricCubeUIState;
-    if (nHoradricCubeUIState == 1 || !nHoradricCubeUIState) {
-      int nMouseX;
+    uint32_t nCubeState = nHoradricCubeUIState;
+    if (nCubeState == 1 || nCubeState == 0) {
+      D2GfxDataStrc sGfxData;
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.nDirection = 0;
-      if (!uFontHeight) {
+      if (nCubeState == 0) {
         sGfxData.pDC6 = ui::gpHoradricBackgroundDC6;
       } else {
         sGfxData.pDC6 = ui::gpUpgradeMenuDC6;
@@ -227,90 +212,66 @@ void __stdcall TEXT_DrawCashDisplay() {
       sGfxData.nFrameNumber = 0;
       D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x69, 0x10e, -1, DRAW_SOLID, nullptr);
       sGfxData.pDC6 = ui::GetBuySellBtnDC6();
-      nTabIdx = 0;
-      if (nCashDisplayItemCount > 0) {
-        pTabEntry = (uint32_t*)&gaNpcCashTabs[0].nBaseCelFrame;
-        do {
-          sGfxData.nFrameNumber = (uint32_t)((char)pTabEntry[1] != '\0') + *pTabEntry;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pTabEntry[-6], pTabEntry[-5], -1, DRAW_SOLID, nullptr);
-          nTabIdx++;
-          pTabEntry += 10;
-        } while (nTabIdx < nCashDisplayItemCount);
+      for (int i = 0; i < nCashDisplayItemCount; i++) {
+        int nDrawY = gaNpcCashTabs[i].nDrawY;
+        int nDrawX = gaNpcCashTabs[i].nDrawX;
+        sGfxData.nFrameNumber = gaNpcCashTabs[i].nBaseCelFrame + (gaNpcCashTabs[i].nHitTestState != 0);
+        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nDrawX, nDrawY, -1, DRAW_SOLID, nullptr);
       }
 
-      nMouseX = Cursor::GetMouseX();
-      nWrappedWidth = nMouseX;
-      nTabIdx = Cursor::GetMouseY();
-      nMouseY = nTabIdx;
-      if (nMouseX < 0x140 && nTabIdx < Inv::ScreenSizeY - 0x30) {
-        nTabIdx2 = 0;
-        if (nCashDisplayItemCount > 0) {
-          do {
-            if (nMouseX >= gaNpcCashTabs[nTabIdx2].nHitBoxX1 && nMouseX <= gaNpcCashTabs[nTabIdx2].nHitBoxX2 && nTabIdx >= gaNpcCashTabs[nTabIdx2].nHitBoxY1 && nTabIdx <= gaNpcCashTabs[nTabIdx2].nHitBoxY2) {
-              nStringId = gaNpcCashTabs[nTabIdx2].nTooltipStringId;
-              if (nStringId == 0xfb1) {
-                if (!nHoradricCubeUIState) {
-                  nStringId = 0xd49;
-                }
-
-                dwColor = npcmenu::GetInteractedUnitClassId();
-                if (dwColor == 0x1ff) {
-                  nStringId = 0x58dc;
-                } else {
-                  dwColor = npcmenu::GetInteractedUnitClassId();
-                  if (dwColor == 0x200) {
-                    nStringId = 0x58dd;
-                  }
-                }
+      int nMouseX = Cursor::GetMouseX();
+      int nMouseY = Cursor::GetMouseY();
+      if (nMouseX < 0x140 && nMouseY < Inv::ScreenSizeY - 0x30) {
+        for (int i = 0; i < nCashDisplayItemCount; i++) {
+          D2NpcCashTabStrc* pTab = &gaNpcCashTabs[i];
+          if (nMouseX >= pTab->nHitBoxX1 && nMouseX <= pTab->nHitBoxX2 && nMouseY >= pTab->nHitBoxY1 && nMouseY <= pTab->nHitBoxY2) {
+            uint16_t nStringId = pTab->nTooltipStringId;
+            if (nStringId == 0xfb1) {
+              if (nHoradricCubeUIState == 0) {
+                nStringId = 0xd49;
               }
 
-              pszTooltipStr = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
-              nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pszTooltipStr);
-              nDrawMode = DRAW_LESSTRANSPARENT;
-              dwColor = 0;
-              nHalfTextWidth = nTextWidth / 2;
-              uFontHeight = D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight();
-              nTabIdx = uFontHeight + 6;
-              nMouseX = nTextWidth + 0xc;
-              uFontHeight = D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight();
-              Engine::Gfx::D2GFX_DrawSolidRectExBySize(gaNpcCashTabs[nTabIdx2].nTooltipX - nHalfTextWidth + 10, gaNpcCashTabs[nTabIdx2].nTooltipY - uFontHeight - 0x2a, nMouseX, nTabIdx, dwColor, nDrawMode);
-              D2Win::Src::D2WinFont::DRAW_text(pszTooltipStr, gaNpcCashTabs[nTabIdx2].nTooltipX - nHalfTextWidth + 0x10, gaNpcCashTabs[nTabIdx2].nTooltipY - 0x26, 0, 0);
-              nTabIdx = nMouseY;
-              nMouseX = nWrappedWidth;
+              if (npcmenu::GetInteractedUnitClassId() == MonsterUnitLarzuk) {
+                nStringId = 0x58dc;
+              } else if (npcmenu::GetInteractedUnitClassId() == MonsterUnitDrehya1) {
+                nStringId = 0x58dd;
+              }
             }
 
-            nTabIdx2++;
-          } while (nTabIdx2 < nCashDisplayItemCount);
-        }
-      }
-      if (nHoradricCubeUIState == 1) {
-        nStringIndex = 0x275c;
-        dwColor = npcmenu::GetInteractedUnitClassId();
-        if (dwColor == 0x1ff) {
-          nStringIndex = 0x58de;
-        } else {
-          dwColor = npcmenu::GetInteractedUnitClassId();
-          if (dwColor == 0x200) {
-            nStringIndex = 0x58db;
+            uint16_t* pwszTooltip = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
+            int nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pwszTooltip);
+            Engine::Gfx::D2GFX_DrawSolidRectExBySize(pTab->nTooltipX - nTextWidth / 2 + 10, pTab->nTooltipY - D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight() - 0x2a, nTextWidth + 0xc, D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight() + 6, 0, DRAW_LESSTRANSPARENT);
+            D2Win::Src::D2WinFont::DRAW_text(pwszTooltip, pTab->nTooltipX - nTextWidth / 2 + 0x10, pTab->nTooltipY - 0x26, 0, 0);
           }
         }
+      }
 
-        pszTooltipStr = D2Lang::StrTable::strtable::GetLocaleString(nStringIndex);
-        pMemoryToFree = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(pszTooltipStr, &nWrappedWidth, 300);
-        if (pMemoryToFree) {
-          nTabIdx = 0x1e;
+      if (nHoradricCubeUIState == 1) {
+        uint16_t nStringId = 0x275c;
+        if (npcmenu::GetInteractedUnitClassId() == MonsterUnitLarzuk) {
+          nStringId = 0x58de;
+        } else if (npcmenu::GetInteractedUnitClassId() == MonsterUnitDrehya1) {
+          nStringId = 0x58db;
+        }
+
+        uint16_t* pwszPanelText = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
+        int nLineCount;
+        D2TextLineStrc* pLine = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(pwszPanelText, &nLineCount, 300);
+        if (pLine) {
+          int nY = 0x1e;
           do {
-            dwColor = D2Win::Src::D2WinFont::DRAW_text0(pMemoryToFree->wszLine);
-            D2Win::Src::D2WinFont::DRAW_text(pMemoryToFree->wszLine, 0xa0 - dwColor / 2, nTabIdx, 4, 0);
-            pWordWrapNode = pMemoryToFree->pNext;
-            D2_FREE_AT(pMemoryToFree->wszLine, ".\\UI\\UseItem.cpp", 0x2c3);
-            D2_FREE_AT(pMemoryToFree, ".\\UI\\UseItem.cpp", 0x2c4);
-            nTabIdx += 0x14;
-            pMemoryToFree = pWordWrapNode;
-          } while (pWordWrapNode);
+            int nLineWidth = D2Win::Src::D2WinFont::DRAW_text0(pLine->wszLine);
+            D2Win::Src::D2WinFont::DRAW_text(pLine->wszLine, 0xa0 - nLineWidth / 2, nY, 4, 0);
+            D2TextLineStrc* pNext = pLine->pNext;
+            D2_FREE_AT(pLine->wszLine, ".\\UI\\UseItem.cpp", 0x2c3);
+            D2_FREE_AT(pLine, ".\\UI\\UseItem.cpp", 0x2c4);
+            nY += 0x14;
+            pLine = pNext;
+          } while (pLine);
         }
       }
     }
+
     if (Dialog::gpHoradricCubeDialog) {
       Dialog::DIALOG_DrawBackground(Dialog::gpHoradricCubeDialog);
     }

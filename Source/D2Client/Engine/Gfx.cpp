@@ -2999,50 +2999,25 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_5(D2UnitStrc * p) {
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 0006530e
 BOOL __fastcall GFX_DrawUnitShadow(D2UnitStrc * pUnit) {
-    uint32_t nBorderType;
-    D2GfxDataStrc sGfxData;
-    int nFrameResult;
-    int nFrameMetricY;
-    int32_t nFrameMetricX;
-    int dwClassId;
-    uint8_t nDirection;
-    int32_t nTargetY;
-    int32_t nParticleY;
-    int32_t nWorldOffsetY;
-    int32_t nShadowY;
-    int nOffsetX = 0;
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlags_5(pUnit)) {
+    if (FlagBit_D2UnitStrc_eUnitFlags_5(pUnit) || D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_invis)) {
       return 0;
     }
 
-    BOOL eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_invis);
-    if (eUnitState) {
-      return 0;
-    }
-
-    eD2UnitType neD2UnitType = UNIT_COUNT;
-    if (pUnit) {
-      neD2UnitType = pUnit->eUnitType;
-      dwClassId = pUnit->nClassId;
-    } else {
-      dwClassId = -1;
-    }
-
+    eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    int nClassId = D2Common::Units::GetClassIdInline(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &neD2UnitType, &dwClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x86f);
+    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x86f);
     uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    int nOffsetX = 0;
     int nOffsetY = 0;
-    if (neD2UnitType == UNIT_OBJECT) {
-      D2ObjectsTxt* pObjectsTxt;
-      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(dwClassId);
+    if (eUnitType == UNIT_OBJECT) {
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
       if (!pObjectsTxt) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87a);
         exit(-1);
       }
-      if (!pObjectsTxt->Draw) {
-        return 0;
-      }
-      if (!pObjectsTxt->BlocksLight[nSeqMode]) {
+
+      if (!pObjectsTxt->Draw || !pObjectsTxt->BlocksLight[nSeqMode]) {
         return 0;
       }
 
@@ -3050,50 +3025,37 @@ BOOL __fastcall GFX_DrawUnitShadow(D2UnitStrc * pUnit) {
       nOffsetY = pObjectsTxt->Yoffset;
     }
 
-    int32_t nWorldOffsetX = UI::Path::DRAW_GetWorldOffsetX();
-    int32_t nTargetX = D2Common::Units::GetScreenX(pUnit);
-    int32_t nDrawX = Particle::PARTICLE_GetPosXShifted(pUnit);
-    nDrawX += nTargetX + (nOffsetX - nWorldOffsetX);
-    nOffsetY -= UI::Path::DRAW_GetWorldOffsetY();
-    nOffsetX = nOffsetY;
-    nOffsetY = D2Common::Units::GetScreenY(pUnit);
-    nOffsetY += nOffsetX;
-    nShadowY = Particle::PARTICLE_GetPosYShifted(pUnit);
-    nShadowY += nOffsetY;
+    int nDrawX = nOffsetX - UI::Path::DRAW_GetWorldOffsetX() + D2Common::Units::GetScreenX(pUnit) + Particle::PARTICLE_GetPosXShifted(pUnit);
+    int nDrawY = nOffsetY - UI::Path::DRAW_GetWorldOffsetY() + D2Common::Units::GetScreenY(pUnit) + Particle::PARTICLE_GetPosYShifted(pUnit);
     if (bPerspective) {
-      nBorderType = UI::Path::DRAW_GetTypeOfBorder();
-      switch (nBorderType) {
+      switch (UI::Path::DRAW_GetTypeOfBorder()) {
         case 1:
-          {
-            nOffsetX = -(UI::ui::ScreenSizeX / 4);
-            nDrawX += nOffsetX;
-            break;
-          }
+          nDrawX += -(UI::ui::ScreenSizeX / 4);
+          break;
         case 2:
-          {
-            nOffsetX = UI::ui::ScreenSizeX / 4;
-            nDrawX += nOffsetX;
-            break;
-          }
+          nDrawX += UI::ui::ScreenSizeX / 4;
+          break;
       }
 
-      nShadowY += 0x10;
+      nDrawY += 0x10;
     }
 
-    eUnitState = GFX_IsUnitOnScreen(pUnit, nDrawX, nShadowY, 0, 1);
-    if (!eUnitState) {
+    if (!GFX_IsUnitOnScreen(pUnit, nDrawX, nDrawY, 0, 1)) {
       return 0;
     }
 
-    nDirection = D2Common::Units::GetDirection(pUnit);
+    uint8_t nDirection = D2Common::Units::GetDirection(pUnit);
+    int32_t nFrameMetricX;
+    int nFrameMetricY;
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrameMetricX, &nFrameMetricY);
+    D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    nTargetX = GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, (uint32_t)nDirection, nFrameMetricX, &nFrameResult, '\x01', -1);
-    if (!nTargetX) {
+    int nFrameResult;
+    if (!GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrameMetricX, &nFrameResult, 1, -1)) {
       return 0;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawShadow(&sGfxData, nDrawX, nShadowY);
+    D2gfx::D2GFX::D2GFX_DrawShadow(&sGfxData, nDrawX, nDrawY);
     return 1;
 }
 

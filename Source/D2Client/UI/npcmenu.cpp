@@ -4843,125 +4843,81 @@ int __stdcall NPCMENU_ConfirmTransactionReturn() {
 
 // 1.14d mac: 000c80e7
 void __stdcall NPCMENU_ShowTransactionConfirmDialog() {
-    uint16_t* pszDialogStr;
-    uint16_t nStrId;
-    int nErrorAddr;
-    uint16_t aItemNameBuf[192];
-    uint16_t aCostBuf[10];
-    char szCostBuf[12];
-    int nTransactionCostOut;
-    fpDialogFunc pfnStringCallback;
-    uint32_t bStringEnabled;
-    uint32_t nStringColor;
-    uint32_t nStringFontSize;
     if (gNpcMenuState.pTransactionConfirmDialog) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x151b);
       exit(-1);
     }
 
-    int32_t dwDialogArg8;
-    dwDialogArg8 = 1;
-    int32_t dwDialogArg7;
-    dwDialogArg7 = 0;
-    int32_t dwDialogArg6;
-    dwDialogArg6 = 0;
-    int32_t dwDialogArg5;
-    dwDialogArg5 = 0;
-    int32_t dwDialogArg4;
-    dwDialogArg4 = 1;
-    int32_t dwDialogArg1;
-    dwDialogArg1 = 1;
-    int32_t dwDialogArg0;
-    dwDialogArg0 = 0;
-    fpDialogFunc nStringCallbackId;
-    nStringCallbackId = 0;
-    fpDialogFunc pfnCallback;
-    pfnCallback = NPCMENU_ConfirmTransactionReturn;
     gNpcMenuState.eNpcUiState = NPCUI_CONFIRM_TRANSACTION;
-    gNpcMenuState.pTransactionConfirmDialog = Dialog::AllocDialogStrc(Cursor::GetMouseX(), Cursor::GetMouseY(), pfnCallback, nStringCallbackId, dwDialogArg0, dwDialogArg1, dwDialogArg4, dwDialogArg5, dwDialogArg6, dwDialogArg7, dwDialogArg8);
+    gNpcMenuState.pTransactionConfirmDialog = Dialog::AllocDialogStrc(Cursor::GetMouseX(), Cursor::GetMouseY(), NPCMENU_ConfirmTransactionReturn, nullptr, 0, 1, 1, 0, 0, 0, 1);
     Dialog::DIALOG_SetHighlightStyle(gNpcMenuState.pTransactionConfirmDialog, 1);
+    int32_t bService;
+    BOOL bShowItem = TRUE;
     switch (gNpcMenuState.nTransactionType) {
       case 1:
-        dwDialogArg1 = 0;
-      Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd14), 0x15, 0, 4, 1, 0, dwDialogArg1);
-      dwDialogArg0 = 0;
-      break;
+        Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd14), 0x15, 0, 4, 1, nullptr, 0);
+        bService = 0;
+        break;
       case 2:
-        dwDialogArg1 = 0;
-      Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd13), 0x15, 0, 4, 1, 0, dwDialogArg1);
-      dwDialogArg0 = 1;
-      break;
+        Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd13), 0x15, 0, 4, 1, nullptr, 0);
+        bService = 1;
+        break;
       case 3:
-        nStrId = 0xd17;
-      goto add_confirm_string;
+        bService = 1;
+        Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd17), 0x15, 0, 4, 1, nullptr, 0);
+        break;
       case 4:
-        nStrId = 0xd16;
-      add_confirm_string:
-      dwDialogArg4 = 0;
-      nStringCallbackId = 0;
-      bStringEnabled = 1;
-      dwDialogArg1 = 4;
-      nStringColor = 0;
-      nStringFontSize = 0x15;
-      dwDialogArg0 = 1;
-      Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(nStrId), nStringFontSize, nStringColor, dwDialogArg1, bStringEnabled, nStringCallbackId, dwDialogArg4);
-      break;
+        bService = 1;
+        Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd16), 0x15, 0, 4, 1, nullptr, 0);
+        break;
       case 5:
-        dwDialogArg1 = 0;
-      pfnStringCallback = 0;
-      bStringEnabled = 1;
-      dwDialogArg0 = 4;
-      nStringColor = 0;
-      nStringFontSize = 0x15;
-      pszDialogStr = D2Lang::StrTable::strtable::GetLocaleString(0xd18);
-      goto finish_with_yes_no;
+        Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd18), 0x15, 0, 4, 1, nullptr, 0);
+        bShowItem = FALSE;
+        break;
       default:
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1550);
-      exit(-1);
+        exit(-1);
     }
 
-    D2UnitStrc* pUnit;
-    pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gnNpcMenuTransactionItemGUID, UNIT_ITEM);
-    if (!pUnit) {
-      return;
-    }
-
-    Fog::File::CONTAINER_InitializeBuffer(aItemNameBuf, 2, 0xc0, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    Inv::GetItemName(pUnit, aItemNameBuf, 0xbf);
-    dwDialogArg1 = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(aItemNameBuf);
-    for (nErrorAddr = 0; nErrorAddr < dwDialogArg1; nErrorAddr++) {
-      if (aItemNameBuf[nErrorAddr] == L'\n') {
-        aItemNameBuf[nErrorAddr] = L'\0';
-        break;
+    if (bShowItem) {
+      D2UnitStrc* pItem = UNIT::CUnit::UNITS_FindClientSideUnit(gnNpcMenuTransactionItemGUID, UNIT_ITEM);
+      if (!pItem) {
+        return;
       }
+
+      uint16_t wszItemName[192];
+      Fog::File::CONTAINER_InitializeBuffer(wszItemName, 2, 0xc0, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Inv::GetItemName(pItem, wszItemName, 0xbf);
+      int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszItemName);
+      int i = 0;
+      BOOL bDone = FALSE;
+      while (!bDone) {
+        if (i >= nLength) {
+          bDone = TRUE;
+        } else if (wszItemName[i] == L'\n') {
+          wszItemName[i] = L'\0';
+          bDone = TRUE;
+        } else {
+          i++;
+        }
+      }
+
+      Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, wszItemName, 0xf, 0, 4, 1, (fpDialogFunc)NPCMENU_ConfirmTransactionCallback, 0);
+      int nCost;
+      gNpcMenuConfirmDialogStrings[0] = L'\0';
+      NPCMENU_CalculateItemTransactionCost(pItem, bService, &nCost, gNpcMenuConfirmDialogStrings, 0x28);
+      uint16_t wszCost[10];
+      Fog::File::CONTAINER_InitializeBuffer(wszCost, 2, 10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      char szCost[12];
+      wsprintfA(szCost, "%d", nCost);
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCost, szCost, 9);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(gNpcMenuConfirmDialogStrings, wszCost);
+      Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd12), 0xf, 0, 4, 1, (fpDialogFunc)NPCMENU_ConfirmTransactionCallback, 0);
+      Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, gNpcMenuConfirmDialogStrings, 0xf, 0, 4, 1, (fpDialogFunc)NPCMENU_ConfirmTransactionCallback, 0);
     }
 
-    Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, aItemNameBuf, 0xf, 0, 4, 1, (fpDialogFunc)NPCMENU_ConfirmTransactionCallback, 0);
-    gNpcMenuConfirmDialogStrings[0] = L'\0';
-    NPCMENU_CalculateItemTransactionCost(pUnit, dwDialogArg0, &nTransactionCostOut, gNpcMenuConfirmDialogStrings, 0x28);
-    Fog::File::CONTAINER_InitializeBuffer(aCostBuf, 2, 10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szCostBuf, "%d", nTransactionCostOut);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(aCostBuf, szCostBuf, 9);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(gNpcMenuConfirmDialogStrings, aCostBuf);
-    dwDialogArg1 = 0;
-    fpDialogFunc pfnOnClick;
-    pfnOnClick = (fpDialogFunc)NPCMENU_ConfirmTransactionCallback;
-    Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd12), 0xf, 0, 4, 1, pfnOnClick, dwDialogArg1);
-    dwDialogArg1 = 0;
-    bStringEnabled = 1;
-    dwDialogArg0 = 4;
-    nStringColor = 0;
-    nStringFontSize = 0xf;
-    pszDialogStr = gNpcMenuConfirmDialogStrings;
-    pfnStringCallback = (fpDialogFunc)NPCMENU_ConfirmTransactionCallback;
-    finish_with_yes_no:
-    Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, pszDialogStr, nStringFontSize, nStringColor, dwDialogArg0, bStringEnabled, pfnStringCallback, dwDialogArg1);
-    dwDialogArg1 = 1;
-    fpDialogFunc pfnConfirmOnClick = (fpDialogFunc)NPCMENU_ConfirmTransactionCallback;
-    Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd10), 0xf, 0, 0, 1, pfnConfirmOnClick, dwDialogArg1);
-    dwDialogArg1 = 1;
-    fpDialogFunc pfnReturnOnClick = NPCMENU_ConfirmTransactionReturn;
-    Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd11), 0xf, 0, 0, 1, pfnReturnOnClick, dwDialogArg1);
+    Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd10), 0xf, 0, 0, 1, (fpDialogFunc)NPCMENU_ConfirmTransactionCallback, 1);
+    Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd11), 0xf, 0, 0, 1, NPCMENU_ConfirmTransactionReturn, 1);
 }
 
 // 1.14d mac: 000c8c9d

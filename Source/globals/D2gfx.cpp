@@ -670,13 +670,10 @@ int gnTileClipYMin = 0; D2_GLOBAL_GUARD(gnTileClipYMin, "D2gfx::gnTileClipYMin")
 int gnTileInnerClipYMax = 0; D2_GLOBAL_GUARD(gnTileInnerClipYMax, "D2gfx::gnTileInnerClipYMax");
 int gnTileInnerClipXMin = 0; D2_GLOBAL_GUARD(gnTileInnerClipXMin, "D2gfx::gnTileInnerClipXMin");
 int gnMinTileScreenY = 0; D2_GLOBAL_GUARD(gnMinTileScreenY, "D2gfx::gnMinTileScreenY");
-int gnTileClipLeft = 0; D2_GLOBAL_GUARD(gnTileClipLeft, "D2gfx::gnTileClipLeft");
 int gnTileInnerClipYMinRow = 0; D2_GLOBAL_GUARD(gnTileInnerClipYMinRow, "D2gfx::gnTileInnerClipYMinRow");
 int gnTileInnerClipYMin = 0; D2_GLOBAL_GUARD(gnTileInnerClipYMin, "D2gfx::gnTileInnerClipYMin");
 int gnTileInnerClipXMax_b = 0; D2_GLOBAL_GUARD(gnTileInnerClipXMax_b, "D2gfx::gnTileInnerClipXMax_b");
 int gnMinTileDrawY = 0; D2_GLOBAL_GUARD(gnMinTileDrawY, "D2gfx::gnMinTileDrawY");
-int gnMinTileScreenY_b = 0; D2_GLOBAL_GUARD(gnMinTileScreenY_b, "D2gfx::gnMinTileScreenY_b");
-int gnTileClipRight = 0; D2_GLOBAL_GUARD(gnTileClipRight, "D2gfx::gnTileClipRight");
 BYTE * * gpPaletteBlendLookupTable = 0; D2_GLOBAL_GUARD(gpPaletteBlendLookupTable, "D2gfx::gpPaletteBlendLookupTable");
 
 } // namespace D2gfx

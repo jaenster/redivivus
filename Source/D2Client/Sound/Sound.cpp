@@ -414,189 +414,149 @@ void __stdcall SOUND_TogglePauseAll() {
 // @evidence Calls GetSoundEnvironLine, Day_/Night_Ambience and _Event,
 // WEATHER_CanHaveRain, SOUND_SetEaxEnvironment, Material_1/2. It touches no channel list at all.
 void __fastcall SOUND_UpdateEnvironmentAmbience(int32_t nTick) {
-    int32_t nPanAngle;
-    float fVar2;
-    bool bIsDayNightTransition;
-    int nMaterial2;
-    BOOL nCycleIndex;
-    nCycleIndex = GAME::Sound::SOUND_IsInitialized();
-    if (!nCycleIndex) {
+    if (!GAME::Sound::SOUND_IsInitialized()) {
       return;
     }
 
-    eD2LevelId eLevelId;
-    eLevelId = SoundHdr::SOUND_GetCurrentLevelId();
-    eD2Sounds eSound;
-    eSound = SOUND_NONE;
+    eD2LevelId eLevelId = SoundHdr::SOUND_GetCurrentLevelId();
     if (eLevelId == LEVEL_None) {
       return;
     }
 
-    int32_t nEventSoundId;
-    nEventSoundId = 0;
-    int nRainVolume;
-    nRainVolume = 0;
-    int32_t nDayCycleIndex;
-    nDayCycleIndex = D2Common::Environment::DRLGENV_GetCycleIndexFromAct(GAME::Game::sgpDrlgAct);
-    uint32_t nSoundEnvIndex;
-    nSoundEnvIndex = SoundHdr::GetSoundEnv();
-    D2SoundEnvironTxt* pSoundEnvLine;
-    pSoundEnvLine = SoundHdr::GetSoundEnvironLine(nSoundEnvIndex);
+    eD2Sounds eAmbience = SOUND_NONE;
+    int32_t nEventSoundId = 0;
+    int nRainVolume = 0;
+    BOOL bNight;
+    switch (D2Common::Environment::DRLGENV_GetCycleIndexFromAct(GAME::Game::sgpDrlgAct)) {
+      case 1:
+      case 2:
+      case 3:
+        bNight = FALSE;
+        break;
+      default:
+        bNight = TRUE;
+        break;
+    }
+
+    uint32_t nSoundEnvIndex = SoundHdr::GetSoundEnv();
+    D2SoundEnvironTxt* pSoundEnvLine = SoundHdr::GetSoundEnvironLine(nSoundEnvIndex);
     if (pSoundEnvLine) {
-      if (nDayCycleIndex - 1U >= 3) {
+      if (bNight) {
         nEventSoundId = pSoundEnvLine->Night_Event;
-        eSound = pSoundEnvLine->Night_Ambience;
+        eAmbience = pSoundEnvLine->Night_Ambience;
       } else {
         nEventSoundId = pSoundEnvLine->Day_Event;
-        eSound = pSoundEnvLine->Day_Ambience;
+        eAmbience = pSoundEnvLine->Day_Ambience;
       }
     }
 
-    uint32_t bCanRain;
-    bCanRain = Draw::Weather::WEATHER_CanHaveRain();
-    uint32_t nRainVolumeClamped;
-    nRainVolumeClamped = bCanRain ? 0x40 : 0;
-    bCanRain = Draw::Weather::WEATHER_CanHaveRain();
-    if (bCanRain) {
-      fVar2 = Draw::Weather::WEATHER_FloatPassthrough();
-      if (fVar2 != 0.0) {
-        bCanRain = Draw::Weather::WEATHER_CanHaveRain();
-        if (!bCanRain) {
-          fVar2 = 0.0;
-        } else {
-          fVar2 = Draw::Weather::WEATHER_FloatPassthrough();
-        }
-
-        nRainVolume = (int)(fVar2 * 255.0);
-      }
+    uint32_t nRainState = Draw::Weather::WEATHER_CanHaveRain() ? 0x40 : 0;
+    if ((Draw::Weather::WEATHER_CanHaveRain() ? Draw::Weather::WEATHER_FloatPassthrough() : 0.0f) != 0.0f) {
+      float fRain = !Draw::Weather::WEATHER_CanHaveRain() ? 0.0f : Draw::Weather::WEATHER_FloatPassthrough();
+      nRainVolume = (int)(fRain * 255.0);
     }
 
-    eD2Sounds eSoundChannelCurrent;
-    eSoundChannelCurrent = gnSoundChannelIndex;
-    if (eSound != gnSoundChannelIndex) {
-      bIsDayNightTransition = false;
-      if (eSound == pSoundEnvLine->Day_Ambience && gnSoundChannelIndex == pSoundEnvLine->Night_Ambience) {
-        bIsDayNightTransition = true;
+    if (eAmbience != gnSoundChannelIndex) {
+      BOOL bCrossFade = FALSE;
+      if (eAmbience == pSoundEnvLine->Day_Ambience && gnSoundChannelIndex == pSoundEnvLine->Night_Ambience) {
+        bCrossFade = TRUE;
       }
-      if (eSound == pSoundEnvLine->Night_Ambience && gnSoundChannelIndex == pSoundEnvLine->Day_Ambience) {
-        bIsDayNightTransition = true;
+      if (eAmbience == pSoundEnvLine->Night_Ambience && gnSoundChannelIndex == pSoundEnvLine->Day_Ambience) {
+        bCrossFade = TRUE;
+      }
+
+      if (bCrossFade) {
         SOUND_StopChannelGracefully(gnActiveSoundChannelCount, 0, 0, 0xfa);
       } else {
-        if (bIsDayNightTransition) {
-          SOUND_StopChannelGracefully(gnActiveSoundChannelCount, 0, 0, 0xfa);
-        } else {
-          SOUND_SetLeftVolume(eSound, nRainVolumeClamped);
-          SOUND_SetRightVolume(nEventSoundId, 0);
-        }
+        SOUND_SetLeftVolume(eAmbience, nRainState);
+        SOUND_SetRightVolume(nEventSoundId, 0);
       }
 
-      eSoundChannelCurrent = gnSoundChannelIndex;
-      if (eSound != gnSoundChannelIndex) {
-        if (eSound != SOUND_NONE) {
-          gnActiveSoundChannelCount = SOUND_PlaySound(eSound, nullptr, 0, 0, 0);
-          eSoundChannelCurrent = eSound;
-          if (bIsDayNightTransition) {
+      if (eAmbience != gnSoundChannelIndex) {
+        if (eAmbience) {
+          gnActiveSoundChannelCount = SOUND_PlaySound(eAmbience, nullptr, 0, 0, 0);
+          if (bCrossFade) {
             SOUND_SetChannelPriority(gnActiveSoundChannelCount, 0);
             SOUND_StopChannelGracefully(gnActiveSoundChannelCount, 0xff, 0, 0xfa);
           }
+          gnSoundChannelIndex = eAmbience;
         } else {
           gnActiveSoundChannelCount = 0;
           gnSoundChannelIndex = SOUND_NONE;
-          eSoundChannelCurrent = gnSoundChannelIndex;
         }
       }
     }
 
-    gnSoundChannelIndex = eSoundChannelCurrent;
-    if (!nRainVolumeClamped) {
+    if (nRainState) {
+      if (nRainVolume && !pAudioDeviceContext) {
+        pAudioDeviceContext = SOUND_PlaySound(gnSoundChannelPlaybackState, nullptr, 0, 0, 0);
+        if (pAudioDeviceContext) {
+          SOUND_SetChannelPriority(pAudioDeviceContext, nRainVolume);
+        }
+      }
+
+      if (pAudioDeviceContext) {
+        int nCurrentVolume = Sound::SOUND_SetMasterVolume(pAudioDeviceContext);
+        int nNextVolume;
+        if (nRainVolume > nCurrentVolume) {
+          nNextVolume = nRainVolume < nCurrentVolume + 6 ? nRainVolume : nCurrentVolume + 6;
+        } else {
+          nNextVolume = nRainVolume > nCurrentVolume - 6 ? nRainVolume : nCurrentVolume - 6;
+        }
+
+        if (nNextVolume) {
+          SOUND_SetChannelPriority(pAudioDeviceContext, nNextVolume);
+        } else {
+          SOUND_StopById(pAudioDeviceContext);
+          pAudioDeviceContext = 0;
+        }
+      }
+
+      gnSoundChannelPlaybackState = nRainState;
+    } else {
       SOUND_StopById(pAudioDeviceContext);
       pAudioDeviceContext = 0;
       gnSoundChannelPlaybackState = 0;
-      nRainVolumeClamped = gnSoundChannelPlaybackState;
-      goto update_eax_and_events;
-    }
-    if (!nRainVolume) {
-      fade_weather_sound:
-      if (!pAudioDeviceContext) {
-        goto update_eax_and_events;
-      }
-    } else if (!pAudioDeviceContext) {
-      pAudioDeviceContext = SOUND_PlaySound(gnSoundChannelPlaybackState, nullptr, 0, 0, 0);
-      if (!pAudioDeviceContext) {
-        goto update_eax_and_events;
-      }
-
-      SOUND_SetChannelPriority(pAudioDeviceContext, nRainVolume);
-      goto fade_weather_sound;
     }
 
-    int nVolume;
-    nVolume = Sound::SOUND_SetMasterVolume(pAudioDeviceContext);
-    if (nRainVolume > nVolume) {
-      nVolume += 6;
-      if (nRainVolume < nVolume) {
-        nVolume = nRainVolume;
-      }
-    } else {
-      nVolume += -6;
-      if (nRainVolume > nVolume) {
-        nVolume = nRainVolume;
-      }
-    }
-    if (nVolume) {
-      SOUND_SetChannelPriority(pAudioDeviceContext, nVolume);
-    } else {
-      SOUND_StopById(pAudioDeviceContext);
-      pAudioDeviceContext = 0;
-    }
-
-    update_eax_and_events:
-    gnSoundChannelPlaybackState = nRainVolumeClamped;
     GAME::Sound::SOUND_SetEaxEnvironment(nSoundEnvIndex);
     if (nEventSoundId) {
-      int32_t iVar1;
       if (nEventSoundId != int32_t_007c8c90) {
-        nDayCycleIndex = _Utils::RollRandomNumberTimesTwo((uint32_t)pSoundEnvLine->Event_Delay / 3);
-        UINT_007c8c94 = nDayCycleIndex + pSoundEnvLine->Event_Delay;
-        nDayCycleIndex = _Utils::RollRandomNumerUpToArgument(UINT_007c8c94);
-        int32_t_007c8c98 = nTick - nDayCycleIndex;
+        UINT_007c8c94 = _Utils::RollRandomNumberTimesTwo((uint32_t)pSoundEnvLine->Event_Delay / 3) + pSoundEnvLine->Event_Delay;
+        int32_t_007c8c98 = nTick - _Utils::RollRandomNumerUpToArgument(UINT_007c8c94);
         int32_t_007c8c90 = nEventSoundId;
       }
+
       if ((uint32_t)(nTick - int32_t_007c8c98) >= UINT_007c8c94) {
-        nVolume = SOUND_PlaySound(int32_t_007c8c90, nullptr, 0, 0, 0);
-        if (nVolume) {
-          nDayCycleIndex = _Utils::RollRandomNumerUpToArgument(2);
-          iVar1 = _Utils::RollRandomNumber(0x1c2, 0x2ee);
-          nPanAngle = _Utils::RollRandomNumberTimesTwo(100);
-          SOUND_PlayEnvironmentSound(nVolume, iVar1 * (nDayCycleIndex ? 0x1 : -0x1), nPanAngle, 0);
+        int nSoundHandle = SOUND_PlaySound(int32_t_007c8c90, nullptr, 0, 0, 0);
+        if (nSoundHandle) {
+          int nSign = _Utils::RollRandomNumerUpToArgument(2) ? 1 : -1;
+          int nPanX = _Utils::RollRandomNumber(0x1c2, 0x2ee) * nSign;
+          int nPanY = _Utils::RollRandomNumberTimesTwo(100);
+          SOUND_PlayEnvironmentSound(nSoundHandle, nPanX, nPanY, 0);
           int32_t_007c8c98 = nTick;
-          nDayCycleIndex = _Utils::RollRandomNumberTimesTwo((uint32_t)pSoundEnvLine->Event_Delay / 3);
-          UINT_007c8c94 = nDayCycleIndex + pSoundEnvLine->Event_Delay;
+          UINT_007c8c94 = _Utils::RollRandomNumberTimesTwo((uint32_t)pSoundEnvLine->Event_Delay / 3) + pSoundEnvLine->Event_Delay;
         }
       }
     }
 
-    eD2LevelId eLevelIdCurrent = int32_t_007c8c7c;
     if (eLevelId != int32_t_007c8c7c) {
-      nVolume = pSoundEnvLine->Material_1;
-      nMaterial2 = pSoundEnvLine->Material_2;
-      eSound = SOUND_ALKOR_ACT3_Q5_EARLY_VA;
-      do {
-        SoundHdr::SOUNDHDR_ClearReferenceCounts(eSound);
-        eSound += SOUND_CURSOR_BUTTON_CLICK;
-      } while ((int)eSound < 0xb3d);
-
-      if (nVolume) {
-        SOUND_SetVolumeForChannel(nVolume);
+      int nMaterial1 = pSoundEnvLine->Material_1;
+      int nMaterial2 = pSoundEnvLine->Material_2;
+      for (int nSound = SOUND_ALKOR_ACT3_Q5_EARLY_VA; nSound < 0xb3d; nSound += 4) {
+        SoundHdr::SOUNDHDR_ClearReferenceCounts(nSound);
       }
 
-      eLevelIdCurrent = eLevelId;
+      if (nMaterial1) {
+        SOUND_SetVolumeForChannel(nMaterial1);
+      }
+
       if (nMaterial2) {
         SOUND_SetVolumeForChannel(nMaterial2);
       }
-    }
 
-    int32_t_007c8c7c = eLevelIdCurrent;
+      int32_t_007c8c7c = eLevelId;
+    }
 }
 
 } // namespace D2Client::Sound
