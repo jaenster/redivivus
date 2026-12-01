@@ -9,6 +9,10 @@
 #define HKEY_CURRENT_USER ((HKEY)(uintptr_t)0x80000001)
 #define HKEY_LOCAL_MACHINE ((HKEY)(uintptr_t)0x80000002)
 #define ERROR_SUCCESS 0L
+#define ERROR_IO_PENDING 997L
+#define FILE_BEGIN 0
+#define FILE_CURRENT 1
+#define FILE_END 2
 
 // ---- the core the stand-ins used to give (time, errors, modules, heap, threads, memory) ----
 extern "C" {
