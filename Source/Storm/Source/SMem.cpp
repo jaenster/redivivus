@@ -555,78 +555,56 @@ BOOL Unreferenced_00411da0() {
 
 // @blizzard CombineFreeBlocks (SMEM.CPP)
 static void SMEM_CombineFreeBlocks(D2FogHeapDescStrc * pHeap) {
-    uint16_t* pCurFree;
-    uint32_t nBinIndex;
     D2SMemLink* ppBinTails[9];
-    uint16_t nPrevSize;
-    ppBinTails[0] = pHeap->aFreeBins;
-    ppBinTails[1] = pHeap->aFreeBins + 1;
-    ppBinTails[2] = pHeap->aFreeBins + 2;
-    ppBinTails[3] = pHeap->aFreeBins + 3;
-    ppBinTails[4] = pHeap->aFreeBins + 4;
-    ppBinTails[5] = pHeap->aFreeBins + 5;
-    ppBinTails[6] = pHeap->aFreeBins + 6;
-    ppBinTails[7] = pHeap->aFreeBins + 7;
-    uint16_t* pBlock = (uint16_t*)pHeap->pDataStart;
-    ppBinTails[8] = pHeap->aFreeBins + 8;
-    if (pBlock != (unsigned short*)pHeap->pWriteCursor) {
-      uint16_t* pPrevFree;
-      pPrevFree = 0;
-      do {
-        pCurFree = pPrevFree;
-        if (((D2FogHeapBlockHdrStrc*)pBlock)->byFlags & 2) {
-          pBlock[2] = 0;
-          pBlock[3] = 0;
-          pCurFree = pBlock;
-          if (pPrevFree) {
-            nPrevSize = *pPrevFree;
-            if (pBlock == (uint16_t*)((uint32_t)nPrevSize + (char*)pPrevFree) && (uint32_t)*pBlock + (uint32_t)nPrevSize <= 0xffff) {
-              *pPrevFree = *pBlock + *pPrevFree;
-              pCurFree = pPrevFree;
-            } else {
-              nBinIndex = (uint32_t)(nPrevSize >> 5);
-              if (nBinIndex >= 8) {
-                nBinIndex = 8;
-              }
+    for (int i = 0; i < 9; i++) {
+      ppBinTails[i] = &pHeap->aFreeBins[i];
+    }
 
-#if D2_ARCH_X64 || D2_ARCH_ARM64
-              *ppBinTails[nBinIndex] = SMEM_LinkFromBlock(pHeap, pPrevFree);
-#else
-              *ppBinTails[nBinIndex] = (D2SMemLink)(uintptr_t)pPrevFree;
-#endif
-              ppBinTails[nBinIndex] = (D2SMemLink*)(pPrevFree + 2);
-            }
+    uint16_t* pPrevFree = nullptr;
+    for (uint16_t* pBlock = (uint16_t*)pHeap->pDataStart; pBlock != (uint16_t*)pHeap->pWriteCursor; pBlock = (uint16_t*)((char*)pBlock + *pBlock)) {
+      if (((D2FogHeapBlockHdrStrc*)pBlock)->byFlags & 2) {
+        *(D2SMemLink*)(pBlock + 2) = 0;
+        if (pPrevFree) {
+          uint32_t nPrevSize = *pPrevFree;
+          if (pBlock == (uint16_t*)((char*)pPrevFree + nPrevSize) && (uint32_t)*pBlock + nPrevSize <= 0xffff) {
+            *pPrevFree += *pBlock;
+            continue;
           }
-        }
 
-        pBlock = (uint16_t*)((char*)pBlock + (uint32_t)*pBlock);
-        pPrevFree = pCurFree;
-      } while (pBlock != (unsigned short*)pHeap->pWriteCursor);
-
-      if (pCurFree) {
-        nBinIndex = (uint32_t)(*pCurFree >> 5);
-        if (nBinIndex >= 8) {
-          nBinIndex = 8;
-        }
+          uint32_t nBinIndex = nPrevSize >> 5;
+          if (nBinIndex >= 8) {
+            nBinIndex = 8;
+          }
 
 #if D2_ARCH_X64 || D2_ARCH_ARM64
-        *ppBinTails[nBinIndex] = SMEM_LinkFromBlock(pHeap, pCurFree);
+          *ppBinTails[nBinIndex] = SMEM_LinkFromBlock(pHeap, pPrevFree);
 #else
-        *ppBinTails[nBinIndex] = (D2SMemLink)(uintptr_t)pCurFree;
+          *ppBinTails[nBinIndex] = (D2SMemLink)(uintptr_t)pPrevFree;
 #endif
-        ppBinTails[nBinIndex] = (D2SMemLink*)(pCurFree + 2);
+          ppBinTails[nBinIndex] = (D2SMemLink*)(pPrevFree + 2);
+        }
+
+        pPrevFree = pBlock;
       }
     }
 
-    *ppBinTails[0] = 0;
-    *ppBinTails[1] = 0;
-    *ppBinTails[2] = 0;
-    *ppBinTails[3] = 0;
-    *ppBinTails[4] = 0;
-    *ppBinTails[5] = 0;
-    *ppBinTails[6] = 0;
-    *ppBinTails[7] = 0;
-    *ppBinTails[8] = 0;
+    if (pPrevFree) {
+      uint32_t nBinIndex = *pPrevFree >> 5;
+      if (nBinIndex >= 8) {
+        nBinIndex = 8;
+      }
+
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+      *ppBinTails[nBinIndex] = SMEM_LinkFromBlock(pHeap, pPrevFree);
+#else
+      *ppBinTails[nBinIndex] = (D2SMemLink)(uintptr_t)pPrevFree;
+#endif
+      ppBinTails[nBinIndex] = (D2SMemLink*)(pPrevFree + 2);
+    }
+
+    for (int i = 0; i < 9; i++) {
+      *ppBinTails[i] = 0;
+    }
     pHeap->nFragCount = 0;
 }
 
