@@ -17,6 +17,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -748,148 +749,114 @@ static bool __stdcall AI_Baal_SpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * 
 // @sourcefile .\Ai\AiBaal.cpp
 // 1.14d mac: 001a04f2
 void __fastcall AI_Baal_ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * nParam, D2UnitStrc * pTarget, int nAction, D2MonsterAiCmdStrc * pClientSideData) {
-    // Frame slots -24..-4 are ONE object: &nUnitX is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int nUnitX;
-      int nUnitY;
-      int32_t nTargetX;
-      int nTargetY;
-      ::SGAMEDATA* pGameForCast;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 20, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int32_t nMaxMana;
-    int nMonClassId;
-    BOOL BVar1;
-    uint32_t nClassId;
-    int32_t nTeleportParam;
-    int* pnX;
-    int* pnY;
-    int nGameForCast;
-    while (true) {
-      D2MonStatsTxt* pMonStats;
-      pMonStats = pUnit && (nMonClassId = pUnit->nClassId) >= 0 && nMonClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonClassId : nullptr;
-      if (!pMonStats) {
-        return;
-      }
+    D2MonStatsTxt* pMonStats = nullptr;
+    if (pUnit) {
+      pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(pUnit->nClassId);
+    }
 
-      __frame0.pGameForCast = pGame;
-      if (!false) {
-        switch (nAction) {
-          case 8:
-            {
-              if (pTarget) {
-                if (pMonStats->aSkill[5] > 0) {
-                  nTeleportParam = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pTarget);
-                  nMaxMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pTarget);
-                  if (nTeleportParam > nMaxMana || pTarget->eUnitType != UNIT_PLAYER) {
-                    SERVER_UNIT_CastSkill(__frame0.pGameForCast, pUnit, pMonStats->aSkMode[5], (int)pMonStats->aSkill[5], pTarget, 0, 0);
-                    return;
-                  }
-                }
-                if (!(pMonStats->aSkill[6] > 0 && pTarget->eUnitType == UNIT_PLAYER)) {
-                  return;
-                }
+    if (!pMonStats) {
+      return;
+    }
 
-                SERVER_UNIT_CastSkill(__frame0.pGameForCast, pUnit, pMonStats->aSkMode[6], (int)pMonStats->aSkill[6], pTarget, 0, 0);
-                return;
-              }
-
-              nAction = 0;
-              continue;
-            }
-          case 5:
-            if (pClientSideData) {
-              WalkToCoords(pGame, pUnit, pClientSideData->nCmdArg[1], pClientSideData->nCmdArg[2]);
-              return;
-            }
-          break;
-          case 4:
-            WalkRandomOffset(pGame, pUnit, 0x10);
-          return;
-          case 3:
-            SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 6, 1);
-          return;
-          case 2:
-
-          case 6:
-            MONSTERAI_CommandWalkToDistance(pGame, pUnit, pTarget, 0xc, 0);
-          return;
-          case 9:
-            SERVER_UNIT_CastSkill(pGame, pUnit, 9, SKILL_BaalTentacle, pTarget, 0, 0);
-          return;
-          case 0xb:
-            D2Common::Skills::AddSkill(pUnit, SKILL_BaalNova, 1, 0, ".\\Ai\\AiBaal.cpp", 0x452);
-          SERVER_UNIT_CastSkill(pGame, pUnit, 10, SKILL_BaalNova, pTarget, 0, 0);
-          return;
-          case 0xd:
-            SERVER_UNIT_CastSkill(pGame, pUnit, 4, SKILL_BaalColdMissiles, pTarget, 0, 0);
-          return;
-          case 10:
-            AI_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
-          return;
-          case 0xc:
-            SERVER_UNIT_CastSkill(pGame, pUnit, 8, SKILL_BaalInferno, pTarget, 0, 0);
-          return;
-          case 0xe:
-            if (!pTarget) {
-              AI_Baal_ExecuteAction(pGame, pUnit, nParam, nullptr, 0, pClientSideData);
-              return;
-            }
-          nTeleportParam = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-          nGameForCast = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-          __frame0.nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-          __frame0.nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-          nMonClassId = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
-          if (!nMonClassId) {
-            nMonClassId = 1;
-          }
-
-          __frame0.nUnitX = (nTeleportParam - __frame0.nTargetX) * 0x19 / nMonClassId + nTeleportParam;
-          __frame0.nUnitY = (nGameForCast - __frame0.nTargetY) * 0x19 / nMonClassId + nGameForCast;
-          nClassId = pUnit->nClassId;
-          if (nClassId == 0x2c5) {
-            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], (int)pMonStats->aSkill[4], nullptr, __frame0.nTargetX, __frame0.nTargetY);
-            return;
-          }
-
-          nTeleportParam = 0;
-          pnY = &__frame0.nUnitY;
-          pnX = &__frame0.nUnitX;
-          BVar1 = Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, D2Common::Units::UNITS_GetRoom(pUnit), 0, nClassId, pnX, pnY, nTeleportParam);
-          if (BVar1) {
-            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], (int)pMonStats->aSkill[4], nullptr, __frame0.nUnitX, __frame0.nUnitY);
-            return;
-          }
-
-          AI_Baal_ExecuteAction(pGame, pUnit, nParam, pTarget, 0, pClientSideData);
-          return;
-          case 0xf:
-            AI_Baal_SpawnClone(pGame, nParam, pUnit);
-          break;
-          case 1:
-            nTeleportParam = 0x23;
-          switch (pGame->nDifficulty) {
-            case 1:
-              {
-                nTeleportParam = 0xf;
-                break;
-              }
-            case 2:
-              {
-                PlanNextAiMove(pGame, pUnit, 5);
-                return;
-              }
-          }
-
-          PlanNextAiMove(pGame, pUnit, nTeleportParam);
+    switch (nAction) {
+      case 5:
+        if (!pClientSideData) {
+          PlanNextAiMove(pGame, pUnit, 5);
           return;
         }
-      }
 
-      PlanNextAiMove(pGame, pUnit, 5);
-      return;
+        WalkToCoords(pGame, pUnit, pClientSideData->nCmdArg[1], pClientSideData->nCmdArg[2]);
+        return;
+      case 4:
+        WalkRandomOffset(pGame, pUnit, 16);
+        return;
+      case 3:
+        SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 6, 1);
+        return;
+      case 2:
+      case 6:
+        MONSTERAI_CommandWalkToDistance(pGame, pUnit, pTarget, 12, 0);
+        return;
+      case 9:
+        SERVER_UNIT_CastSkill(pGame, pUnit, 9, SKILL_BaalTentacle, pTarget, 0, 0);
+        return;
+      case 11:
+        D2Common::Skills::AddSkill(pUnit, SKILL_BaalNova, 1, 0, ".\\Ai\\AiBaal.cpp", 0x452);
+        SERVER_UNIT_CastSkill(pGame, pUnit, 10, SKILL_BaalNova, pTarget, 0, 0);
+        return;
+      case 13:
+        SERVER_UNIT_CastSkill(pGame, pUnit, 4, SKILL_BaalColdMissiles, pTarget, 0, 0);
+        return;
+      case 10:
+        AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack2, pTarget);
+        return;
+      case 12:
+        SERVER_UNIT_CastSkill(pGame, pUnit, 8, SKILL_BaalInferno, pTarget, 0, 0);
+        return;
+      case 8:
+        if (!pTarget) {
+          AI_Baal_ExecuteAction(pGame, pUnit, nParam, pTarget, 0, pClientSideData);
+          return;
+        }
+
+        if (pMonStats->aSkill[5] > 0 && (D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pTarget) > D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pTarget) || pTarget->eUnitType != UNIT_PLAYER)) {
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[5], pMonStats->aSkill[5], pTarget, 0, 0);
+        } else if (pMonStats->aSkill[6] > 0 && pTarget->eUnitType == UNIT_PLAYER) {
+          SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[6], pMonStats->aSkill[6], pTarget, 0, 0);
+        }
+        return;
+      case 14:
+        {
+          if (!pTarget) {
+            AI_Baal_ExecuteAction(pGame, pUnit, nParam, nullptr, 0, pClientSideData);
+            return;
+          }
+
+          int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+          int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+          int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+          int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+          int32_t nDistance = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
+          if (!nDistance) {
+            nDistance = 1;
+          }
+
+          int nDestX = nUnitX + 25 * (nUnitX - nTargetX) / nDistance;
+          int nDestY = nUnitY + 25 * (nUnitY - nTargetY) / nDistance;
+          if (pUnit->nClassId == MonsterUnitUberBaal) {
+            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], nullptr, nTargetX, nTargetY);
+            return;
+          }
+
+          if (Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, D2Common::Units::UNITS_GetRoom(pUnit), 0, pUnit->nClassId, &nDestX, &nDestY, 0)) {
+            SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], nullptr, nDestX, nDestY);
+          } else {
+            AI_Baal_ExecuteAction(pGame, pUnit, nParam, pTarget, 0, pClientSideData);
+          }
+          return;
+        }
+      case 15:
+        AI_Baal_SpawnClone(pGame, nParam, pUnit);
+        PlanNextAiMove(pGame, pUnit, 5);
+        return;
+      default:
+        PlanNextAiMove(pGame, pUnit, 5);
+        return;
+      case 1:
+        {
+          int32_t nDelay = 35;
+          switch (pGame->nDifficulty) {
+            case 1:
+              nDelay = 15;
+              break;
+            case 2:
+              nDelay = 5;
+              break;
+          }
+
+          PlanNextAiMove(pGame, pUnit, nDelay);
+          return;
+        }
     }
 }
 

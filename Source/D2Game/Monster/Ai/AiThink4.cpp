@@ -3008,141 +3008,92 @@ void __fastcall AI_Function0_AttachedCasterInit(::SGAMEDATA * pGame, D2UnitStrc 
 // Monster AI tick for a summoner/master archetype. Reads its current AI command (GetAiCmd); if a command of type 8 is pending it skips the active logic. Otherwise flags whether any minion is dead/missing (CallForEachMinion + MONSTERAI_FlagIfDeadOrNull) and checks if it is currently attacking. If neither attacking nor needing minions: when the master is owned by another unit it walks toward the saved command offset (or PlanNextAiMove), else it performs a circular patrol around itself — phase counter dwArg2 (0..99) drives offset direction/sign via RNG, then MONSTERAI_CommandWalkToCoords; on success advances the phase, on failure creates a walk minion command and resets. If attacking/minions-needed it issues a CreateMinion cmd-8, frees minion AIs and reattaches the correct AI. Always ends scheduling the next move.
 // 1.14d mac: 002a3215
 void __fastcall AI_Function1_SummonMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    // Frame slots -20..-4 are ONE object: &bMinionDeadOrNull is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int bMinionDeadOrNull;
-      D2AiGeneralStrc* pMonsterAiGeneral;
-      uint8_t __pad8;
-      uint8_t __pad9;
-      uint8_t __pad10;
-      uint8_t __pad11;
-      int nCirclePhase;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 16, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    D2UnitStrc* pOwnerUnit;
-    int32_t nX;
-    uint32_t nCircleRandOffset;
-    uint32_t bFlipSign;
-    int32_t nWalkResult;
-    D2AiCmdArgumentsStrc aiCmdArgs;
-    int nCmdArg1;
-    int nCmdArg2;
-    int nCmdArgX;
-    int nCmdArgY;
-    ::SGAMEDATA* pGameLocal;
-    uint32_t sNewSeed;
-    int nAiParam;
-    __frame0.pMonsterAiGeneral = pAiParam->pMonsterAiGeneral;
-    ::SGAMEDATA* pGameCopy;
-    pGameCopy = pGame;
-    D2MonsterAiCmdStrc* nAiCmdPtr;
-    nAiCmdPtr = Ai::AiGeneral::GetAiCmd(pUnit);
-    if (!nAiCmdPtr || nAiCmdPtr->nCmdArg[0] != 8) {
-      BOOL bMonsterAttacking;
-      __frame0.bMinionDeadOrNull = 0;
-      Ai::AiGeneral::CallForEachMinion(pUnit, &__frame0.bMinionDeadOrNull, nullptr, (pfnMinionForEachCallback)MONSTERAI_FlagIfDeadOrNull);
-      bMonsterAttacking = MONSTERAI_IsMonsterAttacking(pUnit);
-      if (!bMonsterAttacking && !__frame0.bMinionDeadOrNull) {
-        pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-        if (pOwnerUnit != pUnit) {
-          if (!nAiCmdPtr) {
-            PlanNextAiMove(pGame, pUnit, 0xf);
-            return;
-          }
+    D2AiCmdArgumentsStrc sCmdArgs;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::GetAiCmd(pUnit);
+    if (pAiCmd && pAiCmd->nCmdArg[0] == 8) {
+      Ai::AiGeneral::FreeAiOfMinions(pUnit);
+      AttachCorrectAiFunctionToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, 0);
+      PlanNextAiMove(pGame, pUnit, 10);
+      return;
+    }
 
-          nCmdArg1 = nAiCmdPtr->nCmdArg[1];
-          nCmdArgX = __frame0.pMonsterAiGeneral->dwArg0;
-          nCmdArg2 = nAiCmdPtr->nCmdArg[2];
-          nCmdArgY = __frame0.pMonsterAiGeneral->dwArg1;
-          Ai::AiGeneral::FreeAi(pGame, pUnit);
-          WalkToCoords(pGame, pUnit, nCmdArg1 + nCmdArgX, nCmdArg2 + nCmdArgY);
-          return;
-        }
-
-        sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-        if ((int32_t)(sNewSeed % 100) < 0x1e) {
+    BOOL bMinionDead = FALSE;
+    Ai::AiGeneral::CallForEachMinion(pUnit, &bMinionDead, nullptr, (pfnMinionForEachCallback)MONSTERAI_FlagIfDeadOrNull);
+    if (!MONSTERAI_IsMonsterAttacking(pUnit) && !bMinionDead) {
+      if (Ai::AiGeneral::GetOwnerUnit(pUnit) == pUnit) {
+        if ((int32_t)(D2_SeedRoll(&pUnit->sSeed) % 100) < 30) {
           PlanNextAiMove(pGame, pUnit, 10);
           return;
         }
 
-        __frame0.nCirclePhase = __frame0.pMonsterAiGeneral->dwArg2 + 1;
-        if (__frame0.nCirclePhase >= 100) {
-          __frame0.nCirclePhase = 0;
+        int32_t nPhase = pAiGeneral->dwArg2 + 1;
+        if (nPhase >= 100) {
+          nPhase = 0;
         }
 
-        nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        nAiParam = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        nCircleRandOffset = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 10);
-        if (__frame0.nCirclePhase < 0x19) {
-          bFlipSign = D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2);
-          if (bFlipSign) {
-            nCircleRandOffset = -nCircleRandOffset;
+        int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+        int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        int32_t nOffset = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 10);
+        if (nPhase < 25) {
+          if (D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2)) {
+            nOffset = -nOffset;
           }
+          nX += nOffset;
+          nY -= 5;
+        }
 
-          nX += nCircleRandOffset;
-          nAiParam = nAiParam - 8 + 3;
-          check_segment_3:
-          if (__frame0.nCirclePhase >= 0x32) {
-            goto apply_segment_3;
+        if (nPhase >= 25 && nPhase < 50) {
+          if (D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2)) {
+            nOffset = -nOffset;
           }
-          check_segment_4:
-          if (__frame0.nCirclePhase < 0x4b) {
-            goto walk_to_circle_point;
+          nX += 5;
+          nY += nOffset;
+        }
+
+        if (nPhase >= 50 && nPhase < 75) {
+          if (D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2)) {
+            nOffset = -nOffset;
           }
+          nX += nOffset;
+          nY += 5;
+        }
+
+        if (nPhase >= 75) {
+          if (D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2)) {
+            nOffset = -nOffset;
+          }
+          nX -= 5;
+          nY += nOffset;
+        }
+
+        if (MONSTERAI_CommandWalkToCoords(pGame, pUnit, nX, nY)) {
+          sCmdArgs.nCmdId = 2;
+          sCmdArgs.nCmdArg1 = nX;
+          sCmdArgs.nCmdArg2 = nY;
+          Ai::AiGeneral::CreateMinion(pGame, pUnit, &sCmdArgs);
         } else {
-          if (__frame0.nCirclePhase < 0x32) {
-            bFlipSign = D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2);
-            if (bFlipSign) {
-              nCircleRandOffset = -nCircleRandOffset;
-            }
-
-            nX += 5;
-            nAiParam += nCircleRandOffset;
-            goto check_segment_3;
-          }
-
-          apply_segment_3:
-          if (__frame0.nCirclePhase < 0x4b) {
-            bFlipSign = D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2);
-            if (bFlipSign) {
-              nCircleRandOffset = -nCircleRandOffset;
-            }
-
-            nX += nCircleRandOffset;
-            nAiParam = nAiParam + 4 + 1;
-            goto check_segment_4;
-          }
+          nPhase += 25;
         }
 
-        bFlipSign = D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2);
-        if (bFlipSign) {
-          nCircleRandOffset = -nCircleRandOffset;
-        }
-
-        nX += -5;
-        nAiParam += nCircleRandOffset;
-        walk_to_circle_point:
-        pGameLocal = pGameCopy;
-        nWalkResult = MONSTERAI_CommandWalkToCoords(pGameCopy, pUnit, nX, nAiParam);
-        if (nWalkResult) {
-          aiCmdArgs.nCmdArg2 = nAiParam;
-          aiCmdArgs.nCmdId = 2;
-          aiCmdArgs.nCmdArg1 = nX;
-          Ai::AiGeneral::CreateMinion(pGameLocal, pUnit, &aiCmdArgs);
-          __frame0.pMonsterAiGeneral->dwArg2 = __frame0.nCirclePhase;
-          return;
-        }
-
-        __frame0.pMonsterAiGeneral->dwArg2 = __frame0.nCirclePhase + 0x19;
+        pAiGeneral->dwArg2 = nPhase;
         return;
       }
 
-      aiCmdArgs.nCmdId = 8;
-      Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
+      if (!pAiCmd) {
+        PlanNextAiMove(pGame, pUnit, 15);
+        return;
+      }
+
+      int32_t nX = pAiCmd->nCmdArg[1] + pAiGeneral->dwArg0;
+      int32_t nY = pAiCmd->nCmdArg[2] + pAiGeneral->dwArg1;
+      Ai::AiGeneral::FreeAi(pGame, pUnit);
+      WalkToCoords(pGame, pUnit, nX, nY);
+      return;
     }
 
+    sCmdArgs.nCmdId = 8;
+    Ai::AiGeneral::CreateMinion(pGame, pUnit, &sCmdArgs);
     Ai::AiGeneral::FreeAiOfMinions(pUnit);
     AttachCorrectAiFunctionToMonster(pGame, pUnit, pAiParam->pMonsterAiGeneral, 0);
     PlanNextAiMove(pGame, pUnit, 10);
