@@ -13,8 +13,8 @@ At this commit (Ghidra database v2139):
 
 - Builds strict (`-std=c++17`, no `-fpermissive`) and links with no undefined symbol.
 - Single player works. A full playthrough has been completed on the Visual C++ 2005 build.
-- Functions whose machine code is identical to 1.14d, compiled with Visual C++ 2005 SP1: 13,435 of 14,901 (90.2%), of which 3,205 hand-written.
-- Code bytes identical: 2,010,695 of 2,612,809 (76.96%).
+- Functions whose machine code is identical to 1.14d, compiled with Visual C++ 2005 SP1: 13,436 of 14,901 (90.2%), of which 3,205 hand-written.
+- Code bytes identical: 2,010,738 of 2,612,809 (76.96%).
 - Initialised data identical (tables, globals, initialisers): 342,236 of 345,098 bytes (99.17%), 1,716 of 1,951 symbols.
 - A 64-bit build links (mingw x86-64, strict); its dedicated server loads the game data and shuts down cleanly under Wine. 7 pointer-width casts left, from 7,955.
 - The game server is also a library with a C API (`redivivus_server`, [docs/server-api.md](docs/server-api.md)): a host brings its own realm through callbacks. Built for Linux, macOS and Windows (mingw); the Linux tarball ships the header, the libraries and a pkg-config file.
