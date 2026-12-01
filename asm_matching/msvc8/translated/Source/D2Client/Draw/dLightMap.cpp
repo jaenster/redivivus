@@ -1023,75 +1023,54 @@ static void LIGHTMAP_ApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
 }
 
 static void LIGHTMAP_ApplyLightWithPixelMap(D2LightMapStrc * pLightMap) {
-    uint32_t nDistX;
-    int nIntensity;
-    int nCurX;
-    int nYLoopCount;
-    int nXLoopCount;
-    uint8_t nGamma;
-    int nRadius = pLightMap->nRadiusX;
-    if (!(nRadius > 0 && nRadius < 0x100)) {
+    if (pLightMap->nRadiusX <= 0 || pLightMap->nRadiusX >= 0x100) {
       return;
     }
 
-    int nStartX = pLightMap->nGridX - (pLightMap->nGridX & 7U) - nRadius;
-    int nYCoord = pLightMap->nGridY - (pLightMap->nGridY & 7U) - nRadius;
-    int nCellSpan = nRadius * 2 >> 3;
-    if (!(nStartX >> 3 <= gnLightmapWorldMaxX && (nStartX >> 3) + 1 + nCellSpan >= gnLightmapWorldRefreshFlag && nYCoord >> 3 <= gnLightmapWorldMaxY && (nYCoord >> 3) + 1 + nCellSpan >= gnLightmapBufferState)) {
+    int nStartX = pLightMap->nGridX - (pLightMap->nGridX & 7) - pLightMap->nRadiusX;
+    int nStartY = pLightMap->nGridY - (pLightMap->nGridY & 7) - pLightMap->nRadiusX;
+    int nCellSpan = pLightMap->nRadiusX * 2 >> 3;
+    int nCellX = nStartX >> 3;
+    if (nCellX > gnLightmapWorldMaxX || nCellX + nCellSpan + 1 < gnLightmapWorldRefreshFlag) {
       return;
     }
 
-    int* pPixelData = pLightMap->pPixelMap;
-    if (!pPixelData) {
+    int nCellY = nStartY >> 3;
+    if (nCellY > gnLightmapWorldMaxY || nCellY + nCellSpan + 1 < gnLightmapBufferState) {
+      return;
+    }
+
+    if (!pLightMap->pPixelMap) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47e);
       exit(-1);
-    } else {
-      uint32_t nDistY;
-      if (!pLightMap->bPixelMapReady) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47f);
-        exit(-1);
-      }
+    }
 
-      nGamma = pLightMap->nGamma;
-      if (nCellSpan < 0) {
-        return;
-      }
+    if (!pLightMap->bPixelMapReady) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47f);
+      exit(-1);
+    }
 
-      nCellSpan++;
-      nYLoopCount = nCellSpan;
-      do {
-        nDistY = pLightMap->nGridY - nYCoord;
-        nCurX = nStartX;
-        nXLoopCount = nCellSpan;
-        if ((int)nDistY < 0) {
-          nDistY = -nDistY;
+    int nScale = (pLightMap->nGamma << 0x10) / pLightMap->nRadiusX;
+    int* pPixelData = pLightMap->pPixelMap;
+    for (int j = 0; j <= nCellSpan; j++) {
+      int nY = nStartY + 8 * j;
+      int nDeltaY = pLightMap->nGridY - nY;
+      int nDistY = nDeltaY >= 0 ? nDeltaY : -nDeltaY;
+      for (int i = 0; i <= nCellSpan; i++) {
+        int nX = nStartX + 8 * i;
+        int nOcclusion = *pPixelData;
+        if (nOcclusion < 0x10) {
+          int nDeltaX = pLightMap->nGridX - nX;
+          int nDistX = nDeltaX >= 0 ? nDeltaX : -nDeltaX;
+          int nIntensity = (int)(pLightMap->nRadiusX - Weather::WEATHER_ApproximateDistance(nDistX, nDistY)) * nScale >> 0x10;
+          nIntensity = nIntensity * (8 - (nOcclusion >> 1)) >> 3;
+          if (nIntensity > 0) {
+            LIGHTMAP_AddLightToCell(nIntensity, pLightMap->nRed, pLightMap->nGreen, pLightMap->nBlue, nY, nX);
+          }
         }
 
-        do {
-          nIntensity = *pPixelData;
-          if (nIntensity < 0x10) {
-            nDistX = pLightMap->nGridX - nCurX;
-            if ((int)nDistX < 0) {
-              nDistX = -nDistX;
-            }
-
-            nDistX = Weather::WEATHER_ApproximateDistance(nDistX, nDistY);
-            nIntensity = ((int)((pLightMap->nRadiusX - nDistX) * (int)((nGamma << 0x10) / nRadius)) >> 0x10) * (8 - (nIntensity >> 1)) >> 3;
-            if (nIntensity > 0) {
-              LIGHTMAP_AddLightToCell(nIntensity, pLightMap->nRed, pLightMap->nGreen, pLightMap->nBlue, nYCoord, nCurX);
-            }
-          }
-
-          pPixelData++;
-          nXLoopCount--;
-          nCurX += 8;
-        } while (nXLoopCount);
-
-        nYCoord += 8;
-        nYLoopCount--;
-      } while (nYLoopCount);
-
-      return;
+        pPixelData++;
+      }
     }
 }
 

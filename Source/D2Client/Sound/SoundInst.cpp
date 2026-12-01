@@ -306,7 +306,7 @@ float __thiscall SOUND_CalculateUnitDistance(int32_t pThis, D2UnitStrc * pUnit) 
     return 0.0;
 }
 
-static void SOUND_Calculate3DPosition(float * pfPosition, D2SoundChannelStrc * pChannel) {
+static void SOUND_Calculate3DPosition(D2SoundChannelStrc * pChannel, float * pfPosition) {
     if (pChannel && pfPosition) {
       memcpy(&pChannel->fPosX, pfPosition, offsetof(D2SoundChannelStrc, fPanResult) - offsetof(D2SoundChannelStrc, fPosX));
       float fPanX = SOUND_CalculatePanning(pfPosition[0], -2000.0, 2000.0);
@@ -332,63 +332,61 @@ void __fastcall SOUND_PlayEnvironmentSound(int32_t nSoundId, int32_t nPosX, int3
         afPosition[0] = (float)nPosX;
         afPosition[1] = (float)nPosY;
         afPosition[2] = (float)nPosZ + 640.0;
-        SOUND_Calculate3DPosition(afPosition, pChannel);
+        SOUND_Calculate3DPosition(pChannel, afPosition);
         return;
       }
     }
 }
 
 int __fastcall SOUND_PlaySound(eD2Sounds nSoundId, D2UnitStrc * pUnit, int32_t nDelay, int32_t nVolume, int32_t nParam) {
-    D2SoundChannelStrc* pChannel;
-    D2UnitStrc* pPlayerUnit_lcl;
-    float fPosVec[3];
-    if (!gnSoundChannelCount || (int)nSoundId <= 0) {
+    if (!gnSoundChannelCount) {
       return 0;
     }
 
-    D2SoundsTxt* pSoundsTxt;
-    pSoundsTxt = SoundHdr::TXT_sounds_GetLineBySoundId(nSoundId);
-    int nGlobal3;
-    nGlobal3 = SoundHdr::SOUNDHDR_GetGlobal3();
+    if ((int)nSoundId <= 0) {
+      return 0;
+    }
+
+    D2SoundsTxt* pSoundsTxt = SoundHdr::TXT_sounds_GetLineBySoundId(nSoundId);
+    int nTick = SoundHdr::SOUNDHDR_GetGlobal3();
     if (!pSoundsTxt->Volume) {
       return 0;
     }
+
+    D2SoundChannelStrc* pChannel = nullptr;
     if (pSoundsTxt->Compound) {
       pChannel = SOUND_CalculateDistance(nSoundId, nullptr);
-      if (pChannel) {
-        goto finalize_channel;
+    }
+
+    if (!pChannel) {
+      pChannel = SOUND_GetChannelArray();
+      if (!pChannel) {
+        return 0;
+      }
+
+      pChannel->nVolume = nVolume;
+      pChannel->nSoundId = nSoundId;
+      pChannel->nScheduledTime = nTick + nDelay;
+      pChannel->nParam = nParam;
+      pChannel->nPriority = 0xff;
+      pChannel->nPriorityByte = pSoundsTxt->Priority;
+      float fPosVec[3];
+      if (pUnit) {
+        SOUND_CalculateUnitDirection(pUnit, nSoundId, fPosVec);
+        SOUND_Calculate3DPosition(pChannel, fPosVec);
+        pChannel->fUnitDistance = SOUND_CalculateUnitDistance(nSoundId, pUnit);
+      } else {
+        fPosVec[0] = 0.0f;
+        fPosVec[1] = 0.0f;
+        fPosVec[2] = 320.0f;
+        SOUND_Calculate3DPosition(pChannel, fPosVec);
       }
     }
 
-    pChannel = SOUND_GetChannelArray();
-    if (!pChannel) {
-      return 0;
-    }
-
-    pChannel->nVolume = nVolume;
-    pChannel->nParam = nParam;
-    pChannel->nSoundId = nSoundId;
-    pChannel->nScheduledTime = nGlobal3 + nDelay;
-    pChannel->nPriority = 0xff;
-    pChannel->nPriorityByte = pSoundsTxt->Priority;
-    if (pUnit) {
-      float fVar1;
-      SOUND_CalculateUnitDirection(pUnit, nSoundId, fPosVec);
-      SOUND_Calculate3DPosition(fPosVec, pChannel);
-      fVar1 = SOUND_CalculateUnitDistance(nSoundId, pUnit);
-      pChannel->fUnitDistance = fVar1;
-    } else {
-      fPosVec[0] = 0.0;
-      fPosVec[1] = 0.0;
-      fPosVec[2] = 320.0;
-      SOUND_Calculate3DPosition(fPosVec, pChannel);
-    }
-
-    finalize_channel:
-    pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-    if (pUnit == pPlayerUnit_lcl) {
+    if (pUnit == UNIT::Player::GetPlayerUnit_UI()) {
       pChannel->nPriorityByte += 0x50;
     }
+
     if (pUnit) {
       D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Alloc(&pChannel->pUnitList, (intptr_t)pUnit);
       UNIT::UnitSnd::AllocUnitSfxData(pUnit, pChannel->nChannelHandle);
@@ -880,7 +878,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
           ++nUnitCount;
         }
 
-        SOUND_Calculate3DPosition(afClosest, pChannel);
+        SOUND_Calculate3DPosition(pChannel, afClosest);
         const float fTarget = fOcclusionSum / nUnitCount;
         if (fTarget > pChannel->fUnitDistance) {
           pChannel->fUnitDistance = SOUND_MinFloat(pChannel->fUnitDistance + 0.05000000074505806, fTarget);
