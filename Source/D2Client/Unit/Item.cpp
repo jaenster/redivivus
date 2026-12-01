@@ -1675,115 +1675,61 @@ void __fastcall HandleItemOnGround(uint8_t * pBuffer) {
 
 // Places pUnit (an item) into pUnit2's inventory at the given grid coords (nItemX, nYPos), then calls INVENTORY_PlaceItemAtCoords for the resolved inventory page. If the item belongs to the local player: plays a pickup sound (nParam==1) or refreshes cursor item (otherwise). Handles Horadric Cube quest trigger for scroll/tome items (nParam==3). Client-side only (calls D2Client functions).
 // 1.14d mac: 001018a1
-static void __stdcall ITEM_PlaceItemInContainer(D2UnitStrc * pUnit, uint32_t nYPos, int32_t nInvPage, D2UnitStrc * pUnit2, uint32_t nItemX) {
-    BOOL _bIsExpansion;
-    bool bIsExpansion;
-    eD2Sounds eSoundId;
-    int32_t nDelay;
-    int32_t nLine;
-    int32_t nSoundVolume;
-    D2Common::Units::SetXForStaticUnit(pUnit, (uint16_t)nItemX);
-    D2Common::Units::SetYForStaticUnit(pUnit, nYPos & 0xffff);
-    D2InventoryStrc* pInventory = pUnit2->pInventory;
-    int nXPos = 0;
+static void __stdcall ITEM_PlaceItemInContainer(D2UnitStrc * pItem, uint16_t nY, uint8_t nInvPage, D2UnitStrc * pOwner, uint16_t nX) {
+    D2Common::Units::SetXForStaticUnit(pItem, nX);
+    D2Common::Units::SetYForStaticUnit(pItem, nY);
+    D2InventoryStrc* pInventory = pOwner->pInventory;
     if (!pInventory) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x413);
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x413);
       exit(-1);
     }
 
-    int bPlacedInInv = D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pUnit, 1);
-    if (!bPlacedInInv) {
+    if (!D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, 1)) {
       return;
     }
 
-    eD2UnitType eUnitTypeTmp = pUnit->eUnitType;
-    if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
-      nYPos = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nYPos = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nYPos = 0;
-    }
-
-    eUnitTypeTmp = pUnit->eUnitType;
-    if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
-      nXPos = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nXPos = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    }
-
-    int32_t nErrorLine = 1;
-    uint8_t bGridIndex = (uint8_t)nInvPage;
-    _bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-    nLine = D2Common::Units::UNITS_GetInventoryRecordId(pUnit2, (uint8_t)nInvPage, _bIsExpansion);
-    int bPlacedAtCoords = D2Common::INVENTORY::Inventory::INVENTORY_PlaceItemAtCoords(pInventory, pUnit, nXPos, nYPos, nLine, nErrorLine, bGridIndex);
-    if (!bPlacedAtCoords) {
+    if (!D2Common::INVENTORY::Inventory::INVENTORY_PlaceItemAtCoords(pInventory, pItem, D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem), D2Common::Units::GetYPosFromDynamicPathUnitInline(pItem), D2Common::Units::UNITS_GetInventoryRecordId(pOwner, nInvPage, GAME::Game::CLIENT_CheckExpansion()), 1, nInvPage)) {
       return;
     }
 
-    D2UnitStrc* pLocalPlayer = Player::GetPlayerUnit_UI();
-    if (pUnit2 == pLocalPlayer) {
-      nLine = 0;
-      if ((uint8_t)nInvPage == 1) {
-        nSoundVolume = 0;
-        nDelay = 0;
-        eSoundId = SOUND_GetIdFromUnit(pUnit);
-        Sound::SOUND_PlaySound(eSoundId, nullptr, nDelay, nSoundVolume, nLine);
+    if (pOwner == Player::GetPlayerUnit_UI()) {
+      if (nInvPage == INVPAGE_TRADEGRID1) {
+        Sound::SOUND_PlaySound(SOUND_GetIdFromUnit(pItem), nullptr, 0, 0, 0);
       } else {
         D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, nullptr);
-        pLocalPlayer = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-        Cursor::ITEM_SetItemOnHand(pLocalPlayer);
+        Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory));
       }
     }
 
-    pLocalPlayer = Player::GetPlayerUnit_UI();
-    if (!(pUnit2 == pLocalPlayer && (uint8_t)nInvPage == 3)) {
-      return;
+    if (pOwner == Player::GetPlayerUnit_UI() && nInvPage == INVPAGE_CUBE) {
+      int32_t nClassId = pItem->nClassId;
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+      if (pItemsTxt->dwCode == 0x20747368 || pItemsTxt->dwCode == 0x20326671) {
+        UI::Inv::INV_StartCubeTransmuteAnim(pItemsTxt->dwCode);
+      }
     }
-
-    D2ItemsTxt* pItemsTxtEntry = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
-    nXPos = pItemsTxtEntry->dwCode;
-    if (!(nXPos == 0x20747368 || nXPos == 0x20326671)) {
-      return;
-    }
-
-    UI::Inv::INV_StartCubeTransmuteAnim(nXPos);
 }
 
 // Client-side handler for a server "item placed in container" packet. Extracts item details from pbParam, locates or creates the client-side item unit, updates its position/flags, places it in the appropriate inventory grid slot via ITEM_PlaceItemInContainer, applies charm stats if active, and notifies the NPC-menu UI. On RELOAD flag, also removes the old entry and recalculates owner stats.
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 001015ee
 void __fastcall HandleItemPutInContainer(uint8_t * pBytes) {
-    uint32_t nFlagResult;
-    eInventoryPage eInvPage;
-    bool bIsExpansion;
-    D2UnitStrc* pBelongsResult;
-    int32_t bIsActiveCharm;
-    eInventoryPage eDebugPage;
     D2UnitDataItemDetailsStrc sItemDetails;
-    int32_t nInvPageConcat;
-    int32_t nInvPageByte;
-    BOOL BVar1;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 8, pBytes[2] - 8, 0, &sItemDetails);
     D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnit_UI();
     D2UnitStrc* pItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytes + 4), UNIT_ITEM);
     if (pItem) {
-      nFlagResult = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(sItemDetails.flags, ITEMFLAG_RELOAD);
-      if (nFlagResult) {
-        pBelongsResult = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pPlayerUnit_lcl->pInventory, pItem);
-        if (pBelongsResult) {
-          eInvPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
-          BVar1 = GAME::Game::CLIENT_CheckExpansion();
-          bIsActiveCharm = D2Common::Units::UNITS_GetInventoryRecordId(pPlayerUnit_lcl, eInvPage, BVar1);
-          eDebugPage = (eInventoryPage)bIsActiveCharm;
-          D2Common::INVENTORY::Inventory::UnusedDebug(".\\UNIT\\Item.cpp", 0x456, pPlayerUnit_lcl->pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), eDebugPage, 1, eInvPage);
+      if (D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(sItemDetails.flags, ITEMFLAG_RELOAD)) {
+        if (D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pPlayerUnit_lcl->pInventory, pItem)) {
+          eInventoryPage eInvPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
+          int32_t nRecordId = D2Common::Units::UNITS_GetInventoryRecordId(pPlayerUnit_lcl, eInvPage, GAME::Game::CLIENT_CheckExpansion());
+          D2Common::INVENTORY::Inventory::UnusedDebug(".\\UNIT\\Item.cpp", 0x456, pPlayerUnit_lcl->pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (eInventoryPage)nRecordId, 1, eInvPage);
           UI::Inv::INV_ResetHoverAndContextState();
           if (pPlayerUnit_lcl->eUnitType == UNIT_PLAYER) {
             D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit_lcl->pInventory);
           }
 
-          BVar1 = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x96, ".\\UNIT\\Item.cpp");
-          if (!BVar1) {
+          if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x96, ".\\UNIT\\Item.cpp")) {
             D2Common::Stats::StatsEx::STATLIST_RemoveFromOwnerAndRecalc(pPlayerUnit_lcl, pItem);
           }
         }
@@ -1795,25 +1741,25 @@ void __fastcall HandleItemPutInContainer(uint8_t * pBytes) {
         }
       } else {
         ITEM_DropItemToGroundWithMode(pItem, sItemDetails.x, sItemDetails.y, sItemDetails.nAnimMode, 0, sItemDetails.nInvPage);
-        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD, 0);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, 0xffffffff, 0);
         D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, sItemDetails.flags, 1);
       }
     } else {
       pItem = ITEM_CreateItemFromGroundPacket(0, 0, 1, pBytes, &sItemDetails);
     }
+
     if (sItemDetails.nInvPage == 0xff) {
       return;
     }
 
-    ITEM_PlaceItemInContainer(pItem, (uint32_t)((uint32_t)(uint8_t)sItemDetails.reserved_09 << 24 | (uint32_t)((uint32_t)((uint32_t)(uint8_t)sItemDetails.nAnimMode << 16 | (uint32_t)(uint16_t)sItemDetails.y) & 0xffffffu)), *(uint32_t*)((char*)&sItemDetails + 16), pPlayerUnit_lcl, (uint32_t)((uint32_t)(uint16_t)sItemDetails.y << 16 | (uint32_t)(uint16_t)sItemDetails.x));
-    uint32_t bCharmActive = D2Common::ITEMS::Items::ITEM_IsActiveCharm(pItem, pPlayerUnit_lcl);
-    if (bCharmActive) {
+    ITEM_PlaceItemInContainer(pItem, sItemDetails.y, sItemDetails.nInvPage, pPlayerUnit_lcl, sItemDetails.x);
+    if (D2Common::ITEMS::Items::ITEM_IsActiveCharm(pItem, pPlayerUnit_lcl)) {
       ITEM_ApplySocketableAndEquipStats(0, pPlayerUnit_lcl, pItem);
     }
 
     UI::ui::UI_SendMouseMoveMessage();
     ITEM_RemoveUninterruptableState(pItem);
-    UI::npcmenu::NPCMENU_OnItemPutInContainer(!pItem ? -1 : pItem->nUnitGUID);
+    UI::npcmenu::NPCMENU_OnItemPutInContainer(D2Common::Units::GetGUIDInline(pItem));
 }
 
 
@@ -2514,122 +2460,86 @@ void __fastcall NET_D2GS_CLIENT_HandleItemAddQuantity(uint8_t * pPacket) {
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00103494
 void __fastcall HandleItemInShop(uint8_t * pPacket) {
-    // Frame slots -20..-4 are ONE object: &nCollisionResult is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int nCollisionResult;
-      int32_t bIsReload;
-      int32_t nNpcGuid;
-      D2UnitStrc* pNpcUnit;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 16, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    eInventoryPage eContainingPage;
-    uint32_t uVar4;
-    D2UnitStrc* pBelongsResult;
-    int32_t nShopResult;
-    uint8_t uVar1;
     D2UnitDataItemDetailsStrc stItemDetails;
-    D2UnitStrc* pCollidedItem;
+    int32_t nNpcGuid;
     D2Common::ITEMS::Items::ExtractItemDetails(pPacket + 8, pPacket[2] - 8, 0, &stItemDetails);
     if (stItemDetails.nInvPage == 0xff) {
       return;
     }
 
-    BOOL bIsExpansion;
-    bIsExpansion = UI::npcmenu::GetInteractedUnitGuid(&__frame0.nNpcGuid);
-    if (!bIsExpansion) {
+    if (!UI::npcmenu::GetInteractedUnitGuid(&nNpcGuid)) {
       return;
     }
 
-    __frame0.pNpcUnit = CUnit::UNITS_FindClientSideUnit(__frame0.nNpcGuid, UNIT_MONSTER);
-    if (!__frame0.pNpcUnit) {
+    D2UnitStrc* pNpcUnit = CUnit::UNITS_FindClientSideUnit(nNpcGuid, UNIT_MONSTER);
+    if (!pNpcUnit) {
       return;
     }
 
-    D2InventoryStrc* pInventory;
-    pInventory = __frame0.pNpcUnit->pInventory;
+    D2InventoryStrc* pInventory = pNpcUnit->pInventory;
     if (!pInventory) {
       return;
     }
 
-    D2UnitStrc* pItem;
-    pItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pPacket + 4), UNIT_ITEM);
+    D2UnitStrc* pItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pPacket + 4), UNIT_ITEM);
     if (pPacket[1] == 0xc) {
       if (!pItem) {
         return;
       }
 
-      uVar4 = UI::npcmenu::NPCMENU_IsShopActive();
-      if (uVar4) {
+      if (UI::npcmenu::NPCMENU_IsShopActive()) {
         UI::Inv::INV_ResetHoverAndContextState();
       }
 
-      pBelongsResult = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem);
-      if (!pBelongsResult) {
+      if (!D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem)) {
         return;
       }
 
-      eContainingPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
-      __frame0.bIsReload = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&__frame0.bIsReload + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)eContainingPage);
-      if (eContainingPage == INVPAGE_None) {
+      uint8_t nPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
+      if (nPage == INVPAGE_None) {
         return;
       }
 
-      bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-      uVar1 = (uint8_t)__frame0.bIsReload;
-      nShopResult = D2Common::Units::UNITS_GetInventoryRecordId(__frame0.pNpcUnit, uVar1, bIsExpansion);
-      D2Common::INVENTORY::Inventory::UnusedDebug(".\\UNIT\\Item.cpp", 0x81b, pInventory, (uint32_t)stItemDetails.x, (uint32_t)stItemDetails.y, (eInventoryPage)nShopResult, 1, uVar1);
+      int32_t nRecordId = D2Common::Units::UNITS_GetInventoryRecordId(pNpcUnit, nPage, GAME::Game::CLIENT_CheckExpansion());
+      D2Common::INVENTORY::Inventory::UnusedDebug(".\\UNIT\\Item.cpp", 0x81b, pInventory, stItemDetails.x, stItemDetails.y, (eInventoryPage)nRecordId, 1, nPage);
       UI::ui::UI_SendMouseMoveMessage();
       CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacket + 4), UNIT_ITEM);
       UI::npcmenu::NPCMENU_OnItemInShop(*(int32_t*)(pPacket + 4));
       return;
     }
+
     if (stItemDetails.nInvPage == 0xff) {
       return;
     }
+
     if (!pItem) {
       pItem = ITEM_CreateItemFromGroundPacket(0, 0, 0, pPacket, &stItemDetails);
-      nShopResult = *(uint32_t*)((char*)&stItemDetails + 16);
+      D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, stItemDetails.nInvPage);
     } else {
       D2Common::INVENTORY::Inventory::INVENTORY_CheckDoItemBelongToInventory(pInventory, pItem);
-      uVar4 = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD);
-      if (uVar4) {
+      if (D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD)) {
         CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pPacket + 4), UNIT_ITEM);
         pItem = ITEM_CreateItemFromGroundPacket(0, 0, 0, pPacket, &stItemDetails);
         if (!pItem) {
           return;
         }
 
-        eContainingPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
-        if (stItemDetails.nInvPage != eContainingPage) {
+        if (stItemDetails.nInvPage != D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem)) {
           return;
         }
-
-        goto place_in_shop_grid;
+      } else {
+        ITEM_DropItemToGroundWithMode(pItem, 0, 0, 0, 0, stItemDetails.nInvPage);
       }
-
-      __frame0.bIsReload = (uint32_t)((uint32_t)((uint32_t)d2_load24((char*)&__frame0.bIsReload + 1) & 0xffffffu) << 8 | (uint32_t)(uint8_t)stItemDetails.nInvPage);
-      ITEM_SetAnimModeAndPlace(pItem, nullptr, 0, 0, 0, 0);
-      nShopResult = __frame0.bIsReload;
     }
 
-    D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, (eInventoryPage)nShopResult);
-    place_in_shop_grid:
     D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, stItemDetails.nInvPage);
-    int* pnCollisionResult = &__frame0.nCollisionResult;
-    D2UnitStrc** ppCollidedItemOut = &pCollidedItem;
-    nShopResult = *(uint32_t*)((char*)&stItemDetails + 16);
-    bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
-    pBelongsResult = __frame0.pNpcUnit;
-    uVar1 = (uint8_t)nShopResult;
-    nShopResult = D2Common::Units::UNITS_GetInventoryRecordId(__frame0.pNpcUnit, stItemDetails.nInvPage, bIsExpansion);
-    bIsExpansion = D2Common::INVENTORY::Inventory::INVENTORY_CheckGridCollisions(pInventory, pItem, (uint32_t)stItemDetails.x, (uint32_t)stItemDetails.y, nShopResult, ppCollidedItemOut, pnCollisionResult, uVar1);
-    if (!bIsExpansion) {
+    D2UnitStrc* pCollidedItem;
+    int nCollidingCount;
+    if (!D2Common::INVENTORY::Inventory::INVENTORY_CheckGridCollisions(pInventory, pItem, stItemDetails.x, stItemDetails.y, D2Common::Units::UNITS_GetInventoryRecordId(pNpcUnit, stItemDetails.nInvPage, GAME::Game::CLIENT_CheckExpansion()), &pCollidedItem, &nCollidingCount, stItemDetails.nInvPage)) {
       return;
     }
 
-    ITEM_PlaceItemInContainer(pItem, (uint32_t)((uint32_t)(uint16_t)*(uint16_t*)((char*)&stItemDetails + 8) << 16 | (uint32_t)(uint16_t)stItemDetails.y), *(uint32_t*)((char*)&stItemDetails + 16), pBelongsResult, (uint32_t)((uint32_t)(uint16_t)stItemDetails.y << 16 | (uint32_t)(uint16_t)stItemDetails.x));
+    ITEM_PlaceItemInContainer(pItem, stItemDetails.y, stItemDetails.nInvPage, pNpcUnit, stItemDetails.x);
     UI::npcmenu::thunk_SetInventoryNeedsRefresh();
     ITEM_RemoveUninterruptableState(pItem);
 }
@@ -3346,7 +3256,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
       }
 
       pCursorItem_lcl = ITEM_CreateItemFromBodyPacket(0, 0, 0, pbPacketSaved, &stItemDetails);
-      ITEM_PlaceItemInContainer(pCursorItem_lcl, (uint32_t)((uint32_t)(uint8_t)stItemDetails.reserved_09 << 24 | (uint32_t)((uint32_t)((uint32_t)(uint8_t)stItemDetails.nAnimMode << 16 | (uint32_t)(uint16_t)stItemDetails.y) & 0xffffffu)), (uint32_t)((uint32_t)(uint16_t)stItemDetails.reserved_12_13 << 16 | (uint32_t)(uint16_t)((uint16_t)(uint8_t)stItemDetails.nBodyLoc << 8 | (uint16_t)(uint8_t)stItemDetails.nInvPage)), pUnit, (uint32_t)((uint32_t)(uint16_t)stItemDetails.y << 16 | (uint32_t)(uint16_t)stItemDetails.x));
+      ITEM_PlaceItemInContainer(pCursorItem_lcl, stItemDetails.y, stItemDetails.nInvPage, pUnit, stItemDetails.x);
       bFlag = D2Common::ITEMS::Items::ITEM_IsActiveCharm(pCursorItem_lcl, pUnit);
       if (bFlag) {
         ITEM_ApplySocketableAndEquipStats(0, pUnit, pCursorItem_lcl);
