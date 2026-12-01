@@ -12,6 +12,7 @@
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -332,59 +333,46 @@ D2MonsterRegionStrc * __fastcall ReturnMonsterRegionEntryForLevel(D2MonsterRegio
 // Looks up a monster's entry in the region spawn table by class ID, or registers a new entry if the monster qualifies as a multi-piece champion (TxtMonStatsEx.TotalPieces > 2). Returns a pointer to the matching D2MonsterRegionFieldStrc, or NULL if the monster is a special-cased superunique (IDs 0xC3, 0xC4, 0x126, 0x128) or the table is full. Rolls champion-pack seed via SEED_RollChampionPack on insertion.
 // 1.14d mac: 001dffe7
 D2MonsterRegionFieldStrc * __fastcall InitializeSpawnCount(D2MonsterRegionStrc * * ppMonsterRegion, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
-    int nMonStatIdClamped;
-    uint16_t nClassId = !pUnit ? 0xffff : (uint16_t)pUnit->nClassId;
+    int32_t nClassId = !pUnit ? -1 : pUnit->nClassId;
     int nMonStatId = (int)(short int)nClassId;
-    if (nMonStatId < 0 || (nMonStatIdClamped = nMonStatId , nMonStatId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
-      nMonStatIdClamped = -1;
-    }
-
-    switch (nMonStatIdClamped) {
+    switch (D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nMonStatId)) {
       case 0xc3:
-
       case 0xc4:
-
       case 0x126:
-
       case 0x128:
         return nullptr;
+      default:
+        break;
     }
 
     eD2LevelId nLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     D2MonsterRegionStrc* pMonsterRegion = ppMonsterRegion[nLevelId];
-    D2MonsterRegionFieldStrc* pMatchedMonData = 0;
     if (!pMonsterRegion) {
-      return pMatchedMonData;
+      return nullptr;
     }
 
     D2MonsterRegionFieldStrc* pMonData = pMonsterRegion->pMonData;
-    if (pMonsterRegion->nSpawnCount > 0) {
-      do {
-        if (pMonData->nClassId == nClassId) {
-          return pMonData;
-        }
-
-        pMatchedMonData = (D2MonsterRegionFieldStrc*)((intptr_t)&pMatchedMonData->nClassId + 1);
-        pMonData++;
-      } while ((intptr_t)pMatchedMonData < (int)(uint32_t)pMonsterRegion->nSpawnCount);
-
-      if ((intptr_t)pMatchedMonData >= 13) {
-        return nullptr;
+    int nIndex;
+    for (nIndex = 0; nIndex < (int)pMonsterRegion->nSpawnCount; nIndex++, pMonData++) {
+      if (pMonData->nClassId == (uint16_t)nClassId) {
+        return pMonData;
       }
     }
+    if (nIndex >= 13) {
+      return nullptr;
+    }
 
-    pMatchedMonData = pMonData;
     if (nMonStatId >= 0 && nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      nMonStatId = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatId].MonStatsEx;
-      D2MonStats2Txt* pMonStatsExTxt;
-      if ((pMonStatsExTxt = nMonStatId >= 0 && nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatId : nullptr) && (uint8_t)pMonStatsExTxt->TotalPieces > 2) {
-        pMatchedMonData->nClassId = nClassId;
+      int nMonStatsExId = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatId].MonStatsEx;
+      D2MonStats2Txt* pMonStatsExTxt = nMonStatsExId >= 0 && nMonStatsExId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExId : nullptr;
+      if (pMonStatsExTxt && (uint8_t)pMonStatsExTxt->TotalPieces > 2) {
+        pMonData->nClassId = (uint16_t)nClassId;
         pMonsterRegion->nSpawnCount++;
-        SKILLS::SkillItem::SEED_RollChampionPack(&pUnit->sSeed, pMatchedMonData, 3);
+        SKILLS::SkillItem::SEED_RollChampionPack(&pUnit->sSeed, pMonData, 3);
       }
     }
 
-    return pMatchedMonData;
+    return pMonData;
 }
 
 // @wasnamed AllocMonsterRegion - one name on two different functions.
