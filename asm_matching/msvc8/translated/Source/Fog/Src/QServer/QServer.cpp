@@ -194,13 +194,17 @@ void __stdcall SetPerIpConnectionLimit(D2QServerStrc * pQServer, int nPerIpConne
     LeaveCriticalSection(&pQServer->csClientLifecycle);
 }
 
-DWORD __stdcall WaitForEmptyEvent(D2QServerStrc * pQServer, DWORD dwTimeoutMs) {
+// WaitForEmptyEventOrPumpIo 006bebc0 expands this body in place.
+static inline DWORD WaitForEmptyEventInline(D2QServerStrc * pQServer, DWORD dwTimeoutMs) {
     if (pQServer->bUseNtLocalMode) {
       return 0;
     }
 
-    DWORD dwWaitResult = WaitForSingleObject(pQServer->hEmptyEvent, dwTimeoutMs);
-    return dwWaitResult;
+    return WaitForSingleObject(pQServer->hEmptyEvent, dwTimeoutMs);
+}
+
+DWORD __stdcall WaitForEmptyEvent(D2QServerStrc * pQServer, DWORD dwTimeoutMs) {
+    return WaitForEmptyEventInline(pQServer, dwTimeoutMs);
 }
 
 FogCritSectLockStrc * __fastcall EnterCriticalSection_QServer(FogCritSectLockStrc * pQServer, int, LPCRITICAL_SECTION pCriticalSection) {
@@ -543,7 +547,7 @@ uint32_t __stdcall WaitForEmptyEventOrPumpIo(D2QServerStrc * pQServer, DWORD dwT
       return nResult;
     }
 
-    return !WaitForSingleObject(pQServer->hEmptyEvent, dwTimeoutMs);
+    return !WaitForEmptyEventInline(pQServer, dwTimeoutMs);
 }
 
 D2QServerClientConnectionStrc * __fastcall GetTokenHashMapByTokenId(D2QServerStrc * pQServer, uint32_t nToken, D2TSExplicitListHeadStrc * * pBucket) {
