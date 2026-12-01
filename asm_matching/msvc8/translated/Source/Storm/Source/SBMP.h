@@ -56,8 +56,7 @@ struct D2GifLzwEncoderStrc {
 #ifndef D2_DEFINED_D2PcxHeaderStrc
 #define D2_DEFINED_D2PcxHeaderStrc
 struct D2PcxHeaderStrc {
-    /* 0x00 */ uint8_t byManufacturer;
-    /* 0x01 */ uint8_t byVersion;
+    /* 0x00 */ uint16_t wSignature;
     /* 0x02 */ uint8_t byEncoding;
     /* 0x03 */ uint8_t byBitsPerPixel;
     /* 0x04 */ uint16_t wXMin;
@@ -130,7 +129,6 @@ BOOL __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, vo
 // Write bitmap data to PCX format file with RLE compression and palette
 // @sourcefile .\SOURCE\SBMP.CPP
 // @blizzard EncodePcx256File (SBMP.CPP)
-int __fastcall SBMP_EncodePcx256File(int nWidth, int nHeight, HANDLE hFile, uint8_t * nPalettePtr, void * pPixels);
 // @blizzard CompressGifImage (SBMP.CPP)
 int __fastcall SBMP_CompressGifImage(int nSrcLen, uint8_t * pSrcPixels, uint8_t * pDstBuf);
 // Loads an image from a named file into a caller-supplied pixel buffer. Opens the file through SFile, reads the first two bytes to pick the format with SBMP_DetectFormat, rewinds, and dispatches to SBMP_ReadBMP / SBMP_ReadGIF / SBMP_ReadTGA, then closes.

@@ -494,80 +494,76 @@ static void __fastcall SBMP_Output(D2GifLzwEncoderStrc * pState, uint8_t * * ppO
 }
 
 // @blizzard CompressPcxRow (SBMP.CPP)
-static void __fastcall SBMP_CompressPcxRow(int count, uint8_t * * ppInput, uint8_t * * ppOutput) {
+static void SBMP_CompressPcxRow(uint8_t * * ppDest, uint8_t * * ppSource, int nWidth) {
     do {
-      uint8_t byRunValue = *(*ppInput)++;
-      int nRunLen = 1;
-      count--;
-      while (count && byRunValue == **ppInput && nRunLen < 0x3f) {
-        count--;
-        (*ppInput)++;
-        nRunLen++;
+      uint8_t byValue = *(*ppSource)++;
+      int nCount = 1;
+      --nWidth;
+      while (nWidth && byValue == **ppSource && nCount < 63) {
+        ++nCount;
+        --nWidth;
+        ++*ppSource;
       }
-      if (nRunLen > 1 || byRunValue >= 0xc0) {
-        *(*ppOutput)++ = (uint8_t)(nRunLen | 0xc0);
+      if (nCount > 1 || byValue >= 0xc0) {
+        nCount |= 0xc0;
+        *(*ppDest)++ = (uint8_t)(nCount & 0xff);
       }
-      *(*ppOutput)++ = byRunValue;
-    } while (count);
+      *(*ppDest)++ = byValue;
+    } while (nWidth);
 }
 
 // Write bitmap data to PCX format file with RLE compression and palette
 // @sourcefile .\SOURCE\SBMP.CPP
 // @blizzard EncodePcx256File (SBMP.CPP)
-int __fastcall SBMP_EncodePcx256File(int nWidth, int nHeight, HANDLE hFile, uint8_t * nPalettePtr, void * pPixels) {
-    int nPaletteEntriesLeft;
-    uint8_t aPaletteBlock[772];
-    DWORD dwBytesWritten;
-    uint8_t* pSrcRow;
-    D2PcxHeaderStrc sPcxHeader;
-    HANDLE hFileLocal = hFile;
-    uint8_t* pRLEOut = (uint8_t*)pPixels;
-    SMem::SMemZero(&sPcxHeader, sizeof(sPcxHeader));
-    /* LPOVERLAPPED lpOverlapped for WriteFile */ sPcxHeader.wBytesPerLine = (uint16_t)nHeight;
-    /* LPDWORD lpNumberOfBytesWritten for WriteFile */ sPcxHeader.wXMax = sPcxHeader.wBytesPerLine - 1;
-    /* DWORD nNumberOfBytesToWrite for WriteFile */ sPcxHeader.wYMax = (short int)nWidth - 1;
-    sPcxHeader.byManufacturer = '\n';
-    sPcxHeader.byVersion = '\x05';
-    /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ sPcxHeader.byEncoding = '\x01';
-    sPcxHeader.byBitsPerPixel = '\b';
-    sPcxHeader.wHDpi = 0x48;
-    sPcxHeader.wVDpi = 0x48;
-    sPcxHeader.byPlanes = '\x01';
-    WriteFile(hFile, (LPCVOID)&sPcxHeader, 0x80, (LPDWORD)&pSrcRow, (LPOVERLAPPED)0x0);
-    uint8_t* pDstPalEntry = (uint8_t*)SMem::SMemAlloc(nHeight * nWidth * 2, ".\\SOURCE\\SBMP.CPP", 0x4eb, 0);
-    pSrcRow = pRLEOut;
-    int nRowIdx = nWidth;
-    pRLEOut = pDstPalEntry;
-    if (nWidth > 0) {
-      int nRowsRemaining;
-      do {
-        nRowsRemaining = nRowIdx;
-        SBMP_CompressPcxRow(nHeight, &pSrcRow, &pRLEOut);
-        nRowIdx = nRowsRemaining - 1;
-      } while (nRowsRemaining - 1);
+// The PCX trailing 256-colour palette: the 0x0C marker, then 256 RGB triples.
+struct D2PcxPaletteBlockStrc {
+    uint8_t byMarker;
+    D2SBmpRgbTripleStrc aColors[256];
+};
+static_assert(sizeof(D2PcxPaletteBlockStrc) == 0x301, "PCX palette block is 769 bytes");
 
-      nRowsRemaining = 0;
+static BOOL __stdcall SBMP_EncodePcx256File(HANDLE hFile, PALETTEENTRY * pPalette, uint8_t * pPixels, int nWidth, int nHeight) {
+    {
+      D2PcxHeaderStrc sPcxHeader;
+      SMem::SMemZero(&sPcxHeader, sizeof(sPcxHeader));
+      sPcxHeader.wSignature = 0x050a;
+      sPcxHeader.byEncoding = 1;
+      sPcxHeader.byBitsPerPixel = 8;
+      sPcxHeader.wXMax = (uint16_t)(nWidth - 1);
+      sPcxHeader.wYMax = (uint16_t)(nHeight - 1);
+      sPcxHeader.wHDpi = 72;
+      sPcxHeader.wVDpi = 72;
+      sPcxHeader.byPlanes = 1;
+      sPcxHeader.wBytesPerLine = (uint16_t)nWidth;
+      DWORD dwBytesWritten;
+      WriteFile(hFile, &sPcxHeader, sizeof(sPcxHeader), &dwBytesWritten, nullptr);
     }
 
-    HANDLE hFile_00 = hFileLocal; // steer-ok: generated text, unchanged; the body is pinned for its x64 type edit
-    /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(hFileLocal, (LPCVOID)pDstPalEntry, (DWORD)((intptr_t)pRLEOut - (intptr_t)pDstPalEntry), &dwBytesWritten, (LPOVERLAPPED)0x0);
-    SMem::SMemFree(pDstPalEntry, ".\\SOURCE\\SBMP.CPP", 0x4f2, 0);
-    aPaletteBlock[0] = '\f';
-    pDstPalEntry = aPaletteBlock + 2;
-    uint8_t* pSrcPalEntry = nPalettePtr + 2;
-    nRowIdx = 0x100;
-    do {
-      nPaletteEntriesLeft = nRowIdx;
-      pDstPalEntry[-1] = pSrcPalEntry[-2];
-      *pDstPalEntry = pSrcPalEntry[-1];
-      pDstPalEntry[1] = *pSrcPalEntry;
-      pSrcPalEntry += sizeof(PALETTEENTRY);
-      pDstPalEntry += sizeof(D2SBmpRgbTripleStrc);
-      nRowIdx = nPaletteEntriesLeft - 1;
-    } while (nRowIdx);
+    {
+      uint8_t* pCompressed = (uint8_t*)SMem::SMemAlloc(nWidth * nHeight * 2, ".\\SOURCE\\SBMP.CPP", 0x4eb, 0);
+      uint8_t* pSource = pPixels;
+      uint8_t* pDest = pCompressed;
+      for (int nRow = 0; nRow < nHeight; ++nRow) {
+        SBMP_CompressPcxRow(&pDest, &pSource, nWidth);
+      }
+      DWORD dwBytesWritten;
+      WriteFile(hFile, pCompressed, (DWORD)(pDest - pCompressed), &dwBytesWritten, nullptr);
+      SMem::SMemFree(pCompressed, ".\\SOURCE\\SBMP.CPP", 0x4f2, 0);
+    }
 
-    /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(hFile_00, (LPCVOID)aPaletteBlock, 0x301, &dwBytesWritten, (LPOVERLAPPED)0x0);
-    return nPaletteEntriesLeft;
+    {
+      D2PcxPaletteBlockStrc sPalette;
+      sPalette.byMarker = 12;
+      for (int i = 0; i < 256; ++i) {
+        sPalette.aColors[i].byRed = pPalette[i].peRed;
+        sPalette.aColors[i].byGreen = pPalette[i].peGreen;
+        sPalette.aColors[i].byBlue = pPalette[i].peBlue;
+      }
+      DWORD dwBytesWritten;
+      WriteFile(hFile, &sPalette, sizeof(sPalette), &dwBytesWritten, nullptr);
+    }
+
+    return 1;
 }
 
 // @blizzard UncompressPcxImage (SBMP.CPP)
@@ -1095,11 +1091,14 @@ BOOL __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, vo
       *pnBpp = 0;
     }
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pData);
-    D2_CHECK(nDataSize);
-    D2_CHECK(nPixelBufSize || !pbPixels);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nValid = -1;
+    nValid &= pData ? -1 : 0;
+    nValid &= nDataSize ? -1 : 0;
+    nValid &= (nPixelBufSize || !pbPixels) ? -1 : 0;
+    if (!nValid) {
+      SErr::SErrSetLastError(0x57);
+      return 0;
+    }
 
     if (!nFormat && nDataSize >= 2) {
       nFormat = SBMP_DetermineImageType(*(uint16_t*)pData);
@@ -1213,7 +1212,7 @@ int __stdcall SBmpSaveImageEx(LPCSTR szText, uint8_t * nPalette, uint8_t * pbPix
         if (szExt) {
           iCmpResult = _stricmp(szExt, ".pcx");
           if (!iCmpResult) {
-            int bResult = SBMP_EncodePcx256File(nHeight, nWidth, hFile, nPalette, pbPixels);
+            int bResult = SBMP_EncodePcx256File(hFile, (PALETTEENTRY*)nPalette, pbPixels, nWidth, nHeight);
             CloseHandle(hFile);
             return bResult;
           }
