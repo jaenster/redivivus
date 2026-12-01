@@ -1975,7 +1975,7 @@ void __fastcall DRLGOUTROOM_LinkOutdoorRoomExits(D2DrlgLevelStrc * pLevel) {
 // Takes the next node of the search's pool, cleared; nullptr once every node is in use.
 static inline D2DrlgOutRoomPathNodeStrc * DRLGOUTROOM_AllocPathNodeInline(D2DrlgOutRoomPathPoolStrc * pPool) {
     int nNodeIndex = pPool->nNodeCount;
-    if (nNodeIndex == _countof(pPool->aNodes)) {
+    if (nNodeIndex == sizeof(pPool->aNodes) / sizeof(pPool->aNodes[0])) {
       return nullptr;
     }
 

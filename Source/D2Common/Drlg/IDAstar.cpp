@@ -158,7 +158,7 @@ int32_t __stdcall DRLGPATH_GetSimpleDistancePacked(uint32_t nPackedPosA, uint32_
 // Takes the next node of the search's pool, cleared; nullptr once every node is in use.
 static inline D2DrlgRoomAStarNodeStrc * DRLGPATH_AllocAStarNodeInline(D2DrlgAStarContextStrc * pAStarCtx) {
     int32_t nNodeIndex = pAStarCtx->nNodeCount;
-    if (nNodeIndex == _countof(pAStarCtx->aNodes)) {
+    if (nNodeIndex == sizeof(pAStarCtx->aNodes) / sizeof(pAStarCtx->aNodes[0])) {
       return nullptr;
     }
 
