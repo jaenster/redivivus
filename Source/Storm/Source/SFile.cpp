@@ -4477,73 +4477,52 @@ D2StormAsyncOpStrc * __thiscall SFILE_DeleteAsyncRequestGetNext(StormLinkedListS
     return pNext;
 }
 
+// TSList<EVENTREC>::NewNode on the completion-event list, as SFILE_CancelRequest expands it:
+// allocates a zeroed record and links it by nLinkType (the out-of-line copy is SFILE_AllocFileRecord2).
+static inline StormEventRecStrc * SFILE_NewEventRecInline(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags) {
+    StormEventRecStrc* pMemory = (StormEventRecStrc*)SMem::SMemAlloc(sizeof(StormEventRecStrc) + nExtraBytes, sRTTI_EVENTREC_AllocTag, -2, dwFlags | 8);
+    StormEventRecStrc* pEvent;
+    if (pMemory) {
+      pMemory->link.pPrevLink = nullptr;
+      pMemory->link.pNext = 0;
+      pEvent = pMemory;
+    } else {
+      pEvent = nullptr;
+    }
+    if (nLinkType) {
+      STORMLIST_LinkNode(&gSFileAudioStreamList, pEvent, nLinkType, nullptr);
+    }
+    return pEvent;
+}
+
 // Cancels a pending async file request. The PPC second parameter is IDirectSoundBuffer*; the Windows typing is unchanged.
 // Name from the PowerPC 1.13c Storm traceback table (static CancelRequest @10020440).
 // 1.14d mac: 0001228d
 int __stdcall SFILE_CancelRequest(void * hFileHandle, D2MPQFileStrc * pMPQFile) {
-    StormEventRecStrc* pNotifyNode;
-    StormLinkStrc** pPrevSlot;
-    StormEventRecStrc* pNotifyNodeOk;
-    D2StormAsyncOpStrc* pPrevRequest;
-    StormLinkStrc* pNext;
-    intptr_t pPrevLink;
     if (!hFileHandle && !pMPQFile) {
       return 0;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&lpCriticalSection_00779068);
     int nCancelled = 0;
-    D2StormAsyncOpStrc* pRequest = (D2StormAsyncOpStrc*)(gSFileAsyncReqQueue.head.pNext <= 0 ? 0 : gSFileAsyncReqQueue.head.pNext);
-    while (0 < (intptr_t)pRequest) {
-      if ((!hFileHandle || pRequest->pReadBufferBase != hFileHandle) && (!pMPQFile || (D2MPQFileStrc*)pRequest->pStream != pMPQFile)) {
-        if (!pRequest) {
-          pRequest = (D2StormAsyncOpStrc*)&gSFileAsyncReqQueue.head;
-        }
-
-        pRequest = pRequest->pNext;
-      } else {
+    REQUEST* pRequest = gSFileAsyncReqQueue.head.pNext <= 0 ? nullptr : (REQUEST*)gSFileAsyncReqQueue.head.pNext;
+    while ((intptr_t)pRequest > 0) {
+      if ((hFileHandle && pRequest->pReadBufferBase == hFileHandle) || (pMPQFile && (D2MPQFileStrc*)pRequest->pStream == pMPQFile)) {
         nCancelled = 1;
         if (pRequest->hCompletionEvent) {
-          pNotifyNode = (StormEventRecStrc*)SMem::SMemAlloc(sizeof(StormEventRecStrc), sRTTI_EVENTREC_AllocTag, -2, 8);
-          pNotifyNodeOk = 0;
-          if (pNotifyNode) {
-            pNotifyNode->link.pPrevLink = 0;
-            pNotifyNode->link.pNext = 0;
-            pNotifyNodeOk = pNotifyNode;
-          } else {
-            pNotifyNode = (StormEventRecStrc*)&gSFileAudioStreamList.head;
-          }
-
-          pNext = pNotifyNode->link.pPrevLink;
-          if (pNext) {
-            pPrevLink = pNotifyNode->link.pNext;
-            if (pPrevLink < 0) {
-              pPrevSlot = (StormLinkStrc**)~pPrevLink;
-            } else {
-              pPrevSlot = (StormLinkStrc**)((char*)pNotifyNode + (pPrevLink - pNext->pNext));
-            }
-
-            *pPrevSlot = pNext;
-            pNotifyNode->link.pPrevLink->pNext = pNotifyNode->link.pNext;
-            pNotifyNode->link.pPrevLink = 0;
-            pNotifyNode->link.pNext = 0;
-          }
-
-          pNotifyNode->link.pPrevLink = gSFileAudioStreamList.head.pPrevLink;
-          pNotifyNode->link.pNext = gSFileAudioStreamList.head.pPrevLink->pNext;
-          gSFileAudioStreamList.head.pPrevLink->pNext = (intptr_t)pNotifyNodeOk;
-          gSFileAudioStreamList.head.pPrevLink = &pNotifyNode->link;
-          pNotifyNodeOk->hEvent = pRequest->hCompletionEvent;
+          StormEventRecStrc* pEvent = SFILE_NewEventRecInline(STORMLIST_LINK_BEFORE, 0, 0);
+          pEvent->hEvent = pRequest->hCompletionEvent;
         }
-
-        pPrevRequest = pRequest->pNext;
-        ((REQUEST*)pRequest)->~REQUEST();
+        REQUEST* pNext = pRequest->m_next <= 0 ? nullptr : (REQUEST*)pRequest->m_next;
+        pRequest->~REQUEST();
         SMem::SMemFree(pRequest, sRTTI_REQUEST_AllocTag, -2, 0);
-        pRequest = (intptr_t)pPrevRequest <= 0 ? nullptr : pPrevRequest;
+        pRequest = pNext;
+      } else {
+        pRequest = (REQUEST*)STORMLIST_GetLink(&gSFileAsyncReqQueue, pRequest)->pNext;
       }
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&lpCriticalSection_00779068);
     return nCancelled;
 }
 

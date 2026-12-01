@@ -10,6 +10,14 @@
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
 
+// TSList link types (Storm.h LIST_LINK_AFTER / LIST_LINK_BEFORE): where LinkNode puts a node
+// relative to an existing one (null: the terminator, so AFTER links at the head, BEFORE at the tail).
+enum eStormListLinkType {
+    STORMLIST_LINK_UNLINKED = 0,
+    STORMLIST_LINK_AFTER = 1,
+    STORMLIST_LINK_BEFORE = 2,
+};
+
 // TSList::Head as the Storm sources expanded it: the first element, or null when the terminator's
 // next field holds ~&terminator (the list is empty).
 static inline void * STORMLIST_GetHead(StormLinkedListStrc * pList) {
@@ -35,4 +43,27 @@ static inline void STORMLINK_Unlink(StormLinkStrc * pLink) {
 // TSList::UnlinkNode: takes pNode out of the list.
 static inline void STORMLIST_UnlinkNode(StormLinkedListStrc * pList, void * pNode) {
     STORMLINK_Unlink(STORMLIST_GetLink(pList, pNode));
+}
+
+// TSList::LinkNode: links pNode after or before pExisting (null: the terminator).
+static inline void STORMLIST_LinkNode(StormLinkedListStrc * pList, void * pNode, uint32_t nLinkType, void * pExisting) {
+    StormLinkStrc * pLink = STORMLIST_GetLink(pList, pNode);
+    STORMLINK_Unlink(pLink);
+    StormLinkStrc * pExistingLink = STORMLIST_GetLink(pList, pExisting);
+    switch (nLinkType) {
+      case STORMLIST_LINK_AFTER:
+        pLink->pPrevLink = pExistingLink;
+        pLink->pNext = pExistingLink->pNext;
+        *(StormLinkStrc **)D2_StormNextLink(pExistingLink, pList->nLinkOffset) = pLink;
+        pExistingLink->pNext = (intptr_t)pNode;
+        break;
+      default: {
+        StormLinkStrc * pPrev = pExistingLink->pPrevLink;
+        pLink->pPrevLink = pPrev;
+        pLink->pNext = pPrev->pNext;
+        pPrev->pNext = (intptr_t)pNode;
+        pExistingLink->pPrevLink = pLink;
+        break;
+      }
+    }
 }
