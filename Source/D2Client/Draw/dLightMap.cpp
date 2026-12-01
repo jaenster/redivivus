@@ -193,6 +193,16 @@ static uint32_t __stdcall WEATHER_ApproximateDistanceCustomCC(uint32_t nDeltaX, 
     return (uint32_t)(nAbsY * 0x3d7 + nAbsX * 0x197) >> 10;
 }
 
+// The unit the light follows, or none for a light without one.
+static inline D2UnitStrc* LIGHTMAP_GetLightUnit(D2LightMapStrc * pLightMap) {
+    eD2UnitType eUnitType = pLightMap->eUnitType;
+    if (eUnitType == UNIT_COUNT) {
+      return nullptr;
+    }
+
+    return pLightMap->bServerSideUnit ? UNIT::CUnit::UNITS_FindServerSideUnit(pLightMap->nUnitGUID, eUnitType) : UNIT::CUnit::UNITS_FindClientSideUnit(pLightMap->nUnitGUID, eUnitType);
+}
+
 void __stdcall LIGHTMAP_ToggleColorEnabled() {
     gbLightmapColorEnabled = (uint32_t)!gbLightmapColorEnabled;
 }
@@ -600,6 +610,21 @@ static void __stdcall LIGHTMAP_ApplyPointLight(int nQuality, D2LightMapStrc * pL
     }
 }
 
+// The collision value of the cell under a world point; outside the grid counts as blocked.
+static inline uint8_t LIGHTMAP_GetCellCollision(int nX, int nY) {
+    int nCellX = (nX >> 3) - gnLightmapWorldRefreshFlag;
+    if (nCellX < 0 || nCellX >= 0x30) {
+      return 1;
+    }
+
+    int nCellY = (nY >> 3) - gnLightmapBufferState;
+    if (nCellY < 0 || nCellY >= 0x30) {
+      return 1;
+    }
+
+    return gaLightMapCells[nCellY * 0x30 + nCellX].nCollisionGrid;
+}
+
 static void __fastcall LIGHTMAP_SampleGridToBuffer(D2LightMapStrc * pLightMap) {
     int nStartX = pLightMap->nGridX - (pLightMap->nGridX & 7) - pLightMap->nRadiusX;
     int nStartY = pLightMap->nGridY - (pLightMap->nGridY & 7) - pLightMap->nRadiusX;
@@ -610,23 +635,7 @@ static void __fastcall LIGHTMAP_SampleGridToBuffer(D2LightMapStrc * pLightMap) {
       uint32_t* pBufferCell = &gaLightmapInterpBuffer[(nOffset + nRow) * 0x40 + nOffset];
       int nCurX = nStartX;
       for (int nColumn = 0; nColumn <= nCellSpan; ++nColumn) {
-        uint8_t nCollisionVal;
-        int nCellX = (nCurX >> 3) - gnLightmapWorldRefreshFlag;
-        if (nCellX < 0) {
-          nCollisionVal = 1;
-        } else if (nCellX >= 0x30) {
-          nCollisionVal = 1;
-        } else {
-          int nCellY = (nCurY >> 3) - gnLightmapBufferState;
-          if (nCellY < 0) {
-            nCollisionVal = 1;
-          } else if (nCellY >= 0x30) {
-            nCollisionVal = 1;
-          } else {
-            nCollisionVal = gaLightMapCells[nCellY * 0x30 + nCellX].nCollisionGrid;
-          }
-        }
-        *pBufferCell++ = nCollisionVal << 4;
+        *pBufferCell++ = LIGHTMAP_GetCellCollision(nCurX, nCurY) << 4;
         nCurX += 8;
       }
     }
@@ -1325,5 +1334,8 @@ namespace D2Client::Draw::LightMap {
 // Initialized data
 
 D2LightMapCellStrc gaLightMapCells[2304] = {}; D2_GLOBAL_GUARD(gaLightMapCells, "D2Client::Draw::LightMap::gaLightMapCells");
+
+static void * keep_00474120 = (0 ? (LIGHTMAP_GetLightUnit(*(D2LightMapStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00474a30 = (0 ? (LIGHTMAP_GetCellCollision(*(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Draw::LightMap

@@ -1998,6 +1998,8 @@ start	end	name	tu	symbol	method	detail
 0044c000	0044c060	D2Client::GAME::Game::ProcessQueuedPrimaryClick	Source/D2Client/Game/Game	?ProcessQueuedPrimaryClick@Game@GAME@D2Client@@YGXXZ	sourcemap	sourcemap Game.cpp.map
 0044c060	0044c0e4	D2Client::GAME::Game::ProcessPrimaryClickImmediate	Source/D2Client/Game/Game	?ProcessPrimaryClickImmediate@Game@GAME@D2Client@@YGXXZ	sourcemap	sourcemap Game.cpp.map
 0044c0f0	0044c0f8	D2Client::GAME::Game::INPUT_HandlePrimaryClickUp	Source/D2Client/Game/Game	?INPUT_HandlePrimaryClickUp@Game@GAME@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Game.cpp.map
+0044c100	0044c136	D2Client::GAME::Game::INPUT_IsPointInLeftPanel	Source/D2Client/Game/Game	?	sourcemap	sourcemap Game.cpp.map
+0044c140	0044c175	D2Client::GAME::Game::INPUT_IsPointInRightPanel	Source/D2Client/Game/Game	?	sourcemap	sourcemap Game.cpp.map
 0044c180	0044c2b1	D2Client::GAME::Game::INPUT_HandleRightClick	Source/D2Client/Game/Game	?INPUT_HandleRightClick@Game@GAME@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Game.cpp.map
 0044c2c0	0044c334	D2Client::GAME::Game::ProcessQueuedSecondaryClick	Source/D2Client/Game/Game	?ProcessQueuedSecondaryClick@Game@GAME@D2Client@@YGXXZ	sourcemap	sourcemap Game.cpp.map
 0044c340	0044c365	D2Client::GAME::Game::Unreferenced_0044c340	Source/D2Client/Game/Game	?Unreferenced_0044c340@Game@GAME@D2Client@@YAXXZ	sourcemap	sourcemap Game.cpp.map
@@ -2385,6 +2387,8 @@ start	end	name	tu	symbol	method	detail
 004577c0	004577df	D2Client::UI::Automap::AUTOMAP_SetParty	Source/D2Client/UI/Automap	?AUTOMAP_SetParty@Automap@UI@D2Client@@YIHH@Z	sourcemap	sourcemap Automap.cpp.map
 004577e0	004577e6	D2Client::UI::Automap::AUTOMAP_GetPartyNames	Source/D2Client/UI/Automap	?AUTOMAP_GetPartyNames@Automap@UI@D2Client@@YGHXZ	sourcemap	sourcemap Automap.cpp.map
 004577f0	0045780f	D2Client::UI::Automap::AUTOMAP_SetPartyNames	Source/D2Client/UI/Automap	?AUTOMAP_SetPartyNames@Automap@UI@D2Client@@YIHH@Z	sourcemap	sourcemap Automap.cpp.map
+00457810	00457821	D2Client::UI::Automap::AUTOMAP_SubtractScroll	Source/D2Client/UI/Automap	?	sourcemap	sourcemap Automap.cpp.map
+00457830	0045785c	D2Client::UI::Automap::AUTOMAP_ScreenToAutomap	Source/D2Client/UI/Automap	?	sourcemap	sourcemap Automap.cpp.map
 00457860	004578a1	D2Client::UI::Automap::AUTOMAP_RotateCellRight	Source/D2Client/UI/Automap	?AUTOMAP_RotateCellRight@Automap@UI@D2Client@@YIXIPAPAUD2AutomapCellStrc@@@Z	sourcemap	sourcemap Automap.cpp.map
 004578b0	004578f1	D2Client::UI::Automap::AUTOMAP_RotateCellLeft	Source/D2Client/UI/Automap	?AUTOMAP_RotateCellLeft@Automap@UI@D2Client@@YIXIPAPAUD2AutomapCellStrc@@@Z	sourcemap	sourcemap Automap.cpp.map
 00457900	004579d3	D2Client::UI::Automap::AUTOMAP_RebalanceTreeRight	Source/D2Client/UI/Automap	?AUTOMAP_RebalanceTreeRight@Automap@UI@D2Client@@YGXPAPAUD2AutomapCellStrc@@@Z	sourcemap	sourcemap Automap.cpp.map
@@ -2500,6 +2504,7 @@ start	end	name	tu	symbol	method	detail
 0045c4f0	0045c514	D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine	Source/D2Game/Player/PlayerTrade	?TXT_ItemStatCost_GetLine@ItemStats@DATATBLS@D2Common@@YIPAUD2ItemStatCostTxt@@I@Z	sourcemap	sourcemap ItemStats.cpp.map (the copy the link keeps, Source/D2Game/Player/PlayerTrade)
 0045c520	0045c61b	D2Client::GAME::SCmd::SaveCharacter	Source/D2Client/Game/SCmd	?SaveCharacter@SCmd@GAME@D2Client@@YGXXZ	sourcemap	sourcemap SCmd.cpp.map
 0045c620	0045c6c3	D2Client::GAME::SCmd::DownloadSave	Source/D2Client/Game/SCmd	?DownloadSave@SCmd@GAME@D2Client@@YAXPAD@Z	sourcemap	sourcemap SCmd.cpp.map
+0045c6d0	0045c7e7	D2Client::GAME::SCmd::CLIENT_HandleConnectionRefusedPacket	Source/D2Client/Game/SCmd	?	sourcemap	sourcemap SCmd.cpp.map
 0045c850	0045c8ac	D2Client::GAME::SCmd::NET_D2GS_CLIENT_PacketHandle_from0xAF	Source/D2Client/Game/SCmd	?NET_D2GS_CLIENT_PacketHandle_from0xAF@SCmd@GAME@D2Client@@YIXPAEI@Z	sourcemap	sourcemap SCmd.cpp.map
 0045c8b0	0045c8de	D2Client::GAME::SCmd::NET_D2GS_CLIENT_Incoming0x01_NEWGAME	Source/D2Client/Game/SCmd	?NET_D2GS_CLIENT_Incoming0x01_NEWGAME@SCmd@GAME@D2Client@@YIXPAUD2GSPacketSrv0x01@@@Z	sourcemap	sourcemap SCmd.cpp.map
 0045c8e0	0045c8f5	D2Client::GAME::SCmd::NET_D2GS_CLIENT_Incoming0x03_NEWACT	Source/D2Client/Game/SCmd	?NET_D2GS_CLIENT_Incoming0x03_NEWACT@SCmd@GAME@D2Client@@YIXPAUD2GSPacketSrv0x03@@@Z	sourcemap	sourcemap SCmd.cpp.map
@@ -2686,6 +2691,7 @@ start	end	name	tu	symbol	method	detail
 00460de0	00460e61	D2Client::UNIT::Player::CLIENT_UpdateUnitRoomPops	Source/D2Client/Unit/Player	?CLIENT_UpdateUnitRoomPops@Player@UNIT@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Player.cpp.map
 00460e70	00460f03	D2Client::UNIT::Player::CLIENT_OnPlayerEnterRoom	Source/D2Client/Unit/Player	?CLIENT_OnPlayerEnterRoom@Player@UNIT@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Player.cpp.map
 00460f10	00460fe2	D2Client::UNIT::Player::CLIENT_ResolvePlayerCollision	Source/D2Client/Unit/Player	?CLIENT_ResolvePlayerCollision@Player@UNIT@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Player.cpp.map
+00460ff0	00461004	D2Client::UNIT::Player::PLAYER_FreeUnitLightMap	Source/D2Client/Unit/Player	?	sourcemap	sourcemap Player.cpp.map
 00461010	00461063	D2Client::UNIT::Player::CLIENT_HandlePlayerDeath	Source/D2Client/Unit/Player	?CLIENT_HandlePlayerDeath@Player@UNIT@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Player.cpp.map
 00461070	004610b3	D2Client::UNIT::Player::CLIENT_PlayIndexedUnitSound	Source/D2Client/Unit/Player	?CLIENT_PlayIndexedUnitSound@Player@UNIT@D2Client@@YGXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Player.cpp.map
 004610c0	00461154	D2Client::UNIT::Player::PLAYER_CheckSkillUsability	Source/D2Client/Unit/Player	?PLAYER_CheckSkillUsability@Player@UNIT@D2Client@@YGIPAHPAUD2UnitStrc@@PAPAUD2SkillStrc@@@Z	sourcemap	sourcemap Player.cpp.map
@@ -2794,6 +2800,7 @@ start	end	name	tu	symbol	method	detail
 00464cf0	00464d17	D2Client::UNIT::CUnit::SetLightRadius	Source/D2Client/Unit/CUnit	?SetLightRadius@CUnit@UNIT@D2Client@@YIXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap CUnit.cpp.map
 00464d20	00464d8c	D2Client::UNIT::CUnit::CUNIT_IsItemInUnitInventory	Source/D2Client/Unit/CUnit	?CUNIT_IsItemInUnitInventory@CUnit@UNIT@D2Client@@YGIPAUD2UnitStrc@@00@Z	sourcemap	sourcemap CUnit.cpp.map
 00464d90	00464e12	D2Client::UNIT::CUnit::CUNIT_IsItemInAnyInventory	Source/D2Client/Unit/CUnit	?CUNIT_IsItemInAnyInventory@CUnit@UNIT@D2Client@@YGIPAUD2UnitStrc@@0@Z	sourcemap	sourcemap CUnit.cpp.map
+00464e20	00464e4b	D2Client::UNIT::CUnit::CUNIT_PlayOverlaySound	Source/D2Client/Unit/CUnit	?	sourcemap	sourcemap CUnit.cpp.map
 00464e50	00464eb6	D2Client::UNIT::CUnit::UnitDoOverlay	Source/D2Client/Unit/CUnit	?UnitDoOverlay@CUnit@UNIT@D2Client@@YIXPAUD2UnitStrc@@II@Z	sourcemap	sourcemap CUnit.cpp.map
 00464ec0	00464f6f	D2Client::UNIT::CUnit::SKILL_IsTargetOwnedPet	Source/D2Client/Unit/CUnit	?SKILL_IsTargetOwnedPet@CUnit@UNIT@D2Client@@YIIPAUD2UnitStrc@@PAH@Z	sourcemap	sourcemap CUnit.cpp.map
 00464f70	00465063	D2Client::UNIT::CUnit::SKILL_IsTargetAlliedUnit	Source/D2Client/Unit/CUnit	?SKILL_IsTargetAlliedUnit@CUnit@UNIT@D2Client@@YIIPAUD2UnitStrc@@PAH@Z	sourcemap	sourcemap CUnit.cpp.map
@@ -3123,6 +3130,7 @@ start	end	name	tu	symbol	method	detail
 004723c0	004723e1	D2Client::Draw::Weather::Free	Source/D2Client/Game/Env	?Free@Weather@Draw@D2Client@@YGXXZ	sourcemap	sourcemap Env.cpp.map
 004723f0	004723f6	D2Client::Engine::Gfx::GFX_GetWeatherCurrentTransitionState	Source/D2Client/Engine/Gfx	?GFX_GetWeatherCurrentTransitionState@Gfx@Engine@D2Client@@YGHXZ	sourcemap	sourcemap Gfx.cpp.map
 00472400	0047252d	D2Client::Draw::Weather::LoadCustomSettingsPerAreaAct5	Source/D2Client/Game/Env	?LoadCustomSettingsPerAreaAct5@Weather@Draw@D2Client@@YGXXZ	sourcemap	sourcemap Env.cpp.map
+00472530	00472544	D2Client::Draw::Weather::WEATHER_SetBlizzardState	Source/D2Client/Game/Env	?	sourcemap	sourcemap Env.cpp.map
 00472550	00472589	D2Client::Draw::Weather::WEATHER_ResetEnvironmentParticles	Source/D2Client/Game/Env	?WEATHER_ResetEnvironmentParticles@Weather@Draw@D2Client@@YGXXZ	sourcemap	sourcemap Env.cpp.map
 00472590	0047260d	D2Client::Draw::Weather::WEATHER_SetEnabledState	Source/D2Client/Game/Env	?WEATHER_SetEnabledState@Weather@Draw@D2Client@@YGXHH@Z	sourcemap	sourcemap Env.cpp.map
 00472610	004726e4	D2Client::Draw::Weather::WEATHER_InitializeRngParams	Source/D2Client/Game/Env	?WEATHER_InitializeRngParams@Weather@Draw@D2Client@@YGXXZ	sourcemap	sourcemap Env.cpp.map
@@ -3139,6 +3147,7 @@ start	end	name	tu	symbol	method	detail
 00473090	004732bc	D2Client::Draw::Weather::WEATHER_SpawnParticle	Source/D2Client/Game/Env	?WEATHER_SpawnParticle@Weather@Draw@D2Client@@YAXPAUD2SeedStrc@@@Z	sourcemap	sourcemap Env.cpp.map
 004732c0	0047346d	D2Client::Draw::Weather::WEATHER_UpdateParticles	Source/D2Client/Game/Env	?WEATHER_UpdateParticles@Weather@Draw@D2Client@@YGXPAUD2SeedStrc@@@Z	sourcemap	sourcemap Env.cpp.map
 00473470	004736b8	D2Client::Draw::Weather::WEATHER_DrawParticles	Source/D2Client/Game/Env	?WEATHER_DrawParticles@Weather@Draw@D2Client@@YGXXZ	sourcemap	sourcemap Env.cpp.map
+004736c0	0047371f	D2Client::Draw::Weather::WEATHER_DrawBlizzardWhiteout	Source/D2Client/Game/Env	?	sourcemap	sourcemap Env.cpp.map
 00473720	00473762	D2Client::Draw::Weather::Unreferenced_00473720	Source/D2Client/Game/Env	?Unreferenced_00473720@Weather@Draw@D2Client@@YAXPAH0@Z	sourcemap	sourcemap Env.cpp.map
 00473770	004737a1	D2Client::Draw::Weather::WEATHER_GetCurrentLevelWeatherFlags	Source/D2Client/Game/Env	?WEATHER_GetCurrentLevelWeatherFlags@Weather@Draw@D2Client@@YGIXZ	sourcemap	sourcemap Env.cpp.map
 004737b0	00473906	D2Client::Draw::Weather::WEATHER_UpdateParticleCount	Source/D2Client/Game/Env	?WEATHER_UpdateParticleCount@Weather@Draw@D2Client@@YAXPAUD2SeedStrc@@@Z	sourcemap	sourcemap Env.cpp.map
@@ -3160,6 +3169,7 @@ start	end	name	tu	symbol	method	detail
 00473f50	0047407b	D2Client::Draw::Weather::WeatherEffects	Source/D2Client/Game/Env	?WeatherEffects@Weather@Draw@D2Client@@YGXXZ	sourcemap	sourcemap Env.cpp.map
 00474080	004740c3	D2Client::Draw::Weather::WEATHER_ApproximateDistance	Source/D2Client/Game/Env	?WEATHER_ApproximateDistance@Weather@Draw@D2Client@@YIIII@Z	sourcemap	sourcemap Env.cpp.map
 004740d0	00474119	D2Client::Draw::LightMap::WEATHER_ApproximateDistanceCustomCC	Source/D2Client/Draw/dLightMap	?WEATHER_ApproximateDistanceCustomCC@LightMap@Draw@D2Client@@YGIII@Z	sourcemap	sourcemap dLightMap.cpp.map
+00474120	0047413d	D2Client::Draw::LightMap::LIGHTMAP_GetLightUnit	Source/D2Client/Draw/dLightMap	?	sourcemap	sourcemap dLightMap.cpp.map
 00474140	00474151	D2Client::Draw::LightMap::LIGHTMAP_ToggleColorEnabled	Source/D2Client/Draw/dLightMap	?LIGHTMAP_ToggleColorEnabled@LightMap@Draw@D2Client@@YGXXZ	sourcemap	sourcemap dLightMap.cpp.map
 00474160	00474284	D2Client::Draw::LightMap::AllocLightMap	Source/D2Client/Draw/dLightMap	?AllocLightMap@LightMap@Draw@D2Client@@YIPAUD2LightMapStrc@@PAUD2UnitStrc@@HHEEEE@Z	sourcemap	sourcemap dLightMap.cpp.map
 00474290	004742cc	D2Client::Draw::LightMap::SetRadiusY	Source/D2Client/Draw/dLightMap	?SetRadiusY@LightMap@Draw@D2Client@@YIXPAUD2LightMapStrc@@H@Z	sourcemap	sourcemap dLightMap.cpp.map
@@ -3175,6 +3185,7 @@ start	end	name	tu	symbol	method	detail
 00474790	004747b4	D2Client::Draw::LightMap::LIGHTMAP_ClearToBlack	Source/D2Client/Draw/dLightMap	?LIGHTMAP_ClearToBlack@LightMap@Draw@D2Client@@YGXXZ	sourcemap	sourcemap dLightMap.cpp.map
 004747c0	004748c7	D2Client::Draw::LightMap::LIGHTMAP_AddLightToCell	Source/D2Client/Draw/dLightMap	?LIGHTMAP_AddLightToCell@LightMap@Draw@D2Client@@YGXHEEEHH@Z	sourcemap	sourcemap dLightMap.cpp.map
 004748d0	00474a2b	D2Client::Draw::LightMap::LIGHTMAP_ApplyPointLight	Source/D2Client/Draw/dLightMap	?LIGHTMAP_ApplyPointLight@LightMap@Draw@D2Client@@YGXHPAUD2LightMapStrc@@@Z	sourcemap	sourcemap dLightMap.cpp.map
+00474a30	00474a63	D2Client::Draw::LightMap::LIGHTMAP_GetCellCollision	Source/D2Client/Draw/dLightMap	?	sourcemap	sourcemap dLightMap.cpp.map
 00474a70	00474b4e	D2Client::Draw::LightMap::LIGHTMAP_SampleGridToBuffer	Source/D2Client/Draw/dLightMap	?LIGHTMAP_SampleGridToBuffer@LightMap@Draw@D2Client@@YIXPAUD2LightMapStrc@@@Z	sourcemap	sourcemap dLightMap.cpp.map
 00474b50	00474bfd	D2Client::Draw::LightMap::LIGHTMAP_ComputeInterpolationDir	Source/D2Client/Draw/dLightMap	?LIGHTMAP_ComputeInterpolationDir@LightMap@Draw@D2Client@@YGXHHPAUD2LightMapStrc@@@Z	sourcemap	sourcemap dLightMap.cpp.map
 00474c00	00474d68	D2Client::Draw::LightMap::LIGHTMAP_InterpolateCell	Source/D2Client/Draw/dLightMap	?LIGHTMAP_InterpolateCell@LightMap@Draw@D2Client@@YAXHH@Z	sourcemap	sourcemap dLightMap.cpp.map

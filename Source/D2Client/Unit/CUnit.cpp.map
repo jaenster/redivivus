@@ -4,6 +4,56 @@
   "file": "Source/D2Client/Unit/CUnit.cpp",
   "functions": [
     {
+      "name": "Unreferenced_004637f0",
+      "address": "004637f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004637f0"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Player",
+      "calledFunctions": [
+        "Unreferenced_004637f0"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "uint8_t"
+      ],
+      "dh": "d4464978",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "PLAYER_GetMonsterOwnerId",
+      "address": "00463810",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00463810"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Player",
+      "calledFunctions": [
+        "PLAYER_GetMonsterOwnerId"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "WCHAR"
+      ],
+      "dh": "f420ae8d",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "FindUnit",
       "address": "00463940",
       "lines": [
@@ -198,6 +248,103 @@
       ]
     },
     {
+      "name": "PLAYER_PlaceUnitInRoom",
+      "address": "00463bc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00463bc0"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Player",
+      "calledFunctions": [
+        "PLAYER_PlaceUnitInRoom",
+        "InitializeStaticPath",
+        "BlockCollisionPath",
+        "DRLGROOM_AddUnitToRoom"
+      ],
+      "usedTypes": [
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "int32_t"
+      ],
+      "dh": "59ff6234",
+      "paramStorage": [
+        [
+          "nX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pRoom",
+          "EDI:4"
+        ],
+        [
+          "pUnit",
+          "ESI:4"
+        ],
+        [
+          "nY",
+          "EBX:4"
+        ]
+      ]
+    },
+    {
+      "name": "CLIENT_UpdateMonsterAllegiance",
+      "address": "00463c00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00463c00"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Player",
+      "calledFunctions": [
+        "CLIENT_UpdateMonsterAllegiance",
+        "UNITS_GetRoom",
+        "DRLGROOM_IncreaseAlliedCount",
+        "PATH_UpdateCollisionWidth",
+        "DRLGROOM_DecreaseAlliedCount"
+      ],
+      "usedTypes": [
+        "D2RoomStrc",
+        "D2UnitStrc",
+        "uint8_t"
+      ],
+      "dh": "6840e41f",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "byOldAllegiance",
+          "DL:1"
+        ],
+        [
+          "byNewAllegiance",
+          "Stack[0x4]:1"
+        ]
+      ]
+    },
+    {
+      "name": "CLIENT_ClearServerAndClientUnitLists",
+      "address": "00463c70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00463c70"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Player",
+      "calledFunctions": [
+        "CLIENT_ClearServerAndClientUnitLists"
+      ],
+      "usedTypes": [
+        "D2UnitStrc *"
+      ],
+      "dh": "ad92bfd5"
+    },
+    {
       "name": "CUNIT_IterateHashTableWithCallback",
       "address": "00463c90",
       "lines": [
@@ -228,6 +375,40 @@
       ]
     },
     {
+      "name": "CUNIT_UpdateClientFramesAndAI",
+      "address": "00463cc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00463cc0"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Player",
+      "calledFunctions": [
+        "CLIENT_DispatchMonsterAiBehavior",
+        "OBJECT_ExecuteClientFunction",
+        "CUNIT_UpdateClientFramesAndAI",
+        "CLIENT_UpdateUnitFrame",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "D2UnitStrc *",
+        "eD2UnitType",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "d78f8abd",
+      "paramStorage": [
+        [
+          "pUnitHashTable",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "CLIENT_ClearChangedStatFlags_Thunk",
       "address": "00463d80",
       "lines": [
@@ -251,6 +432,88 @@
           "ECX:4"
         ]
       ]
+    },
+    {
+      "name": "HANDSHAKE_SetClientPlayerUnit",
+      "address": "00463d90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00463d90"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Player",
+      "calledFunctions": [
+        "HANDSHAKE_SetClientPlayerUnit",
+        "UI_FreeAllPanelAssets",
+        "SetDirectionAndNewDirection",
+        "GAMEDATA_SetClickModifier",
+        "UI_LoadAllPanelAssets"
+      ],
+      "usedTypes": [
+        "D2UnitStrc"
+      ],
+      "dh": "6ea725b7",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetPlayerUnit_UI",
+      "address": "00463dd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00463dd0"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Player",
+      "calledFunctions": [
+        "GetPlayerUnit_UI"
+      ],
+      "usedTypes": [
+        "D2UnitStrc"
+      ],
+      "dh": "7ec22100"
+    },
+    {
+      "name": "GetPlayerUnit_Net",
+      "address": "00463de0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00463de0"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Player",
+      "calledFunctions": [
+        "GetPlayerUnit_Net"
+      ],
+      "usedTypes": [
+        "D2UnitStrc"
+      ],
+      "dh": "dbd60632"
+    },
+    {
+      "name": "IsPlayerDead",
+      "address": "00463df0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00463df0"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Player",
+      "calledFunctions": [
+        "IsPlayerDead"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "f5dbcc82"
     },
     {
       "name": "GetGfxInfo",
@@ -1550,6 +1813,20 @@
       ]
     },
     {
+      "name": "CUNIT_PlayOverlaySound",
+      "address": "00464e20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00464e20"
+        }
+      ],
+      "namespace": "D2Client::UNIT::CUnit",
+      "calledFunctions": [
+        "CUNIT_PlayOverlaySound"
+      ]
+    },
+    {
       "name": "UnitDoOverlay",
       "address": "00464e50",
       "lines": [
@@ -2727,269 +3004,6 @@
           "EDX:4"
         ]
       ]
-    },
-    {
-      "name": "Unreferenced_004637f0",
-      "address": "004637f0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004637f0"
-        }
-      ],
-      "namespace": "D2Client::UNIT::Player",
-      "calledFunctions": [
-        "Unreferenced_004637f0"
-      ],
-      "usedTypes": [
-        "D2UnitStrc",
-        "uint8_t"
-      ],
-      "dh": "d4464978",
-      "paramStorage": [
-        [
-          "pUnit",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
-      "name": "PLAYER_GetMonsterOwnerId",
-      "address": "00463810",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00463810"
-        }
-      ],
-      "namespace": "D2Client::UNIT::Player",
-      "calledFunctions": [
-        "PLAYER_GetMonsterOwnerId"
-      ],
-      "usedTypes": [
-        "D2UnitStrc",
-        "WCHAR"
-      ],
-      "dh": "f420ae8d",
-      "paramStorage": [
-        [
-          "pUnit",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
-      "name": "PLAYER_PlaceUnitInRoom",
-      "address": "00463bc0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00463bc0"
-        }
-      ],
-      "namespace": "D2Client::UNIT::Player",
-      "calledFunctions": [
-        "PLAYER_PlaceUnitInRoom",
-        "InitializeStaticPath",
-        "BlockCollisionPath",
-        "DRLGROOM_AddUnitToRoom"
-      ],
-      "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "int32_t"
-      ],
-      "dh": "59ff6234",
-      "paramStorage": [
-        [
-          "nX",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pRoom",
-          "EDI:4"
-        ],
-        [
-          "pUnit",
-          "ESI:4"
-        ],
-        [
-          "nY",
-          "EBX:4"
-        ]
-      ]
-    },
-    {
-      "name": "CLIENT_UpdateMonsterAllegiance",
-      "address": "00463c00",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00463c00"
-        }
-      ],
-      "namespace": "D2Client::UNIT::Player",
-      "calledFunctions": [
-        "CLIENT_UpdateMonsterAllegiance",
-        "UNITS_GetRoom",
-        "DRLGROOM_IncreaseAlliedCount",
-        "PATH_UpdateCollisionWidth",
-        "DRLGROOM_DecreaseAlliedCount"
-      ],
-      "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "uint8_t"
-      ],
-      "dh": "6840e41f",
-      "paramStorage": [
-        [
-          "pUnit",
-          "ECX:4"
-        ],
-        [
-          "byOldAllegiance",
-          "DL:1"
-        ],
-        [
-          "byNewAllegiance",
-          "Stack[0x4]:1"
-        ]
-      ]
-    },
-    {
-      "name": "CLIENT_ClearServerAndClientUnitLists",
-      "address": "00463c70",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00463c70"
-        }
-      ],
-      "namespace": "D2Client::UNIT::Player",
-      "calledFunctions": [
-        "CLIENT_ClearServerAndClientUnitLists"
-      ],
-      "usedTypes": [
-        "D2UnitStrc *"
-      ],
-      "dh": "ad92bfd5"
-    },
-    {
-      "name": "CUNIT_UpdateClientFramesAndAI",
-      "address": "00463cc0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00463cc0"
-        }
-      ],
-      "namespace": "D2Client::UNIT::Player",
-      "calledFunctions": [
-        "CLIENT_DispatchMonsterAiBehavior",
-        "OBJECT_ExecuteClientFunction",
-        "CUNIT_UpdateClientFramesAndAI",
-        "CLIENT_UpdateUnitFrame",
-        "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
-        "exit"
-      ],
-      "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *",
-        "eD2UnitType",
-        "int32_t",
-        "uint32_t"
-      ],
-      "dh": "d78f8abd",
-      "paramStorage": [
-        [
-          "pUnitHashTable",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
-      "name": "HANDSHAKE_SetClientPlayerUnit",
-      "address": "00463d90",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00463d90"
-        }
-      ],
-      "namespace": "D2Client::UNIT::Player",
-      "calledFunctions": [
-        "HANDSHAKE_SetClientPlayerUnit",
-        "UI_FreeAllPanelAssets",
-        "SetDirectionAndNewDirection",
-        "GAMEDATA_SetClickModifier",
-        "UI_LoadAllPanelAssets"
-      ],
-      "usedTypes": [
-        "D2UnitStrc"
-      ],
-      "dh": "6ea725b7",
-      "paramStorage": [
-        [
-          "pUnit",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
-      "name": "GetPlayerUnit_UI",
-      "address": "00463dd0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00463dd0"
-        }
-      ],
-      "namespace": "D2Client::UNIT::Player",
-      "calledFunctions": [
-        "GetPlayerUnit_UI"
-      ],
-      "usedTypes": [
-        "D2UnitStrc"
-      ],
-      "dh": "7ec22100"
-    },
-    {
-      "name": "GetPlayerUnit_Net",
-      "address": "00463de0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00463de0"
-        }
-      ],
-      "namespace": "D2Client::UNIT::Player",
-      "calledFunctions": [
-        "GetPlayerUnit_Net"
-      ],
-      "usedTypes": [
-        "D2UnitStrc"
-      ],
-      "dh": "dbd60632"
-    },
-    {
-      "name": "IsPlayerDead",
-      "address": "00463df0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00463df0"
-        }
-      ],
-      "namespace": "D2Client::UNIT::Player",
-      "calledFunctions": [
-        "IsPlayerDead"
-      ],
-      "usedTypes": [
-        "uint32_t"
-      ],
-      "dh": "f5dbcc82"
     }
   ]
 }

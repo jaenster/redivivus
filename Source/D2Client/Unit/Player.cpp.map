@@ -313,6 +313,20 @@
       ]
     },
     {
+      "name": "PLAYER_FreeUnitLightMap",
+      "address": "00460ff0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00460ff0"
+        }
+      ],
+      "namespace": "D2Client::UNIT::Player",
+      "calledFunctions": [
+        "PLAYER_FreeUnitLightMap"
+      ]
+    },
+    {
       "name": "CLIENT_HandlePlayerDeath",
       "address": "00461010",
       "lines": [
