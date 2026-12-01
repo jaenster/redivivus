@@ -1095,108 +1095,80 @@ void __stdcall _NullSub() {
 // 1.14d mac: 002f3494
 D2QServerStrc * __stdcall NET_QServer_Init(eD2GSConnectionType neD2GSConnectionType, int nType, int nPort, eD2GSGameType eD2GameType, fpD2QServerPacketClassifier pfnPacketClassifier, fpD2QServerSourceLineHook pfnOnClientAcceptedHook, fpD2QServerSourceLineHook pfnOnClientFreedHook, fpD2QServerSinglePlayerSendHook pfnSinglePlayerSendHook) {
     WSADATA wsaData;
-    D2QServerStrc* pQServer_lcl = D2_NEW_AT(D2QServerStrc, ".\\Src\\QServer\\QServer.cpp", 0x94);
-    memset(pQServer_lcl, 0, sizeof(D2QServerStrc));
-    uint32_t nTokenBucketCount = gnQServerIpConnCountModulo;
-    int nTempIdx = TokenHashMapBucketSize;
-    pQServer_lcl->nClientHashMask = nTokenBucketMask;
-    int bUseDedicatedIoWorkers = gbQServerUseDedicatedIoWorkers;
-    pQServer_lcl->nIpConnCountModulo = nTokenBucketCount;
-    pQServer_lcl->bUseDedicatedIoWorkers = bUseDedicatedIoWorkers;
-    pQServer_lcl->nClientBucketCount = nTempIdx;
-    pQServer_lcl->nClientBucketCountForScan = nTempIdx;
-    D2QServerClientConnectionStrc** pQServerClientList = (D2QServerClientConnectionStrc**)D2_ALLOC_AT(nTempIdx * sizeof(D2QServerClientConnectionStrc*), ".\\Src\\QServer\\QServer.cpp", 0x9f);
-    nTempIdx = TokenHashMapBucketSize;
-    size_t nAllocSize = TokenHashMapBucketSize * sizeof(D2QServerClientConnectionStrc*);
-    pQServer_lcl->pQServerClientList = pQServerClientList;
-    memset(pQServerClientList, 0, nAllocSize);
-    CRITICAL_SECTION* pBucketLocks = (CRITICAL_SECTION*)D2_ALLOC_AT(nTempIdx * sizeof(CRITICAL_SECTION), ".\\Src\\QServer\\QServer.cpp", 0xa2);
-    nTokenBucketCount = TokenHashMapBucketSize;
-    nAllocSize = TokenHashMapBucketSize * sizeof(CRITICAL_SECTION);
-    pQServer_lcl->pClientBucketLocks = pBucketLocks;
-    memset(pBucketLocks, 0, nAllocSize);
-    int nBucketInitIdx = 0;
-    if ((int)nTokenBucketCount > 0) {
-      nTempIdx = 0;
-      do {
-        /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&pQServer_lcl->pClientBucketLocks[nBucketInitIdx]);
-        nTempIdx += sizeof(CRITICAL_SECTION);
-        nBucketInitIdx++;
-        nTokenBucketCount = TokenHashMapBucketSize;
-      } while (nBucketInitIdx < TokenHashMapBucketSize);
+    D2QServerStrc* pQServer = D2_NEW_AT(D2QServerStrc, ".\\Src\\QServer\\QServer.cpp", 0x94);
+    memset(pQServer, 0, sizeof(D2QServerStrc));
+    pQServer->nClientBucketCount = TokenHashMapBucketSize;
+    pQServer->nClientHashMask = nTokenBucketMask;
+    pQServer->nIpConnCountModulo = gnQServerIpConnCountModulo;
+    pQServer->bUseDedicatedIoWorkers = gbQServerUseDedicatedIoWorkers;
+    pQServer->nClientBucketCountForScan = TokenHashMapBucketSize;
+    pQServer->pQServerClientList = (D2QServerClientConnectionStrc**)D2_ALLOC_AT(TokenHashMapBucketSize * sizeof(D2QServerClientConnectionStrc*), ".\\Src\\QServer\\QServer.cpp", 0x9f);
+    memset(pQServer->pQServerClientList, 0, TokenHashMapBucketSize * sizeof(D2QServerClientConnectionStrc*));
+    pQServer->pClientBucketLocks = (CRITICAL_SECTION*)D2_ALLOC_AT(TokenHashMapBucketSize * sizeof(CRITICAL_SECTION), ".\\Src\\QServer\\QServer.cpp", 0xa2);
+    memset(pQServer->pClientBucketLocks, 0, TokenHashMapBucketSize * sizeof(CRITICAL_SECTION));
+    for (int nBucket = 0; nBucket < TokenHashMapBucketSize; nBucket++) {
+      InitializeCriticalSection(&pQServer->pClientBucketLocks[nBucket]);
     }
 
-    pQServer_lcl->nGameTokenHashMask = nTokenBucketCount;
-    D2QServerClientIpHashBucketTable pGameTokenHashBuckets = (D2QServerClientIpHashBucketTable)D2_ALLOC_AT(nTokenBucketCount * sizeof(D2QServerClientConnectionStrc*), ".\\Src\\QServer\\QServer.cpp", 0xa9);
-    nAllocSize = TokenHashMapBucketSize * sizeof(D2QServerClientConnectionStrc*);
-    pQServer_lcl->pIpHashBuckets = pGameTokenHashBuckets;
-    memset(pGameTokenHashBuckets, 0, nAllocSize);
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&pQServer_lcl->csTokenHash);
-    nAllocSize = gnQServerIpConnCountModulo * sizeof(D2QServerIpConnCountEntryStrc*);
-    pQServer_lcl->nIpConnCountBucketCount = gnQServerIpConnCountModulo;
-    D2QServerIpConnCountEntryStrc** ppIpConnCountBuckets = (D2QServerIpConnCountEntryStrc**)D2_ALLOC_AT(nAllocSize, ".\\Src\\QServer\\QServer.cpp", 0xaf);
-    nAllocSize = gnQServerIpConnCountModulo * sizeof(D2QServerIpConnCountEntryStrc*);
-    pQServer_lcl->ppIpConnCountBuckets = ppIpConnCountBuckets;
-    memset(ppIpConnCountBuckets, 0, nAllocSize);
-    nAllocSize = gnQServerHacklistBucketCount * sizeof(D2QServerHacklistEntryStrc*);
-    pQServer_lcl->nHacklistBucketCount = gnQServerHacklistBucketCount;
-    D2QServerHacklistEntryStrc** pIpHashBuckets = (D2QServerHacklistEntryStrc**)D2_ALLOC_AT(nAllocSize, ".\\Src\\QServer\\QServer.cpp", 0xb4);
-    nAllocSize = gnQServerHacklistBucketCount * sizeof(D2QServerHacklistEntryStrc*);
-    pQServer_lcl->ppHacklistBuckets = pIpHashBuckets;
-    memset(pIpHashBuckets, 0, nAllocSize);
-    QSERVER_LOG("QSRV", "[QSInit]       Allocated TQSERVER = 0x%08X", pQServer_lcl);
-    pQServer_lcl->nConnectedClients = 0;
-    pQServer_lcl->pIpRateListHead = 0;
-    pQServer_lcl->pIpRateListTail = 0;
-    pQServer_lcl->pfnPacketClassifier = pfnPacketClassifier;
-    pQServer_lcl->pfnOnClientAcceptedHook = pfnOnClientAcceptedHook;
-    pQServer_lcl->pfnOnClientFreedHook = pfnOnClientFreedHook;
-    pQServer_lcl->pfnSinglePlayerSendHook = pfnSinglePlayerSendHook;
-    pQServer_lcl->dwLastHacklistSweepTick = -1;
-    pQServer_lcl->nHacklistSize = 0;
-    pQServer_lcl->bUseQServerHack = 1;
-    InitializeCriticalSection(&pQServer_lcl->csHacklist);
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&pQServer_lcl->csWorkerTelemetry);
-    pQServer_lcl->aListenSockets[0] = -1;
-    pQServer_lcl->aListenSockets[1] = -1;
-    pQServer_lcl->aListenSockets[2] = -1;
-    pQServer_lcl->aListenSockets[3] = -1;
-    D2QServerModePacketNodeStrc** ppModeQueue = (D2QServerModePacketNodeStrc**)D2_ALLOC_AT(nType * sizeof(D2QServerModePacketNodeStrc*), ".\\Src\\QServer\\QServer.cpp", 0xda);
-    pQServer_lcl->ppModePacketQueueHeads = ppModeQueue;
-    for (nTempIdx = 0; nTempIdx < nType; nTempIdx++) {
-      pQServer_lcl->ppModePacketQueueHeads[nTempIdx] = 0;
+    pQServer->nGameTokenHashMask = TokenHashMapBucketSize;
+    pQServer->pIpHashBuckets = (D2QServerClientIpHashBucketTable)D2_ALLOC_AT(TokenHashMapBucketSize * sizeof(D2QServerClientConnectionStrc*), ".\\Src\\QServer\\QServer.cpp", 0xa9);
+    memset(pQServer->pIpHashBuckets, 0, TokenHashMapBucketSize * sizeof(D2QServerClientConnectionStrc*));
+    InitializeCriticalSection(&pQServer->csTokenHash);
+    pQServer->nIpConnCountBucketCount = gnQServerIpConnCountModulo;
+    pQServer->ppIpConnCountBuckets = (D2QServerIpConnCountEntryStrc**)D2_ALLOC_AT(gnQServerIpConnCountModulo * sizeof(D2QServerIpConnCountEntryStrc*), ".\\Src\\QServer\\QServer.cpp", 0xaf);
+    memset(pQServer->ppIpConnCountBuckets, 0, gnQServerIpConnCountModulo * sizeof(D2QServerIpConnCountEntryStrc*));
+    pQServer->nHacklistBucketCount = gnQServerHacklistBucketCount;
+    pQServer->ppHacklistBuckets = (D2QServerHacklistEntryStrc**)D2_ALLOC_AT(gnQServerHacklistBucketCount * sizeof(D2QServerHacklistEntryStrc*), ".\\Src\\QServer\\QServer.cpp", 0xb4);
+    memset(pQServer->ppHacklistBuckets, 0, gnQServerHacklistBucketCount * sizeof(D2QServerHacklistEntryStrc*));
+    QSERVER_LOG("QSRV", "[QSInit]       Allocated TQSERVER = 0x%08X", pQServer);
+    pQServer->nConnectedClients = 0;
+    pQServer->pIpRateListHead = 0;
+    pQServer->pIpRateListTail = 0;
+    pQServer->pfnPacketClassifier = pfnPacketClassifier;
+    pQServer->pfnOnClientAcceptedHook = pfnOnClientAcceptedHook;
+    pQServer->pfnOnClientFreedHook = pfnOnClientFreedHook;
+    pQServer->pfnSinglePlayerSendHook = pfnSinglePlayerSendHook;
+    pQServer->dwLastHacklistSweepTick = -1;
+    pQServer->nHacklistSize = 0;
+    pQServer->bUseQServerHack = 1;
+    InitializeCriticalSection(&pQServer->csHacklist);
+    InitializeCriticalSection(&pQServer->csWorkerTelemetry);
+    pQServer->aListenSockets[0] = -1;
+    pQServer->aListenSockets[1] = -1;
+    pQServer->aListenSockets[2] = -1;
+    pQServer->aListenSockets[3] = -1;
+    pQServer->ppModePacketQueueHeads = (D2QServerModePacketNodeStrc**)D2_ALLOC_AT(nType * sizeof(D2QServerModePacketNodeStrc*), ".\\Src\\QServer\\QServer.cpp", 0xda);
+    for (int nMode = 0; nMode < nType; nMode++) {
+      pQServer->ppModePacketQueueHeads[nMode] = 0;
     }
 
-    ppModeQueue = (D2QServerModePacketNodeStrc**)D2_ALLOC_AT(nType * sizeof(D2QServerModePacketNodeStrc*), ".\\Src\\QServer\\QServer.cpp", 0xde);
-    pQServer_lcl->ppModePacketQueueTails = ppModeQueue;
-    for (nTempIdx = 0; nTempIdx < nType; nTempIdx++) {
-      pQServer_lcl->ppModePacketQueueTails[nTempIdx] = 0;
+    pQServer->ppModePacketQueueTails = (D2QServerModePacketNodeStrc**)D2_ALLOC_AT(nType * sizeof(D2QServerModePacketNodeStrc*), ".\\Src\\QServer\\QServer.cpp", 0xde);
+    for (int nMode = 0; nMode < nType; nMode++) {
+      pQServer->ppModePacketQueueTails[nMode] = 0;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ pQServer_lcl->nModeCount = nType;
-    pQServer_lcl->pModePacketFreeList = 0;
-    pQServer_lcl->pHacklistEntryFreeList = 0;
-    InitializeCriticalSection(&pQServer_lcl->csClientLifecycle);
-    nTempIdx = LogManager::IsWindowsNT();
-    if (!nTempIdx || eD2GameType != GAMETYPE_SINGLEPLAYER) {
-      pQServer_lcl->bUseNtLocalMode = 0;
+    pQServer->nModeCount = nType;
+    pQServer->pModePacketFreeList = 0;
+    pQServer->pHacklistEntryFreeList = 0;
+    InitializeCriticalSection(&pQServer->csClientLifecycle);
+    if (LogManager::IsWindowsNT() && eD2GameType == GAMETYPE_SINGLEPLAYER) {
+      pQServer->bUseNtLocalMode = 1;
     } else {
-      pQServer_lcl->bUseNtLocalMode = 1;
+      pQServer->bUseNtLocalMode = 0;
     }
 
-    pQServer_lcl->neD2GSConnectionType = neD2GSConnectionType;
-    /* LPWSADATA lpWSAData for WSAStartup */ /* WORD wVersionRequired for WSAStartup */ if (neD2GSConnectionType != CONNECTIONTYPE_SINGLEPLAYER && neD2GSConnectionType != CONNECTIONTYPE_SINGLEPLAYERUNCAPPED) {
-      nTempIdx = WSAStartup(0x101, &wsaData);
-      if (!nTempIdx) {
-        if (pQServer_lcl->bUseNtLocalMode) {
-          QServer::QServerNT::CreateSocketLocal(pQServer_lcl, nPort);
+    pQServer->neD2GSConnectionType = neD2GSConnectionType;
+    if (neD2GSConnectionType != CONNECTIONTYPE_SINGLEPLAYER && neD2GSConnectionType != CONNECTIONTYPE_SINGLEPLAYERUNCAPPED) {
+      if (!WSAStartup(0x101, &wsaData)) {
+        if (pQServer->bUseNtLocalMode) {
+          QServer::QServerNT::CreateSocketLocal(pQServer, nPort);
         } else {
-          QServer::QServer98::CreateSocketOnline(pQServer_lcl, (u_short)nPort);
+          QServer::QServer98::CreateSocketOnline(pQServer, (u_short)nPort);
         }
       }
     }
 
-    return pQServer_lcl;
+    return pQServer;
 }
 
 int __stdcall BroadcastToAllClients(D2QServerStrc * pQServer, char * pBytes, int nSize) {

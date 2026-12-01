@@ -110,66 +110,50 @@ int __stdcall ReadBytesFromSocket(D2QSSocketStrc * pMCPQSocket, char * pOutBuf, 
 
 // NOTE: Register params: pQServerStrc (EAX): D2QSSocketStrc *
 static int __stdcall ProcessReceivedData(D2QSSocketStrc * pQServerStrc, void * pBuffer, int nBufferSize) {
-    BOOL bBadHandlerPtr;
-    int iVar2;
-    uint32_t uVar3;
-    uint8_t* pPacketBuf;
-    uint32_t nPacketSize;
-    uint8_t* pMessage;
-    uint32_t nPacketLen;
-    uint32_t _Size;
-    uint8_t* _Src = (uint8_t*)pBuffer;
-    do {
-      int iVar1;
-      nPacketLen = (uint32_t)*(uint16_t*)(_Src + pQServerStrc->nSizeFieldOffset);
-      iVar2 = pQServerStrc->nHeaderSize;
-      iVar1 = (int)((intptr_t)pBuffer + (nBufferSize - (intptr_t)_Src));
-      if (iVar1 < iVar2 || iVar1 < (int)nPacketLen) {
-        _Size = (uint32_t)((intptr_t)pBuffer + (nBufferSize - (intptr_t)_Src));
-        memcpy(pBuffer, _Src, _Size);
-        return _Size;
-      }
-      if ((int32_t)nPacketLen >= 0x2064) {
+    uint8_t* pCursor = (uint8_t*)pBuffer;
+    int nRemaining;
+    int nPacketSize;
+    int nHeaderSize;
+    while (nRemaining = (int)((uint8_t*)pBuffer - pCursor + nBufferSize), nPacketSize = *(uint16_t*)(pCursor + pQServerStrc->nSizeFieldOffset), nHeaderSize = pQServerStrc->nHeaderSize, nRemaining >= nHeaderSize && nRemaining >= nPacketSize) {
+      if (nPacketSize >= 0x2064) {
         ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xfb);
         exit(-1);
       }
 
-      pMessage = _Src + iVar2;
-      uVar3 = (uint16_t)(nPacketLen - iVar2);
-      if (!pQServerStrc->pfnPacketHandler) {
-        D2QSQueue::FOG_EnqueueMessage(&pQServerStrc->aQueue, pMessage, (uint16_t)(nPacketLen - iVar2));
-        /* HANDLE hEvent for SetEvent */ SetEvent(pQServerStrc->pEvent);
-        _Src += nPacketLen;
-        continue;
+      uint8_t* pPayload = pCursor + nHeaderSize;
+      uint16_t nPayloadSize = (uint16_t)(nPacketSize - nHeaderSize);
+      if (pQServerStrc->pfnPacketHandler) {
+        if (IsBadCodePtr((FARPROC)pQServerStrc->pfnPacketHandler)) {
+          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x101);
+          exit(-1);
+        }
+
+        int bHandled;
+        if (pQServerStrc->nSizeFieldOffset > 0) {
+          bHandled = pQServerStrc->pfnPacketHandler(pCursor, nPacketSize, pQServerStrc->pHandlerContext);
+        } else {
+          bHandled = pQServerStrc->pfnPacketHandler(pPayload, nPayloadSize, pQServerStrc->pHandlerContext);
+        }
+        if (!bHandled) {
+          if (pQServerStrc->nSizeFieldOffset > 0) {
+            D2QSQueue::FOG_EnqueueMessage(&pQServerStrc->aQueue, pCursor, nPacketSize);
+          } else {
+            D2QSQueue::FOG_EnqueueMessage(&pQServerStrc->aQueue, pPayload, nPayloadSize);
+          }
+
+          SetEvent(pQServerStrc->pEvent);
+        }
+      } else {
+        D2QSQueue::FOG_EnqueueMessage(&pQServerStrc->aQueue, pPayload, nPayloadSize);
+        SetEvent(pQServerStrc->pEvent);
       }
 
-      /* FARPROC lpfn for IsBadCodePtr */ bBadHandlerPtr = IsBadCodePtr((FARPROC)pQServerStrc->pfnPacketHandler);
-      if (bBadHandlerPtr) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x101);
-        exit(-1);
-      }
+      pCursor += nPacketSize;
+    }
 
-      pPacketBuf = pMessage;
-      nPacketSize = uVar3;
-      if (pQServerStrc->nSizeFieldOffset > 0) {
-        pPacketBuf = _Src;
-        nPacketSize = nPacketLen;
-      }
-
-      iVar2 = pQServerStrc->pfnPacketHandler(pPacketBuf, nPacketSize, pQServerStrc->pHandlerContext);
-      if (iVar2) {
-        _Src += nPacketLen;
-        continue;
-      }
-      if (pQServerStrc->nSizeFieldOffset > 0) {
-        pMessage = _Src;
-        uVar3 = nPacketLen;
-      }
-
-      D2QSQueue::FOG_EnqueueMessage(&pQServerStrc->aQueue, pMessage, (uint16_t)uVar3);
-      /* HANDLE hEvent for SetEvent */ SetEvent(pQServerStrc->pEvent);
-      _Src += nPacketLen;
-    } while (true);
+    int nLeft = (int)((uint8_t*)pBuffer - pCursor + nBufferSize);
+    memcpy(pBuffer, pCursor, nLeft);
+    return nLeft;
 }
 
 void __stdcall QSSOCKET_SetCallbackHandler2(D2QSSocketStrc * pQSSocket, int nHeaderSize, int nSizeFieldOffset, int nHeaderLeadByte) {
