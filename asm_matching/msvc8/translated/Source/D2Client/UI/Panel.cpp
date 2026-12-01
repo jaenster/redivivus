@@ -944,10 +944,10 @@ void __stdcall PANEL_DrawBeltSlots(int32_t nFrameNumber) {
     D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPositionX, nPositionY, -1, DRAW_SOLID, nullptr);
 }
 
-static void __stdcall Draw_EquipmentNeedToRepairBody_1(int32_t bIsLeftSide, int32_t nSlotVariant, eD2BodyLocDWORD eEquipSlot, int32_t nRowBase)
+static void __stdcall Draw_EquipmentNeedToRepairBody_1(int32_t nRepairState, int32_t bIsShield, int32_t bIsQuiver, eD2BodyLocDWORD eEquipSlot)
 {
     D2GfxDataStrc sGfxData;
-    int nIconFrame = nRowBase * 0xb;
+    int nIconFrame = nRepairState * 0xb;
     switch (eEquipSlot) {
       case BODYLOC_HEAD:
         nIconFrame++;
@@ -956,18 +956,18 @@ static void __stdcall Draw_EquipmentNeedToRepairBody_1(int32_t bIsLeftSide, int3
         nIconFrame += 4;
       break;
       case BODYLOC_R_ARM:
-        if (bIsLeftSide) {
+        if (bIsQuiver) {
           nIconFrame += 10;
-        } else if (nSlotVariant) {
+        } else if (bIsShield) {
           nIconFrame += 7;
         } else {
           nIconFrame += 6;
         }
       break;
       case BODYLOC_L_ARM:
-        if (bIsLeftSide) {
+        if (bIsQuiver) {
           nIconFrame += 9;
-        } else if (nSlotVariant) {
+        } else if (bIsShield) {
           nIconFrame += 5;
         } else {
           nIconFrame += 8;
@@ -1119,78 +1119,45 @@ void __stdcall Draw_EquipmentNeedToRepairBody() {
     // Static local variables (originally global data)
     static int gaBodySlotLocTable[7] = { 0x1, 0x3, 0x8, 0x9, 0xa, 0x4, 0x5 }; D2_STATIC_GUARD(gaBodySlotLocTable, "D2Client::UI::Panel::Draw_EquipmentNeedToRepairBody::gaBodySlotLocTable");
 
-    uint32_t bHasDurability;
-    BOOL BVar1;
-    int32_t nMaxDurability;
-    int nBodyLoc;
-    uint32_t* pSlotLocEntry2;
-    uint32_t bIsShield;
-    int32_t bIsQuiver;
-    int32_t nRepairState;
-    D2UnitStrc* pItem = UNIT::Player::GetPlayerUnit_UI();
-    D2InventoryStrc* pInventory = pItem->pInventory;
-    int* pSlotLocEntry = gaBodySlotLocTable;
-    do {
-      pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, *pSlotLocEntry);
-      if (pItem) {
-        bHasDurability = D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pItem);
-        if (bHasDurability) {
-          BVar1 = D2Common::ITEMS::Items::IsStackable(pItem);
-          if (!BVar1) {
-            nMaxDurability = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItem);
-            if (nMaxDurability) {
-              nBodyLoc = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_durability, 0);
-              if (nBodyLoc * 100 / nMaxDurability <= 0x14) {
-                pSlotLocEntry2 = (uint32_t*)gaBodySlotLocTable;
-                break;
+    D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+    for (int nSlot = 0; nSlot < (int)_countof(gaBodySlotLocTable); nSlot++) {
+      int nBodyLoc = gaBodySlotLocTable[nSlot];
+      D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, nBodyLoc);
+      if (!pItem || !D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pItem) || D2Common::ITEMS::Items::IsStackable(pItem)) {
+        continue;
+      }
+
+      int nMaxDurability = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItem);
+      if (!nMaxDurability) {
+        continue;
+      }
+      if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_durability, 0) * 100 / nMaxDurability <= 20) {
+        for (int nSlotIdx = 0; nSlotIdx < (int)_countof(gaBodySlotLocTable); nSlotIdx++) {
+          eD2BodyLocDWORD eEquipSlot = gaBodySlotLocTable[nSlotIdx];
+          D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, eEquipSlot);
+          int32_t nRepairState = 0;
+          BOOL bIsShield = 0;
+          int32_t bIsQuiver = 0;
+          if (pItem) {
+            if (D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pItem) && !D2Common::ITEMS::Items::IsStackable(pItem)) {
+              int nMaxDurability = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItem);
+              bIsShield = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_AnyShield);
+              bIsQuiver = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pItem);
+              if (nMaxDurability) {
+                int nPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_durability, 0) * 100 / nMaxDurability;
+                if (nPercent <= 0) {
+                  nRepairState = 2;
+                } else if (nPercent <= 20) {
+                  nRepairState = 1;
+                }
               }
             }
+          } else if (eEquipSlot == BODYLOC_R_ARM || eEquipSlot == BODYLOC_L_ARM) {
+            continue;
           }
+
+          Draw_EquipmentNeedToRepairBody_1(nRepairState, bIsShield, bIsQuiver, eEquipSlot);
         }
-      }
-
-      pSlotLocEntry++;
-      if ((intptr_t)pSlotLocEntry >= (intptr_t)((char*)&gaBodySlotLocTable + sizeof(gaBodySlotLocTable))) {
-        return;
-      }
-    } while (true);
-
-    while (true) {
-      eD2BodyLocDWORD eEquipSlot;
-      eEquipSlot = *pSlotLocEntry2;
-      pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, eEquipSlot);
-      nRepairState = 0;
-      bIsShield = 0;
-      bIsQuiver = 0;
-      if (pItem) {
-        bHasDurability = D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pItem);
-        if (bHasDurability) {
-          BVar1 = D2Common::ITEMS::Items::IsStackable(pItem);
-          if (!BVar1) {
-            nMaxDurability = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItem);
-            bIsShield = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_AnyShield);
-            bIsQuiver = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pItem);
-            if (nMaxDurability) {
-              nBodyLoc = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_durability, 0);
-              nBodyLoc = nBodyLoc * 100 / nMaxDurability;
-              if (nBodyLoc <= 0) {
-                nRepairState = 2;
-              } else if (nBodyLoc <= 0x14) {
-                nRepairState = 1;
-              }
-            }
-          }
-        }
-
-        Draw_EquipmentNeedToRepairBody_1(bIsQuiver, bIsShield, eEquipSlot, nRepairState);
-      } else {
-        if (eEquipSlot != BODYLOC_R_ARM && eEquipSlot != BODYLOC_L_ARM) {
-          Draw_EquipmentNeedToRepairBody_1(bIsQuiver, bIsShield, eEquipSlot, nRepairState);
-        }
-      }
-
-      pSlotLocEntry2++;
-      if ((intptr_t)pSlotLocEntry2 >= (intptr_t)((char*)&gaBodySlotLocTable + sizeof(gaBodySlotLocTable))) {
         return;
       }
     }

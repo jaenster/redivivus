@@ -5662,20 +5662,21 @@ int __stdcall NPCMENU_TradeOptionCallback() {
     }
 
     D2UnitStrc* pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
-    if (pNpcUnit && pNpcUnit->pInventory) {
-      gNpcMenuState.eNpcUiState = NPCUI_SHOP;
-      gNpcMenuState.nShopMode = 0;
-      ui::SetUIFlag(UI_NPCSHOP, UI_SET, 0);
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x38, 1, gNpcMenuState.nCurrentInteractedNpcGUID, 0);
-      gpNpcShopOwnerUnit = UNIT::Player::GetPlayerUnit_UI();
-      gbNpcMenuShopOpened = 0;
-    } else {
+    D2InventoryStrc* pNpcInventory = pNpcUnit ? pNpcUnit->pInventory : nullptr;
+    if (!pNpcInventory) {
       gNpcMenuState.eNpcUiState = NPCUI_NONE;
       Inv::INV_ResetHoverAndContextState();
       NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
       ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
+      return 1;
     }
 
+    gNpcMenuState.eNpcUiState = NPCUI_SHOP;
+    gNpcMenuState.nShopMode = 0;
+    ui::SetUIFlag(UI_NPCSHOP, UI_SET, 0);
+    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x38, 1, gNpcMenuState.nCurrentInteractedNpcGUID, 0);
+    gpNpcShopOwnerUnit = UNIT::Player::GetPlayerUnit_UI();
+    gbNpcMenuShopOpened = 0;
     return 1;
 }
 
